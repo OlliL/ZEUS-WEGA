@@ -4,6 +4,7 @@ database /usr/spool/uucp/remotelines (a file of the layer over the tree, made by
 for, with a line that cannot be parsed, empty; a connection over a line with a peer (machine: line), also a second WEGA on which
 getfile and putfile run."""
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -14,8 +15,15 @@ NAME = 'remote'
 ORIG = 'bin/remote'
 PROG = 'remote'
 CANDIDATES = {'wega': 'src/cmd/remote/remote'}
-TIMEOUT = 30
+TIMEOUT = 90
+ROOT_WRITES = ['usr/spool/uucp/']
 SPOOL = '$Z8K_OVERLAY/usr/spool/uucp'
+
+
+def after_step(argv, rc, out, err, rd):
+    """load: "write(pterm &ack, 1)" (a comma is missing) after the answer n: a byte of the address 1 goes to the terminal, another one
+    in another build: taken out"""
+    return re.sub(r'(\(y/n\)\?n\r*\n\r*)[^\r\n]?(\r*\n)', r'\1\2', out), err
 
 
 def generate(g):

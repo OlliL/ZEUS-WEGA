@@ -11,16 +11,28 @@ NAME = 'cu'
 ORIG = 'usr/bin/cu'
 PROG = 'cu'
 CANDIDATES = {'wega': 'src/cmd/cu'}
-TIMEOUT = 60
+TIMEOUT = 90
+ROOT_WRITES = ['usr/lib/uucp/', 'usr/spool/uucp/']
+
+
+def mixed(text, start, end, after=0):
+    """the characters from behind START (its last occurrence when after, the line of it left as it is) to END in the order of the alphabet"""
+    i = text.rfind(start) if after else text.find(start)
+    if i < 0:
+        return text
+    i = text.find('\n', i) + 1 or len(text)
+    j = text.find(end, i) if end else len(text)
+    if j < 0:
+        return text
+    return text[:i] + ''.join(sorted(text[i:j])).strip() + '\n' + text[j:]
 
 
 def after_step(argv, rc, out, err, rd):
-    """-d: the process that ends and its child that removes the lock file write to stderr at the same time, a character at a time:
-    of what comes after the last call of die only the characters are compared, not their order"""
-    i = err.rfind('call die(')
-    i = err.find('\n', i) + 1 if i >= 0 else 0
-    if '-d' in argv and i:
-        err = err[:i] + ''.join(sorted(err[i:])).strip() + '\n'
+    """-d: two processes write to the terminal at the same time, a character at a time: the two sides of a connection when they start
+    (behind "Connected"), and the process that ends with its child that removes the lock file (behind the last call of die): there
+    only the characters are compared, not their order"""
+    if '-d' in argv:
+        out, err = [mixed(mixed(t, 'Connected', 'login: '), 'call die(', '', 1) for t in (out, err)]
     return out, err
 
 

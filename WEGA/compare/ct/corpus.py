@@ -12,7 +12,7 @@ ORIG = 'usr/bin/ct'
 PROG = 'ct'
 CANDIDATES = {'wega': 'src/cmd/ct'}
 TIMEOUT = 120
-ROOT_WRITES = ['etc/utmp', 'usr/adm/wtmp', 'usr/spool/uucp/']
+ROOT_WRITES = ['etc/utmp', 'usr/adm/', 'usr/spool/uucp/', 'usr/lib/uucp/']
 
 
 def generate(g):

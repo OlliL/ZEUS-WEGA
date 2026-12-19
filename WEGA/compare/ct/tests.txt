@@ -1,7 +1,8 @@
 # The cases of the corpus of ct (compare/ct/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
 # from: man = src/man/man1/ct.1, src = src/cmd/ct.c (System III with the dial characters of WEGA). The L-devices of the
 # WEGA tree has no ACU line: every dial ends at "No ... baud dialers"; the dial itself (an ACU device, the lock in
-# /usr/spool/uucp, getty on the line) has no case (increment 175, "New devices").
+# /usr/spool/uucp, getty on the line): the cases with "machine: line"
+# (peer.log is not compared there: a last character of getty comes or not when the line is hung up).
 
 == usage
 # src: no telephone number
@@ -88,3 +89,260 @@ step: ct -v 4711
 expect: exit 0
 expect: output contains "Disconnected"
 expect: file peer.log contains "ogin incorrect"
+
+== log
+# /usr/adm/ctlog is there: an entry with the user, the speed, the times and the number; 1200 baud. Behind the
+# speed the log has what follows in the memory (quirk; another thing in another build): taken out
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 1200\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; > $Z8K_OVERLAY/usr/adm/ctlog
+step: ct -v -s 1200 4711
+step: /usr/bin/sed 's/(1200.*)  W/(1200)  W/' /usr/adm/ctlog
+host: rm -f $Z8K_OVERLAY/usr/adm/ctlog
+host: rm -f peer.log
+expect: output contains 'wega     (1200'
+
+== hang-up
+# at a terminal: "Confirm hang-up?", the terminal is hung up before the dial
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+machine: console tty
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: ct 4711
+operator: at 'hang-up? ' type 'y\n'
+host: rm -f peer.log
+expect: output contains 'Allocated dialer at 300 baud'
+
+== hang-up-no
+# the answer no: the lock goes, nothing is dialled
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+machine: console tty
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: ct -v 4711
+operator: at 'hang-up? ' type 'n\n'
+host: rm -f peer.log
+expect: exit 1
+
+== no-hang-up
+# -h: no question
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+machine: console tty
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: ct -h -v 4711-
+host: rm -f peer.log
+expect: output contains 'Dialing 4711-'
+expect: output contains 'Disconnected'
+
+== busy-no
+# the dialer is busy: "Wait for dialer?" no, the end of the input, yes and 0 minutes
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- no
+n
+-- zero
+y
+0
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; printf x > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2
+step: ct 4711
+stdin: no
+step: ct 4711
+step: ct 4711
+stdin: zero
+host: rm -f peer.log
+expect: output contains '1 busy dialer at 300 baud'
+expect: exit 1
+
+== busy-two
+# -w0: no question and no waiting; two dialers
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\nACU tty5 tty6 300\nDIR tty7 0 300\nACU tty8 tty9 1200\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; printf x > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2; printf x > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty5
+step: ct -w0 4711
+host: rm -f peer.log
+expect: output contains '2 busy dialers'
+expect: exit 1
+
+== busy-wait
+# yes and a minute: the time goes by (the signal cuts the minute short)
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- one
+y
+1
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; printf x > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2
+step: ct -v 4711
+stdin: one
+signal: ALRM after 3
+host: rm -f peer.log
+expect: output contains 'Dialer is busy (1 minute)'
+expect: output contains '*** TIMEOUT ***'
+
+== busy-terminal
+# a terminal and a busy dialer: hang-up? no
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+machine: console tty
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; printf x > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2
+step: ct -w2 4711
+operator: at 'hang-up? ' type 'n\n'
+host: rm -f peer.log
+expect: output contains 'Waiting for dialer'
+expect: exit 1
+
+== no-line
+# the line of the list is not there
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU ttyxx tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: ct -v 4711
+host: rm -f peer.log
+expect: output contains "ct: can't open /dev/ttyxx"
+expect: exit 1
+
+== terminated
+# SIGTERM while getty waits: the end as at the end of the login
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: ct -v 4711
+signal: TERM after 6
+host: rm -f peer.log
+expect: output contains 'Disconnected'
+
+== not-root
+# a user: the owner of the line cannot be changed back
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+wait 1
+hangup
+-- case
+machine: user 50 7
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; chmod 777 $Z8K_OVERLAY/usr/spool/uucp
+step: ct -v 4711
+host: rm -f peer.log
+
+== no-list
+# no L-devices
+-- case
+machine: user 0 0
+step: rm -f /usr/lib/uucp/L-devices
+step: ct 1
+expect: output contains "ct: can't open /usr/lib/uucp/L-devices"
+expect: exit 1

@@ -22,3 +22,150 @@ n
 -- case
 step: getfile -q t.in
 stdin: in
+
+== one-file
+# the name, two records (CR becomes newline), EOT
+-- in
+\006\006\006\002\000\004one\015\003i\002\000\004two\015\003a\004\006
+-- case
+machine: time 600000000
+step: getfile f
+stdin: in
+step: ls -l
+step: cat f
+expect: output contains '1 successful transfers  0 unsuccessful'
+
+== binary
+# -b: CR stays, only for the next file; a path is taken off the name; an executable file
+-- in
+\006\006\020\002\000\004one\015\003i\004\006\006\006\006\002\000\004one\015\003i\004\006
+-- case
+machine: time 600000000
+step: getfile -b a/f a/g
+stdin: in
+step: ls -l
+step: cat f g
+expect: output contains '2 successful transfers'
+
+== binary-all
+# -B: for all files; -f
+-- in
+\006\006\006\002\000\004one\015\003i\004\006\006\006\006\002\000\004one\015\003i\004\006
+-- case
+machine: time 600000000
+step: getfile -B -f f g
+stdin: in
+step: ls -l
+step: cat f g
+
+== query-yes
+# -q: y
+-- f
+old
+-- in
+y\006\006\006\002\000\004one\015\003i\004\006
+-- case
+machine: time 600000000
+step: getfile -q f
+stdin: in
+step: ls -l
+step: cat f
+expect: output contains '1 successful'
+
+== name-again
+# the name is asked for again; ten times: CAN
+-- in
+\006\006\025\025\006\002\000\004one\015\003i\004\006\006\006\025\025\025\025\025\025\025\025\025\025\006
+-- case
+machine: time 600000000
+step: getfile f g
+stdin: in
+step: ls -l
+step: cat f
+expect: output contains '1 successful transfers  1 unsuccessful'
+
+== again
+# a record with a wrong checksum, without ETX, with a wrong first character: NAK, the record again
+-- in
+\006\006\006\002\000\004one\015\003h\002\000\004one\015xizz\003zzz\003z\002\000\004one\015\003i\004\006
+-- case
+machine: time 600000000
+step: getfile f
+stdin: in
+step: ls -l
+step: cat f
+expect: output contains '1 successful'
+
+== ten-times
+# ten wrong records: CAN
+-- in
+\006\006\006\002\000\004one\015\003h\002\000\004one\015\003h\002\000\004one\015\003h\002\000\004one\015\003h\002\000\004one\015\003h\002\000\004one\015\003h\002\000\004one\015\003h\002\000\004one\015\003h\002\000\004one\015\003h\002\000\004one\015\003h\030\006
+-- case
+machine: time 600000000
+step: getfile f
+stdin: in
+step: ls -l
+step: cat f
+expect: output contains '1 unsuccessful'
+
+== stopped
+# ESC ends all, CAN this file
+-- in
+\006\006\006\002\000\004one\015\003i\030\006\006\006\006\002\000\004one\015\003i\033\006
+-- case
+machine: time 600000000
+step: getfile f g h
+stdin: in
+step: ls -l
+step: cat f g
+expect: output contains '0 successful transfers  2 unsuccessful'
+
+== no-file
+# the file cannot be made
+-- in
+\006\006\006x\003z\030
+-- case
+machine: time 600000000
+host: mkdir dir
+step: getfile dir
+stdin: in
+step: ls -l
+step: cat in
+expect: output contains 'unable to open file on remote system'
+
+== full
+# no space on the disk
+-- in
+\006\006\006\002\000\004one\015\003i\030\006
+-- case
+machine: time 600000000
+machine: space . 0
+step: getfile f
+stdin: in
+step: ls -l
+step: cat f
+expect: output contains 'disk write error'
+
+== timeout
+# nothing comes for 20 seconds: in the data, NAK is sent; then the record again
+-- a
+\006\006\006\002\000\004on
+-- b
+\002\000\004one\015\003i\004\006
+-- case
+machine: time 600000000
+step: sh -c '(cat a; sleep 22; cat b) | getfile f'
+step: ls
+step: cat f
+
+== timeout-etx
+# the same before the ETX
+-- a
+\006\006\006z
+-- b
+\002\000\004one\015\003i\004\006
+-- case
+machine: time 600000000
+step: sh -c '(cat a; sleep 22; cat b) | getfile f'
+step: ls
+step: cat f

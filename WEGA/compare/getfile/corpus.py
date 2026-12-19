@@ -12,7 +12,7 @@ NAME = 'getfile'
 ORIG = 'bin/getfile'
 PROG = 'getfile'
 CANDIDATES = {'wega': 'src/cmd/remote/getfile'}
-TIMEOUT = 30
+TIMEOUT = 90
 
 
 def generate(g):

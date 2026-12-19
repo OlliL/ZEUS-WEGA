@@ -123,7 +123,7 @@ Phase A, the emulator and the runner:
 
 Phase B, the cases (against the shipped build):
 
-- [ ] B1 the corpora below 50 % (measured again after A7: `$P8000/tmp/tmp/corpuscov-a8`; percent today). Each function not reached gets a case or a
+- [x] B1 the corpora below 50 % (measured again after A7: `$P8000/tmp/tmp/corpuscov-a8`; percent today). Each function not reached gets a case or a
   recorded reason; one commit per package. Not cchain, scchain (47): the host driver only, the shipped driver is in cc, scc (79)
   - [x] B1a (2026-12-19) text: nl 48 -> 98, cw 45 -> 87, deroff 44 -> 96, prof 21 -> 98. Not reached: cw: the branches on `incp` and one of
     convc, dead (KNOWLEDGE.md); deroff: the end of the file and the delimiters in some of the uses of the macro C; nl: the codes that need a
@@ -150,7 +150,13 @@ Phase B, the cases (against the shipped build):
     program never calls 89, 91, 86, 90. The systems of the cases have "Never" as their time, so uucico ends at once. Not reached: failures of
     fopen, calloc, popen in the shared modules. Open: one run of 16 of compare/uucp under load lacked the entry uucppublic in a listing
     of the spool, 200 further runs were equal (the directory code of z8k-emu, fs.c dirof: to look at with its next change)
-  - [ ] B1h on the line: uucico 47, with it cu 51, ct 61, remote 67, getfile 50
+  - [x] B1h (2026-12-19) on the line: uucico 47 -> 85, cu 51 -> 90, ct 61 -> 90, remote 67 -> 91, getfile 50 -> 99.7. uucico in both directions, with a second
+    WEGA and with messages and packets made by hand (logins, sequence numbers, calls back, times, noise). Not reached: functions uucico never
+    calls, the branches of other dialers, write errors on the line. For the next change of the emulator: sleep and alarm in a time of
+    their own (the corpora of uucico and cu wait 5 minutes each, the machine has nothing to do meanwhile); a typed interrupt character is
+    seen only when a process reads the terminal (an interrupt while ~%put sends); `signal:` while later operator lines still follow; the missing
+    entry of a listing (B1g) is found: ino16 (fs.c) gives a host i-node the number 0xFFFF for two hash values of 65536, and ls.c takes
+    an i-node number of -1 for "no file" (measured: 4 of 100000 files missing in ls, all in echo *): 0xFFFE at most
 - [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
 - [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
