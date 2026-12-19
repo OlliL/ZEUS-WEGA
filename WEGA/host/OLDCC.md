@@ -9,7 +9,7 @@ found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which
 ## State
 
 With `make PROG CC=ccv0p` and strip these are byte-identical with the originals: cpp, cparse, scparse, codgen, scodgen,
-popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1r: dd. With v1p: prs, objsu, error, bcheck, lint1, lint2. With v1l: lex, size, od (hd). With v1j: write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
+popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1p: prs, objsu, error, bcheck, lint1, lint2. With v1l: lex, size, od (hd). With v1j: dd, write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
 
 ## 1 Terms and building
 
@@ -70,11 +70,11 @@ The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by it
 | no crt0 stamp, sources 07/82 | packed | chmod, dc, file, kill, mkdir, cron, bc, ranlib, makekey, whereis (30 programs) | v0 (D1 tight) |
 | 10/28/82 .. 11/01/82 (crt0 3.1) | packed | edit (ex), cat, mkstr | edit: v0a; cat, mkstr: v0 |
 | 11/22/82 | packed | lp, lp_ban | v0 |
-| 11/24/82 | packed | shut | v1 (its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, kept as .s; scanf, ungetc, tolower, endopen 0_6: v1r) |
-| 12/06/82 | packed | dd | v1r |
+| 11/24/82 | packed | shut | v1 (its libc-v13 member doscan 0_3: the codgen of v1l with `OLD_D1R`, kept as .s; scanf, ungetc, tolower, endopen 0_6: v1j) |
+| 12/06/82 | packed | dd | v1j |
 | 01/04/83 .. 01/07/83 | packed | acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1, acctprc2, write, rmdir, accton | v1j |
 | 01/14/83 | packed | lex, size, hd | v1l (also the libPW regcmp in regcmp and the libc-v3 modules of size and lex) |
-| 01/20/83 .. 08/11/83 (crt0 3.1, 3.2 from 07/83) | packed | test, time, strip, regcmp, ed, passwd, su, ls, sort, mount, date, icheck, acctcon1, df, tr, rm, cp/ln/mv, login, init, csh (about 50) | v1 (csh 08/11/83 the last packed one); the popt of v1 and of v1r give the same bytes for all of them: v1 or v1p |
+| 01/20/83 .. 08/11/83 (crt0 3.1, 3.2 from 07/83) | packed | test, time, strip, regcmp, ed, passwd, su, ls, sort, mount, date, icheck, acctcon1, df, tr, rm, cp/ln/mv, login, init, csh (about 50) | v1 (csh 08/11/83 the last packed one); the popt of v1 and of v1j give the same bytes for all of them: v1 or v1p |
 | 01/26/83 .. 05/12/83 | packed | prs, error (02/04/83), bcheck (03/06/83), objsu (03/25/83), lint1, lint2 (05/12/83) | v1p (the popt without `OLD_D20`, `OLD_D52`) |
 | 02/11/83 (libl: member date of allprint.o in /lib/libl.a), 07/26/83 (ld) | packed | libl, ld | v1 (the popt with `OLD_D20`; libl also `OLD_D52`): the two popts were in use side by side, no date line |
 | 08/22/83 | padded | rsh (sh) | v1 (service.c of sh: vm) |
@@ -126,14 +126,14 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 ### v1m (07/83, nroff)
 
 - The passes of v1 (codgen, popt) with the cparse v1m: the cparse of vm (`OLD_D1S`) with `OLD_D82` and `OLD_D83`. Driver
-  `ccv1m` (`/lib/v1m/cparse`, `/lib/v1/codgen`, `/lib/v1/popt`; the popt of v1r gives the same bytes). Built by it:
+  `ccv1m` (`/lib/v1m/cparse`, `/lib/v1/codgen`, `/lib/v1/popt`; the popt of v1j gives the same bytes). Built by it:
   `/usr/bin/nroff` (07/08/83). The cparse is not that of vm: nroffv7 (09/83, ccvm) keeps the whole string literals
   (`OLD_D83` costs it 2 bytes of data).
 
-### v1p (01/83 .. 05/83, beside v1: the passes of v1 with the popt of v1r)
+### v1p (01/83 .. 05/83, beside v1: the passes of v1 with the popt of v1j)
 
-- No switch of its own: cparse and codgen of v1, the popt of v1r (without `OLD_D20`, `OLD_D52`). Driver `ccv1p`, runs
-  `/lib/v1/cparse`, `/lib/v1/codgen`, `/lib/v1r/popt`.
+- No switch of its own: cparse and codgen of v1, the popt of v1j (without `OLD_D20`, `OLD_D52`). Driver `ccv1p`, runs
+  `/lib/v1/cparse`, `/lib/v1/codgen`, `/lib/v1j/popt`.
 - Byte-identical: `/usr/bin/prs` (01/26/83), `/usr/bin/objsu` (03/25/83). With the popt of v1 `OLD_D20` moves a block
   behind the tail that comjump made common (prs printflags, objsu longsym); the originals have no such move: popt took
   `OLD_D20`, `OLD_D52` after 03/83 (measured with `host/recon/poptrace.sh`, 2026-12-08).
@@ -152,35 +152,32 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
 
 - `OLD_D14Q`, `OLD_D3`, `OLD_D14L` (shared with v1j), `OLD_D67`, `OLD_D3O` (behind a `||` the idle registers go back: lex
   mn2) and `OLD_D67S` (the switch value stays taken in the dispatch: lex space); no `OLD_D1R` (the value of a return goes
-  through a temporary: lex digit, alpha). cparse of v1, the popt of v1r. Driver `ccv1l`, runs `/lib/v1/cparse`,
-  `/lib/v1l/codgen`, `/lib/v1r/popt`. `OLD_D62` and `OLD_D69` of v1j too (2026-12-08): units main (D69), convr and init
+  through a temporary: lex digit, alpha). cparse of v1, the popt of v1j. Driver `ccv1l`, runs `/lib/v1/cparse`,
+  `/lib/v1l/codgen`, `/lib/v1j/popt`. `OLD_D62` and `OLD_D69` of v1j too (2026-12-08): units main (D69), convr and init
   (D62); the other switches of v1j have no witness in its modules.
 - Byte-identical: `/usr/bin/lex` (SCCS 01/14/83, System III lex, liby, libc-v3), `/bin/size` and `/bin/od` (`hd`) (01/14/83,
-  libc-v3; before v1 and v1r), the libPW regcmp inside `/bin/regcmp`
+  libc-v3; before v1 and v1j), the libPW regcmp inside `/bin/regcmp`
   (the source of the libPW member), lib/a1.a of acctcon1 (03/83) and the oldlibc modules fseek 0_3, endopen 0_1, printf 0_1,
   rdwr 0_1, atoi 0_3, filbuf 0_1, malloc 0_1 (before by v1q, v1 with `OLD_D14Q` and the popt of v1: the same bytes; v1q
   went 2026-12-02). Not yet checked: the other witnesses of the tcc form (acctcom, error, units; increment 161).
 - shut (11/24/82): its tcc form is the libc member doscan 0_3, whose frames have no temporary for a return: the codgen of v1l
   with `OLD_D1R`, a combination no driver has; kept as `src/lib/oldlibc/doscan/0_3.s` (owner 2026-12-01).
 
-### v1j (01/04/83, the compiler of the acct programs)
+### v1j (12/82, 01/83, the compiler of dd, the acct programs and libc modules)
 
-- v1r without `OLD_D67` (no witness), with `OLD_D3`, `OLD_D62`, `OLD_D63`, `OLD_D14L` (of v1l) and the switches of its own
-  `OLD_D69`, `OLD_D70`, `OLD_D72`, `OLD_D73`, `OLD_D74`; cparse of v1, the popt of v1r. Driver `ccv1j`, runs `/lib/v1/cparse`, `/lib/v1j/codgen`, `/lib/v1r/popt`.
+- v1 with `OLD_D14Q` (the `?:` through a temporary), `OLD_D1R` (no temporary for the value of a return), `OLD_D3`, `OLD_D62`, `OLD_D63`,
+  `OLD_D14L` (of v1l) and the switches of its own `OLD_D69`, `OLD_D70`, `OLD_D72`, `OLD_D73`, `OLD_D74`; cparse of v1, its own popt (without
+  the switches of v1: `OLD_D20` and `OLD_D52` came with v1; v1l and v1p run it too). Driver `ccv1j`, runs `/lib/v1/cparse`, `/lib/v1j/codgen`, `/lib/v1j/popt`.
   The switches of v1j and v1l are set in `codgen/oldcc.h` (`-DOLD_V1J`, `-DOLD_V1L`): on the command line their -D options
   overflow the shipped cc (its cpp call gets a broken temporary name, "Can't create /tmp/cc.N/lib/cpp").
 - Byte-identical from their System III sources (WEGA: acctdusg sccsid, pnpsplit `thisyear = 1983`): the ten programs whose
   crt0 carries 01/04/83: acctprc2 (with `OLD_D75`), acctcon2, acctdisk, fwtmp, acctwtmp, wtmpfix, acctdusg, acctcms, acctmerg, acctprc1;
-  `/bin/write`, `/bin/rmdir` (01/05/83) and accton (01/07/83), before v1r.
+  `/bin/write`, `/bin/rmdir` (01/05/83) and accton (01/07/83), `/bin/dd` (12/06/82), and the oldlibc modules of shut, dd and the acct programs.
+- The former v1r (v1 with `OLD_D14Q`, `OLD_D1R`, `OLD_D67`) is gone: its 24 modules are the same bytes by ccv1j (2026-12-19).
 
-### The time line v1r, v1j, v1l, v1
+### The time line v1j, v1l, v1
 
-v1r: no temporary for a return, `?:` through a temporary. v1j (01/04/83): v1r with the acct switches. v1l (01/14/83): D14Q, D3, D14L as v1j, with that return temporary, `OLD_D67`, `OLD_D3O`, `OLD_D67S`. v1: `?:` without a temporary (changed after 01/05/83, by 01/24/83). v1r needs the cparse of v1 (`OLD_D1`: 28 functions of its modules, `OLDCC_SWITCHES_ccv1r.md`); its codgen has no `OLD_D3` (no module of v1r needs it).
-
-### v1r (01/83)
-
-- v1 with `OLD_D14Q` (the `?:` through a temporary), `OLD_D1R` (no temporary for the value of a return) and `OLD_D67`, without `OLD_D3` (no module of v1r needs it). Driver `ccv1r`, its own codgen, its own popt (`/lib/v1r/popt`: without the switches of
-  v1, `OLD_D20` and `OLD_D52` came with v1). Byte-identical: `/bin/dd` (write, rmdir 01/05/83 and accton 01/07/83 moved to v1j, od 01/14/83 to v1l).
+v1j (11/82 .. 01/07/83): no temporary for a return, `?:` through a temporary, and the acct switches. v1l (01/14/83): D14Q, D3, D14L as v1j, with that return temporary, `OLD_D67`, `OLD_D3O`, `OLD_D67S`. v1: `?:` without a temporary (changed after 01/05/83, by 01/24/83).
 
 ### v0 (1982)
 
@@ -450,9 +447,9 @@ Where a value goes:
   free or idle; segmented (vc) also when an odd word register is wanted (cas iputloc), as `OLD_D2QO`. Segmented (vc): through base and index (`ldl rr2,rr4(r2)`) into the pair of an even index, also when another
   pair is wanted (a copy follows; cas seekout); of an odd index (`ldl rr2,rr6(r3)`) into the pair below it when the even half is free or idle
   or the index is the low half of a product in that pair (gopt prcgraph).
-- v0, v0a, v0z, v0p, v1, v1c, v1r, v1j, v1l, not segmented, and vc, `OLD_D2X` (allocreg): a long result of a binary operator goes into the pair of its left operand
+- v0, v0a, v0z, v0p, v1, v1c, v1j, v1l, not segmented, and vc, `OLD_D2X` (allocreg): a long result of a binary operator goes into the pair of its left operand
   first; not for shifts, whose count register would get the operand's pair. The shipped codgen takes a new pair for a condition (`if (l & 1)`: `ldl rr4,rr2; and r4,..; ldl rr2,rr4;
-  testl rr4`), the old one works in place (`and r2,..; testl rr2`). Witnesses: cparse defalign (v0p), lint1 ispow2, yylex (v1p: the codgen of v1r), libm pow (v1), in the form of the base. v0, v0a and v0z
+  testl rr4`), the old one works in place (`and r2,..; testl rr2`). Witnesses: cparse defalign (v0p), lint1 ispow2, yylex (v1p: the codgen of v1), libm pow (v1), in the form of the base. v0, v0a and v0z
   by inheritance (neutral, 2026-12-16). Not in the segmented v1 (its scodgen works in place without it) and not in vk: kernel ttioctl (`(tp->t_lflag & 0xffffL)^arg`) is a
   counter-witness, our code with it is even wrong (`xor r3,r3`). vl: neutral, no witness, not taken.
 - vc `OLD_D2S` (allo3.c): a word in an odd register widened to long (SCONV) takes the lighter (rweight) of the pair getreg
@@ -520,7 +517,7 @@ All in codgen.
   a parameter used as a base in the then part of `if (p->field & CONST)`, the original reloading the parameter
   (`ld rX,r7` again) where ours keeps the copy, or the other way round; then narrow the switch (e.g. to a call argument
   in the then part, to the copy that was the index of the tested operand) and measure sh assign, csh backeval, nlist
-  readby again. Not measured for the segmented v1 (scodgen, sccv1) and not in v1c, v1l, v1r.
+  readby again. Not measured for the segmented v1 (scodgen, sccv1) and not in v1c, v1l.
 - v1l `OLD_D3O` (under OLD_D3, cbranch): behind a `||` the idle registers go back, behind an `&&` they stay (lex mn2: the
   `nullstr[tptr] = TRUE` of `if (a || b)` in r3/r4, that of `if (a && b)` in r5/r6, so popt does not merge them; yyparse,
   packtrans). Only behind a join label of its own, or for `&&` too behind its own label: the same bytes on lex and regcmp.
@@ -680,7 +677,7 @@ Unsigned char argument: old `ldb rh7,#0`, shipped `subb rh7,rh7` (cas ifile); ol
   r2`). The shipped cparse has `if( !logop( p->in.op ) )` in front of the assignment inside a branch taken only for
   logops: dead code, the compare stays int. In the originals of 1982 52 (v0) and 22 (v0a) such values, all with the
   extsb but two (apropos, whatis); ex edge, gettmode, advance, vgetline; the forced casts `(char)(a == b)` of tail,
-  libc endopen 0_3 (v0p), 0_5 and 0_1 (v1r, v1l), ctime 0_1 (v1) and gopt lpinv2.c srchdflist (vc: cas and gopt still exact; without it gopt loses srchdflist) are
+  libc endopen 0_3 (v0p), 0_5 and 0_1 (v1j, v1l), ctime 0_1 (v1) and gopt lpinv2.c srchdflist (vc: cas and gopt still exact; without it gopt loses srchdflist) are
   gone. Since 2026-12-16 in vm,
   v1m, vl, vk and the segmented v1 too, no counter-witness: gone are the casts of libc tzset, endopen (vl), libPW __advance (segmented v1), tbl makeline, whois gmatch (vm) and kernel core
   (vk), all in the form of the base now.
@@ -721,7 +718,7 @@ The assembler of the old scc keeps bit 31 of a segmented address constant (`ldl 
 
 ### D14 Varargs prologue and post-increment (old libc members)
 
-`OLD_D14Q` (v1r, v1j, v1l; codgen store, the QUEST of order, freeparm, delay): the value of a `?:` of an integer type always goes through a temporary of the parameter area, at the start of the frame (`@r15`, the
+`OLD_D14Q` (v1j, v1l; codgen store, the QUEST of order, freeparm, delay): the value of a `?:` of an integer type always goes through a temporary of the parameter area, at the start of the frame (`@r15`, the
 autos behind it; `ld @r15,#1; jr; ld @r15,#%0200; ...; ld r5,@r15`). Each arm is assigned to it, the delayed `x++` of the arm follows that store (`ld @r15,r3; inc @r13,#1`, not in front of the arm). The temporaries of one function are not
 used again: the offset goes up over the statements and calls (endopen: `@r15`, 2, 4). An `&&` on the left of a `||` also goes into such a temporary (endopen, with `(char)` operands). Witnesses: filbuf, rdwr, malloc, printf of size.
 
@@ -830,7 +827,7 @@ write these operands in the order that gives the bytes (`argregs`, `rmconv`, `cl
 ### D20 Code motion of popt
 
 - v0p: no old popt. The models built with the original /lib/popt as the pass of ccv0p are byte-identical to those with our popt.
-- v1 `OLD_D20` (popt; not in v1r: dd match keeps the loop with the test on top): a `jpr` to the label right behind it does not end a block to be moved, so short blocks in front of the function
+- v1 `OLD_D20` (popt; not in v1j: dd match keeps the loop with the test on top): a `jpr` to the label right behind it does not end a block to be moved, so short blocks in front of the function
   exit stay (ld ensure_buf, load1, main; libl allprint). Only for a block whose label at most 3 jumps name when codemove
   meets it: a common tail that many jumps name moves as in the shipped popt (libPW xmsg: the `fatal(str)` tail, 6;
   regcmp: 21). The bound lies between 3 (allprint) and 6 (xmsg), taken from the measurements.
@@ -944,7 +941,7 @@ iputexpr, sputexpr: the merged tail of a switch, named by two jumps, stays at th
 
 ### D52 A conditional expression in front of the function exit
 
-v1 `OLD_D52` (popt z21.c, codemove; popt and spopt of v1, not of v1r: od putn needs the move it leaves out). For `c ? a : b` as the last code in front of the function exit
+v1 `OLD_D52` (popt z21.c, codemove; popt and spopt of v1, not of v1j: od putn needs the move it leaves out). For `c ? a : b` as the last code in front of the function exit
 the raw code is `cjp M; A; jp T; M: Y; T:` with T the exit code. The shipped popt leaves it. The popt of v1 puts the
 block of the jump (the test and A) in front of T and leaves the jump behind Y: `M: Y; jp T; test; cjp M; A; T:`, so Y
 stands in front of the test and A falls into the exit. Limits (each from the measurements, not from a second
@@ -1007,7 +1004,7 @@ into a register first (`fld` of the float, then `fadd` of the registers), not `f
 
 ### D65 x - x is not folded
 
-v0 (v0a, v0z, v0p, vc), v1 (v1c, v1j, v1l, v1r, segmented v1 and v1c), vq `OLD_D65` (codgen; the MINUS case of mip/optim.2.5 under PASS3, an
+v0 (v0a, v0z, v0p, vc), v1 (v1c, v1j, v1l, segmented v1 and v1c), vq `OLD_D65` (codgen; the MINUS case of mip/optim.2.5 under PASS3, an
 exception in mip, increment 155): the rule "`x - x` is 0" is not there; `(x+a)-(x+b)` is `a-b` is. The shipped codgen has both, and its treeeq
 compares an ICON by lval and rval, not by its name, so `&a - &b` and `a[i] - b[i]` of two global arrays at one index are 0 there (wrong code; KNOWLEDGE.md
 quirks). The optim of the portable compiler in the Plexus sources has neither.
@@ -1034,12 +1031,11 @@ Not when the destination is a register without offset (the copy of a structure a
 
 ### D67 An idle parameter word goes back before a word is taken
 
-v1r `OLD_D67` (codgen getreg, the switches of build/nonsegv1r in the Makefile): before any word register is taken, an idle
+v1l `OLD_D67` (codgen getreg): before any word register is taken, an idle
 word of r4 ... r7 that holds no name goes back to the free list when the other word of its pair is free, so the pair forms
 again and the word request splits the first free pair. od cput: `c &= 0377` loads the parameter from its frame home into r2;
 without the rule r6 is taken, the free half beside the idle r7 (the register of c at the entry). Not for r0 ... r3: an idle r2
-beside a free r3 stays (od main, line, putx, putn take r3, as the original). Unchanged by it: write, rmdir and the 17 libc modules
-of ccv1r.
+beside a free r3 stays (od main, line, putx, putn take r3, as the original). v1j goes without it.
 
 v1l `OLD_D67S` (lcl3.c gswitch, with OLD_D67): the register of the switch value, when it is still in the use list at the dispatch
 behind the bodies, is taken there (busy), so OLD_D67 does not give it back with its free mate (lex space: the table address in
@@ -1110,7 +1106,7 @@ elsewhere, so that its value outlives the call; the jumps of the condition do no
 condition). awk cgotofn `k == CHAR && c == (int) right(cp) || k == DOT || k == CCL && member(...) || ...` (right is a
 macro): `sub fp,#%09B2`, the ldm 2 higher. Not when the && has a call itself (csh process
 `lex(&paraml) && !err && intty || adrof("verbose")`), not without a call (awk program `isbreak(x) || ...`, matchop). D14Q
-of v1r goes further (the value through the temporary).
+of v1j and v1l goes further (the value through the temporary).
 
 ### D80 Behind the test of !(x & m) the idle registers that hold a name go back
 

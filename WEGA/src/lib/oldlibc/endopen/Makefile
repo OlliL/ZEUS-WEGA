@@ -5,7 +5,7 @@ SHELL = /bin/sh
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l
-CCV1R = ccv1r
+CCV1J = ccv1j
 CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
@@ -26,10 +26,10 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o 0_6.o
 	$(CCV0P) -O -I../../libc/common/stdio -c ../../libc/common/stdio/endopen.c ; mv endopen.o 0_4.o
 
 0_5.o: 0_5.c
-	$(CCV1R) -O -I../../../head/oldv7 -c 0_5.c
+	$(CCV1J) -O -I../../../head/oldv7 -c 0_5.c
 
 0_6.o: 0_3.c
 	-@mkdir 0_6.d 2>/dev/null
-	cd 0_6.d ; $(CCV1R) -O -I../../../../head/oldv7 -c ../0_3.c ; mv 0_3.o ../0_6.o
+	cd 0_6.d ; $(CCV1J) -O -I../../../../head/oldv7 -c ../0_3.c ; mv 0_3.o ../0_6.o
 
 .PHONY: objs

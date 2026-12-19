@@ -163,7 +163,7 @@ Cause: return temporaries (OLD_D1R, OLD_D53), the value of `&&`/`||` (OLD_D14L),
 Remedy:
   1. `return (f(x));` against `f(x); return;` or a variable: the form decides the temporary (adb frsize, slookup).
   2. A nested call as argument against a variable first (kpseek, setnames).
-  3. The compiler of the time (v1r, v1j: no return temporary; v1l: with it).
+  3. The compiler of the time (v1j: no return temporary; v1l: with it).
   4. A frame of exactly the autos rules out a `return (e)` in that block: the shipped codgen takes a return temporary
      behind the autos of the block for every return with a value (adb frsize: `frsize(&b); return;`).
   5. `return (lookup());` through a function that returns the value itself: the spare word of the frame was its return
@@ -351,7 +351,7 @@ Remedy:
      value (cparse treeeq).
   5. Solved by a compiler (dqueuer, 2026-12-01, OLDCC.md D65, ccvq) after no source form did it: the original has `ld r2,#K; sub r2,r2; ld r5,r2; exts rr4` for `OFFSET(s, m)` of the
      FIRST member of a frame struct (x - x of two equal frame ICONs, the left load stays), every other member gives
-     `ld r2,#K+n; sub r2,#K` (as ours). All our compilers (shipped cc, ccv0, v0p, v0a, v1, v1c, v1j, v1l, v1r, vc, vl, vm, vz) fold
+     `ld r2,#K+n; sub r2,#K` (as ours). All our compilers (shipped cc, ccv0, v0p, v0a, v1, v1c, v1j, v1l, vc, vl, vm, vz) fold
      the equal pair to `ldk r5,#0`; no form of about 250 measured does it: `(char *)&s.m - (char *)&s` with every cast
      (int, long, unsigned, char *, int *), a struct or array first member, `&s.a.b` through a typedef struct, pointer or
      array bases, `+ 0`, a variable on both sides. Only `int *` operands give a late `sub r4,r4; sra r4,#1`. The macro of the
@@ -486,7 +486,7 @@ Examples (6, generated): adb frsize, chkout setnames, gopt dotree, gopt domloops
 ### S-POPT-MOVE  popt moves a block (or keeps it) other than the original
 Keywords: popt, codemove, block, moved, moved up, moved down, behind, in front of, exit, ret, return, tail, common tail,
   jpr, jump to the next label, goto, label, comjump, xjump, tend, D20, D45, D49, D50, D51, D52, merge, loop inversion,
-  raw code, every popt, return (v), workaround, cold block, error block, goto lib, done(2), v1r, v1p, ccv1p, poptrace
+  raw code, every popt, return (v), workaround, cold block, error block, goto lib, done(2), v1j, v1p, ccv1p, poptrace
 Seen: the same instructions in another order; a block (often a `return`) stands behind the exit in one and in front of
   it in the other; an error block in a gap behind a `break`.
 Cause: codemove of popt moves a block behind a jump to the site of a jump to it (`OLDCC.md`, D20; the old popt: OLD_D20,
@@ -511,7 +511,7 @@ Remedy, in this order:
      switches): the popt that gives the layout names the pass (od putn, dd match). An odd form found against a popt rule
      can hide a rule that is too wide: sh getch `goto dq`, inout `break` and csh Dword became plain forms when OLD_D20
      was narrowed (`OLDCC_LOG.md`, 2026-11-28). prs printflags and objsu longsym (v1, 01/83 and 03/83): byte-identical
-     with the popt of v1r, the driver ccv1p (`OLDCC.md`, v1p; `host/recon/poptrace.sh` PV=v1, IN=file.s; 2026-12-08).
+     with the popt of v1j, the driver ccv1p (`OLDCC.md`, v1p; `host/recon/poptrace.sh` PV=v1, IN=file.s; 2026-12-08).
      The same for odd forms that were made for ccv1: bcheck chkdict (a plain for with break), error substitute (ccv1l
      was taken for the file), lint1 chkstr (the three `return( 1 )` of System III) are plain forms by ccv1p; OLD_D20 is
      what moves them (popt built with OLD_D20 or OLD_D52 alone, 2026-12-08).

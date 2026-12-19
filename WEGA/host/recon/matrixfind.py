@@ -5,7 +5,7 @@ Usage:
   matrixfind.py [--log DIR] [--json FILE] [VERSION ...]
         the report: the versions with their passes, the pass builds with their switches and where each acts; with
         --log the programs and modules of each version too; --json writes the same as data. VERSION: the name of a
-        driver (ccv1r, sccvc ...), default all.
+        driver (ccv1j, sccvc ...), default all.
 
 The log of a build (--log DIR): DIR/build.log and DIR/store of host/tools/wlog.py, DIR/install the tree of make install:
   WBIN_LOG=DIR/build.log WBIN_STORE=DIR/store CHECK_NAME=mx WEGA=... sh host/tools/checkall.sh -b
@@ -46,7 +46,7 @@ EMU = os.environ.get('EMU') or os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')
 PREFIX = '/@P'
 STAGES = ['cpp', 'cparse', 'gopt', 'codgen', 'popt', 'cas']
 SWITCH = re.compile(r'^OLD_\w+$')
-SELECTOR = re.compile(r'^OLD_V\w+$')     # a version selector (OLD_V0, OLD_V1R ...): a block of switches, not a switch
+SELECTOR = re.compile(r'^OLD_V\w+$')     # a version selector (OLD_V0, OLD_V1J ...): a block of switches, not a switch
 
 
 def rel(p):

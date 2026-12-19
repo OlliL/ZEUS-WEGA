@@ -12,7 +12,7 @@
 #   oldcc.sh findings [PROG]             findings.json (status from the last model) and FINDINGS.md of PROG
 #   oldcc.sh matrix log                  the build the matrix measures: checkall.sh -b with the build log of wlog.py, in MATRIX_LOG
 #                                        (default: paths.sh)
-#   oldcc.sh matrix [-j N] [VERSION ...] each switch of each version (ccv1r, sccvc ...; default all) taken out alone, every module
+#   oldcc.sh matrix [-j N] [VERSION ...] each switch of each version (ccv1j, sccvc ...; default all) taken out alone, every module
 #                                        of the version measured: host/OLDCC_SWITCHES_VERSION.md (host/recon/matrixrun.py)
 #   oldcc.sh matrix check                no measurement: versions, switches and modules of the sources against those tables
 #

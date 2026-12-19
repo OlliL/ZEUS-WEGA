@@ -2052,7 +2052,7 @@ with the original member: `.s` with `/bin/as` (PLZ/ASM; `-u`, `-f` tried), `.s` 
     register variables).
   - `fltioc` (`stdio/fltioc.c`): the digit copying of `_fegcvt` is written with `goto` into the `if` chain: the plain forms all gave another block order in popt; odd form.
   - `endopen` 0_3: `mode[0] = 'a'` for `rw` and `wr` (the shipped one has `'r'`).
-  - `endopen` 0_6 (shut): 0_3.c by ccv1r (0_3 itself is ccv0); 0_5 (umask, chmod, `'r'`) appears only from 01/83 (write).
+  - `endopen` 0_6 (shut): 0_3.c by ccv1j (0_3 itself is ccv0); 0_5 (umask, chmod, `'r'`) appears only from 01/83 (write).
   - `doscan` 0_3 (shut): 0_1 with the hex digit test of `innum` as a goto form (`if (isdigit(c)) goto dig; if (base != 16) break;
     if (a..f || A..F) { dig: ...`): the tcc of v1l comes only at the root of a condition; odd form.
 - Findings while fixing sources: getpass uses `struct termio` (`c_lflag`, ioctl 0x5401/0x5404/0x5403);
@@ -2131,7 +2131,7 @@ its members `NAME.s.o`), `mkar.sh` without a padding byte.
 
 From System III `usr/src/lib/liby` (`libmai.c` is `main.c`, `libzer.c` is `yyerror.c`; the names of WEGA's `Library.SC`, both
 `1.1 02/10/83`, the two `Library.SC` byte-equal), one source for both libraries, compiler v1 (`ccv1 -O`, `sccv1 -O`; both
-members are the same with v1, the former v1q, v1r and the shipped cc). `yyerror.c` unchanged; WEGA changed `main.c` to
+members are the same with v1, the former v1q and v1r and the shipped cc). `yyerror.c` unchanged; WEGA changed `main.c` to
 `return(yyparse());` (the original reserves the 2-byte return slot, `dec r15,#2`; System III's `yyparse();` gives none). The
 4.4BSD `main.c` (`exit(yyparse())` with a sccsid string) is not the base. Archives: `arhdr_liby.s`, `arhdr_sliby.s` with the
 padding byte of the odd last member `Library.SC` (103 bytes; `%79` and `%28`, what was in ar's buffer), the `mkar.sh` of libc.

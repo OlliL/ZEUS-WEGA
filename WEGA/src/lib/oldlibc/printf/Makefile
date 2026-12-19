@@ -5,7 +5,7 @@ SHELL = /bin/sh
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l
-CCV1R = ccv1r
+CCV1J = ccv1j
 CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
@@ -35,7 +35,7 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o 0_6.o 0_7.o 0_8.o
 
 0_7.o: 0_2.c
 	-@mkdir 0_7.d 2>/dev/null
-	cd 0_7.d ; $(CCV1R) -O -I../../../../head/oldv7 -c ../0_2.c ; mv 0_2.o ../0_7.o
+	cd 0_7.d ; $(CCV1J) -O -I../../../../head/oldv7 -c ../0_2.c ; mv 0_2.o ../0_7.o
 
 0_8.o: 0_8.c
 	$(CC) -O -I../../../head/oldnfile40 -c 0_8.c

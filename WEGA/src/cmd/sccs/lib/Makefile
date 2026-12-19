@@ -32,7 +32,7 @@ comobj.a: $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5)
 .c.o:
 	$(CCV1) $(CFLAGS) -c $<
 
-# auxf: the frame of v1 with the jumps of the popt of v1r (the end of the switch behind the first case): ccv1l
+# auxf: the frame of v1 with the jumps of the popt of v1j (the end of the switch behind the first case): ccv1l
 auxf.o: auxf.c
 	$(CCV1L) $(CFLAGS) -c auxf.c
 

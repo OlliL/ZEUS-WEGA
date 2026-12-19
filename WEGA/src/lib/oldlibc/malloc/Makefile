@@ -5,7 +5,7 @@ SHELL = /bin/sh
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l
-CCV1R = ccv1r
+CCV1J = ccv1j
 CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
@@ -27,7 +27,7 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_6.o 0_7.o
 
 0_6.o: malloc.c
 	-@mkdir 0_6.d 2>/dev/null
-	cd 0_6.d ; $(CCV1R) -O -c ../malloc.c ; mv malloc.o ../0_6.o
+	cd 0_6.d ; $(CCV1J) -O -c ../malloc.c ; mv malloc.o ../0_6.o
 
 0_7.o: 0_7.c
 	$(CC) -O -c 0_7.c

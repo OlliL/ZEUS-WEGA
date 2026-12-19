@@ -64,8 +64,8 @@ Known:
   negation, `&&` split or not; the code of two places written twice (popt merges it: the cases O, X of _doprnt) or once with a goto; the place of the block (at the end, as the base has it).
 - A goto label is an entry of the symbol table: with `OLD_D1S` it moves the unused frame words of the functions behind it (make: lookarch without its label, and eqstr
   needs no unused local any more).
-- It can be the version: bcheck chkdict, error substitute, lint1 chkstr were bent until ccv1p (the popt of v1r) was taken; the popt of v1 (`OLD_D20`, `OLD_D52`) was too much for them.
-- The other direction, the popt without switches (shipped, v0p, v1r) against the popt of v1, `OLD_D20` alone, `OLD_D52` alone (2026-12-08, `OLDCC_LOG.md`): man manual (13
+- It can be the version: bcheck chkdict, error substitute, lint1 chkstr were bent until ccv1p (the popt of v1j) was taken; the popt of v1 (`OLD_D20`, `OLD_D52`) was too much for them.
+- The other direction, the popt without switches (shipped, v0p, v1j) against the popt of v1, `OLD_D20` alone, `OLD_D52` alone (2026-12-08, `OLDCC_LOG.md`): man manual (13
   plain forms) and str chktype (while, for) do not change with any. The original of str keeps `jpr eq,out; jpr body` at the bottom.
 
 ## G-MEMBER-OFFSET  a member of an element of a global array, by its byte offset

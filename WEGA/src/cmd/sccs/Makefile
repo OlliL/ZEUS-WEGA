@@ -14,7 +14,7 @@
 SHELL = /bin/sh
 
 CCV1 = ccv1
-# prs (01/26/83): the passes of v1 with the popt of v1r
+# prs (01/26/83): the passes of v1 with the popt of v1j
 CCV1P = ccv1p
 CCV1L = ccv1l
 CAS = cas

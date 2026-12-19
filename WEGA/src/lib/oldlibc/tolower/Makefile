@@ -3,7 +3,7 @@
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l
-CCV1R = ccv1r
+CCV1J = ccv1j
 CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
@@ -11,7 +11,7 @@ CAS = cas
 objs: 0_1.o 0_2.o
 
 0_1.o: ../../libc/common/gen/tolower.c
-	$(CCV1R) -O -I../../libc/common/gen -c ../../libc/common/gen/tolower.c ; mv tolower.o 0_1.o
+	$(CCV1J) -O -I../../libc/common/gen -c ../../libc/common/gen/tolower.c ; mv tolower.o 0_1.o
 
 0_2.o: ../../libc/common/gen/tolower.c
 	$(CCV0P) -O -c ../../libc/common/gen/tolower.c ; mv tolower.o 0_2.o

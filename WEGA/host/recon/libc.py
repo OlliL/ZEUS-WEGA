@@ -1828,7 +1828,7 @@ ft_OLDROOT = os.environ.get('OLDROOT', os.path.normpath(os.path.join(ft_REPO, '.
 ft_SYS3 = paths.SYS3LIBC
 ft_TMP = os.environ.get('LIBC_TMP', '/tmp/wega_libc')
 ft_EMU = os.path.join(ft_REPO, 'host', 'z8k-emu', 'z8k-emu')
-ft_COMPILERS = [('cc', ft_WEGA, '/bin/cc'), ('ccv1', ft_OLDROOT, '/bin/ccv1'), ('ccv1l', ft_OLDROOT, '/bin/ccv1l'), ('ccv1j', ft_OLDROOT, '/bin/ccv1j'), ('ccv1r', ft_OLDROOT, '/bin/ccv1r'), ('ccv0', ft_OLDROOT, '/bin/ccv0'), ('ccv0p', ft_OLDROOT, '/bin/ccv0p')]
+ft_COMPILERS = [('cc', ft_WEGA, '/bin/cc'), ('ccv1', ft_OLDROOT, '/bin/ccv1'), ('ccv1l', ft_OLDROOT, '/bin/ccv1l'), ('ccv1j', ft_OLDROOT, '/bin/ccv1j'), ('ccv0', ft_OLDROOT, '/bin/ccv0'), ('ccv0p', ft_OLDROOT, '/bin/ccv0p')]
 
 
 def ft_norm(t):

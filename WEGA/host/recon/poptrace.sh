@@ -7,7 +7,7 @@
 # file holds the nodes after each iteration (/*TRACE iterate n*/, /*TRACE comjump*/) and a line /*CM ...*/ for each
 # block moved by codemove. Prints those lines. Run it with the sources of the function as they are now.
 # PV=v1: popt of v1 (-DOLD_D20 -DOLD_D52, used by ccv1, ccv1l, ccv1j; RECON_TMP/poptrace/popt.v1); without PV the popt
-# without switches, which is that of v0p, v1r and the shipped cc (ccvm, ccvq run it too). IN=FILE.s: the codgen output
+# without switches, which is that of v0p, v1j and the shipped cc (ccvm, ccvq run it too). IN=FILE.s: the codgen output
 # (cc -S without -O, made by the caller with the compiler and flags of the program) in place of the compile of
 # src/cmd/cc/PROG; PROG is then only a name.
 REPO=`cd "\`dirname "$0"\`/../.." && pwd`; . "$REPO/host/tools/paths.sh"

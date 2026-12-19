@@ -5,7 +5,6 @@ SHELL = /bin/sh
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l
-CCV1R = ccv1r
 CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas

@@ -88,18 +88,19 @@ char	*codgen		= SEG("/lib/v1c/codgen", "/lib/v1c/scodgen");
 char	*popt		= SEG("/lib/v1/popt", "/lib/v1/spopt");
 #else
 #ifdef OLD_V1J
-/* ccv1j: the compiler of the acct programs of 01/04/83 (v1 cparse, its own code generator, the popt of v1r; in work) */
+/* ccv1j: the compiler of dd (12/06/82), the acct programs of 01/04/83 and libc modules of the time: v1 cparse, its own code
+   generator and its own popt (without the switches of v1, OLD_D20 and OLD_D52) */
 char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1j/codgen";
-char	*popt		= "/lib/v1r/popt";
+char	*popt		= "/lib/v1j/popt";
 #else
 #ifdef OLD_V1L
 /* ccv1l: the compiler of lex (01/14/83) and of the users of the former v1q: D14Q, D3, D14L as v1j, with a return temporary, D67, D3O, D67S (host/OLDCC.md, v1l) */
 char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1l/codgen";
-char	*popt		= "/lib/v1r/popt";
+char	*popt		= "/lib/v1j/popt";
 #else
 #ifdef OLD_V1M
 /* ccv1m: the passes of v1 with the cparse of v1m (vm with OLD_D82, OLD_D83): nroff (07/08/83) (host/OLDCC.md, v1m) */
@@ -109,20 +110,13 @@ char	*codgen		= "/lib/v1/codgen";
 char	*popt		= "/lib/v1/popt";
 #else
 #ifdef OLD_V1P
-/* ccv1p: the passes of v1 with the popt of v1r (without OLD_D20, OLD_D52): prs (01/26/83), error (02/04/83), bcheck,
+/* ccv1p: the passes of v1 with the popt of v1j (without OLD_D20, OLD_D52): prs (01/26/83), error (02/04/83), bcheck,
    objsu (03/83), lint1 and lint2 (05/10/83); libl (02/11/83) and ld (06/27/83) need the popt of v1:
    no date line (host/OLDCC.md, v1p) */
 char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1/codgen";
-char	*popt		= "/lib/v1r/popt";
-#else
-#ifdef OLD_V1R
-/* ccv1r (v1r/Makefile): v1 with its own code generator */
-char	*cparse		= "/lib/v1/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v1r/codgen";
-char	*popt		= "/lib/v1r/popt";	/* without the switches of v1 (OLD_D20, OLD_D52) */
+char	*popt		= "/lib/v1j/popt";
 #else
 #ifdef OLD_V1
 /* ccv1 (v1/Makefile): the passes of the old compiler v1 are in /lib/v1 */
@@ -179,7 +173,6 @@ char	*cparse		= SEG("/lib/cparse", "/lib/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/codgen", "/lib/scodgen");
 char	*popt		= SEG("/lib/popt", "/lib/spopt");
-#endif
 #endif
 #endif
 #endif

@@ -8,7 +8,7 @@ Usage:
   matrixrun.py run --log DIR [-j N] [VERSION ...]
         each switch of each version taken out alone and every module of that version made again with that pass
         (host/recon/matrixstage.py: through the store); per switch and module the functions that are no longer those
-        of the build; writes host/recon/matrix/VERSION.json. VERSION: the name of a driver (ccv1r, sccvc ...), default
+        of the build; writes host/recon/matrix/VERSION.json. VERSION: the name of a driver (ccv1j, sccvc ...), default
         every version that has a switch. Writes host/OLDCC_SWITCHES_VERSION.md from it, and host/OLDCC_SWITCHES.md: every
         switch against every version (those active without a witness, those with a witness in some versions only).
 

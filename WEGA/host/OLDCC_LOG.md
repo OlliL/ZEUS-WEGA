@@ -3660,3 +3660,11 @@ byte-identical (scratch and tree).
 - sld: ldm.c, symbols.c and dump.c without their unused locals by sccvk and sccvl, 0 .. 39 entries in front: at best 3, 4 and 1 functions differ. The result of 2026-11-28 (sccvm) holds: shipped scc, the spares stay.
 - libc and libcisam (2026-12-17): popt merges equal ends of blocks, so an error block written out at each exit gives the code of one block with jumps into it; which copy stays depends on the order of the
   statements (bfread: `iserrio` in front of `iserrno = errno` fits, the other order is 12 lines apart). Every changed file equal as a whole, both models, with the targets of the jumps.
+
+## 2026-12-19: v1r is gone, its modules by ccv1j
+
+- No program was built by ccv1r any more (dd the last one, by ccv1j since 2026-12-16), only 24 oldlibc modules, 17 of them in programs. All 24 compiled by every old nonsegmented compiler: ccv1j gives the
+  same objects for all 24; the next best, cc, ccvm, ccvl, ccvq and ccv1m, for 7 (findiop, length, strcat, strcpy, strlen, strrchr, ttyname), ccv1l, ccv1p, ccv1 and ccv1c for perror alone.
+- So `OLD_D67` (v1r had it, v1j has not) has no witness among them, and the switches v1j has more change none of them. `OLD_D67` stays with v1l (od cput), `OLD_D1R` with v1j.
+- The popt of v1r (without `OLD_D20`, `OLD_D52`), which v1j, v1l and v1p run too, is now that of v1j: `/lib/v1j/popt`.
+- Older entries here and the findings of the programs still name v1r.

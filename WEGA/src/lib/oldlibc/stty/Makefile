@@ -3,7 +3,7 @@
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l
-CCV1R = ccv1r
+CCV1J = ccv1j
 CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
@@ -17,6 +17,6 @@ objs: 0_1.o 0_3.o 0_4.o
 	$(CCV0P) -O -I../../libc/common/gen -c ../../libc/common/gen/stty.c ; mv stty.o 0_3.o
 
 0_4.o: ../../libc/common/gen/stty.c
-	$(CCV1R) -O -I../../../head/oldv7 -c ../../libc/common/gen/stty.c ; mv stty.o 0_4.o
+	$(CCV1J) -O -I../../../head/oldv7 -c ../../libc/common/gen/stty.c ; mv stty.o 0_4.o
 
 .PHONY: objs

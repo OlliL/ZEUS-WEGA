@@ -32,7 +32,7 @@ objdu: crt0-objdu.o objdu.o
 	$(LD) -e start -o $@ crt0-objdu.o objdu.o -lc
 
 # objsu: a binary of Zilog (objsu.c 1.3 03/25/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
-# ccv1p (the popt of v1r: 03/83), libc-v9 with goodmagic 0_1
+# ccv1p (the popt of v1j: 03/83), libc-v9 with goodmagic 0_1
 objsu.o: objsu.c
 	$(CCV1P) $(CFLAGS) $(OLDV7) -c objsu.c
 objsu: crt0-objsu.o objsu.o $(LIBC_V9)

@@ -159,7 +159,7 @@
 #   libc-v13.a dd (12/82): libc-v10 with open 0_1 (two arguments; write and rmdir have the open of three); shut
 #              (11/24/82: scanf 0_1, doscan 0_3 (0_3.s: the codgen of v1l with OLD_D1R), ungetc 0_2, setbuf, sleep 0_3,
 #              setret, ctype_, tolower 0_1, pause added; endopen 0_6 (0_3.c, the source of the programs of 10/82 ..
-#              11/82 (cat, mkstr), by ccv1r) in place of 0_5, which no user of v13 takes; dd stays identical; owner
+#              11/82 (cat, mkstr), by ccv1j) in place of 0_5, which no user of v13 takes; dd stays identical; owner
 #              2026-12-01) (acctdisk and accton went to libc-v10 on 2026-12-01, with strncpy 0_3, acct, getuid, setuid)
 #   libc-v14.a local (02/84): the shipped libc.a with data 0_2, filbuf 0_5 (both _NFILE 40, src/head/oldnfile40), doscan
 #              0_2, printf 0_8, doprnt 0_9, malloc 0_7 in their places (ar r): the members of the libc.a of ZEUS 3.21
@@ -200,7 +200,7 @@ SHELL = /bin/sh
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l
-CCV1R = ccv1r
+CCV1J = ccv1j
 CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
@@ -359,12 +359,12 @@ LIBv10 = +/getpwuid.o getpwent/0_3.o fltioc/0_2.o freopen/0_2.o fseek/0_4.o fget
 	 +/lseek.o +/open.o +/read.o +/setuid.o +/signal.o \
 	 +/stat.o +/time.o +/umask.o +/unlink.o +/wait.o \
 	 +/write.o +/cerror.o
-# ccv1r
+# ccv1j
 ../libc-v10.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv10) || exit 1
 
 # dd (12/82): libc-v10 with the open of two arguments (open 0_1); write and rmdir have the one of three
-# shut (11/82): scanf, doscan 0_3 (the codgen of v1l with OLD_D1R, as 0_3.s), endopen 0_6, ungetc and tolower of ccv1r
+# shut (11/82): scanf, doscan 0_3 (the codgen of v1l with OLD_D1R, as 0_3.s), endopen 0_6, ungetc and tolower of ccv1j
 LIBv13 = rdwr/0_4.o fopen/0_2.o scanf/0_1.o doscan/0_3.o printf/0_7.o doprnt/0_8.o +/ffltioc.o ungetc/0_2.o filbuf/0_4.o \
 	 +/setbuf.o flsbuf/0_3.o endopen/0_6.o \
 	 findiop/0_3.o +/data.o +/__callex.o +/cuexit.o sleep/0_3.o perror/0_4.o ttyname/0_1.o cnvt/0_3.o \
@@ -495,7 +495,7 @@ LIBv20 = putchar/0_1.o printf/0_3.o doprnt/0_3.o +/ffltioc.o flsbuf/0_2.o \
 
 # the modules: each directory makes its objects with its own Makefile
 objs:
-	for d in toupper puts popen ttyslot putpwent l64a getpwuid getpass getlogin cuserid crypt a64l abs qsort strncat getgrgid atoi calloc cnvt ctime data doprnt doscan ecvt pow10 endopen errlst times nlist execvp fdopen filbuf findiop flsbuf fltioc fputc fputs fopen freopen fseek ftell fgetc fgets getenv gets getw getgrent getgrnam getpwent getpwnam getopt goodmagic index isatty length malloc atol l3 mktemp open perror printf rdwr readsym putchar rew rindex getpw execlp setbuf sleep strcat strchr strcmp strcpy strlen strncmp strncpy strrchr stty swab swap system ungetc scanf tolower clrerr ttyname ; do (cd $$d ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1R='$(CCV1R)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs) || exit 1 ; done
+	for d in toupper puts popen ttyslot putpwent l64a getpwuid getpass getlogin cuserid crypt a64l abs qsort strncat getgrgid atoi calloc cnvt ctime data doprnt doscan ecvt pow10 endopen errlst times nlist execvp fdopen filbuf findiop flsbuf fltioc fputc fputs fopen freopen fseek ftell fgetc fgets getenv gets getw getgrent getgrnam getpwent getpwnam getopt goodmagic index isatty length malloc atol l3 mktemp open perror printf rdwr readsym putchar rew rindex getpw execlp setbuf sleep strcat strchr strcmp strcpy strlen strncmp strncpy strrchr stty swab swap system ungetc scanf tolower clrerr ttyname ; do (cd $$d ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1J='$(CCV1J)' CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs) || exit 1 ; done
 
 CLEAN_OBJECTS_1 = a64l/0_1.o abs/0_1.o atoi/0_1.o atoi/0_2.o atoi/0_3.o atoi/0_4.o atol/0_1.o atol/0_2.o calloc/0_1.o calloc/0_2.o calloc/0_3.o calloc/0_4.o clrerr/0_1.o cnvt/0_1.o cnvt/0_2.o cnvt/0_3.o crypt/0_1.o crypt/0_2.o ctime/0_1.o ctime/0_2.o ctime/0_3.o ctime/0_4.o ctime/0_5.o cuserid/0_1.o data/0_1.o data/0_2.o doprnt/0_1.o doprnt/0_10.o doprnt/0_2.o doprnt/0_3.o doprnt/0_4.o doprnt/0_5.o doprnt/0_6.o doprnt/0_7.o doprnt/0_8.o doprnt/0_9.o doprnt/s1d.o doprnt/s1f.o doscan/0_1.o doscan/0_2.o doscan/0_3.o doscan/0_4.o doscan/0_5.o ecvt/0_1.o ecvt/0_2.o endopen/0_1.o endopen/0_2.o endopen/0_3.o endopen/0_4.o endopen/0_5.o endopen/0_6.o errlst/0_1.o errlst/0_2.o execlp/0_1.o execvp/0_1.o execvp/0_2.o fdopen/0_1.o fdopen/0_2.o fdopen/0_3.o fgetc/0_1.o fgets/0_1.o fgets/0_2.o fgets/0_3.o fgets/0_4.o filbuf/0_1.o filbuf/0_2.o filbuf/0_3.o filbuf/0_4.o
 CLEAN_OBJECTS_2 = filbuf/0_5.o findiop/0_1.o findiop/0_2.o findiop/0_3.o flsbuf/0_1.o flsbuf/0_2.o flsbuf/0_3.o fltioc/0_1.o fltioc/0_2.o fltioc/0_3.o fltioc/0_4.o fltioc/0_5.o fopen/0_1.o fopen/0_2.o fputc/0_1.o fputc/0_2.o fputs/0_1.o fputs/0_2.o freopen/0_1.o freopen/0_2.o fseek/0_1.o fseek/0_2.o fseek/0_3.o fseek/0_4.o ftell/0_1.o ftell/0_2.o ftell/0_3.o ftell/0_4.o getenv/0_1.o getenv/0_2.o getenv/0_3.o getgrent/0_1.o getgrgid/0_1.o getgrnam/0_1.o getlogin/0_1.o getlogin/0_2.o getopt/0_1.o getopt/0_2.o getpass/0_1.o getpass/0_2.o getpw/0_1.o getpwent/0_1.o getpwent/0_2.o getpwent/0_3.o getpwnam/0_1.o getpwnam/0_2.o getpwuid/0_1.o getpwuid/0_2.o gets/0_1.o gets/0_2.o getw/0_1.o goodmagic/0_1.o goodmagic/0_2.o index/0_1.o isatty/0_1.o isatty/0_2.o isatty/0_3.o l3/0_1.o l3/0_2.o l64a/0_1.o length/0_1.o length/0_2.o length/0_3.o length/0_4.o length/0_5.o

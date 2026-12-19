@@ -594,7 +594,7 @@ getreg(cls, reg, flag, sym)
 	}
 #endif
 #ifdef OLD_D67
-	if (cls == RCWORD && reg == -1) {	/* v1r: an idle word of r4 .. r7 that holds no name goes back first when its mate is
+	if (cls == RCWORD && reg == -1) {	/* v1l: an idle word of r4 .. r7 that holds no name goes back first when its mate is
 						   free; the pair forms again (od cput: c &= 0377 in r2, not r6 beside the idle r7) */
 		register struct rs *t, *u;
 	d67:
