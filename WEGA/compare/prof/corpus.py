@@ -12,7 +12,6 @@ ORIG = 'usr/bin/prof'
 PROG = 'prof'
 CANDIDATES = {'wega': 'src/cmd/prof'}
 TIMEOUT = 60
-RC_UNDEFINED = True   # main of the original ends without exit
 
 
 def generate(g):

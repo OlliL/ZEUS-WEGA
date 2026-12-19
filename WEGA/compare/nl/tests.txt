@@ -341,3 +341,229 @@ footer
 last
 -- case
 step: nl nofile
+
+== header-types
+# src: -hn, -ht, -ha, -h (n) and -hpPAT, each section with its own pattern and its own circf
+first 1
+\:\:\:
+Head one
+head two
+
+\:\:
+body one
+aab
+\:
+Foot one
+foot two
+-- case
+step: nl -hn t.in
+step: nl -ht t.in
+expect: output contains '1	Head one'
+step: nl -ha t.in
+step: nl -h t.in
+step: nl -hp^Head '-bpb$' -fp^Foot t.in
+expect: output contains '1	Head one'
+expect: output contains '2	Foot one'
+step: nl -hpe -bpone -fpt t.in
+
+== footer-body-types
+# src: -fn, -ft, -f (n), -b (t), -bt
+first 1
+\:\:\:
+Head one
+head two
+
+\:\:
+body one
+aab
+\:
+Foot one
+foot two
+-- case
+step: nl -fn t.in
+step: nl -ft t.in
+step: nl -f t.in
+step: nl -b t.in
+step: nl -bt t.in
+
+== empty-numbers
+# src: -v, -i, -w, -l, -n without a value: the defaults (1, 1, 6, 1, rn); -s without one: no separator
+first 1
+\:\:\:
+Head one
+head two
+
+\:\:
+body one
+aab
+\:
+Foot one
+foot two
+-- case
+step: nl -v -i -w -l -n t.in
+expect: output contains '     1	first 1'
+step: nl -s t.in
+expect: output contains '     1first 1'
+
+== invalid-options
+# src: each message of the option switch
+first 1
+\:\:\:
+Head one
+head two
+
+\:\:
+body one
+aab
+\:
+Foot one
+foot two
+-- case
+step: nl -hx t.in
+expect: output contains 'INVALID HEADER OPTION (-hx) - PROCESSING TERMINATED'
+step: nl -bx t.in
+expect: output contains 'INVALID BODY OPTION (-bx) - PROCESSING TERMINATED'
+step: nl -fx t.in
+expect: output contains 'INVALID FOOTER OPTION (-fx) - PROCESSING TERMINATED'
+step: nl -px t.in
+expect: output contains 'INVALID OPTION (-px) - PROCESSING TERMINATED'
+step: nl -nlx t.in
+expect: output contains 'INVALID OPTION (-nlx) - PROCESSING TERMINATED'
+step: nl -nrx t.in
+expect: output contains 'INVALID OPTION (-nrx) - PROCESSING TERMINATED'
+step: nl -i1x t.in
+expect: output contains 'INVALID OPTION (-i1x) - PROCESSING TERMINATED'
+step: nl -w-1 t.in
+expect: output contains 'INVALID OPTION (-w-1) - PROCESSING TERMINATED'
+step: nl -l. t.in
+expect: output is 'INVALID OPTION (-l.) - PROCESSING TERMINATED\n'
+expect: exit 1
+
+== big-numbers
+# src: num() recursive to the width, the digits above it are lost
+a
+b
+c
+-- case
+step: nl -v9998 -w3 t.in
+expect: output contains '000	c'
+step: nl -v98 -i1000 -nln t.in
+step: nl -v8 -nrz -w4 t.in
+expect: output contains '0010	c'
+
+== re-characters
+# regexp.h: single characters, ., *, a * at the start, \\ before a special character, $ in the middle
+ab
+b
+aaab
+a.b
+*a
+xyz
+a$b
+-- case
+step: nl '-bpa*b' t.in
+step: nl '-bpa.b' t.in
+step: nl '-bpa\.b' t.in
+step: nl '-bp*a' t.in
+step: nl '-bp.*b' t.in
+step: nl '-bpx.*z' t.in
+step: nl '-bpa$b' t.in
+step: nl '-bp^b' t.in
+step: nl '-bp^a*b' t.in
+step: nl '-bpab*$' t.in
+
+== re-end
+# regexp.h: $ is the end of the string; the line nl gives still has its newline, so it never matches
+ab
+b
+-- case
+step: nl '-bpb$' t.in
+expect: output is '      \tab\n      \tb\n'
+
+== re-classes
+# regexp.h: classes, ranges, ^, a - at the end, with * and \\{\\}
+abc
+123
+a-c
+x9y
+-
+aabbz
+-- case
+step: nl '-bp[a-c]' t.in
+step: nl '-bp[^a-z]' t.in
+step: nl '-bp^[^a-z]' t.in
+step: nl '-bp[x-]' t.in
+step: nl '-bp^[0-9]*9' t.in
+step: nl '-bp[ab]*z' t.in
+step: nl '-bp^[ab]\{2\}c' t.in
+step: nl '-bp^[ab]\{2,3\}b' t.in
+step: nl '-bp^[ab]\{3,\}z' t.in
+step: nl '-bp^[ab]\{5\}' t.in
+
+== re-groups
+# regexp.h: \\( \\), \\1, \\1*, a * after a group is a character
+abab
+abcd
+ababab!
+ab*
+xx
+-- case
+step: nl '-bp\(ab\)\1' t.in
+step: nl '-bp\(ab\)\1*!' t.in
+step: nl '-bp\(ab\)*' t.in
+step: nl '-bp\(\(a\)b\)\2' t.in
+step: nl '-bp\(x\)\1' t.in
+
+== re-counts
+# regexp.h: \\{n\\}, \\{n,\\}, \\{n,m\\} of a character and of .; \\{ at the start is a character
+aab
+aaab
+ab
+{2}
+aaaaa
+-- case
+step: nl '-bp^a\{2\}b' t.in
+step: nl '-bp^a\{2,\}b' t.in
+step: nl '-bp^a\{1,2\}b' t.in
+step: nl '-bpa\{3\}' t.in
+step: nl '-bp^.\{3\}b' t.in
+step: nl '-bp^.\{2,3\}b' t.in
+step: nl '-bp^.\{9\}' t.in
+step: nl '-bp^.\{1,\}b' t.in
+step: nl '-bp\{2' t.in
+
+== re-errors
+# regexp.h: every error code a pattern without a newline can give (36 needs one)
+a
+-- case
+step: nl '-bp' t.in
+expect: output contains '41 This is the error code'
+step: nl '-bpaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' t.in
+expect: output contains '50 This is the error code'
+step: nl '-bpaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa[b]' t.in
+expect: output contains '50 This is the error code'
+step: nl '-bp[abc' t.in
+expect: output contains '49 This is the error code'
+step: nl '-bp[' t.in
+expect: output contains '49 This is the error code'
+step: nl '-bp\(\(\(\(\(\(\(\(\(\(' t.in
+expect: output contains '43 This is the error code'
+step: nl '-bp\)' t.in
+expect: output contains '42 This is the error code'
+step: nl '-bp\(a\)\)' t.in
+expect: output contains '42 This is the error code'
+step: nl '-bpa\{x\}' t.in
+expect: output contains '16 This is the error code'
+step: nl '-bpa\{300\}' t.in
+expect: output contains '11 This is the error code'
+step: nl '-bpa\{1,2,3\}' t.in
+expect: output contains '44 This is the error code'
+step: nl '-bpa\{1\x' t.in
+expect: output contains '45 This is the error code'
+step: nl '-bpa\{3,2\}' t.in
+expect: output contains '46 This is the error code'
+step: nl '-bp\1' t.in
+expect: output contains '25 This is the error code'
+step: nl '-bp\(a\)\2' t.in
+expect: output is '25 This is the error code\nIllegal Regular Expression\n'
+expect: exit 1

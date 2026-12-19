@@ -1,6 +1,7 @@
 # The cases of the corpus of prof (compare/prof/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/prof.c (V7 prof.c with the s.out of WEGA). Only the messages: a real mon.out needs a program
-# built with the profiling start-up (not yet in the corpus).
+# comes from: src = src/cmd/prof.c (V7 prof.c with the s.out of WEGA). The cases with a
+# program: cc -p builds it (mcrt0.o, the counters of codgen), its run writes mon.out (profil of z8k-emu: a tick every 8333
+# instructions, the same at every run).
 
 == no-aout
 # src: the object file cannot be opened
@@ -27,3 +28,125 @@ expect: output contains 't.in: bad format'
 step: cp /bin/echo e
 step: prof e
 expect: output contains 'No mon.out'
+
+== time
+# src: the symbols by their time, calls and ms/call of the functions compiled with -p
+-- t.c
+static int h(n) { return n * 7 / 3; }
+int f(n) { int i, s = 0; for (i = 0; i < n; i++) s += i * 3 + h(i); return s; }
+int g(n) { int i, s = 0; for (i = 0; i < n; i++) s += f(i % 50); return s; }
+int never() { return 1; }
+main() { int i, s = 0; for (i = 0; i < 20; i++) s += g(200); return 0; }
+-- case
+machine: pids
+step: /bin/cc -p -o t t.c
+step: sh -c ./t
+step: prof t
+expect: output contains '    name %time  cumsecs  #call  ms/call'
+expect: output contains '_f '
+expect: exit 0
+host: rm -f t.o
+
+== by-value
+# src: -l: in the order of the symbols
+-- t.c
+static int h(n) { return n * 7 / 3; }
+int f(n) { int i, s = 0; for (i = 0; i < n; i++) s += i * 3 + h(i); return s; }
+int g(n) { int i, s = 0; for (i = 0; i < n; i++) s += f(i % 50); return s; }
+int never() { return 1; }
+main() { int i, s = 0; for (i = 0; i < 20; i++) s += g(200); return 0; }
+-- case
+machine: pids
+step: /bin/cc -p -o t t.c
+step: sh -c ./t
+step: prof -l t
+expect: exit 0
+host: rm -f t.o
+
+== all-symbols
+# src: -a: the local symbols too (the static h); with -l
+-- t.c
+static int h(n) { return n * 7 / 3; }
+int f(n) { int i, s = 0; for (i = 0; i < n; i++) s += i * 3 + h(i); return s; }
+int g(n) { int i, s = 0; for (i = 0; i < n; i++) s += f(i % 50); return s; }
+int never() { return 1; }
+main() { int i, s = 0; for (i = 0; i < 20; i++) s += g(200); return 0; }
+-- case
+machine: pids
+step: /bin/cc -p -o t t.c
+step: sh -c ./t
+step: prof -a t
+step: prof -a -l t
+expect: exit 0
+host: rm -f t.o
+
+== range
+# src: -v and the numbers -LOW -HIGH are for the plot (#ifdef plot, not in the build): no change of the table
+-- t.c
+static int h(n) { return n * 7 / 3; }
+int f(n) { int i, s = 0; for (i = 0; i < n; i++) s += i * 3 + h(i); return s; }
+int g(n) { int i, s = 0; for (i = 0; i < n; i++) s += f(i % 50); return s; }
+int never() { return 1; }
+main() { int i, s = 0; for (i = 0; i < 20; i++) s += g(200); return 0; }
+-- case
+machine: pids
+step: /bin/cc -p -o t t.c
+step: sh -c ./t
+step: prof -v -10 -50 t
+step: prof -120 t
+step: prof -50 -20 t
+expect: exit 0
+host: rm -f t.o
+
+== a-out
+# src: without a name: a.out
+-- t.c
+static int h(n) { return n * 7 / 3; }
+int f(n) { int i, s = 0; for (i = 0; i < n; i++) s += i * 3 + h(i); return s; }
+int g(n) { int i, s = 0; for (i = 0; i < n; i++) s += f(i % 50); return s; }
+int never() { return 1; }
+main() { int i, s = 0; for (i = 0; i < 20; i++) s += g(200); return 0; }
+-- case
+machine: pids
+step: /bin/cc -p -o t t.c
+step: sh -c ./t
+step: cp t a.out
+step: prof
+expect: exit 0
+host: rm -f t.o
+
+== no-symbols
+# src: a stripped program
+-- t.c
+static int h(n) { return n * 7 / 3; }
+int f(n) { int i, s = 0; for (i = 0; i < n; i++) s += i * 3 + h(i); return s; }
+int g(n) { int i, s = 0; for (i = 0; i < n; i++) s += f(i % 50); return s; }
+int never() { return 1; }
+main() { int i, s = 0; for (i = 0; i < 20; i++) s += g(200); return 0; }
+-- case
+machine: pids
+step: /bin/cc -p -o t t.c
+step: sh -c ./t
+step: /usr/bin/strip t
+step: prof t
+expect: output contains 't: no symbols'
+expect: exit 0
+host: rm -f t.o
+
+== no-time
+# src: a mon.out of zeros; its size of the range counts
+-- t.c
+static int h(n) { return n * 7 / 3; }
+int f(n) { int i, s = 0; for (i = 0; i < n; i++) s += i * 3 + h(i); return s; }
+int g(n) { int i, s = 0; for (i = 0; i < n; i++) s += f(i % 50); return s; }
+int never() { return 1; }
+main() { int i, s = 0; for (i = 0; i < 20; i++) s += g(200); return 0; }
+-- case
+machine: pids
+step: /bin/cc -p -o t t.c
+step: sh -c ./t
+host: dd if=/dev/zero of=mon.out bs=`wc -c < mon.out` count=1 2>/dev/null
+step: prof t
+expect: output contains 'No time accumulated'
+expect: exit 0
+host: rm -f t.o

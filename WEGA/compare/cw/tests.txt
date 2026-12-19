@@ -163,3 +163,292 @@ a\b{c
 .CN
 -- case
 step: cw -t t.in
+
+== parameters
+# src: convcp: .CP and .PC, the words alternately in both fonts: quotes, "" in a word, escapes, the left delimiter
+.CP foo bar baz fin
+.PC foo bar baz fin
+.PC "h<i j" x""y""" z""
+.CP "two words" "and ""quoted"" text" x"y"z
+.PC a\(nob "c\(ctd e" f<g "h<i j"
+.CP
+.PC   "open
+.	CP tab
+'CP quote
+-- case
+step: cw t.in
+step: cw -t t.in
+step: cw -l< -r> t.in
+step: cw -t -l< -r> t.in
+expect: exit 0
+
+== parameters-in-cw
+# src: inside .CW: literal text, with -t the request with the fonts around it (xcp)
+.CW
+text
+.CP foo bar baz fin
+.PC foo bar baz fin
+.CP "two words" "and ""quoted"" text" x"y"z
+.PC a\(nob "c\(ctd e" f<g "h<i j"
+.CP
+.PC   "open
+.	CP tab
+'CP quote
+.CN
+after
+-- case
+step: cw t.in
+step: cw -t t.in
+step: cw -l< -r> t.in
+step: cw -t -l< -r> t.in
+expect: exit 0
+
+== parameters-end
+# src: convcp at the end of the file without a newline: rdbuf ends at EOF
+
+-- case
+host: printf '.CP a b' > f
+host: printf '.PC \"a b' > g
+host: printf '.CW\n.CP a b' > h
+step: cw f
+step: cw g
+step: cw -t h
+expect: exit 0
+
+== dots
+# src: conv: a dot or a quote at the begin of a line, blanks after it, alone, in and out of .CW
+.
+. 	
+'
+.br
+. sp 2
+.ds X a<b c>d\e
+text.with'dots
+.CW
+.
+. 	
+'
+.br
+. sp 2
+'sp
+.ds X a<b c>d\e f
+text.with'dots
+. CN
+.CN
+.Cx
+.CP
+-- case
+step: cw t.in
+step: cw -t t.in
+step: cw -l< -r> t.in
+step: cw -t -l< -r> t.in
+expect: exit 0
+
+== requests-delimited
+# src: convdot, ckdel: a request whose arguments hold the delimiters and, between them, the escape character, blanks, f
+.ds A <a \e b f\(rg> x
+.ds B <open \{ f
+.sp
+closed> .
+.CW
+.ds A <a \e b f\(rg> x
+.CN
+-- case
+step: cw t.in
+step: cw -t t.in
+step: cw -l< -r> t.in
+step: cw -t -l< -r> t.in
+expect: exit 0
+
+== escapes
+# src: convesc: every name of strans (with -t) and trans, unknown names, outside, in .CW and between the delimiters
+\ a\{b\}c\^d\"e\-f\eg\fBh\fP\z
+\(hy\(no\(ct\(fm\(sq\(dg\(<-\(->\(da\(ua\(lh\(zz
+<\ a\{b\}c\^d\"e\-f\eg\fBh\fP\z>
+<\(hy\(no\(ct\(fm\(sq\(dg\(da\(ua\(lh\(zz>
+.CW
+\ a\{b\}c\^d\"e\-f\eg\fBh\fP\z
+\(hy\(no\(ct\(fm\(sq\(dg\(<-\(->\(da\(ua\(lh\(zz
+.CN
+-- case
+step: cw t.in
+step: cw -t t.in
+step: cw -l< -r> t.in
+step: cw -t -l< -r> t.in
+expect: exit 0
+
+== escapes-end
+# src: convesc at the end of the file: after the escape character, after ( and after one letter
+
+-- case
+host: printf 'a\134' > f
+host: printf 'a\134(' > g
+host: printf 'a\134(x' > h
+step: cw f
+step: cw g
+step: cw h
+expect: exit 0
+
+== characters
+# src: the whole table but the letters
+ !"#$%&'()*+,-./0123456789:;<=>?@[]^_`{|}~
+.CW
+ !"#$%&'()*+,-./0123456789:;<=>?@[]^_`{|}~
+fluff if
+\001\010\014\033\177
+.CN
+-- case
+step: cw t.in
+step: cw -t t.in
+expect: exit 0
+
+== delimiters-partial
+# src: isdel: the first character of a delimiter of two without the second; -l and -r empty; an option word empty
+a < b << c > d >> e <<f>g>>
+.CP a<b <<c
+.CD -l -r
+a << b
+.CD -l[[ -r]]
+[[x]y]]
+.CD
+-- case
+step: cw -l<< -r>> t.in
+step: cw -t -l<< -r>> t.in
+step: cw -l -r t.in
+expect: exit 0
+
+== options-in-text
+# src: .CW, .CN and .CD with -d, -f and +t, -t: the message and the .fp at each of them
+.CW -d -f4
+a
+.CW -f5 -t
+.br
+.CN -d -f6
+.CN -d
+.CD -d -f7 -l( -r) +t
+(b)
+.CD -fx - z
+.CW
+.CN -f2 +t
+-- case
+step: cw t.in
+expect: output contains 'font = 4, tflag = 1'
+expect: output contains 'font = 6, tflag = 0'
+expect: output contains 'ldel = (, rdel = ), font = 7, tflag = 1'
+step: cw - -d + t.in
+expect: exit 0
+
+== cut-parameters-in-cw
+# src: the end of the file after every byte of the input of parameters-in-cw; the files are read one after the other
+.CW
+text
+.CP foo bar baz fin
+.PC foo bar baz fin
+.CP "two words" "and ""quoted"" text" x"y"z
+.PC a\(nob "c\(ctd e" f<g "h<i j"
+.CP
+.PC   "open
+.	CP tab
+'CP quote
+.CN
+after
+-- case
+host: i=1; while [ $i -le 171 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: cw p1*
+step: cw -t -l< -r> p1*
+step: cw -t -l<< -r>> p1*
+expect: exit 0
+
+== cut-dots
+# src: the end of the file after every byte of the input of dots; the files are read one after the other
+.
+. 	
+'
+.br
+. sp 2
+.ds X a<b c>d\e
+text.with'dots
+.CW
+.
+. 	
+'
+.br
+. sp 2
+'sp
+.ds X a<b c>d\e f
+text.with'dots
+. CN
+.CN
+.Cx
+.CP
+-- case
+host: i=1; while [ $i -le 126 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: cw p1*
+step: cw -t -l< -r> p1*
+step: cw -t -l<< -r>> p1*
+expect: exit 0
+
+== cut-requests-delimited
+# src: the end of the file after every byte of the input of requests-delimited; the files are read one after the other
+.ds A <a \e b f\(rg> x
+.ds B <open \{ f
+.sp
+closed> .
+.CW
+.ds A <a \e b f\(rg> x
+.CN
+-- case
+host: i=1; while [ $i -le 84 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: cw p1*
+step: cw -t -l< -r> p1*
+step: cw -t -l<< -r>> p1*
+expect: exit 0
+
+== cut-escapes
+# src: the end of the file after every byte of the input of escapes; the files are read one after the other
+\ a\{b\}c\^d\"e\-f\eg\fBh\fP\z
+\(hy\(no\(ct\(fm\(sq\(dg\(<-\(->\(da\(ua\(lh\(zz
+<\ a\{b\}c\^d\"e\-f\eg\fBh\fP\z>
+<\(hy\(no\(ct\(fm\(sq\(dg\(da\(ua\(lh\(zz>
+.CW
+\ a\{b\}c\^d\"e\-f\eg\fBh\fP\z
+\(hy\(no\(ct\(fm\(sq\(dg\(<-\(->\(da\(ua\(lh\(zz
+.CN
+-- case
+host: i=1; while [ $i -le 243 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: cw p1*
+step: cw -t -l< -r> p1*
+step: cw -t -l<< -r>> p1*
+expect: exit 0
+
+== cut-options-in-text
+# src: the end of the file after every byte of the input of options-in-text; the files are read one after the other
+.CW -d -f4
+a
+.CW -f5 -t
+.br
+.CN -d -f6
+.CN -d
+.CD -d -f7 -l( -r) +t
+(b)
+.CD -fx - z
+.CW
+.CN -f2 +t
+-- case
+host: i=1; while [ $i -le 98 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: cw p1*
+step: cw -t -l< -r> p1*
+step: cw -t -l<< -r>> p1*
+expect: exit 0
+
+== escape-request
+# src: ckdel: a request that begins with the escape character while a delimiter of the line before is open: after a dot nothing, after a quote
+# the character with -t
+a <open
+.\x b\y> c
+a <open
+'\x b\y> c
+-- case
+step: cw -l< -r> t.in
+step: cw -t -l< -r> t.in
+expect: exit 0

@@ -125,7 +125,9 @@ Phase B, the cases (against the shipped build):
 
 - [ ] B1 the corpora below 50 % (measured again after A7: `$P8000/tmp/tmp/corpuscov-a8`; percent today). Each function not reached gets a case or a
   recorded reason; one commit per package. Not cchain, scchain (47): the host driver only, the shipped driver is in cc, scc (79)
-  - [ ] B1a text: nl 48, cw 45, deroff 44, prof 21
+  - [x] B1a (2026-12-19) text: nl 48 -> 98, cw 45 -> 87, deroff 44 -> 96, prof 21 -> 98. Not reached: cw: the branches on `incp` and one of
+    convc, dead (KNOWLEDGE.md); deroff: the end of the file and the delimiters in some of the uses of the macro C; nl: the codes that need a
+    newline in the pattern. cut-* cases: the input ended after each byte. Found: two writes outside `line` in deroff (KNOWLEDGE.md)
   - [ ] B1b users on the console: login 28, newgrp 29, passwd 9, gpasswd 11
   - [ ] B1c more 2
   - [ ] B1d mail 49, ex2.13preserve 27 (it mails the owner)
