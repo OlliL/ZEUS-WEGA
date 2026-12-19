@@ -793,9 +793,9 @@ The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
 | PLZ, fits | chmod, clri, sum | the order is the historical one: identical with and without `-H` |
 | not PLZ, proven | ranlib, chkout, clist, codgen/scodgen, cparse/scparse, popt/spopt | more increasing runs of slots than modules (cparse, popt: counted without collisions) |
 | not decidable | cat, echo, echo2, env, gets, kill, link, mkdir, nohup, printenv, sleep, unlink | fewer than two commons of their own |
-| open | ex (v0a: 29 of 282 off in a real build, exbss.c), ex2.13recover (v0p: `_nb`, `_SR` off, exrecbss.c) | increment 172 |
+| PLZ for the most part, the rest not explained | ex (v0a: without exbss.c 12 of 282 commons off, table without the EPU names), ex2.13recover (v0p: without exrecbss.c `_nb` off, table without the name in slot 1861) | increment 172 |
 
-Open (increment 172): ex without exbss.c, ex2.13recover without exrecbss.c (no version of ex has a data module).
+ex and ex2.13recover keep the data modules exbss.c and exrecbss.c, which set the order (owner 2026-12-19); no version of ex has such a module.
 
 A `call` also comes from a callee in another module, because `calr` cannot leave a module. So sputc and aobeg of cparse are a module of
 their own (sym2.c, the name is a guess), and hash, upoff, oalloc belong to sym1.c.

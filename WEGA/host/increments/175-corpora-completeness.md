@@ -2,7 +2,7 @@
 
 ## Status
 
-planned (owner 2026-11-25); not started. Runs at the end of the restoration, before the tag `WEGA_3.1`.
+active since 2026-12-19 (planned by the owner 2026-11-25); no step started. Runs at the end of the restoration, before the tag `WEGA_3.1`.
 
 ## Goal
 

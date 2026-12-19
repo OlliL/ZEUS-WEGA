@@ -2,8 +2,9 @@
 
 ## Status
 
-In work (parked from 166 by the owner 2026-11-29). Every program below is byte-identical in the tree; OPEN means: its
-order still comes from a file that sets the order of its commons (exbss.c, exrecbss.c) instead of `-H` alone.
+done 2026-12-19, with an accepted rest (owner). Every program below is byte-identical in the tree; ACCEPTED means: its
+order comes from a file that sets the order of its commons (exbss.c, exrecbss.c) instead of `-H` alone, and stays so.
+Taken up again only with new evidence (another source of ex, an original of the old assembler).
 
 | Program | State | What remains |
 |---|---|---|
@@ -14,8 +15,8 @@ order still comes from a file that sets the order of its commons (exbss.c, exrec
 | troff | DONE | - |
 | neqn | DONE | - |
 | eqn | DONE | - |
-| ex (edit, vi, view) | OPEN | exbss.c; without it 12 of 282 commons off (real build without -f) |
-| ex2.13recover | OPEN | exrecbss.c; without it 7 bytes off (`_nb`; real build, table without TRACE) |
+| ex (edit, vi, view) | ACCEPTED: data module | exbss.c; without it 12 of 282 commons off (real build without -f) |
+| ex2.13recover | ACCEPTED: data module | exrecbss.c; without it 7 bytes off (`_nb`; real build, table without TRACE) |
 
 ## Goal
 
@@ -122,16 +123,15 @@ The model still shows `_keytbl` in front of `_sp`; the real build has it in plac
 
 As neqn (the same e.y and commons): bss.c gone, `$(PLZ)`.
 
-### ex (edit, vi, view) -- OPEN
+### ex (edit, vi, view) -- ACCEPTED
 
-exbss.c (280 commons) sets the order. Done when exbss.c is gone, `-H` is in the CCV0A rules of ex/Makefile and /bin/ex
-and its links are byte-identical. What is missing: what takes the 8 slots (see "What is established"); no natural
+exbss.c (280 commons) sets the order. Without it `-H` would be in the CCV0A rules of ex/Makefile. Not explained: what takes the 8 slots (see "What is established"); no natural
 cause found.
 
-### ex2.13recover -- OPEN
+### ex2.13recover -- ACCEPTED
 
-exrecbss.c (all 169 commons of exrecover.o) sets the order. 2.9BSD exrecover.c with the WEGA sccsid, ccv0p. What is
-missing: slot 941 taken before `_pkill`, and slot 1861 free for `_ospeed` while troff needs it taken.
+exrecbss.c (all 169 commons of exrecover.o) sets the order. 2.9BSD exrecover.c with the WEGA sccsid, ccv0p. Not
+explained: slot 941 taken before `_pkill`, and slot 1861 free for `_ospeed` while troff needs it taken.
 
 ## What was investigated and what it showed
 
@@ -190,7 +190,7 @@ missing: slot 941 taken before `_pkill`, and slot 1861 free for `_ospeed` while 
   module of one letter was refused by as).
 - Scratch scripts in tmp/tmp (exs/, exr2/, twice/ with the .s of all 43 programs) and the scratch pad of the session.
 
-## Open
+## Not explained (accepted)
 
 What takes the 8 slots of ex and slot 941 of ex2.13recover (and, if they are of the same kind, the slots of EXT, FOR and
 TRACE). The sources, the code of cas, the measurements of as and the documents give no natural cause; a mechanism fitted
@@ -202,3 +202,5 @@ to ex alone would be a fitted switch or a fitted data module.
 - Owner 2026-12-07: neqn keeps bss.c until the order is understood (done 2026-12-12).
 - Owner 2026-12-12: 2.9BSD ex2 (2.13) is the source of ex; ex and ex2.13recover open again (no data module in any version).
 - Owner 2026-12-12: no new switches; one mechanism of the tool that holds for all programs is wanted, no `-HH` ways.
+- Owner 2026-12-19: closed; ex and ex2.13recover keep their data modules (exbss.c, exrecbss.c), no approach is left that is
+  not fitted to ex alone.
