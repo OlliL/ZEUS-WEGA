@@ -103,7 +103,7 @@ expect: output contains 'call find_dev(, tty4, 300)'
 expect: output contains 'L-devices: DIR tty4 tty4 9600'
 expect: output contains 'call connect(/dev/tty4,/dev/tty4,dir,9600)'
 expect: output contains 'connect ends with er=6, fd=-1'
-expect: output contains 'Lock-file unlinked'
+expect: output contains 'call die(6)'
 expect: exit 6
 
 == speed-kept
@@ -111,3 +111,39 @@ expect: exit 6
 -- case
 step: cu -d -s 1200 -l tty4 dir
 expect: output contains 'call connect(/dev/tty4,/dev/tty4,dir,1200)'
+
+# ---- with a peer on the line (machine: line; what it got is in peer.log) ----
+
+== direct
+# man: cu -l LINE dir: the line of L-devices, the terminal raw, ~. ends the connection
+-- peer
+send \r\nlogin:\s
+expect guest\r
+send \r\nhello\r\n$\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp; echo 'DIR tty2 0 9600' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type 'guest\r'
+operator: at '$ ' type '~.\r'
+expect: output contains "Connected"
+expect: output contains "Disconnected"
+
+== dial
+# man: cu TELNO: the number, ended with <. src find_dev: the dialer is the line itself, not the third word of L-devices (quirk)
+-- acu
+expect <
+-- peer
+expect 4711<
+send \r\nlogin:\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp; echo 'ACU tty2 tty3 300' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu 4711
+operator: at 'login: ' type '~.\r'
+expect: file peer.log contains "4711<"

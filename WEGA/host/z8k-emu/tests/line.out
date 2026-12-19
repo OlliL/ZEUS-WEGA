@@ -1,0 +1,23 @@
+isatty 1, /dev/tty2
+answer: 10 "got hello" errno 0 signal 0
+break: 5 "  \0" errno 0 signal 0
+second open: 6 "still" errno 0 signal 0
+copy: 5 "copy" errno 0 signal 0
+modem: 4 "one" errno 0 signal 0
+modem: 6 "got x" errno 0 signal 0
+carrier lost: -1 "" errno 4 signal 1
+again: 0 "" errno 0 signal 0
+write 0
+open -1 errno 4 signal 14
+open with O_NDELAY 0 flags 6
+no carrier: 0 "" errno 0 signal 0
+silent: -1 "" errno 4 signal 14
+silent, O_NDELAY: 0 "" errno 0 signal 0
+peer: 3 "up" errno 0 signal 0
+eof
+new peer: 3 "up" errno 0 signal 0
+hung up: 0 "" errno 0 signal 0
+hup
+/dev/tty: 10 "tty seven" errno 0 signal 0
+interrupt: -1 "" errno 4 signal 2
+leader 3

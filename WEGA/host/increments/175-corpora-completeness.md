@@ -105,7 +105,11 @@ Phase A, the emulator and the runner:
   for the image of a device (`host/z8k-emu/fault.c`, test `tests/fault.c`); the runner ends a step that times out with its children. Tried
   with cp, sort, ed, ex, cc, cat, grep, sum, dd, tar, ar, mkdir, touch. Phase B: the cases of every program that checks its reads and
   writes (as, as2, asz2: diskeror; the messages "No space", "read error", "write error")
-- [ ] A5 a serial line with a peer (uucico, remote, cu, ct; owner 2026-12-19: part of 175, no longer after it)
+- [x] A5 (2026-12-19) a serial line with a peer: `machine: line NAME SCRIPT [modem]` (`host/z8k-emu/line.c`, `models/line.py`, test
+  `tests/line.c`); carrier, SIGHUP, /dev/tty of a process group. The peer is a script or a second WEGA. New cases: remote connect, getfile,
+  putfile; cu direct, dial; ct login (getty and login on the line); uucico call (a file sent to the uucico of a second WEGA). Phase B: the
+  rest of the four (the other direction, the failures: no carrier, a lost line, bad login, sequence; ~%put, ~%take, ~!; ct -h, -w), uusetty
+  with the direct lines of uucico (it waits for init: GET.ttyN), getfile, putfile, local on a line, login, write, wall at a second terminal
 - [ ] A6 the rest of the list below: the directory read at each read, the kernel counters of timex, links of directories, /dev/lp, /dev/cat; the
   runner: the mode of a case directory
 - [ ] A7 ptrace (adb), last
@@ -122,7 +126,7 @@ Phase B, the cases (against the shipped build):
 ## Missing features (the list of step 3)
 
 The tables say what was missing when they were entered. Built since (A1, 2026-12-19): chroot, the append flag, mdmctl, profil, the
-calls in the table of the inventory; their cases are phase B.
+calls in the table of the inventory; A5: the serial line); their cases are phase B.
 
 ### login (entered 2026-11-25, owner)
 

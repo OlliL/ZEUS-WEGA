@@ -1,7 +1,8 @@
 """Corpus of remote (host/recon/corpusrun.py): the original /bin/remote against the build (src/cmd/remote/remote.c: remote.c
 of ZEUS set back to 2.8, ccvm and libc), on the cases of compare/remote/tests.txt (host/recon/casefile.py): the line
 database /usr/spool/uucp/remotelines (a file of the layer over the tree, made by the case) without the system asked
-for, with a line that cannot be parsed, empty. A connection itself needs a second system on a line: not in the corpus."""
+for, with a line that cannot be parsed, empty; a connection over a line with a peer (machine: line), also a second WEGA on which
+getfile and putfile run."""
 import os
 import sys
 

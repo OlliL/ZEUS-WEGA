@@ -38,12 +38,13 @@ static void devtab_line(const char *s, int *last)
 static void devtab_backend(const char *name, const char *back)
 {
 	char m[sizeof devent[0].model], *q;
-	int ex = 0, con = 0, i;
+	int ex = 0, con = 0, mdm = 0, i;
 	snprintf(m, sizeof m, "%s", back);
 	for (;;) {	/* the options at the end */
 		q = strrchr(m, ' ');
 		if (q && !strcmp(q + 1, "excl")) { ex = 1; *q = 0; }
 		else if (q && !strcmp(q + 1, "console")) { con = 1; *q = 0; }
+		else if (q && !strcmp(q + 1, "modem")) { mdm = 1; *q = 0; }
 		else break;
 	}
 	for (i = 0; i < ndevname; i++)
@@ -52,6 +53,7 @@ static void devtab_backend(const char *name, const char *back)
 			snprintf(e->model, sizeof e->model, "%s", m);
 			e->excl = ex;
 			e->needcon = con;
+			e->modem = mdm;
 		}
 }
 

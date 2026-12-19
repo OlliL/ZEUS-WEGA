@@ -76,6 +76,9 @@ the caller: the modes of the files are not in the keys of the store.
                         the guest processes of the run (z8k-emu ktab.c)
                       device NAME BACKEND [excl] [console]: a device of /dev with a backend of z8k-emu (image:FILE of
                         the case directory, host:PATH, proc:CMD, console)
+                      line NAME SCRIPT [modem]: the serial line NAME (tty0, tty2 .. tty7) with a peer at its other end, as SCRIPT (a file of
+                        the case) says: expect, send, hangup, a second WEGA ... (z8k-emu models/line.py); SCRIPT.log
+                        has what the programs sent; modem: the peer is the carrier (z8k-emu line.c); SCRIPT none: nobody there
                       drive N FILE [ro], ud, eprom FILE TYPE ...: the floppy drives and the 8-bit part (machine_text)
   variant: N=V ...    the case runs once per variant line with that environment (default: once, none)
   expect: exit N | output contains TEXT | output is TEXT (the whole output of the last step, \n a newline) | file PATH contains TEXT (escapes as there) | file PATH same-as in/FILE|PATH | missing PATH
@@ -197,6 +200,7 @@ MACHINE = {
     'space': (r'\S+ \d+( \d+)?$', (0,)),		# space DIR BLOCKS [INODES]
     'bad': (r'\S+ \d+( write)?$', (0, 1)),		# bad FILE BLOCK [write]
     'device': (r'\S+ \S+:?.*$', (0,)),		# device NAME BACKEND [excl] [console]
+    'line': (r'tty[02-7] \S+( modem)?$', (0,)),	# line NAME SCRIPT [modem]
     'drive': (r'[0-3] \S+( ro)?$', (0,)),		# drive N FILE [ro]
     'ud': (r'$', ()),				# ud
     'eprom': (r'\S+ \S+( \S+)*$', ()),		# eprom FILE TYPE [board=N] [short] [busy=S]
@@ -775,6 +779,7 @@ def _read_rootlog(p, paths):
 
 DEVTAB = os.path.join(REPO, 'host', 'z8k-emu', 'devtab.wega')
 UD8 = os.path.join(REPO, 'host', 'z8k-emu', 'models', 'ud8.py')
+LINE = os.path.join(REPO, 'host', 'z8k-emu', 'models', 'line.py')
 
 
 def script_shell(prog, rd, overlay):
@@ -829,6 +834,9 @@ def machine_text(cfg, case, rd, md):
             kind, _, arg = ws[2].partition(':')
             back = '%s:%s' % (kind, os.path.join(rd, arg)) if kind == 'image' else ws[2]
             out.append(' '.join(['device', ws[1], back] + ws[3:]))
+        elif k == 'line':
+            peer = ws[2] if ws[2] == 'none' else '%s %s %s %s' % (sys.executable, LINE, shlex.quote(os.path.join(rd, ws[2])), shlex.quote(md))
+            out.append(' '.join(['device', ws[1], 'line:' + peer] + ws[3:]))
         elif k == 'drive':
             n = int(ws[1])
             img = rd + '.drive%d' % n
@@ -1461,8 +1469,8 @@ def runner_key():
 
 
 def model_key(case):
-    """the model of /dev/ud (ud8.py) is part of a case that names a device: a change of it makes those results stale"""
-    return [sha1file(UD8)] if mline(case, 'ud') is not None and os.path.exists(UD8) else []
+    """the models of /dev/ud (ud8.py) and of a line (line.py) are part of a case that has one: a change makes those results stale"""
+    return [sha1file(m) for k, m in (('ud', UD8), ('line', LINE)) if mline(case, k) is not None and os.path.exists(m)]
 
 
 def main():

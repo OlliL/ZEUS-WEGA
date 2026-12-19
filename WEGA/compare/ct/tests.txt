@@ -61,3 +61,30 @@ expect: output contains 'No 1200 baud dialers on this system'
 -- case
 step: ct -h -v -w5 5551234
 expect: output contains 'No 300 baud dialers on this system'
+
+# ---- with a terminal on the line (machine: line; what it got is in peer.log) ----
+
+== login
+# man: ct dials, starts getty on the line and waits for its end: the login of a user at the terminal
+-- acu
+expect 4711
+-- peer
+timeout 60
+expect login:
+send nobody\r
+timeout 20
+expect ssword:
+send secret\r
+expect login:\s
+hangup
+-- case
+machine: user 0 0
+machine: time 436000000
+machine: pids
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; echo 'ACU tty2 tty3 300' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: ct -v 4711
+expect: exit 0
+expect: output contains "Disconnected"
+expect: file peer.log contains "ogin incorrect"

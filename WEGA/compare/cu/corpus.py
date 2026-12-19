@@ -14,5 +14,15 @@ CANDIDATES = {'wega': 'src/cmd/cu'}
 TIMEOUT = 60
 
 
+def after_step(argv, rc, out, err, rd):
+    """-d: the process that ends and its child that removes the lock file write to stderr at the same time, a character at a time:
+    of what comes after the last call of die only the characters are compared, not their order"""
+    i = err.rfind('call die(')
+    i = err.find('\n', i) + 1 if i >= 0 else 0
+    if '-d' in argv and i:
+        err = err[:i] + ''.join(sorted(err[i:])).strip() + '\n'
+    return out, err
+
+
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'cu')

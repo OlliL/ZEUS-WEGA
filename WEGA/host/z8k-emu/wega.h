@@ -60,7 +60,7 @@ typedef struct Dir {
 } Dir;
 typedef struct { int ent; char g[1024]; char h[1200]; } Mnt;
 typedef struct { char name[64]; int ent; } DevName;
-typedef struct { char type; unsigned mode, uid, gid, major, minor, ino, nlink; char model[1200]; int excl, needcon, opens; } DevEnt;
+typedef struct { char type; unsigned mode, uid, gid, major, minor, ino, nlink; char model[1200]; int excl, needcon, opens, modem; } DevEnt;
 
 #define SG_CODE 1
 #define SG_DATA 2
@@ -211,9 +211,33 @@ int fault_new(const char *hp);
 int fault_space(void);
 
 /* tty.c: the console with its line discipline ("console tty") */
-int tty_read(uint8_t *buf, int n);
-int tty_write(const uint8_t *buf, int n);
-int tty_ioctl(Z8K *c, unsigned cmd, Ad p);
+int tty_read(int l, uint8_t *buf, int n, int ndelay);	/* l: a line, -1 the console */
+int tty_write(int l, const uint8_t *buf, int n);
+int tty_ioctl(Z8K *c, int l, unsigned cmd, Ad p);
+void tty_lock(int l);
+void tty_unlock(void);
+void tty_first(void);
+void tty_carrier(int there);
+int tty_opened(int pgrp);
+void tty_release(void);
+int tty_gone(int l);
+int tty_dropped(int l);
+
+/* line.c: the serial lines with a peer */
+void line_start(const char *argv0);
+int line_open(int l, const char *cmd, int mode);
+int line_of(int fd);
+int line_fd(int l, int wr);
+int line_ctty(void);
+void line_newpgrp(void);
+void line_dup(int from, int to);
+void line_close(int fd);
+void line_exit(void);
+void line_drop(int l);
+int line_key(int l, int ms, uint8_t *ch);
+void line_send(int l, const uint8_t *b, int n);
+uint32_t line_modem(void);
+void run_alive_peer(void);
 
 int run_pids(void);
 void run_alive(void);
@@ -238,6 +262,7 @@ int kcall(Z8K *c, unsigned n);
 long guest_time(void);
 void kc_exec(const char *path);
 void kc_fork(void);
+int kc_pgrp(void);
 void kc_count(int n);
 void kc_exit(int st);
 void kc_prof_reset(Z8K *c);

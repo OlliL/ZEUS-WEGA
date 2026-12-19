@@ -20,3 +20,61 @@ step: remote WEGA_A
 -- case
 host: printf 'WEGA_A\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
 step: remote WEGA_A
+
+# ---- with a peer on the line (machine: line; what it got is in peer.log) ----
+
+== connect
+# src main, try, xlucent: the newline to wake the other system, the bytes both ways; the quit character (FS, \034): "logout"
+-- peer
+expect \n
+send \r\nWEGA login:\s
+expect guest\r
+send \r\nhello\r\n$\s
+expect logout\n
+-- case
+machine: console tty
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'login: ' type 'guest\r'
+operator: at '$ ' type '\034'
+expect: output contains "hello"
+expect: file peer.log contains "guest"
+
+== getfile
+# src send, sendrec: the peer is a second WEGA; getfile there fetches a file of this system
+-- text
+A file of this system.
+It has two lines.
+-- peer
+expect \n
+system two /bin/sh
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: mkdir two; printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at '$ ' type 'getfile text; echo d\\one\n'
+operator: at 'done'
+operator: at '$ ' type '\034'
+expect: file two/text contains "two lines"
+
+== putfile
+# src load, getname, getrec: putfile of the second WEGA sends a file, here it is new
+-- two/text
+A file of the other system.
+It has two lines.
+-- peer
+expect \n
+system two /bin/sh
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at '$ ' type 'putfile text; echo d\\one\n'
+operator: at 'done'
+operator: at '$ ' type '\034'
+expect: file text contains "two lines"

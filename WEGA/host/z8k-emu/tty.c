@@ -9,6 +9,9 @@
  *  - no delays (the fill characters of OFILL are there), no stop and start of the output (^S, ^Q are taken out of the input).
  * At the end of the typed text (the runner has closed it) a read gives 0, the end of the file; a real terminal would wait.
  *
+ * The lines with a peer (line.c) have the same discipline; their state is in tty.N (N the minor), and with a carrier that is gone
+ * a read gives 0 and a write writes nothing.
+ *
  * The state (the modes, the queues, the column) lies in the file tty of the run directory, for every process and later step; it is
  * locked only while it is changed, not while a read waits. */
 #include <fcntl.h>
@@ -71,11 +74,13 @@ typedef struct {
 	unsigned iflag, oflag, cflag, lflag, line;
 	uint8_t cc[8];
 	int col, esc, nraw, ncan, excl;
+	int carr, pgrp;		/* a line: the carrier, the process group (of the host) */
 	uint8_t raw[HOG + 1], can[HOG + 1];
 } Tty;
 
 static Tty t;
 static int lockfd = -1;
+static int cur = -1;		/* the terminal t is of: a line, -1 the console */
 static uint8_t out[8192];
 static int nout;
 
@@ -91,11 +96,13 @@ static void ttinit(void)	/* ttinit, then the open of the sio */
 	memcpy(t.cc, cc, 8);
 }
 
-static void lock(void)
+static void lock(int l)
 {
-	char f[1300];
-	if (!t.magic) ttinit();
-	if (!run_file("tty", f, sizeof f) || (lockfd = open(f, O_RDWR | O_CREAT | O_CLOEXEC, 0644)) < 0) return;
+	char f[1300], nm[16];
+	snprintf(nm, sizeof nm, l < 0 ? "tty" : "tty.%d", l);
+	if (!t.magic || l != cur) ttinit();
+	cur = l;
+	if (!run_file(nm, f, sizeof f) || (lockfd = open(f, O_RDWR | O_CREAT | O_CLOEXEC, 0644)) < 0) return;
 	flock(lockfd, LOCK_EX);
 	if (pread(lockfd, &t, sizeof t, 0) != sizeof t || t.magic != 0x747479) ttinit();
 }
@@ -103,6 +110,17 @@ static void lock(void)
 static void unlock(void)	/* the echo out, the state back */
 {
 	int k = 0, n;
+	if (cur >= 0) {		/* a line: the state first, a peer that does not read yet holds nobody else up */
+		if (lockfd >= 0) {
+			if (pwrite(lockfd, &t, sizeof t, 0) < 0) { /* nothing */ }
+			close(lockfd);
+			lockfd = -1;
+		}
+		n = nout;
+		nout = 0;
+		if (n) line_send(cur, out, n);
+		return;
+	}
 	while (k < nout && ((n = write(con_fd(1), out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
 	nout = 0;
 	if (lockfd < 0) return;
@@ -113,7 +131,7 @@ static void unlock(void)	/* the echo out, the state back */
 
 static void oput(int c)
 {
-	if (nout == sizeof out) {
+	if (nout == sizeof out && cur < 0) {
 		int k = 0, n;
 		while (k < nout && ((n = write(con_fd(1), out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
 		nout = 0;
@@ -286,7 +304,7 @@ static void canon(void)		/* a line of the raw queue into the canonical one */
 	t.nraw -= i;
 }
 
-static int key(int ms, uint8_t *ch)	/* 1: a character; 0: the end of the text; -1: none in ms; -errno */
+static int con_key(int ms, uint8_t *ch)
 {
 	struct pollfd p = { con_fd(0), POLLIN, 0 };
 	int n;
@@ -299,13 +317,19 @@ static int key(int ms, uint8_t *ch)	/* 1: a character; 0: the end of the text; -
 	return n < 0 ? -errno : n;
 }
 
-int tty_read(uint8_t *buf, int n)	/* ttread: the count or -errno */
+static int key(int l, int ms, uint8_t *ch)	/* 1: a character; 0: the end of the text; -1000: none in ms; -2000: no carrier; -errno */
+{
+	if (l >= 0) return line_key(l, ms, ch);
+	return con_key(ms, ch);
+}
+
+int tty_read(int l, uint8_t *buf, int n, int ndelay)	/* ttread: the count or -errno */
 {
 	uint8_t ch;
 	int r, k, sig = 0, canonical, vmin, vtime, have;
 	if (n <= 0) return 0;
 	for (;;) {
-		lock();
+		lock(l);
 		canonical = (t.lflag & L_ICANON) != 0;
 		vmin = t.cc[VEOF];
 		vtime = t.cc[VEOL] * 100;
@@ -322,9 +346,10 @@ int tty_read(uint8_t *buf, int n)	/* ttread: the count or -errno */
 			return k;
 		}
 		unlock();
-		r = key(canonical ? -1 : vmin == 0 ? vtime : have && vtime ? vtime : -1, &ch);
+		if (ndelay || (l >= 0 && !t.carr)) return 0;	/* FNDELAY: canon is not called */
+		r = key(l, canonical ? -1 : vmin == 0 ? vtime : have && vtime ? vtime : -1, &ch);
 		if (r == -1000 || r == 0) {	/* the time is over, or nobody types any more: what there is */
-			lock();
+			lock(l);
 			if (canonical) canon();
 			else { memcpy(t.can, t.raw, t.ncan = t.nraw); t.nraw = 0; }
 			k = t.ncan;
@@ -332,27 +357,91 @@ int tty_read(uint8_t *buf, int n)	/* ttread: the count or -errno */
 			if (!k) return 0;
 			continue;
 		}
+		if (r == -2000) return sig_any ? -EINTR : 0;
 		if (r < 0) return r;
-		lock();
+		lock(l);
 		k = ttin(ch, &sig);
 		if (k == IN_DELIM) canon();
 		r = k == IN_DELIM && t.ncan == 0;	/* ^D alone: the end of the file */
 		unlock();
 		if (r) return 0;
 		if (k == IN_SIG) {
-			kill(0, sig_host(sig));	/* the process group of the terminal: that of the step */
+			if (l < 0) kill(0, sig_host(sig));	/* the process group of the terminal: that of the step */
+			else if (t.pgrp) kill(-t.pgrp, sig_host(sig));
 			if (sig_any) return -EINTR;
 		}
 	}
 }
 
-int tty_write(const uint8_t *buf, int n)
+int tty_write(int l, const uint8_t *buf, int n)
 {
-	int i;
-	lock();
-	for (i = 0; i < n; i++) xput(buf[i]);
-	unlock();
+	int i, k, done = 0;
+	do {		/* a line: in pieces, the buffer is sent when the state is free */
+		lock(l);
+		if (l >= 0 && !t.carr) { unlock(); return done; }
+		k = l >= 0 && n - done > 512 ? 512 : n - done;
+		for (i = 0; i < k; i++) xput(buf[done + i]);
+		unlock();
+		done += k;
+	} while (done < n);
 	return n;
+}
+
+/* ------------------------------------------------------------ for line.c (the state locked by tty_lock) */
+
+void tty_lock(int l) { lock(l); }
+void tty_unlock(void) { unlock(); }
+
+static void clocal(void)	/* siok.c: CLOCAL is not the program's, it follows the modem mask */
+{
+	if (line_modem() >> cur & 1) t.cflag &= ~C_CLOCAL; else t.cflag |= C_CLOCAL;
+}
+
+void tty_first(void)	/* the first open: ttinit; XCLUSE and the group stay, as in the kernel */
+{
+	int x = t.excl, g = t.pgrp;
+	ttinit();
+	t.excl = x;
+	t.pgrp = g;
+	clocal();
+}
+
+void tty_carrier(int there) { t.carr = there || (t.cflag & C_CLOCAL); }
+
+int tty_opened(int pgrp)	/* ttopen: 0, 1 no carrier yet, -errno; pgrp: 2 when the line has it now as its group */
+{
+	if (!pgrp) return t.excl ? -EACCES : !t.carr;
+	if (t.pgrp && t.pgrp != pgrp && kill(-t.pgrp, 0) == 0) return 0;
+	t.pgrp = pgrp;
+	return 2;
+}
+
+void tty_release(void) { t.pgrp = 0; }
+
+static void hangup(void)	/* the carrier is gone: SIGHUP to the group, the queues empty */
+{
+	if (t.carr && t.pgrp) kill(-t.pgrp, SIGHUP);
+	t.carr = 0;
+	flush_in();
+}
+
+int tty_gone(int l)	/* the peer has ended: 1 when that is the carrier */
+{
+	int r;
+	lock(l);
+	r = !(t.cflag & C_CLOCAL);
+	if (r) hangup();
+	unlock();
+	return r;
+}
+
+int tty_dropped(int l)
+{
+	int r;
+	lock(l);
+	r = !t.carr;
+	unlock();
+	return r;
 }
 
 static unsigned g2(const uint8_t *p) { return p[0] << 8 | p[1]; }
@@ -373,12 +462,12 @@ static void lflag(unsigned l)	/* ttioctl LDCHG: ICANON changed: what is in the q
 	t.lflag = l;
 }
 
-int tty_ioctl(Z8K *c, unsigned cmd, Ad p)	/* ttiocom; 0 or -errno */
+int tty_ioctl(Z8K *c, int l, unsigned cmd, Ad p)	/* ttiocom; 0 or -errno */
 {
 	uint8_t b[18] = { 0 };
 	unsigned f, ifl;
 	int e = 0, arg = c->segmode ? p.off : p.off;
-	lock();
+	lock(l);
 	switch (cmd) {
 	case 'T' << 8 | 4: flush_in();	/* TCSETAF; fall through */
 	case 'T' << 8 | 2: case 'T' << 8 | 3:	/* TCSETA, TCSETAW */
@@ -393,7 +482,7 @@ int tty_ioctl(Z8K *c, unsigned cmd, Ad p)	/* ttiocom; 0 or -errno */
 		memcpy(b + 9, t.cc, 8);
 		gwrite(c, p, b, 18);
 		break;
-	case 'T' << 8 | 5: break;	/* TCSBRK */
+	case 'T' << 8 | 5: if (l >= 0 && !arg) oput(0); break;	/* TCSBRK: the peer gets a break as the character 0 */
 	case 'T' << 8 | 6: if (arg < 0 || arg > 3) e = EINVAL; break;	/* TCXONC */
 	case 'T' << 8 | 7:	/* TCFLSH */
 		if (arg < 0 || arg > 2) e = EINVAL;
@@ -480,6 +569,15 @@ int tty_ioctl(Z8K *c, unsigned cmd, Ad p)	/* ttiocom; 0 or -errno */
 		gwrite(c, p, b, 6);
 		break;
 	default: e = EINVAL;
+	}
+	if (l >= 0) {
+		clocal();
+		if (!e && !(t.cflag & C_CBAUD) && t.carr) {	/* sioparam: the speed 0 hangs up, CLOCAL or not */
+			hangup();
+			unlock();
+			line_drop(l);
+			return 0;
+		}
 	}
 	unlock();
 	return -e;

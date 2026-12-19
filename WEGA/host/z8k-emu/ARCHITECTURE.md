@@ -62,7 +62,7 @@ The layers, from the guest's system call down to the host:
   1 namespace      dev.c: special files (32-byte records), devfs (the machine's /dev)
   2 switch         devsw.c: bdevsw, cdevsw by major (conf.c)
   3 drivers        drv_md.c, drv_fd.c, drv_ud.c, drv_mm.c, drv_sio.c (and sy), drv_lp.c
-  4 backends       backend.c: image:, host:, proc: (a model program), console
+  4 backends       backend.c: image:, host:, proc: (a model program), console; line.c: line: (a serial line)
   5 machine        the kernel's memory (the image), ktab.c (the live process table)
   6 run directory  run.c: Z8K_MACHINE, the file machine, alive
   ------------------------------------------------------------------------------------------
@@ -85,11 +85,14 @@ The layers, from the guest's system call down to the host:
 | `devsw.c` | the switch tables | `conf.c` |
 | `drv_*.c` | one driver each | `dev/md.c`, `fd.c`, `ud.c`, `mem.c`, `siok.c`, `tty.c`, `lp.c` |
 | `backend.c` | what a driver opens | |
+| `tty.c` | the line discipline of the console and of the lines | `dev/tty.c`, `tt0.c` |
+| `line.c` | the serial lines with a peer: carrier, process group, controlling terminal | `dev/siok.c`, `sys.c`, `sys1.c` (exit) |
 | `ktab.c` | the guest processes in the kernel's proc table | `slp.c`, `sys1.c` |
 | `run.c` | the run directory | |
 | `devtab.wega`, `devtab_gen.c` | WEGA's /dev of the installation, built in | the /dev section of CONTENTS of the floppy root1 |
 | `host.c`, `host.h` | the differences of the hosts | |
 | `models/ud8.py` | the 8-bit part of the P8000 (a `proc:` backend) | the U880 side |
+| `models/line.py` | the peer of a serial line: a script, or a second WEGA | |
 
 Host tools beside it (Python): `host/tools/mkmachine.py` (the machine's memory from a description),
 `host/tools/mklayout.py` and `kernel_layout.json` (the layouts of the kernel's structures, measured with sccvk),

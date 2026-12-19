@@ -130,6 +130,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		tmplog("exit %d", i & 0xFF);
 		kc_exit(i & 0xFF);
 		ktab_exit();
+		line_exit();
 		exit(i & 0xFF);
 	case 2: {	/* fork */
 		int ng = 0;
@@ -167,7 +168,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 				return sc_err(c, e);
 			}
 			k = dev_rw(i, 0, buf, j);	/* a device whose driver reads itself (md) */
-			if (k == -2 && run_tty() && con_is(i)) k = tty_read(buf, j);
+			if (k == -2 && run_tty() && con_is(i)) k = tty_read(-1, buf, j, 0);
 			if (k == -2) k = read(conhost(i, 0), buf, j);
 			else if (k < 0) { errno = -k; k = -1; }
 		}
@@ -185,7 +186,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			return sc_err(c, e);
 		}
 		k = dev_rw(i, 1, buf, j);
-		if (k == -2 && run_tty() && con_is(i)) k = tty_write(buf, j);
+		if (k == -2 && run_tty() && con_is(i)) k = tty_write(-1, buf, j);
 		if (k == -2) k = write(conhost(i, 1), buf, j);
 		else if (k < 0) { errno = -k; k = -1; }
 		kc_count(k);

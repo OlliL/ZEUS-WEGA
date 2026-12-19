@@ -1,4 +1,4 @@
-/* drv_sio.c - sio, the terminals (src/uts/dev/siok.c, tty.c), and sy, /dev/tty (sys.c): today the console only (minor 1):
+/* drv_sio.c - sio, the terminals (src/uts/dev/siok.c, tty.c), and sy, /dev/tty (sys.c): the lines with a peer (line.c) and the console (minor 1):
  * with "console" and "console keep" the minimal terminal (its tty ioctls keep the settings, it does not act on them), with "console tty"
  * the one of tty.c. */
 #include "wega.h"
@@ -55,11 +55,11 @@ static void con_save(void)
 
 static int sio_ioctl(Z8K *c, int e, int fd, unsigned cmd, Ad p)
 {
-	(void)fd;
+	if (line_of(fd) >= 0) return tty_ioctl(c, line_of(fd), cmd, p);
 	if (strcmp(devent[e].model, "console"))	/* the console, and /dev/tty as it */
 		return -ENOTTY;
 	if (run_tty())
-		return tty_ioctl(c, cmd, p);
+		return tty_ioctl(c, -1, cmd, p);
 	con_load();
 	switch (cmd) {
 	case ('t' << 8) | 8: gwrite(c, p, con_sgtty, 6); return 0;			/* TIOCGETP */
@@ -74,5 +74,34 @@ static int sio_ioctl(Z8K *c, int e, int fd, unsigned cmd, Ad p)
 	return -EINVAL;
 }
 
-const Driver drv_sio = { "sio", backend_open, backend_close, sio_ioctl, NULL };
-const Driver drv_sy = { "sy", backend_open, backend_close, sio_ioctl, NULL };
+static int sio_open(int e, int mode)	/* a line with a peer (line.c), or the backend */
+{
+	if (strncmp(devent[e].model, "line:", 5)) return backend_open(e, mode);
+	return line_open(devent[e].minor, devent[e].model + 5, mode);
+}
+
+static int sy_open(int e, int mode)	/* the controlling terminal: a line, or the console */
+{
+	int l = line_ctty();
+	if (l < 0) return backend_open(e, mode);
+	return line_open(l, "none", mode);	/* it is open, or its last close was a hang up */
+}
+
+static void sio_close(int e, int fd)
+{
+	if (line_of(fd) >= 0) line_close(fd);
+	else backend_close(e, fd);
+}
+
+static int sio_rw(int e, int fd, int wr, uint8_t *buf, int n)
+{
+	int l = line_of(fd), fl;
+	(void)e;
+	if (l < 0) return -2;	/* the console: sys.c */
+	fl = fcntl(fd, F_GETFL);
+	if ((fl & O_ACCMODE) == (wr ? O_RDONLY : O_WRONLY)) return -EBADF;
+	return wr ? tty_write(l, buf, n) : tty_read(l, buf, n, fl & O_NONBLOCK);
+}
+
+const Driver drv_sio = { "sio", sio_open, sio_close, sio_ioctl, sio_rw };
+const Driver drv_sy = { "sy", sy_open, sio_close, sio_ioctl, sio_rw };

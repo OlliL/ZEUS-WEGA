@@ -1,8 +1,7 @@
 """Corpus of uucico (host/recon/corpusrun.py): the original /usr/lib/uucp/uucico against the build (src/cmd/uucp: 3BSD
 cico.c and the uucp modules with the changes of WEGA, shipped cc, /lib/libc.a), at its place in the tree (INSTALLED), on
-the cases of compare/uucico/tests.txt (host/recon/casefile.py). uucico has no modem here: the cases are the flags, the
-status check of a system and the lock/exit paths of a master call without a device.
-Not in the corpus: a real call (device, modem), the slave handshake on a line (-r0 reads the line), -x (the debug lines hold pids)."""
+the cases of compare/uucico/tests.txt (host/recon/casefile.py). The cases are the flags, the status check of a system, and a call
+over a line to the uucico of a second WEGA (machine: line). Not in the corpus yet: the slave as the program tested, -x."""
 import os
 import sys
 

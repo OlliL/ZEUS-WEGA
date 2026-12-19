@@ -1,5 +1,5 @@
 # The cases of the corpus of uucico (compare/uucico/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/uucp/cico.c and the modules. No device here, so only the paths of a master without a call.
+# src/cmd/uucp/cico.c and the modules. First the paths of a master without a call.
 
 == unknown-flag
 # src: an unknown flag: "unknown flag -z" on stdout, then the master loop (-r1; without it the slave reads the line)
@@ -11,3 +11,27 @@ expect: output contains "unknown flag -z"
 # src: -s with a system not in L.sys: gnsys finds none, nothing is called
 -- case
 step: /usr/lib/uucp/uucico -r1 -snosuchsys
+
+# ---- a call: a line with a peer (machine: line; what it got is in peer.log), a dialer ----
+
+== call
+# src: the whole of a call by a dialer: the number, the login (L.sys), the handshake, the packet protocol, the file of a request of
+# uucp; the other end is the uucico of a second WEGA (two)
+-- two/machine
+user 0 0
+time 600000000
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cd $Z8K_OVERLAY; mkdir -p usr/lib/uucp usr/spool/uucp/uucppublic; echo 'ACU tty2 tty3 300' > usr/lib/uucp/L-devices; echo 'K1840 Any ACU 300 4711 login: uucp' > usr/lib/uucp/L.sys; echo 'A file for the other system.' > usr/spool/uucp/uucppublic/file
+host: mkdir -p two/root/usr/spool/uucp/uucppublic; chmod 777 two/root/usr/spool/uucp two/root/usr/spool/uucp/uucppublic
+step: /bin/uucp -r /usr/spool/uucp/uucppublic/file K1840!/usr/spool/uucp/uucppublic/copy
+step: /usr/lib/uucp/uucico -r1 -sK1840
+expect: exit 0
+expect: file two/root/usr/spool/uucp/uucppublic/copy contains "other system"

@@ -68,6 +68,20 @@ static void set_time(long t)
 	own_delta = t - (long)time(NULL);
 }
 
+int kc_pgrp(void) { return pgrp; }	/* the group set by setpgrp, 0 none */
+
+uint32_t line_modem(void)	/* the modem mask: set by mdmctl, else the lines with the option "modem" */
+{
+	char b[32];
+	int i;
+	uint32_t m = 0;
+	if (state_get("modem", b, sizeof b)) return strtoul(b, NULL, 16);
+	if (own_mdm) return own_mdm;
+	for (i = 0; i < ndevent; i++)
+		if (devent[i].type == 'c' && devent[i].major == 8 && devent[i].modem) m |= 1u << devent[i].minor;
+	return m;
+}
+
 /* ------------------------------------------------------------ accounting (acct.c) */
 
 static unsigned compress_(unsigned long t)
@@ -103,6 +117,7 @@ void kc_exit(int st)
 	uint8_t r[32] = { 0 };
 	int fd, tty = run_console() ? 8 << 8 | 1 : 0xFFFF;	/* console: c 8 1; NODEV */
 	unsigned uid = um_on ? um_ruid : getuid(), gid = um_on ? um_rgid : getgid(), io = compress_(kc_io);
+	if (line_ctty() >= 0) tty = 8 << 8 | line_ctty();
 	if (!state_get("acct", f, sizeof f)) {
 		if (run_active() || !*own_acct) return;
 		snprintf(f, sizeof f, "%s", own_acct);
@@ -245,7 +260,7 @@ int kcall(Z8K *c, unsigned n)	/* -2: not one of these */
 		set_time((int32_t)t);
 		return sc_ok(c, c->r[4]); }
 	case 39:	/* setpgrp (1), getpgrp (0): the group of the model; signals of the runner reach the process as before */
-		if (a_int(&a)) { pgrp = gpid(getpid()); ktab_pgrp(pgrp); }
+		if (a_int(&a)) { pgrp = gpid(getpid()); ktab_pgrp(pgrp); line_newpgrp(); }
 		return sc_ok(c, pgrp ? pgrp : ktab_getpgrp());
 	case 44:	/* profil(buffer, size, offset, scale) */
 		p = a_ptr(&a);
@@ -286,7 +301,7 @@ int kcall(Z8K *c, unsigned n)	/* -2: not one of these */
 		p = a_ptr(&a);
 		major = (int16_t)a_int(&a);
 		if (major != 8) return sc_err(c, ENODEV);	/* no board of that major */
-		if (state_get("modem", b, sizeof b)) own_mdm = strtoul(b, NULL, 16);
+		own_mdm = line_modem();
 		if (req == 0x7413) gputl(c, p, own_mdm);
 		else if (req == 0x7414) {
 			own_mdm = ((uint32_t)gw(c, p) << 16 | gw(c, (Ad){ p.seg, p.off + 2 })) & 0xFF;

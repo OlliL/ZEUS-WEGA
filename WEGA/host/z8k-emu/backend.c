@@ -75,6 +75,6 @@ void backend_close(int e, int fd)
 /* a copy of a device fd (dup, dup2): only the opener ends a proc model, so the copy is no stream of its own */
 void backend_dup(int from, int to)
 {
-	(void)from;
+	line_dup(from, to);
 	if (to >= 0 && to < 256) devproc[to] = 0;
 }

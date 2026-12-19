@@ -136,6 +136,14 @@ void run_alive_pid(void)
 	if (write(alive_fd, b, n) != n) { /* only for the runner's last resort */ }
 }
 
+/* the peer of a line (line.c), after its fork: the lock stays with the program it starts */
+void run_alive_peer(void)
+{
+	if (alive_fd < 0) return;
+	run_alive_pid();
+	fcntl(alive_fd, F_SETFD, 0);
+}
+
 void run_alive(void)
 {
 	char f[1200];

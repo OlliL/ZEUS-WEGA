@@ -81,7 +81,7 @@ runner writes it from the `machine:` lines of a case (`compare/README.md`).
 | `space DIR BLOCKS [INODES]` | the file system of the files below DIR (a guest directory, `.` the one the steps start in) has that many free blocks of 512 bytes (and i-nodes) when the run begins: beyond them ENOSPC, as the kernel allocates (`fault.c`) |
 | `bad FILE BLOCK [write]` | block BLOCK (from 0) of FILE (a guest path, a file of the starting directory, the image of a device) gives EIO when read; `write`: when written too |
 | `memory FILE` | the memory of the machine: FILE in the format of a WEGA crash dump (see Memory) |
-| `device NAME BACKEND [excl] [console]` | the device of NAME gets the backend: `image:FILE` (relative to DIR), `host:PATH`, `proc:CMD` (a model program: a byte stream on its stdin and stdout), `console`; `excl`: one open at a time, `console`: only with the console |
+| `device NAME BACKEND [excl] [console]` | the device of NAME gets the backend: `image:FILE` (relative to DIR), `host:PATH`, `proc:CMD` (a model program: a byte stream on its stdin and stdout), `console`, `line:CMD` [modem] (a serial line with a peer, see Lines; `line:none`: nobody there); `excl`: one open at a time, `console`: only with the console |
 
 The other files of DIR are the state of the run, made by the emulator: `devfs/` the guest's /dev, `mounts` (and
 `mounts.N`) what the guest mounted, `owners` the owners of the files, `console` the console's settings, `kill.log` the
@@ -158,7 +158,7 @@ modelled); the host core limit is 1.
 - mm (6): mem (physical addresses) and kmem (kernel addresses, segment << 24 | offset, through the kernel's MMU table
   by the rules of the U8010) read and write the memory of the machine byte by byte, ENXIO at the first byte that
   cannot be reached; null is always there.
-- sy (7), sio (8): /dev/tty and the console (below); the other terminals give ENXIO.
+- sy (7), sio (8): /dev/tty, the console and the lines with a peer (below); the other terminals give ENXIO.
 - lp (9): its backend, if the machine gives one; the majors without a driver (mt, cpu2, rd, usr1..6) give ENXIO.
 
 ### Console
@@ -176,6 +176,24 @@ a character is taken when a program reads (its echo stands there; an interrupt c
 reads), one at a time without ICANON; the end of the typed text is the end of the file. Test: `tests/tty.c`.
 
 In every mode the terminal is kept when the program closes its fd 0, and a copy of fd 0 can be written (csh, getty).
+
+### Lines
+
+`device ttyN line:CMD [modem]` (tty0, tty2 .. tty7): a serial line with the line discipline of the console (`tty.c`), its modes in the file
+`tty.N` of the run directory, and a host program at its other end (`line.c`; test `tests/line.c`).
+
+- CMD is started by the first open and reads what the guest sends; the last close is the end of its input, the speed 0 a SIGHUP. The next
+  open starts it again, when the one before has ended. The runner waits for it as for a process of the guest.
+- Without `modem` the line is CLOCAL, as on WEGA: nobody looks at the carrier; when the peer has ended a read waits for ever (an alarm ends it).
+  With it (or after mdmctl, ttyconfig -m) the peer is the carrier: an open without FNDELAY waits for it, its end is SIGHUP to the process
+  group of the line, reads give 0 and writes write nothing.
+- The leader of a process group without a controlling terminal gets the line it opens: /dev/tty is it, the interrupt character typed there goes
+  to the group, and so does SIGHUP when the leader exits.
+- A break (TCSBRK) is the character 0 for the peer. A program that flushes its input does not lose what the peer has sent (it could have come
+  later), and every last close hangs up, also without HUPCL: both so that a case gives the same in every run.
+
+`models/line.py` is the peer of the corpora (`machine: line` of a case, its text has the commands): a script of expect and send, or `system`:
+the line is the terminal of a second WEGA, e.g. of the uucico that uucico calls.
 
 ### Memory
 

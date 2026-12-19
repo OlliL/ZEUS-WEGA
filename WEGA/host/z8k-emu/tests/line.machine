@@ -1,0 +1,7 @@
+user 0 0
+device tty2 line:read a; echo "got $a"; dd bs=1 count=1 2>/dev/null | od -An -c; cat
+device tty3 line:printf 'one\n'; read a; echo "got $a" modem
+device tty4 line:none modem
+device tty5 line:none
+device tty6 line:trap 'echo hup >> line.tmp; exit' HUP; echo up; while read a; do :; done; echo eof >> line.tmp
+device tty7 line:read a; echo "tty $a"; printf '\177'; cat > /dev/null
