@@ -2,8 +2,8 @@
 WEGA's source written from the binary, shipped cc, /lib/libc.a), at its place in the tree (INSTALLED), on the cases of
 compare/uusetty/tests.txt (host/recon/casefile.py). uusetty TTY ! takes a uucp line from init when nobody is logged in on
 it (/etc/utmp): the line 2:..:/etc/UGETTY TTY SPEED of /etc/inittab is killed, init 2 runs, the line comes back.
-Not in the corpus: every path that runs /etc/init (a speed found, or uusetty TTY SPEED), which would start init in the
-emulator; the cases end before (no utmp, logged in, no line, speed 0)."""
+/etc/init 2 that it
+runs only sends a signal to process 1 (kill.log of the machine)."""
 import os
 import sys
 

@@ -21,3 +21,10 @@ expect: exit 0
 step: /bin/sh -c "/etc/update; /bin/sleep 1; /bin/kill -1 6402; /bin/kill -2 6402; /bin/kill -3 6402; /bin/kill -15 6402; /bin/kill -9 6402; echo $?"
 expect: exit 0
 expect: output is '0\n'
+
+== sync
+# src: dosync at the start and every 30 seconds from the alarm: a second alarm comes by a signal here (SIGALRM is caught after the first sync)
+-- case
+step: /bin/sh -c "/etc/update; /bin/sleep 1; /bin/kill -14 6402; /bin/sleep 1; /bin/kill -14 6402; echo $?; /bin/sleep 1; /bin/kill -9 6402; echo $?"
+expect: exit 0
+expect: output is '0\n0\n'

@@ -136,7 +136,10 @@ Phase B, the cases (against the shipped build):
   - [x] B1d (2026-12-19) mail 49 -> 98, ex2.13preserve 27 -> 87. Not reached: fopen and fork that fail, popen for reading, names after 676 copies of
     one process number. For the next change of the emulator: a directory of the tree that is not in the layer yet takes the first new file in
     spite of `machine: space DIR N 0`; `ls /tmp` with a `tmp` in the layer shows the /tmp of the tree, not that of the run
-  - [ ] B1e system: fsck 48, init 3, update 15, uusetty 41 (first: can init run as process 1 in the emulator)
+  - [x] B1e (2026-12-19) system: fsck 48 -> 98, init 3 -> 87, uusetty 41 -> 97; update has all its code in a process that only SIGKILL ends, which
+    leaves no record (15; the cases run it). init runs as process 1 from a host line (compare/init, script boot). For the next change of
+    the emulator: kill of a process group by the number of `pids` (-N goes to the host as it is): init needs it for the flags t and k of a process
+    that runs and for 1 to 2. Not reached besides: rc over an hour, fork and malloc that fail
   - [ ] B1f the spooler: dqueuer 38, with it xq 68, nq 60
   - [ ] B1g uucp without a line: uux 23, uucp 40, uuxqt 41, uulog 39
   - [ ] B1h on the line: uucico 47, with it cu 51, ct 61, remote 67, getfile 50

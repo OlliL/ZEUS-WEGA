@@ -2,6 +2,7 @@
 as WEGA changed it, ccvm, libc.a), on the cases of compare/fsck/tests.txt (host/recon/casefile.py): file system images
 of host/tools/wegafs.py, compared after the run; -f writes /tmp/fsck.err."""
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -12,7 +13,14 @@ NAME = 'fsck'
 ORIG = 'etc/fsck'
 PROG = 'fsck'
 CANDIDATES = {'wega': 'src/cmd/fsck'}
-TIMEOUT = 30
+TIMEOUT = 60
+
+
+def after_step(argv, rc, out, err, rd):
+    """error(s1, s2, s3, s4) of ints passes the long and the int of "Size check" on as three words: printf finds isize, in the dump
+    file (fprintf) also the half of fsize, in what the registers hold: not compared"""
+    m = lambda t: re.sub(r'(Size check: fsize )(\d+)( isize )\d+', lambda x: x[1] + (x[2] if int(x[2]) < 1000000 else '#') + x[3] + '#', t)
+    return m(out), m(err)
 
 
 def generate(g):

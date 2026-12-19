@@ -125,3 +125,2265 @@ step: fsck -f -y z.img
 step: /bin/cat /tmp/fsck.err
 expect: exit 0
 expect: output contains '** Phase 1 - Check Blocks and Sizes'
+
+== modes
+# pass 1: a type that is none, an i-node with permissions but no type (in a directory and in none)
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 5 (/d/f): mode 0o170644
+host: printf '\361\244' | dd of=z.img bs=1 seek=1280 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): mode 0o644
+host: printf '\001\244' | dd of=z.img bs=1 seek=1344 conv=notrunc 2>/dev/null
+# i-node 40 (40): mode 0o644
+host: printf '\001\244' | dd of=z.img bs=1 seek=3520 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'UNKNOWN FILE TYPE I=5'
+expect: output contains 'PARTIALLY ALLOCATED INODE I=6'
+
+== bad-blocks
+# pass 1: block numbers below and above the data area
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 5 (/d/f): block 0 of the i-node = 3
+host: printf '\000\000\003' | dd of=z.img bs=1 seek=1292 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): block 0 of the i-node = 60000
+host: printf '\000\352\140' | dd of=z.img bs=1 seek=1356 conv=notrunc 2>/dev/null
+# i-node 9 (/d/sub/h): block 1 of the i-node = 200
+host: printf '\000\000\310' | dd of=z.img bs=1 seek=1551 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains '3 BAD I=5'
+expect: output contains 'BAD/DUP'
+
+== bad-blocks-many
+# pass 1: ten bad blocks in one file, behind an indirect block
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# the indirect block of /big: entry 0 = 70000
+host: printf '\000\001\021\160' | dd of=z.img bs=1 seek=17408 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 1 = 70001
+host: printf '\000\001\021\161' | dd of=z.img bs=1 seek=17412 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 2 = 70002
+host: printf '\000\001\021\162' | dd of=z.img bs=1 seek=17416 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 3 = 70003
+host: printf '\000\001\021\163' | dd of=z.img bs=1 seek=17420 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 4 = 70004
+host: printf '\000\001\021\164' | dd of=z.img bs=1 seek=17424 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 5 = 70005
+host: printf '\000\001\021\165' | dd of=z.img bs=1 seek=17428 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 6 = 70006
+host: printf '\000\001\021\166' | dd of=z.img bs=1 seek=17432 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 7 = 70007
+host: printf '\000\001\021\167' | dd of=z.img bs=1 seek=17436 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 8 = 70008
+host: printf '\000\001\021\170' | dd of=z.img bs=1 seek=17440 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 9 = 70009
+host: printf '\000\001\021\171' | dd of=z.img bs=1 seek=17444 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'EXCESSIVE BAD BLKS I=7'
+
+== dup-blocks
+# pass 1, 1b, 2, 4: a block of three files, one of a directory and a file
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 6 (/d/g): block 0 of the i-node = 13
+host: printf '\000\000\015' | dd of=z.img bs=1 seek=1356 conv=notrunc 2>/dev/null
+# i-node 9 (/d/sub/h): block 0 of the i-node = 13
+host: printf '\000\000\015' | dd of=z.img bs=1 seek=1548 conv=notrunc 2>/dev/null
+# i-node 7 (/big): block 0 of the i-node = 35
+host: printf '\000\000\043' | dd of=z.img bs=1 seek=1420 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'Phase 1b'
+expect: output contains 'DUP I='
+
+== dup-blocks-many
+# pass 1: ten blocks of one file in another one
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big 644 0 0 500000000
+# i-node 10 (/big2): block 0 of the i-node = 15
+host: printf '\000\000\017' | dd of=z.img bs=1 seek=1612 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 1 of the i-node = 16
+host: printf '\000\000\020' | dd of=z.img bs=1 seek=1615 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 2 of the i-node = 17
+host: printf '\000\000\021' | dd of=z.img bs=1 seek=1618 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 3 of the i-node = 18
+host: printf '\000\000\022' | dd of=z.img bs=1 seek=1621 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 4 of the i-node = 19
+host: printf '\000\000\023' | dd of=z.img bs=1 seek=1624 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 5 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1627 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 6 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1630 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 7 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1633 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 8 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1636 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 9 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1639 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'EXCESSIVE DUP BLKS'
+
+== dup-table
+# pass 1: more than 100 double blocks
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /a big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x0 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x1 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x2 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x3 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x4 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x5 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x6 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x7 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x8 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x9 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x10 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x11 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x12 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x13 f 644 0 0 500000000
+# i-node 5 (/x0): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1292 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1295 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1298 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1301 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1304 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1307 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1310 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1313 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1316 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1356 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1359 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1362 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1365 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1368 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1371 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1374 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1377 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1380 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1420 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1423 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1426 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1429 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1432 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1435 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1438 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1441 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1444 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1484 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1487 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1490 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1493 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1496 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1499 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1502 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1505 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1508 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1548 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1551 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1554 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1557 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1560 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1563 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1566 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1569 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1572 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1612 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1615 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1618 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1621 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1624 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1627 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1630 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1633 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1636 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1676 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1679 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1682 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1685 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1688 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1691 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1694 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1697 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1700 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1740 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1743 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1746 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1749 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1752 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1755 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1758 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1761 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1764 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1804 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1807 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1810 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1813 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1816 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1819 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1822 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1825 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1828 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1868 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1871 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1874 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1877 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1880 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1883 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1886 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1889 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1892 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1932 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1935 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1938 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1941 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1944 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1947 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1950 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1953 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1956 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1996 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1999 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=2002 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=2005 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=2008 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=2011 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=2014 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=2017 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=2020 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=2060 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=2063 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=2066 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=2069 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=2072 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=2075 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=2078 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=2081 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=2084 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=2124 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=2127 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=2130 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=2133 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=2136 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=2139 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=2142 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=2145 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=2148 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'DUP TABLE OVERFLOW.'
+
+== root-unallocated
+# pass 2: the root i-node is free
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 2 (/): mode 0o0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1088 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'ROOT INODE UNALLOCATED. TERMINATING.'
+
+== root-no-directory
+# pass 2: the root i-node is a file
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 2 (/): mode 0o100755
+host: printf '\201\355' | dd of=z.img bs=1 seek=1088 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'ROOT INODE NOT DIRECTORY'
+
+== root-dup
+# pass 2: a bad block in the root directory
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 2 (/): block 1 of the i-node = 2
+host: printf '\000\000\002' | dd of=z.img bs=1 seek=1103 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'DUPS/BAD IN ROOT INODE'
+
+== entries
+# pass 2: entries with a number out of range and of a free i-node; their files are lost: lost+found
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry f of /d: i-node 999
+host: printf '\003\347' | dd of=z.img bs=1 seek=6176 conv=notrunc 2>/dev/null
+# entry g of /d: i-node 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=6192 conv=notrunc 2>/dev/null
+# entry h of /d/sub: i-node 40
+host: printf '\000\050' | dd of=z.img bs=1 seek=17952 conv=notrunc 2>/dev/null
+# entry big of /: i-node 65
+host: printf '\000\101' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'I OUT OF RANGE'
+expect: output contains 'UNALLOCATED'
+expect: output contains 'RECONNECT'
+
+== orphans
+# pass 3, 4: a directory and a file without a name: into lost+found, the .. of the directory changed
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry d of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5168 conv=notrunc 2>/dev/null
+# entry big of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'UNREF DIR'
+expect: output contains 'CONNECTED. '
+expect: output contains 'PARENT WAS I=2'
+expect: output contains 'UNREF FILE'
+
+== no-lost-found
+# linkup: no lost+found: the orphans are cleared
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry d of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5168 conv=notrunc 2>/dev/null
+# entry big of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+# entry lost+found of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5152 conv=notrunc 2>/dev/null
+# i-node 3 (/lost+found): mode 0o0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1152 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'SORRY. NO lost+found DIRECTORY'
+
+== lost-found-file
+# linkup: lost+found is a file
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry d of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5168 conv=notrunc 2>/dev/null
+# entry big of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+# i-node 3 (/lost+found): mode 0o100755
+host: printf '\201\355' | dd of=z.img bs=1 seek=1152 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'SORRY. NO lost+found DIRECTORY'
+
+== lost-found-full
+# linkup: no free entry in lost+found
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry d of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5168 conv=notrunc 2>/dev/null
+# entry big of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+# lost+found: entry 2 taken
+host: printf '\000\005\141\101' | dd of=z.img bs=1 seek=5664 conv=notrunc 2>/dev/null
+# lost+found: entry 3 taken
+host: printf '\000\005\141\102' | dd of=z.img bs=1 seek=5680 conv=notrunc 2>/dev/null
+# lost+found: entry 4 taken
+host: printf '\000\005\141\103' | dd of=z.img bs=1 seek=5696 conv=notrunc 2>/dev/null
+# lost+found: entry 5 taken
+host: printf '\000\005\141\104' | dd of=z.img bs=1 seek=5712 conv=notrunc 2>/dev/null
+# lost+found: entry 6 taken
+host: printf '\000\005\141\105' | dd of=z.img bs=1 seek=5728 conv=notrunc 2>/dev/null
+# lost+found: entry 7 taken
+host: printf '\000\005\141\106' | dd of=z.img bs=1 seek=5744 conv=notrunc 2>/dev/null
+# lost+found: entry 8 taken
+host: printf '\000\005\141\107' | dd of=z.img bs=1 seek=5760 conv=notrunc 2>/dev/null
+# lost+found: entry 9 taken
+host: printf '\000\005\141\110' | dd of=z.img bs=1 seek=5776 conv=notrunc 2>/dev/null
+# lost+found: entry 10 taken
+host: printf '\000\005\141\111' | dd of=z.img bs=1 seek=5792 conv=notrunc 2>/dev/null
+# lost+found: entry 11 taken
+host: printf '\000\005\141\112' | dd of=z.img bs=1 seek=5808 conv=notrunc 2>/dev/null
+# lost+found: entry 12 taken
+host: printf '\000\005\141\113' | dd of=z.img bs=1 seek=5824 conv=notrunc 2>/dev/null
+# lost+found: entry 13 taken
+host: printf '\000\005\141\114' | dd of=z.img bs=1 seek=5840 conv=notrunc 2>/dev/null
+# lost+found: entry 14 taken
+host: printf '\000\005\141\115' | dd of=z.img bs=1 seek=5856 conv=notrunc 2>/dev/null
+# lost+found: entry 15 taken
+host: printf '\000\005\141\116' | dd of=z.img bs=1 seek=5872 conv=notrunc 2>/dev/null
+# lost+found: entry 16 taken
+host: printf '\000\005\141\117' | dd of=z.img bs=1 seek=5888 conv=notrunc 2>/dev/null
+# lost+found: entry 17 taken
+host: printf '\000\005\141\120' | dd of=z.img bs=1 seek=5904 conv=notrunc 2>/dev/null
+# lost+found: entry 18 taken
+host: printf '\000\005\141\121' | dd of=z.img bs=1 seek=5920 conv=notrunc 2>/dev/null
+# lost+found: entry 19 taken
+host: printf '\000\005\141\122' | dd of=z.img bs=1 seek=5936 conv=notrunc 2>/dev/null
+# lost+found: entry 20 taken
+host: printf '\000\005\141\123' | dd of=z.img bs=1 seek=5952 conv=notrunc 2>/dev/null
+# lost+found: entry 21 taken
+host: printf '\000\005\141\124' | dd of=z.img bs=1 seek=5968 conv=notrunc 2>/dev/null
+# lost+found: entry 22 taken
+host: printf '\000\005\141\125' | dd of=z.img bs=1 seek=5984 conv=notrunc 2>/dev/null
+# lost+found: entry 23 taken
+host: printf '\000\005\141\126' | dd of=z.img bs=1 seek=6000 conv=notrunc 2>/dev/null
+# lost+found: entry 24 taken
+host: printf '\000\005\141\127' | dd of=z.img bs=1 seek=6016 conv=notrunc 2>/dev/null
+# lost+found: entry 25 taken
+host: printf '\000\005\141\130' | dd of=z.img bs=1 seek=6032 conv=notrunc 2>/dev/null
+# lost+found: entry 26 taken
+host: printf '\000\005\141\131' | dd of=z.img bs=1 seek=6048 conv=notrunc 2>/dev/null
+# lost+found: entry 27 taken
+host: printf '\000\005\141\132' | dd of=z.img bs=1 seek=6064 conv=notrunc 2>/dev/null
+# lost+found: entry 28 taken
+host: printf '\000\005\141\133' | dd of=z.img bs=1 seek=6080 conv=notrunc 2>/dev/null
+# lost+found: entry 29 taken
+host: printf '\000\005\141\134' | dd of=z.img bs=1 seek=6096 conv=notrunc 2>/dev/null
+# lost+found: entry 30 taken
+host: printf '\000\005\141\135' | dd of=z.img bs=1 seek=6112 conv=notrunc 2>/dev/null
+# lost+found: entry 31 taken
+host: printf '\000\005\141\136' | dd of=z.img bs=1 seek=6128 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'SORRY. NO SPACE IN lost+found DIRECTORY'
+
+== link-counts
+# adjust: link counts of a file, a directory, lost+found, an owner who is not in passwd, a count of 0
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 5 (/d/f): nlink 5
+host: printf '\000\005' | dd of=z.img bs=1 seek=1282 conv=notrunc 2>/dev/null
+# i-node 4 (/d): nlink 9
+host: printf '\000\011' | dd of=z.img bs=1 seek=1218 conv=notrunc 2>/dev/null
+# i-node 3 (/lost+found): nlink 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=1154 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1346 conv=notrunc 2>/dev/null
+# i-node 9 (/d/sub/h): uid 77
+host: printf '\000\115' | dd of=z.img bs=1 seek=1540 conv=notrunc 2>/dev/null
+# i-node 9 (/d/sub/h): nlink 2
+host: printf '\000\002' | dd of=z.img bs=1 seek=1538 conv=notrunc 2>/dev/null
+# entry sub of /d: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=6208 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'LINK COUNT FILE'
+expect: output contains 'LINK COUNT DIR'
+expect: output contains 'LINK COUNT lost+found'
+expect: output contains 'SHOULD BE'
+
+== link-count-table
+# pass 1: more than 20 files with a link count of 0, half of them without a name
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x0 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x1 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x2 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x3 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x4 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x5 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x6 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x7 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x8 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x9 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x10 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x11 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x12 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x13 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x14 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x15 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x16 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x17 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x18 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x19 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x20 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x21 f 644 0 0 500000000
+# i-node 4 (/x0): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1218 conv=notrunc 2>/dev/null
+# i-node 5 (/x1): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1282 conv=notrunc 2>/dev/null
+# i-node 6 (/x2): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1346 conv=notrunc 2>/dev/null
+# i-node 7 (/x3): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1410 conv=notrunc 2>/dev/null
+# i-node 8 (/x4): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1474 conv=notrunc 2>/dev/null
+# i-node 9 (/x5): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1538 conv=notrunc 2>/dev/null
+# i-node 10 (/x6): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1602 conv=notrunc 2>/dev/null
+# i-node 11 (/x7): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1666 conv=notrunc 2>/dev/null
+# i-node 12 (/x8): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1730 conv=notrunc 2>/dev/null
+# i-node 13 (/x9): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1794 conv=notrunc 2>/dev/null
+# i-node 14 (/x10): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1858 conv=notrunc 2>/dev/null
+# i-node 15 (/x11): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1922 conv=notrunc 2>/dev/null
+# i-node 16 (/x12): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1986 conv=notrunc 2>/dev/null
+# i-node 17 (/x13): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2050 conv=notrunc 2>/dev/null
+# i-node 18 (/x14): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2114 conv=notrunc 2>/dev/null
+# i-node 19 (/x15): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2178 conv=notrunc 2>/dev/null
+# i-node 20 (/x16): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2242 conv=notrunc 2>/dev/null
+# i-node 21 (/x17): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2306 conv=notrunc 2>/dev/null
+# i-node 22 (/x18): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2370 conv=notrunc 2>/dev/null
+# i-node 23 (/x19): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2434 conv=notrunc 2>/dev/null
+# i-node 24 (/x20): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2498 conv=notrunc 2>/dev/null
+# i-node 25 (/x21): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2562 conv=notrunc 2>/dev/null
+# entry x0 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5168 conv=notrunc 2>/dev/null
+# entry x2 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5200 conv=notrunc 2>/dev/null
+# entry x4 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5232 conv=notrunc 2>/dev/null
+# entry x6 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5264 conv=notrunc 2>/dev/null
+# entry x8 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5296 conv=notrunc 2>/dev/null
+# entry x10 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5328 conv=notrunc 2>/dev/null
+# entry x12 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5360 conv=notrunc 2>/dev/null
+# entry x14 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5392 conv=notrunc 2>/dev/null
+# entry x16 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5424 conv=notrunc 2>/dev/null
+# entry x18 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5456 conv=notrunc 2>/dev/null
+# entry x20 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5488 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'LINK COUNT TABLE OVERFLOW'
+
+== misaligned
+# sizechk: a directory of 33 bytes; a file system with names
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 3 (/lost+found): size 33
+host: printf '\000\000\000\041' | dd of=z.img bs=1 seek=1160 conv=notrunc 2>/dev/null
+# s_fname
+host: printf '\155\171\000\000' | dd of=z.img bs=1 seek=940 conv=notrunc 2>/dev/null
+# s_fpack
+host: printf '\160\141\143\153' | dd of=z.img bs=1 seek=946 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'DIRECTORY MISALIGNED'
+
+== free-count
+# freechk: more than 50 free blocks in the super block
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_nfree=60
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'BAD FREEBLK COUNT'
+expect: output contains 'BAD FREE LIST'
+
+== free-missing
+# pass 5: blocks in no file and not in the free list
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_free.0=0
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'BLK(S) MISSING'
+
+== free-bad
+# pass 5: more than 9 bad blocks in the free list
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_nfree=30 s_free.5=2 s_free.6=2 s_free.7=2 s_free.8=2 s_free.9=2 s_free.10=2 s_free.11=2 s_free.12=2 s_free.13=2 s_free.14=2 s_free.15=2 s_free.16=2 s_free.17=2 s_free.18=2 s_free.19=2 s_free.20=2 s_free.21=2 s_free.22=2 s_free.23=2 s_free.24=2
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'EXCESSIVE BAD BLKS IN FREE LIST.'
+
+== free-dup
+# pass 5: the chain of the free list is a circle: more than 99 double blocks
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# the chain of the free list: block 50 names itself
+host: printf '\000\000\000\062' | dd of=z.img bs=1 seek=25602 conv=notrunc 2>/dev/null
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'EXCESSIVE DUP BLKS IN FREE LIST.'
+
+== free-dup-few
+# pass 5: three times the same block in the free list
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_nfree=10 s_free.2=100 s_free.3=100 s_free.4=100 s_free.5=100 s_free.6=100 s_free.7=100 s_free.8=100 s_free.9=100
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+expect: output contains 'DUP BLKS IN FREE LIST'
+
+== size
+# setup: the super block: the i-list longer than the file system (the message prints garbage for isize: KNOWLEDGE.md)
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_isize=300
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+expect: output contains 'Size check: fsize 200 isize '
+
+== size-inodes
+# setup: more i-nodes than fit into a word
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_isize=9000 s_fsize=20000
+step: fsck -n /dev/md4
+step: fsck -f -y /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+expect: output contains 'Size check: fsize 20000 isize '
+
+== free-empty
+# freechk: no free list at all; -S: salvage only when nothing was asked; -s with the spacing of the super block
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_nfree=0
+step: fsck -n /dev/md4
+step: fsck -f -S /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -n /dev/md4
+step: fsck -s /dev/md4
+step: fsck -S -n /dev/md4
+step: fsck -s5:60 /dev/rmd4
+step: fsck -s300:3 -y /dev/rmd4
+
+== spacing-default
+# makefree: no spacing in the super block: 9 72
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# s_m, s_n = 0
+host: printf '\000\000\000\000' | dd of=z.img bs=1 seek=936 conv=notrunc 2>/dev/null
+step: fsck -s /dev/md4
+expect: output contains 'Default free list spacing assumed: 9 72'
+
+== answers
+# reply: yes and no typed: some entries removed, some links adjusted; the end of the input ends fsck with 8
+-- y1
+n
+yes
+N
+Y
+ y
+n
+y
+n
+y
+y
+y
+n
+n
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+-- y2
+n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry f of /d: i-node 999
+host: printf '\003\347' | dd of=z.img bs=1 seek=6176 conv=notrunc 2>/dev/null
+# entry g of /d: i-node 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=6192 conv=notrunc 2>/dev/null
+# entry h of /d/sub: i-node 40
+host: printf '\000\050' | dd of=z.img bs=1 seek=17952 conv=notrunc 2>/dev/null
+# entry big of /: i-node 65
+host: printf '\000\101' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+# i-node 5 (/d/f): nlink 5
+host: printf '\000\005' | dd of=z.img bs=1 seek=1282 conv=notrunc 2>/dev/null
+# i-node 4 (/d): nlink 9
+host: printf '\000\011' | dd of=z.img bs=1 seek=1218 conv=notrunc 2>/dev/null
+# i-node 3 (/lost+found): nlink 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=1154 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1346 conv=notrunc 2>/dev/null
+# i-node 9 (/d/sub/h): uid 77
+host: printf '\000\115' | dd of=z.img bs=1 seek=1540 conv=notrunc 2>/dev/null
+# i-node 9 (/d/sub/h): nlink 2
+host: printf '\000\002' | dd of=z.img bs=1 seek=1538 conv=notrunc 2>/dev/null
+# entry sub of /d: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=6208 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: y1
+step: fsck /dev/md4
+stdin: y2
+expect: exit 8
+
+== answer-no-modes
+# reply: no to the question of the case modes, yes to the others
+-- n1
+n
+n
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+-- n2
+y
+n
+n
+n
+n
+n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 5 (/d/f): mode 0o170644
+host: printf '\361\244' | dd of=z.img bs=1 seek=1280 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): mode 0o644
+host: printf '\001\244' | dd of=z.img bs=1 seek=1344 conv=notrunc 2>/dev/null
+# i-node 40 (40): mode 0o644
+host: printf '\001\244' | dd of=z.img bs=1 seek=3520 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: n1
+step: fsck -f /dev/rmd4
+stdin: n2
+step: /bin/cat /tmp/fsck.err
+
+== answer-no-bad
+# reply: no to the question of the case bad, yes to the others
+-- n1
+n
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+-- n2
+y
+n
+n
+n
+n
+n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# the indirect block of /big: entry 0 = 70000
+host: printf '\000\001\021\160' | dd of=z.img bs=1 seek=17408 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 1 = 70001
+host: printf '\000\001\021\161' | dd of=z.img bs=1 seek=17412 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 2 = 70002
+host: printf '\000\001\021\162' | dd of=z.img bs=1 seek=17416 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 3 = 70003
+host: printf '\000\001\021\163' | dd of=z.img bs=1 seek=17420 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 4 = 70004
+host: printf '\000\001\021\164' | dd of=z.img bs=1 seek=17424 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 5 = 70005
+host: printf '\000\001\021\165' | dd of=z.img bs=1 seek=17428 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 6 = 70006
+host: printf '\000\001\021\166' | dd of=z.img bs=1 seek=17432 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 7 = 70007
+host: printf '\000\001\021\167' | dd of=z.img bs=1 seek=17436 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 8 = 70008
+host: printf '\000\001\021\170' | dd of=z.img bs=1 seek=17440 conv=notrunc 2>/dev/null
+# the indirect block of /big: entry 9 = 70009
+host: printf '\000\001\021\171' | dd of=z.img bs=1 seek=17444 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: n1
+step: fsck -f /dev/rmd4
+stdin: n2
+step: /bin/cat /tmp/fsck.err
+
+== answer-no-root-no
+# reply: no to the question of the case root-no, yes to the others
+-- n1
+n
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+-- n2
+y
+n
+n
+n
+n
+n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 2 (/): mode 0o100755
+host: printf '\201\355' | dd of=z.img bs=1 seek=1088 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: n1
+step: fsck -f /dev/rmd4
+stdin: n2
+step: /bin/cat /tmp/fsck.err
+
+== answer-no-root-dup-no
+# reply: no to the question of the case root-dup-no, yes to the others
+-- n1
+n
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+-- n2
+y
+n
+n
+n
+n
+n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# i-node 2 (/): block 1 of the i-node = 2
+host: printf '\000\000\002' | dd of=z.img bs=1 seek=1103 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: n1
+step: fsck -f /dev/rmd4
+stdin: n2
+step: /bin/cat /tmp/fsck.err
+
+== answer-no-free-bad-no
+# reply: no to the question of the case free-bad-no, yes to the others
+-- n1
+n
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+-- n2
+y
+n
+n
+n
+n
+n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_nfree=30 s_free.5=2 s_free.6=2 s_free.7=2 s_free.8=2 s_free.9=2 s_free.10=2 s_free.11=2 s_free.12=2 s_free.13=2 s_free.14=2 s_free.15=2 s_free.16=2 s_free.17=2 s_free.18=2 s_free.19=2 s_free.20=2 s_free.21=2 s_free.22=2 s_free.23=2 s_free.24=2
+step: fsck /dev/md4
+stdin: n1
+step: fsck -f /dev/rmd4
+stdin: n2
+step: /bin/cat /tmp/fsck.err
+
+== answer-no-free-dup-no
+# reply: no to the question of the case free-dup-no, yes to the others
+-- n1
+n
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+y
+-- n2
+y
+n
+n
+n
+n
+n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# the chain of the free list: block 50 names itself
+host: printf '\000\000\000\062' | dd of=z.img bs=1 seek=25602 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: n1
+step: fsck -f /dev/rmd4
+stdin: n2
+step: /bin/cat /tmp/fsck.err
+
+== answer-no-dup
+# reply: no at too many double blocks
+-- n1
+n
+-- n2
+y
+n
+y
+n
+y
+n
+y
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big 644 0 0 500000000
+# i-node 10 (/big2): block 0 of the i-node = 15
+host: printf '\000\000\017' | dd of=z.img bs=1 seek=1612 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 1 of the i-node = 16
+host: printf '\000\000\020' | dd of=z.img bs=1 seek=1615 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 2 of the i-node = 17
+host: printf '\000\000\021' | dd of=z.img bs=1 seek=1618 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 3 of the i-node = 18
+host: printf '\000\000\022' | dd of=z.img bs=1 seek=1621 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 4 of the i-node = 19
+host: printf '\000\000\023' | dd of=z.img bs=1 seek=1624 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 5 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1627 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 6 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1630 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 7 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1633 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 8 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1636 conv=notrunc 2>/dev/null
+# i-node 10 (/big2): block 9 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1639 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: n1
+step: fsck /dev/rmd4
+stdin: n2
+
+== answer-no-dup-table
+# reply: no at the full table of double blocks
+-- n1
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /a big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x0 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x1 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x2 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x3 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x4 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x5 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x6 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x7 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x8 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x9 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x10 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x11 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x12 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x13 f 644 0 0 500000000
+# i-node 5 (/x0): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1292 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1295 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1298 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1301 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1304 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1307 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1310 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1313 conv=notrunc 2>/dev/null
+# i-node 5 (/x0): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1316 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1356 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1359 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1362 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1365 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1368 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1371 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1374 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1377 conv=notrunc 2>/dev/null
+# i-node 6 (/x1): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1380 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1420 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1423 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1426 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1429 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1432 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1435 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1438 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1441 conv=notrunc 2>/dev/null
+# i-node 7 (/x2): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1444 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1484 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1487 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1490 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1493 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1496 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1499 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1502 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1505 conv=notrunc 2>/dev/null
+# i-node 8 (/x3): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1508 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1548 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1551 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1554 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1557 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1560 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1563 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1566 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1569 conv=notrunc 2>/dev/null
+# i-node 9 (/x4): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1572 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1612 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1615 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1618 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1621 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1624 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1627 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1630 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1633 conv=notrunc 2>/dev/null
+# i-node 10 (/x5): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1636 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1676 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1679 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1682 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1685 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1688 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1691 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1694 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1697 conv=notrunc 2>/dev/null
+# i-node 11 (/x6): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1700 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1740 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1743 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1746 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1749 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1752 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1755 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1758 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1761 conv=notrunc 2>/dev/null
+# i-node 12 (/x7): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1764 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1804 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1807 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1810 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1813 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1816 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1819 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1822 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1825 conv=notrunc 2>/dev/null
+# i-node 13 (/x8): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1828 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1868 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1871 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1874 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1877 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1880 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1883 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1886 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1889 conv=notrunc 2>/dev/null
+# i-node 14 (/x9): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1892 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1932 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1935 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=1938 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=1941 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=1944 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=1947 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=1950 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=1953 conv=notrunc 2>/dev/null
+# i-node 15 (/x10): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=1956 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=1996 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=1999 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=2002 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=2005 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=2008 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=2011 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=2014 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=2017 conv=notrunc 2>/dev/null
+# i-node 16 (/x11): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=2020 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=2060 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=2063 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=2066 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=2069 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=2072 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=2075 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=2078 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=2081 conv=notrunc 2>/dev/null
+# i-node 17 (/x12): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=2084 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 0 of the i-node = 20
+host: printf '\000\000\024' | dd of=z.img bs=1 seek=2124 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 1 of the i-node = 21
+host: printf '\000\000\025' | dd of=z.img bs=1 seek=2127 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 2 of the i-node = 22
+host: printf '\000\000\026' | dd of=z.img bs=1 seek=2130 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 3 of the i-node = 23
+host: printf '\000\000\027' | dd of=z.img bs=1 seek=2133 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 4 of the i-node = 24
+host: printf '\000\000\030' | dd of=z.img bs=1 seek=2136 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 5 of the i-node = 25
+host: printf '\000\000\031' | dd of=z.img bs=1 seek=2139 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 6 of the i-node = 26
+host: printf '\000\000\032' | dd of=z.img bs=1 seek=2142 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 7 of the i-node = 27
+host: printf '\000\000\033' | dd of=z.img bs=1 seek=2145 conv=notrunc 2>/dev/null
+# i-node 18 (/x13): block 8 of the i-node = 28
+host: printf '\000\000\034' | dd of=z.img bs=1 seek=2148 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: n1
+expect: exit 8
+
+== answer-no-link-table
+# reply: no at the full table of link counts
+-- n1
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x0 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x1 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x2 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x3 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x4 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x5 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x6 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x7 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x8 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x9 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x10 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x11 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x12 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x13 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x14 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x15 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x16 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x17 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x18 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x19 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x20 f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /x21 f 644 0 0 500000000
+# i-node 4 (/x0): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1218 conv=notrunc 2>/dev/null
+# i-node 5 (/x1): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1282 conv=notrunc 2>/dev/null
+# i-node 6 (/x2): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1346 conv=notrunc 2>/dev/null
+# i-node 7 (/x3): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1410 conv=notrunc 2>/dev/null
+# i-node 8 (/x4): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1474 conv=notrunc 2>/dev/null
+# i-node 9 (/x5): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1538 conv=notrunc 2>/dev/null
+# i-node 10 (/x6): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1602 conv=notrunc 2>/dev/null
+# i-node 11 (/x7): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1666 conv=notrunc 2>/dev/null
+# i-node 12 (/x8): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1730 conv=notrunc 2>/dev/null
+# i-node 13 (/x9): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1794 conv=notrunc 2>/dev/null
+# i-node 14 (/x10): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1858 conv=notrunc 2>/dev/null
+# i-node 15 (/x11): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1922 conv=notrunc 2>/dev/null
+# i-node 16 (/x12): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=1986 conv=notrunc 2>/dev/null
+# i-node 17 (/x13): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2050 conv=notrunc 2>/dev/null
+# i-node 18 (/x14): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2114 conv=notrunc 2>/dev/null
+# i-node 19 (/x15): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2178 conv=notrunc 2>/dev/null
+# i-node 20 (/x16): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2242 conv=notrunc 2>/dev/null
+# i-node 21 (/x17): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2306 conv=notrunc 2>/dev/null
+# i-node 22 (/x18): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2370 conv=notrunc 2>/dev/null
+# i-node 23 (/x19): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2434 conv=notrunc 2>/dev/null
+# i-node 24 (/x20): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2498 conv=notrunc 2>/dev/null
+# i-node 25 (/x21): nlink 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=2562 conv=notrunc 2>/dev/null
+# entry x0 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5168 conv=notrunc 2>/dev/null
+# entry x2 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5200 conv=notrunc 2>/dev/null
+# entry x4 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5232 conv=notrunc 2>/dev/null
+# entry x6 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5264 conv=notrunc 2>/dev/null
+# entry x8 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5296 conv=notrunc 2>/dev/null
+# entry x10 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5328 conv=notrunc 2>/dev/null
+# entry x12 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5360 conv=notrunc 2>/dev/null
+# entry x14 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5392 conv=notrunc 2>/dev/null
+# entry x16 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5424 conv=notrunc 2>/dev/null
+# entry x18 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5456 conv=notrunc 2>/dev/null
+# entry x20 of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=5488 conv=notrunc 2>/dev/null
+step: fsck /dev/md4
+stdin: n1
+expect: exit 8
+
+== io-super
+# rwerr: block 1 cannot be read: to go on or to end; with the raw device several blocks are read at once
+-- n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+machine: bad z.img 1
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry f of /d: i-node 999
+host: printf '\003\347' | dd of=z.img bs=1 seek=6176 conv=notrunc 2>/dev/null
+# entry g of /d: i-node 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=6192 conv=notrunc 2>/dev/null
+# entry h of /d/sub: i-node 40
+host: printf '\000\050' | dd of=z.img bs=1 seek=17952 conv=notrunc 2>/dev/null
+# entry big of /: i-node 65
+host: printf '\000\101' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+step: fsck -y /dev/md4
+step: fsck -f -y /dev/rmd4
+step: fsck /dev/md4
+stdin: n
+step: /bin/cat /tmp/fsck.err
+expect: output contains 'CAN NOT READ: BLK'
+
+== io-inodes
+# rwerr: block 3 cannot be read: to go on or to end; with the raw device several blocks are read at once
+-- n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+machine: bad z.img 3
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry f of /d: i-node 999
+host: printf '\003\347' | dd of=z.img bs=1 seek=6176 conv=notrunc 2>/dev/null
+# entry g of /d: i-node 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=6192 conv=notrunc 2>/dev/null
+# entry h of /d/sub: i-node 40
+host: printf '\000\050' | dd of=z.img bs=1 seek=17952 conv=notrunc 2>/dev/null
+# entry big of /: i-node 65
+host: printf '\000\101' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+step: fsck -y /dev/md4
+step: fsck -f -y /dev/rmd4
+step: fsck /dev/md4
+stdin: n
+step: /bin/cat /tmp/fsck.err
+expect: output contains 'CAN NOT READ: BLK'
+
+== io-directory
+# rwerr: block 12 cannot be read: to go on or to end; with the raw device several blocks are read at once
+-- n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+machine: bad z.img 12
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry f of /d: i-node 999
+host: printf '\003\347' | dd of=z.img bs=1 seek=6176 conv=notrunc 2>/dev/null
+# entry g of /d: i-node 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=6192 conv=notrunc 2>/dev/null
+# entry h of /d/sub: i-node 40
+host: printf '\000\050' | dd of=z.img bs=1 seek=17952 conv=notrunc 2>/dev/null
+# entry big of /: i-node 65
+host: printf '\000\101' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+step: fsck -y /dev/md4
+step: fsck -f -y /dev/rmd4
+step: fsck /dev/md4
+stdin: n
+step: /bin/cat /tmp/fsck.err
+expect: output contains 'CAN NOT READ: BLK'
+
+== io-indirect
+# rwerr: block 34 cannot be read: to go on or to end; with the raw device several blocks are read at once
+-- n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+machine: bad z.img 34
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry f of /d: i-node 999
+host: printf '\003\347' | dd of=z.img bs=1 seek=6176 conv=notrunc 2>/dev/null
+# entry g of /d: i-node 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=6192 conv=notrunc 2>/dev/null
+# entry h of /d/sub: i-node 40
+host: printf '\000\050' | dd of=z.img bs=1 seek=17952 conv=notrunc 2>/dev/null
+# entry big of /: i-node 65
+host: printf '\000\101' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+step: fsck -y /dev/md4
+step: fsck -f -y /dev/rmd4
+step: fsck /dev/md4
+stdin: n
+step: /bin/cat /tmp/fsck.err
+expect: output contains 'CAN NOT READ: BLK'
+
+== root-device
+# hotroot: the device the root lies on was changed: BOOT WEGA (NO SYNC!), then it loops; the interrupt ends it
+-- case
+machine: device md2 image:z.img
+machine: device rmd2 image:z.img
+machine: user 0 0
+machine: console tty
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry f of /d: i-node 999
+host: printf '\003\347' | dd of=z.img bs=1 seek=6176 conv=notrunc 2>/dev/null
+# entry g of /d: i-node 1
+host: printf '\000\001' | dd of=z.img bs=1 seek=6192 conv=notrunc 2>/dev/null
+# entry h of /d/sub: i-node 40
+host: printf '\000\050' | dd of=z.img bs=1 seek=17952 conv=notrunc 2>/dev/null
+# entry big of /: i-node 65
+host: printf '\000\101' | dd of=z.img bs=1 seek=5184 conv=notrunc 2>/dev/null
+step: fsck -f -y /dev/md2
+signal: INT at 'NO SYNC'
+step: /bin/cat /tmp/fsck.err
+
+== interrupt
+# catch: the interrupt at a question: the blocks are written, exit 4
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+machine: console tty
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+step: fsck z.img
+signal: INT at 'device; OK? '
+expect: exit 4
+
+== read-only
+# a device that cannot be written: NO WRITE, every answer is no
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 50 7
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: chmod 444 z.img
+step: fsck /dev/md4
+expect: output contains '(NO WRITE)'
+
+== no-open
+# a device without a driver: it cannot be opened, the next name follows
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+step: /etc/mknod x b 50 0
+step: fsck -f -y x /dev/md4
+expect: output contains 'open x'
+
+== checklist
+# without a name: those of /etc/checklist, blanks in them do not count; then without the list
+-- L/etc/checklist
+/dev/md4
+ /dev/nosuch 
+/dev/rmd4
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: fsck -y
+step: rm -f /etc/checklist
+step: fsck -f
+expect: output contains 'open checklist file: /etc/checklist'
+expect: exit 8
+
+== dump-fails
+# -f and no i-node in /tmp
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+machine: space /tmp 9 0
+step: fsck -f z.img
+expect: output contains 'for dumping output'
+expect: exit 8
+
+== scratch
+# the tables do not fit into the memory: the scratch file of -t; it is removed afterwards
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 33000 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry d of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=676912 conv=notrunc 2>/dev/null
+# entry big of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=676928 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): block 0 of the i-node = 1325
+host: printf '\000\005\055' | dd of=z.img bs=1 seek=1356 conv=notrunc 2>/dev/null
+step: fsck -y -t tmp /dev/md4
+host: cksum z.img; rm z.img
+expect: output contains 'Phase 1b'
+expect: missing tmp
+
+== scratch-raw
+# the same from the raw device, the name is asked: an empty one again
+-- a
+
+
+tmp
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 33000 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry d of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=676912 conv=notrunc 2>/dev/null
+# entry big of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=676928 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): block 0 of the i-node = 1325
+host: printf '\000\005\055' | dd of=z.img bs=1 seek=1356 conv=notrunc 2>/dev/null
+step: fsck -f -y /dev/rmd4
+stdin: a
+step: /bin/cat /tmp/fsck.err
+host: cksum z.img; rm z.img
+expect: output contains 'NEED SCRATCH FILE'
+
+== scratch-fails
+# the scratch file cannot be made; no name: exit 8
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 33000 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry d of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=676912 conv=notrunc 2>/dev/null
+# entry big of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=676928 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): block 0 of the i-node = 1325
+host: printf '\000\005\055' | dd of=z.img bs=1 seek=1356 conv=notrunc 2>/dev/null
+step: fsck -y -t no/tmp /dev/rmd4
+step: fsck -f -y /dev/rmd4
+host: cksum z.img; rm z.img
+expect: output contains 'create no/tmp'
+
+== scratch-full
+# no room for the scratch file: the write error; to go on or to end
+-- n
+n
+-- case
+machine: device md4 image:z.img
+machine: device rmd4 image:z.img
+machine: user 0 0
+machine: space . 20 9
+host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 33000 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/f f 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/g g 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /big big 644 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /d/sub 755 0 0 500000000
+host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
+# entry d of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=676912 conv=notrunc 2>/dev/null
+# entry big of /: i-node 0
+host: printf '\000\000' | dd of=z.img bs=1 seek=676928 conv=notrunc 2>/dev/null
+# i-node 6 (/d/g): block 0 of the i-node = 1325
+host: printf '\000\005\055' | dd of=z.img bs=1 seek=1356 conv=notrunc 2>/dev/null
+step: fsck -f -y -t tmp /dev/rmd4
+step: /bin/cat /tmp/fsck.err
+step: fsck -t tmp /dev/rmd4
+stdin: n
+host: cksum z.img; rm z.img
+expect: output contains 'CAN NOT WRITE: BLK'

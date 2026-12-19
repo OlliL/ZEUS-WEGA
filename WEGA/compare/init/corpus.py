@@ -1,6 +1,6 @@
 """Corpus of init (host/recon/corpusrun.py): the original /etc/init against the build (src/cmd/init.c: System III init.c
-as WEGA changed it, with ttytype.c and the termcap of libtermlib, ccv1, libc-v16.a), on the cases of compare/init/tests.txt (host/recon/casefile.py): what init does when it is not process
-1: a new state for the running init (kill of process 1), the messages and exit statuses."""
+as WEGA changed it, with ttytype.c and the termcap of libtermlib, ccv1, libc-v16.a), on the cases of compare/init/tests.txt (host/recon/casefile.py): init as an
+ordinary process (a new state for the running one) and as process 1: states, rc, the lines of /etc/inittab, the shells on the console."""
 import os
 import sys
 
@@ -12,6 +12,8 @@ NAME = 'init'
 ORIG = 'etc/init'
 PROG = 'init'
 CANDIDATES = {'wega': 'src/cmd/init'}
+INSTALLED = True
+ROOT_WRITES = ['etc/inittab', 'bin/sh']
 TIMEOUT = 60
 
 
