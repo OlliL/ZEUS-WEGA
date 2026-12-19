@@ -123,7 +123,16 @@ Phase A, the emulator and the runner:
 
 Phase B, the cases (against the shipped build):
 
-- [ ] B1 the corpora below 50 %
+- [ ] B1 the corpora below 50 % (measured again after A7: `$P8000/tmp/tmp/corpuscov-a8`; percent today). Each function not reached gets a case or a
+  recorded reason; one commit per package. Not cchain, scchain (47): the host driver only, the shipped driver is in cc, scc (79)
+  - [ ] B1a text: nl 48, cw 45, deroff 44, prof 21
+  - [ ] B1b users on the console: login 28, newgrp 29, passwd 9, gpasswd 11
+  - [ ] B1c more 2
+  - [ ] B1d mail 49, ex2.13preserve 27 (it mails the owner)
+  - [ ] B1e system: fsck 48, init 3, update 15, uusetty 41 (first: can init run as process 1 in the emulator)
+  - [ ] B1f the spooler: dqueuer 38, with it xq 68, nq 60
+  - [ ] B1g uucp without a line: uux 23, uucp 40, uuxqt 41, uulog 39
+  - [ ] B1h on the line: uucico 47, with it cu 51, ct 61, remote 67, getfile 50
 - [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
 - [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
