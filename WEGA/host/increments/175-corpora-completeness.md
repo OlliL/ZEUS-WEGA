@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-19 (planned by the owner 2026-11-25); no step started. Runs at the end of the restoration, before the tag `WEGA_3.1`.
+open (in work since 2026-12-19; planned by the owner 2026-11-25): step 1 done (Inventory below), the order of the work to be decided. Runs at the end of the restoration, before the tag `WEGA_3.1`.
 
 ## Goal
 
@@ -15,6 +15,70 @@ emulator could do it. This increment goes through every corpus (`compare/CORPORA
   memory), with the programs and cases waiting for each feature;
 - the features of that list are built in the emulator (one step per feature, `host/z8k-emu/README.md` kept current),
   and the waiting cases are added.
+
+## Inventory (step 1, 2026-12-19)
+
+### How it is measured
+
+`host/tools/corpuscov.py BUILD OUT [NAME ...]`: every corpus runs on the original alone (`corpusrun.py --show`) with
+`Z8K_COVER`; counted are the instructions of the program's own modules (the symbols come from the byte-identical build:
+`checkall.sh -b` with `CHECK_KEEP=1`), not those of the libraries. All corpora: 35 min. `OUT/NAME.funcs` lists for each
+function what is not reached; the results of 2026-12-19: `$P8000/tmp/tmp/corpuscov` (not in git). Limits: a process
+ended by SIGKILL (the timeout of a step) leaves no record; code that only the shipped build has (`#ifdef SHIPPED`) is not
+counted. The corpora themselves compare the original with the shipped build, as before.
+
+### Result
+
+291 programs: 347465 of 479837 instructions of own code reached (72 %); 153 programs have 85 % or more. Not counted: 35
+scripts; casold (another root); pburn, lp, lp_ban (modules not assigned); fse, vls, vnews, fsc (no symbols).
+
+- below 50 %: more 2, init 3, remote 7, passwd 9, uucico 9, gpasswd 11, update 15, prof 21, uux 23, ct 25, dqueuer 26,
+  cu 27, ex2.13preserve 27, login 28, newgrp 29, uulog 39, uucp 40, uusetty 41, uuxqt 41, deroff 44, cw 45, cchain 47,
+  scchain 47, fsck 48, nl 48, mail 49.
+- 50 to 70 %: getfile 50, nohup 51, lint1 52, kdb 52, chroot 52, prs 52, get 56, setlp 56, fc 57, ex 57, uusend 57,
+  csplit 58, doscp 58, csh 59, adb 59, ed 60, admin 60, nq 60, comb 60, dosmkdir 61, cmp 62, error 62, unget 62, delta
+  64, find 64, rmchg 64, uuclean 64, dog 65, strip 65, man 65, uimage 65, pwd 66, bdiff 67, xq 67, sld 68, cas 68,
+  fsdb 68, chkin 69, sdiff 69.
+- 70 to 85 %: expr 70, acctcom 70, lp_nf 70, troffv7 71, sh 71, plzcg 72, objdu 72, ttyconfig 72, restor 73, shut 73,
+  sed 73, grep 74, codgen 74, awk 74, regcmp 74, lint2 74, scodgen 74, cpp 74, nroff 74, objsu 75, make 75, troff 75,
+  acctdusg 75, spellprog 75, cpio 76, echo2 76, atrun 76, id 76, fgrep 76, cb 77, icheck 77, nroffv7 77, tail 77, cat
+  77, upkeep 77, UGETTY 78, acctprc1 78, bc 78, talk 79, dosrmdir 79, tar 79, cc 79, scc 79, accton 80, dd 80, ld 80,
+  ls 80, copydisk 81, rm 81, gld 81, bcheck 81, gopt 81, ncheck 82, ctags 82, cref 82, devnm 82, dumpdir 82, su 83,
+  acctcon1 83, sync 83, mmchek 83, str 83, ar 83, quot 83, scparse 83, dc 83, val 84, cparse 84, who 84, mkdir 84,
+  chkout 84, du 84, sort 84.
+
+Most instructions not reached: ex 8236, uucico 7400, csh 4970, lint1 4963, codgen 3866, scodgen 3857, dqueuer 3722, cas
+3364, more 2901, gopt 2760, nroff 2632, adb 2539, sld 2492, troff 2303, deroff 2205.
+
+No corpus at all: `usr/lib/ex2.13recover`, the scripts of `usr/lib/acct` (runacct, monacct, prdaily, ...), `etc/rc`,
+`etc/rc_csh`.
+
+### Possible today, but noted as impossible or without a case (measured 2026-12-19 with the originals)
+
+| Program | What works | Out of date in the corpus |
+|---|---|---|
+| more | the paging on `console keep` with typed keys (space, q) | "no terminal for it": every run ends with exit 5 |
+| rm | the questions on the console (a file without write permission, -i) | "needs the terminal model" (mv says the same; not measured) |
+| sh | interactive (-i): prompt and commands | "Interactive use is not in the corpus" |
+| ex | line mode with typed commands | "gives no output and runs into the timeout" |
+| dc, ed | SIGINT; ed: SIGHUP writes ed.hup | dc: "the emulator does not run guest signal handlers"; ed: "the signals" |
+| tail | -f, ended by SIGINT | "-f (loops for ever)" |
+| nohup | on the console: nohup.out | "the terminal cases are not in the corpus" |
+| chown | of /dev/console; ls shows the new owner | login below: "to measure" |
+
+Not working: csh on the console (no argument, -i) ends at once, exit 0, no output. Cause not known.
+
+### System calls of the kernel (`src/uts/sys/sysent.c`) without support in `sys.c`
+
+| Call | Witnesses |
+|---|---|
+| stime (25) | date with a time (measured: "no permission" as root) |
+| ptrace, sptrace (26, 58) | adb: :r, breakpoints (measured: "cannot execute") |
+| profil, sprofil (44, 52) | prof, sprof (measured: a program of `cc -p` runs and writes mon.out; prof: "No time accumulated") |
+| sysacct (51) | accton and the accounting of /usr/lib/acct |
+| mdmctl (62) | ttyconfig (below) |
+| stty, gtty (31, 32), setpgrp (39), bpt (40), syslock (53), sgstat (56) | programs that use them: to look for |
+| chroot (61) always EPERM; lkdata, unlk (49, 50) always granted | login, chroot; dqueuer, nq, xq (below) |
 
 ## Steps
 

@@ -40,7 +40,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | done 2026-12-15 |
 | 171 | [Odd source forms: a missing compiler switch, not a bent source](171-odd-forms.md) | done 2026-12-17 |
 | 172 | [dc and ex: the PLZ order and the names the table lacks](172-dc-plz-order.md) | done 2026-12-19 (ex, ex2.13recover keep their data modules) |
-| 175 | [Completeness of all corpora, and the features the emulator still lacks](175-corpora-completeness.md) | active |
+| 175 | [Completeness of all corpora, and the features the emulator still lacks](175-corpora-completeness.md) | open (in work) |
 | 180 | [Whole system: self-hosted build, boot in MAME](180-whole-system.md) | open |
 | 190 | [Release: installation floppy images](190-release-floppies.md) | open |
 | 191 | [Release: the start disk (UDOS) and its sources](191-release-startdisk.md) | open |
