@@ -35,7 +35,6 @@ all: objs
 	cd libcisam ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libu8000 ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libp ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
-	# no make args, not threadsafe
 	cd oldlibc ; $(MAKE)
 	cd oldtermlib ; $(MAKE)
 	cd oldcurses ; $(MAKE)
