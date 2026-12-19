@@ -2,7 +2,7 @@
 
 ## Status
 
-open (in work since 2026-12-19; planned by the owner 2026-11-25): step 1 done (Inventory below), phase A next. Runs at the end of the restoration, before the tag `WEGA_3.1`.
+open (in work since 2026-12-19; planned by the owner 2026-11-25): step 1 (Inventory below) and phase A done, phase B next. Runs at the end of the restoration, before the tag `WEGA_3.1`.
 
 ## Goal
 
@@ -118,7 +118,8 @@ Phase A, the emulator and the runner:
 - [x] A7 (2026-12-19) ptrace, sptrace (`host/z8k-emu/trace.c`, test `tests/trace.c`): adb :r, :b, :c, :s, :k, $r, $c, registers and words written,
   non-segmented and segmented; six cases in the corpus of adb. Phase B: more of adb (the interrupt from the terminal, floating point registers,
   a program with separate I and D, input and output of :r). Not built: the core file of a killed program (`adb prog core` has no case)
-- [ ] A8 checkall, cold, ALL OK
+- [x] A8 (2026-12-19) checkall cold: all equal but the corpora of dqueuer (undefined bytes of its files) and timex (percentages of one clock tick),
+  both corpora corrected; the run after it, with the store: ALL OK
 
 Phase B, the cases (against the shipped build):
 
