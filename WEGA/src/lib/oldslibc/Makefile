@@ -23,6 +23,32 @@ SCCVC = sccvc
 
 all: $(LIBS)
 
+# The modules, in groups with a make of their own: the make of WEGA keeps every directory of a target or source open and has
+# no more than 20 files ("Directory strlen/: Make: Cannot open."): no group may have more than about 12 directories, and
+# the libraries do not name the modules as their sources.
+ARGS = CAS=$(CAS) SCCVC=$(SCCVC)
+OBJS_1 = printf/0_1.o printf/0_2.o printf/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o fseek/0_2.o fseek/0_3.o \
+	rdwr/0_2.o filbuf/0_2.o flsbuf/0_2.o flsbuf/0_3.o endopen/0_2.o endopen/0_3.o findiop/0_2.o
+OBJS_2 = perror/0_2.o cnvt/0_2.o length/0_2.o malloc/0_2.o malloc/0_3.o malloc/0_4.o errlst/0_2.o mktemp/0_2.o \
+	strcpy/0_2.o strncpy/0_2.o strlen/0_2.o
+OBJS_3 = ftell/0_3.o fltioc/0_3.o doscan/0_3.o ecvt/0_3.o chmod/0_3.o creat/0_3.o open/0_3.o read/0_3.o write/0_3.o
+OBJS_4 = v12/rdwr.o v12/fopen.o v12/getw.o v12/scanf.o v12/ungetc.o v12/filbuf.o v12/data.o v12/findiop.o v12/cnvt.o \
+	v12/length.o v12/isatty.o v12/stty.o v12/strcat.o v12/strcpy.o v12/tolower.o
+
+objs: tmp/created
+	$(MAKE) $(ARGS) objs1
+	$(MAKE) $(ARGS) objs2
+	$(MAKE) $(ARGS) objs3
+	$(MAKE) $(ARGS) objs4
+
+objs1: $(OBJS_1)
+
+objs2: $(OBJS_2)
+
+objs3: $(OBJS_3)
+
+objs4: $(OBJS_4)
+
 
 LIBv9 = tmp/putchar.o tmp/scanf.o tmp/doscan.o printf/0_1.o \
         	doprnt/0_1.o tmp/ffltioc.o tmp/ungetc.o tmp/filbuf.o tmp/flsbuf.o tmp/data.o \
@@ -34,7 +60,7 @@ LIBv9 = tmp/putchar.o tmp/scanf.o tmp/doscan.o printf/0_1.o \
         	tmp/read.o tmp/ssgbrk.o tmp/signal.o tmp/umask.o tmp/unlink.o tmp/write.o \
         	tmp/cerror.o
 
-../slibc-v9.a: tmp/created $(LIBv9)
+../slibc-v9.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv9)
 
 LIBv11 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_2.o tmp/ungetc.o \
@@ -45,7 +71,7 @@ LIBv11 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_
 	 tmp/mkseg.o tmp/open.o tmp/read.o tmp/ssgbrk.o tmp/signal.o tmp/umask.o tmp/unlink.o tmp/write.o \
 	 tmp/cerror.o
 
-../slibc-v11.a: tmp/created $(LIBv11)
+../slibc-v11.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv11)
 
 # slibc-v13.a: yacc; the members of slibc-v11 with malloc 0_4
@@ -57,7 +83,7 @@ LIBv13 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_
 	 tmp/mkseg.o tmp/open.o tmp/read.o tmp/ssgbrk.o tmp/signal.o tmp/umask.o tmp/unlink.o tmp/write.o \
 	 tmp/cerror.o
 
-../slibc-v13.a: tmp/created $(LIBv13)
+../slibc-v13.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv13)
 
 tmp/created:
@@ -134,7 +160,7 @@ LIBv12 = fseek/0_3.o ftell/0_3.o v12/rdwr.o v12/fopen.o v12/getw.o fltioc/0_3.o 
 	tmp/mkseg.o open/0_3.o read/0_3.o tmp/sgbrk.o tmp/ssgbrk.o tmp/umask.o \
 	write/0_3.o tmp/chkseg.o tmp/cerror.o
 
-../slibc-v12.a: tmp/created $(LIBv12)
+../slibc-v12.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv12)
 
 v12/data.o: ../libc/common/stdio/data.c
@@ -266,4 +292,4 @@ clean:
 	rm -f $(CLEAN_OBJECTS_3)
 	rm -f $(CLEAN_OBJECTS_4)
 	rm -f $(LIBS) errlst/0_2.s tmp/created tmp/Library.SC
-.PHONY: all clean
+.PHONY: all clean objs objs1 objs2 objs3 objs4
