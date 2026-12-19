@@ -7,3 +7,341 @@ step: gpasswd nosuchgroup
 == other
 -- case
 step: gpasswd adm
+
+== machine root
+# a terminal with the line discipline, the fixed clock and process numbers; root
+-- case
+machine: console tty
+machine: user 0 0
+machine: time 600000000
+machine: pids
+
+== machine user
+# the same, a user
+-- case
+machine: console tty
+machine: user 50 7
+machine: time 600000000
+machine: pids
+
+== change
+# the group of the user, without a password before: the new one, the members get a mail; exit 1 also after a change
+-- t.in
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd
+stdin: t.in
+step: cat /usr/spool/mail/hans /usr/spool/mail/fritz
+expect: output contains 'Changing password for users group'
+expect: output contains 'hans has changed the password for users  group'
+step: cat /etc/group
+
+== old-password
+# a group with a password: the old one is asked
+-- t.in
+grouppw
+abcdef
+abcdef
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- t2
+wrong
+-- case
+machine: use user
+machine: user 50 21
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd secret
+stdin: t.in
+step: gpasswd secret
+stdin: t2
+expect: output contains 'Sorry.'
+step: cat /etc/group
+
+== denied
+# another group of a user
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd secret
+expect: output contains 'Permission denied.'
+expect: exit 1
+
+== no-group
+# without an argument, a group that is not in /etc/group
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use user
+machine: user 50 99
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd
+expect: output contains 'usage: gpasswd group-name'
+expect: exit 1
+
+== root
+# root: every group; no members: mail without a name
+-- t.in
+ABCDEF
+ABCDEF
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd empty
+stdin: t.in
+step: cat /etc/group
+
+== rules
+# the rules of the password, two advices, then it is taken; an empty one changes nothing; the second input differs
+-- t.in
+12
+ab
+AB
+AB
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- t2
+\000
+-- t3
+a-B1
+other
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd last
+stdin: t.in
+step: cat /etc/group
+step: gpasswd last
+stdin: t2
+step: gpasswd last
+stdin: t3
+expect: output contains 'Please use at least one non-numeric character.'
+expect: output contains 'Please use a longer password.'
+expect: output contains 'Password unchanged.'
+expect: output contains 'Mismatch - password unchanged.'
+
+== accept-letters-digits
+# the rules: abcd1
+-- t.in
+abcd1
+abcd1
+abcd1
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd last
+stdin: t.in
+step: cat /etc/group
+
+== accept-capitals-digits
+# the rules: ABCD1
+-- t.in
+ABCD1
+ABCD1
+ABCD1
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd last
+stdin: t.in
+step: cat /etc/group
+
+== accept-both-cases
+# the rules: abCDe
+-- t.in
+abCDe
+abCDe
+abCDe
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd last
+stdin: t.in
+step: cat /etc/group
+
+== etc-no-inode
+# no i-node for the new file: the message
+-- t.in
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use root
+machine: space /etc 9 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd last
+stdin: t.in
+expect: output contains 'Cannot create temporary file'
+expect: exit 1
+
+== salt
+# another clock: the letters of the salt from the other ranges
+-- t.in
+ABCDEF
+ABCDEF
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use root
+machine: time 600000796
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd empty
+stdin: t.in
+step: cat /etc/group
+
+== read-error
+# /etc/group cannot be read: no group
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7::/usr:/bin/sh
+fritz::51:7::/usr:/bin/sh
+-- L/etc/group
+system::0:
+users::7:hans,fritz
+secret:cd5ERaAfKNqHU:21:hans
+empty::22:
+last::23:a,b,c
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/mail/fritz
+-- case
+machine: use root
+machine: bad /etc/group 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: gpasswd last

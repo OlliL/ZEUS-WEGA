@@ -25,3 +25,274 @@ echo x
 -- case
 step: newgrp
 stdin: t.in
+
+== machine root
+# a terminal with the line discipline, the fixed clock and process numbers; root
+-- case
+machine: console tty
+machine: user 0 0
+machine: time 600000000
+machine: pids
+
+== machine user
+# the same, a user
+-- case
+machine: console tty
+machine: user 50 7
+machine: time 600000000
+machine: pids
+
+== member
+# a member of the group: the group is set, the shell of the entry starts; without an argument back to the group of the entry
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp proj
+stdin: t.in
+step: newgrp
+stdin: t.in
+expect: output contains 'gid=20(proj)'
+expect: output contains 'gid=7(users)'
+
+== not-member
+# not a member: Sorry, the old group; the group other takes everybody
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp alone
+stdin: t.in
+step: newgrp other
+stdin: t.in
+expect: output contains 'Sorry'
+expect: output contains 'gid=1(other)'
+
+== password
+# a group with a password: asked only of a user who has none himself
+-- t.in
+grouppw
+id
+-- t2
+wrong
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp secret
+stdin: t.in
+step: newgrp secret
+stdin: t2
+expect: output contains 'gid=21(secret)'
+expect: output contains 'Sorry'
+
+== password-none
+# a member with a password of his own: the password of the group is not asked
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use user
+machine: user 51 7
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp secret
+stdin: t.in
+expect: output contains 'gid=21(secret)'
+
+== root
+# root: any group, no password
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp secret
+stdin: t.in
+expect: output contains 'gid=21(secret)'
+
+== unknown-user
+# a user without an entry: the message and /bin/sh
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use user
+machine: user 77 7
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp proj
+stdin: t.in
+expect: output contains 'You do not exist!'
+
+== unknown-groups
+# the group of the entry is not in /etc/group; a name that is not; too many arguments: the shell comes each time
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use user
+machine: user 52 7
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp
+stdin: t.in
+step: newgrp nosuch
+stdin: t.in
+step: newgrp a b
+stdin: t.in
+expect: output contains 'Unknown group'
+expect: output contains 'nosuch: no such group'
+expect: output contains 'usage: newgrp [groupname]'
+
+== no-shell
+# the shell of the entry is not there: exit 1
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use user
+machine: user 53 7
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp proj
+stdin: t.in
+expect: output contains 'No shell!'
+expect: exit 1
+
+== shell-without-slash
+# a shell without a slash: execl finds it in the working directory only, its name has no - before it
+-- t.in
+id
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr:/bin/sh
+fritz:abmizb72ph5go:51:7::/usr:/bin/sh
+nogrp::52:99::/usr:/bin/sh
+nosh::53:7::/usr:/bin/nosh
+slash::54:7::/usr:sh
+-- L/etc/group
+system::0:
+users::7:
+proj::20:fritz,hans
+secret:cd5ERaAfKNqHU:21:hans,fritz
+alone::22:fritz
+other::1:
+-- case
+machine: use user
+machine: user 54 7
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: newgrp
+stdin: t.in
+host: cp "$WEGA_ROOT/bin/sh" sh
+step: newgrp
+stdin: t.in
+host: rm sh
+expect: output contains 'No shell!'
+expect: output contains 'uid=54(slash)'

@@ -128,7 +128,9 @@ Phase B, the cases (against the shipped build):
   - [x] B1a (2026-12-19) text: nl 48 -> 98, cw 45 -> 87, deroff 44 -> 96, prof 21 -> 98. Not reached: cw: the branches on `incp` and one of
     convc, dead (KNOWLEDGE.md); deroff: the end of the file and the delimiters in some of the uses of the macro C; nl: the codes that need a
     newline in the pattern. cut-* cases: the input ended after each byte. Found: two writes outside `line` in deroff (KNOWLEDGE.md)
-  - [ ] B1b users on the console: login 28, newgrp 29, passwd 9, gpasswd 11
+  - [x] B1b (2026-12-19) users on the console: login 28 -> 96, newgrp 29 -> 96, passwd 9 -> 89, gpasswd 11 -> 94. Not reached: failures of link,
+    unlink, chmod, lkdata and popen of root (no way to make them fail), "Invalid ID" (only without root rights). Found: getlogin of passwd and
+    the first entry of utmp, a full /etc empties /etc/passwd (KNOWLEDGE.md)
   - [ ] B1c more 2
   - [ ] B1d mail 49, ex2.13preserve 27 (it mails the owner)
   - [ ] B1e system: fsck 48, init 3, update 15, uusetty 41 (first: can init run as process 1 in the emulator)

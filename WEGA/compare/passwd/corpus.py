@@ -1,6 +1,6 @@
 """Corpus of passwd (host/recon/corpusrun.py): the original /bin/passwd against the build (src/cmd/passwd.c: System III
-passwd.c with the lock of WEGA, ccv1, libc-v4.a), on the cases of compare/passwd/tests.txt (host/recon/casefile.py): the
-cases that do not change /etc: no login name, an unknown user."""
+passwd.c with the lock of WEGA, ccv1, libc-v4.a), on the cases of compare/passwd/tests.txt (host/recon/casefile.py): a user and
+root change a password on the terminal, the rules, the age field, the errors; /etc is in the layer of the case."""
 import os
 import sys
 
@@ -13,6 +13,7 @@ ORIG = 'bin/passwd'
 PROG = 'passwd'
 CANDIDATES = {'wega': 'src/cmd/passwd'}
 TIMEOUT = 60
+ROOT_WRITES = ['etc/', 'usr/spool/mail/', 'tmp/']	# the files it replaces, the mail to the members
 
 
 def generate(g):
