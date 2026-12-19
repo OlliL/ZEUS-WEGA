@@ -431,6 +431,45 @@ def wait_run(md, secs=20):
     return 'processes left running after the last step: %d (killed after %d s)' % (len(left), secs)
 
 
+def settle(md, secs=10):
+    """between two steps: the processes an earlier step has left running (a daemon: dqueuer) have done what they were told and
+    sleep (twice 0.1 s apart), so that the next step meets them in the same state in every run; secs at most"""
+    f = os.path.join(md, 'alive')
+    if not os.path.exists(f):
+        return
+    with open(f, 'a') as fp:
+        try:
+            fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return	# nobody is left
+        except OSError:
+            pass
+    end = time.time() + secs
+    calm = 0
+    while calm < 2 and time.time() < end:
+        pids = {w for w in open(f).read().split() if w.isdigit()}
+        st = []
+        if os.path.isdir('/proc'):
+            todo = list(pids)
+            while todo:	# and their children: one that has just been forked is not in the file yet
+                d = todo.pop()
+                try:
+                    t = open('/proc/%s/stat' % d).read()
+                    new = [x for x in open('/proc/%s/task/%s/children' % (d, d)).read().split() if x not in pids]
+                except OSError:
+                    continue
+                st.append(t[t.rindex(')') + 2])
+                pids |= set(new)
+                todo += new
+        elif pids:
+            out = subprocess.run(['ps', '-o', 'stat=', '-p', ','.join(pids)], stdout=subprocess.PIPE, text=True).stdout
+            st = [x.strip()[0] for x in out.splitlines() if x.strip()]
+        st = [x for x in st if x != 'Z']
+        if not st:
+            return
+        calm = calm + 1 if all(x in 'SIT' for x in st) else 0
+        time.sleep(0.1)
+
+
 def group_waiting(pgid):
     """every process of the process group sleeps (blocked in a system call: an open of a FIFO, a read, a wait)"""
     states = []
@@ -1053,6 +1092,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         finally:
             if fin:
                 fin.close()
+        settle(md)
         out, err = out.decode('latin-1'), err.decode('latin-1')
         if hasattr(cfg, 'after_step'):
             out, err = cfg.after_step(argv, rc, out, err, rd)

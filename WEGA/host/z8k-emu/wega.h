@@ -194,6 +194,14 @@ int run_console(void);
 int run_console_keep(void);
 int run_tty(void);
 
+/* reclock.c: lkdata, unlk */
+int lk_call(Z8K *c, unsigned n, uint32_t *at);
+int lk_wait(int fd, int wr, int n);
+int lk_wait_path(const char *hp);
+void lk_fork(void);
+void lk_close(void);
+int um_writable(const char *hp);
+
 /* tty.c: the console with its line discipline ("console tty") */
 int tty_read(uint8_t *buf, int n);
 int tty_write(const uint8_t *buf, int n);

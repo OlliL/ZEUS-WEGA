@@ -132,6 +132,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
 			run_alive_pid();	/* the lock on DIR/alive is inherited: the run waits for this process too */
 			kc_fork();
+			lk_fork();
 			ktab_fork();	/* an entry of its own in the process table of the machine */
 			for (i = 1; i < 20; i++) sig_pend[i] = 0;
 			sig_any = 0;
@@ -151,6 +152,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			memcpy(buf, d->buf + d->pos, k);
 			d->pos += k;
 		} else {
+			if (j > 0 && (k = lk_wait(i, 0, j))) return sc_err(c, k);
 			k = dev_rw(i, 0, buf, j);	/* a device whose driver reads itself (md) */
 			if (k == -2 && run_tty() && con_is(i)) k = tty_read(buf, j);
 			if (k == -2) k = read(conhost(i, 0), buf, j);
@@ -164,6 +166,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		i = a_int(&a); p = a_ptr(&a); j = a_int(&a);
 		if (j > (int)sizeof buf) j = sizeof buf;
 		gread(c, p, buf, j);
+		if (j > 0 && (k = lk_wait(i, 1, j))) return sc_err(c, k);
 		k = dev_rw(i, 1, buf, j);
 		if (k == -2 && run_tty() && con_is(i)) k = tty_write(buf, j);
 		if (k == -2) k = write(conhost(i, 1), buf, j);
@@ -196,6 +199,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 		if (!(hp = layer_cow(hp, hbw, sizeof hbw, LAYER_MOD)))
 			return sc_err(c, errno);
+		if ((k = lk_wait_path(hp))) return sc_err(c, k);
 		k = open(hp, O_WRONLY | O_CREAT | O_TRUNC, i & 07777);
 		tmplog("creat %s -> %d", gp, k < 0 ? -errno : k);
 		return sc_res(c, k);
@@ -212,7 +216,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			}
 		devclose(i);
 		if (i >= 0 && i <= 2) stdcon[i] = 0;
-		return sc_res(c, close(i)); }
+		k = close(i);
+		{ int e = errno; lk_close(); errno = e; }
+		return sc_res(c, k); }
 	case 7: {	/* wait */
 		int st; pid_t pid;
 		ktab_wait(1);
@@ -523,6 +529,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			int src = i & 0x3F, con = devfd(src) >= 0 && !devof[src] && devfd(src) == console_ent();
 			devclose(j);
 			k = dup2(src, j);
+			lk_close();
 			if (k >= 0 && devof[src]) dev_dup(src, k);	/* a copy: only the opener ends a proc model */
 			else if (k > 2 && k < 256 && con) dev_setcon(k);	/* a copy of fd 0, 1, 2 as the console */
 			if (k >= 0 && k <= 2) stdcon[k] = con || (devof[src] && console_on() && devof[src] - 1 == console_ent());
@@ -588,9 +595,10 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		p = a_ptr(&a);
 		k = devioctl(c, fd, cmd, p);
 		return k < 0 ? sc_err(c, -k) : sc_ok(c, 0); }
-	case 49: case 50:	/* lkdata, unlk (record locks, lock.c): taken as granted. The processes of a case do not compete for a region;
-				   passwd locks /etc/passwd with them */
-		return sc_ok(c, 0);
+	case 49: case 50: {	/* lkdata, unlk: the start of the region (a long) */
+		uint32_t at = 0;
+		k = lk_call(c, n, &at);
+		return k ? sc_err(c, k) : sc_long(c, at); }
 	case 60: i = a_int(&a); return sc_ok(c, umask(i));
 	default:
 		fprintf(stderr, "z8k: unimplemented system call %u at %02x:%04x\n", n, c->cur_seg, c->cur_pc);

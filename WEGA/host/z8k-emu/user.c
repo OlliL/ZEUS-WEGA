@@ -124,6 +124,8 @@ static int um_perm(const char *hp, int m, int uid, int gid)	/* fio.c access: m 4
 	return (st.st_mode & mm) ? 0 : EACCES;
 }
 
+int um_writable(const char *hp) { return um_on ? um_perm(hp, 2, um_euid, um_egid) == 0 : access(hp, W_OK) == 0; }
+
 static void um_parent(const char *hp, char *dir, size_t n)
 {
 	const char *sl = strrchr(hp, '/');
@@ -224,6 +226,7 @@ int um_call(Z8K *c, unsigned n)
 			if ((k = dev_open_file(hp, 1)) != -2)	/* a special file: its device opened for writing */
 				return k < 0 ? sc_err(c, -k) : sc_ok(c, k);
 			if (!(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD))) return sc_err(c, errno);
+			if ((e = lk_wait_path(hp))) return sc_err(c, e);
 			k = UM_RETRY(hp, S_IWUSR, open(hp, O_WRONLY | O_TRUNC));
 			return k < 0 ? sc_err(c, errno) : sc_ok(c, k);
 		}

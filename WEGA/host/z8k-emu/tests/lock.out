@@ -1,0 +1,20 @@
+at 4
+read only 8
+exclusive: refused 13
+part: refused 13
+beside: granted
+read of read only: granted
+write of read only: refused 13
+read behind 1
+parent gives up
+child has it
+the child's: refused 13
+read X
+after its end: granted
+one of two closed: refused 13
+the last closed: granted
+read only file: granted
+without a name: granted
+flag 8: refused 22
+before the start: refused 22
+pipe: refused 29

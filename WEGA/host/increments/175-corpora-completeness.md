@@ -97,7 +97,10 @@ Phase A, the emulator and the runner:
   (`host/z8k-emu/tty.c`, `machine: console tty`, test `tests/tty.c`). The corpora with `console` are unchanged (48 compared under the old and
   the new emulator; only getty and UGETTY differ, as wanted: they run on `console tty` now). Phase B: the interactive cases of more, ex, vi,
   fse, csh, sh, ed -x, dog, login, su, passwd, gpasswd, newgrp, mail on `console tty`
-- [ ] A3 the locks between processes (lkdata, unlk)
+- [x] A3 (2026-12-19) the locks between processes (`host/z8k-emu/reclock.c`, test `tests/lock.c`); kill of a daemon of an earlier step; the runner
+  waits between two steps until what earlier steps left running sleeps (`settle`). dqueuer, nq and xq work together: start, -r, -k, requests,
+  printing by /usr/lib/lp on a device (`device lp image:FILE`). The corpora of nq and xq have their devices down, so that the requests stay;
+  new cases: nq print, dqueuer daemon. Phase B: xq on active requests and devices, the classes, the mail to the user, the other backends
 - [ ] A4 read and write errors (a file system with a size, EIO)
 - [ ] A5 a serial line with a peer (uucico, remote, cu, ct; owner 2026-12-19: part of 175, no longer after it)
 - [ ] A6 the rest of the list below: the directory read at each read, the kernel counters of timex, links of directories, /dev/lp, /dev/cat; the

@@ -1,5 +1,6 @@
 # The cases of the corpus of dqueuer (compare/dqueuer/corpus.py); the format: host/recon/casefile.py. src = src/cmd/queuer
-# (written from the binary); the man page: src/man/manM/dqueuer.M (-r -n -k). No daemon runs here.
+# (written from the binary); the man page: src/man/manM/dqueuer.M (-r -n -k). The daemon runs only in the
+# last cases.
 
 == two-arguments
 # src: more than one argument: the usage, exit(-1)
@@ -322,3 +323,18 @@ expect: output contains "DEFERRED"
 expect: output contains "a:2"
 expect: output contains "b:1"
 expect: output contains "FIFO"
+
+== daemon
+# man: without option the daemon starts (the parent ends), a second one finds it and ends; -r: it reads the configuration again (SIGUSR1);
+# -k: it ends (SIGTERM); then "cannot find dqueuer". The log shows each
+-- case
+machine: pids
+machine: time 600000000
+machine: user 0 0
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer
+step: dqueuer -r
+step: dqueuer -k
+step: /usr/bin/xq
+step: dqueuer -k

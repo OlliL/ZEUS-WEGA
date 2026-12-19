@@ -1,6 +1,6 @@
 # The cases of the corpus of xq (compare/xq/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/xq.1;
 # src = src/cmd/queuer/xq.c. The process numbers and the clock are fixed (corpus.py). A case with the active configuration
-# file starts /etc/dqueuer (the original; the runner ends the daemon after the last step) and waits 3 seconds for it; the
+# file starts /etc/dqueuer (the original; the runner ends the daemon after the last step); the
 # queues of /usr/spool/queuer/config: lpr (device 1), text (device 1). The user is doc (5, group 0: privileged for xq),
 # games (4, group 1) or the super-user (0).
 
@@ -18,7 +18,6 @@ eins
 -- case
 machine: user 5 0
 step: /etc/dqueuer
-step: /bin/sleep 3
 step: xq
 step: /usr/bin/nq f
 step: /usr/bin/nq -q text f
@@ -31,7 +30,6 @@ eins
 -- case
 machine: user 5 0
 step: /etc/dqueuer
-step: /bin/sleep 3
 step: /usr/bin/nq f
 step: /usr/bin/nq f
 step: /usr/bin/nq f
@@ -44,7 +42,6 @@ step: xq
 -- case
 machine: user 5 0
 step: /etc/dqueuer
-step: /bin/sleep 3
 step: xq -d x
 step: xq -d
 step: xq -dx 1
@@ -54,7 +51,6 @@ step: xq -dx 1
 -- case
 machine: user 5 0
 step: /etc/dqueuer
-step: /bin/sleep 3
 step: xq x
 step: xq -x
 step: xq -f
@@ -66,7 +62,6 @@ step: xq -s -sdkx
 -- case
 machine: user 4 1
 step: /etc/dqueuer
-step: /bin/sleep 3
 step: xq -b
 step: xq -r
 step: xq -Dq
@@ -80,7 +75,6 @@ step: xq -q lpr:1 -sd
 -- case
 machine: user 5 0
 step: /etc/dqueuer
-step: /bin/sleep 3
 step: xq -q :1 -s
 step: xq -q nosuch -s
 step: xq -q lpr:9 -s
@@ -92,7 +86,6 @@ step: xq -q
 -- case
 machine: user 5 0
 step: /etc/dqueuer
-step: /bin/sleep 3
 step: xq -q lpr:1 -s
 step: xq -s
 step: xq -q lpr:1 -q text:1 -s
@@ -104,7 +97,6 @@ step: xq -q lpr -s
 -- case
 machine: user 0 0
 step: /etc/dqueuer
-step: /bin/sleep 3
 step: xq -q lpr -Dq
 step: xq
 step: xq -q lpr -Uq

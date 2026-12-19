@@ -25,6 +25,36 @@ const char *piddir(void)
 	return on ? d : NULL;
 }
 
+/* the host pid of the guest number g in the directory d, when the process still lives; -1 */
+static pid_t pid_live(const char *d, int g)
+{
+	char f[PATH_MAX + 32], b[16];
+	int fd;
+	ssize_t n;
+	snprintf(f, sizeof f, "%s/g%d", d, g);
+	if ((fd = open(f, O_RDONLY)) < 0) return -1;
+	n = read(fd, b, sizeof b - 1);
+	close(fd);
+	if (n <= 0) return -1;
+	b[n] = 0;
+	return kill((pid_t)atol(b), 0) == 0 ? (pid_t)atol(b) : -1;
+}
+
+/* a process of an earlier step that runs on (a daemon): the runner names the directories of the steps pids.0, pids.1, ... */
+static pid_t pid_earlier(int g)
+{
+	char d[PATH_MAX];
+	const char *dot = strrchr(piddir(), '.');
+	pid_t p;
+	int k;
+	if (!dot || strspn(dot + 1, "0123456789") != strlen(dot + 1) || !dot[1]) return -1;
+	for (k = atoi(dot + 1) - 1; k >= 0; k--) {
+		snprintf(d, sizeof d, "%.*s.%d", (int)(dot - piddir()), piddir(), k);
+		if ((p = pid_live(d, g)) > 0) return p;
+	}
+	return -1;
+}
+
 int my_g, fork_k;	/* the guest number of this process (0: not known yet) and how many times it has forked */
 
 /* The number of a child is made of the parent's number and the count of its forks, not of a counter that all processes share: which
@@ -36,7 +66,10 @@ int pid_child(int parent, int k)
 	int fd, g = 100 + (int)(((unsigned)parent * 2654435761u + (unsigned)k * 40503u + 17u) >> 8) % (GPIDMAX - 99);
 	for (;;) {
 		snprintf(f, sizeof f, "%s/g%d", piddir(), g);
-		if ((fd = open(f, O_WRONLY | O_CREAT | O_EXCL, 0600)) >= 0) { close(fd); return g; }
+		if ((fd = open(f, O_WRONLY | O_CREAT | O_EXCL, 0600)) >= 0) {
+			close(fd);
+			if (pid_earlier(g) < 0) return g;
+		}
 		if (++g > GPIDMAX) g = 100;
 	}
 }
@@ -107,16 +140,8 @@ pid_t hostpid(int g)
 {
 	if (g <= 0) return g;	/* a process group, all processes */
 	if (piddir()) {		/* the numbers of pids: the host pid of the guest number, when it still lives */
-		char f[1100], b[16];
-		int fd;
-		ssize_t n;
-		snprintf(f, sizeof f, "%s/g%d", piddir(), g);
-		if ((fd = open(f, O_RDONLY)) >= 0) {
-			n = read(fd, b, sizeof b - 1);
-			close(fd);
-			if (n > 0) { b[n] = 0; if (kill((pid_t)atol(b), 0) == 0) return (pid_t)atol(b); }
-		}
-		return -1;
+		pid_t p = pid_live(piddir(), g);
+		return p > 0 ? p : pid_earlier(g);
 	}
 	if (g == gpid(getpid())) return getpid();
 	for (int i = 0; i < NKIDS; i++) if (kids[i] && g == gpid(kids[i])) return kids[i];

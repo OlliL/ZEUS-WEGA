@@ -111,7 +111,7 @@ results in r4 (r5), on an error the carry set and the error number in r4. Carrie
 exece, chdir, time, ftime, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
 getuid, getgid, setuid, setgid, alarm, pause, utime, access, nice, sync, kill, dup, dup2, pipe, times, signal,
 ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"), mount, umount, lkdata,
-unlk (granted). Another call prints `unimplemented system call N` and fails with EINVAL.
+unlk (below). Another call prints `unimplemented system call N` and fails with EINVAL.
 
 ### Users
 
@@ -221,6 +221,14 @@ and getpgrp (the number of the model; `signal:` of the runner reaches the proces
 with exit; the times and the memory are 0, as they differ between a program and its rebuild; none for a process ended by a
 signal), chroot (a directory of the guest's tree or one of the case), mdmctl (the board of major 8). The clock, the accounting file and the
 modem mask are kept in the run directory (`clock`, `acct`, `modem`): the later steps of a case see them. Test: `tests/kcall.c`.
+
+## Record locks
+
+lkdata and unlk lock regions of a file between the processes of a run (`reclock.c`, kept by the host on the files themselves); as in the
+kernel a read waits for a region another process holds exclusively, a write and creat for any lock, and the locks go with the process, with
+unlk and with its last close of the file. Not modelled: EDEADLOCK (two processes that wait for each other do so for ever) and the size of
+the lock table. Test: `tests/lock.c`. With `pids` a number of a process that an earlier step has left running (a daemon) is known to
+the later steps: kill reaches it, no new process gets it.
 
 ## Limitations
 
