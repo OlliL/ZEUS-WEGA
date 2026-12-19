@@ -11,3 +11,229 @@ step: uulog -d
 == s-only
 -- case
 step: uulog -snosys -x
+
+== gather
+# the files LOG.* go into LOGFILE; -u, -s, both, the begin of a name is enough
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/LOGFILE
+root other (1/5-5:40-100) QUE'D (C.otherA0001)
+-- L/usr/spool/uucp/LOG.00100.0
+hans other (1/5-5:41-101) DONE (WORK HERE)
+hans third (1/5-5:42-101) DONE (WORK HERE)
+-- L/usr/spool/uucp/LOG.00102.0
+root third (1/5-5:43-102) x (y)
+-- L/usr/spool/uucp/LOGx
+not this
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uulog'
+step: sh -c 'cd /usr/work; uulog -uhans'
+step: sh -c 'cd /usr/work; uulog -sother'
+step: sh -c 'cd /usr/work; uulog -sth -uro'
+step: sh -c 'cd /usr/work; uulog -snosys'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'hans other'
+
+== debug
+# -x, an unknown flag, -n
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/LOGFILE
+root other (1/5-5:40-100) QUE'D (C.otherA0001)
+-- L/usr/spool/uucp/LOG.00100.0
+hans other (1/5-5:41-101) DONE (WORK HERE)
+hans third (1/5-5:42-101) DONE (WORK HERE)
+-- L/usr/spool/uucp/LOG.00102.0
+root third (1/5-5:43-102) x (y)
+-- L/usr/spool/uucp/LOGx
+not this
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uulog -x9 -uhans'
+step: sh -c 'cd /usr/work; uulog -z -n1 -d'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'copy file LOG.00100.0'
+expect: output contains 'unknown flag -z'
+expect: output contains '-d option removed'
+
+== locked
+# the lock of another one: nothing is done; with -n0 it is taken away
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/LOGFILE
+root other (1/5-5:40-100) QUE'D (C.otherA0001)
+-- L/usr/spool/uucp/LOG.00100.0
+hans other (1/5-5:41-101) DONE (WORK HERE)
+hans third (1/5-5:42-101) DONE (WORK HERE)
+-- L/usr/spool/uucp/LOG.00102.0
+root third (1/5-5:43-102) x (y)
+-- L/usr/spool/uucp/LOGx
+not this
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+host: > "$Z8K_OVERLAY/usr/spool/uucp/LCK.LOG"
+step: sh -c 'cd /usr/work; uulog -uhans'
+step: sh -c 'cd /usr/work; uulog -n0 -uhans'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== old-lock
+# a lock older than an hour
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/LOGFILE
+root other (1/5-5:40-100) QUE'D (C.otherA0001)
+-- L/usr/spool/uucp/LOG.00100.0
+hans other (1/5-5:41-101) DONE (WORK HERE)
+hans third (1/5-5:42-101) DONE (WORK HERE)
+-- L/usr/spool/uucp/LOG.00102.0
+root third (1/5-5:43-102) x (y)
+-- L/usr/spool/uucp/LOGx
+not this
+-- case
+machine: user 0 0
+machine: pids
+machine: time 2100000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+host: > "$Z8K_OVERLAY/usr/spool/uucp/LCK.LOG"
+step: sh -c 'cd /usr/work; uulog -uhans'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== not-writable
+# LOGFILE cannot be written; a file that cannot be read stays
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/LOGFILE
+root other (1/5-5:40-100) QUE'D (C.otherA0001)
+-- L/usr/spool/uucp/LOG.00100.0
+hans other (1/5-5:41-101) DONE (WORK HERE)
+hans third (1/5-5:42-101) DONE (WORK HERE)
+-- L/usr/spool/uucp/LOG.00102.0
+root third (1/5-5:43-102) x (y)
+-- L/usr/spool/uucp/LOGx
+not this
+-- case
+machine: user 50 7
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; chmod 444 spool/uucp/LOGFILE; chmod 0 spool/uucp/LOG.00102.0; true
+step: sh -c 'cd /usr/work; uulog'
+host: chmod 666 "$Z8K_OVERLAY/usr/spool/uucp/LOGFILE"
+step: sh -c 'cd /usr/work; uulog'
+expect: output contains "can't open"
+host: chmod 644 "$Z8K_OVERLAY"/usr/spool/uucp/LOG.*
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== no-log
+# no LOGFILE: it is made
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/LOG.1
+a b
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uulog'
+step: sh -c 'cd /usr/work; uulog -u'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'

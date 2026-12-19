@@ -1,6 +1,7 @@
 """Corpus of uucp (host/recon/corpusrun.py): the original /bin/uucp against the build (src/cmd/uucp: uucp.c and logent.c of
 3BSD with the changes of WEGA, the modules of uux, the shipped cc), on the cases of compare/uucp/tests.txt
-(host/recon/casefile.py): the usage, an unknown flag, an unknown system and a local copy, as root (-e runs uux and uuxqt: not stable, no case)."""
+(host/recon/casefile.py): copies here, sending,
+receiving, -e (it runs uux), USERFILE, the log, the errors."""
 import os
 import sys
 
@@ -14,7 +15,7 @@ PROG = 'uucp'
 CANDIDATES = {'wega': 'src/cmd/uucp/uucp'}
 ROOT_COPY = ['usr/spool/uucp/remotelines', 'usr/lib/uucp/L.sys', 'usr/lib/uucp/USERFILE']	# the lock and log files of uucp go to the layer
 TIMEOUT = 60
-ROOT_WRITES = ['usr/spool/uucp/']	# what the program writes into the tree: the log and lock files of the spool
+ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy
 
 
 def generate(g):

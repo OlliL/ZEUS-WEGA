@@ -146,7 +146,10 @@ Phase B, the cases (against the shipped build):
     The old cases end their daemon now: nq 457 -> 12 s. For the next change of the emulator: dup2 over a descriptor of an open directory must
     drop the directory (sys.c case 41, as close does): lseek and read of the backend went to the directory of the requests. Tried with a
     corrected copy: the output is then complete, the corpora are equal with both
-  - [ ] B1g uucp without a line: uux 23, uucp 40, uuxqt 41, uulog 39
+  - [x] B1g (2026-12-19) uucp without a line: uux 23 -> 73, uucp 40 -> 71, uuxqt 41 -> 68, uulog 39 -> 60 of all modules; without the functions a
+    program never calls 89, 91, 86, 90. The systems of the cases have "Never" as their time, so uucico ends at once. Not reached: failures of
+    fopen, calloc, popen in the shared modules. Open: one run of 16 of compare/uucp under load lacked the entry uucppublic in a listing
+    of the spool, 200 further runs were equal (the directory code of z8k-emu, fs.c dirof: to look at with its next change)
   - [ ] B1h on the line: uucico 47, with it cu 51, ct 61, remote 67, getfile 50
 - [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)

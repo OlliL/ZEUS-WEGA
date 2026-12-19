@@ -7,3 +7,339 @@ step: uux
 == unknown-system
 -- case
 step: uux nosys!date
+
+== remote
+# a command for another system: the C. file sends the X. file; its file here is sent too (with another name), one there is named as it is
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uux -r other!date'
+step: sh -c 'cd /usr/work; uux -r other!cat !/usr/work/f !g other!/etc/motd other!~/x -n'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'S /usr/work/f D.other'
+expect: output contains 'C cat f g /etc/motd'
+
+== redirect
+# < and > with files here, there and on a third system; quotes, a pipe, a semicolon
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uux -r "other!cat < !f > !/tmp/out"'
+step: sh -c 'cd /usr/work; uux -r "other!cat < other!in > other!~/out"'
+step: sh -c 'cd /usr/work; uux -r "other!cat < third!/etc/x > third!y"'
+step: sh -c 'cd /usr/work; uux -r "other!pr third!/etc/x | lpr ; other!echo (a b) ; ls"'
+step: sh -c 'cd /usr/work; uux -r "other!pr (!not a file) ^ lpr"'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'I D.'
+expect: output contains 'O /tmp/out WEGA'
+expect: output contains 'R /etc/x'
+
+== local
+# a command here: the X. file is made at once and uuxqt runs it; files here, of another system (an R line to get them first)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uux "!cat !f > !out"'
+step: cat /usr/work/out
+step: sh -c 'cd /usr/work; uux "WEGA!cat < !g > !/usr/work/out2"'
+step: cat /usr/work/out2
+step: sh -c 'cd /usr/work; uux -r "!cat other!/etc/x other!~/y < other!z"'
+step: sh -c 'cd /usr/work; uux "!cat other!/etc/x"'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'drei'
+expect: output contains 'R /etc/x D.other'
+
+== pipe-in
+# -p and -: the standard input is sent, or read here
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uux -r -p other!rmail hans < f'
+step: sh -c 'cd /usr/work; uux -r - "!cat > !out" < f'
+step: /usr/lib/uucp/uuxqt
+step: cat /usr/work/out
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'S D.otherB'
+
+== flags
+# the debug output, a flag that is none
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uux -r -x9 other!cat !f'
+step: sh -c 'cd /usr/work; uux -z -r -x other!date'
+expect: output contains 'unknown flag -z'
+expect: output contains 'exit code 0'
+
+== denied
+# USERFILE does not allow the file, /../ in a name, a file others may not read, one that is not there; the files made until then stay in the spool
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+root, /usr/work
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; chmod 600 work/f; true
+step: sh -c 'cd /usr/work; uux -r other!cat !/etc/passwd'
+step: sh -c 'cd /usr/work; uux -r other!cat !/usr/work/../../etc/passwd'
+step: sh -c 'cd /usr/work; uux -r other!cat !f'
+step: sh -c 'cd /usr/work; uux -r other!cat !none'
+step: sh -c 'cd /usr/work; uux -r other!cat !f !none'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'permission denied /etc/passwd'
+expect: output contains "can't copy /usr/work/none"
+
+== start
+# without -r uucico is started for the system (it may not call it: Never)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uux other!date'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== no-directory
+# no /bin/pwd (the shell has its own); a user who is not in passwd
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 77 7
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; chmod 666 lib/uucp/*; chmod 777 ../bin 2>/dev/null; true
+host: mkdir -p "$Z8K_OVERLAY/bin"; chmod 777 "$Z8K_OVERLAY/bin"
+step: /bin/rm -f /bin/pwd
+step: sh -c 'cd /usr/work; uux -r other!cat !f'
+step: sh -c 'cd /usr/work; uux -r other!cat !/usr/work/f'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== no-spool-inode
+# the files of the spool cannot be made
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/uucp 99 0
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uux -r other!date'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'AERROR'
+
+== sequence
+# getseq: a number that is there, 9999, a file that cannot be read; an old lock is taken away
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 2100000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: sh -c 'cd /usr/work; uux -r other!date'
+host: printf 9998 > "$Z8K_OVERLAY/usr/lib/uucp/SEQF"; > "$Z8K_OVERLAY/usr/spool/uucp/LCK.SEQL"
+step: sh -c 'cd /usr/work; uux -r other!date'
+step: cat /usr/lib/uucp/SEQF
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== sequence-locked
+# getseq: the lock of another one: five tries, five seconds each
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+host: > "$Z8K_OVERLAY/usr/spool/uucp/LCK.SEQL"
+step: sh -c 'cd /usr/work; uux -r other!date'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'CAN NOT GET LCK.SEQL'

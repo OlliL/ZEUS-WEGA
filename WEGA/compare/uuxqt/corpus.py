@@ -2,7 +2,7 @@
 uuxqt.c with the changes of WEGA and the uucp modules, shipped cc, /lib/libc.a), at its place in the tree (INSTALLED), on
 the cases of compare/uuxqt/tests.txt (host/recon/casefile.py). uuxqt runs the X. files of /usr/spool/uucp whose files are
 there, for the commands of /usr/lib/uucp/L-cmd.
-Not in the corpus: a denied or failing command (notify mails the user through rmail), -x (the debug lines hold pids)."""
+Also what it forbids, the mail to the user (here and by uux), the locks."""
 import os
 import sys
 
@@ -16,7 +16,7 @@ PROG = 'uuxqt'
 CANDIDATES = {'wega': 'src/cmd/uucp/uuxqt'}
 INSTALLED = True
 TIMEOUT = 60
-ROOT_WRITES = ['usr/spool/uucp/', 'usr/lib/uucp/']
+ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy
 
 PRE = ['machine: time 600000000', 'machine: user 0 0', 'machine: pids']
 
