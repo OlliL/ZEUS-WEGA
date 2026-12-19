@@ -493,9 +493,10 @@ def asm_of(b, j, p, passes, memo):
 
 
 def sources_key(B, bl):
-    """the key of the sources of the pass builds bl (every file of the git tree they read): a row is stale when it moves"""
+    """the key of the sources of the pass builds bl (every file of the git tree they read): a row is stale when it moves;
+    without what the build makes (y.tab.h is there only in a built tree)"""
     return ms.key_of({f: ms.sha_file(os.path.join(REPO, f)) for k in sorted(bl) for f in B[k]['files'] + B[k]['sources']
-                      if not f.startswith('..')})
+                      if not f.startswith('..') and os.path.basename(f) not in matrixfind.GENERATED})
 
 
 def table_path(v):

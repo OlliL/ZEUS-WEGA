@@ -58,7 +58,9 @@ def rel(p):
 def make_n(d, targets):
     """[(cwd, line)] of `make -n -B -w TARGETS` in d: every command line with the directory it runs in"""
     env = dict(os.environ, LC_ALL='C', LANG='C')
-    r = subprocess.run(['make', '-n', '-B', '-w'] + targets + ['PREFIX=' + PREFIX], cwd=d, env=env,
+    # MAKEARGS reaches the makes of the build directories: their ../../crt0.o is made by the make above, which -n only prints,
+    # so in a clean tree it is not there and they would stop ("No rule to make target")
+    r = subprocess.run(['make', '-n', '-B', '-w'] + targets + ['PREFIX=' + PREFIX, 'MAKEARGS=--old-file=../../crt0.o'], cwd=d, env=env,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
     out, stack, raw = [], [d], []
     for line in r.stdout.splitlines():
