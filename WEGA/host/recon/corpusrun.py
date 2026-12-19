@@ -65,6 +65,10 @@ the caller: the modes of the files are not in the keys of the store.
                       pids: the process numbers of a step are the same in every run (100, then by the tree of forks; a
                         directory per step)
                       mount DEV DIR: a file system mounted when the machine starts (default md2 /, md0 /usr, md3 /tmp)
+                      space DIR BLOCKS [INODES]: the file system of the files below DIR (. the case directory, else a directory of the tree) has
+                        that many free blocks of 512 bytes (and i-nodes) at the start: a write or a new file beyond fails (ENOSPC)
+                      bad FILE BLOCK [write]: the block BLOCK (from 0) of FILE (of the case directory, or /PATH; the image of a device
+                        too) cannot be read (EIO); write: not written either (z8k-emu fault.c)
                       kernel, segment, ram, set, raw, proc, inode, file, text, tty, regs, dump: the memory of the machine
                         (/dev/mem, /dev/kmem, the swap partition; a crash dump of it in the case directory): the kernel's
                         tables, made by host/tools/mkmachine.py (its text: the words of each kind). Every machine has
@@ -190,6 +194,8 @@ MACHINE = {
     'console': (r'(keep|tty)?$', ()),			# console [keep|tty]
     'pids': (r'$', ()),				# pids
     'mount': (r'\S+ /\S*$', (1,)),			# mount DEV DIR
+    'space': (r'\S+ \d+( \d+)?$', (0,)),		# space DIR BLOCKS [INODES]
+    'bad': (r'\S+ \d+( write)?$', (0, 1)),		# bad FILE BLOCK [write]
     'device': (r'\S+ \S+:?.*$', (0,)),		# device NAME BACKEND [excl] [console]
     'drive': (r'[0-3] \S+( ro)?$', (0,)),		# drive N FILE [ro]
     'ud': (r'$', ()),				# ud
@@ -619,11 +625,14 @@ def spawn(args, cwd, env, stdin=None, timeout=600, sig=None, ops=()):
         return spawn_signal(args, cwd, env, stdin, timeout, sig, ops)
     with SPAWN:
         p = subprocess.Popen(args, cwd=cwd, env=env, stdin=stdin or subprocess.DEVNULL, stdout=subprocess.PIPE,
-                             stderr=subprocess.PIPE)
+                             stderr=subprocess.PIPE, start_new_session=True)
     try:
         out, err = p.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        p.kill()
+    except subprocess.TimeoutExpired:	# the step with its children: one of them may hold the pipes (a pass of cc that loops)
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
         p.communicate()
         return -999, b'timeout\n', b''
     return p.returncode, out, err

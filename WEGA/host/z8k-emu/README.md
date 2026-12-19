@@ -78,6 +78,8 @@ runner writes it from the `machine:` lines of a case (`compare/README.md`).
 | `console keep` | the same, its settings kept for the run in `DIR/console` (every process and later step sees them) |
 | `pids` | the process numbers are the same in every run, kept in the directory `DIR/pids` (made by the caller; see Processes) |
 | `mount DEV DIR` | a file system mounted at the start: DEV a name of /dev, DIR a guest directory; without one WEGA's md2 /, md0 /usr, md3 /tmp |
+| `space DIR BLOCKS [INODES]` | the file system of the files below DIR (a guest directory, `.` the one the steps start in) has that many free blocks of 512 bytes (and i-nodes) when the run begins: beyond them ENOSPC, as the kernel allocates (`fault.c`) |
+| `bad FILE BLOCK [write]` | block BLOCK (from 0) of FILE (a guest path, a file of the starting directory, the image of a device) gives EIO when read; `write`: when written too |
 | `memory FILE` | the memory of the machine: FILE in the format of a WEGA crash dump (see Memory) |
 | `device NAME BACKEND [excl] [console]` | the device of NAME gets the backend: `image:FILE` (relative to DIR), `host:PATH`, `proc:CMD` (a model program: a byte stream on its stdin and stdout), `console`; `excl`: one open at a time, `console`: only with the console |
 

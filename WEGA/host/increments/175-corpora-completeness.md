@@ -101,7 +101,10 @@ Phase A, the emulator and the runner:
   waits between two steps until what earlier steps left running sleeps (`settle`). dqueuer, nq and xq work together: start, -r, -k, requests,
   printing by /usr/lib/lp on a device (`device lp image:FILE`). The corpora of nq and xq have their devices down, so that the requests stay;
   new cases: nq print, dqueuer daemon. Phase B: xq on active requests and devices, the classes, the mail to the user, the other backends
-- [ ] A4 read and write errors (a file system with a size, EIO)
+- [x] A4 (2026-12-19) read and write errors: `machine: space DIR BLOCKS [INODES]` (ENOSPC) and `machine: bad FILE BLOCK [write]` (EIO), also
+  for the image of a device (`host/z8k-emu/fault.c`, test `tests/fault.c`); the runner ends a step that times out with its children. Tried
+  with cp, sort, ed, ex, cc, cat, grep, sum, dd, tar, ar, mkdir, touch. Phase B: the cases of every program that checks its reads and
+  writes (as, as2, asz2: diskeror; the messages "No space", "read error", "write error")
 - [ ] A5 a serial line with a peer (uucico, remote, cu, ct; owner 2026-12-19: part of 175, no longer after it)
 - [ ] A6 the rest of the list below: the directory read at each read, the kernel counters of timex, links of directories, /dev/lp, /dev/cat; the
   runner: the mode of a case directory

@@ -1,0 +1,21 @@
+write 12 blocks: all
+write 2 more: errno 28
+offset 6656
+again: errno 28
+inside: done
+after unlink: done
+no more than: errno 28
+d.tmp/n0: made
+d.tmp/n1: made
+d.tmp/n2: made
+d.tmp/n3: made
+d.tmp/n4: errno 28
+read: done
+read into the bad block: errno 5
+offset 1024
+read it: errno 5
+read behind it: done
+write a part: errno 5
+write it whole: done
+new block: done
+write: errno 5

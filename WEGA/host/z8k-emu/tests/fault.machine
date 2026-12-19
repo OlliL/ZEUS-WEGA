@@ -1,0 +1,4 @@
+user 0 0
+space d.tmp 14 4
+bad d.tmp/b 2
+bad d.tmp/w 0 write

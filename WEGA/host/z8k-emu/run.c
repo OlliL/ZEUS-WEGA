@@ -42,6 +42,9 @@ static char r_mdev[8][64], r_mdir[8][64];
 static int r_ndev;
 static char r_dname[NRDEV][64], r_dback[NRDEV][1200];
 
+static struct { char a[256]; long x, y; } r_space[8], r_bad[32];
+static int r_nspace, r_nbad;
+
 static void run_load(void)
 {
 	const char *e;
@@ -92,6 +95,20 @@ static void run_load(void)
 				snprintf(r_dback[r_ndev++], sizeof r_dback[0], "image:%.1000s/%.190s", rdir, q + 6);
 			else
 				snprintf(r_dback[r_ndev++], sizeof r_dback[0], "%.1199s", q);
+		}
+		else if (!strcmp(k, "space") && n == 3 && r_nspace < 8) {	/* space DIR BLOCKS [INODES] */
+			long y = -1;
+			sscanf(line, "%*s %*s %*s %ld", &y);
+			snprintf(r_space[r_nspace].a, sizeof r_space[0].a, "%.255s", a);
+			r_space[r_nspace].x = atol(b);
+			r_space[r_nspace++].y = y;
+		}
+		else if (!strcmp(k, "bad") && n == 3 && r_nbad < 32) {	/* bad FILE BLOCK [write] */
+			char w[16] = "";
+			sscanf(line, "%*s %*s %*s %15s", w);
+			snprintf(r_bad[r_nbad].a, sizeof r_bad[0].a, "%.255s", a);
+			r_bad[r_nbad].x = atol(b);
+			r_bad[r_nbad++].y = !strcmp(w, "write");
 		}
 		else if (!strcmp(k, "mount") && n == 3 && r_nmount < 8 && a[0] != '/' && b[0] == '/') {
 			snprintf(r_mdev[r_nmount], sizeof r_mdev[0], "%.63s", a);
@@ -175,6 +192,26 @@ int run_mount(int i, const char **dev, const char **dir)
 	if (i < 0 || i >= r_nmount) return 0;
 	*dev = r_mdev[i];
 	*dir = r_mdir[i];
+	return 1;
+}
+
+int run_space(int i, const char **dir, long *blocks, long *inodes)
+{
+	run_load();
+	if (i < 0 || i >= r_nspace) return 0;
+	*dir = r_space[i].a;
+	*blocks = r_space[i].x;
+	*inodes = r_space[i].y;
+	return 1;
+}
+
+int run_bad(int i, const char **file, long *block, int *wr)
+{
+	run_load();
+	if (i < 0 || i >= r_nbad) return 0;
+	*file = r_bad[i].a;
+	*block = r_bad[i].x;
+	*wr = (int)r_bad[i].y;
 	return 1;
 }
 

@@ -97,10 +97,19 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	char gp[1024], hb[1100], gp2[1024], hb2[1100], hbw[1100];	/* hbw: a name of ROOT moved into the layer (layer_cow) */
 	const char *hp;
 	Ad p, p2;
-	int i, j, k;
+	int i, j, k, e = 0;
 	Dir *d;
 	static unsigned char buf[65536];
 
+	if (fault_space() && (n == 5 || n == 8 || n == 14)) {	/* a new file: an i-node for it */
+		Args f = { c, 0 };
+		p = a_ptr(&f);
+		i = a_int(&f);
+		if (n != 5 || (i & 0400)) {
+			gstr(c, p, gp, sizeof gp);
+			if ((k = fault_new(hostpath(gp, hb, sizeof hb)))) return sc_err(c, k);
+		}
+	}
 	if (um_on && (k = um_call(c, n)) != -2)
 		return k;
 	if ((k = kcall(c, n)) != -2)
@@ -153,6 +162,10 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			d->pos += k;
 		} else {
 			if (j > 0 && (k = lk_wait(i, 0, j))) return sc_err(c, k);
+			if ((k = fault_rw(i, 0, j, &e)) >= 0) {	/* up to the bad block, then the error */
+				if (k > 0 && dev_rw(i, 0, buf, k) == -2 && read(i, buf, k) < 0) { /* the error is the same */ }
+				return sc_err(c, e);
+			}
 			k = dev_rw(i, 0, buf, j);	/* a device whose driver reads itself (md) */
 			if (k == -2 && run_tty() && con_is(i)) k = tty_read(buf, j);
 			if (k == -2) k = read(conhost(i, 0), buf, j);
@@ -167,6 +180,10 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (j > (int)sizeof buf) j = sizeof buf;
 		gread(c, p, buf, j);
 		if (j > 0 && (k = lk_wait(i, 1, j))) return sc_err(c, k);
+		if ((k = fault_rw(i, 1, j, &e)) >= 0) {	/* what fits, then the error */
+			if (k > 0 && dev_rw(i, 1, buf, k) == -2 && write(i, buf, k) < 0) { /* the error is the same */ }
+			return sc_err(c, e);
+		}
 		k = dev_rw(i, 1, buf, j);
 		if (k == -2 && run_tty() && con_is(i)) k = tty_write(buf, j);
 		if (k == -2) k = write(conhost(i, 1), buf, j);

@@ -202,6 +202,14 @@ void lk_fork(void);
 void lk_close(void);
 int um_writable(const char *hp);
 
+/* fault.c: space, bad */
+int run_space(int i, const char **dir, long *blocks, long *inodes);
+int run_bad(int i, const char **file, long *block, int *wr);
+void fault_start(void);
+int fault_rw(int fd, int wr, int n, int *err);
+int fault_new(const char *hp);
+int fault_space(void);
+
 /* tty.c: the console with its line discipline ("console tty") */
 int tty_read(uint8_t *buf, int n);
 int tty_write(const uint8_t *buf, int n);
