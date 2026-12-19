@@ -2,7 +2,7 @@
 
 ## Status
 
-open (in work since 2026-12-19; planned by the owner 2026-11-25): step 1 done (Inventory below), the order of the work to be decided. Runs at the end of the restoration, before the tag `WEGA_3.1`.
+open (in work since 2026-12-19; planned by the owner 2026-11-25): step 1 done (Inventory below), phase A next. Runs at the end of the restoration, before the tag `WEGA_3.1`.
 
 ## Goal
 
@@ -82,16 +82,32 @@ Not working: csh on the console (no argument, -i) ends at once, exit 0, no outpu
 
 ## Steps
 
-1. Inventory: for every corpus, the cases left out or cut short because of the emulator. Sources: the comments in
-   `corpus.py` and `tests.txt`, the notes in `findings.json`, `SYSIII.md`, the man page of the program against its
-   cases (an option or a message without a case is suspect). A first grep (2026-11-25) for remarks about the emulator
-   in `compare/` hits only a few corpora (e.g. df: "the emulator has no /dev/kmem (increment 162)"); most gaps are
-   therefore not marked and have to be found from the man page and the source.
-2. For each gap: can the emulator do it today (measure with a case), or which feature is missing.
-3. The list of missing features, in this file: feature, programs and cases waiting for it, effort, order. Features
-   already planned elsewhere (162: /dev/kmem, /dev/mem, /dev/swap) are referenced, not repeated.
-4. Add every case that is possible now; then build the features in the order of step 3 and add their cases.
-5. checkall ALL OK; `compare/CORPORA` and the corpora's `findings.json` current.
+The order (owner 2026-12-19): the emulator and the runner first, then the cases. The keys of the corpus store hold the binary of
+z8k-emu, `corpusrun.py` and the host tools it runs (`HOST_TOOLS`: mkmachine.py, wegafs.py, ...): a change of one of them makes
+every result of all corpora cold. So their changes are collected in phase A, tested with the emulator's own tests and the
+corpora concerned, and one cold run of checkall closes the phase; in phase B they are not touched (what is found missing is
+collected for one more change at its end). A case or a `corpus.py` changes only the keys of its own corpus.
+
+Phase A, the emulator and the runner:
+
+- [ ] A1 small system calls: chroot, the append flag of open, stime, sysacct, mdmctl, profil and sprofil; setpgrp, sgstat and the others of the
+  table above where a program uses them
+- [ ] A2 the console: output to a copy of fd 0 (getty, UGETTY), csh interactive, the line discipline
+- [ ] A3 the locks between processes (lkdata, unlk)
+- [ ] A4 read and write errors (a file system with a size, EIO)
+- [ ] A5 a serial line with a peer (uucico, remote, cu, ct; owner 2026-12-19: part of 175, no longer after it)
+- [ ] A6 the rest of the list below: the directory read at each read, the kernel counters of timex, links of directories, /dev/lp, /dev/cat; the
+  runner: the mode of a case directory
+- [ ] A7 ptrace (adb), last
+- [ ] A8 checkall, cold, ALL OK
+
+Phase B, the cases (against the shipped build):
+
+- [ ] B1 the corpora below 50 %
+- [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
+- [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
+- [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
+- [ ] B5 checkall ALL OK; `compare/CORPORA` in the order of the times
 
 ## Missing features (the list of step 3)
 
@@ -262,9 +278,10 @@ the case: `PATH=/bin:/usr/bin`, `HOME=/`): the corpus compares it as it comes.
 |---|---|---|---|
 | a write that fails (a full file system: ENOSPC; a file size limit) and a read that fails (EIO) on a file of the case | the files of the guest are host files: `machine: mount DEV DIR` only sets st_dev below DIR, it has no size; no ulimit; EIO only for a block behind the end of an md partition | /bin/as, /lib/as2, /lib/asz2 (170 3.4): the read and write errors of the intermediate and object files (diskeror and its codes); most programs of the corpora: their messages of a failed read or write have no case | to decide here: e.g. `machine: mount DEV DIR size=N` (the bytes below DIR counted, write and creat fail with ENOSPC at N) and a machine line for EIO on reads below DIR; then the cases of every program that checks its reads and writes |
 
-### New devices (entered 2026-11-28, owner): after this increment, in the architecture of increment 162
+### New devices (entered 2026-11-28, owner), in the architecture of increment 162
 
-Devices that the emulator does not support today are built after 175, as drivers of the architecture of
+The serial line and /dev/lp belong to 175 (A5, A6; owner 2026-12-19). The other devices that the emulator does not support today
+are built after 175, as drivers of the architecture of
 `162-kernel-memory-model.md` (layers 1 to 6): further terminals (sio tty0, tty2..tty7 with their own backends, sy
 /dev/tty), lp, mt, rd, cpu2 and usr1..6. Witnesses: write and wall to another user's terminal (write `no-permission`:
 ENXIO without a model), remote on /dev/tty0, login and getty beyond the console, rm with a terminal on stdin (its
