@@ -25,7 +25,7 @@ CRT0MODE =
 NONSEG_OBJS = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o comm1.o vinit1.o sym1.o sym2.o
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/cparse build/seg/scparse
-OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segv1/scparse build/segvk/scparse build/segvc/scparse build/segvl/scparse
+OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segv1/scparse build/segvc/scparse build/segvl/scparse
 
 all: $(ALL_TARGETS)
 
@@ -60,6 +60,9 @@ build/segv1/scparse: crt0.o FORCE
 build/segvc/scparse: crt0.o FORCE
 	cd build/segvc ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_D12 -DOLD_D4R -DOLD_D6T -DOLD_D6C -DOLD_D22 -DOLD_D6D -DOLD_D13 -DOLD_D25 -DOLD_D12R -DOLD_D8L -DOLD_D82"
 
+# vk: not in OLD_TARGETS. OLD_D1S reads what a malloc'd symbol entry held before, so the malloc linked in decides; with the one
+# of the shipped /lib/libc.a (stage1) three kernel modules (sys4, lock, iget) come out with other frames. It needs $(LIBC)
+# (libc-v5.a), which is there only after make lib: vkinstall, stage2 of src/Makefile.
 build/segvk/scparse: crt0.o FORCE
 	cd build/segvk ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_D25 -DOLD_D1S -DOLD_D82 -DOLD_D8L"
 
@@ -67,7 +70,7 @@ build/segvl/scparse: crt0.o FORCE
 	cd build/segvl ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_D25 -DOLD_D1S -DOLD_D82 -DOLD_D8L"
 
 clean:
-	for d in $(ALL_TARGETS) $(OLD_TARGETS) ; do\
+	for d in $(ALL_TARGETS) $(OLD_TARGETS) build/segvk/scparse ; do\
 		dir=`expr $$d : '\(.*\)/[^/]*'`;\
 		FILES="$$dir/cparse $$dir/scparse $$dir/cgram1.c";\
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
@@ -93,12 +96,14 @@ oldinstall: $(OLD_TARGETS)
 	cp build/nonsegv1m/cparse $(PREFIX)/lib/v1m/cparse
 	[ -d $(PREFIX)/lib/vz ] || mkdir $(PREFIX)/lib/vz
 	cp build/nonsegvz/cparse $(PREFIX)/lib/vz/cparse
-	[ -d $(PREFIX)/lib/vk ] || mkdir $(PREFIX)/lib/vk
-	cp build/segvk/scparse $(PREFIX)/lib/vk/scparse
 	[ -d $(PREFIX)/lib/vc ] || mkdir $(PREFIX)/lib/vc
 	cp build/segvc/scparse $(PREFIX)/lib/vc/scparse
 	[ -d $(PREFIX)/lib/vl ] || mkdir $(PREFIX)/lib/vl
 	cp build/segvl/scparse $(PREFIX)/lib/vl/scparse
+
+vkinstall: build/segvk/scparse
+	[ -d $(PREFIX)/lib/vk ] || mkdir $(PREFIX)/lib/vk
+	cp build/segvk/scparse $(PREFIX)/lib/vk/scparse
 
 #################
 # CRT0 Target
@@ -155,4 +160,4 @@ sym2.o: ../../sym2.c
 
 FORCE:
 
-.PHONY: all install clean old oldinstall
+.PHONY: all install clean old oldinstall vkinstall

@@ -242,8 +242,9 @@ ferror(_pfile)` and the block `lng:` behind the cases `O X U D l`; segmon: `char
 *nsegs`; slibc malloc: `union store *r` in front of `register unsigned onw` in realloc and an unused `int spare` in calloc).
 Both libraries are built by vl
 (`CC = ccvl`, `SCC = sccvl` in `src/lib/libc/Makefile`; owner's decision), so
-checkall measures every rule of vl on all their members. vl itself is compiled by the shipped cc: in stage 1 linked with
-the shipped /lib/libc.a (and the old printf), in stage 2 with `libc-v5.a` (codgen) and `libc-v8.a` (driver). No member of the two libraries is left in `oldcc/`.
+checkall measures every rule of vl on all their members. vl itself is compiled by the shipped cc: linked with
+the shipped /lib/libc.a and the old printf (stage 1), as every old pass but the scparse of vk (`libc-v5.a`, stage 2: the malloc counts,
+src/cmd/cc/cparse/Makefile). No member of the two libraries is left in `oldcc/`.
 
 ### vm: the cparse of the programs of 11/18/83
 

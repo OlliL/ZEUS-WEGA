@@ -3668,3 +3668,10 @@ byte-identical (scratch and tree).
 - So `OLD_D67` (v1r had it, v1j has not) has no witness among them, and the switches v1j has more change none of them. `OLD_D67` stays with v1l (od cput), `OLD_D1R` with v1j.
 - The popt of v1r (without `OLD_D20`, `OLD_D52`), which v1j, v1l and v1p run too, is now that of v1j: `/lib/v1j/popt`.
 - Older entries here and the findings of the programs still name v1r.
+
+## 2026-12-19: stage2 reduced to the scparse of vk and sldo
+
+- stage2 built all old passes and drivers again, by the same cc, with libc-v5 and libc-v8 in place of /lib/libc.a and the old printf. Without it (a checkall -b with stage2 = sldo alone) every object of lib, cmd and uts is the
+  same but three of the kernel by sccvk: sys4.o, lock.o, iget.o. One pass at a time in a whole root: the scparse of vk alone makes the difference (`OLD_D1S`, the stale `sfldc` of a malloc'd entry: the malloc of the
+  shipped libc hands out other entries). The scodgen, the spopt and the driver of stage 1 give the same.
+- So stage1 builds all but that scparse, stage2 that one with libc-v5 (`vkinstall`) and sldo.

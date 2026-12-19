@@ -1,7 +1,7 @@
 # WEGA src: the libraries and the commands, each with the compiler and the libc of its time.
 #
 #   make                  everything, in this order:
-#   make stage1           the old compilers including their cas, with the shipped tools and the shipped /lib/libc.a; installed below OLDROOT.
+#   make stage1           the old compilers (but for the scparse of sccvk) including their cas, with the shipped tools and the shipped /lib/libc.a; installed below OLDROOT.
 #                         printf, fprintf, sprintf and _doprnt come from the old libc (OLDPRINTF): popt uses the value of sprintf, the
 #                         buffer (the shipped one returns a count); the shipped _doprnt reads base and val of the last conversion
 #                         for a %s (uninitialised: "r2" came out as "-2" behind the old printf, libl reject.c). With the old
@@ -9,7 +9,8 @@
 #                         first _fegcvt of libc.a, the real fltioc.o with the floating point output, comes in (text overflow of
 #                         the vc scodgen); the shipped _doprnt.o stands behind fltioc.o in libc.a and gets them from ffltioc.o.
 #   make lib              lib/libc/libc.a and lib/libc-vN.a, with the shipped tools and the old compilers
-#   make stage2           the old compilers once more, now with the libc of their time; installed below OLDROOT
+#   make stage2           what of the old compilers needs the libraries of make lib: the scparse of sccvk (its malloc counts, cmd/cc/cparse/Makefile)
+#                         and sldo; installed below OLDROOT. The others are those of stage1: built with the libc of their time they give the same code
 #   make cmds             cmd/
 #   make uts              the kernel (uts/)
 #   make install          the shipped programs and libc.a of cmd/ and lib/, stripped as the originals, and the kernel (uts/), below PREFIX
@@ -50,15 +51,7 @@ lib: FORCE
 	cd lib ; $(MAKE) MAKEARGS=$(MAKEARGS)
 
 stage2:
-	cd cmd/cc/cparse ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
-	cd cmd/cc/codgen ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
-	cd cmd/cc/popt   ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
-	cd cmd/cc        ; $(MAKE) clean ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) old
-
-	cd cmd/cc/cparse ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
-	cd cmd/cc/codgen ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
-	cd cmd/cc/popt   ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
-	cd cmd/cc        ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
+	cd cmd/cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
 	cd cmd/sld       ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
 
 cmds:
