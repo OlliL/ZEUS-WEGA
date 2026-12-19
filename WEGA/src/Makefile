@@ -16,7 +16,8 @@
 #   make floppies         what the installation floppies need besides the install tree (boot0.fd), below FLOPPIES (host/floppies)
 #   make clean
 #
-# OLDROOT: where the old compilers go (bin/ccvN, lib/vN/, lib/old/cas). PREFIX: the root of make install.
+# OLDROOT: where the old compilers go (bin/ccvN, lib/vN/, lib/old/cas); with OLDROOT=dir dir/bin must be in PATH, the drivers find
+# their passes relative to their own directory. PREFIX: the root of make install.
 
 CC = cc
 CAS = cas

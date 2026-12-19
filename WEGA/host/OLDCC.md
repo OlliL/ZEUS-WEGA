@@ -35,7 +35,8 @@ peephole optimizer (descends from the Plexus `c2`); cas decides the jump forms.
 - One source and one Makefile per pass; every old version is a target of it, built in its own directory with its switches
   (`src/cmd/cc/cparse/build/nonsegv1`, `codgen/build/nonsegv1l`, ..., the segmented v1 passes in `build/segv1`; `make old`,
   `make oldinstall`). The cas of v0 and v0p is `make oldcas` in `src/cmd/cas` (built in `old/`). Built programs are not in git.
-- The driver `cc.c` with `OLD_V1`, `OLD_V0`, `OLD_V0P` runs `/lib/vN/cparse`, `codgen`, `popt`. `sccv1` (`-DSCC -DOLD_V1`) runs `/lib/v1/scparse`,
+- The driver `cc.c` with `OLD_V1`, `OLD_V0`, `OLD_V0P` runs `/lib/vN/cparse`, `codgen`, `popt`. The old drivers look for `/lib/vN` and `/lib/old`
+  relative to their own directory (`DIR/ccvN`: `DIR/../lib/vN`; started by name they search themselves in `PATH`), so OLDROOT can be any directory; the rest is that of the system. `sccv1` (`-DSCC -DOLD_V1`) runs `/lib/v1/scparse`,
   `scodgen`, `spopt`, built with the switches of v1. v0 and v0p run `/lib/old/cas`;
   v1 runs `/bin/cas`. cpp, gopt, ld, crt0.o and libc.a are the shipped ones.
 - `make -C host oldroot` builds all of them and installs them into a tree of symbolic links to the WEGA tree

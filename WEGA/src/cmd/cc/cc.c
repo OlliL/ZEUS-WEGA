@@ -174,6 +174,7 @@ char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/vl/codgen", "/lib/vl/scodgen");
 char	*popt		= SEG("/lib/popt", "/lib/spopt");
 #else
+#define SHIPDRV		/* cc, scc: the shipped drivers, not one of the old compilers */
 char	*cparse		= SEG("/lib/cparse", "/lib/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/codgen", "/lib/scodgen");
@@ -277,6 +278,67 @@ char	**clp;
 int	idexit();
 char	*alloc(), *savestr(), *cat(), *basename(), *lastchar(), *setsuf(), *cutsuf();
 
+#ifndef SHIPDRV
+/*
+ * The old compilers (not in the originals): their own passes, /lib/vN and /lib/old, are looked for relative to the directory
+ * of the driver (DIR/ccvN: DIR/../lib/vN), so that the tree of make oldinstall can stand anywhere. The rest (cpp, gopt, the
+ * shipped passes, ld, crt0.o, libc.a) is that of the system.
+ */
+static char	*owndir;	/* the directory of the driver with a / at its end, 0: not found */
+
+static
+setown(name)
+char	*name;
+{
+	register char	*p, *q, *s;
+	char	*getenv();
+
+	s = 0;
+	for (p = name; *p; p++)
+		if (*p == '/')
+			s = p;
+	if (s) {
+		owndir = alloc(s - name + 2);
+		for (p = name, q = owndir; p <= s; )
+			*q++ = *p++;
+		return;
+	}
+	/* started by a search of PATH: the same search again */
+	if ((p = getenv("PATH")) == 0)
+		return;
+	for (;;) {
+		owndir = q = alloc(strlen(p) + strlen(name) + 2);
+		while (*p && *p != ':')
+			*q++ = *p++;
+		if (q != owndir)
+			*q++ = '/';
+		strcpy(q, name);
+		if (access(owndir, 1) == 0) {
+			*q = 0;
+			return;
+		}
+		if (*p++ == 0)
+			break;
+	}
+	owndir = 0;
+}
+
+static char *
+ownpass(p)
+char	*p;
+{
+	char	*q;
+
+	if (owndir == 0 || (strncmp(p, "/lib/v", 6) && strncmp(p, "/lib/old/", 9)))
+		return p;
+	q = alloc(strlen(owndir) + strlen(p) + 3);
+	strcpy(q, owndir);
+	strcat(q, "..");
+	strcat(q, p);
+	return q;
+}
+#endif
+
 main(argc, argv)
 int	argc;
 char	**argv;
@@ -291,6 +353,13 @@ char	**argv;
 	hupign = signal(SIGHUP, SIG_IGN) & 01;
 	termign = signal(SIGTERM, SIG_IGN) & 01;
 	setsigs(idexit);
+#ifndef SHIPDRV
+	setown(argv[0]);
+	cparse = ownpass(cparse);
+	codgen = ownpass(codgen);
+	popt = ownpass(popt);
+	cas = ownpass(cas);
+#endif
 	av = (char **)alloc((argc + 20) * 2);
 	av[1] = "-X";
 	clp = av + 2;

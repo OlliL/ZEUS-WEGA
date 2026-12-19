@@ -2,7 +2,7 @@
 #
 #   make              build/nonseg/cc, build/seg/scc
 #   make old          the drivers of the old compilers in build/nonsegVER, build/segv1 (sccv1), build/segv1c (sccv1c)
-#   make install PREFIX=dir, make oldinstall PREFIX=dir (dir/bin/ccVER, sccv1)
+#   make install PREFIX=dir, make oldinstall PREFIX=dir (dir/bin/ccVER, sccv1; they find their passes in dir/lib/VER, wherever dir is)
 #   make clean
 
 SHELL = /bin/sh
@@ -88,6 +88,7 @@ install: $(ALL_TARGETS)
 	$(STRIP) $(PREFIX)/bin/scc
 
 oldinstall: $(OLD_TARGETS)
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	for v in v0 v0a v0z v0p v1 v1r v1p v1m v1l v1c v1j; do \
 		cp build/nonseg$$v/cc $(PREFIX)/bin/cc$$v ; \
 	done
