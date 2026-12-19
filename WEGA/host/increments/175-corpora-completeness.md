@@ -131,7 +131,8 @@ Phase B, the cases (against the shipped build):
   - [x] B1b (2026-12-19) users on the console: login 28 -> 96, newgrp 29 -> 96, passwd 9 -> 89, gpasswd 11 -> 94. Not reached: failures of link,
     unlink, chmod, lkdata and popen of root (no way to make them fail), "Invalid ID" (only without root rights). Found: getlogin of passwd and
     the first entry of utmp, a full /etc empties /etc/passwd (KNOWLEDGE.md)
-  - [ ] B1c more 2
+  - [x] B1c (2026-12-19) more 2 -> 97. Not reached: dead code (the codes of a message that never comes, returns behind exit), the output buffer
+    full at single putchar, fork and sleep
   - [ ] B1d mail 49, ex2.13preserve 27 (it mails the owner)
   - [ ] B1e system: fsck 48, init 3, update 15, uusetty 41 (first: can init run as process 1 in the emulator)
   - [ ] B1f the spooler: dqueuer 38, with it xq 68, nq 60
