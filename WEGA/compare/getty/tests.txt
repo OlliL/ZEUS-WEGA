@@ -1,13 +1,12 @@
 # The cases of the corpus of getty (compare/getty/corpus.py); the format: host/recon/casefile.py. Where an expectation
 # comes from: src = src/cmd/getty.c, man = src/man/manM/getty.M. t.in is the console input: the login name, then what
 # /etc/login reads (its password: getpass on /dev/tty); at the end of the input login ends. The clock stands still.
-# What is compared: the exit status and the files getty writes (/etc/utmp, /usr/adm/wtmp in the layer). The output is
-# not seen: getty writes to dup(0) of the console, and z8k-emu gives EBADF for a write there (fd 0 of the console is the
-# step's input); so is the output of /etc/login, which getty starts with that descriptor.
+# The terminal is the kernel's (machine: console tty): the prompt and the echo of getty (it sends even parity itself, so half of the
+# characters have bit 7), then the output of /etc/login in the modes getty has left.
 
 == machine base default
 -- case
-machine: console
+machine: console tty
 machine: user 0 0
 machine: time 436000000
 

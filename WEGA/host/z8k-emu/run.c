@@ -34,7 +34,7 @@
 
 static int loaded, have;
 static char rdir[1100];
-static int r_user, r_uid, r_gid, r_time, r_console, r_keep, r_pids;
+static int r_user, r_uid, r_gid, r_time, r_console, r_keep, r_tty, r_pids;
 static long r_secs;
 static int r_nmount;
 static char r_memory[1200];
@@ -70,6 +70,7 @@ static void run_load(void)
 		else if (!strcmp(k, "time") && n == 2) { r_time = 1; r_secs = strtol(a, NULL, 0); }
 		else if (!strcmp(k, "console") && n == 1) r_console = 1;
 		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "keep")) { r_console = 1; r_keep = 1; }
+		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "tty")) { r_console = 1; r_tty = 1; }
 		else if (!strcmp(k, "pids") && n == 1) r_pids = 1;
 		else if (!strcmp(k, "memory") && n >= 2) {	/* the rest of the line: a path may hold blanks */
 			char *q, *t;
@@ -181,6 +182,7 @@ int run_mount(int i, const char **dev, const char **dir)
 const char *run_memory(void) { run_load(); return r_memory[0] ? r_memory : NULL; }
 
 int run_console(void) { run_load(); return r_console; }
+int run_tty(void) { run_load(); return r_tty; }	/* the console with its line discipline (tty.c) */
 int run_console_keep(void) { run_load(); return r_keep; }
 int run_pids(void) { run_load(); return r_pids; }
 

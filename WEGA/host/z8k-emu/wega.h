@@ -167,6 +167,9 @@ int console_ent(void);
 int devfd(int fd);
 int dev_fstat(int fd, struct stat *st);
 int conhost(int fd, int wr);
+int con_fd(int wr);
+void con_start(void);
+int con_is(int fd);
 void dev_dup(int from, int to);
 void dev_setcon(int fd);
 int dev_of_path(const char *gp);
@@ -189,6 +192,13 @@ int run_user(int *uid, int *gid);
 int run_time(long *secs);
 int run_console(void);
 int run_console_keep(void);
+int run_tty(void);
+
+/* tty.c: the console with its line discipline ("console tty") */
+int tty_read(uint8_t *buf, int n);
+int tty_write(const uint8_t *buf, int n);
+int tty_ioctl(Z8K *c, unsigned cmd, Ad p);
+
 int run_pids(void);
 void run_alive(void);
 int run_mount(int i, const char **dev, const char **dir);

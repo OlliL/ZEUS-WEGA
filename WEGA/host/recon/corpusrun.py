@@ -59,6 +59,9 @@ the caller: the modes of the files are not in the keys of the store.
                       console [keep]: the minimal terminal: stdin/out of the steps are the console for isatty, ttyname,
                         the tty ioctls; /dev/console and /dev/tty are it. Its settings belong to one process (a fork is a
                         host fork); keep: to the case, every process and step sees what one of them set
+                      console tty: the terminal as the kernel's driver makes it (z8k-emu tty.c): what is typed (stdin, operator: type) goes
+                        through erase, kill, echo, RAW and CBREAK as the program has set them, ^C (\\177, the interrupt character of
+                        WEGA) is a signal, the output gets CR NL and blanks for tabs; stdout and stderr are one screen
                       pids: the process numbers of a step are the same in every run (100, then by the tree of forks; a
                         directory per step)
                       mount DEV DIR: a file system mounted when the machine starts (default md2 /, md0 /usr, md3 /tmp)
@@ -184,7 +187,7 @@ class CaseError(Exception):
 MACHINE = {
     'user': (r'\d+ \d+$', ()),			# user UID GID
     'time': (r'\d+$', ()),				# time SECONDS
-    'console': (r'(keep)?$', ()),			# console [keep]
+    'console': (r'(keep|tty)?$', ()),			# console [keep|tty]
     'pids': (r'$', ()),				# pids
     'mount': (r'\S+ /\S*$', (1,)),			# mount DEV DIR
     'device': (r'\S+ \S+:?.*$', (0,)),		# device NAME BACKEND [excl] [console]

@@ -1,6 +1,6 @@
 /* drv_sio.c - sio, the terminals (src/uts/dev/siok.c, tty.c), and sy, /dev/tty (sys.c): today the console only (minor 1):
- * the minimal terminal of the machine; its tty ioctls keep the settings (the terminal does not act on them yet). The other
- * terminals (tty0, tty2..tty7) and a /dev/tty of their own come after increment 175. */
+ * with "console" and "console keep" the minimal terminal (its tty ioctls keep the settings, it does not act on them), with "console tty"
+ * the one of tty.c. */
 #include "wega.h"
 
 static const char *con_statefile(void);
@@ -56,8 +56,10 @@ static void con_save(void)
 static int sio_ioctl(Z8K *c, int e, int fd, unsigned cmd, Ad p)
 {
 	(void)fd;
-	if (e != console_ent())
+	if (strcmp(devent[e].model, "console"))	/* the console, and /dev/tty as it */
 		return -ENOTTY;
+	if (run_tty())
+		return tty_ioctl(c, cmd, p);
 	con_load();
 	switch (cmd) {
 	case ('t' << 8) | 8: gwrite(c, p, con_sgtty, 6); return 0;			/* TIOCGETP */
@@ -73,4 +75,4 @@ static int sio_ioctl(Z8K *c, int e, int fd, unsigned cmd, Ad p)
 }
 
 const Driver drv_sio = { "sio", backend_open, backend_close, sio_ioctl, NULL };
-const Driver drv_sy = { "sy", backend_open, backend_close, drv_noioctl, NULL };
+const Driver drv_sy = { "sy", backend_open, backend_close, sio_ioctl, NULL };

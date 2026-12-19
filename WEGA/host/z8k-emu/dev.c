@@ -295,12 +295,46 @@ int dev_fstat(int fd, struct stat *st)	/* 1: fd is a device, st its stat */
 	return 0;
 }
 
-/* an fd that an open of /dev/... gave for the console model: a terminal reads the keyboard (host fd 0) and writes the
- * screen (host fd 1) on the same descriptor (fse opens /dev/tty O_RDWR); fds 0, 1, 2 keep their own host fds */
+/* The keyboard and the screen of the console: the host fds 0 and 1 of the start, copied above the guest's numbers: the guest may close or
+ * replace its own 0 and 1 (csh reads the terminal by a copy of 0 and closes 0) */
+static int conkeep[2] = { -1, -1 };
+static struct stat constat[2];
+
+void con_start(void)
+{
+	int i;
+	if (!console_on()) return;
+	for (i = 0; i < 2; i++) {
+		conkeep[i] = fcntl(i, F_DUPFD_CLOEXEC, 500);
+		if (fstat(i + 1, &constat[i]) < 0) memset(&constat[i], 0, sizeof constat[i]);
+	}
+	if (run_tty() && getpgrp() != getpid() && !isatty(0)) setpgid(0, 0);	/* the job of the terminal: an interrupt typed goes to it alone */
+}
+
+int con_fd(int wr) { return conkeep[wr] >= 0 ? conkeep[wr] : wr; }
+
+int con_is(int fd)	/* fd is the console (/dev/console, /dev/tty, the 0, 1, 2 of the start or a copy) */
+{
+	int e = devfd(fd);
+	return e >= 0 && !strcmp(devent[e].model, "console");
+}
+
+static int con_screen(int fd)	/* the host fd is a copy of the 1 or 2 of the start */
+{
+	struct stat st;
+	int i;
+	if (fstat(fd, &st) < 0) return 0;
+	for (i = 0; i < 2; i++) if (st.st_dev == constat[i].st_dev && st.st_ino == constat[i].st_ino) return 1;
+	return 0;
+}
+
+/* the host fd of a read or write of the guest fd: a terminal reads the keyboard and writes the screen on the same descriptor (fse
+ * opens /dev/tty O_RDWR, getty writes to a copy of fd 0); the 1 and 2 of the start keep their own host fds (the runner has them apart) */
 int conhost(int fd, int wr)
 {
-	if (fd > 2 && fd < 256 && devof[fd] && !strcmp(devent[devof[fd] - 1].model, "console")) return wr ? 1 : 0;
-	return fd;
+	if (!con_is(fd)) return fd;
+	if (wr && (fd == 1 || fd == 2) && (!devof[fd] || con_screen(fd))) return fd;
+	return con_fd(wr);
 }
 
 void dev_dup(int from, int to)	/* to is a copy of the device fd from (dup, dup2) */

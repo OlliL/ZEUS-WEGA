@@ -9,5 +9,4 @@ UGETTY from the linked getty with `src/cmd/ugetty.sh` (dd, echo, cmp: it runs on
 bytes at the offsets are the 8 calls of that getty and fails otherwise; the shipped build ($(SHIP) set) compiles getty.c
 with -DUGETTY, since its code lies elsewhere. Byte-identical, measured 2026-11-30.
 
-The corpus: the cases of the getty corpus (`corpus.py`); the output, UGETTY's only difference, is not seen under z8k-emu
-(increment 175).
+The corpus: the cases of the getty corpus (`corpus.py`); on the terminal of `console tty` the output, UGETTY's only difference, is seen (none of its own).

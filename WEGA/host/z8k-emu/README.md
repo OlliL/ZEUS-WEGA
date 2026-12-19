@@ -74,6 +74,7 @@ runner writes it from the `machine:` lines of a case (`compare/README.md`).
 | `user UID GID` | the guest runs as that WEGA user (0 is root): the kernel's permission rules (see Users) |
 | `time SECONDS` | the clock stands at SECONDS since 1970 (the guest's zone is EST) |
 | `console` | the minimal terminal: fds 0, 1, 2 are /dev/console, and /dev/console and /dev/tty are it (see Console) |
+| `console tty` | the terminal with its line discipline, the settings kept for the run (see Console) |
 | `console keep` | the same, its settings kept for the run in `DIR/console` (every process and later step sees them) |
 | `pids` | the process numbers are the same in every run, kept in the directory `DIR/pids` (made by the caller; see Processes) |
 | `mount DEV DIR` | a file system mounted at the start: DEV a name of /dev, DIR a guest directory; without one WEGA's md2 /, md0 /usr, md3 /tmp |
@@ -162,8 +163,17 @@ modelled); the host core limit is 1.
 
 With `console` fds 0, 1, 2 are /dev/console: `isatty`, `ttyname` and the terminal ioctls (TIOCGETP, SETP, SETN,
 TIOCGETC, SETC, TCGETA, TCSETA, TCSETAW, ...) work and keep their settings (default B9600, erase #, kill @, ECHO,
-CRMOD); the bytes are the step's stdin and output: the settings do not act on them yet (increment 175). A descriptor
+CRMOD); the bytes are the step's stdin and output: the settings do not act on them. A descriptor
 0, 1, 2 that the guest closes or replaces is no console any more; a dup of it is.
+
+With `console tty` the console is the terminal of the kernel's driver (`tty.c`, from `src/uts/dev/tty.c` and `tt0.c`): lines with
+erase (^H), kill (^X), `\` and ^D, echo, RAW and CBREAK with VMIN and VTIME, the interrupt (DEL) and quit characters as signals to the
+process group, the output modes (CR NL, blanks for tabs); the V7 and the termio calls set the same modes. stdout and stderr are one
+screen. The state is the file `tty` of the run directory. It differs from the kernel where a case would otherwise depend on the time:
+a character is taken when a program reads (its echo stands there; an interrupt character typed is seen only by a program that
+reads), one at a time without ICANON; the end of the typed text is the end of the file. Test: `tests/tty.c`.
+
+In every mode the terminal is kept when the program closes its fd 0, and a copy of fd 0 can be written (csh, getty).
 
 ### Memory
 
@@ -214,7 +224,7 @@ modem mask are kept in the run directory (`clock`, `acct`, `modem`): the later s
 
 ## Limitations
 
-- The console does not act on its settings (echo, erase, raw mode: increment 175); one terminal only.
+- `console` and `console keep` do not act on their settings (`console tty` does); one terminal only.
 - No core file; no ptrace (adb runs no process); zombies of guest processes are not in the process table; the entry
   of a process killed by a signal stays (hidden from the others).
 - Mounted file systems are read only; ".." above a mounted directory is not modelled.

@@ -67,6 +67,7 @@ int main(int argc, char **argv)
 	sig_start();
 	run_alive();
 	um_start();
+	con_start();
 	{
 		char cwd[1024];
 		const char *ov = getenv("Z8K_OVERLAY");

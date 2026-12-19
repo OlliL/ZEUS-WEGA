@@ -66,7 +66,7 @@ No corpus at all: `usr/lib/ex2.13recover`, the scripts of `usr/lib/acct` (runacc
 | nohup | on the console: nohup.out | "the terminal cases are not in the corpus" |
 | chown | of /dev/console; ls shows the new owner | login below: "to measure" |
 
-Not working: csh on the console (no argument, -i) ends at once, exit 0, no output. Cause not known.
+csh on the console ended at once (it closes fd 0 and reads a copy of it): repaired in A2.
 
 ### System calls of the kernel (`src/uts/sys/sysent.c`) without support in `sys.c`
 
@@ -93,7 +93,10 @@ Phase A, the emulator and the runner:
 - [x] A1 (2026-12-19) small system calls (`host/z8k-emu/kcall.c`, test `tests/kcall.c`): chroot, the append flag of open and fcntl, stime, sysacct,
   mdmctl, profil, sprofil, sgstat, setpgrp; also fcntl F_DUPFD (gave 0) and a path with ".." (passed by the layer). Corpora chroot, accton,
   ttyconfig adapted; date, prof, sprof, acctcom, login can have their cases now (phase B). Not built: stty, gtty (31, 32), bpt, syslock: no user known
-- [ ] A2 the console: output to a copy of fd 0 (getty, UGETTY), csh interactive, the line discipline
+- [x] A2 (2026-12-19) the console: output to a copy of fd 0 (getty, UGETTY), csh interactive (it closes fd 0), the line discipline
+  (`host/z8k-emu/tty.c`, `machine: console tty`, test `tests/tty.c`). The corpora with `console` are unchanged (48 compared under the old and
+  the new emulator; only getty and UGETTY differ, as wanted: they run on `console tty` now). Phase B: the interactive cases of more, ex, vi,
+  fse, csh, sh, ed -x, dog, login, su, passwd, gpasswd, newgrp, mail on `console tty`
 - [ ] A3 the locks between processes (lkdata, unlk)
 - [ ] A4 read and write errors (a file system with a size, EIO)
 - [ ] A5 a serial line with a peer (uucico, remote, cu, ct; owner 2026-12-19: part of 175, no longer after it)

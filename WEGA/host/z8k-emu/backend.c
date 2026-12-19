@@ -32,7 +32,7 @@ int backend_open(int e, int mode)
 		fd = open(strchr(m, ':') + 1, mode & 3);
 		if (fd < 0) return -errno;
 	} else if (!strcmp(m, "console")) {
-		fd = dup((mode & 3) == 1 ? 1 : 0);
+		fd = dup(con_fd((mode & 3) == 1));
 		if (fd < 0) return -errno;
 	} else if (!strncmp(m, "proc:", 5)) {
 		int sv[2];

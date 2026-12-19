@@ -152,6 +152,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			d->pos += k;
 		} else {
 			k = dev_rw(i, 0, buf, j);	/* a device whose driver reads itself (md) */
+			if (k == -2 && run_tty() && con_is(i)) k = tty_read(buf, j);
 			if (k == -2) k = read(conhost(i, 0), buf, j);
 			else if (k < 0) { errno = -k; k = -1; }
 		}
@@ -164,6 +165,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (j > (int)sizeof buf) j = sizeof buf;
 		gread(c, p, buf, j);
 		k = dev_rw(i, 1, buf, j);
+		if (k == -2 && run_tty() && con_is(i)) k = tty_write(buf, j);
 		if (k == -2) k = write(conhost(i, 1), buf, j);
 		else if (k < 0) { errno = -k; k = -1; }
 		kc_count(k);
@@ -524,12 +526,16 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			if (k >= 0 && devof[src]) dev_dup(src, k);	/* a copy: only the opener ends a proc model */
 			else if (k > 2 && k < 256 && con) dev_setcon(k);	/* a copy of fd 0, 1, 2 as the console */
 			if (k >= 0 && k <= 2) stdcon[k] = con || (devof[src] && console_on() && devof[src] - 1 == console_ent());
+			if (k >= 0 && k <= 2 && src == 0 && k != 0 && con) dev_setcon(k);
 			return sc_res(c, k);
 		}
 		k = dup(i);
 		if (k >= 0 && k < 256 && i >= 0 && i < 256 && devof[i]) dev_dup(i, k);
 		else if (k > 2 && k < 256 && i >= 0 && i <= 2 && devfd(i) >= 0 && devfd(i) == console_ent()) dev_setcon(k);
-		else if (k >= 0 && k <= 2) stdcon[k] = 0;
+		else if (k >= 0 && k <= 2) {
+			stdcon[k] = i >= 1 && i <= 2 && stdcon[i];	/* a copy of 1 or 2 of the start: the same host stream */
+			if (i == 0 && stdcon[0]) dev_setcon(k);	/* of the keyboard: the screen too (getty writes to dup(0)) */
+		}
 		return sc_res(c, k);
 	case 42: {	/* pipe */
 		int fd[2];

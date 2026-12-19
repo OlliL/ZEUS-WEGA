@@ -1,0 +1,26 @@
+tab     and nl
+abc
+line 4: a b c 12
+ab c
+line 3: a c 12
+xyz
+new
+line 4: n e w 12
+a\b
+line 4: a 10 b 12
+longer line
+part 3: l o n
+rest 9: g e r   l i n e 12
+eof 0:
+cbreak 1: x
+child: cbreak 1 echo 0
+interrupt 1, read -1
+raw	nl
+raw 1: 15
+raw 1: 1
+raw 1: 12
+123min 3 3: 1 2 3
+4MIN 0 1: 4
+dev tty
+56
+after close 3: 5 6 12
