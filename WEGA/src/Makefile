@@ -46,8 +46,11 @@ stage1: lib/stage1lib.a
 	cd cmd/cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
 	cd cmd/cc        ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF)  /lib/libc.a'
 
+# lib and uts are directories here: make of WEGA takes such a target for done (it has no .PHONY; behind FORCE it is done only when the
+# clock stands after the time of the directory). With two colons and nothing behind them the commands run always.
+
 # not everything in lib/ is threadsafe
-lib: FORCE
+lib::
 	cd lib ; $(MAKE) MAKEARGS=$(MAKEARGS)
 
 stage2:
@@ -57,7 +60,7 @@ stage2:
 cmds:
 	cd cmd ; $(MAKE) all
 
-uts:
+uts::
 	cd uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
 
 install:
@@ -78,7 +81,5 @@ clean:
 	cd lib ; $(MAKE) clean
 	cd cmd ; $(MAKE) clean
 	cd uts ; $(MAKE) clean
-
-FORCE:
 
 .PHONY: all stage1 lib stage2 cmds uts install floppies clean
