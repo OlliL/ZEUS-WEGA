@@ -286,7 +286,7 @@ short, unsigned, unions, enums, statics of a function) give the object of the ZE
 
 dqueuer (09/12/83, crt0 3.2, padded, D1 loose: the shipped generation) subtracts the frame offsets of `OFFSET` of a first
 member at run time, as v0 and v1 do (D65), the shipped codgen not. `ccvq` (`-DOLD_VQ` in `src/cmd/cc`, `build/nonsegvq`) runs
-the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen (built as `build/nonseg`) with `OLD_D65`. Its
+the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen with `OLD_D65`, built by the shipped cc as every old pass. Its
 users: dqueuer (nq, xq and lpr have the same idiom in setstat of icom.c).
 
 ### The old scc of cas
