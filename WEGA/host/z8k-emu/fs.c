@@ -466,6 +466,8 @@ static const char *hostpath1(const char *g, char *buf, size_t n)
 	return buf;
 }
 
+static int is_tmp(const char *g) { return !strncmp(g, "/tmp", 4) && (g[4] == 0 || g[4] == '/'); }	/* a /tmp in the layer is the whole /tmp: the tree's does not show through */
+
 int istmp(const char *gp) { return strncmp(gp, "/tmp/", 5) == 0; }
 
 /* a host inode as the 16 bits of WEGA; never 0, which marks a free directory slot */
@@ -479,7 +481,7 @@ static unsigned ino16(ino_t ino)
 	if (ino > 0 && ino < 0x10000) return (unsigned)ino;	/* the numbers of the guest /dev (devtab) and small host numbers stay as they are */
 	h = ((uint32_t)ino ^ (uint32_t)((uint64_t)ino >> 32)) * 2654435761u;
 	i = (unsigned)(h >> 16) & 0xFFFF;
-	return i ? i : 0xFFFF;
+	return i == 0 || i == 0xFFFF ? 0xFFFE : i;	/* ls takes -1 for "no such file" */
 }
 
 /* The size of a directory as stat gives it: the entries of its WEGA image (16 bytes each: . and .., the names of dirload), not the host's
@@ -494,6 +496,7 @@ long dirlen(const char *path)
 	const char *ov = getenv("Z8K_OVERLAY");
 	size_t ol = ov ? strlen(ov) : 0;
 	if (!(dp = opendir(path))) return 0;
+	if (ol && !strncmp(path, ov, ol) && is_tmp(path + ol)) ol = 0;
 	while ((de = readdir(dp)) != NULL && nn < 2048) {
 		if (!strcmp(de->d_name, ".") || !strcmp(de->d_name, "..") || !strncmp(de->d_name, ".wh.", 4) || !strcmp(de->d_name, ".wegafs-manifest.tsv")) continue;
 		if (*rootlogf) {
@@ -647,7 +650,7 @@ static Dir *dirscan(int fd, const char *path)
 	{	/* a directory of the Z8K_OVERLAY layer that is in ROOT too lists both: the names of ROOT it does not hold are added */
 		const char *ov = getenv("Z8K_OVERLAY");
 		size_t ol = ov ? strlen(ov) : 0;
-		if (ol && !strncmp(path, ov, ol) && path[ol] == '/') {
+		if (ol && !strncmp(path, ov, ol) && path[ol] == '/' && !is_tmp(path + ol)) {
 			char rd[PATH_MAX];
 			DIR *rp2;
 			snprintf(rd, sizeof rd, "%s%s", root, path + ol);
@@ -730,6 +733,18 @@ void dirload(int fd, const char *path)	/* at the open */
 	d->at = t.at;
 	d->next = dirs;
 	dirs = d;
+}
+
+void dirclose(int fd)	/* the descriptor is closed, or another file is there now (dup2) */
+{
+	Dir **dp, *d;
+	for (dp = &dirs; (d = *dp); dp = &d->next)
+		if (d->fd == fd) {
+			*dp = d->next;
+			free(d->buf);
+			free(d);
+			return;
+		}
 }
 
 /* the directory of fd, NULL; what has changed since the open is there, as the kernel reads the file of the directory: a name that has gone

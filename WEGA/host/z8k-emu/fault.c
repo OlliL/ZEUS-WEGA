@@ -188,6 +188,15 @@ int fault_new(const char *hp)	/* a new name of the host: ENOSPC when its file sy
 	if (sl) snprintf(d, sizeof d, "%.*s", sl == hp ? 1 : (int)(sl - hp), hp);
 	else snprintf(d, sizeof d, ".");
 	if (!realpath(d, r)) return 0;
+	{	/* a directory that only the tree has: the new file goes into the layer (layer_cow) */
+		const char *ov = getenv("Z8K_OVERLAY"), *rr = realroot();
+		size_t l = strlen(rr);
+		char ro[PATH_MAX], t[2 * PATH_MAX];
+		if (ov && *ov && below(r, rr) && strcmp(rr, "/") && realpath(ov, ro)) {
+			snprintf(t, sizeof t, "%s%s", ro, r + l);
+			snprintf(r, sizeof r, "%.*s", (int)sizeof r - 1, t);
+		}
+	}
 	if ((s = sp_of(r)) < 0 || sp[s].inodes < 0) return 0;
 	used(s, &b, &in);
 	return in - sp[s].ibase >= sp[s].inodes ? ENOSPC : 0;

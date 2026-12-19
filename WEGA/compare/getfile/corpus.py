@@ -16,4 +16,4 @@ TIMEOUT = 90
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'getfile')
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'getfile', prefix=['machine: pace 10 10'])

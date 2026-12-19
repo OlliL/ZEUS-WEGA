@@ -260,7 +260,7 @@ int kcall(Z8K *c, unsigned n)	/* -2: not one of these */
 		set_time((int32_t)t);
 		return sc_ok(c, c->r[4]); }
 	case 39:	/* setpgrp (1), getpgrp (0): the group of the model; signals of the runner reach the process as before */
-		if (a_int(&a)) { pgrp = gpid(getpid()); ktab_pgrp(pgrp); line_newpgrp(); }
+		if (a_int(&a)) { pid_setgroup(pgrp, gpid(getpid())); pgrp = gpid(getpid()); ktab_pgrp(pgrp); line_newpgrp(); }
 		return sc_ok(c, pgrp ? pgrp : ktab_getpgrp());
 	case 44:	/* profil(buffer, size, offset, scale) */
 		p = a_ptr(&a);

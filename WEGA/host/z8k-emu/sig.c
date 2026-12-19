@@ -83,6 +83,36 @@ void sig_exec(void)	/* exec: caught signals go back to the default, ignored ones
 		if (sig_kernel[w] && !(sig_kernel[w] & 1)) { sig_kernel[w] = 0; sig_disp(w, 0); }
 }
 
+/* alarm and pause with "pace SLEEP [ALARM]" of the machine: the seconds of an alarm are ALARM times as short; when the process waits
+   for it in a pause (sleep of the library) it has nothing else to do: SLEEP times. The clock does not go faster. */
+unsigned pace_alarm(unsigned n)
+{
+	struct itimerval it, old;
+	long long us, f = run_pace(1);
+	if (f == 1 && run_pace(0) == 1) return alarm(n);
+	us = n * 1000000LL / f;
+	memset(&it, 0, sizeof it);
+	it.it_value.tv_sec = us / 1000000;
+	it.it_value.tv_usec = us % 1000000;
+	setitimer(ITIMER_REAL, &it, &old);
+	us = (old.it_value.tv_sec * 1000000LL + old.it_value.tv_usec) * f;
+	return (us + 999999) / 1000000;
+}
+
+void pace_pause(void)
+{
+	struct itimerval it;
+	long long us;
+	if (run_pace(0) != run_pace(1) && !sig_any && getitimer(ITIMER_REAL, &it) == 0 &&
+	    (us = it.it_value.tv_sec * 1000000LL + it.it_value.tv_usec) > 0) {
+		us = us * run_pace(1) / run_pace(0) + 1;
+		it.it_value.tv_sec = us / 1000000;
+		it.it_value.tv_usec = us % 1000000;
+		setitimer(ITIMER_REAL, &it, NULL);
+	}
+	while (!sig_any) tty_watch(50);
+}
+
 int wstat(int st)	/* a host wait status with the WEGA number of the signal */
 {
 	if (WIFSIGNALED(st)) {

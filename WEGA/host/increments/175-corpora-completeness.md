@@ -152,19 +152,19 @@ Phase B, the cases (against the shipped build):
 - [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
 - [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
-- [ ] B5 the emulator and the runner once more: what phase B has found, in one change (it makes every result of all corpora cold), each with a test
+- [ ] B5 (the list in front of B2, owner 2026-12-20) the emulator and the runner once more: what phase B has found, in one change (it makes every result of all corpora cold), each with a test
   of the emulator; then the cases that waited for it, checkall ALL OK, `compare/CORPORA` in the order of the times
-  - [ ] 1 `machine: space DIR N 0`: a directory of the tree that is not in the layer yet takes the first new file in spite of it (B1d)
-  - [ ] 2 `ls /tmp` with a `tmp` in the layer shows the /tmp of the tree, not that of the run (B1d)
-  - [ ] 3 kill of a process group by the number of `pids`: -N goes to the host as it is; init needs it for the flags t and k of a process that
+  - [x] 1 (2026-12-20) `machine: space DIR N 0`: a directory of the tree that is not in the layer yet takes the first new file in spite of it (B1d)
+  - [x] 2 (2026-12-20) `ls /tmp` with a `tmp` in the layer shows the /tmp of the tree, not that of the run (B1d)
+  - [x] 3 (2026-12-20; case flags-kill of init) kill of a process group by the number of `pids`: -N goes to the host as it is; init needs it for the flags t and k of a process that
     runs and for 1 to 2 (B1e)
-  - [ ] 4 dup2 over a descriptor of an open directory must drop the directory (sys.c case 41, as close does): lseek and read of a backend
+  - [x] 4 (2026-12-20) dup2 over a descriptor of an open directory must drop the directory (sys.c case 41, as close does): lseek and read of a backend
     of dqueuer went to the directory of the requests. Tried with a corrected copy: the output is then complete, the corpora are equal (B1f)
-  - [ ] 5 ino16 (fs.c) gives a host i-node the number 0xFFFF for two hash values of 65536, and ls.c takes an i-node number of -1 for "no
+  - [x] 5 (2026-12-20) ino16 (fs.c) gives a host i-node the number 0xFFFF for two hash values of 65536, and ls.c takes an i-node number of -1 for "no
     file": 0xFFFE at most. Measured: 4 of 100000 files missing in ls, all in echo *; until then a case can differ by chance (B1g, B1h)
-  - [ ] 6 sleep and alarm in a time of their own: the corpora of uucico and cu wait 5 minutes each, the machine has nothing to do meanwhile (B1h)
-  - [ ] 7 a typed interrupt character is seen only when a process reads the terminal (wanted for an interrupt while ~%put of cu sends) (B1h)
-  - [ ] 8 `signal:` comes only after the last operator line; wanted between them (B1h)
+  - [x] 6 (2026-12-20; `machine: pace SLEEP [ALARM]`: uucico 306 -> 80 s, cu 324 -> 22, remote 322 -> 24, getfile 66 -> 7) sleep and alarm in a time of their own: the corpora of uucico and cu wait 5 minutes each, the machine has nothing to do meanwhile (B1h)
+  - [x] 7 (2026-12-20; case put-interrupted of cu) a typed interrupt character is seen only when a process reads the terminal (wanted for an interrupt while ~%put of cu sends) (B1h)
+  - [x] 8 (2026-12-20) `signal:` comes only after the last operator line; wanted between them (B1h)
 
 ## Missing features (the list of step 3)
 

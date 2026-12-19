@@ -162,6 +162,8 @@ int gpid(pid_t pid);
 void kidadd(pid_t pid);
 void kiddel(pid_t pid);
 pid_t hostpid(int g);
+void pid_setgroup(int old, int g);
+int pid_group(int g, int sig);
 int devtab_active(void);
 int console_on(void);
 int console_ent(void);
@@ -224,6 +226,10 @@ int tty_opened(int pgrp);
 void tty_release(void);
 int tty_gone(int l);
 int tty_dropped(int l);
+void tty_watch(int ms);
+unsigned pace_alarm(unsigned n);
+void pace_pause(void);
+void dirclose(int fd);
 
 /* trace.c: ptrace */
 extern int tr_on;
@@ -258,6 +264,7 @@ uint32_t line_modem(void);
 void run_alive_peer(void);
 
 int run_pids(void);
+int run_pace(int alarms);
 void run_alive(void);
 int run_mount(int i, const char **dev, const char **dir);
 const char *run_memory(void);

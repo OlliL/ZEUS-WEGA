@@ -264,6 +264,12 @@ pid_t tr_wait(int *st)	/* wait: the host's status, or -2 and the signal in st fo
 		for (i = n = 0; i < nkid; i++) if (!kid[i].stopped) p[n++] = (struct pollfd){ kid[i].fd, POLLIN, 0 };
 		if (poll(p, n, 10) > 0 && !(p[0].revents & POLLIN)) usleep(500);	/* it has ended: the status comes */
 	}
+	while (run_tty()) {	/* the keyboard meanwhile */
+		pid = waitpid(-1, st, WNOHANG);
+		if (pid) return pid;
+		if (sig_any) { errno = EINTR; return -1; }
+		tty_watch(5);
+	}
 	return wait(st);
 }
 

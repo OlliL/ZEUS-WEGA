@@ -4,7 +4,7 @@
  *
  * What differs from the kernel, so that a case gives the same output in every run:
  *  - a character typed is taken when a program reads, one at a time, not when it arrives: the echo stands where the program reads, and an
- *    interrupt character is seen only by a program that reads (signal: of the runner sends one at any time);
+ *    interrupt character is seen by a program that reads, sleeps or waits for a child (tty_watch; signal: of the runner sends one at any time);
  *  - a read without ICANON gets VMIN characters (with 0: one, if there is one in VTIME), not all that were typed ahead;
  *  - no delays (the fill characters of OFILL are there), no stop and start of the output (^S, ^Q are taken out of the input).
  * At the end of the typed text (the runner has closed it) a read gives 0, the end of the file; a real terminal would wait.
@@ -76,6 +76,8 @@ typedef struct {
 	int col, esc, nraw, ncan, excl;
 	int carr, pgrp;		/* a line: the carrier, the process group (of the host) */
 	uint8_t raw[HOG + 1], can[HOG + 1];
+	int reader, npend;	/* the console: the process that waits for a key (of the host), the keys tty_watch has taken before */
+	uint8_t pend[HOG];
 } Tty;
 
 static Tty t;
@@ -304,7 +306,7 @@ static void canon(void)		/* a line of the raw queue into the canonical one */
 	t.nraw -= i;
 }
 
-static int con_key(int ms, uint8_t *ch)
+static int con_wait(int ms, uint8_t *ch)
 {
 	struct pollfd p = { con_fd(0), POLLIN, 0 };
 	int n;
@@ -315,6 +317,61 @@ static int con_key(int ms, uint8_t *ch)
 	}
 	n = read(con_fd(0), ch, 1);
 	return n < 0 ? -errno : n;
+}
+
+static int con_pend(uint8_t *ch)
+{
+	if (!t.npend) return 0;
+	*ch = t.pend[0];
+	memmove(t.pend, t.pend + 1, --t.npend);
+	return 1;
+}
+
+static int con_key(int ms, uint8_t *ch)
+{
+	int n;
+	for (;;) {
+		lock(-1);
+		n = con_pend(ch);
+		t.reader = n ? 0 : getpid();
+		unlock();
+		if (n) return 1;
+		n = con_wait(ms < 0 ? 200 : ms, ch);	/* again now and then: another reader may have ended, and tty_watch taken a key */
+		if (n == -1000 && ms < 0) { if (sig_any) return -EINTR; continue; }
+		lock(-1);
+		if (t.reader == getpid()) t.reader = 0;
+		unlock();
+		return n;
+	}
+}
+
+/* ms at most of a process that sleeps or waits for a child: the keyboard is looked at, as the interrupt of the kernel does, so that the interrupt
+   and the quit character are a signal although nobody reads; all else stays for the reader as it was typed (its echo comes when it is read).
+   Not for an input that is a file (typed ahead). */
+void tty_watch(int ms)
+{
+	static int off = -1;
+	struct pollfd p = { con_fd(0), POLLIN, 0 };
+	struct stat st;
+	uint8_t ch;
+	int sig = 0, c, n = 0;
+	if (off < 0) off = !run_tty() || !console_on() || fstat(p.fd, &st) < 0 || S_ISREG(st.st_mode);
+	if (off) { poll(NULL, 0, ms); return; }
+	if (poll(&p, 1, ms) <= 0) return;
+	lock(-1);
+	if (!t.reader || kill(t.reader, 0) < 0)
+		while (!sig && t.npend < HOG && poll(&p, 1, 0) > 0) {
+			if ((n = read(p.fd, &ch, 1)) <= 0) { if (n == 0) off = 1; break; }
+			c = ch & (t.iflag & I_ISTRIP ? 0177 : 0377);
+			if ((t.lflag & L_ISIG) && (c == t.cc[VINTR] || c == t.cc[VQUIT])) {
+				sig = c == t.cc[VINTR] ? 2 : 3;
+				if (!(t.lflag & L_NOFLSH)) { t.npend = 0; flush_in(); }
+			} else
+				t.pend[t.npend++] = ch;
+		}
+	unlock();
+	if (sig) kill(0, sig_host(sig));
+	else if (n <= 0 && !off) poll(NULL, 0, 5);	/* a reader is there, or the queue is full */
 }
 
 static int key(int l, int ms, uint8_t *ch)	/* 1: a character; 0: the end of the text; -1000: none in ms; -2000: no carrier; -errno */

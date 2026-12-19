@@ -78,6 +78,7 @@ runner writes it from the `machine:` lines of a case (`compare/README.md`).
 | `console keep` | the same, its settings kept for the run in `DIR/console` (every process and later step sees them) |
 | `pids` | the process numbers are the same in every run, kept in the directory `DIR/pids` (made by the caller; see Processes) |
 | `mount DEV DIR` | a file system mounted at the start: DEV a name of /dev, DIR a guest directory; without one WEGA's md2 /, md0 /usr, md3 /tmp |
+| `pace SLEEP [ALARM]` | the waits go by faster: a pause that waits for an alarm (sleep of the library) SLEEP times, an alarm over another call (a read, an open) ALARM times (default 1); the clock does not. Two waits that a program or a case measures against each other need the same factor. Test: `tests/pgrp.c` |
 | `space DIR BLOCKS [INODES]` | the file system of the files below DIR (a guest directory, `.` the one the steps start in) has that many free blocks of 512 bytes (and i-nodes) when the run begins: beyond them ENOSPC, as the kernel allocates (`fault.c`) |
 | `bad FILE BLOCK [write]` | block BLOCK (from 0) of FILE (a guest path, a file of the starting directory, the image of a device) gives EIO when read; `write`: when written too |
 | `memory FILE` | the memory of the machine: FILE in the format of a WEGA crash dump (see Memory) |
@@ -146,7 +147,8 @@ text that another process uses. halt outside of adb goes to the program's SIGILL
 
 - The process numbers: without `pids` the host's pid cut to WEGA's range (1 .. 29999); with `pids` the first process
   of a step is 100 and a child's number is made of its parent's number and the count of its forks (the same in every
-  run, whatever the host's timing). `pids/log` lists the forks and execs.
+  run, whatever the host's timing). `pids/log` lists the forks and execs. With `pids` a process group made by setpgrp is known
+  too (`pids/rGROUP.NUMBER`): kill of -GROUP, and of 0 in such a group, reaches its processes only. Test: `tests/pgrp.c`.
 - kill of a number that no guest process has (a process of the description) is written to `kill.log` as "PID SIGNAL"
   and granted.
 - The process table: the kernel's `_proc` in the memory of the machine holds the processes of the description and
@@ -190,8 +192,9 @@ With `console tty` the console is the terminal of the kernel's driver (`tty.c`, 
 erase (^H), kill (^X), `\` and ^D, echo, RAW and CBREAK with VMIN and VTIME, the interrupt (DEL) and quit characters as signals to the
 process group, the output modes (CR NL, blanks for tabs); the V7 and the termio calls set the same modes. stdout and stderr are one
 screen. The state is the file `tty` of the run directory. It differs from the kernel where a case would otherwise depend on the time:
-a character is taken when a program reads (its echo stands there; an interrupt character typed is seen only by a program that
-reads), one at a time without ICANON; the end of the typed text is the end of the file. Test: `tests/tty.c`.
+a character is taken when a program reads (its echo stands there), one at a time without ICANON; an interrupt or quit character
+typed is a signal when a program reads, or while one sleeps or waits for a child (`tty_watch`; not while all of them compute, and not
+from an input that is a file); the end of the typed text is the end of the file. Test: `tests/tty.c`.
 
 In every mode the terminal is kept when the program closes its fd 0, and a copy of fd 0 can be written (csh, getty).
 

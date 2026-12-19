@@ -5,6 +5,7 @@
  *   time SECONDS     the clock of the guest stands at SECONDS since 1970
  *   console          fds 0, 1, 2 are the console of the minimal terminal (dev.c)
  *   console keep     the settings of the console belong to the run: DIR/console holds them for every process
+ *   pace SLEEP [ALARM]  a pause goes by SLEEP times as fast, another alarm ALARM times (sig.c)
  *   pids             the process numbers are the same in every run: DIR/pids (proc.c; the runner makes it new per step)
  *   mount DEV DIR    the file system of the block device DEV (a name of the machine's /dev) is mounted on the guest
  *                    directory DIR when the machine starts (the device of every file below DIR, st_dev); without a mount
@@ -35,6 +36,7 @@
 static int loaded, have;
 static char rdir[1100];
 static int r_user, r_uid, r_gid, r_time, r_console, r_keep, r_tty, r_pids;
+static int r_pace[2] = { 1, 1 };
 static long r_secs;
 static int r_nmount;
 static char r_memory[1200];
@@ -71,6 +73,12 @@ static void run_load(void)
 		if (n <= 0) continue;
 		if (!strcmp(k, "user") && n == 3) { r_user = 1; r_uid = atoi(a); r_gid = atoi(b); }
 		else if (!strcmp(k, "time") && n == 2) { r_time = 1; r_secs = strtol(a, NULL, 0); }
+		else if (!strcmp(k, "pace") && n >= 2) {	/* pace SLEEP [ALARM] */
+			r_pace[0] = atoi(a);
+			r_pace[1] = n == 3 ? atoi(b) : 1;
+			if (r_pace[0] < 1) r_pace[0] = 1;
+			if (r_pace[1] < 1) r_pace[1] = 1;
+		}
 		else if (!strcmp(k, "console") && n == 1) r_console = 1;
 		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "keep")) { r_console = 1; r_keep = 1; }
 		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "tty")) { r_console = 1; r_tty = 1; }
@@ -230,6 +238,7 @@ int run_console(void) { run_load(); return r_console; }
 int run_tty(void) { run_load(); return r_tty; }	/* the console with its line discipline (tty.c) */
 int run_console_keep(void) { run_load(); return r_keep; }
 int run_pids(void) { run_load(); return r_pids; }
+int run_pace(int alarms) { run_load(); return r_pace[alarms != 0]; }
 
 /* the run has a machine (its /dev is WEGA's, not the host's) */
 int run_active(void) { run_load(); return have; }

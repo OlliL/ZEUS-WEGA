@@ -174,6 +174,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
 			run_alive_pid();	/* the lock on DIR/alive is inherited: the run waits for this process too */
 			kc_fork();
+			if (kc_pgrp()) pid_setgroup(0, kc_pgrp());
 			lk_fork();
 			ktab_fork();	/* an entry of its own in the process table of the machine */
 			for (i = 1; i < 20; i++) sig_pend[i] = 0;
@@ -256,16 +257,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		tmplog("creat %s -> %d", gp, k < 0 ? -errno : k);
 		return sc_res(c, k);
 	case 6: {	/* close */
-		Dir **dp;
 		i = a_int(&a);
-		for (dp = &dirs; *dp; dp = &(*dp)->next)
-			if ((*dp)->fd == i) {
-				d = *dp;
-				*dp = d->next;
-				free(d->buf);
-				free(d);
-				break;
-			}
+		dirclose(i);
 		devclose(i);
 		if (i >= 0 && i <= 2) stdcon[i] = 0;
 		k = close(i);
@@ -531,8 +524,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 23: case 46: return sc_ok(c, 0);
 	case 24: return sc_ok2(c, getuid(), geteuid());
 	case 47: return sc_ok2(c, getgid(), getegid());
-	case 27: i = a_int(&a); return sc_ok(c, alarm(i));
-	case 29: pause(); return sc_err(c, EINTR);
+	case 27: i = a_int(&a); return sc_ok(c, pace_alarm(i));
+	case 29: pace_pause(); return sc_err(c, EINTR);
 	case 30: {	/* utime */
 		struct utimbuf ub; uint8_t b[8];
 		p = a_ptr(&a); p2 = a_ptr(&a);
@@ -557,6 +550,11 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 37: {	/* kill: the guest pid back to the host pid */
 		pid_t hp;
 		i = a_int(&a); j = a_int(&a);
+		if ((int16_t)i < -1 || ((int16_t)i == 0 && kc_pgrp())) {	/* a process group (setpgrp) */
+			if (j < 0 || j >= 20) return sc_err(c, EINVAL);
+			if ((k = pid_group(i ? -(int16_t)i : kc_pgrp(), j ? sig_host(j) : 0)) != -2)
+				return k ? sc_err(c, k) : sc_ok(c, 0);
+		}
 		if ((hp = hostpid((int16_t)i)) == -1) {
 			/* the processes of the process table model (the kmem image of ps) are no host processes: a signal to a number that
 			   no guest process has is written to the file kill.log of the machine ("PID SIG") and granted; the signal 0 only asks */
@@ -579,6 +577,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		i = a_int(&a); j = a_int(&a);
 		if (i & 0x40) {
 			int src = i & 0x3F, con = devfd(src) >= 0 && !devof[src] && devfd(src) == console_ent();
+			if (src != j) dirclose(j);
 			devclose(j);
 			k = dup2(src, j);
 			lk_close();

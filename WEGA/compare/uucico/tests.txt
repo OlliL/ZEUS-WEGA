@@ -2746,6 +2746,7 @@ host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do 
 step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
 step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
 host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
 
 == called-arguments
 # an S with too few words: ARG COUNT

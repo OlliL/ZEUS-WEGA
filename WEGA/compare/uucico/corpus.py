@@ -18,7 +18,7 @@ INSTALLED = True
 TIMEOUT = 120
 ROOT_WRITES = ['usr/spool/', 'usr/lib/uucp/', 'usr/work/', 'usr/hans/', 'etc/', 'tmp/']
 
-PRE = ['machine: time 600000000', 'machine: user 0 0', 'machine: pids']
+PRE = ['machine: time 600000000', 'machine: user 0 0', 'machine: pids', 'machine: pace 10 3']
 
 
 def generate(g):

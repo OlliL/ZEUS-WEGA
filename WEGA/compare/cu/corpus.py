@@ -1,6 +1,7 @@
 """Corpus of cu (host/recon/corpusrun.py): the original /usr/bin/cu against the build (src/cmd/cu), on the cases of
 compare/cu/tests.txt (host/recon/casefile.py): the man page (cu.1) and every message and option of the source (Plexus cu.c with the changes of WEGA (3.6), -Dddt, the shipped cc, libc-v15)."""
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,11 +31,13 @@ def mixed(text, start, end, after=0):
 def after_step(argv, rc, out, err, rd):
     """-d: two processes write to the terminal at the same time, a character at a time: the two sides of a connection when they start
     (behind "Connected"), and the process that ends with its child that removes the lock file (behind the last call of die): there
-    only the characters are compared, not their order"""
+    only the characters are compared, not their order. "after N bytes": N is no number of the program (an int for a long: KNOWLEDGE.md),
+    another one in another build"""
+    out, err = [re.sub(r'after \d+ bytes', 'after N bytes', t) for t in (out, err)]
     if '-d' in argv:
         out, err = [mixed(mixed(t, 'Connected', 'login: '), 'call die(', '', 1) for t in (out, err)]
     return out, err
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'cu')
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'cu', prefix=['machine: pace 10 4'])

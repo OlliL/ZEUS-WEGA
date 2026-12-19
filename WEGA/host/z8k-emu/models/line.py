@@ -8,7 +8,7 @@ SCRIPT, a line each (# at the start: a comment; TEXT to the end of the line, a b
                      (compared without bit 7: getty sends a parity)
   send TEXT          to the guest, without a newline of its own
   file FILE          the bytes of FILE to the guest
-  wait SECONDS
+  wait SECONDS       (with "pace N" in the machine of the guest: N times as fast, as a sleep of the guest)
   timeout SECONDS    of the expects that follow
   hangup             the end: the line goes dead (with "modem": the carrier is lost)
   system DIR PROGRAM [ARG...]
@@ -82,6 +82,15 @@ class Line:
             b = b[os.write(1, b):]
 
 
+def pace():
+    """the line "pace SLEEP [ALARM]" of the guest's machine, None"""
+    try:
+        with open(os.path.join(os.environ.get('Z8K_MACHINE', ''), 'machine')) as f:
+            return next((ln for ln in f if ln.startswith('pace ')), None)
+    except OSError:
+        return None
+
+
 def system(d, argv, work):
     """a second WEGA with the line as its terminal"""
     n = 0
@@ -94,7 +103,7 @@ def system(d, argv, work):
             n += 1
     more = os.path.join(d, 'machine')
     with open(os.path.join(md, 'machine'), 'w') as f:
-        f.write('console tty\npids\n' + (open(more).read() if os.path.exists(more) else ''))
+        f.write('console tty\npids\n' + (pace() or '') + (open(more).read() if os.path.exists(more) else ''))
     env = dict(os.environ)
     for k in ('Z8K_COVER', 'Z8K_SC_TRACE', 'Z8K_WRITELOG', 'Z8K_KILLLOG', 'Z8K_MOUNTS', 'Z8K_TMPDIR'):
         env.pop(k, None)
@@ -146,7 +155,7 @@ def main():
                 with open(a, 'rb') as f:
                     line.send(f.read())
             elif k == 'wait':
-                time.sleep(float(a))
+                time.sleep(float(a) / int((pace() or 'pace 1').split()[1]))
             elif k == 'timeout':
                 secs = float(a)
             elif k == 'system':

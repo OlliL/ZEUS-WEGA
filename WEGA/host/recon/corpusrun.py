@@ -45,7 +45,8 @@ the caller: the modes of the files are not in the keys of the store.
                       output of the step (after the text of the action before; without at: when the step starts):
                       puts the disk FILE into drive N (the disk stays in it for the next steps),
                       types TEXT (\n a newline) on the standard input; the stdin of the step stays open until the
-                      last action (then a signal: comes, if any)
+                      last action; a signal: line between operator lines comes in its turn (at TEXT: after the text of the line before),
+                      one behind them after the last action
   machine: KIND ARGS  the machine the steps run on (z8k-emu: the file machine of the run directory, machine_text below);
                       every case runs on one, WEGA's /dev (never the host's). A later line of the same kind and key replaces
                       an earlier one (MACHINE below; the prefix of the corpus, a template of tests.txt), drop KIND KEY
@@ -62,6 +63,8 @@ the caller: the modes of the files are not in the keys of the store.
                       console tty: the terminal as the kernel's driver makes it (z8k-emu tty.c): what is typed (stdin, operator: type) goes
                         through erase, kill, echo, RAW and CBREAK as the program has set them, ^C (\\177, the interrupt character of
                         WEGA) is a signal, the output gets CR NL and blanks for tabs; stdout and stderr are one screen
+                      pace SLEEP [ALARM]: the waits go by faster: a sleep (a pause that waits for an alarm, the wait lines of the peer of a
+                        line) SLEEP times, an alarm over a read or an open ALARM times (default 1); the clock does not
                       pids: the process numbers of a step are the same in every run (100, then by the tree of forks; a
                         directory per step)
                       mount DEV DIR: a file system mounted when the machine starts (default md2 /, md0 /usr, md3 /tmp)
@@ -197,6 +200,7 @@ MACHINE = {
     'time': (r'\d+$', ()),				# time SECONDS
     'console': (r'(keep|tty)?$', ()),			# console [keep|tty]
     'pids': (r'$', ()),				# pids
+    'pace': (r'[1-9]\d*( [1-9]\d*)?$', ()),	# pace SLEEP [ALARM]
     'mount': (r'\S+ /\S*$', (1,)),			# mount DEV DIR
     'space': (r'\S+ \d+( \d+)?$', (0,)),		# space DIR BLOCKS [INODES]
     'bad': (r'\S+ \d+( write)?$', (0, 1)),		# bad FILE BLOCK [write]
@@ -313,6 +317,9 @@ def parse_case(text, where):
             if not ok or not c['steps'] or c['steps'][-1]['kind'] != 'step':
                 raise CaseError("%s:%d: operator: [at 'TEXT'] [insert driveN FILE] [type 'TEXT'] (after a step)" % (where, n))
             op['at'] = ws[1] if ws[0] == 'at' else None
+            if c['steps'][-1]['signal']:	# a signal in front of an action: in the order of the lines
+                c['steps'][-1]['ops'].append({'signal': c['steps'][-1]['signal']})
+                c['steps'][-1]['signal'] = None
             c['steps'][-1]['ops'].append(op)
         elif k == 'signal':
             m = re.match(r"([A-Z0-9]+)\s+(after\s+(\d+(?:\.\d+)?)|at\s+'([^']*)'|at\s+file\s+([^\s']+)\s+'([^']*)')$", v)
@@ -522,7 +529,7 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
     w, secs, text, sfile = sig or (None, None, None, None)
     ops = list(ops)
     pre = b''
-    while ops and not ops[0]['at']:	# the actions when the step starts: before it starts (a disk in the drive before
+    while ops and 'signal' not in ops[0] and not ops[0]['at']:	# the actions when the step starts: before it starts (a disk in the drive before
         op = ops.pop(0)		# the program opens it)
         if op['insert']:
             n, f = op['insert']
@@ -558,6 +565,9 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
     end = time.time() + timeout
     pos = {f: 0 for f in bufs}
     for op in ops:
+        osig = op.get('signal')
+        if osig:
+            op = {'at': osig[2] if not osig[3] else None, 'insert': None, 'type': None}
         t = (op['at'] or '').encode('latin-1')
         with cond:
             def seen():
@@ -569,6 +579,21 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
                 return p.poll() is not None
             if op['at']:
                 cond.wait_for(seen, max(end - time.time(), 0))
+            if osig and osig[1] is not None:
+                cond.wait_for(lambda: p.poll() is not None, osig[1])
+        if osig and p.poll() is None and time.time() < end:
+            while osig[3] and time.time() < end and p.poll() is None:
+                try:
+                    if osig[2].encode('latin-1') in open(os.path.join(cwd, osig[3]), 'rb').read():
+                        break
+                except OSError:
+                    pass
+                time.sleep(0.05)
+            wait_blocked(p, min(end, time.time() + 3))
+            try:
+                os.killpg(p.pid, host_signal(osig[0]))
+            except ProcessLookupError:
+                pass
         if p.poll() is not None or time.time() >= end:
             break
         if op['insert']:	# the disk changed: the drive's link points to the new one

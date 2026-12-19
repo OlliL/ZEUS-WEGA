@@ -2,8 +2,7 @@
 # comes from: src = src/cmd/init.c, man = src/man/manM/init.M. The first cases: init as
 # an ordinary process: with an argument it sends the signal of the state to process 1, without one it refuses. The others run it as process 1
 # from a host line (the script boot; host steps count from 0: pids.0 is the directory of its process numbers) and compare its console
-# and the file /log that rc and the lines of inittab write. Not in the cases: the flags t and k of a process that runs, and 1 to 2: kill of a
-# process group by its number.
+# and the file /log that rc and the lines of inittab write.
 
 == machine root default
 -- case
@@ -126,6 +125,47 @@ host: sh wait 1 "rc 1 1 9" top/log.rc
 host: sleep 1; kill -9 `cat $Z8K_MACHINE/pids.0/g1`; sleep 0.2; for f in $Z8K_MACHINE/pids.0/g*; do kill -9 `cat $f`; done 2>/dev/null; rm -f keys top; cat console; echo; echo log:; cd "$Z8K_OVERLAY"; cat log.* 2>/dev/null | sort; rm -f log.*
 expect: output contains 'rc 3 1 4'
 expect: output contains 'rc 1 1 9'
+
+== flags-kill
+# the flags t (SIGTERM), k (SIGKILL) and kt of a name whose process runs: its process group (the shell and its sleep) ends; from state 1 to 2 the
+# shell of the line co ends so too
+-- boot
+P=$Z8K_MACHINE/pids.0; mkdir -p $P; ln -sfn pids.0 $Z8K_MACHINE/pids; mkfifo keys
+echo $$ > $P/g1; echo 1 > $P/h$$
+exec ${EMU:-$WEGA_HOST/z8k-emu/z8k-emu} -r $WEGA_ROOT -0 "${1:-INIT           }" /etc/init 0<>keys > console 2>&1
+-- wait
+i=0; until [ `cat $3 2>/dev/null | grep -c "$2"` -ge $1 ]; do i=`expr $i + 1`; [ $i -gt 300 ] && { echo "no $2 in $3"; exit 1; }; sleep 0.1; done
+-- L/etc/inittab
+1:co:c:/bin/sh < /dev/console > /dev/console 2>&1
+3:tt::/bin/sh -c "echo t > /log.t; sleep 1000; :"
+3:kk::/bin/sh -c "echo k > /log.k; sleep 1000; :"
+3:ll::/bin/sh -c "trap '' 15; echo l > /log.l; sleep 1000; :"
+4:tt:t:
+4:kk:k:
+4:ll:kt:
+4:ff::echo four > /log.four
+2:tw::/bin/sh -c "echo two > /log.two; sleep 1000; :"
+-- L/etc/rc
+echo "rc $*" >> /log.rc
+-- case
+machine: console tty
+machine: time 600000000
+machine: pids
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; chmod 755 "$Z8K_OVERLAY/etc/rc" 2>/dev/null; ln -s "$Z8K_OVERLAY" top
+host: sh boot  &
+host: sh wait 1 '# ' console
+host: n=0; for f in $Z8K_MACHINE/pids.0/g*; do kill -0 `cat $f` 2>/dev/null && n=`expr $n + 1`; done; echo "$n processes"
+step: init 2
+host: sh wait 1 two top/log.two; sleep 0.5
+host: n=0; for f in $Z8K_MACHINE/pids.0/g*; do kill -0 `cat $f` 2>/dev/null && n=`expr $n + 1`; done; echo "$n processes"
+step: init 3
+host: sh wait 1 t top/log.t; sh wait 1 k top/log.k; sh wait 1 l top/log.l; sleep 0.5
+host: n=0; for f in $Z8K_MACHINE/pids.0/g*; do kill -0 `cat $f` 2>/dev/null && n=`expr $n + 1`; done; echo "$n processes"
+step: init 4
+host: sh wait 1 four top/log.four; sleep 0.5
+host: n=0; for f in $Z8K_MACHINE/pids.0/g*; do kill -0 `cat $f` 2>/dev/null && n=`expr $n + 1`; done; echo "$n processes"
+host: sleep 1; kill -9 `cat $Z8K_MACHINE/pids.0/g1`; sleep 0.2; for f in $Z8K_MACHINE/pids.0/g*; do kill -9 `cat $f`; done 2>/dev/null; rm -f keys top; cat console; echo; echo log:; cd "$Z8K_OVERLAY"; cat log.* 2>/dev/null | sort; rm -f log.*
+expect: output contains 'rc 2 0 1'
 
 == signals
 # SIGINT to init: /etc/inittab is read again, rc with the same state; SIGHUP: state 1

@@ -542,3 +542,27 @@ machine: user 0 0
 step: rm -f /usr/lib/uucp/L-devices
 step: cu 1
 expect: output contains 'Can not open: /usr/lib/uucp/L-devices'
+
+== put-interrupted
+# an interrupt while ~%put sends (the emulator looks at the keyboard while cu sleeps)
+-- from
+line
+-- peer
+send \r\nlogin:\s
+expect stty echo
+wait 5
+send \r\nnow\s
+expect z
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type '~%put from\r'
+operator: at '~%put from' type '\177'
+operator: at 'bytes' type 'z\r'
+operator: at 'bye ' type '~.\r'
+expect: output contains 'file transmission interrupted'

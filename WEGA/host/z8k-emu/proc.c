@@ -133,6 +133,43 @@ int gpid(pid_t pid)
 	pid_set(pid, g);
 	return g;
 }
+/*
+ * The process groups that setpgrp makes (with "pids"): DIR/rGROUP.NUM for every process of one; the others are in the group the step began
+ * with, which is that of the host.
+ */
+void pid_setgroup(int old, int g)	/* this process is in the group g now, before in old (0: the first one, or none of its own) */
+{
+	char f[1100];
+	int fd;
+	if (!piddir()) return;
+	if (old) {
+		snprintf(f, sizeof f, "%s/r%d.%d", piddir(), old, gpid(getpid()));
+		unlink(f);
+	}
+	snprintf(f, sizeof f, "%s/r%d.%d", piddir(), g, gpid(getpid()));
+	if ((fd = open(f, O_WRONLY | O_CREAT, 0600)) >= 0) close(fd);
+}
+
+int pid_group(int g, int sig)	/* the host signal sig to the group g: 0 or an errno; -2: no numbers of the guest */
+{
+	DIR *d;
+	struct dirent *de;
+	int a, b, n = 0, me = 0;
+	pid_t p;
+	if (!piddir() || !(d = opendir(piddir()))) return -2;
+	while ((de = readdir(d))) {
+		if (sscanf(de->d_name, "r%d.%d", &a, &b) != 2 || a != g || (p = pid_live(piddir(), b)) <= 0) continue;
+		n++;
+		if (p == getpid()) me = 1;	/* itself last */
+		else kill(p, sig);
+	}
+	closedir(d);
+	if (me) kill(getpid(), sig);
+	if (n) return 0;
+	if (g != 100) return ESRCH;
+	return kill(0, sig) < 0 ? errno : 0;	/* the group of the step */
+}
+
 pid_t kids[NKIDS];	/* the children forked by this process and not yet waited for */
 void kidadd(pid_t pid) { for (int i = 0; i < NKIDS; i++) if (kids[i] == 0) { kids[i] = pid; return; } }
 void kiddel(pid_t pid) { for (int i = 0; i < NKIDS; i++) if (kids[i] == pid) kids[i] = 0; }

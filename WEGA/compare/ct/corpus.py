@@ -16,4 +16,4 @@ ROOT_WRITES = ['etc/utmp', 'usr/adm/', 'usr/spool/uucp/', 'usr/lib/uucp/']
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'ct')
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'ct', prefix=['machine: pace 10'])

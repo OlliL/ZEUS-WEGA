@@ -28,4 +28,4 @@ def after_step(argv, rc, out, err, rd):
 
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'remote',
-                             prefix=['host: mkdir -p ' + SPOOL])
+                             prefix=['machine: pace 10 5', 'host: mkdir -p ' + SPOOL])
