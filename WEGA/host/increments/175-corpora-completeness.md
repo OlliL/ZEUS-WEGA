@@ -133,7 +133,9 @@ Phase B, the cases (against the shipped build):
     the first entry of utmp, a full /etc empties /etc/passwd (KNOWLEDGE.md)
   - [x] B1c (2026-12-19) more 2 -> 97. Not reached: dead code (the codes of a message that never comes, returns behind exit), the output buffer
     full at single putchar, fork and sleep
-  - [ ] B1d mail 49, ex2.13preserve 27 (it mails the owner)
+  - [x] B1d (2026-12-19) mail 49 -> 98, ex2.13preserve 27 -> 87. Not reached: fopen and fork that fail, popen for reading, names after 676 copies of
+    one process number. For the next change of the emulator: a directory of the tree that is not in the layer yet takes the first new file in
+    spite of `machine: space DIR N 0`; `ls /tmp` with a `tmp` in the layer shows the /tmp of the tree, not that of the run
   - [ ] B1e system: fsck 48, init 3, update 15, uusetty 41 (first: can init run as process 1 in the emulator)
   - [ ] B1f the spooler: dqueuer 38, with it xq 68, nq 60
   - [ ] B1g uucp without a line: uux 23, uucp 40, uuxqt 41, uulog 39

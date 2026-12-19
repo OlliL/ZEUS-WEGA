@@ -98,3 +98,1260 @@ q
 -- case
 step: mail -r -f t.in
 stdin: in
+
+== machine terminal
+# a user at a terminal with the line discipline (the input is typed ahead), the fixed clock and process numbers
+-- case
+machine: console tty
+machine: user 50 7
+machine: time 600000000
+machine: pids
+
+== box
+# printmail: the letters from the last to the first; return, +, n, p, -, ^ and their bounds, a letter that is no command, q
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+p
++
+-
+^
+
+-
+n
+n
+z
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== box-delete
+# d, dq, q after d: the letters go; x leaves the box as it was; the box goes when it is empty (mode 664)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+d
+x
+-- k1
+
+d
+q
+-- k2
+dq
+-- k3
+d
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 664 "$Z8K_OVERLAY/usr/spool/mail/hans"
+step: mail
+stdin: k0
+step: mail
+stdin: k1
+step: mail
+stdin: k2
+step: mail
+stdin: k3
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== box-delete-all
+# all letters deleted: a box with another mode stays, empty; then No mail.
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+d
+d
+d
+-- k1
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+stdin: k0
+step: mail
+stdin: k1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'No mail.'
+
+== box-order
+# -r and +: from the first to the last; -q, -i, -p
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+
+q
+-- k1
+q
+-- k4
+d
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail -r
+stdin: k0
+step: mail +
+stdin: k1
+step: mail -p
+step: mail -p -r
+step: mail -q -i
+stdin: k4
+step: mail + -p
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== box-e
+# -e: the exit status says if there is mail
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- fwd
+Forward to fritz
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: > empty
+step: mail -e
+step: mail -e -f nofile
+step: mail -e -f fwd
+step: mail -e -f empty
+step: sh -c 'mail -e; echo $?; MAIL=empty mail -e; echo $?'
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== save
+# s, w, y with no name (mbox in HOME), with names, ~; a name that is no command
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- a
+old
+-- k0
+s
+s a b ~/c
+sx
+yx
+wx
+w d
+-- k1
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+stdin: k0
+step: mail -f mbox
+stdin: k1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'invalid command'
+
+== save-home
+# without HOME the working directory; mbox grows
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+y mbox
+w mbox
+s
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: sh -c 'HOME= mail'
+stdin: k0
+step: mail -f mbox
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== save-denied
+# a file or a directory that cannot be written: the letter stays
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- ro
+x
+-- rod/y
+x
+-- k0
+s ro
+s rod/x
+s nodir/x ok
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 444 ro; chmod 555 rod
+step: mail
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+host: chmod 755 rod
+expect: output contains 'mail: cannot append to ro'
+
+== mail-to
+# m: to users of the system, forwarded by; a name that is not there, no name, an empty name
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- L/cmd/uux
+echo "uux $*" >> /tmp/uuxlog
+cat >> /tmp/uuxlog
+exit 0
+-- k0
+m fritz
+mx
+m nobody
+m !
+m a!
+m fritz here
+m
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+env: PATH=/cmd:/bin:/usr/bin
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 755 "$Z8K_OVERLAY/cmd/uux"; mkdir -p "$Z8K_OVERLAY/tmp"; chmod 777 "$Z8K_OVERLAY/tmp"
+step: mail
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'null name'
+expect: output contains 'forwarded by hans'
+
+== remote
+# sendrmt: a name with ! goes to uux (a script here): one system, a way over more, the line "remote from"; of the prompt and as argument
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- L/cmd/uux
+echo "uux $*" >> /tmp/uuxlog
+cat >> /tmp/uuxlog
+exit 0
+-- k0
+m sys!karl
+m !sys!karl a!b!karl
+q
+-- k1
+text
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+env: PATH=/cmd:/bin:/usr/bin
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 755 "$Z8K_OVERLAY/cmd/uux"; mkdir -p "$Z8K_OVERLAY/tmp"; chmod 777 "$Z8K_OVERLAY/tmp"
+step: mail
+stdin: k0
+step: mail sys!user a!b!user fritz
+stdin: k1
+step: cat /tmp/uuxlog
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'uux - sys!rmail karl'
+expect: output contains 'uux - a!rmail (b!karl)'
+
+== remote-fail
+# uux ends with an error: the letter stays, dead.letter
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- L/cmd/uux
+cat > /dev/null
+exit 1
+-- k0
+m sys!karl
+q
+-- k1
+text
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+env: PATH=/cmd:/bin:/usr/bin
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 755 "$Z8K_OVERLAY/cmd/uux"; mkdir -p "$Z8K_OVERLAY/tmp"; chmod 777 "$Z8K_OVERLAY/tmp"
+step: mail
+stdin: k0
+step: mail sys!user
+stdin: k1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'Mail saved in dead.letter'
+
+== shell
+# ! runs a command; the status of the letter stays
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+!echo in shell; id
+! exit 3
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== new-mail
+# copyback: mail that came while the box was read is kept
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- new
+From new Thu Mar  9 10:00 EST 1989
+new one
+
+-- k0
+!cat new >> /usr/spool/mail/hans
+d
+d
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'new mail arrived'
+
+== box-gone
+# copyback: the box is gone: can not be read again
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+d
+!rm -f /usr/spool/mail/hans
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 777 "$Z8K_OVERLAY/usr/spool/mail"
+step: mail
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains "can't re-read"
+
+== box-readonly
+# copyback: the box cannot be written any more
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- box
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+d
+!chmod 444 box
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail -f box
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains "can't rewrite box"
+
+== no-mail
+# no box; one of another user; -f of a file that cannot be read; MAIL names the box; an empty name counts as none
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/fritz
+x
+-- no
+x
+-- box
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k3
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 0 no
+step: mail
+step: sh -c 'MAIL=/usr/spool/mail/fritz; export MAIL; mail'
+step: mail -f no
+step: sh -c 'MAIL=box; export MAIL; mail'
+stdin: k3
+step: sh -c 'MAIL=; export MAIL; mail'
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+host: chmod 644 no
+expect: output contains 'No mail.'
+expect: output contains 'mail: permission denied!'
+
+== forwarded
+# a box that says "Forward to": the message, with more than its line; -f of such a file
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+Forward to fritz
+-- f2
+Forward to a b
+more
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+step: mail -f f2
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'Your mail is being forwarded to fritz'
+expect: output contains 'and your mailbox contains extra stuff'
+
+== send
+# sendmail: to one user, to several (To:), a new box and one that is there; From at the begin of a line gets a >; a dot ends; the end of the input ends
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+text
+From me
+.
+not sent
+-- k1
+to all
+From
+Fromage
+-- k2
+x
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail fritz
+stdin: k0
+step: mail fritz here hans
+stdin: k1
+step: mail fritz -
+stdin: k2
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== send-forward
+# send: the box of the receiver forwards, a circle of two ends after 20
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- L/usr/spool/mail/fwd
+Forward to here
+-- L/usr/spool/mail/loop1
+Forward to loop2
+-- L/usr/spool/mail/loop2
+Forward to loop1
+-- k0
+over fwd
+.
+-- k1
+round
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail fwd
+stdin: k0
+step: mail loop1
+stdin: k1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'unbounded forwarding'
+
+== send-errors
+# a user who is not there: the others get it, the text goes to dead.letter; no text: nothing is sent
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+to nobody
+.
+-- k1
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail nobody fritz
+stdin: k0
+step: mail fritz
+stdin: k1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains "mail: can't send to nobody"
+expect: output contains 'Mail saved in dead.letter'
+
+== send-dead
+# dead.letter cannot be written
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- dead.letter
+old
+-- k0
+to nobody
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 444 dead.letter
+step: mail nobody
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'mail: cannot create dead.letter'
+
+== send-no-box
+# the box of the receiver is a directory: no append
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- L/usr/spool/mail/fritz/x
+x
+-- k0
+x
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail fritz
+stdin: k0
+expect: output contains 'mail: cannot append to /usr/spool/mail/fritz'
+
+== rmail
+# the name rmail: it always sends
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+by rmail
+.
+-- k1
+x
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: rmail fritz
+stdin: k0
+step: rmail
+stdin: k1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== names
+# my_name: LOGNAME, else the name of /etc/utmp, else that of the user number
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- L/etc/utmp
+console\000login\000\000\000\000\000\000\000
+-- k0
+one
+.
+-- k1
+two
+.
+-- k2
+three
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: chmod 777 "$Z8K_OVERLAY/etc"
+step: sh -c 'LOGNAME=otto; export LOGNAME; mail fritz'
+stdin: k0
+step: sh -c 'LOGNAME=; export LOGNAME; mail fritz'
+stdin: k1
+step: sh -c 'rm -f /etc/utmp; LOGNAME=; export LOGNAME; mail fritz'
+stdin: k2
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== interrupt
+# the interrupt at the prompt: the prompt again; with -q it ends mail; while a letter is typed: dead.letter
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+\177\177q
+-- k1
+\177
+-- k2
+one line
+two\177
+
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+stdin: k0
+step: mail -q
+stdin: k1
+step: mail fritz
+stdin: k2
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'Mail saved in dead.letter'
+
+== usage-options
+# an option that is none, also after others
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail -p -z
+step: mail -f
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'usage: mail [-rpq] [-f file] [persons]'
+
+== no-tmp
+# no i-node in /tmp: the message, exit 2
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- k0
+q
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+machine: space /tmp 9 0
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: mkdir -p "$Z8K_OVERLAY/tmp"
+step: mail
+stdin: k0
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'for writing'
+
+== many-lines
+# a line longer than the buffer (256) in a letter
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From a Thu
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+From b Thu
+From
+
+-- k0
+
+d
+q
+-- k1
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+.
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+stdin: k0
+step: mail fritz
+stdin: k1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== signal-term
+# the signal TERM at the prompt
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+operator: at '? ' type 'd\n'
+signal: TERM after 1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== signal-hangup
+# the signal HUP at the prompt: mail ends, the box stays
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+operator: at '? ' type 'd\n'
+signal: HUP after 1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== signal-quit
+# the signal QUIT at the prompt
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: mail
+operator: at '? ' type 'd\n'
+signal: QUIT after 1
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+== locked
+# the lock file cannot be made (a directory has its name; mail runs as root, so a file without permissions is no hindrance): ten tries,
+# # two seconds each
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+fritz::51:7::/usr/fritz:/bin/sh
+loop1::52:7::/:/bin/sh
+loop2::53:7::/:/bin/sh
+fwd::54:7::/:/bin/sh
+here::55:7::/:/bin/sh
+-- L/usr/spool/mail/hans
+From root Thu Mar  9 09:57 EST 1989
+hello one
+
+From adm Thu Mar  9 09:58 EST 1989
+second letter
+line two
+
+From fritz Thu Mar  9 09:59 EST 1989
+third
+
+-- case
+env: LOGNAME=hans
+env: HOME=.
+machine: use terminal
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+host: mkdir "$Z8K_OVERLAY/usr/spool/mail/hans.lock"
+step: mail -p
+expect: exit 2
+expect: output contains 'not creatable after 10 tries'

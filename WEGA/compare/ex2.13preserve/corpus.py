@@ -15,7 +15,7 @@ PROG = 'ex2.13preserve'
 CANDIDATES = {'wega': 'src/cmd/ex/ex2.13preserve'}
 INSTALLED = True
 TIMEOUT = 60
-ROOT_WRITES = ['usr/preserve/', 'tmp/']
+ROOT_WRITES = ['usr/preserve/', 'usr/spool/mail/', 'tmp/']
 
 PRE = ['machine: time 600000000']
 
