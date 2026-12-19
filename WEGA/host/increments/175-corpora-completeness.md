@@ -134,33 +134,37 @@ Phase B, the cases (against the shipped build):
   - [x] B1c (2026-12-19) more 2 -> 97. Not reached: dead code (the codes of a message that never comes, returns behind exit), the output buffer
     full at single putchar, fork and sleep
   - [x] B1d (2026-12-19) mail 49 -> 98, ex2.13preserve 27 -> 87. Not reached: fopen and fork that fail, popen for reading, names after 676 copies of
-    one process number. For the next change of the emulator: a directory of the tree that is not in the layer yet takes the first new file in
-    spite of `machine: space DIR N 0`; `ls /tmp` with a `tmp` in the layer shows the /tmp of the tree, not that of the run
+    one process number. For the emulator: B5, 1 and 2
   - [x] B1e (2026-12-19) system: fsck 48 -> 98, init 3 -> 87, uusetty 41 -> 97; update has all its code in a process that only SIGKILL ends, which
-    leaves no record (15; the cases run it). init runs as process 1 from a host line (compare/init, script boot). For the next change of
-    the emulator: kill of a process group by the number of `pids` (-N goes to the host as it is): init needs it for the flags t and k of a process
-    that runs and for 1 to 2. Not reached besides: rc over an hour, fork and malloc that fail
+    leaves no record (15; the cases run it). init runs as process 1 from a host line (compare/init, script boot). For the
+    emulator: B5, 3 (the flags t and k of a process that runs, 1 to 2). Not reached besides: rc over an hour, fork and malloc that fail
   - [x] B1f (2026-12-19) the spooler: dqueuer 38 -> 72, xq 68 -> 81, nq 60 -> 70 of all modules; without the functions of the shared modules that the
     program never calls (parsedest in dqueuer, freeacf in nq, ...) 84, 88, 82. The cases run the daemon, nq and xq together with a backend made in
     the case (be.c). Not reached: errors of lkdata, fork and write that nothing brings about, the messages of parse in the log (-n prints them).
-    The old cases end their daemon now: nq 457 -> 12 s. For the next change of the emulator: dup2 over a descriptor of an open directory must
-    drop the directory (sys.c case 41, as close does): lseek and read of the backend went to the directory of the requests. Tried with a
-    corrected copy: the output is then complete, the corpora are equal with both
+    The old cases end their daemon now: nq 457 -> 12 s. For the emulator: B5, 4
   - [x] B1g (2026-12-19) uucp without a line: uux 23 -> 73, uucp 40 -> 71, uuxqt 41 -> 68, uulog 39 -> 60 of all modules; without the functions a
     program never calls 89, 91, 86, 90. The systems of the cases have "Never" as their time, so uucico ends at once. Not reached: failures of
-    fopen, calloc, popen in the shared modules. Open: one run of 16 of compare/uucp under load lacked the entry uucppublic in a listing
-    of the spool, 200 further runs were equal (the directory code of z8k-emu, fs.c dirof: to look at with its next change)
+    fopen, calloc, popen in the shared modules. One run of 16 under load lacked an
+    entry in a listing of the spool: B5, 5
   - [x] B1h (2026-12-19) on the line: uucico 47 -> 85, cu 51 -> 90, ct 61 -> 90, remote 67 -> 91, getfile 50 -> 99.7. uucico in both directions, with a second
     WEGA and with messages and packets made by hand (logins, sequence numbers, calls back, times, noise). Not reached: functions uucico never
-    calls, the branches of other dialers, write errors on the line. For the next change of the emulator: sleep and alarm in a time of
-    their own (the corpora of uucico and cu wait 5 minutes each, the machine has nothing to do meanwhile); a typed interrupt character is
-    seen only when a process reads the terminal (an interrupt while ~%put sends); `signal:` while later operator lines still follow; the missing
-    entry of a listing (B1g) is found: ino16 (fs.c) gives a host i-node the number 0xFFFF for two hash values of 65536, and ls.c takes
-    an i-node number of -1 for "no file" (measured: 4 of 100000 files missing in ls, all in echo *): 0xFFFE at most
+    calls, the branches of other dialers, write errors on the line. For the emulator: B5, 5 to 8
 - [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
 - [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
-- [ ] B5 checkall ALL OK; `compare/CORPORA` in the order of the times
+- [ ] B5 the emulator and the runner once more: what phase B has found, in one change (it makes every result of all corpora cold), each with a test
+  of the emulator; then the cases that waited for it, checkall ALL OK, `compare/CORPORA` in the order of the times
+  - [ ] 1 `machine: space DIR N 0`: a directory of the tree that is not in the layer yet takes the first new file in spite of it (B1d)
+  - [ ] 2 `ls /tmp` with a `tmp` in the layer shows the /tmp of the tree, not that of the run (B1d)
+  - [ ] 3 kill of a process group by the number of `pids`: -N goes to the host as it is; init needs it for the flags t and k of a process that
+    runs and for 1 to 2 (B1e)
+  - [ ] 4 dup2 over a descriptor of an open directory must drop the directory (sys.c case 41, as close does): lseek and read of a backend
+    of dqueuer went to the directory of the requests. Tried with a corrected copy: the output is then complete, the corpora are equal (B1f)
+  - [ ] 5 ino16 (fs.c) gives a host i-node the number 0xFFFF for two hash values of 65536, and ls.c takes an i-node number of -1 for "no
+    file": 0xFFFE at most. Measured: 4 of 100000 files missing in ls, all in echo *; until then a case can differ by chance (B1g, B1h)
+  - [ ] 6 sleep and alarm in a time of their own: the corpora of uucico and cu wait 5 minutes each, the machine has nothing to do meanwhile (B1h)
+  - [ ] 7 a typed interrupt character is seen only when a process reads the terminal (wanted for an interrupt while ~%put of cu sends) (B1h)
+  - [ ] 8 `signal:` comes only after the last operator line; wanted between them (B1h)
 
 ## Missing features (the list of step 3)
 
