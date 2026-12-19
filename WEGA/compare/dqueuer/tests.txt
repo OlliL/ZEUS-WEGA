@@ -1,6 +1,6 @@
 # The cases of the corpus of dqueuer (compare/dqueuer/corpus.py); the format: host/recon/casefile.py. src = src/cmd/queuer
-# (written from the binary); the man page: src/man/manM/dqueuer.M (-r -n -k). The daemon runs only in the
-# last cases.
+# (written from the binary); the man page: src/man/manM/dqueuer.M (-r -n -k). The daemon runs in the
+# last cases, with the original nq and xq.
 
 == two-arguments
 # src: more than one argument: the usage, exit(-1)
@@ -338,3 +338,1013 @@ step: dqueuer -r
 step: dqueuer -k
 step: /usr/bin/xq
 step: dqueuer -k
+
+== spool
+# requests through the whole spooler: the backend (be.c prints its arguments, then the file) gets the options of nq; mail (-m, -d),
+# a copy (-c), a file removed after it (-r), the standard input; the requests are gone
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+von stdin
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq -nb /usr/spool/queuer/in/f
+step: /usr/bin/nq -T Titel -d doc -m -t 3 /usr/spool/queuer/in/f
+step: /usr/bin/nq -c /usr/spool/queuer/in/f
+step: /usr/bin/nq -r /usr/spool/queuer/in/g
+step: /usr/bin/nq
+stdin: in
+step: /usr/bin/xq
+step: /bin/ls /usr/spool/queuer/requestdir
+step: /bin/ls -l /tmp/queuer
+step: /bin/cat /usr/spool/mail/doc
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains '[-F]'
+expect: output contains 'File printed: /usr/spool/queuer/in/f on device lpr:1'
+expect: output contains 'dqueuer shutdown requested by'
+
+== order
+# dispatch: with the device down the requests wait; then rush before normal, the smaller file first (S), or the older one (F); deferred waits
+# for a queue of that priority
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qsize,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qfifo,R,D,F
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq -q size /usr/spool/queuer/in/big
+step: /usr/bin/nq -q size /usr/spool/queuer/in/f
+step: /usr/bin/nq -q size /usr/spool/queuer/in/g
+step: /usr/bin/nq -q size -p rush /usr/spool/queuer/in/big
+step: /usr/bin/nq -q size -p rush /usr/spool/queuer/in/f
+step: /usr/bin/nq -q size -p deferred /usr/spool/queuer/in/g
+step: /usr/bin/nq -q fifo /usr/spool/queuer/in/big
+step: /usr/bin/nq -q fifo /usr/spool/queuer/in/f
+step: /usr/bin/nq -q fifo /usr/spool/queuer/in/g
+step: /usr/bin/nq -q fifo -p rush /usr/spool/queuer/in/big
+step: /usr/bin/nq -q fifo -p rush /usr/spool/queuer/in/f
+step: /usr/bin/nq -q fifo -p deferred /usr/spool/queuer/in/g
+step: /usr/bin/xq
+step: /usr/bin/xq -q size:1 -Ud
+step: /usr/bin/xq
+step: /usr/bin/xq -q fifo:1 -Ud
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== devices
+# two devices at a queue, one named in the request; a third one down; unknown classes of old requests stay
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+D2,R,/usr/spool/queuer/out2,/usr/lib/be -x
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; > out2; chmod 666 out2; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq -q lpr:2 /usr/spool/queuer/in/f
+step: /usr/bin/nq -q lpr:1 /usr/spool/queuer/in/g
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/out2
+step: /bin/cat /usr/spool/queuer/logfile
+
+== backend-options
+# backmgr: the options of the backend in the configuration: quotes, blanks in them, tabs
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be  -T "9600 -nl"	-a"b c"d ""  "" e 
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains '[9600 -nl]'
+expect: output contains '[-ab cd]'
+
+== backend-status
+# backmgr: the backend ends with a status (it counts as printed)
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be -E
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq -m /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== backend-killed
+# backmgr: the backend is killed: "terminated abnormally", the request stays, the next event starts it again
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be -K
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: /usr/bin/nq /usr/spool/queuer/in/g
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains 'terminated abnormally'
+
+== backend-missing
+# backmgr: the backend cannot be run: execv returns, its child goes on as the manager and ends with
+# # 255, which counts as printed: the request is gone without a message (the log is closed there)
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/nobe
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== device-missing
+# the special file cannot be opened: two tries, then offline; with the file there the next request brings the device online
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/no/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+host: mkdir "$Z8K_OVERLAY/usr/spool/queuer/no"; > "$Z8K_OVERLAY/usr/spool/queuer/no/out"
+step: /usr/bin/nq /usr/spool/queuer/in/g
+step: /usr/bin/xq
+step: /bin/cat /usr/spool/queuer/no/out
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains 'device offline'
+expect: output contains 'device online'
+
+== active
+# a backend that runs on: xq shows RUNNING, the pages and percents it writes; -r and -b reach it as signals, -s cancels the request, -sk ends
+# only the backend (the request is printed again), -skd takes the device down
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be -S
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: /usr/bin/xq -d 1
+step: /usr/bin/xq -q lpr:1 -r
+step: /usr/bin/xq -q lpr:1 -b
+step: /usr/bin/xq -q lpr:1 -s
+step: /usr/bin/xq
+step: /usr/bin/nq /usr/spool/queuer/in/g
+step: /usr/bin/xq -q lpr:1 -sk
+step: /bin/kill -7 24051
+step: /usr/bin/xq
+step: /usr/bin/xq -q lpr:1 -skd
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains 'RUNNING'
+expect: output contains 'request active'
+
+== active-user
+# another user may not stop it; the owner may
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be -S
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== daemon-ends
+# the daemon ends while a backend runs; a new one finds the device still held
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be -S
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: dqueuer -k
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/g
+step: /usr/bin/xq
+step: /usr/bin/xq -q lpr:1 -s
+step: /bin/kill -7 24051
+step: /usr/bin/xq
+step: /usr/bin/xq -q lpr:1 -s
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== timed-out
+# sched: a device that is dispatched (5) since a time in the future: below two tries it is dispatched again, then out of service
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+host: printf '\000\005' | dd of="$Z8K_OVERLAY/usr/spool/queuer/statusdir/lpr:1" bs=1 seek=0 conv=notrunc 2>/dev/null
+host: printf '\043\303\106\144\000\002' | dd of="$Z8K_OVERLAY/usr/spool/queuer/statusdir/lpr:1" bs=1 seek=14 conv=notrunc 2>/dev/null
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: /usr/bin/xq -q lpr:1 -Ud
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains 'placed out of service (timed out)'
+
+== dispatched
+# sched: a device dispatched just now: wait 60 seconds (ended by the next signal)
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+host: printf '\000\005' | dd of="$Z8K_OVERLAY/usr/spool/queuer/statusdir/lpr:1" bs=1 seek=0 conv=notrunc 2>/dev/null
+host: printf '\043\303\106\000\000\001' | dd of="$Z8K_OVERLAY/usr/spool/queuer/statusdir/lpr:1" bs=1 seek=14 conv=notrunc 2>/dev/null
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+host: printf '\043\303\106\144\000\001' | dd of="$Z8K_OVERLAY/usr/spool/queuer/statusdir/lpr:1" bs=1 seek=14 conv=notrunc 2>/dev/null
+step: /usr/bin/nq /usr/spool/queuer/in/g
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== request-dispatched
+# dispatch: a request left dispatched (5): one with a time in the future is taken again, the others wait
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/nq /usr/spool/queuer/in/g
+host: cd "$Z8K_OVERLAY/usr/spool/queuer/requestdir"; set R*; printf '\000\005\043\303\106\144' | dd of=$1 bs=1 seek=314 conv=notrunc 2>/dev/null; printf '\000\005' | dd of=$2 bs=1 seek=314 conv=notrunc 2>/dev/null
+step: /usr/bin/xq
+step: /usr/bin/xq -q lpr:1 -Ud
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== bad-requests
+# dispatch: request files that cannot be opened, are too short, end in a request: moved away (BR...)
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+host: cd "$Z8K_OVERLAY/usr/spool/queuer/requestdir"; printf 'ab' > Rshort; printf '\000\000\000\004abc' > Rtrunc; mkdir Rdir; echo x > other
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /bin/ls /usr/spool/queuer/requestdir
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains 'error first off_t in a reqfl'
+expect: output contains 'error req in a reqfl'
+
+== bad-requests-start
+# scan at the start: a request file that ends in a request
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+host: printf '\000\000\000\004abc' > "$Z8K_OVERLAY/usr/spool/queuer/requestdir/Rtrunc"
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /bin/ls /usr/spool/queuer/requestdir
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== reparse
+# -r: a new configuration while requests wait: the number of the next request goes on; a wrong one ends the daemon, as a missing one
+# # (the tries of a new device are set only at the start of the daemon: what the stack held, here 0 by hand)
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq /usr/spool/queuer/in/f
+step: /usr/bin/nq /usr/spool/queuer/in/g
+host: printf 'Qlpr,R,N,S\nD1,R,/usr/spool/queuer/out,/usr/lib/be -neu\nQzwei,R,N,F\nD1,R,/usr/spool/queuer/out,/usr/lib/be\n' > "$Z8K_OVERLAY/usr/spool/queuer/config"
+step: dqueuer -r
+host: printf '\000\000' | dd of="$Z8K_OVERLAY/usr/spool/queuer/statusdir/zwei:1" bs=1 seek=18 conv=notrunc 2>/dev/null
+step: /usr/bin/xq -q lpr:1 -Ud
+step: /usr/bin/nq -q zwei /usr/spool/queuer/in/f
+step: /usr/bin/xq
+host: echo unsinn > "$Z8K_OVERLAY/usr/spool/queuer/config"
+step: dqueuer -r
+step: /usr/bin/xq
+step: dqueuer
+host: printf 'Qlpr,R,N,S\nD1,R,/usr/spool/queuer/out,/usr/lib/be\n' > "$Z8K_OVERLAY/usr/spool/queuer/config"
+step: dqueuer -r
+step: /bin/rm -f /usr/spool/queuer/config
+step: dqueuer -r
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains 'error while parsing. Cannot continue'
+
+== signals
+# the signals to the daemon: EMT (7) looks for requests, USR1 (10) reads the configuration, TERM (15) ends it, the others end it without a word (the functions for them are never installed)
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /bin/kill -3 24051
+host: true
+step: dqueuer
+step: /bin/kill -4 24051
+host: true
+step: dqueuer
+step: /bin/kill -5 24051
+host: true
+step: dqueuer
+step: /bin/kill -6 24051
+host: true
+step: dqueuer
+step: /bin/kill -7 24051
+step: dqueuer -r
+step: dqueuer
+step: /bin/kill -8 24051
+host: true
+step: dqueuer
+step: /bin/kill -10 24051
+step: dqueuer -r
+step: dqueuer
+step: /bin/kill -11 24051
+host: true
+step: dqueuer
+step: /bin/kill -12 24051
+host: true
+step: dqueuer
+step: /bin/kill -13 24051
+host: true
+step: dqueuer
+step: /bin/kill -15 24051
+host: true
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== no-spool-directory
+# no directory of the requests: the daemon ends; no logfile: nothing is written
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/rmdir /usr/spool/queuer/requestdir
+step: dqueuer
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/logfile
+step: /bin/mkdir /usr/spool/queuer/requestdir
+step: /bin/rm -f /usr/spool/queuer/logfile
+step: dqueuer
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out

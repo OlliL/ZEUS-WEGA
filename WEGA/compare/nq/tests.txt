@@ -22,6 +22,7 @@ machine: user 5 0
 step: /etc/dqueuer
 step: nq f
 step: /usr/bin/xq
+step: /etc/dqueuer -k
 
 == several
 # man: several files are the requests of one request file; -nb without, -b with the header page again
@@ -35,6 +36,7 @@ machine: user 5 0
 step: /etc/dqueuer
 step: nq -nb f -b g f
 step: /usr/bin/xq
+step: /etc/dqueuer -k
 
 == stdin
 # man: without files the standard input (a copy in /tmp/queuer, made by mkdir: as the super-user)
@@ -49,6 +51,7 @@ step: nq
 stdin: f
 step: /usr/bin/xq
 step: /bin/ls /tmp/queuer
+step: /etc/dqueuer -k
 
 == stdinempty
 # src: the standard input without bytes: "cannot queue a file of null length"
@@ -59,6 +62,7 @@ step: /etc/dqueuer
 step: nq
 stdin: e
 step: /usr/bin/xq
+step: /etc/dqueuer -k
 
 == copy
 # man: -c a copy of the file in /tmp/queuer; -nc no copy again
@@ -70,6 +74,7 @@ step: /etc/dqueuer
 step: nq -c f -nc f
 step: /usr/bin/xq
 step: /bin/ls /tmp/queuer
+step: /etc/dqueuer -k
 
 == copydir
 # src: /tmp/queuer of the wrong owner and mode: the messages of the check, "above error was fatal"
@@ -82,6 +87,7 @@ step: /bin/mkdir /tmp/queuer
 step: nq -c f
 step: /bin/chmod 750 /tmp/queuer
 step: nq -c f
+step: /etc/dqueuer -k
 
 == attrs
 # man: -d dest, -m mail, -p pri, -s, -t n, -T title, -r; -n of each puts it back
@@ -94,6 +100,7 @@ step: nq -m -d doc -p rush f -nm -nd -p d f -np -t 3 f -nt -s f -ns -T Titel f -
 step: /usr/bin/xq
 step: nq -m f -n f
 step: /usr/bin/xq
+step: /etc/dqueuer -k
 
 == queue
 # man: -q que[:dev]; src: a queue or device that is not there, a badly formed name
@@ -109,6 +116,7 @@ step: nq -q text:9 f
 step: nq -q lpr:1:2 f
 step: nq -q
 step: nq -q :1 f
+step: /etc/dqueuer -k
 
 == down
 # src: a queue that is down takes no requests (xq -D as the super-user)
@@ -119,6 +127,7 @@ machine: user 0 0
 step: /etc/dqueuer
 step: /usr/bin/xq -q text -Dq
 step: nq -q text f
+step: /etc/dqueuer -k
 
 == badopts
 # src: the messages of the options
@@ -141,6 +150,7 @@ step: nq -t
 step: nq -t x f
 step: nq -d
 step: /usr/bin/xq
+step: /etc/dqueuer -k
 # (src: -d, -q, -t, -p, -T as the last argument: next is 0; -d copies from address 0 and the two arguments taken step
 # past the end of argv: the first string of the environment becomes a file name; nq - reads arg[1] behind the end)
 
@@ -166,6 +176,7 @@ step: /bin/chmod 644 u
 step: nq aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggg
 step: nq f
 step: /usr/bin/xq
+step: /etc/dqueuer -k
 
 == remove
 # src: -r needs a directory the user may write: "cannot delete file: directory"
@@ -177,6 +188,7 @@ step: /etc/dqueuer
 step: nq -r /etc/passwd
 step: nq -r f
 step: /usr/bin/xq
+step: /etc/dqueuer -k
 
 == super
 # src: the super-user may queue a directory and a special file (/dev/null: of null length)
@@ -188,6 +200,7 @@ step: /etc/dqueuer
 step: nq d
 step: nq /dev/null
 step: /usr/bin/xq
+step: /etc/dqueuer -k
 
 == print
 # man: the request goes to the device by its backend (/usr/lib/lp on /dev/lp), then it is gone; xq -Ud takes the device up
@@ -204,3 +217,563 @@ step: /usr/bin/xq
 step: /usr/bin/xq -q lpr:1 -Ud
 step: nq f
 step: /usr/bin/xq
+step: /etc/dqueuer -k
+
+== spool
+# requests through the whole spooler: the backend (be.c prints its arguments, then the file) gets the options of nq; mail (-m, -d),
+# a copy (-c), a file removed after it (-r), the standard input; the requests are gone
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+von stdin
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,R,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: /etc/dqueuer
+step: nq -nb /usr/spool/queuer/in/f
+step: nq -T Titel -d doc -m -t 3 /usr/spool/queuer/in/f
+step: nq -c /usr/spool/queuer/in/f
+step: nq -r /usr/spool/queuer/in/g
+step: nq
+stdin: in
+step: /usr/bin/xq
+step: /bin/ls /usr/spool/queuer/requestdir
+step: /bin/ls -l /tmp/queuer
+step: /bin/cat /usr/spool/mail/doc
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains '[-F]'
+expect: output contains 'File printed: /usr/spool/queuer/in/f on device lpr:1'
+expect: output contains 'dqueuer shutdown requested by'
+
+== order
+# dispatch: with the device down the requests wait; then rush before normal, the smaller file first (S), or the older one (F); deferred waits
+# for a queue of that priority
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qsize,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qfifo,R,D,F
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: /etc/dqueuer
+step: nq -q size /usr/spool/queuer/in/big
+step: nq -q size /usr/spool/queuer/in/f
+step: nq -q size /usr/spool/queuer/in/g
+step: nq -q size -p rush /usr/spool/queuer/in/big
+step: nq -q size -p rush /usr/spool/queuer/in/f
+step: nq -q size -p deferred /usr/spool/queuer/in/g
+step: nq -q fifo /usr/spool/queuer/in/big
+step: nq -q fifo /usr/spool/queuer/in/f
+step: nq -q fifo /usr/spool/queuer/in/g
+step: nq -q fifo -p rush /usr/spool/queuer/in/big
+step: nq -q fifo -p rush /usr/spool/queuer/in/f
+step: nq -q fifo -p deferred /usr/spool/queuer/in/g
+step: /usr/bin/xq
+step: /usr/bin/xq -q size:1 -Ud
+step: /usr/bin/xq
+step: /usr/bin/xq -q fifo:1 -Ud
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== devices
+# two devices at a queue, one named in the request; a third one down; unknown classes of old requests stay
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+D2,R,/usr/spool/queuer/out2,/usr/lib/be -x
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; > out2; chmod 666 out2; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: /etc/dqueuer
+step: nq -q lpr:2 /usr/spool/queuer/in/f
+step: nq -q lpr:1 /usr/spool/queuer/in/g
+step: nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/out2
+step: /bin/cat /usr/spool/queuer/logfile
+
+== bad-files
+# digest: an active configuration with another magic number, without a dqueuer, too short at three places, short status files, none of them
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp activeconfig acf; cp statusdir/lpr cl; cp statusdir/lpr:1 de
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; printf 'xx' | dd of=activeconfig bs=1 conv=notrunc 2>/dev/null
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; printf '\000\000' | dd of=activeconfig bs=1 seek=2 conv=notrunc 2>/dev/null
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; head -c 9 acf > activeconfig
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; head -c 50 acf > activeconfig
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; head -c 150 acf > activeconfig
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; printf ab > statusdir/lpr
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; printf ab > statusdir/lpr:1
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; rm statusdir/lpr
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; rm statusdir/lpr:1
+step: nq /usr/spool/queuer/in/f
+host: cd "$Z8K_OVERLAY/usr/spool/queuer"; cp acf activeconfig; cp cl statusdir/lpr; cp de statusdir/lpr:1
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+expect: output contains 'system configuration file: bad format'
+expect: output contains 'unavailable at this time'
+expect: output contains 'status files: bad format'
+
+== unknown-user
+# a user who is not in passwd
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 77 1
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: /usr/bin/xq
+step: nq /usr/spool/queuer/in/f
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== no-dqueuer
+# the daemon was killed: the active configuration is still there: "dqueuer not active", the request is taken; xq says INACTIVE
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: /bin/kill -9 24051
+step: nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: /usr/bin/xq -q lpr:1 -Ud
+step: /usr/bin/xq -d 1
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== no-inode
+# the request file cannot be made or written
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+x
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer/requestdir 99 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: /bin/ls /usr/spool/queuer/requestdir
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== no-room
+# the request file cannot be made or written
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+x
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer/requestdir 0 9
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: nq /usr/spool/queuer/in/f
+step: nq
+stdin: in
+step: /usr/bin/xq
+step: /bin/ls /usr/spool/queuer/requestdir
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== copy-errors
+# mkcopy, copy: no i-node or room for the copy in /tmp/queuer, a file that cannot be read; wrong owner, group and mode of the directory; a file
+# in its place
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+x
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: bad /usr/spool/queuer/in/big 1
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: nq -c /usr/spool/queuer/in/big
+step: /bin/chmod 755 /tmp/queuer
+step: nq -c /usr/spool/queuer/in/f
+step: nq
+stdin: in
+step: /bin/chmod 750 /tmp/queuer
+step: /bin/chgrp 4 /tmp/queuer
+step: nq -c /usr/spool/queuer/in/f
+step: nq
+stdin: in
+step: /bin/chown 5 /tmp/queuer
+step: nq -c /usr/spool/queuer/in/f
+step: nq
+stdin: in
+step: /bin/rm -r /tmp/queuer
+step: /bin/cp in /tmp/queuer
+step: nq -c /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== copy-no-room
+# copy, stdinreq: the copy does not fit
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /tmp/queuer 0 9
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+host: mkdir -p "$Z8K_TMPDIR/queuer"; chmod 750 "$Z8K_TMPDIR/queuer"
+step: nq -c /usr/spool/queuer/in/big
+step: nq
+stdin: in
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== copy-no-inode
+# mkcopy: no i-node for the copy
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+x
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /tmp/queuer 9 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+host: mkdir -p "$Z8K_TMPDIR/queuer"; chmod 750 "$Z8K_TMPDIR/queuer"
+step: nq -c /usr/spool/queuer/in/f
+step: nq
+stdin: in
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== copy-no-directory
+# mkcopy: mkdir fails: a user, and no i-node in /tmp
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+x
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /tmp 9 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: nq -c /usr/spool/queuer/in/f
+step: nq
+stdin: in
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== pwd-fails
+# no /bin/pwd
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: /bin/rm -f /bin/pwd
+step: nq /usr/spool/queuer/in/f
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== interrupt
+# onintr: the interrupt while the standard input is read: the request and the copy are removed
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: nq
+operator: type 'some text\n'
+signal: INT after 1
+step: /usr/bin/xq
+step: /bin/ls /tmp/queuer /usr/spool/queuer/requestdir
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== stdin-long
+# stdinreq: more than a block
+-- L/usr/spool/queuer/in/f
+eins
+zwei
+-- L/usr/spool/queuer/in/g
+drei
+-- L/usr/spool/queuer/in/big
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- in
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /etc/dqueuer
+step: nq
+stdin: in
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile

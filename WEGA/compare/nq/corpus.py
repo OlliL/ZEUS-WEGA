@@ -17,7 +17,7 @@ PROG = 'nq'
 CANDIDATES = {'wega': 'src/cmd/queuer/nq'}
 TIMEOUT = 60
 RC_UNDEFINED = True	# main ends without return or exit: the exit status is what r2 holds (KNOWLEDGE.md)
-ROOT_WRITES = ['usr/spool/queuer/', 'tmp/']
+ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'bin/pwd', 'tmp/']
 # The printers: /dev/lp and /dev/tty6 are there (what is printed goes to /dev/null), but the configuration has both devices down, so that
 # the requests stay in their queues; a case that prints takes a device up (xq -Ud) or brings its own configuration.
 PRE = ('machine: pids', 'machine: time 600000000', 'machine: device lp host:/dev/null', 'machine: device tty6 host:/dev/null',

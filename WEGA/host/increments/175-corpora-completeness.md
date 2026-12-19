@@ -140,7 +140,12 @@ Phase B, the cases (against the shipped build):
     leaves no record (15; the cases run it). init runs as process 1 from a host line (compare/init, script boot). For the next change of
     the emulator: kill of a process group by the number of `pids` (-N goes to the host as it is): init needs it for the flags t and k of a process
     that runs and for 1 to 2. Not reached besides: rc over an hour, fork and malloc that fail
-  - [ ] B1f the spooler: dqueuer 38, with it xq 68, nq 60
+  - [x] B1f (2026-12-19) the spooler: dqueuer 38 -> 72, xq 68 -> 81, nq 60 -> 70 of all modules; without the functions of the shared modules that the
+    program never calls (parsedest in dqueuer, freeacf in nq, ...) 84, 88, 82. The cases run the daemon, nq and xq together with a backend made in
+    the case (be.c). Not reached: errors of lkdata, fork and write that nothing brings about, the messages of parse in the log (-n prints them).
+    The old cases end their daemon now: nq 457 -> 12 s. For the next change of the emulator: dup2 over a descriptor of an open directory must
+    drop the directory (sys.c case 41, as close does): lseek and read of the backend went to the directory of the requests. Tried with a
+    corrected copy: the output is then complete, the corpora are equal with both
   - [ ] B1g uucp without a line: uux 23, uucp 40, uuxqt 41, uulog 39
   - [ ] B1h on the line: uucico 47, with it cu 51, ct 61, remote 67, getfile 50
 - [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
