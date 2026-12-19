@@ -1,6 +1,14 @@
 # uucp: the programs of BSD uucp (WEGA's uucp is BSD's: uuname.c of 4BSD with uucp.h of 3BSD, UNAME defined, UUCP
 # /bin/uucp; uucpname.c alike in both; uulog and its modules of 3BSD: uucpdefs.h with the version string of WEGA and one
-# Sysfiles entry, ulockf.c without lock() and its sccs string, rmlock keeps the result of unlink), built by the shipped cc with /lib/libc.a; and SQFILE (/usr/lib/uucp) and remotelines (/usr/spool/uucp) of the WEGA root, and the files of uucp in /usr/lib/uucp that System III's uucp.mk copies (cp $(UPATH)/L* $(UPATH)/USERFILE $(INSDIR); chmod 400 L.sys USERFILE); the files are those of the WEGA root. Of the programs uuname, uulog, uux, uusend, uucp, uuclean, uusetty and uuxqt are here yet (uusetty: setty.c of WEGA, written from the binary). uuclean: 32V uuclean.c and sdmail.c (the same in 3BSD and 4BSD). uucp: 3BSD uucp.c and logent.c with the modules of uux and the changes of WEGA (no sccs string of uucp.c; versys only without -e; the X line with User and Optns as R and S). uusend: the uusend.c of 2.11BSD (RECOVER) with the changes of WEGA (see the file; makedir: the default case first, a return behind exit). uux: 3BSD uux.c and modules with the changes of WEGA (fread/fwrite
+# Sysfiles entry, ulockf.c without lock() and its sccs string, rmlock keeps the result of unlink), built by the
+# shipped cc with /lib/libc.a; and SQFILE (/usr/lib/uucp) and remotelines (/usr/spool/uucp) of the WEGA root, and the
+# files of uucp in /usr/lib/uucp that System III's uucp.mk copies (cp $(UPATH)/L* $(UPATH)/USERFILE $(INSDIR); chmod
+# 400 L.sys USERFILE); the files are those of the WEGA root. Of the programs uuname, uulog, uux, uusend, uucp,
+# uuclean, uusetty and uuxqt are here yet (uusetty: setty.c of WEGA, written from the binary). uuclean: 32V uuclean.c
+# and sdmail.c (the same in 3BSD and 4BSD). uucp: 3BSD uucp.c and logent.c with the modules of uux and the changes of
+# WEGA (no sccs string of uucp.c; versys only without -e; the X line with User and Optns as R and S). uusend: the
+# uusend.c of 2.11BSD (RECOVER) with the changes of WEGA (see the file; makedir: the default case first, a return
+# behind exit). uux: 3BSD uux.c and modules with the changes of WEGA (fread/fwrite
 # of stdin with the count in ret (no variable n), fprintf for the unknown flag, no expfile in the local receive, no sccs strings; gename: sprintf then fprintf; chkpth:
 # DEBUG lines in chkperm, no ANYWRITE test, (char *)u in rdpth); uucp.h: PUBDIR /usr/spool/uucp/uucppublic.
 #
