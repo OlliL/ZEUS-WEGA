@@ -28,8 +28,11 @@ all: single subdirs
 single:
 	for p in $(PARTS) ; do $(MAKE) $(MAKEARGS) -f Make.$$p all || exit 1 ; done
 
+# no built-in rules: they would make NAME from NAME.c with the plain cc. set +e: make runs sh -ce, whose -e also ends at a grep in an if
+.SUFFIXES:
+
 .DEFAULT:
-	@for p in $(PARTS) ; do if grep "^$@:" Make.$$p >/dev/null ; then $(MAKE) -f Make.$$p $@ ; exit ; fi ; done ; echo "no part makes $@" ; exit 1
+	@set +e ; for p in $(PARTS) ; do if grep "^$@:" Make.$$p >/dev/null ; then $(MAKE) -f Make.$$p $@ ; exit ; fi ; done ; echo "no part makes $@" ; exit 1
 
 # shipped: everything built with the shipped cc and scc and -DSHIPPED, which switches the sources to what the shipped libc and
 # cc need (the old libc's readsym, sprintf value, swap_quad; the exit status of size); the headers of /usr/include (OLDV7

@@ -120,11 +120,11 @@ crt0.o: crt0.s
 
 codgen: $(NONSEG_OBJS) ../../crt0.o
 	$(LD) -X -e start -i -o $@ ../../crt0.o $(NONSEG_OBJS) $(LIBC)
-	@if od -b $@ | sed -n 2p | tr -s ' ' | grep '^0000020 ... ... ... ... ... ... ... ... ... ... ... ... 000 000 ' > /dev/null ; then echo "$@: text over 64K (sg_code of the segment table wrapped to 0; ld says nothing)" ; rm -f $@ ; exit 1 ; fi
+	@set +e ; x=`od -b $@ | sed -n 2p | tr -s ' ' | grep '^0000020 ... ... ... ... ... ... ... ... ... ... ... ... 000 000 '` ; if [ -n "$$x" ] ; then echo "$@: text over 64K (sg_code of the segment table wrapped to 0; ld says nothing)" ; rm -f $@ ; exit 1 ; fi
 
 scodgen: $(SEG_OBJS) ../../crt0.o
 	$(LD) -X -e start -i -o $@ ../../crt0.o $(SEG_OBJS)    $(LIBC)
-	@if od -b $@ | sed -n 2p | tr -s ' ' | grep '^0000020 ... ... ... ... ... ... ... ... ... ... ... ... 000 000 ' > /dev/null ; then echo "$@: text over 64K (sg_code of the segment table wrapped to 0; ld says nothing)" ; rm -f $@ ; exit 1 ; fi
+	@set +e ; x=`od -b $@ | sed -n 2p | tr -s ' ' | grep '^0000020 ... ... ... ... ... ... ... ... ... ... ... ... 000 000 '` ; if [ -n "$$x" ] ; then echo "$@: text over 64K (sg_code of the segment table wrapped to 0; ld says nothing)" ; rm -f $@ ; exit 1 ; fi
 
 ###################
 # obj targets
