@@ -647,7 +647,15 @@ def joined(out, err):
     return out + ('-- stderr\n' + err if err else '')
 
 
-def listing(d, norm=None):
+def dir_links(md):
+    """the further names of directories that the guest has made (z8k-emu dirlink.c): {host path: the directory}"""
+    f = os.path.join(md, 'dirlinks')
+    if not os.path.exists(f):
+        return {}
+    return {b: a for a, b in (ln.rstrip('\n').split('\t') for ln in open(f))}
+
+
+def listing(d, norm=None, links={}):
     """every entry below d: type, mode, size, checksum (of the file as norm(name, data) gives it), link count"""
     out = []
     for dp, dn, fn in os.walk(d):
@@ -656,7 +664,10 @@ def listing(d, norm=None):
             p = os.path.join(dp, name)
             st = os.lstat(p)
             rel = os.path.relpath(p, d)
-            if os.path.islink(p):
+            real = os.path.join(os.path.realpath(dp), name)
+            if real in links:	# a further name of a directory
+                out.append('d %o %s = %s' % (os.stat(p).st_mode & 0o7777, rel, os.path.relpath(links[real], os.path.realpath(d))))
+            elif os.path.islink(p):
                 out.append('l %s -> %s' % (rel, os.readlink(p)))
             elif os.path.isdir(p):
                 out.append('d %o %s' % (st.st_mode & 0o7777, rel))
@@ -668,6 +679,15 @@ def listing(d, norm=None):
                     data = norm(rel, data)
                 out.append('f %o %d %08x %d %s' % (st.st_mode & 0o7777, len(data), zlib.crc32(data), st.st_nlink, rel))
     return '\n'.join(out)
+
+
+def own_mode(rd, mode, res):
+    """the mode of the case directory: a step that changes it (chmod of "", nroffv7 at its end) is part of the result, and the directory
+    gets its mode back for what comes after it"""
+    now = os.stat(rd).st_mode & 0o7777
+    if now != mode:
+        res['steps'].append('the case directory has the mode %o' % now)
+        os.chmod(rd, mode)
 
 
 def layer_listing(ov, skip, norm=None):
@@ -1048,6 +1068,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     genv = dict(case['env'])
     genv.update(variant['env'])
     res = {'steps': []}
+    mode = os.stat(rd).st_mode & 0o7777
     for i, st in enumerate(case['steps']):
         if st['kind'] == 'host':
             e = dict(env)
@@ -1123,6 +1144,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             res['steps'].append('step %d %s: exit=undefined\n%s' % (i, argv[0], text))
         else:
             res['steps'].append('step %d %s: exit=%d\n%s' % (i, argv[0], rc, text))
+        own_mode(rd, mode, res)
     left = wait_run(md)
     if left:
         res['steps'].append(left)
@@ -1132,7 +1154,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         res['steps'].append('8-bit console:\n' + open(rd + '.udcon', encoding='latin-1').read())
         os.remove(rd + '.udcon')
     used = collect_rootlog(rd, rd + '.rootlog')
-    res['tree'] = listing(rd, getattr(cfg, 'normalize', None))
+    res['tree'] = listing(rd, getattr(cfg, 'normalize', None), dir_links(md))
     lay = layer_listing(overlay, ({'/' + a for a in aliases.values()} if getattr(cfg, 'INSTALLED', False) and side != 'orig' else set())
                         | {'/' + p for p, src in getattr(cfg, 'COMPANIONS', {}).get(side, {}).items()	# a companion only
                            if os.path.isfile(os.path.join(overlay, p))	# as copied: removed or replaced, it shows as

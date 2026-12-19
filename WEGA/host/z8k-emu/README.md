@@ -96,10 +96,13 @@ of the kernel's tables (processes, inodes, files, texts, terminals, registers: i
 
 ### Files and directories
 
-- Directory reads give WEGA's `struct direct` records (16 bytes); a directory's lseek positions count in them. The
-  i-node numbers are 16 bits (a hash of the host's).
-- unlink of a directory: the host's rmdir (the unlink of DIR/. and DIR/.. is taken as done); link of a directory (mv
-  dir1 dir2 as root) renames it and takes the unlink of the old name that follows as done.
+- Directory reads give WEGA's `struct direct` records (16 bytes); a directory's lseek positions count in them. Each read sees the
+  directory as it is then, as the kernel does: a name that has gone has the i-node 0 at its place, a new one takes the first free place or
+  one at the end (`fs.c` dirof; test `tests/dirs.c`). The i-node numbers are 16 bits (a hash of the host's).
+- The super-user may link and unlink a directory (`dirlink.c`): the second name is a symbolic link of the host, the pairs are in
+  `dirlinks` of the run directory; unlink of either name leaves the other, unlink of the last name of a directory with entries takes it out of
+  reach (it goes to `orphan.N` of the run directory). The unlink of DIR/. and DIR/.. is taken as done. Without a run directory a link renames
+  the directory, and the unlink of the old name that follows (mv) is taken as done.
 - st_dev is the device of the file system the file lies on (the mounts of the machine, then the guest's; the longest
   mounted directory wins); /dev and the files outside ROOT are on the root device.
 - mount and umount follow the kernel (ENOTBLK, ENXIO, EBUSY, EINVAL); the block device needs an `image:` backend with
@@ -145,6 +148,12 @@ modelled); the host core limit is 1.
   description, itself and its ancestors: the processes that run beside it (the other stages of a pipe) read as empty
   entries, since whether they are there when it looks depends on the host's timing.
 
+### Counters of the kernel
+
+`_sysinfo` in the memory of the machine (timex): system calls, bytes read and written, logical reads and writes (the blocks of files; all in the
+cache, no block I/O), names searched with an i-node and a directory block for each part (no more exact than that), user time (the instructions,
+500000 a second). A process adds its own when it waits, ends or looks itself; the other counters stand still.
+
 ### Devices
 
 - /dev is WEGA's (`devtab.wega`: the names, modes, owners and numbers of the installation): the directory `devfs` of
@@ -159,7 +168,9 @@ modelled); the host core limit is 1.
   by the rules of the U8010) read and write the memory of the machine byte by byte, ENXIO at the first byte that
   cannot be reached; null is always there.
 - sy (7), sio (8): /dev/tty, the console and the lines with a peer (below); the other terminals give ENXIO.
-- lp (9): its backend, if the machine gives one; the majors without a driver (mt, cpu2, rd, usr1..6) give ENXIO.
+- lp (9): the printer (`drv_lp.c`, test `tests/lp.c`): what is written goes to the end of its backend, as the driver sends it: pages, columns,
+  indent (SHOWLPR, SETLPR: kept for the run), CR before NL, blanks for tabs, a form feed at the last close; rlp (minor 67) as it is. WEGA has no
+  driver for a typesetter (/dev/cat of troffv7): a case makes one by `mknod /dev/cat c 9 67`. The majors without a driver (mt, cpu2, rd, usr1..6) give ENXIO.
 
 ### Console
 

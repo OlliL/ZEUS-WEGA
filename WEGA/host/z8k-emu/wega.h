@@ -54,6 +54,8 @@ typedef struct {
 } Exec;
 typedef struct Dir {
 	int fd;
+	struct timespec mt[2], at;	/* the directory and the one of the tree below it when they were read, and when */
+	char path[1200];
 	uint8_t *buf;
 	long len, pos;
 	struct Dir *next;
@@ -92,7 +94,6 @@ extern unsigned brkend;
 extern const char *root;
 extern char rootlogf[1100];
 extern char writelogf[1100];
-extern char dirmoved[1100];
 extern Dir *dirs;
 extern char gcwd[1100];
 extern Mnt mnts[16];
@@ -142,7 +143,7 @@ Dir *dirof(int fd);
 long dirlen(const char *path);
 void dirload(int fd, const char *path);
 void rootfix(const char *hp, struct stat *st);
-void put_stat(Z8K *c, Ad a, const struct stat *st);
+void put_stat(Z8K *c, Ad a, const struct stat *st, const char *hp);
 void mnt_load(void);
 void mnt_save(void);
 const char *mnt_path(const char *g, char *buf, size_t n);
@@ -217,11 +218,20 @@ int tty_ioctl(Z8K *c, int l, unsigned cmd, Ad p);
 void tty_lock(int l);
 void tty_unlock(void);
 void tty_first(void);
+void tty_printer(void);
 void tty_carrier(int there);
 int tty_opened(int pgrp);
 void tty_release(void);
 int tty_gone(int l);
 int tty_dropped(int l);
+
+/* dirlink.c: the names of a directory */
+int dir_link(const char *h1, const char *h2);
+int dir_unlink(const char *hp);
+int dir_names(const char *hp);
+
+/* drv_lp.c */
+void lp_fork(int when, int *sync);
 
 /* line.c: the serial lines with a peer */
 void line_start(const char *argv0);
@@ -253,6 +263,9 @@ void ktab_fork(void);
 void ktab_exec(const char *path, char *const *argv);
 void ktab_wait(int waiting);
 void ktab_sync(void);
+/* the counters of the kernel (sysinfo.h), in the order of the structure as longs */
+enum { KI_USER = 1, KI_LREAD = 8, KI_LWRITE = 9, KI_SYSCALL = 16, KI_IGET = 17, KI_NAMEI = 18, KI_DIRBLK = 19, KI_READCH = 20, KI_WRITECH = 21, KI_N = 28 };
+void ktab_count(int what, long n);
 void ktab_exit(void);
 void ktab_pgrp(int g);
 int ktab_getpgrp(void);

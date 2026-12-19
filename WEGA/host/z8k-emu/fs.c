@@ -11,7 +11,6 @@ static unsigned ino16(ino_t ino);
 const char *root = "";
 char rootlogf[1100];	/* Z8K_ROOTLOG, absolute (see rootlog) */
 char writelogf[1100];	/* Z8K_WRITELOG, absolute (see layer_cow) */
-char dirmoved[1100];	/* the old name of a directory given a new one by link (renamed) */
 
 /* an open directory: its WEGA image (16-byte struct direct records) and the read position in it */
 Dir *dirs;
@@ -483,14 +482,6 @@ static unsigned ino16(ino_t ino)
 	return i ? i : 0xFFFF;
 }
 
-Dir *dirof(int fd)
-{
-	Dir *d;
-	for (d = dirs; d && d->fd != fd; d = d->next)
-		;
-	return d;
-}
-
 /* The size of a directory as stat gives it: the entries of its WEGA image (16 bytes each: . and .., the names of dirload), not the host's
    4096. find reads a directory in blocks up to st_size and reports "cannot read" at the end of the real entries. */
 long dirlen(const char *path)
@@ -580,7 +571,8 @@ static int devfs_entries(DIR *dp, DevfsEnt **out)
 	return n;
 }
 
-void dirload(int fd, const char *path)
+/* the entries of the directory path (fd: open on it) as WEGA has them in the file; NULL: no directory */
+static Dir *dirscan(int fd, const char *path)
 {
 	struct stat st, st2;
 	struct dirent *de;
@@ -592,12 +584,12 @@ void dirload(int fd, const char *path)
 	DevfsEnt *dv = NULL;
 
 	if (fstat(fd, &st) < 0 || !S_ISDIR(st.st_mode) || !(dp = opendir(path)))
-		return;
+		return NULL;
 	if (realpath(path, rp) && is_devfs(rp)) ndv = devfs_entries(dp, &dv);
 	if (!(d = calloc(1, sizeof *d))) {
 		closedir(dp);
 		free(dv);
-		return;
+		return NULL;
 	}
 	for (k = 0; ; k++) {
 		if (k < 2) {
@@ -617,6 +609,10 @@ void dirload(int fd, const char *path)
 				if (!(de = readdir(dp))) break;
 				name = de->d_name;
 				st.st_ino = de->d_ino;
+				if (de->d_type == DT_LNK) {	/* a further name of a directory (dirlink.c) */
+					snprintf(sub, sizeof sub, "%s/%s", path, name);
+					if (stat(sub, &st2) == 0) st.st_ino = st2.st_ino;
+				}
 			}
 			if (!strcmp(name, ".") || !strcmp(name, "..")) continue;
 			if (!strncmp(name, ".wh.", 4)) continue;	/* a whiteout of the layer (layer_whiteout) */
@@ -685,9 +681,91 @@ void dirload(int fd, const char *path)
 			}
 		}
 	}
+	return d;
+}
+
+static void dirtimes(Dir *d, struct timespec *t)	/* when the directory, and the one of the tree below a directory of the layer, changed */
+{
+	const char *ov = getenv("Z8K_OVERLAY");
+	size_t ol = ov ? strlen(ov) : 0;
+	char rd[PATH_MAX];
+	struct stat st;
+	memset(t, 0, 2 * sizeof *t);
+#ifdef __APPLE__
+#define st_mtim st_mtimespec
+#endif
+	if (fstat(d->fd, &st) == 0) t[0] = st.st_mtim;
+	if (ol && !strncmp(d->path, ov, ol) && d->path[ol] == '/') {
+		snprintf(rd, sizeof rd, "%s%s", root, d->path + ol);
+		if (stat(rd, &st) == 0) t[1] = st.st_mtim;
+	}
+}
+
+static int dirold(Dir *d)	/* the directory has changed since it was read (or so shortly before that its time would not show a change) */
+{
+	struct timespec t[2];
+	int i;
+	dirtimes(d, t);
+	for (i = 0; i < 2; i++)
+		if (t[i].tv_sec != d->mt[i].tv_sec || t[i].tv_nsec != d->mt[i].tv_nsec ||
+		    (d->at.tv_sec - t[i].tv_sec) * 1000000000LL + d->at.tv_nsec - t[i].tv_nsec < 20000000) return 1;
+	return 0;
+}
+
+static void dirstamp(Dir *d) { dirtimes(d, d->mt); clock_gettime(CLOCK_REALTIME, &d->at); }
+
+void dirload(int fd, const char *path)	/* at the open */
+{
+	struct stat st;
+	Dir t = { .fd = fd }, *d;
+	char cwd[600];
+	if (fstat(fd, &st) < 0 || !S_ISDIR(st.st_mode)) return;
+	if (*path == '/' || !getcwd(cwd, sizeof cwd)) snprintf(t.path, sizeof t.path, "%s", path);
+	else snprintf(t.path, sizeof t.path, "%s/%.590s", cwd, path);
+	dirstamp(&t);
+	if (!(d = dirscan(fd, path))) return;
 	d->fd = fd;
+	memcpy(d->path, t.path, sizeof d->path);
+	memcpy(d->mt, t.mt, sizeof d->mt);
+	d->at = t.at;
 	d->next = dirs;
 	dirs = d;
+}
+
+/* the directory of fd, NULL; what has changed since the open is there, as the kernel reads the file of the directory: a name that has gone
+   has the i-node 0 at its place, a new one takes the first free place, or one at the end (nami.c) */
+Dir *dirof(int fd)
+{
+	Dir *d, *n;
+	struct stat a, b;
+	long i, j;
+	for (d = dirs; d && d->fd != fd; d = d->next)
+		;
+	if (!d || !dirold(d)) return d;
+	if (fstat(fd, &a) < 0 || stat(d->path, &b) < 0 || a.st_ino != b.st_ino || a.st_dev != b.st_dev) return d;	/* it has another name, or none */
+	dirstamp(d);
+	if (!(n = dirscan(fd, d->path))) return d;
+	for (i = 32; i + 16 <= d->len; i += 16) {
+		for (j = 32; j + 16 <= n->len; j += 16) if (!memcmp(n->buf + j + 2, d->buf + i + 2, 14) && n->buf[j + 2]) break;
+		if (j + 16 > n->len) { d->buf[i] = d->buf[i + 1] = 0; continue; }
+		memcpy(d->buf + i, n->buf + j, 2);	/* another file of the same name, perhaps */
+		n->buf[j + 2] = 0;			/* it has its place */
+	}
+	for (j = 32; j + 16 <= n->len; j += 16) {
+		if (!n->buf[j + 2]) continue;
+		for (i = 32; i + 16 <= d->len; i += 16) if (!d->buf[i] && !d->buf[i + 1]) break;
+		if (i + 16 > d->len) {
+			uint8_t *q = realloc(d->buf, d->len + 16);
+			if (!q) break;
+			d->buf = q;
+			i = d->len;
+			d->len += 16;
+		}
+		memcpy(d->buf + i, n->buf + j, 16);
+	}
+	free(n->buf);
+	free(n);
+	return d;
 }
 
 /* the stat of a file as the guest sees it: st_dev the device of its file system (mnt_dev: the mount table of the machine;
@@ -724,12 +802,13 @@ dev:
 	st->st_dev = mnt_dev(hp);	/* the device of the file system it lies on (the mount table of the machine) */
 }
 
-void put_stat(Z8K *c, Ad a, const struct stat *st)
+void put_stat(Z8K *c, Ad a, const struct stat *st, const char *hp)	/* hp: its host path, or NULL */
 {
+	int more = hp && S_ISDIR(st->st_mode) ? dir_names(hp) : 0;
 	gputw(c, a, st->st_dev); a.off += 2;
 	gputw(c, a, ino16(st->st_ino)); a.off += 2;
 	gputw(c, a, st->st_mode); a.off += 2;
-	gputw(c, a, st->st_nlink); a.off += 2;
+	gputw(c, a, st->st_nlink + more); a.off += 2;
 	gputw(c, a, st->st_uid); a.off += 2;
 	gputw(c, a, st->st_gid); a.off += 2;
 	gputw(c, a, st->st_rdev); a.off += 2;

@@ -91,6 +91,32 @@ void tmplog(const char *fmt, ...)
 		return;
 }
 
+/* the counters of the kernel for a read or write of k bytes (sys2.c rdwr, bio.c: a block of a file is a logical read or write) */
+static void rw_count(int fd, int wr, int k)
+{
+	off_t o;
+	if (k <= 0) return;
+	ktab_count(wr ? KI_WRITECH : KI_READCH, k);
+	if (devfd(fd) >= 0 || (o = lseek(fd, 0, SEEK_CUR)) < k) return;	/* a device; a pipe */
+	ktab_count(wr ? KI_LWRITE : KI_LREAD, (o - 1) / 512 - (o - k) / 512 + 1);
+}
+
+/* ... and for the names of a call (nami.c): a search per name, for each of its parts an i-node and a block of the directory */
+static void name_count(Z8K *c, unsigned n)
+{
+	Args a = { c, 0 };
+	char g[1024], *p;
+	int k = n == 9 || n == 21 ? 2 : 1, parts = 0;
+	if (!strchr("\005\010\011\012\013\014\016\017\020\022\025\026\036\041\063\073\075", n)) return;
+	ktab_count(KI_NAMEI, k);
+	while (k--) {
+		gstr(c, a_ptr(&a), g, sizeof g);
+		for (p = g; *p; p++) if (*p != '/' && (p == g || p[-1] == '/')) parts++;
+	}
+	ktab_count(KI_IGET, parts);
+	ktab_count(KI_DIRBLK, parts);
+}
+
 static int sys_call_impl(Z8K *c, unsigned n)
 {
 	Args a = { c, 0 };
@@ -101,6 +127,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	Dir *d;
 	static unsigned char buf[65536];
 
+	ktab_count(KI_SYSCALL, 1);
+	if (n) name_count(c, n);
 	if (fault_space() && (n == 5 || n == 8 || n == 14)) {	/* a new file: an i-node for it */
 		Args f = { c, 0 };
 		p = a_ptr(&f);
@@ -133,10 +161,12 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		line_exit();
 		exit(i & 0xFF);
 	case 2: {	/* fork */
-		int ng = 0;
+		int ng = 0, lps[2];
 		pid_t pid;
 		if (piddir()) { gpid(getpid()); ng = pid_child(my_g, ++fork_k); }	/* the parent has its number, then the child's */
+		lp_fork(0, lps);
 		pid = fork();
+		lp_fork(pid == 0 ? 1 : 2, lps);
 		if (pid < 0) return sc_err(c, errno);
 		if (pid == 0) {	/* the child: nothing pending (a new process) */
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
@@ -175,6 +205,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (k < 0) return sc_err(c, errno);
 		gwrite(c, p, buf, k);
 		kc_count(k);
+		rw_count(i, 0, k);
 		return sc_ok(c, k);
 	case 4:		/* write */
 		i = a_int(&a); p = a_ptr(&a); j = a_int(&a);
@@ -190,6 +221,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (k == -2) k = write(conhost(i, 1), buf, j);
 		else if (k < 0) { errno = -k; k = -1; }
 		kc_count(k);
+		rw_count(i, 1, k);
 		return sc_res(c, k);
 	case 5:		/* open */
 		p = a_ptr(&a); i = a_int(&a);
@@ -258,13 +290,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 					return sc_err(c, errno);
 			} else if (lstat(h2, &sd) < 0 && errno == ENOENT && layer_isroot(h1))
 				return sc_err(c, EPERM);	/* the rename below of a directory of ROOT under a layer: the tree stays as it is */
-			/* a link to a directory (mv dir1 dir2 as root: link, then unlink of the old name): the host cannot link a
-			   directory, it is renamed, and the unlink of the old name that follows is taken as done (dirmoved) */
-			if (lstat(h1, &sd) == 0 && S_ISDIR(sd.st_mode) && lstat(h2, &sd) < 0 && errno == ENOENT) {
-				if (rename(h1, h2) < 0)
-					return sc_err(c, errno);
-				snprintf(dirmoved, sizeof dirmoved, "%s", h1);
-				return sc_ok(c, 0);
+			if (lstat(h1, &sd) == 0 && S_ISDIR(sd.st_mode) && lstat(h2, &sd) < 0 && errno == ENOENT) {	/* a directory: dirlink.c */
+				if (!(h2 = layer_cow(h2, hbw, sizeof hbw, LAYER_NEW))) return sc_err(c, errno);
+				return sc_res(c, dir_link(h1, h2));
 			}
 			r = link(h1, h2);
 			if (istmp(gp) || istmp(gp2)) tmplog("link %s %s -> %d", gp, gp2, r < 0 ? -errno : 0);
@@ -276,7 +304,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 #endif
 				struct stat s1, s2;
 				/* Linux mkdir has already created the WEGA mkdir "."/".." links. */
-				if (stat(h1, &s1) == 0 && stat(h2, &s2) == 0 &&
+				const char *b = strrchr(gp2, '/');	/* the guest's name: hostpath may have resolved the .. */
+				b = b ? b + 1 : gp2;
+				if ((!strcmp(b, ".") || !strcmp(b, "..")) && stat(h1, &s1) == 0 && stat(h2, &s2) == 0 &&
 				    S_ISDIR(s1.st_mode) && s1.st_dev == s2.st_dev && s1.st_ino == s2.st_ino)
 					return sc_ok(c, 0);
 			}
@@ -284,17 +314,18 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		}
 	case 10:	/* unlink */
 		p = a_ptr(&a); gstr(c, p, gp, sizeof gp);
+		if (!*gp) return sc_err(c, ENOENT);	/* nami.c: no name to take away */
 		hp = hostpath(gp, hb, sizeof hb);
 		{
 			struct stat st;
-			const char *base = strrchr(hp, '/');
-			base = base ? base + 1 : hp;
-			if (*dirmoved && !strcmp(hp, dirmoved)) {	/* the old name of a directory link (case 9) */
-				*dirmoved = 0;
-				return sc_ok(c, 0);
-			}
+			const char *base = strrchr(gp, '/');	/* the guest's name: hostpath may have resolved the .. */
+			base = base ? base + 1 : gp;
 			if (lstat(hp, &st) == 0 && S_ISDIR(st.st_mode) && (!strcmp(base, ".") || !strcmp(base, "..")))
 				return sc_ok(c, 0);	/* WEGA rmdir unlinks dir/.. and dir/. first; the host removes them with the directory */
+			if ((k = dir_unlink(hp)) != 0) {	/* a name of a directory with several, or the last of one with entries */
+				if (k > 0) layer_whiteout(hp);
+				return k < 0 ? sc_err(c, errno) : sc_ok(c, 0);
+			}
 			if ((k = layer_remove(hp)) != 0)	/* a name of ROOT under a layer: hidden, not removed */
 				return k < 0 ? sc_err(c, errno) : sc_ok(c, 0);
 			if (lstat(hp, &st) == 0 && S_ISDIR(st.st_mode)) {
@@ -387,14 +418,14 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		  if (S_ISDIR(st.st_mode)) st.st_size = dirlen(hp);
 		  spec_stat(hp, &st);	/* before rootfix: the owners are found by the host's st_dev */
 		  rootfix(hp, &st);
-		  put_stat(c, p2, &st); return sc_ok(c, 0); }
+		  put_stat(c, p2, &st, hp); return sc_ok(c, 0); }
 	case 28:	/* fstat */
 		{ struct stat st; i = a_int(&a); p = a_ptr(&a);
-		  if (dev_fstat(i, &st)) { put_stat(c, p, &st); return sc_ok(c, 0); }
+		  if (dev_fstat(i, &st)) { put_stat(c, p, &st, NULL); return sc_ok(c, 0); }
 		  if (fstat(i, &st) < 0) return sc_err(c, errno);
 		  if (S_ISDIR(st.st_mode) && (d = dirof(i)) != NULL) st.st_size = d->len;
 		  rootfix(fdpath(i, hb, sizeof hb), &st);
-		  put_stat(c, p, &st); return sc_ok(c, 0); }
+		  put_stat(c, p, &st, fdpath(i, hb, sizeof hb)); return sc_ok(c, 0); }
 	case 19: {	/* lseek */
 		int fd = a_int(&a); int32_t off = a_long(&a); int wh = a_int(&a);
 		off_t r;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # mklib.py OUT member.o ...: an archive with a __.SYMDEF in the format ld reads (the original ranlib loses
 # most long names, see KNOWLEDGE.md), used by the fixtures of the ld, sld and gld corpora (compare/*/fixtures.py)
-import sys,struct,time,os
+import sys,struct,os
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','host','tools'))
 from sout import SOut
 out=sys.argv[1]; mem=sys.argv[2:]
@@ -35,8 +35,10 @@ for _ in range(3):
     for b in bodies:
         offs.append(pos); pos+=26+len(b)+(len(b)&1)
 sd=entries(offs)
-date=int(time.time())+3600
+T=600000000	# a fixed time: the archive is the same in every run (host/recon/corpusc.py CLOCK)
+date=T+3600
 f=b'\xff\x65'+hdr('__.SYMDEF',sd,date)+sd+(b'\0' if len(sd)&1 else b'')
 for n,b in zip(names,bodies):
-    f+=hdr(n,b,int(time.time()))+b+(b'\0' if len(b)&1 else b'')
-open(out,'wb').write(f)
+    f+=hdr(n,b,T)+b+(b'\0' if len(b)&1 else b'')
+open(out,"wb").write(f)
+os.utime(out,(T,T))

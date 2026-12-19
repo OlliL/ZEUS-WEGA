@@ -182,7 +182,7 @@ int um_call(Z8K *c, unsigned n)
 		spec_stat(hp, &st);	/* before rootfix: the owners are found by the host's st_dev */
 		rootfix(hp, &st);
 		if (S_ISDIR(st.st_mode)) st.st_size = dirlen(hp);
-		put_stat(c, p2, &st);
+		put_stat(c, p2, &st, hp);
 		return sc_ok(c, 0);
 	case 28:	/* fstat */
 		i = a_int(&a); p = a_ptr(&a);
@@ -191,7 +191,7 @@ int um_call(Z8K *c, unsigned n)
 		um_owner(hp, &st);
 		rootfix(hp, &st);
 		if (S_ISDIR(st.st_mode)) { Dir *dd = dirof(i); if (dd) st.st_size = dd->len; }
-		put_stat(c, p, &st);
+		put_stat(c, p, &st, hp);
 		return sc_ok(c, 0);
 	case 5:		/* open: read and write permission */
 		p = a_ptr(&a); i = a_int(&a); gstr(c, p, gp, sizeof gp);
@@ -252,16 +252,20 @@ int um_call(Z8K *c, unsigned n)
 		return sc_ok(c, 0);
 	case 10:	/* unlink: write permission on the directory */
 		p = a_ptr(&a); gstr(c, p, gp, sizeof gp);
-		if (*dirmoved) return -2;
+		if (!*gp) return sc_err(c, ENOENT);	/* nami.c: no name to take away */
 		hp = hostpath(gp, hb, sizeof hb);
-		if (lstat(hp, &st) < 0) return sc_err(c, errno);
+		if (stat(hp, &st) < 0 && lstat(hp, &st) < 0) return sc_err(c, errno);
 		um_parent(hp, dir, sizeof dir);
 		if ((e = um_perm(dir, 2, um_euid, um_egid))) return sc_err(c, e);
 		if (S_ISDIR(st.st_mode)) {
-			const char *b = strrchr(hp, '/');
-			b = b ? b + 1 : hp;
+			const char *b = strrchr(gp, '/');	/* the guest's name: hostpath may have resolved the .. */
+			b = b ? b + 1 : gp;
 			if (um_euid != 0) return sc_err(c, EPERM);	/* a directory: the super-user only (sys2.c unlink) */
 			if (!strcmp(b, ".") || !strcmp(b, "..")) return sc_ok(c, 0);
+		}
+		if ((k = UM_RETRY(dir, S_IWUSR | S_IXUSR, dir_unlink(hp))) != 0) {	/* a name of a directory with several, or the last of one with entries */
+			if (k > 0) layer_whiteout(hp);
+			return k < 0 ? sc_err(c, errno) : sc_ok(c, 0);
 		}
 		if ((k = layer_remove(hp)) != 0)	/* a name of ROOT under a layer: hidden, not removed */
 			return k < 0 ? sc_err(c, errno) : sc_ok(c, 0);
@@ -284,15 +288,14 @@ int um_call(Z8K *c, unsigned n)
 			return sc_err(c, EPERM);	/* the rename of a directory of ROOT under a layer: the tree stays as it is */
 		if (!S_ISDIR(st.st_mode) && (!(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD)) || !(hp2 = layer_cow(hp2, hbw2, sizeof hbw2, LAYER_NEW))))
 			return sc_err(c, errno);
-		if (S_ISDIR(st.st_mode)) {	/* a directory link: a rename (as the normal code), both directories given */
+		if (S_ISDIR(st.st_mode)) {	/* a directory: dirlink.c */
 			char dir1[1100];
 			struct stat s2;
 			if (lstat(hp2, &s2) == 0 || errno != ENOENT) return -2;
 			um_parent(hp, dir1, sizeof dir1);
-			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, UM_RETRY(dir1, S_IWUSR | S_IXUSR, rename(hp, hp2)));
-			if (k < 0) return sc_err(c, errno);
-			snprintf(dirmoved, sizeof dirmoved, "%s", hp);
-			return sc_ok(c, 0);
+			if (!(hp2 = layer_cow(hp2, hbw2, sizeof hbw2, LAYER_NEW))) return sc_err(c, errno);
+			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, UM_RETRY(dir1, S_IWUSR | S_IXUSR, dir_link(hp, hp2)));
+			return k < 0 ? sc_err(c, errno) : sc_ok(c, 0);
 		}
 		k = UM_RETRY(dir, S_IWUSR | S_IXUSR, link(hp, hp2));
 		return k < 0 ? sc_err(c, errno) : sc_ok(c, 0);
@@ -307,7 +310,7 @@ int um_call(Z8K *c, unsigned n)
 		p = a_ptr(&a); i = a_int(&a); j = a_int(&a); gstr(c, p, gp, sizeof gp);
 		hp = hostpath(gp, hb, sizeof hb);
 		if ((e = um_isowner(hp, &st))) return sc_err(c, e);
-		if (!(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD)) || lstat(hp, &st) < 0) return sc_err(c, errno);
+		if (!(hp = um_cow(hp, hbw, sizeof hbw, LAYER_MOD)) || stat(hp, &st) < 0) return sc_err(c, errno);
 		um_setown(&st, (uint16_t)i, (uint16_t)j);
 		if (um_euid && (st.st_mode & (S_ISUID | S_ISGID))) chmod(hp, st.st_mode & 07777 & ~(S_ISUID | S_ISGID));
 		return sc_ok(c, 0);

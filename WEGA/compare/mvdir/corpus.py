@@ -1,6 +1,6 @@
 """Corpus of mvdir (host/recon/corpusrun.py): the original script /etc/mvdir against src/cmd/mvdir.sh, at its place in the tree
 (INSTALLED: the layer over ROOT of each case), on the cases of compare/mvdir/tests.txt (host/recon/casefile.py). The script
-runs the original /etc/link and /etc/unlink (the link of a directory is a rename in the emulator, host/z8k-emu/README.md) as
+runs the original /etc/link and /etc/unlink (the links of directories: host/z8k-emu/dirlink.c) as
 the super-user, which link needs for a directory. mv (compare/mv) has the program's own mvdir code and the set-user-id case."""
 import os
 import sys

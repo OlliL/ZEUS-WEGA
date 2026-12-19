@@ -22,7 +22,7 @@
 
 Z8K *ktab_cpu;
 static int kt_on = -1, kt_fd = -1, kt_slot = -1, kt_pgrp, kt_first;
-static long s_proc, s_nproc, s_sio, live_click, live_size;
+static long s_proc, s_nproc, s_sio, s_info, live_click, live_size;
 static int z_proc, z_user, z_tty;
 static struct { const char *name; int off, size; } mem[] = {
 	{ "p_stat" }, { "p_flag" }, { "p_pri" }, { "p_nice" }, { "p_uid" }, { "p_pgrp" }, { "p_pid" }, { "p_ppid" }, { "p_addr" },
@@ -61,6 +61,7 @@ static int kt_load(void)
 			if (!strcmp(a, "_proc")) s_proc = v;
 			else if (!strcmp(a, "_Nproc")) s_nproc = v;
 			else if (!strcmp(a, "_sio")) s_sio = v;
+			else if (!strcmp(a, "_sysinfo")) s_info = v;
 		} else if (sscanf(line, "struct %63s %li", a, &v) == 2) {
 			if (!strcmp(a, "proc")) z_proc = v;
 			else if (!strcmp(a, "user")) z_user = v;
@@ -257,6 +258,9 @@ static void kt_args(char *const *argv)
 }
 
 void ktab_exit(void);
+static void info_flush(void);
+static long info[KI_N];
+static unsigned long info_ticks;
 
 void ktab_start(const char *path, char *const *argv)
 {
@@ -277,6 +281,8 @@ void ktab_fork(void)
 	if (kt_on <= 0) return;
 	kt_slot = -1;
 	kt_first = 0;
+	memset(info, 0, sizeof info);	/* the parent adds them */
+	info_ticks = kt_ticks();
 	if (kt_open() < 0) { kt_on = 0; return; }
 	kt_lock(1);
 	kt_take(kt_comm, kt_argv);
@@ -298,6 +304,7 @@ void ktab_wait(int waiting)
 {
 	if (kt_on <= 0) return;
 	kt_lock(1);
+	info_flush();
 	kt_write(waiting ? 1 : 3, NULL, NULL);
 	kt_lock(0);
 }
@@ -305,6 +312,31 @@ void ktab_wait(int waiting)
 /* setpgrp: the process leads a group of its own */
 void ktab_pgrp(int g) { kt_pgrp = g; ktab_wait(0); }
 int ktab_getpgrp(void) { return kt_pgrp ? kt_pgrp : gpid(getpgrp()); }
+
+/* The counters of the kernel (_sysinfo): each process counts its own and adds them to the memory of the machine when it looks there itself,
+   waits or ends: a reader (timex) sees those of its children that have ended. Counted: the system calls, the bytes read and
+   written, the blocks of files (logical reads and writes; all in the cache: no block reads and writes), the names searched with an
+   i-node and a directory block for each part, and the clock ticks of the instructions done as user time. The rest stays as it was. */
+
+void ktab_count(int what, long n) { info[what] += n; }
+
+static void info_flush(void)	/* under the lock */
+{
+	uint8_t b[4 * KI_N];
+	unsigned long t = kt_ticks();
+	off_t o;
+	int i, any = 0;
+	info[KI_USER] += t >= info_ticks ? t - info_ticks : t;
+	info_ticks = t;
+	for (i = 0; i < KI_N; i++) any |= info[i] != 0;
+	if (!any || !s_info || (o = kt_place(s_info)) < 0 || pread(kt_fd, b, sizeof b, o) != sizeof b) return;
+	for (i = 0; i < KI_N; i++) {
+		uint32_t v = ((uint32_t)b[4 * i] << 24 | b[4 * i + 1] << 16 | b[4 * i + 2] << 8 | b[4 * i + 3]) + (uint32_t)info[i];
+		b[4 * i] = v >> 24; b[4 * i + 1] = v >> 16; b[4 * i + 2] = v >> 8; b[4 * i + 3] = v;
+	}
+	if (pwrite(kt_fd, b, sizeof b, o) < 0) { /* nothing */ }
+	memset(info, 0, sizeof info);
+}
 
 /* before a read of /dev/kmem or /dev/mem by this process: its own time up to date */
 void ktab_sync(void) { ktab_wait(0); }
@@ -316,6 +348,7 @@ void ktab_exit(void)
 	if (kt_on <= 0 || kt_slot < 0 || (pe = kt_place(kt_entry(kt_slot))) < 0) return;
 	memset(z, 0, sizeof z);
 	kt_lock(1);
+	info_flush();
 	if (pwrite(kt_fd, z, z_proc, pe) < 0) { /* nothing */ }
 	kt_mark(kt_slot, 0);
 	kt_lock(0);

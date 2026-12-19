@@ -1,6 +1,6 @@
 # The cases of the corpus of setlp (compare/setlp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/setlp.c
-# (written from the binary; no man page of setlp in WEGA). The emulator has no /dev/lp: a run past the options ends with
-# "can't open device", exit 255.
+# (written from the binary; no man page of setlp in WEGA). Without a printer a run past the options ends with "can't open
+# device", exit 255; with one (machine: device lp) the parameters are kept between the steps.
 
 == no-device
 # src: no option shows the parameters; the open of /dev/lp fails: "can't open device /dev/lp", exit(-1)
@@ -43,3 +43,37 @@ expect: output contains 'usage: setlp'
 step: setlp -s
 expect: exit 255
 expect: output contains 'option requires an argument -- s'
+
+== show
+# src: no option: the parameters, the kernel's defaults
+-- case
+machine: device lp host:/dev/null
+step: setlp
+expect: output is 'device /dev/lp: lines = 66, cols = 128, indent = 0\n'
+
+== set
+# src: the options change their parameter only; what is printed then
+-- lpout
+-- case
+machine: device lp image:lpout
+step: setlp -l 3 -s 2
+step: setlp -w 10
+step: sh -c 'echo "eins\nzwei\ndrei zu lang fuer zehn" > /dev/lp'
+step: setlp
+expect: output is 'device /dev/lp: lines = 3, cols = 10, indent = 2\n'
+
+== set-indent
+# lp.c of the kernel: an indent not left of the last column becomes 0
+-- case
+machine: device lp host:/dev/null
+step: setlp -w 10 -s 10
+step: setlp
+expect: output contains 'indent = 0'
+
+== no-printer
+# src: the device is no printer: "can't read device parameters", exit(-1)
+-- case
+machine: console
+step: setlp -d /dev/console
+expect: exit 255
+expect: output contains "can't read device parameters"

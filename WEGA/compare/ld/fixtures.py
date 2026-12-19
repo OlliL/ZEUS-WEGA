@@ -5,6 +5,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'host', 'recon'))
+import corpusc  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TESTDIR = os.path.join(HERE, 'test')
 ROOT = None		# the file tree of the original system, EMU the emulator, W the work directory: set by progcfg.py before the use
@@ -13,7 +16,7 @@ W = None
 
 
 def orig(args, cwd, tool='ld'):
-    return subprocess.run([EMU, '-r', ROOT, '/bin/' + tool] + args, cwd=cwd, capture_output=True, timeout=120)
+    return corpusc.run(['/bin/' + tool] + args, cwd, base=[EMU, '-r', ROOT])
 
 
 
@@ -32,14 +35,13 @@ def setup():
     orig(['r', 'libx.a', 'b.o', 'c.o', 'd.o', 'u.o'], base, 'ar')
     orig(['r', 'liby.a', 'd.o', 'c.o', 'u.o', 'b.o'], base, 'ar')
     shutil.copy(os.path.join(base, 'libx.a'), os.path.join(base, 'librx.a'))
-    orig(['librx.a'], base, '../usr/bin/ranlib') if False else subprocess.run(
-        [EMU, '-r', ROOT, '/usr/bin/ranlib', 'librx.a'], cwd=base, capture_output=True)
+    orig(['librx.a'], base, '../usr/bin/ranlib')
     sh('python3', mk, 'libs1.a', 'b.o', 'c.o', 'd.o', 'u.o', 'e.o', 'f.o')
     sh('python3', mk, 'libs2.a', 'a.o', 'c.o', 'b.o')
     # the libc, with and without the table of contents (the original ranlib loses most long names)
     shutil.copy(ROOT + '/lib/libc.a', os.path.join(base, 'lc.a'))
     shutil.copy(ROOT + '/lib/libc.a', os.path.join(base, 'lcr.a'))
-    subprocess.run([EMU, '-r', ROOT, '/usr/bin/ranlib', 'lcr.a'], cwd=base, capture_output=True)
+    orig(['lcr.a'], base, '../usr/bin/ranlib')
     # r*.o: relocatable outputs of the original ld, used as input
     for name, opts, objs in (('r1.o', [], ['a.o', 'b.o']), ('r2.o', ['-i'], ['b.o', 'c.o', 'd.o']),
                              ('r3.o', ['-d'], ['a.o', 'b.o', 'c.o', 'f.o']), ('r4.o', ['-x'], ['c.o', 'e.o'])):

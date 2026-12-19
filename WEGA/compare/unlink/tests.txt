@@ -86,3 +86,24 @@ machine: user 100 10
 step: unlink d
 expect: exit 0
 expect: file d/f contains ''
+
+== directory
+# unlink(2): the super-user may unlink a directory: its name goes, what is in it is out of reach
+-- d/f
+text
+-- case
+machine: user 0 0
+step: unlink d
+step: ls
+expect: output is ''
+
+== directory-two-names
+# ... of two names the other one stays
+-- d/f
+text
+-- case
+machine: user 0 0
+step: /etc/link d d2
+step: unlink d
+step: cat d2/f
+expect: output is 'text\n'

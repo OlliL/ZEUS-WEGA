@@ -110,7 +110,11 @@ def owner(text):
 
 def generate(g, path, default_step, first='t.in', prefix=()):
     """the cases of the text file path; prefix: case lines put before the lines of every case"""
+    names = set()
     for name, files, lines, want in blocks(path, first):
+        if name in names:	# its directory has the name: two would take it from each other
+            raise ValueError('%s: two cases %s' % (path, name))
+        names.add(name)
         lines = list(prefix) + lines
         if not any(l.startswith('step:') for l in lines):
             lines = lines + ['step: ' + default_step]

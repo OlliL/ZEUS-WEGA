@@ -1,8 +1,8 @@
 # The cases of the corpus of timex (compare/timex/corpus.py); the format: host/recon/casefile.py. Where an expectation
 # comes from: man = src/man/man1/timex.1, src = src/cmd/timex.c (System III sa/timex.c with the changes of WEGA). The
 # report goes to stderr; the counters come from _sysinfo and _hpstat of /wega through /dev/kmem of the machine (kernel
-# segment 3). The machine's counters do not move while the command runs (increment 175): every difference is 0, the
-# percentages 0/0 (NAN), only the corrections of timex itself show (chars read -192, syscall -12).
+# segment 3). The emulator counts system calls, bytes, logical reads and writes, names and user time (z8k-emu ktab.c); the rest stands
+# still, so a command of less than a tick gives 0/0 (NAN) for the percentages.
 
 == machine timex default
 -- case
@@ -15,8 +15,15 @@ step: timex /bin/echo hi
 expect: output contains 'hi'
 expect: output contains 'real'
 expect: output contains 'disk3 I/O'
-expect: output contains '-192'
-expect: output contains '-12'
+expect: output contains 'chars written'
+expect: exit 0
+
+== report-work
+# man: the same with a command that reads, writes and uses time
+-- case
+host: i=0; while [ $i -lt 400 ]; do echo "line $((i * 7919 % 1000))"; i=$((i + 1)); done > f
+step: timex /bin/sort -o g f
+expect: output contains '100%'
 expect: exit 0
 
 == no-command

@@ -356,3 +356,11 @@ test \- a manual page
 A short text for the macros of the manual.
 -- case
 step: nroffv7 -man t.in
+
+== page-list-long
+# src getpn: more than 20 page numbers: "Too many page numbers" goes to the descriptor of the terminal, which is not set yet; the end of the
+# program does chmod("", 0): the directory has mode 0 (KNOWLEDGE.md)
+Text
+-- case
+step: nroffv7 -o1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22 t.in
+expect: exit 253

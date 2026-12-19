@@ -406,6 +406,16 @@ void tty_first(void)	/* the first open: ttinit; XCLUSE and the group stay, as in
 	clocal();
 }
 
+void tty_printer(void)	/* lpopen: the channel of the printer */
+{
+	ttinit();
+	t.cflag &= ~C_HUPCL;
+	t.lflag = 0;
+	t.oflag = 0;
+	t.iflag = 04 | I_ISTRIP | I_IXON;	/* IGNPAR */
+	t.carr = 1;
+}
+
 void tty_carrier(int there) { t.carr = there || (t.cflag & C_CLOCAL); }
 
 int tty_opened(int pgrp)	/* ttopen: 0, 1 no carrier yet, -errno; pgrp: 2 when the line has it now as its group */

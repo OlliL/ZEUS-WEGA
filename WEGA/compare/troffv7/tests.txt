@@ -355,3 +355,35 @@ step: troffv7 -t t.in
 step: troffv7 -t -f t.in
 step: troffv7 -z t.in
 step: troffv7 -a -p12 t.in
+
+# ---- the typesetter: WEGA has no driver for /dev/cat; the case makes it with mknod, a raw channel of the printer (c 9 67) -----------
+
+== device-cat
+# src n1.c, n2.c: without -t the output goes to /dev/cat
+.ps 12
+Text for the typesetter.
+-- cat
+-- case
+machine: user 0 0
+machine: device rlp image:cat
+step: /etc/mknod /dev/cat c 9 67
+step: troffv7 t.in
+expect: exit 0
+
+== device-cat-busy
+# src n1.c: it cannot be opened: "Typesetter busy."
+Text
+-- case
+step: troffv7 t.in
+expect: output contains 'Typesetter busy.'
+
+== device-cat-state
+# src -b: "Busy." or "Available.": not seen, the descriptor of the terminal is not set yet
+-- cat
+-- case
+machine: user 0 0
+machine: device rlp image:cat
+step: troffv7 -b
+step: /etc/mknod /dev/cat c 9 67
+step: troffv7 -b
+expect: exit 0

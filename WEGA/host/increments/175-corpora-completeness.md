@@ -110,8 +110,11 @@ Phase A, the emulator and the runner:
   putfile; cu direct, dial; ct login (getty and login on the line); uucico call (a file sent to the uucico of a second WEGA). Phase B: the
   rest of the four (the other direction, the failures: no carrier, a lost line, bad login, sequence; ~%put, ~%take, ~!; ct -h, -w), uusetty
   with the direct lines of uucico (it waits for init: GET.ttyN), getfile, putfile, local on a line, login, write, wall at a second terminal
-- [ ] A6 the rest of the list below: the directory read at each read, the kernel counters of timex, links of directories, /dev/lp, /dev/cat; the
-  runner: the mode of a case directory
+- [x] A6 (2026-12-19) the rest of the list below: a directory read as it is at each read (`host/z8k-emu/fs.c` dirof), two names of a directory and the
+  unlink of one with entries (`dirlink.c`, both `tests/dirs.c`), the counters of `_sysinfo` (`ktab.c`; `_hpstat`, the I/O per disk, is not in
+  WEGA's kernel), the printer (`drv_lp.c`, `tests/lp.c`). /dev/cat needs nothing: WEGA has no driver, the case makes it by mknod (a raw channel
+  of the printer). The runner notes the changed mode of a case directory and gives it back. New cases: setlp, link, unlink, upkeep, timex,
+  troffv7 device-cat, nroffv7 page-list-long
 - [ ] A7 ptrace (adb), last
 - [ ] A8 checkall, cold, ALL OK
 
@@ -126,7 +129,7 @@ Phase B, the cases (against the shipped build):
 ## Missing features (the list of step 3)
 
 The tables say what was missing when they were entered. Built since (A1, 2026-12-19): chroot, the append flag, mdmctl, profil, the
-calls in the table of the inventory; A5: the serial line); their cases are phase B.
+calls in the table of the inventory; A5: the serial line; A6: the rest but ptrace); their cases are phase B.
 
 ### login (entered 2026-11-25, owner)
 

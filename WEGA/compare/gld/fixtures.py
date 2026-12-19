@@ -5,6 +5,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'host', 'recon'))
+import corpusc  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TESTDIR = os.path.join(HERE, '..', 'ld', 'test')
 ROOT = None		# the file tree of the original system, EMU the emulator, W the work directory: set by progcfg.py before the use
@@ -13,7 +16,7 @@ W = None
 
 
 def orig(args, cwd, tool='ld'):
-    return subprocess.run([EMU, '-r', ROOT, '/bin/' + tool] + args, cwd=cwd, capture_output=True, timeout=120)
+    return corpusc.run(['/bin/' + tool] + args, cwd, base=[EMU, '-r', ROOT])
 
 
 
@@ -24,7 +27,7 @@ def setup_gld():
         pass
     orig(['r', 'libgp.a', 'gx2.o', 'gx3.o', 'gx4.o', 'b.o', 'c.o', 'd.o', 'u.o', 'e.o', 'f.o'], base, 'ar')
     shutil.copy(os.path.join(base, 'libgp.a'), os.path.join(base, 'libgq.a'))
-    subprocess.run([EMU, '-r', ROOT, '/usr/bin/ranlib', 'libgq.a'], cwd=base, capture_output=True)
+    orig(['libgq.a'], base, '../usr/bin/ranlib')
     shutil.copy(os.path.join(base, 'libgq.a'), os.path.join(base, 'libgo.a'))
     t = os.stat(os.path.join(base, 'libgo.a')).st_mtime + 100000      # older than the archive: table out of date
     os.utime(os.path.join(base, 'libgo.a'), (t, t))

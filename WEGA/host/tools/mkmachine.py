@@ -368,7 +368,7 @@ class Machine:
 
     def kernel_file(self):
         """the file kernel of the run directory: what z8k-emu needs to keep the live process table (ktab.c)"""
-        out = ['sym %s 0x%08x' % (n, self.sym[n]) for n in ('_proc', '_Nproc', '_sio') if n in self.sym]
+        out = ['sym %s 0x%08x' % (n, self.sym[n]) for n in ('_proc', '_Nproc', '_sio', '_sysinfo') if n in self.sym]
         for s, names in (('proc', ('p_stat', 'p_flag', 'p_pri', 'p_nice', 'p_uid', 'p_pgrp', 'p_pid', 'p_ppid', 'p_addr', 'p_size',
                                    'p_wchan')),
                          ('user', ('u_comm', 'u_ttyd', 'u_ttyp', 'u_start', 'u_utime', 'u_procp', 'u_uid', 'u_gid', 'u_ruid', 'u_rgid')),

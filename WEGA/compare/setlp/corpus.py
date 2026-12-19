@@ -1,6 +1,6 @@
 """Corpus of setlp (host/recon/corpusrun.py): the original /etc/setlp against the build (src/cmd/setlp.c: written from
-the binary, the shipped cc, libc-v12), on the cases of compare/setlp/tests.txt (host/recon/casefile.py): the options and
-the errors; the emulator has no /dev/lp, so every run that gets past the options ends with "can't open device"."""
+the binary, the shipped cc, libc-v12), on the cases of compare/setlp/tests.txt (host/recon/casefile.py): the options, the
+errors, the parameters shown and set on a printer of the machine (z8k-emu drv_lp.c)."""
 import os
 import sys
 

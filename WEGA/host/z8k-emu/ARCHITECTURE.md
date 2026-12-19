@@ -86,6 +86,7 @@ The layers, from the guest's system call down to the host:
 | `drv_*.c` | one driver each | `dev/md.c`, `fd.c`, `ud.c`, `mem.c`, `siok.c`, `tty.c`, `lp.c` |
 | `backend.c` | what a driver opens | |
 | `tty.c` | the line discipline of the console and of the lines | `dev/tty.c`, `tt0.c` |
+| `dirlink.c` | the further names of directories | `sys2.c` link, `sys4.c` unlink |
 | `line.c` | the serial lines with a peer: carrier, process group, controlling terminal | `dev/siok.c`, `sys.c`, `sys1.c` (exit) |
 | `ktab.c` | the guest processes in the kernel's proc table | `slp.c`, `sys1.c` |
 | `run.c` | the run directory | |

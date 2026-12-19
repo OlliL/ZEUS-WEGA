@@ -411,7 +411,7 @@ What `g` offers:
 | Call | Meaning |
 |---|---|
 | `g.c_sources()` | every C source git knows below `src/cmd` and `src/lib` |
-| `g.case(src, prep, text, prep_files=(), name=None, sources=None)` | a case: `prep(src, workdir)` makes the starting files (returns `None` if the original tools cannot – the case is then *skipped*); `text` is the case file; `name` defaults to the path of `src`; `sources` are the files the preparation reads (default: the files of `src`'s directory) – they go into the key |
+| `g.case(src, prep, text, prep_files=(), name=None, sources=None)` | a case: `prep(src, workdir)` makes the starting files (returns `None` if the original tools cannot – the case is then *skipped*); `text` is the case file; `name` defaults to the path of `src`; `sources` are the files the preparation reads (default: the files of `src`'s directory) – they go into the key. Archives are made through `corpusc.run`: ar and ranlib get a fixed time there, so that a preparation gives the same files in every run (in a step: `machine: time`) |
 | `g.name(src)` | the name of a case made from `src` |
 | `g.dir_files(src)` | the files git knows in the directory of `src` |
 

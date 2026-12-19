@@ -12,6 +12,7 @@ import os
 import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools')); import paths
 import shutil
 import subprocess
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))     # the WEGA directory of the repository
@@ -66,8 +67,28 @@ def c_sources():
     return sorted(f for f in fs if '/compare/' not in rel(f) and '/shipped/' not in rel(f) and rel(f)[1:] not in EXCLUDE)
 
 
-def run(argv, work, timeout=120):
-    return subprocess.run([emu(), '-r', root()] + argv, cwd=work, capture_output=True, timeout=timeout)
+CLOCK = 600000000	# the time of what a preparation makes
+
+
+def run(argv, work, timeout=120, base=None):
+    """a program of the original tree under the emulator. Archives get a fixed time, so that they are the same in every run: ar writes the
+    times of the files into them, ranlib the clock (the machine of the run: time); the archive itself gets it too, ld compares it with the table.
+    base: the emulator and its options (default emu(), root())"""
+    base = base or [emu(), '-r', root()]
+    if os.path.basename(argv[0]) not in ('ar', 'ranlib'):
+        return subprocess.run(base + argv, cwd=work, capture_output=True, timeout=timeout)
+    def clock():
+        for w in argv[1:]:
+            p = os.path.join(work, w)
+            if not w.startswith('/') and os.path.isfile(p):
+                os.utime(p, (CLOCK, CLOCK))
+    clock()
+    with tempfile.TemporaryDirectory(prefix='corpus_machine_') as md:
+        with open(os.path.join(md, 'machine'), 'w') as f:
+            f.write('time %d\n' % CLOCK)
+        r = subprocess.run(base + argv, cwd=work, capture_output=True, timeout=timeout, env=dict(os.environ, Z8K_MACHINE=md))
+    clock()
+    return r
 
 
 _GITFILES = {}

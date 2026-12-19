@@ -1,7 +1,7 @@
 # The cases of the corpus of upkeep (compare/upkeep/corpus.py); the format: host/recon/casefile.py. Where an expectation
 # comes from: src = src/cmd/upkeep.c (written from the binary), man = src/man/manM/upkeep.M. The directory of a case is d
-# with the files a (644), b (755) and the directory s; .contents is there before upkeep -i (an empty file), so that it is
-# in the directory when -i reads it (z8k-emu reads a directory as it was at its open: increment 175) and lists itself.
+# with the files a (644), b (755) and the directory s; .contents is there before upkeep -i (an empty file); without it
+# -i makes it while the directory is open (case initialize-new).
 # -m reads .contents relative to the directory it changed to (a bug of the original, KNOWLEDGE.md): its cases work in
 # the case directory itself ("."). The answers of -m and -s come on stdin.
 
@@ -224,3 +224,10 @@ expect: output contains 'zz must be in directory before added to .contents file'
 expect: output contains 'zz does not exist in the .contents file'
 expect: output contains 'zz ? there is no such file in the .contents file!'
 expect: output contains 'zz ? but its not in the .contents file !!!'
+
+== initialize-new
+# src -i: .contents is made after the open of the directory: it is read as an entry too
+-- case
+host: mkdir d; : > d/a; chmod 644 d/a
+step: upkeep -i d
+host: cut -c1-40 d/.contents

@@ -104,3 +104,14 @@ step: link a ro/b
 host: chmod 755 ro
 expect: exit 2
 expect: missing ro/b
+
+== directory
+# link(2): the super-user may link a directory: two names of it
+-- d/f
+text
+-- case
+machine: user 0 0
+step: link d d2
+step: ls -lid d d2
+step: cat d2/f
+expect: output is 'text\n'
