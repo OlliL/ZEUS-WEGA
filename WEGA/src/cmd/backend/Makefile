@@ -68,10 +68,10 @@ chrtab_nf.o: chrtab.c
 	cp chrtab.c chrtab_nf.c ; $(CCV1) $(CFLAGS) -DNF -c chrtab_nf.c ; rm -f chrtab_nf.c
 
 crt0-lp.s crt0-lp_ban.s crt0-lp_nf.s crt0-text.s crt0-text_nf.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `basename $@ .s | sed 's/^crt0-//'` > $@
+	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\)\.s'` > $@
 
 crt0-lp.o crt0-lp_ban.o crt0-lp_nf.o crt0-text.o crt0-text_nf.o: crt0-lp.s crt0-lp_ban.s crt0-lp_nf.s crt0-text.s crt0-text_nf.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `basename $@ .o`.s; fi
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `expr $@ : '\(.*\)\.o'`.s; fi
 
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib

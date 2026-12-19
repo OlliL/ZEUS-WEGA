@@ -48,7 +48,7 @@ build/segvc/spopt: FORCE
 
 clean:
 	for d in $(ALL_TARGETS) $(OLD_TARGETS) ; do\
-		dir=`dirname $$d`;\
+		dir=`expr $$d : '\(.*\)/[^/]*'`;\
 		FILES="$$dir/popt $$dir/spopt";\
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\

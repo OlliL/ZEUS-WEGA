@@ -16,7 +16,8 @@
 # program has no stamp in the data.
 # Fields of crt0.list are separated by a tab; lines with # are comments.
 # NAME can be the short one of a crt0-NAME.s that would be longer than 14 characters (DIRSIZ) with the name of the program.
-dir=`dirname $0`
+# expr in place of dirname and basename: they are scripts, and /bin/sh can lose the name of a script it starts (src/cmd/sh/service.c, execs)
+dir=`expr $0 : '\(.*\)/[^/]*'`
 name=$1
 case $name in
 diff3p)	name=diff3prog ;;

@@ -4,9 +4,9 @@
 # The shipped cc -O, separate I and D (-i); the objects in alphabetical order, fpcvt.s last; libu8000 and kva.o, kpa.o
 # behind them.
 #
-# f make f f f f f f fbuild ./adb
-# f make install PREFIX=dir
-# f make clean
+#   make              build ./adb
+#   make install PREFIX=dir
+#   make clean
 
 SHELL = /bin/sh
 

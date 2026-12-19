@@ -228,6 +228,12 @@ LOCAL STRING	execs(ap,t)
 		flags=0;
 		comdiv=0; ioset=0;
 		clearup(); /* remove open files and for loop junk */
+#ifdef SHIPPED
+		/* keep p: copyargs (execscr) allocates, and addblok writes
+		 * a 0 to the top of the stack, where p starts
+		 */
+		p=endstak(p+length(p)-1);
+#endif
 		execscr(p,t);
 		IF input THEN close(input) FI
 		close(output); output=2;

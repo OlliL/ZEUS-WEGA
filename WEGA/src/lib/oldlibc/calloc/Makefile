@@ -1,5 +1,7 @@
 # oldlibc/calloc: the modules of the libraries, made by ../Makefile (target objs)
 
+SHELL = /bin/sh
+
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l

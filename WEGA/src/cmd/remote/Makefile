@@ -44,10 +44,10 @@ getfile.o: getfile.c
 	$(CCVM) $(CFLAGS) -c getfile.c
 
 crt0-remote.s crt0-putfile.s crt0-getfile.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh `basename $@ .s | sed 's/^crt0-//'` > $@
+	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\)\.s'` > $@
 
 crt0-remote.o crt0-putfile.o crt0-getfile.o: crt0-remote.s crt0-putfile.s crt0-getfile.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `basename $@ .o`.s; fi
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `expr $@ : '\(.*\)\.o'`.s; fi
 
 # local: built in one step by cc (/lib/crt0.o) and not stripped by the original: its symbol table names the object by the
 # scratch file of cc, cc.3998.o (the PID), patched in as for putud (../Makefile). ccvz (the statics of argcat in the .bss) and

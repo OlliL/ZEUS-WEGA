@@ -68,7 +68,7 @@ build/segvl/scparse: crt0.o FORCE
 
 clean:
 	for d in $(ALL_TARGETS) $(OLD_TARGETS) ; do\
-		dir=`dirname $$d`;\
+		dir=`expr $$d : '\(.*\)/[^/]*'`;\
 		FILES="$$dir/cparse $$dir/scparse $$dir/cgram1.c";\
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
