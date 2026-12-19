@@ -121,6 +121,7 @@ import fnmatch
 import functools
 import glob
 import hashlib
+import inspect
 import importlib.util
 import json
 import os
@@ -1377,7 +1378,7 @@ class Generated:
                 pn = '%s %r %r' % (pr.func.__name__, pr.args, sorted(pr.keywords.items()))
             else:
                 pn = pr.__name__
-            parts = ['in', pn, 'src ' + (os.path.basename(self.src) if self.src else '-'), sha1file(EMU)]	# which file of the directory the case is made from
+            parts = ['in', pn, 'src ' + (os.path.basename(self.src) if self.src else '-'), sha1file(EMU), prep_key()]	# which file of the directory the case is made from
             parts += [os.path.basename(f) + ' ' + fstate(f) for f in sorted(self.sources)]
             parts += [f + ' ' + sha1tree(os.path.join(ROOT, f)) for f in self.prep_files if os.path.exists(os.path.join(ROOT, f))]
             self._key = mix(*parts)
@@ -1482,6 +1483,13 @@ class Gen:
 
 
 HOST_TOOLS = ('dcpimg.py', 'udosfs.py', 'wegafs.py', 'mkmachine.py', 'kernel_layout.json', 'sout.py')	# what the host: lines of the cases run (WEGA_HOST/tools)
+
+
+@functools.lru_cache(maxsize=None)
+def prep_key():
+    """how the preparations run the original tools (corpusc.run: the fixed time of archives)"""
+    import corpusc
+    return '%s %s' % (corpusc.CLOCK, hashlib.sha1(inspect.getsource(corpusc.run).encode()).hexdigest())
 
 
 def runner_key():

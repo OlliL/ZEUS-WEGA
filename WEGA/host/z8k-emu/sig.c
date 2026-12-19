@@ -49,6 +49,7 @@ void sig_disp(int w, uint32_t h)	/* the host disposition for the handler h of WE
 	if (w == 9) return;
 	memset(&sa, 0, sizeof sa);
 	sigemptyset(&sa.sa_mask);
+	if (tr_on && w != 18) h = 2;	/* a traced process stops at every signal (issig); SIGCLD as it is */
 	sa.sa_handler = h == 0 ? SIG_DFL : (h & 1) ? SIG_IGN : sig_catch;
 	sa.sa_flags = 0;	/* no restart: an interrupted system call ends with EINTR */
 	sigaction(sig_host(w), &sa, NULL);
@@ -98,6 +99,10 @@ void sig_deliver(Z8K *c)	/* psig + sendsig: the lowest pending signal */
 	uint16_t fcw;
 	Ad sp;
 	sig_any = 0;
+	if (tr_on) {
+		if (!(w = tr_signal(c))) return;
+		sig_pend[w] = 1;
+	}
 	for (w = 1; w < 20; w++) {
 		if (!sig_pend[w]) continue;
 		sig_pend[w] = 0;
@@ -123,7 +128,7 @@ void sig_deliver(Z8K *c)	/* psig + sendsig: the lowest pending signal */
 int sig_trap(Z8K *c, int w)
 {
 	(void)c;
-	if (!sig_kernel[w] || (sig_kernel[w] & 1)) return -1;
+	if (!tr_on && (!sig_kernel[w] || (sig_kernel[w] & 1))) return -1;
 	sig_pend[w] = 1; sig_any = 1;
 	return 0;
 }

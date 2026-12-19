@@ -116,7 +116,7 @@ results in r4 (r5), on an error the carry set and the error number in r4. Carrie
 exece, chdir, time, ftime, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
 getuid, getgid, setuid, setgid, alarm, pause, utime, access, nice, sync, kill, dup, dup2, pipe, times, signal,
 ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"), mount, umount, lkdata,
-unlk (below). Another call prints `unimplemented system call N` and fails with EINVAL.
+unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`). Another call prints `unimplemented system call N` and fails with EINVAL.
 
 ### Users
 
@@ -134,6 +134,13 @@ returns by sc 0 (sysiret); it goes back to the default first (not for ILL, TRAP)
 signal ends with EINTR; WEGA's numbers are mapped to the host's (EMT: a real-time signal). fork: nothing pending in
 the child; exec: caught signals back to the default, ignored ones stay. No core file (the kernel's `core()` is not
 modelled); the host core limit is 1.
+
+### Tracing
+
+ptrace and sptrace (`trace.c`, test `tests/trace.c`): adb runs a program (:r), with breakpoints, single steps, signals, the registers and the memory
+read and written. A traced process stops at every signal, at an exec, at a privileged instruction (halt, adb's breakpoint) and after a step. Of the
+user block the registers, the floating point state, the ids, sizes and handlers are there, the rest is 0. Not modelled: the core file, the
+text that another process uses. halt outside of adb goes to the program's SIGILL handler; without one it ends the emulator as before.
 
 ### Processes
 
@@ -263,8 +270,8 @@ the later steps: kill reaches it, no new process gets it.
 
 ## Limitations
 
-- `console` and `console keep` do not act on their settings (`console tty` does); one terminal only.
-- No core file; no ptrace (adb runs no process); zombies of guest processes are not in the process table; the entry
+- `console` and `console keep` do not act on their settings (`console tty` does).
+- No core file; zombies of guest processes are not in the process table; the entry
   of a process killed by a signal stays (hidden from the others).
 - Mounted file systems are read only; ".." above a mounted directory is not modelled.
 - Some flags that nothing evaluates are approximate (V after shifts and rotates, C and V after div, DA and H except

@@ -1,8 +1,8 @@
 """Corpus of adb (host/recon/corpusrun.py): the original /bin/adb against the build. The cases are the blocks of
 compare/adb/tests.txt (host/recon/casefile.py: the format): adb on programs of the WEGA tree with their symbols
 (nonsegmented, separate I and D, segmented), the commands on the standard input: disassembly, the formats, expressions,
-variables, maps, externals, the settings, the errors, ! and the command files. Running a process (:r, breakpoints)
-and -k (/dev/kmem, crash dumps) are not in the corpus (no ptrace in the emulator). Every case has an expectation on
+variables, maps, externals, the settings, the errors, ! and the command files, -k on the memory of the machine, and a process run
+under adb (:r, breakpoints, single steps, signals). Every case has an expectation on
 the original."""
 import os
 import sys

@@ -497,7 +497,7 @@ L_F: { int r = hi & 15;
 L_after1:;
 
 	switch (hi) {
-	case 0x7A: c->halted = 1; NEXT;
+	case 0x7A: if (!c->trap || c->trap(c, 4) != 0) c->halted = 1; NEXT;	/* halt: privileged, SIGILL; without a handler the end */
 	case 0x7B: FAIL(c, "privileged instruction %04x", w0);
 	case 0x7C: NEXT;			/* di/ei */
 	case 0x7D: FAIL(c, "ldctl %04x in user mode", w0);
@@ -596,6 +596,7 @@ L_after1:;
 	case 0x0E: case 0x0F: case 0x4E: case 0x4F: case 0x8E: case 0x8F:
 		RET(z8k_epu(c, w0));	/* trap to the kernel's emulator */
 	}
+	if (c->trap && c->trap(c, 4) == 0) NEXT;
 	FAIL(c, "illegal instruction %04x", w0);
 }
 

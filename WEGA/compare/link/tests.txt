@@ -112,6 +112,7 @@ text
 -- case
 machine: user 0 0
 step: link d d2
-step: ls -lid d d2
+step: sh -c 'set -- `ls -ld d`; echo $1 $2; set -- `ls -ld d2`; echo $1 $2'
+step: sh -c 'set -- `ls -id d` `ls -id d2`; test $1 = $3 && echo same i-node'
 step: cat d2/f
 expect: output is 'text\n'

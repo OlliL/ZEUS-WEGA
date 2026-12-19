@@ -92,7 +92,11 @@ int main(int argc, char **argv)
 	ktab_start(argv[i], argv + i);
 	free(x.file);
 	{
-		int r = z8k_run(c);
+		int r;
+		while ((r = z8k_run(c)) == -2 && tr_on) {	/* traced: SIGSEG stops it */
+			sig_pend[11] = 1;
+			sig_deliver(c);
+		}
 		if (r == -2) {	/* the stack grew into the data */
 			fprintf(stderr, "Memory fault\n");
 			return 128 + SIGSEGV;

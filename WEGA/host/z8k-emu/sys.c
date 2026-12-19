@@ -161,12 +161,14 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		line_exit();
 		exit(i & 0xFF);
 	case 2: {	/* fork */
-		int ng = 0, lps[2];
+		int ng = 0, lps[2], trs[2];
 		pid_t pid;
 		if (piddir()) { gpid(getpid()); ng = pid_child(my_g, ++fork_k); }	/* the parent has its number, then the child's */
 		lp_fork(0, lps);
+		tr_fork(c, 0, 0, trs);
 		pid = fork();
 		lp_fork(pid == 0 ? 1 : 2, lps);
+		tr_fork(c, pid == 0 ? 1 : 2, pid, trs);
 		if (pid < 0) return sc_err(c, errno);
 		if (pid == 0) {	/* the child: nothing pending (a new process) */
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
@@ -272,8 +274,9 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 7: {	/* wait */
 		int st; pid_t pid;
 		ktab_wait(1);
-		pid = wait(&st);
+		pid = tr_wait(&st);
 		ktab_wait(0);
+		if (pid < -1) return sc_ok2(c, gpid(-2 - pid), st << 8 | 0177);	/* a traced child has stopped */
 		if (pid < 0) return sc_err(c, errno);
 		kiddel(pid);
 		return sc_ok2(c, gpid(pid), wstat(st) & 0xFFFF); }
@@ -648,6 +651,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		uint32_t at = 0;
 		k = lk_call(c, n, &at);
 		return k ? sc_err(c, k) : sc_long(c, at); }
+	case 26: case 58: return tr_call(c, n);	/* ptrace, sptrace */
 	case 60: i = a_int(&a); return sc_ok(c, umask(i));
 	default:
 		fprintf(stderr, "z8k: unimplemented system call %u at %02x:%04x\n", n, c->cur_seg, c->cur_pc);

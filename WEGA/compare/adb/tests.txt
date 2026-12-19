@@ -285,3 +285,143 @@ _Nproc/d
 -- t2w
 _Nproc/w 3
 _Nproc/d
+
+# ---- a process under adb (ptrace, sptrace: z8k-emu trace.c) ----------------------------------------------------------
+# prog.c: three calls of fac, one line each, exit 5; compiled by the original cc (scc) in the case
+
+== run
+# src runpcs: :r with an argument, the output of the program, its end
+-- prog.c
+int tab[3] = { 1, 2, 3 };
+fac(n) { if (n < 2) return 1; return n * fac(n - 1); }
+main(argc, argv) char **argv; { int i; for (i = 0; i < 3; i++) printf("%d %s\n", fac(tab[i]), argc > 1 ? argv[1] : "-"); exit(5); }
+-- t.in
+:r abc
+$q
+-- case
+machine: pids
+machine: time 600000000
+step: cc -o prog prog.c
+step: adb prog
+stdin: t.in
+expect: output contains 'process	terminated'
+
+== breakpoints
+# man: _fac:b, :r, $r, $c, $b, :c, :s, a register and a word changed, :d, $q with a running process
+-- prog.c
+int tab[3] = { 1, 2, 3 };
+fac(n) { if (n < 2) return 1; return n * fac(n - 1); }
+main(argc, argv) char **argv; { int i; for (i = 0; i < 3; i++) printf("%d %s\n", fac(tab[i]), argc > 1 ? argv[1] : "-"); exit(5); }
+-- t.in
+_fac:b
+$b
+:r
+$r
+$c
+_tab/3d
+_tab+2/w 4
+:c
+:s
+,3:s
+$r
+0>r1
+<r1=x
+_fac/4i
+$c
+_fac:d
+:c
+:r
+$q
+-- case
+machine: pids
+machine: time 600000000
+step: cc -o prog prog.c
+step: adb prog
+stdin: t.in
+expect: output contains 'breakpoint'
+expect: output contains '_main()'
+
+== breakpoints-segmented
+# the same on a segmented program (sptrace)
+-- prog.c
+int tab[3] = { 1, 2, 3 };
+fac(n) { if (n < 2) return 1; return n * fac(n - 1); }
+main(argc, argv) char **argv; { int i; for (i = 0; i < 3; i++) printf("%d %s\n", fac(tab[i]), argc > 1 ? argv[1] : "-"); exit(5); }
+-- t.in
+_fac:b
+:r
+$r
+$c
+_tab/3d
+:c
+:s
+,3:s
+$r
+_fac:d
+:c
+$q
+-- case
+machine: pids
+machine: time 600000000
+step: scc -o prog prog.c
+step: adb prog
+stdin: t.in
+expect: output contains 'breakpoint'
+expect: output contains '_main()'
+
+== breakpoint-count
+# man: a breakpoint with a count and commands; :k ends the process
+-- prog.c
+int tab[3] = { 1, 2, 3 };
+fac(n) { if (n < 2) return 1; return n * fac(n - 1); }
+main(argc, argv) char **argv; { int i; for (i = 0; i < 3; i++) printf("%d %s\n", fac(tab[i]), argc > 1 ? argv[1] : "-"); exit(5); }
+-- t.in
+_fac,3:b _tab/d
+$b
+:r
+:c
+:k
+:c
+$q
+-- case
+machine: pids
+machine: time 600000000
+step: cc -o prog prog.c
+step: adb prog
+stdin: t.in
+
+== signals
+# src bpwait: a signal stops the program: its name; :c with it, :c 0 without
+-- prog.c
+p(s) char *s; { write(1, s, strlen(s)); }
+catch(s) { p("caught\n"); }
+main() { signal(16, catch); kill(getpid(), 16); p("one\n"); kill(getpid(), 17); p("two\n"); kill(getpid(), 15); p("not reached\n"); }
+-- t.in
+:r
+:c
+:c 0
+:c
+$q
+-- case
+machine: pids
+machine: time 600000000
+step: cc -o prog prog.c
+step: adb prog
+stdin: t.in
+expect: output contains 'user signal 1'
+
+== run-errors
+# src: a program that cannot be executed; commands without a process
+-- t.in
+:c
+:s
+:k
+$r
+:r
+$q
+-- case
+machine: pids
+machine: time 600000000
+host: echo text > prog
+step: adb prog
+stdin: t.in

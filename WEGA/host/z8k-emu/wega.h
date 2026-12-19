@@ -225,6 +225,14 @@ void tty_release(void);
 int tty_gone(int l);
 int tty_dropped(int l);
 
+/* trace.c: ptrace */
+extern int tr_on;
+void tr_fork(Z8K *c, int when, pid_t pid, int *sv);
+int tr_signal(Z8K *c);
+void tr_exec(void);
+pid_t tr_wait(int *st);
+int tr_call(Z8K *c, unsigned n);
+
 /* dirlink.c: the names of a directory */
 int dir_link(const char *h1, const char *h2);
 int dir_unlink(const char *hp);

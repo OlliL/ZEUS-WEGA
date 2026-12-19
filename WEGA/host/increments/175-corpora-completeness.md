@@ -115,7 +115,9 @@ Phase A, the emulator and the runner:
   WEGA's kernel), the printer (`drv_lp.c`, `tests/lp.c`). /dev/cat needs nothing: WEGA has no driver, the case makes it by mknod (a raw channel
   of the printer). The runner notes the changed mode of a case directory and gives it back. New cases: setlp, link, unlink, upkeep, timex,
   troffv7 device-cat, nroffv7 page-list-long
-- [ ] A7 ptrace (adb), last
+- [x] A7 (2026-12-19) ptrace, sptrace (`host/z8k-emu/trace.c`, test `tests/trace.c`): adb :r, :b, :c, :s, :k, $r, $c, registers and words written,
+  non-segmented and segmented; six cases in the corpus of adb. Phase B: more of adb (the interrupt from the terminal, floating point registers,
+  a program with separate I and D, input and output of :r). Not built: the core file of a killed program (`adb prog core` has no case)
 - [ ] A8 checkall, cold, ALL OK
 
 Phase B, the cases (against the shipped build):
@@ -129,7 +131,7 @@ Phase B, the cases (against the shipped build):
 ## Missing features (the list of step 3)
 
 The tables say what was missing when they were entered. Built since (A1, 2026-12-19): chroot, the append flag, mdmctl, profil, the
-calls in the table of the inventory; A5: the serial line; A6: the rest but ptrace); their cases are phase B.
+calls in the table of the inventory; A5: the serial line; A6, A7: the rest); their cases are phase B.
 
 ### login (entered 2026-11-25, owner)
 

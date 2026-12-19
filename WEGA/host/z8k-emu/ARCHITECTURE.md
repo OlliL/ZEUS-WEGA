@@ -87,6 +87,7 @@ The layers, from the guest's system call down to the host:
 | `backend.c` | what a driver opens | |
 | `tty.c` | the line discipline of the console and of the lines | `dev/tty.c`, `tt0.c` |
 | `dirlink.c` | the further names of directories | `sys2.c` link, `sys4.c` unlink |
+| `trace.c` | ptrace: stops and requests between two processes | `sig.c` (stop, ptrace, procxmt) |
 | `line.c` | the serial lines with a peer: carrier, process group, controlling terminal | `dev/siok.c`, `sys.c`, `sys1.c` (exit) |
 | `ktab.c` | the guest processes in the kernel's proc table | `slp.c`, `sys1.c` |
 | `run.c` | the run directory | |
