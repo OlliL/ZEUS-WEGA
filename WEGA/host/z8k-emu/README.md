@@ -203,6 +203,15 @@ A machine of one's own:
     tests/run.sh EMU ROOT        # the emulator's own tests (tests/*.c with cc and scc, against tests/*.out); in checkall
     selftest.sh WEGA_ROOT UTS_DIR KERNEL_OBJ_DIR   # kernel objects rebuilt with the original compilers, compared
 
+## Calls of the kernel kept in kcall.c
+
+stime (the clock of the machine moves: `time SECONDS` stays fixed at the new value, the host's clock gets an offset), setpgrp
+and getpgrp (the number of the model; `signal:` of the runner reaches the process as before), profil and sprofil (a tick every
+8333 instructions: 60 a second at 500000 instructions, a guess), sgstat, acct (a record of 32 bytes for each process that ends
+with exit; the times and the memory are 0, as they differ between a program and its rebuild; none for a process ended by a
+signal), chroot (a directory of the guest's tree or one of the case), mdmctl (the board of major 8). The clock, the accounting file and the
+modem mask are kept in the run directory (`clock`, `acct`, `modem`): the later steps of a case see them. Test: `tests/kcall.c`.
+
 ## Limitations
 
 - The console does not act on its settings (echo, erase, raw mode: increment 175); one terminal only.

@@ -378,7 +378,7 @@ void devclose(int fd)
 /* the access mode of the host's open for the flags of a guest open: O_TRUNC (FTRUNC) of a read-only open needs write access */
 int open_acc(int i)
 {
-	return (i & 3) == 0 && (i & 01000) ? O_RDWR : (i & 3);
+	return ((i & 3) == 0 && (i & 01000) ? O_RDWR : (i & 3)) | (i & 010 ? O_APPEND : 0);	/* FAPPEND */
 }
 
 int devioctl(Z8K *c, int fd, unsigned cmd, Ad p)

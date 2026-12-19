@@ -10,13 +10,20 @@ step: accton
 expect: exit 1
 
 == on-root
-# src main: root, an argument: acct(pacct) (EINVAL in the emulator)
+# src main: root, an argument: acct(pacct): the processes that end from now on write their records (accton itself, echo,
+# acctcom shows them); a second accton on: EBUSY, "acctg not on"
 -- in
 -- case
 machine: user 0 0
+machine: time 600000000
 step: /bin/cp in /usr/adm/pacct
 step: accton on
-expect: exit 1
+step: /bin/echo hi
+step: accton on
+step: accton
+step: /bin/echo not counted
+step: /usr/bin/acctcom /usr/adm/pacct
+expect: output contains '#accton'
 
 == off-root
 # src main: root, no argument: acct(0)
@@ -25,7 +32,7 @@ expect: exit 1
 machine: user 0 0
 step: /bin/cp in /usr/adm/pacct
 step: accton
-expect: exit 1
+expect: exit 0
 
 == not-owner
 # src main: neither root nor the owner of pacct (made in the layer, root's in the owners of the machine)
@@ -43,4 +50,4 @@ machine: user 100 10
 host: mkdir -p "$Z8K_OVERLAY/usr/adm" && chmod 777 "$Z8K_OVERLAY/usr/adm"
 step: /bin/cp in /usr/adm/pacct
 step: accton
-expect: exit 1
+expect: exit 0

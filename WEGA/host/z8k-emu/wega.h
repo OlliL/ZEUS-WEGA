@@ -86,6 +86,7 @@ extern char **envv;
 extern int nenv;
 extern uint8_t  segused[128];
 extern uint32_t segsz[128];
+extern uint32_t segcode[128];
 extern int mainseg;
 extern unsigned brkend;
 extern const char *root;
@@ -203,6 +204,19 @@ void ktab_exec(const char *path, char *const *argv);
 void ktab_wait(int waiting);
 void ktab_sync(void);
 void ktab_exit(void);
+void ktab_pgrp(int g);
+int ktab_getpgrp(void);
+
+/* kcall.c: stime, setpgrp, profil, sprofil, acct, chroot, mdmctl */
+int kcall(Z8K *c, unsigned n);
+long guest_time(void);
+void kc_exec(const char *path);
+void kc_fork(void);
+void kc_count(int n);
+void kc_exit(int st);
+void kc_prof_reset(Z8K *c);
+int kc_chrooted(void);
+const char *kc_path(const char *g, char *out, size_t n, int *host);
 int ktab_view(off_t *p0, int *size, int *count, uint8_t *hide, int max);
 int run_device(int i, const char **name, const char **back);
 extern const char devtab_wega[];

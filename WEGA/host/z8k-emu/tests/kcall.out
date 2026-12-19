@@ -1,0 +1,25 @@
+flags 9
+one
+two
+three
+four
+stime 0
+time 500000000
+getpgrp 1
+dupfd 9
+acct 0
+acct again -1 errno 16
+acct off 0
+records 1: status 7 flag 1 begin 500000000 a.out
+mask 5
+mdmctl no board -1
+chroot none -1 errno 2
+chroot file -1 errno 20
+chroot 0
+chdir 0
+in the root
+outside -1 errno 2
+inside 1
+chroot as another user -1 errno 1
+stime as another user -1 errno 1
+parent 1

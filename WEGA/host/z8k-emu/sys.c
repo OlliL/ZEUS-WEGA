@@ -103,6 +103,8 @@ static int sys_call_impl(Z8K *c, unsigned n)
 
 	if (um_on && (k = um_call(c, n)) != -2)
 		return k;
+	if ((k = kcall(c, n)) != -2)
+		return k;
 	switch (n) {
 	case 0: {	/* sysiret: the return of a signal handler (machdep.c) */
 		Ad sp;
@@ -117,6 +119,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 	case 1:		/* exit */
 		i = a_int(&a);
 		tmplog("exit %d", i & 0xFF);
+		kc_exit(i & 0xFF);
 		ktab_exit();
 		exit(i & 0xFF);
 	case 2: {	/* fork */
@@ -128,6 +131,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (pid == 0) {	/* the child: nothing pending (a new process) */
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
 			run_alive_pid();	/* the lock on DIR/alive is inherited: the run waits for this process too */
+			kc_fork();
 			ktab_fork();	/* an entry of its own in the process table of the machine */
 			for (i = 1; i < 20; i++) sig_pend[i] = 0;
 			sig_any = 0;
@@ -153,6 +157,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		}
 		if (k < 0) return sc_err(c, errno);
 		gwrite(c, p, buf, k);
+		kc_count(k);
 		return sc_ok(c, k);
 	case 4:		/* write */
 		i = a_int(&a); p = a_ptr(&a); j = a_int(&a);
@@ -161,6 +166,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		k = dev_rw(i, 1, buf, j);
 		if (k == -2) k = write(conhost(i, 1), buf, j);
 		else if (k < 0) { errno = -k; k = -1; }
+		kc_count(k);
 		return sc_res(c, k);
 	case 5:		/* open */
 		p = a_ptr(&a); i = a_int(&a);
@@ -287,20 +293,24 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		int r;
 		p = a_ptr(&a); gstr(c, p, gp, sizeof gp);
 		r = chdir(hostpath(gp, hb, sizeof hb));
-		if (r == 0 && ((getenv("Z8K_OVERLAY") && *getenv("Z8K_OVERLAY")) || devtab_active())) {	/* the guest's idea of the directory (see gcwd) */
+		if (r == 0 && ((getenv("Z8K_OVERLAY") && *getenv("Z8K_OVERLAY")) || devtab_active() || kc_chrooted())) {	/* the guest's idea of the directory (see gcwd) */
+			char out[2300];
+			int host;
+			snprintf(gp, sizeof gp, "%.1023s", kc_path(strcpy(gp2, gp), out, sizeof out, &host));
+			if (host) { gcwd[0] = 0; return sc_res(c, r); }
 			char abs[sizeof gcwd + sizeof gp];
 			if (gp[0] == '/') gcwd_normalize(gcwd, sizeof gcwd, gp);
 			else if (gcwd[0]) { snprintf(abs, sizeof abs, "%s/%s", gcwd, gp); gcwd_normalize(gcwd, sizeof gcwd, abs); }
 		}
 		return sc_res(c, r); }
 	case 13: {	/* time; "time SECONDS" of the machine fixes it (reproducible builds: ver.c is made by chkout from $D$) */
-		long ft;
-		return sc_long(c, run_time(&ft) ? ft : (long)time(NULL)); }
+		return sc_long(c, guest_time()); }
 	case 35: {	/* ftime(tp): struct timeb (seconds, milliseconds, Timezone, Dstflag) as the kernel of WEGA: -60, 0 (conf/wpar.c) */
 		long ft; struct timespec ts; uint8_t b[10] = { 0 };
 		p = a_ptr(&a);
 		clock_gettime(CLOCK_REALTIME, &ts);
-		if (run_time(&ft)) { ts.tv_sec = ft; ts.tv_nsec = 0; }
+		if (run_time(&ft)) ts.tv_nsec = 0;
+		ts.tv_sec = guest_time();
 		i = (int)(ts.tv_nsec / 1000000);
 		for (j = 0; j < 4; j++) b[j] = (uint8_t)(ts.tv_sec >> (24 - 8 * j));
 		b[4] = (uint8_t)(i >> 8); b[5] = (uint8_t)i;
@@ -374,12 +384,19 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		int cmd = a_int(&a);
 		int arg = a_int(&a);
 
-		int r = fcntl(fd, cmd, arg);
+		if (cmd == 4)	/* F_SETFL: FNDELAY 04, FAPPEND 010 of the guest */
+			arg = (arg & 010 ? O_APPEND : 0) | (arg & 04 ? O_NONBLOCK : 0);
+		int r = fcntl(fd, cmd == 3 ? F_GETFL : cmd == 4 ? F_SETFL : cmd, arg);
 
 		if (r < 0)
 			return sc_err(c, errno);
-
-		return sc_long(c, r); }
+		if (cmd == 3)
+			r = (r & O_ACCMODE) | (r & O_APPEND ? 010 : 0) | (r & O_NONBLOCK ? 04 : 0);
+		if (cmd == 0 && fd >= 0 && fd < 256 && r < 256) {	/* F_DUPFD: a copy as by dup */
+			if (devof[fd]) dev_dup(fd, r);
+			else if (r > 2 && fd <= 2 && devfd(fd) >= 0 && devfd(fd) == console_ent()) dev_setcon(r);
+		}
+		return sc_ok(c, cmd == 2 || cmd == 4 ? 0 : r); }
 	case 20: {	/* getpid: r4 the pid, r5 the parent's (getppid of the libc); a parent that has no number yet is process 1 */
 		int me = gpid(getpid()), par = 1;
 		tmplog("getpid guest %u", (unsigned)me);
@@ -569,7 +586,6 @@ static int sys_call_impl(Z8K *c, unsigned n)
 				   passwd locks /etc/passwd with them */
 		return sc_ok(c, 0);
 	case 60: i = a_int(&a); return sc_ok(c, umask(i));
-	case 61: return sc_err(c, EPERM);
 	default:
 		fprintf(stderr, "z8k: unimplemented system call %u at %02x:%04x\n", n, c->cur_seg, c->cur_pc);
 		return sc_err(c, EINVAL);

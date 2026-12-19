@@ -181,6 +181,7 @@ static inline __attribute__((always_inline)) int alu(Z8K *c, unsigned cls, unsig
 	if (brkend && !c->segmode && c->r[15] < brkend) return -2; \
 	if (c->halted) return 0; \
 	if (sig_any) sig_deliver(c); \
+	if (c->icount >= c->prof_next) c->prof(c); \
 	DECODE; } while (0)
 #define RET(x) do { int r_ = (x); if (r_) return brkend && !c->segmode && c->r[15] < brkend ? -2 : r_; NEXT; } while (0)
 #define TRACE() fprintf(stderr, "%02x:%04x %04x  r0-7 %04x %04x %04x %04x %04x %04x %04x %04x  sp %04x fl %02x\n", \

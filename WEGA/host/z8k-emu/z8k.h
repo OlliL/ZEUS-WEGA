@@ -34,6 +34,8 @@ struct Z8K {
 	uint16_t cur_pc;	/* address of the instruction being executed */
 	uint8_t  cur_seg;
 	uint8_t *cover;		/* Z8K_COVER: a bit per executed instruction address (cover.c) */
+	uint64_t prof_next;	/* profil: the instruction count of the next clock tick (kcall.c); UINT64_MAX: none */
+	void   (*prof)(Z8K *c);
 	void    *user;
 	/* returns 0 normally; non-zero stops the interpreter loop */
 	int    (*syscall)(Z8K *c, unsigned n);

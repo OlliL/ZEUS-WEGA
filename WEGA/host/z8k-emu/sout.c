@@ -8,6 +8,7 @@ static char **gvec(Z8K *c, Ad base, int *count);
 
 char **envv;			/* guest default environment */
 int nenv;
+uint32_t segcode[128];		/* the bytes of code of a segment (sgstat) */
 uint8_t  segused[128];		/* segment exists (program image or mkseg) */
 uint32_t segsz[128];		/* current size in bytes of each program segment (segmented mode) */
 int mainseg;			/* the segment break() reports (last non-stack data segment) */
@@ -74,6 +75,8 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 	clear_mem(c);
 	memset(segsz, 0, sizeof segsz);
 	memset(segused, 0, sizeof segused);
+	for (i = 0; i < 128; i++) segcode[i] = 0;
+	for (i = 0; i < x->nseg; i++) segcode[x->sg[i].no & 127] += x->sg[i].code;
 	memset(c->r, 0, sizeof c->r);
 	z8k_epu_reset(c);
 	c->fl = 0;
@@ -263,6 +266,8 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 	um_exec(hp);
 	exec_map(c, &x, av, ev);
 	ktab_exec(gp, av);
+	kc_exec(gp);
+	kc_prof_reset(c);
 	sig_exec();
 	free(x.file);
 	for (i = 0; i < na; i++) free(av[i]);

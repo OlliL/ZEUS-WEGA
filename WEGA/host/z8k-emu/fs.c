@@ -5,6 +5,7 @@ static void rootlog(const char *g);
 static const char *dotdot(const char *g, char *buf, size_t n);
 static void wh_name(const char *lp, char *out, size_t n);
 static const char *hostpath_rel(const char *g, char *buf, size_t n);
+static const char *hostpath1(const char *g, char *buf, size_t n);
 static unsigned ino16(ino_t ino);
 
 const char *root = "";
@@ -358,10 +359,42 @@ static const char *hostpath_rel(const char *g, char *buf, size_t n)	/* NULL: not
 	if (on < 0) { const char *o = getenv("Z8K_OVERLAY"); on = o && *o; }
 	if (!on || !gcwd[0] || g[0] == '/') return NULL;
 	snprintf(abs, sizeof abs, "%s/%s", gcwd[1] ? gcwd : "", g);	/* not //name below / */
-	return hostpath(abs, buf, n);
+	return hostpath1(abs, buf, n);
 }
 
-const char *hostpath(const char *g, char *buf, size_t n)
+/* /a/../b as /b when /a is a directory: the layer and the tree are looked up by the whole path, so a ".." in it must not hide the
+   layer (its directories are only there where it has files); NULL: nothing to do, or /a is none (the host gives the error) */
+static const char *updir(const char *g, char *out, size_t n)
+{
+	const char *ov = getenv("Z8K_OVERLAY"), *q = g;
+	char pre[1100], b[1100];
+	struct stat st;
+	if (!ov || !*ov || *g != '/' || !strstr(g, "/..")) return NULL;
+	while ((q = strstr(q, "/..")) != NULL) {
+		if (q > g && (!q[3] || q[3] == '/')) {
+			snprintf(pre, sizeof pre, "%.*s", (int)(q - g), g);
+			gcwd_normalize(b, sizeof b, pre);
+			if (strstr(pre, "/..")) snprintf(pre, sizeof pre, "%s", b);
+			if (stat(hostpath1(pre, b, sizeof b), &st) < 0 || !S_ISDIR(st.st_mode)) return NULL;
+		}
+		q += 3;
+	}
+	gcwd_normalize(out, n, g);
+	return out;
+}
+
+const char *hostpath(const char *g, char *buf, size_t n)	/* the root of the process (chroot), then the mapping */
+{
+	char out[2300], up[1100];
+	int host;
+	const char *r = kc_path(g, out, sizeof out, &host), *u;
+	if (!host && (u = updir(r, up, sizeof up))) r = u;
+	if (!host) r = hostpath1(r, buf, n);
+	if (r == out || r == up) { snprintf(buf, n, "%s", r); r = buf; }
+	return r;
+}
+
+static const char *hostpath1(const char *g, char *buf, size_t n)
 {
 	const char *dd;
 	{ const char *r = hostpath_rel(g, buf, n); if (r) return r; }

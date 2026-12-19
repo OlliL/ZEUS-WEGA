@@ -90,8 +90,9 @@ collected for one more change at its end). A case or a `corpus.py` changes only 
 
 Phase A, the emulator and the runner:
 
-- [ ] A1 small system calls: chroot, the append flag of open, stime, sysacct, mdmctl, profil and sprofil; setpgrp, sgstat and the others of the
-  table above where a program uses them
+- [x] A1 (2026-12-19) small system calls (`host/z8k-emu/kcall.c`, test `tests/kcall.c`): chroot, the append flag of open and fcntl, stime, sysacct,
+  mdmctl, profil, sprofil, sgstat, setpgrp; also fcntl F_DUPFD (gave 0) and a path with ".." (passed by the layer). Corpora chroot, accton,
+  ttyconfig adapted; date, prof, sprof, acctcom, login can have their cases now (phase B). Not built: stty, gtty (31, 32), bpt, syslock: no user known
 - [ ] A2 the console: output to a copy of fd 0 (getty, UGETTY), csh interactive, the line discipline
 - [ ] A3 the locks between processes (lkdata, unlk)
 - [ ] A4 read and write errors (a file system with a size, EIO)
@@ -110,6 +111,9 @@ Phase B, the cases (against the shipped build):
 - [ ] B5 checkall ALL OK; `compare/CORPORA` in the order of the times
 
 ## Missing features (the list of step 3)
+
+The tables say what was missing when they were entered. Built since (A1, 2026-12-19): chroot, the append flag, mdmctl, profil, the
+calls in the table of the inventory; their cases are phase B.
 
 ### login (entered 2026-11-25, owner)
 

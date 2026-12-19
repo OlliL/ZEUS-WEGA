@@ -1436,6 +1436,9 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/usr/bin/plzcg` (gettn, IO.Level2.p) | the loop counts `n += 1` instead of `n -= 1` and would not end for n > 0; the procedure is called nowhere | unchanged | read from the code |
 | `/usr/bin/plzcg` (option -s, ProcHeader.p) | for a segmented module `-s` leaves out the record of the section LOCAL_STACK, but the code still refers to it (`J % 2`, the save area of the registers): the object names a section 2 it does not declare | unchanged; uimage and plzld take it as the stack segment (`_stkseg`) | measured 2026-12-15 with plzcgz8000; the source is the same |
 | `/usr/lib/plzcg2`, `plzcg3` (procno, curproc) | the number of a procedure is a BYTE, the table of the used registers has 256 elements; the test `curproc > %FF` of readproc (ReadSymCod.p) can never be true | unchanged | a module with more than 256 procedures: not tried |
+| libc, slibc `mdmctl` (sys/mdmctl.s) | the result of the system call is not handed on as by the other calls: in libc the error number is not moved from r4 to r2, so errno is the third argument (the major number: 23) after a failure; in slibc the result of a success is not set either (r2 as it was) | kept | measured 2026-12-19, host/z8k-emu/tests/kcall.c; ttyconfig only compares with -1 |
+| slibc `setpgrp` (seg/sys/setpgrp.s) | passes 0, not 1, to the system call: it only returns the process group, as getpgrp; the one of libc is right | kept | read from the source, measured 2026-12-19 (tests/kcall.c) |
+| `sprofil` (kernel, sys4.c) with `segmon` (slibc) | segment 0 ends the profiling, but scc links the code of a program into segment 0: a program of `scc -p` gets no samples (sprof: "No time accumulated"); linked by sld with -Mt4 -Md5 -Mb5 and smcrt0.o it has them | kept (kernel and library); the emulator does the same | measured 2026-12-19 |
 
 ## Quirks fixed in the shipped build
 

@@ -109,7 +109,6 @@ static void kt_write(int stat, const char *comm, char *const *argv)
 {
 	uint8_t p[256], *u;
 	off_t pe;
-	long secs;
 	int i;
 	if (kt_slot < 0 || z_proc > (int)sizeof p || (pe = kt_place(kt_entry(kt_slot))) < 0) return;
 	memset(p, 0, sizeof p);
@@ -140,7 +139,7 @@ static void kt_write(int stat, const char *comm, char *const *argv)
 			put(u, U_TTYP, s_sio + (long)devent[e].minor * z_tty);
 		}
 	}
-	put(u, U_START, run_time(&secs) ? (unsigned long)secs : (unsigned long)time(NULL));
+	put(u, U_START, (unsigned long)guest_time());
 	put(u, U_UTIME, kt_ticks());
 	put(u, U_PROCP, kt_entry(kt_slot));
 	put(u, U_UID, um_on ? um_euid : geteuid());
@@ -302,6 +301,10 @@ void ktab_wait(int waiting)
 	kt_write(waiting ? 1 : 3, NULL, NULL);
 	kt_lock(0);
 }
+
+/* setpgrp: the process leads a group of its own */
+void ktab_pgrp(int g) { kt_pgrp = g; ktab_wait(0); }
+int ktab_getpgrp(void) { return kt_pgrp ? kt_pgrp : gpid(getpgrp()); }
 
 /* before a read of /dev/kmem or /dev/mem by this process: its own time up to date */
 void ktab_sync(void) { ktab_wait(0); }
