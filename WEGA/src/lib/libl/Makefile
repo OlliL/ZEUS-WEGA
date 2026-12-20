@@ -36,7 +36,6 @@ install: all
 	sh ../../mkdirs.sh $(PREFIX)/lib $(PREFIX)/usr/lib/lex
 	cp build/$(BUILDDIR)nonseg/libl.a $(PREFIX)/lib/libl.a
 	cp build/$(BUILDDIR)seg/slibl.a $(PREFIX)/lib/slibl.a
-	-mkdir $(PREFIX)/usr/lib $(PREFIX)/usr/lib/lex
 	cp ncform $(PREFIX)/usr/lib/lex/ncform
 
 clean:

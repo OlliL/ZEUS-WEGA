@@ -31,7 +31,6 @@ build/seg/slibu8000.a: FORCE
 
 install: all
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
-	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libu8000.a $(PREFIX)/usr/lib/libu8000.a
 	cp build/$(BUILDDIR)seg/slibu8000.a $(PREFIX)/usr/lib/slibu8000.a
 

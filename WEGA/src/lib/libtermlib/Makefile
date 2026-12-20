@@ -30,7 +30,6 @@ build/seg/slibtermlib.a: FORCE
 
 install: all
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
-	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libtermlib.a $(PREFIX)/usr/lib/libtermlib.a
 	cp build/$(BUILDDIR)seg/slibtermlib.a $(PREFIX)/usr/lib/slibtermlib.a
 

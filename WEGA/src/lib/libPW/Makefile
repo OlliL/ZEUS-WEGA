@@ -34,7 +34,6 @@ build/seg/slibPW.a: FORCE
 
 install: all
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
-	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libPW.a $(PREFIX)/usr/lib/libPW.a
 	cp build/$(BUILDDIR)seg/slibPW.a $(PREFIX)/usr/lib/slibPW.a
 

@@ -26,7 +26,6 @@ build/nonseg/libp.a: FORCE
 
 install: all
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
-	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libp.a $(PREFIX)/usr/lib/libp.a
 
 clean:

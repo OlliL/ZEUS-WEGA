@@ -31,7 +31,6 @@ build/seg/slibmp.a: FORCE
 
 install: all
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
-	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libmp.a $(PREFIX)/usr/lib/libmp.a
 	cp build/$(BUILDDIR)seg/slibmp.a $(PREFIX)/usr/lib/slibmp.a
 

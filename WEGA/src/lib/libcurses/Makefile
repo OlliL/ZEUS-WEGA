@@ -34,7 +34,6 @@ build/seg/slibcurses.a: FORCE
 
 install: all
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
-	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libcurses.a $(PREFIX)/usr/lib/libcurses.a
 	cp build/$(BUILDDIR)seg/slibcurses.a $(PREFIX)/usr/lib/slibcurses.a
 

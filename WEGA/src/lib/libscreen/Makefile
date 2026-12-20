@@ -32,7 +32,6 @@ build/seg/slibscreen.a: FORCE
 
 install: all
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
-	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libscreen.a $(PREFIX)/usr/lib/libscreen.a
 	cp build/$(BUILDDIR)seg/slibscreen.a $(PREFIX)/usr/lib/slibscreen.a
 

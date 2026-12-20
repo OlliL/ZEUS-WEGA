@@ -31,7 +31,6 @@ build/seg/slibcisam.a: FORCE
 
 install: all
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
-	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libcisam.a $(PREFIX)/usr/lib/libcisam.a
 	cp build/$(BUILDDIR)seg/slibcisam.a $(PREFIX)/usr/lib/slibcisam.a
 
