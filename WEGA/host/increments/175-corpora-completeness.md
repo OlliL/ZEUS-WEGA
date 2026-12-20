@@ -197,6 +197,12 @@ Phase B, the cases (against the shipped build):
     64 MB); the drive gives an error there; then the case of doscp with a full disk (B2c)
   - [ ] 4 utime with the pointer NULL (%3F000000 nonsegmented, uts/sys/sys4.c): the kernel takes the time of now; the emulator (sys.c, call 30) reads the
     two times from address 0, so `touch FILE` sets 1994 and WEGA's make does not see the file as new (2026-12-20)
+  - [ ] 5 the limits of the segments (owner 2026-12-20): an access behind the size of a segment (segsz: s.out, mkseg, ssgbrk, steps of 256 bytes) is a
+    segmentation violation on the machine (SIGSEGV, core); the emulator gives every segment 64 KB and runs through. Reads and writes, the stack segment
+    (it grows), nonsegmented programs too (behind the break); a write into a text segment as the MMU does it. Found by it: the old cas with
+    plz/uimage/ztoc.1.c (optim, jused; seen in MAME); a copy of the emulator with a check of the writes in segments 4 and up gives the same address
+    (0c:2802, size 0x1200, pc 4:92da). Then: all corpora with it, a hit of an original is a row in KNOWLEDGE.md, not a fault of the emulator; a case of
+    cas: two sections, 60 and 47 times `jpr` to the end of the section (/bin/cas writes to 0a:156c, size 0x1000)
 
 ## Missing features (the list of step 3)
 
