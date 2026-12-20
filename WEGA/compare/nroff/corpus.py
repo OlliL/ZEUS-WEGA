@@ -15,5 +15,13 @@ CANDIDATES = {'wega': 'src/cmd/text/roff.d/nroff'}
 TIMEOUT = 60
 
 
+def after_step(argv, rc, out, err, rd):
+    """-k NAME, .co: d.NAME is the data area as it stands in memory, with addresses and the name of the scratch file"""
+    for f in os.listdir(rd):
+        if f.startswith('d.c'):
+            os.remove(os.path.join(rd, f))
+    return out, err
+
+
 def generate(g):
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'nroff')

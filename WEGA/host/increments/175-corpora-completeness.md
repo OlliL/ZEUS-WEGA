@@ -168,10 +168,11 @@ Phase B, the cases (against the shipped build):
     (72 cases: errors at the prompt, restricted, options, syntax errors, test, traps). Not reached: login, newgrp, prt of times, monitor, text modules in
     a script (execscr), %f of printf
   - [x] B2f (2026-12-20) lint1 52 -> 90 (89 cases: a source per message), cas 68 -> 89 (42 cases), sld 68 -> 87 (143 cases of command lines; the rest are
-    dump and swap functions that nothing calls), ld 77 -> 82 (25 command lines). Found: the host programs cas (a crash at .stabl) and sld, ld (high_byte, long
+    dump and swap functions that nothing calls), ld 81 -> 82 (25 command lines). Found: the host programs cas (a crash at .stabl) and sld, ld (high_byte, long
     names, command file, addresses without a digit) did not follow the original; corrected
   - [ ] B2g codgen, scodgen 74 (3866, 3857), cparse, scparse 84 (1972, 1999), gopt 81 (2760)
-  - [ ] B2h nroff 74, troff 75, nroffv7 77, troffv7 71 (2632, 2303, 1972, 527)
+  - [x] B2h (2026-12-20) nroff 75 -> 90, troff 76 -> 92, nroffv7 78 -> 91, troffv7 71 -> 93: one set of sources for the four (registers and formats,
+    drawing, fields, fonts, traps, names, conditions, limits, other sources of text) and every option
   - [ ] B2i adb 76, awk 74, make 75, sed 73, cpp 74, acctcom 70, dc 84, yacc 86, as 90 and the others with more than 500
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
 - [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
