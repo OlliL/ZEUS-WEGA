@@ -164,7 +164,9 @@ Phase B, the cases (against the shipped build):
   - [x] B2d (2026-12-20) ed 60 -> 96 (44 cases: every message, encryption, restricted, signals, full disk), ex 57 -> 91 (135 cases: every command of vi and ex,
     open mode, 13 kinds of terminals, recovery, lisp). Not reached: the %f, %e formats of doprnt, a .profile of keys without capitals (getbr, UC), calls
     that fail, vcookit
-  - [ ] B2e csh 59 (4970), sh 71 (1768)
+  - [x] B2e (2026-12-20) csh 59 -> 87 (history, errors, jobs and mail at the terminal, every operator of an expression, globbing, scripts), sh 71 -> 90
+    (72 cases: errors at the prompt, restricted, options, syntax errors, test, traps). Not reached: login, newgrp, prt of times, monitor, text modules in
+    a script (execscr), %f of printf
   - [ ] B2f lint1 52 (4963), cas 68 (3364), sld 68 (2492)
   - [ ] B2g codgen, scodgen 74 (3866, 3857), cparse, scparse 84 (1972, 1999), gopt 81 (2760)
   - [ ] B2h nroff 74, troff 75, nroffv7 77, troffv7 71 (2632, 2303, 1972, 527)

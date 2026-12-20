@@ -343,3 +343,916 @@ umask 99
 step: csh t.in
 expect: exit 1
 expect: output is '27\n-- stderr\numask: Improper mask.\n'
+
+== tty-history
+# src sh.lex.c getexcl .. domod, sh.hist.c: every event, word and modifier; the message of each error
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: csh
+env: HOME=.
+operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
+operator: at '<>' type 'set history = 20\n'
+operator: at '<>' type 'echo one two three four\n'
+operator: at '<>' type 'echo a/b/c.d e/f.g\n'
+operator: at '<>' type '!!\n'
+operator: at '<>' type '!echo\n'
+operator: at '<>' type '!-2\n'
+operator: at '<>' type '!2\n'
+operator: at '<>' type '!?two?\n'
+operator: at '<>' type '!?b/c?:%\n'
+operator: at '<>' type '!2:0 !2:1 !2:$ !2:^ !2:1-2 !2:2* !2:* !2:-2 !2:2-\n'
+operator: at '<>' type 'echo !$ !^ !*\n'
+operator: at '<>' type 'echo !3:1:h !3:1:t !3:1:r !3:gr !3:gt\n'
+operator: at '<>' type '^e/f^E/F^\n'
+operator: at '<>' type '!!:s/E/x/\n'
+operator: at '<>' type '!!:gs/x/yy/ \n'
+operator: at '<>' type '!!:&\n'
+operator: at '<>' type '!!:p\n'
+operator: at '<>' type '!echo:q\n'
+operator: at '<>' type '!echo:x\n'
+operator: at '<>' type 'echo {!2:1}x !{2:2}x !2:1"x"\n'
+operator: at '<>' type 'echo !#:0 !# \n'
+operator: at '<>' type 'echo \\!x '"'"'\\!'"'"' !\n'
+operator: at '<>' type 'echo a!=b c!(d\n'
+operator: at '<>' type '!nosuch\n'
+operator: at '<>' type '!99\n'
+operator: at '<>' type '!-99\n'
+operator: at '<>' type '!?nosuch?\n'
+operator: at '<>' type '!2:9\n'
+operator: at '<>' type '!2:s/nosuch/x/\n'
+operator: at '<>' type '!2:z\n'
+operator: at '<>' type '!?x\n'
+operator: at '<>' type '^nosuch^x\n'
+operator: at '<>' type '^^\n'
+operator: at '<>' type '!2:s//q/\n'
+operator: at '<>' type 'history\n'
+operator: at '<>' type 'h\n'
+operator: at '<>' type 'set history = 3\n'
+operator: at '<>' type 'history\n'
+operator: at '<>' type 'history 2\n'
+operator: at '<>' type 'unset history\n'
+operator: at '<>' type 'history\n'
+operator: at '<>' type 'exit\n'
+
+== tty-errors
+# src sh.err.c, sh.parse.c, sh.lex.c: errors at the terminal: each message, csh goes on
+-- b
+in b
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: csh
+env: HOME=.
+operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
+operator: at '<>' type 'echo (a\n'
+operator: at '<>' type 'echo a)\n'
+operator: at '<>' type '(echo a\n'
+operator: at '<>' type 'echo "a\n'
+operator: at '<>' type 'echo '"'"'b\n'
+operator: at '<>' type 'echo `c\n'
+operator: at '<>' type '| cat\n'
+operator: at '<>' type 'echo a |\n'
+operator: at '<>' type 'echo a | | cat\n'
+operator: at '<>' type 'echo a >\n'
+operator: at '<>' type 'echo a > b > c\n'
+operator: at '<>' type 'echo a < b < c\n'
+operator: at '<>' type 'echo a >& \n'
+operator: at '<>' type '(echo a) b\n'
+operator: at '<>' type '() \n'
+operator: at '<>' type '(echo a) > x | cat\n'
+operator: at '<>' type 'echo a | cat < x\n'
+operator: at '<>' type 'nosuch\n'
+operator: at '<>' type './nosuch\n'
+operator: at '<>' type 'cd nosuch\n'
+operator: at '<>' type 'cd a b\n'
+operator: at '<>' type 'chdir\n'
+operator: at '<>' type 'set 1a = 2\n'
+operator: at '<>' type 'set a[1 = 2\n'
+operator: at '<>' type 'set a[9] = 2\n'
+operator: at '<>' type 'set a = (1 2 3)\n'
+operator: at '<>' type 'set a[9] = 2\n'
+operator: at '<>' type 'set a[0] = 2\n'
+operator: at '<>' type 'set a[2] = two\n'
+operator: at '<>' type 'echo $a $a[2] $#a $a[2-] $a[-2] $a[*] $a[4] \n'
+operator: at '<>' type 'echo $a[5-]\n'
+operator: at '<>' type 'echo $a[x]\n'
+operator: at '<>' type 'echo $nosuch\n'
+operator: at '<>' type 'echo ${a\n'
+operator: at '<>' type 'echo $a[1\n'
+operator: at '<>' type 'echo $\n'
+operator: at '<>' type 'echo $?a $?b $?0 $$ \n'
+operator: at '<>' type 'echo $b\n'
+operator: at '<>' type '@\n'
+operator: at '<>' type '@ 1 = 2\n'
+operator: at '<>' type '@ b\n'
+operator: at '<>' type '@ b = 1 +\n'
+operator: at '<>' type '@ b = x\n'
+operator: at '<>' type '@ b = (1 + 2\n'
+operator: at '<>' type '@ b = 1 / 0\n'
+operator: at '<>' type '@ b = 1 % 0\n'
+operator: at '<>' type '@ b = 08\n'
+operator: at '<>' type 'if\n'
+operator: at '<>' type 'if (1\n'
+operator: at '<>' type 'if 1 echo x\n'
+operator: at '<>' type 'if (1) \n'
+operator: at '<>' type 'if (x +) echo y\n'
+operator: at '<>' type 'while\n'
+operator: at '<>' type 'end\n'
+operator: at '<>' type 'endif\n'
+operator: at '<>' type 'else\012endif\n'
+operator: at '<>' type 'if (0) then\012echo no\012else\012echo else\012endif\n'
+operator: at '<>' type 'endsw\n'
+operator: at '<>' type 'breaksw\n'
+operator: at '<>' type 'break\n'
+operator: at '<>' type 'continue\n'
+operator: at '<>' type 'foreach\n'
+operator: at '<>' type 'foreach i\n'
+operator: at '<>' type 'foreach 1 (a)\n'
+operator: at '<>' type 'foreach a b\n'
+operator: at '<>' type 'switch\n'
+operator: at '<>' type 'switch (a\n'
+operator: at '<>' type 'goto\n'
+operator: at '<>' type 'case x:\n'
+operator: at '<>' type 'default:\n'
+operator: at '<>' type 'exit (\n'
+operator: at '<>' type 'exit x y\n'
+operator: at '<>' type 'shift nosuch\n'
+operator: at '<>' type 'shift a b\n'
+operator: at '<>' type 'shift a\n'
+operator: at '<>' type 'shift a\n'
+operator: at '<>' type 'shift a\n'
+operator: at '<>' type 'shift a\n'
+operator: at '<>' type 'shift argv\n'
+operator: at '<>' type 'unset\n'
+operator: at '<>' type 'unset [\n'
+operator: at '<>' type 'unalias\n'
+operator: at '<>' type 'alias a b\n'
+operator: at '<>' type 'alias a a x\n'
+operator: at '<>' type 'a\n'
+operator: at '<>' type 'alias alias x\n'
+operator: at '<>' type 'alias unalias x\n'
+operator: at '<>' type 'setenv\n'
+operator: at '<>' type 'setenv a b c\n'
+operator: at '<>' type 'setenv a\n'
+operator: at '<>' type 'unsetenv\n'
+operator: at '<>' type 'unsetenv nosuch\n'
+operator: at '<>' type 'onintr\n'
+operator: at '<>' type 'onintr nolabel x\n'
+operator: at '<>' type 'repeat\n'
+operator: at '<>' type 'repeat 2\n'
+operator: at '<>' type 'repeat x echo\n'
+operator: at '<>' type 'repeat 2 echo two\n'
+operator: at '<>' type 'nohup\n'
+operator: at '<>' type 'nice\n'
+operator: at '<>' type 'nice +\n'
+operator: at '<>' type 'nice +x\n'
+operator: at '<>' type 'nice -5\n'
+operator: at '<>' type 'nice +4 echo n\n'
+operator: at '<>' type 'time echo\n'
+operator: at '<>' type 'wait x\n'
+operator: at '<>' type 'umask 9\n'
+operator: at '<>' type 'umask x\n'
+operator: at '<>' type 'umask 22\n'
+operator: at '<>' type 'umask\n'
+operator: at '<>' type 'source\n'
+operator: at '<>' type 'source nosuch\n'
+operator: at '<>' type 'login nosuch\n'
+operator: at '<>' type 'logout x\n'
+operator: at '<>' type 'eval\n'
+operator: at '<>' type 'exec\n'
+operator: at '<>' type 'exec nosuch\n'
+operator: at '<>' type 'glob\n'
+operator: at '<>' type 'rehash\n'
+operator: at '<>' type 'unhash\n'
+operator: at '<>' type 'hashstat\n'
+operator: at '<>' type 'newgrp\n'
+operator: at '<>' type 'kill\n'
+operator: at '<>' type 'limit\n'
+operator: at '<>' type 'echo *.nosuch\n'
+operator: at '<>' type 'echo [\n'
+operator: at '<>' type 'echo {a\n'
+operator: at '<>' type 'echo a{b,c}d {a,b}{1,2} {} {a} {,x}\n'
+operator: at '<>' type 'echo ~nosuch\n'
+operator: at '<>' type 'echo ~/x ~root/x\n'
+operator: at '<>' type 'echo "$a[2]" '"'"'$a'"'"' \\$a\n'
+operator: at '<>' type 'exit 3\n'
+
+== tty-jobs
+# src sh.wait.c, sh.print.c: & and wait, the numbers and ends of the processes, time, signals
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: csh
+env: HOME=.
+operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
+operator: at '<>' type 'sleep 1 &\n'
+operator: at '<>' type 'wait\n'
+operator: at '<>' type 'sh -c '"'"'exit 3'"'"' &\n'
+operator: at '<>' type 'wait\n'
+operator: at '<>' type 'sleep 1 | cat &\n'
+operator: at '<>' type 'wait\n'
+operator: at '<>' type 'sh -c '"'"'kill -9 $$'"'"'\n'
+operator: at '<>' type 'sh -c '"'"'kill -15 $$'"'"'\n'
+operator: at '<>' type 'sh -c '"'"'kill -10 $$'"'"'\n'
+operator: at '<>' type 'sh -c '"'"'kill -13 $$'"'"'\n'
+operator: at '<>' type 'sh -c '"'"'exit 5'"'"'\n'
+operator: at '<>' type 'echo $status\n'
+operator: at '<>' type '(exit 4)\n'
+operator: at '<>' type 'echo $status\n'
+operator: at '<>' type 'true | sh -c '"'"'exit 6'"'"'\n'
+operator: at '<>' type 'echo $status\n'
+operator: at '<>' type 'nohup echo no\n'
+operator: at '<>' type 'repeat 3 echo x\n'
+operator: at '<>' type 'unset noclobber\n'
+operator: at '<>' type 'echo a >! o1 ; echo b >>! o1 ; cat o1\n'
+operator: at '<>' type 'set noclobber\n'
+operator: at '<>' type 'echo a > o1\n'
+operator: at '<>' type 'echo a >> o2\n'
+operator: at '<>' type 'echo a >>! o2\n'
+operator: at '<>' type 'echo a >&! o2 ; cat < o2\n'
+operator: at '<>' type '(echo out; sh -c '"'"'echo err 1>&2'"'"') |& cat\n'
+operator: at '<>' type 'set echo\n'
+operator: at '<>' type 'echo $1 a b\n'
+operator: at '<>' type 'unset echo\n'
+operator: at '<>' type 'set verbose\n'
+operator: at '<>' type 'echo v\n'
+operator: at '<>' type 'unset verbose\n'
+operator: at '<>' type 'exit\n'
+
+== tty-mail
+# src mailchk, the prompt: mail in one and in several files, the time between the looks, ! in the prompt, ignoreeof
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+step: csh
+env: HOME=.
+operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
+operator: at '<>' type 'set history = 5\n'
+operator: at '<>' type 'echo a\n'
+operator: at '<>' type 'set mail = (0 box box2)\n'
+operator: at '<>' type 'echo letter > box\n'
+operator: at '<>' type 'echo x\n'
+operator: at '<>' type 'echo letter > box2\n'
+operator: at '<>' type 'echo y\n'
+operator: at '<>' type 'set mail = box\n'
+operator: at '<>' type 'echo more >> box\n'
+operator: at '<>' type 'echo z\n'
+operator: at '<>' type 'set mail = nobox\n'
+operator: at '<>' type 'echo\n'
+operator: at '<>' type 'set mail\n'
+operator: at '<>' type 'echo\n'
+operator: at '<>' type 'set ignoreeof\n'
+operator: at '<>' type '\004'
+operator: at '<>' type '\004echo behind\n'
+operator: at '<>' type 'unset ignoreeof\n'
+operator: at '<>' type '\004'
+
+== tty-long
+# src sh.lex.c, sh.c: lines that go on, loops typed, here documents, comments, a word and a line that are too long
+-- k
+foreach i (a b)
+echo $i \
+more
+end
+while ($?x)
+end
+switch (abc)
+case a*:
+echo matched
+breaksw
+default:
+echo no
+endsw
+cat << X
+line $home `echo c`
+\$x \\
+X
+cat << "X"
+$home `x`
+"X"
+cat << `X`
+a
+`X`
+if (1) then
+echo then
+else
+echo else
+endif
+if (0) then
+echo then
+else if (1) then
+echo second
+endif
+goto a
+a:
+echo wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+echo  word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word | wc
+echo vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+echo `echo  word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word` | wc
+exit
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: csh
+stdin: k
+env: HOME=.
+
+== interrupt
+# src pintr, doonintr: the interrupt at the prompt, over a command, in a script with onintr, onintr -
+-- s
+onintr out
+echo waits
+sleep 20
+echo not
+out:
+echo out
+onintr -
+onintr
+echo last
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+step: csh
+env: HOME=.
+operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
+operator: at '<>' type 'ec\177'
+operator: at '<>' type 'echo begin; sleep 20\n'
+operator: at 'begin' type '\177'
+operator: at '<>' type 'exit\n'
+step: csh s
+env: HOME=.
+signal: INT at 'waits'
+
+== expressions
+# src sh.exp.c: every operator, the questions about files, commands in braces; + with strings (WEGA)
+-- empty
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: csh
+env: HOME=.
+operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
+operator: at '<>' type 'if (1 + 2) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 + 2) ; echo $x\n'
+operator: at '<>' type 'if (7 - 10) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (7 - 10) ; echo $x\n'
+operator: at '<>' type 'if (3 * 4) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (3 * 4) ; echo $x\n'
+operator: at '<>' type 'if (17 / 5) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (17 / 5) ; echo $x\n'
+operator: at '<>' type 'if (17 % 5) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (17 % 5) ; echo $x\n'
+operator: at '<>' type 'if (1 << 4) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 << 4) ; echo $x\n'
+operator: at '<>' type 'if (256 >> 3) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (256 >> 3) ; echo $x\n'
+operator: at '<>' type 'if (6 & 3) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (6 & 3) ; echo $x\n'
+operator: at '<>' type 'if (6 | 3) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (6 | 3) ; echo $x\n'
+operator: at '<>' type 'if (6 ^ 3) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (6 ^ 3) ; echo $x\n'
+operator: at '<>' type 'if (~ 5) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (~ 5) ; echo $x\n'
+operator: at '<>' type 'if (! 0) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (! 0) ; echo $x\n'
+operator: at '<>' type 'if (! 5) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (! 5) ; echo $x\n'
+operator: at '<>' type 'if (1 < 2) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 < 2) ; echo $x\n'
+operator: at '<>' type 'if (2 <= 2) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (2 <= 2) ; echo $x\n'
+operator: at '<>' type 'if (3 > 2) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (3 > 2) ; echo $x\n'
+operator: at '<>' type 'if (2 >= 3) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (2 >= 3) ; echo $x\n'
+operator: at '<>' type 'if (1 == 01) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 == 01) ; echo $x\n'
+operator: at '<>' type 'if (a == a) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (a == a) ; echo $x\n'
+operator: at '<>' type 'if (a != b) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (a != b) ; echo $x\n'
+operator: at '<>' type 'if ((1 + 2) * 3) echo yes; echo $status\n'
+operator: at '<>' type '@ x = ((1 + 2) * 3) ; echo $x\n'
+operator: at '<>' type 'if (1 || 0) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 || 0) ; echo $x\n'
+operator: at '<>' type 'if (0 || 0) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (0 || 0) ; echo $x\n'
+operator: at '<>' type 'if (1 && 0) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 && 0) ; echo $x\n'
+operator: at '<>' type 'if (1 && 2) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 && 2) ; echo $x\n'
+operator: at '<>' type 'if (010 + 1) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (010 + 1) ; echo $x\n'
+operator: at '<>' type 'if (-5 + 2) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-5 + 2) ; echo $x\n'
+operator: at '<>' type 'if (- 5) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (- 5) ; echo $x\n'
+operator: at '<>' type 'if (2 - 3 - 4) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (2 - 3 - 4) ; echo $x\n'
+operator: at '<>' type 'if (1 + 2 * 3) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 + 2 * 3) ; echo $x\n'
+operator: at '<>' type 'if ((1 < 2) + (2 < 1)) echo yes; echo $status\n'
+operator: at '<>' type '@ x = ((1 < 2) + (2 < 1)) ; echo $x\n'
+operator: at '<>' type 'if ({ true }) echo yes; echo $status\n'
+operator: at '<>' type '@ x = ({ true }) ; echo $x\n'
+operator: at '<>' type 'if ({ sh -c "exit 1" }) echo yes; echo $status\n'
+operator: at '<>' type '@ x = ({ sh -c "exit 1" }) ; echo $x\n'
+operator: at '<>' type 'if (-e t.in) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-e t.in) ; echo $x\n'
+operator: at '<>' type 'if (-f t.in) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-f t.in) ; echo $x\n'
+operator: at '<>' type 'if (-d .) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-d .) ; echo $x\n'
+operator: at '<>' type 'if (-d t.in) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-d t.in) ; echo $x\n'
+operator: at '<>' type 'if (-z empty) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-z empty) ; echo $x\n'
+operator: at '<>' type 'if (-z t.in) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-z t.in) ; echo $x\n'
+operator: at '<>' type 'if (-r t.in) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-r t.in) ; echo $x\n'
+operator: at '<>' type 'if (-w t.in) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-w t.in) ; echo $x\n'
+operator: at '<>' type 'if (-x t.in) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-x t.in) ; echo $x\n'
+operator: at '<>' type 'if (-o t.in) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-o t.in) ; echo $x\n'
+operator: at '<>' type 'if (-e nosuch) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (-e nosuch) ; echo $x\n'
+operator: at '<>' type 'if (! -e nosuch) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (! -e nosuch) ; echo $x\n'
+operator: at '<>' type 'if (1 + a) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (1 + a) ; echo $x\n'
+operator: at '<>' type 'if (a + 1) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (a + 1) ; echo $x\n'
+operator: at '<>' type 'if (100 * 400) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (100 * 400) ; echo $x\n'
+operator: at '<>' type 'if ("" == "") echo yes; echo $status\n'
+operator: at '<>' type '@ x = ("" == "") ; echo $x\n'
+operator: at '<>' type 'if (()) echo yes; echo $status\n'
+operator: at '<>' type '@ x = (()) ; echo $x\n'
+operator: at '<>' type 'set a = (1 2 3)\n'
+operator: at '<>' type '@ a[2] = 5 ; echo $a\n'
+operator: at '<>' type '@ a[2]++ ; echo $a\n'
+operator: at '<>' type '@ a[2]-- ; echo $a\n'
+operator: at '<>' type '@ i = 4\n'
+operator: at '<>' type '@ i += 3 ; echo $i\n'
+operator: at '<>' type '@ i -= 1 ; echo $i\n'
+operator: at '<>' type '@ i *= 2 ; echo $i\n'
+operator: at '<>' type '@ i /= 3 ; echo $i\n'
+operator: at '<>' type '@ i %= 3 ; echo $i\n'
+operator: at '<>' type '@ i ^= 7 ; echo $i\n'
+operator: at '<>' type '@ i <<= 2 ; echo $i\n'
+operator: at '<>' type '@ i++ ; echo $i\n'
+operator: at '<>' type '@ i-- ; echo $i\n'
+operator: at '<>' type '@ i ?= 2\n'
+operator: at '<>' type '@ i = a ; echo $i\n'
+operator: at '<>' type '@ a[9]++\n'
+operator: at '<>' type '@ a[2\n'
+operator: at '<>' type '@\n'
+operator: at '<>' type 'set\n'
+operator: at '<>' type 'exit\n'
+
+== glob-2
+# src sh.glob.c: braces, classes, ~, several directories, names with dots, quotes, backquotes, noglob, nonomatch
+-- a
+file a
+-- ab
+ab
+-- b
+b
+-- bc
+bc
+-- d/x
+x
+-- d/y
+y
+-- lines
+one two
+three
+-- .hid
+h
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: csh
+env: HOME=.
+operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
+operator: at '<>' type 'echo * \n'
+operator: at '<>' type 'echo */* \n'
+operator: at '<>' type 'echo .* \n'
+operator: at '<>' type 'echo ?? [ab]* [a-c]? [^a]* [a-]* [z-a]*\n'
+operator: at '<>' type 'echo d/[xy] d/* ./d/* d//x\n'
+operator: at '<>' type 'echo {a,b}* {a,nosuch} x{1,{2,3}}y {a,}z d/{x,y}\n'
+operator: at '<>' type 'echo a*\\b \\* "*" '"'"'*'"'"' "a"*\n'
+operator: at '<>' type 'echo *nosuch* a*\n'
+operator: at '<>' type 'echo *nosuch*\n'
+operator: at '<>' type 'set nonomatch\n'
+operator: at '<>' type 'echo *nosuch* a*\n'
+operator: at '<>' type 'unset nonomatch\n'
+operator: at '<>' type 'set noglob\n'
+operator: at '<>' type 'echo * ~ {a,b}\n'
+operator: at '<>' type 'unset noglob\n'
+operator: at '<>' type 'echo ~ ~/ab ~bin\n'
+operator: at '<>' type 'echo `echo a b c` "`echo a b c`" `echo "a  b"` "x`echo 1 2`y" `echo`z\n'
+operator: at '<>' type 'echo `cat lines` "`cat lines`"\n'
+operator: at '<>' type 'set x = (`cat lines`)\n'
+operator: at '<>' type 'echo $#x $x[2]\n'
+operator: at '<>' type 'glob a* ; echo\n'
+operator: at '<>' type 'echo $x[1]:q $x:x\n'
+operator: at '<>' type 'set y = /usr/lib/x.c\n'
+operator: at '<>' type 'echo $y:h $y:t $y:r $y:e\n'
+operator: at '<>' type 'echo $y:z\n'
+operator: at '<>' type 'set z = (/a/b.c /d/e.f)\n'
+operator: at '<>' type 'echo $z:h $z:gh $z:gt $z:gr\n'
+operator: at '<>' type 'cat < a*\n'
+operator: at '<>' type 'cat < d/*\n'
+operator: at '<>' type 'echo x > d/*\n'
+operator: at '<>' type 'echo $<\012typed line\n'
+operator: at '<>' type 'set w = $< ; echo $w\012another line\n'
+operator: at '<>' type 'exit\n'
+
+== option-e
+# src main: the option -e
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -e s a b
+stdin: k
+env: HOME=.
+
+== option-n
+# src main: the option -n
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -n s a b
+stdin: k
+env: HOME=.
+
+== option-v
+# src main: the option -v
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -v s a b
+stdin: k
+env: HOME=.
+
+== option-x
+# src main: the option -x
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -x s a b
+stdin: k
+env: HOME=.
+
+== option-V
+# src main: the option -V
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -V s a b
+stdin: k
+env: HOME=.
+
+== option-Xx
+# src main: the option -X
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -X s a b
+stdin: k
+env: HOME=.
+
+== option-f
+# src main: the option -f
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -f s a b
+stdin: k
+env: HOME=.
+
+== option-i
+# src main: the option -i
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -i
+stdin: k
+env: HOME=.
+
+== option-t
+# src main: the option -t
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -t
+stdin: k
+env: HOME=.
+
+== option-s
+# src main: the option -s
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -s a b
+stdin: k
+env: HOME=.
+
+== option-c
+# src main: the option -c
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -c "echo $0 $1; exit 4" a b
+stdin: k
+env: HOME=.
+
+== option-none
+# src main: the option -c
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -c
+stdin: k
+env: HOME=.
+
+== option-bad
+# src main: the option -z
+-- .cshrc
+echo cshrc $?prompt
+-- s
+echo $argv ; nosuch ; echo behind ; false ; echo last
+-- k
+echo from stdin $argv
+echo second
+-- case
+step: csh -z s a b
+stdin: k
+env: HOME=.
+
+== scripts
+# src main, process, srcunit, doswbrk, dogoto, search: control in scripts: nested loops, break and continue, goto out of them, switch in loops, else if
+-- t.in
+foreach i (1 2 3)
+	foreach j (a b c)
+		if ($j == b) continue
+		if ($i == 2) break
+		echo $i $j
+	end
+	switch ($i)
+	case 1:
+		echo one
+	case 2:
+		echo falls
+		breaksw
+	case [3-9]:
+		foreach k (x)
+			switch ($k)
+			case x:
+				echo inner
+				breaksw
+			endsw
+		end
+		breaksw
+	default:
+		echo default
+	endsw
+end
+set n = 0
+again:
+@ n++
+if ($n < 3) goto again
+echo $n
+while ($n)
+	@ n--
+	if ($n == 1) then
+		echo at 1
+		continue
+	else if ($n == 0) then
+		echo at 0
+	else
+		echo else
+	endif
+end
+repeat 2 echo r
+if (-e t.in && ! -d t.in) echo file
+goto `echo lab`
+echo not
+lab:
+echo lab
+foreach i (a b)
+goto out
+end
+out:
+echo $i
+shift
+echo $#argv $argv
+exit (2 + 3)
+-- case
+step: csh t.in one two three
+env: HOME=.
+
+== more-words
+# src setDolp, Dtestq, getsel, strings of digits, xset, echo: \\c and \\n and octal, printenv, setenv of PATH, TERM
+-- t.in
+set a = (one two three)
+echo $a[1-2] $a[2-3] $a[-1] $a[3-] $#a $a[$#a]
+set n = 2 ; echo $a[$n] $a[$n-]
+shift a ; echo $a ; shift ; echo $argv $1 $2 $9 $0
+echo 'a\\c' ; echo ' b\\tc\\nd\\\\e\\101\\0102\\b\\f\\r\\v'
+echo -n no newline ; echo
+setenv TERM x ; printenv TERM\nset term = y ; printenv TERM\nsetenv PATH /bin ; echo $path
+setenv HOME / ; echo $home
+set status = 3 ; echo $status
+set path = (. /bin) ; printenv PATH
+@ a[1] = 7 ; echo $a
+set x=y z ; echo $x $?z
+set a = () ; echo $#a x${a}x
+set b = 'a b  c' ; echo $b ; echo "$b" ; echo $#b
+umask 27 ; umask
+nice +5 echo nice ; nice echo nicer
+eval 'echo $x' ; eval echo '$x'
+alias e echo ; e aliased \\e
+echo $a\\
+echo 'a'"b"c`echo d`
+-- case
+step: csh t.in p1 p2
+env: HOME=.
+
+== environment-all
+# src sh.set.c, sh.func.c: the variables of WEGA with the environment, setenv, unsetenv, path, rehash, umask, nice, exec
+-- t.in
+setenv A b
+echo $A $?A
+printenv A
+setenv B "x y"
+printenv B
+unsetenv A
+echo $?A
+setenv
+set path = (/bin /usr/bin)
+printenv PATH
+set
+set a = (b c) d e = f
+echo $a $d $e
+unset a* 
+echo $?a $?d
+@ q = 1
+alias x 'echo \!*'
+alias y 'echo \!:1 \!^ \!$'
+alias
+alias x
+x 1 2 3
+y 1 2 3
+alias z z z
+z
+alias p q ; alias q p
+p
+unalias x*
+x
+-- case
+step: csh t.in
+env: HOME=.
+env: PATH=/bin:/usr/bin
+
+== heredoc-script
+# src heredoc, Dgetdol: here documents in a script: variables, commands, quotes, an end that is missing
+-- t.in
+set v = (1 2 3)
+cat << END
+$v $v[2] $#v $?v $?w ${v}x
+`echo com mand` \`no\` \$v \\ a\
+b
+END
+cat << 'EF'
+$v `x` \
+'EF'
+cat << END | cat -u
+	tab
+END
+sh << X
+echo $v
+X
+cat << END
+no end $w
+-- case
+step: csh t.in
+env: HOME=.
+
+== exec-types
+# src doexec, texec, execash: a file without the right to run, a binary of another kind, a script of sh and of csh, a directory, unhash
+-- noexec
+echo x
+-- shs
+: for sh
+echo sh $0 $1
+-- cshs
+# for csh
+echo csh $0 $1
+-- empty
+-- t.in
+./noexec
+-- t2
+./shs a
+./cshs b
+./empty
+rehash
+shs a
+unhash
+shs a
+hashstat
+set path = ()
+shs
+/bin/echo full
+exec /bin/echo exec
+echo not
+-- case
+host: chmod 755 shs cshs empty; mkdir d; printf '\347\007' > bad; chmod 755 bad; printf './bad\n' > t3; printf './d\n' > t4
+step: csh t.in
+step: csh t2
+env: PATH=.:/bin:/usr/bin
+step: csh t3
+step: csh t4
+step: csh nofile
+step: csh d
+step: csh -f cshs a

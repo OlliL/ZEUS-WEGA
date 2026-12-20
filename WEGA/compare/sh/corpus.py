@@ -14,6 +14,8 @@ NAME = 'sh'
 ORIG = 'bin/sh'
 PROG = 'sh'
 CANDIDATES = {'wega': 'src/cmd/sh/sh'}
+INSTALLED = True	# it starts itself (/bin/sh)
+TIMEOUT = 40
 TESTS = os.path.join(HERE, 'tests.txt')
 
 
