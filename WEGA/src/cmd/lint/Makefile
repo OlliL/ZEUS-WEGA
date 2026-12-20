@@ -105,7 +105,7 @@ crt0-lint2.o: crt0-lint2.s
 headers: $(HEAD)/stdio.h
 	sh ../../mkdirs.sh include/sys
 	for f in $(B2) ; do sed '2{/^$$/d;}' $(HEAD)/$$f > include/$$f ; done
-	for f in $(NBJ) ; do awk '/^$$/ {next} $$0 == "{" && have { printf "%s{\n", prev; have = 0; next } have { print prev } { prev = $$0; have = 1 } END { if (have) print prev }' $(HEAD)/$$f > include/$$f ; done
+	for f in $(NBJ) ; do awk '$$0 == "" {next} $$0 == "{" && have == 1 { printf "%s{\n", prev; have = 0; next } have == 1 { print prev } { prev = $$0; have = 1 } END { if (have == 1) print prev }' $(HEAD)/$$f > include/$$f ; done
 	sed '1d' $(HEAD)/sys/times.h > include/sys/times.h
 	touch headers
 
