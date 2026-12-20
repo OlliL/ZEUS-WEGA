@@ -5,6 +5,7 @@
   fz_MODE_K     block K of the operand patterns of the mnemonics z8k.py does not decode: MODE ns, sl
   rel_SEG_D     jumps and calls at the distance D (words), or the chains of jpr (D = chain), nonsegmented (SEG 0) and segmented (1)
   jpr_NAME      the fixed sources test/jpr/NAME.s (the decision of jpr and callr), assembled nonsegmented and with a .seg in front
+  tests.txt     the language: expressions, directives, errors, options, files (casefile.py)
   opt_NAME      the options -l -d -r -t -i -m -v -^ on the fixed sources test/jpr/NAME.s
 Each run is a step `cas OPTIONS -o B.o B.s`. What the original leaves undefined is cut away as the original leaves it:
 after an error (exit status other than 0) the files hold what happened to be in memory and a warning behind an error depends
@@ -19,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TESTDIR = os.path.join(HERE, 'test')
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
 sys.path.insert(0, TESTDIR)
+import casefile  # noqa: E402
 import corpusc  # noqa: E402
 
 
@@ -36,6 +38,8 @@ ORIG = 'bin/cas'
 PROG = 'cas'
 CANDIDATES = {'wega': 'src/cmd/cas/build/cas', 'host': 'host/cas/cas'}
 BLOCK = 3000
+# a full file system, the order of the messages at a terminal: not of a program of the host
+NATIVE_NA = ['space', 'signal']
 OPTS = ['-u -l', '-u -d', '-u -r', '-u -t', '-u -i', '-u -m', '-u -v', '-u -^', '-l', '-u -l -d']
 PREP_FILES = ['bin/cc', 'bin/scc', 'lib/cpp', 'lib/cparse', 'lib/codgen', 'lib/popt', 'lib/scparse', 'lib/scodgen', 'lib/spopt',
               'usr/include']
@@ -124,3 +128,4 @@ def generate(g, exclude=EXCLUDE):
             else:
                 runs = [(s, o) for o in OPTS for s in ('n.s', 's.s')]
             yield g.case(f, functools.partial(prepare, 'jpr', None), _steps(runs), name=name, sources=[f])
+    yield from casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'cas')

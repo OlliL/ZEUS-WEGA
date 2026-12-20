@@ -53,6 +53,7 @@ p2tag(int tag)
 {
 	int x;
 	NODE *np;
+	int32_t l;
 
 	switch (tag) {
 	case 15:
@@ -98,7 +99,10 @@ p2tag(int tag)
 		genl(igetl(), 0, 1);
 		break;
 	case 10:
-		asmins(&itab1[igetl()]);
+		/* a row that is none: the data behind a record of .stabl, whose tag pass 2 does not know */
+		l = igetl();
+		if (l >= 0 && l < NITAB1)
+			asmins(&itab1[l]);
 		break;
 	case 12:
 		setsub(0);

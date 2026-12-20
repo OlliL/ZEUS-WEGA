@@ -203,6 +203,7 @@ int32_t xtol(const char *s, unsigned base);
 extern struct pst pst[];
 extern struct pbucket pbuckets[];
 extern struct irow itab1[];
+#define NITAB1	684		/* its rows (table1.c) */
 
 /* instr.c */
 int putins(struct pst *op, NODE *args);

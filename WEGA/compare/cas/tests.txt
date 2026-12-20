@@ -1,0 +1,9014 @@
+# The language of cas and its options, case by case (compare/cas/corpus.py; the format: host/recon/casefile.py).
+
+== expr-const
+# expr.c: every operator of an expression with constants
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word 12 + 3, k + 2, (k + 1) + 1
+	.byte 9 + 2
+	.long kk + 3
+	.word 12 - 3, k - 2, (k - 1) + 1
+	.byte 9 - 2
+	.long kk - 3
+	.word 12 * 3, k * 2, (k * 1) + 1
+	.byte 9 * 2
+	.long kk * 3
+	.word 12 / 3, k / 2, (k / 1) + 1
+	.byte 9 / 2
+	.long kk / 3
+	.word 12 ^< 3, k ^< 2, (k ^< 1) + 1
+	.byte 9 ^< 2
+	.long kk ^< 3
+	.word 12 ^> 3, k ^> 2, (k ^> 1) + 1
+	.byte 9 ^> 2
+	.long kk ^> 3
+	.word 12 ^& 3, k ^& 2, (k ^& 1) + 1
+	.byte 9 ^& 2
+	.long kk ^& 3
+	.word 12 ^| 3, k ^| 2, (k ^| 1) + 1
+	.byte 9 ^| 2
+	.long kk ^| 3
+	.word 12 ^X 3, k ^X 2, (k ^X 1) + 1
+	.byte 9 ^X 2
+	.long kk ^X 3
+	.word -k, +k, -(k + 1), +(3), - 5
+	.long %12345678, -1, 70000, %(2)1011, %(8)177, 10 ^X 3 ^| 4 ^& 6 + 1
+	.word 1 + 2 * 3 - 4 / 2, (1 + 2) * 3
+-- b.s
+.seg
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word 12 + 3, k + 2, (k + 1) + 1
+	.byte 9 + 2
+	.long kk + 3
+	.word 12 - 3, k - 2, (k - 1) + 1
+	.byte 9 - 2
+	.long kk - 3
+	.word 12 * 3, k * 2, (k * 1) + 1
+	.byte 9 * 2
+	.long kk * 3
+	.word 12 / 3, k / 2, (k / 1) + 1
+	.byte 9 / 2
+	.long kk / 3
+	.word 12 ^< 3, k ^< 2, (k ^< 1) + 1
+	.byte 9 ^< 2
+	.long kk ^< 3
+	.word 12 ^> 3, k ^> 2, (k ^> 1) + 1
+	.byte 9 ^> 2
+	.long kk ^> 3
+	.word 12 ^& 3, k ^& 2, (k ^& 1) + 1
+	.byte 9 ^& 2
+	.long kk ^& 3
+	.word 12 ^| 3, k ^| 2, (k ^| 1) + 1
+	.byte 9 ^| 2
+	.long kk ^| 3
+	.word 12 ^X 3, k ^X 2, (k ^X 1) + 1
+	.byte 9 ^X 2
+	.long kk ^X 3
+	.word -k, +k, -(k + 1), +(3), - 5
+	.long %12345678, -1, 70000, %(2)1011, %(8)177, 10 ^X 3 ^| 4 ^& 6 + 1
+	.word 1 + 2 * 3 - 4 / 2, (1 + 2) * 3
+-- case
+step: cas -u -l -o a.o a.s
+step: cas -u -l -o b.o b.s
+
+== expr-reloc-0
+# expr.c opadd, opsub, opneg, opplus; gen.c: addresses, symbols of other files, differences
+-- f00.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab
+fwd:	nop
+-- sf00.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab
+fwd:	nop
+-- f01.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab + 2
+fwd:	nop
+-- sf01.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab + 2
+fwd:	nop
+-- f02.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 2 + lab
+fwd:	nop
+-- sf02.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 2 + lab
+fwd:	nop
+-- f03.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab - 1
+fwd:	nop
+-- sf03.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab - 1
+fwd:	nop
+-- f04.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word l2 - lab
+fwd:	nop
+-- sf04.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word l2 - lab
+fwd:	nop
+-- f05.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word ext
+fwd:	nop
+-- sf05.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word ext
+fwd:	nop
+-- f06.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word ext + 4
+fwd:	nop
+-- sf06.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word ext + 4
+fwd:	nop
+-- f07.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 4 + ext
+fwd:	nop
+-- sf07.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 4 + ext
+fwd:	nop
+-- f08.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word ext - 2
+fwd:	nop
+-- sf08.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word ext - 2
+fwd:	nop
+-- f09.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word .
+fwd:	nop
+-- sf09.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word .
+fwd:	nop
+-- f10.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word . - lab
+fwd:	nop
+-- sf10.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word . - lab
+fwd:	nop
+-- f11.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word . + 2
+fwd:	nop
+-- sf11.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word . + 2
+fwd:	nop
+-- f12.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word d1 - d0
+fwd:	nop
+-- sf12.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word d1 - d0
+fwd:	nop
+-- f13.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word b1 - b0
+fwd:	nop
+-- sf13.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word b1 - b0
+fwd:	nop
+-- f14.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word d1
+fwd:	nop
+-- sf14.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word d1
+fwd:	nop
+-- f15.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word b1
+fwd:	nop
+-- sf15.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word b1
+fwd:	nop
+-- f16.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab + l2 - lab
+fwd:	nop
+-- sf16.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab + l2 - lab
+fwd:	nop
+-- f17.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) * 2
+fwd:	nop
+-- sf17.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) * 2
+fwd:	nop
+-- f18.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) / 2
+fwd:	nop
+-- sf18.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) / 2
+fwd:	nop
+-- f19.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^< 1
+fwd:	nop
+-- sf19.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^< 1
+fwd:	nop
+-- f20.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^> 1
+fwd:	nop
+-- sf20.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^> 1
+fwd:	nop
+-- f21.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^& 3
+fwd:	nop
+-- sf21.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^& 3
+fwd:	nop
+-- f22.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^| 8
+fwd:	nop
+-- sf22.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^| 8
+fwd:	nop
+-- f23.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^X 1
+fwd:	nop
+-- sf23.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word (l2 - lab) ^X 1
+fwd:	nop
+-- f24.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word -(l2 - lab)
+fwd:	nop
+-- sf24.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word -(l2 - lab)
+fwd:	nop
+-- f25.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word +(l2 - lab)
+fwd:	nop
+-- sf25.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word +(l2 - lab)
+fwd:	nop
+-- f26.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word +lab
+fwd:	nop
+-- sf26.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word +lab
+fwd:	nop
+-- f27.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word -lab
+fwd:	nop
+-- sf27.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word -lab
+fwd:	nop
+-- f28.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word +ext
+fwd:	nop
+-- sf28.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word +ext
+fwd:	nop
+-- f29.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word -ext
+fwd:	nop
+-- sf29.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word -ext
+fwd:	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+step: cas -u -l -o f15.o f15.s
+step: cas -u -l -o sf15.o sf15.s
+step: cas -u -l -o f16.o f16.s
+step: cas -u -l -o sf16.o sf16.s
+step: cas -u -l -o f17.o f17.s
+step: cas -u -l -o sf17.o sf17.s
+step: cas -u -l -o f18.o f18.s
+step: cas -u -l -o sf18.o sf18.s
+step: cas -u -l -o f19.o f19.s
+step: cas -u -l -o sf19.o sf19.s
+step: cas -u -l -o f20.o f20.s
+step: cas -u -l -o sf20.o sf20.s
+step: cas -u -l -o f21.o f21.s
+step: cas -u -l -o sf21.o sf21.s
+step: cas -u -l -o f22.o f22.s
+step: cas -u -l -o sf22.o sf22.s
+step: cas -u -l -o f23.o f23.s
+step: cas -u -l -o sf23.o sf23.s
+step: cas -u -l -o f24.o f24.s
+step: cas -u -l -o sf24.o sf24.s
+step: cas -u -l -o f25.o f25.s
+step: cas -u -l -o sf25.o sf25.s
+step: cas -u -l -o f26.o f26.s
+step: cas -u -l -o sf26.o sf26.s
+step: cas -u -l -o f27.o f27.s
+step: cas -u -l -o sf27.o sf27.s
+step: cas -u -l -o f28.o f28.s
+step: cas -u -l -o sf28.o sf28.s
+step: cas -u -l -o f29.o f29.s
+step: cas -u -l -o sf29.o sf29.s
+
+== expr-reloc-1
+# expr.c opadd, opsub, opneg, opplus; gen.c: addresses, symbols of other files, differences
+-- f00.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab - d0
+fwd:	nop
+-- sf00.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word lab - d0
+fwd:	nop
+-- f01.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word d0 - lab
+fwd:	nop
+-- sf01.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word d0 - lab
+fwd:	nop
+-- f02.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word ext - ext
+fwd:	nop
+-- sf02.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word ext - ext
+fwd:	nop
+-- f03.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word fwd
+fwd:	nop
+-- sf03.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word fwd
+fwd:	nop
+-- f04.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word fwd + 2
+fwd:	nop
+-- sf04.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word fwd + 2
+fwd:	nop
+-- f05.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word fwd - lab
+fwd:	nop
+-- sf05.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word fwd - lab
+fwd:	nop
+-- f06.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 2 * fwd
+fwd:	nop
+-- sf06.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 2 * fwd
+fwd:	nop
+-- f07.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word fwd + fwd
+fwd:	nop
+-- sf07.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word fwd + fwd
+fwd:	nop
+-- f08.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 2(lab)
+fwd:	nop
+-- sf08.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 2(lab)
+fwd:	nop
+-- f09.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 2(ext)
+fwd:	nop
+-- sf09.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 2(ext)
+fwd:	nop
+-- f10.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 3(5)
+fwd:	nop
+-- sf10.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 3(5)
+fwd:	nop
+-- f11.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 0(1)
+fwd:	nop
+-- sf11.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word 0(1)
+fwd:	nop
+-- f12.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word -1(2)
+fwd:	nop
+-- sf12.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word -1(2)
+fwd:	nop
+-- f13.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word k(k)
+fwd:	nop
+-- sf13.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.word k(k)
+fwd:	nop
+-- f14.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte lab
+fwd:	nop
+-- sf14.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte lab
+fwd:	nop
+-- f15.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte ext
+fwd:	nop
+-- sf15.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte ext
+fwd:	nop
+-- f16.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte lab + 2
+fwd:	nop
+-- sf16.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte lab + 2
+fwd:	nop
+-- f17.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 2(lab)
+fwd:	nop
+-- sf17.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 2(lab)
+fwd:	nop
+-- f18.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 2(ext)
+fwd:	nop
+-- sf18.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 2(ext)
+fwd:	nop
+-- f19.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte l2 - lab
+fwd:	nop
+-- sf19.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte l2 - lab
+fwd:	nop
+-- f20.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 2(l2 - lab)
+fwd:	nop
+-- sf20.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 2(l2 - lab)
+fwd:	nop
+-- f21.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte fwd - lab
+fwd:	nop
+-- sf21.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte fwd - lab
+fwd:	nop
+-- f22.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte k
+fwd:	nop
+-- sf22.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte k
+fwd:	nop
+-- f23.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 3(k)
+fwd:	nop
+-- sf23.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 3(k)
+fwd:	nop
+-- f24.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 70000
+fwd:	nop
+-- sf24.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte 70000
+fwd:	nop
+-- f25.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte <<5>>7
+fwd:	nop
+-- sf25.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte <<5>>7
+fwd:	nop
+-- f26.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte lab, ext, 5
+fwd:	nop
+-- sf26.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.byte lab, ext, 5
+fwd:	nop
+-- f27.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long lab
+fwd:	nop
+-- sf27.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long lab
+fwd:	nop
+-- f28.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long ext
+fwd:	nop
+-- sf28.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long ext
+fwd:	nop
+-- f29.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long lab + 2
+fwd:	nop
+-- sf29.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long lab + 2
+fwd:	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+step: cas -u -l -o f15.o f15.s
+step: cas -u -l -o sf15.o sf15.s
+step: cas -u -l -o f16.o f16.s
+step: cas -u -l -o sf16.o sf16.s
+step: cas -u -l -o f17.o f17.s
+step: cas -u -l -o sf17.o sf17.s
+step: cas -u -l -o f18.o f18.s
+step: cas -u -l -o sf18.o sf18.s
+step: cas -u -l -o f19.o f19.s
+step: cas -u -l -o sf19.o sf19.s
+step: cas -u -l -o f20.o f20.s
+step: cas -u -l -o sf20.o sf20.s
+step: cas -u -l -o f21.o f21.s
+step: cas -u -l -o sf21.o sf21.s
+step: cas -u -l -o f22.o f22.s
+step: cas -u -l -o sf22.o sf22.s
+step: cas -u -l -o f23.o f23.s
+step: cas -u -l -o sf23.o sf23.s
+step: cas -u -l -o f24.o f24.s
+step: cas -u -l -o sf24.o sf24.s
+step: cas -u -l -o f25.o f25.s
+step: cas -u -l -o sf25.o sf25.s
+step: cas -u -l -o f26.o f26.s
+step: cas -u -l -o sf26.o sf26.s
+step: cas -u -l -o f27.o f27.s
+step: cas -u -l -o sf27.o sf27.s
+step: cas -u -l -o f28.o f28.s
+step: cas -u -l -o sf28.o sf28.s
+step: cas -u -l -o f29.o f29.s
+step: cas -u -l -o sf29.o sf29.s
+
+== expr-reloc-2
+# expr.c opadd, opsub, opneg, opplus; gen.c: addresses, symbols of other files, differences
+-- f00.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 2(lab)
+fwd:	nop
+-- sf00.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 2(lab)
+fwd:	nop
+-- f01.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 2(ext)
+fwd:	nop
+-- sf01.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 2(ext)
+fwd:	nop
+-- f02.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long l2 - lab
+fwd:	nop
+-- sf02.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long l2 - lab
+fwd:	nop
+-- f03.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 2(l2 - lab)
+fwd:	nop
+-- sf03.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 2(l2 - lab)
+fwd:	nop
+-- f04.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long fwd - lab
+fwd:	nop
+-- sf04.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long fwd - lab
+fwd:	nop
+-- f05.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long k
+fwd:	nop
+-- sf05.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long k
+fwd:	nop
+-- f06.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 3(k)
+fwd:	nop
+-- sf06.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 3(k)
+fwd:	nop
+-- f07.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 70000
+fwd:	nop
+-- sf07.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long 70000
+fwd:	nop
+-- f08.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long <<5>>7
+fwd:	nop
+-- sf08.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long <<5>>7
+fwd:	nop
+-- f09.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long lab, ext, 5
+fwd:	nop
+-- sf09.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.long lab, ext, 5
+fwd:	nop
+-- f10.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr lab
+fwd:	nop
+-- sf10.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr lab
+fwd:	nop
+-- f11.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr ext
+fwd:	nop
+-- sf11.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr ext
+fwd:	nop
+-- f12.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr lab + 2
+fwd:	nop
+-- sf12.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr lab + 2
+fwd:	nop
+-- f13.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 2(lab)
+fwd:	nop
+-- sf13.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 2(lab)
+fwd:	nop
+-- f14.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 2(ext)
+fwd:	nop
+-- sf14.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 2(ext)
+fwd:	nop
+-- f15.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr l2 - lab
+fwd:	nop
+-- sf15.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr l2 - lab
+fwd:	nop
+-- f16.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 2(l2 - lab)
+fwd:	nop
+-- sf16.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 2(l2 - lab)
+fwd:	nop
+-- f17.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr fwd - lab
+fwd:	nop
+-- sf17.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr fwd - lab
+fwd:	nop
+-- f18.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr k
+fwd:	nop
+-- sf18.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr k
+fwd:	nop
+-- f19.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 3(k)
+fwd:	nop
+-- sf19.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 3(k)
+fwd:	nop
+-- f20.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 70000
+fwd:	nop
+-- sf20.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr 70000
+fwd:	nop
+-- f21.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr <<5>>7
+fwd:	nop
+-- sf21.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr <<5>>7
+fwd:	nop
+-- f22.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr lab, ext, 5
+fwd:	nop
+-- sf22.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	.addr lab, ext, 5
+fwd:	nop
+-- f23.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,lab
+fwd:	nop
+-- sf23.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,lab
+fwd:	nop
+-- f24.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,ext+2
+fwd:	nop
+-- sf24.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,ext+2
+fwd:	nop
+-- f25.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r2,#lab
+fwd:	nop
+-- sf25.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r2,#lab
+fwd:	nop
+-- f26.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r2,#ext
+fwd:	nop
+-- sf26.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r2,#ext
+fwd:	nop
+-- f27.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldb rl1,#ext
+fwd:	nop
+-- sf27.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldb rl1,#ext
+fwd:	nop
+-- f28.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldl rr2,#ext
+fwd:	nop
+-- sf28.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldl rr2,#ext
+fwd:	nop
+-- f29.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldl rr2,#lab
+fwd:	nop
+-- sf29.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldl rr2,#lab
+fwd:	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+step: cas -u -l -o f15.o f15.s
+step: cas -u -l -o sf15.o sf15.s
+step: cas -u -l -o f16.o f16.s
+step: cas -u -l -o sf16.o sf16.s
+step: cas -u -l -o f17.o f17.s
+step: cas -u -l -o sf17.o sf17.s
+step: cas -u -l -o f18.o f18.s
+step: cas -u -l -o sf18.o sf18.s
+step: cas -u -l -o f19.o f19.s
+step: cas -u -l -o sf19.o sf19.s
+step: cas -u -l -o f20.o f20.s
+step: cas -u -l -o sf20.o sf20.s
+step: cas -u -l -o f21.o f21.s
+step: cas -u -l -o sf21.o sf21.s
+step: cas -u -l -o f22.o f22.s
+step: cas -u -l -o sf22.o sf22.s
+step: cas -u -l -o f23.o f23.s
+step: cas -u -l -o sf23.o sf23.s
+step: cas -u -l -o f24.o f24.s
+step: cas -u -l -o sf24.o sf24.s
+step: cas -u -l -o f25.o f25.s
+step: cas -u -l -o sf25.o sf25.s
+step: cas -u -l -o f26.o f26.s
+step: cas -u -l -o sf26.o sf26.s
+step: cas -u -l -o f27.o f27.s
+step: cas -u -l -o sf27.o sf27.s
+step: cas -u -l -o f28.o f28.s
+step: cas -u -l -o sf28.o sf28.s
+step: cas -u -l -o f29.o f29.s
+step: cas -u -l -o sf29.o sf29.s
+
+== expr-reloc-3
+# expr.c opadd, opsub, opneg, opplus; gen.c: addresses, symbols of other files, differences
+-- f00.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	jp l2-lab+lab
+fwd:	nop
+-- sf00.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	jp l2-lab+lab
+fwd:	nop
+-- f01.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	lda r3,ext
+fwd:	nop
+-- sf01.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	lda r3,ext
+fwd:	nop
+-- f02.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,lab(r2)
+fwd:	nop
+-- sf02.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,lab(r2)
+fwd:	nop
+-- f03.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,ext(r2)
+fwd:	nop
+-- sf03.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,ext(r2)
+fwd:	nop
+-- f04.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	jr lab
+fwd:	nop
+-- sf04.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	jr lab
+fwd:	nop
+-- f05.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	jr fwd
+fwd:	nop
+-- sf05.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	jr fwd
+fwd:	nop
+-- f06.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	calr ext
+fwd:	nop
+-- sf06.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	calr ext
+fwd:	nop
+-- f07.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	calr fwd
+fwd:	nop
+-- sf07.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	calr fwd
+fwd:	nop
+-- f08.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	jr ext
+fwd:	nop
+-- sf08.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	jr ext
+fwd:	nop
+-- f09.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	djnz r1,lab
+fwd:	nop
+-- sf09.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	djnz r1,lab
+fwd:	nop
+-- f10.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldr r1,ext
+fwd:	nop
+-- sf10.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldr r1,ext
+fwd:	nop
+-- f11.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldr r1,d1
+fwd:	nop
+-- sf11.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldr r1,d1
+fwd:	nop
+-- f12.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldar r1,lab
+fwd:	nop
+-- sf12.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldar r1,lab
+fwd:	nop
+-- f13.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldk r1,#k
+fwd:	nop
+-- sf13.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldk r1,#k
+fwd:	nop
+-- f14.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldk r1,#l2-lab
+fwd:	nop
+-- sf14.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldk r1,#l2-lab
+fwd:	nop
+-- f15.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	bit r1,#k
+fwd:	nop
+-- sf15.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	bit r1,#k
+fwd:	nop
+-- f16.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	bit r1,#ext
+fwd:	nop
+-- sf16.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	bit r1,#ext
+fwd:	nop
+-- f17.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	sll r1,#l2-lab
+fwd:	nop
+-- sf17.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	sll r1,#l2-lab
+fwd:	nop
+-- f18.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	sc #ext
+fwd:	nop
+-- sf18.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	sc #ext
+fwd:	nop
+-- f19.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	add r1,r2(#ext)
+fwd:	nop
+-- sf19.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	add r1,r2(#ext)
+fwd:	nop
+-- f20.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,r2(#lab)
+fwd:	nop
+-- sf20.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,r2(#lab)
+fwd:	nop
+-- f21.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,r2(#k)
+fwd:	nop
+-- sf21.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ld r1,r2(#k)
+fwd:	nop
+-- f22.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldb rl1,#l2 - lab
+fwd:	nop
+-- sf22.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldb rl1,#l2 - lab
+fwd:	nop
+-- f23.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	in r1,#ext
+fwd:	nop
+-- sf23.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	in r1,#ext
+fwd:	nop
+-- f24.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	outb #lab,rl1
+fwd:	nop
+-- sf24.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	outb #lab,rl1
+fwd:	nop
+-- f25.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldm r1,lab,#k
+fwd:	nop
+-- sf25.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	ldm r1,lab,#k
+fwd:	nop
+-- f26.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	push @r15,#ext
+fwd:	nop
+-- sf26.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	push @r15,#ext
+fwd:	nop
+-- f27.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	pushl @r15,#ext
+fwd:	nop
+-- sf27.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	pushl @r15,#ext
+fwd:	nop
+-- f28.s
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	trap #5
+fwd:	nop
+-- sf28.s
+.seg
+k := 5
+lab:	.word 1
+l2:	nop
+	.extern ext
+	.data
+d0:	.word 1
+d1:	.word 2
+	.bss
+b0:	.blkb 2
+b1:	.blkb 2
+	.code
+	trap #5
+fwd:	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+step: cas -u -l -o f15.o f15.s
+step: cas -u -l -o sf15.o sf15.s
+step: cas -u -l -o f16.o f16.s
+step: cas -u -l -o sf16.o sf16.s
+step: cas -u -l -o f17.o f17.s
+step: cas -u -l -o sf17.o sf17.s
+step: cas -u -l -o f18.o f18.s
+step: cas -u -l -o sf18.o sf18.s
+step: cas -u -l -o f19.o f19.s
+step: cas -u -l -o sf19.o sf19.s
+step: cas -u -l -o f20.o f20.s
+step: cas -u -l -o sf20.o sf20.s
+step: cas -u -l -o f21.o f21.s
+step: cas -u -l -o sf21.o sf21.s
+step: cas -u -l -o f22.o f22.s
+step: cas -u -l -o sf22.o sf22.s
+step: cas -u -l -o f23.o f23.s
+step: cas -u -l -o sf23.o sf23.s
+step: cas -u -l -o f24.o f24.s
+step: cas -u -l -o sf24.o sf24.s
+step: cas -u -l -o f25.o f25.s
+step: cas -u -l -o sf25.o sf25.s
+step: cas -u -l -o f26.o f26.s
+step: cas -u -l -o sf26.o sf26.s
+step: cas -u -l -o f27.o f27.s
+step: cas -u -l -o sf27.o sf27.s
+step: cas -u -l -o f28.o f28.s
+step: cas -u -l -o sf28.o sf28.s
+
+== expr-errors-0
+# expr.c: what the operator + does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab + 2
+	.word 2 + lab
+	.word ext + 2
+	.word 2 + ext
+	.word lab + ext
+	.word ext + lab
+	.word undef + 1
+	.word 1 + undef
+	.word 1 + 
+	.word ext + ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-1
+# expr.c: what the operator - does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab - 2
+	.word 2 - lab
+	.word ext - 2
+	.word 2 - ext
+	.word lab - ext
+	.word ext - lab
+	.word undef - 1
+	.word 1 - undef
+	.word 1 - 
+	.word ext - ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-2
+# expr.c: what the operator * does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab * 2
+	.word 2 * lab
+	.word ext * 2
+	.word 2 * ext
+	.word lab * ext
+	.word ext * lab
+	.word undef * 1
+	.word 1 * undef
+	.word 1 * 
+	.word ext * ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-3
+# expr.c: what the operator / does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab / 2
+	.word 2 / lab
+	.word ext / 2
+	.word 2 / ext
+	.word lab / ext
+	.word ext / lab
+	.word undef / 1
+	.word 1 / undef
+	.word 1 / 
+	.word ext / ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-4
+# expr.c: what the operator ^< does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab ^< 2
+	.word 2 ^< lab
+	.word ext ^< 2
+	.word 2 ^< ext
+	.word lab ^< ext
+	.word ext ^< lab
+	.word undef ^< 1
+	.word 1 ^< undef
+	.word 1 ^< 
+	.word ext ^< ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-5
+# expr.c: what the operator ^> does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab ^> 2
+	.word 2 ^> lab
+	.word ext ^> 2
+	.word 2 ^> ext
+	.word lab ^> ext
+	.word ext ^> lab
+	.word undef ^> 1
+	.word 1 ^> undef
+	.word 1 ^> 
+	.word ext ^> ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-6
+# expr.c: what the operator ^& does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab ^& 2
+	.word 2 ^& lab
+	.word ext ^& 2
+	.word 2 ^& ext
+	.word lab ^& ext
+	.word ext ^& lab
+	.word undef ^& 1
+	.word 1 ^& undef
+	.word 1 ^& 
+	.word ext ^& ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-7
+# expr.c: what the operator ^| does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab ^| 2
+	.word 2 ^| lab
+	.word ext ^| 2
+	.word 2 ^| ext
+	.word lab ^| ext
+	.word ext ^| lab
+	.word undef ^| 1
+	.word 1 ^| undef
+	.word 1 ^| 
+	.word ext ^| ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-8
+# expr.c: what the operator ^X does not take
+-- a.s
+k := 5
+kk := %10000
+lab:	.word 1
+.extern ext
+	.word lab ^X 2
+	.word 2 ^X lab
+	.word ext ^X 2
+	.word 2 ^X ext
+	.word lab ^X ext
+	.word ext ^X lab
+	.word undef ^X 1
+	.word 1 ^X undef
+	.word 1 ^X 
+	.word ext ^X ext
+-- case
+step: cas -u -o a.o a.s
+
+== expr-errors-sect
+# expr.c opsub: addresses of other sections
+-- a.s
+t1:	.word 1
+	.data
+d1:	.word t1 - d1
+	.word d1 - t1, t1 + d1
+	.psec other
+p1:	.word p1 - t1, -t1, +t1, -ext
+	.extern ext
+	.word +ext, lab - lab2
+-- case
+step: cas -u -o a.o a.s
+
+== short-0
+# expr.c opshort, opseg, opoff, gen.c: short segmented addresses
+-- f00.s
+lab:	.word 1
+	.extern ext
+	ld r1,|lab|
+	nop
+-- sf00.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|lab|
+	nop
+-- f01.s
+lab:	.word 1
+	.extern ext
+	ld r1,|ext|
+	nop
+-- sf01.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|ext|
+	nop
+-- f02.s
+lab:	.word 1
+	.extern ext
+	ld r1,|<<2>>%10|
+	nop
+-- sf02.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|<<2>>%10|
+	nop
+-- f03.s
+lab:	.word 1
+	.extern ext
+	ldl rr2,#|lab|
+	nop
+-- sf03.s
+.seg
+lab:	.word 1
+	.extern ext
+	ldl rr2,#|lab|
+	nop
+-- f04.s
+lab:	.word 1
+	.extern ext
+	ld r1,<<3>>%100
+	nop
+-- sf04.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,<<3>>%100
+	nop
+-- f05.s
+lab:	.word 1
+	.extern ext
+	ld r1,<<3>>5(r2)
+	nop
+-- sf05.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,<<3>>5(r2)
+	nop
+-- f06.s
+lab:	.word 1
+	.extern ext
+	ld r1,|lab|(r2)
+	nop
+-- sf06.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|lab|(r2)
+	nop
+-- f07.s
+lab:	.word 1
+	.extern ext
+	ld r1,|lab + 2|(r3)
+	nop
+-- sf07.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|lab + 2|(r3)
+	nop
+-- f08.s
+lab:	.word 1
+	.extern ext
+	lda rr2,|ext|
+	nop
+-- sf08.s
+.seg
+lab:	.word 1
+	.extern ext
+	lda rr2,|ext|
+	nop
+-- f09.s
+lab:	.word 1
+	.extern ext
+	jp |lab|
+	nop
+-- sf09.s
+.seg
+lab:	.word 1
+	.extern ext
+	jp |lab|
+	nop
+-- f10.s
+lab:	.word 1
+	.extern ext
+	call |ext|
+	nop
+-- sf10.s
+.seg
+lab:	.word 1
+	.extern ext
+	call |ext|
+	nop
+-- f11.s
+lab:	.word 1
+	.extern ext
+	.word ^S lab
+	nop
+-- sf11.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^S lab
+	nop
+-- f12.s
+lab:	.word 1
+	.extern ext
+	.word ^O lab
+	nop
+-- sf12.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^O lab
+	nop
+-- f13.s
+lab:	.word 1
+	.extern ext
+	.word ^S ext
+	nop
+-- sf13.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^S ext
+	nop
+-- f14.s
+lab:	.word 1
+	.extern ext
+	.word ^O ext
+	nop
+-- sf14.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^O ext
+	nop
+-- f15.s
+lab:	.word 1
+	.extern ext
+	.word ^S <<5>>7
+	nop
+-- sf15.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^S <<5>>7
+	nop
+-- f16.s
+lab:	.word 1
+	.extern ext
+	.word ^O <<5>>7
+	nop
+-- sf16.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^O <<5>>7
+	nop
+-- f17.s
+lab:	.word 1
+	.extern ext
+	ld r2,#^S lab
+	nop
+-- sf17.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r2,#^S lab
+	nop
+-- f18.s
+lab:	.word 1
+	.extern ext
+	ld r2,#^O lab + 2
+	nop
+-- sf18.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r2,#^O lab + 2
+	nop
+-- f19.s
+lab:	.word 1
+	.extern ext
+	ldb rl2,#^S ext
+	nop
+-- sf19.s
+.seg
+lab:	.word 1
+	.extern ext
+	ldb rl2,#^S ext
+	nop
+-- f20.s
+lab:	.word 1
+	.extern ext
+	.byte ^S lab
+	nop
+-- sf20.s
+.seg
+lab:	.word 1
+	.extern ext
+	.byte ^S lab
+	nop
+-- f21.s
+lab:	.word 1
+	.extern ext
+	.long ^S lab
+	nop
+-- sf21.s
+.seg
+lab:	.word 1
+	.extern ext
+	.long ^S lab
+	nop
+-- f22.s
+lab:	.word 1
+	.extern ext
+	.addr |lab|
+	nop
+-- sf22.s
+.seg
+lab:	.word 1
+	.extern ext
+	.addr |lab|
+	nop
+-- f23.s
+lab:	.word 1
+	.extern ext
+	.addr |ext|, lab
+	nop
+-- sf23.s
+.seg
+lab:	.word 1
+	.extern ext
+	.addr |ext|, lab
+	nop
+-- f24.s
+lab:	.word 1
+	.extern ext
+	.addr 2(|lab|)
+	nop
+-- sf24.s
+.seg
+lab:	.word 1
+	.extern ext
+	.addr 2(|lab|)
+	nop
+-- f25.s
+lab:	.word 1
+	.extern ext
+	.word 2(^S lab)
+	nop
+-- sf25.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word 2(^S lab)
+	nop
+-- f26.s
+lab:	.word 1
+	.extern ext
+	.word 2(^O lab)
+	nop
+-- sf26.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word 2(^O lab)
+	nop
+-- f27.s
+lab:	.word 1
+	.extern ext
+	.byte 2(^S lab)
+	nop
+-- sf27.s
+.seg
+lab:	.word 1
+	.extern ext
+	.byte 2(^S lab)
+	nop
+-- f28.s
+lab:	.word 1
+	.extern ext
+	.long <<5>>7
+	nop
+-- sf28.s
+.seg
+lab:	.word 1
+	.extern ext
+	.long <<5>>7
+	nop
+-- f29.s
+lab:	.word 1
+	.extern ext
+	ld r1,|5|
+	nop
+-- sf29.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|5|
+	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+step: cas -u -l -o f15.o f15.s
+step: cas -u -l -o sf15.o sf15.s
+step: cas -u -l -o f16.o f16.s
+step: cas -u -l -o sf16.o sf16.s
+step: cas -u -l -o f17.o f17.s
+step: cas -u -l -o sf17.o sf17.s
+step: cas -u -l -o f18.o f18.s
+step: cas -u -l -o sf18.o sf18.s
+step: cas -u -l -o f19.o f19.s
+step: cas -u -l -o sf19.o sf19.s
+step: cas -u -l -o f20.o f20.s
+step: cas -u -l -o sf20.o sf20.s
+step: cas -u -l -o f21.o f21.s
+step: cas -u -l -o sf21.o sf21.s
+step: cas -u -l -o f22.o f22.s
+step: cas -u -l -o sf22.o sf22.s
+step: cas -u -l -o f23.o f23.s
+step: cas -u -l -o sf23.o sf23.s
+step: cas -u -l -o f24.o f24.s
+step: cas -u -l -o sf24.o sf24.s
+step: cas -u -l -o f25.o f25.s
+step: cas -u -l -o sf25.o sf25.s
+step: cas -u -l -o f26.o f26.s
+step: cas -u -l -o sf26.o sf26.s
+step: cas -u -l -o f27.o f27.s
+step: cas -u -l -o sf27.o sf27.s
+step: cas -u -l -o f28.o f28.s
+step: cas -u -l -o sf28.o sf28.s
+step: cas -u -l -o f29.o f29.s
+step: cas -u -l -o sf29.o sf29.s
+
+== short-1
+# expr.c opshort, opseg, opoff, gen.c: short segmented addresses
+-- f00.s
+lab:	.word 1
+	.extern ext
+	ld r1,|%1234|
+	nop
+-- sf00.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|%1234|
+	nop
+-- f01.s
+lab:	.word 1
+	.extern ext
+	ld r1,|<<200>>5|
+	nop
+-- sf01.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|<<200>>5|
+	nop
+-- f02.s
+lab:	.word 1
+	.extern ext
+	ld r1,|<<2>>%300|
+	nop
+-- sf02.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|<<2>>%300|
+	nop
+-- f03.s
+lab:	.word 1
+	.extern ext
+	.word ^S 5
+	nop
+-- sf03.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^S 5
+	nop
+-- f04.s
+lab:	.word 1
+	.extern ext
+	.word ^O 70000
+	nop
+-- sf04.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^O 70000
+	nop
+-- f05.s
+lab:	.word 1
+	.extern ext
+	.word ^S (lab - lab)
+	nop
+-- sf05.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^S (lab - lab)
+	nop
+-- f06.s
+lab:	.word 1
+	.extern ext
+	.word ^O (lab - lab)
+	nop
+-- sf06.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^O (lab - lab)
+	nop
+-- f07.s
+lab:	.word 1
+	.extern ext
+	ld r1,|lab - ext|
+	nop
+-- sf07.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|lab - ext|
+	nop
+-- f08.s
+lab:	.word 1
+	.extern ext
+	ld r1,|lab - lab|
+	nop
+-- sf08.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|lab - lab|
+	nop
+-- f09.s
+lab:	.word 1
+	.extern ext
+	.word ^S undef
+	nop
+-- sf09.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^S undef
+	nop
+-- f10.s
+lab:	.word 1
+	.extern ext
+	.word ^O undef
+	nop
+-- sf10.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^O undef
+	nop
+-- f11.s
+lab:	.word 1
+	.extern ext
+	ld r1,|undef|
+	nop
+-- sf11.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|undef|
+	nop
+-- f12.s
+lab:	.word 1
+	.extern ext
+	ld r1,|lab|+5
+	nop
+-- sf12.s
+.seg
+lab:	.word 1
+	.extern ext
+	ld r1,|lab|+5
+	nop
+-- f13.s
+lab:	.word 1
+	.extern ext
+	.word ^S lab * 2
+	nop
+-- sf13.s
+.seg
+lab:	.word 1
+	.extern ext
+	.word ^S lab * 2
+	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+
+== data-0
+# parser.y: data directives with lists, repeats, strings, none
+-- f00.s
+k := 5
+	.byte 1
+x:
+	.byte
+	nop
+-- sf00.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte
+	nop
+-- f01.s
+k := 5
+	.byte 1
+x:
+	.word
+	nop
+-- sf01.s
+.seg
+k := 5
+	.byte 1
+x:
+	.word
+	nop
+-- f02.s
+k := 5
+	.byte 1
+x:
+	.long
+	nop
+-- sf02.s
+.seg
+k := 5
+	.byte 1
+x:
+	.long
+	nop
+-- f03.s
+k := 5
+	.byte 1
+x:
+	.addr
+	nop
+-- sf03.s
+.seg
+k := 5
+	.byte 1
+x:
+	.addr
+	nop
+-- f04.s
+k := 5
+	.byte 1
+x:
+	.byte 1,2,3
+	nop
+-- sf04.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte 1,2,3
+	nop
+-- f05.s
+k := 5
+	.byte 1
+x:
+	.byte "abc"
+	nop
+-- sf05.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte "abc"
+	nop
+-- f06.s
+k := 5
+	.byte 1
+x:
+	.byte 'x"y'
+	nop
+-- sf06.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte 'x"y'
+	nop
+-- f07.s
+k := 5
+	.byte 1
+x:
+	.byte ""
+	nop
+-- sf07.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte ""
+	nop
+-- f08.s
+k := 5
+	.byte 1
+x:
+	.byte 1,"abc",2
+	nop
+-- sf08.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte 1,"abc",2
+	nop
+-- f09.s
+k := 5
+	.byte 1
+x:
+	.byte "abc","de"
+	nop
+-- sf09.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte "abc","de"
+	nop
+-- f10.s
+k := 5
+	.byte 1
+x:
+	.byte 5(1)
+	nop
+-- sf10.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte 5(1)
+	nop
+-- f11.s
+k := 5
+	.byte 1
+x:
+	.byte 5(1), 2(k)
+	nop
+-- sf11.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte 5(1), 2(k)
+	nop
+-- f12.s
+k := 5
+	.byte 1
+x:
+	.byte 2(1),"tail"
+	nop
+-- sf12.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte 2(1),"tail"
+	nop
+-- f13.s
+k := 5
+	.byte 1
+x:
+	.byte 4("z")
+	nop
+-- sf13.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte 4("z")
+	nop
+-- f14.s
+k := 5
+	.byte 1
+x:
+	.even
+	nop
+-- sf14.s
+.seg
+k := 5
+	.byte 1
+x:
+	.even
+	nop
+-- f15.s
+k := 5
+	.byte 1
+x:
+	.odd
+	nop
+-- sf15.s
+.seg
+k := 5
+	.byte 1
+x:
+	.odd
+	nop
+-- f16.s
+k := 5
+	.byte 1
+x:
+	.odd 
+	nop
+-- sf16.s
+.seg
+k := 5
+	.byte 1
+x:
+	.odd 
+	nop
+-- f17.s
+k := 5
+	.byte 1
+x:
+	 .odd
+	nop
+-- sf17.s
+.seg
+k := 5
+	.byte 1
+x:
+	 .odd
+	nop
+-- f18.s
+k := 5
+	.byte 1
+x:
+	.word 3(5),1,2(6)
+	nop
+-- sf18.s
+.seg
+k := 5
+	.byte 1
+x:
+	.word 3(5),1,2(6)
+	nop
+-- f19.s
+k := 5
+	.byte 1
+x:
+	.word 3(5)
+	nop
+-- sf19.s
+.seg
+k := 5
+	.byte 1
+x:
+	.word 3(5)
+	nop
+-- f20.s
+k := 5
+	.byte 1
+x:
+	.long 1,2(3),4
+	nop
+-- sf20.s
+.seg
+k := 5
+	.byte 1
+x:
+	.long 1,2(3),4
+	nop
+-- f21.s
+k := 5
+	.byte 1
+x:
+	.long 2(3)
+	nop
+-- sf21.s
+.seg
+k := 5
+	.byte 1
+x:
+	.long 2(3)
+	nop
+-- f22.s
+k := 5
+	.byte 1
+x:
+	.addr 1,2(3),4
+	nop
+-- sf22.s
+.seg
+k := 5
+	.byte 1
+x:
+	.addr 1,2(3),4
+	nop
+-- f23.s
+k := 5
+	.byte 1
+x:
+	.addr 1,2,3
+	nop
+-- sf23.s
+.seg
+k := 5
+	.byte 1
+x:
+	.addr 1,2,3
+	nop
+-- f24.s
+k := 5
+	.byte 1
+x:
+	.addr 2(3)
+	nop
+-- sf24.s
+.seg
+k := 5
+	.byte 1
+x:
+	.addr 2(3)
+	nop
+-- f25.s
+k := 5
+	.byte 1
+x:
+	.blkb 3
+	nop
+-- sf25.s
+.seg
+k := 5
+	.byte 1
+x:
+	.blkb 3
+	nop
+-- f26.s
+k := 5
+	.byte 1
+x:
+	.blkw 2
+	nop
+-- sf26.s
+.seg
+k := 5
+	.byte 1
+x:
+	.blkw 2
+	nop
+-- f27.s
+k := 5
+	.byte 1
+x:
+	.blkl 2
+	nop
+-- sf27.s
+.seg
+k := 5
+	.byte 1
+x:
+	.blkl 2
+	nop
+-- f28.s
+k := 5
+	.byte 1
+x:
+	.blkb k
+	nop
+-- sf28.s
+.seg
+k := 5
+	.byte 1
+x:
+	.blkb k
+	nop
+-- f29.s
+k := 5
+	.byte 1
+x:
+	.blkw x
+	nop
+-- sf29.s
+.seg
+k := 5
+	.byte 1
+x:
+	.blkw x
+	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+step: cas -u -l -o f15.o f15.s
+step: cas -u -l -o sf15.o sf15.s
+step: cas -u -l -o f16.o f16.s
+step: cas -u -l -o sf16.o sf16.s
+step: cas -u -l -o f17.o f17.s
+step: cas -u -l -o sf17.o sf17.s
+step: cas -u -l -o f18.o f18.s
+step: cas -u -l -o sf18.o sf18.s
+step: cas -u -l -o f19.o f19.s
+step: cas -u -l -o sf19.o sf19.s
+step: cas -u -l -o f20.o f20.s
+step: cas -u -l -o sf20.o sf20.s
+step: cas -u -l -o f21.o f21.s
+step: cas -u -l -o sf21.o sf21.s
+step: cas -u -l -o f22.o f22.s
+step: cas -u -l -o sf22.o sf22.s
+step: cas -u -l -o f23.o f23.s
+step: cas -u -l -o sf23.o sf23.s
+step: cas -u -l -o f24.o f24.s
+step: cas -u -l -o sf24.o sf24.s
+step: cas -u -l -o f25.o f25.s
+step: cas -u -l -o sf25.o sf25.s
+step: cas -u -l -o f26.o f26.s
+step: cas -u -l -o sf26.o sf26.s
+step: cas -u -l -o f27.o f27.s
+step: cas -u -l -o sf27.o sf27.s
+step: cas -u -l -o f28.o f28.s
+step: cas -u -l -o sf28.o sf28.s
+step: cas -u -l -o f29.o f29.s
+step: cas -u -l -o sf29.o sf29.s
+
+== data-1
+# parser.y: data directives with lists, repeats, strings, none
+-- f00.s
+k := 5
+	.byte 1
+x:
+	. = . + 10
+	nop
+-- sf00.s
+.seg
+k := 5
+	.byte 1
+x:
+	. = . + 10
+	nop
+-- f01.s
+k := 5
+	.byte 1
+x:
+	.=.+2
+	nop
+-- sf01.s
+.seg
+k := 5
+	.byte 1
+x:
+	.=.+2
+	nop
+-- f02.s
+k := 5
+	.byte 1
+x:
+	.=100
+	nop
+-- sf02.s
+.seg
+k := 5
+	.byte 1
+x:
+	.=100
+	nop
+-- f03.s
+k := 5
+	.byte 1
+x:
+	.=2
+	nop
+-- sf03.s
+.seg
+k := 5
+	.byte 1
+x:
+	.=2
+	nop
+-- f04.s
+k := 5
+	.byte 1
+x:
+	.= x
+	nop
+-- sf04.s
+.seg
+k := 5
+	.byte 1
+x:
+	.= x
+	nop
+-- f05.s
+k := 5
+	.byte 1
+x:
+	.byte 1.5 
+	nop
+-- sf05.s
+.seg
+k := 5
+	.byte 1
+x:
+	.byte 1.5 
+	nop
+-- f06.s
+k := 5
+	.byte 1
+x:
+	.word 1e5 
+	nop
+-- sf06.s
+.seg
+k := 5
+	.byte 1
+x:
+	.word 1e5 
+	nop
+-- f07.s
+k := 5
+	.byte 1
+x:
+	.long 100000
+	nop
+-- sf07.s
+.seg
+k := 5
+	.byte 1
+x:
+	.long 100000
+	nop
+-- f08.s
+k := 5
+	.byte 1
+x:
+	.word 1 
+	nop
+-- sf08.s
+.seg
+k := 5
+	.byte 1
+x:
+	.word 1 
+	nop
+-- f09.s
+k := 5
+	.byte 1
+x:
+	 .byte 2 
+	nop
+-- sf09.s
+.seg
+k := 5
+	.byte 1
+x:
+	 .byte 2 
+	nop
+-- f10.s
+k := 5
+	.byte 1
+x:
+	 .long 3 
+	nop
+-- sf10.s
+.seg
+k := 5
+	.byte 1
+x:
+	 .long 3 
+	nop
+-- f11.s
+k := 5
+	.byte 1
+x:
+	 .byte 4 
+	nop
+-- sf11.s
+.seg
+k := 5
+	.byte 1
+x:
+	 .byte 4 
+	nop
+-- f12.s
+k := 5
+	.byte 1
+x:
+	 .addr 5
+	nop
+-- sf12.s
+.seg
+k := 5
+	.byte 1
+x:
+	 .addr 5
+	nop
+-- f13.s
+k := 5
+	.byte 1
+x:
+	.odd ; .odd ; .even
+	nop
+-- sf13.s
+.seg
+k := 5
+	.byte 1
+x:
+	.odd ; .odd ; .even
+	nop
+-- f14.s
+k := 5
+	.byte 1
+x:
+	.word 1 ; .byte 2 ; .long 3 ; .byte 4 ; .addr 5
+	nop
+-- sf14.s
+.seg
+k := 5
+	.byte 1
+x:
+	.word 1 ; .byte 2 ; .long 3 ; .byte 4 ; .addr 5
+	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+
+== sections
+# locntr.c: sections, psec, bss, comm, line
+-- f00.s
+	.psec
+	.word 1
+	nop
+-- sf00.s
+.seg
+	.psec
+	.word 1
+	nop
+-- f01.s
+	.psec one
+x1:	.word x1
+	.data
+	.word 2
+	.bss
+xb:	.blkw 3
+	.psec two
+	.code
+	.word x1, xb
+	.psec one
+	.word 3
+	.psec two
+	.data
+	.byte 1
+	nop
+-- sf01.s
+.seg
+	.psec one
+x1:	.word x1
+	.data
+	.word 2
+	.bss
+xb:	.blkw 3
+	.psec two
+	.code
+	.word x1, xb
+	.psec one
+	.word 3
+	.psec two
+	.data
+	.byte 1
+	nop
+-- f02.s
+	.comm 10, ca
+	ld r1,ca
+	nop
+-- sf02.s
+.seg
+	.comm 10, ca
+	ld r1,ca
+	nop
+-- f03.s
+	.comm 10, ca, cb
+	ld r1,ca
+	nop
+-- sf03.s
+.seg
+	.comm 10, ca, cb
+	ld r1,ca
+	nop
+-- f04.s
+	.comm 2 * 4, cc
+	ld r1,cc+2
+	nop
+-- sf04.s
+.seg
+	.comm 2 * 4, cc
+	ld r1,cc+2
+	nop
+-- f05.s
+	.comm x, cc
+x:
+	nop
+-- sf05.s
+.seg
+	.comm x, cc
+x:
+	nop
+-- f06.s
+	.comm 4, x
+x:	nop
+	nop
+-- sf06.s
+.seg
+	.comm 4, x
+x:	nop
+	nop
+-- f07.s
+	.line 5 "file.c"
+	nop
+-- sf07.s
+.seg
+	.line 5 "file.c"
+	nop
+-- f08.s
+	.line 7
+	nop
+-- sf08.s
+.seg
+	.line 7
+	nop
+-- f09.s
+	.extern ea, eb, ec
+	ld ea,r1
+	nop
+-- sf09.s
+.seg
+	.extern ea, eb, ec
+	ld ea,r1
+	nop
+-- f10.s
+	.extern ea
+	ld ea,r1
+	nop
+-- sf10.s
+.seg
+	.extern ea
+	ld ea,r1
+	nop
+-- f11.s
+	.data
+	.code
+	.bss
+	.blkb 1
+	.data
+	.byte 1
+	.code
+	nop
+-- sf11.s
+.seg
+	.data
+	.code
+	.bss
+	.blkb 1
+	.data
+	.byte 1
+	.code
+	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+
+== sections-errors
+# locntr.c, gen.c: names of sections, data in bss, too many
+-- a.s
+	.psec 5
+	.psec +
+	.bss
+	.word 1
+-- b.s
+	.bss
+	.byte 1
+	.long 1
+	nop
+-- c.s
+	.bss
+	.word lab
+	.code
+lab:	.word 1
+	.bss
+	.byte 3
+-- d.s
+	.psec p0
+	.word 0
+	.psec p1
+	.word 1
+	.psec p2
+	.word 2
+	.psec p3
+	.word 3
+	.psec p4
+	.word 4
+	.psec p5
+	.word 5
+	.psec p6
+	.word 6
+	.psec p7
+	.word 7
+	.psec p8
+	.word 8
+	.psec p9
+	.word 9
+	.psec p10
+	.word 10
+	.psec p11
+	.word 11
+	.psec p12
+	.word 12
+	.psec p13
+	.word 13
+	.psec p14
+	.word 14
+	.psec p15
+	.word 15
+	.psec p16
+	.word 16
+	.psec p17
+	.word 17
+	.psec p18
+	.word 18
+	.psec p19
+	.word 19
+	.psec p20
+	.word 20
+	.psec p21
+	.word 21
+	.psec p22
+	.word 22
+	.psec p23
+	.word 23
+	.psec p24
+	.word 24
+	.psec p25
+	.word 25
+	.psec p26
+	.word 26
+	.psec p27
+	.word 27
+	.psec p28
+	.word 28
+	.psec p29
+	.word 29
+	.psec p30
+	.word 30
+	.psec p31
+	.word 31
+	.psec p32
+	.word 32
+	.psec p33
+	.word 33
+	.psec p34
+	.word 34
+	.psec p35
+	.word 35
+	.psec p36
+	.word 36
+	.psec p37
+	.word 37
+	.psec p38
+	.word 38
+	.psec p39
+	.word 39
+	.psec p40
+	.word 40
+	.psec p41
+	.word 41
+	.psec p42
+	.word 42
+	.psec p43
+	.word 43
+	.psec p44
+	.word 44
+	.psec p45
+	.word 45
+	.psec p46
+	.word 46
+	.psec p47
+	.word 47
+	.psec p48
+	.word 48
+	.psec p49
+	.word 49
+	.psec p50
+	.word 50
+	.psec p51
+	.word 51
+	.psec p52
+	.word 52
+	.psec p53
+	.word 53
+	.psec p54
+	.word 54
+	.psec p55
+	.word 55
+	.psec p56
+	.word 56
+	.psec p57
+	.word 57
+	.psec p58
+	.word 58
+	.psec p59
+	.word 59
+	.psec p60
+	.word 60
+	.psec p61
+	.word 61
+	.psec p62
+	.word 62
+	.psec p63
+	.word 63
+	.psec p64
+	.word 64
+	.psec p65
+	.word 65
+	.psec p66
+	.word 66
+	.psec p67
+	.word 67
+	.psec p68
+	.word 68
+	.psec p69
+	.word 69
+	.psec p70
+	.word 70
+	.psec p71
+	.word 71
+	.psec p72
+	.word 72
+	.psec p73
+	.word 73
+	.psec p74
+	.word 74
+	.psec p75
+	.word 75
+	.psec p76
+	.word 76
+	.psec p77
+	.word 77
+	.psec p78
+	.word 78
+	.psec p79
+	.word 79
+	.psec p80
+	.word 80
+	.psec p81
+	.word 81
+	.psec p82
+	.word 82
+	.psec p83
+	.word 83
+	.psec p84
+	.word 84
+	.psec p85
+	.word 85
+	.psec p86
+	.word 86
+	.psec p87
+	.word 87
+	.psec p88
+	.word 88
+	.psec p89
+	.word 89
+	.psec p90
+	.word 90
+	.psec p91
+	.word 91
+	.psec p92
+	.word 92
+	.psec p93
+	.word 93
+	.psec p94
+	.word 94
+	.psec p95
+	.word 95
+	.psec p96
+	.word 96
+	.psec p97
+	.word 97
+	.psec p98
+	.word 98
+	.psec p99
+	.word 99
+	.psec p100
+	.word 100
+	.psec p101
+	.word 101
+	.psec p102
+	.word 102
+	.psec p103
+	.word 103
+	.psec p104
+	.word 104
+	.psec p105
+	.word 105
+	.psec p106
+	.word 106
+	.psec p107
+	.word 107
+	.psec p108
+	.word 108
+	.psec p109
+	.word 109
+	.psec p110
+	.word 110
+	.psec p111
+	.word 111
+	.psec p112
+	.word 112
+	.psec p113
+	.word 113
+	.psec p114
+	.word 114
+	.psec p115
+	.word 115
+	.psec p116
+	.word 116
+	.psec p117
+	.word 117
+	.psec p118
+	.word 118
+	.psec p119
+	.word 119
+	.psec p120
+	.word 120
+	.psec p121
+	.word 121
+	.psec p122
+	.word 122
+	.psec p123
+	.word 123
+	.psec p124
+	.word 124
+	.psec p125
+	.word 125
+	.psec p126
+	.word 126
+	.psec p127
+	.word 127
+	.psec p128
+	.word 128
+	.psec p129
+	.word 129
+	.psec p130
+	.word 130
+	.psec p131
+	.word 131
+	.psec p132
+	.word 132
+	.psec p133
+	.word 133
+	.psec p134
+	.word 134
+	.psec p135
+	.word 135
+	.psec p136
+	.word 136
+	.psec p137
+	.word 137
+	.psec p138
+	.word 138
+	.psec p139
+	.word 139
+-- e.s
+	.blkb 40000
+	.blkb 40000
+	.word 1
+-- f.s
+x:	.word 1
+	.psec x
+	.word 2
+-- case
+step: cas -u -o a.o a.s
+step: cas -u -o b.o b.s
+step: cas -u -o c.o c.s
+step: cas -u -o d.o d.s
+step: cas -u -o e.o e.s
+step: cas -u -o f.o f.s
+
+== symbols-0
+# symbols.c: global and local assignments, aliases, labels, blocks
+-- f00.s
+foo::	nop
+bar:	nop
+g1 ::= 5
+	ld r1,g1
+	nop
+-- sf00.s
+.seg
+foo::	nop
+bar:	nop
+g1 ::= 5
+	ld r1,g1
+	nop
+-- f01.s
+foo::	nop
+bar:	nop
+l1 := 6
+g2 ::= l1 + 1
+	nop
+-- sf01.s
+.seg
+foo::	nop
+bar:	nop
+l1 := 6
+g2 ::= l1 + 1
+	nop
+-- f02.s
+foo::	nop
+bar:	nop
+baz:: bax: bay::	nop
+	nop
+-- sf02.s
+.seg
+foo::	nop
+bar:	nop
+baz:: bax: bay::	nop
+	nop
+-- f03.s
+foo::	nop
+bar:	nop
+l1 := 7
+l1 := 8
+	nop
+-- sf03.s
+.seg
+foo::	nop
+bar:	nop
+l1 := 7
+l1 := 8
+	nop
+-- f04.s
+foo::	nop
+bar:	nop
+adr ::= foo + 2
+	jp adr
+	nop
+-- sf04.s
+.seg
+foo::	nop
+bar:	nop
+adr ::= foo + 2
+	jp adr
+	nop
+-- f05.s
+foo::	nop
+bar:	nop
+adr := foo
+	jp adr
+	nop
+-- sf05.s
+.seg
+foo::	nop
+bar:	nop
+adr := foo
+	jp adr
+	nop
+-- f06.s
+foo::	nop
+bar:	nop
+adr := foo
+	.word adr + 2
+	nop
+-- sf06.s
+.seg
+foo::	nop
+bar:	nop
+adr := foo
+	.word adr + 2
+	nop
+-- f07.s
+foo::	nop
+bar:	nop
+e := ext
+	.extern ext
+	nop
+-- sf07.s
+.seg
+foo::	nop
+bar:	nop
+e := ext
+	.extern ext
+	nop
+-- f08.s
+foo::	nop
+bar:	nop
+	.extern ext
+e := ext + 2
+	.word e
+	nop
+-- sf08.s
+.seg
+foo::	nop
+bar:	nop
+	.extern ext
+e := ext + 2
+	.word e
+	nop
+-- f09.s
+foo::	nop
+bar:	nop
+~l := 5
+	ld r1,#~l
+	nop
+-- sf09.s
+.seg
+foo::	nop
+bar:	nop
+~l := 5
+	ld r1,#~l
+	nop
+-- f10.s
+foo::	nop
+bar:	nop
+?q_1:	nop
+	jr ?q_1
+	nop
+-- sf10.s
+.seg
+foo::	nop
+bar:	nop
+?q_1:	nop
+	jr ?q_1
+	nop
+-- f11.s
+foo::	nop
+bar:	nop
+	{
+~a:	nop
+	jr ~a
+~c := 3
+	ld r1,#~c
+	{
+~a:	nop
+	jr ~a
+~b:	jr ~b
+	}
+~r := r5
+	ld ~r,#1
+	}
+	{
+~a:	jr ~a
+	}
+	nop
+-- sf11.s
+.seg
+foo::	nop
+bar:	nop
+	{
+~a:	nop
+	jr ~a
+~c := 3
+	ld r1,#~c
+	{
+~a:	nop
+	jr ~a
+~b:	jr ~b
+	}
+~r := r5
+	ld ~r,#1
+	}
+	{
+~a:	jr ~a
+	}
+	nop
+-- f12.s
+foo::	nop
+bar:	nop
+l3:	{
+l4:	}
+	nop
+-- sf12.s
+.seg
+foo::	nop
+bar:	nop
+l3:	{
+l4:	}
+	nop
+-- f13.s
+foo::	nop
+bar:	nop
+foo := 3
+	nop
+-- sf13.s
+.seg
+foo::	nop
+bar:	nop
+foo := 3
+	nop
+-- f14.s
+foo::	nop
+bar:	nop
+undef2 := undef
+	nop
+-- sf14.s
+.seg
+foo::	nop
+bar:	nop
+undef2 := undef
+	nop
+-- f15.s
+foo::	nop
+bar:	nop
+x := foo - bar
+	.word x
+	nop
+-- sf15.s
+.seg
+foo::	nop
+bar:	nop
+x := foo - bar
+	.word x
+	nop
+-- f16.s
+foo::	nop
+bar:	nop
+al := ld
+	al r1,r2
+	nop
+-- sf16.s
+.seg
+foo::	nop
+bar:	nop
+al := ld
+	al r1,r2
+	nop
+-- f17.s
+foo::	nop
+bar:	nop
+al := r3
+	ld al,#1
+	nop
+-- sf17.s
+.seg
+foo::	nop
+bar:	nop
+al := r3
+	ld al,#1
+	nop
+-- f18.s
+foo::	nop
+bar:	nop
+al := rr4
+	ldl al,#5
+	nop
+-- sf18.s
+.seg
+foo::	nop
+bar:	nop
+al := rr4
+	ldl al,#5
+	nop
+-- f19.s
+foo::	nop
+bar:	nop
+al := rl1
+	ldb al,#1
+	nop
+-- sf19.s
+.seg
+foo::	nop
+bar:	nop
+al := rl1
+	ldb al,#1
+	nop
+-- f20.s
+foo::	nop
+bar:	nop
+al := rq4
+	extsl al
+	nop
+-- sf20.s
+.seg
+foo::	nop
+bar:	nop
+al := rq4
+	extsl al
+	nop
+-- f21.s
+foo::	nop
+bar:	nop
+al := nz
+	jr al,foo
+	nop
+-- sf21.s
+.seg
+foo::	nop
+bar:	nop
+al := nz
+	jr al,foo
+	nop
+-- f22.s
+foo::	nop
+bar:	nop
+al := flags
+	ldctlb al,rl1
+	nop
+-- sf22.s
+.seg
+foo::	nop
+bar:	nop
+al := flags
+	ldctlb al,rl1
+	nop
+-- f23.s
+foo::	nop
+bar:	nop
+al := .byte
+	al 1,2
+	nop
+-- sf23.s
+.seg
+foo::	nop
+bar:	nop
+al := .byte
+	al 1,2
+	nop
+-- f24.s
+foo::	nop
+bar:	nop
+al := .word
+	al 3
+	nop
+-- sf24.s
+.seg
+foo::	nop
+bar:	nop
+al := .word
+	al 3
+	nop
+-- f25.s
+foo::	nop
+bar:	nop
+al := .long
+	al 3
+	nop
+-- sf25.s
+.seg
+foo::	nop
+bar:	nop
+al := .long
+	al 3
+	nop
+-- f26.s
+foo::	nop
+bar:	nop
+al := .code
+	al
+	nop
+-- sf26.s
+.seg
+foo::	nop
+bar:	nop
+al := .code
+	al
+	nop
+-- f27.s
+foo::	nop
+bar:	nop
+al := .data
+	al
+	nop
+-- sf27.s
+.seg
+foo::	nop
+bar:	nop
+al := .data
+	al
+	nop
+-- f28.s
+foo::	nop
+bar:	nop
+al := .bss
+	al
+	nop
+-- sf28.s
+.seg
+foo::	nop
+bar:	nop
+al := .bss
+	al
+	nop
+-- f29.s
+foo::	nop
+bar:	nop
+al := nvi
+	ei al
+	nop
+-- sf29.s
+.seg
+foo::	nop
+bar:	nop
+al := nvi
+	ei al
+	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+step: cas -u -l -o f15.o f15.s
+step: cas -u -l -o sf15.o sf15.s
+step: cas -u -l -o f16.o f16.s
+step: cas -u -l -o sf16.o sf16.s
+step: cas -u -l -o f17.o f17.s
+step: cas -u -l -o sf17.o sf17.s
+step: cas -u -l -o f18.o f18.s
+step: cas -u -l -o sf18.o sf18.s
+step: cas -u -l -o f19.o f19.s
+step: cas -u -l -o sf19.o sf19.s
+step: cas -u -l -o f20.o f20.s
+step: cas -u -l -o sf20.o sf20.s
+step: cas -u -l -o f21.o f21.s
+step: cas -u -l -o sf21.o sf21.s
+step: cas -u -l -o f22.o f22.s
+step: cas -u -l -o sf22.o sf22.s
+step: cas -u -l -o f23.o f23.s
+step: cas -u -l -o sf23.o sf23.s
+step: cas -u -l -o f24.o f24.s
+step: cas -u -l -o sf24.o sf24.s
+step: cas -u -l -o f25.o f25.s
+step: cas -u -l -o sf25.o sf25.s
+step: cas -u -l -o f26.o f26.s
+step: cas -u -l -o sf26.o sf26.s
+step: cas -u -l -o f27.o f27.s
+step: cas -u -l -o sf27.o sf27.s
+step: cas -u -l -o f28.o f28.s
+step: cas -u -l -o sf28.o sf28.s
+step: cas -u -l -o f29.o f29.s
+step: cas -u -l -o sf29.o sf29.s
+
+== symbols-1
+# symbols.c: global and local assignments, aliases, labels, blocks
+-- f00.s
+foo::	nop
+bar:	nop
+al := fcw
+	ldctl r1,al
+	nop
+-- sf00.s
+.seg
+foo::	nop
+bar:	nop
+al := fcw
+	ldctl r1,al
+	nop
+-- f01.s
+foo::	nop
+bar:	nop
+al := .even
+	al
+	nop
+-- sf01.s
+.seg
+foo::	nop
+bar:	nop
+al := .even
+	al
+	nop
+-- f02.s
+foo::	nop
+bar:	nop
+al := .odd
+	al
+	nop
+-- sf02.s
+.seg
+foo::	nop
+bar:	nop
+al := .odd
+	al
+	nop
+-- f03.s
+foo::	nop
+bar:	nop
+al := .comm
+	al 5,x
+	nop
+-- sf03.s
+.seg
+foo::	nop
+bar:	nop
+al := .comm
+	al 5,x
+	nop
+-- f04.s
+foo::	nop
+bar:	nop
+al := .extern
+	al x
+	nop
+-- sf04.s
+.seg
+foo::	nop
+bar:	nop
+al := .extern
+	al x
+	nop
+-- f05.s
+foo::	nop
+bar:	nop
+al := .blkb
+	al 3
+	nop
+-- sf05.s
+.seg
+foo::	nop
+bar:	nop
+al := .blkb
+	al 3
+	nop
+-- f06.s
+foo::	nop
+bar:	nop
+al := .blkw
+	al 3
+	nop
+-- sf06.s
+.seg
+foo::	nop
+bar:	nop
+al := .blkw
+	al 3
+	nop
+-- f07.s
+foo::	nop
+bar:	nop
+al := .blkl
+	al 3
+	nop
+-- sf07.s
+.seg
+foo::	nop
+bar:	nop
+al := .blkl
+	al 3
+	nop
+-- f08.s
+foo::	nop
+bar:	nop
+al := .seg
+	al
+	nop
+-- sf08.s
+.seg
+foo::	nop
+bar:	nop
+al := .seg
+	al
+	nop
+-- f09.s
+foo::	nop
+bar:	nop
+al := .nonseg
+	al
+	nop
+-- sf09.s
+.seg
+foo::	nop
+bar:	nop
+al := .nonseg
+	al
+	nop
+-- f10.s
+foo::	nop
+bar:	nop
+al := fs1
+	fadd fs0,al
+	nop
+-- sf10.s
+.seg
+foo::	nop
+bar:	nop
+al := fs1
+	fadd fs0,al
+	nop
+-- f11.s
+foo::	nop
+bar:	nop
+al := inv
+	fsetflg al
+	nop
+-- sf11.s
+.seg
+foo::	nop
+bar:	nop
+al := inv
+	fsetflg al
+	nop
+-- f12.s
+foo::	nop
+bar:	nop
+al := rn
+	fsetmode al
+	nop
+-- sf12.s
+.seg
+foo::	nop
+bar:	nop
+al := rn
+	fsetmode al
+	nop
+-- f13.s
+foo::	nop
+bar:	nop
+al := fadd
+	al fs0,fs1
+	nop
+-- sf13.s
+.seg
+foo::	nop
+bar:	nop
+al := fadd
+	al fs0,fs1
+	nop
+-- f14.s
+foo::	nop
+bar:	nop
+al := .psec
+	al x
+	nop
+-- sf14.s
+.seg
+foo::	nop
+bar:	nop
+al := .psec
+	al x
+	nop
+-- f15.s
+foo::	nop
+bar:	nop
+al := jpr
+	al foo
+	nop
+-- sf15.s
+.seg
+foo::	nop
+bar:	nop
+al := jpr
+	al foo
+	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+step: cas -u -l -o f14.o f14.s
+step: cas -u -l -o sf14.o sf14.s
+step: cas -u -l -o f15.o f15.s
+step: cas -u -l -o sf15.o sf15.s
+
+== symbols-files
+# main.c: the files of the symbols, the relocation, the listing
+-- a.s
+foo::	nop
+	.extern ext
+l1 := 5
+	ld r1,ext
+	jp foo
+-- b.s
+a::	jp b
+-- case
+step: cas -u -l -m -t -r -o a.o a.s
+step: cas -o a.o a.s
+step: cas -u -m -o b.o b.s
+step: cas -m -t -r b.s
+
+== symbols-errors
+# symbols.c, ssymtab.c: symbols defined twice, undefined, names of operations
+-- a.s
+foo:	nop
+foo:	nop
+ld := 5
+ld:	nop
+r1 := 3
+x := undef
+foo := 3
+foo ::= foo
+ld ::= 4
+y := foo + foo
+	.extern foo
+z := z
+.=undef
+.= foo
+. = . - 100
+-- b.s
+	jr nowhere
+	ld r1,nowhere2
+	{
+~a:	nop
+	}
+	jr ~a
+-- c.s
+	}
+	nop
+-- d.s
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	{
+	nop
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+	}
+-- e.s
+	{
+	nop
+-- f.s
+a := b
+b := a
+	ld r1,a
+	.extern c
+c:	nop
+c := 1
+	.comm 4, d
+d:	nop
+	.comm 4, d
+	.comm 8, d
+-- case
+step: cas -u -o a.o a.s
+step: cas -u -o b.o b.s
+step: cas -u -o c.o c.s
+step: cas -u -o d.o d.s
+step: cas -u -o e.o e.s
+step: cas -u -o f.o f.s
+step: cas -o b.o b.s
+
+== stab
+# ofile.c: the stab directives; their fields must be constants
+-- f00.s
+lab:	nop
+	.stabn %24, 0, 5, "x:F1"
+	nop
+-- sf00.s
+.seg
+lab:	nop
+	.stabn %24, 0, 5, "x:F1"
+	nop
+-- f01.s
+lab:	nop
+	.stabr %44, 1, "reg:r1"
+	nop
+-- sf01.s
+.seg
+lab:	nop
+	.stabr %44, 1, "reg:r1"
+	nop
+-- f02.s
+lab:	nop
+	.stabp %64, 0, 1, lab, "name.c"
+	nop
+-- sf02.s
+.seg
+lab:	nop
+	.stabp %64, 0, 1, lab, "name.c"
+	nop
+-- f03.s
+lab:	nop
+	.stabp %20, 0, 2, 5, "c:G1"
+	nop
+-- sf03.s
+.seg
+lab:	nop
+	.stabp %20, 0, 2, 5, "c:G1"
+	nop
+-- f04.s
+lab:	nop
+	.stabl 10
+	nop
+-- sf04.s
+.seg
+lab:	nop
+	.stabl 10
+	nop
+-- f05.s
+lab:	nop
+	.stabn 1+1, 2, 3, "averylongnameofastab"
+	nop
+-- sf05.s
+.seg
+lab:	nop
+	.stabn 1+1, 2, 3, "averylongnameofastab"
+	nop
+-- f06.s
+lab:	nop
+	.stabn lab, 0, 5, "x"
+	nop
+-- sf06.s
+.seg
+lab:	nop
+	.stabn lab, 0, 5, "x"
+	nop
+-- f07.s
+lab:	nop
+	.stabn 1, lab, 5, "x"
+	nop
+-- sf07.s
+.seg
+lab:	nop
+	.stabn 1, lab, 5, "x"
+	nop
+-- f08.s
+lab:	nop
+	.stabn 1, 0, lab, "x"
+	nop
+-- sf08.s
+.seg
+lab:	nop
+	.stabn 1, 0, lab, "x"
+	nop
+-- f09.s
+lab:	nop
+	.stabr lab, 1, "x"
+	nop
+-- sf09.s
+.seg
+lab:	nop
+	.stabr lab, 1, "x"
+	nop
+-- f10.s
+lab:	nop
+	.stabr 1, lab, "x"
+	nop
+-- sf10.s
+.seg
+lab:	nop
+	.stabr 1, lab, "x"
+	nop
+-- f11.s
+lab:	nop
+	.stabp lab, 0, 1, lab, "x"
+	nop
+-- sf11.s
+.seg
+lab:	nop
+	.stabp lab, 0, 1, lab, "x"
+	nop
+-- f12.s
+lab:	nop
+	.stabp 1, lab, 1, lab, "x"
+	nop
+-- sf12.s
+.seg
+lab:	nop
+	.stabp 1, lab, 1, lab, "x"
+	nop
+-- f13.s
+lab:	nop
+	.stabp 1, 0, lab, lab, "x"
+	nop
+-- sf13.s
+.seg
+lab:	nop
+	.stabp 1, 0, lab, lab, "x"
+	nop
+-- case
+step: cas -u -l -o f00.o f00.s
+step: cas -u -l -o sf00.o sf00.s
+step: cas -u -l -o f01.o f01.s
+step: cas -u -l -o sf01.o sf01.s
+step: cas -u -l -o f02.o f02.s
+step: cas -u -l -o sf02.o sf02.s
+step: cas -u -l -o f03.o f03.s
+step: cas -u -l -o sf03.o sf03.s
+step: cas -u -l -o f04.o f04.s
+step: cas -u -l -o sf04.o sf04.s
+step: cas -u -l -o f05.o f05.s
+step: cas -u -l -o sf05.o sf05.s
+step: cas -u -l -o f06.o f06.s
+step: cas -u -l -o sf06.o sf06.s
+step: cas -u -l -o f07.o f07.s
+step: cas -u -l -o sf07.o sf07.s
+step: cas -u -l -o f08.o f08.s
+step: cas -u -l -o sf08.o sf08.s
+step: cas -u -l -o f09.o f09.s
+step: cas -u -l -o sf09.o sf09.s
+step: cas -u -l -o f10.o f10.s
+step: cas -u -l -o sf10.o sf10.s
+step: cas -u -l -o f11.o f11.s
+step: cas -u -l -o sf11.o sf11.s
+step: cas -u -l -o f12.o f12.s
+step: cas -u -l -o sf12.o sf12.s
+step: cas -u -l -o f13.o f13.s
+step: cas -u -l -o sf13.o sf13.s
+
+== stab-files
+# ofile.c: stabs with the files of the options
+-- a.s
+lab:	nop
+	.stabl 10
+	nop
+	.stabl 11
+	nop
+-- case
+step: cas -u -l -t -m -r -o a.o a.s
+
+== syntax-1
+# parser.y yyerror: one error in each line
+-- a.s
+lab:	nop
+	.word 1 2
+	.line x
+	jpr
+	jpr +
+	callr
+	ld r1,
+	ld r1,+
+	fadd fs0,
+	ld r1,5(
+	ld r1,5(x
+	ld r1,5(r2
+	ld r1,5(r2,
+	ld r1,r2(
+	ld r1,r2(5)
+	ld r1,r2(#
+	ld r1,r2(#+)
+	ld r1,r2(#5
+	ld r1,r2(r3
+	ld r1,rr2(
+	ld r1,rr2(#
+	ld r1,rr2(#5
+	ld r1,rr2(r3
+	ld r1,#
+	ld r1,#+
+	ld r1,@
+	ld r1,@5
+	ld r1,@r0
+	.extern
+	.extern 5
+	.extern a,
+	.extern a,5
+	.comm
+	.comm 5
+	.comm 5,
+	.comm 5,x1,
+	.comm 5,x1,6
+	.blkb +
+	.blkw +
+	.blkl +
+	.blkb lab
+	.blkw lab
+	.blkl lab
+	nop
+-- case
+step: cas -u -o a.o a.s
+
+== syntax-2
+# parser.y yyerror: one error in each line
+-- a.s
+lab:	nop
+	.stabn  +
+	.stabn 1 r1
+	.stabn 1, +
+	.stabn 1,2 r1
+	.stabn 1,2, +
+	.stabn 1,2,3 r1
+	.stabn 1,2,3, 5
+	.stabr  +
+	.stabr 1 r1
+	.stabr 1, +
+	.stabr 1,2 r1
+	.stabr 1,2, 5
+	.stabp  +
+	.stabp 1 r1
+	.stabp 1, +
+	.stabp 1,2 r1
+	.stabp 1,2, +
+	.stabp 1,2,3 r1
+	.stabp 1,2,3, +
+	.stabp 1,2,3,4 r1
+	.stabp 1,2,3,4, 5
+	.stabl
+	.stabl x
+	nop
+-- case
+step: cas -u -o a.o a.s
+
+== syntax-3
+# parser.y yyerror: one error in each line
+-- a.s
+lab:	nop
+	.byte 1, 
+	.byte 1,+
+	.byte 2(
+	.byte 2(+)
+	.byte 2(1
+	.byte 2(1,
+	.word 1, 
+	.word 1,+
+	.word 2(
+	.word 2(+)
+	.word 2(1
+	.word 2(1,
+	.long 1, 
+	.long 1,+
+	.long 2(
+	.long 2(+)
+	.long 2(1
+	.long 2(1,
+	.addr 1, 
+	.addr 1,+
+	.addr 2(
+	.addr 2(+)
+	.addr 2(1
+	.addr 2(1,
+	nop
+-- case
+step: cas -u -o a.o a.s
+
+== syntax-4
+# parser.y yyerror: one error in each line
+-- a.s
+lab:	nop
+x ::= 
+x ::= +
+x := 
+x := +
+x 5
+x
+. 5
+. =
+. = +
+	.word |
+	.word |5
+	.word |5 r1
+	.word ^S
+	.word ^S +
+	.word ^O
+	.word 1 +
+	.word 1 -
+	.word 1 ^<
+	.word 1 ^>
+	.word 1 ^&
+	.word 1 ^|
+	.word 1 ^X
+	.word 1 *
+	.word 1 /
+	.word -
+	.word +
+	.word - r1
+	.word + r1
+	.word <<
+	.word <<x
+	.word <<1
+	.word <<1 5
+	.word <<1>>
+	.word <<1>>x
+	.word (
+	.word (+
+	.word (1
+	.word (1 5
+) nop
+5
+, nop
+nop nop
+	nop
+-- case
+step: cas -u -o a.o a.s
+
+== tokens
+# scanner.c: comments, numbers, names, case, invalid tokens, unknown keywords
+-- a.s
+// a comment
+/* one */ nop /* two
+lines * of * it */	nop
+	LD R1,#%fF // end
+	Ld r1,#%(2)1010
+	ldB RL1,#%(8)17 ; nop
+
+
+;;	nop
+?x:	.word 10, 007, %0
+_under_1:
+	.long 4294967295
+	ld	r1 , # 5
+-- b.s
+	ld r1,#%(2)3 
+	ld r1,#%(3)1 
+	ld r1,#%g 
+	ld r1,#%(2 
+	nop $ x 
+	nop ! 
+	.nokey 5
+	.foo
+	ld r1,#1.5 
+	ld r1,#1e5 
+	ld r1,#1.5e+3 
+	ld r1,#.5 
+	ld r1,#2e+ 
+	~5 
+	nop : 
+	^Z 5 
+	nop 
+-- c.s
+averyveryverylongnameofalabel:	nop
+averyveryverylongnameofalabe2:	nop
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:	nop 
+	.byte "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+-- case
+step: cas -u -l -o a.o a.s
+step: cas -u -o b.o b.s
+step: cas -u -l -o c.o c.s
+
+== values
+# assemble.c: operands too large, odd registers, combinations
+-- a.s
+	ldb rl1,#300
+	ldk r1,#16
+	ldk r1,#-1
+	inc r1,#17
+	inc r1,#0
+	bit r1,#16
+	sll r1,#17
+	sra r1,#-1
+	sc #256
+	ldb rl0,#-200
+	ld r1,#70000
+	add r1,#-40000
+	ld r1,r2(#70000)
+	.byte 300, -129, 255
+	.word 70000, -32769, 65535
+	bitb rl1,#8
+	out #5,r1
+	calr .+10000
+	djnz r1,.-600
+	djnz r1,.+4
+	jr .+1
+	ldm r1,@r2,#17
+	ldm r1,@r2,#0
+-- b.s
+	ld r1
+	ld r1,r2,r3
+	ld @r1,@r2
+	add @r1,r2
+	ldb r1,r2
+	ldl r1,r2
+	ldl rr1,r2
+	nop r1
+	jp r1
+	jr @r1
+	bitb rr2,#1
+	ldctl r1,r2
+	div r1,r2
+	push r1,r2
+	ldir r1,r2,r3
+	calr ext
+	.extern ext
+	ei nvi,r1
+	call #5
+	mult r2,r3
+	jpr r1
+	jpr a,b
+	callr nz,@r1
+	jpr nz,lab - 5
+lab:	nop
+-- c.s
+lab:	nop
+	jr lab(r1)
+	calr 5
+	jr ext
+	.extern ext
+	djnz r1,ext
+	ldr r1,ext
+	ldar r1,lab
+	ldr r1,lab+5
+	jr d1
+	.data
+d1:	.word 1
+-- case
+step: cas -u -l -o a.o a.s
+step: cas -u -o b.o b.s
+step: cas -u -o c.o c.s
+
+== float
+# parser.y fpspec: flags and modes of the floating point operations
+-- a.s
+	fadd fs0,fs1
+	fldctl fflags,r1
+	fsetflg inv
+	fresflg inv,ovfl,unfl
+	fsetmode rn
+	fresmode rz
+	fsetmode rn,aff
+	fsetmode rn,rz
+	fsetmode aff,proj,rm
+	fsetmode rn,
+	fsetflg inv,
+	fsetmode rn,5
+	fsetflg ,
+-- case
+step: cas -u -o a.o a.s
+
+== jpr
+# jpr.c: jpr and callr with constants, conditions, chains over sections
+-- a.s
+	jpr 5
+	callr 6
+	jpr nz,%100
+lab:	jpr lab
+	jpr z,far
+	callr far
+	.blkw 100
+	jpr c,lab
+	.blkw 3000
+far:	jpr lab
+	callr lab
+	jpr ext
+	callr ext
+	.extern ext
+	jpr @r1
+	jpr d1
+	.data
+d1:	.word 1
+-- b.s
+.seg
+lab:	jpr lab
+	jpr z,far
+	callr far
+	.blkw 3000
+far:	jpr lab
+	callr |lab|
+	jpr |lab|
+	jpr ext
+	callr ext
+	.extern ext
+	jpr nz,@rr2
+-- case
+step: cas -u -l -o a.o a.s
+step: cas -u -l -o b.o b.s
+
+== listing
+# listing.c: long lines of code, several statements in a line, comments of several lines, empty lines
+-- a.s
+	.byte 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+	nop ; nop ; nop ; nop ; nop ; nop
+/* a
+b
+c */	nop
+
+
+	.word 1,2,3,4,5,6,7,8,9
+	.long 1,2,3,4
+	.blkb 3
+l:	.word l,l,l,l
+	ldl rr2,#12345678
+// end
+	nop
+
+
+-- b.s
+.seg
+	.byte 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+	nop ; nop ; nop ; nop ; nop ; nop
+/* a
+b
+c */	nop
+
+
+	.word 1,2,3,4,5,6,7,8,9
+	.long 1,2,3,4
+	.blkb 3
+l:	.word l,l,l,l
+	ldl rr2,#12345678
+// end
+	nop
+
+
+-- case
+step: cas -u -l -o a.o a.s
+step: cas -u -l -o b.o b.s
+
+== stdin
+# main.c: the source from the standard input, the names of the files of the options; options that do not exist, files that cannot be made
+-- a.s
+lab:	ld r1,lab
+	.extern x
+	call x
+-- case
+step: sh -c 'cas -u < a.s'
+step: sh -c 'cas -u -l -t -m -r -i < a.s; ls *.out; cat list.out'
+step: sh -c 'cas -u -v -o x.o < a.s'
+step: sh -c 'cas -^ -u < a.s'
+step: cas -q a.s
+step: cas -
+step: cas nofile.s
+step: cas -l nofile.s
+step: cas -u -o nodir/a.o a.s
+step: cas -u -v a.s
+step: cas -u a.s a.s
+
+== files-ro
+# main.c: the files of the options in a directory that takes none
+-- d/a.s
+	nop
+-- case
+host: chmod 555 d
+step: cas -u -l -o a.o d/a.s
+step: cas -u -t -o a.o d/a.s
+step: cas -u -m -o a.o d/a.s
+step: cas -u -r -o a.o d/a.s
+step: cas -u -i -o a.o d/a.s
+host: chmod 755 d
+
+== space
+# main.c, ofile.c, gen.c: no room for the files
+-- a.s
+	.blkb 20000
+	.word 1
+-- b.s
+	.word 0,lab0
+lab0:	nop
+	.word 1,lab1
+lab1:	nop
+	.word 2,lab2
+lab2:	nop
+	.word 3,lab3
+lab3:	nop
+	.word 4,lab4
+lab4:	nop
+	.word 5,lab5
+lab5:	nop
+	.word 6,lab6
+lab6:	nop
+	.word 7,lab7
+lab7:	nop
+	.word 8,lab8
+lab8:	nop
+	.word 9,lab9
+lab9:	nop
+	.word 10,lab10
+lab10:	nop
+	.word 11,lab11
+lab11:	nop
+	.word 12,lab12
+lab12:	nop
+	.word 13,lab13
+lab13:	nop
+	.word 14,lab14
+lab14:	nop
+	.word 15,lab15
+lab15:	nop
+	.word 16,lab16
+lab16:	nop
+	.word 17,lab17
+lab17:	nop
+	.word 18,lab18
+lab18:	nop
+	.word 19,lab19
+lab19:	nop
+	.word 20,lab20
+lab20:	nop
+	.word 21,lab21
+lab21:	nop
+	.word 22,lab22
+lab22:	nop
+	.word 23,lab23
+lab23:	nop
+	.word 24,lab24
+lab24:	nop
+	.word 25,lab25
+lab25:	nop
+	.word 26,lab26
+lab26:	nop
+	.word 27,lab27
+lab27:	nop
+	.word 28,lab28
+lab28:	nop
+	.word 29,lab29
+lab29:	nop
+	.word 30,lab30
+lab30:	nop
+	.word 31,lab31
+lab31:	nop
+	.word 32,lab32
+lab32:	nop
+	.word 33,lab33
+lab33:	nop
+	.word 34,lab34
+lab34:	nop
+	.word 35,lab35
+lab35:	nop
+	.word 36,lab36
+lab36:	nop
+	.word 37,lab37
+lab37:	nop
+	.word 38,lab38
+lab38:	nop
+	.word 39,lab39
+lab39:	nop
+	.word 40,lab40
+lab40:	nop
+	.word 41,lab41
+lab41:	nop
+	.word 42,lab42
+lab42:	nop
+	.word 43,lab43
+lab43:	nop
+	.word 44,lab44
+lab44:	nop
+	.word 45,lab45
+lab45:	nop
+	.word 46,lab46
+lab46:	nop
+	.word 47,lab47
+lab47:	nop
+	.word 48,lab48
+lab48:	nop
+	.word 49,lab49
+lab49:	nop
+	.word 50,lab50
+lab50:	nop
+	.word 51,lab51
+lab51:	nop
+	.word 52,lab52
+lab52:	nop
+	.word 53,lab53
+lab53:	nop
+	.word 54,lab54
+lab54:	nop
+	.word 55,lab55
+lab55:	nop
+	.word 56,lab56
+lab56:	nop
+	.word 57,lab57
+lab57:	nop
+	.word 58,lab58
+lab58:	nop
+	.word 59,lab59
+lab59:	nop
+	.word 60,lab60
+lab60:	nop
+	.word 61,lab61
+lab61:	nop
+	.word 62,lab62
+lab62:	nop
+	.word 63,lab63
+lab63:	nop
+	.word 64,lab64
+lab64:	nop
+	.word 65,lab65
+lab65:	nop
+	.word 66,lab66
+lab66:	nop
+	.word 67,lab67
+lab67:	nop
+	.word 68,lab68
+lab68:	nop
+	.word 69,lab69
+lab69:	nop
+	.word 70,lab70
+lab70:	nop
+	.word 71,lab71
+lab71:	nop
+	.word 72,lab72
+lab72:	nop
+	.word 73,lab73
+lab73:	nop
+	.word 74,lab74
+lab74:	nop
+	.word 75,lab75
+lab75:	nop
+	.word 76,lab76
+lab76:	nop
+	.word 77,lab77
+lab77:	nop
+	.word 78,lab78
+lab78:	nop
+	.word 79,lab79
+lab79:	nop
+	.word 80,lab80
+lab80:	nop
+	.word 81,lab81
+lab81:	nop
+	.word 82,lab82
+lab82:	nop
+	.word 83,lab83
+lab83:	nop
+	.word 84,lab84
+lab84:	nop
+	.word 85,lab85
+lab85:	nop
+	.word 86,lab86
+lab86:	nop
+	.word 87,lab87
+lab87:	nop
+	.word 88,lab88
+lab88:	nop
+	.word 89,lab89
+lab89:	nop
+	.word 90,lab90
+lab90:	nop
+	.word 91,lab91
+lab91:	nop
+	.word 92,lab92
+lab92:	nop
+	.word 93,lab93
+lab93:	nop
+	.word 94,lab94
+lab94:	nop
+	.word 95,lab95
+lab95:	nop
+	.word 96,lab96
+lab96:	nop
+	.word 97,lab97
+lab97:	nop
+	.word 98,lab98
+lab98:	nop
+	.word 99,lab99
+lab99:	nop
+	.word 100,lab100
+lab100:	nop
+	.word 101,lab101
+lab101:	nop
+	.word 102,lab102
+lab102:	nop
+	.word 103,lab103
+lab103:	nop
+	.word 104,lab104
+lab104:	nop
+	.word 105,lab105
+lab105:	nop
+	.word 106,lab106
+lab106:	nop
+	.word 107,lab107
+lab107:	nop
+	.word 108,lab108
+lab108:	nop
+	.word 109,lab109
+lab109:	nop
+	.word 110,lab110
+lab110:	nop
+	.word 111,lab111
+lab111:	nop
+	.word 112,lab112
+lab112:	nop
+	.word 113,lab113
+lab113:	nop
+	.word 114,lab114
+lab114:	nop
+	.word 115,lab115
+lab115:	nop
+	.word 116,lab116
+lab116:	nop
+	.word 117,lab117
+lab117:	nop
+	.word 118,lab118
+lab118:	nop
+	.word 119,lab119
+lab119:	nop
+	.word 120,lab120
+lab120:	nop
+	.word 121,lab121
+lab121:	nop
+	.word 122,lab122
+lab122:	nop
+	.word 123,lab123
+lab123:	nop
+	.word 124,lab124
+lab124:	nop
+	.word 125,lab125
+lab125:	nop
+	.word 126,lab126
+lab126:	nop
+	.word 127,lab127
+lab127:	nop
+	.word 128,lab128
+lab128:	nop
+	.word 129,lab129
+lab129:	nop
+	.word 130,lab130
+lab130:	nop
+	.word 131,lab131
+lab131:	nop
+	.word 132,lab132
+lab132:	nop
+	.word 133,lab133
+lab133:	nop
+	.word 134,lab134
+lab134:	nop
+	.word 135,lab135
+lab135:	nop
+	.word 136,lab136
+lab136:	nop
+	.word 137,lab137
+lab137:	nop
+	.word 138,lab138
+lab138:	nop
+	.word 139,lab139
+lab139:	nop
+	.word 140,lab140
+lab140:	nop
+	.word 141,lab141
+lab141:	nop
+	.word 142,lab142
+lab142:	nop
+	.word 143,lab143
+lab143:	nop
+	.word 144,lab144
+lab144:	nop
+	.word 145,lab145
+lab145:	nop
+	.word 146,lab146
+lab146:	nop
+	.word 147,lab147
+lab147:	nop
+	.word 148,lab148
+lab148:	nop
+	.word 149,lab149
+lab149:	nop
+	.word 150,lab150
+lab150:	nop
+	.word 151,lab151
+lab151:	nop
+	.word 152,lab152
+lab152:	nop
+	.word 153,lab153
+lab153:	nop
+	.word 154,lab154
+lab154:	nop
+	.word 155,lab155
+lab155:	nop
+	.word 156,lab156
+lab156:	nop
+	.word 157,lab157
+lab157:	nop
+	.word 158,lab158
+lab158:	nop
+	.word 159,lab159
+lab159:	nop
+	.word 160,lab160
+lab160:	nop
+	.word 161,lab161
+lab161:	nop
+	.word 162,lab162
+lab162:	nop
+	.word 163,lab163
+lab163:	nop
+	.word 164,lab164
+lab164:	nop
+	.word 165,lab165
+lab165:	nop
+	.word 166,lab166
+lab166:	nop
+	.word 167,lab167
+lab167:	nop
+	.word 168,lab168
+lab168:	nop
+	.word 169,lab169
+lab169:	nop
+	.word 170,lab170
+lab170:	nop
+	.word 171,lab171
+lab171:	nop
+	.word 172,lab172
+lab172:	nop
+	.word 173,lab173
+lab173:	nop
+	.word 174,lab174
+lab174:	nop
+	.word 175,lab175
+lab175:	nop
+	.word 176,lab176
+lab176:	nop
+	.word 177,lab177
+lab177:	nop
+	.word 178,lab178
+lab178:	nop
+	.word 179,lab179
+lab179:	nop
+	.word 180,lab180
+lab180:	nop
+	.word 181,lab181
+lab181:	nop
+	.word 182,lab182
+lab182:	nop
+	.word 183,lab183
+lab183:	nop
+	.word 184,lab184
+lab184:	nop
+	.word 185,lab185
+lab185:	nop
+	.word 186,lab186
+lab186:	nop
+	.word 187,lab187
+lab187:	nop
+	.word 188,lab188
+lab188:	nop
+	.word 189,lab189
+lab189:	nop
+	.word 190,lab190
+lab190:	nop
+	.word 191,lab191
+lab191:	nop
+	.word 192,lab192
+lab192:	nop
+	.word 193,lab193
+lab193:	nop
+	.word 194,lab194
+lab194:	nop
+	.word 195,lab195
+lab195:	nop
+	.word 196,lab196
+lab196:	nop
+	.word 197,lab197
+lab197:	nop
+	.word 198,lab198
+lab198:	nop
+	.word 199,lab199
+lab199:	nop
+	.word 200,lab200
+lab200:	nop
+	.word 201,lab201
+lab201:	nop
+	.word 202,lab202
+lab202:	nop
+	.word 203,lab203
+lab203:	nop
+	.word 204,lab204
+lab204:	nop
+	.word 205,lab205
+lab205:	nop
+	.word 206,lab206
+lab206:	nop
+	.word 207,lab207
+lab207:	nop
+	.word 208,lab208
+lab208:	nop
+	.word 209,lab209
+lab209:	nop
+	.word 210,lab210
+lab210:	nop
+	.word 211,lab211
+lab211:	nop
+	.word 212,lab212
+lab212:	nop
+	.word 213,lab213
+lab213:	nop
+	.word 214,lab214
+lab214:	nop
+	.word 215,lab215
+lab215:	nop
+	.word 216,lab216
+lab216:	nop
+	.word 217,lab217
+lab217:	nop
+	.word 218,lab218
+lab218:	nop
+	.word 219,lab219
+lab219:	nop
+	.word 220,lab220
+lab220:	nop
+	.word 221,lab221
+lab221:	nop
+	.word 222,lab222
+lab222:	nop
+	.word 223,lab223
+lab223:	nop
+	.word 224,lab224
+lab224:	nop
+	.word 225,lab225
+lab225:	nop
+	.word 226,lab226
+lab226:	nop
+	.word 227,lab227
+lab227:	nop
+	.word 228,lab228
+lab228:	nop
+	.word 229,lab229
+lab229:	nop
+	.word 230,lab230
+lab230:	nop
+	.word 231,lab231
+lab231:	nop
+	.word 232,lab232
+lab232:	nop
+	.word 233,lab233
+lab233:	nop
+	.word 234,lab234
+lab234:	nop
+	.word 235,lab235
+lab235:	nop
+	.word 236,lab236
+lab236:	nop
+	.word 237,lab237
+lab237:	nop
+	.word 238,lab238
+lab238:	nop
+	.word 239,lab239
+lab239:	nop
+	.word 240,lab240
+lab240:	nop
+	.word 241,lab241
+lab241:	nop
+	.word 242,lab242
+lab242:	nop
+	.word 243,lab243
+lab243:	nop
+	.word 244,lab244
+lab244:	nop
+	.word 245,lab245
+lab245:	nop
+	.word 246,lab246
+lab246:	nop
+	.word 247,lab247
+lab247:	nop
+	.word 248,lab248
+lab248:	nop
+	.word 249,lab249
+lab249:	nop
+	.word 250,lab250
+lab250:	nop
+	.word 251,lab251
+lab251:	nop
+	.word 252,lab252
+lab252:	nop
+	.word 253,lab253
+lab253:	nop
+	.word 254,lab254
+lab254:	nop
+	.word 255,lab255
+lab255:	nop
+	.word 256,lab256
+lab256:	nop
+	.word 257,lab257
+lab257:	nop
+	.word 258,lab258
+lab258:	nop
+	.word 259,lab259
+lab259:	nop
+	.word 260,lab260
+lab260:	nop
+	.word 261,lab261
+lab261:	nop
+	.word 262,lab262
+lab262:	nop
+	.word 263,lab263
+lab263:	nop
+	.word 264,lab264
+lab264:	nop
+	.word 265,lab265
+lab265:	nop
+	.word 266,lab266
+lab266:	nop
+	.word 267,lab267
+lab267:	nop
+	.word 268,lab268
+lab268:	nop
+	.word 269,lab269
+lab269:	nop
+	.word 270,lab270
+lab270:	nop
+	.word 271,lab271
+lab271:	nop
+	.word 272,lab272
+lab272:	nop
+	.word 273,lab273
+lab273:	nop
+	.word 274,lab274
+lab274:	nop
+	.word 275,lab275
+lab275:	nop
+	.word 276,lab276
+lab276:	nop
+	.word 277,lab277
+lab277:	nop
+	.word 278,lab278
+lab278:	nop
+	.word 279,lab279
+lab279:	nop
+	.word 280,lab280
+lab280:	nop
+	.word 281,lab281
+lab281:	nop
+	.word 282,lab282
+lab282:	nop
+	.word 283,lab283
+lab283:	nop
+	.word 284,lab284
+lab284:	nop
+	.word 285,lab285
+lab285:	nop
+	.word 286,lab286
+lab286:	nop
+	.word 287,lab287
+lab287:	nop
+	.word 288,lab288
+lab288:	nop
+	.word 289,lab289
+lab289:	nop
+	.word 290,lab290
+lab290:	nop
+	.word 291,lab291
+lab291:	nop
+	.word 292,lab292
+lab292:	nop
+	.word 293,lab293
+lab293:	nop
+	.word 294,lab294
+lab294:	nop
+	.word 295,lab295
+lab295:	nop
+	.word 296,lab296
+lab296:	nop
+	.word 297,lab297
+lab297:	nop
+	.word 298,lab298
+lab298:	nop
+	.word 299,lab299
+lab299:	nop
+-- case
+machine: space . 12
+step: cas -u -o a.o a.s
+step: cas -u -l -o b.o b.s
+
+== many
+# ssymtab.c, nodes.c, optim.c: many symbols, long lists
+-- a.s
+sym0:	jpr sym0
+sym1:	jpr sym7
+sym2:	jpr sym14
+sym3:	jpr sym21
+sym4:	jpr sym28
+sym5:	jpr sym35
+sym6:	jpr sym42
+sym7:	jpr sym49
+sym8:	jpr sym56
+sym9:	jpr sym63
+sym10:	jpr sym70
+sym11:	jpr sym77
+sym12:	jpr sym84
+sym13:	jpr sym91
+sym14:	jpr sym98
+sym15:	jpr sym105
+sym16:	jpr sym112
+sym17:	jpr sym119
+sym18:	jpr sym126
+sym19:	jpr sym133
+sym20:	jpr sym140
+sym21:	jpr sym147
+sym22:	jpr sym154
+sym23:	jpr sym161
+sym24:	jpr sym168
+sym25:	jpr sym175
+sym26:	jpr sym182
+sym27:	jpr sym189
+sym28:	jpr sym196
+sym29:	jpr sym203
+sym30:	jpr sym210
+sym31:	jpr sym217
+sym32:	jpr sym224
+sym33:	jpr sym231
+sym34:	jpr sym238
+sym35:	jpr sym245
+sym36:	jpr sym252
+sym37:	jpr sym259
+sym38:	jpr sym266
+sym39:	jpr sym273
+sym40:	jpr sym280
+sym41:	jpr sym287
+sym42:	jpr sym294
+sym43:	jpr sym301
+sym44:	jpr sym308
+sym45:	jpr sym315
+sym46:	jpr sym322
+sym47:	jpr sym329
+sym48:	jpr sym336
+sym49:	jpr sym343
+sym50:	jpr sym350
+sym51:	jpr sym357
+sym52:	jpr sym364
+sym53:	jpr sym371
+sym54:	jpr sym378
+sym55:	jpr sym385
+sym56:	jpr sym392
+sym57:	jpr sym399
+sym58:	jpr sym406
+sym59:	jpr sym413
+sym60:	jpr sym420
+sym61:	jpr sym427
+sym62:	jpr sym434
+sym63:	jpr sym441
+sym64:	jpr sym448
+sym65:	jpr sym455
+sym66:	jpr sym462
+sym67:	jpr sym469
+sym68:	jpr sym476
+sym69:	jpr sym483
+sym70:	jpr sym490
+sym71:	jpr sym497
+sym72:	jpr sym504
+sym73:	jpr sym511
+sym74:	jpr sym518
+sym75:	jpr sym525
+sym76:	jpr sym532
+sym77:	jpr sym539
+sym78:	jpr sym546
+sym79:	jpr sym553
+sym80:	jpr sym560
+sym81:	jpr sym567
+sym82:	jpr sym574
+sym83:	jpr sym581
+sym84:	jpr sym588
+sym85:	jpr sym595
+sym86:	jpr sym2
+sym87:	jpr sym9
+sym88:	jpr sym16
+sym89:	jpr sym23
+sym90:	jpr sym30
+sym91:	jpr sym37
+sym92:	jpr sym44
+sym93:	jpr sym51
+sym94:	jpr sym58
+sym95:	jpr sym65
+sym96:	jpr sym72
+sym97:	jpr sym79
+sym98:	jpr sym86
+sym99:	jpr sym93
+sym100:	jpr sym100
+sym101:	jpr sym107
+sym102:	jpr sym114
+sym103:	jpr sym121
+sym104:	jpr sym128
+sym105:	jpr sym135
+sym106:	jpr sym142
+sym107:	jpr sym149
+sym108:	jpr sym156
+sym109:	jpr sym163
+sym110:	jpr sym170
+sym111:	jpr sym177
+sym112:	jpr sym184
+sym113:	jpr sym191
+sym114:	jpr sym198
+sym115:	jpr sym205
+sym116:	jpr sym212
+sym117:	jpr sym219
+sym118:	jpr sym226
+sym119:	jpr sym233
+sym120:	jpr sym240
+sym121:	jpr sym247
+sym122:	jpr sym254
+sym123:	jpr sym261
+sym124:	jpr sym268
+sym125:	jpr sym275
+sym126:	jpr sym282
+sym127:	jpr sym289
+sym128:	jpr sym296
+sym129:	jpr sym303
+sym130:	jpr sym310
+sym131:	jpr sym317
+sym132:	jpr sym324
+sym133:	jpr sym331
+sym134:	jpr sym338
+sym135:	jpr sym345
+sym136:	jpr sym352
+sym137:	jpr sym359
+sym138:	jpr sym366
+sym139:	jpr sym373
+sym140:	jpr sym380
+sym141:	jpr sym387
+sym142:	jpr sym394
+sym143:	jpr sym401
+sym144:	jpr sym408
+sym145:	jpr sym415
+sym146:	jpr sym422
+sym147:	jpr sym429
+sym148:	jpr sym436
+sym149:	jpr sym443
+sym150:	jpr sym450
+sym151:	jpr sym457
+sym152:	jpr sym464
+sym153:	jpr sym471
+sym154:	jpr sym478
+sym155:	jpr sym485
+sym156:	jpr sym492
+sym157:	jpr sym499
+sym158:	jpr sym506
+sym159:	jpr sym513
+sym160:	jpr sym520
+sym161:	jpr sym527
+sym162:	jpr sym534
+sym163:	jpr sym541
+sym164:	jpr sym548
+sym165:	jpr sym555
+sym166:	jpr sym562
+sym167:	jpr sym569
+sym168:	jpr sym576
+sym169:	jpr sym583
+sym170:	jpr sym590
+sym171:	jpr sym597
+sym172:	jpr sym4
+sym173:	jpr sym11
+sym174:	jpr sym18
+sym175:	jpr sym25
+sym176:	jpr sym32
+sym177:	jpr sym39
+sym178:	jpr sym46
+sym179:	jpr sym53
+sym180:	jpr sym60
+sym181:	jpr sym67
+sym182:	jpr sym74
+sym183:	jpr sym81
+sym184:	jpr sym88
+sym185:	jpr sym95
+sym186:	jpr sym102
+sym187:	jpr sym109
+sym188:	jpr sym116
+sym189:	jpr sym123
+sym190:	jpr sym130
+sym191:	jpr sym137
+sym192:	jpr sym144
+sym193:	jpr sym151
+sym194:	jpr sym158
+sym195:	jpr sym165
+sym196:	jpr sym172
+sym197:	jpr sym179
+sym198:	jpr sym186
+sym199:	jpr sym193
+sym200:	jpr sym200
+sym201:	jpr sym207
+sym202:	jpr sym214
+sym203:	jpr sym221
+sym204:	jpr sym228
+sym205:	jpr sym235
+sym206:	jpr sym242
+sym207:	jpr sym249
+sym208:	jpr sym256
+sym209:	jpr sym263
+sym210:	jpr sym270
+sym211:	jpr sym277
+sym212:	jpr sym284
+sym213:	jpr sym291
+sym214:	jpr sym298
+sym215:	jpr sym305
+sym216:	jpr sym312
+sym217:	jpr sym319
+sym218:	jpr sym326
+sym219:	jpr sym333
+sym220:	jpr sym340
+sym221:	jpr sym347
+sym222:	jpr sym354
+sym223:	jpr sym361
+sym224:	jpr sym368
+sym225:	jpr sym375
+sym226:	jpr sym382
+sym227:	jpr sym389
+sym228:	jpr sym396
+sym229:	jpr sym403
+sym230:	jpr sym410
+sym231:	jpr sym417
+sym232:	jpr sym424
+sym233:	jpr sym431
+sym234:	jpr sym438
+sym235:	jpr sym445
+sym236:	jpr sym452
+sym237:	jpr sym459
+sym238:	jpr sym466
+sym239:	jpr sym473
+sym240:	jpr sym480
+sym241:	jpr sym487
+sym242:	jpr sym494
+sym243:	jpr sym501
+sym244:	jpr sym508
+sym245:	jpr sym515
+sym246:	jpr sym522
+sym247:	jpr sym529
+sym248:	jpr sym536
+sym249:	jpr sym543
+sym250:	jpr sym550
+sym251:	jpr sym557
+sym252:	jpr sym564
+sym253:	jpr sym571
+sym254:	jpr sym578
+sym255:	jpr sym585
+sym256:	jpr sym592
+sym257:	jpr sym599
+sym258:	jpr sym6
+sym259:	jpr sym13
+sym260:	jpr sym20
+sym261:	jpr sym27
+sym262:	jpr sym34
+sym263:	jpr sym41
+sym264:	jpr sym48
+sym265:	jpr sym55
+sym266:	jpr sym62
+sym267:	jpr sym69
+sym268:	jpr sym76
+sym269:	jpr sym83
+sym270:	jpr sym90
+sym271:	jpr sym97
+sym272:	jpr sym104
+sym273:	jpr sym111
+sym274:	jpr sym118
+sym275:	jpr sym125
+sym276:	jpr sym132
+sym277:	jpr sym139
+sym278:	jpr sym146
+sym279:	jpr sym153
+sym280:	jpr sym160
+sym281:	jpr sym167
+sym282:	jpr sym174
+sym283:	jpr sym181
+sym284:	jpr sym188
+sym285:	jpr sym195
+sym286:	jpr sym202
+sym287:	jpr sym209
+sym288:	jpr sym216
+sym289:	jpr sym223
+sym290:	jpr sym230
+sym291:	jpr sym237
+sym292:	jpr sym244
+sym293:	jpr sym251
+sym294:	jpr sym258
+sym295:	jpr sym265
+sym296:	jpr sym272
+sym297:	jpr sym279
+sym298:	jpr sym286
+sym299:	jpr sym293
+sym300:	jpr sym300
+sym301:	jpr sym307
+sym302:	jpr sym314
+sym303:	jpr sym321
+sym304:	jpr sym328
+sym305:	jpr sym335
+sym306:	jpr sym342
+sym307:	jpr sym349
+sym308:	jpr sym356
+sym309:	jpr sym363
+sym310:	jpr sym370
+sym311:	jpr sym377
+sym312:	jpr sym384
+sym313:	jpr sym391
+sym314:	jpr sym398
+sym315:	jpr sym405
+sym316:	jpr sym412
+sym317:	jpr sym419
+sym318:	jpr sym426
+sym319:	jpr sym433
+sym320:	jpr sym440
+sym321:	jpr sym447
+sym322:	jpr sym454
+sym323:	jpr sym461
+sym324:	jpr sym468
+sym325:	jpr sym475
+sym326:	jpr sym482
+sym327:	jpr sym489
+sym328:	jpr sym496
+sym329:	jpr sym503
+sym330:	jpr sym510
+sym331:	jpr sym517
+sym332:	jpr sym524
+sym333:	jpr sym531
+sym334:	jpr sym538
+sym335:	jpr sym545
+sym336:	jpr sym552
+sym337:	jpr sym559
+sym338:	jpr sym566
+sym339:	jpr sym573
+sym340:	jpr sym580
+sym341:	jpr sym587
+sym342:	jpr sym594
+sym343:	jpr sym1
+sym344:	jpr sym8
+sym345:	jpr sym15
+sym346:	jpr sym22
+sym347:	jpr sym29
+sym348:	jpr sym36
+sym349:	jpr sym43
+sym350:	jpr sym50
+sym351:	jpr sym57
+sym352:	jpr sym64
+sym353:	jpr sym71
+sym354:	jpr sym78
+sym355:	jpr sym85
+sym356:	jpr sym92
+sym357:	jpr sym99
+sym358:	jpr sym106
+sym359:	jpr sym113
+sym360:	jpr sym120
+sym361:	jpr sym127
+sym362:	jpr sym134
+sym363:	jpr sym141
+sym364:	jpr sym148
+sym365:	jpr sym155
+sym366:	jpr sym162
+sym367:	jpr sym169
+sym368:	jpr sym176
+sym369:	jpr sym183
+sym370:	jpr sym190
+sym371:	jpr sym197
+sym372:	jpr sym204
+sym373:	jpr sym211
+sym374:	jpr sym218
+sym375:	jpr sym225
+sym376:	jpr sym232
+sym377:	jpr sym239
+sym378:	jpr sym246
+sym379:	jpr sym253
+sym380:	jpr sym260
+sym381:	jpr sym267
+sym382:	jpr sym274
+sym383:	jpr sym281
+sym384:	jpr sym288
+sym385:	jpr sym295
+sym386:	jpr sym302
+sym387:	jpr sym309
+sym388:	jpr sym316
+sym389:	jpr sym323
+sym390:	jpr sym330
+sym391:	jpr sym337
+sym392:	jpr sym344
+sym393:	jpr sym351
+sym394:	jpr sym358
+sym395:	jpr sym365
+sym396:	jpr sym372
+sym397:	jpr sym379
+sym398:	jpr sym386
+sym399:	jpr sym393
+sym400:	jpr sym400
+sym401:	jpr sym407
+sym402:	jpr sym414
+sym403:	jpr sym421
+sym404:	jpr sym428
+sym405:	jpr sym435
+sym406:	jpr sym442
+sym407:	jpr sym449
+sym408:	jpr sym456
+sym409:	jpr sym463
+sym410:	jpr sym470
+sym411:	jpr sym477
+sym412:	jpr sym484
+sym413:	jpr sym491
+sym414:	jpr sym498
+sym415:	jpr sym505
+sym416:	jpr sym512
+sym417:	jpr sym519
+sym418:	jpr sym526
+sym419:	jpr sym533
+sym420:	jpr sym540
+sym421:	jpr sym547
+sym422:	jpr sym554
+sym423:	jpr sym561
+sym424:	jpr sym568
+sym425:	jpr sym575
+sym426:	jpr sym582
+sym427:	jpr sym589
+sym428:	jpr sym596
+sym429:	jpr sym3
+sym430:	jpr sym10
+sym431:	jpr sym17
+sym432:	jpr sym24
+sym433:	jpr sym31
+sym434:	jpr sym38
+sym435:	jpr sym45
+sym436:	jpr sym52
+sym437:	jpr sym59
+sym438:	jpr sym66
+sym439:	jpr sym73
+sym440:	jpr sym80
+sym441:	jpr sym87
+sym442:	jpr sym94
+sym443:	jpr sym101
+sym444:	jpr sym108
+sym445:	jpr sym115
+sym446:	jpr sym122
+sym447:	jpr sym129
+sym448:	jpr sym136
+sym449:	jpr sym143
+sym450:	jpr sym150
+sym451:	jpr sym157
+sym452:	jpr sym164
+sym453:	jpr sym171
+sym454:	jpr sym178
+sym455:	jpr sym185
+sym456:	jpr sym192
+sym457:	jpr sym199
+sym458:	jpr sym206
+sym459:	jpr sym213
+sym460:	jpr sym220
+sym461:	jpr sym227
+sym462:	jpr sym234
+sym463:	jpr sym241
+sym464:	jpr sym248
+sym465:	jpr sym255
+sym466:	jpr sym262
+sym467:	jpr sym269
+sym468:	jpr sym276
+sym469:	jpr sym283
+sym470:	jpr sym290
+sym471:	jpr sym297
+sym472:	jpr sym304
+sym473:	jpr sym311
+sym474:	jpr sym318
+sym475:	jpr sym325
+sym476:	jpr sym332
+sym477:	jpr sym339
+sym478:	jpr sym346
+sym479:	jpr sym353
+sym480:	jpr sym360
+sym481:	jpr sym367
+sym482:	jpr sym374
+sym483:	jpr sym381
+sym484:	jpr sym388
+sym485:	jpr sym395
+sym486:	jpr sym402
+sym487:	jpr sym409
+sym488:	jpr sym416
+sym489:	jpr sym423
+sym490:	jpr sym430
+sym491:	jpr sym437
+sym492:	jpr sym444
+sym493:	jpr sym451
+sym494:	jpr sym458
+sym495:	jpr sym465
+sym496:	jpr sym472
+sym497:	jpr sym479
+sym498:	jpr sym486
+sym499:	jpr sym493
+sym500:	jpr sym500
+sym501:	jpr sym507
+sym502:	jpr sym514
+sym503:	jpr sym521
+sym504:	jpr sym528
+sym505:	jpr sym535
+sym506:	jpr sym542
+sym507:	jpr sym549
+sym508:	jpr sym556
+sym509:	jpr sym563
+sym510:	jpr sym570
+sym511:	jpr sym577
+sym512:	jpr sym584
+sym513:	jpr sym591
+sym514:	jpr sym598
+sym515:	jpr sym5
+sym516:	jpr sym12
+sym517:	jpr sym19
+sym518:	jpr sym26
+sym519:	jpr sym33
+sym520:	jpr sym40
+sym521:	jpr sym47
+sym522:	jpr sym54
+sym523:	jpr sym61
+sym524:	jpr sym68
+sym525:	jpr sym75
+sym526:	jpr sym82
+sym527:	jpr sym89
+sym528:	jpr sym96
+sym529:	jpr sym103
+sym530:	jpr sym110
+sym531:	jpr sym117
+sym532:	jpr sym124
+sym533:	jpr sym131
+sym534:	jpr sym138
+sym535:	jpr sym145
+sym536:	jpr sym152
+sym537:	jpr sym159
+sym538:	jpr sym166
+sym539:	jpr sym173
+sym540:	jpr sym180
+sym541:	jpr sym187
+sym542:	jpr sym194
+sym543:	jpr sym201
+sym544:	jpr sym208
+sym545:	jpr sym215
+sym546:	jpr sym222
+sym547:	jpr sym229
+sym548:	jpr sym236
+sym549:	jpr sym243
+sym550:	jpr sym250
+sym551:	jpr sym257
+sym552:	jpr sym264
+sym553:	jpr sym271
+sym554:	jpr sym278
+sym555:	jpr sym285
+sym556:	jpr sym292
+sym557:	jpr sym299
+sym558:	jpr sym306
+sym559:	jpr sym313
+sym560:	jpr sym320
+sym561:	jpr sym327
+sym562:	jpr sym334
+sym563:	jpr sym341
+sym564:	jpr sym348
+sym565:	jpr sym355
+sym566:	jpr sym362
+sym567:	jpr sym369
+sym568:	jpr sym376
+sym569:	jpr sym383
+sym570:	jpr sym390
+sym571:	jpr sym397
+sym572:	jpr sym404
+sym573:	jpr sym411
+sym574:	jpr sym418
+sym575:	jpr sym425
+sym576:	jpr sym432
+sym577:	jpr sym439
+sym578:	jpr sym446
+sym579:	jpr sym453
+sym580:	jpr sym460
+sym581:	jpr sym467
+sym582:	jpr sym474
+sym583:	jpr sym481
+sym584:	jpr sym488
+sym585:	jpr sym495
+sym586:	jpr sym502
+sym587:	jpr sym509
+sym588:	jpr sym516
+sym589:	jpr sym523
+sym590:	jpr sym530
+sym591:	jpr sym537
+sym592:	jpr sym544
+sym593:	jpr sym551
+sym594:	jpr sym558
+sym595:	jpr sym565
+sym596:	jpr sym572
+sym597:	jpr sym579
+sym598:	jpr sym586
+sym599:	jpr sym593
+	.word 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+-- b.s
+.seg
+sym0:	jpr sym0
+sym1:	jpr sym7
+sym2:	jpr sym14
+sym3:	jpr sym21
+sym4:	jpr sym28
+sym5:	jpr sym35
+sym6:	jpr sym42
+sym7:	jpr sym49
+sym8:	jpr sym56
+sym9:	jpr sym63
+sym10:	jpr sym70
+sym11:	jpr sym77
+sym12:	jpr sym84
+sym13:	jpr sym91
+sym14:	jpr sym98
+sym15:	jpr sym105
+sym16:	jpr sym112
+sym17:	jpr sym119
+sym18:	jpr sym126
+sym19:	jpr sym133
+sym20:	jpr sym140
+sym21:	jpr sym147
+sym22:	jpr sym154
+sym23:	jpr sym161
+sym24:	jpr sym168
+sym25:	jpr sym175
+sym26:	jpr sym182
+sym27:	jpr sym189
+sym28:	jpr sym196
+sym29:	jpr sym203
+sym30:	jpr sym210
+sym31:	jpr sym217
+sym32:	jpr sym224
+sym33:	jpr sym231
+sym34:	jpr sym238
+sym35:	jpr sym245
+sym36:	jpr sym252
+sym37:	jpr sym259
+sym38:	jpr sym266
+sym39:	jpr sym273
+sym40:	jpr sym280
+sym41:	jpr sym287
+sym42:	jpr sym294
+sym43:	jpr sym301
+sym44:	jpr sym308
+sym45:	jpr sym315
+sym46:	jpr sym322
+sym47:	jpr sym329
+sym48:	jpr sym336
+sym49:	jpr sym343
+sym50:	jpr sym350
+sym51:	jpr sym357
+sym52:	jpr sym364
+sym53:	jpr sym371
+sym54:	jpr sym378
+sym55:	jpr sym385
+sym56:	jpr sym392
+sym57:	jpr sym399
+sym58:	jpr sym406
+sym59:	jpr sym413
+sym60:	jpr sym420
+sym61:	jpr sym427
+sym62:	jpr sym434
+sym63:	jpr sym441
+sym64:	jpr sym448
+sym65:	jpr sym455
+sym66:	jpr sym462
+sym67:	jpr sym469
+sym68:	jpr sym476
+sym69:	jpr sym483
+sym70:	jpr sym490
+sym71:	jpr sym497
+sym72:	jpr sym504
+sym73:	jpr sym511
+sym74:	jpr sym518
+sym75:	jpr sym525
+sym76:	jpr sym532
+sym77:	jpr sym539
+sym78:	jpr sym546
+sym79:	jpr sym553
+sym80:	jpr sym560
+sym81:	jpr sym567
+sym82:	jpr sym574
+sym83:	jpr sym581
+sym84:	jpr sym588
+sym85:	jpr sym595
+sym86:	jpr sym2
+sym87:	jpr sym9
+sym88:	jpr sym16
+sym89:	jpr sym23
+sym90:	jpr sym30
+sym91:	jpr sym37
+sym92:	jpr sym44
+sym93:	jpr sym51
+sym94:	jpr sym58
+sym95:	jpr sym65
+sym96:	jpr sym72
+sym97:	jpr sym79
+sym98:	jpr sym86
+sym99:	jpr sym93
+sym100:	jpr sym100
+sym101:	jpr sym107
+sym102:	jpr sym114
+sym103:	jpr sym121
+sym104:	jpr sym128
+sym105:	jpr sym135
+sym106:	jpr sym142
+sym107:	jpr sym149
+sym108:	jpr sym156
+sym109:	jpr sym163
+sym110:	jpr sym170
+sym111:	jpr sym177
+sym112:	jpr sym184
+sym113:	jpr sym191
+sym114:	jpr sym198
+sym115:	jpr sym205
+sym116:	jpr sym212
+sym117:	jpr sym219
+sym118:	jpr sym226
+sym119:	jpr sym233
+sym120:	jpr sym240
+sym121:	jpr sym247
+sym122:	jpr sym254
+sym123:	jpr sym261
+sym124:	jpr sym268
+sym125:	jpr sym275
+sym126:	jpr sym282
+sym127:	jpr sym289
+sym128:	jpr sym296
+sym129:	jpr sym303
+sym130:	jpr sym310
+sym131:	jpr sym317
+sym132:	jpr sym324
+sym133:	jpr sym331
+sym134:	jpr sym338
+sym135:	jpr sym345
+sym136:	jpr sym352
+sym137:	jpr sym359
+sym138:	jpr sym366
+sym139:	jpr sym373
+sym140:	jpr sym380
+sym141:	jpr sym387
+sym142:	jpr sym394
+sym143:	jpr sym401
+sym144:	jpr sym408
+sym145:	jpr sym415
+sym146:	jpr sym422
+sym147:	jpr sym429
+sym148:	jpr sym436
+sym149:	jpr sym443
+sym150:	jpr sym450
+sym151:	jpr sym457
+sym152:	jpr sym464
+sym153:	jpr sym471
+sym154:	jpr sym478
+sym155:	jpr sym485
+sym156:	jpr sym492
+sym157:	jpr sym499
+sym158:	jpr sym506
+sym159:	jpr sym513
+sym160:	jpr sym520
+sym161:	jpr sym527
+sym162:	jpr sym534
+sym163:	jpr sym541
+sym164:	jpr sym548
+sym165:	jpr sym555
+sym166:	jpr sym562
+sym167:	jpr sym569
+sym168:	jpr sym576
+sym169:	jpr sym583
+sym170:	jpr sym590
+sym171:	jpr sym597
+sym172:	jpr sym4
+sym173:	jpr sym11
+sym174:	jpr sym18
+sym175:	jpr sym25
+sym176:	jpr sym32
+sym177:	jpr sym39
+sym178:	jpr sym46
+sym179:	jpr sym53
+sym180:	jpr sym60
+sym181:	jpr sym67
+sym182:	jpr sym74
+sym183:	jpr sym81
+sym184:	jpr sym88
+sym185:	jpr sym95
+sym186:	jpr sym102
+sym187:	jpr sym109
+sym188:	jpr sym116
+sym189:	jpr sym123
+sym190:	jpr sym130
+sym191:	jpr sym137
+sym192:	jpr sym144
+sym193:	jpr sym151
+sym194:	jpr sym158
+sym195:	jpr sym165
+sym196:	jpr sym172
+sym197:	jpr sym179
+sym198:	jpr sym186
+sym199:	jpr sym193
+sym200:	jpr sym200
+sym201:	jpr sym207
+sym202:	jpr sym214
+sym203:	jpr sym221
+sym204:	jpr sym228
+sym205:	jpr sym235
+sym206:	jpr sym242
+sym207:	jpr sym249
+sym208:	jpr sym256
+sym209:	jpr sym263
+sym210:	jpr sym270
+sym211:	jpr sym277
+sym212:	jpr sym284
+sym213:	jpr sym291
+sym214:	jpr sym298
+sym215:	jpr sym305
+sym216:	jpr sym312
+sym217:	jpr sym319
+sym218:	jpr sym326
+sym219:	jpr sym333
+sym220:	jpr sym340
+sym221:	jpr sym347
+sym222:	jpr sym354
+sym223:	jpr sym361
+sym224:	jpr sym368
+sym225:	jpr sym375
+sym226:	jpr sym382
+sym227:	jpr sym389
+sym228:	jpr sym396
+sym229:	jpr sym403
+sym230:	jpr sym410
+sym231:	jpr sym417
+sym232:	jpr sym424
+sym233:	jpr sym431
+sym234:	jpr sym438
+sym235:	jpr sym445
+sym236:	jpr sym452
+sym237:	jpr sym459
+sym238:	jpr sym466
+sym239:	jpr sym473
+sym240:	jpr sym480
+sym241:	jpr sym487
+sym242:	jpr sym494
+sym243:	jpr sym501
+sym244:	jpr sym508
+sym245:	jpr sym515
+sym246:	jpr sym522
+sym247:	jpr sym529
+sym248:	jpr sym536
+sym249:	jpr sym543
+sym250:	jpr sym550
+sym251:	jpr sym557
+sym252:	jpr sym564
+sym253:	jpr sym571
+sym254:	jpr sym578
+sym255:	jpr sym585
+sym256:	jpr sym592
+sym257:	jpr sym599
+sym258:	jpr sym6
+sym259:	jpr sym13
+sym260:	jpr sym20
+sym261:	jpr sym27
+sym262:	jpr sym34
+sym263:	jpr sym41
+sym264:	jpr sym48
+sym265:	jpr sym55
+sym266:	jpr sym62
+sym267:	jpr sym69
+sym268:	jpr sym76
+sym269:	jpr sym83
+sym270:	jpr sym90
+sym271:	jpr sym97
+sym272:	jpr sym104
+sym273:	jpr sym111
+sym274:	jpr sym118
+sym275:	jpr sym125
+sym276:	jpr sym132
+sym277:	jpr sym139
+sym278:	jpr sym146
+sym279:	jpr sym153
+sym280:	jpr sym160
+sym281:	jpr sym167
+sym282:	jpr sym174
+sym283:	jpr sym181
+sym284:	jpr sym188
+sym285:	jpr sym195
+sym286:	jpr sym202
+sym287:	jpr sym209
+sym288:	jpr sym216
+sym289:	jpr sym223
+sym290:	jpr sym230
+sym291:	jpr sym237
+sym292:	jpr sym244
+sym293:	jpr sym251
+sym294:	jpr sym258
+sym295:	jpr sym265
+sym296:	jpr sym272
+sym297:	jpr sym279
+sym298:	jpr sym286
+sym299:	jpr sym293
+sym300:	jpr sym300
+sym301:	jpr sym307
+sym302:	jpr sym314
+sym303:	jpr sym321
+sym304:	jpr sym328
+sym305:	jpr sym335
+sym306:	jpr sym342
+sym307:	jpr sym349
+sym308:	jpr sym356
+sym309:	jpr sym363
+sym310:	jpr sym370
+sym311:	jpr sym377
+sym312:	jpr sym384
+sym313:	jpr sym391
+sym314:	jpr sym398
+sym315:	jpr sym405
+sym316:	jpr sym412
+sym317:	jpr sym419
+sym318:	jpr sym426
+sym319:	jpr sym433
+sym320:	jpr sym440
+sym321:	jpr sym447
+sym322:	jpr sym454
+sym323:	jpr sym461
+sym324:	jpr sym468
+sym325:	jpr sym475
+sym326:	jpr sym482
+sym327:	jpr sym489
+sym328:	jpr sym496
+sym329:	jpr sym503
+sym330:	jpr sym510
+sym331:	jpr sym517
+sym332:	jpr sym524
+sym333:	jpr sym531
+sym334:	jpr sym538
+sym335:	jpr sym545
+sym336:	jpr sym552
+sym337:	jpr sym559
+sym338:	jpr sym566
+sym339:	jpr sym573
+sym340:	jpr sym580
+sym341:	jpr sym587
+sym342:	jpr sym594
+sym343:	jpr sym1
+sym344:	jpr sym8
+sym345:	jpr sym15
+sym346:	jpr sym22
+sym347:	jpr sym29
+sym348:	jpr sym36
+sym349:	jpr sym43
+sym350:	jpr sym50
+sym351:	jpr sym57
+sym352:	jpr sym64
+sym353:	jpr sym71
+sym354:	jpr sym78
+sym355:	jpr sym85
+sym356:	jpr sym92
+sym357:	jpr sym99
+sym358:	jpr sym106
+sym359:	jpr sym113
+sym360:	jpr sym120
+sym361:	jpr sym127
+sym362:	jpr sym134
+sym363:	jpr sym141
+sym364:	jpr sym148
+sym365:	jpr sym155
+sym366:	jpr sym162
+sym367:	jpr sym169
+sym368:	jpr sym176
+sym369:	jpr sym183
+sym370:	jpr sym190
+sym371:	jpr sym197
+sym372:	jpr sym204
+sym373:	jpr sym211
+sym374:	jpr sym218
+sym375:	jpr sym225
+sym376:	jpr sym232
+sym377:	jpr sym239
+sym378:	jpr sym246
+sym379:	jpr sym253
+sym380:	jpr sym260
+sym381:	jpr sym267
+sym382:	jpr sym274
+sym383:	jpr sym281
+sym384:	jpr sym288
+sym385:	jpr sym295
+sym386:	jpr sym302
+sym387:	jpr sym309
+sym388:	jpr sym316
+sym389:	jpr sym323
+sym390:	jpr sym330
+sym391:	jpr sym337
+sym392:	jpr sym344
+sym393:	jpr sym351
+sym394:	jpr sym358
+sym395:	jpr sym365
+sym396:	jpr sym372
+sym397:	jpr sym379
+sym398:	jpr sym386
+sym399:	jpr sym393
+sym400:	jpr sym400
+sym401:	jpr sym407
+sym402:	jpr sym414
+sym403:	jpr sym421
+sym404:	jpr sym428
+sym405:	jpr sym435
+sym406:	jpr sym442
+sym407:	jpr sym449
+sym408:	jpr sym456
+sym409:	jpr sym463
+sym410:	jpr sym470
+sym411:	jpr sym477
+sym412:	jpr sym484
+sym413:	jpr sym491
+sym414:	jpr sym498
+sym415:	jpr sym505
+sym416:	jpr sym512
+sym417:	jpr sym519
+sym418:	jpr sym526
+sym419:	jpr sym533
+sym420:	jpr sym540
+sym421:	jpr sym547
+sym422:	jpr sym554
+sym423:	jpr sym561
+sym424:	jpr sym568
+sym425:	jpr sym575
+sym426:	jpr sym582
+sym427:	jpr sym589
+sym428:	jpr sym596
+sym429:	jpr sym3
+sym430:	jpr sym10
+sym431:	jpr sym17
+sym432:	jpr sym24
+sym433:	jpr sym31
+sym434:	jpr sym38
+sym435:	jpr sym45
+sym436:	jpr sym52
+sym437:	jpr sym59
+sym438:	jpr sym66
+sym439:	jpr sym73
+sym440:	jpr sym80
+sym441:	jpr sym87
+sym442:	jpr sym94
+sym443:	jpr sym101
+sym444:	jpr sym108
+sym445:	jpr sym115
+sym446:	jpr sym122
+sym447:	jpr sym129
+sym448:	jpr sym136
+sym449:	jpr sym143
+sym450:	jpr sym150
+sym451:	jpr sym157
+sym452:	jpr sym164
+sym453:	jpr sym171
+sym454:	jpr sym178
+sym455:	jpr sym185
+sym456:	jpr sym192
+sym457:	jpr sym199
+sym458:	jpr sym206
+sym459:	jpr sym213
+sym460:	jpr sym220
+sym461:	jpr sym227
+sym462:	jpr sym234
+sym463:	jpr sym241
+sym464:	jpr sym248
+sym465:	jpr sym255
+sym466:	jpr sym262
+sym467:	jpr sym269
+sym468:	jpr sym276
+sym469:	jpr sym283
+sym470:	jpr sym290
+sym471:	jpr sym297
+sym472:	jpr sym304
+sym473:	jpr sym311
+sym474:	jpr sym318
+sym475:	jpr sym325
+sym476:	jpr sym332
+sym477:	jpr sym339
+sym478:	jpr sym346
+sym479:	jpr sym353
+sym480:	jpr sym360
+sym481:	jpr sym367
+sym482:	jpr sym374
+sym483:	jpr sym381
+sym484:	jpr sym388
+sym485:	jpr sym395
+sym486:	jpr sym402
+sym487:	jpr sym409
+sym488:	jpr sym416
+sym489:	jpr sym423
+sym490:	jpr sym430
+sym491:	jpr sym437
+sym492:	jpr sym444
+sym493:	jpr sym451
+sym494:	jpr sym458
+sym495:	jpr sym465
+sym496:	jpr sym472
+sym497:	jpr sym479
+sym498:	jpr sym486
+sym499:	jpr sym493
+sym500:	jpr sym500
+sym501:	jpr sym507
+sym502:	jpr sym514
+sym503:	jpr sym521
+sym504:	jpr sym528
+sym505:	jpr sym535
+sym506:	jpr sym542
+sym507:	jpr sym549
+sym508:	jpr sym556
+sym509:	jpr sym563
+sym510:	jpr sym570
+sym511:	jpr sym577
+sym512:	jpr sym584
+sym513:	jpr sym591
+sym514:	jpr sym598
+sym515:	jpr sym5
+sym516:	jpr sym12
+sym517:	jpr sym19
+sym518:	jpr sym26
+sym519:	jpr sym33
+sym520:	jpr sym40
+sym521:	jpr sym47
+sym522:	jpr sym54
+sym523:	jpr sym61
+sym524:	jpr sym68
+sym525:	jpr sym75
+sym526:	jpr sym82
+sym527:	jpr sym89
+sym528:	jpr sym96
+sym529:	jpr sym103
+sym530:	jpr sym110
+sym531:	jpr sym117
+sym532:	jpr sym124
+sym533:	jpr sym131
+sym534:	jpr sym138
+sym535:	jpr sym145
+sym536:	jpr sym152
+sym537:	jpr sym159
+sym538:	jpr sym166
+sym539:	jpr sym173
+sym540:	jpr sym180
+sym541:	jpr sym187
+sym542:	jpr sym194
+sym543:	jpr sym201
+sym544:	jpr sym208
+sym545:	jpr sym215
+sym546:	jpr sym222
+sym547:	jpr sym229
+sym548:	jpr sym236
+sym549:	jpr sym243
+sym550:	jpr sym250
+sym551:	jpr sym257
+sym552:	jpr sym264
+sym553:	jpr sym271
+sym554:	jpr sym278
+sym555:	jpr sym285
+sym556:	jpr sym292
+sym557:	jpr sym299
+sym558:	jpr sym306
+sym559:	jpr sym313
+sym560:	jpr sym320
+sym561:	jpr sym327
+sym562:	jpr sym334
+sym563:	jpr sym341
+sym564:	jpr sym348
+sym565:	jpr sym355
+sym566:	jpr sym362
+sym567:	jpr sym369
+sym568:	jpr sym376
+sym569:	jpr sym383
+sym570:	jpr sym390
+sym571:	jpr sym397
+sym572:	jpr sym404
+sym573:	jpr sym411
+sym574:	jpr sym418
+sym575:	jpr sym425
+sym576:	jpr sym432
+sym577:	jpr sym439
+sym578:	jpr sym446
+sym579:	jpr sym453
+sym580:	jpr sym460
+sym581:	jpr sym467
+sym582:	jpr sym474
+sym583:	jpr sym481
+sym584:	jpr sym488
+sym585:	jpr sym495
+sym586:	jpr sym502
+sym587:	jpr sym509
+sym588:	jpr sym516
+sym589:	jpr sym523
+sym590:	jpr sym530
+sym591:	jpr sym537
+sym592:	jpr sym544
+sym593:	jpr sym551
+sym594:	jpr sym558
+sym595:	jpr sym565
+sym596:	jpr sym572
+sym597:	jpr sym579
+sym598:	jpr sym586
+sym599:	jpr sym593
+	.word 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59
+-- case
+step: cas -u -o a.o a.s
+step: cas -u -o b.o b.s
+
+== nodes
+# nodes.c: more nodes in a statement than there are
+-- a.s
+	.word 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399
+-- b.s
+	.word ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+-- c.s
+	.byte 1+0,1+1,1+2,1+3,1+4,1+5,1+6,1+7,1+8,1+9,1+10,1+11,1+12,1+13,1+14,1+15,1+16,1+17,1+18,1+19,1+20,1+21,1+22,1+23,1+24,1+25,1+26,1+27,1+28,1+29,1+30,1+31,1+32,1+33,1+34,1+35,1+36,1+37,1+38,1+39,1+40,1+41,1+42,1+43,1+44,1+45,1+46,1+47,1+48,1+49,1+50,1+51,1+52,1+53,1+54,1+55,1+56,1+57,1+58,1+59,1+60,1+61,1+62,1+63,1+64,1+65,1+66,1+67,1+68,1+69,1+70,1+71,1+72,1+73,1+74,1+75,1+76,1+77,1+78,1+79,1+80,1+81,1+82,1+83,1+84,1+85,1+86,1+87,1+88,1+89,1+90,1+91,1+92,1+93,1+94,1+95,1+96,1+97,1+98,1+99,1+100,1+101,1+102,1+103,1+104,1+105,1+106,1+107,1+108,1+109,1+110,1+111,1+112,1+113,1+114,1+115,1+116,1+117,1+118,1+119,1+120,1+121,1+122,1+123,1+124,1+125,1+126,1+127,1+128,1+129,1+130,1+131,1+132,1+133,1+134,1+135,1+136,1+137,1+138,1+139,1+140,1+141,1+142,1+143,1+144,1+145,1+146,1+147,1+148,1+149,1+150,1+151,1+152,1+153,1+154,1+155,1+156,1+157,1+158,1+159,1+160,1+161,1+162,1+163,1+164,1+165,1+166,1+167,1+168,1+169,1+170,1+171,1+172,1+173,1+174,1+175,1+176,1+177,1+178,1+179,1+180,1+181,1+182,1+183,1+184,1+185,1+186,1+187,1+188,1+189,1+190,1+191,1+192,1+193,1+194,1+195,1+196,1+197,1+198,1+199,1+200,1+201,1+202,1+203,1+204,1+205,1+206,1+207,1+208,1+209,1+210,1+211,1+212,1+213,1+214,1+215,1+216,1+217,1+218,1+219,1+220,1+221,1+222,1+223,1+224,1+225,1+226,1+227,1+228,1+229,1+230,1+231,1+232,1+233,1+234,1+235,1+236,1+237,1+238,1+239,1+240,1+241,1+242,1+243,1+244,1+245,1+246,1+247,1+248,1+249,1+250,1+251,1+252,1+253,1+254,1+255,1+256,1+257,1+258,1+259,1+260,1+261,1+262,1+263,1+264,1+265,1+266,1+267,1+268,1+269,1+270,1+271,1+272,1+273,1+274,1+275,1+276,1+277,1+278,1+279,1+280,1+281,1+282,1+283,1+284,1+285,1+286,1+287,1+288,1+289,1+290,1+291,1+292,1+293,1+294,1+295,1+296,1+297,1+298,1+299
+-- d.s
+	.word ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+-- case
+step: cas -u -o a.o a.s
+step: cas -u -o b.o b.s
+step: cas -u -o c.o c.s
+step: cas -u -o d.o d.s
+
+== signal
+# main.c sigdone: a signal while the source comes from the standard input
+-- case
+machine: console tty
+step: cas -u -o x.o
+signal: INT after 1
