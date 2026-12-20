@@ -45,6 +45,7 @@ $(OBJECTS): defs
 	$(CC) $(CFLAGS) -c $<
 
 install: make
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp make $(PREFIX)/bin/make
 	$(STRIP) $(PREFIX)/bin/make
 

@@ -43,6 +43,7 @@ $(OBJECTS): sh.h sh.local.h
 	$(CC) $(CFLAGS) $(DEFS) -c $<
 
 install: csh
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp csh $(PREFIX)/bin/csh
 	$(STRIP) $(PREFIX)/bin/csh
 

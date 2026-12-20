@@ -52,6 +52,7 @@ dosrmdir: dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o
 	$(CC) dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
 
 install: $(PROGS)
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	for p in $(PROGS); do cp $$p $(PREFIX)/usr/bin/$$p; $(STRIP) $(PREFIX)/usr/bin/$$p; done
 
 clean:

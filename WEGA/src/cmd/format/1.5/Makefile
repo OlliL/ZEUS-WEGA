@@ -18,6 +18,7 @@ format: format.o
 	$(CC) $(CFLAGS) format.o -o $@
 
 install: format
+	sh ../../../mkdirs.sh $(PREFIX)/bin
 	cp format $(PREFIX)/bin/format
 	$(STRIP) $(PREFIX)/bin/format
 

@@ -53,6 +53,7 @@ all: objs
 	cd oldslibc ; $(MAKE)
 
 install: objs
+	sh ../mkdirs.sh $(PREFIX)/lib
 	cp build/$(BUILDDIR)nonseg/cnvt.o $(PREFIX)/lib/cnvt.o
 	cp build/$(BUILDDIR)nonseg/doprnt.o $(PREFIX)/lib/doprnt.o
 	cp build/$(BUILDDIR)nonseg/mcrt0.o $(PREFIX)/lib/mcrt0.o
@@ -115,6 +116,7 @@ shipped: FORCE
 	for d in $(SHIPLIBS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) all) || exit 1 ; done
 
 shipinstall: shipped
+	sh ../mkdirs.sh $(PREFIX)/lib
 	cp build/shipped-nonseg/cnvt.o $(PREFIX)/lib/cnvt.o
 	cp build/shipped-nonseg/doprnt.o $(PREFIX)/lib/doprnt.o
 	cp build/shipped-nonseg/mcrt0.o $(PREFIX)/lib/mcrt0.o

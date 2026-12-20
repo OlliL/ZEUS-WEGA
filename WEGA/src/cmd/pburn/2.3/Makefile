@@ -29,6 +29,7 @@ pburn: $(OBJECTS)
 	$(GLD) $(SCRT0) $(OBJECTS) $(LIBC) -o $@
 
 install: pburn
+	sh ../../../mkdirs.sh $(PREFIX)/bin
 	cp pburn $(PREFIX)/bin/pburn
 
 clean:

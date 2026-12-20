@@ -47,8 +47,7 @@ build/as: FORCE
 	test -d build || mkdir build ; cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile as as2 as2d asz2 asz2d
 
 install: all
-	-mkdir $(PREFIX)/bin
-	-mkdir $(PREFIX)/lib
+	sh ../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/lib
 	rm -f $(PREFIX)/bin/as ; cp build/as $(PREFIX)/bin/as ; $(STRIP) $(PREFIX)/bin/as ; chmod 751 $(PREFIX)/bin/as
 	for f in as2 asz2 ; do rm -f $(PREFIX)/lib/$$f ; cp build/$$f $(PREFIX)/lib/$$f ; chmod 751 $(PREFIX)/lib/$$f ; done
 	for f in as2d asz2d ; do rm -f $(PREFIX)/lib/$$f ; cp build/$$f $(PREFIX)/lib/$$f ; chmod 644 $(PREFIX)/lib/$$f ; done

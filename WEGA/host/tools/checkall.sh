@@ -212,7 +212,7 @@ result 'make in src' ok 'stage1 lib stage2 cmds uts'
 # 2. the bytes: make install into an empty root, every file there against the file of the same name in WEGA
 I=$T/install
 rm -rf $I
-mkdir -p $I/bin $I/etc $I/lib $I/usr/bin
+mkdir $I	# empty: every install rule makes its directories (mkdirs.sh)
 if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install PREFIX=$I MAKEARGS="$J") > $T/install.log 2>&1; then :; else
 	result 'make install' fail "see $T/install.log"
 	finish

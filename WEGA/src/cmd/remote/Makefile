@@ -67,6 +67,7 @@ local: local.c
 
 # local is installed as it is: the original is not stripped
 install: $(PROGS)
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	for f in remote putfile getfile ; do cp $$f $(PREFIX)/bin/$$f ; $(STRIP) $(PREFIX)/bin/$$f ; done
 	cp local $(PREFIX)/bin/local
 

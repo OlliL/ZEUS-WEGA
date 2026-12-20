@@ -191,6 +191,7 @@ uucpname.o: uucpname.c uucp.h
 	$(CC) $(CFLAGS) -c uucpname.c
 
 install: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp uucp $(PREFIX)/bin/uucp ; $(STRIP) $(PREFIX)/bin/uucp ; chmod 555 $(PREFIX)/bin/uucp
 	cp uusend $(PREFIX)/bin/uusend ; $(STRIP) $(PREFIX)/bin/uusend ; chmod 555 $(PREFIX)/bin/uusend
 	cp uux $(PREFIX)/bin/uux ; $(STRIP) $(PREFIX)/bin/uux ; chmod 555 $(PREFIX)/bin/uux

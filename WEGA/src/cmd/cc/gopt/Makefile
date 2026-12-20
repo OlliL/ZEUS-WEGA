@@ -60,6 +60,7 @@ $(LIBC4): $(LIBC)
 part: comm2.o rdr2.o reader2.o quads2.o debug2.o wrtil2.o alias2.o flow2.o dom2.o init2.o live2.o ebbo2.o
 
 install: gopt
+	sh ../../../mkdirs.sh $(PREFIX)/lib
 	cp gopt $(PREFIX)/lib/gopt
 	$(STRIP) $(PREFIX)/lib/gopt
 

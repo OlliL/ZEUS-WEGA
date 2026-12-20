@@ -91,6 +91,7 @@ sa.shipdisk: sd41.o wdc.o libb.a
 	$(LD) -o $@ sd41.o wdc.o libb.a
 
 install: $(FILES)
+	sh ../../mkdirs.sh $(PREFIX)
 	for p in $(FILES); do cp $$p $(PREFIX)/$$p; done
 	for p in $(STRIPPED); do $(STRIP) $(PREFIX)/$$p; done
 	for p in $(FILES); do chmod 400 $(PREFIX)/$$p; done

@@ -48,6 +48,7 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 install: cpp
+	sh ../../../mkdirs.sh $(PREFIX)/lib
 	cp cpp $(PREFIX)/lib/cpp
 	$(STRIP) $(PREFIX)/lib/cpp
 

@@ -49,9 +49,7 @@ trap.o: trap.c
 	$(CC) $(CFLAGS) -c trap.c
 
 install: LIB1
-	test -d $(PREFIX)/usr || mkdir $(PREFIX)/usr
-	test -d $(PREFIX)/usr/sys || mkdir $(PREFIX)/usr/sys
-	test -d $(IDIR) || mkdir $(IDIR)
+	sh ../../mkdirs.sh $(IDIR)
 	cp LIB1 $(IDIR)/LIB1
 
 clean:

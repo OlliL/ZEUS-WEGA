@@ -43,6 +43,7 @@ boot0.rm: boot0.rm.o
 	chmod 400 $@
 
 install: pb.image
+	sh ../../mkdirs.sh $(PREFIX)
 	cp pb.image $(PREFIX)/pb.image
 
 floppies: boot0.fd

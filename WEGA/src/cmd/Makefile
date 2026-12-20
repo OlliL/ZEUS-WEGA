@@ -88,7 +88,7 @@ subdirs:
 	for d in $(SUBDIRS); do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
 
 install: single
-	sh ../mkdirs.sh $(PREFIX)/bin
+	sh ../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc
 
 	cp chkdiff.sh $(PREFIX)/bin/chkdiff ; chmod 755 $(PREFIX)/bin/chkdiff
 	cp uuclear.sh $(PREFIX)/bin/uuclear ; chmod 755 $(PREFIX)/bin/uuclear
@@ -162,7 +162,6 @@ install: single
 	sh ../mkdirs.sh $(PREFIX)/lib
 	cp clist $(PREFIX)/lib/clist ; $(STRIP) $(PREFIX)/lib/clist
 
-	sh ../mkdirs.sh $(PREFIX)/etc
 	cp UGETTY    $(PREFIX)/etc/UGETTY    ; $(STRIP) $(PREFIX)/etc/UGETTY    ; chmod  700 $(PREFIX)/etc/UGETTY
 	cp chmog     $(PREFIX)/etc/chmog     ; $(STRIP) $(PREFIX)/etc/chmog     ; chmod 4750 $(PREFIX)/etc/chmog ; rm -f $(PREFIX)/etc/chog  ; ln $(PREFIX)/etc/chmog $(PREFIX)/etc/chog
 	cp chroot    $(PREFIX)/etc/chroot    ; $(STRIP) $(PREFIX)/etc/chroot    ; chmod  700 $(PREFIX)/etc/chroot

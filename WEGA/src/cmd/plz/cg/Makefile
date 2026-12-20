@@ -51,9 +51,7 @@ build/plzcg: FORCE
 	cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
 
 install: all
-	-mkdir $(PREFIX)/usr
-	-mkdir $(PREFIX)/usr/bin
-	-mkdir $(PREFIX)/usr/lib
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/usr/bin/plzcg ; cp build/plzcg $(PREFIX)/usr/bin/plzcg ; $(STRIP) $(PREFIX)/usr/bin/plzcg ; chmod 751 $(PREFIX)/usr/bin/plzcg
 	for f in plzcg2 plzcg3 ; do rm -f $(PREFIX)/usr/lib/$$f ; cp build/$$f $(PREFIX)/usr/lib/$$f ; chmod 751 $(PREFIX)/usr/lib/$$f ; done
 	for f in plzcg2d plzcg3d ; do rm -f $(PREFIX)/usr/lib/$$f ; cp build/$$f $(PREFIX)/usr/lib/$$f ; chmod 644 $(PREFIX)/usr/lib/$$f ; done

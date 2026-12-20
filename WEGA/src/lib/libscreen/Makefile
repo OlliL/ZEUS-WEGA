@@ -31,6 +31,7 @@ build/seg/slibscreen.a: FORCE
 	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibscreen.a
 
 install: all
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libscreen.a $(PREFIX)/usr/lib/libscreen.a
 	cp build/$(BUILDDIR)seg/slibscreen.a $(PREFIX)/usr/lib/slibscreen.a

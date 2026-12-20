@@ -33,8 +33,7 @@ build/plzsys: FORCE
 	test -d build || mkdir build ; cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" -f ../Makefile plzsys
 
 install: all
-	-mkdir $(PREFIX)/usr
-	-mkdir $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	rm -f $(PREFIX)/usr/bin/plzsys ; cp build/plzsys $(PREFIX)/usr/bin/plzsys ; $(STRIP) $(PREFIX)/usr/bin/plzsys ; chmod 751 $(PREFIX)/usr/bin/plzsys
 
 clean:

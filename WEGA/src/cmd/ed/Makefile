@@ -37,6 +37,7 @@ ed.o: ed.c
 	$(CC) $(CFLAGS) $(DEFS) -c ed.c
 
 install: ed
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp ed $(PREFIX)/bin/ed
 	$(STRIP) $(PREFIX)/bin/ed
 

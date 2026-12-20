@@ -29,6 +29,7 @@ build/seg/slibtermlib.a: FORCE
 	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibtermlib.a
 
 install: all
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libtermlib.a $(PREFIX)/usr/lib/libtermlib.a
 	cp build/$(BUILDDIR)seg/slibtermlib.a $(PREFIX)/usr/lib/slibtermlib.a

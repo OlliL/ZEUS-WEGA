@@ -30,6 +30,7 @@ build/seg/slibmp.a: FORCE
 	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibmp.a
 
 install: all
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libmp.a $(PREFIX)/usr/lib/libmp.a
 	cp build/$(BUILDDIR)seg/slibmp.a $(PREFIX)/usr/lib/slibmp.a

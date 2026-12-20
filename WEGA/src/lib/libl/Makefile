@@ -33,6 +33,7 @@ build/seg/slibl.a: FORCE
 	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibl.a
 
 install: all
+	sh ../../mkdirs.sh $(PREFIX)/lib $(PREFIX)/usr/lib/lex
 	cp build/$(BUILDDIR)nonseg/libl.a $(PREFIX)/lib/libl.a
 	cp build/$(BUILDDIR)seg/slibl.a $(PREFIX)/lib/slibl.a
 	-mkdir $(PREFIX)/usr/lib $(PREFIX)/usr/lib/lex

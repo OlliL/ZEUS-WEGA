@@ -41,6 +41,7 @@ dc2.o: dc2.c
 dc1.o dc2.o: dc.h
 
 install: dc
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp dc $(PREFIX)/bin/dc
 	$(STRIP) $(PREFIX)/bin/dc
 

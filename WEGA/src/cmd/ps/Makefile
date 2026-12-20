@@ -44,6 +44,7 @@ kpa.o: kpa.c
 	$(SCCVK) $(CFLAGS) -c kpa.c
 
 install: ps
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp ps $(PREFIX)/bin/ps
 	$(STRIP) $(PREFIX)/bin/ps
 

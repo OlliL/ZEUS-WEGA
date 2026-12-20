@@ -79,12 +79,14 @@ clean:
 	rm -f crt0.o crt0.s
 
 install: $(ALL_TARGETS)
+	sh ../../../mkdirs.sh $(PREFIX)/lib
 	cp build/nonseg/cparse $(PREFIX)/lib/cparse
 	$(STRIP) $(PREFIX)/lib/cparse
 	cp build/seg/scparse   $(PREFIX)/lib/scparse
 	$(STRIP) $(PREFIX)/lib/scparse
 
 oldinstall: $(OLD_TARGETS)
+	sh ../../../mkdirs.sh $(PREFIX)/lib/v1
 	for v in v0 v0p v1 ; do \
 		[ -d $(PREFIX)/lib/$$v ] || mkdir $(PREFIX)/lib/$$v ; \
 		cp build/nonseg$$v/cparse $(PREFIX)/lib/$$v/cparse ; \

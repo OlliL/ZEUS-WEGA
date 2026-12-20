@@ -93,9 +93,7 @@ u.o: u.s mku.sh
 	rm -f u1.o
 
 install: all
-	test -d $(PREFIX)/usr || mkdir $(PREFIX)/usr
-	test -d $(PREFIX)/usr/sys || mkdir $(PREFIX)/usr/sys
-	test -d $(IDIR) || mkdir $(IDIR)
+	sh ../../mkdirs.sh $(IDIR)
 	for f in $(IFILES); do cp $$f $(IDIR)/$$f; done
 	cp wpar30/wpar.o $(IDIR)/wpar.o
 	cp boot $(PREFIX)/boot

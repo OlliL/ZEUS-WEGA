@@ -30,6 +30,7 @@ build/seg/slibu8000.a: FORCE
 	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibu8000.a
 
 install: all
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libu8000.a $(PREFIX)/usr/lib/libu8000.a
 	cp build/$(BUILDDIR)seg/slibu8000.a $(PREFIX)/usr/lib/slibu8000.a

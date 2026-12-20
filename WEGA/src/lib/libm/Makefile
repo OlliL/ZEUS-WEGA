@@ -32,6 +32,7 @@ build/seg/slibm.a: FORCE
 	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) FPUTIL=sfputil.s -f ../../Makefile slibm.a
 
 install: all
+	sh ../../mkdirs.sh $(PREFIX)/lib
 	cp build/$(BUILDDIR)nonseg/libm.a $(PREFIX)/lib/libm.a
 	cp build/$(BUILDDIR)seg/slibm.a $(PREFIX)/lib/slibm.a
 

@@ -54,6 +54,7 @@ dosformat: dosformat.o dosplit.o
 	$(CC) dosformat.o dosplit.o -o $@
 
 install: $(PROGS)
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
 	for p in $(PROGS); do cp $$p $(PREFIX)/usr/bin/$$p; $(STRIP) $(PREFIX)/usr/bin/$$p; done
 
 clean:

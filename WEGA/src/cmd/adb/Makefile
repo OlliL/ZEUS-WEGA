@@ -52,6 +52,7 @@ $(OBJECTS): defs.h glob.h mac.h mode.h machine.h suser.h
 	$(CC) $(CFLAGS) -c $<
 
 install: adb
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp adb $(PREFIX)/bin/adb
 	$(STRIP) $(PREFIX)/bin/adb
 

@@ -30,6 +30,7 @@ build/seg/slibcisam.a: FORCE
 	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcisam.a
 
 install: all
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	-mkdir $(PREFIX)/usr $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libcisam.a $(PREFIX)/usr/lib/libcisam.a
 	cp build/$(BUILDDIR)seg/slibcisam.a $(PREFIX)/usr/lib/slibcisam.a

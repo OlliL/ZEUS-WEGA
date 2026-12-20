@@ -18,6 +18,7 @@ verify: verify.o
 	$(CC) $(CFLAGS) verify.o -o $@
 
 install: verify
+	sh ../../../mkdirs.sh $(PREFIX)/bin
 	cp verify $(PREFIX)/bin/verify
 	$(STRIP) $(PREFIX)/bin/verify
 

@@ -26,6 +26,7 @@ pburn: $(OBJECTS)
 	$(CC) $(OBJECTS) -o $@
 
 install: pburn
+	sh ../../../mkdirs.sh $(PREFIX)/bin
 	cp pburn $(PREFIX)/bin/pburn
 
 clean:

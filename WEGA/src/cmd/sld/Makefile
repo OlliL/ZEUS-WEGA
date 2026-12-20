@@ -32,6 +32,7 @@ sld: $(LINKOBJS) $(LIBC)
 	$(LDBIN) -i -z -e start $(LINKOBJS) $(LIBC) -o $@
 
 install: sld
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp sld $(PREFIX)/bin/sld
 	$(STRIP) $(PREFIX)/bin/sld
 
@@ -46,6 +47,7 @@ ldmo.o: ldm.c ld.h
 	rm -f ldmo.c
 
 oldinstall: sldo
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp sldo $(PREFIX)/bin/sldo
 
 copyname.o: copyname.c ld.h

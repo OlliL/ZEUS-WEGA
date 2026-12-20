@@ -47,5 +47,6 @@ clean:
 .PHONY: all clean
 
 install: $(PROCED)
+	sh ../../../../mkdirs.sh $(PREFIX)
 	cp sa.diags $(PREFIX)/sa.diags
 	chmod 444 $(PREFIX)/sa.diags

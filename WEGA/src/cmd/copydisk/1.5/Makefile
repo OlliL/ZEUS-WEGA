@@ -18,6 +18,7 @@ copydisk: copydisk.o
 	$(CC) $(CFLAGS) copydisk.o -o $@
 
 install: copydisk
+	sh ../../../mkdirs.sh $(PREFIX)/bin
 	cp copydisk $(PREFIX)/bin/copydisk
 	$(STRIP) $(PREFIX)/bin/copydisk
 

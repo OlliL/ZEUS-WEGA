@@ -45,6 +45,7 @@ kpa.o: ../ps/kpa.c
 	cp ../ps/kpa.c kpa.c ; $(SCCVK) $(CFLAGS) -c kpa.c ; rm -f kpa.c
 
 install: pstat
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp pstat $(PREFIX)/bin/pstat
 	$(STRIP) $(PREFIX)/bin/pstat
 

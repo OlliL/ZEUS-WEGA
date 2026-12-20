@@ -34,6 +34,7 @@ build/seg/slibc.a: FORCE
 	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../Make.$$m V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
 
 install: $(ALL_TARGETS)
+	sh ../../mkdirs.sh $(PREFIX)/lib
 	cp build/$(BUILDDIR)nonseg/libc.a $(PREFIX)/lib/libc.a
 	cp build/$(BUILDDIR)nonseg/crt0.o $(PREFIX)/lib/crt0.o
 	cp build/$(BUILDDIR)seg/slibc.a $(PREFIX)/lib/slibc.a

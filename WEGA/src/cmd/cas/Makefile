@@ -37,6 +37,7 @@ old/cas: FORCE
 	cd old ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../../head/oldv7 -DOLD_CAS" ASMDEFS=-DOLD_D13 cas
 
 install: build/cas
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp build/cas $(PREFIX)/bin/cas
 	$(STRIP) $(PREFIX)/bin/cas
 

@@ -80,6 +80,7 @@ clean:
 	done
 
 install: $(ALL_TARGETS)
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp build/nonseg/cc $(PREFIX)/bin/cc
 	$(STRIP) $(PREFIX)/bin/cc
 	cp build/seg/scc   $(PREFIX)/bin/scc

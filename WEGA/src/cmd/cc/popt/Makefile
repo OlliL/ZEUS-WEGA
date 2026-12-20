@@ -56,12 +56,14 @@ clean:
 	rm -f crt0.o crt0.s
 
 install: $(ALL_TARGETS)
+	sh ../../../mkdirs.sh $(PREFIX)/lib
 	cp build/nonseg/popt $(PREFIX)/lib/popt
 	$(STRIP) $(PREFIX)/lib/popt
 	cp build/seg/spopt   $(PREFIX)/lib/spopt
 	$(STRIP) $(PREFIX)/lib/spopt
 
 oldinstall: $(OLD_TARGETS)
+	sh ../../../mkdirs.sh $(PREFIX)/lib/v1
 	for v in v0 v0p v1 v1j ; do \
 		[ -d $(PREFIX)/lib/$$v ] || mkdir $(PREFIX)/lib/$$v ; \
 		cp build/nonseg$$v/popt $(PREFIX)/lib/$$v/popt ; \

@@ -81,12 +81,14 @@ clean:
 	rm -f crt0.o crt0.s
 
 install: $(ALL_TARGETS)
+	sh ../../../mkdirs.sh $(PREFIX)/lib
 	cp build/nonseg/codgen $(PREFIX)/lib/codgen
 	$(STRIP) $(PREFIX)/lib/codgen
 	cp build/seg/scodgen   $(PREFIX)/lib/scodgen
 	$(STRIP) $(PREFIX)/lib/scodgen
 
 oldinstall: $(OLD_TARGETS)
+	sh ../../../mkdirs.sh $(PREFIX)/lib/v1
 	for v in v0 v0a v0z v0p v1 v1l v1j; do \
 		[ -d $(PREFIX)/lib/$$v ] || mkdir $(PREFIX)/lib/$$v ; \
 		cp build/nonseg$$v/codgen $(PREFIX)/lib/$$v/codgen ; \

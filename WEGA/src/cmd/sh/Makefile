@@ -46,6 +46,7 @@ service.o: service.c
 	$(CCS) $(CFLAGS) -c service.c
 
 install: sh
+	sh ../../mkdirs.sh $(PREFIX)/bin
 	cp sh $(PREFIX)/bin/sh
 	$(STRIP) $(PREFIX)/bin/sh
 	rm -f $(PREFIX)/bin/rsh
