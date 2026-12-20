@@ -3,9 +3,7 @@ compare/ed/tests.txt (host/recon/casefile.py: the format; the default file t.in 
 `ed f` with t.in on the standard input): the commands of the man page and of the switch in commands() (ed.c), the
 addresses, the regular expressions, the substitutions, the global commands, undo, the files (e, r, w, W, f), the shell
 escape and the diagnostics. Every case has an expectation on the original, written from the man page or the source.
-Not in the corpus: the encryption (x, X, -x: it runs /usr/lib/makekey), the signals (SIGHUP writes ed.hup, SIGINT), the
-limits of the temp file. An error moves the standard input to its end (error(): lseek(0, 0L, 2)): a case has at most one
-error, as its last command."""
+An error moves the standard input to its end (error(): lseek(0, 0L, 2)), but not on a pipe: the cases with "cat t.in | ed" go on behind it."""
 import os
 import sys
 
@@ -17,6 +15,9 @@ NAME = 'ed'
 ORIG = 'bin/ed'
 PROG = 'ed'
 CANDIDATES = {'wega': 'src/cmd/ed/ed'}
+INSTALLED = True	# called from a shell: behind a pipe ed goes on after an error
+ROOT_WRITES = ['usr/lib/makekey']	# the case crypt-no-key
+TIMEOUT = 60
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

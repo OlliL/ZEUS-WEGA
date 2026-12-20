@@ -627,3 +627,3407 @@ env: TERM=P8
 step: view t.in
 operator: type 'x:w\r:q!\r'
 expect: file t.in contains 'one\n'
+
+== vi-motions
+# src ex_voper.c, ex_vops3.c: every motion: words, sentences, paragraphs, sections, brackets, marks, lines, searches
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+3w2b2eeWBEE0^$0fe;;,2;,Tnte10|3l2h\010lll5\010)))(((}}{{]]]][[[[%f(%f[%%0f{%n \010 \010G1G10GH2HL2LM3j2k++-5\015\016\020
+ma3wmbjj'a`b''``'z'1`a/the\015nN?It?\015n/two/+1\015/last/z.\015?the?z5-\015//\015/nosuch\015/^\.PP/;/para\015/[ab]c\015??\015/\<it\>\015/x\010\010\010m1 mz 99l 99h 99j 99k 9999G 0k\007\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== vi-delete-yank-shift
+# src ex_vops.c, operate: d, y, <, > with every kind of motion; each undone or put back
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+u1G0dwu1G0d3wu1G0deu1G0dWu1G03ldbu1G0d$u1G0d)u5G0d}u3G0dju3G0dku4G0df.u4G0wdu0u4G0d%u6G0ddu6G03ddu8G0y]]u8G0y3wu2G02wybu2G0y/blanks\015u1G0d/The\015u2G0>>u2G03>>u2G0<<u3G0>}u1G0>Lu1G0<Gu1G0dHu3G0dMu1G0==u1G0dzu1G0yzp1GPu..U\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== vi-change
+# src vchange, vrep, vappend: c with motions, over lines, s, S, C, R, r with counts, x, X, D, ~ , J, Y, counts of inserts, the dot
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+1Gcwnew\033w.2cwtwo new\033j0c)sent\033jc2wacross\0335Gcf[brack\033c$end\0337Gc3jlines\015gone\0338GccWhole\033.2Ssubst\033Cto the end\0330Rover\033wR2\010\0103\0330rX3rYw5r\015rZ99ra0x3xw2X5x0D.J3JYp2YP3Ahi\0332ihey \0333oopen\0332Oabove\0330c99jall\033u0c0\033s2\0333sabc\033r\033c\033x.p3pPxp~\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== vi-undo
+# src vundo, vUndo: u behind every kind of change, u twice, U; nothing to undo
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+uU1Gdwuuxxx U U u ddu u 3dd u p u yyp u J u u rZ u Aapp\033u u oopen\015two\033u u jkU cwx\033U u >>u 3>>uu :1,3d\015u u :m$\015u u :s/e/E/g\015u u Rxyz\033uu~"ayy"apuudGudGu:g/e/s//3/\015uu\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== vi-registers
+# src vmain p, P, vremote, putreg: named and numbered registers, parts of lines, upper case appends, an empty one
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+"ayw"Aywj0"ap"aP"bdd"Bdd"bp"c3yyG"cp"CyyP"cP"zp"Zp1Gdddddd"1p.."9p"0pdwjpjPyw$p0Pd3w"1p2dwp"%yy\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== vi-insert-keys
+# src vgetline: erase, word erase, kill, quotes, ^D, ^T, 0^D, ^^D, NUL, backslashes, with autoindent
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+Goone two\027three\010\010\010x\015	auto\015\004\004\015deep\015\024more\0150\004zero\015^\004caret\015\026\033\026\001quoted\000 \030killed\\010 \\030 end\033i\000\033:set noai\015oone two\027three\010\010\010x\015	auto\015\004\004\015deep\015\024more\0150\004zero\015^\004caret\015\026\033\026\001quoted\000 \030killed\\010 \\030 end\033o\004\024a\027\027\027b\033ofoo\\bar\\033:set beautify\015oa\001b\007c\033O\033a\033i12345\010\010\010\010\010\010\010\033i\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+env: EXINIT=set directory=. autoindent shiftwidth=4
+
+== vi-insert-options
+# src vgetline, vmaxrep, lsmatch: wrapmargin, showmatch, abbreviations, maps in the insertion, errorbells, slowopen
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+:set wm=20 sm\015Goa long line of words that goes on and on and over the margin of the screen at last and more\033ofoo(bar[1]{2})) }\033:ab teh the\015:ab ab abbreviation\015:map! \002 bold\015oteh ab ab, teh\002 tehx\033:una teh\015oteh\033:map q dw\0151Gwq.qu:map V ixV\015:unmap q\015q:map\015:map!\015:ab\015:set noremap\015:map g q\015g:set slow eb\015Oslow\033ohere\033:map #1 x\015:unmap nosuch\015:set wm=0\015Awwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\0330ia b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b a b \033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== scroll-p8
+# src ex_vwind.c, ex_vadj.c, ex_vput.c: scrolling, z, lines put in and taken out on the terminal P8
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp60Gzt5ddP99G\004\0061G\025\0023Gd5jGpL.jjjjkk30Gz-kkk5Gz\015kk70Gyyp20Px3J:set nu\015\006j x:set nonu list\015\006:set nolist window=10\015\00230GoA\015B\015C\033ddu 10Gz8\015\006\004O\033p\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== scroll-ins
+# src ex_vwind.c, ex_vadj.c, ex_vput.c: scrolling, z, lines put in and taken out on the terminal ins
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp60Gzt5ddP99G\004\0061G\025\0023Gd5jGpL.jjjjkk30Gz-kkk5Gz\015kk70Gyyp20Px3J:set nu\015\006j x:set nonu list\015\006:set nolist window=10\015\00230GoA\015B\015C\033ddu 10Gz8\015\006\004O\033p\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=in|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:im=<I>:ei=</I>:ic=<+>:ip=.:dc=<->:up=<U>:nd=<R>:ho=<H>:ti=<TI>:te=<TE>:vs=<VS>:ve=<VE>:so=<S>:se=<s>:ta=<T>:pt:vb=<VB>:sr=<SR>:
+
+== scroll-plain
+# src ex_vwind.c, ex_vadj.c, ex_vput.c: scrolling, z, lines put in and taken out on the terminal plain
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp60Gzt5ddP99G\004\0061G\025\0023Gd5jGpL.jjjjkk30Gz-kkk5Gz\015kk70Gyyp20Px3J:set nu\015\006j x:set nonu list\015\006:set nolist window=10\015\00230GoA\015B\015C\033ddu 10Gz8\015\006\004O\033p\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=pl|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:up=<U>:nd=<R>:
+
+== scroll-region
+# src ex_vwind.c, ex_vadj.c, ex_vput.c: scrolling, z, lines put in and taken out on the terminal region
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp60Gzt5ddP99G\004\0061G\025\0023Gd5jGpL.jjjjkk30Gz-kkk5Gz\015kk70Gyyp20Px3J:set nu\015\006j x:set nonu list\015\006:set nolist window=10\015\00230GoA\015B\015C\033ddu 10Gz8\015\006\004O\033p\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=rg|test:li#12:co#40:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:cs=<CS%d,%d>:sf=<SF>:sr=<SR>:sc=<SC>:rc=<RC>:da:db:up=<U>:dm=<DM>:ed=<ED>:dc=<->:ic=<+>:
+
+== scroll-retain
+# src ex_vwind.c, ex_vadj.c, ex_vput.c: scrolling, z, lines put in and taken out on the terminal retain
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp60Gzt5ddP99G\004\0061G\025\0023Gd5jGpL.jjjjkk30Gz-kkk5Gz\015kk70Gyyp20Px3J:set nu\015\006j x:set nonu list\015\006:set nolist window=10\015\00230GoA\015B\015C\033ddu 10Gz8\015\006\004O\033p\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=rt|test:li#10:co#50:bs:xn:am:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:mi:im=<I>:ei=</I>:da:db:up=<U>:pc=.:ul:in:nc:
+
+== scroll-o2
+# src ex_vwind.c, ex_vadj.c, ex_vput.c: scrolling, z, lines put in and taken out on the terminal o2
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp60Gzt5ddP99G\004\0061G\025\0023Gd5jGpL.jjjjkk30Gz-kkk5Gz\015kk70Gyyp20Px3J:set nu\015\006j x:set nonu list\015\006:set nolist window=10\015\00230GoA\015B\015C\033ddu 10Gz8\015\006\004O\033p\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=o2
+
+== scroll-hz
+# src ex_vwind.c, ex_vadj.c, ex_vput.c: scrolling, z, lines put in and taken out on the terminal hz
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp60Gzt5ddP99G\004\0061G\025\0023Gd5jGpL.jjjjkk30Gz-kkk5Gz\015kk70Gyyp20Px3J:set nu\015\006j x:set nonu list\015\006:set nolist window=10\015\00230GoA\015B\015C\033ddu 10Gz8\015\006\004O\033p\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=hz|test:li#24:co#80:am:hz:bs:nc:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:dc=<->:im=:ei=:ic=<+>:up=<U>:eo:db:
+
+== scroll-d1
+# src ex_vwind.c, ex_vadj.c, ex_vput.c: scrolling, z, lines put in and taken out on the terminal d1
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp60Gzt5ddP99G\004\0061G\025\0023Gd5jGpL.jjjjkk30Gz-kkk5Gz\015kk70Gyyp20Px3J:set nu\015\006j x:set nonu list\015\006:set nolist window=10\015\00230GoA\015B\015C\033ddu 10Gz8\015\006\004O\033p\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=d1
+
+== wide-p8
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal P8
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== wide-ins
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal ins
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=in|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:im=<I>:ei=</I>:ic=<+>:ip=.:dc=<->:up=<U>:nd=<R>:ho=<H>:ti=<TI>:te=<TE>:vs=<VS>:ve=<VE>:so=<S>:se=<s>:ta=<T>:pt:vb=<VB>:sr=<SR>:
+
+== wide-plain
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal plain
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=pl|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:up=<U>:nd=<R>:
+
+== wide-region
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal region
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=rg|test:li#12:co#40:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:cs=<CS%d,%d>:sf=<SF>:sr=<SR>:sc=<SC>:rc=<RC>:da:db:up=<U>:dm=<DM>:ed=<ED>:dc=<->:ic=<+>:
+
+== wide-retain
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal retain
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=rt|test:li#10:co#50:bs:xn:am:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:mi:im=<I>:ei=</I>:da:db:up=<U>:pc=.:ul:in:nc:
+
+== wide-o2
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal o2
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=o2
+
+== wide-hz
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal hz
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=hz|test:li#24:co#80:am:hz:bs:nc:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:dc=<->:im=:ei=:ic=<+>:up=<U>:eo:db:
+
+== wide-instab
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal instab
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=it|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:im=<I>:ei=</I>:in:dc=<->:up=<U>:
+
+== wide-dmode
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal dmode
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=dm|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:ic=<+>:dm=<DM>:ed=<ED>:dc=<->:up=<U>:
+
+== wide-dmim
+# src ex_vput.c, vinschar, physdc: lines longer than the screen, tabs, changes in their middle on the terminal dmim
+-- t.in
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx word at the edge of the screen yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+short
+012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789 end
+	tab								far
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+last
+-- k
+3w$0wwdwxxA more\0330iin front \033j0j100|xi middle \033150|D u k rZ ~ 3J u G k 200|x cwnew\033050xpPj0fzOwideyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\0331Gddpu3GJu5G$4G0$ix\0330x	z\014:set list nu\015j$x:set nolist\0154G0xP0i	\033x\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=di|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:im=<I>:ei=</I>:dm=<I>:ed=</I>:dc=<->:up=<U>:ma=j^Jk^P:
+
+== open-glass
+# src oop, the OPENCODE parts: open mode on the terminal glass: the same commands; a terminal without addressing
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+jjkxdwwinew\033A end\033o opened\033O above\015two\033ddpPuuUcwword\033J~rX3xD./sec\015n\004\025zz\0155G3ddu>><<10G$0fe;yyp:p\015:s/e/E/\015\014\022Rover\033C change\033ccline\033Sx\033%}{)(]][[HLM\007a\010\010bc\027\0332dwPp''r\015\033:3\015:set list\015j:set nolist\015!!tr a-z A-Z\015:q\015\033:w! out\015:q!\015q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=gl|test:li#24:co#80:am:bs:ce=<E>:
+
+== open-crt
+# src oop, the OPENCODE parts: open mode on the terminal crt: the same commands; a terminal without addressing
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+jjkxdwwinew\033A end\033o opened\033O above\015two\033ddpPuuUcwword\033J~rX3xD./sec\015n\004\025zz\0155G3ddu>><<10G$0fe;yyp:p\015:s/e/E/\015\014\022Rover\033C change\033ccline\033Sx\033%}{)(]][[HLM\007a\010\010bc\027\0332dwPp''r\015\033:3\015:set list\015j:set nolist\015!!tr a-z A-Z\015:q\015\033:w! out\015:q!\015q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=ct|test:li#24:co#80:am:bs:ce=<E>:up=<U>:
+
+== open-hard
+# src oop, the OPENCODE parts: open mode on the terminal hard: the same commands; a terminal without addressing
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+jjkxdwwinew\033A end\033o opened\033O above\015two\033ddpPuuUcwword\033J~rX3xD./sec\015n\004\025zz\0155G3ddu>><<10G$0fe;yyp:p\015:s/e/E/\015\014\022Rover\033C change\033ccline\033Sx\033%}{)(]][[HLM\007a\010\010bc\027\0332dwPp''r\015\033:3\015:set list\015j:set nolist\015!!tr a-z A-Z\015:q\015\033:w! out\015:q!\015q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=hd|test:co#80:hc:os:
+
+== open-P8
+# src oop, the OPENCODE parts: open mode on the terminal P8: the same commands; a terminal without addressing
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+5open /secti/
+jjkxdwwinew\033A end\033o opened\033O above\015two\033ddpPuuUcwword\033J~rX3xD./sec\015n\004\025zz\0155G3ddu>><<10G$0fe;yyp:p\015:s/e/E/\015\014\022Rover\033C change\033ccline\033Sx\033%}{)(]][[HLM\007a\010\010bc\027\0332dwPp''r\015\033:3\015:set list\015j:set nolist\015!!tr a-z A-Z\015:q\015\033:w! out\015:q!\015q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: ex t.in
+stdin: k
+env: TERM=P8
+
+== vi-forms-open
+# src oop, vop: open and visual from ex: with a pattern, a line, a size; Q back
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+3open
+xQ1open /The/
+xQq!
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: ex t.in
+stdin: k
+env: TERM=P8
+
+== vi-forms-sizes
+# src oop, vop: open and visual from ex: with a pattern, a line, a size; Q back
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+5visual
+xQ1vi.
+xQ10vi-5
+Q12vi+8
+Q5vi^
+Qvisual 3
+Qq!
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: ex t.in
+stdin: k
+env: TERM=P8
+
+== lisp
+# src lindent, lskipbal, lskipatom, ltosolid: lisp mode: = and the motions ( ) { } over expressions
+-- t.in
+(defun f (x y)
+  (cond ((null x) y)
+	(t (cons (car x)
+		 (f (cdr x) y)))))
+
+(setq a '(1 2 3)
+b 4)
+atom other
+(g (h i) j)
+-- k
+1G=G1G))((}}{{G{%1Gd)u2Gwy(p5G]]]][[6G==2GO(new\033j>>==Go(q (r s\015t)\015u)\015v\0333Gcc(x\0331G10)5(G((((((3G(d)uy}p:set noai\0151G=G4Gww))dd\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+env: EXINIT=set directory=. lisp ai sm
+
+== filter
+# src vfilter, unix0, filter: ! with motions, !! again, %, #, !; errors
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+1G!!tr a-z A-Z\0152G!}sort\015!!\0151G!jcat -\015!Gexit 1\015uu!!echo % # \% \#\015:!echo hi !\015\015:!!\015\015:!\015:r !echo read it\015:w !cat\015\015:1,2w !cat\015\015:1,3!sort -r\015:!echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\015!w\033:sh\015echo from the shell\015exit\015:cs\015\004\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== ex-in-vi-files
+# src vmain :, ^^, ^]: ex commands typed in vi, good ones and errors: files
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- u
+file u
+func()
+-- tags
+func	u	/^func()$/
+bad	nofile	/x/
+num	t.in	3
+-- cmds
+set nu
+1p
+set nonu
+-- k
+:f other\015\015e! u\036\036:ta func\015\015x\036:e #\015\015:e! t.in\015\015/func\015\035:ta num\015\015:ta bad\015\015:ta nosuch\015\015\033\033:w! x.out\015\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+host: rm -f "$Z8K_OVERLAY"/usr/preserve/*
+
+== ex-in-vi-commands
+# src vmain :, ^^, ^]: ex commands typed in vi, good ones and errors: commands
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- u
+file u
+func()
+-- tags
+func	u	/^func()$/
+bad	nofile	/x/
+num	t.in	3
+-- cmds
+set nu
+1p
+set nonu
+-- k
+:nosuch\015\015:99p\015\015:1,3p\015\015:1,5g/e/p\015\015:=\015\015:.=\015\015:set all\015\015:set nosuch\015\015:set term?\015\015:k a\015\015:2,4t$\015\015:1ma x\015\015:'xp\015\015:j\015\015:1,2l\015\015:#\015\015:1,3nu\015\015\033\033:w! x.out\015\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+host: rm -f "$Z8K_OVERLAY"/usr/preserve/*
+
+== ex-in-vi-io
+# src vmain :, ^^, ^]: ex commands typed in vi, good ones and errors: io
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- u
+file u
+func()
+-- tags
+func	u	/^func()$/
+bad	nofile	/x/
+num	t.in	3
+-- cmds
+set nu
+1p
+set nonu
+-- k
+:r u\015\015:0r u\015\015:$r u\015\015:w >>u\015\015:w x\015\015:w u\015\015:w! u\015\015:ar\015\015:n\015\015:n! u x\015\015:rew\015\015:n\015\015:q\015\015:ve\015\015:so cmds\015\015:co$\015\015:>\015\015:<\015\015:>>3\015\015:&\015\015:~\015\015:pu\015\015:ya a\015\015:pu a\015\015:u\015\015:map\015\015\033\033:w! x.out\015\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+host: rm -f "$Z8K_OVERLAY"/usr/preserve/*
+
+== ex-in-vi-others
+# src vmain :, ^^, ^]: ex commands typed in vi, good ones and errors: others
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- u
+file u
+func()
+-- tags
+func	u	/^func()$/
+bad	nofile	/x/
+num	t.in	3
+-- cmds
+set nu
+1p
+set nonu
+-- k
+:a\015\015:i\015\015:c\015\015:o\015\015:z\015\015:cd /\015\015:cd\015\015:chd /usr\015\015:cd\015\015:pre\015\015:d 3\015\015:d a 2\015\015:m0\015\015:t.\015\015:v/e/p\015\015:s/a/b/gp\015\015:'a,'bp\015\015:/PP/\015\015:?The?\015\015:+2\015\015:-\015\015:$\015\015\033\033:w! x.out\015\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+host: rm -f "$Z8K_OVERLAY"/usr/preserve/*
+
+== leave
+# src vmain ZZ, :x, :wq: the ways out
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k2
+x:x\015
+-- k3
+x:wq! y\015
+-- k4
+:q\015
+-- k
+xZZ
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+step: vi t.in
+stdin: k2
+env: TERM=P8
+step: vi t.in
+stdin: k3
+env: TERM=P8
+step: vi t.in
+stdin: k4
+env: TERM=P8
+host: cat y
+
+== vi-forms-errors
+# src oop, vop: what they refuse
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: ex t.in
+env: TERM=P8
+env: EXINIT=set directory=.
+operator: at 'characters' type 'vi=\012'
+operator: at 'G0' type '1open/nosuch/\012'
+operator: at 'G0' type 'open x\012'
+operator: at 'G0' type 'vi nofile x\012'
+operator: at 'G0' type '99vi\012'
+operator: at 'G0' type 'q!\012'
+
+== ex-errors
+# src commands, address, error0: errors at the terminal: each message, what is typed ahead is thrown away
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: ex t.in
+env: TERM=P8
+env: EXINIT=set directory=.
+operator: at 'characters' type '\012'
+operator: at 'G0' type '1,99p\012'
+operator: at 'G0' type '3,1p\012'
+operator: at 'G0' type '1p\012k\012'
+operator: at 'G0' type 'kA\012'
+operator: at 'G0' type ''"'"'qp\012'
+operator: at 'G0' type 'nosuch\012'
+operator: at 'G0' type 'p junk\012'
+operator: at 'G0' type '3j x\012'
+operator: at 'G0' type 'g\012'
+operator: at 'G0' type 'g/x\012\012g/a/g/b/p\012'
+operator: at 'G0' type 's\012'
+operator: at 'G0' type 's/nosuch/x/\012'
+operator: at 'G0' type '&\012'
+operator: at 'G0' type '!\012'
+operator: at 'G0' type '!!\012'
+operator: at 'G0' type 'm\012'
+operator: at 'G0' type '1,3m2\012'
+operator: at 'G0' type 'w! /nodir/x\012'
+operator: at 'G0' type 'r nofile\012'
+operator: at 'G0' type 'r\012so nofile\012'
+operator: at 'G0' type 'so\012'
+operator: at 'G0' type 'e nofile x\012'
+operator: at 'G0' type 'd 0\012'
+operator: at 'G0' type 'ya A 2\012pu z\012'
+operator: at 'G0' type 'pu\012z99x\012'
+operator: at 'G0' type 'u\012u x\012'
+operator: at 'G0' type '1i\012.\012an\012'
+operator: at 'G0' type 'q x\012'
+operator: at 'G0' type '1d\012q\012'
+operator: at 'G0' type 'e u\012'
+operator: at 'G0' type 'n\012'
+operator: at 'G0' type 'rew\012'
+operator: at 'G0' type 'cd nodir\012'
+operator: at 'G0' type 'ta\012'
+operator: at 'G0' type 'ta x\012'
+operator: at 'G0' type 'unmap x\012'
+operator: at 'G0' type 'map\012set nosuch\012'
+operator: at 'G0' type 'set ts=x\012'
+operator: at 'G0' type 'set wm\012'
+operator: at 'G0' type 'set nowm=3\012'
+operator: at 'G0' type 'set directory=.\012/nosuch/\012'
+operator: at 'G0' type '/a\\(/\012'
+operator: at 'G0' type '/[/\012'
+operator: at 'G0' type '?\012'
+operator: at 'G0' type '/*/\0120p\012'
+operator: at 'G0' type '$+1\012'
+operator: at 'G0' type '-99\012'
+operator: at 'G0' type '1;2;99p\012'
+operator: at 'G0' type '%p\012=x\012'
+operator: at 'G0' type '>\012>x\012'
+operator: at 'G0' type '~\012|\012"x\012@\012'
+operator: at 'G0' type '\005\012'
+operator: at 'G0' type 'q!\012'
+
+== ex-modes
+# src gettty, plod, zop, comment: without errors: the prompt, autoindent in a and i and c, numbers, list, z, lines
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: ex t.in
+env: TERM=P8
+env: EXINIT=set directory=. autoindent
+operator: at 'characters' type '1\012\012\0125\0121z\012z-\0125z+5\0125z=\0129z^3\0129z.7\0125z5#\012+3\012--\0121,3\0121;+1p\012/PP/;/PP/p\0121a\012\011x\012\004y\012\011ab\0120\004z\012\011q\012^\004r\012s\012\\.\012.\0121i!\012no\012\011no\012.\0121,2c\012\011new\012.\012set number\0121,3p\0121a\012numbered\012.\012set list\0121,3p\012set nolist nonumber\0121,2l\0121,2nu\0121,2#\012"a comment\012!echo a\012!!b\012!cat %\012w\012sh\012echo $$ > /dev/null\012exit\012version\012args\012set\012set all\012set noprompt\0121p\012set prompt\0121,$p\0121\012\004\004u\012u\0121,3>\0121,3<\0121,2>>\0121,3j\0121j!\0121,2co$\0121,2m$\0121t.|s/T/t/|p\0121g/e/s//E/g|p\012g/PP/d|1p\012v/e/p\0121,5g/e/ma a\\\012=\012'"'"'a=\012=\012.=\012w! out\012wq! out2\012q!\012'
+
+== ex-confirm
+# src confirmed, ugo: s///c at the terminal and in vi
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: ex t.in
+env: TERM=P8
+env: EXINIT=set directory=.
+operator: at 'characters' type '1,$s/the/THE/gc\012y\012n\012yes\0121,3s/e/E/gc\012y\012y\012n\012n\012y\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\0121p\012w! out\012q!\012'
+
+== confirm-vi
+# src confirmed: s///c in vi
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+:1,2s/e/E/gc\015y\015n\015\015y\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015\015:1p\015\015\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== recover
+# src preserve, recover: :pre keeps the buffer; -r lists it, -r FILE takes it back
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- r1
+1,4p
+w! r1out
+q
+-- k
+oadded\033:pre\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+step: ls /usr/preserve
+step: ex -r
+step: ex -r t.in
+stdin: r1
+env: TERM=P8
+host: rm -f "$Z8K_OVERLAY"/usr/preserve/*; ls
+
+== recover-command
+# src commands recover: the buffer taken back in an ex that runs; one that is not there
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- r2
+1p
+rec t.in
+1,3p
+2p
+q!
+-- r3
+q!
+-- k
+oadded\033:pre\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+step: ex t.in
+stdin: r2
+env: TERM=P8
+step: ex -r nosuch
+stdin: r3
+env: TERM=P8
+host: rm -f "$Z8K_OVERLAY"/usr/preserve/*; ls
+
+== hangup
+# src onhup: HUP in vi and in ex with a change
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+env: TERM=P8
+step: vi t.in
+operator: at 'end' type 'dd'
+signal: HUP after 2
+step: ex t.in
+operator: at 'lines' type '1d\n'
+signal: HUP after 1
+step: ls /usr/preserve
+step: ex -r t.in
+stdin: r1
+host: rm -f "$Z8K_OVERLAY"/usr/preserve/*
+-- r1
+1,2p
+q!
+
+== interrupt
+# src onintr, vintr: the interrupt typed at commands, in an insertion, at a :, in a search, behind d
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- k
+\177\1772j\177oabc\177xd\177:s/a\177/zz\177"\177r\177m\177\033\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== interrupt-ex
+# src onintr: in ex: at the prompt, in an append
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: ex t.in
+env: TERM=P8
+env: EXINIT=set directory=.
+operator: at 'characters' type '1a\012xyz\012ab\177'
+operator: at 'nterrupt' type '1,3p\012q!\012'
+
+== options
+# src set, main: the command line: -v, -, -l, -wN, -R, +, +N, +/pat, -x, several files; the options that change something
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- u
+file u
+-- k1
+:q!\015
+-- k
+:set autowrite\015:n\015:n\015x:rew\015:ar\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi +/section -w8 t.in u
+stdin: k
+env: TERM=P8
+step: ex -v -R t.in
+stdin: k1
+env: TERM=P8
+step: ex -l -v t.in
+stdin: k1
+env: TERM=P8
+step: vi +5 t.in
+stdin: k1
+env: TERM=P8
+step: vi + t.in
+stdin: k1
+env: TERM=P8
+step: vi
+stdin: k1
+env: TERM=P8
+step: vi -t
+stdin: k1
+env: TERM=P8
+step: vi -z t.in
+stdin: k1
+env: TERM=P8
+step: vi nofile
+stdin: k1
+env: TERM=P8
+
+== speed-300
+# src setsize, vok, the delays and the size of the window at 300 baud; redraw, optimize
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp:set redraw optimize\0155Gdd3pJ\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: sh -c 'stty 300; vi t.in'
+stdin: k
+env: TERM=P8
+
+== speed-1200
+# src setsize, vok, the delays and the size of the window at 1200 baud; redraw, optimize
+-- t.in
+line 1 of the long file, with some words in it
+line 2 of the long file, with some words in it
+line 3 of the long file, with some words in it
+line 4 of the long file, with some words in it
+line 5 of the long file, with some words in it
+line 6 of the long file, with some words in it
+line 7 of the long file, with some words in it
+line 8 of the long file, with some words in it
+line 9 of the long file, with some words in it
+line 10 of the long file, with some words in it
+line 11 of the long file, with some words in it
+line 12 of the long file, with some words in it
+line 13 of the long file, with some words in it
+line 14 of the long file, with some words in it
+line 15 of the long file, with some words in it
+line 16 of the long file, with some words in it
+line 17 of the long file, with some words in it
+line 18 of the long file, with some words in it
+line 19 of the long file, with some words in it
+line 20 of the long file, with some words in it
+line 21 of the long file, with some words in it
+line 22 of the long file, with some words in it
+line 23 of the long file, with some words in it
+line 24 of the long file, with some words in it
+line 25 of the long file, with some words in it
+line 26 of the long file, with some words in it
+line 27 of the long file, with some words in it
+line 28 of the long file, with some words in it
+line 29 of the long file, with some words in it
+line 30 of the long file, with some words in it
+line 31 of the long file, with some words in it
+line 32 of the long file, with some words in it
+line 33 of the long file, with some words in it
+line 34 of the long file, with some words in it
+line 35 of the long file, with some words in it
+line 36 of the long file, with some words in it
+line 37 of the long file, with some words in it
+line 38 of the long file, with some words in it
+line 39 of the long file, with some words in it
+line 40 of the long file, with some words in it
+line 41 of the long file, with some words in it
+line 42 of the long file, with some words in it
+line 43 of the long file, with some words in it
+line 44 of the long file, with some words in it
+line 45 of the long file, with some words in it
+line 46 of the long file, with some words in it
+line 47 of the long file, with some words in it
+line 48 of the long file, with some words in it
+line 49 of the long file, with some words in it
+line 50 of the long file, with some words in it
+line 51 of the long file, with some words in it
+line 52 of the long file, with some words in it
+line 53 of the long file, with some words in it
+line 54 of the long file, with some words in it
+line 55 of the long file, with some words in it
+line 56 of the long file, with some words in it
+line 57 of the long file, with some words in it
+line 58 of the long file, with some words in it
+line 59 of the long file, with some words in it
+line 60 of the long file, with some words in it
+line 61 of the long file, with some words in it
+line 62 of the long file, with some words in it
+line 63 of the long file, with some words in it
+line 64 of the long file, with some words in it
+line 65 of the long file, with some words in it
+line 66 of the long file, with some words in it
+line 67 of the long file, with some words in it
+line 68 of the long file, with some words in it
+line 69 of the long file, with some words in it
+line 70 of the long file, with some words in it
+line 71 of the long file, with some words in it
+line 72 of the long file, with some words in it
+line 73 of the long file, with some words in it
+line 74 of the long file, with some words in it
+line 75 of the long file, with some words in it
+line 76 of the long file, with some words in it
+line 77 of the long file, with some words in it
+line 78 of the long file, with some words in it
+line 79 of the long file, with some words in it
+line 80 of the long file, with some words in it
+line 81 of the long file, with some words in it
+line 82 of the long file, with some words in it
+line 83 of the long file, with some words in it
+line 84 of the long file, with some words in it
+line 85 of the long file, with some words in it
+line 86 of the long file, with some words in it
+line 87 of the long file, with some words in it
+line 88 of the long file, with some words in it
+line 89 of the long file, with some words in it
+line 90 of the long file, with some words in it
+line 91 of the long file, with some words in it
+line 92 of the long file, with some words in it
+line 93 of the long file, with some words in it
+line 94 of the long file, with some words in it
+line 95 of the long file, with some words in it
+line 96 of the long file, with some words in it
+line 97 of the long file, with some words in it
+line 98 of the long file, with some words in it
+line 99 of the long file, with some words in it
+line 100 of the long file, with some words in it
+-- k
+\006\006\002\004\004\0255\004\00420Gz\015z.z-10z.z10\015z5.z+z^zx\014\022H\025\025\02550G3\0061\002\002\002ddJ40GMdLp:set redraw optimize\0155Gdd3pJ\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: sh -c 'stty 1200; vi t.in'
+stdin: k
+env: TERM=P8
+
+== exrc
+# src main, source: .exrc of the home directory, EXINIT not set; an error in it
+-- t.in
+The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
+It goes on here, in line two; and two_words w0rds +-*/ more.
+
+.SH NAME
+A section begins [one [two] three] {four (five) six}.
+.PP
+A paragraph of the text.  It has some lines,
+of which this is the second.
+	tab	in	it  and blanks   
+.PP
+last paragraph(a(b)c)
+
+func()
+{
+	if (x) {
+		y = [1, 2, (3)];
+	}
+}
+
+next(a)
+{
+	return a;
+}
+/* end */
+-- .exrc
+set ai nu
+map q x
+nosuch
+set list
+-- k
+:set\015\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: env - TERM=P8 HOME=. /bin/vi t.in
+stdin: k
+env: TERM=P8
+
+== tabs-p8
+# src vinschar, viin, vishft, vnpins, physdc: characters put in and taken out in front of tabs on the terminal P8
+-- t.in
+a	b	c	d	e
+xx	yy	zz
+		deep
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq	r	t
+12345678	9
+-- k
+iabcdefghijk\0330xxxxxxxxxx0wi	more\0330dwuj0itabs in front \0330RoverX\0330Duj0i12345678901\033$xxxj0wi12	34\0330x0i\010\010\033j0cwnew	word\0330dw3GA	end\033^iX\033.....\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=P8
+
+== tabs-ins
+# src vinschar, viin, vishft, vnpins, physdc: characters put in and taken out in front of tabs on the terminal ins
+-- t.in
+a	b	c	d	e
+xx	yy	zz
+		deep
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq	r	t
+12345678	9
+-- k
+iabcdefghijk\0330xxxxxxxxxx0wi	more\0330dwuj0itabs in front \0330RoverX\0330Duj0i12345678901\033$xxxj0wi12	34\0330x0i\010\010\033j0cwnew	word\0330dw3GA	end\033^iX\033.....\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=in|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:im=<I>:ei=</I>:ic=<+>:ip=.:dc=<->:up=<U>:nd=<R>:ho=<H>:ti=<TI>:te=<TE>:vs=<VS>:ve=<VE>:so=<S>:se=<s>:ta=<T>:pt:vb=<VB>:sr=<SR>:
+
+== tabs-instab
+# src vinschar, viin, vishft, vnpins, physdc: characters put in and taken out in front of tabs on the terminal instab
+-- t.in
+a	b	c	d	e
+xx	yy	zz
+		deep
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq	r	t
+12345678	9
+-- k
+iabcdefghijk\0330xxxxxxxxxx0wi	more\0330dwuj0itabs in front \0330RoverX\0330Duj0i12345678901\033$xxxj0wi12	34\0330x0i\010\010\033j0cwnew	word\0330dw3GA	end\033^iX\033.....\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=it|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:im=<I>:ei=</I>:in:dc=<->:up=<U>:
+
+== tabs-dmode
+# src vinschar, viin, vishft, vnpins, physdc: characters put in and taken out in front of tabs on the terminal dmode
+-- t.in
+a	b	c	d	e
+xx	yy	zz
+		deep
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq	r	t
+12345678	9
+-- k
+iabcdefghijk\0330xxxxxxxxxx0wi	more\0330dwuj0itabs in front \0330RoverX\0330Duj0i12345678901\033$xxxj0wi12	34\0330x0i\010\010\033j0cwnew	word\0330dw3GA	end\033^iX\033.....\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=dm|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:ic=<+>:dm=<DM>:ed=<ED>:dc=<->:up=<U>:
+
+== tabs-dmim
+# src vinschar, viin, vishft, vnpins, physdc: characters put in and taken out in front of tabs on the terminal dmim
+-- t.in
+a	b	c	d	e
+xx	yy	zz
+		deep
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq	r	t
+12345678	9
+-- k
+iabcdefghijk\0330xxxxxxxxxx0wi	more\0330dwuj0itabs in front \0330RoverX\0330Duj0i12345678901\033$xxxj0wi12	34\0330x0i\010\010\033j0cwnew	word\0330dw3GA	end\033^iX\033.....\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=di|test:li#24:co#80:am:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:im=<I>:ei=</I>:dm=<I>:ed=</I>:dc=<->:up=<U>:ma=j^Jk^P:
+
+== tabs-d1
+# src vinschar, viin, vishft, vnpins, physdc: characters put in and taken out in front of tabs on the terminal d1
+-- t.in
+a	b	c	d	e
+xx	yy	zz
+		deep
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq	r	t
+12345678	9
+-- k
+iabcdefghijk\0330xxxxxxxxxx0wi	more\0330dwuj0itabs in front \0330RoverX\0330Duj0i12345678901\033$xxxj0wi12	34\0330x0i\010\010\033j0cwnew	word\0330dw3GA	end\033^iX\033.....\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=d1
+
+== tabs-region
+# src vinschar, viin, vishft, vnpins, physdc: characters put in and taken out in front of tabs on the terminal region
+-- t.in
+a	b	c	d	e
+xx	yy	zz
+		deep
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq	r	t
+12345678	9
+-- k
+iabcdefghijk\0330xxxxxxxxxx0wi	more\0330dwuj0itabs in front \0330RoverX\0330Duj0i12345678901\033$xxxj0wi12	34\0330x0i\010\010\033j0cwnew	word\0330dw3GA	end\033^iX\033.....\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=rg|test:li#12:co#40:bs:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:cs=<CS%d,%d>:sf=<SF>:sr=<SR>:sc=<SC>:rc=<RC>:da:db:up=<U>:dm=<DM>:ed=<ED>:dc=<->:ic=<+>:
+
+== tabs-retain
+# src vinschar, viin, vishft, vnpins, physdc: characters put in and taken out in front of tabs on the terminal retain
+-- t.in
+a	b	c	d	e
+xx	yy	zz
+		deep
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq	r	t
+12345678	9
+-- k
+iabcdefghijk\0330xxxxxxxxxx0wi	more\0330dwuj0itabs in front \0330RoverX\0330Duj0i12345678901\033$xxxj0wi12	34\0330x0i\010\010\033j0cwnew	word\0330dw3GA	end\033^iX\033.....\033:w! out\015:q!\015
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: vi t.in
+stdin: k
+env: TERM=test
+env: TERMCAP=rt|test:li#10:co#50:bs:xn:am:cm=<M%d,%d>:cl=<C>:ce=<E>:cd=<D>:al=<A>:dl=<L>:mi:im=<I>:ei=</I>:da:db:up=<U>:pc=.:ul:in:nc:
+
+== expressions
+# src compile, execute, advance, cclass, dosub, fixcase: every form of an expression, magic and not, ignorecase; \\U \\L \\u \\l, ~, &
+-- t.in
+ab
+b
+aaab
+a.b
+*a
+xyz
+a$b
+abc
+123
+a-c
+x9y
+-
+aabbz
+abab
+ababab!
+ab*
+xx
+a/b
+x]y
+The END of it
+it\n
+~t&
+-- k
+g/a*b/nu
+g/a.b/nu
+g/a\.b/nu
+g/.*b/nu
+g/x.*z/nu
+g/a$b/nu
+g/^b/nu
+g/^a*b/nu
+g/ab*$/nu
+g/b$/nu
+g/[a-c]/nu
+g/[^a-z]/nu
+g/^[^a-z]/nu
+g/[x-]/nu
+g/^[0-9]*9/nu
+g/[ab]*z/nu
+g/\(ab\)\1/nu
+g/\(x\)\1/nu
+g/\<it\>/nu
+g/\<E/nu
+g/D\>/nu
+g/a\/b/nu
+g/\~t/nu
+g/[a\]]/nu
+g/x\*/nu
+g/\$/nu
+g/\^/nu
+se nomagic
+g/a\*b/p
+g/a\.b/p
+g/a.b/p
+g/\[a-c]/p
+g/~t/p
+g/a\\/p
+g/.$/p
+se ignorecase magic
+g/THE/p
+g/[A-B]/p
+g/\(AB\)\1/p
+se noic
+1
+/b/;/b/p
+\/p
+1s/b/X/p
+\&p
+20s/The/\U&\E-\L&\e/p
+20s/END/\l&\u&/p
+s/\(of\) \(it\)/\u\2 \U\1x\3/p
+1,$s/b/&&/g
+1,$s/a/~c/
+se nomagic
+g/THE/s/N/&\&~\~/p
+se magic
+g/THE/&
+g/THE/~
+g/THE/s/t/\
+/p
+1,5s/a/\//g 2
+1,$s/$/!/
+1,$s/x*/-/g
+20,$p
+w! out
+q!
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-letter
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+saxbx
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-slash
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/x\y\/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-badre
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+\x
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-noscan
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+\/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-nosub
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+\&
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-nodelim
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/abc
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-class
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/[abc/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-many
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/\(\(\(\(\(\(\(\(\(\(/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-close
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/a\)/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-newline
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+g/a\nb/p
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-long
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-overflow
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+1s/a/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/
+1s/b/&&&&&&&&&&&&&&/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-digit
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+1s/a/\1/p
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-backref
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/\1/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-range
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/[z-a]/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-star
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/\(b\)*/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-empty
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+/[]a]/
+-- case
+step: ex t.in
+stdin: k
+
+== expressions-bad-starfirst
+# src compile, dosub: an error (ex ends at the first one when it reads a file)
+-- t.in
+ab
+axb
+-- k
+g/*a/p
+-- case
+step: ex t.in
+stdin: k
+
+== glob
+# src glob, gscan, getargs, filename: names with *, %, \043, ~, quotes; w over other files, parts, >>
+-- t.in
+one
+two
+-- a1
+file a1
+-- a2
+file a2
+-- k
+n a*
+1p
+n
+1p
+e \043
+f
+r %
+w! >> new
+1w! part
+w! a1
+r !echo $0 x | cat
+e! a[2]
+w
+1w >>a1
+f nix
+w
+n! t.in a1 a2
+ar
+n
+n
+rew
+q
+-- case
+step: ex t.in
+stdin: k
+host: rm -f Ex*
+
+== glob-errors
+# src glob, getone, wop: names that match nothing, more than one
+-- t.in
+one
+-- a1
+file a1
+-- a2
+file a2
+-- k1
+e a*
+-- k2
+e nofile*
+-- k3
+w a1
+-- k4
+1w! >>nodir/x
+-- k5
+w >>nofile
+-- k6
+w d
+-- k7
+n 'a b' "c d" e\ f
+ar
+-- case
+host: mkdir d
+step: ex t.in
+stdin: k1
+step: ex t.in
+stdin: k2
+step: ex t.in
+stdin: k3
+step: ex t.in
+stdin: k4
+step: ex t.in
+stdin: k5
+step: ex t.in
+stdin: k6
+step: ex t.in
+stdin: k7
+step: sh -c 'ex a[12] < k7'
+host: rm -f Ex*
+
+== files-odd
+# src getfile, rop, iostats, wop: no newline at the end, NULs, bytes with the high bit, long lines, directories, special files, empty and read-only files
+-- k
+1p
+q!
+-- k2
+w
+w! ro
+q!
+-- case
+machine: user 100 10
+host: mkdir d; printf 'no newline' > nonl; printf 'a\000b\nc\344d\n' > bin; (printf '%0600d\n' 1; echo x) > long; : > empty; echo ro > ro; chmod 444 ro; echo no > no; chmod 0 no; printf '\347\007\000\000' > obj; printf '\043!/bin/sh\necho\n' > script; chmod 755 script
+step: ex nonl
+stdin: k
+step: ex bin
+stdin: k
+step: ex long
+stdin: k
+step: ex empty
+stdin: k
+step: ex no
+stdin: k
+step: ex obj
+stdin: k
+step: ex /dev/null
+stdin: k
+step: ex /dev/tty
+stdin: k
+step: ex script
+stdin: k2
+step: ex ro
+stdin: k2
+step: ex -R nonl
+stdin: k2
+host: chmod 644 no; rm -f Ex*
+
+== full
+# src wrerror, syserror, blkio: the file system is full: of the file, of the temporary file
+-- k
+r t.in
+r t.in
+w! new
+q!
+-- case
+machine: space . 24
+host: i=0; while [ $i -lt 150 ]; do echo "line $i of a file"; i=`expr $i + 1`; done > t.in
+step: ex t.in
+stdin: k
+host: rm -f Ex* new
+
+== no-directory
+# src fileinit: the directory of the temporary file is not there
+-- t.in
+one
+-- k
+1p
+q!
+-- case
+step: ex t.in
+stdin: k
+env: EXINIT=set directory=/nodir
+step: ex t.in
+stdin: k
+env: EXINIT=set nosuch
+step: ex -
+stdin: k
+
+== big-yanks
+# src getblock, putline, YANKreg, KILLreg, shread, synctmp: a buffer of many blocks, registers of many blocks
+-- k
+1,$ya a
+$pu a
+$pu a
+1,$y b
+$pu b
+$pu b
+$pu b
+1,$d c
+pu c
+$=
+1,200ya A
+$pu a
+$=
+1,$g/99/s/l/L/
+1,2000m$
+$=
+1p
+$p
+u
+1,3000d
+u
+1p
+w! big
+q
+-- case
+host: i=0; while [ $i -lt 600 ]; do echo "line $i of a file that is so long"; i=`expr $i + 1`; done > t.in
+step: ex t.in
+stdin: k
+host: cksum big; rm -f big Ex* t.in
+
+== big-moves
+# src getblock, putline, YANKreg, KILLreg, shread, synctmp: a buffer of many blocks, registers of many blocks
+-- k
+1,$g/99/s/l/L/
+1,200m$
+$=
+1p
+$p
+u
+1,$d
+u
+1p
+1,$>
+w! big
+q
+-- case
+host: i=0; while [ $i -lt 500 ]; do echo "line $i of a file that is so long"; i=`expr $i + 1`; done > t.in
+step: ex t.in
+stdin: k
+host: cksum big; rm -f big Ex* t.in

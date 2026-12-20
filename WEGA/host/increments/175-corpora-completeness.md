@@ -161,7 +161,9 @@ Phase B, the cases (against the shipped build):
   - [x] B2c (2026-12-20) error 62 -> 89, doscp 58 -> 92, uimage 65 -> 96, fsdb 68 -> 91, chkin 69 -> 94; dosmkdir stays at 61: the rest is dosin, dosdel,
     fatdel, putde of the shared modules, never called (96 without them). Not reached besides: ri, qpersperdexplode of error (never called), the branches
     of pi behind the faulty code; write errors of a floppy. Found: the old cc spoils two conditions of error's pi; a full DCP disk (B6, 3)
-  - [ ] B2d ed 60, ex 57 (8236 instructions not reached)
+  - [x] B2d (2026-12-20) ed 60 -> 96 (44 cases: every message, encryption, restricted, signals, full disk), ex 57 -> 91 (135 cases: every command of vi and ex,
+    open mode, 13 kinds of terminals, recovery, lisp). Not reached: the %f, %e formats of doprnt, a .profile of keys without capitals (getbr, UC), calls
+    that fail, vcookit
   - [ ] B2e csh 59 (4970), sh 71 (1768)
   - [ ] B2f lint1 52 (4963), cas 68 (3364), sld 68 (2492)
   - [ ] B2g codgen, scodgen 74 (3866, 3857), cparse, scparse 84 (1972, 1999), gopt 81 (2760)
