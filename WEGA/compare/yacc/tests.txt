@@ -188,3 +188,2265 @@ s	:	A '=' s
 	;
 -- case
 step: yacc -v t.in
+
+== x-forms
+# y2.c: declarations, types, precedence, actions, conflicts, rules never reduced
+-- type.y
+%{
+int x; /* in the head */
+%}
+%union { int i; struct { char *s; } n; /* c */ }
+%token <i> NUM 300 ID
+%token <n> STR
+%token A B 301 'c' '\n' '\'' '\\' '\t' '\101'
+%left <i> '+' '-'
+%left '*' '/'
+%right UM
+%nonassoc '<' '>'
+%type <i> expr term
+%type <n> name
+%start prog
+%%
+prog : prog expr '\n' { printf("%d\n", $2); } | ;
+expr : expr '+' expr { $$ = $1 + $3; }
+	| expr '-' expr ={ $$ = $1 - $3; }
+	| '-' expr %prec UM { $$ = -$2; }
+	| expr '<' expr = { $$ = $1 < $3; }
+	| term
+	;
+term : NUM | '(' { $<i>$ = 1; } expr ')' { $$ = $<i>2 + $3; }
+	| name { $$ = $1.s != 0; /* a } in a comment */ x = '}'; "}"; }
+	;
+name : ID { $$.s = "a \" }"; if (x) { x = 0; } } | STR ;
+%%
+main() { return yyparse(); }
+/* the tail %% */
+-- old.y
+%token A, B C;
+%term D 400
+%0 E
+%< F
+%> H
+%2 I
+%binary J
+\\left K
+%%
+s : A B
+  | A C ;
+s : D E = return(1);
+  | F H
+t : I J K | s ;
+u : t | u t
+-- rr.y
+%%
+s : a 'x' | b 'x' | a 'y' ;
+a : 'q' ;
+b : 'q' ;
+e : e '+' e | e '*' e | 'n' ;
+-- sr.y
+%token IF ELSE X
+%%
+s : IF s | IF s ELSE s | X ;
+-- prec.y
+%left 'a'
+%right 'b'
+%nonassoc 'c'
+%%
+e : e 'a' e | e 'b' e | e 'c' e | 'x' e %prec 'b' | 'y' %prec 'a' ';' | 'd' ;
+-- unused.y
+%token X Y
+%%
+s : X ;
+t : Y ;
+u : t X ;
+v : ;
+w : v w ;
+-- error.y
+%token N
+%%
+l : | l s ';' | l error ';' { yyerrok; yyclearin; } | error { YYABORT; YYACCEPT; YYERROR; } ;
+s : N | N '=' s | '(' s error | '(' s ')' ;
+-- empty.y
+%%
+a : b c d ; b : | 'b' ; c : | c 'c' ; d : | 'd' d ;
+-- lalr.y
+%%
+s : 'a' e 'a' | 'b' e 'b' | 'a' f 'b' | 'b' f 'a' ; e : 'e' ; f : 'e' ;
+-- rnd0.y
+%token T0 T1 T2
+%%
+n0 : T0
+	| T2 T1 n2
+	| T1 { a12(); }
+	| n1 T2 T2 T2 { a55(); }
+	| '/' n3
+	;
+n1 : T1
+	| 
+	| n0 n3 n0 ')' { a41(); }
+	| n1 n1 T0 n3 T1
+	;
+n2 : T2
+	|  { a37(); }
+	| T1 n1 n2 T2 n2
+	| T0 T2 { a8(); }
+	| 
+	;
+n3 : T0
+	| n0
+	| '=' T0 n3 ']'
+	;
+-- rnd1.y
+%token T0 T1 T2 T3 T4 T5
+%%
+n0 : T0
+	| n1 T3 n7 '/' { a3(); }
+	| T0 '(' n3
+	;
+n1 : T1
+	| T0 '+'
+	;
+n2 : T2
+	| T3 n3 n7 ')' T1
+	| n6 n1 { a92(); }
+	| T2 n6
+	| T2 ']' n6 '+' T5
+	;
+n3 : T3
+	| T4 n5 T5 T1 T3 { a93(); }
+	| 
+	| n6 '*'
+	| 
+	;
+n4 : T4
+	| T4 T2 ','
+	|  { a94(); }
+	;
+n5 : T5
+	| n3 T0 T2 '/'
+	| T2 T0 T4
+	;
+n6 : T0
+	| '/' '=' '-'
+	| T5 T0
+	| T0 n2 { a8(); }
+	;
+n7 : T1
+	| T1
+	| n7 n7 T0 T2 T1 { a32(); }
+	;
+-- rnd2.y
+%token T0 T1 T2 T3 T4 T5 T6 T7
+%%
+n0 : T0
+	|  { a21(); }
+	;
+n1 : T1
+	| ',' T2
+	| T5 T7 T0 n5 T5
+	| n8 T2 T0 { a22(); }
+	;
+n2 : T2
+	| T2 n7 n11 T5
+	| T7 T6
+	;
+n3 : T3
+	| T7 T7 T5 ']' n7 { a92(); }
+	| n7 ')' n2 n9 { a61(); }
+	| T6 T3
+	| n9 n5
+	;
+n4 : T4
+	| T0 T3 '-' n2 n3
+	| 
+	;
+n5 : T5
+	|  { a22(); }
+	;
+n6 : T6
+	| T1 n0 T0 T2 n2
+	| '[' '/' T0 T1 { a62(); }
+	;
+n7 : T7
+	| T0 n6
+	;
+n8 : T0
+	| n1 ')' n0
+	| T6
+	;
+n9 : T1
+	| n5 { a77(); }
+	| '=' n10 T0 { a21(); }
+	| 
+	;
+n10 : T2
+	| n11 n3 T7 T1
+	| n9 n4 '(' T0 { a49(); }
+	;
+n11 : T3
+	| T1 { a12(); }
+	|  { a29(); }
+	|  { a66(); }
+	| T4 T6 T3 n6 T0
+	;
+-- rnd3.y
+%token T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11
+%%
+n0 : T0
+	| T5 n15 '-' ']' { a29(); }
+	| n15
+	;
+n1 : T1
+	| '*' T2 n16 { a1(); }
+	| n5 n18 T0 n8 T11
+	| n13 T9 T2
+	|  { a63(); }
+	;
+n2 : T2
+	| n13 n9
+	| '=' ',' T5
+	;
+n3 : T3
+	| n5 ')'
+	;
+n4 : T4
+	| ';' n18 T1 T10 n2 { a8(); }
+	;
+n5 : T5
+	| T6
+	|  { a78(); }
+	|  { a75(); }
+	| '(' T0 { a9(); }
+	;
+n6 : T6
+	| T3 n9 '*' ')' { a17(); }
+	;
+n7 : T7
+	| T8 T9 '-'
+	| T10 n7 n13 n16 { a43(); }
+	| 
+	| T6 ';' T10 ']' { a45(); }
+	;
+n8 : T8
+	| T9 T10 T5 T7 T9 { a46(); }
+	| T5
+	| T6 T0
+	;
+n9 : T9
+	| T10 n7 { a86(); }
+	| '-' T5 n7
+	;
+n10 : T10
+	|  { a83(); }
+	| n14 { a15(); }
+	;
+n11 : T11
+	| n10 n18 T4 T10 { a79(); }
+	;
+n12 : T0
+	| T4 T4 T10 T6
+	| 
+	| T7
+	;
+n13 : T1
+	| n7 T7 n16 n17 { a29(); }
+	| 
+	| T3 T11
+	| n13
+	;
+n14 : T2
+	| n5 T3 '='
+	;
+n15 : T3
+	| T2 T8 T0 T3 { a15(); }
+	;
+n16 : T4
+	| n4
+	| 
+	;
+n17 : T5
+	| 
+	| T8
+	| 
+	| 
+	;
+n18 : T6
+	|  { a8(); }
+	| n2 T7 T5 { a49(); }
+	;
+n19 : T7
+	| T4 T5 T2 '['
+	| T5 T10 n12 '+'
+	| T10 T11 T11
+	|  { a68(); }
+	;
+-- rnd4.y
+%token T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 T16 T17 T18 T19
+%%
+n0 : T0
+	| T12 T2 { a51(); }
+	| n24 T16 T8 n3 { a3(); }
+	;
+n1 : T1
+	| T9 T11 { a77(); }
+	| '=' T7
+	| 
+	;
+n2 : T2
+	| 
+	| n9 n16 T13 '['
+	| T1 { a59(); }
+	;
+n3 : T3
+	| T15 n4 n6 T6
+	| T11 T18 T17 { a41(); }
+	| 
+	;
+n4 : T4
+	| n19 n3 { a22(); }
+	| T1 T2
+	;
+n5 : T5
+	| ')' T9 T4 n13 n19
+	|  { a24(); }
+	| T8 T5 T0 { a58(); }
+	;
+n6 : T6
+	| n11 n18 { a26(); }
+	| n3 T1 n19
+	;
+n7 : T7
+	| T15 ')' n3 n9
+	| '/' T7 T15 { a53(); }
+	;
+n8 : T8
+	| '['
+	| T1 T7 T7
+	| T1 n10
+	| T1 T2 T18 n5 { a84(); }
+	;
+n9 : T9
+	| T13 T8 T12 n2 n8
+	| T12 n4 n8 '+' n22
+	| T12 n6 n6 n0
+	| T12 n17 { a25(); }
+	;
+n10 : T10
+	| '=' n15 n14 T1 '-'
+	| '*' T2
+	;
+n11 : T11
+	| n2 T17
+	;
+n12 : T12
+	| T15 n12 { a14(); }
+	| n11 T13 T14 T6
+	;
+n13 : T13
+	| T17 T5 T4 { a43(); }
+	| T0 n0
+	| 
+	| n19 T2 T13
+	;
+n14 : T14
+	| n20 { a6(); }
+	| n17 n14 n18 T16
+	| '[' T19 T10 T2
+	;
+n15 : T15
+	| n11 T11
+	|  { a82(); }
+	;
+n16 : T16
+	| ')' T0
+	| n2 n3 T18 n21
+	;
+n17 : T17
+	|  { a61(); }
+	;
+n18 : T18
+	| n21 T12 n7 n22 { a47(); }
+	| n17
+	;
+n19 : T19
+	| T10 T13 '(' { a69(); }
+	| ',' n12 n19 { a65(); }
+	| 
+	| n19 n2 n15 T15 n24 { a30(); }
+	;
+n20 : T0
+	| T1 T18
+	;
+n21 : T1
+	| 
+	| n6 { a40(); }
+	|  { a7(); }
+	;
+n22 : T2
+	| n22 T4 '*' n23 { a46(); }
+	| T17 T13 T9 T2 T5
+	| T17 '[' { a49(); }
+	;
+n23 : T3
+	| n8 n0 T4 { a14(); }
+	;
+n24 : T4
+	| T0
+	;
+-- rnd5.y
+%token T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 T16 T17 T18 T19 T20 T21 T22 T23 T24 T25 T26 T27 T28 T29
+%%
+n0 : T0
+	| T22 n23 '=' T14 n7
+	| T15
+	| T18 T23 T8 { a98(); }
+	;
+n1 : T1
+	| n2 { a79(); }
+	| T0 n0 T6
+	| n9 { a25(); }
+	| n20 T22 T28 T0 { a21(); }
+	;
+n2 : T2
+	| T9 n18 { a86(); }
+	| T9 T9 T10 T15 n1 { a2(); }
+	;
+n3 : T3
+	| T25 T12 '+'
+	| T6 T7 n14 T11 n8
+	| 
+	;
+n4 : T4
+	| T2 T16
+	| T29
+	|  { a40(); }
+	;
+n5 : T5
+	| n20 { a88(); }
+	| n5 n2
+	| n1 T19 T8 T13 { a81(); }
+	;
+n6 : T6
+	| T6 T23 '*'
+	;
+n7 : T7
+	|  { a47(); }
+	| T13 { a58(); }
+	| n16 T15 ')' T9
+	| T26
+	;
+n8 : T8
+	| n27 T2 T16 n27 T2
+	| ';' T9 { a90(); }
+	;
+n9 : T9
+	| T22 n10 ','
+	| T8 T8 T26
+	| n11 T11 n26 T29 n27
+	;
+n10 : T10
+	| n16 T5 { a46(); }
+	| T2 n23 T19
+	| T29 T19 ';' T0 { a75(); }
+	| '*' T21 T22 { a60(); }
+	;
+n11 : T11
+	| T4 { a23(); }
+	| T1 T11 T19 { a26(); }
+	;
+n12 : T12
+	| n0 T8 n27 T26 T1
+	| T17 T18 { a45(); }
+	;
+n13 : T13
+	| T18 ')' T5
+	| T6 n19 T26 n0 { a41(); }
+	;
+n14 : T14
+	| ',' T13
+	| T22 T27 n19
+	;
+n15 : T15
+	| T0 T9 T9 { a3(); }
+	| 
+	| T1 n26 T15
+	;
+n16 : T16
+	| n25 { a62(); }
+	| n23 n9
+	| T27 '-' T4 { a68(); }
+	;
+n17 : T17
+	| T16 T11 T23 n4 { a32(); }
+	| T29 T21 T0 T25
+	| ';' '[' T21 n6
+	;
+n18 : T18
+	|  { a0(); }
+	| n18 T24 T9 T15 ']'
+	| T18 T1 T7 T2
+	| n10 n2 n22 T3 n7
+	;
+n19 : T19
+	| n9 n14 T19 T25 T19 { a71(); }
+	;
+n20 : T20
+	| T2 T18 '[' n4 T2 { a76(); }
+	;
+n21 : T21
+	| T20 T1 T9 { a80(); }
+	| T29 n17 '(' T7 T24 { a17(); }
+	| n14
+	| T0
+	;
+n22 : T22
+	| '-' n16 '/' T14
+	;
+n23 : T23
+	| 
+	| 
+	| T4 n13 '/'
+	;
+n24 : T24
+	| T6 T19 T26 T10 n22 { a49(); }
+	;
+n25 : T25
+	| n11
+	| T27 T1 ',' T5 T3 { a23(); }
+	| T15
+	| ')' T15 T29
+	;
+n26 : T26
+	| T3 T20 { a47(); }
+	| n15 T8 T26 { a36(); }
+	| T15 n11 n11 T1 ';'
+	| T21 { a58(); }
+	;
+n27 : T27
+	| n1 T0 ';' T12 n22 { a39(); }
+	| T9 { a91(); }
+	;
+n28 : T28
+	| n5
+	| 
+	| n8 T1 T21
+	|  { a66(); }
+	;
+n29 : T29
+	| 
+	| n15 { a60(); }
+	| 
+	;
+-- big.y
+%token K0 K1 K2 K3 K4 K5 K6 K7 K8 K9 K10 K11 K12 K13 K14 K15 K16 K17 K18 K19 K20 K21 K22 K23 K24 K25 K26 K27 K28 K29 K30 K31 K32 K33 K34 K35 K36 K37 K38 K39 K40 K41 K42 K43 K44 K45 K46 K47 K48 K49 K50 K51 K52 K53 K54 K55 K56 K57 K58 K59
+%%
+r0 : K0 r1 K0 | K1 r2 K5 | K2 r3 K10 | K3 r4 K15 | K0 ;
+r1 : K7 r2 K3 | K8 r3 K8 | K9 r4 K13 | K10 r5 K18 | K1 ;
+r2 : K14 r3 K6 | K15 r4 K11 | K16 r5 K16 | K17 r6 K21 | K2 ;
+r3 : K21 r4 K9 | K22 r5 K14 | K23 r6 K19 | K24 r7 K24 | K3 ;
+r4 : K28 r5 K12 | K29 r6 K17 | K30 r7 K22 | K31 r8 K27 | K4 ;
+r5 : K35 r6 K15 | K36 r7 K20 | K37 r8 K25 | K38 r9 K30 | K5 ;
+r6 : K42 r7 K18 | K43 r8 K23 | K44 r9 K28 | K45 r10 K33 | K6 ;
+r7 : K49 r8 K21 | K50 r9 K26 | K51 r10 K31 | K52 r11 K36 | K7 ;
+r8 : K56 r9 K24 | K57 r10 K29 | K58 r11 K34 | K59 r12 K39 | K8 ;
+r9 : K3 r10 K27 | K4 r11 K32 | K5 r12 K37 | K6 r13 K42 | K9 ;
+r10 : K10 r11 K30 | K11 r12 K35 | K12 r13 K40 | K13 r14 K45 | K10 ;
+r11 : K17 r12 K33 | K18 r13 K38 | K19 r14 K43 | K20 r15 K48 | K11 ;
+r12 : K24 r13 K36 | K25 r14 K41 | K26 r15 K46 | K27 r16 K51 | K12 ;
+r13 : K31 r14 K39 | K32 r15 K44 | K33 r16 K49 | K34 r17 K54 | K13 ;
+r14 : K38 r15 K42 | K39 r16 K47 | K40 r17 K52 | K41 r18 K57 | K14 ;
+r15 : K45 r16 K45 | K46 r17 K50 | K47 r18 K55 | K48 r19 K0 | K15 ;
+r16 : K52 r17 K48 | K53 r18 K53 | K54 r19 K58 | K55 r20 K3 | K16 ;
+r17 : K59 r18 K51 | K0 r19 K56 | K1 r20 K1 | K2 r21 K6 | K17 ;
+r18 : K6 r19 K54 | K7 r20 K59 | K8 r21 K4 | K9 r22 K9 | K18 ;
+r19 : K13 r20 K57 | K14 r21 K2 | K15 r22 K7 | K16 r23 K12 | K19 ;
+r20 : K20 r21 K0 | K21 r22 K5 | K22 r23 K10 | K23 r24 K15 | K20 ;
+r21 : K27 r22 K3 | K28 r23 K8 | K29 r24 K13 | K30 r25 K18 | K21 ;
+r22 : K34 r23 K6 | K35 r24 K11 | K36 r25 K16 | K37 r26 K21 | K22 ;
+r23 : K41 r24 K9 | K42 r25 K14 | K43 r26 K19 | K44 r27 K24 | K23 ;
+r24 : K48 r25 K12 | K49 r26 K17 | K50 r27 K22 | K51 r28 K27 | K24 ;
+r25 : K55 r26 K15 | K56 r27 K20 | K57 r28 K25 | K58 r29 K30 | K25 ;
+r26 : K2 r27 K18 | K3 r28 K23 | K4 r29 K28 | K5 r30 K33 | K26 ;
+r27 : K9 r28 K21 | K10 r29 K26 | K11 r30 K31 | K12 r31 K36 | K27 ;
+r28 : K16 r29 K24 | K17 r30 K29 | K18 r31 K34 | K19 r32 K39 | K28 ;
+r29 : K23 r30 K27 | K24 r31 K32 | K25 r32 K37 | K26 r33 K42 | K29 ;
+r30 : K30 r31 K30 | K31 r32 K35 | K32 r33 K40 | K33 r34 K45 | K30 ;
+r31 : K37 r32 K33 | K38 r33 K38 | K39 r34 K43 | K40 r35 K48 | K31 ;
+r32 : K44 r33 K36 | K45 r34 K41 | K46 r35 K46 | K47 r36 K51 | K32 ;
+r33 : K51 r34 K39 | K52 r35 K44 | K53 r36 K49 | K54 r37 K54 | K33 ;
+r34 : K58 r35 K42 | K59 r36 K47 | K0 r37 K52 | K1 r38 K57 | K34 ;
+r35 : K5 r36 K45 | K6 r37 K50 | K7 r38 K55 | K8 r39 K0 | K35 ;
+r36 : K12 r37 K48 | K13 r38 K53 | K14 r39 K58 | K15 r0 K3 | K36 ;
+r37 : K19 r38 K51 | K20 r39 K56 | K21 r0 K1 | K22 r1 K6 | K37 ;
+r38 : K26 r39 K54 | K27 r0 K59 | K28 r1 K4 | K29 r2 K9 | K38 ;
+r39 : K33 r0 K57 | K34 r1 K2 | K35 r2 K7 | K36 r3 K12 | K39 ;
+-- case
+step: yacc -vd type.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+step: yacc -vd old.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+step: yacc -vd rr.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+step: yacc -vd sr.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+step: yacc -vd prec.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+step: yacc -vd unused.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+step: yacc -vd error.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+step: yacc -vd empty.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+step: yacc -vd lalr.y
+host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+
+== x-rnd0
+# a grammar made at random
+-- rnd0.y
+%token T0 T1 T2
+%%
+n0 : T0
+	| T2 T1 n2
+	| T1 { a12(); }
+	| n1 T2 T2 T2 { a55(); }
+	| '/' n3
+	;
+n1 : T1
+	| 
+	| n0 n3 n0 ')' { a41(); }
+	| n1 n1 T0 n3 T1
+	;
+n2 : T2
+	|  { a37(); }
+	| T1 n1 n2 T2 n2
+	| T0 T2 { a8(); }
+	| 
+	;
+n3 : T0
+	| n0
+	| '=' T0 n3 ']'
+	;
+-- case
+step: yacc -vd rnd0.y
+step: yacc rnd0.y
+
+== x-rnd1
+# a grammar made at random
+-- rnd1.y
+%token T0 T1 T2 T3 T4 T5
+%%
+n0 : T0
+	| n1 T3 n7 '/' { a3(); }
+	| T0 '(' n3
+	;
+n1 : T1
+	| T0 '+'
+	;
+n2 : T2
+	| T3 n3 n7 ')' T1
+	| n6 n1 { a92(); }
+	| T2 n6
+	| T2 ']' n6 '+' T5
+	;
+n3 : T3
+	| T4 n5 T5 T1 T3 { a93(); }
+	| 
+	| n6 '*'
+	| 
+	;
+n4 : T4
+	| T4 T2 ','
+	|  { a94(); }
+	;
+n5 : T5
+	| n3 T0 T2 '/'
+	| T2 T0 T4
+	;
+n6 : T0
+	| '/' '=' '-'
+	| T5 T0
+	| T0 n2 { a8(); }
+	;
+n7 : T1
+	| T1
+	| n7 n7 T0 T2 T1 { a32(); }
+	;
+-- case
+step: yacc -vd rnd1.y
+step: yacc rnd1.y
+
+== x-rnd2
+# a grammar made at random
+-- rnd2.y
+%token T0 T1 T2 T3 T4 T5 T6 T7
+%%
+n0 : T0
+	|  { a21(); }
+	;
+n1 : T1
+	| ',' T2
+	| T5 T7 T0 n5 T5
+	| n8 T2 T0 { a22(); }
+	;
+n2 : T2
+	| T2 n7 n11 T5
+	| T7 T6
+	;
+n3 : T3
+	| T7 T7 T5 ']' n7 { a92(); }
+	| n7 ')' n2 n9 { a61(); }
+	| T6 T3
+	| n9 n5
+	;
+n4 : T4
+	| T0 T3 '-' n2 n3
+	| 
+	;
+n5 : T5
+	|  { a22(); }
+	;
+n6 : T6
+	| T1 n0 T0 T2 n2
+	| '[' '/' T0 T1 { a62(); }
+	;
+n7 : T7
+	| T0 n6
+	;
+n8 : T0
+	| n1 ')' n0
+	| T6
+	;
+n9 : T1
+	| n5 { a77(); }
+	| '=' n10 T0 { a21(); }
+	| 
+	;
+n10 : T2
+	| n11 n3 T7 T1
+	| n9 n4 '(' T0 { a49(); }
+	;
+n11 : T3
+	| T1 { a12(); }
+	|  { a29(); }
+	|  { a66(); }
+	| T4 T6 T3 n6 T0
+	;
+-- case
+step: yacc -vd rnd2.y
+step: yacc rnd2.y
+
+== x-rnd3
+# a grammar made at random
+-- rnd3.y
+%token T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11
+%%
+n0 : T0
+	| T5 n15 '-' ']' { a29(); }
+	| n15
+	;
+n1 : T1
+	| '*' T2 n16 { a1(); }
+	| n5 n18 T0 n8 T11
+	| n13 T9 T2
+	|  { a63(); }
+	;
+n2 : T2
+	| n13 n9
+	| '=' ',' T5
+	;
+n3 : T3
+	| n5 ')'
+	;
+n4 : T4
+	| ';' n18 T1 T10 n2 { a8(); }
+	;
+n5 : T5
+	| T6
+	|  { a78(); }
+	|  { a75(); }
+	| '(' T0 { a9(); }
+	;
+n6 : T6
+	| T3 n9 '*' ')' { a17(); }
+	;
+n7 : T7
+	| T8 T9 '-'
+	| T10 n7 n13 n16 { a43(); }
+	| 
+	| T6 ';' T10 ']' { a45(); }
+	;
+n8 : T8
+	| T9 T10 T5 T7 T9 { a46(); }
+	| T5
+	| T6 T0
+	;
+n9 : T9
+	| T10 n7 { a86(); }
+	| '-' T5 n7
+	;
+n10 : T10
+	|  { a83(); }
+	| n14 { a15(); }
+	;
+n11 : T11
+	| n10 n18 T4 T10 { a79(); }
+	;
+n12 : T0
+	| T4 T4 T10 T6
+	| 
+	| T7
+	;
+n13 : T1
+	| n7 T7 n16 n17 { a29(); }
+	| 
+	| T3 T11
+	| n13
+	;
+n14 : T2
+	| n5 T3 '='
+	;
+n15 : T3
+	| T2 T8 T0 T3 { a15(); }
+	;
+n16 : T4
+	| n4
+	| 
+	;
+n17 : T5
+	| 
+	| T8
+	| 
+	| 
+	;
+n18 : T6
+	|  { a8(); }
+	| n2 T7 T5 { a49(); }
+	;
+n19 : T7
+	| T4 T5 T2 '['
+	| T5 T10 n12 '+'
+	| T10 T11 T11
+	|  { a68(); }
+	;
+-- case
+step: yacc -vd rnd3.y
+step: yacc rnd3.y
+
+== x-rnd4
+# a grammar made at random
+-- rnd4.y
+%token T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 T16 T17 T18 T19
+%%
+n0 : T0
+	| T12 T2 { a51(); }
+	| n24 T16 T8 n3 { a3(); }
+	;
+n1 : T1
+	| T9 T11 { a77(); }
+	| '=' T7
+	| 
+	;
+n2 : T2
+	| 
+	| n9 n16 T13 '['
+	| T1 { a59(); }
+	;
+n3 : T3
+	| T15 n4 n6 T6
+	| T11 T18 T17 { a41(); }
+	| 
+	;
+n4 : T4
+	| n19 n3 { a22(); }
+	| T1 T2
+	;
+n5 : T5
+	| ')' T9 T4 n13 n19
+	|  { a24(); }
+	| T8 T5 T0 { a58(); }
+	;
+n6 : T6
+	| n11 n18 { a26(); }
+	| n3 T1 n19
+	;
+n7 : T7
+	| T15 ')' n3 n9
+	| '/' T7 T15 { a53(); }
+	;
+n8 : T8
+	| '['
+	| T1 T7 T7
+	| T1 n10
+	| T1 T2 T18 n5 { a84(); }
+	;
+n9 : T9
+	| T13 T8 T12 n2 n8
+	| T12 n4 n8 '+' n22
+	| T12 n6 n6 n0
+	| T12 n17 { a25(); }
+	;
+n10 : T10
+	| '=' n15 n14 T1 '-'
+	| '*' T2
+	;
+n11 : T11
+	| n2 T17
+	;
+n12 : T12
+	| T15 n12 { a14(); }
+	| n11 T13 T14 T6
+	;
+n13 : T13
+	| T17 T5 T4 { a43(); }
+	| T0 n0
+	| 
+	| n19 T2 T13
+	;
+n14 : T14
+	| n20 { a6(); }
+	| n17 n14 n18 T16
+	| '[' T19 T10 T2
+	;
+n15 : T15
+	| n11 T11
+	|  { a82(); }
+	;
+n16 : T16
+	| ')' T0
+	| n2 n3 T18 n21
+	;
+n17 : T17
+	|  { a61(); }
+	;
+n18 : T18
+	| n21 T12 n7 n22 { a47(); }
+	| n17
+	;
+n19 : T19
+	| T10 T13 '(' { a69(); }
+	| ',' n12 n19 { a65(); }
+	| 
+	| n19 n2 n15 T15 n24 { a30(); }
+	;
+n20 : T0
+	| T1 T18
+	;
+n21 : T1
+	| 
+	| n6 { a40(); }
+	|  { a7(); }
+	;
+n22 : T2
+	| n22 T4 '*' n23 { a46(); }
+	| T17 T13 T9 T2 T5
+	| T17 '[' { a49(); }
+	;
+n23 : T3
+	| n8 n0 T4 { a14(); }
+	;
+n24 : T4
+	| T0
+	;
+-- case
+step: yacc -vd rnd4.y
+step: yacc rnd4.y
+
+== x-rnd5
+# a grammar made at random
+-- rnd5.y
+%token T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 T16 T17 T18 T19 T20 T21 T22 T23 T24 T25 T26 T27 T28 T29
+%%
+n0 : T0
+	| T22 n23 '=' T14 n7
+	| T15
+	| T18 T23 T8 { a98(); }
+	;
+n1 : T1
+	| n2 { a79(); }
+	| T0 n0 T6
+	| n9 { a25(); }
+	| n20 T22 T28 T0 { a21(); }
+	;
+n2 : T2
+	| T9 n18 { a86(); }
+	| T9 T9 T10 T15 n1 { a2(); }
+	;
+n3 : T3
+	| T25 T12 '+'
+	| T6 T7 n14 T11 n8
+	| 
+	;
+n4 : T4
+	| T2 T16
+	| T29
+	|  { a40(); }
+	;
+n5 : T5
+	| n20 { a88(); }
+	| n5 n2
+	| n1 T19 T8 T13 { a81(); }
+	;
+n6 : T6
+	| T6 T23 '*'
+	;
+n7 : T7
+	|  { a47(); }
+	| T13 { a58(); }
+	| n16 T15 ')' T9
+	| T26
+	;
+n8 : T8
+	| n27 T2 T16 n27 T2
+	| ';' T9 { a90(); }
+	;
+n9 : T9
+	| T22 n10 ','
+	| T8 T8 T26
+	| n11 T11 n26 T29 n27
+	;
+n10 : T10
+	| n16 T5 { a46(); }
+	| T2 n23 T19
+	| T29 T19 ';' T0 { a75(); }
+	| '*' T21 T22 { a60(); }
+	;
+n11 : T11
+	| T4 { a23(); }
+	| T1 T11 T19 { a26(); }
+	;
+n12 : T12
+	| n0 T8 n27 T26 T1
+	| T17 T18 { a45(); }
+	;
+n13 : T13
+	| T18 ')' T5
+	| T6 n19 T26 n0 { a41(); }
+	;
+n14 : T14
+	| ',' T13
+	| T22 T27 n19
+	;
+n15 : T15
+	| T0 T9 T9 { a3(); }
+	| 
+	| T1 n26 T15
+	;
+n16 : T16
+	| n25 { a62(); }
+	| n23 n9
+	| T27 '-' T4 { a68(); }
+	;
+n17 : T17
+	| T16 T11 T23 n4 { a32(); }
+	| T29 T21 T0 T25
+	| ';' '[' T21 n6
+	;
+n18 : T18
+	|  { a0(); }
+	| n18 T24 T9 T15 ']'
+	| T18 T1 T7 T2
+	| n10 n2 n22 T3 n7
+	;
+n19 : T19
+	| n9 n14 T19 T25 T19 { a71(); }
+	;
+n20 : T20
+	| T2 T18 '[' n4 T2 { a76(); }
+	;
+n21 : T21
+	| T20 T1 T9 { a80(); }
+	| T29 n17 '(' T7 T24 { a17(); }
+	| n14
+	| T0
+	;
+n22 : T22
+	| '-' n16 '/' T14
+	;
+n23 : T23
+	| 
+	| 
+	| T4 n13 '/'
+	;
+n24 : T24
+	| T6 T19 T26 T10 n22 { a49(); }
+	;
+n25 : T25
+	| n11
+	| T27 T1 ',' T5 T3 { a23(); }
+	| T15
+	| ')' T15 T29
+	;
+n26 : T26
+	| T3 T20 { a47(); }
+	| n15 T8 T26 { a36(); }
+	| T15 n11 n11 T1 ';'
+	| T21 { a58(); }
+	;
+n27 : T27
+	| n1 T0 ';' T12 n22 { a39(); }
+	| T9 { a91(); }
+	;
+n28 : T28
+	| n5
+	| 
+	| n8 T1 T21
+	|  { a66(); }
+	;
+n29 : T29
+	| 
+	| n15 { a60(); }
+	| 
+	;
+-- case
+step: yacc -vd rnd5.y
+step: yacc rnd5.y
+
+== x-big
+# many states
+-- big.y
+%token K0 K1 K2 K3 K4 K5 K6 K7 K8 K9 K10 K11 K12 K13 K14 K15 K16 K17 K18 K19 K20 K21 K22 K23 K24 K25 K26 K27 K28 K29 K30 K31 K32 K33 K34 K35 K36 K37 K38 K39 K40 K41 K42 K43 K44 K45 K46 K47 K48 K49 K50 K51 K52 K53 K54 K55 K56 K57 K58 K59
+%%
+r0 : K0 r1 K0 | K1 r2 K5 | K2 r3 K10 | K3 r4 K15 | K0 ;
+r1 : K7 r2 K3 | K8 r3 K8 | K9 r4 K13 | K10 r5 K18 | K1 ;
+r2 : K14 r3 K6 | K15 r4 K11 | K16 r5 K16 | K17 r6 K21 | K2 ;
+r3 : K21 r4 K9 | K22 r5 K14 | K23 r6 K19 | K24 r7 K24 | K3 ;
+r4 : K28 r5 K12 | K29 r6 K17 | K30 r7 K22 | K31 r8 K27 | K4 ;
+r5 : K35 r6 K15 | K36 r7 K20 | K37 r8 K25 | K38 r9 K30 | K5 ;
+r6 : K42 r7 K18 | K43 r8 K23 | K44 r9 K28 | K45 r10 K33 | K6 ;
+r7 : K49 r8 K21 | K50 r9 K26 | K51 r10 K31 | K52 r11 K36 | K7 ;
+r8 : K56 r9 K24 | K57 r10 K29 | K58 r11 K34 | K59 r12 K39 | K8 ;
+r9 : K3 r10 K27 | K4 r11 K32 | K5 r12 K37 | K6 r13 K42 | K9 ;
+r10 : K10 r11 K30 | K11 r12 K35 | K12 r13 K40 | K13 r14 K45 | K10 ;
+r11 : K17 r12 K33 | K18 r13 K38 | K19 r14 K43 | K20 r15 K48 | K11 ;
+r12 : K24 r13 K36 | K25 r14 K41 | K26 r15 K46 | K27 r16 K51 | K12 ;
+r13 : K31 r14 K39 | K32 r15 K44 | K33 r16 K49 | K34 r17 K54 | K13 ;
+r14 : K38 r15 K42 | K39 r16 K47 | K40 r17 K52 | K41 r18 K57 | K14 ;
+r15 : K45 r16 K45 | K46 r17 K50 | K47 r18 K55 | K48 r19 K0 | K15 ;
+r16 : K52 r17 K48 | K53 r18 K53 | K54 r19 K58 | K55 r20 K3 | K16 ;
+r17 : K59 r18 K51 | K0 r19 K56 | K1 r20 K1 | K2 r21 K6 | K17 ;
+r18 : K6 r19 K54 | K7 r20 K59 | K8 r21 K4 | K9 r22 K9 | K18 ;
+r19 : K13 r20 K57 | K14 r21 K2 | K15 r22 K7 | K16 r23 K12 | K19 ;
+r20 : K20 r21 K0 | K21 r22 K5 | K22 r23 K10 | K23 r24 K15 | K20 ;
+r21 : K27 r22 K3 | K28 r23 K8 | K29 r24 K13 | K30 r25 K18 | K21 ;
+r22 : K34 r23 K6 | K35 r24 K11 | K36 r25 K16 | K37 r26 K21 | K22 ;
+r23 : K41 r24 K9 | K42 r25 K14 | K43 r26 K19 | K44 r27 K24 | K23 ;
+r24 : K48 r25 K12 | K49 r26 K17 | K50 r27 K22 | K51 r28 K27 | K24 ;
+r25 : K55 r26 K15 | K56 r27 K20 | K57 r28 K25 | K58 r29 K30 | K25 ;
+r26 : K2 r27 K18 | K3 r28 K23 | K4 r29 K28 | K5 r30 K33 | K26 ;
+r27 : K9 r28 K21 | K10 r29 K26 | K11 r30 K31 | K12 r31 K36 | K27 ;
+r28 : K16 r29 K24 | K17 r30 K29 | K18 r31 K34 | K19 r32 K39 | K28 ;
+r29 : K23 r30 K27 | K24 r31 K32 | K25 r32 K37 | K26 r33 K42 | K29 ;
+r30 : K30 r31 K30 | K31 r32 K35 | K32 r33 K40 | K33 r34 K45 | K30 ;
+r31 : K37 r32 K33 | K38 r33 K38 | K39 r34 K43 | K40 r35 K48 | K31 ;
+r32 : K44 r33 K36 | K45 r34 K41 | K46 r35 K46 | K47 r36 K51 | K32 ;
+r33 : K51 r34 K39 | K52 r35 K44 | K53 r36 K49 | K54 r37 K54 | K33 ;
+r34 : K58 r35 K42 | K59 r36 K47 | K0 r37 K52 | K1 r38 K57 | K34 ;
+r35 : K5 r36 K45 | K6 r37 K50 | K7 r38 K55 | K8 r39 K0 | K35 ;
+r36 : K12 r37 K48 | K13 r38 K53 | K14 r39 K58 | K15 r0 K3 | K36 ;
+r37 : K19 r38 K51 | K20 r39 K56 | K21 r0 K1 | K22 r1 K6 | K37 ;
+r38 : K26 r39 K54 | K27 r0 K59 | K28 r1 K4 | K29 r2 K9 | K38 ;
+r39 : K33 r0 K57 | K34 r1 K2 | K35 r2 K7 | K36 r3 K12 | K39 ;
+-- case
+step: yacc -vd big.y
+step: yacc big.y
+
+== x-bad
+# y2.c, y1.c: the messages
+-- b01
+%%
+-- b02
+%token A
+-- b03
+%token A B C
+%%
+ A : ;
+-- b04
+%token A
+%%
+A : ;
+-- b05
+%%
+a b c
+-- b06
+%%
+a : b ;
+-- b07
+%%
+: a ;
+-- b08
+%%
+a : 'x
+-- b09
+%%
+a : 'x
+y'
+-- b10
+%%
+a : "ab" ;
+-- b11
+%%
+a : "a\
+b" ;
+-- b12
+%%
+a : '\z' ;
+-- b13
+%%
+a : '\09' ;
+-- b14
+%%
+a : '\000' ;
+-- b15
+%%
+a : '\1' ;
+-- b16
+%%
+a : 'ab' ;
+-- b17
+%%
+a : '' ;
+-- b18
+%token A B C
+%%
+a : B %prec ;
+-- b19
+%token A B C
+%%
+a : B %prec a ;
+-- b20
+%token B C
+%%
+a : B %prec C %prec B ;
+-- b21
+%token A B C
+%%
+a : B { x 
+-- b22
+%token A B C
+%%
+a : B { /* x 
+-- b23
+%token A B C
+%%
+a : B { 'x 
+-- b24
+%token A B C
+%%
+a : B { "x
+" }
+-- b25
+%token A B C
+%%
+a : B { $9 = 1; } ;
+-- b26
+%token A B C
+%%
+a : B { $-1; $x; $<; $<i>1; $$; } ;
+-- b27
+%union { int i; }
+%type <i> a
+%%
+a : B ;
+-- b28
+%union { int i; }
+%type <i> a
+%token B
+%%
+a : B { $$ = $1; } ;
+-- b29
+%union { int i; }
+%type <i> a b
+%token B
+%%
+a : b ; b : B { } ;
+-- b30
+%union { int i;
+-- b31
+%union { int i; } %{ x
+-- b32
+%{
+x
+-- b33
+%{
+x %
+-- b34
+%start
+%%
+a : ;
+-- b35
+%start a b
+%%
+a : ;
+-- b36
+%start 5
+%%
+a: ;
+-- b37
+%type a
+%%
+a: ;
+-- b38
+%type <i a
+%%
+a: ;
+-- b39
+%type <i> a <j> a
+%%
+a: ;
+-- b40
+%token <i> A
+%token <j> A
+%%
+a: A;
+-- b41
+%left A
+%right A
+%%
+a: A;
+-- b42
+%token A 300
+%token A 301
+%%
+a: A;
+-- b43
+%token 'a' 300
+%%
+a: 'a';
+-- b44
+%foo
+%%
+a: ;
+-- b45
+%token A
+/ x
+%%
+a: A;
+-- b46
+/* open
+-- b47
+/* c */ %%
+a : /* d */ A ;
+-- b48
+%%
+a : a ;
+-- b49
+%%
+a : b ; b : a ;
+-- b50
+%token A B C
+%%
+a : A ; %token B
+-- b51
+%%
+a : %foo ;
+-- b52
+%token A B C
+%%
+a.b_1 : A ; a.b_1 : B ;
+-- b53
+%token A B C
+%%
+c$a : A ;
+-- b54
+%token A B C
+%%
+a : A | ; | B
+-- b55
+%token A B C
+%%
+a : A ;;; b : B
+-- b56
+%token A B C
+%%
+a : A
+b : B
+%%
+-- b57
+%token A B C
+%%
+{ x }
+a: A ;
+-- b58
+%token A B
+%%
+a : A { $$ = 1; } B { $$ = $2; } ;
+-- b59
+%%
+a : error ;
+-- b60
+%token error
+%%
+a : error ;
+-- b61
+%token A B C
+%%
+$end : A;
+-- b62
+%%
+a : $end ;
+-- b63
+%ratfor
+%%
+a: ;
+-- b64
+%token T0 T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 T16 T17 T18 T19 T20 T21 T22 T23 T24 T25 T26 T27 T28 T29 T30 T31 T32 T33 T34 T35 T36 T37 T38 T39 T40 T41 T42 T43 T44 T45 T46 T47 T48 T49 T50 T51 T52 T53 T54 T55 T56 T57 T58 T59 T60 T61 T62 T63 T64 T65 T66 T67 T68 T69 T70 T71 T72 T73 T74 T75 T76 T77 T78 T79 T80 T81 T82 T83 T84 T85 T86 T87 T88 T89 T90 T91 T92 T93 T94 T95 T96 T97 T98 T99 T100 T101 T102 T103 T104 T105 T106 T107 T108 T109 T110 T111 T112 T113 T114 T115 T116 T117 T118 T119 T120 T121 T122 T123 T124 T125 T126 T127 T128 T129 T130 T131 T132 T133 T134 T135 T136 T137 T138 T139
+%%
+a : T0 ;
+-- b65
+%%
+n0 : 'a' ;
+n1 : 'b' ;
+n2 : 'c' ;
+n3 : 'd' ;
+n4 : 'e' ;
+n5 : 'f' ;
+n6 : 'g' ;
+n7 : 'h' ;
+n8 : 'i' ;
+n9 : 'j' ;
+n10 : 'k' ;
+n11 : 'l' ;
+n12 : 'm' ;
+n13 : 'n' ;
+n14 : 'o' ;
+n15 : 'p' ;
+n16 : 'q' ;
+n17 : 'r' ;
+n18 : 's' ;
+n19 : 't' ;
+n20 : 'a' ;
+n21 : 'b' ;
+n22 : 'c' ;
+n23 : 'd' ;
+n24 : 'e' ;
+n25 : 'f' ;
+n26 : 'g' ;
+n27 : 'h' ;
+n28 : 'i' ;
+n29 : 'j' ;
+n30 : 'k' ;
+n31 : 'l' ;
+n32 : 'm' ;
+n33 : 'n' ;
+n34 : 'o' ;
+n35 : 'p' ;
+n36 : 'q' ;
+n37 : 'r' ;
+n38 : 's' ;
+n39 : 't' ;
+n40 : 'a' ;
+n41 : 'b' ;
+n42 : 'c' ;
+n43 : 'd' ;
+n44 : 'e' ;
+n45 : 'f' ;
+n46 : 'g' ;
+n47 : 'h' ;
+n48 : 'i' ;
+n49 : 'j' ;
+n50 : 'k' ;
+n51 : 'l' ;
+n52 : 'm' ;
+n53 : 'n' ;
+n54 : 'o' ;
+n55 : 'p' ;
+n56 : 'q' ;
+n57 : 'r' ;
+n58 : 's' ;
+n59 : 't' ;
+n60 : 'a' ;
+n61 : 'b' ;
+n62 : 'c' ;
+n63 : 'd' ;
+n64 : 'e' ;
+n65 : 'f' ;
+n66 : 'g' ;
+n67 : 'h' ;
+n68 : 'i' ;
+n69 : 'j' ;
+n70 : 'k' ;
+n71 : 'l' ;
+n72 : 'm' ;
+n73 : 'n' ;
+n74 : 'o' ;
+n75 : 'p' ;
+n76 : 'q' ;
+n77 : 'r' ;
+n78 : 's' ;
+n79 : 't' ;
+n80 : 'a' ;
+n81 : 'b' ;
+n82 : 'c' ;
+n83 : 'd' ;
+n84 : 'e' ;
+n85 : 'f' ;
+n86 : 'g' ;
+n87 : 'h' ;
+n88 : 'i' ;
+n89 : 'j' ;
+n90 : 'k' ;
+n91 : 'l' ;
+n92 : 'm' ;
+n93 : 'n' ;
+n94 : 'o' ;
+n95 : 'p' ;
+n96 : 'q' ;
+n97 : 'r' ;
+n98 : 's' ;
+n99 : 't' ;
+n100 : 'a' ;
+n101 : 'b' ;
+n102 : 'c' ;
+n103 : 'd' ;
+n104 : 'e' ;
+n105 : 'f' ;
+n106 : 'g' ;
+n107 : 'h' ;
+n108 : 'i' ;
+n109 : 'j' ;
+n110 : 'k' ;
+n111 : 'l' ;
+n112 : 'm' ;
+n113 : 'n' ;
+n114 : 'o' ;
+n115 : 'p' ;
+n116 : 'q' ;
+n117 : 'r' ;
+n118 : 's' ;
+n119 : 't' ;
+n120 : 'a' ;
+n121 : 'b' ;
+n122 : 'c' ;
+n123 : 'd' ;
+n124 : 'e' ;
+n125 : 'f' ;
+n126 : 'g' ;
+n127 : 'h' ;
+n128 : 'i' ;
+n129 : 'j' ;
+n130 : 'k' ;
+n131 : 'l' ;
+n132 : 'm' ;
+n133 : 'n' ;
+n134 : 'o' ;
+n135 : 'p' ;
+n136 : 'q' ;
+n137 : 'r' ;
+n138 : 's' ;
+n139 : 't' ;
+n140 : 'a' ;
+n141 : 'b' ;
+n142 : 'c' ;
+n143 : 'd' ;
+n144 : 'e' ;
+n145 : 'f' ;
+n146 : 'g' ;
+n147 : 'h' ;
+n148 : 'i' ;
+n149 : 'j' ;
+n150 : 'k' ;
+n151 : 'l' ;
+n152 : 'm' ;
+n153 : 'n' ;
+n154 : 'o' ;
+n155 : 'p' ;
+n156 : 'q' ;
+n157 : 'r' ;
+n158 : 's' ;
+n159 : 't' ;
+n160 : 'a' ;
+n161 : 'b' ;
+n162 : 'c' ;
+n163 : 'd' ;
+n164 : 'e' ;
+n165 : 'f' ;
+n166 : 'g' ;
+n167 : 'h' ;
+n168 : 'i' ;
+n169 : 'j' ;
+n170 : 'k' ;
+n171 : 'l' ;
+n172 : 'm' ;
+n173 : 'n' ;
+n174 : 'o' ;
+n175 : 'p' ;
+n176 : 'q' ;
+n177 : 'r' ;
+n178 : 's' ;
+n179 : 't' ;
+n180 : 'a' ;
+n181 : 'b' ;
+n182 : 'c' ;
+n183 : 'd' ;
+n184 : 'e' ;
+n185 : 'f' ;
+n186 : 'g' ;
+n187 : 'h' ;
+n188 : 'i' ;
+n189 : 'j' ;
+n190 : 'k' ;
+n191 : 'l' ;
+n192 : 'm' ;
+n193 : 'n' ;
+n194 : 'o' ;
+n195 : 'p' ;
+n196 : 'q' ;
+n197 : 'r' ;
+n198 : 's' ;
+n199 : 't' ;
+n200 : 'a' ;
+n201 : 'b' ;
+n202 : 'c' ;
+n203 : 'd' ;
+n204 : 'e' ;
+n205 : 'f' ;
+n206 : 'g' ;
+n207 : 'h' ;
+n208 : 'i' ;
+n209 : 'j' ;
+n210 : 'k' ;
+n211 : 'l' ;
+n212 : 'm' ;
+n213 : 'n' ;
+n214 : 'o' ;
+n215 : 'p' ;
+n216 : 'q' ;
+n217 : 'r' ;
+n218 : 's' ;
+n219 : 't' ;
+-- b66
+%token A B C
+%%
+a : A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A ;
+-- b67
+%token A B C
+%%
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb : A ;
+-- b68
+%%
+a : 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' ;
+a : 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'k' 'l' ;
+a : 'a' 'c' 'e' 'g' 'i' 'k' 'm' 'o' 'q' 's' 'u' 'w' ;
+a : 'a' 'd' 'g' 'j' 'm' 'p' 's' 'v' 'y' 'c' 'f' 'i' ;
+a : 'a' 'e' 'i' 'm' 'q' 'u' 'y' 'd' 'h' 'l' 'p' 't' ;
+a : 'a' 'f' 'k' 'p' 'u' 'a' 'f' 'k' 'p' 'u' 'a' 'f' ;
+a : 'a' 'g' 'm' 's' 'y' 'f' 'l' 'r' 'x' 'e' 'k' 'q' ;
+a : 'a' 'h' 'o' 'v' 'd' 'k' 'r' 'y' 'g' 'n' 'u' 'c' ;
+a : 'a' 'i' 'q' 'y' 'h' 'p' 'x' 'g' 'o' 'w' 'f' 'n' ;
+a : 'a' 'j' 's' 'c' 'l' 'u' 'e' 'n' 'w' 'g' 'p' 'y' ;
+a : 'a' 'k' 'u' 'f' 'p' 'a' 'k' 'u' 'f' 'p' 'a' 'k' ;
+a : 'a' 'l' 'w' 'i' 't' 'f' 'q' 'c' 'n' 'y' 'k' 'v' ;
+a : 'a' 'm' 'y' 'l' 'x' 'k' 'w' 'j' 'v' 'i' 'u' 'h' ;
+a : 'a' 'n' 'b' 'o' 'c' 'p' 'd' 'q' 'e' 'r' 'f' 's' ;
+a : 'a' 'o' 'd' 'r' 'g' 'u' 'j' 'x' 'm' 'b' 'p' 'e' ;
+a : 'a' 'p' 'f' 'u' 'k' 'a' 'p' 'f' 'u' 'k' 'a' 'p' ;
+a : 'a' 'q' 'h' 'x' 'o' 'f' 'v' 'm' 'd' 't' 'k' 'b' ;
+a : 'a' 'r' 'j' 'b' 's' 'k' 'c' 't' 'l' 'd' 'u' 'm' ;
+a : 'a' 's' 'l' 'e' 'w' 'p' 'i' 'b' 't' 'm' 'f' 'x' ;
+a : 'a' 't' 'n' 'h' 'b' 'u' 'o' 'i' 'c' 'v' 'p' 'j' ;
+a : 'a' 'u' 'p' 'k' 'f' 'a' 'u' 'p' 'k' 'f' 'a' 'u' ;
+a : 'a' 'v' 'r' 'n' 'j' 'f' 'b' 'w' 's' 'o' 'k' 'g' ;
+a : 'a' 'w' 't' 'q' 'n' 'k' 'h' 'e' 'b' 'x' 'u' 'r' ;
+a : 'a' 'x' 'v' 't' 'r' 'p' 'n' 'l' 'j' 'h' 'f' 'd' ;
+a : 'a' 'y' 'x' 'w' 'v' 'u' 't' 's' 'r' 'q' 'p' 'o' ;
+a : 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' ;
+a : 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'k' 'l' ;
+a : 'a' 'c' 'e' 'g' 'i' 'k' 'm' 'o' 'q' 's' 'u' 'w' ;
+a : 'a' 'd' 'g' 'j' 'm' 'p' 's' 'v' 'y' 'c' 'f' 'i' ;
+a : 'a' 'e' 'i' 'm' 'q' 'u' 'y' 'd' 'h' 'l' 'p' 't' ;
+a : 'a' 'f' 'k' 'p' 'u' 'a' 'f' 'k' 'p' 'u' 'a' 'f' ;
+a : 'a' 'g' 'm' 's' 'y' 'f' 'l' 'r' 'x' 'e' 'k' 'q' ;
+a : 'a' 'h' 'o' 'v' 'd' 'k' 'r' 'y' 'g' 'n' 'u' 'c' ;
+a : 'a' 'i' 'q' 'y' 'h' 'p' 'x' 'g' 'o' 'w' 'f' 'n' ;
+a : 'a' 'j' 's' 'c' 'l' 'u' 'e' 'n' 'w' 'g' 'p' 'y' ;
+a : 'a' 'k' 'u' 'f' 'p' 'a' 'k' 'u' 'f' 'p' 'a' 'k' ;
+a : 'a' 'l' 'w' 'i' 't' 'f' 'q' 'c' 'n' 'y' 'k' 'v' ;
+a : 'a' 'm' 'y' 'l' 'x' 'k' 'w' 'j' 'v' 'i' 'u' 'h' ;
+a : 'a' 'n' 'b' 'o' 'c' 'p' 'd' 'q' 'e' 'r' 'f' 's' ;
+a : 'a' 'o' 'd' 'r' 'g' 'u' 'j' 'x' 'm' 'b' 'p' 'e' ;
+a : 'a' 'p' 'f' 'u' 'k' 'a' 'p' 'f' 'u' 'k' 'a' 'p' ;
+a : 'a' 'q' 'h' 'x' 'o' 'f' 'v' 'm' 'd' 't' 'k' 'b' ;
+a : 'a' 'r' 'j' 'b' 's' 'k' 'c' 't' 'l' 'd' 'u' 'm' ;
+a : 'a' 's' 'l' 'e' 'w' 'p' 'i' 'b' 't' 'm' 'f' 'x' ;
+a : 'a' 't' 'n' 'h' 'b' 'u' 'o' 'i' 'c' 'v' 'p' 'j' ;
+a : 'a' 'u' 'p' 'k' 'f' 'a' 'u' 'p' 'k' 'f' 'a' 'u' ;
+a : 'a' 'v' 'r' 'n' 'j' 'f' 'b' 'w' 's' 'o' 'k' 'g' ;
+a : 'a' 'w' 't' 'q' 'n' 'k' 'h' 'e' 'b' 'x' 'u' 'r' ;
+a : 'a' 'x' 'v' 't' 'r' 'p' 'n' 'l' 'j' 'h' 'f' 'd' ;
+a : 'a' 'y' 'x' 'w' 'v' 'u' 't' 's' 'r' 'q' 'p' 'o' ;
+a : 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' ;
+a : 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'k' 'l' ;
+a : 'a' 'c' 'e' 'g' 'i' 'k' 'm' 'o' 'q' 's' 'u' 'w' ;
+a : 'a' 'd' 'g' 'j' 'm' 'p' 's' 'v' 'y' 'c' 'f' 'i' ;
+a : 'a' 'e' 'i' 'm' 'q' 'u' 'y' 'd' 'h' 'l' 'p' 't' ;
+a : 'a' 'f' 'k' 'p' 'u' 'a' 'f' 'k' 'p' 'u' 'a' 'f' ;
+a : 'a' 'g' 'm' 's' 'y' 'f' 'l' 'r' 'x' 'e' 'k' 'q' ;
+a : 'a' 'h' 'o' 'v' 'd' 'k' 'r' 'y' 'g' 'n' 'u' 'c' ;
+a : 'a' 'i' 'q' 'y' 'h' 'p' 'x' 'g' 'o' 'w' 'f' 'n' ;
+a : 'a' 'j' 's' 'c' 'l' 'u' 'e' 'n' 'w' 'g' 'p' 'y' ;
+a : 'a' 'k' 'u' 'f' 'p' 'a' 'k' 'u' 'f' 'p' 'a' 'k' ;
+a : 'a' 'l' 'w' 'i' 't' 'f' 'q' 'c' 'n' 'y' 'k' 'v' ;
+a : 'a' 'm' 'y' 'l' 'x' 'k' 'w' 'j' 'v' 'i' 'u' 'h' ;
+a : 'a' 'n' 'b' 'o' 'c' 'p' 'd' 'q' 'e' 'r' 'f' 's' ;
+a : 'a' 'o' 'd' 'r' 'g' 'u' 'j' 'x' 'm' 'b' 'p' 'e' ;
+a : 'a' 'p' 'f' 'u' 'k' 'a' 'p' 'f' 'u' 'k' 'a' 'p' ;
+a : 'a' 'q' 'h' 'x' 'o' 'f' 'v' 'm' 'd' 't' 'k' 'b' ;
+a : 'a' 'r' 'j' 'b' 's' 'k' 'c' 't' 'l' 'd' 'u' 'm' ;
+a : 'a' 's' 'l' 'e' 'w' 'p' 'i' 'b' 't' 'm' 'f' 'x' ;
+a : 'a' 't' 'n' 'h' 'b' 'u' 'o' 'i' 'c' 'v' 'p' 'j' ;
+a : 'a' 'u' 'p' 'k' 'f' 'a' 'u' 'p' 'k' 'f' 'a' 'u' ;
+a : 'a' 'v' 'r' 'n' 'j' 'f' 'b' 'w' 's' 'o' 'k' 'g' ;
+a : 'a' 'w' 't' 'q' 'n' 'k' 'h' 'e' 'b' 'x' 'u' 'r' ;
+a : 'a' 'x' 'v' 't' 'r' 'p' 'n' 'l' 'j' 'h' 'f' 'd' ;
+a : 'a' 'y' 'x' 'w' 'v' 'u' 't' 's' 'r' 'q' 'p' 'o' ;
+a : 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' ;
+a : 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'k' 'l' ;
+a : 'a' 'c' 'e' 'g' 'i' 'k' 'm' 'o' 'q' 's' 'u' 'w' ;
+a : 'a' 'd' 'g' 'j' 'm' 'p' 's' 'v' 'y' 'c' 'f' 'i' ;
+a : 'a' 'e' 'i' 'm' 'q' 'u' 'y' 'd' 'h' 'l' 'p' 't' ;
+a : 'a' 'f' 'k' 'p' 'u' 'a' 'f' 'k' 'p' 'u' 'a' 'f' ;
+a : 'a' 'g' 'm' 's' 'y' 'f' 'l' 'r' 'x' 'e' 'k' 'q' ;
+a : 'a' 'h' 'o' 'v' 'd' 'k' 'r' 'y' 'g' 'n' 'u' 'c' ;
+a : 'a' 'i' 'q' 'y' 'h' 'p' 'x' 'g' 'o' 'w' 'f' 'n' ;
+a : 'a' 'j' 's' 'c' 'l' 'u' 'e' 'n' 'w' 'g' 'p' 'y' ;
+a : 'a' 'k' 'u' 'f' 'p' 'a' 'k' 'u' 'f' 'p' 'a' 'k' ;
+a : 'a' 'l' 'w' 'i' 't' 'f' 'q' 'c' 'n' 'y' 'k' 'v' ;
+a : 'a' 'm' 'y' 'l' 'x' 'k' 'w' 'j' 'v' 'i' 'u' 'h' ;
+a : 'a' 'n' 'b' 'o' 'c' 'p' 'd' 'q' 'e' 'r' 'f' 's' ;
+a : 'a' 'o' 'd' 'r' 'g' 'u' 'j' 'x' 'm' 'b' 'p' 'e' ;
+a : 'a' 'p' 'f' 'u' 'k' 'a' 'p' 'f' 'u' 'k' 'a' 'p' ;
+a : 'a' 'q' 'h' 'x' 'o' 'f' 'v' 'm' 'd' 't' 'k' 'b' ;
+a : 'a' 'r' 'j' 'b' 's' 'k' 'c' 't' 'l' 'd' 'u' 'm' ;
+a : 'a' 's' 'l' 'e' 'w' 'p' 'i' 'b' 't' 'm' 'f' 'x' ;
+a : 'a' 't' 'n' 'h' 'b' 'u' 'o' 'i' 'c' 'v' 'p' 'j' ;
+a : 'a' 'u' 'p' 'k' 'f' 'a' 'u' 'p' 'k' 'f' 'a' 'u' ;
+a : 'a' 'v' 'r' 'n' 'j' 'f' 'b' 'w' 's' 'o' 'k' 'g' ;
+a : 'a' 'w' 't' 'q' 'n' 'k' 'h' 'e' 'b' 'x' 'u' 'r' ;
+a : 'a' 'x' 'v' 't' 'r' 'p' 'n' 'l' 'j' 'h' 'f' 'd' ;
+a : 'a' 'y' 'x' 'w' 'v' 'u' 't' 's' 'r' 'q' 'p' 'o' ;
+a : 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' ;
+a : 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'k' 'l' ;
+a : 'a' 'c' 'e' 'g' 'i' 'k' 'm' 'o' 'q' 's' 'u' 'w' ;
+a : 'a' 'd' 'g' 'j' 'm' 'p' 's' 'v' 'y' 'c' 'f' 'i' ;
+a : 'a' 'e' 'i' 'm' 'q' 'u' 'y' 'd' 'h' 'l' 'p' 't' ;
+a : 'a' 'f' 'k' 'p' 'u' 'a' 'f' 'k' 'p' 'u' 'a' 'f' ;
+a : 'a' 'g' 'm' 's' 'y' 'f' 'l' 'r' 'x' 'e' 'k' 'q' ;
+a : 'a' 'h' 'o' 'v' 'd' 'k' 'r' 'y' 'g' 'n' 'u' 'c' ;
+a : 'a' 'i' 'q' 'y' 'h' 'p' 'x' 'g' 'o' 'w' 'f' 'n' ;
+a : 'a' 'j' 's' 'c' 'l' 'u' 'e' 'n' 'w' 'g' 'p' 'y' ;
+a : 'a' 'k' 'u' 'f' 'p' 'a' 'k' 'u' 'f' 'p' 'a' 'k' ;
+a : 'a' 'l' 'w' 'i' 't' 'f' 'q' 'c' 'n' 'y' 'k' 'v' ;
+a : 'a' 'm' 'y' 'l' 'x' 'k' 'w' 'j' 'v' 'i' 'u' 'h' ;
+a : 'a' 'n' 'b' 'o' 'c' 'p' 'd' 'q' 'e' 'r' 'f' 's' ;
+a : 'a' 'o' 'd' 'r' 'g' 'u' 'j' 'x' 'm' 'b' 'p' 'e' ;
+a : 'a' 'p' 'f' 'u' 'k' 'a' 'p' 'f' 'u' 'k' 'a' 'p' ;
+a : 'a' 'q' 'h' 'x' 'o' 'f' 'v' 'm' 'd' 't' 'k' 'b' ;
+a : 'a' 'r' 'j' 'b' 's' 'k' 'c' 't' 'l' 'd' 'u' 'm' ;
+a : 'a' 's' 'l' 'e' 'w' 'p' 'i' 'b' 't' 'm' 'f' 'x' ;
+a : 'a' 't' 'n' 'h' 'b' 'u' 'o' 'i' 'c' 'v' 'p' 'j' ;
+a : 'a' 'u' 'p' 'k' 'f' 'a' 'u' 'p' 'k' 'f' 'a' 'u' ;
+a : 'a' 'v' 'r' 'n' 'j' 'f' 'b' 'w' 's' 'o' 'k' 'g' ;
+a : 'a' 'w' 't' 'q' 'n' 'k' 'h' 'e' 'b' 'x' 'u' 'r' ;
+a : 'a' 'x' 'v' 't' 'r' 'p' 'n' 'l' 'j' 'h' 'f' 'd' ;
+a : 'a' 'y' 'x' 'w' 'v' 'u' 't' 's' 'r' 'q' 'p' 'o' ;
+a : 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' 'a' ;
+a : 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' 'i' 'j' 'k' 'l' ;
+a : 'a' 'c' 'e' 'g' 'i' 'k' 'm' 'o' 'q' 's' 'u' 'w' ;
+a : 'a' 'd' 'g' 'j' 'm' 'p' 's' 'v' 'y' 'c' 'f' 'i' ;
+a : 'a' 'e' 'i' 'm' 'q' 'u' 'y' 'd' 'h' 'l' 'p' 't' ;
+-- b69
+%token A
+%%
+a : A { x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+x = 1;
+} ;
+-- case
+step: yacc b01
+step: yacc b02
+step: yacc b03
+step: yacc b04
+step: yacc b05
+step: yacc b06
+step: yacc b07
+step: yacc b08
+step: yacc b09
+step: yacc b10
+step: yacc b11
+step: yacc b12
+step: yacc b13
+step: yacc b14
+step: yacc b15
+step: yacc b16
+step: yacc b17
+step: yacc b18
+step: yacc b19
+step: yacc b20
+step: yacc b21
+step: yacc b22
+step: yacc b23
+step: yacc b24
+step: yacc b25
+step: yacc b26
+step: yacc b27
+step: yacc b28
+step: yacc b29
+step: yacc b30
+step: yacc b31
+step: yacc b32
+step: yacc b33
+step: yacc b34
+step: yacc b35
+step: yacc b36
+step: yacc b37
+step: yacc b38
+step: yacc b39
+step: yacc b40
+step: yacc b41
+step: yacc b42
+step: yacc b43
+step: yacc b44
+step: yacc b45
+step: yacc b46
+step: yacc b47
+step: yacc b48
+step: yacc b49
+step: yacc b50
+step: yacc b51
+step: yacc b52
+step: yacc b53
+step: yacc b54
+step: yacc b55
+step: yacc b56
+step: yacc b57
+step: yacc b58
+step: yacc b59
+step: yacc b60
+step: yacc b61
+step: yacc b62
+step: yacc b63
+step: yacc b64
+step: yacc b65
+step: yacc b66
+step: yacc b67
+step: yacc b68
+step: yacc b69
+host: rm -f y.tab.c
+
+== x-options
+# the options and files that cannot be made
+-- a.y
+%%
+a : b c d ; b : | 'b' ; c : | c 'c' ; d : | 'd' d ;
+-- case
+step: yacc
+step: yacc -
+step: yacc -x a.y
+step: yacc -o a.y
+step: yacc -r a.y
+step: yacc -v
+step: yacc -d a.y a.y
+step: yacc -ldv a.y
+step: yacc -t a.y
+step: yacc nofile
+host: mkdir y.tab.h; true
+step: yacc -d a.y
+host: rm -f y.tab.c; mkdir y.tab.c
+step: yacc a.y

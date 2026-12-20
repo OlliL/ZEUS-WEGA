@@ -12,7 +12,7 @@ NAME = 'awk'
 ORIG = 'usr/bin/awk'
 PROG = 'awk'
 CANDIDATES = {'wega': 'src/cmd/awk/awk'}
-TIMEOUT = 60
+TIMEOUT = 20
 
 
 def generate(g):

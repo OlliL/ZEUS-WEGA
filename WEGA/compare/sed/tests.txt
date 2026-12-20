@@ -122,3 +122,516 @@ step: sed 'y/ab/c/'
 step: sed '//p'
 step: sed ':a' -e ':a'
 step: sed p nosuchinput
+
+== x-re
+# compile, advance: every form of a regular expression
+-- t.in
+alpha beta gamma
+aaa bbb aaa
+(x) [y] {z} a.b a*b a\b
+one	tab
+
+The End 12345
+a/b/c
+xabcabcabcx
+aXbXXcXXXd
+-- case
+step: sed -n 's/a*/<&>/p' t.in
+step: sed -n 's/^a/<&>/p' t.in
+step: sed -n 's/a$/<&>/p' t.in
+step: sed -n 's/^$/<&>/p' t.in
+step: sed -n 's/./<&>/p' t.in
+step: sed -n 's/a.b/<&>/p' t.in
+step: sed -n 's/a\.b/<&>/p' t.in
+step: sed -n 's/a\*b/<&>/p' t.in
+step: sed -n 's/[abc]/<&>/p' t.in
+step: sed -n 's/[^abc]/<&>/p' t.in
+step: sed -n 's/[a-c]/<&>/p' t.in
+step: sed -n 's/[^ -~]/<&>/p' t.in
+step: sed -n 's/[]x]/<&>/p' t.in
+step: sed -n 's/[^]x]/<&>/p' t.in
+step: sed -n 's/[a-]/<&>/p' t.in
+step: sed -n 's/x[abc]*x/<&>/p' t.in
+step: sed -n 's/[a-z]*/<&>/p' t.in
+step: sed -n 's/[^a-z]*x/<&>/p' t.in
+step: sed -n 's/.*/<&>/p' t.in
+step: sed -n 's/.*b/<&>/p' t.in
+step: sed -n 's/b.*a/<&>/p' t.in
+step: sed -n 's/^.*$/<&>/p' t.in
+step: sed -n 's/\(abc\)*/<&>/p' t.in
+step: sed -n 's/\(a\)\(b\)/<&>/p' t.in
+step: sed -n 's/\(.\)\1/<&>/p' t.in
+step: sed -n 's/\(.\)\(.\)\2\1/<&>/p' t.in
+step: sed -n 's/\(abc\)\1/<&>/p' t.in
+step: sed -n 's/\(a*\)\1/<&>/p' t.in
+step: sed -n 's/X\{2\}/<&>/p' t.in
+step: sed -n 's/X\{2,\}/<&>/p' t.in
+step: sed -n 's/X\{1,2\}/<&>/p' t.in
+step: sed -n 's/[X]\{2\}/<&>/p' t.in
+step: sed -n 's/[X]\{2,3\}/<&>/p' t.in
+step: sed -n 's/.\{5\}/<&>/p' t.in
+step: sed -n 's/.\{3,4\}c/<&>/p' t.in
+step: sed -n 's/\(abc\)\{2\}/<&>/p' t.in
+step: sed -n 's/[0-9]\{3,\}/<&>/p' t.in
+step: sed -n 's/1\{1\}2/<&>/p' t.in
+step: sed -n 's/\(a\)\{2,\}/<&>/p' t.in
+step: sed -n 's/a\{0\}b/<&>/p' t.in
+step: sed -n 's/^*a/<&>/p' t.in
+step: sed -n 's/a**/<&>/p' t.in
+step: sed -n 's/\(^a\)/<&>/p' t.in
+step: sed -n 's/a\(b$\)/<&>/p' t.in
+step: sed -n 's/$a/<&>/p' t.in
+step: sed -n 's/a^b/<&>/p' t.in
+step: sed -n 's/\//<&>/p' t.in
+step: sed -n 's/x*$/<&>/p' t.in
+step: sed -n 's/\(.*\)b\1/<&>/p' t.in
+step: sed -n 's/[[:]/<&>/p' t.in
+step: sed -n 's/\n/<&>/p' t.in
+step: sed -n 's/a\nb/<&>/p' t.in
+step: sed 's/a*/<&>/g' t.in
+step: sed 's/^a/<&>/g' t.in
+step: sed 's/a$/<&>/g' t.in
+step: sed 's/^$/<&>/g' t.in
+step: sed 's/./<&>/g' t.in
+step: sed 's/a.b/<&>/g' t.in
+step: sed 's/a\.b/<&>/g' t.in
+step: sed 's/a\*b/<&>/g' t.in
+step: sed 's/[abc]/<&>/g' t.in
+step: sed 's/[^abc]/<&>/g' t.in
+step: sed 's/[a-c]/<&>/g' t.in
+step: sed 's/[^ -~]/<&>/g' t.in
+step: sed 's/[]x]/<&>/g' t.in
+step: sed 's/[^]x]/<&>/g' t.in
+step: sed 's/[a-]/<&>/g' t.in
+step: sed 's/x[abc]*x/<&>/g' t.in
+step: sed 's/[a-z]*/<&>/g' t.in
+step: sed 's/[^a-z]*x/<&>/g' t.in
+step: sed 's/.*/<&>/g' t.in
+step: sed 's/.*b/<&>/g' t.in
+step: sed 's/b.*a/<&>/g' t.in
+step: sed 's/^.*$/<&>/g' t.in
+step: sed 's/\(abc\)*/<&>/g' t.in
+step: sed 's/\(a\)\(b\)/<&>/g' t.in
+step: sed 's/\(.\)\1/<&>/g' t.in
+step: sed 's/\(.\)\(.\)\2\1/<&>/g' t.in
+step: sed 's/\(abc\)\1/<&>/g' t.in
+step: sed 's/\(a*\)\1/<&>/g' t.in
+step: sed 's/X\{2\}/<&>/g' t.in
+step: sed 's/X\{2,\}/<&>/g' t.in
+step: sed 's/X\{1,2\}/<&>/g' t.in
+step: sed 's/[X]\{2\}/<&>/g' t.in
+step: sed 's/[X]\{2,3\}/<&>/g' t.in
+step: sed 's/.\{5\}/<&>/g' t.in
+step: sed 's/.\{3,4\}c/<&>/g' t.in
+step: sed 's/\(abc\)\{2\}/<&>/g' t.in
+step: sed 's/[0-9]\{3,\}/<&>/g' t.in
+step: sed 's/1\{1\}2/<&>/g' t.in
+step: sed 's/\(a\)\{2,\}/<&>/g' t.in
+step: sed 's/a\{0\}b/<&>/g' t.in
+step: sed 's/^*a/<&>/g' t.in
+step: sed 's/a**/<&>/g' t.in
+step: sed 's/\(^a\)/<&>/g' t.in
+step: sed 's/a\(b$\)/<&>/g' t.in
+step: sed 's/$a/<&>/g' t.in
+step: sed 's/a^b/<&>/g' t.in
+step: sed 's/\//<&>/g' t.in
+step: sed 's/x*$/<&>/g' t.in
+step: sed 's/\(.*\)b\1/<&>/g' t.in
+step: sed 's/[[:]/<&>/g' t.in
+step: sed 's/\n/<&>/g' t.in
+step: sed 's/a\nb/<&>/g' t.in
+
+== x-re-bad
+# compile: wrong expressions
+-- t.in
+alpha beta gamma
+aaa bbb aaa
+(x) [y] {z} a.b a*b a\b
+one	tab
+
+The End 12345
+a/b/c
+xabcabcabcx
+aXbXXcXXXd
+-- case
+step: sed 's/\(a/X/' t.in
+step: sed 's/a\)/X/' t.in
+step: sed 's/\(a\)\2/X/' t.in
+step: sed 's/[a/X/' t.in
+step: sed 's/[/X/' t.in
+step: sed 's/a\{/X/' t.in
+step: sed 's/a\{2/X/' t.in
+step: sed 's/a\{2,/X/' t.in
+step: sed 's/a\{2,1\}/X/' t.in
+step: sed 's/a\{300\}/X/' t.in
+step: sed 's/a\{2x\}/X/' t.in
+step: sed 's/a\{,2\}/X/' t.in
+step: sed 's/\{2\}/X/' t.in
+step: sed 's/*/X/' t.in
+step: sed 's/\(*a\)/X/' t.in
+step: sed 's/\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)/X/' t.in
+step: sed 's/\(\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)\)/X/' t.in
+step: sed 's/\1a/X/' t.in
+step: sed 's/a\/X/' t.in
+step: sed 's/\/X/' t.in
+step: sed -n '/\(a/p' t.in
+step: sed -n '/a\)/p' t.in
+step: sed -n '/\(a\)\2/p' t.in
+step: sed -n '/[a/p' t.in
+step: sed -n '/[/p' t.in
+step: sed -n '/a\{/p' t.in
+step: sed -n '/a\{2/p' t.in
+step: sed -n '/a\{2,/p' t.in
+step: sed -n '/a\{2,1\}/p' t.in
+step: sed -n '/a\{300\}/p' t.in
+step: sed -n '/a\{2x\}/p' t.in
+step: sed -n '/a\{,2\}/p' t.in
+step: sed -n '/\{2\}/p' t.in
+step: sed -n '/*/p' t.in
+step: sed -n '/\(*a\)/p' t.in
+step: sed -n '/\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)/p' t.in
+step: sed -n '/\(\(\(\(\(\(\(\(\(\(a\)\)\)\)\)\)\)\)\)\)/p' t.in
+step: sed -n '/\1a/p' t.in
+step: sed -n '/a\/p' t.in
+step: sed -n '/\/p' t.in
+
+== x-subst
+# substitute, compsub, dosub: the replacement and the flags
+-- t.in
+alpha beta gamma
+aaa bbb aaa
+(x) [y] {z} a.b a*b a\b
+one	tab
+
+The End 12345
+a/b/c
+xabcabcabcx
+aXbXXcXXXd
+-- c1
+s/a/b\
+c/
+-- c2
+s/a/b
+c/
+-- case
+step: sed 's/a/&&/' t.in
+step: sed 's/a/\&/' t.in
+step: sed 's/\(a\)\(.\)/\2\1\0/' t.in
+step: sed 's/a/\3/' t.in
+step: sed -f c1 t.in
+step: sed -f c2 t.in
+step: sed s,a/b,X, t.in
+step: sed 's a A ' t.in
+step: sed s/a/A t.in
+step: sed s/a t.in
+step: sed sxaxbx t.in
+step: sed s/a/A/gp t.in
+step: sed s/a/A/pg t.in
+step: sed s/a/A/P t.in
+step: sed s/a/A/gP t.in
+step: sed s/a/A/w t.in
+step: sed s/a/A/wout t.in
+step: sed 's/a/A/w out' t.in
+step: sed 's/a/A/w /nodir/out' t.in
+step: sed s/a/A/x t.in
+step: sed s/a/A/2 t.in
+step: sed /b/s//Z/g t.in
+step: sed 's/x*/-/g' t.in
+step: sed 's/b*/-/g' t.in
+step: sed 's/$/ end/' t.in
+step: sed 's/^/begin /' t.in
+step: sed 's/./\//g' t.in
+step: sed 's/\(a*\)b/[\1]/g' t.in
+step: sed y/abc/ABC/ t.in
+step: sed y/abc/AB/ t.in
+step: sed y/ab/ABC/ t.in
+step: sed 'y/a\/b/123/' t.in
+step: sed 'y/a\nb/123/' t.in
+step: sed y/a/ t.in
+step: sed y/abc t.in
+step: sed 'y/a\bc/1234/' t.in
+step: sed y t.in
+step: sed yaabacab t.in
+step: sed 's/a/A/;s/b/B/;;s/c/C/ ; p' t.in
+step: sed 's/a/A/ p' t.in
+step: sed -g s/a/A/ t.in
+step: sed -n -e s/a/A/p -e s/b/B/P t.in
+step: sed -n s/a/A/P t.in
+host: cat out
+
+== x-commands
+# fcomp: every message of the compiler
+-- t.in
+alpha beta gamma
+aaa bbb aaa
+(x) [y] {z} a.b a*b a\b
+one	tab
+
+The End 12345
+a/b/c
+xabcabcabcx
+aXbXXcXXXd
+-- c1
+:a
+:a
+-- c2
+1,2a\
+x
+-- c3
+a\
+x
+-- c4
+c\
+x
+-- c5
+1,2c\
+x
+-- c6
+$c\
+x
+-- c7
+2,3!c\
+x
+-- c8
+1,2i\
+x
+-- c9
+i\
+x\
+y
+-- c10
+i\
+  lead\
+\  kept
+-- c11
+w out
+w out
+-- c12
+{
+p
+}
+-- c13
+1,3{
+2p
+d
+}
+-- c14
+2!{
+p
+}
+-- c15
+$!{
+n
+}
+-- pad16
+x
+-- pad17
+x
+-- case
+step: sed k t.in
+step: sed 'p p' t.in
+step: sed px t.in
+step: sed '3!d' t.in
+step: sed '3!!d' t.in
+step: sed '3! d' t.in
+step: sed 1,2= t.in
+step: sed = t.in
+step: sed 1:a t.in
+step: sed :a t.in
+step: sed :abcdefghi t.in
+step: sed -f c1 t.in
+step: sed 'b x' t.in
+step: sed 't x' t.in
+step: sed babcdefghi t.in
+step: sed -f c2 t.in
+step: sed 'a x' t.in
+step: sed a t.in
+step: sed -f c3 t.in
+step: sed 'c x' t.in
+step: sed -f c4 t.in
+step: sed -f c5 t.in
+step: sed -f c6 t.in
+step: sed -f c7 t.in
+step: sed -f c8 t.in
+step: sed 'i x' t.in
+step: sed -f c9 t.in
+step: sed -f c10 t.in
+step: sed '1,2r f' t.in
+step: sed rf t.in
+step: sed 'r f' t.in
+step: sed 'r t.in' t.in
+step: sed 1,2q t.in
+step: sed q t.in
+step: sed 3q t.in
+step: sed w t.in
+step: sed wout t.in
+step: sed 'w out2' t.in
+step: sed 'w /nodir/x' t.in
+step: sed -f c11 t.in
+step: sed '{p' t.in
+step: sed '{' t.in
+step: sed '}' t.in
+step: sed '{p}' t.in
+step: sed '{p;}' t.in
+step: sed '1}' t.in
+step: sed -f c12 t.in
+step: sed -f c13 t.in
+step: sed -f c14 t.in
+step: sed /x/,/y/p t.in
+step: sed /a t.in
+step: sed /a/, t.in
+step: sed /a/,x t.in
+step: sed 1, t.in
+step: sed 1,x t.in
+step: sed //p t.in
+step: sed /a/,//p t.in
+step: sed 2,1p t.in
+step: sed /b/,2p t.in
+step: sed 0p t.in
+step: sed '1;2p' t.in
+step: sed '$p' t.in
+step: sed '$,1p' t.in
+step: sed 99p t.in
+step: sed 1,/End/d t.in
+step: sed /b/,/b/p t.in
+step: sed g t.in
+step: sed G t.in
+step: sed 'h;G' t.in
+step: sed 'H;x' t.in
+step: sed x t.in
+step: sed 'x;G' t.in
+step: sed l t.in
+step: sed 'n;p' t.in
+step: sed N t.in
+step: sed 'N;N;N;N;N;N;N;N;N;p' t.in
+step: sed '$!N;P;D' t.in
+step: sed D t.in
+step: sed 'N;D' t.in
+step: sed 'd;p' t.in
+step: sed 'n;d' t.in
+step: sed -f c15 t.in
+host: printf '\043n\np' > c16
+step: sed -f c16 t.in
+host: printf '\043 comment\np' > c17
+step: sed -f c17 t.in
+step: sed 'p;#x' t.in
+step: sed 'y/a/b/;p;q' t.in
+step: sed '3,$!d' t.in
+host: cat out out2
+
+== x-branches
+# labels, t and b: forward, backward, to the end
+-- t.in
+alpha beta gamma
+aaa bbb aaa
+(x) [y] {z} a.b a*b a\b
+one	tab
+
+The End 12345
+a/b/c
+xabcabcabcx
+aXbXXcXXXd
+-- s1
+:top
+s/X/-/
+t top
+/End/b out
+/beta/b
+s/$/ |/
+b skip
+s/$/ never/
+: skip
+t done
+: done
+p
+b
+: out
+s/End/END/
+-- s2
+:a
+s/^\([^-]\{1,20\}\)$/\1-/
+ta
+s/-$//
+t
+p
+-- s3
+b nolabel
+p
+-- s4
+t nolabel
+p
+-- case
+step: sed -f s1 t.in
+step: sed -f s2 t.in
+step: sed -f s3 t.in
+step: sed -f s4 t.in
+step: sed -n -f s1 -e p t.in
+
+== x-limits
+# too many of everything
+-- t.in
+alpha beta gamma
+aaa bbb aaa
+(x) [y] {z} a.b a*b a\b
+one	tab
+
+The End 12345
+a/b/c
+xabcabcabcx
+aXbXXcXXXd
+-- case
+host: for i in `seq 1 210`; do echo p; done > many; for i in `seq 1 60`; do echo ":l$i"; done > labels; for i in `seq 1 60`; do echo "b l$i"; done > blabels; for i in `seq 1 11`; do echo "w f$i"; done > wfiles; for i in `seq 1 11`; do echo "s/a/b/w g$i"; done > sfiles
+host: awk 'BEGIN{for(i=0;i<120;i++)print "s/abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz/zyxwvutsrqponmlkjihgfedcbazyxwvutsrqponmlkjihgfedcba/"}' > big; awk 'BEGIN{print "a\\";for(i=0;i<30;i++)print "line " i "\\";print "end"}' > appends; for i in `seq 1 25`; do echo 'a\'; echo x; done > reads; for i in `seq 1 25`; do echo 'r t.in'; done > reads2; for i in `seq 1 30`; do echo '{'; done > braces; for i in `seq 1 190`; do printf 's/a%d/b/\n' $i; done > cmds
+host: awk 'BEGIN{for(i=0;i<700;i++)printf "x"; print ""}' > long.in; awk 'BEGIN{for(i=0;i<500;i++)print "line of text number " i}' > lines.in
+step: sed -n -f many t.in
+step: sed -n -f labels t.in
+step: sed -n -f blabels t.in
+step: sed -n -f wfiles t.in
+step: sed -n -f sfiles t.in
+step: sed -n -f big t.in
+step: sed -n -f appends t.in
+step: sed -n -f reads t.in
+step: sed -n -f reads2 t.in
+step: sed -n -f braces t.in
+step: sed -n -f cmds t.in
+step: sed -f appends t.in
+step: sed -f reads t.in
+step: sed s/x/y/ long.in
+step: sed l long.in
+
+== x-list
+# l: characters that do not print, long lines folded; files: several, missing, empty
+-- t.in
+alpha beta gamma
+aaa bbb aaa
+(x) [y] {z} a.b a*b a\b
+one	tab
+
+The End 12345
+a/b/c
+xabcabcabcx
+aXbXXcXXXd
+-- case
+host: printf 'a\001\002\003\007\010\011\033\037\177bc\n' > ctl; printf '' > empty; printf 'no newline' > nonl; awk 'BEGIN{for(i=0;i<40;i++)printf "0123\t"; print ""; for(i=0;i<30;i++)printf "abcdefg\001"; print ""; for(i=0;i<40;i++)printf "xyz\177"; print ""}' > longl; printf 'a\000b\nc\n' > nul
+step: sed -n l ctl
+step: sed l longl
+step: sed -n l t.in
+step: sed -n p nofile
+step: sed -n p nofile t.in
+step: sed = empty t.in
+step: sed -n $= t.in empty nonl
+step: sed s/e/E/ nonl
+step: sed p nul
+step: sed -n $p t.in nonl
+step: sed
+step: sed -n
+step: sed -x p t.in
+step: sed -f
+step: sed -f nofile t.in
+step: sed -e p -f nofile t.in
+step: sed -n -e 1p -e 2p t.in
+step: sed -e p
+stdin: t.in
+step: sed p
+stdin: ctl
+step: sed 1!G;h;$!d t.in

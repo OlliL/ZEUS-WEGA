@@ -425,3 +425,608 @@ machine: time 600000000
 host: echo text > prog
 step: adb prog
 stdin: t.in
+
+== x-expr
+# every format, operator, variable and modifier on a program of its own
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- t.in
+$e
+lo/D
+lo/X
+lo/Y
+lo/O
+lo/U
+dd/F
+ff/f
+tab/4d
+tab,4/d
+tab/4xn4o"text"4u
+str/s
+str/S
+str/10c
+str/10C
+str/10b
+ptr/p
+*ptr/s
+tab/i
+tab/xa
+tab/^x+x-x
+tab/8tx8tx
+tab/rxNd
+tab/3r2x
+tab/z
+tab/2
+
++
+^
+-
+tab=x
+tab=d
+tab=D
+tab=O
+tab=Y
+tab=a
+tab=p
+5=b
+'A'=c
+"A=x
+_main?10i
+_main?2xa
+_main=a
+main?i
+main+2?i
+leaf.r?i
+tab:b
+@main=x
+*tab=x
+-5=d
+~5=x
+(2+3)*4=d
+(2+3=d
+7%2=d
+7#4=d
+6&3=d
+6|3=d
+0x1f=d
+%1f=d
+017=d
+1.5=d
+1f=d
+tab+lo=x
+nosym=x
+<0=x
+5>0
+<0=x
+1>a
+<a=x
+<b=x
+<d=x
+<e=x
+<m=x
+<s=x
+<t=x
+<z=x
+5>z
+<r1=x
+$v
+.=x
+.+2=x
+tab/l 3
+tab/l 99 0ff
+tab/L 10002
+tab?m 0 100 20
+$m
+tab/m 0 100 20
+$m
+/m 0 1000 0?
+?m 0 1000 0/
+?*m 1 2 3
+/*m 1 2 3
+$m
+tab=m 1
+tab=l 1
+?*i
+/*x
+main?*i
+$z
+:z
+&
+5 6
+$w
+20$w
+main?4x
+$w
+$s
+1$s
+main+3?i
+$s
+$d
+10=x
+$x
+10=x
+$f
+$F
+$c
+$C
+$b
+$?
+-- case
+machine: pids
+machine: time 600000000
+step: cc -o prog prog.c
+step: adb prog
+stdin: t.in
+step: adb prog -
+stdin: t.in
+step: adb -w prog
+stdin: t.in
+
+== x-expr-seg
+# every format, operator, variable and modifier on a program of its own
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- t.in
+$e
+lo/D
+lo/X
+lo/Y
+lo/O
+lo/U
+dd/F
+ff/f
+tab/4d
+tab,4/d
+tab/4xn4o"text"4u
+str/s
+str/S
+str/10c
+str/10C
+str/10b
+ptr/p
+*ptr/s
+tab/i
+tab/xa
+tab/^x+x-x
+tab/8tx8tx
+tab/rxNd
+tab/3r2x
+tab/z
+tab/2
+
++
+^
+-
+tab=x
+tab=d
+tab=D
+tab=O
+tab=Y
+tab=a
+tab=p
+5=b
+'A'=c
+"A=x
+_main?10i
+_main?2xa
+_main=a
+main?i
+main+2?i
+leaf.r?i
+tab:b
+@main=x
+*tab=x
+-5=d
+~5=x
+(2+3)*4=d
+(2+3=d
+7%2=d
+7#4=d
+6&3=d
+6|3=d
+0x1f=d
+%1f=d
+017=d
+1.5=d
+1f=d
+tab+lo=x
+nosym=x
+<0=x
+5>0
+<0=x
+1>a
+<a=x
+<b=x
+<d=x
+<e=x
+<m=x
+<s=x
+<t=x
+<z=x
+5>z
+<r1=x
+$v
+.=x
+.+2=x
+tab/l 3
+tab/l 99 0ff
+tab/L 10002
+tab?m 0 100 20
+$m
+tab/m 0 100 20
+$m
+/m 0 1000 0?
+?m 0 1000 0/
+?*m 1 2 3
+/*m 1 2 3
+$m
+tab=m 1
+tab=l 1
+?*i
+/*x
+main?*i
+$z
+:z
+&
+5 6
+$w
+20$w
+main?4x
+$w
+$s
+1$s
+main+3?i
+$s
+$d
+10=x
+$x
+10=x
+$f
+$F
+$c
+$C
+$b
+$?
+-- case
+machine: pids
+machine: time 600000000
+step: scc -o prog prog.c
+step: adb prog
+stdin: t.in
+step: adb prog -
+stdin: t.in
+step: adb -w prog
+stdin: t.in
+
+== x-run
+# a process: stack traces with arguments, registers, memory and breakpoints changed
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- t.in
+leaf:b
+sum:b $c
+:r a b
+$c
+$C
+$r
+$f
+$?
+zero/4d
+:c
+$c
+:c
+tab/w 7
+tab/d
+lo/W 12345
+lo/X
+7>r3
+<r3=x
+$r
+:s
+,2:s
+mid+10:b
+:c
+leaf:d
+sum:d
+nosuch:d
+$b
+:c
+:c
+:r
+:r < t.in
+:k
+:k
+:x
+*tab/x
+tab/*x
+$q
+-- case
+machine: pids
+machine: time 600000000
+step: cc -o prog prog.c
+step: adb prog
+stdin: t.in
+
+== x-run-seg
+# a process: stack traces with arguments, registers, memory and breakpoints changed
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- t.in
+leaf:b
+sum:b $c
+:r a b
+$c
+$C
+$r
+$f
+$?
+zero/4d
+:c
+$c
+:c
+tab/w 7
+tab/d
+lo/W 12345
+lo/X
+7>r3
+<r3=x
+$r
+:s
+,2:s
+mid+10:b
+:c
+leaf:d
+sum:d
+nosuch:d
+$b
+:c
+:c
+:r
+:r < t.in
+:k
+:k
+:x
+*tab/x
+tab/*x
+$q
+-- case
+machine: pids
+machine: time 600000000
+step: scc -o prog prog.c
+step: adb prog
+stdin: t.in
+
+== x-many
+# too many breakpoints, long commands, redirections
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- in
+tab/d
+$<in2
+-- in2
+tab/x
+-- t.in
+main+0:b
+main+2:b
+main+4:b
+main+6:b
+main+8:b
+main+a:b
+main+c:b
+main+e:b
+main+10:b
+main+12:b
+main+14:b
+main+16:b
+main+18:b
+main+1a:b
+main+1c:b
+main+1e:b
+main+20:b
+main+22:b
+main+24:b
+main+26:b
+$b
+main:b xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+$>out
+tab/d
+$>
+tab/d
+$>out
+tab/x
+$>
+$<in
+$<nofile
+$<yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+!echo hi
+!
+!exit 3
+$q
+-- case
+machine: pids
+machine: time 600000000
+step: cc -o prog prog.c
+step: adb prog
+stdin: t.in
+host: cat out
+
+== x-write
+# -w: the file is changed
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- t.in
+main?w 8d07 8d07
+main?2x
+tab?w 5
+lo/W 5
+str/w 4142
+main?W 12345678
+main?X
+70000?x
+70000/x
+1?x
+1?w 5
+-- case
+machine: pids
+machine: time 600000000
+step: cc -o prog prog.c
+step: adb -w prog
+stdin: t.in
+step: adb -w new
+stdin: t.in
+step: adb prog prog
+stdin: t.in
+
+== x-core
+# setcor, chgdmap: a core file (made by a program: z8k-emu writes none), nonsegmented and segmented
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- core.in
+\043include <sys/param.h>
+\043include <sys/dir.h>
+\043include <sys/s.out.h>
+\043include <sys/mmu.h>
+\043include <sys/user.h>
+char b[ctob(USIZE)]; char d[256];
+main(argc, argv) char **argv; { struct user *u; int f, i, t, n, magic; unsigned *r;
+	u = (struct user *)b; f = creat(argv[1], 0644); t = atoi(argv[2]); n = atoi(argv[3]);
+	sscanf(argv[4], "%x", &magic);
+	u->u_tsize = t; u->u_dsize = n; u->u_ssize = 2; u->u_exdata.s_exc.s_magic = magic;
+	u->u_state = (int *)0x3e00f700L; r = (unsigned *)&b[0x100];
+	for (i = 0; i < 20; i++) r[i] = i * 0x101; r[18] = 0; r[19] = 0x20; r[15] = 0xff00;
+	write(f, b, sizeof b);
+	for (i = 0; i < 256; i++) d[i] = i;
+	for (i = 0; i < t + n + 2; i++) write(f, d, 256); exit(0); }
+-- t.in
+$m
+$r
+$v
+$c
+0/10x
+100/4x
+400/x
+0xff00/8x
+0xfffe/x
+tab/d
+str/s
+<b=x
+<s=x
+:c
+-- case
+machine: pids
+machine: time 600000000
+host: sed 's/^.043/\x23/' core.in > mkcore.c
+step: cc -o mkcore mkcore.c
+step: cc -o prog prog.c
+step: cc -i -o progi prog.c
+step: scc -o progs prog.c
+step: sh -c "./mkcore core 0 8 e707"
+step: adb prog core
+stdin: t.in
+step: sh -c "./mkcore corei 0 8 e711"
+step: adb progi corei
+stdin: t.in
+step: sh -c "./mkcore cores 4 4 e607"
+step: adb progs cores
+stdin: t.in
+step: adb progs core
+stdin: t.in
+host: head -c 600 core > cut
+step: adb prog cut
+stdin: t.in
+
+== x-data-segments
+# <<seg>>address, the segments of a program (chgdmap)
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- t.in
+<<0>>0/x
+<<1>>0/x
+<<3f>>0/x
+<<0>>0?x
+<<5>>0?x
+<<0>>main?i
+$m
+<<1>>tab/d
+<<x>>0/x
+<<1>0/x
+_sum?i
+tab/d
+$v
+-- case
+machine: pids
+machine: time 600000000
+step: scc -i -o prog prog.c
+step: adb prog
+stdin: t.in
+step: scc -o prog prog.c
+step: adb prog
+stdin: t.in
+
+== x-files
+# files that are no programs, stripped ones, objects
+-- prog.c
+int tab[4] = { 1, 2, 3, 258 }; long lo = 100000L; double dd = 1.5; float ff = -2.25; char str[] = "text\001\177 @\n"; char *ptr = str; int zero[10];
+long sum(a, l, p) int a; long l; char *p; { register r; int x[20]; r = a; x[3] = r + (int)l; zero[1] = x[3]; return l + x[3] + *p; }
+leaf() { zero[2]++; }
+mid(n) { int i; if (n > 0) mid(n - 1); else { leaf(); i = sum(n, 5L, ptr); } return i; }
+main(argc, argv) char **argv; { int i; mid(3); for (i = 0; i < 4; i++) leaf(); write(1, "done\n", 5); exit(argc); }
+-- t.in
+0?x
+main?x
+$m
+0?i
+-- case
+machine: pids
+machine: time 600000000
+step: cc -c prog.c
+step: cc -o prog prog.c
+step: cp prog str
+step: /usr/bin/strip str
+host: head -c 30 prog > cut; head -c 2000 prog > cut2; : > empty
+step: adb prog.o
+stdin: t.in
+step: adb str
+stdin: t.in
+step: adb cut
+stdin: t.in
+step: adb cut2
+stdin: t.in
+step: adb empty
+stdin: t.in
+step: adb t.in
+stdin: t.in
+step: adb - -
+stdin: t.in

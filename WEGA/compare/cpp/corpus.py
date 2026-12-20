@@ -5,6 +5,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'host', 'recon'))
+import casefile  # noqa: E402
 import corpusc  # noqa: E402
 
 NAME = 'cpp'
@@ -12,6 +13,7 @@ ORIG = 'lib/cpp'
 PROG = 'cpp'
 CANDIDATES = {'wega': 'src/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
 ROOT_FILES = ['usr/include']
+TIMEOUT = 20
 
 
 def HOST_ENV(root):
@@ -35,3 +37,4 @@ def generate(g):
     for src in g.c_sources():
         b = os.path.basename(src)
         yield g.case(src, corpusc.prepare_cpp, 'step: cpp -I. %s t.i\n' % b + EXPECT.get(g.name(src), ''))
+    yield from casefile.generate(g, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tests.txt'), PROG)

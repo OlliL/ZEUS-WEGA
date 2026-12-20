@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'adb'
 ORIG = 'bin/adb'
 PROG = 'adb'
+TIMEOUT = 20
 CANDIDATES = {'wega': 'src/cmd/adb/adb'}
 TESTS = os.path.join(HERE, 'tests.txt')
 

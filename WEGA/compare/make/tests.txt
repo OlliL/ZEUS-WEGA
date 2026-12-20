@@ -454,3 +454,443 @@ step: make
 signal: INT after 5
 expect: file d/f contains 'in d'
 expect: exit 2
+
+== x-macros
+# subst, colontrans, dftrans, straightrans, setvar: macros of every form
+A = one.o two.o three.c
+B=$A nested $(A:.o=.c) ${A:.c=.x} $(A:.o=) $(A:o=oo) $(A:zz=y)
+C   =   spaces   around   
+D = $(E)
+E = late
+F = a\
+ b	c\
+	d
+G = x:y=z
+H =
+X$(E) = computed
+all: d/e/f.t plain $(A)
+	@echo "$A|$(B)|$(C)|$(D)|$(F)|$(G)|$(H)|$(Xlate)|$(UNDEF)|$$|$$HOME2"
+	@echo "$(A:.o=.c)" ${E} $E $(DEEP) "$(G:y=q)"
+DEEP = $(DEEP1)/$(DEEP1)
+DEEP1 = $(D)$(E)
+d/e/f.t: d/a.c d/b.c
+	@echo "$@ $(@D) $(@F) $? $(?D) $(?F) $* $(*D) $(*F) $< $(<D) $(<F) $% ${@D} ${@F:f=g} $(@)"
+plain: d/a.c
+	@echo "$@ $(@D) $(@F) $(?D) $(?F) $(*D)"
+one.o two.o three.c:
+	@echo "$@ [$(@D)]"
+.SUFFIXES:
+-- case
+host: mkdir d d/e; touch d/a.c d/b.c
+step: make
+step: make A=cmd E=line
+step: make -e
+env: E=environment
+step: make -p
+step: make B=$(A) all
+
+== x-macro-bad
+# macros that go wrong: recursion, parentheses, no name
+R = $(S)
+S = $(R)
+all: x
+	echo $(R)
+x:
+	echo $(A
+-- m2
+= x
+all:
+	echo $
+-- m3
+A = $(A) x
+all:
+	echo $(A)
+-- m4
+A = 1
+all: ; echo $()$(A)${A}$A$B$(A:x)$(A:=.c)$(A:1=)
+-- m5
+all:
+	echo $(A:x=y=z) $(@X)
+-- case
+step: make x
+step: make all
+step: make -f m2
+step: make -f m3
+step: make -f m4
+step: make -f m5
+
+== x-archive
+# lookarch, openarch, getarch, getobj: lib(member), lib((entry)), the rule .c.a
+lib.a: lib.a(a.o) lib.a(b.o)
+	@echo lib done $% $@
+lib.a(b.o): b.c
+	cc -c b.c
+	ar rv $@ $%
+	@echo "$@ $% $* $< $?"
+entry: lib.a((_fb)) lib.a((_none))
+	echo entry
+noarch: b.c(x.o)
+	echo no
+missing: nolib.a(x.o)
+	echo no
+-- a.c
+fa() { return 1; }
+-- b.c
+fb() { return 2; }
+-- case
+machine: time 600000000
+host: touch -t 198801010000.00 a.c b.c
+step: make
+step: make
+step: make entry
+step: make noarch
+step: make missing
+host: touch -t 203001010000.00 a.c
+step: make -n
+step: make -t lib.a
+host: rm -f lib.a
+
+== x-wild
+# srchdir, amatch: the patterns * ? [] in a dependency and in a target
+all: *.x d/*.y [ab]1 ?2 [!a]1
+	@echo "$?"
+*.x: src
+	touch $@
+src:
+d/*.y: ; echo $@
+a1 b1 a2 c1 : ; echo $@
+-- case
+host: mkdir d; touch 1.x 2.x .h.x d/a.y d/b.y a1 b1 c1 a2 bb2
+step: make
+step: make -n
+step: make -q
+
+== x-flags
+# every flag together with a description; the flags of MAKEFLAGS
+all: a b c
+	@echo all
+a:
+	@echo silent
+	-false
+	false
+	echo after
+b: a
+	echo b
+c: dep
+	touch c
+dep: ; touch dep
+-- m2
+all: ; @echo two $(MAKEFLAGS) $(MAKE)
+-- sub
+all: ; $(MAKE) -f m2 V=1
+-- case
+step: make
+step: make -i
+step: make -k
+step: make -kS
+step: make -n
+step: make -nk
+step: make -s b
+step: make -is
+step: make -t
+step: make -q
+step: make -qi
+step: make -f m2
+step: make -f sub
+step: make -kf sub
+step: make -f m2 -f sub
+step: make -f
+step: make -x
+step: make -
+step: make -b -f m2
+step: make -B -f m2
+step: make -g -f m2 none
+step: make -e -f m2
+step: make -r -p -f m2
+step: make -f nofile
+step: make all c dep
+step: make nothing
+step: make -k nothing b
+step: make -f m2
+env: MAKEFLAGS=n
+step: make -f m2
+env: MAKEFLAGS=-ks
+step: make -f m2
+env: MAKEFLAGS=iX=1
+step: make V=a=b -f m2
+step: make =x -f m2
+
+== x-special
+# .DEFAULT .SILENT .IGNORE .PRECIOUS .SUFFIXES, :: and rules without a command
+.SILENT:
+.IGNORE:
+.DEFAULT:
+	echo default $@ $<
+.SUFFIXES:
+.SUFFIXES: .q .r .q~
+.q.r:
+	echo q to r $< $@ $* ; cp $< $@
+.q:
+	echo single $< ; cp $< $@
+all: x.r prog unknown dbl empty
+	false
+	echo all
+dbl:: a
+	echo one $?
+dbl:: b
+	echo two $?
+dbl::
+	echo three
+a b: ; echo $@
+empty:
+-- x.q
+q
+-- prog.q
+p
+-- m2
+a: b
+	echo 1
+a: c
+	echo 2
+b c:
+-- m3
+a:: b
+	echo 1
+a: c
+b c:
+-- m4
+a: a
+	echo self
+-- m5
+a: b
+	echo a
+b: c
+	echo b
+c: a
+	echo c
+-- m6
+.SUFFIXES: .zz
+.zz.o:
+	echo zz
+x.o:
+-- m7
+.IGNORE:
+all:
+	false
+	echo on
+-- case
+step: make
+step: make
+step: make -f m2
+step: make -f m3
+step: make -f m4
+step: make -f m5
+step: make -f m6
+step: make -f m7
+step: make -r
+step: make -p -r -f m4
+
+== x-syntax
+# yylex, nextlin, retsh: errors and odd forms of a description
+# comment
+all : a b ; echo "on the line" # no comment
+	echo second ; \
+	echo continued
+	
+a	b	:;@echo $@
+-- m1
+all
+-- m2
+	echo before
+all:
+-- m3
+all: b : c
+-- m4
+a: b = c
+-- m5
+: x
+-- m6
+all: \
+  b \
+  c
+	echo $?
+b c:
+-- m7
+A = 1 # c
+all:;echo $A
+-- m8
+all:
+	echo #x
+
+
+   
+B=2
+	echo $B
+-- m9
+include inc1
+all: inc
+	echo $(I)
+-- inc1
+I = included
+inc: ; echo inc
+include inc2
+-- inc2
+I = deeper
+-- m10
+include nofile
+all:
+-- m11
+include
+all: ; echo x
+-- m12
+all: "a b" 'c'
+	echo x
+-- m13
+a;b
+-- m14
+all:: x ; echo 1
+x&y z: ; echo 2
+-- m15
+INC = inc1
+include $(INC)
+all: inc
+-- m16
+A = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+-- m17
+all:
+	echo yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+-- case
+step: make
+step: make -f m1
+step: make -f m2
+step: make -f m3
+step: make -f m4
+step: make -f m5
+step: make -f m6
+step: make -f m7
+step: make -f m8
+step: make -f m9
+step: make -f m10
+step: make -f m11
+step: make -f m12
+step: make -f m13
+step: make -f m14
+step: make -f m15
+step: make -f m16
+step: make -f m17
+step: make -f -
+stdin: m6
+
+== x-rules
+# the built-in rules: .c .s .y .l .sh .h, with their ~ and + forms
+all: a.o b.o c.o d.c prog script e.o f.c f.o g.o
+-- a.c
+a() { }
+-- b.s
+_b:	ret
+-- c.y
+%%
+x: ;
+%%
+-- d.y
+%%
+x: ;
+%%
+-- prog.c
+main() { }
+-- script.sh
+echo hi
+-- e.l
+%%
+x ;
+%%
+-- f.l
+%%
+x ;
+%%
+-- case
+host: touch s.g.c s.h.c s.i.s s.j.h s.k.sh s.l.l s.m.y n.c+ o.s+ p.y+ q.l+ r.h+ t.sh+
+step: make -n
+step: make -n h.o
+step: make -n g.c
+step: make -n i.o
+step: make -n i.s
+step: make -n j.h
+step: make -n k
+step: make -n l.o
+step: make -n l.c
+step: make -n m.o
+step: make -n m.c
+step: make -n n.o
+step: make -n n.c
+step: make -n o.o
+step: make -n o.s
+step: make -n p.o
+step: make -n p.c
+step: make -n q.o
+step: make -n q.c
+step: make -n r.h
+step: make -n t
+step: make -n lib.a
+step: make -n u.o
+step: make -n -g zz
+step: make CC=echo CFLAGS=-X a.o b.o AS=echo
+step: make a.o
+step: make script
+
+== x-commands
+# dosys, doshell, execvp: commands through the shell and without it, their status
+all: e1 e2 e3 e4 e5 e6 e7
+e1:
+	echo a b  c	d
+e2:
+	@- echo "quoted"
+e3:
+	nosuchprogram
+e4:
+	nosuch | cat
+e5:
+	exit 3
+e6:
+	./script arg
+e7:
+	cd / ; pwd
+	pwd > /dev/null
+	@
+	-@exit 2
+	./bad
+-- script
+echo script $1 $0
+-- m2
+SHELL = /bin/nosh
+all: ; echo a ; echo b
+-- m3
+all: ; kill -9 $$$$
+-- m4
+all: ; echo w0 w1 w2 w3 w4 w5 w6 w7 w8 w9 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w47 w48 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w61 w62 w63 w64 w65 w66 w67 w68 w69 w70 w71 w72 w73 w74 w75 w76 w77 w78 w79 w80 w81 w82 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w95 w96 w97 w98 w99 w100 w101 w102 w103 w104 w105 w106 w107 w108 w109 w110 w111 w112 w113 w114 w115 w116 w117 w118 w119
+-- case
+host: chmod +x script; printf "\001\002" > bad; chmod +x bad
+step: make -k
+step: make -i
+step: make e3
+step: make e5
+step: make -f m2
+step: make -f m3
+step: make -f m4
+step: make e7
+env: PATH=:/bin:/usr/bin
+step: make e1 e6
+env: PATH=
+step: make e1
+env: SHELL=/bin/csh
+
+== x-signals
+# the target of a command that ends by a signal
+x:
+	touch x ; kill -2 $$$$
+y:
+	echo y > y ; exit 1
+-- case
+step: make y
+step: make x
+step: make -k y x

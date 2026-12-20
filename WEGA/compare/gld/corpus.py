@@ -14,13 +14,15 @@ NAME = 'gld'
 ORIG = 'bin/gld'
 PROG = 'gld'
 CANDIDATES = {'wega': 'src/cmd/gld', 'host': 'host/ld/gld'}
+TIMEOUT = 60
+NATIVE_NA = ['u*']	# fixtures.py OWNUNDEF
 ROOT_FILES = ['lib/scrt0.o', 'lib/slibc.a', 'lib/slibib.a', 'usr/lib/slibib.a', 'z/bin/lib/slibib.a']
 PREP_FILES = ['bin/scc', 'bin/cas', 'bin/ar', 'usr/bin/ranlib', 'lib/cpp', 'lib/scparse', 'lib/scodgen', 'lib/spopt',
               'usr/include', 'usr/sys']
 
 
 def prepare(src, work):
-    return _ld.made_in(work, [(_ld.fixtures('sld'), 'setup_seg'), (_ld.fixtures('gld'), 'setup_gld')], 'sbase')
+    return _ld.made_in(work, [(_ld.fixtures('sld'), 'setup_seg'), (_ld.fixtures('gld'), 'setup_gld'), (_ld.fixtures('gld'), 'setup_own')], 'sbase')
 
 
 def sources():
@@ -37,3 +39,5 @@ def generate(g):
             text += 'expect: exit 0\nexpect: file t contains _main\n'
         yield g.case(None, prepare, text, name='%s%03d' % ('f' if i < len(fx.GFIXED) else 'r', i),
                      sources=sources(), prep_files=PREP_FILES)
+    for i, l in list(enumerate(fx.OWN)) + [('u%d' % i, l) for i, l in enumerate(fx.OWNUNDEF)]:
+        yield g.case(None, prepare, 'step: gld %s\n' % l, name='o%03d' % i if isinstance(i, int) else i, sources=sources(), prep_files=PREP_FILES)

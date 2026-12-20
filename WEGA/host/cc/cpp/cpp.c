@@ -917,7 +917,7 @@ subst(char *p, struct symtab *sp) {
 	static char match[]="%s: argument mismatch";
 	char *ca,*vp; int params;
 	char *actual[MAXFRM]; /* actual[n] is text of nth actual */
-	char acttxt[BUFSZ]; /* space for actuals */
+	char acttxt[BUFSZ+2]; /* space for actuals (the original writes on behind it after its message) */
 
 /* top: (label not used) */
 	if (0==(vp=sp->value)) return(p);
@@ -946,13 +946,13 @@ subst(char *p, struct symtab *sp) {
 		if (*inp=='(') {
 			maclin=lineno[ifno]; macfil=fnames[ifno];
 			for (plvl=1; plvl!=0; ) {
-				*ca++='\0';
+				if (ca<= &acttxt[BUFSZ]) *ca++='\0';
 				for (;;) {
 					outp=inp=p; p=cotoken(p);
 					if (*inp=='(') ++plvl;
 					if (*inp==')' && --plvl==0) {--params; break;}
 					if (plvl==1 && *inp==',') {--params; break;}
-					while (inp<p) *ca++= *inp++;
+					while (inp<p) {if (ca<= &acttxt[BUFSZ]) *ca++= *inp; inp++;}
 					if (ca> &acttxt[BUFSZ])
 						pperror("%s: actuals too long",sp->name);
 				}

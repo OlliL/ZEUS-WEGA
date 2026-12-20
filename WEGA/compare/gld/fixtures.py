@@ -56,6 +56,47 @@ GFIXED = [
 ]
 
 
+# sources for what those of ld do not have: references of 12 and 16 bits to a near, a far and another module, short addresses, commons of several
+# sizes, the names that gld defines, many sections, a library member for each
+OWNSRC = {
+    'h1.s': ' .seg\n .psec c1\n .code\n .extern _h2, _h3, _hd\n_h1:: calr _h2\n ldr r2,_h3\n ldar rr4,_h2\n ld r1,_h3\n ldl rr2,|_hd|\n ldb rl1,|_hd+1|\n ret\n',
+    'h2.s': ' .seg\n .psec c1\n .code\n_h2:: .=.+100\n_h3:: ret\n .psec d1\n .data\n_hd:: .extern _h1\n .word 1\n .long _h1\n',
+    'h3.s': ' .seg\n .psec c1\n .code\n .=.+5000\n ret\n',
+    'h4.s': ' .seg\n .psec other\n .code\n_h2:: ret\n_h3:: ret\n_hd:: ret\n',
+    'k1.s': ' .comm 10,_k1\n .comm 2,_k2\n .psec pp\n .data\n .word _k1\n .extern _etext, _edata, _end\n .long _etext\n .long _edata\n .long _end\n',
+    'k2.s': ' .comm 100,_k1\n .comm 1,_k2\n .comm 60000,_k3\n',
+    'k3.s': ' .psec pp\n .data\n_k1:: .word 5\n_end:: .word 6\n_etext:: .word 7\n',
+    'k4.s': ' .comm 60000,_k4\n .comm 60000,_k5\n .comm 60000,_k6\n',
+    'v1.s': '_v1 := 5\n .psec pp\n .code\n ld r1,#_v1\n_vabs:: ret\n .bss\n_vb:: .=.+300\n',
+    'n1.s': '_n1:: ld r1,_n2\n .extern _n2\n ret\n',
+    'w1.s': ' .psec w\n .code\n .=.+60000\n .psec w2\n .data\n .=.+50000\n .psec w3\n .bss\n .=.+50000\n',
+    'w2.s': ' .psec w4\n .code\n .=.+40000\n .psec w5\n .data\n .=.+40000\n .psec w6\n .bss\n .=.+40000\n',
+}
+OWN = [
+    'h1.o h2.o', 'h1.o h3.o h2.o', 'h1.o h4.o', 'h4.o h1.o', 'h2.o h1.o -M', 'h2.o h3.o h1.o', 'h1.o', 'k1.o', 'k1.o k2.o', 'k2.o k1.o -t', 'k1.o k2.o k3.o -t', 'k3.o k1.o', 'k1.o k2.o -s',
+    'k2.o k4.o', 'k2.o k4.o -M', 'v1.o', 'v1.o v1.o', 'v1.o -t -M -w', 'n1.o', 'n1.o v1.o', 'w1.o', 'w1.o w2.o', 'w1.o w2.o w1.o -w', 'h1.o libown.a', 'libown.a h1.o', 'k1.o libown.a -t',
+    '-u _x h1.o h2.o', '-x -X -z -i h2.o', '-tsMw h2.o', '-e _h2 h2.o', '-e _hd h2.o', '-o /nodir/t h2.o', '-L/lib -L/usr/lib -L. h2.o -lown', '-L. -t h1.o -lown',
+    ' '.join('-L/d%d' % i for i in range(30)) + ' h2.o', '-l', '-lown h1.o -L.', 'h2.o -o', 'a.c', 'cut.o', '-o t -o t2 h2.o', 'h2.o ' * 12, 'h2.o ' * 12 + '-w',
+]
+# what gld leaves undefined or takes from the machine: no object, an archive cut off, a directory (not for the host program)
+OWNUNDEF = ['-o t', '', '-t', 'cutlib.a', 'h1.o cutlib.a', 'sub']
+
+
+def setup_own():
+    """the objects of OWN (cas), the library of them and damaged files, in sbase"""
+    base = os.path.join(W, 'sbase')
+    for n, t in OWNSRC.items():
+        open(os.path.join(base, n), 'w').write(t if n == 'n1.s' or t.startswith(' .seg') else ' .seg\n' + t)
+        r = orig(['-o', n[:-2] + '.o', n], base, 'cas')
+        if not os.path.exists(os.path.join(base, n[:-2] + '.o')):
+            sys.exit('%s failed: %s' % (n, r.stderr.decode()))
+    orig(['r', 'libown.a', 'h2.o', 'h3.o', 'k2.o', 'k3.o', 'v1.o'], base, 'ar')
+    good = open(os.path.join(base, 'h2.o'), 'rb').read()
+    open(os.path.join(base, 'cut.o'), 'wb').write(good[:-25])
+    open(os.path.join(base, 'cutlib.a'), 'wb').write(open(os.path.join(base, 'libown.a'), 'rb').read()[:200])
+    os.makedirs(os.path.join(base, 'sub'), exist_ok=True)
+
+
 def rnd_gld(n, seed):
     random.seed(seed)
     objs = ['gx1.o', 'gx2.o', 'gx3.o', 'gx4.o', 'a2.o', 'b.o', 'c.o', 'd.o', 'e.o', 'f.o', 'u.o']
