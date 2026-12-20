@@ -12,6 +12,7 @@ NAME = 'prs'
 ORIG = 'usr/bin/prs'
 PROG = 'prs'
 CANDIDATES = {'wega': 'src/cmd/sccs/prs'}
+ROOT_WRITES = ['usr/bin/']	# the case without get
 INSTALLED = True
 TIMEOUT = 120
 

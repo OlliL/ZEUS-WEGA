@@ -12,6 +12,7 @@ NAME = 'delta'
 ORIG = 'usr/bin/delta'
 PROG = 'delta'
 CANDIDATES = {'wega': 'src/cmd/sccs/delta'}
+ROOT_WRITES = ['usr/bin/']	# the case without bdiff
 INSTALLED = True
 TIMEOUT = 120
 

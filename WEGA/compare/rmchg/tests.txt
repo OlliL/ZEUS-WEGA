@@ -110,3 +110,1892 @@ two
 -- case
 step: /usr/bin/rmdel -r1.1
 expect: output contains '(cm3)'
+
+== tree
+# src rmchg: rmdel of a leaf, of a branch, of one that is not a leaf, in the p-file, of a removed one
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.p
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- p.p
+1.1 1.2 joe 83/01/01 00:00:00
+2.2 2.3 wega 83/01/01 00:00:00
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/rmdel -r2.1 s.h'
+/usr/bin/rmdel -r2.1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r1.1.1.1 s.h'
+/usr/bin/rmdel -r1.1.1.1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r2.2 s.h'
+/usr/bin/rmdel -r2.2 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r2.1 s.h'
+/usr/bin/rmdel -r2.1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r1.3 s.h'
+/usr/bin/rmdel -r1.3 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r2.2 s.p'
+/usr/bin/rmdel -r2.2 s.p 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r1.1.1.1 s.p'
+/usr/bin/rmdel -r1.1.1.1 s.p 2>&1
+echo "= $?"
+echo '$ cat s.h'
+cat s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/get -p s.h'
+/usr/bin/get -p s.h 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: pids
+step: sh s
+
+== cdc-mrs
+# src escdodelt, split_mrs, ckmrs, put_delmrs: MRs added, removed with !, the comment from the standard input
+-- s.h
+\001h37083
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001f v
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.p
+\001h37333
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001f v ok
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.n
+\001h37336
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001f v no
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- ok
+echo "($1) ($2) ($3) ($4)"; exit 0
+-- no
+exit 1
+-- i
+mrx !mr5
+new comment
+-- s
+chmod 755 ok no; PATH=.:/bin:/usr/bin; export PATH
+echo '$ /usr/bin/cdc -r2.1 "-mnew1 new2 !mr5" -y"the comment" s.h'
+/usr/bin/cdc -r2.1 "-mnew1 new2 !mr5" -y"the comment" s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/2.1 83/,/^\001e/p"'
+cat s.h | sed -n "/2.1 83/,/^\001e/p"
+echo "= $?"
+echo '$ /usr/bin/cdc -r2.1 "-m!mr5b !new1 !nix" -y s.h'
+/usr/bin/cdc -r2.1 "-m!mr5b !new1 !nix" -y s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/2.1 83/,/^\001e/p"'
+cat s.h | sed -n "/2.1 83/,/^\001e/p"
+echo "= $?"
+echo '$ /usr/bin/cdc -r2.2 s.h < i'
+/usr/bin/cdc -r2.2 s.h < i 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/2.2 83/,/^\001e/p"'
+cat s.h | sed -n "/2.2 83/,/^\001e/p"
+echo "= $?"
+echo '$ /usr/bin/cdc -r1.1 -m -yx s.p'
+/usr/bin/cdc -r1.1 -m -yx s.p 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r1.1 -mq -yx s.p'
+/usr/bin/cdc -r1.1 -mq -yx s.p 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r1.1 -mq -yx s.n'
+/usr/bin/cdc -r1.1 -mq -yx s.n 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r1.1 -yx s.h < /dev/null'
+/usr/bin/cdc -r1.1 -yx s.h < /dev/null 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r1.1 -ma s.p < /dev/null'
+/usr/bin/cdc -r1.1 -ma s.p < /dev/null 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: pids
+step: sh s
+
+== cdc-no-mrs
+# src rmchg: MRs without the v flag; a comment only; -y of two lines; several files
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.g
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/cdc -r2.1 -mx -yx s.h'
+/usr/bin/cdc -r2.1 -mx -yx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r2.1 -y"one
+two" s.h s.g'
+/usr/bin/cdc -r2.1 -y"one
+two" s.h s.g 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/2.1 83/,/^\001e/p"'
+cat s.h | sed -n "/2.1 83/,/^\001e/p"
+echo "= $?"
+echo '$ /usr/bin/cdc -r2.1 -y s.h'
+/usr/bin/cdc -r2.1 -y s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r1.3 -yx s.h'
+/usr/bin/cdc -r1.3 -yx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r1.9 -yx s.h'
+/usr/bin/cdc -r1.9 -yx s.h 2>&1
+echo "= $?"
+echo '$ echo s.h | /usr/bin/cdc -r2.1 -'
+echo s.h | /usr/bin/cdc -r2.1 -
+echo "= $?"
+echo '$ /usr/bin/cdc -yx s.h'
+/usr/bin/cdc -yx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r1.1 -yx nofile s.x'
+/usr/bin/cdc -r1.1 -yx nofile s.x 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: pids
+step: sh s
+
+== options
+# src main
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/rmdel -r s.h'
+/usr/bin/rmdel -r s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -rx s.h'
+/usr/bin/rmdel -rx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r1.1 -r1.1 s.h'
+/usr/bin/rmdel -r1.1 -r1.1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -z s.h'
+/usr/bin/rmdel -z s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r1.1. s.h'
+/usr/bin/rmdel -r1.1. s.h 2>&1
+echo "= $?"
+cp /usr/bin/rmdel nrmdel
+echo '$ ./nrmdel -r2.2 s.h'
+./nrmdel -r2.2 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r1.1 nofile'
+/usr/bin/rmdel -r1.1 nofile 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: pids
+step: sh s
+
+== delivered
+# src escdodelt: a delivered MR (its line ends with the character of hdr/defines.h DELIVER)
+-- s.h
+\001h13020
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mrD
+\001m mr\004
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+x
+\001E 1
+-- s.g
+\001h12615
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr*
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+x
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/rmdel -r1.2 s.h'
+/usr/bin/rmdel -r1.2 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/rmdel -r1.2 s.g'
+/usr/bin/rmdel -r1.2 s.g 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: pids
+step: sh s
+
+== user
+# src rmchg: who may: the owner, the user of the delta, nobody else; no name
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo 1 > z.h
+echo '$ /usr/bin/rmdel -r2.2 s.h'
+/usr/bin/rmdel -r2.2 s.h 2>&1
+echo "= $?"
+rm -f z.h
+echo '$ /usr/bin/rmdel -r2.2 s.h'
+/usr/bin/rmdel -r2.2 s.h 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: user 77 10
+machine: pids
+machine: pace 50
+step: sh s
+
+== user-other
+# src rmchg: not the owner of the directory
+-- d/s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- d/s.k
+\001h36713
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 bin 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+cp d/s.k d/s.l
+echo '$ /usr/bin/rmdel -r2.2 d/s.h'
+/usr/bin/rmdel -r2.2 d/s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/cdc -r2.2 -yx d/s.l'
+/usr/bin/cdc -r2.2 -yx d/s.l 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: user 3 0
+machine: pids
+host: chmod 777 d
+step: sh s
+
+== broken
+# src: files with errors
+-- s.a
+\001h21957
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.b
+\001h36834
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001q fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.c
+\001h36827
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001K 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.d
+\001h36659
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+-- s.e
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWo
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.f
+no sccs file
+-- s.g
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+-- s.i
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+-- s.j
+\001h36688
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.k
+\001h36842
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001z D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.l
+\001h36822
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001W
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.m
+\001h36819
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 4
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.n
+\001h36824
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 9
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.o
+\001h36817
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 2
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.p
+\001h36821
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/15/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.q
+\001h36823
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001w
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.r
+\001h36642
+\001s 00001/00000/00003
+\001d D 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.s
+\001h35844
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+for i in s.a s.b s.c s.d s.e s.f s.g s.h s.i s.j s.k s.l s.m s.n s.o s.p s.q s.r s.s; do
+echo "== $i"
+/usr/bin/rmdel -r2.2 $i 2>&1
+/usr/bin/cdc -r2.1 -yx $i 2>&1
+done
+rm -f z.*
+exit 0
+-- case
+machine: pids
+step: sh s

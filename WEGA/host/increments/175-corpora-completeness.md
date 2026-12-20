@@ -155,7 +155,9 @@ Phase B, the cases (against the shipped build):
     two file names exactly). Not reached: failures of fork, pipe, wait; kdb: lseek and write on /dev/kmem that fail, a flag that does not stick;
     uuclean: guinfo, gninfo of the shared module, never called; strip: the kinds of relocation of 8 bit files that a byte nobody sets would choose,
     the write error on the file itself (its blocks are free by then). Found: eight rows of KNOWLEDGE.md. For the runner: B6, 1
-  - [ ] B2b SCCS: prs 52, get 56, admin 60, comb 60, unget 62, delta 64, rmchg 64
+  - [x] B2b (2026-12-20) SCCS, with the modules of comobj.a: prs 52 -> 79, get 56 -> 90, admin 60 -> 90, comb 60 -> 80, unget 62 -> 75, delta 64 -> 90,
+    rmchg 64 -> 87. Not reached: functions of the shared modules a program never calls; fork that fails; %P%, :PN: (B6, 2). Found: null deltas of the
+    shipped delta damaged the s-file (the value of sprintf; fixed, -DSHIPPED); the cause of the two-letter keywords of prs; three more rows
   - [ ] B2c error 62, doscp 58, dosmkdir 61, uimage 65, fsdb 68, chkin 69
   - [ ] B2d ed 60, ex 57 (8236 instructions not reached)
   - [ ] B2e csh 59 (4970), sh 71 (1768)
@@ -181,6 +183,8 @@ Phase B, the cases (against the shipped build):
 - [ ] B6 the emulator and the runner, what B2 to B4 find (a change of either makes every result of all corpora cold: at the end, with one checkall)
   - [ ] 1 `signal: SIG after SECONDS`: group_waiting (corpusrun.py) counts a zombie of the step as a process that runs: the signal comes only at the
     timeout (sdiff after its popen; the case types the interrupt character instead) (B2a)
+  - [ ] 2 the i-node number of a root (/, and the mounted file systems) is 2 on WEGA: curdir of libPW (get %P%, prs :NP:) looks for it, under the emulator
+    it fails ("curdir failed"); then cases of both (B2b)
 
 ## Missing features (the list of step 3)
 

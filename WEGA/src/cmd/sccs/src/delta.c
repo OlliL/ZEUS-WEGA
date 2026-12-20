@@ -369,9 +369,16 @@ int orig_nlines;
 	putline(pkt,str);
 	if (nulldel)			/* insert 'null' deltas */
 		while (--ser_inc) {
+#ifdef SHIPPED	/* the sprintf of the shipped libc returns a count, not str */
+			sprintf(str,"%c%c %s/%s/%05u\n",
+				CTLCHAR, STATS,
+				"00000", "00000", orig_nlines);
+			putline(pkt,str);
+#else
 			putline(pkt,sprintf(str,"%c%c %s/%s/%05u\n",
 				CTLCHAR, STATS,
 				"00000", "00000", orig_nlines));
+#endif
 			dt.d_sid.s_rel -= 1;
 			dt.d_serial -= 1;
 			if (ser_inc != 1)
