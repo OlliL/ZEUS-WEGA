@@ -1,6 +1,5 @@
 """Corpus of kdb (host/recon/corpusrun.py): the original /etc/kdb against the build (src/cmd/kdb.c: written from the
-binary, ccvm, libc-v8), on the cases of compare/kdb/tests.txt (host/recon/casefile.py): the arguments and the errors; the
-emulator has no /dev/kmem, so a run with a valid argument ends at its open."""
+binary, ccvm, libc-v8) and the memory of the machine, on the cases of compare/kdb/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
 

@@ -111,3 +111,79 @@ expect: exit 0
 expect: file out same-as t.in
 -- t.in
 r flag
+
+== machine pub
+# the public directory of uucp
+-- case
+machine: user 100 10
+machine: time 600000000
+machine: pids
+
+== remote
+# src main: a destination on another system: uux with the command for it (here a uux of the case, which prints it)
+-- uux
+for i do echo "[$i]"; done
+cat
+-- t.in
+the file
+-- case
+env: PATH=.:/bin:/usr/bin
+host: chmod 755 uux; chmod 640 t.in
+step: uusend t.in sysa!sysb!/tmp/x
+step: uusend -r -m 755 -fname t.in sysa!~joe/x
+step: uusend - sysa!dir
+stdin: t.in
+
+== user
+# src main: ~user is his home directory, with the name of the source in it; ~user/name is looked up as a whole (the source looks
+# for the slash and then takes the end of the name): no such user
+-- t.in
+the file
+-- case
+machine: use pub
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+step: uusend t.in ~local
+step: uusend -fother t.in ~local/x
+expect: output contains 'No such user as ~local/x'
+step: sh -c 'cat /tmp/t.in'
+
+== no-user
+# src main: no such user: the public directory, with the name of the source, or the end
+-- t.in
+the file
+-- case
+machine: use pub
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+step: uusend t.in ~nouser
+expect: output contains 'No such user as ~nouser'
+step: uusend - ~nouser/x
+stdin: t.in
+step: sh -c 'ls /usr/spool/uucp/uucppublic'
+
+== public
+# src main: a file that cannot be made goes to the public directory, of a user to a directory with his name there
+-- t.in
+the file
+-- case
+machine: use pub
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+step: uusend t.in nodir/x
+step: uusend - nodir/y
+stdin: t.in
+step: uusend t.in ~doc
+step: uusend -m 600 -fz t.in ~doc
+step: sh -c 'ls -lR /usr/spool/uucp/uucppublic | cut -c1-37'
+
+== no-public
+# src main: nor there: the end
+-- t.in
+the file
+-- case
+machine: use pub
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; chmod 555 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+step: uusend t.in nodir/x
+expect: exit 5
+step: uusend t.in /usr/spool/uucp/uucppublic/x
+expect: exit 5
+step: uusend t.in ~doc
+expect: exit 5

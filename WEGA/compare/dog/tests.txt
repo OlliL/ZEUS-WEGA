@@ -162,3 +162,69 @@ line 2
 line 3
 -- case
 step: dog t.in nofile t.in
+
+== machine screen
+# a terminal with the line discipline: the answers are typed ahead
+-- case
+machine: console tty
+machine: time 600000000
+machine: pids
+
+== page
+# src ask, getnum: RETURN, a number, blanks in front of it and behind it, other characters, -number: lines skipped, then 11 or the number
+-- k
+
+5
+ 1 2x
+a7b
+-3
+-4 6
+
+-20 
+
+9 
+-- case
+machine: use screen
+host: i=1; while [ $i -le 140 ]; do echo "line $i"; i=`expr $i + 1`; done > a
+step: dog a
+stdin: k
+
+== page-interrupt
+# src done: the interrupt: the terminal as before, exit 1
+-- k
+
+\177
+-- case
+machine: use screen
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a
+step: dog a
+stdin: k
+step: stty
+
+== page-files
+# src: the count goes on over the files, a last line without a newline
+-- k
+
+
+-- case
+machine: use screen
+host: i=1; while [ $i -le 30 ]; do echo "line $i"; i=`expr $i + 1`; done > a; printf 'no newline' > b
+step: dog a b a nofile a
+stdin: k
+
+== write-only
+# src setup: the standard error is open for writing only: the terminal is opened again
+-- k
+
+-- case
+machine: use screen
+host: i=1; while [ $i -le 30 ]; do echo "line $i"; i=`expr $i + 1`; done > a
+step: sh -c '/bin/dog a 2> /dev/console'
+stdin: k
+
+== write-only-no-terminal
+# src setup: that fails: the message, exit 5
+-- case
+machine: use screen
+machine: user 100 10
+step: sh -c '/bin/dog a 2> /dev/console'

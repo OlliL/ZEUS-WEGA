@@ -13,6 +13,7 @@ NAME = 'nohup'
 ORIG = 'bin/nohup'
 PROG = 'nohup'
 CANDIDATES = {'wega': 'src/cmd/nohup'}
+INSTALLED = True	# called by its path from a shell
 TIMEOUT = 60
 
 

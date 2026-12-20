@@ -26,3 +26,120 @@ step: fc -c nosuch.c
 expect: exit 1
 expect: output is 'start of compilation\ncompilation ended with errors\nError in file nosuch.c: Cannot read file '"'"'nosuch.c'"'"'\n'
 expect: missing errlist
+
+== machine screen
+-- case
+machine: console tty
+machine: time 600000000
+machine: pids
+
+== editor
+# compute: errors: the editor is called with the file; /bin/fse is here a program of the case, which shows errmsg and corrects the file
+# (exit 0: the compilation again)
+-- t.c
+int f(x) { return y+1; }
+int g(x) { return z; }
+-- good.c
+int f(x) { return x+1; }
+-- ed.c
+\043include <stdio.h>
+char b[2048];
+main(c, v) char **v; {
+int f, n, i;
+for (i = 0; i < c; i++) printf("<%s>", v[i]);
+f = open("errmsg", 0); n = read(f, b, 2048);
+printf("%d\n", n);
+for (i = 0; i < n; i += 80) if (b[i] || b[i+1]) printf("%d %d %s\n", b[i+1], b[i+3], b+i+4);
+fflush(stdout);
+unlink("t.c"); link("good.c", "t.c");
+exit(0);
+}
+-- case
+machine: use screen
+step: cc -o fse ed.c
+host: mkdir -p "$Z8K_OVERLAY/bin"; rm -f ed.o; mv fse "$Z8K_OVERLAY/bin/fse"; chmod 755 "$Z8K_OVERLAY/bin/fse"
+step: fc -c t.c
+expect: exit 0
+expect: output contains 'compilation ok'
+
+== editor-stopped
+# compute: the editor ends with an error: "fsc stopped"
+-- t.c
+int f(x) { return y+1; }
+-- case
+machine: use screen
+host: mkdir -p "$Z8K_OVERLAY/bin"; cp "$WEGA_ROOT/bin/cmp" "$Z8K_OVERLAY/bin/fse"; chmod 755 "$Z8K_OVERLAY/bin/fse"
+step: fc -c t.c
+expect: exit 1
+expect: output contains 'fsc stopped'
+
+== no-editor
+# compute: no editor: the child returns from compute and ends with 2
+-- t.c
+int f(x) { return y+1; }
+-- case
+machine: use screen
+step: rm -f /bin/fse
+step: fc -c t.c
+expect: exit 1
+
+== many-errors
+# compute: the first 10 errors, text of 75 characters at most; a file name of more than 29 characters is cut
+-- aaaaaaaaaaaaaa/bbbbbbbbbbbbbb/cc.c
+f() { a1=1; }
+g() { a2=1; a3=1; a4=1; a5=1; a6=1; a7=1; a8=1; a9=1; b1=1; b2=1; b3=1; b4=1; }
+h() { abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh=1; }
+-- ed.c
+char b[2048];
+main(c, v) char **v; {
+int f, n, i;
+f = open("errmsg", 0); n = read(f, b, 2048);
+for (i = 0; i < n; i += 80) printf("%d %d %s\n", b[i+1], b[i+3], b+i+4);
+exit(1);
+}
+-- case
+machine: use screen
+step: cc -o fse ed.c
+host: mkdir -p "$Z8K_OVERLAY/bin"; rm -f ed.o; mv fse "$Z8K_OVERLAY/bin/fse"; chmod 755 "$Z8K_OVERLAY/bin/fse"
+step: fc -c aaaaaaaaaaaaaa/bbbbbbbbbbbbbb/cc.c
+
+== two-files
+# compute: errors of a second file end the list
+-- t.c
+\043include "t.h"
+int f(x) { return y+1; }
+-- t.h
+int g(x) { return z+1; }
+-- ed.c
+char b[2048];
+main(c, v) char **v; {
+int f, n, i;
+f = open("errmsg", 0); n = read(f, b, 2048);
+for (i = 0; i < n; i += 80) if (b[i+1]) printf("%d %d %s\n", b[i+1], b[i+3], b+i+4);
+exit(1);
+}
+-- case
+machine: use screen
+step: cc -o fse ed.c
+host: mkdir -p "$Z8K_OVERLAY/bin"; rm -f ed.o; mv fse "$Z8K_OVERLAY/bin/fse"; chmod 755 "$Z8K_OVERLAY/bin/fse"
+step: fc -c t.c
+
+== no-errlist
+# main: errlist cannot be made: exit 5
+-- t.c
+int f(x) { return x; }
+-- case
+machine: user 100 10
+host: chmod 555 .
+step: fc -c t.c
+host: chmod 755 .
+expect: output contains "can't open errlist"
+
+== no-compiler
+# compute: no /bin/cc: the child returns from compute, removes errlist and ends with 2
+-- t.c
+int f(x) { return x; }
+-- case
+machine: user 0 0
+step: rm /bin/cc
+step: fc -c t.c

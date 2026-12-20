@@ -13,6 +13,7 @@ NAME = 'fc'
 ORIG = 'bin/fc'
 PROG = 'fc'
 CANDIDATES = {'wega': 'src/cmd/fse/fc'}
+ROOT_WRITES = ['bin/fse', 'bin/cc']	# the cases without an editor or a compiler
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

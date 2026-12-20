@@ -53,3 +53,171 @@ expect: output contains "Manual entry for nosuchentry doesn't exist"
 -- case
 step: man -w 5 ls
 expect: output contains "Manual entry for ls doesn't exist in section 5"
+
+== machine screen
+# a terminal; a small page of the case in the layer; /tmp/man is there
+-- case
+machine: console tty
+machine: user 0 0
+machine: time 600000000
+machine: pids
+
+== show
+# src manual, showcat: the page formatted into /tmp/man and shown by more -d; the second time without the formatter; -h by cat, -v by view
+-- L/usr/man/man1/xx.1
+.pl 12
+.TH XX 1
+.SH NAME
+xx \\- a page
+.PP
+Some text of the page.
+-- k
+ q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#24:co#80:am:cm=<%d,%d>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; touch -t 198001010000 "$Z8K_OVERLAY/usr/man/man1/xx.1"; mkdir -p "$Z8K_OVERLAY/tmp/man"; chmod 777 "$Z8K_OVERLAY/tmp/man"
+step: man xx
+stdin: k
+step: man -h xx
+step: man -h 1 xx
+step: man -w xx
+step: man -v xx
+stdin: kq
+-- kq
+:q
+
+== page-states
+# src findpage: the page in /tmp/man is older than the entry: made again; name.1C; the kept page under name.1C
+-- L/usr/man/man1/xx.1
+.pl 4
+new entry
+-- L/usr/man/man1/yy.1C
+.pl 4
+entry of section 1C
+-- L/usr/man/man3/zz.3
+.pl 4
+entry three
+-- L/tmp/man/xx.1
+old page
+-- L/tmp/man/yy.1
+kept page of yy
+-- L/tmp/man/zz.3C
+kept page of zz
+-- case
+machine: use screen
+host: touch -t 200001010000 L/tmp/man/xx.1 L/usr/man/man1/yy.1C L/usr/man/man3/zz.3; cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; chmod 777 "$Z8K_OVERLAY/tmp/man"
+step: man -h xx
+step: man -h yy
+step: man -h zz
+step: man -h 3 zz
+host: touch -t 199001010000 "$Z8K_OVERLAY/tmp/man/zz.3C"
+step: man -h zz
+
+== no-unlink
+# src findpage: an old page that cannot be removed: formatted into a pipe
+-- L/usr/man/man1/xx.1
+.pl 4
+new entry
+-- L/usr/man/man3/zz.3
+.pl 4
+entry three
+-- L/tmp/man/xx.1
+old page
+-- L/tmp/man/zz.3C
+old page of zz
+-- case
+machine: use screen
+machine: user 100 10
+host: touch -t 200001010000 L/tmp/man/xx.1 L/tmp/man/zz.3C; cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; chmod 555 "$Z8K_OVERLAY/tmp/man"
+step: man -h xx
+step: man -h zz
+step: man -h 3 zz
+host: chmod 755 "$Z8K_OVERLAY/tmp/man"
+
+== no-directory
+# src mkcatdir: /tmp/man is a file: no page is kept
+-- L/usr/man/man1/xx.1
+.pl 4
+the entry
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#24:co#80:am:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: touch -t 203301010000 L/usr/man/man1/xx.1; cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir "$Z8K_OVERLAY/tmp"; : > "$Z8K_OVERLAY/tmp/man"
+step: man -h xx
+step: man xx
+step: man -h 1 xx
+
+== make-directory
+# src mkcatdir: /tmp/man is made
+-- L/usr/man/man1/xx.1
+.pl 4
+the entry
+-- case
+machine: use screen
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: rm -rf /tmp/man
+step: man -h xx
+step: sh -c 'ls -ld /tmp/man | cut -c1-30'
+
+== make-directory-fails
+# src mkcatdir: mkdir fails: no page is kept
+-- L/usr/man/man1/xx.1
+.pl 4
+the entry
+-- case
+machine: use screen
+machine: space /tmp 0 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: rm -rf /tmp/man
+step: man -h xx
+
+== formatters
+# src options, mkcmd: -e, -en, -t, options for the formatter: the programs are here those of the case, which show
+# their arguments; more than 8 options; a later option word begins again
+-- L/usr/man/man1/xx.1
+.pl 4
+the entry
+-- f
+echo "(`basename $0`)" $*; cat
+-- case
+machine: use screen
+host: mkdir -p L/usr/bin; for i in nroff troff eqn neqn; do sed "s/.basename \$0./$i/" f > L/usr/bin/$i; chmod 755 L/usr/bin/$i; done; touch -t 203301010000 L/usr/man/man1/xx.1; cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/tmp/man"; chmod 777 "$Z8K_OVERLAY/tmp/man"
+step: man -h xx
+step: man -he 1 xx
+step: man -hen xx
+step: man -ht xx
+step: man -habcdfghij xx
+step: man -hta -hx xx
+step: sh -c 'rm -r /tmp/man; > /tmp/man'
+step: man -hen xx
+step: man -heab 1 xx
+step: man -htab xx
+
+== no-manual
+# src main: /usr/man cannot be entered
+-- case
+machine: use screen
+host: mkdir -p "$Z8K_OVERLAY/usr/man"; chmod 600 "$Z8K_OVERLAY/usr/man"
+step: man -w ls
+host: chmod 755 "$Z8K_OVERLAY/usr/man"
+
+== interrupt
+# src cleanup: the interrupt while the page is formatted: the page in /tmp/man goes
+-- L/usr/man/man1/xx.1
+.so /dev/tty
+-- case
+machine: use screen
+host: touch -t 203301010000 L/usr/man/man1/xx.1; cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/tmp/man"; chmod 777 "$Z8K_OVERLAY/tmp/man"
+step: man -h xx
+signal: INT after 2
+step: ls /tmp/man
+
+== options-alone
+# src main: every section as a word; options behind names; no name
+-- case
+step: man -w 1 ls 2 ls 3 ls 4 ls 5 ls 6 ls 7 ls M ls
+step: man -t
+step: man

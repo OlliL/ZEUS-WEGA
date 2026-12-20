@@ -79,3 +79,99 @@ host: printf "one\nthree\n" > b
 step: /usr/bin/bdiff - b
 stdin: a
 expect: output contains '< two'
+
+== old-prefix
+# src addgen: the old file is the start of the new one: "nan,n" without diff
+-- a
+one
+two
+-- b
+one
+two
+three
+four
+-- case
+step: /usr/bin/bdiff a b
+expect: output is '2a3,4\n> three\n> four\n'
+
+== new-prefix
+# src delgen: the new file is the start of the old one
+-- a
+one
+two
+three
+-- b
+one
+-- case
+step: /usr/bin/bdiff a b
+expect: output is '2,3d1\n< two\n< three\n'
+
+== segment-rest
+# src main: behind a segment one of the files has lines left
+-- a
+x
+b
+c
+-- b
+y
+b
+c
+d
+e
+-- case
+step: /usr/bin/bdiff a b 3
+step: /usr/bin/bdiff b a 3
+
+== segment-equal
+# src main: both end with a segment
+-- a
+x
+b
+-- b
+y
+b
+-- case
+step: /usr/bin/bdiff a b 2 -s
+
+== no-diff
+# src main: no diff in PATH
+-- a
+x
+-- b
+y
+-- case
+machine: pids
+step: /usr/bin/bdiff a b
+env: PATH=/none
+
+== diff-fails
+# src main: diff ends with another status than 0 and 1 (a diff of the case)
+-- a
+x
+-- b
+y
+-- case
+machine: pids
+host: printf '\043!/bin/sh\nexit 7\n' > diff; chmod 755 diff
+step: /usr/bin/bdiff a b
+env: PATH=.:/bin:/usr/bin
+
+== no-temp
+# src maket: /tmp is full
+-- a
+x
+-- b
+y
+-- case
+machine: space /tmp 0 0
+machine: pids
+step: /usr/bin/bdiff a b
+
+== interrupt
+# sccs setsig, clean_up: the interrupt while it waits for the standard input: the files in /tmp go
+-- b
+y
+-- case
+machine: pids
+step: /usr/bin/bdiff - b
+signal: INT after 1

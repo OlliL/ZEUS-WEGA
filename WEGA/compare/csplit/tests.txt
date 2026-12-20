@@ -731,3 +731,174 @@ expect: exit 1
 step: csplit -f abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij t.in 5
 expect: output contains 'too long'
 expect: exit 1
+
+== re-characters
+# regexp.h: single characters, ., *, a * at the start, \\ before a special character, $ in the middle
+ab
+b
+aaab
+a.b
+*a
+xyz
+a$b
+-- case
+step: csplit -f ra -k t.in '/a*b/'
+step: csplit -f rb -k t.in '/a.b/'
+step: csplit -f rc -k t.in '/a\.b/'
+step: sh -c 'csplit -f rd -k t.in "/*a/"'
+step: csplit -f re -k t.in '/.*b/'
+step: csplit -f rf -k t.in '/x.*z/'
+step: csplit -f rg -k t.in '/a$b/'
+step: csplit -f rh -k t.in '/^b/'
+step: csplit -f ri -k t.in '/^a*b/'
+step: csplit -f rj -k t.in '/ab*$/'
+
+== re-end
+# regexp.h: $ is the end of the string; the line still has its newline, so it never matches
+ab
+b
+-- case
+step: csplit -f ra -k t.in '/b$/'
+
+== re-classes
+# regexp.h: classes, ranges, ^, a - at the end, with * and \\{\\}
+abc
+123
+a-c
+x9y
+-
+aabbz
+-- case
+step: csplit -f ra -k t.in '/[a-c]/'
+step: csplit -f rb -k t.in '/[^a-z]/'
+step: csplit -f rc -k t.in '/^[^a-z]/'
+step: csplit -f rd -k t.in '/[x-]/'
+step: csplit -f re -k t.in '/^[0-9]*9/'
+step: csplit -f rf -k t.in '/[ab]*z/'
+step: csplit -f rg -k t.in '/^[ab]\{2\}c/'
+step: csplit -f rh -k t.in '/^[ab]\{2,3\}b/'
+step: csplit -f ri -k t.in '/^[ab]\{3,\}z/'
+step: csplit -f rj -k t.in '/^[ab]\{5\}/'
+
+== re-groups
+# regexp.h: \\( \\), \\1, \\1*, a * after a group is a character
+abab
+abcd
+ababab!
+ab*
+xx
+-- case
+step: csplit -f ra -k t.in '/\(ab\)\1/'
+step: csplit -f rb -k t.in '/\(ab\)\1*!/'
+step: csplit -f rc -k t.in '/\(ab\)*/'
+step: csplit -f rd -k t.in '/\(\(a\)b\)\2/'
+step: csplit -f re -k t.in '/\(x\)\1/'
+
+== re-counts
+# regexp.h: \\{n\\}, \\{n,\\}, \\{n,m\\} of a character and of .; \\{ at the start is a character
+aab
+aaab
+ab
+{2}
+aaaaa
+-- case
+step: csplit -f ra -k t.in '/^a\{2\}b/'
+step: csplit -f rb -k t.in '/^a\{2,\}b/'
+step: csplit -f rc -k t.in '/^a\{1,2\}b/'
+step: csplit -f rd -k t.in '/a\{3\}/'
+step: csplit -f re -k t.in '/^.\{3\}b/'
+step: csplit -f rf -k t.in '/^.\{2,3\}b/'
+step: csplit -f rg -k t.in '/^.\{9\}/'
+step: csplit -f rh -k t.in '/^.\{1,\}b/'
+step: csplit -f ri -k t.in '/\{2/'
+
+== re-errors
+# regexp.h: the errors of a pattern: "%s: Illegal Regular Expression"
+a
+-- case
+step: csplit -f ra -k t.in '//'
+step: csplit -f rb -k t.in '/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/'
+step: csplit -f rc -k t.in '/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa[b]/'
+step: csplit -f rd -k t.in '/[abc/'
+step: csplit -f re -k t.in '/[/'
+step: csplit -f rf -k t.in '/\(\(\(\(\(\(\(\(\(\(/'
+step: csplit -f rg -k t.in '/\)/'
+step: csplit -f rh -k t.in '/\(a\)\)/'
+step: csplit -f ri -k t.in '/a\{x\}/'
+step: csplit -f rj -k t.in '/a\{300\}/'
+step: csplit -f rk -k t.in '/a\{1,2,3\}/'
+step: csplit -f rl -k t.in '/a\{1\x/'
+step: csplit -f rm -k t.in '/a\{3,2\}/'
+step: csplit -f rn -k t.in '/\1/'
+step: csplit -f ro -k t.in '/\(a\)\2/'
+
+== re-backslash
+# regexp.h: an empty pattern is an error the first time, then the pattern before; a / behind \\, a newline and \\n
+a/b
+c
+d
+-- s
+csplit -f z -k t.in "/a
+/"
+-- case
+step: csplit -k t.in '/a\/b/' '/c/' '//'
+step: csplit -f y -k t.in '%d%-1'
+step: sh s
+step: csplit -f w -k t.in '/\n/'
+step: csplit -f v -k t.in '/a\'
+step: csplit -f u -k t.in '/\('
+step: csplit -f t -k t.in '/a\{2/'
+step: csplit -f s -k t.in '/a\{-/' 
+
+== numbers
+# src atol: blanks, tabs and a sign in front of a number; a negative line is before the current one
+1
+2
+3
+4
+5
+6
+-- case
+step: csplit t.in '  +3' '	5'
+step: csplit t.in -- 3
+step: csplit t.in ' -3'
+step: csplit t.in '/5/ -1'
+
+== interrupt
+# src sig: the interrupt while it reads (a FIFO that has a writer): the message, the files are removed, with -k kept
+-- w
+i=0; while test $i -lt 120; do echo "line $i"; i=`expr $i + 1`; done; sleep 4
+-- case
+host: mkfifo p
+step: sh -c 'sh w > p & exec csplit p 5 10 1000'
+signal: INT after 2
+expect: output contains 'Interrupt - program aborted at arg'
+step: sh -c 'sh w > p & exec csplit -k p 5 10 1000'
+signal: INT after 2
+
+== too-many-files
+# src getfile: 100 files at most
+-- case
+host: i=1; while [ $i -le 130 ]; do echo $i; i=`expr $i + 1`; done > a
+step: csplit -s a 1 '{110}'
+expect: exit 1
+expect: output contains '100 file limit reached at arg {110}'
+step: csplit -s -k a 1 '{110}'
+host: ls xx* | wc -l > n; rm xx*
+
+== cannot-create
+# src getfile: a file that cannot be made: the files before it are removed (atoi of the last two characters of the name)
+1
+2
+3
+4
+5
+-- case
+machine: user 100 10
+host: mkdir xx02
+step: csplit t.in 2 3 4
+expect: output contains 'Cannot create xx02'
+step: csplit -k t.in 2 3 4
+host: rm -f xx00 xx01; chmod 555 .
+step: csplit t.in 2
+host: chmod 755 .

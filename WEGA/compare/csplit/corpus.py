@@ -11,6 +11,7 @@ NAME = 'csplit'
 ORIG = 'usr/bin/csplit'
 PROG = 'csplit'
 CANDIDATES = {'wega': 'src/cmd/csplit'}
+INSTALLED = True	# called from a shell
 TIMEOUT = 60
 
 

@@ -11,6 +11,7 @@ NAME = 'man'
 ORIG = 'usr/bin/man'
 PROG = 'man'
 CANDIDATES = {'wega': 'src/cmd/man'}
+ROOT_WRITES = ['tmp/']	# the formatted pages in /tmp/man
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit
 

@@ -43,3 +43,64 @@ expect: output contains 'kdb on'
 step: kdb nope
 expect: exit 1
 expect: output contains 'kdb off'
+
+== show-on
+# src: the flag is 1: "NAME on", exit 0
+-- case
+machine: set _kdebug 1
+step: kdb
+expect: exit 0
+expect: output contains 'kdb on'
+
+== show-bad
+# src: neither 0 nor 1: "bad debug flag (%x)", exit 2
+-- case
+machine: set _kdebug 4660
+step: kdb
+expect: exit 2
+expect: output contains 'bad debug flag (1234)'
+
+== set-bad
+# src: the same before the flag is set
+-- case
+machine: set _kdebug 4660
+step: kdb on
+expect: exit 2
+expect: output contains 'bad debug flag (1234)'
+
+== no-namelist
+# src: /wega without _kdebug
+-- case
+machine: kernel /wega
+host: mkdir -p "$Z8K_OVERLAY"; : > "$Z8K_OVERLAY/wega"
+step: kdb
+expect: exit 2
+expect: output contains 'kdb: no namelist'
+
+== no-permission
+# src: /dev/kmem does not open for writing, nor for reading when it is gone
+-- case
+machine: user 100 10
+step: kdb on
+
+== no-device
+-- case
+machine: user 0 0
+step: rm /dev/kmem
+step: kdb
+step: kdb on
+
+== no-segment
+# src: the read fails (the kernel's data segment is not mapped: ENXIO)
+-- case
+machine: segment 1 attr=4
+step: kdb
+step: kdb off
+
+== toggle
+# src: the flag stays in the memory
+-- case
+step: kdb on
+step: kdb
+step: kdb off
+step: kdb

@@ -150,6 +150,19 @@ Phase B, the cases (against the shipped build):
     WEGA and with messages and packets made by hand (logins, sequence numbers, calls back, times, noise). Not reached: functions uucico never
     calls, the branches of other dialers, write errors on the line. For the emulator: B5, 5 to 8
 - [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
+  - [x] B2a (2026-12-20) small programs: nohup 51 -> 98, kdb 52 -> 74, fc 57 -> 99, uusend 57 -> 97, csplit 58 -> 99, find 64 -> 96, uuclean 64 -> 85,
+    dog 65 -> 98, strip 65 -> 91, man 65 -> 95, pwd 66 -> 92, bdiff 67 -> 96, sdiff 69 -> 95; cmp stays at 62: the skips are dead code (main wants
+    two file names exactly). Not reached: failures of fork, pipe, wait; kdb: lseek and write on /dev/kmem that fail, a flag that does not stick;
+    uuclean: guinfo, gninfo of the shared module, never called; strip: the kinds of relocation of 8 bit files that a byte nobody sets would choose,
+    the write error on the file itself (its blocks are free by then). Found: eight rows of KNOWLEDGE.md. For the runner: B6, 1
+  - [ ] B2b SCCS: prs 52, get 56, admin 60, comb 60, unget 62, delta 64, rmchg 64
+  - [ ] B2c error 62, doscp 58, dosmkdir 61, uimage 65, fsdb 68, chkin 69
+  - [ ] B2d ed 60, ex 57 (8236 instructions not reached)
+  - [ ] B2e csh 59 (4970), sh 71 (1768)
+  - [ ] B2f lint1 52 (4963), cas 68 (3364), sld 68 (2492)
+  - [ ] B2g codgen, scodgen 74 (3866, 3857), cparse, scparse 84 (1972, 1999), gopt 81 (2760)
+  - [ ] B2h nroff 74, troff 75, nroffv7 77, troffv7 71 (2632, 2303, 1972, 527)
+  - [ ] B2i adb 76, awk 74, make 75, sed 73, cpp 74, acctcom 70, dc 84, yacc 86, as 90 and the others with more than 500
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
 - [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
 - [x] B5 (2026-12-20: checkall of all corpora cold ALL OK; the list in front of B2, owner 2026-12-20) the emulator and the runner once more: what phase B has found, in one change (it makes every result of all corpora cold), each with a test
@@ -165,6 +178,9 @@ Phase B, the cases (against the shipped build):
   - [x] 6 (2026-12-20; `machine: pace SLEEP [ALARM]`: uucico 306 -> 80 s, cu 324 -> 22, remote 322 -> 24, getfile 66 -> 7) sleep and alarm in a time of their own: the corpora of uucico and cu wait 5 minutes each, the machine has nothing to do meanwhile (B1h)
   - [x] 7 (2026-12-20; case put-interrupted of cu) a typed interrupt character is seen only when a process reads the terminal (wanted for an interrupt while ~%put of cu sends) (B1h)
   - [x] 8 (2026-12-20) `signal:` comes only after the last operator line; wanted between them (B1h)
+- [ ] B6 the emulator and the runner, what B2 to B4 find (a change of either makes every result of all corpora cold: at the end, with one checkall)
+  - [ ] 1 `signal: SIG after SECONDS`: group_waiting (corpusrun.py) counts a zombie of the step as a process that runs: the signal comes only at the
+    timeout (sdiff after its popen; the case types the interrupt character instead) (B2a)
 
 ## Missing features (the list of step 3)
 

@@ -14,6 +14,7 @@ NAME = 'pwd'
 ORIG = 'bin/pwd'
 PROG = 'pwd'
 CANDIDATES = {'wega': 'src/cmd/pwd'}
+INSTALLED = True	# called by its path from a shell
 TIMEOUT = 60
 
 

@@ -32,3 +32,66 @@ echo from script
 -- case
 host: chmod 755 s
 step: nohup ./s
+
+== machine screen
+# a terminal
+-- case
+machine: console tty
+machine: time 600000000
+machine: pids
+
+== terminal
+# src: the output to a terminal goes to nohup.out, at its end; the messages of the command too
+-- nohup.out
+from before
+-- case
+machine: use screen
+step: nohup ls nohup.out nofile
+expect: output contains 'Sending output to nohup.out'
+
+== terminal-not-found
+# src: "%s: not found" on /dev/tty
+-- case
+machine: use screen
+step: nohup nosuchcommand
+expect: output contains 'nosuchcommand: not found'
+
+== home
+# src: no nohup.out here: the one of HOME
+-- h/x
+-- case
+machine: use screen
+machine: user 100 10
+env: HOME=h
+host: chmod 555 .
+step: nohup echo x
+host: chmod 755 .
+expect: output contains 'Sending output to h/nohup.out'
+
+== no-file
+# src: none here and none in HOME
+-- case
+machine: use screen
+machine: user 100 10
+env: HOME=h
+host: chmod 555 .
+step: nohup echo x
+host: chmod 755 .
+expect: output contains 'nohup: cannot open/create nohup.out'
+
+== no-home
+# src: HOME not set
+-- case
+machine: use screen
+machine: user 100 10
+host: chmod 555 .
+step: env - /bin/nohup /bin/echo x
+host: chmod 755 .
+
+== hangup
+# src: HUP and QUIT are ignored by the command
+-- case
+step: nohup /bin/sh -c 'echo begin; sleep 2; echo end'
+signal: HUP at 'begin'
+step: nohup /bin/sh -c 'echo begin; sleep 2; echo end'
+signal: QUIT at 'begin'

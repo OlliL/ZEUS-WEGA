@@ -15,6 +15,7 @@ NAME = 'find'
 ORIG = 'bin/find'
 PROG = 'find'
 CANDIDATES = {'wega': 'src/cmd/find'}
+INSTALLED = True
 TIMEOUT = 60
 
 

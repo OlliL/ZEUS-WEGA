@@ -472,3 +472,240 @@ step: find d ! ( -type d -o -name '*.c' ) -print
 # src: fewer than three arguments: the usage
 -- case
 step: find .
+
+== machine u100
+-- case
+machine: user 100 10
+machine: time 600000000
+
+== files
+# src main, e1 .. e3: starting directories with a slash, statements that end too early or go on
+-- case
+host: mkdir d
+step: find d d/ / -name d -print -type
+step: find d/ -print
+step: find d -print -print -o
+step: find d -print d
+step: find d -print ) 
+step: find d -name
+step: find d ( -print
+step: find d ( -print -o
+step: find d -a -print
+step: find d ! ! -print
+step: find nosuch/d -print
+step: find -print d
+step: find d -o -print
+
+== ids
+# src e3: -user and -group with numbers of one, two and more digits; a user and a group of the files
+-- d/f
+x
+-- case
+machine: use u100
+step: find d -user 100 -group 10 -print
+step: find d -user 1 -print
+step: find d -user 12 -print
+step: find d -user +12 -print
+step: find d -group 1 -print
+step: find d -group 100 -print
+step: find d -user 1a -print
+step: find d -user daemon -print
+
+== passwd-odd
+# src getunum: an /etc/passwd that ends in the middle of a line, behind the name, behind the password
+-- d/f
+x
+-- case
+machine: use u100
+host: mkdir -p "$Z8K_OVERLAY/etc"; printf 'a:b:1:1\nzz' > "$Z8K_OVERLAY/etc/passwd"; printf 'a:b:1:1\nzz:x' > "$Z8K_OVERLAY/etc/group"
+step: find d -user zz -print
+step: find d -group zz -print
+
+== types
+# src e3: -type with every letter and an unknown one
+-- d/f
+x
+-- case
+host: mkfifo d/p
+step: find d -type p -print
+step: find d -type x -print
+step: find /dev -type b -name 'md[012]' -print
+step: find /dev -type c -name 'tty[01]' -print
+step: find d -newer nosuch -print
+
+== match
+# src amatch: classes: a range, a ] at the start, without an end, the end of the name before; * with a rest
+-- d/abc
+x
+-- d/a-c
+x
+-- d/.x
+x
+-- case
+step: find d -name 'a[a-c]c' -print
+step: find d -name '[]a]*' -print
+step: find d -name 'a[bc' -print
+step: find d -name 'abc[a]' -print
+step: find d -name 'abc?' -print
+step: find d -name '*[!c]c' -print
+step: find d -name '*x' -print
+step: find d -name '.*' -print
+step: find d -name '*b*' -print
+step: find d -name 'a[b-' -print
+
+== ok
+# src ok: each command is asked: y, another answer, a longer line
+-- d/a
+x
+-- d/b
+x
+-- d/c
+x
+-- in
+n
+yes
+x
+y
+-- in2
+y
+-- case
+machine: pids
+step: find d -ok echo {} ; -print
+stdin: in
+step: find d -type f -ok echo {} ;
+stdin: in2
+
+== exec-odd
+# src doex: no command; a command that does not exist; the whole name where {} stands alone only
+-- d/a
+x
+-- case
+step: find d -exec ; -print
+step: find d -exec nosuch {} ; -print
+step: find d -exec echo {} x{} {} ;
+step: find d -exec echo
+
+== cpio
+# src cpio, bwrite: an archive: read by cpio
+-- d/a
+some text
+-- d/e/b
+more
+-- case
+host: i=0; while [ $i -lt 1500 ]; do echo "line $i"; i=`expr $i + 1`; done > d/big; : > d/empty
+step: find ./d -cpio ar
+step: sh -c 'cpio -it < ar'
+step: sh -c 'mkdir o; cd o; cpio -id < ../ar; cmp d/big ../d/big; cmp d/e/b ../d/e/b'
+host: rm ar
+
+== ncpio
+# src bintochar, writehdr: with a header of characters; the printf of WEGA has no %h (the header gets "ho" seven times), so cpio -c cannot
+# read such an archive; its contents are not compared (times, i-nodes)
+-- d/a
+some text
+-- d/e/b
+more
+-- case
+host: i=0; while [ $i -lt 1500 ]; do echo "line $i"; i=`expr $i + 1`; done > d/big; : > d/empty
+step: find d -print -ncpio ar
+host: ls -s ar; rm ar
+
+== cpio-errors
+# src e3, cpio: an archive that cannot be made; files that do not open or cannot be read
+-- d/a
+some text
+-- d/b
+other text
+-- d/c
+last text
+-- case
+machine: use u100
+machine: bad d/b 0
+host: chmod 0 d/a
+step: find d -cpio nodir/ar
+step: find d -ncpio nodir/ar
+step: find d -cpio ar
+step: sh -c 'cpio -it < ar'
+host: rm ar
+step: find d -ncpio ar
+host: rm ar; chmod 644 d/a
+
+== cpio-full
+# src chgreel: the file system of the archive is full: no device, the end
+-- case
+machine: space . 14
+host: mkdir d; i=0; while [ $i -lt 1500 ]; do echo "line $i"; i=`expr $i + 1`; done > d/big
+step: find d -cpio ar
+expect: exit 1
+host: rm -f ar
+step: find d -ncpio ar
+expect: exit 1
+host: rm -f ar
+
+== cpio-volume
+# src chgreel: the end of a device: the name of the next one is asked for on the terminal
+-- v2
+-- in
+nodir/x
+../v2
+-- case
+machine: console tty
+machine: pids
+machine: time 600000000
+machine: device rfd048ds16 image:v1
+machine: bad v1 10 write
+host: mkdir d; i=0; while [ $i -lt 1500 ]; do echo "line $i"; i=`expr $i + 1`; done > d/big; dd if=/dev/zero of=v1 bs=512 count=20 2>/dev/null
+step: find d -cpio /dev/rfd048ds16
+stdin: in
+host: ls -s v2; rm v1 v2
+
+== cpio-volume-end
+# src chgreel: an empty answer: the end
+-- in
+
+x
+-- case
+machine: console tty
+machine: pids
+machine: time 600000000
+machine: device rfd048ds16 image:v1
+machine: bad v1 10 write
+host: mkdir d; i=0; while [ $i -lt 1500 ]; do echo "line $i"; i=`expr $i + 1`; done > d/big; dd if=/dev/zero of=v1 bs=512 count=20 2>/dev/null
+step: find d -ncpio /dev/rfd048ds16
+stdin: in
+expect: exit 1
+host: rm v1
+
+== directories
+# src descend: directories that cannot be entered, cannot be read; a bad block in one
+-- d/a/f
+x
+-- d/b/f
+x
+-- d/c/f
+x
+-- d/z
+x
+-- case
+machine: use u100
+host: chmod 0 d/a; chmod 111 d/b; chmod 444 d/c
+step: find d -print
+host: chmod 755 d/a d/b d/c
+
+== large-directory
+# src descend: more entries than a block; more than 32000 bytes: "Huge directory"
+-- case
+host: mkdir d e; i=0; while [ $i -lt 2010 ]; do : > e/$i; i=`expr $i + 1`; done; i=0; while [ $i -lt 100 ]; do : > d/$i; i=`expr $i + 1`; done
+step: find d -name '9?' -print
+step: find e -name '199?' -print
+host: rm -rf d e
+
+== deep
+# src descend: directories below each other (more than 10 are closed while it is below them); a path of 242 characters is too long
+# (looked at when it is already in Pathname: with more than 255 characters it has overwritten what lies behind, undefined)
+-- case
+host: p=d; i=0; while [ $i -lt 14 ]; do p=$p/e$i; i=`expr $i + 1`; done; mkdir -p $p; : > $p/f; mkdir d/z; p=l; i=0; while [ $i -lt 16 ]; do p=$p/abcdefghijklmn; i=`expr $i + 1`; done; mkdir -p $p/abcd
+step: find d -print
+step: find l -name x -print
+expect: exit 2
+host: rm -rf l

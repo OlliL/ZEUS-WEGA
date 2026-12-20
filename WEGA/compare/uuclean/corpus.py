@@ -13,6 +13,7 @@ NAME = 'uuclean'
 ORIG = 'usr/lib/uucp/uuclean'
 PROG = 'uuclean'
 CANDIDATES = {'wega': 'src/cmd/uucp/uuclean'}
+ROOT_WRITES = ['usr/spool/mail/']	# -m
 TIMEOUT = 30
 
 

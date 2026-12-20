@@ -160,3 +160,226 @@ expect: output contains 'Cannot open: nosuch'
 -- case
 step: sdiff t.in nosuch
 expect: output contains 'Cannot open: nosuch'
+
+== machine base
+-- case
+machine: pids
+machine: time 600000000
+
+== commands
+# src cmdin: s, v, l, r, an unknown command, e with an unknown letter, each e: the editor with the left, the right, both, none
+1
+left a
+2
+left b
+3
+left c
+4
+left d
+5
+left e
+6
+left f
+7
+-- b.in
+1
+right a
+2
+right b
+3
+right c
+4
+right d
+5
+right e
+6
+right f
+7
+-- k
+x
+e x
+s
+l
+v
+r
+e l
+s/left/edit l/
+w
+q
+e  r
+s/right/edit r/
+w
+q
+eb
+1,$s/^/both /
+w
+q
+e
+a
+new line
+.
+w
+q
+-- case
+machine: use base
+machine: console tty
+step: sdiff -w 60 -o out t.in b.in
+stdin: k
+step: cat out
+
+== commands-signs
+# src cmdin: e <, e >, e |, as e l, e r, e b; the end of the files in the middle
+1
+left a
+2
+left b
+3
+left c
+-- b.in
+1
+right a
+2
+right b
+3
+right c
+-- k
+e <
+q
+e >
+q
+e |
+w
+q
+-- case
+machine: use base
+machine: console tty
+step: sdiff -s -l -o out t.in b.in
+stdin: k
+step: cat out
+
+== interrupt
+# src onintr: the interrupt at the prompt: the files in /tmp go, exit 1
+a
+-- b.in
+b
+-- case
+machine: use base
+machine: console tty
+step: sdiff -o out t.in b.in
+operator: at '%' type '\177'
+step: sh -c 'ls /tmp/sdiff*'
+
+== stdin
+# src filename: - is the standard input, but as the second file only: as the first one it is taken for an option without a letter
+one
+two
+-- b.in
+one
+three
+-- case
+machine: use base
+step: sdiff - b.in
+stdin: t.in
+step: sdiff b.in -
+stdin: t.in
+
+== directory
+# src filename: a directory: the file of the same name in it
+one
+two
+-- d/t.in
+one
+three
+-- case
+machine: use base
+step: sdiff d t.in
+step: sdiff t.in d
+step: sdiff ./t.in d
+step: sdiff d d/t.in
+
+== widths
+# src main: -wN, a width above 200; lines that are longer than the half
+a line that is longer than the half of the output line
+	tab	tab	tab	tab
+same	with	tabs	in	it	and more text
+-- b.in
+another line that is longer than the half of the output
+	tab	tab
+same	with	tabs	in	it	and more text
+last
+-- case
+machine: use base
+step: sdiff -w40 t.in b.in
+step: sdiff -w 999 t.in b.in
+step: sdiff -s -w30 t.in b.in
+step: sdiff -l -w30 t.in b.in
+step: sdiff -w
+
+== long-lines
+# src main: a line of diff above 200 characters: the rest is taken for a command
+-- case
+machine: use base
+host: (printf '%0197d' 0 | tr 0 x; echo 1z1) > a; echo b > b
+step: sdiff a b
+
+== ranges
+# src main, cmd: blocks of several lines, more on the left, more on the right, deletions and additions of several lines
+1
+a
+b
+c
+2
+x
+3
+p
+q
+4
+5
+-- b.in
+1
+A
+2
+X
+Y
+Z
+3
+4
+m
+n
+5
+-- case
+machine: use base
+step: sdiff -w 40 t.in b.in
+step: sdiff -w 40 -s t.in b.in
+
+== errors-output
+a
+-- b.in
+b
+-- case
+machine: use base
+step: sdiff -o nodir/out t.in b.in
+step: sh -c 'ls /tmp/sdiff*'
+
+== errors
+# src main: the output file, the files in /tmp
+a
+-- b.in
+b
+-- case
+machine: use base
+machine: space /tmp 0 1
+step: sdiff -o out t.in b.in
+step: sdiff b.in -
+stdin: t.in
+
+== errors-temp
+a
+-- b.in
+b
+-- case
+machine: use base
+machine: space /tmp 0 0
+step: sdiff -o out t.in b.in
+step: sdiff b.in -
+stdin: t.in
