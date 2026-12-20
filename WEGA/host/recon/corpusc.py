@@ -6,8 +6,10 @@ build, old and tools directories). The input of a pass is made from a source by 
   prepare_i(src, work)              t.i, the original /lib/cpp on it (cparse, scparse); returns 't'
   prepare_ids(src, work, cc)        x.I, x.D, x.S, kept by the original `cc -S -:d` (codgen: /bin/cc, scodgen: /bin/scc)
   prepare_s(src, work, cc[, opts])  in.s, the original `cc -S` (without -O: the input of popt, spopt: /bin/scc; cas: -O)
+  prepare_passes(src, work[, seg, level])  the same by cparse (seg 's': scparse) itself, with level 1 to 5 through gopt
 Each returns None when the original cannot make the input; the case is skipped then.
 """
+import glob
 import os
 import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools')); import paths
 import shutil
@@ -70,13 +72,13 @@ def c_sources():
 CLOCK = 600000000	# the time of what a preparation makes
 
 
-def run(argv, work, timeout=120, base=None):
+def run(argv, work, timeout=120, base=None, stdin=None):
     """a program of the original tree under the emulator. Archives get a fixed time, so that they are the same in every run: ar writes the
     times of the files into them, ranlib the clock (the machine of the run: time); the archive itself gets it too, ld compares it with the table.
     base: the emulator and its options (default emu(), root())"""
     base = base or [emu(), '-r', root()]
     if os.path.basename(argv[0]) not in ('ar', 'ranlib'):
-        return subprocess.run(base + argv, cwd=work, capture_output=True, timeout=timeout)
+        return subprocess.run(base + argv, cwd=work, capture_output=True, timeout=timeout, input=stdin)
     def clock():
         for w in argv[1:]:
             p = os.path.join(work, w)
@@ -147,6 +149,47 @@ def prepare_ids(src, work, cc):
     for f in os.listdir(work):
         if f.startswith(base[0] + '.'):
             os.rename(os.path.join(work, f), os.path.join(work, 'x' + f[len(base[0]):]))
+    return 'x'
+
+
+def pass_cases():
+    """the C sources compare/cparse/cases/*.c, written for what the sources of the tree do not use (increment 175)"""
+    return sorted(glob.glob(os.path.join(REPO, 'compare', 'cparse', 'cases', '*.c')))
+
+
+# the cases through gopt that codgen and scodgen leave undefined (KNOWLEDGE.md, quirks of /lib/codgen): a char in a register from r8 on (a
+# name behind the table rlnames), and an expression that it goes round in until its stack is full
+PASS_UNDEF = {'r_02': (3, 5), 'r_11': (3, 5), 'r_13': (1, 3), 'r_14': (3, 5), 'r_16': (3, 5), 'r_20': (3, 5), 'r_24': (3,), 'r_30': (3, 5),
+              'r_34': (3,), 'r_38': (3,)}
+
+
+# the highest level at which gopt ends with a case (all end in less than 2 s; these had no end after 15 s, tried ones after 7 minutes); r_21: -1 writes
+# the address of a freed node
+GOPT_ENDS = {'g_self': 0, 'r_00': 2, 'r_01': 2, 'r_05': 2, 'r_15': 2, 'r_21': 0, 'r_22': 2, 'r_31': 2, 'r_33': 0, 'r_37': 2, 'r_39': 2}
+
+
+def gopt_levels(src):
+    return range(1, GOPT_ENDS.get(os.path.basename(src)[:-2], 5) + 1)
+
+
+def pass_levels(src):
+    return [n for n in (0, 1, 3, 5) if n not in PASS_UNDEF.get(os.path.basename(src)[:-2], ()) and (n == 0 or n in gopt_levels(src))]
+
+
+def prepare_passes(src, work, seg='', level=0):
+    """x.I, x.D, x.S of one C source by the passes themselves (seg 's': the segmented ones); level 1 to 5: x.I through gopt"""
+    if prepare_i(src, work) is None:
+        return None
+    with open(os.path.join(work, 't.i'), 'rb') as f:
+        r = run(['/lib/%scparse' % seg, '-E', 'x'], work, stdin=f.read())
+    if r.returncode != 0:
+        return None
+    if level:
+        r = run(['/lib/gopt'] + (['-Z'] if seg else []) + ['-%d' % level, '-E', 'x'], work)
+        if r.returncode != 0:
+            return None
+        with open(os.path.join(work, 'x.I'), 'wb') as f:
+            f.write(r.stdout)
     return 'x'
 
 

@@ -20,3 +20,13 @@ def generate(g):
     prep = functools.partial(corpusc.prepare_ids, cc='/bin/cc')
     for src in g.c_sources():
         yield g.case(src, prep, 'step: codgen -E x\nstdin: x.I\n' + EXPECT.get(g.name(src), ''), prep_files=PREP_FILES)
+    # the cases of compare/cparse/cases, plain and through gopt (-O3, -O5: its register records, codgen -R), and the options
+    files = ['lib/cpp', 'lib/cparse', 'lib/gopt', 'usr/include']
+    for src in corpusc.pass_cases():
+        for level in corpusc.pass_levels(src):
+            prep = functools.partial(corpusc.prepare_passes, seg='', level=level)
+            yield g.case(src, prep, 'step: codgen %s-E x\nstdin: x.I\n' % ('-R ' if level in (3, 5) else ''), prep_files=files, name='%s.O%d' % (g.name(src), level))
+    prep = functools.partial(corpusc.prepare_passes, seg='')
+    for k, opt in enumerate(('-l', '-p', '-R', '-M x', '-afor', '-q', '-e', '-O', '-l -p')):
+        yield g.case(corpusc.pass_cases()[0], prep, 'step: codgen %s -E x\nstdin: x.I\n' % opt, prep_files=files, name='option%d' % k)
+    yield g.case(corpusc.pass_cases()[0], prep, 'step: codgen -E x\nstdin: x.S\nstep: codgen -E x\nstdin: x.D\n', prep_files=files, name='badfile')

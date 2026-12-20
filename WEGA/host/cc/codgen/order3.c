@@ -670,10 +670,12 @@ leftadr:
 			if (lmuldiv(p)) {
 #ifdef SEG
 				p->in.left->in.left->in.rall = MUSTDO|R2;
-				p->in.left->in.left->in.left->in.rall = MUSTDO|R2;
+				if (optype(p->in.left->in.left->in.op) != LTYPE)	/* a leaf: the original writes through its value */
+					p->in.left->in.left->in.left->in.rall = MUSTDO|R2;
 #else
 				p->in.left->in.left->in.rall = MUSTDO|R1;
-				p->in.left->in.left->in.left->in.rall = MUSTDO|R1;
+				if (optype(p->in.left->in.left->in.op) != LTYPE)	/* a leaf: the original writes through its value */
+					p->in.left->in.left->in.left->in.rall = MUSTDO|R1;
 #endif
 			}
 			OFFSTARA(p->in.left);
@@ -682,10 +684,12 @@ leftadr:
 		if (p->in.left->in.op == FLD && p->in.left->in.left->in.op == UNARY MUL) {
 			if (lmuldiv(p)) {
 #ifdef SEG
-				p->in.left->in.left->in.left->in.rall = MUSTDO|R2;
+				if (optype(p->in.left->in.left->in.op) != LTYPE)	/* a leaf: the original writes through its value */
+					p->in.left->in.left->in.left->in.rall = MUSTDO|R2;
 				p->in.left->in.left->in.left->in.left->in.rall = MUSTDO|R2;
 #else
-				p->in.left->in.left->in.left->in.rall = MUSTDO|R1;
+				if (optype(p->in.left->in.left->in.op) != LTYPE)	/* a leaf: the original writes through its value */
+					p->in.left->in.left->in.left->in.rall = MUSTDO|R1;
 				p->in.left->in.left->in.left->in.left->in.rall = MUSTDO|R1;
 #endif
 			}

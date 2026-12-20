@@ -15,6 +15,7 @@ PROG = 'gopt'
 CANDIDATES = {'wega': 'src/cmd/cc/gopt/gopt', 'host': 'host/cc/gopt/gopt'}
 # the longest corpus (942 inputs, 5 levels each): 6 jobs instead of the 2 that checkall gives (owner 2026-11-22)
 JOBS = 6
+TIMEOUT = 60
 PASSES = {'cc': ('/bin/cc', ['bin/cc', 'lib/cpp', 'lib/cparse', 'usr/include'], ''),
           'scc': ('/bin/scc', ['bin/scc', 'lib/cpp', 'lib/scparse', 'usr/include'], '-Z ')}
 
@@ -25,3 +26,11 @@ def generate(g):
         text = ''.join('step: gopt %s-%d -E x\n' % (z, n) for n in range(1, 6))
         for src in g.c_sources():
             yield g.case(src, prep, text, prep_files=files, name=g.name(src) + '.' + kind)
+        # the cases of compare/cparse/cases
+        seg = 's' if kind == 'scc' else ''
+        prep = functools.partial(corpusc.prepare_passes, seg=seg)
+        for src in corpusc.pass_cases():
+            levels = corpusc.gopt_levels(src)
+            if levels:
+                yield g.case(src, prep, ''.join('step: gopt %s-%d -E x\n' % (z, n) for n in levels),
+                             prep_files=['lib/cpp', 'lib/%scparse' % seg, 'usr/include'], name=g.name(src) + '.' + kind)

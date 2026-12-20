@@ -311,7 +311,7 @@ void tyreduce(NODE *p)
 	tyreduce( p->in.left );
 
 	if( o == LB ){
-		off = (unsigned) temp;
+		off = (uint16_t) temp;	/* an unsigned of WEGA */
 		dstash( off );
 		}
 

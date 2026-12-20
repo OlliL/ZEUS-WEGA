@@ -1,0 +1,13 @@
+int a, *b, c[10], (*d)(), *e(), f[3][4], **g;
+char ca, *cb, cc[5]; short sa; long la; unsigned ua; unsigned char uc; unsigned short us; unsigned long ul;
+float fa, fb[2]; double da, *db;
+static int sta = 3; extern int exa;
+typedef int INT, *PINT; typedef struct st { int m1; char m2[3]; struct st *next; union { int u1; long u2; } m3; } ST, *PST;
+INT i1; PINT i2; ST s1, s2[3]; PST s3;
+struct bits { int b1:1, b2:3; unsigned b3:4; int :0; int b4:8; int :2; } bt;
+union un { int x; char y[2]; long z; } uu, *pu;
+enum color { red, green = 5, blue, last = -1 } col, *pcol; enum color col2;
+struct fwd *pf; struct fwd { int q; };
+int (*fp[3])(); int (*(*ffp)())(); char *(*cfp)();
+int long li1; long int li2; short int si1; unsigned int ui1; long float lf1;
+struct { int noname; } an;

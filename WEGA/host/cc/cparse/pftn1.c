@@ -983,7 +983,7 @@ void vfdalign(OFFSZ n)
 	OFFSZ m;
 
 	m = inoff;
-	SETOFF( m, n );
+	if( n != 0 ) SETOFF( m, n );	/* a division by 0 of the Z8000: remainder 0 */
 	inforce( m );
 	}
 

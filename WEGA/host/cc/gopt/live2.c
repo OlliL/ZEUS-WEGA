@@ -986,7 +986,8 @@ void confluence(int kind, int b)
 			if (ldebug > 2)
 				printf(" %d", pb);
 			r = blks[pb]->rec;
-			orvec(tmpv, r->f8, dfwords);
+			if (r != 0)	/* a block that nothing reaches: the original reads through the null pointer */
+				orvec(tmpv, r->f8, dfwords);
 			e = edges[e].next;
 		}
 	} else if (kind == 1) {
@@ -999,7 +1000,8 @@ void confluence(int kind, int b)
 			if (ldebug > 2)
 				printf(" %d", pb);
 			r = blks[pb]->rec;
-			orvec(tmpv, r->f4, lvwords);
+			if (r != 0)
+				orvec(tmpv, r->f4, lvwords);
 		}
 	}
 	if (ldebug > 1)

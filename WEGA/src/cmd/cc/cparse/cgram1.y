@@ -514,7 +514,11 @@ statement:	   e   SM
 			={  register NODE *temp;
 			    idname = curftn;
 			    temp = buildtree( NAME, NIL, NIL );
+#ifdef SHIPPED
+			    if( temp->in.type == TVOID ) uerror( "void function %s cannot return value", &ntab[STP(idname)->sname] );
+#else
 			    if( temp->in.type == TVOID ) uerror( "void function %s cannot return value", idname->sname );	/* (the offset of the name, not the name) */
+#endif
 			    temp->in.type = DECREF( temp->in.type );
 			    temp = buildtree( RETURN, temp, $2 );
 			    /* now, we have the type of the RHS correct */

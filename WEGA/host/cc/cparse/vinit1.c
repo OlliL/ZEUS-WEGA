@@ -237,7 +237,8 @@ void endinit(void)
 		d1 = dimtab[d];
 
 		vfdalign( pstk->in_sz );  /* fill out part of the last element, if needed */
-		n = inoff/pstk->in_sz;  /* real number of initializers */
+		/* real number of initializers; size 0: the division of the Z8000 leaves the dividend */
+		n = pstk->in_sz ? inoff/pstk->in_sz : inoff;
 		if( d1 >= n ){
 			/* once again, t is an array, so no fields */
 			inforce( tsize( t, d, s ) );
@@ -315,6 +316,11 @@ void doinit(NODE *p)
 
 	if( ibseen ){
 		uerror( "} expected");
+		goto leave;
+		}
+
+	if( pstk == 0 ){	/* behind a syntax error: the original reads through the null pointer */
+		uerror( "illegal initialization" );
 		goto leave;
 		}
 

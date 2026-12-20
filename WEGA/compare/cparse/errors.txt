@@ -1,0 +1,473 @@
+int f[3](); int g()[3]; int h()();
+
+f() { struct a { int x; } a; struct b { int y; } b; a = b; }
+
+f() { struct a { int x; } a; int b; a = b; b = a; }
+
+f() { struct a { int x; } a; return a + 1; }
+
+int a = { 1, 2 };
+
+struct s { int a; } s = 5;
+
+f() { int c; c = `abcdefgh`; }
+
+f() { int c; c = `ab
+`; }
+
+extern int a = 5;
+
+f() { extern int a = 5; }
+
+typedef int T = 5;
+
+union u { int a; char b; } u = { 1 };
+
+f() { case 1: ; }
+
+f() { default: ; }
+
+f(a) { switch (a) { case 1: case 1: ; default: ; default: ; } }
+
+f(a) { switch (a) { case a: ; } }
+
+f(a) { switch (a) { case 1.5: ; } }
+
+f(a) char *a; { switch (a) { case 1: ; } }
+
+f(a) long a; { switch (a) { case 1: ; case 70000: ; } }
+
+f(a) double a; { switch (a) { case 1: ; } }
+
+f(a) { a =<< 3; a =<a; }
+
+f(a) { a =>> 3; a =>a; }
+
+f(a) { a =- 3; a =-3; a =*a; a =&a; a =/ 3; a =% 3; a =| 3; a =^ 3; a =+ 3; a =& 3; a =* 3; }
+
+int a[b];
+
+int a[1.5];
+
+int a = 4294967296123;
+
+int a = 99999999999999999999;
+
+long a = 0x123456789;
+
+long a = 0777777777777777;
+
+f(a) int c; { return a; }
+
+int a[70000];
+
+int a[300][300];
+
+char a[65535]; char b[70000L];
+
+f(a) { return a / 0; }
+
+f(a) { return a % 0; }
+
+double f(a) double a; { return a / 0.; }
+
+f() { return ''; }
+
+enum a { A, B } a; enum b { C, D } b; f() { a = b; return a == b; }
+
+enum a { A, B } a; f() { a = 1; a + 1; a++; a = a + B; if (a == 1) return a; return a < b; }
+
+enum a { A = 5, B, C = -1, D }; int x[] = { A, B, C, D }; enum a A;
+
+enum { A, B, A };
+
+enum e x; enum e { A } y;
+
+f() { int a[3]; a = 0; }
+
+f() { int a[] = { 1, 2 }; struct { int b; } s = { 1 }; return 1; }
+
+f() { auto char a[] = "abc"; }
+
+auto int a;
+
+register int a;
+
+auto f() { }
+
+register f() { }
+
+f(a) static int a; { }
+
+f(a) extern a; { }
+
+f(a) typedef int a; { }
+
+f() { int g() { } }
+
+f() { f = 1; }
+
+f() { f++; }
+
+f() { return f + 1; }
+
+f() { return &f; }
+
+f() { return &1; }
+
+f() { register a; return &a; }
+
+f() { struct { int a : 3; } s; return &s.a; }
+
+int a : 3;
+
+struct s { int a : 17; };
+
+struct s { int a : 0; int b : 3; int : 0; int c : 16; int : 5; int d : 9; char e : 4; unsigned f : 8; };
+
+struct s { char a : 9; };
+
+struct s { long a : 9; float b : 3; };
+
+struct s { int *a : 9; };
+
+struct s { int a : b; };
+
+struct s { int f(); };
+
+struct s { int a[0]; int b[]; };
+
+struct s { };
+
+struct s { struct s a; };
+
+struct s { struct t a; };
+
+struct s a;
+
+struct s *a; f() { return a->b; }
+
+struct s { int a; }; struct s { int b; };
+
+union s { int a; }; struct s b;
+
+struct s { int a; int a; };
+
+struct s { int a; } s; struct t { char b; int a; } t; f() { int i; return s.a + t.a + i.a + i->a; }
+
+struct s { int a; } s; struct t { int a; } t; f() { return s.a + t.a + (&s)->a; }
+
+struct s { int a; } s; struct t { int c; } t; f() { return s.c; }
+
+struct s { int a; } s; f() { char *p; int i; p->a = 1; i->a = 1; s.b = 1; s->a = 1; (&s).a = 1; }
+
+struct s { int a; } s; f() { return s.s; }
+
+struct s { struct { int a; }; int b; };
+
+struct s f(); struct s { int a; } g() { } f() { return f().a; }
+
+struct s { int a; } f(); g() { return f().a; }
+
+struct s { int a[3]; } f(); g() { return f().a[1]; }
+
+struct s { int a; } f(), s; g() { s = f(); f() = s; return (1 ? s : f()).a; }
+
+int f()[]; int (*g())[]; int (*h())[3]; int *(*(*i)())(); 
+
+int f() { return; } char g() { return 1.5; } int *h() { return 1; } h2() { return "a"; }
+
+void f() { return 1; }
+
+void f() { } g() { int a; a = f(); return f(); }
+
+void f() { } g() { if (f()) return 1; f() + 1; -f(); (void)f(); (int)f(); }
+
+void a;
+
+void a[3];
+
+void *a; f() { return *a; }
+
+struct s { void a; };
+
+f(a) void a; { }
+
+f(a, a) { }
+
+f(a, b);
+
+f(a, b) { } g(a) int a; int a; { }
+
+f() int a; { }
+
+f(a) int a = 1; { }
+
+f(a) int a[]; int b[3]; { }
+
+f(a, b, c, d, e) int a[3]; char b(); float c; struct s { int x; } d; { return a[1] + b(1) + c + d.x + e; }
+
+int a; int a; char a;
+
+int a; f() { int a; int a; { int a; } }
+
+int f(); char f();
+
+int f() { } int f() { }
+
+int a() { } int a;
+
+extern int a; static int a;
+
+static int a; extern int a; int b; static b;
+
+static f(); f() { } g(); static g() { }
+
+int a = 1; int a = 2;
+
+int a = b;
+
+int a; int b = a;
+
+int a; int *b = &a; int *c = &a + 1; int *d = &a - 1; int *e = 1 + &a; char *f = &a; int g = &a;
+
+int a[3]; int *b = a; int *c = &a[1]; int *d = &a[-1]; long e = &a[1]; int f = a - a; int h = &a[2] - &a[1];
+
+struct { int a, b; } s; int *a = &s.b; int c = &s.b - &s.a; int *b = &s;
+
+int f(); int (*g)() = f; int (*h)() = &f; int i = f; int (*j[])() = { f, f, 0 };
+
+int f(); int a = f();
+
+int a = 1 ? 2 : 3, b = 1 && 0, c = !5, d = -5, e = ~5, f = (3, 4), g = 1 || 0, h = 1 < 2, i = 5 >> 1, j = 5 % 3, k = 5 == 5;
+
+long a = 1, b = -1, c = 100000, d = 1L << 20, e = 100000L / 3, f = 100000L * 3, g = 5L % 3, h = 'a', i = 1.5;
+
+double a = 1, b = -1, c = 1.5 + 2, d = 1e10, e = 1e400, f = 1e-400, g = -1.5, h = 1.5 * 2, i = 1.5 / 2, j = 1.5 - 1, k = 1L, l = .5e+3, m = 3., n = 1e;
+
+float a = 1, b[] = { 1, 2.5, -3 }, c = 1e30, d = 1e39;
+
+unsigned a = 65535, b = -1, c = 40000; char d = 255, e = -1, f = 300, g = 'ab';
+
+char a[] = "abc", b[3] = "abc", c[2] = "abc", d[5] = "abc", *e = "abc", *f[] = { "a", "b" }, g[][3] = { "ab", "cd" };
+
+char a[] = { "abc" }; char b[] = { 'a', 'b' }; char c = "a"; int d[] = "abc"; char e[3] = { "ab", 1 };
+
+unsigned char a[] = "abc", b[2] = "abc", c[] = { 1, 2, 3, };
+
+int a[2] = { 1, 2, 3 };
+
+int a[2][2] = { { 1, 2 }, { 3, 4 }, { 5 } };
+
+int a[][] = { 1 };
+
+int a[2][] = { 1 };
+
+int a[][2] = { 1, 2, 3, 4, 5 }, b[2][2] = { { 1 }, { 2 } }, c[3] = { 1 }, d[2][2] = { 1, 2, 3 };
+
+int a[3] = { { 1 }, 2, { 3 } };
+
+int a[3] = { { { 1 } } };
+
+int a[]; f() { int b[]; return sizeof(a) + sizeof b; }
+
+extern a[]; f() { return a[1]; }
+
+struct { int a : 3, b : 5, c : 9; } s = { 1, 2, 3 }; struct { unsigned a : 4; int : 4; int b; } t[] = { { 1, 2 }, { 3 } };
+
+struct { int a : 3; } s = { 100 }, t = { -1 };
+
+struct { char a; int b; char c; long d; double e; char f[3]; } s = { 'a', 1, 'b', 2L, 1.5, "ab" }, t[2] = { { 1 } };
+
+struct { struct { int a, b; } c; int d[2]; } s = { { 1, 2 }, { 3, 4 } }, t = { 1, 2, 3, 4 }, u = { { 1, 2, 3 } };
+
+struct s { int a; struct s *n; } a = { 1, &a }, b = { 2, &a };
+
+struct { int a; } s = { 1, 2 };
+
+struct { float a; } s = { 1.5 }, t = { 1 }; float f = 1.5, g[2] = { 1 };
+
+f() { static int a = 1, b[] = { 1, 2 }; static char c[] = "ab"; static int d = &a; return a; }
+
+f(x) { int a = x, b = 1, *p = &a; register c = x + 1; char d = 'a'; long e = x; double g = 1.5; return a + b + c + d + e + g; }
+
+f() { break; }
+
+f() { continue; }
+
+f(a) { switch (a) { continue; } }
+
+f(a) { while (1) { if (a) break; continue; a = 1; } return 1; a = 2; }
+
+f(a) { for (;;) ; a = 1; }
+
+f(a) { for (;;) { if (a) break; } a = 1; }
+
+f(a) { for (;0;) a = 1; while (0) a = 2; do a = 3; while (0); do a = 4; while (1); a = 5; }
+
+f(a) { goto x; a = 1; x: a = 2; goto y; }
+
+f(a) { x: ; x: ; }
+
+f(a) { int x; goto x; x: ; }
+
+f(a) { goto a; }
+
+f(a) { if (1) a = 1; else a = 2; if (0) a = 1; else a = 2; if (a) ; else ; }
+
+f(a) { switch (a) { } switch (1) { case 1: a = 1; } switch (a) { a = 1; } switch (a) { default: a = 1; } }
+
+f(a) { while (a) { switch (a) { case 1: break; case 2: continue; case 3: return; } } }
+
+f(a) { *a = 1; return **a; }
+
+f(a) char *a; { return a * 2; }
+
+f(a, b) char *a; int *b; { a = b; a == b; a - b; a + b; a < 3; a = 3; a = 0; b = a + 1; return a ? a : b; }
+
+f(a, b) char *a; int b; { b = a; b = a - 1; b + a; b - a; a += b; a -= b; a += a; a *= 2; -a; ~a; !a; a & 1; a || b; }
+
+f(a) double a; { a % 2; a & 2; a << 1; ~a; a ^= 1; a[1]; *a; a(); }
+
+struct s { int a; } s, *p; f() { s + 1; -s; !s; s == s; s ? 1 : 2; s && 1; s++; p + p; p - p; p * 2; (int)s; (struct s)1; (char *)p; s(); if (s) ; }
+
+struct s { int a; } s; union u { int a; } u; f(x) { x ? s : 1; x ? s : u; x ? "a" : 1; x ? "a" : 0; x ? 0 : "a"; x ? &s : &u; }
+
+f() { g(); g.a; g[1]; *g; } 
+
+f() { a; a = 1; b(); b = 1; }
+
+f() { return sizeof(int) + sizeof(struct s); }
+
+f() { return sizeof(f) + sizeof(f()); }
+
+int a[3]; f() { return sizeof a / sizeof a[0] + sizeof(int [3]) + sizeof(char *) + sizeof(int (*)()) + sizeof "abc" + sizeof(struct { int a; char b; }); }
+
+char a[40000]; f() { return sizeof a; } 
+
+f() { 1 = 2; 1++; "a" = 1; "a"++; (1, 2) = 3; }
+
+f(a) { a + 1 = 2; -a = 1; (a) = 1; a++ = 2; a++++; (a ? a : a) = 1; }
+
+f(a) { (char)a = 1; (char)a++; (long)a += 1; }
+
+f(a) { a = a = a; a, a; a ? 1 : 2; ; ; { } { ; } }
+
+f() { char c; c = '\n' + '\t' + '\b' + '\r' + '\f' + '\\' + '\'' + '\0' + '\12' + '\377' + '\x' + '"'; c = 'ab'; c = '\1234'; return 'abc'; }
+
+char *s = "a\n\t\b\r\f\\\"\0\12\377\
+b";
+
+char *s = "abc
+
+f() { return 'a
+; }
+
+f() { return 1; } /* not closed
+
+f() { return 1;
+
+f() { { return 1; }
+
+f() { $ = 1; a # b; @ }
+
+f() { int $a, _b; $a = _b; }
+
+}
+
+{
+
+) f() { }
+
+f( { }
+
+f() { if a return; }
+
+f() { while () ; }
+
+f() { for (a) ; }
+
+f() { do ; }
+
+f() { do ; while 1; }
+
+f() { switch { } }
+
+f() { return ) ; } g() { a b; }
+
+f() { int a a = 1; }
+
+int a b;
+
+int int a;
+
+long char a;
+
+short long a;
+
+unsigned float a;
+
+unsigned double a;
+
+long double a; long float b; short int c; long int d; unsigned int e; unsigned char f; unsigned short g; unsigned long h; int short i; int long j; int unsigned k;
+
+typedef int T; unsigned T a;
+
+typedef int T[3]; T a; typedef struct { int b; } S; S s; typedef int F(); F g; F *h;
+
+struct { int a } s;
+
+enum { 1 };
+
+enum e { A, };
+
+enum a { };
+
+f() { struct { int a; } s; enum { A, B } e; e = A; s.a = B; }
+
+int (a); int (*b); int ((c))[3]; int *d[3]; int (*e)[3]; int (*f[3])(); int **g; int ((*h));
+
+int *; int;
+
+int a,;
+
+a; b c; *d; e[3]; f();
+
+f() { asm("ld r1,r2"); }
+
+f() { asm(1); }
+
+fortran int f(); 
+
+entry f() { }
+
+f() { goto 1; }
+
+f() { goto; }
+
+f() { 1: ; }
+
+f() { int f; f(); { int (*f)(); (*f)(); f(); } }
+
+f() { (*f)(); (&f)(); (f)(); 5(); }
+
+f() { int a; int b; a = 1; int c; }
+
+# 7 "name.c"
+f() { a; }
+# 20
+f() { a; }
+#
+# x
+
+int \a; int a\;
+
+f() { a.; a.1; a->; a->1; .a; }
+
+f() { a = 08; a = 09L; a = 0x; a = 0xg; a = 1a; a = 1.5.5; a = 1e+; a = 1l; a = 1U; }
+
+f() { return 0xffff + 0177777 + 0x7fff + 32768 + 65535 + 65536 + 2147483648 + 0xffffffff; }
+
+f() { a+++b; a---b; a--; a-->b; a&&b; a&b; a|b; a||b; a!=b; a!b; a<=b; a<<b; a<<=b; a>=b; a>>b; a>>=b; a==b; a=b; a^b; a^=b; a*=b; a/=b; a%=b; a&=b; a|=b; a+=b; a-=b; }
+
+int a, b; f() { a = b == b; a = a & 0; a = a | 0; a = a * 0; a = 0 * a; a = a && 1; a = 1 && a; a = 0 || a; a = a || 0; a = 1 ? a : b; a = a ? 1 : 1; a = a << 0; a = a >> 0; a = a >> 20; a = a << 20; a = a << -1; a = a / 1; a = a % 1; }

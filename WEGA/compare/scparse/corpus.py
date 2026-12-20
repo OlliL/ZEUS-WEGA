@@ -16,6 +16,4 @@ normalize = _c.normalize
 
 
 def generate(g):
-    for src in _c.sources(g):
-        yield g.case(src, _c.corpusc.prepare_i, 'step: %s -E t\nstdin: t.i\n' % PROG + _c.EXPECT.get(g.name(src), ''),
-                     prep_files=PREP_FILES)
+    yield from _c.generate(g, PROG)

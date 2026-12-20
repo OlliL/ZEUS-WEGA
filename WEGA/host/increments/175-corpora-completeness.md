@@ -149,7 +149,7 @@ Phase B, the cases (against the shipped build):
   - [x] B1h (2026-12-19) on the line: uucico 47 -> 85, cu 51 -> 90, ct 61 -> 90, remote 67 -> 91, getfile 50 -> 99.7. uucico in both directions, with a second
     WEGA and with messages and packets made by hand (logins, sequence numbers, calls back, times, noise). Not reached: functions uucico never
     calls, the branches of other dialers, write errors on the line. For the emulator: B5, 5 to 8
-- [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
+- [x] B2 (2026-12-20) those of 50 to 70 %, then those with the most instructions not reached
   - [x] B2a (2026-12-20) small programs: nohup 51 -> 98, kdb 52 -> 74, fc 57 -> 99, uusend 57 -> 97, csplit 58 -> 99, find 64 -> 96, uuclean 64 -> 85,
     dog 65 -> 98, strip 65 -> 91, man 65 -> 95, pwd 66 -> 92, bdiff 67 -> 96, sdiff 69 -> 95; cmp stays at 62: the skips are dead code (main wants
     two file names exactly). Not reached: failures of fork, pipe, wait; kdb: lseek and write on /dev/kmem that fail, a flag that does not stick;
@@ -170,10 +170,17 @@ Phase B, the cases (against the shipped build):
   - [x] B2f (2026-12-20) lint1 52 -> 90 (89 cases: a source per message), cas 68 -> 89 (42 cases), sld 68 -> 87 (143 cases of command lines; the rest are
     dump and swap functions that nothing calls), ld 81 -> 82 (25 command lines). Found: the host programs cas (a crash at .stabl) and sld, ld (high_byte, long
     names, command file, addresses without a digit) did not follow the original; corrected
-  - [ ] B2g codgen, scodgen 74 (3866, 3857), cparse, scparse 84 (1972, 1999), gopt 81 (2760)
+  - [x] B2g (2026-12-20) cparse, scparse 84 -> 90 (233 small sources with one mistake each, errors.txt), codgen 74 -> 80, scodgen 75 -> 81, gopt 82 -> 82; 49 sources of their
+    own in compare/cparse/cases, 40 of them made at random, for all five, for codgen also behind gopt -1, -3, -5 (its register records, -R). Not reached: the
+    parts of PCC for other machines, Fortran and debugging. The host programs did not follow the original: cparse (the parser is made by the yacc of WEGA now,
+    sizes of 16 bits), codgen and scodgen (crashes on valid sources, -R, fields), gopt (blocks that nothing reaches), cpp
   - [x] B2h (2026-12-20) nroff 75 -> 90, troff 76 -> 92, nroffv7 78 -> 91, troffv7 71 -> 93: one set of sources for the four (registers and formats,
     drawing, fields, fonts, traps, names, conditions, limits, other sources of text) and every option
-  - [ ] B2i adb 76, awk 74, make 75, sed 73, cpp 74, acctcom 70, dc 84, yacc 86, as 90 and the others with more than 500
+  - [x] B2i (2026-12-20) adb 76 -> 91 (a process of its own, core files made by a program, every format), awk 74 -> 89, make 75 -> 87, sed 74 -> 94, cpp 75 -> 91
+    (10 cases of its own), acctcom 70 -> 94, dc 84 -> 86, yacc 86 -> 89, tbl 85 -> 96, gld 82 -> 84. Left as they are: as 90, plzsys 95 (what no source
+    reaches: KNOWLEDGE.md), plzcg 73 (functions of the shared units that it never calls), dc (the memory full), vls, vnews, fse: no symbols in the build, so
+    their 74, 65, 70 count the whole curses library; compare/fse has 76 cases
+- order (owner 2026-12-20): B6 before B3; a full checkall has not run since B2a, the one of B6 covers it
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
 - [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
 - [x] B5 (2026-12-20: checkall of all corpora cold ALL OK; the list in front of B2, owner 2026-12-20) the emulator and the runner once more: what phase B has found, in one change (it makes every result of all corpora cold), each with a test
@@ -189,7 +196,7 @@ Phase B, the cases (against the shipped build):
   - [x] 6 (2026-12-20; `machine: pace SLEEP [ALARM]`: uucico 306 -> 80 s, cu 324 -> 22, remote 322 -> 24, getfile 66 -> 7) sleep and alarm in a time of their own: the corpora of uucico and cu wait 5 minutes each, the machine has nothing to do meanwhile (B1h)
   - [x] 7 (2026-12-20; case put-interrupted of cu) a typed interrupt character is seen only when a process reads the terminal (wanted for an interrupt while ~%put of cu sends) (B1h)
   - [x] 8 (2026-12-20) `signal:` comes only after the last operator line; wanted between them (B1h)
-- [ ] B6 the emulator and the runner, what B2 to B4 find (a change of either makes every result of all corpora cold: at the end, with one checkall)
+- [ ] B6 the emulator and the runner, what B2 to B4 find (a change of either makes every result of all corpora cold: at the end, with one checkall; owner 2026-12-20: before B3)
   - [ ] 1 `signal: SIG after SECONDS`: group_waiting (corpusrun.py) counts a zombie of the step as a process that runs: the signal comes only at the
     timeout (sdiff after its popen; the case types the interrupt character instead) (B2a)
   - [ ] 2 the i-node number of a root (/, and the mounted file systems) is 2 on WEGA: curdir of libPW (get %P%, prs :NP:) looks for it, under the emulator

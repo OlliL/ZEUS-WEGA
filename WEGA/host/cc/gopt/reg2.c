@@ -12,6 +12,23 @@ extern unsigned *regused;
 extern int bblockno, nnodes, ncolors;
 extern struct gnn *gnodes;
 
+/* a block that nothing reaches has no record; the original reads its vectors through the null pointer (host: all bits 0) */
+static struct brec *norec(struct brec *r)
+{
+	static struct brec none;
+	static int words;
+	int n = dfwords > lvwords ? dfwords : lvwords;
+
+	if (r != 0)
+		return r;
+	if (n >= words) {
+		words = n + 1;
+		none.f0 = none.f4 = none.f8 = none.fc = none.f10 = none.f14 = none.f18 = calloc(words, sizeof *none.f0);
+	}
+	none.w12 = none.callfnd = 0;
+	return &none;
+}
+
 /* the optimizer of the quads: the flow information, the loop information, the value numbering (name guessed) */
 void optimize(void)
 {
@@ -73,7 +90,7 @@ nextp:
 	for (p = lp->bls; p != 0; p = p->next) {
 		if (rdebug > 4)
 			printf("// setting callfnd in block %d\n", p->blk);
-		(blks[p->blk])->rec->callfnd = 1;
+		norec((blks[p->blk])->rec)->callfnd = 1;
 	}
 }
 
@@ -112,13 +129,13 @@ void assignreg(int flag)
 		if (q->op == QBBLOCK) {
 			bblockno = q->a.w0;
 			if (rdebug > 4) {
-				if ((blks[bblockno])->rec->w12)
+				if (norec((blks[bblockno])->rec)->w12)
 					printf("// block %d in loop\n", bblockno);
-				if ((blks[bblockno])->rec->callfnd)
+				if (norec((blks[bblockno])->rec)->callfnd)
 					printf("// call in loop\n");
 				printf("// assignreg:dfptr = %X, bblockno = %d\n", (unsigned)(uintptr_t)((q)->rec), bblockno);
 			}
-			dfptr = (q)->rec->f0;
+			dfptr = norec((q)->rec)->f0;
 			if (rdebug > 4) {
 				printf("// assignreg : quad =");
 				prquad(q);
@@ -185,7 +202,7 @@ void include(int flag, struct quad *q, struct quad *last)
 		return;
 	if (flag == 0 && q->c.w0 == CHAR)
 		return;
-	if ((blks[bblockno])->rec->w12 && (blks[bblockno])->rec->callfnd && q->c.b2 == OANAME) {
+	if (norec((blks[bblockno])->rec)->w12 && norec((blks[bblockno])->rec)->callfnd && q->c.b2 == OANAME) {
 		if (SFISGLOBAL(symtab[q->c.w4].sflags))
 			return;
 		if (symtab[q->c.w4].sclass == PARAM)
@@ -229,9 +246,9 @@ l59:
 				printf("// buildgraph : processing quad -\n");
 				prquad(q);
 			}
-			dfp = (q)->rec->f18;
+			dfp = norec((q)->rec)->f18;
 			prev = live;
-			live = (q)->rec->f4;
+			live = norec((q)->rec)->f4;
 			if (q->next->op != QLABEL && prev != 0)
 				orvec(live, prev, lvwords);
 			for (k = 0; k < dfwords; k++)
@@ -255,7 +272,7 @@ l59:
 				nd->cost = 700;
 			else
 				nd->cost = 0;
-			if ((blks[gnodes[i].blk])->rec->w12)
+			if (norec((blks[gnodes[i].blk])->rec)->w12)
 				++nd->cost;
 			i++;
 		}
@@ -532,7 +549,7 @@ void savecolors(void)
 				continue;
 			q = gnodes[i].q;
 			f = 0;
-			if ((blks[gnodes[i].blk])->rec->w12) {
+			if (norec((blks[gnodes[i].blk])->rec)->w12) {
 				if (rdebug > 2) {
 					prquad(q);
 					printf("before calling getheader, block = %d\n", gnodes[i].blk);
@@ -541,9 +558,9 @@ void savecolors(void)
 				blk = addpreheader(hdr, 1);
 				f = 1;
 			}
-			if (f && !notlive(q, (blks[blk])->rec->f0)) {
+			if (f && !notlive(q, norec((blks[blk])->rec)->f0)) {
 				if (rdebug > 4)
-					printf("// inloop = %x\n", (blks[gnodes[i].blk])->rec->w12);
+					printf("// inloop = %x\n", norec((blks[gnodes[i].blk])->rec)->w12);
 				r = findend(blk, &x1);
 				r = addreg(n->x12, q->c, x1, r);
 				r2 = findend(gnodes[i].blk, &x2);
@@ -685,7 +702,7 @@ void addsavequads(void)
 	for (b = 0; b < blkno; b++) {
 		if (blks[b] == 0)
 			continue;
-		if ((blks[b])->rec->w12)
+		if (norec((blks[b])->rec)->w12)
 			continue;
 		for (r = 1; r <= 11; r++) {
 			if (regused[b] & (1 << r)) {
@@ -946,12 +963,12 @@ int canshare(int a, int b)
 	q = gnodes[b].q;
 	ka = *srchdef(p, 2);
 	kb = *srchdef(q, 2);
-	if (tstlbit((blks[gnodes[a].blk])->rec->f18, kb) && !notlive(q, (blks[gnodes[a].blk])->rec->f4))
+	if (tstlbit(norec((blks[gnodes[a].blk])->rec)->f18, kb) && !notlive(q, norec((blks[gnodes[a].blk])->rec)->f4))
 		return 1;
-	if (tstlbit((blks[gnodes[b].blk])->rec->f18, ka) && !notlive(p, (blks[gnodes[b].blk])->rec->f4))
+	if (tstlbit(norec((blks[gnodes[b].blk])->rec)->f18, ka) && !notlive(p, norec((blks[gnodes[b].blk])->rec)->f4))
 		return 1;
 	for (k = 0; k < blkno; k++) {
-		if (blks[k] != 0 && !notlive(p, (blks[k])->rec->f4) && !notlive(q, (blks[k])->rec->f4))
+		if (blks[k] != 0 && !notlive(p, norec((blks[k])->rec)->f4) && !notlive(q, norec((blks[k])->rec)->f4))
 			return 1;
 	}
 	return 0;

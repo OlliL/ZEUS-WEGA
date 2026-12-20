@@ -1,4 +1,3 @@
-%define api.token.prefix {T_}
 %term NAME  2
 %term STRING  3
 %term ICON  4
@@ -513,7 +512,7 @@ statement:	   e   SM
 			{  register NODE *temp;
 			    idname = curftn;
 			    temp = buildtree( NAME, NIL, NIL );
-			    if( temp->in.type == TVOID ) uerror( "void function %s cannot return value", idname->sname );	/* (the offset of the name, not the name) */
+			    if( temp->in.type == TVOID ) uerror( "void function %s cannot return value", &ntab[STP(idname)->sname] );	/* /lib/cparse: the offset of the name, not the name */
 			    temp->in.type = DECREF( temp->in.type );
 			    temp = buildtree( RETURN, temp, $2 );
 			    /* now, we have the type of the RHS correct */

@@ -86,8 +86,10 @@ p2init(int argc, char **argv)
 					stfile = fopen(x, "r");
 					if (!stfile)
 						printf("// error in opening symbol table file %s\n", argv[i - 1]);
-					stg = rd32(stfile);
-					stpos = ftell(stfile);
+					else {
+						stg = rd32(stfile);
+						stpos = ftell(stfile);
+					}
 					x = strcpy(buf, argv[i]);
 					x = strcat(x, ".D");
 					dfile = fopen(x, "r");
@@ -356,7 +358,7 @@ reread:
 		}
 	}
 	/* EOF */
-	while ((ch = getc(dfile)) != -1) {
+	while (dfile != 0 && (ch = getc(dfile)) != -1) {
 		ungetc(ch, dfile);
 		rddata();
 	}

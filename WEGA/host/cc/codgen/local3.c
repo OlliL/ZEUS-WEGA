@@ -739,7 +739,7 @@ zzzcode(NODE *p, char c)
 		expand(p, FOREFF, "\tld\tA1,AL\n\tand\tA1,#N\n");
 		if (p->in.right->tn.lval) {
 			expand(p, FOREFF, "\tor\tA1,");
-			printf("#%d\n", ((int)p->in.right->tn.lval & ~(int)((unsigned)-1 << fldsz)) << fldshf);
+			printf("#%d\n", (int16_t)(((int)p->in.right->tn.lval & ~(int)((unsigned)-1 << fldsz)) << fldshf));	/* an int of WEGA */
 		}
 		expand(p, FOREFF, "\tld\tAL,A1\n");
 		return;

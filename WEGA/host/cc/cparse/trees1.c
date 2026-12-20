@@ -1276,7 +1276,7 @@ NODE *doszof(NODE *p)
 	int i;
 
 	/* whatever is the meaning of this if it is a bitfield? */
-	i = tsize( p->in.type, p->fn.cdim, p->fn.csiz )/SZCHAR;
+	i = (int16_t) (tsize( p->in.type, p->fn.cdim, p->fn.csiz )/SZCHAR);
 
 	tfree(p);
 	if( i == 0 ) werror( "sizeof returns 0" );

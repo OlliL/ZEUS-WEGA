@@ -278,6 +278,7 @@ void lxtitle(void)
 		lxget( ' ', LEXWS );
 		if( (c=getchar()) != '\n' ){
 			for( cp=ftitle; c!='\n'; c=getchar(),++cp ){
+				if( cp >= &ftitle[99] ) --cp;	/* the original writes on behind ftitle */
 				*cp = c;
 				}
 			*cp = '\0';

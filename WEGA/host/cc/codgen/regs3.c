@@ -863,7 +863,7 @@ rcmd(int a, int b, int type)
 		regvar[i].rreg = r = a + 19;
 		regvar[i].rtype = type;
 		saved = regvar[i].rcls;
-		regvar[i].rcls = s->sclass;
+		regvar[i].rcls = s ? s->sclass : 0;	/* a temporary: the original reads address 0 */
 		if (b > 0)
 			s->sbyte5 = r;
 		if (r - 1 < maxreg)
@@ -875,7 +875,7 @@ rcmd(int a, int b, int type)
 		regvar[a].rreg = r = a + 7;
 		regvar[a].rtype = type;
 		saved = regvar[a].rcls;
-		regvar[a].rcls = s->sclass;
+		regvar[a].rcls = s ? s->sclass : 0;	/* a temporary: the original reads address 0 */
 		if (b > 0)
 			s->sbyte5 = r;
 		if (r - 1 < minreg)

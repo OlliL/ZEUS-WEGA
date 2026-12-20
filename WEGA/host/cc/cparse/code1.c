@@ -90,6 +90,10 @@ void openfiles(int argc, char *argv[])
 			setvbuf( sfile, sbuf, _IOFBF, BUFSZ );
 			}
 		}
+	if( outfile == NULL ){	/* no -E: the original fails at its first output */
+		fprintf( stderr, "system call error: Error 0\n" );
+		dexit( 64 );
+		}
 	}
 
 void fnfile(char *s)
