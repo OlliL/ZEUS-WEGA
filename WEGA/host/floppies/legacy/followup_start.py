@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""followup_start.py - the follow-up script of the first release (increment 190) for the start disk: builds it with mkstart.py
+"""followup_start.py - the follow-up script of the first release (increment 180) for the start disk: builds it with mkstart.py
 and the layout of the original WEGA 3.1 start disk (legacy/start), so that the image is byte for byte the original.
 
   followup_start.py --out OUTDIR [--convert cqm,td0] [--dskconv PATH] [--compare w31start.cqm|w31start.raw]

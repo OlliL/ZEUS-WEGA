@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""followup.py - the follow-up script of the first release (increment 190): builds the floppies with mkfloppies.py and the
+"""followup.py - the follow-up script of the first release (increment 180): builds the floppies with mkfloppies.py and the
 layout of the original WEGA 3.1 floppies (the tables in this directory), so that the images are byte for byte the originals.
 
   followup.py --tree PREFIX --floppies DIR --pack PACK --out OUTDIR [--only root1,...] [--compare IMAGES_DIR]
