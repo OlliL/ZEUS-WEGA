@@ -64,6 +64,9 @@ FIXED = [
     '-bt 0x1000 -bd 0x3000 -bb 0x5000 -o t /lib/crt0.o a.o b.o u.o -lc', '-bt 0x1000 -bd 0x2000 -o t /lib/crt0.o a.o b.o u.o -lc',
     '-b 0x2000 -bt 0x1000 -o t d.o', '-t 0x2000 -o t d.o', '-o t d.o f.o', '-o t', '-e start -o t d.o', '-Q', '-bx 0x100 d.o',
     '-b 0x100 -b 0x200 -o t d.o', '-o t nofile.o', '-o t u.c', '-o t d.o -lnolib',
+    '-t abc -o t d.o', '-t 0x -o t d.o', '-t 5z -o t d.o', '-t 07000 -o t d.o', '-t 4096 -o t d.o', '-bt 0x123 -o t d.o', '-bd 0x8123 -o t d.o',
+    '-t', '-bt', '-e', '-u', '-o', '-l', '-o t d.o -l', '-r -o t', '-o t -x', '-s -r -o t d.o', '-o /nodir/t d.o', '-M -o t d.o', '-z -o t d.o',
+    '-o t d.o d.o', '-o t a.o', '-u _nosuch -o t d.o', '-e nosuch -o t d.o', '-bt 0x100 -bd 0x200 -bb 0x300 -o t d.o',
 ]
 
 

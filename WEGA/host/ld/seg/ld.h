@@ -233,6 +233,7 @@ extern char *rlbuf;
 extern struct symbol *p_edata;
 extern int16_t infil;
 extern int16_t np2seg;
+extern struct p2seg nullseg;
 extern struct p2seg *dsplseg;
 extern struct p2seg *bsplseg;
 extern int16_t unused15d8;

@@ -30,6 +30,7 @@ void scan_m_opt(char *s, int16_t *ip, int argc)
 	int16_t v;
 	int16_t w = 0;
 	char *q;
+	int val;
 
 	if (s[1] <= '9' && s[1] >= '0') {
 		type = 'a';
@@ -109,8 +110,9 @@ void scan_m_opt(char *s, int16_t *ip, int argc)
 			}
 		}
 		if (s[k] != 0) {
-			if (sscanf(s + k, fmt, &secorg[v][w]) != 1)
+			if (scan_addr(s + k, fmt, &val) != 1)
 				error(2, "-%s: bad offset", s);
+			secorg[v][w] = (uint16_t)val;
 		}
 	} else if (s[k] != 0)
 		error(2, "-%s: usage error", s);
@@ -121,7 +123,7 @@ void scan_m_opt(char *s, int16_t *ip, int argc)
 		curarg++;
 		p = *curarg;
 		(*ip)++;
-		while (p[0] != '+') {
+		while (p && p[0] != '+') {	/* the null pointer behind the arguments */
 			if (*ip >= argc)
 				break;
 			q = strrchr(p, '/');
@@ -134,7 +136,7 @@ void scan_m_opt(char *s, int16_t *ip, int argc)
 			curarg++;
 			p = *curarg;
 		}
-		if (*ip == argc)
+		if (*ip == argc || p == 0)
 			error(2, "no closing + for M file list");
 		(*ip)++;
 		curarg++;

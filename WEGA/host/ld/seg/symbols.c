@@ -324,6 +324,19 @@ void symreloc(void)
 		cursym.stype = 0x21;
 }
 
+/* name_piece: 14 bytes of a long name at q; its last piece reaches into the next symbol, whose value stands there with the high byte first */
+static void name_piece(uint8_t *r, char *q, struct symbol *b)
+{
+	struct symbol *next = b == &cursym ? 0 : b + 1 + ((b->sname[0] & 0x7f) + 7) / 16;
+	uint8_t val[4];
+	int16_t i;
+
+	if (next)	/* not for the name being read (curbuf), which no symbol follows */
+		wr32(val, (uint32_t)next->svalue);
+	for (i = 0; i < 14; i++, q++)
+		r[i] = next && q >= (char *)next && q < (char *)next + 4 ? val[q - (char *)next] : *q;
+}
+
 /* put_sym: write one symbol to the symbol output (0x6e1a..0x6efe of /bin/sld) */
 int16_t put_sym(struct buf *a, struct symbol *b)
 {
@@ -347,7 +360,8 @@ int16_t put_sym(struct buf *a, struct symbol *b)
 		cnt = (b->sname[0] & 0x7f) - 8;
 		k = 1;
 		while (cnt > 0) {
-			mput(a, q, 14);
+			name_piece(r, q, b);
+			mput(a, r, 14);
 			nwsym++;
 			q += 14;
 			k++;

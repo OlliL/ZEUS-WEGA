@@ -85,8 +85,10 @@ int16_t nsymf;
 char sparef314[12];
 int16_t dsplf;
 int16_t bsplf;
-struct p2seg *dsplseg;
-struct p2seg *bsplseg;
+/* a segment for what the original writes through a null pointer (place_sec behind a split of the other section) */
+struct p2seg nullseg;
+struct p2seg *dsplseg = &nullseg;
+struct p2seg *bsplseg = &nullseg;
 int16_t nblk;
 struct p2seg *p2head;
 struct reslist reslist[128];

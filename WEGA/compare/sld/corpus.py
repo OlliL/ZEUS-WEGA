@@ -1,4 +1,4 @@
-"""Corpus of sld (host/recon/corpusrun.py): the fixed and random command lines of fixtures.py on the segmented test objects
+"""Corpus of sld (host/recon/corpusrun.py): the fixed and random command lines of fixtures.py (SOPTS: every option with its errors) on the segmented test objects
 (made once by the original scc and cas; with the kernel objects of usr/sys when the tree has them); the original against the
 shipped build and the host build. The settings of the reconstruction tools stay in progcfg.py."""
 import glob
@@ -14,6 +14,7 @@ NAME = 'sld'
 ORIG = 'bin/sld'
 PROG = 'sld'
 CANDIDATES = {'wega': 'src/cmd/sld/sld', 'host': 'host/ld/sld'}
+NATIVE_NA = ['u*']	# what the original leaves undefined (fixtures.py SUNDEF)
 ROOT_FILES = ['lib/scrt0.o', 'lib/slibc.a']
 PREP_FILES = ['bin/scc', 'bin/cas', 'lib/cpp', 'lib/scparse', 'lib/scodgen', 'lib/spopt', 'usr/include', 'usr/sys']
 
@@ -38,3 +39,9 @@ def generate(g):
             text += 'expect: exit 0\nexpect: file t contains _main\n'
         yield g.case(None, prepare, text, name='%s%03d' % ('f' if i < nfixed else 'r', i), sources=sources(),
                      prep_files=PREP_FILES)
+    for i in range(0, len(fx.SOPTS), 6):	# six command lines a case, the output of each under a name of its own
+        text = ''.join('step: sld %s\nhost: test ! -f t || mv t t%d; test ! -f a.out || mv a.out a.out%d\n' % (l, k, k) for k, l in enumerate(fx.SOPTS[i:i + 6]))
+        yield g.case(None, prepare, text, name='o%03d' % (i // 6), sources=sources(), prep_files=PREP_FILES)
+    for k, l in enumerate(fx.SUNDEF):
+        yield g.case(None, prepare, 'step: sld %s\nhost: test ! -f t || wc -c < t; test ! -f t || head -c 24 t | od -b; rm -f t\n' % l, name='u%03d' % k,
+                     sources=sources(), prep_files=PREP_FILES)

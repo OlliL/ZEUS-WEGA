@@ -363,7 +363,7 @@ int16_t read_words(char *name)
 			inword++;
 			*p = 0;
 			p++;
-			if (p > libname)
+			if (p > cmdbuf + 10000)	/* libname in the original, which follows cmdbuf */
 				error(2, "Command file arguments too long");
 			idx++;
 			if (idx > 2000)
@@ -374,7 +374,7 @@ int16_t read_words(char *name)
 		inword = 0;
 		*p = c;
 		p++;
-		if (p > libname)
+		if (p > cmdbuf + 10000)	/* libname in the original, which follows cmdbuf */
 			error(2, "Command file arguments too long");
 	}
 	}
@@ -382,6 +382,20 @@ int16_t read_words(char *name)
 	cmdac = idx;
 	close(fd);
 	return 0;
+}
+
+/* scan_addr: sscanf with "%o%c", "%d%c" or "%x%c" as the libc of WEGA: 1 for a number alone; a text without a digit is the number 0 too */
+int16_t scan_addr(char *u, char *fmt, int *val)
+{
+	char junk;
+	int n;
+
+	n = sscanf(u, fmt, val, &junk);
+	if (n == 0) {
+		*val = 0;
+		return 1;
+	}
+	return n;
 }
 
 /* reg_sect_addr: read the address of a section option (-t, -d, -b) and check it (0x1070..0x11ea of /bin/sld) */
@@ -392,7 +406,6 @@ int16_t reg_sect_addr(char *s, char *t)
 	register char *u;
 	char *fmt;
 	int val;
-	char junk;
 
 	secspec++;
 	switch (*(s + 1)) {
@@ -426,7 +439,7 @@ int16_t reg_sect_addr(char *s, char *t)
 		u += 2;
 		fmt = "%x%c";
 	}
-	if (sscanf(u, fmt, &val, &junk) != 1)
+	if (scan_addr(u, fmt, &val) != 1)
 		error(2, "-%.2s %s: bad address", s, t);
 	secorg[g][k] = (uint16_t)val;	/* the conversion stores into a 16 bit int */
 	if (k == 0)
@@ -733,8 +746,8 @@ void place_sec(struct p2seg *p, int16_t k)
 	int16_t b;
 	int16_t c;
 
-	bsplseg = 0;
-	dsplseg = 0;
+	bsplseg = &nullseg;
+	dsplseg = &nullseg;
 	a = p->s_code;
 	b = p->s_data;
 	c = p->s_bss;
@@ -942,7 +955,8 @@ void setupout(void)
 	if (swapflg)
 		ld_swab(hdr, hdr, 0x18);
 	mput(&toutb, hdr, 0x18);
-	mput(&toutb, arr, n << 4);
+	if (n)	/* the original writes 128 KB of its stack behind the header of a program without segments */
+		mput(&toutb, arr, n << 4);
 }
 
 /* tcreat: create a temporary or output file (0x22a4..0x2346 of /bin/sld) */
@@ -1379,7 +1393,7 @@ void copy(struct buf *buf)
 /* high_byte: return x >> 8; internal error if the low byte of x is not 0 (0x2e4c..0x2e76 of /bin/sld) */
 int16_t high_byte(int16_t x)
 {
-	if ((x & 0xff00) != x)
+	if ((x & 0xff) != 0)
 		error(2, "internal error - mkchar");
 	return ((uint16_t)x >> 8) & 0xff;
 }

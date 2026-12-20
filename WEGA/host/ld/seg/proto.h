@@ -13,6 +13,7 @@ int16_t delexit(void);
 void init_signals(void);
 void scan_options(int argc, char **argv);
 int16_t read_words(char *name);
+int16_t scan_addr(char *u, char *fmt, int *val);
 int16_t reg_sect_addr(char *s, char *t);
 void endload(int argc, char **argv);
 void load1arg(char *p);

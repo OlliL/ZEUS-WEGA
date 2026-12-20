@@ -276,6 +276,20 @@ test:
 	endload(argc, argv);
 }
 
+/* scan_addr: sscanf with "%o%c", "%d%c" or "%x%c" as the libc of WEGA: 1 for a number alone; a text without a digit is the number 0 too */
+int16_t scan_addr(char *u, char *fmt, int *val)
+{
+	char junk;
+	int n;
+
+	n = sscanf(u, fmt, val, &junk);
+	if (n == 0) {
+		*val = 0;
+		return 1;
+	}
+	return n;
+}
+
 /* reg_sect_addr: read the address of a section option (-t, -d, -b with the selector t, d, b or none) into secorg; 1
    when a selector was given (sld reg_sect_addr; 0x0370..0x045e of /bin/ld) */
 int16_t reg_sect_addr(char *s, char *t)
@@ -284,7 +298,6 @@ int16_t reg_sect_addr(char *s, char *t)
 	char *fmt;
 	register char *u;
 	int val;
-	char junk;
 
 	secspec++;
 	switch (*(s + 1)) {
@@ -314,7 +327,7 @@ int16_t reg_sect_addr(char *s, char *t)
 		u += 2;
 		fmt = "%x%c";
 	}
-	if (sscanf(u, fmt, &val, &junk) != 1)
+	if (scan_addr(u, fmt, &val) != 1)
 		error(2, "-%.2s %s: bad address", s, t);
 	secorg[k] = (int16_t)val;	/* the conversion stores into a 16 bit int */
 	if (k == 0)

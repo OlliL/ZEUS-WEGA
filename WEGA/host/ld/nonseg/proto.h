@@ -1,5 +1,6 @@
 void delexit(void) __attribute__((noreturn));
 int main(int argc, char **argv);
+int16_t scan_addr(char *u, char *fmt, int *val);
 int16_t reg_sect_addr(char *s, char *t);
 int16_t endload(int16_t argc, char **argv);
 void record(int16_t c, char *nam);

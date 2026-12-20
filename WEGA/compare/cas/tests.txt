@@ -7146,7 +7146,7 @@ lab:	ld r1,lab
 step: sh -c 'cas -u < a.s'
 step: sh -c 'cas -u -l -t -m -r -i < a.s; ls *.out; cat list.out'
 step: sh -c 'cas -u -v -o x.o < a.s'
-step: sh -c 'cas -^ -u < a.s'
+step: cas -^ -u a.s
 step: cas -q a.s
 step: cas -
 step: cas nofile.s
