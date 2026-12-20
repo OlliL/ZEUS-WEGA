@@ -11,6 +11,8 @@ NAME = 'error'
 ORIG = 'usr/bin/error'
 PROG = 'error'
 CANDIDATES = {'wega': 'src/cmd/error/error'}
+ROOT_WRITES = ['bin/']	# the cases without editors
+INSTALLED = True	# called from a shell
 TIMEOUT = 60
 
 

@@ -189,3 +189,340 @@ expect: exit 3
 step: error nosuch
 expect: output contains 'error: nosuch: No such file or directory for reading errors.'
 expect: exit 4
+
+== machine tty
+-- case
+machine: console tty
+machine: time 600000000
+machine: pids
+machine: user 0 0
+
+== onelong
+# src onelong: lines of one word: Assembler:, Undefined: (then every word is a name), FILE:, others
+-- errs
+a.c:
+ "a.c", line 2: after a file name
+Assembler:
+ "b.s", line 3: an error of as
+xx:
+alone
+Undefined:
+_foo
+_bar
+two words
+_baz
+-- a.c
+int a;
+int b;
+int c;
+-- case
+step: error -n -S -s errs
+
+== ccom
+# src ccom: the form "x.c", line 3: (unquote takes the quotes of a line that begins with one, so a blank is in front)
+-- errs
+ "x.c", line 3: warning: unused
+ "x.c", line 1: syntax error
+ "x.c", line y: no number
+ "x.c", lane 1: no line
+ "x.c, line 1: no quote
+ "x.c" line 1: no comma
+ "x.c", line 1 no colon
+-- x.c
+int a;
+int b;
+int c;
+-- case
+step: error -S -s errs
+step: cat x.c
+
+== cpp-2
+# src cpp: FILE: LINE: text; FILE:LINE: with a word that is no number
+-- errs
+x.c: 2: undefined control
+x.c: 3 no colon
+x.c: a3: no number
+x:y:3: two names
+-- x.c
+int a;
+int b;
+-- case
+step: error -S -s errs
+step: cat x.c
+
+== lint-2
+# src lint0 .. lint3, discardit: every form, the lint libraries, ignored functions, "returns value which is", "value is used, but"
+-- errs
+x.c(2): warning: bar, unused
+x.c(x): no number
+x.c(2) no colon
+f value declared inconsistently	x.c(1)  ::  /usr/lib/llib-lc(5)
+f value declared inconsistently	x.c(1)  ::  nothing
+g, arg. 1 used inconsistently	x.c(1)  ::  y.c(2)
+g defined( y.c(3) ), but never used
+h defined( y.c ), but never used
+foo returns value which is sometimes ignored
+bar returns value which is always ignored
+abc value is used, but none returned
+/usr/lib/llib-port(3): warning: x
+llib-lc(3): warning: y
+-- ign
+zzz
+foo
+abc
+baz
+gnu
+-- x.c
+int a;
+int b;
+-- y.c
+int a;
+int b;
+int c;
+-- case
+step: error -S -s -I ign errs
+step: error -n -S -s -I nosuch errs
+step: error -n -S -s -I
+stdin: errs
+step: cat x.c y.c
+
+== ignore-home
+# src getignored: without -I the file .errorrc of the home directory
+-- errs
+x.c(2): warning: bar unused
+x.c(2): warning: foo unused
+-- L/.errorrc
+bar
+-- case
+machine: use tty
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: error -n -S -s errs
+
+== ignore-nobody
+# src getignored: a user without an entry in /etc/passwd
+-- errs
+x.c(2): warning: bar unused
+-- case
+machine: use tty
+machine: user 77 1
+step: error -n -S -s errs
+
+== f77-make
+# src f77, make: the third form, the other message of make
+-- errs
+Compiler error line 4 of x.f: what
+Compiler error line 4 of x.f what
+Error in line 4 of x.f: what
+target not remade because of errors
+*** Error code 2
+-- x.f
+      a=1
+      b=2
+      c=3
+      d=4
+-- case
+step: error -S -s errs
+step: cat x.f
+
+== pascal
+# src pi: -p FILE: the messages of the Pascal translator
+-- errs
+Mon Jan 12 10:20 1983  t.p:
+Mon Foo 12 10:20 1983  t.p:
+In program main:
+In package main:
+     3     x := 1
+E 3 - undefined variable
+w 4 - unused
+e 4x - no number
+w - x undefined on line 5
+w - a undefined on lines 2 3
+w - b improperly used on line 4
+w - b improperly used on lines 4 5
+w - something in the header
+In procedure sub:
+w - something else
+... more of it
+End matched with begin on 6
+Inserted keyword end matching begin on line 7
+Mutiply defined label in case, line 3 and 4
+Goto 3 from line 8 is into a structured statement
+not known at all
+-- t.p
+program main;
+begin
+end.
+1
+2
+3
+4
+5
+6
+-- u.p
+program u;
+-- case
+step: error -p u.p -S -s errs
+step: cat t.p u.p
+step: error -p
+
+== pascal-mark
+# src pi: the condition (*wordv[1] == 'e' || *wordv[1] == 'E') && piptr(wordv[2]), and the same before "-": behind the first comparison the
+# old cc (ccv1) has wordv[1] in the register where the rest takes wordv: "e -----^---" and "E - ..." are not known. The shipped build is right
+-- errs
+     3     x := 1
+e -------------^--- Inserted ';'
+-- case
+step: error -p u.p -n -S errs
+fixed: output 'Error 0, (non specific error) [unknown], text = "e -------------^--- Inserted '"'"';'"'"'"\n' 'Error 0, (true error) [pi], text = "u.p 3 pascal errortype e %%%\n -------|--- Inserted '"'"';'"'"'"\n'
+fixed: output '\n\t1 non specific errors follow:\n[unknown] e -------------^--- Inserted '"'"';'"'"'\n' '1 files contain errors: "u.p" (1)\n\nFile "u.p" has 1 total error messages.\n\t1 of these errors can be inserted into the file.\n[pi] u.p 3 pascal errortype e %%%\n -------|--- Inserted '"'"';'"'"'\n'
+
+== numbers
+# src erroradd: the second word is no number; a line above the end of the file, line 0
+-- errs
+x.c:99: far behind the end
+x.c:0: in front
+x.c:: nothing
+-- x.c
+int a;
+-- case
+step: error errs
+step: cat x.c
+
+== queries
+# src inquire, touchfiles: -q: the preview, the question for each file; another answer than y or n
+-- errs
+x.c:2: first
+x.c:1: second
+y.c:1: of y
+w.c:1: of w
+z.c:1: no file
+-- x.c
+int a;
+int b;
+-- y.c
+int y;
+-- w.c
+int w;
+-- k
+n
+y
+maybe
+y
+Y
+
+y
+N
+no
+y
+-- case
+machine: use tty
+step: error -q errs
+stdin: k
+step: cat x.c y.c w.c
+
+== edit
+# src main, try: -v: the editor on the files that were touched (vi, here ed under that name); -q asks before
+-- errs
+x.c:2: first
+y.c:1: of y
+-- x.c
+int a;
+int b;
+-- y.c
+int y;
+-- k
+q
+-- k2
+n
+y
+n
+y
+n
+-- case
+machine: use tty
+step: cp /bin/echo /bin/vi
+step: error -v errs
+stdin: k
+step: error -q -v errs
+stdin: k2
+step: cat x.c y.c
+
+== no-editor
+# src main, try: no vi, no ex, no ed
+-- errs
+x.c:1: first
+-- x.c
+int a;
+-- case
+machine: use tty
+step: rm -f /bin/vi /bin/ex /bin/ed
+step: sh -c 'error -v errs; exit 0'
+
+== interrupt
+# src onintr: the question: go on; the end
+-- x.c
+int a;
+-- case
+machine: use tty
+step: error -s
+operator: type 'x.c:1: a message\n'
+signal: INT after 1
+operator: at 'continue?' type 'y\n'
+operator: type 'x.c:1: another\n\004'
+step: error -s
+signal: INT after 1
+operator: at 'continue?' type 'n\n'
+
+== suffixes
+# src oktotouch: lists of suffixes, *, a name without a suffix, -t without a list
+-- errs
+a.c:1: 1
+a.cx:1: 2
+a.h:1: 3
+b:1: 4
+a.l:1: 5
+-- a.c
+a
+-- a.cx
+b
+-- a.h
+c
+-- b
+d
+-- a.l
+e
+-- case
+step: error -t .y.c*.h errs
+step: error -t .l.hx errs
+step: error -t '*' errs
+step: error -t .c.
+step: error -t
+stdin: errs
+
+== cannot-touch
+# src probethisfile, edit: a file that cannot be written, is not readable, a directory without the right to write
+-- errs
+a.c:1: 1
+b.c:1: 2
+d/c.c:1: 3
+-- a.c
+a
+-- b.c
+b
+-- d/c.c
+c
+-- case
+machine: use tty
+machine: user 100 10
+host: chmod 444 a.c; chmod 200 b.c; chmod 555 d
+step: error errs
+host: chmod 644 b.c; chmod 755 d; ls; cat d/c.c
+
+== empty
+# src: no line at all, blank lines
+-- errs
+-- case
+host: printf '\n   \n' > e2
+step: error -s errs
+step: error -s e2
+step: error -S -s e2

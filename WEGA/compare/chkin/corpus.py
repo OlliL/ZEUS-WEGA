@@ -16,6 +16,7 @@ NAME = 'chkin'
 ORIG = 'bin/chkin'
 PROG = 'chkin'
 CANDIDATES = {'wega': 'src/cmd/zsc/chkin'}
+ROOT_WRITES = ['bin/diff']	# the case no-diff
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 10
 

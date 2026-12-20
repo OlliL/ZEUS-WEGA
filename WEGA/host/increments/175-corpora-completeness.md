@@ -158,7 +158,9 @@ Phase B, the cases (against the shipped build):
   - [x] B2b (2026-12-20) SCCS, with the modules of comobj.a: prs 52 -> 79, get 56 -> 90, admin 60 -> 90, comb 60 -> 80, unget 62 -> 75, delta 64 -> 90,
     rmchg 64 -> 87. Not reached: functions of the shared modules a program never calls; fork that fails; %P%, :PN: (B6, 2). Found: null deltas of the
     shipped delta damaged the s-file (the value of sprintf; fixed, -DSHIPPED); the cause of the two-letter keywords of prs; three more rows
-  - [ ] B2c error 62, doscp 58, dosmkdir 61, uimage 65, fsdb 68, chkin 69
+  - [x] B2c (2026-12-20) error 62 -> 89, doscp 58 -> 92, uimage 65 -> 96, fsdb 68 -> 91, chkin 69 -> 94; dosmkdir stays at 61: the rest is dosin, dosdel,
+    fatdel, putde of the shared modules, never called (96 without them). Not reached besides: ri, qpersperdexplode of error (never called), the branches
+    of pi behind the faulty code; write errors of a floppy. Found: the old cc spoils two conditions of error's pi; a full DCP disk (B6, 3)
   - [ ] B2d ed 60, ex 57 (8236 instructions not reached)
   - [ ] B2e csh 59 (4970), sh 71 (1768)
   - [ ] B2f lint1 52 (4963), cas 68 (3364), sld 68 (2492)
@@ -185,6 +187,8 @@ Phase B, the cases (against the shipped build):
     timeout (sdiff after its popen; the case types the interrupt character instead) (B2a)
   - [ ] 2 the i-node number of a root (/, and the mounted file systems) is 2 on WEGA: curdir of libPW (get %P%, prs :NP:) looks for it, under the emulator
     it fails ("curdir failed"); then cases of both (B2b)
+  - [ ] 3 the image of a floppy drive has no end: a write behind the last block makes the image longer (doscp on a full disk writes into cluster 65533,
+    64 MB); the drive gives an error there; then the case of doscp with a full disk (B2c)
 
 ## Missing features (the list of step 3)
 

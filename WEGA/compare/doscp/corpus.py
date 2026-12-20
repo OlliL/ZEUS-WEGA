@@ -14,6 +14,7 @@ NAME = 'doscp'
 ORIG = 'usr/bin/doscp'
 PROG = 'doscp'
 CANDIDATES = {'wega': 'src/cmd/doscopy/1.1/doscp'}
+ROOT_WRITES = ['etc/default/dos']	# the case letters
 TIMEOUT = 60
 TOUCH = "host: find . -type f -exec touch -d '1989-01-05 05:39:00 UTC' {} +"	# doscp takes the time of the WEGA file
 PRE = ['machine: time 600000000', 'machine: console', 'machine: drive 1 d1', 'machine: ud', TOUCH,
