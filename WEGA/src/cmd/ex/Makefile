@@ -3,7 +3,7 @@
 #
 # The build follows vi.mk of Plexus, with WEGA's step between the compiler and cas (shrink.sh: the jp stub tables and the @fp
 # operands). For each source, in the order of the objects: mkstr takes the strings of the error messages out (into
-# ex2.13strings, made first over all sources, so the offsets are those of one run in this order), the preprocessed source
+# ex2.13strings, made first over all sources, so the offsets are those of one run in this order), the preprocessed source (zNAME.c)
 # goes through xstr (the shared strings, collected in the file strings, in this order): the files yNAME.c (target texts). Each of them is
 # compiled by its own rule: the compiler writes yNAME.s, shrink.sh changes it, the old cas makes the object (ccv0a -c: the driver runs /lib/old/cas, D17 of host/OLDCC.md; the call and
 # jump forms of /bin/ex need it). The compiler is v0a (ccv0a: v0 with OLD_D3AW, host/OLDCC.md); the libraries
@@ -44,6 +44,9 @@ CFILES = ex.c ex_addr.c ex_cmds.c ex_cmds2.c ex_cmdsub.c ex_data.c ex_get.c ex_i
 	ex_temp.c ex_tty.c ex_unix.c ex_v.c ex_vadj.c ex_vget.c ex_vmain.c ex_voper.c ex_vops.c ex_vops2.c ex_vops3.c ex_vput.c ex_vwind.c printf.c
 OBJS = ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o ex_set.o ex_subr.o \
 	ex_temp.o ex_tty.o ex_unix.o ex_v.o ex_vadj.o ex_vget.o ex_vmain.o ex_voper.o ex_vops.o ex_vops2.o ex_vops3.o ex_vput.o ex_vwind.o printf.o
+ZFILES = zex.c zex_addr.c zex_cmds.c zex_cmds2.c zex_cmdsub.c zex_data.c zex_get.c zex_io.c zex_put.c zex_re.c zex_set.c zex_subr.c \
+	zex_temp.c zex_tty.c zex_unix.c zex_v.c zex_vadj.c zex_vget.c zex_vmain.c zex_voper.c zex_vops.c zex_vops2.c zex_vops3.c zex_vput.c \
+	zex_vwind.c zprintf.c
 HFILES = ex.h ex_argv.h ex_re.h ex_temp.h ex_tty.h ex_tune.h ex_vars.h ex_vis.h
 
 all: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
@@ -60,16 +63,145 @@ ex$(VERSION)strings: mkstr $(CFILES)
 	for f in $(SRCS) ; do $(RUN) ./mkstr - ex$(VERSION)strings x $$f.c || exit 1 ; done
 	rm -f xex.c xex_addr.c xex_cmds.c xex_cmds2.c xex_cmdsub.c xex_data.c xex_get.c xex_io.c xex_put.c xex_re.c xex_set.c xex_subr.c xex_temp.c xex_tty.c xex_unix.c xex_v.c xex_vadj.c xex_vget.c xex_vmain.c xex_voper.c xex_vops.c xex_vops2.c xex_vops3.c xex_vput.c xex_vwind.c xprintf.c
 
-# the texts of all sources in one run: xstr numbers the strings in the order it sees them. yNAME.c is what is compiled; one that comes
-# out as before keeps its time, so only the modules that have changed are compiled again
-texts: mkstr xstr ex$(VERSION)strings $(CFILES) $(HFILES)
+# zNAME.c: the source without its messages (mkstr: all of them stand in ex2.13strings already) and through the preprocessor
+zex.c: ex.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex.c > xex.i
+	mv xex.i zex.c ; rm -f xex.c
+
+zex_addr.c: ex_addr.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_addr.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_addr.c > xex_addr.i
+	mv xex_addr.i zex_addr.c ; rm -f xex_addr.c
+
+zex_cmds.c: ex_cmds.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_cmds.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_cmds.c > xex_cmds.i
+	mv xex_cmds.i zex_cmds.c ; rm -f xex_cmds.c
+
+zex_cmds2.c: ex_cmds2.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_cmds2.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_cmds2.c > xex_cmds2.i
+	mv xex_cmds2.i zex_cmds2.c ; rm -f xex_cmds2.c
+
+zex_cmdsub.c: ex_cmdsub.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_cmdsub.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_cmdsub.c > xex_cmdsub.i
+	mv xex_cmdsub.i zex_cmdsub.c ; rm -f xex_cmdsub.c
+
+zex_data.c: ex_data.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_data.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_data.c > xex_data.i
+	mv xex_data.i zex_data.c ; rm -f xex_data.c
+
+zex_get.c: ex_get.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_get.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_get.c > xex_get.i
+	mv xex_get.i zex_get.c ; rm -f xex_get.c
+
+zex_io.c: ex_io.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_io.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_io.c > xex_io.i
+	mv xex_io.i zex_io.c ; rm -f xex_io.c
+
+zex_put.c: ex_put.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_put.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_put.c > xex_put.i
+	mv xex_put.i zex_put.c ; rm -f xex_put.c
+
+zex_re.c: ex_re.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_re.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_re.c > xex_re.i
+	mv xex_re.i zex_re.c ; rm -f xex_re.c
+
+zex_set.c: ex_set.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_set.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_set.c > xex_set.i
+	mv xex_set.i zex_set.c ; rm -f xex_set.c
+
+zex_subr.c: ex_subr.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_subr.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_subr.c > xex_subr.i
+	mv xex_subr.i zex_subr.c ; rm -f xex_subr.c
+
+zex_temp.c: ex_temp.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_temp.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_temp.c > xex_temp.i
+	mv xex_temp.i zex_temp.c ; rm -f xex_temp.c
+
+zex_tty.c: ex_tty.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_tty.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_tty.c > xex_tty.i
+	mv xex_tty.i zex_tty.c ; rm -f xex_tty.c
+
+zex_unix.c: ex_unix.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_unix.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_unix.c > xex_unix.i
+	mv xex_unix.i zex_unix.c ; rm -f xex_unix.c
+
+zex_v.c: ex_v.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_v.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_v.c > xex_v.i
+	mv xex_v.i zex_v.c ; rm -f xex_v.c
+
+zex_vadj.c: ex_vadj.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vadj.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vadj.c > xex_vadj.i
+	mv xex_vadj.i zex_vadj.c ; rm -f xex_vadj.c
+
+zex_vget.c: ex_vget.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vget.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vget.c > xex_vget.i
+	mv xex_vget.i zex_vget.c ; rm -f xex_vget.c
+
+zex_vmain.c: ex_vmain.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vmain.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vmain.c > xex_vmain.i
+	mv xex_vmain.i zex_vmain.c ; rm -f xex_vmain.c
+
+zex_voper.c: ex_voper.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_voper.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_voper.c > xex_voper.i
+	mv xex_voper.i zex_voper.c ; rm -f xex_voper.c
+
+zex_vops.c: ex_vops.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vops.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vops.c > xex_vops.i
+	mv xex_vops.i zex_vops.c ; rm -f xex_vops.c
+
+zex_vops2.c: ex_vops2.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vops2.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vops2.c > xex_vops2.i
+	mv xex_vops2.i zex_vops2.c ; rm -f xex_vops2.c
+
+zex_vops3.c: ex_vops3.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vops3.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vops3.c > xex_vops3.i
+	mv xex_vops3.i zex_vops3.c ; rm -f xex_vops3.c
+
+zex_vput.c: ex_vput.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vput.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vput.c > xex_vput.i
+	mv xex_vput.i zex_vput.c ; rm -f xex_vput.c
+
+zex_vwind.c: ex_vwind.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vwind.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vwind.c > xex_vwind.i
+	mv xex_vwind.i zex_vwind.c ; rm -f xex_vwind.c
+
+zprintf.c: printf.c mkstr ex$(VERSION)strings $(HFILES)
+	$(RUN) ./mkstr - ex$(VERSION)strings x printf.c
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) xprintf.c > xprintf.i
+	mv xprintf.i zprintf.c ; rm -f xprintf.c
+
+# yNAME.c: the source without its strings, what is compiled. One after the other: xstr numbers the strings in the order it sees them. A yNAME.c that
+# comes out as before keeps its time, so only the modules that have changed are compiled again.
+# (set +e: make of WEGA runs sh -ce, whose -e also ends at the cmp in the if)
+texts: xstr $(ZFILES)
 	rm -f strings
-	for f in $(SRCS) ; do \
-		echo "texts of $$f.c" ; \
-		$(RUN) ./mkstr - ex$(VERSION)strings x $$f.c || exit 1 ; \
-		$(CCV0) -E $(CFLAGS) $(OPTIONS) x$$f.c | $(RUN) ./xstr -c - || exit 1 ; \
+	set +e ; for f in $(SRCS) ; do \
+		$(RUN) ./xstr -c - < z$$f.c || exit 1 ; \
 		if cmp -s x.c y$$f.c ; then rm -f x.c ; else mv x.c y$$f.c ; fi ; \
-		rm -f x$$f.c ; \
 	done
 	touch texts
 
@@ -311,5 +443,6 @@ clean:
 		exrecover.s
 	rm -f yex.c yex_addr.c yex_cmds.c yex_cmds2.c yex_cmdsub.c yex_data.c yex_get.c yex_io.c yex_put.c yex_re.c yex_set.c yex_subr.c yex_temp.c \
 		yex_tty.c yex_unix.c yex_v.c yex_vadj.c yex_vget.c yex_vmain.c yex_voper.c yex_vops.c yex_vops2.c yex_vops3.c yex_vput.c yex_vwind.c yprintf.c
+	rm -f $(ZFILES) x*.i
 
 .PHONY: all objects install clean

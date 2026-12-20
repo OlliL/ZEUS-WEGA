@@ -193,6 +193,8 @@ Phase B, the cases (against the shipped build):
     it fails ("curdir failed"); then cases of both (B2b)
   - [ ] 3 the image of a floppy drive has no end: a write behind the last block makes the image longer (doscp on a full disk writes into cluster 65533,
     64 MB); the drive gives an error there; then the case of doscp with a full disk (B2c)
+  - [ ] 4 utime with the pointer NULL (%3F000000 nonsegmented, uts/sys/sys4.c): the kernel takes the time of now; the emulator (sys.c, call 30) reads the
+    two times from address 0, so `touch FILE` sets 1994 and WEGA's make does not see the file as new (2026-12-20)
 
 ## Missing features (the list of step 3)
 
