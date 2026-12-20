@@ -16,18 +16,20 @@
 s=$1
 LC_ALL=C ; export LC_ALL	# sort in ASCII order (_Copy before _column), as on WEGA
 
+# the temporary files have the process number in their names: make -j runs several of these at a time
+
 # 1. the jp table: the external functions called three times or more, the calls to the stubs
-grep '	callr	_' $s | sed 's/.*callr	//' | sort | uniq -c | sort -n | awk '$1 >= 3 { print $2 }' > stubs.tmp
-for f in `cat stubs.tmp` ; do
+grep '	callr	_' $s | sed 's/.*callr	//' | sort | uniq -c | sort -n | awk '$1 >= 3 { print $2 }' > st$$.tmp
+for f in `cat st$$.tmp` ; do
 	grep "^$f::*$" $s > /dev/null || echo "S$f:	jp	$f"
-done > table.tmp
-sed -n 's/^S\(_[A-Za-z0-9_]*\):.*/s,	callr	\1$,	callr	S\1,/p' table.tmp > calls.tmp
-if test -s calls.tmp ; then sed -f calls.tmp $s > shrink.tmp ; else cp $s shrink.tmp ; fi
-awk 'FILENAME == "table.tmp" { t[++n] = $0 }
-	FILENAME != "table.tmp" { print }
-	FILENAME != "table.tmp" && $1 == ".code" && d != 1 { for (i = 1; i <= n; i++) print t[i]; d = 1 }' table.tmp shrink.tmp > shrink.s
-mv shrink.s $s
-rm -f stubs.tmp table.tmp calls.tmp shrink.tmp
+done > ta$$.tmp
+sed -n 's/^S\(_[A-Za-z0-9_]*\):.*/s,	callr	\1$,	callr	S\1,/p' ta$$.tmp > ca$$.tmp
+if test -s ca$$.tmp ; then sed -f ca$$.tmp $s > sh$$.tmp ; else cp $s sh$$.tmp ; fi
+awk 'FILENAME == "'ta$$.tmp'" { t[++n] = $0 }
+	FILENAME != "'ta$$.tmp'" { print }
+	FILENAME != "'ta$$.tmp'" && $1 == ".code" && d != 1 { for (i = 1; i <= n; i++) print t[i]; d = 1 }' ta$$.tmp sh$$.tmp > sh$$.s
+mv sh$$.s $s
+rm -f st$$.tmp ta$$.tmp ca$$.tmp sh$$.tmp
 
 # 2. the frame operands at offset 0 (see above)
 #    Two runs each: the first one writes the commands for single lines or the numbers of the functions, the second one
@@ -41,17 +43,17 @@ awk '{ if ($0 == "\tcall\t@r1" && p1 == "\tld\tr1,0(fp)") {
 	}
 	p4 = p3 ; p3 = p2 ; p2 = p1 ; p1 = $0
 	if ($1 == "}" && substr($2, 1, 2) == "/*") { l = 0 ; p1 = "" ; p2 = "" ; p3 = "" ; p4 = "" }
-	}' $s > marks.tmp
-if test -s marks.tmp ; then sed -f marks.tmp $s > shrink.tmp ; else cp $s shrink.tmp ; fi
+	}' $s > ma$$.tmp
+if test -s ma$$.tmp ; then sed -f ma$$.tmp $s > sh$$.tmp ; else cp $s sh$$.tmp ; fi
 awk 'BEGIN { f = 1 }
 	{ if ($1 == "~L1" && $2 == ":=" && $3 == "0") z = 1
-	if ($1 == "}" || $1 == ".code" || $1 == ".data" || $1 == ".bss") { if (z == 1) print f ; f++ ; z = 0 } }' shrink.tmp > marks.tmp
+	if ($1 == "}" || $1 == ".code" || $1 == ".data" || $1 == ".bss") { if (z == 1) print f ; f++ ; z = 0 } }' sh$$.tmp > ma$$.tmp
 awk 'BEGIN { f = 1 ; j = 1 }
-	FILENAME == "marks.tmp" { c[++n] = $1 }
-	FILENAME != "marks.tmp" { if (f == c[j] && index($0, "~L1(fp)") > 0) print "Z" $0
+	FILENAME == "'ma$$.tmp'" { c[++n] = $1 }
+	FILENAME != "'ma$$.tmp'" { if (f == c[j] && index($0, "~L1(fp)") > 0) print "Z" $0
 		else print
-		if ($1 == "}" || $1 == ".code" || $1 == ".data" || $1 == ".bss") { if (f == c[j]) j++ ; f++ } }' marks.tmp shrink.tmp |
+		if ($1 == "}" || $1 == ".code" || $1 == ".data" || $1 == ".bss") { if (f == c[j]) j++ ; f++ } }' ma$$.tmp sh$$.tmp |
 sed -e '/^Z	lda	/s/lda	\(r[0-9]*\),~L1(fp)/ld	\1,fp/' -e '/^Z/s/~L1(fp)/@fp/' -e 's/^Z//' \
-	-e 's/	r\([0-7]\),0(fp)$/	r\1,@fp/' -e 's/	rr\([0-7]\),0(fp)$/	rr\1,@fp/' > shrink.s
-mv shrink.s $s
-rm -f marks.tmp shrink.tmp
+	-e 's/	r\([0-7]\),0(fp)$/	r\1,@fp/' -e 's/	rr\([0-7]\),0(fp)$/	rr\1,@fp/' > sh$$.s
+mv sh$$.s $s
+rm -f ma$$.tmp sh$$.tmp
