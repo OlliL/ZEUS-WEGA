@@ -1,11 +1,11 @@
 # me: the macros of the -me package of nroff (/usr/lib/me), made the way 4.4BSD-Lite's share/me/Makefile makes them: the sources NAME.me hold their
-# comments, strip.sed takes the comments out (from the line %beginstrip% on) and puts the line "This version has had comments stripped" in front
+# comments, strip.sh takes the comments out (from the line %beginstrip% on) and puts the line "This version has had comments stripped" in front
 # of them; revisions is copied. The file tmac.e (/usr/lib/tmac) is made the same way in BSD (tmac.orig_me): here it is still the WEGA file
 # (../text/macros.d).
 #
 # The sources are those of 4.4BSD-Lite with the lines changed, added and taken out that make the stripped files those of the WEGA root (they
 # are an older version of the package; 4.4BSD's differ); the lines in front of the marker are those that stay in the WEGA files, the BSD
-# copyright is behind the marker (and so not in the stripped file). strip.sed is BSD's without the rule that deletes lines with \n@ (the WEGA
+# copyright is behind the marker (and so not in the stripped file). strip.sh is the strip.sed of BSD without the rule that deletes lines with \n@ (the WEGA
 # files have them) and with a line that leaves lines of the form ". \" alone (a comment line of local.me stays in the WEGA file).
 # revisions is the file of the WEGA root (BSD copies it as it is; its text is another).
 #
@@ -19,9 +19,9 @@ SRCS = acm.me chars.me deltext.me eqn.me float.me footnote.me index.me local.me 
 all: stripped
 
 # one rule, one target (a rule with several targets runs its commands once for each of them under make -j)
-stripped: strip.sed $(SRCS)
+stripped: strip.sh $(SRCS)
 	sh ../../mkdirs.sh strip
-	for i in $(SRCS) ; do sed -f strip.sed < $$i > strip/$$i ; done
+	for i in $(SRCS) ; do sh strip.sh < $$i > strip/$$i ; done
 	touch stripped
 
 install: all

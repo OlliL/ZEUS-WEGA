@@ -1,4 +1,3 @@
-#! /bin/sed -f
 #
 # Copyright (c) 1988, 1993
 #	The Regents of the University of California.  All rights reserved.
@@ -33,12 +32,14 @@
 #
 #	@(#)strip.sed	8.1 (Berkeley) 6/5/93
 #
-
-/%beginstrip%/{
+# (strip.sed of 4.4BSD-Lite; here a shell script: the sed of WEGA takes no comments in its command file, and its s///p prints only with -n: p)
+# strip.sh: the standard input without the comments of the macros
+sed '/%beginstrip%/{
 	h
-	s/.*/.\\" This version has had comments stripped; an unstripped version is available./p
+	s/.*/.\\" This version has had comments stripped; an unstripped version is available./
+	p
 	g
 }
 /^\. \\"/b
 /%beginstrip%/,$s/[. 	][ 	]*\\".*//
-/^$/d
+/^$/d'
