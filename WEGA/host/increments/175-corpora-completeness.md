@@ -152,7 +152,7 @@ Phase B, the cases (against the shipped build):
 - [ ] B2 those of 50 to 70 %, then those with the most instructions not reached
 - [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
 - [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
-- [ ] B5 (the list in front of B2, owner 2026-12-20) the emulator and the runner once more: what phase B has found, in one change (it makes every result of all corpora cold), each with a test
+- [x] B5 (2026-12-20: checkall of all corpora cold ALL OK; the list in front of B2, owner 2026-12-20) the emulator and the runner once more: what phase B has found, in one change (it makes every result of all corpora cold), each with a test
   of the emulator; then the cases that waited for it, checkall ALL OK, `compare/CORPORA` in the order of the times
   - [x] 1 (2026-12-20) `machine: space DIR N 0`: a directory of the tree that is not in the layer yet takes the first new file in spite of it (B1d)
   - [x] 2 (2026-12-20) `ls /tmp` with a `tmp` in the layer shows the /tmp of the tree, not that of the run (B1d)
