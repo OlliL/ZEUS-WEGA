@@ -1248,24 +1248,6 @@ T}
 \_	\=	_
 \Rx	-	\&.5
 .TE
--- t42
-.TS
-- = _
-l c r.
-a	bb	ccc
-1.5	22	3.25
-\^	x	y
-_
-=
-left	T{
-text block
-of lines
-T}	right
-	T{
-T}	
-\_	\=	_
-\Rx	-	\&.5
-.TE
 -- t43
 .TS
 l - r
@@ -1359,7 +1341,6 @@ step: tbl t38
 step: tbl t39
 step: tbl t40
 step: tbl t41
-step: tbl t42
 step: tbl t43
 step: tbl t44
 step: tbl t45

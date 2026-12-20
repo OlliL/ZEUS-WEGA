@@ -31,6 +31,7 @@ expect: output contains '(he1)'
 -- case
 step: /usr/bin/help xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 expect: output contains '(he2)'
+fixed: output 'help: exit=-11' 'help: exit=1'
 
 == two
 # man: several arguments

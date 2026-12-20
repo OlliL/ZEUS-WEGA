@@ -67,6 +67,8 @@ main()
 	printf("unlink .. %d\n", unlink("/tmp/dirsabs/.."));
 	st("/tmp"); st("/tmp/dirsabs");
 	printf("unlink %d\n", unlink("/tmp/dirsabs"));
+	chdir("/");			/* the root of a file system has the number 2, by every name (pwd, curdir) */
+	stat("/", &s); n = s.st_ino; stat("/tmp", &s); printf("roots %d %d", n, s.st_ino); stat("tmp", &s); printf(" %d", s.st_ino); stat("usr/..", &s); printf(" %d\n", s.st_ino);
 	exit(0);
 }
 

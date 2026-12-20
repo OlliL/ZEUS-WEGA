@@ -306,6 +306,8 @@ unrecognizable argument
 # behind the call, so the name is the null pointer, (null) by printf (a quirk of the original)
 -- case
 step: bc -c nofile
+expect: exit -11
+fixed: output 'bc: exit=-11' 'bc: exit=1'
 expect: output is 'c[cannot open input file on line 1, (null)]pc\n'
 
 == src-no-file-dc

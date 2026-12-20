@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "z8k_int.h"
+void limit_open(Z8K *c);	/* limit.c */
 
 /* kernel data segment layout (segment 0 of the kernel context) */
 #define K_STATE	0x0100		/* struct state (sys/state.h) */
@@ -232,6 +233,7 @@ int z8k_epu(Z8K *c, uint16_t w0)
 		kctx = calloc(1, sizeof *kctx);
 		if (!kctx) fatal("out of memory", 0);
 		kctx->segmode = 1;
+		limit_open(kctx);
 	}
 	k = kctx;
 	k->trace = c->trace > 1;

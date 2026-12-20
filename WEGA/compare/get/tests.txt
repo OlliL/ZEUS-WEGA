@@ -3425,3 +3425,13 @@ exit 0
 machine: time 400000000
 machine: pids
 step: sh s
+
+== path
+# libPW curdir: %P% the full path of the s-file, from the working directory up to / (the i-node 2); in the directory of the case, which is not below the root of the guest, curdir fails
+-- a
+%P% %F%
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -p s.a
+step: sh -c 'mkdir /tmp/zzd; cp s.a /tmp/s.zz; cp s.a /tmp/zzd/s.b; cd /tmp; /usr/bin/get -p s.zz; cd zzd; /usr/bin/get -p s.b; cd /; /usr/bin/get -p tmp/s.zz; rm -rf /tmp/s.zz /tmp/zzd'

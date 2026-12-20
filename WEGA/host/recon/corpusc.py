@@ -72,13 +72,19 @@ def c_sources():
 CLOCK = 600000000	# the time of what a preparation makes
 
 
-def run(argv, work, timeout=120, base=None, stdin=None):
+def run(argv, work, timeout=120, base=None, stdin=None, machine=''):
     """a program of the original tree under the emulator. Archives get a fixed time, so that they are the same in every run: ar writes the
     times of the files into them, ranlib the clock (the machine of the run: time); the archive itself gets it too, ld compares it with the table.
-    base: the emulator and its options (default emu(), root())"""
+    base: the emulator and its options (default emu(), root()); machine: the text of the file of the machine (other programs)"""
     base = base or [emu(), '-r', root()]
     if os.path.basename(argv[0]) not in ('ar', 'ranlib'):
-        return subprocess.run(base + argv, cwd=work, capture_output=True, timeout=timeout, input=stdin)
+        with tempfile.TemporaryDirectory(prefix='corpus_machine_') as md:
+            env = dict(os.environ)
+            if machine:
+                with open(os.path.join(md, 'machine'), 'w') as f:
+                    f.write(machine)
+                env['Z8K_MACHINE'] = md
+            return subprocess.run(base + argv, cwd=work, capture_output=True, timeout=timeout, input=stdin, env=env)
     def clock():
         for w in argv[1:]:
             p = os.path.join(work, w)
@@ -185,7 +191,7 @@ def prepare_passes(src, work, seg='', level=0):
     if r.returncode != 0:
         return None
     if level:
-        r = run(['/lib/gopt'] + (['-Z'] if seg else []) + ['-%d' % level, '-E', 'x'], work)
+        r = run(['/lib/gopt'] + (['-Z'] if seg else []) + ['-%d' % level, '-E', 'x'], work, machine='segment0\n')	# as compare/gopt
         if r.returncode != 0:
             return None
         with open(os.path.join(work, 'x.I'), 'wb') as f:

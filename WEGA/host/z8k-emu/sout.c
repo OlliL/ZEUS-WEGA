@@ -73,6 +73,8 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 	long toff, doff;
 	int i, stkseg = (x->flags & 0x20) ? 0x7F : 0x3F;	/* SF_7FSTK selects segment 0x7F, else the stack is in segment 0x3F */
 	clear_mem(c);
+	limit_open(c);
+	brkend = 0;
 	memset(segsz, 0, sizeof segsz);
 	memset(segused, 0, sizeof segused);
 	for (i = 0; i < 128; i++) segcode[i] = 0;
@@ -102,7 +104,7 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 		{
 			uint32_t ext = (uint32_t)dataoff + x->sg[i].data + x->sg[i].bssz;
 			uint32_t cex = x->sg[i].coff * 256 + x->sg[i].code;
-			if (cex > ext) ext = cex;
+			if (cex > ext && !c->sepid) ext = cex;	/* separate I and D: the data alone (segcode has the text) */
 			ext = (ext + 255) & ~255u;
 			segused[no & 127] = 1;
 			if (ext > segsz[no & 127]) segsz[no & 127] = ext;
@@ -124,6 +126,8 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 		for (k = 0; k < argc; k++) strbytes += strlen(argv[k]) + 1;
 		for (k = 0; k < ne; k++) strbytes += strlen(envp[k]) + 1;
 		strbytes = (strbytes + 1) & ~1u;
+		limit_exec(c, x, stkseg, strbytes);
+		snprintf(limit_prog, sizeof limit_prog, "%s", argv[0] ? argv[0] : "-");
 		nptr = (argc + 1 + ne + 1) * ptrsz + 2;
 		soff = top - strbytes;
 		base = (soff - nptr) & ~1u;
@@ -254,6 +258,7 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 			uint8_t *im = z8k_block(c, 0, 0);
 			memset(im, 0, 0x10000);
 			memcpy(im + x.sg[0].coff * 256, x.file + x.textoff, x.sg[0].code);
+			c->ihi[0] = (x.sg[0].coff * 256 + x.sg[0].code + 255) & ~255u;
 			c->pc = x.entry & 0xFFFE;
 			c->halted = 0;
 		}

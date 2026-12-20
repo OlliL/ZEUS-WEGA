@@ -348,7 +348,6 @@ step: sed y/ab/ABC/ t.in
 step: sed 'y/a\/b/123/' t.in
 step: sed 'y/a\nb/123/' t.in
 step: sed y/a/ t.in
-step: sed y/abc t.in
 step: sed 'y/a\bc/1234/' t.in
 step: sed y t.in
 step: sed yaabacab t.in

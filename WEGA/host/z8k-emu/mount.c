@@ -77,6 +77,35 @@ static void best_of(const char *rp, const char *dir, int dev, size_t *bl, int *b
 	if (l + 1 > *bl) { *bl = l + 1; *best = dev; }
 }
 
+static int same_dir(const char *rp, const char *dir)
+{
+	char rd[PATH_MAX];
+	return realpath(dir, rd) && !strcmp(rp, rd);
+}
+
+int mnt_root(const char *hp)	/* the root directory of a file system: /, the mount lines of the machine, what the guest has mounted */
+{
+	char rp[PATH_MAX], d[PATH_MAX];
+	const char *mdev, *mdir, *ov = getenv("Z8K_OVERLAY");
+	int i;
+	if (!realpath(hp, rp)) return 0;
+	if (!strcmp(rp, realroot()) || (ov && *ov && same_dir(rp, ov))) return 1;
+	for (i = 0; run_mount(i, &mdev, &mdir); i++) {
+		if (dev_num(mdev) < 0) continue;
+		if (!strcmp(mdir, "/tmp") && *guesttmp() && same_dir(rp, realtmp())) return 1;
+		snprintf(d, sizeof d, "%s%s", realroot(), mdir);	/* ROOT/tmp too: a relative "tmp" in / is the guest's /tmp (rootfix) */
+		if (same_dir(rp, d)) return 1;
+		if (ov && *ov) {
+			snprintf(d, sizeof d, "%s%s", ov, mdir);
+			if (same_dir(rp, d)) return 1;
+		}
+	}
+	mnt_load();
+	for (i = 0; i < nmnt; i++)
+		if (same_dir(rp, mnts[i].h)) return 1;
+	return 0;
+}
+
 unsigned mnt_dev(const char *hp)
 {
 	char rp[PATH_MAX], d[PATH_MAX];

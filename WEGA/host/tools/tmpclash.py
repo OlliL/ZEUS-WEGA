@@ -34,7 +34,14 @@ def main():
                 return (pid, tf)
             pid, t = par, tf
 
-    lines = [l.split() for l in open(sys.argv[1], errors='replace')]
+    # a line of the log begins with the time and the host pid; a name with a new line in it (a case that makes such a file) breaks its line: the rest is no line
+    def _ok(f):
+        try:
+            float(f[0]); int(f[1])
+            return True
+        except (IndexError, ValueError):
+            return False
+    lines = [f for f in (l.split() for l in open(sys.argv[1], errors='replace')) if _ok(f)]
     tmpdir = {}                     # tree -> the host directory of its guest /tmp (the "tmp DIR" of its start line): the names
     for f in lines:                 # and the guest pids of trees with different ones do not clash
         if len(f) >= 9 and f[2] == 'start' and f[-2] == 'tmp':

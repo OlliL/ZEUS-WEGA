@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """mknest.py: writes nest.txt, the cases of compare/as whose original overflows its stack (host/increments/170-plz.md
-3.5.15; asgen.NEST: IF .. CASE nested 20 deep and more, the long tokens). getmem (sstpage.s) of the original tests the
-wrong way round and gives the whole data space up to %F000 at its first call: the stack keeps the 4 KiB above it, and
-these cases end in "Memory fault" (status 139) with no listing and no object. The result the fixed program gives
+3.5.15; asgen.NEST: IF, DO, CASE nested 20 deep and more, the long tokens, deep parentheses). getmem (sstpage.s) of the original tests the
+wrong way round and gives the whole data space up to %F000 at its first call: the stack cannot grow any more (grow, sys/sig.c), and
+these cases end with SIGSEGV (exit=-11) with no listing and no object. The result the fixed program gives
 comes from the original itself with that one jump turned (`jr c,gm1` to `jr nc,gm1` in /bin/as and the resident part
 of /lib/as2, /lib/asz2; never from the shipped build), under the emulator with the patched files in a layer
 (Z8K_OVERLAY); the other fixes of a case (ec_fixed of 3.5.2) follow as fixed: lines of their own. The fixed: lines:
@@ -57,7 +57,7 @@ def run(src, args, work, layer=None):
 def extra(name, src, new):
     """the fixed: lines of the other fixes (3.5.2: error 236 of the long operand in err_longtok; new: the result of
     the patched original, its number of errors)"""
-    if name.startswith('err_longtok') and not name.startswith('err_longtok_05'):
+    if name in ('err_longtok', 'err_longtok_z'):
         n = next(k for k, l in enumerate(src.split('\n')) if l.lstrip().startswith('ld r5,#1+1+')) + 1
         errs = int(new.split('\n')[0][5:])	# exit=N: the status is the number of errors
         return asgen.ec_fixed(src, n=n, errs=errs).rstrip('\n').split('\n')
@@ -78,7 +78,7 @@ def main():
             src = files['t.s']
             old, ofiles = run(src, args, os.path.join(tmp, 'o'))
             new, nfiles = run(src, args, os.path.join(tmp, 'n'), layer)
-            assert old.startswith('exit=139\n') and not ofiles, (name, old[:40], list(ofiles))
+            assert old.startswith('exit=-11\n') and not ofiles, (name, old[:40], list(ofiles))
             assert '-- stderr' not in new, (name, new)
             fixed = ['fixed: output %s %s' % (esc(old), esc(new))]
             fixed += ['fixed: file %s %s %s' % (f, esc(''), esc(d.decode('latin-1'))) for f, d in nfiles.items()]

@@ -35,7 +35,7 @@
 
 static int loaded, have;
 static char rdir[1100];
-static int r_user, r_uid, r_gid, r_time, r_console, r_keep, r_tty, r_pids;
+static int r_user, r_uid, r_gid, r_time, r_console, r_keep, r_tty, r_pids, r_seg0;
 static int r_pace[2] = { 1, 1 };
 static long r_secs;
 static int r_nmount;
@@ -83,6 +83,7 @@ static void run_load(void)
 		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "keep")) { r_console = 1; r_keep = 1; }
 		else if (!strcmp(k, "console") && n == 2 && !strcmp(a, "tty")) { r_console = 1; r_tty = 1; }
 		else if (!strcmp(k, "pids") && n == 1) r_pids = 1;
+		else if (!strcmp(k, "segment0") && n == 1) r_seg0 = 1;
 		else if (!strcmp(k, "memory") && n >= 2) {	/* the rest of the line: a path may hold blanks */
 			char *q, *t;
 			int off = 0;
@@ -238,6 +239,7 @@ int run_console(void) { run_load(); return r_console; }
 int run_tty(void) { run_load(); return r_tty; }	/* the console with its line discipline (tty.c) */
 int run_console_keep(void) { run_load(); return r_keep; }
 int run_pids(void) { run_load(); return r_pids; }
+int run_segment0(void) { run_load(); return r_seg0; }	/* limit.c */
 int run_pace(int alarms) { run_load(); return r_pace[alarms != 0]; }
 
 /* the run has a machine (its /dev is WEGA's, not the host's) */

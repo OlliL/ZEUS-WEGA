@@ -196,21 +196,19 @@ Phase B, the cases (against the shipped build):
   - [x] 6 (2026-12-20; `machine: pace SLEEP [ALARM]`: uucico 306 -> 80 s, cu 324 -> 22, remote 322 -> 24, getfile 66 -> 7) sleep and alarm in a time of their own: the corpora of uucico and cu wait 5 minutes each, the machine has nothing to do meanwhile (B1h)
   - [x] 7 (2026-12-20; case put-interrupted of cu) a typed interrupt character is seen only when a process reads the terminal (wanted for an interrupt while ~%put of cu sends) (B1h)
   - [x] 8 (2026-12-20) `signal:` comes only after the last operator line; wanted between them (B1h)
-- [ ] B6 the emulator and the runner, what B2 to B4 find (a change of either makes every result of all corpora cold: at the end, with one checkall; owner 2026-12-20: before B3)
-  - [ ] 1 `signal: SIG after SECONDS`: group_waiting (corpusrun.py) counts a zombie of the step as a process that runs: the signal comes only at the
-    timeout (sdiff after its popen; the case types the interrupt character instead) (B2a)
-  - [ ] 2 the i-node number of a root (/, and the mounted file systems) is 2 on WEGA: curdir of libPW (get %P%, prs :NP:) looks for it, under the emulator
-    it fails ("curdir failed"); then cases of both (B2b)
-  - [ ] 3 the image of a floppy drive has no end: a write behind the last block makes the image longer (doscp on a full disk writes into cluster 65533,
-    64 MB); the drive gives an error there; then the case of doscp with a full disk (B2c)
-  - [ ] 4 utime with the pointer NULL (%3F000000 nonsegmented, uts/sys/sys4.c): the kernel takes the time of now; the emulator (sys.c, call 30) reads the
-    two times from address 0, so `touch FILE` sets 1994 and WEGA's make does not see the file as new (2026-12-20)
-  - [ ] 5 the limits of the segments (owner 2026-12-20): an access behind the size of a segment (segsz: s.out, mkseg, ssgbrk, steps of 256 bytes) is a
-    segmentation violation on the machine (SIGSEGV, core); the emulator gives every segment 64 KB and runs through. Reads and writes, the stack segment
-    (it grows), nonsegmented programs too (behind the break); a write into a text segment as the MMU does it. Found by it: the old cas with
-    plz/uimage/ztoc.1.c (optim, jused; seen in MAME); a copy of the emulator with a check of the writes in segments 4 and up gives the same address
-    (0c:2802, size 0x1200, pc 4:92da). Then: all corpora with it, a hit of an original is a row in KNOWLEDGE.md, not a fault of the emulator; a case of
-    cas: two sections, 60 and 47 times `jpr` to the end of the section (/bin/cas writes to 0a:156c, size 0x1000)
+- [x] B6 the emulator and the runner, what B2 found (2026-12-20)
+  - [x] 1 `signal: SIG after SECONDS`: group_waiting (corpusrun.py) leaves zombies out (case sdiff interrupt-signal)
+  - [x] 2 the root of a file system has the i-node 2, by every name (groot_ino, mnt_root; tests/dirs.c; case get path with %P%)
+  - [x] 3 a floppy drive ends behind the blocks of its format: EIO (case doscp disk-full-file)
+  - [x] 4 utime with the pointer NULL takes the time of now
+  - [x] 5 the limits of the segments (z8k-emu limit.c, README "Limits of the segments", tests/limits.c): data to the break, the stack as grow() of the kernel lets it grow,
+    every segment of a segmented program with its size, its text read only; SIGSEGV, in a system call EFAULT. `Z8K_SEGV_TRACE=FILE` lists the hits. `machine: segment0`:
+    a segment 0 of zeros for programs that follow a null pointer (gopt, some errors of cas)
+  - Found in the shipped build: plzcg and as had a gap in front of the bss (BSS of src/cmd/Makefile too high): the kernel takes data + bss for the size, plzcg ended with
+    SIGSEGV at once on the machine. BSS is now where the data end; the byte-identical build was right.
+  - Found in the originals (rows of KNOWLEDGE.md): gopt -O3, -O5 and cas behind errors in expressions (both seen in MAME, 2026-12-20), as (IF, DO, CASE nested 20 deep), sld, cw,
+    chkin, chkout, who, fsck, help, bc, tbl, awk, sed. The fault of optim (jused) has no case: the crash and an object cannot be compared; the evidence is in KNOWLEDGE.md
+  - Found in the corpora: two cases `signal` of cas shared a directory; casold did not leave out `space` and `signal-tty`; chkin and chkout ran as a user without a name
 
 ## Missing features (the list of step 3)
 

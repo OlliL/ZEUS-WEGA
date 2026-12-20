@@ -144,6 +144,7 @@ void sig_deliver(Z8K *c)	/* psig + sendsig: the lowest pending signal */
 		sp.off = c->r[15] - 6;
 		fcw = (c->segmode ? 0x8000 : 0) | 0x1800 | c->fl;	/* the high byte: user mode, interrupts on (a guess:
 									   no program reads it) */
+		limit_grow(c, sp.off);
 		gputw(c, sp, c->segmode ? c->pcseg << 8 : 0);
 		sp.off += 2; gputw(c, sp, c->pc);
 		sp.off += 2; gputw(c, sp, fcw);

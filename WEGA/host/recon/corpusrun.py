@@ -200,6 +200,7 @@ MACHINE = {
     'time': (r'\d+$', ()),				# time SECONDS
     'console': (r'(keep|tty)?$', ()),			# console [keep|tty]
     'pids': (r'$', ()),				# pids
+    'segment0': (r'$', ()),			# segment0
     'pace': (r'[1-9]\d*( [1-9]\d*)?$', ()),	# pace SLEEP [ALARM]
     'mount': (r'\S+ /\S*$', (1,)),			# mount DEV DIR
     'space': (r'\S+ \d+( \d+)?$', (0,)),		# space DIR BLOCKS [INODES]
@@ -497,7 +498,8 @@ def group_waiting(pgid):
         for ln in out.splitlines():
             w = ln.split()
             if len(w) == 2 and w[0] == str(pgid):
-                states.append(w[1][0])
+                if w[1][0] != 'Z':	# ended, its parent has not waited for it yet
+                    states.append(w[1][0])
         return bool(states) and all(x in 'IST' for x in states)
     for d in os.listdir('/proc'):
         if d.isdigit():
@@ -507,7 +509,8 @@ def group_waiting(pgid):
                 continue
             w = f[f.rindex(')') + 2:].split()
             if int(w[2]) == pgid:
-                states.append(w[0])
+                if w[0] != 'Z':
+                    states.append(w[0])
     return bool(states) and all(x in 'SDtT' for x in states)
 
 

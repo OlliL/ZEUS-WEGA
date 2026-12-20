@@ -31,6 +31,13 @@ struct Z8K {
 	int      trace;
 	int      verbose;
 	uint64_t icount;
+	/* the limits of the segments (limit.c): below hi and from lo on there is memory (lo: the stack); w: for writes (a text segment of
+	   separate I and D is read only), i: for instructions */
+	uint32_t dhi[128], whi[128], dlo[128], ihi[128], ilo[128];
+	int      stkseg, ssize;	/* the segment of the stack and its size in clicks of 256 bytes */
+	int      segv;		/* the instruction has met a limit */
+	uint32_t segoff;	/* where: segment << 16 | offset */
+	int      efault;	/* the system call has met a limit */
 	uint16_t cur_pc;	/* address of the instruction being executed */
 	uint8_t  cur_seg;
 	uint8_t *cover;		/* Z8K_COVER: a bit per executed instruction address (cover.c) */
@@ -44,6 +51,7 @@ struct Z8K {
 };
 
 uint8_t *z8k_block(Z8K *c, int space, unsigned seg); /* space 0 = I, 1 = D */
+int  z8k_limit(Z8K *c, unsigned seg, unsigned off);	/* outside the memory: the stack may grow (1), else the trap (limit.c) */
 void cover_start(Z8K *c, const char *path);	/* cover.c */
 void cover_flush(Z8K *c);
 int  z8k_run(Z8K *c);		/* run until halt (0), error (>0 / <0), -2 = stack fault */

@@ -18,6 +18,8 @@ ROOT_ENV = 'OLDROOT'
 CANDIDATES = {'host': 'host/cas/casold'}
 after_step = _base.after_step
 normalize = _base.normalize
+# the old cas has variables in segment 0: the wild pointer behind an error in an expression writes over them, what follows is undefined
+NATIVE_NA = _base.NATIVE_NA + ['expr-errors-*', 'syntax-3']
 
 
 def generate(g):

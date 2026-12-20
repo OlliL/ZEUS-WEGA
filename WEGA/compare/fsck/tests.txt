@@ -2271,8 +2271,8 @@ machine: device rmd4 image:z.img
 machine: user 0 0
 machine: space /tmp 9 0
 step: fsck -f z.img
-expect: output contains 'for dumping output'
-expect: exit 8
+expect: exit -11
+fixed: output "exit=-11\n" "exit=8\nCan't open /tmp/fsck.err for dumping output\n"
 
 == scratch
 # the tables do not fit into the memory: the scratch file of -t; it is removed afterwards

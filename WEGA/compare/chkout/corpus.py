@@ -18,7 +18,8 @@ PROG = 'chkout'
 CANDIDATES = {'wega': 'src/cmd/zsc/chkout'}
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 10
+PRE = ['machine: user 0 0']	# a user of /etc/passwd: the original takes pw_name of getpwuid without a test (SIGSEGV)
 
 
 def generate(g):
-    return casefile.generate(g, TESTS, 'chkout -p a', first='a+')
+    return casefile.generate(g, TESTS, 'chkout -p a', first='a+', prefix=PRE)

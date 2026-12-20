@@ -353,7 +353,7 @@ text
 .CN
 after
 -- case
-host: i=1; while [ $i -le 171 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+host: i=1; while [ $i -le 171 ]; do { head -c $i t.in; echo; } > p`expr 1000 + $i`; i=`expr $i + 1`; done; rm p1107 p1108 p1109
 step: cw p1*
 step: cw -t -l< -r> p1*
 step: cw -t -l<< -r>> p1*
@@ -382,7 +382,7 @@ text.with'dots
 .Cx
 .CP
 -- case
-host: i=1; while [ $i -le 126 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+host: i=1; while [ $i -le 126 ]; do { head -c $i t.in; echo; } > p`expr 1000 + $i`; i=`expr $i + 1`; done
 step: cw p1*
 step: cw -t -l< -r> p1*
 step: cw -t -l<< -r>> p1*
@@ -398,7 +398,7 @@ closed> .
 .ds A <a \e b f\(rg> x
 .CN
 -- case
-host: i=1; while [ $i -le 84 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+host: i=1; while [ $i -le 84 ]; do { head -c $i t.in; echo; } > p`expr 1000 + $i`; i=`expr $i + 1`; done
 step: cw p1*
 step: cw -t -l< -r> p1*
 step: cw -t -l<< -r>> p1*
@@ -415,7 +415,7 @@ expect: exit 0
 \(hy\(no\(ct\(fm\(sq\(dg\(<-\(->\(da\(ua\(lh\(zz
 .CN
 -- case
-host: i=1; while [ $i -le 243 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+host: i=1; while [ $i -le 243 ]; do { head -c $i t.in; echo; } > p`expr 1000 + $i`; i=`expr $i + 1`; done
 step: cw p1*
 step: cw -t -l< -r> p1*
 step: cw -t -l<< -r>> p1*
@@ -435,7 +435,7 @@ a
 .CW
 .CN -f2 +t
 -- case
-host: i=1; while [ $i -le 98 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+host: i=1; while [ $i -le 98 ]; do { head -c $i t.in; echo; } > p`expr 1000 + $i`; i=`expr $i + 1`; done
 step: cw p1*
 step: cw -t -l< -r> p1*
 step: cw -t -l<< -r>> p1*
@@ -452,3 +452,10 @@ a <open
 step: cw -l< -r> t.in
 step: cw -t -l< -r> t.in
 expect: exit 0
+
+== cut-in-dots-segv
+# conv: the file ends behind a dot inside of .CW: convc(EOF) takes table[-1], SIGSEGV
+-- case
+host: printf '.CW\nabc\n.' > a; printf '.CW\n. ' > b
+step: cw a
+step: cw b

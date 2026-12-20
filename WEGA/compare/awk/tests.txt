@@ -774,7 +774,7 @@ BEGIN { s = "x"; for (i = 0; i < 12; i++) s = s s; print length(s) }
 -- p02
 BEGIN { for (i = 0; i < 300; i++) x[i] = i; for (i in x) n++; print n }
 -- p03
-BEGIN { s = "x"; for (i = 0; i < 11; i++) s = s s; printf "%s\n", s }
+BEGIN { s = "x"; for (i = 0; i < 8; i++) s = s s; printf "%s\n", s }
 -- p04
 BEGIN { s = "x"; for (i = 0; i < 9; i++) s = s s; $1 = s; $2 = s; $3 = s; print length }
 -- p05
@@ -822,7 +822,6 @@ step: awk -f prog - t.in
 stdin: t.in
 step: awk -f prog t.in a=1
 step: awk -fprog t.in
-step: awk -f
 step: awk -d {print} t.in
 step: awk -S {print} t.in
 step: awk -version

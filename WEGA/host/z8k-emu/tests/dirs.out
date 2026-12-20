@@ -25,3 +25,4 @@ unlink .. 0
 /tmp: dir, like d1 0
 /tmp/dirsabs: dir, like d1 0
 unlink 0
+roots 2 2 2 2

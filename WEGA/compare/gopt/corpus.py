@@ -19,11 +19,14 @@ TIMEOUT = 60
 PASSES = {'cc': ('/bin/cc', ['bin/cc', 'lib/cpp', 'lib/cparse', 'usr/include'], ''),
           'scc': ('/bin/scc', ['bin/scc', 'lib/cpp', 'lib/scparse', 'usr/include'], '-Z ')}
 
+# gopt follows a null pointer at a block that nothing reaches (KNOWLEDGE.md, the machine gives SIGSEGV): with a segment 0 of zeros it goes on
+SEG0 = 'machine: segment0\n'
+
 
 def generate(g):
     for kind, (cc, files, z) in PASSES.items():
         prep = functools.partial(corpusc.prepare_ids, cc=cc)
-        text = ''.join('step: gopt %s-%d -E x\n' % (z, n) for n in range(1, 6))
+        text = SEG0 + ''.join('step: gopt %s-%d -E x\n' % (z, n) for n in range(1, 6))
         for src in g.c_sources():
             yield g.case(src, prep, text, prep_files=files, name=g.name(src) + '.' + kind)
         # the cases of compare/cparse/cases
@@ -32,5 +35,5 @@ def generate(g):
         for src in corpusc.pass_cases():
             levels = corpusc.gopt_levels(src)
             if levels:
-                yield g.case(src, prep, ''.join('step: gopt %s-%d -E x\n' % (z, n) for n in levels),
+                yield g.case(src, prep, SEG0 + ''.join('step: gopt %s-%d -E x\n' % (z, n) for n in levels),
                              prep_files=['lib/cpp', 'lib/%scparse' % seg, 'usr/include'], name=g.name(src) + '.' + kind)

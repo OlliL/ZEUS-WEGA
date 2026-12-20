@@ -19,7 +19,8 @@ CANDIDATES = {'wega': 'src/cmd/zsc/chkin'}
 ROOT_WRITES = ['bin/diff']	# the case no-diff
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 10
+PRE = ['machine: user 0 0']	# a user of /etc/passwd: the original takes pw_name of getpwuid without a test (SIGSEGV)
 
 
 def generate(g):
-    return casefile.generate(g, TESTS, 'chkin -c note a', first='a')
+    return casefile.generate(g, TESTS, 'chkin -c note a', first='a', prefix=PRE)

@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "z8k_int.h"
-extern unsigned brkend;
+void limit_trap(Z8K *c);	/* limit.c */
 extern volatile sig_atomic_t sig_any;
 void sig_deliver(Z8K *c);
 
@@ -39,7 +39,10 @@ uint8_t *z8k_block(Z8K *c, int space, unsigned seg)
 static inline uint16_t fetch(Z8K *c)
 {
 	uint8_t *m = iseg(c, c->pcseg);
-	uint16_t w = (m[c->pc] << 8) | m[(uint16_t)(c->pc + 1)];
+	unsigned sg = c->pcseg & 127;
+	uint16_t w;
+	if (c->pc >= c->ihi[sg] && c->pc < c->ilo[sg]) { c->pc += 2; if (!c->segv) c->segoff = (uint32_t)sg << 16 | (uint16_t)(c->pc - 2); c->segv = 1; return 0x8D07; }	/* nop */
+	w = (m[c->pc] << 8) | m[(uint16_t)(c->pc + 1)];
 	c->pc += 2;
 	return w;
 }
@@ -127,6 +130,7 @@ static int blk_ld(Z8K *c, int sz, int dec, int rep, int dn, int sn, int rn)
 	do {
 		Ad d = ir_ad(c, dn), s = ir_ad(c, sn);
 		mwr(c, d, sz, mrd(c, s, sz));
+		if (c->segv) break;
 		*dp += dec ? -sz : sz; *sp += dec ? -sz : sz;
 		c->r[rn]--;
 	} while (rep && c->r[rn] != 0);
@@ -142,6 +146,7 @@ static int blk_cp(Z8K *c, int sz, int dec, int rep, int rd, int sn, int rn, int 
 		Ad s = ir_ad(c, sn);
 		uint32_t a = string ? mrd(c, ir_ad(c, rd), sz) : rreg(c, rd, sz);
 		addsub(c, a, mrd(c, s, sz), 0, sz, 1);
+		if (c->segv) break;
 		hit = cond(c, cc);
 		*sp += dec ? -sz : sz;
 		if (string) *offreg(c, rd) += dec ? -sz : sz;
@@ -178,12 +183,12 @@ static inline __attribute__((always_inline)) int alu(Z8K *c, unsigned cls, unsig
 	cls = hi >> 6; base = hi & 0x3F; \
 	goto *tab[hi]; } while (0)
 #define NEXT do { \
-	if (brkend && !c->segmode && c->r[15] < brkend) return -2; \
+	if (c->segv) limit_trap(c); \
 	if (c->halted) return 0; \
 	if (sig_any) sig_deliver(c); \
 	if (c->icount >= c->prof_next) c->prof(c); \
 	DECODE; } while (0)
-#define RET(x) do { int r_ = (x); if (r_) return brkend && !c->segmode && c->r[15] < brkend ? -2 : r_; NEXT; } while (0)
+#define RET(x) do { int r_ = (x); if (r_ && !c->segv) return r_; NEXT; } while (0)
 #define TRACE() fprintf(stderr, "%02x:%04x %04x  r0-7 %04x %04x %04x %04x %04x %04x %04x %04x  sp %04x fl %02x\n", \
 	c->cur_seg, c->cur_pc, w0, c->r[0], c->r[1], c->r[2], c->r[3], c->r[4], c->r[5], \
 	c->r[6], c->r[7], c->r[15], c->fl)
@@ -562,6 +567,7 @@ L_after1:;
 			uint8_t x = rdb(c, adda(t, b));
 			if (test) W8(c, 1, x);	/* rh1 */
 			else wrb(c, da, x);
+			if (c->segv) break;
 			*dp += dec ? -1 : 1;
 			c->r[rn]--;
 			if (test && x) break;

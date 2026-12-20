@@ -11,7 +11,15 @@ step: who
 
 == group
 -- case
+machine: user 0 0
 step: who -g
+
+== group-none
+# a group not in /etc/group: its name is read through the null pointer
+-- case
+machine: user 0 999
+step: who -g
+fixed: output 'exit=-11\n' 'exit=0\ngroup: \n'
 
 == illegal
 -- case

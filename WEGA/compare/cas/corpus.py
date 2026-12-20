@@ -11,6 +11,7 @@ Each run is a step `cas OPTIONS -o B.o B.s`. What the original leaves undefined 
 after an error (exit status other than 0) the files hold what happened to be in memory and a warning behind an error depends
 on leftover values: only the messages without the warnings count, B.o, B.l*, B.i are removed; the intermediate file (-i) holds
 addresses of the tables of the program: only its size counts. The settings of the reconstruction tools stay in progcfg.py."""
+import fnmatch
 import functools
 import glob
 import os
@@ -38,8 +39,8 @@ ORIG = 'bin/cas'
 PROG = 'cas'
 CANDIDATES = {'wega': 'src/cmd/cas/build/cas', 'host': 'host/cas/cas'}
 BLOCK = 3000
-# a full file system, the order of the messages at a terminal: not of a program of the host
-NATIVE_NA = ['space', 'signal']
+# a full file system, the order of the messages at a terminal: not of a program of the host; *-segv: the original ends with SIGSEGV behind an error (below)
+NATIVE_NA = ['space', 'signal-tty', '*-segv']
 OPTS = ['-u -l', '-u -d', '-u -r', '-u -t', '-u -i', '-u -m', '-u -v', '-u -^', '-l', '-u -l -d']
 PREP_FILES = ['bin/cc', 'bin/scc', 'lib/cpp', 'lib/cparse', 'lib/codgen', 'lib/popt', 'lib/scparse', 'lib/scodgen', 'lib/spopt',
               'usr/include']
@@ -102,7 +103,20 @@ def _steps(runs):
     return ''.join('step: cas %s -o %s.o %s\n' % (o, s[:-2], s) for s, o in runs)
 
 
+# after some errors a function of the original ends without a return (opmul ... in expr.c): the parser goes on with the rest of a pointer (00:9034) and
+# cas ends with SIGSEGV behind the message (KNOWLEDGE.md); with a segment 0 of zeros it goes on to its end, and all its messages are compared. Where it uses other segments too (cases *-segv) only the
+# shipped build is compared
+SEGV = ['expr-errors-*', 'expr-reloc-[01]', 'jpr_operr_*', 'opt_operr_*', 'short-1', 'symbols-errors', 'syntax-[34]']
+
+
 def generate(g, exclude=EXCLUDE):
+    for c in _generate(g, exclude):
+        if any(fnmatch.fnmatchcase(c.name, p) for p in SEGV):
+            c.text = 'machine: segment0\n' + c.text
+        yield c
+
+
+def _generate(g, exclude):
     casgen = _casgen()
     for src in g.c_sources():
         name = 'c ' + g.name(src)

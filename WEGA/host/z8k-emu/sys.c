@@ -12,16 +12,25 @@ static void sc_trace_open(const char *gp, const char *hp);
 
 static uint8_t *dblk(Z8K *c, unsigned seg) { return z8k_block(c, 1, seg); }
 
+/* outside the memory of the process: the bytes are not moved, the call ends with EFAULT (sys_call). The stack does not grow here. */
+static int kbad(Z8K *c, unsigned s, unsigned off, uint32_t hi)
+{
+	if (off < hi || off >= c->dlo[s]) return 0;
+	if (!c->efault) c->segoff = (uint32_t)s << 16 | off;
+	return c->efault = 1;
+}
 void gread(Z8K *c, Ad a, void *dst, size_t n)
 {
 	uint8_t *d = dst, *m = dblk(c, a.seg);
-	while (n--) { *d++ = m[a.off]; a.off++; }
+	unsigned s = a.seg & 127;
+	while (n--) { *d++ = kbad(c, s, a.off, c->dhi[s]) ? 0 : m[a.off]; a.off++; }
 }
 void gwrite(Z8K *c, Ad a, const void *src, size_t n)
 {
 	const uint8_t *s = src;
 	uint8_t *m = dblk(c, a.seg);
-	while (n--) { m[a.off] = *s++; a.off++; }
+	unsigned g = a.seg & 127;
+	while (n--) { if (!kbad(c, g, a.off, c->whi[g])) m[a.off] = *s; s++; a.off++; }
 }
 uint16_t gw(Z8K *c, Ad a) { uint8_t b[2]; gread(c, a, b, 2); return (b[0] << 8) | b[1]; }
 void gputw(Z8K *c, Ad a, uint16_t v) { uint8_t b[2] = { v >> 8, v }; gwrite(c, a, b, 2); }
@@ -31,8 +40,10 @@ int gstr(Z8K *c, Ad a, char *buf, size_t max)
 {
 	size_t i = 0;
 	uint8_t *m = dblk(c, a.seg);
+	unsigned s = a.seg & 127;
 	for (;;) {
-		char ch = m[a.off++];
+		char ch = kbad(c, s, a.off, c->dhi[s]) ? 0 : m[a.off];
+		a.off++;
 		if (i + 1 < max) buf[i++] = ch;
 		if (!ch) break;
 	}
@@ -214,6 +225,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		i = a_int(&a); p = a_ptr(&a); j = a_int(&a);
 		if (j > (int)sizeof buf) j = sizeof buf;
 		gread(c, p, buf, j);
+		if (c->efault) return sc_err(c, EFAULT);
 		if (j > 0 && (k = lk_wait(i, 1, j))) return sc_err(c, k);
 		if ((k = fault_rw(i, 1, j, &e)) >= 0) {	/* what fits, then the error */
 			if (k > 0 && dev_rw(i, 1, buf, k) == -2 && write(i, buf, k) < 0) { /* the error is the same */ }
@@ -397,13 +409,13 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			{
 				unsigned sno = (sw >> 8) & 0x7F, ncl = (off + 255) >> 8;
 				if (!segused[sno]) return sc_err(c, ENOMEM);
-				if (ncl * 256 > segsz[sno]) segsz[sno] = ncl * 256;
+				segsz[sno] = ncl * 256;
+				limit_set(c, sno, segsz[sno]);
 				return sc_ok(c, 0);
 			}
 		}
 		i = a_int(&a);
-		/* as the kernel: the data must end below the 256-byte click the stack occupies */
-		if (i != 0 && (uint16_t)i > (c->r[15] & 0xFF00)) return sc_err(c, ENOMEM);
+		if (i != 0 && limit_brk(c, (uint16_t)i) < 0) return sc_err(c, ENOMEM);
 		if (i != 0) brkend = (uint16_t)i;
 		return sc_ok(c, 0);
 	case 18:	/* stat */
@@ -532,6 +544,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		gstr(c, p, gp, sizeof gp);
 		gread(c, p2, b, 8);
 		ub.actime = be32(b); ub.modtime = be32(b + 4);
+		if (p2.off == 0 && (!c->segmode || p2.seg == 0)) ub.actime = ub.modtime = guest_time();	/* sys4.c: NULL is the time of now */
 		if (!(hp = layer_cow(hostpath(gp, hb, sizeof hb), hbw, sizeof hbw, LAYER_MOD)))
 			return sc_err(c, errno);
 		return sc_res(c, utime(hp, &ub)); }
@@ -625,6 +638,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		}
 		segused[sno] = 1;
 		segsz[sno] = ((nb + 255) >> 8) << 8;
+		limit_set(c, sno, segsz[sno]);
 		return sc_ok2(c, sno << 8, 0); }
 	case 45: {	/* ssgbrk(segno, nbytes): grow a segment, returns (seg<<8, old size) */
 		unsigned sno = a_int(&a) & 0x7F, nb = a_int(&a), old, ncl = (nb + 255) >> 8;
@@ -632,6 +646,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		old = segsz[sno];
 		if (old + ncl * 256 > 0x10000) return sc_err(c, ENOMEM);
 		segsz[sno] = old + ncl * 256;
+		limit_set(c, sno, segsz[sno]);
 		return sc_ok2(c, sno << 8, old & 0xFFFF); }
 	case 48: {	/* signal(sig, handler): ssig (sys4.c); segmented: the handler is a long (segment word, offset) */
 		int sig = a_int(&a); uint32_t h = c->segmode ? a_long(&a) : a_int(&a), old;
@@ -688,7 +703,9 @@ int sys_call(Z8K *c, unsigned n)
 		fprintf(sc_tf, "%d sc %u r0-3=%04x %04x %04x %04x\n", (int)getpid(), n, c->r[0], c->r[1], c->r[2], c->r[3]);
 		fflush(sc_tf);
 	}
+	c->efault = 0;
 	rc = sys_call_impl(c, n);
+	if (c->efault) { c->efault = 0; limit_note(c, n); if (n != 59 && n != 11) rc = sc_err(c, EFAULT); }
 	if (sc_trace_on()) {
 		fprintf(sc_tf, "%d -> %u r4=%04x r5=%04x%s\n", (int)getpid(), n, c->r[4], c->r[5], (c->fl & F_C) ? " ERR" : "");
 		fflush(sc_tf);

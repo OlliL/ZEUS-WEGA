@@ -1008,10 +1008,10 @@ def err_cases():
 
 
 
-# the cases whose original overflows its stack (getmem, 3.5.15: "Memory fault", no listing, no object): nest.txt
+# the cases whose original overflows its stack (getmem, 3.5.15: SIGSEGV, no listing, no object): nest.txt
 # (mknest.py) holds them with the result the fixed program gives
-NEST = {'%s%s' % (n, z) for n in ['stmt_%s_nestcase_%d' % (g, d) for g in ('ns', 'ss') for d in (20, 40, 60)] +
-        ['err_longtok', 'err_longtok_05'] for z in ('', '_z')}
+NEST = {'%s%s' % (n, z) for n in ['stmt_%s_nest%s_%d' % (g, k, d) for g in ('ns', 'ss') for k in ('case', 'if', 'do', 'from') for d in (20, 40, 60)] +
+        ['err_longtok', 'err_longtok_05', 'err_longtok_06', 'err_exprdepth'] for z in ('', '_z')}
 
 
 def cases():

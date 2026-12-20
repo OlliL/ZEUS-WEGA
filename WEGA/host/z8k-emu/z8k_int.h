@@ -11,16 +11,21 @@ typedef struct { uint8_t seg; uint16_t off; } Ad;
 static inline uint8_t *dseg(Z8K *c, unsigned s) { return c->dmem[s & 127] ? c->dmem[s & 127] : z8k_block(c, 1, s); }
 static inline uint8_t *iseg(Z8K *c, unsigned s) { return c->imem[s & 127] ? c->imem[s & 127] : z8k_block(c, 0, s); }
 
-static inline uint8_t  rdb(Z8K *c, Ad a) { return dseg(c, a.seg)[a.off]; }
+/* outside the memory the MMU suppresses a write and a read gives nothing (here: ones); the trap comes behind the instruction */
+static inline int dbad(Z8K *c, Ad a) { unsigned s = a.seg & 127; return a.off >= c->dhi[s] && a.off < c->dlo[s] && !z8k_limit(c, s, a.off); }
+static inline int wbad(Z8K *c, Ad a) { unsigned s = a.seg & 127; return a.off >= c->whi[s] && a.off < c->dlo[s] && !z8k_limit(c, s, a.off); }
+static inline uint8_t  rdb(Z8K *c, Ad a) { return dbad(c, a) ? 0xFF : dseg(c, a.seg)[a.off]; }
 static inline uint16_t rdw(Z8K *c, Ad a)
 {
 	uint8_t *m = dseg(c, a.seg);
+	if (dbad(c, a)) return 0xFFFF;
 	return (m[a.off] << 8) | m[(uint16_t)(a.off + 1)];
 }
-static inline void wrb(Z8K *c, Ad a, uint8_t v) { dseg(c, a.seg)[a.off] = v; }
+static inline void wrb(Z8K *c, Ad a, uint8_t v) { if (!wbad(c, a)) dseg(c, a.seg)[a.off] = v; }
 static inline void wrw(Z8K *c, Ad a, uint16_t v)
 {
 	uint8_t *m = dseg(c, a.seg);
+	if (wbad(c, a)) return;
 	m[a.off] = v >> 8; m[(uint16_t)(a.off + 1)] = v;
 }
 static inline Ad adda(Ad a, int d) { a.off = (uint16_t)(a.off + d); return a; }

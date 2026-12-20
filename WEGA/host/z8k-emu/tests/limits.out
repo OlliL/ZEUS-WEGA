@@ -1,0 +1,13 @@
+deep 40
+below the break: ok
+behind the break, write: segmentation violation
+behind the break, read: segmentation violation
+new memory: ok
+behind it: segmentation violation
+write from behind the break: -1 1
+write: 4
+read behind the break: -1 1
+utime(0): 1
+/ has the i-node 2
+status 11
+endless recursion: status 11

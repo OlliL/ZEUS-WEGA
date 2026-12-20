@@ -161,4 +161,9 @@ SOPTS = (
 )
 # what sld leaves undefined (not for the host program): no segment at all (128 KB of its stack behind the header; compared: the size and the
 # header), a number with something behind it (sscanf stores the %c where no argument stands: in the text of the message)
-SUNDEF = ['-l -o t', '-o t', '-r -o t', '-o t -f cf3', '-o t bad5.o', '-o t badlib1.a', '-o t libs1.a', '-o t a.c', '-t 5z -o t a.o', '-t 0x -o t a.o']
+SUNDEF = ['-l -o t', '-o t', '-r -o t', '-o t -f cf3', '-o t bad5.o', '-o t badlib1.a', '-o t libs1.a', '-o t a.c', '-t 5z -o t a.o', '-t 0x -o t a.o',
+          # SIGSEGV: a section option without a number (scanf), -td and -bd with sections that overlap (load1 writes into the text)
+          '-t xyz -o t /lib/scrt0.o a.o b.o u.o -lc', '-Mt5:t zz -o t /lib/scrt0.o a.o b.o u.o -lc',
+          '-td 0x100 -o t /lib/scrt0.o a.o b.o u.o big1.o big2.o -lc', '-td 0x8000 -o t /lib/scrt0.o a.o b.o u.o big1.o big2.o -lc',
+          '-bd 0x1000 -o t /lib/scrt0.o a.o b.o u.o big1.o big2.o -lc']
+SOPTS = [l for l in SOPTS if l not in SUNDEF]

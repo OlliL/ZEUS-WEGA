@@ -62,6 +62,7 @@ kernel does.
 | `Z8K_SC_TRACE=FILE` | every system call (host pid, number, r0-r3, result) and the host path of each open appended to FILE (the processes of a run share it; corpora: `CORPUS_SC_TRACE=NAME,...`, the file `CASE.sctrace` beside the case directory) |
 | `Z8K_EXEC_TRACE=1` | every exec (path and arguments) on stderr |
 | `Z8K_COVER=FILE` | the addresses of the instructions each program image executed, a line per image (at the exec of the next one and at the end of the process) appended to FILE: the guest path, then the addresses in hex (segment << 16 \| offset); `host/tools/execcov.py` merges them per procedure (the coverage of a corpus) |
+| `Z8K_SEGV_TRACE=FILE` | a line for every access outside the memory of a program, appended to FILE: the program, the instruction and its address, the address of the access, the size of the segment, where the stack begins ("Limits of the segments") |
 | `Z8K_TMPLOG=FILE` | the process numbers, programs and what they do below /tmp, one line each (clashes of temporary names) |
 
 ## The machine
@@ -77,6 +78,7 @@ runner writes it from the `machine:` lines of a case (`compare/README.md`).
 | `console tty` | the terminal with its line discipline, the settings kept for the run (see Console) |
 | `console keep` | the same, its settings kept for the run in `DIR/console` (every process and later step sees them) |
 | `pids` | the process numbers are the same in every run, kept in the directory `DIR/pids` (made by the caller; see Processes) |
+| `segment0` | a segmented program without a segment 0 gets one of 64 KiB, filled with zeros: null pointers are followed, where the machine gives SIGSEGV (for `/lib/gopt`, which would end at a block that nothing reaches) |
 | `mount DEV DIR` | a file system mounted at the start: DEV a name of /dev, DIR a guest directory; without one WEGA's md2 /, md0 /usr, md3 /tmp |
 | `pace SLEEP [ALARM]` | the waits go by faster: a pause that waits for an alarm (sleep of the library) SLEEP times, an alarm over another call (a read, an open) ALARM times (default 1); the clock does not. Two waits that a program or a case measures against each other need the same factor. Test: `tests/pgrp.c` |
 | `space DIR BLOCKS [INODES]` | the file system of the files below DIR (a guest directory, `.` the one the steps start in) has that many free blocks of 512 bytes (and i-nodes) when the run begins: beyond them ENOSPC, as the kernel allocates (`fault.c`) |
@@ -99,7 +101,8 @@ of the kernel's tables (processes, inodes, files, texts, terminals, registers: i
 
 - Directory reads give WEGA's `struct direct` records (16 bytes); a directory's lseek positions count in them. Each read sees the
   directory as it is then, as the kernel does: a name that has gone has the i-node 0 at its place, a new one takes the first free place or
-  one at the end (`fs.c` dirof; test `tests/dirs.c`). The i-node numbers are 16 bits (a hash of the host's).
+  one at the end (`fs.c` dirof; test `tests/dirs.c`). The i-node numbers are 16 bits (a hash of the host's); the root of a file
+  system (`/`, the mount lines of the machine, what the guest has mounted) has 2, as on the disk.
 - The super-user may link and unlink a directory (`dirlink.c`): the second name is a symbolic link of the host, the pairs are in
   `dirlinks` of the run directory; unlink of either name leaves the other, unlink of the last name of a directory with entries takes it out of
   reach (it goes to `orphan.N` of the run directory). The unlink of DIR/. and DIR/.. is taken as done. Without a run directory a link renames
@@ -229,6 +232,17 @@ runs, here as a C port (`fpe_gen.c`, made by `fpe2c.py`). Results are those of `
 sub, div and sqrt are correctly rounded to 64 bits; fmul's last bit can be off (when the product of the mantissas is
 below 2, about 1 in 5 products; after rounding to double about 1 in 20000). Defaults: round to nearest, projective
 infinity, no traps. A trap enabled exception goes to the program's SIGFPE handler, else it stops the emulator.
+
+## Limits of the segments
+
+As the MMU and the kernel have them (`limit.c`, test `tests/limits.c`), in steps of 256 bytes: the data up to the break, the stack from the top down (5
+steps besides the arguments, it grows when the stack pointer comes to its lowest step), the text of separate I and D; segmented every segment of the
+program, of mkseg and ssgbrk with its size, other segments none, the text of separate I and D read only. An access outside: a write changes nothing, a
+read gives ones, the instruction is taken back and the process gets SIGSEGV (without a handler it ends, no core file); with a handler the instruction
+runs again behind it, which is how `/bin/sh` gets its memory. A system call with such an address ends with EFAULT. SIGSEGV ignored: the instruction runs
+again and again, as on the machine. Not modelled: the limit of all the memory of a process (umemory), the traps of the MMU for other reasons.
+
+A floppy drive with a format in its minor number has the blocks of the format, a request behind them ends with EIO (`drv_fd.c`).
 
 ## Examples
 

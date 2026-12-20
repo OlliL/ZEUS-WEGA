@@ -126,6 +126,15 @@ int sys_call(Z8K *c, unsigned n);
 uint32_t be32(const uint8_t *p);
 int exec_open(const char *host, Exec *x);
 void exec_map(Z8K *c, Exec *x, char **argv, char **envp);
+/* limit.c */
+extern char limit_prog[64];
+void limit_open(Z8K *c);
+void limit_set(Z8K *c, unsigned seg, uint32_t size);
+void limit_exec(Z8K *c, const Exec *x, int stkseg, unsigned nargc);
+int limit_brk(Z8K *c, unsigned end);
+int limit_grow(Z8K *c, unsigned sp);
+void limit_trap(Z8K *c);
+void limit_note(Z8K *c, unsigned n);
 int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp);
 const char *guesttmp(void);
 const char *realroot(void);
@@ -196,6 +205,7 @@ int run_time(long *secs);
 int run_console(void);
 int run_console_keep(void);
 int run_tty(void);
+int run_segment0(void);
 
 /* reclock.c: lkdata, unlk */
 int lk_call(Z8K *c, unsigned n, uint32_t *at);
@@ -269,6 +279,7 @@ void run_alive(void);
 int run_mount(int i, const char **dev, const char **dir);
 const char *run_memory(void);
 unsigned mnt_dev(const char *hp);
+int mnt_root(const char *hp);
 int dev_named(const char *name);
 void run_alive_pid(void);
 int run_active(void);

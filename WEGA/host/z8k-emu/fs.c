@@ -484,6 +484,14 @@ static unsigned ino16(ino_t ino)
 	return i == 0 || i == 0xFFFF ? 0xFFFE : i;	/* ls takes -1 for "no such file" */
 }
 
+/* the i-node number of a file by its host path: the root of a file system (/, what is mounted) has 2 (ROOTINO), no other file */
+static unsigned groot_ino(const char *hp, ino_t ino)
+{
+	unsigned i = ino16(ino);
+	if (hp && mnt_root(hp)) return 2;
+	return i == 2 && ino != 2 ? 0xFFFD : i;
+}
+
 /* The size of a directory as stat gives it: the entries of its WEGA image (16 bytes each: . and .., the names of dirload), not the host's
    4096. find reads a directory in blocks up to st_size and reports "cannot read" at the end of the real entries. */
 long dirlen(const char *path)
@@ -640,8 +648,11 @@ static Dir *dirscan(int fd, const char *path)
 		if (!(d->buf = realloc(d->buf, d->len + 16)))
 			break;
 		memset(d->buf + d->len, 0, 16);
-		d->buf[d->len] = ino16(st.st_ino) >> 8;
-		d->buf[d->len + 1] = ino16(st.st_ino);
+		{	/* . and .. with their own numbers, a mounted directory with that of the directory below it, as the disk has it */
+			unsigned in = k < 2 ? groot_ino(dd, st.st_ino) : groot_ino(NULL, st.st_ino);
+			d->buf[d->len] = in >> 8;
+			d->buf[d->len + 1] = in;
+		}
 		memcpy(d->buf + d->len + 2, name, strnlen(name, 14));
 		d->len += 16;
 	}
@@ -821,7 +832,7 @@ void put_stat(Z8K *c, Ad a, const struct stat *st, const char *hp)	/* hp: its ho
 {
 	int more = hp && S_ISDIR(st->st_mode) ? dir_names(hp) : 0;
 	gputw(c, a, st->st_dev); a.off += 2;
-	gputw(c, a, ino16(st->st_ino)); a.off += 2;
+	gputw(c, a, groot_ino(S_ISDIR(st->st_mode) ? hp : NULL, st->st_ino)); a.off += 2;
 	gputw(c, a, st->st_mode); a.off += 2;
 	gputw(c, a, st->st_nlink + more); a.off += 2;
 	gputw(c, a, st->st_uid); a.off += 2;

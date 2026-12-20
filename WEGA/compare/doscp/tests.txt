@@ -323,3 +323,15 @@ host: rm big
 step: doscp /dev/rfd1:f x
 step: doscp /dev/rfd1:f d
 host: rm -rf x d
+
+== disk-full-file
+# src dosin: a file larger than what is free: the write behind the last block of the diskette fails (the drive gives an error there)
+-- y
+y
+-- case
+host: python3 -c "open('big','wb').write(b'x'*400000); open('big2','wb').write(b'y'*400000)"; touch -d '1989-01-05 05:39:00 UTC' big big2
+step: doscp -r big /dev/rfd1:big
+step: doscp -r big2 /dev/rfd1:big2
+step: /usr/bin/dosls /dev/rfd1:
+step: doscp -r /dev/rfd1:big back
+host: cmp big back; rm -f big big2 back; stat -c %s d1

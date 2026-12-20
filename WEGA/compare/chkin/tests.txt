@@ -338,7 +338,7 @@ ONE
 -- e-
 -- case
 machine: time 605545021
-machine: user 100 10
+machine: user 4 1
 machine: pids
 host: chmod 444 a+; chmod 0 b e; chmod 555 d
 step: chkin -c x a
@@ -378,7 +378,7 @@ ONE
 -- b-
 -- case
 machine: time 605545021
-machine: user 100 10
+machine: user 4 1
 machine: pids
 host: chmod 555 .
 step: chkin -c x a
@@ -392,7 +392,7 @@ step: chkin -r -c x a
 x
 -- case
 machine: time 605545021
-machine: user 100 10
+machine: user 4 1
 machine: pids
 host: chmod 555 d
 step: chkin -r -c x -d d a

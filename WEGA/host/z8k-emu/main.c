@@ -93,14 +93,7 @@ int main(int argc, char **argv)
 	free(x.file);
 	{
 		int r;
-		while ((r = z8k_run(c)) == -2 && tr_on) {	/* traced: SIGSEG stops it */
-			sig_pend[11] = 1;
-			sig_deliver(c);
-		}
-		if (r == -2) {	/* the stack grew into the data */
-			fprintf(stderr, "Memory fault\n");
-			return 128 + SIGSEGV;
-		}
+		r = z8k_run(c);
 		if (r) { z8k_dump(c, stderr); return 255; }
 		return 0;
 	}

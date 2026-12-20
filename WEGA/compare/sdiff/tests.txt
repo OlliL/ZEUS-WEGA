@@ -383,3 +383,15 @@ machine: space /tmp 0 0
 step: sdiff -o out t.in b.in
 step: sdiff b.in -
 stdin: t.in
+
+== interrupt-signal
+# src onintr: the same by the signal, when the program waits at the prompt (a child of popen that has ended is no process that runs)
+a
+-- b.in
+b
+-- case
+machine: use base
+machine: console tty
+step: sdiff -o out t.in b.in
+signal: INT at '%'
+step: sh -c 'ls /tmp/sdiff*'
