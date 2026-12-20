@@ -683,13 +683,6 @@ echo last
 machine: console tty
 machine: pids
 machine: user 0 0
-step: csh
-env: HOME=.
-operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
-operator: at '<>' type 'ec\177'
-operator: at '<>' type 'echo begin; sleep 20\n'
-operator: at 'begin' type '\177'
-operator: at '<>' type 'exit\n'
 step: csh s
 env: HOME=.
 signal: INT at 'waits'

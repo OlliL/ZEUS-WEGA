@@ -117,3 +117,1845 @@ enum f { C, D } fv;
 main() { long l; char *p; ev = fv; switch (l) { case 1: break; } if (p == "x") return 1; return sizeof(void); }
 -- case
 step: /usr/bin/lint -h a.c
+
+== good-decl
+# cgram.y, pftn.c, trees.c, optim.c: the language: decl
+-- a.c
+int a, *b, c[10], (*d)(), *e(), f[3][4], **g;
+char ca, *cb, cc[5]; short sa; long la; unsigned ua; unsigned char uc; unsigned short us; unsigned long ul;
+float fa, fb[2]; double da, *db;
+static int sta = 3; extern int exa;
+typedef int INT, *PINT; typedef struct st { int m1; char m2[3]; struct st *next; union { int u1; long u2; } m3; } ST, *PST;
+INT i1; PINT i2; ST s1, s2[3]; PST s3;
+struct bits { int b1:1, b2:3; unsigned b3:4; int :0; int b4:8; int :2; } bt;
+union un { int x; char y[2]; long z; } uu, *pu;
+enum color { red, green = 5, blue, last = -1 } col, *pcol; enum color col2;
+struct fwd *pf; struct fwd { int q; };
+int (*fp[3])(); int (*(*ffp)())(); char *(*cfp)();
+int long li1; long int li2; short int si1; unsigned int ui1; long float lf1;
+struct { int noname; } an;
+-- case
+step: /usr/bin/lint a.c
+step: /usr/bin/lint -abchvx a.c
+
+== good-init
+# cgram.y, pftn.c, trees.c, optim.c: the language: init
+-- a.c
+int a = 1, b = 1 + 2 * 3 - 4 / 2 % 3, c = (1 << 4) | 3 & 6 ^ 1, d = ~5, e = -7, f = !0, g = 1 ? 2 : 3, h = 5 > 3, i = 5 >= 3, j = 1 < 2, k = 2 <= 1, l = 1 == 1, m = 1 != 1, n = 1 && 0, o = 0 || 1;
+char s1[] = "string", s2[3] = "ab", *s3 = "pointer", s4[10] = "x", s5[] = { 'a', 'b', 0 };
+int arr[] = { 1, 2, 3 }, arr2[5] = { 1, 2 }, m1[2][3] = { { 1, 2, 3 }, { 4, 5, 6 } }, m2[2][3] = { 1, 2, 3, 4 }, m3[][2] = { { 1 }, { 2 } };
+struct p { int x; char *y; long z; char w[4]; } ps = { 1, "two", 3L, "abc" }, pa[] = { { 1, "a", 2, "b" }, { 3 } }, pb[2] = { 1, "a", 2L, { 'x', 'y' }, 5 };
+struct q { struct p in; int r; } qq = { { 1, "i", 2, "j" }, 3 };
+long la = 100000, lb = 5, lc = -1L, ld = 0x12345678, le = 0177777777; unsigned ua = 65535, ub = 0xffff;
+float fa = 1.5, fb = 3; double da = 1e10, db = -2.5e-3, dc = .5, dd = 5.;
+int x, *px = &x, *py = &arr[2], *pz = arr + 1; int fn(); int (*pf)() = fn; char *cp = &s1[2], *cq = s2;
+struct p *pps = &ps, *pps2 = &pa[1]; int *pm = &ps.x;
+struct b { int b1:3; unsigned b2:5; int b3:8; } bb = { 1, 2, 3 }, bc[] = { { 1 }, { 2, 3 } };
+enum e { e1, e2 } ee = e2; int en = e2;
+int oldinit 5; int sz = sizeof(int), sz2 = sizeof arr, sz3 = sizeof(struct p); int big[100] = { 1 };
+char esc[] = "\n\t\b\r\f\\\'\"\0\17\134377", ch = '\n', c2 = '\'', c3 = '\0', c4 = '\134101'; int two = 'ab';
+-- case
+step: /usr/bin/lint a.c
+step: /usr/bin/lint -abchvx a.c
+# getstr: the code of ccv1p compares a register that a char array has not loaded (KNOWLEDGE.md, quirks)
+fixed: output 'warning: illegal combination of pointer and integer:\n    (2)  operator =\n    (2)  operator =\n    (2)  operator =\n    (4)  operator =\n    (4)  operator =\n    (5)  operator =\n    (13)  operator =\n' ''
+
+== good-stmt
+# cgram.y, pftn.c, trees.c, optim.c: the language: stmt
+-- a.c
+int g; extern int ext();
+f(a, b, c) int a; char *b; register int c;
+{
+	int i, j; register char *p; static int st = 4; auto int au = 2; char buf[20];
+	if (a) i = 1; if (a) i = 2; else i = 3;
+	if (a) { i = 1; } else if (b) { i = 2; } else { i = 3; }
+	while (i) i--; while (i < 10) { i++; if (i == 5) continue; if (i == 7) break; }
+	do { i--; } while (i); do i++; while (i < 3);
+	for (i = 0; i < 10; i++) j += i; for (;;) { if (j) break; } for (i = 0, j = 1; ; ) break; for (; i; i--) ;
+	switch (a) { case 1: i = 1; break; case 2: case 3: i = 2; default: i = 3; break; case 'x': i = 4; case -5: case 1000: ; }
+	switch (a) { case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: i = a; }
+	switch (*b) { case 'a': i = 1; break; case 'z': i = 2; } switch (a) { default: i = 1; } switch (a) { }
+	goto end; lab: i = 1; { int i; i = 5; { int i; i = 6; } }
+	p = b; *p++ = *b++; buf[0] = 0; st++; au--;
+	end: if (i) goto lab;
+	if (a && b || !c) i = 1; if (!(a || b) && c) i = 2; if (a > b) ; if (!a == b) ; 
+	return (i);
+}
+void v() { return; }
+int empty() { }
+double dd(x, y) double x; float y; { return x * y; }
+struct s { int a, b; }; struct s sf(q) struct s q; { struct s l; l = q; return l; } struct s *spf() { static struct s l; return &l; }
+long lf(l) long l; { return l; } char *cf() { return "x"; } unsigned uf(u) unsigned u; { return u; } char chf(c) char c; { return c; }
+main(argc, argv) char **argv; { f(1, "a", 2); sf(sf(*spf())); v(); exit(0); }
+-- case
+step: /usr/bin/lint a.c
+step: /usr/bin/lint -abchvx a.c
+
+== good-expr
+# cgram.y, pftn.c, trees.c, optim.c: the language: expr
+-- a.c
+long r;
+int i, j, *pi, ari[5];
+ei0() { r = i + j; r = i + 3; r = ari[2] + j; }
+ei1() { r = i - j; r = i - 3; r = ari[2] - j; }
+ei2() { r = i * j; r = i * 3; r = ari[2] * j; }
+ei3() { r = i / j; r = i / 3; r = ari[2] / j; }
+ei4() { r = i % j; r = i % 3; r = ari[2] % j; }
+ei5() { r = i << j; r = i << 3; r = ari[2] << j; }
+ei6() { r = i >> j; r = i >> 3; r = ari[2] >> j; }
+ei7() { r = i & j; r = i & 3; r = ari[2] & j; }
+ei8() { r = i | j; r = i | 3; r = ari[2] | j; }
+ei9() { r = i ^ j; r = i ^ 3; r = ari[2] ^ j; }
+ei10() { r = i < j; r = i < 3; r = ari[2] < j; }
+ei11() { r = i <= j; r = i <= 3; r = ari[2] <= j; }
+ei12() { r = i > j; r = i > 3; r = ari[2] > j; }
+ei13() { r = i >= j; r = i >= 3; r = ari[2] >= j; }
+ei14() { r = i == j; r = i == 3; r = ari[2] == j; }
+ei15() { r = i != j; r = i != 3; r = ari[2] != j; }
+ei16() { r = i && j; r = i && 3; r = ari[2] && j; }
+ei17() { r = i || j; r = i || 3; r = ari[2] || j; }
+ei18() { i = j; i = 3; ari[2] = j; }
+ei19() { i += j; i += 3; ari[2] += j; }
+ei20() { i -= j; i -= 3; ari[2] -= j; }
+ei21() { i *= j; i *= 3; ari[2] *= j; }
+ei22() { i /= j; i /= 3; ari[2] /= j; }
+ei23() { i %= j; i %= 3; ari[2] %= j; }
+ei24() { i <<= j; i <<= 3; ari[2] <<= j; }
+ei25() { i >>= j; i >>= 3; ari[2] >>= j; }
+ei26() { i &= j; i &= 3; ari[2] &= j; }
+ei27() { i |= j; i |= 3; ari[2] |= j; }
+ei28() { i ^= j; i ^= 3; ari[2] ^= j; }
+ui() { r = -i; r = !i; i++; i--; ++i; --i; r = pi[1]; r = *pi; pi = &i; pi++; *pi++; *--pi; r = i ? i : j; r = sizeof i; r = (i, j); r = ~i; }
+long l, m, *pl, arl[5];
+el0() { r = l + m; r = l + 3; r = arl[2] + m; }
+el1() { r = l - m; r = l - 3; r = arl[2] - m; }
+el2() { r = l * m; r = l * 3; r = arl[2] * m; }
+el3() { r = l / m; r = l / 3; r = arl[2] / m; }
+el4() { r = l % m; r = l % 3; r = arl[2] % m; }
+el5() { r = l << m; r = l << 3; r = arl[2] << m; }
+el6() { r = l >> m; r = l >> 3; r = arl[2] >> m; }
+el7() { r = l & m; r = l & 3; r = arl[2] & m; }
+el8() { r = l | m; r = l | 3; r = arl[2] | m; }
+el9() { r = l ^ m; r = l ^ 3; r = arl[2] ^ m; }
+el10() { r = l < m; r = l < 3; r = arl[2] < m; }
+el11() { r = l <= m; r = l <= 3; r = arl[2] <= m; }
+el12() { r = l > m; r = l > 3; r = arl[2] > m; }
+el13() { r = l >= m; r = l >= 3; r = arl[2] >= m; }
+el14() { r = l == m; r = l == 3; r = arl[2] == m; }
+el15() { r = l != m; r = l != 3; r = arl[2] != m; }
+el16() { r = l && m; r = l && 3; r = arl[2] && m; }
+el17() { r = l || m; r = l || 3; r = arl[2] || m; }
+el18() { l = m; l = 3; arl[2] = m; }
+el19() { l += m; l += 3; arl[2] += m; }
+el20() { l -= m; l -= 3; arl[2] -= m; }
+el21() { l *= m; l *= 3; arl[2] *= m; }
+el22() { l /= m; l /= 3; arl[2] /= m; }
+el23() { l %= m; l %= 3; arl[2] %= m; }
+el24() { l <<= m; l <<= 3; arl[2] <<= m; }
+el25() { l >>= m; l >>= 3; arl[2] >>= m; }
+el26() { l &= m; l &= 3; arl[2] &= m; }
+el27() { l |= m; l |= 3; arl[2] |= m; }
+el28() { l ^= m; l ^= 3; arl[2] ^= m; }
+ul() { r = -l; r = !l; l++; l--; ++l; --l; r = pl[1]; r = *pl; pl = &l; pl++; *pl++; *--pl; r = l ? l : m; r = sizeof l; r = (l, m); r = ~l; }
+char c, d, *pc, arc[5];
+ec0() { r = c + d; r = c + 3; r = arc[2] + d; }
+ec1() { r = c - d; r = c - 3; r = arc[2] - d; }
+ec2() { r = c * d; r = c * 3; r = arc[2] * d; }
+ec3() { r = c / d; r = c / 3; r = arc[2] / d; }
+ec4() { r = c % d; r = c % 3; r = arc[2] % d; }
+ec5() { r = c << d; r = c << 3; r = arc[2] << d; }
+ec6() { r = c >> d; r = c >> 3; r = arc[2] >> d; }
+ec7() { r = c & d; r = c & 3; r = arc[2] & d; }
+ec8() { r = c | d; r = c | 3; r = arc[2] | d; }
+ec9() { r = c ^ d; r = c ^ 3; r = arc[2] ^ d; }
+ec10() { r = c < d; r = c < 3; r = arc[2] < d; }
+ec11() { r = c <= d; r = c <= 3; r = arc[2] <= d; }
+ec12() { r = c > d; r = c > 3; r = arc[2] > d; }
+ec13() { r = c >= d; r = c >= 3; r = arc[2] >= d; }
+ec14() { r = c == d; r = c == 3; r = arc[2] == d; }
+ec15() { r = c != d; r = c != 3; r = arc[2] != d; }
+ec16() { r = c && d; r = c && 3; r = arc[2] && d; }
+ec17() { r = c || d; r = c || 3; r = arc[2] || d; }
+ec18() { c = d; c = 3; arc[2] = d; }
+ec19() { c += d; c += 3; arc[2] += d; }
+ec20() { c -= d; c -= 3; arc[2] -= d; }
+ec21() { c *= d; c *= 3; arc[2] *= d; }
+ec22() { c /= d; c /= 3; arc[2] /= d; }
+ec23() { c %= d; c %= 3; arc[2] %= d; }
+ec24() { c <<= d; c <<= 3; arc[2] <<= d; }
+ec25() { c >>= d; c >>= 3; arc[2] >>= d; }
+ec26() { c &= d; c &= 3; arc[2] &= d; }
+ec27() { c |= d; c |= 3; arc[2] |= d; }
+ec28() { c ^= d; c ^= 3; arc[2] ^= d; }
+uc() { r = -c; r = !c; c++; c--; ++c; --c; r = pc[1]; r = *pc; pc = &c; pc++; *pc++; *--pc; r = c ? c : d; r = sizeof c; r = (c, d); r = ~c; }
+unsigned u, v, *pu, aru[5];
+eu0() { r = u + v; r = u + 3; r = aru[2] + v; }
+eu1() { r = u - v; r = u - 3; r = aru[2] - v; }
+eu2() { r = u * v; r = u * 3; r = aru[2] * v; }
+eu3() { r = u / v; r = u / 3; r = aru[2] / v; }
+eu4() { r = u % v; r = u % 3; r = aru[2] % v; }
+eu5() { r = u << v; r = u << 3; r = aru[2] << v; }
+eu6() { r = u >> v; r = u >> 3; r = aru[2] >> v; }
+eu7() { r = u & v; r = u & 3; r = aru[2] & v; }
+eu8() { r = u | v; r = u | 3; r = aru[2] | v; }
+eu9() { r = u ^ v; r = u ^ 3; r = aru[2] ^ v; }
+eu10() { r = u < v; r = u < 3; r = aru[2] < v; }
+eu11() { r = u <= v; r = u <= 3; r = aru[2] <= v; }
+eu12() { r = u > v; r = u > 3; r = aru[2] > v; }
+eu13() { r = u >= v; r = u >= 3; r = aru[2] >= v; }
+eu14() { r = u == v; r = u == 3; r = aru[2] == v; }
+eu15() { r = u != v; r = u != 3; r = aru[2] != v; }
+eu16() { r = u && v; r = u && 3; r = aru[2] && v; }
+eu17() { r = u || v; r = u || 3; r = aru[2] || v; }
+eu18() { u = v; u = 3; aru[2] = v; }
+eu19() { u += v; u += 3; aru[2] += v; }
+eu20() { u -= v; u -= 3; aru[2] -= v; }
+eu21() { u *= v; u *= 3; aru[2] *= v; }
+eu22() { u /= v; u /= 3; aru[2] /= v; }
+eu23() { u %= v; u %= 3; aru[2] %= v; }
+eu24() { u <<= v; u <<= 3; aru[2] <<= v; }
+eu25() { u >>= v; u >>= 3; aru[2] >>= v; }
+eu26() { u &= v; u &= 3; aru[2] &= v; }
+eu27() { u |= v; u |= 3; aru[2] |= v; }
+eu28() { u ^= v; u ^= 3; aru[2] ^= v; }
+uu() { r = -u; r = !u; u++; u--; ++u; --u; r = pu[1]; r = *pu; pu = &u; pu++; *pu++; *--pu; r = u ? u : v; r = sizeof u; r = (u, v); r = ~u; }
+short sh; unsigned char uc;
+mix() { i = l; l = i; c = i; i = c; u = i; l = u; l = c; i += l; l += i; l *= i; c += i; i = i + l * c - u; i = (int)l; l = (long)i; c = (char)i; u = (unsigned)l; i = l < i; i = u < i; i = c == 'a'; i = u / 3 + u % 3; i = i / 8 + i % 8 + i * 8 + i * 10; l = l / 8 + l * 10; i = uc; uc = i; uc += 3; sh = uc; i <<= 1; i >>= 1; u >>= 2; l >>= i; i = 1 << i; i = i & 1; if (i & 4) i = 0; if (!(i & 4)) i = 0; if ((i & 0377) == 3) i = 0; i = (i == 1) + (i != 2); i = -(-i); i = !!i; i = ~~i; i = (i + 1) + 2; i = 2 + (i + 1); i = (i * 2) * 3; i = i + 0; i = i * 1; i = i * 0; i = i | 0; i = i & -1; i = 5 - i; i = i - 5; i = 0 - i; i = i ? i : 0; i = l ? 1 : 2; i = i > 0 ? i < 5 ? 1 : 2 : 3; }
+-- case
+step: /usr/bin/lint a.c
+step: /usr/bin/lint -abchvx a.c
+
+== good-float
+# cgram.y, pftn.c, trees.c, optim.c: the language: float
+-- a.c
+double r;
+float f, g, *pf, arf[5];
+ef0() { r = f + g; r = f + 3; r = arf[2] + g; }
+ef1() { r = f - g; r = f - 3; r = arf[2] - g; }
+ef2() { r = f * g; r = f * 3; r = arf[2] * g; }
+ef3() { r = f / g; r = f / 3; r = arf[2] / g; }
+ef10() { r = f < g; r = f < 3; r = arf[2] < g; }
+ef11() { r = f <= g; r = f <= 3; r = arf[2] <= g; }
+ef12() { r = f > g; r = f > 3; r = arf[2] > g; }
+ef13() { r = f >= g; r = f >= 3; r = arf[2] >= g; }
+ef14() { r = f == g; r = f == 3; r = arf[2] == g; }
+ef15() { r = f != g; r = f != 3; r = arf[2] != g; }
+ef16() { r = f && g; r = f && 3; r = arf[2] && g; }
+ef17() { r = f || g; r = f || 3; r = arf[2] || g; }
+ef18() { f = g; f = 3; arf[2] = g; }
+ef19() { f += g; f += 3; arf[2] += g; }
+ef20() { f -= g; f -= 3; arf[2] -= g; }
+ef21() { f *= g; f *= 3; arf[2] *= g; }
+ef22() { f /= g; f /= 3; arf[2] /= g; }
+uf() { r = -f; r = !f; f++; f--; ++f; --f; r = pf[1]; r = *pf; pf = &f; pf++; *pf++; *--pf; r = f ? f : g; r = sizeof f; r = (f, g); }
+double d, e, *pd, ard[5];
+ed0() { r = d + e; r = d + 3; r = ard[2] + e; }
+ed1() { r = d - e; r = d - 3; r = ard[2] - e; }
+ed2() { r = d * e; r = d * 3; r = ard[2] * e; }
+ed3() { r = d / e; r = d / 3; r = ard[2] / e; }
+ed10() { r = d < e; r = d < 3; r = ard[2] < e; }
+ed11() { r = d <= e; r = d <= 3; r = ard[2] <= e; }
+ed12() { r = d > e; r = d > 3; r = ard[2] > e; }
+ed13() { r = d >= e; r = d >= 3; r = ard[2] >= e; }
+ed14() { r = d == e; r = d == 3; r = ard[2] == e; }
+ed15() { r = d != e; r = d != 3; r = ard[2] != e; }
+ed16() { r = d && e; r = d && 3; r = ard[2] && e; }
+ed17() { r = d || e; r = d || 3; r = ard[2] || e; }
+ed18() { d = e; d = 3; ard[2] = e; }
+ed19() { d += e; d += 3; ard[2] += e; }
+ed20() { d -= e; d -= 3; ard[2] -= e; }
+ed21() { d *= e; d *= 3; ard[2] *= e; }
+ed22() { d /= e; d /= 3; ard[2] /= e; }
+ud() { r = -d; r = !d; d++; d--; ++d; --d; r = pd[1]; r = *pd; pd = &d; pd++; *pd++; *--pd; r = d ? d : e; r = sizeof d; r = (d, e); }
+int i; long l; unsigned u; char c;
+mix() { i = f; f = i; d = i; i = d; l = d; d = l; u = d; d = u; c = d; d = c; f = d; d = f; i += d; d += i; f *= 2; d = f + 1; d = f * g + d / e - 1.5; i = d < f; i = d == 0; if (d) i = 1; if (!f) i = 2; d = (double)i; f = (float)l; i = (int)(d + .5); d = i ? d : f; d = -d; d = sin(d) + sqrt(2.0); fun(f, d, 1.0); return i; }
+double sin(), sqrt(), ret() { return 1; } float fret() { return d; }
+-- case
+step: /usr/bin/lint a.c
+
+== good-ptr
+# cgram.y, pftn.c, trees.c, optim.c: the language: ptr
+-- a.c
+struct s { int a; char b; long c; struct s *n; int f1:4, f2:4; unsigned f3:8; char arr[4]; struct { int in; } sub; } x, y, *p, *q, sa[4], *spa[3]; union u { int i; char c[2]; struct s s; } un, *pun;
+int i, *ip, *iq, ia[5], im[3][4], (*pa)[4], **ipp; char *cp, cs[10]; long *lp; int (*fp)(), g(), *h(); unsigned uu; struct s rs(), *rp();
+t1() { p->a = 1; x.a = p->b; p->n->n->c = 5; (*p).a++; p->a += 2; --p->c; i = p->arr[2]; p->arr[i] = 3; cp = p->arr; cp = &p->arr[1]; p->sub.in = 4; i = sa[i].a; sa[2].b = 'a'; spa[1]->a = 2; un.i = 1; un.c[1] = 2; un.s.a = 3; pun->s.n->a = 4; }
+t2() { x.f1 = 3; x.f2 = x.f1; p->f3 = i; i = p->f3; x.f1++; x.f1 += 2; p->f2 |= 1; if (x.f1) i = 1; if (p->f3 == 5) i = 2; x.f1 = x.f2 = 1; }
+t3() { x = y; *p = x; x = *p; sa[1] = *q; *p++ = *q++; x = rs(); rs().a; rp()->a = 1; p = &sa[2]; p = sa; p = sa + i; p += 2; p -= i; p++; --p; i = p - q; i = &sa[3] - p; if (p == q) ; if (p < q) ; if (p) ; if (!p) ; if (p == 0) ; p = 0; }
+t4() { ip = ia; ip = &i; *ip = 3; i = *ip++; i = *++ip; i = (*ip)++; i = ip[2]; i = 2[ia]; i = ia[i + 1]; ia[i - 1] = i; i = im[1][2]; i = im[i][2]; im[i][i] = 1; pa = im; pa++; i = (*pa)[2]; i = *im[1]; i = **im; ip = im[2]; ipp = &ip; i = **ipp; *ipp = ia; i = ip - iq; i = cp - cs; lp = (long *)ip; *lp++ = 5; cs[i] = cs[i + 1]; *cp++ = 0; while (*cp++) ; }
+t5() { fp = g; fp = &g; i = (*fp)(); i = (*fp)(1, 2L, 'c', "s", x, &x, ia, im[1], g, 1.5); i = g() + g(); g(g(1), g(2)); ip = h(); i = *h(); i = h()[2]; (*(i ? g : fp))(i); i = (int)ip; ip = (int *)i; cp = (char *)p; p = (struct s *)cp; i = sizeof(struct s); i = sizeof x; i = sizeof(*p); i = sizeof p->arr; i = sizeof(char *[3]); i = sizeof(int (*)()); i = (char)i; (void)g(); (int (*)())i; }
+t6() { i = i, i; i = (i++, i + 1); i = (i = 3) + 1; i = ip == iq; ip = i ? ip : 0; cp = i ? "a" : cp; i = p ? p->a : 0; x.a = y.a = 1; i = !p->a && p->n; i = *cp == 'a' || *cp > 'z'; uu = *cp; i = uu; i = (*p).n->arr[p->a]; asm("nop"); return p->a; }
+-- case
+step: /usr/bin/lint a.c
+step: /usr/bin/lint -abchvx a.c
+
+== good-scope
+# cgram.y, pftn.c, trees.c, optim.c: the language: scope
+-- a.c
+int x; f(x) { x = 1; { extern int y; extern int ff(); char x; x = 'a'; y = ff(); { struct t { int a; } x; x.a = 1; } } return x; }
+static g() { return 1; } static int h(); static int h() { return g(); } int y;
+struct t { char b; }; k() { struct t { int a; } v; struct t2; v.a = 1; { enum { in1, in2 } e; e = in1; } { typedef char T; T c; c = 1; } return v.a; }
+typedef int T; m(T1, T2) int T1; { T a; T *b; b = &a; *b = T1; return T2; }
+n(a, b) int a[], b(); { return a[1] + (*b)(); } o(p) char p; { p++; return p; } r(s) short s; { return s; } q(f) float f; { return f; }
+register int big1; int lab() { x: goto x; } int rec(n) { return n ? rec(n - 1) : 0; }
+reg(a, b, c, d, e, f, g) register a, b, c, d, e, f, g; { register h, i, j, k; register char *p, *q; register long l; h = a; i = b; j = c; k = d; p = q; l = e; return f + g + h + i + j + k + *p + l; }
+-- case
+step: /usr/bin/lint a.c
+step: /usr/bin/lint -abchvx a.c
+
+== good-lint
+# cgram.y, pftn.c, trees.c, optim.c: the language: lint
+-- a.c
+/* LINTLIBRARY */
+/* VARARGS1 */
+va(a, b) { return a + b; }
+/* VARARGS */
+vb(a) { return a; }
+/* ARGSUSED */
+au(a, b) { return 1; }
+/* PRINTFLIKE2 */
+nr(a) { for (;;) ; /* NOTREACHED */ }
+/* NOSTRICT */
+ns() { int i; long l; l = 1; i = l; return i; }
+nr2(a) { switch (a) { case 1: exit(1); /* NOTREACHED */ case 2: return 2; } return 3; }
+-- case
+step: /usr/bin/lint a.c
+step: /usr/bin/lint -abchvx a.c
+
+== bad-order
+# the messages: order
+-- a.c
+f() { int i, a[3]; i = 0; a[i] = i++; i = i++; i = i + i++; a[i++] = a[i]; return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-before
+# the messages: before
+-- a.c
+f() { int i, j, k; register r; i = j; k += 1; i = r; return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-hides
+# the messages: hides
+-- a.c
+int x; f(a) { int a; int x; char f; x = 1; { int x; x = 2; } return x; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-unused
+# the messages: unused
+-- a.c
+f(a, b, c) int d; { int x, y; static int z; extern int w; y = 1; return c; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-andarray
+# the messages: andarray
+-- a.c
+f() { int a[3], *p, g(), (*fp)(); p = &a; fp = &g; p = &a[0]; return *p + (*fp)(); }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-oldops
+# the messages: oldops
+-- a.c
+f() { int i; i =+ 1; i =- 1; i =* 2; i =/ 2; i =% 2; i =& 1; i =| 1; i =^ 1; i =<< 1; i =>> 1; i =-1; i =<x; i =>y; return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-bcd
+# the messages: bcd
+-- a.c
+int i = `abc`; int j = `abcdefgh`; int k = `ab
+`;
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-fnarg
+# the messages: fnarg
+-- a.c
+f(g) int g() { return 1; } f2(h) int h() ; { return h(); } int a[3](); int b()[3]; int c()();
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-structasgn
+# the messages: structasgn
+-- a.c
+struct a { int x; } s1; struct b { int x; } s2, *p; f() { s1 = s2; s1 = *p; p = &s1; s1 = 1; if (s1) return s1; return s1 + 1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-asm
+# the messages: asm
+-- a.c
+f() { asm(1); asm "x"; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-init1
+# the messages: init1
+-- a.c
+int a = { 1, 2 }; extern int b = 3; union { int x; } u = { 1 }; int c = f(); int d = a; char e[2] = "abc"; int g[2] = { 1, 2, 3 }; f() { int l[2] = { 1, 2 }; struct { int a; } s = { 1 }; static int t[] = { 1 }; return l[0] + t[0] + s.a; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-init2
+# the messages: init2
+-- a.c
+int *p = &q; int *r = 1; char *s = { "a", "b" }; int t[] = { { 1, 2 }, 3 }; int u = "abc"; float v = "a"; struct { int a; } w = 5; int x[2][2] = { { 1, 2, 3 } }; char y[3] = { "ab", "c" }; int z[];
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-init3
+# the messages: init3
+-- a.c
+int a = 1 / 0; int b = 5 % 0; int c = 1.5; float f = 1. / 0.; int d = &b + 1; int e = (&b, 1); int g = b ? 1 : 2; long l = &b; char h = 300; struct x { int i:3; } i = { 9 }; int j[2] = { 1, 2 ; int k;
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-cantaddr
+# the messages: cantaddr
+-- a.c
+f() { register int r; int *p; p = &r; p = &5; p = &(r + 1); p = &f(); p = &f; struct { int b:3; } s; p = &s.b; return *p; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-cases
+# the messages: cases
+-- a.c
+f(i) { case 1: i = 1; default: i = 2; switch (i) { case 1: case 1: case i: case 1.5: default: default: ; } break; continue; while (1) { switch (i) { case 2: continue; } } }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-compare
+# the messages: compare
+-- a.c
+f(p) char *p; { unsigned u; char c; u = 1; if (u < -1) ; if (u < 0) ; if (u >= 0) ; if (u <= 0) ; if (u > 0) ; if (-1 < u) ; c = *p; if (c < 0) ; if (c == -1) ; if (c == 400) ; if (!5) ; if (1) ; if ("a" == p) ; while (0) ; if (u == 70000) ; if (1 < u < 3) ; return u; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-convert
+# the messages: convert
+-- a.c
+f() { int i; long l; unsigned u; char c; short s; i = l = 1; i = l; l = i; l = u = 1; c = l; i = 70000; l = 1 << 20; s = l; u = l; f(l); i += l; return l; }
+long g() { int i; i = 1; return i; } int h() { long l; l = 1; return l; } double k() { return 1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-params
+# the messages: params
+-- a.c
+f(a, b) int c, a; char a; static int b; { return a; } g(a, a) { return a; } h(a) int a = 1; { return a; } i(a, b, c) struct s { int x; } a; { return a.x; } j(int a) { }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-div0
+# the messages: div0
+-- a.c
+f() { int i; float x; i = 1 / 0; i = i / 0; i = i % 0; x = 1. / 0.; i /= 0; return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-array0
+# the messages: array0
+-- a.c
+int a[]; int b[0]; int c[-1]; int d[3][]; int e[1.5]; int g[x]; f() { int a[]; int b[2][0]; return sizeof(a) + sizeof(b) + sizeof(struct u); }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-chars
+# the messages: chars
+-- a.c
+int a = ''; int b = 'abc'; int c = 'a
+'; char *s = "abc
+d"; int d = '\x'; int e = '\134777';
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-enums
+# the messages: enums
+-- a.c
+enum a { A, B } x; enum b { C, D } y; enum a { E }; enum { A }; f() { int i; x = y; x = C; x = 1; i = x; if (x == y) ; if (x < B) ; if (x == 1) ; x++; x = x + 1; switch (x) { case C: case 1: ; } return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-fields
+# the messages: fields
+-- a.c
+struct s { int a:17; char b:3; int c:0; float d:3; int e:-1; int *g:2; unsigned h:4; int f(); struct s i; struct nix j; int a; int :20; } x; int k:3; f() { int l:3; x.h = 20; x.h = -1; x.b = 8; return x.h + sizeof(x.h); }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-returns
+# the messages: returns
+-- a.c
+f(i) { if (i) return 1; return; } g(i) { if (i) return 1; } void h() { return 1; } h2() { int i; i = h(); h() + 1; return i; } void v; void w[3]; int (k)(); void (*vp)();
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-rettype
+# the messages: rettype
+-- a.c
+int f()(); struct s { int a; } g() { return 1; } int a[3](); int (h())[3]; struct s k() { struct s x; return x.a; } char *m() { return 5; } int n() { return "a"; } register int o() { } auto p() { } typedef int q() { } extern r() { return 1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-pointers
+# the messages: pointers
+-- a.c
+f() { int i, *ip; char *cp; struct s { int a; } *sp; long *lp; double d; i = ip; ip = i; ip = cp; cp = ip; ip = 5; sp = ip; i = ip + cp; i = ip - cp; i = *i; i = -ip; ip = ip * 2; i = ip == cp; i = ip == i; i = ip < 5; if (ip == 0) ; i = ip ? cp : ip; i = ip ? 1 : cp; d = ip; lp = cp; i = ip & 1; i = ~ip; i = !ip; ip += ip; i[ip] = 1; i = i[i]; i = (*ip)(); i = i(); i = sp(); ip = ip + d; return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-members
+# the messages: members
+-- a.c
+struct a { int x, y; } sa, *pa; struct b { char x; long z; } sb; union u { int m; } su; int i; f() { i = sa.z; i = sa.nix; i = i.x; i = pa.x; i = sa->x; i = su.x; i = i->y; i = f().x; i = (sa, 1).x; i = sa.x.y; i = 5->x; i = pa->m; return i; }
+struct c { int x; char y; }; struct d { struct { int x; } in; union { int q; }; };
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-lhs
+# the messages: lhs
+-- a.c
+f() { int i, a[3]; struct s { int b; } s, t(); 5 = i; i + 1 = 2; a = 0; f = 1; i++ = 3; (i = 1) = 2; -i = 3; "a" = i; t().b = 1; ++5; i++++; (char)i = 3; f()++; return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-register
+# the messages: register
+-- a.c
+register int a; f() { register double d; register struct { int a; } s; register int r[3]; register static int q; auto register int z; static auto y; extern auto w; typedef static u; return 1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-types
+# the messages: types
+-- a.c
+long short a; unsigned float b; int char c; unsigned double d; long long e; short char f; unsigned unsigned g; long char h; struct s int i; double long j; short float k; unsigned struct t { int a; } l; int int m;
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-undefs
+# the messages: undefs
+-- a.c
+struct nix x; struct nix2 *p; f() { y = 1; z(); p->a = 1; *p; p++; goto nolabel; return sizeof(struct nix3) + sizeof(*p); } struct e { }; union e2 { }; enum nix4 q; g() { l: l: return 1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-null
+# the messages: null
+-- a.c
+f() { int i; i; 5; i + 1; i == 1; *(&i); f; i, 1; f() + 1; i ? 1 : 2; -i; (int)i; return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-reached
+# the messages: reached
+-- a.c
+f(i) { return 1; i = 2; goto l; i = 3; l: i = 4; while (1) { i = 5; } i = 6; for (;;) ; i = 7; } g(i) { switch (i) { i = 1; case 1: return 1; default: return 2; } i = 2; } h(i) { goto in; while (i) { in: i--; } for (;;) { i = 1; } } k(i) { if (i) return 1; else return 2; i = 1; } m(i) { do { continue; i = 1; } while (i); break; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-prec
+# the messages: prec
+-- a.c
+f(a, b, c) { if (a & b == c) ; if (a == b & c) ; a = b << c + 1; a = b | c == 1; if (a = b) ; a = !b == c; a = a < b == c; a = b & c | 1; a = b && c || a; a = a + b << 1; return a; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-redecl
+# the messages: redecl
+-- a.c
+int a; char a; int f(); char f(); extern int b; static int b; int c[3]; int c[4]; int d = 1; int d = 2; struct s { int x; }; struct s { int y; }; union s { int z; }; typedef int T; typedef char T; int T; int g() { return 1; } int g() { return 2; } static int h(); int h() { return 1; } extern double f(); main() { extern char a; extern long f(); char (*b)(); { int b; } return a; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-sizes
+# the messages: sizes
+-- a.c
+int a[200][200]; struct big { int x[20000]; } s; char c[70000]; f() { int l[20000]; return sizeof(a) + sizeof(int[]) + sizeof(f) + sizeof(f()) + sizeof(void) + sizeof("abc") + sizeof(1 + 1L); }
+-- case
+step: /usr/bin/lint -h a.c
+
+== bad-consts
+# the messages: consts
+-- a.c
+long a = 4294967295; int b = 100000; long c = 0xfffffffff; int d = 0x; int e = 09; int g = 018; double f = 1e; double h = 1e+; double i = 1e400; int j = 0xg; int k = 1.2.3; int l = 12abc;
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-brace
+# the messages: syn-brace
+-- a.c
+f() { if (1) { return 1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-brace2
+# the messages: syn-brace2
+-- a.c
+f() { return 1; } }
+int x;
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-paren
+# the messages: syn-paren
+-- a.c
+f() { return (1 + 2; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-semi
+# the messages: syn-semi
+-- a.c
+int a
+int b;
+f() { int i i = 1; return i }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-expr
+# the messages: syn-expr
+-- a.c
+f() { int i; i = + ; i = * 3 /; i = (; i = [1]; i = a b; return i; }
+g() { return 1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-stmt
+# the messages: syn-stmt
+-- a.c
+f() { if 1 return; while () ; for (;) ; do 1; else ; switch { } return 1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-decl
+# the messages: syn-decl
+-- a.c
+int 5; int , a; int *; struct { int } s; struct { 5 } t; char x[3; enum { } e; enum { 1 } g; typedef; ; int (a;
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-char
+# the messages: syn-char
+-- a.c
+int a = @; int b = $c; f() { return \1; # 5
+ }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-eofcomment
+# the messages: syn-eofcomment
+-- a.c
+int a; /* no end
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-eofstring
+# the messages: syn-eofstring
+-- a.c
+char *s = "no end
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-keyword
+# the messages: syn-keyword
+-- a.c
+int if; int while() { } f() { int return; } goto x; break;
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-args
+# the messages: syn-args
+-- a.c
+f(a,) { } g(,) { } h(1) { } i(a b) { }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-cast
+# the messages: syn-cast
+-- a.c
+f() { int i; i = (int[3])i; i = (int())i; i = (struct s { int a; })i; i = (nix)i; i = (void)i; i = (double *)1.5; return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-void
+# the messages: syn-void
+-- a.c
+void f(a) void a; { void b; int i; i = (void)1 + 2; if (f(1)) ; i = f(2); return (void)3; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-nest
+# the messages: syn-nest
+-- a.c
+f() { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) { if (1) ; } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-deep
+# the messages: syn-deep
+-- a.c
+int x = ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))));
+f(a) { return ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((a + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1); }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-manysyms
+# the messages: syn-manysyms
+-- a.c
+int v0;
+int v1;
+int v2;
+int v3;
+int v4;
+int v5;
+int v6;
+int v7;
+int v8;
+int v9;
+int v10;
+int v11;
+int v12;
+int v13;
+int v14;
+int v15;
+int v16;
+int v17;
+int v18;
+int v19;
+int v20;
+int v21;
+int v22;
+int v23;
+int v24;
+int v25;
+int v26;
+int v27;
+int v28;
+int v29;
+int v30;
+int v31;
+int v32;
+int v33;
+int v34;
+int v35;
+int v36;
+int v37;
+int v38;
+int v39;
+int v40;
+int v41;
+int v42;
+int v43;
+int v44;
+int v45;
+int v46;
+int v47;
+int v48;
+int v49;
+int v50;
+int v51;
+int v52;
+int v53;
+int v54;
+int v55;
+int v56;
+int v57;
+int v58;
+int v59;
+int v60;
+int v61;
+int v62;
+int v63;
+int v64;
+int v65;
+int v66;
+int v67;
+int v68;
+int v69;
+int v70;
+int v71;
+int v72;
+int v73;
+int v74;
+int v75;
+int v76;
+int v77;
+int v78;
+int v79;
+int v80;
+int v81;
+int v82;
+int v83;
+int v84;
+int v85;
+int v86;
+int v87;
+int v88;
+int v89;
+int v90;
+int v91;
+int v92;
+int v93;
+int v94;
+int v95;
+int v96;
+int v97;
+int v98;
+int v99;
+int v100;
+int v101;
+int v102;
+int v103;
+int v104;
+int v105;
+int v106;
+int v107;
+int v108;
+int v109;
+int v110;
+int v111;
+int v112;
+int v113;
+int v114;
+int v115;
+int v116;
+int v117;
+int v118;
+int v119;
+int v120;
+int v121;
+int v122;
+int v123;
+int v124;
+int v125;
+int v126;
+int v127;
+int v128;
+int v129;
+int v130;
+int v131;
+int v132;
+int v133;
+int v134;
+int v135;
+int v136;
+int v137;
+int v138;
+int v139;
+int v140;
+int v141;
+int v142;
+int v143;
+int v144;
+int v145;
+int v146;
+int v147;
+int v148;
+int v149;
+int v150;
+int v151;
+int v152;
+int v153;
+int v154;
+int v155;
+int v156;
+int v157;
+int v158;
+int v159;
+int v160;
+int v161;
+int v162;
+int v163;
+int v164;
+int v165;
+int v166;
+int v167;
+int v168;
+int v169;
+int v170;
+int v171;
+int v172;
+int v173;
+int v174;
+int v175;
+int v176;
+int v177;
+int v178;
+int v179;
+int v180;
+int v181;
+int v182;
+int v183;
+int v184;
+int v185;
+int v186;
+int v187;
+int v188;
+int v189;
+int v190;
+int v191;
+int v192;
+int v193;
+int v194;
+int v195;
+int v196;
+int v197;
+int v198;
+int v199;
+int v200;
+int v201;
+int v202;
+int v203;
+int v204;
+int v205;
+int v206;
+int v207;
+int v208;
+int v209;
+int v210;
+int v211;
+int v212;
+int v213;
+int v214;
+int v215;
+int v216;
+int v217;
+int v218;
+int v219;
+int v220;
+int v221;
+int v222;
+int v223;
+int v224;
+int v225;
+int v226;
+int v227;
+int v228;
+int v229;
+int v230;
+int v231;
+int v232;
+int v233;
+int v234;
+int v235;
+int v236;
+int v237;
+int v238;
+int v239;
+int v240;
+int v241;
+int v242;
+int v243;
+int v244;
+int v245;
+int v246;
+int v247;
+int v248;
+int v249;
+int v250;
+int v251;
+int v252;
+int v253;
+int v254;
+int v255;
+int v256;
+int v257;
+int v258;
+int v259;
+int v260;
+int v261;
+int v262;
+int v263;
+int v264;
+int v265;
+int v266;
+int v267;
+int v268;
+int v269;
+int v270;
+int v271;
+int v272;
+int v273;
+int v274;
+int v275;
+int v276;
+int v277;
+int v278;
+int v279;
+int v280;
+int v281;
+int v282;
+int v283;
+int v284;
+int v285;
+int v286;
+int v287;
+int v288;
+int v289;
+int v290;
+int v291;
+int v292;
+int v293;
+int v294;
+int v295;
+int v296;
+int v297;
+int v298;
+int v299;
+int v300;
+int v301;
+int v302;
+int v303;
+int v304;
+int v305;
+int v306;
+int v307;
+int v308;
+int v309;
+int v310;
+int v311;
+int v312;
+int v313;
+int v314;
+int v315;
+int v316;
+int v317;
+int v318;
+int v319;
+int v320;
+int v321;
+int v322;
+int v323;
+int v324;
+int v325;
+int v326;
+int v327;
+int v328;
+int v329;
+int v330;
+int v331;
+int v332;
+int v333;
+int v334;
+int v335;
+int v336;
+int v337;
+int v338;
+int v339;
+int v340;
+int v341;
+int v342;
+int v343;
+int v344;
+int v345;
+int v346;
+int v347;
+int v348;
+int v349;
+int v350;
+int v351;
+int v352;
+int v353;
+int v354;
+int v355;
+int v356;
+int v357;
+int v358;
+int v359;
+int v360;
+int v361;
+int v362;
+int v363;
+int v364;
+int v365;
+int v366;
+int v367;
+int v368;
+int v369;
+int v370;
+int v371;
+int v372;
+int v373;
+int v374;
+int v375;
+int v376;
+int v377;
+int v378;
+int v379;
+int v380;
+int v381;
+int v382;
+int v383;
+int v384;
+int v385;
+int v386;
+int v387;
+int v388;
+int v389;
+int v390;
+int v391;
+int v392;
+int v393;
+int v394;
+int v395;
+int v396;
+int v397;
+int v398;
+int v399;
+int v400;
+int v401;
+int v402;
+int v403;
+int v404;
+int v405;
+int v406;
+int v407;
+int v408;
+int v409;
+int v410;
+int v411;
+int v412;
+int v413;
+int v414;
+int v415;
+int v416;
+int v417;
+int v418;
+int v419;
+int v420;
+int v421;
+int v422;
+int v423;
+int v424;
+int v425;
+int v426;
+int v427;
+int v428;
+int v429;
+int v430;
+int v431;
+int v432;
+int v433;
+int v434;
+int v435;
+int v436;
+int v437;
+int v438;
+int v439;
+int v440;
+int v441;
+int v442;
+int v443;
+int v444;
+int v445;
+int v446;
+int v447;
+int v448;
+int v449;
+int v450;
+int v451;
+int v452;
+int v453;
+int v454;
+int v455;
+int v456;
+int v457;
+int v458;
+int v459;
+int v460;
+int v461;
+int v462;
+int v463;
+int v464;
+int v465;
+int v466;
+int v467;
+int v468;
+int v469;
+int v470;
+int v471;
+int v472;
+int v473;
+int v474;
+int v475;
+int v476;
+int v477;
+int v478;
+int v479;
+int v480;
+int v481;
+int v482;
+int v483;
+int v484;
+int v485;
+int v486;
+int v487;
+int v488;
+int v489;
+int v490;
+int v491;
+int v492;
+int v493;
+int v494;
+int v495;
+int v496;
+int v497;
+int v498;
+int v499;
+int v500;
+int v501;
+int v502;
+int v503;
+int v504;
+int v505;
+int v506;
+int v507;
+int v508;
+int v509;
+int v510;
+int v511;
+int v512;
+int v513;
+int v514;
+int v515;
+int v516;
+int v517;
+int v518;
+int v519;
+int v520;
+int v521;
+int v522;
+int v523;
+int v524;
+int v525;
+int v526;
+int v527;
+int v528;
+int v529;
+int v530;
+int v531;
+int v532;
+int v533;
+int v534;
+int v535;
+int v536;
+int v537;
+int v538;
+int v539;
+int v540;
+int v541;
+int v542;
+int v543;
+int v544;
+int v545;
+int v546;
+int v547;
+int v548;
+int v549;
+int v550;
+int v551;
+int v552;
+int v553;
+int v554;
+int v555;
+int v556;
+int v557;
+int v558;
+int v559;
+int v560;
+int v561;
+int v562;
+int v563;
+int v564;
+int v565;
+int v566;
+int v567;
+int v568;
+int v569;
+int v570;
+int v571;
+int v572;
+int v573;
+int v574;
+int v575;
+int v576;
+int v577;
+int v578;
+int v579;
+int v580;
+int v581;
+int v582;
+int v583;
+int v584;
+int v585;
+int v586;
+int v587;
+int v588;
+int v589;
+int v590;
+int v591;
+int v592;
+int v593;
+int v594;
+int v595;
+int v596;
+int v597;
+int v598;
+int v599;
+int v600;
+int v601;
+int v602;
+int v603;
+int v604;
+int v605;
+int v606;
+int v607;
+int v608;
+int v609;
+int v610;
+int v611;
+int v612;
+int v613;
+int v614;
+int v615;
+int v616;
+int v617;
+int v618;
+int v619;
+int v620;
+int v621;
+int v622;
+int v623;
+int v624;
+int v625;
+int v626;
+int v627;
+int v628;
+int v629;
+int v630;
+int v631;
+int v632;
+int v633;
+int v634;
+int v635;
+int v636;
+int v637;
+int v638;
+int v639;
+int v640;
+int v641;
+int v642;
+int v643;
+int v644;
+int v645;
+int v646;
+int v647;
+int v648;
+int v649;
+int v650;
+int v651;
+int v652;
+int v653;
+int v654;
+int v655;
+int v656;
+int v657;
+int v658;
+int v659;
+int v660;
+int v661;
+int v662;
+int v663;
+int v664;
+int v665;
+int v666;
+int v667;
+int v668;
+int v669;
+int v670;
+int v671;
+int v672;
+int v673;
+int v674;
+int v675;
+int v676;
+int v677;
+int v678;
+int v679;
+int v680;
+int v681;
+int v682;
+int v683;
+int v684;
+int v685;
+int v686;
+int v687;
+int v688;
+int v689;
+int v690;
+int v691;
+int v692;
+int v693;
+int v694;
+int v695;
+int v696;
+int v697;
+int v698;
+int v699;
+int v700;
+int v701;
+int v702;
+int v703;
+int v704;
+int v705;
+int v706;
+int v707;
+int v708;
+int v709;
+int v710;
+int v711;
+int v712;
+int v713;
+int v714;
+int v715;
+int v716;
+int v717;
+int v718;
+int v719;
+int v720;
+int v721;
+int v722;
+int v723;
+int v724;
+int v725;
+int v726;
+int v727;
+int v728;
+int v729;
+int v730;
+int v731;
+int v732;
+int v733;
+int v734;
+int v735;
+int v736;
+int v737;
+int v738;
+int v739;
+int v740;
+int v741;
+int v742;
+int v743;
+int v744;
+int v745;
+int v746;
+int v747;
+int v748;
+int v749;
+int v750;
+int v751;
+int v752;
+int v753;
+int v754;
+int v755;
+int v756;
+int v757;
+int v758;
+int v759;
+int v760;
+int v761;
+int v762;
+int v763;
+int v764;
+int v765;
+int v766;
+int v767;
+int v768;
+int v769;
+int v770;
+int v771;
+int v772;
+int v773;
+int v774;
+int v775;
+int v776;
+int v777;
+int v778;
+int v779;
+int v780;
+int v781;
+int v782;
+int v783;
+int v784;
+int v785;
+int v786;
+int v787;
+int v788;
+int v789;
+int v790;
+int v791;
+int v792;
+int v793;
+int v794;
+int v795;
+int v796;
+int v797;
+int v798;
+int v799;
+int v800;
+int v801;
+int v802;
+int v803;
+int v804;
+int v805;
+int v806;
+int v807;
+int v808;
+int v809;
+int v810;
+int v811;
+int v812;
+int v813;
+int v814;
+int v815;
+int v816;
+int v817;
+int v818;
+int v819;
+int v820;
+int v821;
+int v822;
+int v823;
+int v824;
+int v825;
+int v826;
+int v827;
+int v828;
+int v829;
+int v830;
+int v831;
+int v832;
+int v833;
+int v834;
+int v835;
+int v836;
+int v837;
+int v838;
+int v839;
+int v840;
+int v841;
+int v842;
+int v843;
+int v844;
+int v845;
+int v846;
+int v847;
+int v848;
+int v849;
+int v850;
+int v851;
+int v852;
+int v853;
+int v854;
+int v855;
+int v856;
+int v857;
+int v858;
+int v859;
+int v860;
+int v861;
+int v862;
+int v863;
+int v864;
+int v865;
+int v866;
+int v867;
+int v868;
+int v869;
+int v870;
+int v871;
+int v872;
+int v873;
+int v874;
+int v875;
+int v876;
+int v877;
+int v878;
+int v879;
+int v880;
+int v881;
+int v882;
+int v883;
+int v884;
+int v885;
+int v886;
+int v887;
+int v888;
+int v889;
+int v890;
+int v891;
+int v892;
+int v893;
+int v894;
+int v895;
+int v896;
+int v897;
+int v898;
+int v899;
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-manycases
+# the messages: syn-manycases
+-- a.c
+f(i) { switch (i) { case 0: i = 0; break; case 3: i = 1; break; case 6: i = 2; break; case 9: i = 3; break; case 12: i = 4; break; case 15: i = 5; break; case 18: i = 6; break; case 21: i = 7; break; case 24: i = 8; break; case 27: i = 9; break; case 30: i = 10; break; case 33: i = 11; break; case 36: i = 12; break; case 39: i = 13; break; case 42: i = 14; break; case 45: i = 15; break; case 48: i = 16; break; case 51: i = 17; break; case 54: i = 18; break; case 57: i = 19; break; case 60: i = 20; break; case 63: i = 21; break; case 66: i = 22; break; case 69: i = 23; break; case 72: i = 24; break; case 75: i = 25; break; case 78: i = 26; break; case 81: i = 27; break; case 84: i = 28; break; case 87: i = 29; break; case 90: i = 30; break; case 93: i = 31; break; case 96: i = 32; break; case 99: i = 33; break; case 102: i = 34; break; case 105: i = 35; break; case 108: i = 36; break; case 111: i = 37; break; case 114: i = 38; break; case 117: i = 39; break; case 120: i = 40; break; case 123: i = 41; break; case 126: i = 42; break; case 129: i = 43; break; case 132: i = 44; break; case 135: i = 45; break; case 138: i = 46; break; case 141: i = 47; break; case 144: i = 48; break; case 147: i = 49; break; case 150: i = 50; break; case 153: i = 51; break; case 156: i = 52; break; case 159: i = 53; break; case 162: i = 54; break; case 165: i = 55; break; case 168: i = 56; break; case 171: i = 57; break; case 174: i = 58; break; case 177: i = 59; break; case 180: i = 60; break; case 183: i = 61; break; case 186: i = 62; break; case 189: i = 63; break; case 192: i = 64; break; case 195: i = 65; break; case 198: i = 66; break; case 201: i = 67; break; case 204: i = 68; break; case 207: i = 69; break; case 210: i = 70; break; case 213: i = 71; break; case 216: i = 72; break; case 219: i = 73; break; case 222: i = 74; break; case 225: i = 75; break; case 228: i = 76; break; case 231: i = 77; break; case 234: i = 78; break; case 237: i = 79; break; case 240: i = 80; break; case 243: i = 81; break; case 246: i = 82; break; case 249: i = 83; break; case 252: i = 84; break; case 255: i = 85; break; case 258: i = 86; break; case 261: i = 87; break; case 264: i = 88; break; case 267: i = 89; break; case 270: i = 90; break; case 273: i = 91; break; case 276: i = 92; break; case 279: i = 93; break; case 282: i = 94; break; case 285: i = 95; break; case 288: i = 96; break; case 291: i = 97; break; case 294: i = 98; break; case 297: i = 99; break; case 300: i = 100; break; case 303: i = 101; break; case 306: i = 102; break; case 309: i = 103; break; case 312: i = 104; break; case 315: i = 105; break; case 318: i = 106; break; case 321: i = 107; break; case 324: i = 108; break; case 327: i = 109; break; case 330: i = 110; break; case 333: i = 111; break; case 336: i = 112; break; case 339: i = 113; break; case 342: i = 114; break; case 345: i = 115; break; case 348: i = 116; break; case 351: i = 117; break; case 354: i = 118; break; case 357: i = 119; break; case 360: i = 120; break; case 363: i = 121; break; case 366: i = 122; break; case 369: i = 123; break; case 372: i = 124; break; case 375: i = 125; break; case 378: i = 126; break; case 381: i = 127; break; case 384: i = 128; break; case 387: i = 129; break; case 390: i = 130; break; case 393: i = 131; break; case 396: i = 132; break; case 399: i = 133; break; case 402: i = 134; break; case 405: i = 135; break; case 408: i = 136; break; case 411: i = 137; break; case 414: i = 138; break; case 417: i = 139; break; case 420: i = 140; break; case 423: i = 141; break; case 426: i = 142; break; case 429: i = 143; break; case 432: i = 144; break; case 435: i = 145; break; case 438: i = 146; break; case 441: i = 147; break; case 444: i = 148; break; case 447: i = 149; break; case 450: i = 150; break; case 453: i = 151; break; case 456: i = 152; break; case 459: i = 153; break; case 462: i = 154; break; case 465: i = 155; break; case 468: i = 156; break; case 471: i = 157; break; case 474: i = 158; break; case 477: i = 159; break; case 480: i = 160; break; case 483: i = 161; break; case 486: i = 162; break; case 489: i = 163; break; case 492: i = 164; break; case 495: i = 165; break; case 498: i = 166; break; case 501: i = 167; break; case 504: i = 168; break; case 507: i = 169; break; case 510: i = 170; break; case 513: i = 171; break; case 516: i = 172; break; case 519: i = 173; break; case 522: i = 174; break; case 525: i = 175; break; case 528: i = 176; break; case 531: i = 177; break; case 534: i = 178; break; case 537: i = 179; break; case 540: i = 180; break; case 543: i = 181; break; case 546: i = 182; break; case 549: i = 183; break; case 552: i = 184; break; case 555: i = 185; break; case 558: i = 186; break; case 561: i = 187; break; case 564: i = 188; break; case 567: i = 189; break; case 570: i = 190; break; case 573: i = 191; break; case 576: i = 192; break; case 579: i = 193; break; case 582: i = 194; break; case 585: i = 195; break; case 588: i = 196; break; case 591: i = 197; break; case 594: i = 198; break; case 597: i = 199; break; case 600: i = 200; break; case 603: i = 201; break; case 606: i = 202; break; case 609: i = 203; break; case 612: i = 204; break; case 615: i = 205; break; case 618: i = 206; break; case 621: i = 207; break; case 624: i = 208; break; case 627: i = 209; break; case 630: i = 210; break; case 633: i = 211; break; case 636: i = 212; break; case 639: i = 213; break; case 642: i = 214; break; case 645: i = 215; break; case 648: i = 216; break; case 651: i = 217; break; case 654: i = 218; break; case 657: i = 219; break; case 660: i = 220; break; case 663: i = 221; break; case 666: i = 222; break; case 669: i = 223; break; case 672: i = 224; break; case 675: i = 225; break; case 678: i = 226; break; case 681: i = 227; break; case 684: i = 228; break; case 687: i = 229; break; case 690: i = 230; break; case 693: i = 231; break; case 696: i = 232; break; case 699: i = 233; break; case 702: i = 234; break; case 705: i = 235; break; case 708: i = 236; break; case 711: i = 237; break; case 714: i = 238; break; case 717: i = 239; break; case 720: i = 240; break; case 723: i = 241; break; case 726: i = 242; break; case 729: i = 243; break; case 732: i = 244; break; case 735: i = 245; break; case 738: i = 246; break; case 741: i = 247; break; case 744: i = 248; break; case 747: i = 249; break; case 750: i = 250; break; case 753: i = 251; break; case 756: i = 252; break; case 759: i = 253; break; case 762: i = 254; break; case 765: i = 255; break; case 768: i = 256; break; case 771: i = 257; break; case 774: i = 258; break; case 777: i = 259; break; } return i; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-manyerrs
+# the messages: syn-manyerrs
+-- a.c
+int a0 = x0;
+int a1 = x1;
+int a2 = x2;
+int a3 = x3;
+int a4 = x4;
+int a5 = x5;
+int a6 = x6;
+int a7 = x7;
+int a8 = x8;
+int a9 = x9;
+int a10 = x10;
+int a11 = x11;
+int a12 = x12;
+int a13 = x13;
+int a14 = x14;
+int a15 = x15;
+int a16 = x16;
+int a17 = x17;
+int a18 = x18;
+int a19 = x19;
+int a20 = x20;
+int a21 = x21;
+int a22 = x22;
+int a23 = x23;
+int a24 = x24;
+int a25 = x25;
+int a26 = x26;
+int a27 = x27;
+int a28 = x28;
+int a29 = x29;
+int a30 = x30;
+int a31 = x31;
+int a32 = x32;
+int a33 = x33;
+int a34 = x34;
+int a35 = x35;
+int a36 = x36;
+int a37 = x37;
+int a38 = x38;
+int a39 = x39;
+int a40 = x40;
+int a41 = x41;
+int a42 = x42;
+int a43 = x43;
+int a44 = x44;
+int a45 = x45;
+int a46 = x46;
+int a47 = x47;
+int a48 = x48;
+int a49 = x49;
+int a50 = x50;
+int a51 = x51;
+int a52 = x52;
+int a53 = x53;
+int a54 = x54;
+int a55 = x55;
+int a56 = x56;
+int a57 = x57;
+int a58 = x58;
+int a59 = x59;
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-longname
+# the messages: syn-longname
+-- a.c
+int averyverylongname1; char averyverylongname2; f() { return averyverylongname1; }
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-longstring
+# the messages: syn-longstring
+-- a.c
+char *s = "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij"; int i = 1;
+-- case
+step: /usr/bin/lint -h a.c
+
+== syn-linectl
+# the messages: syn-linectl
+-- a.c
+\043 10 "other.h"
+int a b;
+\043 20 "t.c"
+int c d;
+\043 5
+int e f;
+\043 7 "x
+int g h;
+-- case
+step: /usr/bin/lint -h a.c
+
+== options-convert
+# lint.c main: the options that take messages away or bring more
+-- a.c
+f() { int i; long l; unsigned u; char c; short s; i = l = 1; i = l; l = i; l = u = 1; c = l; i = 70000; l = 1 << 20; s = l; u = l; f(l); i += l; return l; }
+long g() { int i; i = 1; return i; } int h() { long l; l = 1; return l; } double k() { return 1; }
+-- case
+step: /usr/bin/lint -a a.c
+step: /usr/bin/lint -b a.c
+step: /usr/bin/lint -c a.c
+step: /usr/bin/lint -v a.c
+step: /usr/bin/lint -u a.c
+step: /usr/bin/lint -hp a.c
+step: /usr/bin/lint -s a.c
+
+== options-oldops
+# lint.c main: the options that take messages away or bring more
+-- a.c
+f() { int i; i =+ 1; i =- 1; i =* 2; i =/ 2; i =% 2; i =& 1; i =| 1; i =^ 1; i =<< 1; i =>> 1; i =-1; i =<x; i =>y; return i; }
+-- case
+step: /usr/bin/lint -a a.c
+step: /usr/bin/lint -b a.c
+step: /usr/bin/lint -c a.c
+step: /usr/bin/lint -v a.c
+step: /usr/bin/lint -u a.c
+step: /usr/bin/lint -hp a.c
+step: /usr/bin/lint -s a.c
+
+== options-null
+# lint.c main: the options that take messages away or bring more
+-- a.c
+f() { int i; i; 5; i + 1; i == 1; *(&i); f; i, 1; f() + 1; i ? 1 : 2; -i; (int)i; return i; }
+-- case
+step: /usr/bin/lint -a a.c
+step: /usr/bin/lint -b a.c
+step: /usr/bin/lint -c a.c
+step: /usr/bin/lint -v a.c
+step: /usr/bin/lint -u a.c
+step: /usr/bin/lint -hp a.c
+step: /usr/bin/lint -s a.c
+
+== options-reached
+# lint.c main: the options that take messages away or bring more
+-- a.c
+f(i) { return 1; i = 2; goto l; i = 3; l: i = 4; while (1) { i = 5; } i = 6; for (;;) ; i = 7; } g(i) { switch (i) { i = 1; case 1: return 1; default: return 2; } i = 2; } h(i) { goto in; while (i) { in: i--; } for (;;) { i = 1; } } k(i) { if (i) return 1; else return 2; i = 1; } m(i) { do { continue; i = 1; } while (i); break; }
+-- case
+step: /usr/bin/lint -a a.c
+step: /usr/bin/lint -b a.c
+step: /usr/bin/lint -c a.c
+step: /usr/bin/lint -v a.c
+step: /usr/bin/lint -u a.c
+step: /usr/bin/lint -hp a.c
+step: /usr/bin/lint -s a.c
+
+== options-unused
+# lint.c main: the options that take messages away or bring more
+-- a.c
+f(a, b, c) int d; { int x, y; static int z; extern int w; y = 1; return c; }
+-- case
+step: /usr/bin/lint -a a.c
+step: /usr/bin/lint -b a.c
+step: /usr/bin/lint -c a.c
+step: /usr/bin/lint -v a.c
+step: /usr/bin/lint -u a.c
+step: /usr/bin/lint -hp a.c
+step: /usr/bin/lint -s a.c
+
+== options-pointers
+# lint.c main: the options that take messages away or bring more
+-- a.c
+f() { int i, *ip; char *cp; struct s { int a; } *sp; long *lp; double d; i = ip; ip = i; ip = cp; cp = ip; ip = 5; sp = ip; i = ip + cp; i = ip - cp; i = *i; i = -ip; ip = ip * 2; i = ip == cp; i = ip == i; i = ip < 5; if (ip == 0) ; i = ip ? cp : ip; i = ip ? 1 : cp; d = ip; lp = cp; i = ip & 1; i = ~ip; i = !ip; ip += ip; i[ip] = 1; i = i[i]; i = (*ip)(); i = i(); i = sp(); ip = ip + d; return i; }
+-- case
+step: /usr/bin/lint -a a.c
+step: /usr/bin/lint -b a.c
+step: /usr/bin/lint -c a.c
+step: /usr/bin/lint -v a.c
+step: /usr/bin/lint -u a.c
+step: /usr/bin/lint -hp a.c
+step: /usr/bin/lint -s a.c
+
+== options-compare
+# lint.c main: the options that take messages away or bring more
+-- a.c
+f(p) char *p; { unsigned u; char c; u = 1; if (u < -1) ; if (u < 0) ; if (u >= 0) ; if (u <= 0) ; if (u > 0) ; if (-1 < u) ; c = *p; if (c < 0) ; if (c == -1) ; if (c == 400) ; if (!5) ; if (1) ; if ("a" == p) ; while (0) ; if (u == 70000) ; if (1 < u < 3) ; return u; }
+-- case
+step: /usr/bin/lint -a a.c
+step: /usr/bin/lint -b a.c
+step: /usr/bin/lint -c a.c
+step: /usr/bin/lint -v a.c
+step: /usr/bin/lint -u a.c
+step: /usr/bin/lint -hp a.c
+step: /usr/bin/lint -s a.c
+
+== options-structasgn
+# lint.c main: the options that take messages away or bring more
+-- a.c
+struct a { int x; } s1; struct b { int x; } s2, *p; f() { s1 = s2; s1 = *p; p = &s1; s1 = 1; if (s1) return s1; return s1 + 1; }
+-- case
+step: /usr/bin/lint -a a.c
+step: /usr/bin/lint -b a.c
+step: /usr/bin/lint -c a.c
+step: /usr/bin/lint -v a.c
+step: /usr/bin/lint -u a.c
+step: /usr/bin/lint -hp a.c
+step: /usr/bin/lint -s a.c
+
+== headers
+# lerror.c, lint.c: messages about headers once for all files; several files; more headers than fit
+-- h1.h
+int a b;
+struct s { int x:20; };
+-- h2.h
+char c d;
+-- a.c
+\043include "h1.h"
+\043include "h2.h"
+f() { int i; }
+-- b.c
+\043include "h1.h"
+int i j;
+-- c.c
+\043include "h2.h"
+g() { return 1; }
+-- case
+step: /usr/bin/lint a.c b.c c.c
+step: /usr/bin/lint a.c nofile.c
+step: /usr/bin/lint -z a.c
+step: /usr/bin/lint -n b.c
+step: /usr/bin/lint -lm c.c
+step: /usr/bin/lint -Ux -Dy=1 -I. c.c
+
+== direct
+# lint.c main: lint1 by itself: options, no file name, files that cannot be made
+-- a.i
+int a b;
+f() { int i; }
+-- case
+step: sh -c '/usr/lib/lint1 < a.i'
+step: sh -c '/usr/lib/lint1 -Hh -L x.c < a.i; od -c h | head'
+step: sh -c '/usr/lib/lint1 -Hnodir/h x.c < a.i'
+step: sh -c '/usr/lib/lint1 -x -H < a.i'
+step: sh -c '/usr/lib/lint1 -abc a b c < /dev/null'
+
+== headers-many
+# lerror.c: too many header files
+-- t
+i=0; while test $i -lt 24; do echo "int a$i b;" > h$i.h; echo "\043include \"h$i.h\"" >> a.c; i=`expr $i + 1`; done; lint a.c
+-- case
+step: sh t
+host: rm -f h*.h a.c
