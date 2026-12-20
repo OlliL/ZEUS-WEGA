@@ -40,6 +40,7 @@ and without the old compilers. So no effort goes into what is thrown away then (
 - 2026-12-20 (owner): byte identity of the floppies for WEGA 3.1 only.
 - 2026-12-20 (owner): the start disk: only what the sources of `WEGA/` give is built (kernel, boot, sa.*, text variants); the UDOS system, the firmware and the coupling
   software `WEGA` stay binaries in the repository.
+- 2026-12-20 (owner): the C99 driver `plz` lives in `host/` (WEGA-specific: paths, crt0, libp, libc), the submodule PLZ keeps the passes.
 - 2026-12-20 (owner): PREFIX is `WEGA/release/root`. Proposed: OLDROOT `release/build/oldroot`, made by the build, not in git.
 
 ## Known
@@ -65,7 +66,10 @@ and without the old compilers. So no effort goes into what is thrown away then (
   - Start without picture: `mame p8000_16 -rompath ... -video none -sound none -nothrottle -rs232 null_modem -bitb
     socket.127.0.0.1:PORT -flop1 w31start(.mfi) -hard wega.chd -autoboot_script ctl.lua` (mamerun.py does it; the
     console is a TCP connection to PORT).
-  - The dialogue, from power on to the single-user shell: "U880-Softwaremonitor Version 3.1 - Press RETURN": RETURN;
+  - The shortest way to the single-user shell, from the hard disk alone, no floppy (owner 2026-12-20; the way for the Lua script): `x` at the 8-bit monitor; at "Press NMI" of the
+    16-bit monitor `O D` (the primary boot loader from the hard disk); RETURN at its prompt (the secondary boot loader from /usr); RETURN at its prompt (the default kernel);
+    after a while the single-user shell. Started this way the coupling software of the start disk is not loaded: no `/dev/ud` (see below).
+  - The dialogue with the start disk, from power on to the single-user shell: "U880-Softwaremonitor Version 3.1 - Press RETURN": RETURN;
     the 8-bit prompt `>`: RETURN (the start disk is booted); "U8000-Softwaremonitor Version 3.1 - Press NMI": no NMI
     (NMI would start the hardware test and the autoboot), RETURN instead: the 16-bit monitor answers `?` and its prompt
     `*`; `O U`: "BOOTING FROM UDOS FLOPPY", the prompt `> ` of the primary boot loader; `boot`: "Boot" and `: `;
@@ -93,7 +97,7 @@ Missing, run under the emulator today (`host/tools/wbin.sh`, `$(RUN)` in the Mak
 |---|---|
 | yacc, lex | the parsers; the tables must be those of WEGA |
 | chkout | `ver.c` of the kernel (with the date of the release) |
-| uimage, the driver `plz` | PLZ programs |
+| uimage, the driver `plz` | PLZ programs; the driver goes to `host/plz` (as `host/cc/cc.c`, the paths from the same configuration), not into the submodule PLZ: it knows only the layout of WEGA (owner 2026-12-20) |
 | lint1 | the lint libraries |
 | csh (one call), `/bin/cp` | to look at: `cp` of the host does |
 | generators built from `src`: mkstr, xstr, spellin, ovsplit, maketerms, symcut, bldtab, suftabmake, proc, mtab, mign, fsepar | to compile for the host: the files they write have the byte order and the int of the Z8000 |
@@ -132,7 +136,7 @@ Each step ends with something that works; step 4 is the largest and stops none o
    - [ ] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.
 5. [ ] **The native build** in MAME from disk 2: `make OLDROOT=/z/oldroot PREFIX=/z/install all install` in `/z/src`, then the install tree out of the image (`wegafs.py extract`) and the
    same list. It also shows that the tools built here build the system again (the "self-hosted build" of the old 180). The owner runs it by hand since 2026-12-18; here it
-   becomes a script (it moves to `native/p8000-wega/` of ZEUS-WEGA later, `future-project-structure.md`). Not a must for this increment.
+   becomes a script (it moves to `native/p8000-wega/` of ZEUS-WEGA later, increment 195). Not a must for this increment.
    - Space (measured 2026-12-17, blocks of 512 bytes with indirect blocks): `src` after `make` 41.8 MB, OLDROOT 3.0 MB, the install tree 8.8 MB: about 105000 blocks; the `/z` of
      disk 1 (60732 blocks) is too small.
    - The sources on `/z` are dated 01/01/88, in front of the date of the WEGA machine, or make takes every source for changed.
