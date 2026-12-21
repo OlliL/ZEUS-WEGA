@@ -238,8 +238,8 @@ None at the moment.
 4. [ ] `git mv` into the new structure, with the Makefiles, the paths of `host/` and `compare/`. One checkall at the end of the step (owner 2026-12-21:
    what is fixed after a part would move again in the next one); between the parts only quick probes (z8k-emu builds, a corpus runs). The parts, in
    this order:
-   - [x] 4a (2026-12-21) The top: `host` -> `host/`, `compare` -> `compare/`, `contrib/wega` -> `contrib/wega/`, `CLAUDE.md` -> `CLAUDE.md`,
-     `src` -> `src/`; `paths.sh`/`paths.py` and the rest of `host/` (checkall copies the files of git), `.gitignore`, `.gitmodules` (`host/PLZ`). `tmp/` (the originals, the
+   - [x] 4a (2026-12-21) The top: `WEGA/host` -> `host/`, `WEGA/compare` -> `compare/`, `WEGA/contrib` -> `contrib/wega/`, `WEGA/CLAUDE.md` -> `CLAUDE.md`,
+     `WEGA/src` -> `src/`; `paths.sh`/`paths.py` and the rest of `host/` (checkall copies the files of git), `.gitignore`, `.gitmodules` (`host/PLZ`). `tmp/` (the originals, the
      scratch), `.corpus` and `.matrix` lie in the top of the repository (not in git; moved from P8000, owner 2026-12-21); `$P8000` is gone, `REPO` is the top.
    - [ ] 4b The frame of the build: the top Makefile with `VARIANT=wega`, `src/common` and one system directory, the check that no path is in both, `-DWEGA`,
      the rules of WEGA's native make (VPATH, `include`).
