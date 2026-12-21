@@ -78,6 +78,12 @@ def paths_of(cell):
 _COV = None
 
 
+# programs that host/COVERAGE.md cannot place (no installed file of that name): (origin, path below src/ for the area)
+SPECIAL = {
+    'kernel': ('wega', 'uts'), 'sprofil': ('wega', 'uts'),
+    '8-bit': ('wega', 'uts'),		# the coupling software of the 8-bit part (the drives, COPYDISK): the machine of WEGA
+    'SCCS': ('common', 'cmd/sccs'), 'spellprog': ('common', 'cmd/spell'), 'oldlibc': ('common', 'lib/oldlibc'),
+}
 TOOLCHAIN = ('cmd/cc', 'cmd/cas', 'cmd/ld', 'cmd/sld', 'cmd/gld', 'cmd/plz', 'cmd/as')
 
 
@@ -91,11 +97,18 @@ def source(cell, prog):
             m = re.match(r'^\| `([^`]+)` \| [^|]* \| `src/(common|wega|zeus)/([^`]+)`', l)
             if m:
                 _COV[m.group(1)] = (m.group(2), m.group(3))
-    hit = next((_COV[p] for p in paths_of(cell) if p in _COV), None)
+    hit = SPECIAL.get(prog)
+    if hit is None:
+        hit = next((_COV[p] for p in paths_of(cell) if p in _COV), None)
     if hit is None:
         hit = next((v for rel, v in _COV.items() if os.path.basename(rel) == prog), None)
     if hit is None:
-        hit = next((v for rel, v in _COV.items() if re.match(r'^s?%s(-v\d+)?\.a$' % re.escape(prog), os.path.basename(rel))), ('common', 'lib/'))
+        hit = next((v for rel, v in _COV.items() if re.match(r'^s?%s(-v\d+)?\.a$' % re.escape(prog), os.path.basename(rel))), None)
+    if hit is None:		# a package whose programs have other names (doscopy: dosls, doscp, ...)
+        hit = next((v for v in _COV.values() if ('/' + v[1] + '/').find('/%s/' % prog) >= 0 or
+                    os.path.basename(v[1]) in (prog + '.c', prog + '.s')), None)
+    if hit is None:
+        raise SystemExit('no source found for %r (%s): add it to SPECIAL' % (prog, cell[:60]))
     side, path = hit
     area = ('lib' if path.startswith('lib/') else 'kernel' if path.startswith('uts') else
             'toolchain' if path.startswith(TOOLCHAIN) or path in ('cmd/gld.c', 'cmd/ranlib.c', 'cmd/nm.c', 'cmd/strip.c', 'cmd/size.c')
@@ -305,7 +318,8 @@ def relabel(dry):
         if not i:
             continue
         have = {l['name'] for l in i['labels']}
-        new = {x for x in have if not x.startswith(('prog:', 'area:'))} | {'area:' + area, 'prog:' + prog}
+        new = {x for x in have if not x.startswith(('prog:', 'area:')) and x not in ('common', 'wega', 'zeus')} | {
+            side, 'area:' + area, 'prog:' + prog}
         used |= new
         title = '%s/%s: %s' % (side, prog, i['title'].split(': ', 1)[1]) if ': ' in i['title'] else i['title']
         add, rem = sorted(new - have), sorted(have - new)
