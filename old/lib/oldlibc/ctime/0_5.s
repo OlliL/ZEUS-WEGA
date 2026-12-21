@@ -1,5 +1,5 @@
 /* ctime 0_5: plzcg3 (Zilog, 11/81): ctime.c of V7 (ftime, no tzset) by ccv0z -O -S; three instructions as in the original
-   (the reloads of the parameters in gmtime and ct_numb, which ccv0z does not reproduce: as in ctime 0_2, host/OLDCC_LOG.md) */
+   (the reloads of the parameters in gmtime and ct_numb, which ccv0z does not reproduce: as in ctime 0_2, old/OLDCC_LOG.md) */
 
 fp		:= r15;
 sp		:= r15;

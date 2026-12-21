@@ -1,5 +1,5 @@
 #!/bin/sh
-# setup.sh: the work directory of the register slot experiment (host/OLDCC_REGSLOTS.md), RS_WORK (default
+# setup.sh: the work directory of the register slot experiment (old/OLDCC_REGSLOTS.md), RS_WORK (default
 # tmp/tmp/regslots of the repository):
 #   src/      a mirror of the parts of src the cparse build needs; src/common/cmd/cc/cparse_x = cparse + cparse_x.diff (no
 #             q->sfldc = 0 in lookup; knobs XS XR XM XH XV XF XG; with XL=1 a log of every malloc, free, entry, oalloc

@@ -2,14 +2,14 @@
 # poptrace.sh PROG FUNC: what popt does with one function of src/common/cmd/PROG.
 #
 # Builds popt v0p with -DTRACE once (RECON_TMP/poptrace/popt; delete it after a change of popt), compiles the module of
-# FUNC with ccv0p -S and cuts the function out as the input. SEG=1: spopt as shipped (the normal build of src/common/cmd/cc/popt,
+# FUNC with ccv0p -S and cuts the function out as the input. SEG=1: spopt as shipped (the normal build of old/cc/popt,
 # -DSPOPT -DTRACE, RECON_TMP/poptrace/spopt) and the shipped scc -S. Writes RECON_TMP/poptrace/FUNC.in and FUNC.out: the out
 # file holds the nodes after each iteration (/*TRACE iterate n*/, /*TRACE comjump*/) and a line /*CM ...*/ for each
 # block moved by codemove. Prints those lines. Run it with the sources of the function as they are now.
 # PV=v1: popt of v1 (-DOLD_D20 -DOLD_D52, used by ccv1, ccv1l, ccv1j; RECON_TMP/poptrace/popt.v1); without PV the popt
 # without switches, which is that of v0p, v1j and the shipped cc (ccvm, ccvq run it too). IN=FILE.s: the codgen output
 # (cc -S without -O, made by the caller with the compiler and flags of the program) in place of the compile of
-# src/common/cmd/cc/PROG; PROG is then only a name.
+# old/cc/PROG; PROG is then only a name.
 REPO=`cd "\`dirname "$0"\`/../.." && pwd`; . "$REPO/host/tools/paths.sh"
 
 HERE=`cd \`dirname $0\` && pwd`
@@ -27,12 +27,12 @@ PB=$P; [ "$PV" = v1 ] && { CF="$CF -DOLD_D20 -DOLD_D52"; PB=$P.v1; }
 
 if [ ! -f $W/$PB ]; then
 	rm -rf $W/b
-	mkdir -p $W/b/WEGA/src/common/cmd/cc
-	cp -a $REPO/src/common/cmd/cc/popt $W/b/WEGA/src/common/cmd/cc/
+	mkdir -p $W/b/WEGA/old/cc
+	cp -a $REPO/old/cc/popt $W/b/WEGA/old/cc/
 	ln -s $REPO/src/common/lib $W/b/WEGA/src/common/lib
 	ln -s $REPO/src/common/head $W/b/WEGA/src/common/head
 	ln -s $REPO/host $W/b/WEGA/host
-	cd $W/b/WEGA/src/common/cmd/cc/popt/build/$BD || exit 1
+	cd $W/b/WEGA/old/cc/popt/build/$BD || exit 1
 	rm -f z2*.o $P
 	# the library lies outside the root of the emulator: a relative copy inside the working directory
 	cp $REPO/old/lib/libc-v5.a ../l.a
@@ -50,9 +50,9 @@ if [ -n "$IN" ]; then
 	exit 0
 fi
 
-cd $REPO/src/common/cmd/cc/$prog || exit 1
+cd $REPO/old/cc/$prog || exit 1
 m=`grep -l "^$func *(\|^[a-z].*[ *]$func *(" *.c | head -1`
-[ -n "$m" ] || { echo "$func: not found in src/common/cmd/cc/$prog"; exit 1; }
+[ -n "$m" ] || { echo "$func: not found in old/cc/$prog"; exit 1; }
 m=${m%.c}
 rm -rf $W/w; mkdir -p $W/w
 cp *.c *.h $W/w/ 2>/dev/null

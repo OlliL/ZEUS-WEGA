@@ -1,5 +1,5 @@
 /*
- * oldcc.h - the switches of the old code generators (host/OLDCC.md). A version Makefile names only its version
+ * oldcc.h - the switches of the old code generators (old/OLDCC.md). A version Makefile names only its version
  * (OLD_V0, OLD_V0P): the native cc takes about 160 characters of -D options (more overwrite the name of its
  * temporary file: "Can't create /tmp/cc.../lib/cpp"). Without a version nothing is set: the shipped codgen.
  */

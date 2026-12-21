@@ -228,7 +228,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z).",
+   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z).",
    "symptoms": [
     "S-COMP-VERSION",
     "S-REG-ARGS"
@@ -241,7 +241,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z).",
+   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z).",
    "symptoms": [
     "S-COMP-VERSION",
     "S-REG-ARGS"
@@ -264,7 +264,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z).",
+   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z).",
    "symptoms": [
     "S-COMP-VERSION",
     "S-REG-ARGS"
@@ -277,7 +277,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z).",
+   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z).",
    "symptoms": [
     "S-COMP-VERSION",
     "S-REG-ARGS"
@@ -314,7 +314,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z).",
+   "note": "the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z).",
    "symptoms": [
     "S-COMP-VERSION",
     "S-REG-ARGS"

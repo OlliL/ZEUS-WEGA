@@ -1072,7 +1072,7 @@
    ]
   }
  },
- "note": "System III make (usr/src/cmd/make) with the changes of WEGA (SYSIII.md), ccvm (the cparse of 11/18/83, OLD_D1S), /lib/libc.a, separate I and D. Byte-identical with /bin/make. defs includes pwd.h, ar.h, s.out.h and nlist.h (the headers of files.c): their 63 symbol entries give the frame words of the register locals by OLD_D1S (host/OLDCC_REGSLOTS.md); files.c eqstr keeps an int unused.",
+ "note": "System III make (usr/src/cmd/make) with the changes of WEGA (SYSIII.md), ccvm (the cparse of 11/18/83, OLD_D1S), /lib/libc.a, separate I and D. Byte-identical with /bin/make. defs includes pwd.h, ar.h, s.out.h and nlist.h (the headers of files.c): their 63 symbol entries give the frame words of the register locals by OLD_D1S (old/OLDCC_REGSLOTS.md); files.c eqstr keeps an int unused.",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 4430,

@@ -50,7 +50,7 @@ Lines without comments and blanks that also stand in the System III file (one li
 
 ccv1 with split I and D, the objects in alphabetical order with test.c last (as sh.mk), no `:fix` of ctype.c and msg.c.
 service.c (08/22/83) was made by a newer compiler (register slots and padded strings between v1 and the shipped
-compiler, `host/OLDCC.md`); it is not built, so service.c and the data behind it differ (phase B).
+compiler, `old/OLDCC.md`); it is not built, so service.c and the data behind it differ (phase B).
 
 ## Library
 

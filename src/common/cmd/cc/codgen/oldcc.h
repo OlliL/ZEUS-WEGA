@@ -1,12 +1,12 @@
 /*
- * oldcc.h - the switches of the old code generators (host/OLDCC.md). A version Makefile names only its version
+ * oldcc.h - the switches of the old code generators (old/OLDCC.md). A version Makefile names only its version
  * (OLD_V0, OLD_V0P): the native cc takes about 160 characters of -D options (more overwrite the name of its
  * temporary file: "Can't create /tmp/cc.../lib/cpp"). Without a version nothing is set: the shipped codgen.
  */
 #if defined(OLD_V1J) || defined(OLD_V1L)
 /* v1j, the compiler of the acct programs of 01/04/83, and v1l, that of lex and regcmp (01/14/83) and of the users of the
-   former v1q (host/OLDCC.md, v1j, v1l; here, as the command line of the shipped cc is too short for them). Each switch
-   has witnesses in its version (host/OLDCC_SWITCHES_ccv1j.md, _ccv1l.md) */
+   former v1q (old/OLDCC.md, v1j, v1l; here, as the command line of the shipped cc is too short for them). Each switch
+   has witnesses in its version (old/OLDCC_SWITCHES_ccv1j.md, _ccv1l.md) */
 #define OLD_D65		/* x - x is not folded to 0 (optim): no such rule yet */
 #define OLD_D2X		/* a long result of a binary operator (not a shift) into the pair of its left operand first */
 #define OLD_D14Q	/* the value of a ?: through a temporary of the parameter area */
@@ -34,14 +34,14 @@
 
 #ifdef OLD_VL
 /* vl, the code generator of libc.a and slibc.a (08/83, 09/83): the shipped one with the switches below (codgen and scodgen;
-   cparse and popt are the shipped ones, scparse has OLD_D25). Found by measuring on the members of the two libraries (host/OLDCC.md section 2) */
+   cparse and popt are the shipped ones, scparse has OLD_D25). Found by measuring on the members of the two libraries (old/OLDCC.md section 2) */
 #define OLD_D53		/* no temporary for the value of a return in a function with more than 10000 bits of automatic variables */
 #define OLD_D57		/* a register parameter used as memory (its address taken): its entry store is written off(fp), also at offset 0 */
 #define OLD_D24		/* a long cast to a pointer is masked through a copy (with OLD_D25 of scparse): realloc of slibc malloc */
 #endif
 
 #ifdef OLD_VK
-/* vk, the code generator of the kernel objects (scodgen with the shipped scparse and spopt, host/OLDCC.md section 2) */
+/* vk, the code generator of the kernel objects (scodgen with the shipped scparse and spopt, old/OLDCC.md section 2) */
 #define OLD_D3		/* the registers at the join label of && and || keep their contents */
 #define OLD_D24		/* a conversion between a pointer and a non-pointer of the same size stays; (long)x & 0x7f00ffff under a pointer conversion drops the AND (optim) */
 #endif
@@ -49,9 +49,9 @@
 #ifdef OLD_VC
 /* vc, the working compiler of cas (scodgen; scparse and spopt: the segvc rules of their Makefiles): v0p compiled for segmented
    code, without OLD_D3KC (the block of v0p leaves it out for vc), and with the switches below. Found by measuring on /bin/cas
-   (host/OLDCC.md section 2, The old scc of cas); not proven to be the compiler of cas */
+   (old/OLDCC.md section 2, The old scc of cas); not proven to be the compiler of cas */
 #define OLD_V0P
-#define OLD_D13		/* a constant address stays on the left of a + (mip/optim.2.5), host/OLDCC.md D13 */
+#define OLD_D13		/* a constant address stays on the left of a + (mip/optim.2.5), old/OLDCC.md D13 */
 #define OLD_D6J		/* a dense jump table (segmented): the target into the pair of the value */
 #define OLD_D24		/* a long cast to a pointer is masked through a copy (with OLD_D25 of scparse): yylex, igetaddr of cas */
 #define OLD_D2S		/* a word in r3 widened to long takes the pair rr2 (allo3.c; cas symtype, one witness) */
@@ -69,7 +69,7 @@
 #endif
 
 #ifdef OLD_V0A
-/* v0a, the compiler of ex (10/82): v0 and OLD_D3AW, OLD_D3AC, OLD_D2NS (host/OLDCC_PARAMREGS.md); the programs of 07/82 and the libraries
+/* v0a, the compiler of ex (10/82): v0 and OLD_D3AW, OLD_D3AC, OLD_D2NS (old/OLDCC_PARAMREGS.md); the programs of 07/82 and the libraries
    linked into ex follow v0 */
 #define OLD_V0
 #define OLD_D3AW	/* OLD_D3A only for a parameter that is a whole argument or an address in it (argplace) */

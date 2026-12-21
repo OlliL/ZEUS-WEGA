@@ -205,7 +205,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "write(nfd, start, (last - start) * sizeof(struct entry)): the original multiplies rr2 in place (`mult rr2,#22; ld r5,r3`): OLD_D2MO of ccv0p (owner 2026-12-01; host/OLDCC.md), no source form gave it.",
+   "note": "write(nfd, start, (last - start) * sizeof(struct entry)): the original multiplies rr2 in place (`mult rr2,#22; ld r5,r3`): OLD_D2MO of ccv0p (owner 2026-12-01; old/OLDCC.md), no source form gave it.",
    "symptoms": []
   },
   "add": {

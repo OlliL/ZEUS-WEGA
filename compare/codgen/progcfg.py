@@ -8,7 +8,7 @@ OWN_LIM = 0xbbc4   # the program part of the original ends here (the C library f
 OWN_OBJ = (r'^(crt0|reader3|rdr3|local3|order3|match3|allo3|regallo3|comm3|table3_c|wrt3|regs3|lcl3|tr3|optim3)')
 ORIG_LIM = 0x10000  # the original is stripped
 
-# the model of the old compiler v0p (host/OLDCC.md): the sources compiled with ccv0p (CCHOST), the data in the layout
+# the model of the old compiler v0p (old/OLDCC.md): the sources compiled with ccv0p (CCHOST), the data in the layout
 # of the old cc (d12model.py), linked like `make codgen`; strictcmp compares it with /lib/codgen
 MODULES = ['reader3', 'rdr3', 'local3', 'order3', 'match3', 'allo3', 'regallo3', 'comm3', 'table3', 'wrt3', 'regs3', 'lcl3', 'tr3', 'optim3']
 TABLES = []

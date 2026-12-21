@@ -1,5 +1,5 @@
 # dc: byte-identical with /bin/dc (ccv0). dc.h as in System III; the commons in the order of the PLZ assembler (-:a-H,
-# the old cas with EXT and FOR in its table: host/OLDCC.md D17, increment 172).
+# the old cas with EXT and FOR in its table: old/OLDCC.md D17, increment 172).
 #
 #   make              build ./dc
 #   make install PREFIX=dir

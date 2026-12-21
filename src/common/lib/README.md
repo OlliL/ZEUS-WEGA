@@ -12,7 +12,7 @@ the guest's root with Z8K_OVERLAY). The libraries of the old programs (oldlibc, 
 
 | Directory | Builds | Compiler | Notes |
 |---|---|---|---|
-| `libc` | `/lib/libc.a`, `/lib/crt0.o` (`build/nonseg`); `/lib/slibc.a`, `/lib/scrt0.o` (`build/seg`) | ccvl, sccvl (vl, `host/OLDCC.md`) | one tree: `common/` both, `nonseg/` only libc.a, `seg/` only slibc.a (C with `#ifdef SEG`; PLZ/ASM and cas sources); `host/KNOWLEDGE.md`, "libc.a and slibc.a: one tree" |
+| `libc` | `/lib/libc.a`, `/lib/crt0.o` (`build/nonseg`); `/lib/slibc.a`, `/lib/scrt0.o` (`build/seg`) | ccvl, sccvl (vl, `old/OLDCC.md`) | one tree: `common/` both, `nonseg/` only libc.a, `seg/` only slibc.a (C with `#ifdef SEG`; PLZ/ASM and cas sources); `host/KNOWLEDGE.md`, "libc.a and slibc.a: one tree" |
 | `libl` | `/lib/libl.a`, `/lib/slibl.a`, `/usr/lib/lex/ncform` | ccv1, sccv1 | System III sources: `host/KNOWLEDGE.md`, "libl.a, slibl.a, ncform" |
 | `liby` | `/lib/liby.a`, `/lib/sliby.a` | ccv1, sccv1 | System III sources: `host/KNOWLEDGE.md`, "liby.a, sliby.a" |
 | `libm` | `/lib/libm.a`, `/lib/slibm.a` | ccv1, sccv1; `as -f` | System III sources and `fputil.s`; open (compiler): `host/KNOWLEDGE.md`, "libm.a, slibm.a" |
@@ -25,12 +25,12 @@ The old compilers come from OLDROOT (`make -C host oldroot`); the libraries of t
 ## State
 
 libc.a, crt0.o, slibc.a, scrt0.o, libl.a, slibl.a, ncform, liby.a, sliby.a: every member from source; libm.a, slibm.a: from source, fputil.o identical, the C members open (`compare/libm/findings.json`); every C member of libc.a and slibc.a by vl
-(`host/OLDCC.md`, "vl: the compiler of libc.a and slibc.a"). The old libraries: see their README.
+(`old/OLDCC.md`, "vl: the compiler of libc.a and slibc.a"). The old libraries: see their README.
 
 ## Open
 
 The plan: `host/increments/` (150 the other libraries and objects). vl keeps two switches with one witness
-(`OLD_D53`, `OLD_D57`; owner's exception, `host/OLDCC.md` section 3, D53 and D57).
+(`OLD_D53`, `OLD_D57`; owner's exception, `old/OLDCC.md` section 3, D53 and D57).
 
 ## Measuring a member
 

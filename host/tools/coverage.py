@@ -38,7 +38,7 @@ def side(p):
 WEGA = os.environ.get('WEGA') or os.path.join(REPO, 'tmp', 'wega31_root')
 SYS3 = os.environ.get('SYS3') or os.path.join(REPO, 'tmp', 'sys3')
 INSTALL = os.environ.get('INSTALL') or os.path.join(os.environ.get('CHECK_TMP', '/tmp/wega_check'), 'install')
-DATES = os.path.join(REPO, 'host', 'OLDCC_DATES.md')
+DATES = os.path.join(REPO, 'old', 'OLDCC_DATES.md')
 
 # the sections, in order; a file goes to the first whose prefix it has
 SECTIONS = [('root', ''), ('bin', 'bin/'), ('etc', 'etc/'), ('lib', 'lib/'), ('usr/bin', 'usr/bin/'), ('usr/lib', 'usr/lib/'),
@@ -495,7 +495,7 @@ def main():
          '**partial**: a source exists, the product is built and differs; **source**: a source exists, nothing is built from it',
          'yet; **sys3**: no source, a file of the same name is in',
          'the System III tree (a start); **todo**: nothing yet. Compiler and libc: of the build, for a file without source the dating',
-         'of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an object is not linked (libc n/a).', '',
+         'of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an object is not linked (libc n/a).', '',
          '| Directory | files | exact | partial | source | sys3 | todo |', '|---|---|---|---|---|---|---|']
     tot = [0] * 6
     for s in order:

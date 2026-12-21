@@ -6,7 +6,7 @@ done (2026-11-29; owner's go 2026-11-29, planned 2026-11-24). Step 1 built (2026
 `host/tools/wlog.py`); its report checked by hand against `OLDCC.md` and the two tables of today (below, "Step 1: what
 the discovery found"); Step 2 built (2026-11-29, `host/recon/matrixstage.py`): the baseline through the store and the runner is the build,
 byte for byte (below, "Step 2: the store and the runner"). Steps 3 and 4 built (2026-11-29, `host/recon/matrixrun.py`,
-`oldcc.sh matrix log|VERSION|check`): the tables `host/OLDCC_SWITCHES_<VERSION>.md` of all 16 versions with switches
+`oldcc.sh matrix log|VERSION|check`): the tables `old/OLDCC_SWITCHES_<VERSION>.md` of all 16 versions with switches
 replace `OLDCC_SWITCHES.md` and `OLDCC_SWITCHES_VC.md` (below, "Steps 3 and 4"). Done when: holds. Open for the owner:
 the witnesses written in `OLDCC.md` against the new tables (they differ from the old ones, see there).
 
@@ -24,13 +24,13 @@ version, not only the new ones: a switch can have witnesses in v0p and none in v
 
 ## Done when
 
-- One script run per version writes `host/OLDCC_SWITCHES_<VER>.md` (generated, like the two tables of today).
+- One script run per version writes `old/OLDCC_SWITCHES_<VER>.md` (generated, like the two tables of today).
 - `oldcc.sh matrix check` compares, for every version, the switches and programs found now with its table.
 - `OLDCC.md` points to the tables for the witnesses; `HOWTO_reconstruct.md` ("Evidence rules") says when to rerun.
 
 ## Read first
 
-- `../../CLAUDE.md`; `host/OLDCC.md` (versions, switches); `host/HOWTO_reconstruct.md` ("Evidence rules").
+- `../../CLAUDE.md`; `old/OLDCC.md` (versions, switches); `host/HOWTO_reconstruct.md` ("Evidence rules").
 - `host/recon/oldcc.sh` (matrix, matrix check), `host/recon/switchmatrix.py` (the v0p matrix: models of the passes),
   `host/tools/coverage.py` (which Makefile rule builds a file with which compiler and libc), the corpus store of
   `host/recon/corpusrun.py` (keys from contents, the pattern for the cache below).
@@ -110,7 +110,7 @@ change" by hand or by a guess; a key either matches bytes or it does not.
 
 ## Output and check
 
-- Per version the data as JSON (`host/recon/matrix/<VER>.json`), and generated from it `host/OLDCC_SWITCHES_<VER>.md`:
+- Per version the data as JSON (`host/recon/matrix/<VER>.json`), and generated from it `old/OLDCC_SWITCHES_<VER>.md`:
   - table A, one row per switch: switch | pass(es) | lost (count) | gained (count) | lines | measured (commit);
     beside it "defined, not used" and "does not build alone";
   - table B, one row per witness: switch | program or module | function | lost or gained | lines;

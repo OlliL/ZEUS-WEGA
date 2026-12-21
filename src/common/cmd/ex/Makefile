@@ -5,8 +5,8 @@
 # operands). For each source, in the order of the objects: mkstr takes the strings of the error messages out (into
 # ex2.13strings, made first over all sources, so the offsets are those of one run in this order), the preprocessed source (zNAME.c)
 # goes through xstr (the shared strings, collected in the file strings, in this order): the files yNAME.c (target texts). Each of them is
-# compiled by its own rule: the compiler writes yNAME.s, shrink.sh changes it, the old cas makes the object (ccv0a -c: the driver runs /lib/old/cas, D17 of host/OLDCC.md; the call and
-# jump forms of /bin/ex need it). The compiler is v0a (ccv0a: v0 with OLD_D3AW, host/OLDCC.md); the libraries
+# compiled by its own rule: the compiler writes yNAME.s, shrink.sh changes it, the old cas makes the object (ccv0a -c: the driver runs /lib/old/cas, D17 of old/OLDCC.md; the call and
+# jump forms of /bin/ex need it). The compiler is v0a (ccv0a: v0 with OLD_D3AW, old/OLDCC.md); the libraries
 # linked in (libc-v11.a, libtermlib-v1.a) are of v0 (ccv0). Then xstr writes xs.c with the strings (strings.o). mkstr (../mkstr.c) and xstr
 # (../xstr.c) are programs of the WEGA system that make runs itself: RUN is "wrun" under the emulator, empty on WEGA.
 # printf.c is WEGA's printf (printf and doprnt of the libc of the time printing by putchar), not pprintf.c of Plexus.

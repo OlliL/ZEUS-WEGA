@@ -18,7 +18,7 @@ what stays open is recorded in the program's `findings.json`. Part of 160; a bat
 ## Read first
 
 - `../../CLAUDE.md`, `host/HOWTO_reconstruct.md` (setup.py, phase A, source forms, "No source").
-- `host/OLDCC.md` section 2 (which compiler a dating points to), `host/OLDCC_DATES.md`.
+- `old/OLDCC.md` section 2 (which compiler a dating points to), `old/OLDCC_DATES.md`.
 
 ## Rules of this run (owner 2026-11-23)
 
@@ -170,7 +170,7 @@ Compiler changes of any kind; `as` and the PLZ tools (170); usr/bin, etc, usr/li
   has 0 - 20L at run time for lseek(utf, -(long)sizeof(wtmp), 1); no source form found (compare/login/findings.json).
   With that form by hand the whole file is identical. Rules in src/common/cmd/Makefile, login not in SIMPLE. Corpus 10 of 10 (negative cases only; the rest waits for increment 175: chroot, O_APPEND, ...). checkall ALL OK.
 - 2026-11-25 login: IDENTICAL. The -20L of utscan: `-(long)(char *)sizeof(wtmp)`; a cast of a constant to a pointer is
-  folded only in optim, so the unary minus above it stays and codgen negates 20L at run time (host/OLDCC.md, v1;
+  folded only in optim, so the unary minus above it stays and codgen negates 20L at run time (old/OLDCC.md, v1;
   found by a search over 1000 forms: every pointer cast of the constant gives these bytes). login in SIMPLE, installed as
   bin/login and etc/login (a link); corpus in compare/CORPORA.
 - 2026-11-25 ps: IDENTICAL. Plexus' ps.c (System III with kmem/mem) with WEGA's changes (/wega, _Nproc, -k kcore, the
@@ -228,7 +228,7 @@ a compiler of its own, v1l, found by restoring `/usr/bin/lex` (36 places of the 
 - v1l = v1q codgen + `OLD_D14L` (the value of `&&`/`||` through a temporary; in a condition the `&&`/`||` under `!` or on the
   left of `||`), `OLD_D3O` (behind `||` the idle registers go back), `OLD_D67` + `OLD_D67S` (the switch value stays taken
   in the dispatch), the popt of v1r (munput: loop not rotated). The rule came from lex function by function (pf diff of each
-  function against the original); every switch is in `host/OLDCC.md` (v1l, D3, D14, D67).
+  function against the original); every switch is in `old/OLDCC.md` (v1l, D3, D14, D67).
 - The same compiler builds the libPW regcmp exactly: the cause of regcmp was the compiler, not the source.
 
 Open (later): the other witnesses of the tcc form (`host/recon/tccscan.py`): acctcom (the same regcmp code at 0x172e),

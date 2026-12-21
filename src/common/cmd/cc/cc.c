@@ -81,7 +81,7 @@ char	*codgen		= "/lib/v0/codgen";
 char	*popt		= "/lib/v0/popt";
 #else
 #ifdef OLD_V1C
-/* ccv1c, sccv1c (v1c/Makefile): v1 with the code generator of libcisam (host/OLDCC.md, v1c) */
+/* ccv1c, sccv1c (v1c/Makefile): v1 with the code generator of libcisam (old/OLDCC.md, v1c) */
 char	*cparse		= SEG("/lib/v1/cparse", "/lib/v1/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/v1c/codgen", "/lib/v1c/scodgen");
@@ -96,14 +96,14 @@ char	*codgen		= "/lib/v1j/codgen";
 char	*popt		= "/lib/v1j/popt";
 #else
 #ifdef OLD_V1L
-/* ccv1l: the compiler of lex (01/14/83) and of the users of the former v1q: D14Q, D3, D14L as v1j, with a return temporary, D67, D3O, D67S (host/OLDCC.md, v1l) */
+/* ccv1l: the compiler of lex (01/14/83) and of the users of the former v1q: D14Q, D3, D14L as v1j, with a return temporary, D67, D3O, D67S (old/OLDCC.md, v1l) */
 char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1l/codgen";
 char	*popt		= "/lib/v1j/popt";
 #else
 #ifdef OLD_V1M
-/* ccv1m: the passes of v1 with the cparse of v1m (vm with OLD_D82, OLD_D83): nroff (07/08/83) (host/OLDCC.md, v1m) */
+/* ccv1m: the passes of v1 with the cparse of v1m (vm with OLD_D82, OLD_D83): nroff (07/08/83) (old/OLDCC.md, v1m) */
 char	*cparse		= "/lib/v1m/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1/codgen";
@@ -112,7 +112,7 @@ char	*popt		= "/lib/v1/popt";
 #ifdef OLD_V1P
 /* ccv1p: the passes of v1 with the popt of v1j (without OLD_D20, OLD_D52): prs (01/26/83), error (02/04/83), bcheck,
    objsu (03/83), lint1 and lint2 (05/10/83); libl (02/11/83) and ld (06/27/83) need the popt of v1:
-   no date line (host/OLDCC.md, v1p) */
+   no date line (old/OLDCC.md, v1p) */
 char	*cparse		= "/lib/v1/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/v1/codgen";

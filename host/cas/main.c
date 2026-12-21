@@ -22,7 +22,7 @@ char *ofname = obuf;
 static char *lfname = lbuf;
 #ifdef OLD_CAS
 int hflag = 0;				/* -H: the symbols in the order of the table of the PLZ assembler (ssymtab.c, plzadd; a
-					   help of the model, not an option of the original: host/OLDCC.md D17) */
+					   help of the model, not an option of the original: old/OLDCC.md D17) */
 #endif
 int uflag = 0;				/* -u: undefined symbols are external */
 int vflag = 0;				/* -v: messages about the passes */

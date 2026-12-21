@@ -13,7 +13,8 @@
 #include "../mip/manifest"
 #define UDECREF(x)	((((unsigned)(x) >> TSHIFT) & ~BTMASK) | ((x) & BTMASK))	/* DECREF of manifest shifts an int arithmetically (wrt3 fbegin); most of codgen shifts unsigned */
 #include "../mip/rdr.h"
-#include "oldcc.h"
+#define OLDCC_CODGEN
+#include "../oldcc.h"
 
 #define FOREFF	01
 #define INAREG	02
@@ -373,7 +374,7 @@ extern void zzzcode();
 /*
  * The globals in the order of their places in the bss of the original: every module includes this list, the first one
  * linked (reader3) gives the commons their order (as mfile1 of cparse, z2.h of popt). The order is that of the
- * original's own file or header, which is not known: codgen is not of the PLZ order (host/OLDCC.md D17); PCC defines
+ * original's own file or header, which is not known: codgen is not of the PLZ order (old/OLDCC.md D17); PCC defines
  * only 21 of the 98 (reader.c, allo.c, match.c, common), the other 77 are of the Zilog code generator, and no placement of
  * the definitions in the modules gives the order (measured 2026-11-29, increment 166).
  */

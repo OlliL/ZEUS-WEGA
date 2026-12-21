@@ -20,7 +20,7 @@ corpus (120 pattern); PLZ excepted (increment 170).
 
 - `../../CLAUDE.md`, `host/HOWTO_reconstruct.md` (setup.py, phase A, source forms, "No source").
 - `161-bin-phase-a.md`, "Rules of this run" (they apply here, unless the owner decides otherwise).
-- `host/OLDCC.md` section 2 (which compiler a dating points to), `host/OLDCC_DATES.md`.
+- `old/OLDCC.md` section 2 (which compiler a dating points to), `old/OLDCC_DATES.md`.
 
 ## Known
 
@@ -179,7 +179,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 - [x] awk (50302, E711) -> [V7](#v7) -- exact (2026-12-12): V7 awk (not System III's) with the WEGA sccsids 1.1 03/11/83 in src/common/cmd/awk
   (getsval prints a whole number with %.20ld), proctab.o in front of awk.g.o; ccv1 (oldv7), libm, libc-v6 with 15 members
   added, popen 0_3 cut from awk (owner 2026-12-07); relop, assign, instat by OLD_D80 in v1 (a one-bit test without `!`
-  too; lint2 chkcompat back to its System III form by it), cgotofn by OLD_D87 (a reserved temporary; host/OLDCC.md D80,
+  too; lint2 chkcompat back to its System III form by it), cgotofn by OLD_D87 (a reserved temporary; old/OLDCC.md D80,
   D87); corpus 9/9 shipped (usage: the *NR of a null pointer fixed under SHIPPED)
 - [x] nroff (55202, E711) -> [V7](#v7) -- byte-identical (2026-12-12): not V7 but the nroff of System III (nroff: 1.115) with the WEGA
   sccsids 2.1 07/08/83 in src/common/cmd/text/roff.d (setret, a printf in main, suftab.o linked as dead data); ccv1m (the passes of
@@ -212,7 +212,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
 
 Best guess from a search by name only (nothing compiled, nothing compared; a template may miss or differ). Grouped by the
 system chosen as the first try; "also" lists the other systems of the period (V6 to 4.2BSD, PWB1, 2.11BSD) that have a
-source of the name and could hit as well (the dates of the original decide, host/OLDCC_DATES.md). Not considered: 4.3BSD and
+source of the name and could hit as well (the dates of the original decide, old/OLDCC_DATES.md). Not considered: 4.3BSD and
 later, Net2, SunOS, NetBSD (too new). Paths are below the archive directory of the system.
 
 #### V7

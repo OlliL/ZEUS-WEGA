@@ -7,7 +7,7 @@ PROG first); for the others the json is taken as it is (byte-identical programs:
 edited by hand: exact (strictcmp -c finds no difference), masked (strictly equal, but call against calr differs: the old cas,
 OLDCC.md D17), open (strictly different; lines = differing lines). Written by hand: note, for an open difference, an odd
 source form, a guessed name, dead code; base and deviations, the source the program comes from and each place that differs from it
-(increments/171-odd-forms.md; checked by baserec.py check). Which function needs which switch: host/OLDCC_SWITCHES_<VERSION>.md.
+(increments/171-odd-forms.md; checked by baserec.py check). Which function needs which switch: old/OLDCC_SWITCHES_<VERSION>.md.
 A program with "comparison" in its json (cas) is measured the same way, by the model in RECON_TMP (d12model.py).
 """
 import json
@@ -135,7 +135,7 @@ def write_md(d, path, prog):
             len(st('exact')), len(st('masked')), len(st('open'))))
         if 'measured_at' in d:
             o.write('exact: no difference in `strictcmp -c`, jump and call targets included. masked: strictly equal, `call` against `calr` differs (the old cas, `OLDCC.md` '
-                    'D17). open: strictly different. Which switch a function needs: `host/OLDCC_SWITCHES_<VERSION>.md`.\n\n')
+                    'D17). open: strictly different. Which switch a function needs: `old/OLDCC_SWITCHES_<VERSION>.md`.\n\n')
         else:
             o.write('exact: the program is byte-identical with the original (`host/tools/checkall.sh`).\n\n')
         for s, title in (('open', 'Open'), ('masked', 'Masked')):

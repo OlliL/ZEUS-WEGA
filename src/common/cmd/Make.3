@@ -29,7 +29,7 @@ dd.o: dd.c
 dd: crt0-dd.o dd.o $(LIBC_V13)
 	$(LD) -e start -o $@ crt0-dd.o dd.o $(LIBC_V13)
 # regcmp: System III regcmp.c (char %s[] = {, the WEGA sccsid), ccv1; libPW-v1.a: its regcmp 0_1 is the source of the
-# libPW member (../lib/libPW/regcmp.c) built by ccv1l, the compiler of lex (host/OLDCC.md, v1l)
+# libPW member (../lib/libPW/regcmp.c) built by ccv1l, the compiler of lex (old/OLDCC.md, v1l)
 regcmp.o: regcmp.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c regcmp.c
 regcmp: crt0-regcmp.o regcmp.o $(LIBPW_V1) $(LIBC_V4)

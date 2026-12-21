@@ -5,6 +5,8 @@
  * The same sources, compiled with -DSPOPT, are spopt (scc -O): the segmented variant;
  * the places that differ are marked SPOPT.
  */
+#define OLDCC_POPT
+#include "../oldcc.h"
 #include "stdio.h"
 
 /* node types (the "op" byte of a node, also the low byte of an optab word) */
@@ -166,7 +168,7 @@ int isused();
 /*
  * The globals in the order of their places in the bss of the original: every module includes this list, the
  * first one linked gives the commons their order. popt is of Zilog (no historical source) and not of the PLZ order
- * (host/OLDCC.md D17): the list stays (increment 166).
+ * (old/OLDCC.md D17): the list stays (increment 166).
  */
 int nchange;
 int nrename;

@@ -70,7 +70,7 @@ u8as declares templong1 and templong2 as longs (LW) where ours had two words and
 The link (2026-12-13): `ld -X -i -e start -bb 0x6d00` of the start-up (crt0 kind zilog), start.o, asov.o, libc-v20.a and
 the modules in the order of the table, then `strip`, gives /bin/as byte for byte (the Makefile). dsasov.c needs ccv0z: the
 compiler of Zilog moves a parameter already in its argument register to itself (`ld r7,r7; ld r6,r6` at the top of the
-loop L10002; OLD_D2Z, host/OLDCC.md). Without them the build crashes: the shared data hold the CASE tables of the
+loop L10002; OLD_D2Z, old/OLDCC.md). Without them the build crashes: the shared data hold the CASE tables of the
 resident code, whose addresses must stay. `-bb 0x6d00` puts the bss behind the
 largest data of the overlays (the segment table records it: boff 0x6d, OBSS). The names of the procedures are those
 of their modules (the calls between the modules were checked by this link; plzcmp masks the addresses of calls).

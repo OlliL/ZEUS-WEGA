@@ -5,7 +5,7 @@ static char sccsid[] = "@[$]flow.c\t2.3  11/18/83 13:17:58 - 87wega3.2";
  * No source known: written from the binary (/usr/bin/flow of WEGA, a program of Zilog).
  * The names are guessed. <sys/types.h> and <sys/stat.h> are not used: their entries in the
  * symbol table of the compiler of 11/83 place the unused frame words of the register locals
- * (host/OLDCC_REGSLOTS.md), as does the static of mktrace behind its register locals.
+ * (old/OLDCC_REGSLOTS.md), as does the static of mktrace behind its register locals.
  */
 
 #include <stdio.h>

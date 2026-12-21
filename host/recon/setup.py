@@ -5,7 +5,7 @@ ORIG is the path below the WEGA root (default bin/NAME; WEGA=dir names the root)
   1. the SCCS lines of the original (the own source files, their versions and dates);
   2. the System III source (the path of host/COVERAGE.md, else tmp/sys3/usr/src/cmd/NAME.c or cmd/NAME/), copied unchanged in the
      V7 layout: cmd/NAME.c to src/common/cmd/NAME.c, a file of cmd/DIR/ as the directory src/common/cmd/DIR/; an existing target is kept;
-  3. the dating (the line of host/OLDCC_DATES.md) and the compiler it points to (OLDCC.md, section 2): D1 tight = v0, slots = v1
+  3. the dating (the line of old/OLDCC_DATES.md) and the compiler it points to (OLDCC.md, section 2): D1 tight = v0, slots = v1
      (neighbours v1j, v1l), the crt0 stamp 3.2 11/16/83 or 11/18/83 = vm (ccvm), loose with the libc of 09/83 = the
      shipped cc; the main session decides between them;
   4. stripped or not (the header);
@@ -98,7 +98,7 @@ def sys3_id(rel):
 
 
 def dating(orig):
-    for line in open(os.path.join(W, 'host', 'OLDCC_DATES.md')):
+    for line in open(os.path.join(W, 'old', 'OLDCC_DATES.md')):
         if line.startswith('| %s |' % orig):
             c = [x.strip() for x in line.strip().strip('|').split('|')]
             # Program, Magic, crt0 stamp, own sources, libc 09/83, D14, D12 packed/padded, D12, D1 counts, D1

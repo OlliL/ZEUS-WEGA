@@ -1,4 +1,4 @@
-# lex: the lexical analyzer generator, System III lex (cmd/lex, main.c as lmain.c), built by ccv1l, the compiler of lex (01/14/83; host/OLDCC.md, v1l).
+# lex: the lexical analyzer generator, System III lex (cmd/lex, main.c as lmain.c), built by ccv1l, the compiler of lex (01/14/83; old/OLDCC.md, v1l).
 # See compare/lex/findings.json.
 #
 #   make              build ./lex

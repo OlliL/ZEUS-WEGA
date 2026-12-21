@@ -3,14 +3,14 @@
 
 Usage: witness.py [-t v1|v0] [-c "EMUARGS"] [-s N] [-v FUNC] [PROG ...]
   -t SET   the programs of one compiler time: v1 (crt0 stamps 01/83 .. 07/83, default) or v0 (1982, tight frames;
-           host/OLDCC.md section 2)
+           old/OLDCC.md section 2)
   -s N     also print the N most frequent differing hunks (registers hidden where only they differ)
   -v FUNC  print the hunks of the function FUNC (prog:func or func)
   -n       use the stdio.h of the WEGA tree (default: the stdio.h of the v1 time, old/head/oldv7/stdio.h: char *_ptr,
            the V7 getc and putc)
 
 The single-file System III sources (SYS3SRC: the directory usr/src/cmd of a System III tree, not in git) of WEGA
-programs whose crt0 stamp is from 01/83 .. 07/83 (the time of the old compiler v1, host/OLDCC.md) are compiled with the compiler under test (default: z8k-emu -r OLDROOT /bin/ccv1 -O -c; -c gives other emulator
+programs whose crt0 stamp is from 01/83 .. 07/83 (the time of the old compiler v1, old/OLDCC.md) are compiled with the compiler under test (default: z8k-emu -r OLDROOT /bin/ccv1 -O -c; -c gives other emulator
 arguments, e.g. "-r WEGA /bin/cc") and their code is aligned with the original binary (difflib over the whole own code,
 absolute addresses masked, frame offsets kept). Per function: = when every instruction is in an equal block, else the
 number of its lines that are not. WEGA changed some of these sources, so a difference is not a compiler difference by

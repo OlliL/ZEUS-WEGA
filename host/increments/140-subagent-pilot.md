@@ -19,7 +19,7 @@ which stay with the main session; proven on one pilot program from `bin` that ne
 ## Read first
 
 - `host/HOWTO_reconstruct.md` (the steps of a reconstruction, the evidence rules for the old compilers).
-- `host/OLDCC_DATES.md` (the time of a program, its compiler).
+- `old/OLDCC_DATES.md` (the time of a program, its compiler).
 
 ## Known
 

@@ -20,4 +20,4 @@
 
 - Five functions, all codgen (findings.json): funny and shift2 (the pair of a division), paren and move (a parameter
   in its register or from its frame home), setsize (`lda r7,1(r7)`, as neqn). The product of `VERT(n)`,
-  `(((n)+1)/3)*3`, in a new pair behind `div rr0` is OLD_D2MO of codgen (not for r1; host/OLDCC.md, D2M).
+  `(((n)+1)/3)*3`, in a new pair behind `div rr0` is OLD_D2MO of codgen (not for r1; old/OLDCC.md, D2M).

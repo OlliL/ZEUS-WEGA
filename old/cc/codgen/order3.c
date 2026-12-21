@@ -189,7 +189,7 @@ sucomp(p)
 		else {
 		p->in.su = max(nr + nr, min(max(sul, nr + sur), max(sur, nr + sul)));
 #ifdef OLD_D61
-		if (fr == fl)		/* the float need from the float needs of the operands (v1: libm, host/OLDCC.md D61) */
+		if (fr == fl)		/* the float need from the float needs of the operands (v1: libm, old/OLDCC.md D61) */
 #else
 #ifdef OLD_D77
 		if (sur == sul || nf)	/* v1l: a float operator orders its sides by their float need (setbin), so either order (units getflt d/getflt()) */

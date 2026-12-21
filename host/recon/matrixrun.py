@@ -9,14 +9,14 @@ Usage:
         each switch of each version taken out alone and every module of that version made again with that pass
         (host/recon/matrixstage.py: through the store); per switch and module the functions that are no longer those
         of the build; writes host/recon/matrix/VERSION.json. VERSION: the name of a driver (ccv1j, sccvc ...), default
-        every version that has a switch. Writes host/OLDCC_SWITCHES_VERSION.md from it, and host/OLDCC_SWITCHES.md: every
+        every version that has a switch. Writes old/OLDCC_SWITCHES_VERSION.md from it, and old/OLDCC_SWITCHES.md: every
         switch against every version (those active without a witness, those with a witness in some versions only).
 
 What is measured, from host/recon/matrixfind.py (nothing by hand): the versions, the pass builds each one runs, their
 switches and where each acts. A switch acts in one or more pass builds of a version; the variant takes it out of all of
 them at once (owner 2026-11-29) and leaves the others as they are:
   - a switch of the -D of the rule: the compile calls of that pass build without that -D;
-  - a switch defined in a header (codgen/oldcc.h): the compile calls of that pass build in a copy of the files they read,
+  - a switch defined in a header (oldcc.h): the compile calls of that pass build in a copy of the files they read,
     the header there without the line of that #define (the switches derived from it follow).
 The pass binary of the variant comes out of the build graph of the log (its objects, its ld) like any other file. A pass
 build that does not build without the switch ends that switch ("does not build alone", with the error).
@@ -500,11 +500,11 @@ def sources_key(B, bl):
 
 
 def table_path(v):
-    return os.path.join(REPO, 'host', 'OLDCC_SWITCHES_%s.md' % v)
+    return os.path.join(REPO, 'old', 'OLDCC_SWITCHES_%s.md' % v)
 
 
 def write_table(d):
-    """host/OLDCC_SWITCHES_VERSION.md from the data of a run"""
+    """old/OLDCC_SWITCHES_VERSION.md from the data of a run"""
     v = d['version']
     wit = {}
     for m, res in d['modules'].items():
@@ -561,7 +561,7 @@ def cell(d, sw):
 
 
 def write_overview():
-    """host/OLDCC_SWITCHES.md: every switch against every version, from host/recon/matrix/*.json"""
+    """old/OLDCC_SWITCHES.md: every switch against every version, from host/recon/matrix/*.json"""
     D = {f[:-5]: json.load(open(os.path.join(OUTDIR, f))) for f in sorted(os.listdir(OUTDIR)) if f.endswith('.json')}
     # the columns: each version next to the one it shares the most switches with (a chain from the largest)
     left = sorted(D, key=lambda v: (-len(D[v]['switches']), v))
@@ -597,7 +597,7 @@ def write_overview():
     L += ['', '## A witness in some versions, none in others that have it too', '',
           '| Switch | Witnesses in | None in |', '|---|---|---|']
     L += ['| %s | %s | %s |' % (sw, ' '.join('%s (%s)' % (v, cell(D[v], sw)) for v in w), ' '.join(n)) for sw, w, n in mixed]
-    with open(os.path.join(REPO, 'host', 'OLDCC_SWITCHES.md'), 'w') as f:
+    with open(os.path.join(REPO, 'old', 'OLDCC_SWITCHES.md'), 'w') as f:
         f.write('\n'.join(L) + '\n')
 
 

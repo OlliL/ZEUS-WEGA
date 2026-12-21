@@ -6,7 +6,7 @@
 # of cparse, popt and codgen with that compiler. Prints, per program, the functions whose difference changed against
 # RECON_TMP/oldcc_model_PROG.txt: run `oldcc.sh model PROG` first, so that these lists fit the current sources.
 # Environment as in oldcc.sh. The results stay in RECON_TMP/oldvar/NAME/PROG/.
-# A switch of codgen is taken out with a patch that deletes its #define from oldcc.h (host/OLDCC.md, Evidence rules).
+# A switch of codgen is taken out with a patch that deletes its #define from oldcc.h (old/OLDCC.md, Evidence rules).
 REPO=`cd "\`dirname "$0"\`/../.." && pwd`; . "$REPO/host/tools/paths.sh"
 
 HERE=`cd \`dirname $0\` && pwd`
@@ -19,11 +19,11 @@ case "$patch" in -|/*) ;; *) patch=`pwd`/$patch ;; esac
 
 W=$RECON_TMP/oldvar/$name
 rm -rf $W
-mkdir -p $W/WEGA/src/common/cmd/cc
-cp -a $REPO/src/common/cmd/cc/$pass $REPO/src/common/cmd/cc/mip $REPO/src/common/cmd/cc/z8000 $W/WEGA/src/common/cmd/cc/
+mkdir -p $W/WEGA/old/cc
+cp -a $REPO/old/cc/$pass $REPO/old/cc/mip $REPO/old/cc/z8000 $W/WEGA/old/cc/
 ln -s $REPO/src/common/lib $W/WEGA/src/common/lib
 ln -s $REPO/host $W/WEGA/host
-cd $W/WEGA/src/common/cmd/cc/$pass || exit 1
+cd $W/WEGA/old/cc/$pass || exit 1
 if [ "$patch" != - ]; then
 	python3 $patch || exit 1
 fi
@@ -41,7 +41,7 @@ chmod +x $W/cc
 for prog in cparse popt codgen spopt scparse scodgen; do
 	(
 		case $prog in spopt) dir=popt ;; scparse) dir=cparse ;; scodgen) dir=codgen ;; *) dir=$prog ;; esac
-		cd $REPO/src/common/cmd/cc/$dir
+		cd $REPO/old/cc/$dir
 		mkdir -p $W/$prog
 		RECON_PROG=$prog RECON_TMP=$W/$prog CAS=$REPO/host/cas/casold CCHOST=$W/cc python3 $REPO/host/recon/d12model.py -q > $W/$prog/model.txt 2>&1
 		RECON_PROG=$prog RECON_TMP=$W/$prog python3 $REPO/host/recon/strictcmp.py > $W/$prog/strict.txt 2>&1

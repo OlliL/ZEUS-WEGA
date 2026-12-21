@@ -9,7 +9,7 @@ mkdir $d
 names=
 for o in "$@"; do
 	case $o in
-	../libPW/build/nonseg/*) n=`expr $o : '.*/\(.*\)'` ;;
+	../../../src/common/lib/libPW/build/nonseg/*) n=`expr $o : '.*/\(.*\)'` ;;
 	*) n=`expr $o : '\(.*\)/[^/]*'`.o ;;
 	esac
 	cp $o $d/$n || exit 1

@@ -1,5 +1,5 @@
 """Corpus of the old cas (host/recon/corpusrun.py): the host build host/cas/casold (-DOLD_CAS: the early decision of jpr and
-callr, host/OLDCC.md D17) against the old cas of src/common/cmd/cas (make oldcas, installed as /lib/old/cas of the OLDROOT). There is
+callr, old/OLDCC.md D17) against the old cas of src/common/cmd/cas (make oldcas, installed as /lib/old/cas of the OLDROOT). There is
 no original binary of the old cas: the reference is the build from src/common/cmd/cas/old, run by the emulator in the OLDROOT.
 The cases are those of cas (compare/cas/corpus.py; the prepared inputs are shared), old_max.s too (the special rules of the
 old cas: undecided entries at a {, the limit of 255 entries, a jpr at its label)."""

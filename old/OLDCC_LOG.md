@@ -858,7 +858,7 @@ TODO.md when this log was started.
   paramno)`, casts: `ldl %9524(r2)`, no). Without the pointer store part genswitch lost: `t->rval = swlab = getlab();`
   exact. OLD_D3N removed from codgen (204 lines). popt 65, 657; cparse 173, 96. Not explained by source forms yet: setreg
   (the first argument of makereg through r2): tried nothing further, one witness.
-- First full `oldcc.sh matrix` (56 switches, host/OLDCC_SWITCHES.md, commit cef592e). Not separable alone: OLD_D22, OLD_D3A, OLD_D3K,
+- First full `oldcc.sh matrix` (56 switches, old/OLDCC_SWITCHES.md, commit cef592e). Not separable alone: OLD_D22, OLD_D3A, OLD_D3K,
   OLD_D6T (they need their partners: the cparse half, OLD_D3AW, OLD_D3J). No exact function lost: OLD_D18 and cparse OLD_D12 (+0: the
   model makes the data layout itself, strictcmp treats @r15 and 0(r15) as equal), OLD_D3V, popt OLD_D20L, OLD_D20X (+5, +7, +66 in functions that differ anyway). One exact function: 16 switches.
   OLD_D16A has genswitch alone (codemove was the limit of the rule, not a witness). genswitch alone holds OLD_D16A, codgen and cparse OLD_D21,
@@ -1100,7 +1100,7 @@ Bytes of codgen and scodgen (2026-11-04, owner: they must be identical now).
 - The rest of the file: table3 is linked behind comm3 as in the model; szty has `case 10: case 14:` beside `case 4:` (two words of its jump table); codgen and scodgen take length 0_3.
 - 2026-11-04: `make PROG` with ccv0p and strip: cpp, popt, spopt, cparse, scparse, codgen, scodgen all byte-identical with the originals, from a clean rebuild of the chain. Corpus of codgen and scodgen in the normal build: no differences.
 
-OLDCC.md cleaned up (2026-11-04, owner: it holds only what is currently fact). Its text before is in git: `git show e1001dd6:host/OLDCC.md`. Evidence rules moved to HOWTO_reconstruct.md. Moved here as they stood:
+OLDCC.md cleaned up (2026-11-04, owner: it holds only what is currently fact). Its text before is in git: `git show e1001dd6:old/OLDCC.md`. Evidence rules moved to HOWTO_reconstruct.md. Moved here as they stood:
 
 ### Time box (owner decision 2026-10-31)
 
@@ -2589,7 +2589,7 @@ mv and rm byte-identical (2026-11-04). Own code exact with ccv1 and the stdio.h 
 
 ## 2026-11-29 the switch matrix of every version (increment 165)
 
-`host/recon/matrixrun.py` measured every switch of every version on every module of it (`host/OLDCC_SWITCHES_<VERSION>.md`,
+`host/recon/matrixrun.py` measured every switch of every version on every module of it (`old/OLDCC_SWITCHES_<VERSION>.md`,
 the method in increment 165). Measured: `OLD_D2V` does not build alone in v0, v0a, vc (ld: it needs `OLD_D2R`);
 `OLD_D3K` does not build alone in v0, v0a, v0p, vc (reader3.c: `d3jdead undefined`). `OLD_D2QI` is not defined in v0p and
 vc, `OLD_D3KC` not in vc (oldcc.h: `#ifndef OLD_V0P`, `#ifndef OLD_VC`): the old tables had rows for them. In vc,
@@ -2605,7 +2605,7 @@ OLD_D2X OLD_D3L OLD_D5A OLD_D5S OLD_D5T OLD_DNR; sccvl: OLD_D57.
 
 ## 2026-11-29 switches without a witness removed, four moved (commit 64e659eb)
 
-From the switch matrix (`host/OLDCC_SWITCHES.md`): every switch taken out alone that changed no module of any version
+From the switch matrix (`old/OLDCC_SWITCHES.md`): every switch taken out alone that changed no module of any version
 whose pass build has it; all of them together taken out and proven by `checkall -b` (the install tree byte-identical,
 the vc model of cas strictly equal). The first try also took out `OLD_D63` of v1c and sccv1c: libcisam.a and
 slibcisam.a (item.o) failed; the matrix had not compared the words of the EPU instructions (`fcpfx` against `fcpxs`),

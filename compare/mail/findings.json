@@ -274,7 +274,7 @@
    ]
   }
  },
- "note": "odd form: #include <sys/dir.h>, not used: 3 symbol entries in front of the first function, which give system its one frame word by OLD_D1S as the original has it (without them two; what WEGA declared there is not in the bytes; host/OLDCC_REGSLOTS.md)",
+ "note": "odd form: #include <sys/dir.h>, not used: 3 symbol entries in front of the first function, which give system its one frame word by OLD_D1S as the original has it (without them two; what WEGA declared there is not in the bytes; old/OLDCC_REGSLOTS.md)",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 1425,

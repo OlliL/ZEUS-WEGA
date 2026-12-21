@@ -302,7 +302,7 @@ struct optab table[] = {
 		SBREG|STBREG,	TFLOAT|TDOUBLE,
 		0,	0x0,	RESCC,
 		"/* 046b*/\n\tfcpfZf\tAL,AR\nZI" },
-#ifdef OLD_D62	/* a float compare with memory without rounding the register first (v1: libm, host/OLDCC.md D62) */
+#ifdef OLD_D62	/* a float compare with memory without rounding the register first (v1: libm, old/OLDCC.md D62) */
 	{ OPLOG,	FORCC,		/* 60 */
 		SBREG|STBREG,	TFLOAT|TDOUBLE,
 		SNAME|SCON|SOREG,	TFLOAT|TDOUBLE,

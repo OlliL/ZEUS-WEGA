@@ -12,7 +12,7 @@
 
 SHELL = /bin/sh
 
-# the compiler nearest to /bin/cas (sccvc, host/OLDCC.md); old/cas, built before sccvc exists, by the shipped scc
+# the compiler nearest to /bin/cas (sccvc, old/OLDCC.md); old/cas, built before sccvc exists, by the shipped scc
 SCC = sccvc
 SCCFLAGS = -O -I../../head/oldv7
 # the flags of parser.c and assemble.c, compiled without -O (make shipped: -DSHIPPED)

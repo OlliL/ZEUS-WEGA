@@ -25,7 +25,7 @@ CAS = cas
 LD = ld
 STRIP = strip
 CFLAGS = -O -I../../../../old/head/oldv7
-# the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
+# the symbols in the order of the PLZ assembler (the old cas -H, old/OLDCC.md D17); make shipped: empty
 PLZ = -:a-H
 LIBC = ../../../../old/lib/libc-v1.a
 CRT = ../../lib/libc/nonseg/crt

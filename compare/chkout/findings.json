@@ -119,7 +119,7 @@
    "callers": [
     "0x01a2"
    ],
-   "note": "if (rel && (rel == r && lev == l)) (the form chkin needs, the same code here). The long through r2 into rr2: OLD_D2Q, since 2026-11-23 in v0 too (host/OLDCC.md, D2).",
+   "note": "if (rel && (rel == r && lev == l)) (the form chkin needs, the same code here). The long through r2 into rr2: OLD_D2Q, since 2026-11-23 in v0 too (old/OLDCC.md, D2).",
    "symptoms": [
     "S-REG-SCRATCH",
     "S-COMP-SWITCH"
@@ -241,7 +241,7 @@
    ]
   }
  },
- "note": "a WEGA program (qcv(5)) without a System III source, written from the disassembly (chkout.c, common.c, chkout.h); ccv0, the stdio.h of oldv7 and libc-v1.a (with rewind, fdopen 0_2, getpwuid 0_2, getpwent 0_2, fgets 0_2, ctime 0_2 and getenv in front of atoi). Byte-identical with /bin/chkout: ccv0 with OLD_D2LP (wfprintf) and OLD_D19K (setnames), one witness each (host/OLDCC.md).",
+ "note": "a WEGA program (qcv(5)) without a System III source, written from the disassembly (chkout.c, common.c, chkout.h); ccv0, the stdio.h of oldv7 and libc-v1.a (with rewind, fdopen 0_2, getpwuid 0_2, getpwent 0_2, fgets 0_2, ctime 0_2 and getenv in front of atoi). Byte-identical with /bin/chkout: ccv0 with OLD_D2LP (wfprintf) and OLD_D19K (setnames), one witness each (old/OLDCC.md).",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 452,

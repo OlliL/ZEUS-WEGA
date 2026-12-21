@@ -7,10 +7,10 @@
 #    "sort | uniq -c | sort -n": by the number of calls, then by the name.
 # 2. A frame operand with the offset 0 becomes @fp (2 bytes shorter than 0(fp)): ~L1(fp) in a function with
 #    "~L1 := 0" (lda rN,~L1(fp) there becomes ld rN,fp), and the load ld rN,0(fp). (The stores of the parameters at
-#    offset 0 are @fp from the compiler: v0a OLD_D18A, host/OLDCC.md.)
+#    offset 0 are @fp from the compiler: v0a OLD_D18A, old/OLDCC.md.)
 #    Not so the temporary of an indirect call (ld ~L1(fp),r2 ... ld r1,0(fp); call @r1): its store keeps the offset,
 #    and of its loads only the last one of the function becomes @fp (listchar, normchar, vgotab: 6 places, the only
-#    ones in ex; a rule read off the binary: not codgen, not popt, not the shared old cas, host/OLDCC_LOG.md 2026-11-24).
+#    ones in ex; a rule read off the binary: not codgen, not popt, not the shared old cas, old/OLDCC_LOG.md 2026-11-24).
 #    Written ~L1+0(fp), which step 2 leaves alone.
 # awk is that of V7 on WEGA: every rule on a line of its own, no "next" needed here; sed takes no empty command file.
 s=$1

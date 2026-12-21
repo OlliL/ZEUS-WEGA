@@ -29,7 +29,7 @@ unsigned hashtab[1000];
 
 #ifdef OLD_CAS
 /*
- * The symbol table of the assembler of the old compilers (host/OLDCC.md D17): the object lists the symbols in the order
+ * The symbol table of the assembler of the old compilers (old/OLDCC.md D17): the object lists the symbols in the order
  * of the slots of the hash table of the PLZ assembler /bin/as (read from its pass 1; host/recon/asorder.py): 2039 slots,
  * the hash of the length byte and the characters (folded to upper case, less 0xda, alternately into the low and the high
  * byte of k; h += k), open addressing with the step 47, the permanent names of as entered first. A name of a module
@@ -138,7 +138,7 @@ char *name;
 	if (nplz >= PLZN)
 		error(4, "symbol table full\n");
 	plzidx[nplz] = idx;
-	/* the frame constants of codgen (~L1, ~L2) get no slot (troff: _oline in slot 429; host/OLDCC.md D17) */
+	/* the frame constants of codgen (~L1, ~L2) get no slot (troff: _oline in slot 429; old/OLDCC.md D17) */
 	i = *name == '~' ? -1 : plzlook(name, 0);
 	if (i < 0)	/* no slot left (more names than as could hold: old_max.s of the casold corpus; what the old assembler did
 			   then is not known): written behind the others, in the order of entry */

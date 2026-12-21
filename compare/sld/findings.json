@@ -26,7 +26,7 @@
    "orig": "0x34b8",
    "size_orig": 94,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
    ],
@@ -54,7 +54,7 @@
    "orig": "0x6fd0",
    "size_orig": 46,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original; no register local, so not D1S (host/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word.",
+   "note": "Unused local spare for the frame of the original; no register local, so not D1S (old/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word.",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -100,7 +100,7 @@
    "orig": "0x3ac6",
    "size_orig": 88,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
    ],
@@ -134,7 +134,7 @@
    "orig": "0x642e",
    "size_orig": 162,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -216,7 +216,7 @@
    "orig": "0x3b1e",
    "size_orig": 58,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -350,7 +350,7 @@
    "orig": "0x70ce",
    "size_orig": 68,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original; no register local, so not D1S (host/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word.",
+   "note": "Unused local spare for the frame of the original; no register local, so not D1S (old/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word.",
    "symptoms": [
     "S-FRAME-SIZE"
    ]
@@ -521,7 +521,7 @@
    "orig": "0x23fe",
    "size_orig": 148,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
    ],
@@ -549,7 +549,7 @@
    "orig": "0x2492",
    "size_orig": 402,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
    ],
@@ -643,7 +643,7 @@
    "orig": "0x27d8",
    "size_orig": 1252,
    "status": "exact",
-   "note": "A loop with two switches, case 1 goes on with `continue`, the store of both words behind them (2026-12-16, until then written as the jumps of the binary). Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S); no driver and no number of entries gives it (host/OLDCC_LOG.md 2026-11-28, 2026-12-16).",
+   "note": "A loop with two switches, case 1 goes on with `continue`, the store of both words behind them (2026-12-16, until then written as the jumps of the binary). Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S); no driver and no number of entries gives it (old/OLDCC_LOG.md 2026-11-28, 2026-12-16).",
    "symptoms": [
     "S-FRAME-SIZE"
    ],
@@ -689,7 +689,7 @@
    "orig": "0x3516",
    "size_orig": 586,
    "status": "exact",
-   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (host/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
    "symptoms": [
     "S-FRAME-SIZE"
    ],

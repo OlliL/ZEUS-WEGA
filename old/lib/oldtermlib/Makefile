@@ -3,7 +3,7 @@
 # The sources are those of ../../../src/common/lib/libtermlib (2.11BSD, the forms of WEGA's libtermlib.a) in an older state, which the shipped
 # libtermlib.a (v1, 01/83) no longer has: termcap.c tnchktc computes tbuf + (strlen(tbuf) - 2); tgoto.c sets its locals
 # behind a label (start:) so that ccv0 reads CM and destline from their frame homes, as the original does (a form of the
-# compiler, not of the authors: host/OLDCC_PARAMREGS.md). tputs.c is that of ../libtermlib.
+# compiler, not of the authors: old/OLDCC_PARAMREGS.md). tputs.c is that of ../libtermlib.
 #
 #   make        ../libtermlib-v1.a
 #   make clean

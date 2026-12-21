@@ -1,7 +1,7 @@
 # ps: /bin/ps (segmented), ps.c 3.2 11/18/83: Plexus' ps.c (System III) as WEGA changed it (/wega with _proc, _swplo,
 # _Nproc; -k kcore for a crash dump; the arguments through the user stack), by the shipped scc; kva.c and kpa.c
 # (08/25/83, a crash dump: the kernel and the physical addresses) by sccvk, the compiler of the kernel objects
-# (host/OLDCC.md, vk). The shipped slibc.a. The start-up file from crt0.list (scrt0, _environ in segment 0) with
+# (old/OLDCC.md, vk). The shipped slibc.a. The start-up file from crt0.list (scrt0, _environ in segment 0) with
 # _environ as a common of its own: ps is linked in one segment (sld -z) and _environ is the first word of its bss.
 #
 #   make              build ./ps

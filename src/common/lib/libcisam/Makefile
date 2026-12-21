@@ -1,7 +1,7 @@
 # libcisam: /usr/lib/libcisam.a and /usr/lib/slibcisam.a (C-ISAM 1.03 of Informix, nonsegmented and segmented). No source is
 # known: the 14 sources and isint.h are written from the original members (compare/libcisam/COMPILER.md, compare/libcisam/findings.json).
 # Both libraries are made from the same sources (Library.SC 02/11/83) by v1c (ccv1c, sccv1c from OLDROOT: v1 with the code
-# generator of libcisam, host/OLDCC.md) with -O; their Library.SC differ in the times of the check-out:
+# generator of libcisam, old/OLDCC.md) with -O; their Library.SC differ in the times of the check-out:
 # Library_n.SC, Library_s.SC. Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libcisam.a slibcisam.a

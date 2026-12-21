@@ -1,5 +1,5 @@
 # uts/dev: the device drivers, library LIB2 (usr/sys/dev/LIB2), and the sources shipped beside it.
-# The modules of Zilog (with a version string) by sccvk, the compiler of the kernel (../../../host/OLDCC.md), those of
+# The modules of Zilog (with a version string) by sccvk, the compiler of the kernel (../../../old/OLDCC.md), those of
 # WEGA by scc. The drivers of the optional devices (mt, rd, udev1 ... udev6) are dummy objects from *.d.s,
 # as in the shipped LIB2. koppel.s, disk.s, the dummies: original assembler (as -u); clist.s: assembler for cas (cas -u).
 #

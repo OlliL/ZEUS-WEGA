@@ -32,7 +32,7 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `rename.py OLD NEW ...` | rename everywhere: sources, tables, findings.json, the .md files of the tools and of the project |
 | `inventory.py`, `own_table.py` | function starts and call graph of an original (nonsegmented or segmented), the first `findings.json` |
 | `libc.py COMMAND ...` | the work with the libc of the old programs: which library, which members, cut, fit, the table and the groups (chapter "Work with the libc" below) |
-| `datemap.py [-m] [WEGA]` | the build dates of all original programs (crt0 stamp, own SCCS ids, libc marks, D12 read from the data), the input of `host/OLDCC_DATES.md` |
+| `datemap.py [-m] [WEGA]` | the build dates of all original programs (crt0 stamp, own SCCS ids, libc marks, D12 read from the data), the input of `old/OLDCC_DATES.md` |
 | `witness.py [-c ARGS] [PROG ...]` | test bench of the old compiler v1: the System III sources (SYS3SRC, not in git) of 26 WEGA programs of the v1 time compiled with ccv1 (or another compiler) and aligned with the originals; equal functions per program, compared with and without a switch |
 | `oldvar.sh NAME PATCH.py [PASS]` | a change of a pass of ccv0p measured in a copy: the three models with it, the functions that changed against the last `oldcc.sh model` |
 | `poptrace.sh PROG FUNC` | what popt does with one function: the nodes after each iteration, the blocks moved by codemove |
@@ -42,7 +42,7 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `framemap.py` | a linked segmented program against the original when the layout is the same: per function the frame offsets new -> orig (declaration and chain order), and with -o the other differing pairs (constants, globals, members, jumps); gopt |
 | `matrixfind.py [--log DIR] [VERSION ...]` | the switch matrix, step 1: the versions (drivers of src/common/cmd/cc), their pass builds, the switches of each build and where each acts; with the build log the programs and modules of each version |
 | `matrixstage.py check --log DIR` | the store (`WEGA/.matrix`) and the stage runner of the matrix: every module of the build log stage by stage, every other call again; the baseline must be the build |
-| `matrixrun.py run --log DIR [VERSION ...]`, `check` | the switch matrix: each switch of each version taken out alone, every module of the version compared function by function: `host/OLDCC_SWITCHES_<VERSION>.md`, data in `host/recon/matrix/` (through `oldcc.sh matrix`) |
+| `matrixrun.py run --log DIR [VERSION ...]`, `check` | the switch matrix: each switch of each version taken out alone, every module of the version compared function by function: `old/OLDCC_SWITCHES_<VERSION>.md`, data in `host/recon/matrix/` (through `oldcc.sh matrix`) |
 
 Popt trace: build popt v0p (`src/common/cmd/cc/popt/build/nonsegv0p`) with `-DTRACE` in addition to its switches, run it under the emulator as `popt + in.s out.s` on the codgen output of one function (`ccv0p -S` without -O, cut to the function): out.s holds the node list after every iterate and comjump round and every block move (`/*CM ...*/`).
 
@@ -108,7 +108,7 @@ The data `table` and `groups` need, in this order:
    with ar); `make -C host wbin` must have run (the tools under the emulator).
 2. `host/COVERAGE.md` with the libc column of the build: `WEGA=... CHECK_NAME=cov sh host/tools/checkall.sh -b`, then
    `INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py`.
-3. `host/OLDCC_DATES.md` (the crt0 stamps and the SCCS dates of the sources): `python3 host/recon/datemap.py -m`.
+3. `old/OLDCC_DATES.md` (the crt0 stamps and the SCCS dates of the sources): `python3 host/recon/datemap.py -m`.
 4. The original binaries below the WEGA root (`WEGA=`, default `tmp/wega31_root`).
    On macOS the root of the checkout lacks getty/GETTY/init/INIT (case-insensitive file system): `host/tools/wegaroot.sh`
    prints the complete root (a copy on the case-sensitive work volume); `libc.py table`, `checkall.sh` and `host/Makefile`

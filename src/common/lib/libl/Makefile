@@ -2,7 +2,7 @@
 # System III sources (tmp/sys3/usr/src/lib/libl). Both libraries are made from the same sources (their Library.SC are equal,
 # 02/11/83) by the compiler of that time, v1 (ccv1, sccv1 from OLDROOT); the archives are byte-identical (headers:
 # arhdr.s, sarhdr.s, mkar.sh). allprint needs ../../../../old/head/oldcptr/stdio.h (putc with char *_ptr) and the
-# popt of v1 with OLD_D52 (host/OLDCC.md).
+# popt of v1 with OLD_D52 (old/OLDCC.md).
 #
 #   make        libl.a slibl.a
 #   make install PREFIX=dir   dir/lib/libl.a, dir/lib/slibl.a, dir/usr/lib/lex/ncform

@@ -2055,7 +2055,7 @@ cbranch(p, true, false)
 		 * v1: behind the test the registers that hold a copy of a parameter outside the register it came in (the index
 		 * of `bit 10(r2),#15`) go back: the then part takes the parameter from its own register again (sh assign:
 		 * `ld r2,r7; ld r7,4(r2)` for failed(n->namid, ...)). Limits from counter-witnesses: not for & inside || ?:
-		 * (csh backeval), not for a converted operand (`ldb; extsb; bit`, oldlibc nlist readby). host/OLDCC.md D3.
+		 * (csh backeval), not for a converted operand (`ldb; extsb; bit`, oldlibc nlist readby). old/OLDCC.md D3.
 		 */
 		if (d3b) {
 			register struct rs *q, *nx;

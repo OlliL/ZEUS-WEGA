@@ -12,7 +12,7 @@ The log of a build (--log DIR): DIR/build.log and DIR/store of host/tools/wlog.p
   ln -s /tmp/wega_check.mx/install DIR/install
 
 Nothing is listed by hand; every list is computed at each run:
-  - the versions: the drivers of src/common/cmd/cc (`make -n -B -w all old`: the build directories and their -D, the installed names
+  - the versions: the drivers of old/cc (`make -n -B -w all old`: the build directories and their -D, the installed names
     of `install`/`oldinstall`); the pass paths each driver runs (cpp, cparse, gopt, codgen, popt, cas) from cc.c,
     evaluated with the -D of that driver;
   - the pass builds: every Makefile below src/common/cmd whose install rules write one of those paths; its compile lines
@@ -269,7 +269,7 @@ class Cpp:
 def cpp_predefined():
     """the names the original /lib/cpp defines itself: the candidates are the stsym() names of its source, measured on
     the original (a probe file through /lib/cpp under the emulator)"""
-    names = re.findall(r'stsym\s*\(\s*"(\w+)"', open(os.path.join(SRC, 'cmd', 'cc', 'cpp', 'cpp.c')).read())
+    names = re.findall(r'stsym\s*\(\s*"(\w+)"', open(os.path.join(SRC, 'common', 'cmd', 'cc', 'cpp', 'cpp.c')).read())
     with tempfile.TemporaryDirectory() as t:
         with open(os.path.join(t, 'p.c'), 'w') as f:
             for i, nm in enumerate(names):
@@ -311,7 +311,7 @@ def driver_passes(cc_c, defs, pre, std):
 def find():
     pre = cpp_predefined()
     std = [os.path.join(ROOT, 'usr', 'include')]
-    ccdir = os.path.join(SRC, 'cmd', 'cc')
+    ccdir = os.path.join(REPO, 'old', 'cc')	# the drivers of the old versions (increment 178)
     dl = make_n(ccdir, ['install', 'oldinstall'])
     dinst = installs(ccdir, dl)
     dcomp = {c[0]: c for c in compiles(dl) if any(s.endswith('/cc.c') for s in c[5])}
@@ -326,7 +326,7 @@ def find():
     wanted = {p for v in versions.values() for p in v['stages'].values()}
     # the Makefiles that install one of the pass paths (a word of the path in the Makefile: a cheap first filter)
     builds = {}
-    for dp, dn, fn in os.walk(os.path.join(SRC, 'cmd')):
+    for dp, dn, fn in os.walk(os.path.join(REPO, 'old')):
         dn[:] = [x for x in dn if x != 'build']
         if 'Makefile' not in fn:
             continue

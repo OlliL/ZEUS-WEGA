@@ -6,7 +6,7 @@ its own (`/lib/v1c/codgen`, `/lib/v1c/scodgen`): the v1 switches (`OLD_D3`, `OLD
 `OLD_D24`, `OLD_D2CW`) and five more that only libcisam shows: `OLD_D3W`, `OLD_D2PW`, `OLD_D3Q`, `OLD_D3H`, `OLD_D2CT`
 (src/common/cmd/cc/codgen/Makefile, targets build/nonsegv1c, build/segv1c). No other program is built with v1c, so v1 is unchanged.
 A later session can try to get rid of them (source forms, narrowing existing switches); the measurements are in
-host/OLDCC_LOG.md (2026-11-18, 2026-11-19).
+old/OLDCC_LOG.md (2026-11-18, 2026-11-19).
 
 Each switch is needed: left out alone, `OLD_D3W` leaves btree 12/0 and open 10/0 lines (nonsegmented/segmented, label
 addresses masked), `OLD_D2PW` item 4/0, `OLD_D3Q` item 0/24, `OLD_D2CT` audit 4/4, `OLD_D3H` (with OLD_D2CT) audit 4/4,
@@ -38,7 +38,7 @@ Alone: libcisam 38/44 > 16/44. No other libcisam member changes.
 
 ### Why a new switch
 
-- Source forms tried (host/OLDCC_LOG.md 2026-11-18): btsearch nested `if`, `!bp->bf_level`, statements swapped, `!= 0`
+- Source forms tried (old/OLDCC_LOG.md 2026-11-18): btsearch nested `if`, `!bp->bf_level`, statements swapped, `!= 0`
   forms, `== '\0'`, parentheses; isexit `== 0`, `if (x) ; else { ... }` (fixes nonsegmented, breaks segmented),
   isstat2 six forms (`!= 0`, `== 0`, if/else, octal constants, swapped arms). None gives both versions.
 - Existing switches: every D2/D3 switch alone on top of v1 (nonsegmented 18, segmented 23 runs): none gets nearer.

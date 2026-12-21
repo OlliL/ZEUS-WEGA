@@ -1,6 +1,6 @@
 {
  "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libm.a (ccv1 -O) and slibm.a (sccv1 -O).",
- "compiler": "v1 (ccv1, sccv1) with OLD_D61 and OLD_D62 (host/OLDCC.md), dated 01/18/83 by Library.SC",
+ "compiler": "v1 (ccv1, sccv1) with OLD_D61 and OLD_D62 (old/OLDCC.md), dated 01/18/83 by Library.SC",
  "binary": "/lib/libm.a, /lib/slibm.a",
  "members": {
   "asin.o": {

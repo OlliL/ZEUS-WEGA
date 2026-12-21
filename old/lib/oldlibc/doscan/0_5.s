@@ -1,4 +1,4 @@
-/* doscan 0_5: the output of the codgen of v0 without OLD_D3K2 for 0_1.c (ccv0 -O -I../../../head/oldv7 -S): innum keeps all its parameters known in their registers behind the || label (atrun, host/OLDCC.md D3K2); see 0_1.c */
+/* doscan 0_5: the output of the codgen of v0 without OLD_D3K2 for 0_1.c (ccv0 -O -I../../../head/oldv7 -S): innum keeps all its parameters known in their registers behind the || label (atrun, old/OLDCC.md D3K2); see 0_1.c */
 
 
 fp		:= r15;

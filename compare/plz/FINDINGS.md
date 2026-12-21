@@ -17,14 +17,14 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | suffix | 0x057e | an unused register variable (s: r12 stays free) and an unused int (x) give the frame of the original; `up = isup(*p); return(up ? 'P' : 'p')`. A name without a dot is taken as PLZ/SYS (upper = 1). |
 | dopfiles | 0x0660 | `err = cpp(f, c); if (err)` (the value tested from its frame word). |
 | doload | 0x09a2 | `*(v + n + 1)` for the address n*2+2 of the original (v[n + 1] gives (n+1)*2); `fprintf("%s: too many object files\n")` without the file (a bug of the original). |
-| addobj | 0x0e58 | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z). |
-| run | 0x0f0a | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z). |
+| addobj | 0x0e58 | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
+| run | 0x0f0a | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
 | libname | 0x104a | error("too many libraries\n"): error adds a second newline. |
-| newsuf | 0x10cc | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z). |
-| zname | 0x1108 | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z). |
+| newsuf | 0x10cc | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
+| zname | 0x1108 | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
 | mv | 0x1162 | fprintf without stderr (the format as the FILE); never called. |
 | rm | 0x11cc | fprintf without stderr (the format as the FILE). |
-| addsuf | 0x120c | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z). |
+| addsuf | 0x120c | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
 | salloc | 0x1250 | done() without its argument (the exit status is what r7 holds). |
 
 ## Not reached by the corpus

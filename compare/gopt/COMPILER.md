@@ -3,9 +3,9 @@
 /lib/gopt (03/83) is byte-identical when the sources of `src/common/cmd/cc/gopt` are compiled with -O by **vc** (`sccvc` from
 OLDROOT: `/lib/vc/scparse`, `/lib/vc/scodgen`, `/lib/vc/spopt`, `/lib/old/cas`) and linked by `sldo` with the start-up code
 of the library (`/lib/scrt0.o`) and `slibc-v12.a` (src/common/cmd/cc/gopt/Makefile). vc is v0p compiled for segmented code with
-switches of its own (host/OLDCC.md, "The old scc of cas"); /bin/cas is built by the same compiler. The switches below are
-needed by gopt; every one is neutral on cas; the measured witnesses of every switch on cas and gopt: `host/OLDCC_SWITCHES_sccvc.md`. Their mechanism in full: host/OLDCC.md section
-3; the measurements: host/OLDCC_LOG.md.
+switches of its own (old/OLDCC.md, "The old scc of cas"); /bin/cas is built by the same compiler. The switches below are
+needed by gopt; every one is neutral on cas; the measured witnesses of every switch on cas and gopt: `old/OLDCC_SWITCHES_sccvc.md`. Their mechanism in full: old/OLDCC.md section
+3; the measurements: old/OLDCC_LOG.md.
 
 A witness is a function that is exact only with the switch. The source forms that the functions need (dead code, gotos for
 the block order, declaration order, chains) are in `findings.json`; a switch was only taken where no source form gives
@@ -49,5 +49,5 @@ Each change keeps the v0p models (cparse, scparse, codgen, scodgen, popt, spopt,
 
 ## Checked (2026-11-22)
 
-The switches with one or two witnesses were looked at from the compiler side (host/OLDCC_LOG.md, 2026-11-22): D14T, D2XP,
+The switches with one or two witnesses were looked at from the compiler side (old/OLDCC_LOG.md, 2026-11-22): D14T, D2XP,
 D2FA, D20S, D45, D50 stay. The loop-head gotos (deledge and others) stay: the input of spopt does not tell them from an if/else.

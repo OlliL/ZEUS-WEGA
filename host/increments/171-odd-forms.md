@@ -26,7 +26,7 @@ elsewhere is as equal to its base as possible.
 
 - `host/ODD_FORMS.md`: the groups, what is known and what was tried.
 - `host/HOWTO_reconstruct.md`, "Evidence rules" (the order of the remedies, two witnesses).
-- `host/OLDCC.md`, section 3 (the switches), `host/SYMPTOMS.md`.
+- `old/OLDCC.md`, section 3 (the switches), `host/SYMPTOMS.md`.
 
 ## How to find them
 

@@ -16,7 +16,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | doit | 0x01a2 | names guessed. An open error path returns without closing the chkfile (cannot create lockfile). |
 | putline | 0x06ba | if (!eflag) keyword(...); else wfprintf(...): the keyword() block first. The frame has 2 bytes more than the parameters: an unused local. line = line + 1 (not line++: ld/inc/ld). |
 | wfprintf | 0x071e | the three stack arguments copied through r0: ccv0 with OLD_D2LP (OLD_D2L does not take the parameter in r2; its witness). ferror(fp) != 0 gives the tcc of the original. |
-| readchk | 0x0784 | if (rel && (rel == r && lev == l)) (the form chkin needs, the same code here). The long through r2 into rr2: OLD_D2Q, since 2026-11-23 in v0 too (host/OLDCC.md, D2). |
+| readchk | 0x0784 | if (rel && (rel == r && lev == l)) (the form chkin needs, the same code here). The long through r2 into rr2: OLD_D2Q, since 2026-11-23 in v0 too (old/OLDCC.md, D2). |
 | apply | 0x092c | nested if (cmd != *) if (curline >= n1) switch, else putline twice (the form chkin needs; ccv0 lays it out as the original too); the cases in the order a, d, c. |
 | nextcmd | 0x09ec | if (*p != a && != d && != c) { error } else vp->cmd = *p++; then while loops: the layout of the original (popt moves the block behind the first loop in front of it). |
 | getat | 0x0b42 | fseek(in, vp->pos, 0): ldl rr4,4(r4), the long into the pair of its address register whose odd half r5 holds the parameter line no longer used: OLD_D2QI (v0). |

@@ -13,11 +13,11 @@ active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) w
 - Facts only from documents or measurements; mark guesses as guesses.
 - Always keep the table "Bugs and quirks of the originals" in `host/KNOWLEDGE.md` current while working (every bug, oddity
   or dead code found in an original program, with how the rebuild handles it). Which switch acts on which function is not
-  kept by hand: the generated `host/OLDCC_SWITCHES*.md` hold it.
+  kept by hand: the generated `old/OLDCC_SWITCHES*.md` hold it.
 - When working on the compiler: New or changed switch of an old compiler, or a new program or module of one: run `host/recon/oldcc.sh matrix check`
-  and follow what it says; a new switch gets its description in `host/OLDCC.md`, section 3; `host/OLDCC_SWITCHES_<VERSION>.md` (one per compiler version) are generated, see `host/HOWTO_reconstruct.md`, "Evidence rules".
-- The old compilers: `host/OLDCC.md` holds only what is currently fact (rewritten, not appended to; no removed switches, refuted ideas or
-  counts on the way); running notes, measurements, attempts and what went away go as dated entries to `host/OLDCC_LOG.md`. Other documents do not repeat this knowledge.
+  and follow what it says; a new switch gets its description in `old/OLDCC.md`, section 3; `old/OLDCC_SWITCHES_<VERSION>.md` (one per compiler version) are generated, see `host/HOWTO_reconstruct.md`, "Evidence rules".
+- The old compilers: `old/OLDCC.md` holds only what is currently fact (rewritten, not appended to; no removed switches, refuted ideas or
+  counts on the way); running notes, measurements, attempts and what went away go as dated entries to `old/OLDCC_LOG.md`. Other documents do not repeat this knowledge.
 - Notes on findings only in the program's `findings.json`; a note names the entries of `host/SYMPTOMS.md` it is an example of
   (`"symptoms": [...]`, then `host/tools/symptoms.py write`).
 - A difference to the original: search `host/SYMPTOMS.md` first (`grep -i`, `host/tools/symptoms.py find WORD ...`) before a
@@ -126,7 +126,7 @@ signal handlers run (`host/z8k-emu/README.md`, "Signals"); no core file is writt
 
 ## Where to look things up
 
-- Tool facts, formats, syscall ABI, results: `host/KNOWLEDGE.md`; the old compilers: `host/OLDCC.md`; how a program is reconstructed: `host/HOWTO_reconstruct.md`;
+- Tool facts, formats, syscall ABI, results: `host/KNOWLEDGE.md`; the old compilers: `old/OLDCC.md`; how a program is reconstructed: `host/HOWTO_reconstruct.md`;
   what a difference looks like and what fixed it: `host/SYMPTOMS.md`.
 - CPU instruction tables, segmented addressing: `tmp/cpu_docs`.
 - Man pages of the tools: `tmp/wega31_root/usr/man` (via `pcat`).

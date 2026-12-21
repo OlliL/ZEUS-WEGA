@@ -1,6 +1,6 @@
 # make: /bin/make from System III's make (usr/src/cmd/make) with WEGA's changes (wegarules.c), built by ccvm (the
 # cparse of 11/18/83, OLD_D1S) with /lib/libc.a, separate I and D (-i) as make.mk; byte-identical. defs includes the
-# headers of files.c: their symbol entries give the frame words of the register locals (host/OLDCC_REGSLOTS.md).
+# headers of files.c: their symbol entries give the frame words of the register locals (old/OLDCC_REGSLOTS.md).
 #
 #   make              build ./make
 #   make install PREFIX=dir

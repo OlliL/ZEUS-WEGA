@@ -18,4 +18,4 @@
 
 ## Open
 
-- integral, setsize: two places of codgen (findings.json), 4 bytes each. (move: OLD_D2MO of codgen, not for r1; host/OLDCC.md.)
+- integral, setsize: two places of codgen (findings.json), 4 bytes each. (move: OLD_D2MO of codgen, not for r1; old/OLDCC.md.)

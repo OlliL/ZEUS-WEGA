@@ -21,7 +21,7 @@ Everything below is meant without what belongs to PLZ (increment 170).
 ## Read first
 
 - `host/HOWTO_reconstruct.md`, the agents of 140.
-- `host/COVERAGE.md`, `host/OLDCC_DATES.md`.
+- `host/COVERAGE.md`, `old/OLDCC_DATES.md`.
 
 ## Known
 
@@ -44,7 +44,7 @@ Everything below is meant without what belongs to PLZ (increment 170).
       (53 of 100 functions exact; ccv0p 46, ccv1/ccv1r/ccv1q/cc 12..16 of 91); the rest: `@r15` for offset 0 (v0 writes
       `0(r15)`, OLD_D18) and calr to other files; a compiler question, phase A stops. For a build later: the termlib of ex is old/lib/oldtermlib (libtermlib-v1.a, ccv0, exact), xstr in
       tmp/plexus/cmd/plx/xstr.c (/usr/bin/xstr has no source in src yet), setjmp.h is missing (WEGA has setret.h).
-      2026-11-23: built in the tree (src/common/cmd/ex), own code by ccv0a (v0a: v0 with OLD_D3AW, host/OLDCC.md): 339 of 391
+      2026-11-23: built in the tree (src/common/cmd/ex), own code by ccv0a (v0a: v0 with OLD_D3AW, old/OLDCC.md): 339 of 391
       functions exact; the rest phase B (compare/ex/findings.json).
    4. (owner 2026-11-22) then the programs of /bin (then the others) whose status is `sys3`: phase A each; exact: build,
       corpus, checkall, commit; not exact: stays partial, the next one.
@@ -160,7 +160,7 @@ PLZ programs and `as`: 170.
 - 2026-11-22 step 11 done: names and macros instead of numbers in codgen, gopt, popt, mip, then codgen and mip aligned to PCC
   (SysIII, Plexus); every z8k binary byte-identical, checkall ALL OK.
 - 2026-11-22 step 12 closed without a broad consolidation (owner); OLD_D3KC under #ifndef OLD_VC. The gopt handoff is
-  deleted: its checks are in host/HOWTO_reconstruct.md (Phase B), what still matters in host/OLDCC_LOG.md (2026-11-22).
+  deleted: its checks are in host/HOWTO_reconstruct.md (Phase B), what still matters in old/OLDCC_LOG.md (2026-11-22).
 - 2026-11-22 plan (owner): the partial programs with a source in the tree first: fse (corpus), mkstr, ex.
 - 2026-11-22 fse: corpus compare/fse (76 cases from fse.1 and the source, terminal console, keys typed); z8k-emu: an fd
   opened on the console model reads host fd 0 and writes host fd 1 (fse writes the screen to /dev/tty O_RDWR, before lost);
@@ -275,5 +275,5 @@ PLZ programs and `as`: 170.
   -i. Size, data and every function but 13 frames identical (cluster "register slots", phase B; OLDCC.md D1). In src/common/cmd
   (SUBDIRS), OPEN of checkall; corpus compare/make (45 cases, identical).
 - 2026-11-24 make exact: the unused frame words as `int unused` (14 functions; yyparse by sed in the Makefile), nc =
-  LONGNAME in lookarch; the register slots are collected in host/OLDCC_REGSLOTS.md for a session of their own. Installed.
+  LONGNAME in lookarch; the register slots are collected in old/OLDCC_REGSLOTS.md for a session of their own. Installed.
 - 2026-11-30: planned again after 166: 167, 168, 169 (owner).

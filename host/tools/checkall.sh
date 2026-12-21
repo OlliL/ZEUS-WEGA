@@ -252,7 +252,7 @@ fi
 echo "open, not counted:$o"
 stamp '2 cmp of the install root with WEGA'
 
-# vc, the compiler of /bin/cas (host/OLDCC.md): every source of cas compiled by sccvc of OLDROOT and assembled by its old
+# vc, the compiler of /bin/cas (old/OLDCC.md): every source of cas compiled by sccvc of OLDROOT and assembled by its old
 # cas, the functions against /bin/cas (the cas model of the vc matrix). Not a corpus; the /bin/cas of make above is built
 # by the shipped scc, so without this a vc that no longer compiles cas passes (2026-11-22, OLD_D13)
 printf '#!/bin/sh\nexec %s -r %s /lib/old/cas "$@"\n' $EMU $OLD > $T/cas_old

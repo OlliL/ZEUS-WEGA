@@ -5,7 +5,7 @@ file of the WEGA 3.1 root and what is still to do. **exact**: a source exists an
 **partial**: a source exists, the product is built and differs; **source**: a source exists, nothing is built from it
 yet; **sys3**: no source, a file of the same name is in
 the System III tree (a start); **todo**: nothing yet. Compiler and libc: of the build, for a file without source the dating
-of `host/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an object is not linked (libc n/a).
+of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an object is not linked (libc n/a).
 
 | Directory | files | exact | partial | source | sys3 | todo |
 |---|---|---|---|---|---|---|

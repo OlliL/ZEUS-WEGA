@@ -19,7 +19,7 @@ The version numbers are invented (`0_1`: sld, `0_2`: cas); the same bytes have t
 How the modules were found and cut: `host/recon/libc.py cut -s` (sld; the data of printf and doprnt:
 `host/recon/libc.py cut -d`), `host/recon/libc.py cut -s` (cas, text and data verified against `/bin/cas`); every other
 module of the two programs is equal to the member of `/lib/slibc.a`. The libc part of sld and its link order:
-`host/KNOWLEDGE.md`, "sld: cut of the original"; the library of cas: `host/OLDCC.md`, "The old scc of cas".
+`host/KNOWLEDGE.md`, "sld: cut of the original"; the library of cas: `old/OLDCC.md`, "The old scc of cas".
 
 ## State
 

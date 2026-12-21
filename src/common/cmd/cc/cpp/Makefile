@@ -12,7 +12,7 @@ CAS = cas
 LD = ld
 YACC = yacc
 CFLAGS = -O -I../../../../../old/head/oldv7
-# the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17): the commons of cpp.c stand as in
+# the symbols in the order of the PLZ assembler (the old cas -H, old/OLDCC.md D17): the commons of cpp.c stand as in
 # System III; make shipped: empty
 PLZ = -:a-H
 PREFIX = /

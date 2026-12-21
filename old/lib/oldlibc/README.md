@@ -20,7 +20,7 @@ A program finds its library with `host/recon/libc.py walk`. `host/recon/libc.py 
 ## Open
 
 The 13 `.s`, waiting for a compiler or a source form (`host/recon/libc.py fit`, `libc.py fit -a`; what was tried:
-`host/OLDCC_LOG.md`):
+`old/OLDCC_LOG.md`):
 
 - With v1q (size): `doprnt` 0_1.
 - With v0: `doprnt` 0_3 (`_align` exact with `OLD_D3K2`, `_doprnt` open; `.extern __fltuse` as the compiler writes it for code with double, zmprint 2026-12-09), `ctime` 0_2 (v0 with the `OLD_D2Q` of v0p: `ld r6,0(r15); ldl rr6,@r6` in gmtime, `n` in r6 of ct_numb; rr2 for rr0 in localtime, asctime; the

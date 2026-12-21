@@ -1,8 +1,121 @@
 /*
- * oldcc.h - the switches of the old code generators (host/OLDCC.md). A version Makefile names only its version
- * (OLD_V0, OLD_V0P): the native cc takes about 160 characters of -D options (more overwrite the name of its
- * temporary file: "Can't create /tmp/cc.../lib/cpp"). Without a version nothing is set: the shipped codgen.
+ * oldcc.h - the switches of the old compilers, for all their passes (host/OLDCC.md; increment 178). The Makefile of a pass
+ * names only the version of its build (OLD_V0, OLD_V1, OLD_VC, ...; seg builds also SEG or SPOPT), a pass says which it is
+ * before it includes this file (OLDCC_CPARSE in cparse/mfile1, OLDCC_CODGEN in codgen/mfile3, OLDCC_POPT in popt/z2.h).
+ * Reasons: one place per version; the D numbers are global; the native cc takes only about 160 characters of -D options
+ * (more overwrite the name of its temporary file: "Can't create /tmp/cc.../lib/cpp"). Without a version nothing is set:
+ * the shipped pass. The driver (cc.c) takes the version from its Makefile as it is.
  */
+
+#ifdef OLDCC_CPARSE
+#ifdef OLD_V0		/* nonsegv0 */
+#define OLD_D12
+#define OLD_D4R
+#define OLD_D6T
+#define OLD_D6C
+#define OLD_D6D
+#define OLD_D19P
+#define OLD_D8L
+#define OLD_D19K
+#define OLD_D85
+#define OLD_D82
+#endif
+#ifdef OLD_V0P		/* nonsegv0p */
+#define OLD_D12
+#define OLD_D4R
+#define OLD_D6T
+#define OLD_D6C
+#define OLD_D22
+#define OLD_D6D
+#define OLD_D8L
+#define OLD_D82
+#define OLD_D19P
+#endif
+#ifdef OLD_V1		/* nonsegv1, segv1 */
+#define OLD_D12
+#define OLD_D1
+#ifdef SEG
+#define OLD_D25
+#endif
+#define OLD_D82
+#define OLD_D8L
+#endif
+#ifdef OLD_VM		/* nonsegvm */
+#define OLD_D1S
+#define OLD_D82
+#define OLD_D8L
+#endif
+#ifdef OLD_V1M		/* nonsegv1m */
+#define OLD_D1S
+#define OLD_D82
+#define OLD_D83
+#define OLD_D8L
+#endif
+#ifdef OLD_VZ		/* nonsegvz */
+#define OLD_D12B
+#endif
+#ifdef OLD_VC		/* segvc */
+#define OLD_D12
+#define OLD_D4R
+#define OLD_D6T
+#define OLD_D6C
+#define OLD_D22
+#define OLD_D6D
+#define OLD_D13
+#define OLD_D25
+#define OLD_D12R
+#define OLD_D8L
+#define OLD_D82
+#endif
+#if defined(OLD_VK) || defined(OLD_VL)	/* segvk, segvl */
+#define OLD_D25
+#define OLD_D1S
+#define OLD_D82
+#define OLD_D8L
+#endif
+#endif /* OLDCC_CPARSE */
+
+#ifdef OLDCC_CODGEN
+#ifdef OLD_V1		/* nonsegv1, segv1 */
+#define OLD_D3
+#define OLD_D61
+#define OLD_D62
+#ifdef SEG
+#define OLD_D24
+#define OLD_D2CW
+#define OLD_D80
+#define OLD_D65
+#else
+#define OLD_D53
+#define OLD_D3B
+#define OLD_D3N
+#define OLD_D80
+#define OLD_D87
+#define OLD_D65
+#define OLD_D2X
+#endif
+#endif
+#ifdef OLD_V1C		/* nonsegv1c, segv1c */
+#define OLD_D3
+#define OLD_D62
+#define OLD_D63
+#ifdef SEG
+#define OLD_D3Q
+#define OLD_D3H
+#define OLD_D2CT
+#define OLD_D65
+#else
+#define OLD_D3W
+#define OLD_D2PW
+#define OLD_D3H
+#define OLD_D2CT
+#define OLD_D65
+#define OLD_D2X
+#endif
+#endif
+#ifdef OLD_VQ		/* nonsegvq */
+#define OLD_D65
+#endif
 #if defined(OLD_V1J) || defined(OLD_V1L)
 /* v1j, the compiler of the acct programs of 01/04/83, and v1l, that of lex and regcmp (01/14/83) and of the users of the
    former v1q (host/OLDCC.md, v1j, v1l; here, as the command line of the shipped cc is too short for them). Each switch
@@ -170,3 +283,23 @@
 #define OLD_D2QF
 #endif
 #endif
+#endif /* OLDCC_CODGEN */
+
+#ifdef OLDCC_POPT
+#ifdef OLD_V1		/* nonsegv1, segv1 */
+#define OLD_D20
+#define OLD_D52
+#endif
+#ifdef OLD_VK		/* segvk */
+#define OLD_D29
+#endif
+#ifdef OLD_VC		/* segvc */
+#define OLD_D13
+#define OLD_D45
+#define OLD_D20S
+#define OLD_D49
+#define OLD_D50
+#define OLD_D51
+#define OLD_D64
+#endif
+#endif /* OLDCC_POPT */

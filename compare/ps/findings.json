@@ -69,7 +69,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "odd forms: ctob((long)(char *)USIZE): the pointer cast keeps 10L<<8 from being folded (host/OLDCC.md, v1, folding); the pointer to the arguments as (long)argp & 0xffff (the offset), read from the last word of the user stack, its segment word with the bytes swapped (SWAP, a union); -k: a user block of a swapped process is zeroed, not read. The register variables ip, cp, cp1 only (tp, ttyp, str: autos).",
+   "note": "odd forms: ctob((long)(char *)USIZE): the pointer cast keeps 10L<<8 from being folded (old/OLDCC.md, v1, folding); the pointer to the arguments as (long)argp & 0xffff (the offset), read from the last word of the user stack, its segment word with the bytes swapped (SWAP, a union); -k: a user block of a swapped process is zeroed, not read. The register variables ip, cp, cp1 only (tp, ttyp, str: autos).",
    "symptoms": [
     "S-EXPR-FOLD",
     "S-ODD-FORM"

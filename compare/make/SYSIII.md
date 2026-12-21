@@ -29,7 +29,7 @@ compiler of 11/18/83 (`ccvm`, OLD_D1S) with `/lib/libc.a`, separate I and D (`-i
   (with one, popt turns the loop, `OLDCC.md` D7).
 - get: `varptr(chk ? "CHKOUT" : "GET")->varval` inside the call of `copstr` (the frame temporary of the original).
 - `defs` includes `<pwd.h>`, `<ar.h>`, `<s.out.h>`, `<nlist.h>` (only files.c needs them): their symbol entries give the
-  frame words of 14 functions and of yyparse by ccvm (`host/OLDCC_REGSLOTS.md`); files.c eqstr keeps an `int unused`
+  frame words of 14 functions and of yyparse by ccvm (`old/OLDCC_REGSLOTS.md`); files.c eqstr keeps an `int unused`
   (a word that ccvm does not give).
 
 ## Not in the tree

@@ -502,7 +502,7 @@
    "orig": "0x2b30",
    "size_orig": 984,
    "status": "exact",
-   "note": "WEGA: the _doprnt of the oldlibc (ls, csh) with the floats (fpap, fegcvt: the C name, not _fegcvt), %Y (_date), %T %t %M %m (tabs, adb's own), through printc2(c, sp) for printf and sprintf. conv_int stands as its own block behind the break of %Y (uns and d jump to it), popt moves it behind uns; at conv_int in the order of codgen, r2 (the switch temporary until the first call) is free (host/OLDCC_LOG.md 2026-11-28).",
+   "note": "WEGA: the _doprnt of the oldlibc (ls, csh) with the floats (fpap, fegcvt: the C name, not _fegcvt), %Y (_date), %T %t %M %m (tabs, adb's own), through printc2(c, sp) for printf and sprintf. conv_int stands as its own block behind the break of %Y (uns and d jump to it), popt moves it behind uns; at conv_int in the order of codgen, r2 (the switch temporary until the first call) is free (old/OLDCC_LOG.md 2026-11-28).",
    "symptoms": [
     "S-POPT-MOVE",
     "S-SWITCH",
@@ -620,7 +620,7 @@
    "orig": "0x390c",
    "size_orig": 162,
    "status": "exact",
-   "note": "WEGA: register names r0..r14, sp, fcw, pc (two or three letters, fcw); returns the offset in regs[] or -1. Source form: the four tests grouped to the right, regnam=='r' ORF (regnam=='f' ORF (regnam=='s' ORF regnam=='p')): codgen gives the registers back at the end of each inner ||, so only the right grouping keeps regnam in rl7 for all four (host/OLDCC_LOG.md 2026-11-28).",
+   "note": "WEGA: register names r0..r14, sp, fcw, pc (two or three letters, fcw); returns the offset in regs[] or -1. Source form: the four tests grouped to the right, regnam=='r' ORF (regnam=='f' ORF (regnam=='s' ORF regnam=='p')): codgen gives the registers back at the end of each inner ||, so only the right grouping keeps regnam in rl7 for all four (old/OLDCC_LOG.md 2026-11-28).",
    "symptoms": [
     "S-REG-SCRATCH"
    ]

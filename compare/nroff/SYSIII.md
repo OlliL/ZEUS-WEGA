@@ -7,7 +7,7 @@ Sources in `src/common/cmd/text/roff.d` (the troff of System III is not built: W
 ## The source
 
 - n1.c ... n10.c, ni.c, nii.c, ntab.c, hytab.c with `-DNROFF` (`unix` is defined by the cc), the hash tables nrtab.dt and
-  rqtab.dt by bldtab as in the makefile of System III; ccv1m (the passes of v1 with the cparse v1m: host/OLDCC.md, v1m,
+  rqtab.dt by bldtab as in the makefile of System III; ccv1m (the passes of v1 with the cparse v1m: old/OLDCC.md, v1m,
   D82, D83), libc-v9.a with abs added, crt0 3.2 07/08/83, `ld -i`. Byte-identical (2026-12-12).
 - suftab.o is linked as a module of its own behind hytab.o (its SCCS line and its tables in the data, after hytab's), as V7
   does; the code still reads `/usr/lib/suftab` (getsuf, rdsufb: not INCORE), so the linked tables are dead data.

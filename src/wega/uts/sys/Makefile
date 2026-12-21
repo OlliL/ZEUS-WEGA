@@ -1,5 +1,5 @@
 # uts/sys: the kernel proper, library LIB1 (usr/sys/sys/LIB1).
-# The modules of Zilog (with a version string) by sccvk, the compiler of the kernel (../../../host/OLDCC.md), those of WEGA by scc.
+# The modules of Zilog (with a version string) by sccvk, the compiler of the kernel (../../../old/OLDCC.md), those of WEGA by scc.
 #
 #   make                       build LIB1
 #   make install PREFIX=dir    install below dir (default /)

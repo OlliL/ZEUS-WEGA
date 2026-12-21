@@ -15,7 +15,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | options | 0x0042 | WEGA: loginsh = -1 when argv[0] starts with "-", else 0. |
 | copyargs | 0x02d0 | WEGA: not LOCAL, after useargs (execscr calls it). |
 | copy | 0x1468 | The range includes the statics of macro.c (copyto, skipto, getch: no symbols; strictcmp compares the range against copy alone, bincmp shows it equal). getch in the System III form (popt OLD_D20: the return block in front of the exit moves). |
-| assign | 0x228a | System III source unchanged; exact by codgen OLD_D3B of v1 (host/OLDCC.md D3): behind the test the copy of n in r2 goes back, the then part reloads n from r7 (ld r2,r7; ld r7,4(r2)) as the original. |
+| assign | 0x228a | System III source unchanged; exact by codgen OLD_D3B of v1 (old/OLDCC.md D3): behind the test the copy of n in r2 goes back, the then part reloads n from r7 (ld r2,r7; ld r7,4(r2)) as the original. |
 | unsetnam | 0x27ac | WEGA: the builtin unset (guessed names unsetnam, rmnode, rplnode, parent, anc, side): the name leaves the binary tree of names; the first three levels of the tree may not be removed ("Node may not be removed"). |
 | rmnode | 0x27c8 | WEGA (see unsetnam). |
 | rplnode | 0x2898 | WEGA (see unsetnam): the in-order predecessor is copied into the removed node with strcpy over its strings (a longer name or value overwrites memory: a bug of the original, kept). |

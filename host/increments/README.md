@@ -1,7 +1,7 @@
 # Increments: the plan of the project
 
 The plan, and nothing else, as increments done one after the other. What is known goes to `host/KNOWLEDGE.md`, the old
-compilers to `host/OLDCC.md` (running notes: `host/OLDCC_LOG.md`), the state of a program to `compare/NAME/findings.json`.
+compilers to `old/OLDCC.md` (running notes: `old/OLDCC_LOG.md`), the state of a program to `compare/NAME/findings.json`.
 
 ## How to read (for an AI)
 

@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | bwrite | 0x00fa | `++bcnt[s]`: v0 computes the address of bcnt[s] once more for the statement `bcnt[s]++` and drops it. |
-| readn | 0x018a | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z). |
+| readn | 0x018a | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; old/OLDCC.md, v0z). |
 | putb | 0x0258 | `c &= 0377` on the char parameter (`ldb; andb rl2,#%FF; ldb`): the form `c = c & 0377` widens to a word. |
 | putsym | 0x02be | struct sym is the whole symbol entry of 14 bytes (the name at the end, never set): only its first 6 bytes are written, the frame has its 14. `(char)(++len \| 0200)`: the original passes the value with `extsb` (S-ODD-FORM: the compiler of 1981 typed it char, guess). |
 | fatal | 0x0466 | the messages end with a newline and fatal adds one more (putchar). |

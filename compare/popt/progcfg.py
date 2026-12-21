@@ -8,7 +8,7 @@ OWN_LIM = 0x4422   # the program part of /lib/popt ends here (markregs, the last
 ORIG_LIM = 0x10000  # the original is stripped
 OWN_OBJ = r'^(crt0|bss|z20|z21|z22|z23|crt0-popt)'
 
-# the model of the old compiler v0p (host/OLDCC.md): the sources compiled with ccv0p (CCHOST), the data in the layout
+# the model of the old compiler v0p (old/OLDCC.md): the sources compiled with ccv0p (CCHOST), the data in the layout
 # of the old cc (d12model.py), linked like `make popt`; strictcmp compares it with /lib/popt
 MODULES = ['z20', 'z21', 'z22', 'z23']
 TABLES = []

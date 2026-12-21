@@ -19,7 +19,7 @@ corpus (120 pattern); PLZ excepted (increment 170).
 
 - `../../CLAUDE.md`, `host/HOWTO_reconstruct.md` (setup.py, phase A, source forms, "No source").
 - `161-bin-phase-a.md`, "Rules of this run" (they apply here, unless the owner decides otherwise).
-- `host/OLDCC.md` section 2 (which compiler a dating points to), `host/OLDCC_DATES.md`.
+- `old/OLDCC.md` section 2 (which compiler a dating points to), `old/OLDCC_DATES.md`.
 
 ## Known
 
@@ -150,7 +150,7 @@ The list, in this order. Ticked = worked on, no statement whether exact.
   - group 1, lp and lp_ban (11/22/82): every library of the time has losers (libc-v11: cat, mkstr, echo); a new library,
     libc-v17: libc-v7 with fdopen 0_2, doprnt 0_7, endopen 0_3, ffltioc 0_1, ctime 0_3 (cut from lp), strncpy 0_1; lp and
     lp_ban have no gap left (whichlibc).
-- 2026-12-02 (owner): one new compiler for the programs of crt0 01/04/83, with natural sources: ccv1j (host/OLDCC.md v1j,
+- 2026-12-02 (owner): one new compiler for the programs of crt0 01/04/83, with natural sources: ccv1j (old/OLDCC.md v1j,
   D69 D70 D72 D73 D74); the ten acct programs and lib/a.a (but copyn, tmless, tmsecs: ccv0) built by it. Next: widen the
   date window step by step (01/05, 01/07, 01/14 ...).
 

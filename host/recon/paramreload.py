@@ -6,7 +6,7 @@ A function starts behind a ret (or at 0); its entry stores (ld/ldl/ldm of r2..r7
 instructions) map registers to slots. Forward must-analysis per instruction: the set of parameter registers that still
 hold their parameter (no write, no call on any path) and the slots that still hold it (no store into the slot).
 Prints one line per R event (with -v also K) with the predecessors of the instruction and the parameters assigned
-on some path before it. Used to find the rule of OLD_D3K2 (host/OLDCC_LOG.md, OLDCC_PARAMREGS.md)."""
+on some path before it. Used to find the rule of OLD_D3K2 (old/OLDCC_LOG.md, OLDCC_PARAMREGS.md)."""
 import sys, re
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))

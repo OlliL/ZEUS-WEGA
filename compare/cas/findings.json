@@ -1,5 +1,5 @@
 {
- "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand: an open difference, an odd form, a guessed name, dead code). Which switch a function needs: host/OLDCC_SWITCHES_<VERSION>.md.",
+ "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand: an open difference, an odd form, a guessed name, dead code). Which switch a function needs: old/OLDCC_SWITCHES_<VERSION>.md.",
  "compiler": "sccvc (scparse, scodgen with OLD_VC, spopt with OLD_D13, /lib/old/cas), -O except parser.y and assemble.c; old/lib/slibc-v11.a",
  "binary": "/bin/cas",
  "comparison": "strictcmp on the d12model link (RECON_PROG=cas, CCHOST=sccvc, CAS=/lib/old/cas); -c for call against calr",
@@ -817,7 +817,7 @@
    "file": "jpr.c",
    "orig": "0x84fc",
    "status": "exact",
-   "note": "Cluster K8, K12. Exact under popt OLD_D50 and OLD_D51 (vc; host/OLDCC.md). Form: first switch `case 0x36`, `default: plain: jpput(tok, list); return (0);`, `case 0x56: break;`, `goto plain` in case 3 and at the type test of case 0x19. Odd form: the loop is `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the unnamed break label in front of done keeps the test out of the bottom, OLD_D49); with `for (p = list; p; p = p->n_next)` 12 lines are left (the step and the test go behind case 0x19).",
+   "note": "Cluster K8, K12. Exact under popt OLD_D50 and OLD_D51 (vc; old/OLDCC.md). Form: first switch `case 0x36`, `default: plain: jpput(tok, list); return (0);`, `case 0x56: break;`, `goto plain` in case 3 and at the type test of case 0x19. Odd form: the loop is `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the unnamed break label in front of done keeps the test out of the bottom, OLD_D49); with `for (p = list; p; p = p->n_next)` 12 lines are left (the step and the test go behind case 0x19).",
    "symptoms": [
     "S-POPT-MOVE",
     "S-SWITCH",
@@ -982,7 +982,7 @@
    "status": "exact"
   }
  },
- "note": "byte-identical since 2026-11-14 (checkall), all 152 functions exact, compiler sccvc (host/OLDCC.md, \"The old scc of cas\"). Open, not for the bytes: jpr keeps its odd loop `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the natural `for (p = list; p; ...)` has 12 lines under OLD_D50/D51: the classic inversion at the step label must not be made; two limits of the inversion tried, both change other modules: OLDCC_LOG 2026-11-14); OLD_D45, D20S, D49, D50, D51 have one witness each (OLDCC.md, section 3, at each switch). The search for jpr: OLDCC_LOG \"cas jpr\", scripts host/recon/poptveto/README.md.",
+ "note": "byte-identical since 2026-11-14 (checkall), all 152 functions exact, compiler sccvc (old/OLDCC.md, \"The old scc of cas\"). Open, not for the bytes: jpr keeps its odd loop `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the natural `for (p = list; p; ...)` has 12 lines under OLD_D50/D51: the classic inversion at the step label must not be made; two limits of the inversion tried, both change other modules: OLDCC_LOG 2026-11-14); OLD_D45, D20S, D49, D50, D51 have one witness each (OLDCC.md, section 3, at each switch). The search for jpr: OLDCC_LOG \"cas jpr\", scripts host/recon/poptveto/README.md.",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 9410,

@@ -8,7 +8,7 @@ PROGS = ar sync mv rm rmdir write size clist cat echo cmp chmod chgrp \
 
 all: $(PROGS)
 
-# ccvm (CCVM): the cparse of the programs of 11/18/83 (OLD_D1S, host/OLDCC.md vm): ar, cmp, cpio, diff, du, grep,
+# ccvm (CCVM): the cparse of the programs of 11/18/83 (OLD_D1S, old/OLDCC.md vm): ar, cmp, cpio, diff, du, grep,
 # mail, nl, pr, who (and make and remote in their directories)
 ar.o: ar.c
 	$(CCVM) $(CFLAGS) -c ar.c

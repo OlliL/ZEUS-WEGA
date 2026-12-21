@@ -1,6 +1,6 @@
 {
  "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libPW.a (ccv1 -O) and slibPW.a (sccv1 -O -DSEG).",
- "compiler": "v1 (ccv1, sccv1) with OLD_D24, OLD_D2CW (scodgen) and OLD_D25 (scparse) and the narrowed OLD_D20 and OLD_D52 of popt (host/OLDCC.md), dated 07/22/83 by Library.SC",
+ "compiler": "v1 (ccv1, sccv1) with OLD_D24, OLD_D2CW (scodgen) and OLD_D25 (scparse) and the narrowed OLD_D20 and OLD_D52 of popt (old/OLDCC.md), dated 07/22/83 by Library.SC",
  "binary": "/usr/lib/libPW.a, /usr/lib/slibPW.a",
  "members": {
   "anystr.o": {

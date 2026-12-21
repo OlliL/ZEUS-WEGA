@@ -68,5 +68,5 @@ spopt under `timeout -s KILL` (a looping spopt keeps running after a plain timeo
   then `ev.py o_vx/lib/vc/spopt gd/jpr.s 3 4 5` prints `lines 0` (gd/jpr.s: `sccvc -S` of the form
   `jpr_adb_plain_goto_done.c.txt`; the three vetoes M111, M105, M110). Without vetoes: `PPY=s1114/lw.py pb.sh w24
   "-DOLD_D13 -DOLD_D45 -DOLD_D20S -DOLD_D49 -DLIV -DRJ_WIN=24"`, `jfast.py o_w24/lib/vc/spopt gd/jpr.s jpr` prints 0.
-  What went into the tree: OLD_D50 (LIV) and OLD_D51 (the three refusals, narrower than WIN; `host/OLDCC.md`).
+  What went into the tree: OLD_D50 (LIV) and OLD_D51 (the three refusals, narrower than WIN; `old/OLDCC.md`).
 

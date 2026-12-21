@@ -34,6 +34,6 @@ Lines without comments and blanks that also stand in the file.
 
 ## Build
 
-ps.c by the shipped scc; kva.c and kpa.c by sccvk (the compiler of the kernel objects, `host/OLDCC.md`, vk); the
+ps.c by the shipped scc; kva.c and kpa.c by sccvk (the compiler of the kernel objects, `old/OLDCC.md`, vk); the
 shipped `slibc.a`; sld `-z` (one segment: code, data, bss); the scrt0 of `crt0.list` with `_environ` as a common
 (the first word of the bss).
