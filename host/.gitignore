@@ -31,3 +31,17 @@ __pycache__/
 /lint1/lint1
 /lint1/*.o
 /lint1/cgram.c
+/gen/proc
+/gen/spellin
+/gen/symcut
+/gen/mkstr
+/gen/xstr
+/gen/ovsplit
+/gen/mtab
+/gen/mign
+/gen/suftabmake
+/gen/bldtab
+/gen/maketerms
+/gen/fsepar
+/gen/terms[123].c
+/gen/mt[123]

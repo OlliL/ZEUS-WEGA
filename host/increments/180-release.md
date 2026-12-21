@@ -184,7 +184,13 @@ Each step ends with something that works; step 4 is the largest and stops none o
      (the PLZ/ASM sources of plz/asm the same output as the original's, with and without -DSHIPPED), /usr/lib/lint1 host/lint1,
      /bin/cp the cp of the host with the names of WEGA below WEGA_ROOT (CRT0MODE only); /bin/csh (whatis-new of the man pages,
      not in the build) and the generators by wrun. The release with it 1197 of 1197, 15 of 15.
-   - [ ] The generators compiled for the host.
+   - [x] (2026-12-22) The generators compiled for the host: `host/gen` (proc, spellin, symcut, mkstr, xstr, ovsplit, mtab, mign,
+     suftabmake, bldtab, maketerms, fsepar), run by hrun for `$(RUN) ./NAME`; each writes the bytes of the WEGA program (the
+     ints, longs and pointers of the Z8000 big-endian; the 16 bit arithmetic of mkstr, xstr, mign and of HASH in bldtab; the
+     "a" of stdio of WEGA, where fseek places the write: xstr opens with "r+"; the strings of the terminal tables laid out as
+     by the compiler of WEGA, made by `host/gen/mktabs.py`: maketerms reads a codetab entry beyond its end, issue #575;
+     fsepar on the termcap of the termlib of WEGA, host/gen/wtermcap.c). Each compared with the files of the build;
+     issues #574 (bldtab), #575 (maketerms).
    - [x] The Makefiles lead the absolute names (`/lib/libc.a`, `/lib/crt0.o`, `/usr/include` ...) to what the build has made: they stay as
      they are, the host tools look them up below `WEGA_ROOT` (decision above). Besides those only `$(RUN) /lib/cpp` (plz) and
      `$(RUN) /bin/csh` (man) name a program of WEGA.
