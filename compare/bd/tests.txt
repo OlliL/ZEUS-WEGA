@@ -1,7 +1,7 @@
 # The cases of the corpus of bd (compare/bd/corpus.py); the format: host/recon/casefile.py (the default file is a). Every file
 # of a case ends with a newline (casefile). The output starts with a newline and ends with two, so every case has an
 # expect: output is line (\n, \t, \ooo as escapes).
-# Where an expectation comes from: man = /usr/man/man1/bd.1, src = src/common/cmd/bd.c.
+# Where an expectation comes from: man = /usr/man/man1/bd.1, src = src/wega/cmd/bd.c.
 
 == man-stdin
 # man: without a file the standard input; src: the address %4x, each byte ' %02x', the printable bytes between * and *, the rest as .; at the end a newline more

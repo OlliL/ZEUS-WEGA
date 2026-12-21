@@ -12,7 +12,7 @@ import dumppre  # noqa: E402
 NAME = 'restor'
 ORIG = 'etc/restor'
 PROG = 'restor'
-CANDIDATES = {'wega': 'src/common/cmd/restor'}
+CANDIDATES = {'wega': 'src/wega/cmd/restor'}
 TIMEOUT = 120
 
 

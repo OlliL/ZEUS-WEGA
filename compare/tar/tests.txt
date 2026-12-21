@@ -1,7 +1,7 @@
 # The cases of the corpus of tar (compare/tar/corpus.py); the format: host/recon/casefile.py. Every case starts with
 # all its files at the time 1988-03-04 05:06:07 UTC (the archive holds the time of change). The case directory is the
 # guest's /tmp/NAME (corpus.py, IN_TMP): tar finds it by /bin/pwd. Where an expectation comes from: man =
-# /usr/man/man1/tar.1, src = src/common/cmd/tar.c. The devices: the cases disks-* (the floppy model of the emulator).
+# /usr/man/man1/tar.1, src = src/wega/cmd/tar.c. The devices: the cases disks-* (the floppy model of the emulator).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

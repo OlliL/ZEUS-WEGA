@@ -12,7 +12,7 @@ import dumppre  # noqa: E402
 NAME = 'dumpdir'
 ORIG = 'etc/dumpdir'
 PROG = 'dumpdir'
-CANDIDATES = {'wega': 'src/common/cmd/dumpdir'}
+CANDIDATES = {'wega': 'src/wega/cmd/dumpdir'}
 TIMEOUT = 120
 
 

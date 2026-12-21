@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'dump'
 ORIG = 'etc/dump'
 PROG = 'dump'
-CANDIDATES = {'wega': 'src/common/cmd/dump'}
+CANDIDATES = {'wega': 'src/wega/cmd/dump'}
 TIMEOUT = 120
 
 import dumppre  # noqa: E402

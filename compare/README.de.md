@@ -484,7 +484,7 @@ Abschnitt 11).
 | `NAME` | ja | der Name des Korpus |
 | `ORIG` | ja | das Original, ein Pfad im WEGA-Baum ohne führendes `/` (`'bin/tar'`) |
 | `PROG` | ja | das Wort, das in `step:`-Zeilen „das getestete Programm" bedeutet |
-| `CANDIDATES` | ja | `{'wega': 'src/common/cmd/tar'}` – Pfad jedes nachgebauten Binarys, relativ zu `WEGA/` |
+| `CANDIDATES` | ja | `{'wega': 'src/wega/cmd/tar'}` – Pfad jedes nachgebauten Binarys, relativ zu `WEGA/` |
 | `ALIASES` | | ein Programm, mehrere Namen: `{'cp': 'bin/cp', 'ln': 'bin/ln'}` (Wort → Original). Der Kandidat läuft unter demselben Namen (mv wählt seine Arbeit nach seinem Namen). |
 | `generate(g)` | | liefert erzeugte Fälle (Abschnitt 7c, oder `casefile.generate` für `tests.txt`) |
 | `normalize(what, data)` | | macht undefinierte Teile vor dem Vergleich gleich: `what` ist `'output'` (die Ausgabe eines Schritts, ein String) oder ein Dateiname (deren Bytes). dc benutzt es für Adressen, die sein Debug-Befehl ausgibt. |

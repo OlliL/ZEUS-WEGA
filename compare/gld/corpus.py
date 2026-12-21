@@ -13,7 +13,7 @@ _s.loader.exec_module(_ld)
 NAME = 'gld'
 ORIG = 'bin/gld'
 PROG = 'gld'
-CANDIDATES = {'wega': 'src/common/cmd/gld', 'host': 'host/ld/gld'}
+CANDIDATES = {'wega': 'src/wega/cmd/gld', 'host': 'host/ld/gld'}
 TIMEOUT = 60
 NATIVE_NA = ['u*']	# fixtures.py OWNUNDEF
 ROOT_FILES = ['lib/scrt0.o', 'lib/slibc.a', 'lib/slibib.a', 'usr/lib/slibib.a', 'z/bin/lib/slibib.a']

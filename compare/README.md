@@ -480,7 +480,7 @@ Expectations are checked on the **original**. They prove that a case really test
 | `NAME` | yes | the name of the corpus |
 | `ORIG` | yes | the original, a path in the WEGA tree without the leading `/` (`'bin/tar'`) |
 | `PROG` | yes | the word that means "the program under test" in `step:` lines |
-| `CANDIDATES` | yes | `{'wega': 'src/common/cmd/tar'}` – path of each rebuilt binary, relative to `WEGA/` |
+| `CANDIDATES` | yes | `{'wega': 'src/wega/cmd/tar'}` – path of each rebuilt binary, relative to `WEGA/` |
 | `ALIASES` | | one program, several names: `{'cp': 'bin/cp', 'ln': 'bin/ln'}` (word → original). The candidate runs under the same name (mv chooses its work by its name). |
 | `generate(g)` | | yields generated cases (section 7c, or `casefile.generate` for `tests.txt`) |
 | `normalize(what, data)` | | makes undefined parts equal before comparing: `what` is `'output'` (a step's output, a string) or a file name (its bytes). dc uses it for addresses its debug command prints. |

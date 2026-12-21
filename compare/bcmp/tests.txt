@@ -1,6 +1,6 @@
 # The cases of the corpus of bcmp (compare/bcmp/corpus.py); the format: host/recon/casefile.py (the default file is a,
 # the default step bcmp a b). Every file of a case ends with a newline (casefile).
-# Where an expectation comes from: man = /usr/man/man1/bcmp.1, src = src/common/cmd/bcmp.c.
+# Where an expectation comes from: man = /usr/man/man1/bcmp.1, src = src/wega/cmd/bcmp.c.
 # A difference is printed as "%6X :  %02x " of the offset and the byte of file1, then '%c' (printable) or three blanks,
 # then "\t%02x " and '%c' and a newline (printable) or only the newline; at the end "file 1 EOF", "file 2 EOF" or
 # "file 1 and 2 EOF" (src).

@@ -1,7 +1,7 @@
 # The cases of the corpus of dump (compare/dump/corpus.py); the format: host/recon/casefile.py. The prefix: host/recon/dumppre.py
 # (the file system /dev/rz = an image of 400 blocks with /a, /dir/b, /dir/sub/c, /big, all of the time 500000000; the
 # floppies of drive 0 and 1, the archives; /etc/ddate, empty; the clock at 600000000; the console). The archive written is
-# read back with the original /etc/dumpdir. Where an expectation comes from: man = /usr/man/manM/dump.M, src = src/common/cmd/dump.c.
+# read back with the original /etc/dumpdir. Where an expectation comes from: man = /usr/man/manM/dump.M, src = src/wega/cmd/dump.c.
 
 == default
 # man: without arguments the key is 9u (level 9, the date is entered), the file system /dev/rz, the archive /dev/dumpdev
