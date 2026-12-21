@@ -191,6 +191,11 @@ Each step ends with something that works; step 4 is the largest and stops none o
      Calls of a build under the emulator (WBIN_LOG, 2026-12-21; 4129): cc 617, sh 547, ld 358, cas 305, strip 304, as 228, plz 164,
      scc 121, ar 38, yacc 25, sld 10, lex 3, gld 1, the old compilers 1400 (ccv1 293, ccv0 267, ccv0p 130, ...); not logged:
      wrun (the generators), chkout, /lib/cpp of plz.
+   - [x] (2026-12-21) The PLZ tools and the sh: `host/plz` (plz from `nplz.c`, uimage from `ztoc.1.c`, ported; the passes next to the
+     driver), `as`, `plzsys`, `plzcg` of the submodule PLZ, the `sh` of the host (owner: /bin/sh of WEGA is not ported) in `hbin.sh`:
+     the release with them 1197 of 1197, 15 of 15. Corpora: uimage 19 of 19 (noinput: the original prints what its stack holds for
+     the name), plz 20 of 20 (the fixes of the host plzsys and plzcg, `compare/plzsys/plzhost.py`; the original plzcg writes the
+     date of a listing one hour ahead of UTC whatever TZ says), as 3834, plzsys 964, plzcg 585.
    - [ ] pre-stage1: `libc.a`, `slibc.a`, the start-up objects with the C99 cc/scc/cas/ar; then the old compilers (stage1) with the C99 tools, linked with them; from there the stages as now,
      every other tool from `host/`, only `ccvN`, `sccvN`, the old cas and `sldo` under the emulator. The proof: the expected list.
    - [ ] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.

@@ -1,6 +1,6 @@
 #!/bin/sh
 # hbin.sh DIR: the C99 tools of host/ under the names of the WEGA tools, for the PATH of make in front of wbin.sh (increment
-# 180, step 4): cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size as symbolic links (a driver finds its passes next to its
+# 180, step 4): cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size, as, plz, plzsys, plzcg, uimage as symbolic links, sh the sh of the host (a driver finds its passes next to its
 # executable). The files of the system they read (crt0, libc, the headers, the libraries of -l and of absolute names) lie
 # below $WEGA_ROOT, which the caller sets. Built first: make -C host all. What has no C99 tool yet stays with wbin.sh.
 set -e
@@ -11,3 +11,10 @@ for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas ar/ar binutils/ranlib binutils
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
 	ln -sf $H/$t "$1/"
 done
+# the PLZ tools: the driver plz and uimage of plz/, the assembler and PLZ/SYS of the submodule PLZ under the names of WEGA
+for t in plz/plz:plz plz/uimage:uimage PLZ/z8000/plzasm/plzasmz8000:as PLZ/sys/plzsys:plzsys PLZ/z8000/plzcg/plzcgz8000:plzcg; do
+	[ -x $H/${t%%:*} ] || { echo "hbin.sh: $H/${t%%:*} is missing (make -C host all)" >&2; exit 1; }
+	ln -sf $H/${t%%:*} "$1/${t#*:}"
+done
+# the scripts that the Makefiles run (sh mkar.sh ...): the sh of the host (owner 2026-12-21: /bin/sh of WEGA is not ported)
+ln -sf /bin/sh "$1/sh"

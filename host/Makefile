@@ -41,7 +41,7 @@ OLDROOTABS = $(abspath $(OLDROOT))
 WBIN = $(abspath ../tmp/wbin)
 WPATH = RUN=wrun PATH=$(WBIN):$$PATH
 
-all: cc popt codgen gopt cparse ar binutils cas ld cpp pack
+all: cc popt codgen gopt cparse ar binutils cas ld cpp pack plzdriver
 
 cc ar binutils cas ld pack:
 	$(MAKE) -C $@ all
@@ -55,6 +55,12 @@ popt codgen gopt cparse cpp:
 plz:
 	$(MAKE) -C PLZ clean
 	$(MAKE) -C PLZ all
+
+# the driver plz and uimage (plz/): the PLZ/SYS chain of WEGA on the passes of host/ and of the submodule PLZ (built without
+# clean here: make all builds what is missing)
+plzdriver:
+	$(MAKE) -C PLZ all
+	$(MAKE) -C plz all
 
 # the release WEGA 3.1 (increment 180): build/wega/root against release/expected-wega31.csv
 release:
@@ -105,4 +111,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: release release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: release plzdriver release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
