@@ -41,9 +41,9 @@ OLDROOTABS = $(abspath $(OLDROOT))
 WBIN = $(abspath ../tmp/wbin)
 WPATH = RUN=wrun PATH=$(WBIN):$$PATH
 
-all: cc popt codgen gopt cparse ar binutils cas ld cpp pack plzdriver
+all: cc popt codgen gopt cparse ar binutils cas ld cpp pack yacc plzdriver
 
-cc ar binutils cas ld pack:
+cc ar binutils cas ld pack yacc:
 	$(MAKE) -C $@ all
 
 # the passes of the compiler: below cc/, as in src/common/cmd/cc (increment 155)
@@ -111,4 +111,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: release plzdriver release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: release plzdriver yacc release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

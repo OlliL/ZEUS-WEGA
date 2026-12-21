@@ -12,7 +12,12 @@ import casefile  # noqa: E402
 NAME = 'yacc'
 ORIG = 'usr/bin/yacc'
 PROG = 'yacc'
-CANDIDATES = {'wega': 'src/common/cmd/yacc/yacc'}
+CANDIDATES = {'wega': 'src/common/cmd/yacc/yacc', 'host': 'host/yacc/yacc'}
+
+
+def HOST_ENV(root):
+    """the host yacc reads its skeleton /usr/lib/yaccpar below WEGA_ROOT"""
+    return {'WEGA_ROOT': root}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 
