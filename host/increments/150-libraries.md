@@ -30,7 +30,7 @@ libraries of the old programs from C where a compiler gives them.
 ## Steps
 
 1. The list from COVERAGE; date each (`old/OLDCC_DATES.md`) to find its compiler.
-2. One fresh session per library (HOWTO, "Libraries"; `host/tools/nightly.sh lib:libX`): `host/recon/libsetup.py` finds the
+2. One fresh session per library (HOWTO, "Libraries"; `host/tools/nightly.sh lib:libX`, deleted 2026-12-21, in the history): `host/recon/libsetup.py` finds the
    sources (System III, 2.11BSD, 4.4BSD-Lite) and the compiler of each member; the session builds and matches them.
 3. oldlibc, oldslibc: the `.s` from C (source forms first, a new switch last).
 

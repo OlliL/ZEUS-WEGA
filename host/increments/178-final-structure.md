@@ -294,11 +294,8 @@ None at the moment.
 8. [x] (2026-12-21) What was left open on the way (owner 2026-12-21: done in 178, before it is closed):
    - [x] a whole `host/recon/oldcc.sh matrix check` with the one header `old/cc/oldcc.h`: measured anew 2026-12-21 (matrix log,
      matrix -j 6, check): the 438 rows of the 19 versions have the witnesses of before, the check is clean; the faults of the matrix tools
-     found on the way are in `old/OLDCC_LOG.md` are those of the tables; 438
-     rows "the sources of its pass builds changed since 7f6f2e15": the key holds path and sha of every source, the move to old/cc
-     changed them; matrixrun takes a header switch out by blanking its #define line (generic, now for all passes). Open: re-key
-     the rows (the old passes are byte-identical, 51 of 51) or measure again) a whole `host/recon/oldcc.sh matrix check` with the one header `old/cc/oldcc.h` (in 5a the old passes were compared byte by
-     byte instead, 51 of 51); the matrix tools build in `old/cc`;
+     found on the way (tmp/ headers, the pass of an old/ build dir, the pass paths /bin/../lib of the drivers) are in
+     `old/OLDCC_LOG.md`; the matrix tools build in `old/cc`;
    - [x] (2026-12-21: run on an install tree of the working tree; it writes host/COVERAGE.md, reads the parts Make.bin ... and their
      install lines; 1197 files exact; the new table differs from the one turned by the move only where that one was wrong: .cshrc in
      src/wega/etc, ex by ccv0a alone, mkstr is a tool of its build) `host/tools/coverage.py` (`host/COVERAGE.md`) in the new tree (it maps to the paths of before inside; it needs the install
@@ -308,6 +305,9 @@ None at the moment.
      builds its scratch cparse from `old/cc` (the experiment needs the OLD_D1S form, gone from `src/common` in 5b) in a mirror of
      `old/`, and reads make from the history under its old path (`16097d04:WEGA/src/cmd/make`); run through.
    - [x] `compare/README.de.md`: the section on the systems and the key of the store (in `README.md`); done 2026-12-21.
+   - [x] `host/tools` cleaned (2026-12-21, owner): deleted as done or no longer used (in the history): textfiles.py (130),
+     nightly.sh (150, 160), kr_code_transform.py (replaced by kr2ansi.py), epuprobe1.py, epuprobe2.py, epugen.py (made
+     epu_data.py), cgcmp.py, cgsym.py (codgen), regdecl.py, z8types.py; the comments of mklayout.py and wegaroot.sh name `tmp/`.
 
 After this increment: increment 180 (the release, made in this structure: a test of it), then 195 (the squashed merge, the tag `v3.1-wega`, the quirks as
 issues), then 200 (ZEUS 3.21).
