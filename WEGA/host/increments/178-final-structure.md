@@ -2,7 +2,7 @@
 
 ## Status
 
-in progress (since 2026-12-21). The plan is decided (owner 2026-12-20); next: step 3, the new repository.
+in progress (since 2026-12-21). The plan is decided (owner 2026-12-20); next: step 4, the move into the new structure (in `~/git/ZEUS-WEGA`, branch `wega31`).
 
 ## Goal
 
@@ -230,7 +230,10 @@ None at the moment.
 1. [x] Decide the open questions (2026-12-20).
 2. [x] The placement: rules and the list of `src/wega` (section "Placement of the packages", 2026-12-20). Not kept by hand as a table: the move script
    writes the CSV from these rules (every file of `WEGA/` its place, exactly one), checks it and works from it; it is looked at before the move.
-3. [ ] The new repository: the history of P8000 into the branch `wega31`, `git rm` of what is not `WEGA/`.
+3. [x] The new repository (2026-12-21): `~/git/ZEUS-WEGA`, the whole history of P8000 (3652 commits, the same ids) in the branch `wega31`; removed
+   what is not `WEGA/` (firmware, mame, UDOS, HANDOFF_mame.md, inh.p8000.doc). Kept at the top: `.gitignore`, `.gitmodules` (the submodule
+   `WEGA/host/PLZ`, not checked out yet), `.claude`. Still pointing to the removed `mame/`: `mame/LOG.md` in CLAUDE.md, KNOWLEDGE.md, 117, 180,
+   `mamerun.py`, `ud8.py` (to be turned to the repository P8000 in step 4).
 4. [ ] `git mv` into the new structure, package by package, with the Makefiles, the paths of `host/` and `compare/`; checkall after each step.
 5. [ ] The old tool chain to `old/` (BUILD.wega, one `oldcc.h`), the cleaned compiler in `src/common`; checkall.
 6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA.
