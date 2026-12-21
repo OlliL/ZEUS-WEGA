@@ -235,7 +235,17 @@ None at the moment.
    `WEGA/host/PLZ`, not checked out yet), `.claude`. What names `mame/` (LOG.md, tools) names it as a file
    of the repository P8000 (owner 2026-12-21). On GitHub since 2026-12-21 (the one push of the owner's word; the submodule PLZ checked out from
    there).
-4. [ ] `git mv` into the new structure, package by package, with the Makefiles, the paths of `host/` and `compare/`; checkall after each step.
+4. [ ] `git mv` into the new structure, with the Makefiles, the paths of `host/` and `compare/`. One checkall at the end of the step (owner 2026-12-21:
+   what is fixed after a part would move again in the next one); between the parts only quick probes (z8k-emu builds, a corpus runs). The parts, in
+   this order:
+   - 4a The top: `WEGA/host` -> `host/`, `WEGA/compare` -> `compare/`, `WEGA/contrib` -> `contrib/wega/`, `WEGA/CLAUDE.md` -> `CLAUDE.md`,
+     `WEGA/src` -> `src/`; `paths.sh`/`paths.py` and the rest of `host/` (checkall copies the files of git), `.gitignore`, `.gitmodules` (`host/PLZ`).
+   - 4b The frame of the build: the top Makefile with `VARIANT=wega`, `src/common` and one system directory, the check that no path is in both, `-DWEGA`,
+     the rules of WEGA's native make (VPATH, `include`).
+   - 4c The placement as CSV: a script of the tree writes it from the rules above (every file exactly one place) and checks it; the owner looks at it
+     before the move.
+   - 4d `src/wega`: the packages of WEGA, moved by the script from the CSV; the paths of `compare/*/corpus.py` (CANDIDATES), `coverage.py`, the Makefiles.
+   - 4e `src/common`: the rest, by the same script.
 5. [ ] The old tool chain to `old/` (BUILD.wega, one `oldcc.h`), the cleaned compiler in `src/common`; checkall.
 6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA.
 
