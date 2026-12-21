@@ -21,7 +21,7 @@ OBJS = main.o error.o ifile.o getops.o instr.o scanner.o nodes.o parser.o pst.o 
 	ssymtab.o table1.o table2.o locntr.o expr.o p2loop.o ofile.o gen.o assemble.o pstab.o \
 	jpr.o jpr2.o optim.o listing.o
 
-all: cas casold
+all: cas
 
 cas: $(OBJS)
 	$(HOSTCC) $(CFLAGS) $(LDFLAGS) -o $@ $(OBJS)
@@ -31,17 +31,6 @@ cas: $(OBJS)
 
 # parser.c is kept in the repository (mkparser.sh): no rule of make may overwrite it with bison
 %.c: %.y
-
-# casold: the early jump optimization of the old cas (../OLDCC.md, D17)
-OLDOBJS = $(filter-out main.o jpr.o ssymtab.o optim.o assemble.o p2loop.o parser.o ofile.o,$(OBJS)) main_old.o jpr_old.o ssymtab_old.o optim_old.o assemble_old.o p2loop_old.o parser_old.o ofile_old.o
-
-casold: $(OLDOBJS)
-	$(HOSTCC) $(CFLAGS) $(LDFLAGS) -o $@ $(OLDOBJS)
-
-%_old.o: %.c cas.h
-	$(HOSTCC) $(CFLAGS) -DOLD_CAS -DOLD_D13 -c -o $@ $<
-
-ssymtab_old.o: ../../src/common/cmd/cas/plzperm.h
 
 parser:
 	WEGA=$(abspath $(WEGA)) EMU=$(EMU) sh mkparser.sh

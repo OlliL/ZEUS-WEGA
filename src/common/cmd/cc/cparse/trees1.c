@@ -621,11 +621,7 @@ chkpun(p) register NODE *p; {
 			werror( "illegal combination of pointer and integer");
 			}
 #ifdef SEG
-#ifdef OLD_D13
-		if( q->in.op == ICON ) q->tn.lval &= 0xff00ffffL;	/* vc: bit 31 stays */
-#else
 		if( q->in.op == ICON ) q->tn.lval &= 0x7f00ffffL;
-#endif
 #endif
 		}
 	else {
@@ -839,15 +835,8 @@ oconvert(p) register NODE *p; {
 		return( p );
 
 	case MINUS:
-#ifdef OLD_D19K
-		/* v0: the two pointers of a difference stay pointers (no conversion to int), so in the code generator the + of
-		   &global[i + c] stays a pointer +: optim keeps the address constant on the left and folds the constant into it
-		   (chkout setnames &chkname[n + 1] - p: ld r2,#_chkname+1; add r2,n) */
-		q = p->in.left;
-#else
 		p->in.left = block( SCONV, q = p->in.left, NIL, INT, 0, INT );
 		p->in.right = block( SCONV, p->in.right, NIL, INT, 0, INT );
-#endif
 		return(  clocal( block( PVCONV,
 			p, bpsize(q), INT, 0, INT ) ) );
 		}
@@ -1035,13 +1024,6 @@ makety( p, t, d, s ) register NODE *p; register TWORD t; {
 	if( ( (t==DOUBLE||t==FLOAT) && SHORTI(pt) ) || ( (pt==FLOAT||pt==DOUBLE) && SHORTI(t) ) )
 		p = block( SCONV, p, NIL, LONG, d, LONG );
 
-#ifdef OLD_D82
-	/* the old compilers: a cast of an integer constant to another integer type stays a conversion here, optim folds it
-	   (as PCONV): an operator built above it is not folded (login -(long)sizeof(x), fsdb, the HASH of nroff) */
-# define ANYI(x) (SHORTI(x)||(x)==LONG||(x)==ULONG)
-	if( p->in.op == ICON && ANYI(t) && ANYI(pt) && p->tn.rval == NONAME )
-		return( block( SCONV, p, NIL, t, d, s ) );
-#endif
 	return( clocal( block( SCONV, p, NIL, t, d, s ) ) );
 
 	}
@@ -1397,12 +1379,6 @@ argregs( p ) register NODE *p; { /* the stack words of the arguments p of a call
 		return( n + argregs( p->in.right ) );
 		}
 	n = argsize( p );
-#ifdef OLD_D22
-	if( afull || aregs < 2 ){	/* the old compiler: a double argument in rq4 when it fits */
-		afull = 1;
-		return( n*2 );
-		}
-#else
 	if( ( (p->in.type == FLOAT || p->in.type == DOUBLE) && afregs < 16 ) || afull ){
 		afull = 1;
 		return( n*2 );
@@ -1415,7 +1391,6 @@ argregs( p ) register NODE *p; { /* the stack words of the arguments p of a call
 		--afregs;
 		return( 0 );
 		}
-#endif
 	switch( n ){
 
 	case 2:

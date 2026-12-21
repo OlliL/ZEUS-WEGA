@@ -1391,13 +1391,6 @@ int argregs(NODE *p)
 		return( n + argregs( p->in.right ) );
 		}
 	n = argsize( p );
-#ifdef OLD_D22
-	if( afull || aregs < 2 ){	/* the old compiler: a double argument in rq4 when it fits */
-	full:
-		afull = 1;
-		return( n*2 );
-		}
-#else
 	if( ( (p->in.type == FLOAT || p->in.type == DOUBLE) && afregs < 16 ) || afull ){
 	full:
 		afull = 1;
@@ -1408,7 +1401,6 @@ int argregs(NODE *p)
 		--afregs;
 		goto ret0;
 		}
-#endif
 	goto sw;
 
 nofit:

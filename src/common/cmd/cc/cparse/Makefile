@@ -2,8 +2,7 @@
 # the objects in seg. Byte-identical as installed (stripped).
 #
 #   make             build/nonseg/cparse, build/seg/scparse
-#   make old         the passes of the old compilers in build/nonsegVER, build/segv1 (the switches: in the rules)
-#   make install PREFIX=dir, make oldinstall PREFIX=dir (dir/lib/VER/)
+#   make install PREFIX=dir
 #   make clean
 #
 # The parser cgram1.y is made into cgram1.c by yacc.
@@ -25,52 +24,17 @@ CRT0MODE =
 NONSEG_OBJS = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o comm1.o vinit1.o sym1.o sym2.o
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/cparse build/seg/scparse
-OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segv1/scparse build/segvc/scparse build/segvl/scparse
 
 all: $(ALL_TARGETS)
 
-old: $(OLD_TARGETS)
-
 build/nonseg/cparse: crt0.o FORCE
 	cd build/nonseg    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse
-build/nonsegv0/cparse: crt0.o FORCE
-	cd build/nonsegv0  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D12 -DOLD_D4R -DOLD_D6T -DOLD_D6C -DOLD_D6D -DOLD_D19P -DOLD_D8L -DOLD_D19K -DOLD_D85 -DOLD_D82"
-build/nonsegv0p/cparse: crt0.o FORCE
-	cd build/nonsegv0p ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D12 -DOLD_D4R -DOLD_D6T -DOLD_D6C -DOLD_D22 -DOLD_D6D -DOLD_D8L -DOLD_D82 -DOLD_D19P"
-build/nonsegv1/cparse: crt0.o FORCE
-	cd build/nonsegv1  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D12 -DOLD_D1 -DOLD_D8L -DOLD_D82"
-
-# vm: the shipped cparse with OLD_D1S (built by cc as the other old passes; the malloc of libc-v7.a, which the shipped
-# cparse has, and of /lib/libc.a give the same frame words: measured)
-build/nonsegvm/cparse: crt0.o FORCE
-	cd build/nonsegvm  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D1S -DOLD_D82 -DOLD_D8L"
-# v1m: vm as nroff (07/08/83) needs it: a cast of a constant folded only by optim (OLD_D82), a string ends at its first null byte (OLD_D83)
-build/nonsegv1m/cparse: crt0.o FORCE
-	cd build/nonsegv1m ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D1S -DOLD_D82 -DOLD_D83 -DOLD_D8L"
-
-# vz: the shipped cparse with OLD_D12B (local of 02/84: its statics in the .bss)
-build/nonsegvz/cparse: crt0.o FORCE
-	cd build/nonsegvz  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_D12B"
 
 build/seg/scparse: crt0.o FORCE
 	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CFLAGS="$(CFLAGS) -DSEG"
-build/segv1/scparse: crt0.o FORCE
-	cd build/segv1 ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_D12 -DOLD_D1 -DOLD_D25 -DOLD_D82 -DOLD_D8L"
-
-build/segvc/scparse: crt0.o FORCE
-	cd build/segvc ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_D12 -DOLD_D4R -DOLD_D6T -DOLD_D6C -DOLD_D22 -DOLD_D6D -DOLD_D13 -DOLD_D25 -DOLD_D12R -DOLD_D8L -DOLD_D82"
-
-# vk: not in OLD_TARGETS. OLD_D1S reads what a malloc'd symbol entry held before, so the malloc linked in decides; with the one
-# of the shipped /lib/libc.a (stage1) three kernel modules (sys4, lock, iget) come out with other frames. It needs $(LIBC)
-# (libc-v5.a), which is there only after make lib: vkinstall, stage2 of src/Makefile.
-build/segvk/scparse: crt0.o FORCE
-	cd build/segvk ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_D25 -DOLD_D1S -DOLD_D82 -DOLD_D8L"
-
-build/segvl/scparse: crt0.o FORCE
-	cd build/segvl ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_D25 -DOLD_D1S -DOLD_D82 -DOLD_D8L"
 
 clean:
-	for d in $(ALL_TARGETS) $(OLD_TARGETS) build/segvk/scparse ; do\
+	for d in $(ALL_TARGETS) ; do\
 		dir=`expr $$d : '\(.*\)/[^/]*'`;\
 		FILES="$$dir/cparse $$dir/scparse $$dir/cgram1.c";\
 		for f in $(NONSEG_OBJS) $(SEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
@@ -84,28 +48,6 @@ install: $(ALL_TARGETS)
 	$(STRIP) $(PREFIX)/lib/cparse
 	cp build/seg/scparse   $(PREFIX)/lib/scparse
 	$(STRIP) $(PREFIX)/lib/scparse
-
-oldinstall: $(OLD_TARGETS)
-	sh ../../../../mkdirs.sh $(PREFIX)/lib/v1
-	for v in v0 v0p v1 ; do \
-		[ -d $(PREFIX)/lib/$$v ] || mkdir $(PREFIX)/lib/$$v ; \
-		cp build/nonseg$$v/cparse $(PREFIX)/lib/$$v/cparse ; \
-	done
-	cp build/segv1/scparse $(PREFIX)/lib/v1/scparse
-	[ -d $(PREFIX)/lib/vm ] || mkdir $(PREFIX)/lib/vm
-	cp build/nonsegvm/cparse $(PREFIX)/lib/vm/cparse
-	[ -d $(PREFIX)/lib/v1m ] || mkdir $(PREFIX)/lib/v1m
-	cp build/nonsegv1m/cparse $(PREFIX)/lib/v1m/cparse
-	[ -d $(PREFIX)/lib/vz ] || mkdir $(PREFIX)/lib/vz
-	cp build/nonsegvz/cparse $(PREFIX)/lib/vz/cparse
-	[ -d $(PREFIX)/lib/vc ] || mkdir $(PREFIX)/lib/vc
-	cp build/segvc/scparse $(PREFIX)/lib/vc/scparse
-	[ -d $(PREFIX)/lib/vl ] || mkdir $(PREFIX)/lib/vl
-	cp build/segvl/scparse $(PREFIX)/lib/vl/scparse
-
-vkinstall: build/segvk/scparse
-	[ -d $(PREFIX)/lib/vk ] || mkdir $(PREFIX)/lib/vk
-	cp build/segvk/scparse $(PREFIX)/lib/vk/scparse
 
 #################
 # CRT0 Target
@@ -162,4 +104,4 @@ sym2.o: ../../sym2.c
 
 FORCE:
 
-.PHONY: all install clean old oldinstall vkinstall
+.PHONY: all install clean

@@ -7,9 +7,6 @@ static void chk(NODE *p);
 
 static char sccsid[] __attribute__((unused)) = "@[$]lcl3.c\t2.4  10/06/83 10:39:09 Copr. 1981 87wega3.2.";
 
-#ifdef OLD_D3P
-#define D3PWORD(t)	((t) == INT || (t) == UNSIGNED || ISPTR(t))
-#endif
 
 #define SCONV	110
 
@@ -103,9 +100,6 @@ gswitch(NODE *p)
 	register int dlab, tab;
 	NODE *r, *l;
 	int reg, save, t2, tlab, rb, ra, t, cnt;
-#ifdef OLD_D2T
-	struct rs *tn;
-#endif
 
 	l = p->in.left;
 	r = p->in.right;
@@ -139,12 +133,6 @@ gswitch(NODE *p)
 		rmove(reg, t, SHORT);
 		rfree(t, SHORT);
 	}
-#ifdef OLD_D2T
-	if ((tn = rfind(reg, RCWORD)) != 0)	/* the register of the switch value is in use here (OLD_D2T frees it in between) */
-		tn->busy++;
-	else
-		getreg(RCWORD, reg, RJAM, 0);
-#endif
 	ra = getreg(RCWORD, -1, RJAM, 0);
 	if (reg == ra || ra == 0) {
 		t = ra;
@@ -157,11 +145,7 @@ gswitch(NODE *p)
 		rfree(t, SHORT);
 	}
 	rb = getreg(RCWORD, -1, RJAM, 0);
-#ifdef OLD_D6R
-#define D6RBAD(r)	(reg == (r) || (r) <= 1)	/* v0: the count of cpir in neither half of rr0 */
-#else
 #define D6RBAD(r)	(reg == (r) || (r) == 0)
-#endif
 	if (D6RBAD(rb)) {
 		t = rb;
 		rb = getreg(RCWORD, -1, RJAM, 0);
@@ -176,14 +160,9 @@ gswitch(NODE *p)
 	printf("\tld\t%s,#%d\n", rnames[rb], cnt);
 	printf("\tcpir\t%s,@%s,%s,eq\n", rnames[reg], rnames[ra], rnames[rb]);
 	printf("\tjpr\tne,L%d\n", dlab);
-#ifdef OLD_D6T
-	/* v0: the target from the pointer cpir leaves behind the value found (the labels follow the values) */
-	printf("\tld\t%s,%d(%s)\n", rnames[reg], (cnt - 1) * 2, rnames[ra]);
-#else
 	printf("\tsll\t%s,#1\n", rnames[rb]);
 	printf("\tneg\t%s\n", rnames[rb]);
 	printf("\tld\t%s,L%d+%d(%s)\n", rnames[reg], tab, (cnt - 1) * 2, rnames[rb]);
-#endif
 	printf("\tjp\t@%s\n", rnames[reg]);
 	rfree(ra, SHORT);
 	rfree(rb, SHORT);
@@ -231,18 +210,6 @@ clocal(NODE *p)
 		s = p->in.sname;
 		switch (s->sclass) {
 		case PARAM:
-#ifdef OLD_D3K
-#ifndef OLD_D3KC
-			/* v0: a parameter whose address is taken is not known in its register: it needs its home */
-			{
-				register struct rs *n;
-
-				for (n = rsuse; n; n = n->next)
-					if (n->sym == s)
-						n->sym = 0;
-			}
-#endif
-#endif
 			r = makeblock(REG, 0, 0, PTR|STRTY);
 			r->tn.lval = s->soffset / SZCHAR;
 			r->tn.rval = FP;

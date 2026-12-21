@@ -1,9 +1,7 @@
 # sld: the segmented loader of WEGA, reconstructed from /bin/sld.
 #
 #   make link        sld, linked with slibc-v9.a
-#   make old         sldo, an old sld (ldm.c with -DOLD_SLDS: a stack segment of -Ms without contents gets no table
-#                    entry; the header of /lib/gopt; -DOLD_SLDP: the segment that a bss block does not fit behind is
-#                    padded to 256, the header of /usr/bin/yacc); make oldinstall PREFIX=dir puts it to dir/bin/sldo
+#   (sldo, the old sld of the old compilers, is in ../../../../old/sld)
 #   make install PREFIX=dir
 #   make clean
 
@@ -36,20 +34,6 @@ install: sld
 	cp sld $(PREFIX)/bin/sld
 	$(STRIP) $(PREFIX)/bin/sld
 
-old: sldo
-
-sldo: scrt0.o copyname.o dump.o ext.o ld.o ldmo.o printname.o swap.o symbols.o $(LIBC)
-	$(LDBIN) -i -z -e start scrt0.o copyname.o dump.o ext.o ld.o ldmo.o printname.o swap.o symbols.o $(LIBC) -o $@
-
-ldmo.o: ldm.c ld.h
-	cp ldm.c ldmo.c
-	$(SCC) $(CFLAGS) -DOLD_SLDS -DOLD_SLDP -c ldmo.c
-	rm -f ldmo.c
-
-oldinstall: sldo
-	sh ../../../mkdirs.sh $(PREFIX)/bin
-	cp sldo $(PREFIX)/bin/sldo
-
 copyname.o: copyname.c ld.h
 	$(SCC) $(CFLAGS) -c copyname.c
 
@@ -81,7 +65,7 @@ scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 clean:
-	rm -f copyname.o dump.o ext.o ld.o ldm.o ldmo.o printname.o scrt0.o swap.o symbols.o scrt0.s sld sldo
+	rm -f copyname.o dump.o ext.o ld.o ldm.o printname.o scrt0.o swap.o symbols.o scrt0.s sld
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a /lib/slibc.a:

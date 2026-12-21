@@ -42,7 +42,7 @@ int sec;
 	size += jcap * 6;
 	jtab = (struct jrec *)mkseg(0, size);
 	jfree = jtab + jn;
-#if defined(OLD_CAS) || defined(SHIPPED)
+#ifdef SHIPPED
 	jused = 0;		/* /bin/cas keeps the count of the section before: newrec writes behind the segment */
 #endif
 	jinit();
@@ -124,11 +124,7 @@ jdeps()
 				q = jlist;
 				j = 0;
 				while (q != p) {
-#ifdef OLD_CAS
-					if ((unsigned long)v > (unsigned long)(unsigned)q->j_2) {	/* not a jpr at the label itself */
-#else
 					if ((unsigned long)v >= (unsigned long)(unsigned)q->j_2) {
-#endif
 						r = newrec();
 						r->jr_0 = i;
 						r->jr_2 = jtab[j].jr_2;
@@ -300,27 +296,3 @@ int sec;
 	}
 }
 
-#ifdef OLD_CAS
-/*
- * The old cas (old/OLDCC.md, D17) makes the jpr of a location counter decide before the end of the first pass:
- * at a { with OLD_ENTBLK entries or more, and when an entry would be the one behind OLD_ENTMAX. A jump to a
- * label not defined yet becomes long; the labels count their entries from zero again.
- */
-earlyopt()
-{
-	register struct sym *sp;
-	unsigned k;
-
-	optim(cursub, cursec);
-	for (k = 2; k < stoff; ) {
-		sp = (struct sym *)0x87000030L;
-		sp = (struct sym *)((char *)sp + k);
-		if (sp->s_type == 1 && (sp->s_7 & 1) == 1)
-			sp->s_0 = 0;
-		if ((sp->s_7 & 6) == 6 || (sp->s_7 & 8) == 8)
-			k += 16;
-		else
-			k += 10;
-	}
-}
-#endif

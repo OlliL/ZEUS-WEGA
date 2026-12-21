@@ -421,35 +421,6 @@ argalloc( a, n ) NODE *a[]; { /* the offsets of the arguments a[0] ... a[n-1] th
 	register sz, j;
 
 	j = 0;
-#ifdef OLD_D4R
-	{	/* the old cparse: the register parameters in front of the first other one and behind the last get no home */
-		int k, kk;
-
-		for( k=0; k<n; ++k ){
-			q = STP(a[k]->tn.rval);
-			if( q->sfldc == 1 && q->stype != DOUBLE && q->sclass != REGISTER ) break;
-			}
-		for( kk=n-1; kk>=0; --kk ){
-			q = STP(a[kk]->tn.rval);
-			if( q->sfldc == 1 && q->stype != DOUBLE && q->sclass != REGISTER ) break;
-			}
-		for( i=n-1; i>=0; --i ){
-			p = STP(a[i]->tn.rval);
-			if( (i < k || i > kk) && p->sclass == REGISTER ) continue;
-			if( p->sfldc == 1 && p->stype != DOUBLE ){
-				if( j ){
-					q = STP(a[j]->tn.rval);
-					sz = (tsize( q->stype, q->dimoff, q->sizoff ) + 15) / 16;
-					if( -a[j]->tn.lval + sz != -a[i]->tn.lval )
-						autooff += (-a[i]->tn.lval + a[j]->tn.lval - sz) * SZINT;
-					}
-				j = i;
-				if( oalloc( p, &autooff ) ) cerror( "bad argument" );
-				}
-			}
-		}
-	if( 0 )
-#endif
 	for( i=n-1; i>=0; --i ){
 		p = STP(a[i]->tn.rval);
 		if( p->sfldc == 1 && p->stype != DOUBLE ){
@@ -628,15 +599,7 @@ getpreg( p, t ) register TWORD t; register struct symtab *p; { /* the register f
 			return( pregvar-- );
 
 		case DOUBLE:
-#ifdef OLD_D22
-			/* the old compiler: a double parameter in rq4 when it is the first one */
-			if( pregvar == 7 ){
-				pregvar -= 3;
-				goto gotreg;
-				}
-#else
 			if( pfregvar >= 16 ) return( pfregvar-- );
-#endif
 			break;
 
 		case LONG:

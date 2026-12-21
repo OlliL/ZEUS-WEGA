@@ -158,9 +158,7 @@ NODE *getstr(void)
 		l = getlab();
 		strflg = 0;
 		savestr( 0, l ); /* get the contents */
-#ifndef OLD_D12
 		if( curloc == STRNG && strhead && iclass != STATIC ) putstrs();
-#endif
 		locctr( oloc );
 		p = buildtree( STRING, NIL, NIL );
 		p->tn.rval = -l;
@@ -182,9 +180,6 @@ void putstrs(void)
 	struct strlist *nextstr;
 	int i;
 
-#ifdef OLD_D12
-	fprintf( dfile, "    .even\n" );
-#endif
 	strcur = strhead;
 	do {
 		fprintf( dfile, "L%d:\n", strcur->s_lab );
@@ -220,9 +215,7 @@ void endinit(void)
 	case AUTO:
 	case EXTERN:
 	case REGISTER:
-#ifndef OLD_D12
 		if( strhead ) putstrs();
-#endif
 		return;
 		}
 
@@ -266,9 +259,7 @@ void endinit(void)
 	else if( sectfull( 1, sz ) ) uerror( "section overflow, first dim size = %d", (int)dimtab[d] );
 #endif
 	else sectadd( 1, sz );
-#ifndef OLD_D12
 	if( strhead ) putstrs();
-#endif
 
 	}
 void doinit(NODE *p)

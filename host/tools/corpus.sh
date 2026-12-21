@@ -5,7 +5,7 @@
 # candidate is tested; --wega or --host restricts the test to one of them. Without PROG: every program listed in compare/CORPORA
 # (with a switch: those that have that candidate).
 # The binaries are the ones built by make (corpus.py CANDIDATES); CORPUS_BIN_WEGA / CORPUS_BIN_HOST name another file.
-# Environment: WEGA_ROOT (the WEGA 3.1 tree), OLDROOT (casold), JOBS, CORPUS_DB (the store, default .corpus), CORPUS_TMP
+# Environment: WEGA_ROOT (the WEGA 3.1 tree), OLDROOT, JOBS, CORPUS_DB (the store, default .corpus), CORPUS_TMP
 # (work directories), CORPUS_NOCACHE=1 (ignore the store), CORPUS_OPTS (-k -f FILTER for corpusrun.py).
 # PROG may also be a directory with a corpus.py. Exit status 1 when a candidate differs.
 HERE=`cd \`dirname $0\` && pwd`

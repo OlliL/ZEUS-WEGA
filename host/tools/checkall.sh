@@ -310,8 +310,6 @@ for p in cpp ar binutils cc popt codgen gopt cparse cas ld pack plz; do
 	make -C $T/shipped/WEGA/host $p >> $T/hostbuild.log 2>&1
 	stamp "3 host build: $p"
 done
-make -C $T/shipped/WEGA/host/cas casold >> $T/hostbuild.log 2>&1
-stamp '3 host build: casold'
 # the own tests of the emulator (host/z8k-emu/tests: the signal model)
 if TMPDIR=$T sh $T/shipped/WEGA/host/z8k-emu/tests/run.sh $EMU $WEGA > $T/emutest.log 2>&1; then
 	result "z8k-emu tests" ok "`grep -c '^ok' $T/emutest.log` hold"

@@ -8,9 +8,6 @@ extern int structlab;
 extern long structsz;
 static char sccsid[] __attribute__((unused)) = "@[$]wrt3.c\t2.4  08/24/83 14:01:53 Copr. 1981 87wega3.2.";
 
-#ifdef OLD_D3P
-#define D3PWORD(t)	((t) == INT || (t) == UNSIGNED || ISPTR(t))
-#endif
 
 /* the header of the assembler text */
 void
@@ -89,18 +86,6 @@ parminit(NODE *p, int down, int *down1, int *down2)
 	} else
 		t2 = p->in.type;
 	cls = rclass(t2, r);
-#ifdef OLD_D22
-	if (s->sclass == PARAM && p->tn.lval < 0 && (t2 == FLOAT || t2 == DOUBLE) && r < R8) {	/* v0p: a double parameter in rq4 */
-		if (nparmtab > 9)
-			cerror("rinit: formal paramter array overflow");
-		parmtab[nparmtab].reg = s->sbyte5;
-		parmtab[nparmtab].sym = s;
-		nparmtab++;
-		parmtab[nparmtab].sym = 0;
-		s->sflags &= ~SFPMEM;
-		return;
-	}
-#endif
 	if ((s->sclass == PARAM && p->tn.lval < 0) || s->sclass == REGISTER) {
 		for (q = rsuse; q; q = q->next)
 			if (q->reg == r) {

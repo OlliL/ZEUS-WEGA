@@ -255,7 +255,7 @@ NODE *np;
 	if (t == 6)
 		error(2, "Invalid expression type for ^O operator\n");
 	if (t == 3) {
-#if defined(OLD_CAS) || defined(SHIPPED)
+#ifdef SHIPPED
 		/* the old cas (of the old compilers) gives the offset; so does the shipped build: /bin/cas gets what rr4
 		   holds, the long argument of the last mknode1, that is the value of the constant (KNOWLEDGE.md, quirks) */
 		p = mknode1(3, np->n_u.l);

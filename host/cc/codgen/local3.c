@@ -174,20 +174,12 @@ regrestore(int a, long sz, int b, long w, int tot)
 		if (sz != 0)
 			printf("\tldm\t%s,%d(fp),#%d\n", rnames[minreg + 1], (int)sz, a);
 		else
-#ifdef OLD_D18
-			printf("\tldm\t%s,0(fp),#%d\n", rnames[minreg + 1], a);
-#else
 			printf("\tldm\t%s,@fp,#%d\n", rnames[minreg + 1], a);
-#endif
 	} else if (a == 1) {
 		if (sz != 0)
 			printf("\tld\t%s,%d(fp)\n", rnames[minreg + 1], (int)sz);
 		else
-#ifdef OLD_D18
-			printf("\tld\t%s,0(fp)\n", rnames[minreg + 1]);
-#else
 			printf("\tld\t%s,@fp\n", rnames[minreg + 1]);
-#endif
 	}
 #endif
 	if (b >= 1) {
@@ -253,20 +245,12 @@ regsave(int a, long sz, int b, long w, int tot)
 		if (sz != 0)
 			printf("\tldm\t%d(fp),%s,#%d\n", (int)sz, rnames[minreg + 1], a);
 		else
-#ifdef OLD_D18
-			printf("\tldm\t0(fp),%s,#%d\n", rnames[minreg + 1], a);
-#else
 			printf("\tldm\t@fp,%s,#%d\n", rnames[minreg + 1], a);
-#endif
 	} else if (a == 1) {
 		if (sz != 0)
 			printf("\tld\t%d(fp),%s\n", (int)sz, rnames[minreg + 1]);
 		else
-#ifdef OLD_D18
-			printf("\tld\t0(fp),%s\n", rnames[minreg + 1]);
-#else
 			printf("\tld\t@fp,%s\n", rnames[minreg + 1]);
-#endif
 	}
 #endif
 	}
@@ -298,23 +282,8 @@ regargs(int tot)
 		s = parmtab[i].sym;
 		reg = parmtab[i].reg;
 		cls = rclass(s->stype, reg);
-#ifdef OLD_D22
-		if ((s->stype == FLOAT || s->stype == DOUBLE) && reg < R8) {	/* v0p: a double parameter in rq4 */
-			if (lo > reg)
-				lo = reg;
-			if (hi < reg + 3)
-				hi = reg + 3;
-			if ((unsigned long)(s->soffset / SZCHAR) < (unsigned long)(unsigned)t)
-				t = (int)(s->soffset / SZCHAR);
-			continue;
-		}
-#endif
 		n = rfind(reg, cls);
-#ifdef OLD_D3J
-		if ((!n || n->sym != s || (n->flags & RSD3J)) && cls < RCFLOAT) {
-#else
 		if ((!n || n->sym != s) && cls < RCFLOAT) {
-#endif
 			int k;
 
 			if (lo > reg)
@@ -343,11 +312,7 @@ regargs(int tot)
 			if (maxoff + s->soffset)
 				printf("\t%s\t~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
 			else
-#ifdef OLD_D18
-				printf("\t%s\t0(fp),%s\n", mn, rnames[reg]);
-#else
 				printf("\t%s\t@fp,%s\n", mn, rnames[reg]);
-#endif
 #endif
 		}
 	}
@@ -365,29 +330,17 @@ regargs(int tot)
 		if ((long)(unsigned)t + maxoff)
 			printf("\tld\t~L1+%u(fp),r%d\n", t, lo);
 		else
-#ifdef OLD_D18
-			printf("\tld\t0(fp),r%d\n", lo);
-#else
 			printf("\tld\t@fp,r%d\n", lo);
-#endif
 	} else if (!(lo & 1) && hi - lo == 1) {
 		if ((long)(unsigned)t + maxoff)
 			printf("\tldl\t~L1+%u(fp),rr%d\n", t, lo);
 		else
-#ifdef OLD_D18
-			printf("\tldl\t0(fp),rr%d\n", lo);
-#else
 			printf("\tldl\t@fp,rr%d\n", lo);
-#endif
 	} else {
 		if ((long)(unsigned)t + maxoff)
 			printf("\tldm\t~L1+%u(fp),r%d,#%d\n", t, lo, hi - lo + 1);
 		else
-#ifdef OLD_D18
-			printf("\tldm\t0(fp),r%d,#%d\n", lo, hi - lo + 1);
-#else
 			printf("\tldm\t@fp,r%d,#%d\n", lo, hi - lo + 1);
-#endif
 	}
 #endif
 }
@@ -1495,11 +1448,7 @@ gencall(NODE *p, int cookie)
 		if (maxoff + f->tn.lval)
 			printf("\tld\tr1,~L1+%ld(fp)\n", f->tn.lval);
 		else
-#ifdef OLD_D18
-			printf("\tld\tr1,0(fp)\n");
-#else
 			printf("\tld\tr1,@fp\n");
-#endif
 		f->tn.rval = R1;
 		f->tn.lval = 0;
 		f->in.sname = 0;
@@ -1511,25 +1460,14 @@ gencall(NODE *p, int cookie)
 	}
 	p->in.op = UNARY CALL;
 	rsfreeall(1);
-#ifndef OLD_D14Q
 	tmpoff = 0;
-#endif
 #ifdef SEG
 	fop = match(p, INAREG|INTAREG|INTBREG);
 	if (indirect)
 		printf("\tldl\trr8,_stkseg+~L1+%ld(fp)\n", save);
 	return fop != MDONE;
 #else
-#ifdef OLD_D22
-	/* v0p: a double result comes back in rq4 */
-	if (match(p, INAREG|INTAREG|INTBREG) != MDONE)
-		return 1;
-	if ((p->in.type == FLOAT || p->in.type == DOUBLE) && p->in.op == REG)
-		printf("\tfldd\t%s,r4\n", rnames[p->tn.rval]);
-	return 0;
-#else
 	return match(p, INAREG|INTAREG|INTBREG) != MDONE;
-#endif
 #endif
 }
 
@@ -1560,9 +1498,6 @@ void
 cbgen(int o, int lab, int mode)
 {
 
-#ifdef OLD_D3K
-	d3kjump(lab);
-#endif
 	/* print conditional and unconditional branches */
 	if (o == 0) {
 		printf("\tjpr\tL%d\n", lab);

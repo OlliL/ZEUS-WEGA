@@ -3,10 +3,6 @@
  */
 #include "mfile3"
 
-#ifdef OLD_D2FA
-int d2facopy;	/* OLD_D2FA: the assignment matched now copies a variable */
-int d2faltype;	/* OLD_D2FA: fixname of a name matched alone */
-#endif
 extern void memname();
 extern void tmpdump();
 extern struct tmpent tmptab[];
@@ -71,19 +67,6 @@ static char sccsid[] = "@[$]regs3.c\t2.5  10/06/83 10:55:19 Copr. 1981 87wega3.2
 	rmode = m; \
 	rlmode = l
 
-#ifdef OLD_D3P
-/* the types of the size of a pointer; a cast between two of them leaves a name in its register (regforsym) */
-#ifdef SEG
-/* segmented (vc): pointer, long, unsigned long, and one of the two is a pointer (not long against unsigned long:
-   cas iputl; gopt tabfree (long)p) */
-#define D3PWORD(t)	((t) == LONG || (t) == ULONG || ISPTR(t))
-#define D3PCAST(a, b)	(D3PWORD(a) && D3PWORD(b) && (ISPTR(a) || ISPTR(b)))
-#else
-/* v0: int, unsigned and pointers, any two (int against unsigned: cparse sputc) */
-#define D3PWORD(t)	((t) == INT || (t) == UNSIGNED || ISPTR(t))
-#define D3PCAST(a, b)	(D3PWORD(a) && D3PWORD(b))
-#endif
-#endif
 
 static void rnassign();
 static void rnnullp();
@@ -137,7 +120,6 @@ fixtemp(p)
 	register struct rs *n;
 	register int cls, j;
 
-#ifndef OLD_DNR
 	if (rflag) {
 		if ((i = p->tn.rval) >= 0 && (j = findtemp(i)) >= 0) {
 			p->in.op = REG;
@@ -146,7 +128,6 @@ fixtemp(p)
 			return;
 		}
 	}
-#endif
 	i = tabfind(p->tn.rval);
 	if (tmptab[i].off != p->tn.rval) {
 		if (i == 0x50)
@@ -239,9 +220,6 @@ fixfld(p)
 {
 	register NODE *a, *m;
 	register int ismember;
-#if defined(OLD_D5S) || defined(OLD_D5G)
-	int subsr = p->in.op == SUBSR;
-#endif
 
 	if (p->in.op == FLD) {
 		m = p->in.left;
@@ -252,101 +230,6 @@ fixfld(p)
 		m = a->in.left;
 		ismember = 0;
 	}
-#ifdef OLD_D5S
-	/* v0: an element of a local array is (index + offset) + fp, the frame pointer added last; so also of an array that is a
-	   member of a local structure, the offset still frame offset + member (ex getone G.argv[G.argc0 - 1]) */
-	if (subsr && a->in.op == PLUS && a->in.left->in.op == REG && a->in.left->tn.rval == FP && (a->in.right->in.op == ICON ||
-	    (a->in.right->in.op == PLUS && a->in.right->in.left->in.op == ICON && a->in.right->in.right->in.op == ICON)) &&
-	    p->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = p->in.right;
-		a->in.type = p->in.right->in.type;
-		p->in.left = a;
-		p->in.right = m;
-		return;
-	}
-#endif
-#if defined(OLD_D5S) && !defined(OLD_D3KC) && !defined(SEG)
-	/* v0: so also an element of an array that is a member: (index + offset) + the rest, which comes last */
-	if (subsr && a->in.op == PLUS && a->in.right->in.op == ICON && !a->in.right->in.sname && p->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = p->in.right;
-		a->in.type = p->in.right->in.type;
-		p->in.left = m;
-		p->in.right = a;
-		return;
-	}
-#endif
-#if defined(OLD_D5S) && !defined(OLD_D3KC) && !defined(SEG)
-	/* v0: a member of an element of a global array: (index*size + member + index) + address, the address last */
-	if (subsr && a->in.op == PLUS && a->in.left->in.op == UNARY AND && a->in.right->in.op == PLUS && p->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = a->in.right;
-		a->in.right = p->in.right;
-		a->in.type = p->in.right->in.type;
-		p->in.left = a;
-		p->in.right = m;
-		return;
-	}
-#endif
-#if defined(OLD_D5G) && !defined(SEG)
-	/* v0, v0p: an element of an array of arrays behind a pointer (p->a[i][j]): pointer + (row + column), the sum
-	   computed first, a constant column too (banner banfil, banset, banprt) */
-	if (subsr && a->in.op == PLUS && a->in.left->in.op == NAME && a->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = a->in.right;
-		a->in.right = p->in.right;
-		a->in.type = p->in.right->in.type;
-		p->in.left = m;
-		p->in.right = a;
-		return;
-	}
-#endif
-#if defined(OLD_D5G) && defined(SEG)
-	/* vc: a constant second index of a global array of arrays is folded into the address (_lctab+4(r3)) */
-	if (subsr && a->in.op == PLUS && p->in.right->in.op == ICON && !p->in.right->in.sname &&
-	    ((a->in.left->in.op == ICON && a->in.left->in.sname) ||
-	     (a->in.left->in.op == UNARY AND && a->in.left->in.left->in.op == NAME))) {
-		if (a->in.left->in.op == ICON)
-			a->in.left->tn.lval += p->in.right->tn.lval;
-		else
-			a->in.left->in.left->tn.lval += p->in.right->tn.lval;
-		m = p->in.right;
-		p->in.left = a->in.left;
-		p->in.right = a->in.right;
-		a->in.op = FREE;
-		m->in.op = FREE;
-		return;
-	}
-#endif
-#ifdef OLD_D5G
-	/* an element of a global array of arrays: (column + row) + address, the address added last; OLD_D5GR: (row +
-	   column) + address */
-	if (subsr && a->in.op == PLUS && (a->in.left->in.op == UNARY AND || (a->in.left->in.op == ICON && a->in.left->in.sname)) &&
-	    p->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = p->in.right;
-		a->in.type = p->in.right->in.type;
-#ifdef SEG
-		p->in.left = m;		/* the 32-bit address first, the index behind it: _a(r3) */
-		p->in.right = a;
-		m = a->in.left;		/* the outer index is computed first */
-		a->in.left = a->in.right;
-		a->in.right = m;
-#else
-		p->in.left = a;
-		p->in.right = m;
-#ifdef OLD_D5GR
-		/* v0: the outer index first, (row + column) + address (cb, join); without it (v0p) (column + row): popt
-		   memreg computes &regs[TL + i][len] + 1 in r2 and copies it to r7 */
-		m = a->in.left;
-		a->in.left = a->in.right;
-		a->in.right = m;
-#endif
-#endif
-		return;
-	}
-#endif
 	if (p->in.op != FLD && a->in.op != UNARY AND)
 		return;
 	if (m->in.op != NAME || m->tn.rval < 0 || (SFISGLOBAL(m->in.sname->sflags)) != 0)
@@ -363,28 +246,6 @@ fixfld(p)
 		p->in.left = m;
 }
 
-#ifdef OLD_D23
-/* a member or an index 0 adds nothing: p + 0 is p */
-static int
-d23drop(p)
-	register NODE *p;
-{
-	register NODE *r, *n;
-	int t;
-
-	n = p->in.right;
-	if ((p->in.op != PLUS && p->in.op != STREF) || n->in.op != ICON || n->in.sname != 0 || n->tn.lval != 0)
-		return 0;
-	t = p->in.type;
-	r = p->in.left;
-	n->in.op = FREE;
-	ncopy(p, r);
-	p->in.type = t;
-	r->in.op = FREE;
-	return 1;
-}
-
-#endif
 /* a callback of the walk before the code is generated: members and addresses of names */
 void
 mapregs(p)
@@ -395,9 +256,6 @@ mapregs(p)
 	switch (p->in.op) {
 	case SUBSR:
 		fixfld(p);
-#ifdef OLD_D23
-		d23drop(p);
-#endif
 		break;
 	case STREF:
 		fixfld(p);
@@ -411,24 +269,6 @@ mapregs(p)
 			n->in.sname = 0;
 			n->in.type = INT;
 		}
-#ifdef OLD_D5T
-		/* an element of a local array (OLD_D5S), its member: the member goes to the offset, fp stays last */
-		r = p->in.left;
-		if (r->in.op == PLUS && r->in.right->in.op == REG && r->in.right->tn.rval == FP && r->in.left->in.op == PLUS &&
-		    r->in.left->in.right->in.op == ICON && n->in.op == ICON && n->in.sname == 0) {
-			r->in.left->in.right->tn.lval += n->tn.lval;
-			n->in.op = FREE;
-			p->in.op = PLUS;
-			p->in.left = r->in.left;
-			p->in.right = r->in.right;
-			r->in.op = FREE;
-			break;
-		}
-#endif
-#ifdef OLD_D23
-		if (d23drop(p))
-			break;
-#endif
 		n = foldadd(p);
 		if (n != p) {
 			p->in.type = n->in.type;
@@ -439,20 +279,6 @@ mapregs(p)
 			n->in.op = FREE;
 		}
 		break;
-#ifdef OLD_D5S
-	case PLUS:
-		/* v0 (OLD_D5S, its address form): the address of a local array plus a variable: (variable + offset) + fp, the frame pointer added last (mkdir
-		   strcpy(pname+slash, ".")) */
-		m = p->in.left;
-		if (m->in.op == PLUS && m->in.left->in.op == REG && m->in.left->tn.rval == FP && m->in.right->in.op == ICON &&
-		    p->in.right->in.op != ICON) {
-			r = m->in.left;
-			m->in.left = p->in.right;
-			m->in.type = p->in.right->in.type;
-			p->in.right = r;
-		}
-		break;
-#endif
 	case UNARY AND:
 		m = p->in.left;
 		if (m->in.op == NAME && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0) {
@@ -473,13 +299,7 @@ mapregs(p)
 	}
 }
 
-#ifdef OLD_D75
-long symuseoff = -1L;	/* the member a store to a NAME writes (match3 asg), -1: any */
-#endif
 
-#ifdef OLD_D76
-int d76keep;	/* match3 asg: an increment, the own register of a parameter stays known */
-#endif
 
 /* the registers that hold the symbol are no longer valid */
 void
@@ -493,16 +313,6 @@ symuse(s)
 		if (s && s == n->sym) {
 			if ((s == fpsym1 || s == fpsym2) && n->off != s->soffset)
 				continue;
-#ifdef OLD_D76
-			if (d76keep && s->sclass == PARAM && n->cls == RCWORD && n->reg == s->sbyte5)
-				continue;
-#endif
-#ifdef OLD_D75
-			/* v1j: a float register that holds another member of the global stays known (acctprc2 output:
-			   tb.ta_cpu[0] = ..., tb.ta_cpu[1] = ... take f0 .. f3) */
-			if (n->cls == RCFLOAT && symuseoff >= 0 && n->off != symuseoff)
-				continue;
-#endif
 			if (n->busy <= 0) {
 				n->off = 0;
 				n->sym = 0;
@@ -511,13 +321,6 @@ symuse(s)
 	}
 }
 
-#ifdef OLD_D3K2
-int d3k2first();
-int d3k2kept();
-#ifdef OLD_D3KQ
-int d3kqforget();
-#endif
-#endif
 
 /* idle registers go back to the free list (flag 0: only the ones that hold no symbol; 5: v0 OLD_D3K2; 6: v0 OLD_D3KQ) */
 void
@@ -531,25 +334,6 @@ rfreeall(flag)
 		next = n->next;
 		if (n->busy > 0 || n->kind == RKTEMP)
 			continue;
-#ifdef OLD_D3K
-#ifdef OLD_D3KC
-		if (flag == 2 && n->cls == RCWORD && n->sym && n->sym->sclass == PARAM)
-#else
-		if (flag == 2 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM)
-#endif
-			continue;
-#ifdef OLD_D3K2
-		/* v0: behind && and || only the first two parameters stay known */
-		if (flag == 5 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) || d3k2kept(n->sym)))
-			continue;
-#endif
-#ifdef OLD_D3KQ
-		/* v0: behind the ?: the first two parameters (the second not when the statement names it outside the ?:) and those
-		   the ?: names (eqn paren, max, bshiftb, move, nrwid) */
-		if (flag == 6 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) && !d3kqforget(n->sym) || d3k2kept(n->sym)))
-			continue;
-#endif
-#endif
 		if (n->sym == 0 || flag != 0)
 			rsreturn(n->cls, n->reg);
 	}
@@ -600,29 +384,8 @@ rnassign(p1, p2)
 			a->off = 0;
 		}
 	} else {
-#ifdef OLD_D2FA
-		/* OLD_D2FA: named by the assignment of a computed value (not the copy of a variable: delrun q = r) */
-		if (!d2facopy)
-			a->flags |= RSASG;
-		else
-			a->flags &= ~RSASG;
-#endif
 		a->sym = p2->in.sname;
 		a->off = p2->tn.lval;
-#ifdef OLD_D2NW
-		/* v0: a word register keeps no name after an assignment (eqn shift2, bshiftb) */
-		if (a->cls == RCWORD) {
-			a->sym = 0;
-			a->off = 0;
-		}
-#endif
-#ifdef OLD_D2NS
-		/* v0a: a word stored to a global is not remembered in its register (ex vopen WTOP = p; WBOT - WTOP: sub r2,_WTOP) */
-		if (p2->in.op == NAME && a->cls == RCWORD) {
-			a->sym = 0;
-			a->off = 0;
-		}
-#endif
 	}
 	a->flags &= ~RSCONST;
 	a->busy = 0;
@@ -737,22 +500,6 @@ nxwork(p, nx)
 		break;
 	case 15:
 		rnassign(getlr(p, '1'), getlr(p, 'L'));
-#ifdef OLD_D74
-		/* v1j: the register that copies the temporary of a ?: (D14Q) to its target keeps the temporary, not the
-		   target: a later store to the target does not free it (acctprc1 main: pb.pt_cpu[1] = c ? a : 0 through 6(fp),
-		   then pb.pt_cpu[1] = stime - ... takes rr4, and if (stime) rr4 too; not when the target is a temporary
-		   too: acctdusg charge). A name no load finds: off < 0 */
-		{
-			register NODE *q = getlr(p, 'R');
-
-			if (q->in.op == OREG && q->tn.rval == FP && q->in.sname == 0 && getlr(p, '1')->in.op == REG &&
-			    !(getlr(p, 'L')->in.op == OREG && getlr(p, 'L')->tn.rval == FP && getlr(p, 'L')->in.sname == 0) &&
-			    (n = rfind(getlr(p, '1')->tn.rval, rclass(p->in.type, getlr(p, '1')->tn.rval))) && n->kind != RKTEMP) {
-				n->sym = fpsym1;
-				n->off = -1 - q->tn.lval;
-			}
-		}
-#endif
 		break;
 	case 18:
 		rnnullw(getlr(p, '1')->tn.rval);
@@ -819,9 +566,6 @@ nxwork(p, nx)
 		rmode = 0;
 		rlmode = 0;
 		nsave = 0;
-#ifdef OLD_D72
-		if (!usable(p, 'L', 4))	/* v1j: not when the left operand itself is in rr4 (acctdusg inblks) */
-#endif
 		SAVEREGS;
 		rnnullcall();
 		break;
@@ -830,41 +574,7 @@ nxwork(p, nx)
 	}
 }
 
-#ifdef OLD_D2C
-/* OLD_D2C: a store went through the register reg (segmented: a pair and its words): it no longer holds a name (not a register variable) */
-void
-d2cforget(reg)
-	register int reg;
-{
-	register struct rs *n;
 
-	for (n = rsuse; n; n = n->next)
-#ifdef SEG
-		if (n->cls <= RCFLOAT && n->kind != RKTEMP && (n->reg == reg || n->reg == reg + 1)) {	/* the address is a pair */
-#else
-		if (n->cls <= RCFLOAT && n->kind != RKTEMP && n->reg == reg) {
-#endif
-			n->sym = 0;
-			n->off = 0;
-		}
-}
-#endif
-
-#ifdef OLD_D2C
-/* the register no longer holds its symbol (the tree has taken it over) */
-void
-symdrop(reg)
-	register int reg;
-{
-	register struct rs *n;
-
-	for (n = rsuse; n; n = n->next)
-		if (n->reg == reg) {
-			n->off = 0;
-			n->sym = 0;
-		}
-}
-#endif
 
 /* the register that holds the symbol (and offset), marked busy; -1 if none */
 int
@@ -914,24 +624,13 @@ regforsym(reg, s, type, off)
 	}
 	if (s == fpsym1 || s == fpsym2)
 		return symreg(s, off, type);
-#ifdef OLD_D3P
-	/* also under a cast between types of the size of a pointer (D3PCAST) */
-	if (type != s->stype && !D3PCAST(type, s->stype))
-		return -1;
-#else
 	if (type != s->stype)
 		return -1;
-#endif
-#ifndef OLD_D3P
 	if (reg != -1 && reg != s->sbyte5)
 		return -1;	/* (OLD_D3P: the register that holds it also when another one is wanted, a copy follows) */
-#endif
 	return symreg(s, 0L, type);
 }
 
-#ifdef OLD_D2FA
-int d2fanone;	/* OLD_D2FA: the statement is a condition with && or || */
-#endif
 
 /* a name that lives in a register becomes REG, otherwise an OREG */
 void
@@ -941,25 +640,6 @@ fixname(p)
 	register int r;
 
 	r = (p->in.rall & MUSTDO) ? p->in.rall & ~MUSTDO : -1;
-#ifdef OLD_D2FA
-	/* vc (gopt): an automatic pointer or long is also found in the pair an assignment named with its frame place
-	   (rnassign: ~L1+off), when no register is wanted for it (an argument is loaded from the frame) */
-	if ((p->in.sname->sclass == AUTO || p->in.sname->sclass == PARAM) && p->in.rall == NOPREF && !d2fanone && d2faltype) {
-		register struct rs *n;
-		register struct sym *f;
-
-		f = p->in.sname->sclass == PARAM && (SFISPMEM(p->in.sname->sflags)) == 1 ? fpsym2 : fpsym1;
-		for (n = rsuse; n; n = n->next)
-			if (n->cls == RCPAIR && n->sym == f && n->off == p->in.sname->soffset / SZCHAR && rclass(p->in.type, n->reg) == RCPAIR &&
-			    (p->in.sname->sclass == AUTO || (n->flags & RSASG))) {
-				n->busy = 1;
-				p->in.op = REG;
-				p->tn.rval = n->reg;
-				p->tn.lval = 0;
-				return;
-			}
-	}
-#endif
 	r = regforsym(r, p->in.sname, p->in.type, p->in.sname->soffset / SZCHAR);
 	if (r >= 0) {
 		p->in.op = REG;
@@ -989,7 +669,6 @@ oregfix(p)
 	p->in.sname = p->in.sname->sclass == PARAM && ((SFISPMEM(p->in.sname->sflags)) == 1) ? fpsym2 : fpsym1;
 }
 
-#ifndef OLD_DNR	/* vc: the register records of gopt (F R S T, -O3 and -O5) are not read */
 /* command F: a register variable or a temporary is released */
 void
 fcmd(n)
@@ -1016,7 +695,6 @@ fcmd(n)
 	regvar[i].rcls = -1;
 }
 
-#endif
 /* the register variables are given up at the end of a function (flag: put the classes back) */
 void
 regreset(flag)
@@ -1050,7 +728,6 @@ regreset(flag)
 			rsreturn(RCANY, i);
 }
 
-#ifndef OLD_DNR
 /* command R: a variable (b > 0: by its tag, else a temporary) is placed in register a */
 void
 rcmd(a, b, type)
@@ -1257,4 +934,3 @@ findtemp(tag)
 	return -1;
 }
 
-#endif

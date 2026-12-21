@@ -113,11 +113,6 @@ struct lcaux {				/* a pair per location counter (jpr.c, optim.c) */
 	int16_t	la_1;
 };
 
-#ifdef OLD_CAS
-#define OLD_ENTBLK	176	/* dc: the { of getwd, 176 entries (putwd gets long) */
-#define OLD_ENTMAX	255
-void earlyopt(void);
-#endif
 
 /* the value of the last token is yylval (YYSTYPE, the %union of parser.y: y.tab.h) */
 

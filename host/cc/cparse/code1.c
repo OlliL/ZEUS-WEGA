@@ -410,23 +410,10 @@ void genswitch(struct sw *p, int n)
 	range = p[++n].sval-p[2].sval;
 	q = *(NODE **)p;
 
-#ifdef OLD_D6D
-	if( range>0 && range <= 3*(n-1) && n>=5 ){ /* implement a direct switch (v0: 3 values per case, n counts one too many) */
-#else
 	if( range>0 && range <= 3*n && n>=5 ){ /* implement a direct switch */
-#endif
 		dlab = p[1].slab >= 0 ? p[1].slab : getlab();
 		q->tn.lval = -1;
-#ifdef OLD_D6D
-		if( p[2].sval ){
-			t = bcon( 0 );
-			t->tn.lval = p[2].sval;
-			r = block( MINUS, q, t, INT, 0, INT );
-			}
-		else r = q;
-#else
 		r = p[2].sval ? block( MINUS, q, bcon( p[2].sval ), INT, 0, INT ) : q;
-#endif
 		t = block( DESC, NIL, NIL, 0, 0, 0 );
 		t->tn.lval = range;
 		t->tn.rval = swlab = getlab();
@@ -450,11 +437,7 @@ void genswitch(struct sw *p, int n)
 		return;
 		}
 
-#ifdef OLD_D6C
-	if( n >= 5 ){ /* a search in a table of the values (v0: from 4 cases on, up to 3 compares) */
-#else
 	if( n >= 4 ){ /* a search in a table of the values */
-#endif
 		dlab = p[1].slab >= 0 ? p[1].slab : getlab();
 		tlab = getlab();
 		swlab = getlab();
@@ -478,19 +461,12 @@ void genswitch(struct sw *p, int n)
 		if( sectfull( DATA, size = n*SZLONG/SZCHAR ) ) newsect( DATA );
 #endif
 		sectadd( DATA, size );
-#ifdef OLD_D6T
-		/* v0: the values go to codgen with the targets, which writes the two lists together */
-		fprintf( outfile, "V %d\t%d\t%d\t", swlab, dlab, tlab );
-		for( i=2; i<=n; ++i ) fprintf( outfile, "%ld\t", p[i].sval );
-		fprintf( outfile, "\n" );
-#else
 		fprintf( dfile, "L%d:\n", tlab );
 		for( i=2; i<=n; ++i ){
 			fprintf( dfile, "\t.word\t" );
 			fprintf( dfile, "%ld", (long) p[i].sval );
 			putc( '\n', dfile );
 			}
-#endif
 		fprintf( outfile, "C %d\t%d\t", swlab, dlab );
 		defalign( ALINT );
 		for( i=2; i<=n; ++i ) fprintf( outfile, "%d\t", p[i].slab );

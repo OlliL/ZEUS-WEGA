@@ -242,10 +242,6 @@ deflab( n ) register n; {
 	fprintf( outfile, "L%d\t\n", n );
 	}
 
-#ifdef OLD_D12R
-extern int d12rlab;
-extern long d12rsize;
-#endif
 efcode(){
 	/* code for the end of a function */
 	register int i;
@@ -254,17 +250,11 @@ efcode(){
 	long n;
 
 	deflab( retlab );
-#ifdef OLD_D12R
-	i = 0;
-#endif
 	if( strftn ){  /* a static area for the returned structure */
 		p = curftn;
 		i = getlab();
 		curftn->sfld8 = i;
 		size = tsize( DECREF(p->stype), p->dimoff, p->sizoff ) / SZCHAR;
-#ifdef OLD_D12R
-		/* vc (gopt): the area is in the data (zeros), behind the function and its switch tables (constfold of ebbo2) */
-#else
 		if( sectfull( ADATA, size ) ) newsect( ADATA );
 		else {
 #ifdef SEG
@@ -275,30 +265,11 @@ efcode(){
 		sectadd( ADATA, size );
 		fprintf( dfile, "L%d:\t.=.+%ld\n", i, size );
 		fprintf( dfile, "\t.data\n" );
-#endif
 		}
 	bend();
-#ifdef OLD_D12R
-	if( strftn ){	/* written at the start of the next function (or the end of the file): behind this one's tables */
-		d12rlab = i;
-		d12rsize = size;
-		}
-#endif
 	lineid();
 	}
 
-#ifdef OLD_D12R
-int d12rlab = 0;	/* OLD_D12R: the area of the last function, still to be written */
-long d12rsize;
-
-d12rput(){
-	if( d12rlab ){
-		fprintf( dfile, "\t.psec\tdata\n\t.data\n" );
-		fprintf( dfile, "L%d:\t.=.+%ld\n", d12rlab, d12rsize );
-		d12rlab = 0;
-		}
-	}
-#endif
 
 bfcode( a, n ) struct symtab *a[]; {
 	/* code for the beginning of a function; a is an array of
@@ -310,9 +281,6 @@ bfcode( a, n ) struct symtab *a[]; {
 	OFFSZ off;
 	int words, flags, lab;
 
-#ifdef OLD_D12R
-	d12rput();
-#endif
 	lineid();
 	locctr( PROG );
 	p = curftn;
@@ -321,10 +289,6 @@ bfcode( a, n ) struct symtab *a[]; {
 	temp = DECREF(temp);
 	strftn = (temp==STRTY) || (temp==UNIONTY);
 	retlab = getlab();
-#ifdef OLD_D85
-	(void) getlab();	/* v0: two labels more for each function (the PLZ order of troff, zmprint; old/OLDCC.md D85) */
-	(void) getlab();
-#endif
 	if( pflag ){
 		lab = getlab();
 		fprintf( dfile, "L%d:\n\t.addr\t0\n", lab );
@@ -417,23 +381,10 @@ genswitch(p,n) register struct sw *p; {
 	range = p[++n].sval-p[2].sval;
 	q = *(NODE **)p;
 
-#ifdef OLD_D6D
-	if( range>0 && range <= 3*(n-1) && n>=5 ){ /* implement a direct switch (v0: 3 values per case, n counts one too many) */
-#else
 	if( range>0 && range <= 3*n && n>=5 ){ /* implement a direct switch */
-#endif
 		dlab = p[1].slab >= 0 ? p[1].slab : getlab();
 		q->tn.lval = -1;
-#ifdef OLD_D6D
-		if( p[2].sval ){
-			t = bcon( 0 );
-			t->tn.lval = p[2].sval;
-			r = block( MINUS, q, t, INT, 0, INT );
-			}
-		else r = q;
-#else
 		r = p[2].sval ? block( MINUS, q, bcon( p[2].sval ), INT, 0, INT ) : q;
-#endif
 		t = block( DESC, NIL, NIL, 0, 0, 0 );
 		t->tn.lval = range;
 		t->tn.rval = swlab = getlab();
@@ -457,11 +408,7 @@ genswitch(p,n) register struct sw *p; {
 		return;
 		}
 
-#ifdef OLD_D6C
-	if( n >= 5 ){ /* a search in a table of the values (v0: from 4 cases on, up to 3 compares) */
-#else
 	if( n >= 4 ){ /* a search in a table of the values */
-#endif
 		dlab = p[1].slab >= 0 ? p[1].slab : getlab();
 		tlab = getlab();
 		swlab = getlab();
@@ -485,19 +432,12 @@ genswitch(p,n) register struct sw *p; {
 		if( sectfull( DATA, size = n*SZLONG/SZCHAR ) ) newsect( DATA );
 #endif
 		sectadd( DATA, size );
-#ifdef OLD_D6T
-		/* v0: the values go to codgen with the targets, which writes the two lists together */
-		fprintf( outfile, "V %d\t%d\t%d\t", swlab, dlab, tlab );
-		for( i=2; i<=n; ++i ) fprintf( outfile, "%ld\t", p[i].sval );
-		fprintf( outfile, "\n" );
-#else
 		fprintf( dfile, "L%d:\n", tlab );
 		for( i=2; i<=n; ++i ){
 			fprintf( dfile, "\t.word\t" );
 			fprintf( dfile, "%ld", p[i].sval );
 			putc( '\n', dfile );
 			}
-#endif
 		fprintf( outfile, "C %d\t%d\t", swlab, dlab );
 		defalign( ALINT );
 		for( i=2; i<=n; ++i ) fprintf( outfile, "%d\t", p[i].slab );

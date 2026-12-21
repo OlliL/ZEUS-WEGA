@@ -35,27 +35,6 @@ clocal(p) NODE *p; {
 	r = p->in.right;
 	o = p->in.op;
 
-#ifdef OLD_D19P
-	/* v0, v0p: (ptr lo a) o b is ptr lo (a op b): the integer terms of a chain on a pointer (a SUBSR of the value of a
-	   pointer too: &p[i] - 1) are combined first, the pointer comes last (ex vrep cursor + cnt - 1, vishft tp + j * WCOLS - shft, vzop p - i - 1) */
-	if( (o == PLUS || o == MINUS) && ISPTR(p->in.type) && (l->in.op == PLUS || l->in.op == MINUS ||
-			l->in.op == SUBSR && (l->in.left->in.op == NAME || l->in.left->in.op == UNARY MUL || l->in.left->in.op == REG)) &&
-			ISPTR(l->in.type) && ISPTR(l->in.left->in.type) && !ISPTR(l->in.right->in.type) && !ISPTR(r->in.type) ){
-		NODE *ptr = l->in.left;
-
-		x = l->in.op == SUBSR ? PLUS : l->in.op;
-		l->in.left = l->in.right;
-		l->in.right = r;
-		l->in.op = x == o ? PLUS : MINUS;
-		l->in.type = l->in.left->in.type;
-		l->fn.cdim = l->in.left->fn.cdim;
-		l->fn.csiz = l->in.left->fn.csiz;
-		p->in.left = ptr;
-		p->in.right = r = clocal( l );
-		p->in.op = o = x;
-		l = ptr;
-		}
-#endif
 
 	switch( o ){
 
@@ -91,20 +70,11 @@ clocal(p) NODE *p; {
 	case PCONV:
 		m = l->in.type;
 #ifdef SEG
-#ifdef OLD_D25
-		/* a cast of a long to a pointer stays a conversion (the code generator masks the address, OLD_D24) */
-		if( (m == CHAR || m == UCHAR || m == INT || m == UNSIGNED || m == SHORT || m == USHORT || m == LONG || m == ULONG) && l->in.op != ICON ){
-#else
 		if( (m == CHAR || m == UCHAR || m == INT || m == UNSIGNED || m == SHORT || m == USHORT) && l->in.op != ICON ){
-#endif
 			p->in.op = o = SCONV;
 			break;
 			}
-#ifdef OLD_D13
-		if( l->in.op == ICON ) l->tn.lval &= 0xff00ffffL;	/* vc: bit 31 of a segmented address constant stays */
-#else
 		if( l->in.op == ICON ) l->tn.lval &= 0x7f00ffffL;
-#endif
 		l->in.type = p->in.type;
 		l->fn.cdim = p->fn.cdim;
 		l->fn.csiz = p->fn.csiz;
@@ -243,12 +213,7 @@ clocal(p) NODE *p; {
 		l->in.op = FREE;
 		l = p->in.left = l->in.left;
 		r->in.type = l->in.type;
-#ifdef OLD_D8L
-		/* the old compilers: the compare keeps the char type, its value is sign extended (tcc, extsb) where it is used as an int */
-		p->in.type = l->in.type;
-#else
 		if( !logop( p->in.op ) ) p->in.type = l->in.type;
-#endif
 		}
 
 	return(p);

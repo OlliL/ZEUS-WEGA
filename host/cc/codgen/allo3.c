@@ -47,10 +47,6 @@ freeparm(int k)
 	register long t = tmpoff;
 
 	tmpoff += k << 4;
-#ifdef OLD_D14Q
-	if (tmpoff > maxoff)
-		maxoff = tmpoff;
-#endif
 	if (tmpoff > maxoff)
 		cerror("paroff exceeds parmax, %d, %ld", (int)tmpoff / SZCHAR, maxoff / SZCHAR);
 	return t;
@@ -187,48 +183,7 @@ rclass(int type, int reg)
 	return c;
 }
 
-#ifdef OLD_D2QF
-/* the word register r is busy once and its partner r + 1 is free */
-static int
-d2qfree(int r)
-{
-	register struct rs *n;
 
-	for (n = rsuse; n; n = n->next)
-		if (n->reg == r && n->cls == RCWORD)
-			break;
-	if (n == 0 || n->busy != 1)
-		return 0;
-	for (n = rsfree; n; n = n->next)
-		if (n->reg == r + 1 && n->cls == RCWORD)
-			return 1;
-	return 0;
-}
-#endif
-
-#if defined(OLD_D2O) || defined(OLD_D2MO)
-/* the odd word register r is busy once and its partner r - 1 is free, or idle and then given back */
-static int
-d2ofree(int r)
-{
-	register struct rs *n;
-
-	for (n = rsuse; n; n = n->next)
-		if (n->reg == r && n->cls == RCWORD)
-			break;
-	if (n == 0 || n->busy != 1)
-		return 0;
-	for (n = rsfree; n; n = n->next)
-		if (n->reg == r - 1 && n->cls == RCWORD)
-			return 1;
-	for (n = rsuse; n; n = n->next)
-		if (n->reg == r - 1 && n->cls == RCWORD && n->busy <= 0 && n->kind != RKTEMP) {
-			rsreturn(RCWORD, r - 1);
-			return 1;
-		}
-	return 0;
-}
-#endif
 
 /* a register for the result of p; cookie says what the caller wants */
 int
@@ -254,100 +209,7 @@ allocreg(NODE *p, int cookie)
 		cls = RCPAIR;
 	else
 		cls = rclass(p->in.type, want);
-#ifdef OLD_D2R
-	r = cls == RCWORD && (p->in.op == UNARY MUL || p->in.op == OREG) ? freereg(p, want, cookie) : -1;	/* a load through a pointer: its register */
-#ifdef OLD_D2V
-	if (r != -1 && want == -1 && r < R8 && !d2vfirst(r))
-		r = -1;		/* v0: only when no lighter register is free; r stays busy for the operand */
-#endif
-#ifdef OLD_D2D
-	if (r == -1 && cls == RCPAIR && want == -1 && (p->in.op == DIV || p->in.op == MOD || p->in.op == ASG DIV || p->in.op == ASG MOD)) {
-		register NODE *l = getlr(p, 'L');	/* a word operand in an odd register: its pair */
-
-		if (l->in.op == REG && (l->tn.rval & 1) && l->tn.rval < R8 && szty(l->in.type) == 1) {
-			rfree(l->tn.rval, l->in.type);
-			r = getreg(RCPAIR, l->tn.rval - 1, RJAM, p->in.sname);
-			if (r != l->tn.rval - 1) {
-				if (r != -1)
-					rfree(r, p->in.type);
-				r = -1;
-				getreg(RCWORD, l->tn.rval, RJAM, l->in.sname);
-			}
-		}
-	}
-#endif
-#ifdef OLD_D2N
-	if (r == -1 && cls == RCWORD && (p->in.op == NAME || (p->in.op == OREG && p->tn.rval == FP)))
-		r = getreg(cls, want, RJAM, (struct sym *)0);	/* v0: a loaded name is not remembered */
-#endif
-#ifdef OLD_D2C
-	if (r == -1 && p->in.op == REG)
-		r = getreg(cls, want, RJAM, (struct sym *)0);	/* v0: the copy of a name in a register holds no name */
-#endif
-#ifdef OLD_D2X
-	if (r == -1 && cls == RCPAIR && want == -1 && optype(p->in.op) == BITYPE && p->in.op != LS && p->in.op != RS &&
-	    p->in.op != ASG LS && p->in.op != ASG RS && p->in.left->in.op == REG && szty(p->in.left->in.type) == 2)
-		r = freereg(p, want, cookie);	/* v0: a long result into the pair of its left operand */
-#endif
-#ifdef OLD_D2M
-	if (r == -1 && cls == RCPAIR && want == -1 && p->in.op == MUL && p->in.left->in.op == REG &&
-	    szty(p->in.left->in.type) == 1 && p->in.left->tn.rval < R8 && !(p->in.left->tn.rval & 1) && d2qfree(p->in.left->tn.rval)) {
-		rfree(p->in.left->tn.rval, INT);	/* v0: a word multiplied in the pair of its even register */
-		rsreturn(RCWORD, p->in.left->tn.rval);
-		r = getreg(RCPAIR, p->in.left->tn.rval, 0, p->in.sname);
-		if (r == -1)
-			rbusy(p->in.left->tn.rval, 4, p->in.left->in.sname, p->in.left->tn.lval);
-	}
-#ifdef OLD_D2MO
-	/* an odd one in the pair below it when the even half is free or idle */
-	if (r == -1 && cls == RCPAIR && want == -1 && p->in.op == MUL && p->in.left->in.op == REG &&
-	    szty(p->in.left->in.type) == 1 && p->in.left->tn.rval < R8 && (p->in.left->tn.rval & 1) && d2ofree(p->in.left->tn.rval)) {
-		rfree(p->in.left->tn.rval, INT);
-		rsreturn(RCWORD, p->in.left->tn.rval);
-		r = getreg(RCPAIR, p->in.left->tn.rval - 1, 0, p->in.sname);
-		if (r == -1)
-			rbusy(p->in.left->tn.rval, 4, p->in.left->in.sname, p->in.left->tn.lval);
-	}
-#endif
-#endif
-#ifdef OLD_D2Q
-	if (r == -1 && cls == RCPAIR && (p->in.op == UNARY MUL || p->in.op == OREG)) {
-		register NODE *q = getlr(p, 'L');	/* a long through a pointer: the pair of its even register */
-
-		if (q->in.op == UNARY MUL)
-			q = q->in.left;
-#ifdef OLD_D2QO
-		/* v0p: also when an odd word register is wanted (the low half of the value, an argument) */
-		if ((q->in.op == OREG || q->in.op == REG) && q->tn.rval < R8 && !(q->tn.rval & 1) &&
-		    (want == -1 || want == q->tn.rval || (want >= 0 && want < R8 && (want & 1))) && d2qfree(q->tn.rval)) {
-#else
-		if ((q->in.op == OREG || q->in.op == REG) && q->tn.rval < R8 && !(q->tn.rval & 1) && (want == -1 || want == q->tn.rval) &&
-		    d2qfree(q->tn.rval)) {
-#endif
-			rfree(q->tn.rval, INT);
-			rsreturn(RCWORD, q->tn.rval);		/* merged with its free partner */
-			r = getreg(RCPAIR, q->tn.rval, 0, p->in.sname);
-			if (r == -1)
-				rbusy(q->tn.rval, 4, q->in.sname, q->tn.lval);
-		}
-#ifdef OLD_D2O
-		/* v0p: an odd address register takes its pair too when the even half is free or idle */
-		else if ((q->in.op == OREG || q->in.op == REG) && q->tn.rval < R8 && (q->tn.rval & 1) &&
-		    (want == -1 || want == q->tn.rval - 1) && d2ofree(q->tn.rval)) {
-			rfree(q->tn.rval, INT);
-			rsreturn(RCWORD, q->tn.rval);
-			r = getreg(RCPAIR, q->tn.rval - 1, 0, p->in.sname);
-			if (r == -1)
-				rbusy(q->tn.rval, 4, q->in.sname, q->tn.lval);
-		}
-#endif
-	}
-#endif
-	if (r == -1)
-		r = getreg(cls, want, RJAM, p->in.sname);
-#else
 	r = getreg(cls, want, RJAM, p->in.sname);
-#endif
 	if (r == -1) {
 		r = freereg(p, want, cookie);
 		if (r == -1)

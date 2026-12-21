@@ -53,8 +53,7 @@ model)
 	chmod +x $RECON_TMP/ccv0pw
 	case $prog in spopt) dir=popt ;; scparse) dir=cparse ;; scodgen) dir=codgen ;; *) dir=$prog ;; esac
 	cd $REPO/old/cc/$dir || exit 1
-	make -s -C $REPO/host/cas casold
-	RECON_PROG=$prog CAS=${CAS:-$REPO/host/cas/casold} CCHOST=$RECON_TMP/ccv0pw python3 $HERE/d12model.py -q 2>&1 | tail -2
+	RECON_PROG=$prog CAS=${CAS:-$REPO/host/tools/cas_old.sh} CCHOST=$RECON_TMP/ccv0pw python3 $HERE/d12model.py -q 2>&1 | tail -2
 	RECON_PROG=$prog python3 $HERE/strictcmp.py > $RECON_TMP/oldcc_model_$prog.txt 2>&1
 	[ "$prog" = cparse ] && cp $RECON_TMP/oldcc_model_$prog.txt $RECON_TMP/oldcc_model.txt
 	tail -1 $RECON_TMP/oldcc_model_$prog.txt

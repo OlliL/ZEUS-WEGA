@@ -13,7 +13,6 @@
 #include "../mip/manifest"
 #define UDECREF(x)	((((unsigned)(x) >> TSHIFT) & ~BTMASK) | ((x) & BTMASK))	/* DECREF of manifest shifts an int arithmetically (wrt3 fbegin); most of codgen shifts unsigned */
 #include "../mip/rdr.h"
-#include "oldcc.h"
 
 #define FOREFF	01
 #define INAREG	02

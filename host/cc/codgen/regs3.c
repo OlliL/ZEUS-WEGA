@@ -73,9 +73,6 @@ static char sccsid[] __attribute__((unused)) = "@[$]regs3.c\t2.5  10/06/83 10:55
 	rmode = m; \
 	rlmode = l
 
-#ifdef OLD_D3P
-#define D3PWORD(t)	((t) == INT || (t) == UNSIGNED || ISPTR(t))
-#endif
 
 static void rnassign(NODE *p1, NODE *p2);
 static void rnnullp(NODE *p);
@@ -225,9 +222,6 @@ fixfld(NODE *p)
 {
 	register NODE *a, *m;
 	register int ismember;
-#if defined(OLD_D5S) || defined(OLD_D5G)
-	int subsr = p->in.op == SUBSR;
-#endif
 
 	if (p->in.op == FLD) {
 		m = p->in.left;
@@ -238,53 +232,6 @@ fixfld(NODE *p)
 		m = a->in.left;
 		ismember = 0;
 	}
-#ifdef OLD_D5S
-	/* v0: an element of a local array is (index + offset) + fp, the frame pointer added last */
-	if (subsr && a->in.op == PLUS && a->in.left->in.op == REG && a->in.left->tn.rval == FP && a->in.right->in.op == ICON &&
-	    p->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = p->in.right;
-		a->in.type = p->in.right->in.type;
-		p->in.left = a;
-		p->in.right = m;
-		return;
-	}
-#endif
-#if defined(OLD_D5S) && !defined(OLD_D3KC)
-	/* v0: so also an element of an array that is a member: (index + offset) + the rest, which comes last */
-	if (subsr && a->in.op == PLUS && a->in.right->in.op == ICON && !a->in.right->in.sname && p->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = p->in.right;
-		a->in.type = p->in.right->in.type;
-		p->in.left = m;
-		p->in.right = a;
-		return;
-	}
-#endif
-#if defined(OLD_D5S) && !defined(OLD_D3KC)
-	/* v0: a member of an element of a global array: (index*size + member + index) + address, the address last */
-	if (subsr && a->in.op == PLUS && a->in.left->in.op == UNARY AND && a->in.right->in.op == PLUS && p->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = a->in.right;
-		a->in.right = p->in.right;
-		a->in.type = p->in.right->in.type;
-		p->in.left = a;
-		p->in.right = m;
-		return;
-	}
-#endif
-#ifdef OLD_D5G
-	/* v0p: an element of a global array of arrays is (index + index) + address, the address added last */
-	if (subsr && a->in.op == PLUS && (a->in.left->in.op == UNARY AND || (a->in.left->in.op == ICON && a->in.left->in.sname)) &&
-	    p->in.right->in.op != ICON) {
-		m = a->in.left;
-		a->in.left = p->in.right;
-		a->in.type = p->in.right->in.type;
-		p->in.left = a;
-		p->in.right = m;
-		return;
-	}
-#endif
 	if (p->in.op != FLD && a->in.op != UNARY AND)
 		return;
 	if (m->in.op != NAME || m->tn.rval < 0 || (SFISGLOBAL(m->in.sname->sflags)) != 0)
@@ -301,27 +248,6 @@ fixfld(NODE *p)
 		p->in.left = m;
 }
 
-#ifdef OLD_D23
-/* a member or an index 0 adds nothing: p + 0 is p */
-static int
-d23drop(NODE *p)
-{
-	register NODE *r, *n;
-	int t;
-
-	n = p->in.right;
-	if ((p->in.op != PLUS && p->in.op != STREF) || n->in.op != ICON || n->in.sname != 0 || n->tn.lval != 0)
-		return 0;
-	t = p->in.type;
-	r = p->in.left;
-	n->in.op = FREE;
-	ncopy(p, r);
-	p->in.type = t;
-	r->in.op = FREE;
-	return 1;
-}
-
-#endif
 /* a callback of the walk before the code is generated: members and addresses of names */
 void
 mapregs(NODE *p)
@@ -331,9 +257,6 @@ mapregs(NODE *p)
 	switch (p->in.op) {
 	case SUBSR:
 		fixfld(p);
-#ifdef OLD_D23
-		d23drop(p);
-#endif
 		break;
 	case STREF:
 		fixfld(p);
@@ -347,24 +270,6 @@ mapregs(NODE *p)
 			n->in.sname = 0;
 			n->in.type = INT;
 		}
-#ifdef OLD_D5T
-		/* an element of a local array (OLD_D5S), its member: the member goes to the offset, fp stays last */
-		r = p->in.left;
-		if (r->in.op == PLUS && r->in.right->in.op == REG && r->in.right->tn.rval == FP && r->in.left->in.op == PLUS &&
-		    r->in.left->in.right->in.op == ICON && n->in.op == ICON && n->in.sname == 0) {
-			r->in.left->in.right->tn.lval += n->tn.lval;
-			n->in.op = FREE;
-			p->in.op = PLUS;
-			p->in.left = r->in.left;
-			p->in.right = r->in.right;
-			r->in.op = FREE;
-			break;
-		}
-#endif
-#ifdef OLD_D23
-		if (d23drop(p))
-			break;
-#endif
 		n = foldadd(p);
 		if (n != p) {
 			p->in.type = n->in.type;
@@ -430,14 +335,6 @@ rfreeall(int flag)
 		next = n->next;
 		if (n->busy > 0 || n->kind == RKTEMP)
 			continue;
-#ifdef OLD_D3K
-#ifdef OLD_D3KC
-		if (flag == 2 && n->cls == RCWORD && n->sym && n->sym->sclass == PARAM)
-#else
-		if (flag == 2 && n->cls <= RCPAIR && n->sym && n->sym->sclass == PARAM)
-#endif
-			continue;
-#endif
 		if (n->sym == 0 || flag != 0)
 			rsreturn(n->cls, n->reg);
 	}
@@ -669,20 +566,6 @@ nxwork(NODE *p, int nx)
 	}
 }
 
-#ifdef OLD_D2C
-/* the register no longer holds its symbol (the tree has taken it over) */
-void
-symdrop(int reg)
-{
-	register struct rs *n;
-
-	for (n = rsuse; n; n = n->next)
-		if (n->reg == reg) {
-			n->off = 0;
-			n->sym = 0;
-		}
-}
-#endif
 
 /* the register that holds the symbol (and offset), marked busy; -1 if none */
 int
@@ -730,18 +613,10 @@ regforsym(int reg, struct sym *s, int type, long off)
 	}
 	if (s == fpsym1 || s == fpsym2)
 		return symreg(s, off, type);
-#ifdef OLD_D3P
-	/* v0: also under a cast between int, unsigned and pointers (the word types) */
-	if (type != (int)s->stype && !(D3PWORD(type) && D3PWORD(s->stype)))
-		return -1;
-#else
 	if (type != (int)s->stype)
 		return -1;
-#endif
-#ifndef OLD_D3P
 	if (reg != -1 && reg != s->sbyte5)
 		return -1;	/* (OLD_D3P: the register that holds it also when another one is wanted, a copy follows) */
-#endif
 	return symreg(s, 0L, type);
 }
 

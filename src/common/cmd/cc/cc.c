@@ -52,150 +52,13 @@ static int	intign, quitign, hupign, termign;
 static int	unused1, nfiles;
 char	*fname = "basic";
 char	*cpp		= "/lib/cpp";
-#ifdef OLD_V0Z
-/* ccv0z (v0z/Makefile): v0 with the code generator of the Zilog programs (1981) in /lib/v0z */
-char	*cparse		= "/lib/v0/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v0z/codgen";
-char	*popt		= "/lib/v0/popt";
-#else
-#ifdef OLD_V0A
-/* ccv0a (v0a/Makefile): v0 with the code generator of ex (10/82) in /lib/v0a */
-char	*cparse		= "/lib/v0/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v0a/codgen";
-char	*popt		= "/lib/v0/popt";
-#else
-#ifdef OLD_V0P
-/* ccv0p (v0p/Makefile): the passes of the old compiler v0p are in /lib/v0p */
-char	*cparse		= "/lib/v0p/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v0p/codgen";
-char	*popt		= "/lib/v0p/popt";
-#else
-#ifdef OLD_V0
-/* ccv0 (v0/Makefile): the passes of the old compiler v0 are in /lib/v0 */
-char	*cparse		= "/lib/v0/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v0/codgen";
-char	*popt		= "/lib/v0/popt";
-#else
-#ifdef OLD_V1C
-/* ccv1c, sccv1c (v1c/Makefile): v1 with the code generator of libcisam (old/OLDCC.md, v1c) */
-char	*cparse		= SEG("/lib/v1/cparse", "/lib/v1/scparse");
-char	*gopt		= "/lib/gopt";
-char	*codgen		= SEG("/lib/v1c/codgen", "/lib/v1c/scodgen");
-char	*popt		= SEG("/lib/v1/popt", "/lib/v1/spopt");
-#else
-#ifdef OLD_V1J
-/* ccv1j: the compiler of dd (12/06/82), the acct programs of 01/04/83 and libc modules of the time: v1 cparse, its own code
-   generator and its own popt (without the switches of v1, OLD_D20 and OLD_D52) */
-char	*cparse		= "/lib/v1/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v1j/codgen";
-char	*popt		= "/lib/v1j/popt";
-#else
-#ifdef OLD_V1L
-/* ccv1l: the compiler of lex (01/14/83) and of the users of the former v1q: D14Q, D3, D14L as v1j, with a return temporary, D67, D3O, D67S (old/OLDCC.md, v1l) */
-char	*cparse		= "/lib/v1/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v1l/codgen";
-char	*popt		= "/lib/v1j/popt";
-#else
-#ifdef OLD_V1M
-/* ccv1m: the passes of v1 with the cparse of v1m (vm with OLD_D82, OLD_D83): nroff (07/08/83) (old/OLDCC.md, v1m) */
-char	*cparse		= "/lib/v1m/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v1/codgen";
-char	*popt		= "/lib/v1/popt";
-#else
-#ifdef OLD_V1P
-/* ccv1p: the passes of v1 with the popt of v1j (without OLD_D20, OLD_D52): prs (01/26/83), error (02/04/83), bcheck,
-   objsu (03/83), lint1 and lint2 (05/10/83); libl (02/11/83) and ld (06/27/83) need the popt of v1:
-   no date line (old/OLDCC.md, v1p) */
-char	*cparse		= "/lib/v1/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/v1/codgen";
-char	*popt		= "/lib/v1j/popt";
-#else
-#ifdef OLD_V1
-/* ccv1 (v1/Makefile): the passes of the old compiler v1 are in /lib/v1 */
-char	*cparse		= SEG("/lib/v1/cparse", "/lib/v1/scparse");
-char	*gopt		= "/lib/gopt";
-char	*codgen		= SEG("/lib/v1/codgen", "/lib/v1/scodgen");
-char	*popt		= SEG("/lib/v1/popt", "/lib/v1/spopt");
-#else
-#ifdef OLD_VC
-/* sccvc (segvc/Makefile): the passes of cas are in /lib/vc (spopt: shipped with OLD_D13) */
-char	*cparse		= "/lib/vc/scparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/vc/scodgen";
-char	*popt		= "/lib/vc/spopt";
-#else
-#ifdef OLD_VK
-/* sccvk (segvk/Makefile): the passes of the kernel objects are in /lib/vk (spopt: shipped with OLD_D29) */
-char	*cparse		= "/lib/vk/scparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/vk/scodgen";
-char	*popt		= "/lib/vk/spopt";
-#else
-#ifdef OLD_VZ
-/* ccvz (nonsegvz): the shipped passes with the cparse of local (02/84) in /lib/vz (OLD_D12B) */
-char	*cparse		= "/lib/vz/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/codgen";
-char	*popt		= "/lib/popt";
-#else
-#ifdef OLD_VQ
-/* ccvq (nonsegvq): the shipped passes with the codgen of the spooler programs (dqueuer, nq, xq, lpr) in /lib/vq (OLD_D65) */
-char	*cparse		= "/lib/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/vq/codgen";
-char	*popt		= "/lib/popt";
-#else
-#ifdef OLD_VM
-/* ccvm (nonsegvm): the shipped passes with the cparse of the programs of 11/18/83 in /lib/vm (OLD_D1S) */
-char	*cparse		= "/lib/vm/cparse";
-char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/codgen";
-char	*popt		= "/lib/popt";
-#else
-#ifdef OLD_VL
-/* ccvl, sccvl (nonsegvl, segvl): the shipped passes with the code generator of libc.a and slibc.a in /lib/vl
-   (and the cparse of the time: that of vm, OLD_D1S; scparse: OLD_D25 and OLD_D1S) */
-char	*cparse		= SEG("/lib/vm/cparse", "/lib/vl/scparse");
-char	*gopt		= "/lib/gopt";
-char	*codgen		= SEG("/lib/vl/codgen", "/lib/vl/scodgen");
-char	*popt		= SEG("/lib/popt", "/lib/spopt");
-#else
 #define SHIPDRV		/* cc, scc: the shipped drivers, not one of the old compilers */
 char	*cparse		= SEG("/lib/cparse", "/lib/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/codgen", "/lib/scodgen");
 char	*popt		= SEG("/lib/popt", "/lib/spopt");
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
 char	*clist		= "/lib/clist";
-#if defined(OLD_V0) || defined(OLD_V0P) || defined(OLD_VC)
-/* v0, v0p and sccvc: the assembler with the early jump optimization (../cas/old) */
-char	*cas		= "/lib/old/cas";
-#else
 char	*cas		= "/bin/cas";
-#endif
 char	*ld		= SEG("/bin/ld", "/bin/sld");
 char	*fpf		= "/z/bin/lib/fpf";
 char	*fpe		= SEG("/z/bin/lib/fpe.o", "/z/bin/lib/sfpe.o");
@@ -736,12 +599,7 @@ char	*f;
 		*lastchar(t_p) = 'i';
 	}
 	dbg("CPP.");
-#ifdef OLD_VC
-	/* sccvc: SCCVC tells a source that the old scc of cas compiles it (cas.h, TABADDR) */
-	sprintf(cmd, "%s -DNULL=0L -DSCCVC %s %s  %s %s", cpp, cppflags, cppbuf, cfile, t_p);
-#else
 	sprintf(cmd, SEG("%s %s %s  %s %s", "%s -DNULL=0L %s %s  %s %s"), cpp, cppflags, cppbuf, cfile, t_p);
-#endif
 	if (callsys(cmd) != 0)
 		goto err;
 	if (Pflag)

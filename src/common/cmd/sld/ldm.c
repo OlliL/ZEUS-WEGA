@@ -424,13 +424,6 @@ int *res;
 		(*p)++;
 		return 0;
 	}
-#ifdef OLD_SLDS
-	/* the old sld (sldo, /lib/gopt): a stack segment of -Ms without contents gets no table entry, _stkseg names it */
-	if (reslist[x].res == 0x0bb8) {
-		(*p)++;
-		return 0;
-	}
-#endif
 	q = table32_entry(np2seg);
 	if (np2seg++ > 0x100)
 		error(2, "pass2 segment table overflow");
@@ -442,9 +435,6 @@ int *res;
 	*res = alloc_segment(q, p, 0, 0x72, &lcl);
 }
 
-#ifdef OLD_SLDP
-struct p2seg *sldpseg;	/* the segment a bss block did not fit behind (ins_block) */
-#endif
 
 /* lay_out: assign the segments and addresses of all sections (the big layout routine) (0x4a16..0x5a2c of /bin/sld) */
 int lay_out()
@@ -507,19 +497,6 @@ int lay_out()
 			}
 		}
 	}
-#ifdef OLD_SLDP
-	if (sldpseg && !rflag) {
-		delta = sldpseg->s_code + sldpseg->s_data + sldpseg->s_bss;
-		if ((unsigned)delta > 0xff00)
-			delta += 2;
-		delta &= 0xff;
-		if (delta) {
-			delta = 0x100 - delta;
-			bsize += delta;
-			sldpseg->s_bss += delta;
-		}
-	}
-#endif
 	if (stksegn >= 0 && stksegn < 128) {
 		l1 = (struct p2seg *)0x7f00ffff;
 		l2 = (struct p2seg *)0x7f00ffff;
@@ -790,9 +767,6 @@ int idx;
 	register struct p1seg *b;
 	int prev;
 	int tmp;
-#ifdef OLD_SLDP
-	struct p2seg *sp = 0;
-#endif
 
 	if (blk > -1) {
 		while (blk != -1) {
@@ -823,9 +797,6 @@ int idx;
 				}
 				break;
 			}
-#ifdef OLD_SLDP
-			sp = s;
-#endif
 			if (size <= 0xfffe - (s->s_code + s->s_data + s->s_bss)) {
 				switch (kind) {
 				case 2:
@@ -873,19 +844,10 @@ int idx;
 		while (blk > -1) {
 			s = (b = get_block(blk))->ndata;
 			blk = b->datnext;
-#ifdef OLD_SLDP
-			sp = s;
-#endif
 			if (size <= 0xfffe - (s->s_code + s->s_data + s->s_bss))
 				goto gotblk;
 		}
 	}
-#ifdef OLD_SLDP
-	/* the old sld of yacc (06/83): a bss block that does not fit behind the last segment marks that segment, which
-	   lay_out pads to 256 when all blocks are placed */
-	if (kind == 4 && sp)
-		sldpseg = sp;
-#endif
 	if (np2seg < 0x100) {
 		np2new++;
 		switch (kind) {

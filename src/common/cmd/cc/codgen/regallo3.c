@@ -30,31 +30,10 @@ static char rcname[][8] = {
 
 /* the order of the word registers when a node is put on the free list: r1 .. r7, then r0 */
 
-#ifdef OLD_D2PT
-#define D2PK(t)	1		/* v0p: OLD_D2P takes the registers of a TEMP too (the value of a switch) */
-#else
 #define D2PK(t)	((t)->kind != RKTEMP)
-#endif
-#ifdef OLD_D3KC
-#define D2PN(t)	1
-#else
 #define D2PN(t)	(!((t)->sym && (t)->sym->sclass == PARAM && (t)->reg >= 4))	/* v0, vc: not the words of a parameter in r4..r7 (gopt testbit) */
-#endif
 
-#ifdef OLD_D2L
-#define D2VARS
-#endif
-#ifdef OLD_D2LP
-#define D2LPN(t)	(!((t)->sym && (t)->sym->sclass == PARAM))	/* v0: OLD_D2L does not take a word that holds a parameter (chkout wfprintf) */
-#else
 #define D2LPN(t)	1
-#endif
-#ifdef OLD_D2P
-#define D2VARS
-#endif
-#ifdef OLD_D2W6
-#define D2VARS
-#endif
 
 /* the other register of a pair */
 int
@@ -106,15 +85,6 @@ rsbuild()
 	if (rsfree)
 		rsrelease(rsfree);
 	n = rsfree = rspool;
-#ifdef OLD_D2W
-	for (r = R2; r <= R6; n = n->next, r += 2) {	/* the pairs in the order of rweight: rr2 rr0 rr4 rr6 */
-		n->cls = RCPAIR;
-		n->reg = r == R4 ? R0 : r == R6 ? R4 : r;
-	}
-	n->cls = RCPAIR;
-	n->reg = 6;
-	n = n->next;
-#else
 	for (r = R2; r <= R6; n = n->next, r += 2) {
 		n->cls = RCPAIR;
 		n->reg = r;
@@ -122,7 +92,6 @@ rsbuild()
 	n->cls = RCPAIR;
 	n->reg = 0;
 	n = n->next;
-#endif
 	for (r = F0; r <= F3; r++, last = n, n = n->next) {
 		n->cls = RCFLOAT;
 		n->reg = r;
@@ -203,21 +172,8 @@ newnode(n, k)
 	}
 }
 
-#ifdef OLD_D2W
-static int rweight[8] = { 3, 4, 2, 3, 4, 5, 6, 7 };	/* the old codgen v0: r0 is taken early (pairs rr2, rr0 first) */
-#else
 static int rweight[8] = { 8, 1, 2, 3, 4, 5, 6, 7 };
-#endif
 
-#ifdef OLD_D2S
-/* the weight of the register r (OLD_D2S) */
-int
-rweightof(r)
-	int r;
-{
-	return rweight[r];
-}
-#endif
 
 /*
  * Put the node n at its place in the free list again. mode 1: the node was just freed or changed, its
@@ -401,9 +357,6 @@ regjam(cls, reg, flag, sym)
 		if ((reg == -1 || reg == n->reg) && n->busy <= 0) {
 			n->sym = sym;
 			n->off = sym ? sym->soffset : 0;
-#ifdef OLD_D2FA
-			n->flags &= ~RSASG;	/* (not named by an assignment) */
-#endif
 			n->flags &= ~RSCONST;
 			n->kind = RKVAR;
 			n->busy = 1;
@@ -484,9 +437,6 @@ regjam(cls, reg, flag, sym)
 			n->busy = 1;
 			n->sym = sym;
 			n->off = sym ? sym->soffset : 0;
-#ifdef OLD_D2FA
-			n->flags &= ~RSASG;	/* (not named by an assignment) */
-#endif
 			n->flags &= ~RSCONST;
 			n->kind = RKVAR;
 			return n->reg;
@@ -518,47 +468,12 @@ fail:
 	return -1;
 }
 
-#ifdef OLD_D2V
-/* v0: the word register reg (that of an address) weighs no more than the one getreg(RCWORD, -1) would take */
-int
-d2vfirst(reg)
-	int reg;
-{
-	register struct rs *w, *t;
-	register int k;
-
-	for (w = rsfree; w && w->cls != RCWORD && w->cls != RCPAIR; w = w->next)
-		;
-	if (w && w->cls == RCWORD) {
-		for (t = w; t && t->cls != RCPAIR; t = t->next)
-			;
-#ifdef OLD_D2WS
-		/* the free mate of reg does not count: the value stays in reg (wsavescrn: ld r6,18(r6) beside a free r7) */
-		if (t && rweight[w->reg] > rweight[t->reg] && w->reg != (reg ^ 1))
-#else
-		if (t && rweight[w->reg] > rweight[t->reg])
-#endif
-			w = t;
-	}
-	k = w ? rweight[w->reg] : 100;
-	for (t = rsuse; t; t = t->next)
-		if (t->cls == RCWORD && t->busy <= 0 && t->reg != reg && rweight[t->reg] < k)
-			k = rweight[t->reg];
-	return rweight[reg] <= k;
-}
-#endif
 
 /*
  * Get a register of the class cls for the symbol sym (or a temporary when sym is 0); reg = -1: any.
  * flag RJAM: if no register is free, take one from the used list (regjam). Returns the register
  * number, or -1.
  */
-#ifdef OLD_D2WS
-int d2wsw;	/* set by gswitch (lcl3.c): the registers of a switch dispatch */
-#endif
-#ifdef OLD_D66
-int d66pair;	/* set by zzzcode ZS (local3.c) */
-#endif
 int
 getreg(cls, reg, flag, sym)
 	register int cls;
@@ -573,43 +488,7 @@ getreg(cls, reg, flag, sym)
 	struct rs *m;
 	struct rs *t;
 #endif
-#ifdef OLD_D2P
-	int k;
-#endif
 
-#ifdef OLD_D66
-	if (d66pair && cls == RCWORD && reg == -1) {	/* the base copied from r0 for a structure copy: the even half of the pair a pair request would take */
-		d66pair = 0;
-		for (n = rsfree; n && n->cls != RCPAIR; n = n->next)
-			;
-		if (n && n->reg < R8) {
-			reg = n->reg;
-			if (reg == R4)		/* OLD_D2W6 */
-				for (w = n; w && w->cls == RCPAIR; w = w->next)
-					if (w->reg == R6) {
-						reg = R6;
-						break;
-					}
-		}
-	}
-#endif
-#ifdef OLD_D67
-	if (cls == RCWORD && reg == -1) {	/* v1l: an idle word of r4 .. r7 that holds no name goes back first when its mate is
-						   free; the pair forms again (od cput: c &= 0377 in r2, not r6 beside the idle r7) */
-		register struct rs *t, *u;
-	d67:
-		for (t = rsuse; t; t = t->next)
-			if (t->cls == RCWORD && t->busy <= 0 && t->sym == 0 && t->reg >= R4 && t->reg < R8) {
-				for (u = rsfree; u; u = u->next)
-					if (u->cls == RCWORD && u->reg == (t->reg ^ 1))
-						break;
-				if (u) {
-					rsreturn(RCWORD, t->reg);
-					goto d67;
-				}
-			}
-	}
-#endif
 	switch (cls) {				/* register variables: the register is named */
 	case RCVBYTE:
 	case RCVWORD:
@@ -623,15 +502,9 @@ getreg(cls, reg, flag, sym)
 				return n->reg;
 			}
 			if (n->busy <= 0) {
-#if defined(OLD_D2L) || defined(OLD_D2P)
-			blk:
-#endif
 				n->flags &= ~RSCONST;
 				n->sym = sym;
 				n->off = sym ? sym->soffset : 0;
-#ifdef OLD_D2FA
-				n->flags &= ~RSASG;	/* (not named by an assignment) */
-#endif
 				n->kind = RKVAR;
 				n->busy = 1;
 				return n->reg;
@@ -649,124 +522,6 @@ getreg(cls, reg, flag, sym)
 		n->busy = 1;
 		return n->reg;
 	}
-#ifdef OLD_D2L
-	if (cls == RCFLOAT && reg == -1) {	/* v0: an idle float register that holds a name is free when its number is lower (vc: gopt constfold) */
-		for (w = rsfree; w && w->cls != RCFLOAT; w = w->next)
-			;
-		m = 0;
-		for (t = rsuse; t; t = t->next)
-			if (t->cls == RCFLOAT && t->busy <= 0 && t->kind != RKTEMP && (w == 0 || t->reg < w->reg) && (m == 0 || t->reg < m->reg))
-				m = t;
-		if (m) {
-			n = m;
-			goto blk;
-		}
-	}
-	if (cls == RCWORD && reg == -1) {	/* v0: an idle word that holds a name is free when it weighs less */
-		for (w = rsfree; w && w->cls != RCWORD && w->cls != RCPAIR; w = w->next)
-			;
-#ifdef OLD_D2F
-		if (w && w->cls == RCWORD) {		/* the word getreg would take: the first free word or the first pair */
-			for (t = w; t && t->cls != RCPAIR; t = t->next)
-				;
-			if (t && rweight[w->reg] > rweight[t->reg])
-				w = t;
-		}
-#endif
-		m = 0;
-		for (t = rsuse; t; t = t->next)
-#ifdef OLD_D2T
-			/* v0: also the register of a TEMP (the value of a switch, needed again only behind a jump) */
-#ifdef OLD_D2G
-			if (t->cls == RCWORD && t->busy <= 0 && (w == 0 || rweight[t->reg] < rweight[w->reg] || (rweight[t->reg] == rweight[w->reg] && t->reg != 0)) &&
-#else
-			if (t->cls == RCWORD && t->busy <= 0 && (w == 0 || rweight[t->reg] < rweight[w->reg]) &&
-#endif
-#else
-			if (t->cls == RCWORD && t->busy <= 0 && t->kind != RKTEMP && (w == 0 || rweight[t->reg] < rweight[w->reg]) &&
-#endif
-			    (m == 0 || rweight[t->reg] < rweight[m->reg]) && D2LPN(t))
-				m = t;
-#ifdef OLD_D2P
-		for (t = rsuse; t; t = t->next)		/* an idle pair lighter than both: given back, it is split */
-#ifdef OLD_D3KC
-			if (t->cls == RCPAIR && t->reg < R8 && t->busy <= 0 && t->kind != RKTEMP &&
-#else
-			/* not a pair that holds a parameter, as below (vc: gopt pr) */
-			if (t->cls == RCPAIR && t->reg < R8 && t->busy <= 0 && t->kind != RKTEMP && !(t->sym && t->sym->sclass == PARAM) &&
-#endif
-			    (w == 0 || rweight[t->reg] < rweight[w->reg]) && (m == 0 || rweight[t->reg] < rweight[m->reg])) {
-				rsreturn(RCPAIR, t->reg);
-				return getreg(cls, reg, flag, sym);
-			}
-#endif
-		if (m) {
-			n = m;
-			goto blk;	/* name it as a register variable is named */
-		}
-	}
-#endif
-#ifdef OLD_D2P
-	if (cls == RCPAIR && reg == -1) {	/* v0: an idle pair that holds a name is free when it weighs less (OLD_D2L for pairs); only rr0, rr2 */
-		for (w = rsfree; w && w->cls != RCPAIR; w = w->next)
-			;
-		/* two idle words of a pair: given back, they merge; segmented the words of a parameter only when no pair is free
-		   (gopt mkconstopnd: the copy of the parameter p goes to the free rr0 first, `ldl rr0,rr6`, and the second one,
-		   rr0 being no base, to the parameters in r2/r3) */
-		for (t = rsuse; t; t = t->next)
-			if (t->cls == RCWORD && !(t->reg & 1) && t->reg < R8 && t->busy <= 0 && D2PK(t) && D2PN(t) &&
-			    (w == 0 || rweight[t->reg] < rweight[w->reg]
-#ifdef SEG
-			    && !(t->sym && t->sym->sclass == PARAM)
-#endif
-			    )) {
-				for (m = rsuse; m; m = m->next)
-					if (m->cls == RCWORD && m->reg == t->reg + 1 && m->busy <= 0 && D2PK(m) && D2PN(m))
-						break;
-				if (m == 0) {
-					for (m = rsfree; m; m = m->next)
-						if (m->cls == RCWORD && m->reg == t->reg + 1)
-							break;
-					if (m == 0)
-						continue;
-					k = t->reg;
-					rsreturn(RCWORD, k);
-				} else {
-					k = t->reg;
-					rsreturn(RCWORD, k);
-					rsreturn(RCWORD, k + 1);
-				}
-				return getreg(cls, reg, flag, sym);
-			}
-#ifdef OLD_D2PO
-		for (t = rsuse; t; t = t->next)		/* an idle odd word whose even half is free: given back */
-			/* not a word that holds a parameter (cas symtype) */
-			if (t->cls == RCWORD && (t->reg & 1) && t->reg < R8 && t->busy <= 0 && D2PK(t) && !(t->sym && t->sym->sclass == PARAM) &&
-			    (w == 0 || rweight[t->reg - 1] < rweight[w->reg])) {
-				for (m = rsfree; m; m = m->next)
-					if (m->cls == RCWORD && m->reg == t->reg - 1)
-						break;
-				if (m == 0)
-					continue;
-				rsreturn(RCWORD, t->reg);
-				return getreg(cls, reg, flag, sym);
-			}
-#endif
-		m = 0;
-		for (t = rsuse; t; t = t->next)
-#ifdef OLD_D3KC
-			if (t->cls == RCPAIR && t->busy <= 0 && D2PK(t) && (w == 0 || rweight[t->reg] < rweight[w->reg]) && t->reg < R4 &&
-#else
-			if (t->cls == RCPAIR && t->busy <= 0 && D2PK(t) && !(t->sym && t->sym->sclass == PARAM) && (w == 0 || rweight[t->reg] < rweight[w->reg]) && t->reg < R4 &&
-#endif
-			    (m == 0 || rweight[t->reg] < rweight[m->reg]))
-				m = t;
-		if (m) {
-			n = m;
-			goto blk;	/* name it as a register variable is named */
-		}
-	}
-#endif
 	for (prev = n = rsfree; n; prev = n, n = n->next) {	/* a free node of the class */
 		if (cls < n->cls)
 			break;
@@ -774,32 +529,9 @@ getreg(cls, reg, flag, sym)
 			continue;
 		if (reg != -1 && reg != n->reg)
 			continue;
-#ifdef OLD_D2F
-		if (cls == RCWORD && reg == -1) {	/* v0: a free word only when it weighs no more than the first free pair */
-			for (w = n; w && w->cls != RCPAIR; w = w->next)
-				;
-			if (w && rweight[n->reg] > rweight[w->reg])
-				break;
-		}
-#endif
-#ifdef OLD_D2W6
-		if (cls == RCPAIR && reg == -1 && n->reg == R4) {	/* v0p: a pair asked for: rr6 before rr4 */
-			for (m = n; m && m->cls == RCPAIR; prev = m, m = m->next)
-				if (m->reg == R6)
-					break;
-			if (m && m->cls == RCPAIR && m->reg == R6)
-				n = m;
-			else
-				for (prev = rsfree; prev != n && prev->next != n; prev = prev->next)
-					;
-		}
-#endif
 		n->flags &= ~RSCONST;
 		n->sym = sym;
 		n->off = sym ? sym->soffset : 0;
-#ifdef OLD_D2FA
-		n->flags &= ~RSASG;	/* (not named by an assignment) */
-#endif
 		n->kind = RKVAR;
 		w = rsuse;		/* take the free node n out of rsfree and put it on the front of rsuse */
 		rsuse = n;
@@ -868,17 +600,6 @@ getreg(cls, reg, flag, sym)
 					continue;
 				if (reg != -1 && !roverlap(cls, reg, n))
 					continue;
-#ifdef OLD_D2WS
-				if (reg == -1 && n->reg == R4 && !d2wsw) {	/* v0: a word splits rr6 before rr4 (not in a switch dispatch) */
-					register struct rs *q;
-
-					for (q = n->next; q; q = q->next)
-						if (q->cls == RCPAIR && q->reg == R6)
-							break;
-					if (q)
-						continue;
-				}
-#endif
 				w = newnode(n, RCWORD);
 				if (reg != -1 && reg != w->reg) {
 					n->reg--;
@@ -894,9 +615,6 @@ getreg(cls, reg, flag, sym)
 			n->flags &= ~RSCONST;
 			n->sym = sym;
 			n->off = sym ? sym->soffset : 0;
-#ifdef OLD_D2FA
-			n->flags &= ~RSASG;	/* (not named by an assignment) */
-#endif
 			n->kind = RKVAR;
 			w = rsuse;
 			rsuse = n;
@@ -905,32 +623,6 @@ getreg(cls, reg, flag, sym)
 			return n->reg;
 		}
 	}
-#ifdef OLD_D2PO
-	/* OLD_D2PO, the parameter words: no pair free: an idle odd word that holds a parameter and whose even half is free is given back
-	   when that pair weighs less than the idle pair regjam would take (setlbit: rr4 from r4 and the parameter i in r5,
-	   not rr6 of v; addquad keeps rr2) */
-	if (flag == RJAM && cls == RCPAIR && reg == -1) {
-		register struct rs *t, *m;
-
-		struct rs *j;
-
-		for (j = rsuse; j; j = j->next)		/* the pair regjam would take */
-			if (j->cls == RCPAIR && j->busy <= 0)
-				break;
-		for (t = rsuse; t; t = t->next)
-			if (t->cls == RCWORD && (t->reg & 1) && t->reg < R8 && t->busy <= 0 && t->sym && t->sym->sclass == PARAM) {
-				for (m = rsfree; m; m = m->next)
-					if (m->cls == RCWORD && m->reg == t->reg - 1)
-						break;
-				if (m == 0)
-					continue;
-				if (j && rweight[j->reg] <= rweight[t->reg - 1])
-					continue;	/* the idle pair weighs less (addquad: rr2 before rr6) */
-				rsreturn(RCWORD, t->reg);
-				return getreg(cls, reg, flag, sym);
-			}
-	}
-#endif
 	return flag == RJAM ? regjam(cls, reg, flag, sym) : -1;
 }
 
@@ -981,15 +673,6 @@ rsreturn(cls, reg)
 						b = a;
 						a = a->next;
 					}
-#ifdef OLD_D78
-				/* v0p: a float register goes back in the order of its number (prof: scale /= ... gives back f0, then f1;
-				   the next statement takes f0) */
-				if (cls == RCFLOAT)
-					while (a && cls == a->cls && reg > a->reg) {
-						b = a;
-						a = a->next;
-					}
-#endif
 				if (b == a) {
 					n->next = b;
 					rsfree = n;
@@ -1062,11 +745,6 @@ nullsyms(mode)
  * Free the nodes of rsuse that flag selects: 1 the variables of the classes up to 4 that are not
  * register variables (kind 6), 2 the nodes of the classes above 4, 3 all of them.
  */
-#ifdef OLD_D3K2
-int d3k2first();
-int d3k2dead;		/* the record in front of the label is a jump (d3klabel) */
-int d3k2ret;		/* that jump ends a return with a value (troff roman0) */
-#endif
 
 void
 rsfreeall(flag)
@@ -1084,22 +762,6 @@ rsfreeall(flag)
 			if (n->kind == RKTEMP)
 				continue;
 			goto ret;
-#ifdef OLD_D3K
-		case 4:			/* v0, at a label: as 1, but a parameter stays known in its register */
-			if (n->cls > RCFLOAT || n->kind == RKTEMP)
-				continue;
-			if (n->busy <= 0 && n->sym && n->sym->sclass == PARAM)
-				continue;
-			goto ret;
-#endif
-#ifdef OLD_D3K2
-		case 5:			/* v0 OLD_D3K2, at a label: as 4, but only the first two parameters (all behind a jump) */
-			if (n->cls > RCFLOAT || n->kind == RKTEMP)
-				continue;
-			if (n->busy <= 0 && n->sym && n->sym->sclass == PARAM && (d3k2first(n->sym) || d3k2dead && !d3k2ret))
-				continue;
-			goto ret;
-#endif
 		case 2:
 			if (n->cls <= RCFLOAT)
 				continue;

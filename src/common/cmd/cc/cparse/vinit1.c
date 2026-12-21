@@ -154,9 +154,7 @@ getstr(){ /* decide if the string is external or an initializer, and get the con
 		l = getlab();
 		strflg = 0;
 		savestr( 0, l ); /* get the contents */
-#ifndef OLD_D12
 		if( curloc == STRNG && strhead && iclass != STATIC ) putstrs();
-#endif
 		locctr( oloc );
 		p = buildtree( STRING, NIL, NIL );
 		p->tn.rval = -l;
@@ -175,9 +173,6 @@ putstrs(){ /* the string literals of the function into the .D file (name is a gu
 	char *s;
 	int i;
 
-#ifdef OLD_D12
-	fprintf( dfile, "    .even\n" );
-#endif
 	strcur = strhead;
 	do {
 		fprintf( dfile, "L%d:\n", strcur->s_lab );
@@ -191,11 +186,7 @@ putstrs(){ /* the string literals of the function into the .D file (name is a gu
 			else fprintf( dfile, "," );
 			fprintf( dfile, "%%%x", *s & 0377 );
 			++i;
-#ifdef OLD_D83
-			} while( *s++ );	/* vm (nroff 07/83): a string ends at its first null byte ("\000\033" is "\0") */
-#else
 			} while( *s++ || i < strcur->s_len );
-#endif
 		fprintf( dfile, "\n" );
 		free( strcur->s_str );
 		free( strcur );
@@ -215,9 +206,7 @@ endinit(){
 	case AUTO:
 	case EXTERN:
 	case REGISTER:
-#ifndef OLD_D12
 		if( strhead ) putstrs();
-#endif
 		return;
 		}
 
@@ -260,9 +249,7 @@ endinit(){
 	else if( sectfull( 1, sz ) ) uerror( "section overflow, first dim size = %d", (int)dimtab[d] );
 #endif
 	else sectadd( 1, sz );
-#ifndef OLD_D12
 	if( strhead ) putstrs();
-#endif
 
 	}
 doinit( p ) register NODE *p; {

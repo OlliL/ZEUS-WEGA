@@ -36,10 +36,6 @@ int unused5 = 0;
 long baseoff = 0;
 long maxtemp = 0;
 
-#ifdef OLD_D3K
-static int d3kpend;		/* a label waits for its rsfreeall (main) */
-static int d3jdead;		/* v0p: the record before was an unconditional jump */
-#endif
 
 
 #define FREE_	100
@@ -182,25 +178,8 @@ reread:
 			(void)0;	/* the original does not test it */
 	}
 	for (; (c = getchar()) > 0; ) {
-#ifdef OLD_D3K
-		if (d3kpend) {		/* a label no jump has named: forgotten unless the function ends behind it */
-			if (c != '}')
-				rsfreeall(1);
-			d3kpend = 0;
-		}
-#endif
-#ifdef OLD_D3J
-		if (d3jdead && c != ']')
-			d3jdead--;	/* 1: the record before this one was a jump */
-#endif
 		switch (c) {
 		case '{':
-#ifdef OLD_D14Q
-			tmpoff = 0;
-#endif
-#ifdef OLD_D3K
-			d3kreset();
-#endif
 			init();
 			mkhash();
 			nlabsave = rdin(10);
@@ -218,9 +197,6 @@ reread:
 			SETOFF(parmax, ALSTACK);
 			SETOFF(maxoff, ALSTACK);
 			efcode();
-#ifdef OLD_D12K
-			d12kout(0);
-#endif
 			nlcheck();
 			allocinit((char *)symtab);
 			continue;
@@ -249,9 +225,7 @@ reread:
 			if (lflag)
 				lineout(lineno, ftitle);
 			paroff = baseoff;
-#ifndef OLD_D14Q
 			tmpoff = 0;
-#endif
 			p = eread();
 			p2compile(p);
 			continue;
@@ -260,12 +234,7 @@ reread:
 			deflab(temp);
 			nlcheck();
 			if (nparm <= 0)
-#ifdef OLD_D3K
-				if (!d3klabel(temp, d3jdead))
-					d3kpend = 1;
-#else
 				rsfreeall(1);
-#endif
 			if (rflag)
 				regreset(1);
 			continue;
@@ -273,9 +242,6 @@ reread:
 			temp = rdin(10);
 			branch(temp);
 			nlcheck();
-#ifdef OLD_D3J
-			d3jdead = 2;	/* (1 at the next record) */
-#endif
 			continue;
 		case 'F':
 			fcmd(rdin(10));
@@ -305,26 +271,6 @@ reread:
 			while ((ch = getchar()) != '\n')
 				;
 			continue;
-#ifdef OLD_D6T
-		case 'V':		/* v0: the values of a cpir switch, written right in front of its targets (the guess of OLDCC.md) */
-			while ((ch = getchar()) == ' ')
-				;
-			ungetc(ch, stdin);
-			rdin(10);
-			rdin(10);
-			n = rdin(10);
-#ifdef SEG
-			printf("\t.psec data\n");
-#endif
-			printf("\t.data\n");
-			printf("\t.even\n");
-			printf("L%d:\n", n);
-			while ((ch = getchar()) != '\n') {
-				ungetc(ch, stdin);
-				printf("\t.word\t%ld\n", rdin(10));
-			}
-			continue;
-#endif
 		case 'C':
 			while ((ch = getchar()) == ' ')
 				continue;
@@ -368,23 +314,6 @@ reread:
 	return nerrors;
 }
 
-#ifdef OLD_D4O
-/* the parameter list from its last element to its first */
-static void
-parmwalk(NODE *p)
-{
-	switch optype(p->in.op) {
-	case BITYPE:
-		parmwalk(p->in.right);
-		parmwalk(p->in.left);
-		return;
-	case UTYPE:
-		parmwalk(p->in.left);
-		return;
-	}
-	parminit(p);
-}
-#endif
 
 /* a statement of the intermediate file: a function head, a switch, or an expression tree */
 void
@@ -396,11 +325,7 @@ p2compile(NODE *p)
 	if (p->in.op == PROC) {
 		mapnm(p->in.left);
 		fbegin(p->in.left->in.sname);
-#ifdef OLD_D4O
-		parmwalk(p->in.right);	/* v0: the parameters in the order of the declaration (the list is reversed) */
-#else
 		fwalk(p->in.right, parminit, 0);	/* no third argument: the original passes only two, down is what r5 holds */
-#endif
 		tfree(p);
 		return;
 	}
@@ -462,22 +387,10 @@ delay(NODE *p)
 		default:
 			ret++;
 			sz = szty(p->in.type);
-#ifndef OLD_D1R
 			off = freetemp(sz) / SZCHAR;
-#endif
 		}
 	}
 	fwalk(p, mapnm_walk, 0);
-#if defined(OLD_D3K) && !defined(OLD_D3KC)
-	/* v0: a parameter the statement assigns to is not known in its register from its start on */
-	if (p->in.op == ASSIGN && p->in.left->in.op == NAME && p->in.left->in.sname && p->in.left->in.sname->sclass == PARAM) {
-		register struct rs *n;
-
-		for (n = rsuse; n; n = n->next)
-			if (n->sym == p->in.left->in.sname)
-				n->sym = 0;
-	}
-#endif
 	walkf(p, mapregs);
 	canon2(p);
 	/* look for visible COMOPS, and rewrite repeatedly */
@@ -488,9 +401,6 @@ delay(NODE *p)
 	deli = 0;
 	delay2(p);
 	codgen(p, FOREFF);	/* do what is left */
-#ifdef OLD_D1R
-	ret = 0;	/* no temporary for the value of a return: r2 stays taken while the delayed x++ runs */
-#endif
 	if (ret && deli) {
 		printf("/* delay */\n");
 		if (sz == 2) {
@@ -753,9 +663,6 @@ again:
 		cbranch(p1, -1, o);
 		p2->in.op = FREE;
 		p->in.op = FREE;
-#if defined(OLD_D3K) && !defined(OLD_D3KC)
-		rsfreeall(4);	/* v0: the idle registers go back behind the jump, the known parameters stay */
-#endif
 		return;
 	case COMOP:
 		codgen(p1, FOREFF);
@@ -766,35 +673,6 @@ again:
 		goto cleanup;
 	case QUEST:
 		cbranch(p1, -1, m = getlab());
-#ifdef OLD_D14Q
-		if (cookie == INTEMP && p->in.type != FLOAT && p->in.type != DOUBLE) {
-			long t = freeparm(szty(p->in.type)) / SZCHAR;
-
-			d14qarm(p2->in.left, t, p->in.type);
-			cbgen(0, m1 = getlab(), 'I');
-			deflab(m);
-			rfreeall(1);
-			d14qarm(p2->in.right, t, p->in.type);
-			deflab(m1);
-			p->in.op = OREG;
-			p->tn.rval = FP;
-			p->tn.lval = t;
-			p->in.sname = 0;
-			p->stn.stsize = 0;
-			p2->in.op = FREE;
-			goto cleanup;
-		}
-#endif
-#ifdef OLD_D3AW
-		/* v0p: the value goes to a register that holds a parameter: the parameter is forgotten */
-		if (p->in.rall & MUSTDO) {
-			register struct rs *n;
-
-			for (n = rsuse; n; n = n->next)
-				if (n->cls <= RCFLOAT && n->sym && n->sym->sclass == PARAM && n->reg == (p->in.rall & 0xff))
-					n->sym = 0;
-		}
-#endif
 		p2->in.left->in.rall = p->in.rall;
 		if (p2->in.type == DOUBLE || p2->in.type == FLOAT)
 			codgen(p2->in.left, INTBREG);
@@ -804,11 +682,7 @@ again:
 		reclaim(p2->in.left, RNULL, 0);
 		cbgen(0, m1 = getlab(), 'I');
 		deflab(m);
-#ifdef OLD_D3K
-		rfreeall(2);	/* v0: a parameter stays known in its register */
-#else
 		rfreeall(1);
-#endif
 		if (p2->in.type == DOUBLE || p2->in.type == FLOAT)
 			codgen(p2->in.right, INTBREG);
 		else
@@ -821,35 +695,9 @@ again:
 		tfree(p2->in.right);
 		p2->in.op = FREE;
 		goto cleanup;
-#ifdef OLD_D14Q
-	case ANDAND:
-		if (cookie == INTEMP) {
-			long t = freeparm(1) / SZCHAR;
-
-			d14qarm(p1, t, 4);
-			if (t)
-				printf("\ttest\t%ld(fp)\n", t);
-			else
-				printf("\ttest\t@fp\n");
-			printf("\tjpr\teq,L%d\n", m = getlab());
-			d14qarm(p2, t, 4);
-			deflab(m);
-			rfreeall(1);
-			p->in.op = OREG;
-			p->tn.rval = FP;
-			p->tn.lval = t;
-			p->in.sname = 0;
-			p->stn.stsize = 0;
-			p->in.type = INT;
-			goto cleanup;
-		}
-	case OROR:
-	case NOT:
-#else
 	case ANDAND:
 	case OROR:
 	case NOT:
-#endif
 		cbranch(p, -1, m = getlab());
 		p->in.op = CCODES;
 		p->bn.label = m;
@@ -1031,12 +879,6 @@ store(NODE *p)
 			stotree = p;
 			stocook = INTEMP;
 		}
-#ifdef OLD_D14Q
-		if (o == QUEST && p->in.type != FLOAT && p->in.type != DOUBLE) {	/* the value of a ?: goes through a temporary */
-			stotree = p;
-			stocook = INTEMP;
-		}
-#endif
 		constore(p->in.left);
 		return;
 	case NOT:
@@ -1069,49 +911,6 @@ store(NODE *p)
 	store(p->in.left);
 }
 
-#ifdef OLD_D14Q
-/* an arm of a ?: is assigned to the temporary at offset t */
-static void
-d14qarm(NODE *q, long t, int ty)
-{
-	register NODE *n, *a;
-	int i, i0;
-
-	n = talloc();
-	n->in.op = OREG;
-	n->in.type = ty;
-	n->tn.rval = FP;
-	n->tn.lval = t;
-	n->in.sname = 0;
-	n->stn.stsize = 0;
-	n->in.su = 0;
-	n->in.fsu = 0;
-	n->in.rall = NOPREF;
-	a = talloc();
-	a->in.op = ASSIGN;
-	a->in.type = ty;
-	a->in.left = n;
-	if (q->in.type == CHAR && ty == INT) {		/* a char value of an arm */
-		a->in.right = q;
-		q = talloc();
-		q->in.op = 110;		/* SCONV */
-		q->in.type = INT;
-		q->in.left = a->in.right;
-		q->in.rall = NOPREF;
-	}
-	a->in.right = q;
-	a->in.rall = NOPREF;
-	sucomp(a);
-	i0 = deli;
-	delay2(a);
-	codgen(a, FOREFF);
-	reclaim(a, RNULL, FOREFF);
-	for (i = i0; i < deli; i++)
-		codgen(deltrees[i], FOREFF);
-	deli = i0;
-}
-
-#endif
 /* store conditional expressions: not inside a conditional context */
 void
 constore(NODE *p)
@@ -1124,13 +923,6 @@ constore(NODE *p)
 	case ANDAND:
 	case OROR:
 		markcall(p->in.right);
-#ifdef OLD_D14Q
-		/* an && on the left of a || is evaluated into a temporary */
-		if (p->in.op == OROR && p->in.left->in.op == ANDAND) {
-			stotree = p->in.left;
-			stocook = INTEMP;
-		}
-#endif
 	/* fall through */
 	case NOT:
 		constore(p->in.left);
@@ -1259,13 +1051,7 @@ cbranch(NODE *p, int true, int false)
 		if (false < 0)
 			deflab(lab);
 		p->in.op = FREE;
-#ifndef OLD_D3
-#ifdef OLD_D3K
-		rfreeall(2);	/* v0: a parameter stays known in its register */
-#else
 		rfreeall(1);
-#endif
-#endif
 		return;
 	case OROR:
 		lab = true < 0 ? getlab() : true;
@@ -1274,13 +1060,7 @@ cbranch(NODE *p, int true, int false)
 		if (true < 0)
 			deflab(lab);
 		p->in.op = FREE;
-#ifndef OLD_D3
-#ifdef OLD_D3K
-		rfreeall(2);	/* v0: a parameter stays known in its register */
-#else
 		rfreeall(1);
-#endif
-#endif
 		return;
 	case COMOP:
 		codgen(p->in.left, FOREFF);

@@ -1093,14 +1093,8 @@ case 119:
 case 120:
 # line 561 "parser.y"
 {
-#ifdef OLD_D13
-		iputb(0xE0);
-#endif
 		for (listp = yypvt[-0].np; listp != 0; listp = listp->n_next)
 			iputnode(listp);
-#ifdef OLD_D13
-		iputb(0xE1);
-#endif
 		} break;
 case 121:
 # line 572 "parser.y"

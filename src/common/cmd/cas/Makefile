@@ -3,8 +3,6 @@
 #   make		 build/cas
 #   make install PREFIX=dir
 #   make clean
-#   make oldcas	  old/cas: the cas of the old compilers v0, v0p and sccvc, -DOLD_CAS (the early jump optimization) and -DOLD_D13 (segmented code only)
-#   make oldinstall PREFIX=dir  dir/lib/old/cas
 #
 # The modules are linked in the order of MODULES. As in /bin/cas, text goes to segment 4, data
 # and bss to segment 5 and the three tables of the symbol table (stable, itable, ntable) to
@@ -12,7 +10,7 @@
 
 SHELL = /bin/sh
 
-# the compiler nearest to /bin/cas (sccvc, old/OLDCC.md); old/cas, built before sccvc exists, by the shipped scc
+# the compiler nearest to /bin/cas (sccvc, old/OLDCC.md; the old cas of the old compilers is in ../../../../old/cas)
 SCC = sccvc
 SCCFLAGS = -O -I../../../../../old/head/oldv7
 # the flags of parser.c and assemble.c, compiled without -O (make shipped: -DSHIPPED)
@@ -28,25 +26,16 @@ ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbol
 
 all: build/cas
 
-oldcas: old/cas
-
 build/cas: FORCE
 	cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile cas
-
-old/cas: FORCE
-	cd old ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../../../../old/head/oldv7 -DOLD_CAS" ASMDEFS=-DOLD_D13 cas
 
 install: build/cas
 	sh ../../../mkdirs.sh $(PREFIX)/bin
 	cp build/cas $(PREFIX)/bin/cas
 	$(STRIP) $(PREFIX)/bin/cas
 
-oldinstall: old/cas
-	sh ../../../mkdirs.sh $(PREFIX)/lib/old
-	cp old/cas $(PREFIX)/lib/old/cas
-
 clean:
-	for dir in build old ; do\
+	for dir in build ; do\
 		FILES="$$dir/cas $$dir/parser.c $$dir/y.tab.c $$dir/y.tab.h";\
 		for f in $(ALL_OBJS) stable.o itable.o ntable.o; do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
@@ -75,10 +64,10 @@ parser.c: ../parser.y
 scanner.o: y.tab.h
 
 parser.o: parser.c
-	$(SCC) $(ASMDEFS) -c -I../ $(NOOPT) parser.c
-# without -O, as in /bin/cas; ASMDEFS: the switch of old/cas (also in parser.c and p2loop.c)
+	$(SCC) -c -I../ $(NOOPT) parser.c
+# without -O, as in /bin/cas
 assemble.o: ../assemble.c
-	$(SCC) $(ASMDEFS) -c $(NOOPT) ../assemble.c
+	$(SCC) -c $(NOOPT) ../assemble.c
 
 stable.o: ../stable.c
 	$(SCC) $(SCCFLAGS) -c ../stable.c
@@ -114,7 +103,7 @@ locntr.o: ../locntr.c
 expr.o: ../expr.c
 	$(SCC) $(SCCFLAGS) -c ../expr.c
 p2loop.o: ../p2loop.c
-	$(SCC) $(SCCFLAGS) $(ASMDEFS) -c ../p2loop.c
+	$(SCC) $(SCCFLAGS) -c ../p2loop.c
 ofile.o: ../ofile.c
 	$(SCC) $(SCCFLAGS) -c ../ofile.c
 gen.o: ../gen.c
@@ -136,4 +125,4 @@ listing.o: ../listing.c
 
 FORCE:
 
-.PHONY: all oldcas install oldinstall clean
+.PHONY: all install clean

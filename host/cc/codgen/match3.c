@@ -84,16 +84,7 @@ tshape(NODE *p, int shape)
 		return shape & SCC;
 	case REG:
 		r = isbreg(p->tn.rval) ? SBREG : SAREG;
-#ifdef OLD_D3K
-		/* v0: the register of a parameter is not a scratch one for the tree (it is copied first) */
-#ifdef OLD_D3KC
-		if (istreg(p->tn.rval) && !(p->in.sname && p->in.sname->sclass == PARAM))
-#else
-		if (istreg(p->tn.rval) && !(p->in.sname && p->in.sname->sclass == PARAM && (p->in.rall & ~MUSTDO) != p->tn.rval))
-#endif
-#else
 		if istreg(p->tn.rval)
-#endif
 			r = r == SBREG ? (SBREG | STBREG) : (SAREG | STAREG);
 		return shape & r;
 	case OREG:
@@ -210,27 +201,8 @@ match(NODE *p, int cookie)
 		if (p->in.op != NAME)
 			goto cont;
 		fixname(p);
-#ifdef OLD_D2C
-		/* v0: a name (not a parameter) found in a scratch register is that register, which then loses the name */
-		if (p->in.op == REG && (cookie & STAREG) && (rstatus[p->tn.rval] & STAREG) && p->in.type != LONG && p->in.type != ULONG &&
-#ifdef OLD_D3KC
-		    p->in.sname && p->in.sname->sclass != PARAM &&
-#else
-		    p->in.sname && (p->in.sname->sclass != PARAM ? (p->in.rall & MUSTDO) || d2vfirst(p->tn.rval) : (p->in.rall & ~MUSTDO) == p->tn.rval) &&
-#endif
-		    (!(p->in.rall & MUSTDO) || (p->in.rall & ~MUSTDO) == p->tn.rval)) {
-			symdrop(p->tn.rval);
-			return MDONE;
-		}
-#endif
 		goto cont;
 	case UTYPE:
-#ifdef OLD_D3L
-		/* v0: a word cast of a global long is not taken from the register that holds the long */
-		if (p->in.op == SCONV && p->in.left->in.op == NAME && (p->in.left->in.type == LONG || p->in.left->in.type == ULONG) && p->in.type != LONG && p->in.type != ULONG &&
-		    p->in.left->in.sname->sclass != PARAM && p->in.left->in.sname->sclass != AUTO && p->in.left->in.sname->sclass != REGISTER)
-			goto cont;
-#endif
 		if (p->in.left->in.op == NAME)
 			goto fxl;
 		if (p->in.left->in.op == SCONV && p->in.left->in.left->in.op == NAME)
@@ -252,12 +224,6 @@ match(NODE *p, int cookie)
 					goto cont;
 				}
 			}
-#ifdef OLD_D3AW
-			/* v0p: a parameter added to an address constant is not taken from its register */
-			if (p->in.op == PLUS && p->in.left->in.op == ICON && p->in.left->in.sname && p->in.right->in.sname->sclass == PARAM)
-				oregfix(p->in.right);
-			else
-#endif
 			if (optype(p->in.left->in.op) == LTYPE || p->in.left->in.op == FLD)
 				fixname(p->in.right);
 		}
@@ -298,31 +264,11 @@ cand:
 			goto next;
 		if (!ttype(r->in.type, q->ltype))
 			goto next;
-#ifdef OLD_D10
-		/* the old codgen v0 shifts a long by a constant through a register (ld A1,#n; sdal): no OIZB AL,#n */
-		if (q->lshape == (SAREG|STAREG) && q->rshape == SCON && q->op == ASG OPSHFT && (r->in.type == LONG || l->in.type == ULONG) &&
-		    (p->in.op == LS || p->in.op == RS || p->in.op == ASG LS || p->in.op == ASG RS))
-			goto next;
-#endif
 		r = getlr(p, 'R');
 		if (!tshape(r, q->rshape))
 			goto next;
 		if (!ttype(r->in.type, q->rtype))
 			goto next;
-#ifdef OLD_D16A
-		/* v0p: a frame slot incremented by a constant whose value may go to a temporary is loaded, incremented in
-		   the register and stored (ld A1,AL; Zi A1,AR; ld AL,A1), not incremented in memory */
-		if (p->in.op == ASG PLUS && (cookie & INTEMP) && l->in.op == OREG && l->tn.rval == FP &&
-		    r->in.op == ICON && r->in.sname == 0) {
-			if (q->rshape == SSCON)
-				goto next;
-			if (q->needs == 1 && q->rewrite == 0x804 && allo(p, q)) {
-				expand(p, cookie, "\tldZB\tA1,AL\n\tZi\tA1,AR\n\tldZB\tAL,A1\n");
-				reclaim(p, q->rewrite, cookie);
-				return MDONE;
-			}
-		}
-#endif
 		if (q->ltype == TSAME || q->rtype == TSAME) {		/* both operands of the same type */
 			if (r->in.type != l->in.type)
 				goto next;
@@ -337,38 +283,8 @@ cand:
 			return q->rewrite;
 		if (!allo(p, q))
 			goto next;
-#ifdef OLD_D2A
-		t = p->in.op;
-#endif
-#ifdef OLD_D6S
-		/* v0p: an assignment of a register to itself (the value of a switch into its register) prints nothing */
-		if (p->in.op == ASSIGN && p->in.left->in.op == REG && p->in.right->in.op == REG && p->in.left->tn.rval == p->in.right->tn.rval &&
-		    p->in.left->in.type == p->in.right->in.type) {
-			reclaim(p, q->rewrite, cookie);
-			return MDONE;
-		}
-#endif
-#ifdef OLD_D22
-		/* v0p: a floating compare with memory without the rounding fld of the left operand */
-		if (q->op == OPLOG && q->lshape == (SBREG|STBREG) && q->rshape == (SNAME|SCON|SOREG))
-			expand(p, cookie, "\tfcpZfZ>\tAL,AR\n\tfldctlb\tcmpflg\nZI");
-		else
-#endif
 		expand(p, cookie, q->cstring);
 		reclaim(p, q->rewrite, cookie);
-#ifdef OLD_D2A
-		/* v0: the value of a long assignment is copied into a new pair, which keeps the name */
-		if (t == ASSIGN && !(cookie & 01) && p->in.op == REG && (p->in.type == LONG || p->in.type == ULONG) && p->tn.rval < R8 &&
-		    !(p->in.rall & MUSTDO)) {	/* (not when the value goes to a register wanted for it: an argument) */
-			register int nr;
-
-			nr = getreg(RCPAIR, -1, RJAM, (struct sym *)0);
-			if (nr >= 0 && nr != p->tn.rval) {
-				rmove(nr, p->tn.rval, p->in.type);
-				rfree(nr, p->in.type);
-			}
-		}
-#endif
 		return MDONE;
 		}
 		goto next;

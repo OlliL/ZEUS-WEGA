@@ -38,7 +38,6 @@ make -C $W/z8k-emu >> $T/build.log 2>&1 || { echo "sanitize: the emulator does n
 for p in cpp ar binutils cc popt codgen gopt cparse cas ld; do
 	make -C $W $p HOSTCC="$HCC" >> $T/build.log 2>&1 || { echo "sanitize: $p does not build (see $T/build.log)"; exit 1; }
 done
-make -C $W/cas casold HOSTCC="$HCC" >> $T/build.log 2>&1 || { echo "sanitize: casold does not build (see $T/build.log)"; exit 1; }
 
 if [ $# -gt 0 ]; then
 	PROGS="$*"

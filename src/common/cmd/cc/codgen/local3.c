@@ -19,10 +19,6 @@ extern int upperlval;
 static char sccsid[] = "@[$]local3.c\t2.4  08/24/83 11:48:31 Copr. 1981 87wega3.2.";
 char *rhnames[] = { "rh0", "rh1", "rh2", "rh3", "rh4", "rh5", "rh6", "rh7" };
 char *rlnames[] = { "rl0", "rl1", "rl2", "rl3", "rl4", "rl5", "rl6", "rl7" };
-#ifdef OLD_D66
-extern int d66pair;
-int d66arg;
-#endif
 int rstatus[] = {
 	SAREG | STAREG, SAREG | STAREG, SAREG | STAREG, SAREG | STAREG,
 	SAREG | STAREG, SAREG | STAREG, SAREG | STAREG, SAREG | STAREG,
@@ -192,20 +188,12 @@ regrestore(a, sz, b, w, tot)
 		if (sz != 0)
 			printf("\tldm\t%s,%d(fp),#%d\n", rnames[minreg + 1], (int)sz, a);
 		else
-#ifdef OLD_D18
-			printf("\tldm\t%s,0(fp),#%d\n", rnames[minreg + 1], a);
-#else
 			printf("\tldm\t%s,@fp,#%d\n", rnames[minreg + 1], a);
-#endif
 	} else if (a == 1) {
 		if (sz != 0)
 			printf("\tld\t%s,%d(fp)\n", rnames[minreg + 1], (int)sz);
 		else
-#ifdef OLD_D18
-			printf("\tld\t%s,0(fp)\n", rnames[minreg + 1]);
-#else
 			printf("\tld\t%s,@fp\n", rnames[minreg + 1]);
-#endif
 	}
 #endif
 	if (b >= 1) {
@@ -246,9 +234,6 @@ prolog(a, sz, b, w, tot)
 	fpdec(tot);
 	regsave(a, sz, b, w, tot);
 	regargs(tot);
-#ifdef OLD_D3K
-	d3kjump(jlab);
-#endif
 	branch(jlab);
 	eobl2((int)(maxoff / SZCHAR), tot);
 }
@@ -286,20 +271,12 @@ regsave(a, sz, b, w, tot)
 		if (sz != 0)
 			printf("\tldm\t%d(fp),%s,#%d\n", (int)sz, rnames[minreg + 1], a);
 		else
-#ifdef OLD_D18
-			printf("\tldm\t0(fp),%s,#%d\n", rnames[minreg + 1], a);
-#else
 			printf("\tldm\t@fp,%s,#%d\n", rnames[minreg + 1], a);
-#endif
 	} else if (a == 1) {
 		if (sz != 0)
 			printf("\tld\t%d(fp),%s\n", (int)sz, rnames[minreg + 1]);
 		else
-#ifdef OLD_D18
-			printf("\tld\t0(fp),%s\n", rnames[minreg + 1]);
-#else
 			printf("\tld\t@fp,%s\n", rnames[minreg + 1]);
-#endif
 	}
 #endif
 	}
@@ -332,17 +309,6 @@ regargs(tot)
 		s = parmtab[i].sym;
 		reg = parmtab[i].reg;
 		cls = rclass(s->stype, reg);
-#ifdef OLD_D22
-		if ((s->stype == FLOAT || s->stype == DOUBLE) && reg < R8) {	/* v0p: a double parameter in rq4 */
-			if (lo > reg)
-				lo = reg;
-			if (hi < reg + 3)
-				hi = reg + 3;
-			if (s->soffset / SZCHAR < (unsigned long)(unsigned)t)
-				t = (int)(s->soffset / SZCHAR);
-			continue;
-		}
-#endif
 		n = rfind(reg, cls);
 		if ((!n || n->sym != s) && cls < RCFLOAT) {
 			int k;
@@ -373,11 +339,7 @@ regargs(tot)
 			if (maxoff + s->soffset)
 				printf("\t%s\t~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
 			else
-#if defined(OLD_D18) && !defined(OLD_D18A)
-				printf("\t%s\t0(fp),%s\n", mn, rnames[reg]);
-#else
 				printf("\t%s\t@fp,%s\n", mn, rnames[reg]);
-#endif
 #endif
 		}
 	}
@@ -392,36 +354,20 @@ regargs(tot)
 		printf("\tldm\t|_stkseg+~L1+%u|(fp),r%d,#%d\n", t, lo, hi - lo + 1);
 #else
 	if (hi == lo) {
-#ifdef OLD_D57
-		if ((long)(unsigned)t + maxoff || d57off == (long)t * SZCHAR)	/* vl: a parameter used as memory: with its offset */
-#else
 		if ((long)(unsigned)t + maxoff)
-#endif
 			printf("\tld\t~L1+%u(fp),r%d\n", t, lo);
 		else
-#if defined(OLD_D18) && !defined(OLD_D18A)
-			printf("\tld\t0(fp),r%d\n", lo);
-#else
 			printf("\tld\t@fp,r%d\n", lo);
-#endif
 	} else if (!(lo & 1) && hi - lo == 1) {
 		if ((long)(unsigned)t + maxoff)
 			printf("\tldl\t~L1+%u(fp),rr%d\n", t, lo);
 		else
-#if defined(OLD_D18) && !defined(OLD_D18A)
-			printf("\tldl\t0(fp),rr%d\n", lo);
-#else
 			printf("\tldl\t@fp,rr%d\n", lo);
-#endif
 	} else {
 		if ((long)(unsigned)t + maxoff)
 			printf("\tldm\t~L1+%u(fp),r%d,#%d\n", t, lo, hi - lo + 1);
 		else
-#if defined(OLD_D18) && !defined(OLD_D18A)
-			printf("\tldm\t0(fp),r%d,#%d\n", lo, hi - lo + 1);
-#else
 			printf("\tldm\t@fp,r%d,#%d\n", lo, hi - lo + 1);
-#endif
 	}
 #endif
 }
@@ -789,10 +735,6 @@ zzzcode(p, c)
 		if (R2TEST(u->tn.rval) || u->tn.lval != 0 || u->in.sname != 0 || (u->in.op == OREG && u->stn.stsize < 0)) {
 #ifdef SEG
 			expand(p, FOREFF, "\tlda\tVA1X,AL\n");
-#ifdef OLD_D24
-			/* the address of a frame place is not masked (vc gopt: struct copies to a local) */
-			if (!(u->in.op == OREG && u->tn.rval == FP && (u->in.sname == 0 || u->in.sname == symtab0 || ascii[u->in.sname->nameoff] == '~')))
-#endif
 			expand(p, FOREFF, "\tand\tA1,#%7f00\n");
 #else
 			expand(p, FOREFF, "\tlda\tA1,AL\n");
@@ -894,13 +836,7 @@ zzzcode(p, c)
 				order(r2, STAREG);
 			if (notoff(r2->in.type, r2->tn.rval))
 				order(r2, STAREG);
-#ifdef OLD_D66
-			d66arg = 0;
-#endif
 			if (u->in.op == OREG && u->tn.lval == 0 && u->in.sname == 0 && u->tn.rval < 0x100) {
-#ifdef OLD_D66
-				d66arg = 1;
-#endif
 				tmp = tcopy(u);
 				u->in.op = REG;
 				if (!ISPTR(u->in.type))
@@ -912,14 +848,7 @@ zzzcode(p, c)
 				order(u, STAREG);
 			}
 			if (notoff(u->in.type, u->tn.rval)) {
-#ifdef OLD_D66
-				/* not when the destination is a register without offset (the argument area: vls getwd takes r1) */
-				d66pair = !d66arg;
-#endif
 				order(u, STAREG);
-#ifdef OLD_D66
-				d66pair = 0;
-#endif
 			}
 			n2 >>= 1;
 			if (n2 < 16)
@@ -1163,9 +1092,6 @@ tfound:
 ffound:
 	t->sym = f->sym;
 	t->off = f->off;
-#ifdef OLD_D2FA
-	t->flags = (t->flags & ~RSASG) | (f->flags & RSASG);
-#endif
 	t->kind = f->kind;
 copied:
 	if (type == FLOAT || type == DOUBLE)
@@ -1285,11 +1211,6 @@ conput(p)
 			oregput(p);
 		else
 #ifdef SEG
-#ifdef OLD_D14Q
-			if (p->tn.rval == FP)	/* the temporary of a ?: at the start of the frame, in the stack segment */
-				printf("|_stkseg|(fp)");
-			else
-#endif
 			printf("@r%s", rnames[p->tn.rval]);
 #else
 			printf("@%s", rnames[p->tn.rval]);
@@ -1444,11 +1365,6 @@ adrput(p)
 			}
 		} else if (p->tn.lval == 0 && p->in.sname == 0 && p->stn.stsize == 0)
 #ifdef SEG
-#ifdef OLD_D14Q
-			if (r == FP)		/* the temporary of a ?: at the start of the frame, in the stack segment */
-				printf("|_stkseg|(fp)");
-			else
-#endif
 			printf("@r%s", rnames[r]);
 #else
 			printf("@%s", rnames[r]);
@@ -1523,21 +1439,6 @@ genscall(p, cookie)
 	return gencall(p, cookie);
 }
 
-#ifdef OLD_D14T
-static long d14targ;	/* OLD_D14T: the lowest temporary that holds an argument of the call (bits) */
-
-/* the arguments of a call (the CM list) that are temporaries of the frame */
-static void
-d14tmin(p)
-	register NODE *p;
-{
-	if (p->in.op == CM) {
-		d14tmin(p->in.left);
-		d14tmin(p->in.right);
-	} else if (p->in.op == OREG && p->tn.rval == FP && p->in.sname == fpsym1 && (p->tn.lval << 3) < d14targ)
-		d14targ = p->tn.lval << 3;
-}
-#endif
 
 /* generate a call: the function address (an expression) is made addressable, the arguments are placed, then the call itself */
 int
@@ -1549,9 +1450,6 @@ gencall(p, cookie)
 	register int fop;
 	register int indirect;
 	long save;
-#ifdef OLD_D73
-	long d73save;
-#endif
 
 	/* generate the call given by p */
 	f = p->in.left;
@@ -1570,26 +1468,7 @@ gencall(p, cookie)
 		}
 	}
 	if (p->in.right) {
-#ifdef OLD_D73
-		d73save = tmpoff;
-		tmpoff = 0;	/* v1j: the stack part of the arguments starts at the beginning of the parameter area */
-#endif
-#ifdef OLD_D14T
-		/* vc (gopt initopts fopen(strcat(strcpy(..), ..), ..)): a temporary that holds an argument (the result of an
-		   inner call, put there by argprep) is free again once the arguments are placed: the result of this call
-		   takes its place */
-		d14targ = paroff;
-		d14tmin(p->in.right);
 		genargs(p->in.right);
-		if (d14targ < paroff && (cookie & INTEMP))
-			paroff = d14targ;	/* only when the result of this call goes to a temporary (an argument itself) */
-#else
-		genargs(p->in.right);
-#endif
-#ifdef OLD_D73
-		if (tmpoff < d73save)
-			tmpoff = d73save;	/* the temporaries stay above it */
-#endif
 	}
 #ifdef SEG
 	if (indirect) {
@@ -1614,11 +1493,7 @@ gencall(p, cookie)
 		if (maxoff + f->tn.lval)
 			printf("\tld\tr1,~L1+%ld(fp)\n", f->tn.lval);
 		else
-#ifdef OLD_D18
-			printf("\tld\tr1,0(fp)\n");
-#else
 			printf("\tld\tr1,@fp\n");
-#endif
 		f->tn.rval = R1;
 		f->tn.lval = 0;
 		f->in.sname = 0;
@@ -1630,25 +1505,14 @@ gencall(p, cookie)
 	}
 	p->in.op = UNARY CALL;
 	rsfreeall(1);
-#ifndef OLD_D14Q
 	tmpoff = 0;
-#endif
 #ifdef SEG
 	fop = match(p, INAREG|INTAREG|INTBREG);
 	if (indirect)
 		printf("\tldl\trr8,_stkseg+~L1+%ld(fp)\n", save);
 	return fop != MDONE;
 #else
-#ifdef OLD_D22
-	/* v0p: a double result comes back in rq4 */
-	if (match(p, INAREG|INTAREG|INTBREG) != MDONE)
-		return 1;
-	if ((p->in.type == FLOAT || p->in.type == DOUBLE) && p->in.op == REG)
-		printf("\tfldd\t%s,r4\n", rnames[p->tn.rval]);
-	return 0;
-#else
 	return match(p, INAREG|INTAREG|INTBREG) != MDONE;
-#endif
 #endif
 }
 
@@ -1683,9 +1547,6 @@ cbgen(o, lab, mode)
 {
 	register int spare1, spare2;
 
-#ifdef OLD_D3K
-	d3kjump(lab);
-#endif
 	/* print conditional and unconditional branches */
 	if (o == 0) {
 		printf("\tjpr\tL%d\n", lab);

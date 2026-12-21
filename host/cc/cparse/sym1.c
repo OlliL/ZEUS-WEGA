@@ -54,12 +54,8 @@ int oalloc(struct symtab *p, OFFSZ *poff)
 		}
 	else if( (p->sclass == AUTO || p->sclass == PARAM || (regflag && p->sclass == REGISTER)) &&
 			(p->stype==CHAR||p->stype==UCHAR||p->stype==SHORT||p->stype==USHORT) ) goto both;
-#ifdef OLD_D1
-	else off = upoff( tsz, al, &noff ); /* a register variable gets its place on the stack too */
-#else
 	else if( p->sclass != REGISTER || p->sfldc == 2 || p->sfldc == 1 ) off = upoff( tsz, al, &noff );
 	else off = 0;
-#endif
 
 	if( p->sclass != REGISTER ){ /* in case we are allocating stack space for register arguments */
 		if( p->offset == NOOFFSET ) p->offset = off;

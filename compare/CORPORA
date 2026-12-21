@@ -9,7 +9,6 @@
 # counts, not the values); a corpus that waits in real time (halt: sleep 30, down: shut) counts with that time (`machine: pace` makes it shorter).
 gopt
 cas
-casold
 cchain
 scchain
 spopt

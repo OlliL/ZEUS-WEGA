@@ -33,12 +33,7 @@ int fltused = 0;
 
 #define min(a, b)	((a) < (b) ? (a) : (b))
 
-#ifdef OLD_D3K
-/* v0: not the register of a parameter (it is copied before an operator changes it) */
-#define istnode(q)	((q)->in.op == REG && istreg((q)->tn.rval) && !((q)->in.sname && (q)->in.sname->sclass == PARAM))
-#else
 #define istnode(q)	((q)->in.op == REG && istreg((q)->tn.rval))
-#endif
 
 static int orderadd(NODE *p);
 static int lmuldiv(NODE *p);
@@ -264,10 +259,8 @@ rallo(NODE *p, int down)
 	case MUL:
 		if (p->in.left->in.type == LONG || p->in.left->in.type == ULONG) {
 			down1 = MUSTDO | R6;
-#ifndef OLD_D2U
 			if (p->in.right->in.op != REG)
 				down2 = MUSTDO | R4;	/* (OLD_D2U: v0 wants no register for the right operand) */
-#endif
 		}
 		break;
 	case ASG MUL:
@@ -284,25 +277,7 @@ rallo(NODE *p, int down)
 			down1 = MUSTDO | R6;
 			down2 = MUSTDO | R2;
 		}
-#ifdef OLD_D2D
-		else if (down == NOPREF)
-			down1 = MUSTDO | R1;		/* the odd half of rr0 */
-		else if (!(down & 1) && down < 8)
-			down1 = MUSTDO | (down + 1);	/* the odd half of the pair of the wanted register */
-#endif
 		break;
-#ifdef OLD_D5T
-	case PLUS:
-		if ((p->in.rall & MUSTDO) && p->in.right->in.op == REG && p->in.right->tn.rval == FP && p->in.left->in.op == PLUS)
-			down1 = NOPREF;	/* an element of a local array as an address: as OLD_D5A */
-		break;
-#endif
-#ifdef OLD_D5A
-	case UNARY MUL:
-		if ((p->in.rall & MUSTDO) && p->in.left->in.op == PLUS && p->in.left->in.right->in.op == REG && p->in.left->in.right->tn.rval == FP)
-			down1 = NOPREF;	/* v0p: the address of a local array element wanted in a given register goes anywhere */
-		break;
-#endif
 	case RET:
 		if (p->in.type != FLOAT && p->in.type != DOUBLE)
 			down1 = MUSTDO | R2;
@@ -800,11 +775,7 @@ argscan(NODE *p)
 		ret:
 			return rest;
 		}
-#ifdef OLD_D22
-		if (0) {	/* v0p: a double argument goes by its size (rq4 when it is the first one) */
-#else
 		if (p->in.right->in.type == FLOAT || p->in.right->in.type == DOUBLE) {
-#endif
 			if (argfreg < F0) {
 				if (argstop)
 					goto ret;
@@ -821,11 +792,7 @@ argscan(NODE *p)
 		p->in.op = FREE;
 		p = p->in.right;
 	}
-#ifdef OLD_D22
-	if (0) {
-#else
 	if (p->in.type == FLOAT || p->in.type == DOUBLE) {
-#endif
 		if (argfreg < F0)
 			goto stop;
 		argl[nargs].reg = argfreg;
@@ -886,12 +853,7 @@ argsort(void)
 	register int r;
 	register NODE *n;
 
-#ifdef OLD_D19A
-	/* v0: a constant argument counts as needing less than any other one (it is loaded after them) */
-#define ARGSU(q)	((q)->in.op == ICON ? -1 : (q)->in.su)
-#else
 #define ARGSU(q)	((q)->in.su)
-#endif
 	for (ai = argl; ai->node; ai++)
 		for (aj = ai + 1; aj->node; aj++)
 			if (ARGSU(ai->node) < ARGSU(aj->node)) {
@@ -957,59 +919,7 @@ argstrip(NODE *p, NODE *rest)
 	order(p, FORARG);
 }
 
-#ifdef OLD_D3AW
-/* forget the registers of the parameters in p that are the whole tree (top) or under an indirection, when they lie in
-   the registers lo .. hi the argument is wanted in */
-static int d3awlo, d3awhi;
 
-static void
-d3aw(NODE *p, int top)
-{
-	register struct rs *n;
-	register int k;
-
-	if (p->in.op == NAME && p->in.sname && p->in.sname->sclass == PARAM) {
-		if (top)
-			for (n = rsuse; n; n = n->next)
-				if (n->cls <= RCFLOAT && n->sym == p->in.sname && n->reg <= d3awhi &&
-				    n->reg + (n->cls == RCPAIR) >= d3awlo)
-					n->sym = 0;
-		return;
-	}
-	k = optype(p->in.op);
-	if (k == LTYPE || p->in.op == QUEST)
-		return;
-	if (p->in.op == UNARY MUL)
-		top = 1;		/* below an indirection: an address */
-	else if (p->in.op != PLUS && p->in.op != MINUS && p->in.op != UNARY MINUS && p->in.op != MUL && p->in.op != SCONV)
-		top = 0;		/* below another operator: a computed value */
-	d3aw(p->in.left, top);
-	if (k == BITYPE)
-		d3aw(p->in.right, top);
-}
-#endif
-
-#ifdef OLD_D22
-/* v0p: a double argument into the CPU registers reg .. reg+3: from memory with ldm, else through the EPU */
-static void
-d22arg(NODE *q, int reg)
-{
-	if (q->in.op == NAME)
-		oregfix(q);
-	if (q->in.op == NAME || q->in.op == OREG) {
-		printf("\tldm\tr%d,", reg);
-		adrput(q);
-		printf(",#4\n");
-		recl2(q);
-	} else {
-		order(q, INTBREG);
-		printf("\tfldd\tr%d,%s\n", reg, rnames[q->tn.rval]);
-		rfree(q->tn.rval, q->in.type);
-	}
-	getreg(RCPAIR, reg, 0, (struct sym *)0);
-	getreg(RCPAIR, reg + 2, 0, (struct sym *)0);
-}
-#endif
 
 /* evaluate the arguments that go to registers; the ones that need much come first */
 static void
@@ -1034,12 +944,6 @@ argplace(void)
 			order(q, INTEMP);
 			continue;
 		}
-#ifdef OLD_D22
-		if ((q->in.type == DOUBLE || q->in.type == FLOAT) && argl[nargs].reg < R8) {
-			nleft -= 4;
-			continue;
-		}
-#endif
 		if (q->in.type == DOUBLE || q->in.type == FLOAT) {
 			fleft--;
 			continue;
@@ -1053,21 +957,7 @@ argplace(void)
 	}
 	for (nargs = 0; (q = argl[nargs].node) != 0; nargs++) {
 		reg = argl[nargs].reg;
-#ifdef OLD_D22
-		if ((q->in.type == FLOAT || q->in.type == DOUBLE) && reg < R8) {
-			d22arg(q, reg);
-			tfree(q);
-			continue;
-		}
-#endif
 		q->in.rall = reg | MUSTDO;
-#ifdef OLD_D3AW
-		/* v0p: a parameter that is a whole argument or is used as an address in it is not taken from its
-		   register (only there; in a computed value it is) */
-		d3awlo = reg;
-		d3awhi = reg + szty(q->in.type) - 1;
-		d3aw(q, 1);
-#endif
 		if (q->in.type == FLOAT || q->in.type == DOUBLE)
 			order(q, INTBREG);
 		else

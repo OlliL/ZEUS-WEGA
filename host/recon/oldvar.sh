@@ -43,7 +43,7 @@ for prog in cparse popt codgen spopt scparse scodgen; do
 		case $prog in spopt) dir=popt ;; scparse) dir=cparse ;; scodgen) dir=codgen ;; *) dir=$prog ;; esac
 		cd $REPO/old/cc/$dir
 		mkdir -p $W/$prog
-		RECON_PROG=$prog RECON_TMP=$W/$prog CAS=$REPO/host/cas/casold CCHOST=$W/cc python3 $REPO/host/recon/d12model.py -q > $W/$prog/model.txt 2>&1
+		RECON_PROG=$prog RECON_TMP=$W/$prog CAS=$REPO/host/tools/cas_old.sh CCHOST=$W/cc python3 $REPO/host/recon/d12model.py -q > $W/$prog/model.txt 2>&1
 		RECON_PROG=$prog RECON_TMP=$W/$prog python3 $REPO/host/recon/strictcmp.py > $W/$prog/strict.txt 2>&1
 	) &
 done

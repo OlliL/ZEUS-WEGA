@@ -20,10 +20,6 @@ char *rfname = rbuf;
 char *sfname = sbuf;
 char *ofname = obuf;
 static char *lfname = lbuf;
-#ifdef OLD_CAS
-int hflag = 0;				/* -H: the symbols in the order of the table of the PLZ assembler (ssymtab.c, plzadd; a
-					   help of the model, not an option of the original: old/OLDCC.md D17) */
-#endif
 int uflag = 0;				/* -u: undefined symbols are external */
 int vflag = 0;				/* -v: messages about the passes */
 int echoflag = 0;			/* -^: echo the source */
@@ -142,11 +138,6 @@ main(int argc, char **argv)
 			case 'u':
 				uflag++;
 				break;
-#ifdef OLD_CAS
-			case 'H':
-				hflag++;
-				break;
-#endif
 			case 'v':
 				vflag++;
 				break;
