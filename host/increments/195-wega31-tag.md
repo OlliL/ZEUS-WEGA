@@ -43,7 +43,7 @@ tag `v3.1-wega`; the quirks of the originals leave `host/KNOWLEDGE.md` and becom
    - The issues go to the new repository itself (owner 2026-12-20). Before the first one is made the owner confirms its visibility (the issues are public
      when the repository is).
 
-After this increment: increment 200, ZEUS 3.21 byte-identically (with `old/`, `BUILD.zeus`), tag `v3.21`, then `old/` removed, more packages to `src/common`, the bugs
+After this increment: increment 200, ZEUS 3.21 byte-identically (with `old/` and its `BUILD.mk`), tag `v3.21`, then `old/` removed, more packages to `src/common`, the bugs
 fixed (each on the owner's word, from the table "Bugs and quirks of the originals"), ZEUS 3.3 and WEGA 3.3.
 
 ## Not part of it
