@@ -5,7 +5,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]/z/joseph/u/nplz.c\t1.2 12/1
  * Written from the binary /usr/bin/plz (no source known; the names are guesses), increment 170.
  *
  * Host version (increment 180): made from src/common/cmd/plz/nplz.c by the port rules in host/HANDOFF_wega_disasm.md.
- * Host only (the places marked "host"): the passes are the tools of host/ found next to the driver (host/plz):
+ * Host only (the places marked "host"): the passes are the tools of host/ found next to the driver (host/plzdriver):
  * ../cc/cpp/cpp, ../PLZ/sys/plzsys, ../PLZ/z8000/plzasm/plzasmz8000, ../PLZ/z8000/plzcg/plzcgz8000, uimage, ../ld/ld;
  * /lib/crt0.o, /usr/lib/libp.a and /lib/libc.a stay as on WEGA: ld finds them below $WEGA_ROOT. The strings come from
  * malloc instead of sbrk; an fprintf of the original without its stream writes to stderr.

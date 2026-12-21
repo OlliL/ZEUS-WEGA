@@ -1,5 +1,5 @@
 #!/bin/sh
-# sanitize.sh [PROG ...]: the host builds (host/cc, host/cas, host/ld, host/ar, host/binutils, host/yacc, host/lex, host/plz) built with the sanitizers
+# sanitize.sh [PROG ...]: the host builds (host/cc, host/cas, host/ld, host/ar, host/binutils, host/yacc, host/lex, host/plzdriver) built with the sanitizers
 # of clang and run on their corpora (corpus.sh --host): a read of memory never written (MemorySanitizer, Linux), a
 # write or read outside an object, undefined behaviour (AddressSanitizer and UndefinedBehaviorSanitizer, macOS: no
 # MemorySanitizer there). Such a read gives what the memory holds, on the host different from run to run (the stack

@@ -63,7 +63,7 @@ plz:
 # clean here: make all builds what is missing)
 plzdriver:
 	$(MAKE) -C PLZ all
-	$(MAKE) -C plz all
+	$(MAKE) -C plzdriver all
 
 # the release WEGA 3.1 (increment 180): build/wega/root against release/expected-wega31.csv
 release:

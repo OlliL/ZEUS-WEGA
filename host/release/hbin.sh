@@ -11,8 +11,8 @@ for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas ar/ar binutils/ranlib binutils
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
 	ln -sf $H/$t "$1/"
 done
-# the PLZ tools: the driver plz and uimage of plz/, the assembler and PLZ/SYS of the submodule PLZ under the names of WEGA
-for t in plz/plz:plz plz/uimage:uimage PLZ/z8000/plzasm/plzasmz8000:as PLZ/sys/plzsys:plzsys PLZ/z8000/plzcg/plzcgz8000:plzcg; do
+# the PLZ tools: the driver plz and uimage of plzdriver/, the assembler and PLZ/SYS of the submodule PLZ under the names of WEGA
+for t in plzdriver/plz:plz plzdriver/uimage:uimage PLZ/z8000/plzasm/plzasmz8000:as PLZ/sys/plzsys:plzsys PLZ/z8000/plzcg/plzcgz8000:plzcg; do
 	[ -x $H/${t%%:*} ] || { echo "hbin.sh: $H/${t%%:*} is missing (make -C host all)" >&2; exit 1; }
 	ln -sf $H/${t%%:*} "$1/${t#*:}"
 done

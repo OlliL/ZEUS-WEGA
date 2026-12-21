@@ -15,12 +15,12 @@ import plzhost  # noqa: E402
 NAME = 'plz'
 ORIG = 'usr/bin/plz'
 PROG = 'plz'
-CANDIDATES = {'wega': 'src/common/cmd/plz/plz', 'host': 'host/plz/plz'}
+CANDIDATES = {'wega': 'src/common/cmd/plz/plz', 'host': 'host/plzdriver/plz'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 
-# the passes of the host driver (next to it, host/plz) and their names on WEGA
+# the passes of the host driver (next to it, host/plzdriver) and their names on WEGA
 HOSTPASSES = [('../cc/cpp/cpp', '/lib/cpp', 'cpp'), ('../PLZ/sys/plzsys', '/usr/bin/plzsys', 'plzsys'),
               ('../PLZ/z8000/plzasm/plzasmz8000', '/bin/as', 'as'), ('../PLZ/z8000/plzcg/plzcgz8000', '/usr/bin/plzcg', 'plzcg'),
               ('uimage', '/usr/bin/uimage', 'uimage'), ('../ld/ld', '/bin/ld', 'ld')]
@@ -34,7 +34,7 @@ def HOST_ENV(root):
 
 
 def host_setup(progdir):
-    """the driver finds its passes next to its executable (host/plz): the candidate becomes a link to it"""
+    """the driver finds its passes next to its executable (host/plzdriver): the candidate becomes a link to it"""
     p = os.path.join(progdir, PROG)
     os.remove(p)
     os.symlink(os.path.join(REPO, CANDIDATES['host']), p)
@@ -43,7 +43,7 @@ def host_setup(progdir):
 def normalize(what, data):
     """the passes of the host driver (-v, its messages) as on WEGA"""
     if isinstance(data, str):
-        h = os.path.realpath(os.path.join(REPO, 'host', 'plz'))
+        h = os.path.realpath(os.path.join(REPO, 'host', 'plzdriver'))
         for rel, name, short in HOSTPASSES:
             data = data.replace(h + '/' + rel, name)
             data = data.replace(' in ' + os.path.basename(rel) + '\n', ' in ' + short + '\n')

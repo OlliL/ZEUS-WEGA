@@ -2,7 +2,7 @@
 # tools: they behave like /usr/bin/plz and /usr/bin/uimage). Sources: plz.c and uimage.c, from src/common/cmd/plz/nplz.c and
 # src/common/cmd/plz/uimage/ztoc.1.c (port rules: ../HANDOFF_wega_disasm.md). plz runs the passes of host/ next to it
 # (../cc/cpp/cpp, ../PLZ/sys/plzsys, ../PLZ/z8000/plzasm/plzasmz8000, ../PLZ/z8000/plzcg/plzcgz8000, uimage, ../ld/ld):
-# make -C .. all plz builds them.
+# make -C .. plzdriver builds them.
 #
 #   make                 build ./plz and ./uimage
 #   test                 ../tools/corpus.sh --host plz uimage

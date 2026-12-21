@@ -125,7 +125,7 @@ Missing, run under the emulator today (`host/tools/wbin.sh`, `$(RUN)` in the Mak
 |---|---|
 | yacc, lex | the parsers; the tables must be those of WEGA |
 | chkout | `ver.c` of the kernel (with the date of the release) |
-| uimage, the driver `plz` | PLZ programs; the driver goes to `host/plz` (as `host/cc/cc.c`, the paths from the same configuration), not into the submodule PLZ: it knows only the layout of WEGA (owner 2026-12-20) |
+| uimage, the driver `plz` | PLZ programs; the driver goes to `host/plzdriver` (as `host/cc/cc.c`, the paths from the same configuration), not into the submodule PLZ: it knows only the layout of WEGA (owner 2026-12-20) |
 | lint1 | the lint libraries |
 | csh (one call), `/bin/cp` | to look at: `cp` of the host does |
 | generators built from `src`: mkstr, xstr, spellin, ovsplit, maketerms, symcut, bldtab, suftabmake, proc, mtab, mign, fsepar | to compile for the host: the files they write have the byte order and the int of the Z8000 |
@@ -191,7 +191,7 @@ Each step ends with something that works; step 4 is the largest and stops none o
      Calls of a build under the emulator (WBIN_LOG, 2026-12-21; 4129): cc 617, sh 547, ld 358, cas 305, strip 304, as 228, plz 164,
      scc 121, ar 38, yacc 25, sld 10, lex 3, gld 1, the old compilers 1400 (ccv1 293, ccv0 267, ccv0p 130, ...); not logged:
      wrun (the generators), chkout, /lib/cpp of plz.
-   - [x] (2026-12-21) The PLZ tools and the sh: `host/plz` (plz from `nplz.c`, uimage from `ztoc.1.c`, ported; the passes next to the
+   - [x] (2026-12-21) The PLZ tools and the sh: `host/plzdriver` (plz from `nplz.c`, uimage from `ztoc.1.c`, ported; the passes next to the
      driver), `as`, `plzsys`, `plzcg` of the submodule PLZ, the `sh` of the host (owner: /bin/sh of WEGA is not ported) in `hbin.sh`:
      the release with them 1197 of 1197, 15 of 15. Corpora: uimage 19 of 19 (noinput: the original prints what its stack holds for
      the name), plz 20 of 20 (the fixes of the host plzsys and plzcg, `compare/plzsys/plzhost.py`; the original plzcg writes the

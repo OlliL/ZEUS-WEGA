@@ -58,7 +58,7 @@ make decides what these names are:
 - `host/tools/wbin.sh`: the original programs of the WEGA tree under the emulator `z8k-emu` (`tmp/wega31_root`);
 - `host/release/hbin.sh`: the C99 tools of `host/` under the WEGA names (`RELEASE_HOSTTOOLS=1` for `release.sh`): `cc` and
   `scc` (`host/cc`, with their passes `cpp`, `cparse`, `codgen`, `popt`, `gopt`), `cas`, `ld`, `sld`, `gld`, `ar`, `ranlib`,
-  `strip`, `size`, the PLZ tools (`host/plz`, the submodule `host/PLZ`) and the `sh` of the host.
+  `strip`, `size`, the PLZ tools (`host/plzdriver`, the submodule `host/PLZ`) and the `sh` of the host.
 
 A host tool needs no configuration: it finds what belongs to `host/` next to its own executable (the driver `cc` its passes),
 and the files of the WEGA system below `WEGA_ROOT` (`crt0`, `libc`, the headers, an absolute name such as `/lib/libc.a`).
