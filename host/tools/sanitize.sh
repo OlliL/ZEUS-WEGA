@@ -1,5 +1,5 @@
 #!/bin/sh
-# sanitize.sh [PROG ...]: the host builds (host/cc, host/cas, host/ld, host/ar, host/binutils, host/yacc, host/lex, host/plzdriver, host/chkout) built with the sanitizers
+# sanitize.sh [PROG ...]: the host builds (host/cc, host/cas, host/ld, host/ar, host/binutils, host/yacc, host/lex, host/plzdriver, host/chkout, host/lint1) built with the sanitizers
 # of clang and run on their corpora (corpus.sh --host): a read of memory never written (MemorySanitizer, Linux), a
 # write or read outside an object, undefined behaviour (AddressSanitizer and UndefinedBehaviorSanitizer, macOS: no
 # MemorySanitizer there). Such a read gives what the memory holds, on the host different from run to run (the stack
@@ -35,7 +35,7 @@ mkdir -p $T/WEGA
 W=$T/WEGA/host
 : > $T/build.log
 make -C $W/z8k-emu >> $T/build.log 2>&1 || { echo "sanitize: the emulator does not build (see $T/build.log)"; exit 1; }
-for p in cpp ar binutils cc popt codgen gopt cparse cas ld yacc lex plzdriver chkout; do
+for p in cpp ar binutils cc popt codgen gopt cparse cas ld yacc lex plzdriver chkout lint1; do
 	make -C $W $p HOSTCC="$HCC" >> $T/build.log 2>&1 || { echo "sanitize: $p does not build (see $T/build.log)"; exit 1; }
 done
 

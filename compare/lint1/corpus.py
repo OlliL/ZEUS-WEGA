@@ -12,13 +12,25 @@ import casefile  # noqa: E402
 NAME = 'lint1'
 ORIG = 'usr/lib/lint1'
 PROG = 'lint1'
-CANDIDATES = {'wega': 'src/common/cmd/lint/lint1'}
+CANDIDATES = {'wega': 'src/common/cmd/lint/lint1', 'host': 'host/lint1/lint1'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 ROOT_WRITES = ['tmp/']
 
 PRE = ['machine: pids']
+# the host candidate (host/lint1) runs only the cases of lint1 alone (p1-*): the others start it by the script /usr/bin/lint
+NATIVE_NA = [n for n in (l[3:].strip() for l in open(os.path.join(HERE, 'tests.txt')) if l.startswith('== '))
+             if not n.startswith('p1-')]
+
+
+def host_fixed(name, orig, host, kept, d):
+    """p1-null-pstk (issue #573): the original reads the initializer through the null pointer and gives up, the host
+    program says "illegal initialization" and goes on"""
+    if name != 'p1-null-pstk':
+        return None
+    s = host['steps'][0]
+    return 'null-pstk' if 'illegal initialization' in s and 'cannot recover' in orig['steps'][0] else None
 
 
 def generate(g):

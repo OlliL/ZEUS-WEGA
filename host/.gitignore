@@ -28,3 +28,6 @@ __pycache__/
 /lex/*.o
 /lex/y.tab.c
 /chkout/chkout
+/lint1/lint1
+/lint1/*.o
+/lint1/cgram.c

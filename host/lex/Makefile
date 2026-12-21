@@ -9,6 +9,9 @@
 #   test                 ../tools/corpus.sh --host lex
 
 HOSTCC = cc
+# the skeleton sets its stack pointers to &yys[-1] (the first push increments them): no bounds check of the sanitizers
+# for that file (clang's -fsanitize=undefined stops there)
+NOBOUNDS = -fno-sanitize=bounds
 CFLAGS = -O2 -Wall -Wextra -std=gnu99 -fsigned-char
 YACC = ../yacc/yacc
 YACCPAR = ../../src/common/cmd/yacc/yaccpar
@@ -27,7 +30,7 @@ y.tab.c: parser.y $(YACCPAR)
 	rm -rf yroot
 
 y.tab.o: y.tab.c ldefs.c proto.h
-	$(HOSTCC) $(CFLAGS) -Wno-implicit-int -Wno-unused-label -Wno-implicit-fallthrough -I$(LIB) -c y.tab.c
+	$(HOSTCC) $(CFLAGS) -Wno-implicit-int -Wno-unused-label -Wno-implicit-fallthrough -I$(LIB) $(NOBOUNDS) -c y.tab.c
 
 lmain.o: lmain.c once.c ldefs.c proto.h
 	$(HOSTCC) $(CFLAGS) -I$(LIB) -c lmain.c

@@ -1959,3 +1959,133 @@ i=0; while test $i -lt 24; do echo "int a$i b;" > h$i.h; echo "\043include \"h$i
 -- case
 step: sh t
 host: rm -f h*.h a.c
+
+# ---- lint1 alone (the host candidate: a native program cannot be started by the script /usr/bin/lint) ----------------
+# The input is what /lib/cpp -C -Dlint gives (the \043 lines: its # lines); the output on stdout is the intermediate file
+# of lint2 (lmanifest: union rec, ATYPE), the messages on stderr; -Hh the header message buffer file (removed by a step
+# behind: the fields of a record that its type does not set hold what the stack held, src lerror.c bufhdr).
+
+== p1-defs
+# lint.c outdef: a record per definition and use (LDI, LIB with -v? no: -x), the file name record (fsave, LFN) first
+-- t.i
+\043 1 "t.c"
+int g;
+static int s;
+long f(a, b) int a; char *b; { return a + b[0]; }
+main() { extern int u(); g = f(1, "x"); u(g); return s; }
+-- case
+step: lint1 -vx -Hh t.c
+stdin: t.i
+step: rm -f h
+expect: exit 0
+
+== p1-lib
+# lint.c: the library form of llib-lc (/*LINTLIBRARY*/: libflag, LIB records), -vx as lint.mk makes llib-lc.ln
+-- t.i
+\043 1 "llib-x"
+/*LINTLIBRARY*/
+int	atoi(s) char *s; { return(0); }
+char	*strcpy(a, b) char *a, *b; { return(a); }
+double	atof(s) char *s; { return(0.0); }
+struct x { int a; char b[3]; long c; } xx;
+int	(*sigf(n, f))() int n; int (*f)(); { return(f); }
+-- case
+step: lint1 -vx -Hh llib-x
+stdin: t.i
+step: rm -f h
+expect: exit 0
+
+== p1-port
+# lint.c main: -p keeps the portable sizes (SZINT 32 ...); the types of the records the same, the messages of -p
+-- t.i
+\043 1 "t.c"
+/*LINTLIBRARY*/
+long l;
+int i;
+f() { char c; i = l; c = 300; return c; }
+-- case
+step: lint1 -vxp -Hh t.c
+stdin: t.i
+step: rm -f h
+expect: exit 0
+
+== p1-messages
+# lint.c, lerror.c: the messages of the source file on stderr (the file name first, then the buffered ones at the end)
+-- t.i
+\043 1 "t.c"
+f(a) int a; { int b, c; b = 1; if (a) ; return; }
+g() { int x; return x; }
+h() { long l; int i; i = l; return i; }
+-- case
+step: lint1 -Hh t.c
+stdin: t.i
+step: rm -f h
+expect: output contains 'set but not used'
+
+== p1-header
+# lerror.c bufhdr: a message in an included file goes to the header buffer file; with -Hh it stays (lint2 prints it)
+-- t.i
+\043 1 "t.c"
+\043 1 "t.h"
+static int unused;
+int hf(x) int x; { int y; return x; }
+\043 2 "t.c"
+main() { return hf(1); }
+-- case
+step: lint1 -vx -Hh t.c
+stdin: t.i
+step: rm -f h
+expect: exit 0
+
+== p1-errors
+# cgram.y, pftn.c: syntax errors and redeclarations (uerror: the count, the exit status of lint1)
+-- t.i
+\043 1 "t.c"
+int a; char a;
+int g() { return 1 }
+int h( { }
+-- case
+step: lint1 -Hh t.c
+stdin: t.i
+step: rm -f h
+
+== p1-types
+# lint.c astype: the types of arguments and values in the records (struct, union, enum, pointers, arrays, functions)
+-- t.i
+\043 1 "t.c"
+struct s { int a; struct s *n; };
+union u { int i; long l; };
+enum e { A, B, C };
+struct s *fs(p, q, r, e) struct s *p; union u q; char r[10]; enum e e; { return p->n; }
+unsigned char uc; unsigned short us; unsigned long ul; float fl; double db;
+int (*fp)(); char **pp; int arr[3][4];
+main() { struct s x; union u y; char z[10]; fs(&x, y, z, B); return arr[1][2]; }
+-- case
+step: lint1 -vx -Hh t.c
+stdin: t.i
+step: rm -f h
+expect: exit 0
+
+== p1-long-name
+# lint.c outdef: names cut to LCHNM (8) characters, file names to LFNM (14) (strip: the last part of a path)
+-- t.i
+\043 1 "/a/b/averyverylongfilename.c"
+int averyverylongname(x) int x; { return x; }
+int averyverylongnam2;
+main() { return averyverylongname(averyverylongnam2); }
+-- case
+step: lint1 -vx -Hh /a/b/averyverylongfilename.c
+stdin: t.i
+step: rm -f h
+
+== p1-null-pstk
+# issue #573: an initializer behind a syntax error (f( { } and a declaration): the original reads through the null
+# pointer pstk and ends with "cannot recover from earlier errors" (exit 2); the host program: "illegal initialization"
+-- t.i
+\043 1 "t.c"
+f( { }
+int x;
+-- case
+step: lint1 -Hh t.c
+stdin: t.i
+step: rm -f h

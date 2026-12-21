@@ -41,13 +41,14 @@ OLDROOTABS = $(abspath $(OLDROOT))
 WBIN = $(abspath ../tmp/wbin)
 WPATH = RUN=wrun PATH=$(WBIN):$$PATH
 
-all: cc popt codgen gopt cparse ar binutils cas ld cpp pack yacc lex plzdriver chkout
+all: cc popt codgen gopt cparse ar binutils cas ld cpp pack yacc lex plzdriver chkout lint1
 
-cc ar binutils cas ld pack yacc lex chkout:
+cc ar binutils cas ld pack yacc lex chkout lint1:
 	$(MAKE) -C $@ all
 
-# lex needs yacc (its parser.y)
+# lex and lint1 need yacc (parser.y, cgram.y)
 lex: yacc
+lint1: yacc
 
 # the passes of the compiler: below cc/, as in src/common/cmd/cc (increment 155)
 popt codgen gopt cparse cpp:
@@ -114,4 +115,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: release plz plzdriver yacc lex chkout release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: release plz plzdriver yacc lex chkout lint1 release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
