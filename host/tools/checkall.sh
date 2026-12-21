@@ -301,6 +301,7 @@ rm -rf $T/shiplayer && mkdir -p $T/shiplayer/lib $T/shiplayer/usr/lib $T/shiplay
 build 'lib (make shipinstall)' $T/shipped/WEGA/src/common/lib shipinstall PREFIX=$T/shiplayer
 Z8K_OVERLAY=$T/shiplayer; export Z8K_OVERLAY
 build 'cmd (make shipped)' $C shipped
+build 'wega/cmd (make shipped)' $T/shipped/WEGA/src/wega/cmd shipped
 unset Z8K_OVERLAY
 # the option of the old cas for the PLZ order (-:a-H of ccv0/ccv0p, src/common/cmd/Makefile PLZ) has no place in the shipped build
 if grep -q -e '-:a-H' -e ' -H ' $T/shipped.log; then result 'shipped build: no -H' fail "see $T/shipped.log"; fi
