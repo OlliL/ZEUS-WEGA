@@ -99,10 +99,10 @@ clean:
 objs: nonseg seg
 
 nonseg: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CFLAGS="$(CFLAGS) $(SHIP)" -f ../../../Makefile $(NOBJS)
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CFLAGS="$(CFLAGS) $(SHIP)" -f ../../Makefile $(NOBJS)
 
 seg: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="-DSEG $(SHIP)" -f ../../../Makefile $(SOBJS)
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="-DSEG $(SHIP)" -f ../../Makefile $(SOBJS)
 
 # shipped: every library and loose object of /lib by the shipped cc, scc, as, cas and ar, with -DSHIPPED (the bugs of the
 # original fixed: libc doprnt), the headers of /usr/include (OLDH empty), archives by ar (shipar.sh, not mkar.sh: the

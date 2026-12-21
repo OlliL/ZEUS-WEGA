@@ -155,10 +155,10 @@ _OLD = None
 
 
 def old_tree():
-    """the files and directories of src/ before the move (git HEAD)"""
+    """the files and directories of src/ before the move (git HEAD, or PLACEMENT_BASE)"""
     global _OLD
     if _OLD is None:
-        out = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', 'src'], cwd=REPO, stdout=subprocess.PIPE,
+        out = subprocess.run(['git', 'ls-tree', '-r', '--name-only', os.environ.get('PLACEMENT_BASE', 'HEAD'), 'src'], cwd=REPO, stdout=subprocess.PIPE,
                              universal_newlines=True, check=True).stdout.split()
         t = set(out)
         for f in out:
@@ -179,26 +179,20 @@ def relink_text(text, old, new, side, include_only):
 
     def fix(m):
         ref = m.group(1)
-        pick = None
+        cands = []
         for want in ('self', 'dir'):
+            if cands:
+                break		# a reading that names an existing file or directory wins over one that names only a directory
             for k in range(4):
-                base = os.path.join(od, *(['x'] * k))
-                tgt = os.path.normpath(os.path.join(base, ref))
-                if not tgt.startswith('src'):
-                    continue
-                if (tgt in tree) if want == 'self' else (os.path.dirname(tgt) in tree):
-                    pick = (k, tgt)
-                    break
-            if pick:
-                break
-        if not pick:
-            return ref		# outside src or nothing of the old tree: left as it is
-        k, tgt = pick
-        now = map_old(tgt, side)
-        r = os.path.relpath(now, os.path.join(nd, *(['x'] * k)))
-        if ref.endswith('/') and not r.endswith('/'):
-            r += '/'
-        return r
+                tgt = os.path.normpath(os.path.join(od, *(['x'] * k), ref))
+                if tgt.startswith('src') and ((tgt in tree) if want == 'self' else (os.path.dirname(tgt) in tree)):
+                    r = os.path.relpath(map_old(tgt, side), os.path.join(nd, *(['x'] * k)))
+                    if ref.endswith('/') and not r.endswith('/'):
+                        r += '/'
+                    cands.append(r)
+        if not cands or any(os.path.normpath(r) == os.path.normpath(ref) for r in cands):
+            return ref		# nothing of the old tree, or a reading at which the path still holds (it moved along)
+        return cands[0]
 
     if not include_only:
         return REF.sub(fix, text)

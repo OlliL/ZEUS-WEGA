@@ -18,18 +18,18 @@ nonseg: $(NONSEG)
 
 seg: $(SEG)
 
-ftime.o: ../../../$(V)/sys/ftime.s
-	$(AS) -o ftime.o ../../../$(V)/sys/ftime.s
+ftime.o: ../../$(V)/sys/ftime.s
+	$(AS) -o ftime.o ../../$(V)/sys/ftime.s
 getchar.o: ../../common/stdio/getchar.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/getchar.c
-getegid.o: ../../../$(V)/sys/getegid.s
-	$(AS) -o getegid.o ../../../$(V)/sys/getegid.s
+getegid.o: ../../$(V)/sys/getegid.s
+	$(AS) -o getegid.o ../../$(V)/sys/getegid.s
 getenv.o: ../../common/gen/getenv.c
 	$(CC) $(CFLAGS) -c ../../common/gen/getenv.c
-geteuid.o: ../../../$(V)/sys/geteuid.s
-	$(AS) -o geteuid.o ../../../$(V)/sys/geteuid.s
-getgid.o: ../../../$(V)/sys/getgid.s
-	$(AS) -o getgid.o ../../../$(V)/sys/getgid.s
+geteuid.o: ../../$(V)/sys/geteuid.s
+	$(AS) -o geteuid.o ../../$(V)/sys/geteuid.s
+getgid.o: ../../$(V)/sys/getgid.s
+	$(AS) -o getgid.o ../../$(V)/sys/getgid.s
 getgrent.o: ../../common/gen/getgrent.c
 	$(CC) $(CFLAGS) -c ../../common/gen/getgrent.c
 getgrgid.o: ../../common/gen/getgrgid.c
@@ -42,12 +42,12 @@ getopt.o: ../../common/gen/getopt.c
 	$(CC) $(CFLAGS) -c ../../common/gen/getopt.c
 getpass.o: ../../common/stdio/getpass.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/getpass.c
-getpgrp.o: ../../../$(V)/sys/getpgrp.s
-	$(AS) -o getpgrp.o ../../../$(V)/sys/getpgrp.s
-getpid.o: ../../../$(V)/sys/getpid.s
-	$(AS) -o getpid.o ../../../$(V)/sys/getpid.s
-getppid.o: ../../../$(V)/sys/getppid.s
-	$(AS) -o getppid.o ../../../$(V)/sys/getppid.s
+getpgrp.o: ../../$(V)/sys/getpgrp.s
+	$(AS) -o getpgrp.o ../../$(V)/sys/getpgrp.s
+getpid.o: ../../$(V)/sys/getpid.s
+	$(AS) -o getpid.o ../../$(V)/sys/getpid.s
+getppid.o: ../../$(V)/sys/getppid.s
+	$(AS) -o getppid.o ../../$(V)/sys/getppid.s
 getpw.o: ../../common/gen/getpw.c
 	$(CC) $(CFLAGS) -c ../../common/gen/getpw.c
 getpwent.o: ../../common/gen/getpwent.c
@@ -58,76 +58,76 @@ getpwuid.o: ../../common/gen/getpwuid.c
 	$(CC) $(CFLAGS) -c ../../common/gen/getpwuid.c
 gets.o: ../../common/stdio/gets.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/gets.c
-getuid.o: ../../../$(V)/sys/getuid.s
-	$(AS) -o getuid.o ../../../$(V)/sys/getuid.s
+getuid.o: ../../$(V)/sys/getuid.s
+	$(AS) -o getuid.o ../../$(V)/sys/getuid.s
 getw.o: ../../common/stdio/getw.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/getw.c
 goodmagic.o: ../../common/gen/goodmagic.c
 	$(CC) $(CFLAGS) -c ../../common/gen/goodmagic.c
 index.o: ../../common/gen/index.c
 	$(CC) $(CFLAGS) -c ../../common/gen/index.c
-ioctl.o: ../../../$(V)/sys/ioctl.s
-	$(AS) -o ioctl.o ../../../$(V)/sys/ioctl.s
+ioctl.o: ../../$(V)/sys/ioctl.s
+	$(AS) -o ioctl.o ../../$(V)/sys/ioctl.s
 isatty.o: ../../common/gen/isatty.c
 	$(CC) $(CFLAGS) -c ../../common/gen/isatty.c
-kill.o: ../../../$(V)/sys/kill.s
-	$(AS) -o kill.o ../../../$(V)/sys/kill.s
+kill.o: ../../$(V)/sys/kill.s
+	$(AS) -o kill.o ../../$(V)/sys/kill.s
 l3.o: ../../common/gen/l3.c
 	$(CC) $(CFLAGS) -c ../../common/gen/l3.c
 l64a.o: ../../common/gen/l64a.c
 	$(CC) $(CFLAGS) -c ../../common/gen/l64a.c
 length.o: ../../common/gen/length.c
 	$(CC) $(CFLAGS) -c ../../common/gen/length.c
-link.o: ../../../$(V)/sys/link.s
-	$(AS) -o link.o ../../../$(V)/sys/link.s
-lkdata.o: ../../../$(V)/sys/lkdata.s
-	$(AS) -o lkdata.o ../../../$(V)/sys/lkdata.s
-lock.o: ../../../$(V)/sys/lock.s
-	$(AS) -o lock.o ../../../$(V)/sys/lock.s
+link.o: ../../$(V)/sys/link.s
+	$(AS) -o link.o ../../$(V)/sys/link.s
+lkdata.o: ../../$(V)/sys/lkdata.s
+	$(AS) -o lkdata.o ../../$(V)/sys/lkdata.s
+lock.o: ../../$(V)/sys/lock.s
+	$(AS) -o lock.o ../../$(V)/sys/lock.s
 lsearch.o: ../../common/gen/lsearch.c
 	$(CC) $(CFLAGS) -c ../../common/gen/lsearch.c
-lseek.o: ../../../$(V)/sys/lseek.s
-	$(AS) -o lseek.o ../../../$(V)/sys/lseek.s
+lseek.o: ../../$(V)/sys/lseek.s
+	$(AS) -o lseek.o ../../$(V)/sys/lseek.s
 malloc.o: ../../common/gen/malloc.c
 	$(CC) $(CFLAGS) -c ../../common/gen/malloc.c
-mcount.o: ../../../$(V)/crt/mcount.s
-	$(AS) -o mcount.o ../../../$(V)/crt/mcount.s
-mdmctl.o: ../../../$(V)/sys/mdmctl.s
-	$(AS) -o mdmctl.o ../../../$(V)/sys/mdmctl.s
-mknod.o: ../../../$(V)/sys/mknod.s
-	$(AS) -o mknod.o ../../../$(V)/sys/mknod.s
+mcount.o: ../../$(V)/crt/mcount.s
+	$(AS) -o mcount.o ../../$(V)/crt/mcount.s
+mdmctl.o: ../../$(V)/sys/mdmctl.s
+	$(AS) -o mdmctl.o ../../$(V)/sys/mdmctl.s
+mknod.o: ../../$(V)/sys/mknod.s
+	$(AS) -o mknod.o ../../$(V)/sys/mknod.s
 mkseg.o: ../../seg/sys/mkseg.s
 	$(AS) -o mkseg.o ../../seg/sys/mkseg.s
 mktemp.o: ../../common/gen/mktemp.c
 	$(CC) $(CFLAGS) -c ../../common/gen/mktemp.c
 mon.o: ../../nonseg/gen/mon.c
 	$(CC) $(CFLAGS) -c ../../nonseg/gen/mon.c
-mount.o: ../../../$(V)/sys/mount.s
-	$(AS) -o mount.o ../../../$(V)/sys/mount.s
+mount.o: ../../$(V)/sys/mount.s
+	$(AS) -o mount.o ../../$(V)/sys/mount.s
 mpx.o: ../../common/gen/mpx.c
 	$(CC) $(CFLAGS) -c ../../common/gen/mpx.c
-nice.o: ../../../$(V)/sys/nice.s
-	$(AS) -o nice.o ../../../$(V)/sys/nice.s
+nice.o: ../../$(V)/sys/nice.s
+	$(AS) -o nice.o ../../$(V)/sys/nice.s
 nlist.o: ../../common/gen/nlist.c
 	$(CC) $(CFLAGS) -c ../../common/gen/nlist.c
-open.o: ../../../$(V)/sys/open.s
-	$(AS) -o open.o ../../../$(V)/sys/open.s
-pause.o: ../../../$(V)/sys/pause.s
-	$(AS) -o pause.o ../../../$(V)/sys/pause.s
+open.o: ../../$(V)/sys/open.s
+	$(AS) -o open.o ../../$(V)/sys/open.s
+pause.o: ../../$(V)/sys/pause.s
+	$(AS) -o pause.o ../../$(V)/sys/pause.s
 perror.o: ../../common/gen/perror.c
 	$(CC) $(CFLAGS) -c ../../common/gen/perror.c
-pipe.o: ../../../$(V)/sys/pipe.s
-	$(AS) -o pipe.o ../../../$(V)/sys/pipe.s
+pipe.o: ../../$(V)/sys/pipe.s
+	$(AS) -o pipe.o ../../$(V)/sys/pipe.s
 popen.o: ../../common/stdio/popen.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/popen.c
-pow10.o: ../../../$(V)/gen/pow10.s
-	$(AS) -f -o pow10.o ../../../$(V)/gen/pow10.s
+pow10.o: ../../$(V)/gen/pow10.s
+	$(AS) -f -o pow10.o ../../$(V)/gen/pow10.s
 printf.o: ../../common/stdio/printf.c
 	$(CC) $(CFLAGS) $(OLDH) -c ../../common/stdio/printf.c
-profil.o: ../../../$(V)/sys/profil.s
-	$(AS) -o profil.o ../../../$(V)/sys/profil.s
-ptrace.o: ../../../$(V)/sys/ptrace.s
-	$(AS) -o ptrace.o ../../../$(V)/sys/ptrace.s
+profil.o: ../../$(V)/sys/profil.s
+	$(AS) -o profil.o ../../$(V)/sys/profil.s
+ptrace.o: ../../$(V)/sys/ptrace.s
+	$(AS) -o ptrace.o ../../$(V)/sys/ptrace.s
 putchar.o: ../../common/stdio/putchar.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/putchar.c
 putpwent.o: ../../common/gen/putpwent.c

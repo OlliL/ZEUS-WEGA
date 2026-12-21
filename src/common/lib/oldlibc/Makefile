@@ -392,7 +392,7 @@ LIBv11 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o
 ../libc-v12.a: objs ../libc/build/nonseg/libc.a
 	rm -rf v12.d ; mkdir v12.d ; cp printf/0_4.o v12.d/printf.o ; cp doprnt/0_4.o v12.d/doprnt.o
 	rm -f $@ ; cp ../libc/build/nonseg/libc.a $@
-	cd v12.d ; $(AR) r ../../../libc-v12.a printf.o doprnt.o
+	cd v12.d ; $(AR) r ../../libc-v12.a printf.o doprnt.o
 	rm -rf v12.d
 
 # local (02/84): the shipped library with six members replaced (the libc of ZEUS 3.21 has the same members; _NFILE 40)
@@ -400,14 +400,14 @@ LIBv11 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o
 	rm -rf v14.d ; mkdir v14.d ; cp data/0_2.o v14.d/data.o ; cp filbuf/0_5.o v14.d/filbuf.o ; cp doscan/0_2.o v14.d/doscan.o
 	cp printf/0_8.o v14.d/printf.o ; cp doprnt/0_9.o v14.d/doprnt.o ; cp malloc/0_7.o v14.d/malloc.o
 	rm -f $@ ; cp ../libc/build/nonseg/libc.a $@
-	cd v14.d ; $(AR) r ../../../libc-v14.a data.o filbuf.o doscan.o printf.o doprnt.o malloc.o
+	cd v14.d ; $(AR) r ../../libc-v14.a data.o filbuf.o doscan.o printf.o doprnt.o malloc.o
 	rm -rf v14.d
 
 # stty (12/83): the shipped library with doprnt 0_10
 ../libc-v15.a: objs ../libc/build/nonseg/libc.a
 	rm -rf v15.d ; mkdir v15.d ; cp doprnt/0_10.o v15.d/doprnt.o
 	rm -f $@ ; cp ../libc/build/nonseg/libc.a $@
-	cd v15.d ; $(AR) r ../../../libc-v15.a doprnt.o
+	cd v15.d ; $(AR) r ../../libc-v15.a doprnt.o
 	rm -rf v15.d
 
 # labelit (02/83), more (03/83), init (04/83 .. 07/83): libc-v9 with printf, doprnt 0_2, freopen, fseek 0_1, ctime 0_1,

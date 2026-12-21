@@ -29,9 +29,9 @@ ALL_TARGETS = build/nonseg/libc.a build/seg/slibc.a
 all: $(ALL_TARGETS)
 
 build/nonseg/libc.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../../Make.$$m V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../../Makefile V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../Make.$$m V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
 build/seg/slibc.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../../Make.$$m V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../../Makefile V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../Make.$$m V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
 
 install: $(ALL_TARGETS)
 	sh ../../../mkdirs.sh $(PREFIX)/lib
@@ -103,11 +103,11 @@ slibc.a: $(SLIBC_MEMBERS) Library.SC ../../mkar.sh
 	rm -f slibc.a
 	$(MKAR) slibc.a $(SLIBC_MEMBERS) Library.SC || exit 1
 
-Library.SC: ../../../$(V)/Library.SC
-	cp ../../../$(V)/Library.SC Library.SC
+Library.SC: ../../$(V)/Library.SC
+	cp ../../$(V)/Library.SC Library.SC
 
-arhdr.o: ../../../$(V)/arhdr.s
-	$(CAS) -u -o arhdr.o ../../../$(V)/arhdr.s
+arhdr.o: ../../$(V)/arhdr.s
+	$(CAS) -u -o arhdr.o ../../$(V)/arhdr.s
 
 crt0.o: ../../nonseg/csu/crt0.s
 	$(AS) -o crt0.o ../../nonseg/csu/crt0.s

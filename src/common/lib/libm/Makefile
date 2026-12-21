@@ -26,10 +26,10 @@ COBJS = asin.o atan.o fmod.o gamma.o hypot.o jn.o j0.o j1.o pow.o log.o sin.o ta
 all: build/nonseg/libm.a build/seg/slibm.a
 
 build/nonseg/libm.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) FPUTIL=fputil.s -f ../../../Makefile libm.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) FPUTIL=fputil.s -f ../../Makefile libm.a
 
 build/seg/slibm.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) FPUTIL=sfputil.s -f ../../../Makefile slibm.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) FPUTIL=sfputil.s -f ../../Makefile slibm.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/lib
@@ -58,8 +58,8 @@ slibm.a: $(COBJS) fputil.o ../../sarhdr.s ../../mkar.sh ../../Library.SC
 # obj targets
 ###################
 
-fputil.o: ../../../$(FPUTIL)
-	$(AS) -f -o fputil.o ../../../$(FPUTIL)
+fputil.o: ../../$(FPUTIL)
+	$(AS) -f -o fputil.o ../../$(FPUTIL)
 asin.o: ../../asin.c
 	$(CC) $(CFLAGS) -c ../../asin.c
 atan.o: ../../atan.c

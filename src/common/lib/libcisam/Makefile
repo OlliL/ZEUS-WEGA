@@ -14,7 +14,7 @@ CC = ccv1c
 SCC = sccv1c
 CAS = cas
 PREFIX = /
-CFLAGS = -O -I../../.. $(SHIP)
+CFLAGS = -O -I../.. $(SHIP)
 # make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)
 BUILDDIR =
 SHIP =
@@ -24,10 +24,10 @@ OBJS = build.o open.o read.o audit.o btree.o node.o item.o key.o lock.o supp.o b
 all: build/nonseg/libcisam.a build/seg/slibcisam.a
 
 build/nonseg/libcisam.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../../Makefile libcisam.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcisam.a
 
 build/seg/slibcisam.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../../Makefile slibcisam.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcisam.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
