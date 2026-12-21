@@ -232,8 +232,9 @@ None at the moment.
    writes the CSV from these rules (every file of `WEGA/` its place, exactly one), checks it and works from it; it is looked at before the move.
 3. [x] The new repository (2026-12-21): `~/git/ZEUS-WEGA`, the whole history of P8000 (3652 commits, the same ids) in the branch `wega31`; removed
    what is not `WEGA/` (firmware, mame, UDOS, HANDOFF_mame.md, inh.p8000.doc). Kept at the top: `.gitignore`, `.gitmodules` (the submodule
-   `WEGA/host/PLZ`, not checked out yet), `.claude`. Still pointing to the removed `mame/`: `mame/LOG.md` in CLAUDE.md, KNOWLEDGE.md, 117, 180,
-   `mamerun.py`, `ud8.py` (to be turned to the repository P8000 in step 4).
+   `WEGA/host/PLZ`, not checked out yet), `.claude`. What names `mame/` (LOG.md, tools) names it as a file
+   of the repository P8000 (owner 2026-12-21). On GitHub since 2026-12-21 (the one push of the owner's word; the submodule PLZ checked out from
+   there).
 4. [ ] `git mv` into the new structure, package by package, with the Makefiles, the paths of `host/` and `compare/`; checkall after each step.
 5. [ ] The old tool chain to `old/` (BUILD.wega, one `oldcc.h`), the cleaned compiler in `src/common`; checkall.
 6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA.

@@ -73,13 +73,13 @@ them (owner 2026-11-16: they are to be written by a simpler AI).
   the installation: `sa.install`, CONTENTS of the floppies, the man pages fd(4), ud(4) if present).
 - Today `hostpath` passes `/dev/...` to the host; `ioctl` always fails with ENOTTY; there is no terminal.
 - MAME (`/mnt/share/git/mame`, machine `p8000`) runs the real 8-bit firmware and boots WEGA: an independent check of the
-  model's bytes is possible there (`mame/LOG.md`); UDOS in MAME lists a floppy with `CAT D=1 F=L P=&` (LOG.md section 8):
+  model's bytes is possible there (`mame/LOG.md` of the repository P8000); UDOS in MAME lists a floppy with `CAT D=1 F=L P=&` (LOG.md section 8):
   a check of the UDOS images the model writes.
 - The UDOS file system (NDOS) is documented in the UDOS Systemhandbuch (`tmp/wega31_books/UDOS_Systemhandbuch.txt`,
   chapter 5: the directory, the descriptor sector, the pointer sector, the NDOS calls).
 - Sample UDOS floppies (owner): `udossys.cqm` (the UDOS system disk, 75 files) and `w31start.cqm` (the WEGA start disk,
   57 files) in the owner's MAME floppy directory (`../mame/floppies` of the owner's download tree); `dskconv -itype copyqm
-  ... -otype raw` (libdsk, installed) turns them into RAW images of 655360 bytes. The file lists of both: `mame/LOG.md`
+  ... -otype raw` (libdsk, installed) turns them into RAW images of 655360 bytes. The file lists of both: `mame/LOG.md` of the repository P8000
   section 8.
 
 ## Steps

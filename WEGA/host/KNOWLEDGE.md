@@ -695,7 +695,7 @@ Validation:
 - `wegafs.py` the WEGA file system (System III) in an image (floppy, partition): info, ls, cat, extract (the owners in
   DIR.owners), format (byte for byte WEGA's /etc/mkfs, measured for 100 ... 65000 blocks: BLOCKS/25 i-node blocks, m/n
   1 72, s_tfree one too high), put, mkdir (valid: WEGA's fsck finds nothing; not the kernel's choice of blocks); built
-  like `udosfs.py`; the same trees as `mame/tools/wegafs.py` on all 17 WEGA 3.1 disks. The
+  like `udosfs.py`; the same trees as `mame/tools/wegafs.py` of the repository P8000 on all 17 WEGA 3.1 disks. The
   installation floppies are such file systems; their files carry the owners of the original (e.g. uucp: uid 2,
   set-user-id).
 - `sstrings.py` NUL-terminated strings from the data sections.
@@ -924,7 +924,7 @@ Sources: `UDOS/WEGA/koppeldoc` and `K.*.S` (beside `WEGA/`: the coupling softwar
   sector, track by track, the high bit first, 1 used; on a system disk it also holds the 38 sectors of the system (the
   boot loader and the GET/SAVE package of the monitor) that belong to no file. Checked on 8 sample disks (the map equals
   the sectors of the files on every data disk) and with UDOS in MAME (STATUS shows the two counts). Measured: `udossys.cqm` (UDOS system disk, 75 files) and `w31start.cqm` (WEGA start
-  disk, 57 files), converted with `dskconv -itype copyqm -otype raw`; the lists agree with `mame/LOG.md` section 8, and
+  disk, 57 files), converted with `dskconv -itype copyqm -otype raw`; the lists agree with `mame/LOG.md` section 8 (the repository P8000), and
   `MON8_1_3.1`, `MON16_1H_3.1_UDOS`, `MON8_1_3.1_UDOS` read from them are byte-identical with the ROM dumps of MAME,
   `sa.install` (records of 200H) with `/sa.install` of the WEGA tree.
 

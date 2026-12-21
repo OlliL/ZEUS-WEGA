@@ -24,10 +24,10 @@ and without the old compilers. So no effort goes into what is thrown away then (
 ## Read first
 
 - `CLAUDE.md`; `host/tools/checkall.sh` (the install tree); `src/Makefile` (the stages).
-- `host/tools/mamerun.py` (MAME driven from Python: console on a socket, floppies in and out, NMI, exit), `mame/LOG.md` section 7 (the installation of WEGA
+- `host/tools/mamerun.py` (MAME driven from Python: console on a socket, floppies in and out, NMI, exit), `mame/LOG.md` section 7 of the repository P8000 (the installation of WEGA
   in MAME), section 14 (tools, cautions).
 - `host/tools/mkzfs.py`, `wegafs.py` (file systems and disk images); `host/floppies/README.md`.
-- Floppies: `../mame/tools/wega_install.py` (head comment: CONTENTS format), `src/cmd/standalone/sa.install.c`.
+- Floppies: `mame/tools/wega_install.py` of the repository P8000 (head comment: CONTENTS format), `src/cmd/standalone/sa.install.c`.
 
 ## Decisions
 
@@ -81,7 +81,7 @@ and without the old compilers. So no effort goes into what is thrown away then (
     and `/dev/ud` works (getud, putud, format; fd(4), ud(4): not after a start by the monitor command `X`).
   - Input to WEGA (shell, login) needs 7E1, every character with even parity (`send(..., parity=True)`); the monitors
     and the boot loader take plain characters.
-  - Multi-user mode (mame/LOG.md section 7, step 9): RETURN at the 8-bit monitor, then only NMI: after the hardware test
+  - Multi-user mode (`mame/LOG.md` of the repository P8000, section 7, step 9): RETURN at the 8-bit monitor, then only NMI: after the hardware test
     the boot program starts the kernel from md(0,16000) by itself; login `wega`, password `root`.
   - A UDOS disk in the second drive at boot time makes UDOS stop (error C4, or C2 for an empty one): put it in after the
     boot (mamerun.py `insert`, the Lua command `swap`).

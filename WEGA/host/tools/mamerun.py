@@ -11,7 +11,7 @@ NDOS, the coupling): a session starts MAME without picture and sound, its consol
 
 MAME: /mnt/share/git/mame/mame (MAME_BIN), its floptool beside it; ROMs: MAME_ROMS (the roms directory of that MAME
 tree: a directory per machine) and MAME_ROMS8 (the owner's ROM files, flat: linked as WORK/roms/p8000). The floppies go in as RAW (host/tools/imd.py: RAW -> IMD -> floptool -> MFI) and come back the same way.
-Machines (mame/LOG.md): p8000 (8-bit only, UDOS), p8000_16 (with the 16-bit board: WEGA from a hard disk image)."""
+Machines (mame/LOG.md of the repository P8000): p8000 (8-bit only, UDOS), p8000_16 (with the 16-bit board: WEGA from a hard disk image)."""
 import os
 import paths
 import shutil

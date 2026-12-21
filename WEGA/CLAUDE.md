@@ -133,4 +133,4 @@ signal handlers run (`host/z8k-emu/README.md`, "Signals"); no core file is writt
 - System behaviour, kernel interfaces: `tmp/wega31_kernel`, `src/uts`, `src/head/sys`.
 - Sources to start from: `tmp/sys3` (System III); for what is specific to the Z8000: `tmp/plexus` (see Rules). Original binaries: `tmp/wega31_root`;
   floppies: `tmp/wega31_disks`.
-- Real machine behaviour: `/mnt/share/git/mame/`, `mame/LOG.md` in the repository (beside `WEGA/`).
+- Real machine behaviour: `/mnt/share/git/mame/`, `mame/LOG.md` of the repository P8000 (github.com/OlliL/P8000, where this tree comes from).
