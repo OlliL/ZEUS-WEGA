@@ -14,6 +14,7 @@ NAME = 'UGETTY'
 ORIG = 'etc/UGETTY'
 PROG = 'getty'
 CANDIDATES = {'wega': 'src/common/cmd/UGETTY'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 ROOT_WRITES = ['etc/utmp', 'usr/adm/wtmp']	# rmut writes the entry of the line (the tree has neither file)
 

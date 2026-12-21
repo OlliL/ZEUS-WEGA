@@ -12,6 +12,7 @@ NAME = 'delta'
 ORIG = 'usr/bin/delta'
 PROG = 'delta'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/delta'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['usr/bin/']	# the case without bdiff
 INSTALLED = True
 TIMEOUT = 120

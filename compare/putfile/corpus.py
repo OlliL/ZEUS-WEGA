@@ -12,6 +12,7 @@ NAME = 'putfile'
 ORIG = 'bin/putfile'
 PROG = 'putfile'
 CANDIDATES = {'wega': 'src/common/cmd/remote/putfile'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

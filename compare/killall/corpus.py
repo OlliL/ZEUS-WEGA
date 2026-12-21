@@ -14,6 +14,7 @@ NAME = 'killall'
 ORIG = 'etc/killall'
 PROG = 'killall'
 CANDIDATES = {'wega': 'src/common/cmd/killall.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 PRE = ['machine: user 0 0', 'machine: pids', 'machine: time 600000000', 'machine: console',

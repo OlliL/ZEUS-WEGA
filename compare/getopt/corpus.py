@@ -11,6 +11,7 @@ NAME = 'getopt'
 ORIG = 'usr/bin/getopt'
 PROG = 'getopt'
 CANDIDATES = {'wega': 'src/common/cmd/getopt'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

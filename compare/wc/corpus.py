@@ -11,6 +11,7 @@ NAME = 'wc'
 ORIG = 'usr/bin/wc'
 PROG = 'wc'
 CANDIDATES = {'wega': 'src/common/cmd/wc'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

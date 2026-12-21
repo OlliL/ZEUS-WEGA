@@ -12,6 +12,7 @@ NAME = 'prs'
 ORIG = 'usr/bin/prs'
 PROG = 'prs'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/prs'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['usr/bin/']	# the case without get
 INSTALLED = True
 TIMEOUT = 120

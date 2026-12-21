@@ -11,6 +11,7 @@ NAME = 'checkcw'
 ORIG = 'usr/bin/checkcw'
 PROG = 'checkcw'
 CANDIDATES = {'wega': 'src/common/cmd/checkcw'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit
 

@@ -13,6 +13,7 @@ NAME = 'verify'
 ORIG = 'bin/verify'
 PROG = 'verify'
 CANDIDATES = {'wega': 'src/wega/cmd/verify/1.5/verify'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

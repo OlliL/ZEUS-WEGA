@@ -11,6 +11,7 @@ NAME = 'script'
 ORIG = 'usr/bin/script'
 PROG = 'script'
 CANDIDATES = {'wega': 'src/common/cmd/script'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

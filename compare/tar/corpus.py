@@ -14,6 +14,7 @@ NAME = 'tar'
 ORIG = 'bin/tar'
 PROG = 'tar'
 CANDIDATES = {'wega': 'src/wega/cmd/tar'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 IN_TMP = True
 TOUCH = "host: find . -exec touch -h -d '1988-03-04 05:06:07 UTC' {} +"

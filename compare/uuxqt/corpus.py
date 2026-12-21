@@ -14,6 +14,7 @@ NAME = 'uuxqt'
 ORIG = 'usr/lib/uucp/uuxqt'
 PROG = 'uuxqt'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uuxqt'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy

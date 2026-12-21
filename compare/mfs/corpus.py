@@ -15,6 +15,7 @@ NAME = 'mfs'
 ORIG = 'etc/mfs'
 PROG = 'mfs'
 CANDIDATES = {'wega': 'src/common/cmd/mfs.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ALIASES = {'umfs': 'etc/umfs'}
 INSTALLED = True
 ROOT_COPY = ['etc/mnttab']

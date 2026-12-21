@@ -12,6 +12,7 @@ NAME = 'down'
 ORIG = 'etc/down'
 PROG = 'down'
 CANDIDATES = {'wega': 'src/common/cmd/down.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 ROOT_COPY = ['etc/motd']
 TIMEOUT = 120

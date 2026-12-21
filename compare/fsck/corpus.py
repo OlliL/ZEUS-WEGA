@@ -13,6 +13,7 @@ NAME = 'fsck'
 ORIG = 'etc/fsck'
 PROG = 'fsck'
 CANDIDATES = {'wega': 'src/common/cmd/fsck'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

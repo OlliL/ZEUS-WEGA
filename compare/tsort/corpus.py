@@ -11,6 +11,7 @@ NAME = 'tsort'
 ORIG = 'usr/bin/tsort'
 PROG = 'tsort'
 CANDIDATES = {'wega': 'src/common/cmd/tsort'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit
 

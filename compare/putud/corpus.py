@@ -12,6 +12,7 @@ NAME = 'putud'
 ORIG = 'bin/putud'
 PROG = 'putud'
 CANDIDATES = {'wega': 'src/wega/cmd/putud'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

@@ -11,6 +11,7 @@ NAME = 'whatis'
 ORIG = 'usr/bin/whatis'
 PROG = 'whatis'
 CANDIDATES = {'wega': 'src/common/cmd/whatis'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 INSTALLED = True   # whatis reads /usr/lib/whatis of the tree
 RC_UNDEFINED = True   # main of the original ends without exit: the status is what main leaves in r2

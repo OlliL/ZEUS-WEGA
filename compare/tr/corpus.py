@@ -12,6 +12,7 @@ NAME = 'tr'
 ORIG = 'bin/tr'
 PROG = 'tr'
 CANDIDATES = {'wega': 'src/common/cmd/tr'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

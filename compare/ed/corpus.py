@@ -15,6 +15,7 @@ NAME = 'ed'
 ORIG = 'bin/ed'
 PROG = 'ed'
 CANDIDATES = {'wega': 'src/common/cmd/ed/ed'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True	# called from a shell: behind a pipe ed goes on after an error
 ROOT_WRITES = ['usr/lib/makekey']	# the case crypt-no-key
 TIMEOUT = 60

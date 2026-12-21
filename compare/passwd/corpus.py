@@ -12,6 +12,7 @@ NAME = 'passwd'
 ORIG = 'bin/passwd'
 PROG = 'passwd'
 CANDIDATES = {'wega': 'src/common/cmd/passwd'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 ROOT_WRITES = ['etc/', 'usr/spool/mail/', 'tmp/']	# the files it replaces, the mail to the members
 

@@ -12,6 +12,7 @@ NAME = 'timex'
 ORIG = 'usr/bin/timex'
 PROG = 'timex'
 CANDIDATES = {'wega': 'src/common/cmd/timex'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

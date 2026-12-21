@@ -21,6 +21,7 @@ ORIG = 'bin/ex'
 PROG = 'ex'
 ALIASES = {'edit': 'bin/edit', 'vi': 'bin/vi', 'view': 'bin/view'}
 CANDIDATES = {'wega': 'src/common/cmd/ex/ex'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True	# called from a shell (stty)
 ROOT_WRITES = ['usr/preserve/', 'usr/spool/mail/', 'tmp/', 'x.out']	# the preserved buffers, the mail about them
 TIMEOUT = 60

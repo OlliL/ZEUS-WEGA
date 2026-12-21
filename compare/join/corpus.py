@@ -11,6 +11,7 @@ NAME = 'join'
 ORIG = 'usr/bin/join'
 PROG = 'join'
 CANDIDATES = {'wega': 'src/common/cmd/join'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

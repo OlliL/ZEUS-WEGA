@@ -13,6 +13,7 @@ NAME = 'mvdir'
 ORIG = 'etc/mvdir'
 PROG = 'mvdir'
 CANDIDATES = {'wega': 'src/common/cmd/mvdir.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 

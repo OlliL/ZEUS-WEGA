@@ -12,6 +12,7 @@ NAME = 'regcmp'
 ORIG = 'bin/regcmp'
 PROG = 'regcmp'
 CANDIDATES = {'wega': 'src/common/cmd/regcmp'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

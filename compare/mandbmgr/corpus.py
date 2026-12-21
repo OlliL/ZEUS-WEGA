@@ -13,6 +13,7 @@ NAME = 'mandbmgr'
 ORIG = 'etc/man.dbmgr'
 PROG = 'man.dbmgr'
 CANDIDATES = {'wega': 'src/common/cmd/man.dbmgr.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 300
 FS = 'python3 $WEGA_HOST/tools/wegafs.py format tmp.img %d 500000000'

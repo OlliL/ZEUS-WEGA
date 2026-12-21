@@ -13,6 +13,7 @@ NAME = 'install'
 ORIG = 'etc/install'
 PROG = 'install'
 CANDIDATES = {'wega': 'src/common/cmd/install.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 300
 ROOT_WRITES = ['usr/bin/OLDzzprog']	# what the program writes into the tree: the file it replaces, kept under the name OLD<name> (old-in-default)

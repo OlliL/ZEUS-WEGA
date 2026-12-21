@@ -15,6 +15,7 @@ NAME = 'upkeep'
 ORIG = 'etc/upkeep'
 PROG = 'upkeep'
 CANDIDATES = {'wega': 'src/common/cmd/upkeep'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

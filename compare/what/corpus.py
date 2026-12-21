@@ -11,6 +11,7 @@ NAME = 'what'
 ORIG = 'usr/bin/what'
 PROG = 'what'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/what'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit: the status is what main leaves in r2
 

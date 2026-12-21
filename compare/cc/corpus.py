@@ -10,6 +10,7 @@ NAME = 'cc'
 ORIG = 'bin/cc'
 PROG = 'cc'
 CANDIDATES = {'wega': 'src/common/cmd/cc/build/nonseg/cc', 'host': 'host/cc/cc'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 # pass paths that exist in both worlds, so that the access() tests agree
 PASSES = '-TO/bin/sh -TP/bin/sh'    # /bin/ld does not exist on macOS
 

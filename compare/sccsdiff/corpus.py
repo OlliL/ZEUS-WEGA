@@ -12,6 +12,7 @@ NAME = 'sccsdiff'
 ORIG = 'usr/bin/sccsdiff'
 PROG = 'sccsdiff'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/src/sccsdiff'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

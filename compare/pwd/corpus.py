@@ -14,6 +14,7 @@ NAME = 'pwd'
 ORIG = 'bin/pwd'
 PROG = 'pwd'
 CANDIDATES = {'wega': 'src/common/cmd/pwd'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True	# called by its path from a shell
 TIMEOUT = 60
 

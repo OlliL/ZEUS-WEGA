@@ -12,6 +12,7 @@ NAME = 'cpio'
 ORIG = 'usr/bin/cpio'
 PROG = 'cpio'
 CANDIDATES = {'wega': 'src/common/cmd/cpio'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

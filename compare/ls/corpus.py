@@ -16,6 +16,7 @@ NAME = 'ls'
 ORIG = 'bin/ls'
 PROG = 'ls'
 CANDIDATES = {'wega': 'src/common/cmd/ls'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

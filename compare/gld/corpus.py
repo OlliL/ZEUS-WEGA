@@ -14,6 +14,7 @@ NAME = 'gld'
 ORIG = 'bin/gld'
 PROG = 'gld'
 CANDIDATES = {'wega': 'src/wega/cmd/gld', 'host': 'host/ld/gld'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 NATIVE_NA = ['u*']	# fixtures.py OWNUNDEF
 ROOT_FILES = ['lib/scrt0.o', 'lib/slibc.a', 'lib/slibib.a', 'usr/lib/slibib.a', 'z/bin/lib/slibib.a']

@@ -12,6 +12,7 @@ NAME = 'cpp'
 ORIG = 'lib/cpp'
 PROG = 'cpp'
 CANDIDATES = {'wega': 'src/common/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_FILES = ['usr/include']
 TIMEOUT = 20
 

@@ -11,6 +11,7 @@ NAME = 'calendar'
 ORIG = 'usr/bin/calendar'
 PROG = 'calendar'
 CANDIDATES = {'wega': 'src/common/cmd/calendar.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

@@ -12,6 +12,7 @@ NAME = 'update'
 ORIG = 'etc/update'
 PROG = 'update'
 CANDIDATES = {'wega': 'src/common/cmd/update'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 INSTALLED = True	# the case calls it as /etc/update from a shell (the kill in the same step: a process of an earlier step is
 				# not known to the emulator in the next one)

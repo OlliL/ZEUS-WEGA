@@ -12,6 +12,7 @@ NAME = 'tbl'
 ORIG = 'usr/bin/tbl'
 PROG = 'tbl'
 CANDIDATES = {'wega': 'src/common/cmd/text/tbl.d/tbl'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

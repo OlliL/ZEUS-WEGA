@@ -12,6 +12,7 @@ NAME = 'tabs'
 ORIG = 'usr/bin/tabs'
 PROG = 'tabs'
 CANDIDATES = {'wega': 'src/common/cmd/tabs'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

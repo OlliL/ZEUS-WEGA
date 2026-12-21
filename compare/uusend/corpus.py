@@ -14,6 +14,7 @@ NAME = 'uusend'
 ORIG = 'bin/uusend'
 PROG = 'uusend'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uusend'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['usr/spool/uucp/', 'tmp/']	# ~user, the public directory
 TESTS = os.path.join(HERE, 'tests.txt')
 

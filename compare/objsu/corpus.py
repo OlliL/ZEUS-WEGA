@@ -11,6 +11,7 @@ NAME = 'objsu'
 ORIG = 'usr/bin/objsu'
 PROG = 'objsu'
 CANDIDATES = {'wega': 'src/common/cmd/objsu'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/objsu: the candidate lies there in the layer
 

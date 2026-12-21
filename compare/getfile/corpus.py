@@ -12,6 +12,7 @@ NAME = 'getfile'
 ORIG = 'bin/getfile'
 PROG = 'getfile'
 CANDIDATES = {'wega': 'src/common/cmd/remote/getfile'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 90
 
 

@@ -13,6 +13,7 @@ NAME = 'env'
 ORIG = 'bin/env'
 PROG = 'env'
 CANDIDATES = {'wega': 'src/common/cmd/env'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

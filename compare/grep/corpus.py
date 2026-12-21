@@ -13,6 +13,7 @@ NAME = 'grep'
 ORIG = 'bin/grep'
 PROG = 'grep'
 CANDIDATES = {'wega': 'src/common/cmd/grep'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

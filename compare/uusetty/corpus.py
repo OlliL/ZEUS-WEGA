@@ -15,6 +15,7 @@ NAME = 'uusetty'
 ORIG = 'usr/lib/uucp/uusetty'
 PROG = 'uusetty'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uusetty'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 ROOT_WRITES = ['etc/']

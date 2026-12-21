@@ -17,6 +17,7 @@ NAME = 'bc'
 ORIG = 'bin/bc'
 PROG = 'bc'
 CANDIDATES = {'wega': 'src/common/cmd/bc/bc'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
 

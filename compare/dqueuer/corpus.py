@@ -14,6 +14,7 @@ NAME = 'dqueuer'
 ORIG = 'etc/dqueuer'
 PROG = 'dqueuer'
 CANDIDATES = {'wega': 'src/common/cmd/queuer/dqueuer'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'tmp/']	# -n makes the status files of the devices and classes
 ROOT_COPY = ['usr/spool/queuer/config']	# the cfg- cases write their own configuration

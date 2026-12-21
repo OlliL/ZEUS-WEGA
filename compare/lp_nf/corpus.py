@@ -12,6 +12,7 @@ NAME = 'lp_nf'
 ORIG = 'usr/lib/lp_nf'
 PROG = 'lp_nf'
 CANDIDATES = {'wega': 'src/common/cmd/backend/lp_nf'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 

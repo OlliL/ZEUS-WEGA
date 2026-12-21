@@ -11,6 +11,7 @@ NAME = 'csplit'
 ORIG = 'usr/bin/csplit'
 PROG = 'csplit'
 CANDIDATES = {'wega': 'src/common/cmd/csplit'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True	# called from a shell
 TIMEOUT = 60
 

@@ -11,6 +11,7 @@ NAME = 'rmdir'
 ORIG = 'bin/rmdir'
 PROG = 'rmdir'
 CANDIDATES = {'wega': 'src/common/cmd/rmdir'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

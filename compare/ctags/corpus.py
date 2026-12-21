@@ -13,6 +13,7 @@ NAME = 'ctags'
 ORIG = 'usr/bin/ctags'
 PROG = 'ctags'
 CANDIDATES = {'wega': 'src/common/cmd/ctags/ctags'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

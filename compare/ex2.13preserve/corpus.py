@@ -13,6 +13,7 @@ NAME = 'ex2.13preserve'
 ORIG = 'usr/lib/ex2.13preserve'
 PROG = 'ex2.13preserve'
 CANDIDATES = {'wega': 'src/common/cmd/ex/ex2.13preserve'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 ROOT_WRITES = ['usr/preserve/', 'usr/spool/mail/', 'tmp/']

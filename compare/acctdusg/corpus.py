@@ -12,6 +12,7 @@ NAME = 'acctdusg'
 ORIG = 'usr/lib/acct/acctdusg'
 PROG = 'acctdusg'
 CANDIDATES = {'wega': 'src/common/cmd/acct/acctdusg'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

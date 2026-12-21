@@ -12,6 +12,7 @@ NAME = 'acctcon2'
 ORIG = 'usr/lib/acct/acctcon2'
 PROG = 'acctcon2'
 CANDIDATES = {'wega': 'src/common/cmd/acct/acctcon2'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 RC_UNDEFINED = True
 TIMEOUT = 30
 

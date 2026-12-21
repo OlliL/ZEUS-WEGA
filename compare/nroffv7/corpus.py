@@ -12,6 +12,7 @@ NAME = 'nroffv7'
 ORIG = 'usr/bin/nroffv7'
 PROG = 'nroffv7'
 CANDIDATES = {'wega': 'src/common/cmd/text/roffv7.d/nroffv7'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

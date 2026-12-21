@@ -11,6 +11,7 @@ NAME = 'tty'
 ORIG = 'usr/bin/tty'
 PROG = 'tty'
 CANDIDATES = {'wega': 'src/common/cmd/tty'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

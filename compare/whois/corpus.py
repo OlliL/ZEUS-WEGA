@@ -14,6 +14,7 @@ NAME = 'whois'
 ORIG = 'usr/bin/whois'
 PROG = 'whois'
 CANDIDATES = {'wega': 'src/common/cmd/whois'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 ROOT_COPY = ['etc/whois', 'etc/passwd']
 ROOT_WRITES = ['etc/whois', 'etc/owhois', 'etc/whois.copy', 'etc/whois.temp', 'etc/passwd.tmp', 'etc/local', 'etc/w2/']

@@ -16,6 +16,7 @@ ORIG = 'bin/mv'
 PROG = 'mv'
 ALIASES = {'cp': 'bin/cp', 'ln': 'bin/ln', 'copy': 'bin/mv'}
 CANDIDATES = {'wega': 'src/common/cmd/mv'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

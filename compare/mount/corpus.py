@@ -13,6 +13,7 @@ NAME = 'mount'
 ORIG = 'etc/mount'
 PROG = 'mount'
 CANDIDATES = {'wega': 'src/common/cmd/mount'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 ROOT_COPY = ['etc/mnttab']	# mount writes it anew
 

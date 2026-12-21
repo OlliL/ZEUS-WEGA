@@ -16,6 +16,7 @@ NAME = 'cparse'
 ORIG = 'lib/cparse'
 PROG = 'cparse'
 CANDIDATES = {'wega': 'src/common/cmd/cc/cparse/build/nonseg/cparse', 'host': 'host/cc/cparse/cparse'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_FILES = ['usr/include']
 PREP_FILES = ['lib/cpp', 'usr/include']
 EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file t.I contains abs\n'}

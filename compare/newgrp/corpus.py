@@ -12,6 +12,7 @@ NAME = 'newgrp'
 ORIG = 'bin/newgrp'
 PROG = 'newgrp'
 CANDIDATES = {'wega': 'src/common/cmd/newgrp'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

@@ -16,6 +16,7 @@ NAME = 'chkin'
 ORIG = 'bin/chkin'
 PROG = 'chkin'
 CANDIDATES = {'wega': 'src/common/cmd/zsc/chkin'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['bin/diff']	# the case no-diff
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 10

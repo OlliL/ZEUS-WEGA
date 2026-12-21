@@ -5,4 +5,5 @@ NAME = 'ar'
 ORIG = 'bin/ar'
 PROG = 'ar'
 CANDIDATES = {'wega': 'src/common/cmd/ar', 'host': 'host/ar/ar'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_FILES = ['lib/libc.a', 'lib/slibc.a']

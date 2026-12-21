@@ -11,6 +11,7 @@ NAME = 'man'
 ORIG = 'usr/bin/man'
 PROG = 'man'
 CANDIDATES = {'wega': 'src/common/cmd/man'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['tmp/']	# the formatted pages in /tmp/man
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit

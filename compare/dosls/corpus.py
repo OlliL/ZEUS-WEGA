@@ -13,6 +13,7 @@ NAME = 'dosls'
 ORIG = 'usr/bin/dosls'
 PROG = 'dosls'
 CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/dosls'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

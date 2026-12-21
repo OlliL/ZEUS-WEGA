@@ -13,6 +13,7 @@ NAME = 'atrun'
 ORIG = 'usr/lib/atrun'
 PROG = 'atrun'
 CANDIDATES = {'wega': 'src/common/cmd/atrun'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/at/']

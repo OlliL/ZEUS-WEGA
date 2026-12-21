@@ -11,6 +11,7 @@ NAME = 'whoami'
 ORIG = 'usr/bin/whoami'
 PROG = 'whoami'
 CANDIDATES = {'wega': 'src/common/cmd/whoami'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

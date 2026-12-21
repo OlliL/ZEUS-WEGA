@@ -12,6 +12,7 @@ NAME = 'acctcom'
 ORIG = 'usr/bin/acctcom'
 PROG = 'acctcom'
 CANDIDATES = {'wega': 'src/common/cmd/acct/acctcom'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

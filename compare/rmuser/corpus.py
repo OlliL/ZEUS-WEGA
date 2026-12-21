@@ -13,6 +13,7 @@ NAME = 'rmuser'
 ORIG = 'etc/rmuser'
 PROG = 'rmuser'
 CANDIDATES = {'wega': 'src/common/cmd/rmuser.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 ROOT_COPY = ['etc/passwd', 'etc/group', 'etc/whois']
 TIMEOUT = 300

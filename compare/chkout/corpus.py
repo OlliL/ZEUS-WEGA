@@ -16,6 +16,7 @@ NAME = 'chkout'
 ORIG = 'bin/chkout'
 PROG = 'chkout'
 CANDIDATES = {'wega': 'src/common/cmd/zsc/chkout'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 10
 PRE = ['machine: user 0 0']	# a user of /etc/passwd: the original takes pw_name of getpwuid without a test (SIGSEGV)

@@ -13,6 +13,7 @@ NAME = 'uuclean'
 ORIG = 'usr/lib/uucp/uuclean'
 PROG = 'uuclean'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uuclean'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['usr/spool/mail/']	# -m
 TIMEOUT = 30
 

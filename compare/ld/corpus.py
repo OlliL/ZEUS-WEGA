@@ -17,6 +17,7 @@ NAME = 'ld'
 ORIG = 'bin/ld'
 PROG = 'ld'
 CANDIDATES = {'wega': 'src/common/cmd/ld/ld', 'host': 'host/ld/ld'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_FILES = ['lib/crt0.o', 'lib/libc.a']
 PREP_FILES = ['bin/cc', 'bin/ar', 'usr/bin/ranlib', 'bin/ld', 'lib/libc.a', 'lib/crt0.o', 'lib/cpp', 'lib/cparse', 'lib/codgen',
               'lib/popt', 'bin/cas', 'usr/include']

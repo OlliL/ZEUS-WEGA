@@ -13,6 +13,7 @@ NAME = 'uimage'
 ORIG = 'usr/bin/uimage'
 PROG = 'uimage'
 CANDIDATES = {'wega': 'src/common/cmd/plz/uimage/uimage'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

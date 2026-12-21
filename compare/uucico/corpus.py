@@ -14,6 +14,7 @@ NAME = 'uucico'
 ORIG = 'usr/lib/uucp/uucico'
 PROG = 'uucico'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uucico'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 ROOT_WRITES = ['usr/spool/', 'usr/lib/uucp/', 'usr/work/', 'usr/hans/', 'etc/', 'tmp/']

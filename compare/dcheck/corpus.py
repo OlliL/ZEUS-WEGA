@@ -11,6 +11,7 @@ NAME = 'dcheck'
 ORIG = 'etc/dcheck'
 PROG = 'dcheck'
 CANDIDATES = {'wega': 'src/common/cmd/dcheck'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 
 

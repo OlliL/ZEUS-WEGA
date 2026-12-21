@@ -13,6 +13,7 @@ NAME = 'cron'
 ORIG = 'etc/cron'
 PROG = 'cron'
 CANDIDATES = {'wega': 'src/common/cmd/cron'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 INSTALLED = True	# called as /etc/cron from the shell step
 ROOT_COPY = ['usr/lib/crontab']	# the case writes its own table

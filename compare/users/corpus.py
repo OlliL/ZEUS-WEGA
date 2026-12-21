@@ -12,6 +12,7 @@ NAME = 'users'
 ORIG = 'usr/bin/users'
 PROG = 'users'
 CANDIDATES = {'wega': 'src/common/cmd/users'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 RC_UNDEFINED = True   # main ends without exit (4BSD users.c): the status is a register left over
 

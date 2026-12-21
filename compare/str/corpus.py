@@ -15,6 +15,7 @@ NAME = 'str'
 ORIG = 'usr/bin/str'
 PROG = 'str'
 CANDIDATES = {'wega': 'src/common/cmd/problems/str'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ALIASES = {'dtr': 'usr/bin/str'}
 ROOT_COPY = ['usr/lib/problems/seqno', 'usr/lib/problems/strfile']
 ROOT_WRITES = ['usr/lib/problems/', 'tmp/']

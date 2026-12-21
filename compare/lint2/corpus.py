@@ -13,6 +13,7 @@ NAME = 'lint2'
 ORIG = 'usr/lib/lint2'
 PROG = 'lint2'
 CANDIDATES = {'wega': 'src/common/cmd/lint/lint2'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 ROOT_WRITES = ['tmp/']

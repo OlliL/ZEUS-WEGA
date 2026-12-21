@@ -11,6 +11,7 @@ NAME = 'printenv'
 ORIG = 'bin/printenv'
 PROG = 'printenv'
 CANDIDATES = {'wega': 'src/common/cmd/printenv'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

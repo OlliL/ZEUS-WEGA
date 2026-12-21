@@ -12,6 +12,7 @@ NAME = 'admin'
 ORIG = 'usr/bin/admin'
 PROG = 'admin'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/admin'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

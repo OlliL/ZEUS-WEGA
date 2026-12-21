@@ -11,6 +11,7 @@ NAME = 'objdu'
 ORIG = 'usr/bin/objdu'
 PROG = 'objdu'
 CANDIDATES = {'wega': 'src/common/cmd/objdu'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/objdu: the candidate lies there in the layer
 

@@ -11,6 +11,7 @@ NAME = 'chkdiff'
 ORIG = 'bin/chkdiff'
 PROG = 'chkdiff'
 CANDIDATES = {'wega': 'src/common/cmd/chkdiff.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

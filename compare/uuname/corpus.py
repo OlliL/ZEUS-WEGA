@@ -12,6 +12,7 @@ NAME = 'uuname'
 ORIG = 'bin/uuname'
 PROG = 'uuname'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uuname'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

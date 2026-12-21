@@ -15,6 +15,7 @@ NAME = 'xq'
 ORIG = 'usr/bin/xq'
 PROG = 'xq'
 CANDIDATES = {'wega': 'src/common/cmd/queuer/xq'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 RC_UNDEFINED = True	# main ends without return or exit: the exit status is what r2 holds (KNOWLEDGE.md)
 ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'bin/pwd', 'tmp/']

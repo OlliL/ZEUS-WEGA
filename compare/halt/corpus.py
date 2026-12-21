@@ -12,6 +12,7 @@ NAME = 'halt'
 ORIG = 'etc/halt'
 PROG = 'halt'
 CANDIDATES = {'wega': 'src/common/cmd/halt.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 ROOT_COPY = ['etc/motd']
 TIMEOUT = 120

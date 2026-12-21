@@ -11,6 +11,7 @@ NAME = 'apropos'
 ORIG = 'usr/bin/apropos'
 PROG = 'apropos'
 CANDIDATES = {'wega': 'src/common/cmd/apropos'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 INSTALLED = True   # apropos reads /usr/lib/whatis of the tree
 

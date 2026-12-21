@@ -11,6 +11,7 @@ NAME = 'deroff'
 ORIG = 'usr/bin/deroff'
 PROG = 'deroff'
 CANDIDATES = {'wega': 'src/common/cmd/deroff'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

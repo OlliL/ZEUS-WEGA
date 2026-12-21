@@ -11,6 +11,7 @@ NAME = 'lorder'
 ORIG = 'usr/bin/lorder'
 PROG = 'lorder'
 CANDIDATES = {'wega': 'src/common/cmd/lorder.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

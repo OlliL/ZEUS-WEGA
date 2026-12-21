@@ -84,6 +84,8 @@ the caller: the modes of the files are not in the keys of the store.
                         has what the programs sent; modem: the peer is the carrier (z8k-emu line.c); SCRIPT none: nobody there
                       drive N FILE [ro], ud, eprom FILE TYPE ...: the floppy drives and the 8-bit part (machine_text)
   variant: N=V ...    the case runs once per variant line with that environment (default: once, none)
+  system: NAME ...    the systems the case runs on (wega, zeus; default: every system of SYSTEMS in corpus.py); a name
+                      that corpus.py does not declare is an error. The system is part of the case and of its key
   expect: exit N | output contains TEXT | output is TEXT (the whole output of the last step, \n a newline) | file PATH contains TEXT (escapes as there) | file PATH same-as in/FILE|PATH | missing PATH
                       checked on the original's run
   fixed: output 'OLD' 'NEW' | file PATH 'OLD' 'NEW' | file PATH zero FROM TO
@@ -123,6 +125,7 @@ import filecmp
 import fnmatch
 import functools
 import glob
+import ast
 import hashlib
 import inspect
 import importlib.util
@@ -285,7 +288,7 @@ def wega_signal(h):
 
 def parse_case(text, where):
     """{'env': {..}, 'steps': [{'kind': 'step'|'host', 'argv'|'line', 'stdin', 'env'}], 'variants': [{..}], 'expect': [..]}"""
-    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': [], 'fixed': []}
+    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': [], 'fixed': [], 'system': []}
     for n, line in enumerate(text.split('\n'), 1):
         line = line.rstrip()
         if not line.strip() or line.lstrip().startswith('#'):
@@ -348,6 +351,12 @@ def parse_case(text, where):
             ws = shlex.split(v)
             env = [w for w in ws if re.match(r'[A-Za-z_][A-Za-z0-9_]*=', w)]
             c['variants'].append({'env': dict(w.split('=', 1) for w in env), 'words': [w for w in ws if w not in env]})
+        elif k == 'system':
+            ws = v.split()
+            bad = [w for w in ws if w not in ('wega', 'zeus')]
+            if not ws or bad:
+                raise CaseError('%s:%d: system: wega | zeus (%s)' % (where, n, v))
+            c['system'] += ws
         elif k == 'expect':
             c['expect'].append(shlex.split(v))
         elif k == 'fixed':
@@ -1367,6 +1376,43 @@ class KeyLock:
 
 # ---- the corpus ---------------------------------------------------------------------------------------------------------
 
+def corpus_key(path):
+    """what of corpus.py shapes the original's result: its syntax tree without the docstring and without the assignments to
+    CANDIDATES, DEPENDS, COMPANIONS (the candidates and their paths; increment 178: a move of the sources does not make the
+    stored results stale), comments and layout left out by the tree"""
+    tree = ast.parse(open(path, encoding='utf-8').read())
+    drop = {'CANDIDATES', 'DEPENDS', 'COMPANIONS'}
+    body = []
+    for i, n in enumerate(tree.body):
+        if i == 0 and isinstance(n, ast.Expr) and isinstance(getattr(n, 'value', None), ast.Constant) and isinstance(n.value.value, str):
+            continue
+        if isinstance(n, (ast.Assign, ast.AnnAssign)):
+            ts = n.targets if isinstance(n, ast.Assign) else [n.target]
+            if all(isinstance(t, ast.Name) and t.id in drop for t in ts):
+                continue
+        body.append(n)
+    tree.body = body
+    return hashlib.sha1(ast.dump(tree).encode()).hexdigest()
+
+
+def systems(cfg):
+    """the systems a corpus runs on (SYSTEMS of corpus.py, default the WEGA of now)"""
+    return tuple(getattr(cfg, 'SYSTEMS', ('wega',)))
+
+
+def case_systems(case, cfg, where):
+    """the systems a case runs on: its system: lines, else every one of the corpus; one the corpus does not declare is an
+    error, never a skip. Only wega has an original tree today (ZEUS: increment 200)"""
+    decl = systems(cfg)
+    out = case['system'] or list(decl)
+    bad = [x for x in out if x not in decl]
+    if bad:
+        raise CaseError('%s: system %s is not one of the corpus (SYSTEMS %s)' % (where, ' '.join(bad), ' '.join(decl)))
+    if any(x != 'wega' for x in out):
+        raise CaseError('%s: system %s: no tree of its originals yet' % (where, ' '.join(x for x in out if x != 'wega')))
+    return out
+
+
 def load(name):
     d = name if os.path.isdir(name) and os.path.exists(os.path.join(name, 'corpus.py')) else os.path.join(REPO, 'compare', name)
     spec = importlib.util.spec_from_file_location('corpus_' + os.path.basename(d), os.path.join(d, 'corpus.py'))
@@ -1580,7 +1626,7 @@ def main():
             print('%s: the tree of the original (%s) is not set' % (cfg.NAME, cfg.ROOT_ENV))
             return 1
     # corpus.py too: its normalize() and after_step() shape the stored result (a change of them made stored results stale)
-    base = [fstate(os.path.join(RUNROOT, cfg.ORIG)), sha1file(EMU), runner_key(), sha1file(os.path.abspath(cfg.__file__))]
+    base = [fstate(os.path.join(RUNROOT, cfg.ORIG)), sha1file(EMU), runner_key(), corpus_key(os.path.abspath(cfg.__file__))]
     base += [f + ' ' + (sha1tree(os.path.join(RUNROOT, f)) if os.path.exists(os.path.join(RUNROOT, f)) else 'missing')
              for f in getattr(cfg, 'ROOT_FILES', [])]
     work = os.path.join(WORK, cfg.NAME)
@@ -1596,10 +1642,16 @@ def main():
             print('CASE %s' % e)
             return 1
         case['_dir'] = cdir
+        try:
+            sy = case_systems(case, cfg, os.path.join(cdir, 'case'))
+        except CaseError as e:
+            print('CASE %s' % e)
+            return 1
         ch = case_hash(cdir)
         indir = os.path.join(cdir, 'in')
         for vi, var in enumerate(case['variants'] or [{'env': {}, 'words': []}]):
-            jobs.append((cname, (lambda d=indir: d), case, vi, var, mix(*([ch, json.dumps(var, sort_keys=True)] + model_key(case) + base))))
+            for so in sy:
+                jobs.append((cname, (lambda d=indir: d), case, vi, var, mix(*([ch, json.dumps(var, sort_keys=True), 'system ' + so] + model_key(case) + base))))
     if hasattr(cfg, 'generate'):
         gen = Gen(cfg)
         for g in cfg.generate(gen):
@@ -1611,10 +1663,16 @@ def main():
                 print('CASE %s' % e)
                 return 1
             case['_dir'] = None
+            try:
+                sy = case_systems(case, cfg, '%s (generated)' % g.name)
+            except CaseError as e:
+                print('CASE %s' % e)
+                return 1
             pkey = g.key()
             ch = mix(pkey, g.text)
             for vi, var in enumerate(case['variants'] or [{'env': {}, 'words': []}]):
-                jobs.append((g.name, g.indir, case, vi, var, mix(*([ch, json.dumps(var, sort_keys=True)] + model_key(case) + base))))
+                for so in sy:
+                    jobs.append((g.name, g.indir, case, vi, var, mix(*([ch, json.dumps(var, sort_keys=True), 'system ' + so] + model_key(case) + base))))
     if show:
         def show_one(job):	# the text of one case; the cases run in parallel, printed in their order
             cname, getin, case, vi, var, okey = job

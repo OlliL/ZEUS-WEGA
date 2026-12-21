@@ -11,6 +11,7 @@ NAME = 'line'
 ORIG = 'usr/bin/line'
 PROG = 'line'
 CANDIDATES = {'wega': 'src/common/cmd/line'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

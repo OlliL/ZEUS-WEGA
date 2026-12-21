@@ -11,6 +11,7 @@ NAME = 'spellout'
 ORIG = 'usr/bin/spellout'
 PROG = 'spellout'
 CANDIDATES = {'wega': 'src/common/cmd/spell/spellout'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/spellout: the candidate lies there in the layer
 

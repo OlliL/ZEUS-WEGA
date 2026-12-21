@@ -12,6 +12,7 @@ NAME = 'text_nf'
 ORIG = 'usr/lib/text_nf'
 PROG = 'text_nf'
 CANDIDATES = {'wega': 'src/common/cmd/backend/text_nf'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 

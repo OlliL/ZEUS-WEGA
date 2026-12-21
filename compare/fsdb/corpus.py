@@ -13,6 +13,7 @@ NAME = 'fsdb'
 ORIG = 'etc/fsdb'
 PROG = 'fsdb'
 CANDIDATES = {'wega': 'src/common/cmd/fsdb'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

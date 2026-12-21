@@ -13,6 +13,7 @@ NAME = 'file'
 ORIG = 'bin/file'
 PROG = 'file'
 CANDIDATES = {'wega': 'src/common/cmd/file'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 RC_UNDEFINED = True    # main ends without exit (without -f): the status is what r2 holds
 

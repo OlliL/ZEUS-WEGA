@@ -33,6 +33,7 @@ ORIG = 'bin/as'
 PROG = 'as'
 B = 'src/common/cmd/plz/asm/build/'
 CANDIDATES = {'wega': B + 'as', 'host': 'host/PLZ/z8000/plzasm/plzasmz8000'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 # the files of pass 2 come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/as (a shipped build elsewhere,
 # host/increments/170-plz.md 3.5) takes DIR/as2 ...
 _BD = os.path.dirname(os.environ['CORPUS_BIN_WEGA']) + '/' if os.environ.get('CORPUS_BIN_WEGA') else B

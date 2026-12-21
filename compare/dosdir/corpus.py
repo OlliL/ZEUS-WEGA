@@ -13,6 +13,7 @@ NAME = 'dosdir'
 ORIG = 'usr/bin/dosdir'
 PROG = 'dosdir'
 CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/dosdir'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

@@ -13,6 +13,7 @@ NAME = 'ttyconfig'
 ORIG = 'etc/ttyconfig'
 PROG = 'ttyconfig'
 CANDIDATES = {'wega': 'src/common/cmd/ttyconfig'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

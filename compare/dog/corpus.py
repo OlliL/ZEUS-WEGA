@@ -12,6 +12,7 @@ NAME = 'dog'
 ORIG = 'bin/dog'
 PROG = 'dog'
 CANDIDATES = {'wega': 'src/common/cmd/dog'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True	# called by its path from a shell
 TIMEOUT = 60
 

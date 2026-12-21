@@ -12,6 +12,7 @@ NAME = 'codgen'
 ORIG = 'lib/codgen'
 PROG = 'codgen'
 CANDIDATES = {'wega': 'src/common/cmd/cc/codgen/build/nonseg/codgen', 'host': 'host/cc/codgen/codgen'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 PREP_FILES = ['bin/cc', 'lib/cpp', 'lib/cparse', 'usr/include']
 EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: output contains _abs\n'}
 

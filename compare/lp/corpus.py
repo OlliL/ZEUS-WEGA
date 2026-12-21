@@ -12,6 +12,7 @@ NAME = 'lp'
 ORIG = 'usr/lib/lp'
 PROG = 'lp'
 CANDIDATES = {'wega': 'src/common/cmd/backend/lp'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 

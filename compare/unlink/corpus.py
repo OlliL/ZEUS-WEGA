@@ -11,6 +11,7 @@ NAME = 'unlink'
 ORIG = 'etc/unlink'
 PROG = 'unlink'
 CANDIDATES = {'wega': 'src/common/cmd/unlink'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 
 

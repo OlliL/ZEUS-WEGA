@@ -11,6 +11,7 @@ NAME = 'true'
 ORIG = 'usr/bin/true'
 PROG = 'true'
 CANDIDATES = {'wega': 'src/common/cmd/true.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

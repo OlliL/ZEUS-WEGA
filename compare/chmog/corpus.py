@@ -14,6 +14,7 @@ ORIG = 'etc/chmog'
 PROG = 'chmog'
 ALIASES = {'chog': 'etc/chog', 'xchmog': 'etc/chmog'}	# chog the link; xchmog a name the program does not know
 CANDIDATES = {'wega': 'src/common/cmd/chmog'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

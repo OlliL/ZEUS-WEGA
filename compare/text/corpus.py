@@ -12,6 +12,7 @@ NAME = 'text'
 ORIG = 'usr/lib/text'
 PROG = 'text'
 CANDIDATES = {'wega': 'src/common/cmd/backend/text'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 

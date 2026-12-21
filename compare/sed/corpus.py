@@ -12,6 +12,7 @@ NAME = 'sed'
 ORIG = 'usr/bin/sed'
 PROG = 'sed'
 CANDIDATES = {'wega': 'src/common/cmd/sed/sed'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

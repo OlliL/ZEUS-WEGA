@@ -16,6 +16,7 @@ NAME = 'newinstall'
 ORIG = 'etc/new.install'
 PROG = 'new.install'
 CANDIDATES = {'wega': 'src/wega/cmd/new.install.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 ROOT_COPY = ['etc/mnttab']
 TIMEOUT = 600

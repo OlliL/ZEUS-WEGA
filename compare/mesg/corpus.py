@@ -11,6 +11,7 @@ NAME = 'mesg'
 ORIG = 'usr/bin/mesg'
 PROG = 'mesg'
 CANDIDATES = {'wega': 'src/common/cmd/mesg'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

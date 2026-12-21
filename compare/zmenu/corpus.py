@@ -13,6 +13,7 @@ NAME = 'zmenu'
 ORIG = 'usr/bin/zmenu'
 PROG = 'zmenu'
 CANDIDATES = {'wega': 'src/common/cmd/zmenu/zmenu'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 CLOCK = re.compile(r'[A-Z][a-z][a-z] [A-Z][a-z][a-z] [ 0-9][0-9]\.     \([0-9][0-9]:[0-9][0-9][^)]*\)')
 

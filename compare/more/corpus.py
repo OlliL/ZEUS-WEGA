@@ -13,6 +13,7 @@ NAME = 'more'
 ORIG = 'bin/more'
 PROG = 'more'
 CANDIDATES = {'wega': 'src/common/cmd/more/more'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ALIASES = {'page': 'bin/page'}
 ROOT_WRITES = ['usr/lib/more.help']
 TESTS = os.path.join(HERE, 'tests.txt')

@@ -11,6 +11,7 @@ NAME = 'dircmp'
 ORIG = 'usr/bin/dircmp'
 PROG = 'dircmp'
 CANDIDATES = {'wega': 'src/common/cmd/dircmp.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 IN_TMP = True
 TIMEOUT = 120

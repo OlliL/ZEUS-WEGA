@@ -11,6 +11,7 @@ NAME = 'ct'
 ORIG = 'usr/bin/ct'
 PROG = 'ct'
 CANDIDATES = {'wega': 'src/common/cmd/ct'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 ROOT_WRITES = ['etc/utmp', 'usr/adm/', 'usr/spool/uucp/', 'usr/lib/uucp/']
 

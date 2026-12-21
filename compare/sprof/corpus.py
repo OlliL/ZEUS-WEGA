@@ -11,6 +11,7 @@ NAME = 'sprof'
 ORIG = 'usr/bin/sprof'
 PROG = 'sprof'
 CANDIDATES = {'wega': 'src/common/cmd/sprof'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/sprof: the candidate lies there in the layer
 

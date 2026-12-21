@@ -16,6 +16,7 @@ NAME = 'sysgen'
 ORIG = 'etc/sysgen'
 PROG = 'sysgen'
 CANDIDATES = {'wega': 'src/wega/cmd/sysgen.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 900
 ROOT_WRITES = ['usr/sys/']	# what the program writes into the tree: the kernel, the boot program and the headers it makes in the copy of /usr/sys

@@ -13,6 +13,7 @@ NAME = 'units'
 ORIG = 'usr/bin/units'
 PROG = 'units'
 CANDIDATES = {'wega': 'src/common/cmd/units/units'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 
 

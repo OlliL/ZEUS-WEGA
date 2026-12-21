@@ -14,6 +14,7 @@ PASSES = {'cpp': ('host/cc/cpp/cpp', 'lib/cpp'), 'cparse': ('host/cc/cparse/scpa
           'popt': ('host/cc/popt/spopt', 'lib/spopt'), 'cas': ('host/cas/cas', 'bin/cas'), 'ld': ('host/ld/sld', 'bin/sld')}
 CRT0, LIBC = 'lib/scrt0.o', 'lib/slibc.a'
 CANDIDATES = {'host': 'host/cc/scc'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 DEPENDS, ROOT_FILES = _c.derived(PASSES, CRT0, LIBC)
 HOST_ENV = _c.HOST_ENV
 host_setup = _c.make_host_setup(PASSES, CRT0, LIBC, CONFNAME)

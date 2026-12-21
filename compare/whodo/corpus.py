@@ -13,6 +13,7 @@ NAME = 'whodo'
 ORIG = 'bin/whodo'
 PROG = 'whodo'
 CANDIDATES = {'wega': 'src/common/cmd/whodo.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 PRE = ['machine: user 0 0', 'machine: pids', 'machine: time 600000000', 'machine: console', 'host: mkdir -p $Z8K_OVERLAY/etc $Z8K_OVERLAY/tmp']

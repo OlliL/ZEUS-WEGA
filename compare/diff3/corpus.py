@@ -11,6 +11,7 @@ NAME = 'diff3'
 ORIG = 'usr/bin/diff3'
 PROG = 'diff3'
 CANDIDATES = {'wega': 'src/common/cmd/diff3.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

@@ -12,6 +12,7 @@ NAME = 'uuclear'
 ORIG = 'bin/uuclear'
 PROG = 'uuclear'
 CANDIDATES = {'wega': 'src/wega/cmd/uuclear.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 ROOT_WRITES = ['usr/spool/uucp/']	# what the program writes into the tree: the log files it keeps or empties

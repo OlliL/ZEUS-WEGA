@@ -14,6 +14,7 @@ NAME = 'adduser'
 ORIG = 'etc/adduser'
 PROG = 'adduser'
 CANDIDATES = {'wega': 'src/common/cmd/adduser.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 ROOT_COPY = ['etc/passwd', 'etc/group', 'etc/whois']
 TIMEOUT = 120

@@ -14,6 +14,7 @@ NAME = 'ex2.13recover'
 ORIG = 'usr/lib/ex2.13recover'
 PROG = 'ex2.13recover'
 CANDIDATES = {'wega': 'src/common/cmd/ex/ex2.13recover'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 60
 ROOT_WRITES = ['usr/preserve/', 'usr/spool/mail/', 'tmp/']

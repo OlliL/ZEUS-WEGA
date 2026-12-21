@@ -13,6 +13,7 @@ NAME = 'upost'
 ORIG = 'usr/lib/cref/upost'
 PROG = 'upost'
 CANDIDATES = {'wega': 'src/common/cmd/cref/upost'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 RC_UNDEFINED = True
 TIMEOUT = 30
 

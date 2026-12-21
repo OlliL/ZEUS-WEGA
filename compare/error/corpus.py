@@ -11,6 +11,7 @@ NAME = 'error'
 ORIG = 'usr/bin/error'
 PROG = 'error'
 CANDIDATES = {'wega': 'src/common/cmd/error/error'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['bin/']	# the cases without editors
 INSTALLED = True	# called from a shell
 TIMEOUT = 60

@@ -12,6 +12,7 @@ NAME = 'size'
 ORIG = 'bin/size'
 PROG = 'size'
 CANDIDATES = {'wega': 'src/common/cmd/size', 'host': 'host/binutils/size'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_FILES = ['bin/ar', 'bin/sh']
 
 

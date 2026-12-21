@@ -172,6 +172,16 @@ expect: exit 0
 
 ---
 
+### Systems and the key of the store
+
+`SYSTEMS` of `corpus.py` names the systems the corpus runs on (today `('wega',)`; ZEUS comes with increment 200). A case
+runs on every one of them, or only on those its `system: NAME ...` lines name; a name the corpus does not declare is an
+error, never a skip. The system is part of the case and of its key in the store.
+
+The key of the original's result does not take `corpus.py` as a file but its syntax tree without the docstring and without
+`CANDIDATES`, `DEPENDS`, `COMPANIONS` (host/recon/corpusrun.py, `corpus_key`): a moved source, another candidate or a
+changed comment leave the stored results of the originals valid (increment 178).
+
 ## 5. Running a corpus
 
 ### The normal way
@@ -359,6 +369,7 @@ NAME = 'rmdir'
 ORIG = 'bin/rmdir'
 PROG = 'rmdir'
 CANDIDATES = {'wega': 'src/common/cmd/rmdir'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

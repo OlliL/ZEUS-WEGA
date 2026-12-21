@@ -12,6 +12,7 @@ NAME = 'val'
 ORIG = 'usr/bin/val'
 PROG = 'val'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/val'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

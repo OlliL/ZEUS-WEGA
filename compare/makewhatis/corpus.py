@@ -13,6 +13,7 @@ NAME = 'makewhatis'
 ORIG = 'etc/makewhatis'
 PROG = 'makewhatis'
 CANDIDATES = {'wega': 'src/common/cmd/makewhatis.sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 ROOT_COPY = ['usr/lib/whatis']
 TIMEOUT = 600

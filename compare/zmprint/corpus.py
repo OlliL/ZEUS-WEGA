@@ -14,6 +14,7 @@ NAME = 'zmprint'
 ORIG = 'usr/bin/zmprint'
 PROG = 'zmprint'
 CANDIDATES = {'wega': 'src/common/cmd/zmenu/zmprint'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 CLOCK = re.compile(r'[A-Z][a-z][a-z] [A-Z][a-z][a-z] [ 0-9][0-9]\.     \([0-9][0-9]:[0-9][0-9][^)]*\)')
 

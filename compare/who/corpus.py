@@ -12,6 +12,7 @@ NAME = 'who'
 ORIG = 'bin/who'
 PROG = 'who'
 CANDIDATES = {'wega': 'src/common/cmd/who'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

@@ -11,6 +11,7 @@ NAME = 'look'
 ORIG = 'usr/bin/look'
 PROG = 'look'
 CANDIDATES = {'wega': 'src/common/cmd/look'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 RC_UNDEFINED = True   # main ends with return without a value (V7)
 

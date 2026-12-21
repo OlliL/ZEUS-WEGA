@@ -12,6 +12,7 @@ NAME = 'rmchg'
 ORIG = 'usr/bin/rmchg'
 PROG = 'rmchg'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/rmchg'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 TIMEOUT = 120
 

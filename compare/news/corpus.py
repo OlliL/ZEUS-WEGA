@@ -13,6 +13,7 @@ NAME = 'news'
 ORIG = 'usr/bin/news'
 PROG = 'news'
 CANDIDATES = {'wega': 'src/common/cmd/news/news'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 ROOT_WRITES = ['tmp/.news_time']	# the time stamp of news in $HOME (/tmp)
 

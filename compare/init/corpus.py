@@ -12,6 +12,7 @@ NAME = 'init'
 ORIG = 'etc/init'
 PROG = 'init'
 CANDIDATES = {'wega': 'src/common/cmd/init'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True
 ROOT_WRITES = ['etc/inittab', 'bin/sh']
 TIMEOUT = 60

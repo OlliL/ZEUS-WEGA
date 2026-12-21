@@ -12,6 +12,7 @@ NAME = 'expr'
 ORIG = 'usr/bin/expr'
 PROG = 'expr'
 CANDIDATES = {'wega': 'src/common/cmd/expr'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

@@ -13,6 +13,7 @@ NAME = 'yacc'
 ORIG = 'usr/bin/yacc'
 PROG = 'yacc'
 CANDIDATES = {'wega': 'src/common/cmd/yacc/yacc'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 
 

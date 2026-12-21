@@ -14,6 +14,7 @@ NAME = 'sh'
 ORIG = 'bin/sh'
 PROG = 'sh'
 CANDIDATES = {'wega': 'src/common/cmd/sh/sh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True	# it starts itself (/bin/sh)
 TIMEOUT = 40
 TESTS = os.path.join(HERE, 'tests.txt')

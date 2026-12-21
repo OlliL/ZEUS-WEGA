@@ -15,6 +15,7 @@ NAME = 'remote'
 ORIG = 'bin/remote'
 PROG = 'remote'
 CANDIDATES = {'wega': 'src/common/cmd/remote/remote'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 90
 ROOT_WRITES = ['usr/spool/uucp/']
 SPOOL = '$Z8K_OVERLAY/usr/spool/uucp'

@@ -11,6 +11,7 @@ NAME = 'dfilter'
 ORIG = 'usr/bin/dfilter'
 PROG = 'dfilter'
 CANDIDATES = {'wega': 'src/wega/cmd/dfilter'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/dfilter: the candidate lies there in the layer
 

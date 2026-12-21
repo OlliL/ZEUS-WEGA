@@ -11,6 +11,7 @@ NAME = 'daytime'
 ORIG = 'usr/bin/daytime'
 PROG = 'daytime'
 CANDIDATES = {'wega': 'src/common/cmd/daytime'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 
 

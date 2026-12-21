@@ -12,6 +12,7 @@ NAME = 'gets'
 ORIG = 'bin/gets'
 PROG = 'gets'
 CANDIDATES = {'wega': 'src/common/cmd/gets'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

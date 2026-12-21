@@ -16,6 +16,7 @@ NAME = 'bcmp'
 ORIG = 'bin/bcmp'
 PROG = 'bcmp'
 CANDIDATES = {'wega': 'src/wega/cmd/bcmp'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
 

@@ -12,6 +12,7 @@ NAME = 'nm'
 ORIG = 'bin/nm'
 PROG = 'nm'
 CANDIDATES = {'wega': 'src/common/cmd/nm'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_FILES = ['bin/ar', 'bin/sh']
 
 

@@ -12,6 +12,7 @@ NAME = 'acctdisk'
 ORIG = 'usr/lib/acct/acctdisk'
 PROG = 'acctdisk'
 CANDIDATES = {'wega': 'src/common/cmd/acct/acctdisk'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 RC_UNDEFINED = True
 TIMEOUT = 30
 

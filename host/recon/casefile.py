@@ -3,7 +3,7 @@
 A block:
   == NAME                 a case; the lines up to the next "-- " line are the file t.in (the default input)
   -- FILE                 the following lines are the file FILE of the case (FILE may name a subdirectory: d/f)
-  -- case                 the following lines are lines of the case file (host:, step:, stdin:, env:, expect:, variant:)
+  -- case                 the following lines are lines of the case file (host:, step:, stdin:, env:, expect:, variant:, system:)
                           in their order; without a step the default step of the corpus is added at the end
   -- expect               the following lines are the whole output of the last step (expect: output is ...)
   == machine NAME [default]   no case: a template of machine lines (its "-- case" lines, only machine:); a case takes it

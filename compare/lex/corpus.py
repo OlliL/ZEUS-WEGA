@@ -13,6 +13,7 @@ NAME = 'lex'
 ORIG = 'usr/bin/lex'
 PROG = 'lex'
 CANDIDATES = {'wega': 'src/common/cmd/lex/lex'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

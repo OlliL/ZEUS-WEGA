@@ -13,6 +13,7 @@ NAME = 'dumpdir'
 ORIG = 'etc/dumpdir'
 PROG = 'dumpdir'
 CANDIDATES = {'wega': 'src/wega/cmd/dumpdir'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 
 

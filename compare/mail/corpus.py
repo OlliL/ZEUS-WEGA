@@ -13,6 +13,7 @@ ORIG = 'bin/mail'
 PROG = 'mail'
 ALIASES = {'rmail': 'bin/rmail'}
 CANDIDATES = {'wega': 'src/common/cmd/mail'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/mail/', 'tmp/', 'etc/utmp', 'cmd/']
 

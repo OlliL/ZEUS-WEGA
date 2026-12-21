@@ -17,6 +17,7 @@ NAME = 'csh'
 ORIG = 'bin/csh'
 PROG = 'csh'
 CANDIDATES = {'wega': 'src/common/cmd/csh/csh'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 INSTALLED = True	# it starts itself for scripts and here documents (/bin/csh)
 TIMEOUT = 40
 TESTS = os.path.join(HERE, 'tests.txt')

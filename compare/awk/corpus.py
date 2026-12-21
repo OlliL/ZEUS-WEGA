@@ -12,6 +12,7 @@ NAME = 'awk'
 ORIG = 'usr/bin/awk'
 PROG = 'awk'
 CANDIDATES = {'wega': 'src/common/cmd/awk/awk'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 20
 
 

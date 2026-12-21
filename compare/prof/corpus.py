@@ -11,6 +11,7 @@ NAME = 'prof'
 ORIG = 'usr/bin/prof'
 PROG = 'prof'
 CANDIDATES = {'wega': 'src/common/cmd/prof'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 

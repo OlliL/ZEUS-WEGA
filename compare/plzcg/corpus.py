@@ -28,6 +28,7 @@ PROG = 'plzcg'
 B = 'src/common/cmd/plz/cg/build/'
 # host: the C99 port (host/PLZ/z8000/plzcg), the passes in one program, with fixes the original does not have: compare/plzsys/plzhost.py
 CANDIDATES = {'wega': B + 'plzcg', 'host': 'host/PLZ/z8000/plzcg/plzcgz8000'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 HOST_ENV = {'SOURCE_DATE_EPOCH': '400003600'}	# the date of the listing is UTC then: the time of TIME in its zone
 # the passes come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/plzcg takes DIR/plzcg2 ...
 _BD = os.path.dirname(os.environ['CORPUS_BIN_WEGA']) + '/' if os.environ.get('CORPUS_BIN_WEGA') else B

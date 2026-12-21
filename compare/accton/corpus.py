@@ -12,6 +12,7 @@ NAME = 'accton'
 ORIG = 'usr/lib/acct/accton'
 PROG = 'accton'
 CANDIDATES = {'wega': 'src/common/cmd/acct/accton'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['usr/adm/pacct']	# the cases make the accounting file
 TIMEOUT = 30
 

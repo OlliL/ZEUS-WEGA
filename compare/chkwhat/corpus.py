@@ -16,6 +16,7 @@ NAME = 'chkwhat'
 ORIG = 'bin/chkwhat'
 PROG = 'chkwhat'
 CANDIDATES = {'wega': 'src/common/cmd/zsc/chkwhat'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 10
 

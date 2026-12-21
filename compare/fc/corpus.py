@@ -13,6 +13,7 @@ NAME = 'fc'
 ORIG = 'bin/fc'
 PROG = 'fc'
 CANDIDATES = {'wega': 'src/wega/cmd/fse/fc'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 ROOT_WRITES = ['bin/fse', 'bin/cc']	# the cases without an editor or a compiler
 TESTS = os.path.join(HERE, 'tests.txt')
 

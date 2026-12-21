@@ -11,6 +11,7 @@ NAME = 'chroot'
 ORIG = 'etc/chroot'
 PROG = 'chroot'
 CANDIDATES = {'wega': 'src/common/cmd/chroot'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 120
 
 

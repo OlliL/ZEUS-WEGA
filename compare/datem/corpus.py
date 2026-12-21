@@ -15,6 +15,7 @@ NAME = 'datem'
 ORIG = 'etc/datem'
 PROG = 'datem'
 CANDIDATES = {'wega': 'src/common/cmd/datem'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 30
 ROOT_FILES = ['bin/echo']	# copied by a host line into the layer as /bin/date
 

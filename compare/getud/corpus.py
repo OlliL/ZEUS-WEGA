@@ -12,6 +12,7 @@ NAME = 'getud'
 ORIG = 'bin/getud'
 PROG = 'getud'
 CANDIDATES = {'wega': 'src/wega/cmd/getud'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 20	# unable-to-create waits for ever (a bug of getud)
 
 
