@@ -241,8 +241,13 @@ None at the moment.
    - [x] 4a (2026-12-21) The top: `WEGA/host` -> `host/`, `WEGA/compare` -> `compare/`, `WEGA/contrib` -> `contrib/wega/`, `WEGA/CLAUDE.md` -> `CLAUDE.md`,
      `WEGA/src` -> `src/`; `paths.sh`/`paths.py` and the rest of `host/` (checkall copies the files of git), `.gitignore`, `.gitmodules` (`host/PLZ`). `tmp/` (the originals, the
      scratch), `.corpus` and `.matrix` lie in the top of the repository (not in git; moved from P8000, owner 2026-12-21); `$P8000` is gone, `REPO` is the top.
-   - [ ] 4b The frame of the build: the top Makefile with `VARIANT=wega`, `src/common` and one system directory, the check that no path is in both, `-DWEGA`,
-     the rules of WEGA's native make (VPATH, `include`).
+   - [x] 4b (2026-12-21) The frame of the build: `src/Makefile` takes `VARIANT` (default wega) and builds `common/` and `$(VARIANT)/`:
+     stage1, lib, stage2 from `common/`, the commands of both, the kernel of the system; install of both; `VDEF=-DWEGA` goes down to the
+     Makefiles of the commands. `make check` (first target of `all`): `src/chksys.sh common $(VARIANT)`, no path in both (sh, find, sort,
+     comm; tested on the host and under WEGA's sh; the Makefiles of the directories are exempt). The tree builds again only after 4e. For
+     4d/4e: the single-file commands stand in `cmd/Make.1` .. `Make.5` with `Make.vars`: the script splits the parts by package; the
+     Makefiles of `wega/` reach the libraries and headers of `common/` by `../../../common/...` (WEGA's make: no symbolic links, the paths
+     are spelled).
    - [ ] 4c The placement as CSV: a script of the tree writes it from the rules above (every file exactly one place) and checks it; the owner looks at it
      before the move.
    - [ ] 4d `src/wega`: the packages of WEGA, moved by the script from the CSV; the paths of `compare/*/corpus.py` (CANDIDATES), `coverage.py`, the Makefiles.

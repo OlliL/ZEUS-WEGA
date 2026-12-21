@@ -1,4 +1,10 @@
-# WEGA src: the libraries and the commands, each with the compiler and the libc of its time.
+# src: the libraries and the commands of the system VARIANT, each with the compiler and the libc of its time. The tree
+# (increment 178): common/ the sources of both systems, VARIANT/ (wega, zeus) what only that system has; a build uses common/
+# and exactly one system directory, a path is in common/ or in a system directory, never in both (make check, chksys.sh).
+# VDEF goes down to the Makefiles of the commands: -DWEGA for the WEGA build (a source that differs by system says #ifdef WEGA).
+#
+#   make VARIANT=wega     the system (default wega)
+#   make check            the rule of the tree: no path both in common/ and in VARIANT/
 #
 #   make                  everything, in this order:
 #   make stage1           the old compilers (but for the scparse of sccvk) including their cas, with the shipped tools and the shipped /lib/libc.a; installed below OLDROOT.
@@ -20,6 +26,8 @@
 # OLDROOT: where the old compilers go (bin/ccvN, lib/vN/, lib/old/cas); with OLDROOT=dir dir/bin must be in PATH, the drivers find
 # their passes relative to their own directory. PREFIX: the root of make install.
 
+VARIANT = wega
+VDEF = -DWEGA
 CC = cc
 CAS = cas
 PREFIX = /
@@ -30,56 +38,64 @@ OLDPRINTF  = ../../../../lib/stage1lib.a
 OLDPRINTF5 = ../../../../../lib/stage1lib.a
 MAKEARGS =
 
-all: stage1 lib stage2 cmds uts
+all: check stage1 lib stage2 cmds uts
 
-lib/stage1lib.a:
-	cd lib/oldlibc/printf ; cp 0_5.c s1p.c ; $(CC) -O -c s1p.c ; rm -f s1p.c
-	cd lib/oldlibc/doprnt ; cp 0_5.s s1d.s ; $(CAS) -u -o s1d.o s1d.s ; rm -f s1d.s
-	cd lib/oldlibc/doprnt ; ar x /lib/libc.a ffltioc.o ; mv ffltioc.o s1f.o
-	ar cr lib/stage1lib.a lib/oldlibc/printf/s1p.o lib/oldlibc/doprnt/s1d.o lib/oldlibc/doprnt/s1f.o
+check:
+	sh chksys.sh common $(VARIANT)
 
-stage1: lib/stage1lib.a
-	cd cmd/cas    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT)
+common/lib/stage1lib.a:
+	cd common/lib/oldlibc/printf ; cp 0_5.c s1p.c ; $(CC) -O -c s1p.c ; rm -f s1p.c
+	cd common/lib/oldlibc/doprnt ; cp 0_5.s s1d.s ; $(CAS) -u -o s1d.o s1d.s ; rm -f s1d.s
+	cd common/lib/oldlibc/doprnt ; ar x /lib/libc.a ffltioc.o ; mv ffltioc.o s1f.o
+	ar cr common/lib/stage1lib.a common/lib/oldlibc/printf/s1p.o common/lib/oldlibc/doprnt/s1d.o common/lib/oldlibc/doprnt/s1f.o
 
-	cd cmd/cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
-	cd cmd/cc/codgen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
-	cd cmd/cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
-	cd cmd/cc        ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF)  /lib/libc.a'
+stage1: common/lib/stage1lib.a
+	cd common/cmd/cas    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT)
 
-# lib and uts are directories here: make of WEGA takes such a target for done (it has no .PHONY; behind FORCE it is done only when the
-# clock stands after the time of the directory). With two colons and nothing behind them the commands run always.
+	cd common/cmd/cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
+	cd common/cmd/cc/codgen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
+	cd common/cmd/cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
+	cd common/cmd/cc        ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF)  /lib/libc.a'
+
+# With two colons and nothing behind them the commands run always (make of WEGA has no .PHONY; a target that is also the name of a
+# directory would be taken for done).
 
 # not everything in lib/ is threadsafe
 lib::
-	cd lib ; $(MAKE) MAKEARGS=$(MAKEARGS)
+	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS)
 
 stage2:
-	cd cmd/cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
-	cd cmd/sld       ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
+	cd common/cmd/cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
+	cd common/cmd/sld       ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
 
-cmds:
-	cd cmd ; $(MAKE) all
+cmds::
+	cd common/cmd ; $(MAKE) all VDEF=$(VDEF)
+	cd $(VARIANT)/cmd ; $(MAKE) all VDEF=$(VDEF)
 
 uts::
-	cd uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
+	cd $(VARIANT)/uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
 
-install:
-	cd lib  ; $(MAKE) install PREFIX=$(PREFIX)
-	cd cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
-	cd etc  ; $(MAKE) install PREFIX=$(PREFIX)
-	cd man  ; $(MAKE) install PREFIX=$(PREFIX)
-	cd head ; $(MAKE) install PREFIX=$(PREFIX)
-	cd uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
-	cd etc  ; $(MAKE) dirs PREFIX=$(PREFIX)
+install::
+	cd common/lib  ; $(MAKE) install PREFIX=$(PREFIX)
+	cd common/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF)
+	cd $(VARIANT)/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF)
+	cd common/etc  ; $(MAKE) install PREFIX=$(PREFIX) VARIANT=$(VARIANT)
+	cd $(VARIANT)/etc  ; $(MAKE) install PREFIX=$(PREFIX)
+	cd $(VARIANT)/man  ; $(MAKE) install PREFIX=$(PREFIX)
+	cd common/head ; $(MAKE) install PREFIX=$(PREFIX)
+	cd $(VARIANT)/head ; $(MAKE) install PREFIX=$(PREFIX)
+	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
+	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX)
 
 floppies:
 	sh mkdirs.sh $(PREFIX)$(FLOPPIES)
-	cd cmd/BOOT0 ; $(MAKE) floppies FLOPPIES=$(PREFIX)$(FLOPPIES)
+	cd $(VARIANT)/cmd/BOOT0 ; $(MAKE) floppies FLOPPIES=$(PREFIX)$(FLOPPIES)
 
-clean:
-	rm -f lib/stage1lib.a
-	cd lib ; $(MAKE) clean
-	cd cmd ; $(MAKE) clean
-	cd uts ; $(MAKE) clean
+clean::
+	rm -f common/lib/stage1lib.a
+	cd common/lib ; $(MAKE) clean
+	cd common/cmd ; $(MAKE) clean
+	cd $(VARIANT)/cmd ; $(MAKE) clean
+	cd $(VARIANT)/uts ; $(MAKE) clean
 
-.PHONY: all stage1 lib stage2 cmds uts install floppies clean
+.PHONY: all check stage1 lib stage2 cmds uts install floppies clean
