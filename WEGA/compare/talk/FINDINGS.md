@@ -32,7 +32,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 243 of 306 instructions of the own code (79 %). timout and ex: the other user does not answer (a second terminal, increment 176), the end by a signal.
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 243 of 306 instructions of the own code (79 %). timout and ex: the other user does not answer (a peer on the line: machine: line tty2 SCRIPT could play him; not written, 176), the end by a signal.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

@@ -2,8 +2,9 @@
  "note": "This file holds only the coverage of the corpus.",
  "coverage": {
   "measured": "2026-12-21",
-  "reached": 1804,
+  "reached": 1825,
   "of": 2265,
+  "reason": "diskend: insert previous disk (backarchiv of r and u over the start of a disk), the format of a disk from writearchiv (format runs on the 8-bit part); readarchiv: a read error (the floppy model has none but the end of a disk, which tar never reaches: it changes the disk first); dumpblock (dflag 2, a test output); onterm (a signal while it writes).",
   "functions": {
    "main": {
     "reached": "265/311"
@@ -72,7 +73,7 @@
     "reached": "67/128"
    },
    "writearchiv": {
-    "reached": "36/119"
+    "reached": "57/119"
    },
    "backarchiv": {
     "reached": "51/70"
@@ -80,7 +81,6 @@
    "diskend": {
     "reached": "51/120"
    }
-  },
-  "reason": "The tape: dumpblock, readarchiv on a device and the blocking of a tape (mt, increment 176), onterm (a signal while it writes)."
+  }
  }
 }

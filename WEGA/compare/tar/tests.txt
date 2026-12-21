@@ -575,3 +575,21 @@ step: tar tv0
 host: wc -c < d0; wc -c < d1
 expect: output contains 'free    space on disk: 1436 from 1440 blocks'
 
+
+== disks-write-protected
+# src (writearchiv): the disk in the drive is write protected (an image without write permission: the write fails, EIO):
+# "archiv write error", then two questions on the first block of a disk: format it (n), change it (y: the operator puts a
+# writable disk in, the same block is written again)
+-- f1
+one
+-- case
+machine: user 100 10
+machine: drive 1 d1
+host: : > d1 && : > d2 && chmod a-w d1
+step: tar cvf /dev/rfd148ss9 f1
+operator: at 'format error-disk ? (y/n) : ' type 'n\n'
+operator: at 'change error-disk ? (y/n) : ' insert drive1 d2 type 'y\n'
+step: tar tvf /dev/rfd148ss9
+expect: output contains 'tar: archiv write error'
+expect: output contains 'change error-disk ? (y/n) : '
+expect: output contains 'f1'

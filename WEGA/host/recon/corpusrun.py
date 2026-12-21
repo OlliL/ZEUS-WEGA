@@ -859,7 +859,8 @@ def machine_text(cfg, case, rd, md):
     as they are (a file of the case directory by its path), and those the runner makes into device lines:
     drive N FILE [ro]   every floppy device of drive N (fd(4): minor & 3) reads and writes the image FILE (a symbolic
                         link beside the case directory: operator insert changes it); ro: the disk is write protected for
-                        the 8-bit part (FORMAT, COPYDISK, W: error C3)
+                        the 8-bit part (FORMAT, COPYDISK, W: error C3); for the kernel's fd driver an image without write
+                        permission (host: chmod a-w) is write protected (z8k-emu drv_fd.c)
     ud                  /dev/ud is the 8-bit part (models/ud8.py) with the drives of the case; what the 8-bit part prints
                         on its console is recorded as part of the result
     eprom FILE TYPE [board=N] [short] [busy=S]   the EPROM programmer of the 8-bit part: the EPROM of TYPE (e2708 ..

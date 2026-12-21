@@ -2,8 +2,9 @@
  "note": "This file holds only the coverage of the corpus.",
  "coverage": {
   "measured": "2026-12-21",
-  "reached": 1330,
+  "reached": 1418,
   "of": 1812,
+  "reason": "tloop and time_out of a device that ends without a new disk, xtrfile and skip of x (x finds no name: the quirk of direq), null of the extraction to a tape, bfree and balloc of a full file system; readarchiv on two disks is case r-two-disks.",
   "functions": {
    "main": {
     "reached": "82/97"
@@ -24,10 +25,7 @@
     "reached": "69/77"
    },
    "readarchiv": {
-    "reached": "46/151"
-   },
-   "time_out": {
-    "reached": "0/5"
+    "reached": "106/151"
    },
    "writec": {
     "reached": "12/17"
@@ -57,10 +55,10 @@
     "reached": "13/31"
    },
    "balloc": {
-    "reached": "20/43"
+    "reached": "38/43"
    },
    "bmap": {
-    "reached": "86/93"
+    "reached": "91/93"
    },
    "ishead": {
     "reached": "12/14"
@@ -80,7 +78,6 @@
    "done": {
     "reached": "0/5"
    }
-  },
-  "reason": "The tape (tloop, time_out, readarchiv on a device that ends; mt: increment 176), xtrfile, skip, null of the extraction to a tape, bfree and balloc of a full file system."
+  }
  }
 }

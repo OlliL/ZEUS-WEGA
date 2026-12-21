@@ -6,7 +6,7 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1804 of 2265 instructions of the own code (80 %). The tape: dumpblock, readarchiv on a device and the blocking of a tape (mt, increment 176), onterm (a signal while it writes).
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1825 of 2265 instructions of the own code (81 %). diskend: insert previous disk (backarchiv of r and u over the start of a disk), the format of a disk from writearchiv (format runs on the 8-bit part); readarchiv: a read error (the floppy model has none but the end of a disk, which tar never reaches: it changes the disk first); dumpblock (dflag 2, a test output); onterm (a signal while it writes).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
@@ -34,4 +34,4 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1804 of 2265 inst
 | readarchiv | 67/128 |  |
 | response | 24/34 |  |
 | usage | 44/45 |  |
-| writearchiv | 36/119 |  |
+| writearchiv | 57/119 |  |

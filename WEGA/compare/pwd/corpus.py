@@ -19,9 +19,10 @@ TIMEOUT = 60
 
 
 def after_step(argv, rc, out, err, rd):
-    """the directory of the case depends on the run"""
+    """the directory of the case depends on the run; a name of the host path longer than 14 characters comes back cut to
+    14 (DIRSIZ: pwd reads the names of the directories)"""
     for d in (os.path.realpath(rd), rd):
-        out = out.replace(d, 'CASEDIR')
+        out = out.replace(d, 'CASEDIR').replace('/'.join(c[:14] for c in d.split('/')), 'CASEDIR')
     return out, err
 
 

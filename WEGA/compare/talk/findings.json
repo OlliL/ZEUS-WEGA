@@ -112,6 +112,6 @@
     "reached": "0/35"
    }
   },
-  "reason": "timout and ex: the other user does not answer (a second terminal, increment 176), the end by a signal."
+  "reason": "timout and ex: the other user does not answer (a peer on the line: machine: line tty2 SCRIPT could play him; not written, 176), the end by a signal."
  }
 }

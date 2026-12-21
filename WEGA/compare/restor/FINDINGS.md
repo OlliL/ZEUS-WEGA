@@ -6,13 +6,13 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1330 of 1812 instructions of the own code (73 %). The tape (tloop, time_out, readarchiv on a device that ends; mt: increment 176), xtrfile, skip, null of the extraction to a tape, bfree and balloc of a full file system.
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1418 of 1812 instructions of the own code (78 %). tloop and time_out of a device that ends without a new disk, xtrfile and skip of x (x finds no name: the quirk of direq), null of the extraction to a tape, bfree and balloc of a full file system; readarchiv on two disks is case r-two-disks.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| balloc | 20/43 |  |
+| balloc | 38/43 |  |
 | bfree | 13/31 |  |
-| bmap | 86/93 |  |
+| bmap | 91/93 |  |
 | checksum | 15/20 |  |
 | direq | 15/22 |  |
 | doit | 385/568 |  |
@@ -27,10 +27,9 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1330 of 1812 inst
 | null | 0/1 |  |
 | pass1 | 61/63 |  |
 | psearch | 32/40 |  |
-| readarchiv | 46/151 |  |
+| readarchiv | 106/151 |  |
 | search | 25/34 |  |
 | skip | 0/5 |  |
-| time_out | 0/5 |  |
 | tloop | 0/33 |  |
 | usage | 10/11 |  |
 | writec | 12/17 |  |

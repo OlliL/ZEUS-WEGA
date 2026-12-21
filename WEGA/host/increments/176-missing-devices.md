@@ -2,7 +2,9 @@
 
 ## Status
 
-open (created 2026-12-20, owner): filled while 175 is worked on; after 175 the owner decides for each device whether it is built.
+done 2026-12-21: no device is built (owner 2026-12-21: the programs have no code of their own for mt, rd, cpu2); the floppy
+model got the write protected disk and the change of a disk in an open drive, the cases that waited for "the tape" run on
+floppies.
 
 ## Goal
 
@@ -25,11 +27,23 @@ line discipline (A2). What z8k-emu still lacks (`host/z8k-emu/devsw.c`: a major 
 
 | Device | Programs and cases waiting | What a driver needs | Decision |
 |---|---|---|---|
-| mt (b 3, c 3): the tape | tar, cpio, dump, restor, dumpdir, labelit, dd: their corpora write and read the archive as a file (labelit: a file named rmt0); not shown: the end of a tape (a second volume asked for), the records of a tape (a read returns one block), rewind on close, the no-rewind device | records, a file mark, the end of the medium, the rewind; a backend file per tape as the fd driver has | open |
-| rd (b 5, c 5): the RAM disk | none known in the corpora (to look: mkfs, mount, fsck on /dev/rd) | a block device over memory | open |
-| cpu2 (b 4, c 4): the second processor (MP 600) | none known (to look: a program that opens /dev/cpu2) | unknown; documents of the board needed | open |
+| mt (b 3, c 3): the tape | none with code of its own: tar, dump, restor, dumpdir change the volume by the size the floppy driver gives (ioctl SHOWFD, `src/cmd/tar.c` inBL), cpio's chgreel follows any error of a character device, labelit tests only the name (rmt...), dd `files=` only calls ioctl 0x6300 (that code runs already). A driver would test `src/uts/dev/mt.c`, not the programs | records, a file mark, the end of the medium, the rewind | not to build (owner 2026-12-21) |
+| rd (b 5, c 5): the RAM disk | none: no program of `src/cmd` opens /dev/rd; mkfs, fsck, mount have no code of their own for it | a block device over memory | not to build (owner 2026-12-21) |
+| cpu2 (b 4, c 4): the second processor (MP 600) | none: no program of `src/cmd` opens /dev/cpu2 | unknown; documents of the board needed | not to build (owner 2026-12-21) |
 | u1 .. u6 (majors 10 to 15): the user drivers | none: conf.c of WEGA has no driver there (nodev) | nothing | not to build (no driver in WEGA) |
-| a second user at another terminal | write `no-permission` (the case still says "no model: ENXIO"; with `device ttyN line` to check), wall to more than one terminal, login and getty on tty0 beyond ct | the terminals exist (A5): perhaps only cases | to check first |
+| a second user at another terminal | none: write, wall, talk, mesg, getty, login already have the terminals of A5 (`machine: device ttyN image:FILE`, `line`; 88 to 96 % covered); write `no-permission` reaches the same line (perm:) with ENXIO as with a refused open; tty0 runs the code of the console | nothing | nothing to build |
+
+## Done (2026-12-21)
+
+- The floppy model (`host/z8k-emu/drv_fd.c`): an image without write permission is a write protected disk (it opens, a
+  write ends with EIO: the 8-bit part answers C3, fdint sets B_ERROR); a disk put into the drive while the device is open
+  (operator insert) is read and written from then on (before, the device kept the image of the old disk).
+- Cases on floppies for what the findings had put on "the tape": tar `disks-write-protected` (archiv write error, format
+  and change of the disk), cpio `reel-write` and `reel-end` (chgreel: the end of a disk, "That didn't work", the second
+  disk; an empty name), restor `r-two-disks` (readarchiv: the next disk, "Not a dump-archiv", "Wrong archiv"). Coverage:
+  tar 79.6 -> 80.6 %, cpio 76.3 -> 79.5 %, restor 73.4 -> 78.3 %; the reasons in their findings.json name what is left.
+- Not done, recorded in the findings: tar's "insert previous disk" (backarchiv over the start of a disk) and its format of
+  a disk (the format program of the 8-bit part); talk with an answering peer (`machine: line tty2 SCRIPT` could play it).
 
 ## Done when
 

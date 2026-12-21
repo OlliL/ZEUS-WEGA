@@ -205,3 +205,24 @@ step: restor r /dev/rmd2
 stdin: go
 host: python3 $WEGA_HOST/tools/wegafs.py scrub z2.img; python3 $WEGA_HOST/tools/wegafs.py ls z2.img /; rm -f rst*
 expect: exit 0
+
+== r-two-disks
+# src (readarchiv): r of a dump on two disks: at the end of the first disk restor asks for the next one ("insert disk 2 : ");
+# an empty disk: "Not a dump-archiv. Try again", the first disk again: "Wrong archiv. Try again", the second one: the rest.
+# ("Last chance": the go of the input; after each "Try again" restor reads away the input of 2 seconds: the operator types
+# the newline at the next "insert disk 2 : ")
+-- go
+go
+-- case
+host: python3 -c "print('x' * 1000000)" > big2 && python3 $WEGA_HOST/tools/wegafs.py format z.img 3000 500000000 && python3 $WEGA_HOST/tools/wegafs.py put z.img /big2 big2 644 3 3 500000000; : > d2; : > d1; : > e
+machine: drive 2 d2
+step: /etc/dump 0
+operator: at 'insert disk 2: ' insert drive1 d2 type '\n'
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 3000 500000000
+step: restor r /dev/rz
+stdin: go
+operator: insert drive1 d1
+operator: at 'insert disk 2 : ' insert drive1 e type '\n'
+operator: at 'insert disk 2 : ' insert drive1 d1 type '\n'
+operator: at 'insert disk 2 : ' insert drive1 d2 type '\n'
+host: python3 $WEGA_HOST/tools/wegafs.py cat z.img /big2 | cmp - big2 && echo same; rm -f rst*

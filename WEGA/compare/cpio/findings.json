@@ -299,14 +299,15 @@
  },
  "coverage": {
   "measured": "2026-12-21",
-  "reached": 1383,
+  "reached": 1440,
   "of": 1812,
+  "reason": "postml (the links of -l across file systems), gmatch of character classes in patterns; chgreel is reached on a floppy (case reel-write).",
   "functions": {
    "mklong": {
     "reached": "14/20"
    },
    "main": {
-    "reached": "483/558"
+    "reached": "487/558"
    },
    "usage": {
     "reached": "7/8"
@@ -326,14 +327,8 @@
    "openout": {
     "reached": "117/152"
    },
-   "bread": {
-    "reached": "38/42"
-   },
    "readhdr": {
     "reached": "37/38"
-   },
-   "bwrite": {
-    "reached": "38/42"
    },
    "writehdr": {
     "reached": "34/38"
@@ -353,16 +348,12 @@
    "makdir": {
     "reached": "28/32"
    },
-   "chgreel": {
-    "reached": "22/67"
-   },
    "pwd": {
     "reached": "20/22"
    },
    "cd": {
     "reached": "80/93"
    }
-  },
-  "reason": "postml (the links of -l across file systems), chgreel (the change of a reel: a tape, increment 176), gmatch of character classes in patterns."
+  }
  }
 }

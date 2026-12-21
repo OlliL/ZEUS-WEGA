@@ -174,7 +174,9 @@ cache, no block I/O), names searched with an i-node and a directory block for ea
 - md (0): the partitions of WEGA's table (md0 13000, md1 3000 (swap), md2 7000, md3 4000, md4 60732 blocks; md5 ..
   md9 none); block and raw name are one partition; without a backend a sparse file of the run; zeros behind the end
   of an image; EIO for a block behind the end of the partition.
-- fd (1): the image of the drive; ioctl SHOWFD gives the blocks of the format in the minor.
+- fd (1): the image of the drive; ioctl SHOWFD gives the blocks of the format in the minor. An image without write permission
+  is a write protected disk (it opens, a write ends with EIO: C3 of the 8-bit part); a disk put into the drive while the device
+  is open (operator insert) is read and written from then on, at the same offset.
 - ud (2): the 8-bit part of the P8000, a model program (`models/ud8.py`).
 - mm (6): mem (physical addresses) and kmem (kernel addresses, segment << 24 | offset, through the kernel's MMU table
   by the rules of the U8010) read and write the memory of the machine byte by byte, ENXIO at the first byte that
