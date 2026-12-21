@@ -1,7 +1,7 @@
 #!/bin/sh
 # setup.sh: the work directory of the register slot experiment (old/OLDCC_REGSLOTS.md), RS_WORK (default
 # tmp/tmp/regslots of the repository):
-#   src/      a mirror of the parts of src the cparse build needs; src/common/cmd/cc/cparse_x = cparse + cparse_x.diff (no
+#   old/      a mirror of the parts of old/ the cparse build needs; old/cc/cparse_x = cparse + cparse_x.diff (no
 #             q->sfldc = 0 in lookup; knobs XS XR XM XH XV XF XG; with XL=1 a log of every malloc, free, entry, oalloc
 #             decision and function start on stderr, by write(2))
 #   cparse.x  the scratch cparse; root/ a WEGA root with it as /lib/cparse; ccx: the shipped /bin/cc in that root
@@ -17,15 +17,15 @@ WBIN=${WBIN:-$WEGA/tmp/wbin}
 EMU=$WEGA/host/z8k-emu/z8k-emu
 mkdir -p $WORK; cd $WORK
 
-# the mirror of src and the scratch cparse
-rm -rf src; mkdir -p src/common/cmd/cc src/common/head src/common/lib
-cp -r $WEGA/src/common/cmd/cc/cparse src/common/cmd/cc/cparse_x; rm -rf src/common/cmd/cc/cparse_x/build; mkdir -p src/common/cmd/cc/cparse_x/build/exp
-cp -r $WEGA/src/common/cmd/cc/mip $WEGA/src/common/cmd/cc/z8000 src/common/cmd/cc/
-cp -r $WEGA/old/head/oldv7 src/common/head/; cp $WEGA/old/lib/libc-v7.a src/common/lib/
-(cd src/common/cmd/cc/cparse_x && patch -s -p1 < $HERE/cparse_x.diff)
-[ -f src/common/cmd/cc/cparse_x/crt0.o ] || cp $WEGA/src/common/cmd/cc/cparse/crt0.o src/common/cmd/cc/cparse_x/
-(cd src/common/cmd/cc/cparse_x/build/exp && PATH=$WBIN:$PATH make -f ../../Makefile cparse CFLAGS="-O -I../../../../../head/oldv7" >/dev/null)
-cp src/common/cmd/cc/cparse_x/build/exp/cparse cparse.x
+# the mirror of the old tool chain and the scratch cparse (old/cc of increment 178: the cparse with its OLD_ switches)
+rm -rf old; mkdir -p old/cc old/head old/lib
+cp -r $WEGA/old/cc/cparse old/cc/cparse_x; rm -rf old/cc/cparse_x/build; mkdir -p old/cc/cparse_x/build/exp
+cp -r $WEGA/old/cc/mip $WEGA/old/cc/z8000 $WEGA/old/cc/oldcc.h old/cc/
+cp -r $WEGA/old/head/oldv7 old/head/; cp $WEGA/old/lib/libc-v7.a old/lib/
+(cd old/cc/cparse_x && patch -s -p1 < $HERE/cparse_x.diff)
+[ -f old/cc/cparse_x/crt0.o ] || cp $WEGA/old/cc/cparse/crt0.o old/cc/cparse_x/
+(cd old/cc/cparse_x/build/exp && PATH=$WBIN:$PATH make -f ../../Makefile cparse CFLAGS="-O -I../../../../head/oldv7" >/dev/null)
+cp old/cc/cparse_x/build/exp/cparse cparse.x
 
 # the root: the WEGA root with the scratch cparse
 rm -rf root; mkdir -p root/lib root/tmp
@@ -38,7 +38,7 @@ chmod +x ccx
 # the test set
 rm -rf ts; mkdir -p ts/make
 for f in Makefile defs main.c doname.c misc.c files.c wegarules.c dosys.c gram.y dyndep.c prtmem.c; do
-	git -C $WEGA show 16097d04:./src/common/cmd/make/$f > ts/make/$f	# make before its unused locals
+	git -C $WEGA show 16097d04:WEGA/src/cmd/make/$f > ts/make/$f	# make before its unused locals
 done
 (cd ts/make && PATH=$WBIN:$PATH yacc gram.y >/dev/null && mv y.tab.c gram.c)
 echo "make bin/make main.c doname.c misc.c files.c wegarules.c dosys.c gram.c dyndep.c prtmem.c" > ts/list

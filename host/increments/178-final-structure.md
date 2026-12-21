@@ -296,7 +296,10 @@ None at the moment.
      byte instead, 51 of 51); the matrix tools build in `old/cc`;
    - [ ] `host/tools/coverage.py` (`host/COVERAGE.md`) in the new tree (it maps to the paths of before inside; it needs the install
      tree of `checkall.sh -b`);
-   - [ ] the recon tools of `host/recon`: they follow only by their paths (checkall runs few of them);
+   - [x] the recon tools of `host/recon`: they follow only by their paths (checkall runs few of them). Checked 2026-12-21: every fixed
+     path of `host/recon` and `host/tools` is in the tree (the rest are placeholders of their documentation); `regslots/setup.sh`
+     builds its scratch cparse from `old/cc` (the experiment needs the OLD_D1S form, gone from `src/common` in 5b) in a mirror of
+     `old/`, and reads make from the history under its old path (`16097d04:WEGA/src/cmd/make`); run through.
    - [ ] `compare/README.de.md`: the section on the systems and the key of the store (in `README.md`).
 
 After this increment: increment 180 (the release, made in this structure: a test of it), then 195 (the squashed merge, the tag `v3.1-wega`, the quirks as
