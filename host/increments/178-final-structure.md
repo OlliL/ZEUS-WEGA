@@ -258,11 +258,23 @@ None at the moment.
      holds; scripts are not touched, they are installed as they are). Split by hand: `cmd/Makefile`, `Make.1`, `Make.5`, `.gitignore`, the
      Makefiles of `etc` and `head`. checkall builds `wega/cmd` in its shipped build too. Not checked by checkall: the recon tools of `host/recon`
      (paths joined from parts were turned to `src/common`), `coverage.py` (maps to the old paths inside; needs the install tree of `checkall.sh -b`).
-5. [ ] The old tool chain to `old/` (BUILD.wega, one `oldcc.h`), the cleaned compiler in `src/common`; checkall.
+5. [ ] The old tool chain to `old/`, then the cleaned tools in `src/common` (owner 2026-12-21). Two parts, each ends with a checkall:
+   - 5a `old/` complete: a **copy** (no `git mv`: `old/` goes after `v3.21`, the history stays with what lives on in `src/common`) of the compiler
+     tree with all `OLD_` switches, the old cas and the old sld; the old libraries (`lib/old*`) and the old headers (`head/oldv7`, `oldcptr`,
+     `oldnfile40`); the mixed libraries `libc-vN.a` are made only in `old/` (none any more below `src/common/lib`). One new `old/cc/oldcc.h`
+     for all passes, a block per version; the Makefiles name only the version (`-DOLD_V0`). The build (`src/Makefile` stage1, lib, stage2, the
+     Makefiles of the commands) takes the old tools and libraries from `old/`; `oldcc.sh`, `oldvar.sh`, `OLDCC*.md` to `old/`; the corpora of the
+     old passes name `old/`. checkall.
+   - 5b `src/common` cleaned: `cmd/cc`, `cas`, `sld` without the `OLD_` code (`unifdef` with every `OLD_*` undefined: what the shipped build
+     compiles today stays); before the commit a `git diff` shows that nothing else went (only `#if`/`#ifdef OLD_` blocks and their comments); the old
+     cas and the old sld (`oldcas`, `oldinstall`, `sldo`) go from `src/common`, they are only in `old/`. checkall: cc, cas, sld byte-identical.
 6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA. The key of an original's result in the store no longer depends on
    the candidates and their paths (CANDIDATES in `corpus.py`, owner 2026-12-21): only what the original's run reads counts, so that moving sources does
    not make the store cold (the move of step 4 did: `corpus.py` of 333 corpora and `corpusrun.py` changed).
-7. [ ] Cleaning up the Makefiles of the commands (owner 2026-12-21):
+7. [ ] Cleaning up the Makefiles of the commands (owner 2026-12-21), together with `BUILD.wega` (the Makefiles are written once):
+   - `BUILD.wega`: per program the compiler and the libc of the original (`CC_mv = ccv1`, `LIBC_mv = $(OLD)/lib/libc-v6.a`); the rules say
+     `$(CC_mv)`, `$(LIBC_mv)`; `src/Makefile` copies `BUILD.$(VARIANT)` to `BUILD.mk`, the Makefiles `include BUILD.mk` (WEGA's make: a fixed
+     path); coverage.py and checkall read it instead of the Makefiles.
    - `src/wega/cmd`: the rules of `Make.1` back into its `Makefile` (a few commands: one file is enough); `Make.vars` goes, its variables into the
      `Makefile`.
    - `src/common/cmd`: the parts `Make.1` .. `Make.5` (cut at random) become parts by the directory a command is installed to: `Make.bin` (57
