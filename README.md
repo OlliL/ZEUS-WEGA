@@ -7,14 +7,14 @@ with a cross tool chain that builds them on Linux and macOS.
 
 - **ZEUS** is Zilog's UNIX (System III) for its Z8000 computers (System 8000, S8000). Version 3.21 is the next target of this
   repository (`host/increments/200-zeus-321.md`).
-- **WEGA** is the UNIX of the P8000 of ZFT/KEAW (EAW), a computer with an 8-bit part (U880, UDOS) and a 16-bit part (U8000,
-  a Z8000). WEGA 3.1 (1989) comes from ZEUS and System III: some of its programs are ZEUS binaries patched for WEGA (the PLZ
-  tools), others were changed or written at ZFT/KEAW. The kernel, the libraries and the commands are segmented and non-segmented
-  Z8000 code, built by several versions of the C compiler.
+- **WEGA** is the UNIX of the P8000 of ZFT/KEAW (EAW), a computer with an 8-bit part (U880, UDOS) and a 16-bit part (U8001,
+  a Z8001). WEGA 3.1 (1989) comes from ZEUS and System III: most of its programs are ZEUS 3.2 binaries patched for WEGA,
+  others were changed or written at ZFT/KEAW. The kernel, the libraries and the commands are segmented and non-segmented
+  Z8001/Z8002 code, built by several versions of the C compiler.
 
 The originals (the file tree of WEGA 3.1, its floppies, the manuals) are not part of the repository. The sources were taken
-from System III and the Plexus sources where they fit, and written anew from the binaries where nothing else was there; every
-program is compared with its original (`compare/`).
+from various sources (TUHS UNIX archive for example) where they fit, and written anew from the binaries where nothing else
+was there; every program is compared with its original (`compare/`).
 
 ## The tree
 
@@ -33,9 +33,16 @@ Documents: `host/KNOWLEDGE.md` (facts, formats), `host/HOWTO_reconstruct.md` (ho
 
 ## Building on Linux and macOS
 
-Needed: a C compiler (gcc or clang), make, python3, zip, `dskconv` of libdsk 1.5.22 or newer (CopyQM and TeleDisk images),
-`chdman` of MAME (hard disk images); for the tests MAME with the P8000 machines. The paths of a machine are set in one
-place, `host/tools/paths.sh` (every variable can be given in the environment).
+Needed:
+
+- a C compiler (gcc or clang) and make
+- python3
+- zip
+- `dskconv` of libdsk 1.5.22 or newer (the CopyQM and TeleDisk images)
+- `chdman` of MAME (the hard disk images)
+- for the tests only: MAME with the P8000 machines (`p8000`, `p8000_16`) and their ROMs
+
+The paths of a machine are set in one place, `host/tools/paths.sh` (every variable can be given in the environment).
 
     make -C host/z8k-emu            # the emulator
     make -C host all                # the cross tools of host/
