@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """mkzfs.py - the sources as a WEGA file system in a partition of a hard disk image (CHD) for MAME: for the native build.
 
-  mkzfs.py BLOCKS OFFSET IN.chd OUT.chd     a new file system of BLOCKS blocks (512 bytes) with the directory /src, written from block
+  mkzfs.py BLOCKS OFFSET IN.chd OUT.chd     a new file system of BLOCKS blocks (512 bytes) with the directories /src and /old, written from block
                                             OFFSET on into a copy of IN.chd; IN.chd stays as it is
   mkzfs.py BLOCKS IMAGE                     the file system alone, as a raw image
 
@@ -45,17 +45,26 @@ def die(s):
 
 
 def sources(work):
-    """{path: (executable, data)} of src"""
+    """{path: (executable, data)} of src and old (the old tool chain, increment 178: src/Makefile builds it as ../old)"""
     if work:
-        fs = subprocess.run(['git', 'ls-files', '-z', 'src'], cwd=REPO, check=True, stdout=subprocess.PIPE).stdout.decode().split('\0')
+        fs = subprocess.run(['git', 'ls-files', '-z', 'src', 'old'], cwd=REPO, check=True, stdout=subprocess.PIPE).stdout.decode().split('\0')
         fs = [(f, os.path.join(REPO, f)) for f in fs if f]
         return {f: (os.access(p, os.X_OK), open(p, 'rb').read()) for f, p in fs if os.path.isfile(p)}
-    tar = subprocess.run(['git', 'archive', 'HEAD', 'src'], cwd=REPO, check=True, stdout=subprocess.PIPE).stdout
+    tar = subprocess.run(['git', 'archive', 'HEAD', 'src', 'old'], cwd=REPO, check=True, stdout=subprocess.PIPE).stdout
     tf = tarfile.open(fileobj=io.BytesIO(tar))
     for m in tf:
         if not (m.isfile() or m.isdir()):
             die('%s: neither a file nor a directory' % m.name)
     return {m.name: (bool(m.mode & 0o100), tf.extractfile(m).read()) for m in tf if m.isfile()}
+
+
+def build_only(fs):
+    """without the documents of the old tool chain (old/*.md: OLDCC_SWITCHES_ccv0a.md and others have more than 14 characters;
+    the build does not read them)"""
+    out = {p: v for p, v in fs.items() if not re.match(r'^old/[^/]+\.md$', p)}
+    if len(out) != len(fs):
+        print('mkzfs: %d documents of old/ left out (old/*.md)' % (len(fs) - len(out)))
+    return out
 
 
 def extra(path):
@@ -273,7 +282,7 @@ def main():
         die('%s exists (-f: overwrite it)' % dst)
     if len(av) == 4 and (not os.path.isfile(av[2]) or os.path.exists(dst) and os.path.samefile(av[2], dst)):
         die('%s: no such file, or the same as %s' % (av[2], dst))
-    files = sources('-w' in o)
+    files = build_only(sources('-w' in o))
     for k, v in opt:
         if k == '-o':
             files.update(extra(v))
