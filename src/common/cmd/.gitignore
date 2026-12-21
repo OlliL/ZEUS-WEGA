@@ -367,3 +367,12 @@
 /problems/crt0-str.s
 /queuer/xqmod/*.o
 /acct/lib/o1/*.o
+
+# the build of ex in this tree (mkstr, xstr)
+/ex/yex*.c
+/ex/zex*.c
+/ex/yprintf.c
+/ex/zprintf.c
+/ex/texts
+/clist
+/ls
