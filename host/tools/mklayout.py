@@ -4,7 +4,7 @@ the members of each structure of STRUCTS are read from its header of src/common/
 the size of every member is compiled with sccvk (the old compilers' tree OLDROOT) and run under z8k-emu; the result is
 OUT (default host/tools/kernel_layout.json): {struct: {'size': N, 'members': {name: [offset, size, element size]}}}.
 The offsets are never written by hand: run this after a change of a header. Environment: OLDROOT (default
-../tmp/oldroot beside the repository), EMU (default host/z8k-emu/z8k-emu)."""
+tmp/oldroot of the repository), EMU (default host/z8k-emu/z8k-emu)."""
 import json
 import os
 import re
