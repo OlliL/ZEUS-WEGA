@@ -457,6 +457,7 @@ One field per line; a line starting with `#` is a comment.
 | `env: NAME=VALUE` | Environment of the step before; before the first step: of every step. (A corpus whose prefix has steps, like the dos corpora, has no such place: put the `env:` line after each step that needs it. `HOME=.` makes `./.dos` of the case directory the drive file of the dos programs.) |
 | `host: LINE` | A line of the Linux shell between steps (`sh -c`): preparation, `chmod`, `touch -d`, `ln`. `$WEGA_ROOT` is set. Its output and exit status are recorded too. |
 | `variant: NAME=VALUE … WORD …` | The case runs once per `variant:` line: `NAME=VALUE` pairs go into the environment, other words into `$V`. No `variant:` line: the case runs once. |
+| `system: NAME ...` | The systems the case runs on (`wega`, `zeus`); default: every system of `SYSTEMS` in `corpus.py`. A name the corpus does not declare is an error. |
 | `expect: exit N` | The last step ends with status N. |
 | `expect: output contains TEXT` | Some step's output contains TEXT (quote it if it has blanks: `'unable to open'`). |
 | `expect: output is TEXT` | The whole output of the last step is TEXT (`\n` for a newline). Stderr appears after `-- stderr\n`. |

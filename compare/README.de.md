@@ -251,7 +251,7 @@ Die Originale im Emulator laufen zu lassen ist langsam; ein kalter Lauf aller Ko
 Deshalb werden Ergebnisse in `.corpus/` aufbewahrt (nicht in git):
 
 - das **Ergebnis des Originals** für jeden Fall, unter einem Schlüssel aus: dem Fall (sein Text und seine Startdateien),
-  der Variante, dem Original-Binary, dem Emulator und dem Runner selbst;
+  der Variante, dem System, dem Original-Binary, dem Emulator, dem Runner selbst und `corpus.py`;
 - eine **„identisch"-Marke** pro Fall und Kandidat, unter einem Schlüssel, der das Kandidaten-Binary hinzunimmt.
 
 Hat sich davon nichts geändert, läuft nichts: Nach der Änderung eines Programms laufen nur dessen Fälle neu. Zusätzlich
@@ -261,7 +261,13 @@ Abhängigkeiten**); ändert sich eine davon, wird das Ergebnis neu gemacht.
 Das Original läuft immer **zweimal**; nur wenn beide Läufe übereinstimmen, wird das Ergebnis behalten. Ein Fall, dessen
 Original jedes Mal etwas anderes liefert, wird als `UNSTABLE` gemeldet – er wäre kein fairer Test.
 
-Eine Änderung am Emulator oder am Runner ändert jeden Schlüssel, alte Einträge würden sich ansammeln. Jede Benutzung
+`corpus.py` geht ohne seine Kandidaten in den Schlüssel ein: als Syntaxbaum ohne Docstring und ohne `CANDIDATES`,
+`DEPENDS`, `COMPANIONS` (`corpus_key` in host/recon/corpusrun.py). Eine verschobene Quelle, ein anderer Kandidat oder ein
+geänderter Kommentar lassen die gespeicherten Ergebnisse der Originale gültig (Inkrement 178). Der Runner und die
+Python-Werkzeuge der `host:`-Zeilen gehen ebenso als Code ein, als Syntaxbaum ohne Docstrings (`code_key`): Ein Kommentar
+oder die Doku eines Felds macht den Speicher nicht kalt.
+
+Eine Änderung am Emulator oder am Code des Runners ändert jeden Schlüssel, alte Einträge würden sich ansammeln. Jede Benutzung
 setzt die Zeit eines Eintrags; ein `checkall`, der durchläuft, löscht alles, was seine Korpora nicht benutzt haben
 (`host/tools/corpus_prune.py`; nicht, solange ein anderer Korpuslauf läuft, nicht bei `checkall-nocache`). Von Hand:
 `corpus_prune.py STEMPELDATEI -n` zählt, was älter als STEMPELDATEI ist.
@@ -362,6 +368,7 @@ NAME = 'rmdir'
 ORIG = 'bin/rmdir'
 PROG = 'rmdir'
 CANDIDATES = {'wega': 'src/common/cmd/rmdir'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TIMEOUT = 60
 
 
@@ -449,6 +456,7 @@ Ein Feld pro Zeile; eine Zeile, die mit `#` beginnt, ist ein Kommentar.
 | `env: NAME=WERT` | Umgebung des vorigen Schritts; vor dem ersten Schritt: jedes Schritts. |
 | `host: ZEILE` | Eine Zeile der Linux-Shell zwischen den Schritten (`sh -c`): Vorbereitung, `chmod`, `touch -d`, `ln`. `$WEGA_ROOT` ist gesetzt. Auch ihre Ausgabe und ihr Exit-Status werden festgehalten. |
 | `variant: NAME=WERT … WORT …` | Der Fall läuft einmal pro `variant:`-Zeile: `NAME=WERT`-Paare kommen in die Umgebung, andere Wörter nach `$V`. Keine `variant:`-Zeile: Der Fall läuft einmal. |
+| `system: NAME …` | Die Systeme, auf denen der Fall läuft (`wega`, `zeus`); ohne die Zeile alle aus `SYSTEMS` in `corpus.py`. Ein Name, den der Korpus nicht nennt, ist ein Fehler. |
 | `expect: exit N` | Der letzte Schritt endet mit Status N. |
 | `expect: output contains TEXT` | Die Ausgabe irgendeines Schritts enthält TEXT (mit Leerzeichen in Anführungszeichen: `'unable to open'`). |
 | `expect: output is TEXT` | Die gesamte Ausgabe des letzten Schritts ist TEXT (`\n` für Zeilenende). stderr steht hinter `-- stderr\n`. |
@@ -485,6 +493,7 @@ Abschnitt 11).
 | `ORIG` | ja | das Original, ein Pfad im WEGA-Baum ohne führendes `/` (`'bin/tar'`) |
 | `PROG` | ja | das Wort, das in `step:`-Zeilen „das getestete Programm" bedeutet |
 | `CANDIDATES` | ja | `{'wega': 'src/wega/cmd/tar'}` – Pfad jedes nachgebauten Binarys, relativ zu `WEGA/` |
+| `SYSTEMS` | | die Systeme des Korpus, heute `('wega',)` (ZEUS mit Inkrement 200). Ein Fall läuft auf allen, oder nur auf denen seiner `system:`-Zeilen; ein System, das der Korpus nicht nennt, ist ein Fehler, nie ein Auslassen. Das System gehört zum Fall und zu seinem Schlüssel. |
 | `ALIASES` | | ein Programm, mehrere Namen: `{'cp': 'bin/cp', 'ln': 'bin/ln'}` (Wort → Original). Der Kandidat läuft unter demselben Namen (mv wählt seine Arbeit nach seinem Namen). |
 | `generate(g)` | | liefert erzeugte Fälle (Abschnitt 7c, oder `casefile.generate` für `tests.txt`) |
 | `normalize(what, data)` | | macht undefinierte Teile vor dem Vergleich gleich: `what` ist `'output'` (die Ausgabe eines Schritts, ein String) oder ein Dateiname (deren Bytes). dc benutzt es für Adressen, die sein Debug-Befehl ausgibt. |
