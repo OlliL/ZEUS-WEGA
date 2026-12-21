@@ -261,10 +261,11 @@ None at the moment.
 7. [ ] Cleaning up the Makefiles of the commands (owner 2026-12-21):
    - `src/wega/cmd`: the rules of `Make.1` back into its `Makefile` (a few commands: one file is enough); `Make.vars` goes, its variables into the
      `Makefile`.
-   - `src/common/cmd`: the parts `Make.1` .. `Make.5` (cut at random) become parts by the directory a command is installed to: `Make.bin`,
-     `Make.etc`, `Make.lib`, `Make.usrbin`, `Make.usrlib`, each with the rules of its commands and their install lines. WEGA's make takes at most 64K
-     per file and 100 targets on the left side: a directory with more (`/bin`, `/usr/bin`: 60 to 80 commands, 2 to 4 targets each) is cut further
-     (`Make.bin1`, `Make.bin2`, ...). `make NAME` keeps finding its part (`.DEFAULT`). checkall: the install tree the same.
+   - `src/common/cmd`: the parts `Make.1` .. `Make.5` (cut at random) become parts by the directory a command is installed to: `Make.bin` (57
+     commands), `Make.usr.bin` (69), `Make.etc` (29), `Make.lib` (1), `Make.usr.lib` (5), each with the rules of its commands and their install lines.
+     WEGA's make: 64K for everything it reads, 2500 characters a line, at most 100 names on one left side (today's parts have up to 43 commands and 137
+     targets and run); a part is cut further only if WEGA's make under z8k-emu (`make -n -f Make.usr.bin`) ends with "Memory fault". `make NAME`
+     keeps finding its part (`.DEFAULT`). checkall: the install tree the same.
 
 After this increment: increment 180 (the release, made in this structure: a test of it), then 195 (the squashed merge, the tag `v3.1-wega`, the quirks as
 issues), then 200 (ZEUS 3.21).
