@@ -1,20 +1,16 @@
 # ZEUS-WEGA
 
-The sources of WEGA 3.1 and (next) ZEUS 3.21, rebuilt so that they give the shipped systems again byte for byte, together
-with a cross tool chain that builds them on Linux and macOS.
+The sources of WEGA 3.1 and ZEUS 3.21 (planned), rebuilt so that they give the shipped systems again byte for byte,
+together with a cross tool chain that builds them on Linux and macOS.
 
 ## What WEGA and ZEUS are
 
-- **ZEUS** is Zilog's UNIX (System III) for its Z8000 computers (System 8000, S8000). Version 3.21 is the next target of this
-  repository (`host/increments/200-zeus-321.md`).
+- **ZEUS** is Zilog's UNIX for its Z8000 computers (System 8000, S8000). 
 - **WEGA** is the UNIX of the P8000 of ZFT/KEAW (EAW), a computer with an 8-bit part (U880, UDOS) and a 16-bit part (U8001,
-  a Z8001). WEGA 3.1 (1989) comes from ZEUS and System III: most of its programs are ZEUS 3.2 binaries patched for WEGA,
-  others were changed or written at ZFT/KEAW. The kernel, the libraries and the commands are segmented and non-segmented
-  Z8001/Z8002 code, built by several versions of the C compiler.
+  a Z8001).
 
-The originals (the file tree of WEGA 3.1, its floppies, the manuals) are not part of the repository. The sources were taken
-from various sources (TUHS UNIX archive for example) where they fit, and written anew from the binaries where nothing else
-was there; every program is compared with its original (`compare/`).
+The sources are based on sources from various sources (TUHS UNIX archive for example) where they fit or written anew
+from the binaries where nothing else was there; every program is compared with its original (`compare/`).
 
 ## The tree
 
@@ -87,9 +83,3 @@ types a command):
 
 This takes about 12 hours in MAME without throttle. The installed tree can be read from the disk image with
 `host/tools/wegafs.py extract` and compared with the same list as on the host.
-
-## State
-
-WEGA 3.1: the installed tree (1197 files) and the 14 installation floppies and the start disk are byte-identical with the
-originals. Still open (`host/increments/180-release.md`): the release without any file of the original tree (the last
-tools under the emulator), then the tag `v3.1-wega` (195) and ZEUS 3.21 (200).
