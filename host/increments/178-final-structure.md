@@ -2,7 +2,7 @@
 
 ## Status
 
-in progress (since 2026-12-21). The plan is decided (owner 2026-12-20); next: step 5, the old tool chain to `old/` (in `~/git/ZEUS-WEGA`, branch `wega31`).
+in progress (since 2026-12-21). The plan is decided (owner 2026-12-20); next: step 6, the corpus format for both systems (in `~/git/ZEUS-WEGA`, branch `wega31`).
 
 ## Goal
 
@@ -258,14 +258,14 @@ None at the moment.
      holds; scripts are not touched, they are installed as they are). Split by hand: `cmd/Makefile`, `Make.1`, `Make.5`, `.gitignore`, the
      Makefiles of `etc` and `head`. checkall builds `wega/cmd` in its shipped build too. Not checked by checkall: the recon tools of `host/recon`
      (paths joined from parts were turned to `src/common`), `coverage.py` (maps to the old paths inside; needs the install tree of `checkall.sh -b`).
-5. [ ] The old tool chain to `old/`, then the cleaned tools in `src/common` (owner 2026-12-21). Two parts, each ends with a checkall:
-   - 5a `old/` complete: a **copy** (no `git mv`: `old/` goes after `v3.21`, the history stays with what lives on in `src/common`) of the compiler
+5. [x] (2026-12-21, checkall ALL OK) The old tool chain to `old/`, then the cleaned tools in `src/common` (owner 2026-12-21). Two parts, each ends with a checkall:
+   - [x] 5a `old/` complete: a **copy** (no `git mv`: `old/` goes after `v3.21`, the history stays with what lives on in `src/common`) of the compiler
      tree with all `OLD_` switches, the old cas and the old sld; the old libraries (`lib/old*`) and the old headers (`head/oldv7`, `oldcptr`,
      `oldnfile40`); the mixed libraries `libc-vN.a` are made only in `old/` (none any more below `src/common/lib`). One new `old/cc/oldcc.h`
      for all passes, a block per version; the Makefiles name only the version (`-DOLD_V0`). The build (`src/Makefile` stage1, lib, stage2, the
      Makefiles of the commands) takes the old tools and libraries from `old/`; `oldcc.sh`, `oldvar.sh`, `OLDCC*.md` to `old/`; the corpora of the
      old passes name `old/`. checkall.
-   - 5b `src/common` cleaned: `cmd/cc`, `cas`, `sld` without the `OLD_` code (`unifdef` with every `OLD_*` undefined: what the shipped build
+   - [x] 5b `src/common` cleaned: `cmd/cc`, `cas`, `sld` without the `OLD_` code (`unifdef` with every `OLD_*` undefined: what the shipped build
      compiles today stays); before the commit a `git diff` shows that nothing else went (only `#if`/`#ifdef OLD_` blocks and their comments); the old
      cas and the old sld (`oldcas`, `oldinstall`, `sldo`) go from `src/common`, they are only in `old/`. checkall: cc, cas, sld byte-identical.
      The host ports too (owner 2026-12-21): `host/cc/codgen` (its stale copy `oldcc.h` goes), `host/cc/cparse`, `host/cc/popt` by the same
