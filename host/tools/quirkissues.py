@@ -9,9 +9,13 @@ issues", taken forward 2026-12-21, owner).
                                     that has an issue already is left out
   quirkissues.py create [-n N]      the next N templates (default 50) as issues (gh issue create); after each issue its mark in
                                     KNOWLEDGE.md becomes the reference [#N](url), then the template goes
+  quirkissues.py relabel [-n]       the issues made already get the labels and the title the templates have now (-n: only show);
+                                    the prog: labels nobody uses any more are deleted
   quirkissues.py status             the templates left, the rows with and without an issue
 
-Title `ORIGIN/PROGRAM: ...`; labels: the origin (`common`, `wega`, `zeus`: where the source lies, host/COVERAGE.md), `prog:NAME`,
+Title `ORIGIN/PROGRAM: ...`; labels: the origin (`common`, `wega`, `zeus`: where the source lies, host/COVERAGE.md), the area
+(`area:lib`, `area:toolchain`, `area:kernel`, `area:cmd`: GitHub finds labels only by their whole name), `prog:NAME` (a library
+without its s and .a: libPW),
 `fixed-in-shipped` (the quirk is in the second table). Every quirk is kept by the byte-identical build; an issue is closed when the
 quirk is fixed (3.3). The kind of a quirk (bug, quirk, dead code, undefined) is not set: the text does not tell it reliably.
 """
@@ -61,7 +65,9 @@ def prog_of(cell):
         m = re.search(r'`([^`]+)`', cell)
         p = m.group(1) if m else 'unknown'
     p = os.path.basename(p.split()[0].rstrip('/')) or p
-    return re.sub(r'[^A-Za-z0-9_.+-]', '', p) or 'unknown'
+    p = re.sub(r'[^A-Za-z0-9_.+-]', '', p) or 'unknown'
+    m = re.match(r'^s?(lib\w+?)(-v\d+)?\.a$', p)	# a library: one name for both forms (libPW.a, slibPW.a: libPW)
+    return m.group(1) if m else p
 
 
 def paths_of(cell):
@@ -72,22 +78,29 @@ def paths_of(cell):
 _COV = None
 
 
-def origin(cell, prog):
-    """common, wega or zeus: where the source of the program lies (host/COVERAGE.md: installed file -> source)"""
+TOOLCHAIN = ('cmd/cc', 'cmd/cas', 'cmd/ld', 'cmd/sld', 'cmd/gld', 'cmd/plz', 'cmd/as')
+
+
+def source(cell, prog):
+    """(origin, area) of a row: origin common, wega or zeus, where the source lies; area lib, toolchain, kernel or cmd
+    (host/COVERAGE.md: installed file -> source)"""
     global _COV
     if _COV is None:
         _COV = {}
         for l in open(os.path.join(REPO, 'host', 'COVERAGE.md'), encoding='utf-8'):
             m = re.match(r'^\| `([^`]+)` \| [^|]* \| `src/(common|wega|zeus)/([^`]+)`', l)
             if m:
-                _COV[m.group(1)] = m.group(2)
-    for p in paths_of(cell):
-        if p in _COV:
-            return _COV[p]
-    for rel, side in _COV.items():
-        if os.path.basename(rel) == prog:
-            return side
-    return 'common'
+                _COV[m.group(1)] = (m.group(2), m.group(3))
+    hit = next((_COV[p] for p in paths_of(cell) if p in _COV), None)
+    if hit is None:
+        hit = next((v for rel, v in _COV.items() if os.path.basename(rel) == prog), None)
+    if hit is None:
+        hit = next((v for rel, v in _COV.items() if re.match(r'^s?%s(-v\d+)?\.a$' % re.escape(prog), os.path.basename(rel))), ('common', 'lib/'))
+    side, path = hit
+    area = ('lib' if path.startswith('lib/') else 'kernel' if path.startswith('uts') else
+            'toolchain' if path.startswith(TOOLCHAIN) or path in ('cmd/gld.c', 'cmd/ranlib.c', 'cmd/nm.c', 'cmd/strip.c', 'cmd/size.c')
+            else 'cmd')
+    return side, area
 
 
 # the same quirk in both tables, or a quirk of a compiler that the shipped build works around in a program (owner 2026-12-21):
@@ -153,9 +166,9 @@ def prepare():
     for n, g in enumerate(groups, 1):
         r0 = g[0]
         prog = prog_of(r0[3][0])
-        side = origin(r0[3][0], prog)
+        side, area = source(r0[3][0], prog)
         shipped = [r for r in g if r[0] == 'fixed-in-shipped']
-        labels = sorted({side, 'prog:' + prog} | ({'fixed-in-shipped'} if shipped else set()))
+        labels = sorted({side, 'area:' + area, 'prog:' + prog} | ({'fixed-in-shipped'} if shipped else set()))
         c0 = r0[3] + [''] * (4 - len(r0[3]))
         body = ['## Program', '', unpipe(c0[0]), '', '## Behaviour of the original', '', unpipe(c0[1]), '']
         if shipped:
@@ -208,7 +221,7 @@ def ensure_labels(labels):
         _LABELS = {x['name'] for x in json.loads(r.stdout or '[]')}
     for l in labels:
         if l not in _LABELS:
-            color = {'common': 'c5def5', 'wega': 'fef2c0', 'zeus': 'd4c5f9', 'fixed-in-shipped': 'bfd4f2'}.get(l, 'ededed')
+            color = {'common': 'c5def5', 'wega': 'fef2c0', 'zeus': 'd4c5f9', 'fixed-in-shipped': 'bfd4f2', 'area:lib': 'f9d0c4', 'area:toolchain': 'c2e0c6', 'area:kernel': 'e99695', 'area:cmd': 'd4c5f9'}.get(l, 'ededed')
             r = gh('label', 'create', l, '--repo', GH_REPO, '--color', color)
             if r.returncode and 'already exists' not in r.stderr:
                 raise SystemExit('label %s: %s' % (l, r.stderr.strip()))
@@ -256,6 +269,59 @@ def create(n):
     return 0
 
 
+def relabel(dry):
+    """the issues made already: labels and title as the templates make them now (area, the name of a library); the prog:
+    labels no issue uses any more are deleted"""
+    want = {}
+    for label, ln, line, cells in rows():
+        m = REF.match(line)
+        if not m or int(m.group(1)) in want:
+            continue
+        cell = REF.sub('| ', '| ' + cells[0])[2:]
+        prog = prog_of(cell)
+        side, area = source(cell, prog)
+        want[int(m.group(1))] = (side, area, prog)
+    r = gh('issue', 'list', '--repo', GH_REPO, '--limit', '1000', '--state', 'all', '--json', 'number,title,labels')
+    cur = {i['number']: i for i in json.loads(r.stdout or '[]')}
+    used = set()
+    for n, (side, area, prog) in sorted(want.items()):
+        i = cur.get(n)
+        if not i:
+            continue
+        have = {l['name'] for l in i['labels']}
+        new = {x for x in have if not x.startswith(('prog:', 'area:'))} | {'area:' + area, 'prog:' + prog}
+        used |= new
+        title = '%s/%s: %s' % (side, prog, i['title'].split(': ', 1)[1]) if ': ' in i['title'] else i['title']
+        add, rem = sorted(new - have), sorted(have - new)
+        if not add and not rem and title == i['title']:
+            continue
+        print('#%d %s %s %s' % (n, '+' + ','.join(add) if add else '', '-' + ','.join(rem) if rem else '',
+                                 'title' if title != i['title'] else ''))
+        if dry:
+            continue
+        ensure_labels(add)
+        a = ['issue', 'edit', str(n), '--repo', GH_REPO]
+        for l in add:
+            a += ['--add-label', l]
+        for l in rem:
+            a += ['--remove-label', l]
+        if title != i['title']:
+            a += ['--title', title]
+        r = gh(*a)
+        if r.returncode:
+            print('#%d: gh failed: %s' % (n, r.stderr.strip()[:200]))
+            return 1
+        time.sleep(PAUSE)
+    used |= {l for f in os.listdir(DRAFTS) if f.endswith('.json') for l in json.load(open(os.path.join(DRAFTS, f)))['labels']}
+    r = gh('label', 'list', '--repo', GH_REPO, '--limit', '1000', '--json', 'name')
+    for l in sorted(x['name'] for x in json.loads(r.stdout or '[]')):
+        if l.startswith('prog:') and l not in used:
+            print('label %s: no issue, no template%s' % (l, '' if dry else ' (deleted)'))
+            if not dry:
+                gh('label', 'delete', l, '--repo', GH_REPO, '--yes')
+    return 0
+
+
 def status():
     rs = rows()
     withref = sum(1 for r in rs if REF.match(r[2]))
@@ -268,6 +334,8 @@ def status():
 
 def main():
     a = sys.argv[1:]
+    if a and a[0] == 'relabel':
+        return relabel('-n' in a)
     if not a or a[0] not in ('prepare', 'create', 'status'):
         print(__doc__)
         return 2
