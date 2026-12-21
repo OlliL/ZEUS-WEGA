@@ -24,3 +24,6 @@ __pycache__/
 /plz/plz
 /plz/uimage
 /yacc/yacc
+/lex/lex
+/lex/*.o
+/lex/y.tab.c

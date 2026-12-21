@@ -179,7 +179,7 @@ Each step ends with something that works; step 4 is the largest and stops none o
      (www.pofo.de/P8000/notes/install/install_WEGA_3.1.log): its fsck counts of / and /usr (278 files 5937 blocks 781 free, 1026 files 11277
      blocks 1201 free) are those of disk 1 of `mkdisk.py`.
 4. [ ] **Without `tmp/wega31_root`.**
-   - [ ] The missing C99 tools (table above): yacc (done), lex, chkout, uimage and plz (done), lint1 from the sources in `src`; each with its corpus as the others (candidate `host`).
+   - [ ] The missing C99 tools (table above): yacc and lex (done), chkout, uimage and plz (done), lint1 from the sources in `src`; each with its corpus as the others (candidate `host`).
    - [ ] The generators compiled for the host.
    - [x] The Makefiles lead the absolute names (`/lib/libc.a`, `/lib/crt0.o`, `/usr/include` ...) to what the build has made: they stay as
      they are, the host tools look them up below `WEGA_ROOT` (decision above). Besides those only `$(RUN) /lib/cpp` (plz) and
@@ -199,6 +199,10 @@ Each step ends with something that works; step 4 is the largest and stops none o
    - [x] (2026-12-21) yacc: `host/yacc` (y1.c .. y4.c ported; the skeleton below `WEGA_ROOT`; %4d of a negative number as the printf of
      WEGA, "-  40"; the fault of an error of the command line kept, issue #569): corpus 18 of 18, also with the sanitizers; in `hbin.sh`:
      the release 1197 of 1197, 15 of 15.
+   - [x] (2026-12-21) lex: `host/lex` (ported; the tree and the values of the parser in intptr_t, they hold pointers; the driver below
+     `WEGA_ROOT`; parser.y by the host yacc: the same y.tab.c as on WEGA; the fault of a specification without %% kept, issue #570;
+     the overrun into the environment, issue #412): corpus 20 of 20, also with the sanitizers; in `hbin.sh`: the release 1197 of 1197,
+     15 of 15.
    - [ ] pre-stage1: `libc.a`, `slibc.a`, the start-up objects with the C99 cc/scc/cas/ar; then the old compilers (stage1) with the C99 tools, linked with them; from there the stages as now,
      every other tool from `host/`, only `ccvN`, `sccvN`, the old cas and `sldo` under the emulator. The proof: the expected list.
    - [ ] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.

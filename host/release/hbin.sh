@@ -1,13 +1,13 @@
 #!/bin/sh
 # hbin.sh DIR: the C99 tools of host/ under the names of the WEGA tools, for the PATH of make in front of wbin.sh (increment
-# 180, step 4): cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size, yacc, as, plz, plzsys, plzcg, uimage as symbolic links, sh the sh of the host (a driver finds its passes next to its
+# 180, step 4): cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size, yacc, lex, as, plz, plzsys, plzcg, uimage as symbolic links, sh the sh of the host (a driver finds its passes next to its
 # executable). The files of the system they read (crt0, libc, the headers, the libraries of -l and of absolute names) lie
 # below $WEGA_ROOT, which the caller sets. Built first: make -C host all. What has no C99 tool yet stays with wbin.sh.
 set -e
 [ $# -eq 1 ] || { echo "usage: $0 DIR" >&2; exit 2; }
 H=`cd "\`dirname "$0"\`/.." && pwd`
 mkdir -p "$1"
-for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas ar/ar binutils/ranlib binutils/strip binutils/size yacc/yacc; do
+for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas ar/ar binutils/ranlib binutils/strip binutils/size yacc/yacc lex/lex; do
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
 	ln -sf $H/$t "$1/"
 done
