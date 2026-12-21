@@ -255,7 +255,16 @@ None at the moment.
    - [ ] 4d `src/wega`: the packages of WEGA, moved by the script from the CSV; the paths of `compare/*/corpus.py` (CANDIDATES), `coverage.py`, the Makefiles.
    - [ ] 4e `src/common`: the rest, by the same script.
 5. [ ] The old tool chain to `old/` (BUILD.wega, one `oldcc.h`), the cleaned compiler in `src/common`; checkall.
-6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA.
+6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA. The key of an original's result in the store no longer depends on
+   the candidates and their paths (CANDIDATES in `corpus.py`, owner 2026-12-21): only what the original's run reads counts, so that moving sources does
+   not make the store cold (the move of step 4 did: `corpus.py` of 333 corpora and `corpusrun.py` changed).
+7. [ ] Cleaning up the Makefiles of the commands (owner 2026-12-21):
+   - `src/wega/cmd`: the rules of `Make.1` back into its `Makefile` (a few commands: one file is enough); `Make.vars` goes, its variables into the
+     `Makefile`.
+   - `src/common/cmd`: the parts `Make.1` .. `Make.5` (cut at random) become parts by the directory a command is installed to: `Make.bin`,
+     `Make.etc`, `Make.lib`, `Make.usrbin`, `Make.usrlib`, each with the rules of its commands and their install lines. WEGA's make takes at most 64K
+     per file and 100 targets on the left side: a directory with more (`/bin`, `/usr/bin`: 60 to 80 commands, 2 to 4 targets each) is cut further
+     (`Make.bin1`, `Make.bin2`, ...). `make NAME` keeps finding its part (`.DEFAULT`). checkall: the install tree the same.
 
 After this increment: increment 180 (the release, made in this structure: a test of it), then 195 (the squashed merge, the tag `v3.1-wega`, the quirks as
 issues), then 200 (ZEUS 3.21).
