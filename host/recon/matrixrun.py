@@ -67,6 +67,18 @@ def tree_of(log_build):
     raise SystemExit('no call of the log below a src/')
 
 
+def pass_of(b):
+    """the pass of a build directory: old/cc/PASS/build/VARIANT -> PASS, old/cas/old -> cas (old/ of increment 178)"""
+    p = b.split('/')
+    return p[2] if len(p) > 2 and p[1] == 'cc' and p[2] != 'build' else 'cc' if p[1:2] == ['cc'] else p[1] if len(p) > 1 else b
+
+
+def not_git(f):
+    """a file the builds read that is no file of the git tree: one of the root of WEGA (its /usr/include), outside the repository
+    (..) or below tmp/ of it (increment 178: tmp/ in the top of the repository)"""
+    return f.startswith('..') or f.startswith('tmp/')
+
+
 def stale(tree, files):
     """the files of the git tree that differ from the tree of the log (the log must be made again)"""
     out = []
@@ -89,12 +101,12 @@ def variant_edit(store, tree, build, sw):
         return edit
     # a copy of the files the build reads, the header without the line of the #define
     hdr, line = info['from'].rsplit(':', 1)
-    key = ms.key_of({'files': {f: ms.sha_file(os.path.join(tree, f)) for f in build['files']}, 'drop': info['from']})
+    key = ms.key_of({'files': {f: ms.sha_file(os.path.join(tree, f)) for f in build['files'] if not not_git(f)}, 'drop': info['from']})
     v = os.path.join(store.d, 'tree', key)
     if not os.path.isdir(v):
         t = v + '.%d.%d' % (os.getpid(), threading.get_ident())
         for f in build['files']:
-            if f.startswith('..'):            # a header of the root (/usr/include): the guest reads it there
+            if not_git(f):                    # a header of the root (/usr/include): the guest reads it there
                 continue
             dst = os.path.join(t, f)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -356,7 +368,7 @@ def run(argv):
     tree = tree_of(b)
     data = matrixfind.find()
     B, V = data['builds'], data['versions']
-    files = sorted(f for f in {f for x in B.values() for f in x['files'] + x['sources']} if not f.startswith('..'))
+    files = sorted(f for f in {f for x in B.values() for f in x['files'] + x['sources']} if not not_git(f))
     st = stale(tree, files)
     if st:
         sys.exit('the build log is older than the sources (%s ...): make it again' % ' '.join(st[:3]))
@@ -496,7 +508,7 @@ def sources_key(B, bl):
     """the key of the sources of the pass builds bl (every file of the git tree they read): a row is stale when it moves;
     without what the build makes (y.tab.h is there only in a built tree)"""
     return ms.key_of({f: ms.sha_file(os.path.join(REPO, f)) for k in sorted(bl) for f in B[k]['files'] + B[k]['sources']
-                      if not f.startswith('..') and os.path.basename(f) not in matrixfind.GENERATED})
+                      if not not_git(f) and os.path.basename(f) not in matrixfind.GENERATED})
 
 
 def table_path(v):
@@ -531,7 +543,7 @@ def write_table(d):
         note = ('does not build alone: ' + x['error'].split(': ', 1)[-1][:120].replace('|', '/')) if x['error'] else \
             ('the pass binary is the same without it' if x['same_binary'] else '')
         L.append('| %s | %s | %s | %s | %s | %d | %s |' % (
-            sw, ' '.join(b.split('/')[3] + ':' + b.split('/')[-1] for b in x['builds']),
+            sw, ' '.join(pass_of(b) + ':' + b.split('/')[-1] for b in x['builds']),
             len(fn) if not x['error'] else '-', len(dat) if not x['error'] else '-', len(err) if not x['error'] else '-',
             sum(y[2] for y in fn + dat), note))
     if d.get('defined_not_used'):
