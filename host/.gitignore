@@ -27,3 +27,4 @@ __pycache__/
 /lex/lex
 /lex/*.o
 /lex/y.tab.c
+/chkout/chkout

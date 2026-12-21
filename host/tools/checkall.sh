@@ -306,7 +306,7 @@ unset Z8K_OVERLAY
 # the option of the old cas for the PLZ order (-:a-H of ccv0/ccv0p, src/common/cmd/Makefile PLZ) has no place in the shipped build
 if grep -q -e '-:a-H' -e ' -H ' $T/shipped.log; then result 'shipped build: no -H' fail "see $T/shipped.log"; fi
 : > $T/hostbuild.log
-for p in cpp ar binutils cc popt codgen gopt cparse cas ld pack plz; do
+for p in cpp ar binutils cc popt codgen gopt cparse cas ld pack plz yacc lex plzdriver chkout; do
 	make -C $T/shipped/WEGA/host $p >> $T/hostbuild.log 2>&1
 	stamp "3 host build: $p"
 done

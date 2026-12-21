@@ -1,6 +1,6 @@
 #!/bin/sh
 # hbin.sh DIR: the C99 tools of host/ under the names of the WEGA tools, for the PATH of make in front of wbin.sh (increment
-# 180, step 4): cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size, yacc, lex, as, plz, plzsys, plzcg, uimage as symbolic links, sh the sh of the host (a driver finds its passes next to its
+# 180, step 4): cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size, yacc, lex, as, plz, plzsys, plzcg, uimage as symbolic links, chkout, sh the sh of the host (a driver finds its passes next to its
 # executable). The files of the system they read (crt0, libc, the headers, the libraries of -l and of absolute names) lie
 # below $WEGA_ROOT, which the caller sets. Built first: make -C host all. What has no C99 tool yet stays with wbin.sh.
 set -e
@@ -16,5 +16,10 @@ for t in plzdriver/plz:plz plzdriver/uimage:uimage PLZ/z8000/plzasm/plzasmz8000:
 	[ -x $H/${t%%:*} ] || { echo "hbin.sh: $H/${t%%:*} is missing (make -C host all)" >&2; exit 1; }
 	ln -sf $H/${t%%:*} "$1/${t#*:}"
 done
+# chkout: with the clock and the zone of wbin.sh (the machine's time 605545021, CHKOUT_TIME another one; no TZ in the
+# guest: EST of the libc of WEGA)
+[ -x $H/chkout/chkout ] || { echo "hbin.sh: $H/chkout/chkout is missing (make -C host all)" >&2; exit 1; }
+printf '#!/bin/sh\nunset TZ\nCHKOUT_TIME=${CHKOUT_TIME:-605545021} exec %s "$@"\n' $H/chkout/chkout > "$1/chkout"
+chmod +x "$1/chkout"
 # the scripts that the Makefiles run (sh mkar.sh ...): the sh of the host (owner 2026-12-21: /bin/sh of WEGA is not ported)
 ln -sf /bin/sh "$1/sh"

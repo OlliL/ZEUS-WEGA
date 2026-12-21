@@ -41,9 +41,9 @@ OLDROOTABS = $(abspath $(OLDROOT))
 WBIN = $(abspath ../tmp/wbin)
 WPATH = RUN=wrun PATH=$(WBIN):$$PATH
 
-all: cc popt codgen gopt cparse ar binutils cas ld cpp pack yacc lex plzdriver
+all: cc popt codgen gopt cparse ar binutils cas ld cpp pack yacc lex plzdriver chkout
 
-cc ar binutils cas ld pack yacc lex:
+cc ar binutils cas ld pack yacc lex chkout:
 	$(MAKE) -C $@ all
 
 # lex needs yacc (its parser.y)
@@ -59,7 +59,7 @@ plz:
 	$(MAKE) -C PLZ clean
 	$(MAKE) -C PLZ all
 
-# the driver plz and uimage (plz/): the PLZ/SYS chain of WEGA on the passes of host/ and of the submodule PLZ (built without
+# the driver plz and uimage (plzdriver/): the PLZ/SYS chain of WEGA on the passes of host/ and of the submodule PLZ (built without
 # clean here: make all builds what is missing)
 plzdriver:
 	$(MAKE) -C PLZ all
@@ -114,4 +114,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: release plzdriver yacc lex release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: release plz plzdriver yacc lex chkout release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

@@ -179,7 +179,7 @@ Each step ends with something that works; step 4 is the largest and stops none o
      (www.pofo.de/P8000/notes/install/install_WEGA_3.1.log): its fsck counts of / and /usr (278 files 5937 blocks 781 free, 1026 files 11277
      blocks 1201 free) are those of disk 1 of `mkdisk.py`.
 4. [ ] **Without `tmp/wega31_root`.**
-   - [ ] The missing C99 tools (table above): yacc and lex (done), chkout, uimage and plz (done), lint1 from the sources in `src`; each with its corpus as the others (candidate `host`).
+   - [ ] The missing C99 tools (table above): yacc and lex (done), chkout (done 2026-12-22: `host/chkout`, the ctime of System III for $D$, the clock CHKOUT_TIME or the host's; hbin.sh: a wrapper with the time 605545021 and no TZ, as wbin.sh; corpus wega 19 of 19, host 18 of 18, also with the sanitizers; the release with it 1197 of 1197, 15 of 15), uimage and plz (done), lint1 from the sources in `src`; each with its corpus as the others (candidate `host`).
    - [ ] The generators compiled for the host.
    - [x] The Makefiles lead the absolute names (`/lib/libc.a`, `/lib/crt0.o`, `/usr/include` ...) to what the build has made: they stay as
      they are, the host tools look them up below `WEGA_ROOT` (decision above). Besides those only `$(RUN) /lib/cpp` (plz) and

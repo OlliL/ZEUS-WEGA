@@ -76,6 +76,54 @@ static char w[] = "$W$";
 v 1.1 z @[$] m a
 static char w[] = "@[$]a	1.1";
 
+== man-keywords-date
+# qcv(5): $D$ the date and time of the run; src: localtime of the libc (System III: without TZ the zone EST, summer
+# time EDT), printed as mm/dd/yy hh:mm:ss with tm_year (issue #191: 89 here). The clock: the machine's, CHKOUT_TIME for
+# the host program
+-- case
+machine: time 614975893
+env: CHKOUT_TIME=614975893
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+a0
+d $D$
+.
+&D
+-- expect
+d 06/27/89 14:38:13
+
+== man-keywords-date-winter
+# the same in winter (EST, no summer time): 01/05/89 10:40:00 GMT
+-- case
+machine: time 600000000
+env: CHKOUT_TIME=600000000
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+a0
+d $D$
+.
+&D
+-- expect
+d 01/05/89 05:40:00
+
+== man-keywords-date-tz
+# src: TZ "MEZ-1MES": one hour east of Greenwich, summer time by the same rule
+-- case
+machine: time 614975893
+env: CHKOUT_TIME=614975893
+env: TZ=MEZ-1MES
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+a0
+d $D$
+.
+&D
+-- expect
+d 06/27/89 20:38:13
+
 == man-h-history
 # man: -h the versions with number, who and when, and the comments; no version is made; src: the last version first, a
 # blank line behind each
@@ -133,8 +181,10 @@ v $R$
 	1 lines
 
 == man-e-locked
-# man: "checked out by": a lock file exists; src: only with -e, exit status 1 (the time of the lock file fixed: it is printed)
+# man: "checked out by": a lock file exists; src: only with -e, exit status 1 (the time of the lock file fixed: it is printed); a user of /etc/passwd:
+# the original takes pw_name of getpwuid without a test (SIGSEGV)
 -- case
+machine: user 0 0
 host: touch -t 198801121123.45 a-
 step: chkout -e a
 -- a-
