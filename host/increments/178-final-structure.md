@@ -2,7 +2,8 @@
 
 ## Status
 
-in progress (since 2026-12-21). The plan is decided (owner 2026-12-20); next: step 7, the cleaning up of the Makefiles of the commands (in `~/git/ZEUS-WEGA`, branch `wega31`).
+in progress (since 2026-12-21). The tree is in `~/git/ZEUS-WEGA`, branch `wega31` (github.com/OlliL/ZEUS-WEGA); the quirks are its issues
+(#1 to #567, taken forward from 195). Next: step 8, what was left open on the way (owner 2026-12-21: before 178 is closed).
 
 ## Goal
 
@@ -277,7 +278,7 @@ None at the moment.
 6. [x] (2026-12-21, checkall ALL OK) The corpus format for both systems (`system:`), the corpora declare WEGA (`SYSTEMS = ('wega',)`). The key of an original's result in the store no longer depends on
    the candidates and their paths (CANDIDATES in `corpus.py`, owner 2026-12-21): only what the original's run reads counts, so that moving sources does
    not make the store cold (the move of step 4 did: `corpus.py` of 333 corpora and `corpusrun.py` changed).
-7. [ ] Cleaning up the Makefiles of the commands (owner 2026-12-21):
+7. [x] (2026-12-21, checkall ALL OK) Cleaning up the Makefiles of the commands (owner 2026-12-21):
    - `src/wega/cmd`: the rules of `Make.1` back into its `Makefile` (a few commands: one file is enough); `Make.vars` goes, its variables into the
      `Makefile`.
    - `src/common/cmd`: the parts `Make.1` .. `Make.5` (cut at random) become parts by the directory a command is installed to: `Make.bin` (57
@@ -289,6 +290,14 @@ None at the moment.
      one part of 69, 30 KB; 16 and 14 KB are read), `Make.etc` (29), `Make.lib` (1), `Make.usr.lib` (5), written by a script from
      the old parts; an object two parts need (ttytype.o: init, login) has its rule in both. Checked before the checkall: `make -n
      -B -k` gives the same 514 commands as the old parts, the 189 install lines are the same.
+
+8. [ ] What was left open on the way (owner 2026-12-21: done in 178, before it is closed):
+   - [ ] a whole `host/recon/oldcc.sh matrix check` with the one header `old/cc/oldcc.h` (in 5a the old passes were compared byte by
+     byte instead, 51 of 51); the matrix tools build in `old/cc`;
+   - [ ] `host/tools/coverage.py` (`host/COVERAGE.md`) in the new tree (it maps to the paths of before inside; it needs the install
+     tree of `checkall.sh -b`);
+   - [ ] the recon tools of `host/recon`: they follow only by their paths (checkall runs few of them);
+   - [ ] `compare/README.de.md`: the section on the systems and the key of the store (in `README.md`).
 
 After this increment: increment 180 (the release, made in this structure: a test of it), then 195 (the squashed merge, the tag `v3.1-wega`, the quirks as
 issues), then 200 (ZEUS 3.21).
