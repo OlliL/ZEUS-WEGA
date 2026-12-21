@@ -45,7 +45,7 @@
    "status": "libc",
    "kind": "candidate",
    "callers": [],
-   "note": "libc: fltioc 0_2 (src/common/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10."
+   "note": "libc: fltioc 0_2 (old/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10."
   },
   "_inflt": {
    "file": "",

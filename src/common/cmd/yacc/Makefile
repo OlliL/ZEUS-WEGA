@@ -10,11 +10,11 @@
 SHELL = /bin/sh
 
 SCCV1 = sccv1
-SCCFLAGS = -O -I../../head/oldv7
+SCCFLAGS = -O -I../../../../old/head/oldv7
 CAS = cas
 SLD = sldo
 SLDFLAGS = -i -z -e start
-SLIBC = ../../lib/slibc-v13.a
+SLIBC = ../../../../old/lib/slibc-v13.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/scrt0.o), copied by the cp of the guest
 CRT0MODE =

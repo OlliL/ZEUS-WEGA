@@ -586,7 +586,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/common/lib/oldlibPW/regcmp/0_1.o": {
+  "old/lib/oldlibPW/regcmp/0_1.o": {
    "OLD_D1": {
     "_regcmp": 75
    },
@@ -612,7 +612,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/common/lib/oldlibc/atoi/0_3.o": {
+  "old/lib/oldlibc/atoi/0_3.o": {
    "OLD_D1": {
     "_atoi": 2
    },
@@ -634,7 +634,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/common/lib/oldlibc/endopen/0_1.o": {
+  "old/lib/oldlibc/endopen/0_1.o": {
    "OLD_D1": {
     "__endopen": 4,
     "_create": 4
@@ -659,7 +659,7 @@
     "__endopen": 19
    }
   },
-  "src/common/lib/oldlibc/filbuf/0_1.o": {
+  "old/lib/oldlibc/filbuf/0_1.o": {
    "OLD_D1": {},
    "OLD_D12": {},
    "OLD_D14L": {},
@@ -679,7 +679,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/common/lib/oldlibc/fseek/0_3.o": {
+  "old/lib/oldlibc/fseek/0_3.o": {
    "OLD_D1": {
     "_fseek": 14
    },
@@ -703,7 +703,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/common/lib/oldlibc/malloc/0_1.o": {
+  "old/lib/oldlibc/malloc/0_1.o": {
    "OLD_D1": {
     "_free": 2,
     "_malloc": 22,
@@ -727,7 +727,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/common/lib/oldlibc/printf/0_1.o": {
+  "old/lib/oldlibc/printf/0_1.o": {
    "OLD_D1": {},
    "OLD_D12": {},
    "OLD_D14L": {},
@@ -749,7 +749,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/common/lib/oldlibc/rdwr/0_1.o": {
+  "old/lib/oldlibc/rdwr/0_1.o": {
    "OLD_D1": {
     "_fread": 10,
     "_fwrite": 8

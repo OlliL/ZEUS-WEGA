@@ -9,7 +9,7 @@ B=$S/cb_$name
 rm -rf $B $S/o_$name; mkdir -p $B/src/common/cmd/cc $B/src/common/lib/libc
 [ -d $S/wbin ] || sh $REPO/host/tools/wbin.sh $S/wbin $W $O $E
 cp -r $REPO/src/common/cmd/cc/codgen $B/src/common/cmd/cc/codgen; cp -r $REPO/src/common/cmd/cc/mip $REPO/src/common/cmd/cc/z8000 $B/src/common/cmd/cc/
-cp $REPO/src/common/lib/libc-v5.a $B/src/common/lib/; mkdir -p $B/src/common/lib/libc/nonseg; cp -r $REPO/src/common/lib/libc/nonseg/crt $B/src/common/lib/libc/nonseg/crt; cp $REPO/src/common/lib/libc/* $B/src/common/lib/libc/ 2>/dev/null
+cp $REPO/old/lib/libc-v5.a $B/src/common/lib/; mkdir -p $B/src/common/lib/libc/nonseg; cp -r $REPO/src/common/lib/libc/nonseg/crt $B/src/common/lib/libc/nonseg/crt; cp $REPO/src/common/lib/libc/* $B/src/common/lib/libc/ 2>/dev/null
 python3 - "$B/src/common/cmd/cc/codgen/oldcc.h" $sw <<'PY'
 import re,sys
 p=sys.argv[1]; s=open(p).read()

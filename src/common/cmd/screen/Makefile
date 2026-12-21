@@ -1,7 +1,7 @@
 # screen: the full screen programs vnews and vls (vnews.c, vls.c 1.2 07/26/82) and their help texts (/usr/lib/screen/vlshelp,
 # vnewshelp: the files of the WEGA root; no source in System III, Plexus or 4.4BSD).
 # vnews, vls: no source known: written from the binaries (vnews: the parts of news.c of System III as there); ccv0 with the
-# stdio.h of oldv7, the libraries of the time: ../../lib/libscreen-v1.a (oldscreen), ../../lib/libcurses-v1.a (oldcurses),
+# stdio.h of oldv7, the libraries of the time: ../../../../old/lib/libscreen-v1.a (oldscreen), ../../../../old/lib/libcurses-v1.a (oldcurses),
 # libtermlib-v1.a, libc-v1.a; the global names in the order of the PLZ assembler (-:a-H); stripped.
 #
 #   make                       build vnews and vls
@@ -16,13 +16,13 @@ PLZ = -:a-H
 CAS = cas
 SHIP =
 LD = ld
-CFLAGS = -O -I../../head/oldv7 -I../../lib/oldcurses
+CFLAGS = -O -I../../../../old/head/oldv7 -I../../../../old/lib/oldcurses
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc-v1.a
-LIBSCREEN = ../../lib/libscreen-v1.a
-LIBCURSES = ../../lib/libcurses-v1.a
-TERMLIB = ../../lib/libtermlib-v1.a
+LIBC = ../../../../old/lib/libc-v1.a
+LIBSCREEN = ../../../../old/lib/libscreen-v1.a
+LIBCURSES = ../../../../old/lib/libcurses-v1.a
+TERMLIB = ../../../../old/lib/libtermlib-v1.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)

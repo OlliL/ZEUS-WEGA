@@ -1,7 +1,7 @@
 # libl: /lib/libl.a and /lib/slibl.a (the lex library, nonsegmented and segmented) and /usr/lib/lex/ncform, from the
 # System III sources (tmp/sys3/usr/src/lib/libl). Both libraries are made from the same sources (their Library.SC are equal,
 # 02/11/83) by the compiler of that time, v1 (ccv1, sccv1 from OLDROOT); the archives are byte-identical (headers:
-# arhdr.s, sarhdr.s, mkar.sh). allprint needs ../../head/oldcptr/stdio.h (putc with char *_ptr) and the
+# arhdr.s, sarhdr.s, mkar.sh). allprint needs ../../../../old/head/oldcptr/stdio.h (putc with char *_ptr) and the
 # popt of v1 with OLD_D52 (host/OLDCC.md).
 #
 #   make        libl.a slibl.a
@@ -19,7 +19,7 @@ CFLAGS = -O $(SHIP)
 BUILDDIR =
 SHIP =
 MKAR = sh ../../mkar.sh
-OLDH = -I../../../../head/oldcptr
+OLDH = -I../../../../../../old/head/oldcptr
 ALLOBJS = main.o reject.o yyless.o yywrap.o
 LOBJS = allprint.o $(ALLOBJS)
 SOBJS = allprint.s.o $(ALLOBJS)
@@ -60,9 +60,9 @@ slibl.a: $(SOBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 # obj targets
 ###################
 
-allprint.o: ../../allprint.c ../../../../head/oldcptr/stdio.h
+allprint.o: ../../allprint.c ../../../../../../old/head/oldcptr/stdio.h
 	$(CC) $(CFLAGS) $(OLDH) -c ../../allprint.c
-allprint.s.o: ../../allprint.c ../../../../head/oldcptr/stdio.h
+allprint.s.o: ../../allprint.c ../../../../../../old/head/oldcptr/stdio.h
 	$(CC) $(CFLAGS) $(OLDH) -c ../../allprint.c
 	mv allprint.o allprint.s.o
 main.o: ../../main.c

@@ -33,9 +33,6 @@ CAS = cas
 PREFIX = /
 FLOPPIES = /floppies
 OLDROOT = /
-OLDPRINTF  = ../../../../lib/stage1lib.a
-# the same seen from the passes (cmd/cc/PASS/build/X, one level deeper than the driver cmd/cc/build/X)
-OLDPRINTF5 = ../../../../../lib/stage1lib.a
 MAKEARGS =
 
 all: check stage1 lib stage2 cmds uts
@@ -43,19 +40,8 @@ all: check stage1 lib stage2 cmds uts
 check:
 	sh chksys.sh common $(VARIANT)
 
-common/lib/stage1lib.a:
-	cd common/lib/oldlibc/printf ; cp 0_5.c s1p.c ; $(CC) -O -c s1p.c ; rm -f s1p.c
-	cd common/lib/oldlibc/doprnt ; cp 0_5.s s1d.s ; $(CAS) -u -o s1d.o s1d.s ; rm -f s1d.s
-	cd common/lib/oldlibc/doprnt ; ar x /lib/libc.a ffltioc.o ; mv ffltioc.o s1f.o
-	ar cr common/lib/stage1lib.a common/lib/oldlibc/printf/s1p.o common/lib/oldlibc/doprnt/s1d.o common/lib/oldlibc/doprnt/s1f.o
-
-stage1: common/lib/stage1lib.a
-	cd common/cmd/cas    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT)
-
-	cd common/cmd/cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
-	cd common/cmd/cc/codgen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
-	cd common/cmd/cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
-	cd common/cmd/cc        ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF)  /lib/libc.a'
+stage1:
+	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) CC=$(CC) CAS=$(CAS) OLDROOT=$(OLDROOT) stage1
 
 # With two colons and nothing behind them the commands run always (make of WEGA has no .PHONY; a target that is also the name of a
 # directory would be taken for done).
@@ -63,10 +49,10 @@ stage1: common/lib/stage1lib.a
 # not everything in lib/ is threadsafe
 lib::
 	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS)
+	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) lib
 
 stage2:
-	cd common/cmd/cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
-	cd common/cmd/sld       ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
+	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) OLDROOT=$(OLDROOT) stage2
 
 cmds::
 	cd common/cmd ; $(MAKE) all VDEF=$(VDEF)
@@ -92,7 +78,7 @@ floppies:
 	cd $(VARIANT)/cmd/BOOT0 ; $(MAKE) floppies FLOPPIES=$(PREFIX)$(FLOPPIES)
 
 clean::
-	rm -f common/lib/stage1lib.a
+	cd ../old ; $(MAKE) clean
 	cd common/lib ; $(MAKE) clean
 	cd common/cmd ; $(MAKE) clean
 	cd $(VARIANT)/cmd ; $(MAKE) clean

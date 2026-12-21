@@ -12,7 +12,7 @@ LD = ld
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../lib/libc-v8.a
+LIBC = ../../../../../../old/lib/libc-v8.a
 CRT0 = /lib/crt0.o
 
 NONSEG_OBJS = cc.o

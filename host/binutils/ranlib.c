@@ -151,7 +151,7 @@ main(int argc, char **argv)
 }
 
 /*
- * readsym of the OLD libc that is linked into the original ranlib (src/common/lib/oldlibc/readsym):
+ * readsym of the OLD libc that is linked into the original ranlib (old/lib/oldlibc/readsym):
  * it reads the continuation entries over the symbol itself (not behind it as the readsym of
  * the shipped libc.a does). So after a long name sym holds the first piece of the name text,
  * and main tests and stashes that; most long names are lost and some enter the table with

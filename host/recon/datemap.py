@@ -16,7 +16,7 @@ prints: the stamp of the start-up file (`crt0.s Rev : 3.x date`, made at the bui
                frame has at least as many words that no instruction uses (below the top word, which may be the
                temporary of a return) as saved registers (v1: every register variable has its place in the frame),
                "tight" = no unused word at all, "loose" = between (the shipped cc); counts functions/slots/tight
-SCCS ids of libc files (the names of src/common/lib/libc and src/common/lib/oldlibc) are not counted as own sources.
+SCCS ids of libc files (the names of src/common/lib/libc and old/lib/oldlibc) are not counted as own sources.
 """
 import os
 import re
@@ -81,7 +81,7 @@ def d1frames(data):
 
 def libc_names():
     names = set()
-    for d in ('src/common/lib/libc', 'src/common/lib/oldlibc'):
+    for d in ('src/common/lib/libc', 'old/lib/oldlibc'):
         for root, dirs, files in os.walk(os.path.join(HERE, '..', '..', d)):
             names.update(f for f in files if f.endswith(('.c', '.s')))
             names.update(x + '.c' for x in dirs)

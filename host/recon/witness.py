@@ -6,7 +6,7 @@ Usage: witness.py [-t v1|v0] [-c "EMUARGS"] [-s N] [-v FUNC] [PROG ...]
            host/OLDCC.md section 2)
   -s N     also print the N most frequent differing hunks (registers hidden where only they differ)
   -v FUNC  print the hunks of the function FUNC (prog:func or func)
-  -n       use the stdio.h of the WEGA tree (default: the stdio.h of the v1 time, src/common/head/oldv7/stdio.h: char *_ptr,
+  -n       use the stdio.h of the WEGA tree (default: the stdio.h of the v1 time, old/head/oldv7/stdio.h: char *_ptr,
            the V7 getc and putc)
 
 The single-file System III sources (SYS3SRC: the directory usr/src/cmd of a System III tree, not in git) of WEGA

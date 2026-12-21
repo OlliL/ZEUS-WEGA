@@ -8,8 +8,8 @@ many of them as the WEGA root has (WEGA=dir names the root; OLDROOT the old comp
      unix-history-archive that has a directory NAME (UNIX_ARCHIVE=dir; V7, 3BSD ... 4.4BSD first): STEM.c or .s (STEM: the member without .o, and without
      the .s of a segmented member such as main.s.o); a member without one is named (it needs a source by hand, or is skipped);
   3. per member every compiler of its kind (nonsegmented: cc, ccv1, ccv1c, ccv1l, ccv1j, ccv0, ccv0a, ccv0p, ccvl; segmented: scc, sccv1, sccv1c,
-     sccvk, sccvl, sccvc), with and without -O, with the guest's headers and with the stdio.h of src/common/head/oldv7 and
-     src/common/head/oldcptr: the object against the member (EXACT, or the bytes that differ); the best one is reported;
+     sccvk, sccvl, sccvc), with and without -O, with the guest's headers and with the stdio.h of old/head/oldv7 and
+     old/head/oldcptr: the object against the member (EXACT, or the bytes that differ); the best one is reported;
   4. src/common/lib/NAME/ after the pattern of src/common/lib/libl: the sources and the headers of their tree (.h, .ext; copied unchanged; an
      existing file is kept), mkar.sh, for
      the archives arhdr.s and (segmented) sarhdr.s (the magic and the member headers of the original) and Library.SC (taken from the
@@ -84,7 +84,7 @@ EMU = os.path.join(W, 'host', 'z8k-emu', 'z8k-emu')
 NONSEG = [('cc', ROOT), ('ccv1', OLD), ('ccv1c', OLD), ('ccv1l', OLD), ('ccv1j', OLD), ('ccv0', OLD), ('ccv0a', OLD), ('ccv0p', OLD), ('ccvl', OLD)]
 SEG = [('scc', ROOT), ('sccv1', OLD), ('sccv1c', OLD), ('sccvk', OLD), ('sccvl', OLD), ('sccvc', OLD)]
 INCLUDES = ('.h', '.ext')		# the files a source of the library includes from its own directory
-HEADERS = [('guest', None), ('oldv7', 'src/common/head/oldv7'), ('oldcptr', 'src/common/head/oldcptr')]
+HEADERS = [('guest', None), ('oldv7', 'old/head/oldv7'), ('oldcptr', 'old/head/oldcptr')]
 
 
 def archives(name):

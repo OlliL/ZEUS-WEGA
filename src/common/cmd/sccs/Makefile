@@ -3,7 +3,7 @@
 # WEGA's own source control is not SCCS: src/cmd/zsc.
 #   what (System III src/what.c with the WEGA sccsid; ccv1, libPW, libc-v4.a); sccsdiff (the script, with the WEGA sccsid);
 #   admin, bdiff, comb, delta, help, prs, rmchg (with the links cdc and rmdel), unget (with the link sact), val: the
-#   commands of 01/83 (ccv1, comobj, libPW-v1.a of ../../lib/oldlibPW, libc-v4.a); get (07/83: ccv1, comobj, the shipped
+#   commands of 01/83 (ccv1, comobj, libPW-v1.a of ../../../../old/lib/oldlibPW, libc-v4.a); get (07/83: ccv1, comobj, the shipped
 #   libPW, libc-v9.a). The WEGA sccsid in place of SCCSID(), setret(Fjmp) for setjmp(Fjmp) (WEGA's fatal.h); the other
 #   changes in compare/<command>/SYSIII.md. All byte-identical but prs (printflags: the layout of popt, open).
 #
@@ -19,7 +19,7 @@ CCV1P = ccv1p
 CCV1L = ccv1l
 CAS = cas
 LD = ld
-CFLAGS = -O -I../../head/oldv7
+CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip
 LIBC_V4 = ../../lib/libc-v4.a

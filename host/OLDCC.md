@@ -111,7 +111,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   buildtree; a unary minus or an operator above it then stays: `-(long)(char *)sizeof(x)` gives codgen the minus of a
   long constant (template 020: `subl rr4,rr4; subl rr4,#20`), `-(long)sizeof(x)` gives `ldl rr4,#-20`. The operand is
   also evaluated before the simple arguments of the call. Witness: login utscan (07/83).
-- stdio of the time (`src/common/head/oldv7/stdio.h`): `char *_ptr` and the V7 forms of getc/putc (`--_cnt >= 0` first); the stdio.h of the WEGA tree has
+- stdio of the time (`old/head/oldv7/stdio.h`): `char *_ptr` and the V7 forms of getc/putc (`--_cnt >= 0` first); the stdio.h of the WEGA tree has
   `unsigned char *_ptr` and the other order.
 
 ### v1c (02/83, libcisam)
@@ -161,7 +161,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   rdwr 0_1, atoi 0_3, filbuf 0_1, malloc 0_1 (before by v1q, v1 with `OLD_D14Q` and the popt of v1: the same bytes; v1q
   went 2026-12-02). Not yet checked: the other witnesses of the tcc form (acctcom, error, units; increment 161).
 - shut (11/24/82): its tcc form is the libc member doscan 0_3, whose frames have no temporary for a return: the codgen of v1l
-  with `OLD_D1R`, a combination no driver has; kept as `src/common/lib/oldlibc/doscan/0_3.s` (owner 2026-12-01).
+  with `OLD_D1R`, a combination no driver has; kept as `old/lib/oldlibc/doscan/0_3.s` (owner 2026-12-01).
 
 ### v1j (12/82, 01/83, the compiler of dd, the acct programs and libc modules)
 
@@ -278,7 +278,7 @@ local 1.5 (02/28/84) is a binary of Zilog as it seems: its SCCS line has the pat
 binaries the WEGA developers patched. The whole chain of ZEUS 3.21 (`tmp/zeus321_root`: `/bin/cc`, `/lib/libc.a`) gives the
 binary; of the passes only the cparse makes a difference (the ZEUS cparse with the shipped cpp, codgen, popt gives the object of the ZEUS chain, measured).
 `ccvz` (`-DOLD_VZ` in `src/common/cmd/cc`, `build/nonsegvz`) runs the shipped passes with `/lib/vz/cparse`: the shipped cparse with
-`OLD_D12B` (D12). Its libc is libc-v14 (`src/common/lib/oldlibc`: `_NFILE` 40 and six members of 1984). The .s of the ZEUS cparse has more
+`OLD_D12B` (D12). Its libc is libc-v14 (`old/lib/oldlibc`: `_NFILE` 40 and six members of 1984). The .s of the ZEUS cparse has more
 lines that make no bytes (`.data` at the head, the order of `sp`, `fp`, an `.even` behind each initialised item): not modelled.
 Measured: local.c and three test files with every kind of static (char, char arrays, structs, pointers, float, double, long,
 short, unsigned, unions, enums, statics of a function) give the object of the ZEUS cparse.
@@ -316,9 +316,9 @@ Which switch has which witness in cas and gopt: `OLDCC_SWITCHES_sccvc.md` (every
 on every module of sccvc). `sccvc` is the compiler of `src/common/cmd/cas/Makefile` (`old/cas` stays with scc;
 sccvc passes `-DSCCVC` to cpp, for the one form of cas the shipped scc cannot compile: `TABADDR` in cas.h):
 `src/common/cmd/cc/build/segvc`, `/lib/vc/scparse`, `/lib/vc/scodgen`, `/lib/vc/spopt`, `/lib/old/cas`; linked with
-`src/common/lib/slibc-v11.a`. The real build (`make` in `src/common/cmd/cas`, stripped) is byte-identical with `/bin/cas`; the state
+`old/lib/slibc-v11.a`. The real build (`make` in `src/common/cmd/cas`, stripped) is byte-identical with `/bin/cas`; the state
 per function is in `compare/cas/FINDINGS.md`. The libc part of /bin/cas was not made by the tools of its own modules: its
-address constants have bit 31 clear (the shipped assembler; the cut members `NAME/0_2.s` of `src/common/lib/oldslibc` are assembled
+address constants have bit 31 clear (the shipped assembler; the cut members `NAME/0_2.s` of `old/lib/oldslibc` are assembled
 by `cas`, not by the assembler of sccvc), `errlst` has the data order of the old compiler (both tables, then the strings:
 `../libc/common/gen/errlst.c` by sccvc), and in `printf` the common `_rc` stands in front of the reference to `__pfile` (the
 linker places commons in the order of the symbols, `_rc` in front of `__pfile` of doprnt).
@@ -330,7 +330,7 @@ and both compares. Witnesses in /bin/cas: igetaddr, putrow (the only two `ldk r2
 ### The old libc members inside size, strip, ranlib, cas
 
 The Jan 1983 libc linked into these binaries shows D14 and differs from the shipped members by its source and by the
-compiler (D1, D8). Its members are kept as cas sources in `src/common/lib/oldlibc`.
+compiler (D1, D8). Its members are kept as cas sources in `old/lib/oldlibc`.
 
 ## 3 The differences
 
@@ -557,7 +557,7 @@ All in codgen.
   bench 135 -> 137. Behind `&&` and `||` the parameters the condition itself names stay known too (neqn integral:
   `if (p1 != 0 && p2 != 0) shift2(p, p1, p2)` passes p2 in r5 as it came; 2026-12-08). (guess) A table of two places for the parameters known at a jump. v0p keeps the fourth parameter of
   codgen notoff (an unused pointer) without a frame home. The libc member doscan 0_5 (atrun) needs v0 without it (innum
-  keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `src/common/lib/oldlibc/doscan/0_5.s`
+  keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `old/lib/oldlibc/doscan/0_5.s`
   (owner 2026-12-04).
   Behind a jump that ends a return with a value (the code in front of the label) only the first two come back too
   (troff roman0 `if(!i)return(0);`: onesp and fivesp from their frame homes; 2026-12-12; behind other jumps all, neqn, chkout).

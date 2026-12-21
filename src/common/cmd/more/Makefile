@@ -11,12 +11,12 @@
 SHELL = /bin/sh
 
 CC = ccv1
-CFLAGS = -O -I. -I../../head/oldv7
+CFLAGS = -O -I. -I../../../../old/head/oldv7
 CAS = cas
 LD = ld
 STRIP = strip
 PREFIX = /
-LIBC = ../../lib/libc-v16.a
+LIBC = ../../../../old/lib/libc-v16.a
 TERMLIB = ../../lib/libtermlib/build/nonseg/libtermlib.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by

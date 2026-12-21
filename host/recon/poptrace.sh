@@ -35,7 +35,7 @@ if [ ! -f $W/$PB ]; then
 	cd $W/b/WEGA/src/common/cmd/cc/popt/build/$BD || exit 1
 	rm -f z2*.o $P
 	# the library lies outside the root of the emulator: a relative copy inside the working directory
-	cp $REPO/src/common/lib/libc-v5.a ../l.a
+	cp $REPO/old/lib/libc-v5.a ../l.a
 	make -f ../../Makefile $P LIBC=../l.a CC="$CCB" LD="$Z /bin/ld" CFLAGS="$CF" > $W/build.log 2>&1
 	[ -f $P ] || { tail -3 $W/build.log; exit 1; }
 	cp $P $W/$PB

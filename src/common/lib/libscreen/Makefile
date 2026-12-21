@@ -19,7 +19,7 @@ CFLAGS = -O $(OLDH) $(SHIP)
 BUILDDIR =
 SHIP =
 MKAR = sh ../../mkar.sh
-OLDH = -I../../../../head/oldv7
+OLDH = -I../../../../../../old/head/oldv7
 OBJS = io.o mesg.o mvcursor.o scrn.o
 
 all: build/nonseg/libscreen.a build/seg/slibscreen.a

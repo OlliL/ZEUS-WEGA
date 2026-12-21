@@ -35,7 +35,7 @@ sync: crt0-sync.o sync.o $(LIBC_V1)
 	$(LD) -o $@ -e start crt0-sync.o sync.o $(LIBC_V1)
 
 # The single-file commands: each with its own compiler (as before in their own Makefiles), its own libc
-# and its own start-up file crt0-NAME.o. -I../head/oldv7: the stdio.h of the time.
+# and its own start-up file crt0-NAME.o. -I../../../old/head/oldv7: the stdio.h of the time.
 # mv: also cp and ln (hard links), byte-identical with the originals
 mv.o: mv.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c mv.c

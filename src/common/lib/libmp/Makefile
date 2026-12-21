@@ -18,7 +18,7 @@ CFLAGS = -O $(OLDH) $(SHIP)
 BUILDDIR =
 SHIP =
 MKAR = sh ../../mkar.sh
-OLDH = -I../../../../head/oldv7
+OLDH = -I../../../../../../old/head/oldv7
 OBJS = pow.o gcd.o msqrt.o mdiv.o mout.o mult.o madd.o util.o
 
 all: build/nonseg/libmp.a build/seg/slibmp.a

@@ -12,12 +12,12 @@ CC = ccv0
 CAS = cas
 LD = ld
 YACC = yacc
-CFLAGS = -O -I../../head/oldv7
+CFLAGS = -O -I../../../../old/head/oldv7
 # the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
 PLZ = -:a-H
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc-v1.a
+LIBC = ../../../../old/lib/libc-v1.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)

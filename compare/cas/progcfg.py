@@ -35,7 +35,7 @@ def model_prepare(work):
     here = os.path.dirname(os.path.abspath(__file__))
     import shutil
     shutil.copy(os.path.join(here, '..', '..', 'src', 'common', 'lib', 'slibc-v11.a'), work)
-    # the old stdio.h (src/common/head/oldv7, -I of src/common/cmd/cas/Makefile): #include "stdio.h" finds it in the work directory
+    # the old stdio.h (old/head/oldv7, -I of src/common/cmd/cas/Makefile): #include "stdio.h" finds it in the work directory
     shutil.copy(os.path.join(here, '..', '..', 'src', 'common', 'head', 'oldv7', 'stdio.h'), work)
 
 

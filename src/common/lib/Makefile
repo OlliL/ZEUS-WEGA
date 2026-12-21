@@ -3,8 +3,7 @@
 # libtermlib/slibtermlib.a, libcurses/libcurses.a, libcurses/slibcurses.a, libscreen/libscreen.a,
 # libscreen/slibscreen.a, libcisam/libcisam.a, libcisam/slibcisam.a, libu8000/libu8000.a, libu8000/slibu8000.a,
 # libp/libp.a (the shipped libraries, from their sources), build/nonseg and build/seg:
-# the loose objects of /lib and libc-vN.a (the libraries of the old programs, oldlibc/), libtermlib-v1.a (oldtermlib/),
-# libcurses-v1.a (oldcurses/), libscreen-v1.a (oldscreen/), libPW-v1.a (oldlibPW/).
+# the loose objects of /lib. The libraries of the old programs (libc-vN.a, libtermlib-v1.a ...) are in ../../../old/lib.
 #
 #   make
 #   make install PREFIX=dir   the shipped libraries and objects (cnvt.o, doprnt.o, mcrt0.o, scnvt.o, sdoprnt.o,
@@ -28,7 +27,7 @@ CFLAGS =
 BUILDDIR =
 SHIP =
 # the stdio.h of the time for doprnt.c (empty in make shipped)
-OLDH = -I../../../head/oldv7
+OLDH = -I../../../../../old/head/oldv7
 NOBJS = cnvt.o doprnt.o mcrt0.o
 SOBJS = cnvt.o doprnt.o smcrt0.o
 
@@ -45,12 +44,6 @@ all: objs
 	cd libcisam ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libu8000 ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libp ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
-	cd oldlibc ; $(MAKE)
-	cd oldtermlib ; $(MAKE)
-	cd oldcurses ; $(MAKE)
-	cd oldscreen ; $(MAKE)
-	cd oldlibPW ; $(MAKE)
-	cd oldslibc ; $(MAKE)
 
 install: objs
 	sh ../../mkdirs.sh $(PREFIX)/lib
@@ -88,12 +81,6 @@ clean:
 	cd libcisam ; $(MAKE) clean
 	cd libu8000 ; $(MAKE) clean
 	cd libp ; $(MAKE) clean
-	cd oldlibPW ; $(MAKE) clean
-	cd oldlibc ; $(MAKE) clean
-	cd oldtermlib ; $(MAKE) clean
-	cd oldcurses ; $(MAKE) clean
-	cd oldscreen ; $(MAKE) clean
-	cd oldslibc ; $(MAKE) clean
 
 # the loose objects of /lib: NOBJS in build/nonseg, SOBJS in build/seg (installed as scnvt.o, sdoprnt.o, smcrt0.o)
 objs: nonseg seg

@@ -14,14 +14,14 @@ SHELL = /bin/sh
 
 # the compiler nearest to /bin/cas (sccvc, host/OLDCC.md); old/cas, built before sccvc exists, by the shipped scc
 SCC = sccvc
-SCCFLAGS = -O -I../../../head/oldv7
+SCCFLAGS = -O -I../../../../../old/head/oldv7
 # the flags of parser.c and assemble.c, compiled without -O (make shipped: -DSHIPPED)
-NOOPT = -I../../../head/oldv7
+NOOPT = -I../../../../../old/head/oldv7
 YACC = yacc
 SLD = sld
 SLDFLAGS = -i -e start -z -Mt4 -Md5 -Mb5
 SCRT0 = /lib/scrt0.o
-SLIBC = ../../../lib/slibc-v11.a
+SLIBC = ../../../../../old/lib/slibc-v11.a
 PREFIX = /
 STRIP = strip
 ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbols.o ssymtab.o table1.o table2.o locntr.o expr.o p2loop.o ofile.o gen.o assemble.o getops.o error.o pstab.o jpr.o jpr2.o optim.o listing.o
@@ -34,7 +34,7 @@ build/cas: FORCE
 	cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile cas
 
 old/cas: FORCE
-	cd old ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../../head/oldv7 -DOLD_CAS" ASMDEFS=-DOLD_D13 cas
+	cd old ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../../../../old/head/oldv7 -DOLD_CAS" ASMDEFS=-DOLD_D13 cas
 
 install: build/cas
 	sh ../../../mkdirs.sh $(PREFIX)/bin

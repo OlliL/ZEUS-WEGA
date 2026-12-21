@@ -27,7 +27,7 @@ CAS = cas
 LD = ld
 STRIP = strip
 PREFIX = /
-LIBC = ../../../../lib/libc-v20.a
+LIBC = ../../../../../../old/lib/libc-v20.a
 CRT = ../../../../lib/libc/nonseg/crt
 
 RES1 = cg0/ovrlay1.o cg0/scgov.o cg0/AddrMath.o cg0/CloseFiles.o cg0/DateCode.o cg0/Driver.u.o cg0/Flags.o \

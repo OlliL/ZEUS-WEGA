@@ -159,7 +159,7 @@ function).
      libPW; a pointer has 32 bits in segmented code).
      Not needed (owner 2026-12-16): the sources derived from those of the developers (tar, pburn, doscopy, copydisk, format, verify,
      standalone): their base is known, and the original cc and scc build them, so they say nothing about a rule of the old compilers.
-     Left out (owner 2026-12-16): `src/common/lib/old*` (oldlibc, oldslibc, oldlibPW, oldcurses, oldtermlib): only helpers for the byte-identical build, they go
+     Left out (owner 2026-12-16): `old/lib/old*` (oldlibc, oldslibc, oldlibPW, oldcurses, oldtermlib): only helpers for the byte-identical build, they go
      when there is a new WEGA version one day.
      Result with the libraries (2026-12-16, `baserec.py check`): with the kernel 3851 functions equal to their base, 975 changed by WEGA or ZEUS,
      about 125 with a suspect form, 1020 in files without a base (step 2), 47 in genuine sources of the kernel. Nearly all suspects stand in five groups.
@@ -188,7 +188,7 @@ function).
      - [x] G-CONST-FOLD (2026-12-16): `OLD_D82`, so far of v1m only, with long and in all old versions; ps prcom stays.
      - [x] G-TRUTH-BYTE (2026-12-16): `OLD_D8L`, known from v0 and v1, in vm, v1m, vl, vk and the segmented v1 too.
      - [x] G-NOT-ZERO (2026-12-16): `OLD_D2X`, known from v0p, in v0 and v1 (not segmented) too.
-     - [x] G-HEADER-TYPE (2026-12-16): no compiler: daddr_t was a long in sys/param.h up to 04/83 (`src/common/head/oldv7/sys/param.h`: icheck, df); fsck needed nothing.
+     - [x] G-HEADER-TYPE (2026-12-16): no compiler: daddr_t was a long in sys/param.h up to 04/83 (`old/head/oldv7/sys/param.h`: icheck, df); fsck needed nothing.
      - [x] G-WHILE-AND (2026-12-16): a source form, `continue;` for `;` as the empty body (popt xjump, backjmp).
      - [x] G-GOTO-LAYOUT, step 1 (2026-12-16): five source forms, no rule; the plain forms by script, defid and cbranch as in the base; two unused locals gone with them.
      - [x] G-DIGIT-TEST (2026-12-16): source forms: the block of the base with a copy of it in front (csh donice, execute).

@@ -5,7 +5,7 @@ S=/tmp/claude-1000/-mnt-share-cvs-P8000/6b8d4c9d-ace2-40e9-b4e5-33a880fd019b/scr
 E=$REPO/host/z8k-emu/z8k-emu; W=$WEGA_ROOT
 r=$1; root=$S/o_$r; [ "$r" = cur ] && root=$OLDROOT
 B=$S/rc_$r; rm -rf $B; mkdir -p $B/src/common/cmd $B/src/common/lib $B/bin
-cp -r $REPO/src/common/cmd/cas $B/src/common/cmd/cas; cp $REPO/src/common/lib/slibc-v11.a $B/src/common/lib/
+cp -r $REPO/src/common/cmd/cas $B/src/common/cmd/cas; cp $REPO/old/lib/slibc-v11.a $B/src/common/lib/
 rm -rf $B/src/common/cmd/cas/build/*.o $B/src/common/cmd/cas/build/cas
 for t in $S/wbin/*; do cp $t $B/bin/; done
 printf '#!/bin/sh\nexec %s -r %s /bin/sccvc "$@"\n' $E $root > $B/bin/sccvc

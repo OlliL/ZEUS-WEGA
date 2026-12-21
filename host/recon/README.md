@@ -49,7 +49,7 @@ Popt trace: build popt v0p (`src/common/cmd/cc/popt/build/nonsegv0p`) with `-DTR
 ## Work with the libc
 
 Every old program was linked from a libc of its time. The rebuild links it from a library of the same members in the
-same versions and order: the libraries `src/common/lib/libc-vN.a` (`src/common/lib/oldlibc`, segmented `src/common/lib/oldslibc`), whose
+same versions and order: the libraries `src/common/lib/libc-vN.a` (`old/lib/oldlibc`, segmented `old/lib/oldslibc`), whose
 modules `NAME/0_n` are built from C with the compiler of their rule or, where no source and compiler give them, cut
 from an original as assembler. One tool does the work: `host/recon/libc.py COMMAND ...` (until 2026-12-05 eleven
 tools: whichlibc, libcver, libcplace, libcmatrix, libcgroups, unlink, unlink_seg, libc_data_seg, libcfit, libctable,
@@ -78,7 +78,7 @@ others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) a
   member is checked first with `nm` of a trial build: grpck needed strchr, not index (2026-12-05).
 - **The table** lists only programs whose COVERAGE row names a libc; the library column can name several libraries
   (`libtermlib-v1.a, libc-v11.a`); ex stands there as bin/edit (a hard link is one row). A row with `src/?` in COVERAGE (coverage.py found no source, e.g. a program built in a subdirectory under another rule name: SOURCE and LINKOF in coverage.py) is missing too, and its constraints with it (ex2.13preserve, 2026-12-05). A program newer than the table:
-  the comment at the head of `src/common/lib/oldlibc/Makefile` (the line of its library) and `place`.
+  the comment at the head of `old/lib/oldlibc/Makefile` (the line of its library) and `place`.
 - **What the walk cannot see**: members without code (data, ctype_, errlst) and very small ones (`__callex`, the
   `_cleanup` of exit) are not in the table and not in an order; a library the analysis proposes is confirmed only by
   linking and `cmp`.
@@ -103,7 +103,7 @@ others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) a
 
 The data `table` and `groups` need, in this order:
 
-1. The objects of the libraries: `make -C src/common/lib/oldlibc` and `make -C src/common/lib/oldslibc` (the module versions
+1. The objects of the libraries: `make -C old/lib/oldlibc` and `make -C old/lib/oldslibc` (the module versions
    `NAME/0_n.o`, the shipped members of `src/common/lib/libc/build/nonseg` and `seg`, `oldslibc/tmp`: extracted from /lib/slibc.a
    with ar); `make -C host wbin` must have run (the tools under the emulator).
 2. `host/COVERAGE.md` with the libc column of the build: `WEGA=... CHECK_NAME=cov sh host/tools/checkall.sh -b`, then

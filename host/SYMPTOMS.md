@@ -36,10 +36,10 @@ Seen: differences in nearly every function of a program, of the same kinds (fram
 Cause: the compiler or the stdio.h of another time (`OLDCC.md`, section 2, "Dating"; `OLDCC_DATES.md`).
 Remedy:
   1. The version whose time the date of the program lies in (`OLDCC_DATES.md`), then its neighbours; measure all of them.
-  2. The stdio.h of the time (`src/common/head/oldv7`: `char *_ptr`, the V7 getc/putc).
+  2. The stdio.h of the time (`old/head/oldv7`: `char *_ptr`, the V7 getc/putc).
   3. A program of the shipped compiler with an old libc: the libc first (S-LIB-MEMBER).
   Also: segmented (yacc 06/83): sccv1 gives the packed strings and the code length; the getc/putc functions (setup,
-  gettok, cpyact, cpycode, cpyunion, skipcom) became equal only with the old stdio.h (`-I src/common/head/oldv7`). Under the
+  gettok, cpyact, cpycode, cpyunion, skipcom) became equal only with the old stdio.h (`-I old/head/oldv7`). Under the
   emulator an absolute host path in -I is not seen (only ROOT and the working directory): copy the header directory
   next to the source when compiling elsewhere.
   The Zilog programs of 1981 (plz, uimage, the C part of /bin/as): a parameter still in its argument register passed by
@@ -379,7 +379,7 @@ Remedy:
   3. `c1 &= 0377` on a char loads and stores it back (bcmp); a char compared with 0x80 is a byte compare with -128 (file).
   4. `tcc; extsb r2` for the value of a compare of a char: every old compiler does it (OLD_D8L), not the shipped cc (there `(char)(a == b)`); `(char)n + '0'` narrows
      before the add (popt findbyte).
-  5. A compare signed in the original where the type is unsigned: an older header: daddr_t is a long in the sys/param.h up to 04/83 (`src/common/head/oldv7/sys`; df, icheck).
+  5. A compare signed in the original where the type is unsigned: an older header: daddr_t is a long in the sys/param.h up to 04/83 (`old/head/oldv7/sys`; df, icheck).
   6. `(char)f(x) == 'c'` gives `cpb`; `x >> 8` on an int gives `ldb rl,rh; extsb` (an additional `(int)(char)` gives a
      second `extsb`, dqueuer backmgr); `putc((int)*str++, f)` gives `extsb
      r6; ld r7,r6`; `if ((c = *str++) < '0' || c > '9')` keeps c in rl3 (doprnt).
@@ -765,13 +765,13 @@ Examples (12, generated): adb printtrace, chkin header, clist main, dcheck main,
 Keywords: libc, library, member, libc-vN, oldlibc, libc.py, walk, place, printf, doprnt, _doprnt, link order, gap,
   common pulls member, crt0, call target, C name, fegcvt, archive order, member sizes
 Seen: the own code exact, the library part not; a member missing or one too many.
-Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `src/common/lib/oldlibc`); ld takes a member for an undefined name,
+Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `old/lib/oldlibc`); ld takes a member for an undefined name,
   not for a common (`KNOWLEDGE.md`, ld).
 Remedy: `host/recon/libc.py walk`, `host/recon/libc.py place PROG`; the printf/_doprnt of the program's own time (ls, csh,
   adb have their own).
   Also: A call target differs: the C name of the callee (`fegcvt` against `_fegcvt`, adb doprnt).
   Also: The member sizes of the library fill the address gaps of the original exactly (`compare/sld/libc_names.txt`);
-  ld takes members in archive order, so a real library (`src/common/lib/oldlibc`) also gives the original order of the members.
+  ld takes members in archive order, so a real library (`old/lib/oldlibc`) also gives the original order of the members.
   Also (segmented, oldslibc): a member of a library cut from another program can carry its neighbours: malloc 0_2
   (from cas) has calloc and cfree in front, so a program without calloc gets 108 bytes too many; the original's own
   version is cut with `host/recon/libc.py cut -s` (verify: 0 differing words) and its data addresses become D labels

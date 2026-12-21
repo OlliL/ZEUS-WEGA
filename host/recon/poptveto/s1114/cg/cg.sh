@@ -4,7 +4,7 @@ REPO=`cd "\`dirname "$0"\`/../../../../.." && pwd`; . "$REPO/host/tools/paths.sh
 S=/tmp/SCRATCH; O=$OLDROOT
 name=$1; B=$S/cg_$name
 rm -rf $B $S/c_$name; mkdir -p $B/src/common/cmd/cc $B/src/common/lib/libc
-cp -r $REPO/src/common/cmd/cc/codgen $B/src/common/cmd/cc/codgen; cp -r $REPO/src/common/cmd/cc/mip $REPO/src/common/cmd/cc/z8000 $B/src/common/cmd/cc/; cp $REPO/src/common/lib/libc-v5.a $B/src/common/lib/; mkdir -p $B/src/common/lib/libc/nonseg; cp -r $REPO/src/common/lib/libc/nonseg/crt $B/src/common/lib/libc/nonseg/ 2>/dev/null
+cp -r $REPO/src/common/cmd/cc/codgen $B/src/common/cmd/cc/codgen; cp -r $REPO/src/common/cmd/cc/mip $REPO/src/common/cmd/cc/z8000 $B/src/common/cmd/cc/; cp $REPO/old/lib/libc-v5.a $B/src/common/lib/; mkdir -p $B/src/common/lib/libc/nonseg; cp -r $REPO/src/common/lib/libc/nonseg/crt $B/src/common/lib/libc/nonseg/ 2>/dev/null
 cd $B/src/common/cmd/cc/codgen && { [ -z "$PPY" ] || python3 $PPY . || exit 1; } && sed -i "/^build\/nonsegv1\/codgen:/,+1s|-DOLD_D3\"|$2\"|; /^build\/segv1\/scodgen:/,+1s|-DSEG -DOLD_D3\"|-DSEG $2\"|" Makefile && rm -f build/nonsegv1/*.o build/nonsegv1/codgen build/segv1/*.o build/segv1/scodgen
 PATH=$S/wbin:$PATH make -s build/nonsegv1/codgen build/segv1/scodgen 2>&1 | grep -i "error\|undefined" | head -5
 [ -f build/nonsegv1/codgen ] && [ -f build/segv1/scodgen ] || { echo "no build"; exit 1; }

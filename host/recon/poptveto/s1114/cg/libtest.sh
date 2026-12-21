@@ -1,5 +1,5 @@
 #!/bin/sh
-# libtest.sh ROOT : every C member of libc.a (cc) and slibc.a (scc -DSEG) compiled with ROOT (with -I of src/common/head/oldv7 where the
+# libtest.sh ROOT : every C member of libc.a (cc) and slibc.a (scc -DSEG) compiled with ROOT (with -I of old/head/oldv7 where the
 # Makefile of src/common/lib/libc has it), against the member of the original /lib/libc.a, /lib/slibc.a (extracted to /tmp/SCRATCH/orig/LIB,
 # not the build directories of src/common/lib/libc); prints the members that differ (bytes)
 REPO=`cd "\`dirname "$0"\`/../../../../.." && pwd`; . "$REPO/host/tools/paths.sh"
@@ -9,7 +9,7 @@ for lib in libc slibc; do [ -d /tmp/SCRATCH/orig/$lib ] || { mkdir -p /tmp/SCRAT
 n=0
 for v in nonseg seg; do
   case $v in nonseg) lib=libc; c=cc; f= ;; seg) lib=slibc; c=scc; f=-DSEG ;; esac
-  mkdir -p $T/$v/inc; cp $REPO/src/common/head/oldv7/stdio.h $T/$v/inc/
+  mkdir -p $T/$v/inc; cp $REPO/old/head/oldv7/stdio.h $T/$v/inc/
   cp $L/common/gen/* $L/common/stdio/* $T/$v/ 2>/dev/null; cp $L/$v/gen/*.c $T/$v/ 2>/dev/null
   for s in $T/$v/*.c; do m=$(basename $s .c); o=/tmp/SCRATCH/orig/$lib/$m.o; [ -f $o ] || continue
     inc=; grep -q "head/oldv7 -c ../../common/stdio/$m.c" $L/Makefile && inc=-Iinc

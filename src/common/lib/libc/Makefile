@@ -5,7 +5,7 @@
 # variant is made in its build directory by this Makefile (V=nonseg or seg), the objects in place; safe with -j.
 # The rules of the members stand in Make.1 ... Make.3, which run first.
 #
-#   make        build/nonseg/libc.a, crt0.o; build/seg/slibc.a, scrt0.o (and the members, used by ../oldlibc)
+#   make        build/nonseg/libc.a, crt0.o; build/seg/slibc.a, scrt0.o (and the members, used by ../../../../old/lib/oldlibc)
 #   make install PREFIX=dir   dir/lib/libc.a, crt0.o, slibc.a, scrt0.o
 #   make shipped: ../Makefile (BUILDDIR=shipped-, CC=cc, SCC=scc, SHIP=-DSHIPPED (bugs of the original fixed), MKAR: ar,
 #   OLDH empty): build/shipped-nonseg, build/shipped-seg
@@ -21,7 +21,7 @@ BUILDDIR =
 SHIP =
 MKAR = sh ../../mkar.sh
 # the stdio.h of the time for printf.c
-OLDH = -I../../../../head/oldv7
+OLDH = -I../../../../../../old/head/oldv7
 PREFIX = /
 
 ALL_TARGETS = build/nonseg/libc.a build/seg/slibc.a

@@ -15,7 +15,7 @@
 CCV1 = ccv1
 CCV1L = ccv1l
 AR = ar
-CFLAGS = -O -I../../../head/oldv7 -I../../../head
+CFLAGS = -O -I../../../../../old/head/oldv7 -I../../../head
 
 OBJ1 = chkid.o chksid.o del_ba.o date_ba.o dodelt.o
 OBJ2 = del_ab.o dofile.o dohist.o doie.o dolist.o eqsid.o flushto.o newstats.o

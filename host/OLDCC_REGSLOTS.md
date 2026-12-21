@@ -158,7 +158,7 @@ make). Not found which.
 The scratch cparse logs every malloc and free of its own (symbol entries 26 bytes, the string list of savestr: 8 bytes and
 the string, freed in vinit1.c at the end of a function), every new entry with the byte at sfldc, every free of an entry and
 every decision of oalloc, and the start of each function (bfcode). A Python copy of the V7 malloc of
-`src/common/lib/oldlibc/malloc/malloc.c` (circular first fit, `allocp` = the block freed last, coalescing while searching, sbrk in
+`old/lib/oldlibc/malloc/malloc.c` (circular first fit, `allocp` = the block freed last, coalescing while searching, sbrk in
 1 KB steps) replays the log: all 668 mallocs of make misc.c at the logged addresses (no hidden malloc of stdio), and with a
 model of the byte at entry+12 (a parameter leaves its sfldc of getpreg, any other entry what it found, a malloc header or a
 string overwrites) the stale sfldc of all 350 new entries right. On the 22 files of the test set it gives exactly the 30

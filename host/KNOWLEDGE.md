@@ -17,7 +17,7 @@ split, link) read `host/HOWTO_reconstruct.md` first. This file holds the facts.
   every version has its own subdirectory and the Makefile one level up builds
   the version shipped with WEGA 3.1. Start-up variants are in
   `src/common/lib/libc/nonseg/crt/`, libc.a and slibc.a in `src/common/lib/libc` (`src/common/lib/README.md`), the other libc versions (libc states inside
-  size, strip, ranlib, cc) in `src/common/lib/oldlibc`, headers in `src/common/head`, kernel in `src/wega/uts`. Objects
+  size, strip, ranlib, cc) in `old/lib/oldlibc`, headers in `src/common/head`, kernel in `src/wega/uts`. Objects
   and programs are built next to the sources. `make` there needs the tool
   variables (`CC SCC CAS AS LD GLD AR STRIP`; `src/common/cmd/cas` also `SLD`,
   `YACC`); `src/make_linux.sh` is the owner's wrapper that runs `make`
@@ -507,7 +507,7 @@ is not looked at), `-M` (prints the file names and, with a tab, the loaded membe
   the stack), a closing line, then calls `delexit` for level above 1 and stores the level in `errlev`.
 - 0x85f8 (last own function) has no `ret`: it falls into the shipped ffltioc, whose first word 9e08 is a `ret`.
 - libc part 0x8680..0x9800: the members of `/lib/slibc.a` except printf and doprnt, another revision
-  (`src/common/lib/oldslibc`, `slibc-v9.a`; README.md there).
+  (`old/lib/oldslibc`, `slibc-v9.a`; README.md there).
 - Sources of the cut use the names of `host/tools/link_libc_seg.py` (module starts by module name, others `f<addr>`).
 
 ## codgen / scodgen (`/lib/codgen`, `/lib/scodgen`): reconstruction status
@@ -704,7 +704,7 @@ Validation:
 - `cmpmod.py`, `cmpdata.py`, `cmpyacc.py` compare a module/data/yacc tables with a range of a binary (cas work, see "cas: decompilation").
 - `swcmp.py` lists the switches of two segmented programs (case value -> body) and compares them; noisy, see its text.
 - `libc.py members` which libc members a linked program contains and which libc version it was linked with (`--catalog` for
-  the table in `src/common/lib/oldlibc/CATALOG.md`), see "oldlibc" below.
+  the table in `old/lib/oldlibc/CATALOG.md`), see "oldlibc" below.
 - `sdis.py` symbolic disassembler for objects: labels from the symbol
   table, relocated operands as symbol+addend, synthetic labels for internal
   branch targets, `-l` adds addresses and code words. Output close to the
@@ -1094,7 +1094,7 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/bin/sld` | scan_m_opt `-M`: the leaf name after `strrchr(p, '/')` is taken without the slash (`q++`) | kept | sld findings |
 | `/bin/sld` | without input files `-o t` writes a 131096-byte file (uninitialised tables) | not reproduced | "sld on the host" |
 | `/bin/sld` | a `-M` that changes between files with large sections gives an extra 256 bytes of padding in some cases, cause not yet understood | not reproduced | "sld on the host" |
-| `/bin/sld` (libc `_atoip`, 0x85f8, number parser of doprnt) | with a leading `-` the digit loop counts the original length (one character more than the rest after the sign), the return value uses the shortened count | kept (old `doprnt` in `src/common/lib/oldslibc`) | `src/common/lib/oldslibc/README` |
+| `/bin/sld` (libc `_atoip`, 0x85f8, number parser of doprnt) | with a leading `-` the digit loop counts the original length (one character more than the rest after the sign), the return value uses the shortened count | kept (old `doprnt` in `old/lib/oldslibc`) | `old/lib/oldslibc/README` |
 | `/bin/sld` (`mlist_add`, 0x410c, insert into the name table) | when the name is already in the list (compare result 0) the attribute words are written at the step counter (0x0e of the frame), not at the index of the entry found (0x0a); with a new name both are the same | kept (`mlist_add` in `src/common/cmd/sld/ldm.c`) | `compare/sld/findings.json` |
 | `/bin/sld` (`read_words`, 0x0f26) | the test of the read result for -1 is dead: the result is first turned into a flag (`!= 0`) and the flag is tested against -1, so a read error is never reported and the -1 byte goes through as data | kept (`read_words` in `src/common/cmd/sld/ld.c`) | `compare/sld/findings.json` |
 | `/bin/sld` (`alloc_resv`, 0x4968) | in the second branch the original increments r3 (`inc r3,#10`), the value is overwritten before any use: dead code of the compiler output | kept (not a source form found) | `compare/sld/findings.json` |
@@ -1175,12 +1175,12 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | /lib/libc.a, the archive | the padding byte behind the odd last member `Library.SC` is `i` (0x69), not 0; the member headers hold the dates and owners of the original build, which `ar` cannot reproduce | kept: `src/common/lib/libc/arhdr.s` holds the headers and that byte, `mkar.sh` joins them with the members (`dd`, `cat`, `expr`, also on WEGA) | `cmp` of the whole file in `checkall`, 2026-11-05 |
 | doscopy `dosin` | when a directory cluster is full, the new cluster number `free` is used without being set; `fatfree` is not called there | kept in `src/wega/cmd/doscopy/1.1/dosin.c` | measured 2026-11-05 |
 | doscopy `dosin` | `j` is set to 0 only once per read (at the end of the read loop), and a failed write only counts down `io` | kept | measured 2026-11-05 |
-| libc `_doprnt` 0_2 (strip) | `if (c < 'a') { ... }` takes width and precision for any character below 'a', and `break` when the format ends leaves the whole output loop | kept in `src/common/lib/oldlibc/doprnt/0_2.c` | measured 2026-11-04 |
+| libc `_doprnt` 0_2 (strip) | `if (c < 'a') { ... }` takes width and precision for any character below 'a', and `break` when the format ends leaves the whole output loop | kept in `old/lib/oldlibc/doprnt/0_2.c` | measured 2026-11-04 |
 | `/lib/popt` (`rmove`, z22.c) | when a conditional jump is decided at compile time (do_cjp, `r12 == 0`) the scan goes on with `p = p->back->back`; the push test behind push_end looks at `RT2 + 1` | kept in src/common/cmd/cc/popt; host/cc/popt had `p->back->forw` and `RT1 + 1` until 2026-11-01, now as the original (the popt corpus showed neither) | `host/OLDCC_LOG.md` 2026-11-01 |
 | `/lib/popt` (`adrlen`, z22.c) | the loop over leading blanks tests the copy in a register but increments the parameter (`while (*p == ' ') s++;`): an operand that starts with a blank loops for ever | kept in src/common/cmd/cc/popt (cc writes no such operand) | `host/OLDCC_LOG.md` 2026-11-01 |
 | popt (src/common/cmd/cc/popt) | a node without operand text: the original reads through the null pointer (`p->code` is 0) in dualop, ovlap and markregs | src/common/cmd/cc/popt: the same null pointer read (until 2026-11-01 a copy of the bytes, `nullcode`, still used by host/cc/popt); popt corpus 816 of 816 | `host/OLDCC_LOG.md` 2026-11-01 |
 | `/lib/cparse` (`putsym`) | for a structure that is used but never defined (`struct sgtty *p` when only `sgttyb` exists) the member loop starts at `dimtab[-1]` (`lregvar`) and writes the `symno` of whatever that word points to into the member list of the .S file (details in the row of `/lib/cparse`, `/lib/scparse` above) | kept (the bss has the original layout; the host computes it) | `compare/cparse/findings.json` |
-| src/common/lib/oldlibc `endopen/0_4.s` (our cut, not an original) | the errno address of /lib/codgen was written as a number (0x69C8); scodgen, popt and cparse have errno elsewhere | fixed 2026-10-31: `_errno` | `compare/cparse/findings.json` |
+| old/lib/oldlibc `endopen/0_4.s` (our cut, not an original) | the errno address of /lib/codgen was written as a number (0x69C8); scodgen, popt and cparse have errno elsewhere | fixed 2026-10-31: `_errno` | `compare/cparse/findings.json` |
 | `/lib/cparse` (`putsym`, `lookup`) | the register byte `sfldb` (+5 of a symbol in the .S file) is set only for register variables and fields: for every other symbol the .S file gets the old contents of the malloc block (heap contents, depend on `_end` and on earlier `free`s) | kept; identical only with the original data size; the corpus masks the byte (`compare/cparse/progcfg.py`, CORPUS_NORMALIZE) | cparse sources |
 | `/lib/cparse` (`lookup`) | returns no value when the name is not found and no entry is to be made (`mk == 0`) | kept | `compare/cparse/findings.json` |
 | `/lib/cparse` (`newsect`) | the section counter starts at 3, so every overflow of a section gives "too many sections"; `defid` prints "ntab_gl obals" | kept | `compare/cparse/findings.json` |
@@ -1320,7 +1320,7 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/bin/chkout` | a chkfile whose first line is not an `&` line writes through the null pointer vp (readchk sets vp->start before any `&H`); when the lockfile cannot be created the chkfile stays open (the next file of the call goes on); `-v` takes `rel.lev` only with both numbers above 0 | kept (byte-identical) | `compare/chkout` |
 | `/bin/make` | a command that ends with status 255 (`false` of WEGA) is reported as `*** Error code -1` (`status>>8` of an int, sign extended); a command without shell characters is not run by the shell (`exit 3` gives `Cannot load exit`) | kept (System III source) | `compare/make` |
 | `/bin/make` (`docom1`, `metas`) and `/bin/vi`, in our Makefiles | a comment behind a tab is a command: without a shell character in it make runs it itself, "Make: Cannot load #.  Stop." (with one, e.g. a bracket, the shell takes it as a comment); a comment in column 1 may stand between the commands. ex and vi take lines of at most 511 characters ("Line too long"), make a line of 2500 with its continuations and macros | the Makefiles of src: comments of commands in column 1, lines below 512 characters | measured 2026-12-19 with the originals |
-| `/bin/make` (`srchdir`, files.c) | every directory of a target or source is opened for the implicit rules (also when the target has commands of its own) and never closed; with 20 files a process "Directory NAME/: Make: Cannot open.  Stop." comes after about 14 directories | kept; our Makefiles: groups of modules with a make of their own (src/common/lib/oldlibc, src/common/lib/oldslibc) | measured 2026-12-19: the oldslibc Makefile before stopped in MAME and under the emulator, with the groups it makes the same members |
+| `/bin/make` (`srchdir`, files.c) | every directory of a target or source is opened for the implicit rules (also when the target has commands of its own) and never closed; with 20 files a process "Directory NAME/: Make: Cannot open.  Stop." comes after about 14 directories | kept; our Makefiles: groups of modules with a make of their own (old/lib/oldlibc, old/lib/oldslibc) | measured 2026-12-19: the oldslibc Makefile before stopped in MAME and under the emulator, with the groups it makes the same members |
 | `/bin/make` (`doname`), in our Makefiles | a target that is also a file or directory and has nothing behind its colon is done ("`uts' is up to date."; .PHONY is unknown); behind FORCE (a target without a file: the time of now) it is made only when the clock stands after its time. MAME with -nothrottle lets the clock of WEGA run ahead, after a restart it is the clock of the host again: files from the future | `lib::`, `uts::` (src), `dirs::` (src/common/etc): with two colons and nothing behind them the commands run always, GNU make too | measured 2026-12-19 with the original |
 | `/bin/chkin` | the copy of the chkfile goes to the current directory: tmpname gets the directory of the chkfile and is then overwritten by `sprintf(tmpname, "%.8s%d", ...)`; the loop that ends a last line without a newline runs over all 512 bytes of the line buffer behind the NUL; "cannot access file" leaves the exit status 0; `-v` takes only `rel.1` | kept | `compare/chkin` |
 | `/bin/find` | at the end of every directory it walks it says `find: cannot read NAME` with the name of the last entry (also on the tree's own directories); the listing and the matches are complete | kept (the corpora's expectations ignore those lines) | `compare/mandbmgr` |
@@ -1426,7 +1426,7 @@ shipped build fixes (`-DSHIPPED`) stand in a table of their own: "Quirks fixed i
 | `/usr/bin/sprof` | a binary of Zilog (sprof.c 2.1 11/01/82), prof.c for segmon(3): the time of a tick goes only to the first symbol it overlaps (prof spreads it over all); lowpc and highpc are bounded as in prof (the -v plot is gone, the bounds are dead code) | kept | `compare/sprof` |
 | `/usr/bin/mmchek` | System III chekl.l unchanged: the rule `^{C}.BE` wants one character more than .BE, so a plain `.BE` is never seen (`..BE` or `.xBE` end the .BS); chekmain.c: a failed stat leaves the buffer of the file before, so a missing file behind a directory is skipped without "Can't open"; main ends without exit (exit status what printf left, e.g. 19) | kept | `compare/mmchek` (cases bs, files, missing) |
 | `/usr/bin/flow` | a binary of Zilog (flow.c 2.3 11/18/83): only the first argument is read as options (`-c -b` takes `-b` as a file, ignored with a warning); the messages of a failed open of the input or output in run have no file name for their `%s`; the trace names the file by the temporary name of cpp (/tmp/flow.PID), so the RESIDES table shows that name, not the source; the line "flow: creating trace files" is printed again by every child that flushes the copied stdout buffer (once per C file when stdout is no terminal); genresides and format compare the first name with an uninitialized buffer; tmprm reads p->next after free(p) when it removes "all" | kept | `compare/flow` (cases all, twoopts, notc) |
-| `/usr/bin/zmenu` | no SCCS lines, the old curses of 4BSD/4.1BSD (libcurses-v1, src/common/lib/oldcurses); installed with a symbol table whose names are cut to 8 characters. At the end of the input it reads for ever (getchar gives EOF, never a newline: every round is an invalid option with its two seconds of sleep); the values of ZMINTIGN, ZMSHELL, ZMMHILITE, ZMBELL, ZMHHILITE, ZMOHILITE, ZMCOLUMNS, ZMTIME, ZMCENTER and HOME are copied by strcpy without a test for NULL (an unset one copies the empty string at data address 0); a working directory (@dir) that fails after the first menu gives "Invalid option, try again." (errinv); the message of a failed first one starts with a carriage return; whelp does not close the help file after x; in whelp the test row == 2 behind row >= 19 never holds; vheader reads ap[2] unset (strncpy of 2 characters) for the hour of ZMTIME=AMPM | kept (ap[2]: fixed under SHIPPED, below) | `compare/zmenu` |
+| `/usr/bin/zmenu` | no SCCS lines, the old curses of 4BSD/4.1BSD (libcurses-v1, old/lib/oldcurses); installed with a symbol table whose names are cut to 8 characters. At the end of the input it reads for ever (getchar gives EOF, never a newline: every round is an invalid option with its two seconds of sleep); the values of ZMINTIGN, ZMSHELL, ZMMHILITE, ZMBELL, ZMHHILITE, ZMOHILITE, ZMCOLUMNS, ZMTIME, ZMCENTER and HOME are copied by strcpy without a test for NULL (an unset one copies the empty string at data address 0); a working directory (@dir) that fails after the first menu gives "Invalid option, try again." (errinv); the message of a failed first one starts with a carriage return; whelp does not close the help file after x; in whelp the test row == 2 behind row >= 19 never holds; vheader reads ap[2] unset (strncpy of 2 characters) for the hour of ZMTIME=AMPM | kept (ap[2]: fixed under SHIPPED, below) | `compare/zmenu` |
 | `/usr/bin/bcheck` | main ends without return: the exit status is what r2 holds (1); "Fix data record free list ? yes" clears the map of the index nodes (idxtmp), not that of the data records, before the map is merged; the copyright and the serial line are blanked with x (as /usr/lib/libcisam.a); with -i the data records are taken from the free list only | kept | `compare/bcheck` |
 | `/usr/bin/str` | main ends without return: the exit status is what r2 holds (12 after a submitted report); runedit passes the char editor[5] to the %s of "Unknown editor %s" (a read at a low address); neweditor copies the new editor name over editor[5..] of the 8-byte array "/bin/vi" (no bound); putfield compares with strcmp(s, 0); a '?' as type lists the types and then says "? is an invalid response."; at the end of the input the loop of the type of problem asks for ever; isopen and copyline are never called; init sets maxfield and maxprompt by `sflag ? 8 : 8` and `sflag ? 7 : 7` | kept | `compare/str` |
 | `/usr/bin/zmprint` | no SCCS lines, a sibling of zmenu (the same menopn, atou, getmen; pheader and mprint print the screen of zmenu as text). main ends without exit or return: the exit status is the value of phelp (0 without a help file, 1 with one); ZMSHELL=/bin/sh sets shflag to 1 and the test for /bin/csh behind it without else sets it back to 0 (shflag is not used); ZMINTIGN only sets intflag (no signal call, the flag is not used); the boxes of the help screens print the prompts of zmenu ('Depress RETURN for more') though zmprint reads nothing; the values of ZMINTIGN, ZMSHELL, ZMMHILITE, ... and HOME are copied without a test for NULL (as zmenu); pheader reads ap[2] unset for ZMTIME=AMPM | kept | `compare/zmprint` |
@@ -1621,7 +1621,7 @@ buffer): the shipped build has another layout there (since 2026-11-29 its crt0 a
   (trim, main, nextel, stash, fnew, fixdate), then libc members.
 - The libc members inside this binary come from an OLDER libc than the shipped
   `/lib/libc.a` (e.g. fseek has a 14-byte frame, shipped fseek.o 20 bytes). They
-  are now linked from the old modules in `src/common/lib/oldlibc` and the libc part is
+  are now linked from the old modules in `old/lib/oldlibc` and the libc part is
   identical (see "Start-up files (crt0) and the libc part as building blocks");
   `ranlib.o` itself can only be compared instruction-wise.
 - The original ranlib.o was compiled with different optimizer behaviour than
@@ -1714,7 +1714,7 @@ relocated words masked: they are the shipped objects, not an older revision. (3)
 `__fegcvt`, `__inflt`) lies at 0x8682..0x8688, not at 0x8680: the `ret` at 0x8680 ends the own code (function 0x85f8), `sld_own.s`
 is 0x56..0x8682; `__fegcvt` = 0x8684 (printf), `__inflt` = 0x8686 (scanf). `ungetc.o` starts at 0x8688. (4) The earlier module
 split (filbuf, flsbuf, cnvt, decimal, stty, swab, swap, signal, stubs) had wrong boundaries and placeholder labels; the
-directories `src/common/lib/oldslibc/<object>/0_1.s` followed the objects (now only printf and doprnt are kept: README.md there). The code of the link is right: `make link`
+directories `old/lib/oldslibc/<object>/0_1.s` followed the objects (now only printf and doprnt are kept: README.md there). The code of the link is right: `make link`
 in `src/common/cmd/sld` gives a code segment that differs from /bin/sld in 78 bytes, all data addresses (the data of sld is not cut).
 
 ### sld: layout of data and bss (2026-10-28)
@@ -2012,7 +2012,7 @@ C functions `ld_scanf`, `ld_doscan`, `ld_inum` ... were the libc sources, now ta
 `tools/libc_archive.json`), `printf` 0x79ca (498 bytes against 314 of the member: four double arguments, EPU) and `doprnt`
 0x7bbc..0x8682 (2758 bytes against 2792; `__align` 106 bytes equal to the member, `__doprnt` 0x7c26, `__atoip` 0x85f8), then
 `ffltioc` 0x8682 and the objects of the libc part (oldslibc README). `printf` and `doprnt` are another revision than the
-shipped member: they are the only objects that need their assembler source (`src/common/lib/oldslibc/printf`, `doprnt`; the C
+shipped member: they are the only objects that need their assembler source (`old/lib/oldslibc/printf`, `doprnt`; the C
 sources of this revision are not reconstructed, by decision). The data of the libc objects (doscan 176 bytes, doprnt 198, ...)
 lies in the data area behind the symbols.c data (0x17ba..0x1958 and the objects up to 0x1bb2).
 
@@ -2126,8 +2126,8 @@ with the original member: `.s` with `/bin/as` (PLZ/ASM; `-u`, `-f` tried), `.s` 
 - The archive as a whole is byte-identical too (2026-11-05, `arhdr.s`, `mkar.sh`). Result: 175 of the 179 members identical (`/lib/libc.a` holds 179 objects and `Library.SC`); the 4 others are kept as cas sources in
   the compiler vl (a little older than the shipped cc; `host/OLDCC.md`, "vl: the compiler of libc.a and slibc.a"); since
   2026-11-15 every C member of libc.a and slibc.a is built from C by vl.
-- `daddr_t` of `sys/param.h`: `long` up to 04/83 (icheck 03/11/83 and df 04/23/83 compare and divide signed), `unsigned long` from 08/83 (the kernel, 08/27/83: badblock, bmap, namei, ulimit; fsck 11/18/83). `sys/types.h` has `long` to this day. Every other C source with `sys/param.h` compiles the same with both (2026-12-16). The old one: `src/common/head/oldv7/sys/param.h`.
-- `printf` needs the stdio.h of `src/common/head/oldv7` with the shipped cc: `char *_ptr`, so `extsb` behind putc. check.sh tries it.
+- `daddr_t` of `sys/param.h`: `long` up to 04/83 (icheck 03/11/83 and df 04/23/83 compare and divide signed), `unsigned long` from 08/83 (the kernel, 08/27/83: badblock, bmap, namei, ulimit; fsck 11/18/83). `sys/types.h` has `long` to this day. Every other C source with `sys/param.h` compiles the same with both (2026-12-16). The old one: `old/head/oldv7/sys/param.h`.
+- `printf` needs the stdio.h of `old/head/oldv7` with the shipped cc: `char *_ptr`, so `extsb` behind putc. check.sh tries it.
 - Source forms that gave these members (2026-11-04):
   - Arguments come in registers: printf and scanf copy them into a local array `regs[5]` and hand it over beside the address of the first
     argument on the stack; `_doprnt(fmt, regs, &args, flag, file)`, `_doscan(iop, fmt, regs, &args)`. With doubles also the four
@@ -2170,7 +2170,7 @@ Consequence: not a cause of the length, nlist, swap, malloc differences.
   `doprnt`, `fprintf`, `malloc`, `length`, `swap` are not the members of the shipped
   libc.a (those are dated Sep/Nov 1983). The old members can be reconstructed from these
   binaries (printf family in size/strip, malloc in strip/ranlib) - they are the
-  predecessors of the float stdio cluster; they are now kept as modules in `src/common/lib/oldlibc`.
+  predecessors of the float stdio cluster; they are now kept as modules in `old/lib/oldlibc`.
 - strip: `strip [-h] file ...`. `-h` removes header and segment table. For the 8-bit
   magics (E507/E511/E505) it rewrites image size/codesz and filters the image through the
   relocation bytes (`rcopy`). Signals 1-3 are ignored while copying. `hflag` is
@@ -2213,7 +2213,7 @@ PLZ/ASM (`as -f`), built from `src/common/lib/libc/nonseg/gen/ecvt.s`.
 From System III `usr/src/lib/libl/lib/*.c` unchanged (allprint, main, reject, yyless, yywrap), one source for both libraries
 (the two `Library.SC` are byte-equal, all files `1.1 02/11/83`). Compiler v1 (`ccv1 -O`, `sccv1 -O`): main is identical with
 every compiler, reject, yyless, yywrap only with v1; allprint needs the popt switch `OLD_D52` of v1 (`host/OLDCC.md`) and the
-`stdio.h` of `src/common/head/oldcptr` (`char *_ptr`). `ncform` is the System III file plus `/* @[$]ncform 2.1 */` and a tab before a
+`stdio.h` of `old/head/oldcptr` (`char *_ptr`). `ncform` is the System III file plus `/* @[$]ncform 2.1 */` and a tab before a
 comment; `nrform` is not in WEGA. Archives: `arhdr_libl.s`, `arhdr_slibl.s` (member headers of the originals; slibl names
 its members `NAME.s.o`), `mkar.sh` without a padding byte.
 
@@ -2265,12 +2265,12 @@ No cpp symbol of scc tells it from cc except `NULL` (`0L` in scc). What differs:
 
 ### The libraries of the old programs (2026-11-04)
 
-Programs were linked from real libraries: with `ar` archives of the members, `ld` gives the original bytes (`make` in `src/`, `checkall`). Programs whose module versions and order do not conflict share a library. `src/common/lib/oldlibc/Makefile` builds them:
+Programs were linked from real libraries: with `ar` archives of the members, `ld` gives the original bytes (`make` in `src/`, `checkall`). Programs whose module versions and order do not conflict share a library. `old/lib/oldlibc/Makefile` builds them:
 
 Which program takes which library and which version of each member: `host/LIBC_MEMBERS.md` (generated by
 `host/recon/libc.py table`). Why a library has its members and their order (the program that forced a member or a place,
 the users measured unchanged, the conflicts, the owner's decisions with their dates): the comment at the head of
-`src/common/lib/oldlibc/Makefile`, kept current there (2026-12-05; the table that stood here repeated both).
+`old/lib/oldlibc/Makefile`, kept current there (2026-12-05; the table that stood here repeated both).
 
 The numbers are ours. cparse differs from codgen and popt in the order (`ctype_`) and the `data` module; ld from mv and rm in `data` against `flsbuf`. `perror` and `errlst` are in codgen because `cerror` in `comm3.c` calls `perror`. `slibc.a`: see "libc.a and slibc.a: one tree".
 A real library also answers a question of the order: `ld` takes members in archive order, so the original order of the members is a list the original library had.
@@ -2287,7 +2287,7 @@ A program carries the libc members it was linked with. `libc.py members` decodes
 addresses and relocated values (in the members of the archive every relocated word is masked, in the program
 every address and every immediate from 0x100 up) and searches each member of `lib/libc.a` as a contiguous
 instruction sequence. What is found is "identical to the shipped member"; the rest behind the own code is split at
-the call targets and fingerprinted (md5 of the normalised instructions). `--catalog` writes `src/common/lib/oldlibc/CATALOG.md`.
+the call targets and fingerprinted (md5 of the normalised instructions). `--catalog` writes `old/lib/oldlibc/CATALOG.md`.
 Results (nonsegmented programs of `src/common/cmd`):
 
 - Version **shipped**: ar, getud, putud, tar, dump, dumpdir, restor, copydisk, format, verify, sync. Every function
@@ -2316,7 +2316,7 @@ Results (nonsegmented programs of `src/common/cmd`):
   (empty stamp, the data starts with the program's own strings, ranlib is one); 16 have the stamp elsewhere, 60 have another start-up), `mkcrt0.sh NAME` writes `crt0-NAME.s`. The Makefiles of `src/common/cmd` (ar), `src/common/cmd/size`, `src/common/cmd/strip` and `src/common/cmd/ranlib` build the
   start-up files that way (same bytes as the files that were kept before).
 - `recon/libc.py cut` cuts the libc part of a linked program into assembler modules (idea: a "Baukasten" of objects per libc
-  module and version, `src/common/lib/oldlibc/<module>/0_<n>.s`, version numbers invented, `VERSIONS` lists the programs). Facts it
+  module and version, `old/lib/oldlibc/<module>/0_<n>.s`, version numbers invented, `VERSIONS` lists the programs). Facts it
   relies on: the assembler cannot relocate `calr`/`jr`/`djnz` to another object (checked: `calr _g` to an external symbol is
   assembled as a call to itself), so a module is a stretch of text that no relative branch and no jump table crosses; `call` and
   `jp` between modules are normal relocations; the commons (`.comm`) are allocated in the order of the first mention in the
@@ -2817,9 +2817,9 @@ of a file and on some tokens (`<<`, `^$`, `5|3`); the test `exp.py` therefore le
 
 ### /bin/cas byte-identical (2026-11-14)
 
-`make` in `src/common/cmd/cas` (sccvc, `src/common/lib/slibc-v11.a`), stripped, is byte-identical with `/bin/cas`; checkall counts it (`OPEN` is
+`make` in `src/common/cmd/cas` (sccvc, `old/lib/slibc-v11.a`), stripped, is byte-identical with `/bin/cas`; checkall counts it (`OPEN` is
 empty). What the last steps were: jpr by two switches of the vc spopt (`OLD_D50`, `OLD_D51`, `host/OLDCC.md`); the libc part
-by the way its members were made: the cut members `src/common/lib/oldslibc/NAME/0_2.s` are assembled by the shipped `cas` (the libc of
+by the way its members were made: the cut members `old/lib/oldslibc/NAME/0_2.s` are assembled by the shipped `cas` (the libc of
 /bin/cas has bit 31 of its address constants clear, the modules of cas itself have it set), `errlst` is compiled by sccvc (both
 pointer tables in front of the strings), and the commons `_rc` (printf) and `__pfile` (doprnt) get their addresses in the order
 of the symbols of printf.o (`.comm 2,_rc` first). The way to jpr: `host/OLDCC_LOG.md` ("cas jpr"), the scripts in `host/recon/poptveto/README.md`.
@@ -2910,7 +2910,7 @@ compares output, exit code and every file afterwards: all identical.
   and `src/common/cmd/ranlib.c` keep it (identical `__.SYMDEF`). The tables are not cleared between two
   archives of one call.
 - `src/common/cmd/ranlib.c` now follows the binary: the earlier version had the `ar rl` arguments swapped
-  and passed `&exp` to `goodmagic`; the old readsym is linked as the module `src/common/lib/oldlibc/readsym/0_1.s`
+  and passed `&exp` to `goodmagic`; the old readsym is linked as the module `old/lib/oldlibc/readsym/0_1.s`
   by `src/common/cmd/Makefile` (`src/common/cmd/ranlib/readsym.c` is its C form, not built). Built with the WEGA cc the program behaves exactly like the original (same
   `__.SYMDEF` for libc.a, slibc.a, libcurses.a); the code is not byte identical because the original
   was compiled by an older cc (own code and readsym differ in register use, frame and spills).
@@ -3011,7 +3011,7 @@ C program; `make -C host/cc` builds it for Linux with the host compiler.
   because the libc part is longer (+112 bytes of text, so +112 for data addresses and +162 for bss).
 - **The libc part** of the originals is an older libc (printf and fprintf save the EPU registers, `_doprnt` has 714 instructions,
   malloc, strcat, strcpy, strlen are older versions). It is cut out of the originals as assembler modules and linked instead of
-  `libc.a`, see `src/common/cmd/cc` and `src/common/lib/oldlibc`: with these `cc` and `scc` are **byte-identical** with `/bin/cc` and `/bin/scc`
+  `libc.a`, see `src/common/cmd/cc` and `old/lib/oldlibc`: with these `cc` and `scc` are **byte-identical** with `/bin/cc` and `/bin/scc`
   (`make` in `src/common/cmd/cc`; 9 old modules + 33 shipped members + the shipped /lib/crt0.o). A linked `cc` of the shipped libc is 14370
   bytes (162 longer).
 - Behaviour check: the rebuilt cc and scc, started under z8k-emu with the original passes, give the same
@@ -3107,7 +3107,7 @@ Taken over anew from `src/common/cmd/cc/cparse` (same files; `scparse` is the sa
 Byte-identical since 2026-11-07 (`compare/sld/FINDINGS.md`: the odd source forms). What holds for the program:
 
 - `/bin/sld` is segmented (E611): code 38912 bytes in segment 0, data 7090, bss 31054 + 63488; stripped. Modules from the SCCS strings of the data, in link order: scrt0.s, copyname.c 3.1, dump.c 3.1, ext.c 3.3, ld.c 3.8, ldm.c 3.10, printname.c, swap.c, symbols.c, malloc.c. The sources are `src/common/cmd/sld/{copyname,dump,ext,ld,ldm,printname,swap,symbols}.c` and `ld.h`; `host/ld/sld.c` is a guide for names only.
-- Own code to 0x71ca, then libc: putchar, scanf, doscan are shipped members of `/lib/slibc.a`; printf and doprnt (0x79ca..0x8682) are another revision and stay cas sources in `src/common/lib/oldslibc`. `libc.py cut -s` cuts segmented modules (`libc.py cut` handles nonsegmented ones only).
+- Own code to 0x71ca, then libc: putchar, scanf, doscan are shipped members of `/lib/slibc.a`; printf and doprnt (0x79ca..0x8682) are another revision and stay cas sources in `old/lib/oldslibc`. `libc.py cut -s` cuts segmented modules (`libc.py cut` handles nonsegmented ones only).
 - The layout equals the original, every variable at its address: the commons are allocated in the order of the first mention in the objects in link order, so all are defined in copyname.c in the order of the original; cmdargv has 2000 pointers; unused gaps are spare variables; bE466, bE467 are the two bytes of one struct; the prefixes "", "/usr", "/z/bin" of getfile are static arrays in front of the function; data.o links behind filbuf.o, ctype_.o behind malloc.o.
 - Tools: `fncheck.py` (strict, frame offsets), `accept.py`, `rename.py`, `strict_audit.py`, `check_names.py`, `tryname.py`, `odis.py`, `check_data.py`. The compiler keeps 8 characters of a function name.
 

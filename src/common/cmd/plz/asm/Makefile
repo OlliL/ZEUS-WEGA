@@ -29,7 +29,7 @@ CAS = cas
 LD = ld
 STRIP = strip
 PREFIX = /
-LIBC = ../../../../lib/libc-v20.a
+LIBC = ../../../../../../old/lib/libc-v20.a
 CRT = ../../../../lib/libc/nonseg/crt
 
 RES = extlib.o smain.o dsasov.o

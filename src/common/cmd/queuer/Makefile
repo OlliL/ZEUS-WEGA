@@ -17,7 +17,7 @@ LD = ld
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC_V12 = ../../lib/libc-v12.a
+LIBC_V12 = ../../../../old/lib/libc-v12.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)

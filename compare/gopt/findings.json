@@ -4946,7 +4946,7 @@
    "status": "libc",
    "kind": "candidate",
    "module": "alias2b.c",
-   "note": "not gopt code: 5:9bbe is __fltuse (ret), the first word of the libc member fltioc (src/common/lib/oldslibc/fltioc/0_3.s)",
+   "note": "not gopt code: 5:9bbe is __fltuse (ret), the first word of the libc member fltioc (old/lib/oldslibc/fltioc/0_3.s)",
    "symptoms": [
     "S-LIB-MEMBER"
    ]

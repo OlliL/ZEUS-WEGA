@@ -11,7 +11,7 @@ CC = ccv0p
 CAS = cas
 LD = ld
 YACC = yacc
-CFLAGS = -O -I../../../head/oldv7
+CFLAGS = -O -I../../../../../old/head/oldv7
 # the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17): the commons of cpp.c stand as in
 # System III; make shipped: empty
 PLZ = -:a-H
@@ -21,7 +21,7 @@ CRT = ../../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
-LIBC = ../../../lib/libc-v2.a
+LIBC = ../../../../../old/lib/libc-v2.a
 COBJS = cpp.o cpy.o
 
 all: cpp

@@ -17,7 +17,7 @@ PREFIX = /
 STRIP = strip
 LIBC = /lib/libc.a
 # troffv7 (09/09/83) has the library of that time: libc-v9.a (ttyname, mktemp, strcat, strcpy differ)
-LIBC_V9 = ../../../lib/libc-v9.a
+LIBC_V9 = ../../../../../old/lib/libc-v9.a
 CRT = ../../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)

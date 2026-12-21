@@ -24,10 +24,10 @@ CCV0 = ccv0
 CAS = cas
 LD = ld
 STRIP = strip
-CFLAGS = -O -I../../head/oldv7
+CFLAGS = -O -I../../../../old/head/oldv7
 # the symbols in the order of the PLZ assembler (the old cas -H, host/OLDCC.md D17); make shipped: empty
 PLZ = -:a-H
-LIBC = ../../lib/libc-v1.a
+LIBC = ../../../../old/lib/libc-v1.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
 CRT0MODE =

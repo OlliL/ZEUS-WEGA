@@ -34,10 +34,10 @@ CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
-TERMLIB = ../../lib/libtermlib-v1.a
-LIBC_V11 = ../../lib/libc-v11.a
-LIBC_V18 = ../../lib/libc-v18.a
-OLDV7 = -I../../head/oldv7
+TERMLIB = ../../../../old/lib/libtermlib-v1.a
+LIBC_V11 = ../../../../old/lib/libc-v11.a
+LIBC_V18 = ../../../../old/lib/libc-v18.a
+OLDV7 = -I../../../../old/head/oldv7
 SRCS = ex ex_addr ex_cmds ex_cmds2 ex_cmdsub ex_data ex_get ex_io ex_put ex_re ex_set ex_subr ex_temp ex_tty ex_unix ex_v ex_vadj ex_vget \
 	ex_vmain ex_voper ex_vops ex_vops2 ex_vops3 ex_vput ex_vwind printf
 CFILES = ex.c ex_addr.c ex_cmds.c ex_cmds2.c ex_cmdsub.c ex_data.c ex_get.c ex_io.c ex_put.c ex_re.c ex_set.c ex_subr.c \

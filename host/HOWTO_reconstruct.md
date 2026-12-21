@@ -71,14 +71,14 @@ corpus runs.
       build shows the first member, progcfg.py gets it. A gap is a module of another version, or a program of another library: the
       decision is made by measuring. `ld` takes from an archive what is referenced, in its order. `crt0.list` must have the program.
       When the walk leaves gaps (no libc-vN fits as it is), the manual assignment: `python3 host/recon/libc.py place PROG [START]`
-      (nonsegmented; `make -C src/common/lib/oldlibc` first). It names the members the program needs with every version that fits,
+      (nonsegmented; `make -C old/lib/oldlibc` first). It names the members the program needs with every version that fits,
       then per libc-vN the members it has in another version (a collision) and those it lacks; for the libraries without
       collision it walks the original binaries of their users (the programs of `src/common/cmd` that link them; `-u vN=a,b` sets
       them) and tests the order the program needs against the order the users force, transitively (a forced pair is a
       collision; a pair only the Makefile list has the other way round is free); last the SCCS stamps of the users and of
       the program (crt0 and sources, from `host/OLDCC_DATES.md`). The owner decides which library takes the program (a new
       or extended libc-vN only with the owner). What was added or moved for the program, and the users measured unchanged,
-      goes into the comment at the head of `src/common/lib/oldlibc/Makefile` (the line of its library); `host/LIBC_MEMBERS.md` is
+      goes into the comment at the head of `old/lib/oldlibc/Makefile` (the line of its library); `host/LIBC_MEMBERS.md` is
       generated. A move of members is derived, not tried: `host/LIBC_MEMBERS.md` gives the position of every member in every
       user (the number in front), so the order that keeps them all and fits the new program is read off there (programs newer
       than the table: the Makefile comment, libc.py place); one change, then the build of all users.
@@ -87,12 +87,12 @@ corpus runs.
       so an order conflict that `place` or the table shows for such a member is checked with `nm` of a trial build first.
       In `host/LIBC_MEMBERS.md` the library column can name several libraries (`libtermlib-v1.a, libc-v11.a`; ex is there
       as bin/edit). An old version of a
-      libPW member goes to `src/common/lib/oldlibPW` (libPW-vN.a, the order of libPW), as the libc ones to oldlibc: an object in
+      libPW member goes to `old/lib/oldlibPW` (libPW-vN.a, the order of libPW), as the libc ones to oldlibc: an object in
       front of `$(LIBPW)` lands in front of all libPW members. A module directory that holds only what is built is not in
       git and not in the copy of checkall: its rule makes it (`mkdir -p`).
       A member that no source or compiler gives (a frame no compiler makes, a size no version has) is cut from the original
       as assembler (nonsegmented): `WEGA=tmp/wega31_root python3 host/recon/libc.py cut SPEC PROG OUTDIR OWNOBJ.o`. Run it on
-      a scratch copy of the module directories of `src/common/lib/oldlibc` (OUTDIR); OWNOBJ.o may be a dummy crt0.o with `noown`.
+      a scratch copy of the module directories of `old/lib/oldlibc` (OUTDIR); OWNOBJ.o may be a dummy crt0.o with `noown`.
       SPEC, one line per module in link order: `NAME old START END DATASIZE [dstart=HEX] [text:SYM=HEX ...] [SYM=HEX ...]
       [comm:SYM=HEX:SIZE ...]` (addresses of the original, hex), plus `noown` and `tsym SYM=HEX` for the text names the module
       calls (e.g. `tsym _getenv=2664`); the docstring of `libc.py cut` has the full format. It writes `NAME/0_<n>.s` (cas syntax).
@@ -100,8 +100,8 @@ corpus runs.
       or by hand with a `D<offset>` label, ctime/0_3: `_tzname`). Check: `cas -u` the module and compare its bytes with the
       original at the same address (`host/tools/sout.py`, `SOut`): only relocation words may differ. Then the module gets a
       rule `0_<n>.o: 0_<n>.s ; $(CAS) -u -o 0_<n>.o 0_<n>.s` in its Makefile and its place in the `LIBvN` list; the
-      `src/common/lib/oldlibc/README.md` names where it was cut from.
-2. **Build and compare**. The own code with the stdio.h of the time for ccv0 and ccv1 (`src/common/head/oldv7`), the
+      `old/lib/oldlibc/README.md` names where it was cut from.
+2. **Build and compare**. The own code with the stdio.h of the time for ccv0 and ccv1 (`old/head/oldv7`), the
    start-up file from `crt0.list`, linked with LIBC (`E="z8k-emu -r $OLDROOT"; $E /bin/ccv1 -O -I../head/oldv7 -c x.c`; the old
    compilers need `make -C host oldroot` once; the emulator sees only paths below its root and the working directory). Then
    `host/tools/bincmp.py ORIG NEW -v` (NEW stripped when ORIG is), in this order; each one moves the rest:
@@ -140,7 +140,7 @@ pattern is `src/common/lib/libl` (Makefile with build/nonseg and build/seg, `mka
    else by its object (a file WEGA renamed; liby: `libmai.c` is `main.c`); an odd last member: its padding byte in `arhdr_*.s`. It copies the sources to `src/common/lib/libX/` under WEGA's names (`Library.SC`
    names them), writes `mkar.sh`, `arhdr_libX.s`, `arhdr_slibX.s` (the member headers of the originals) and `Library.SC`, and
    reports per member the best compiler (every compiler of its kind, with and without -O, with the headers of the guest,
-   `src/common/head/oldv7`, `src/common/head/oldcptr`): EXACT or the bytes that differ. A library without any source directory is skipped.
+   `old/head/oldv7`, `old/head/oldcptr`): EXACT or the bytes that differ. A library without any source directory is skipped.
 2. **Makefile** after `src/common/lib/libl/Makefile`: the compiler of the time (`Library.SC` dates the sources; `OLDCC.md`, section
    2), the members in the order of the archive; `install` to `lib` or `usr/lib`; `src/common/lib/Makefile` must reach it.
 3. **Members:** each member to EXACT as in phase A, step 2 (source forms, at most 6 attempts per member, a member that stays

@@ -13,11 +13,11 @@ SHELL = /bin/sh
 CC = ccv1
 CAS = cas
 LD = ld
-CFLAGS = -O -I../../head/oldv7
+CFLAGS = -O -I../../../../old/head/oldv7
 DEFS = -DSYS3
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc-v9.a
+LIBC = ../../../../old/lib/libc-v9.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)

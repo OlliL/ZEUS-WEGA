@@ -79,8 +79,8 @@ oldroot: wbin
 
 # host/LIBC_MEMBERS.md: the old compilers, the objects of the libraries, then the table (recon/libc.py table)
 libmembers: oldroot
-	$(WPATH) $(MAKE) -C ../src/common/lib/oldlibc
-	$(WPATH) $(MAKE) -C ../src/common/lib/oldslibc
+	$(WPATH) $(MAKE) -C ../old/lib/oldlibc
+	$(WPATH) $(MAKE) -C ../old/lib/oldslibc
 	python3 recon/libc.py table
 
 src: wbin

@@ -15,12 +15,12 @@ PLZ = -:a-H
 CAS = cas
 LD = ld
 YACC = yacc
-CFLAGS = -O -I../../../head/oldv7
+CFLAGS = -O -I../../../../../old/head/oldv7
 # neqn, not eqn (integral.c); not in CFLAGS: make shipped sets those
 DEFS = -DNEQN
 PREFIX = /
 STRIP = strip
-LIBC = ../../../lib/libc-v1.a
+LIBC = ../../../../../old/lib/libc-v1.a
 CRT = ../../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)

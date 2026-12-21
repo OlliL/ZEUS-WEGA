@@ -14,12 +14,12 @@ CCV0 = ccv0
 CCV1 = ccv1
 CAS = cas
 LD = ld
-CFLAGS = -O -I../../head/oldv7
+CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip
-LIBC_V1 = ../../lib/libc-v1.a
-LIBC_V4 = ../../lib/libc-v4.a
-LIBC_V12 = ../../lib/libc-v12.a
+LIBC_V1 = ../../../../old/lib/libc-v1.a
+LIBC_V4 = ../../../../old/lib/libc-v4.a
+LIBC_V12 = ../../../../old/lib/libc-v12.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)

@@ -13,10 +13,10 @@ CC = ccv0p
 CAS = cas
 LD = ld
 YACC = yacc
-CFLAGS = -O -I../../../../../head/oldv7
+CFLAGS = -O -I../../../../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../../lib/libc-v7.a
+LIBC = ../../../../../../../old/lib/libc-v7.a
 CRT = ../../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -130,7 +130,7 @@ scparse: $(SEG_OBJS) ../../crt0.o
 # obj targets
 ###################
 
-$(NONSEG_OBJS): ../../mfile1 ../../../mip/manifest ../../../z8000/macdefs ../../../../../head/oldv7/stdio.h
+$(NONSEG_OBJS): ../../mfile1 ../../../mip/manifest ../../../z8000/macdefs ../../../../../../../old/head/oldv7/stdio.h
 
 cgram1.c: ../../cgram1.y
 	$(YACC) ../../cgram1.y

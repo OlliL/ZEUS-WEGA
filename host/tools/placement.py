@@ -170,7 +170,7 @@ def old_tree():
     return _OLD
 
 
-def relink_text(text, old, new, side, include_only):
+def relink_text(text, old, new, side, include_only, mapf=None):
     """the relative paths of TEXT (a file once at OLD, now at NEW) turned to the new places of what they name. A Makefile
     may run below its directory (build/X, cd old; make -f ../Makefile): the depth K (0 to 3 levels below) is the first
     at which the path names something of the old tree (a file or a directory, else the directory of a product)"""
@@ -186,7 +186,7 @@ def relink_text(text, old, new, side, include_only):
             for k in range(4):
                 tgt = os.path.normpath(os.path.join(od, *(['x'] * k), ref))
                 if tgt.startswith('src') and ((tgt in tree) if want == 'self' else (os.path.dirname(tgt) in tree)):
-                    r = os.path.relpath(map_old(tgt, side), os.path.join(nd, *(['x'] * k)))
+                    r = os.path.relpath((mapf or map_old)(tgt, side), os.path.join(nd, *(['x'] * k)))
                     if ref.endswith('/') and not r.endswith('/'):
                         r += '/'
                     cands.append(r)

@@ -30,8 +30,8 @@ HCC="clang $SAN -g -O1 -fno-omit-frame-pointer"
 rm -rf $T
 mkdir -p $T/WEGA
 # a copy of the files git knows (as checkall.sh): the corpora take their inputs from it, the same as in checkall
-(cd $REPO && git ls-files -co --exclude-standard -- src host compare | tar cf - -T - 2>/dev/null) | (cd $T/WEGA && tar xf -)
-(cd $T/WEGA && find src host compare -type f | sort) > $T/WEGA/.files
+(cd $REPO && git ls-files -co --exclude-standard -- src old host compare | tar cf - -T - 2>/dev/null) | (cd $T/WEGA && tar xf -)
+(cd $T/WEGA && find src old host compare -type f | sort) > $T/WEGA/.files
 W=$T/WEGA/host
 : > $T/build.log
 make -C $W/z8k-emu >> $T/build.log 2>&1 || { echo "sanitize: the emulator does not build (see $T/build.log)"; exit 1; }

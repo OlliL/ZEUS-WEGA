@@ -55,7 +55,7 @@ Every list below is computed from the sources at the start of each run; a run on
    as "defined, not used". A switch whose removal does not build (it needs another one: `OLD_D2V` without `OLD_D2R`) is
    listed as "does not build alone", with the error line.
 4. **The programs and libraries of a version.** From the Makefiles, as `coverage.py` reads them (the rule of the object,
-   `$(CCV1R)` ..., the `.c.o` rule, also `src/common/lib/oldlibc/*/Makefile` and its libraries `libc-vN.a`, `src/common/cmd/*/Makefile`
+   `$(CCV1R)` ..., the `.c.o` rule, also `old/lib/oldlibc/*/Makefile` and its libraries `libc-vN.a`, `src/common/cmd/*/Makefile`
    of the programs with their own directory); the shared function, not a copy. Only what `checkall` says is exact or
    partial.
 

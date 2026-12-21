@@ -1,0 +1,477 @@
+/*
+ * common.2.4: the unit common 2.4 (its SCCS line below), in the original in gopt (comm2.c 1.1); the text of
+ * common.2.5 (cparse and codgen), so that a diff of the two shows what the version changes. gopt takes most of what
+ * 2.5 has for codgen only (PASS3 there); its declarations beyond mfile2.h are in comm2.c.
+ */
+static char sccsid2[] = "@[$]common\t2.4  03/04/83 15:24:28 Copr. 1981 87wega3.2.";
+
+# ifndef EXIT
+# define EXIT exit
+# endif
+
+int nerrors = 0;  /* number of errors */
+static NODE nodinit;	/* talloc gives a node cleared with it */
+
+uerror( s, a ) char *s; { /* nonfatal error message */
+	/* the routine where is different for pass 1 and pass 2;
+	/*  it tells where the error took place */
+
+	++nerrors;
+	where('u');
+	fprintf( stderr, s, a );
+	fprintf( stderr, "\n" );
+	if( nerrors > 30 ) cerror( "too many errors");
+	}
+
+	/* VARARGS1 */
+cerror( s, a, b, c ) char *s; { /* compiler error: die */
+	where('c');
+	if( nerrors && nerrors <= 30 ){ /* give the compiler the benefit of the doubt */
+		fprintf( stderr, "cannot recover from earlier errors\n" );
+		}
+	else {
+		fprintf( stderr, "compiler error: " );
+		fprintf( stderr, s, a, b, c );
+		putc( '\n', stderr );
+		}
+	dexit( 64 );
+	}
+
+	/* VARARGS1 */
+werror( s, a, b ) char *s; {  /* warning */
+	where('w');
+	fprintf( stderr, "warning: " );
+	fprintf( stderr, s, a, b );
+	fprintf( stderr, "\n" );
+	}
+
+tinit(){ /* initialize expression tree search */
+
+	NODE *p;
+
+	for( p=node; p<= &node[TREESZ-1]; ++p ) p->in.op = FREE;
+	lastfree = node;
+
+	}
+
+# define TNEXT(p) (p== &node[TREESZ-1]?node:p+1)
+
+NODE *
+talloc(){
+	NODE *p, *q;
+	int x;
+
+	q = lastfree;
+	for( p = TNEXT(q); p!=q; p= TNEXT(p))
+		if( p->in.op ==FREE ){
+			*p = nodinit;
+			return(lastfree=p);
+			}
+	q = lastfree;
+	for( p = TNEXT(q); p!=q; p= TNEXT(p))
+		printf( "talloc: opcode = %d\n", p->in.op );
+
+	cerror( "out of tree space; simplify expression");
+	/* NOTREACHED */
+	}
+
+tcheck(){ /* ensure that all nodes have been freed */
+
+	NODE *p;
+
+	if( !nerrors )
+		for( p=node; p<= &node[TREESZ-1]; ++p )
+			if( p->in.op != FREE ) cerror( "wasted space: %%%x(%d)", p, p->in.op );
+	tinit();
+	}
+tfree( p )  NODE *p; {
+	/* free the tree p */
+	extern tfree1();
+
+	if( p->in.op != FREE ) walkf( p, tfree1 );
+
+	}
+
+tfree1(p)  NODE *p; {
+	if( p == 0 ) cerror( " freeing blank tree!");
+	else p->in.op = FREE;
+	}
+
+fwalk( t, f, down ) register NODE *t; int (*f)(); {
+
+	int down1, down2;
+
+	more:
+	down1 = down2 = 0;
+
+	(*f)( t, down, &down1, &down2 );
+
+	switch( optype( t->in.op ) ){
+
+	case BITYPE:
+		fwalk( t->in.left, f, down1 );
+		t = t->in.right;
+		down = down2;
+		goto more;
+
+	case UTYPE:
+		t = t->in.left;
+		down = down1;
+		goto more;
+
+		}
+	}
+
+walkf( t, f ) register NODE *t;  int (*f)(); {
+	register opty;
+
+	if( t == 0 ) return;
+	opty = optype(t->in.op);
+
+	if( opty != LTYPE ) walkf( t->in.left, f );
+	if( opty == BITYPE ) walkf( t->in.right, f );
+	(*f)( t );
+	}
+
+
+
+
+struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
+
+	NAME, "NAME", LTYPE,
+	STRING, "STRING", LTYPE,
+	REG, "REG", LTYPE,
+	OREG, "OREG", LTYPE,
+	ICON, "ICON", LTYPE,
+	FCON, "FCON", LTYPE,
+	CCODES, "CCODES", LTYPE,
+	UNARY MINUS, "U-", UTYPE,
+	UNARY MUL, "U*", UTYPE,
+	UNARY AND, "U&", UTYPE,
+	UNARY CALL, "UCALL", UTYPE|CALLFLG,
+	UNARY FORTCALL, "UFCALL", UTYPE|CALLFLG,
+	NOT, "\"!\"", UTYPE|LOGFLG,
+	COMPL, "\"~\"", UTYPE,
+	RET, "RET", UTYPE,
+	INIT, "INIT", UTYPE,
+	SCONV, "SCONV", UTYPE,
+	PCONV, "PCONV", UTYPE,
+	PLUS, "\"+\"", BITYPE|SIMPFLG|COMMFLG|LTYFLG|FLOFLG,
+	ASG PLUS, "\"+=\"", BITYPE|SIMPFLG|COMMFLG|LTYFLG|FLOFLG|ASGFLG|ASGOPFLG,
+	MINUS, "\"-\"", BITYPE|SIMPFLG|LTYFLG|FLOFLG,
+	ASG MINUS, "\"-=\"", BITYPE|SIMPFLG|LTYFLG|FLOFLG|ASGFLG|ASGOPFLG,
+	MUL, "\"*\"", BITYPE|FLOFLG|MULFLG,
+	ASG MUL, "\"*=\"", BITYPE|FLOFLG|MULFLG|ASGFLG|ASGOPFLG,
+	AND, "\"&\"", BITYPE|SIMPFLG|COMMFLG|BITFLG,
+	ASG AND, "\"&=\"", BITYPE|SIMPFLG|COMMFLG|ASGFLG|ASGOPFLG|BITFLG,
+	QUEST, "\"?\"", BITYPE,
+	COLON, "\":\"", BITYPE,
+	ANDAND, "\"&&\"", BITYPE|LOGFLG,
+	OROR, "\"||\"", BITYPE|LOGFLG,
+	CM, "\",\"", BITYPE,
+	COMOP, "\",OP\"", BITYPE,
+	ASSIGN, "\"=\"", BITYPE|ASGFLG,
+	DIV, "\"/\"", BITYPE|DIVFLG|FLOFLG|MULFLG,
+	ASG DIV, "\"/=\"", BITYPE|DIVFLG|FLOFLG|MULFLG|ASGFLG|ASGOPFLG,
+	MOD, "\"%\"", BITYPE|DIVFLG|MULFLG,
+	ASG MOD, "\"%=\"", BITYPE|DIVFLG|MULFLG|ASGFLG|ASGOPFLG,
+	LS, "\"<<\"", BITYPE|SHFFLG,
+	ASG LS, "\"<<=\"", BITYPE|SHFFLG|ASGFLG|ASGOPFLG,
+	RS, "\">>\"", BITYPE|SHFFLG,
+	ASG RS, "\">>=\"", BITYPE|SHFFLG|ASGFLG|ASGOPFLG,
+	OR, "\"|\"", BITYPE|SIMPFLG|COMMFLG|BITFLG,
+	ASG OR, "\"|=\"", BITYPE|SIMPFLG|COMMFLG|ASGFLG|ASGOPFLG|BITFLG,
+	ER, "\"^\"", BITYPE|SIMPFLG|COMMFLG|BITFLG,
+	ASG ER, "\"^=\"", BITYPE|SIMPFLG|COMMFLG|ASGFLG|ASGOPFLG|BITFLG,
+	INCR, "\"++\"", BITYPE|ASGFLG,
+	DECR, "\"--\"", BITYPE|ASGFLG,
+	STREF, "\"->\"", BITYPE,
+	CALL, "CALL", BITYPE|CALLFLG,
+	FORTCALL, "FCALL", BITYPE|CALLFLG,
+	EQ, "\"==\"", BITYPE|LOGFLG,
+	NE, "\"!=\"", BITYPE|LOGFLG,
+	LE, "\"<=\"", BITYPE|LOGFLG,
+	LT, "\"<\"", BITYPE|LOGFLG,
+	GE, "\">=\"", BITYPE|LOGFLG,
+	GT, "\">\"", BITYPE|LOGFLG,
+	UGT, "UGT", BITYPE|LOGFLG,
+	UGE, "UGE", BITYPE|LOGFLG,
+	ULT, "ULT", BITYPE|LOGFLG,
+	ULE, "ULE", BITYPE|LOGFLG,
+	FEQ, "FEQ", BITYPE|LOGFLG,
+	FNE, "FNE", BITYPE|LOGFLG,
+	FLE, "FLE", BITYPE|LOGFLG,
+	FLT, "FLT", BITYPE|LOGFLG,
+	FGE, "FGE", BITYPE|LOGFLG,
+	FGT, "FGT", BITYPE|LOGFLG,
+	TYPE, "TYPE", LTYPE,
+	LB, "\"[\"", BITYPE,
+	CBRANCH, "CBRANCH", BITYPE,
+	FLD, "FLD", BITYPE,
+	PMCONV, "PMCONV", BITYPE,
+	PVCONV, "PVCONV", BITYPE,
+	RETURN, "RETURN", BITYPE|ASGFLG|ASGOPFLG,
+	CAST, "CAST", BITYPE|ASGFLG|ASGOPFLG,
+	GOTO, "GOTO", UTYPE,
+	STASG, "STASG", BITYPE|ASGFLG,
+	STARG, "STARG", UTYPE,
+	STCALL, "STCALL", BITYPE|CALLFLG,
+	UNARY STCALL, "USTCALL", UTYPE|CALLFLG,
+	PROC, "PROC", BITYPE,
+	UPROC, "UPROC", UTYPE,
+	SUBSR, "SUBSR", BITYPE,
+	TEMP, "TEMP", LTYPE,
+	SWTCH, "SWTCH", BITYPE,
+	DESC, "DESC", LTYPE,
+	SEARCH, "SEARCH", BITYPE,
+	TMPS, "TMPS", LTYPE,
+	LAB, "LAB", LTYPE,
+	FREE, "FREE", LTYPE,
+
+-1,	0
+};
+
+
+mkdope(){
+	register struct dopest *q;
+
+	for( q = indope; q->dopeop >= 0; ++q ){
+		dope[q->dopeop] = q->dopeval;
+		opst[q->dopeop] = q->opst;
+		}
+	}
+
+tprint( t, fp )  TWORD t; FILE *fp; { /* output a nice description of the type of t */
+
+	static char * tnames[] = {
+		"undef", "farg", "char", "short", "int", "long", "float", "double", "strty", "unionty", "enumty", "moety",
+		"uchar", "ushort", "unsigned", "ulong", "?", "?"
+		};
+
+	for(;; t = DECREF(t) ){
+
+		if( ISPTR(t) ) fprintf( fp, "PTR " );
+		else if( ISFTN(t) ) fprintf( fp, "FTN " );
+		else if( ISARY(t) ) fprintf( fp, "ARY " );
+		else {
+			if( t > 17 ) t = 17;
+			fprintf( fp, tnames[t] );
+			return;
+			}
+		}
+	}
+
+
+char *rnames[] = {	/* the names of the registers (WEGA: in the data, not used by pass 1) */
+#ifdef SEG
+	"r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "sp", "fp",
+#else
+	"r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "fp",
+#endif
+	"f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7",
+	};
+
+bsize( t ) register t; { /* the size of a scalar type in bits */
+	switch( t ){
+	case CHAR:
+	case UCHAR:
+		return( SZCHAR );
+	case INT:
+	case UNSIGNED:
+		return( SZINT );
+	case LONG:
+	case FLOAT:
+	case ULONG:
+		return( SZLONG );
+	case DOUBLE:
+		return( SZDOUBLE );
+		}
+	if( ISPTR(t) ) return( SZPOINT );
+	cerror( "illegal bsize type: %%%0.2x\n", t );
+	}
+
+szty( t ) TWORD t; { /* the size of a scalar type in words */
+	switch( t ){
+	case LONG:
+	case FLOAT:
+	case ULONG:
+		return( SZLONG/SZINT );
+	case DOUBLE:
+		return( SZDOUBLE/SZINT );
+		}
+	if( ISPTR(t) ) return( SZPOINT/SZINT );
+	return( 1 );
+	}
+
+argsize( p ) register NODE *p; { /* the size of an argument in words */
+	int t;
+
+	if( p->in.op == STARG ) return( p->stn.stsize / 2 );
+	if( p->in.op == NAME && p->in.type == STRTY ) return( p->in.sname->ssize / 16 );
+	t = szty( p->in.type == FLOAT ? DOUBLE : p->in.type );
+	return( t );
+	}
+
+where(c){ /* print the location of an error */
+	fprintf( stderr, "%s:%d: ", ftitle, lineno );
+	}
+
+tbytes( t ) TWORD t; { /* the size of a scalar type in bytes, at most 4 */
+	switch( t ){
+	case LONG:
+	case ULONG:
+		return( SZLONG/SZCHAR );
+	case CHAR:
+	case UCHAR:
+		return( 1 );
+		}
+	if( ISPTR(t) ) return( SZPOINT/SZCHAR );
+	return( SZINT/SZCHAR );
+	}
+
+	/* mapping relationals when the sides are reversed (not used in gopt) */
+static int revrel[] ={ EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
+
+dexit( v ){
+	fflush( stdout );
+	exit( v );
+	}
+
+branch( n ) register n; { /* the jump to label n */
+	printf( "\tjpr\tL%d\n", n );
+	}
+
+ncopy( q, p ) register NODE *q, *p; {
+	/* copy the contents of p into q, without any feeling for
+	   the contents */
+	register i;
+
+	*q = *p;
+	}
+
+NODE *
+tcopy( p ) register NODE *p; {
+	/* make a fresh copy of p */
+
+	register NODE *q;
+	register r;
+
+	ncopy( q=talloc(), p );
+	r = p->tn.rval;
+
+	switch( optype(q->in.op) ){
+
+	case BITYPE:
+		q->in.right = tcopy(p->in.right);
+	case UTYPE:
+		q->in.left = tcopy(p->in.left);
+		}
+
+	return(q);
+	}
+
+ispow2( c ) register CONSZ c; {
+	register i;
+	if( c <= 0 || (c&(c-1)) ) return(-1);
+	for( i=0; c>1; ++i ) c >>= 1;
+	return(i);
+	}
+
+nncon( p ) register NODE *p; {
+	/* is p a constant without a name */
+	return( p->in.op == ICON && p->in.sname == 0 && p->tn.rval >= 0 );
+	}
+
+
+/* the areas of the tables: each has a segment of its own (area 1 may move to another one) */
+#define NAREA	11
+#define STEP	2000
+#define SEGMASK	0x7f000000L
+static char *arlim[NAREA] = { 0 };	/* end of the memory of the area */
+static char *arptr[NAREA] = { 0 };	/* the next free byte */
+
+/* n bytes of the area a, cleared; the memory grows by at least STEP bytes (names taballoc, tabfree, tabavail guessed) */
+char *
+taballoc(n, a)
+	register int n;
+	int a;
+{
+	int m, seg;
+	register char *p;
+	int *q;
+
+	if (arptr[a] == 0) {
+		arptr[a] = mkseg(0, STEP);
+		arlim[a] = arptr[a] + STEP;
+	}
+	n++;
+	n &= ~1;
+	if (arptr[a] + n >= arlim[a]) {
+		if (n > STEP)
+			m = n;
+		else
+			m = STEP;
+		seg = ((long)arptr[a] >> 24) & 0x7f;
+		if ((long)ssgbrk(seg, m) == -1L) {
+			if (a != 1)
+				cerror("C Optimizer: out of space\n");
+			arptr[a] = arlim[a] = mkseg(0, m);
+			if ((long)arptr[a] == -1L)
+				cerror("C Optimizer: out of space\n");
+		}
+		arlim[a] += m;
+	}
+	p = arptr[a];
+	arptr[a] += n;
+	if (arptr[a] > arhigh[a])
+		arhigh[a] = arptr[a];
+	for (q = (int *)p; q < (int *)arptr[a]; q++)
+		*q = 0;
+	return p;
+}
+
+/* give the memory of the area a back down to p (0: to the start of its segment) */
+void
+tabfree(a, p)
+	int a;
+	char *p;
+{
+	int s1, s2;
+
+	s1 = ((long)arptr[a] >> 24) & 0x7f;
+	s2 = ((long)p >> 24) & 0x7f;
+	if (p == 0)
+		p = (char *)((long)arptr[a] & SEGMASK);
+	else if (s1 != s2) {
+		if (a != 1)
+			cerror("deallocation error in table area %d\n", a);
+		else {
+			if (qflag)
+				printf("// sgbrk(%X)\n", (long)arptr[a] & SEGMASK);
+			sgbrk((long)arptr[a] & SEGMASK);
+			if (qflag)
+				printf("// sgbrk(%X)\n", p);
+			sgbrk(p);
+			arlim[a] = p;
+		}
+	}
+	arptr[a] = p;
+}
+
+/* is there room for n bytes in the area a (it is allocated and given back) */
+int
+tabavail(n, a)
+	int n, a;
+{
+	char *p, *q;
+	int r;
+
+	p = taballoc(0, a);
+	q = taballoc(n, a);
+	if (q == (char *)0x7F00FFFFL)
+		r = 0;
+	else
+		r = 1;
+	tabfree(a, p);
+	return r;
+}

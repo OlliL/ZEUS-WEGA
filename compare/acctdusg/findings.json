@@ -176,7 +176,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "libc: fgets 0_3 (src/common/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10.",
+   "note": "libc: fgets 0_3 (old/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10.",
    "symptoms": [
     "S-LIB-MEMBER"
    ]

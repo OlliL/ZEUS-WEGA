@@ -21,7 +21,7 @@ mkdir -p $WORK; cd $WORK
 rm -rf src; mkdir -p src/common/cmd/cc src/common/head src/common/lib
 cp -r $WEGA/src/common/cmd/cc/cparse src/common/cmd/cc/cparse_x; rm -rf src/common/cmd/cc/cparse_x/build; mkdir -p src/common/cmd/cc/cparse_x/build/exp
 cp -r $WEGA/src/common/cmd/cc/mip $WEGA/src/common/cmd/cc/z8000 src/common/cmd/cc/
-cp -r $WEGA/src/common/head/oldv7 src/common/head/; cp $WEGA/src/common/lib/libc-v7.a src/common/lib/
+cp -r $WEGA/old/head/oldv7 src/common/head/; cp $WEGA/old/lib/libc-v7.a src/common/lib/
 (cd src/common/cmd/cc/cparse_x && patch -s -p1 < $HERE/cparse_x.diff)
 [ -f src/common/cmd/cc/cparse_x/crt0.o ] || cp $WEGA/src/common/cmd/cc/cparse/crt0.o src/common/cmd/cc/cparse_x/
 (cd src/common/cmd/cc/cparse_x/build/exp && PATH=$WBIN:$PATH make -f ../../Makefile cparse CFLAGS="-O -I../../../../../head/oldv7" >/dev/null)

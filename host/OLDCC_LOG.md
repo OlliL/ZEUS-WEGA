@@ -819,7 +819,7 @@ TODO.md when this log was started.
 - rmove, step 15: the LD case that becomes CLR goes to do_clr (one singop less, as the original): rmove 410, content 8, popt 735.
   popt corpus 816/816; cparse model 173.
 - rmove: what is left is layout (jump forms, the two "#0" of clr_cc whose order depends on the branch order); the source work on rmove is done for now.
-- cparse: libcbss.s replaced by an old data member (src/common/lib/oldlibc/data/0_1.c: _sobuf declared before _sibuf): the shipped data.o defines both commons and is their first mention in the link; with the old order the bss of the model is as before (__sobuf 0xb4f4, __sibuf 0xb6f4), cparse model 173.
+- cparse: libcbss.s replaced by an old data member (old/lib/oldlibc/data/0_1.c: _sobuf declared before _sibuf): the shipped data.o defines both commons and is their first mention in the link; with the old order the bss of the model is as before (__sobuf 0xb4f4, __sibuf 0xb6f4), cparse model 173.
 - popt: bss.s replaced by a list of the globals as definitions at the end of z2.h in the original bss order (every module includes it; z20.o, linked first, gives the order): the bss map of the model is the same symbol by symbol; popt model 56, cparse 173.
 
 ## 2026-11-02
@@ -1219,9 +1219,9 @@ mv and rm byte-identical (2026-11-04). Own code exact with ccv1 and the stdio.h 
 - cas: `sccvc` in the tree (2026-11-09): `OLD_VC` in codgen `oldcc.h`, `OLD_D6C` and `OLD_D6D` in scparse, the shipped spopt; `src/common/cmd/cas/Makefile` uses it for `build/cas`, `old/cas` by scc. `checkall`: ALL OK, corpus of cas 657 of 657, `bin/cas` still open. `compare/cas/check.sh` measures with `sccvc` from OLDROOT: 52 same, 13 close, 90 open (with scc 28, 7, 120).
 - cas: `OLD_D13` (2026-11-09): the bit 31 is written by the assembler, not by the compiler: `assemble.c` calls `genlop` for a long immediate with flag 0, the old one (measured by the model) with 1. Model of cas 16 to 24 equal, 5808 to 5420 lines; masked unchanged 47. `/lib/vc/cas` in the tree, `sccvc` runs it.
 - cas: source (2026-11-09): `done` and `sigdone` belong to `main.c` (their strings lie in the data of main, `done.c` had no SCCS id); the abort for syntax errors stands behind the rest of `main` (`if (synerr == 0 && semerr == 0) { ... } else ...`, by the order of the strings). 5420 to 5412 lines. `make shipped` builds cas with the system scc again (`SCC=scc` in `src/common/cmd/Makefile`): between the introduction of sccvc and this commit the corpus of `cas [wega]` tested the build of sccvc.
-- cas: the 46 bytes between data and bss (2026-11-09): the model links the shipped slibc; own modules equal in data size. Library part of /bin/cas: of 57 functions of the model behind the own code 28 are found unchanged (instructions, addresses masked), 29 not, among them `printf`, `doprnt`, `malloc`, `filbuf`, `flsbuf`, `fread`, `perror`, `cerror`; the shipped `malloc` has an SCCS string that /bin/cas lacks. As for sld (`src/common/lib/oldslibc`, `host/tools/oldslibc_cut.py`) the members would be cut as assembler sources; the boundaries of the 29 are only approximate so far.
+- cas: the 46 bytes between data and bss (2026-11-09): the model links the shipped slibc; own modules equal in data size. Library part of /bin/cas: of 57 functions of the model behind the own code 28 are found unchanged (instructions, addresses masked), 29 not, among them `printf`, `doprnt`, `malloc`, `filbuf`, `flsbuf`, `fread`, `perror`, `cerror`; the shipped `malloc` has an SCCS string that /bin/cas lacks. As for sld (`old/lib/oldslibc`, `host/tools/oldslibc_cut.py`) the members would be cut as assembler sources; the boundaries of the 29 are only approximate so far.
 - cas: the library part against the shipped slibc, by member (2026-11-09; /bin/cas 0x9694..0xb624, words without relocation compared). Equal to the member, to be taken from /lib/slibc.a: freopen 9694, fopen 9938, ungetc a61a, __callex abc8, cuexit abd0, decimal adbe, isatty b276, stty b326, strcmp b356, access .. cerror b446..b624 (access tolower chmod close creat getpid ioctl lseek mkseg open read ssgbrk signal umask unlink write cerror). Not equal, to be cut: fseek 96ce-982e, rdwr 982e-9938, printf from 995c (`_fprintf` 99f0, `_sprintf` 9a74), doprnt up to a61a (their boundary open; 6 bytes more than the printf and doprnt of sld together), filbuf a68c-a7a0 (one word differs), flsbuf a7a0-a9dc, endopen a9dc-ab9a, findiop ab9a-abc8, perror abdc-aca6, cnvt aca6-adbe (frame size), length ae5c-ae8a, malloc ae8a-b276, mktemp b29c-b326, strcpy b39a-b3cc, strncpy b3cc-b422, strlen b422-b446 (these three: only the frame size). `stfl` and `fltioc` of the shipped library are not in /bin/cas. Names from the call sites of the own code: `_fseek` 96ce, `_fread` 982e, `_fwrite` 98b2, `_printf` 995c, `_fprintf` 99f0, `_sprintf` 9a74, `__filbuf` a68c, `__flsbuf` a7a0, `_perror` abdc, `_calloc` ae8a. Still to do for the cut: the other entry names, and the data the cut members use (shared data such as `__iob` must stay one object, so the method of `libc_data_seg.py`, private copies of the words, does not fit without a check).
-- cas: `slibc-v11` (2026-11-09): the 16 members that differ from the shipped slibc are cut from /bin/cas as `src/common/lib/oldslibc/NAME/0_2.s` by `host/tools/oldslibc_cas.py` (text and data verified against /bin/cas, relocated words masked); `slibc-v11.a` takes the other members from /lib/slibc.a, the order is that of /bin/cas. Compared with libc-v1 to v10 by skeleton (calls, jumps, small constants) no version fits throughout, so a new number (segmented against nonsegmented code: a weak measure). Link: `build/cas` and the model use it, `old/cas`, `vc/cas` and `make shipped` the system slibc. Model: data 38360, bss 12328 as the original, 43 equal, 47 masked, 5012 lines.
+- cas: `slibc-v11` (2026-11-09): the 16 members that differ from the shipped slibc are cut from /bin/cas as `old/lib/oldslibc/NAME/0_2.s` by `host/tools/oldslibc_cas.py` (text and data verified against /bin/cas, relocated words masked); `slibc-v11.a` takes the other members from /lib/slibc.a, the order is that of /bin/cas. Compared with libc-v1 to v10 by skeleton (calls, jumps, small constants) no version fits throughout, so a new number (segmented against nonsegmented code: a weak measure). Link: `build/cas` and the model use it, `old/cas`, `vc/cas` and `make shipped` the system slibc. Model: data 38360, bss 12328 as the original, 43 equal, 47 masked, 5012 lines.
 - cas: `sccvc` runs `/lib/old/cas` (2026-11-09): the assembler of sccvc needs `OLD_CAS` too (text 46848 and the whole file 89048 bytes as the original, differing bytes 75330 to 47867), so only `OLD_D13` was left between it and old/cas. `OLD_D13` acts only with `segmode`, v0 and v0p are nonsegmented: one old/cas with both; `host/cas` (own port of `assemble.c`) got the switch for casold. Remaining switches added to `OLD_VC` one by one: `OLD_D2Q` -33 lines, `OLD_D3KC`, `OLD_D2U` less, the others none or worse. Each of the 14 removed makes it worse. Model: 43 equal, 47 masked, 4900 lines. One `make oldroot` stopped at the link of `build/nonsegv1q/codgen` (error 4); the next run with no change there passed: a failure of the parallel build, cause not found.
 - cas: `OLD_D2Q` and `OLD_D2U` added to `OLD_VC` (2026-11-09): 45 equal, 49 masked, 4855 lines. Of the lines 1593 are an artefact (`yyparse` is missing in findings.json, `synrecover` runs into it). Open: in `exprreloc` and others sccvc takes rr0 for an address and computes it (`ldl rr0,rr6; inc r1,#6; ldl rr4,rr0; ldb rl2,@rr4`), the original `ldl rr2,rr6; ldb rl2,rr2(#6)`; rr0 is no base register. Moving rr0 back in the pair order is worse (5036, 5061 lines against 4900). `OLDCC_SWITCHES.md` regenerated by `oldcc.sh matrix`.
 - `oldcc.sh matrix` (2026-11-09): `switchmatrix.py` removed a switch at its first `#define` in `oldcc.h`; since `OLD_VC` stands in front of the v0 blocks that was the wrong one, and the switches of `OLD_VC` showed no witnesses. It now removes the define only in the blocks of `OLD_V0P` and `OLD_V0`. After the correction the table is unchanged in all 48 rows but for the measuring commit (e5487b63). The model of cpp needs `cpy.c` and `crt0.o` of `src/common/cmd/cpp` (make them after `make -C host oldroot`, whose `clean` removes them).
@@ -1545,7 +1545,7 @@ mv and rm byte-identical (2026-11-04). Own code exact with ccv1 and the stdio.h 
 
 ## 2026-11-19 clist (/lib/clist, increment 150)
 
-- Dating: D1 tight, no SCCS line (OLDCC_DATES.md). ccv0p and ccv0 -O with src/common/head/oldv7 give the same bytes for clist.c
+- Dating: D1 tight, no SCCS line (OLDCC_DATES.md). ccv0p and ccv0 -O with old/head/oldv7 give the same bytes for clist.c
   and for fputs.c of libc; v1, v1r, v1q differ (fputs: 78/82 bytes against 74). Taken: v0p, as cpp (the same libc).
 - The libc is libc-v2 of cpp with three more members in its order (fputs/0_1 new: libc's fputs.c by ccv0p; filbuf/0_3,
   atoi/0_1) and data/0_1 instead of the shipped data.o: data/0_1 names __sobuf before __sibuf, which gives the bss order
@@ -1562,10 +1562,10 @@ mv and rm byte-identical (2026-11-04). Own code exact with ccv1 and the stdio.h 
   A scan of all original functions: no global pointer is used from its register after a store at offset 0 through it
   (24 uses are inside one getc/putc expression). New switch `OLD_D2K` in the OLD_VC block: matrix vc +0 on cas, real cas
   build byte-identical; gopt fnc.py 233 -> 237 OK of 322, nothing lost.
-- The vc matrix model of cas compiled with the shipped stdio.h since the headers moved to src/common/head/oldv7 (baseline showed
+- The vc matrix model of cas compiled with the shipped stdio.h since the headers moved to old/head/oldv7 (baseline showed
   4 differing functions: getch, main, lstline, lstrest): compare/cas/progcfg.py model_prepare copies the old stdio.h;
   switchmatrix.py links src/common/head into its work tree. The old libc archives src/common/lib/libc-v*.a were incomplete (a parallel
-  make had archived them before the libc objects existed): rebuilt by a plain make in src/common/lib/oldlibc and oldslibc.
+  make had archived them before the libc objects existed): rebuilt by a plain make in old/lib/oldlibc and oldslibc.
 - gopt, vc `OLD_D3JL`: canopt, denorm (DIFF 2 each) differ by the entry store `ldl 0(r15),rr6` that the original leaves out
   (its frame slot is reserved). The store comes from d3jmark (OLD_D3J: a pair parameter restored at a label behind a jump);
   restricted to longs (not pointers) for vc: canopt, denorm, islive exact (masked), nothing lost; matrix vc +0 on cas.
@@ -1682,9 +1682,9 @@ mv and rm byte-identical (2026-11-04). Own code exact with ccv1 and the stdio.h 
   now (code 48640 against 48896; earlier 179 of 179): to be looked at apart from this (the models needed cgram1.c, cpy.c
   and crt0.o of cpp in the source directories, made there by hand).
 - The v0p models were void since 2026-11-15 (found 2026-11-21): d12model copies the headers beside the sources, and the
-  stdio.h of the old programs moved to src/common/head/oldv7 (5ddcc5d4), so the models took the guest's stdio.h (getc, putc as
+  stdio.h of the old programs moved to old/head/oldv7 (5ddcc5d4), so the models took the guest's stdio.h (getc, putc as
   calls: cparse 164 of 179, codgen 191 of 209, popt 71 of 73, cpp 23 of 26). The shipped builds were not touched (their
-  Makefiles have the -I). d12model now copies src/common/head/oldv7/stdio.h when the Makefile names head/oldv7: cparse 179,
+  Makefiles have the -I). d12model now copies old/head/oldv7/stdio.h when the Makefile names head/oldv7: cparse 179,
   scparse 179, codgen 209, scodgen 210, popt 73, spopt 73, cpp 26, all strictly equal. The OLD_D2NP-under-v0 measurement
   above was made with the void models and is to be repeated.
 - `OLD_D2NP` folded into `OLD_D2N` (2026-11-21, owner: just do it and verify by checkall): OLD_D2N now also forgets a
@@ -3063,7 +3063,7 @@ variable, left a REG: `rfree` of the left register. Result: lint1 0 differing by
 
 ### 2026-12-04 ex2.13recover: libc-v18
 Owner's order after the analysis of ex (host/recon/libcplace.py): ex cannot leave libc-v11 (libc-v1: ex links toupper 0_1, which holds tolower too, while atrun and spell
-link tolower 0_2 alone: `_tolower` multiply defined; six v1 users have `cuexit < getenv`, ex the other way). A new libc-v18 (src/common/lib/oldlibc/Makefile, LIBv18): the members of the
+link tolower 0_2 alone: `_tolower` multiply defined; six v1 users have `cuexit < getenv`, ex the other way). A new libc-v18 (old/lib/oldlibc/Makefile, LIBv18): the members of the
 original's libc part, `cuexit < ctime 0_2 < getenv`; qsort 0_4 (qsort 0_1.c by ccv0 -O; 0_2 and 0_3 by ccv0p reload the parameters in qsort, 0_1 by ccv1 differs in 10 blocks).
 Result: the libc part of ex2.13recover is identical; 4 instruction blocks of the own code (ccv0p -O) differ (`eq(argv[1], "-r")`, an index form, `sub`/`add` of #1D18). ex and ex2.13preserve unchanged.
 
@@ -3114,7 +3114,7 @@ in checkall.sh. A stopgap: no source form moves pkill (log above); increment 172
 
 - /usr/bin/yacc (y1.c .. y4.c 06/03/83, scrt0 07/21/83): sccv1 -O and scc -O both give the code length of the original
   (28928); the strings are packed only with sccv1 (S-COMP-VERSION). With the stdio.h of the guest 44 of 52 own
-  functions are masked equal (the getc/putc ones differ), with src/common/head/oldv7 50 of 52: setup (the registers r6/r7
+  functions are masked equal (the getc/putc ones differ), with old/head/oldv7 50 of 52: setup (the registers r6/r7
   against r2/r6 after `mult rr6` in an && test) and hideprod (rr2/r4 against rr4/r2) stay. Tried in setup without
   effect: `ntypes && (!(..) && ..)`, `(ntypes && !(..)) && ..`, a nested if. Not traced; phase B (sccv1 register choice).
 - 2026-12-05, OLD_D5A in v0 too (owner): /usr/bin/paste (System III paste.c, ccv0, oldv7, libc-v1) had 5 bytes left in main:

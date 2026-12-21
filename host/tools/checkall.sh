@@ -92,16 +92,16 @@ snapshot() {
 	rm -rf $T/snap
 	mkdir -p $T/snap/WEGA
 	if [ -n "$PATCH" ] && [ ! -f "$PATCH" ]; then
-		(cd $REPO && git archive "$PATCH" -- src host compare) | (cd $T/snap/WEGA && tar xf -) || return 1
+		(cd $REPO && git archive "$PATCH" -- src old host compare) | (cd $T/snap/WEGA && tar xf -) || return 1
 	else
-		(cd $REPO && git ls-files -co --exclude-standard -- src host compare | tar cf - -T - 2>/dev/null) | (cd $T/snap/WEGA && tar xf -)
+		(cd $REPO && git ls-files -co --exclude-standard -- src old host compare | tar cf - -T - 2>/dev/null) | (cd $T/snap/WEGA && tar xf -)
 		if [ -n "$PATCH" ]; then
 			patch -p1 -s -d $T/snap --batch < "$PATCH" > $T/patch.log 2>&1 || return 1
 		fi
 	fi
 	# the list of the files of the snapshot: the corpora take their sources from it (host/recon/corpusc.py, tree_files), not
 	# from what the builds add (cpy.c of cpp.y, ...)
-	(cd $T/snap/WEGA && find src host compare -type f | sort) > $T/snap/WEGA/.files
+	(cd $T/snap/WEGA && find src old host compare -type f | sort) > $T/snap/WEGA/.files
 }
 
 # a copy of the snapshot in DIR/WEGA; the emulator is not rebuilt here

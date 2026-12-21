@@ -89,7 +89,7 @@
     "0x02ea",
     "0x0706"
    ],
-   "note": "System III diff3prog.c with the WEGA sccsid; ccv0 (-:a-H), the stdio.h of the time (src/common/head/oldv7: getc tests --_cnt>=0 first, *_ptr++&0377 with extsb, and); the stdio.h of the tree gives 4 bytes less.",
+   "note": "System III diff3prog.c with the WEGA sccsid; ccv0 (-:a-H), the stdio.h of the time (old/head/oldv7: getc tests --_cnt>=0 first, *_ptr++&0377 with extsb, and); the stdio.h of the tree gives 4 bytes less.",
    "symptoms": [
     "S-COMP-VERSION"
    ]

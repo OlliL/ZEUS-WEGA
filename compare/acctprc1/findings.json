@@ -160,7 +160,7 @@
    "callers": [
     "0x06e4"
    ],
-   "note": "libc: getpwuid (the shipped getpwuid.o, exact) and getpwent 0_3 (src/common/lib/oldlibc, cut from acctprc1 as .s; its names guessed after the shipped getpwent.o) in front of fltioc; libc-v10."
+   "note": "libc: getpwuid (the shipped getpwuid.o, exact) and getpwent 0_3 (old/lib/oldlibc, cut from acctprc1 as .s; its names guessed after the shipped getpwent.o) in front of fltioc; libc-v10."
   },
   "setpwent": {
    "file": "",
@@ -210,7 +210,7 @@
    "status": "libc",
    "kind": "candidate",
    "callers": [],
-   "note": "libc: fltioc 0_2 (src/common/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10.",
+   "note": "libc: fltioc 0_2 (old/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10.",
    "symptoms": [
     "S-LIB-MEMBER"
    ]
@@ -267,7 +267,7 @@
    "callers": [
     "0x07f2"
    ],
-   "note": "libc: fgets 0_3 (src/common/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10."
+   "note": "libc: fgets 0_3 (old/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10."
   }
  },
  "coverage": {

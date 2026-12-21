@@ -96,16 +96,16 @@ Measured at commit 7f6f2e15 on 30 modules (table C).
 | OLD_D1 | src/common/cmd/units/units.o | lookup | 24 |
 | OLD_D1 | src/common/cmd/units/units.o | main | 13 |
 | OLD_D1 | src/common/cmd/units/units.o | units | 11 |
-| OLD_D1 | src/common/lib/oldlibPW/regcmp/0_1.o | regcmp | 75 |
-| OLD_D1 | src/common/lib/oldlibc/atoi/0_3.o | atoi | 2 |
-| OLD_D1 | src/common/lib/oldlibc/endopen/0_1.o | endopen | 4 |
-| OLD_D1 | src/common/lib/oldlibc/endopen/0_1.o | create | 4 |
-| OLD_D1 | src/common/lib/oldlibc/fseek/0_3.o | fseek | 14 |
-| OLD_D1 | src/common/lib/oldlibc/malloc/0_1.o | free | 2 |
-| OLD_D1 | src/common/lib/oldlibc/malloc/0_1.o | malloc | 22 |
-| OLD_D1 | src/common/lib/oldlibc/malloc/0_1.o | realloc | 15 |
-| OLD_D1 | src/common/lib/oldlibc/rdwr/0_1.o | fread | 10 |
-| OLD_D1 | src/common/lib/oldlibc/rdwr/0_1.o | fwrite | 8 |
+| OLD_D1 | old/lib/oldlibPW/regcmp/0_1.o | regcmp | 75 |
+| OLD_D1 | old/lib/oldlibc/atoi/0_3.o | atoi | 2 |
+| OLD_D1 | old/lib/oldlibc/endopen/0_1.o | endopen | 4 |
+| OLD_D1 | old/lib/oldlibc/endopen/0_1.o | create | 4 |
+| OLD_D1 | old/lib/oldlibc/fseek/0_3.o | fseek | 14 |
+| OLD_D1 | old/lib/oldlibc/malloc/0_1.o | free | 2 |
+| OLD_D1 | old/lib/oldlibc/malloc/0_1.o | malloc | 22 |
+| OLD_D1 | old/lib/oldlibc/malloc/0_1.o | realloc | 15 |
+| OLD_D1 | old/lib/oldlibc/rdwr/0_1.o | fread | 10 |
+| OLD_D1 | old/lib/oldlibc/rdwr/0_1.o | fwrite | 8 |
 | OLD_D12 | src/common/cmd/acct/lib/o1/devtolin.o | (data) | 4 |
 | OLD_D12 | src/common/cmd/acct/lib/o1/pnpsplit2.o | (data) | 46 |
 | OLD_D12 | src/common/cmd/acct/lib/o1/regex.o | (data) | 40 |
@@ -132,7 +132,7 @@ Measured at commit 7f6f2e15 on 30 modules (table C).
 | OLD_D14L | src/common/cmd/lex/sub2.o | packtrans | 162 |
 | OLD_D14L | src/common/cmd/lex/y.tab.o | yylex | 372 |
 | OLD_D14L | src/common/cmd/units/units.o | getflt | 51 |
-| OLD_D14L | src/common/lib/oldlibPW/regcmp/0_1.o | regcmp | 162 |
+| OLD_D14L | old/lib/oldlibPW/regcmp/0_1.o | regcmp | 162 |
 | OLD_D14Q | src/common/cmd/acct/lib/o1/pnpsplit2.o | (error) | does not compile |
 | OLD_D14Q | src/common/cmd/acct/lib/o1/regcmp.o | (error) | does not compile |
 | OLD_D14Q | src/common/cmd/acct/lib/o1/regex.o | (error) | does not compile |
@@ -150,24 +150,24 @@ Measured at commit 7f6f2e15 on 30 modules (table C).
 | OLD_D14Q | src/common/cmd/od.o | putn | 32 |
 | OLD_D14Q | src/common/cmd/od.o | putx | 35 |
 | OLD_D14Q | src/common/cmd/units/units.o | (error) | does not compile |
-| OLD_D14Q | src/common/lib/oldlibPW/regcmp/0_1.o | (error) | does not compile |
-| OLD_D14Q | src/common/lib/oldlibc/atoi/0_3.o | atoi | 7 |
-| OLD_D14Q | src/common/lib/oldlibc/endopen/0_1.o | (error) | does not compile |
-| OLD_D14Q | src/common/lib/oldlibc/filbuf/0_1.o | filbuf | 21 |
-| OLD_D14Q | src/common/lib/oldlibc/fseek/0_3.o | fseek | 42 |
-| OLD_D14Q | src/common/lib/oldlibc/malloc/0_1.o | malloc | 27 |
-| OLD_D14Q | src/common/lib/oldlibc/printf/0_1.o | fprintf | 26 |
-| OLD_D14Q | src/common/lib/oldlibc/printf/0_1.o | printf | 24 |
-| OLD_D14Q | src/common/lib/oldlibc/printf/0_1.o | sprintf | 36 |
-| OLD_D14Q | src/common/lib/oldlibc/rdwr/0_1.o | fread | 38 |
-| OLD_D14Q | src/common/lib/oldlibc/rdwr/0_1.o | fwrite | 21 |
+| OLD_D14Q | old/lib/oldlibPW/regcmp/0_1.o | (error) | does not compile |
+| OLD_D14Q | old/lib/oldlibc/atoi/0_3.o | atoi | 7 |
+| OLD_D14Q | old/lib/oldlibc/endopen/0_1.o | (error) | does not compile |
+| OLD_D14Q | old/lib/oldlibc/filbuf/0_1.o | filbuf | 21 |
+| OLD_D14Q | old/lib/oldlibc/fseek/0_3.o | fseek | 42 |
+| OLD_D14Q | old/lib/oldlibc/malloc/0_1.o | malloc | 27 |
+| OLD_D14Q | old/lib/oldlibc/printf/0_1.o | fprintf | 26 |
+| OLD_D14Q | old/lib/oldlibc/printf/0_1.o | printf | 24 |
+| OLD_D14Q | old/lib/oldlibc/printf/0_1.o | sprintf | 36 |
+| OLD_D14Q | old/lib/oldlibc/rdwr/0_1.o | fread | 38 |
+| OLD_D14Q | old/lib/oldlibc/rdwr/0_1.o | fwrite | 21 |
 | OLD_D3 | src/common/cmd/acct/lib/o1/regcmp.o | regcmp | 2 |
 | OLD_D3 | src/common/cmd/lex/sub1.o | ctrans | 7 |
 | OLD_D3 | src/common/cmd/lex/sub1.o | mn2 | 10 |
 | OLD_D3 | src/common/cmd/lex/sub2.o | packtrans | 21 |
 | OLD_D3 | src/common/cmd/lex/y.tab.o | yyparse | 8 |
-| OLD_D3 | src/common/lib/oldlibPW/regcmp/0_1.o | regcmp | 2 |
-| OLD_D3 | src/common/lib/oldlibc/fseek/0_3.o | fseek | 20 |
+| OLD_D3 | old/lib/oldlibPW/regcmp/0_1.o | regcmp | 2 |
+| OLD_D3 | old/lib/oldlibc/fseek/0_3.o | fseek | 20 |
 | OLD_D3O | src/common/cmd/lex/sub1.o | mn2 | 14 |
 | OLD_D3O | src/common/cmd/lex/sub2.o | packtrans | 17 |
 | OLD_D3O | src/common/cmd/lex/y.tab.o | yyparse | 5 |
@@ -181,8 +181,8 @@ Measured at commit 7f6f2e15 on 30 modules (table C).
 | OLD_D77 | src/common/cmd/units/units.o | getflt | 26 |
 | OLD_D8L | src/common/cmd/acct/lib/o1/regex.o | advance | 26 |
 | OLD_D8L | src/common/cmd/lex/sub1.o | siconv | 12 |
-| OLD_D8L | src/common/lib/oldlibc/endopen/0_1.o | endopen | 19 |
+| OLD_D8L | old/lib/oldlibc/endopen/0_1.o | endopen | 19 |
 
 ## C: the modules of ccv1l
 
-`src/common/cmd/acct/lib/o1/cat.o`, `src/common/cmd/acct/lib/o1/copyn.o`, `src/common/cmd/acct/lib/o1/devtolin.o`, `src/common/cmd/acct/lib/o1/expand.o`, `src/common/cmd/acct/lib/o1/lintodev.o`, `src/common/cmd/acct/lib/o1/namtouid.o`, `src/common/cmd/acct/lib/o1/pnpsplit2.o`, `src/common/cmd/acct/lib/o1/regcmp.o`, `src/common/cmd/acct/lib/o1/regex.o`, `src/common/cmd/acct/lib/o1/substr.o`, `src/common/cmd/acct/lib/o1/tmless.o`, `src/common/cmd/acct/lib/o1/tmsecs.o`, `src/common/cmd/acct/lib/o1/uidtonam.o`, `src/common/cmd/lex/header.o`, `src/common/cmd/lex/lmain.o`, `src/common/cmd/lex/sub1.o`, `src/common/cmd/lex/sub2.o`, `src/common/cmd/lex/y.tab.o`, `src/common/cmd/od.o`, `src/common/cmd/sccs/lib/auxf.o`, `src/common/cmd/size.o`, `src/common/cmd/units/units.o`, `src/common/lib/oldlibPW/regcmp/0_1.o`, `src/common/lib/oldlibc/atoi/0_3.o`, `src/common/lib/oldlibc/endopen/0_1.o`, `src/common/lib/oldlibc/filbuf/0_1.o`, `src/common/lib/oldlibc/fseek/0_3.o`, `src/common/lib/oldlibc/malloc/0_1.o`, `src/common/lib/oldlibc/printf/0_1.o`, `src/common/lib/oldlibc/rdwr/0_1.o`
+`src/common/cmd/acct/lib/o1/cat.o`, `src/common/cmd/acct/lib/o1/copyn.o`, `src/common/cmd/acct/lib/o1/devtolin.o`, `src/common/cmd/acct/lib/o1/expand.o`, `src/common/cmd/acct/lib/o1/lintodev.o`, `src/common/cmd/acct/lib/o1/namtouid.o`, `src/common/cmd/acct/lib/o1/pnpsplit2.o`, `src/common/cmd/acct/lib/o1/regcmp.o`, `src/common/cmd/acct/lib/o1/regex.o`, `src/common/cmd/acct/lib/o1/substr.o`, `src/common/cmd/acct/lib/o1/tmless.o`, `src/common/cmd/acct/lib/o1/tmsecs.o`, `src/common/cmd/acct/lib/o1/uidtonam.o`, `src/common/cmd/lex/header.o`, `src/common/cmd/lex/lmain.o`, `src/common/cmd/lex/sub1.o`, `src/common/cmd/lex/sub2.o`, `src/common/cmd/lex/y.tab.o`, `src/common/cmd/od.o`, `src/common/cmd/sccs/lib/auxf.o`, `src/common/cmd/size.o`, `src/common/cmd/units/units.o`, `old/lib/oldlibPW/regcmp/0_1.o`, `old/lib/oldlibc/atoi/0_3.o`, `old/lib/oldlibc/endopen/0_1.o`, `old/lib/oldlibc/filbuf/0_1.o`, `old/lib/oldlibc/fseek/0_3.o`, `old/lib/oldlibc/malloc/0_1.o`, `old/lib/oldlibc/printf/0_1.o`, `old/lib/oldlibc/rdwr/0_1.o`

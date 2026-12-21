@@ -165,7 +165,7 @@ def main():
             bases.setdefault(f, {})
     for f, b in sorted(bases.items()):
         p = os.path.join(paths.REPO, f)
-        if f.startswith('src/common/lib/old') or genuine.match(f) or not os.path.exists(p) or pre and not any(f.startswith(a) for a in pre):
+        if f.startswith('old/lib/old') or genuine.match(f) or not os.path.exists(p) or pre and not any(f.startswith(a) for a in pre):
             continue
         fs = {fn: [x[0] for x in tk] for fn, tk in B.functions(p).items() if fn[0] != '('}
         none = b.get('none') or []

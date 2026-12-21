@@ -13,7 +13,7 @@ read the source and the disassembly in ranges.
 
 ## Input (from the prompt)
 
-NAME, ORIG, the source (`src/common/cmd/NAME.c` or `src/common/cmd/NAME/`), COMPILER (e.g. `ccv1`), LIBC (e.g. `src/common/lib/libc-v6.a`),
+NAME, ORIG, the source (`src/common/cmd/NAME.c` or `src/common/cmd/NAME/`), COMPILER (e.g. `ccv1`), LIBC (e.g. `old/lib/libc-v6.a`),
 stripped yes/no, OWN_LIM (the report of host/recon/setup.py and the decisions of the main session). Fixed: you do not change them.
 
 ## Build in $T (tested on sum)
@@ -21,7 +21,7 @@ stripped yes/no, OWN_LIM (the report of host/recon/setup.py and the decisions of
 The emulator sees only paths below its root and below the working directory: copy headers and library into $T.
 
 ```sh
-mkdir -p $T && cd $T && cp $W/src/common/cmd/NAME.c . && cp -r $W/src/common/head/oldv7 . && cp $W/LIBC libc.a
+mkdir -p $T && cd $T && cp $W/src/common/cmd/NAME.c . && cp -r $W/old/head/oldv7 . && cp $W/LIBC libc.a
 sh $W/src/common/lib/libc/nonseg/crt/mkcrt0.sh NAME > crt0.s && $E -r $R /bin/cas -u -o crt0.o crt0.s
 $E -r $O /bin/COMPILER -O -Ioldv7 -c NAME.c        # the shipped cc: $E -r $R /bin/cc -O -c NAME.c
 $E -r $R /bin/ld -e start -o NAME crt0.o NAME.o libc.a

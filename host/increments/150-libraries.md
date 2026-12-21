@@ -12,12 +12,12 @@ libraries of the old programs from C where a compiler gives them.
 ## Done when
 
 - COVERAGE shows no library or object of `lib` and `usr/lib` as `sys3` or `todo`.
-- `src/common/lib/oldlibc` and `src/common/lib/oldslibc` hold `.s` only where the original was assembler or the reason is written down.
+- `old/lib/oldlibc` and `old/lib/oldslibc` hold `.s` only where the original was assembler or the reason is written down.
 - checkall ALL OK.
 
 ## Read first
 
-- `src/common/lib/README.md`, `src/common/lib/oldlibc/README.md`, `src/common/lib/oldslibc/README.md`.
+- `src/common/lib/README.md`, `old/lib/oldlibc/README.md`, `old/lib/oldslibc/README.md`.
 - `host/COVERAGE.md`, sections lib and usr/lib.
 
 ## Known
@@ -87,7 +87,7 @@ PLZ libraries and objects made by `as`: 170 when they need the PLZ compiler.
   compiler and libc also for the libraries (the CCV*/SCCV* variables; libc n/a for an archive or object), the kernel
   parts, standalone and the versioned subdirectories (the rules of the Makefile); no exact binary or archive without both.
 - 2026-11-19: the loose objects of /lib exact: cnvt.o, doprnt.o, scnvt.o, sdoprnt.o (not the members of libc.a: _hexchar
-  for %X; v1 without -O, doprnt with the stdio.h of src/common/head/oldv7, the segmented doprnt from another revision under
+  for %X; v1 without -O, doprnt with the stdio.h of old/head/oldv7, the segmented doprnt from another revision under
   `#ifdef SEG`), mcrt0.o, smcrt0.o (PLZ/ASM, as): sources in src/common/lib, built in src/common/lib/build/nonseg and build/seg by
   src/common/lib/Makefile. The lib Makefiles name their compilers CC and SCC again (no CCV1, SCCV1). oldslibc/errlst/0_2.s is
   made from 0_2.c (sccvc -S): out of git. checkall ALL OK.

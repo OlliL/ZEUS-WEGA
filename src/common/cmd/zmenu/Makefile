@@ -1,7 +1,7 @@
 # zmenu: the menu system of WEGA (mkmenu(1): "UEBERBLICK UEBER DAS MENUESYSTEM"): mkmenu (a csh script that makes a menu
 # file), zmenu (the menu driver) and zmprint (the documentation of a menu); the formats in dotmenu(5) and menupath(5).
 # zmenu: no source known (no SCCS lines): written from the binary; ccv0 with the stdio.h of oldv7, split I/D, the curses
-# of the time (../../lib/libcurses-v1.a, oldcurses), libtermlib-v1.a, libc-v1.a (getlogin, ttyslot, strncat added for
+# of the time (../../../../old/lib/libcurses-v1.a, oldcurses), libtermlib-v1.a, libc-v1.a (getlogin, ttyslot, strncat added for
 # it); a start-up file without jump and text (crt0.list: pad "-", kind old), as crt0.o; linked as cc links (-X), the
 # symbol table kept as in the original with its names cut to 8 characters (symcut, not in make shipped); the global
 # names of zmenu.o in the order of the PLZ assembler (-:a-H).
@@ -20,12 +20,12 @@ CAS = cas
 CCS = cc
 SHIP =
 LD = ld
-CFLAGS = -O -I../../head/oldv7 -I../../lib/oldcurses
+CFLAGS = -O -I../../../../old/head/oldv7 -I../../../../old/lib/oldcurses
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc-v1.a
-LIBCURSES = ../../lib/libcurses-v1.a
-TERMLIB = ../../lib/libtermlib-v1.a
+LIBC = ../../../../old/lib/libc-v1.a
+LIBCURSES = ../../../../old/lib/libcurses-v1.a
+TERMLIB = ../../../../old/lib/libtermlib-v1.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)

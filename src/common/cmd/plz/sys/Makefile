@@ -18,7 +18,7 @@ CAS = cas
 LD = ld
 STRIP = strip
 PREFIX = /
-LIBC = ../../../../lib/libc-v19.a
+LIBC = ../../../../../../old/lib/libc-v19.a
 CRT = ../../../../lib/libc/nonseg/crt
 
 GEN = P.GEND1.o P.GEND2.o P.GENP0.o P.GENP1.o P.GENP2.o P.GENP3.o P.GENP4.o P.GENP5.o P.GENP6.o
