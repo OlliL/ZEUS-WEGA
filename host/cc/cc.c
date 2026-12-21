@@ -24,9 +24,10 @@
  *    binary. error1/error2 and fatal1/fatal2 are two identical pairs of functions.
  *
  * Host version (Linux, gcc): made from src/common/cmd/cc/cc.c by the port rules in host/HANDOFF_wega_disasm.md.
- * The pass programs are called by absolute path (/lib/cpp, ...) unless cc.conf (scc.conf for scc), which lies
- * next to the executable, names others (see cc.conf.example); a pass may be a command with arguments (an
- * emulator and the program). The OLD_* switches of the old compilers are not part of it.
+ * The passes are those of host/ next to the driver (cpp/cpp, cparse/cparse, ..., ../cas/cas, ../ld/ld; found from the
+ * executable, symbolic links resolved); the files of the WEGA system (crt0, libc, the fpf files) are taken below
+ * $WEGA_ROOT (the file tree the build makes; not set: as on WEGA). -T replaces a pass; a pass may be a command
+ * with arguments (an emulator and the original program). The OLD_* switches of the old compilers are not part of it.
  */
 #include <stdio.h>
 #include <ctype.h>
@@ -40,13 +41,11 @@
 #include <stdarg.h>
 #include <sys/wait.h>
 
-#include "conf.h"
+#include "exedir.h"
 
 #ifdef SCC
-#define CONFNAME	"scc.conf"
 #define SEG(c, s)	s
 #else
-#define CONFNAME	"cc.conf"
 #define SEG(c, s)	c
 #endif
 
@@ -142,7 +141,7 @@ int gopass(void);
 void asspass(void);
 int passexists(char *p);
 void ldexec(char **v);
-void loadconf(char *argv0);
+void hostpaths(char *argv0);
 void load(char **v, char **e);
 int callsys(char *s);
 void doexec(char *file, char **argv);
@@ -178,7 +177,7 @@ int fatal2(char *s, ...);
 int fatal3(char *s, ...);
 
 /*
- * A pass may be given as a command with arguments in cc.conf (for example an
+ * A pass may be given as a command with arguments by -T (for example an
  * emulator with its options and the program).  Such a pass cannot be checked
  * with access(): the program is not a file of the host.
  */
@@ -214,36 +213,26 @@ ldexec(char **v)
 	execv(w[0], w);
 }
 
-/* the settings that cc.conf may give */
-struct conf_var	confvars[] = {
-	{ "cpp", &cpp }, { "cparse", &cparse }, { "gopt", &gopt },
-	{ "codgen", &codgen }, { "popt", &popt }, { "clist", &clist },
-	{ "cas", &cas }, { "ld", &ld }, { "fpf", &fpf }, { "fpe", &fpe },
-	{ "fpent", &fpent }, { "libcfpf", &libcfpf }, { "crt0", &crt0 },
-	{ "mcrt0", &mcrt0 }, { "libc", &libc }, { "m4", &m4 },
-	{ "basic", &basicc }, { "f77", &f77 }, { "shell", &shell },
-	{ "mv", &mv }, { "tmpdir", &tmpdir }, { 0, 0 }
-};
-
-/* defaults, overridden by cc.conf next to the executable, then by -T */
+/* the passes of host/ next to the driver, the files of the system below $WEGA_ROOT; -T comes later */
 void
-loadconf(char *argv0)
+hostpaths(char *argv0)
 {
-	struct conf	*c;
-	char	*path;
+	char	**f, ***v;
+	static char **rooted[] = { &fpf, &fpe, &fpent, &libcfpf, &crt0, &mcrt0, &libc, 0 };
+	static struct { char **var; char *rel; } passes[] = {
+		{ &cpp, "cpp/cpp" }, { &cparse, SEG("cparse/cparse", "cparse/scparse") }, { &gopt, "gopt/gopt" },
+		{ &codgen, SEG("codgen/codgen", "codgen/scodgen") }, { &popt, SEG("popt/popt", "popt/spopt") },
+		{ &cas, "../cas/cas" }, { &ld, SEG("../ld/ld", "../ld/sld") }, { 0, 0 }
+	};
+	int	k;
 
-	path = conf_sibling(argv0, CONFNAME);
-	if (path == 0)
-		return;
-	c = conf_read(path);
-	if (c == 0) {
-		if (errno != ENOENT)
-			exit(1);		/* the message is printed */
-		return;
+	for (k = 0; passes[k].var; k++)
+		if ((*passes[k].var = exe_sibling(argv0, passes[k].rel)) == 0)
+			exit(1);
+	for (v = rooted; *v; v++) {
+		f = *v;
+		*f = wega_root(*f);
 	}
-	if (conf_apply(c, confvars))
-		exit(1);
-	conf_free(c);
 }
 
 int
@@ -255,7 +244,7 @@ main(int argc, char **argv)
 	char *s;
 
 	diag = stderr;
-	loadconf(argv[0]);
+	hostpaths(argv[0]);
 	libs[0] = libc;
 	intign = signal(SIGINT, SIG_IGN) == SIG_IGN;
 	quitign = signal(SIGQUIT, SIG_IGN) == SIG_IGN;

@@ -1,7 +1,7 @@
 """Corpus of the C compiler chain (host/recon/corpusrun.py): the driver cc compiles every C source of src/common/cmd and src/common/lib
 (-c, without and with -O) and links the small programs of link/ (three steps: -c, the link, -s from the source); the original
-/bin/cc with the original passes under the emulator against the host driver with the host passes (its cc.conf, written next
-to it). scchain (compare/scchain/corpus.py) is the same with scc and the segmented passes."""
+/bin/cc with the original passes under the emulator against the host driver with the host passes (found next to the driver,
+the files of the tree below WEGA_ROOT). scchain (compare/scchain/corpus.py) is the same with scc and the segmented passes."""
 import os
 import re
 import shutil
@@ -15,7 +15,6 @@ import corpusc  # noqa: E402
 NAME = 'cchain'
 ORIG = 'bin/cc'
 PROG = 'cc'
-CONFNAME = 'cc.conf'
 # the passes of the chain: the host binary (relative to the WEGA directory) and the original in the tree
 PASSES = {'cpp': ('host/cc/cpp/cpp', 'lib/cpp'), 'cparse': ('host/cc/cparse/cparse', 'lib/cparse'), 'codgen': ('host/cc/codgen/codgen', 'lib/codgen'),
           'popt': ('host/cc/popt/popt', 'lib/popt'), 'cas': ('host/cas/cas', 'bin/cas'), 'ld': ('host/ld/ld', 'bin/ld')}
@@ -33,20 +32,20 @@ DEPENDS, ROOT_FILES = derived(PASSES, CRT0, LIBC)
 
 
 def HOST_ENV(root):
-    return {'CPP_INCLUDE': os.path.join(root, 'usr', 'include')}
+    """the files of the tree (crt0, libc) and its headers (the host cpp) below WEGA_ROOT"""
+    return {'WEGA_ROOT': root}
 
 
-def make_host_setup(passes, crt0, libc, confname):
+def make_host_setup(prog, candidate):
     def host_setup(progdir):
-        """the cc.conf of the host driver, next to it: the host passes and the files of the tree"""
-        root = corpusc.root()
-        conf = ''.join('%s = %s\n' % (k, os.path.join(REPO, v[0])) for k, v in passes.items())
-        conf += 'crt0 = %s\nlibc = %s\ntmpdir = .\n' % (os.path.join(root, crt0), os.path.join(root, libc))
-        open(os.path.join(progdir, confname), 'w').write(conf)
+        """the driver finds its passes next to its executable (host/cc): the candidate becomes a link to it"""
+        p = os.path.join(progdir, prog)
+        os.remove(p)
+        os.symlink(os.path.join(REPO, candidate), p)
     return host_setup
 
 
-host_setup = make_host_setup(PASSES, CRT0, LIBC, CONFNAME)
+host_setup = make_host_setup(PROG, CANDIDATES['host'])
 
 
 def normalize(what, data):

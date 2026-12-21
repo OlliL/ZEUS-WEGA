@@ -8,10 +8,8 @@
  * (see sobj.h), so the table and the archive are written exactly as on WEGA.
  *
  * Like the original it lets the program ar insert the table: "ar rlb first
- * archive __.SYMDEF" or "ar rl __.SYMDEF archive". Here that is the host ar (host/ar); the
- * file ranlib.conf next to the executable can name another one:
- *     ar = /path/to/ar
- * Without it ../ar/ar relative to the executable is used. The environment variable RANLIB_AR wins over both.
+ * archive __.SYMDEF" or "ar rl __.SYMDEF archive". Here that is the host ar: ../ar/ar relative to the
+ * executable, or the program the environment variable RANLIB_AR names.
  */
 static char sccsid[] __attribute__((unused)) = "@[$]ranlib.c\t1.1  07/24/82 02:49:23 - 87wega3.2";
 
@@ -23,7 +21,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]ranlib.c\t1.1  07/24/82 02:4
 #include <time.h>
 #include <errno.h>
 #include "sobj.h"
-#include "conf.h"
+#include "exedir.h"
 
 #define	TABSZ	700
 #define	ENTRY	12			/* struct tab: long cloc; char cname[8] */
@@ -265,33 +263,14 @@ fixdate(char *s)
 	close(fd);
 }
 
-/* the ar program: ranlib.conf next to the executable, else ../ar/ar */
+/* the ar program: RANLIB_AR, else ../ar/ar relative to the executable */
 static char *
 findar(const char *argv0)
 {
-	char *path = conf_sibling(argv0, "ranlib.conf"), *a = 0;
-	struct conf *c;
+	char *rel;
 
-	if (getenv("RANLIB_AR"))		/* the environment wins over ranlib.conf */
+	if (getenv("RANLIB_AR"))
 		return strdup(getenv("RANLIB_AR"));
-	if(path) {
-		c = conf_read(path);
-		if(c == 0) {
-			if(errno != ENOENT)
-				exit(1);
-		} else {
-			const char *v = conf_get(c, "ar");
-
-			if(v)
-				a = strdup(v);
-			conf_free(c);
-		}
-		free(path);
-	}
-	if(a == 0) {
-		char *rel = conf_sibling(argv0, "../ar/ar");
-
-		a = rel ? rel : strdup("ar");
-	}
-	return a;
+	rel = exe_sibling(argv0, "../ar/ar");
+	return rel ? rel : strdup("ar");
 }

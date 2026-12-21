@@ -6,6 +6,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]cpp.c\t1.5  12/10/82 10:36:0
 #include <stdarg.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include "exedir.h"
 
 /* the macros that the original was compiled with (the symbols "unix" and "z8000" are predefined
    in the program through them); gcc has "unix" and not "z8000" */
@@ -1142,8 +1143,8 @@ main(int argc, char **argv)
 	exfail = 0;
 		/* after user -I files here are the standard include libraries */
 # if unix
-	{ char *inc = getenv("CPP_INCLUDE");	/* host: the include directory of the system, default as in the original */
-		dirs[nd++] = inc ? inc : "/usr/include"; }
+	{ char *inc = getenv("CPP_INCLUDE");	/* host: the include directory of the system; else below $WEGA_ROOT, as in the original */
+		dirs[nd++] = inc ? inc : wega_root("/usr/include"); }
 # endif
 # if gcos
 	dirs[nd++] = "cc/include";

@@ -12,8 +12,8 @@ all: ar
 
 LIB = ../tools/lib
 
-ar: ar.c $(LIB)/wctime.c $(LIB)/wctime.h
-	$(HOSTCC) $(CFLAGS) -I$(LIB) -o $@ ar.c $(LIB)/wctime.c
+ar: ar.c $(LIB)/wctime.c $(LIB)/wctime.h $(LIB)/exedir.c $(LIB)/exedir.h
+	$(HOSTCC) $(CFLAGS) -I$(LIB) -o $@ ar.c $(LIB)/wctime.c $(LIB)/exedir.c
 
 clean:
 	rm -f ar

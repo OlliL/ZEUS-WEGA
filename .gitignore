@@ -19,8 +19,5 @@
 /src/wega/uts/dev/LIB2
 /src/wega/uts/dev/wega/LIB2W
 /src/wega/uts/sys/LIB1
-/host/cc/cc.conf
-/host/cc/scc.conf
-/host/ld/ld.conf
 __pycache__/
 /build

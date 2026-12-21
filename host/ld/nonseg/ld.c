@@ -8,7 +8,6 @@
 #include <stdarg.h>
 #include <sys/stat.h>
 #include "ld.h"
-#include "ldconf.h"
 #include <errno.h>
 
 static char sccsid[] __attribute__((unused)) = "@[$]ld.c\t1.18  06/27/83 16:44:24 - 87wega3.2";
@@ -135,7 +134,6 @@ int main(int argc, char **argv)
 	char save;
 	struct symbol **sp;
 
-	ldconf_load(argv[0]);	/* host only: ld.conf next to the program */
 	if (signal(SIGINT, SIG_IGN) != SIG_IGN)
 		signal(SIGINT, sigdel);
 	if (signal(SIGTERM, SIG_IGN) != SIG_IGN)
@@ -1353,19 +1351,20 @@ static char pfx1[] = "/usr";
 char libname[] = "/lib/libxxxxxxxxxxx";
 static char pfx2[] = "/z/bin";
 
-/* host only: open a file; a name that begins with / and does not exist is also looked up below $WEGA_ROOT (the file tree of
-   the original system) */
+/* host only: open a file; a name that begins with / is looked up below $WEGA_ROOT first (the file tree of the WEGA system),
+   then as it is */
 static int hostopen(const char *path)
 {
-	int fd = open(path, 0);
+	int fd;
 	char *root = getenv("WEGA_ROOT");
 	char buf[1024];
 
-	if (fd < 0 && errno == ENOENT && root != 0 && path[0] == '/') {
+	if (root != 0 && *root && path[0] == '/') {
 		snprintf(buf, sizeof buf, "%s%s", root, path);
-		fd = open(buf, 0);
+		if ((fd = open(buf, 0)) >= 0)
+			return fd;
 	}
-	return fd;
+	return open(path, 0);
 }
 
 /* getfile: open an input file; -lx searches /lib/libx.a (or .8), /usr/lib, /z/bin/lib; 0 for an object, 1 for an

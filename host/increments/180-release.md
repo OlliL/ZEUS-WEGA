@@ -47,6 +47,12 @@ and without the old compilers. So no effort goes into what is thrown away then (
 - 2026-12-21: `make release` is a target of `host/Makefile` (no Makefile at the top: `src/Makefile` is the build of the system); it runs
   `host/release/release.sh`. `build/` is in `.gitignore`; on macOS `build` is a link to the case-sensitive volume (getty and GETTY).
 - 2026-12-21: the paths of MAME, chdman and dskconv come from `host/tools/paths.sh` (`MAME_BIN`, `CHDMAN`, `DSKCONV`).
+- 2026-12-21 (owner): no configuration files of the host tools (`cc.conf`, `scc.conf`, `ld.conf`, `ranlib.conf` are gone): a tool finds
+  what belongs to `host/` next to its executable, the files of the WEGA system below `WEGA_ROOT`.
+- 2026-12-21 (owner): the Makefiles of `src` and `old` run natively under WEGA: they keep the absolute names of WEGA (`/lib/libc.a`,
+  `/lib/crt0.o`, `/usr/lib/libX.a`, `/usr/include`); the host tools find them below `WEGA_ROOT` (`ld`, `sld`, `gld`: an absolute name
+  there first; `ar`: an archive it only reads; `cpp`: the headers; the drivers: crt0, libc). What a Makefile runs itself goes through
+  `$(RUN)` (empty on WEGA).
 
 ## Known
 
@@ -175,7 +181,16 @@ Each step ends with something that works; step 4 is the largest and stops none o
 4. [ ] **Without `tmp/wega31_root`.**
    - [ ] The missing C99 tools (table above): yacc, lex, chkout, uimage, plz, lint1 from the sources in `src`; each with its corpus as the others (candidate `host`).
    - [ ] The generators compiled for the host.
-   - [ ] The Makefiles lead the absolute names (`/lib/libc.a`, `/lib/crt0.o`, `/usr/include` ...) to what the build has made.
+   - [x] The Makefiles lead the absolute names (`/lib/libc.a`, `/lib/crt0.o`, `/usr/include` ...) to what the build has made: they stay as
+     they are, the host tools look them up below `WEGA_ROOT` (decision above). Besides those only `$(RUN) /lib/cpp` (plz) and
+     `$(RUN) /bin/csh` (man) name a program of WEGA.
+   - [x] (2026-12-21) The C99 tools there are: `host/release/hbin.sh` (links in `build/wega/hbin` in front of `wbin.sh`),
+     `RELEASE_HOSTTOOLS=1 sh host/release/release.sh`: with cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size of `host/` and
+     `WEGA_ROOT` the original root, 1197 of 1197 files as expected, 15 of 15 images. The corpora of these tools unchanged (cchain, scchain
+     1920, cpp 964, ld 172, sld 132, gld 149, ar 16, ranlib 37, strip 64, size 12, cc, scc).
+     Calls of a build under the emulator (WBIN_LOG, 2026-12-21; 4129): cc 617, sh 547, ld 358, cas 305, strip 304, as 228, plz 164,
+     scc 121, ar 38, yacc 25, sld 10, lex 3, gld 1, the old compilers 1400 (ccv1 293, ccv0 267, ccv0p 130, ...); not logged:
+     wrun (the generators), chkout, /lib/cpp of plz.
    - [ ] pre-stage1: `libc.a`, `slibc.a`, the start-up objects with the C99 cc/scc/cas/ar; then the old compilers (stage1) with the C99 tools, linked with them; from there the stages as now,
      every other tool from `host/`, only `ccvN`, `sccvN`, the old cas and `sldo` under the emulator. The proof: the expected list.
    - [ ] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.

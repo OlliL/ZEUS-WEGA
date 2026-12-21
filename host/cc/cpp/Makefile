@@ -15,8 +15,8 @@ all: cpp
 cpy.c: cpy.y
 	$(YACC) -o $@ cpy.y
 
-cpp: cpp.c cpy.c yylex.c
-	$(HOSTCC) $(CFLAGS) -I. -o $@ cpp.c cpy.c
+cpp: cpp.c cpy.c yylex.c ../../tools/lib/exedir.c ../../tools/lib/exedir.h
+	$(HOSTCC) $(CFLAGS) -I. -I../../tools/lib -o $@ cpp.c cpy.c ../../tools/lib/exedir.c
 
 clean:
 	rm -f cpp cpy.c

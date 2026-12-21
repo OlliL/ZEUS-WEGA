@@ -12,11 +12,11 @@ all: cc scc
 
 LIB  = ../tools/lib
 
-cc: cc.c $(LIB)/conf.c $(LIB)/conf.h
-	$(HOSTCC) $(CFLAGS) -I$(LIB) -o $@ cc.c $(LIB)/conf.c
+cc: cc.c $(LIB)/exedir.c $(LIB)/exedir.h
+	$(HOSTCC) $(CFLAGS) -I$(LIB) -o $@ cc.c $(LIB)/exedir.c
 
-scc: cc.c $(LIB)/conf.c $(LIB)/conf.h
-	$(HOSTCC) $(CFLAGS) -DSCC -I$(LIB) -o $@ cc.c $(LIB)/conf.c
+scc: cc.c $(LIB)/exedir.c $(LIB)/exedir.h
+	$(HOSTCC) $(CFLAGS) -DSCC -I$(LIB) -o $@ cc.c $(LIB)/exedir.c
 
 clean:
 	rm -f cc scc

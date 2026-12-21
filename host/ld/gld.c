@@ -7,9 +7,8 @@
  * 0-31, data to 32-63, bss and commons to 64-95, in the order of the files; there is no relocation
  * output, no -r, no -i and no -M with segment numbers.
  *
- * Search path of -l: the -L directories, then /lib, /usr/lib and /z/bin/lib (below $WEGA_ROOT when that is
- * set and the file is not found as given); the library of -lx is slibx.a.
- * The settings can also come from ld.conf next to the executable (ldconf.h); the environment wins.
+ * Search path of -l: the -L directories, then /lib, /usr/lib and /z/bin/lib; an absolute name is looked up below
+ * $WEGA_ROOT first when that is set; the library of -lx is slibx.a.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,7 +16,6 @@
 #include <stdint.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#include "ldconf.h"
 
 #define N_UNDF	0x00
 #define N_ABS	0x01
@@ -590,9 +588,10 @@ rootpath(const char *path)
 	static char buf[1024];
 	char *root = getenv("WEGA_ROOT");
 
-	if (root && path[0] == '/' && access(path, R_OK) != 0) {
+	if (root && *root && path[0] == '/') {
 		snprintf(buf, sizeof buf, "%s%s", root, path);
-		return buf;
+		if (access(buf, R_OK) == 0)
+			return buf;
 	}
 	return path;
 }
@@ -1174,6 +1173,5 @@ nextarg:	;
 int
 main(int argc, char **argv)
 {
-	ldconf_load(argv[0]);
 	return realmain(argc, argv);
 }

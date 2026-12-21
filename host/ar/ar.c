@@ -22,6 +22,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <signal.h>
+#include "exedir.h"
 #include "wctime.h"
 
 #ifdef __APPLE__
@@ -433,7 +434,8 @@ getaf(void)
 {
 	unsigned char mbuf[2];
 
-	af = open(arnam, 0);
+	/* host: an archive that is only read (x, t, p) is looked up below $WEGA_ROOT (/lib/libc.a of the Makefiles) */
+	af = open(comfun == xcmd || comfun == tcmd || comfun == pcmd ? wega_path(arnam) : arnam, 0);
 	if(af < 0)
 		return(1);
 	if (read(af, mbuf, 2) != 2 || mbuf[0] != ARMAG0 || mbuf[1] != ARMAG1) {

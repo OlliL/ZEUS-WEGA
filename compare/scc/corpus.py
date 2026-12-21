@@ -12,6 +12,7 @@ PROG = 'scc'
 CANDIDATES = {'wega': 'src/common/cmd/cc/build/seg/scc', 'host': 'host/cc/scc'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 normalize = _c.normalize
+host_setup = _c.make_host_setup(PROG, CANDIDATES['host'])
 
 
 def generate(g):

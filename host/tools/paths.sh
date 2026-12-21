@@ -3,7 +3,6 @@
 #
 #   REPO=/path/of/the/repository; . $REPO/host/tools/paths.sh      sets and exports the variables below (REPO: the caller knows it)
 #   PATHS_MODE=print sh paths.sh                          NAME=VALUE, one per line (host/tools/paths.py reads that)
-#   PATHS_MODE=conf sh paths.sh                           writes host/cc/cc.conf, scc.conf and ld.conf (local files, not in git)
 #
 # Every variable can be set in the environment before; that value wins.
 #   REPO         the top of the repository; tmp/ in it (not in git, a directory or a symbolic link) holds the originals and the scratch
@@ -58,11 +57,4 @@ print)
 	for _n in REPO WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV; do
 		eval "echo $_n=\$$_n"
 	done ;;
-conf)
-	# the local config files of the host tools, from the .example files (the passes of the host as the owner uses them)
-	sed -e "s|/path/to/WEGA|$REPO|g" -e "s|/path/to/wega31_root|$WEGA_ROOT|g" \
-		-e "s|^popt *=.*|popt   = $REPO/host/popt/popt|" -e "s|^cas *=.*|cas    = $REPO/host/cas/cas|" \
-		-e "s|^ld *=.*|ld     = $REPO/host/ld/ld|" "$REPO/host/cc/cc.conf.example" > "$REPO/host/cc/cc.conf"
-	sed -e "s|/path/to/WEGA|$REPO|g" -e "s|/path/to/wega31_root|$WEGA_ROOT|g" "$REPO/host/cc/scc.conf.example" > "$REPO/host/cc/scc.conf"
-	sed -e "s|/path/to/wega31_root|$WEGA_ROOT|g" "$REPO/host/ld/ld.conf.example" > "$REPO/host/ld/ld.conf" ;;
 esac

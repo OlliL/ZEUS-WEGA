@@ -14,7 +14,7 @@
 # The boot test of the disks in MAME: make -C host release-test (boottest.py; after this).
 # Today with the tools of checkall (the originals of WEGA_ROOT under the emulator); without them: step 4 of 180.
 # The logs: build/wega/make.log, install.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
-# Environment: as paths.sh; MAKEJOBS (default -jNPROC).
+# Environment: as paths.sh; MAKEJOBS (default -jNPROC); RELEASE_HOSTTOOLS=1: the C99 tools of host/ (hbin.sh) in front of wbin.sh.
 HERE=`cd "\`dirname "$0"\`" && pwd`
 REPO=`cd $HERE/../.. && pwd`
 . $REPO/host/tools/paths.sh
@@ -55,13 +55,21 @@ echo "release: the files of git in $B/tree"
 # 3. build and install
 sh $REPO/host/tools/oldroot.sh $WEGA_ROOT $B/oldroot || exit 1
 sh $REPO/host/tools/wbin.sh $B/bin $WEGA_ROOT $B/oldroot $EMU || exit 1
+P=$B/bin
+if [ -n "$RELEASE_HOSTTOOLS" ]; then	# step 4 of 180: the C99 tools of host/ in front of the originals
+	rm -rf $B/hbin
+	make -C $REPO/host all > $B/hbin.log 2>&1 && sh $HERE/hbin.sh $B/hbin >> $B/hbin.log 2>&1 ||
+		{ echo "release: the host tools, see $B/hbin.log" >&2; exit 1; }
+	P=$B/hbin:$B/bin
+	export WEGA_ROOT	# the files of the system the host tools read (today the original root)
+fi
 RUN=wrun
 export RUN
-if (cd $B/tree/src && PATH=$B/bin:$PATH make all OLDROOT=$B/oldroot MAKEARGS="$J") > $B/make.log 2>&1; then :; else
+if (cd $B/tree/src && PATH=$P:$PATH make all OLDROOT=$B/oldroot MAKEARGS="$J") > $B/make.log 2>&1; then :; else
 	echo "release: make all failed, see $B/make.log" >&2
 	exit 1
 fi
-if (cd $B/tree/src && PATH=$B/bin:$PATH make install PREFIX=$B/root MAKEARGS="$J") > $B/install.log 2>&1; then :; else
+if (cd $B/tree/src && PATH=$P:$PATH make install PREFIX=$B/root MAKEARGS="$J") > $B/install.log 2>&1; then :; else
 	echo "release: make install failed, see $B/install.log" >&2
 	exit 1
 fi
@@ -73,7 +81,7 @@ python3 $HERE/mkexpected.py check $B/root || exit 1
 F=$REPO/host/floppies
 rm -rf $B/floppies $B/images
 mkdir -p $B/images
-if (cd $B/tree/src && PATH=$B/bin:$PATH make floppies PREFIX=$B FLOPPIES=/floppies && cd ../host/pack && make) > $B/floppies.log 2>&1; then :; else
+if (cd $B/tree/src && PATH=$P:$PATH make floppies PREFIX=$B FLOPPIES=/floppies && cd ../host/pack && make) > $B/floppies.log 2>&1; then :; else
 	echo "release: make floppies failed, see $B/floppies.log" >&2
 	exit 1
 fi
@@ -94,7 +102,7 @@ sys.exit(1 if bad else 0)
 EOF
 
 # 6. the hard disks
-if (cd $B/tree/src/wega/uts/conf && PATH=$B/bin:$PATH make disk2/wega) > $B/disks.log 2>&1; then :; else
+if (cd $B/tree/src/wega/uts/conf && PATH=$P:$PATH make disk2/wega) > $B/disks.log 2>&1; then :; else
 	echo "release: the kernel of disk 2, see $B/disks.log" >&2
 	exit 1
 fi

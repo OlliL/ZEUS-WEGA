@@ -2307,7 +2307,7 @@ compares output, exit code and every file afterwards: all identical.
   in one call already sees the data.
 - `ranlib` calls `ar` like the original (`ar rlb first archive __.SYMDEF` for a new table, `ar rl
   archive __.SYMDEF` to replace one) and then sets the date of the first member to now + 5 s. The
-  host `ar` is `../ar/ar` next to the executable, `ranlib.conf` (`ar = path`) can name another.
+  host `ar` is `../ar/ar` next to the executable, `RANLIB_AR` can name another.
 - What the original ranlib really does (found with the oracle, and confirmed in the binary): the
   `ar` command line is `ar rl <archive> __.SYMDEF` (the new table `ar rlb first archive __.SYMDEF`);
   `goodmagic` gets the magic value; and the `readsym` linked into the binary is the one of an OLDER
@@ -2386,17 +2386,18 @@ C program; `make -C host/cc` builds it for Linux with the host compiler.
   `/lib/scodgen`, `/lib/spopt`, `/bin/sld`, `/lib/scrt0.o`, `/lib/smcrt0.o`, `/lib/slibc.a`,
   `/z/bin/lib/sfpe.o`, `sfpent.o`, `slibcfpf.a`, `/z/bin/sbasic`, `/z/bin/sf77`; cpp is called with
   `-DNULL=0L`; gopt gets the flag `-Z` (initialised `gbuf`); the loader gets `-X -e start -z`.
-  Config file `scc.conf` (template `scc.conf.example`). Verified end to end under the emulator:
+  Verified end to end under the emulator:
   `scc -O -o h h.c` with the original passes gives the same executable as the original `/bin/scc`
   (only the process id inside the temporary names differs, as between two runs of the original).
-- Configuration: `cc.conf` next to the executable (template `host/cc/cc.conf.example`, the file
-  itself is local) sets the pass programs, `crt0`, `mcrt0`, `libc`, `mv`, `shell` and `tmpdir`. A pass
-  may be a command with arguments, e.g. `cas = ${_emu} /bin/cas` to run the original under z8k-emu
-  (then `access()` checks of `gopt`/`fpf` are skipped and `ld` is exec'ed with its arguments in front).
-  Order: built-in default, `cc.conf`, then `-T<x>`. The parser is the library `host/tools/lib/conf.c`
-  (`conf.h`, `make -C host/tools/lib check`), reused by later drivers (`scc`). `/bin/mv` and the
-  temporary directory are no longer fixed. Under the emulator `tmpdir = .` is needed: a relative path
-  means the same for the host driver and the guest.
+- Paths (2026-12-21, owner: no configuration files): the passes are those of `host/` next to the driver
+  (`cpp/cpp`, `cparse/cparse` or `scparse`, `gopt/gopt`, `codgen/codgen` or `scodgen`, `popt/popt` or `spopt`,
+  `../cas/cas`, `../ld/ld` or `sld`; found from the executable, symbolic links resolved: `host/tools/lib/exedir.c`);
+  `crt0`, `mcrt0`, `libc` and the fpf files below `$WEGA_ROOT` (the tree of the build; not set: as on WEGA).
+  The host `cpp` takes its headers from `$WEGA_ROOT/usr/include` (`CPP_INCLUDE` wins); `ld`, `sld`, `gld` look an
+  absolute name up below `$WEGA_ROOT` first, `ar` an archive it only reads (x, t, p): the Makefiles of `src` keep
+  the names of WEGA (`/lib/libc.a`) and run natively. `-T<x>` replaces a pass; a pass may be a command with
+  arguments, e.g. `-Ta"EMU -r ROOT /bin/cas"` (then `access()` checks of `gopt`/`fpf` are skipped and `ld` is
+  exec'ed with its arguments in front).
 - Pass paths can be changed with `-Tx<path>`, flags of a pass with `-:x<flags>`,
   all passes can be taken from a directory with `-B<dir>` (+ `-a<ids>`).
 - Quirks kept: `-o file.c` prints "would overwrite" and exits 1; an unknown
@@ -2465,7 +2466,7 @@ compared using `cmp` and are identical.
 
 `getud` and `putud` are unstripped: the symbol table holds the name of a temporary file of cc with its PID. With that PID replaced in the binary (`dd`, the shipped value) both are byte-identical (owner).
 
-- `popt` and the Linux versions of the tools (`host/cc` with `cc.conf`, `host/ar`, `host/binutils`, `host/cas`, `host/ld`) are Linux-side tools and live in `host/`; the WEGA source of `cc` and `scc` is `cmd/cc/cc.c`.
+- `popt` and the Linux versions of the tools (`host/cc`, `host/ar`, `host/binutils`, `host/cas`, `host/ld`) are Linux-side tools and live in `host/`; the WEGA source of `cc` and `scc` is `cmd/cc/cc.c`.
 
 - The single-file commands are flat in `cmd/` (V7 layout): `ar`, `dump`,
   `dumpdir`, `getud`, `putud`, `restor`, `sync`, `tar`. `size`, `strip`,
