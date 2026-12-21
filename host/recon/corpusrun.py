@@ -89,8 +89,8 @@ the caller: the modes of the files are not in the keys of the store.
   expect: exit N | output contains TEXT | output is TEXT (the whole output of the last step, \n a newline) | file PATH contains TEXT (escapes as there) | file PATH same-as in/FILE|PATH | missing PATH
                       checked on the original's run
   fixed: output 'OLD' 'NEW' | file PATH 'OLD' 'NEW' | file PATH zero FROM TO
-                      a quirk of the original that the sources fix under -DSHIPPED (KNOWLEDGE.md, "Quirks fixed in the
-                      shipped build"): the candidates are compared with the original's result in which OLD is replaced by NEW
+                      a quirk of the original that the sources fix under -DSHIPPED (an issue of ZEUS-WEGA with the label
+                      fixed-in-shipped): the candidates are compared with the original's result in which OLD is replaced by NEW
                       (in the output of the steps, or in the file PATH afterwards; escapes as in output is), or the bytes
                       FROM .. TO-1 of the file are 0; file PATH '' 'NEW': a file the original did not write (it stops
                       before, e.g. a crash the fix removes) with the contents NEW, mode 644; the same for every case:
@@ -1376,6 +1376,24 @@ class KeyLock:
 
 # ---- the corpus ---------------------------------------------------------------------------------------------------------
 
+def strip_docs(tree):
+    """the syntax tree without the docstrings of the module, its classes and functions (text, no effect on a result)"""
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and n.body:
+            b = n.body[0]
+            if isinstance(b, ast.Expr) and isinstance(getattr(b, 'value', None), ast.Constant) and isinstance(b.value.value, str):
+                n.body = n.body[1:] or [ast.Pass()]
+    return tree
+
+
+def code_key(path):
+    """a Python file as code: its syntax tree without docstrings (comments and layout are not in the tree), so that the
+    words of a comment or of the documentation do not make the stored results stale; another file by its bytes"""
+    if not path.endswith('.py'):
+        return sha1file(path)
+    return hashlib.sha1(ast.dump(strip_docs(ast.parse(open(path, encoding='utf-8').read()))).encode()).hexdigest()
+
+
 def corpus_key(path):
     """what of corpus.py shapes the original's result: its syntax tree without the docstring and without the assignments to
     CANDIDATES, DEPENDS, COMPANIONS (the candidates and their paths; increment 178: a move of the sources does not make the
@@ -1568,9 +1586,10 @@ def prep_key():
 
 
 def runner_key():
-    """the runner and the tools of the cases' host: lines: a change of one of them makes the stored results stale"""
-    tools = [sha1file(os.path.join(REPO, 'host', 'tools', t)) for t in HOST_TOOLS if os.path.exists(os.path.join(REPO, 'host', 'tools', t))]
-    return mix(sha1file(os.path.abspath(__file__)), *tools)
+    """the runner and the tools of the cases' host: lines: a change of their code makes the stored results stale (code_key:
+    not of a comment or a docstring)"""
+    tools = [code_key(os.path.join(REPO, 'host', 'tools', t)) for t in HOST_TOOLS if os.path.exists(os.path.join(REPO, 'host', 'tools', t))]
+    return mix(code_key(os.path.abspath(__file__)), *tools)
 
 
 def model_key(case):

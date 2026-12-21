@@ -181,6 +181,8 @@ error, never a skip. The system is part of the case and of its key in the store.
 The key of the original's result does not take `corpus.py` as a file but its syntax tree without the docstring and without
 `CANDIDATES`, `DEPENDS`, `COMPANIONS` (host/recon/corpusrun.py, `corpus_key`): a moved source, another candidate or a
 changed comment leave the stored results of the originals valid (increment 178).
+The runner (`corpusrun.py`) and the Python tools of the `host:` lines go into every key the same way, as code: their syntax
+tree without docstrings (`code_key`), so that a comment or the documentation of a field does not make the store stale.
 
 ## 5. Running a corpus
 
