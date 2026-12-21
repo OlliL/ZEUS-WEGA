@@ -4,7 +4,7 @@
 #
 #   make                       build pb.image, boot0.fd, boot0.ud, boot0.rm
 #   make install PREFIX=dir    install pb.image below dir (default /)
-#   make floppies FLOPPIES=dir put boot0.fd (the boot block of the root1 floppy) into dir
+#   make floppies FLOPPIES=dir put boot0.fd (the boot block of the root1 floppy), boot0.rm, boot0.ud (start disk) into dir
 #   make clean                 remove the objects and the images
 
 AS = as   # the original BOOT0 build uses as, not cas
@@ -46,8 +46,10 @@ install: pb.image
 	sh ../../../mkdirs.sh $(PREFIX)
 	cp pb.image $(PREFIX)/pb.image
 
-floppies: boot0.fd
+floppies: boot0.fd boot0.rm boot0.ud
 	cp boot0.fd $(FLOPPIES)/boot0.fd
+	cp boot0.rm $(FLOPPIES)/boot0.rm
+	cp boot0.ud $(FLOPPIES)/boot0.ud
 
 clean:
 	rm -f $(PROGS) boot0.fd.o  boot0.md.o  boot0.rm.o  boot0.ud.o

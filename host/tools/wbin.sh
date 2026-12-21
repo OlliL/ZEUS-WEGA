@@ -14,9 +14,10 @@ for t in cc scc cas as ld sld gld ar yacc lex chkout plz plzsys plzcg uimage; do
 	case $t in yacc|lex|plz|plzsys|plzcg|uimage) g=/usr/bin/$t ;; *) g=/bin/$t ;; esac
 	case $t in
 	# chkout writes the time of the checkout into ver.c ($D$): the kernel's date as in the shipped wega, 10.03.1989 09:57:01 (guest zone EST)
-	# (the clock of a machine of its own: z8k-emu Z8K_MACHINE, a description with "time"; nothing is written there)
+	# (the clock of a machine of its own: z8k-emu Z8K_MACHINE, a description with "time"; nothing is written there);
+	# CHKOUT_TIME=SECONDS another time (the kernel of the start disk, src/wega/uts/conf: 27.06.1989 14:38:13)
 	chkout) mkdir -p $d/chkout.machine && echo 'time 605545021' > $d/chkout.machine/machine
-		printf '#!/bin/sh\nZ8K_MACHINE=%s/chkout.machine exec %s -r %s %s "$@"\n' `cd $d && pwd` $emu $wega $g > $d/$t ;;
+		printf '#!/bin/sh\nm=%s/chkout.machine\nif [ -n "$CHKOUT_TIME" ]; then\n\tm=`mktemp -d`\n\techo "time $CHKOUT_TIME" > $m/machine\nfi\nZ8K_MACHINE=$m %s -r %s %s "$@"\nr=$?\n[ -z "$CHKOUT_TIME" ] || rm -rf $m\nexit $r\n' `cd $d && pwd` $emu $wega $g > $d/$t ;;
 	*) printf '#!/bin/sh\nexec ${WBIN_LOG:+python3 %s %s 4} %s -r %s %s "$@"\n' $wl $t $emu $wega $g > $d/$t ;;
 	esac
 	chmod +x $d/$t

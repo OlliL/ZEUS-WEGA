@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """mkstart.py - build the WEGA start disk (a UDOS disk, 80 cylinders x 2 sides x 16 sectors of 256 bytes) as a RAW image.
 
-  mkstart.py --out OUTDIR [--convert cqm,td0] [--dskconv PATH] [--files DIR]
+  mkstart.py --out OUTDIR [--tree PREFIX --floppies DIR] [--convert cqm,td0] [--dskconv PATH] [--files DIR]
 
   --out       the image is written to OUTDIR/start.raw
-  --files     the files of the disk (default: start/ in this directory, one file per line of start.csv)
+  --tree      the install tree (PREFIX of "make install"): the files of TREE below (boot, sa.*)
+  --floppies  the directory of "make -C src floppies": the files of FLOPPIES below (boot0.*, the kernel wega of the start disk,
+              the text variants of src/wega/etc/start, LF there, CR on the disk)
+  --files     the other files of the disk (default: start/files in this directory: the UDOS programs, the firmware, the
+              coupling software WEGA, README, OS.INIT; binaries kept, owner 2026-12-20)
   --convert   also write CopyQM (.cqm) and/or TeleDisk (.td0), see mkfloppies.py (libdsk 1.5.22 or newer, format p8000udos)
 
 start.csv lists the files in the order of the directory: the descriptor attributes (type, properties, record length, block
@@ -27,6 +31,10 @@ import udosfs as U  # noqa: E402
 import mkfloppies as M  # noqa: E402
 
 DISK_NAME = "WEGA-STARTDISK"
+# the files that the build makes: from the install tree and from the directory of "make floppies" (with --tree, --floppies)
+TREE = ("boot", "sa.cat", "sa.diags", "sa.format", "sa.install", "sa.mkfs", "sa.shipdisk", "sa.timer", "sa.verify")
+FLOPPIES = ("boot0.fd", "boot0.rm", "boot0.ud", "wega", "mfs", "rc_csh", "checklist", "INSTALL")
+TEXT = "20"	# the descriptor type of a text file: CR line ends
 
 
 def le2(v):
@@ -68,12 +76,19 @@ def run(args, planner=None):
                 dd[o:o + 8] = v
             d.put(U.DIR_DESC, dd)
             continue
-        path = os.path.join(files, r["store"])
+        src = files
+        if args.tree and r["name"] in TREE:
+            src = args.tree
+        elif args.floppies and r["name"] in FLOPPIES:
+            src = args.floppies
+        path = os.path.join(src, r["store"])
         if not os.path.isfile(path):
-            missing.append("missing %s (start/files/%s)" % (r["name"], r["store"]))
+            missing.append("missing %s (%s)" % (r["name"], path))
             continue
         rl, nrec = int(r["rl"], 16), int(r["records"])
         data = open(path, "rb").read()
+        if src == args.floppies and r["type"] == TEXT:
+            data = data.replace(b"\n", b"\r")
         if len(data) > nrec * rl:
             errors.append("%s: %d bytes are more than %d records of %d" % (r["name"], len(data), nrec, rl))
             continue
@@ -118,6 +133,8 @@ def run(args, planner=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--tree")
+    ap.add_argument("--floppies")
     ap.add_argument("--files")
     ap.add_argument("--convert", help="also write these formats beside the RAW image: cqm, td0 (comma separated)")
     ap.add_argument("--dskconv", default="dskconv", help="dskconv of libdsk %s or newer" % ".".join(map(str, M.DSKCONV_MIN)))

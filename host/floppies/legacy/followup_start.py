@@ -2,7 +2,7 @@
 """followup_start.py - the follow-up script of the first release (increment 180) for the start disk: builds it with mkstart.py
 and the layout of the original WEGA 3.1 start disk (legacy/start), so that the image is byte for byte the original.
 
-  followup_start.py --out OUTDIR [--convert cqm,td0] [--dskconv PATH] [--compare w31start.cqm|w31start.raw]
+  followup_start.py --out OUTDIR [--tree PREFIX --floppies DIR] [--convert cqm,td0] [--dskconv PATH] [--compare w31start.cqm|w31start.raw]
 
 legacy/start/layout.csv says where every file lies (descriptor, pointer sectors, records: NDOS chose the places by its own
 rules, udosfs.py does not model them), legacy/start/sectors/SS.TT holds the free sectors that are not E5H (left-overs), legacy/start/pad/NAME the bytes behind the
@@ -64,6 +64,8 @@ def compare(mine, orig, dskconv):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--tree")
+    ap.add_argument("--floppies")
     ap.add_argument("--files")
     ap.add_argument("--convert")
     ap.add_argument("--dskconv", default="dskconv")

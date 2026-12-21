@@ -4,6 +4,10 @@
 #   2. a copy of the files of git (src old host) in build/wega/tree: the working tree is not written
 #   3. make all, make install PREFIX=build/wega/root (OLDROOT build/wega/oldroot, the tools under the emulator build/wega/bin)
 #   4. the install tree against host/release/expected-wega31.csv (mkexpected.py check): stops on a difference
+#   5. the 14 installation floppies and the start disk (host/floppies, legacy/followup*.py: the layout of the originals), raw,
+#      .cqm, .td0; the raw images against host/release/images-wega31.sha256 (the checksums of the originals): stops on a difference
+#   6. build/out/wega: a ZIP per kind (wega31-floppies-raw.zip, -cqm, -td0; wega31-start-raw.zip, -cqm, -td0), the times of
+#      the files fixed (SOURCE_DATE_EPOCH, default 600000000), so that two runs give the same ZIP
 # Today with the tools of checkall (the originals of WEGA_ROOT under the emulator); without them: step 4 of 180.
 # The logs: build/wega/make.log, install.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
 # Environment: as paths.sh; MAKEJOBS (default -jNPROC).
@@ -59,4 +63,40 @@ if (cd $B/tree/src && PATH=$B/bin:$PATH make install PREFIX=$B/root MAKEARGS="$J
 fi
 
 # 4. the expected list
-python3 $HERE/mkexpected.py check $B/root
+python3 $HERE/mkexpected.py check $B/root || exit 1
+
+# 5. the floppies and the start disk
+F=$REPO/host/floppies
+rm -rf $B/floppies $B/images
+mkdir -p $B/images
+if (cd $B/tree/src && PATH=$B/bin:$PATH make floppies PREFIX=$B FLOPPIES=/floppies && cd ../host/pack && make) > $B/floppies.log 2>&1; then :; else
+	echo "release: make floppies failed, see $B/floppies.log" >&2
+	exit 1
+fi
+python3 $F/legacy/followup.py --tree $B/root --floppies $B/floppies --pack $B/tree/host/pack/pack --out $B/images/floppies \
+	--convert cqm,td0 --dskconv "$DSKCONV" >> $B/floppies.log 2>&1 || { echo "release: the floppies, see $B/floppies.log" >&2; exit 1; }
+python3 $F/legacy/followup_start.py --tree $B/root --floppies $B/floppies --out $B/images/start \
+	--convert cqm,td0 --dskconv "$DSKCONV" >> $B/floppies.log 2>&1 || { echo "release: the start disk, see $B/floppies.log" >&2; exit 1; }
+python3 - $HERE/images-wega31.sha256 $B/images/floppies $B/images/start <<'EOF' || exit 1
+import hashlib, os, sys
+want = dict(l.split()[::-1] for l in open(sys.argv[1]) if l.strip())
+bad = []
+for n, h in sorted(want.items()):
+    p = [os.path.join(d, n) for d in sys.argv[2:] if os.path.exists(os.path.join(d, n))]
+    if not p or hashlib.sha256(open(p[0], 'rb').read()).hexdigest() != h:
+        bad.append(n)
+print('release: %d of %d images as the originals' % (len(want) - len(bad), len(want)) + (': not ' + ' '.join(bad) if bad else ''))
+sys.exit(1 if bad else 0)
+EOF
+
+# 6. the ZIPs
+O=$REPO/build/out/wega
+rm -rf $O
+mkdir -p $O
+T=`python3 -c "import time; print(time.strftime('%Y%m%d%H%M.%S', time.gmtime(${SOURCE_DATE_EPOCH:-600000000})))"`
+for k in floppies start; do
+	for e in raw cqm td0; do
+		(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega31-$k-$e.zip `ls *.$e | sort`) || exit 1
+	done
+done
+echo "release: `ls $O | wc -l | tr -d ' '` ZIPs in $O"

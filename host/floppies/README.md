@@ -7,8 +7,9 @@ part of it.
 ## Quick start
 
 ```sh
+# all of it in one: make -C host release (host/release/release.sh: build/wega/images, build/out/wega)
 # 1. the install tree (PREFIX) comes from "make install" / host/tools/checkall.sh -b
-# 2. boot block of root1 (boot0.fd) and the host pack
+# 2. what the floppies and the start disk need besides it (boot0.*, the kernel of the start disk, the text variants) and the host pack
 make -C src floppies FLOPPIES=/path/to/floppies
 make -C host/pack
 
@@ -94,17 +95,18 @@ byte-identical in the tree, or have another size, have no place in the plan; the
 
 ## The start disk (increment 180)
 
-`w31start` is a UDOS disk (80 cylinders x 2 sides x 16 sectors of 256 bytes), built by `mkstart.py` (`--out DIR [--convert cqm,td0]
-[--dskconv PATH]`; CopyQM/TeleDisk with the libdsk format `p8000udos` of `libdskrc`). `start.csv` is the manifest (the files in the
-order of the directory, descriptor attributes, dates); `start/files/` holds the data of every file 1:1 (the file `WEGA` as
-`WEGA.koppel`), `start/system.bin` with `system.csv` the 38 sectors of the UDOS system that belong to no file. A missing file is
+`w31start` is a UDOS disk (80 cylinders x 2 sides x 16 sectors of 256 bytes), built by `mkstart.py` (`--out DIR [--tree PREFIX
+--floppies DIR] [--convert cqm,td0] [--dskconv PATH]`; CopyQM/TeleDisk with the libdsk format `p8000udos` of `libdskrc`). `start.csv` is the manifest (the files in the
+order of the directory, descriptor attributes, dates); the files the build makes come from the install tree (`boot`, `sa.*`) and from the directory of
+`make floppies` (`boot0.*`, the kernel `wega` of `src/wega/uts/conf`, the text variants `mfs`, `rc_csh`, `checklist`, `INSTALL` of
+`src/wega/etc/start`, LF there, CR on the disk); `start/files/` holds the data of the others 1:1 (UDOS programs, firmware, `DO`, `DAY`,
+`README`, `OS.INIT`, the coupling software `WEGA` as `WEGA.koppel`: binaries, owner 2026-12-20), `start/system.bin` with `system.csv` the 38 sectors of the UDOS system that belong to no file. A missing file is
 listed at the end (exit 1). `legacy/followup_start.py [--compare w31start.cqm]` makes the first release byte-identical with the
 original (`legacy/start/`: `layout.csv` the places of the sectors, `sectors/` left-overs, `pad/` bytes behind the data of two
-files); `extract_start.py` is the one-time reader of the original. The file system is `host/tools/udosfs.py`. What is to be replaced
-by built files, and with which tools: `../increments/180-release.md`.
+files); `extract_start.py` is the one-time reader of the original. The file system is `host/tools/udosfs.py`.
 
 ## Known / open
 
-- 16 files are still missing or not yet byte-identical in the tree (as, as2, plz, yacc, ...); the images are complete
-  only apart from those.
+- From the install tree of `make release` (2026-12-21) the 14 floppies and the start disk are byte for byte the originals (raw).
+- The `.cqm` of `dskconv` holds the time of its writing: two runs differ there (the `.td0` does not).
 - The boot of root1 and `sa.install` were not checked here (no MAME on macOS).

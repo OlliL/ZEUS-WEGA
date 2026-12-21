@@ -137,8 +137,12 @@ Each step ends with something that works; step 4 is the largest and stops none o
    - [ ] Raw image, from it the `.chd` by `chdman createhd`; a ZIP of each.
    - [ ] The Lua script that boots one of the two disks, and the test with it (from `mamerun.py`): hardware test, kernel, fsck of all partitions, multi-user, login, commands.
 3. [ ] **The floppies and the start disk** (the parts below): raw, `.cqm`, `.td0`, a ZIP for each kind.
-   - [ ] `mkfloppies.py` and `mkstart.py` with the tree of `build/wega/root`, compared with the checksums of the originals (in git, the images are not).
-   - [ ] The start disk: its built files from the tree, the kernel by a make target, the text variants as sources.
+   - [x] `mkfloppies.py` and `mkstart.py` with the tree of `build/wega/root`, compared with the checksums of the originals (in git, the images are not).
+     Done 2026-12-21: `release.sh` steps 5 and 6: `make floppies`, `legacy/followup.py`, `legacy/followup_start.py` (raw, `.cqm`, `.td0` in
+     `build/wega/images`), the raw images against `host/release/images-wega31.sha256` (15 of 15), six ZIPs in `build/out/wega`. Open: the `.cqm`
+     of `dskconv` holds the time of its writing (two runs give two ZIPs of `.cqm`; raw and `.td0` are the same).
+   - [x] The start disk: its built files from the tree, the kernel by a make target, the text variants as sources. Done 2026-12-21 (see "To do" of
+     the part start disk).
    - [ ] Test in MAME: the start disk boots; the installation with `sa.install` from the 14 floppies gives a tree equal to the expected list.
 4. [ ] **Without `tmp/wega31_root`.**
    - [ ] The missing C99 tools (table above): yacc, lex, chkout, uimage, plz, lint1 from the sources in `src`; each with its corpus as the others (candidate `host`).
@@ -167,8 +171,7 @@ The scripts are there and described in `host/floppies/README.md` (manifest, writ
 | `legacy/followup.py` and its tables | the layout of the originals: makes the images of 3.1 byte-identical; deleted with the first new release |
 | `extract_originals.py` | read the originals once; not used by the build |
 
-State: with the original files in the tree all 14 images are byte for byte the originals (2026-12-08). Open: the same with the tree of `make install` (complete by now), the
-installation from them in MAME.
+State: from the install tree of `make release` all 14 images are byte for byte the originals (2026-12-21). Open: the installation from them in MAME.
 
 ### Known about the floppies
 
@@ -234,7 +237,7 @@ installation from them in MAME.
 | `extract_start.py` | read the original once; not used by the build |
 | `host/tools/udosfs.py` | the UDOS file system |
 
-State: the disk is built byte-identical (raw), all of its files still from the copies in `start/files` (2026-12-08). To do: "To do" below.
+State: the disk is built byte-identical (raw) with the built files of `make release` (2026-12-21); `start/files` keeps only the binaries. To do: "To do" below.
 
 ### Disk and tools
 
@@ -283,14 +286,13 @@ install tree (cheap, first step; same `PREFIX` and `FLOPPIES` as 190).
 | `checklist` (A, 56) | `src/common/etc/checklist` | `/dev/rz1`, `/dev/rz2` added |
 | `INSTALL` (A, 1840) | none | "Installation der zweiten Platte fuer P8000-compact" (a shell script) |
 
-Needed: put the variants into the tree (e.g. `src/common/etc/compact/`) as sources and build the disk files from them; the files are
-text with CR line ends and an FFH end mark: the script converts. No tool is missing.
+Done: the variants are in `src/wega/etc/start` (LF); on the disk the files are text with CR line ends (the FFH behind them is the padding of the record).
 
 #### Kernel
 
 `wega` (B, 96628 bytes): solved 2026-12-20, byte-identical. It is the kernel as sysgen makes it: the line of `src/wega/uts/conf/make.wega` with `../dev/LIB2` (siok.o, lp.o,
 cpu2.o of LIB2) and the `event.o` of `conf/`, where the root kernel has `dev/wega/LIB2W` and `dev/wega/event.o`; `ver.c` checked out at 06/27/89 14:38:13
-(chkout with the machine line `time 614979493`). Linked from the objects of a checkall tree: cmp finds no difference. Needed: a target of `src/wega/uts/conf/Makefile`.
+(chkout with the machine line `time 614975893`, measured 2026-12-21; 614979493 gives 15:38:13: the guest zone has summer time). Linked from the objects of a checkall tree: cmp finds no difference. The target: `start/wega` of `src/wega/uts/conf/Makefile` (2026-12-21).
 
 #### Coupling software (Z80, the P8000 8-bit part)
 
@@ -318,9 +320,10 @@ Coupling software, firmware, `DO` and `DAY` stay binaries (decision of 2026-12-2
 
 ### To do
 
-1. Take the built files (boot*, sa.*) from the install tree and delete their copies in `start/files`.
-2. The variants (mfs, rc_csh, checklist, INSTALL) as sources in the tree, and the text conversion (LF to CR, end mark).
-3. A make target for the kernel of the start disk (found, see Kernel).
+1. [x] (2026-12-21) Take the built files (boot*, sa.*) from the install tree and delete their copies in `start/files`: `mkstart.py --tree --floppies`;
+   `make floppies` (`src/Makefile`) puts `boot0.fd`, `boot0.rm`, `boot0.ud` (`cmd/BOOT0`), the kernel and the variants there.
+2. [x] (2026-12-21: `src/wega/etc/start`, `make floppies` of `src/wega/etc`; the files have no end mark, `mkstart.py` makes LF to CR) The variants (mfs, rc_csh, checklist, INSTALL) as sources in the tree, and the text conversion (LF to CR, end mark).
+3. [x] (2026-12-21: `start/wega` of `src/wega/uts/conf/Makefile`, byte-identical; `CHKOUT_TIME` of the chkout of `host/tools/wbin.sh`) A make target for the kernel of the start disk (found, see Kernel).
 
 ## Not part of it
 
