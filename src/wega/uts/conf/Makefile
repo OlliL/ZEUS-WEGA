@@ -7,6 +7,7 @@
 #   make                       build wega, boot and the objects
 #   make install PREFIX=dir    install below dir (default /)
 #   make floppies FLOPPIES=dir put the kernel of the start disk (start/wega) into dir
+#   make disk2/wega [Z2=n]     the kernel of a disk with a /z of n blocks (default 200000: disk 2 of the release, increment 180)
 #   make clean                 remove the objects and the results
 
 SHELL = /bin/sh
@@ -55,6 +56,21 @@ start/wega: $(START_OBJ)
 start/ver.o: ver.c+
 	sh ../../../mkdirs.sh start
 	cd start ; CHKOUT_TIME=614975893 $(CHKOUT) ../ver.c+ ; $(SCC) -c ver.c
+
+# the kernel of disk 2 of the release (increment 180): wega with another size of /z (md4), the rest as wega; wpar.c compiled
+# in disk2/c with a copy of the headers in disk2/h (../h/mdsize.h with Z2 for Z; ../h itself is installed as it is)
+Z2 = 200000
+DISK2_OBJ = disk2/c/wpar.o ../dev/wega/event.o mch.o u.o ver.o fpe.o conf.o ../sys/LIB1 ../dev/wega/LIB2W
+
+disk2/wega: $(DISK2_OBJ)
+	$(SLD) -Ns -o disk2/wega -e start -X -i -Ms62 $(DISK2_OBJ)
+
+disk2/c/wpar.o: wpar.c ../h/sysparm.h ../h/mdsize.h ../h/ver.h
+	sh ../../../mkdirs.sh disk2/c disk2/h
+	cp wpar.c disk2/c/wpar.c
+	cp ../h/sysparm.h ../h/ver.h disk2/h
+	sed 's/^#define Z	.*/#define Z	$(Z2)/' ../h/mdsize.h > disk2/h/mdsize.h
+	cd disk2/c ; $(SCC) $(CFLAGS) -c wpar.c
 
 floppies: start/wega
 	cp start/wega $(FLOPPIES)/wega
@@ -121,6 +137,6 @@ install: all
 
 clean:
 	rm -f $(BL_OBJ) $(OBJ) arhdr.o ver.c ver.o BOOTLIB wega boot wpar30/wpar.o
-	rm -rf start
+	rm -rf start disk2
 
 .PHONY: all install floppies clean

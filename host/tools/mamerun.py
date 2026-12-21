@@ -9,7 +9,7 @@ NDOS, the coupling): a session starts MAME without picture and sound, its consol
         m.send('CAT D=1\\r')        # type (WEGA: parity=True, 7E1)
     # afterwards: m.floppy_raw(2) is the RAW image of drive 2 as MAME left it
 
-MAME: /mnt/share/git/mame/mame (MAME_BIN), its floptool beside it; ROMs: MAME_ROMS (the roms directory of that MAME
+MAME: MAME_BIN of paths.sh, its floptool beside it; ROMs: MAME_ROMS (the roms directory of that MAME
 tree: a directory per machine) and MAME_ROMS8 (the owner's ROM files, flat: linked as WORK/roms/p8000). The floppies go in as RAW (host/tools/imd.py: RAW -> IMD -> floptool -> MFI) and come back the same way.
 Machines (mame/LOG.md of the repository P8000): p8000 (8-bit only, UDOS), p8000_16 (with the 16-bit board: WEGA from a hard disk image)."""
 import os
@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import imd  # noqa: E402
 
-MAME = os.environ.get('MAME_BIN', '/mnt/share/git/mame/mame')
+MAME = paths.MAME_BIN
 FLOPTOOL = os.path.join(os.path.dirname(MAME), 'floptool')
 ROMS = os.environ.get('MAME_ROMS', '/mnt/share/git/mame/roms')	# a directory per machine (p8000_16 is there)
 ROMS8 = paths.MAME_ROMS8	# the ROMs flat, among them the
@@ -91,7 +91,7 @@ class Session:
             f.write(LUA % self.ctl)
         rd = os.path.join(work, 'roms', 'p8000')
         os.makedirs(rd, exist_ok=True)
-        for f in os.listdir(ROMS8):
+        for f in (os.listdir(ROMS8) if os.path.isdir(ROMS8) else ()):	# p8000_16 needs none of them
             if not os.path.exists(os.path.join(rd, f)):
                 os.symlink(os.path.join(ROMS8, f), os.path.join(rd, f))
         self.srv = socket.socket()

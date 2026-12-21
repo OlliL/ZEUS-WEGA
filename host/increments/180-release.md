@@ -50,6 +50,17 @@ and without the old compilers. So no effort goes into what is thrown away then (
 
 ## Known
 
+- The disks (measured 2026-12-21 on the owner's disks `P8000_formatted.chd` and `P8000_new.install_done.chd` of MAME, read only; `p8k_wdc.cpp`):
+  - The monitor boots by `O D` the block 0 of the disk (`firmware/MON16/p.boot.s` of the repository P8000, `DSK_BOOT`): the block 0 of md0 (`/usr`), where
+    `/etc/new.install` puts `/pb.image` (`dd ... conv=sync count=1`: 464 bytes and zeros). The rest of the first cylinder is zero but sector 0.
+  - Sector 0: `WDC_4.2`, PAR at 8 as `sa.format.c` writes it (drive type, cylinders little endian, heads, sectors, precompensation, ramp, the
+    six constants), BTT at 0x88 empty (`00 00 FF FF FF`). The other bytes are the RAM of the controller; `mkdisk.py` writes those of the disk
+    formatted in MAME (0x81 and the fields of `set_disk_valid`): a guess for the real controller.
+  - The partitions are the table `md_sizes` of the kernel (20 entries of short drive, long offset, long size; found by its structure); `mkdisk.py`
+    reads it from the kernel that goes onto the disk. The file systems as `/etc/mkfs` (i-list BLOCKS / 25 + 2: 522, 282, 162, 2431 as on the
+    installed disk), `lost+found` of 2560 bytes in each, names `/usr`, `/tmp`, `/z` with pack `1`, the root without a name (the installed disk; its
+    `/etc/new.install` would write `root 1`: not done there, measured). The root directories mode 777; `/tmp/man` lies in md2 below the mount point.
+  - md3 and md4 hold `lost+found` only; md1 (swap) is zero.
 - The expected list (`host/release/mkexpected.py write`, 2026-12-21): 1331 entries, 1197 files, 63 directories, 25 block and 46 character
   devices (with the links in `/dev`). The contents come from `tmp/wega31_root` without `/tmp`; mode, owner, devices and hard links from
   `host/floppies/manifest.csv`, the floppies of `usr*` below `/usr`, the name on the disk is `diskname` if given. The root and the manifest
@@ -129,13 +140,22 @@ Each step ends with something that works; step 4 is the largest and stops none o
      Done 2026-12-21 (`host/release/release.sh`, with the tools of checkall under the emulator): `build/wega/root`: 1197 of 1197 files as expected.
    - [x] Everything else the build makes lies in `build/wega` (OLDROOT: `build/wega/oldroot`), the results in `build/out/wega`; only the list and the scripts are in git.
    - [x] A later release writes the list anew on purpose (`mkexpected.py write`), never by the way.
-2. [ ] **The two disks.** Owner and devices come from the list: nobody has to be root, no emulator.
-   - [ ] A writer for a whole disk (from `mkzfs.py`, `wegafs.py`): parameter sector, no bad tracks, the partitions `/`, `/usr`, `/tmp`, `/z` with their file systems, swap, what the boot
+2. [x] **The two disks.** Owner and devices come from the list: nobody has to be root, no emulator.
+   - [x] A writer for a whole disk (from `mkzfs.py`, `wegafs.py`): parameter sector, no bad tracks, the partitions `/`, `/usr`, `/tmp`, `/z` with their file systems, swap, what the boot
      needs on the disk (to measure: `pb.image`, where it lies), fixed times, so that two runs give the same image.
-   - [ ] Disk 1: ROB K5504.50, the kernel and the root tree as released, `/z` empty.
-   - [ ] Disk 2: 227000 blocks, a kernel with Z 200000 (a make target, mdsize.h by a parameter), `src` on `/z` (the committed state, without what is built).
-   - [ ] Raw image, from it the `.chd` by `chdman createhd`; a ZIP of each.
-   - [ ] The Lua script that boots one of the two disks, and the test with it (from `mamerun.py`): hardware test, kernel, fsck of all partitions, multi-user, login, commands.
+     Done 2026-12-21: `host/release/mkdisk.py` (see Known, "The disks"). Times: SOURCE_DATE_EPOCH (default 600000000) for everything.
+   - [x] Disk 1: ROB K5504.50, the kernel and the root tree as released, `/z` empty.
+     Done 2026-12-21: `mkdisk.py --drive K5504`: 1331 of 1331 entries of the list read back.
+   - [x] Disk 2: 227000 blocks, a kernel with Z 200000 (a make target, mdsize.h by a parameter), `src` on `/z` (the committed state, without what is built).
+     Done 2026-12-21: `make disk2/wega [Z2=n]` of `src/wega/uts/conf` (wpar.c compiled with a copy of the headers, `mdsize.h` with Z2;
+     the installed `../h` stays as it is; 3 bytes differ from wega); `mkdisk.py --drive MAME151 --kernel disk2/wega --zgit`.
+   - [x] Raw image, from it the `.chd` by `chdman createhd`; a ZIP of each.
+     Done 2026-12-21: `release.sh` step 6 and 7; the `.chd` of `chdman createhd -c none` is the same in two runs.
+   - [x] The Lua script that boots one of the two disks, and the test with it (from `mamerun.py`): hardware test, kernel, fsck of all partitions, multi-user, login, commands.
+     Done 2026-12-21 for the test: `host/release/boottest.py` (mamerun.py, its Lua control), `make -C host release-test`: disk 1: RETURN, X,
+     NMI, the hardware test, the boot of md(0,16000)wega, the fsck of rc, multi-user, login wega/root, fsck -n of md0, md2, md3, md4, ls, df, cc
+     and scc compile and run a program: 10 of 10 on disk 1 and on disk 2 (its kernel: /z offset 27000, 200000 blocks); `--single`: O D, the single-user shell. Open: a Lua script alone (autoboot_script) for the
+     owner's manual native build in `host/mame/`.
 3. [ ] **The floppies and the start disk** (the parts below): raw, `.cqm`, `.td0`, a ZIP for each kind.
    - [x] `mkfloppies.py` and `mkstart.py` with the tree of `build/wega/root`, compared with the checksums of the originals (in git, the images are not).
      Done 2026-12-21: `release.sh` steps 5 and 6: `make floppies`, `legacy/followup.py`, `legacy/followup_start.py` (raw, `.cqm`, `.td0` in

@@ -12,6 +12,7 @@
 /src/common/cmd/cc/cparse/cgram1.c
 /src/wega/uts/conf/BOOTLIB
 /src/wega/uts/conf/boot
+/src/wega/uts/conf/disk2
 /src/wega/uts/conf/start
 /src/wega/uts/conf/ver.c
 /src/wega/uts/conf/wega

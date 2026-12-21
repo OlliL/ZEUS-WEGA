@@ -64,6 +64,11 @@ plz:
 release:
 	sh release/release.sh
 
+# the two disks of the release booted in MAME (multi-user, login, commands); after make release
+release-test:
+	python3 release/boottest.py ../build/wega/images/disk1/disk1.chd ../build/wega/boottest1
+	python3 release/boottest.py ../build/wega/images/disk2/disk2.chd ../build/wega/boottest2
+
 checkall:
 	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh
 
@@ -102,4 +107,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: conf release libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: conf release release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

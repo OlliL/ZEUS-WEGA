@@ -6,8 +6,12 @@
 #   4. the install tree against host/release/expected-wega31.csv (mkexpected.py check): stops on a difference
 #   5. the 14 installation floppies and the start disk (host/floppies, legacy/followup*.py: the layout of the originals), raw,
 #      .cqm, .td0; the raw images against host/release/images-wega31.sha256 (the checksums of the originals): stops on a difference
-#   6. build/out/wega: a ZIP per kind (wega31-floppies-raw.zip, -cqm, -td0; wega31-start-raw.zip, -cqm, -td0), the times of
-#      the files fixed (SOURCE_DATE_EPOCH, default 600000000), so that two runs give the same ZIP
+#   6. the two hard disks (mkdisk.py): disk1 (ROB K5504.50, the kernel and the tree as released, /z empty), disk2 (1024/16/18,
+#      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src and old on /z), raw and .chd (chdman createhd)
+#   7. build/out/wega: a ZIP per kind (wega31-floppies-raw.zip, -cqm, -td0; wega31-start-raw.zip, -cqm, -td0;
+#      wega31-disk1-raw.zip, -chd; wega31-disk2-raw.zip, -chd), the times of the files fixed (SOURCE_DATE_EPOCH, default
+#      600000000), so that two runs give the same ZIP
+# The boot test of the disks in MAME: make -C host release-test (boottest.py; after this).
 # Today with the tools of checkall (the originals of WEGA_ROOT under the emulator); without them: step 4 of 180.
 # The logs: build/wega/make.log, install.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
 # Environment: as paths.sh; MAKEJOBS (default -jNPROC).
@@ -89,14 +93,28 @@ print('release: %d of %d images as the originals' % (len(want) - len(bad), len(w
 sys.exit(1 if bad else 0)
 EOF
 
-# 6. the ZIPs
+# 6. the hard disks
+if (cd $B/tree/src/wega/uts/conf && PATH=$B/bin:$PATH make disk2/wega) > $B/disks.log 2>&1; then :; else
+	echo "release: the kernel of disk 2, see $B/disks.log" >&2
+	exit 1
+fi
+mkdir -p $B/images/disk1 $B/images/disk2
+python3 $HERE/mkdisk.py --tree $B/root --drive K5504 --out $B/images/disk1/disk1.raw >> $B/disks.log 2>&1 &&
+python3 $HERE/mkdisk.py --tree $B/root --drive MAME151 --kernel $B/tree/src/wega/uts/conf/disk2/wega --zgit \
+	--out $B/images/disk2/disk2.raw >> $B/disks.log 2>&1 || { echo "release: the disks, see $B/disks.log" >&2; exit 1; }
+for d in disk1:1024,5,18 disk2:1024,16,18; do
+	"$CHDMAN" createhd -i $B/images/${d%%:*}/${d%%:*}.raw -o $B/images/${d%%:*}/${d%%:*}.chd -chs ${d#*:} -ss 512 -c none -f >> $B/disks.log 2>&1 ||
+		{ echo "release: chdman, see $B/disks.log" >&2; exit 1; }
+done
+echo "release: `grep -c '^check:' $B/disks.log` disks, every entry of the list on them"
+
+# 7. the ZIPs
 O=$REPO/build/out/wega
 rm -rf $O
 mkdir -p $O
 T=`python3 -c "import time; print(time.strftime('%Y%m%d%H%M.%S', time.gmtime(${SOURCE_DATE_EPOCH:-600000000})))"`
-for k in floppies start; do
-	for e in raw cqm td0; do
-		(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega31-$k-$e.zip `ls *.$e | sort`) || exit 1
-	done
+for k in floppies:raw floppies:cqm floppies:td0 start:raw start:cqm start:td0 disk1:raw disk1:chd disk2:raw disk2:chd; do
+	e=${k#*:} k=${k%%:*}
+	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega31-$k-$e.zip `ls *.$e | sort`) || exit 1
 done
 echo "release: `ls $O | wc -l | tr -d ' '` ZIPs in $O"
