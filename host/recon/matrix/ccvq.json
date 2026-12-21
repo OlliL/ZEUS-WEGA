@@ -1,5 +1,5 @@
 {
- "commit": "7f6f2e15",
+ "commit": "5f0fc784",
  "defined_not_used": [],
  "modules": {
   "src/common/cmd/queuer/acfdigest.o": {
@@ -59,14 +59,14 @@
  "switches": {
   "OLD_D65": {
    "builds": [
-    "src/common/cmd/cc/codgen/build/nonsegvq"
+    "old/cc/codgen/build/nonsegvq"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:117"
    ],
    "same_binary": false,
-   "sources": "af86ef7a83d7b68dc5248f06eeea1d572b4033d6"
+   "sources": "9fa668170421eb5560e850e95c5ef63a97fe73fc"
   }
  },
  "version": "ccvq"

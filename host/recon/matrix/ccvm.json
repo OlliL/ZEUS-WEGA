@@ -1,5 +1,5 @@
 {
- "commit": "7f6f2e15",
+ "commit": "5f0fc784",
  "defined_not_used": [],
  "modules": {
   "src/common/cmd/ar.o": {
@@ -659,36 +659,36 @@
  "switches": {
   "OLD_D1S": {
    "builds": [
-    "src/common/cmd/cc/cparse/build/nonsegvm"
+    "old/cc/cparse/build/nonsegvm"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:44"
    ],
    "same_binary": false,
-   "sources": "7b041825918a738919569cb09c052430d1ef06df"
+   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
   },
   "OLD_D82": {
    "builds": [
-    "src/common/cmd/cc/cparse/build/nonsegvm"
+    "old/cc/cparse/build/nonsegvm"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:45"
    ],
    "same_binary": false,
-   "sources": "7b041825918a738919569cb09c052430d1ef06df"
+   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
   },
   "OLD_D8L": {
    "builds": [
-    "src/common/cmd/cc/cparse/build/nonsegvm"
+    "old/cc/cparse/build/nonsegvm"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:46"
    ],
    "same_binary": false,
-   "sources": "7b041825918a738919569cb09c052430d1ef06df"
+   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
   }
  },
  "version": "ccvm"

@@ -113,8 +113,9 @@ def key_of(obj):
 # ---------------------------------------------------------------- one stage under the emulator
 
 def guest_bin(root, prog, passes):
-    """the host file that runs as the guest path prog: a variant's pass or the file of the root"""
-    return passes.get(prog) or os.path.join(root, prog.lstrip('/'))
+    """the host file that runs as the guest path prog: a variant's pass or the file of the root. The drivers call their
+    passes relative to their own directory (/bin/../lib/v0/codgen): the pass of a variant is found by the normal path"""
+    return passes.get(prog) or passes.get(os.path.normpath(prog)) or os.path.join(root, prog.lstrip('/'))
 
 
 def run(store, root, prog, args, tmp, passes, stdin=None, stdout=None, cwd=None, binsha={}):

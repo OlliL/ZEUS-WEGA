@@ -3675,3 +3675,11 @@ byte-identical (scratch and tree).
   same but three of the kernel by sccvk: sys4.o, lock.o, iget.o. One pass at a time in a whole root: the scparse of vk alone makes the difference (`OLD_D1S`, the stale `sfldc` of a malloc'd entry: the malloc of the
   shipped libc hands out other entries). The scodgen, the spopt and the driver of stage 1 give the same.
 - So stage1 builds all but that scparse, stage2 that one with libc-v5 (`vkinstall`) and sldo.
+
+- matrix anew (2026-12-21, increment 178): after the move to old/ (old/cc, one header old/cc/oldcc.h for all passes) `oldcc.sh matrix log`,
+  `matrix -j 6`, `matrix check`: every row of the 19 versions (438) has the witnesses of the tables of 7f6f2e15, the check finds the tables
+  those of the sources. Three faults of the tools on the way: the headers of the WEGA root below tmp/ (now in the repository) were taken for
+  files of the git tree (matrixrun not_git, also in the key of a variant); the pass of a build dir of old/ (pass_of; the table column of the
+  old cas reads cas:old, was old:old); the drivers call their passes relative to their own directory (/bin/../lib/v0/codgen), the variant
+  passes stood under /lib/v0/codgen: no module was built with a variant, every witness 0 (matrixstage guest_bin: the normal path; every
+  measurement since the drivers were changed would have shown it).

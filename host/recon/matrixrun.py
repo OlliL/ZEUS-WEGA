@@ -433,7 +433,7 @@ def run(argv):
                 ob = ov = None
                 base, new = unit_asm(b, h, passes)
                 cas = V[v]['stages']['cas']
-                if new is not None and (new != base or cas in passes):
+                if new is not None and (new != base or cas in passes or os.path.normpath(cas) in passes):
                     root = ms.tool_root(v, b.oldroot)
                     ob, ov = measure_object(store, root, cas, base, {}), measure_object(store, root, cas, new, passes)
                     if ob is None or ov is None:

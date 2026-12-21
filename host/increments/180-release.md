@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 178: made in the new structure, its first test). Merged 2026-12-20 from 180 (whole system), 190 (installation floppies) and 191 (start disk), owner.
+open (next; made in the new structure of 178, its first test). Merged 2026-12-20 from 180 (whole system), 190 (installation floppies) and 191 (start disk), owner.
 
 ## Goal
 

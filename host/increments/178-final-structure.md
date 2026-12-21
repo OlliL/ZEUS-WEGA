@@ -2,8 +2,8 @@
 
 ## Status
 
-in progress (since 2026-12-21). The tree is in `~/git/ZEUS-WEGA`, branch `wega31` (github.com/OlliL/ZEUS-WEGA); the quirks are its issues
-(#1 to #567, taken forward from 195). Next: step 8, what was left open on the way (owner 2026-12-21: before 178 is closed).
+done 2026-12-21. The tree is in `~/git/ZEUS-WEGA`, branch `wega31` (github.com/OlliL/ZEUS-WEGA); the quirks are its issues
+(#1 to #567, taken forward from 195).
 
 ## Goal
 
@@ -291,8 +291,10 @@ None at the moment.
      the old parts; an object two parts need (ttytype.o: init, login) has its rule in both. Checked before the checkall: `make -n
      -B -k` gives the same 514 commands as the old parts, the 189 install lines are the same.
 
-8. [ ] What was left open on the way (owner 2026-12-21: done in 178, before it is closed):
-   - [ ] (run 2026-12-21: no switch new or gone, the sets of every version read from `old/cc/oldcc.h` are those of the tables; 438
+8. [x] (2026-12-21) What was left open on the way (owner 2026-12-21: done in 178, before it is closed):
+   - [x] a whole `host/recon/oldcc.sh matrix check` with the one header `old/cc/oldcc.h`: measured anew 2026-12-21 (matrix log,
+     matrix -j 6, check): the 438 rows of the 19 versions have the witnesses of before, the check is clean; the faults of the matrix tools
+     found on the way are in `old/OLDCC_LOG.md` are those of the tables; 438
      rows "the sources of its pass builds changed since 7f6f2e15": the key holds path and sha of every source, the move to old/cc
      changed them; matrixrun takes a header switch out by blanking its #define line (generic, now for all passes). Open: re-key
      the rows (the old passes are byte-identical, 51 of 51) or measure again) a whole `host/recon/oldcc.sh matrix check` with the one header `old/cc/oldcc.h` (in 5a the old passes were compared byte by
@@ -305,7 +307,7 @@ None at the moment.
      path of `host/recon` and `host/tools` is in the tree (the rest are placeholders of their documentation); `regslots/setup.sh`
      builds its scratch cparse from `old/cc` (the experiment needs the OLD_D1S form, gone from `src/common` in 5b) in a mirror of
      `old/`, and reads make from the history under its old path (`16097d04:WEGA/src/cmd/make`); run through.
-   - [ ] `compare/README.de.md`: the section on the systems and the key of the store (in `README.md`).
+   - [x] `compare/README.de.md`: the section on the systems and the key of the store (in `README.md`); done 2026-12-21.
 
 After this increment: increment 180 (the release, made in this structure: a test of it), then 195 (the squashed merge, the tag `v3.1-wega`, the quirks as
 issues), then 200 (ZEUS 3.21).

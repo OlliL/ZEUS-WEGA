@@ -1,5 +1,5 @@
 {
- "commit": "7f6f2e15",
+ "commit": "5f0fc784",
  "defined_not_used": [],
  "modules": {
   "src/common/cmd/ps/kpa.o": {
@@ -339,80 +339,80 @@
  "switches": {
   "OLD_D1S": {
    "builds": [
-    "src/common/cmd/cc/cparse/build/segvk"
+    "old/cc/cparse/build/segvk"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:72"
    ],
    "same_binary": false,
-   "sources": "7b041825918a738919569cb09c052430d1ef06df"
+   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
   },
   "OLD_D24": {
    "builds": [
-    "src/common/cmd/cc/codgen/build/segvk"
+    "old/cc/codgen/build/segvk"
    ],
    "error": null,
    "from": [
-    "src/common/cmd/cc/codgen/oldcc.h:46"
+    "old/cc/oldcc.h:159"
    ],
    "same_binary": false,
-   "sources": "f712d0f8a650cb2da11799b144f2fd1f3fd3f11a"
+   "sources": "00f13a2a61b8090142c961184a5e59157d890267"
   },
   "OLD_D25": {
    "builds": [
-    "src/common/cmd/cc/cparse/build/segvk"
+    "old/cc/cparse/build/segvk"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:71"
    ],
    "same_binary": false,
-   "sources": "7b041825918a738919569cb09c052430d1ef06df"
+   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
   },
   "OLD_D29": {
    "builds": [
-    "src/common/cmd/cc/popt/build/segvk"
+    "old/cc/popt/build/segvk"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:294"
    ],
    "same_binary": false,
-   "sources": "c4eac3cfc806be8d77f55f3d534d246be78bdeb8"
+   "sources": "587683fca953b305f626a356710469d304cf0b80"
   },
   "OLD_D3": {
    "builds": [
-    "src/common/cmd/cc/codgen/build/segvk"
+    "old/cc/codgen/build/segvk"
    ],
    "error": null,
    "from": [
-    "src/common/cmd/cc/codgen/oldcc.h:45"
+    "old/cc/oldcc.h:158"
    ],
    "same_binary": false,
-   "sources": "f712d0f8a650cb2da11799b144f2fd1f3fd3f11a"
+   "sources": "00f13a2a61b8090142c961184a5e59157d890267"
   },
   "OLD_D82": {
    "builds": [
-    "src/common/cmd/cc/cparse/build/segvk"
+    "old/cc/cparse/build/segvk"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:73"
    ],
    "same_binary": false,
-   "sources": "7b041825918a738919569cb09c052430d1ef06df"
+   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
   },
   "OLD_D8L": {
    "builds": [
-    "src/common/cmd/cc/cparse/build/segvk"
+    "old/cc/cparse/build/segvk"
    ],
    "error": null,
    "from": [
-    "-D"
+    "old/cc/oldcc.h:74"
    ],
    "same_binary": false,
-   "sources": "7b041825918a738919569cb09c052430d1ef06df"
+   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
   }
  },
  "version": "sccvk"
