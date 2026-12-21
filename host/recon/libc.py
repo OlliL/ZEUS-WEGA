@@ -406,7 +406,7 @@ pl_HERE = _RECON
 pl_TOP = os.path.normpath(os.path.join(pl_HERE, '..', '..'))
 
 pl_WEGA = os.environ.get('WEGA', os.path.normpath(os.path.join(pl_TOP, 'tmp', 'wega31_root')))
-pl_OLDLIBC = os.path.join(pl_TOP, 'src', 'common', 'lib', 'oldlibc')
+pl_OLDLIBC = os.path.join(pl_TOP, 'old', 'lib', 'oldlibc')
 pl_LIBCOBJ = os.path.join(pl_TOP, 'src', 'common', 'lib', 'libc', 'build', 'nonseg')
 pl_SKIP = ('fakcu',)
 pl_GAPRUN = 16
@@ -666,7 +666,7 @@ make -C old/lib/oldlibc and old/lib/oldslibc first. Output: host/LIBC_MEMBERS.md
 tb_HERE = _RECON
 
 tb_TOP = pl_TOP
-tb_OLDSLIBC = os.path.join(tb_TOP, 'src', 'common', 'lib', 'oldslibc')
+tb_OLDSLIBC = os.path.join(tb_TOP, 'old', 'lib', 'oldslibc')
 tb_SLIBCOBJ = os.path.join(tb_TOP, 'src', 'common', 'lib', 'libc', 'build', 'seg')
 tb_COVERAGE = os.path.join(tb_TOP, 'src', 'COVERAGE.md')
 # the complete root of WEGA of this host (macOS: with getty, GETTY, init, INIT)
@@ -2084,7 +2084,7 @@ def fs_main():
                 if h.endswith('.h'):
                     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(src)), h), w)
             if not os.path.exists(os.path.join(w, 'stdio.h')):    # the header of the old programs (char *_ptr)
-                shutil.copy(os.path.join(fs_HERE, '..', '..', 'src', 'common', 'head', 'oldv7', 'stdio.h'), w)
+                shutil.copy(os.path.join(fs_HERE, '..', '..', 'old', 'head', 'oldv7', 'stdio.h'), w)
             r = subprocess.run([fs_EMU, '-r', root, cc] + ([fl] if fl else []) + defs + ['-c', base + '.c'], cwd=w, capture_output=True, text=True, timeout=600)
             obj = os.path.join(w, base + '.o')
             if not os.path.exists(obj):

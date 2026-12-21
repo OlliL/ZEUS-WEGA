@@ -270,8 +270,8 @@ None at the moment.
      cas and the old sld (`oldcas`, `oldinstall`, `sldo`) go from `src/common`, they are only in `old/`. checkall: cc, cas, sld byte-identical.
      The host ports too (owner 2026-12-21): `host/cc/codgen` (its stale copy `oldcc.h` goes), `host/cc/cparse`, `host/cc/popt` by the same
      `unifdef` (their `OLD_` code is dead: no host build sets a version); the old cas of the host (`host/cas`, `make casold`, the corpus
-     `casold`) goes, nobody uses it: checkall's check "cas by vc (the model)" (`CAS=$T/cas_old`) takes the old cas of OLDROOT
-     (`lib/old/cas` under the emulator) or goes. The matrix tools (`oldcc.sh`, `oldvar.sh`, `matrixfind.py`, `matrixrun.py`) build in
+     `casold`) goes, nobody uses it (checkall's check "cas by vc (the model)" does not need it: its `$T/cas_old` runs the old cas of
+     OLDROOT, `lib/old/cas`, under the emulator). The matrix tools (`oldcc.sh`, `oldvar.sh`, `matrixfind.py`, `matrixrun.py`) build in
      `old/cc` and stay in `host/recon`; whether the matrix reads the switches of `old/cc/oldcc.h` right is shown only by a whole
      `oldcc.sh matrix check` (not run in 5a: the old passes were compared byte by byte instead, 51 of 51).
 6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA. The key of an original's result in the store no longer depends on

@@ -74,7 +74,7 @@ def main():
         if os.path.exists(os.path.join(work,obj)): os.remove(os.path.join(work,obj))
         hdr=os.path.join(work,'stdio.h')
         if oldhdr:
-            shutil.copy(os.path.join(HERE,'..','..','src','common','head','oldv7','stdio.h'),hdr)
+            shutil.copy(os.path.join(HERE,'..','..','old','head','oldv7','stdio.h'),hdr)
         elif os.path.exists(hdr):
             os.remove(hdr)
         r=subprocess.run(['timeout','300',EMU]+cc+['-O']+(['-I.'] if oldhdr else [])+['-c',src],cwd=work,capture_output=True,text=True)

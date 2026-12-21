@@ -42,7 +42,7 @@ def model_link(work, objs):
     cp = os.path.normpath(os.path.join(here, '..', '..', 'src', 'common', 'cmd', 'cc', 'cparse'))
     crt = os.path.join(cp, 'crt0.o')
     hostld = os.path.normpath(os.path.join(cp, '..', '..', '..', '..', 'host', 'ld', 'ld'))
-    libc = [os.path.join(cp, '..', '..', '..', 'lib', 'libc-v7.a')]
+    libc = [os.path.join(here, '..', '..', 'old', 'lib', 'libc-v7.a')]
     return [os.environ.get('LDBIN', hostld), '-i', '-e', 'start', crt] + objs + libc + ['-o', 'cparsem']
 
 

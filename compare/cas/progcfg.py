@@ -34,9 +34,9 @@ def model_prepare(work):
     os.rename(os.path.join(work, 'y.tab.c'), os.path.join(work, 'parser.c'))
     here = os.path.dirname(os.path.abspath(__file__))
     import shutil
-    shutil.copy(os.path.join(here, '..', '..', 'src', 'common', 'lib', 'slibc-v11.a'), work)
+    shutil.copy(os.path.join(here, '..', '..', 'old', 'lib', 'slibc-v11.a'), work)
     # the old stdio.h (old/head/oldv7, -I of src/common/cmd/cas/Makefile): #include "stdio.h" finds it in the work directory
-    shutil.copy(os.path.join(here, '..', '..', 'src', 'common', 'head', 'oldv7', 'stdio.h'), work)
+    shutil.copy(os.path.join(here, '..', '..', 'old', 'head', 'oldv7', 'stdio.h'), work)
 
 
 def model_link(work, objs):

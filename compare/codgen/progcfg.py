@@ -22,7 +22,7 @@ def model_link(work, objs):
     here = os.path.dirname(os.path.abspath(__file__))
     src = os.path.normpath(os.path.join(here, '..', '..', 'src', 'common', 'cmd', 'cc', 'codgen'))
     hostld = os.path.normpath(os.path.join(src, '..', '..', '..', '..', 'host', 'ld', 'ld'))
-    libc = [os.path.join(src, '..', '..', '..', 'lib', 'libc-v5.a')]
+    libc = [os.path.join(here, '..', '..', 'old', 'lib', 'libc-v5.a')]
     crt = os.path.join(src, 'crt0.o')  # make crt0.o
     return [os.environ.get('LDBIN', hostld), '-X', '-e', 'start', '-i', crt] + objs + libc + ['-o', 'codgenm']
 
