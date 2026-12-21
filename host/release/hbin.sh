@@ -1,6 +1,6 @@
 #!/bin/sh
 # hbin.sh DIR: the C99 tools of host/ under the names of the WEGA tools, for the PATH of make in front of wbin.sh (increment
-# 180, step 4): cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size, yacc, lex, as, plz, plzsys, plzcg, uimage as symbolic links, chkout, sh the sh of the host (a driver finds its passes next to its
+# 180, step 4): cc, scc, ld, sld, gld, cas, ar, ranlib, strip, size, yacc, lex, as, plz, plzsys, plzcg, uimage as symbolic links, chkout, hrun (the $(RUN) of the Makefiles), sh the sh of the host (a driver finds its passes next to its
 # executable). The files of the system they read (crt0, libc, the headers, the libraries of -l and of absolute names) lie
 # below $WEGA_ROOT, which the caller sets. Built first: make -C host all. What has no C99 tool yet stays with wbin.sh.
 set -e
@@ -21,5 +21,31 @@ done
 [ -x $H/chkout/chkout ] || { echo "hbin.sh: $H/chkout/chkout is missing (make -C host all)" >&2; exit 1; }
 printf '#!/bin/sh\nunset TZ\nCHKOUT_TIME=${CHKOUT_TIME:-605545021} exec %s "$@"\n' $H/chkout/chkout > "$1/chkout"
 chmod +x "$1/chkout"
+# hrun PROGRAM [ARG ...]: the $(RUN) of the Makefiles (a program of the WEGA system that a Makefile runs itself) on the host
+# tools: /lib/cpp the cpp of host/cc/cpp, /usr/lib/lint1 the lint1 of host/lint1, /bin/cp the cp of the host with the
+# absolute names of WEGA below $WEGA_ROOT (cp /lib/crt0.o NAME); every other program by wrun (wbin.sh: under the emulator)
+for t in cc/cpp/cpp lint1/lint1; do
+	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
+done
+cat > "$1/hrun" <<EOF2
+#!/bin/sh
+p=\$1
+shift
+case \$p in
+/lib/cpp)	exec $H/cc/cpp/cpp "\$@" ;;
+/usr/lib/lint1)	exec $H/lint1/lint1 "\$@" ;;
+/bin/cp)
+	for a in "\$@"; do
+		case \$a in
+		/*) [ -e "\$WEGA_ROOT\$a" ] && a=\$WEGA_ROOT\$a ;;
+		esac
+		set -- "\$@" "\$a"
+		shift
+	done
+	exec cp "\$@" ;;
+*)	exec wrun "\$p" "\$@" ;;
+esac
+EOF2
+chmod +x "$1/hrun"
 # the scripts that the Makefiles run (sh mkar.sh ...): the sh of the host (owner 2026-12-21: /bin/sh of WEGA is not ported)
 ln -sf /bin/sh "$1/sh"

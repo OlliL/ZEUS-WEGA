@@ -64,6 +64,7 @@ if [ -n "$RELEASE_HOSTTOOLS" ]; then	# step 4 of 180: the C99 tools of host/ in 
 	export WEGA_ROOT	# the files of the system the host tools read (today the original root)
 fi
 RUN=wrun
+[ -n "$RELEASE_HOSTTOOLS" ] && RUN=hrun	# hbin.sh: cpp, lint1 and cp of the host, the rest by wrun
 export RUN
 if (cd $B/tree/src && PATH=$P:$PATH make all OLDROOT=$B/oldroot MAKEARGS="$J") > $B/make.log 2>&1; then :; else
 	echo "release: make all failed, see $B/make.log" >&2
