@@ -297,7 +297,9 @@ None at the moment.
      changed them; matrixrun takes a header switch out by blanking its #define line (generic, now for all passes). Open: re-key
      the rows (the old passes are byte-identical, 51 of 51) or measure again) a whole `host/recon/oldcc.sh matrix check` with the one header `old/cc/oldcc.h` (in 5a the old passes were compared byte by
      byte instead, 51 of 51); the matrix tools build in `old/cc`;
-   - [ ] `host/tools/coverage.py` (`host/COVERAGE.md`) in the new tree (it maps to the paths of before inside; it needs the install
+   - [x] (2026-12-21: run on an install tree of the working tree; it writes host/COVERAGE.md, reads the parts Make.bin ... and their
+     install lines; 1197 files exact; the new table differs from the one turned by the move only where that one was wrong: .cshrc in
+     src/wega/etc, ex by ccv0a alone, mkstr is a tool of its build) `host/tools/coverage.py` (`host/COVERAGE.md`) in the new tree (it maps to the paths of before inside; it needs the install
      tree of `checkall.sh -b`);
    - [x] the recon tools of `host/recon`: they follow only by their paths (checkall runs few of them). Checked 2026-12-21: every fixed
      path of `host/recon` and `host/tools` is in the tree (the rest are placeholders of their documentation); `regslots/setup.sh`

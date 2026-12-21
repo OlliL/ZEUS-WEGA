@@ -133,7 +133,7 @@ def installed_by(rel):
             if 'Makefile' not in fn:
                 continue
             try:
-                text = open(os.path.join(dp, 'Makefile'), errors='replace').read()
+                text = read_make(os.path.join(dp, 'Makefile'))	# with its parts (the install lines of src/common/cmd are there)
             except OSError:
                 continue
             if '$(PREFIX)' not in text:
@@ -202,9 +202,10 @@ def _find_source(rel):
 
 
 def read_make(path):
-    """a Makefile with its parts Make.vars, Make.1 ... beside it (src/common/cmd: too much for the make of WEGA in one file)"""
+    """a Makefile with its parts beside it: Make.vars and the parts by install directory, Make.bin, Make.usr.bin.1 ...
+    (src/common/cmd: too much for the make of WEGA in one file)"""
     d = os.path.dirname(path)
-    parts = sorted(f for f in os.listdir(d) if re.match(r'Make\.(vars|\d+)$', f)) if os.path.isdir(d) else []
+    parts = sorted(f for f in os.listdir(d) if re.match(r'Make\.[\w.]+$', f)) if os.path.isdir(d) else []
     return '\n'.join(open(p, errors='replace').read() for p in [path] + [os.path.join(d, f) for f in parts])
 
 
@@ -442,7 +443,7 @@ def dating():
 
 
 def main():
-    out = SRC + '/COVERAGE.md'
+    out = os.path.join(REPO, 'host', 'COVERAGE.md')
     a = sys.argv[1:]
     if a[:1] == ['-o']:
         out = a[1]

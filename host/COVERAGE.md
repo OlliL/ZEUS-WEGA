@@ -26,7 +26,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `.cshrc` | text | `src/common/etc` | exact | - | - |
+| `.cshrc` | text | `src/wega/etc` | exact | - | - |
 | `boot` | binary E707 | `src/wega/uts/conf` | exact | cc | BOOTLIB |
 | `pb.image` | data | `src/wega/cmd/BOOT0` | exact | - | - |
 | `sa.cat` | binary E707 | `src/wega/cmd/standalone` | exact | cc | libb.a |
@@ -74,10 +74,10 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/echo` | binary E707 | `src/common/cmd/echo.c` | exact | ccv0 | libc-v1.a |
 | `bin/echo2` | binary E707 | `src/common/cmd/echo2.c` | exact | ccv0 | libc-v1.a |
 | `bin/ed` | binary E707 | `src/common/cmd/ed` | exact | ccv1 | libc-v4.a |
-| `bin/edit` | binary E711 | `src/common/cmd/ex` | exact | ccv0a, cc | libtermlib-v1.a, libc-v11.a |
+| `bin/edit` | binary E711 | `src/common/cmd/ex` | exact | ccv0a | libtermlib-v1.a, libc-v11.a |
 | `bin/egrep` | binary E707 | `src/common/cmd/egrep.y` | exact | ccvm | libc.a |
 | `bin/env` | binary E707 | `src/common/cmd/env.c` | exact | ccv0 | libc-v1.a |
-| `bin/ex` | binary E711 | `src/common/cmd/ex` | exact | ccv0a, cc | libtermlib-v1.a, libc-v11.a |
+| `bin/ex` | binary E711 | `src/common/cmd/ex` | exact | ccv0a | libtermlib-v1.a, libc-v11.a |
 | `bin/fc` | binary E607 | `src/wega/cmd/fse` | exact | scc | slibc.a |
 | `bin/file` | binary E707 | `src/common/cmd/file.c` | exact | ccv0 | libc-v1.a |
 | `bin/find` | binary E707 | `src/common/cmd/find.c` | exact | ccv0p | libc-v7.a |
@@ -149,8 +149,8 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/uusend` | binary E707 | `src/common/cmd/uucp` | exact | cc | libc.a |
 | `bin/uux` | binary E707 | `src/common/cmd/uucp` | exact | cc | libc.a |
 | `bin/verify` | binary E707 | `src/wega/cmd/verify` | exact | cc | libc.a |
-| `bin/vi` | binary E711 | `src/common/cmd/ex` | exact | ccv0a, cc | libtermlib-v1.a, libc-v11.a |
-| `bin/view` | binary E711 | `src/common/cmd/ex` | exact | ccv0a, cc | libtermlib-v1.a, libc-v11.a |
+| `bin/vi` | binary E711 | `src/common/cmd/ex` | exact | ccv0a | libtermlib-v1.a, libc-v11.a |
+| `bin/view` | binary E711 | `src/common/cmd/ex` | exact | ccv0a | libtermlib-v1.a, libc-v11.a |
 | `bin/whereis` | binary E707 | `src/common/cmd/whereis.c` | exact | ccv0 | libc-v1.a |
 | `bin/who` | binary E707 | `src/common/cmd/who.c` | exact | ccvm | libc.a |
 | `bin/whodo` | text | `src/common/cmd/whodo.sh` | exact | - | - |
