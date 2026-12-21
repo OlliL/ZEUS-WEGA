@@ -21,13 +21,13 @@ ROOT_FILES = ['usr/include']
 PREP_FILES = ['lib/cpp', 'usr/include']
 EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file t.I contains abs\n'}
 
-# the message gives the offset of the name in place of the name (KNOWLEDGE.md, "Quirks fixed in the shipped build")
+# the message gives the offset of the name in place of the name (issue #501)
 FIXED = {'void f() { return 1; }': "fixed: output 'function p not entered at top cannot' 'function f cannot'\n"}
 
 
 def normalize(what, data):
     """the .S file without the register byte (+5) of the symbols that are no register variable and no field: cparse sets
-    it only for these, else the byte is what the heap held before (KNOWLEDGE.md, quirks of /lib/cparse); it differs in a
+    it only for these, else the byte is what the heap held before (issue #180); it differs in a
     build with another data layout"""
     if isinstance(data, str) or not what.endswith('.S'):
         return data

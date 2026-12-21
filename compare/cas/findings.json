@@ -506,7 +506,7 @@
    "file": "expr.c",
    "orig": "0x543c",
    "status": "exact",
-   "note": "Quirk of the original: `^O` of a constant passes `(unsigned char)value` where mknode1 takes a long (KNOWLEDGE.md, quirks).",
+   "note": "Quirk of the original: `^O` of a constant passes `(unsigned char)value` where mknode1 takes a long (issue #554).",
    "symptoms": [
     "S-EXPR-BYTE",
     "S-QUIRK"

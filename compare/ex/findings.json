@@ -897,7 +897,7 @@
    "orig": "0x4cb4",
    "size_orig": 314,
    "status": "exact",
-   "note": "loc2 = sp + (linebuf - genbuf): the compiler of ex computes the difference of the two arrays (v0a OLD_D65); v0, v1 and the shipped cc fold it to 0, wrong code (KNOWLEDGE.md quirks).",
+   "note": "loc2 = sp + (linebuf - genbuf): the compiler of ex computes the difference of the two arrays (v0a OLD_D65); v0, v1 and the shipped cc fold it to 0, wrong code (issue #556).",
    "symptoms": [
     "S-EXPR-FOLD",
     "S-QUIRK",

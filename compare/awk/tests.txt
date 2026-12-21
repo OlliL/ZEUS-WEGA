@@ -104,7 +104,7 @@ step: awk -f nofile t.in
 
 == usage
 # src main.c: no program; error() prints the record number from *NR, but NR is still the null pointer (syminit comes
-# later): the original reads the bytes at address 0 (host/KNOWLEDGE.md, quirks); the shipped build tests NR first
+# later): the original reads the bytes at address 0 (issue #440); the shipped build tests NR first
 x
 -- case
 step: awk

@@ -46,7 +46,7 @@ struct direct dbuf;
 /*
  * The entries of .contents lie behind the break (sbrk), the end is sbrk(0), modify reserves NADD entries behind it.
  * The malloc of the shipped libc takes that memory too (getline's calloc cleared entries): there they are malloc'ed
- * with the room for NADD, and readc keeps their end (KNOWLEDGE.md, "Quirks fixed in the shipped build").
+ * with the room for NADD, and readc keeps their end (issue #541).
  */
 #ifdef SHIPPED
 struct entry *endc;

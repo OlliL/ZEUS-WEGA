@@ -33,7 +33,7 @@ Lines without comments and blanks that also stand in the file.
 - -F: a blank after a plain file also in the stream format (bls: not with -m).
 - Its own printf (`lsprintf`, name guessed; `#define printf lsprintf`) and `_doprnt`: integers and strings, the output
   through pputchar (so outcol counts everything), no floating point. The printf member of libc stays in the link for
-  fprintf and calls this `_doprnt` with six arguments where it takes four (KNOWLEDGE.md, quirks).
+  fprintf and calls this `_doprnt` with six arguments where it takes four (issue #5).
 
 ## Forms that follow the bytes
 

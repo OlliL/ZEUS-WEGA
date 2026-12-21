@@ -95,7 +95,7 @@ FILE *file;
 		width = 0;
 #ifdef SHIPPED
 		/* the sign at fin: below tests base and val, which only the number conversions set: without this a %s or %c
-		 * behind a stale -10 and a negative value prints a '-' and drops a character (KNOWLEDGE.md, quirks) */
+		 * behind a stale -10 and a negative value prints a '-' and drops a character (issue #543) */
 		base = 0;
 #endif
 		prec = -1;

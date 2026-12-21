@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x004e | Quirks of the original (KNOWLEDGE.md, Bugs and quirks): open(...) < 1 takes descriptor 0 as a failure (System III); WEGA's IFTAPE tests equal(s,"rmt",3) twice (the second test is dead), and /dev/rct; with -n the label is written without fsi ever opened (close of an unset local). |
+| main | 0x004e | Quirks of the original (issue #278, Bugs and quirks): open(...) < 1 takes descriptor 0 as a failure (System III); WEGA's IFTAPE tests equal(s,"rmt",3) twice (the second test is dead), and /dev/rct; with -n the label is written without fsi ever opened (close of an unset local). |
 | equal | 0x03aa | if(*s1 == *s2) {; as in System III: the empty statement costs nothing. |
 
 ## Differences from the base

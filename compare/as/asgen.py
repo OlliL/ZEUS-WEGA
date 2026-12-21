@@ -850,7 +850,7 @@ ERRS = {
     'nested_ext': (['ld r5,ext[1]', 'ld r5,ext.a', 'ld r5,#SIZEOF ext', 'jp wv', 'call arr', 'jr ext', 'djnz r3,ext',
                     'calr wv', 'ldr r5,ext', 'callr wv'], ''),
     # the errors no other case gives, from the condition at each call in the source (1, 11, 43, 82, 171, 172, 183,
-    # 186, 236, 242; 72 below); 33, 71, 180, 181, 229 are not reachable (KNOWLEDGE.md, quirks of /bin/as)
+    # 186, 236, 242; 72 below); 33, 71, 180, 181, 229 are not reachable (the issues labelled prog:as)
     'adjacent': (["ld r5,wv%", "ld r5,wv'a'", "ld r5,#'ab'x", "ld r5,#'ab'5", "ld r5,#1 ^"], ''),
     'typehead': ([], '  a1 ARRAY 4 WORD\n  a2 ARRAY (4 WORD)\n  r1 RECORD a WORD\n'),
     'typeinit': ([], 'TYPE\n  T1 WORD := 1\n  T2 ARRAY [2 WORD] := [1 2]\nGLOBAL\n'),

@@ -6,9 +6,9 @@ editor: every case runs with the minimal terminal of the emulator (machine: cons
 terminal of the parameter block; other ones through /etc/termcap), the keys typed by the operator. Each case has its own
 directory: .fse and errmsg (fse reads and writes them in its current directory) are files of the case.
 Not in the corpus: the end of the input at "Press <ET> to continue" and at "Save before quit ?" (fse waits there for
-ever: KNOWLEDGE.md, quirks), fse without TERM (getenv gives 0: strcmp reads the data at address 0), ^UM to a directory without
+ever: issue #265), fse without TERM (getenv gives 0: strcmp reads the data at address 0), ^UM to a directory without
 permission. normalize(): the bytes of .fse behind the NUL of the file name are set to 0 (left in the buffer, a time among
-them: KNOWLEDGE.md, quirks)."""
+them: issue #264)."""
 import os
 import sys
 

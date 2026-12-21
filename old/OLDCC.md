@@ -1189,7 +1189,7 @@ troff ptps `(!(mpts & DBL))^(!(j & 0200))` of V7 (j in r13); the global mpts tak
 ### D88 A string constant as a condition is true
 
 v0, v0a, v0z, v0p, vc `OLD_D88` (codgen, cbranch): `eq(argv[1], "-r")` of ex.h, `((a) && (b) && strcmp(a, b) == 0)`: the string constant is an ICON with the number of its label in rval and no name; the shipped codgen
-takes it for 0 and jumps to the false label (a bug, KNOWLEDGE.md quirks), the old one goes on, as the portable compiler (`p->lval || p->name[0]`). One witness with the text of the base: ex2.13recover
+takes it for 0 and jumps to the false label (a bug, issue #555), the old one goes on, as the portable compiler (`p->lval || p->name[0]`). One witness with the text of the base: ex2.13recover
 main (v0p). v1 and later: not measured.
 
 ### D85 Two labels more for each function

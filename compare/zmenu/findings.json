@@ -91,7 +91,7 @@
     "0x0000",
     "0x002a"
    ],
-   "note": "reads ap[2] unset (strncpy of 2 characters) for the hour of ZMTIME=AMPM: under SHIPPED ap[2] = 0; its printw with two and more arguments needs the shipped libcurses with _sprintw fixed (KNOWLEDGE.md, shipped quirks)"
+   "note": "reads ap[2] unset (strncpy of 2 characters) for the hour of ZMTIME=AMPM: under SHIPPED ap[2] = 0; its printw with two and more arguments needs the shipped libcurses with _sprintw fixed (issue #24)"
   },
   "getmen": {
    "file": "zmenu.c",

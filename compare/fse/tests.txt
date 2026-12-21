@@ -4,7 +4,7 @@
 # operator types them (\xNN: ^A = \x01 ... ^Z = \x1a, ESC \x1b, DEL \x7f, RETURN \r). Where an expectation comes from:
 # man = /usr/man/man1/fse.1, src = src/common/cmd/fse. At the end of the typed keys stdin ends: a read of 0 bytes is the key
 # F10 (src fsetty.c getkey: 0x00 0x00), save and quit; a case that must not save ends with ^UQ or ^UE. fse waits for
-# ever at "Press <ET> to continue" and at "Save before quit ?" when stdin has ended (KNOWLEDGE.md, quirks): the cases
+# ever at "Press <ET> to continue" and at "Save before quit ?" when stdin has ended (issue #265): the cases
 # answer there.
 
 # ---- leaving the editor (man: ^UD ^UQ ^UE, the backup) -------------------------------------------------------------

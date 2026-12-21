@@ -14,7 +14,7 @@
 ## Changes for the bytes
 
 - Only for the shipped build (-DSHIPPED; e.h, glob.c): ebase is `&ebase0[1]`: the shipped cc folds `eht[i]-ebase[i]` to 0
-  (host/KNOWLEDGE.md, quirks of /bin/cc; every height would be 0).
+  (issue #556; every height would be 0).
 
 ## Open
 

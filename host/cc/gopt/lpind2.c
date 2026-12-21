@@ -574,7 +574,7 @@ so:
 	if (dp->f13 && dp->q->c.b2 != OATEMP)
 		return 0;
 	if (r == 0)
-		r = insrtlpdef(q, zblk(q, dp->q, op));	/* the original passes no block: r5 as sameopnd() left it (KNOWLEDGE.md, quirks) */
+		r = insrtlpdef(q, zblk(q, dp->q, op));	/* the original passes no block: r5 as sameopnd() left it (issue #347) */
 	if (pdebug > 2) {
 		if (pdebug > 2)
 			printf("found fam. of bsc ind var, dfqd, p->dfquad:\n");

@@ -198,7 +198,7 @@ y CONSTANT z := 1
 -- case
 
 == english
-# sic: never English text: ccv0 compares bp[j] < NASC as a byte with 0x80 (-128), english() counts nothing (KNOWLEDGE.md, quirks)
+# sic: never English text: ccv0 compares bp[j] < NASC as a byte with 0x80 (-128), english() counts nothing (issue #229)
 The tea is on the table in the kitchen and the cat is at the door
 it is not late and the rain is gentle on the stones of the street
 one more line of easy words to see the test of the tone of this one

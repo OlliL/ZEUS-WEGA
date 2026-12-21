@@ -31,7 +31,7 @@ char **argv;
 			if(argv[1][1] == 'g') {
 				id = getgid();
 #ifdef SHIPPED
-				{	/* a group not in /etc/group: the original reads its name through the null pointer (KNOWLEDGE.md, quirks) */
+				{	/* a group not in /etc/group: the original reads its name through the null pointer (issue #547) */
 					struct group *gr = getgrgid(id);
 					name = gr ? gr->gr_name : "";
 				}

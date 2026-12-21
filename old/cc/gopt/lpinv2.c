@@ -260,7 +260,7 @@ int n;
 	lpdefs = p;
 	p->next = x;
 #ifdef SHIPPED
-	return ((struct dl *)&p->next);	/* what the original leaves in rr2 (no return: KNOWLEDGE.md, quirks) */
+	return ((struct dl *)&p->next);	/* what the original leaves in rr2 (no return: issue #341) */
 #endif
 }
 

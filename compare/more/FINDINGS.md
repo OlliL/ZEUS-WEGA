@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | WEGA calls reopen first. |
-| checkf | 0x0414 | WEGA: ispipe (name guessed) for a fifo; the magic numbers as WEGA wrote them (0x505 ... 0x711, 0177545): the first byte is sign extended and the second shifted, so no WEGA magic (E707 gives 0xffe7) is matched (KNOWLEDGE.md quirks). |
+| checkf | 0x0414 | WEGA: ispipe (name guessed) for a fifo; the magic numbers as WEGA wrote them (0x505 ... 0x711, 0177545): the first byte is sign extended and the second shifted, so no WEGA magic (E707 gives 0xffe7) is matched (issue #13). |
 | reopen | 0x07fc | WEGA (name guessed): unless the standard error is open for reading and writing it is reopened on its terminal (ttyname, freopen r+); without one the message Can't reopen stderr for reading on the standard output and exit 5; then unbuffered. |
 | printf | 0x084e | WEGA: the five register arguments into an array and xprintf (name guessed) with the place of the stack arguments; no return (a return(expr) gives the frame word). |
 | xprintf | 0x087c | Plexus printf with the switch to the stack arguments after five. |

@@ -5,7 +5,7 @@
 #include <ctype.h>
 #include "z2.h"
 
-/* the old libc sprintf returns its first argument, the shipped one a count (KNOWLEDGE.md, quirks) */
+/* the old libc sprintf returns its first argument, the shipped one a count (issue #72) */
 #ifdef SHIPPED
 #define SPRINTFV(b, f, n)	(sprintf(b, f, n), (b))
 #else

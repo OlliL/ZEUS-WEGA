@@ -3,7 +3,7 @@
 #   - no SCCSID line in any module (as in libPW);
 #   - dodelt.c doixg, pf_ab.c: alloc (the USXALLOC wrapper of each command) for alloca, which WEGA's libc has not, and
 #     free() where alloca freed by itself: doixg frees v behind the move; pf_ab frees xp in front of the return test and
-#     again at the end (pf_ilist and pf_elist point into that buffer: kept, KNOWLEDGE.md quirks);
+#     again at the end (pf_ilist and pf_elist point into that buffer: kept, issue #451);
 #   - rdmod.c: the queue has a head node of its own (the first addq allocates it, pkt->p_q points to it) in place of
 #     &pkt->p_q; addq and setkeep test cur and q before they follow q_next; remq frees the head when it is the last; the
 #     loops of chkix stop at head->q_next, the head node itself (so chkix returns 0 behind apply: kept);

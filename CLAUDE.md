@@ -11,8 +11,11 @@ active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) w
 - Commits are allowed, but pushes are not. Only allowed branch to work on is `wega31`.
 - `host/increments/` holds only the plan (one file per increment, kept current while working); keep `host/KNOWLEDGE.md` current and say which files changed.
 - Facts only from documents or measurements; mark guesses as guesses.
-- Always keep the table "Bugs and quirks of the originals" in `host/KNOWLEDGE.md` current while working (every bug, oddity
-  or dead code found in an original program, with how the rebuild handles it). Which switch acts on which function is not
+- Every bug, oddity or dead code found in an original program becomes an issue of github.com/OlliL/ZEUS-WEGA while working
+  (the title `ORIGIN/PROGRAM: ...`; labels: the origin `common`/`wega`/`zeus`, `area:lib|toolchain|kernel|cmd`, `prog:NAME`,
+  `fixed-in-shipped` when the shipped build fixes it; the body: what the original does, how the rebuild and the shipped build
+  handle it, the evidence); what is learned later about a known quirk goes into its issue. A source, a corpus or a finding
+  names it as "issue #N". The issues were the tables of `host/KNOWLEDGE.md` until 2026-12-21 (#1 to #567). Which switch acts on which function is not
   kept by hand: the generated `old/OLDCC_SWITCHES*.md` hold it.
 - When working on the compiler: New or changed switch of an old compiler, or a new program or module of one: run `host/recon/oldcc.sh matrix check`
   and follow what it says; a new switch gets its description in `old/OLDCC.md`, section 3; `old/OLDCC_SWITCHES_<VERSION>.md` (one per compiler version) are generated, see `host/HOWTO_reconstruct.md`, "Evidence rules".
@@ -22,7 +25,7 @@ active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) w
   (`"symptoms": [...]`, then `host/tools/symptoms.py write`).
 - A difference to the original: search `host/SYMPTOMS.md` first (`grep -i`, `host/tools/symptoms.py find WORD ...`) before a
   trace; when it is solved, add the remedy, its limits and new keywords to the entry of its symptom (or open a new entry).
-- Byte identity with the original has priority over fixing a bug found in the original: rebuild the bug first, record it in the quirks table, and fix it only when the owner says so.
+- Byte identity with the original has priority over fixing a bug found in the original: rebuild the bug first, record it as an issue, and fix it only when the owner says so.
 - SYSIII sources (tmp/sys3) can and should be the base for reconstructing the WEGA sources. They are allowed to be copied from. The Plexus sources (tmp/plexus) are the second base, above all for what is specific to the Z8000; they may be copied from too (owner 2026-11-22).
   For a library without a System III source, the unix-history-archive (see Local directories) may be copied from too (owner 2026-11-18).
 - V7 layout in `src/common/cmd`, except `src/common/cmd/cc`: a tree of the driver, the passes and the units they share (`mip/`, `z8000/`), see its README.md. Makefiles must also work with WEGA's native `make`:

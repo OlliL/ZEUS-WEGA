@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | pwdf is opened (/etc/passwd, or /etc/group with gflg, which -l sets) and never read: left over from the base (4BSD), whose getname read it; the names come from getpwuid and getgrgid in pentry. |
-| lsprintf | 0x0e84 | name guessed: the own printf of ls (int regs[5] as printf.c of libc), calls _doprnt with four arguments; the printf member of libc stays (fprintf) and calls this _doprnt with six (KNOWLEDGE.md, quirks). |
+| lsprintf | 0x0e84 | name guessed: the own printf of ls (int regs[5] as printf.c of libc), calls _doprnt with four arguments; the printf member of libc stays (fprintf) and calls this _doprnt with six (issue #5). |
 | _doprnt | 0x0f10 | own: integers and strings only, the output through pputchar, the flag - only; a precision > 0 prints a 0 in front. |
 
 ## Differences from the base

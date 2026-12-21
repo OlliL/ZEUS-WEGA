@@ -26,7 +26,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA: ispipe (name guessed) for a fifo; the magic numbers as WEGA wrote them (0x505 ... 0x711, 0177545): the first byte is sign extended and the second shifted, so no WEGA magic (E707 gives 0xffe7) is matched (KNOWLEDGE.md quirks).",
+   "note": "WEGA: ispipe (name guessed) for a fifo; the magic numbers as WEGA wrote them (0x505 ... 0x711, 0177545): the first byte is sign extended and the second shifted, so no WEGA magic (E707 gives 0xffe7) is matched (issue #13).",
    "symptoms": [
     "S-EXPR-BYTE",
     "S-QUIRK"

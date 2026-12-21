@@ -766,7 +766,7 @@ void putsym(struct symtab *p)
 		if( i == -1 ){
 			/* a structure that is never defined: the original reads dimtab[-1], the word in front of the table, which
 			   is lregvar (the bss order of xdefs1.c), takes it for a symbol and writes its symno, the word at data
-			   address lregvar+24: a piece of the SCCS line at the start of the data (KNOWLEDGE.md, quirks) */
+			   address lregvar+24: a piece of the SCCS line at the start of the data (issue #178) */
 			if( lregvar ) taglist[ntaglist++] = origword( lregvar + 24 );
 			i = 0;
 			}

@@ -163,7 +163,7 @@ def pass_cases():
     return sorted(glob.glob(os.path.join(REPO, 'compare', 'cparse', 'cases', '*.c')))
 
 
-# the cases through gopt that codgen and scodgen leave undefined (KNOWLEDGE.md, quirks of /lib/codgen): a char in a register from r8 on (a
+# the cases through gopt that codgen and scodgen leave undefined (issues #503, #504): a char in a register from r8 on (a
 # name behind the table rlnames), and an expression that it goes round in until its stack is full
 PASS_UNDEF = {'r_02': (3, 5), 'r_11': (3, 5), 'r_13': (1, 3), 'r_14': (3, 5), 'r_16': (3, 5), 'r_20': (3, 5), 'r_24': (3,), 'r_30': (3, 5),
               'r_34': (3,), 'r_38': (3,)}

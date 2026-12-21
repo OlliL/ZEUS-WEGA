@@ -655,7 +655,7 @@ Alles, was sich zwischen Läufen ändert, macht einen Fall instabil oder erzeugt
 Verhalten, das vom **Speicherlayout des Binarys** abhängt – Schreiben über ein Array hinaus, Lesen von nicht
 initialisiertem Speicher, der in jedem Build anders ist – so wie es ist: der shipped build ist anders übersetzt und kann
 nicht denselben Datenmüll zeigen. Ein solcher Quirk wird in der Quelle unter `#ifdef SHIPPED` behoben (der bytegleiche
-Build behält ihn), in `host/KNOWLEDGE.md`, „Quirks fixed in the shipped build", eingetragen, und sein Fall vergleicht die
+Build behält ihn), als Issue von ZEUS-WEGA mit dem Label `fixed-in-shipped` erfasst, und sein Fall vergleicht die
 Kandidaten mit dem Ergebnis des Originals, wie es das behobene Programm liefert: `fixed:` im Fall oder `fixed()` in
 `corpus.py` (Abschnitt 8; Beispiele: `compare/setmnt` forty-one, `compare/tar`, `compare/dcheck`). Ein lokaler Lauf gegen
 den bytegleichen Build zeigt einen solchen Fall als Unterschied; sein Test ist der shipped build (`CORPUS_BIN_WEGA`) oder

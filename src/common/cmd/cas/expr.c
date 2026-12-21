@@ -257,7 +257,7 @@ NODE *np;
 	if (t == 3) {
 #ifdef SHIPPED
 		/* the old cas (of the old compilers) gives the offset; so does the shipped build: /bin/cas gets what rr4
-		   holds, the long argument of the last mknode1, that is the value of the constant (KNOWLEDGE.md, quirks) */
+		   holds, the long argument of the last mknode1, that is the value of the constant (issue #554) */
 		p = mknode1(3, np->n_u.l);
 #else
 		p = mknode1(3, (unsigned char)np->n_u.l);	/* sic: a byte where mknode1 takes a long (quirk) */

@@ -10,7 +10,7 @@ nothing is random. Compared are the Z code (t.z), the listing (-l) and the list 
   the cases of tests.txt (host/recon/casefile.py): options, files, what does not depend on a module
 Not in the corpus: more than 1024 names in a module (the hash table is full, the original does not end) and IF with about
 150 CASE values and more (the stack of the CASE values runs into the code buffer: the original goes on with overwritten
-memory; host/KNOWLEDGE.md, quirks). Error numbers no case gives: 12, 45, 131, 152, 153, 161, 228, 231, 236, 238, 241 to
+memory; issue #463). Error numbers no case gives: 12, 45, 131, 152, 153, 161, 228, 231, 236, 238, 241 to
 251 and 253 to 255 (most are checks of the compiler itself).
 How much of the original the corpus reaches: compare/plzsys/cover.sh."""
 import functools

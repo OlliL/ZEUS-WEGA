@@ -30,7 +30,7 @@ char	*fmt, *a1, *a2, *a3, *a4, *a5, *a6, *a7, *a8, *a9, *a10; {
 _sprintw(win, fmt, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10)
 WINDOW	*win;
 #ifdef SHIPPED
-/* the original declares a2 to a10 as char: each is cut to a byte (KNOWLEDGE.md, quirks) */
+/* the original declares a2 to a10 as char: each is cut to a byte (issue #24) */
 char	*fmt, *a1, *a2, *a3, *a4, *a5, *a6, *a7, *a8, *a9, *a10; {
 #else
 char	*fmt, *a1, a2, a3, a4, a5, a6, a7, a8, a9, a10; {

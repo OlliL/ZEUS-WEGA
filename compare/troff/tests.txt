@@ -291,7 +291,7 @@ step: troff -t t.in nofile
 == options
 # src: n1.c main: -o list, +n, -n N, -s N, -r aN, -i, -m name
 # (no case for "Too many page numbers", a -o list of more than 20: it ends with the mode 0 for the current directory,
-# host/KNOWLEDGE.md quirks; host/increments/175-corpora-completeness.md)
+# issue #439; host/increments/175-corpora-completeness.md)
 .pl 10
 page \n% reg \na
 .bp

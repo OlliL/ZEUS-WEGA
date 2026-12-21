@@ -50,7 +50,7 @@ main()
 	show("stime", stime(&t));
 	printf("time %ld\n", time((long *)0));
 
-	setpgrp();			/* the one of slibc only reads the group (KNOWLEDGE.md, quirks) */
+	setpgrp();			/* the one of slibc only reads the group (issue #475) */
 	show("getpgrp", getpgrp() == getpid() || sizeof(char *) == 4);
 	show("dupfd", fcntl(1, F_DUPFD, 9));
 
@@ -73,7 +73,7 @@ main()
 	printf("records %ld: status %d flag %d begin %ld %.8s\n", st.st_size / sizeof ac, ac.ac_stat, ac.ac_flag, ac.ac_btime, ac.ac_comm);
 
 	m = 5;
-	mdmctl(0x7414, &m, 8);		/* the result of the segmented libc is not set, errno neither: KNOWLEDGE.md, quirks */
+	mdmctl(0x7414, &m, 8);		/* the result of the segmented libc is not set, errno neither: issue #473 */
 	m = 0;
 	mdmctl(0x7413, &m, 8);
 	printf("mask %ld\n", m);

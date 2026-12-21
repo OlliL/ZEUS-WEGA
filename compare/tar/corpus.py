@@ -26,7 +26,7 @@ def generate(g):
 
 def fixed(name, data):
     """an archive as the tar of the shipped build writes it (-DSHIPPED, putfile): the rest of the last block of a file is
-    zero, where the original writes what its buffer held before (KNOWLEDGE.md, "Quirks fixed in the shipped build"). The
+    zero, where the original writes what its buffer held before (issue #553). The
     archive is walked by its headers (a header that does not check is the end); a link has no data."""
     out = bytearray(data)
     p = 0

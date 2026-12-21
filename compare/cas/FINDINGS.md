@@ -35,7 +35,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | stlook | 0x4996 | Source: `for (;;) { if ((p = stabp(i)) == 0) return (0); ... }`. |
 | exprreloc | 0x4fb2 | Source: case 0x24 as `if (v & 8) v \|= 0; else v \|= 0;` (the compare without a jump: both bits are 0, likely macros). Exact under popt OLD_D20S (vc): the `return (0L)` of the outer default stays in front of the exit. |
 | exprval | 0x50b6 | Source: `v = -x` (unary minus; `0 - x` gives another sequence). |
-| opoff | 0x543c | Quirk of the original: `^O` of a constant passes `(unsigned char)value` where mknode1 takes a long (KNOWLEDGE.md, quirks). |
+| opoff | 0x543c | Quirk of the original: `^O` of a constant passes `(unsigned char)value` where mknode1 takes a long (issue #554). |
 | opsub | 0x59fc | Source: `if (rt == 3 && lt == 5 \|\| rt == 5 && lt == 5)` with `(unsigned char)5` (the original passes the 5 as a byte). |
 | opadd | 0x5ccc | Source: as opsub, `if (rt == 3 && lt == 5 \|\| rt == 5 && lt == 3)` with `(unsigned char)5`. |
 | p2tag | 0x5fc2 | Source: case 11 `x = igetw(); x += lcaux[cursec][cursub].la_0;` (the original keeps the value of the call in x first). |

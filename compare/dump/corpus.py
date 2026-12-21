@@ -22,7 +22,7 @@ RECORD = 22	# struct idates of /etc/ddate: id_name[16], id_incno, a pad byte, id
 
 def fixed(name, data):
     """/etc/ddate as the dump of the shipped build writes it (-DSHIPPED): behind the name of a record and in its pad byte
-    zeros, where the original leaves what its stack or the record it read last holds (KNOWLEDGE.md, "Quirks fixed in the
+    zeros, where the original leaves what its stack or the record it read last holds (issue #550, "Quirks fixed in the
     shipped build")"""
     if name != '/etc/ddate':
         return data

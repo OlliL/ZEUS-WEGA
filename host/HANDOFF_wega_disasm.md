@@ -59,7 +59,7 @@ case format: the head comment of `host/recon/corpusrun.py`.
 - A case is data: steps (`step:`, a WEGA program under the emulator; `host:` a line of the host shell), `stdin:`, `env:`,
   `variant:`, `expect:` (checked on the original), `fixed:` (a quirk of the original that the sources fix under -DSHIPPED: the
   candidates are compared with the original's result as the fixed program gives it; `fixed()` of corpus.py for every case;
-  KNOWLEDGE.md, "Quirks fixed in the shipped build"). Compared: per step stdout, stderr and exit status, then the whole directory
+  the issues labelled `fixed-in-shipped`). Compared: per step stdout, stderr and exit status, then the whole directory
   (type, mode, size, checksum, link count). Derived cases come from `generate()` of `corpus.py` (e.g. every C source of the
   tree, prepared by the original earlier passes); the prepared inputs and the results live in the store `.corpus` (not
   in git) by keys of their contents; the original runs twice before a result is kept; the files of the WEGA tree a run reads

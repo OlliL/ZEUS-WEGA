@@ -157,7 +157,7 @@ char esc[] = "\n\t\b\r\f\\\'\"\0\17\134377", ch = '\n', c2 = '\'', c3 = '\0', c4
 -- case
 step: /usr/bin/lint a.c
 step: /usr/bin/lint -abchvx a.c
-# getstr: the code of ccv1p compares a register that a char array has not loaded (KNOWLEDGE.md, quirks)
+# getstr: the code of ccv1p compares a register that a char array has not loaded (issue #497)
 fixed: output 'warning: illegal combination of pointer and integer:\n    (2)  operator =\n    (2)  operator =\n    (2)  operator =\n    (4)  operator =\n    (4)  operator =\n    (5)  operator =\n    (13)  operator =\n' ''
 
 == good-stmt

@@ -658,7 +658,7 @@ changes between runs makes a case unstable or a false difference:
 Behaviour that depends on the **memory layout of the binary** – writing past an array, reading uninitialised memory
 that differs in every build – as it is: the shipped build is compiled differently and cannot show the same garbage.
 Such a quirk is fixed in the source under `#ifdef SHIPPED` (the byte-identical build keeps it), recorded in
-`host/KNOWLEDGE.md`, "Quirks fixed in the shipped build", and its case compares the candidates with the original's
+as an issue of ZEUS-WEGA with the label `fixed-in-shipped`, and its case compares the candidates with the original's
 result as the fixed program gives it: `fixed:` of the case or `fixed()` of `corpus.py` (section 8; examples:
 `compare/setmnt` forty-one, `compare/tar`, `compare/dcheck`); `fixed: file PATH '' 'NEW'` creates a file the
 original never writes (`compare/as`, nest.txt). A local run against the byte-identical build shows such a
@@ -722,7 +722,7 @@ cold with `CORPUS_NOCACHE=1`: run the case by hand against that build (`CORPUS_B
 linked). `CORPUS_SC_TRACE=NAME,...` writes the system calls of every process of the cases of these corpora beside each
 case directory (`CASE.0.sctrace`: host pid, call, r0-r3, result, the host path of each open). Found so far: a device
 the case lacks (/dev/tty without `machine: console`: ENXIO), reads of what the original leaves undefined, a libc
-of the shipped build that differs from the original's (KNOWLEDGE.md, "Quirks fixed in the shipped build"), times(2)
+of the shipped build that differs from the original's (the issues labelled `fixed-in-shipped`), times(2)
 of the host (mask it in `after_step`).
 
 **`NAME: /path (wega) not built`** – the candidate binary does not exist. Build it, or name one with

@@ -5,7 +5,7 @@ the time of the old programs; `make install PREFIX=dir` installs the shipped one
 (`arhdr*.s`: the member headers of the original, `mkar.sh` joins them).
 
 `make shipped` builds every library and loose object of `/lib` again from the same sources by the shipped cc, scc, as, cas and
-ar with `-DSHIPPED` (the bugs of the original fixed: libc `doprnt`, KNOWLEDGE.md quirks), the headers of `/usr/include`, the
+ar with `-DSHIPPED` (the bugs of the original fixed: libc `doprnt`, issue #543), the headers of `/usr/include`, the
 archives by `ar` (`shipar.sh`; not `mkar.sh`, the members change size), in `build/shipped-*` of each library; `make shipinstall
 PREFIX=dir` installs them as `make install` does. These are the libraries of `make shipped` in `../cmd` (checkall puts them over
 the guest's root with Z8K_OVERLAY). The libraries of the old programs (oldlibc, oldtermlib, oldslibc) are not made there.

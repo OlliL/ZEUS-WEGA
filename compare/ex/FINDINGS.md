@@ -21,7 +21,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | setty | 0x46d8 | nttyc = ottyc: the destination is copied from r0 for ldir into r4 (setty) or r6 (gTTY), the even half of the pair a pair request would take (v0a OLD_D66; its only witnesses). |
 | gTTY | 0x4716 | nttyc = ottyc: the destination is copied from r0 for ldir into r4 (setty) or r6 (gTTY), the even half of the pair a pair request would take (v0a OLD_D66; its only witnesses). |
 | sTTY | 0x474a | WEGA edit: stty(i, &tty), not ioctl TIOCSETN. |
-| dosub | 0x4cb4 | loc2 = sp + (linebuf - genbuf): the compiler of ex computes the difference of the two arrays (v0a OLD_D65); v0, v1 and the shipped cc fold it to 0, wrong code (KNOWLEDGE.md quirks). |
+| dosub | 0x4cb4 | loc2 = sp + (linebuf - genbuf): the compiler of ex computes the difference of the two arrays (v0a OLD_D65); v0, v1 and the shipped cc fold it to 0, wrong code (issue #556). |
 | set | 0x55f0 | WEGA edit: after the TABSTOP check, the option window calls vsetsiz(value(WINDOW)); setwind(). |
 | getblock | 0x65e8 | WEGA edit: 'Tmp file too large' is fatal (error0, merror, close(io), setty(normf) when inopen, cleanup(1), exit(1)). |
 | unixex | 0x729c | WEGA edit: a fifth parameter, the name of the shell; runs svalue(SHELL) for sh, else /bin/csh (the cshell command). |

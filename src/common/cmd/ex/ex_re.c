@@ -404,7 +404,7 @@ ovflo:
 	}
 	lp = loc2;
 #ifdef SHIPPED
-	loc2 = sp - genbuf + linebuf;	/* the shipped cc folds linebuf - genbuf to 0 (KNOWLEDGE.md quirks) */
+	loc2 = sp - genbuf + linebuf;	/* the shipped cc folds linebuf - genbuf to 0 (issue #556) */
 #else
 	loc2 = sp + (linebuf - genbuf);
 #endif

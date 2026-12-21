@@ -2032,7 +2032,7 @@ mv and rm byte-identical (2026-11-04). Own code exact with ccv1 and the stdio.h 
 - `make shipped` gopt (step 6): its output equals /lib/gopt's on the 18 gopt sources, cc and scc, -O1..-O5 (beta2.c
   -O4/-O5 stops with "illegal bsize type" in both). `#ifdef SHIPPED`: dominators() (a bug of the shipped scodgen),
   flow_graph() (the BBLOCK operand kinds the original leaves unset), alloclpdef() (the rr2 of the original, no effect
-  measured); KNOWLEDGE.md, quirks. Method: the passes by hand (cpp, cparse -E b, gopt -3 FLAGS -E b) with the debug flags
+  measured); issues #557, #558, #341. Method: the passes by hand (cpp, cparse -E b, gopt -3 FLAGS -E b) with the debug flags
   (d dominators, l live, p loops, r registers, y all), both outputs diffed with the addresses masked. A mix of vc and
   shipped objects does not run (other stack conventions); an instrumented vc build overflows segment 4.
 - The gopt corpus (step 8, compare/gopt/corpus.py, the slowest corpus) found: the shipped build prints the rval of a

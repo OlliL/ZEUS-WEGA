@@ -126,7 +126,7 @@ char *name;
 			pw = getpwuid(st.st_uid);
 			date = ctime(&st.st_mtime);
 #ifdef SHIPPED
-			/* an owner not in /etc/passwd: the original reads the name through the null pointer (KNOWLEDGE.md, quirks) */
+			/* an owner not in /etc/passwd: the original reads the name through the null pointer (issue #548) */
 			fprintf(stderr, "%s: %s already checked out by %s on %s", progname, name, pw ? pw->pw_name : "", date);
 #else
 			fprintf(stderr, "%s: %s already checked out by %s on %s", progname, name, pw->pw_name, date);

@@ -483,7 +483,7 @@ struct qa constfold(struct quad *q)
 		d1 = fcget(x->a.w4);
 	if (q->b.b2) {
 		x = vnfind(&q->b);
-		if (!(0 || x->a.b2 == OAICON || x->a.b2 == OAFCON)) {	/* the original: !b2 == OALCON || ..., always false (KNOWLEDGE.md, quirks) */
+		if (!(0 || x->a.b2 == OAICON || x->a.b2 == OAFCON)) {	/* the original: !b2 == OALCON || ..., always false (issue #340) */
 			found = 0;
 			for (e = (struct vn *)vnlist; e != 0; e = e->next) {
 				if (e->val == x->val && (e->a.b2 == OALCON || e->a.b2 == OAICON || e->a.b2 == OAFCON) && e->cst) {
