@@ -11,6 +11,7 @@ tag `v3.1-wega`; the quirks of the originals leave `host/KNOWLEDGE.md` and becom
 
 ## Done when
 
+- PLZ carries a tag on the commit of the submodule.
 - The squashed merge of the branch `wega31` is on master, tagged `v3.1-wega`; the branch stays for the whole history.
 - Every row of the two quirk tables of `host/KNOWLEDGE.md` is an issue; the references in `src`, `compare`, `host` name the issues.
 
@@ -25,8 +26,11 @@ tag `v3.1-wega`; the quirks of the originals leave `host/KNOWLEDGE.md` and becom
 
 ## Steps
 
-1. [ ] Squashed merge to master, tag `v3.1-wega`.
-2. [ ] The quirks as GitHub issues (owner 2026-12-20), the last step before increment 200 (ZEUS 3.21): every row of the two tables of `host/KNOWLEDGE.md`,
+1. [ ] The submodule PLZ (`host/PLZ`) tagged first (owner 2026-12-21): a tag in the repository PLZ (proposal: `v3.1-wega`) on the commit the
+   submodule points to (`git submodule status`); the owner pushes it. The submodule pins that commit already; the tag keeps it from being lost (a
+   rewritten branch of PLZ) and names the state of PLZ that belongs to 3.1.
+2. [ ] Squashed merge to master, tag `v3.1-wega`.
+3. [ ] The quirks as GitHub issues (owner 2026-12-20), the last step before increment 200 (ZEUS 3.21): every row of the two tables of `host/KNOWLEDGE.md`,
    "Bugs and quirks of the originals" and "Quirks fixed in the shipped build" (counted 2026-12-20: about 470 and 570 table lines, the same quirk can stand in
    both), becomes one issue of the repository ZEUS-WEGA, made with `gh` (the owner installs it; Claude writes them). Then the rows are deleted from
    KNOWLEDGE.md. From then on what is found new, and what more is learned about a known quirk, goes into the issues; for ZEUS 3.3 the issues are fixed.
