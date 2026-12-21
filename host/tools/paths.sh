@@ -18,6 +18,8 @@
 #   SYS3SRC, SYS3LIBC   usr/src/cmd and usr/src/lib/libc of the System III tree
 #   UNIX_ARCHIVE the unix-history-archive (all UNIX releases; library sources where System III has none)
 #   MAME_ROMS8   the ROMs of the P8000 for MAME
+#   MAME_BIN     the MAME with the P8000 machines; CHDMAN its chdman (default: the one beside MAME_BIN, else the PATH's)
+#   DSKCONV      dskconv of libdsk >= 1.5.22 (.cqm, .td0)
 if [ -z "$REPO" ]; then
 	REPO=`cd "\`dirname "$0"\`/../.." && pwd`
 fi
@@ -43,11 +45,17 @@ fi
 [ -n "$SYS3LIBC" ] || SYS3LIBC=$REPO/tmp/sys3/usr/src/lib/libc
 [ -n "$UNIX_ARCHIVE" ] || UNIX_ARCHIVE=$HOME/git/unix-history-archive
 [ -n "$MAME_ROMS8" ] || MAME_ROMS8=$HOME/Downloads/P8000/mame/roms
-export REPO WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8
+[ -n "$MAME_BIN" ] || MAME_BIN=/mnt/share/git/mame/mame
+if [ -z "$CHDMAN" ]; then
+	CHDMAN=`dirname "$MAME_BIN"`/chdman
+	[ -x "$CHDMAN" ] || CHDMAN=chdman
+fi
+[ -n "$DSKCONV" ] || DSKCONV=dskconv
+export REPO WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV
 unset _pu _pm
 case "${PATHS_MODE-}" in
 print)
-	for _n in REPO WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8; do
+	for _n in REPO WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV; do
 		eval "echo $_n=\$$_n"
 	done ;;
 conf)

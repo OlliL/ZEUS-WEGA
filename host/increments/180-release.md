@@ -6,9 +6,9 @@ open (next; made in the new structure of 178, its first test). Merged 2026-12-20
 
 ## Goal
 
-`make release` in `WEGA/` builds the WEGA 3.1 release from the sources of the repository, byte-identical with the original, without `tmp/wega31_root` or any other
-original file outside the repository, with the C99 tools of `host/`; only the old compilers (oldcc) run under the emulator. `WEGA/` becomes a repository of
-its own later: nothing outside it is used.
+`make -C host release` (`host/release/release.sh`) builds the WEGA 3.1 release from the sources of the repository, byte-identical with the original, without
+`tmp/wega31_root` or any other original file outside the repository, with the C99 tools of `host/`; only the old compilers (oldcc) run under the emulator. Nothing
+outside the repository is used.
 
 Where it leads (owner 2026-12-20): 1. the WEGA 3.1 release, byte-identical; 2. ZEUS 3.21 reconstructed; 3. WEGA and ZEUS released anew (3.3 or so), with all fixes
 and without the old compilers. So no effort goes into what is thrown away then (no C99 port of the old compilers, no special ways for them).
@@ -38,15 +38,24 @@ and without the old compilers. So no effort goes into what is thrown away then (
 - 2026-12-20 (owner): Python is allowed. No tools written anew where there are some: `dskconv` (libdsk >= 1.5.22) for `.cqm` and `.td0`, `chdman` of MAME for `.chd`.
   The build checks first that all tools it needs are there (and their versions).
 - 2026-12-20 (owner): byte identity of the floppies for WEGA 3.1 only.
-- 2026-12-20 (owner): the start disk: only what the sources of `WEGA/` give is built (kernel, boot, sa.*, text variants); the UDOS system, the firmware and the coupling
+- 2026-12-20 (owner): the start disk: only what the sources of the repository give is built (kernel, boot, sa.*, text variants); the UDOS system, the firmware and the coupling
   software `WEGA` stay binaries in the repository.
 - 2026-12-20 (owner): the C99 driver `plz` lives in `host/` (WEGA-specific: paths, crt0, libp, libc), the submodule PLZ keeps the passes.
 - 2026-12-21 (owner): what the build makes lies in `build/` of the tree (178, `.gitignore`): PREFIX `build/wega/root`, OLDROOT `build/wega/oldroot`, the images
-  in `build/out/wega/`. In git: the expected list `host/release/expected-wega31.csv`, the writers `host/tools/mkfloppies.py`, `mkstart.py`; the Lua
-  scripts of MAME in `host/mame/`.
+  in `build/out/wega/`. In git: the expected list `host/release/expected-wega31.csv`, the writers `host/floppies/mkfloppies.py`, `mkstart.py` (they stay
+  there with their tables); the Lua scripts of MAME in `host/mame/`.
+- 2026-12-21: `make release` is a target of `host/Makefile` (no Makefile at the top: `src/Makefile` is the build of the system); it runs
+  `host/release/release.sh`. `build/` is in `.gitignore`; on macOS `build` is a link to the case-sensitive volume (getty and GETTY).
+- 2026-12-21: the paths of MAME, chdman and dskconv come from `host/tools/paths.sh` (`MAME_BIN`, `CHDMAN`, `DSKCONV`).
 
 ## Known
 
+- The expected list (`host/release/mkexpected.py write`, 2026-12-21): 1331 entries, 1197 files, 63 directories, 25 block and 46 character
+  devices (with the links in `/dev`). The contents come from `tmp/wega31_root` without `/tmp`; mode, owner, devices and hard links from
+  `host/floppies/manifest.csv`, the floppies of `usr*` below `/usr`, the name on the disk is `diskname` if given. The root and the manifest
+  agree in every file but the 385 man pages: packed `NAME.z` on the floppies, unpacked `NAME` in the root and in the install tree; `mkfloppies.py --pack host/pack/pack` packs them for the floppies. The modes
+  of the root are those of the manifest except 9 files that no one may read (uucp and its programs, `4111`, `6111`, `0100`, `4110`): the host
+  copy made them readable. The directories `/tmp` and `/tmp/man` are in the manifest only (empty).
 - `tmp/wega31_root` has 1305 files, 107 of them in `/tmp`; `make install` gives the 1197 others (and one file of our own extractor), all identical.
 - The raw image for the WDC emulator and the content of the `.chd` are the same (measured 2026-12-20, `P8000_SDCard_Image_ST1100.dd` and the owner's CHD): block 0 is the parameter
   sector of the controller, the geometry at 8 + 15 (cylinders, little endian, heads, sectors), the bad tracks at 0x88. The first cylinder belongs to the controller, the
@@ -112,12 +121,14 @@ Today stage1 links the old compilers with `/lib/libc.a` of `tmp/wega31_root`.
 Each step ends with something that works; step 4 is the largest and stops none of the others.
 
 1. [ ] **The expected list and `make release` with the tools of today.**
-   - [ ] `host/release/expected-wega31.csv`, in git, made once by a script from `tmp/wega31_root` without `/tmp`: path, type, mode, owner, group, links, device number, size, checksum. Owner,
-     modes and devices are checked against `host/floppies/manifest.csv` (the CONTENTS of the original floppies).
-   - [ ] `make release` in `WEGA/`: checks the tools it needs (C compiler, make, python3, zip, `dskconv` >= 1.5.22, `chdman`; MAME and its ROMs for the boot test only) and names all
+   - [x] `host/release/expected-wega31.csv`, in git, made once by a script from `tmp/wega31_root` without `/tmp`: path, type, mode, owner, group, links, device number, size, checksum. Owner,
+     modes and devices are checked against `host/floppies/manifest.csv` (the CONTENTS of the original floppies). Done 2026-12-21: `host/release/mkexpected.py write`
+     (no remark), `check TREE` compares an install tree (the root itself and the install tree of a checkall: 1197 of 1197).
+   - [x] `make release` (`make -C host release`): checks the tools it needs (C compiler, make, python3, zip, `dskconv` >= 1.5.22, `chdman`; MAME and its ROMs for the boot test only) and names all
      that are missing at once; builds, installs into `build/wega/root`, compares with the list. A file missing, one too many or another checksum: the list of them, then the end.
-   - [ ] Everything else the build makes lies in `build/wega` (OLDROOT: `build/wega/oldroot`), the results in `build/out/wega`; only the list and the scripts are in git.
-   - [ ] A later release writes the list anew on purpose (`make release-accept` or the like), never by the way.
+     Done 2026-12-21 (`host/release/release.sh`, with the tools of checkall under the emulator): `build/wega/root`: 1197 of 1197 files as expected.
+   - [x] Everything else the build makes lies in `build/wega` (OLDROOT: `build/wega/oldroot`), the results in `build/out/wega`; only the list and the scripts are in git.
+   - [x] A later release writes the list anew on purpose (`mkexpected.py write`), never by the way.
 2. [ ] **The two disks.** Owner and devices come from the list: nobody has to be root, no emulator.
    - [ ] A writer for a whole disk (from `mkzfs.py`, `wegafs.py`): parameter sector, no bad tracks, the partitions `/`, `/usr`, `/tmp`, `/z` with their file systems, swap, what the boot
      needs on the disk (to measure: `pb.image`, where it lies), fixed times, so that two runs give the same image.
@@ -284,12 +295,12 @@ cpu2.o of LIB2) and the `event.o` of `conf/`, where the root kernel has `dev/weg
 #### Coupling software (Z80, the P8000 8-bit part)
 
 `WEGA` (P, 8192, stored as `WEGA.koppel`): the program that starts WEGA and couples the 8-bit part (putud/getud). Sources are
-`UDOS/WEGA/K.*.S` (`K.ACT`, `K.BLK`, `K.BUF`, `K.NEU`, `K.P8000`, `K.PROM`, `K.LINK`, `koppeldoc`) in the repository. Needed: the
+`UDOS/WEGA/K.*.S` (`K.ACT`, `K.BLK`, `K.BUF`, `K.NEU`, `K.P8000`, `K.PROM`, `K.LINK`, `koppeldoc`) in the repository P8000. Needed: the
 UDOS Z80 assembler `U8ASM`/`ASM` and the linker `PLINK` (or `ZLINK`): both are UDOS programs (on `udossys`). Without the
 emulator: an assembler for U8ASM syntax and a linker for the PLINK format, written for the host (checked against the `WEGA`
 bytes); or the original tools run in an emulator for the Z80 under UDOS (not wanted).
 
-#### Firmware (ROM images in UDOS format; sources in `firmware/`)
+#### Firmware (ROM images in UDOS format; sources in `firmware/` of the repository P8000)
 
 | Files | Source |
 |---|---|

@@ -60,6 +60,10 @@ plz:
 	$(MAKE) -C PLZ clean
 	$(MAKE) -C PLZ all
 
+# the release WEGA 3.1 (increment 180): build/wega/root against release/expected-wega31.csv
+release:
+	sh release/release.sh
+
 checkall:
 	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh
 
@@ -98,4 +102,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: conf libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: conf release libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

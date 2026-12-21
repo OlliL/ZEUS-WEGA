@@ -21,3 +21,4 @@
 /host/cc/scc.conf
 /host/ld/ld.conf
 __pycache__/
+/build
