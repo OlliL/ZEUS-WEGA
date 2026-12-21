@@ -154,8 +154,9 @@ Each step ends with something that works; step 4 is the largest and stops none o
    - [x] The Lua script that boots one of the two disks, and the test with it (from `mamerun.py`): hardware test, kernel, fsck of all partitions, multi-user, login, commands.
      Done 2026-12-21 for the test: `host/release/boottest.py` (mamerun.py, its Lua control), `make -C host release-test`: disk 1: RETURN, X,
      NMI, the hardware test, the boot of md(0,16000)wega, the fsck of rc, multi-user, login wega/root, fsck -n of md0, md2, md3, md4, ls, df, cc
-     and scc compile and run a program: 10 of 10 on disk 1 and on disk 2 (its kernel: /z offset 27000, 200000 blocks); `--single`: O D, the single-user shell. Open: a Lua script alone (autoboot_script) for the
-     owner's manual native build in `host/mame/`.
+     and scc compile and run a program: 10 of 10 on disk 1 and on disk 2 (its kernel: /z offset 27000, 200000 blocks); `--single`: O D, the single-user shell.
+     The Lua script alone for the owner's native build: `host/mame/wega_boot.lua` (2026-12-21; see `host/mame/README.md`): boots to multi-user,
+     logs in and types `WEGA_CMD`; tested on disk 1 without picture: login after 246 s of the machine.
 3. [x] **The floppies and the start disk** (the parts below): raw, `.cqm`, `.td0`, a ZIP for each kind.
    - [x] `mkfloppies.py` and `mkstart.py` with the tree of `build/wega/root`, compared with the checksums of the originals (in git, the images are not).
      Done 2026-12-21: `release.sh` steps 5 and 6: `make floppies`, `legacy/followup.py`, `legacy/followup_start.py` (raw, `.cqm`, `.td0` in
