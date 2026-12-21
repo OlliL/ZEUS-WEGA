@@ -156,7 +156,7 @@ Each step ends with something that works; step 4 is the largest and stops none o
      NMI, the hardware test, the boot of md(0,16000)wega, the fsck of rc, multi-user, login wega/root, fsck -n of md0, md2, md3, md4, ls, df, cc
      and scc compile and run a program: 10 of 10 on disk 1 and on disk 2 (its kernel: /z offset 27000, 200000 blocks); `--single`: O D, the single-user shell. Open: a Lua script alone (autoboot_script) for the
      owner's manual native build in `host/mame/`.
-3. [ ] **The floppies and the start disk** (the parts below): raw, `.cqm`, `.td0`, a ZIP for each kind.
+3. [x] **The floppies and the start disk** (the parts below): raw, `.cqm`, `.td0`, a ZIP for each kind.
    - [x] `mkfloppies.py` and `mkstart.py` with the tree of `build/wega/root`, compared with the checksums of the originals (in git, the images are not).
      Done 2026-12-21: `release.sh` steps 5 and 6: `make floppies`, `legacy/followup.py`, `legacy/followup_start.py` (raw, `.cqm`, `.td0` in
      `build/wega/images`), the raw images against `host/release/images-wega31.sha256` (15 of 15), six ZIPs in `build/out/wega`. Open: the `.cqm`
