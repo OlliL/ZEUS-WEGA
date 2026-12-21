@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'uusend'
 ORIG = 'bin/uusend'
 PROG = 'uusend'
-CANDIDATES = {'wega': 'src/cmd/uucp/uusend'}
+CANDIDATES = {'wega': 'src/common/cmd/uucp/uusend'}
 ROOT_WRITES = ['usr/spool/uucp/', 'tmp/']	# ~user, the public directory
 TESTS = os.path.join(HERE, 'tests.txt')
 

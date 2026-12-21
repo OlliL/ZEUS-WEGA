@@ -1,5 +1,5 @@
 # The cases of the corpus of strip (compare/strip/corpus.py) that are not those of compare/binutils/tree.py; the format: host/recon/casefile.py.
-# src = src/cmd/strip.c. The files of 8 bit programs are made by hand: a header, one segment, 32 bytes of code, 8 of data, as many
+# src = src/common/cmd/strip.c. The files of 8 bit programs are made by hand: a header, one segment, 32 bytes of code, 8 of data, as many
 # bytes of relocation, a symbol.
 
 == eight-bit

@@ -11,7 +11,7 @@ import tree  # noqa: E402
 NAME = 'size'
 ORIG = 'bin/size'
 PROG = 'size'
-CANDIDATES = {'wega': 'src/cmd/size', 'host': 'host/binutils/size'}
+CANDIDATES = {'wega': 'src/common/cmd/size', 'host': 'host/binutils/size'}
 ROOT_FILES = ['bin/ar', 'bin/sh']
 
 

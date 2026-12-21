@@ -11,7 +11,7 @@ OWN_LIM = 0x9694    # the own code of /bin/cas ends here (listing.c); the member
 ORIG_LIM = 0x10000  # the original is stripped
 SEG = True
 CC = '/bin/scc'
-# the model (host/recon/d12model.py, strictcmp.py): the link order of src/cmd/cas/Makefile; parser and assemble are compiled without -O there
+# the model (host/recon/d12model.py, strictcmp.py): the link order of src/common/cmd/cas/Makefile; parser and assemble are compiled without -O there
 MODULES = ['ifile', 'instr', 'scanner', 'main', 'nodes', 'parser', 'pst', 'subr', 'symbols', 'ssymtab', 'table1', 'table2', 'locntr',
            'expr', 'p2loop', 'ofile', 'gen', 'assemble', 'getops', 'error', 'pstab', 'jpr', 'jpr2', 'optim', 'listing', 'stable', 'itable', 'ntable']
 NOOPT = ('parser', 'assemble')
@@ -28,18 +28,18 @@ def _emu():
 
 
 def model_prepare(work):
-    """parser.c and y.tab.h from parser.y, as in src/cmd/cas/Makefile"""
+    """parser.c and y.tab.h from parser.y, as in src/common/cmd/cas/Makefile"""
     import subprocess
     subprocess.check_call(_emu() + ['/usr/bin/yacc', '-d', 'parser.y'], cwd=work, stdout=subprocess.DEVNULL)
     os.rename(os.path.join(work, 'y.tab.c'), os.path.join(work, 'parser.c'))
     here = os.path.dirname(os.path.abspath(__file__))
     import shutil
-    shutil.copy(os.path.join(here, '..', '..', 'src', 'lib', 'slibc-v11.a'), work)
-    # the old stdio.h (src/head/oldv7, -I of src/cmd/cas/Makefile): #include "stdio.h" finds it in the work directory
-    shutil.copy(os.path.join(here, '..', '..', 'src', 'head', 'oldv7', 'stdio.h'), work)
+    shutil.copy(os.path.join(here, '..', '..', 'src', 'common', 'lib', 'slibc-v11.a'), work)
+    # the old stdio.h (src/common/head/oldv7, -I of src/common/cmd/cas/Makefile): #include "stdio.h" finds it in the work directory
+    shutil.copy(os.path.join(here, '..', '..', 'src', 'common', 'head', 'oldv7', 'stdio.h'), work)
 
 
 def model_link(work, objs):
-    """the link of src/cmd/cas/Makefile: the tables of the symbol table in the segments 7, 8 and 9"""
+    """the link of src/common/cmd/cas/Makefile: the tables of the symbol table in the segments 7, 8 and 9"""
     return _emu() + ['/bin/sld', '-i', '-e', 'start', '-z', '-Mt4', '-Md5', '-Mb5', '/lib/scrt0.o'] + objs[:-3] + \
         ['-Md7', objs[-3], '-Md8', objs[-2], '-Md9', objs[-1], '-Md5', 'slibc-v11.a', '-o', 'casm']

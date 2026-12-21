@@ -1,4 +1,4 @@
-# The cases of the corpus of chmod (compare/chmod/corpus.py); the format: host/recon/casefile.py. src = src/cmd/chmod.c.
+# The cases of the corpus of chmod (compare/chmod/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/chmod.c.
 
 == octal
 # src: an octal mode is taken as it is

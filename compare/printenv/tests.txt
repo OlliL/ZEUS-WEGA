@@ -1,4 +1,4 @@
-# The cases of the corpus of printenv (compare/printenv/corpus.py); the format: host/recon/casefile.py. src = src/cmd/printenv.c.
+# The cases of the corpus of printenv (compare/printenv/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/printenv.c.
 
 == all
 -- case

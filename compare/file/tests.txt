@@ -1,4 +1,4 @@
-# The cases of the corpus of file (compare/file/corpus.py); the format: host/recon/casefile.py. src = src/cmd/file.c.
+# The cases of the corpus of file (compare/file/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/file.c.
 # Absolute paths are files of the WEGA root (the guest sees them below the root).
 
 == binaries

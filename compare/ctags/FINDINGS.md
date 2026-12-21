@@ -25,8 +25,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/ctags/ctags.c` | `3BSD usr/src/cmd/ctags.c` |  |
-| `src/cmd/ctags/yywrap.c` | `sys3 usr/src/cmd/awk/main.c` |  |
+| `src/common/cmd/ctags/ctags.c` | `3BSD usr/src/cmd/ctags.c` |  |
+| `src/common/cmd/ctags/yywrap.c` | `sys3 usr/src/cmd/awk/main.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

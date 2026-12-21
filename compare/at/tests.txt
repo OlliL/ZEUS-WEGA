@@ -1,5 +1,5 @@
 # The cases of the corpus of at (compare/at/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
-# from: man = src/man/man1/at.1, src = src/cmd/at.c (V7 with the changes of WEGA: a first line # makes a csh script, the
+# from: man = src/wega/man/man1/at.1, src = src/common/cmd/at.c (V7 with the changes of WEGA: a first line # makes a csh script, the
 # environment then as setenv, the memo file 0440 at the end). The clock: Thu Jan 5 1989 05:40 (EST). The memo file is
 # /usr/spool/at/yy.ddd.hhhh.uu in the layer over the tree; host shows it.
 

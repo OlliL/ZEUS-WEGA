@@ -1,4 +1,4 @@
-/* trace.c - ptrace, sptrace (sc 26, 58; increment 175, A7) as src/uts/sys/sig.c has them: a process that has said ptrace(0) stops at every
+/* trace.c - ptrace, sptrace (sc 26, 58; increment 175, A7) as src/wega/uts/sys/sig.c has them: a process that has said ptrace(0) stops at every
  * signal, at an exec (SIGTRAP), at a privileged instruction (adb's breakpoint 0x7A00: SIGILL) and after a single step (SIGTRAP); its
  * parent gets it from wait (the signal << 8 | 0177), reads and writes it and lets it go on. Test: tests/trace.c.
  *

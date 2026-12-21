@@ -1,5 +1,5 @@
 # The cases of the corpus of cut (compare/cut/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/cut.1, src = src/cmd/cut.c. The exit status of a run to the end is not compared
+# comes from: man = src/wega/man/man1/cut.1, src = src/common/cmd/cut.c. The exit status of a run to the end is not compared
 # (RC_UNDEFINED: main ends without exit); diag exits 2.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

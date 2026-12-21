@@ -1,5 +1,5 @@
 # The cases of the corpus of ncheck (compare/ncheck/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/ncheck.M, src = src/cmd/ncheck.c. The file systems are images made by
+# comes from: man = src/wega/man/manM/ncheck.M, src = src/common/cmd/ncheck.c. The file systems are images made by
 # host/tools/wegafs.py (format: as /etc/mkfs; put, mkdir: i-node 3 and on in their order).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 """Corpus of as (host/recon/corpusrun.py; increment 170, step 3.4): the original /bin/as with its pass 2 (/lib/as2,
-/lib/as2d, /lib/asz2, /lib/asz2d) against the build of src/cmd/plz/asm (its pass 2 at the same places: COMPANIONS) and
+/lib/as2d, /lib/asz2, /lib/asz2d) against the build of src/common/cmd/plz/asm (its pass 2 at the same places: COMPANIONS) and
 against plzasmz8000, the C99 port (host/PLZ, `make -C host plz`; the ovl_ cases not: NATIVE_NA). The
 acceptance test of a later C99 version, so it covers the language and the behaviour as completely as it can (owner
 2026-12-13); nothing is random. The cases:
@@ -31,7 +31,7 @@ import asgen  # noqa: E402
 NAME = 'as'
 ORIG = 'bin/as'
 PROG = 'as'
-B = 'src/cmd/plz/asm/build/'
+B = 'src/common/cmd/plz/asm/build/'
 CANDIDATES = {'wega': B + 'as', 'host': 'host/PLZ/z8000/plzasm/plzasmz8000'}
 # the files of pass 2 come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/as (a shipped build elsewhere,
 # host/increments/170-plz.md 3.5) takes DIR/as2 ...

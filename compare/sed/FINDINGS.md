@@ -22,8 +22,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/sed/sed0.c` | `sys3 usr/src/cmd/sed/sed0.c` |  |
-| `src/cmd/sed/sed1.c` | `sys3 usr/src/cmd/sed/sed1.c` |  |
+| `src/common/cmd/sed/sed0.c` | `sys3 usr/src/cmd/sed/sed0.c` |  |
+| `src/common/cmd/sed/sed1.c` | `sys3 usr/src/cmd/sed/sed1.c` |  |
 
 ## Not reached by the corpus
 

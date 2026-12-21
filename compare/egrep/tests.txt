@@ -1,4 +1,4 @@
-# The cases of the corpus of egrep (compare/egrep/corpus.py); the format: host/recon/casefile.py. src = src/cmd/egrep.y.
+# The cases of the corpus of egrep (compare/egrep/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/egrep.y.
 
 == simple
 apple pie

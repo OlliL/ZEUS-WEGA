@@ -1,4 +1,4 @@
-# The cases of the corpus of chgrp (compare/chgrp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/chgrp.c.
+# The cases of the corpus of chgrp (compare/chgrp/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/chgrp.c.
 
 == usage
 # src: fewer than two arguments: "usage: chgrp gid file ...", exit 4

@@ -1,6 +1,6 @@
 # The cases of the corpus of basename (compare/basename/corpus.py); the format: host/recon/casefile.py. The script (a sh script, `: "@[$]basename`
 # on its first line) is called as /usr/bin/basename: its $0 is that path, so the first branch (basename) runs. Where an expectation comes
-# from: src = src/cmd/basename.sh (expr on the argument: the trailing slashes are cut off, then what follows the last slash, without the
+# from: src = src/common/cmd/basename.sh (expr on the argument: the trailing slashes are cut off, then what follows the last slash, without the
 # suffix of the second argument).
 
 == plain

@@ -1,6 +1,6 @@
 # binutils: ranlib, strip and size of WEGA built for Linux (cross tools). They
 # behave like the WEGA programs and write the same files. Sources: derived from
-# ../../src/cmd/{ranlib,strip,size}.c; helpers in ../tools/lib (sobj, conf).
+# ../../src/common/cmd/{ranlib,strip,size}.c; helpers in ../tools/lib (sobj, conf).
 #
 #   make                 build ranlib, strip, size
 #   test                 ../tools/corpus.sh --host ranlib strip size   (the corpora of ../../compare/NAME, no make target)

@@ -2,7 +2,7 @@
 # at 600000000 and the console as terminal; /etc/passwd, /etc/group, /etc/whois are copies in the layer to which the prefix adds the user
 # zed (uid 50): in the groups adm (zed,bin), other (bin,zed,adm) and system (alone), in whois, and his mail file. The standard input has
 # the password for passwd (twice, 6 characters). The diagnostics of find are not compared (see corpus.py). rmuser has no man page in
-# the tree: src = src/cmd/rmuser.sh (a sh script).
+# the tree: src = src/common/cmd/rmuser.sh (a sh script).
 
 == remove
 # src: passwd is called for the user, he is deleted from the groups (in the middle, at the end, alone in a group), from whois, his

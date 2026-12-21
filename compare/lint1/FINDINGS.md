@@ -21,13 +21,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/lint/lerror.c` | `sys3 usr/src/cmd/lint/lerror.c` |  |
-| `src/cmd/lint/lint.c` | `sys3 usr/src/cmd/lint/lint.c` |  |
-| `src/cmd/lint/mip/cgram.y` | `sys3 usr/src/cmd/lint/mip/cgram.y` |  |
-| `src/cmd/lint/mip/optim.c` | `sys3 usr/src/cmd/lint/mip/optim.c` |  |
-| `src/cmd/lint/mip/pftn.c` | `sys3 usr/src/cmd/lint/mip/pftn.c` |  |
-| `src/cmd/lint/mip/scan.c` | `sys3 usr/src/cmd/lint/mip/scan.c` |  |
-| `src/cmd/lint/mip/trees.c` | `sys3 usr/src/cmd/lint/mip/trees.c` |  |
+| `src/common/cmd/lint/lerror.c` | `sys3 usr/src/cmd/lint/lerror.c` |  |
+| `src/common/cmd/lint/lint.c` | `sys3 usr/src/cmd/lint/lint.c` |  |
+| `src/common/cmd/lint/mip/cgram.y` | `sys3 usr/src/cmd/lint/mip/cgram.y` |  |
+| `src/common/cmd/lint/mip/optim.c` | `sys3 usr/src/cmd/lint/mip/optim.c` |  |
+| `src/common/cmd/lint/mip/pftn.c` | `sys3 usr/src/cmd/lint/mip/pftn.c` |  |
+| `src/common/cmd/lint/mip/scan.c` | `sys3 usr/src/cmd/lint/mip/scan.c` |  |
+| `src/common/cmd/lint/mip/trees.c` | `sys3 usr/src/cmd/lint/mip/trees.c` |  |
 
 ### Suspect
 

@@ -20,8 +20,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/lint/lerror2.c` | `sys3 usr/src/cmd/lint/lerror2.c` |  |
-| `src/cmd/lint/lpass2.c` | `sys3 usr/src/cmd/lint/lpass2.c` |  |
+| `src/common/cmd/lint/lerror2.c` | `sys3 usr/src/cmd/lint/lerror2.c` |  |
+| `src/common/cmd/lint/lpass2.c` | `sys3 usr/src/cmd/lint/lpass2.c` |  |
 
 ## Not reached by the corpus
 

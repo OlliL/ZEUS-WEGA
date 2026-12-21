@@ -32,8 +32,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cc/popt/z22.c` | `plexus cmd/cc/c2.d/c22.c` | jumpsw (`V6 usr/source/c/c21.c`), abs (`V7 usr/src/cmd/refer/thash.c`) |
-| `src/cmd/cc/popt/z23.c` | `plexus cmd/cc/c2.d/c23.c` |  |
+| `src/common/cmd/cc/popt/z22.c` | `plexus cmd/cc/c2.d/c22.c` | jumpsw (`V6 usr/source/c/c21.c`), abs (`V7 usr/src/cmd/refer/thash.c`) |
+| `src/common/cmd/cc/popt/z23.c` | `plexus cmd/cc/c2.d/c23.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -2,7 +2,7 @@
  "commit": "7f6f2e15",
  "defined_not_used": [],
  "modules": {
-  "src/lib/libcisam/build/nonseg/audit.o": {
+  "src/common/lib/libcisam/build/nonseg/audit.o": {
    "OLD_D1": {
     "_audopen": 4,
     "_audoutput": 4,
@@ -27,7 +27,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/btree.o": {
+  "src/common/lib/libcisam/build/nonseg/btree.o": {
    "OLD_D1": {
     "_btadditem": 4,
     "_btcurrent": 4,
@@ -56,7 +56,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/buf.o": {
+  "src/common/lib/libcisam/build/nonseg/buf.o": {
    "OLD_D1": {
     "_bfflush": 4,
     "_bfgetblk": 4,
@@ -81,7 +81,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/build.o": {
+  "src/common/lib/libcisam/build/nonseg/build.o": {
    "OLD_D1": {
     "_btrecover": 4,
     "_isbuild": 4
@@ -101,7 +101,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/isdef.o": {
+  "src/common/lib/libcisam/build/nonseg/isdef.o": {
    "OLD_D1": {},
    "OLD_D12": {
     "(data)": 32
@@ -120,7 +120,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/isperror.o": {
+  "src/common/lib/libcisam/build/nonseg/isperror.o": {
    "OLD_D1": {
     "_isperror": 5
    },
@@ -141,7 +141,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/item.o": {
+  "src/common/lib/libcisam/build/nonseg/item.o": {
    "OLD_D1": {
     "_itcompare": 52,
     "_itmake": 6,
@@ -173,7 +173,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/key.o": {
+  "src/common/lib/libcisam/build/nonseg/key.o": {
    "OLD_D1": {
     "_kyadd": 14,
     "_kycompare": 12,
@@ -199,7 +199,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/lock.o": {
+  "src/common/lib/libcisam/build/nonseg/lock.o": {
    "OLD_D1": {
     "_lkrecord": 4
    },
@@ -220,7 +220,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/node.o": {
+  "src/common/lib/libcisam/build/nonseg/node.o": {
    "OLD_D1": {
     "_btinsert": 183,
     "_btremove": 17
@@ -240,7 +240,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/open.o": {
+  "src/common/lib/libcisam/build/nonseg/open.o": {
    "OLD_D1": {
     "_iscleanup": 4,
     "_isclose": 4,
@@ -268,7 +268,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/read.o": {
+  "src/common/lib/libcisam/build/nonseg/read.o": {
    "OLD_D1": {
     "_delrecord": 4,
     "_getrecord": 4,
@@ -292,7 +292,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/supp.o": {
+  "src/common/lib/libcisam/build/nonseg/supp.o": {
    "OLD_D1": {
     "_allocfile": 12,
     "_allocopen": 4,
@@ -319,7 +319,7 @@
    "OLD_D82": {},
    "OLD_D8L": {}
   },
-  "src/lib/libcisam/build/nonseg/util.o": {
+  "src/common/lib/libcisam/build/nonseg/util.o": {
    "OLD_D1": {
     "_ckfilname": 4,
     "_lddbl": 3,
@@ -349,7 +349,7 @@
  "switches": {
   "OLD_D1": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegv1"
+    "src/common/cmd/cc/cparse/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -360,7 +360,7 @@
   },
   "OLD_D12": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegv1"
+    "src/common/cmd/cc/cparse/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -371,7 +371,7 @@
   },
   "OLD_D20": {
    "builds": [
-    "src/cmd/cc/popt/build/nonsegv1"
+    "src/common/cmd/cc/popt/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -382,7 +382,7 @@
   },
   "OLD_D2CT": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -393,7 +393,7 @@
   },
   "OLD_D2PW": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -404,7 +404,7 @@
   },
   "OLD_D2X": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -415,7 +415,7 @@
   },
   "OLD_D3": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -426,7 +426,7 @@
   },
   "OLD_D3H": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -437,7 +437,7 @@
   },
   "OLD_D3W": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -448,7 +448,7 @@
   },
   "OLD_D52": {
    "builds": [
-    "src/cmd/cc/popt/build/nonsegv1"
+    "src/common/cmd/cc/popt/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -459,7 +459,7 @@
   },
   "OLD_D62": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -470,7 +470,7 @@
   },
   "OLD_D63": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -481,7 +481,7 @@
   },
   "OLD_D65": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1c"
+    "src/common/cmd/cc/codgen/build/nonsegv1c"
    ],
    "error": null,
    "from": [
@@ -492,7 +492,7 @@
   },
   "OLD_D82": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegv1"
+    "src/common/cmd/cc/cparse/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -503,7 +503,7 @@
   },
   "OLD_D8L": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegv1"
+    "src/common/cmd/cc/cparse/build/nonsegv1"
    ],
    "error": null,
    "from": [

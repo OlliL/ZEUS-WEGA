@@ -1,4 +1,4 @@
-# The cases of the corpus of lint2 (compare/lint2/corpus.py); the format: host/recon/casefile.py. src = src/cmd/lint/lpass2.c
+# The cases of the corpus of lint2 (compare/lint2/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/lint/lpass2.c
 # (the second pass: chkcompat, setuse, cleanup, the messages of lerror2.c) by way of /usr/bin/lint (lint1, then lint2).
 
 == args

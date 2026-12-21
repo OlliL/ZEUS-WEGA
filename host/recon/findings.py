@@ -106,7 +106,7 @@ def write_deviations(o, d, fn):
 
 def source(f, d, fn):
     """does the program have the functions of this file (a file name can stand in several directories)"""
-    if f.startswith('src/lib/') != ('members' in d or d.get('binary') == 'libc'):
+    if f.startswith('src/common/lib/') != ('members' in d or d.get('binary') == 'libc'):
         return False
     import basecmp
     fs = [k for k in basecmp.functions(os.path.join(REPO, f)) if k[0] != '(']

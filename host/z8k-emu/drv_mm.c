@@ -1,4 +1,4 @@
-/* drv_mm.c - mm, the memory devices (src/uts/dev/mem.c): minor 0 mem (physical memory), 1 kmem (kernel memory), 2 null.
+/* drv_mm.c - mm, the memory devices (src/wega/uts/dev/mem.c): minor 0 mem (physical memory), 1 kmem (kernel memory), 2 null.
  *
  * With the memory of the machine (the line "memory FILE" of the description, run.c) mem and kmem read and write that
  * image, in the format of a crash dump: the kernel's MMU table in the first 1024 bytes (the segment descriptors at 256,

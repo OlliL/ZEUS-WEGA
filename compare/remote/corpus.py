@@ -1,4 +1,4 @@
-"""Corpus of remote (host/recon/corpusrun.py): the original /bin/remote against the build (src/cmd/remote/remote.c: remote.c
+"""Corpus of remote (host/recon/corpusrun.py): the original /bin/remote against the build (src/common/cmd/remote/remote.c: remote.c
 of ZEUS set back to 2.8, ccvm and libc), on the cases of compare/remote/tests.txt (host/recon/casefile.py): the line
 database /usr/spool/uucp/remotelines (a file of the layer over the tree, made by the case) without the system asked
 for, with a line that cannot be parsed, empty; a connection over a line with a peer (machine: line), also a second WEGA on which
@@ -14,7 +14,7 @@ import casefile  # noqa: E402
 NAME = 'remote'
 ORIG = 'bin/remote'
 PROG = 'remote'
-CANDIDATES = {'wega': 'src/cmd/remote/remote'}
+CANDIDATES = {'wega': 'src/common/cmd/remote/remote'}
 TIMEOUT = 90
 ROOT_WRITES = ['usr/spool/uucp/']
 SPOOL = '$Z8K_OVERLAY/usr/spool/uucp'

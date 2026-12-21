@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/nice.c` | `V7 usr/src/cmd/nice.c` |  |
+| `src/common/cmd/nice.c` | `V7 usr/src/cmd/nice.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

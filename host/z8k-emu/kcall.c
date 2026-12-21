@@ -1,5 +1,5 @@
 /* kcall.c - system calls of the kernel beside files and processes (increment 175, A1): stime, setpgrp, profil, sprofil, acct,
-   chroot, mdmctl; as src/uts/sys (sys3.c, sys4.c, acct.c, trap.c aprof, conf/mch.s addupc) and src/uts/dev/siok.c have them.
+   chroot, mdmctl; as src/wega/uts/sys (sys3.c, sys4.c, acct.c, trap.c aprof, conf/mch.s addupc) and src/wega/uts/dev/siok.c have them.
    What the kernel keeps beyond a process (the clock, the accounting file, the modem mask) lies in files of the run directory, so
    the later steps of a run see it; without a run directory it is the process's own and its children's. */
 #include "wega.h"

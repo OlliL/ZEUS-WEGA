@@ -21,9 +21,9 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cref/acts.c` | `sys3 usr/src/cmd/cref/acts.c` |  |
-| `src/cmd/cref/dr.c` | `sys3 usr/src/cmd/cref/dr.c` |  |
-| `src/cmd/cref/put.c` | `sys3 usr/src/cmd/cref/put.c` |  |
+| `src/common/cmd/cref/acts.c` | `sys3 usr/src/cmd/cref/acts.c` |  |
+| `src/common/cmd/cref/dr.c` | `sys3 usr/src/cmd/cref/dr.c` |  |
+| `src/common/cmd/cref/put.c` | `sys3 usr/src/cmd/cref/put.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

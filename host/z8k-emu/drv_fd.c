@@ -1,4 +1,4 @@
-/* drv_fd.c - fd, the floppy disk (src/uts/dev/fd.c): block and raw, the drive in the low two bits of the minor, the format
+/* drv_fd.c - fd, the floppy disk (src/wega/uts/dev/fd.c): block and raw, the drive in the low two bits of the minor, the format
  * in the upper four; the image of the drive's disk is the model (the runner links it to the disk in the drive). An image
  * without write permission is a write protected disk: fdopen does not look (it opens), a write ends with EIO (the 8-bit
  * side answers C3, fdint sets B_ERROR; its messages on the system console are not printed) */

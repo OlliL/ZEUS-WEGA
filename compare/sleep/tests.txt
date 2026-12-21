@@ -1,4 +1,4 @@
-# The cases of the corpus of sleep (compare/sleep/corpus.py); the format: host/recon/casefile.py. src = src/cmd/sleep.c.
+# The cases of the corpus of sleep (compare/sleep/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/sleep.c.
 
 == zero
 # src: 0: sleep(0) returns at once

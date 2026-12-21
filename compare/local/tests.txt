@@ -1,4 +1,4 @@
-# The cases of the corpus of local (compare/local/corpus.py); the format: host/recon/casefile.py. src = src/cmd/remote/local.c.
+# The cases of the corpus of local (compare/local/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/remote/local.c.
 # The partner answers on the standard input: \005 ENQ (two bytes of the exit status follow), \006 ACK, \025 NAK.
 
 == quit

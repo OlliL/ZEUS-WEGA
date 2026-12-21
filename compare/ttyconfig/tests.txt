@@ -1,5 +1,5 @@
 # The cases of the corpus of ttyconfig (compare/ttyconfig/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/ttyconfig.c (written from the binary), man = src/man/manM/ttyconfig.M. The machine has the
+# src/common/cmd/ttyconfig.c (written from the binary), man = src/wega/man/manM/ttyconfig.M. The machine has the
 # board of major 8 (tty0 .. tty7, all terminals at the start) and none of major 23 (mdmctl: ENODEV); tty98 and tty99 are no
 # devices.
 

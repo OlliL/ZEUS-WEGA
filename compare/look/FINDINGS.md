@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/look.c` | `V7 usr/src/cmd/look.c` |  |
+| `src/common/cmd/look.c` | `V7 usr/src/cmd/look.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

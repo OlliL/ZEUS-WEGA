@@ -25,10 +25,10 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/yacc/y1.c` | `sys3 usr/src/cmd/yacc/y1.c` |  |
-| `src/cmd/yacc/y2.c` | `sys3 usr/src/cmd/yacc/y2.c` |  |
-| `src/cmd/yacc/y3.c` | `sys3 usr/src/cmd/yacc/y3.c` |  |
-| `src/cmd/yacc/y4.c` | `sys3 usr/src/cmd/yacc/y4.c` |  |
+| `src/common/cmd/yacc/y1.c` | `sys3 usr/src/cmd/yacc/y1.c` |  |
+| `src/common/cmd/yacc/y2.c` | `sys3 usr/src/cmd/yacc/y2.c` |  |
+| `src/common/cmd/yacc/y3.c` | `sys3 usr/src/cmd/yacc/y3.c` |  |
+| `src/common/cmd/yacc/y4.c` | `sys3 usr/src/cmd/yacc/y4.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -1,4 +1,4 @@
-"""Corpus of find (host/recon/corpusrun.py): the original /bin/find against the build (src/cmd/find, find.c of System III
+"""Corpus of find (host/recon/corpusrun.py): the original /bin/find against the build (src/common/cmd/find, find.c of System III
 with the WEGA changes: chdir(strlen(Pathname)? Pathname: "/"), the globals in the order of the original, the label in
 scomp; ccv0p, libc-v7.a), on the cases of compare/find/tests.txt (host/recon/casefile.py): the predicates of the source
 (-name -type -size -links -perm -user -group -inum -newer -mtime -atime -ctime -print -exec -o ! ( ) and scomp's + and -),
@@ -14,7 +14,7 @@ import casefile  # noqa: E402
 NAME = 'find'
 ORIG = 'bin/find'
 PROG = 'find'
-CANDIDATES = {'wega': 'src/cmd/find'}
+CANDIDATES = {'wega': 'src/common/cmd/find'}
 INSTALLED = True
 TIMEOUT = 60
 

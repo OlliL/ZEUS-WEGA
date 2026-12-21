@@ -1,4 +1,4 @@
-# 120 Corpora for every program and script of src/cmd
+# 120 Corpora for every program and script of src/common/cmd
 
 ## Status
 
@@ -6,19 +6,19 @@ done (2026-11-17)
 
 ## Goal
 
-Every program and script that `src/cmd` builds or installs is tested against the original on a corpus, so that every later
+Every program and script that `src/common/cmd` builds or installs is tested against the original on a corpus, so that every later
 change (a port to the host, a fix the owner allows) is checked against an expectation.
 
 ## Done when
 
-- Every installed file of `src/cmd` that is a program or a script has a corpus in `compare/NAME` (or is listed here with the
+- Every installed file of `src/common/cmd` that is a program or a script has a corpus in `compare/NAME` (or is listed here with the
   reason why not, e.g. needs real hardware).
 - checkall runs them; ALL OK within the budget decided in 110.
 
 ## Read first
 
 - This increment's design from 110 (`host/increments/110-corpus-architecture.md`, then `host/HOWTO_reconstruct.md` step 9).
-- `src/COVERAGE.md` (what `src/cmd` installs, status exact).
+- `host/COVERAGE.md` (what `src/common/cmd` installs, status exact).
 
 ## Known
 
@@ -37,7 +37,7 @@ change (a port to the host, a fix the owner allows) is checked against an expect
   directory, fork/exec/wait, pipes, a fixed time on request (Z8K_TIME); not: a terminal, devices, other users, a second file
   system, guest signal handlers.
 
-  | Program (src/cmd) | Uses | Program (src/cmd) | Uses |
+  | Program (src/common/cmd) | Uses | Program (src/common/cmd) | Uses |
   |---|---|---|---|
   | ar, size, strip, ranlib | (corpus exists) | cc, scc, cpp, cparse, codgen, popt, cas, ld, sld, gld | (corpus exists) |
   | sync, rmdir | nothing | rm | terminal (-i), exec |
@@ -59,7 +59,7 @@ change (a port to the host, a fix the owner allows) is checked against an expect
 
 ## Steps
 
-1. The list of programs and scripts (from COVERAGE: source in `src/cmd`, status exact), grouped by the kind of input.
+1. The list of programs and scripts (from COVERAGE: source in `src/common/cmd`, status exact), grouped by the kind of input.
 2. Per group a corpus pattern; then per program its inputs (System III tests, man pages, own cases for every option).
 3. Add them in batches, each batch with checkall; a batch that needs a new model of the emulator builds it first, with
    tests of its own, and records it in `host/z8k-emu/README.md`.
@@ -141,7 +141,7 @@ Programs not yet rebuilt (increment 160 adds their corpus when it rebuilds them)
   umount, umount-not-mounted, mount-twice: 4 of 4 identical, a changed copy is found. Found: WEGA's mount warns when the
   name in the super block is not that of the directory; the /etc/mnttab of the shipped tree lists z, tmp, usr as
   mounted; smount of this kernel does not check for the super-user.
-- 2026-11-16: corpus sync (manM/sync.M, src/cmd/sync.c): plain, arguments, stdin, user.
+- 2026-11-16: corpus sync (manM/sync.M, src/common/cmd/sync.c): plain, arguments, stdin, user.
 - 2026-11-16: the corpora of the other doscopy programs (version 1.1, man page dos.1): dosls (25 cases), dosdir (25),
   doscat (32), dosmkdir (30), dosrm (24), dosrmdir (26), dosformat (25), in `compare/NAME/tests.txt`, the floppy prefix in
   `host/recon/dospre.py` (the disk of doscp: formatted by the original dosformat). New: `host/tools/dcpimg.py` (free
@@ -205,7 +205,7 @@ Programs not yet rebuilt (increment 160 adds their corpus when it rebuilds them)
   emulator gave the guest the low 16 bits of the host's i-node numbers, and two directories of a tree often agree in them on ext4
   (groups of 8192 i-nodes); rmdir compares the i-nodes of "." and of the argument. It is a hash of the number now. This had
   passed by luck in the runs before.
-- 2026-11-17: every program and script of src/cmd now has a corpus (not BOOT0, standalone and the old compilers, as agreed): new.install
+- 2026-11-17: every program and script of src/common/cmd now has a corpus (not BOOT0, standalone and the old compilers, as agreed): new.install
   (9 cases: images of the file systems, mkfs, labelit, dd, mfs, lost+found, unpack), sysgen (7: /usr/sys is a copy in the layer, the
   kernel and the boot program are built and compared), adduser (15) and rmuser (7) with passwd (the salt of its password is made of
   the process number: the numbers of the guest are fixed now), whodo (5) and killall (6) on the process table of the kernel as the

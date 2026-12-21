@@ -1,5 +1,5 @@
 # The cases of the corpus of crpost (compare/crpost/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/cref/crpost.c: edf compares the first fct fields (default 3) with those of the line before; a repeated field
+# src/common/cmd/cref/crpost.c: edf compares the first fct fields (default 3) with those of the line before; a repeated field
 # becomes a tab; -E: the first field folded to lower case; -dx: field d-1 ignored.
 
 == usage

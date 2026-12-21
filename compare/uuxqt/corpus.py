@@ -1,4 +1,4 @@
-"""Corpus of uuxqt (host/recon/corpusrun.py): the original /usr/lib/uucp/uuxqt against the build (src/cmd/uucp: 3BSD
+"""Corpus of uuxqt (host/recon/corpusrun.py): the original /usr/lib/uucp/uuxqt against the build (src/common/cmd/uucp: 3BSD
 uuxqt.c with the changes of WEGA and the uucp modules, shipped cc, /lib/libc.a), at its place in the tree (INSTALLED), on
 the cases of compare/uuxqt/tests.txt (host/recon/casefile.py). uuxqt runs the X. files of /usr/spool/uucp whose files are
 there, for the commands of /usr/lib/uucp/L-cmd.
@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'uuxqt'
 ORIG = 'usr/lib/uucp/uuxqt'
 PROG = 'uuxqt'
-CANDIDATES = {'wega': 'src/cmd/uucp/uuxqt'}
+CANDIDATES = {'wega': 'src/common/cmd/uucp/uuxqt'}
 INSTALLED = True
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy

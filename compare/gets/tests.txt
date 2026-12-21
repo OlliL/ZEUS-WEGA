@@ -1,4 +1,4 @@
-# The cases of the corpus of gets (compare/gets/corpus.py); the format: host/recon/casefile.py. src = src/cmd/gets.c.
+# The cases of the corpus of gets (compare/gets/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/gets.c.
 
 == one-line
 # src: the first line, then exit 0

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """plz2c.py: PLZ/SYS modules of one program to C99 (increment 170, step 4.6: the first version of the C99 port of plzsys
-and plzcg, from src/cmd/plz/sys and src/cmd/plz/cg; the result is then worked on by hand in host/PLZ).
+and plzcg, from src/common/cmd/plz/sys and src/common/cmd/plz/cg; the result is then worked on by hand in host/PLZ).
 
   plz2c.py CONFIG.py OUTDIR
 

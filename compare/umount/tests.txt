@@ -1,5 +1,5 @@
 # The cases of the corpus of umount (compare/umount/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/umount.M, src = src/cmd/umount.c.
+# comes from: man = src/wega/man/manM/umount.M, src = src/common/cmd/umount.c.
 # umount reads /etc/mnttab (a copy in the layer: ROOT_COPY), unmounts the device and clears its entry (mt_dev[0] = 0,
 # mt_time), then writes the table up to its last used entry. The table in the layer is compared (no copy into the case directory). The clock of the guest stands still (machine: time). A
 # mounted file system: the image z.img (host/tools/wegafs.py) as md4, mounted by the original /etc/mount on /tmp/mp.

@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/icheck.c` | `V7 usr/src/cmd/icheck.c` |  |
+| `src/common/cmd/icheck.c` | `V7 usr/src/cmd/icheck.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

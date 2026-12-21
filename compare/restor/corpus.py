@@ -1,4 +1,4 @@
-"""Corpus of restor (host/recon/corpusrun.py): the original /etc/restor against the shipped build (src/cmd/restor.c), on the
+"""Corpus of restor (host/recon/corpusrun.py): the original /etc/restor against the shipped build (src/wega/cmd/restor.c), on the
 cases of compare/restor/tests.txt (host/recon/casefile.py). The archives are made by the original /etc/dump from the file system
 of host/recon/dumppre.py, in the prefix of every case (a case that needs another one makes it with a step of its own)."""
 import os
@@ -12,7 +12,7 @@ import dumppre  # noqa: E402
 NAME = 'restor'
 ORIG = 'etc/restor'
 PROG = 'restor'
-CANDIDATES = {'wega': 'src/cmd/restor'}
+CANDIDATES = {'wega': 'src/common/cmd/restor'}
 TIMEOUT = 120
 
 

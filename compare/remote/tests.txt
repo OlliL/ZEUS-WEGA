@@ -1,4 +1,4 @@
-# The cases of the corpus of remote (compare/remote/corpus.py); the format: host/recon/casefile.py. src = src/cmd/remote/remote.c.
+# The cases of the corpus of remote (compare/remote/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/remote/remote.c.
 # The database /usr/spool/uucp/remotelines: per line a system name, a blank or tab, the device, a blank or tab, the speed.
 # No case: the user stops a file that comes in (load): the signal cuts a read of the protocol short, remote goes on with the character
 # before, and what follows depends on the moment.

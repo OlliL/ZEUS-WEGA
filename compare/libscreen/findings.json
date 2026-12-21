@@ -1,5 +1,5 @@
 {
- "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libscreen.a (ccv1 -O) and slibscreen.a (sccv1 -O), V7 stdio.h (src/head/oldv7).",
+ "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libscreen.a (ccv1 -O) and slibscreen.a (sccv1 -O), V7 stdio.h (src/common/head/oldv7).",
  "compiler": "v1 (ccv1, sccv1), dated 01/30/83 by Library.SC",
  "binary": "/usr/lib/libscreen.a, /usr/lib/slibscreen.a",
  "members": {

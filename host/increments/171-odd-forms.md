@@ -69,7 +69,7 @@ programs get it.
 
 ## Sources that come from the WEGA developers
 
-Some sources in `src/` are not reconstructed: the owner got them from a developer of WEGA. List of the owner for `src/cmd`
+Some sources in `src/` are not reconstructed: the owner got them from a developer of WEGA. List of the owner for `src/common/cmd`
 (2026-12-16); the kernel, the boot programs, `doscopy`, `copydisk`, `format` and `verify` compared file by file with the copy
 the owner keeps of what was handed over (file dates 1989). What it means for 171:
 
@@ -125,7 +125,7 @@ function).
      unchanged sources of the developers; for the derived ones the base is known ("Sources that come from the WEGA developers"). Our sources
      were mostly copied from System III and look like it for that reason: what counts are the places where the candidates
      differ from each other and the bytes of the original decide. Recorded: the best fitting source with its release and path,
-     in a file of its own; `coverage.py` shows it as a column of `src/COVERAGE.md`.
+     in a file of its own; `coverage.py` shows it as a column of `host/COVERAGE.md`.
      Candidates that fit equally well (owner): System III, V7, BSD, Plexus, System V, in this order. Plexus stands behind
      because it is a System III port of its own; the developers of ZEUS and Plexus had no exchange.
      Rules for it (owner 2026-12-15): (1) the order decides only a real tie; a source that measurably fits better is the
@@ -148,7 +148,7 @@ function).
      A comment of the base with a date later than the SCCS date of our file is not taken over (owner 2026-12-16, putfile.c: the note of
      15dec83 in a source of 11/18/83): the base can be younger than the WEGA version.
      For a real change the entry is one per function with its reason. What differs outside of functions is not listed, except a suspect.
-     Progress: [x] the trial programs; [x] the files of `src/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
+     Progress: [x] the trial programs; [x] the files of `src/common/cmd/*.c` (but `dump`, `dumpdir`, `getud`, `putud`, `restor`, `tar` of the developers, `gld`);
      [x] the directories (acct ... zsc, ex, lint, roff, the loaders); [x] cparse, codgen, popt (the casts against warnings and
      the `%prec` of the grammar stay: nothing is put back there), cpp; [x] gld; [x] the libraries; [x] the kernel. Its objects were
      made by an older scc (OLDCC.md, vk): nine files need `sccvk` here, so its odd forms count like those of the programs. Put back only in the
@@ -159,7 +159,7 @@ function).
      libPW; a pointer has 32 bits in segmented code).
      Not needed (owner 2026-12-16): the sources derived from those of the developers (tar, pburn, doscopy, copydisk, format, verify,
      standalone): their base is known, and the original cc and scc build them, so they say nothing about a rule of the old compilers.
-     Left out (owner 2026-12-16): `src/lib/old*` (oldlibc, oldslibc, oldlibPW, oldcurses, oldtermlib): only helpers for the byte-identical build, they go
+     Left out (owner 2026-12-16): `src/common/lib/old*` (oldlibc, oldslibc, oldlibPW, oldcurses, oldtermlib): only helpers for the byte-identical build, they go
      when there is a new WEGA version one day.
      Result with the libraries (2026-12-16, `baserec.py check`): with the kernel 3851 functions equal to their base, 975 changed by WEGA or ZEUS,
      about 125 with a suspect form, 1020 in files without a base (step 2), 47 in genuine sources of the kernel. Nearly all suspects stand in five groups.
@@ -188,7 +188,7 @@ function).
      - [x] G-CONST-FOLD (2026-12-16): `OLD_D82`, so far of v1m only, with long and in all old versions; ps prcom stays.
      - [x] G-TRUTH-BYTE (2026-12-16): `OLD_D8L`, known from v0 and v1, in vm, v1m, vl, vk and the segmented v1 too.
      - [x] G-NOT-ZERO (2026-12-16): `OLD_D2X`, known from v0p, in v0 and v1 (not segmented) too.
-     - [x] G-HEADER-TYPE (2026-12-16): no compiler: daddr_t was a long in sys/param.h up to 04/83 (`src/head/oldv7/sys/param.h`: icheck, df); fsck needed nothing.
+     - [x] G-HEADER-TYPE (2026-12-16): no compiler: daddr_t was a long in sys/param.h up to 04/83 (`src/common/head/oldv7/sys/param.h`: icheck, df); fsck needed nothing.
      - [x] G-WHILE-AND (2026-12-16): a source form, `continue;` for `;` as the empty body (popt xjump, backjmp).
      - [x] G-GOTO-LAYOUT, step 1 (2026-12-16): five source forms, no rule; the plain forms by script, defid and cbranch as in the base; two unused locals gone with them.
      - [x] G-DIGIT-TEST (2026-12-16): source forms: the block of the base with a copy of it in front (csh donice, execute).
@@ -245,7 +245,7 @@ Result of the trial (2026-12-16):
   (a comment of the base can be wrong for ours: ls `cdfirst`). The trees are searched by the name of the function, so a base of
   another file name is found (ls in ucbls.c).
 - The diff of ls to its base stays large (806 lines): 257 without the own printf at the end of the file.
-- What is left, counted by the script over `src/cmd` (a function that stands twice counts once): 5838 functions, 3278 equal to a source
+- What is left, counted by the script over `src/common/cmd` (a function that stands twice counts once): 5838 functions, 3278 equal to a source
   at hand, 1456 differ from the one of the same name, 1104 have none of that name. Most of those that differ: cparse 92, codgen 86, popt 50.
 
 Decided by the owner (2026-12-15):

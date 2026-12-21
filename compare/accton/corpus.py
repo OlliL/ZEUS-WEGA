@@ -1,4 +1,4 @@
-"""Corpus of accton (host/recon/corpusrun.py): the original /usr/lib/acct/accton against the build (src/cmd/acct/accton.c:
+"""Corpus of accton (host/recon/corpusrun.py): the original /usr/lib/acct/accton against the build (src/common/cmd/acct/accton.c:
 System III's with three perror calls, ccv1j, libc-v10), on the cases of compare/accton/tests.txt (host/recon/casefile.py).
 /usr/adm/pacct is made by a step of the case (cp into the layer)."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'accton'
 ORIG = 'usr/lib/acct/accton'
 PROG = 'accton'
-CANDIDATES = {'wega': 'src/cmd/acct/accton'}
+CANDIDATES = {'wega': 'src/common/cmd/acct/accton'}
 ROOT_WRITES = ['usr/adm/pacct']	# the cases make the accounting file
 TIMEOUT = 30
 

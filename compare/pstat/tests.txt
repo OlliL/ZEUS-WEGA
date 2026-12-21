@@ -1,5 +1,5 @@
 # The cases of the corpus of pstat (compare/pstat/corpus.py); the format: host/recon/casefile.py (the default step is
-# pstat). Where an expectation comes from: src = src/cmd/pstat/pstat.c (function). The machine and its dump core: the
+# pstat). Where an expectation comes from: src = src/common/cmd/pstat/pstat.c (function). The machine and its dump core: the
 # template dump below (the proc table of seven slots, six of them used; _Nproc; and for -i, -x, -f, -t five inodes, a
 # text, three open files, the console's line).
 

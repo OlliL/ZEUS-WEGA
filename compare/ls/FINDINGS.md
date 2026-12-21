@@ -22,7 +22,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/ls.c` | `4BSD usr/src/cmd/ls/ucbls.c` | pputchar (`2BSD src/ls.c`) |
+| `src/common/cmd/ls.c` | `4BSD usr/src/cmd/ls/ucbls.c` | pputchar (`2BSD src/ls.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

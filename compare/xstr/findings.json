@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "Plexus cmd/plx/xstr.c (UCB, Bill Joy) with the WEGA sccsid, ccv0p -O with $(PLZ) (the bss in PLZ order) and src/head/oldv7; the own code is byte-identical. The program is open for its library: libc-v11 (with mktemp 0_2 added) has every member, but the original links fgets 0_2 right behind freopen, in front of fseek, and ex2.13preserve (libc-v11 too) needs fgets behind getpwent: no order of libc-v11 serves both (a question for the owner, increment 169)."
+   "note": "Plexus cmd/plx/xstr.c (UCB, Bill Joy) with the WEGA sccsid, ccv0p -O with $(PLZ) (the bss in PLZ order) and src/common/head/oldv7; the own code is byte-identical. The program is open for its library: libc-v11 (with mktemp 0_2 added) has every member, but the original links fgets 0_2 right behind freopen, in front of fseek, and ex2.13preserve (libc-v11 too) needs fgets behind getpwent: no order of libc-v11 serves both (a question for the owner, increment 169)."
   },
   "process": {
    "file": "xstr.c",

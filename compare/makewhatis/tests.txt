@@ -1,6 +1,6 @@
 # The cases of the corpus of makewhatis (compare/makewhatis/corpus.py); the format: host/recon/casefile.py. Every case runs as root
 # with the clock at 600000000. The man pages are those of the tree (symbolic links in the layer's /usr/man/man1 ... manM), a case
-# may replace some by changed copies. Where an expectation comes from: src = src/cmd/makewhatis.sh (csh script, run by /bin/csh):
+# may replace some by changed copies. Where an expectation comes from: src = src/common/cmd/makewhatis.sh (csh script, run by /bin/csh):
 # getNAME takes the NAME line of every page, ed makes the entries (name (section) tab text), expand and sort make the file.
 
 == whatis

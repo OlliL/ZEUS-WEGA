@@ -1,5 +1,5 @@
 # The cases of the corpus of fgrep (compare/fgrep/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/grep.1 (fgrep), src = src/cmd/fgrep.c. Exit 0 with matches, 1 without, 2 on an error.
+# comes from: man = src/wega/man/man1/grep.1 (fgrep), src = src/common/cmd/fgrep.c. Exit 0 with matches, 1 without, 2 on an error.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

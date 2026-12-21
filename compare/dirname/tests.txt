@@ -1,6 +1,6 @@
 # The cases of the corpus of dirname (compare/dirname/corpus.py); the format: host/recon/casefile.py. The script is the text of basename: called as
 # /usr/bin/dirname its $0 is that path, so the second branch runs: expr takes what stands before the last slash. Where an expectation comes
-# from: src = src/cmd/dirname.sh.
+# from: src = src/common/cmd/dirname.sh.
 
 == plain
 -- case

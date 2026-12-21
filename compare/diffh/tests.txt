@@ -1,4 +1,4 @@
-# The cases of the corpus of diffh (compare/diffh/corpus.py); the format: host/recon/casefile.py. src = src/cmd/diffh.c.
+# The cases of the corpus of diffh (compare/diffh/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/diffh.c.
 
 == same
 # src main: no difference: exit 0

@@ -1,4 +1,4 @@
-"""Corpus of the C compiler chain (host/recon/corpusrun.py): the driver cc compiles every C source of src/cmd and src/lib
+"""Corpus of the C compiler chain (host/recon/corpusrun.py): the driver cc compiles every C source of src/common/cmd and src/common/lib
 (-c, without and with -O) and links the small programs of link/ (three steps: -c, the link, -s from the source); the original
 /bin/cc with the original passes under the emulator against the host driver with the host passes (its cc.conf, written next
 to it). scchain (compare/scchain/corpus.py) is the same with scc and the segmented passes."""

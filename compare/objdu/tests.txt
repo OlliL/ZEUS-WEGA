@@ -1,5 +1,5 @@
 # The cases of the corpus of objdu (compare/objdu/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = objdu.1 of the WEGA root, src = src/cmd/objdu.c (written from the binary). objdu [-r] [-h] file: the
+# comes from: man = objdu.1 of the WEGA root, src = src/common/cmd/objdu.c (written from the binary). objdu [-r] [-h] file: the
 # header and the segment table, then the words of the file in hex at their link addresses.
 
 == sync

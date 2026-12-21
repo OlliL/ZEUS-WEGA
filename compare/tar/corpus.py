@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'tar'
 ORIG = 'bin/tar'
 PROG = 'tar'
-CANDIDATES = {'wega': 'src/cmd/tar'}
+CANDIDATES = {'wega': 'src/common/cmd/tar'}
 TIMEOUT = 60
 IN_TMP = True
 TOUCH = "host: find . -exec touch -h -d '1988-03-04 05:06:07 UTC' {} +"

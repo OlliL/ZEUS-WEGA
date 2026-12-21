@@ -6,4 +6,4 @@ ORIG_LIM = 0x10000  # the original is stripped
 CC = '/bin/ccvq'    # the shipped passes with the codgen of OLD_D68 (OLDCC.md D68); old compilers under WEGA_ROOT=$OLDROOT
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRCDIR = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'cmd', 'queuer'))   # the modules of dqueuer (nq and xq share some)
+SRCDIR = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'common', 'cmd', 'queuer'))   # the modules of dqueuer (nq and xq share some)

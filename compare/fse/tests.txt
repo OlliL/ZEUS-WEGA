@@ -2,7 +2,7 @@
 # minimal terminal (machine: console; fse opens /dev/tty, puts it into RAW and writes the screen there) and TERM=P8,
 # the terminal whose control sequences fsepar has put into the binary (the prefix of corpus.py). The keys come as the
 # operator types them (\xNN: ^A = \x01 ... ^Z = \x1a, ESC \x1b, DEL \x7f, RETURN \r). Where an expectation comes from:
-# man = /usr/man/man1/fse.1, src = src/cmd/fse. At the end of the typed keys stdin ends: a read of 0 bytes is the key
+# man = /usr/man/man1/fse.1, src = src/common/cmd/fse. At the end of the typed keys stdin ends: a read of 0 bytes is the key
 # F10 (src fsetty.c getkey: 0x00 0x00), save and quit; a case that must not save ends with ^UQ or ^UE. fse waits for
 # ever at "Press <ET> to continue" and at "Save before quit ?" when stdin has ended (KNOWLEDGE.md, quirks): the cases
 # answer there.

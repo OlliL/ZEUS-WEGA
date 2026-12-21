@@ -1,4 +1,4 @@
-"""Corpus of id (host/recon/corpusrun.py): the original /usr/bin/id against the build (src/cmd/id), on the cases of
+"""Corpus of id (host/recon/corpusrun.py): the original /usr/bin/id against the build (src/common/cmd/id), on the cases of
 compare/id/tests.txt (host/recon/casefile.py): the man page (id.1) and every message, option and path of the source (System III id.c, ccv1, libc-v6)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'id'
 ORIG = 'usr/bin/id'
 PROG = 'id'
-CANDIDATES = {'wega': 'src/cmd/id'}
+CANDIDATES = {'wega': 'src/common/cmd/id'}
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit
 

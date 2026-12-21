@@ -1,4 +1,4 @@
-"""Corpus of df (host/recon/corpusrun.py): the original /bin/df against the build (src/cmd/df.c: System III df.c as WEGA changed
+"""Corpus of df (host/recon/corpusrun.py): the original /bin/df against the build (src/common/cmd/df.c: System III df.c as WEGA changed
 it, ccv1, libc-v9.a), on the cases of compare/df/tests.txt (host/recon/casefile.py): the options, an unknown option, the
 start (nlist of /wega, /dev/kmem) as the emulator gives it."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'df'
 ORIG = 'bin/df'
 PROG = 'df'
-CANDIDATES = {'wega': 'src/cmd/df'}
+CANDIDATES = {'wega': 'src/common/cmd/df'}
 TIMEOUT = 60
 
 

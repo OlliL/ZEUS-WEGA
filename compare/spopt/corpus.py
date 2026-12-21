@@ -1,4 +1,4 @@
-"""Corpus of spopt (host/recon/corpusrun.py): every C source of src/cmd and src/lib and the cases of compare/popt/cases, made into
+"""Corpus of spopt (host/recon/corpusrun.py): every C source of src/common/cmd and src/common/lib and the cases of compare/popt/cases, made into
 in.s by the original scc -S, then `spopt [-l|-d] in.s out.s`; the original against the shipped build and the host build. The
 settings of the reconstruction tools stay in progcfg.py."""
 import functools
@@ -14,9 +14,9 @@ import corpusc  # noqa: E402
 NAME = 'spopt'
 ORIG = 'lib/spopt'
 PROG = 'spopt'
-CANDIDATES = {'wega': 'src/cmd/cc/popt/build/seg/spopt', 'host': 'host/cc/popt/spopt'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/popt/build/seg/spopt', 'host': 'host/cc/popt/spopt'}
 PREP_FILES = ['bin/scc', 'lib/cpp', 'lib/scparse', 'lib/scodgen', 'usr/include']
-EXPECT = {'src/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file out.s contains _abs\n'}
+EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file out.s contains _abs\n'}
 
 
 def normalize(what, data):

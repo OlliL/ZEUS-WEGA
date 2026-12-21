@@ -1,4 +1,4 @@
-"""Corpus of adduser (host/recon/corpusrun.py): the original csh script /etc/adduser against src/cmd/adduser.sh, at its place in the tree
+"""Corpus of adduser (host/recon/corpusrun.py): the original csh script /etc/adduser against src/common/cmd/adduser.sh, at its place in the tree
 (INSTALLED), on the cases of compare/adduser/tests.txt. /etc/passwd, /etc/group and /etc/whois are copies of the tree's files in the layer
 (ROOT_COPY), the home directories and the mail files are made in the layer (usr/...); the console is the terminal (passwd asks twice for
 the password on it): the answers of the operator, the password at the end, are the standard input. The process numbers of the guest are
@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'adduser'
 ORIG = 'etc/adduser'
 PROG = 'adduser'
-CANDIDATES = {'wega': 'src/cmd/adduser.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/adduser.sh'}
 INSTALLED = True
 ROOT_COPY = ['etc/passwd', 'etc/group', 'etc/whois']
 TIMEOUT = 120

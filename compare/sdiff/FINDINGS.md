@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/sdiff.c` | `sys3 usr/src/cmd/sdiff.c` |  |
+| `src/common/cmd/sdiff.c` | `sys3 usr/src/cmd/sdiff.c` |  |
 
 ## Not reached by the corpus
 

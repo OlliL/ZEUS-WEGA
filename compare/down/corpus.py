@@ -1,4 +1,4 @@
-"""Corpus of down (host/recon/corpusrun.py): the original csh script /etc/down against src/cmd/down.sh, at its place in the tree
+"""Corpus of down (host/recon/corpusrun.py): the original csh script /etc/down against src/common/cmd/down.sh, at its place in the tree
 (INSTALLED), on the cases of compare/down/tests.txt. /etc is a directory of the layer (the case's motd, utmp), the terminals of the
 logged in users are image files (machine: device ttyN image:FILE). down runs shut (warnings, waiting) and then halt."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'down'
 ORIG = 'etc/down'
 PROG = 'down'
-CANDIDATES = {'wega': 'src/cmd/down.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/down.sh'}
 INSTALLED = True
 ROOT_COPY = ['etc/motd']
 TIMEOUT = 120

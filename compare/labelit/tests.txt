@@ -1,5 +1,5 @@
 # The cases of the corpus of labelit (compare/labelit/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/labelit.M, src = src/cmd/labelit.c. The file systems are images made by
+# comes from: man = src/wega/man/manM/labelit.M, src = src/common/cmd/labelit.c. The file systems are images made by
 # host/tools/wegafs.py (format: as /etc/mkfs); a tape is a file named rmt0 (IFTAPE: the name starts with "rmt"): the
 # header of volcopy (t_magic "Volcopy", t_volume, t_reels, t_reel, t_time) in its first 512 bytes, made by mktape.py
 # (arguments: magic volume reels reel; the file system z.img behind it). The images are compared after the run.

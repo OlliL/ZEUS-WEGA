@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/devnm.c` | `sys3 usr/src/cmd/devnm.c` |  |
+| `src/common/cmd/devnm.c` | `sys3 usr/src/cmd/devnm.c` |  |
 
 ## Not reached by the corpus
 

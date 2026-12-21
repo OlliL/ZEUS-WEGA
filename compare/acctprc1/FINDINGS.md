@@ -13,13 +13,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/acct/acctprc1.c` | `sys3 usr/src/cmd/acct/acctprc1.c` |  |
-| `src/cmd/acct/lib/copyn.c` | `sys3 usr/src/cmd/acct/lib/copyn.c` |  |
-| `src/cmd/acct/lib/expand.c` | `sys3 usr/src/cmd/acct/lib/expand.c` |  |
-| `src/cmd/acct/lib/pnpsplit.c` | `sys3 usr/src/cmd/acct/lib/pnpsplit.c` |  |
-| `src/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
-| `src/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
-| `src/cmd/acct/lib/uidtonam.c` | `sys3 usr/src/cmd/acct/lib/uidtonam.c` |  |
+| `src/common/cmd/acct/acctprc1.c` | `sys3 usr/src/cmd/acct/acctprc1.c` |  |
+| `src/common/cmd/acct/lib/copyn.c` | `sys3 usr/src/cmd/acct/lib/copyn.c` |  |
+| `src/common/cmd/acct/lib/expand.c` | `sys3 usr/src/cmd/acct/lib/expand.c` |  |
+| `src/common/cmd/acct/lib/pnpsplit.c` | `sys3 usr/src/cmd/acct/lib/pnpsplit.c` |  |
+| `src/common/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
+| `src/common/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
+| `src/common/cmd/acct/lib/uidtonam.c` | `sys3 usr/src/cmd/acct/lib/uidtonam.c` |  |
 
 ## Not reached by the corpus
 

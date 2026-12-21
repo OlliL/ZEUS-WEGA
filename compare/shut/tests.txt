@@ -1,5 +1,5 @@
 # The cases of the corpus of shut (compare/shut/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/shut.c (written from the binary), man = src/man/manM/shut.M. A terminal of /etc/utmp is a
+# comes from: src = src/common/cmd/shut.c (written from the binary), man = src/wega/man/manM/shut.M. A terminal of /etc/utmp is a
 # file /dev/ttyN of the case's layer; an entry of /etc/utmp is 20 bytes (ut_line[8], ut_name[8], ut_time). The console
 # is the output of the step (shut writes its warnings to /dev/console). A case that reaches the sleep after the first
 # warning is ended by SIGINT (exit -2).

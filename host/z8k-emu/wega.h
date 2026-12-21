@@ -73,7 +73,7 @@ typedef struct { char type; unsigned mode, uid, gid, major, minor, ino, nlink; c
  * of 65536 became 0 (the parent of a fork took itself for the child: cc ran popt in place of the rest of the chain) and one
  * above 32767 negative (fork() < 0). gpid maps a host pid to 1..GPIDMAX, the same in every emulator process (getpid, the
  * result of fork and wait); pids up to GPIDMAX stay as they are. kill maps back through the processes this one knows.
- * GPIDMAX is the last number the WEGA kernel gives (newproc, src/uts/sys/slp.c: mpid goes back to 0 at 30000); /bin/kill
+ * GPIDMAX is the last number the WEGA kernel gives (newproc, src/wega/uts/sys/slp.c: mpid goes back to 0 at 30000); /bin/kill
  * takes no number above 32000 ("usage"), so a guest number of 32001..32767 made `kill -16 $$` of the signal test fail.
  */
 #define GPIDMAX	29999

@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'strip'
 ORIG = 'usr/bin/strip'
 PROG = 'strip'
-CANDIDATES = {'wega': 'src/cmd/strip', 'host': 'host/binutils/strip'}
+CANDIDATES = {'wega': 'src/common/cmd/strip', 'host': 'host/binutils/strip'}
 ROOT_FILES = ['bin/ar', 'bin/sh']
 
 

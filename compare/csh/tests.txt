@@ -1,5 +1,5 @@
 # The cases of the corpus of csh (compare/csh/corpus.py); the format: host/recon/casefile.py (the default step: csh t.in).
-# Where an expectation comes from: src = src/cmd/csh (the file and function named).
+# Where an expectation comes from: src = src/common/cmd/csh (the file and function named).
 
 == echo
 # sh.func.c echo: the words with one blank; -n: no newline; \t \n \\ \b \f \r and \0nnn (three octal digits at most);

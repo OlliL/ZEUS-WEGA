@@ -10,7 +10,7 @@ Give all files of a directory together: files that fit several trees then take t
 
 For each file: the base (basecmp.py: the file of the trees that fits best; a function that fits better elsewhere has that base),
 then every place where a function or the text between the functions differs is replaced by the text of the base: all places of a
-function together, then one after the other. Each variant is compiled by the rules of the Makefile in a copy of src/cmd; when all
+function together, then one after the other. Each variant is compiled by the rules of the Makefile in a copy of src/common/cmd; when all
 objects made from the file are byte-identical and there is no new warning the base stays. Places inside of #ifdef SHIPPED are left alone, so is the SCCS line.
 Then comments and layout of the base (basecmp.py merge), checked by the objects again.
 Output: per file the base, the places put back, and the places left, which have to be read: RECON_TMP/basetry/report/FILE.json.
@@ -48,7 +48,7 @@ def wr(f, t):
 
 
 class Box:
-    """a copy of src/cmd, src/lib and src/uts in which objects are made"""
+    """a copy of src/common/cmd, src/common/lib and src/wega/uts in which objects are made"""
     def __init__(self, n):
         self.src = os.path.join(WORK, str(n), 'src')
         os.makedirs(self.src, exist_ok=True)
@@ -58,7 +58,7 @@ class Box:
         for d in ('head', 'man'):
             if not os.path.islink(os.path.join(self.src, d)):
                 os.symlink(os.path.join(paths.REPO, 'src', d), os.path.join(self.src, d))
-        fs = subprocess.run(['git', 'ls-files', 'src/cmd', 'src/lib', 'src/uts'], cwd=paths.REPO, stdout=subprocess.PIPE, universal_newlines=True).stdout.split('\n')
+        fs = subprocess.run(['git', 'ls-files', 'src/common/cmd', 'src/common/lib', 'src/wega/uts'], cwd=paths.REPO, stdout=subprocess.PIPE, universal_newlines=True).stdout.split('\n')
         for f in fs:
             a, b = os.path.join(paths.REPO, f), os.path.join(self.src, '..', f)
             if f and os.path.isfile(a) and not (os.path.exists(b) and rb(a) == rb(b)):
@@ -73,7 +73,7 @@ class Box:
         while not os.path.exists(os.path.join(d, 'Makefile')):
             b = os.path.join(os.path.basename(d), b)
             d = os.path.dirname(d)
-        if f.startswith('src/lib/'):
+        if f.startswith('src/common/lib/'):
             return d, b, [re.sub(r'\.\w$', '.o', os.path.basename(f))]
         db = subprocess.run(['make', '-pnq', 'all'], cwd=d, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, encoding='latin1').stdout
         rules = {}
@@ -95,7 +95,7 @@ class Box:
         return d, b, sorted(set(res))
 
     def shipargs(self, d):
-        """the arguments of `make shipped` (src/cmd/Makefile) for the directory, as a text for the shell"""
+        """the arguments of `make shipped` (src/common/cmd/Makefile) for the directory, as a text for the shell"""
         mk = rd(os.path.join(self.src, 'cmd', 'Makefile')).replace('\\\n', '\n')
         flags = re.search(r'^SHIPFLAGS = (.*)$', mk, re.M).group(1)
         args = re.search(r'^SHIPCC = (.*)$', mk, re.M).group(1)
@@ -255,7 +255,7 @@ def directories(files):
     for f in files:
         by.setdefault(os.path.dirname(f), []).append(f)
     for d, fs in by.items():
-        if len(fs) < 3 or d == 'src/cmd':
+        if len(fs) < 3 or d == 'src/common/cmd':
             continue
         sums = {}
         for f in fs:
@@ -288,7 +288,7 @@ def base_of(f):
 
 
 def locked(f):
-    """SHIPPED and every name set with -D in the Makefiles of the directory, of src/cmd or of host: a conditional on it belongs to another build"""
+    """SHIPPED and every name set with -D in the Makefiles of the directory, of src/common/cmd or of host: a conditional on it belongs to another build"""
     d, ms = os.path.dirname(f), []
     while d.startswith('src/'):
         ms.append(d + '/*')

@@ -1,7 +1,7 @@
 # troff against V7
 
 `/usr/bin/troff` of WEGA: the troff of V7 (`usr/src/cmd/troff`) as built on 07/26/82; the later build of the same
-sources is troffv7 (compare/nroffv7/SYSIII.md). Measured 2026-12-07. Sources in `src/cmd/text/troff.d`.
+sources is troffv7 (compare/nroffv7/SYSIII.md). Measured 2026-12-07. Sources in `src/common/cmd/text/troff.d`.
 
 ## The source
 

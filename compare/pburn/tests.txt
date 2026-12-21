@@ -1,7 +1,7 @@
 # The cases of the corpus of pburn (compare/pburn/corpus.py: every block for board 1 and board 2); the format:
 # host/recon/casefile.py. The answers of the dialogue are the file `a` (stdin). The EPROM is chip.bin; $MK makes its
 # contents: python3 -c "..." (a pattern, or erased: FFH).
-# Where an expectation comes from: man = /usr/man/man1/pburn.1, src = src/cmd/pburn/2.1, k = the coupling software
+# Where an expectation comes from: man = /usr/man/man1/pburn.1, src = src/wega/cmd/pburn/2.1, k = the coupling software
 # (UDOS/WEGA/K.PROM.S, K.P8000.S: request P).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

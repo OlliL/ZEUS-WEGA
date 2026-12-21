@@ -1,4 +1,4 @@
-"""v7sim.py: the V7 malloc of src/lib/oldlibc/malloc/malloc.c on a simulated arena (word addresses as byte addresses,
+"""v7sim.py: the V7 malloc of src/common/lib/oldlibc/malloc/malloc.c on a simulated arena (word addresses as byte addresses,
 WORD 2). Memory: a dict word-address -> pointer value (with the busy bit)."""
 BLOCK=1024; WORD=2
 class Heap:

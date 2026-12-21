@@ -22,44 +22,44 @@ Measured at commit 7f6f2e15 on 30 modules (table C).
 
 | Switch | Module | Function | Lines |
 |---|---|---|---|
-| OLD_D1S | src/uts/sys/alloc.o | getfs | 11 |
-| OLD_D1S | src/uts/sys/alloc.o | update | 10 |
-| OLD_D1S | src/uts/sys/fio.o | falloc | 4 |
-| OLD_D1S | src/uts/sys/iget.o | iput | 13 |
-| OLD_D1S | src/uts/sys/iget.o | maknode | 4 |
-| OLD_D1S | src/uts/sys/iget.o | tloop | 7 |
-| OLD_D1S | src/uts/sys/lock.o | deadlock | 10 |
-| OLD_D1S | src/uts/sys/lock.o | unlock | 12 |
-| OLD_D1S | src/uts/sys/nami.o | schar | 4 |
-| OLD_D1S | src/uts/sys/sig.o | issig | 4 |
-| OLD_D1S | src/uts/sys/sig.o | procxmt | 25 |
-| OLD_D1S | src/uts/sys/slp.o | expand | 4 |
-| OLD_D1S | src/uts/sys/slp.o | newproc | 49 |
-| OLD_D1S | src/uts/sys/slp.o | swtch | 9 |
-| OLD_D1S | src/uts/sys/subr.o | timeout | 4 |
-| OLD_D1S | src/uts/sys/sys1.o | fork | 4 |
-| OLD_D1S | src/uts/sys/sys1.o | wait | 4 |
-| OLD_D1S | src/uts/sys/sys3.o | dup | 13 |
-| OLD_D1S | src/uts/sys/text.o | xfree | 12 |
-| OLD_D24 | src/uts/sys/debug.o | debug | 41 |
-| OLD_D24 | src/uts/sys/sig.o | ptrace | 8 |
-| OLD_D24 | src/uts/sys/sys2.o | link | 11 |
-| OLD_D24 | src/uts/sys/sys2.o | rdwr | 20 |
-| OLD_D24 | src/uts/sys/sys3.o | smount | 15 |
-| OLD_D25 | src/uts/sys/debug.o | debug | 41 |
-| OLD_D25 | src/uts/sys/sig.o | ptrace | 8 |
-| OLD_D25 | src/uts/sys/sys2.o | link | 11 |
-| OLD_D25 | src/uts/sys/sys2.o | rdwr | 20 |
-| OLD_D25 | src/uts/sys/sys3.o | smount | 15 |
-| OLD_D29 | src/uts/dev/tty.o | ttiocom | 69 |
-| OLD_D3 | src/uts/dev/tt0.o | ttxput | 3 |
-| OLD_D3 | src/uts/sys/lock.o | unlk | 31 |
-| OLD_D3 | src/uts/sys/sys1.o | exece | 8 |
-| OLD_D3 | src/uts/sys/sys1.o | getxfile | 45 |
-| OLD_D3 | src/uts/sys/sys2.o | rdwr | 8 |
-| OLD_D3 | src/uts/sys/ureg.o | segureg | 7 |
-| OLD_D8L | src/uts/sys/sig.o | core | 1 |
+| OLD_D1S | src/wega/uts/sys/alloc.o | getfs | 11 |
+| OLD_D1S | src/wega/uts/sys/alloc.o | update | 10 |
+| OLD_D1S | src/wega/uts/sys/fio.o | falloc | 4 |
+| OLD_D1S | src/wega/uts/sys/iget.o | iput | 13 |
+| OLD_D1S | src/wega/uts/sys/iget.o | maknode | 4 |
+| OLD_D1S | src/wega/uts/sys/iget.o | tloop | 7 |
+| OLD_D1S | src/wega/uts/sys/lock.o | deadlock | 10 |
+| OLD_D1S | src/wega/uts/sys/lock.o | unlock | 12 |
+| OLD_D1S | src/wega/uts/sys/nami.o | schar | 4 |
+| OLD_D1S | src/wega/uts/sys/sig.o | issig | 4 |
+| OLD_D1S | src/wega/uts/sys/sig.o | procxmt | 25 |
+| OLD_D1S | src/wega/uts/sys/slp.o | expand | 4 |
+| OLD_D1S | src/wega/uts/sys/slp.o | newproc | 49 |
+| OLD_D1S | src/wega/uts/sys/slp.o | swtch | 9 |
+| OLD_D1S | src/wega/uts/sys/subr.o | timeout | 4 |
+| OLD_D1S | src/wega/uts/sys/sys1.o | fork | 4 |
+| OLD_D1S | src/wega/uts/sys/sys1.o | wait | 4 |
+| OLD_D1S | src/wega/uts/sys/sys3.o | dup | 13 |
+| OLD_D1S | src/wega/uts/sys/text.o | xfree | 12 |
+| OLD_D24 | src/wega/uts/sys/debug.o | debug | 41 |
+| OLD_D24 | src/wega/uts/sys/sig.o | ptrace | 8 |
+| OLD_D24 | src/wega/uts/sys/sys2.o | link | 11 |
+| OLD_D24 | src/wega/uts/sys/sys2.o | rdwr | 20 |
+| OLD_D24 | src/wega/uts/sys/sys3.o | smount | 15 |
+| OLD_D25 | src/wega/uts/sys/debug.o | debug | 41 |
+| OLD_D25 | src/wega/uts/sys/sig.o | ptrace | 8 |
+| OLD_D25 | src/wega/uts/sys/sys2.o | link | 11 |
+| OLD_D25 | src/wega/uts/sys/sys2.o | rdwr | 20 |
+| OLD_D25 | src/wega/uts/sys/sys3.o | smount | 15 |
+| OLD_D29 | src/wega/uts/dev/tty.o | ttiocom | 69 |
+| OLD_D3 | src/wega/uts/dev/tt0.o | ttxput | 3 |
+| OLD_D3 | src/wega/uts/sys/lock.o | unlk | 31 |
+| OLD_D3 | src/wega/uts/sys/sys1.o | exece | 8 |
+| OLD_D3 | src/wega/uts/sys/sys1.o | getxfile | 45 |
+| OLD_D3 | src/wega/uts/sys/sys2.o | rdwr | 8 |
+| OLD_D3 | src/wega/uts/sys/ureg.o | segureg | 7 |
+| OLD_D8L | src/wega/uts/sys/sig.o | core | 1 |
 
 ## C: the modules of sccvk
 
-`src/cmd/ps/kpa.o`, `src/cmd/ps/kva.o`, `src/cmd/pstat/kpa.o`, `src/cmd/pstat/kva.o`, `src/uts/dev/mem.o`, `src/uts/dev/partab.o`, `src/uts/dev/sys.o`, `src/uts/dev/tt0.o`, `src/uts/dev/tty.o`, `src/uts/sys/acct.o`, `src/uts/sys/alloc.o`, `src/uts/sys/break.o`, `src/uts/sys/debug.o`, `src/uts/sys/fio.o`, `src/uts/sys/iget.o`, `src/uts/sys/lock.o`, `src/uts/sys/malloc.o`, `src/uts/sys/mkseg.o`, `src/uts/sys/nami.o`, `src/uts/sys/pipe.o`, `src/uts/sys/sig.o`, `src/uts/sys/slp.o`, `src/uts/sys/subr.o`, `src/uts/sys/sys1.o`, `src/uts/sys/sys2.o`, `src/uts/sys/sys3.o`, `src/uts/sys/sys4.o`, `src/uts/sys/sysent.o`, `src/uts/sys/text.o`, `src/uts/sys/ureg.o`
+`src/common/cmd/ps/kpa.o`, `src/common/cmd/ps/kva.o`, `src/common/cmd/pstat/kpa.o`, `src/common/cmd/pstat/kva.o`, `src/wega/uts/dev/mem.o`, `src/wega/uts/dev/partab.o`, `src/wega/uts/dev/sys.o`, `src/wega/uts/dev/tt0.o`, `src/wega/uts/dev/tty.o`, `src/wega/uts/sys/acct.o`, `src/wega/uts/sys/alloc.o`, `src/wega/uts/sys/break.o`, `src/wega/uts/sys/debug.o`, `src/wega/uts/sys/fio.o`, `src/wega/uts/sys/iget.o`, `src/wega/uts/sys/lock.o`, `src/wega/uts/sys/malloc.o`, `src/wega/uts/sys/mkseg.o`, `src/wega/uts/sys/nami.o`, `src/wega/uts/sys/pipe.o`, `src/wega/uts/sys/sig.o`, `src/wega/uts/sys/slp.o`, `src/wega/uts/sys/subr.o`, `src/wega/uts/sys/sys1.o`, `src/wega/uts/sys/sys2.o`, `src/wega/uts/sys/sys3.o`, `src/wega/uts/sys/sys4.o`, `src/wega/uts/sys/sysent.o`, `src/wega/uts/sys/text.o`, `src/wega/uts/sys/ureg.o`

@@ -1,6 +1,6 @@
 """Corpus of cas (host/recon/corpusrun.py); the original /bin/cas against the shipped build and the host build. The cases
 (nothing is random; the same every time):
-  c PATH        a C source of src/cmd or src/lib, made into assembler by the original /bin/cc -S -O (n.s) and /bin/scc -S -O (s.s)
+  c PATH        a C source of src/common/cmd or src/common/lib, made into assembler by the original /bin/cc -S -O (n.s) and /bin/scc -S -O (s.s)
   op_MODE_K     block K (3000 instructions) of the opcodes z8k.py decodes: MODE ns, ss, sl (test/casgen.py)
   fz_MODE_K     block K of the operand patterns of the mnemonics z8k.py does not decode: MODE ns, sl
   rel_SEG_D     jumps and calls at the distance D (words), or the chains of jpr (D = chain), nonsegmented (SEG 0) and segmented (1)
@@ -37,7 +37,7 @@ def _casgen():
 NAME = 'cas'
 ORIG = 'bin/cas'
 PROG = 'cas'
-CANDIDATES = {'wega': 'src/cmd/cas/build/cas', 'host': 'host/cas/cas'}
+CANDIDATES = {'wega': 'src/common/cmd/cas/build/cas', 'host': 'host/cas/cas'}
 BLOCK = 3000
 # a full file system, the order of the messages at a terminal: not of a program of the host; *-segv: the original ends with SIGSEGV behind an error (below)
 NATIVE_NA = ['space', 'signal-tty', '*-segv']
@@ -45,11 +45,11 @@ OPTS = ['-u -l', '-u -d', '-u -r', '-u -t', '-u -i', '-u -m', '-u -v', '-u -^', 
 PREP_FILES = ['bin/cc', 'bin/scc', 'lib/cpp', 'lib/cparse', 'lib/codgen', 'lib/popt', 'lib/scparse', 'lib/scodgen', 'lib/spopt',
               'usr/include']
 GEN = [os.path.join(TESTDIR, 'casgen.py'), os.path.join(HERE, '..', '..', 'host', 'tools', 'z8k.py'),
-       os.path.join(HERE, '..', '..', 'src', 'cmd', 'cas', 'pstdata.h')]
+       os.path.join(HERE, '..', '..', 'src', 'common', 'cmd', 'cas', 'pstdata.h')]
 # old_max.s hits the limit of 255 undecided entries of the old cas: the shipped cas stops with "jump optimization: Not enough
 # core", the host cas has no such limit (the case is in the corpus of casold)
 EXCLUDE = ('jpr_old_max', 'opt_old_max')
-EXPECT = {'c src/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: missing n.l\n'}
+EXPECT = {'c src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: missing n.l\n'}
 
 
 def after_step(argv, rc, out, err, rd):

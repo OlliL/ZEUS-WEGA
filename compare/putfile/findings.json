@@ -53,7 +53,7 @@
    "callers": []
   }
  },
- "note": "The source is putfile.c 1.8 of ZEUS (src/cmd/remote/putfile.c), set back to WEGA 1.5; byte-identical with ccvm. The corpus has only cases that end.",
+ "note": "The source is putfile.c 1.8 of ZEUS (src/common/cmd/remote/putfile.c), set back to WEGA 1.5; byte-identical with ccvm. The corpus has only cases that end.",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 270,

@@ -22,8 +22,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/m4/m4.c` | `V7 usr/src/cmd/m4/m4.c` |  |
-| `src/cmd/m4/m4y.y` | `V7 usr/src/cmd/m4/m4y.y` |  |
+| `src/common/cmd/m4/m4.c` | `V7 usr/src/cmd/m4/m4.c` |  |
+| `src/common/cmd/m4/m4y.y` | `V7 usr/src/cmd/m4/m4y.y` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

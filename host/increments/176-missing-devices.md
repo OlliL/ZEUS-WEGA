@@ -27,9 +27,9 @@ line discipline (A2). What z8k-emu still lacks (`host/z8k-emu/devsw.c`: a major 
 
 | Device | Programs and cases waiting | What a driver needs | Decision |
 |---|---|---|---|
-| mt (b 3, c 3): the tape | none with code of its own: tar, dump, restor, dumpdir change the volume by the size the floppy driver gives (ioctl SHOWFD, `src/cmd/tar.c` inBL), cpio's chgreel follows any error of a character device, labelit tests only the name (rmt...), dd `files=` only calls ioctl 0x6300 (that code runs already). A driver would test `src/uts/dev/mt.c`, not the programs | records, a file mark, the end of the medium, the rewind | not to build (owner 2026-12-21) |
-| rd (b 5, c 5): the RAM disk | none: no program of `src/cmd` opens /dev/rd; mkfs, fsck, mount have no code of their own for it | a block device over memory | not to build (owner 2026-12-21) |
-| cpu2 (b 4, c 4): the second processor (MP 600) | none: no program of `src/cmd` opens /dev/cpu2 | unknown; documents of the board needed | not to build (owner 2026-12-21) |
+| mt (b 3, c 3): the tape | none with code of its own: tar, dump, restor, dumpdir change the volume by the size the floppy driver gives (ioctl SHOWFD, `src/wega/cmd/tar.c` inBL), cpio's chgreel follows any error of a character device, labelit tests only the name (rmt...), dd `files=` only calls ioctl 0x6300 (that code runs already). A driver would test `src/wega/uts/dev/mt.c`, not the programs | records, a file mark, the end of the medium, the rewind | not to build (owner 2026-12-21) |
+| rd (b 5, c 5): the RAM disk | none: no program of `src/common/cmd` opens /dev/rd; mkfs, fsck, mount have no code of their own for it | a block device over memory | not to build (owner 2026-12-21) |
+| cpu2 (b 4, c 4): the second processor (MP 600) | none: no program of `src/common/cmd` opens /dev/cpu2 | unknown; documents of the board needed | not to build (owner 2026-12-21) |
 | u1 .. u6 (majors 10 to 15): the user drivers | none: conf.c of WEGA has no driver there (nodev) | nothing | not to build (no driver in WEGA) |
 | a second user at another terminal | none: write, wall, talk, mesg, getty, login already have the terminals of A5 (`machine: device ttyN image:FILE`, `line`; 88 to 96 % covered); write `no-permission` reaches the same line (perm:) with ENXIO as with a refused open; tty0 runs the code of the console | nothing | nothing to build |
 

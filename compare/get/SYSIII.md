@@ -9,4 +9,4 @@
 - `if (HADE && HADN) fatal("e not allowed with n (ge23)")` behind the test of -e with -m.
 - With -g: `if (HADL) gen_lfile(&gpkt)` in front of `fclose(gpkt.p_iop)` (System III writes the l-file only in the child that writes the g-file).
 - Linked with the shipped libPW (xalloc with `printf("out of space \n")`) and libc-v9.a: a command of 07/83.
-- comobj: `src/cmd/sccs/lib`, WEGA's changes in the head of its Makefile.
+- comobj: `src/common/cmd/sccs/lib`, WEGA's changes in the head of its Makefile.

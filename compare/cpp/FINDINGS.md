@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cc/cpp/cpp.c` | `sys3 usr/src/cmd/cc/pdp11/cpp.c` | cotoken (`V7 usr/src/cmd/cpp/cpp.c`), subst (`V7 usr/src/cmd/cpp/cpp.c`) |
+| `src/common/cmd/cc/cpp/cpp.c` | `sys3 usr/src/cmd/cc/pdp11/cpp.c` | cotoken (`V7 usr/src/cmd/cpp/cpp.c`), subst (`V7 usr/src/cmd/cpp/cpp.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

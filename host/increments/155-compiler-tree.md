@@ -1,4 +1,4 @@
-# 155 The compiler sources under src/cmd/cc, the shared parts in mip
+# 155 The compiler sources under src/common/cmd/cc, the shared parts in mip
 
 ## Status
 
@@ -9,7 +9,7 @@ done (2026-11-22; checkall ALL OK on 45c2e3d4's tree; 160 active again). The dec
 The sources of the C compiler in one tree, cut as the original was most likely cut (the SCCS lines of the binaries):
 
 ```
-src/cmd/cc/
+src/common/cmd/cc/
   README.md       the tree, the rules below (what is fact, no log)
   Makefile        builds the passes in their order (as cc.mk of System III)
   cc.c            the driver (cc, scc, ccvN)
@@ -40,13 +40,13 @@ Rules of the target:
 
 ## Done when
 
-- `src/cmd/cc/{cc.c, mip, cpp, cparse, gopt, codgen, popt}` and `host/cc/...` hold the compiler; the old directories are gone.
+- `src/common/cmd/cc/{cc.c, mip, cpp, cparse, gopt, codgen, popt}` and `host/cc/...` hold the compiler; the old directories are gone.
 - Every mip unit exists once per version; no OLD_* switch in mip/ (or each exception listed under Decisions).
 - Every build is byte-identical as before: checkall ALL OK; `oldcc.sh build`/`model` of v0, v0p (strictly equal) and the
   bench; `oldcc.sh matrix check`, `MATRIX_VER=vc ... matrix check`; /lib/gopt of the vc build byte-identical.
 - The tools and documents use the new paths (compare/*/progcfg.py and corpus.py, checkall, oldcc.sh, switchmatrix,
-  goptmodel, host/recon/poptveto, src/cmd/Makefile, KNOWLEDGE, OLDCC, HOWTO, COVERAGE).
-- `src/cmd/cc/README.md` describes the tree; CLAUDE.md names the exception to "V7 layout in src/cmd" (with the owner's OK).
+  goptmodel, host/recon/poptveto, src/common/cmd/Makefile, KNOWLEDGE, OLDCC, HOWTO, COVERAGE).
+- `src/common/cmd/cc/README.md` describes the tree; CLAUDE.md names the exception to "V7 layout in src/common/cmd" (with the owner's OK).
 
 ## Read first
 
@@ -85,7 +85,7 @@ Rules of the target:
   - The names of the functions are ours where the binaries are stripped (where in cparse, prline in codgen and gopt:
     the same function).
 - `/usr/lib/lint1`, `/usr/lib/lint2` (not rebuilt yet) use the same mip in System III: later members of the tree.
-- References to the old paths (2026-11-22, without findings.json): src/cmd/cc 9 files, cpp 8, cparse 11, codgen 16,
+- References to the old paths (2026-11-22, without findings.json): src/common/cmd/cc 9 files, cpp 8, cparse 11, codgen 16,
   popt 20, gopt 11; most in host/recon (poptveto), host, compare.
 
 ## Steps
@@ -94,22 +94,22 @@ Rules of the target:
    optim (and of manifest, mfile1, mfile2, the operator tables, macdefs) in cparse, gopt, codgen; per unit the versions
    and their differences; where pass-specific code and OLD_* switches sit inside the shared text. (Units measured, see
    Known; the headers follow in step 4.)
-2. (done 2026-11-22) Move 1:1: cpp, cparse, gopt, codgen, popt below `src/cmd/cc/` (git mv, nothing else changed); the Makefiles (relative
-   paths, SUBDIRS and the case of `make shipped` in src/cmd/Makefile, src/Makefile); the tools and documents on the new
+2. (done 2026-11-22) Move 1:1: cpp, cparse, gopt, codgen, popt below `src/common/cmd/cc/` (git mv, nothing else changed); the Makefiles (relative
+   paths, SUBDIRS and the case of `make shipped` in src/common/cmd/Makefile, src/Makefile); the tools and documents on the new
    paths (see Done when); all builds byte-identical; checkall.
 3. (done 2026-11-22) Align in the present directories (cparse, gopt, codgen), not yet in mip: move code between the files of a pass, put
    the declarations into their headers (mfile1, mfile2, ...), take the units common, optim, rdr out of comm1/2/3.c,
    optim1/3.c, rdr2/3.c into files of their own (the wrapper keeps its SCCS line and includes the unit), then bring the
    unit texts of the passes together (from cparse's System III-near text), the OLD_* and pass-specific code out of the
    units into the passes; all builds byte-identical after each step.
-4. (done 2026-11-22) When the future mip parts are as equal as they can be: move them to `src/cmd/cc/mip/` (one file per version; equal
+4. (done 2026-11-22) When the future mip parts are as equal as they can be: move them to `src/common/cmd/cc/mip/` (one file per version; equal
    headers); the wrappers include `../mip/...`; byte-identical; checkall.
 5. (done 2026-11-22) host/cc/: the same cut for the host ports (one host mip shared by the host passes); the corpora equal.
-6. (done 2026-11-22) `src/cmd/cc/README.md`; CLAUDE.md (with the owner's OK); a line in host/HANDOFF_wega_disasm.md (decisions).
+6. (done 2026-11-22) `src/common/cmd/cc/README.md`; CLAUDE.md (with the owner's OK); a line in host/HANDOFF_wega_disasm.md (decisions).
 
 ## Decisions
 
-- 2026-11-22 (owner): target A (one tree src/cmd/cc with mip/); mip holds only what was shared (SCCS units, equal
+- 2026-11-22 (owner): target A (one tree src/common/cmd/cc with mip/); mip holds only what was shared (SCCS units, equal
   headers); one file per version (`common.2.4`, `common.2.5`), as alike as possible; no D switches in mip/, their code
   goes to the passes that need it (aim, exceptions written down); host/ mirrors the cut; compare/ stays by program;
   cpp and popt under cc/ without mip. 160 paused for this increment.
@@ -123,7 +123,7 @@ Rules of the target:
   build stays byte-identical; no new or changed switch. Names in the shared parts: System III's (or Plexus'), else
   cparse's, renamed in all passes and the host ports. A switch part that cannot leave a mip unit without losing the
   bytes: it stays, the exception goes here with its reason, the work goes on. CLAUDE.md: one line at "V7 layout"
-  (src/cmd/cc is a tree, see its README).
+  (src/common/cmd/cc is a tree, see its README).
 
 - 2026-11-22 (Claude, for review): what only one pass has inside a shared unit stands under a macro of the pass,
   defined in its header: PASS3 for codgen (mfile3); cparse's text is the # else. (common 2.5 is one SCCS file in cparse
@@ -153,8 +153,8 @@ Rules of the target:
 ## Log
 
 - 2026-11-22: increment made (owner); 160 paused.
-- 2026-11-22: step 2: cpp, cparse, gopt, codgen, popt moved below src/cmd/cc (git mv); Makefiles (one level more to
-  head/ and lib/, OLDPRINTF5 in src/Makefile, SUBDIRS cc/PASS in src/cmd/Makefile), .gitignore, tools and documents
+- 2026-11-22: step 2: cpp, cparse, gopt, codgen, popt moved below src/common/cmd/cc (git mv); Makefiles (one level more to
+  head/ and lib/, OLDPRINTF5 in src/Makefile, SUBDIRS cc/PASS in src/common/cmd/Makefile), .gitignore, tools and documents
   (not OLDCC_LOG.md, not the corpus inputs); checkall ALL OK.
 - 2026-11-22: step 2 checks: models 179/179/209/210/73/73/26 strictly equal, bench 153/132/212, both matrix checks as
   in the table (they print "77 files of the passes changed since": the move); switchmatrix, goptmodel, datastr,

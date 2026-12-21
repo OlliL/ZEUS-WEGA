@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/gpasswd.c` | `V7 usr/src/cmd/passwd.c` |  |
+| `src/common/cmd/gpasswd.c` | `V7 usr/src/cmd/passwd.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

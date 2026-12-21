@@ -1,5 +1,5 @@
 # The cases of the corpus of mesg (compare/mesg/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/mesg.1, src = src/cmd/mesg.c. The terminal is the console of the machine (machine:
+# comes from: man = src/wega/man/man1/mesg.1, src = src/common/cmd/mesg.c. The terminal is the console of the machine (machine:
 # console: ttyname of the standard input is /dev/console); the exit status is 0 for y, 1 for n, 2 for an error.
 
 == state

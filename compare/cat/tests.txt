@@ -1,4 +1,4 @@
-# The cases of the corpus of cat (compare/cat/corpus.py); the format: host/recon/casefile.py. src = src/cmd/cat.c.
+# The cases of the corpus of cat (compare/cat/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/cat.c.
 
 == one-file
 # src: a file is copied to the standard output

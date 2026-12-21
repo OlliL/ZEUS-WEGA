@@ -1,4 +1,4 @@
-# The cases of the corpus of lex (compare/lex/corpus.py); the format: host/recon/casefile.py. src = src/cmd/lex (System III
+# The cases of the corpus of lex (compare/lex/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/lex (System III
 # lex): lex [-tvnfcr] [file ...]; without -t the program goes to lex.yy.c, with -t to stdout; -v statistics (stderr),
 # -n none; -f no packing (optim); -r ratfor (/usr/lib/lex/nrform, not in WEGA: the error of the missing form).
 

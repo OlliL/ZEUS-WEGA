@@ -1,5 +1,5 @@
-# plzsys (src/cmd/plz/sys) for host/tools/plz2c.py
-SRC = 'src/cmd/plz/sys'
+# plzsys (src/common/cmd/plz/sys) for host/tools/plz2c.py
+SRC = 'src/common/cmd/plz/sys'
 HEADER = 'plzsys.h'
 _g = '''P.GEND1 P.GEND2 P.GENP0 P.GENP1 P.GENP2 P.GENP3 P.GENP4 P.GENP5 P.GENP6 P.ERRU P.firstmod P.FLAGS.8K
  P.HASHLOOK P.inoutu P.INOUTZ P.LASTMOD P.mainu P.OBJTAB P.OBJTABZ P.OTDUMP P.PTR.WORD P.scan P.SCANZ P.TRACEU

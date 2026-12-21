@@ -1,4 +1,4 @@
-"""Corpus of val (host/recon/corpusrun.py): the original /usr/bin/val against src/cmd/sccs/val, at its place in the tree
+"""Corpus of val (host/recon/corpusrun.py): the original /usr/bin/val against src/common/cmd/sccs/val, at its place in the tree
 (INSTALLED), on the cases of compare/val/tests.txt (System III sccs/src/val.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'val'
 ORIG = 'usr/bin/val'
 PROG = 'val'
-CANDIDATES = {'wega': 'src/cmd/sccs/val'}
+CANDIDATES = {'wega': 'src/common/cmd/sccs/val'}
 INSTALLED = True
 TIMEOUT = 120
 

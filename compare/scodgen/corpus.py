@@ -1,4 +1,4 @@
-"""Corpus of scodgen (host/recon/corpusrun.py): every C source of src/cmd and src/lib, made into x.I, x.D, x.S by the original
+"""Corpus of scodgen (host/recon/corpusrun.py): every C source of src/common/cmd and src/common/lib, made into x.I, x.D, x.S by the original
 scc (`-S -:d`), then `scodgen -E x` < x.I (its assembler output is compared); the original against the shipped build and the
 host build. The settings of the reconstruction tools stay in progcfg.py."""
 import functools
@@ -11,9 +11,9 @@ import corpusc  # noqa: E402
 NAME = 'scodgen'
 ORIG = 'lib/scodgen'
 PROG = 'scodgen'
-CANDIDATES = {'wega': 'src/cmd/cc/codgen/build/seg/scodgen', 'host': 'host/cc/codgen/scodgen'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/codgen/build/seg/scodgen', 'host': 'host/cc/codgen/scodgen'}
 PREP_FILES = ['bin/scc', 'lib/cpp', 'lib/scparse', 'usr/include']
-EXPECT = {'src/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: output contains _abs\n'}
+EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: output contains _abs\n'}
 
 
 def generate(g):

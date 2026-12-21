@@ -1,4 +1,4 @@
-"""Corpus of dd (host/recon/corpusrun.py): the original /bin/dd against the build (src/cmd/dd.c: System III dd.c as WEGA changed
+"""Corpus of dd (host/recon/corpusrun.py): the original /bin/dd against the build (src/common/cmd/dd.c: System III dd.c as WEGA changed
 it, ccv1r, libc-v10.a), on the cases of compare/dd/tests.txt (host/recon/casefile.py): the block sizes, skip, seek, count,
 the conversions, the errors (a missing file, a bad argument, zero counts)."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'dd'
 ORIG = 'bin/dd'
 PROG = 'dd'
-CANDIDATES = {'wega': 'src/cmd/dd'}
+CANDIDATES = {'wega': 'src/common/cmd/dd'}
 TIMEOUT = 60
 
 

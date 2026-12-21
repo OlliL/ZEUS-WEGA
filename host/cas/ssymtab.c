@@ -120,12 +120,12 @@ blkslot(void)
 /* enter a name that is not in the table yet; returns the index of the new entry */
 #ifdef OLD_CAS
 /*
- * The symbol table of the assembler of the old compilers (../OLDCC.md D17; src/cmd/cas/ssymtab.c): the object lists the
+ * The symbol table of the assembler of the old compilers (../OLDCC.md D17; src/common/cmd/cas/ssymtab.c): the object lists the
  * symbols in the order of the slots of the hash table of the PLZ assembler /bin/as (../recon/asorder.py): 2039 slots,
  * the hash of the length byte and the characters, open addressing with the step 47, the permanent names of as first. A
  * name of a module counts with its first 8 characters (a permanent one whole).
  */
-#include "../../src/cmd/cas/plzperm.h"
+#include "../../src/common/cmd/cas/plzperm.h"
 #define PLZN	2039
 #define PLZSTEP	47
 

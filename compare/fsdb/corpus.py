@@ -1,4 +1,4 @@
-"""Corpus of fsdb (host/recon/corpusrun.py): the original /etc/fsdb against the build (src/cmd/fsdb.c: System III fsdb.c
+"""Corpus of fsdb (host/recon/corpusrun.py): the original /etc/fsdb against the build (src/common/cmd/fsdb.c: System III fsdb.c
 as WEGA changed it, ccv1; open: the library is not the original one), on the cases of compare/fsdb/tests.txt
 (host/recon/casefile.py): commands on stdin against a file system image of host/tools/wegafs.py, which is compared after
 the run; every case ends with q."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'fsdb'
 ORIG = 'etc/fsdb'
 PROG = 'fsdb'
-CANDIDATES = {'wega': 'src/cmd/fsdb'}
+CANDIDATES = {'wega': 'src/common/cmd/fsdb'}
 TIMEOUT = 30
 
 

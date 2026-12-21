@@ -1,5 +1,5 @@
 """Corpus of plzcg (host/recon/corpusrun.py; increment 170, step 4.5): the original /usr/bin/plzcg with its passes
-(/usr/lib/plzcg2, plzcg2d, plzcg3, plzcg3d) against the build of src/cmd/plz/cg (its passes at the same places:
+(/usr/lib/plzcg2, plzcg2d, plzcg3, plzcg3d) against the build of src/common/cmd/plz/cg (its passes at the same places:
 COMPANIONS). Nothing is random. The Z code of the cases comes from the original plzsys, for the Z8002 (n.z) and the Z8001
 (s.z); compared are the object (zobj), the listing with the instructions (-l) and the messages. The cases:
   the modules of compare/plzsys/plzgen.py that plzsys accepts; cg_* those plzcg ends with an error for
@@ -25,7 +25,7 @@ import plzhost  # noqa: E402
 NAME = 'plzcg'
 ORIG = 'usr/bin/plzcg'
 PROG = 'plzcg'
-B = 'src/cmd/plz/cg/build/'
+B = 'src/common/cmd/plz/cg/build/'
 # host: the C99 port (host/PLZ/z8000/plzcg), the passes in one program, with fixes the original does not have: compare/plzsys/plzhost.py
 CANDIDATES = {'wega': B + 'plzcg', 'host': 'host/PLZ/z8000/plzcg/plzcgz8000'}
 HOST_ENV = {'SOURCE_DATE_EPOCH': '400003600'}	# the date of the listing is UTC then: the time of TIME in its zone

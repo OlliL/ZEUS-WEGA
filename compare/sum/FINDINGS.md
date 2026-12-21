@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/sum.c` | `sys3 usr/src/cmd/sum.c` |  |
+| `src/common/cmd/sum.c` | `sys3 usr/src/cmd/sum.c` |  |
 
 ## Not reached by the corpus
 

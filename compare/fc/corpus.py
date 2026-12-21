@@ -1,5 +1,5 @@
 """Corpus of fc (host/recon/corpusrun.py): the original /bin/fc against the build. The cases are the blocks of
-compare/fc/tests.txt (host/recon/casefile.py: the format): rudimentary, the paths of src/cmd/fse/fc.c that do not start
+compare/fc/tests.txt (host/recon/casefile.py: the format): rudimentary, the paths of src/wega/cmd/fse/fc.c that do not start
 fse: the usage, a compilation without errors (/bin/cc) and one whose errors name no file (a file that cannot be read), which are
 printed. Every case has an expectation on the original, written from the source."""
 import os
@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'fc'
 ORIG = 'bin/fc'
 PROG = 'fc'
-CANDIDATES = {'wega': 'src/cmd/fse/fc'}
+CANDIDATES = {'wega': 'src/wega/cmd/fse/fc'}
 ROOT_WRITES = ['bin/fse', 'bin/cc']	# the cases without an editor or a compiler
 TESTS = os.path.join(HERE, 'tests.txt')
 

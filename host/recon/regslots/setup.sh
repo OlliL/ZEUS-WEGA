@@ -1,7 +1,7 @@
 #!/bin/sh
 # setup.sh: the work directory of the register slot experiment (host/OLDCC_REGSLOTS.md), RS_WORK (default
 # tmp/tmp/regslots of the repository):
-#   src/      a mirror of the parts of src the cparse build needs; src/cmd/cc/cparse_x = cparse + cparse_x.diff (no
+#   src/      a mirror of the parts of src the cparse build needs; src/common/cmd/cc/cparse_x = cparse + cparse_x.diff (no
 #             q->sfldc = 0 in lookup; knobs XS XR XM XH XV XF XG; with XL=1 a log of every malloc, free, entry, oalloc
 #             decision and function start on stderr, by write(2))
 #   cparse.x  the scratch cparse; root/ a WEGA root with it as /lib/cparse; ccx: the shipped /bin/cc in that root
@@ -18,14 +18,14 @@ EMU=$WEGA/host/z8k-emu/z8k-emu
 mkdir -p $WORK; cd $WORK
 
 # the mirror of src and the scratch cparse
-rm -rf src; mkdir -p src/cmd/cc src/head src/lib
-cp -r $WEGA/src/cmd/cc/cparse src/cmd/cc/cparse_x; rm -rf src/cmd/cc/cparse_x/build; mkdir -p src/cmd/cc/cparse_x/build/exp
-cp -r $WEGA/src/cmd/cc/mip $WEGA/src/cmd/cc/z8000 src/cmd/cc/
-cp -r $WEGA/src/head/oldv7 src/head/; cp $WEGA/src/lib/libc-v7.a src/lib/
-(cd src/cmd/cc/cparse_x && patch -s -p1 < $HERE/cparse_x.diff)
-[ -f src/cmd/cc/cparse_x/crt0.o ] || cp $WEGA/src/cmd/cc/cparse/crt0.o src/cmd/cc/cparse_x/
-(cd src/cmd/cc/cparse_x/build/exp && PATH=$WBIN:$PATH make -f ../../Makefile cparse CFLAGS="-O -I../../../../../head/oldv7" >/dev/null)
-cp src/cmd/cc/cparse_x/build/exp/cparse cparse.x
+rm -rf src; mkdir -p src/common/cmd/cc src/common/head src/common/lib
+cp -r $WEGA/src/common/cmd/cc/cparse src/common/cmd/cc/cparse_x; rm -rf src/common/cmd/cc/cparse_x/build; mkdir -p src/common/cmd/cc/cparse_x/build/exp
+cp -r $WEGA/src/common/cmd/cc/mip $WEGA/src/common/cmd/cc/z8000 src/common/cmd/cc/
+cp -r $WEGA/src/common/head/oldv7 src/common/head/; cp $WEGA/src/common/lib/libc-v7.a src/common/lib/
+(cd src/common/cmd/cc/cparse_x && patch -s -p1 < $HERE/cparse_x.diff)
+[ -f src/common/cmd/cc/cparse_x/crt0.o ] || cp $WEGA/src/common/cmd/cc/cparse/crt0.o src/common/cmd/cc/cparse_x/
+(cd src/common/cmd/cc/cparse_x/build/exp && PATH=$WBIN:$PATH make -f ../../Makefile cparse CFLAGS="-O -I../../../../../head/oldv7" >/dev/null)
+cp src/common/cmd/cc/cparse_x/build/exp/cparse cparse.x
 
 # the root: the WEGA root with the scratch cparse
 rm -rf root; mkdir -p root/lib root/tmp
@@ -38,16 +38,16 @@ chmod +x ccx
 # the test set
 rm -rf ts; mkdir -p ts/make
 for f in Makefile defs main.c doname.c misc.c files.c wegarules.c dosys.c gram.y dyndep.c prtmem.c; do
-	git -C $WEGA show 16097d04:./src/cmd/make/$f > ts/make/$f	# make before its unused locals
+	git -C $WEGA show 16097d04:./src/common/cmd/make/$f > ts/make/$f	# make before its unused locals
 done
 (cd ts/make && PATH=$WBIN:$PATH yacc gram.y >/dev/null && mv y.tab.c gram.c)
 echo "make bin/make main.c doname.c misc.c files.c wegarules.c dosys.c gram.c dyndep.c prtmem.c" > ts/list
-for p in diff mail nl; do mkdir -p ts/$p; grep -v 'int unused;\|int spare;' $WEGA/src/cmd/$p.c > ts/$p/$p.c; echo "$p bin/$p $p.c" >> ts/list; done
+for p in diff mail nl; do mkdir -p ts/$p; grep -v 'int unused;\|int spare;' $WEGA/src/common/cmd/$p.c > ts/$p/$p.c; echo "$p bin/$p $p.c" >> ts/list; done
 for p in comm csplit tsort uniq; do mkdir -p ts/$p; cp $WEGA/tmp/sys3/usr/src/cmd/$p.c ts/$p/; echo "$p usr/bin/$p $p.c" >> ts/list; done
-for p in ar cmp du grep pr putfile who; do mkdir -p ts/$p; f=$WEGA/src/cmd/$p.c; [ -f $f ] || f=$WEGA/src/cmd/remote/$p.c; cp $f ts/$p/; echo "$p bin/$p $p.c" >> ts/list; done
+for p in ar cmp du grep pr putfile who; do mkdir -p ts/$p; f=$WEGA/src/common/cmd/$p.c; [ -f $f ] || f=$WEGA/src/common/cmd/remote/$p.c; cp $f ts/$p/; echo "$p bin/$p $p.c" >> ts/list; done
 sed -i '/^\tint u;$/d' ts/ar/ar.c	# the unused locals of ar (rcmd, notfound, longt)
 mkdir -p ts/cpio; echo "cpio usr/bin/cpio cpio.c" >> ts/list	# without the unused locals of gmatch and missdir
-sed '/^gmatch(/,/^}/{/^\tint i, j, k;$/d}; /^missdir(/,/^}/{/^\tint i;$/d}' $WEGA/src/cmd/cpio.c > ts/cpio/cpio.c
+sed '/^gmatch(/,/^}/{/^\tint i, j, k;$/d}; /^missdir(/,/^}/{/^\tint i;$/d}' $WEGA/src/common/cmd/cpio.c > ts/cpio/cpio.c
 
 # the logs
 rm -rf logs; mkdir -p logs

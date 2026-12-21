@@ -3,7 +3,7 @@
  * Reconstruction of WEGA ranlib 1.1 (07/24/82), derived from the
  * 4.1BSD ranlib adapted to the s.out object format.
  *
- * Host version (Linux, gcc): made from src/cmd/ranlib.c by the port rules in
+ * Host version (Linux, gcc): made from src/common/cmd/ranlib.c by the port rules in
  * host/HANDOFF_wega_disasm.md. The file structures are byte arrays in the Z8000 layout
  * (see sobj.h), so the table and the archive are written exactly as on WEGA.
  *
@@ -151,7 +151,7 @@ main(int argc, char **argv)
 }
 
 /*
- * readsym of the OLD libc that is linked into the original ranlib (src/lib/oldlibc/readsym):
+ * readsym of the OLD libc that is linked into the original ranlib (src/common/lib/oldlibc/readsym):
  * it reads the continuation entries over the symbol itself (not behind it as the readsym of
  * the shipped libc.a does). So after a long name sym holds the first piece of the name text,
  * and main tests and stashes that; most long names are lost and some enter the table with

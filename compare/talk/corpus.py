@@ -1,4 +1,4 @@
-"""Corpus of talk (host/recon/corpusrun.py): the original /usr/bin/talk against the build (src/cmd/talk.c: V7 write.c with the WEGA sccsid and a handshake, ccv0, oldv7, libc-v1), on the cases of
+"""Corpus of talk (host/recon/corpusrun.py): the original /usr/bin/talk against the build (src/common/cmd/talk.c: V7 write.c with the WEGA sccsid and a handshake, ccv0, oldv7, libc-v1), on the cases of
 compare/talk/tests.txt (host/recon/casefile.py): the man page (talk.1) and the paths of the source."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'talk'
 ORIG = 'usr/bin/talk'
 PROG = 'talk'
-CANDIDATES = {'wega': 'src/cmd/talk'}
+CANDIDATES = {'wega': 'src/common/cmd/talk'}
 TIMEOUT = 30
 
 

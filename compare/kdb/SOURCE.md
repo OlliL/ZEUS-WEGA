@@ -1,6 +1,6 @@
 # kdb: the source
 
-`/etc/kdb` of WEGA (SCCS `@[$]kdb.c	1.1  08/31/83 11:10:37 -          `) has no known source; `src/cmd/kdb.c` is written
+`/etc/kdb` of WEGA (SCCS `@[$]kdb.c	1.1  08/31/83 11:10:37 -          `) has no known source; `src/common/cmd/kdb.c` is written
 from the binary: it reads the kernel's debug flag `_kdebug` (nlist of `/wega`) from `/dev/kmem`, and with an argument
 (y..., n..., on, off) writes 1 or 0 there and reads it back. Built by ccvm (as fsdb, 09/01/83) with libc-v8 (perror 0_2,
 errlst 0_2, nlist 0_1, strncmp added for it, owner 2026-11-30). Byte-identical, measured 2026-11-30.

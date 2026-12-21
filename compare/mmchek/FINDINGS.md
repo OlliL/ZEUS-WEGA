@@ -21,8 +21,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/text/mmchek/chekl.l` | `sys3 usr/src/cmd/text/mmchek/chekl.l` |  |
-| `src/cmd/text/mmchek/chekmain.c` | `sys3 usr/src/cmd/text/mmchek/chekmain.c` |  |
+| `src/common/cmd/text/mmchek/chekl.l` | `sys3 usr/src/cmd/text/mmchek/chekl.l` |  |
+| `src/common/cmd/text/mmchek/chekmain.c` | `sys3 usr/src/cmd/text/mmchek/chekmain.c` |  |
 
 ## Not reached by the corpus
 

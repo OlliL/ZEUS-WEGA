@@ -15,7 +15,7 @@ WEGA system. How it is built: `ARCHITECTURE.md`.
     make CC=clang        # the same with clang (the macOS compiler): no warning with gcc and clang (-Wall)
     make clean
     make devtab          # devtab_gen.c anew from devtab.wega (checked in)
-    make fpe             # fpe_gen.c anew from src/uts/conf/fpe.s (checked in; needs python3)
+    make fpe             # fpe_gen.c anew from src/wega/uts/conf/fpe.s (checked in; needs python3)
 
 `make all` in `host` builds it as well.
 
@@ -193,7 +193,7 @@ TIOCGETC, SETC, TCGETA, TCSETA, TCSETAW, ...) work and keep their settings (defa
 CRMOD); the bytes are the step's stdin and output: the settings do not act on them. A descriptor
 0, 1, 2 that the guest closes or replaces is no console any more; a dup of it is.
 
-With `console tty` the console is the terminal of the kernel's driver (`tty.c`, from `src/uts/dev/tty.c` and `tt0.c`): lines with
+With `console tty` the console is the terminal of the kernel's driver (`tty.c`, from `src/wega/uts/dev/tty.c` and `tt0.c`): lines with
 erase (^H), kill (^X), `\` and ^D, echo, RAW and CBREAK with VMIN and VTIME, the interrupt (DEL) and quit characters as signals to the
 process group, the output modes (CR NL, blanks for tabs); the V7 and the termio calls set the same modes. stdout and stderr are one
 screen. The state is the file `tty` of the run directory. It differs from the kernel where a case would otherwise depend on the time:
@@ -229,7 +229,7 @@ and /dev/kmem read and write it; a copy of it is the crash dump that `ps -k`, `p
 
 ### Floating point
 
-The P8000 has no EPU (Z8070): an EPU instruction traps, and the kernel's floating point emulator `src/uts/conf/fpe.s`
+The P8000 has no EPU (Z8070): an EPU instruction traps, and the kernel's floating point emulator `src/wega/uts/conf/fpe.s`
 runs, here as a C port (`fpe_gen.c`, made by `fpe2c.py`). Results are those of `fpe.s`, not of IEEE hardware: add,
 sub, div and sqrt are correctly rounded to 64 bits; fmul's last bit can be off (when the product of the mantissas is
 below 2, about 1 in 5 products; after rounding to double about 1 in 20000). Defaults: round to nearest, projective

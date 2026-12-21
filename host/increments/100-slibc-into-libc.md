@@ -6,21 +6,21 @@ done (2026-11-15)
 
 ## Goal
 
-One source tree for `/lib/libc.a` and `/lib/slibc.a`: `src/lib/slibc` goes into `src/lib/libc`; C sources once, with `#ifdef`
+One source tree for `/lib/libc.a` and `/lib/slibc.a`: `src/common/lib/slibc` goes into `src/common/lib/libc`; C sources once, with `#ifdef`
 where the segmented member differs; the PLZ/ASM and cas sources stay separate files where they differ (no preprocessor there).
 
 ## Done when
 
-- `src/lib/slibc` holds no source any more (at most what only slibc has, if a separate place is decided); one Makefile (or two
+- `src/common/lib/slibc` holds no source any more (at most what only slibc has, if a separate place is decided); one Makefile (or two
   that use the same sources) builds both archives and `crt0.o`, `scrt0.o`.
 - checkall ALL OK (both archives byte-identical); `libtest.sh` 206 of 206 (or adapted to the new paths).
-- `src/lib/README.md`, `host/KNOWLEDGE.md` ("slibc: its sources against those of libc") rewritten to the new layout.
+- `src/common/lib/README.md`, `host/KNOWLEDGE.md` ("slibc: its sources against those of libc") rewritten to the new layout.
 
 ## Read first
 
-- `src/lib/README.md` (layout, how to measure a member).
+- `src/common/lib/README.md` (layout, how to measure a member).
 - `host/KNOWLEDGE.md`, section "slibc: its sources against those of libc" (every difference, also the assembler ones).
-- `src/lib/libc/Makefile`, `src/lib/slibc/Makefile`; `host/recon/poptveto/s1114/cg/libtest.sh` (uses both trees).
+- `src/common/lib/libc/Makefile`, `src/common/lib/slibc/Makefile`; `host/recon/poptveto/s1114/cg/libtest.sh` (uses both trees).
 
 ## Known
 
@@ -48,7 +48,7 @@ where the segmented member differs; the PLZ/ASM and cas sources stay separate fi
 - Owner 2026-11-15, the layout: `libc/common/{gen,stdio}` (used by both, C with `#ifdef SEG` where they differ),
   `libc/nonseg/{crt,csu,gen,sys}` (only libc.a: its .s, mon.c, crt0.s, Library.SC, arhdr.s, the crt0 tools of the programs),
   `libc/seg/{crt,csu,gen,sys}` (only slibc.a: its .s, segmon.c, scrt0.s, Library.SC, arhdr.s). File names unchanged.
-- Owner 2026-11-15, the build: as `src/cmd/cc/codgen`: one Makefile, `build/nonseg` (libc.a, crt0.o) and `build/seg`
+- Owner 2026-11-15, the build: as `src/common/cmd/cc/codgen`: one Makefile, `build/nonseg` (libc.a, crt0.o) and `build/seg`
   (slibc.a, scrt0.o), each built in its directory by `$(MAKE) -f ../../Makefile`; objects made in place (no mv); safe with -j.
 
 ## Not part of it

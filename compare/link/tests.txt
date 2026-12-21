@@ -1,5 +1,5 @@
 # The cases of the corpus of link (compare/link/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/link.M, src = src/cmd/link.c.
+# comes from: man = src/wega/man/manM/link.M, src = src/common/cmd/link.c.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

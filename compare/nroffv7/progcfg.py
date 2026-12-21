@@ -4,4 +4,4 @@ ORIG = 'usr/bin/nroffv7'
 OWN_LIM = 0x698e    # the own code: crt0 and the program; the first libc function (__callex) starts here
 ORIG_LIM = 0x10000  # the original is stripped
 CC = '/bin/cc'      # the candidate of the dating (D1 loose); old compilers under WEGA_ROOT=$OLDROOT
-SRCDIR = 'src/cmd/text/roffv7.d'
+SRCDIR = 'src/common/cmd/text/roffv7.d'

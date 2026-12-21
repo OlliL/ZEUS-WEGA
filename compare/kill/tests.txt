@@ -1,4 +1,4 @@
-# The cases of the corpus of kill (compare/kill/corpus.py); the format: host/recon/casefile.py. src = src/cmd/kill.c.
+# The cases of the corpus of kill (compare/kill/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/kill.c.
 
 == usage
 # src: without arguments: the usage, exit 2

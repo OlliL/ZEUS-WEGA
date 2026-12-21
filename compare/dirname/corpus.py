@@ -1,4 +1,4 @@
-"""Corpus of dirname (host/recon/corpusrun.py): the original script /usr/bin/dirname against src/cmd/dirname.sh, at its place in the tree
+"""Corpus of dirname (host/recon/corpusrun.py): the original script /usr/bin/dirname against src/common/cmd/dirname.sh, at its place in the tree
 (INSTALLED), on the cases of compare/dirname/tests.txt. dirname prints the path without its last component (expr); it is the same text as basename, the name of the call ($0) decides."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'dirname'
 ORIG = 'usr/bin/dirname'
 PROG = 'dirname'
-CANDIDATES = {'wega': 'src/cmd/dirname.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/dirname.sh'}
 INSTALLED = True
 TIMEOUT = 120
 

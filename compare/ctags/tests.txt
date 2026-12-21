@@ -1,5 +1,5 @@
 # The cases of the corpus of ctags (compare/ctags/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/ctags.1,
-# src = src/cmd/ctags/ctags.c (3BSD), ftags.lex (the Fortran and Ratfor files: names ending in .f or .r). The output is the
+# src = src/common/cmd/ctags/ctags.c (3BSD), ftags.lex (the Fortran and Ratfor files: names ending in .f or .r). The output is the
 # file tags: name, file, the search pattern ?^line$? (the line up to 50 characters, ? ends it).
 
 == c

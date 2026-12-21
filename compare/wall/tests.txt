@@ -1,5 +1,5 @@
 # The cases of the corpus of wall (compare/wall/tests.txt); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/wall.M, src = src/cmd/wall.c.
+# comes from: man = src/wega/man/manM/wall.M, src = src/common/cmd/wall.c.
 # wall reads up to 50 entries of /etc/utmp (made by the case in the layer, host/tools/mkutmp.py) and the message (stdin
 # or the file of its argument), then for every entry with a name, after a second, forks a child that writes the message
 # to /dev/LINE. The terminals are image files of the case (machine: device ttyN image:tN), compared afterwards.

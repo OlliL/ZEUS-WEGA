@@ -1,7 +1,7 @@
 # The cases of the corpus of talk (compare/talk/corpus.py); the format: host/recon/casefile.py. Every case has the guest
 # clock at 600000000. /etc/utmp is made by the case in the layer over the tree (host/tools/mkutmp.py: LINE:NAME), the
 # terminals of the other users are image files (device: ttyN image:tN), the own terminal is the console (machine: console).
-# Where an expectation comes from: man = src/man/man1/talk.1, src = src/cmd/talk.c (V7 write with the handshake of WEGA:
+# Where an expectation comes from: man = src/wega/man/man1/talk.1, src = src/common/cmd/talk.c (V7 write with the handshake of WEGA:
 # "Please wait .... ", three bells, "ready", one character at a time, ^D and ESC).
 
 == message

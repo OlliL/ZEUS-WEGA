@@ -26,7 +26,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/login.c` | `sys3 usr/src/cmd/login.c` | catch (`V7 usr/src/cmd/login.c`), showmotd (`V7 usr/src/cmd/login.c`) |
+| `src/common/cmd/login.c` | `sys3 usr/src/cmd/login.c` | catch (`V7 usr/src/cmd/login.c`), showmotd (`V7 usr/src/cmd/login.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

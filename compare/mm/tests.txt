@@ -1,4 +1,4 @@
-# The cases of the corpus of mm (compare/mm/corpus.py); the format: host/recon/casefile.py. Where an expectation comes from: src = src/cmd/mm.sh (a sh
+# The cases of the corpus of mm (compare/mm/corpus.py); the format: host/recon/casefile.py. Where an expectation comes from: src = src/common/cmd/mm.sh (a sh
 # script: the options (-T term, -12, -e neqn, -t tbl, -c, -E, -y: -mm instead of -cm, -: standard input; others go to nroff) are taken off while
 # the argument is not a readable file; then nroff -cm -Tterm over the files; for some terminals the output goes through col and greek).
 

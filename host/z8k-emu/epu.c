@@ -2,7 +2,7 @@
  * epu.c - Z8070 EPU (floating point) instructions.
  *
  * WEGA has no EPU: an EPU instruction traps, and the kernel runs its
- * floating point emulator fpe.s (src/uts/conf/fpe.s, entry _fpepu) with
+ * floating point emulator fpe.s (src/wega/uts/conf/fpe.s, entry _fpepu) with
  * the saved CPU state and u.u_fpstate.  This file does the same.  fpe.s is
  * translated instruction by instruction into fpe_gen.c (by fpe2c.py) and
  * runs on a second Z8K context, the "kernel": same instruction semantics as

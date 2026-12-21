@@ -1,7 +1,7 @@
 # The cases of the corpus of prs (compare/prs/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
 # 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
 # tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
-# src/cmd/sccs/src/prs.c and lib/. The messages go to stderr; the exit status is compared.
+# src/common/cmd/sccs/src/prs.c and lib/. The messages go to stderr; the exit status is compared.
 
 == default
 # man: the default data specification

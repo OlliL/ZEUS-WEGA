@@ -7,7 +7,7 @@
  * order and register usage follow the original.
  */
 /*
- * Host version (Linux, gcc): made from src/cmd/ar.c by the port rules in
+ * Host version (Linux, gcc): made from src/common/cmd/ar.c by the port rules in
  * host/HANDOFF_wega_disasm.md; same commands, options, messages, exit codes and archives.
  * Differences to the WEGA source: the header of the archive is packed by hand, big endian
  * (struct ar_hdr with the Z8000 widths), temporary files by mkstemp, ctime of the WEGA

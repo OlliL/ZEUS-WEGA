@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'pstat'
 ORIG = 'bin/pstat'
 PROG = 'pstat'
-CANDIDATES = {'wega': 'src/cmd/pstat/pstat'}
+CANDIDATES = {'wega': 'src/common/cmd/pstat/pstat'}
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

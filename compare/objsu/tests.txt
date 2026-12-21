@@ -1,5 +1,5 @@
 # The cases of the corpus of objsu (compare/objsu/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = objsu.1 of the WEGA root, src = src/cmd/objsu.c (written from the binary). objsu file ...: the
+# comes from: man = objsu.1 of the WEGA root, src = src/common/cmd/objsu.c (written from the binary). objsu file ...: the
 # leading underscore of the names in the symbol table deleted (not of _stkseg), the file rewritten in place.
 
 == object

@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/getNAME.c` | `2.9BSD usr/src/ucb/getNAME.c` |  |
+| `src/common/cmd/getNAME.c` | `2.9BSD usr/src/ucb/getNAME.c` |  |
 
 ## Not reached by the corpus
 

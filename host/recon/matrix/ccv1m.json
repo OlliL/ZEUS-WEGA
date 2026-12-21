@@ -2,7 +2,7 @@
  "commit": "7f6f2e15",
  "defined_not_used": [],
  "modules": {
-  "src/cmd/text/roff.d/hytab.o": {
+  "src/common/cmd/text/roff.d/hytab.o": {
    "OLD_D1S": {},
    "OLD_D20": {},
    "OLD_D2X": {},
@@ -20,7 +20,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n1.o": {
+  "src/common/cmd/text/roff.d/n1.o": {
    "OLD_D1S": {},
    "OLD_D20": {},
    "OLD_D2X": {},
@@ -48,7 +48,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n10.o": {
+  "src/common/cmd/text/roff.d/n10.o": {
    "OLD_D1S": {
     "_move": 17,
     "_ptout1": 19
@@ -73,7 +73,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n2.o": {
+  "src/common/cmd/text/roff.d/n2.o": {
    "OLD_D1S": {},
    "OLD_D20": {},
    "OLD_D2X": {},
@@ -93,7 +93,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n3.o": {
+  "src/common/cmd/text/roff.d/n3.o": {
    "OLD_D1S": {
     "_casedi": 11,
     "_getsn": 4,
@@ -121,7 +121,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n4.o": {
+  "src/common/cmd/text/roff.d/n4.o": {
    "OLD_D1S": {
     "_atoi1": 31,
     "_caseaf": 5,
@@ -152,7 +152,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n5.o": {
+  "src/common/cmd/text/roff.d/n5.o": {
    "OLD_D1S": {
     "_casert": 9,
     "_casetm": 8
@@ -184,7 +184,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n6.o": {
+  "src/common/cmd/text/roff.d/n6.o": {
    "OLD_D1S": {
     "_casebd": 15
    },
@@ -206,7 +206,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n7.o": {
+  "src/common/cmd/text/roff.d/n7.o": {
    "OLD_D1S": {
     "_gettch": 4,
     "_movword": 8
@@ -238,7 +238,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n8.o": {
+  "src/common/cmd/text/roff.d/n8.o": {
    "OLD_D1S": {
     "_casehw": 18,
     "_exword": 4,
@@ -260,7 +260,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/n9.o": {
+  "src/common/cmd/text/roff.d/n9.o": {
    "OLD_D1S": {},
    "OLD_D20": {},
    "OLD_D2X": {},
@@ -286,7 +286,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/ni.o": {
+  "src/common/cmd/text/roff.d/ni.o": {
    "OLD_D1S": {},
    "OLD_D20": {},
    "OLD_D2X": {},
@@ -304,7 +304,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/nii.o": {
+  "src/common/cmd/text/roff.d/nii.o": {
    "OLD_D1S": {},
    "OLD_D20": {},
    "OLD_D2X": {},
@@ -322,7 +322,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/ntab.o": {
+  "src/common/cmd/text/roff.d/ntab.o": {
    "OLD_D1S": {},
    "OLD_D20": {},
    "OLD_D2X": {},
@@ -340,7 +340,7 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
-  "src/cmd/text/roff.d/suftab.o": {
+  "src/common/cmd/text/roff.d/suftab.o": {
    "OLD_D1S": {},
    "OLD_D20": {},
    "OLD_D2X": {},
@@ -362,7 +362,7 @@
  "switches": {
   "OLD_D1S": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegv1m"
+    "src/common/cmd/cc/cparse/build/nonsegv1m"
    ],
    "error": null,
    "from": [
@@ -373,7 +373,7 @@
   },
   "OLD_D20": {
    "builds": [
-    "src/cmd/cc/popt/build/nonsegv1"
+    "src/common/cmd/cc/popt/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -384,7 +384,7 @@
   },
   "OLD_D2X": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -395,7 +395,7 @@
   },
   "OLD_D3": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -406,7 +406,7 @@
   },
   "OLD_D3B": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -417,7 +417,7 @@
   },
   "OLD_D3N": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -428,7 +428,7 @@
   },
   "OLD_D52": {
    "builds": [
-    "src/cmd/cc/popt/build/nonsegv1"
+    "src/common/cmd/cc/popt/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -439,7 +439,7 @@
   },
   "OLD_D53": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -450,7 +450,7 @@
   },
   "OLD_D61": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -461,7 +461,7 @@
   },
   "OLD_D62": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -472,7 +472,7 @@
   },
   "OLD_D65": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -483,7 +483,7 @@
   },
   "OLD_D80": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -494,7 +494,7 @@
   },
   "OLD_D82": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegv1m"
+    "src/common/cmd/cc/cparse/build/nonsegv1m"
    ],
    "error": null,
    "from": [
@@ -505,7 +505,7 @@
   },
   "OLD_D83": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegv1m"
+    "src/common/cmd/cc/cparse/build/nonsegv1m"
    ],
    "error": null,
    "from": [
@@ -516,7 +516,7 @@
   },
   "OLD_D87": {
    "builds": [
-    "src/cmd/cc/codgen/build/nonsegv1"
+    "src/common/cmd/cc/codgen/build/nonsegv1"
    ],
    "error": null,
    "from": [
@@ -527,7 +527,7 @@
   },
   "OLD_D8L": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegv1m"
+    "src/common/cmd/cc/cparse/build/nonsegv1m"
    ],
    "error": null,
    "from": [

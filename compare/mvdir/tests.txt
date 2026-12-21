@@ -1,6 +1,6 @@
 # The cases of the corpus of mvdir (compare/mvdir/corpus.py); the format: host/recon/casefile.py. Every case runs as root
 # (the link of a directory is for the super-user) with the clock at 600000000. Where an expectation comes from: src =
-# src/cmd/mvdir.sh (the original has the same text: the corpus decides).
+# src/common/cmd/mvdir.sh (the original has the same text: the corpus decides).
 
 == usage
 # src: not exactly two arguments: the usage line on the standard output, status 2

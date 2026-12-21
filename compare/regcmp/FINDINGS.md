@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| regcmp | 0x061e | the source of the libPW member (src/lib/libPW/regcmp.c) built by ccv1l, the compiler of lex (host/OLDCC.md, v1l): the value of && and \|\| through a temporary of the frame (OLD_D14L): `if ((c=='*') \|\| (c=='+') \|\| (c=='{'))` and the && of the `while` with the increment of sp behind the store. The same code is in /usr/bin/acctcom at 0x172e. |
+| regcmp | 0x061e | the source of the libPW member (src/common/lib/libPW/regcmp.c) built by ccv1l, the compiler of lex (host/OLDCC.md, v1l): the value of && and \|\| through a temporary of the frame (OLD_D14L): `if ((c=='*') \|\| (c=='+') \|\| (c=='{'))` and the && of the `while` with the increment of sp behind the store. The same code is in /usr/bin/acctcom at 0x172e. |
 
 ## Differences from the base
 
@@ -20,8 +20,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/acct/lib/regcmp.c` | `sys3 usr/src/cmd/acct/lib/regcmp.c` |  |
-| `src/cmd/regcmp.c` | `sys3 usr/src/cmd/regcmp.c` |  |
+| `src/common/cmd/acct/lib/regcmp.c` | `sys3 usr/src/cmd/acct/lib/regcmp.c` |  |
+| `src/common/cmd/regcmp.c` | `sys3 usr/src/cmd/regcmp.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

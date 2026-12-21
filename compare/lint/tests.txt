@@ -1,5 +1,5 @@
 # The cases of the corpus of lint (compare/lint/corpus.py); the format: host/recon/casefile.py. Where an expectation comes from: src =
-# src/cmd/lint.sh (a sh script: for every argument that is not an option the file goes through /lib/cpp -C -Dlint and /usr/lib/lint1
+# src/common/cmd/lint.sh (a sh script: for every argument that is not an option the file goes through /lib/cpp -C -Dlint and /usr/lib/lint1
 # (-I, -D, -U for cpp; -l: a library /usr/lib/llib<name>.ln; -p, -n and other letters to lint1: -p: portability and llib-port.ln, -n: no
 # library); at the end the library llib-lc.ln (or llib-port.ln, none with -n) and lint2 -T over all of it).
 

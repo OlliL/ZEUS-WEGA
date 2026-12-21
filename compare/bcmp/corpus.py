@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'bcmp'
 ORIG = 'bin/bcmp'
 PROG = 'bcmp'
-CANDIDATES = {'wega': 'src/cmd/bcmp'}
+CANDIDATES = {'wega': 'src/common/cmd/bcmp'}
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
 

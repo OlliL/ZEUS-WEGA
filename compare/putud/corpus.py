@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'putud'
 ORIG = 'bin/putud'
 PROG = 'putud'
-CANDIDATES = {'wega': 'src/cmd/putud'}
+CANDIDATES = {'wega': 'src/common/cmd/putud'}
 TIMEOUT = 60
 
 

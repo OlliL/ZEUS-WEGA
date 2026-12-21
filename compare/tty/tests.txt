@@ -1,5 +1,5 @@
 # The cases of the corpus of tty (compare/tty/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/tty.1, src = src/cmd/tty.c. main ends with exit (0 for a terminal, 1 else).
+# comes from: man = src/wega/man/man1/tty.1, src = src/common/cmd/tty.c. main ends with exit (0 for a terminal, 1 else).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

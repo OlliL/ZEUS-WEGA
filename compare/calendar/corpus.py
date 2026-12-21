@@ -1,4 +1,4 @@
-"""Corpus of calendar (host/recon/corpusrun.py): the original script /usr/bin/calendar against src/cmd/calendar.sh, at its place in the tree
+"""Corpus of calendar (host/recon/corpusrun.py): the original script /usr/bin/calendar against src/common/cmd/calendar.sh, at its place in the tree
 (INSTALLED), on the cases of compare/calendar/tests.txt. calendar looks in the file calendar of the working directory (or, with -, of every user of /etc/passwd, and mails the lines) for the lines with the date of today and tomorrow (the patterns of /usr/lib/calprog). The clock is fixed (Thu Jan 5 1989)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'calendar'
 ORIG = 'usr/bin/calendar'
 PROG = 'calendar'
-CANDIDATES = {'wega': 'src/cmd/calendar.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/calendar.sh'}
 INSTALLED = True
 TIMEOUT = 120
 

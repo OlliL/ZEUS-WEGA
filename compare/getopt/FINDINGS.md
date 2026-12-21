@@ -22,7 +22,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/getopt.c` | `sys3 usr/src/cmd/getopt.c` |  |
+| `src/common/cmd/getopt.c` | `sys3 usr/src/cmd/getopt.c` |  |
 
 ## Not reached by the corpus
 

@@ -1,5 +1,5 @@
-# The cases of the corpus of dqueuer (compare/dqueuer/corpus.py); the format: host/recon/casefile.py. src = src/cmd/queuer
-# (written from the binary); the man page: src/man/manM/dqueuer.M (-r -n -k). The daemon runs in the
+# The cases of the corpus of dqueuer (compare/dqueuer/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/queuer
+# (written from the binary); the man page: src/wega/man/manM/dqueuer.M (-r -n -k). The daemon runs in the
 # last cases, with the original nq and xq.
 
 == two-arguments

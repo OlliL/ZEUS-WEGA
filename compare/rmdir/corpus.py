@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'rmdir'
 ORIG = 'bin/rmdir'
 PROG = 'rmdir'
-CANDIDATES = {'wega': 'src/cmd/rmdir'}
+CANDIDATES = {'wega': 'src/common/cmd/rmdir'}
 TIMEOUT = 60
 
 

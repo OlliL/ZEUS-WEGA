@@ -1,4 +1,4 @@
-# The cases of the corpus of grep (compare/grep/corpus.py); the format: host/recon/casefile.py. src = src/cmd/grep.c.
+# The cases of the corpus of grep (compare/grep/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/grep.c.
 
 == simple
 apple pie

@@ -1,4 +1,4 @@
-"""Corpus of newgrp (host/recon/corpusrun.py): the original /bin/newgrp against the build (src/cmd/newgrp.c: V7 newgrp.c as WEGA
+"""Corpus of newgrp (host/recon/corpusrun.py): the original /bin/newgrp against the build (src/common/cmd/newgrp.c: V7 newgrp.c as WEGA
 changed it, the shipped cc, libc-v12.a), on the cases of compare/newgrp/tests.txt (host/recon/casefile.py): the usage, an
 unknown group, members and others, the password of a group; the shell started runs id on the terminal."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'newgrp'
 ORIG = 'bin/newgrp'
 PROG = 'newgrp'
-CANDIDATES = {'wega': 'src/cmd/newgrp'}
+CANDIDATES = {'wega': 'src/common/cmd/newgrp'}
 TIMEOUT = 60
 
 

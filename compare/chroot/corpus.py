@@ -1,4 +1,4 @@
-"""Corpus of chroot (host/recon/corpusrun.py): the original /etc/chroot against the build (src/cmd/chroot.c), on the cases of
+"""Corpus of chroot (host/recon/corpusrun.py): the original /etc/chroot against the build (src/common/cmd/chroot.c), on the cases of
 compare/chroot/tests.txt (host/recon/casefile.py): the man page (chroot.M) and every message, exit status and path of the source."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'chroot'
 ORIG = 'etc/chroot'
 PROG = 'chroot'
-CANDIDATES = {'wega': 'src/cmd/chroot'}
+CANDIDATES = {'wega': 'src/common/cmd/chroot'}
 TIMEOUT = 120
 
 

@@ -6,11 +6,14 @@ rules below, checked, and the move (4d, 4e) works from it.
   placement.py csv [FILE]     write the CSV (default tmp/tmp/placement.csv): path, target, package, reason
   placement.py check          every file of src/ has exactly one target; a package is never split; print the counts
   placement.py list [TARGET]  the packages of a target (wega, common, ...)
+  placement.py move           git mv of every file to its target (the Makefiles of the directories to both sides), then
+                              the relative paths of the Makefiles, scripts and #include lines turned to the new places
 
 Targets: src/common/..., src/wega/..., `split` (a Makefile of a directory: each side gets its own, written by the move),
 `stay` (the top of src/: the build), host/... (moved out of src/), `delete`.
 """
 import csv
+import re
 import os
 import subprocess
 import sys
@@ -119,9 +122,154 @@ def check(rows):
     return 1 if bad or split or dup else 0
 
 
+def side_of(target):
+    return target.split('/')[1] if target.startswith('src/') else None
+
+
+def map_old(old, side):
+    """where the old path OLD of the repository (a file, a directory, a product of the build) is now; SIDE: the side
+    (common, wega) of the file that names it, for the directories that both sides have"""
+    p = old.split('/')
+    if p[0] != 'src' or len(p) == 1:
+        return old
+    if len(p) == 2:
+        if p[1] in ('cmd', 'head', 'etc'):
+            return 'src/%s/%s' % (side or 'common', p[1])
+        if p[1] == 'lib':
+            return 'src/common/lib'
+        if p[1] in ('uts', 'man'):
+            return 'src/wega/' + p[1]
+        return old			# Makefile, mkdirs.sh, chksys.sh: the top of src
+    t, _, _ = place(old)
+    if t == 'split':
+        return 'src/%s/%s' % (side or 'common', '/'.join(p[1:]))
+    if t is None or not t.startswith('src/'):
+        return old
+    return t
+
+
+REF = re.compile(r'(?:(?<![\w./$-])|(?<=-I)|(?<=-L))((?:\.\./)+(?:[\w.+-]+(?:/[\w.+-]+)*)?)')
+
+
+_OLD = None
+
+
+def old_tree():
+    """the files and directories of src/ before the move (git HEAD)"""
+    global _OLD
+    if _OLD is None:
+        out = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', 'src'], cwd=REPO, stdout=subprocess.PIPE,
+                             universal_newlines=True, check=True).stdout.split()
+        t = set(out)
+        for f in out:
+            d = os.path.dirname(f)
+            while d and d not in t:
+                t.add(d)
+                d = os.path.dirname(d)
+        _OLD = t
+    return _OLD
+
+
+def relink_text(text, old, new, side, include_only):
+    """the relative paths of TEXT (a file once at OLD, now at NEW) turned to the new places of what they name. A Makefile
+    may run below its directory (build/X, cd old; make -f ../Makefile): the depth K (0 to 3 levels below) is the first
+    at which the path names something of the old tree (a file or a directory, else the directory of a product)"""
+    od, nd = os.path.dirname(old), os.path.dirname(new)
+    tree = old_tree()
+
+    def fix(m):
+        ref = m.group(1)
+        pick = None
+        for want in ('self', 'dir'):
+            for k in range(4):
+                base = os.path.join(od, *(['x'] * k))
+                tgt = os.path.normpath(os.path.join(base, ref))
+                if not tgt.startswith('src'):
+                    continue
+                if (tgt in tree) if want == 'self' else (os.path.dirname(tgt) in tree):
+                    pick = (k, tgt)
+                    break
+            if pick:
+                break
+        if not pick:
+            return ref		# outside src or nothing of the old tree: left as it is
+        k, tgt = pick
+        now = map_old(tgt, side)
+        r = os.path.relpath(now, os.path.join(nd, *(['x'] * k)))
+        if ref.endswith('/') and not r.endswith('/'):
+            r += '/'
+        return r
+
+    if not include_only:
+        return REF.sub(fix, text)
+    return re.sub(r'(?m)^([ \t]*#[ \t]*include[ \t]*")([^"]*)(")',
+                  lambda m: m.group(1) + REF.sub(fix, m.group(2)) + m.group(3), text)
+
+
+def textual(path):
+    b = os.path.basename(path)
+    if b in DIR_MAKEFILES or b.startswith('Make') or b.endswith('.mk'):
+        return False		# the whole text (scripts are not touched: those of cmd/ are installed as they are)
+    if b.endswith(('.c', '.h', '.s', '.y', '.l', '.p')):
+        return True		# only #include lines
+    return None			# not touched
+
+
+def do_move(rows):
+    """git mv of every file to its target; the Makefiles of the directories (split) to both sides; then relink"""
+    def git(*a):
+        subprocess.run(['git'] + list(a), cwd=REPO, check=True)
+    moved = []
+    for f, t, p, _ in rows:
+        if t in ('stay',):
+            moved.append((f, f, None))
+            continue
+        if t == 'delete':
+            git('rm', '-q', f)
+            continue
+        if t == 'split':
+            sub = f.split('/', 1)[1]
+            a, b = 'src/common/' + sub, 'src/wega/' + sub
+            os.makedirs(os.path.join(REPO, os.path.dirname(a)), exist_ok=True)
+            os.makedirs(os.path.join(REPO, os.path.dirname(b)), exist_ok=True)
+            git('mv', f, a)
+            subprocess.run(['cp', os.path.join(REPO, a), os.path.join(REPO, b)], check=True)
+            moved += [(f, a, 'common'), (f, b, 'wega')]
+            continue
+        os.makedirs(os.path.join(REPO, os.path.dirname(t)), exist_ok=True)
+        git('mv', f, t)
+        moved.append((f, t, side_of(t)))
+    n = relink(moved)
+    git('add', '-A', 'src', 'host')
+    print('%d files moved, %d rewritten' % (len(moved), n))
+    return 0
+
+
+def relink(moved):
+    n = 0
+    for old, new, side in moved:
+        kind = textual(new)
+        if kind is None:
+            continue
+        fn = os.path.join(REPO, new)
+        try:
+            s = open(fn, encoding='latin-1').read()
+        except OSError:
+            continue
+        t = relink_text(s, old, new, side, kind)
+        if t != s:
+            open(fn, 'w', encoding='latin-1').write(t)
+            n += 1
+    return n
+
+
 def main():
     a = sys.argv[1:] or ['check']
     rows = table()
+    if a[0] == 'move':
+        if check(rows):
+            return 1
+        return do_move(rows)
     if a[0] == 'csv':
         out = a[1] if len(a) > 1 else os.path.join(REPO, 'tmp', 'tmp', 'placement.csv')
         with open(out, 'w', newline='') as fh:

@@ -1,5 +1,5 @@
 # The cases of the corpus of clist (compare/clist/corpus.py); the format: host/recon/casefile.py. No man page; src =
-# src/cmd/clist.c. t.in is the assembler file, t.out the listing (cat'ed by the last step).
+# src/common/cmd/clist.c. t.in is the assembler file, t.out the listing (cat'ed by the last step).
 
 == plain
 # src: lines without .line are copied

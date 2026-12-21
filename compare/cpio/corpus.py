@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'cpio'
 ORIG = 'usr/bin/cpio'
 PROG = 'cpio'
-CANDIDATES = {'wega': 'src/cmd/cpio'}
+CANDIDATES = {'wega': 'src/common/cmd/cpio'}
 TIMEOUT = 60
 
 

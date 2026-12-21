@@ -47,7 +47,7 @@ import zcode
 wl_DOC = """libc.py walk PROGRAM OWNEND [LIBDIR]: which library a linked WEGA program was linked from.
 
 Walks through the text of PROGRAM from OWNEND (hex: the end of the own code) and takes at each place the member of a library whose
-code fits (addresses masked, the most equal bytes win), for each of LIBDIR/libc-vN.a and the shipped /lib/libc.a of the WEGA tree (default: src/lib of this
+code fits (addresses masked, the most equal bytes win), for each of LIBDIR/libc-vN.a and the shipped /lib/libc.a of the WEGA tree (default: src/common/lib of this
 tree; make -C host oldroot builds them). Prints per library the bytes of the libc part it covers, best last, and for the best one
 the walk: the members in order and each gap with its size, the place of a module this library does not have. A library with no gap is
 the one to link: LIBC in the Makefile, then compare (bincmp.py). `fakcu` beside a gap is a false fit, a stray `ret`. WEGA=dir: the original tree."""
@@ -111,7 +111,7 @@ def wl_walk(gc, A, NA, addr, M, i):
 def wl_main():
     prog = sys.argv[1]
     pos = int(sys.argv[2], 16)
-    d = sys.argv[3] if len(sys.argv) > 3 else os.path.normpath(os.path.join(wl_HERE, '..', '..', 'src', 'lib'))
+    d = sys.argv[3] if len(sys.argv) > 3 else os.path.normpath(os.path.join(wl_HERE, '..', '..', 'src', 'common', 'lib'))
     gc, cg = wl_load(prog)
     A = list(zcode.insns(gc, 0, cg, False))
     addr = [a for a, _ in A]
@@ -388,13 +388,13 @@ PROG and the users are paths below the WEGA root (bin/more) or names looked up i
 START (hex) is the start of the libc part; default: behind the last run of 16 instructions that no member fits (the own
 code), the first member of at least 32 bytes with the members right in front of it (as HOWTO_reconstruct.md).
 
-1. The members the program needs: its libc part walked with every module version of src/lib/oldlibc (NAME/0_n.o) and the
-   objects of src/lib/libc/build/nonseg (version "libc"); a member is the module whose masked instructions fit, with all
-   versions that fit (relocated addresses differ, so the bytes are not compared). make -C src/lib/oldlibc first.
+1. The members the program needs: its libc part walked with every module version of src/common/lib/oldlibc (NAME/0_n.o) and the
+   objects of src/common/lib/libc/build/nonseg (version "libc"); a member is the module whose masked instructions fit, with all
+   versions that fit (relocated addresses differ, so the bytes are not compared). make -C src/common/lib/oldlibc first.
 2. Member collisions per library: a module the library has in another version. The libraries are the LIBvN lists of
-   src/lib/oldlibc/Makefile (in their order) and libc-v12, v14, v15 and the shipped libc.a (the archive order of
-   src/lib/libc/build/nonseg/libc.a with the replaced members).
-3. Order, for the libraries without member collisions: the users of the library (the programs whose Makefile in src/cmd
+   src/common/lib/oldlibc/Makefile (in their order) and libc-v12, v14, v15 and the shipped libc.a (the archive order of
+   src/common/lib/libc/build/nonseg/libc.a with the replaced members).
+3. Order, for the libraries without member collisions: the users of the library (the programs whose Makefile in src/common/cmd
    links it: $(LIBC_VN) or libc-vN.a; -u replaces the list) are walked the same way; every user fixes a before b for each
    two members it holds in that order. A pair the program needs the other way round while the users force it
    (transitively) is a collision. A pair the Makefile list has the other way round but no user forces is free (the list
@@ -406,8 +406,8 @@ pl_HERE = _RECON
 pl_TOP = os.path.normpath(os.path.join(pl_HERE, '..', '..'))
 
 pl_WEGA = os.environ.get('WEGA', os.path.normpath(os.path.join(pl_TOP, 'tmp', 'wega31_root')))
-pl_OLDLIBC = os.path.join(pl_TOP, 'src', 'lib', 'oldlibc')
-pl_LIBCOBJ = os.path.join(pl_TOP, 'src', 'lib', 'libc', 'build', 'nonseg')
+pl_OLDLIBC = os.path.join(pl_TOP, 'src', 'common', 'lib', 'oldlibc')
+pl_LIBCOBJ = os.path.join(pl_TOP, 'src', 'common', 'lib', 'libc', 'build', 'nonseg')
 pl_SKIP = ('fakcu',)
 pl_GAPRUN = 16
 
@@ -505,14 +505,14 @@ def pl_libraries():
 
 
 def pl_users(lib):
-    """Programs of src/cmd whose rule or Makefile links libc-vN."""
+    """Programs of src/common/cmd whose rule or Makefile links libc-vN."""
     n = lib[1:]
     pat = re.compile(r'\$\(LIBC_V%s\)|libc-v%s\.a' % (n, n))
     out = set()
-    for mf in glob.glob(os.path.join(pl_TOP, 'src', 'cmd', '**', 'Makefile'), recursive=True):
+    for mf in glob.glob(os.path.join(pl_TOP, 'src', 'common', 'cmd', '**', 'Makefile'), recursive=True):
         d = os.path.dirname(mf)
         txt = ''.join(open(x, errors='replace').read() for x in [mf] + sorted(glob.glob(os.path.join(d, 'Make.[0-9v]*')))).replace('\\\n', ' ')
-        if os.path.normpath(d) == os.path.join(pl_TOP, 'src', 'cmd'):
+        if os.path.normpath(d) == os.path.join(pl_TOP, 'src', 'common', 'cmd'):
             for line in txt.split('\n'):
                 m = re.match(r'^([\w.-]+)\s*:[^=]*$', line)
                 if m and pat.search(line):
@@ -647,27 +647,27 @@ def pl_main():
 
 tb_DOC = """libc.py table [-o FILE]: the libc members of every reconstructed program, as two markdown tables (libc, slibc).
 
-The programs: the rows of src/COVERAGE.md with status exact or partial whose libc column names a libc (libc-vN.a, libc.a,
+The programs: the rows of host/COVERAGE.md with status exact or partial whose libc column names a libc (libc-vN.a, libc.a,
 -lc) or an slibc (slibc-vN.a, slibc.a). Per program the newest SCCS date of its own sources and the date of its crt0
 (host/OLDCC_DATES.md), then a column per libc member with the version the program links:
-  0_n    the module version NAME/0_n.o of src/lib/oldlibc (src/lib/oldslibc for slibc)
-  s      the member of the shipped library (nonsegmented: built from src/lib/libc, byte-identical with /lib/libc.a;
-         segmented: src/lib/libc/build/seg, or extracted with ar from the shipped /lib/slibc.a: oldslibc/tmp)
+  0_n    the module version NAME/0_n.o of src/common/lib/oldlibc (src/common/lib/oldslibc for slibc)
+  s      the member of the shipped library (nonsegmented: built from src/common/lib/libc, byte-identical with /lib/libc.a;
+         segmented: src/common/lib/libc/build/seg, or extracted with ar from the shipped /lib/slibc.a: oldslibc/tmp)
   v12/.. another object of oldslibc (a directory of its own, not a NAME/0_n.o)
   a/b    the member is in the program but its linked library does not decide (the versions that fit the bytes)
   N:     in front of the version: the position of the member in the libc part of the program (its link order)
 The member columns follow the archive order of the shipped /lib/libc.a (/lib/slibc.a). Behind each table: the member
 order of every library the build makes (oldlibc and oldslibc Makefiles, the shipped archive).
 The members: the libc part of the original binary walked with every module version (host/recon/libc.py place, walk), from
-OWN_LIM of compare/NAME/progcfg.py when there is one. The linked library: the libc column of COVERAGE (src/lib/oldlibc
+OWN_LIM of compare/NAME/progcfg.py when there is one. The linked library: the libc column of COVERAGE (src/common/lib/oldlibc
 and oldslibc Makefiles: LIBvN; libc-v12, v14, v15: the shipped library with the members their rules copy in).
-make -C src/lib/oldlibc and src/lib/oldslibc first. Output: host/LIBC_MEMBERS.md (or -o FILE)."""
+make -C src/common/lib/oldlibc and src/common/lib/oldslibc first. Output: host/LIBC_MEMBERS.md (or -o FILE)."""
 
 tb_HERE = _RECON
 
 tb_TOP = pl_TOP
-tb_OLDSLIBC = os.path.join(tb_TOP, 'src', 'lib', 'oldslibc')
-tb_SLIBCOBJ = os.path.join(tb_TOP, 'src', 'lib', 'libc', 'build', 'seg')
+tb_OLDSLIBC = os.path.join(tb_TOP, 'src', 'common', 'lib', 'oldslibc')
+tb_SLIBCOBJ = os.path.join(tb_TOP, 'src', 'common', 'lib', 'libc', 'build', 'seg')
 tb_COVERAGE = os.path.join(tb_TOP, 'src', 'COVERAGE.md')
 # the complete root of WEGA of this host (macOS: with getty, GETTY, init, INIT)
 tb_WROOT = subprocess.check_output(['sh', os.path.join(tb_TOP, 'host', 'tools', 'wegaroot.sh')], universal_newlines=True).strip()
@@ -940,10 +940,10 @@ def tb_main():
         dest = a[1]
     P = tb_programs()
     txt = ['# The libc members of the reconstructed programs (generated)', '',
-           'Generated by `host/recon/libc.py table` from `src/COVERAGE.md`, `host/OLDCC_DATES.md`, the original binaries and',
+           'Generated by `host/recon/libc.py table` from `host/COVERAGE.md`, `host/OLDCC_DATES.md`, the original binaries and',
            'the library Makefiles; do not edit by hand. Per program: the newest SCCS date of its own sources, the crt0 stamp, the',
            'status, the compiler and the libraries of the build, then per member the version linked: `0_n` the module version',
-           'of src/lib/oldlibc (oldslibc), `s` the member of the shipped library (built from src/lib/libc, or extracted from',
+           'of src/common/lib/oldlibc (oldslibc), `s` the member of the shipped library (built from src/common/lib/libc, or extracted from',
            '/lib/slibc.a with ar), `v12` an object of its own in oldslibc, `a/b` the versions that fit where the linked library',
            'does not decide; the number in front is the position of the member in the program\'s libc part (its link order).',
            'The member columns stand in the order of the shipped archive (/lib/libc.a, /lib/slibc.a), members it lacks at the',
@@ -1190,7 +1190,7 @@ Usage: libc.py cut SPEC PROGRAM OUTDIR OWNOBJ.o ...
 
   SPEC      description of the libc part (see below)
   PROGRAM   the original program (nonsegmented, I&D combined)
-  OUTDIR    the old libc directory (src/lib/oldlibc): a module NAME becomes OUTDIR/NAME/0_<n>.s,
+  OUTDIR    the old libc directory (src/common/lib/oldlibc): a module NAME becomes OUTDIR/NAME/0_<n>.s,
             n counts the different versions of the module (the same text gets the same n)
   OWNOBJ.o  the own objects (crt0 and the program), in link order; their relocations give the names
             and addresses of the symbols that the own code uses
@@ -1741,7 +1741,7 @@ def cs_main():
 
 cd_DOC = """libc.py cut -d - add the data words of the libc part of /bin/sld to the segmented module sources.
 
-Each module source (src/lib/oldslibc/<object>/<version>.s, version e.g. 0_1) refers to its data as <<1>>%XXXX (segment 1 address).
+Each module source (src/common/lib/oldslibc/<object>/<version>.s, version e.g. 0_1) refers to its data as <<1>>%XXXX (segment 1 address).
 This tool groups the referenced words into spans (gap up to GAP bytes), names each span _dXXXX (XXXX = start
 offset), rewrites the references to _dXXXX+off and appends a .data section with the words of the original.
 The words are read from /bin/sld (data offset = image offset of the data area).
@@ -1809,10 +1809,10 @@ def cd_main():
 
 ft_DOC = """libc.py fit -a [-o OUT] [SOURCE ...]: which C source and which compiler give which libc object.
 
-Every SOURCE (default: the C files of src/lib/libc and of the System III libc, SYS3LIBC) is compiled with every compiler
-(shipped cc, ccv1, ccv0, ccv0p; with and without -O; with the headers of the guest and with the stdio.h of src/head/oldv7). The
-object is compared with the members of the shipped /lib/libc.a (cmp) and with the versions in src/lib/oldlibc and
-src/lib/libc/oldcc (instructions with addresses masked, size of data; a module of oldlibc is cut from a program and has
+Every SOURCE (default: the C files of src/common/lib/libc and of the System III libc, SYS3LIBC) is compiled with every compiler
+(shipped cc, ccv1, ccv0, ccv0p; with and without -O; with the headers of the guest and with the stdio.h of src/common/head/oldv7). The
+object is compared with the members of the shipped /lib/libc.a (cmp) and with the versions in src/common/lib/oldlibc and
+src/common/lib/libc/oldcc (instructions with addresses masked, size of data; a module of oldlibc is cut from a program and has
 no relocation, so this is a fit, and the bytes of code and data that differ are printed: 0 0 is the best); the external
 names must be the same.
 One line per fit: SOURCE COMPILER FLAGS HEADERS KIND MODULE BYTES-CODE BYTES-DATA. The proof is the cmp of a program that
@@ -1866,7 +1866,7 @@ def ft_targets():
                 res.setdefault(ft_key(c), []).append(('shipped', f[:-2], c, d, ft_names(os.path.join(work, f))))
     mods = os.path.join(ft_TMP, 'mods')
     os.makedirs(mods, exist_ok=True)
-    for top, kind in ((os.path.join(ft_REPO, 'src/lib/oldlibc'), 'old'), (os.path.join(ft_REPO, 'src/lib/libc/oldcc'), 'oldcc')):
+    for top, kind in ((os.path.join(ft_REPO, 'src/common/lib/oldlibc'), 'old'), (os.path.join(ft_REPO, 'src/common/lib/libc/oldcc'), 'oldcc')):
         for s in sorted(glob.glob(top + '/*/*.s')):
             n = s.split('/')[-2] + '/' + os.path.basename(s)[:-2]
             o = os.path.join(mods, kind + '_' + n.replace('/', '_') + '.o')
@@ -1890,7 +1890,7 @@ def ft_compile_one(src, tag, comp, flags, headers, T, shipped):
         shutil.copy(f, work)
     shutil.copy(src, work)
     if headers == 'cparse':
-        shutil.copy(os.path.join(ft_REPO, 'src/head/oldv7/stdio.h'), work)
+        shutil.copy(os.path.join(ft_REPO, 'src/common/head/oldv7/stdio.h'), work)
     argv = [ft_EMU, '-r', root, cc] + ([flags] if flags else []) + ['-I.', '-c', base]
     out = []
     try:
@@ -1920,10 +1920,10 @@ def ft_main():
         del a[i:i + 2]
     srcs = a
     if not srcs:
-        for top in (os.path.join(ft_REPO, 'src/lib/libc'), ft_SYS3 + '/pdp11', ft_SYS3 + '/vax'):
+        for top in (os.path.join(ft_REPO, 'src/common/lib/libc'), ft_SYS3 + '/pdp11', ft_SYS3 + '/vax'):
             for d in ('gen', 'stdio', 'sys'):
                 srcs += sorted(glob.glob(os.path.join(top, d, '*.c')))
-        srcs += sorted(glob.glob(os.path.join(ft_REPO, 'src/lib/oldlibc/*/*.c')))
+        srcs += sorted(glob.glob(os.path.join(ft_REPO, 'src/common/lib/oldlibc/*/*.c')))
     T, shipped = ft_targets()
     jobs = int(os.environ.get('JOBS') or max(1, (os.cpu_count() or 2) - 1))
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
@@ -1945,7 +1945,7 @@ def ft_main():
 
 ff_DOC = """libc.py fit [-v] [-c COMPILER] SOURCE.c MODULE...: try one C source against modules of oldlibc or oldcc, with every compiler.
 
-MODULE is NAME/VERSION of src/lib/oldlibc, or oldcc:NAME/VERSION of src/lib/libc/oldcc, or shipped:NAME. Prints per module the
+MODULE is NAME/VERSION of src/common/lib/oldlibc, or oldcc:NAME/VERSION of src/common/lib/libc/oldcc, or shipped:NAME. Prints per module the
 best compiler and headers: instructions that differ (addresses masked), then bytes of code and data that differ; EXACT
 when all are 0. -v shows the differing blocks of the best one. Other headers of the directory of SOURCE are used."""
 
@@ -1959,7 +1959,7 @@ def ff_compile_all(src):
                 shutil.copy(f, w)
             shutil.copy(src, w)
             if h == 'cparse':
-                shutil.copy(os.path.join(ft_REPO, 'src/head/oldv7/stdio.h'), w)
+                shutil.copy(os.path.join(ft_REPO, 'src/common/head/oldv7/stdio.h'), w)
             b = os.path.basename(src)
             r = subprocess.run([ft_EMU, '-r', root, cc, '-O', '-I.', '-c', b], cwd=w, capture_output=True, timeout=120)
             p = os.path.join(w, b[:-2] + '.o')
@@ -2084,7 +2084,7 @@ def fs_main():
                 if h.endswith('.h'):
                     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(src)), h), w)
             if not os.path.exists(os.path.join(w, 'stdio.h')):    # the header of the old programs (char *_ptr)
-                shutil.copy(os.path.join(fs_HERE, '..', '..', 'src', 'head', 'oldv7', 'stdio.h'), w)
+                shutil.copy(os.path.join(fs_HERE, '..', '..', 'src', 'common', 'head', 'oldv7', 'stdio.h'), w)
             r = subprocess.run([fs_EMU, '-r', root, cc] + ([fl] if fl else []) + defs + ['-c', base + '.c'], cwd=w, capture_output=True, text=True, timeout=600)
             obj = os.path.join(w, base + '.o')
             if not os.path.exists(obj):

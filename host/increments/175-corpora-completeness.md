@@ -71,7 +71,7 @@ run the same text on both sides with the same tools of the tree.
 
 csh on the console ended at once (it closes fd 0 and reads a copy of it): repaired in A2.
 
-### System calls of the kernel (`src/uts/sys/sysent.c`) without support in `sys.c`
+### System calls of the kernel (`src/wega/uts/sys/sysent.c`) without support in `sys.c`
 
 | Call | Witnesses |
 |---|---|
@@ -218,7 +218,7 @@ Phase B, the cases (against the shipped build):
   - [x] 5 the limits of the segments (z8k-emu limit.c, README "Limits of the segments", tests/limits.c): data to the break, the stack as grow() of the kernel lets it grow,
     every segment of a segmented program with its size, its text read only; SIGSEGV, in a system call EFAULT. `Z8K_SEGV_TRACE=FILE` lists the hits. `machine: segment0`:
     a segment 0 of zeros for programs that follow a null pointer (gopt, some errors of cas)
-  - Found in the shipped build: plzcg and as had a gap in front of the bss (BSS of src/cmd/Makefile too high): the kernel takes data + bss for the size, plzcg ended with
+  - Found in the shipped build: plzcg and as had a gap in front of the bss (BSS of src/common/cmd/Makefile too high): the kernel takes data + bss for the size, plzcg ended with
     SIGSEGV at once on the machine. BSS is now where the data end; the byte-identical build was right.
   - Found in the originals (rows of KNOWLEDGE.md): gopt -O3, -O5 and cas behind errors in expressions (both seen in MAME, 2026-12-20), as (IF, DO, CASE nested 20 deep), sld, cw,
     chkin, chkout, who, fsck, help, bc, tbl, awk, sed. The fault of optim (jused) has no case: the crash and an object cannot be compared; the evidence is in KNOWLEDGE.md
@@ -232,7 +232,7 @@ calls in the table of the inventory; A5: the serial line; A6, A7: the rest); the
 ### login (entered 2026-11-25, owner)
 
 `compare/login` has only the cases that end before a user is logged in (10: unknown name, wrong password, name from
-argv, `-`, NUL, blanks, long name, end of input; all on `terminal: console`). The rest of `src/cmd/login.c` needs:
+argv, `-`, NUL, blanks, long name, end of input; all on `terminal: console`). The rest of `src/common/cmd/login.c` needs:
 
 | What login does | Emulator today (measured 2026-11-25 with the original, Z8K_UID=0, an overlay with passwd, utmp, wtmp) | Needed |
 |---|---|---|
@@ -286,7 +286,7 @@ the witnesses are the programs whose input or output depends on the modes they s
 | remote | RAW, -ECHO, -ICANON (TCSETA) | the bytes passed one at a time (also a terminal of its own: "New devices" below) |
 | login, su, passwd, newgrp, gpasswd | -ECHO (getpass of the libc; login TCSETA) | the password not echoed; the echo of the name |
 
-Needed: a line discipline in the console driver (`drv_sio.c`, as `src/uts/dev/tty.c` of the kernel: canonical input with
+Needed: a line discipline in the console driver (`drv_sio.c`, as `src/wega/uts/dev/tty.c` of the kernel: canonical input with
 erase and kill, echo, the output modes, RAW and CBREAK reads) on a console backend that has a typist (the operator of a
 case types at a text, increment 162 "terminal" backend), so that what a program reads depends on the modes it set. Built in
 this increment (owner 2026-11-29), in the architecture of 162 (the sio driver, the terminal backend); the line
@@ -327,7 +327,7 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 
 | Feature | Emulator today | Witnesses waiting for it | Needed |
 |---|---|---|---|
-| a mon.out to read: the header (lowpc, highpc, ncount), the call counts (`struct cnt`), the histogram of the pc samples (mon.out(5)) | not measured; the corpus has no mon.out: `compare/prof` has only the messages (a.out not found, bad format, No mon.out) | prof: the table (name, %time, cumsecs, #call, ms/call), -l (by value), -a (local symbols), the range `-low -high`, "No time accumulated", "no symbols" | one of two ways, to decide in this increment: (a) a mon.out written by the case itself, built after mon.out(5) and monitor(3) (a file of the corpus, with the symbols of an a.out of the case); or (b) a test program compiled with `cc -p` (the start-up `mcrt0.o`, `src/lib/mcrt0.s`, with monitor and the call counting of the compiler) and run under the emulator, which then writes mon.out at exit. For (b) the emulator needs the profil system call (the pc samples by the clock); without it the histogram is empty and only the call counts are real |
+| a mon.out to read: the header (lowpc, highpc, ncount), the call counts (`struct cnt`), the histogram of the pc samples (mon.out(5)) | not measured; the corpus has no mon.out: `compare/prof` has only the messages (a.out not found, bad format, No mon.out) | prof: the table (name, %time, cumsecs, #call, ms/call), -l (by value), -a (local symbols), the range `-low -high`, "No time accumulated", "no symbols" | one of two ways, to decide in this increment: (a) a mon.out written by the case itself, built after mon.out(5) and monitor(3) (a file of the corpus, with the symbols of an a.out of the case); or (b) a test program compiled with `cc -p` (the start-up `mcrt0.o`, `src/common/lib/mcrt0.s`, with monitor and the call counting of the compiler) and run under the emulator, which then writes mon.out at exit. For (b) the emulator needs the profil system call (the pc samples by the clock); without it the histogram is empty and only the call counts are real |
 
 ### timex: the counters of the kernel (entered 2026-12-06)
 
@@ -338,7 +338,7 @@ The corpora of 2026-11-30 (`compare/{setlp,ttyconfig}`) stop at the device; meas
 
 ### tbl: messages of the source without a case (entered 2026-12-07, owner)
 
-Not a gap of the emulator: `compare/tbl/tests.txt` (15 cases) does not reach these messages of `src/cmd/text/tbl.d`; the
+Not a gap of the emulator: `compare/tbl/tests.txt` (15 cases) does not reach these messages of `src/common/cmd/text/tbl.d`; the
 inputs tried (2026-12-07, the original under z8k-emu) end without the message. To do here: find the input from the
 source and add the case.
 

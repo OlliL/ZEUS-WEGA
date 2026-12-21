@@ -40,7 +40,7 @@
    ]
   },
   "main": {
-   "file": "src/cmd/mkstr.c",
+   "file": "src/common/cmd/mkstr.c",
    "orig": "0x0042",
    "size_orig": 340,
    "status": "exact",
@@ -52,7 +52,7 @@
    "note": "The globals are declared in the order of the bss of the original."
   },
   "process": {
-   "file": "src/cmd/mkstr.c",
+   "file": "src/common/cmd/mkstr.c",
    "orig": "0x0196",
    "size_orig": 192,
    "status": "exact",
@@ -64,7 +64,7 @@
    "name": "process"
   },
   "match": {
-   "file": "src/cmd/mkstr.c",
+   "file": "src/common/cmd/mkstr.c",
    "orig": "0x0256",
    "size_orig": 166,
    "status": "exact",
@@ -75,7 +75,7 @@
    "name": "match"
   },
   "copystr": {
-   "file": "src/cmd/mkstr.c",
+   "file": "src/common/cmd/mkstr.c",
    "orig": "0x02fc",
    "size_orig": 362,
    "status": "exact",
@@ -86,7 +86,7 @@
    "name": "copystr"
   },
   "octdigit": {
-   "file": "src/cmd/mkstr.c",
+   "file": "src/common/cmd/mkstr.c",
    "orig": "0x0466",
    "size_orig": 24,
    "status": "exact",
@@ -97,7 +97,7 @@
    "name": "octdigit"
   },
   "inithash": {
-   "file": "src/cmd/mkstr.c",
+   "file": "src/common/cmd/mkstr.c",
    "orig": "0x047e",
    "size_orig": 72,
    "status": "exact",
@@ -109,7 +109,7 @@
    "name": "inithash"
   },
   "hashit": {
-   "file": "src/cmd/mkstr.c",
+   "file": "src/common/cmd/mkstr.c",
    "orig": "0x04c6",
    "size_orig": 326,
    "status": "exact",
@@ -121,7 +121,7 @@
    "name": "hashit"
   },
   "fgetNUL": {
-   "file": "src/cmd/mkstr.c",
+   "file": "src/common/cmd/mkstr.c",
    "orig": "0x060c",
    "size_orig": 192,
    "status": "exact",

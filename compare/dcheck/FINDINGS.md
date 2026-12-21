@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/dcheck.c` | `V7 usr/src/cmd/dcheck.c` |  |
+| `src/common/cmd/dcheck.c` | `V7 usr/src/cmd/dcheck.c` |  |
 
 ## Not reached by the corpus
 

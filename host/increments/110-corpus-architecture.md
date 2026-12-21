@@ -6,7 +6,7 @@ done (2026-11-16); the decisions marked "decided by Claude" wait for the owner's
 
 ## Goal
 
-A corpus design that scales to every program and script of `src/cmd` (increment 120): the original under z8k-emu and our
+A corpus design that scales to every program and script of `src/common/cmd` (increment 120): the original under z8k-emu and our
 build on the same inputs, outputs compared; cheap to add a program, fast enough for checkall, deterministic.
 
 ## Done when
@@ -153,7 +153,7 @@ Done: 1 to 5 (2026-11-15, see Log).
    definitions).
 3. Case format, generators, the shared store of derived inputs; move the existing corpora one by one (checkall after each).
 4. Measured ROOT dependencies (emulator).
-5. Inventory of src/cmd and of the programs still to come: per program the kind of input and what it needs of its
+5. Inventory of src/common/cmd and of the programs still to come: per program the kind of input and what it needs of its
    surroundings (terminal, devices, user, time, file systems, signals); the list goes to 120. The models themselves are not
    built here (owner 2026-11-15: a model is built when the first program needs it, with that program, in 120 or 160).
 
@@ -199,7 +199,7 @@ Done: 1 to 5 (2026-11-15, see Log).
   (2) The original is always right, also in its bugs: a difference found by a corpus is fixed on our side until our build
   behaves as the original. A source has to give two builds: the byte-identical one with the compiler of its time (unchanged,
   checkall) and the shipped build with cc/scc and /lib/libc.a, /lib/slibc.a (behaves as the original); a change only the
-  shipped build needs goes behind `#ifdef` (`-DSHIPPED` of `make shipped` in src/cmd), so the byte-identical build does not
+  shipped build needs goes behind `#ifdef` (`-DSHIPPED` of `make shipped` in src/common/cmd), so the byte-identical build does not
   see it. Host variants (compiler chain only) need functional equality only. A difference whose cause is not found is
   written down here and the other corpora go on. (3) "The same cases as before": derived inputs come from the sources of
   today, so their number changes; the old corpus is made new on the same tree state and the numbers are compared and
@@ -227,6 +227,6 @@ The corpora themselves for the programs not yet covered: increment 120.
   duplicates); cpp 295, cparse/scparse 297, codgen/scodgen 289, popt/spopt 921, cchain/scchain 602, casold 666.
 - 2026-11-16: point 6 and steps 4, 5 done: stagecorpus.py, mkcorpus.sh, corpusdeps.sh/.py, the tars and caches removed;
   corpus.sh only corpusrun.py; make checkall-nocache; measured ROOT dependencies (Z8K_ROOTLOG); reserved fields of the
-  surroundings; the inventory of src/cmd in 120; HANDOFF, HOWTO step 9, CLAUDE.md, host/recon/README.md,
+  surroundings; the inventory of src/common/cmd in 120; HANDOFF, HOWTO step 9, CLAUDE.md, host/recon/README.md,
   host/z8k-emu/README.md. checkall ALL OK, cold (new emulator and runner): corpora 15 minutes in parallel (cas 15, casold 13,
   cchain/scchain 9 minutes), the whole run 19 minutes; warm: cpp 0.1 s, cas 0.3 s.

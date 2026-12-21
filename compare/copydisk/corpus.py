@@ -1,5 +1,5 @@
 """Corpus of copydisk (host/recon/corpusrun.py): the original /bin/copydisk against the shipped build (version 1.5, the one the
-build makes: src/cmd/copydisk/Makefile), on the cases of compare/copydisk/tests.txt (host/recon/casefile.py): the console and the
+build makes: src/wega/cmd/copydisk/Makefile), on the cases of compare/copydisk/tests.txt (host/recon/casefile.py): the console and the
 8-bit part behind /dev/ud (host/z8k-emu/models/ud8.py: the requests F, V, C of K.BLK.S on the image files of the
 drives)."""
 import os
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'copydisk'
 ORIG = 'bin/copydisk'
 PROG = 'copydisk'
-CANDIDATES = {'wega': 'src/cmd/copydisk/1.5/copydisk'}
+CANDIDATES = {'wega': 'src/wega/cmd/copydisk/1.5/copydisk'}
 TIMEOUT = 60
 
 

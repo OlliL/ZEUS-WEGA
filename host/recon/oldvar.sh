@@ -1,7 +1,7 @@
 #!/bin/sh
 # oldvar.sh NAME PATCH.py [PASS]: measure a change of a pass of ccv0p without touching the tree.
 #
-# Copies src/cmd/PASS (default codgen) to RECON_TMP/oldvar/NAME, runs PATCH.py there (cwd: the copy of the pass; "-"
+# Copies src/common/cmd/PASS (default codgen) to RECON_TMP/oldvar/NAME, runs PATCH.py there (cwd: the copy of the pass; "-"
 # for no patch), builds the pass of v0p with the shipped tools, installs it into a copy of OLDROOT and runs the models
 # of cparse, popt and codgen with that compiler. Prints, per program, the functions whose difference changed against
 # RECON_TMP/oldcc_model_PROG.txt: run `oldcc.sh model PROG` first, so that these lists fit the current sources.
@@ -19,11 +19,11 @@ case "$patch" in -|/*) ;; *) patch=`pwd`/$patch ;; esac
 
 W=$RECON_TMP/oldvar/$name
 rm -rf $W
-mkdir -p $W/WEGA/src/cmd/cc
-cp -a $REPO/src/cmd/cc/$pass $REPO/src/cmd/cc/mip $REPO/src/cmd/cc/z8000 $W/WEGA/src/cmd/cc/
-ln -s $REPO/src/lib $W/WEGA/src/lib
+mkdir -p $W/WEGA/src/common/cmd/cc
+cp -a $REPO/src/common/cmd/cc/$pass $REPO/src/common/cmd/cc/mip $REPO/src/common/cmd/cc/z8000 $W/WEGA/src/common/cmd/cc/
+ln -s $REPO/src/common/lib $W/WEGA/src/common/lib
 ln -s $REPO/host $W/WEGA/host
-cd $W/WEGA/src/cmd/cc/$pass || exit 1
+cd $W/WEGA/src/common/cmd/cc/$pass || exit 1
 if [ "$patch" != - ]; then
 	python3 $patch || exit 1
 fi
@@ -41,7 +41,7 @@ chmod +x $W/cc
 for prog in cparse popt codgen spopt scparse scodgen; do
 	(
 		case $prog in spopt) dir=popt ;; scparse) dir=cparse ;; scodgen) dir=codgen ;; *) dir=$prog ;; esac
-		cd $REPO/src/cmd/cc/$dir
+		cd $REPO/src/common/cmd/cc/$dir
 		mkdir -p $W/$prog
 		RECON_PROG=$prog RECON_TMP=$W/$prog CAS=$REPO/host/cas/casold CCHOST=$W/cc python3 $REPO/host/recon/d12model.py -q > $W/$prog/model.txt 2>&1
 		RECON_PROG=$prog RECON_TMP=$W/$prog python3 $REPO/host/recon/strictcmp.py > $W/$prog/strict.txt 2>&1

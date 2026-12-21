@@ -1,4 +1,4 @@
-"""Configuration of the recon toolkit (host/recon/progcfg.py) for the old cas (src/cmd/cas/old, /lib/old/cas of the OLDROOT);
+"""Configuration of the recon toolkit (host/recon/progcfg.py) for the old cas (src/common/cmd/cas/old, /lib/old/cas of the OLDROOT);
 the corpus: compare/casold/corpus.py."""
 import importlib.util
 import os

@@ -1,5 +1,5 @@
 # The cases of the corpus of calendar (compare/calendar/corpus.py); the format: host/recon/casefile.py. The clock is 600000000 (Thu Jan 5 05:40:00
-# EST 1989). Where an expectation comes from: src = src/cmd/calendar.sh (egrep -f of the patterns of /usr/lib/calprog over the file calendar of the
+# EST 1989). Where an expectation comes from: src = src/common/cmd/calendar.sh (egrep -f of the patterns of /usr/lib/calprog over the file calendar of the
 # working directory; with the argument - over the file calendar in the home directory of every user of /etc/passwd, the lines go to the mail
 # of that user: a script mail in the layer prints who gets what).
 

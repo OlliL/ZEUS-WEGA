@@ -1,4 +1,4 @@
-# The cases of the corpus of tee (compare/tee/corpus.py); the format: host/recon/casefile.py. src = src/cmd/tee.c.
+# The cases of the corpus of tee (compare/tee/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/tee.c.
 
 == stdout-only
 # src: without files: the standard input to the standard output

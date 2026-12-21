@@ -1,4 +1,4 @@
-"""Corpus of comb (host/recon/corpusrun.py): the original /usr/bin/comb against src/cmd/sccs/comb, at its place in the tree
+"""Corpus of comb (host/recon/corpusrun.py): the original /usr/bin/comb against src/common/cmd/sccs/comb, at its place in the tree
 (INSTALLED), on the cases of compare/comb/tests.txt (System III sccs/src/comb.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'comb'
 ORIG = 'usr/bin/comb'
 PROG = 'comb'
-CANDIDATES = {'wega': 'src/cmd/sccs/comb'}
+CANDIDATES = {'wega': 'src/common/cmd/sccs/comb'}
 INSTALLED = True
 TIMEOUT = 120
 

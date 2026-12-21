@@ -1,4 +1,4 @@
-# The cases of the corpus of acctcms (compare/acctcms/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctcms.c:
+# The cases of the corpus of acctcms (compare/acctcms/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/acctcms.c:
 # acctcms [-acjns] [file ...]: the command summary of pacct records (or, -s, of cms records); -a ASCII report.
 
 == ascii

@@ -1,5 +1,5 @@
 # The cases of the corpus of cron (compare/cron/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/cron.M, src = src/cmd/cron.c.
+# comes from: man = src/wega/man/manM/cron.M, src = src/common/cmd/cron.c.
 # The clock of the guest stands at 436003200 (Wed Oct 26 04:00:00 1983, a full hour, second 0): cron's first minute is
 # now, the hourly line is written. The table and the log of a case lie in the layer over the tree (a host line writes
 # them); the step copies the log into the case directory (log). The daemon is killed in the same step by its number

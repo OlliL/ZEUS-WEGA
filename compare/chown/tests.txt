@@ -1,4 +1,4 @@
-# The cases of the corpus of chown (compare/chown/corpus.py); the format: host/recon/casefile.py. src = src/cmd/chown.c.
+# The cases of the corpus of chown (compare/chown/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/chown.c.
 
 == usage
 # src: fewer than two arguments: "usage: chown uid file ...", exit 4

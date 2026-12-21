@@ -2,7 +2,7 @@
 # clock at 600000000. What is installed is the file prog of the case (new), into directories of the case (d1, d2) or of the layer
 # over the tree (usr/bin, usr/lib: the places install searches without -i). After an install the times of the files are set
 # (touch) so that ls -l can be compared; ls -l shows the owner and group the script gave (bin, system). install has no man page in
-# the tree: where an expectation comes from: src = src/cmd/install.sh (a sh script).
+# the tree: where an expectation comes from: src = src/common/cmd/install.sh (a sh script).
 
 == usage
 # src: no argument: the usage line (a function of the script, USAGE), status 2

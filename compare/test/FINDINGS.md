@@ -13,8 +13,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/sh/test.c` | `sys3 usr/src/cmd/sh/test.c` |  |
-| `src/cmd/test.c` | `V7 usr/src/cmd/test.c` | tio (`sysvr2-vax src/cmd/sh/test.c`), ftype (`sysvr2-vax src/cmd/sh/test.c`) |
+| `src/common/cmd/sh/test.c` | `sys3 usr/src/cmd/sh/test.c` |  |
+| `src/common/cmd/test.c` | `V7 usr/src/cmd/test.c` | tio (`sysvr2-vax src/common/cmd/sh/test.c`), ftype (`sysvr2-vax src/common/cmd/sh/test.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

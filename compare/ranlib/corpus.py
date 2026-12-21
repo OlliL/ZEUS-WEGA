@@ -11,7 +11,7 @@ import tree  # noqa: E402
 NAME = 'ranlib'
 ORIG = 'usr/bin/ranlib'
 PROG = 'ranlib'
-CANDIDATES = {'wega': 'src/cmd/ranlib', 'host': 'host/binutils/ranlib'}
+CANDIDATES = {'wega': 'src/common/cmd/ranlib', 'host': 'host/binutils/ranlib'}
 ROOT_FILES = ['bin/ar', 'bin/sh']
 
 

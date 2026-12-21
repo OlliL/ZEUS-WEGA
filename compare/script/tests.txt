@@ -1,5 +1,5 @@
 # The cases of the corpus of script (compare/script/corpus.py); the format: host/recon/casefile.py. Every case has the guest
-# clock at 600000000. Where an expectation comes from: man = src/man/man1/script.1, src = src/cmd/script.c (3BSD with the
+# clock at 600000000. Where an expectation comes from: man = src/wega/man/man1/script.1, src = src/common/cmd/script.c (3BSD with the
 # changes of WEGA: the shell is the last component of the shell of the user in /etc/passwd, found by execlp in PATH, with
 # IGNOREEXIT=1 in its environment; -S names it; no -n, -s and no test of a nested script).
 

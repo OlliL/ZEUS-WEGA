@@ -1,4 +1,4 @@
-"""Corpus of stty (host/recon/corpusrun.py): the original /bin/stty against the build (src/cmd/stty, stty.c of System III with the
+"""Corpus of stty (host/recon/corpusrun.py): the original /bin/stty against the build (src/common/cmd/stty, stty.c of System III with the
 WEGA tables, the shipped cc, libc-v15), on the cases of compare/stty/tests.txt (host/recon/casefile.py), on the console of the
 emulator (machine: console, console keep: the console of the case, what a step sets a later one sees): every mode and speed of
 the tables set and the settings printed (-g), from sane and from raw; no argument, -a, the control characters, a shell
@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'stty'
 ORIG = 'bin/stty'
 PROG = 'stty'
-CANDIDATES = {'wega': 'src/cmd/stty'}
+CANDIDATES = {'wega': 'src/common/cmd/stty'}
 TIMEOUT = 60
 
 

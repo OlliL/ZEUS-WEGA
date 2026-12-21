@@ -1,5 +1,5 @@
 # The cases of the corpus of expand (compare/expand/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = expand(1) of Berkeley (WEGA has no page), src = src/cmd/expand.c (2BSD). The exit status is not compared.
+# comes from: man = expand(1) of Berkeley (WEGA has no page), src = src/common/cmd/expand.c (2BSD). The exit status is not compared.
 
 == default
 # man: tabs to spaces, stops every 8 columns

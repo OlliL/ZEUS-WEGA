@@ -1,5 +1,5 @@
 # The cases of the corpus of mknod (compare/mknod/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/mknod.M, src = src/cmd/mknod.c.
+# comes from: man = src/wega/man/manM/mknod.M, src = src/common/cmd/mknod.c.
 # The nodes are made in the case directory, whose files are compared. Root: machine: user 0 0; another user: user 100 10.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

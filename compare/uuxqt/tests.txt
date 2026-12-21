@@ -1,5 +1,5 @@
 # The cases of the corpus of uuxqt (compare/uuxqt/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/uucp/uuxqt.c: the lock LCK.XQT, every X. file of the spool whose files are there is run, then removed.
+# src/common/cmd/uucp/uuxqt.c: the lock LCK.XQT, every X. file of the spool whose files are there is run, then removed.
 
 == empty
 # src: no X. file: the lock is taken and removed again

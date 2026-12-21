@@ -20,7 +20,7 @@ NAME, ORIG, the source, the built candidate (a file, e.g. `$T/NAME`), the man pa
   `$W/host/z8k-emu/z8k-emu -r $R /usr/bin/pcat /usr/man/man1/NAME.1`).
 - The source: every message, option, exit status (`grep -n 'printf\|exit\|argv' SOURCE`, then the ranges you need).
 
-## compare/NAME/corpus.py (template; CANDIDATES: `src/cmd/NAME` for one file, `src/cmd/NAME/NAME` for a directory)
+## compare/NAME/corpus.py (template; CANDIDATES: `src/common/cmd/NAME` for one file, `src/common/cmd/NAME/NAME` for a directory)
 
 ```python
 """Corpus of NAME (host/recon/corpusrun.py): the original ORIG against the shipped build, on the cases of
@@ -35,7 +35,7 @@ import casefile  # noqa: E402
 NAME = 'NAME'
 ORIG = 'ORIG'
 PROG = 'NAME'
-CANDIDATES = {'wega': 'src/cmd/NAME'}
+CANDIDATES = {'wega': 'src/common/cmd/NAME'}
 TIMEOUT = 60
 
 

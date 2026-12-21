@@ -1,7 +1,7 @@
 # The cases of the corpus of write (compare/write/corpus.py); the format: host/recon/casefile.py. Every case has the guest
 # clock at 600000000. /etc/utmp is made by the case in the layer over the tree (host/tools/mkutmp.py: LINE:NAME), the terminals of
 # the other users are image files (device: ttyN image:tN), the own terminal is the console (machine: console, ttyname
-# /dev/console). Where an expectation comes from: man = /usr/man/man1/write.1, src = src/cmd/write.c.
+# /dev/console). Where an expectation comes from: man = /usr/man/man1/write.1, src = src/common/cmd/write.c.
 
 == message
 # man: write copies what is typed to the terminal of the user, after a head "Message from NAME TTY..." and three bells;

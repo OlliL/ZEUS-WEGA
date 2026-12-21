@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/gets.c` | `2BSD src/gets.c` |  |
+| `src/common/cmd/gets.c` | `2BSD src/gets.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

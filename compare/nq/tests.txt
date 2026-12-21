@@ -1,5 +1,5 @@
 # The cases of the corpus of nq (compare/nq/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/nq.1;
-# src = src/cmd/queuer/nq.c. The process numbers and the clock are fixed (corpus.py). A case with the active configuration
+# src = src/common/cmd/queuer/nq.c. The process numbers and the clock are fixed (corpus.py). A case with the active configuration
 # file starts /etc/dqueuer (the original; the runner ends the daemon after the last step); the
 # queues of /usr/spool/queuer/config: lpr (device 1), text (device 1). The requests are shown by the original xq. The user
 # is doc (5, group 0), games (4, group 1) or the super-user (0).

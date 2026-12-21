@@ -2,7 +2,7 @@
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "cc",
  "binary": "/bin/bd",
- "note": "a WEGA program without a System III source, written from the disassembly; not stripped; byte-identical with the shipped cc (-O) and /lib/libc.a, the name of the object in the symbol table (cc.818.o, the PID of the cc of the original) patched by dd in src/cmd/Makefile.",
+ "note": "a WEGA program without a System III source, written from the disassembly; not stripped; byte-identical with the shipped cc (-O) and /lib/libc.a, the name of the object in the symbol table (cc.818.o, the PID of the cc of the original) patched by dd in src/common/cmd/Makefile.",
  "functions": {
   "start": {
    "file": "crt0",

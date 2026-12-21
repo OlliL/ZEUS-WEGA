@@ -1,5 +1,5 @@
 # The cases of the corpus of mount (compare/mount/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/mount.M, src = src/cmd/mount.c.
+# comes from: man = src/wega/man/manM/mount.M, src = src/common/cmd/mount.c.
 # mount reads /etc/mnttab (a copy in the layer: ROOT_COPY), mounts the device and writes its entry into the first free
 # slot, then the table up to its last used entry. The table in the layer is compared. The clock of the guest stands still
 # (machine: time). The file system: the image z.img (host/tools/wegafs.py) as md4; its name s_fname at byte 940.

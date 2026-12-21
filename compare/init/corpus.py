@@ -1,4 +1,4 @@
-"""Corpus of init (host/recon/corpusrun.py): the original /etc/init against the build (src/cmd/init.c: System III init.c
+"""Corpus of init (host/recon/corpusrun.py): the original /etc/init against the build (src/common/cmd/init.c: System III init.c
 as WEGA changed it, with ttytype.c and the termcap of libtermlib, ccv1, libc-v16.a), on the cases of compare/init/tests.txt (host/recon/casefile.py): init as an
 ordinary process (a new state for the running one) and as process 1: states, rc, the lines of /etc/inittab, the shells on the console."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'init'
 ORIG = 'etc/init'
 PROG = 'init'
-CANDIDATES = {'wega': 'src/cmd/init'}
+CANDIDATES = {'wega': 'src/common/cmd/init'}
 INSTALLED = True
 ROOT_WRITES = ['etc/inittab', 'bin/sh']
 TIMEOUT = 60

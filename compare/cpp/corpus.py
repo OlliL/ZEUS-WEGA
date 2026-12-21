@@ -1,4 +1,4 @@
-"""Corpus of cpp (host/recon/corpusrun.py): every C source of src/cmd and src/lib (with the other files of its directory),
+"""Corpus of cpp (host/recon/corpusrun.py): every C source of src/common/cmd and src/common/lib (with the other files of its directory),
 `cpp -I. NAME t.i`; the original against the shipped build and the host build. The settings of the reconstruction tools
 stay in progcfg.py."""
 import os
@@ -11,7 +11,7 @@ import corpusc  # noqa: E402
 NAME = 'cpp'
 ORIG = 'lib/cpp'
 PROG = 'cpp'
-CANDIDATES = {'wega': 'src/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
 ROOT_FILES = ['usr/include']
 TIMEOUT = 20
 
@@ -30,7 +30,7 @@ def normalize(what, data):
 
 
 # expectations on chosen cases (the original really preprocesses them)
-EXPECT = {'src/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file t.i contains abs(arg)\n'}
+EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file t.i contains abs(arg)\n'}
 
 
 def generate(g):

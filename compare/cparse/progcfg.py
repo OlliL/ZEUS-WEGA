@@ -27,7 +27,7 @@ D18 = True
 
 
 def model_prepare(work):
-    """cgram1.c from cgram1.y with the yacc of WEGA, as src/cmd/cc/cparse/Makefile (cgram1.c is a build product, not in git)"""
+    """cgram1.c from cgram1.y with the yacc of WEGA, as src/common/cmd/cc/cparse/Makefile (cgram1.c is a build product, not in git)"""
     import subprocess
     root = paths.WEGA_ROOT
     emu = os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')
@@ -39,7 +39,7 @@ def model_link(work, objs):
     """the link of d12model.py: crt0.o (make crt0.o), our modules, the libc of the program, like `make cparse`"""
     import os
     here = os.path.dirname(os.path.abspath(__file__))
-    cp = os.path.normpath(os.path.join(here, '..', '..', 'src', 'cmd', 'cc', 'cparse'))
+    cp = os.path.normpath(os.path.join(here, '..', '..', 'src', 'common', 'cmd', 'cc', 'cparse'))
     crt = os.path.join(cp, 'crt0.o')
     hostld = os.path.normpath(os.path.join(cp, '..', '..', '..', '..', 'host', 'ld', 'ld'))
     libc = [os.path.join(cp, '..', '..', '..', 'lib', 'libc-v7.a')]

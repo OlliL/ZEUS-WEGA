@@ -1,4 +1,4 @@
-"""Corpus of mkdir (host/recon/corpusrun.py): the original /bin/mkdir against the build (src/cmd/mkdir, mkdir.c of System III
+"""Corpus of mkdir (host/recon/corpusrun.py): the original /bin/mkdir against the build (src/common/cmd/mkdir, mkdir.c of System III
 with the WEGA sccsid, ccv0 (the address form of OLD_D5S), libc-v1.a), at its place in the tree (INSTALLED: set-user-id root as the original),
 on the cases of compare/mkdir/tests.txt (host/recon/casefile.py): directories with and without a path, several, the
 messages of the source (arg count, cannot access, cannot make directory), as root and as a user (the owner model of
@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'mkdir'
 ORIG = 'bin/mkdir'
 PROG = 'mkdir'
-CANDIDATES = {'wega': 'src/cmd/mkdir'}
+CANDIDATES = {'wega': 'src/common/cmd/mkdir'}
 INSTALLED = True
 TIMEOUT = 60
 

@@ -13,7 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | valid | 0x0198 | WEGA (acctcon1.c 1.4): ' ' and '.' count as characters of a name, only '\0' ends it (System III: ' ' ends it too). |
-| pnpsplit | 0x0778 | WEGA pnpsplit of 03/83 (src/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form. |
+| pnpsplit | 0x0778 | WEGA pnpsplit of 03/83 (src/common/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form. |
 
 ## Differences from the base
 
@@ -21,13 +21,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/acct/acctcon1.c` | `sys3 usr/src/cmd/acct/acctcon1.c` |  |
-| `src/cmd/acct/lib/copyn.c` | `sys3 usr/src/cmd/acct/lib/copyn.c` |  |
-| `src/cmd/acct/lib/lintodev.c` | `sys3 usr/src/cmd/acct/lib/lintodev.c` |  |
-| `src/cmd/acct/lib/namtouid.c` | `sys3 usr/src/cmd/acct/lib/namtouid.c` |  |
-| `src/cmd/acct/lib/pnpsplit2.c` | `sys3 usr/src/cmd/acct/lib/pnpsplit.c` |  |
-| `src/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
-| `src/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
+| `src/common/cmd/acct/acctcon1.c` | `sys3 usr/src/cmd/acct/acctcon1.c` |  |
+| `src/common/cmd/acct/lib/copyn.c` | `sys3 usr/src/cmd/acct/lib/copyn.c` |  |
+| `src/common/cmd/acct/lib/lintodev.c` | `sys3 usr/src/cmd/acct/lib/lintodev.c` |  |
+| `src/common/cmd/acct/lib/namtouid.c` | `sys3 usr/src/cmd/acct/lib/namtouid.c` |  |
+| `src/common/cmd/acct/lib/pnpsplit2.c` | `sys3 usr/src/cmd/acct/lib/pnpsplit.c` |  |
+| `src/common/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
+| `src/common/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

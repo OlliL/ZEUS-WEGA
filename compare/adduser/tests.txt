@@ -2,7 +2,7 @@
 # clock at 600000000 and the console as terminal. The standard input holds the answers of the operator (read by gets) and at the end the
 # password twice (read by passwd; it must have 6 characters). /etc/passwd, /etc/group, /etc/whois are copies in the layer; home
 # directories are made in usr/home of the layer, the mail files in usr/spool/mail. The salt of the password is made of the process
-# number and the time: both are fixed. adduser has no man page in the tree: src = src/cmd/adduser.sh (a csh script).
+# number and the time: both are fixed. adduser has no man page in the tree: src = src/common/cmd/adduser.sh (a csh script).
 
 == add
 # src: a new user: the next free uid (below 20 the loop takes the first free number above the ones in use), the group number of the

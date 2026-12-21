@@ -1,4 +1,4 @@
-"""Corpus of spellprog (host/recon/corpusrun.py): the original /usr/lib/spell against the build (src/cmd/spell/spell.c: V7's
+"""Corpus of spellprog (host/recon/corpusrun.py): the original /usr/lib/spell against the build (src/common/cmd/spell/spell.c: V7's
 spell.c, ccv0, libc-v1), on the cases of compare/spell/tests.txt (host/recon/casefile.py): the words on stdin, the hash
 tables of the WEGA root (/usr/dict/hlista, hlistb, hstop), the flags -v, -x, -b and a table that does not load."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'spellprog'
 ORIG = 'usr/lib/spell'
 PROG = 'spell'
-CANDIDATES = {'wega': 'src/cmd/spell/spellprog'}
+CANDIDATES = {'wega': 'src/common/cmd/spell/spellprog'}
 TIMEOUT = 30
 
 

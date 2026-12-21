@@ -1,4 +1,4 @@
-# pr: man = pr.1, src = src/cmd/pr.c. Cases use -t (no header: the date is not reproducible) except one with touch -d.
+# pr: man = pr.1, src = src/common/cmd/pr.c. Cases use -t (no header: the date is not reproducible) except one with touch -d.
 == plain
 # man: default one column
 line1

@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'dc'
 ORIG = 'bin/dc'
 PROG = 'dc'
-CANDIDATES = {'wega': 'src/cmd/dc/dc'}
+CANDIDATES = {'wega': 'src/common/cmd/dc/dc'}
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30	# two-points loops for ever (a bug of the original): it ends here
 

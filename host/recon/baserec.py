@@ -67,9 +67,9 @@ def programs(find, f, own):
             m = re.search(r"^SRCDIR\s*=\s*'([^']*)'", open(c).read(), re.M) if os.path.exists(c) else None
             SRCDIR[p] = os.path.normpath(m.group(1)) if m else None
         sd = SRCDIR[p]
-        if sd and sd != 'src/cmd' and not os.path.normpath(f).startswith(sd + '/'):
+        if sd and sd != 'src/common/cmd' and not os.path.normpath(f).startswith(sd + '/'):
             continue
-        if os.path.dirname(f) != 'src/cmd' and os.path.exists(os.path.join(paths.REPO, 'src', 'cmd', p + '.c')):
+        if os.path.dirname(f) != 'src/common/cmd' and os.path.exists(os.path.join(paths.REPO, 'src', 'common', 'cmd', p + '.c')):
             continue        # sh/test.c is not the program test
         fs = d['functions']
         has = [k for k in own if k in fs and os.path.basename(fs[k].get('file') or name) == name]
@@ -118,8 +118,8 @@ def groups(write):
         by = {}
         for x in fs:
             f, fn = x.rsplit(' ', 1)
-            path = f if f.startswith('src/') else 'src/cmd/' + f
-            by.setdefault(drivers(path) or '?', []).append('%s %s' % (re.sub(r'^(src/lib/|src/)', '', f), fn))
+            path = f if f.startswith('src/') else 'src/common/cmd/' + f
+            by.setdefault(drivers(path) or '?', []).append('%s %s' % (re.sub(r'^(src/common/lib/|src/)', '', f), fn))
         res.append((len(fs), g, by))
         for d, v in by.items():
             total[d] = total.get(d, 0) + len(v)
@@ -155,12 +155,12 @@ def check(args):
             continue
         stem, up = os.path.splitext(os.path.basename(f))[0], os.path.basename(os.path.dirname(f))
         progs = programs(find, f, list(fs)) or [p for p in (stem, up) if p in find]
-        if f.startswith(('src/lib/', 'src/uts/')):
+        if f.startswith(('src/common/lib/', 'src/wega/uts/')):
             if basetry_genuine().match(f):
                 n['developers'] = n.get('developers', 0) + len(fs)
                 continue
-            progs = [p for p in (f.split('/')[2], 'uts') if p in find and f.startswith('src/uts/') == (p == 'uts')]
-        if stem in progs and os.path.dirname(f) == 'src/cmd':
+            progs = [p for p in (f.split('/')[2], 'uts') if p in find and f.startswith('src/wega/uts/') == (p == 'uts')]
+        if stem in progs and os.path.dirname(f) == 'src/common/cmd':
             progs = [stem]
         for fn, tk in fs.items():
             tree, path = b.get('other', {}).get(fn, b['base']).split(' ', 1)
@@ -183,7 +183,7 @@ def check(args):
                 sus = {x['group'] for x in dev if x['verdict'] == 'suspect'}
                 n['wega'] += not sus
                 for g in sus:
-                    group.setdefault(g, []).append('%s %s' % (f.replace('src/cmd/', ''), fn))
+                    group.setdefault(g, []).append('%s %s' % (f.replace('src/common/cmd/', ''), fn))
     print('%s; %d functions without a right entry' % (', '.join('%s %d' % x for x in n.items()), odd))
     for g, fs in sorted(group.items(), key=lambda x: -len(x[1])):
         print('  %-16s %3d  %s' % (g, len(fs), ', '.join(fs)))
@@ -245,7 +245,7 @@ def main():
                 if 'SHIPPED' not in ' '.join(tokens(f).get(fn, [])):
                     left[fn] = 1
         own = [k for k in rep['equal'] + list(left) if k[0] != '(']
-        area = f.split('/')[2] if f.startswith('src/lib/') else 'uts' if f.startswith('src/uts/') else None
+        area = f.split('/')[2] if f.startswith('src/common/lib/') else 'uts' if f.startswith('src/wega/uts/') else None
         if area and area not in find and rep.get('base'):
             j = os.path.join(COMP, area, 'findings.json')
             d = json.load(open(j)) if os.path.exists(j) else {'schema': 'functions: name -> file, status; only those that differ from the base (increment 171).',
@@ -255,7 +255,7 @@ def main():
         progs = programs(find, f, own)
         if area:
             progs = [area]
-        if len(progs) > 1 and stem in progs and os.path.dirname(f) == 'src/cmd':
+        if len(progs) > 1 and stem in progs and os.path.dirname(f) == 'src/common/cmd':
             progs = [stem]
         if not progs and stem in find:
             progs = [stem]

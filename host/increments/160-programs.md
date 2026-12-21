@@ -21,7 +21,7 @@ Everything below is meant without what belongs to PLZ (increment 170).
 ## Read first
 
 - `host/HOWTO_reconstruct.md`, the agents of 140.
-- `src/COVERAGE.md`, `host/OLDCC_DATES.md`.
+- `host/COVERAGE.md`, `host/OLDCC_DATES.md`.
 
 ## Known
 
@@ -38,13 +38,13 @@ Everything below is meant without what belongs to PLZ (increment 170).
    to exact with its corpus, in this order (smallest step first; mkstr before ex: the ex build uses it, both are of the
    old compiler, crt0 stamp 3.1 of 10-11/1982):
    1. done 2026-11-22: `/bin/fse` exact, corpus compare/fse (76 cases, all identical), COVERAGE exact.
-   2. partial 2026-11-22: `/usr/bin/mkstr` (src/cmd/mkstr.c 1.1 11/01/82): ccv0 + `-I../head/oldv7`, crt0 kind stamp1,
+   2. partial 2026-11-22: `/usr/bin/mkstr` (src/common/cmd/mkstr.c 1.1 11/01/82): ccv0 + `-I../head/oldv7`, crt0 kind stamp1,
       libc-v11.a; 2 bytes of code left (one parameter reload in main, the compiler: phase A stops; findings.json). Not built in.
-   3. partial 2026-11-22: `/bin/ex` (src/cmd/ex, crt0 3.1 10/28/82, E711): sample ex_addr, ex_put, ex_subr: ccv0 nearest
+   3. partial 2026-11-22: `/bin/ex` (src/common/cmd/ex, crt0 3.1 10/28/82, E711): sample ex_addr, ex_put, ex_subr: ccv0 nearest
       (53 of 100 functions exact; ccv0p 46, ccv1/ccv1r/ccv1q/cc 12..16 of 91); the rest: `@r15` for offset 0 (v0 writes
-      `0(r15)`, OLD_D18) and calr to other files; a compiler question, phase A stops. For a build later: the termlib of ex is src/lib/oldtermlib (libtermlib-v1.a, ccv0, exact), xstr in
+      `0(r15)`, OLD_D18) and calr to other files; a compiler question, phase A stops. For a build later: the termlib of ex is src/common/lib/oldtermlib (libtermlib-v1.a, ccv0, exact), xstr in
       tmp/plexus/cmd/plx/xstr.c (/usr/bin/xstr has no source in src yet), setjmp.h is missing (WEGA has setret.h).
-      2026-11-23: built in the tree (src/cmd/ex), own code by ccv0a (v0a: v0 with OLD_D3AW, host/OLDCC.md): 339 of 391
+      2026-11-23: built in the tree (src/common/cmd/ex), own code by ccv0a (v0a: v0 with OLD_D3AW, host/OLDCC.md): 339 of 391
       functions exact; the rest phase B (compare/ex/findings.json).
    4. (owner 2026-11-22) then the programs of /bin (then the others) whose status is `sys3`: phase A each; exact: build,
       corpus, checkall, commit; not exact: stays partial, the next one.
@@ -74,8 +74,8 @@ PLZ programs and `as`: 170.
 - 2026-11-19: /lib/gopt, lpind2.c started (16 of 23 functions, 5:5534..5:6eda incl. delindvar, chklpdefs, chkfamindvar with its case block 5:6d40; masked: qmove, moveindquad, copyopndstmp; the others differ in cause 2 `and r6` after lda, popt block order, tail merging). Findings: struct parameters of ceval go on the stack (6 bytes, struct qa); a function without return keeps rr2 as its result (moveindquad, alloclpdef); chained assignments `prev = a0e0 = x` give the order of the stores; the original keeps the first copy of a merged tail, sccvc the last; `fnc.py` masks the word immediates of cp (check thresholds against the listing).
 - 2026-11-19: /lib/gopt, reg2.c complete (5:6eda..5:9b3c; 37 functions, masked 29; the first 21: the optimizer driver `optimize`, the loop call flags, the register allocation: `assignreg`, `include`, `buildgraph` (interference graph as bit matrix a110, node list a11e), `colorgraph` (stack coloring), `pickcolor`, `rmnode`, `addreg`/`addrestore`/`addsave`; masked 16 of 21). Findings: struct qa arguments (6 bytes) are copied to the stack like in ceval; the first pointer goes to rr4 when an int took r7 (insertquad(op, a, b, c, where): a rr4, b rr2, c and where on the stack); the original reads `a[x] = a[x] | (1 << n)` (not `|=`); a11a (10-byte nodes) is indexed as `(char *)a11a + (i*10+off)`; testbit/clrbit argument order differs between callers (row, col).
 - 2026-11-19: /lib/gopt, alias2b.c (isebbend, nullfn, masked OK): all C modules of gopt are written; left are the libc members (5:9bc0.., 4:f5fe..) and the link.
-- 2026-11-19: /lib/gopt libc part: built by `sccvc -O -DSEG` from the slibc sources with the old stdio.h (`char *_ptr`, src/head/oldv7), not by the shipped scc; 13 members exact at instruction level, 8 near (older source revision), the rest (doprnt, printf, malloc, perror, atoi, mktemp, strncpy, strcmp, fltioc ...) far. Tools: host/tools/seglibfit.py (one source against an address), seglibscan.py (all sources against the libc part). Next: member boundaries, 0_3.c sources, slibc-v12.a, link.
-- 2026-11-19: /lib/gopt libc: host/tools/oldslibc_gopt.py cuts 14 members as NAME/0_3.s (all equal to the original text and data, relocated words masked); `make ../slibc-v12.a` in src/lib/oldslibc builds the library (45 members). Found: 4:f5fe..4:fc3a is not libc but beta2.c (the betatbl module), still to be written; the libc of seg 4 starts at 4:fc3a (fseek).
+- 2026-11-19: /lib/gopt libc part: built by `sccvc -O -DSEG` from the slibc sources with the old stdio.h (`char *_ptr`, src/common/head/oldv7), not by the shipped scc; 13 members exact at instruction level, 8 near (older source revision), the rest (doprnt, printf, malloc, perror, atoi, mktemp, strncpy, strcmp, fltioc ...) far. Tools: host/tools/seglibfit.py (one source against an address), seglibscan.py (all sources against the libc part). Next: member boundaries, 0_3.c sources, slibc-v12.a, link.
+- 2026-11-19: /lib/gopt libc: host/tools/oldslibc_gopt.py cuts 14 members as NAME/0_3.s (all equal to the original text and data, relocated words masked); `make ../slibc-v12.a` in src/common/lib/oldslibc builds the library (45 members). Found: 4:f5fe..4:fc3a is not libc but beta2.c (the betatbl module), still to be written; the libc of seg 4 starts at 4:fc3a (fseek).
 
 - 2026-11-19 gopt: beta2.c written (betainit DIFF 2, eqopnd DIFF 7, the other four OK); findings lost by an earlier rename (live2 sameopnd, flow2 prgraph) restored, the new functions named eqopnd and prcgraph. `make gopt` compiles every module with slibc-v12.a; the link needs the data definitions of the 228 globals (next). Owner idea: align the code with the pcc mip sources after the byte identity (listed in HANDOFF).
 - 2026-11-19 gopt LINKS: dataname.py (data address of every global from the code), gdata.c/gdata7.c (generated definitions), aliases of globals unified, srcorder.py (functions in the order of the original, forward declarations), dconstlook written (4:1c88 OK), fnc.py accepts notes 'tail of NAME (...)'. bss exact (42496), code 64768+51200 against 65534+50432, data 30464 against 31232. Open: stack segment flags (-Ms63 vs original), libc placement, seg 7 data, the 107 named DIFFs (segcmp.py -m).
@@ -96,7 +96,7 @@ PLZ programs and `as`: 170.
 - 2026-11-20 gopt: eqopnd by a source form (nested if instead of &&); 267 of 322 OK.
 - 2026-11-20 gopt: OLD_D2FA refined (only names matched alone; || at the top): linkreachdefs, asgfold; 269 of 322 OK.
 - 2026-11-20 gopt: vc `OLD_D2PP` (a parameter word given back for a lighter pair): setlbit, clrlbit; 271 of 322 OK.
-- 2026-11-20 gopt stack segment: the shipped sld cannot give the header of /lib/gopt (no stack table entry, _stkseg 63, relflg 1): `_stkseg = maxseg` without an entry needs stksegn -3, i.e. at most one -M option (middle() in src/cmd/sld/ldm.c); -Ms63 adds an entry (alloc_resv of res 3000), -z gives 127 and 0x21. Owner's decision: an old sld. sldo = sld with ldm.c -DOLD_SLDS (an empty -Ms stack segment gets no table entry), `make old`/`oldinstall` in src/cmd/sld, OLDROOT/bin/sldo by stage2, wrapper by host/tools/wbin.sh; sld itself stays byte-identical. gopt links by sldo: 4 table entries (4 5 7 8), flag 1, _stkseg 63 as the original.
+- 2026-11-20 gopt stack segment: the shipped sld cannot give the header of /lib/gopt (no stack table entry, _stkseg 63, relflg 1): `_stkseg = maxseg` without an entry needs stksegn -3, i.e. at most one -M option (middle() in src/common/cmd/sld/ldm.c); -Ms63 adds an entry (alloc_resv of res 3000), -z gives 127 and 0x21. Owner's decision: an old sld. sldo = sld with ldm.c -DOLD_SLDS (an empty -Ms stack segment gets no table entry), `make old`/`oldinstall` in src/common/cmd/sld, OLDROOT/bin/sldo by stage2, wrapper by host/tools/wbin.sh; sld itself stays byte-identical. gopt links by sldo: 4 table entries (4 5 7 8), flag 1, _stkseg 63 as the original.
 - 2026-11-20 gopt data (step 3): init2 s4d98, vc scparse `OLD_D12R` (struct return area in the data: ebbo2 constfold), checkops and notlive string order by source forms; datastr: only the almap strings differ in order.
 - 2026-11-20 gopt data: slibc-v12 members assembled by sccvc (.addr for the pointers of the cut .s, v12/data.o by sccvc: bit 31 as the original); OLD_D12R writes the area behind the function; source forms: operand's opnd and mkleaf's ftot/fflag are function statics, pend first in wrtil2. host/recon/datadiff.py: the data differs only in the almap strings and one bss address in _iob (code addresses masked).
 - 2026-11-20 gopt bss: the start-up code stores environ at <<8>>%0000; the original reserves 8:0000..0003 for it, ours had its first bss variables there (all of bss 4 bytes low, _iob's buffer pointers off by 4): gdata.c `char environ[4]` first. Data: only the almap strings differ now (datadiff.py).
@@ -147,7 +147,7 @@ PLZ programs and `as`: 170.
 - 2026-11-21 gopt: setsymtable exact by the source form `tq.a.w4 = (t = betatbl[..].x1, t)` (no compiler change); 321 of 321.
 - 2026-11-21 gopt data: setsym string order by `default: goto bad;` (cerror block behind the switch, code unchanged); the data differs only in the almap strings (spopt codemove: the done block behind zero instead of neg).
 - 2026-11-21 gopt data byte-equal: almap with the done block behind the switch and vc spopt OLD_D51 (e) (codemove leaves the block for a later jump behind an unconditional jump); 321 of 321. Left: the link (segment sizes, libc placement, start-up code).
-- 2026-11-21 /lib/gopt byte-identical: the link (library start-up code /lib/scrt0.o, fseek ftell rdwr fopen getw in segment 4), about 50 functions corrected after the strict compare of the linked file (host/recon/framemap.py), vc OLD_D14T (initopts); gopt built and installed by src/cmd.
+- 2026-11-21 /lib/gopt byte-identical: the link (library start-up code /lib/scrt0.o, fseek ftell rdwr fopen getw in segment 4), about 50 functions corrected after the strict compare of the linked file (host/recon/framemap.py), vc OLD_D14T (initopts); gopt built and installed by src/common/cmd.
 - 2026-11-22 step 10: vc `OLD_D3PL` gone; the segmented D3PWORD of OLD_D3P has the types of the size of a pointer, D3PCAST one of them a pointer (regs3.c).
 - 2026-11-22 step 10: vc `OLD_D4F` gone, its code is the float part of OLD_D2L (v0; vc is v0p).
 - 2026-11-22 step 10: vc `OLD_D2AV` gone, OLD_D2A asks for INTAREG in all versions, the pair under SEG (match3.c D2APAIR).
@@ -167,10 +167,10 @@ PLZ programs and `as`: 170.
   corpusrun: `file PATH contains` takes the escapes of `output is`; four quirks of fse in KNOWLEDGE.md.
 - 2026-11-22 mkstr: phase A; 7 of 8 functions exact with ccv0 and the oldv7 stdio.h; main differs in one instruction
   (argv from the frame, ccv0 takes r6; 6 source forms), libc calloc the same (taken as 0_1.s). New: crt0.list kind stamp1
-  (mkcrt0.sh), oldlibc perror 0_3, rew 0_1, calloc 0_1, libc-v11.a. fncheck: FNC_OLDV7 found no headers for src/cmd.
+  (mkcrt0.sh), oldlibc perror 0_3, rew 0_1, calloc 0_1, libc-v11.a. fncheck: FNC_OLDV7 found no headers for src/common/cmd.
 - 2026-11-22 ex: sample (3 files, ccv0 -O -DUSG3TTY ..., -D_JBLEN=10 for the missing setjmp.h): see step 3.3; stays partial.
 - 2026-11-22 cat: exact (cat.c of System III + the WEGA sccsid, ccv0 -I../head/oldv7, crt0 stamp1, libc-v11.a with fstat);
-  in src/cmd/Makefile (SIMPLE), corpus compare/cat (21 cases, all identical), COVERAGE exact.
+  in src/common/cmd/Makefile (SIMPLE), corpus compare/cat (21 cases, all identical), COVERAGE exact.
 - 2026-11-22 echo: exact (echo.c of System III with the -n of Berkeley, the WEGA sccsid, no stdio.h: putchar is the libc
   function, new oldlibc putchar 0_1 (ccv0) at the front of libc-v11.a); corpus compare/echo (25 cases), COVERAGE exact.
 - 2026-11-22 cmp: exact (cmp.c of System III + the WEGA sccsid, the shipped cc, -lc); corpus compare/cmp (34 cases); quirk: the
@@ -215,7 +215,7 @@ PLZ programs and `as`: 170.
   (lkdata, unlk) and 1 KB more data: not started.
 - 2026-11-23 checkall c7 failed: the su corpus wrote /usr/adm/sulog into ROOT (the layer takes a new file only in a directory
   that exists in the layer). sulog removed from the tree (/usr/adm of WEGA is empty); every su case makes $Z8K_OVERLAY/usr/adm
-  first. checkall c8 ALL OK; src/COVERAGE.md generated (coverage.py on its install tree): exact 903, partial 14.
+  first. checkall c8 ALL OK; host/COVERAGE.md generated (coverage.py on its install tree): exact 903, partial 14.
 - 2026-11-23 phase B (owner): mkdir, find, mkstr, ex. mkdir exact with the address form of OLD_D5S (first a new switch OLD_D5SA; folded into OLD_D5S on the owner's word; one witness)
   and OLD_D5T moved to v0; corpus compare/mkdir (16, set-user-id root at its place, INSTALLED); quirk: `mkdir d/`.
 - 2026-11-23 find exact (phase B) by source forms only: the label in scomp (an unused label in front of the second if; ~80
@@ -228,27 +228,27 @@ PLZ programs and `as`: 170.
   merged without a cycle): mv, rm, chgrp, chown, sort, touch, uname, strip, su byte-identical with them. libc-v11.a stays: cat
   needs doprnt 0_7, ffltioc 0_1, data 0_1, length 0_3, each older library has another version of one of them.
 - 2026-11-23 host/tools/checkall.sh sets umask 002 (z8k-emu tests/openflags.out expects mode 664; with 022 it failed). checkall
-  ALL OK (124 corpora), src/COVERAGE.md generated: 905 exact, find exact.
+  ALL OK (124 corpora), host/COVERAGE.md generated: 905 exact, find exact.
 - 2026-11-23 bc exact (phase A, source forms only; phase B not needed): bc.y of System III built as :mkcmd does (yacc, y.tab.c ->
   bc.c, ccv0, libc-v1.a with pipe added between pause and read); WEGA's sccsid; bundle rewritten for the register arguments
   (bundle copies a1..a5 to regs[5], xbundle switches to &args at the sixth element); the bss order by a block of the commons at
   the head of bc.y; corpus compare/bc (31; dc of the root through the pipe); quirk: `bc nofile` says (null).
-- 2026-11-23 bcmp exact: a WEGA program (no System III source), src/cmd/bcmp.c written from the disassembly (one function main);
+- 2026-11-23 bcmp exact: a WEGA program (no System III source), src/wega/cmd/bcmp.c written from the disassembly (one function main);
   shipped cc -i -O (E711, not stripped), /lib/libc.a; the byte compare by (c1 &= 0377) != (c2 &= 0377) (load and store back);
   the object name cc.211.o of the symbol table patched by dd as getud, putud; corpus compare/bcmp (11); quirk: a file that is
   part of the other is not reported.
-- 2026-11-23 bd exact: a WEGA program (no System III source), src/cmd/bd.c written from the disassembly (one function main, the
+- 2026-11-23 bd exact: a WEGA program (no System III source), src/wega/cmd/bd.c written from the disassembly (one function main, the
   first draft fitted); shipped cc -O, /lib/libc.a, not stripped; the object name cc.818.o patched by dd; corpus compare/bd (8);
   quirk: the last line writes 0177 and above raw.
 - 2026-11-23 chkwhat exact: a WEGA program of qcv(5), no source in System III (the SCCS sources there are admin, get, delta ...
-  of /usr/bin; chkin, chkout, chkwhat are WEGA's own source control); src/cmd/sccs/chkwhat.c from the disassembly, ccv1,
+  of /usr/bin; chkin, chkout, chkwhat are WEGA's own source control); src/common/cmd/sccs/chkwhat.c from the disassembly, ccv1,
   libc-v4.a; the usage message as an initialised array (the data padding), the string loop as a for with two getc; corpus
   compare/chkwhat (9); quirks: no end at EOF, @@[$] not found, any -x is -w.
 - 2026-11-23 mkstr exact (phase B, source forms only): the label in main, the globals in the order of the original, calloc 0_1
   from C with a label, libc-v11.a with errlst 0_1 (0_2 was a slip of 2026-11-22; cat and echo do not use errlst); built and
   installed (/usr/bin/mkstr), corpus compare/mkstr (13).
 - 2026-11-23 ex (phase B): all 26 modules built in scratch by mkstr, xstr and ccv0. Found a WEGA step between the compiler and
-  cas (src/cmd/ex/shrink.sh, not yet in the Makefile): a jp stub table per module for externals called 3 times or more (order of
+  cas (src/common/cmd/ex/shrink.sh, not yet in the Makefile): a jp stub table per module for externals called 3 times or more (order of
   sort | uniq -c | sort -n) and frame operands at offset 0 written @fp (not the saves of r8..r14). 130 -> 265 of 385 functions
   exact; ex2.13strings byte-identical. Next: the source differences; listchar/normchar kept for later (compare/ex/findings.json).
 - 2026-11-23 ex: the options of the WEGA build measured (compare/ex/findings.json): vi.mk's without USG3TTY, plus OPENCODE,
@@ -272,7 +272,7 @@ PLZ programs and `as`: 170.
 
 - 2026-11-24 make (phase A, partial): System III make with WEGA's changes (wegarules.c from the 155 strings, the chkout tree
   in get(), goodmagic and symscan in files.c, isreg in intrupt, csh -cf in doshell, _cleanup in exit), shipped cc, /lib/libc.a,
-  -i. Size, data and every function but 13 frames identical (cluster "register slots", phase B; OLDCC.md D1). In src/cmd
+  -i. Size, data and every function but 13 frames identical (cluster "register slots", phase B; OLDCC.md D1). In src/common/cmd
   (SUBDIRS), OPEN of checkall; corpus compare/make (45 cases, identical).
 - 2026-11-24 make exact: the unused frame words as `int unused` (14 functions; yyparse by sed in the Makefile), nc =
   LONGNAME in lookarch; the register slots are collected in host/OLDCC_REGSLOTS.md for a session of their own. Installed.

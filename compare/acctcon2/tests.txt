@@ -1,4 +1,4 @@
-# The cases of the corpus of acctcon2 (compare/acctcon2/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctcon2.c:
+# The cases of the corpus of acctcon2 (compare/acctcon2/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/acctcon2.c:
 # acctcon2: ctmp lines (dev, uid, name, prime, nonprime connect seconds, start) on stdin become tacct records (binary) on stdout.
 
 == records

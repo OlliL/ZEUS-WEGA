@@ -1,4 +1,4 @@
-"""Corpus of lorder (host/recon/corpusrun.py): the original script /usr/bin/lorder against src/cmd/lorder.sh, at its place in the tree
+"""Corpus of lorder (host/recon/corpusrun.py): the original script /usr/bin/lorder against src/common/cmd/lorder.sh, at its place in the tree
 (INSTALLED), on the cases of compare/lorder/tests.txt. lorder prints the pairs "file1 file2" of object files (file1 uses a symbol defined in file2) for ar/ld (nm -g, sed, sort, join)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'lorder'
 ORIG = 'usr/bin/lorder'
 PROG = 'lorder'
-CANDIDATES = {'wega': 'src/cmd/lorder.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/lorder.sh'}
 INSTALLED = True
 TIMEOUT = 120
 

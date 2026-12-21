@@ -1,7 +1,7 @@
 # The cases of the corpus of chkdiff (compare/chkdiff/corpus.py); the format: host/recon/casefile.py. Every case runs as root
 # with the clock at 600000000. The versions are made by the original /bin/chkin and /bin/chkout: f has version 1.1 (one, two,
 # three), 1.2 (one, TWO, three, four) and the working file is 1.2 plus a line five. Where an expectation comes from: man =
-# /usr/man/man1/chkdiff.1, src = src/cmd/chkdiff.sh (a csh script, run by /bin/csh as its first byte is #).
+# /usr/man/man1/chkdiff.1, src = src/common/cmd/chkdiff.sh (a csh script, run by /bin/csh as its first byte is #).
 
 == last
 # man: without options the source file is compared with the last version in the control file f+: the line five is new

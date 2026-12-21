@@ -1,5 +1,5 @@
 # The cases of the corpus of expr (compare/expr/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/expr.1, src = src/cmd/expr.y (V7 expr.y with the %union and the fixes of WEGA). Exit 0
+# comes from: man = src/wega/man/man1/expr.1, src = src/common/cmd/expr.y (V7 expr.y with the %union and the fixes of WEGA). Exit 0
 # for a result other than 0 and the empty string, 1 for these, 2 for an error (the message on stderr, no "expr:").
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

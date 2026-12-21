@@ -1,4 +1,4 @@
-"""Corpus of fwtmp (host/recon/corpusrun.py): the original /usr/lib/acct/fwtmp against the build (src/cmd/acct/fwtmp.c:
+"""Corpus of fwtmp (host/recon/corpusrun.py): the original /usr/lib/acct/fwtmp against the build (src/common/cmd/acct/fwtmp.c:
 System III's with the WEGA sccsid, ccv1r, libc-v10), on the cases of compare/fwtmp/tests.txt (host/recon/casefile.py):
 fwtmp [-ic]: utmp records binary to text (default), text to binary (-ic), text to text (-i)."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'fwtmp'
 ORIG = 'usr/lib/acct/fwtmp'
 PROG = 'fwtmp'
-CANDIDATES = {'wega': 'src/cmd/acct/fwtmp'}
+CANDIDATES = {'wega': 'src/common/cmd/acct/fwtmp'}
 TIMEOUT = 30
 
 

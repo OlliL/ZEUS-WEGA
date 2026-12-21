@@ -1,5 +1,5 @@
 # The cases of the corpus of paste (compare/paste/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/paste.1, src = src/cmd/paste.c. The exit status is not compared (RC_UNDEFINED: main
+# comes from: man = src/wega/man/man1/paste.1, src = src/common/cmd/paste.c. The exit status is not compared (RC_UNDEFINED: main
 # ends without exit; diag exits 1, the messages are compared).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

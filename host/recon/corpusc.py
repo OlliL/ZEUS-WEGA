@@ -1,6 +1,6 @@
 """corpusc.py - the inputs of the corpus tests of the compiler passes (the CORPUS_* functions of a progcfg.py).
 
-The inputs are the C sources of src/cmd and src/lib (the files known to git; in a copy without git every .c outside the
+The inputs are the C sources of src/common/cmd and src/common/lib (the files known to git; in a copy without git every .c outside the
 build, old and tools directories). The input of a pass is made from a source by the original earlier passes:
   prepare_cpp(src, work)            the source and the headers of its directory; returns the source's name (cpp)
   prepare_i(src, work)              t.i, the original /lib/cpp on it (cparse, scparse); returns 't'
@@ -46,22 +46,22 @@ def tree_files(d):
 
 # sources the compiler corpora leave out (owner 2026-11-18), with the reason
 EXCLUDE = {
-    'src/lib/libu8000/disasm.c': 'scc -O of the original does not end; the original spopt stops with "C2: can\'t find 2,_word" '
+    'src/common/lib/libu8000/disasm.c': 'scc -O of the original does not end; the original spopt stops with "C2: can\'t find 2,_word" '
                                  '(the member is built without -O)',
-    'src/cmd/fse/fsetermcap.c': 'no compile unit: a fragment of a function body, included by fsemain.c (alone the original '
+    'src/wega/cmd/fse/fsetermcap.c': 'no compile unit: a fragment of a function body, included by fsemain.c (alone the original '
                                 'cparse stops with errors; the rebuilt one differs in its error recovery: host segmentation '
                                 'violation, wega an extra "illegal initialization")',
 }
 
 
 def c_sources():
-    """the C sources of src/cmd and src/lib, sorted, without EXCLUDE"""
+    """the C sources of src/common/cmd and src/common/lib, sorted, without EXCLUDE"""
     fs = None
     if tree_files(os.path.join(REPO, 'src')) is not None:
-        fs = [os.path.join(REPO, f) for t in ('src/cmd', 'src/lib') for f in tree_files(os.path.join(REPO, t)) or [] if f.endswith('.c')]
+        fs = [os.path.join(REPO, f) for t in ('src/common/cmd', 'src/common/lib') for f in tree_files(os.path.join(REPO, t)) or [] if f.endswith('.c')]
     if fs is None:
         fs = []
-        for top in ('src/cmd', 'src/lib'):
+        for top in ('src/common/cmd', 'src/common/lib'):
             for d, dirs, names in os.walk(os.path.join(REPO, top)):
                 dirs[:] = [x for x in dirs if x not in ('build', 'old')]
                 fs += [os.path.join(d, f) for f in names if f.endswith('.c')]

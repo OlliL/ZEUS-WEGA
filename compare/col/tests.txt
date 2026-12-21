@@ -1,6 +1,6 @@
 # The cases of the corpus of col (compare/col/corpus.py); the format: host/recon/casefile.py. col reads the standard
 # input (the default step is col with t.in as its input: every case has "stdin: t.in"). Where an expectation comes from:
-# man = /usr/man/man1/col.1, src = src/cmd/col.c. The exit status is not compared (RC_UNDEFINED).
+# man = /usr/man/man1/col.1, src = src/common/cmd/col.c. The exit status is not compared (RC_UNDEFINED).
 
 == plain
 # man: text without motions passes

@@ -12,10 +12,10 @@ The log of a build (--log DIR): DIR/build.log and DIR/store of host/tools/wlog.p
   ln -s /tmp/wega_check.mx/install DIR/install
 
 Nothing is listed by hand; every list is computed at each run:
-  - the versions: the drivers of src/cmd/cc (`make -n -B -w all old`: the build directories and their -D, the installed names
+  - the versions: the drivers of src/common/cmd/cc (`make -n -B -w all old`: the build directories and their -D, the installed names
     of `install`/`oldinstall`); the pass paths each driver runs (cpp, cparse, gopt, codgen, popt, cas) from cc.c,
     evaluated with the -D of that driver;
-  - the pass builds: every Makefile below src/cmd whose install rules write one of those paths; its compile lines
+  - the pass builds: every Makefile below src/common/cmd whose install rules write one of those paths; its compile lines
     (`make -n -B -w install oldinstall`, vkinstall) give the sources, -D, -U and -I of each build directory;
   - the switches of a pass build: every OLD_* defined while its sources are read with those -D (the conditions evaluated
     as the old cpp does: its predefined names measured on the original /lib/cpp); where one comes from (-D of the rule,

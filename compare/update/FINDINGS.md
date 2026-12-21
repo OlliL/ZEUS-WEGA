@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/update.c` | `V7 usr/src/cmd/update.c` |  |
+| `src/common/cmd/update.c` | `V7 usr/src/cmd/update.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -1,4 +1,4 @@
-"""Corpus of whereis (host/recon/corpusrun.py): the original /bin/whereis against the build (src/cmd/whereis.c: 2.9BSD as WEGA changed it,
+"""Corpus of whereis (host/recon/corpusrun.py): the original /bin/whereis against the build (src/common/cmd/whereis.c: 2.9BSD as WEGA changed it,
 ccv0, libc-v1.a), on the cases of compare/whereis/tests.txt (host/recon/casefile.py): the options, names found in /bin and /usr/man, a missing name."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'whereis'
 ORIG = 'bin/whereis'
 PROG = 'whereis'
-CANDIDATES = {'wega': 'src/cmd/whereis'}
+CANDIDATES = {'wega': 'src/common/cmd/whereis'}
 RC_UNDEFINED = True	# main ends without exit (2.9BSD whereis.c)
 TIMEOUT = 60
 

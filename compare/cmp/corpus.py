@@ -1,4 +1,4 @@
-"""Corpus of cmp (host/recon/corpusrun.py): the original /bin/cmp against the build (src/cmd/cmp, cmp.c of System III with
+"""Corpus of cmp (host/recon/corpusrun.py): the original /bin/cmp against the build (src/common/cmd/cmp, cmp.c of System III with
 the WEGA sccsid, ccvm and libc.a), on the cases of compare/cmp/tests.txt (host/recon/casefile.py): -s, -l,
 the skips (never read: a quirk), "-" for the standard input, every message of the source."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'cmp'
 ORIG = 'bin/cmp'
 PROG = 'cmp'
-CANDIDATES = {'wega': 'src/cmd/cmp'}
+CANDIDATES = {'wega': 'src/common/cmd/cmp'}
 TIMEOUT = 60
 
 

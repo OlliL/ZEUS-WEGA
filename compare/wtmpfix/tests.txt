@@ -1,4 +1,4 @@
-# The cases of the corpus of wtmpfix (compare/wtmpfix/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/wtmpfix.c:
+# The cases of the corpus of wtmpfix (compare/wtmpfix/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/wtmpfix.c:
 # wtmpfix [file ...]: utmp records of the files (or stdin) to stdout, the times before a date change ("|", "{") adjusted; a bad record stops it.
 
 == plain

@@ -16,14 +16,14 @@ Measured at commit 7f6f2e15 on 13 modules (table C).
 
 | Switch | Module | Function | Lines |
 |---|---|---|---|
-| OLD_D65 | src/cmd/queuer/backmgr.o | backmgr | 88 |
-| OLD_D65 | src/cmd/queuer/dqueuer.o | dispatch | 22 |
-| OLD_D65 | src/cmd/queuer/icom.o | setstat | 15 |
-| OLD_D65 | src/cmd/queuer/summary.o | summary | 11 |
-| OLD_D65 | src/cmd/queuer/xq.o | main | 37 |
-| OLD_D65 | src/cmd/queuer/xqmod/icom.o | setstat | 15 |
-| OLD_D65 | src/cmd/queuer/xqmod/summary.o | summary | 11 |
+| OLD_D65 | src/common/cmd/queuer/backmgr.o | backmgr | 88 |
+| OLD_D65 | src/common/cmd/queuer/dqueuer.o | dispatch | 22 |
+| OLD_D65 | src/common/cmd/queuer/icom.o | setstat | 15 |
+| OLD_D65 | src/common/cmd/queuer/summary.o | summary | 11 |
+| OLD_D65 | src/common/cmd/queuer/xq.o | main | 37 |
+| OLD_D65 | src/common/cmd/queuer/xqmod/icom.o | setstat | 15 |
+| OLD_D65 | src/common/cmd/queuer/xqmod/summary.o | summary | 11 |
 
 ## C: the modules of ccvq
 
-`src/cmd/queuer/acfdigest.o`, `src/cmd/queuer/backmgr.o`, `src/cmd/queuer/dqueuer.o`, `src/cmd/queuer/icom.o`, `src/cmd/queuer/misc.o`, `src/cmd/queuer/nq.o`, `src/cmd/queuer/qparse.o`, `src/cmd/queuer/summary.o`, `src/cmd/queuer/xq.o`, `src/cmd/queuer/xqmod/acfdigest.o`, `src/cmd/queuer/xqmod/icom.o`, `src/cmd/queuer/xqmod/misc.o`, `src/cmd/queuer/xqmod/summary.o`
+`src/common/cmd/queuer/acfdigest.o`, `src/common/cmd/queuer/backmgr.o`, `src/common/cmd/queuer/dqueuer.o`, `src/common/cmd/queuer/icom.o`, `src/common/cmd/queuer/misc.o`, `src/common/cmd/queuer/nq.o`, `src/common/cmd/queuer/qparse.o`, `src/common/cmd/queuer/summary.o`, `src/common/cmd/queuer/xq.o`, `src/common/cmd/queuer/xqmod/acfdigest.o`, `src/common/cmd/queuer/xqmod/icom.o`, `src/common/cmd/queuer/xqmod/misc.o`, `src/common/cmd/queuer/xqmod/summary.o`

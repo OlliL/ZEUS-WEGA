@@ -23,7 +23,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/fsck.c` | `V7M src/cmd/fsck.c` | dostate (`sys3 usr/src/cmd/fsck.c`), dolncnt (`sys3 usr/src/cmd/fsck.c`) |
+| `src/common/cmd/fsck.c` | `V7M src/common/cmd/fsck.c` | dostate (`sys3 usr/src/cmd/fsck.c`), dolncnt (`sys3 usr/src/cmd/fsck.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

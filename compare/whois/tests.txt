@@ -1,5 +1,5 @@
 # The cases of the corpus of whois (compare/whois/corpus.py); the format: host/recon/casefile.py. man = whois(1), whois(5)
-# (usr/man), bin = the messages and paths of /usr/bin/whois (no source: src/cmd/whois.c is written from it). The data base of
+# (usr/man), bin = the messages and paths of /usr/bin/whois (no source: src/common/cmd/whois.c is written from it). The data base of
 # most cases: three users; the fields are login name, actual name, office phone, home phone, group, misc.
 
 == usage

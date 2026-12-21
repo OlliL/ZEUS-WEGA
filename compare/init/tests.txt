@@ -1,5 +1,5 @@
 # The cases of the corpus of init (compare/init/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/init.c, man = src/man/manM/init.M. The first cases: init as
+# comes from: src = src/common/cmd/init.c, man = src/wega/man/manM/init.M. The first cases: init as
 # an ordinary process: with an argument it sends the signal of the state to process 1, without one it refuses. The others run it as process 1
 # from a host line (the script boot; host steps count from 0: pids.0 is the directory of its process numbers) and compare its console
 # and the file /log that rc and the lines of inittab write.

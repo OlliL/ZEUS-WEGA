@@ -1,4 +1,4 @@
-"""Corpus of deroff (host/recon/corpusrun.py): the original /usr/bin/deroff against the build (src/cmd/deroff), on the cases of
+"""Corpus of deroff (host/recon/corpusrun.py): the original /usr/bin/deroff against the build (src/common/cmd/deroff), on the cases of
 compare/deroff/tests.txt (host/recon/casefile.py): the man page (deroff.1) and every message and option of the source (System III deroff.c with the WEGA sccsid, ccv0, oldv7, libc-v1)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'deroff'
 ORIG = 'usr/bin/deroff'
 PROG = 'deroff'
-CANDIDATES = {'wega': 'src/cmd/deroff'}
+CANDIDATES = {'wega': 'src/common/cmd/deroff'}
 TIMEOUT = 60
 
 

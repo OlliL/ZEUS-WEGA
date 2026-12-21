@@ -5,13 +5,13 @@
 # proves the repository alone is enough and leaves the working tree alone:
 #   1. make in src: the old compilers with the shipped tools, the libraries, the old compilers again, cmd/, uts/;
 #   2. make install PREFIX=CHECK_TMP/install: every file there against the file of the same name in WEGA with cmp (the
-#      Makefiles strip as the originals are stripped); every file src/COVERAGE.md has as exact or partial must be there
+#      Makefiles strip as the originals are stripped); every file host/COVERAGE.md has as exact or partial must be there
 #      (host/tools/covcheck.py; a file not listed yet is no error); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
 #   3. the corpora of compare/CORPORA (host/tools/corpus.sh, side by side; host/recon/corpusrun.py: the prepared inputs and the
 #      results are kept in the store .corpus of the working tree, by keys of their contents), every candidate: the WEGA program
 #      built by make shipped (the shipped cc, scc and libc; the byte-identical builds are proven by 2) and the host build;
 # -b: only 1 and 2. Prints one line per check, the logs stay in CHECK_TMP; exit status 0 when all pass.
-# A program joins by its install target (src/cmd/Makefile).
+# A program joins by its install target (src/common/cmd/Makefile).
 #
 # Variants (increment 105): CHECK_PATCH=FILE checks the files git knows plus that patch (git diff of the repository, applied
 # with patch -p1), CHECK_PATCH=REF the tree of a git commit (e.g. from "git stash create": the working tree with its changes,
@@ -234,9 +234,9 @@ for f in `cd $I && find . -type f | sed 's|^\./||' | sort`; do
 	if cmp -s $I/$f $r; then same=`expr $same + 1`; else result "$f" fail "python3 host/tools/bincmp.py $r $I/$f"; fi
 done
 result 'install root' ok "$same files identical with WEGA ($I)"
-# what must be there: every file src/COVERAGE.md has as exact or partial (a directory that failed in make install leaves
+# what must be there: every file host/COVERAGE.md has as exact or partial (a directory that failed in make install leaves
 # its files out without an error of make); a file it does not list yet is no error (coverage.py takes it in after the run)
-if python3 $HERE/covcheck.py $T/tree/WEGA/src/COVERAGE.md $I > $T/covcheck.txt; then
+if python3 $HERE/covcheck.py $T/tree/WEGA/host/COVERAGE.md $I > $T/covcheck.txt; then
 	result 'expected files' ok "`tail -1 $T/covcheck.txt | sed 's/^covcheck: //'`"
 else
 	result 'expected files' fail "`grep '^missing' $T/covcheck.txt | head -5 | tr '\n' ' '`(all: $T/covcheck.txt)"
@@ -279,13 +279,13 @@ corpus() {
 		else result "corpus $nm [$cand]" fail "see $2"; fi
 	done < $T/corpus_lines
 }
-# the shipped build (make shipped in src/cmd): every command built from the same sources by the shipped cc (scc) and the
-# libraries of src/lib built the same way (make shipinstall), with -DSHIPPED; a byte-identical binary cannot show anything in
+# the shipped build (make shipped in src/common/cmd): every command built from the same sources by the shipped cc (scc) and the
+# libraries of src/common/lib built the same way (make shipinstall), with -DSHIPPED; a byte-identical binary cannot show anything in
 # a corpus, this build tests the sources.
 # The host programs (compare/NAME/corpus.py, CANDIDATES) are built beside them by the compiler of the host.
 copytree $T/shipped
 stamp '3 copy of the files of git (shipped)'
-C=$T/shipped/WEGA/src/cmd
+C=$T/shipped/WEGA/src/common/cmd
 : > $T/shipped.log
 build() {	# build LABEL DIR make-arguments: the program of the shipped build, with its time
 	l=$1; d=$2; shift 2
@@ -294,15 +294,15 @@ build() {	# build LABEL DIR make-arguments: the program of the shipped build, wi
 	fi
 	stamp "3 shipped build: $l"
 }
-# the libraries of the shipped build: every library of src/lib by the shipped cc, scc and ar with -DSHIPPED (the bugs of
+# the libraries of the shipped build: every library of src/common/lib by the shipped cc, scc and ar with -DSHIPPED (the bugs of
 # the original fixed), installed into a layer over the guest's root (Z8K_OVERLAY: /lib and /usr/lib are those; usr/tmp of
 # the layer takes what lint1 leaves there)
 rm -rf $T/shiplayer && mkdir -p $T/shiplayer/lib $T/shiplayer/usr/lib $T/shiplayer/usr/tmp
-build 'lib (make shipinstall)' $T/shipped/WEGA/src/lib shipinstall PREFIX=$T/shiplayer
+build 'lib (make shipinstall)' $T/shipped/WEGA/src/common/lib shipinstall PREFIX=$T/shiplayer
 Z8K_OVERLAY=$T/shiplayer; export Z8K_OVERLAY
 build 'cmd (make shipped)' $C shipped
 unset Z8K_OVERLAY
-# the option of the old cas for the PLZ order (-:a-H of ccv0/ccv0p, src/cmd/Makefile PLZ) has no place in the shipped build
+# the option of the old cas for the PLZ order (-:a-H of ccv0/ccv0p, src/common/cmd/Makefile PLZ) has no place in the shipped build
 if grep -q -e '-:a-H' -e ' -H ' $T/shipped.log; then result 'shipped build: no -H' fail "see $T/shipped.log"; fi
 : > $T/hostbuild.log
 for p in cpp ar binutils cc popt codgen gopt cparse cas ld pack plz; do

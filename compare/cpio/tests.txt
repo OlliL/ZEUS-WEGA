@@ -1,4 +1,4 @@
-# cpio: man = cpio.1, src = src/cmd/cpio.c. Archives (a: ASCII -c, b: binary big-endian) are generated files of the cases; mtimes fixed by touch -d.
+# cpio: man = cpio.1, src = src/common/cmd/cpio.c. Archives (a: ASCII -c, b: binary big-endian) are generated files of the cases; mtimes fixed by touch -d.
 
 == out_bin
 # man: -o writes names read from stdin as an archive to stdout

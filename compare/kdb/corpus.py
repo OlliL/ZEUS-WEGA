@@ -1,4 +1,4 @@
-"""Corpus of kdb (host/recon/corpusrun.py): the original /etc/kdb against the build (src/cmd/kdb.c: written from the
+"""Corpus of kdb (host/recon/corpusrun.py): the original /etc/kdb against the build (src/common/cmd/kdb.c: written from the
 binary, ccvm, libc-v8) and the memory of the machine, on the cases of compare/kdb/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'kdb'
 ORIG = 'etc/kdb'
 PROG = 'kdb'
-CANDIDATES = {'wega': 'src/cmd/kdb'}
+CANDIDATES = {'wega': 'src/common/cmd/kdb'}
 TIMEOUT = 30
 
 

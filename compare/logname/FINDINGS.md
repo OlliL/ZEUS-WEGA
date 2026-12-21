@@ -21,8 +21,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/logname.c` | `sys3 usr/src/cmd/logname.c` |  |
-| `src/cmd/sccs/lib/logname.c` | `sys3 usr/src/cmd/sccs/lib/logname.c` |  |
+| `src/common/cmd/logname.c` | `sys3 usr/src/cmd/logname.c` |  |
+| `src/common/cmd/sccs/lib/logname.c` | `sys3 usr/src/cmd/sccs/lib/logname.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

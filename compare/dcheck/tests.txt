@@ -1,5 +1,5 @@
 # The cases of the corpus of dcheck (compare/dcheck/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/dcheck.M, src = src/cmd/dcheck.c. The file systems are images made by
+# comes from: man = src/wega/man/manM/dcheck.M, src = src/common/cmd/dcheck.c. The file systems are images made by
 # host/tools/wegafs.py (format: as /etc/mkfs, 32 i-nodes in 100 blocks; put, mkdir: i-node 3 and on in their order);
 # fs.py changes an i-node or a directory entry of an image (a damage that dcheck is to find).
 

@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/head.c` | `2BSD src/head.c` |  |
+| `src/common/cmd/head.c` | `2BSD src/common/head.c` |  |
 
 ## Not reached by the corpus
 

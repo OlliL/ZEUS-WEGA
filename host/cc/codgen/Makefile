@@ -1,5 +1,5 @@
 # codgen, scodgen: the code generators of cc and scc built for Linux (cross tools: they behave like /lib/codgen and /lib/scodgen).
-# Sources: taken over from ../../../src/cmd/cc/codgen by the port rules in ../../HANDOFF_wega_disasm.md; scodgen is the same source with
+# Sources: taken over from ../../../src/common/cmd/cc/codgen by the port rules in ../../HANDOFF_wega_disasm.md; scodgen is the same source with
 # -DSEG (table3.c then includes table3.szcc.c).
 #
 #   make                 build ./codgen and ./scodgen

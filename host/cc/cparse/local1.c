@@ -466,7 +466,7 @@ void commdec(struct symtab *q)
 	if( sz > 0xfffe ) uerror( "size too large" );
 	}
 
-/* The atof of the WEGA libc (src/lib/libc/nonseg/gen/atof.s, pow10.s), which the original reads its floating constants with:
+/* The atof of the WEGA libc (src/common/lib/libc/nonseg/gen/atof.s, pow10.s), which the original reads its floating constants with:
    up to 19 significant digits as an integer M (the BCD operand of fldbcd), the exponent E normalized as atof.s does
    (E > 0: M times 10 while its 19th digit is 0; E < 0: M by 10 while its last digit is 0), then in the extended format of
    the EPU (64-bit mantissa, round to nearest) M times 10^E or M by 10^-E, 10^n made as __pow10 makes it, and rounded to

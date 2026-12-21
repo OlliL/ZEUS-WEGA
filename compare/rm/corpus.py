@@ -14,7 +14,7 @@ import casefile  # noqa: E402
 NAME = 'rm'
 ORIG = 'bin/rm'
 PROG = 'rm'
-CANDIDATES = {'wega': 'src/cmd/rm'}
+CANDIDATES = {'wega': 'src/common/cmd/rm'}
 TIMEOUT = 60
 
 

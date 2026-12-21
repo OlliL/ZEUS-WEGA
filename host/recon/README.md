@@ -1,6 +1,6 @@
 # host/recon: shared tools for reconstructing a binary
 
-Used by the programs of `src/cmd` with a `tools/` directory. The layout of such a directory is the same for all of them:
+Used by the programs of `src/common/cmd` with a `tools/` directory. The layout of such a directory is the same for all of them:
 
 - `progcfg.py`: the configuration (NAME, ORIG, OWN_LIM, ... see `progcfg.py` here); the corpus is `corpus.py` beside it;
 - `findings.json`: per function file, orig, size_orig, status, and a note only for an odd source form, a guessed name,
@@ -40,16 +40,16 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `corpusc.py` | the inputs of the corpus of the compiler passes: the C sources and what the original earlier passes make of them |
 | `oldcc.sh` | the work on the old compilers: model, lines, findings, matrix, bench |
 | `framemap.py` | a linked segmented program against the original when the layout is the same: per function the frame offsets new -> orig (declaration and chain order), and with -o the other differing pairs (constants, globals, members, jumps); gopt |
-| `matrixfind.py [--log DIR] [VERSION ...]` | the switch matrix, step 1: the versions (drivers of src/cmd/cc), their pass builds, the switches of each build and where each acts; with the build log the programs and modules of each version |
+| `matrixfind.py [--log DIR] [VERSION ...]` | the switch matrix, step 1: the versions (drivers of src/common/cmd/cc), their pass builds, the switches of each build and where each acts; with the build log the programs and modules of each version |
 | `matrixstage.py check --log DIR` | the store (`WEGA/.matrix`) and the stage runner of the matrix: every module of the build log stage by stage, every other call again; the baseline must be the build |
 | `matrixrun.py run --log DIR [VERSION ...]`, `check` | the switch matrix: each switch of each version taken out alone, every module of the version compared function by function: `host/OLDCC_SWITCHES_<VERSION>.md`, data in `host/recon/matrix/` (through `oldcc.sh matrix`) |
 
-Popt trace: build popt v0p (`src/cmd/cc/popt/build/nonsegv0p`) with `-DTRACE` in addition to its switches, run it under the emulator as `popt + in.s out.s` on the codgen output of one function (`ccv0p -S` without -O, cut to the function): out.s holds the node list after every iterate and comjump round and every block move (`/*CM ...*/`).
+Popt trace: build popt v0p (`src/common/cmd/cc/popt/build/nonsegv0p`) with `-DTRACE` in addition to its switches, run it under the emulator as `popt + in.s out.s` on the codgen output of one function (`ccv0p -S` without -O, cut to the function): out.s holds the node list after every iterate and comjump round and every block move (`/*CM ...*/`).
 
 ## Work with the libc
 
 Every old program was linked from a libc of its time. The rebuild links it from a library of the same members in the
-same versions and order: the libraries `src/lib/libc-vN.a` (`src/lib/oldlibc`, segmented `src/lib/oldslibc`), whose
+same versions and order: the libraries `src/common/lib/libc-vN.a` (`src/common/lib/oldlibc`, segmented `src/common/lib/oldslibc`), whose
 modules `NAME/0_n` are built from C with the compiler of their rule or, where no source and compiler give them, cut
 from an original as assembler. One tool does the work: `host/recon/libc.py COMMAND ...` (until 2026-12-05 eleven
 tools: whichlibc, libcver, libcplace, libcmatrix, libcgroups, unlink, unlink_seg, libc_data_seg, libcfit, libctable,
@@ -78,7 +78,7 @@ others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) a
   member is checked first with `nm` of a trial build: grpck needed strchr, not index (2026-12-05).
 - **The table** lists only programs whose COVERAGE row names a libc; the library column can name several libraries
   (`libtermlib-v1.a, libc-v11.a`); ex stands there as bin/edit (a hard link is one row). A row with `src/?` in COVERAGE (coverage.py found no source, e.g. a program built in a subdirectory under another rule name: SOURCE and LINKOF in coverage.py) is missing too, and its constraints with it (ex2.13preserve, 2026-12-05). A program newer than the table:
-  the comment at the head of `src/lib/oldlibc/Makefile` (the line of its library) and `place`.
+  the comment at the head of `src/common/lib/oldlibc/Makefile` (the line of its library) and `place`.
 - **What the walk cannot see**: members without code (data, ctype_, errlst) and very small ones (`__callex`, the
   `_cleanup` of exit) are not in the table and not in an order; a library the analysis proposes is confirmed only by
   linking and `cmp`.
@@ -89,7 +89,7 @@ others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) a
 
 | Command | What it does | Typical use |
 |---|---|---|
-| `walk PROG OWNEND [LIBDIR]` | lays every `libc-vN.a` of LIBDIR (default `src/lib`) and the shipped /lib/libc.a over the text of PROG from OWNEND (hex), at each place the member whose code fits (addresses masked, the most equal bytes win); prints per library the bytes it covers and for the best one the members and the gaps | the LIBC of a new program (setup.py calls it) |
+| `walk PROG OWNEND [LIBDIR]` | lays every `libc-vN.a` of LIBDIR (default `src/common/lib`) and the shipped /lib/libc.a over the text of PROG from OWNEND (hex), at each place the member whose code fits (addresses masked, the most equal bytes win); prints per library the bytes it covers and for the best one the members and the gaps | the LIBC of a new program (setup.py calls it) |
 | `members [-a LIB] [-o OWNEND] PROG ...` | the members a linked program contains and their revision against a library (`-g`: variant groups over several programs, `--catalog`: a markdown catalogue) | which revision of a member a program has |
 | `place [-u vN=PROG,..] PROG [START]` | the members PROG needs (every module version of oldlibc and the shipped objects that fit), per libc-vN the collisions and the missing members, for the libraries without collision the order its users force (their original binaries walked; `-u` sets the users), the SCCS stamps | the library of a program the walk leaves with gaps |
 | `table [-o FILE]` | `host/LIBC_MEMBERS.md`: per reconstructed program (COVERAGE exact or partial, with a libc or slibc) the dates of its sources and crt0, per member its position and version; behind it the member order of every library the build makes | after a change of a library (with checkall -b, coverage.py) |
@@ -98,15 +98,15 @@ others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) a
 | `cut -s PROG START END NAME OUTDIR [EXTNAMES.json]` | the same for one module of a segmented program (E611): calls outside the range become symbols, branches inside local labels; assembles it again and compares (verify) | slibc members of sld, cas, gopt |
 | `cut -d SEGDIR` | the data words of the segmented libc part of /bin/sld into the module sources of SEGDIR (`_dXXXX` spans, a `.data` section) | after `cut -s` of sld |
 | `fit [-v] [-c COMPILER] SOURCE.c MODULE ...` | compiles SOURCE with every compiler (shipped cc, ccv1, ccv1l, ccv1j, ccv0, ccv0p; -O and not; the headers of the guest and oldv7) and compares with the modules (`NAME/0_n` of oldlibc, `oldcc:NAME/0_n`, `shipped:NAME`): instructions and bytes that differ, EXACT at 0 | whether a cut `.s` can become C (fgets 0_3: ccv1j, 0_4: ccv1l) |
-| `fit -a [-o OUT] [SOURCE ...]` | the same for every source of src/lib/libc and of System III against every member: which source and compiler give which object | a survey; `fit` reads its objects (LIBC_TMP, default /tmp/wega_libc) |
+| `fit -a [-o OUT] [SOURCE ...]` | the same for every source of src/common/lib/libc and of System III against every member: which source and compiler give which object | a survey; `fit` reads its objects (LIBC_TMP, default /tmp/wega_libc) |
 | `fit -s [-v] PROGRAM SEG:ADDR SOURCE.c [-D ...]` | every segmented compiler (scc, sccvc, sccv1, sccv1c, sccvk, sccvl) against the code of PROGRAM at SEG:ADDR | the compiler of a segmented member |
 
 The data `table` and `groups` need, in this order:
 
-1. The objects of the libraries: `make -C src/lib/oldlibc` and `make -C src/lib/oldslibc` (the module versions
-   `NAME/0_n.o`, the shipped members of `src/lib/libc/build/nonseg` and `seg`, `oldslibc/tmp`: extracted from /lib/slibc.a
+1. The objects of the libraries: `make -C src/common/lib/oldlibc` and `make -C src/common/lib/oldslibc` (the module versions
+   `NAME/0_n.o`, the shipped members of `src/common/lib/libc/build/nonseg` and `seg`, `oldslibc/tmp`: extracted from /lib/slibc.a
    with ar); `make -C host wbin` must have run (the tools under the emulator).
-2. `src/COVERAGE.md` with the libc column of the build: `WEGA=... CHECK_NAME=cov sh host/tools/checkall.sh -b`, then
+2. `host/COVERAGE.md` with the libc column of the build: `WEGA=... CHECK_NAME=cov sh host/tools/checkall.sh -b`, then
    `INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py`.
 3. `host/OLDCC_DATES.md` (the crt0 stamps and the SCCS dates of the sources): `python3 host/recon/datemap.py -m`.
 4. The original binaries below the WEGA root (`WEGA=`, default `tmp/wega31_root`).

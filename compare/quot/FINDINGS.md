@@ -22,7 +22,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/quot.c` | `3BSD usr/src/cmd/quot.c` |  |
+| `src/common/cmd/quot.c` | `3BSD usr/src/cmd/quot.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

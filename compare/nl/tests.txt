@@ -1,4 +1,4 @@
-# The cases of the corpus of nl (compare/nl/corpus.py); the format: host/recon/casefile.py. src = src/cmd/nl.c.
+# The cases of the corpus of nl (compare/nl/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/nl.c.
 
 == default
 # src: the body lines that are not empty: -bt

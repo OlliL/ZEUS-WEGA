@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/crypt.c` | `sys3 usr/src/cmd/crypt.c` |  |
+| `src/common/cmd/crypt.c` | `sys3 usr/src/cmd/crypt.c` |  |
 
 ## Not reached by the corpus
 

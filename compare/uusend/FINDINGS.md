@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/uucp/uusend.c` | `2.9BSD usr/src/cmd/uucp/uusend.c` |  |
+| `src/common/cmd/uucp/uusend.c` | `2.9BSD usr/src/cmd/uucp/uusend.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

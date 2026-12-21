@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'login'
 ORIG = 'bin/login'
 PROG = 'login'
-CANDIDATES = {'wega': 'src/cmd/login'}
+CANDIDATES = {'wega': 'src/common/cmd/login'}
 ROOT_WRITES = ['etc/opasswd']	# /bin/passwd, run by login
 TESTS = os.path.join(HERE, 'tests.txt')
 

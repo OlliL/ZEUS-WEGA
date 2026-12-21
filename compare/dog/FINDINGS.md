@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/dog.c` | `2BSD src/cr3.c` | done (`3BSD usr/src/cmd/versatec/vsort.c`) |
+| `src/common/cmd/dog.c` | `2BSD src/cr3.c` | done (`3BSD usr/src/cmd/versatec/vsort.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

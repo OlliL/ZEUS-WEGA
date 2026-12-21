@@ -18,7 +18,7 @@ import casefile  # noqa: E402
 NAME = 'pburn'
 ORIG = 'bin/pburn'
 PROG = 'pburn'
-CANDIDATES = {'wega': 'src/cmd/pburn/2.1/pburn'}	# PBURN_VERSION of src/cmd/pburn/Makefile
+CANDIDATES = {'wega': 'src/wega/cmd/pburn/2.1/pburn'}	# PBURN_VERSION of src/wega/cmd/pburn/Makefile
 TIMEOUT = 30
 ROOT_FILES = ['bin/sync']	# copied by a host line: an a.out file to program
 

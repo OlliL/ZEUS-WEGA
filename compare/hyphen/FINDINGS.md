@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/hyphen.c` | `sys3 usr/src/cmd/hyphen.c` |  |
+| `src/common/cmd/hyphen.c` | `sys3 usr/src/cmd/hyphen.c` |  |
 
 ## Not reached by the corpus
 

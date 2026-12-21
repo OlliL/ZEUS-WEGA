@@ -1,5 +1,5 @@
 # The cases of the corpus of ex2.13recover (compare/ex2.13recover/corpus.py); the format: host/recon/casefile.py.
-# src = src/cmd/ex/exrecover.c. The buffers are made by the original ex of the tree: :preserve saves the buffer of /tmp
+# src = src/common/cmd/ex/exrecover.c. The buffers are made by the original ex of the tree: :preserve saves the buffer of /tmp
 # to /usr/preserve (by /usr/lib/ex2.13preserve); the user hans (50) owns them.
 
 == usage

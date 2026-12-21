@@ -10,7 +10,7 @@ replaces the call of the original under z8k-emu.
 
 Where the code comes from
 -------------------------
-The code is the decompilation in `../../src/cmd/cas` (same modules, same names, `MODULES`/`ADDRESSES` there) moved to
+The code is the decompilation in `../../src/common/cmd/cas` (same modules, same names, `MODULES`/`ADDRESSES` there) moved to
 a 32/64 bit host and to ANSI C; `table1.c`, `table2.c`, `pstab.c` and `pstdata.h` are the generated tables of that
 directory (made from `/bin/cas` by `host/tools/casgen.py`). What the move changed:
 
@@ -52,6 +52,6 @@ and harmless instead; the results differ only for input that is wrong anyway (an
 
 Check
 -----
-The corpus `compare/cas` (host/tools/corpus.sh cas): the original /bin/cas, the build of src/cmd/cas and this program on the same inputs
+The corpus `compare/cas` (host/tools/corpus.sh cas): the original /bin/cas, the build of src/common/cmd/cas and this program on the same inputs
 (all opcodes of the three address modes, operand patterns, jumps at many distances, the fixed sources of jpr and callr, the options, the
-230 compiler outputs); `compare/casold` for casold against the old cas of src/cmd/cas/old. See ../KNOWLEDGE.md, section "cas on the host".
+230 compiler outputs); `compare/casold` for casold against the old cas of src/common/cmd/cas/old. See ../KNOWLEDGE.md, section "cas on the host".

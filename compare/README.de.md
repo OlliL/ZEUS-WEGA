@@ -39,7 +39,7 @@ einen schreibt.
 
 Es gibt ein Unterverzeichnis pro Programm (oder pro Gruppe von Programmen, die sich einen Korpus teilen). Der Name ist
 der Name des Programms: `compare/tar/` gehört zu `/bin/tar`, `compare/cpp/` zu `/lib/cpp`. Auch ein Programm, das in
-`src/cmd` nur aus einer Quelldatei besteht (wie `rm.c`), hat hier ein eigenes Verzeichnis.
+`src/common/cmd` nur aus einer Quelldatei besteht (wie `rm.c`), hat hier ein eigenes Verzeichnis.
 
 | Datei oder Verzeichnis | Was es ist | Geschrieben von |
 |---|---|---|
@@ -67,7 +67,7 @@ Der heutige Stand (die Zahl der Fälle ändert sich, wenn sich Quellen ändern):
 | `ar` | handgeschriebenen `cases/` | wega, host |
 | `size`, `strip`, `ranlib` | erzeugt aus `binutils/tree.py` | wega, host |
 | `cc`, `scc` | Kommandozeilen (`cc/cmdlines.txt`) | wega, host |
-| `cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`, `spopt` | erzeugt: jede C-Quelle von `src/cmd` und `src/lib` | wega, host |
+| `cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`, `spopt` | erzeugt: jede C-Quelle von `src/common/cmd` und `src/common/lib` | wega, host |
 | `cchain`, `scchain` | erzeugt: der ganze Compilertreiber auf jeder C-Quelle, dazu Links aus `cchain/link/` | host |
 | `ld`, `sld`, `gld` | erzeugt aus `fixtures.py` und `test/` | wega, host (gld: host) |
 | `cas`, `casold` | erzeugt: C-Quellen, Opcode-Tabellen, Sprungtests | wega, host (casold: host) |
@@ -126,7 +126,7 @@ Datei wird mit dem Original verglichen. Warum dann auch noch das Verhalten teste
 
 Weil die Byte-Identität nur für den Build mit dem **alten Compiler** gilt, mit dem das Original gemacht wurde. Dieselben
 Quellen werden ein zweites Mal gebaut, mit dem **ausgelieferten** Compiler von WEGA (`cc`, `scc`) und der ausgelieferten
-C-Bibliothek – der „shipped build" (`make shipped` in `src/cmd`). Dieser Build ist nicht byte-identisch (anderer
+C-Bibliothek – der „shipped build" (`make shipped` in `src/common/cmd`). Dieser Build ist nicht byte-identisch (anderer
 Compiler, andere Bibliothek), deshalb prüft er etwas anderes: dass der Quelltext *richtig* ist und nicht nur zufällig mit
 einem bestimmten Compiler die richtigen Bytes ergibt. Für die C-Compilerkette gibt es außerdem **Host**-Versionen
 (Portierungen, die direkt unter Linux laufen); auch diese müssen sich wie die Originale verhalten.
@@ -146,7 +146,7 @@ Ein Korpus lässt dieselben **Fälle** laufen auf:
 
 - dem **Original** – dem Programm aus dem WEGA-3.1-Dateibaum (`tmp/wega31_root`, z. B. `/bin/tar`), im Emulator;
 - jedem **Kandidaten** – einem nachgebauten Programm:
-  - `wega`: der shipped build (`src/cmd/...`), ebenfalls im Emulator;
+  - `wega`: der shipped build (`src/common/cmd/...`), ebenfalls im Emulator;
   - `host`: die Linux-Portierung, direkt ausgeführt (nur für die Compilerkette).
 
 Verglichen wird alles, was das Programm hinterlässt: was es ausgibt, sein Exit-Status und hinterher jede Datei seines
@@ -361,7 +361,7 @@ import casefile  # noqa: E402
 NAME = 'rmdir'
 ORIG = 'bin/rmdir'
 PROG = 'rmdir'
-CANDIDATES = {'wega': 'src/cmd/rmdir'}
+CANDIDATES = {'wega': 'src/common/cmd/rmdir'}
 TIMEOUT = 60
 
 
@@ -406,10 +406,10 @@ import corpusc   # host/recon/corpusc.py: Helfer für C-Quellen
 NAME = 'cpp'
 ORIG = 'lib/cpp'
 PROG = 'cpp'
-CANDIDATES = {'wega': 'src/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
 
 def generate(g):
-    for src in g.c_sources():                       # jede .c von src/cmd und src/lib
+    for src in g.c_sources():                       # jede .c von src/common/cmd und src/common/lib
         b = os.path.basename(src)
         yield g.case(src,                           # gemacht aus dieser Datei (und ihrem Verzeichnis)
                      corpusc.prepare_cpp,           # Vorbereitung: das Verzeichnis kopieren
@@ -420,7 +420,7 @@ Was `g` anbietet:
 
 | Aufruf | Bedeutung |
 |---|---|
-| `g.c_sources()` | jede C-Quelle, die git unter `src/cmd` und `src/lib` kennt |
+| `g.c_sources()` | jede C-Quelle, die git unter `src/common/cmd` und `src/common/lib` kennt |
 | `g.case(src, prep, text, prep_files=(), name=None, sources=None)` | ein Fall: `prep(src, arbeitsverzeichnis)` macht die Startdateien (gibt `None` zurück, wenn die originalen Werkzeuge es nicht können – der Fall wird dann *übersprungen*); `text` ist die Falldatei; `name` ist standardmäßig der Pfad von `src`; `sources` sind die Dateien, die die Vorbereitung liest (Standard: die Dateien im Verzeichnis von `src`) – sie gehen in den Schlüssel ein |
 | `g.name(src)` | der Name eines aus `src` gemachten Falls |
 | `g.dir_files(src)` | die Dateien, die git im Verzeichnis von `src` kennt |
@@ -484,7 +484,7 @@ Abschnitt 11).
 | `NAME` | ja | der Name des Korpus |
 | `ORIG` | ja | das Original, ein Pfad im WEGA-Baum ohne führendes `/` (`'bin/tar'`) |
 | `PROG` | ja | das Wort, das in `step:`-Zeilen „das getestete Programm" bedeutet |
-| `CANDIDATES` | ja | `{'wega': 'src/cmd/tar'}` – Pfad jedes nachgebauten Binarys, relativ zu `WEGA/` |
+| `CANDIDATES` | ja | `{'wega': 'src/common/cmd/tar'}` – Pfad jedes nachgebauten Binarys, relativ zu `WEGA/` |
 | `ALIASES` | | ein Programm, mehrere Namen: `{'cp': 'bin/cp', 'ln': 'bin/ln'}` (Wort → Original). Der Kandidat läuft unter demselben Namen (mv wählt seine Arbeit nach seinem Namen). |
 | `generate(g)` | | liefert erzeugte Fälle (Abschnitt 7c, oder `casefile.generate` für `tests.txt`) |
 | `normalize(what, data)` | | macht undefinierte Teile vor dem Vergleich gleich: `what` ist `'output'` (die Ausgabe eines Schritts, ein String) oder ein Dateiname (deren Bytes). dc benutzt es für Adressen, die sein Debug-Befehl ausgibt. |
@@ -512,7 +512,7 @@ cd WEGA
 host/z8k-emu/z8k-emu -r ../tmp/wega31_root /usr/bin/pcat /usr/man/man1/rm.1    # rmdir ist in rm(1) beschrieben
 ```
 
-Dann den **Quelltext** lesen (`src/cmd/rmdir.c`). Aufschreiben:
+Dann den **Quelltext** lesen (`src/common/cmd/rmdir.c`). Aufschreiben:
 
 - alles, was das Handbuch verspricht (jede Option, jede Aufrufform),
 - jede Meldung, die der Quelltext ausgeben kann, und wie man sie erreicht,
@@ -530,7 +530,7 @@ mkdir compare/rmdir
 ```
 
 Die kleine `corpus.py` aus Abschnitt 7a kopieren und `NAME`, `ORIG`, `PROG`, `CANDIDATES` anpassen. Der Pfad des
-Kandidaten ist der, an dem `make shipped` in `src/cmd` das Binary ablegt.
+Kandidaten ist der, an dem `make shipped` in `src/common/cmd` das Binary ablegt.
 
 ### Schritt 3: die ersten Fälle schreiben
 
@@ -575,7 +575,7 @@ Für jeden Fall vergleichen, was das Original getan hat, mit dem, was man erwart
 
 ### Schritt 5: gegen den Kandidaten laufen lassen
 
-Das shipped-Programm bauen (`checkall` macht das, oder `make shipped` in `src/cmd` mit den WEGA-Werkzeugen), dann:
+Das shipped-Programm bauen (`checkall` macht das, oder `make shipped` in `src/common/cmd` mit den WEGA-Werkzeugen), dann:
 
 ```sh
 host/tools/corpus.sh rmdir
@@ -739,7 +739,7 @@ den man melden sollte.
 | **Original** | Das Programm, wie es in WEGA 3.1 ausgeliefert wurde (`tmp/wega31_root`). |
 | **Orakel** | Das Original, das im Emulator läuft; was es tut, ist per Definition richtig. |
 | **Kandidat** | Ein nachgebautes Programm, das gegen das Original getestet wird: `wega` (shipped build) oder `host` (Linux-Portierung). |
-| **shipped build** | `src/cmd`, gebaut mit dem WEGA-`cc`/`scc` und der WEGA-C-Bibliothek (`make shipped`), im Gegensatz zum byte-identischen Build mit den alten Compilern. |
+| **shipped build** | `src/common/cmd`, gebaut mit dem WEGA-`cc`/`scc` und der WEGA-C-Bibliothek (`make shipped`), im Gegensatz zum byte-identischen Build mit den alten Compilern. |
 | **Fall** | Ein Test: Startdateien, Schritte, Erwartungen. |
 | **Schritt** | Ein Lauf eines Programms innerhalb eines Falls. |
 | **Variante** | Derselbe Fall noch einmal mit anderer Umgebung oder anderen Optionen. |

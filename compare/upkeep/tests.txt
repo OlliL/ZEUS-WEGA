@@ -1,5 +1,5 @@
 # The cases of the corpus of upkeep (compare/upkeep/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/upkeep.c (written from the binary), man = src/man/manM/upkeep.M. The directory of a case is d
+# comes from: src = src/common/cmd/upkeep.c (written from the binary), man = src/wega/man/manM/upkeep.M. The directory of a case is d
 # with the files a (644), b (755) and the directory s; .contents is there before upkeep -i (an empty file); without it
 # -i makes it while the directory is open (case initialize-new).
 # -m reads .contents relative to the directory it changed to (a bug of the original, KNOWLEDGE.md): its cases work in

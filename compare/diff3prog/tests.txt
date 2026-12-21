@@ -1,5 +1,5 @@
 # The cases of the corpus of diff3prog (compare/diff3prog/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/diff3prog.c: diff3prog [-e|-x|-3] d13 d23 f1 f2 f3; d13, d23 are the outputs of diff f1 f3 and diff f2 f3
+# src/common/cmd/diff3prog.c: diff3prog [-e|-x|-3] d13 d23 f1 f2 f3; d13, d23 are the outputs of diff f1 f3 and diff f2 f3
 # (made once with diff, as diff3 does), the result: the ==== blocks of the three files or an ed script.
 
 == one-each

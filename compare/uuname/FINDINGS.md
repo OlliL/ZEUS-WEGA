@@ -13,8 +13,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/uucp/uucpname.c` | `3BSD usr/src/cmd/uucp/uucpname.c` |  |
-| `src/cmd/uucp/uuname.c` | `3BSD usr/src/cmd/uucp/uuname.c` |  |
+| `src/common/cmd/uucp/uucpname.c` | `3BSD usr/src/cmd/uucp/uucpname.c` |  |
+| `src/common/cmd/uucp/uuname.c` | `3BSD usr/src/cmd/uucp/uuname.c` |  |
 
 ## Not reached by the corpus
 

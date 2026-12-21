@@ -1,5 +1,5 @@
 # The cases of the corpus of timex (compare/timex/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/timex.1, src = src/cmd/timex.c (System III sa/timex.c with the changes of WEGA). The
+# comes from: man = src/wega/man/man1/timex.1, src = src/common/cmd/timex.c (System III sa/timex.c with the changes of WEGA). The
 # report goes to stderr; the counters come from _sysinfo and _hpstat of /wega through /dev/kmem of the machine (kernel
 # segment 3). The emulator counts system calls, bytes, logical reads and writes, names and user time (z8k-emu ktab.c); the rest stands
 # still, so a command of less than a tick gives 0/0 (NAN) for the percentages

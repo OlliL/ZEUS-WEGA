@@ -1,5 +1,5 @@
 # The cases of the corpus of ls (compare/ls/corpus.py); the format: host/recon/casefile.py (the default step is ls).
-# Where an expectation comes from: man = /usr/man/man1/ls.1, src = src/cmd/ls.c (function).
+# Where an expectation comes from: man = /usr/man/man1/ls.1, src = src/common/cmd/ls.c (function).
 # The standard output is no terminal (gtty fails): qflg and Cflg are 0, one name per line, unless an option says otherwise.
 
 == plain

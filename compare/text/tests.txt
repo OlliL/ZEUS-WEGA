@@ -1,4 +1,4 @@
-# The cases of the corpus of text (compare/text/corpus.py); the format: host/recon/casefile.py. src = src/cmd/backend
+# The cases of the corpus of text (compare/text/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/backend
 # (backend.c, written from the binaries; 2.7 03/23/83: the title page of 58 columns, -T runs stty); the man page: backend(M). The backend reads the request on
 # fd 3 (RFFD), writes to fd 1 (SFFD) and its counters into the status file on fd 2 (STATUSFD, opened by >> so that
 # lseek writes in place: 30 bytes of struct Dstat, Dpgsdone at 24, Dpercentd at 28).

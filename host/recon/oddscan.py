@@ -165,13 +165,13 @@ def main():
             bases.setdefault(f, {})
     for f, b in sorted(bases.items()):
         p = os.path.join(paths.REPO, f)
-        if f.startswith('src/lib/old') or genuine.match(f) or not os.path.exists(p) or pre and not any(f.startswith(a) for a in pre):
+        if f.startswith('src/common/lib/old') or genuine.match(f) or not os.path.exists(p) or pre and not any(f.startswith(a) for a in pre):
             continue
         fs = {fn: [x[0] for x in tk] for fn, tk in B.functions(p).items() if fn[0] != '('}
         none = b.get('none') or []
         progs = R.programs(find, f, list(fs)) or [q for q in (os.path.splitext(os.path.basename(f))[0], os.path.basename(os.path.dirname(f))) if q in find]
-        if f.startswith(('src/lib/', 'src/uts/')):
-            progs = [q for q in (f.split('/')[2], 'uts') if q in find and f.startswith('src/uts/') == (q == 'uts')]
+        if f.startswith(('src/common/lib/', 'src/wega/uts/')):
+            progs = [q for q in (f.split('/')[2], 'uts') if q in find and f.startswith('src/wega/uts/') == (q == 'uts')]
         for fn, tk in fs.items():
             has = b.get('base') and fn not in none
             if has and not withbase:

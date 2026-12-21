@@ -1,5 +1,5 @@
 # The cases of the corpus of vls (compare/vls/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/vls.1;
-# src = src/cmd/screen/vls.c, src/lib/libscreen. Every step runs on the console with TERM=p8000-A, as the user doc (5) at a
+# src = src/common/cmd/screen/vls.c, src/common/lib/libscreen. Every step runs on the console with TERM=p8000-A, as the user doc (5) at a
 # fixed time (corpus.py), on the console (machine: console) but in notty. The keys are the standard input (in), all on one line: getkey reads with CRMOD off, so \015 is
 # <CR> and the newline at the end of a line is the key j (down); every case ends with :q<CR> or the last :n<CR>, at the
 # end of the input vls would read for ever (getkey: EOF is DEL). vls ends with exit status 2 (quit).

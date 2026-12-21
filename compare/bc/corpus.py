@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'bc'
 ORIG = 'bin/bc'
 PROG = 'bc'
-CANDIDATES = {'wega': 'src/cmd/bc/bc'}
+CANDIDATES = {'wega': 'src/common/cmd/bc/bc'}
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
 

@@ -1,4 +1,4 @@
-"""Corpus of gopt (host/recon/corpusrun.py): every C source of src/cmd and src/lib, made into x.I, x.D, x.S by the original
+"""Corpus of gopt (host/recon/corpusrun.py): every C source of src/common/cmd and src/common/lib, made into x.I, x.D, x.S by the original
 cc and by the original scc (`-S -:d`), then `gopt -1 -E x` ... `gopt -5 -E x` (scc: `gopt -Z -N -E x`, as cc and scc call it)
 one after the other on the same files: its output and the files (gopt appends the floating constants to x.D) are compared;
 the original against the shipped build and the host build. The settings of the reconstruction tools stay in progcfg.py."""
@@ -12,7 +12,7 @@ import corpusc  # noqa: E402
 NAME = 'gopt'
 ORIG = 'lib/gopt'
 PROG = 'gopt'
-CANDIDATES = {'wega': 'src/cmd/cc/gopt/gopt', 'host': 'host/cc/gopt/gopt'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/gopt/gopt', 'host': 'host/cc/gopt/gopt'}
 # the longest corpus (942 inputs, 5 levels each): 6 jobs instead of the 2 that checkall gives (owner 2026-11-22)
 JOBS = 6
 TIMEOUT = 60

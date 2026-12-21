@@ -1,4 +1,4 @@
-# The cases of the corpus of acctwtmp (compare/acctwtmp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctwtmp.c:
+# The cases of the corpus of acctwtmp (compare/acctwtmp/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/acctwtmp.c:
 # acctwtmp [name [line]]: one utmp record (line, name, the current time) to stdout; the clock of the machine is fixed.
 
 == noargs

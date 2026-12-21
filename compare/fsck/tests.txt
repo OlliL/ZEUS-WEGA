@@ -1,5 +1,5 @@
 # The cases of the corpus of fsck (compare/fsck/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/fsck.c, man = src/man/manM/fsck.M. The file system z.img (host/tools/wegafs.py) of 100
+# comes from: src = src/common/cmd/fsck.c, man = src/wega/man/manM/fsck.M. The file system z.img (host/tools/wegafs.py) of 100
 # blocks with a directory d and a file d/f; an image is a plain file: fsck asks "file is not a block or character
 # device; OK" first (WEGA), -n answers it no. The image is compared after the run.
 

@@ -37,7 +37,7 @@ This file explains what you find here and, in most detail, how the **corpus** wo
 
 There is one subdirectory per program (or per group of programs that share one corpus). The name is the name of the
 program: `compare/tar/` belongs to `/bin/tar`, `compare/cpp/` to `/lib/cpp`. A program that is one source file in
-`src/cmd` (like `rm.c`) has its own directory here too.
+`src/common/cmd` (like `rm.c`) has its own directory here too.
 
 | File or directory | What it is | Written by |
 |---|---|---|
@@ -65,7 +65,7 @@ The state today (the number of cases changes when sources change):
 | `ar` | hand-written `cases/` | wega, host |
 | `size`, `strip`, `ranlib` | generated from `binutils/tree.py` | wega, host |
 | `cc`, `scc` | command lines (`cc/cmdlines.txt`) | wega, host |
-| `cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`, `spopt` | generated: every C source of `src/cmd` and `src/lib` | wega, host |
+| `cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`, `spopt` | generated: every C source of `src/common/cmd` and `src/common/lib` | wega, host |
 | `cchain`, `scchain` | generated: the whole compiler driver on every C source, plus links of `cchain/link/` | host |
 | `ld`, `sld`, `gld` | generated from `fixtures.py` and `test/` | wega, host (gld: host) |
 | `cas`, `casold` | generated: C sources, opcode tables, jump tests | wega, host (casold: host) |
@@ -129,7 +129,7 @@ installed file is compared with the original. So why test behaviour as well?
 
 Because byte identity only holds for the build with the **old compiler** the original was made with. The same sources
 are also built a second time, with the **shipped** compiler of WEGA (`cc`, `scc`) and the shipped C library — the
-"shipped build" (`make shipped` in `src/cmd`). That build is not byte-identical (another compiler, another library), so
+"shipped build" (`make shipped` in `src/common/cmd`). That build is not byte-identical (another compiler, another library), so
 it tests something else: that the source is *right*, not just that it happens to give the right bytes with one
 particular compiler. For the C compiler chain there are also **host** versions (ports that run natively on Linux);
 those must behave like the originals too.
@@ -148,7 +148,7 @@ A corpus runs the same **cases** on:
 
 - the **original** – the program of the WEGA 3.1 file tree (`tmp/wega31_root`, e.g. `/bin/tar`), in the emulator;
 - every **candidate** – a rebuilt program:
-  - `wega`: the shipped build (`src/cmd/...`), also in the emulator;
+  - `wega`: the shipped build (`src/common/cmd/...`), also in the emulator;
   - `host`: the Linux port, run directly (only for the compiler chain).
 
 Everything the program leaves behind is compared: what it prints, its exit status, and every file of its working
@@ -358,7 +358,7 @@ import casefile  # noqa: E402
 NAME = 'rmdir'
 ORIG = 'bin/rmdir'
 PROG = 'rmdir'
-CANDIDATES = {'wega': 'src/cmd/rmdir'}
+CANDIDATES = {'wega': 'src/common/cmd/rmdir'}
 TIMEOUT = 60
 
 
@@ -401,10 +401,10 @@ import corpusc   # host/recon/corpusc.py: helpers for C sources
 NAME = 'cpp'
 ORIG = 'lib/cpp'
 PROG = 'cpp'
-CANDIDATES = {'wega': 'src/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
 
 def generate(g):
-    for src in g.c_sources():                       # every .c of src/cmd and src/lib
+    for src in g.c_sources():                       # every .c of src/common/cmd and src/common/lib
         b = os.path.basename(src)
         yield g.case(src,                           # made from this file (and its directory)
                      corpusc.prepare_cpp,           # preparation: copy the directory
@@ -415,7 +415,7 @@ What `g` offers:
 
 | Call | Meaning |
 |---|---|
-| `g.c_sources()` | every C source git knows below `src/cmd` and `src/lib` |
+| `g.c_sources()` | every C source git knows below `src/common/cmd` and `src/common/lib` |
 | `g.case(src, prep, text, prep_files=(), name=None, sources=None)` | a case: `prep(src, workdir)` makes the starting files (returns `None` if the original tools cannot – the case is then *skipped*); `text` is the case file; `name` defaults to the path of `src`; `sources` are the files the preparation reads (default: the files of `src`'s directory) – they go into the key. Archives are made through `corpusc.run`: ar and ranlib get a fixed time there, so that a preparation gives the same files in every run (in a step: `machine: time`) |
 | `g.name(src)` | the name of a case made from `src` |
 | `g.dir_files(src)` | the files git knows in the directory of `src` |
@@ -480,7 +480,7 @@ Expectations are checked on the **original**. They prove that a case really test
 | `NAME` | yes | the name of the corpus |
 | `ORIG` | yes | the original, a path in the WEGA tree without the leading `/` (`'bin/tar'`) |
 | `PROG` | yes | the word that means "the program under test" in `step:` lines |
-| `CANDIDATES` | yes | `{'wega': 'src/cmd/tar'}` – path of each rebuilt binary, relative to `WEGA/` |
+| `CANDIDATES` | yes | `{'wega': 'src/common/cmd/tar'}` – path of each rebuilt binary, relative to `WEGA/` |
 | `ALIASES` | | one program, several names: `{'cp': 'bin/cp', 'ln': 'bin/ln'}` (word → original). The candidate runs under the same name (mv chooses its work by its name). |
 | `generate(g)` | | yields generated cases (section 7c, or `casefile.generate` for `tests.txt`) |
 | `normalize(what, data)` | | makes undefined parts equal before comparing: `what` is `'output'` (a step's output, a string) or a file name (its bytes). dc uses it for addresses its debug command prints. |
@@ -508,7 +508,7 @@ cd WEGA
 host/z8k-emu/z8k-emu -r ../tmp/wega31_root /usr/bin/pcat /usr/man/man1/rm.1    # rmdir is described in rm(1)
 ```
 
-Then read the **source** (`src/cmd/rmdir.c`). Write down:
+Then read the **source** (`src/common/cmd/rmdir.c`). Write down:
 
 - everything the manual promises (each option, each form of call),
 - every message the source can print, and how to reach it,
@@ -525,7 +525,7 @@ mkdir compare/rmdir
 ```
 
 Copy the small `corpus.py` from section 7a and change `NAME`, `ORIG`, `PROG`, `CANDIDATES`. The candidate path is where
-`make shipped` in `src/cmd` puts the binary.
+`make shipped` in `src/common/cmd` puts the binary.
 
 ### Step 3: write the first cases
 
@@ -569,7 +569,7 @@ For every case, check what the original did against what you expected:
 
 ### Step 5: run against the candidate
 
-Build the shipped program (`checkall` does it, or `make shipped` in `src/cmd` with the WEGA tools), then:
+Build the shipped program (`checkall` does it, or `make shipped` in `src/common/cmd` with the WEGA tools), then:
 
 ```sh
 host/tools/corpus.sh rmdir
@@ -706,7 +706,7 @@ directories (`CORPUS_TMP/corpusrun/NAME/wega/CASE.0`) and look at the files.
 (see the table in section 11). Such a case is never stored.
 
 **A case fails only in checkall** – checkall runs the corpora on `make shipped` (the shipped libc and libPW, `-DSHIPPED`),
-cold with `CORPUS_NOCACHE=1`: run the case by hand against that build (`CORPUS_BIN_WEGA=/tmp/wega_check.NAME/shipped/WEGA/src/cmd/...`,
+cold with `CORPUS_NOCACHE=1`: run the case by hand against that build (`CORPUS_BIN_WEGA=/tmp/wega_check.NAME/shipped/WEGA/src/common/cmd/...`,
 `--nocache`; a relink by hand needs `Z8K_OVERLAY=/tmp/wega_check.NAME/shiplayer`, else /usr/lib and /lib of WEGA are
 linked). `CORPUS_SC_TRACE=NAME,...` writes the system calls of every process of the cases of these corpora beside each
 case directory (`CASE.0.sctrace`: host pid, call, r0-r3, result, the host path of each open). Found so far: a device
@@ -740,7 +740,7 @@ measured files, so this should be rare; if it happens, it is a fault worth repor
 | **original** | The program as shipped in WEGA 3.1 (`tmp/wega31_root`). |
 | **oracle** | The original running in the emulator; what it does is right by definition. |
 | **candidate** | A rebuilt program tested against the original: `wega` (shipped build) or `host` (Linux port). |
-| **shipped build** | `src/cmd` built with the WEGA `cc`/`scc` and the WEGA C library (`make shipped`), as opposed to the byte-identical build with the old compilers. |
+| **shipped build** | `src/common/cmd` built with the WEGA `cc`/`scc` and the WEGA C library (`make shipped`), as opposed to the byte-identical build with the old compilers. |
 | **case** | One test: starting files, steps, expectations. |
 | **step** | One run of a program inside a case. |
 | **variant** | The same case once more with other environment or options. |

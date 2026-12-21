@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """textfiles.py: src/TEXTFILES.md, the list of the text and data files of the WEGA root that src/ does not yet produce (increment 130).
 
-The rows come from src/COVERAGE.md (status not exact, kind text or data; binaries and archives are not part of 130). For every file:
+The rows come from host/COVERAGE.md (status not exact, kind text or data; binaries and archives are not part of 130). For every file:
   Art      data, text, or script (executable, first byte # or :)
   Regel    C: the WEGA original is copied (System III has nothing, or only the finished file, or a copy rule);
            G: System III makes the file (generator and inputs: taken 1:1 from the System III tree; the result must be byte-identical
               with the WEGA original, else the WEGA original is copied: the check is "offen" until the generator has run)
   SYSIII   the file of that name in the System III tree: "=" same bytes as the WEGA file, "~" differs; source: usr/src/cmd/..., image: the
            installed file of the System III tree
-  Ziel     where the file goes in src/: a source directory of System III (usr/src/cmd/X/...) becomes src/cmd/X/...; a script src/cmd/NAME.sh;
-           else the path of the root below src/ (as src/etc/inittab)
+  Ziel     where the file goes in src/: a source directory of System III (usr/src/cmd/X/...) becomes src/common/cmd/X/...; a script src/common/cmd/NAME.sh;
+           else the path of the root below src/ (as src/common/etc/inittab)
   Korpus   ja: a corpus is required (owner: every script that lands in usr/bin); nein: no program reads... (a plain file: checkall's
            byte identity is the test); offen: a script outside usr/bin, to be decided
 Run: python3 host/tools/textfiles.py [WEGA_ROOT]   (needs the System III tree in tmp/sys3)"""
@@ -51,13 +51,13 @@ SRCDIR = [('usr/lib/help/term', 'text/shells.d/term'), ('usr/lib/help/text', 'te
 CHECKED = {'usr/lib/macros/': ('G', 'macrunch of System III with the calls of macros.mk; .src of System III with 12/14/6 lines changed (names of the '
                                      'company and of Tektronix taken out); macrunch changed: -n strips comments, else cat (checked 2026-11-17: byte-identical)')}
 CHECKED.update({
-    'usr/dict/h': ('G', 'spellin as in spell.mk; word lists of System III changed until the tables came out (byte-identical): see src/cmd/spell/Makefile'),
-    'usr/lib/llib-lc.ln': ('G', 'cpp -C | lint1 of the WEGA root; headers of the time made from src/head (include/): byte-identical, see src/cmd/lint/Makefile'),
-    'usr/lib/llib-port.ln': ('G', 'cpp -C | lint1 of the WEGA root; headers of the time made from src/head (include/): byte-identical, see src/cmd/lint/Makefile')})
+    'usr/dict/h': ('G', 'spellin as in spell.mk; word lists of System III changed until the tables came out (byte-identical): see src/common/cmd/spell/Makefile'),
+    'usr/lib/llib-lc.ln': ('G', 'cpp -C | lint1 of the WEGA root; headers of the time made from src/common/head (include/): byte-identical, see src/common/cmd/lint/Makefile'),
+    'usr/lib/llib-port.ln': ('G', 'cpp -C | lint1 of the WEGA root; headers of the time made from src/common/head (include/): byte-identical, see src/common/cmd/lint/Makefile')})
 GEN.append(('lib/ex2.13strings', ['plexus cmd/plx/ex: vi.mk, mkstr.c, ex*.c'], 'mkstr over the sources of ex (Plexus); ex_subr.c changed in one string'))
-CHECKED.update({'lib/ex2.13strings': ('G', 'mkstr (src/cmd/mkstr.c) over src/cmd/ex as in vi.mk: byte-identical')})
+CHECKED.update({'lib/ex2.13strings': ('G', 'mkstr (src/common/cmd/mkstr.c) over src/common/cmd/ex as in vi.mk: byte-identical')})
 GEN.append(('usr/lib/me/', ['4.4BSD-Lite share/me: Makefile, strip.sh, NAME.me'], 'sh strip.sh over the .me sources (4.4BSD-Lite), revisions copied'))
-CHECKED.update({'usr/lib/me/': ('G', 'strip.sh over the 4.4BSD-Lite sources adapted to the WEGA files (src/cmd/me): byte-identical; revisions is copied (BSD copies it too)')})
+CHECKED.update({'usr/lib/me/': ('G', 'strip.sh over the 4.4BSD-Lite sources adapted to the WEGA files (src/common/cmd/me): byte-identical; revisions is copied (BSD copies it too)')})
 ZIELDIR = []
 NOGEN = {'usr/lib/term/tab-12', 'usr/lib/term/tab630wp-12'}	# no System III source for these
 
@@ -117,17 +117,17 @@ def main():
             if f.startswith(zp):
                 srcrel = zd + b
         if script:
-            ziel = 'src/cmd/%s.sh' % b
+            ziel = 'src/common/cmd/%s.sh' % b
             korpus = 'ja (Vorgabe: Skript nach usr/bin)' if f.startswith('usr/bin/') else 'offen'
         else:
-            ziel = 'src/cmd/' + srcrel if srcrel else 'src/' + f
+            ziel = 'src/common/cmd/' + srcrel if srcrel else 'src/' + f
             korpus = 'nein'
         if rule == 'G':
-            ziel = 'made by the build from src/cmd/' + os.path.dirname(gen[-1]) + '/'
+            ziel = 'made by the build from src/common/cmd/' + os.path.dirname(gen[-1]) + '/'
         miss = [g for g in gen if not os.path.isfile(os.path.join(S, SC, g))]
         tab.append((f, art, rule, ziel, korpus, sys3, gen, miss, note, os.path.getsize(w)))
     out = ['# Text and data files still to take into src/ (increment 130)', '',
-           'Generated by `host/tools/textfiles.py` from `src/COVERAGE.md` (do not edit). Binaries and archives are not part of 130.', '',
+           'Generated by `host/tools/textfiles.py` from `host/COVERAGE.md` (do not edit). Binaries and archives are not part of 130.', '',
            'Rules (owner, 2026-11-17): the WEGA file is copied; System III and Plexus are ideas. Exception **G**: System III makes the file',
            '(generator and inputs 1:1 from the System III tree) - the result must be byte-identical with the WEGA file, else **C**.',
            'A file System III only copies, or has nothing for, is **C**: the WEGA original. A script that lands in usr/bin gets a corpus.', '']

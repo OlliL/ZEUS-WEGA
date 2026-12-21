@@ -1,4 +1,4 @@
-# The cases of the corpus of su (compare/su/corpus.py); the format: host/recon/casefile.py. src = src/cmd/su.c.
+# The cases of the corpus of su (compare/su/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/su.c.
 
 == root-command
 # src: as root no password; with arguments the shell runs them

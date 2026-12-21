@@ -45,8 +45,8 @@ def feat(v,code):
     if re.search(r'\b'+v+r'\s*(\+\+|--)|(\+\+|--)\s*'+v+r'\b',code): f.append('inc')
     if re.search(r'\b'+v+r'\s*=[^=]',code): f.append('asg')
     return ','.join(f)
-progs={'make':['src/cmd/make/'+x for x in ['main.c','doname.c','misc.c','files.c','dosys.c','dyndep.c','prtmem.c']],
- 'diff':['src/cmd/diff.c'],'mail':['src/cmd/mail.c'],'nl':['src/cmd/nl.c'],'gpasswd':['src/cmd/gpasswd.c']}
+progs={'make':['src/common/cmd/make/'+x for x in ['main.c','doname.c','misc.c','files.c','dosys.c','dyndep.c','prtmem.c']],
+ 'diff':['src/common/cmd/diff.c'],'mail':['src/common/cmd/mail.c'],'nl':['src/common/cmd/nl.c'],'gpasswd':['src/common/cmd/gpasswd.c']}
 for prog,files in progs.items():
     for p in files:
         for name,params,preg,decl,code,e in funcs(W+p):

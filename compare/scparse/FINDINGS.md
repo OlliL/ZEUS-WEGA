@@ -35,18 +35,18 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cc/cparse/cgram1.y` | `sys3 usr/src/cmd/cc/pcc/mip/cgram.y` |  |
-| `src/cmd/cc/cparse/code1.c` | `sys3 usr/src/cmd/cc/pcc/mdp/code.c` |  |
-| `src/cmd/cc/cparse/comm1.c` | `sys3 usr/src/cmd/cc/pcc/mip/comm1.c` |  |
-| `src/cmd/cc/cparse/local1.c` | `sys3 usr/src/cmd/cc/pcc/mdp/local.c` |  |
-| `src/cmd/cc/cparse/optim1.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
-| `src/cmd/cc/cparse/pftn1.c` | `sys3 usr/src/cmd/cc/pcc/mip/pftn.c` | ftnarg (`V7 usr/src/cmd/mip/pftn.c`) |
-| `src/cmd/cc/cparse/scan1.c` | `sys3 usr/src/cmd/cc/pcc/mip/scan.c` |  |
-| `src/cmd/cc/cparse/sym1.c` | `V7 usr/src/cmd/mip/pftn.c` | upoff (`plexus cmd/cc/pcc.d/mip/pftn.c`), oalloc (`plexus cmd/cc/pcc.d/mip/pftn.c`), nidcl (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), uclass (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), fixclass (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`) |
-| `src/cmd/cc/cparse/trees1.c` | `sys3 usr/src/cmd/cc/pcc/mip/trees.c` | notlval (`V7 usr/src/cmd/mip/trees.c`), tymatch (`plexus cmd/cc/pcc.d/mip/trees.c`) |
-| `src/cmd/cc/cparse/vinit1.c` | `V7 usr/src/cmd/mip/pftn.c` | getstr (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), gotscal (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`) |
-| `src/cmd/cc/cparse/xdefs1.c` | `sys3 usr/src/cmd/cc/pcc/mip/xdefs.c` |  |
-| `src/cmd/lint/mip/comm1.c` | `sys3 usr/src/cmd/lint/mip/comm1.c` |  |
+| `src/common/cmd/cc/cparse/cgram1.y` | `sys3 usr/src/cmd/cc/pcc/mip/cgram.y` |  |
+| `src/common/cmd/cc/cparse/code1.c` | `sys3 usr/src/cmd/cc/pcc/mdp/code.c` |  |
+| `src/common/cmd/cc/cparse/comm1.c` | `sys3 usr/src/cmd/cc/pcc/mip/comm1.c` |  |
+| `src/common/cmd/cc/cparse/local1.c` | `sys3 usr/src/cmd/cc/pcc/mdp/local.c` |  |
+| `src/common/cmd/cc/cparse/optim1.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
+| `src/common/cmd/cc/cparse/pftn1.c` | `sys3 usr/src/cmd/cc/pcc/mip/pftn.c` | ftnarg (`V7 usr/src/cmd/mip/pftn.c`) |
+| `src/common/cmd/cc/cparse/scan1.c` | `sys3 usr/src/cmd/cc/pcc/mip/scan.c` |  |
+| `src/common/cmd/cc/cparse/sym1.c` | `V7 usr/src/cmd/mip/pftn.c` | upoff (`plexus cmd/cc/pcc.d/mip/pftn.c`), oalloc (`plexus cmd/cc/pcc.d/mip/pftn.c`), nidcl (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), uclass (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), fixclass (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`) |
+| `src/common/cmd/cc/cparse/trees1.c` | `sys3 usr/src/cmd/cc/pcc/mip/trees.c` | notlval (`V7 usr/src/cmd/mip/trees.c`), tymatch (`plexus cmd/cc/pcc.d/mip/trees.c`) |
+| `src/common/cmd/cc/cparse/vinit1.c` | `V7 usr/src/cmd/mip/pftn.c` | getstr (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`), gotscal (`sys3 usr/src/cmd/cc/vax/mip/pftn.c`) |
+| `src/common/cmd/cc/cparse/xdefs1.c` | `sys3 usr/src/cmd/cc/pcc/mip/xdefs.c` |  |
+| `src/common/cmd/lint/mip/comm1.c` | `sys3 usr/src/cmd/lint/mip/comm1.c` |  |
 
 ### Suspect
 

@@ -1,6 +1,6 @@
 # The cases of the corpus of down (compare/down/corpus.py); the format: host/recon/casefile.py. Every case runs as root with the
 # clock at 600000000; the users me (console) and bob (tty2, the image t2) are logged in (utmp in the layer's /etc), /etc/motd is the
-# case's own copy. Where an expectation comes from: src = src/cmd/down.sh (csh script, run by /bin/csh), man = /usr/man/manM/down.M
+# case's own copy. Where an expectation comes from: src = src/common/cmd/down.sh (csh script, run by /bin/csh), man = /usr/man/manM/down.M
 # and shut.M (shut sends warnings to the logged in users, minimum down time 5 minutes). shut waits minutes of real time: the cases
 # end it by the interrupt (INT, which down catches: onintr fixer).
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """covcheck.py COVERAGE.md INSTALL - the files checkall expects in the install tree.
 
-Every file that src/COVERAGE.md lists as exact or partial must be in INSTALL; a missing one is printed ("missing FILE
+Every file that host/COVERAGE.md lists as exact or partial must be in INSTALL; a missing one is printed ("missing FILE
 (STATUS)") and the exit status is 1. A file of INSTALL that COVERAGE.md does not list as exact or partial is printed as "new FILE" and is no
 error: coverage.py takes it in after the run (checkall.sh -b, then host/tools/coverage.py).
 """

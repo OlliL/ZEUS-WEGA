@@ -1,4 +1,4 @@
-"""Corpus of nohup (host/recon/corpusrun.py): the original /bin/nohup against the build (src/cmd/nohup, nohup.c of System
+"""Corpus of nohup (host/recon/corpusrun.py): the original /bin/nohup against the build (src/common/cmd/nohup, nohup.c of System
 III with the WEGA sccsid, ccv0, libc-v1.a), on the cases of compare/nohup/tests.txt (host/recon/casefile.py): a command
 with its arguments, the usage and a command that is not there. The standard output of a step is a pipe: no nohup.out
 (the terminal cases are not in the corpus)."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'nohup'
 ORIG = 'bin/nohup'
 PROG = 'nohup'
-CANDIDATES = {'wega': 'src/cmd/nohup'}
+CANDIDATES = {'wega': 'src/common/cmd/nohup'}
 INSTALLED = True	# called by its path from a shell
 TIMEOUT = 60
 

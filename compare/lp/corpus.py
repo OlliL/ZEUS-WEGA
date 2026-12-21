@@ -1,4 +1,4 @@
-"""Corpus of lp (host/recon/corpusrun.py): the original /usr/lib/lp against the build (src/cmd/backend: backend.c, 2.5 11/22/82: filters (isprint), no title page but the big letters of -b),
+"""Corpus of lp (host/recon/corpusrun.py): the original /usr/lib/lp against the build (src/common/cmd/backend: backend.c, 2.5 11/22/82: filters (isprint), no title page but the big letters of -b),
 at its place in the tree (INSTALLED), on the cases of compare/lp/tests.txt (host/recon/casefile.py). The clock is fixed (the
 title page prints the time)."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'lp'
 ORIG = 'usr/lib/lp'
 PROG = 'lp'
-CANDIDATES = {'wega': 'src/cmd/backend/lp'}
+CANDIDATES = {'wega': 'src/common/cmd/backend/lp'}
 INSTALLED = True
 TIMEOUT = 60
 

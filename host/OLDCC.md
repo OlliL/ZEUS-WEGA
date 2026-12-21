@@ -9,7 +9,7 @@ found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which
 ## State
 
 With `make PROG CC=ccv0p` and strip these are byte-identical with the originals: cpp, cparse, scparse, codgen, scodgen,
-popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1p: prs, objsu, error, bcheck, lint1, lint2. With v1l: lex, size, od (hd). With v1j: dd, write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `src/COVERAGE.md` built by an old compiler is exact.
+popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1p: prs, objsu, error, bcheck, lint1, lint2. With v1l: lex, size, od (hd). With v1j: dd, write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `host/COVERAGE.md` built by an old compiler is exact.
 
 ## 1 Terms and building
 
@@ -20,7 +20,7 @@ popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. 
 - **Dn**: one difference between the output of an old compiler and that of the shipped one (section 3).
 - **switch** `OLD_Dn`: a compile-time switch in the sources of a pass that turns the shipped behaviour into the old one.
   The normal build sets none, so it stays byte-identical with the shipped passes.
-- **version** vN: a set of switches that together give one old compiler (section 2), built in `src/cmd/<pass>/vN` and
+- **version** vN: a set of switches that together give one old compiler (section 2), built in `src/common/cmd/<pass>/vN` and
   run through the driver `ccvN`.
 - **witness**: a function whose original code a switch makes equal. **Test bench**: `host/recon/witness.py`, the
   System III sources of WEGA programs of one compiler time, compiled with a version and aligned with the originals. WEGA
@@ -33,8 +33,8 @@ peephole optimizer (descends from the Plexus `c2`); cas decides the jump forms.
 - The old versions are native WEGA programs only (built with the shipped cc, run in the emulator). The host versions
   (`host/cc/codgen`, `host/cc/popt`, ...) get no switches, except `host/cas/casold`, used by the models.
 - One source and one Makefile per pass; every old version is a target of it, built in its own directory with its switches
-  (`src/cmd/cc/cparse/build/nonsegv1`, `codgen/build/nonsegv1l`, ..., the segmented v1 passes in `build/segv1`; `make old`,
-  `make oldinstall`). The cas of v0 and v0p is `make oldcas` in `src/cmd/cas` (built in `old/`). Built programs are not in git.
+  (`src/common/cmd/cc/cparse/build/nonsegv1`, `codgen/build/nonsegv1l`, ..., the segmented v1 passes in `build/segv1`; `make old`,
+  `make oldinstall`). The cas of v0 and v0p is `make oldcas` in `src/common/cmd/cas` (built in `old/`). Built programs are not in git.
 - The driver `cc.c` with `OLD_V1`, `OLD_V0`, `OLD_V0P` runs `/lib/vN/cparse`, `codgen`, `popt`. The old drivers look for `/lib/vN` and `/lib/old`
   relative to their own directory (`DIR/ccvN`: `DIR/../lib/vN`; started by name they search themselves in `PATH`), so OLDROOT can be any directory; the rest is that of the system. `sccv1` (`-DSCC -DOLD_V1`) runs `/lib/v1/scparse`,
   `scodgen`, `spopt`, built with the switches of v1. v0 and v0p run `/lib/old/cas`;
@@ -43,7 +43,7 @@ peephole optimizer (descends from the Plexus `c2`); cas decides the jump forms.
   (`host/tools/oldroot.sh`, default `tmp/oldroot`, bin and lib real directories, guest /tmp shared). Then
   `z8k-emu -r <oldroot> /bin/ccv0p -c -O foo.c`. After the checkout moved, the tree is made again (else `sccvc` cannot
   load `/lib/cpp`); a pass changed in the sources is old in it until then (the old cas: `make oldinstall PREFIX=<oldroot>`
-  in `src/cmd/cas`). A copy of it per parallel run: its `tmp` is a symbolic link into the WEGA tree, each copy needs its own.
+  in `src/common/cmd/cas`). A copy of it per parallel run: its `tmp` is a symbolic link into the WEGA tree, each copy needs its own.
 - The switches of codgen are set in `codgen/oldcc.h`, the version Makefile names only `OLD_V0` or `OLD_V0P`: the native
   cc takes about 160 characters of -D options.
 
@@ -52,7 +52,7 @@ peephole optimizer (descends from the Plexus `c2`); cas decides the jump forms.
 
 
 Most programs carry the stamp of their start-up file, `@[$]crt0.s Rev : 3.x <date>`, made at the build
-(`src/lib/libc/nonseg/crt/mkcrt0.sh`, `crt0.list`); the libc members linked into a program date it too. The passes cparse,
+(`src/common/lib/libc/nonseg/crt/mkcrt0.sh`, `crt0.list`); the libc members linked into a program date it too. The passes cparse,
 codgen, popt and cas have no stamp; their newest source dates are cparse 10/06/83, codgen 08/24/83, popt 03/25/83,
 cas 07/83. The date of a source does not date the compiler that built it.
 
@@ -62,7 +62,7 @@ literals, the shipped one pads every odd one to an even address. D1, read from t
 register variables: "slots" (as many never used frame words as saved registers: v1), "tight" (no unused word: v0),
 "loose" (shipped).
 
-The compiler of each exact program (`src/COVERAGE.md`, `LIBC_MEMBERS.md`), by its build stamp:
+The compiler of each exact program (`host/COVERAGE.md`, `LIBC_MEMBERS.md`), by its build stamp:
 
 | Time (build stamp) | D12 of the data | Programs (examples) | Compiler |
 |---|---|---|---|
@@ -111,7 +111,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   buildtree; a unary minus or an operator above it then stays: `-(long)(char *)sizeof(x)` gives codgen the minus of a
   long constant (template 020: `subl rr4,rr4; subl rr4,#20`), `-(long)sizeof(x)` gives `ldl rr4,#-20`. The operand is
   also evaluated before the simple arguments of the call. Witness: login utscan (07/83).
-- stdio of the time (`src/head/oldv7/stdio.h`): `char *_ptr` and the V7 forms of getc/putc (`--_cnt >= 0` first); the stdio.h of the WEGA tree has
+- stdio of the time (`src/common/head/oldv7/stdio.h`): `char *_ptr` and the V7 forms of getc/putc (`--_cnt >= 0` first); the stdio.h of the WEGA tree has
   `unsigned char *_ptr` and the other order.
 
 ### v1c (02/83, libcisam)
@@ -161,7 +161,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   rdwr 0_1, atoi 0_3, filbuf 0_1, malloc 0_1 (before by v1q, v1 with `OLD_D14Q` and the popt of v1: the same bytes; v1q
   went 2026-12-02). Not yet checked: the other witnesses of the tcc form (acctcom, error, units; increment 161).
 - shut (11/24/82): its tcc form is the libc member doscan 0_3, whose frames have no temporary for a return: the codgen of v1l
-  with `OLD_D1R`, a combination no driver has; kept as `src/lib/oldlibc/doscan/0_3.s` (owner 2026-12-01).
+  with `OLD_D1R`, a combination no driver has; kept as `src/common/lib/oldlibc/doscan/0_3.s` (owner 2026-12-01).
 
 ### v1j (12/82, 01/83, the compiler of dd, the acct programs and libc modules)
 
@@ -222,34 +222,34 @@ v1j (11/82 .. 01/07/83): no temporary for a return, `?:` through a temporary, an
 
 ### vk: the compiler of the kernel objects
 
-The objects of `/wega` (`usr/sys/sys/LIB1`, `usr/sys/dev/LIB2`) were made by an older scc. `sccvk` (`-DSCC -DOLD_VK` in `src/cmd/cc`) runs `/lib/vk/scparse`
-(built in `src/cmd/cc/cparse/build/segvk`, `OLD_D25` and `OLD_D1S`), `/lib/vk/scodgen` (`src/cmd/cc/codgen/build/segvk`, `OLD_VK` in `oldcc.h` = `OLD_D3` and `OLD_D24`) and the
-`/lib/vk/spopt` (`src/cmd/cc/popt/build/segvk`: the shipped spopt with `OLD_D29`). No source form gives them; sccv1 (v1 scparse and spopt) is further away. Witnesses (identical):
+The objects of `/wega` (`usr/sys/sys/LIB1`, `usr/sys/dev/LIB2`) were made by an older scc. `sccvk` (`-DSCC -DOLD_VK` in `src/common/cmd/cc`) runs `/lib/vk/scparse`
+(built in `src/common/cmd/cc/cparse/build/segvk`, `OLD_D25` and `OLD_D1S`), `/lib/vk/scodgen` (`src/common/cmd/cc/codgen/build/segvk`, `OLD_VK` in `oldcc.h` = `OLD_D3` and `OLD_D24`) and the
+`/lib/vk/spopt` (`src/common/cmd/cc/popt/build/segvk`: the shipped spopt with `OLD_D29`). No source form gives them; sccv1 (v1 scparse and spopt) is further away. Witnesses (identical):
 ureg, sys1, tt0 (D3), sig, sys2, sys3, debug (D24, D25), lock (D3), tty (D29), and with D1S all modules of Zilog, those with a version string (20 in sys, also mem, partab, sys of dev), without an unused local (alloc, fio,
 iget, lock, nami, sig, slp, sys1, sys3, text had some; which headers stand in front counts: `OLDCC_REGSLOTS.md`). The modules of WEGA itself (no version string: machdep, main, prf, rdwri, timer, trap, the drivers) are
-of the shipped scc; backup, printfv, syscall and rint differ with sccvk. Also kva.c and kpa.c of /bin/ps (08/25/83, the crash dump modules; ps.c itself by the shipped scc), also in /bin/pstat (pstat.c, 11/18/83, without -O, by the shipped scc). The `make install` of `src/uts` is identical in all 31 files, `wega` and `LIB2` included.
+of the shipped scc; backup, printfv, syscall and rint differ with sccvk. Also kva.c and kpa.c of /bin/ps (08/25/83, the crash dump modules; ps.c itself by the shipped scc), also in /bin/pstat (pstat.c, 11/18/83, without -O, by the shipped scc). The `make install` of `src/wega/uts` is identical in all 31 files, `wega` and `LIB2` included.
 
 - Switches: `OLDCC_SWITCHES_sccvk.md`; section 3.
 
 ### vl: the compiler of libc.a and slibc.a
 
 The C members of `/lib/libc.a` and `/lib/slibc.a` (sources 08/83 and 09/83) come out of the shipped cc and scc except a few;
-their compiler was the shipped one a little earlier. `ccvl` and `sccvl` (`-DOLD_VL` in `src/cmd/cc`, built in
+their compiler was the shipped one a little earlier. `ccvl` and `sccvl` (`-DOLD_VL` in `src/common/cmd/cc`, built in
 `build/nonsegvl`, `build/segvl`) run `/lib/vm/cparse` (the shipped one with `OLD_D1S`), the shipped gopt and popt (spopt), `/lib/vl/scparse` (the shipped one with `OLD_D25` and `OLD_D1S`) and `/lib/vl/codgen`,
-`/lib/vl/scodgen` (`src/cmd/cc/codgen/build/nonsegvl`, `build/segvl`; `OLD_VL` in `oldcc.h` = `OLD_D53`, `OLD_D57` and `OLD_D24`).
+`/lib/vl/scodgen` (`src/common/cmd/cc/codgen/build/nonsegvl`, `build/segvl`; `OLD_VL` in `oldcc.h` = `OLD_D53`, `OLD_D57` and `OLD_D24`).
 All 206 C members of the two libraries come out exact; the source forms they need are in the sources (doprnt: `_pfile != NULL &&
 ferror(_pfile)` and the block `lng:` behind the cases `O X U D l`; segmon: `char *mkseg()`, `sr[0].sr_seg`, `(i = i + 1) <=
 *nsegs`; slibc malloc: `union store *r` in front of `register unsigned onw` in realloc and an unused `int spare` in calloc).
 Both libraries are built by vl
-(`CC = ccvl`, `SCC = sccvl` in `src/lib/libc/Makefile`; owner's decision), so
+(`CC = ccvl`, `SCC = sccvl` in `src/common/lib/libc/Makefile`; owner's decision), so
 checkall measures every rule of vl on all their members. vl itself is compiled by the shipped cc: linked with
 the shipped /lib/libc.a and the old printf (stage 1), as every old pass but the scparse of vk (`libc-v5.a`, stage 2: the malloc counts,
-src/cmd/cc/cparse/Makefile). No member of the two libraries is left in `oldcc/`.
+src/common/cmd/cc/cparse/Makefile). No member of the two libraries is left in `oldcc/`.
 
 ### vm: the cparse of the programs of 11/18/83
 
 The programs with the SCCS lines of 11/16/83 .. 11/18/83 (`87wega3.2`) give some register locals an unused frame word
-(D1, register slots). `ccvm` (`-DOLD_VM` in `src/cmd/cc`, `build/nonsegvm`) runs the shipped passes with `/lib/vm/cparse`:
+(D1, register slots). `ccvm` (`-DOLD_VM` in `src/common/cmd/cc`, `build/nonsegvm`) runs the shipped passes with `/lib/vm/cparse`:
 the shipped cparse with `OLD_D1S` (`lookup` in sym1.c does not clear `sfldc` of a new symbol entry; the entry is
 malloc'd and can be a freed one whose `sfldc` still holds the 1 of a register parameter, and `oalloc` then gives the
 register local a frame word). Built by cc with the libc of stage 1 as the other old passes (the malloc decides which entries are stale: those of
@@ -277,8 +277,8 @@ Which entries the original had is not in the bytes; a form that fits is recorded
 local 1.5 (02/28/84) is a binary of Zilog as it seems: its SCCS line has the path and the trailer overwritten as in the ZEUS
 binaries the WEGA developers patched. The whole chain of ZEUS 3.21 (`tmp/zeus321_root`: `/bin/cc`, `/lib/libc.a`) gives the
 binary; of the passes only the cparse makes a difference (the ZEUS cparse with the shipped cpp, codgen, popt gives the object of the ZEUS chain, measured).
-`ccvz` (`-DOLD_VZ` in `src/cmd/cc`, `build/nonsegvz`) runs the shipped passes with `/lib/vz/cparse`: the shipped cparse with
-`OLD_D12B` (D12). Its libc is libc-v14 (`src/lib/oldlibc`: `_NFILE` 40 and six members of 1984). The .s of the ZEUS cparse has more
+`ccvz` (`-DOLD_VZ` in `src/common/cmd/cc`, `build/nonsegvz`) runs the shipped passes with `/lib/vz/cparse`: the shipped cparse with
+`OLD_D12B` (D12). Its libc is libc-v14 (`src/common/lib/oldlibc`: `_NFILE` 40 and six members of 1984). The .s of the ZEUS cparse has more
 lines that make no bytes (`.data` at the head, the order of `sp`, `fp`, an `.even` behind each initialised item): not modelled.
 Measured: local.c and three test files with every kind of static (char, char arrays, structs, pointers, float, double, long,
 short, unsigned, unions, enums, statics of a function) give the object of the ZEUS cparse.
@@ -286,7 +286,7 @@ short, unsigned, unions, enums, statics of a function) give the object of the ZE
 ### vq: the codgen of the spooler programs (09/12/83)
 
 dqueuer (09/12/83, crt0 3.2, padded, D1 loose: the shipped generation) subtracts the frame offsets of `OFFSET` of a first
-member at run time, as v0 and v1 do (D65), the shipped codgen not. `ccvq` (`-DOLD_VQ` in `src/cmd/cc`, `build/nonsegvq`) runs
+member at run time, as v0 and v1 do (D65), the shipped codgen not. `ccvq` (`-DOLD_VQ` in `src/common/cmd/cc`, `build/nonsegvq`) runs
 the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen with `OLD_D65`, built by the shipped cc as every old pass. Its
 users: dqueuer (nq, xq and lpr have the same idiom in setstat of icom.c).
 
@@ -313,12 +313,12 @@ all together), with these differences:
   cas; section 3) (v0p has no switch in popt).
 
 Which switch has which witness in cas and gopt: `OLDCC_SWITCHES_sccvc.md` (every switch of the vc pass builds, measured
-on every module of sccvc). `sccvc` is the compiler of `src/cmd/cas/Makefile` (`old/cas` stays with scc;
+on every module of sccvc). `sccvc` is the compiler of `src/common/cmd/cas/Makefile` (`old/cas` stays with scc;
 sccvc passes `-DSCCVC` to cpp, for the one form of cas the shipped scc cannot compile: `TABADDR` in cas.h):
-`src/cmd/cc/build/segvc`, `/lib/vc/scparse`, `/lib/vc/scodgen`, `/lib/vc/spopt`, `/lib/old/cas`; linked with
-`src/lib/slibc-v11.a`. The real build (`make` in `src/cmd/cas`, stripped) is byte-identical with `/bin/cas`; the state
+`src/common/cmd/cc/build/segvc`, `/lib/vc/scparse`, `/lib/vc/scodgen`, `/lib/vc/spopt`, `/lib/old/cas`; linked with
+`src/common/lib/slibc-v11.a`. The real build (`make` in `src/common/cmd/cas`, stripped) is byte-identical with `/bin/cas`; the state
 per function is in `compare/cas/FINDINGS.md`. The libc part of /bin/cas was not made by the tools of its own modules: its
-address constants have bit 31 clear (the shipped assembler; the cut members `NAME/0_2.s` of `src/lib/oldslibc` are assembled
+address constants have bit 31 clear (the shipped assembler; the cut members `NAME/0_2.s` of `src/common/lib/oldslibc` are assembled
 by `cas`, not by the assembler of sccvc), `errlst` has the data order of the old compiler (both tables, then the strings:
 `../libc/common/gen/errlst.c` by sccvc), and in `printf` the common `_rc` stands in front of the reference to `__pfile` (the
 linker places commons in the order of the symbols, `_rc` in front of `__pfile` of doprnt).
@@ -330,7 +330,7 @@ and both compares. Witnesses in /bin/cas: igetaddr, putrow (the only two `ldk r2
 ### The old libc members inside size, strip, ranlib, cas
 
 The Jan 1983 libc linked into these binaries shows D14 and differs from the shipped members by its source and by the
-compiler (D1, D8). Its members are kept as cas sources in `src/lib/oldlibc`.
+compiler (D1, D8). Its members are kept as cas sources in `src/common/lib/oldlibc`.
 
 ## 3 The differences
 
@@ -557,7 +557,7 @@ All in codgen.
   bench 135 -> 137. Behind `&&` and `||` the parameters the condition itself names stay known too (neqn integral:
   `if (p1 != 0 && p2 != 0) shift2(p, p1, p2)` passes p2 in r5 as it came; 2026-12-08). (guess) A table of two places for the parameters known at a jump. v0p keeps the fourth parameter of
   codgen notoff (an unused pointer) without a frame home. The libc member doscan 0_5 (atrun) needs v0 without it (innum
-  keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `src/lib/oldlibc/doscan/0_5.s`
+  keeps all six parameters in their registers behind the `||` label): no driver has that, kept as `src/common/lib/oldlibc/doscan/0_5.s`
   (owner 2026-12-04).
   Behind a jump that ends a return with a value (the code in front of the label) only the first two come back too
   (troff roman0 `if(!i)return(0);`: onesp and fivesp from their frame homes; 2026-12-12; behind other jumps all, neqn, chkout).
@@ -715,7 +715,7 @@ Not reproduced in v1: ld load1 (the store behind a dead `ldl rr4,rr2` shared wit
 
 ### D13 Pointer constants (old scc)
 
-The assembler of the old scc keeps bit 31 of a segmented address constant (`ldl rr2,#%87000030`) and of every address of an `.addr` (pointer tables, jump tables: `%8400xxxx`, `%8500xxxx`); the shipped one clears both, and both keep it clear in `.long`. vc `OLD_D13`: cas `assemble.c` (a long immediate goes through `genlop` with the flag of an address), `parser.y` and `p2loop.c` (pass 1 marks an `.addr` list by the tags 0xE0 and 0xE1, pass 2 calls `genlop` with the flag between them), and spopt (`popt/z21.c`: a jump table entry is printed as `.addr`, the shipped one prints `.long`; `/lib/vc/spopt`). The cut members of `slibc-v11` (doprnt, cnvt, endopen) have their jump tables as `.long` and bit 31 clear, as in /bin/cas. `/lib/old/cas` (`src/cmd/cas/old`, with `OLD_CAS`; `OLD_D13` acts only in segmented code, so v0 and v0p are not touched), built by scc. scparse of vc with `OLD_D13` (local1.c, trees1.c): the cast of a constant to a pointer masks with `0xff00ffff`, bit 31 stays; scodgen of vc with `OLD_D13` (mip/optim.2.5, under PASS3): in `int + constant address` the address goes to the left (`ldl rr2,#%87000030; add r3,i`), where the shipped codgen makes the int register the target and stops with "register jam" (cas stabp, itabp, stalloc, italloc, namalloc, jsymadj, symadjust: `(char *)STAB + i`). Witnesses: cas `ssymtab` (immediates), the pointer and jump tables in the data of cas.
+The assembler of the old scc keeps bit 31 of a segmented address constant (`ldl rr2,#%87000030`) and of every address of an `.addr` (pointer tables, jump tables: `%8400xxxx`, `%8500xxxx`); the shipped one clears both, and both keep it clear in `.long`. vc `OLD_D13`: cas `assemble.c` (a long immediate goes through `genlop` with the flag of an address), `parser.y` and `p2loop.c` (pass 1 marks an `.addr` list by the tags 0xE0 and 0xE1, pass 2 calls `genlop` with the flag between them), and spopt (`popt/z21.c`: a jump table entry is printed as `.addr`, the shipped one prints `.long`; `/lib/vc/spopt`). The cut members of `slibc-v11` (doprnt, cnvt, endopen) have their jump tables as `.long` and bit 31 clear, as in /bin/cas. `/lib/old/cas` (`src/common/cmd/cas/old`, with `OLD_CAS`; `OLD_D13` acts only in segmented code, so v0 and v0p are not touched), built by scc. scparse of vc with `OLD_D13` (local1.c, trees1.c): the cast of a constant to a pointer masks with `0xff00ffff`, bit 31 stays; scodgen of vc with `OLD_D13` (mip/optim.2.5, under PASS3): in `int + constant address` the address goes to the left (`ldl rr2,#%87000030; add r3,i`), where the shipped codgen makes the int register the target and stops with "register jam" (cas stabp, itabp, stalloc, italloc, namalloc, jsymadj, symadjust: `(char *)STAB + i`). Witnesses: cas `ssymtab` (immediates), the pointer and jump tables in the data of cas.
 
 ### D14 Varargs prologue and post-increment (old libc members)
 
@@ -751,7 +751,7 @@ them. Witness: `genswitch` of cparse (`range = p[++n].sval-p[2].sval;`). No sour
 ### D17 Jump and call form: the old cas
 
 `callr` and `jpr` are decided by cas. The old cas runs its jump optimization (`optim`) also during the first pass, and a forward jump
-to a label not defined yet becomes long there. Built with `-DOLD_CAS` (`host/cas/casold`, `src/cmd/cas/old`, `/lib/old/cas`).
+to a label not defined yet becomes long there. Built with `-DOLD_CAS` (`host/cas/casold`, `src/common/cmd/cas/old`, `/lib/old/cas`).
 
 - At an opening `{` with 176 undecided entries or more (`OLD_ENTBLK`; dc: the `{` of getwd has exactly 176, so its call of putwd stays long). The label of the
   function in front of the `{` is known then.
@@ -806,7 +806,7 @@ writes `%0000(r15)` for the home of a parameter where rmdir has `@r15`.
 
 v0a `OLD_D18A` (codgen, regargs): the stores of the parameters at offset 0 are `@fp` (`ld @r15,r7`, `ldm @r15,r5,#3`), the saves
 of r8 ... r14 stay `0(fp)` (OLD_D18). ex: every function with a parameter home at offset 0 (about 100); before, a sed rule of
-src/cmd/ex/shrink.sh made them.
+src/common/cmd/ex/shrink.sh made them.
 
 ### D19 Order of evaluation of the operands of a binary operator
 

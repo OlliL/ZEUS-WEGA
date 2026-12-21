@@ -1,4 +1,4 @@
-"""Corpus of gets (host/recon/corpusrun.py): the original /bin/gets against the build (src/cmd/gets, reconstructed from
+"""Corpus of gets (host/recon/corpusrun.py): the original /bin/gets against the build (src/common/cmd/gets, reconstructed from
 the binary: setbuf, gets, printf; ccv0, libc-v1.a with the gets of 07/82), on the cases of compare/gets/tests.txt
 (host/recon/casefile.py): one line of the standard input, the end of the input with and without an argument."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'gets'
 ORIG = 'bin/gets'
 PROG = 'gets'
-CANDIDATES = {'wega': 'src/cmd/gets'}
+CANDIDATES = {'wega': 'src/common/cmd/gets'}
 TIMEOUT = 60
 
 

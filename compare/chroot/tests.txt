@@ -1,5 +1,5 @@
 # The cases of the corpus of chroot (compare/chroot/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/chroot.M, src = src/cmd/chroot.c.
+# comes from: man = src/wega/man/manM/chroot.M, src = src/common/cmd/chroot.c.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

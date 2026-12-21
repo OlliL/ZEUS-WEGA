@@ -1,4 +1,4 @@
-# The cases of the corpus of mmt (compare/mmt/corpus.py); the format: host/recon/casefile.py. Where an expectation comes from: src = src/cmd/mmt.sh (a sh
+# The cases of the corpus of mmt (compare/mmt/corpus.py); the format: host/recon/casefile.py. Where an expectation comes from: src = src/common/cmd/mmt.sh (a sh
 # script; the options -a (troff -a: the text for the terminal), -e (eqn), -t (tbl), -y, - and others for troff are taken off while the
 # argument is not a readable file; then troff -cm (or -mm; mvt: -mv) over the files). mvt is the same file under another name.
 

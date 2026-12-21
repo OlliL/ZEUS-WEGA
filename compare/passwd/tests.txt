@@ -1,4 +1,4 @@
-# The cases of the corpus of passwd (compare/passwd/corpus.py); the format: host/recon/casefile.py. src = src/cmd/passwd.c.
+# The cases of the corpus of passwd (compare/passwd/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/passwd.c.
 
 == none
 -- case

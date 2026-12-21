@@ -6,7 +6,7 @@
 
 - The error of 4BSD (`cmd/error`, the six files of 10/16/80), with the SCCS lines of WEGA (1.1 02/04/83) in place of
   the Berkeley ones: its messages (`%d files contain errors:`, `File "%s" has %d total error messages.`) are those of
-  4BSD; 4.1cBSD and 2.9BSD have other texts and more functions. Source: `src/cmd/error/`.
+  4BSD; 4.1cBSD and 2.9BSD have other texts and more functions. Source: `src/common/cmd/error/`.
 
 ## WEGA's own (against 4BSD)
 

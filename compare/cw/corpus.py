@@ -1,4 +1,4 @@
-"""Corpus of cw (host/recon/corpusrun.py): the original /usr/bin/cw against the build (src/cmd/cw), on the cases of
+"""Corpus of cw (host/recon/corpusrun.py): the original /usr/bin/cw against the build (src/common/cmd/cw), on the cases of
 compare/cw/tests.txt (host/recon/casefile.py): the man page (cw.1) and every message and option of the source (System III cw.c with the WEGA sccsid, the shipped cc, libc-v12)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'cw'
 ORIG = 'usr/bin/cw'
 PROG = 'cw'
-CANDIDATES = {'wega': 'src/cmd/cw'}
+CANDIDATES = {'wega': 'src/common/cmd/cw'}
 TIMEOUT = 60
 
 

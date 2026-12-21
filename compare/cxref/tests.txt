@@ -1,5 +1,5 @@
 # The cases of the corpus of cxref (compare/cxref/corpus.py); the format: host/recon/casefile.py. Where an expectation comes from: src =
-# src/cmd/cxref.sh (a csh script: grep -n of the lines that start with a letter, ex removes everything that is not a function head
+# src/common/cmd/cxref.sh (a csh script: grep -n of the lines that start with a letter, ex removes everything that is not a function head
 # (not ending in ")", with static, long, short, line, switch, unsigned, return, break, bool, boolean, case, struct, int, char, extern,
 # a trailing colon or a backslash), turns "line:text" into "text ... line:" and sorts).
 

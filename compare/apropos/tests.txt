@@ -1,6 +1,6 @@
 # The cases of the corpus of apropos (compare/apropos/corpus.py); the format: host/recon/casefile.py. apropos reads
-# /usr/lib/whatis of the tree (INSTALLED). Where an expectation comes from: man = src/man/man1/apropos.1, src =
-# src/cmd/apropos.c (3BSD, "appropriate" spelt right).
+# /usr/lib/whatis of the tree (INSTALLED). Where an expectation comes from: man = src/wega/man/man1/apropos.1, src =
+# src/common/cmd/apropos.c (3BSD, "appropriate" spelt right).
 
 == found
 # man: every line of /usr/lib/whatis that contains the word

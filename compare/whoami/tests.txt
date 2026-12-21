@@ -1,5 +1,5 @@
 # The cases of the corpus of whoami (compare/whoami/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/whoami.1, src = src/cmd/whoami.c (4BSD with the message of WEGA). The users are those of
+# comes from: man = src/wega/man/man1/whoami.1, src = src/common/cmd/whoami.c (4BSD with the message of WEGA). The users are those of
 # /etc/passwd of the tree.
 
 == root

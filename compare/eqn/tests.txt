@@ -1,5 +1,5 @@
-# The cases of the corpus of eqn (compare/eqn/corpus.py); the format: host/recon/casefile.py. man = src/man/man1/eqn.1 (the WEGA
-# page, usr/man/man1/eqn.1), src = src/cmd/text/eqn.d. Each case runs eqn on t.in (the block of the case).
+# The cases of the corpus of eqn (compare/eqn/corpus.py); the format: host/recon/casefile.py. man = src/wega/man/man1/eqn.1 (the WEGA
+# page, usr/man/man1/eqn.1), src = src/common/cmd/text/eqn.d. Each case runs eqn on t.in (the block of the case).
 # The messages of the source no case reaches: host/increments/175-corpora-completeness.md, neqn and eqn.
 
 == plain

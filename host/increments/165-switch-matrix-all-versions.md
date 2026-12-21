@@ -39,9 +39,9 @@ version, not only the new ones: a switch can have witnesses in v0p and none in v
 
 Every list below is computed from the sources at the start of each run; a run on another commit gives other lists.
 
-1. **The versions and their passes.** The driver `src/cmd/cc/cc.c` names, per `OLD_V*`, the pass binaries it runs
+1. **The versions and their passes.** The driver `src/common/cmd/cc/cc.c` names, per `OLD_V*`, the pass binaries it runs
    (ccv0a: `/lib/v0a/codgen` and the cparse and popt of v0) and the assembler (the old cas `/lib/old/cas` or `/bin/cas`).
-   The build dirs of each pass are in its Makefile (`src/cmd/cc/{cpp,cparse,codgen,popt}/Makefile`, `build/nonsegv1r` ...).
+   The build dirs of each pass are in its Makefile (`src/common/cmd/cc/{cpp,cparse,codgen,popt}/Makefile`, `build/nonsegv1r` ...).
    So a version is a tuple of pass builds; a pass build can belong to several versions (the cparse of v0 serves v0 and v0a).
 2. **The switches of a pass build.** Not only `oldcc.h`: the CFLAGS of the rule of the build dir in the pass Makefile define
    switches too (`-DOLD_V1R`, `-DOLD_D3 -DOLD_D14Q -DOLD_D1R -DOLD_D67` for codgen v1r; `-DOLD_D12`, `-DOLD_D8L` ... for
@@ -55,7 +55,7 @@ Every list below is computed from the sources at the start of each run; a run on
    as "defined, not used". A switch whose removal does not build (it needs another one: `OLD_D2V` without `OLD_D2R`) is
    listed as "does not build alone", with the error line.
 4. **The programs and libraries of a version.** From the Makefiles, as `coverage.py` reads them (the rule of the object,
-   `$(CCV1R)` ..., the `.c.o` rule, also `src/lib/oldlibc/*/Makefile` and its libraries `libc-vN.a`, `src/cmd/*/Makefile`
+   `$(CCV1R)` ..., the `.c.o` rule, also `src/common/lib/oldlibc/*/Makefile` and its libraries `libc-vN.a`, `src/common/cmd/*/Makefile`
    of the programs with their own directory); the shared function, not a copy. Only what `checkall` says is exact or
    partial.
 
@@ -137,8 +137,8 @@ change" by hand or by a guess; a key either matches bytes or it does not.
 `python3 host/recon/matrixfind.py [--log DIR] [VERSION ...]`; the build log of `--log` comes from `checkall.sh -b` with
 `WBIN_LOG` and `WBIN_STORE` (`host/tools/wbin.sh`: each tool through `wlog.py`; 5.7 min, the log 2711 calls).
 
-- 18 versions (the drivers of `src/cmd/cc`): cc, scc and ccv0 ccv0a ccv0p ccv1 ccv1c ccv1l ccv1q ccv1r ccvl ccvm ccvz
-  sccv1 sccv1c sccvc sccvk sccvl; their passes as `cc.c` names them. The old cas (`/lib/old/cas`, `src/cmd/cas/old`) is a
+- 18 versions (the drivers of `src/common/cmd/cc`): cc, scc and ccv0 ccv0a ccv0p ccv1 ccv1c ccv1l ccv1q ccv1r ccvl ccvm ccvz
+  sccv1 sccv1c sccvc sccvk sccvl; their passes as `cc.c` names them. The old cas (`/lib/old/cas`, `src/common/cmd/cas/old`) is a
   pass of v0, v0a, v0p, vc with switches of its own: `OLD_CAS`, `OLD_D13` (-D of the rule). gopt is in every tuple; it
   runs only with an -O level (cc.c: optlev), none of the logged builds asks for one.
 - The switch sets agree with `OLDCC.md` (sampled: v1r, v1c, vk; the blocks of `oldcc.h`), with three differences to the
@@ -236,5 +236,5 @@ The first run 1:46 min on all cores, a second one 16 s (every stage from the sto
 - 2026-11-29: steps 3 and 4 (`host/recon/matrixrun.py`, the tables of 16 versions; switchmatrix.py, goptmodel.py and the two old tables gone).
 - 2026-11-29: the switches without a witness removed, four moved (owner; 64e659eb, proven by checkall -b); `OLD_D2TC`
   back: without it gopt does not compile, which the matrix had counted as no witness and checkall did not see (the loops
-  of src/cmd/Makefile went on behind a failed directory). The matrix counts such a module as a witness now ("e").
+  of src/common/cmd/Makefile went on behind a failed directory). The matrix counts such a module as a witness now ("e").
 

@@ -1,4 +1,4 @@
-"""Corpus of mvdir (host/recon/corpusrun.py): the original script /etc/mvdir against src/cmd/mvdir.sh, at its place in the tree
+"""Corpus of mvdir (host/recon/corpusrun.py): the original script /etc/mvdir against src/common/cmd/mvdir.sh, at its place in the tree
 (INSTALLED: the layer over ROOT of each case), on the cases of compare/mvdir/tests.txt (host/recon/casefile.py). The script
 runs the original /etc/link and /etc/unlink (the links of directories: host/z8k-emu/dirlink.c) as
 the super-user, which link needs for a directory. mv (compare/mv) has the program's own mvdir code and the set-user-id case."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'mvdir'
 ORIG = 'etc/mvdir'
 PROG = 'mvdir'
-CANDIDATES = {'wega': 'src/cmd/mvdir.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/mvdir.sh'}
 INSTALLED = True
 TIMEOUT = 60
 

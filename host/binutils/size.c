@@ -1,7 +1,7 @@
 static char sccsid[] __attribute__((unused)) = "@[$]size.c\t2.1  01/14/83 20:29:03 - 87wega3.2";
 
 /*
- * Host version (Linux, gcc): made from src/cmd/size.c by the port rules in
+ * Host version (Linux, gcc): made from src/common/cmd/size.c by the port rules in
  * host/HANDOFF_wega_disasm.md. The file structures are byte arrays in the Z8000 layout
  * (big endian, no padding; see sobj.h) and are read with the accessors; the swab of
  * objects with swapped bytes works on the raw bytes as in the original.

@@ -50,17 +50,17 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/adb/access.c` | `V7 usr/src/cmd/adb/access.c` |  |
-| `src/cmd/adb/command.c` | `V7 usr/src/cmd/adb/command.c` |  |
-| `src/cmd/adb/expr.c` | `V7 usr/src/cmd/adb/expr.c` |  |
-| `src/cmd/adb/format.c` | `sys3 usr/src/cmd/adb/pdp11/format.c` |  |
-| `src/cmd/adb/input.c` | `V7 usr/src/cmd/adb/input.c` |  |
-| `src/cmd/adb/main.c` | `V7 usr/src/cmd/adb/main.c` |  |
-| `src/cmd/adb/message.c` | `V7 usr/src/cmd/adb/message.c` |  |
-| `src/cmd/adb/pcs.c` | `V7 usr/src/cmd/adb/pcs.c` |  |
-| `src/cmd/adb/runpcs.c` | `V7 usr/src/cmd/adb/runpcs.c` |  |
-| `src/cmd/adb/sym.c` | `sys3 usr/src/cmd/adb/pdp11/sym.c` |  |
-| `src/cmd/adb/version.c` | `2BSD src/Mail/version.c` |  |
+| `src/common/cmd/adb/access.c` | `V7 usr/src/cmd/adb/access.c` |  |
+| `src/common/cmd/adb/command.c` | `V7 usr/src/cmd/adb/command.c` |  |
+| `src/common/cmd/adb/expr.c` | `V7 usr/src/cmd/adb/expr.c` |  |
+| `src/common/cmd/adb/format.c` | `sys3 usr/src/cmd/adb/pdp11/format.c` |  |
+| `src/common/cmd/adb/input.c` | `V7 usr/src/cmd/adb/input.c` |  |
+| `src/common/cmd/adb/main.c` | `V7 usr/src/cmd/adb/main.c` |  |
+| `src/common/cmd/adb/message.c` | `V7 usr/src/cmd/adb/message.c` |  |
+| `src/common/cmd/adb/pcs.c` | `V7 usr/src/cmd/adb/pcs.c` |  |
+| `src/common/cmd/adb/runpcs.c` | `V7 usr/src/cmd/adb/runpcs.c` |  |
+| `src/common/cmd/adb/sym.c` | `sys3 usr/src/cmd/adb/pdp11/sym.c` |  |
+| `src/common/cmd/adb/version.c` | `2BSD src/Mail/version.c` |  |
 
 ### Suspect
 

@@ -25,7 +25,7 @@ active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) w
 - Byte identity with the original has priority over fixing a bug found in the original: rebuild the bug first, record it in the quirks table, and fix it only when the owner says so.
 - SYSIII sources (tmp/sys3) can and should be the base for reconstructing the WEGA sources. They are allowed to be copied from. The Plexus sources (tmp/plexus) are the second base, above all for what is specific to the Z8000; they may be copied from too (owner 2026-11-22).
   For a library without a System III source, the unix-history-archive (see Local directories) may be copied from too (owner 2026-11-18).
-- V7 layout in `src/cmd`, except `src/cmd/cc`: a tree of the driver, the passes and the units they share (`mip/`, `z8000/`), see its README.md. Makefiles must also work with WEGA's native `make`:
+- V7 layout in `src/common/cmd`, except `src/common/cmd/cc`: a tree of the driver, the passes and the units they share (`mip/`, `z8000/`), see its README.md. Makefiles must also work with WEGA's native `make`:
   use `=` not `?=`, `cd dir ; $(MAKE)`.
 
 ## Working economically (tokens)
@@ -84,7 +84,7 @@ image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mo
                                                   # corpora did not use goes (host/tools/corpus_prune.py)
     make -C host checkall-nocache WEGA=<WEGA_ROOT>   # the same, the corpora without their store (.corpus)
     host/tools/corpus.sh [--wega|--host] [PROG ...]   # the corpus of a program (compare/PROG/corpus.py, host/recon/corpusrun.py): the original against every candidate
-    host/tools/coverage.py                            # src/COVERAGE.md: every file of the WEGA root, its source in src/, status (exact, partial, source, sys3, todo; checkall fails when an exact or partial file is not installed), compiler, libc (needs the install tree of checkall.sh -b)
+    host/tools/coverage.py                            # host/COVERAGE.md: every file of the WEGA root, its source in src/, status (exact, partial, source, sys3, todo; checkall fails when an exact or partial file is not installed), compiler, libc (needs the install tree of checkall.sh -b)
 
 ## Compile with the original tools (z8k-emu)
 
@@ -130,7 +130,7 @@ signal handlers run (`host/z8k-emu/README.md`, "Signals"); no core file is writt
   what a difference looks like and what fixed it: `host/SYMPTOMS.md`.
 - CPU instruction tables, segmented addressing: `tmp/cpu_docs`.
 - Man pages of the tools: `tmp/wega31_root/usr/man` (via `pcat`).
-- System behaviour, kernel interfaces: `tmp/wega31_kernel`, `src/uts`, `src/head/sys`.
+- System behaviour, kernel interfaces: `tmp/wega31_kernel`, `src/wega/uts`, `src/common/head/sys`.
 - Sources to start from: `tmp/sys3` (System III); for what is specific to the Z8000: `tmp/plexus` (see Rules). Original binaries: `tmp/wega31_root`;
   floppies: `tmp/wega31_disks`.
 - Real machine behaviour: `/mnt/share/git/mame/`, `mame/LOG.md` of the repository P8000 (github.com/OlliL/P8000, where this tree comes from).

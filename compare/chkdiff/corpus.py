@@ -1,4 +1,4 @@
-"""Corpus of chkdiff (host/recon/corpusrun.py): the original csh script /bin/chkdiff against src/cmd/chkdiff.sh, at its place in the
+"""Corpus of chkdiff (host/recon/corpusrun.py): the original csh script /bin/chkdiff against src/common/cmd/chkdiff.sh, at its place in the
 tree (INSTALLED), on the cases of compare/chkdiff/tests.txt. The versions are made by the original /bin/chkin."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'chkdiff'
 ORIG = 'bin/chkdiff'
 PROG = 'chkdiff'
-CANDIDATES = {'wega': 'src/cmd/chkdiff.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/chkdiff.sh'}
 INSTALLED = True
 TIMEOUT = 120
 

@@ -1,4 +1,4 @@
-# The cases of the corpus of echo (compare/echo/corpus.py); the format: host/recon/casefile.py. src = src/cmd/echo.c.
+# The cases of the corpus of echo (compare/echo/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/echo.c.
 
 == no-args
 # src: without arguments a newline

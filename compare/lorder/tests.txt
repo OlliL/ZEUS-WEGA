@@ -1,6 +1,6 @@
 # The cases of the corpus of lorder (compare/lorder/corpus.py); the format: host/recon/casefile.py. The object files are members of the libc of
 # the tree (ar x /lib/libc.a: printf.o uses doprnt.o, flsbuf.o and data.o, puts.o uses flsbuf.o and data.o, flsbuf.o uses data.o). Where an
-# expectation comes from: src = src/cmd/lorder.sh (nm -g, sed makes a list of the symbols each file defines (symdef) and uses (symref), sort, join:
+# expectation comes from: src = src/common/cmd/lorder.sh (nm -g, sed makes a list of the symbols each file defines (symdef) and uses (symref), sort, join:
 # the pairs "file-that-uses file-that-defines"; every file also stands with itself).
 
 == pairs

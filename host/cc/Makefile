@@ -1,6 +1,6 @@
 # cc: the WEGA C compiler driver built for Linux (a cross tool: it behaves
 # like /bin/cc of WEGA; it runs the passes, which are the WEGA programs run
-# under z8k-emu for now). Source: cc.c, taken over from ../../src/cmd/cc by the port rules in ../HANDOFF_wega_disasm.md.
+# under z8k-emu for now). Source: cc.c, taken over from ../../src/common/cmd/cc by the port rules in ../HANDOFF_wega_disasm.md.
 #
 #   make                 build ./cc and ./scc (the same source, scc with -DSCC)
 #   test                 ../tools/corpus.sh --host cc scc   (the corpora of ../../compare/cc and scc, no make target)

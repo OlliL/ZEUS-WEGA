@@ -1,4 +1,4 @@
-# The cases of the corpus of od (compare/od/tests.txt); the format: host/recon/casefile.py. src = src/cmd/od.c.
+# The cases of the corpus of od (compare/od/tests.txt); the format: host/recon/casefile.py. src = src/common/cmd/od.c.
 
 == default
 Hello, world!\011tab\012\000\001\002\177\200\377end

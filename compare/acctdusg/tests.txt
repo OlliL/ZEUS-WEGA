@@ -1,4 +1,4 @@
-# The cases of the corpus of acctdusg (compare/acctdusg/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctdusg.c:
+# The cases of the corpus of acctdusg (compare/acctdusg/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/acctdusg.c:
 # acctdusg [-u file] [-p passwd]: file names on stdin, their blocks charged to the owner of the home directory they lie in.
 
 == files

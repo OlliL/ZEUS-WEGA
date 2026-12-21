@@ -1,4 +1,4 @@
-"""Corpus of admin (host/recon/corpusrun.py): the original /usr/bin/admin against src/cmd/sccs/admin, at its place in the tree
+"""Corpus of admin (host/recon/corpusrun.py): the original /usr/bin/admin against src/common/cmd/sccs/admin, at its place in the tree
 (INSTALLED), on the cases of compare/admin/tests.txt (System III sccs/src/admin.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'admin'
 ORIG = 'usr/bin/admin'
 PROG = 'admin'
-CANDIDATES = {'wega': 'src/cmd/sccs/admin'}
+CANDIDATES = {'wega': 'src/common/cmd/sccs/admin'}
 INSTALLED = True
 TIMEOUT = 120
 

@@ -1,4 +1,4 @@
-"""Corpus of killall (host/recon/corpusrun.py): the original sh script /etc/killall against src/cmd/killall.sh, at its place in the tree
+"""Corpus of killall (host/recon/corpusrun.py): the original sh script /etc/killall against src/common/cmd/killall.sh, at its place in the tree
 (INSTALLED), on the cases of compare/killall/tests.txt. killall takes the processes from the original /bin/ps -ef and his own terminal
 from who am i (utmp in the layer) and kills the others. ps reads the process table of the case (machine: proc lines, host/tools/mkmachine.py: the memory of
 the machine, read through /dev/kmem and /dev/mem). The processes of the model are no host
@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'killall'
 ORIG = 'etc/killall'
 PROG = 'killall'
-CANDIDATES = {'wega': 'src/cmd/killall.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/killall.sh'}
 INSTALLED = True
 TIMEOUT = 120
 PRE = ['machine: user 0 0', 'machine: pids', 'machine: time 600000000', 'machine: console',

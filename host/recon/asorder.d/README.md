@@ -10,9 +10,9 @@
   slot after its procedure); a name already there as a label or a constant swallows a later `external` of the same name
   (the name is then not in the object at all); a name in other case is another entry with the same home; a name used
   twice, or in two procedures, is one entry.
-- `dcheck_v7_ccv0.s`: src/cmd/dcheck.c with the declarations in the V7 order, `ccv0 -O -S`. The model gives the bss order
+- `dcheck_v7_ccv0.s`: src/common/cmd/dcheck.c with the declarations in the V7 order, `ccv0 -O -S`. The model gives the bss order
   of /etc/dcheck (sblock itab nfiles fi ilist nerror ino headpr iaddr ecount).
-- `cpp_sys3_ccv0p.s`: src/cmd/cc/cpp/cpp.c with the common data in the order of the System III source, `ccv0p -O -S`;
+- `cpp_sys3_ccv0p.s`: src/common/cmd/cc/cpp/cpp.c with the common data in the order of the System III source, `ccv0p -O -S`;
   `cpp.bss`: the order of the 57 commons of /lib/cpp. The model: all 57 with the EPU names and the names cut to 8
   characters (`_bufstack` as `_bufstac`; whole: 47 in place, the ten from it on behind it); 42 without the EPU names.
 - `probe.sh NAME...`: the order /bin/as writes the given names in (WEGA_ROOT, emulator paths inside).

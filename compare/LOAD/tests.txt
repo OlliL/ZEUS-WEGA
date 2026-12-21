@@ -1,5 +1,5 @@
 # The cases of the corpus of LOAD (compare/LOAD/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = load.1 of the WEGA root, comm = WEGA-Dienstprogramme A ch. 4 (COMM), src = src/cmd/comm.d/LOAD.c
+# comes from: man = load.1 of the WEGA root, comm = WEGA-Dienstprogramme A ch. 4 (COMM), src = src/common/cmd/comm.d/LOAD.c
 # (written from the binary). LOAD FILE: 0 and the records "/AAAA LL SS data CC" on the standard output, each answered
 # on the standard input by 0 (ack), 7 (nak: again, at most 10 times) or 9 (abort), each with a newline or \r; a
 # message is 9 and a line //.... The test files are made by SEND (X_MAGIC1) or copied from the tree.

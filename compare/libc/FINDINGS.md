@@ -13,31 +13,31 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/lib/libc/common/gen/abs.c` | `plexus lib/libc/z8000/gen/abs.c` |  |
-| `src/lib/libc/common/gen/ctime.c` | `plexus lib/libc/z8000/gen/ctime.c` |  |
-| `src/lib/libc/common/gen/execvp.c` | `plexus lib/libc/z8000/gen/execvp.c` |  |
-| `src/lib/libc/common/gen/getgrent.c` | `plexus lib/libc/z8000/gen/getgrent.c` |  |
-| `src/lib/libc/common/gen/l3.c` | `plexus lib/libc/z8000/gen/l3.c` |  |
-| `src/lib/libc/common/gen/mktemp.c` | `plexus lib/libc/z8000/gen/mktemp.c` |  |
-| `src/lib/libc/common/gen/nlist.c` | `V7 usr/src/libc/gen/nlist.c` |  |
-| `src/lib/libc/common/gen/perror.c` | `plexus lib/libc/z8000/gen/perror.c` |  |
-| `src/lib/libc/common/gen/qsort.c` | `V7 usr/src/libc/gen/qsort.c` |  |
-| `src/lib/libc/common/stdio/doscan.c` | `V7 usr/src/libc/stdio/doscan.c` |  |
-| `src/lib/libc/common/stdio/endopen.c` | `sys3 usr/src/lib/libc/vax/stdio/endopen.c` |  |
-| `src/lib/libc/common/stdio/fdopen.c` | `sys3 usr/src/lib/libc/vax/stdio/fdopen.c` |  |
-| `src/lib/libc/common/stdio/filbuf.c` | `V7 usr/src/libc/stdio/filbuf.c` |  |
-| `src/lib/libc/common/stdio/flsbuf.c` | `V7 usr/src/libc/stdio/flsbuf.c` |  |
-| `src/lib/libc/common/stdio/fseek.c` | `V7 usr/src/libc/stdio/fseek.c` |  |
-| `src/lib/libc/common/stdio/ftell.c` | `V7 usr/src/libc/stdio/ftell.c` |  |
-| `src/lib/libc/common/stdio/getpass.c` | `sys3 usr/src/lib/libc/vax/stdio/getpass.c` |  |
-| `src/lib/libc/common/stdio/getw.c` | `V7 usr/src/libc/stdio/getw.c` |  |
-| `src/lib/libc/common/stdio/popen.c` | `V7 usr/src/libc/stdio/popen.c` |  |
-| `src/lib/libc/common/stdio/putchar.c` | `sys3 usr/src/lib/libc/vax/stdio/putchar.c` |  |
-| `src/lib/libc/common/stdio/putw.c` | `V7 usr/src/libc/stdio/putw.c` |  |
-| `src/lib/libc/common/stdio/rew.c` | `V7 usr/src/libc/stdio/rew.c` |  |
-| `src/lib/libc/common/stdio/scanf.c` | `V7 usr/src/libc/stdio/scanf.c` |  |
-| `src/lib/libc/common/stdio/setbuf.c` | `V7 usr/src/libc/stdio/setbuf.c` |  |
-| `src/lib/libc/common/stdio/ungetc.c` | `V7 usr/src/libc/stdio/ungetc.c` |  |
+| `src/common/lib/libc/common/gen/abs.c` | `plexus lib/libc/z8000/gen/abs.c` |  |
+| `src/common/lib/libc/common/gen/ctime.c` | `plexus lib/libc/z8000/gen/ctime.c` |  |
+| `src/common/lib/libc/common/gen/execvp.c` | `plexus lib/libc/z8000/gen/execvp.c` |  |
+| `src/common/lib/libc/common/gen/getgrent.c` | `plexus lib/libc/z8000/gen/getgrent.c` |  |
+| `src/common/lib/libc/common/gen/l3.c` | `plexus lib/libc/z8000/gen/l3.c` |  |
+| `src/common/lib/libc/common/gen/mktemp.c` | `plexus lib/libc/z8000/gen/mktemp.c` |  |
+| `src/common/lib/libc/common/gen/nlist.c` | `V7 usr/src/libc/gen/nlist.c` |  |
+| `src/common/lib/libc/common/gen/perror.c` | `plexus lib/libc/z8000/gen/perror.c` |  |
+| `src/common/lib/libc/common/gen/qsort.c` | `V7 usr/src/libc/gen/qsort.c` |  |
+| `src/common/lib/libc/common/stdio/doscan.c` | `V7 usr/src/libc/stdio/doscan.c` |  |
+| `src/common/lib/libc/common/stdio/endopen.c` | `sys3 usr/src/lib/libc/vax/stdio/endopen.c` |  |
+| `src/common/lib/libc/common/stdio/fdopen.c` | `sys3 usr/src/lib/libc/vax/stdio/fdopen.c` |  |
+| `src/common/lib/libc/common/stdio/filbuf.c` | `V7 usr/src/libc/stdio/filbuf.c` |  |
+| `src/common/lib/libc/common/stdio/flsbuf.c` | `V7 usr/src/libc/stdio/flsbuf.c` |  |
+| `src/common/lib/libc/common/stdio/fseek.c` | `V7 usr/src/libc/stdio/fseek.c` |  |
+| `src/common/lib/libc/common/stdio/ftell.c` | `V7 usr/src/libc/stdio/ftell.c` |  |
+| `src/common/lib/libc/common/stdio/getpass.c` | `sys3 usr/src/lib/libc/vax/stdio/getpass.c` |  |
+| `src/common/lib/libc/common/stdio/getw.c` | `V7 usr/src/libc/stdio/getw.c` |  |
+| `src/common/lib/libc/common/stdio/popen.c` | `V7 usr/src/libc/stdio/popen.c` |  |
+| `src/common/lib/libc/common/stdio/putchar.c` | `sys3 usr/src/lib/libc/vax/stdio/putchar.c` |  |
+| `src/common/lib/libc/common/stdio/putw.c` | `V7 usr/src/libc/stdio/putw.c` |  |
+| `src/common/lib/libc/common/stdio/rew.c` | `V7 usr/src/libc/stdio/rew.c` |  |
+| `src/common/lib/libc/common/stdio/scanf.c` | `V7 usr/src/libc/stdio/scanf.c` |  |
+| `src/common/lib/libc/common/stdio/setbuf.c` | `V7 usr/src/libc/stdio/setbuf.c` |  |
+| `src/common/lib/libc/common/stdio/ungetc.c` | `V7 usr/src/libc/stdio/ungetc.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

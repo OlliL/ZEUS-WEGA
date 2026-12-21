@@ -1,4 +1,4 @@
-# The cases of the corpus of stty (compare/stty/corpus.py); the format: host/recon/casefile.py. src = src/cmd/stty.c.
+# The cases of the corpus of stty (compare/stty/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/stty.c.
 # Every step on the console (machine: console); with console keep a later step sees what an earlier one set:
 # each mode is set and the settings printed by stty -g (the modes from sane, raw and sane again: both directions).
 

@@ -1,5 +1,5 @@
-"""Corpus of UGETTY (host/recon/corpusrun.py): the original /etc/UGETTY against the build (src/cmd/UGETTY: getty without its
-output; the byte-identical build is the linked getty patched by src/cmd/ugetty.sh, the shipped build getty.c compiled with
+"""Corpus of UGETTY (host/recon/corpusrun.py): the original /etc/UGETTY against the build (src/common/cmd/UGETTY: getty without its
+output; the byte-identical build is the linked getty patched by src/common/cmd/ugetty.sh, the shipped build getty.c compiled with
 -DUGETTY), on the cases of the getty corpus (compare/getty/tests.txt, host/recon/casefile.py; the word getty of its steps
 is the program under test here): the output (UGETTY has
 none of its own, only /etc/login behind it prints), the exit status and the entries of /etc/utmp and /usr/adm/wtmp."""
@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'UGETTY'
 ORIG = 'etc/UGETTY'
 PROG = 'getty'
-CANDIDATES = {'wega': 'src/cmd/UGETTY'}
+CANDIDATES = {'wega': 'src/common/cmd/UGETTY'}
 TIMEOUT = 120
 ROOT_WRITES = ['etc/utmp', 'usr/adm/wtmp']	# rmut writes the entry of the line (the tree has neither file)
 

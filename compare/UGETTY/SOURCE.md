@@ -4,8 +4,8 @@
 changed: the 8 calls of puts and putchr (calr) in main and getname are nop (%8D07). It is a getty that writes nothing:
 no prompt, no echo of erase and kill, no echo of the name, no newline before /etc/login. Measured 2026-11-30 (cmp -l).
 
-The rebuild (owner 2026-11-30): `src/cmd/getty.c` has the 8 calls inside `#ifndef UGETTY`. The byte-identical build makes
-UGETTY from the linked getty with `src/cmd/ugetty.sh` (dd, echo, cmp: it runs on WEGA too), which first checks that the 16
+The rebuild (owner 2026-11-30): `src/common/cmd/getty.c` has the 8 calls inside `#ifndef UGETTY`. The byte-identical build makes
+UGETTY from the linked getty with `src/common/cmd/ugetty.sh` (dd, echo, cmp: it runs on WEGA too), which first checks that the 16
 bytes at the offsets are the 8 calls of that getty and fails otherwise; the shipped build ($(SHIP) set) compiles getty.c
 with -DUGETTY, since its code lies elsewhere. Byte-identical, measured 2026-11-30.
 

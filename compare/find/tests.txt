@@ -1,4 +1,4 @@
-# The cases of the corpus of find (compare/find/corpus.py); the format: host/recon/casefile.py. src = src/cmd/find.c.
+# The cases of the corpus of find (compare/find/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/find.c.
 
 == machine base default
 # the machine of every case of this file

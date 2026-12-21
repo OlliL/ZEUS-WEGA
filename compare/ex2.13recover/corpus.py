@@ -1,4 +1,4 @@
-"""Corpus of ex2.13recover (host/recon/corpusrun.py): the original /usr/lib/ex2.13recover against the build (src/cmd/ex:
+"""Corpus of ex2.13recover (host/recon/corpusrun.py): the original /usr/lib/ex2.13recover against the build (src/common/cmd/ex:
 exrecover.c of Plexus with the WEGA sccsid, ccv0p, libc-v11), at its place in the tree (INSTALLED), on the cases of
 compare/ex2.13recover/tests.txt (host/recon/casefile.py). exrecover lists the editor buffers saved in /usr/preserve (-r)
 and writes one of them back to its standard output (DIR NAME, as ex -r and :recover call it); the buffers of the cases are
@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'ex2.13recover'
 ORIG = 'usr/lib/ex2.13recover'
 PROG = 'ex2.13recover'
-CANDIDATES = {'wega': 'src/cmd/ex/ex2.13recover'}
+CANDIDATES = {'wega': 'src/common/cmd/ex/ex2.13recover'}
 INSTALLED = True
 TIMEOUT = 60
 ROOT_WRITES = ['usr/preserve/', 'usr/spool/mail/', 'tmp/']

@@ -1,7 +1,7 @@
 #!/bin/sh
 # nightly.sh [-b DOLLARS] NAME[:ORIG] | lib:LIBNAME ...: rebuild programs and libraries one after the other, each in a fresh
 # claude session (host/HOWTO_reconstruct.md, phase A, or "Libraries"), then checkall on its commit; at the end
-# src/COVERAGE.md again.
+# host/COVERAGE.md again.
 #
 #   ORIG is the path below the WEGA root (default bin/NAME), e.g. nl  cmp  csplit:usr/bin/csplit
 #   lib:LIBNAME a library and its segmented one (libm: lib/libm.a, lib/slibm.a), e.g. lib:libm  lib:libPW
@@ -33,7 +33,7 @@ for a in "$@"; do
 	before=`git rev-parse --short HEAD`
 	if [ -z "$orig" ]; then
 	msg="WEGA, increment 150: rebuild the library $name (and its segmented one) by host/HOWTO_reconstruct.md, section
-\"Libraries\" (host/recon/libsetup.py $name first; the pattern: src/lib/libl). Read CLAUDE.md and the HOWTO first.
+\"Libraries\" (host/recon/libsetup.py $name first; the pattern: src/common/lib/libl). Read CLAUDE.md and the HOWTO first.
 No subagents. A member still open after 6 attempts: note it in compare/$name/findings.json, put the archive in OPEN of
 host/tools/checkall.sh, do not go deeper. A library without any source: write that down in the log of increment 150,
 commit only that. Do not run checkall and do not regenerate COVERAGE.md: the script that started you runs checkall on
@@ -73,6 +73,6 @@ done
 # COVERAGE.md once for all of them
 (cd host && WEGA=$WEGA CHECK_NAME=cov CHECK_PATCH=`git rev-parse --short HEAD` sh tools/checkall.sh -b) > $L/coverage.log 2>&1 &&
 	(cd WEGA && WEGA=$WEGA INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py) &&
-	git add src/COVERAGE.md && git commit -q -m "COVERAGE.md after the nightly run: $*" &&
+	git add host/COVERAGE.md && git commit -q -m "COVERAGE.md after the nightly run: $*" &&
 	echo "`date '+%F %T'` COVERAGE.md committed" >> $S
 echo "`date '+%F %T'` done" >> $S

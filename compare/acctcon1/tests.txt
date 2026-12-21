@@ -1,4 +1,4 @@
-# The cases of the corpus of acctcon1 (compare/acctcon1/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctcon1.c:
+# The cases of the corpus of acctcon1 (compare/acctcon1/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/acctcon1.c:
 # acctcon1 [-p] [-t] [-l file] [-o file]: wtmp records on stdin become ctmp lines (the sessions) on stdout; pnpsplit reads /usr/lib/acct/holidays.
 
 == sessions

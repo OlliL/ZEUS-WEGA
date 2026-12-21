@@ -1,6 +1,6 @@
 # The cases of the corpus of halt (compare/halt/corpus.py); the format: host/recon/casefile.py. Every case runs as root with the clock
 # at 600000000; the users me (console) and bob (tty2, the image t2) are logged in (utmp in the layer's /etc), /etc/motd is the
-# case's own copy. Where an expectation comes from: src = src/cmd/halt.sh (csh script, the runner starts it with /bin/csh), man =
+# case's own copy. Where an expectation comes from: src = src/common/cmd/halt.sh (csh script, the runner starts it with /bin/csh), man =
 # /usr/man/manM/down.M for the context. sync of the emulator is not implemented (its message is on the diagnostic output of both).
 
 == run

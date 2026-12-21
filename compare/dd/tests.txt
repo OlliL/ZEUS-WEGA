@@ -1,4 +1,4 @@
-# The cases of the corpus of dd (compare/dd/corpus.py); the format: host/recon/casefile.py. src = src/cmd/dd.c.
+# The cases of the corpus of dd (compare/dd/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/dd.c.
 
 == copy
 The quick brown fox jumps over the lazy dog.

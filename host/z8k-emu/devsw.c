@@ -1,4 +1,4 @@
-/* devsw.c - the device switch (increment 162, layer 2): the tables of src/uts/conf/conf.c by major. A major where conf.c
+/* devsw.c - the device switch (increment 162, layer 2): the tables of src/wega/uts/conf/conf.c by major. A major where conf.c
  * has a driver the emulator does not have yet (mt, cpu2, rd, usr1..6) is 0 here, as a nodev major: ENXIO. Those come
  * after increment 175 (162, "Scope"). */
 #include "wega.h"

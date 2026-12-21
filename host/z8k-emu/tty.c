@@ -1,4 +1,4 @@
-/* tty.c - the line discipline of the console ("console tty" of the machine; increment 175, A2), as src/uts/dev/tty.c (canon, ttread,
+/* tty.c - the line discipline of the console ("console tty" of the machine; increment 175, A2), as src/wega/uts/dev/tty.c (canon, ttread,
  * ttwrite, ttiocom) and tt0.c (ttin, ttxput) have it: canonical input with erase, kill and end of file, RAW and CBREAK reads with
  * VMIN and VTIME, echo, interrupt and quit from the keyboard, the output modes (NL to CR NL, tabs to blanks, ...).
  *

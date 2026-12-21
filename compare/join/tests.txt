@@ -1,5 +1,5 @@
 # The cases of the corpus of join (compare/join/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/join.1, src = src/cmd/join.c. main returns 0; error exits 1 with "join: " and the
+# comes from: man = src/wega/man/man1/join.1, src = src/common/cmd/join.c. main returns 0; error exits 1 with "join: " and the
 # message.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

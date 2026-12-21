@@ -1,5 +1,5 @@
 # The cases of the corpus of rm (compare/rm/corpus.py); the format: host/recon/casefile.py. Compared: the output, the exit
-# status and the directory afterwards. Where an expectation comes from: man = /usr/man/man1/rm.1, src = src/cmd/rm.c.
+# status and the directory afterwards. Where an expectation comes from: man = /usr/man/man1/rm.1, src = src/common/cmd/rm.c.
 # Without a terminal on the standard input rm sets -f itself (src: !isatty(0)); the emulator has no terminal, so every
 # case runs as with -f: "x nonexistent" and the question for a file without write permission ("rm: x 444 mode") need the
 # terminal model (increment 120, not yet).

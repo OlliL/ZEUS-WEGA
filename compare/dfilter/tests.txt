@@ -1,5 +1,5 @@
 # The cases of the corpus of dfilter (compare/dfilter/corpus.py); the format: host/recon/casefile.py. Where an
-# expectation comes from: man = dfilter.1 of the WEGA root, src = src/cmd/dfilter.c (written from the binary).
+# expectation comes from: man = dfilter.1 of the WEGA root, src = src/wega/cmd/dfilter.c (written from the binary).
 # dfilter [-n]: the standard input with the underlines (_ BS x) and the bold print of nroff (x BS x BS x BS x BS x)
 # as the control sequences of the printer; od -c shows the output.
 

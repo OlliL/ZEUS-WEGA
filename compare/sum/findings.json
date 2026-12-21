@@ -28,7 +28,7 @@
    "callers": []
   },
   "main": {
-   "file": "src/cmd/sum.c",
+   "file": "src/common/cmd/sum.c",
    "orig": "0x0042",
    "size_orig": 492,
    "status": "exact",

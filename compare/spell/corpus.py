@@ -1,4 +1,4 @@
-"""Corpus of spell (host/recon/corpusrun.py): the original script /usr/bin/spell against src/cmd/spell.sh, at its place in the tree
+"""Corpus of spell (host/recon/corpusrun.py): the original script /usr/bin/spell against src/common/cmd/spell.sh, at its place in the tree
 (INSTALLED), on the cases of compare/spell/tests.txt. spell lists the words of its input that are not in the dictionary (deroff -w, sort, /usr/lib/spell with the tables of /usr/dict). The history file is a file of the case (H, else the script writes into /usr/dict/spellhist of the tree)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'spell'
 ORIG = 'usr/bin/spell'
 PROG = 'spell'
-CANDIDATES = {'wega': 'src/cmd/spell.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/spell.sh'}
 INSTALLED = True
 TIMEOUT = 120
 

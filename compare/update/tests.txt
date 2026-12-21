@@ -1,4 +1,4 @@
-# The cases of the corpus of update (compare/update/corpus.py); the format: host/recon/casefile.py. src = src/cmd/update.c
+# The cases of the corpus of update (compare/update/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/update.c
 # (no source known: written from the binary). There is no man page of update in WEGA.
 
 == machine fixed default

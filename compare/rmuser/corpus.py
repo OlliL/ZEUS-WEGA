@@ -1,4 +1,4 @@
-"""Corpus of rmuser (host/recon/corpusrun.py): the original sh script /etc/rmuser against src/cmd/rmuser.sh, at its place in the tree
+"""Corpus of rmuser (host/recon/corpusrun.py): the original sh script /etc/rmuser against src/common/cmd/rmuser.sh, at its place in the tree
 (INSTALLED), on the cases of compare/rmuser/tests.txt. /etc/passwd, /etc/group and /etc/whois are copies of the tree's files in the layer
 (ROOT_COPY); the case adds a user zed to them and makes his mail file in the layer; the console is the terminal (passwd asks twice for a
 password: the standard input). The script lists the files of the user with find / (the whole tree) into files.NAME of the case directory."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'rmuser'
 ORIG = 'etc/rmuser'
 PROG = 'rmuser'
-CANDIDATES = {'wega': 'src/cmd/rmuser.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/rmuser.sh'}
 INSTALLED = True
 ROOT_COPY = ['etc/passwd', 'etc/group', 'etc/whois']
 TIMEOUT = 300

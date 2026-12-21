@@ -1,6 +1,6 @@
 # The cases of the corpus of whatis (compare/whatis/corpus.py); the format: host/recon/casefile.py. whatis reads
 # /usr/lib/whatis of the tree (INSTALLED). Where an expectation comes from: man = whatis(1) of Berkeley, src =
-# src/cmd/whatis.c (2BSD). The exit status is not compared (RC_UNDEFINED).
+# src/common/cmd/whatis.c (2BSD). The exit status is not compared (RC_UNDEFINED).
 
 == found
 # man: the line of the name in /usr/lib/whatis

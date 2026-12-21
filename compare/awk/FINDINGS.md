@@ -24,15 +24,15 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/awk/awk.g.y` | `V7 usr/src/cmd/awk/awk.g.y` |  |
-| `src/cmd/awk/awk.lx.l` | `V7 usr/src/cmd/awk/awk.lx.l` |  |
-| `src/cmd/awk/b.c` | `V7 usr/src/cmd/awk/b.c` |  |
-| `src/cmd/awk/lib.c` | `V7 usr/src/cmd/awk/lib.c` |  |
-| `src/cmd/awk/main.c` | `V7 usr/src/cmd/awk/main.c` |  |
-| `src/cmd/awk/parse.c` | `V7 usr/src/cmd/awk/parse.c` |  |
-| `src/cmd/awk/run.c` | `V7 usr/src/cmd/awk/run.c` |  |
-| `src/cmd/awk/token.c` | `V7 usr/src/cmd/awk/token.c` |  |
-| `src/cmd/awk/tran.c` | `V7 usr/src/cmd/awk/tran.c` |  |
+| `src/common/cmd/awk/awk.g.y` | `V7 usr/src/cmd/awk/awk.g.y` |  |
+| `src/common/cmd/awk/awk.lx.l` | `V7 usr/src/cmd/awk/awk.lx.l` |  |
+| `src/common/cmd/awk/b.c` | `V7 usr/src/cmd/awk/b.c` |  |
+| `src/common/cmd/awk/lib.c` | `V7 usr/src/cmd/awk/lib.c` |  |
+| `src/common/cmd/awk/main.c` | `V7 usr/src/cmd/awk/main.c` |  |
+| `src/common/cmd/awk/parse.c` | `V7 usr/src/cmd/awk/parse.c` |  |
+| `src/common/cmd/awk/run.c` | `V7 usr/src/cmd/awk/run.c` |  |
+| `src/common/cmd/awk/token.c` | `V7 usr/src/cmd/awk/token.c` |  |
+| `src/common/cmd/awk/tran.c` | `V7 usr/src/cmd/awk/tran.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

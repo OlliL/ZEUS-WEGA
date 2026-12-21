@@ -1,5 +1,5 @@
 # The cases of the corpus of zmprint (compare/zmprint/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/mkmenu.1
-# (zmprint), dotmenu.5, menupath.5; src = src/cmd/zmenu/zmprint.c. Every step runs with HOME=. (corpus.py) unless a case
+# (zmprint), dotmenu.5, menupath.5; src = src/common/cmd/zmenu/zmprint.c. Every step runs with HOME=. (corpus.py) unless a case
 # sets it; zmprint reads no input: it prints the screen of the menu, the table of its options and the help screens. The date
 # and time of the head are masked (corpus.py).
 

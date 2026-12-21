@@ -7,7 +7,7 @@ CC_CMD= 	$(CC) -c $(CFLAGS)
 
 all:	sa.timer
 
-# files are here: src/uts/conf/
+# files are here: src/wega/uts/conf/
 libb.a:	bmisc.o sa.function.o
 	rm -f libb.a
 	ar qc libb.a sa.function.o bmisc.o

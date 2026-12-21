@@ -6,7 +6,7 @@
 
 - System III has a hand-written parser (`expres`, `ltoa`, `<regexp.h>`); WEGA's SCCS line names `expr.y 1.2 11/18/83`,
   and the binary has yyparse with the debug strings of the yaccpar. The source is V7 `expr.y` (the same in 32V, 3BSD),
-  built by the yacc of WEGA (`src/cmd/Makefile`: y.tab.c -> expr.c).
+  built by the yacc of WEGA (`src/common/cmd/Makefile`: y.tab.c -> expr.c).
 - What System III changed is not in WEGA: negative operands for arithmetic, `ltoa`, the error prefix `expr: `.
 
 ## WEGA's own (against V7 expr.y)

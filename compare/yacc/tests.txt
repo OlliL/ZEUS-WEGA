@@ -1,5 +1,5 @@
 # The cases of the corpus of yacc (compare/yacc/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/yacc.1;
-# src = src/cmd/yacc/y1.c .. y4.c. The default input t.in is the grammar; the outputs are the files y.tab.c, y.tab.h,
+# src = src/common/cmd/yacc/y1.c .. y4.c. The default input t.in is the grammar; the outputs are the files y.tab.c, y.tab.h,
 # y.output of the case directory.
 
 == calc

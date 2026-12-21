@@ -1,4 +1,4 @@
-"""Corpus of upkeep (host/recon/corpusrun.py): the original /etc/upkeep against the build (src/cmd/upkeep.c: written from
+"""Corpus of upkeep (host/recon/corpusrun.py): the original /etc/upkeep against the build (src/common/cmd/upkeep.c: written from
 the binary, ccv0p, libc-v7), on the cases of compare/upkeep/tests.txt (host/recon/casefile.py): every flag (i, l, d, f, s,
 m with add, change, delete, correct) on a directory d of the case, the answers on stdin, and the messages of the checks.
 Every case runs as root (upkeep changes modes and owners) with fixed process numbers (the temporary files /tmp/upk.a*).
@@ -14,7 +14,7 @@ import casefile  # noqa: E402
 NAME = 'upkeep'
 ORIG = 'etc/upkeep'
 PROG = 'upkeep'
-CANDIDATES = {'wega': 'src/cmd/upkeep'}
+CANDIDATES = {'wega': 'src/common/cmd/upkeep'}
 TIMEOUT = 30
 
 

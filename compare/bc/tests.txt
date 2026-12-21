@@ -1,6 +1,6 @@
 # The cases of the corpus of bc (compare/bc/corpus.py); the format: host/recon/casefile.py (the default file is t.in, the
 # default step bc t.in: bc reads t.in, then the standard input (empty), and ends dc with q).
-# Where an expectation comes from: man = /usr/man/man1/bc.1, src = src/cmd/bc/bc.y (rule of the grammar or function),
+# Where an expectation comes from: man = /usr/man/man1/bc.1, src = src/common/cmd/bc/bc.y (rule of the grammar or function),
 # dc = the arithmetic of dc(1) (results truncated to scale digits).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

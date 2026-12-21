@@ -1,5 +1,5 @@
 """Corpus of plzsys (host/recon/corpusrun.py; increment 170, step 4.5): the original /usr/bin/plzsys against the build
-of src/cmd/plz/sys and the C99 port (host/PLZ/sys, `make -C host plz`; its fixes: plzhost.py). It covers the language as
+of src/common/cmd/plz/sys and the C99 port (host/PLZ/sys, `make -C host plz`; its fixes: plzhost.py). It covers the language as
 completely as it can;
 nothing is random. Compared are the Z code (t.z), the listing (-l) and the list of errors (-e). The cases:
   the modules of plzgen.py (its groups: the comment there), with and without the symbols for the debugger
@@ -28,7 +28,7 @@ NAME = 'plzsys'
 ORIG = 'usr/bin/plzsys'
 PROG = 'plzsys'
 # host: the C99 port (host/PLZ/sys), which has fixes the original does not: plzhost.py says which differences are theirs
-CANDIDATES = {'wega': 'src/cmd/plz/sys/build/plzsys', 'host': 'host/PLZ/sys/plzsys'}
+CANDIDATES = {'wega': 'src/common/cmd/plz/sys/build/plzsys', 'host': 'host/PLZ/sys/plzsys'}
 # -t u80 with LONG (error 60): the original goes on behind the message and ends with SIGSEGV; the host program stops (KNOWLEDGE.md)
 NATIVE_NA = ['target-u80', 'cat_arith_u80']
 TIMEOUT = 120

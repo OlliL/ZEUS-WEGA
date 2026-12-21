@@ -16,9 +16,9 @@ Measured at commit 7f6f2e15 on 1 modules (table C).
 
 | Switch | Module | Function | Lines |
 |---|---|---|---|
-| OLD_D12B | src/cmd/remote/local | (data) | 515 |
-| OLD_D12B | src/cmd/remote/local | argcat | 5 |
+| OLD_D12B | src/common/cmd/remote/local | (data) | 515 |
+| OLD_D12B | src/common/cmd/remote/local | argcat | 5 |
 
 ## C: the modules of ccvz
 
-`src/cmd/remote/local`
+`src/common/cmd/remote/local`

@@ -1,4 +1,4 @@
-# The cases of the corpus of date (compare/date/corpus.py); the format: host/recon/casefile.py. src = src/cmd/date.c.
+# The cases of the corpus of date (compare/date/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/date.c.
 
 == machine base default
 # the machine of every case of this file

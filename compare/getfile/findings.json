@@ -79,7 +79,7 @@
    ]
   }
  },
- "note": "The source is getfile.c 1.7 of ZEUS (src/cmd/remote/getfile.c), set back to WEGA 1.6; byte-identical with ccvm. The corpus has only cases that end.",
+ "note": "The source is getfile.c 1.7 of ZEUS (src/common/cmd/remote/getfile.c), set back to WEGA 1.6; byte-identical with ccvm. The corpus has only cases that end.",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 344,

@@ -1,5 +1,5 @@
 # The cases of the corpus of spellout (compare/spellout/corpus.py); the format: host/recon/casefile.py. Where an
-# expectation comes from: man = src/man/man1/spell.1, src = src/cmd/spell/spellout.c. spellout TABLE: the words of the
+# expectation comes from: man = src/wega/man/man1/spell.1, src = src/common/cmd/spell/spellout.c. spellout TABLE: the words of the
 # standard input that are not in the hash table; -d: those that are.
 
 == not-in

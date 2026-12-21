@@ -1,5 +1,5 @@
 # The cases of the corpus of cb (compare/cb/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/cb.1, src = src/cmd/cb.c. cb reads the file named or the standard input; exit 2 on a
+# comes from: man = src/wega/man/man1/cb.1, src = src/common/cmd/cb.c. cb reads the file named or the standard input; exit 2 on a
 # message; main ends without exit (RC_UNDEFINED).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""coverage.py [-o FILE] - what is missing in src/ for a complete WEGA installation (writes src/COVERAGE.md).
+"""coverage.py [-o FILE] - what is missing in src/ for a complete WEGA installation (writes host/COVERAGE.md).
 
 One table per directory of the WEGA root. Status of a file:
   exact    a source exists and what it builds (make install) or its copy is byte-identical with the original
@@ -19,6 +19,22 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(REPO, 'src')
+sys.path.insert(0, HERE)
+import placement  # noqa: E402  (the tree of increment 178: src/common, src/wega)
+
+
+def newp(p):
+    """the path below src/ now of the path p of the tree before increment 178 (cmd/..., lib/..., head/...)"""
+    return placement.map_old('src/' + p, None)[4:]
+
+
+def oldp(p):
+    """p below src/ without its side (common/, wega/): the form of the rules below"""
+    return p.split('/', 1)[1] if p.split('/', 1)[0] in ('common', 'wega', 'zeus') else p
+
+
+def side(p):
+    return p.split('/', 1)[0] if p.split('/', 1)[0] in ('common', 'wega', 'zeus') else 'common'
 WEGA = os.environ.get('WEGA') or os.path.join(REPO, 'tmp', 'wega31_root')
 SYS3 = os.environ.get('SYS3') or os.path.join(REPO, 'tmp', 'sys3')
 INSTALL = os.environ.get('INSTALL') or os.path.join(os.environ.get('CHECK_TMP', '/tmp/wega_check'), 'install')
@@ -148,11 +164,17 @@ def installed_by(rel):
 
 def find_source(rel):
     """the path below src/ of the source of a root file, or None"""
+    p = _find_source(rel)
+    return newp(p) if p else None
+
+
+def _find_source(rel):
+    """the same in the paths of the tree before increment 178"""
     if rel in SOURCE:
         return SOURCE[rel]
     if rel.startswith('usr/include/'):
         p = 'head/' + rel[len('usr/include/'):]
-        return p if os.path.exists(os.path.join(SRC, p)) else None
+        return p if os.path.exists(os.path.join(SRC, newp(os.path.join(p)))) else None
     if rel.startswith('usr/lib/font/'):
         return 'cmd/text/roff.d/fonts.d'
     if rel.startswith('usr/lib/term/'):
@@ -161,26 +183,26 @@ def find_source(rel):
         return 'cmd/text/roff.d/termv7.d'
     if rel.startswith('usr/man/'):
         p = 'man/' + rel[len('usr/man/'):]
-        return p if os.path.exists(os.path.join(SRC, p)) else None
+        return p if os.path.exists(os.path.join(SRC, newp(os.path.join(p)))) else None
     name = os.path.basename(rel)
-    if rel.startswith('etc/') and os.path.exists(os.path.join(SRC, rel)):
+    if rel.startswith('etc/') and os.path.exists(os.path.join(SRC, newp(os.path.join(rel)))):
         return rel
-    if os.path.exists(os.path.join(SRC, 'cmd', name + '.sh')):
+    if os.path.exists(os.path.join(SRC, newp(os.path.join('cmd', name + '.sh')))):
         return 'cmd/%s.sh' % name
-    if name.startswith('dos') and os.path.isdir(os.path.join(SRC, 'cmd', 'doscopy')) and rel.startswith('usr/bin/'):
+    if name.startswith('dos') and os.path.isdir(os.path.join(SRC, newp(os.path.join('cmd', 'doscopy')))) and rel.startswith('usr/bin/'):
         return 'cmd/doscopy'
     if name.startswith('sa.') and rel.count('/') == 0:
         return 'cmd/standalone'
     for e in ('.y', '.c'):		# a yacc source before the C file it makes (egrep.y -> egrep.c)
-        if os.path.exists(os.path.join(SRC, 'cmd', name + e)):
+        if os.path.exists(os.path.join(SRC, newp(os.path.join('cmd', name + e)))):
             return 'cmd/%s%s' % (name, e)
-    if os.path.isdir(os.path.join(SRC, 'cmd', name)):	# a directory only: not a program left built in src/cmd
+    if os.path.isdir(os.path.join(SRC, newp(os.path.join('cmd', name)))):	# a directory only: not a program left built in src/common/cmd
         return 'cmd/%s' % name
     return None
 
 
 def read_make(path):
-    """a Makefile with its parts Make.vars, Make.1 ... beside it (src/cmd: too much for the make of WEGA in one file)"""
+    """a Makefile with its parts Make.vars, Make.1 ... beside it (src/common/cmd: too much for the make of WEGA in one file)"""
     d = os.path.dirname(path)
     parts = sorted(f for f in os.listdir(d) if re.match(r'Make\.(vars|\d+)$', f)) if os.path.isdir(d) else []
     return '\n'.join(open(p, errors='replace').read() for p in [path] + [os.path.join(d, f) for f in parts])
@@ -238,7 +260,8 @@ def tools(rel, src):
     if not src:
         return '-', '-'
     name = LINKOF.get(rel, os.path.basename(rel))
-    top = os.path.join(SRC, 'cmd', 'Makefile')
+    top = os.path.join(SRC, side(src), 'cmd', 'Makefile')
+    src, new = oldp(src), src
     text = read_make(top)
     tv = makefile_vars(top)
     if src.startswith('cmd/') and src.count('/') == 1 and src.endswith(('.c', '.y')):
@@ -250,10 +273,10 @@ def tools(rel, src):
         if not lib:
             lib = os.path.basename(tv.get('LIBC', 'libc.a'))
         return cc, lib
-    d = os.path.join(SRC, src)
+    d = os.path.join(SRC, new)
     mk = os.path.join(d, 'Makefile')
     if src.startswith('lib/') and name.endswith('.o') and src.endswith('/csu'):
-        return 'as', 'n/a (object)'		# crt0.o, scrt0.o: $(AS) in src/lib/libc/Makefile
+        return 'as', 'n/a (object)'		# crt0.o, scrt0.o: $(AS) in src/common/lib/libc/Makefile
     if src.startswith('lib/') and name.endswith('.a') and os.path.exists(mk):
         # a library: the compiler variables of its Makefile (CC, CCV1, CCV1C ...; the segmented one: SCC, SCCV1 ...);
         # an archive is not linked, so it has no libc
@@ -364,12 +387,12 @@ def complete(rel, k, src, cc, lib):
     if name.endswith('.o'):
         t = obj_tools(name)
         if name.startswith('s') and not mkrule(text, name) and mkrule(text, name[1:]) and 'SCC' in v:
-            # a segmented object made in build/seg under the name without s, by $(SCC) (src/lib: scnvt.o, sdoprnt.o)
+            # a segmented object made in build/seg under the name without s, by $(SCC) (src/common/lib: scnvt.o, sdoprnt.o)
             t = [os.path.basename(v['SCC'].split()[0]) if x == os.path.basename(v.get('CC', '').split()[0] if v.get('CC') else '') else x
                  for x in obj_tools(name[1:])]
         return join([t]), 'n/a (object)'
     if k == 'archive':
-        if cc == '-' or src.startswith('uts/'):
+        if cc == '-' or oldp(src).startswith('uts/'):
             objs = re.findall(r'^([\w./]+\.o)\s*:', text, re.M)
             cc = join([obj_tools(o) for o in objs] + ([tools_of(suffix[1])] if suffix else []))
         return cc, 'n/a (archive)'

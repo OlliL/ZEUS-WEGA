@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/users.c` | `4BSD usr/src/cmd/users.c` |  |
+| `src/common/cmd/users.c` | `4BSD usr/src/cmd/users.c` |  |
 
 ## Not reached by the corpus
 

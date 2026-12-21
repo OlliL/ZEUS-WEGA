@@ -1,5 +1,5 @@
 # The cases of the corpus of units (compare/units/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/units.1, src = src/cmd/units/units.c. stdin (t.in) gives the lines "you have" and
+# comes from: man = src/wega/man/man1/units.1, src = src/common/cmd/units/units.c. stdin (t.in) gives the lines "you have" and
 # "you want" in turn; at its end units prints a newline and exits 0 (src: get, stdin at EOF). The table is
 # /usr/lib/units of the tree unless a case gives its own.
 

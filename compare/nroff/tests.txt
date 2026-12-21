@@ -1,4 +1,4 @@
-# The cases of the corpus of nroff (compare/nroff/corpus.py); the format: host/recon/casefile.py. src = src/cmd/text/roff.d.
+# The cases of the corpus of nroff (compare/nroff/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/text/roff.d.
 # Each case runs nroff on t.in (the block of the case). No case uses the date registers or the process id.
 
 == fill

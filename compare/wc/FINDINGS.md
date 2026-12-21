@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/wc.c` | `V7 usr/src/cmd/wc.c` |  |
+| `src/common/cmd/wc.c` | `V7 usr/src/cmd/wc.c` |  |
 
 ## Not reached by the corpus
 

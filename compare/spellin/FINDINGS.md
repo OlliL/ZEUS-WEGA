@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/spell/spellin.c` | `V7 usr/src/cmd/spell/spellin.c` |  |
+| `src/common/cmd/spell/spellin.c` | `V7 usr/src/cmd/spell/spellin.c` |  |
 
 ## Not reached by the corpus
 

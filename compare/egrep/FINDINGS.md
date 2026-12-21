@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/egrep.y` | `sys3 usr/src/cmd/egrep.y` |  |
+| `src/common/cmd/egrep.y` | `sys3 usr/src/cmd/egrep.y` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

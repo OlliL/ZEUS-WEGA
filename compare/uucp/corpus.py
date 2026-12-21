@@ -1,4 +1,4 @@
-"""Corpus of uucp (host/recon/corpusrun.py): the original /bin/uucp against the build (src/cmd/uucp: uucp.c and logent.c of
+"""Corpus of uucp (host/recon/corpusrun.py): the original /bin/uucp against the build (src/common/cmd/uucp: uucp.c and logent.c of
 3BSD with the changes of WEGA, the modules of uux, the shipped cc), on the cases of compare/uucp/tests.txt
 (host/recon/casefile.py): copies here, sending,
 receiving, -e (it runs uux), USERFILE, the log, the errors."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'uucp'
 ORIG = 'bin/uucp'
 PROG = 'uucp'
-CANDIDATES = {'wega': 'src/cmd/uucp/uucp'}
+CANDIDATES = {'wega': 'src/common/cmd/uucp/uucp'}
 ROOT_COPY = ['usr/spool/uucp/remotelines', 'usr/lib/uucp/L.sys', 'usr/lib/uucp/USERFILE']	# the lock and log files of uucp go to the layer
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy

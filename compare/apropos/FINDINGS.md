@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/apropos.c` | `2BSD src/apropos.c` |  |
+| `src/common/cmd/apropos.c` | `2BSD src/apropos.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/gld.c` | `4.3BSD usr/src/bin/ld.c` | bcopy (`2.9BSD usr/net/src/netser/ftp/compat.c`) |
+| `src/wega/cmd/gld.c` | `4.3BSD usr/src/bin/ld.c` | bcopy (`2.9BSD usr/net/src/netser/ftp/compat.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

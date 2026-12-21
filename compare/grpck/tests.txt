@@ -1,6 +1,6 @@
 # The cases of the corpus of grpck (compare/grpck/corpus.py); the format: host/recon/casefile.py. The login names are
 # looked up in /etc/passwd of the tree. Where an expectation comes from: man = /usr/man/man1/grpck.1 (pwck(1M)), src =
-# src/cmd/grpck.c. The exit status is not compared (RC_UNDEFINED).
+# src/common/cmd/grpck.c. The exit status is not compared (RC_UNDEFINED).
 
 == good
 # man: a correct file: no output

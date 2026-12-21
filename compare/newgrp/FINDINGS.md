@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/newgrp.c` | `V7 usr/src/cmd/newgrp.c` |  |
+| `src/common/cmd/newgrp.c` | `V7 usr/src/cmd/newgrp.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

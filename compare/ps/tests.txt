@@ -1,5 +1,5 @@
 # The cases of the corpus of ps (compare/ps/corpus.py); the format: host/recon/casefile.py (the default step is ps).
-# Where an expectation comes from: src = src/cmd/ps/ps.c (function), kva.c. The machine is the template dump below,
+# Where an expectation comes from: src = src/common/cmd/ps/ps.c (function), kva.c. The machine is the template dump below,
 # the -k cases read it as the crash dump core; the clock stands at 425000000 (STIME, the prefix of corpus.py).
 == machine dump default
 # the machine of the cases (host/tools/mkmachine.py): kernel

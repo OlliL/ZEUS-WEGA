@@ -1,5 +1,5 @@
 # The cases of the corpus of banner (compare/banner/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/banner.1, src = src/cmd/banner.c.
+# comes from: man = src/wega/man/man1/banner.1, src = src/common/cmd/banner.c.
 
 == word
 # man: each argument in large letters, at most 10 characters

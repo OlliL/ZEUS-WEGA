@@ -1,4 +1,4 @@
-# The cases of the corpus of nohup (compare/nohup/corpus.py); the format: host/recon/casefile.py. src = src/cmd/nohup.c.
+# The cases of the corpus of nohup (compare/nohup/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/nohup.c.
 
 == usage
 # src: without a command: the usage, exit 2

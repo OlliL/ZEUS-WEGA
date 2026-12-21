@@ -1,4 +1,4 @@
-"""Corpus of str (host/recon/corpusrun.py): the original /usr/bin/str against the build (src/cmd/problems: str.c, getfield.c,
+"""Corpus of str (host/recon/corpusrun.py): the original /usr/bin/str against the build (src/common/cmd/problems: str.c, getfield.c,
 written from the binary; the shipped cc, libc-v12), on the cases of compare/str/tests.txt (host/recon/casefile.py): the man
 pages (str.M, strfile.5) and the messages of the source. The answers are the standard input; the description ends with DEL
 (the delimiter of that field). /usr/lib/problems/seqno and strfile are copies of the tree's files in the layer (ROOT_COPY), the
@@ -14,7 +14,7 @@ import casefile  # noqa: E402
 NAME = 'str'
 ORIG = 'usr/bin/str'
 PROG = 'str'
-CANDIDATES = {'wega': 'src/cmd/problems/str'}
+CANDIDATES = {'wega': 'src/common/cmd/problems/str'}
 ALIASES = {'dtr': 'usr/bin/str'}
 ROOT_COPY = ['usr/lib/problems/seqno', 'usr/lib/problems/strfile']
 ROOT_WRITES = ['usr/lib/problems/', 'tmp/']

@@ -13,8 +13,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/acct/acctmerg.c` | `sys3 usr/src/cmd/acct/acctmerg.c` |  |
-| `src/cmd/acct/lib/copyn.c` | `sys3 usr/src/cmd/acct/lib/copyn.c` |  |
+| `src/common/cmd/acct/acctmerg.c` | `sys3 usr/src/cmd/acct/acctmerg.c` |  |
+| `src/common/cmd/acct/lib/copyn.c` | `sys3 usr/src/cmd/acct/lib/copyn.c` |  |
 
 ## Not reached by the corpus
 

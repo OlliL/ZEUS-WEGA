@@ -1,4 +1,4 @@
-/* drv_sio.c - sio, the terminals (src/uts/dev/siok.c, tty.c), and sy, /dev/tty (sys.c): the lines with a peer (line.c) and the console (minor 1):
+/* drv_sio.c - sio, the terminals (src/wega/uts/dev/siok.c, tty.c), and sy, /dev/tty (sys.c): the lines with a peer (line.c) and the console (minor 1):
  * with "console" and "console keep" the minimal terminal (its tty ioctls keep the settings, it does not act on them), with "console tty"
  * the one of tty.c. */
 #include "wega.h"

@@ -1,6 +1,6 @@
 # The cases of the corpus of ed (compare/ed/corpus.py); the format: host/recon/casefile.py (the default file t.in holds the
 # commands, read from the standard input; the default step is ed f).
-# Where an expectation comes from: man = /usr/man/man1/ed.1, src = src/cmd/ed/ed.c (function or command of commands()).
+# Where an expectation comes from: man = /usr/man/man1/ed.1, src = src/common/cmd/ed/ed.c (function or command of commands()).
 
 # ---- reading, printing, addresses ----------------------------------------------------------------------------------
 

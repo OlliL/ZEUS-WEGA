@@ -1,4 +1,4 @@
-"""Corpus of diffmk (host/recon/corpusrun.py): the original script /usr/bin/diffmk against src/cmd/diffmk.sh, at its place in the tree
+"""Corpus of diffmk (host/recon/corpusrun.py): the original script /usr/bin/diffmk against src/common/cmd/diffmk.sh, at its place in the tree
 (INSTALLED), on the cases of compare/diffmk/tests.txt. diffmk marks the changes between two versions of a text with .mc requests of nroff (diff -e, sed, ed)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'diffmk'
 ORIG = 'usr/bin/diffmk'
 PROG = 'diffmk'
-CANDIDATES = {'wega': 'src/cmd/diffmk.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/diffmk.sh'}
 INSTALLED = True
 TIMEOUT = 120
 

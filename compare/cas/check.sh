@@ -15,7 +15,7 @@ case "$1" in WEGA=*) R=${1#WEGA=}; shift;; esac
 EMU=${EMU:-$TOOLS/z8k-emu/z8k-emu}
 OLD=${OLDROOT:-$HERE/../../tmp/oldroot}
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-cp "$HERE"/../../src/cmd/cas/*.c "$HERE"/../../src/cmd/cas/*.h "$HERE"/../../src/cmd/cas/*.y "$T"/
+cp "$HERE"/../../src/common/cmd/cas/*.c "$HERE"/../../src/common/cmd/cas/*.h "$HERE"/../../src/common/cmd/cas/*.y "$T"/
 cd "$T" || exit 1
 "$EMU" -r "$R" /usr/bin/yacc -d parser.y >/dev/null && mv y.tab.c parser.c || exit 1
 mods=${*:-$(awk '$1 !~ /^#/ && $4 == "done" || $4 == "done:" {print $1}' "$HERE/MODULES")}

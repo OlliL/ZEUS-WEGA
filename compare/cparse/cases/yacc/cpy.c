@@ -1,4 +1,4 @@
-/* the output of yacc for src/cmd/cpp/cpy.y (a local structure in yylex, tables, strings): the build of checkall leaves it in the tree, not in git */
+/* the output of yacc for src/common/cmd/cpp/cpy.y (a local structure in yylex, tables, strings): the build of checkall leaves it in the tree, not in git */
 # define number 257
 # define stop 258
 # define DEFINED 259

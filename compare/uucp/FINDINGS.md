@@ -13,8 +13,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/uucp/uucp.c` | `3BSD usr/src/cmd/uucp/uucp.c` |  |
-| `src/cmd/uucp/versys.c` | `3BSD usr/src/cmd/uucp/versys.c` |  |
+| `src/common/cmd/uucp/uucp.c` | `3BSD usr/src/cmd/uucp/uucp.c` |  |
+| `src/common/cmd/uucp/versys.c` | `3BSD usr/src/cmd/uucp/versys.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -1,5 +1,5 @@
 # The cases of the corpus of cw (compare/cw/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
-# from: man = src/man/man1/cw.1, src = src/cmd/cw.c (System III). cw writes troff input: .fp of the constant-width font,
+# from: man = src/wega/man/man1/cw.1, src = src/common/cmd/cw.c (System III). cw writes troff input: .fp of the constant-width font,
 # the text between .CW and .CN (or the delimiters of -l and -r) in that font, its special characters escaped.
 
 == plain

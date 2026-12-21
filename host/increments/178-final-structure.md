@@ -18,7 +18,7 @@ structure, the first test of it; ZEUS starts in it.
 ## Read first
 
 - `host/tools/wegarootcmp.py` (`tmp/wega31_root` against `tmp/zeus321_root`: a report in Markdown, written again at any time; its numbers are in "Known").
-- `src/COVERAGE.md` (`host/tools/coverage.py`: every file of the WEGA root and its source).
+- `host/COVERAGE.md` (`host/tools/coverage.py`: every file of the WEGA root and its source).
 
 ## Background
 
@@ -158,7 +158,7 @@ its images belong to `host/` too (180: `host/release/expected-wega31.csv`, `host
 
 ## Placement of the packages (2026-12-20)
 
-Made from the report of `host/tools/wegarootcmp.py`, `src/COVERAGE.md` (every installed file, its package and compiler) and the SCCS lines of the sources (scratch
+Made from the report of `host/tools/wegarootcmp.py`, `host/COVERAGE.md` (every installed file, its package and compiler) and the SCCS lines of the sources (scratch
 script; the table of step 2 is written by a script of the tree).
 
 Rules (owner 2026-12-20):
@@ -175,7 +175,7 @@ Rules (owner 2026-12-20):
   WEGA with a hard link `libu8000` beside it (compatibility).
 - The developers of WEGA did not use SCCS (nor Zilog's own system): a source with SCCS lines is Zilog's. So killall (a shell script in WEGA, a program in ZEUS,
   both with Zilog's SCCS line) is a ZEUS original: `src/common`.
-- `src/etc` is no package: each configuration file is placed by itself (as a single source of `cmd/`).
+- `src/common/etc` is no package: each configuration file is placed by itself (as a single source of `cmd/`).
 
 **src/wega** (made with the shipped `cc`/`scc`, or the kernel and the machine):
 
@@ -216,7 +216,7 @@ comment (`87wega3.2`, ZEUS's `Zilog Inc` leads): one source in `src/common` with
 (`wega`, `zeus`) and its password hash come from the top Makefile.
 
 **Outside of `cmd`** (proposal 2026-12-20): `lib/oldlibc`, `oldslibc`, `oldcurses`, `oldlibPW`, `oldscreen`, `oldtermlib` to `old/libc`; the other libraries of
-`lib` and `cnvt.c`, `doprnt.c`, `mcrt0.s`, `smcrt0.s` to `src/common/lib`; `src/Makefile` and `mkdirs.sh` the top of `src/` (the build); `src/COVERAGE.md`
+`lib` and `cnvt.c`, `doprnt.c`, `mcrt0.s`, `smcrt0.s` to `src/common/lib`; `src/Makefile` and `mkdirs.sh` the top of `src/` (the build); `host/COVERAGE.md`
 to `host/` (owner 2026-12-20: it holds the state of WEGA until ZEUS is begun, then it is written anew for ZEUS, the new target); `CLAUDE.md` to the
 top of the new repository; `src/make_linux.sh` is deleted (owner).
 

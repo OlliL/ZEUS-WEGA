@@ -1,6 +1,6 @@
 # The cases of the corpus of dc (compare/dc/corpus.py); the format: host/recon/casefile.py (the default file is t.dc, the
 # default step dc t.dc).
-# Where an expectation comes from: man = /usr/man/man1/dc.1, src = src/cmd/dc (function or command of the switch).
+# Where an expectation comes from: man = /usr/man/man1/dc.1, src = src/common/cmd/dc (function or command of the switch).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

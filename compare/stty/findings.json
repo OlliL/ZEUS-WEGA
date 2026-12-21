@@ -137,7 +137,7 @@
    ]
   }
  },
- "note": "The source of System III with the WEGA tables (speeds, speed[], the cflag modes -raw, cooked, sane, the oflag sane); its library is libc-v15: the shipped libc.a with doprnt 0_10 (src/lib/oldlibc).",
+ "note": "The source of System III with the WEGA tables (speeds, speed[], the cflag modes -raw, cooked, sane, the oflag sane); its library is libc-v15: the shipped libc.a with doprnt 0_10 (src/common/lib/oldlibc).",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 1098,

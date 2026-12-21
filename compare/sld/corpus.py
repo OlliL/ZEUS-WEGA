@@ -13,7 +13,7 @@ _s.loader.exec_module(_ld)
 NAME = 'sld'
 ORIG = 'bin/sld'
 PROG = 'sld'
-CANDIDATES = {'wega': 'src/cmd/sld/sld', 'host': 'host/ld/sld'}
+CANDIDATES = {'wega': 'src/common/cmd/sld/sld', 'host': 'host/ld/sld'}
 NATIVE_NA = ['u*']	# what the original leaves undefined (fixtures.py SUNDEF)
 ROOT_FILES = ['lib/scrt0.o', 'lib/slibc.a']
 PREP_FILES = ['bin/scc', 'bin/cas', 'lib/cpp', 'lib/scparse', 'lib/scodgen', 'lib/spopt', 'usr/include', 'usr/sys']

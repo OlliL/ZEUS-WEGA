@@ -9,5 +9,5 @@
   original has not.
 - getfrom: an unreferenced label `st:` in front of freopen: the original loads the parameter again from the frame
   (S-REG-RELOAD); whatis and apropos of the same day (11/01/82) need the same label at the first use of a parameter.
-- Built by ccv0 ($(PLZ), oldv7), the start-up of 11/82 (crt0 stamp1, `src/lib/libc/nonseg/crt/crt0.list`), libc-v11,
+- Built by ccv0 ($(PLZ), oldv7), the start-up of 11/82 (crt0 stamp1, `src/common/lib/libc/nonseg/crt/crt0.list`), libc-v11,
   byte-identical.

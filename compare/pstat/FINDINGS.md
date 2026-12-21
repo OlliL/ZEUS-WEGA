@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/pstat/pstat.c` | `V7 usr/src/cmd/pstat.c` |  |
+| `src/common/cmd/pstat/pstat.c` | `V7 usr/src/cmd/pstat.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

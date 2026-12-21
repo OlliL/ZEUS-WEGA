@@ -1,7 +1,7 @@
 # The cases of the corpus of tar (compare/tar/corpus.py); the format: host/recon/casefile.py. Every case starts with
 # all its files at the time 1988-03-04 05:06:07 UTC (the archive holds the time of change). The case directory is the
 # guest's /tmp/NAME (corpus.py, IN_TMP): tar finds it by /bin/pwd. Where an expectation comes from: man =
-# /usr/man/man1/tar.1, src = src/cmd/tar.c. The devices: the cases disks-* (the floppy model of the emulator).
+# /usr/man/man1/tar.1, src = src/common/cmd/tar.c. The devices: the cases disks-* (the floppy model of the emulator).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 
@@ -517,7 +517,7 @@ step: tar xf a.tar
 host: cat f1
 expect: output contains 'one'
 
-# ---- the disks (src: inBL, diskend, readarchiv; the driver: ioctl SHOWFD, src/uts/dev/fd.c fdblocks) ----------------
+# ---- the disks (src: inBL, diskend, readarchiv; the driver: ioctl SHOWFD, src/wega/uts/dev/fd.c fdblocks) ----------------
 # On a floppy device tar asks the driver for the size of the disk (SHOWFD: 360 blocks for format 9, 48ss9) and spreads
 # the archive over several disks: at the end of one it waits 2 seconds (reading away what was typed), prints "insert
 # next disk : ", waits for a newline and opens the device again. The operator (operator:) puts the next disk in and

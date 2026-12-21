@@ -1,4 +1,4 @@
-# The cases of the corpus of acctmerg (compare/acctmerg/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctmerg.c:
+# The cases of the corpus of acctmerg (compare/acctmerg/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/acctmerg.c:
 # acctmerg [-aiptuv] [file ...]: merges tacct records (binary, -i ASCII) by uid; -a ASCII output.
 
 == ascii

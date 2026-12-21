@@ -4,11 +4,11 @@ bytes in one array, an address per name. Run in the directory the files go to:
 
     host/tools/plzdata2c.py SOURCE.s PREFIX BASE END [const]      writes PREFIX.c and PREFIX.h
 
-The data files of z8000/plzasm (src/cmd/plz/asm of this tree; BASE END: their range in the data of /bin/as):
+The data files of z8000/plzasm (src/common/cmd/plz/asm of this tree; BASE END: their range in the data of /bin/as):
 
-    plzdata2c.py .../src/cmd/plz/asm/pst.s pst 0x0404 0x1b14
-    plzdata2c.py .../src/cmd/plz/asm/tables.s tables 0x394e 0x46dc const
-    plzdata2c.py .../src/cmd/plz/asm/version.s version 0x02d0 0x03d8
+    plzdata2c.py .../src/common/cmd/plz/asm/pst.s pst 0x0404 0x1b14
+    plzdata2c.py .../src/common/cmd/plz/asm/tables.s tables 0x394e 0x46dc const
+    plzdata2c.py .../src/common/cmd/plz/asm/version.s version 0x02d0 0x03d8
 
 SOURCE.s holds declarations of the forms
     NAME ARRAY [* BYTE] := [%hh 'c' ...]      NAME ARRAY [* BYTE] := 'text'      NAME ARRAY [n BYTE]

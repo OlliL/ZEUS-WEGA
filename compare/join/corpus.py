@@ -1,4 +1,4 @@
-"""Corpus of join (host/recon/corpusrun.py): the original /usr/bin/join against the build (src/cmd/join), on the cases of
+"""Corpus of join (host/recon/corpusrun.py): the original /usr/bin/join against the build (src/common/cmd/join), on the cases of
 compare/join/tests.txt (host/recon/casefile.py): the man page (join.1) and every message, option and path of the source (System III join.c, ccv0 PLZ, libc-v1)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'join'
 ORIG = 'usr/bin/join'
 PROG = 'join'
-CANDIDATES = {'wega': 'src/cmd/join'}
+CANDIDATES = {'wega': 'src/common/cmd/join'}
 TIMEOUT = 60
 
 

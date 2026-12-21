@@ -13,10 +13,10 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/lex/header.c` | `sys3 usr/src/cmd/lex/header.c` |  |
-| `src/cmd/lex/lmain.c` | `sys3 usr/src/cmd/lex/main.c` |  |
-| `src/cmd/lex/sub1.c` | `sys3 usr/src/cmd/lex/sub1.c` |  |
-| `src/cmd/lex/sub2.c` | `sys3 usr/src/cmd/lex/sub2.c` |  |
+| `src/common/cmd/lex/header.c` | `sys3 usr/src/cmd/lex/header.c` |  |
+| `src/common/cmd/lex/lmain.c` | `sys3 usr/src/cmd/lex/main.c` |  |
+| `src/common/cmd/lex/sub1.c` | `sys3 usr/src/cmd/lex/sub1.c` |  |
+| `src/common/cmd/lex/sub2.c` | `sys3 usr/src/cmd/lex/sub2.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

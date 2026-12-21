@@ -8,13 +8,13 @@ many of them as the WEGA root has (WEGA=dir names the root; OLDROOT the old comp
      unix-history-archive that has a directory NAME (UNIX_ARCHIVE=dir; V7, 3BSD ... 4.4BSD first): STEM.c or .s (STEM: the member without .o, and without
      the .s of a segmented member such as main.s.o); a member without one is named (it needs a source by hand, or is skipped);
   3. per member every compiler of its kind (nonsegmented: cc, ccv1, ccv1c, ccv1l, ccv1j, ccv0, ccv0a, ccv0p, ccvl; segmented: scc, sccv1, sccv1c,
-     sccvk, sccvl, sccvc), with and without -O, with the guest's headers and with the stdio.h of src/head/oldv7 and
-     src/head/oldcptr: the object against the member (EXACT, or the bytes that differ); the best one is reported;
-  4. src/lib/NAME/ after the pattern of src/lib/libl: the sources and the headers of their tree (.h, .ext; copied unchanged; an
+     sccvk, sccvl, sccvc), with and without -O, with the guest's headers and with the stdio.h of src/common/head/oldv7 and
+     src/common/head/oldcptr: the object against the member (EXACT, or the bytes that differ); the best one is reported;
+  4. src/common/lib/NAME/ after the pattern of src/common/lib/libl: the sources and the headers of their tree (.h, .ext; copied unchanged; an
      existing file is kept), mkar.sh, for
      the archives arhdr.s and (segmented) sarhdr.s (the magic and the member headers of the original) and Library.SC (taken from the
      original; Library_n.SC, Library_s.SC when the archives have different ones).
-The Makefile is not written (the pattern: src/lib/libl/Makefile). Writes only src/lib/NAME/ and tmp/tmp/NAME/.
+The Makefile is not written (the pattern: src/common/lib/libl/Makefile). Writes only src/common/lib/NAME/ and tmp/tmp/NAME/.
 """
 import concurrent.futures
 import os
@@ -68,13 +68,13 @@ def archive_dirs(name):
 
 def roots(name):
     """the directories that may hold the sources of library NAME, in this order: System III, then the unix-history-archive (UNIX_ARCHIVE:
-    every release that has a directory NAME), then src/lib/NAME of the checkout when no tree has one"""
+    every release that has a directory NAME), then src/common/lib/NAME of the checkout when no tree has one"""
     out = []
     for n in ALIAS.get(name, [name]):
         for d in [os.path.join(SYS3, n)] + archive_dirs(n):
             if os.path.isdir(d) and d not in out:
                 out.append(d)
-    own = os.path.join(W, 'src', 'lib', name)		# no tree has one: the sources written from the objects (libscreen)
+    own = os.path.join(W, 'src', 'common', 'lib', name)		# no tree has one: the sources written from the objects (libscreen)
     if not out and os.path.isdir(own) and any(f.endswith('.c') for f in os.listdir(own)):
         out.append(own)
     return out
@@ -84,7 +84,7 @@ EMU = os.path.join(W, 'host', 'z8k-emu', 'z8k-emu')
 NONSEG = [('cc', ROOT), ('ccv1', OLD), ('ccv1c', OLD), ('ccv1l', OLD), ('ccv1j', OLD), ('ccv0', OLD), ('ccv0a', OLD), ('ccv0p', OLD), ('ccvl', OLD)]
 SEG = [('scc', ROOT), ('sccv1', OLD), ('sccv1c', OLD), ('sccvk', OLD), ('sccvl', OLD), ('sccvc', OLD)]
 INCLUDES = ('.h', '.ext')		# the files a source of the library includes from its own directory
-HEADERS = [('guest', None), ('oldv7', 'src/head/oldv7'), ('oldcptr', 'src/head/oldcptr')]
+HEADERS = [('guest', None), ('oldv7', 'src/common/head/oldv7'), ('oldcptr', 'src/common/head/oldcptr')]
 
 
 def archives(name):
@@ -221,17 +221,17 @@ def main():
     name = sys.argv[1]
     tmp = os.path.join(REPO, 'tmp', 'tmp', name)
     os.makedirs(tmp, exist_ok=True)
-    dst = os.path.join(W, 'src', 'lib', name)
+    dst = os.path.join(W, 'src', 'common', 'lib', name)
     ars = archives(name)
     if not ars:
         sys.exit('no archive %s.a in lib or usr/lib of %s' % (name, ROOT))
     if not roots(name):
-        print('RESULT:   skipped: no source directory for %s (System III, the unix-history-archive, src/lib/%s)' % (name, name))
+        print('RESULT:   skipped: no source directory for %s (System III, the unix-history-archive, src/common/lib/%s)' % (name, name))
         return
     print('SOURCES:  ' + ', '.join(roots(name)))
     os.makedirs(dst, exist_ok=True)
     if not os.path.exists(os.path.join(dst, 'mkar.sh')):
-        shutil.copy(os.path.join(W, 'src', 'lib', 'libl', 'mkar.sh'), dst)
+        shutil.copy(os.path.join(W, 'src', 'common', 'lib', 'libl', 'mkar.sh'), dst)
     scs = {}
     nosrc = set()
     for path, seg in ars:
@@ -243,9 +243,9 @@ def main():
             m['raw'] = data[m['off'] - 26:m['off']]
         last = mems[-1]
         pad = data[last['off'] + last['size']] if last['size'] % 2 else None
-        libl_mkar = open(os.path.join(W, 'src', 'lib', 'libl', 'mkar.sh')).read()
+        libl_mkar = open(os.path.join(W, 'src', 'common', 'lib', 'libl', 'mkar.sh')).read()
         if pad is not None and open(os.path.join(dst, 'mkar.sh')).read() == libl_mkar:
-            shutil.copy(os.path.join(W, 'src', 'lib', 'libc', 'mkar.sh'), dst)		# the one that appends the padding byte
+            shutil.copy(os.path.join(W, 'src', 'common', 'lib', 'libc', 'mkar.sh'), dst)		# the one that appends the padding byte
         open(os.path.join(dst, 'sarhdr.s' if arname.startswith('s') else 'arhdr.s'), 'w').write(arhdr(arname, mems, pad))
         tally = {}
         used = set()
@@ -305,7 +305,7 @@ def main():
         for line in vals[0].decode('latin-1').splitlines()[:40]:
             print('  ' + line.strip())
     print('NO SOURCE: ' + (', '.join(sorted(nosrc)) or '-'))
-    print('FILES:    src/lib/%s/ (sources, mkar.sh, *arhdr.s, Library.SC); the Makefile after src/lib/libl/Makefile' % name)
+    print('FILES:    src/common/lib/%s/ (sources, mkar.sh, *arhdr.s, Library.SC); the Makefile after src/common/lib/libl/Makefile' % name)
 
 
 if __name__ == '__main__':

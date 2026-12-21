@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/mkfs.c` | `V7 usr/src/cmd/mkfs.c` |  |
+| `src/common/cmd/mkfs.c` | `V7 usr/src/cmd/mkfs.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

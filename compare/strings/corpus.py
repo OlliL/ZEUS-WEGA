@@ -1,4 +1,4 @@
-"""Corpus of strings (host/recon/corpusrun.py): the original /usr/bin/strings against the build (src/cmd/strings.c: 3BSD strings.c for s.out, ccvm), on the cases of
+"""Corpus of strings (host/recon/corpusrun.py): the original /usr/bin/strings against the build (src/common/cmd/strings.c: 3BSD strings.c for s.out, ccvm), on the cases of
 compare/strings/tests.txt (host/recon/casefile.py): the man page (strings.1) and the paths of the source."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'strings'
 ORIG = 'usr/bin/strings'
 PROG = 'strings'
-CANDIDATES = {'wega': 'src/cmd/strings'}
+CANDIDATES = {'wega': 'src/common/cmd/strings'}
 TIMEOUT = 30
 RC_UNDEFINED = True   # main ends without exit (3BSD)
 

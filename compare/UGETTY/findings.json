@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have. UGETTY: the call of puts (the prompt) and of putchr (the newline before /etc/login) are nop (#ifndef UGETTY; the byte-identical build: src/cmd/ugetty.sh)."
+   "note": "ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have. UGETTY: the call of puts (the prompt) and of putchr (the newline before /etc/login) are nop (#ifndef UGETTY; the byte-identical build: src/common/cmd/ugetty.sh)."
   },
   "getname": {
    "file": "getty.c",

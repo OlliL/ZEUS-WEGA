@@ -1,4 +1,4 @@
-"""Corpus of flow (host/recon/corpusrun.py): the original /usr/bin/flow against the build (src/cmd/flow.c, written from the
+"""Corpus of flow (host/recon/corpusrun.py): the original /usr/bin/flow against the build (src/common/cmd/flow.c, written from the
 binary; ccvm, the shipped libc), on the cases of compare/flow/tests.txt (host/recon/casefile.py): the man page (flow.1) and
 every message of the source. flow runs cpp, cparse, sort, tbl, nroff and col of the tree. The trace names the file of
 cpp by its temporary name /tmp/flow.PID (the "+" lines, then the RESIDES table): after_step puts PID for a number of six
@@ -14,7 +14,7 @@ import casefile  # noqa: E402
 NAME = 'flow'
 ORIG = 'usr/bin/flow'
 PROG = 'flow'
-CANDIDATES = {'wega': 'src/cmd/flow'}
+CANDIDATES = {'wega': 'src/common/cmd/flow'}
 TIMEOUT = 120
 TMPNAME = re.compile(rb'/tmp/flow\.[0-9]{6}')
 

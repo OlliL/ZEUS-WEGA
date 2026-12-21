@@ -628,7 +628,7 @@ done:
 
 /* middle: end of pass one: _etext, _edata, _end, the rflag decision, the common symbols, the undefined symbols, the
    layout (place_sec) and the values of the defined symbols. The newline of the undefined message is cast to char: the
-   stdio of the original had char *_ptr (sign extension), src/head has unsigned char * (sld middle, Plexus middle;
+   stdio of the original had char *_ptr (sign extension), src/common/head has unsigned char * (sld middle, Plexus middle;
    0x0b6e..0x0d9c of /bin/ld) */
 void middle(void)
 {

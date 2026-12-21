@@ -13,7 +13,7 @@ def setup(files=None, base='t', root='o_veto'):
         subprocess.run(['cp','-a',S+'/'+root,d+'/root'],check=True)
         os.remove(d+'/root/tmp'); os.makedirs(d+'/root/tmp')
         shutil.copytree(S+'/'+base+'/d12model_cas', d+'/d12model_cas')
-        shutil.copytree(W+'/src/cmd/cas', d+'/src', ignore=shutil.ignore_patterns('build','old','*.o'))
+        shutil.copytree(W+'/src/common/cmd/cas', d+'/src', ignore=shutil.ignore_patterns('build','old','*.o'))
         for f,t in (files or {}).items(): open(d+'/src/'+f,'w').write(t)
         open(d+'/cc','w').write('#!/bin/sh\nexec timeout -s KILL 20 %s -r %s/root /bin/sccvc "$@"\n'%(E,d)); os.chmod(d+'/cc',0o755)
     for i in range(N): free.put(i)

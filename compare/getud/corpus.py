@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'getud'
 ORIG = 'bin/getud'
 PROG = 'getud'
-CANDIDATES = {'wega': 'src/cmd/getud'}
+CANDIDATES = {'wega': 'src/common/cmd/getud'}
 TIMEOUT = 20	# unable-to-create waits for ever (a bug of getud)
 
 

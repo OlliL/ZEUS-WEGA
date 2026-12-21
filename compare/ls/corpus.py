@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'ls'
 ORIG = 'bin/ls'
 PROG = 'ls'
-CANDIDATES = {'wega': 'src/cmd/ls'}
+CANDIDATES = {'wega': 'src/common/cmd/ls'}
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

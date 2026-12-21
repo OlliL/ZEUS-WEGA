@@ -1,4 +1,4 @@
-"""Corpus of dcheck (host/recon/corpusrun.py): the original /etc/dcheck against the build (src/cmd/dcheck.c), on the cases of
+"""Corpus of dcheck (host/recon/corpusrun.py): the original /etc/dcheck against the build (src/common/cmd/dcheck.c), on the cases of
 compare/dcheck/tests.txt (host/recon/casefile.py): the man page (dcheck.M) and every message, exit status and path of the source."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'dcheck'
 ORIG = 'etc/dcheck'
 PROG = 'dcheck'
-CANDIDATES = {'wega': 'src/cmd/dcheck'}
+CANDIDATES = {'wega': 'src/common/cmd/dcheck'}
 TIMEOUT = 120
 
 

@@ -1,5 +1,5 @@
 # The cases of the corpus of ptx (compare/ptx/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/ptx.1, src = src/cmd/ptx.c. ptx sorts through /bin/sort in /tmp; exit 0 (main ends
+# comes from: man = src/wega/man/man1/ptx.1, src = src/common/cmd/ptx.c. ptx sorts through /bin/sort in /tmp; exit 0 (main ends
 # without exit: RC_UNDEFINED), 1 on a message.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

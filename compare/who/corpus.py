@@ -1,4 +1,4 @@
-"""Corpus of who (host/recon/corpusrun.py): the original /bin/who against the build (src/cmd/who.c: System III who.c with -g,
+"""Corpus of who (host/recon/corpusrun.py): the original /bin/who against the build (src/common/cmd/who.c: System III who.c with -g,
 ccvm and libc), on the cases of compare/who/tests.txt (host/recon/casefile.py): /etc/utmp of the root, a utmp
 file of the case, -g, an illegal option, who am i (no terminal)."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'who'
 ORIG = 'bin/who'
 PROG = 'who'
-CANDIDATES = {'wega': 'src/cmd/who'}
+CANDIDATES = {'wega': 'src/common/cmd/who'}
 TIMEOUT = 60
 
 

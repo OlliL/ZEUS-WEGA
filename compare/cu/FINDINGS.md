@@ -22,7 +22,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cu.c` | `sys3 usr/src/cmd/cu.c` |  |
+| `src/common/cmd/cu.c` | `sys3 usr/src/cmd/cu.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

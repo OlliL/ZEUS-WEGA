@@ -24,7 +24,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/expr.y` | `4BSD usr/src/cmd/expr.y` | rel (`4.1cBSD usr/src/bin/expr.y`) |
+| `src/common/cmd/expr.y` | `4BSD usr/src/cmd/expr.y` | rel (`4.1cBSD usr/src/bin/expr.y`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

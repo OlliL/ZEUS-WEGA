@@ -9,7 +9,7 @@ _s.loader.exec_module(_c)
 NAME = 'scc'
 ORIG = 'bin/scc'
 PROG = 'scc'
-CANDIDATES = {'wega': 'src/cmd/cc/build/seg/scc', 'host': 'host/cc/scc'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/build/seg/scc', 'host': 'host/cc/scc'}
 normalize = _c.normalize
 
 

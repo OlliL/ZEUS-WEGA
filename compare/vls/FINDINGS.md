@@ -23,7 +23,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/screen/vls.c` | `2BSD src/ls.c` | getwd (`4BSD usr/src/lib/libjobs/getwd.c`), cat (`2BSD src/net/sub.c`) |
+| `src/common/cmd/screen/vls.c` | `2BSD src/ls.c` | getwd (`4BSD usr/src/lib/libjobs/getwd.c`), cat (`2BSD src/net/sub.c`) |
 
 ### Changed by WEGA (or by ZEUS before it)
 

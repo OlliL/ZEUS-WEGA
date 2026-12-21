@@ -1,5 +1,5 @@
 # The cases of the corpus of chmog and chog (compare/chmog/corpus.py); the format: host/recon/casefile.py. Where an
-# expectation comes from: src = src/cmd/chmog.c (written from the binary), man = src/man/manM/chmog.M. The steps run as
+# expectation comes from: src = src/common/cmd/chmog.c (written from the binary), man = src/wega/man/manM/chmog.M. The steps run as
 # root (chown); the files have a fixed time and the clock stands, so that ls -l prints the same date in every run.
 # Users and groups of the tree: bin 3, adm 6 (users); other 1, adm 4 (groups).
 

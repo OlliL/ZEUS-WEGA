@@ -1,5 +1,5 @@
 # The cases of the corpus of upost (compare/upost/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/cref/upost.c: edl keeps a line only when its first field (up to the tab) differs from the fields of the lines
+# src/common/cmd/cref/upost.c: edl keeps a line only when its first field (up to the tab) differs from the fields of the lines
 # before and after it; put/flsh buffer 512 bytes for fd 1.
 
 == usage

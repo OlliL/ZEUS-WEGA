@@ -1,4 +1,4 @@
-"""Corpus of bdiff (host/recon/corpusrun.py): the original /usr/bin/bdiff against src/cmd/sccs/bdiff, at its place in the tree
+"""Corpus of bdiff (host/recon/corpusrun.py): the original /usr/bin/bdiff against src/common/cmd/sccs/bdiff, at its place in the tree
 (INSTALLED), on the cases of compare/bdiff/tests.txt (System III sccs/src/bdiff.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'bdiff'
 ORIG = 'usr/bin/bdiff'
 PROG = 'bdiff'
-CANDIDATES = {'wega': 'src/cmd/sccs/bdiff'}
+CANDIDATES = {'wega': 'src/common/cmd/sccs/bdiff'}
 INSTALLED = True
 TIMEOUT = 120
 

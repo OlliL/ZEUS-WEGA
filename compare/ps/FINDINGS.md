@@ -31,7 +31,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/ps/ps.c` | `plexus cmd/ps.c` | nothing (`4BSD usr/src/cmd/lpr/lpd.c`) |
+| `src/common/cmd/ps/ps.c` | `plexus cmd/ps.c` | nothing (`4BSD usr/src/cmd/lpr/lpd.c`) |
 
 ### Suspect
 

@@ -1,4 +1,4 @@
-# The cases of the corpus of mkstr (compare/mkstr/corpus.py); the format: host/recon/casefile.py. src = src/cmd/mkstr.c.
+# The cases of the corpus of mkstr (compare/mkstr/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/mkstr.c.
 
 == one
 # src: error("...") becomes error(offset), the string goes to the message file

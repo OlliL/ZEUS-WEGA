@@ -1,4 +1,4 @@
-# The cases of the corpus of uucp (compare/uucp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/uucp/uucp.c.
+# The cases of the corpus of uucp (compare/uucp/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/uucp/uucp.c.
 
 == machine base default
 # the machine of every case of this file

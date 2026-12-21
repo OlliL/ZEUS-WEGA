@@ -41,7 +41,7 @@ P4 = ['r5','@r5','eq','#3']
 @functools.lru_cache(maxsize=None)
 def fuzz(mode):
     import itertools, re as _re
-    rows = _re.findall(r'\{ (\d+), (\d+), (\d+), [^,]+, "([^"]+)" \}', open(os.path.join(HERE, '..', '..', '..', 'src', 'cmd', 'cas', 'pstdata.h')).read())
+    rows = _re.findall(r'\{ (\d+), (\d+), (\d+), [^,]+, "([^"]+)" \}', open(os.path.join(HERE, '..', '..', '..', 'src', 'common', 'cmd', 'cas', 'pstdata.h')).read())
     skip = {51, 52, 53, 54, 55, 58, 59, 60, 61}
     names = [(n, int(t)) for t, b, k, n in rows if not n.startswith('.') and int(t) not in skip]
     out = []

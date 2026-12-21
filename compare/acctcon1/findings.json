@@ -176,7 +176,7 @@
    "callers": [
     "0x044e"
    ],
-   "note": "WEGA pnpsplit of 03/83 (src/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form.",
+   "note": "WEGA pnpsplit of 03/83 (src/common/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form.",
    "deviations": [
     {
      "verdict": "wega",

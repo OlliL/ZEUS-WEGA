@@ -1,4 +1,4 @@
-"""Corpus of ttyconfig (host/recon/corpusrun.py): the original /etc/ttyconfig against the build (src/cmd/ttyconfig.c:
+"""Corpus of ttyconfig (host/recon/corpusrun.py): the original /etc/ttyconfig against the build (src/common/cmd/ttyconfig.c:
 written from the binary, ccvm, libc.a), on the cases of compare/ttyconfig/tests.txt (host/recon/casefile.py): the options,
 the port lists of the board of major 8, the switch between
 modem and terminal, and the errors."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'ttyconfig'
 ORIG = 'etc/ttyconfig'
 PROG = 'ttyconfig'
-CANDIDATES = {'wega': 'src/cmd/ttyconfig'}
+CANDIDATES = {'wega': 'src/common/cmd/ttyconfig'}
 TIMEOUT = 30
 
 

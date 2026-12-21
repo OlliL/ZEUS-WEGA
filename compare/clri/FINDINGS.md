@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/clri.c` | `sys3 usr/src/cmd/clri.c` |  |
+| `src/common/cmd/clri.c` | `sys3 usr/src/cmd/clri.c` |  |
 
 ## Not reached by the corpus
 

@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cref/upost.c` | `sys3 usr/src/cmd/cref/upost.c` |  |
+| `src/common/cmd/cref/upost.c` | `sys3 usr/src/cmd/cref/upost.c` |  |
 
 ## Not reached by the corpus
 

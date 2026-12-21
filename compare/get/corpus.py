@@ -1,4 +1,4 @@
-"""Corpus of get (host/recon/corpusrun.py): the original /usr/bin/get against src/cmd/sccs/get, at its place in the tree
+"""Corpus of get (host/recon/corpusrun.py): the original /usr/bin/get against src/common/cmd/sccs/get, at its place in the tree
 (INSTALLED), on the cases of compare/get/tests.txt (System III sccs/src/get.c, ccv1, comobj, the shipped libPW, libc-v9). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'get'
 ORIG = 'usr/bin/get'
 PROG = 'get'
-CANDIDATES = {'wega': 'src/cmd/sccs/get'}
+CANDIDATES = {'wega': 'src/common/cmd/sccs/get'}
 INSTALLED = True
 TIMEOUT = 120
 

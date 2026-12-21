@@ -2,7 +2,7 @@
 
 `/usr/bin/nroff` of WEGA: the nroff of System III (`usr/src/cmd/text/roff.d`, version string `nroff: 1.115`; the Plexus copy
 is the same) as built on 07/08/83, every source with the SCCS line `2.1  07/08/83 ... - 87wega3.2`. Measured 2026-12-07.
-Sources in `src/cmd/text/roff.d` (the troff of System III is not built: WEGA's troff is V7's, `troff.d`).
+Sources in `src/common/cmd/text/roff.d` (the troff of System III is not built: WEGA's troff is V7's, `troff.d`).
 
 ## The source
 

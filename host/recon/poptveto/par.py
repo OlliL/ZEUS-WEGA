@@ -12,7 +12,7 @@ def setup():
         d='%s/w%d'%(S,i)
         shutil.rmtree(d,ignore_errors=True); os.makedirs(d)
         shutil.copytree(S+'/'+os.environ.get('PBASE','t')+'/d12model_cas', d+'/d12model_cas')
-        shutil.copytree(W+'/src/cmd/cas', d+'/src', ignore=shutil.ignore_patterns('build','old','*.o'))
+        shutil.copytree(W+'/src/common/cmd/cas', d+'/src', ignore=shutil.ignore_patterns('build','old','*.o'))
         for b in ('d45','A','B','cur'):
             root = paths.OLDROOT if b=='cur' else '%s/o_%s'%(S,b)
             open('%s/cc_%s'%(d,b),'w').write('#!/bin/sh\nexec %s -r %s /bin/sccvc "$@"\n'%(E,root)); os.chmod('%s/cc_%s'%(d,b),0o755)

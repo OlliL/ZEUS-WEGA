@@ -13,31 +13,31 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
-| `src/cmd/logname.c` | `sys3 usr/src/cmd/logname.c` |  |
-| `src/cmd/sccs/lib/auxf.c` | `sys3 usr/src/cmd/sccs/lib/auxf.c` |  |
-| `src/cmd/sccs/lib/chksid.c` | `sys3 usr/src/cmd/sccs/lib/chksid.c` |  |
-| `src/cmd/sccs/lib/date_ab.c` | `sys3 usr/src/cmd/sccs/lib/date_ab.c` |  |
-| `src/cmd/sccs/lib/date_ba.c` | `sys3 usr/src/cmd/sccs/lib/date_ba.c` |  |
-| `src/cmd/sccs/lib/del_ab.c` | `sys3 usr/src/cmd/sccs/lib/del_ab.c` |  |
-| `src/cmd/sccs/lib/dodelt.c` | `sys3 usr/src/cmd/sccs/lib/dodelt.c` |  |
-| `src/cmd/sccs/lib/dofile.c` | `sys3 usr/src/cmd/sccs/lib/dofile.c` |  |
-| `src/cmd/sccs/lib/dohist.c` | `sys3 usr/src/cmd/sccs/lib/dohist.c` |  |
-| `src/cmd/sccs/lib/eqsid.c` | `sys3 usr/src/cmd/sccs/lib/eqsid.c` |  |
-| `src/cmd/sccs/lib/flushto.c` | `sys3 usr/src/cmd/sccs/lib/flushto.c` |  |
-| `src/cmd/sccs/lib/fmterr.c` | `sys3 usr/src/cmd/sccs/lib/fmterr.c` |  |
-| `src/cmd/sccs/lib/getline.c` | `sys3 usr/src/cmd/sccs/lib/getline.c` |  |
-| `src/cmd/sccs/lib/logname.c` | `sys3 usr/src/cmd/sccs/lib/logname.c` |  |
-| `src/cmd/sccs/lib/permiss.c` | `sys3 usr/src/cmd/sccs/lib/permiss.c` |  |
-| `src/cmd/sccs/lib/pf_ab.c` | `sys3 usr/src/cmd/sccs/lib/pf_ab.c` |  |
-| `src/cmd/sccs/lib/putline.c` | `sys3 usr/src/cmd/sccs/lib/putline.c` |  |
-| `src/cmd/sccs/lib/sid_ab.c` | `sys3 usr/src/cmd/sccs/lib/sid_ab.c` |  |
-| `src/cmd/sccs/lib/sidtoser.c` | `sys3 usr/src/cmd/sccs/lib/sidtoser.c` |  |
-| `src/cmd/sccs/lib/sinit.c` | `sys3 usr/src/cmd/sccs/lib/sinit.c` |  |
-| `src/cmd/sccs/lib/stats_ab.c` | `sys3 usr/src/cmd/sccs/lib/stats_ab.c` |  |
-| `src/cmd/sccs/src/rmchg.c` | `sys3 usr/src/cmd/sccs/src/rmchg.c` |  |
-| `src/cmd/text/eqn.d/move.c` | `sys3 usr/src/cmd/text/eqn.d/move.c` |  |
-| `src/cmd/text/neqn.d/move.c` | `32V usr/src/cmd/neqn/move.c` |  |
+| `src/common/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
+| `src/common/cmd/logname.c` | `sys3 usr/src/cmd/logname.c` |  |
+| `src/common/cmd/sccs/lib/auxf.c` | `sys3 usr/src/cmd/sccs/lib/auxf.c` |  |
+| `src/common/cmd/sccs/lib/chksid.c` | `sys3 usr/src/cmd/sccs/lib/chksid.c` |  |
+| `src/common/cmd/sccs/lib/date_ab.c` | `sys3 usr/src/cmd/sccs/lib/date_ab.c` |  |
+| `src/common/cmd/sccs/lib/date_ba.c` | `sys3 usr/src/cmd/sccs/lib/date_ba.c` |  |
+| `src/common/cmd/sccs/lib/del_ab.c` | `sys3 usr/src/cmd/sccs/lib/del_ab.c` |  |
+| `src/common/cmd/sccs/lib/dodelt.c` | `sys3 usr/src/cmd/sccs/lib/dodelt.c` |  |
+| `src/common/cmd/sccs/lib/dofile.c` | `sys3 usr/src/cmd/sccs/lib/dofile.c` |  |
+| `src/common/cmd/sccs/lib/dohist.c` | `sys3 usr/src/cmd/sccs/lib/dohist.c` |  |
+| `src/common/cmd/sccs/lib/eqsid.c` | `sys3 usr/src/cmd/sccs/lib/eqsid.c` |  |
+| `src/common/cmd/sccs/lib/flushto.c` | `sys3 usr/src/cmd/sccs/lib/flushto.c` |  |
+| `src/common/cmd/sccs/lib/fmterr.c` | `sys3 usr/src/cmd/sccs/lib/fmterr.c` |  |
+| `src/common/cmd/sccs/lib/getline.c` | `sys3 usr/src/cmd/sccs/lib/getline.c` |  |
+| `src/common/cmd/sccs/lib/logname.c` | `sys3 usr/src/cmd/sccs/lib/logname.c` |  |
+| `src/common/cmd/sccs/lib/permiss.c` | `sys3 usr/src/cmd/sccs/lib/permiss.c` |  |
+| `src/common/cmd/sccs/lib/pf_ab.c` | `sys3 usr/src/cmd/sccs/lib/pf_ab.c` |  |
+| `src/common/cmd/sccs/lib/putline.c` | `sys3 usr/src/cmd/sccs/lib/putline.c` |  |
+| `src/common/cmd/sccs/lib/sid_ab.c` | `sys3 usr/src/cmd/sccs/lib/sid_ab.c` |  |
+| `src/common/cmd/sccs/lib/sidtoser.c` | `sys3 usr/src/cmd/sccs/lib/sidtoser.c` |  |
+| `src/common/cmd/sccs/lib/sinit.c` | `sys3 usr/src/cmd/sccs/lib/sinit.c` |  |
+| `src/common/cmd/sccs/lib/stats_ab.c` | `sys3 usr/src/cmd/sccs/lib/stats_ab.c` |  |
+| `src/common/cmd/sccs/src/rmchg.c` | `sys3 usr/src/cmd/sccs/src/rmchg.c` |  |
+| `src/common/cmd/text/eqn.d/move.c` | `sys3 usr/src/cmd/text/eqn.d/move.c` |  |
+| `src/common/cmd/text/neqn.d/move.c` | `32V usr/src/cmd/neqn/move.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'pr'
 ORIG = 'bin/pr'
 PROG = 'pr'
-CANDIDATES = {'wega': 'src/cmd/pr'}
+CANDIDATES = {'wega': 'src/common/cmd/pr'}
 TIMEOUT = 60
 
 

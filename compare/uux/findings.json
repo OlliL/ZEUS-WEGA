@@ -398,7 +398,7 @@
    ]
   }
  },
- "note": "3BSD uux with WEGA changes (see src/cmd/uucp/Makefile). The corpus covers only what does not run uucico.",
+ "note": "3BSD uux with WEGA changes (see src/common/cmd/uucp/Makefile). The corpus covers only what does not run uucico.",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 1737,

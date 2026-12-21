@@ -1,5 +1,5 @@
 # The cases of the corpus of acctcom (compare/acctcom/corpus.py); the format: host/recon/casefile.py. Where an
-# expectation comes from: man = src/man/man1/acctcom.1, src = src/cmd/acct/acctcom.c (System III with getgrnam). The
+# expectation comes from: man = src/wega/man/man1/acctcom.1, src = src/common/cmd/acct/acctcom.c (System III with getgrnam). The
 # file p holds three pacct records (written by the host step): ls of uid 0, cc of uid 100, sh of uid 0 with AFORK.
 
 == default

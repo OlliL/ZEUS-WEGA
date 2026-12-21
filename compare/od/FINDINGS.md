@@ -22,7 +22,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/od.c` | `V7 usr/src/cmd/od.c` |  |
+| `src/common/cmd/od.c` | `V7 usr/src/cmd/od.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -1,4 +1,4 @@
-# The cases of the corpus of sort (compare/sort/corpus.py); the format: host/recon/casefile.py. src = src/cmd/sort.c.
+# The cases of the corpus of sort (compare/sort/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/sort.c.
 
 == default
 pear 3

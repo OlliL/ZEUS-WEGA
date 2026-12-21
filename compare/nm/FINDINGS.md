@@ -26,7 +26,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/nm.c` | `sys3 usr/src/cmd/nm.c` |  |
+| `src/common/cmd/nm.c` | `sys3 usr/src/cmd/nm.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

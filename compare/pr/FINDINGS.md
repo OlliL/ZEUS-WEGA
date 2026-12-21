@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/pr.c` | `sys3 usr/src/cmd/pr.c` |  |
+| `src/common/cmd/pr.c` | `sys3 usr/src/cmd/pr.c` |  |
 
 ## Not reached by the corpus
 

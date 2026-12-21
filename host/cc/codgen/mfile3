@@ -2,7 +2,7 @@
  * mfile3 - the header of codgen / scodgen, pass 3 of the WEGA C compiler (as mfile2 of pass 2 of System III; the name
  * after the files ...3.c, the original name is not known):
  * the constants and layouts read from the original binary (names after its strings: SAREG, TBYTE, RLEFT ...), the
- * structures the modules share, and the declarations they share (the host port of src/cmd/cc/codgen/mfile3).
+ * structures the modules share, and the declarations they share (the host port of src/common/cmd/cc/codgen/mfile3).
  * See host/KNOWLEDGE.md, "codgen / scodgen".
  */
 #include <stdio.h>
@@ -280,7 +280,7 @@ struct parment { struct sym *sym; int reg; };	/* parmtab (bss3.c) */
 struct tagent { int tag; struct sym *sym; };	/* tagtab (bss3.c) */
 struct rssave { struct rs *list; int mark; };	/* rsstk (bss3.c) */
 
-/* what more than one module uses (as src/cmd/cc/codgen/mfile3) */
+/* what more than one module uses (as src/common/cmd/cc/codgen/mfile3) */
 extern int argreg;
 extern int argstop;
 extern char ascii[];

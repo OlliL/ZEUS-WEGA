@@ -1,5 +1,5 @@
 # The cases of the corpus of mkfs (compare/mkfs/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/mkfs.c, man = src/man/manM/mkfs.M. The image z.img is made in the case directory and compared.
+# comes from: src = src/common/cmd/mkfs.c, man = src/wega/man/manM/mkfs.M. The image z.img is made in the case directory and compared.
 # The clock stands still (machine: time): s_time and the times of the i-nodes.
 
 == machine fixed default

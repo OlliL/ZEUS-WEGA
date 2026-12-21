@@ -22,7 +22,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/getty.c` | `sys3 usr/src/cmd/getty.c` |  |
+| `src/common/cmd/getty.c` | `sys3 usr/src/cmd/getty.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

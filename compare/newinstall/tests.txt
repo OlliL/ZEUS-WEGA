@@ -1,7 +1,7 @@
 # The cases of the corpus of new.install (compare/newinstall/corpus.py); the format: host/recon/casefile.py. Every case runs as root with
 # the clock at 600000000 and starts with four file systems of 400 blocks as images (usr, root, tmp, z: see corpus.py), the layer's
 # lost+found of / and /usr and the man pages of man0 to man5 as links. The answers of the operator are the standard input (gets). The
-# original mkfs, labelit, dd, mfs, makelost+found and unpack run in it. Where an expectation comes from: src = src/cmd/new.install.sh
+# original mkfs, labelit, dd, mfs, makelost+found and unpack run in it. Where an expectation comes from: src = src/wega/cmd/new.install.sh
 # (a csh script, run by /bin/csh); wegafs.py info reads the super block (the name written by labelit, the size made by mkfs).
 
 == no

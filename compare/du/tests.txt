@@ -1,4 +1,4 @@
-# The cases of the corpus of du (compare/du/corpus.py); the format: host/recon/casefile.py. src = src/cmd/du.c.
+# The cases of the corpus of du (compare/du/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/du.c.
 
 == default
 # src: without names: ".", the directories

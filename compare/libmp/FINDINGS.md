@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/lib/libmp/mout.c` | `4.2BSD usr/src/usr.lib/libmp/mout.c` |  |
+| `src/common/lib/libmp/mout.c` | `4.2BSD usr/src/usr.lib/libmp/mout.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

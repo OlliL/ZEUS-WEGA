@@ -5,7 +5,7 @@
 ## Not the System III source
 
 - WEGA's cu (3.6 12/21/83) has the debug option -d and its traces (`call tilda`, `tdmp`, `Lock-file unlinked`, ...):
-  the Plexus `cmd/cu.c` (System III with the `#ifdef ddt` traces), built with `-Dddt`. Source: `src/cmd/cu.c` from Plexus.
+  the Plexus `cmd/cu.c` (System III with the `#ifdef ddt` traces), built with `-Dddt`. Source: `src/common/cmd/cu.c` from Plexus.
 
 ## WEGA's own (against Plexus)
 

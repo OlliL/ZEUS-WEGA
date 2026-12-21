@@ -14,7 +14,7 @@
 #   cas/       the WEGA assembler cas built for Linux (cross tool)
 #   ld/        the WEGA loaders ld, sld and gld built for Linux (cross tools)
 #
-# The WEGA programs themselves are built from ../src (make -C ../src/cmd);
+# The WEGA programs themselves are built from ../src (make -C ../src/common/cmd);
 # here they are built with the original WEGA tools (under z8k-emu) and
 # compared with the originals:
 #
@@ -22,9 +22,9 @@
 #                        files in git, and the corpora (tools/checkall.sh): the check to run before a commit
 #   make checkall-nocache  the same, the corpora without their store (now and then: checks the cache itself)
 #   make oldroot         the old compilers and libraries from the sources, into OLDROOT: a WEGA tree of symbolic links to WEGA
-#                        (tools/oldroot.sh) with bin/ccvN and lib/vN/{cparse,codgen,popt}, and src/lib: stage1 lib stage2 of ../src/Makefile;
+#                        (tools/oldroot.sh) with bin/ccvN and lib/vN/{cparse,codgen,popt}, and src/common/lib: stage1 lib stage2 of ../src/Makefile;
 #                        then: z8k-emu -r OLDROOT /bin/ccv1 -c -O foo.c
-#   make src             the same and ../src/cmd
+#   make src             the same and ../src/common/cmd
 #
 
 # WEGA: the original WEGA 3.1 file tree (ROOT of the emulator); default: the placeholder of CLAUDE.md (tmp/wega31_root, not in git)
@@ -50,7 +50,7 @@ conf:
 cc ar binutils cas ld pack:
 	$(MAKE) -C $@ all
 
-# the passes of the compiler: below cc/, as in src/cmd/cc (increment 155)
+# the passes of the compiler: below cc/, as in src/common/cmd/cc (increment 155)
 popt codgen gopt cparse cpp:
 	$(MAKE) -C cc/$@ all
 
@@ -79,8 +79,8 @@ oldroot: wbin
 
 # host/LIBC_MEMBERS.md: the old compilers, the objects of the libraries, then the table (recon/libc.py table)
 libmembers: oldroot
-	$(WPATH) $(MAKE) -C ../src/lib/oldlibc
-	$(WPATH) $(MAKE) -C ../src/lib/oldslibc
+	$(WPATH) $(MAKE) -C ../src/common/lib/oldlibc
+	$(WPATH) $(MAKE) -C ../src/common/lib/oldslibc
 	python3 recon/libc.py table
 
 src: wbin

@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/mail.c` | `sys3 usr/src/cmd/mail.c` |  |
+| `src/common/cmd/mail.c` | `sys3 usr/src/cmd/mail.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

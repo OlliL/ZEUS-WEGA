@@ -1,6 +1,6 @@
-/* drv_md.c - md, the hard disk (src/uts/dev/md.c): block (b0) and raw (c0), the partition by the minor.
+/* drv_md.c - md, the hard disk (src/wega/uts/dev/md.c): block (b0) and raw (c0), the partition by the minor.
  *
- * A partition has the size of md_sizes (src/uts/conf/wpar.c, h/mdsize.h: blocks of 512 bytes); its bytes are the backend
+ * A partition has the size of md_sizes (src/wega/uts/conf/wpar.c, h/mdsize.h: blocks of 512 bytes); its bytes are the backend
  * the case gives the device (a model line of the block or of the raw name: md3 and rmd3 are one partition), else the
  * partition is empty: a file of the run directory, DIR/disk.mdN, sparse, of the partition's size, kept for the run.
  * An image smaller than its partition reads as zeros behind its end. mdstrat: a request with a block behind the end of the

@@ -15,5 +15,5 @@ System III is unchanged; WEGA changed the tables only. Measured 2026-11-25.
 ## The library
 
 The doprnt of stty is a version after the shipped one (11/83): `_doprnt` sets `base` and `val` to 0 after `fpn = 0`. It is
-doprnt 0_10 of `src/lib/oldlibc`; libc-v15 is the shipped libc.a with it. No other libc-vN holds the members of stty in their
+doprnt 0_10 of `src/common/lib/oldlibc`; libc-v15 is the shipped libc.a with it. No other libc-vN holds the members of stty in their
 versions (the printf of the shipped libc.a).

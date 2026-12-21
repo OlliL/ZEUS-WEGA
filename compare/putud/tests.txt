@@ -2,7 +2,7 @@
 # console (machine: console) with a UDOS disk in drive 0 (an image made by host/tools/udosfs.py) and the model of the
 # 8-bit part behind /dev/ud (host/z8k-emu/models/ud8.py). Compared: the output, what the 8-bit part prints on its console
 # ("8-bit console:" at the end of the record), the disk image and the files. udosfs.py ls shows the directory.
-# Where an expectation comes from: man = /usr/man/man1/putud.1, src = src/cmd/putud.c, k = the coupling software
+# Where an expectation comes from: man = /usr/man/man1/putud.1, src = src/wega/cmd/putud.c, k = the coupling software
 # (UDOS/WEGA/K.ACT.S: request L).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------

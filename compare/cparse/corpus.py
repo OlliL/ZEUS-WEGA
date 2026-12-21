@@ -1,4 +1,4 @@
-"""Corpus of cparse (host/recon/corpusrun.py): every C source of src/cmd and src/lib and the cases of cases/, made into t.i by
+"""Corpus of cparse (host/recon/corpusrun.py): every C source of src/common/cmd and src/common/lib and the cases of cases/, made into t.i by
 the original cpp, and the small sources of errors.txt, then `cparse -E t` < t.i (t.I, t.D, t.S are compared); the original against the shipped build and the host
 build. scparse (compare/scparse/corpus.py) is the same with the segmented pass. The settings of the reconstruction tools stay
 in progcfg.py."""
@@ -15,10 +15,10 @@ import corpusc  # noqa: E402
 NAME = 'cparse'
 ORIG = 'lib/cparse'
 PROG = 'cparse'
-CANDIDATES = {'wega': 'src/cmd/cc/cparse/build/nonseg/cparse', 'host': 'host/cc/cparse/cparse'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/cparse/build/nonseg/cparse', 'host': 'host/cc/cparse/cparse'}
 ROOT_FILES = ['usr/include']
 PREP_FILES = ['lib/cpp', 'usr/include']
-EXPECT = {'src/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file t.I contains abs\n'}
+EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file t.I contains abs\n'}
 
 # the message gives the offset of the name in place of the name (KNOWLEDGE.md, "Quirks fixed in the shipped build")
 FIXED = {'void f() { return 1; }': "fixed: output 'function p not entered at top cannot' 'function f cannot'\n"}
@@ -45,8 +45,8 @@ def normalize(what, data):
 def sources(g):
     cases = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cparse', 'cases')
     fixed = sorted(glob.glob(os.path.join(cases, '*.c'))) + [os.path.join(cases, 'yacc', 'cpy.c')]
-    # owner 2026-11-19: src/cmd/cc/gopt/alias2.c is left out (the original cparse and our build differ on it, the .S file)
-    srcs = [f for f in g.c_sources() if not f.replace(os.sep, '/').endswith('src/cmd/cc/gopt/alias2.c')]
+    # owner 2026-11-19: src/common/cmd/cc/gopt/alias2.c is left out (the original cparse and our build differ on it, the .S file)
+    srcs = [f for f in g.c_sources() if not f.replace(os.sep, '/').endswith('src/common/cmd/cc/gopt/alias2.c')]
     return srcs + [os.path.normpath(f) for f in fixed]
 
 

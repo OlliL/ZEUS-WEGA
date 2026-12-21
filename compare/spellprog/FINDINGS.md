@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/spell/spell.c` | `V7 usr/src/cmd/spell/spell.c` |  |
+| `src/common/cmd/spell/spell.c` | `V7 usr/src/cmd/spell/spell.c` |  |
 
 ## Not reached by the corpus
 

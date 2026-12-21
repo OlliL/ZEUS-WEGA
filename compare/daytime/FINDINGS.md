@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/daytime.c` | `2BSD src/daytime.c` |  |
+| `src/common/cmd/daytime.c` | `2BSD src/daytime.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -2,7 +2,7 @@
 # at 600000000. /usr/sys is a copy in the layer; the answers are the standard input (gets). After a run the kernel (wega.out), the boot
 # program (boot.out) and the headers it wrote (headers.out) are copied to the case directory and compared. The link of the kernel ends
 # with "Undefined: _cpu2_fl" in the emulator (make -i ignores it): the same on both sides. Where an expectation comes from: src =
-# src/cmd/sysgen.sh (a csh script).
+# src/wega/cmd/sysgen.sh (a csh script).
 
 == nothing
 # src: n to every question: the headers stay (mdsize.h, ver.h as the tree has them), the kernel and the boot program are built

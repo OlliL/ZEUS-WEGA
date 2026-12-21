@@ -1,7 +1,7 @@
 # units: switch candidates (phase B)
 
 Measured 2026-12-05: the v1l codgen built in a copy (the link line of stage1/stage2: s1p, s1d, s1f, /lib/libc.a) with
-switches of v1j added to `OLD_V1L` in oldcc.h, units.c of src/cmd/units compiled by ccv1l, linked as in its Makefile.
+switches of v1j added to `OLD_V1L` in oldcc.h, units.c of src/common/cmd/units compiled by ccv1l, linked as in its Makefile.
 
 | Id | Behaviour | Switch | Witnesses | Status |
 |---|---|---|---|---|

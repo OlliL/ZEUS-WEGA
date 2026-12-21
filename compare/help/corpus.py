@@ -1,4 +1,4 @@
-"""Corpus of help (host/recon/corpusrun.py): the original /usr/bin/help against src/cmd/sccs/help, at its place in the tree
+"""Corpus of help (host/recon/corpusrun.py): the original /usr/bin/help against src/common/cmd/sccs/help, at its place in the tree
 (INSTALLED), on the cases of compare/help/tests.txt (System III sccs/src/help.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'help'
 ORIG = 'usr/bin/help'
 PROG = 'help'
-CANDIDATES = {'wega': 'src/cmd/sccs/help'}
+CANDIDATES = {'wega': 'src/common/cmd/sccs/help'}
 INSTALLED = True
 TIMEOUT = 120
 

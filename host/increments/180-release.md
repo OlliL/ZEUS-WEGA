@@ -27,7 +27,7 @@ and without the old compilers. So no effort goes into what is thrown away then (
 - `host/tools/mamerun.py` (MAME driven from Python: console on a socket, floppies in and out, NMI, exit), `mame/LOG.md` section 7 of the repository P8000 (the installation of WEGA
   in MAME), section 14 (tools, cautions).
 - `host/tools/mkzfs.py`, `wegafs.py` (file systems and disk images); `host/floppies/README.md`.
-- Floppies: `mame/tools/wega_install.py` of the repository P8000 (head comment: CONTENTS format), `src/cmd/standalone/sa.install.c`.
+- Floppies: `mame/tools/wega_install.py` of the repository P8000 (head comment: CONTENTS format), `src/wega/cmd/standalone/sa.install.c`.
 
 ## Decisions
 
@@ -51,8 +51,8 @@ and without the old compilers. So no effort goes into what is thrown away then (
 - The raw image for the WDC emulator and the content of the `.chd` are the same (measured 2026-12-20, `P8000_SDCard_Image_ST1100.dd` and the owner's CHD): block 0 is the parameter
   sector of the controller, the geometry at 8 + 15 (cylinders, little endian, heads, sectors), the bad tracks at 0x88. The first cylinder belongs to the controller, the
   blocks of the kernel follow. The `.chd` is made from the raw image.
-- Disk 1: ROB K5504.50, 1024 cylinders, 5 heads, 18 sectors (the parameters: `typ[]` of `src/cmd/standalone/sa.format.c`): 92070 blocks behind the first cylinder, the kernel uses
-  87732 (`src/uts/h/mdsize.h`: USR 13000, SWAP 3000, ROOT 7000, TMP 4000, Z 60732).
+- Disk 1: ROB K5504.50, 1024 cylinders, 5 heads, 18 sectors (the parameters: `typ[]` of `src/wega/cmd/standalone/sa.format.c`): 92070 blocks behind the first cylinder, the kernel uses
+  87732 (`src/wega/uts/h/mdsize.h`: USR 13000, SWAP 3000, ROOT 7000, TMP 4000, Z 60732).
 - Disk 2: 227000 blocks, `/z` with 200000 blocks holds `src`. Geometry proposed: 1024/16/18, as the owner's disk in MAME. The sizes are compiled into the kernel (wpar.o): it needs a
   kernel of its own with another Z. That one is no file of the expected list.
 - A `/z` takes 204799 blocks at most (i-node numbers of 16 bits).
@@ -186,11 +186,11 @@ installation from them in MAME.
 - doc1, doc2 have no CONTENTS: they hold a plain directory tree of compressed manuals (`wsh/`, `wdpband_A..D/`, `*.dr.z`,
   time stamps 1989). Nothing of it is in the install tree or in `src/` (measured 2026-12-08). root and usr floppies: the
   CONTENTS has no end marker; its length is the file size (root1: exactly 2048 bytes, usr6: 5148); sa.install allows 15 blocks.
-- The boot block of root1: `boot0.fd` built from `src/cmd/BOOT0/boot0.fd.s` (466 bytes, as, ld -s, strip -h) is exactly the
+- The boot block of root1: `boot0.fd` built from `src/wega/cmd/BOOT0/boot0.fd.s` (466 bytes, as, ld -s, strip -h) is exactly the
   first 466 bytes of block 0 of w31root1; the rest of the block is zero (measured 2026-12-08). `pb.image` (464 bytes, from
   boot0.md.s) is a different file.
 - Extra files on the originals that their CONTENTS does not name: usr6 `nrd` (126 bytes, a csh script, not in the tree), usr9
-  `term` and `text` (identical with `src/cmd/text/shells.d/term` and `text`, which usr4 installs to /usr/lib/help).
+  `term` and `text` (identical with `src/common/cmd/text/shells.d/term` and `text`, which usr4 installs to /usr/lib/help).
 - `host/floppies/` (2026-12-08): `extract_originals.py` (one time), `manifest.csv`, `legacy/` (times, super block, free lists,
   i-nodes, directory entries, 630 left-over block files, the three extra files). The CONTENTS of all 14 floppies is regenerated
   from the manifest byte for byte.
@@ -201,7 +201,7 @@ installation from them in MAME.
 - 2026-12-08 (owner): manifest as CSV (diff-able), kept by hand, made once from the CONTENTS of the originals; its files are the
   expected files. Time stamps in an extra CSV in the repo, read once from the originals, deleted with the follow-up script.
 - 2026-12-08 (owner): everything (sa.*, boot, pb.image) comes from the build and `make install`; the floppy boot block very
-  probably from `src/cmd/BOOT0/boot0.fd.s` (to be measured).
+  probably from `src/wega/cmd/BOOT0/boot0.fd.s` (to be measured).
 - 2026-12-08 (owner): not part of checkall for now. Byte identity of RAW first; `.cqm` may lie beside it.
 - 2026-12-08 (owner): left-overs of the originals that cannot be rebuilt from a repeating pattern (free blocks that are not
   0xE5 or zero and not free list chain blocks: 635 blocks, 317 KiB) go to a sub directory as one file per block, named
@@ -258,8 +258,8 @@ They stay binaries (decision of 2026-12-20).
 
 #### Built from the tree already (byte-identical with the originals in the install tree)
 
-`boot0.fd` `boot0.rm` `boot0.ud` (`src/cmd/BOOT0`), `boot` (`src/uts/conf`), `sa.cat` `sa.format` `sa.install` `sa.mkfs`
-`sa.shipdisk` `sa.timer` `sa.verify` `sa.diags` (`src/cmd/standalone`). These are found in the build result of `make -C src`
+`boot0.fd` `boot0.rm` `boot0.ud` (`src/wega/cmd/BOOT0`), `boot` (`src/wega/uts/conf`), `sa.cat` `sa.format` `sa.install` `sa.mkfs`
+`sa.shipdisk` `sa.timer` `sa.verify` `sa.diags` (`src/wega/cmd/standalone`). These are found in the build result of `make -C src`
 (`make install`, `make floppies`) and must be taken from there: delete the 1:1 copies as soon as the script takes them from the
 install tree (cheap, first step; same `PREFIX` and `FLOPPIES` as 190).
 
@@ -267,19 +267,19 @@ install tree (cheap, first step; same `PREFIX` and `FLOPPIES` as 190).
 
 | File | Tree | Difference |
 |---|---|---|
-| `mfs` (A, 509) | `src/cmd/mfs.sh` | the start disk has the version with `mount /dev/z1`, `/dev/z2` (P8000-compact, second disk) |
-| `rc_csh` (A, 1177) | `src/etc/rc_csh` | `fsck` of `rz1`, `rz2`; the clock module lines |
-| `checklist` (A, 56) | `src/etc/checklist` | `/dev/rz1`, `/dev/rz2` added |
+| `mfs` (A, 509) | `src/common/cmd/mfs.sh` | the start disk has the version with `mount /dev/z1`, `/dev/z2` (P8000-compact, second disk) |
+| `rc_csh` (A, 1177) | `src/common/etc/rc_csh` | `fsck` of `rz1`, `rz2`; the clock module lines |
+| `checklist` (A, 56) | `src/common/etc/checklist` | `/dev/rz1`, `/dev/rz2` added |
 | `INSTALL` (A, 1840) | none | "Installation der zweiten Platte fuer P8000-compact" (a shell script) |
 
-Needed: put the variants into the tree (e.g. `src/etc/compact/`) as sources and build the disk files from them; the files are
+Needed: put the variants into the tree (e.g. `src/common/etc/compact/`) as sources and build the disk files from them; the files are
 text with CR line ends and an FFH end mark: the script converts. No tool is missing.
 
 #### Kernel
 
-`wega` (B, 96628 bytes): solved 2026-12-20, byte-identical. It is the kernel as sysgen makes it: the line of `src/uts/conf/make.wega` with `../dev/LIB2` (siok.o, lp.o,
+`wega` (B, 96628 bytes): solved 2026-12-20, byte-identical. It is the kernel as sysgen makes it: the line of `src/wega/uts/conf/make.wega` with `../dev/LIB2` (siok.o, lp.o,
 cpu2.o of LIB2) and the `event.o` of `conf/`, where the root kernel has `dev/wega/LIB2W` and `dev/wega/event.o`; `ver.c` checked out at 06/27/89 14:38:13
-(chkout with the machine line `time 614979493`). Linked from the objects of a checkall tree: cmp finds no difference. Needed: a target of `src/uts/conf/Makefile`.
+(chkout with the machine line `time 614979493`). Linked from the objects of a checkall tree: cmp finds no difference. Needed: a target of `src/wega/uts/conf/Makefile`.
 
 #### Coupling software (Z80, the P8000 8-bit part)
 

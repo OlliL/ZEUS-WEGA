@@ -1,5 +1,5 @@
 # The cases of the corpus of quot (compare/quot/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
-# from: man = src/man/manM/quot.M (or man1), src = src/cmd/quot.c (V7 with the changes of WEGA: getopt -n -f -c, a file
+# from: man = src/wega/man/manM/quot.M (or man1), src = src/common/cmd/quot.c (V7 with the changes of WEGA: getopt -n -f -c, a file
 # system is a name of the command line or of /etc/mnttab, the users in a table of 1000 found by uid). The file systems are
 # images made by host/tools/wegafs.py; the users are those of /etc/passwd of the tree (wega 0, bin 3, doc 5).
 

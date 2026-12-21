@@ -1,4 +1,4 @@
-"""Corpus of cxref (host/recon/corpusrun.py): the original script /usr/bin/cxref against src/cmd/cxref.sh, at its place in the tree
+"""Corpus of cxref (host/recon/corpusrun.py): the original script /usr/bin/cxref against src/common/cmd/cxref.sh, at its place in the tree
 (INSTALLED), on the cases of compare/cxref/tests.txt. cxref lists the names of the functions defined in C files with their line numbers (grep -n, ex, sort). The script begins with a comment: the shell of the system is csh."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'cxref'
 ORIG = 'usr/bin/cxref'
 PROG = 'cxref'
-CANDIDATES = {'wega': 'src/cmd/cxref.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/cxref.sh'}
 INSTALLED = True
 TIMEOUT = 120
 

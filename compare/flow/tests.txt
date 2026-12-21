@@ -1,5 +1,5 @@
 # The cases of the corpus of flow (compare/flow/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/flow.1,
-# src = src/cmd/flow.c (written from the binary). flow runs /lib/cpp, /lib/cparse (-f: the trace), sort, tbl, nroff -ms
+# src = src/common/cmd/flow.c (written from the binary). flow runs /lib/cpp, /lib/cparse (-f: the trace), sort, tbl, nroff -ms
 # and col of the tree; the tables are the files PREFIX.CALLS, PREFIX.CALLEDBY, PREFIX.RESIDES.
 
 == all

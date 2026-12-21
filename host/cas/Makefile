@@ -1,5 +1,5 @@
 # cas: the WEGA U8000 assembler built for Linux (a cross tool: it behaves like /bin/cas of WEGA
-# and writes the same object files). Source: derived from src/cmd/cas (the decompilation of
+# and writes the same object files). Source: derived from src/common/cmd/cas (the decompilation of
 # /bin/cas); table1.c, table2.c, pstab.c and pstdata.h are the generated tables of that directory.
 #
 #   make                 build ./cas
@@ -41,7 +41,7 @@ casold: $(OLDOBJS)
 %_old.o: %.c cas.h
 	$(HOSTCC) $(CFLAGS) -DOLD_CAS -DOLD_D13 -c -o $@ $<
 
-ssymtab_old.o: ../../src/cmd/cas/plzperm.h
+ssymtab_old.o: ../../src/common/cmd/cas/plzperm.h
 
 parser:
 	WEGA=$(abspath $(WEGA)) EMU=$(EMU) sh mkparser.sh

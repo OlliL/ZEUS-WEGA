@@ -2,7 +2,7 @@
  * cas.h - declarations shared by the modules of the host cas
  *
  * The host fork of the cas assembler (the U8000 assembler of WEGA), derived from
- * ../../src/cmd/cas. Same behaviour, same output; changes for a 32/64 bit host:
+ * ../../src/common/cmd/cas. Same behaviour, same output; changes for a 32/64 bit host:
  *
  *  - the 16 bit int of the Z8000 is int16_t/uint16_t where the width matters
  *  - char is unsigned (-funsigned-char, as in scc)

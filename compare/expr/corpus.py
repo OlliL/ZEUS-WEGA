@@ -1,4 +1,4 @@
-"""Corpus of expr (host/recon/corpusrun.py): the original /usr/bin/expr against the build (src/cmd/expr), on the cases of
+"""Corpus of expr (host/recon/corpusrun.py): the original /usr/bin/expr against the build (src/common/cmd/expr), on the cases of
 compare/expr/tests.txt (host/recon/casefile.py): the man page (expr.1) and every message and operator of the source (V7 expr.y with the
 %union and the fixes of WEGA, yacc, ccvm, the shipped libc)."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'expr'
 ORIG = 'usr/bin/expr'
 PROG = 'expr'
-CANDIDATES = {'wega': 'src/cmd/expr'}
+CANDIDATES = {'wega': 'src/common/cmd/expr'}
 TIMEOUT = 60
 
 

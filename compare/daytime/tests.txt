@@ -1,5 +1,5 @@
 # The cases of the corpus of daytime (compare/daytime/corpus.py); the format: host/recon/casefile.py. Every case has the
-# guest clock at 600000000. Where an expectation comes from: man = src/man/man1/daytime.1, src = src/cmd/daytime.c (2BSD
+# guest clock at 600000000. Where an expectation comes from: man = src/wega/man/man1/daytime.1, src = src/common/cmd/daytime.c (2BSD
 # with the twelve quadrants of WEGA: the minutes are rounded to five, (min+3)/5).
 
 == clock

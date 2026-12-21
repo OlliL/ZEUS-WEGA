@@ -1,4 +1,4 @@
-# The cases of the corpus of kdb (compare/kdb/corpus.py); the format: host/recon/casefile.py. src = src/cmd/kdb.c
+# The cases of the corpus of kdb (compare/kdb/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/kdb.c
 # (written from the binary; no man page of kdb in WEGA). kdb reads _kdebug of /wega by nlist and reads or writes it in
 # /dev/kmem (the memory model of the machine of the emulator).
 

@@ -2,7 +2,7 @@
  "commit": "7f6f2e15",
  "defined_not_used": [],
  "modules": {
-  "src/cmd/remote/local": {
+  "src/common/cmd/remote/local": {
    "OLD_D12B": {
     "(data)": 515,
     "_argcat": 5
@@ -12,7 +12,7 @@
  "switches": {
   "OLD_D12B": {
    "builds": [
-    "src/cmd/cc/cparse/build/nonsegvz"
+    "src/common/cmd/cc/cparse/build/nonsegvz"
    ],
    "error": null,
    "from": [

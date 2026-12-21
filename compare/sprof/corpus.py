@@ -1,4 +1,4 @@
-"""Corpus of sprof (host/recon/corpusrun.py): the original /usr/bin/sprof against the build (src/cmd/sprof), on the cases of
+"""Corpus of sprof (host/recon/corpusrun.py): the original /usr/bin/sprof against the build (src/common/cmd/sprof), on the cases of
 compare/sprof/tests.txt (host/recon/casefile.py): the man page (sprof.1) and every message of the source (written from the binary)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'sprof'
 ORIG = 'usr/bin/sprof'
 PROG = 'sprof'
-CANDIDATES = {'wega': 'src/cmd/sprof'}
+CANDIDATES = {'wega': 'src/common/cmd/sprof'}
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/sprof: the candidate lies there in the layer
 

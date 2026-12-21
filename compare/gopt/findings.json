@@ -4946,7 +4946,7 @@
    "status": "libc",
    "kind": "candidate",
    "module": "alias2b.c",
-   "note": "not gopt code: 5:9bbe is __fltuse (ret), the first word of the libc member fltioc (src/lib/oldslibc/fltioc/0_3.s)",
+   "note": "not gopt code: 5:9bbe is __fltuse (ret), the first word of the libc member fltioc (src/common/lib/oldslibc/fltioc/0_3.s)",
    "symptoms": [
     "S-LIB-MEMBER"
    ]
@@ -5643,7 +5643,7 @@
    "file": "quads2.c"
   }
  },
- "status_note": "exact: /lib/gopt is byte-identical with the original (src/cmd/cc/gopt, make; checkall); the notes say what is odd in the source",
+ "status_note": "exact: /lib/gopt is byte-identical with the original (src/common/cmd/cc/gopt, make; checkall); the notes say what is odd in the source",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 12585,

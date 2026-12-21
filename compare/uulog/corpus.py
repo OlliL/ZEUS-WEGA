@@ -1,4 +1,4 @@
-"""Corpus of uulog (host/recon/corpusrun.py): the original /bin/uulog against the build (src/cmd/uucp: uulog.c and its modules of 3BSD,
+"""Corpus of uulog (host/recon/corpusrun.py): the original /bin/uulog against the build (src/common/cmd/uucp: uulog.c and its modules of 3BSD,
 uucpname.c, uucp.h of 3BSD with UNAME, the shipped cc), on the cases of compare/uulog/tests.txt (host/recon/casefile.py):
 the files LOG.* gathered, the search by user and
 system, the locks."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'uulog'
 ORIG = 'bin/uulog'
 PROG = 'uulog'
-CANDIDATES = {'wega': 'src/cmd/uucp/uulog'}
+CANDIDATES = {'wega': 'src/common/cmd/uucp/uulog'}
 ROOT_COPY = ['usr/spool/uucp/remotelines']	# its directory in the layer: the lock and log files of uulog go there, not into the tree
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy

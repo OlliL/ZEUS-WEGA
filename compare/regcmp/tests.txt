@@ -1,4 +1,4 @@
-# The cases of the corpus of regcmp (compare/regcmp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/regcmp.c.
+# The cases of the corpus of regcmp (compare/regcmp/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/regcmp.c.
 
 == simple
 name "abc"

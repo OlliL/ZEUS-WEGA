@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/ed/ed.c` | `sys3 usr/src/cmd/ed/ed.c` |  |
+| `src/common/cmd/ed/ed.c` | `sys3 usr/src/cmd/ed/ed.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

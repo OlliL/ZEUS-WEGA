@@ -1,4 +1,4 @@
-"""Corpus of unget (host/recon/corpusrun.py): the original /usr/bin/unget against src/cmd/sccs/unget, at its place in the tree
+"""Corpus of unget (host/recon/corpusrun.py): the original /usr/bin/unget against src/common/cmd/sccs/unget, at its place in the tree
 (INSTALLED), on the cases of compare/unget/tests.txt (System III sccs/src/unget.c, ccv1, comobj, libPW-v1). The SCCS files are made in the
 case by admin, get and delta of the tree (the user is root: they need a user in the password file); the clock is fixed."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'unget'
 ORIG = 'usr/bin/unget'
 PROG = 'unget'
-CANDIDATES = {'wega': 'src/cmd/sccs/unget'}
+CANDIDATES = {'wega': 'src/common/cmd/sccs/unget'}
 INSTALLED = True
 TIMEOUT = 120
 

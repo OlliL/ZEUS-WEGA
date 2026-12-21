@@ -28,7 +28,7 @@
    "callers": []
   },
   "mklong": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0042",
    "size_orig": 64,
    "status": "exact",
@@ -36,7 +36,7 @@
    "callers": []
   },
   "main": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0082",
    "size_orig": 1898,
    "status": "exact",
@@ -53,7 +53,7 @@
    ]
   },
   "usage": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x07ec",
    "size_orig": 28,
    "status": "exact",
@@ -69,7 +69,7 @@
    ]
   },
   "getname": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0808",
    "size_orig": 400,
    "status": "exact",
@@ -83,7 +83,7 @@
    ]
   },
   "bintochar": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0998",
    "size_orig": 118,
    "status": "exact",
@@ -97,7 +97,7 @@
    ]
   },
   "chartobin": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0a0e",
    "size_orig": 212,
    "status": "exact",
@@ -115,7 +115,7 @@
    ]
   },
   "gethdr": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0ae2",
    "size_orig": 200,
    "status": "exact",
@@ -129,7 +129,7 @@
    ]
   },
   "ckname": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0baa",
    "size_orig": 158,
    "status": "exact",
@@ -137,7 +137,7 @@
    "callers": []
   },
   "openout": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0c48",
    "size_orig": 452,
    "status": "exact",
@@ -151,7 +151,7 @@
    ]
   },
   "bread": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0e0c",
    "size_orig": 134,
    "status": "exact",
@@ -159,7 +159,7 @@
    "callers": []
   },
   "readhdr": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0e92",
    "size_orig": 120,
    "status": "exact",
@@ -167,7 +167,7 @@
    "callers": []
   },
   "bwrite": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0f0a",
    "size_orig": 134,
    "status": "exact",
@@ -175,7 +175,7 @@
    "callers": []
   },
   "writehdr": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x0f90",
    "size_orig": 120,
    "status": "exact",
@@ -183,7 +183,7 @@
    "callers": []
   },
   "postml": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x1008",
    "size_orig": 400,
    "status": "exact",
@@ -197,7 +197,7 @@
    ]
   },
   "pentry": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x1198",
    "size_orig": 196,
    "status": "exact",
@@ -205,7 +205,7 @@
    "callers": []
   },
   "nmatch": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x125c",
    "size_orig": 90,
    "status": "exact",
@@ -213,7 +213,7 @@
    "callers": []
   },
   "gmatch": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x12b6",
    "size_orig": 178,
    "status": "exact",
@@ -221,7 +221,7 @@
    "callers": []
   },
   "umatch": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x1368",
    "size_orig": 50,
    "status": "exact",
@@ -229,7 +229,7 @@
    "callers": []
   },
   "makdir": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x139a",
    "size_orig": 92,
    "status": "exact",
@@ -237,7 +237,7 @@
    "callers": []
   },
   "swap": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x13f6",
    "size_orig": 52,
    "status": "exact",
@@ -245,7 +245,7 @@
    "callers": []
   },
   "set_time": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x142a",
    "size_orig": 50,
    "status": "exact",
@@ -253,7 +253,7 @@
    "callers": []
   },
   "chgreel": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x145c",
    "size_orig": 228,
    "status": "exact",
@@ -267,7 +267,7 @@
    ]
   },
   "missdir": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x1540",
    "size_orig": 78,
    "status": "exact",
@@ -275,7 +275,7 @@
    "callers": []
   },
   "pwd": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x158e",
    "size_orig": 74,
    "status": "exact",
@@ -283,7 +283,7 @@
    "callers": []
   },
   "cd": {
-   "file": "src/cmd/cpio.c",
+   "file": "src/common/cmd/cpio.c",
    "orig": "0x15d8",
    "size_orig": 288,
    "status": "exact",

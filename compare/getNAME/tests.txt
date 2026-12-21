@@ -1,5 +1,5 @@
 # The cases of the corpus of getNAME (compare/getNAME/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/getname.1, src = src/cmd/getNAME.c (2.9BSD: no -t).
+# comes from: man = src/wega/man/man1/getname.1, src = src/common/cmd/getNAME.c (2.9BSD: no -t).
 
 == page
 # man: the head line .TH and the lines of the section NAME, joined by a blank

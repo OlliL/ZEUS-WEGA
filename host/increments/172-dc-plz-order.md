@@ -56,7 +56,7 @@ mechanism that is fitted to the data, not found in a source, is marked as fitted
 
 ### The old cas
 
-- The old cas is our reconstruction of the shipped /bin/cas (src/cmd/cas) with the PLZ table (OLD_CAS, -H): the scanner
+- The old cas is our reconstruction of the shipped /bin/cas (src/common/cmd/cas) with the PLZ table (OLD_CAS, -H): the scanner
   looks a name up; a name not found is entered by the parser (stenter, which enters without looking, and every entry
   goes into the PLZ table). The shipped cas keeps its own table (hashtab[1000]), so it shows nothing of the PLZ slots.
 - Labels `L..` take slots, the frame constants `~L1`, `~L2` do not (troff). The header aliases `fp`, `sp` are not entered

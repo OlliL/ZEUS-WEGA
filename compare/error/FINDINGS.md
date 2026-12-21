@@ -22,12 +22,12 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/error/errorfilter.c` | `4BSD usr/src/cmd/error/errorfilter.c` |  |
-| `src/cmd/error/errorinput.c` | `4BSD usr/src/cmd/error/errorinput.c` | richieccom (`4.1cBSD usr/src/ucb/error/errorinput.c`) |
-| `src/cmd/error/errormain.c` | `4BSD usr/src/cmd/error/errormain.c` |  |
-| `src/cmd/error/errorpi.c` | `4BSD usr/src/cmd/error/errorpi.c` |  |
-| `src/cmd/error/errorsubr.c` | `4BSD usr/src/cmd/error/errorsubr.c` |  |
-| `src/cmd/error/errortouch.c` | `4BSD usr/src/cmd/error/errortouch.c` |  |
+| `src/common/cmd/error/errorfilter.c` | `4BSD usr/src/cmd/error/errorfilter.c` |  |
+| `src/common/cmd/error/errorinput.c` | `4BSD usr/src/cmd/error/errorinput.c` | richieccom (`4.1cBSD usr/src/ucb/error/errorinput.c`) |
+| `src/common/cmd/error/errormain.c` | `4BSD usr/src/cmd/error/errormain.c` |  |
+| `src/common/cmd/error/errorpi.c` | `4BSD usr/src/cmd/error/errorpi.c` |  |
+| `src/common/cmd/error/errorsubr.c` | `4BSD usr/src/cmd/error/errorsubr.c` |  |
+| `src/common/cmd/error/errortouch.c` | `4BSD usr/src/cmd/error/errortouch.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

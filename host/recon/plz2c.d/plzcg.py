@@ -1,5 +1,5 @@
-# plzcg with its passes (src/cmd/plz/cg) for host/tools/plz2c.py
-SRC = 'src/cmd/plz/cg'
+# plzcg with its passes (src/common/cmd/plz/cg) for host/tools/plz2c.py
+SRC = 'src/common/cmd/plz/cg'
 HEADER = 'plzcg.h'
 MODULES = [
     ('cg0/AddrMath.p', 'addrmath.c'),

@@ -6,7 +6,7 @@
 
 - System III has the later m4 of four files (m4.c, m4ext.c, m4macs.c, m4y.y); WEGA's has the SCCS lines of `m4.c` and
   `m4y.y` (07/23/82) only, and its strings (`m4: shift not yet implemented`, `m4: no space for alloc`, the names of the
-  built-ins in lower case) are those of V7 `cmd/m4/m4.c` and `m4y.y` (the same in 32V). Source: `src/cmd/m4/` from V7.
+  built-ins in lower case) are those of V7 `cmd/m4/m4.c` and `m4y.y` (the same in 32V). Source: `src/common/cmd/m4/` from V7.
 
 ## WEGA's own (against V7)
 

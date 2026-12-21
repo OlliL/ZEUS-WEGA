@@ -1,5 +1,5 @@
 # The cases of the corpus of deroff (compare/deroff/corpus.py); the format: host/recon/casefile.py. Where an
-# expectation comes from: man = src/man/man1/deroff.1, src = src/cmd/deroff.c (System III). The input is t.in.
+# expectation comes from: man = src/wega/man/man1/deroff.1, src = src/common/cmd/deroff.c (System III). The input is t.in.
 
 == requests
 # man: the requests and macro calls go, the text stays

@@ -24,34 +24,34 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/text/roff.d/n1.c` | `sys3 usr/src/cmd/text/roff.d/n1.c` |  |
-| `src/cmd/text/roff.d/n10.c` | `sys3 usr/src/cmd/text/roff.d/n10.c` |  |
-| `src/cmd/text/roff.d/n2.c` | `sys3 usr/src/cmd/text/roff.d/n2.c` |  |
-| `src/cmd/text/roff.d/n3.c` | `sys3 usr/src/cmd/text/roff.d/n3.c` |  |
-| `src/cmd/text/roff.d/n4.c` | `sys3 usr/src/cmd/text/roff.d/n4.c` |  |
-| `src/cmd/text/roff.d/n5.c` | `sys3 usr/src/cmd/text/roff.d/n5.c` |  |
-| `src/cmd/text/roff.d/n6.c` | `sys3 usr/src/cmd/text/roff.d/n6.c` |  |
-| `src/cmd/text/roff.d/n7.c` | `sys3 usr/src/cmd/text/roff.d/n7.c` |  |
-| `src/cmd/text/roff.d/n8.c` | `sys3 usr/src/cmd/text/roff.d/n8.c` |  |
-| `src/cmd/text/roff.d/n9.c` | `sys3 usr/src/cmd/text/roff.d/n9.c` |  |
-| `src/cmd/text/roffv7.d/n1.c` | `V7 usr/src/cmd/troff/n1.c` |  |
-| `src/cmd/text/roffv7.d/n10.c` | `V7 usr/src/cmd/troff/n10.c` |  |
-| `src/cmd/text/roffv7.d/n2.c` | `V7 usr/src/cmd/troff/n2.c` |  |
-| `src/cmd/text/roffv7.d/n3.c` | `V7 usr/src/cmd/troff/n3.c` |  |
-| `src/cmd/text/roffv7.d/n4.c` | `V7 usr/src/cmd/troff/n4.c` |  |
-| `src/cmd/text/roffv7.d/n5.c` | `V7 usr/src/cmd/troff/n5.c` |  |
-| `src/cmd/text/roffv7.d/n6.c` | `V7 usr/src/cmd/troff/n6.c` |  |
-| `src/cmd/text/roffv7.d/n7.c` | `V7 usr/src/cmd/troff/n7.c` |  |
-| `src/cmd/text/roffv7.d/n8.c` | `V7 usr/src/cmd/troff/n8.c` |  |
-| `src/cmd/text/roffv7.d/n9.c` | `V7 usr/src/cmd/troff/n9.c` |  |
-| `src/cmd/text/troff.d/n1.c` | `V7 usr/src/cmd/troff/n1.c` |  |
-| `src/cmd/text/troff.d/n2.c` | `V7 usr/src/cmd/troff/n2.c` |  |
-| `src/cmd/text/troff.d/n3.c` | `V7 usr/src/cmd/troff/n3.c` |  |
-| `src/cmd/text/troff.d/n4.c` | `V7 usr/src/cmd/troff/n4.c` |  |
-| `src/cmd/text/troff.d/n5.c` | `V7 usr/src/cmd/troff/n5.c` |  |
-| `src/cmd/text/troff.d/n7.c` | `V7 usr/src/cmd/troff/n7.c` |  |
-| `src/cmd/text/troff.d/n8.c` | `V7 usr/src/cmd/troff/n8.c` |  |
-| `src/cmd/text/troff.d/n9.c` | `V7 usr/src/cmd/troff/n9.c` |  |
+| `src/common/cmd/text/roff.d/n1.c` | `sys3 usr/src/cmd/text/roff.d/n1.c` |  |
+| `src/common/cmd/text/roff.d/n10.c` | `sys3 usr/src/cmd/text/roff.d/n10.c` |  |
+| `src/common/cmd/text/roff.d/n2.c` | `sys3 usr/src/cmd/text/roff.d/n2.c` |  |
+| `src/common/cmd/text/roff.d/n3.c` | `sys3 usr/src/cmd/text/roff.d/n3.c` |  |
+| `src/common/cmd/text/roff.d/n4.c` | `sys3 usr/src/cmd/text/roff.d/n4.c` |  |
+| `src/common/cmd/text/roff.d/n5.c` | `sys3 usr/src/cmd/text/roff.d/n5.c` |  |
+| `src/common/cmd/text/roff.d/n6.c` | `sys3 usr/src/cmd/text/roff.d/n6.c` |  |
+| `src/common/cmd/text/roff.d/n7.c` | `sys3 usr/src/cmd/text/roff.d/n7.c` |  |
+| `src/common/cmd/text/roff.d/n8.c` | `sys3 usr/src/cmd/text/roff.d/n8.c` |  |
+| `src/common/cmd/text/roff.d/n9.c` | `sys3 usr/src/cmd/text/roff.d/n9.c` |  |
+| `src/common/cmd/text/roffv7.d/n1.c` | `V7 usr/src/cmd/troff/n1.c` |  |
+| `src/common/cmd/text/roffv7.d/n10.c` | `V7 usr/src/cmd/troff/n10.c` |  |
+| `src/common/cmd/text/roffv7.d/n2.c` | `V7 usr/src/cmd/troff/n2.c` |  |
+| `src/common/cmd/text/roffv7.d/n3.c` | `V7 usr/src/cmd/troff/n3.c` |  |
+| `src/common/cmd/text/roffv7.d/n4.c` | `V7 usr/src/cmd/troff/n4.c` |  |
+| `src/common/cmd/text/roffv7.d/n5.c` | `V7 usr/src/cmd/troff/n5.c` |  |
+| `src/common/cmd/text/roffv7.d/n6.c` | `V7 usr/src/cmd/troff/n6.c` |  |
+| `src/common/cmd/text/roffv7.d/n7.c` | `V7 usr/src/cmd/troff/n7.c` |  |
+| `src/common/cmd/text/roffv7.d/n8.c` | `V7 usr/src/cmd/troff/n8.c` |  |
+| `src/common/cmd/text/roffv7.d/n9.c` | `V7 usr/src/cmd/troff/n9.c` |  |
+| `src/common/cmd/text/troff.d/n1.c` | `V7 usr/src/cmd/troff/n1.c` |  |
+| `src/common/cmd/text/troff.d/n2.c` | `V7 usr/src/cmd/troff/n2.c` |  |
+| `src/common/cmd/text/troff.d/n3.c` | `V7 usr/src/cmd/troff/n3.c` |  |
+| `src/common/cmd/text/troff.d/n4.c` | `V7 usr/src/cmd/troff/n4.c` |  |
+| `src/common/cmd/text/troff.d/n5.c` | `V7 usr/src/cmd/troff/n5.c` |  |
+| `src/common/cmd/text/troff.d/n7.c` | `V7 usr/src/cmd/troff/n7.c` |  |
+| `src/common/cmd/text/troff.d/n8.c` | `V7 usr/src/cmd/troff/n8.c` |  |
+| `src/common/cmd/text/troff.d/n9.c` | `V7 usr/src/cmd/troff/n9.c` |  |
 
 ### Suspect
 

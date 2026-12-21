@@ -1,7 +1,7 @@
 # upkeep: the source
 
 `/etc/upkeep` of WEGA (SCCS `@[$]upkeep.c	1.6  11/22/83 09:38:12 - 87wega3.2`; the same binary is in ZEUS 3.21 with
-"Zilog Inc" in the SCCS line) has no known source; `src/cmd/upkeep.c` is written from the binary and `upkeep(M)`: the
+"Zilog Inc" in the SCCS line) has no known source; `src/common/cmd/upkeep.c` is written from the binary and `upkeep(M)`: the
 file .contents of a directory holds mode, uid, gid and name of its files (22 bytes each); -i writes it, -l lists it, -d
 shows the differences, -f and -s set the directory back (-s asks first), -m adds, deletes, changes and corrects
 entries on questions from stdin. Built by ccv0p with the shipped headers (stdio.h of System III, the getc and putc

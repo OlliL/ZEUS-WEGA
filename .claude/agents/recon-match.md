@@ -13,7 +13,7 @@ read the source and the disassembly in ranges.
 
 ## Input (from the prompt)
 
-NAME, ORIG, the source (`src/cmd/NAME.c` or `src/cmd/NAME/`), COMPILER (e.g. `ccv1`), LIBC (e.g. `src/lib/libc-v6.a`),
+NAME, ORIG, the source (`src/common/cmd/NAME.c` or `src/common/cmd/NAME/`), COMPILER (e.g. `ccv1`), LIBC (e.g. `src/common/lib/libc-v6.a`),
 stripped yes/no, OWN_LIM (the report of host/recon/setup.py and the decisions of the main session). Fixed: you do not change them.
 
 ## Build in $T (tested on sum)
@@ -21,17 +21,17 @@ stripped yes/no, OWN_LIM (the report of host/recon/setup.py and the decisions of
 The emulator sees only paths below its root and below the working directory: copy headers and library into $T.
 
 ```sh
-mkdir -p $T && cd $T && cp $W/src/cmd/NAME.c . && cp -r $W/src/head/oldv7 . && cp $W/LIBC libc.a
-sh $W/src/lib/libc/nonseg/crt/mkcrt0.sh NAME > crt0.s && $E -r $R /bin/cas -u -o crt0.o crt0.s
+mkdir -p $T && cd $T && cp $W/src/common/cmd/NAME.c . && cp -r $W/src/common/head/oldv7 . && cp $W/LIBC libc.a
+sh $W/src/common/lib/libc/nonseg/crt/mkcrt0.sh NAME > crt0.s && $E -r $R /bin/cas -u -o crt0.o crt0.s
 $E -r $O /bin/COMPILER -O -Ioldv7 -c NAME.c        # the shipped cc: $E -r $R /bin/cc -O -c NAME.c
 $E -r $R /bin/ld -e start -o NAME crt0.o NAME.o libc.a
 cp NAME s && $E -r $R /usr/bin/strip s             # only when the original is stripped
 python3 $W/host/tools/bincmp.py $R/ORIG s -v | head -40
 ```
 
-Edit `$W/src/cmd/NAME.c` and copy it again for each attempt. A directory: the same per file, linked in the order of the
+Edit `$W/src/common/cmd/NAME.c` and copy it again for each attempt. A directory: the same per file, linked in the order of the
 SCCS lines. `-S` instead of `-c` gives the assembler; `cd $W && RECON_PROG=NAME python3 host/recon/odis.py LO HI` (hex) the
-original of a range. `mkcrt0.sh` needs the program's line in `src/lib/libc/nonseg/crt/crt0.list` (missing: report it).
+original of a range. `mkcrt0.sh` needs the program's line in `src/common/lib/libc/nonseg/crt/crt0.list` (missing: report it).
 
 ## Order of the work
 
@@ -55,7 +55,7 @@ original of a range. `mkcrt0.sh` needs the program's line in `src/lib/libc/nonse
 
 ## Must not
 
-Change a compiler, cas, a switch, a library, a header of `src/head`, `crt0.s.in`, `crt0.list`, `src/cmd/Makefile`; choose
+Change a compiler, cas, a switch, a library, a header of `src/common/head`, `crt0.s.in`, `crt0.list`, `src/common/cmd/Makefile`; choose
 another compiler or library (if the code shows it is wrong, e.g. the frame layout: stop, QUESTIONS with the evidence); fix a
 bug of the original; run checkall or the corpus; commit; start subagents; write below R or O; read repository documents.
 

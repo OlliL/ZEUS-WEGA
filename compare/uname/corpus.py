@@ -1,4 +1,4 @@
-"""Corpus of uname (host/recon/corpusrun.py): the original /bin/uname against the build (src/cmd/uname, uname.c of System
+"""Corpus of uname (host/recon/corpusrun.py): the original /bin/uname against the build (src/common/cmd/uname, uname.c of System
 III with the WEGA sccsid, ccv1, libc-v6.a), on the cases of compare/uname/tests.txt (host/recon/casefile.py): every
 option of the source and the usage (the values come from the uname of z8k-emu)."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'uname'
 ORIG = 'bin/uname'
 PROG = 'uname'
-CANDIDATES = {'wega': 'src/cmd/uname'}
+CANDIDATES = {'wega': 'src/common/cmd/uname'}
 TIMEOUT = 60
 
 

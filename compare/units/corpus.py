@@ -1,4 +1,4 @@
-"""Corpus of units (host/recon/corpusrun.py): the original /usr/bin/units against the build (src/cmd/units, units.c of
+"""Corpus of units (host/recon/corpusrun.py): the original /usr/bin/units against the build (src/common/cmd/units, units.c of
 System III with the WEGA changes; ccv1l, libc-v3 with fltioc 0_4), on the cases of compare/units/tests.txt
 (host/recon/casefile.py): conversions with the table /usr/lib/units of the tree (prefixes, powers, quotients,
 conformability), a table of the case (the argument), the dump (-), the messages."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'units'
 ORIG = 'usr/bin/units'
 PROG = 'units'
-CANDIDATES = {'wega': 'src/cmd/units/units'}
+CANDIDATES = {'wega': 'src/common/cmd/units/units'}
 TIMEOUT = 120
 
 

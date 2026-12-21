@@ -147,7 +147,7 @@ def main():
         p = os.path.join(srcdir, f)
         if os.path.isfile(p) and not f.endswith(('.o', '.py')) and f != 'Makefile':
             shutil.copy(p, work)
-    # the shared units and headers of the compiler (src/cmd/cc/mip, z8000; increment 155): into the flat work
+    # the shared units and headers of the compiler (src/common/cmd/cc/mip, z8000; increment 155): into the flat work
     # directory, and the includes of "../mip/x" and "../z8000/x" made plain
     shared = [os.path.join(srcdir, '..', d) for d in ('mip', 'z8000')]
     if any(os.path.isdir(d) for d in shared):
@@ -163,10 +163,10 @@ def main():
             u = t.replace('"../mip/', '"').replace('"../z8000/', '"')
             if u != t:
                 open(q, 'w', encoding='latin-1').write(u)
-    # the -I of the Makefile: since 2026-11-15 the stdio.h of the old programs is in src/head/oldv7 (was beside the sources)
+    # the -I of the Makefile: since 2026-11-15 the stdio.h of the old programs is in src/common/head/oldv7 (was beside the sources)
     mk = os.path.join(CFG.SRCDIR, 'Makefile')
     if os.path.exists(mk) and 'head/oldv7' in open(mk).read() and not os.path.exists(os.path.join(work, 'stdio.h')):
-        shutil.copy(os.path.join(CFG.REPO, 'src', 'head', 'oldv7', 'stdio.h'), work)
+        shutil.copy(os.path.join(CFG.REPO, 'src', 'common', 'head', 'oldv7', 'stdio.h'), work)
     if hasattr(CFG, 'model_prepare'):
         CFG.model_prepare(work)
     for m in CFG.MODULES:

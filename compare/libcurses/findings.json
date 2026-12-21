@@ -1,5 +1,5 @@
 {
- "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libcurses.a (cc) and slibcurses.a (scc), both without -O, curses.h of src/head.",
+ "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libcurses.a (cc) and slibcurses.a (scc), both without -O, curses.h of src/common/head.",
  "compiler": "shipped (cc, scc), members dated 02/18/88 and 02/19/88",
  "binary": "/usr/lib/libcurses.a, /usr/lib/slibcurses.a",
  "members": {

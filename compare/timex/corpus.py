@@ -1,4 +1,4 @@
-"""Corpus of timex (host/recon/corpusrun.py): the original /usr/bin/timex against the build (src/cmd/timex), on the cases of
+"""Corpus of timex (host/recon/corpusrun.py): the original /usr/bin/timex against the build (src/common/cmd/timex), on the cases of
 compare/timex/tests.txt (host/recon/casefile.py): the man page (timex.1) and every message and option of the source (System III sa/timex.c with the changes of WEGA, ccv1, libc-v9)."""
 import os
 import re
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'timex'
 ORIG = 'usr/bin/timex'
 PROG = 'timex'
-CANDIDATES = {'wega': 'src/cmd/timex'}
+CANDIDATES = {'wega': 'src/common/cmd/timex'}
 TIMEOUT = 60
 
 

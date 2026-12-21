@@ -1,5 +1,5 @@
 # The cases of the corpus of pwck (compare/pwck/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/pwck.1, src = src/cmd/pwck.c. The findings go to stderr (the line, then the message),
+# comes from: man = src/wega/man/man1/pwck.1, src = src/common/cmd/pwck.c. The findings go to stderr (the line, then the message),
 # the status is the count of bad lines (code).
 
 == tree

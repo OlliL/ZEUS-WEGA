@@ -1,6 +1,6 @@
 # The cases of the corpus of uuclear (compare/uuclear/corpus.py); the format: host/recon/casefile.py. Every case runs as root
 # with the clock at 600000000; /usr/spool/uucp and /tmp are directories of the layer over the tree (made by the prefix), the
-# case puts the spool files there. Where an expectation comes from: src = src/cmd/uuclear.sh (a sh script, its first byte is c).
+# case puts the spool files there. Where an expectation comes from: src = src/wega/cmd/uuclear.sh (a sh script, its first byte is c).
 # The original /usr/lib/uucp/uuclean, which the script ends with, removes none of the old files in these cases (measured: not
 # with any age, prefix or option; whether that is the program or the emulator is open: increment 120, log).
 

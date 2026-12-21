@@ -1,6 +1,6 @@
-# The cases of the corpus of mv, cp and ln: one program (src/cmd/mv.c) under three names, chosen by argv[0]
+# The cases of the corpus of mv, cp and ln: one program (src/common/cmd/mv.c) under three names, chosen by argv[0]
 # (compare/mv/corpus.py, ALIASES); the format: host/recon/casefile.py. Where an expectation comes from: man =
-# /usr/man/man1/mv.1, cp.1, ln.1, src = src/cmd/mv.c. Without a terminal mv does not ask before it replaces a target
+# /usr/man/man1/mv.1, cp.1, ln.1, src = src/common/cmd/mv.c. Without a terminal mv does not ask before it replaces a target
 # without write permission (src: isatty); the question: the user cases (machine: console). mv dir1 dir2 links the
 # directory (mv is set-uid root on WEGA): the emulator renames it (host/z8k-emu/README.md).
 

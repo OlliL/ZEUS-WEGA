@@ -1,5 +1,5 @@
 /*
- * gdata.h - gopt (host): the globals, the list of src/cmd/cc/gopt/gdata.h (included by reader2.c; the order does not
+ * gdata.h - gopt (host): the globals, the list of src/common/cmd/cc/gopt/gdata.h (included by reader2.c; the order does not
  * matter on the host).
  */
 int nparm;

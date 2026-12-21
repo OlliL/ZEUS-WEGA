@@ -1,5 +1,5 @@
 /*
- * zalloc.c - the storage allocator of the WEGA libc (src/lib/libc/gen/malloc.c: circular first-fit, a freed block is searched first by the next
+ * zalloc.c - the storage allocator of the WEGA libc (src/common/lib/libc/gen/malloc.c: circular first-fit, a freed block is searched first by the next
  * malloc), run on a model of its heap, so that the host gets the same block when the original reuses one.
  *
  * Why: cparse frees the symbols of an inner scope (clearst) and the entries of dimtab keep pointing to a structure tag that was freed. The

@@ -1,4 +1,4 @@
-"""Corpus of makewhatis (host/recon/corpusrun.py): the original csh script /etc/makewhatis against src/cmd/makewhatis.sh, at its place
+"""Corpus of makewhatis (host/recon/corpusrun.py): the original csh script /etc/makewhatis against src/common/cmd/makewhatis.sh, at its place
 in the tree (INSTALLED), on the cases of compare/makewhatis/tests.txt. The script works in /usr/man (a temporary file in each of
 the directories man1 ... man7, manM) and /tmp and writes /usr/lib/whatis: all of them are directories of the layer over the tree;
 the man directories of the layer hold symbolic links to the pages of the tree (a case can change one of them: a copy)."""
@@ -12,7 +12,7 @@ import casefile  # noqa: E402
 NAME = 'makewhatis'
 ORIG = 'etc/makewhatis'
 PROG = 'makewhatis'
-CANDIDATES = {'wega': 'src/cmd/makewhatis.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/makewhatis.sh'}
 INSTALLED = True
 ROOT_COPY = ['usr/lib/whatis']
 TIMEOUT = 600

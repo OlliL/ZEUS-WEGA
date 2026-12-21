@@ -1,7 +1,7 @@
 # The cases of the corpus of getud (compare/getud/corpus.py); the format: host/recon/casefile.py. As for putud: the
 # console, UDOS disks made by host/tools/udosfs.py, the model of the 8-bit part behind /dev/ud. The UDOS files are put
 # onto the disk by udosfs.py (put), not by putud, so that getud is tested alone.
-# Where an expectation comes from: man = /usr/man/man1/getud.1, src = src/cmd/getud.c, k = the coupling software
+# Where an expectation comes from: man = /usr/man/man1/getud.1, src = src/wega/cmd/getud.c, k = the coupling software
 # (UDOS/WEGA/K.ACT.S: request S).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
@@ -170,7 +170,7 @@ expect: output contains 'File x  Error 46'
 
 # ---- the signals (src: main, del_pro) -----------------------------------------------------------------------------
 # getud catches INT (del_pro: caught again, the flag del set); HUP, QUIT, ILL, TRAP, IOT, SEGV, SYS, PIPE, ALRM, TERM
-# are ignored. The read of /dev/ud is interruptible (src/uts/dev/ud.c: UDPRI 45 > PZERO): a signal ends it with EINTR.
+# are ignored. The read of /dev/ud is interruptible (src/wega/uts/dev/ud.c: UDPRI 45 > PZERO): a signal ends it with EINTR.
 
 == signal-int-waiting
 # src: the case unable-to-create, where getud waits for a byte that does not come; INT ends that read (EINTR): getud

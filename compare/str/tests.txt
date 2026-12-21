@@ -1,5 +1,5 @@
 # The cases of the corpus of str (compare/str/corpus.py); the format: host/recon/casefile.py. man = usr/man/manM/str.M,
-# usr/man/man5/strfile.5; src = src/cmd/problems/str.c, getfield.c. The answers come from the file in (stdin), one field a line;
+# usr/man/man5/strfile.5; src = src/common/cmd/problems/str.c, getfield.c. The answers come from the file in (stdin), one field a line;
 # the description (the 8th field) ends with DEL; the last answer: s (submit), q or anything else (quit). The input must not end
 # before the type of problem is valid: at the end of the input str asks for it for ever (src).
 

@@ -12,7 +12,7 @@ globals().update({k: v for k, v in vars(_p).items() if k.isupper()})
 NAME = 'scodgen'
 ORIG = 'lib/scodgen'
 OWN_LIM = 0xc022    # the own code ends here; the libc part follows
-SRCDIR = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'cmd', 'cc', 'codgen'))
+SRCDIR = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'common', 'cmd', 'cc', 'codgen'))
 CCFLAGS = ['-DSEG']
 MODULES = _p.MODULES
 model_link = _p.model_link

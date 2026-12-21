@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/mkstr.c` | `2BSD src/mkstr.c` |  |
+| `src/common/cmd/mkstr.c` | `2BSD src/mkstr.c` |  |
 
 ## Not reached by the corpus
 

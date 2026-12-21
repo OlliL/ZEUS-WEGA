@@ -21,7 +21,7 @@ from sout import SOut
 NAMES = ("op", "visit", "lshape", "ltype", "rshape", "rtype", "needs", "nx", "rewrite")
 
 HERE = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
-MANIFEST = HERE + "/../../src/cmd/cc/mip/manifest"
+MANIFEST = HERE + "/../../src/common/cmd/cc/mip/manifest"
 
 # the names of the fields (mfile3; the pseudo operators in the order of ocnames of match3.c, the WEGA strings)
 OPCLASS = ("OPSIMP", "OPCOMM", "OPMUL", "OPDIV", "OPUNARY", "OPLEAF", "OPANY", "OPLOG", "OPLONG", "OPSHFT", "OPBIT",

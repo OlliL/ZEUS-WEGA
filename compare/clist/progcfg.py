@@ -3,4 +3,4 @@ NAME = 'clist'
 ORIG = 'lib/clist'
 OWN_LIM = 0x384     # the own code: crt0 and the program; libc-v2 (fputs first) starts here
 ORIG_LIM = 0x10000  # the original is stripped
-CC = '/bin/ccv0p'    # with -I src/head/oldv7; ccv0 gives the same bytes; libc-v2
+CC = '/bin/ccv0p'    # with -I src/common/head/oldv7; ccv0 gives the same bytes; libc-v2

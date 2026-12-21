@@ -13,35 +13,35 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/uucp/anlwrk.c` | `3BSD usr/src/cmd/uucp/anlwrk.c` |  |
-| `src/cmd/uucp/anyread.c` | `3BSD usr/src/cmd/uucp/anyread.c` |  |
-| `src/cmd/uucp/chkpth.c` | `3BSD usr/src/cmd/uucp/chkpth.c` |  |
-| `src/cmd/uucp/cico.c` | `3BSD usr/src/cmd/uucp/cico.c` |  |
-| `src/cmd/uucp/cntrl.c` | `3BSD usr/src/cmd/uucp/cntrl.c` |  |
-| `src/cmd/uucp/conn.c` | `3BSD usr/src/cmd/uucp/conn.c` |  |
-| `src/cmd/uucp/cpmv.c` | `3BSD usr/src/cmd/uucp/cpmv.c` |  |
-| `src/cmd/uucp/expfile.c` | `3BSD usr/src/cmd/uucp/expfile.c` |  |
-| `src/cmd/uucp/gename.c` | `3BSD usr/src/cmd/uucp/gename.c` |  |
-| `src/cmd/uucp/getargs.c` | `3BSD usr/src/cmd/uucp/getargs.c` |  |
-| `src/cmd/uucp/getpwinfo.c` | `3BSD usr/src/cmd/uucp/getpwinfo.c` |  |
-| `src/cmd/uucp/gio.c` | `3BSD usr/src/cmd/uucp/gio.c` |  |
-| `src/cmd/uucp/gnamef.c` | `3BSD usr/src/cmd/uucp/gnamef.c` |  |
-| `src/cmd/uucp/gnsys.c` | `3BSD usr/src/cmd/uucp/gnsys.c` |  |
-| `src/cmd/uucp/gnxseq.c` | `3BSD usr/src/cmd/uucp/gnxseq.c` |  |
-| `src/cmd/uucp/imsg.c` | `3BSD usr/src/cmd/uucp/imsg.c` |  |
-| `src/cmd/uucp/lastpart.c` | `3BSD usr/src/cmd/uucp/lastpart.c` |  |
-| `src/cmd/uucp/logent.c` | `3BSD usr/src/cmd/uucp/logent.c` |  |
-| `src/cmd/uucp/pk0.c` | `3BSD usr/src/cmd/uucp/pk0.c` |  |
-| `src/cmd/uucp/pk1.c` | `3BSD usr/src/cmd/uucp/pk1.c` |  |
-| `src/cmd/uucp/pkon.c` | `3BSD usr/src/cmd/uucp/pkon.c` |  |
-| `src/cmd/uucp/prefix.c` | `3BSD usr/src/cmd/uucp/prefix.c` |  |
-| `src/cmd/uucp/sdmail.c` | `3BSD usr/src/cmd/uucp/sdmail.c` |  |
-| `src/cmd/uucp/shio.c` | `3BSD usr/src/cmd/uucp/shio.c` |  |
-| `src/cmd/uucp/sysacct.c` | `3BSD usr/src/cmd/uucp/sysacct.c` |  |
-| `src/cmd/uucp/systat.c` | `3BSD usr/src/cmd/uucp/systat.c` |  |
-| `src/cmd/uucp/ulockf.c` | `3BSD usr/src/cmd/uucp/ulockf.c` |  |
-| `src/cmd/uucp/uucpname.c` | `3BSD usr/src/cmd/uucp/uucpname.c` |  |
-| `src/cmd/uucp/xqt.c` | `3BSD usr/src/cmd/uucp/xqt.c` |  |
+| `src/common/cmd/uucp/anlwrk.c` | `3BSD usr/src/cmd/uucp/anlwrk.c` |  |
+| `src/common/cmd/uucp/anyread.c` | `3BSD usr/src/cmd/uucp/anyread.c` |  |
+| `src/common/cmd/uucp/chkpth.c` | `3BSD usr/src/cmd/uucp/chkpth.c` |  |
+| `src/common/cmd/uucp/cico.c` | `3BSD usr/src/cmd/uucp/cico.c` |  |
+| `src/common/cmd/uucp/cntrl.c` | `3BSD usr/src/cmd/uucp/cntrl.c` |  |
+| `src/common/cmd/uucp/conn.c` | `3BSD usr/src/cmd/uucp/conn.c` |  |
+| `src/common/cmd/uucp/cpmv.c` | `3BSD usr/src/cmd/uucp/cpmv.c` |  |
+| `src/common/cmd/uucp/expfile.c` | `3BSD usr/src/cmd/uucp/expfile.c` |  |
+| `src/common/cmd/uucp/gename.c` | `3BSD usr/src/cmd/uucp/gename.c` |  |
+| `src/common/cmd/uucp/getargs.c` | `3BSD usr/src/cmd/uucp/getargs.c` |  |
+| `src/common/cmd/uucp/getpwinfo.c` | `3BSD usr/src/cmd/uucp/getpwinfo.c` |  |
+| `src/common/cmd/uucp/gio.c` | `3BSD usr/src/cmd/uucp/gio.c` |  |
+| `src/common/cmd/uucp/gnamef.c` | `3BSD usr/src/cmd/uucp/gnamef.c` |  |
+| `src/common/cmd/uucp/gnsys.c` | `3BSD usr/src/cmd/uucp/gnsys.c` |  |
+| `src/common/cmd/uucp/gnxseq.c` | `3BSD usr/src/cmd/uucp/gnxseq.c` |  |
+| `src/common/cmd/uucp/imsg.c` | `3BSD usr/src/cmd/uucp/imsg.c` |  |
+| `src/common/cmd/uucp/lastpart.c` | `3BSD usr/src/cmd/uucp/lastpart.c` |  |
+| `src/common/cmd/uucp/logent.c` | `3BSD usr/src/cmd/uucp/logent.c` |  |
+| `src/common/cmd/uucp/pk0.c` | `3BSD usr/src/cmd/uucp/pk0.c` |  |
+| `src/common/cmd/uucp/pk1.c` | `3BSD usr/src/cmd/uucp/pk1.c` |  |
+| `src/common/cmd/uucp/pkon.c` | `3BSD usr/src/cmd/uucp/pkon.c` |  |
+| `src/common/cmd/uucp/prefix.c` | `3BSD usr/src/cmd/uucp/prefix.c` |  |
+| `src/common/cmd/uucp/sdmail.c` | `3BSD usr/src/cmd/uucp/sdmail.c` |  |
+| `src/common/cmd/uucp/shio.c` | `3BSD usr/src/cmd/uucp/shio.c` |  |
+| `src/common/cmd/uucp/sysacct.c` | `3BSD usr/src/cmd/uucp/sysacct.c` |  |
+| `src/common/cmd/uucp/systat.c` | `3BSD usr/src/cmd/uucp/systat.c` |  |
+| `src/common/cmd/uucp/ulockf.c` | `3BSD usr/src/cmd/uucp/ulockf.c` |  |
+| `src/common/cmd/uucp/uucpname.c` | `3BSD usr/src/cmd/uucp/uucpname.c` |  |
+| `src/common/cmd/uucp/xqt.c` | `3BSD usr/src/cmd/uucp/xqt.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

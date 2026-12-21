@@ -1,4 +1,4 @@
-"""Corpus of dircmp (host/recon/corpusrun.py): the original script /usr/bin/dircmp against src/cmd/dircmp.sh, at its place in the tree
+"""Corpus of dircmp (host/recon/corpusrun.py): the original script /usr/bin/dircmp against src/common/cmd/dircmp.sh, at its place in the tree
 (INSTALLED), on the cases of compare/dircmp/tests.txt. dircmp compares two directories (find, comm, cmp, diff, pr; pr heads the pages with the clock, fixed here)."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'dircmp'
 ORIG = 'usr/bin/dircmp'
 PROG = 'dircmp'
-CANDIDATES = {'wega': 'src/cmd/dircmp.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/dircmp.sh'}
 INSTALLED = True
 IN_TMP = True
 TIMEOUT = 120

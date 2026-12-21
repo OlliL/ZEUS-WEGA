@@ -1,5 +1,5 @@
 # The cases of the corpus of zmenu (compare/zmenu/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/zmenu.1,
-# mkmenu.1, dotmenu.5, menupath.5; src = src/cmd/zmenu/zmenu.c. Every step runs with TERM=p8000-A, HOME=/ and MENUPATH=.
+# mkmenu.1, dotmenu.5, menupath.5; src = src/common/cmd/zmenu/zmenu.c. Every step runs with TERM=p8000-A, HOME=/ and MENUPATH=.
 # (corpus.py) unless a case sets them; the answers come from the file in (stdin); every case ends with an exit option
 # (an option with an empty menu name and type 0): at the end of the input zmenu would read for ever (src). The prompt
 # after a command and the last prompt of the help read one character only (src): an empty line there; every message

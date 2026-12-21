@@ -4,5 +4,5 @@ build and the host build."""
 NAME = 'ar'
 ORIG = 'bin/ar'
 PROG = 'ar'
-CANDIDATES = {'wega': 'src/cmd/ar', 'host': 'host/ar/ar'}
+CANDIDATES = {'wega': 'src/common/cmd/ar', 'host': 'host/ar/ar'}
 ROOT_FILES = ['lib/libc.a', 'lib/slibc.a']

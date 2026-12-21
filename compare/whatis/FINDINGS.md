@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/whatis.c` | `2BSD src/whatis.c` |  |
+| `src/common/cmd/whatis.c` | `2BSD src/whatis.c` |  |
 
 ## Not reached by the corpus
 

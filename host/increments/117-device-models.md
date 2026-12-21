@@ -38,10 +38,10 @@ them (owner 2026-11-16: they are to be written by a simpler AI).
 - `UDOS/WEGA/koppeldoc` (beside `WEGA/`): the coupling software, the requests (section 1.2 b), the modules.
 - `UDOS/WEGA/K.ACT.S` (UDOS files: the remote telegram of getud/putud), `K.NEU.S` (the request dispatch, `R W F V C S`),
   `K.BLK.S` (floppy blocks), `K.PROM.S` and `K.P8000.S` (the EPROM programmer).
-- `src/uts/dev/ud.c`, `src/uts/dev/koppel.s` (the WEGA driver of `/dev/ud`), the floppy driver in `src/uts/dev`,
-  `src/uts/conf/conf.c` (majors).
-- `src/cmd/getud.c`, `src/cmd/putud.c`, `src/cmd/pburn/2.1/*.c` and `pburn.1` (2.1 is the version the build makes and
-  installs: `PBURN_VERSION` in `src/cmd/pburn/Makefile`; `src/man/man1/pburn.1` is its man page), `src/cmd/format/1.6/format.c` (the WEGA
+- `src/wega/uts/dev/ud.c`, `src/wega/uts/dev/koppel.s` (the WEGA driver of `/dev/ud`), the floppy driver in `src/wega/uts/dev`,
+  `src/wega/uts/conf/conf.c` (majors).
+- `src/wega/cmd/getud.c`, `src/wega/cmd/putud.c`, `src/wega/cmd/pburn/2.1/*.c` and `pburn.1` (2.1 is the version the build makes and
+  installs: `PBURN_VERSION` in `src/wega/cmd/pburn/Makefile`; `src/wega/man/man1/pburn.1` is its man page), `src/wega/cmd/format/1.6/format.c` (the WEGA
   side of each request).
 - `host/z8k-emu/wega.c` (`hostpath`: `/dev/` goes to the host today; open, read, write, stat).
 - `compare/README.md` (the corpus), `host/increments/110-corpus-architecture.md` (Design 7: the surroundings of a case).
@@ -174,7 +174,7 @@ corpora of format, verify, copydisk, doscopy beyond the proof cases (120).
   check, CRC (sdlc transcribed, checked: CRC-CCITT), board 1/2 with the types each card takes, short circuit; the case
   field `device: eprom FILE TYPE [board=N] [short]`. The original pburn 2.1 runs against it (board query, menu, listing
   of an EPROM range). Next: the corpus of pburn (step 7).
-- 2026-11-16: step 7 done: corpus pburn (version 2.1, `src/cmd/pburn/2.1/pburn`): 29 blocks, every one run for board 1 and
+- 2026-11-16: step 7 done: corpus pburn (version 2.1, `src/wega/cmd/pburn/2.1/pburn`): 29 blocks, every one run for board 1 and
   board 2 alike (the generator; 49 cases; the blocks of one card only where the card differs: -V/-S, the types, the
   2708, the 27512), every menu function (program from a binary and from an a.out file, byte and word mode, the program
   modes and voltages, list, CRC, bytemode, EPROM to file, copy and verify, modify), the dialogue answers (r, s, the

@@ -1,5 +1,5 @@
 # The cases of the corpus of head (compare/head/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
-# from: man = src/man/man1/head.1, src = src/cmd/head.c (3BSD). The exit status is not compared (RC_UNDEFINED).
+# from: man = src/wega/man/man1/head.1, src = src/common/cmd/head.c (3BSD). The exit status is not compared (RC_UNDEFINED).
 
 == default
 # man: the first ten lines

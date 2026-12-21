@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/ncheck.c` | `sys3 usr/src/cmd/ncheck.c` |  |
+| `src/common/cmd/ncheck.c` | `sys3 usr/src/cmd/ncheck.c` |  |
 
 ## Not reached by the corpus
 

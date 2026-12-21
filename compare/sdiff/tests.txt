@@ -1,5 +1,5 @@
 # The cases of the corpus of sdiff (compare/sdiff/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/sdiff.1, src = src/cmd/sdiff.c. sdiff runs "diff -b" through popen (/bin/sh).
+# comes from: man = src/wega/man/man1/sdiff.1, src = src/common/cmd/sdiff.c. sdiff runs "diff -b" through popen (/bin/sh).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

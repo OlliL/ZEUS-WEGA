@@ -1,5 +1,5 @@
 # The cases of the corpus of accton (compare/accton/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/acct/accton.c: stat of /usr/adm/pacct, then root or the owner of the file may switch accounting on (an argument)
+# src/common/cmd/acct/accton.c: stat of /usr/adm/pacct, then root or the owner of the file may switch accounting on (an argument)
 # or off (none).
 
 == no-pacct

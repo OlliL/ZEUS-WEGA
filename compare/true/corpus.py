@@ -1,4 +1,4 @@
-"""Corpus of true (host/recon/corpusrun.py): the original script /usr/bin/true against src/cmd/true.sh, at its place in the tree
+"""Corpus of true (host/recon/corpusrun.py): the original script /usr/bin/true against src/common/cmd/true.sh, at its place in the tree
 (INSTALLED), on the cases of compare/true/tests.txt. true does nothing and ends with status 0."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'true'
 ORIG = 'usr/bin/true'
 PROG = 'true'
-CANDIDATES = {'wega': 'src/cmd/true.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/true.sh'}
 INSTALLED = True
 TIMEOUT = 120
 

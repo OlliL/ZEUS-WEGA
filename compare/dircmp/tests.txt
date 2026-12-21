@@ -1,5 +1,5 @@
 # The cases of the corpus of dircmp (compare/dircmp/corpus.py); the format: host/recon/casefile.py. The clock is 600000000 (the heads of pr show
-# its date). Where an expectation comes from: src = src/cmd/dircmp.sh (find . of both directories sorted and compared with comm: the names
+# its date). Where an expectation comes from: src = src/common/cmd/dircmp.sh (find . of both directories sorted and compared with comm: the names
 # only in the first, only in the second (pr -m side by side), and for the names in both: directory, same, different (cmp -s), special; -d
 # adds the diff of the different files, -s leaves out the same ones and the directories).
 

@@ -1,4 +1,4 @@
-# The cases of the corpus of acctprc2 (compare/acctprc2/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/acctprc2.c:
+# The cases of the corpus of acctprc2 (compare/acctprc2/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/acctprc2.c:
 # acctprc2: ptmp lines on stdin become tacct records (binary) per uid on stdout.
 
 == records

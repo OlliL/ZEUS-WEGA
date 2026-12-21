@@ -1,4 +1,4 @@
-# The cases of the corpus of fwtmp (compare/fwtmp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/acct/fwtmp.c:
+# The cases of the corpus of fwtmp (compare/fwtmp/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/acct/fwtmp.c:
 # fwtmp [-ic]: utmp records binary to text (default), text to binary (-ic), text to text (-i).
 
 == totext

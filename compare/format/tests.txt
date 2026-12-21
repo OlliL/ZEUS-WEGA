@@ -1,6 +1,6 @@
 # The cases of the corpus of format (compare/format/corpus.py); the format: host/recon/casefile.py. The disks are image
 # files of the case (`d1`, `d0`); a disk is made by python3 (the bytes) or udosfs.py. The answer to "ready ?" is the file
-# `y` or `n`. Where an expectation comes from: man = /usr/man/man1/format.1, src = src/cmd/format/1.5/format.c, k = the
+# `y` or `n`. Where an expectation comes from: man = /usr/man/man1/format.1, src = src/wega/cmd/format/1.5/format.c, k = the
 # coupling software (UDOS/WEGA/K.BLK.S: request F).
 
 == machine base default

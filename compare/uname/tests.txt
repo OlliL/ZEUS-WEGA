@@ -1,4 +1,4 @@
-# The cases of the corpus of uname (compare/uname/corpus.py); the format: host/recon/casefile.py. src = src/cmd/uname.c.
+# The cases of the corpus of uname (compare/uname/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/uname.c.
 
 == default
 # src: without options: -s

@@ -216,7 +216,7 @@ seekout(void)
 		perror(outname);
 		done(-1);
 	}
-	/* /bin/cas: the relocation offset is made even for the subsection 1 only (src/cmd/cas/gen.c) */
+	/* /bin/cas: the relocation offset is made even for the subsection 1 only (src/common/cmd/cas/gen.c) */
 	if (fseek(relf, base + (cursub == 1 ? lctab[cursec][cursub] & ~1L : lctab[cursec][cursub]), SEEK_SET) == -1) {
 		perror(rfname);
 		done(-1);

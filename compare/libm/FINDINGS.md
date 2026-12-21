@@ -13,9 +13,9 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/lib/libm/jn.c` | `sys3 usr/src/lib/libm/jn.c` |  |
-| `src/lib/libm/pow.c` | `sys3 usr/src/lib/libm/pow.c` |  |
-| `src/lib/libmp/pow.c` | `4.2BSD usr/src/usr.lib/libmp/pow.c` |  |
+| `src/common/lib/libm/jn.c` | `sys3 usr/src/lib/libm/jn.c` |  |
+| `src/common/lib/libm/pow.c` | `sys3 usr/src/lib/libm/pow.c` |  |
+| `src/common/lib/libmp/pow.c` | `4.2BSD usr/src/usr.lib/libmp/pow.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

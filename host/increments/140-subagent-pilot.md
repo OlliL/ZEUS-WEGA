@@ -33,7 +33,7 @@ which stay with the main session; proven on one pilot program from `bin` that ne
 1. [x] Pick the pilot (from COVERAGE: `sys3`, small, a compiler that exists): `bin/sum` (5060 bytes, `sum.c 2.1 07/28/82`,
    D1 tight: ccv0 like dc; stdio, long arithmetic, a union).
 2. Write the agent definitions (drafts: `.claude/agents/recon-setup.md`, `recon-match.md`, `recon-corpus.md`; the main
-   session keeps the choice of compiler and library, the Makefile hook in `src/cmd/Makefile`, checkall, the two tables,
+   session keeps the choice of compiler and library, the Makefile hook in `src/common/cmd/Makefile`, checkall, the two tables,
    the commit); [x] run the pilot; [x] measure.
 3. [x] Adjust (recon-setup: stripped check, CC and compiler field; recon-corpus: `sh corpus.sh`, man page without pcat),
    [x] write down (`host/HOWTO_reconstruct.md`).
@@ -122,5 +122,5 @@ The other programs: 150, 160.
 
 - 2026-11-17: agent definitions agreed and committed (b8865603).
 - 2026-11-17: pilot sum by the agents: IDENTICAL, corpus 19 of 19 (2ddd31ec); checkall.sh fixed for a git ref as CHECK_PATCH (45d6a086).
-- 2026-11-17 (owner): a program of one C file goes to `src/cmd/NAME.c` with its rules in `src/cmd/Makefile` (V7 layout), not to
-  `src/cmd/NAME/`; sum moved, recon-setup, recon-match, recon-corpus and the HOWTO say so.
+- 2026-11-17 (owner): a program of one C file goes to `src/common/cmd/NAME.c` with its rules in `src/common/cmd/Makefile` (V7 layout), not to
+  `src/common/cmd/NAME/`; sum moved, recon-setup, recon-match, recon-corpus and the HOWTO say so.

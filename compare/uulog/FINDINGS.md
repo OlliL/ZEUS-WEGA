@@ -13,11 +13,11 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/uucp/gnamef.c` | `3BSD usr/src/cmd/uucp/gnamef.c` |  |
-| `src/cmd/uucp/prefix.c` | `3BSD usr/src/cmd/uucp/prefix.c` |  |
-| `src/cmd/uucp/ulockf.c` | `3BSD usr/src/cmd/uucp/ulockf.c` |  |
-| `src/cmd/uucp/uulog.c` | `3BSD usr/src/cmd/uucp/uulog.c` |  |
-| `src/cmd/uucp/xqt.c` | `3BSD usr/src/cmd/uucp/xqt.c` |  |
+| `src/common/cmd/uucp/gnamef.c` | `3BSD usr/src/cmd/uucp/gnamef.c` |  |
+| `src/common/cmd/uucp/prefix.c` | `3BSD usr/src/cmd/uucp/prefix.c` |  |
+| `src/common/cmd/uucp/ulockf.c` | `3BSD usr/src/cmd/uucp/ulockf.c` |  |
+| `src/common/cmd/uucp/uulog.c` | `3BSD usr/src/cmd/uucp/uulog.c` |  |
+| `src/common/cmd/uucp/xqt.c` | `3BSD usr/src/cmd/uucp/xqt.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

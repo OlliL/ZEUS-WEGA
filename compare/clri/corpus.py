@@ -1,4 +1,4 @@
-"""Corpus of clri (host/recon/corpusrun.py): the original /etc/clri against the build (src/cmd/clri.c), on the cases of
+"""Corpus of clri (host/recon/corpusrun.py): the original /etc/clri against the build (src/common/cmd/clri.c), on the cases of
 compare/clri/tests.txt (host/recon/casefile.py): the man page (clri.M) and every message, exit status and path of the source."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'clri'
 ORIG = 'etc/clri'
 PROG = 'clri'
-CANDIDATES = {'wega': 'src/cmd/clri'}
+CANDIDATES = {'wega': 'src/common/cmd/clri'}
 TIMEOUT = 120
 
 

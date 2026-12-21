@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'cc'
 ORIG = 'bin/cc'
 PROG = 'cc'
-CANDIDATES = {'wega': 'src/cmd/cc/build/nonseg/cc', 'host': 'host/cc/cc'}
+CANDIDATES = {'wega': 'src/common/cmd/cc/build/nonseg/cc', 'host': 'host/cc/cc'}
 # pass paths that exist in both worlds, so that the access() tests agree
 PASSES = '-TO/bin/sh -TP/bin/sh'    # /bin/ld does not exist on macOS
 

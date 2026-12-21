@@ -1,5 +1,5 @@
 # The cases of the corpus of diff3 (compare/diff3/corpus.py); the format: host/recon/casefile.py. Where an expectation comes from: src =
-# src/cmd/diff3.sh (three files that exist, else the usage; the options of diff3prog, -e: ed script, come first).
+# src/common/cmd/diff3.sh (three files that exist, else the usage; the options of diff3prog, -e: ed script, come first).
 
 == all-different
 # src: the three files differ

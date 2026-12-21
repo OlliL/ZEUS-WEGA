@@ -33,22 +33,22 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/csh/getpwent.c` | `2.9BSD usr/src/ucb/oldcsh/getpwent.c` |  |
-| `src/cmd/csh/sh.c` | `2.9BSD usr/src/ucb/oldcsh/sh.c` |  |
-| `src/cmd/csh/sh.dol.c` | `2.9BSD usr/src/ucb/oldcsh/sh.dol.c` |  |
-| `src/cmd/csh/sh.err.c` | `2.9BSD usr/src/ucb/oldcsh/sh.err.c` |  |
-| `src/cmd/csh/sh.exec.c` | `2.9BSD usr/src/ucb/oldcsh/sh.exec.c` |  |
-| `src/cmd/csh/sh.exp.c` | `2.9BSD usr/src/ucb/oldcsh/sh.exp.c` |  |
-| `src/cmd/csh/sh.func.c` | `2.9BSD usr/src/ucb/oldcsh/sh.func.c` | dounsetenv (`4BSD usr/src/cmd/csh/sh.func.c`), unsetenv (`4BSD usr/src/cmd/csh/sh.func.c`) |
-| `src/cmd/csh/sh.glob.c` | `2.9BSD usr/src/ucb/oldcsh/sh.glob.c` |  |
-| `src/cmd/csh/sh.hist.c` | `2.9BSD usr/src/ucb/oldcsh/sh.hist.c` |  |
-| `src/cmd/csh/sh.lex.c` | `2.9BSD usr/src/ucb/oldcsh/sh.lex.c` |  |
-| `src/cmd/csh/sh.misc.c` | `2.9BSD usr/src/ucb/oldcsh/sh.misc.c` |  |
-| `src/cmd/csh/sh.parse.c` | `2.9BSD usr/src/ucb/oldcsh/sh.parse.c` |  |
-| `src/cmd/csh/sh.print.c` | `2.9BSD usr/src/ucb/oldcsh/sh.print.c` |  |
-| `src/cmd/csh/sh.sem.c` | `2.9BSD usr/src/ucb/oldcsh/sh.sem.c` |  |
-| `src/cmd/csh/sh.set.c` | `2.9BSD usr/src/ucb/oldcsh/sh.set.c` |  |
-| `src/cmd/csh/sh.wait.c` | `2.9BSD usr/src/ucb/oldcsh/sh.wait.c` |  |
+| `src/common/cmd/csh/getpwent.c` | `2.9BSD usr/src/ucb/oldcsh/getpwent.c` |  |
+| `src/common/cmd/csh/sh.c` | `2.9BSD usr/src/ucb/oldcsh/sh.c` |  |
+| `src/common/cmd/csh/sh.dol.c` | `2.9BSD usr/src/ucb/oldcsh/sh.dol.c` |  |
+| `src/common/cmd/csh/sh.err.c` | `2.9BSD usr/src/ucb/oldcsh/sh.err.c` |  |
+| `src/common/cmd/csh/sh.exec.c` | `2.9BSD usr/src/ucb/oldcsh/sh.exec.c` |  |
+| `src/common/cmd/csh/sh.exp.c` | `2.9BSD usr/src/ucb/oldcsh/sh.exp.c` |  |
+| `src/common/cmd/csh/sh.func.c` | `2.9BSD usr/src/ucb/oldcsh/sh.func.c` | dounsetenv (`4BSD usr/src/cmd/csh/sh.func.c`), unsetenv (`4BSD usr/src/cmd/csh/sh.func.c`) |
+| `src/common/cmd/csh/sh.glob.c` | `2.9BSD usr/src/ucb/oldcsh/sh.glob.c` |  |
+| `src/common/cmd/csh/sh.hist.c` | `2.9BSD usr/src/ucb/oldcsh/sh.hist.c` |  |
+| `src/common/cmd/csh/sh.lex.c` | `2.9BSD usr/src/ucb/oldcsh/sh.lex.c` |  |
+| `src/common/cmd/csh/sh.misc.c` | `2.9BSD usr/src/ucb/oldcsh/sh.misc.c` |  |
+| `src/common/cmd/csh/sh.parse.c` | `2.9BSD usr/src/ucb/oldcsh/sh.parse.c` |  |
+| `src/common/cmd/csh/sh.print.c` | `2.9BSD usr/src/ucb/oldcsh/sh.print.c` |  |
+| `src/common/cmd/csh/sh.sem.c` | `2.9BSD usr/src/ucb/oldcsh/sh.sem.c` |  |
+| `src/common/cmd/csh/sh.set.c` | `2.9BSD usr/src/ucb/oldcsh/sh.set.c` |  |
+| `src/common/cmd/csh/sh.wait.c` | `2.9BSD usr/src/ucb/oldcsh/sh.wait.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

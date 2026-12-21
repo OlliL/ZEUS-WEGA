@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/ex/exrecover.c` | `plexus cmd/plx/ex/exrecover.c` |  |
+| `src/common/cmd/ex/exrecover.c` | `plexus cmd/plx/ex/exrecover.c` |  |
 
 ## Not reached by the corpus
 

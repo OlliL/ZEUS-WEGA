@@ -1,4 +1,4 @@
-# The cases of the corpus of mail (compare/mail/corpus.py); the format: host/recon/casefile.py. src = src/cmd/mail.c.
+# The cases of the corpus of mail (compare/mail/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/mail.c.
 
 == usage
 -- case

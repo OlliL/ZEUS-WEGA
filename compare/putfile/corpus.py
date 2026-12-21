@@ -1,4 +1,4 @@
-"""Corpus of putfile (host/recon/corpusrun.py): the original /bin/putfile against the build (src/cmd/remote/putfile.c: putfile.c of ZEUS set back to
+"""Corpus of putfile (host/recon/corpusrun.py): the original /bin/putfile against the build (src/common/cmd/remote/putfile.c: putfile.c of ZEUS set back to
 1.5, ccvm and libc), on the cases of compare/putfile/tests.txt (host/recon/casefile.py): the summary,
 the options, a missing and an empty file, a transfer whose partner answers from the standard input."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'putfile'
 ORIG = 'bin/putfile'
 PROG = 'putfile'
-CANDIDATES = {'wega': 'src/cmd/remote/putfile'}
+CANDIDATES = {'wega': 'src/common/cmd/remote/putfile'}
 TIMEOUT = 30
 
 

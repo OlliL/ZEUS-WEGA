@@ -1,4 +1,4 @@
-"""Corpus of cut (host/recon/corpusrun.py): the original /usr/bin/cut against the build (src/cmd/cut), on the cases of
+"""Corpus of cut (host/recon/corpusrun.py): the original /usr/bin/cut against the build (src/common/cmd/cut), on the cases of
 compare/cut/tests.txt (host/recon/casefile.py): the man page (cut.1) and every message, option and path of the source."""
 import os
 import sys
@@ -10,7 +10,7 @@ import casefile  # noqa: E402
 NAME = 'cut'
 ORIG = 'usr/bin/cut'
 PROG = 'cut'
-CANDIDATES = {'wega': 'src/cmd/cut'}
+CANDIDATES = {'wega': 'src/common/cmd/cut'}
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit: the status is what main leaves in r2
 

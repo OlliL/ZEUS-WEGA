@@ -1,4 +1,4 @@
-# The cases of the corpus of who (compare/who/corpus.py); the format: host/recon/casefile.py. src = src/cmd/who.c.
+# The cases of the corpus of who (compare/who/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/who.c.
 
 == machine base default
 # the machine of every case of this file

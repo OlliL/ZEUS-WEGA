@@ -28,7 +28,7 @@
    "callers": []
   },
   "fixtty": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0042",
    "size_orig": 104,
    "status": "exact",
@@ -38,7 +38,7 @@
    ]
   },
   "GETDATE": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x00aa",
    "size_orig": 84,
    "status": "exact",
@@ -48,7 +48,7 @@
    ]
   },
   "ffiler": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x00fe",
    "size_orig": 28,
    "status": "exact",
@@ -58,7 +58,7 @@
    ]
   },
   "main": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x011a",
    "size_orig": 162,
    "status": "exact",
@@ -68,7 +68,7 @@
    ]
   },
   "findopt": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x01bc",
    "size_orig": 866,
    "status": "exact",
@@ -78,7 +78,7 @@
    ]
   },
   "intopt": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x051e",
    "size_orig": 68,
    "status": "exact",
@@ -86,7 +86,7 @@
    "callers": []
   },
   "print": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0562",
    "size_orig": 398,
    "status": "exact",
@@ -96,7 +96,7 @@
    ]
   },
   "putpage": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x06f0",
    "size_orig": 402,
    "status": "exact",
@@ -106,7 +106,7 @@
    ]
   },
   "nexbuf": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0882",
    "size_orig": 318,
    "status": "exact",
@@ -116,7 +116,7 @@
    ]
   },
   "balance": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x09c0",
    "size_orig": 148,
    "status": "exact",
@@ -126,7 +126,7 @@
    ]
   },
   "get": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0a54",
    "size_orig": 322,
    "status": "exact",
@@ -137,7 +137,7 @@
    ]
   },
   "put": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0b96",
    "size_orig": 244,
    "status": "exact",
@@ -147,7 +147,7 @@
    ]
   },
   "putspace": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0c8a",
    "size_orig": 160,
    "status": "exact",
@@ -159,7 +159,7 @@
    ]
   },
   "atoix": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0d2a",
    "size_orig": 50,
    "status": "exact",
@@ -169,7 +169,7 @@
    ]
   },
   "mustopen": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0d5c",
    "size_orig": 316,
    "status": "exact",
@@ -180,7 +180,7 @@
    ]
   },
   "getspace": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0e98",
    "size_orig": 32,
    "status": "exact",
@@ -191,7 +191,7 @@
    ]
   },
   "die": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0eb8",
    "size_orig": 76,
    "status": "exact",
@@ -204,7 +204,7 @@
    ]
   },
   "onintr": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0f04",
    "size_orig": 14,
    "status": "exact",
@@ -212,7 +212,7 @@
    "callers": []
   },
   "errprint": {
-   "file": "src/cmd/pr.c",
+   "file": "src/common/cmd/pr.c",
    "orig": "0x0f12",
    "size_orig": 102,
    "status": "exact",

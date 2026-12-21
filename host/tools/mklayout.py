@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """mklayout.py [OUT]: the layouts of the kernel's structures (increment 162 step 5), measured with the kernel's compiler:
-the members of each structure of STRUCTS are read from its header of src/head/sys, a program that prints the offset and
+the members of each structure of STRUCTS are read from its header of src/common/head/sys, a program that prints the offset and
 the size of every member is compiled with sccvk (the old compilers' tree OLDROOT) and run under z8k-emu; the result is
 OUT (default host/tools/kernel_layout.json): {struct: {'size': N, 'members': {name: [offset, size, element size]}}}.
 The offsets are never written by hand: run this after a change of a header. Environment: OLDROOT (default
@@ -15,7 +15,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-HEAD = os.path.join(REPO, 'src', 'head')
+HEAD = os.path.join(REPO, 'src', 'common', 'head')
 # the headers in the order the kernel's sources include them (pstat.c, ps.c, df.c), and the structures measured
 INCLUDES = ['param.h', 'conf.h', 'tty.h', 'inode.h', 'text.h', 'proc.h', 'dir.h', 's.out.h', 'mmu.h',
             'user.h', 'file.h', 'mount.h', 'filsys.h', 'fblk.h', 'map.h', 'sysinfo.h']

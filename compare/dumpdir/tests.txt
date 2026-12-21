@@ -1,7 +1,7 @@
 # The cases of the corpus of dumpdir (compare/dumpdir/corpus.py); the format: host/recon/casefile.py. Every case starts as the
 # cases of dump (host/recon/dumppre.py: the file system /dev/rz with /a (i-node 5), /dir (3), /dir/b (6), /dir/sub (4),
 # /dir/sub/c (7), /big (8); drive 0 and 1 are empty floppies) and with a level 0 dump of it by the original /etc/dump on drive 1.
-# Where an expectation comes from: man = /usr/man/manM/dumpdir.M, src = src/cmd/dumpdir.c.
+# Where an expectation comes from: man = /usr/man/manM/dumpdir.M, src = src/common/cmd/dumpdir.c.
 
 == list
 # man: dumpdir lists the names and i-node numbers of all files and directories of a dump, from /dev/dumpdev (drive 1); the

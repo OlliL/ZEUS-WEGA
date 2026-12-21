@@ -1,5 +1,5 @@
 # The cases of the corpus of awk (compare/awk/corpus.py); the format: host/recon/casefile.py. man = the awk page of V7
-# (usr/man/man1/awk.1 of WEGA), src = src/cmd/awk (V7 awk). The programs are files (-f) where quoting would be hard.
+# (usr/man/man1/awk.1 of WEGA), src = src/common/cmd/awk (V7 awk). The programs are files (-f) where quoting would be hard.
 
 == fields
 # man: $0 the record, $1 .. the fields, NF, NR; -F sets the field separator; print with a comma uses OFS

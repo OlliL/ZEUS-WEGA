@@ -1,5 +1,5 @@
 # The cases of the corpus of fsdb (compare/fsdb/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/fsdb.c, man = src/man/manM/fsdb.M. The file system z.img (host/tools/wegafs.py) with a file
+# comes from: src = src/common/cmd/fsdb.c, man = src/wega/man/manM/fsdb.M. The file system z.img (host/tools/wegafs.py) with a file
 # and a directory; t.in are the commands (stdin), each case ends with q. The image is compared after the run.
 
 == usage

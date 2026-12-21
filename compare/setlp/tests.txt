@@ -1,4 +1,4 @@
-# The cases of the corpus of setlp (compare/setlp/corpus.py); the format: host/recon/casefile.py. src = src/cmd/setlp.c
+# The cases of the corpus of setlp (compare/setlp/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/setlp.c
 # (written from the binary; no man page of setlp in WEGA). Without a printer a run past the options ends with "can't open
 # device", exit 255; with one (machine: device lp) the parameters are kept between the steps.
 

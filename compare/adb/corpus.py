@@ -15,7 +15,7 @@ NAME = 'adb'
 ORIG = 'bin/adb'
 PROG = 'adb'
 TIMEOUT = 20
-CANDIDATES = {'wega': 'src/cmd/adb/adb'}
+CANDIDATES = {'wega': 'src/common/cmd/adb/adb'}
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

@@ -4,7 +4,7 @@ static char sccsid[] __attribute__((unused)) = "@[$]strip.c\t1.2  11/19/82 14:08
  * strip - remove symbols and relocation information (and with -h the
  * file header and the segment table) from an s.out file
  *
- * Host version (Linux, gcc): made from src/cmd/strip.c by the port rules in
+ * Host version (Linux, gcc): made from src/common/cmd/strip.c by the port rules in
  * host/HANDOFF_wega_disasm.md. The file structures are byte arrays in the Z8000 layout
  * (see sobj.h); the swab and longswap calls are those of the original, applied to the
  * raw bytes, so objects with swapped bytes are handled the same way.

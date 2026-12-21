@@ -13,7 +13,7 @@ A program (codgen, popt, sld, ...) keeps a file `progcfg.py` in its directory co
 Used by strictcmp, fncheck, inventory, own_table, d12model, rename (defaults in brackets):
   SEG         segmented code (False)
   CC          compiler in the emulator ('/bin/cc'; '/bin/scc' for segmented programs)
-  SRCDIR      directory of our sources (src/cmd/NAME; src/cmd for a program of one file)
+  SRCDIR      directory of our sources (src/common/cmd/NAME; src/common/cmd for a program of one file)
   LINKED      our linked program with symbols (SRCDIR/NAME, made by the Makefile)
   FINDINGS    findings.json of the program (compare/NAME)
   MODULES     C modules in link order, without .c (for d12model)
@@ -59,7 +59,7 @@ def load():
         m.ROOT = os.environ.get(m.ROOT_ENV) or os.path.normpath(os.path.join(HERE, '..', '..', 'tmp', 'oldroot'))
     if not hasattr(m, 'LIBC_FROM'):
         m.LIBC_FROM = getattr(m, 'OWN_LIM', 0)
-    cmd = os.path.join(HERE, '..', '..', 'src', 'cmd')
+    cmd = os.path.join(HERE, '..', '..', 'src', 'common', 'cmd')
     srcdir = os.path.join(cmd, m.NAME)
     if not os.path.isdir(srcdir) and os.path.isdir(os.path.join(cmd, 'cc', m.NAME)):
         srcdir = os.path.join(cmd, 'cc', m.NAME)     # the passes of the compiler (increment 155)

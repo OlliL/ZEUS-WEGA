@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/atrun.c` | `V7 usr/src/cmd/atrun.c` |  |
+| `src/common/cmd/atrun.c` | `V7 usr/src/cmd/atrun.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

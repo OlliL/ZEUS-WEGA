@@ -11,7 +11,7 @@ emulator must be what it did on WEGA, as far as a program can tell.
 
 | Quality | What it means here |
 |---|---|
-| Fidelity | the kernel is the specification: every system call, device and table behaves as `src/uts` does, errors included (ENXIO byte by byte, EIO behind a partition, the MMU rules of the U8010) |
+| Fidelity | the kernel is the specification: every system call, device and table behaves as `src/wega/uts` does, errors included (ENXIO byte by byte, EIO behind a partition, the MMU rules of the U8010) |
 | Determinism | a run gives the same bytes every time: process numbers, the clock, the order of /dev, the times of the processes do not come from the host; what depends on the host's timing is not shown |
 | Isolation | a guest never reaches a host device or a host file outside its tree, its layer and its working directory |
 | Portability | Linux and macOS: C99 and POSIX, no warning with gcc and clang; the host differences in `host.c` |

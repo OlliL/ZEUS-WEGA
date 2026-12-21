@@ -2,7 +2,7 @@
 # with three file systems: /dev/z (the file zfile), /dev/tmp (empty), /dev/usr (lib/ufile), made by the prefix of
 # corpus.py. mount warns when the name in the super block (empty after mkfs) is not that of the directory: as on
 # WEGA. The /etc/mnttab of the tree lists z, tmp, usr as mounted already (the state of the shipped disk). Where an
-# expectation comes from: src = src/cmd/mfs.sh, mount = the original /etc/mount, /etc/umount.
+# expectation comes from: src = src/common/cmd/mfs.sh, mount = the original /etc/mount, /etc/umount.
 
 == mount
 # src: mfs mounts z, tmp, usr ("mounting:"), then lists the mounted file systems (mount without arguments)

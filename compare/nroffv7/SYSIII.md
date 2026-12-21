@@ -2,7 +2,7 @@
 
 `/usr/bin/nroffv7` and `/usr/bin/troffv7` of WEGA: the nroff and troff of V7 (`usr/src/cmd/troff` of the
 unix-history-archive; System III has the later roff.d, which is /usr/bin/nroff and troff). Measured 2026-12-07. One
-directory, `src/cmd/text/roffv7.d`; compare/troffv7 has the corpus and the findings of troffv7.
+directory, `src/common/cmd/text/roffv7.d`; compare/troffv7 has the corpus and the findings of troffv7.
 
 ## The source
 

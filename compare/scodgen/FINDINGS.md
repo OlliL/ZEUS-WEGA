@@ -85,13 +85,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cc/codgen/allo3.c` | `sys3 usr/src/cmd/cc/pcc/mip/allo.c` |  |
-| `src/cmd/cc/codgen/local3.c` | `sys3 usr/src/cmd/cc/pcc/mdp/local2.c` | shltype (`sysv-pdp11 src/cmd/cc/pcc/pdp11/local2.c`), shumul (`V7 usr/src/cmd/pcc/local2.c`), conput (`plexus cmd/cc/pcc.d/local2.c`), upput (`plexus cmd/cc/pcc.d/local2.c`), adrput (`plexus cmd/cc/pcc.d/local2.c`), genscall (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`), cbgen (`4BSD usr/src/cmd/pcc/UClocal2.c`), nextcook (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`), main (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`) |
-| `src/cmd/cc/codgen/match3.c` | `sys3 usr/src/cmd/cc/pcc/mip/match.c` |  |
-| `src/cmd/cc/codgen/optim3.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
-| `src/cmd/cc/codgen/order3.c` | `sys3 usr/src/cmd/cc/pcc/mdp/order.c` | notoff (`plexus cmd/cc/pcc.d/order.c`), rallo (`plexus cmd/cc/z8000/pcc/order.c`), setbin (`4.3BSD usr/contrib/sumacc/cc/ccom/order.c`), setasg (`sysv-pdp11 src/cmd/cc/pcc/pdp11/order.c`), deflab (`sys3 usr/src/cmd/cc/vax/pcc/order.c`) |
-| `src/cmd/cc/codgen/regs3.c` | `sys3 usr/src/cmd/cc/pcc/mip/allo.c` |  |
-| `src/cmd/cc/codgen/tr3.c` | `sys3 usr/src/cmd/cc/vax/mip/trees.c` |  |
+| `src/common/cmd/cc/codgen/allo3.c` | `sys3 usr/src/cmd/cc/pcc/mip/allo.c` |  |
+| `src/common/cmd/cc/codgen/local3.c` | `sys3 usr/src/cmd/cc/pcc/mdp/local2.c` | shltype (`sysv-pdp11 src/common/cmd/cc/pcc/pdp11/local2.c`), shumul (`V7 usr/src/cmd/pcc/local2.c`), conput (`plexus cmd/cc/pcc.d/local2.c`), upput (`plexus cmd/cc/pcc.d/local2.c`), adrput (`plexus cmd/cc/pcc.d/local2.c`), genscall (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`), cbgen (`4BSD usr/src/cmd/pcc/UClocal2.c`), nextcook (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`), main (`sys3 usr/src/cmd/cc/vax/pcc/local2.c`) |
+| `src/common/cmd/cc/codgen/match3.c` | `sys3 usr/src/cmd/cc/pcc/mip/match.c` |  |
+| `src/common/cmd/cc/codgen/optim3.c` | `sys3 usr/src/cmd/cc/pcc/mip/optim.c` |  |
+| `src/common/cmd/cc/codgen/order3.c` | `sys3 usr/src/cmd/cc/pcc/mdp/order.c` | notoff (`plexus cmd/cc/pcc.d/order.c`), rallo (`plexus cmd/cc/z8000/pcc/order.c`), setbin (`4.3BSD usr/contrib/sumacc/cc/ccom/order.c`), setasg (`sysv-pdp11 src/common/cmd/cc/pcc/pdp11/order.c`), deflab (`sys3 usr/src/cmd/cc/vax/pcc/order.c`) |
+| `src/common/cmd/cc/codgen/regs3.c` | `sys3 usr/src/cmd/cc/pcc/mip/allo.c` |  |
+| `src/common/cmd/cc/codgen/tr3.c` | `sys3 usr/src/cmd/cc/vax/mip/trees.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

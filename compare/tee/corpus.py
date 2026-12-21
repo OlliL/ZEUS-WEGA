@@ -1,4 +1,4 @@
-"""Corpus of tee (host/recon/corpusrun.py): the original /bin/tee against the build (src/cmd/tee, tee.c of System III with
+"""Corpus of tee (host/recon/corpusrun.py): the original /bin/tee against the build (src/common/cmd/tee, tee.c of System III with
 the WEGA sccsid, ccv1, libc-v4.a), on the cases of compare/tee/tests.txt (host/recon/casefile.py): the options
 -a, -i and -, files, the message of the source. Its own puts writes to the standard error."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'tee'
 ORIG = 'bin/tee'
 PROG = 'tee'
-CANDIDATES = {'wega': 'src/cmd/tee'}
+CANDIDATES = {'wega': 'src/common/cmd/tee'}
 TIMEOUT = 60
 
 

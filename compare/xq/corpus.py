@@ -1,4 +1,4 @@
-"""Corpus of xq (host/recon/corpusrun.py): the original /usr/bin/xq against the build (src/cmd/queuer: xq.c written from
+"""Corpus of xq (host/recon/corpusrun.py): the original /usr/bin/xq against the build (src/common/cmd/queuer: xq.c written from
 the binary, the modules of dqueuer with the stamps of 11/18/83; ccvq, the shipped libc), on the cases of
 compare/xq/tests.txt (host/recon/casefile.py): the man page (xq.1) and the messages of the source. A case that needs the
 active configuration file starts the original /etc/dqueuer first (its child stays behind, the runner ends it after the
@@ -14,7 +14,7 @@ import casefile  # noqa: E402
 NAME = 'xq'
 ORIG = 'usr/bin/xq'
 PROG = 'xq'
-CANDIDATES = {'wega': 'src/cmd/queuer/xq'}
+CANDIDATES = {'wega': 'src/common/cmd/queuer/xq'}
 TIMEOUT = 60
 RC_UNDEFINED = True	# main ends without return or exit: the exit status is what r2 holds (KNOWLEDGE.md)
 ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'bin/pwd', 'tmp/']

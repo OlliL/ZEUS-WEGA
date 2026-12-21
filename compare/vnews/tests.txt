@@ -1,5 +1,5 @@
 # The cases of the corpus of vnews (compare/vnews/corpus.py); the format: host/recon/casefile.py. man = usr/man/man1/vnews.1;
-# src = src/cmd/screen/vnews.c, src/lib/libscreen. Every step runs with TERM=p8000-A (corpus.py). The keys are the standard
+# src = src/common/cmd/screen/vnews.c, src/common/lib/libscreen. Every step runs with TERM=p8000-A (corpus.py). The keys are the standard
 # input (in), all on one line: getkey reads with CRMOD off, so \015 is <CR> and the newline at the end of a line is the
 # key j (down); every case ends with :q<CR>, at the end of the input vnews would read for ever (getkey: EOF is DEL).
 # The cursor motion of the old curses (libcurses-v1: no cm here, the output is no terminal) types the line

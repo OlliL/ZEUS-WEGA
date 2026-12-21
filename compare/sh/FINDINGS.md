@@ -29,25 +29,25 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/acct/lib/expand.c` | `sys3 usr/src/cmd/acct/lib/expand.c` |  |
-| `src/cmd/sh/args.c` | `sys3 usr/src/cmd/sh/args.c` |  |
-| `src/cmd/sh/builtin.c` | `sys3 usr/src/cmd/sh/builtin.c` |  |
-| `src/cmd/sh/error.c` | `sys3 usr/src/cmd/sh/error.c` |  |
-| `src/cmd/sh/expand.c` | `sys3 usr/src/cmd/sh/expand.c` |  |
-| `src/cmd/sh/fault.c` | `sys3 usr/src/cmd/sh/fault.c` |  |
-| `src/cmd/sh/io.c` | `sys3 usr/src/cmd/sh/io.c` |  |
-| `src/cmd/sh/main.c` | `sys3 usr/src/cmd/sh/main.c` |  |
-| `src/cmd/sh/name.c` | `sys3 usr/src/cmd/sh/name.c` |  |
-| `src/cmd/sh/print.c` | `sys3 usr/src/cmd/sh/print.c` |  |
-| `src/cmd/sh/profile.c` | `sys3 usr/src/cmd/sh/profile.c` |  |
-| `src/cmd/sh/service.c` | `sys3 usr/src/cmd/sh/service.c` |  |
-| `src/cmd/sh/setbrk.c` | `sys3 usr/src/cmd/sh/setbrk.c` |  |
-| `src/cmd/sh/stak.c` | `sys3 usr/src/cmd/sh/stak.c` |  |
-| `src/cmd/sh/string.c` | `sys3 usr/src/cmd/sh/string.c` |  |
-| `src/cmd/sh/test.c` | `sys3 usr/src/cmd/sh/test.c` |  |
-| `src/cmd/sh/word.c` | `sys3 usr/src/cmd/sh/word.c` |  |
-| `src/cmd/sh/xec.c` | `sys3 usr/src/cmd/sh/xec.c` |  |
-| `src/cmd/test.c` | `V7 usr/src/cmd/test.c` | tio (`sysvr2-vax src/cmd/sh/test.c`), ftype (`sysvr2-vax src/cmd/sh/test.c`) |
+| `src/common/cmd/acct/lib/expand.c` | `sys3 usr/src/cmd/acct/lib/expand.c` |  |
+| `src/common/cmd/sh/args.c` | `sys3 usr/src/cmd/sh/args.c` |  |
+| `src/common/cmd/sh/builtin.c` | `sys3 usr/src/cmd/sh/builtin.c` |  |
+| `src/common/cmd/sh/error.c` | `sys3 usr/src/cmd/sh/error.c` |  |
+| `src/common/cmd/sh/expand.c` | `sys3 usr/src/cmd/sh/expand.c` |  |
+| `src/common/cmd/sh/fault.c` | `sys3 usr/src/cmd/sh/fault.c` |  |
+| `src/common/cmd/sh/io.c` | `sys3 usr/src/cmd/sh/io.c` |  |
+| `src/common/cmd/sh/main.c` | `sys3 usr/src/cmd/sh/main.c` |  |
+| `src/common/cmd/sh/name.c` | `sys3 usr/src/cmd/sh/name.c` |  |
+| `src/common/cmd/sh/print.c` | `sys3 usr/src/cmd/sh/print.c` |  |
+| `src/common/cmd/sh/profile.c` | `sys3 usr/src/cmd/sh/profile.c` |  |
+| `src/common/cmd/sh/service.c` | `sys3 usr/src/cmd/sh/service.c` |  |
+| `src/common/cmd/sh/setbrk.c` | `sys3 usr/src/cmd/sh/setbrk.c` |  |
+| `src/common/cmd/sh/stak.c` | `sys3 usr/src/cmd/sh/stak.c` |  |
+| `src/common/cmd/sh/string.c` | `sys3 usr/src/cmd/sh/string.c` |  |
+| `src/common/cmd/sh/test.c` | `sys3 usr/src/cmd/sh/test.c` |  |
+| `src/common/cmd/sh/word.c` | `sys3 usr/src/cmd/sh/word.c` |  |
+| `src/common/cmd/sh/xec.c` | `sys3 usr/src/cmd/sh/xec.c` |  |
+| `src/common/cmd/test.c` | `V7 usr/src/cmd/test.c` | tio (`sysvr2-vax src/common/cmd/sh/test.c`), ftype (`sysvr2-vax src/common/cmd/sh/test.c`) |
 
 ### Suspect
 

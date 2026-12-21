@@ -19,7 +19,7 @@
   put and mkdir take the free blocks from the free list and the lowest free i-node: a valid file system, not the
   blocks and i-nodes the kernel would choose.
 
-The format (src/head/sys/filsys.h, ino.h, dir.h, param.h; read from the WEGA 3.1 disks with mame/tools/wegafs.py):
+The format (src/common/head/sys/filsys.h, ino.h, dir.h, param.h; read from the WEGA 3.1 disks with mame/tools/wegafs.py):
 - Blocks of 512 bytes (BSIZE); numbers are big-endian (Z8000); the file system starts at block 0 of the image.
 - Block 0: the boot block. Block 1: the super block: s_isize (2) the blocks of the i-list, s_fsize (4) the blocks of
   the file system, s_nfree (2) and s_free[50] (4 each) the free blocks at hand, s_ninode (2) and s_inode[100] (2 each)

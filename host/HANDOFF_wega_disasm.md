@@ -13,35 +13,35 @@ file: the inventory and the decisions of the whole project. The state of a progr
 
 | Tool                      | Original (WEGA 3.1 tree)                         | WEGA source                                     | WEGA status                           | Host source                                      | Host status               |
 | ------------------------- | ------------------------------------------------ | ----------------------------------------------- | ------------------------------------- | ------------------------------------------------ | ------------------------- |
-| `cc`, `scc`               | `/bin/cc`, `/bin/scc`                            | `src/cmd/cc`                                    | exact                                 | `host/cc`                                        | exact                     |
-| `cpp`                     | `/lib/cpp`                                       | `src/cmd/cc/cpp`                                   | exact                                 | `host/cc/cpp`                                       | exact                     |
-| `cparse`, `scparse`       | `/lib/cparse`, `/lib/scparse`                    | `src/cmd/cc/cparse`                                | exact                                 | `host/cc/cparse`                                    | exact             |
-| `codgen`, `scodgen`       | `/lib/codgen`, `/lib/scodgen`                    | `src/cmd/cc/codgen`                                | exact                                 | `host/cc/codgen`                                    | exact             |
-| `gopt`                    | `/lib/gopt` (only with `-Ol`/`-Or`)              | `src/cmd/cc/gopt`                               | exact                                 | `host/cc/gopt`                                   | exact                     |
-| `popt`, `spopt`           | `/lib/popt`, `/lib/spopt`                        | `src/cmd/cc/popt`                                  | exact                                 | `host/cc/popt`                                      | exact             |
-| `cas`                     | `/bin/cas`                                       | `src/cmd/cas`                                   | **see its FINDINGS.md**               | `host/cas`                                       | exact             |
+| `cc`, `scc`               | `/bin/cc`, `/bin/scc`                            | `src/common/cmd/cc`                                    | exact                                 | `host/cc`                                        | exact                     |
+| `cpp`                     | `/lib/cpp`                                       | `src/common/cmd/cc/cpp`                                   | exact                                 | `host/cc/cpp`                                       | exact                     |
+| `cparse`, `scparse`       | `/lib/cparse`, `/lib/scparse`                    | `src/common/cmd/cc/cparse`                                | exact                                 | `host/cc/cparse`                                    | exact             |
+| `codgen`, `scodgen`       | `/lib/codgen`, `/lib/scodgen`                    | `src/common/cmd/cc/codgen`                                | exact                                 | `host/cc/codgen`                                    | exact             |
+| `gopt`                    | `/lib/gopt` (only with `-Ol`/`-Or`)              | `src/common/cmd/cc/gopt`                               | exact                                 | `host/cc/gopt`                                   | exact                     |
+| `popt`, `spopt`           | `/lib/popt`, `/lib/spopt`                        | `src/common/cmd/cc/popt`                                  | exact                                 | `host/cc/popt`                                      | exact             |
+| `cas`                     | `/bin/cas`                                       | `src/common/cmd/cas`                                   | **see its FINDINGS.md**               | `host/cas`                                       | exact             |
 | `as`                      | `/bin/as` (PLZ/ASM)                              | -                                               | **missing**                           | -                                                | **missing**               |
-| `ld`                      | `/bin/ld`                                        | `src/cmd/ld`                                    | exact                                 | `host/ld/nonseg` (`ld`)                          | exact             |
-| `sld`                     | `/bin/sld`                                       | `src/cmd/sld`                                   | exact                                 | `host/ld/seg` (`sld`)                            | exact             |
+| `ld`                      | `/bin/ld`                                        | `src/common/cmd/ld`                                    | exact                                 | `host/ld/nonseg` (`ld`)                          | exact             |
+| `sld`                     | `/bin/sld`                                       | `src/common/cmd/sld`                                   | exact                                 | `host/ld/seg` (`sld`)                            | exact             |
 | `gld`                     | `/bin/gld`                                       | -                                               | **missing**                           | `host/ld/gld`                                    | exact             |
-| `ar`                      | `/bin/ar`                                        | `src/cmd/ar.c`                                  | exact                                 | `host/ar/ar`                                     | exact                     |
-| `ranlib`, `strip`, `size` | `/usr/bin/ranlib`, `/usr/bin/strip`, `/bin/size` | `src/cmd/ranlib.c` `src/cmd/strip.c` `src/cmd/size.c` | exact                     | `host/binutils`                                  | exact                     |
-| `libc`, `slibc`           | `/lib/libc.a`, `/lib/slibc.a`                    | `src/lib/libc`                                  | exact (both, from C by vl) | -                                                | not needed |
-| `crt0` (start-up files)   | `/lib/crt0.o`, `scrt0.o`, `mcrt0.o`, `smcrt0.o ` | `src/lib/libc/nonseg/csu` (`crt0.o`), `src/lib/libc/nonseg/crt` (the start-up files of the programs)  | crt0.o, scrt0.o (`src/lib/slibc/csu`) and those of the programs: exact; **mcrt0, smcrt0: missing** (increment 150) | - | not needed |
-| `chkout`                  | `/bin/chkout`                                    | `src/cmd/zsc`                                   | exact (ccv0, libc-v1.a)               | -                                                | **missing**: the build of the kernel needs it (`ver.c+` to `ver.c`, `make` rule `.c+.c`); the original under `z8k-emu` with `time` of the machine (Z8K_MACHINE) serves as oracle |
+| `ar`                      | `/bin/ar`                                        | `src/common/cmd/ar.c`                                  | exact                                 | `host/ar/ar`                                     | exact                     |
+| `ranlib`, `strip`, `size` | `/usr/bin/ranlib`, `/usr/bin/strip`, `/bin/size` | `src/common/cmd/ranlib.c` `src/common/cmd/strip.c` `src/common/cmd/size.c` | exact                     | `host/binutils`                                  | exact                     |
+| `libc`, `slibc`           | `/lib/libc.a`, `/lib/slibc.a`                    | `src/common/lib/libc`                                  | exact (both, from C by vl) | -                                                | not needed |
+| `crt0` (start-up files)   | `/lib/crt0.o`, `scrt0.o`, `mcrt0.o`, `smcrt0.o ` | `src/common/lib/libc/nonseg/csu` (`crt0.o`), `src/common/lib/libc/nonseg/crt` (the start-up files of the programs)  | crt0.o, scrt0.o (`src/common/lib/slibc/csu`) and those of the programs: exact; **mcrt0, smcrt0: missing** (increment 150) | - | not needed |
+| `chkout`                  | `/bin/chkout`                                    | `src/common/cmd/zsc`                                   | exact (ccv0, libc-v1.a)               | -                                                | **missing**: the build of the kernel needs it (`ver.c+` to `ver.c`, `make` rule `.c+.c`); the original under `z8k-emu` with `time` of the machine (Z8K_MACHINE) serves as oracle |
 | `yacc`                    | `/usr/bin/yacc`                                  | -                                               | **missing**                           | -                                                | **missing**               |
-| `make`                    | `/bin/make`                                      | `src/cmd/make`                                  | exact (cc, libc.a)                    | -                                                | -                         |
+| `make`                    | `/bin/make`                                      | `src/common/cmd/make`                                  | exact (cc, libc.a)                    | -                                                | -                         |
 
-Host status: **exact** = the host program is made from the WEGA source by the port rules (below) and the corpus of its host candidate (`compare/NAME`, "Check of a program") is identical with the original in `host/tools/checkall.sh`; **needs rechecking** = the host source is an older reconstruction that is not taken over from `src/cmd` yet.
+Host status: **exact** = the host program is made from the WEGA source by the port rules (below) and the corpus of its host candidate (`compare/NAME`, "Check of a program") is identical with the original in `host/tools/checkall.sh`; **needs rechecking** = the host source is an older reconstruction that is not taken over from `src/common/cmd` yet.
 
 Not a tool of the chain but the oracle: `host/z8k-emu` (runs the original binaries). Analysis tools: `host/tools`.
 
 ## Decided: equality criteria per code base
 
-- `src/cmd` (K&R C, WEGA `cc`): byte identity with the original is the top priority. Original defects are rebuilt first and recorded in the quirks table in `KNOWLEDGE.md`; a fix needs the owner's decision. Second priority to keep the sources as equal to its SYSIII counterparts as possible (Copy&Paste is allowed).
+- `src/common/cmd` (K&R C, WEGA `cc`): byte identity with the original is the top priority. Original defects are rebuilt first and recorded in the quirks table in `KNOWLEDGE.md`; a fix needs the owner's decision. Second priority to keep the sources as equal to its SYSIII counterparts as possible (Copy&Paste is allowed).
 - `host/` (ANSI C, gcc): functional equality only. Fixing defects of the original is allowed where the original's result is undefined or wrong; the fix is documented in the quirks table. Functional equality with the original is the top goal here and has to be assured by corpus runs.
 
-- The C compiler (owner 2026-11-22, increment 155): one tree `src/cmd/cc` (driver, cpp, cparse, gopt, codgen, popt) with the units the passes share in `mip/` (one file per SCCS version) and `z8000/`; `host/cc` mirrors it. As near to cc/pcc of System III as the bytes allow; the rules: `src/cmd/cc/README.md`.
+- The C compiler (owner 2026-11-22, increment 155): one tree `src/common/cmd/cc` (driver, cpp, cparse, gopt, codgen, popt) with the units the passes share in `mip/` (one file per SCCS version) and `z8000/`; `host/cc` mirrors it. As near to cc/pcc of System III as the bytes allow; the rules: `src/common/cmd/cc/README.md`.
 
 ## Check of a program: one mechanism, the corpus
 
@@ -66,19 +66,19 @@ case format: the head comment of `host/recon/corpusrun.py`.
   through the emulator are measured (`Z8K_ROOTLOG`) and checked on every use. `CORPUS_NOCACHE=1` (`make checkall-nocache`)
   ignores the store.
 - Chain (owner, 2026-11-08): `compare/cchain` and `compare/scchain` run the whole driver, `cc -c` / `cc -c -O` on every C
-  source of src/cmd and src/lib and a two-step and a stripped link of six small programs (`compare/cchain/link`): the original
+  source of src/common/cmd and src/common/lib and a two-step and a stripped link of six small programs (`compare/cchain/link`): the original
   driver with the original passes against the host driver whose `cc.conf` (`host_setup` of the corpus) names the host passes.
 - Converting a `check.sh` or `check.py`: the new cases must find everything the old script finds (prove it with deliberately
   broken builds). Done for ar, ranlib, strip, size, cc, scc, cas, casold, ld, sld, gld; `host/libc` and `host/oldcc` are
   removed.
 
-## Port rules: `src/cmd/X` to `host/X`
+## Port rules: `src/common/cmd/X` to `host/X`
 
 How a host version is made from the exact WEGA source . Goal: whoever repeats the port reaches the state of `host/` without trial and error. The list holds rules, not code lines; **every time a check or corpus fails and the cause is a difference between Z8000/K&R and host/ANSI, the rule that would have prevented it is added here (what to replace, what to look out for, how it shows, how to find it).** A rule has: *Rule*, *Why*, *Find*.
 
 Steps of a port:
 
-1. Copy the files of `src/cmd/X` to `host/X` under the same names (programs of one file: `ar.c` to `host/ar/ar.c`). Keep names, order, comments; `diff src/cmd/X host/X` must show only the port.
+1. Copy the files of `src/common/cmd/X` to `host/X` under the same names (programs of one file: `ar.c` to `host/ar/ar.c`). Keep names, order, comments; `diff src/common/cmd/X host/X` must show only the port.
 2. Apply the rules below in the order of the sections; compile with `gcc -std=gnu99 -O2 -Wall -Wextra` (no `-w`, no disabled warning), then once with `-fsanitize=undefined,address -ftrapv`.
 3. Run the checks of the program against the original under `z8k-emu` (`host/tools/corpus.sh`); every difference: find the cause, fix it by a rule, add the rule here.
 4. Record what the host version does differently on purpose (a fixed defect of the original) in the quirks table of `KNOWLEDGE.md`; the host version has no other deviations.
@@ -111,7 +111,7 @@ Rules (extend while porting):
 *Behaviour that the host libc does differently*
 
 - Rule: the order of evaluation of arguments and of operands that have side effects is not defined, and the WEGA cc has its own order (right to left for arguments). Where the original depends on it (`f(*p++, *p++)`, `a[i] = i++`), the statement is split in the order of the original. Find: `-Wsequence-point`, `-Wunsequenced`; or a difference that appears with another gcc `-O`.
-- Rule: `sprintf`/`printf` of floating point, `atof`, `ecvt`: the WEGA libc has its own routines, the output may differ in the last digit; take the routine of `src/lib/libc` over if a program prints floating point.
+- Rule: `sprintf`/`printf` of floating point, `atof`, `ecvt`: the WEGA libc has its own routines, the output may differ in the last digit; take the routine of `src/common/lib/libc` over if a program prints floating point.
 - Rule: `strcpy`/`memcpy` on overlapping memory, reading before the start of an array, use of uninitialised variables, writing a string literal: the original may work by accident on the Z8000; make the host version initialise and copy as the original's result shows, and note the place as a bug of the original in the quirks table.
 - Rule: no `unsigned` counter that is compared with `-1`, no reliance on `int` overflow wrapping; where it occurs use `uint16_t` arithmetic with a mask as the original computes.
 

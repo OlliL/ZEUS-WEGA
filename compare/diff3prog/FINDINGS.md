@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| getline | 0x0310 | System III diff3prog.c with the WEGA sccsid; ccv0 (-:a-H), the stdio.h of the time (src/head/oldv7: getc tests --_cnt>=0 first, *_ptr++&0377 with extsb, and); the stdio.h of the tree gives 4 bytes less. |
+| getline | 0x0310 | System III diff3prog.c with the WEGA sccsid; ccv0 (-:a-H), the stdio.h of the time (src/common/head/oldv7: getc tests --_cnt>=0 first, *_ptr++&0377 with extsb, and); the stdio.h of the tree gives 4 bytes less. |
 | duplicate | 0x0776 | getc of oldv7 as in getline (8 bytes more than with the stdio.h of the tree). |
 
 ## Not reached by the corpus

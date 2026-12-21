@@ -55,4 +55,4 @@ Lines without comments and blanks that also stand in the file (System III: `usr/
 ## Build
 
 The shipped cc -O, separate I and D; the objects in alphabetical order, fpcvt.s last; libu8000 (`disasm.o`, by v1
-without -O), kva.o and kpa.o (`src/cmd/ps`, by cc), `/lib/libc.a`.
+without -O), kva.o and kpa.o (`src/common/cmd/ps`, by cc), `/lib/libc.a`.

@@ -1,5 +1,5 @@
 # The cases of the corpus of getty (compare/getty/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/getty.c, man = src/man/manM/getty.M. t.in is the console input: the login name, then what
+# comes from: src = src/common/cmd/getty.c, man = src/wega/man/manM/getty.M. t.in is the console input: the login name, then what
 # /etc/login reads (its password: getpass on /dev/tty); at the end of the input login ends. The clock stands still.
 # The terminal is the kernel's (machine: console tty): the prompt and the echo of getty (it sends even parity itself, so half of the
 # characters have bit 7), then the output of /etc/login in the modes getty has left.

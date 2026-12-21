@@ -1,7 +1,7 @@
 # The cases of the corpus of man.dbmgr (compare/mandbmgr/corpus.py); the format: host/recon/casefile.py. Every case runs as root with the
 # clock at 600000000 (1989-01-05 05:39 EST); /dev/tmp is a file system of 1200 blocks (about 1180 free: the largest size of the
 # database is 100 blocks of du -s, it is 2 up to 1000 free blocks and 500 above 5000), the database is /tmp/man in the layer. The
-# files are made in the case; the access times with touch -a. Where an expectation comes from: src = src/cmd/man.dbmgr.sh (csh script, run by /bin/csh).
+# files are made in the case; the access times with touch -a. Where an expectation comes from: src = src/common/cmd/man.dbmgr.sh (csh script, run by /bin/csh).
 # du counts the size of a file in blocks of 512 bytes with its indirect blocks, and a directory by its entries (16 bytes each, up to 32
 # of them in a block): a file of 51200 bytes is 101, one of 2048 bytes 4, the database with only those two and the directory 1 + 105.
 

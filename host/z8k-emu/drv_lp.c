@@ -1,4 +1,4 @@
-/* drv_lp.c - lp, the printer (src/uts/dev/lp.c): /dev/lp (c 9 3) and /dev/rlp (c 9 67) are channel 3 of the sio. What is written goes
+/* drv_lp.c - lp, the printer (src/wega/uts/dev/lp.c): /dev/lp (c 9 3) and /dev/rlp (c 9 67) are channel 3 of the sio. What is written goes
  * to the backend a case gives the device, always at its end (a printer has no beginning), as the driver sends it:
  *   minor bit 0x40 (rlp)   the bytes as they are
  *   else                   a page of lines, columns and an indent (SHOWLPR, SETLPR: struct lparms, default 66, 128, 0): CR before NL, a

@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'clist'
 ORIG = 'lib/clist'
 PROG = 'clist'
-CANDIDATES = {'wega': 'src/cmd/clist'}
+CANDIDATES = {'wega': 'src/common/cmd/clist'}
 TIMEOUT = 60
 
 

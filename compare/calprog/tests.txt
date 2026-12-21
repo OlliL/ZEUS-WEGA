@@ -1,5 +1,5 @@
 # The cases of the corpus of calprog (compare/calprog/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/calprog.c: the egrep pattern of today and tomorrow (Friday: to Monday) by the clock of the machine (EST).
+# src/common/cmd/calprog.c: the egrep pattern of today and tomorrow (Friday: to Monday) by the clock of the machine (EST).
 
 == monday
 # src main: a Monday: today and tomorrow (Mon 1983-03-14)

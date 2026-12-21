@@ -1,4 +1,4 @@
-"""Corpus of uucico (host/recon/corpusrun.py): the original /usr/lib/uucp/uucico against the build (src/cmd/uucp: 3BSD
+"""Corpus of uucico (host/recon/corpusrun.py): the original /usr/lib/uucp/uucico against the build (src/common/cmd/uucp: 3BSD
 cico.c and the uucp modules with the changes of WEGA, shipped cc, /lib/libc.a), at its place in the tree (INSTALLED), on
 the cases of compare/uucico/tests.txt (host/recon/casefile.py). The cases: the flags, the
 status check of a system, calls over a line (machine: line) to the uucico of a second WEGA, in both directions (the program under
@@ -13,7 +13,7 @@ import casefile  # noqa: E402
 NAME = 'uucico'
 ORIG = 'usr/lib/uucp/uucico'
 PROG = 'uucico'
-CANDIDATES = {'wega': 'src/cmd/uucp/uucico'}
+CANDIDATES = {'wega': 'src/common/cmd/uucp/uucico'}
 INSTALLED = True
 TIMEOUT = 120
 ROOT_WRITES = ['usr/spool/', 'usr/lib/uucp/', 'usr/work/', 'usr/hans/', 'etc/', 'tmp/']

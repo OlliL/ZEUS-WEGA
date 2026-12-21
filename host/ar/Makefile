@@ -1,6 +1,6 @@
 # ar: the WEGA archive maintainer built for Linux (a cross tool: it behaves like
 # /bin/ar of WEGA and writes the same archives). Source: ar.c, derived from
-# src/cmd/ar.c (port rules: ../HANDOFF_wega_disasm.md).
+# src/common/cmd/ar.c (port rules: ../HANDOFF_wega_disasm.md).
 #
 #   make                 build ./ar
 #   test                 ../tools/corpus.sh --host ar   (the corpus of ../../compare/ar, no make target)

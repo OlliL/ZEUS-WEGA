@@ -1,5 +1,5 @@
 # The cases of the corpus of spellprog (compare/spellprog/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/spell/spell.c (V7), man = spell(1). /usr/lib/spell HASH FOUND [-v] [-x] [-b] reads one word a
+# comes from: src = src/common/cmd/spell/spell.c (V7), man = spell(1). /usr/lib/spell HASH FOUND [-v] [-x] [-b] reads one word a
 # line from stdin; a word not in HASH (nor derived by the suffix and prefix rules) goes to stdout, a found one with its
 # affix to the file FOUND.
 

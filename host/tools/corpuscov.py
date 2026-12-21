@@ -11,7 +11,7 @@ has. -j: corpora at a time (default half the cores; each runs its cases with JOB
 
 Own code: the modules of the program itself; those of the libraries and the start-up are left out. A module is a file
 symbol of the symbol table; it is own when a source of that name lies in the directory of the program
-(src/COVERAGE.md). A program that is a shell script has no instructions: "script"; "nosyms": no program with symbols in BUILD, the whole
+(host/COVERAGE.md). A program that is a shell script has no instructions: "script"; "nosyms": no program with symbols in BUILD, the whole
 code is counted (with the libraries). A process ended by SIGKILL (the timeout of a step) leaves no record.
 """
 import concurrent.futures
@@ -103,7 +103,7 @@ def functions(o, srcdir, single):
             fs.append((a, n.lstrip('_')))
     files.sort()
     if not any(own.values()):	# objects with other names than their source (lp.o of backend.c): what no library has
-        lib = {(os.path.splitext(f)[0] + '.o')[:8] for d, dn, fn in os.walk(os.path.join(REPO, 'src', 'lib')) for f in fn
+        lib = {(os.path.splitext(f)[0] + '.o')[:8] for d, dn, fn in os.walk(os.path.join(REPO, 'src', 'common', 'lib')) for f in fn
                if f.endswith(SRCEXT)}
         own = {n: n[:8] not in lib and not n.startswith(('crt0', 'scrt0')) for n in own}
     out = []

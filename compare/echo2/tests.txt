@@ -1,4 +1,4 @@
-# The cases of the corpus of echo2 (compare/echo2/corpus.py); the format: host/recon/casefile.py. src = src/cmd/echo2.c.
+# The cases of the corpus of echo2 (compare/echo2/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/echo2.c.
 
 == none
 -- case

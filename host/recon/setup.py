@@ -3,8 +3,8 @@
 
 ORIG is the path below the WEGA root (default bin/NAME; WEGA=dir names the root). In order:
   1. the SCCS lines of the original (the own source files, their versions and dates);
-  2. the System III source (the path of src/COVERAGE.md, else tmp/sys3/usr/src/cmd/NAME.c or cmd/NAME/), copied unchanged in the
-     V7 layout: cmd/NAME.c to src/cmd/NAME.c, a file of cmd/DIR/ as the directory src/cmd/DIR/; an existing target is kept;
+  2. the System III source (the path of host/COVERAGE.md, else tmp/sys3/usr/src/cmd/NAME.c or cmd/NAME/), copied unchanged in the
+     V7 layout: cmd/NAME.c to src/common/cmd/NAME.c, a file of cmd/DIR/ as the directory src/common/cmd/DIR/; an existing target is kept;
   3. the dating (the line of host/OLDCC_DATES.md) and the compiler it points to (OLDCC.md, section 2): D1 tight = v0, slots = v1
      (neighbours v1j, v1l), the crt0 stamp 3.2 11/16/83 or 11/18/83 = vm (ccvm), loose with the libc of 09/83 = the
      shipped cc; the main session decides between them;
@@ -13,7 +13,7 @@ ORIG is the path below the WEGA root (default bin/NAME; WEGA=dir names the root)
      library (the walk of libc.py walk from the start of the text, per library: the libc starts at its first member of at
      least 32 bytes and the members right before it; the best library covers the most bytes from there; its gaps are modules
      of another version or of another library, for the main session), compare/NAME/findings.json (own_table.py) with the candidate compiler.
-Prints a report with the keys of the former agent recon-setup. Writes only src/cmd/NAME.c (or src/cmd/DIR/), compare/NAME/ and
+Prints a report with the keys of the former agent recon-setup. Writes only src/common/cmd/NAME.c (or src/common/cmd/DIR/), compare/NAME/ and
 tmp/tmp/NAME/inv.json. Exit status 1 when a step fails (the report says which).
 """
 import glob
@@ -34,7 +34,7 @@ from sout import SOut  # noqa: E402
 
 ROOT = os.environ.get('WEGA', os.path.join(REPO, 'tmp', 'wega31_root'))
 SYS3 = os.path.join(REPO, 'tmp', 'sys3', 'usr', 'src')
-LIBDIR = os.path.join(W, 'src', 'lib')
+LIBDIR = os.path.join(W, 'src', 'common', 'lib')
 
 
 def sccs(path):
@@ -44,13 +44,13 @@ def sccs(path):
         t = m.group(1).decode('latin-1')
         f = t.split()
         if f and not f[0].startswith('crt0'):
-            lib = any(glob.glob(os.path.join(W, 'src', 'lib', d, '**', f[0]), recursive=True) for d in ('libc', 'oldlibc'))
+            lib = any(glob.glob(os.path.join(W, 'src', 'common', 'lib', d, '**', f[0]), recursive=True) for d in ('libc', 'oldlibc'))
             out.append(' '.join(f[:3]) + (' (libc)' if lib else ''))
     return out
 
 
 def sys3_source(name, orig):
-    """the System III path (relative to SYS3) and the target in src/cmd, or (None, None)"""
+    """the System III path (relative to SYS3) and the target in src/common/cmd, or (None, None)"""
     cov = os.path.join(W, 'src', 'COVERAGE.md')
     cand = []
     if os.path.exists(cov):
@@ -68,8 +68,8 @@ def sys3_source(name, orig):
         if parts[0] != 'cmd':
             return c, None              # not below cmd: the main session decides where it goes
         if len(parts) == 2 and os.path.isfile(p):
-            return c, 'src/cmd/' + parts[1]
-        return c, 'src/cmd/' + parts[1] + '/'
+            return c, 'src/common/cmd/' + parts[1]
+        return c, 'src/common/cmd/' + parts[1] + '/'
     return None, None
 
 
@@ -128,8 +128,8 @@ def libc_end(path, starts):
     A = list(zcode.insns(gc, 0, cg, False))
     addr = [a for a, _ in A]
     NA = [libc.wl_norm(t) for _, t in A]
-    libs = sorted(glob.glob(LIBDIR + '/libc-v*.a')) + [os.path.join(ROOT, 'lib', 'libc.a')]   # the shipped libc (src/lib/libc builds it identical)
-    # the termlib (src/lib/libtermlib*.a) is linked before the libc (ex): its members belong to the library part too
+    libs = sorted(glob.glob(LIBDIR + '/libc-v*.a')) + [os.path.join(ROOT, 'lib', 'libc.a')]   # the shipped libc (src/common/lib/libc builds it identical)
+    # the termlib (src/common/lib/libtermlib*.a) is linked before the libc (ex): its members belong to the library part too
     term = [m for t in sorted(glob.glob(LIBDIR + '/libtermlib*.a')) for m in libc.wl_members(t)]
     mem = {lib: libc.wl_members(lib) + term for lib in libs}
     first = next(k for k, a in enumerate(addr) if a >= 0x10)      # behind the jump of crt0

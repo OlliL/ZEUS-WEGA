@@ -38,30 +38,30 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/ex/ex.c` | `plexus cmd/plx/ex/ex.c` |  |
-| `src/cmd/ex/ex_addr.c` | `plexus cmd/plx/ex/ex_addr.c` |  |
-| `src/cmd/ex/ex_cmds.c` | `plexus cmd/plx/ex/ex_cmds.c` |  |
-| `src/cmd/ex/ex_cmds2.c` | `plexus cmd/plx/ex/ex_cmds2.c` |  |
-| `src/cmd/ex/ex_cmdsub.c` | `plexus cmd/plx/ex/ex_cmdsub.c` |  |
-| `src/cmd/ex/ex_get.c` | `plexus cmd/plx/ex/ex_get.c` |  |
-| `src/cmd/ex/ex_io.c` | `plexus cmd/plx/ex/ex_io.c` |  |
-| `src/cmd/ex/ex_put.c` | `plexus cmd/plx/ex/ex_put.c` |  |
-| `src/cmd/ex/ex_re.c` | `plexus cmd/plx/ex/ex_re.c` |  |
-| `src/cmd/ex/ex_set.c` | `plexus cmd/plx/ex/ex_set.c` |  |
-| `src/cmd/ex/ex_subr.c` | `plexus cmd/plx/ex/ex_subr.c` |  |
-| `src/cmd/ex/ex_temp.c` | `plexus cmd/plx/ex/ex_temp.c` |  |
-| `src/cmd/ex/ex_tty.c` | `plexus cmd/plx/ex/ex_tty.c` |  |
-| `src/cmd/ex/ex_unix.c` | `plexus cmd/plx/ex/ex_unix.c` |  |
-| `src/cmd/ex/ex_v.c` | `plexus cmd/plx/ex/ex_v.c` |  |
-| `src/cmd/ex/ex_vadj.c` | `plexus cmd/plx/ex/ex_vadj.c` |  |
-| `src/cmd/ex/ex_vget.c` | `plexus cmd/plx/ex/ex_vget.c` |  |
-| `src/cmd/ex/ex_vmain.c` | `plexus cmd/plx/ex/ex_vmain.c` |  |
-| `src/cmd/ex/ex_voper.c` | `plexus cmd/plx/ex/ex_voper.c` |  |
-| `src/cmd/ex/ex_vops.c` | `plexus cmd/plx/ex/ex_vops.c` |  |
-| `src/cmd/ex/ex_vops2.c` | `plexus cmd/plx/ex/ex_vops2.c` |  |
-| `src/cmd/ex/ex_vops3.c` | `plexus cmd/plx/ex/ex_vops3.c` |  |
-| `src/cmd/ex/ex_vput.c` | `plexus cmd/plx/ex/ex_vput.c` |  |
-| `src/cmd/ex/ex_vwind.c` | `plexus cmd/plx/ex/ex_vwind.c` |  |
+| `src/common/cmd/ex/ex.c` | `plexus cmd/plx/ex/ex.c` |  |
+| `src/common/cmd/ex/ex_addr.c` | `plexus cmd/plx/ex/ex_addr.c` |  |
+| `src/common/cmd/ex/ex_cmds.c` | `plexus cmd/plx/ex/ex_cmds.c` |  |
+| `src/common/cmd/ex/ex_cmds2.c` | `plexus cmd/plx/ex/ex_cmds2.c` |  |
+| `src/common/cmd/ex/ex_cmdsub.c` | `plexus cmd/plx/ex/ex_cmdsub.c` |  |
+| `src/common/cmd/ex/ex_get.c` | `plexus cmd/plx/ex/ex_get.c` |  |
+| `src/common/cmd/ex/ex_io.c` | `plexus cmd/plx/ex/ex_io.c` |  |
+| `src/common/cmd/ex/ex_put.c` | `plexus cmd/plx/ex/ex_put.c` |  |
+| `src/common/cmd/ex/ex_re.c` | `plexus cmd/plx/ex/ex_re.c` |  |
+| `src/common/cmd/ex/ex_set.c` | `plexus cmd/plx/ex/ex_set.c` |  |
+| `src/common/cmd/ex/ex_subr.c` | `plexus cmd/plx/ex/ex_subr.c` |  |
+| `src/common/cmd/ex/ex_temp.c` | `plexus cmd/plx/ex/ex_temp.c` |  |
+| `src/common/cmd/ex/ex_tty.c` | `plexus cmd/plx/ex/ex_tty.c` |  |
+| `src/common/cmd/ex/ex_unix.c` | `plexus cmd/plx/ex/ex_unix.c` |  |
+| `src/common/cmd/ex/ex_v.c` | `plexus cmd/plx/ex/ex_v.c` |  |
+| `src/common/cmd/ex/ex_vadj.c` | `plexus cmd/plx/ex/ex_vadj.c` |  |
+| `src/common/cmd/ex/ex_vget.c` | `plexus cmd/plx/ex/ex_vget.c` |  |
+| `src/common/cmd/ex/ex_vmain.c` | `plexus cmd/plx/ex/ex_vmain.c` |  |
+| `src/common/cmd/ex/ex_voper.c` | `plexus cmd/plx/ex/ex_voper.c` |  |
+| `src/common/cmd/ex/ex_vops.c` | `plexus cmd/plx/ex/ex_vops.c` |  |
+| `src/common/cmd/ex/ex_vops2.c` | `plexus cmd/plx/ex/ex_vops2.c` |  |
+| `src/common/cmd/ex/ex_vops3.c` | `plexus cmd/plx/ex/ex_vops3.c` |  |
+| `src/common/cmd/ex/ex_vput.c` | `plexus cmd/plx/ex/ex_vput.c` |  |
+| `src/common/cmd/ex/ex_vwind.c` | `plexus cmd/plx/ex/ex_vwind.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

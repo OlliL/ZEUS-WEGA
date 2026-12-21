@@ -1,5 +1,5 @@
 # The cases of the corpus of prof (compare/prof/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: src = src/cmd/prof.c (V7 prof.c with the s.out of WEGA). The cases with a
+# comes from: src = src/common/cmd/prof.c (V7 prof.c with the s.out of WEGA). The cases with a
 # program: cc -p builds it (mcrt0.o, the counters of codgen), its run writes mon.out (profil of z8k-emu: a tick every 8333
 # instructions, the same at every run).
 

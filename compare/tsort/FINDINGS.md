@@ -13,7 +13,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/tsort.c` | `sys3 usr/src/cmd/tsort.c` |  |
+| `src/common/cmd/tsort.c` | `sys3 usr/src/cmd/tsort.c` |  |
 
 ## Not reached by the corpus
 

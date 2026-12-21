@@ -21,7 +21,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/prof.c` | `V7 usr/src/cmd/prof.c` |  |
+| `src/common/cmd/prof.c` | `V7 usr/src/cmd/prof.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

@@ -1,5 +1,5 @@
 {
- "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libmp.a (ccv1 -O) and slibmp.a (sccv1 -O), both with src/head/oldv7.",
+ "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libmp.a (ccv1 -O) and slibmp.a (sccv1 -O), both with src/common/head/oldv7.",
  "compiler": "v1 (ccv1, sccv1), dated 02/11/83 by Library.SC",
  "binary": "/usr/lib/libmp.a, /usr/lib/slibmp.a",
  "members": {

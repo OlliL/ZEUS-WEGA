@@ -1,6 +1,6 @@
 # The cases of the corpus of make (compare/make/corpus.py); the format: host/recon/casefile.py (the default file is
 # makefile, the default step make). Every file of a case ends with a newline (casefile).
-# Where an expectation comes from: man = /usr/man/man1/make.1 of WEGA, src = src/cmd/make (System III with WEGA's changes,
+# Where an expectation comes from: man = /usr/man/man1/make.1 of WEGA, src = src/common/cmd/make (System III with WEGA's changes,
 # compare/make/SYSIII.md). A command line is printed with a tab in front (src: prompt "\t") before it runs.
 # The times: host lines touch the files (-t YYMMDDhhmm.ss), make compares them.
 

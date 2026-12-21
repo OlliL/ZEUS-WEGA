@@ -20,7 +20,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/strings.c` | `2BSD src/strings.c` |  |
+| `src/common/cmd/strings.c` | `2BSD src/strings.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

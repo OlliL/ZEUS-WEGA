@@ -1,5 +1,5 @@
 """Corpus of mfs, umfs (host/recon/corpusrun.py): the original script /etc/mfs (and its other name /etc/umfs) against
-src/cmd/mfs.sh, at its place in the tree (INSTALLED: the layer over ROOT of each case), on the cases of
+src/common/cmd/mfs.sh, at its place in the tree (INSTALLED: the layer over ROOT of each case), on the cases of
 compare/mfs/tests.txt (host/recon/casefile.py). The script runs the original /etc/mount and /etc/umount of the tree;
 the partitions /dev/z, /dev/tmp, /dev/usr are images of the case with a WEGA file system (host/tools/wegafs.py), mounted
 read only by the model of z8k-emu (Z8K_MOUNTS). /etc/mnttab, which mount and umount change, is copied for every case
@@ -14,7 +14,7 @@ import casefile  # noqa: E402
 NAME = 'mfs'
 ORIG = 'etc/mfs'
 PROG = 'mfs'
-CANDIDATES = {'wega': 'src/cmd/mfs.sh'}
+CANDIDATES = {'wega': 'src/common/cmd/mfs.sh'}
 ALIASES = {'umfs': 'etc/umfs'}
 INSTALLED = True
 ROOT_COPY = ['etc/mnttab']

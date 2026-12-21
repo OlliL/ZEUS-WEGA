@@ -1,5 +1,5 @@
 # The cases of the corpus of sync (compare/sync/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = /usr/man/manM/sync.M ("sync" without arguments: the system call sync), src = src/cmd/sync.c
+# comes from: man = /usr/man/manM/sync.M ("sync" without arguments: the system call sync), src = src/common/cmd/sync.c
 # (sync(), exit(0)).
 
 == plain

@@ -13,9 +13,9 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/lib/libcurses/getstr.c` | `2.9BSD usr/src/lib/curses/getstr.c` |  |
-| `src/lib/libcurses/mvprintw.c` | `2.9BSD usr/src/lib/curses/mvprintw.c` |  |
-| `src/lib/libcurses/mvscanw.c` | `2.9BSD usr/src/lib/curses/mvscanw.c` |  |
+| `src/common/lib/libcurses/getstr.c` | `2.9BSD usr/src/lib/curses/getstr.c` |  |
+| `src/common/lib/libcurses/mvprintw.c` | `2.9BSD usr/src/lib/curses/mvprintw.c` |  |
+| `src/common/lib/libcurses/mvscanw.c` | `2.9BSD usr/src/lib/curses/mvscanw.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

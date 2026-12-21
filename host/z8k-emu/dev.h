@@ -1,5 +1,5 @@
 /*
- * dev.h - the devices of the guest (increment 162 step 2), as the kernel has them (src/uts/conf/conf.c, h/conf.h):
+ * dev.h - the devices of the guest (increment 162 step 2), as the kernel has them (src/wega/uts/conf/conf.c, h/conf.h):
  *
  *   special file   a host file of exactly SPEC_LEN bytes, one record "#z8k-emu special file c 006 001\n" (the type b or c,
  *                  major and minor in three digits): the name of a device, in any directory (dev.c)

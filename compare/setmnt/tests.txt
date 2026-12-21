@@ -1,5 +1,5 @@
 # The cases of the corpus of setmnt (compare/setmnt/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/setmnt.M, src = src/cmd/setmnt.c.
+# comes from: man = src/wega/man/manM/setmnt.M, src = src/common/cmd/setmnt.c.
 # setmnt reads "filesys node" lines from stdin and writes one entry of /etc/mnttab per line (struct mnttab, 70 bytes:
 # mt_dev[32], mt_filsys[32], mt_ro_flg, mt_time); the clock of the guest stands still (machine: time), so mt_time is the
 # same in every run. The table lies in the layer over the tree (ROOT_COPY), which the corpus does not compare: the

@@ -9,4 +9,4 @@
 - `Diffpgm` is `/usr/bin/bdiff` (System III: `bdiff`).
 - In the loop that writes the d-file: `fflush(gpkt.p_gout)` behind `fputs` and `if (ferror(gpkt.p_gout)) perror("d_file")` (this links perror and the error list).
 - The calls `skipline(line,num_lines)` (System III: undefined, the function is `skiplines`) call `skiplines`; the name is not in the binary (guess).
-- Linked with comobj (`src/cmd/sccs/lib`, WEGA's changes in the head of its Makefile), libPW-v1.a (xalloc of System III) and libc-v4.a.
+- Linked with comobj (`src/common/cmd/sccs/lib`, WEGA's changes in the head of its Makefile), libPW-v1.a (xalloc of System III) and libc-v4.a.

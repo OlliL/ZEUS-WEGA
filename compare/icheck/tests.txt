@@ -1,5 +1,5 @@
 # The cases of the corpus of icheck (compare/icheck/corpus.py); the format: host/recon/casefile.py. src =
-# src/cmd/icheck.c, man = src/man/manM/icheck.M. The file system z.img (host/tools/wegafs.py) of 100 blocks with a
+# src/common/cmd/icheck.c, man = src/wega/man/manM/icheck.M. The file system z.img (host/tools/wegafs.py) of 100 blocks with a
 # directory d and a file d/f; the image is compared after the run.
 
 

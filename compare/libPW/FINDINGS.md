@@ -13,15 +13,15 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/lib/libPW/fatal.c` | `sys3 usr/src/lib/libPW/fatal.c` |  |
-| `src/lib/libPW/move.c` | `PWB1 sys/source/s4/util/move.c` |  |
-| `src/lib/libPW/regcmp.c` | `sys3 usr/src/lib/libPW/regcmp.c` |  |
-| `src/lib/libPW/regex.c` | `sys3 usr/src/lib/libPW/regex.c` |  |
-| `src/lib/libPW/setsig.c` | `sys3 usr/src/lib/libPW/setsig.c` |  |
-| `src/lib/libPW/xalloc.c` | `sys3 usr/src/lib/libPW/xalloc.c` |  |
-| `src/lib/libPW/xcreat.c` | `sys3 usr/src/lib/libPW/xcreat.c` |  |
-| `src/lib/libPW/xmsg.c` | `sys3 usr/src/lib/libPW/xmsg.c` |  |
-| `src/lib/libcurses/move.c` | `2.9BSD usr/src/lib/curses/move.c` |  |
+| `src/common/lib/libPW/fatal.c` | `sys3 usr/src/lib/libPW/fatal.c` |  |
+| `src/common/lib/libPW/move.c` | `PWB1 sys/source/s4/util/move.c` |  |
+| `src/common/lib/libPW/regcmp.c` | `sys3 usr/src/lib/libPW/regcmp.c` |  |
+| `src/common/lib/libPW/regex.c` | `sys3 usr/src/lib/libPW/regex.c` |  |
+| `src/common/lib/libPW/setsig.c` | `sys3 usr/src/lib/libPW/setsig.c` |  |
+| `src/common/lib/libPW/xalloc.c` | `sys3 usr/src/lib/libPW/xalloc.c` |  |
+| `src/common/lib/libPW/xcreat.c` | `sys3 usr/src/lib/libPW/xcreat.c` |  |
+| `src/common/lib/libPW/xmsg.c` | `sys3 usr/src/lib/libPW/xmsg.c` |  |
+| `src/common/lib/libcurses/move.c` | `2.9BSD usr/src/lib/curses/move.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

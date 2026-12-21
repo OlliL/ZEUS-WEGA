@@ -1,5 +1,5 @@
 # The cases of the corpus of ex (compare/ex/corpus.py); the format: host/recon/casefile.py. ex reads its commands from
-# stdin (the section "in"); stdin is no terminal, so ex gives no prompt. man = /usr/man/man1/ex.1, src = src/cmd/ex.
+# stdin (the section "in"); stdin is no terminal, so ex gives no prompt. man = /usr/man/man1/ex.1, src = src/common/cmd/ex.
 
 == print
 one

@@ -13,27 +13,27 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/text/tbl.d/t1.c` | `sys3 usr/src/cmd/text/tbl.d/t1.c` |  |
-| `src/cmd/text/tbl.d/t2.c` | `sys3 usr/src/cmd/text/tbl.d/t2.c` |  |
-| `src/cmd/text/tbl.d/t3.c` | `sys3 usr/src/cmd/text/tbl.d/t3.c` |  |
-| `src/cmd/text/tbl.d/t4.c` | `sys3 usr/src/cmd/text/tbl.d/t4.c` |  |
-| `src/cmd/text/tbl.d/t5.c` | `sys3 usr/src/cmd/text/tbl.d/t5.c` |  |
-| `src/cmd/text/tbl.d/t6.c` | `sys3 usr/src/cmd/text/tbl.d/t6.c` |  |
-| `src/cmd/text/tbl.d/t7.c` | `sys3 usr/src/cmd/text/tbl.d/t7.c` |  |
-| `src/cmd/text/tbl.d/t8.c` | `sys3 usr/src/cmd/text/tbl.d/t8.c` |  |
-| `src/cmd/text/tbl.d/t9.c` | `sys3 usr/src/cmd/text/tbl.d/t9.c` |  |
-| `src/cmd/text/tbl.d/tb.c` | `sys3 usr/src/cmd/text/tbl.d/tb.c` |  |
-| `src/cmd/text/tbl.d/tc.c` | `sys3 usr/src/cmd/text/tbl.d/tc.c` |  |
-| `src/cmd/text/tbl.d/te.c` | `sys3 usr/src/cmd/text/tbl.d/te.c` |  |
-| `src/cmd/text/tbl.d/tf.c` | `sys3 usr/src/cmd/text/tbl.d/tf.c` |  |
-| `src/cmd/text/tbl.d/tg.c` | `sys3 usr/src/cmd/text/tbl.d/tg.c` |  |
-| `src/cmd/text/tbl.d/ti.c` | `sys3 usr/src/cmd/text/tbl.d/ti.c` |  |
-| `src/cmd/text/tbl.d/tm.c` | `sys3 usr/src/cmd/text/tbl.d/tm.c` |  |
-| `src/cmd/text/tbl.d/tr.c` | `sys3 usr/src/cmd/text/tbl.d/tr.c` |  |
-| `src/cmd/text/tbl.d/ts.c` | `sys3 usr/src/cmd/text/tbl.d/ts.c` |  |
-| `src/cmd/text/tbl.d/tt.c` | `sys3 usr/src/cmd/text/tbl.d/tt.c` |  |
-| `src/cmd/text/tbl.d/tu.c` | `sys3 usr/src/cmd/text/tbl.d/tu.c` |  |
-| `src/cmd/text/tbl.d/tv.c` | `sys3 usr/src/cmd/text/tbl.d/tv.c` |  |
+| `src/common/cmd/text/tbl.d/t1.c` | `sys3 usr/src/cmd/text/tbl.d/t1.c` |  |
+| `src/common/cmd/text/tbl.d/t2.c` | `sys3 usr/src/cmd/text/tbl.d/t2.c` |  |
+| `src/common/cmd/text/tbl.d/t3.c` | `sys3 usr/src/cmd/text/tbl.d/t3.c` |  |
+| `src/common/cmd/text/tbl.d/t4.c` | `sys3 usr/src/cmd/text/tbl.d/t4.c` |  |
+| `src/common/cmd/text/tbl.d/t5.c` | `sys3 usr/src/cmd/text/tbl.d/t5.c` |  |
+| `src/common/cmd/text/tbl.d/t6.c` | `sys3 usr/src/cmd/text/tbl.d/t6.c` |  |
+| `src/common/cmd/text/tbl.d/t7.c` | `sys3 usr/src/cmd/text/tbl.d/t7.c` |  |
+| `src/common/cmd/text/tbl.d/t8.c` | `sys3 usr/src/cmd/text/tbl.d/t8.c` |  |
+| `src/common/cmd/text/tbl.d/t9.c` | `sys3 usr/src/cmd/text/tbl.d/t9.c` |  |
+| `src/common/cmd/text/tbl.d/tb.c` | `sys3 usr/src/cmd/text/tbl.d/tb.c` |  |
+| `src/common/cmd/text/tbl.d/tc.c` | `sys3 usr/src/cmd/text/tbl.d/tc.c` |  |
+| `src/common/cmd/text/tbl.d/te.c` | `sys3 usr/src/cmd/text/tbl.d/te.c` |  |
+| `src/common/cmd/text/tbl.d/tf.c` | `sys3 usr/src/cmd/text/tbl.d/tf.c` |  |
+| `src/common/cmd/text/tbl.d/tg.c` | `sys3 usr/src/cmd/text/tbl.d/tg.c` |  |
+| `src/common/cmd/text/tbl.d/ti.c` | `sys3 usr/src/cmd/text/tbl.d/ti.c` |  |
+| `src/common/cmd/text/tbl.d/tm.c` | `sys3 usr/src/cmd/text/tbl.d/tm.c` |  |
+| `src/common/cmd/text/tbl.d/tr.c` | `sys3 usr/src/cmd/text/tbl.d/tr.c` |  |
+| `src/common/cmd/text/tbl.d/ts.c` | `sys3 usr/src/cmd/text/tbl.d/ts.c` |  |
+| `src/common/cmd/text/tbl.d/tt.c` | `sys3 usr/src/cmd/text/tbl.d/tt.c` |  |
+| `src/common/cmd/text/tbl.d/tu.c` | `sys3 usr/src/cmd/text/tbl.d/tu.c` |  |
+| `src/common/cmd/text/tbl.d/tv.c` | `sys3 usr/src/cmd/text/tbl.d/tv.c` |  |
 
 ## Not reached by the corpus
 

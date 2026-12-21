@@ -23,7 +23,7 @@
  *    any, fatal1, cbuf, xflags, ...); they are kept because they are part of the
  *    binary. error1/error2 and fatal1/fatal2 are two identical pairs of functions.
  *
- * Host version (Linux, gcc): made from src/cmd/cc/cc.c by the port rules in host/HANDOFF_wega_disasm.md.
+ * Host version (Linux, gcc): made from src/common/cmd/cc/cc.c by the port rules in host/HANDOFF_wega_disasm.md.
  * The pass programs are called by absolute path (/lib/cpp, ...) unless cc.conf (scc.conf for scc), which lies
  * next to the executable, names others (see cc.conf.example); a pass may be a command with arguments (an
  * emulator and the program). The OLD_* switches of the old compilers are not part of it.

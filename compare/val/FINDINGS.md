@@ -13,9 +13,9 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
-| `src/cmd/sccs/lib/auxf.c` | `sys3 usr/src/cmd/sccs/lib/auxf.c` |  |
-| `src/cmd/sccs/src/val.c` | `sys3 usr/src/cmd/sccs/src/val.c` |  |
+| `src/common/cmd/cat.c` | `sys3 usr/src/cmd/cat.c` |  |
+| `src/common/cmd/sccs/lib/auxf.c` | `sys3 usr/src/cmd/sccs/lib/auxf.c` |  |
+| `src/common/cmd/sccs/src/val.c` | `sys3 usr/src/cmd/sccs/src/val.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

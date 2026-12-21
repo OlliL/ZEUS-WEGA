@@ -1,5 +1,5 @@
 # The cases of the corpus of id (compare/id/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/man1/id.1, src = src/cmd/id.c. main ends without exit (RC_UNDEFINED).
+# comes from: man = src/wega/man/man1/id.1, src = src/common/cmd/id.c. main ends without exit (RC_UNDEFINED).
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 

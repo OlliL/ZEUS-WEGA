@@ -1,5 +1,5 @@
 # The cases of the corpus of devnm (compare/devnm/corpus.py); the format: host/recon/casefile.py. Where an expectation
-# comes from: man = src/man/manM/devnm.M, src = src/cmd/devnm.c.
+# comes from: man = src/wega/man/manM/devnm.M, src = src/common/cmd/devnm.c.
 # Every case runs on WEGA's /dev (the machine of the run, increment 162 step 2) and its mounts (step 3): / on md2, /usr
 # on md0, /tmp on md3, what a case mounts on its device; the files of a case's directory and /dev lie on the root (md2).
 # devnm prints every name of /dev with that st_rdev: md2 and its link root.

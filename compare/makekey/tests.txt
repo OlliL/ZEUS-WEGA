@@ -1,4 +1,4 @@
-# The cases of the corpus of makekey (compare/makekey/corpus.py); the format: host/recon/casefile.py. src = src/cmd/makekey.c
+# The cases of the corpus of makekey (compare/makekey/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/makekey.c
 # (System III): read(0, key, 8); read(0, salt, 2); write(1, crypt(key, salt), 13).
 
 == key-salt

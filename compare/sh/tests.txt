@@ -1,5 +1,5 @@
 # The cases of the corpus of sh (compare/sh/corpus.py); the format: host/recon/casefile.py (the default step: sh t.in).
-# Where an expectation comes from: src = src/cmd/sh (the file and function named).
+# Where an expectation comes from: src = src/common/cmd/sh (the file and function named).
 
 == echo
 # xec.c: echo is not a builtin: /bin/echo of the tree; quoting keeps the blanks

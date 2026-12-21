@@ -1,4 +1,4 @@
-# The cases of the corpus of tail (compare/tail/corpus.py); the format: host/recon/casefile.py. src = src/cmd/tail.c.
+# The cases of the corpus of tail (compare/tail/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/tail.c.
 
 == default
 # src: without where: the last 10 lines

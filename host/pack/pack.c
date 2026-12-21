@@ -6,7 +6,7 @@
  */
 
 /*
- * Host version (Linux, macOS; gcc, clang): made from src/cmd/pack.c by the port rules in
+ * Host version (Linux, macOS; gcc, clang): made from src/common/cmd/pack.c by the port rules in
  * host/HANDOFF_wega_disasm.md; the same packed files, messages and exit status.
  * Differences to the WEGA source: fixed width types for the WEGA long (int32_t, uint32_t), the four bytes of the
  * mask are taken big endian by shifting (the Z8000 is big endian), ANSI prototypes, utime with a struct utimbuf,

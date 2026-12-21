@@ -20,7 +20,7 @@ devtab:
 
 # fpe_gen.c is checked in; regenerate after changing fpe.s or fpe2c.py
 fpe:
-	python3 fpe2c.py ../../src/uts/conf/fpe.s > fpe_gen.c
+	python3 fpe2c.py ../../src/wega/uts/conf/fpe.s > fpe_gen.c
 
 clean:
 	rm -f z8k-emu *.o

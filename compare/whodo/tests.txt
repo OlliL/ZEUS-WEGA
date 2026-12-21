@@ -2,7 +2,7 @@
 # 600000000 (Thu Jan 5 05:40:00 EST 1989) and the console as terminal. who reads /etc/utmp of the layer (host/tools/mkutmp.py), the
 # original ps -a reads the process table of the case (machine: proc lines, host/tools/mkmachine.py; a login shell, whose name
 # begins with -, leads a process group, ps -a leaves leaders out); the other commands are the originals. Where an expectation comes
-# from: man = /usr/man/man1/whodo.1 and src = src/cmd/whodo.sh (the output of who and ps put together by ed and sort).
+# from: man = /usr/man/man1/whodo.1 and src = src/common/cmd/whodo.sh (the output of who and ps put together by ed and sort).
 
 == list
 # man: for every logged in user the line of who (terminal, name, time), the other processes of the terminal below (indented)

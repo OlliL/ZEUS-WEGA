@@ -24,14 +24,14 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 | File | Base | Functions from elsewhere |
 |---|---|---|
-| `src/cmd/make/doname.c` | `sys3 usr/src/cmd/make/doname.c` |  |
-| `src/cmd/make/dosys.c` | `sys3 usr/src/cmd/make/dosys.c` |  |
-| `src/cmd/make/dyndep.c` | `sys3 usr/src/cmd/make/dyndep.c` |  |
-| `src/cmd/make/files.c` | `sys3 usr/src/cmd/make/files.c` |  |
-| `src/cmd/make/gram.y` | `sys3 usr/src/cmd/make/gram.y` |  |
-| `src/cmd/make/main.c` | `sys3 usr/src/cmd/make/main.c` |  |
-| `src/cmd/make/misc.c` | `sys3 usr/src/cmd/make/misc.c` |  |
-| `src/cmd/make/prtmem.c` | `sys3 usr/src/cmd/make/prtmem.c` |  |
+| `src/common/cmd/make/doname.c` | `sys3 usr/src/cmd/make/doname.c` |  |
+| `src/common/cmd/make/dosys.c` | `sys3 usr/src/cmd/make/dosys.c` |  |
+| `src/common/cmd/make/dyndep.c` | `sys3 usr/src/cmd/make/dyndep.c` |  |
+| `src/common/cmd/make/files.c` | `sys3 usr/src/cmd/make/files.c` |  |
+| `src/common/cmd/make/gram.y` | `sys3 usr/src/cmd/make/gram.y` |  |
+| `src/common/cmd/make/main.c` | `sys3 usr/src/cmd/make/main.c` |  |
+| `src/common/cmd/make/misc.c` | `sys3 usr/src/cmd/make/misc.c` |  |
+| `src/common/cmd/make/prtmem.c` | `sys3 usr/src/cmd/make/prtmem.c` |  |
 
 ### Changed by WEGA (or by ZEUS before it)
 

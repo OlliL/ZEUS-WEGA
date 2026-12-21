@@ -3,7 +3,7 @@
 ## Status
 
 done 2026-11-28: every program of bin is byte-identical except bin/as (PLZ, increment 170); checkall ALL OK on e8176428
-(with the corpora of link, unlink, chroot, clri, devnm, dcheck); src/COVERAGE.md: bin 110 of 111 exact.
+(with the corpora of link, unlink, chroot, clri, devnm, dcheck); host/COVERAGE.md: bin 110 of 111 exact.
 
 ## Goal
 
@@ -13,7 +13,7 @@ what stays open is recorded in the program's `findings.json`. Part of 160; a bat
 ## Done when
 
 - Every program of the list below is ticked "worked on" (exact or not; the state is in `findings.json` and COVERAGE).
-- checkall ALL OK on the last commit; `src/COVERAGE.md` regenerated.
+- checkall ALL OK on the last commit; `host/COVERAGE.md` regenerated.
 
 ## Read first
 
@@ -90,20 +90,20 @@ The list, in this order (smallest first; the size of the original in bytes). Tic
 - [x] dog (8330)
 - [x] putfile (9752)
 - [x] uusend (13216) -- byte-identical (2026-11-25): 2.11BSD uusend.c (RECOVER) with the WEGA changes, shipped cc, libc.a
-- [x] remote (15162) -- byte-identical (src/cmd/remote, ccvm)
+- [x] remote (15162) -- byte-identical (src/common/cmd/remote, ccvm)
 - [x] gpasswd (15362)
 - [x] make (39048) -- byte-identical (ced632f8, ccvm since 602346b6): System III make with the WEGA changes, libc.a; corpus 45 cases
 - [x] csh (45728) -- byte-identical (2026-11-26, phase B): Plexus csh with the WEGA changes, ccv1, libc-v9; Dword (Berkeley form since the popt D20 rule of 2026-11-28), execute, donice, main by source forms (popt trace; main and execute with gotos: odd forms, compare/csh/findings.json); corpus 27 of 27; out of OPEN of checkall
 - [x] adb (46996) -- byte-identical (2026-11-28): the ZEUS 3.2 adb, written from the binary on Plexus' z8000 adb; shipped cc, libu8000, kva/kpa of ps, libc.a; all functions exact by source forms (compare/adb/findings.json, OLDCC_LOG 2026-11-28); corpus 15 of 15; out of OPEN of checkall.
-- [x] fsc (2078; segmented E611) -- byte-identical (2026-11-26): src/cmd/fse/fsc.c, shipped scc -O -s -i
-- [x] fc (3074; segmented E607) -- byte-identical (2026-11-26): src/cmd/fse/fc.c, shipped scc -O, not stripped (cc.341.o patched in)
+- [x] fsc (2078; segmented E611) -- byte-identical (2026-11-26): src/wega/cmd/fse/fsc.c, shipped scc -O -s -i
+- [x] fc (3074; segmented E607) -- byte-identical (2026-11-26): src/wega/cmd/fse/fc.c, shipped scc -O, not stripped (cc.341.o patched in)
 - [x] pstat (15638; segmented E607) -- byte-identical (2026-11-26): no source, rebuilt from the binary on V7's pstat.c, sccvk without -O, kva.c/kpa.c of ps
 - [x] more (18648; link: page; owner 2026-11-26: was missing in this list, before gld) -- byte-identical (2026-11-26): Plexus' more.c/regex.c with WEGA's changes, ccv1 without -DSYS3, oldv7 stdio.h, termlib, libc-v6 (owner: crt0 and date; members and order added, host/recon/libcplace.py); corpus 2 of 2
 - [x] gld (27616; segmented E607) -- byte-identical (2026-11-26): lld.c of contrib/lcc taken back ("wega 6/22/88 gld.c V1.0 (C) ZFT-KEAW"), shipped scc without -O, scrt0.o, slibc.a; corpus 106 of 106
 - [x] sh (24032); link: rsh -- byte-identical (2026-11-28, phase B): System III sh with the WEGA changes, ccv1, service.c by ccvm (its frames by `<sgtty.h>` and two declarations, OLDCC_LOG 2026-11-28), libc-v9; cmd and getch in the System III forms by the popt D20 rule (2026-11-28), e3 and the bss by spare words (owner); assign by codgen OLD_D3B (v1, 2026-11-28); corpus 22 of 22; out of OPEN of checkall
-- [x] uucp (22890) -- byte-identical (2026-11-26): 3BSD (= 4BSD) uucp.c and logent.c with the modules of uux in src/cmd/uucp, the shipped cc; WEGA: no sccs string of uucp.c, versys only without -e, the X line with User and Optns; corpus 4 of 4
+- [x] uucp (22890) -- byte-identical (2026-11-26): 3BSD (= 4BSD) uucp.c and logent.c with the modules of uux in src/common/cmd/uucp, the shipped cc; WEGA: no sccs string of uucp.c, versys only without -e, the X line with User and Optns; corpus 4 of 4
 
-Links found 2026-11-23 (same inode in the WEGA root): hd = od, rmail = mail, page = more (more: partial, src/cmd/more),
+Links found 2026-11-23 (same inode in the WEGA root): hd = od, rmail = mail, page = more (more: partial, src/common/cmd/more),
 rsh = sh, edit = vi = view = ex, bin/login = etc/login. Not in this run: `as` (170), `chkout` (exact).
 
 ## Decisions
@@ -115,7 +115,7 @@ rsh = sh, edit = vi = view = ex, bin/login = etc/login. Not in this run: `as` (1
   questions. Phase A only, no compiler change (choosing an existing compiler and its switches is allowed), no new libc;
   an existing libc may get members when every program built with it stays identical. Nothing is deferred: each program
   from the start to the end, committed; byte-identical: into the build, the install and CORPORA; otherwise the source in
-  src/cmd, its own Makefile target (not in the build) and a corpus. Search on while it makes progress; a whole program
+  src/common/cmd, its own Makefile target (not in the build) and a corpus. Search on while it makes progress; a whole program
   comes before a part of every program. checkall only when the build changes (identical programs, libc members) and once
   at the end.
 
@@ -156,7 +156,7 @@ Compiler changes of any kind; `as` and the PLZ tools (170); usr/bin, etc, usr/li
 - 2026-11-25 phase B regcmp: IDENTICAL, and lex IDENTICAL (new): the compiler v1l (ccv1l), see the section below. checkall
   ALL OK (857 files), COVERAGE: exact 943.
 - 2026-11-25 local: IDENTICAL. A Zilog binary of 02/84 (SCCS line patched): the cparse of 1984 (ccvz, OLD_D12B: statics in the
-  .bss) and libc-v14 (shipped libc.a with the six ZEUS 3.21 members data, filbuf, doscan, printf, doprnt, malloc, from C; `src/head/oldnfile40`). checkall ALL OK (858 files), COVERAGE exact 944.
+  .bss) and libc-v14 (shipped libc.a with the six ZEUS 3.21 members data, filbuf, doscan, printf, doprnt, malloc, from C; `src/common/head/oldnfile40`). checkall ALL OK (858 files), COVERAGE exact 944.
 - 2026-11-25 uux: IDENTICAL. The frame of main: the original has no variable n, the fread count goes into ret (the
   three orders of the declarations tried before could not give it). Corpus 2 of 2; checkall ALL OK (859 files), COVERAGE exact 945.
 - 2026-11-25 ed: IDENTICAL (see "ed: byte-identical" below). Corpus 22 of 22; checkall ALL OK (865 files), COVERAGE exact 951.
@@ -168,7 +168,7 @@ Compiler changes of any kind; `as` and the PLZ tools (170); usr/bin, etc, usr/li
   library: libc-v9 extended by the members of login (owner's decision; df moved to libc-v6, with nlist, strncmp, sync
   added there; data 0_1 behind findiop), termcap of libtermlib. df and ld stay identical. Open: utscan, the original
   has 0 - 20L at run time for lseek(utf, -(long)sizeof(wtmp), 1); no source form found (compare/login/findings.json).
-  With that form by hand the whole file is identical. Rules in src/cmd/Makefile, login not in SIMPLE. Corpus 10 of 10 (negative cases only; the rest waits for increment 175: chroot, O_APPEND, ...). checkall ALL OK.
+  With that form by hand the whole file is identical. Rules in src/common/cmd/Makefile, login not in SIMPLE. Corpus 10 of 10 (negative cases only; the rest waits for increment 175: chroot, O_APPEND, ...). checkall ALL OK.
 - 2026-11-25 login: IDENTICAL. The -20L of utscan: `-(long)(char *)sizeof(wtmp)`; a cast of a constant to a pointer is
   folded only in optim, so the unary minus above it stays and codgen negates 20L at run time (host/OLDCC.md, v1;
   found by a search over 1000 forms: every pointer cast of the constant gives these bytes). login in SIMPLE, installed as
@@ -177,13 +177,13 @@ Compiler changes of any kind; `as` and the PLZ tools (170); usr/bin, etc, usr/li
   arguments through the user stack), by the shipped scc; kva.c and kpa.c (no source, written from the binary) by sccvk,
   the compiler of the kernel objects (scc and the other segmented compilers give another register order in kvtop).
   Odd forms: ctob((long)(char *)USIZE) (unfolded), (long)argp & 0xffff, an empty function, unused locals. Linked by sld
-  -z with the shipped slibc.a; the scrt0 of crt0.list with _environ as a common. src/cmd/ps in SUBDIRS. Corpus 18 of
+  -z with the shipped slibc.a; the scrt0 of crt0.list with _environ as a common. src/common/cmd/ps in SUBDIRS. Corpus 18 of
   18: -k with a crash dump made by compare/ps/mkdump.py (MMU table, six processes, user blocks).
 - 2026-11-25 uusend: IDENTICAL. The two "libc gaps" were own functions behind index (getfname, makedir of BSD);
-  2.11BSD uusend.c with RECOVER and WEGA's changes (src/cmd/uucp/uusend.c), shipped cc, libc.a. Corpus 12 of 12
+  2.11BSD uusend.c with RECOVER and WEGA's changes (src/common/cmd/uucp/uusend.c), shipped cc, libc.a. Corpus 12 of 12
   (local copies only: a remote destination runs uux, ~user writes into the tree).
 - 2026-11-25 (stopped at the usage limit) uusend: identical, not committed yet (checkall run "uus" was still running:
-  /tmp/wega_check.uus). sh: setup done (src/cmd/sh from System III, setret/longret instead of setjmp in defs.h, main.c,
+  /tmp/wega_check.uus). sh: setup done (src/common/cmd/sh from System III, setret/longret instead of setjmp in defs.h, main.c,
   error.c, service.c; extern end); builds with ccv1 but the libc is open: sh needs execve, fcntl, geteuid, profil and
   the times of ../libc (libc-v4 has times 0_1, used by time): libc-v4 cannot take it without a conflict, and a new libc
   is not allowed. profile.c (WEGA, no source) not written yet. Next: csh, adb, fsc, fc, pstat, gld.
@@ -209,7 +209,7 @@ Compiler changes of any kind; `as` and the PLZ tools (170); usr/bin, etc, usr/li
   perror 0_2, errlst 0_2, abort, dup2, _exit, getgid, getuid; ld and login stay identical; csh's libc code equals the
   original's, its data up to code addresses.
   uusend committed after checkall "uus" ALL OK.
-- 2026-11-26 adb (owner: source directly in src/cmd/adb, no vax/pdp11 tree): no source of WEGA's adb (= ZEUS 3.21 adb,
+- 2026-11-26 adb (owner: source directly in src/common/cmd/adb, no vax/pdp11 tree): no source of WEGA's adb (= ZEUS 3.21 adb,
   the same SCCS versions); written from the binary on the base of Plexus' cmd/adb/z8000 (compare/adb/SYSIII.md). The
   disassembler is libu8000's disasm (as the owner guessed), kva.c/kpa.c are ps' (same SCCS lines, nonseg cc gives their
   bytes; linked behind libu8000: maybe a library of their own, not shipped). Shipped cc, /lib/libc.a. init.c defines all
@@ -220,10 +220,10 @@ Compiler changes of any kind; `as` and the PLZ tools (170); usr/bin, etc, usr/li
 
 ## Phase B regcmp: solved (2026-11-25)
 
-`/bin/regcmp` byte-identical: the libPW regcmp in it is the source of the libPW member (`src/lib/libPW/regcmp.c`) built by
+`/bin/regcmp` byte-identical: the libPW regcmp in it is the source of the libPW member (`src/common/lib/libPW/regcmp.c`) built by
 a compiler of its own, v1l, found by restoring `/usr/bin/lex` (36 places of the same tcc form, System III source):
 
-- lex (`src/cmd/lex`, `compare/lex`): System III lex with the WEGA edits (SCCS lines, option -f, myalloc, "={" in the
+- lex (`src/common/cmd/lex`, `compare/lex`): System III lex with the WEGA edits (SCCS lines, option -f, myalloc, "={" in the
   generated tables), the stdio.h of the time, liby, libc-v3 with atoi 0_3 (ccv1q) and calloc 0_2, `ld -i`. IDENTICAL.
 - v1l = v1q codgen + `OLD_D14L` (the value of `&&`/`||` through a temporary; in a condition the `&&`/`||` under `!` or on the
   left of `||`), `OLD_D3O` (behind `||` the idle registers go back), `OLD_D67` + `OLD_D67S` (the switch value stays taken
@@ -264,7 +264,7 @@ What is fixed by measurement:
 - The order of the printf calls in the source is the order of their strings in the original: werr's "%c", "disk write
   error", then ok (0x2310), nak (0x2314), CAN (0x2318). The tree has this order; with it the layout, the strings and all
   jumps are those of the original, only the side of the shared `call printf` is wrong (it shifts the code by 4 bytes).
-- The mechanism (popt, `src/cmd/cc/popt/z21.c`): the main loop is `do { refcount; do iterate while (nchange); comjump;
+- The mechanism (popt, `src/common/cmd/cc/popt/z21.c`): the main loop is `do { refcount; do iterate while (nchange); comjump;
   rmove } while (nchange || jumpsw())`. iterate walks the nodes in order; for each JP it calls xjump, then codemove.
   codemove moves the block from the target label to its first JP to the site of the JP when the label stands behind a JP
   or RET. comjump (backjmp) keeps, of two JPs to the same label with the same code in front, the copy of the earlier JP;
@@ -343,22 +343,22 @@ directory `$GF_WORK`, default `tmp/tmp/getfile-forms` beside WEGA):
 
 ## ed: byte-identical (2026-11-25)
 
-`src/cmd/ed/ed.c` is System III's ed.c with the changes of WEGA (`compare/ed/SYSIII.md`): the WEGA sccsid, `<setret.h>`
+`src/common/cmd/ed/ed.c` is System III's ed.c with the changes of WEGA (`compare/ed/SYSIII.md`): the WEGA sccsid, `<setret.h>`
 for setjmp, in eopen the read of the format line kept without its fspec test, putline's loop in goto form (the return in
 front of the `--nl` part: the while loop of System III gives the usual layout, every structured form too). Built by ccv1
 with `-DRESEARCH` (DEFS) and without PWB, libc-v4 (execlp, the assembler member of libc, in front of execvp), own crt0.
-In SUBDIRS of src/cmd (shipped: `LIBC=/lib/libc.a`). Corpus: 22 cases (compare/ed/tests.txt).
+In SUBDIRS of src/common/cmd (shipped: `LIBC=/lib/libc.a`). Corpus: 22 cases (compare/ed/tests.txt).
 - 2026-11-26 adb committed after checkall "adb" ALL OK.
-- 2026-11-26 fsc, fc: IDENTICAL from the sources already in src/cmd/fse (fsc.c runs /bin/scc, fc.c /bin/cc); targets in its
+- 2026-11-26 fsc, fc: IDENTICAL from the sources already in src/wega/cmd/fse (fsc.c runs /bin/scc, fc.c /bin/cc); targets in its
   Makefile, installed; rudimentary corpora (usage, a compilation, an error without a file name), 3 of 3 each.
 - 2026-11-26 fsc, fc committed after checkall "fsc" ALL OK.
 - 2026-11-26 pstat: IDENTICAL. No source known (not in System III, Plexus, V7/32V/2.11BSD are older forms): rebuilt from
-  the binary on the frame of V7's pstat.c (src/cmd/pstat); compiled by sccvk without -O (the frame set-up behind the body,
+  the binary on the frame of V7's pstat.c (src/common/cmd/pstat); compiled by sccvk without -O (the frame set-up behind the body,
   cp #0), kva.c and kpa.c of ../ps with -O as in ps, the shipped slibc.a. Corpus 5 of 5 (usage, errors, -p/-ap on the dump
   of the corpus of ps).
 - 2026-11-26 pstat committed after checkall "pstat" ALL OK.
 - 2026-11-26 more (owner: page = more was missing in the list; before gld): Plexus' more (tmp/plexus/cmd/plx/more) into
-  src/cmd/more; WEGA built it without -DSYS3 and changed reopen, printf/xprintf, checkf/prompt (fifo), execute (execl),
+  src/common/cmd/more; WEGA built it without -DSYS3 and changed reopen, printf/xprintf, checkf/prompt (fifo), execute (execl),
   initterm/reset_tty (savetty), readch; regex.c re_exec needs braslist[i & 0177777] against the x - x fold of codgen
   (KNOWLEDGE.md /bin/cc). All own code exact. libc: no libc-vN without conflict as it stands; the evaluation (members,
   order against the users, SCCS stamps) went to the owner. The corpus can only
@@ -373,7 +373,7 @@ In SUBDIRS of src/cmd (shipped: `LIBC=/lib/libc.a`). Corpus: 22 cases (compare/e
   29 of 44 functions at once; then lld's additions removed (mkfsym, fsyms, the segment renumbering, the size fix of
   finishout) and gld's forms back (default directories, >= SEGSIZE, fixed origins, int sizes, signed counts, the case
   order, the identification string). IDENTICAL. The existing corpus (host) got the WEGA candidate: 106 of 106.
-  src/cmd/gld.c (a single file, as tar and bd), rules in src/cmd/Makefile; committed after checkall gld ALL OK.
+  src/wega/cmd/gld.c (a single file, as tar and bd), rules in src/common/cmd/Makefile; committed after checkall gld ALL OK.
 - 2026-11-26 uucp (owner: probably 3BSD/4BSD like the rest; a ZFT-KEAW whatstr, no Zilog SCCS strings): the strings of
   /bin/uucp against every uucp.c of unix-history-archive, System III, V and Plexus: 3BSD and 4BSD (the same file) have 39
   of 45. Their uucp.c and logent.c with the link order of the 3BSD makefile and the modules of uux (uucpdefs.h holds the

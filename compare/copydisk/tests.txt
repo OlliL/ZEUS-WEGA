@@ -1,5 +1,5 @@
 # The cases of the corpus of copydisk (compare/copydisk/corpus.py); the format: host/recon/casefile.py. Where an
-# expectation comes from: man = /usr/man/man1/copydisk.1, src = src/cmd/copydisk/1.5/copydisk.c, k = UDOS/WEGA/K.BLK.S
+# expectation comes from: man = /usr/man/man1/copydisk.1, src = src/wega/cmd/copydisk/1.5/copydisk.c, k = UDOS/WEGA/K.BLK.S
 # (request C).
 
 == machine base default
