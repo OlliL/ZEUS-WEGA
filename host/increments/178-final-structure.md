@@ -268,6 +268,12 @@ None at the moment.
    - 5b `src/common` cleaned: `cmd/cc`, `cas`, `sld` without the `OLD_` code (`unifdef` with every `OLD_*` undefined: what the shipped build
      compiles today stays); before the commit a `git diff` shows that nothing else went (only `#if`/`#ifdef OLD_` blocks and their comments); the old
      cas and the old sld (`oldcas`, `oldinstall`, `sldo`) go from `src/common`, they are only in `old/`. checkall: cc, cas, sld byte-identical.
+     The host ports too (owner 2026-12-21): `host/cc/codgen` (its stale copy `oldcc.h` goes), `host/cc/cparse`, `host/cc/popt` by the same
+     `unifdef` (their `OLD_` code is dead: no host build sets a version); the old cas of the host (`host/cas`, `make casold`, the corpus
+     `casold`) goes, nobody uses it: checkall's check "cas by vc (the model)" (`CAS=$T/cas_old`) takes the old cas of OLDROOT
+     (`lib/old/cas` under the emulator) or goes. The matrix tools (`oldcc.sh`, `oldvar.sh`, `matrixfind.py`, `matrixrun.py`) build in
+     `old/cc` and stay in `host/recon`; whether the matrix reads the switches of `old/cc/oldcc.h` right is shown only by a whole
+     `oldcc.sh matrix check` (not run in 5a: the old passes were compared byte by byte instead, 51 of 51).
 6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA. The key of an original's result in the store no longer depends on
    the candidates and their paths (CANDIDATES in `corpus.py`, owner 2026-12-21): only what the original's run reads counts, so that moving sources does
    not make the store cold (the move of step 4 did: `corpus.py` of 333 corpora and `corpusrun.py` changed).

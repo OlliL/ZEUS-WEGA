@@ -17,15 +17,15 @@ CAS = cas
 LD = ld
 STRIP = strip
 CFLAGS = -O
-LIBC = ../../lib/libc-v10.a
+LIBC = ../../../../old/lib/libc-v10.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
 CRT0MODE =
 PREFIX = /
 ACCTLIB = lib/a.a
 ACCTLIB1 = lib/a1.a
-LIBC_V9 = ../../lib/libc-v9.a
-LIBC_V4 = ../../lib/libc-v4.a
+LIBC_V9 = ../../../../old/lib/libc-v9.a
+LIBC_V4 = ../../../../old/lib/libc-v4.a
 
 all: acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 acctcom
 
