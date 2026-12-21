@@ -131,3 +131,57 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | symget | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | symread | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
 | symcopy | the addresses are a segment and an offset (ADDR); the calls of the segmented ptrace (sptrace); the kernel and its dump (-k); names of any length |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 5637 of 6245 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| access | 198/244 |  |
+| align | 29/34 |  |
+| atoip | 38/44 |  |
+| bpwait | 54/62 |  |
+| chgdmap | 87/141 |  |
+| chkloc | 0/3 |  |
+| chkmap | 93/101 |  |
+| command | 450/517 |  |
+| convdig | 30/34 |  |
+| create | 15/16 |  |
+| doexec | 59/74 |  |
+| done | 3/4 |  |
+| doprnt | 283/303 |  |
+| error | 8/10 |  |
+| exform | 295/298 |  |
+| expr | 77/79 |  |
+| fault | 0/11 |  |
+| findroutine | 168/256 |  |
+| frsize | 59/99 |  |
+| getreg | 49/51 |  |
+| inkdot | 19/21 |  |
+| item | 319/347 |  |
+| localsym | 0/4 |  |
+| main | 141/150 |  |
+| nextchar | 11/14 |  |
+| nextsym | 0/1 |  |
+| nullfn | 0/1 |  |
+| printdate | 0/29 |  |
+| printins | 54/56 |  |
+| printtrace | 265/274 |  |
+| quotchar | 12/14 |  |
+| readchar | 35/39 |  |
+| runpcs | 128/145 |  |
+| scanform | 94/103 |  |
+| setbp | 53/59 |  |
+| setcor | 135/137 |  |
+| setsym | 247/268 |  |
+| setup | 81/84 |  |
+| stfind | 75/76 |  |
+| stkoff | 119/130 |  |
+| subpcs | 120/131 |  |
+| symchar | 25/28 |  |
+| symcopy | 35/41 |  |
+| unox | 43/51 |  |
+| valpr | 0/24 |  |
+| varchk | 34/38 |  |
+| within | 14/16 |  |

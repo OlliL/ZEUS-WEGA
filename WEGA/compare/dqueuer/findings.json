@@ -611,5 +611,112 @@
    "callers": []
   }
  },
- "note": "Compiler ccvq: the shipped passes with the codgen of OLD_D68 (OLDCC.md D68): OFF(s, m) of the first member is subtracted at run time; the call arguments are written `off + (long)OFF(...)`. Byte-identical (2026-12-01)."
+ "note": "Compiler ccvq: the shipped passes with the codgen of OLD_D68 (OLDCC.md D68): OFF(s, m) of the first member is subtracted at run time; the call arguments are written `off + (long)OFF(...)`. Byte-identical (2026-12-01).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 3659,
+  "of": 5048,
+  "functions": {
+   "main": {
+    "reached": "323/370"
+   },
+   "sched": {
+    "reached": "126/140"
+   },
+   "dispatch": {
+    "reached": "413/470"
+   },
+   "reparse": {
+    "reached": "83/108"
+   },
+   "term": {
+    "reached": "6/7"
+   },
+   "reparsesig": {
+    "reached": "7/52"
+   },
+   "parse": {
+    "reached": "132/152"
+   },
+   "queue": {
+    "reached": "332/420"
+   },
+   "device": {
+    "reached": "234/321"
+   },
+   "backmgr": {
+    "reached": "792/931"
+   },
+   "summary": {
+    "reached": "161/525"
+   },
+   "digest": {
+    "reached": "167/187"
+   },
+   "freeacf": {
+    "reached": "36/43"
+   },
+   "catch": {
+    "reached": "0/10"
+   },
+   "seqno": {
+    "reached": "129/136"
+   },
+   "getlkpid": {
+    "reached": "56/63"
+   },
+   "signalq": {
+    "reached": "34/39"
+   },
+   "setpid": {
+    "reached": "27/47"
+   },
+   "lock": {
+    "reached": "19/21"
+   },
+   "openlog": {
+    "reached": "0/23"
+   },
+   "qlog": {
+    "reached": "124/142"
+   },
+   "getstat": {
+    "reached": "15/17"
+   },
+   "setstat": {
+    "reached": "68/70"
+   },
+   "delreq": {
+    "reached": "56/134"
+   },
+   "addname": {
+    "reached": "0/26"
+   },
+   "rmnames": {
+    "reached": "0/15"
+   },
+   "parsedest": {
+    "reached": "0/91"
+   },
+   "finddest": {
+    "reached": "0/70"
+   },
+   "abbrev": {
+    "reached": "0/37"
+   },
+   "findreq": {
+    "reached": "0/10"
+   },
+   "scan": {
+    "reached": "104/144"
+   },
+   "movebad": {
+    "reached": "28/36"
+   },
+   "qsleep": {
+    "reached": "25/29"
+   }
+  },
+  "reason": "Functions of the shared spooler modules it never calls (84 % without them); errors of lkdata, fork and write; the messages of parse in the log (B1f)."
+ }
 }

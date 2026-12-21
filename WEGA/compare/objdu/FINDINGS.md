@@ -14,3 +14,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | the offsets are assigned in the arguments of dump (r4, r5: dump(fp, n, off1 = ... ? ... : 0)); the Text+Data branch first (magic != ... && ...); popt merges the equal tails of the branches; quirks: the rest of the header is read behind the magic but swapped from the start of hdr, the segment table goes to (end + 1) & ~1 with the contents of end (address 0), the relocation pass takes off1, off2 of the last segment |
 | dump | 0x05d6 | names set by if/else (stored from each branch); printf("  %04x", w & 0xffff): the mask loads w before the format, plain w or a cast does not |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 424 of 583 instructions of the own code (73 %). The branches of main and dump for object kinds no tool of WEGA writes any more (8-bit files, other magics).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| dump | 108/131 |  |
+| main | 316/452 |  |

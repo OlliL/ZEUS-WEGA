@@ -36,3 +36,33 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | eaterrors | unquote; the messages of cc (richieccom) |
 | richieccom | register variables |
 | unquote | not in the base |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2913 of 3274 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| Calloc | 11/15 |  |
+| discardit | 69/75 |  |
+| edit | 25/35 |  |
+| error | 0/22 |  |
+| erroradd | 75/78 |  |
+| errorprint | 38/47 |  |
+| errorsort | 47/49 |  |
+| getignored | 94/101 |  |
+| lastchar | 14/15 |  |
+| main | 247/269 |  |
+| next_lastchar | 14/15 |  |
+| oktotouch | 75/76 |  |
+| onelong | 75/77 |  |
+| onintr | 13/14 |  |
+| pi | 381/501 |  |
+| piptr | 11/29 |  |
+| position | 0/17 |  |
+| qpersperdexplode | 0/58 |  |
+| ri | 0/48 |  |
+| search_ignore | 39/41 |  |
+| text | 37/39 |  |
+| touchfiles | 265/268 |  |
+| wordvbuild | 85/87 |  |

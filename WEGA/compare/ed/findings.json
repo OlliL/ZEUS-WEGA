@@ -612,5 +612,88 @@
    "callers": []
   }
  },
- "note": "Phase A started 2026-11-25 (handoff: host/increments/161-bin-phase-a.md, \"ed: phase A started\"). Source: System III ed.c with the WEGA sccsid, setret/longret for setjmp/longjmp (WEGA has no setjmp.h), -DPWB. libc-v4 extended for ed (fakcu, strncpy 0_2, chown, dup, pipe; mktemp in front of setret). Open: ustat (not among the members of the original: RESEARCH?) and execlp (no libc defines it: execvp or execl in WEGA)."
+ "note": "Phase A started 2026-11-25 (handoff: host/increments/161-bin-phase-a.md, \"ed: phase A started\"). Source: System III ed.c with the WEGA sccsid, setret/longret for setjmp/longjmp (WEGA has no setjmp.h), -DPWB. libc-v4 extended for ed (fakcu, strncpy 0_2, chown, dup, pipe; mktemp in front of setret). Open: ustat (not among the members of the original: RESEARCH?) and execlp (no libc defines it: execvp or execl in WEGA).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 3760,
+  "of": 3918,
+  "functions": {
+   "compile": {
+    "reached": "296/311"
+   },
+   "onpipe": {
+    "reached": "0/3"
+   },
+   "main": {
+    "reached": "142/151"
+   },
+   "commands": {
+    "reached": "456/472"
+   },
+   "address": {
+    "reached": "143/145"
+   },
+   "filename": {
+    "reached": "97/101"
+   },
+   "onintr": {
+    "reached": "14/18"
+   },
+   "onhup": {
+    "reached": "24/25"
+   },
+   "error": {
+    "reached": "54/57"
+   },
+   "putfile": {
+    "reached": "68/79"
+   },
+   "append": {
+    "reached": "41/44"
+   },
+   "unixcom": {
+    "reached": "122/128"
+   },
+   "quit": {
+    "reached": "15/16"
+   },
+   "getblock": {
+    "reached": "55/91"
+   },
+   "blkio": {
+    "reached": "19/21"
+   },
+   "global": {
+    "reached": "93/99"
+   },
+   "compsub": {
+    "reached": "75/81"
+   },
+   "dosub": {
+    "reached": "83/87"
+   },
+   "place": {
+    "reached": "18/20"
+   },
+   "error1": {
+    "reached": "6/8"
+   },
+   "crblock": {
+    "reached": "49/54"
+   },
+   "crinit": {
+    "reached": "212/216"
+   },
+   "globaln": {
+    "reached": "121/129"
+   },
+   "eopen": {
+    "reached": "95/99"
+   },
+   "mkfunny": {
+    "reached": "42/43"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

@@ -327,5 +327,40 @@
    "note": "`for (p = line; *p; )`: a keyword adds 3 and goes on with `continue`, the others share the print of %c or (an unknown letter) only the p++ by `goto next`; `for (...; p++)` with p += 2 differs (2026-12-16, until then a loop of three gotos)."
   }
  },
- "note": "a WEGA program (qcv(5)) without a System III source, written from the disassembly (chkin.c; common.c and chkout.h with chkout); byte-identical with the shipped cc and libc-v12.a (the shipped libc.a with printf and doprnt 0_4)."
+ "note": "a WEGA program (qcv(5)) without a System III source, written from the disassembly (chkin.c; common.c and chkout.h with chkout); byte-identical with the shipped cc and libc-v12.a (the shipped libc.a with printf and doprnt 0_4).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 999,
+  "of": 1069,
+  "functions": {
+   "main": {
+    "reached": "112/116"
+   },
+   "doit": {
+    "reached": "219/227"
+   },
+   "delta": {
+    "reached": "81/95"
+   },
+   "mkversion": {
+    "reached": "69/78"
+   },
+   "copyfile": {
+    "reached": "71/102"
+   },
+   "fclosechk": {
+    "reached": "15/16"
+   },
+   "ioerror": {
+    "reached": "15/16"
+   },
+   "onintr": {
+    "reached": "22/23"
+   },
+   "getvers": {
+    "reached": "67/68"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

@@ -45,3 +45,28 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | _zregex | not in the base |
 | __advance | ints in the nonsegmented build (SEG) |
 | regcmp | its own stack (REGS) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2056 of 2175 instructions of the own code (95 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| advance | 356/375 |  |
+| aread | 33/38 |  |
+| cat | 28/43 |  |
+| catch2 | 0/2 |  |
+| devtolin | 54/56 |  |
+| doexit | 34/36 |  |
+| dofile | 124/133 |  |
+| expand | 21/22 |  |
+| getrnge | 23/26 |  |
+| isdevnull | 17/26 |  |
+| main | 229/237 |  |
+| regcmp | 373/394 |  |
+| rpush | 12/14 |  |
+| substr | 24/25 |  |
+| tmless | 13/21 |  |
+| xpop | 21/25 |  |
+| xpush | 19/25 |  |
+| zregex | 82/84 |  |

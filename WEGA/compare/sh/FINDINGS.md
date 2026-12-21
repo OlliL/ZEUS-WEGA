@@ -72,3 +72,53 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | execute | unset; the empty builtin ESC B |
 | execs | a script is run by the shell of its first line (execscr); longret |
 | exfile | setret of the system in place of setjmp |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 5514 of 6110 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| assign | 15/16 |  |
+| await | 115/121 |  |
+| bfailed | 16/18 |  |
+| chgquot | 25/38 |  |
+| chkopen | 16/17 |  |
+| chkpipe | 13/15 |  |
+| clrsig | 26/28 |  |
+| cmd | 518/535 |  |
+| copy | 82/141 |  |
+| create | 15/16 |  |
+| done | 13/16 |  |
+| e3 | 340/352 |  |
+| error | 5/7 |  |
+| execa | 25/28 |  |
+| execscr | 126/208 |  |
+| execute | 675/741 |  |
+| exitsh | 15/18 |  |
+| expand | 153/177 |  |
+| failed | 14/16 |  |
+| fault | 32/39 |  |
+| freeargs | 11/25 |  |
+| getpath | 28/31 |  |
+| gmatch | 136/169 |  |
+| ignsig | 22/23 |  |
+| initio | 97/101 |  |
+| lookup | 77/78 |  |
+| main | 253/283 |  |
+| makefork | 36/38 |  |
+| monitor | 0/81 |  |
+| nextc | 40/45 |  |
+| options | 146/148 |  |
+| post | 18/20 |  |
+| prt | 0/40 |  |
+| readc | 89/99 |  |
+| readvar | 140/164 |  |
+| rmnode | 63/65 |  |
+| setlist | 24/26 |  |
+| setname | 88/93 |  |
+| stoi | 42/43 |  |
+| subst | 41/49 |  |
+| trim | 26/27 |  |
+| useargs | 0/15 |  |
+| word | 250/252 |  |

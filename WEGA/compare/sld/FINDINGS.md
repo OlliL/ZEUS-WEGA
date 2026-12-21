@@ -76,3 +76,75 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | flush | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | middle | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | swap_quad | not in the base |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 6828 of 7867 instructions of the own code (87 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| add | 13/15 |  |
+| alloc_resv | 42/45 |  |
+| alloc_segment | 148/156 |  |
+| copy_blocks | 128/140 |  |
+| copy_leafname | 45/48 |  |
+| cp8c | 22/47 |  |
+| cvt_fsym | 0/36 |  |
+| delexit | 21/23 |  |
+| dmp_p1 | 0/46 |  |
+| dseek | 101/105 |  |
+| dump_p2 | 0/85 |  |
+| dump_res | 0/73 |  |
+| dump_sym | 0/75 |  |
+| endload | 109/112 |  |
+| ensure_buf | 21/29 |  |
+| enter | 47/50 |  |
+| finishout | 29/30 |  |
+| flush | 28/31 |  |
+| get_block | 34/40 |  |
+| high_byte | 11/14 |  |
+| index16 | 17/20 |  |
+| ins_block | 281/310 |  |
+| lay_out | 973/1073 |  |
+| ldrsym | 105/118 |  |
+| limit_msg | 0/5 |  |
+| load1 | 146/150 |  |
+| load2 | 97/103 |  |
+| load2seg | 114/117 |  |
+| load2td | 308/361 |  |
+| load_header | 44/47 |  |
+| longswap | 0/18 |  |
+| lookloc | 19/25 |  |
+| lookup_name | 81/82 |  |
+| main | 175/182 |  |
+| middle | 290/293 |  |
+| next_entry | 32/35 |  |
+| pack_entry | 0/21 |  |
+| patch_hdr | 31/40 |  |
+| place_sec | 434/468 |  |
+| put_pad | 19/24 |  |
+| put_sym | 64/67 |  |
+| ranlib_scan | 68/73 |  |
+| read_entry_hdr | 78/95 |  |
+| read_words | 76/85 |  |
+| readhdr | 130/156 |  |
+| resize_symtab | 11/14 |  |
+| resv_seg | 64/82 |  |
+| scan_m_opt | 337/340 |  |
+| scan_options | 245/247 |  |
+| segtab_alloc | 9/12 |  |
+| setupout | 144/160 |  |
+| split_seg | 54/57 |  |
+| swab12 | 0/19 |  |
+| swap | 0/14 |  |
+| swap_bytes | 0/14 |  |
+| swap_pair | 0/18 |  |
+| swap_quad | 0/39 |  |
+| swapsegt | 0/39 |  |
+| symtab_alloc | 9/12 |  |
+| table32_entry | 10/13 |  |
+| tcreat | 42/44 |  |
+| trunc_name | 0/28 |  |
+| unpack_run | 45/47 |  |
+| walk_entries | 0/21 |  |
+| warn_sym_redef | 57/59 |  |

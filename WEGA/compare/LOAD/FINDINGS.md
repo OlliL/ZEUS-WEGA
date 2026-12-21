@@ -25,3 +25,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | check | 0x0462 | the name a guess |
 | getblk | 0x049e | the name a guess; the message says getrec |
 | clrbuf | 0x0536 | the name a guess |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 461 of 532 instructions of the own code (87 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| check | 11/19 |  |
+| error | 11/14 |  |
+| getblk | 45/51 |  |
+| getsegs | 67/81 |  |
+| gettype | 37/54 |  |
+| main | 98/112 |  |
+| rdword | 0/9 |  |

@@ -2154,5 +2154,280 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 11202,
+  "of": 12363,
+  "functions": {
+   "bdty": {
+    "reached": "29/32"
+   },
+   "dstash": {
+    "reached": "11/13"
+   },
+   "savebc": {
+    "reached": "20/22"
+   },
+   "addcase": {
+    "reached": "30/32"
+   },
+   "adddef": {
+    "reached": "24/25"
+   },
+   "swstart": {
+    "reached": "6/8"
+   },
+   "yyparse": {
+    "reached": "1156/1239"
+   },
+   "scnames": {
+    "reached": "0/22"
+   },
+   "lxtitle": {
+    "reached": "98/105"
+   },
+   "lxmore": {
+    "reached": "40/42"
+   },
+   "savestr": {
+    "reached": "55/61"
+   },
+   "lxstr": {
+    "reached": "176/183"
+   },
+   "lxcom": {
+    "reached": "41/47"
+   },
+   "yylex": {
+    "reached": "573/597"
+   },
+   "defid": {
+    "reached": "484/522"
+   },
+   "psave": {
+    "reached": "11/13"
+   },
+   "psavel": {
+    "reached": "14/16"
+   },
+   "ftnend": {
+    "reached": "88/94"
+   },
+   "argalloc": {
+    "reached": "113/115"
+   },
+   "dclargs": {
+    "reached": "176/183"
+   },
+   "getpreg": {
+    "reached": "56/60"
+   },
+   "dclstruct": {
+    "reached": "193/199"
+   },
+   "talign": {
+    "reached": "40/57"
+   },
+   "inforce": {
+    "reached": "53/55"
+   },
+   "buildtree": {
+    "reached": "630/685"
+   },
+   "chkstr": {
+    "reached": "41/46"
+   },
+   "chkpun": {
+    "reached": "116/141"
+   },
+   "stref": {
+    "reached": "75/104"
+   },
+   "psize": {
+    "reached": "19/23"
+   },
+   "econvert": {
+    "reached": "37/49"
+   },
+   "oconvert": {
+    "reached": "59/62"
+   },
+   "ptmatch": {
+    "reached": "88/91"
+   },
+   "tymatch": {
+    "reached": "154/156"
+   },
+   "icons": {
+    "reached": "21/23"
+   },
+   "opact": {
+    "reached": "203/204"
+   },
+   "prtdcon": {
+    "reached": "46/48"
+   },
+   "argregs": {
+    "reached": "61/65"
+   },
+   "tempnode": {
+    "reached": "18/26"
+   },
+   "fortarg": {
+    "reached": "0/28"
+   },
+   "optim": {
+    "reached": "355/470"
+   },
+   "conval": {
+    "reached": "170/191"
+   },
+   "rmconv": {
+    "reached": "0/86"
+   },
+   "notflt": {
+    "reached": "0/13"
+   },
+   "openfiles": {
+    "reached": "105/115"
+   },
+   "fnfile": {
+    "reached": "21/31"
+   },
+   "fltlab": {
+    "reached": "49/57"
+   },
+   "newsect": {
+    "reached": "0/75"
+   },
+   "sectfull": {
+    "reached": "11/13"
+   },
+   "sectadd": {
+    "reached": "14/17"
+   },
+   "defalign": {
+    "reached": "29/32"
+   },
+   "locctr": {
+    "reached": "15/28"
+   },
+   "efcode": {
+    "reached": "48/51"
+   },
+   "bfcode": {
+    "reached": "113/136"
+   },
+   "genswitch": {
+    "reached": "358/362"
+   },
+   "clocal": {
+    "reached": "298/324"
+   },
+   "cinit": {
+    "reached": "75/78"
+   },
+   "cprint": {
+    "reached": "90/105"
+   },
+   "exname": {
+    "reached": "43/47"
+   },
+   "ecode": {
+    "reached": "39/44"
+   },
+   "syserr": {
+    "reached": "9/11"
+   },
+   "uerror": {
+    "reached": "16/18"
+   },
+   "cerror": {
+    "reached": "29/37"
+   },
+   "talloc": {
+    "reached": "25/27"
+   },
+   "tcheck": {
+    "reached": "14/19"
+   },
+   "tfree1": {
+    "reached": "8/11"
+   },
+   "fwalk": {
+    "reached": "0/37"
+   },
+   "bsize": {
+    "reached": "21/28"
+   },
+   "dexit": {
+    "reached": "6/8"
+   },
+   "tcopy": {
+    "reached": "0/30"
+   },
+   "getmem": {
+    "reached": "0/38"
+   },
+   "resetmem": {
+    "reached": "0/10"
+   },
+   "beginit": {
+    "reached": "67/74"
+   },
+   "endinit": {
+    "reached": "103/110"
+   },
+   "doinit": {
+    "reached": "134/136"
+   },
+   "ilbrace": {
+    "reached": "30/32"
+   },
+   "falloc": {
+    "reached": "114/145"
+   },
+   "nidcl": {
+    "reached": "76/81"
+   },
+   "types": {
+    "reached": "79/81"
+   },
+   "tymerge": {
+    "reached": "67/69"
+   },
+   "fixclass": {
+    "reached": "78/96"
+   },
+   "regfree": {
+    "reached": "20/23"
+   },
+   "lookup": {
+    "reached": "141/159"
+   },
+   "copysym": {
+    "reached": "96/112"
+   },
+   "hide": {
+    "reached": "67/76"
+   },
+   "unhide": {
+    "reached": "37/39"
+   },
+   "refid": {
+    "reached": "85/87"
+   },
+   "clearst": {
+    "reached": "79/83"
+   },
+   "putsym": {
+    "reached": "111/115"
+   },
+   "aobeg": {
+    "reached": "0/1"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

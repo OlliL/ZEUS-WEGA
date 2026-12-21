@@ -329,5 +329,70 @@
    "kind": "candidate",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1304,
+  "of": 1577,
+  "functions": {
+   "main": {
+    "reached": "163/166"
+   },
+   "driver": {
+    "reached": "59/65"
+   },
+   "init": {
+    "reached": "156/177"
+   },
+   "error": {
+    "reached": "0/8"
+   },
+   "dexit": {
+    "reached": "15/16"
+   },
+   "callsys": {
+    "reached": "27/45"
+   },
+   "compile": {
+    "reached": "52/90"
+   },
+   "put": {
+    "reached": "35/63"
+   },
+   "flsh": {
+    "reached": "32/34"
+   },
+   "sav1": {
+    "reached": "129/133"
+   },
+   "out": {
+    "reached": "155/180"
+   },
+   "asym": {
+    "reached": "0/42"
+   },
+   "asw": {
+    "reached": "0/50"
+   },
+   "csw": {
+    "reached": "47/49"
+   },
+   "incl": {
+    "reached": "10/11"
+   },
+   "decl": {
+    "reached": "15/16"
+   },
+   "search": {
+    "reached": "139/154"
+   },
+   "conf": {
+    "reached": "31/37"
+   },
+   "wspace": {
+    "reached": "10/12"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

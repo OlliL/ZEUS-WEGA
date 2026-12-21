@@ -22,3 +22,25 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | tmpadd | 0x0e88 | calloc(strlen(name) + 1, 1): the length goes through a temporary of codgen at 0xc(r15) |
 | tmprm | 0x0f2c | uses p->next after free(p) when removing "all"; the frame (no word for p, q, all) needs the headers <sys/types.h>, <sys/stat.h> in front (ccvm register slots) |
 | lookup | 0x0fbc | a register copy p of the parameter list |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1241 of 1328 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cleanup | 15/16 |  |
+| entry | 30/32 |  |
+| fatal | 16/18 |  |
+| format | 75/82 |  |
+| gencalled | 103/110 |  |
+| gencalls | 27/29 |  |
+| genresides | 144/157 |  |
+| getargs | 115/123 |  |
+| header | 51/53 |  |
+| main | 123/128 |  |
+| mktrace | 182/192 |  |
+| newname | 37/40 |  |
+| readtrace | 112/121 |  |
+| run | 49/61 |  |
+| tmpadd | 48/52 |  |

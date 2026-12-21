@@ -383,3 +383,15 @@ step: neqn quoted.in
 step: neqn pushback.in
 step: neqn strings.in
 step: neqn conv.in
+
+== limits-2
+# src (175 B3): lex.c delim with a word of SSIZE (400) characters: Bizarre delimiters; define with a quoted definition of
+# 400 characters: Unterminated definition. Not reached: out of space in strsave and
+# lookup (malloc fails), funny type (the default of the switch, not reachable from the grammar). Left out (not repeatable in the
+# machine of the checkall): io.c getline with a line of 1300 characters (input line too long writes in[MAXLINE], behind the
+# buffer), 300 nested braces (they overflow the stack of yyparse and print what an earlier program left in memory)
+-- case
+host: python3 -c "open('biz.in','w').write('.EQ\\ndelim '+'x'*500+'\\n.EN\\n')"
+host: python3 -c "open('und.in','w').write('.EQ\\ndefine xx \\x22'+'y'*500+'\\x22\\n.EN\\n')"
+step: neqn biz.in
+step: neqn und.in

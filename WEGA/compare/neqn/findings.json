@@ -679,5 +679,88 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 3564,
+  "of": 3817,
+  "functions": {
+   "yyparse": {
+    "reached": "415/435"
+   },
+   "globfont": {
+    "reached": "23/27"
+   },
+   "fromto": {
+    "reached": "182/185"
+   },
+   "funny": {
+    "reached": "49/53"
+   },
+   "main": {
+    "reached": "6/8"
+   },
+   "eqnexit": {
+    "reached": "3/5"
+   },
+   "eqn": {
+    "reached": "108/116"
+   },
+   "putout": {
+    "reached": "68/71"
+   },
+   "oalloc": {
+    "reached": "20/21"
+   },
+   "setps": {
+    "reached": "10/11"
+   },
+   "setfile": {
+    "reached": "76/81"
+   },
+   "gtc": {
+    "reached": "57/58"
+   },
+   "pbstr": {
+    "reached": "24/25"
+   },
+   "yylex": {
+    "reached": "138/153"
+   },
+   "getstr": {
+    "reached": "73/79"
+   },
+   "define": {
+    "reached": "36/40"
+   },
+   "strsave": {
+    "reached": "18/22"
+   },
+   "lookup": {
+    "reached": "62/65"
+   },
+   "paren": {
+    "reached": "211/249"
+   },
+   "bshiftb": {
+    "reached": "95/105"
+   },
+   "shift2": {
+    "reached": "136/147"
+   },
+   "size": {
+    "reached": "38/40"
+   },
+   "globsize": {
+    "reached": "36/39"
+   },
+   "text": {
+    "reached": "105/107"
+   },
+   "trans": {
+    "reached": "116/216"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

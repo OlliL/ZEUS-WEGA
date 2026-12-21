@@ -30,3 +30,18 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|
 | bundle | not in the base |
 | xbundle | not in the base |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1105 of 1412 instructions of the own code (78 %). yyparse states of the grammar that only syntax errors in rare places reach.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| getch | 58/60 |  |
+| getout | 5/6 |  |
+| main | 63/72 |  |
+| routput | 20/23 |  |
+| xbundle | 34/41 |  |
+| yyerror | 21/22 |  |
+| yylex | 225/234 |  |
+| yyparse | 542/817 |  |

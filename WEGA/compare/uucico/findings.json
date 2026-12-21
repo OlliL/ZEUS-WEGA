@@ -1577,5 +1577,247 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 6962,
+  "of": 8214,
+  "functions": {
+   "main": {
+    "reached": "736/800"
+   },
+   "cleanup": {
+    "reached": "121/138"
+   },
+   "onintr": {
+    "reached": "13/15"
+   },
+   "intrINT": {
+    "reached": "2/3"
+   },
+   "intrHUP": {
+    "reached": "0/3"
+   },
+   "intrQUIT": {
+    "reached": "0/3"
+   },
+   "intrTERM": {
+    "reached": "2/3"
+   },
+   "intrEXIT": {
+    "reached": "0/11"
+   },
+   "fixmode": {
+    "reached": "20/30"
+   },
+   "timeout": {
+    "reached": "20/21"
+   },
+   "cntrl": {
+    "reached": "810/1005"
+   },
+   "rmesg": {
+    "reached": "32/63"
+   },
+   "notify": {
+    "reached": "35/36"
+   },
+   "startup": {
+    "reached": "83/86"
+   },
+   "stalarm": {
+    "reached": "0/4"
+   },
+   "stptcl": {
+    "reached": "46/53"
+   },
+   "putinpub": {
+    "reached": "0/25"
+   },
+   "gdial": {
+    "reached": "87/107"
+   },
+   "call": {
+    "reached": "55/73"
+   },
+   "dialup": {
+    "reached": "181/220"
+   },
+   "direct": {
+    "reached": "74/99"
+   },
+   "finds": {
+    "reached": "65/66"
+   },
+   "login": {
+    "reached": "94/112"
+   },
+   "fixline": {
+    "reached": "72/82"
+   },
+   "expect": {
+    "reached": "85/98"
+   },
+   "alarmtr": {
+    "reached": "3/4"
+   },
+   "sendthem": {
+    "reached": "68/86"
+   },
+   "genbrk": {
+    "reached": "46/78"
+   },
+   "gettty": {
+    "reached": "71/82"
+   },
+   "pkcntl": {
+    "reached": "105/118"
+   },
+   "pkaccept": {
+    "reached": "264/291"
+   },
+   "pkread": {
+    "reached": "119/129"
+   },
+   "pkwrite": {
+    "reached": "130/159"
+   },
+   "pkoutput": {
+    "reached": "133/134"
+   },
+   "pkclose": {
+    "reached": "94/118"
+   },
+   "pkline": {
+    "reached": "0/16"
+   },
+   "pkopen": {
+    "reached": "87/90"
+   },
+   "pkgetpack": {
+    "reached": "188/232"
+   },
+   "pkdata": {
+    "reached": "53/68"
+   },
+   "pkrstart": {
+    "reached": "0/4"
+   },
+   "pkxstart": {
+    "reached": "139/145"
+   },
+   "cgalarm": {
+    "reached": "0/4"
+   },
+   "pkcget": {
+    "reached": "46/53"
+   },
+   "generror": {
+    "reached": "0/31"
+   },
+   "pkfail": {
+    "reached": "3/4"
+   },
+   "gturnon": {
+    "reached": "32/40"
+   },
+   "gturnoff": {
+    "reached": "12/17"
+   },
+   "gwrmsg": {
+    "reached": "55/62"
+   },
+   "grdmsg": {
+    "reached": "24/53"
+   },
+   "gwrdata": {
+    "reached": "64/74"
+   },
+   "grddata": {
+    "reached": "53/65"
+   },
+   "grdblk": {
+    "reached": "28/80"
+   },
+   "gwrblk": {
+    "reached": "11/16"
+   },
+   "sdmail": {
+    "reached": "0/29"
+   },
+   "pkoff": {
+    "reached": "0/1"
+   },
+   "xcp": {
+    "reached": "52/70"
+   },
+   "expfile": {
+    "reached": "43/55"
+   },
+   "mkdirs": {
+    "reached": "40/46"
+   },
+   "gename": {
+    "reached": "17/21"
+   },
+   "getseq": {
+    "reached": "42/84"
+   },
+   "gninfo": {
+    "reached": "19/23"
+   },
+   "shio": {
+    "reached": "58/90"
+   },
+   "ulockf": {
+    "reached": "35/45"
+   },
+   "stlock": {
+    "reached": "39/59"
+   },
+   "isalock": {
+    "reached": "0/15"
+   },
+   "unlock": {
+    "reached": "0/12"
+   },
+   "xuucico": {
+    "reached": "49/51"
+   },
+   "xuuxqt": {
+    "reached": "35/37"
+   },
+   "xuucp": {
+    "reached": "47/49"
+   },
+   "gtwrk": {
+    "reached": "64/66"
+   },
+   "chkpth": {
+    "reached": "95/113"
+   },
+   "rdpth": {
+    "reached": "106/118"
+   },
+   "callback": {
+    "reached": "33/43"
+   },
+   "chkperm": {
+    "reached": "41/49"
+   },
+   "gnsys": {
+    "reached": "101/111"
+   },
+   "gnxseq": {
+    "reached": "101/121"
+   },
+   "logent": {
+    "reached": "62/65"
+   },
+   "systat": {
+    "reached": "59/69"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

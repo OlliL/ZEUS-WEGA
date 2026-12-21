@@ -32,3 +32,18 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | easysynch | output() returns nothing: return(1) behind it |
 | output | returns nothing |
 | cmp | without the debug print |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 607 of 657 instructions of the own code (92 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| dopen | 72/81 |  |
+| easysynch | 106/112 |  |
+| error | 9/11 |  |
+| getl | 77/88 |  |
+| hardsynch | 14/17 |  |
+| main | 90/97 |  |
+| progerr | 0/7 |  |
+| range | 14/19 |  |

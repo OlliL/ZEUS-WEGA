@@ -21,3 +21,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/checkcw.c` | `sys3 usr/src/cmd/checkcw.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 310 of 323 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| error | 18/26 |  |
+| getdelim | 75/76 |  |
+| main | 217/221 |  |

@@ -1,0 +1,95 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 864,
+  "of": 1816,
+  "functions": {
+   "main": {
+    "reached": "257/786"
+   },
+   "compile": {
+    "reached": "87/102"
+   },
+   "gopass": {
+    "reached": "36/93"
+   },
+   "asspass": {
+    "reached": "50/130"
+   },
+   "load": {
+    "reached": "43/73"
+   },
+   "callsys": {
+    "reached": "101/117"
+   },
+   "doexec": {
+    "reached": "5/22"
+   },
+   "dbg": {
+    "reached": "6/10"
+   },
+   "dexit": {
+    "reached": "12/20"
+   },
+   "idexit": {
+    "reached": "0/15"
+   },
+   "await": {
+    "reached": "18/36"
+   },
+   "testfile": {
+    "reached": "15/19"
+   },
+   "closeout": {
+    "reached": "0/26"
+   },
+   "nonempty": {
+    "reached": "0/15"
+   },
+   "nameit": {
+    "reached": "12/14"
+   },
+   "basename": {
+    "reached": "12/14"
+   },
+   "cantopen": {
+    "reached": "0/7"
+   },
+   "alloc": {
+    "reached": "12/14"
+   },
+   "cat": {
+    "reached": "0/22"
+   },
+   "any": {
+    "reached": "0/16"
+   },
+   "nodup": {
+    "reached": "17/19"
+   },
+   "error": {
+    "reached": "9/16"
+   },
+   "error1": {
+    "reached": "0/10"
+   },
+   "error2": {
+    "reached": "0/10"
+   },
+   "fatal": {
+    "reached": "9/16"
+   },
+   "fatal1": {
+    "reached": "0/10"
+   },
+   "fatal2": {
+    "reached": "0/10"
+   },
+   "fatal3": {
+    "reached": "0/11"
+   }
+  },
+  "reason": "The host driver of the C compiler only; the shipped driver is measured as scc (B1)."
+ }
+}

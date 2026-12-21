@@ -46,3 +46,63 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | lookarch | the entry point of an object in a library by symscan (s.out); names up to 127 |
 | getobj | s.out |
 | doshell | the options of csh |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 4430 of 5086 instructions of the own code (87 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| amatch | 63/78 |  |
+| await | 13/17 |  |
+| ballbat | 62/64 |  |
+| blprt | 0/13 |  |
+| colontrans | 115/116 |  |
+| copys | 58/60 |  |
+| dbreplace | 35/36 |  |
+| dftrans | 70/71 |  |
+| docom1 | 75/77 |  |
+| doexec | 53/56 |  |
+| doname | 522/607 |  |
+| doshell | 47/53 |  |
+| dynamicdep | 24/31 |  |
+| execlp | 0/7 |  |
+| execvp | 66/75 |  |
+| exists | 30/41 |  |
+| exit | 8/11 |  |
+| fatal | 13/15 |  |
+| fatal1 | 8/10 |  |
+| findfl | 28/33 |  |
+| fstack | 45/51 |  |
+| get | 129/186 |  |
+| getobj | 27/30 |  |
+| intalloc | 12/14 |  |
+| intrupt | 43/47 |  |
+| is_chk | 16/18 |  |
+| is_sccs | 20/22 |  |
+| isprecious | 36/38 |  |
+| lookarch | 119/122 |  |
+| main | 270/284 |  |
+| makename | 33/35 |  |
+| mkqlist | 31/34 |  |
+| nextlin | 218/231 |  |
+| optswitch | 44/47 |  |
+| printdesc | 49/93 |  |
+| prname | 63/69 |  |
+| prtmem | 0/1 |  |
+| rdd1 | 15/17 |  |
+| rddescf | 39/42 |  |
+| retsh | 56/66 |  |
+| rm_gots | 18/21 |  |
+| runtime | 28/83 |  |
+| sccstrip | 0/38 |  |
+| setenv | 73/82 |  |
+| setvar | 41/58 |  |
+| srchdir | 200/207 |  |
+| straightrans | 25/42 |  |
+| strshift | 0/44 |  |
+| subst | 97/99 |  |
+| trysccs | 27/32 |  |
+| yyerror | 9/11 |  |
+| yylex | 95/101 |  |
+| yyparse | 319/407 |  |

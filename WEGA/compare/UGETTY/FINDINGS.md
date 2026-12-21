@@ -23,3 +23,26 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/getty.c` | `sys3 usr/src/cmd/getty.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 509 of 652 instructions of the own code (78 %). puts, putchr, bailout, stty: UGETTY writes nothing (its only difference to getty); the hangup and a line that times out.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| access | 6/7 |  |
+| bailout | 0/8 |  |
+| brk | 0/7 |  |
+| chmod | 6/7 |  |
+| chown | 7/8 |  |
+| err | 6/8 |  |
+| hangup | 6/17 |  |
+| hupclr | 0/3 |  |
+| main | 238/257 |  |
+| putchr | 0/17 |  |
+| puts | 0/20 |  |
+| sleep | 35/60 |  |
+| stty | 0/8 |  |
+| uname | 5/6 |  |
+| utscan | 18/36 |  |
+| write | 6/7 |  |

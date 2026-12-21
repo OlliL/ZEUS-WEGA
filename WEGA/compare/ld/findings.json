@@ -608,5 +608,142 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 2951,
+  "of": 3592,
+  "functions": {
+   "delexit": {
+    "reached": "25/28"
+   },
+   "main": {
+    "reached": "188/246"
+   },
+   "endload": {
+    "reached": "59/65"
+   },
+   "record": {
+    "reached": "0/31"
+   },
+   "restore": {
+    "reached": "0/40"
+   },
+   "load1arg": {
+    "reached": "61/79"
+   },
+   "load_header": {
+    "reached": "43/46"
+   },
+   "ranlib_scan": {
+    "reached": "69/74"
+   },
+   "add": {
+    "reached": "13/16"
+   },
+   "load1": {
+    "reached": "159/198"
+   },
+   "middle": {
+    "reached": "172/177"
+   },
+   "place_sec": {
+    "reached": "227/242"
+   },
+   "setupout": {
+    "reached": "99/119"
+   },
+   "tcreat": {
+    "reached": "44/48"
+   },
+   "init_entry": {
+    "reached": "82/86"
+   },
+   "load2": {
+    "reached": "171/219"
+   },
+   "load2td": {
+    "reached": "118/176"
+   },
+   "finishout": {
+    "reached": "55/64"
+   },
+   "high_byte": {
+    "reached": "11/14"
+   },
+   "dseek": {
+    "reached": "83/87"
+   },
+   "get": {
+    "reached": "35/38"
+   },
+   "getfile": {
+    "reached": "114/120"
+   },
+   "lookloc": {
+    "reached": "19/22"
+   },
+   "readhdr": {
+    "reached": "139/196"
+   },
+   "eq": {
+    "reached": "0/18"
+   },
+   "putw": {
+    "reached": "24/26"
+   },
+   "flush": {
+    "reached": "21/24"
+   },
+   "cp8c": {
+    "reached": "22/47"
+   },
+   "put_name": {
+    "reached": "52/65"
+   },
+   "read_entry_hdr": {
+    "reached": "32/34"
+   },
+   "ldrsym": {
+    "reached": "38/50"
+   },
+   "lookup_name": {
+    "reached": "77/78"
+   },
+   "enter": {
+    "reached": "37/40"
+   },
+   "symreloc": {
+    "reached": "28/29"
+   },
+   "put_sym": {
+    "reached": "37/39"
+   },
+   "warn_sym_redef": {
+    "reached": "63/79"
+   },
+   "table16_entry": {
+    "reached": "11/65"
+   },
+   "next_entry": {
+    "reached": "25/36"
+   },
+   "index16": {
+    "reached": "13/19"
+   },
+   "ensure_buf": {
+    "reached": "24/30"
+   },
+   "grow_rlbuf": {
+    "reached": "22/32"
+   },
+   "limit_msg": {
+    "reached": "0/9"
+   },
+   "grow_heap": {
+    "reached": "13/15"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

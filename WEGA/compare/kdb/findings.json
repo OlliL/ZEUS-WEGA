@@ -25,5 +25,16 @@
     "S-QUIRK"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 198,
+  "of": 268,
+  "functions": {
+   "main": {
+    "reached": "198/268"
+   }
+  },
+  "reason": "lseek and write on /dev/kmem that fail, a flag that does not stick (B2a)."
  }
 }

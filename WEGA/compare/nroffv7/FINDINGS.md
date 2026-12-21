@@ -59,3 +59,91 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | done | longret of the system in place of longjmp |
 | done1 | longret of the system in place of longjmp |
 | ptinit | the file of the terminal is an s.out |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 8065 of 8782 instructions of the own code (92 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| alloc | 25/27 |  |
+| atoi0 | 150/153 |  |
+| atoi1 | 143/149 |  |
+| callex | 0/2 |  |
+| callsp | 11/13 |  |
+| caseab | 5/6 |  |
+| casead | 26/34 |  |
+| casebp | 25/26 |  |
+| casede | 50/54 |  |
+| caseev | 72/76 |  |
+| casefl | 0/3 |  |
+| casefz | 0/1 |  |
+| caseht | 0/9 |  |
+| casehw | 43/44 |  |
+| caseie | 6/11 |  |
+| caseli | 17/19 |  |
+| casemk | 24/27 |  |
+| casene | 22/23 |  |
+| casepc | 0/4 |  |
+| casepi | 43/51 |  |
+| casepl | 17/19 |  |
+| casepm | 0/84 |  |
+| caserd | 10/27 |  |
+| casert | 24/28 |  |
+| caseso | 54/67 |  |
+| casesp | 40/48 |  |
+| casesv | 17/18 |  |
+| casetl | 108/121 |  |
+| casetm | 32/38 |  |
+| caseul | 26/32 |  |
+| casewh | 39/42 |  |
+| catch | 0/3 |  |
+| ckph | 13/15 |  |
+| cmpstr | 113/117 |  |
+| collect | 97/106 |  |
+| digram | 72/79 |  |
+| done | 52/61 |  |
+| done1 | 11/24 |  |
+| done2 | 7/10 |  |
+| done3 | 25/27 |  |
+| eatblk | 24/26 |  |
+| edone | 10/12 |  |
+| exword | 56/66 |  |
+| ffree | 16/26 |  |
+| findr | 38/50 |  |
+| finds | 89/95 |  |
+| flushi | 21/22 |  |
+| flusho | 53/69 |  |
+| fpecatch | 0/6 |  |
+| getch | 227/250 |  |
+| getlg | 0/5 |  |
+| gettch | 39/42 |  |
+| getword | 107/125 |  |
+| incoff | 29/33 |  |
+| init1 | 33/39 |  |
+| init2 | 61/73 |  |
+| kcatch | 0/6 |  |
+| kvt | 0/38 |  |
+| main | 232/269 |  |
+| newline | 152/181 |  |
+| nofill | 61/64 |  |
+| plot | 61/63 |  |
+| popf | 49/65 |  |
+| popi | 32/34 |  |
+| ptout1 | 157/159 |  |
+| pushi | 50/52 |  |
+| roman | 18/24 |  |
+| setbrk | 15/20 |  |
+| setline | 78/117 |  |
+| setn | 134/145 |  |
+| setov | 120/165 |  |
+| setstr | 37/39 |  |
+| setvline | 87/93 |  |
+| setwd | 64/76 |  |
+| storeline | 38/51 |  |
+| suffix | 95/99 |  |
+| tbreak | 194/208 |  |
+| text | 115/116 |  |
+| wbf | 56/60 |  |
+| width | 52/53 |  |
+| wrc | 11/13 |  |

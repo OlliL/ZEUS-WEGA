@@ -717,5 +717,100 @@
    "kind": "proven",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 2374,
+  "of": 3017,
+  "functions": {
+   "malloc": {
+    "reached": "9/10"
+   },
+   "main": {
+    "reached": "113/117"
+   },
+   "dodeltbl": {
+    "reached": "111/117"
+   },
+   "scanspec": {
+    "reached": "531/595"
+   },
+   "deltblchk": {
+    "reached": "77/81"
+   },
+   "getadel": {
+    "reached": "18/20"
+   },
+   "read_mod": {
+    "reached": "81/86"
+   },
+   "getbody": {
+    "reached": "38/41"
+   },
+   "putmr": {
+    "reached": "14/19"
+   },
+   "printflags": {
+    "reached": "74/86"
+   },
+   "del_ab": {
+    "reached": "96/101"
+   },
+   "finduser": {
+    "reached": "0/53"
+   },
+   "permiss": {
+    "reached": "0/46"
+   },
+   "ck_lock": {
+    "reached": "0/33"
+   },
+   "logname": {
+    "reached": "0/16"
+   },
+   "date_ab": {
+    "reached": "127/136"
+   },
+   "mosize": {
+    "reached": "15/17"
+   },
+   "g2": {
+    "reached": "31/34"
+   },
+   "readmod": {
+    "reached": "0/109"
+   },
+   "addq": {
+    "reached": "52/62"
+   },
+   "remq": {
+    "reached": "32/35"
+   },
+   "setkeep": {
+    "reached": "17/30"
+   },
+   "chkix": {
+    "reached": "0/73"
+   },
+   "sinit": {
+    "reached": "77/83"
+   },
+   "fmterr": {
+    "reached": "11/14"
+   },
+   "putline": {
+    "reached": "9/60"
+   },
+   "flushline": {
+    "reached": "0/85"
+   },
+   "xrm": {
+    "reached": "8/10"
+   },
+   "auxf": {
+    "reached": "26/41"
+   }
+  },
+  "reason": "Functions of the shared SCCS modules (comobj.a) it never calls; fork that fails (B2b)."
  }
 }

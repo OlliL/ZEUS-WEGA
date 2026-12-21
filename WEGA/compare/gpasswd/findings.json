@@ -85,5 +85,19 @@
    ]
   }
  },
- "note": "bss: buf[512] (the argument of notify), a word between lk and gr, line[512] behind pwbuf: their names are guesses, not used by the code."
+ "note": "bss: buf[512] (the argument of notify), a word between lk and gr, line[512] behind pwbuf: their names are guesses, not used by the code.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 398,
+  "of": 425,
+  "functions": {
+   "main": {
+    "reached": "357/379"
+   },
+   "notify": {
+    "reached": "24/29"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

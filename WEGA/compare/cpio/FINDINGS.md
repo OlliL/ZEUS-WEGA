@@ -37,3 +37,30 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | postml | fprintf(stderr, ...) in place of err(...) |
 | chgreel | fprintf(stderr, ...) in place of err(...) |
 | cd | fprintf(stderr, ...) in place of err(...) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1383 of 1812 instructions of the own code (76 %). postml (the links of -l across file systems), chgreel (the change of a reel: a tape, increment 176), gmatch of character classes in patterns.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| bread | 38/42 |  |
+| bwrite | 38/42 |  |
+| cd | 80/93 |  |
+| chartobin | 44/56 |  |
+| chgreel | 22/67 |  |
+| ckname | 22/54 |  |
+| gethdr | 62/64 |  |
+| getname | 97/115 |  |
+| gmatch | 43/75 |  |
+| main | 483/558 |  |
+| makdir | 28/32 |  |
+| mklong | 14/20 |  |
+| nmatch | 29/37 |  |
+| openout | 117/152 |  |
+| pentry | 52/56 |  |
+| postml | 0/127 |  |
+| pwd | 20/22 |  |
+| readhdr | 37/38 |  |
+| usage | 7/8 |  |
+| writehdr | 34/38 |  |

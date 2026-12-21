@@ -133,5 +133,43 @@
    "status": "exact",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1197,
+  "of": 1407,
+  "functions": {
+   "main": {
+    "reached": "117/119"
+   },
+   "setopt": {
+    "reached": "118/119"
+   },
+   "bsopt": {
+    "reached": "219/228"
+   },
+   "pr2": {
+    "reached": "42/53"
+   },
+   "banner": {
+    "reached": "464/526"
+   },
+   "dostty": {
+    "reached": "86/97"
+   },
+   "sitefile": {
+    "reached": "116/130"
+   },
+   "quit": {
+    "reached": "0/14"
+   },
+   "backsp": {
+    "reached": "0/43"
+   },
+   "restart": {
+    "reached": "0/43"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

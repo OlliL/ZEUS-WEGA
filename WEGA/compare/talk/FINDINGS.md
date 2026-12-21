@@ -29,3 +29,14 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|
 | main | character by character in place of lines |
 | eof | the mode of the terminal back |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 243 of 306 instructions of the own code (79 %). timout and ex: the other user does not answer (a second terminal, increment 176), the end by a signal.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| eof | 8/9 |  |
+| ex | 0/35 |  |
+| main | 217/239 |  |
+| timout | 0/5 |  |

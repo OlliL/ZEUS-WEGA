@@ -207,5 +207,34 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 461,
+  "of": 532,
+  "functions": {
+   "rdword": {
+    "reached": "0/9"
+   },
+   "error": {
+    "reached": "11/14"
+   },
+   "gettype": {
+    "reached": "37/54"
+   },
+   "getsegs": {
+    "reached": "67/81"
+   },
+   "check": {
+    "reached": "11/19"
+   },
+   "getblk": {
+    "reached": "45/51"
+   },
+   "main": {
+    "reached": "98/112"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

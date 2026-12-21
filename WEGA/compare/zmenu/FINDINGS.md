@@ -15,3 +15,16 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x002a | the names of every function and global are those of the symbol table the original keeps (cut to 8 characters); the getenv results of ZMINTIGN, ZMSHELL and the YES flags are copied without a test for NULL (strcpy from address 0, an empty string there); forward declarations `char *getenv(), *getlogin();` without ctime (ctime returns int by default, the same code): every external name takes a label number of ccv0, and only one name fewer in front of main gives the labels of the original, whose slots in the table of -H put the globals of the module in the order of the original symbol table (2026-12-09; the same in zmprint and zmenu). |
 | whelp | 0x0a32 | after x the help file is not closed (return 1 without fclose) |
 | vheader | 0x0fe2 | reads ap[2] unset (strncpy of 2 characters) for the hour of ZMTIME=AMPM: under SHIPPED ap[2] = 0; its printw with two and more arguments needs the shipped libcurses with _sprintw fixed (KNOWLEDGE.md, shipped quirks) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1577 of 1696 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| getmen | 117/121 |  |
+| main | 610/643 |  |
+| menopn | 77/91 |  |
+| vheader | 319/356 |  |
+| vload | 95/99 |  |
+| whelp | 227/254 |  |

@@ -92,7 +92,7 @@ step: plz -L -c m.p
 == cpp-E
 # -E: cpp only (the defines go to cpp)
 -- m.p
-#define N 5
+\043define N 5
 m MODULE
 CONSTANT
   K := N

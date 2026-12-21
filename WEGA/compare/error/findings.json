@@ -656,5 +656,82 @@
     "0x20ae"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 2913,
+  "of": 3274,
+  "functions": {
+   "getignored": {
+    "reached": "94/101"
+   },
+   "search_ignore": {
+    "reached": "39/41"
+   },
+   "discardit": {
+    "reached": "69/75"
+   },
+   "erroradd": {
+    "reached": "75/78"
+   },
+   "onelong": {
+    "reached": "75/77"
+   },
+   "ri": {
+    "reached": "0/48"
+   },
+   "main": {
+    "reached": "247/269"
+   },
+   "errorsort": {
+    "reached": "47/49"
+   },
+   "piptr": {
+    "reached": "11/29"
+   },
+   "pi": {
+    "reached": "381/501"
+   },
+   "error": {
+    "reached": "0/22"
+   },
+   "Calloc": {
+    "reached": "11/15"
+   },
+   "position": {
+    "reached": "0/17"
+   },
+   "lastchar": {
+    "reached": "14/15"
+   },
+   "next_lastchar": {
+    "reached": "14/15"
+   },
+   "qpersperdexplode": {
+    "reached": "0/58"
+   },
+   "wordvbuild": {
+    "reached": "85/87"
+   },
+   "touchfiles": {
+    "reached": "265/268"
+   },
+   "oktotouch": {
+    "reached": "75/76"
+   },
+   "edit": {
+    "reached": "25/35"
+   },
+   "text": {
+    "reached": "37/39"
+   },
+   "onintr": {
+    "reached": "13/14"
+   },
+   "errorprint": {
+    "reached": "38/47"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

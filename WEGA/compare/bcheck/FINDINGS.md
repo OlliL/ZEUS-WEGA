@@ -18,3 +18,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | chkindex | 0x07fa | `long n` in an inner block around the two countbits statements (no return in it): the return temporary lies behind the autos of the block of the return (v1, OLD_D53), the frame of the original ends at n (76, ours 78 with n at function level; 2026-12-08). |
 | chkfree | 0x0f24 | the data record free list: "Fix data record free list ? yes" clears idxtmp (the map of the index nodes), not dattmp (a bug of the original) |
 | tstbit | 0x135a | odd form: the bit of n & ~0xfff8 (the long mask with the high word 0xffff): the original has no ldk r2,#0 behind the ldl of n (setbit and clrbit, n & 7, have it: the and of the high word with 0, popt ldk). The and of the high word with 0xffff is left out. Tried without change: (int)(n & 7), (int)n & 7, the mask inline, without the unused register old, ?: 1 : 0, n & 7L, (unsigned), (short), (char), 7 & n, ~(~0 << 3); n & 0xffff0007L, ~0xfff8L, ~(long)0xfff8, ~(unsigned)0xfff8 give it too (2026-12-08). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1454 of 1776 instructions of the own code (82 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| check | 140/146 |  |
+| chkdata | 98/105 |  |
+| chkdict | 223/261 |  |
+| chkfree | 138/158 |  |
+| chkifree | 135/155 |  |
+| chkindex | 157/192 |  |
+| chktree | 133/153 |  |
+| cisamerr | 0/117 |  |
+| delindex | 16/17 |  |
+| mkindex | 17/58 |  |
+| prtitem | 41/58 |  |

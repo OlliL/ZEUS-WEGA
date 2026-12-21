@@ -97,5 +97,28 @@
     "0x0042"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 445,
+  "of": 579,
+  "functions": {
+   "main": {
+    "reached": "113/117"
+   },
+   "execute": {
+    "reached": "181/246"
+   },
+   "cgotofn": {
+    "reached": "56/83"
+   },
+   "overflo": {
+    "reached": "0/6"
+   },
+   "cfail": {
+    "reached": "63/95"
+   }
+  },
+  "reason": "overflo (more than the table of states holds) and the failure paths of cgotofn and cfail for very many words."
  }
 }

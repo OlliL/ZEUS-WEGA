@@ -62,3 +62,35 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/text/neqn.d/size.c` | `32V usr/src/cmd/neqn/size.c` |  |
 | `src/cmd/text/neqn.d/sqrt.c` | `32V usr/src/cmd/neqn/sqrt.c` |  |
 | `src/cmd/text/neqn.d/text.c` | `32V usr/src/cmd/neqn/text.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3564 of 3817 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| bshiftb | 95/105 |  |
+| define | 36/40 |  |
+| eqn | 108/116 |  |
+| eqnexit | 3/5 |  |
+| fromto | 182/185 |  |
+| funny | 49/53 |  |
+| getstr | 73/79 |  |
+| globfont | 23/27 |  |
+| globsize | 36/39 |  |
+| gtc | 57/58 |  |
+| lookup | 62/65 |  |
+| main | 6/8 |  |
+| oalloc | 20/21 |  |
+| paren | 211/249 |  |
+| pbstr | 24/25 |  |
+| putout | 68/71 |  |
+| setfile | 76/81 |  |
+| setps | 10/11 |  |
+| shift2 | 136/147 |  |
+| size | 38/40 |  |
+| strsave | 18/22 |  |
+| text | 105/107 |  |
+| trans | 116/216 |  |
+| yylex | 138/153 |  |
+| yyparse | 415/435 |  |

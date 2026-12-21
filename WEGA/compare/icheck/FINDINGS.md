@@ -27,3 +27,16 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | pass1 | a FIFO is a known mode; another message |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 632 of 818 instructions of the own code (77 %). pass1 for indirect blocks (files larger than ten blocks on the image) and the errors of bread and bwrite on a device.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| alloc | 47/58 |  |
+| bread | 17/32 |  |
+| bwrite | 15/18 |  |
+| check | 194/202 |  |
+| makefree | 121/127 |  |
+| pass1 | 48/191 |  |

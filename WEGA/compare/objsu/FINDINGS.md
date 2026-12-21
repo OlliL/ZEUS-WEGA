@@ -18,3 +18,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | updhdr | 0x0622 | the name a guess; frame 2 (an unused word) |
 | updrel | 0x06a8 | the name a guess |
 | copy | 0x0780 | the name a guess |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 484 of 645 instructions of the own code (75 %). longsym and the branches for long symbol tables and relocation kinds of object kinds no tool of WEGA writes.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| copy | 30/37 |  |
+| longsym | 91/177 |  |
+| main | 43/56 |  |
+| objsu | 178/213 |  |
+| shortsym | 45/49 |  |
+| updhdr | 35/43 |  |
+| updrel | 62/70 |  |

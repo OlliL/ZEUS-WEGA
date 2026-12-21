@@ -40,7 +40,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 170 | [PLZ: /bin/as, /lib/as*, plz](170-plz.md) | done 2026-12-15 |
 | 171 | [Odd source forms: a missing compiler switch, not a bent source](171-odd-forms.md) | done 2026-12-17 |
 | 172 | [dc and ex: the PLZ order and the names the table lacks](172-dc-plz-order.md) | done 2026-12-19 (ex, ex2.13recover keep their data modules) |
-| 175 | [Completeness of all corpora, and the features the emulator still lacks](175-corpora-completeness.md) | open (in work) |
+| 175 | [Completeness of all corpora, and the features the emulator still lacks](175-corpora-completeness.md) | done 2026-12-21 |
+| 176 | [The devices the emulator still lacks](176-missing-devices.md) | open (filled during 175; the decision after it) |
 | 180 | [Release: WEGA 3.1 from the sources, disk images, floppies, boot in MAME](180-release.md) | open (190 and 191 merged into it) |
 | 195 | [The final structure: every source placed, the tree moved to ZEUS-WEGA](195-final-structure.md) | open (plan decided 2026-12-20) |
 | 200 | [ZEUS 3.21: the start, and the plan of its increments](200-zeus-321.md) | open (after 195) |

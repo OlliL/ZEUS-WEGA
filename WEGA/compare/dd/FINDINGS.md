@@ -30,3 +30,19 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|
 | main | files on tape, the state of a device; another text of the message on zero counts |
 | chkres | new function, no base; that "dd" is an array and no literal follows from the place in the data |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 545 of 676 instructions of the own code (81 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| ascii | 30/36 |  |
+| chkres | 11/22 |  |
+| ebcdic | 19/49 |  |
+| flsh | 21/25 |  |
+| ibm | 19/49 |  |
+| main | 322/360 |  |
+| number | 42/48 |  |
+| stats | 13/17 |  |
+| term | 5/7 |  |

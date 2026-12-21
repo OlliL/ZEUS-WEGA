@@ -1,0 +1,83 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1450,
+  "of": 1816,
+  "functions": {
+   "main": {
+    "reached": "715/786"
+   },
+   "compile": {
+    "reached": "92/102"
+   },
+   "gopass": {
+    "reached": "84/93"
+   },
+   "asspass": {
+    "reached": "114/130"
+   },
+   "load": {
+    "reached": "39/73"
+   },
+   "callsys": {
+    "reached": "79/117"
+   },
+   "doexec": {
+    "reached": "0/22"
+   },
+   "dexit": {
+    "reached": "18/20"
+   },
+   "idexit": {
+    "reached": "14/15"
+   },
+   "await": {
+    "reached": "0/36"
+   },
+   "testfile": {
+    "reached": "18/19"
+   },
+   "closeout": {
+    "reached": "0/26"
+   },
+   "nonempty": {
+    "reached": "0/15"
+   },
+   "cantopen": {
+    "reached": "0/7"
+   },
+   "alloc": {
+    "reached": "12/14"
+   },
+   "any": {
+    "reached": "0/16"
+   },
+   "nodup": {
+    "reached": "17/19"
+   },
+   "error": {
+    "reached": "9/16"
+   },
+   "error1": {
+    "reached": "8/10"
+   },
+   "error2": {
+    "reached": "8/10"
+   },
+   "fatal": {
+    "reached": "0/16"
+   },
+   "fatal1": {
+    "reached": "0/10"
+   },
+   "fatal2": {
+    "reached": "0/10"
+   },
+   "fatal3": {
+    "reached": "0/11"
+   }
+  },
+  "reason": "The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail."
+ }
+}

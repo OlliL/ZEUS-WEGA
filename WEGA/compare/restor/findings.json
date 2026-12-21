@@ -1,0 +1,86 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1330,
+  "of": 1812,
+  "functions": {
+   "main": {
+    "reached": "82/97"
+   },
+   "inBL": {
+    "reached": "20/21"
+   },
+   "usage": {
+    "reached": "10/11"
+   },
+   "doit": {
+    "reached": "385/568"
+   },
+   "pass1": {
+    "reached": "61/63"
+   },
+   "getfile": {
+    "reached": "69/77"
+   },
+   "readarchiv": {
+    "reached": "46/151"
+   },
+   "time_out": {
+    "reached": "0/5"
+   },
+   "writec": {
+    "reached": "12/17"
+   },
+   "search": {
+    "reached": "25/34"
+   },
+   "psearch": {
+    "reached": "32/40"
+   },
+   "direq": {
+    "reached": "15/22"
+   },
+   "dwrite": {
+    "reached": "43/49"
+   },
+   "dread": {
+    "reached": "73/78"
+   },
+   "itrunc": {
+    "reached": "41/57"
+   },
+   "tloop": {
+    "reached": "0/33"
+   },
+   "bfree": {
+    "reached": "13/31"
+   },
+   "balloc": {
+    "reached": "20/43"
+   },
+   "bmap": {
+    "reached": "86/93"
+   },
+   "ishead": {
+    "reached": "12/14"
+   },
+   "checksum": {
+    "reached": "15/20"
+   },
+   "xtrfile": {
+    "reached": "0/7"
+   },
+   "null": {
+    "reached": "0/1"
+   },
+   "skip": {
+    "reached": "0/5"
+   },
+   "done": {
+    "reached": "0/5"
+   }
+  },
+  "reason": "The tape (tloop, time_out, readarchiv on a device that ends; mt: increment 176), xtrfile, skip, null of the extraction to a tape, bfree and balloc of a full file system."
+ }
+}

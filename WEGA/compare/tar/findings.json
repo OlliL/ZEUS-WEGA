@@ -1,0 +1,86 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1804,
+  "of": 2265,
+  "functions": {
+   "main": {
+    "reached": "265/311"
+   },
+   "usage": {
+    "reached": "44/45"
+   },
+   "inBL": {
+    "reached": "28/33"
+   },
+   "dorep": {
+    "reached": "135/143"
+   },
+   "endarchiv": {
+    "reached": "11/14"
+   },
+   "gethead": {
+    "reached": "80/81"
+   },
+   "passarchiv": {
+    "reached": "57/81"
+   },
+   "putfile": {
+    "reached": "266/285"
+   },
+   "doxtract": {
+    "reached": "156/175"
+   },
+   "putempty": {
+    "reached": "16/19"
+   },
+   "checkdir": {
+    "reached": "36/46"
+   },
+   "onterm": {
+    "reached": "0/5"
+   },
+   "checksum": {
+    "reached": "23/27"
+   },
+   "dumpblock": {
+    "reached": "0/46"
+   },
+   "checkw": {
+    "reached": "53/55"
+   },
+   "response": {
+    "reached": "24/34"
+   },
+   "done": {
+    "reached": "6/8"
+   },
+   "prefix": {
+    "reached": "20/24"
+   },
+   "getwdir": {
+    "reached": "35/46"
+   },
+   "bsrch": {
+    "reached": "75/78"
+   },
+   "cmp": {
+    "reached": "41/44"
+   },
+   "readarchiv": {
+    "reached": "67/128"
+   },
+   "writearchiv": {
+    "reached": "36/119"
+   },
+   "backarchiv": {
+    "reached": "51/70"
+   },
+   "diskend": {
+    "reached": "51/120"
+   }
+  },
+  "reason": "The tape: dumpblock, readarchiv on a device and the blocking of a tape (mt, increment 176), onterm (a signal while it writes)."
+ }
+}

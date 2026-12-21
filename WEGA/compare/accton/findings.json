@@ -44,5 +44,16 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 56,
+  "of": 76,
+  "functions": {
+   "main": {
+    "reached": "56/76"
+   }
+  },
+  "reason": "The failures of acct(2) other than the permission (the file system full, a busy accounting)."
  }
 }

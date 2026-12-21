@@ -729,5 +729,97 @@
    "kind": "proven",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 2310,
+  "of": 2665,
+  "functions": {
+   "main": {
+    "reached": "136/141"
+   },
+   "malloc": {
+    "reached": "9/10"
+   },
+   "rmchg": {
+    "reached": "220/242"
+   },
+   "chksid": {
+    "reached": "20/24"
+   },
+   "dodelt": {
+    "reached": "155/160"
+   },
+   "getadel": {
+    "reached": "14/16"
+   },
+   "doixg": {
+    "reached": "70/72"
+   },
+   "del_ab": {
+    "reached": "96/101"
+   },
+   "do_file": {
+    "reached": "47/105"
+   },
+   "dohist": {
+    "reached": "81/86"
+   },
+   "getresp": {
+    "reached": "66/79"
+   },
+   "valmrs": {
+    "reached": "36/45"
+   },
+   "mrfixup": {
+    "reached": "71/74"
+   },
+   "stalloc": {
+    "reached": "16/18"
+   },
+   "flushto": {
+    "reached": "28/30"
+   },
+   "finduser": {
+    "reached": "32/53"
+   },
+   "permiss": {
+    "reached": "17/46"
+   },
+   "ck_lock": {
+    "reached": "0/33"
+   },
+   "pf_ab": {
+    "reached": "67/102"
+   },
+   "date_ab": {
+    "reached": "127/136"
+   },
+   "mosize": {
+    "reached": "15/17"
+   },
+   "g2": {
+    "reached": "31/34"
+   },
+   "sinit": {
+    "reached": "75/83"
+   },
+   "stats_ab": {
+    "reached": "40/43"
+   },
+   "fmterr": {
+    "reached": "11/14"
+   },
+   "getline": {
+    "reached": "49/60"
+   },
+   "flushline": {
+    "reached": "31/85"
+   },
+   "auxf": {
+    "reached": "35/41"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

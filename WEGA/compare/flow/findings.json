@@ -269,5 +269,58 @@
     "0x054a"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1241,
+  "of": 1328,
+  "functions": {
+   "main": {
+    "reached": "123/128"
+   },
+   "getargs": {
+    "reached": "115/123"
+   },
+   "readtrace": {
+    "reached": "112/121"
+   },
+   "gencalls": {
+    "reached": "27/29"
+   },
+   "gencalled": {
+    "reached": "103/110"
+   },
+   "genresides": {
+    "reached": "144/157"
+   },
+   "header": {
+    "reached": "51/53"
+   },
+   "entry": {
+    "reached": "30/32"
+   },
+   "mktrace": {
+    "reached": "182/192"
+   },
+   "newname": {
+    "reached": "37/40"
+   },
+   "fatal": {
+    "reached": "16/18"
+   },
+   "run": {
+    "reached": "49/61"
+   },
+   "tmpadd": {
+    "reached": "48/52"
+   },
+   "cleanup": {
+    "reached": "15/16"
+   },
+   "format": {
+    "reached": "75/82"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

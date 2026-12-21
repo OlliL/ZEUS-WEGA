@@ -982,5 +982,232 @@
    "status": "exact"
   }
  },
- "note": "byte-identical since 2026-11-14 (checkall), all 152 functions exact, compiler sccvc (host/OLDCC.md, \"The old scc of cas\"). Open, not for the bytes: jpr keeps its odd loop `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the natural `for (p = list; p; ...)` has 12 lines under OLD_D50/D51: the classic inversion at the step label must not be made; two limits of the inversion tried, both change other modules: OLDCC_LOG 2026-11-14); OLD_D45, D20S, D49, D50, D51 have one witness each (OLDCC.md, section 3, at each switch). The search for jpr: OLDCC_LOG \"cas jpr\", scripts host/recon/poptveto/README.md."
+ "note": "byte-identical since 2026-11-14 (checkall), all 152 functions exact, compiler sccvc (host/OLDCC.md, \"The old scc of cas\"). Open, not for the bytes: jpr keeps its odd loop `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the natural `for (p = list; p; ...)` has 12 lines under OLD_D50/D51: the classic inversion at the step label must not be made; two limits of the inversion tried, both change other modules: OLDCC_LOG 2026-11-14); OLD_D45, D20S, D49, D50, D51 have one witness each (OLDCC.md, section 3, at each switch). The search for jpr: OLDCC_LOG \"cas jpr\", scripts host/recon/poptveto/README.md.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 9410,
+  "of": 10627,
+  "functions": {
+   "start": {
+    "reached": "17/20"
+   },
+   "iputb": {
+    "reached": "12/16"
+   },
+   "sputb": {
+    "reached": "12/16"
+   },
+   "sgetb": {
+    "reached": "12/16"
+   },
+   "igetb": {
+    "reached": "12/16"
+   },
+   "sputnode": {
+    "reached": "17/22"
+   },
+   "sputexpr": {
+    "reached": "38/72"
+   },
+   "putins": {
+    "reached": "72/75"
+   },
+   "yylex": {
+    "reached": "724/790"
+   },
+   "ungetch": {
+    "reached": "10/14"
+   },
+   "main": {
+    "reached": "435/484"
+   },
+   "sigdone": {
+    "reached": "2/3"
+   },
+   "done": {
+    "reached": "24/26"
+   },
+   "mknode6": {
+    "reached": "28/31"
+   },
+   "mknode7": {
+    "reached": "24/27"
+   },
+   "mknode2": {
+    "reached": "29/89"
+   },
+   "mkstring": {
+    "reached": "64/77"
+   },
+   "yyerror": {
+    "reached": "44/45"
+   },
+   "yyparse": {
+    "reached": "1488/1593"
+   },
+   "casechk": {
+    "reached": "0/58"
+   },
+   "defsym": {
+    "reached": "211/217"
+   },
+   "symreloc": {
+    "reached": "89/95"
+   },
+   "stalloc": {
+    "reached": "33/37"
+   },
+   "italloc": {
+    "reached": "33/37"
+   },
+   "namalloc": {
+    "reached": "40/44"
+   },
+   "setsym": {
+    "reached": "38/39"
+   },
+   "setsec": {
+    "reached": "7/11"
+   },
+   "exprtype": {
+    "reached": "43/45"
+   },
+   "evalint": {
+    "reached": "28/32"
+   },
+   "exprreloc": {
+    "reached": "83/85"
+   },
+   "exprval": {
+    "reached": "144/162"
+   },
+   "opshort": {
+    "reached": "53/59"
+   },
+   "opseg": {
+    "reached": "45/51"
+   },
+   "opoff": {
+    "reached": "41/47"
+   },
+   "opxor": {
+    "reached": "40/53"
+   },
+   "opor": {
+    "reached": "40/53"
+   },
+   "opand": {
+    "reached": "40/53"
+   },
+   "opshr": {
+    "reached": "40/53"
+   },
+   "opshl": {
+    "reached": "39/52"
+   },
+   "opmul": {
+    "reached": "38/51"
+   },
+   "opdiv": {
+    "reached": "39/52"
+   },
+   "opsub": {
+    "reached": "94/192"
+   },
+   "opadd": {
+    "reached": "114/171"
+   },
+   "p2rep": {
+    "reached": "84/87"
+   },
+   "ohdrinit": {
+    "reached": "187/195"
+   },
+   "ohdrput": {
+    "reached": "21/33"
+   },
+   "symtype": {
+    "reached": "53/55"
+   },
+   "osymout": {
+    "reached": "133/137"
+   },
+   "stabout": {
+    "reached": "94/107"
+   },
+   "nlwrite": {
+    "reached": "45/49"
+   },
+   "ofinish": {
+    "reached": "53/71"
+   },
+   "genb": {
+    "reached": "57/61"
+   },
+   "genw": {
+    "reached": "46/50"
+   },
+   "genlop": {
+    "reached": "70/74"
+   },
+   "genwop": {
+    "reached": "60/63"
+   },
+   "seekout": {
+    "reached": "88/101"
+   },
+   "asmins": {
+    "reached": "113/131"
+   },
+   "asmword": {
+    "reached": "92/104"
+   },
+   "asmfield": {
+    "reached": "97/141"
+   },
+   "asmimm": {
+    "reached": "150/199"
+   },
+   "asmfix": {
+    "reached": "38/62"
+   },
+   "asmfix2": {
+    "reached": "47/51"
+   },
+   "asmrel": {
+    "reached": "83/88"
+   },
+   "putbits": {
+    "reached": "28/31"
+   },
+   "igetexpr": {
+    "reached": "62/118"
+   },
+   "sgetexpr": {
+    "reached": "0/118"
+   },
+   "getop": {
+    "reached": "47/54"
+   },
+   "sgetnode": {
+    "reached": "33/48"
+   },
+   "jpr": {
+    "reached": "100/101"
+   },
+   "newrec": {
+    "reached": "29/33"
+   },
+   "jdist": {
+    "reached": "127/128"
+   },
+   "copyfile": {
+    "reached": "29/37"
+   },
+   "lstrest": {
+    "reached": "12/23"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

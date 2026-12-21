@@ -69,3 +69,104 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | main | a message; setret; an int in place of a register |
 | done | longret of the system in place of longjmp |
 | done1 | longret of the system in place of longjmp |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 9558 of 10487 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| Mcp | 18/22 |  |
+| alloc | 21/23 |  |
+| atoi0 | 154/157 |  |
+| atoi1 | 161/167 |  |
+| callsp | 10/13 |  |
+| caseab | 4/5 |  |
+| casead | 20/29 |  |
+| caseaf | 58/60 |  |
+| casebd | 48/50 |  |
+| casebp | 36/37 |  |
+| caseco | 56/64 |  |
+| casede | 52/56 |  |
+| casedi | 85/92 |  |
+| caseev | 66/70 |  |
+| casehw | 44/54 |  |
+| caseie | 6/11 |  |
+| casemk | 31/34 |  |
+| casene | 22/23 |  |
+| casepi | 43/51 |  |
+| casepl | 26/37 |  |
+| casepm | 76/77 |  |
+| caserd | 10/28 |  |
+| casern | 45/51 |  |
+| casert | 34/37 |  |
+| caseso | 55/68 |  |
+| casesp | 49/57 |  |
+| casesv | 17/18 |  |
+| casetl | 148/161 |  |
+| casetm | 32/38 |  |
+| caseul | 34/40 |  |
+| caseunix | 81/86 |  |
+| casewh | 39/42 |  |
+| catch | 0/3 |  |
+| chget | 21/22 |  |
+| ckph | 11/13 |  |
+| cmpstr | 147/158 |  |
+| collect | 95/102 |  |
+| dilook | 33/41 |  |
+| done | 55/64 |  |
+| done1 | 20/33 |  |
+| done2 | 7/10 |  |
+| done3 | 26/28 |  |
+| dostop | 12/14 |  |
+| edone | 9/11 |  |
+| errbsa | 0/5 |  |
+| errcos | 0/5 |  |
+| ertoomp | 0/5 |  |
+| exword | 57/78 |  |
+| ferrex | 4/5 |  |
+| ffree | 13/19 |  |
+| findr | 23/35 |  |
+| finds | 120/140 |  |
+| flushi | 27/37 |  |
+| flusho | 55/71 |  |
+| fpecatch | 0/6 |  |
+| fprintf | 0/17 |  |
+| getblk | 51/54 |  |
+| getch | 281/301 |  |
+| gettch | 42/50 |  |
+| getword | 105/123 |  |
+| hseg | 69/76 |  |
+| init1 | 43/50 |  |
+| init2 | 79/93 |  |
+| kcatch | 0/6 |  |
+| kvt | 20/37 |  |
+| main | 271/395 |  |
+| move | 173/176 |  |
+| newline | 258/287 |  |
+| nofill | 62/65 |  |
+| plot | 61/63 |  |
+| popf | 50/66 |  |
+| popi | 39/41 |  |
+| printf | 0/17 |  |
+| ptout1 | 189/225 |  |
+| rbf | 35/36 |  |
+| roman | 18/24 |  |
+| setaf | 45/46 |  |
+| setbrk | 16/21 |  |
+| setfield | 296/302 |  |
+| setline | 80/119 |  |
+| setn | 145/161 |  |
+| setov | 123/168 |  |
+| setsignals | 21/30 |  |
+| setvline | 92/98 |  |
+| setwd | 155/177 |  |
+| sprintf | 0/34 |  |
+| storeline | 39/50 |  |
+| suffix | 104/112 |  |
+| tbreak | 245/257 |  |
+| text | 125/126 |  |
+| vowel | 21/25 |  |
+| wbf | 41/45 |  |
+| width | 50/51 |  |
+| wrc | 11/13 |  |

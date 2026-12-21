@@ -20,3 +20,49 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | div | the message and the return written out |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 5101 of 5950 instructions of the own code (86 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| add | 207/227 |  |
+| add0 | 70/76 |  |
+| bigot | 143/225 |  |
+| chsign | 138/152 |  |
+| command | 58/62 |  |
+| commnds | 1412/1576 |  |
+| cond | 65/67 |  |
+| copy | 43/59 |  |
+| div | 521/595 |  |
+| dscale | 90/98 |  |
+| exp | 98/150 |  |
+| garbage | 0/78 |  |
+| getdec | 98/113 |  |
+| getwd | 12/14 |  |
+| hexot | 68/73 |  |
+| init | 154/164 |  |
+| load | 65/69 |  |
+| log2 | 21/23 |  |
+| main | 4/6 |  |
+| more | 50/70 |  |
+| morehd | 29/39 |  |
+| mult | 214/236 |  |
+| nalloc | 23/25 |  |
+| oneot | 49/53 |  |
+| onintr | 8/16 |  |
+| ospace | 0/21 |  |
+| print | 298/322 |  |
+| putwd | 14/15 |  |
+| readc | 66/73 |  |
+| readin | 91/94 |  |
+| redef | 0/57 |  |
+| removc | 74/76 |  |
+| removr | 122/130 |  |
+| salloc | 31/40 |  |
+| salterwd | 24/25 |  |
+| scale | 44/46 |  |
+| seekc | 46/66 |  |
+| sqrt | 216/238 |  |
+| tenot | 165/211 |  |

@@ -26,3 +26,29 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | rm | 0x11cc | fprintf without stderr (the format as the FILE). |
 | addsuf | 0x120c | the original passes the parameter still in its argument register by a move to itself (`ld r7,r7`): ccv0z (v0 and OLD_D2Z, the compiler of Zilog; host/OLDCC.md, v0z). |
 | salloc | 0x1250 | done() without its argument (the exit status is what r7 holds). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1286 of 1509 instructions of the own code (85 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| addobj | 48/58 |  |
+| doload | 95/106 |  |
+| done | 10/12 |  |
+| dopfiles | 105/117 |  |
+| dosfiles | 28/33 |  |
+| dotfiles | 33/38 |  |
+| dozfiles | 49/59 |  |
+| error | 23/29 |  |
+| isup | 0/13 |  |
+| libname | 40/42 |  |
+| main | 266/301 |  |
+| mv | 0/30 |  |
+| onintr | 0/10 |  |
+| rm | 15/19 |  |
+| run | 80/102 |  |
+| salloc | 43/57 |  |
+| sfree | 0/17 |  |
+| sreset | 7/9 |  |
+| suffix | 59/72 |  |

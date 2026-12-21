@@ -269,5 +269,40 @@
    ],
    "note": "libc: fgets 0_3 (src/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10."
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 433,
+  "of": 551,
+  "functions": {
+   "main": {
+    "reached": "90/100"
+   },
+   "readctmp": {
+    "reached": "70/94"
+   },
+   "getnamc": {
+    "reached": "37/49"
+   },
+   "pnpsplit": {
+    "reached": "82/115"
+   },
+   "checkhol": {
+    "reached": "29/33"
+   },
+   "expand": {
+    "reached": "21/22"
+   },
+   "tmless": {
+    "reached": "13/21"
+   },
+   "tmsecs": {
+    "reached": "0/24"
+   },
+   "uidtonam": {
+    "reached": "35/37"
+   }
+  },
+  "reason": "tmsecs and the branches of readctmp and pnpsplit for sessions over holidays and prime time across midnight."
  }
 }

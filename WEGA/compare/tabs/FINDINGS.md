@@ -21,3 +21,16 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/tabs.c` | `sys3 usr/src/cmd/tabs.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 615 of 655 instructions of the own code (94 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| endup | 3/13 |  |
+| error | 16/19 |  |
+| filetab | 114/116 |  |
+| main | 72/89 |  |
+| scantab | 31/32 |  |
+| settabs | 154/161 |  |

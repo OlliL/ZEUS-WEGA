@@ -204,5 +204,37 @@
    ]
   }
  },
- "note": "byte-identical with ccv0 and libc-v1.a (07/82, pipe added). The bss order of the original is given by a block of the commons at the head of bc.y (the cpp pattern)."
+ "note": "byte-identical with ccv0 and libc-v1.a (07/82, pipe added). The bss order of the original is given by a block of the commons at the head of bc.y (the cpp pattern).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1105,
+  "of": 1412,
+  "functions": {
+   "yylex": {
+    "reached": "225/234"
+   },
+   "getch": {
+    "reached": "58/60"
+   },
+   "xbundle": {
+    "reached": "34/41"
+   },
+   "routput": {
+    "reached": "20/23"
+   },
+   "yyerror": {
+    "reached": "21/22"
+   },
+   "getout": {
+    "reached": "5/6"
+   },
+   "main": {
+    "reached": "63/72"
+   },
+   "yyparse": {
+    "reached": "542/817"
+   }
+  },
+  "reason": "yyparse states of the grammar that only syntax errors in rare places reach."
+ }
 }

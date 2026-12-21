@@ -362,5 +362,70 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1286,
+  "of": 1509,
+  "functions": {
+   "main": {
+    "reached": "266/301"
+   },
+   "onintr": {
+    "reached": "0/10"
+   },
+   "error": {
+    "reached": "23/29"
+   },
+   "done": {
+    "reached": "10/12"
+   },
+   "suffix": {
+    "reached": "59/72"
+   },
+   "isup": {
+    "reached": "0/13"
+   },
+   "dopfiles": {
+    "reached": "105/117"
+   },
+   "dosfiles": {
+    "reached": "28/33"
+   },
+   "dozfiles": {
+    "reached": "49/59"
+   },
+   "dotfiles": {
+    "reached": "33/38"
+   },
+   "doload": {
+    "reached": "95/106"
+   },
+   "addobj": {
+    "reached": "48/58"
+   },
+   "run": {
+    "reached": "80/102"
+   },
+   "libname": {
+    "reached": "40/42"
+   },
+   "mv": {
+    "reached": "0/30"
+   },
+   "rm": {
+    "reached": "15/19"
+   },
+   "salloc": {
+    "reached": "43/57"
+   },
+   "sfree": {
+    "reached": "0/17"
+   },
+   "sreset": {
+    "reached": "7/9"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

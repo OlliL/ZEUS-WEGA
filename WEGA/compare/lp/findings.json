@@ -116,5 +116,11 @@
    "status": "exact",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 0,
+  "of": 0,
+  "functions": {}
  }
 }

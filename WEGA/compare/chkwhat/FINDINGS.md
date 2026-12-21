@@ -14,3 +14,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | names guessed (errors, nfiles, progname, wflag, usage). The usage message is an initialised array usage[] (the original has it in the data, padded to an even length, in front of the string pool), not a literal. An argument starting with - is -w whatever its letter; with no argument at all **argv reads the null pointer (quirks table). |
 | dowhat | 0x00ba | the string after @[$] is read by for (c = getc(fp); c && ...; c = getc(fp)) (two getc: the original shares their halves); the loop does not stop at EOF and a character that breaks the pattern is not tested again (quirks table). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 139 of 147 instructions of the own code (95 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| dowhat | 103/109 |  |
+| main | 36/38 |  |

@@ -95,6 +95,11 @@ machine code. While that work goes on, we need to know, function by function, ho
 The head of the file says which compiler and which comparison were used, and at which commit it was measured. The
 statuses are written by `host/recon/findings.py`; the notes are written by hand.
 
+`coverage` (increment 175) says how much of the program's own code its corpus runs on the original: the instructions
+reached, the functions not run completely, and why the rest has no case (`reason` of the program, or of a function).
+`host/tools/corpuscov.py` measures, `host/tools/covnotes.py` takes the measurement in (the reasons are kept) and sets
+the reasons; a program without other findings has a `findings.json` with the coverage alone.
+
 **`FINDINGS.md`** is generated from `findings.json` (`host/recon/findings.py NAME`). Never edit it by hand.
 
 **`SYSIII.md`** compares the WEGA source with the System III source it comes from (and with the Plexus sources, a

@@ -1062,5 +1062,154 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 5637,
+  "of": 6245,
+  "functions": {
+   "access": {
+    "reached": "198/244"
+   },
+   "chkmap": {
+    "reached": "93/101"
+   },
+   "within": {
+    "reached": "14/16"
+   },
+   "command": {
+    "reached": "450/517"
+   },
+   "expr": {
+    "reached": "77/79"
+   },
+   "item": {
+    "reached": "319/347"
+   },
+   "convdig": {
+    "reached": "30/34"
+   },
+   "symchar": {
+    "reached": "25/28"
+   },
+   "varchk": {
+    "reached": "34/38"
+   },
+   "chkloc": {
+    "reached": "0/3"
+   },
+   "stfind": {
+    "reached": "75/76"
+   },
+   "frsize": {
+    "reached": "59/99"
+   },
+   "stkoff": {
+    "reached": "119/130"
+   },
+   "findroutine": {
+    "reached": "168/256"
+   },
+   "scanform": {
+    "reached": "94/103"
+   },
+   "exform": {
+    "reached": "295/298"
+   },
+   "unox": {
+    "reached": "43/51"
+   },
+   "inkdot": {
+    "reached": "19/21"
+   },
+   "nullfn": {
+    "reached": "0/1"
+   },
+   "readchar": {
+    "reached": "35/39"
+   },
+   "nextchar": {
+    "reached": "11/14"
+   },
+   "quotchar": {
+    "reached": "12/14"
+   },
+   "error": {
+    "reached": "8/10"
+   },
+   "fault": {
+    "reached": "0/11"
+   },
+   "main": {
+    "reached": "141/150"
+   },
+   "done": {
+    "reached": "3/4"
+   },
+   "printins": {
+    "reached": "54/56"
+   },
+   "align": {
+    "reached": "29/34"
+   },
+   "doprnt": {
+    "reached": "283/303"
+   },
+   "atoip": {
+    "reached": "38/44"
+   },
+   "printdate": {
+    "reached": "0/29"
+   },
+   "subpcs": {
+    "reached": "120/131"
+   },
+   "printtrace": {
+    "reached": "265/274"
+   },
+   "getreg": {
+    "reached": "49/51"
+   },
+   "runpcs": {
+    "reached": "128/145"
+   },
+   "setup": {
+    "reached": "81/84"
+   },
+   "doexec": {
+    "reached": "59/74"
+   },
+   "setbp": {
+    "reached": "53/59"
+   },
+   "bpwait": {
+    "reached": "54/62"
+   },
+   "setsym": {
+    "reached": "247/268"
+   },
+   "setcor": {
+    "reached": "135/137"
+   },
+   "create": {
+    "reached": "15/16"
+   },
+   "chgdmap": {
+    "reached": "87/141"
+   },
+   "valpr": {
+    "reached": "0/24"
+   },
+   "localsym": {
+    "reached": "0/4"
+   },
+   "nextsym": {
+    "reached": "0/1"
+   },
+   "symcopy": {
+    "reached": "35/41"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

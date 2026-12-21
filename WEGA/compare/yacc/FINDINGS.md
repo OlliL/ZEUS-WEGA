@@ -44,3 +44,39 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | cpyact | error by the types of its arguments (errorc, errori, errorii) |
 | gin | error by the types of its arguments (errori, errorii) |
 | stin | error by the types of its arguments (errori, errorii) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 5315 of 5962 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| apack | 67/109 |  |
+| callopt | 239/276 |  |
+| closure | 210/248 |  |
+| cpfir | 126/151 |  |
+| cpres | 64/74 |  |
+| cpyact | 499/591 |  |
+| cpycode | 128/180 |  |
+| cpyunion | 101/107 |  |
+| cstash | 21/24 |  |
+| defin | 96/134 |  |
+| errorc | 18/22 |  |
+| errori | 0/21 |  |
+| errorii | 20/22 |  |
+| flset | 58/60 |  |
+| gettok | 458/478 |  |
+| gin | 85/101 |  |
+| go2gen | 100/129 |  |
+| gtnm | 51/53 |  |
+| main | 23/25 |  |
+| nxti | 48/53 |  |
+| others | 247/261 |  |
+| prlook | 0/39 |  |
+| putitem | 35/47 |  |
+| setup | 642/702 |  |
+| skipcom | 83/87 |  |
+| stagen | 130/161 |  |
+| state | 223/229 |  |
+| stin | 122/155 |  |
+| writem | 70/72 |  |

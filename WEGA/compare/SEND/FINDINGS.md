@@ -21,3 +21,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | putrec | 0x0268 | the name a guess; the loop bound is n, the length passed to substr is count - i |
 | header | 0x02b2 | the name a guess |
 | getch | 0x0448 | a second module without an SCCS line (getch.c, the name a guess): `call` (not calr) from SEND.c, and its data (hbuf[4], nbuf[6], initialised) lies behind the strings of SEND.c; includes the tail at 0x0466 |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 323 of 327 instructions of the own code (99 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| getn | 23/27 |  |

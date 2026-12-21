@@ -448,5 +448,43 @@
    ]
   }
  },
- "note": "exact 2026-11-23 (phase B, source forms only, no compiler change): find.c of System III + the WEGA sccsid, chdir(strlen(Pathname)? Pathname: \"/\") in descend, the globals declared in the order of the bss of the original, and in scomp an unused label in front of the second if (a label no jump names: OLD_D3K forgets the parameter s there, so it gets its home at the entry, ld %0000(r15),r5, and is reloaded, cpb %0001(r15),#%2D). ccv0p with the stdio.h of the tree; libc-v7.a with the members of find added (popen, fgets 0_2, puts, sleep 0_2 with the ret_buf of 10 words, data 0_1, length 0_3). On the way, measured in a copy and refuted as compiler rules: a char parameter not kept at a jump (rmconv), a parameter in r5 (mk), the loops of d3klabel swapped (mklong), busy at the jump (10 functions of the passes), a byte register (none is taken in scomp)."
+ "note": "exact 2026-11-23 (phase B, source forms only, no compiler change): find.c of System III + the WEGA sccsid, chdir(strlen(Pathname)? Pathname: \"/\") in descend, the globals declared in the order of the bss of the original, and in scomp an unused label in front of the second if (a label no jump names: OLD_D3K forgets the parameter s there, so it gets its home at the entry, ld %0000(r15),r5, and is reloaded, cpb %0001(r15),#%2D). ccv0p with the stdio.h of the tree; libc-v7.a with the members of find added (popen, fgets 0_2, puts, sleep 0_2 with the ret_buf of 10 words, data 0_1, length 0_3). On the way, measured in a copy and refuted as compiler rules: a char parameter not kept at a jump (rmconv), a parameter in r5 (mk), the loops of d3klabel swapped (mklong), busy at the jump (10 functions of the passes), a byte register (none is taken in scomp).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1798,
+  "of": 1876,
+  "functions": {
+   "main": {
+    "reached": "139/150"
+   },
+   "e2": {
+    "reached": "25/29"
+   },
+   "ok": {
+    "reached": "60/64"
+   },
+   "mklong": {
+    "reached": "14/20"
+   },
+   "cpio": {
+    "reached": "188/200"
+   },
+   "doex": {
+    "reached": "62/64"
+   },
+   "getunum": {
+    "reached": "106/112"
+   },
+   "descend": {
+    "reached": "178/208"
+   },
+   "writehdr": {
+    "reached": "37/38"
+   },
+   "chgreel": {
+    "reached": "60/62"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

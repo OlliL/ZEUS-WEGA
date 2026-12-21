@@ -465,5 +465,73 @@
     "S-REG-SCRATCH"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1979,
+  "of": 2228,
+  "functions": {
+   "main": {
+    "reached": "527/646"
+   },
+   "catchsig": {
+    "reached": "0/3"
+   },
+   "delexit": {
+    "reached": "66/72"
+   },
+   "puttok": {
+    "reached": "45/49"
+   },
+   "pbstr": {
+    "reached": "25/26"
+   },
+   "install": {
+    "reached": "30/40"
+   },
+   "doundef": {
+    "reached": "29/35"
+   },
+   "copy": {
+    "reached": "24/29"
+   },
+   "dodef": {
+    "reached": "24/28"
+   },
+   "docq": {
+    "reached": "18/24"
+   },
+   "dodump": {
+    "reached": "25/41"
+   },
+   "doincl": {
+    "reached": "34/35"
+   },
+   "doif": {
+    "reached": "24/25"
+   },
+   "dodiv": {
+    "reached": "38/40"
+   },
+   "doundiv": {
+    "reached": "133/141"
+   },
+   "dodnl": {
+    "reached": "36/40"
+   },
+   "ctol": {
+    "reached": "38/39"
+   },
+   "max": {
+    "reached": "6/8"
+   },
+   "yylex": {
+    "reached": "68/72"
+   },
+   "yyparse": {
+    "reached": "256/302"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

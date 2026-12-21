@@ -1,0 +1,26 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 167,
+  "of": 268,
+  "functions": {
+   "main": {
+    "reached": "148/213"
+   },
+   "otoi": {
+    "reached": "0/33"
+   },
+   "narg": {
+    "reached": "5/6"
+   },
+   "barg": {
+    "reached": "8/9"
+   },
+   "earg": {
+    "reached": "6/7"
+   }
+  },
+  "reason": "The skips (otoi) are dead code: main wants exactly two file names, so argc > 3 never holds (B2a)."
+ }
+}

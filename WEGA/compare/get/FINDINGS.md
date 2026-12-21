@@ -56,3 +56,39 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | setkeep | the first element of the queue on its own |
 | chkix | the first element of the queue on its own |
 | xrm | Xcreate = Xiop = 0: the two names the other way round (every compiler stores such a chain from the right) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3617 of 3994 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| addq | 59/62 |  |
+| chkix | 42/73 |  |
+| date_ab | 135/136 |  |
+| del_ab | 96/101 |  |
+| dodelt | 128/160 |  |
+| doie | 37/41 |  |
+| doixg | 70/72 |  |
+| enter | 61/62 |  |
+| eqsid | 0/20 |  |
+| escdodelt | 0/1 |  |
+| flushline | 0/85 |  |
+| flushto | 28/30 |  |
+| fmterr | 11/14 |  |
+| gen_lfile | 271/294 |  |
+| get | 330/336 |  |
+| getadel | 14/16 |  |
+| getline | 49/60 |  |
+| getser | 126/127 |  |
+| idsubst | 165/177 |  |
+| main | 162/167 |  |
+| malloc | 9/10 |  |
+| newsid | 87/89 |  |
+| pf_ab | 66/102 |  |
+| putline | 9/60 |  |
+| readmod | 94/109 |  |
+| remq | 32/35 |  |
+| sinit | 77/83 |  |
+| stats_ab | 40/43 |  |
+| xrm | 0/10 |  |

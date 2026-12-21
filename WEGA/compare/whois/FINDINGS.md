@@ -31,3 +31,34 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | warning | 0x1178 | four parameters (the 4th unused); 's': the second argument is the message, 'S' and 'c': fprintf(stderr, third, second) |
 | gmatch | 0x11ce | the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; "Missing ]" goes to the standard output |
 | unlock | 0x1370 | the parameter is never used; intr and main call it without an argument |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1489 of 1668 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| any | 0/16 |  |
+| cpfile | 66/82 |  |
+| dirname | 37/40 |  |
+| error | 19/29 |  |
+| field | 48/51 |  |
+| find | 48/51 |  |
+| getline | 128/146 |  |
+| init | 87/91 |  |
+| intr | 0/22 |  |
+| lock | 38/48 |  |
+| lookup | 55/58 |  |
+| lower | 35/38 |  |
+| main | 96/107 |  |
+| modify | 150/160 |  |
+| mv | 15/21 |  |
+| newuser | 48/51 |  |
+| oldname | 42/45 |  |
+| rdline | 55/61 |  |
+| setfield | 70/73 |  |
+| setstr | 40/43 |  |
+| unlock | 24/30 |  |
+| update | 107/121 |  |
+| warning | 25/27 |  |
+| which | 35/36 |  |

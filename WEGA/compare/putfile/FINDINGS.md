@@ -27,3 +27,12 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | main | no test for a directory (added by Zilog 15dec83) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 270 of 282 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 270/277 |  |
+| time_out | 0/5 |  |

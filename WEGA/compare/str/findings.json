@@ -347,5 +347,70 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 964,
+  "of": 1152,
+  "functions": {
+   "isopen": {
+    "reached": "0/32"
+   },
+   "fatal": {
+    "reached": "10/12"
+   },
+   "quit": {
+    "reached": "22/23"
+   },
+   "main": {
+    "reached": "146/152"
+   },
+   "init": {
+    "reached": "55/58"
+   },
+   "runedit": {
+    "reached": "0/34"
+   },
+   "report": {
+    "reached": "71/72"
+   },
+   "neweditor": {
+    "reached": "24/27"
+   },
+   "options": {
+    "reached": "45/47"
+   },
+   "file": {
+    "reached": "42/48"
+   },
+   "getseq": {
+    "reached": "63/69"
+   },
+   "summary": {
+    "reached": "33/36"
+   },
+   "fmttime": {
+    "reached": "54/67"
+   },
+   "edit": {
+    "reached": "8/20"
+   },
+   "getdate": {
+    "reached": "19/22"
+   },
+   "copyline": {
+    "reached": "0/19"
+   },
+   "listing": {
+    "reached": "0/29"
+   },
+   "invalid": {
+    "reached": "48/56"
+   },
+   "getfield": {
+    "reached": "74/79"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

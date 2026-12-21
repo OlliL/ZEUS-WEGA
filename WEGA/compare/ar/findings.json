@@ -183,5 +183,76 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 962,
+  "of": 1149,
+  "functions": {
+   "main": {
+    "reached": "119/130"
+   },
+   "rcmd": {
+    "reached": "46/52"
+   },
+   "dcmd": {
+    "reached": "26/27"
+   },
+   "xcmd": {
+    "reached": "50/52"
+   },
+   "pcmd": {
+    "reached": "29/30"
+   },
+   "mcmd": {
+    "reached": "6/50"
+   },
+   "tcmd": {
+    "reached": "28/29"
+   },
+   "init": {
+    "reached": "24/31"
+   },
+   "getqf": {
+    "reached": "50/59"
+   },
+   "usage": {
+    "reached": "7/8"
+   },
+   "noar": {
+    "reached": "7/8"
+   },
+   "sigdone": {
+    "reached": "2/3"
+   },
+   "done": {
+    "reached": "12/18"
+   },
+   "install": {
+    "reached": "65/104"
+   },
+   "stats": {
+    "reached": "17/21"
+   },
+   "copyfil": {
+    "reached": "56/60"
+   },
+   "getdir": {
+    "reached": "24/28"
+   },
+   "bamatch": {
+    "reached": "11/44"
+   },
+   "phserr": {
+    "reached": "0/6"
+   },
+   "trim": {
+    "reached": "27/28"
+   },
+   "wrerr": {
+    "reached": "0/5"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

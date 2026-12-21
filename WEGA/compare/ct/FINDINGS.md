@@ -22,3 +22,14 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | main | setret of the system in place of setjmp |
 | gdev | a longer buffer |
 | disconnect | longret of the system in place of longjmp |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 597 of 663 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| disconnect | 3/4 |  |
+| error | 4/5 |  |
+| getarg | 27/28 |  |
+| main | 451/514 |  |

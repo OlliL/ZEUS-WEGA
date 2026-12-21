@@ -59,5 +59,22 @@
     "0x0042"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 63,
+  "of": 82,
+  "functions": {
+   "main": {
+    "reached": "35/44"
+   },
+   "puid": {
+    "reached": "14/19"
+   },
+   "pgid": {
+    "reached": "14/19"
+   }
+  },
+  "reason": "puid and pgid for an id without a name in passwd or group (the machine of the cases always has the names)."
  }
 }

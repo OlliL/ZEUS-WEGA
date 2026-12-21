@@ -43,7 +43,7 @@ step: /usr/bin/lint a.c
 == library
 # the library llib-lc: printf with a wrong type, a library function's value ignored
 -- a.c
-#include <stdio.h>
+\043include <stdio.h>
 main() { char *p; p = (char *)malloc(4); fopen("x", "r"); strlen(3); return 0; }
 -- case
 step: /usr/bin/lint a.c

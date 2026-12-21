@@ -144,8 +144,8 @@ step: cref -o nosuch a.c
 == preprocessor
 # src: # lines (include, define), strings, character constants and comments
 -- a.c
-#include <stdio.h>
-#define MAX 10
+\043include <stdio.h>
+\043define MAX 10
 /* comment with words */
 char *s = "string with words";
 int c = 'q';

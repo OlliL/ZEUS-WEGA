@@ -39,3 +39,57 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | getsval | the format with a long |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 4683 of 5294 instructions of the own code (88 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| ALLOC | 11/14 |  |
+| PUTS | 0/4 |  |
+| add | 29/30 |  |
+| arith | 63/67 |  |
+| assign | 67/72 |  |
+| boolop | 79/85 |  |
+| cclenter | 58/60 |  |
+| cfoll | 53/57 |  |
+| cgotofn | 586/601 |  |
+| checkval | 16/23 |  |
+| error | 31/33 |  |
+| execute | 79/83 |  |
+| first | 57/64 |  |
+| fldbld | 161/188 |  |
+| fncn | 58/62 |  |
+| format | 160/164 |  |
+| freesymtab | 7/51 |  |
+| freetr | 51/57 |  |
+| getfval | 22/27 |  |
+| gettemp | 31/34 |  |
+| isnumber | 117/131 |  |
+| jump | 26/30 |  |
+| logit | 10/88 |  |
+| main | 129/145 |  |
+| makesymtab | 18/21 |  |
+| matchop | 39/42 |  |
+| msgfiles | 0/100 |  |
+| nullproc | 0/5 |  |
+| overflo | 0/4 |  |
+| penter | 47/53 |  |
+| print | 62/66 |  |
+| program | 80/83 |  |
+| ptoken | 0/23 |  |
+| recbld | 40/44 |  |
+| relop | 75/82 |  |
+| setfval | 16/19 |  |
+| setsymtab | 46/50 |  |
+| split | 123/126 |  |
+| stat1 | 0/10 |  |
+| tokname | 0/14 |  |
+| tostring | 18/22 |  |
+| yyback | 0/17 |  |
+| yyinput | 0/4 |  |
+| yylex | 307/318 |  |
+| yylook | 168/245 |  |
+| yyoutput | 0/21 |  |
+| yyunput | 0/12 |  |

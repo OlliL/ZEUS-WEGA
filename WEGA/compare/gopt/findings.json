@@ -5643,5 +5643,532 @@
    "file": "quads2.c"
   }
  },
- "status_note": "exact: /lib/gopt is byte-identical with the original (src/cmd/cc/gopt, make; checkall); the notes say what is odd in the source"
+ "status_note": "exact: /lib/gopt is byte-identical with the original (src/cmd/cc/gopt, make; checkall); the notes say what is odd in the source",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 12585,
+  "of": 15266,
+  "functions": {
+   "vnumber": {
+    "reached": "329/417"
+   },
+   "dotree": {
+    "reached": "30/43"
+   },
+   "dotree2": {
+    "reached": "55/58"
+   },
+   "pr": {
+    "reached": "0/78"
+   },
+   "updateopnd": {
+    "reached": "32/69"
+   },
+   "ebbfix": {
+    "reached": "138/146"
+   },
+   "exprfind": {
+    "reached": "139/148"
+   },
+   "constfold": {
+    "reached": "452/455"
+   },
+   "clear": {
+    "reached": "154/156"
+   },
+   "canopt": {
+    "reached": "6/8"
+   },
+   "ebbcall": {
+    "reached": "47/49"
+   },
+   "checkuse": {
+    "reached": "16/18"
+   },
+   "addquad": {
+    "reached": "129/138"
+   },
+   "inuse": {
+    "reached": "3/5"
+   },
+   "addstore": {
+    "reached": "64/68"
+   },
+   "ebbclean": {
+    "reached": "8/17"
+   },
+   "delquad": {
+    "reached": "33/37"
+   },
+   "srchdflist": {
+    "reached": "20/21"
+   },
+   "map": {
+    "reached": "123/145"
+   },
+   "clrsymflag": {
+    "reached": "93/101"
+   },
+   "clropt": {
+    "reached": "112/131"
+   },
+   "setopt": {
+    "reached": "133/150"
+   },
+   "prquads": {
+    "reached": "0/12"
+   },
+   "addlpdef": {
+    "reached": "0/2"
+   },
+   "prquad": {
+    "reached": "0/50"
+   },
+   "propnd": {
+    "reached": "0/46"
+   },
+   "isglobal": {
+    "reached": "0/37"
+   },
+   "prstats": {
+    "reached": "0/10"
+   },
+   "rdsym": {
+    "reached": "37/47"
+   },
+   "findlpdefs": {
+    "reached": "37/58"
+   },
+   "readsyms": {
+    "reached": "62/101"
+   },
+   "liveonexit": {
+    "reached": "2/48"
+   },
+   "readtab": {
+    "reached": "18/42"
+   },
+   "readnums": {
+    "reached": "22/30"
+   },
+   "findsubdtree": {
+    "reached": "23/30"
+   },
+   "isdefined": {
+    "reached": "114/164"
+   },
+   "prtags": {
+    "reached": "0/24"
+   },
+   "tagfind": {
+    "reached": "79/88"
+   },
+   "mapn": {
+    "reached": "12/15"
+   },
+   "mapsym": {
+    "reached": "11/15"
+   },
+   "mapnm": {
+    "reached": "21/26"
+   },
+   "nlcheck": {
+    "reached": "22/24"
+   },
+   "domuse": {
+    "reached": "29/98"
+   },
+   "marklpinv": {
+    "reached": "51/55"
+   },
+   "chkbscindvar": {
+    "reached": "42/51"
+   },
+   "rdin2": {
+    "reached": "67/76"
+   },
+   "uerror": {
+    "reached": "0/9"
+   },
+   "samebetalpdef": {
+    "reached": "0/9"
+   },
+   "cerror": {
+    "reached": "18/24"
+   },
+   "qparvbetalpdef": {
+    "reached": "6/14"
+   },
+   "tcheck": {
+    "reached": "0/22"
+   },
+   "tfree1": {
+    "reached": "8/11"
+   },
+   "tprint": {
+    "reached": "0/42"
+   },
+   "bsize": {
+    "reached": "0/28"
+   },
+   "argsize": {
+    "reached": "0/32"
+   },
+   "insrtdomnode": {
+    "reached": "0/2"
+   },
+   "tbytes": {
+    "reached": "0/22"
+   },
+   "dexit": {
+    "reached": "6/8"
+   },
+   "updatelooplist": {
+    "reached": "0/9"
+   },
+   "ispow2": {
+    "reached": "20/26"
+   },
+   "nncon": {
+    "reached": "0/15"
+   },
+   "addpreheader": {
+    "reached": "112/114"
+   },
+   "tabfree": {
+    "reached": "41/76"
+   },
+   "tabavail": {
+    "reached": "19/21"
+   },
+   "writeil": {
+    "reached": "292/298"
+   },
+   "orderbl": {
+    "reached": "47/49"
+   },
+   "proceslp": {
+    "reached": "115/120"
+   },
+   "loopopt": {
+    "reached": "51/92"
+   },
+   "mktree": {
+    "reached": "89/93"
+   },
+   "ceval": {
+    "reached": "73/78"
+   },
+   "qmove": {
+    "reached": "15/20"
+   },
+   "insrtstmpmove": {
+    "reached": "111/116"
+   },
+   "needustar": {
+    "reached": "36/39"
+   },
+   "indupdate": {
+    "reached": "103/109"
+   },
+   "insrtlpdef": {
+    "reached": "29/41"
+   },
+   "deltmplpdefs": {
+    "reached": "117/124"
+   },
+   "chklpdefs": {
+    "reached": "120/128"
+   },
+   "prtcounts": {
+    "reached": "0/25"
+   },
+   "setposition": {
+    "reached": "173/200"
+   },
+   "symflags": {
+    "reached": "6/8"
+   },
+   "aliasm": {
+    "reached": "15/18"
+   },
+   "assignreg": {
+    "reached": "171/173"
+   },
+   "ind": {
+    "reached": "0/32"
+   },
+   "include": {
+    "reached": "0/39"
+   },
+   "clrbit": {
+    "reached": "22/28"
+   },
+   "setbit": {
+    "reached": "21/27"
+   },
+   "testbit": {
+    "reached": "23/29"
+   },
+   "pralias": {
+    "reached": "0/36"
+   },
+   "prmat": {
+    "reached": "0/32"
+   },
+   "degrees": {
+    "reached": "0/26"
+   },
+   "mergevectors": {
+    "reached": "0/62"
+   },
+   "updatevector": {
+    "reached": "0/5"
+   },
+   "fndcall": {
+    "reached": "28/51"
+   },
+   "setedges": {
+    "reached": "42/73"
+   },
+   "fndparm": {
+    "reached": "45/49"
+   },
+   "colorgraph": {
+    "reached": "115/125"
+   },
+   "restoredges": {
+    "reached": "27/36"
+   },
+   "pickcolor": {
+    "reached": "64/67"
+   },
+   "findnode": {
+    "reached": "12/16"
+   },
+   "almap": {
+    "reached": "4/8"
+   },
+   "rmnode": {
+    "reached": "53/70"
+   },
+   "savecolors": {
+    "reached": "93/108"
+   },
+   "addaffect": {
+    "reached": "97/114"
+   },
+   "addreg": {
+    "reached": "60/68"
+   },
+   "addrestore": {
+    "reached": "44/48"
+   },
+   "addsave": {
+    "reached": "33/41"
+   },
+   "initaffect": {
+    "reached": "19/20"
+   },
+   "addsavequads": {
+    "reached": "101/110"
+   },
+   "rmrestorequad": {
+    "reached": "20/22"
+   },
+   "alret": {
+    "reached": "28/33"
+   },
+   "chkallist": {
+    "reached": "60/64"
+   },
+   "initallist": {
+    "reached": "4/7"
+   },
+   "propagate": {
+    "reached": "42/46"
+   },
+   "addallist": {
+    "reached": "37/44"
+   },
+   "pralvars": {
+    "reached": "0/58"
+   },
+   "r_used": {
+    "reached": "0/17"
+   },
+   "mkallist": {
+    "reached": "41/42"
+   },
+   "checkalias": {
+    "reached": "36/39"
+   },
+   "findend": {
+    "reached": "6/19"
+   },
+   "affsize": {
+    "reached": "20/22"
+   },
+   "praldim": {
+    "reached": "0/13"
+   },
+   "aliasmat": {
+    "reached": "10/12"
+   },
+   "ebbtail": {
+    "reached": "23/36"
+   },
+   "nodeno": {
+    "reached": "14/27"
+   },
+   "flow_graph": {
+    "reached": "63/67"
+   },
+   "insameebbo": {
+    "reached": "58/64"
+   },
+   "canshare": {
+    "reached": "116/119"
+   },
+   "optflow": {
+    "reached": "30/37"
+   },
+   "usefirst": {
+    "reached": "48/54"
+   },
+   "usedlater": {
+    "reached": "11/20"
+   },
+   "blkof": {
+    "reached": "20/24"
+   },
+   "dfs": {
+    "reached": "18/21"
+   },
+   "compress": {
+    "reached": "79/82"
+   },
+   "eval": {
+    "reached": "52/55"
+   },
+   "linkp": {
+    "reached": "191/195"
+   },
+   "addbucket": {
+    "reached": "56/60"
+   },
+   "delbucket": {
+    "reached": "41/64"
+   },
+   "dominators": {
+    "reached": "61/62"
+   },
+   "initopts": {
+    "reached": "113/167"
+   },
+   "prqflags": {
+    "reached": "0/59"
+   },
+   "prqall": {
+    "reached": "0/16"
+   },
+   "islive": {
+    "reached": "92/127"
+   },
+   "settmptable": {
+    "reached": "56/73"
+   },
+   "insrtlive": {
+    "reached": "83/88"
+   },
+   "setsymtable": {
+    "reached": "126/151"
+   },
+   "setsym": {
+    "reached": "101/109"
+   },
+   "markblkvar": {
+    "reached": "72/82"
+   },
+   "markall": {
+    "reached": "20/22"
+   },
+   "marklpvar": {
+    "reached": "37/41"
+   },
+   "issym": {
+    "reached": "193/205"
+   },
+   "adddef": {
+    "reached": "17/22"
+   },
+   "countreachdefs": {
+    "reached": "45/47"
+   },
+   "prvec": {
+    "reached": "0/93"
+   },
+   "allocvec": {
+    "reached": "107/119"
+   },
+   "alloclivevecs": {
+    "reached": "57/59"
+   },
+   "bitpos": {
+    "reached": "93/119"
+   },
+   "initlive": {
+    "reached": "173/202"
+   },
+   "allocreachvecs": {
+    "reached": "57/59"
+   },
+   "sameopnd": {
+    "reached": "79/143"
+   },
+   "linkreachdefs": {
+    "reached": "170/210"
+   },
+   "srchdef": {
+    "reached": "109/144"
+   },
+   "killdefs": {
+    "reached": "72/75"
+   },
+   "initreach": {
+    "reached": "109/135"
+   },
+   "confluence": {
+    "reached": "113/129"
+   },
+   "solvereach": {
+    "reached": "54/76"
+   },
+   "solvelive": {
+    "reached": "55/77"
+   },
+   "clearflags": {
+    "reached": "71/108"
+   },
+   "prreachstat": {
+    "reached": "0/7"
+   },
+   "prlivestat": {
+    "reached": "0/7"
+   },
+   "livevars": {
+    "reached": "32/34"
+   },
+   "reachdefs": {
+    "reached": "28/29"
+   },
+   "betainit": {
+    "reached": "308/309"
+   },
+   "betaprint": {
+    "reached": "0/59"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

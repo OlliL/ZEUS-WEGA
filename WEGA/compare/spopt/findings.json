@@ -945,5 +945,82 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 5196,
+  "of": 5830,
+  "functions": {
+   "main": {
+    "reached": "415/448"
+   },
+   "getnum": {
+    "reached": "243/265"
+   },
+   "dumperr": {
+    "reached": "0/15"
+   },
+   "outerr": {
+    "reached": "0/17"
+   },
+   "opsetup": {
+    "reached": "101/102"
+   },
+   "refcount": {
+    "reached": "127/128"
+   },
+   "iterate": {
+    "reached": "148/150"
+   },
+   "xjump": {
+    "reached": "42/43"
+   },
+   "codemove": {
+    "reached": "141/143"
+   },
+   "rmove": {
+    "reached": "800/958"
+   },
+   "shortjump": {
+    "reached": "88/89"
+   },
+   "ilen": {
+    "reached": "130/143"
+   },
+   "equop": {
+    "reached": "39/42"
+   },
+   "alloc": {
+    "reached": "24/29"
+   },
+   "clearreg": {
+    "reached": "629/637"
+   },
+   "isreg": {
+    "reached": "211/213"
+   },
+   "movedat": {
+    "reached": "350/356"
+   },
+   "equstr": {
+    "reached": "51/63"
+   },
+   "procopt": {
+    "reached": "226/234"
+   },
+   "regof": {
+    "reached": "126/140"
+   },
+   "isused": {
+    "reached": "755/1042"
+   },
+   "ishigh": {
+    "reached": "0/13"
+   },
+   "nwords": {
+    "reached": "84/94"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

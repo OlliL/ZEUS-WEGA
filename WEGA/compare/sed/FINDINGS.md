@@ -24,3 +24,22 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/sed/sed0.c` | `sys3 usr/src/cmd/sed/sed0.c` |  |
 | `src/cmd/sed/sed1.c` | `sys3 usr/src/cmd/sed/sed1.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2857 of 3037 instructions of the own code (94 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| address | 77/83 |  |
+| advance | 237/268 |  |
+| arout | 95/99 |  |
+| command | 495/523 |  |
+| compile | 303/313 |  |
+| dosub | 85/91 |  |
+| execute | 156/160 |  |
+| fcomp | 713/760 |  |
+| main | 128/133 |  |
+| place | 19/22 |  |
+| rline | 85/114 |  |
+| ycomp | 79/86 |  |

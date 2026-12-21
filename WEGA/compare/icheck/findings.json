@@ -141,5 +141,31 @@
     "0x0106"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 632,
+  "of": 818,
+  "functions": {
+   "check": {
+    "reached": "194/202"
+   },
+   "pass1": {
+    "reached": "48/191"
+   },
+   "alloc": {
+    "reached": "47/58"
+   },
+   "bread": {
+    "reached": "17/32"
+   },
+   "bwrite": {
+    "reached": "15/18"
+   },
+   "makefree": {
+    "reached": "121/127"
+   }
+  },
+  "reason": "pass1 for indirect blocks (files larger than ten blocks on the image) and the errors of bread and bwrite on a device."
  }
 }

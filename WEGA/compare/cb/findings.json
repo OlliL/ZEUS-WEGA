@@ -114,5 +114,31 @@
    "kind": "proven",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 549,
+  "of": 711,
+  "functions": {
+   "main": {
+    "reached": "345/456"
+   },
+   "puts": {
+    "reached": "20/25"
+   },
+   "lookup": {
+    "reached": "51/55"
+   },
+   "mygets": {
+    "reached": "19/40"
+   },
+   "getnl": {
+    "reached": "25/42"
+   },
+   "comment": {
+    "reached": "21/25"
+   }
+  },
+  "reason": "mygets, getnl and puts for lines over the buffer, comments that span the end of the input."
  }
 }

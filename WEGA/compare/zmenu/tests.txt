@@ -83,7 +83,7 @@ C:D:
 -- in
 7
 x-y.z
-#
+\043
 0
 -- case
 step: zmenu

@@ -115,3 +115,33 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | ishigh | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
 | nwords | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
 | markregs | c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51 |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 5196 of 5830 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| alloc | 24/29 |  |
+| clearreg | 629/637 |  |
+| codemove | 141/143 |  |
+| dumperr | 0/15 |  |
+| equop | 39/42 |  |
+| equstr | 51/63 |  |
+| getnum | 243/265 |  |
+| ilen | 130/143 |  |
+| ishigh | 0/13 |  |
+| isreg | 211/213 |  |
+| isused | 755/1042 |  |
+| iterate | 148/150 |  |
+| main | 415/448 |  |
+| movedat | 350/356 |  |
+| nwords | 84/94 |  |
+| opsetup | 101/102 |  |
+| outerr | 0/17 |  |
+| procopt | 226/234 |  |
+| refcount | 127/128 |  |
+| regof | 126/140 |  |
+| rmove | 800/958 |  |
+| shortjump | 88/89 |  |
+| xjump | 42/43 |  |

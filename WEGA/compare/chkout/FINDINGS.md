@@ -22,3 +22,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | getat | 0x0b42 | fseek(in, vp->pos, 0): ldl rr4,4(r4), the long into the pair of its address register whose odd half r5 holds the parameter line no longer used: OLD_D2QI (v0). |
 | setnames | 0x0b82 | &chkname[n + 1] - p: ld r2,#chkname+1; add r2,n with OLD_D19K of cparse v0 (the pointer under the int conversion of the difference keeps its type; its witness). outname gets basename(chkname) as an argument (no variable; the 6(r15) of the original is the temporary). |
 | keyword | 0x0d2a | `for (p = line; *p; )`: a keyword adds 3 and goes on with `continue`, the others share the print of %c or (an unknown letter) only the p++ by `goto next`; `for (...; p++)` with p += 2 differs (2026-12-16, until then a loop of three gotos). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 452 of 534 instructions of the own code (85 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| doit | 124/151 |  |
+| getvers | 62/69 |  |
+| history | 113/116 |  |
+| main | 77/104 |  |
+| putline | 28/31 |  |
+| summary | 28/34 |  |
+| wfprintf | 20/29 |  |

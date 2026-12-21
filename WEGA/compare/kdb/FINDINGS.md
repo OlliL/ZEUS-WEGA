@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | Written from the binary. strncmp(argv[1], "on") and "off" without a length (the length is what r5 holds: a quirk); every failure after the open calls perror(kmem) (the device name as prefix). The validity check of the flag before the write is `else switch` of `if (argc == 1)`. |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 198 of 268 instructions of the own code (74 %). lseek and write on /dev/kmem that fail, a flag that does not stick (B2a).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 198/268 |  |

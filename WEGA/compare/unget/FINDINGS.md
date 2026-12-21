@@ -38,3 +38,27 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | unget | setret of the system in place of setjmp |
 | pf_ab | alloc and free in place of alloca |
 | xrm | Xcreate = Xiop = 0: the two names the other way round (every compiler stores such a chain from the right) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 992 of 1330 instructions of the own code (75 %). Functions of the shared SCCS modules (comobj.a) it never calls; fork that fails (B2b).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| auxf | 35/41 |  |
+| chksid | 20/24 |  |
+| date_ab | 115/136 |  |
+| edpfile | 114/115 |  |
+| flushline | 0/85 |  |
+| fmterr | 0/14 |  |
+| g2 | 31/34 |  |
+| getline | 0/60 |  |
+| logname | 14/16 |  |
+| main | 138/141 |  |
+| malloc | 9/10 |  |
+| mosize | 11/17 |  |
+| putline | 0/60 |  |
+| sid_ba | 20/30 |  |
+| sinit | 34/83 |  |
+| unget | 115/118 |  |
+| xrm | 0/10 |  |

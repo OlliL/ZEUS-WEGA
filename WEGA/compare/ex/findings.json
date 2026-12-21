@@ -2561,5 +2561,511 @@
   "compiler (measured)": "v0a (ccv0a: v0 with OLD_D3AW, host/OLDCC.md) for the own code; the libraries (libc-v1.a, libtermlib-v1.a) v0. Measured 2026-11-23: 355 of 391 functions exact (v0: 323; tailspec by OLD_D3AC, vreplace and _align by OLD_D3K2 of v0, the additive chains by cparse OLD_D19P, the char compares by cparse OLD_D8L, the register knowledge by OLD_D2NS of v0a). Of the other 36, 24 differ only by call/calr, jp/jr or the masked address of a switch table; the rest is in the clusters of 'phase B'. 2026-11-24: 368 of 394 (OLD_D65 dosub, OLD_D66 setty and gTTY, OLD_D5S getone, shrink.sh listchar, normchar, vgotab); _atoip exact (before: the limit of the measurement cut it); open: crt0 start and the call/calr functions. Then 394 of 394 with the old cas (2026-11-24); the file byte-identical with exbss.c, libc-v11 and the strings path.",
   "bss": "exbss.c (the name is a guess), linked behind crt0: the commons in the order of /bin/ex, which is neither the order of the headers (first mention, the shipped ld) nor any simple hash of the names (tested); how the original got it is not known. The 13 commons no code references (die, firstln, poffset, vmacbuf, tad1, slines, optname, vcntcol, xPC, precbksl, llimit, tabend, tabslack) fill the 182 bytes of holes exactly, their places guessed by their neighbours.",
   "libc": "libc-v11.a (the library of cat, echo, mkstr of 10/82 .. 11/82), extended by the 23 members ex needs in the places of /bin/ex (2026-11-24): of all libc-vN only libc-v11 has no member of ex in another version; libc-v1 has length 0_2 (cp r3,#%0200), /bin/ex length 0_3 (#%4000), and 17 programs of libc-v1 need 0_2."
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 17914,
+  "of": 19581,
+  "functions": {
+   "main": {
+    "reached": "266/296"
+   },
+   "onhup": {
+    "reached": "17/20"
+   },
+   "onintr": {
+    "reached": "13/16"
+   },
+   "preserve": {
+    "reached": "23/28"
+   },
+   "exit": {
+    "reached": "4/6"
+   },
+   "setall": {
+    "reached": "11/14"
+   },
+   "setnoaddr": {
+    "reached": "3/5"
+   },
+   "address": {
+    "reached": "179/193"
+   },
+   "commands": {
+    "reached": "844/908"
+   },
+   "eol": {
+    "reached": "5/7"
+   },
+   "error": {
+    "reached": "10/13"
+   },
+   "error1": {
+    "reached": "50/54"
+   },
+   "next": {
+    "reached": "23/26"
+   },
+   "newline": {
+    "reached": "31/38"
+   },
+   "nomore": {
+    "reached": "5/20"
+   },
+   "serror": {
+    "reached": "10/13"
+   },
+   "tailprim": {
+    "reached": "58/64"
+   },
+   "vcontin": {
+    "reached": "37/42"
+   },
+   "append": {
+    "reached": "57/68"
+   },
+   "pargs": {
+    "reached": "42/45"
+   },
+   "delete": {
+    "reached": "96/97"
+   },
+   "join": {
+    "reached": "82/84"
+   },
+   "move1": {
+    "reached": "95/99"
+   },
+   "shift": {
+    "reached": "71/73"
+   },
+   "tagfind": {
+    "reached": "190/214"
+   },
+   "zop": {
+    "reached": "86/96"
+   },
+   "zop2": {
+    "reached": "156/168"
+   },
+   "undo": {
+    "reached": "158/162"
+   },
+   "somechange": {
+    "reached": "25/47"
+   },
+   "getcd": {
+    "reached": "21/23"
+   },
+   "getach": {
+    "reached": "83/85"
+   },
+   "gettty": {
+    "reached": "135/155"
+   },
+   "smunch": {
+    "reached": "28/29"
+   },
+   "checkjunk": {
+    "reached": "0/13"
+   },
+   "setin": {
+    "reached": "13/15"
+   },
+   "filename": {
+    "reached": "117/128"
+   },
+   "getargs": {
+    "reached": "56/101"
+   },
+   "glob": {
+    "reached": "122/144"
+   },
+   "getone": {
+    "reached": "29/31"
+   },
+   "rop": {
+    "reached": "45/46"
+   },
+   "rop3": {
+    "reached": "66/67"
+   },
+   "samei": {
+    "reached": "0/20"
+   },
+   "wop": {
+    "reached": "150/182"
+   },
+   "edfile": {
+    "reached": "17/19"
+   },
+   "putfile": {
+    "reached": "65/67"
+   },
+   "wrerror": {
+    "reached": "0/10"
+   },
+   "source": {
+    "reached": "71/88"
+   },
+   "iostats": {
+    "reached": "62/66"
+   },
+   "normchar": {
+    "reached": "47/80"
+   },
+   "numbline": {
+    "reached": "10/12"
+   },
+   "slobber": {
+    "reached": "24/29"
+   },
+   "termchar": {
+    "reached": "23/24"
+   },
+   "flush1": {
+    "reached": "81/95"
+   },
+   "fgoto": {
+    "reached": "115/153"
+   },
+   "plod": {
+    "reached": "233/312"
+   },
+   "putS": {
+    "reached": "0/15"
+   },
+   "ttcharoff": {
+    "reached": "6/8"
+   },
+   "global": {
+    "reached": "119/123"
+   },
+   "compsub": {
+    "reached": "61/66"
+   },
+   "comprhs": {
+    "reached": "58/63"
+   },
+   "getch": {
+    "reached": "0/14"
+   },
+   "dosub": {
+    "reached": "106/109"
+   },
+   "place": {
+    "reached": "20/22"
+   },
+   "compile": {
+    "reached": "265/318"
+   },
+   "cerror": {
+    "reached": "5/7"
+   },
+   "same": {
+    "reached": "26/29"
+   },
+   "execute": {
+    "reached": "77/83"
+   },
+   "advance": {
+    "reached": "165/168"
+   },
+   "set": {
+    "reached": "185/218"
+   },
+   "backtab": {
+    "reached": "15/16"
+   },
+   "comment": {
+    "reached": "13/14"
+   },
+   "ctlof": {
+    "reached": "7/9"
+   },
+   "dingdong": {
+    "reached": "5/10"
+   },
+   "fixindent": {
+    "reached": "23/27"
+   },
+   "filioerr": {
+    "reached": "9/12"
+   },
+   "getn": {
+    "reached": "0/25"
+   },
+   "ignnEOF": {
+    "reached": "13/14"
+   },
+   "mesg": {
+    "reached": "31/33"
+   },
+   "merror1": {
+    "reached": "15/18"
+   },
+   "morelines": {
+    "reached": "10/11"
+   },
+   "save": {
+    "reached": "69/74"
+   },
+   "syserror": {
+    "reached": "15/20"
+   },
+   "fileinit": {
+    "reached": "72/85"
+   },
+   "getblock": {
+    "reached": "80/92"
+   },
+   "blkio": {
+    "reached": "20/22"
+   },
+   "synctmp": {
+    "reached": "88/102"
+   },
+   "regio": {
+    "reached": "44/46"
+   },
+   "REGblk": {
+    "reached": "37/39"
+   },
+   "shread": {
+    "reached": "8/10"
+   },
+   "notpart": {
+    "reached": "0/10"
+   },
+   "setterm": {
+    "reached": "122/124"
+   },
+   "longname": {
+    "reached": "28/29"
+   },
+   "unix0": {
+    "reached": "139/167"
+   },
+   "unixex": {
+    "reached": "91/111"
+   },
+   "filter": {
+    "reached": "78/85"
+   },
+   "recover": {
+    "reached": "31/43"
+   },
+   "oop": {
+    "reached": "86/90"
+   },
+   "ovbeg": {
+    "reached": "12/16"
+   },
+   "vop": {
+    "reached": "67/86"
+   },
+   "fixzero": {
+    "reached": "21/23"
+   },
+   "setwind": {
+    "reached": "49/51"
+   },
+   "vok": {
+    "reached": "71/82"
+   },
+   "vintr": {
+    "reached": "9/10"
+   },
+   "vsetsiz": {
+    "reached": "23/26"
+   },
+   "vopen": {
+    "reached": "106/108"
+   },
+   "vreopen": {
+    "reached": "78/80"
+   },
+   "vrollup": {
+    "reached": "30/31"
+   },
+   "vmoveitup": {
+    "reached": "46/48"
+   },
+   "vscroll": {
+    "reached": "65/67"
+   },
+   "vrepaint": {
+    "reached": "104/111"
+   },
+   "vredraw": {
+    "reached": "190/194"
+   },
+   "vdellin": {
+    "reached": "31/35"
+   },
+   "vsync1": {
+    "reached": "118/124"
+   },
+   "vreplace": {
+    "reached": "155/176"
+   },
+   "sethard": {
+    "reached": "14/22"
+   },
+   "getbr": {
+    "reached": "44/131"
+   },
+   "getesc": {
+    "reached": "18/20"
+   },
+   "readecho": {
+    "reached": "66/74"
+   },
+   "addtext": {
+    "reached": "14/15"
+   },
+   "vmain": {
+    "reached": "678/734"
+   },
+   "vzop": {
+    "reached": "96/103"
+   },
+   "operate": {
+    "reached": "631/663"
+   },
+   "word": {
+    "reached": "94/104"
+   },
+   "eend": {
+    "reached": "41/44"
+   },
+   "edge": {
+    "reached": "14/16"
+   },
+   "vundo": {
+    "reached": "183/193"
+   },
+   "vmove": {
+    "reached": "82/83"
+   },
+   "vdelete": {
+    "reached": "93/96"
+   },
+   "vchange": {
+    "reached": "221/236"
+   },
+   "vfilter": {
+    "reached": "83/90"
+   },
+   "xdw": {
+    "reached": "72/79"
+   },
+   "takeout": {
+    "reached": "26/28"
+   },
+   "vappend": {
+    "reached": "301/322"
+   },
+   "vgetline": {
+    "reached": "315/324"
+   },
+   "vmaxrep": {
+    "reached": "36/49"
+   },
+   "lfind": {
+    "reached": "187/209"
+   },
+   "lindent": {
+    "reached": "87/88"
+   },
+   "lmatchp": {
+    "reached": "59/63"
+   },
+   "lsmatch": {
+    "reached": "71/76"
+   },
+   "ltosol1": {
+    "reached": "57/59"
+   },
+   "lbrack": {
+    "reached": "60/63"
+   },
+   "isa": {
+    "reached": "23/28"
+   },
+   "vclrlin": {
+    "reached": "27/28"
+   },
+   "vclreol": {
+    "reached": "72/74"
+   },
+   "vclrech": {
+    "reached": "51/57"
+   },
+   "vcursbef": {
+    "reached": "15/18"
+   },
+   "vigotoCL": {
+    "reached": "14/16"
+   },
+   "vgoto": {
+    "reached": "117/126"
+   },
+   "vmaktop": {
+    "reached": "52/54"
+   },
+   "vinschar": {
+    "reached": "228/229"
+   },
+   "vnpins": {
+    "reached": "52/62"
+   },
+   "vishft": {
+    "reached": "113/134"
+   },
+   "viin": {
+    "reached": "241/243"
+   },
+   "godm": {
+    "reached": "10/17"
+   },
+   "vputchar": {
+    "reached": "180/190"
+   },
+   "vupdown": {
+    "reached": "24/27"
+   },
+   "vup": {
+    "reached": "125/134"
+   },
+   "vdown": {
+    "reached": "89/103"
+   },
+   "vshow": {
+    "reached": "61/65"
+   },
+   "vreset": {
+    "reached": "12/16"
+   },
+   "vfit": {
+    "reached": "22/29"
+   },
+   "vrollR": {
+    "reached": "39/40"
+   },
+   "vcookit": {
+    "reached": "0/19"
+   },
+   "align": {
+    "reached": "29/37"
+   },
+   "doprnt": {
+    "reached": "179/267"
+   },
+   "atoip": {
+    "reached": "38/44"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

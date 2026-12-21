@@ -1220,7 +1220,7 @@ echo x
 : for sh
 echo sh $0 $1
 -- cshs
-# for csh
+\043 for csh
 echo csh $0 $1
 -- empty
 -- t.in

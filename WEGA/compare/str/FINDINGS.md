@@ -19,3 +19,29 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | parse | 0x0a88 | strncmp(keys[i], line, strlen(keys[i])) and strncpy(sum[n], line, strlen(line) - 1): the frame word is the temporary of the call argument, no variable len |
 | copyline | 0x0b60 | not called (dead code) |
 | chktype | 0x0cbc | the help loop as goto skeleton (goto test; loop: ...; test: if (*p) goto loop;) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 964 of 1152 instructions of the own code (84 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| copyline | 0/19 |  |
+| edit | 8/20 |  |
+| fatal | 10/12 |  |
+| file | 42/48 |  |
+| fmttime | 54/67 |  |
+| getdate | 19/22 |  |
+| getfield | 74/79 |  |
+| getseq | 63/69 |  |
+| init | 55/58 |  |
+| invalid | 48/56 |  |
+| isopen | 0/32 |  |
+| listing | 0/29 |  |
+| main | 146/152 |  |
+| neweditor | 24/27 |  |
+| options | 45/47 |  |
+| quit | 22/23 |  |
+| report | 71/72 |  |
+| runedit | 0/34 |  |
+| summary | 33/36 |  |

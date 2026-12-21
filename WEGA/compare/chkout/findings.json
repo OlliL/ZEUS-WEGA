@@ -241,5 +241,34 @@
    ]
   }
  },
- "note": "a WEGA program (qcv(5)) without a System III source, written from the disassembly (chkout.c, common.c, chkout.h); ccv0, the stdio.h of oldv7 and libc-v1.a (with rewind, fdopen 0_2, getpwuid 0_2, getpwent 0_2, fgets 0_2, ctime 0_2 and getenv in front of atoi). Byte-identical with /bin/chkout: ccv0 with OLD_D2LP (wfprintf) and OLD_D19K (setnames), one witness each (host/OLDCC.md)."
+ "note": "a WEGA program (qcv(5)) without a System III source, written from the disassembly (chkout.c, common.c, chkout.h); ccv0, the stdio.h of oldv7 and libc-v1.a (with rewind, fdopen 0_2, getpwuid 0_2, getpwent 0_2, fgets 0_2, ctime 0_2 and getenv in front of atoi). Byte-identical with /bin/chkout: ccv0 with OLD_D2LP (wfprintf) and OLD_D19K (setnames), one witness each (host/OLDCC.md).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 452,
+  "of": 534,
+  "functions": {
+   "main": {
+    "reached": "77/104"
+   },
+   "doit": {
+    "reached": "124/151"
+   },
+   "history": {
+    "reached": "113/116"
+   },
+   "getvers": {
+    "reached": "62/69"
+   },
+   "summary": {
+    "reached": "28/34"
+   },
+   "putline": {
+    "reached": "28/31"
+   },
+   "wfprintf": {
+    "reached": "20/29"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

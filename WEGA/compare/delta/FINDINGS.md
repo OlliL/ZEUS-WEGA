@@ -61,3 +61,48 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | setkeep | the first element of the queue on its own |
 | chkix | the first element of the queue on its own |
 | xrm | Xcreate = Xiop = 0: the two names the other way round (every compiler stores such a chain from the right) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3752 of 4152 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| addq | 52/62 |  |
+| auxf | 35/41 |  |
+| chkid | 43/44 |  |
+| chkix | 0/73 |  |
+| chksid | 20/24 |  |
+| ck_lock | 30/33 |  |
+| date_ab | 127/136 |  |
+| del_ab | 96/101 |  |
+| delta | 379/390 |  |
+| dodelt | 123/160 |  |
+| dodiff | 51/59 |  |
+| doie | 32/41 |  |
+| doixg | 70/72 |  |
+| dolist | 30/112 |  |
+| enter | 50/63 |  |
+| eqsid | 0/20 |  |
+| escdodelt | 0/1 |  |
+| finduser | 52/53 |  |
+| flushto | 28/30 |  |
+| fmterr | 11/14 |  |
+| g2 | 31/34 |  |
+| getadel | 14/16 |  |
+| getasid | 22/34 |  |
+| getdiff | 63/77 |  |
+| getresp | 75/79 |  |
+| logname | 14/16 |  |
+| main | 120/125 |  |
+| malloc | 9/10 |  |
+| mkdelt | 215/225 |  |
+| mkixg | 33/40 |  |
+| mosize | 15/17 |  |
+| mrfixup | 71/74 |  |
+| readmod | 94/109 |  |
+| remq | 32/35 |  |
+| sinit | 77/83 |  |
+| stalloc | 16/18 |  |
+| stats_ab | 40/43 |  |
+| valmrs | 39/45 |  |

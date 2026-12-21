@@ -49,5 +49,12 @@
    ],
    "note": "System III spellout.c without notusedVRS, the WEGA sccsid; the messages by fprintf(stderr, \"...\"); ccv0, oldv7, libc-v1 (getopt, fputc, fputs moved in front of rdwr: spellout has fputs < rdwr)"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 150,
+  "of": 150,
+  "functions": {},
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

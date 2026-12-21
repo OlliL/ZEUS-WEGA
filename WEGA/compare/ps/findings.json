@@ -335,5 +335,61 @@
     "S-FRAME-TEMP"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1468,
+  "of": 1669,
+  "functions": {
+   "main": {
+    "reached": "346/367"
+   },
+   "getdev": {
+    "reached": "58/68"
+   },
+   "gettty": {
+    "reached": "34/35"
+   },
+   "prcom": {
+    "reached": "421/508"
+   },
+   "getbyte": {
+    "reached": "0/7"
+   },
+   "access": {
+    "reached": "23/45"
+   },
+   "within": {
+    "reached": "12/14"
+   },
+   "done": {
+    "reached": "4/6"
+   },
+   "uopt": {
+    "reached": "106/118"
+   },
+   "getunam": {
+    "reached": "55/60"
+   },
+   "l_lseek": {
+    "reached": "21/26"
+   },
+   "k_lseek": {
+    "reached": "9/14"
+   },
+   "przom": {
+    "reached": "86/91"
+   },
+   "nothing": {
+    "reached": "0/1"
+   },
+   "kvtop": {
+    "reached": "52/66"
+   },
+   "kvseek": {
+    "reached": "21/23"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

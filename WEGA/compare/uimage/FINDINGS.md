@@ -26,3 +26,21 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | process | 0x0c00 | `(char)'\0'` for `subb rl6,rl6; extsb r6` (as setsects). The case 36 (segmented secref) counts `left += 2` where every other case subtracts; `rbits = rbits \| 0` in case 37 as the original (`or r2,#0`). |
 | writehdr | 0x19d4 | h_magic is stored twice (0xE807, then the magic of the format): dead store of the original. |
 | args | 0x1b28 | `printf("%s: no input file specified\n")` without its argument (the original prints what r6 holds). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2240 of 2331 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| args | 63/64 |  |
+| error | 65/106 |  |
+| fatal | 15/17 |  |
+| main | 69/73 |  |
+| mkf | 31/33 |  |
+| process | 932/938 |  |
+| readhdr | 175/177 |  |
+| readn | 22/27 |  |
+| ungetb | 6/8 |  |
+| ungetw | 0/10 |  |
+| warning | 0/16 |  |

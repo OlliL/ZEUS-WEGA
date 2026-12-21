@@ -710,3 +710,21 @@ line 29
 line 30
 -- case
 step: tail -1000 t.in
+
+== follow
+# src fexit (175 B4): -f reads on after the end, once a second, until a signal ends it; a writer appends meanwhile.
+# -f on a pipe ends at its end (piped)
+-- t.in
+one
+two
+three
+-- w
+sleep 1; echo four >> t.in; sleep 1; echo five >> t.in
+-- case
+step: sh -c 'sh w & exec tail -f t.in'
+signal: INT after 6
+step: sh -c 'cat t.in | tail -f'
+step: tail -1f t.in
+signal: INT after 2
+step: tail +2f t.in
+signal: INT after 2

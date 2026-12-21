@@ -35,3 +35,17 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | ccom | the buffer is read on |
 | plzcom | not in the base |
 | refill | not in the base |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 767 of 873 instructions of the own code (88 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| ascom | 20/22 |  |
+| ccom | 45/56 |  |
+| english | 99/123 |  |
+| main | 70/72 |  |
+| plzcom | 49/52 |  |
+| refill | 0/21 |  |
+| type | 408/451 |  |

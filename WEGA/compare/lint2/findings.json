@@ -220,5 +220,55 @@
     "0x0042"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 830,
+  "of": 1133,
+  "functions": {
+   "main": {
+    "reached": "68/74"
+   },
+   "find": {
+    "reached": "50/54"
+   },
+   "tget": {
+    "reached": "11/14"
+   },
+   "chkcompat": {
+    "reached": "110/142"
+   },
+   "lastone": {
+    "reached": "79/83"
+   },
+   "chktype": {
+    "reached": "35/58"
+   },
+   "ptb": {
+    "reached": "0/36"
+   },
+   "pst": {
+    "reached": "0/28"
+   },
+   "tmpopen": {
+    "reached": "30/39"
+   },
+   "lerror": {
+    "reached": "0/30"
+   },
+   "unbuffer": {
+    "reached": "18/98"
+   },
+   "onintr": {
+    "reached": "0/22"
+   },
+   "buffer": {
+    "reached": "64/72"
+   },
+   "un2buffer": {
+    "reached": "125/143"
+   }
+  },
+  "reason": "ptb, pst, lerror (the debugging output, called only under a flag the driver never gives), onintr (an interrupt during the pass), unbuffer for a full buffer."
  }
 }

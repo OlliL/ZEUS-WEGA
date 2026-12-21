@@ -47,3 +47,14 @@ step: regcmp nofile
 == none
 -- case
 step: regcmp
+
+== octal
+# src getnm (175 B4): an octal escape in the string, of one, two and three digits, and one with a fourth digit behind it
+# (\134 is the backslash in this file)
+o1 "a\1347b"
+o2 "a\13412b"
+o3 "a\134101b"
+o4 "a\1341014"
+o5 "\1348x"
+-- case
+step: regcmp - t.in

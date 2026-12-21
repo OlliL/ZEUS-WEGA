@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x002a | the names are guessed (no strings name them). The compare of the two bytes loads each one and stores it back: (c1 &= 0377) != (c2 &= 0377) gives it (no-op on a char); c1 = c1; c2 = c2; would too. eof2 is set only when eof1 is 0, so the end tests feof(fp2) again; the EOF message stands under if (diff): a bug, see the quirks table. |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 193 of 219 instructions of the own code (88 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 193/219 |  |

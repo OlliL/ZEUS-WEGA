@@ -181,5 +181,43 @@
     "S-LIB-MEMBER"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 412,
+  "of": 544,
+  "functions": {
+   "main": {
+    "reached": "97/109"
+   },
+   "openerr": {
+    "reached": "8/10"
+   },
+   "output": {
+    "reached": "13/19"
+   },
+   "strndx": {
+    "reached": "16/17"
+   },
+   "makdlst": {
+    "reached": "124/129"
+   },
+   "dsort": {
+    "reached": "37/40"
+   },
+   "swapd": {
+    "reached": "17/24"
+   },
+   "charge": {
+    "reached": "35/100"
+   },
+   "inblks": {
+    "reached": "14/18"
+   },
+   "clean": {
+    "reached": "35/62"
+   }
+  },
+  "reason": "charge and clean for many users and a full table; the errors of open on a damaged file system."
  }
 }

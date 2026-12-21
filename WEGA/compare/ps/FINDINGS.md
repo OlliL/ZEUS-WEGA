@@ -56,3 +56,26 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | l_lseek | -k |
 | k_lseek | not in the base |
 | przom | the letters through a pointer |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1468 of 1669 instructions of the own code (88 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| access | 23/45 |  |
+| done | 4/6 |  |
+| getbyte | 0/7 |  |
+| getdev | 58/68 |  |
+| gettty | 34/35 |  |
+| getunam | 55/60 |  |
+| k_lseek | 9/14 |  |
+| kvseek | 21/23 |  |
+| kvtop | 52/66 |  |
+| l_lseek | 21/26 |  |
+| main | 346/367 |  |
+| nothing | 0/1 |  |
+| prcom | 421/508 |  |
+| przom | 86/91 |  |
+| uopt | 106/118 |  |
+| within | 12/14 |  |

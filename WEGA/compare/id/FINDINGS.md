@@ -14,3 +14,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/id.c` | `sys3 usr/src/cmd/id.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 63 of 82 instructions of the own code (77 %). puid and pgid for an id without a name in passwd or group (the machine of the cases always has the names).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 35/44 |  |
+| pgid | 14/19 |  |
+| puid | 14/19 |  |

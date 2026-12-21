@@ -25,3 +25,23 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|
 | rmlock | returns the status |
 | ultouch | without the call of time |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 437 of 725 instructions of the own code (60 %). The functions of the shared uucp modules it never calls; failures of fopen, calloc, popen (B1g: 90 % without them).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cleanup | 0/6 |  |
+| delock | 0/11 |  |
+| intr1 | 0/11 |  |
+| isalock | 0/15 |  |
+| main | 216/242 |  |
+| mlock | 0/17 |  |
+| onintr | 0/5 |  |
+| stlock | 34/59 |  |
+| ultouch | 0/23 |  |
+| unlock | 0/12 |  |
+| xuucico | 0/51 |  |
+| xuucp | 0/49 |  |
+| xuuxqt | 0/37 |  |

@@ -166,7 +166,7 @@ a\011b
 .lc -
 a\001b
 .fc # ^
-#left^centre^right#
+\043left^centre^right#
 .fc
 -- case
 step: troff -t t.in
@@ -497,15 +497,15 @@ step: troff -t t.in
 .nf
 .fc # @
 .ta 2i 4iR 5iC
-#left@right#	#@centred@#	#@right#	x
-#one@two@three#
-#no pad#	#@@#
-#a too long field that does not fit into the width of the tab stop at all@x#
-#open@field
+\043left@right#	#@centred@#	#@right#	x
+\043one@two@three#
+\043no pad#	#@@#
+\043a too long field that does not fit into the width of the tab stop at all@x#
+\043open@field
 .fc #
-#left right#
+\043left right#
 .fc
-#off@#
+\043off@#
 .ta 1i 1.5i 2iR 3iC +1i +1iR
 a	b	c	d	e	f	g
 	right	centred text	x

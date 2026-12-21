@@ -1259,5 +1259,100 @@
    "callers": []
   }
  },
- "note": "solved, the program is byte-identical. Before: open: 13 bytes (setup, hideprod registers). Built 2026-12-05: sccv1 -O -I src/head/oldv7, linked by sld -i -z -e start with scrt0 (template with the _environ common) and a library slibc-v11 with malloc 0_4 in place of 0_2 (not in the tree: a new slibc-vN is the owner's); the header differs in the bss of segment 1 (original 45280, rounded to 0xD100; ours 45190). Increment 169 has the details."
+ "note": "solved, the program is byte-identical. Before: open: 13 bytes (setup, hideprod registers). Built 2026-12-05: sccv1 -O -I src/head/oldv7, linked by sld -i -z -e start with scrt0 (template with the _environ common) and a library slibc-v11 with malloc 0_4 in place of 0_2 (not in the tree: a new slibc-vN is the owner's); the header differs in the bss of segment 1 (original 45280, rounded to 0xD100; ours 45190). Increment 169 has the details.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 5315,
+  "of": 5962,
+  "functions": {
+   "main": {
+    "reached": "23/25"
+   },
+   "others": {
+    "reached": "247/261"
+   },
+   "writem": {
+    "reached": "70/72"
+   },
+   "errori": {
+    "reached": "0/21"
+   },
+   "errorc": {
+    "reached": "18/22"
+   },
+   "errorii": {
+    "reached": "20/22"
+   },
+   "prlook": {
+    "reached": "0/39"
+   },
+   "cpres": {
+    "reached": "64/74"
+   },
+   "cpfir": {
+    "reached": "126/151"
+   },
+   "state": {
+    "reached": "223/229"
+   },
+   "putitem": {
+    "reached": "35/47"
+   },
+   "stagen": {
+    "reached": "130/161"
+   },
+   "closure": {
+    "reached": "210/248"
+   },
+   "flset": {
+    "reached": "58/60"
+   },
+   "setup": {
+    "reached": "642/702"
+   },
+   "defin": {
+    "reached": "96/134"
+   },
+   "cstash": {
+    "reached": "21/24"
+   },
+   "gettok": {
+    "reached": "458/478"
+   },
+   "cpyunion": {
+    "reached": "101/107"
+   },
+   "cpycode": {
+    "reached": "128/180"
+   },
+   "skipcom": {
+    "reached": "83/87"
+   },
+   "cpyact": {
+    "reached": "499/591"
+   },
+   "apack": {
+    "reached": "67/109"
+   },
+   "go2gen": {
+    "reached": "100/129"
+   },
+   "callopt": {
+    "reached": "239/276"
+   },
+   "gin": {
+    "reached": "85/101"
+   },
+   "stin": {
+    "reached": "122/155"
+   },
+   "nxti": {
+    "reached": "48/53"
+   },
+   "gtnm": {
+    "reached": "51/53"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

@@ -201,5 +201,52 @@
    ]
   }
  },
- "note": "WEGA uucp 3.1 (the version string of uucpdefs.h: ZFT-KEAW/WAE 3/6/1989) is BSD uucp of 3BSD here: uulog.c, prefix.c, xqt.c, ulockf.c (without lock(): libc has a lock system call; without its sccs string; rmlock keeps the unlink result, name ret guessed), gnamef.c; uucpdefs.h with one Sysfiles entry; uucp.h: UUCP /bin/uucp, UNAME. The corpus covers only the option errors (uulog appends the spool logs first)."
+ "note": "WEGA uucp 3.1 (the version string of uucpdefs.h: ZFT-KEAW/WAE 3/6/1989) is BSD uucp of 3BSD here: uulog.c, prefix.c, xqt.c, ulockf.c (without lock(): libc has a lock system call; without its sccs string; rmlock keeps the unlink result, name ret guessed), gnamef.c; uucpdefs.h with one Sysfiles entry; uucp.h: UUCP /bin/uucp, UNAME. The corpus covers only the option errors (uulog appends the spool logs first).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 437,
+  "of": 725,
+  "functions": {
+   "main": {
+    "reached": "216/242"
+   },
+   "onintr": {
+    "reached": "0/5"
+   },
+   "intr1": {
+    "reached": "0/11"
+   },
+   "cleanup": {
+    "reached": "0/6"
+   },
+   "xuucico": {
+    "reached": "0/51"
+   },
+   "xuuxqt": {
+    "reached": "0/37"
+   },
+   "xuucp": {
+    "reached": "0/49"
+   },
+   "stlock": {
+    "reached": "34/59"
+   },
+   "isalock": {
+    "reached": "0/15"
+   },
+   "unlock": {
+    "reached": "0/12"
+   },
+   "delock": {
+    "reached": "0/11"
+   },
+   "mlock": {
+    "reached": "0/17"
+   },
+   "ultouch": {
+    "reached": "0/23"
+   }
+  },
+  "reason": "The functions of the shared uucp modules it never calls; failures of fopen, calloc, popen (B1g: 90 % without them)."
+ }
 }

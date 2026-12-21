@@ -203,5 +203,61 @@
     "0x0a74"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 677,
+  "of": 902,
+  "functions": {
+   "main": {
+    "reached": "125/136"
+   },
+   "error": {
+    "reached": "18/20"
+   },
+   "listfiles": {
+    "reached": "102/108"
+   },
+   "enter": {
+    "reached": "41/75"
+   },
+   "qucmp": {
+    "reached": "23/25"
+   },
+   "preserve": {
+    "reached": "0/1"
+   },
+   "scrapbad": {
+    "reached": "71/127"
+   },
+   "putfile": {
+    "reached": "49/65"
+   },
+   "wrerror": {
+    "reached": "0/2"
+   },
+   "getline": {
+    "reached": "27/34"
+   },
+   "getblock": {
+    "reached": "40/54"
+   },
+   "blkio": {
+    "reached": "20/21"
+   },
+   "syserror": {
+    "reached": "0/19"
+   },
+   "printf": {
+    "reached": "0/22"
+   },
+   "fprintf": {
+    "reached": "21/23"
+   },
+   "sprintf": {
+    "reached": "0/30"
+   }
+  },
+  "reason": "scrapbad (a buffer whose line pointers point beyond its end: a damaged temporary file), the write and system errors, the debug printf of exrecover; preserve is a stub."
  }
 }

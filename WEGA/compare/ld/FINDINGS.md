@@ -64,3 +64,53 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | endload | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | load1 | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
 | middle | s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2951 of 3592 instructions of the own code (82 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| add | 13/16 |  |
+| cp8c | 22/47 |  |
+| delexit | 25/28 |  |
+| dseek | 83/87 |  |
+| endload | 59/65 |  |
+| ensure_buf | 24/30 |  |
+| enter | 37/40 |  |
+| eq | 0/18 |  |
+| finishout | 55/64 |  |
+| flush | 21/24 |  |
+| get | 35/38 |  |
+| getfile | 114/120 |  |
+| grow_heap | 13/15 |  |
+| grow_rlbuf | 22/32 |  |
+| high_byte | 11/14 |  |
+| index16 | 13/19 |  |
+| init_entry | 82/86 |  |
+| ldrsym | 38/50 |  |
+| limit_msg | 0/9 |  |
+| load1 | 159/198 |  |
+| load1arg | 61/79 |  |
+| load2 | 171/219 |  |
+| load2td | 118/176 |  |
+| load_header | 43/46 |  |
+| lookloc | 19/22 |  |
+| lookup_name | 77/78 |  |
+| main | 188/246 |  |
+| middle | 172/177 |  |
+| next_entry | 25/36 |  |
+| place_sec | 227/242 |  |
+| put_name | 52/65 |  |
+| put_sym | 37/39 |  |
+| putw | 24/26 |  |
+| ranlib_scan | 69/74 |  |
+| read_entry_hdr | 32/34 |  |
+| readhdr | 139/196 |  |
+| record | 0/31 |  |
+| restore | 0/40 |  |
+| setupout | 99/119 |  |
+| symreloc | 28/29 |  |
+| table16_entry | 11/65 |  |
+| tcreat | 44/48 |  |
+| warn_sym_redef | 63/79 |  |

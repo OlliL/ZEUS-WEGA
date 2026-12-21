@@ -50,3 +50,44 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | symreloc | from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib |
 | symwrite | from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib |
 | tracesym | from the VAX to the Z8001: s.out with its segments, long offsets and sizes, the options of WEGA, names of libraries with slib |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3719 of 4402 instructions of the own code (84 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| bflush | 17/18 |  |
+| bflush1 | 47/51 |  |
+| bflushc | 25/29 |  |
+| bopen | 42/45 |  |
+| bseek | 0/26 |  |
+| bwrite | 84/92 |  |
+| delexit | 22/24 |  |
+| dseek | 116/123 |  |
+| endload | 75/81 |  |
+| enter | 59/62 |  |
+| finishout | 94/100 |  |
+| fixspec | 0/20 |  |
+| get | 55/63 |  |
+| getarhdr | 20/24 |  |
+| getfile | 132/145 |  |
+| ldrsym | 0/33 |  |
+| load1 | 564/697 |  |
+| load1arg | 98/104 |  |
+| load2 | 507/619 |  |
+| load2arg | 58/66 |  |
+| load2td | 216/323 |  |
+| lookup | 115/134 |  |
+| main | 193/199 |  |
+| mget | 140/143 |  |
+| middle | 256/261 |  |
+| nextlibp | 26/47 |  |
+| outb | 22/25 |  |
+| readhdr | 31/34 |  |
+| savestr | 36/40 |  |
+| setupout | 144/159 |  |
+| symfree | 49/52 |  |
+| symwrite | 80/97 |  |
+| symx | 39/44 |  |
+| tracesym | 0/65 |  |

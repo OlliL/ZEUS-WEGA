@@ -217,3 +217,99 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | putnames | not in the base |
 | puttags | not in the base |
 | putrefs | not in the base |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 11277 of 12466 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| addcase | 30/32 |  |
+| adddef | 24/25 |  |
+| aobeg | 0/1 |  |
+| argalloc | 113/115 |  |
+| argregs | 61/65 |  |
+| bdty | 29/32 |  |
+| beginit | 67/74 |  |
+| bfcode | 113/136 |  |
+| bsize | 21/28 |  |
+| buildtree | 630/683 |  |
+| cerror | 29/37 |  |
+| chkpun | 122/147 |  |
+| chkstr | 41/46 |  |
+| cinit | 75/78 |  |
+| clearst | 79/83 |  |
+| clocal | 332/371 |  |
+| conval | 178/209 |  |
+| copysym | 96/112 |  |
+| cprint | 99/105 |  |
+| dclargs | 176/183 |  |
+| dclstruct | 193/199 |  |
+| defalign | 29/32 |  |
+| defid | 484/522 |  |
+| dexit | 6/8 |  |
+| doinit | 134/136 |  |
+| dstash | 11/13 |  |
+| ecode | 39/44 |  |
+| econvert | 37/49 |  |
+| efcode | 52/55 |  |
+| endinit | 108/121 |  |
+| exname | 43/47 |  |
+| falloc | 114/145 |  |
+| fixclass | 78/96 |  |
+| fltlab | 49/57 |  |
+| fnfile | 21/31 |  |
+| fortarg | 0/28 |  |
+| ftnend | 88/94 |  |
+| fwalk | 0/37 |  |
+| genswitch | 358/362 |  |
+| getmem | 0/38 |  |
+| getpreg | 56/60 |  |
+| hide | 67/76 |  |
+| icons | 21/23 |  |
+| ilbrace | 30/32 |  |
+| inforce | 53/55 |  |
+| locctr | 15/31 |  |
+| lookup | 141/159 |  |
+| lxcom | 41/47 |  |
+| lxmore | 40/42 |  |
+| lxstr | 176/183 |  |
+| lxtitle | 98/105 |  |
+| newsect | 0/82 |  |
+| nidcl | 76/81 |  |
+| notflt | 0/13 |  |
+| oconvert | 59/62 |  |
+| opact | 203/204 |  |
+| openfiles | 105/115 |  |
+| optim | 355/470 |  |
+| prtdcon | 46/48 |  |
+| psave | 11/13 |  |
+| psavel | 14/16 |  |
+| psize | 19/23 |  |
+| ptmatch | 88/91 |  |
+| putsym | 111/115 |  |
+| refid | 85/87 |  |
+| regfree | 24/27 |  |
+| resetmem | 0/10 |  |
+| rmconv | 0/86 |  |
+| savebc | 20/22 |  |
+| savestr | 55/61 |  |
+| scnames | 0/22 |  |
+| sectadd | 14/17 |  |
+| sectfull | 11/13 |  |
+| stref | 75/104 |  |
+| swstart | 6/8 |  |
+| syserr | 9/11 |  |
+| talign | 40/57 |  |
+| talloc | 25/27 |  |
+| tcheck | 14/19 |  |
+| tcopy | 0/30 |  |
+| tempnode | 18/26 |  |
+| tfree1 | 8/11 |  |
+| tymatch | 154/156 |  |
+| tymerge | 67/69 |  |
+| types | 79/81 |  |
+| uerror | 16/18 |  |
+| unhide | 37/39 |  |
+| yylex | 573/597 |  |
+| yyparse | 1156/1239 |  |

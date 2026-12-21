@@ -31,3 +31,20 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | oatoi | s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout |
 | putf | s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout |
 | swapb | s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1082 of 1178 instructions of the own code (92 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| dofil | 99/111 |  |
+| doinode | 153/165 |  |
+| doproc | 141/147 |  |
+| dotext | 122/134 |  |
+| dotty | 124/129 |  |
+| dousr | 247/256 |  |
+| getnum | 35/37 |  |
+| main | 115/120 |  |
+| oatoi | 31/41 |  |
+| swapb | 0/23 |  |

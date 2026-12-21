@@ -32,3 +32,20 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | put | case 4 stores a long: *(long *)bptr |
 | err | longret of the system in place of longjmp |
 | fprnt | major and minor decimal, from other bytes of the address |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2148 of 2350 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| allign | 39/40 |  |
+| err | 19/23 |  |
+| fprnt | 525/564 |  |
+| get | 54/64 |  |
+| getblk | 76/80 |  |
+| getnumb | 72/77 |  |
+| main | 809/901 |  |
+| put | 90/112 |  |
+| puta | 124/144 |  |
+| putf | 117/122 |  |

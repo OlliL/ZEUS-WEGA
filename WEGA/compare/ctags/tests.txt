@@ -5,7 +5,7 @@
 == c
 # man: the functions of C files, sorted; main gets the name M and the file name without .c
 -- a.c
-#include <stdio.h>
+\043include <stdio.h>
 int	count;
 static char *
 lookup(name)
@@ -20,7 +20,7 @@ main(argc, argv)
 compute(x)
 	int x;
 { return x; }
-#define	MAX(a, b)	((a) > (b) ? (a) : (b))
+\043define	MAX(a, b)	((a) > (b) ? (a) : (b))
 struct s { int a; } f2() { }
 -- case
 step: ctags a.c

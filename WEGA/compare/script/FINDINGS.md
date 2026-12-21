@@ -33,3 +33,18 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | doshell | the shell of the user with an environment of its own |
 | done | the mode 0644; the argument of exit |
 | newenv | not in the base |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 342 of 390 instructions of the own code (88 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| check | 6/14 |  |
+| doinput | 41/43 |  |
+| done | 8/9 |  |
+| dooutput | 63/65 |  |
+| doshell | 31/35 |  |
+| fail | 0/7 |  |
+| flsh | 0/4 |  |
+| main | 127/147 |  |

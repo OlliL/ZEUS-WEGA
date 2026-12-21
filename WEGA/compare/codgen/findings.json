@@ -2891,5 +2891,373 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 12071,
+  "of": 15007,
+  "functions": {
+   "p2init": {
+    "reached": "102/121"
+   },
+   "mainp2": {
+    "reached": "289/390"
+   },
+   "p2compile": {
+    "reached": "65/66"
+   },
+   "delay": {
+    "reached": "188/206"
+   },
+   "prcook": {
+    "reached": "0/59"
+   },
+   "order": {
+    "reached": "357/385"
+   },
+   "store": {
+    "reached": "104/107"
+   },
+   "ffld": {
+    "reached": "108/110"
+   },
+   "argprep": {
+    "reached": "63/65"
+   },
+   "rddata": {
+    "reached": "60/64"
+   },
+   "rdsym": {
+    "reached": "64/67"
+   },
+   "readsyms": {
+    "reached": "54/56"
+   },
+   "readtab": {
+    "reached": "16/18"
+   },
+   "readnums": {
+    "reached": "41/45"
+   },
+   "readmems": {
+    "reached": "115/117"
+   },
+   "tagfind": {
+    "reached": "54/55"
+   },
+   "mapn": {
+    "reached": "12/15"
+   },
+   "mapsym": {
+    "reached": "22/26"
+   },
+   "mapnm": {
+    "reached": "207/230"
+   },
+   "nlcheck": {
+    "reached": "14/16"
+   },
+   "eread": {
+    "reached": "111/168"
+   },
+   "rdin2": {
+    "reached": "63/72"
+   },
+   "tsuffix": {
+    "reached": "70/72"
+   },
+   "lineout": {
+    "reached": "0/8"
+   },
+   "efcode": {
+    "reached": "398/410"
+   },
+   "hopcode": {
+    "reached": "31/36"
+   },
+   "geninc": {
+    "reached": "39/48"
+   },
+   "zzzcode": {
+    "reached": "782/1063"
+   },
+   "rmove": {
+    "reached": "88/99"
+   },
+   "shtemp": {
+    "reached": "24/25"
+   },
+   "shincr": {
+    "reached": "36/39"
+   },
+   "conput": {
+    "reached": "33/57"
+   },
+   "insput": {
+    "reached": "0/6"
+   },
+   "upput": {
+    "reached": "66/75"
+   },
+   "adrput": {
+    "reached": "91/138"
+   },
+   "acon": {
+    "reached": "119/124"
+   },
+   "gencall": {
+    "reached": "63/68"
+   },
+   "cbgen": {
+    "reached": "24/34"
+   },
+   "nextcook": {
+    "reached": "21/23"
+   },
+   "lastchance": {
+    "reached": "0/14"
+   },
+   "icright": {
+    "reached": "11/16"
+   },
+   "special": {
+    "reached": "62/73"
+   },
+   "mycanon": {
+    "reached": "29/33"
+   },
+   "mkadrs": {
+    "reached": "63/84"
+   },
+   "notoff": {
+    "reached": "12/18"
+   },
+   "sucomp": {
+    "reached": "646/684"
+   },
+   "mkrall": {
+    "reached": "0/30"
+   },
+   "rallo": {
+    "reached": "131/142"
+   },
+   "offstar": {
+    "reached": "40/43"
+   },
+   "setbin": {
+    "reached": "109/145"
+   },
+   "setstr": {
+    "reached": "23/26"
+   },
+   "setasop": {
+    "reached": "106/165"
+   },
+   "genargs": {
+    "reached": "332/355"
+   },
+   "tshape": {
+    "reached": "106/115"
+   },
+   "ttype": {
+    "reached": "67/89"
+   },
+   "setrew": {
+    "reached": "61/63"
+   },
+   "match": {
+    "reached": "216/223"
+   },
+   "expand": {
+    "reached": "125/169"
+   },
+   "getlr": {
+    "reached": "41/45"
+   },
+   "rbusy": {
+    "reached": "63/69"
+   },
+   "freeparm": {
+    "reached": "17/28"
+   },
+   "allo": {
+    "reached": "296/298"
+   },
+   "freereg": {
+    "reached": "52/91"
+   },
+   "usable": {
+    "reached": "36/41"
+   },
+   "recl2": {
+    "reached": "31/44"
+   },
+   "rwprint": {
+    "reached": "0/46"
+   },
+   "reclaim": {
+    "reached": "252/270"
+   },
+   "pairmate": {
+    "reached": "0/12"
+   },
+   "rsbuild": {
+    "reached": "52/54"
+   },
+   "rsdump": {
+    "reached": "0/62"
+   },
+   "newnode": {
+    "reached": "29/39"
+   },
+   "rcount_reset": {
+    "reached": "0/1"
+   },
+   "roverlap": {
+    "reached": "77/147"
+   },
+   "regjam": {
+    "reached": "173/258"
+   },
+   "getreg": {
+    "reached": "214/285"
+   },
+   "rsreturn": {
+    "reached": "137/158"
+   },
+   "nullsyms": {
+    "reached": "0/20"
+   },
+   "rsfreeall": {
+    "reached": "26/33"
+   },
+   "rspush": {
+    "reached": "0/16"
+   },
+   "rsmerge": {
+    "reached": "0/159"
+   },
+   "rsmatch": {
+    "reached": "0/51"
+   },
+   "rsrelease": {
+    "reached": "0/20"
+   },
+   "rsrelall": {
+    "reached": "0/26"
+   },
+   "rsrestart": {
+    "reached": "0/26"
+   },
+   "syserr": {
+    "reached": "0/11"
+   },
+   "uerror": {
+    "reached": "16/18"
+   },
+   "cerror": {
+    "reached": "23/37"
+   },
+   "werror": {
+    "reached": "0/17"
+   },
+   "talloc": {
+    "reached": "27/29"
+   },
+   "tcheck": {
+    "reached": "16/21"
+   },
+   "tfree1": {
+    "reached": "8/11"
+   },
+   "argsize": {
+    "reached": "28/30"
+   },
+   "tbytes": {
+    "reached": "0/19"
+   },
+   "dexit": {
+    "reached": "6/8"
+   },
+   "tcopy": {
+    "reached": "56/72"
+   },
+   "getmem": {
+    "reached": "36/38"
+   },
+   "endline": {
+    "reached": "19/26"
+   },
+   "parminit": {
+    "reached": "205/229"
+   },
+   "fbegin": {
+    "reached": "82/90"
+   },
+   "tabclear": {
+    "reached": "16/19"
+   },
+   "fixtemp": {
+    "reached": "111/113"
+   },
+   "tmpdump": {
+    "reached": "0/27"
+   },
+   "fixfld": {
+    "reached": "37/60"
+   },
+   "symuse": {
+    "reached": "23/26"
+   },
+   "rfind": {
+    "reached": "176/179"
+   },
+   "nxwork": {
+    "reached": "220/544"
+   },
+   "symreg": {
+    "reached": "27/31"
+   },
+   "regforsym": {
+    "reached": "29/51"
+   },
+   "fcmd": {
+    "reached": "0/44"
+   },
+   "rcmd": {
+    "reached": "127/133"
+   },
+   "scmd": {
+    "reached": "71/100"
+   },
+   "tcmd": {
+    "reached": "103/109"
+   },
+   "memname": {
+    "reached": "35/38"
+   },
+   "gswitch": {
+    "reached": "232/254"
+   },
+   "clocal": {
+    "reached": "112/264"
+   },
+   "foldadd": {
+    "reached": "57/68"
+   },
+   "buildstar": {
+    "reached": "41/56"
+   },
+   "member": {
+    "reached": "48/51"
+   },
+   "optim": {
+    "reached": "402/452"
+   },
+   "conval": {
+    "reached": "87/197"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

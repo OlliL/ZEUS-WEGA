@@ -28,3 +28,23 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | xlucent | VTIME is 10 |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1376 of 1516 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cleanup | 7/8 |  |
+| getrec | 131/133 |  |
+| intrupt | 9/16 |  |
+| load | 141/156 |  |
+| logout | 18/19 |  |
+| main | 321/353 |  |
+| message | 19/25 |  |
+| send | 113/120 |  |
+| sendrec | 104/106 |  |
+| term_to_unix | 24/29 |  |
+| try | 109/113 |  |
+| unix_to_term | 57/79 |  |
+| watch_for_abort | 0/36 |  |

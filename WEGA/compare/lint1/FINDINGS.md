@@ -36,3 +36,89 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | Function | Base | Ours | Bytes | Group |
 |---|---|---|---|---|
 | lprt | `lnp->flgs = ...;` | `flgs: in front of it` | the register of lnp is free | G-REG-KNOWN |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 9375 of 10361 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| adddef | 16/17 |  |
+| andable | 34/36 |  |
+| astype | 53/62 |  |
+| bdty | 29/32 |  |
+| beginit | 49/50 |  |
+| bfcode | 75/78 |  |
+| bufhdr | 104/120 |  |
+| bufsource | 71/85 |  |
+| buildtree | 607/671 |  |
+| cerror | 26/28 |  |
+| chkpun | 126/141 |  |
+| chkstr | 29/66 |  |
+| clearst | 74/77 |  |
+| clocal | 157/166 |  |
+| commdec | 13/15 |  |
+| conval | 157/180 |  |
+| dclstruct | 191/204 |  |
+| defid | 400/446 |  |
+| doinit | 106/118 |  |
+| dstash | 11/13 |  |
+| econvert | 32/49 |  |
+| ejobcode | 62/68 |  |
+| endinit | 82/87 |  |
+| exname | 30/37 |  |
+| falloc | 93/142 |  |
+| fixclass | 77/117 |  |
+| fldal | 15/19 |  |
+| fldcon | 41/54 |  |
+| fortarg | 0/33 |  |
+| ftnend | 27/33 |  |
+| getstr | 41/61 |  |
+| hdrclose | 10/13 |  |
+| hide | 37/40 |  |
+| icons | 21/23 |  |
+| ilbrace | 27/32 |  |
+| inforce | 63/65 |  |
+| instk | 127/131 |  |
+| lerror | 22/30 |  |
+| lookup | 83/84 |  |
+| lprt | 292/304 |  |
+| lpta | 41/45 |  |
+| lxcom | 99/106 |  |
+| lxres | 164/179 |  |
+| lxstr | 166/200 |  |
+| lxtitle | 94/101 |  |
+| main | 122/124 |  |
+| mainp1 | 64/100 |  |
+| mknonuniq | 44/49 |  |
+| nidcl | 43/44 |  |
+| oconvert | 44/47 |  |
+| onintr | 0/22 |  |
+| opact | 190/201 |  |
+| optim | 229/265 |  |
+| psave | 11/13 |  |
+| psize | 25/30 |  |
+| ptmatch | 101/106 |  |
+| putbyte | 0/16 |  |
+| relook | 22/29 |  |
+| rstruct | 56/63 |  |
+| savebc | 20/22 |  |
+| strip | 27/33 |  |
+| swstart | 12/14 |  |
+| talign | 56/72 |  |
+| talloc | 26/30 |  |
+| tcheck | 14/17 |  |
+| tfree1 | 8/11 |  |
+| tmpopen | 61/72 |  |
+| tsize | 68/70 |  |
+| tymatch | 121/123 |  |
+| tymerge | 63/70 |  |
+| types | 79/81 |  |
+| uclass | 17/19 |  |
+| uerror | 16/18 |  |
+| unbuffer | 129/160 |  |
+| unhide | 37/41 |  |
+| upoff | 33/35 |  |
+| where | 21/25 |  |
+| yylex | 563/623 |  |
+| yyparse | 1012/1091 |  |

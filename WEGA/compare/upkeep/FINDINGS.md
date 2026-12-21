@@ -19,3 +19,33 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | getline | 0x0a28 | `*pp = calloc(..); if (*pp == 0)` as two statements. |
 | finish | 0x0d20 | write(nfd, start, (last - start) * sizeof(struct entry)): the original multiplies rr2 in place (`mult rr2,#22; ld r5,r3`): OLD_D2MO of ccv0p (owner 2026-12-01; host/OLDCC.md), no source form gave it. |
 | change | 0x0f54 | `i = 0; for (;;) { if (feof(stdin)) { cfree(ans); return; } ... i = 0; }`: the return inside gives the place of the loop end; with `while`, `for (...)` or a break popt moves the loop head. `continue` (an unknown field) passes by the `i = 0` at the end: i stays negative and "huh ? what's that again ?" is printed. Until 2026-12-16 a goto into a do loop. |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1378 of 1776 instructions of the own code (78 %). onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| add | 47/53 |  |
+| ask | 28/34 |  |
+| change | 85/155 |  |
+| cmp | 0/22 |  |
+| correct | 89/111 |  |
+| diff | 114/137 |  |
+| do_input | 42/51 |  |
+| fatal | 13/15 |  |
+| finish | 71/98 |  |
+| getline | 72/131 |  |
+| init | 67/81 |  |
+| lower | 11/12 |  |
+| main | 162/168 |  |
+| mktmps | 33/35 |  |
+| modify | 84/97 |  |
+| onintr | 0/11 |  |
+| pentry | 26/29 |  |
+| readc | 37/45 |  |
+| setup | 18/20 |  |
+| show | 55/62 |  |
+| update | 128/196 |  |
+| usage | 16/17 |  |
+| warn | 0/16 |  |

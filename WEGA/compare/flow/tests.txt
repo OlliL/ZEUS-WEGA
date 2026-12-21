@@ -5,7 +5,7 @@
 == all
 # man: no options: the three tables; the trace files are removed
 -- a.c
-#include <stdio.h>
+\043include <stdio.h>
 int (*fp)();
 main() { foo(); bar(1); printf("x"); (*fp)(); }
 foo() { bar(2); }

@@ -22,3 +22,35 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | main | setret of the system in place of setjmp |
 | error | longret of the system in place of longjmp |
 | eopen | no test of the directory of the file |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3760 of 3918 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| address | 143/145 |  |
+| append | 41/44 |  |
+| blkio | 19/21 |  |
+| commands | 456/472 |  |
+| compile | 296/311 |  |
+| compsub | 75/81 |  |
+| crblock | 49/54 |  |
+| crinit | 212/216 |  |
+| dosub | 83/87 |  |
+| eopen | 95/99 |  |
+| error | 54/57 |  |
+| error1 | 6/8 |  |
+| filename | 97/101 |  |
+| getblock | 55/91 |  |
+| global | 93/99 |  |
+| globaln | 121/129 |  |
+| main | 142/151 |  |
+| mkfunny | 42/43 |  |
+| onhup | 24/25 |  |
+| onintr | 14/18 |  |
+| onpipe | 0/3 |  |
+| place | 18/20 |  |
+| putfile | 68/79 |  |
+| quit | 15/16 |  |
+| unixcom | 122/128 |  |

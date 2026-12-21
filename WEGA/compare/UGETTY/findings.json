@@ -238,5 +238,61 @@
     "0x0ae8"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 509,
+  "of": 652,
+  "functions": {
+   "main": {
+    "reached": "238/257"
+   },
+   "puts": {
+    "reached": "0/20"
+   },
+   "putchr": {
+    "reached": "0/17"
+   },
+   "hangup": {
+    "reached": "6/17"
+   },
+   "bailout": {
+    "reached": "0/8"
+   },
+   "utscan": {
+    "reached": "18/36"
+   },
+   "err": {
+    "reached": "6/8"
+   },
+   "hupclr": {
+    "reached": "0/3"
+   },
+   "sleep": {
+    "reached": "35/60"
+   },
+   "stty": {
+    "reached": "0/8"
+   },
+   "access": {
+    "reached": "6/7"
+   },
+   "brk": {
+    "reached": "0/7"
+   },
+   "chmod": {
+    "reached": "6/7"
+   },
+   "chown": {
+    "reached": "7/8"
+   },
+   "uname": {
+    "reached": "5/6"
+   },
+   "write": {
+    "reached": "6/7"
+   }
+  },
+  "reason": "puts, putchr, bailout, stty: UGETTY writes nothing (its only difference to getty); the hangup and a line that times out."
  }
 }

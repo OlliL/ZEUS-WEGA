@@ -1225,5 +1225,154 @@
    "symptoms": []
   }
  },
- "clusters": {}
+ "clusters": {},
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 4683,
+  "of": 5294,
+  "functions": {
+   "yylex": {
+    "reached": "307/318"
+   },
+   "yylook": {
+    "reached": "168/245"
+   },
+   "yyback": {
+    "reached": "0/17"
+   },
+   "yyinput": {
+    "reached": "0/4"
+   },
+   "yyoutput": {
+    "reached": "0/21"
+   },
+   "yyunput": {
+    "reached": "0/12"
+   },
+   "penter": {
+    "reached": "47/53"
+   },
+   "freetr": {
+    "reached": "51/57"
+   },
+   "cclenter": {
+    "reached": "58/60"
+   },
+   "overflo": {
+    "reached": "0/4"
+   },
+   "cfoll": {
+    "reached": "53/57"
+   },
+   "first": {
+    "reached": "57/64"
+   },
+   "add": {
+    "reached": "29/30"
+   },
+   "cgotofn": {
+    "reached": "586/601"
+   },
+   "main": {
+    "reached": "129/145"
+   },
+   "logit": {
+    "reached": "10/88"
+   },
+   "msgfiles": {
+    "reached": "0/100"
+   },
+   "ptoken": {
+    "reached": "0/23"
+   },
+   "tokname": {
+    "reached": "0/14"
+   },
+   "makesymtab": {
+    "reached": "18/21"
+   },
+   "freesymtab": {
+    "reached": "7/51"
+   },
+   "setsymtab": {
+    "reached": "46/50"
+   },
+   "setfval": {
+    "reached": "16/19"
+   },
+   "getfval": {
+    "reached": "22/27"
+   },
+   "checkval": {
+    "reached": "16/23"
+   },
+   "tostring": {
+    "reached": "18/22"
+   },
+   "fldbld": {
+    "reached": "161/188"
+   },
+   "recbld": {
+    "reached": "40/44"
+   },
+   "error": {
+    "reached": "31/33"
+   },
+   "PUTS": {
+    "reached": "0/4"
+   },
+   "isnumber": {
+    "reached": "117/131"
+   },
+   "execute": {
+    "reached": "79/83"
+   },
+   "program": {
+    "reached": "80/83"
+   },
+   "matchop": {
+    "reached": "39/42"
+   },
+   "boolop": {
+    "reached": "79/85"
+   },
+   "relop": {
+    "reached": "75/82"
+   },
+   "gettemp": {
+    "reached": "31/34"
+   },
+   "format": {
+    "reached": "160/164"
+   },
+   "arith": {
+    "reached": "63/67"
+   },
+   "assign": {
+    "reached": "67/72"
+   },
+   "split": {
+    "reached": "123/126"
+   },
+   "jump": {
+    "reached": "26/30"
+   },
+   "fncn": {
+    "reached": "58/62"
+   },
+   "print": {
+    "reached": "62/66"
+   },
+   "nullproc": {
+    "reached": "0/5"
+   },
+   "ALLOC": {
+    "reached": "11/14"
+   },
+   "stat1": {
+    "reached": "0/10"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

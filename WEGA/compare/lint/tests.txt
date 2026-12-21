@@ -5,7 +5,7 @@
 
 == warnings
 -- a.c
-#include <stdio.h>
+\043include <stdio.h>
 int f(a, b)
 int a;
 {
@@ -28,7 +28,7 @@ expect: output contains 'printf'
 == portable
 # src: -p: the check for portability (llib-port.ln instead of llib-lc.ln)
 -- a.c
-#include <stdio.h>
+\043include <stdio.h>
 int f(a, b)
 int a;
 {
@@ -49,7 +49,7 @@ expect: output contains 'unused unused in function f'
 == no-library
 # src: -n: no library, so no check of the library functions
 -- a.c
-#include <stdio.h>
+\043include <stdio.h>
 int f(a, b)
 int a;
 {
@@ -106,11 +106,11 @@ expect: exit 0
 -- c.c
 main()
 {
-#ifdef X
+\043ifdef X
 	return 1;
-#else
+\043else
 	int y;
-#endif
+\043endif
 }
 -- case
 step: /usr/bin/lint -DX c.c

@@ -288,5 +288,49 @@
     "0x08b2"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 852,
+  "of": 975,
+  "functions": {
+   "main": {
+    "reached": "175/180"
+   },
+   "nop": {
+    "reached": "0/2"
+   },
+   "s": {
+    "reached": "15/17"
+   },
+   "an": {
+    "reached": "12/15"
+   },
+   "ncy": {
+    "reached": "0/20"
+   },
+   "tion": {
+    "reached": "14/25"
+   },
+   "CCe": {
+    "reached": "37/67"
+   },
+   "VCe": {
+    "reached": "47/49"
+   },
+   "putw": {
+    "reached": "60/83"
+   },
+   "monosyl": {
+    "reached": "39/40"
+   },
+   "skipv": {
+    "reached": "0/23"
+   },
+   "vowel": {
+    "reached": "20/21"
+   }
+  },
+  "reason": "Rules whose stems the hlist of the tree does not hold; the -b (British) forms."
  }
 }

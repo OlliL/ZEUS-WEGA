@@ -21,3 +21,26 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/ex/exrecover.c` | `plexus cmd/plx/ex/exrecover.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 677 of 902 instructions of the own code (75 %). scrapbad (a buffer whose line pointers point beyond its end: a damaged temporary file), the write and system errors, the debug printf of exrecover; preserve is a stub.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| blkio | 20/21 |  |
+| enter | 41/75 |  |
+| error | 18/20 |  |
+| fprintf | 21/23 |  |
+| getblock | 40/54 |  |
+| getline | 27/34 |  |
+| listfiles | 102/108 |  |
+| main | 125/136 |  |
+| preserve | 0/1 |  |
+| printf | 0/22 |  |
+| putfile | 49/65 |  |
+| qucmp | 23/25 |  |
+| scrapbad | 71/127 |  |
+| sprintf | 0/30 |  |
+| syserror | 0/19 |  |
+| wrerror | 0/2 |  |

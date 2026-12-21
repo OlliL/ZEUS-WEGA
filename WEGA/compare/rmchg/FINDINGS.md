@@ -47,3 +47,38 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | doixg | alloc and free in place of alloca |
 | pf_ab | alloc and free in place of alloca |
 | xrm | Xcreate = Xiop = 0: the two names the other way round (every compiler stores such a chain from the right) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2310 of 2665 instructions of the own code (87 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| auxf | 35/41 |  |
+| chksid | 20/24 |  |
+| ck_lock | 0/33 |  |
+| date_ab | 127/136 |  |
+| del_ab | 96/101 |  |
+| do_file | 47/105 |  |
+| dodelt | 155/160 |  |
+| dohist | 81/86 |  |
+| doixg | 70/72 |  |
+| finduser | 32/53 |  |
+| flushline | 31/85 |  |
+| flushto | 28/30 |  |
+| fmterr | 11/14 |  |
+| g2 | 31/34 |  |
+| getadel | 14/16 |  |
+| getline | 49/60 |  |
+| getresp | 66/79 |  |
+| main | 136/141 |  |
+| malloc | 9/10 |  |
+| mosize | 15/17 |  |
+| mrfixup | 71/74 |  |
+| permiss | 17/46 |  |
+| pf_ab | 67/102 |  |
+| rmchg | 220/242 |  |
+| sinit | 75/83 |  |
+| stalloc | 16/18 |  |
+| stats_ab | 40/43 |  |
+| valmrs | 36/45 |  |

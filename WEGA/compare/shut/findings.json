@@ -114,5 +114,31 @@
     "0x0042"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 198,
+  "of": 268,
+  "functions": {
+   "main": {
+    "reached": "59/64"
+   },
+   "shutdown": {
+    "reached": "15/42"
+   },
+   "timeout": {
+    "reached": "0/4"
+   },
+   "broadcast": {
+    "reached": "55/83"
+   },
+   "warning": {
+    "reached": "20/24"
+   },
+   "error": {
+    "reached": "12/14"
+   }
+  },
+  "reason": "shutdown and timeout: the system going down in earnest (the corpus stops before it), broadcast to more terminals than the console."
  }
 }

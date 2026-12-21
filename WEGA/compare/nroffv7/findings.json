@@ -2634,5 +2634,256 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 8065,
+  "of": 8782,
+  "functions": {
+   "main": {
+    "reached": "232/269"
+   },
+   "catch": {
+    "reached": "0/3"
+   },
+   "fpecatch": {
+    "reached": "0/6"
+   },
+   "kcatch": {
+    "reached": "0/6"
+   },
+   "init1": {
+    "reached": "33/39"
+   },
+   "init2": {
+    "reached": "61/73"
+   },
+   "getch": {
+    "reached": "227/250"
+   },
+   "popf": {
+    "reached": "49/65"
+   },
+   "flushi": {
+    "reached": "21/22"
+   },
+   "caseso": {
+    "reached": "54/67"
+   },
+   "flusho": {
+    "reached": "53/69"
+   },
+   "done": {
+    "reached": "52/61"
+   },
+   "done1": {
+    "reached": "11/24"
+   },
+   "done2": {
+    "reached": "7/10"
+   },
+   "done3": {
+    "reached": "25/27"
+   },
+   "edone": {
+    "reached": "10/12"
+   },
+   "casepi": {
+    "reached": "43/51"
+   },
+   "casede": {
+    "reached": "50/54"
+   },
+   "finds": {
+    "reached": "89/95"
+   },
+   "alloc": {
+    "reached": "25/27"
+   },
+   "ffree": {
+    "reached": "16/26"
+   },
+   "wbf": {
+    "reached": "56/60"
+   },
+   "incoff": {
+    "reached": "29/33"
+   },
+   "popi": {
+    "reached": "32/34"
+   },
+   "pushi": {
+    "reached": "50/52"
+   },
+   "setbrk": {
+    "reached": "15/20"
+   },
+   "setstr": {
+    "reached": "37/39"
+   },
+   "collect": {
+    "reached": "97/106"
+   },
+   "casetl": {
+    "reached": "108/121"
+   },
+   "casepc": {
+    "reached": "0/4"
+   },
+   "casepm": {
+    "reached": "0/84"
+   },
+   "kvt": {
+    "reached": "0/38"
+   },
+   "setn": {
+    "reached": "134/145"
+   },
+   "findr": {
+    "reached": "38/50"
+   },
+   "roman": {
+    "reached": "18/24"
+   },
+   "wrc": {
+    "reached": "11/13"
+   },
+   "atoi0": {
+    "reached": "150/153"
+   },
+   "ckph": {
+    "reached": "13/15"
+   },
+   "atoi1": {
+    "reached": "143/149"
+   },
+   "casead": {
+    "reached": "26/34"
+   },
+   "casepl": {
+    "reached": "17/19"
+   },
+   "casewh": {
+    "reached": "39/42"
+   },
+   "casebp": {
+    "reached": "25/26"
+   },
+   "casetm": {
+    "reached": "32/38"
+   },
+   "casesp": {
+    "reached": "40/48"
+   },
+   "casert": {
+    "reached": "24/28"
+   },
+   "casefl": {
+    "reached": "0/3"
+   },
+   "caseev": {
+    "reached": "72/76"
+   },
+   "caseie": {
+    "reached": "6/11"
+   },
+   "eatblk": {
+    "reached": "24/26"
+   },
+   "cmpstr": {
+    "reached": "113/117"
+   },
+   "caserd": {
+    "reached": "10/27"
+   },
+   "caseli": {
+    "reached": "17/19"
+   },
+   "casene": {
+    "reached": "22/23"
+   },
+   "caseul": {
+    "reached": "26/32"
+   },
+   "casemk": {
+    "reached": "24/27"
+   },
+   "casesv": {
+    "reached": "17/18"
+   },
+   "caseab": {
+    "reached": "5/6"
+   },
+   "width": {
+    "reached": "52/53"
+   },
+   "setwd": {
+    "reached": "64/76"
+   },
+   "casefz": {
+    "reached": "0/1"
+   },
+   "getlg": {
+    "reached": "0/5"
+   },
+   "tbreak": {
+    "reached": "194/208"
+   },
+   "text": {
+    "reached": "115/116"
+   },
+   "nofill": {
+    "reached": "61/64"
+   },
+   "callsp": {
+    "reached": "11/13"
+   },
+   "storeline": {
+    "reached": "38/51"
+   },
+   "newline": {
+    "reached": "152/181"
+   },
+   "getword": {
+    "reached": "107/125"
+   },
+   "gettch": {
+    "reached": "39/42"
+   },
+   "caseht": {
+    "reached": "0/9"
+   },
+   "casehw": {
+    "reached": "43/44"
+   },
+   "exword": {
+    "reached": "56/66"
+   },
+   "suffix": {
+    "reached": "95/99"
+   },
+   "digram": {
+    "reached": "72/79"
+   },
+   "setline": {
+    "reached": "78/117"
+   },
+   "setov": {
+    "reached": "120/165"
+   },
+   "setvline": {
+    "reached": "87/93"
+   },
+   "ptout1": {
+    "reached": "157/159"
+   },
+   "plot": {
+    "reached": "61/63"
+   },
+   "callex": {
+    "reached": "0/2"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

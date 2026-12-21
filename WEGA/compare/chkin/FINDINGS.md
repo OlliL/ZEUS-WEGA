@@ -22,3 +22,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | apply | 0x0fec | nested if (cmd != *) if (curline >= n1) switch ... else putline, else putline: the registers of the original switch with cc; the same code for ccv0 (chkout) as the && form. |
 | setnames | 0x124a | sprintf(outname, "%s/%s", dir, basename(chkname)) and strcpy(outname, basename(chkname)): the call as argument, no variable q (the frame of the original). |
 | keyword | 0x13ec | `for (p = line; *p; )`: a keyword adds 3 and goes on with `continue`, the others share the print of %c or (an unknown letter) only the p++ by `goto next`; `for (...; p++)` with p += 2 differs (2026-12-16, until then a loop of three gotos). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 999 of 1069 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| copyfile | 71/102 |  |
+| delta | 81/95 |  |
+| doit | 219/227 |  |
+| fclosechk | 15/16 |  |
+| getvers | 67/68 |  |
+| ioerror | 15/16 |  |
+| main | 112/116 |  |
+| mkversion | 69/78 |  |
+| onintr | 22/23 |  |

@@ -502,5 +502,64 @@
    "kind": "proven",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 992,
+  "of": 1330,
+  "functions": {
+   "malloc": {
+    "reached": "9/10"
+   },
+   "main": {
+    "reached": "138/141"
+   },
+   "unget": {
+    "reached": "115/118"
+   },
+   "edpfile": {
+    "reached": "114/115"
+   },
+   "chksid": {
+    "reached": "20/24"
+   },
+   "logname": {
+    "reached": "14/16"
+   },
+   "date_ab": {
+    "reached": "115/136"
+   },
+   "mosize": {
+    "reached": "11/17"
+   },
+   "g2": {
+    "reached": "31/34"
+   },
+   "sid_ba": {
+    "reached": "20/30"
+   },
+   "sinit": {
+    "reached": "34/83"
+   },
+   "fmterr": {
+    "reached": "0/14"
+   },
+   "getline": {
+    "reached": "0/60"
+   },
+   "putline": {
+    "reached": "0/60"
+   },
+   "flushline": {
+    "reached": "0/85"
+   },
+   "xrm": {
+    "reached": "0/10"
+   },
+   "auxf": {
+    "reached": "35/41"
+   }
+  },
+  "reason": "Functions of the shared SCCS modules (comobj.a) it never calls; fork that fails (B2b)."
  }
 }

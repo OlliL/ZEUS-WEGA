@@ -22,3 +22,24 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/cmd/lint/lerror2.c` | `sys3 usr/src/cmd/lint/lerror2.c` |  |
 | `src/cmd/lint/lpass2.c` | `sys3 usr/src/cmd/lint/lpass2.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 830 of 1133 instructions of the own code (73 %). ptb, pst, lerror (the debugging output, called only under a flag the driver never gives), onintr (an interrupt during the pass), unbuffer for a full buffer.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| buffer | 64/72 |  |
+| chkcompat | 110/142 |  |
+| chktype | 35/58 |  |
+| find | 50/54 |  |
+| lastone | 79/83 |  |
+| lerror | 0/30 |  |
+| main | 68/74 |  |
+| onintr | 0/22 |  |
+| pst | 0/28 |  |
+| ptb | 0/36 |  |
+| tget | 11/14 |  |
+| tmpopen | 30/39 |  |
+| un2buffer | 125/143 |  |
+| unbuffer | 18/98 |  |

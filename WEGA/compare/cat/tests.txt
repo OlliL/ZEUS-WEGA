@@ -439,3 +439,22 @@ line 0299 of a file longer than one buffer
 abc
 -- case
 step: cat t.in t.in t.in
+
+== input-is-output
+# src (175 B4): a file that is the standard output itself: "input NAME is output" (with -s silent), also for the standard
+# input on the same file ("-"); the others are copied, status 2
+-- t.in
+some text
+-- case
+step: sh -c 'cat b t.in b >> t.in; echo status $?'
+step: sh -c 'cat -s t.in >> t.in; echo status $?'
+step: sh -c 'cat < t.in >> t.in; echo status $?'
+step: sh -c 'cat t.in'
+
+== output-error
+# src (175 B4): the standard output on a full file system: "output error", status 2 (-s: silent)
+-- case
+machine: space . 2
+host: python3 -c "open('big','w').write('x'*5000)"
+step: sh -c 'cat big > out; echo status $?'
+step: sh -c 'cat -s big > out2; echo status $?'

@@ -31,3 +31,19 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | yylex | yylval is a union (.s) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1167 of 1369 instructions of the own code (85 %). step: regexp.h code that expr never calls (it matches anchored); the branches of yyparse for syntax errors.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| advance | 238/268 |  |
+| compile | 291/318 |  |
+| conj | 58/62 |  |
+| ecmp | 25/27 |  |
+| errxx | 4/6 |  |
+| main | 6/8 |  |
+| step | 0/44 |  |
+| yyerror | 8/10 |  |
+| yyparse | 188/277 |  |

@@ -40,3 +40,29 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|
 | admin | setret of the system in place of setjmp |
 | xrm | Xcreate = Xiop = 0: the two names the other way round (every compiler stores such a chain from the right) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2454 of 2723 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| adjust | 95/105 |  |
+| admin | 692/713 |  |
+| auxf | 35/41 |  |
+| chkid | 40/44 |  |
+| chksid | 20/24 |  |
+| clean_up | 24/26 |  |
+| dohist | 0/86 |  |
+| fgetchk | 30/37 |  |
+| flushto | 28/30 |  |
+| fmterr | 11/14 |  |
+| getline | 49/60 |  |
+| getresp | 0/79 |  |
+| main | 404/407 |  |
+| malloc | 9/10 |  |
+| sid_ab | 27/29 |  |
+| sid_ba | 20/30 |  |
+| sinit | 77/83 |  |
+| stats_ab | 40/43 |  |
+| valmrs | 36/45 |  |

@@ -35,3 +35,23 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | casefp | the width table is an s.out |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1696 of 1820 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| casefp | 97/116 |  |
+| dostop | 64/66 |  |
+| findps | 19/23 |  |
+| getcw | 105/109 |  |
+| getfz | 28/32 |  |
+| mchbits | 58/70 |  |
+| ptlead | 57/70 |  |
+| ptout | 174/178 |  |
+| ptout0 | 165/208 |  |
+| ptps | 55/59 |  |
+| setfont | 47/49 |  |
+| setwd | 82/94 |  |
+| width | 71/72 |  |

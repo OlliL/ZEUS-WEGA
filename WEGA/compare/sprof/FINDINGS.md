@@ -18,3 +18,15 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | valcmp | 0x0682 | as prof, the values long |
 | timcmp | 0x06b0 | as prof |
 | done | 0x0700 | as prof |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 424 of 437 instructions of the own code (97 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| done | 2/3 |  |
+| main | 379/388 |  |
+| max | 7/8 |  |
+| min | 7/8 |  |
+| valcmp | 17/18 |  |

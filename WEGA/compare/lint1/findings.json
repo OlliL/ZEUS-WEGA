@@ -1254,5 +1254,250 @@
     "0x79cc"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 9375,
+  "of": 10361,
+  "functions": {
+   "buildtree": {
+    "reached": "607/671"
+   },
+   "chkstr": {
+    "reached": "29/66"
+   },
+   "conval": {
+    "reached": "157/180"
+   },
+   "chkpun": {
+    "reached": "126/141"
+   },
+   "psize": {
+    "reached": "25/30"
+   },
+   "econvert": {
+    "reached": "32/49"
+   },
+   "oconvert": {
+    "reached": "44/47"
+   },
+   "ptmatch": {
+    "reached": "101/106"
+   },
+   "tymatch": {
+    "reached": "121/123"
+   },
+   "icons": {
+    "reached": "21/23"
+   },
+   "opact": {
+    "reached": "190/201"
+   },
+   "defid": {
+    "reached": "400/446"
+   },
+   "psave": {
+    "reached": "11/13"
+   },
+   "ftnend": {
+    "reached": "27/33"
+   },
+   "rstruct": {
+    "reached": "56/63"
+   },
+   "dclstruct": {
+    "reached": "191/204"
+   },
+   "talign": {
+    "reached": "56/72"
+   },
+   "tsize": {
+    "reached": "68/70"
+   },
+   "inforce": {
+    "reached": "63/65"
+   },
+   "beginit": {
+    "reached": "49/50"
+   },
+   "instk": {
+    "reached": "127/131"
+   },
+   "getstr": {
+    "reached": "41/61"
+   },
+   "putbyte": {
+    "reached": "0/16"
+   },
+   "endinit": {
+    "reached": "82/87"
+   },
+   "doinit": {
+    "reached": "106/118"
+   },
+   "ilbrace": {
+    "reached": "27/32"
+   },
+   "upoff": {
+    "reached": "33/35"
+   },
+   "falloc": {
+    "reached": "93/142"
+   },
+   "nidcl": {
+    "reached": "43/44"
+   },
+   "types": {
+    "reached": "79/81"
+   },
+   "tymerge": {
+    "reached": "63/70"
+   },
+   "uclass": {
+    "reached": "17/19"
+   },
+   "fixclass": {
+    "reached": "77/117"
+   },
+   "mknonuniq": {
+    "reached": "44/49"
+   },
+   "lookup": {
+    "reached": "83/84"
+   },
+   "relook": {
+    "reached": "22/29"
+   },
+   "clearst": {
+    "reached": "74/77"
+   },
+   "hide": {
+    "reached": "37/40"
+   },
+   "unhide": {
+    "reached": "37/41"
+   },
+   "mainp1": {
+    "reached": "64/100"
+   },
+   "lxstr": {
+    "reached": "166/200"
+   },
+   "lxcom": {
+    "reached": "99/106"
+   },
+   "yylex": {
+    "reached": "563/623"
+   },
+   "lxres": {
+    "reached": "164/179"
+   },
+   "lxtitle": {
+    "reached": "94/101"
+   },
+   "uerror": {
+    "reached": "16/18"
+   },
+   "cerror": {
+    "reached": "26/28"
+   },
+   "talloc": {
+    "reached": "26/30"
+   },
+   "tcheck": {
+    "reached": "14/17"
+   },
+   "tfree1": {
+    "reached": "8/11"
+   },
+   "fortarg": {
+    "reached": "0/33"
+   },
+   "optim": {
+    "reached": "229/265"
+   },
+   "bdty": {
+    "reached": "29/32"
+   },
+   "dstash": {
+    "reached": "11/13"
+   },
+   "savebc": {
+    "reached": "20/22"
+   },
+   "adddef": {
+    "reached": "16/17"
+   },
+   "swstart": {
+    "reached": "12/14"
+   },
+   "yyparse": {
+    "reached": "1012/1091"
+   },
+   "tmpopen": {
+    "reached": "61/72"
+   },
+   "hdrclose": {
+    "reached": "10/13"
+   },
+   "lerror": {
+    "reached": "22/30"
+   },
+   "bufsource": {
+    "reached": "71/85"
+   },
+   "bufhdr": {
+    "reached": "104/120"
+   },
+   "unbuffer": {
+    "reached": "129/160"
+   },
+   "onintr": {
+    "reached": "0/22"
+   },
+   "ejobcode": {
+    "reached": "62/68"
+   },
+   "astype": {
+    "reached": "53/62"
+   },
+   "bfcode": {
+    "reached": "75/78"
+   },
+   "lpta": {
+    "reached": "41/45"
+   },
+   "lprt": {
+    "reached": "292/304"
+   },
+   "andable": {
+    "reached": "34/36"
+   },
+   "clocal": {
+    "reached": "157/166"
+   },
+   "exname": {
+    "reached": "30/37"
+   },
+   "strip": {
+    "reached": "27/33"
+   },
+   "where": {
+    "reached": "21/25"
+   },
+   "fldal": {
+    "reached": "15/19"
+   },
+   "main": {
+    "reached": "122/124"
+   },
+   "commdec": {
+    "reached": "13/15"
+   },
+   "fldcon": {
+    "reached": "41/54"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

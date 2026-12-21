@@ -2,7 +2,8 @@
 
 ## Status
 
-open (in work since 2026-12-19; planned by the owner 2026-11-25): step 1 (Inventory below) and phase A done, phase B next. Runs at the end of the restoration, before the tag `WEGA_3.1`.
+done 2026-12-21 (in work since 2026-12-19; planned by the owner 2026-11-25): the inventory, phase A (the emulator and the runner) and phase B (the
+cases, the coverage 72 -> 87.5 %). The devices still missing went to increment 176. Runs at the end of the restoration, before the tag `WEGA_3.1`.
 
 ## Goal
 
@@ -51,7 +52,9 @@ Most instructions not reached: ex 8236, uucico 7400, csh 4970, lint1 4963, codge
 3364, more 2901, gopt 2760, nroff 2632, adb 2539, sld 2492, troff 2303, deroff 2205.
 
 No corpus at all: `usr/lib/ex2.13recover`, the scripts of `usr/lib/acct` (runacct, monacct, prdaily, ...), `etc/rc`,
-`etc/rc_csh`.
+`etc/rc_csh`. B3 (2026-12-20): ex2.13recover has a corpus (usage, no buffer, buffers made by the original ex: -r, DIR NAME,
+versions, /tmp). The scripts get none: they are installed as they are (checkall compares their bytes), and a corpus would
+run the same text on both sides with the same tools of the tree.
 
 ### Possible today, but noted as impossible or without a case (measured 2026-12-19 with the originals)
 
@@ -181,8 +184,19 @@ Phase B, the cases (against the shipped build):
     reaches: KNOWLEDGE.md), plzcg 73 (functions of the shared units that it never calls), dc (the memory full), vls, vnews, fse: no symbols in the build, so
     their 74, 65, 70 count the whole curses library; compare/fse has 76 cases
 - order (owner 2026-12-20): B6 before B3; a full checkall has not run since B2a, the one of B6 covers it
-- [ ] B3 the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below)
-- [ ] B4 the coverage measured again; every function not reached has a case or a recorded reason (`findings.json`)
+- [x] B3 (2026-12-20) the programs without a corpus; the messages of tbl, neqn, eqn, nroffv7, troffv7 (below). The aim (owner 2026-12-20): 80 to 90 % of a
+  program, not 100 %: what is not worth a case gets a recorded reason. New: the corpus of ex2.13recover (its buffers made by the original ex);
+  tbl `limits`, neqn and eqn `limits-2`, nroffv7 and troffv7 `x-limits-2` (the sections below say what each reaches and what is not reachable).
+  The scripts of usr/lib/acct, etc/rc, etc/rc_csh get no corpus (Inventory). Found: lines of a file of a case that begin with `#` are comments
+  of the case file and never reached the program (`#include`, `#define` of C sources, the field delimiter of roff, the first line of a csh
+  script, a `#` typed as input): written `\043` in cref, ctags, flow, lint, lint1, lint2, plz, zmenu, csh, nroff, troff, nroffv7, troffv7;
+  the original and the shipped build stay equal on all of them. A row of KNOWLEDGE.md: exrecover counts every buffer twice
+- [x] B4 (2026-12-21) the coverage measured again (`$P8000/tmp/tmp/corpuscov-b3`): 420482 of 480739 instructions of the own code (87.5 %, at the
+  start of 175 72 %); 292 programs, 41 below 80 %. Each program has its coverage in `findings.json` (`coverage`: the functions not run
+  completely, the reason of the program or of a function; `host/tools/covnotes.py`, FINDINGS.md "Not reached by the corpus"); a program
+  without findings has a `findings.json` with the coverage alone. A specific reason for every program below 80 % and those of B1, B2; the
+  others have the general one (above the aim of 80 to 90 %). New cases: expr 70 -> 85 and grep 74 -> 95 (the forms of regexp.h), regcmp 75 -> 84
+  (octal escapes), cat 78 -> 89 (input is output, a full file system), spellprog 76 -> 87 (every suffix rule), tail (-f, `follow`)
 - [x] B5 (2026-12-20: checkall of all corpora cold ALL OK; the list in front of B2, owner 2026-12-20) the emulator and the runner once more: what phase B has found, in one change (it makes every result of all corpora cold), each with a test
   of the emulator; then the cases that waited for it, checkall ALL OK, `compare/CORPORA` in the order of the times
   - [x] 1 (2026-12-20) `machine: space DIR N 0`: a directory of the tree that is not in the layer yet takes the first new file in spite of it (B1d)
@@ -343,6 +357,12 @@ source and add the case.
 
 Also without a case: `-TX` only with a boxed table of two lines; the 1403 forms of the double lines and of text blocks.
 
+Done in B3 (2026-12-20, case `limits`): too many columns (a second format line wider than the first), too long spec line,
+too many columns for registers, vertical spanning in the first row (below a full line), no real lines, too many text block
+diversions, no delimiters left. Not reachable (reasons in the case): tried to widen table in T&, No data in table, Too many
+characters in table, too much backup. No case: no space for characters (the line where calloc fails depends on the data
+size of the build).
+
 ### neqn and eqn: messages of the source without a case (entered 2026-12-07, owner)
 
 Not a gap of the emulator. `compare/neqn/tests.txt` and `compare/eqn/tests.txt` (18 cases each, the same inputs) reach:
@@ -362,6 +382,12 @@ originals). Not reached, to do here:
 The three fatal cases of `delim` and `define` print `file NAME` with a name read behind the arguments (the environment of
 the case: `PATH=/bin:/usr/bin`, `HOME=/`): the corpus compares it as it comes.
 
+Done in B3 (2026-12-20, case `limits-2` of both): Bizarre delimiters (a word of 400 characters), Unterminated definition
+(a quoted definition of 400 characters). Not reachable: out of space in strsave and lookup (malloc), funny type. Left out
+(2026-12-21: in the machine of the checkall they differ from the single run): input line too long (a line of 1300 characters;
+getline writes in[MAXLINE], behind the buffer) and the overflow of the parse stack (300 nested braces print what an earlier
+program left in memory).
+
 ### nroffv7 and troffv7: cases left out (entered 2026-12-07)
 
 `compare/nroffv7/tests.txt` (14 cases) and `compare/troffv7/tests.txt` (13 cases; troffv7 with `-t` or `-a`).
@@ -376,21 +402,33 @@ the case: `PATH=/bin:/usr/bin`, `HOME=/`): the corpus compares it as it comes.
 | "Too many string/macro names.", "Out of temp file space.", "Bad storage allocation.", "Cannot divert.", "Exception word list full.", "Zero field width.", "Excessive paper use.", "Cannot create temp file.", "Interrupt" | not tried (limits and signals) | inputs that reach the limits; a signal during the run |
 | `.fp` with a font file: the widths read at offset 26 (KNOWLEDGE.md quirks) | the case typesetter mounts H: original and build alike; the wrong widths are not shown against a right table | a case that shows the widths of a mounted font against the table of the file |
 
+Done since (A6, B2h, B3 2026-12-20): Too many page numbers (page-list-long), -q, .rd, -i, .pi (x-input, x-pipe), the
+typesetter (device-cat), Too many string/macro names (x-manynames); B3 case `x-limits-2`: Exception word list full, Zero
+field width, Cannot divert. Not done, with nroffv7 at 91 % and troffv7 at 93 % (aim 80 to 90 %): the date registers
+(only the time of the machine), Out of temp file space, Bad storage allocation, Cannot create temp file (the limits of the
+temporary file and malloc), Excessive paper use (only on the typesetter device, not with -t), Interrupt (a signal while it
+formats), the widths of a mounted font against the table of the file.
+Found in B3: the field lines of the cases x-fields (and of a case of tabs) began with `#`, the comment of the case file, and
+never reached the program; written as `\043` now in nroff, troff, nroffv7, troffv7. The same in cref, ctags, flow, lint,
+lint1, lint2, plz, zmenu (`#include`, `#define`, a `#` typed as input) and csh (the first line `#` of a csh script).
+
 ### Read and write errors of files (entered 2026-12-14, owner)
 
 | Feature | Emulator today | Witnesses waiting for it | Needed |
 |---|---|---|---|
 | a write that fails (a full file system: ENOSPC; a file size limit) and a read that fails (EIO) on a file of the case | the files of the guest are host files: `machine: mount DEV DIR` only sets st_dev below DIR, it has no size; no ulimit; EIO only for a block behind the end of an md partition | /bin/as, /lib/as2, /lib/asz2 (170 3.4): the read and write errors of the intermediate and object files (diskeror and its codes); most programs of the corpora: their messages of a failed read or write have no case | to decide here: e.g. `machine: mount DEV DIR size=N` (the bytes below DIR counted, write and creat fail with ENOSPC at N) and a machine line for EIO on reads below DIR; then the cases of every program that checks its reads and writes |
 
-### New devices (entered 2026-11-28, owner), in the architecture of increment 162
+### Not built (decided at the end of 175, 2026-12-21)
 
-The serial line and /dev/lp belong to 175 (A5, A6; owner 2026-12-19). The other devices that the emulator does not support today
-are built after 175, as drivers of the architecture of
-`162-kernel-memory-model.md` (layers 1 to 6): further terminals (sio tty0, tty2..tty7 with their own backends, sy
-/dev/tty), lp, mt, rd, cpu2 and usr1..6. Witnesses: write and wall to another user's terminal (write `no-permission`:
-ENXIO without a model), remote on /dev/tty0, login and getty beyond the console, rm with a terminal on stdin (its
-corpus says "the emulator has no terminal", written before the console model: to check here first), tar, cpio,
-dump, restor on a tape (mt is not in the installation's /dev: by mknod).
+- stty, gtty (31, 32), bpt (40), syslock (53): no program of the tree is known to use them (A1).
+- devnm: "Cannot open /dev", "/dev stat error": the machine always has /dev; not worth a machine without it.
+- timex: "Can't read /dev/kmem": every machine has /dev/kmem; not worth a machine without it.
+- adb: the core file of a program killed by a signal (the emulator writes none; adb reads the core files a program writes itself, B2i).
+
+### New devices: moved to increment 176 (owner 2026-12-20)
+
+The devices the emulator does not have, with the programs and cases waiting for them, are collected in
+`176-missing-devices.md` while 175 is worked on; 176 decides whether they are built.
 
 ## Done when
 

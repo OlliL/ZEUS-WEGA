@@ -257,5 +257,52 @@
     "0x093e"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 3845,
+  "of": 4000,
+  "functions": {
+   "main": {
+    "reached": "76/79"
+   },
+   "eof": {
+    "reached": "54/56"
+   },
+   "getfname": {
+    "reached": "125/133"
+   },
+   "fatal": {
+    "reached": "11/13"
+   },
+   "putwords": {
+    "reached": "84/88"
+   },
+   "comline": {
+    "reached": "1244/1300"
+   },
+   "macro": {
+    "reached": "179/195"
+   },
+   "sdis": {
+    "reached": "263/271"
+   },
+   "stbl": {
+    "reached": "307/323"
+   },
+   "eqn": {
+    "reached": "411/418"
+   },
+   "backsl": {
+    "reached": "314/328"
+   },
+   "copys": {
+    "reached": "25/28"
+   },
+   "sce": {
+    "reached": "324/340"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

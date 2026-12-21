@@ -14,3 +14,16 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/ncheck.c` | `sys3 usr/src/cmd/ncheck.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 486 of 590 instructions of the own code (82 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| bmap | 9/28 |  |
+| getline | 0/44 |  |
+| lookup | 29/38 |  |
+| main | 71/94 |  |
+| pass1 | 34/39 |  |
+| pname | 23/27 |  |

@@ -296,5 +296,73 @@
     }
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1383,
+  "of": 1812,
+  "functions": {
+   "mklong": {
+    "reached": "14/20"
+   },
+   "main": {
+    "reached": "483/558"
+   },
+   "usage": {
+    "reached": "7/8"
+   },
+   "getname": {
+    "reached": "97/115"
+   },
+   "chartobin": {
+    "reached": "44/56"
+   },
+   "gethdr": {
+    "reached": "62/64"
+   },
+   "ckname": {
+    "reached": "22/54"
+   },
+   "openout": {
+    "reached": "117/152"
+   },
+   "bread": {
+    "reached": "38/42"
+   },
+   "readhdr": {
+    "reached": "37/38"
+   },
+   "bwrite": {
+    "reached": "38/42"
+   },
+   "writehdr": {
+    "reached": "34/38"
+   },
+   "postml": {
+    "reached": "0/127"
+   },
+   "pentry": {
+    "reached": "52/56"
+   },
+   "nmatch": {
+    "reached": "29/37"
+   },
+   "gmatch": {
+    "reached": "43/75"
+   },
+   "makdir": {
+    "reached": "28/32"
+   },
+   "chgreel": {
+    "reached": "22/67"
+   },
+   "pwd": {
+    "reached": "20/22"
+   },
+   "cd": {
+    "reached": "80/93"
+   }
+  },
+  "reason": "postml (the links of -l across file systems), chgreel (the change of a reel: a tape, increment 176), gmatch of character classes in patterns."
  }
 }

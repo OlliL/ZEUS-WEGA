@@ -214,5 +214,52 @@
    "status": "exact"
   }
  },
- "measured_at": "51e6f11f"
+ "measured_at": "51e6f11f",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 2673,
+  "of": 2926,
+  "functions": {
+   "refill": {
+    "reached": "106/149"
+   },
+   "cotoken": {
+    "reached": "401/487"
+   },
+   "unfill": {
+    "reached": "80/101"
+   },
+   "doincl": {
+    "reached": "160/168"
+   },
+   "dodef": {
+    "reached": "317/328"
+   },
+   "lookup": {
+    "reached": "72/73"
+   },
+   "subst": {
+    "reached": "200/210"
+   },
+   "strdex": {
+    "reached": "12/15"
+   },
+   "yywrap": {
+    "reached": "0/2"
+   },
+   "main": {
+    "reached": "371/391"
+   },
+   "yylex": {
+    "reached": "166/175"
+   },
+   "tobinary": {
+    "reached": "50/53"
+   },
+   "yyparse": {
+    "reached": "260/296"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

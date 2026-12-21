@@ -13,3 +13,14 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x002a | no source known; all names guessed (written from the binary). switch with case 0 falling into case 2 (the .line line is kept after the C lines). An unused global char[256] stands first in the bss (name buf guessed; its place only from the bss addresses). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 269 of 283 instructions of the own code (95 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| done | 19/21 |  |
+| error | 8/10 |  |
+| main | 43/47 |  |
+| putline | 46/52 |  |

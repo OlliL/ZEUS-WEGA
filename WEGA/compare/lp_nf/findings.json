@@ -118,5 +118,40 @@
    "status": "exact",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 650,
+  "of": 918,
+  "functions": {
+   "main": {
+    "reached": "114/116"
+   },
+   "setopt": {
+    "reached": "96/97"
+   },
+   "bsopt": {
+    "reached": "219/228"
+   },
+   "pr2": {
+    "reached": "42/53"
+   },
+   "banner": {
+    "reached": "144/159"
+   },
+   "sitefile": {
+    "reached": "0/130"
+   },
+   "quit": {
+    "reached": "0/14"
+   },
+   "backsp": {
+    "reached": "0/43"
+   },
+   "restart": {
+    "reached": "0/43"
+   }
+  },
+  "reason": "sitefile, quit, backsp and restart: the site file and the restart of a filter that the spooler gives only on a real printer after a fault."
  }
 }

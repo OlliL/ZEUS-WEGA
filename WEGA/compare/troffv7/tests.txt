@@ -166,7 +166,7 @@ a\011b
 .lc -
 a\001b
 .fc # ^
-#left^centre^right#
+\043left^centre^right#
 .fc
 -- case
 step: troffv7 -t t.in
@@ -529,15 +529,15 @@ step: troffv7 -t t.in
 .nf
 .fc # @
 .ta 2i 4iR 5iC
-#left@right#	#@centred@#	#@right#	x
-#one@two@three#
-#no pad#	#@@#
-#a too long field that does not fit into the width of the tab stop at all@x#
-#open@field
-.fc #
-#left right#
+\043left@right#	#@centred@#	#@right#	x
+\043one@two@three#
+\043no pad#	#@@#
+\043a too long field that does not fit into the width of the tab stop at all@x#
+\043open@field
+.fc ^
+\043left right#
 .fc
-#off@#
+\043off@#
 .ta 1i 1.5i 2iR 3iC +1i +1iR
 a	b	c	d	e	f	g
 	right	centred text	x
@@ -2226,3 +2226,25 @@ step: troffv7 -t nofile t.in
 stdin: t.in
 step: troffv7 -t t.in t.in
 stdin: t.in
+
+== x-limits-2
+# src (175 B3): n8.c the exception word list full (NHEX 128 bytes: .hw with 200 words), n9.c a field without tab stops
+# (Zero field width.), n3.c a sixth diversion (NDI 5: Cannot divert., exit 2)
+-- fc.in
+.ta
+.fc ^
+^abc^
+-- di.in
+.di d0
+.di d1
+.di d2
+.di d3
+.di d4
+.di d5
+x
+-- case
+host: python3 -c "open('hw.in','w').write('.hw '+' '.join('wo-rd%d'%i for i in range(200))+'\\nx\\n')"
+step: troffv7 -t hw.in
+step: troffv7 -t fc.in
+step: troffv7 -t di.in
+

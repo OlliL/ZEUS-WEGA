@@ -203,5 +203,40 @@
     "S-DATA-STRINGS"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1167,
+  "of": 1369,
+  "functions": {
+   "main": {
+    "reached": "6/8"
+   },
+   "conj": {
+    "reached": "58/62"
+   },
+   "errxx": {
+    "reached": "4/6"
+   },
+   "compile": {
+    "reached": "291/318"
+   },
+   "step": {
+    "reached": "0/44"
+   },
+   "advance": {
+    "reached": "238/268"
+   },
+   "ecmp": {
+    "reached": "25/27"
+   },
+   "yyerror": {
+    "reached": "8/10"
+   },
+   "yyparse": {
+    "reached": "188/277"
+   }
+  },
+  "reason": "step: regexp.h code that expr never calls (it matches anchored); the branches of yyparse for syntax errors."
  }
 }

@@ -32,3 +32,29 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | main | cflag as the default |
 | init | names of 9 characters |
 | flags | without -a |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1304 of 1577 instructions of the own code (83 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| asw | 0/50 |  |
+| asym | 0/42 |  |
+| callsys | 27/45 |  |
+| compile | 52/90 |  |
+| conf | 31/37 |  |
+| csw | 47/49 |  |
+| decl | 15/16 |  |
+| dexit | 15/16 |  |
+| driver | 59/65 |  |
+| error | 0/8 |  |
+| flsh | 32/34 |  |
+| incl | 10/11 |  |
+| init | 156/177 |  |
+| main | 163/166 |  |
+| out | 155/180 |  |
+| put | 35/63 |  |
+| sav1 | 129/133 |  |
+| search | 139/154 |  |
+| wspace | 10/12 |  |

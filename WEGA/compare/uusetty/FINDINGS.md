@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x002a | written from the binary (no source known); the names of the functions, of the globals (version, copyright, inittab, inittmp) and of the object (setty.o) are those of the symbol table of the original; the local names are guesses. In the second branch chmod(buf, 0622) works on the inittab line in buf (sprintf of "c:/etc/UGETTY ..."), not on a device: kept. |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 232 of 238 instructions of the own code (97 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 224/230 |  |

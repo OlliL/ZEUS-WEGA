@@ -13,3 +13,15 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x005a | System III wtmpfix.c with the WEGA sccsid: every own function equal with masked addresses with ccv1, ccv1q, ccv1l, ccv1c (ccv1r: adjust keeps dp in r4, 8 bytes shorter); not built (owner 2026-12-01, the rule for acct: as acctwtmp). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 315 of 335 instructions of the own code (94 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| err | 12/14 |  |
+| intr | 7/8 |  |
+| main | 157/168 |  |
+| mkdtab | 20/22 |  |
+| setdtab | 26/30 |  |

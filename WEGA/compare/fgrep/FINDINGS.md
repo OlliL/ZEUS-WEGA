@@ -20,3 +20,15 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | main | -e |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 445 of 579 instructions of the own code (77 %). overflo (more than the table of states holds) and the failure paths of cgotofn and cfail for very many words.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cfail | 63/95 |  |
+| cgotofn | 56/83 |  |
+| execute | 181/246 |  |
+| main | 113/117 |  |
+| overflo | 0/6 |  |

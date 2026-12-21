@@ -20,3 +20,19 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
 | `src/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
 | `src/cmd/acct/lib/uidtonam.c` | `sys3 usr/src/cmd/acct/lib/uidtonam.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 433 of 551 instructions of the own code (79 %). tmsecs and the branches of readctmp and pnpsplit for sessions over holidays and prime time across midnight.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| checkhol | 29/33 |  |
+| expand | 21/22 |  |
+| getnamc | 37/49 |  |
+| main | 90/100 |  |
+| pnpsplit | 82/115 |  |
+| readctmp | 70/94 |  |
+| tmless | 13/21 |  |
+| tmsecs | 0/24 |  |
+| uidtonam | 35/37 |  |

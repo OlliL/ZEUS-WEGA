@@ -49,3 +49,39 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | ultouch | without the call of time |
 | getprm | index under another name |
 | split | index under another name |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1380 of 2040 instructions of the own code (68 %). The functions of the shared uucp modules it never calls; failures of fopen, calloc, popen (B1g: 86 % without them).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cleanup | 7/9 |  |
+| delock | 0/11 |  |
+| expfile | 52/55 |  |
+| getprm | 67/86 |  |
+| getseq | 57/84 |  |
+| gtxfile | 39/49 |  |
+| guinfo | 20/24 |  |
+| isalock | 0/15 |  |
+| isdir | 0/17 |  |
+| logcls | 3/8 |  |
+| logent | 26/65 |  |
+| main | 439/482 |  |
+| mkdirs | 0/46 |  |
+| mlock | 0/17 |  |
+| mvxfiles | 53/54 |  |
+| rmxfiles | 33/34 |  |
+| sdmail | 0/29 |  |
+| shio | 64/90 |  |
+| split | 0/61 |  |
+| stlock | 39/59 |  |
+| syslog | 0/42 |  |
+| ultouch | 0/23 |  |
+| unlock | 0/12 |  |
+| uucpindex | 0/14 |  |
+| xcp | 0/70 |  |
+| xmv | 12/22 |  |
+| xuucico | 44/51 |  |
+| xuucp | 0/49 |  |
+| xuuxqt | 0/37 |  |

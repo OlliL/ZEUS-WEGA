@@ -79,3 +79,97 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 | done | longret of the system in place of longjmp |
 | done1 | longret of the system in place of longjmp |
 | casefp | the width table is an s.out |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 8723 of 9430 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| alloc | 25/26 |  |
+| atoi0 | 148/152 |  |
+| atoi1 | 150/156 |  |
+| callex | 0/2 |  |
+| callsp | 11/13 |  |
+| caseab | 5/6 |  |
+| casead | 24/32 |  |
+| casebp | 25/26 |  |
+| casede | 50/54 |  |
+| casedi | 65/72 |  |
+| caseev | 72/76 |  |
+| casefp | 97/116 |  |
+| casehw | 39/44 |  |
+| caseie | 6/11 |  |
+| caseli | 17/19 |  |
+| casemk | 24/27 |  |
+| casene | 22/23 |  |
+| casepl | 17/19 |  |
+| casepm | 78/79 |  |
+| caserd | 10/27 |  |
+| casert | 24/28 |  |
+| caseso | 53/66 |  |
+| casesp | 40/48 |  |
+| casesv | 17/18 |  |
+| casetl | 103/117 |  |
+| casetm | 32/38 |  |
+| caseul | 26/32 |  |
+| casewh | 39/42 |  |
+| catch | 0/3 |  |
+| ckph | 13/15 |  |
+| cmpstr | 113/117 |  |
+| collect | 98/107 |  |
+| done | 51/60 |  |
+| done1 | 20/29 |  |
+| done2 | 23/28 |  |
+| done3 | 26/28 |  |
+| dostop | 64/66 |  |
+| eatblk | 24/26 |  |
+| edone | 8/10 |  |
+| exword | 32/66 |  |
+| ffree | 16/24 |  |
+| findps | 19/23 |  |
+| findr | 38/50 |  |
+| finds | 84/89 |  |
+| flushi | 21/22 |  |
+| flusho | 22/35 |  |
+| fpecatch | 0/6 |  |
+| getch | 226/245 |  |
+| getcw | 103/107 |  |
+| getfz | 28/32 |  |
+| getword | 107/124 |  |
+| incoff | 22/26 |  |
+| init1 | 34/40 |  |
+| init2 | 61/73 |  |
+| kcatch | 0/6 |  |
+| kvt | 21/38 |  |
+| main | 208/258 |  |
+| maplow | 10/12 |  |
+| mchbits | 57/69 |  |
+| newline | 157/185 |  |
+| nofill | 61/64 |  |
+| pchar1 | 60/86 |  |
+| popf | 49/65 |  |
+| popi | 32/34 |  |
+| ptlead | 57/70 |  |
+| ptout | 172/176 |  |
+| ptout0 | 164/207 |  |
+| ptps | 51/57 |  |
+| pushi | 47/49 |  |
+| quant | 33/34 |  |
+| report | 5/19 |  |
+| roman | 18/24 |  |
+| setbrk | 14/19 |  |
+| setfield | 224/232 |  |
+| setfont | 48/50 |  |
+| setline | 97/117 |  |
+| setn | 134/149 |  |
+| setstr | 34/36 |  |
+| setvline | 92/95 |  |
+| setwd | 82/94 |  |
+| storeline | 39/51 |  |
+| suffix | 94/98 |  |
+| tbreak | 166/183 |  |
+| text | 110/111 |  |
+| wbf | 45/49 |  |
+| width | 71/72 |  |
+| wrc | 9/11 |  |

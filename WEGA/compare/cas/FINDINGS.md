@@ -64,3 +64,83 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | jiter | 0x8ffc | Cluster K4. |
 | jsymadj | 0x922e | Source: the address as one expression `(char *)TAB + offset`. |
 | lstsync | 0x94d4 | Block order of the loop (the lnl branch in front in the original); if/else turned, for: no effect (cluster K-BLK). Cluster K12. |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 9410 of 10627 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| asmfield | 97/141 |  |
+| asmfix | 38/62 |  |
+| asmfix2 | 47/51 |  |
+| asmimm | 150/199 |  |
+| asmins | 113/131 |  |
+| asmrel | 83/88 |  |
+| asmword | 92/104 |  |
+| casechk | 0/58 |  |
+| copyfile | 29/37 |  |
+| defsym | 211/217 |  |
+| done | 24/26 |  |
+| evalint | 28/32 |  |
+| exprreloc | 83/85 |  |
+| exprtype | 43/45 |  |
+| exprval | 144/162 |  |
+| genb | 57/61 |  |
+| genlop | 70/74 |  |
+| genw | 46/50 |  |
+| genwop | 60/63 |  |
+| getop | 47/54 |  |
+| igetb | 12/16 |  |
+| igetexpr | 62/118 |  |
+| iputb | 12/16 |  |
+| italloc | 33/37 |  |
+| jdist | 127/128 |  |
+| jpr | 100/101 |  |
+| lstrest | 12/23 |  |
+| main | 435/484 |  |
+| mknode2 | 29/89 |  |
+| mknode6 | 28/31 |  |
+| mknode7 | 24/27 |  |
+| mkstring | 64/77 |  |
+| namalloc | 40/44 |  |
+| newrec | 29/33 |  |
+| nlwrite | 45/49 |  |
+| ofinish | 53/71 |  |
+| ohdrinit | 187/195 |  |
+| ohdrput | 21/33 |  |
+| opadd | 114/171 |  |
+| opand | 40/53 |  |
+| opdiv | 39/52 |  |
+| opmul | 38/51 |  |
+| opoff | 41/47 |  |
+| opor | 40/53 |  |
+| opseg | 45/51 |  |
+| opshl | 39/52 |  |
+| opshort | 53/59 |  |
+| opshr | 40/53 |  |
+| opsub | 94/192 |  |
+| opxor | 40/53 |  |
+| osymout | 133/137 |  |
+| p2rep | 84/87 |  |
+| putbits | 28/31 |  |
+| putins | 72/75 |  |
+| seekout | 88/101 |  |
+| setsec | 7/11 |  |
+| setsym | 38/39 |  |
+| sgetb | 12/16 |  |
+| sgetexpr | 0/118 |  |
+| sgetnode | 33/48 |  |
+| sigdone | 2/3 |  |
+| sputb | 12/16 |  |
+| sputexpr | 38/72 |  |
+| sputnode | 17/22 |  |
+| stabout | 94/107 |  |
+| stalloc | 33/37 |  |
+| start | 17/20 |  |
+| symreloc | 89/95 |  |
+| symtype | 53/55 |  |
+| ungetch | 10/14 |  |
+| yyerror | 44/45 |  |
+| yylex | 724/790 |  |
+| yyparse | 1488/1593 |  |

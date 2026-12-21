@@ -34,3 +34,34 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/cmd/text/tbl.d/tt.c` | `sys3 usr/src/cmd/text/tbl.d/tt.c` |  |
 | `src/cmd/text/tbl.d/tu.c` | `sys3 usr/src/cmd/text/tbl.d/tu.c` |  |
 | `src/cmd/text/tbl.d/tv.c` | `sys3 usr/src/cmd/text/tbl.d/tv.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 6513 of 6737 instructions of the own code (97 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| alocv | 45/47 |  |
+| badsig | 0/6 |  |
+| barent | 26/28 |  |
+| choochar | 135/136 |  |
+| chspace | 29/33 |  |
+| domore | 124/136 |  |
+| drawline | 252/257 |  |
+| drawvert | 279/300 |  |
+| error | 13/15 |  |
+| fullwide | 70/73 |  |
+| funnies | 185/230 |  |
+| get1char | 37/52 |  |
+| getcomm | 136/137 |  |
+| getcore | 11/13 |  |
+| interh | 71/96 |  |
+| lefdata | 55/58 |  |
+| left | 78/80 |  |
+| main | 11/13 |  |
+| maktab | 863/892 |  |
+| oneh | 20/22 |  |
+| putline | 787/812 |  |
+| readspec | 513/522 |  |
+| up1 | 13/14 |  |
+| yetmore | 44/49 |  |

@@ -102,3 +102,78 @@ expect: output contains 'spell: cannot initialize hash table'
 step: spell /usr/dict/hlista found
 stdin: in
 expect: exit 0
+
+== suffix-rules
+# src (175 B4): a word for each rule of the suffix table (and the y, e and vowel rules behind them), found by its stem or not
+-- in
+fences
+fancy
+probability
+possibly
+ability
+notably
+happily
+nicely
+terrifiable
+movable
+nationalization
+realization
+finalization
+editor
+creation
+creator
+active
+realize
+fixes
+boxes
+churches
+glasses
+ponies
+tries
+geometry
+symmetry
+biology
+biologist
+physics
+graphic
+metric
+athletic
+electrician
+pianist
+italian
+boyhood
+careful
+childlike
+friendship
+realized
+making
+doings
+frenzied
+amazement
+emotional
+radical
+largest
+happier
+waxes
+hatches
+judges
+sensible
+indexed
+shapeliness
+flies
+dyes
+cries
+agreed
+vetoes
+edges
+pages
+loving
+using
+stories
+lilies
+-- case
+step: spell /usr/dict/hlista found -v
+stdin: in
+step: cat found
+step: spell /usr/dict/hlista found -x
+stdin: in

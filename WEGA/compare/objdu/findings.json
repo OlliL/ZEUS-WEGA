@@ -63,5 +63,19 @@
     "S-EXPR-ORDER"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 424,
+  "of": 583,
+  "functions": {
+   "main": {
+    "reached": "316/452"
+   },
+   "dump": {
+    "reached": "108/131"
+   }
+  },
+  "reason": "The branches of main and dump for object kinds no tool of WEGA writes any more (8-bit files, other magics)."
  }
 }

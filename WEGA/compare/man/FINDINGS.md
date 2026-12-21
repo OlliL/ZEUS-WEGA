@@ -14,3 +14,15 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | options | 0x01ea | for (c = *s++; c; c = *s++) with a switch whose default is the last case (the switch value stays in r2) |
 | manual | 0x02ac | found = 1 in each case of the switch of the section loop (behind the two printf of -w, behind showcat of the default, behind showcat of case 0), default with if (!nocat) showcat(tmp): with one found = 1 behind the switch codemove moves the block found = 1, increment, jump back to the first break (the -w one) and popt inverts the loop twice, the second time at the break of case 0 (4 bytes). Found 2026-12-08 by running every block order of the raw codgen output through the shipped popt (1050 of 35280 orders exact, all with the default and case 0 in front of the call) and then the source forms by script. |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 701 of 739 instructions of the own code (95 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cleanup | 4/5 |  |
+| mkcatdir | 48/49 |  |
+| mkcmd | 134/147 |  |
+| runcmd | 86/90 |  |
+| showcat | 40/59 |  |

@@ -15,3 +15,16 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | The vm slots of readdev and lookup need 21 symbol entries more in front of the functions: <sgtty.h> and <utmp.h> give them (a guess among equivalent forms: <termio.h>, <pwd.h>, <utmp.h> fit too). |
 | readdev | 0x0502 | `register fd, i` declared between st and name: the vm register slots lie there (OLDCC.md, vm). |
 | lookup | 0x05ca | `goto found` out of the double loop (the found block behind return (1)). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 460 of 485 instructions of the own code (95 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| error | 14/16 |  |
+| main | 32/35 |  |
+| options | 40/41 |  |
+| print | 18/31 |  |
+| readdev | 59/61 |  |
+| set | 142/146 |  |

@@ -981,5 +981,127 @@
    "kind": "proven",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 3752,
+  "of": 4152,
+  "functions": {
+   "malloc": {
+    "reached": "9/10"
+   },
+   "main": {
+    "reached": "120/125"
+   },
+   "delta": {
+    "reached": "379/390"
+   },
+   "mkdelt": {
+    "reached": "215/225"
+   },
+   "mkixg": {
+    "reached": "33/40"
+   },
+   "dodiff": {
+    "reached": "51/59"
+   },
+   "getdiff": {
+    "reached": "63/77"
+   },
+   "enter": {
+    "reached": "50/63"
+   },
+   "escdodelt": {
+    "reached": "0/1"
+   },
+   "chkid": {
+    "reached": "43/44"
+   },
+   "chksid": {
+    "reached": "20/24"
+   },
+   "dodelt": {
+    "reached": "123/160"
+   },
+   "getadel": {
+    "reached": "14/16"
+   },
+   "doixg": {
+    "reached": "70/72"
+   },
+   "del_ab": {
+    "reached": "96/101"
+   },
+   "getresp": {
+    "reached": "75/79"
+   },
+   "valmrs": {
+    "reached": "39/45"
+   },
+   "mrfixup": {
+    "reached": "71/74"
+   },
+   "stalloc": {
+    "reached": "16/18"
+   },
+   "doie": {
+    "reached": "32/41"
+   },
+   "dolist": {
+    "reached": "30/112"
+   },
+   "getasid": {
+    "reached": "22/34"
+   },
+   "eqsid": {
+    "reached": "0/20"
+   },
+   "flushto": {
+    "reached": "28/30"
+   },
+   "finduser": {
+    "reached": "52/53"
+   },
+   "ck_lock": {
+    "reached": "30/33"
+   },
+   "logname": {
+    "reached": "14/16"
+   },
+   "date_ab": {
+    "reached": "127/136"
+   },
+   "mosize": {
+    "reached": "15/17"
+   },
+   "g2": {
+    "reached": "31/34"
+   },
+   "readmod": {
+    "reached": "94/109"
+   },
+   "addq": {
+    "reached": "52/62"
+   },
+   "remq": {
+    "reached": "32/35"
+   },
+   "chkix": {
+    "reached": "0/73"
+   },
+   "sinit": {
+    "reached": "77/83"
+   },
+   "stats_ab": {
+    "reached": "40/43"
+   },
+   "fmterr": {
+    "reached": "11/14"
+   },
+   "auxf": {
+    "reached": "35/41"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

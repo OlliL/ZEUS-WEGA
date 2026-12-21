@@ -20,3 +20,11 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | main | to stderr |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 49 of 64 instructions of the own code (77 %). The escapes that the shell echo of the tree takes before it (echo2 is called by nothing but a step of its own).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 49/64 |  |

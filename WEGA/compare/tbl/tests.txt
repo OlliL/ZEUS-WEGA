@@ -397,6 +397,42 @@ step: tbl vfirst.in
 step: tbl noend.in
 step: tbl block.in
 
+
+== limits
+# src: the limits of 175 B3: t4.c too many columns (a second format line wider than the first: qcol comes from the first),
+# too long spec line (FLNLIM 200), tr.c too many columns for registers (39 columns), t5.c vertical spanning in the first
+# row (below a full line), t9.c no real lines (more than 200 lines, all full lines), tg.c too many text block diversions
+# (63 blocks), tc.c no delimiters left. tb.c "no space for characters" comes when calloc fails (measured with 150 lines of four entries of 100
+# characters: line 98 in the original, line 83 in the shipped build, whose data are larger): no case, the line depends on the build.
+# Not reachable: "tried to widen table in T&" (findcol limits the columns of every format line to those of the first,
+# so oncol+2 < ncol never holds), "Wierd. No data in table." (yetmore runs only after 200 stored lines), "Too many
+# characters in table" (calloc fails before 20 vectors), "too much backup" (at most FLNLIM+2 characters are put back)
+-- cols2.in
+.TS
+l l,
+l l l l.
+a\011b
+.TE
+-- vfull.in
+.TS
+l.
+_
+\^
+.TE
+-- case
+host: python3 -c "open('ls.in','w').write('.TS\n'+'l'*210+'.\na\n.TE\n')"
+host: python3 -c "open('c39.in','w').write('.TS\n'+'l '*39+'.\n'+'\t'.join('x'*39)+'\n.TE\n')"
+host: python3 -c "open('real.in','w').write('.TS\nl.\n'+'_\n'*250+'.TE\n')"
+host: python3 -c "open('tb.in','w').write('.TS\nl.\n'+'T{\nx\nT}\n'*70+'.TE\n')"
+host: python3 -c "open('dl.in','w').write('.TS\nl.\n'+'\2\3\5\6\7:_~^\x60@;,<=>#%&!/?{}+-*ABCDEFGHIJKMNOPQRSTUVWXZabcdefgjkoqrstuwxyz'+'\n.TE\n')"
+step: tbl cols2.in
+step: tbl vfull.in
+step: tbl ls.in
+step: tbl c39.in
+step: tbl real.in
+step: tbl tb.in
+step: tbl dl.in
+
 == many
 # src: t4.c too many lines in specification (MAXHEAD 44: 45 format lines), 31 columns (MAXCOL 30), a line of 20 entries
 .TS

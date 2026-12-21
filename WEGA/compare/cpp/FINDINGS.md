@@ -28,3 +28,23 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | lookup | another test of the first character |
 | slookup | another test |
 | main | -B, the predefined name z8000, no "." as a directory |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2673 of 2926 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cotoken | 401/487 |  |
+| dodef | 317/328 |  |
+| doincl | 160/168 |  |
+| lookup | 72/73 |  |
+| main | 371/391 |  |
+| refill | 106/149 |  |
+| strdex | 12/15 |  |
+| subst | 200/210 |  |
+| tobinary | 50/53 |  |
+| unfill | 80/101 |  |
+| yylex | 166/175 |  |
+| yyparse | 260/296 |  |
+| yywrap | 0/2 |  |

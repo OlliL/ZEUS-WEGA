@@ -362,5 +362,46 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 2240,
+  "of": 2331,
+  "functions": {
+   "mkf": {
+    "reached": "31/33"
+   },
+   "readn": {
+    "reached": "22/27"
+   },
+   "ungetb": {
+    "reached": "6/8"
+   },
+   "ungetw": {
+    "reached": "0/10"
+   },
+   "fatal": {
+    "reached": "15/17"
+   },
+   "warning": {
+    "reached": "0/16"
+   },
+   "error": {
+    "reached": "65/106"
+   },
+   "readhdr": {
+    "reached": "175/177"
+   },
+   "process": {
+    "reached": "932/938"
+   },
+   "args": {
+    "reached": "63/64"
+   },
+   "main": {
+    "reached": "69/73"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

@@ -1072,5 +1072,172 @@
    ]
   }
  },
- "note": "System III make (usr/src/cmd/make) with the changes of WEGA (SYSIII.md), ccvm (the cparse of 11/18/83, OLD_D1S), /lib/libc.a, separate I and D. Byte-identical with /bin/make. defs includes pwd.h, ar.h, s.out.h and nlist.h (the headers of files.c): their 63 symbol entries give the frame words of the register locals by OLD_D1S (host/OLDCC_REGSLOTS.md); files.c eqstr keeps an int unused."
+ "note": "System III make (usr/src/cmd/make) with the changes of WEGA (SYSIII.md), ccvm (the cparse of 11/18/83, OLD_D1S), /lib/libc.a, separate I and D. Byte-identical with /bin/make. defs includes pwd.h, ar.h, s.out.h and nlist.h (the headers of files.c): their 63 symbol entries give the frame words of the register locals by OLD_D1S (host/OLDCC_REGSLOTS.md); files.c eqstr keeps an int unused.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 4430,
+  "of": 5086,
+  "functions": {
+   "main": {
+    "reached": "270/284"
+   },
+   "intrupt": {
+    "reached": "43/47"
+   },
+   "isprecious": {
+    "reached": "36/38"
+   },
+   "rddescf": {
+    "reached": "39/42"
+   },
+   "rdd1": {
+    "reached": "15/17"
+   },
+   "printdesc": {
+    "reached": "49/93"
+   },
+   "prname": {
+    "reached": "63/69"
+   },
+   "optswitch": {
+    "reached": "44/47"
+   },
+   "doname": {
+    "reached": "522/607"
+   },
+   "docom1": {
+    "reached": "75/77"
+   },
+   "dbreplace": {
+    "reached": "35/36"
+   },
+   "ballbat": {
+    "reached": "62/64"
+   },
+   "blprt": {
+    "reached": "0/13"
+   },
+   "makename": {
+    "reached": "33/35"
+   },
+   "copys": {
+    "reached": "58/60"
+   },
+   "intalloc": {
+    "reached": "12/14"
+   },
+   "subst": {
+    "reached": "97/99"
+   },
+   "colontrans": {
+    "reached": "115/116"
+   },
+   "dftrans": {
+    "reached": "70/71"
+   },
+   "straightrans": {
+    "reached": "25/42"
+   },
+   "setvar": {
+    "reached": "41/58"
+   },
+   "fatal1": {
+    "reached": "8/10"
+   },
+   "fatal": {
+    "reached": "13/15"
+   },
+   "yyerror": {
+    "reached": "9/11"
+   },
+   "mkqlist": {
+    "reached": "31/34"
+   },
+   "findfl": {
+    "reached": "28/33"
+   },
+   "trysccs": {
+    "reached": "27/32"
+   },
+   "is_sccs": {
+    "reached": "20/22"
+   },
+   "is_chk": {
+    "reached": "16/18"
+   },
+   "setenv": {
+    "reached": "73/82"
+   },
+   "sccstrip": {
+    "reached": "0/38"
+   },
+   "strshift": {
+    "reached": "0/44"
+   },
+   "execlp": {
+    "reached": "0/7"
+   },
+   "execvp": {
+    "reached": "66/75"
+   },
+   "get": {
+    "reached": "129/186"
+   },
+   "rm_gots": {
+    "reached": "18/21"
+   },
+   "exit": {
+    "reached": "8/11"
+   },
+   "exists": {
+    "reached": "30/41"
+   },
+   "srchdir": {
+    "reached": "200/207"
+   },
+   "amatch": {
+    "reached": "63/78"
+   },
+   "lookarch": {
+    "reached": "119/122"
+   },
+   "getobj": {
+    "reached": "27/30"
+   },
+   "doshell": {
+    "reached": "47/53"
+   },
+   "await": {
+    "reached": "13/17"
+   },
+   "doexec": {
+    "reached": "53/56"
+   },
+   "yylex": {
+    "reached": "95/101"
+   },
+   "retsh": {
+    "reached": "56/66"
+   },
+   "nextlin": {
+    "reached": "218/231"
+   },
+   "fstack": {
+    "reached": "45/51"
+   },
+   "yyparse": {
+    "reached": "319/407"
+   },
+   "dynamicdep": {
+    "reached": "24/31"
+   },
+   "runtime": {
+    "reached": "28/83"
+   },
+   "prtmem": {
+    "reached": "0/1"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

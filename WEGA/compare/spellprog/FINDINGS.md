@@ -22,3 +22,22 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/spell/spell.c` | `V7 usr/src/cmd/spell/spell.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 852 of 975 instructions of the own code (87 %). Rules whose stems the hlist of the tree does not hold; the -b (British) forms.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| CCe | 37/67 |  |
+| VCe | 47/49 |  |
+| an | 12/15 |  |
+| main | 175/180 |  |
+| monosyl | 39/40 |  |
+| ncy | 0/20 |  |
+| nop | 0/2 |  |
+| putw | 60/83 |  |
+| s | 15/17 |  |
+| skipv | 0/23 |  |
+| tion | 14/25 |  |
+| vowel | 20/21 |  |

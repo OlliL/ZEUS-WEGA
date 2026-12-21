@@ -217,5 +217,40 @@
    ]
   }
  },
- "note": "solved, the program is byte-identical. Before: open: the libc order (fgets), see main"
+ "note": "solved, the program is byte-identical. Before: open: the libc order (fgets), see main",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 699,
+  "of": 812,
+  "functions": {
+   "main": {
+    "reached": "107/114"
+   },
+   "process": {
+    "reached": "107/139"
+   },
+   "yankstr": {
+    "reached": "69/87"
+   },
+   "flushsh": {
+    "reached": "78/82"
+   },
+   "found": {
+    "reached": "19/22"
+   },
+   "prstr": {
+    "reached": "33/36"
+   },
+   "xsdotc": {
+    "reached": "70/81"
+   },
+   "ignorf": {
+    "reached": "0/6"
+   },
+   "onintr": {
+    "reached": "0/29"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

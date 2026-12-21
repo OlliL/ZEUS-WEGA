@@ -1801,5 +1801,367 @@
    "status": "exact"
   }
  },
- "libc": "libc-v9 (extended for csh 2026-11-26): the libc code equals the original, its data up to code addresses"
+ "libc": "libc-v9 (extended for csh 2026-11-26): the libc code equals the original, its data up to code addresses",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 10597,
+  "of": 12158,
+  "functions": {
+   "malloc": {
+    "reached": "108/110"
+   },
+   "getpwent": {
+    "reached": "67/75"
+   },
+   "getpwuid": {
+    "reached": "0/15"
+   },
+   "align": {
+    "reached": "0/34"
+   },
+   "doprnt": {
+    "reached": "150/275"
+   },
+   "atoip": {
+    "reached": "38/44"
+   },
+   "main": {
+    "reached": "320/369"
+   },
+   "srcunit": {
+    "reached": "109/126"
+   },
+   "goodbye": {
+    "reached": "0/26"
+   },
+   "exitstat": {
+    "reached": "10/12"
+   },
+   "pintr": {
+    "reached": "23/39"
+   },
+   "process": {
+    "reached": "125/143"
+   },
+   "dosource": {
+    "reached": "26/28"
+   },
+   "mailchk": {
+    "reached": "52/89"
+   },
+   "gethdir": {
+    "reached": "15/17"
+   },
+   "exit": {
+    "reached": "4/6"
+   },
+   "Dfix1": {
+    "reached": "23/28"
+   },
+   "Dword": {
+    "reached": "132/141"
+   },
+   "DgetC": {
+    "reached": "65/68"
+   },
+   "Dgetdol": {
+    "reached": "338/355"
+   },
+   "setDolp": {
+    "reached": "26/28"
+   },
+   "heredoc": {
+    "reached": "180/217"
+   },
+   "error": {
+    "reached": "45/51"
+   },
+   "Perror": {
+    "reached": "14/17"
+   },
+   "bferr": {
+    "reached": "9/11"
+   },
+   "doexec": {
+    "reached": "121/135"
+   },
+   "pexerr": {
+    "reached": "8/9"
+   },
+   "texec": {
+    "reached": "102/154"
+   },
+   "execash": {
+    "reached": "13/16"
+   },
+   "exp1": {
+    "reached": "38/40"
+   },
+   "exp6": {
+    "reached": "244/257"
+   },
+   "evalav": {
+    "reached": "49/51"
+   },
+   "func": {
+    "reached": "84/91"
+   },
+   "doonintr": {
+    "reached": "48/51"
+   },
+   "donohup": {
+    "reached": "0/10"
+   },
+   "chngd": {
+    "reached": "45/74"
+   },
+   "doalias": {
+    "reached": "46/52"
+   },
+   "dologout": {
+    "reached": "0/3"
+   },
+   "dologin": {
+    "reached": "3/21"
+   },
+   "donewgrp": {
+    "reached": "0/26"
+   },
+   "islogin": {
+    "reached": "4/5"
+   },
+   "doif": {
+    "reached": "42/44"
+   },
+   "dogoto": {
+    "reached": "34/36"
+   },
+   "doswitch": {
+    "reached": "39/44"
+   },
+   "doesc": {
+    "reached": "0/1"
+   },
+   "dobreak": {
+    "reached": "5/7"
+   },
+   "doexit": {
+    "reached": "33/35"
+   },
+   "doforeach": {
+    "reached": "66/72"
+   },
+   "dowhile": {
+    "reached": "61/63"
+   },
+   "docontin": {
+    "reached": "4/6"
+   },
+   "search": {
+    "reached": "136/162"
+   },
+   "getword": {
+    "reached": "103/109"
+   },
+   "echo": {
+    "reached": "110/143"
+   },
+   "collect": {
+    "reached": "42/51"
+   },
+   "expand": {
+    "reached": "109/123"
+   },
+   "matchdir": {
+    "reached": "56/63"
+   },
+   "execbrc": {
+    "reached": "97/125"
+   },
+   "amatch": {
+    "reached": "122/136"
+   },
+   "Gmatch": {
+    "reached": "71/88"
+   },
+   "Gcat": {
+    "reached": "36/38"
+   },
+   "addpath": {
+    "reached": "13/15"
+   },
+   "globone": {
+    "reached": "38/43"
+   },
+   "dobackp": {
+    "reached": "62/70"
+   },
+   "backeval": {
+    "reached": "138/144"
+   },
+   "psave": {
+    "reached": "11/13"
+   },
+   "pword": {
+    "reached": "21/23"
+   },
+   "word": {
+    "reached": "172/190"
+   },
+   "getC": {
+    "reached": "97/99"
+   },
+   "getdol": {
+    "reached": "156/168"
+   },
+   "addla": {
+    "reached": "14/31"
+   },
+   "getexcl": {
+    "reached": "140/142"
+   },
+   "getsub": {
+    "reached": "118/149"
+   },
+   "dosub": {
+    "reached": "51/55"
+   },
+   "subword": {
+    "reached": "38/101"
+   },
+   "domod": {
+    "reached": "73/75"
+   },
+   "getsel": {
+    "reached": "118/127"
+   },
+   "gethent": {
+    "reached": "169/175"
+   },
+   "readc": {
+    "reached": "97/99"
+   },
+   "calloc": {
+    "reached": "21/24"
+   },
+   "lastchr": {
+    "reached": "14/16"
+   },
+   "renum": {
+    "reached": "26/28"
+   },
+   "number": {
+    "reached": "24/35"
+   },
+   "udvar": {
+    "reached": "5/7"
+   },
+   "alias": {
+    "reached": "31/33"
+   },
+   "asyn0": {
+    "reached": "56/57"
+   },
+   "asyn3": {
+    "reached": "100/115"
+   },
+   "syn0": {
+    "reached": "82/94"
+   },
+   "syn1a": {
+    "reached": "36/54"
+   },
+   "syn1b": {
+    "reached": "36/54"
+   },
+   "syn3": {
+    "reached": "255/265"
+   },
+   "p60ths": {
+    "reached": "0/22"
+   },
+   "psecs": {
+    "reached": "0/45"
+   },
+   "p2dig": {
+    "reached": "0/16"
+   },
+   "putchar": {
+    "reached": "28/35"
+   },
+   "execute": {
+    "reached": "342/423"
+   },
+   "doio": {
+    "reached": "122/128"
+   },
+   "dofork": {
+    "reached": "33/41"
+   },
+   "mypipe": {
+    "reached": "21/23"
+   },
+   "chkclob": {
+    "reached": "14/17"
+   },
+   "doset": {
+    "reached": "124/140"
+   },
+   "dolet": {
+    "reached": "144/151"
+   },
+   "xset": {
+    "reached": "14/25"
+   },
+   "operate": {
+    "reached": "39/44"
+   },
+   "savestr": {
+    "reached": "19/20"
+   },
+   "putn": {
+    "reached": "25/29"
+   },
+   "getn": {
+    "reached": "42/48"
+   },
+   "set1": {
+    "reached": "25/30"
+   },
+   "unsetv1": {
+    "reached": "23/25"
+   },
+   "shift": {
+    "reached": "25/29"
+   },
+   "deletev": {
+    "reached": "0/11"
+   },
+   "secs": {
+    "reached": "0/11"
+   },
+   "dotime": {
+    "reached": "0/57"
+   },
+   "donice": {
+    "reached": "22/42"
+   },
+   "pwait": {
+    "reached": "136/168"
+   },
+   "ptimes": {
+    "reached": "0/52"
+   },
+   "endwait": {
+    "reached": "0/7"
+   },
+   "cname": {
+    "reached": "15/17"
+   },
+   "cleft": {
+    "reached": "0/14"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

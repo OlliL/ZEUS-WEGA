@@ -14,3 +14,16 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | getline | 0x0310 | System III diff3prog.c with the WEGA sccsid; ccv0 (-:a-H), the stdio.h of the time (src/head/oldv7: getc tests --_cnt>=0 first, *_ptr++&0377 with extsb, and); the stdio.h of the tree gives 4 bytes less. |
 | duplicate | 0x0776 | getc of oldv7 as in getline (8 bytes more than with the stdio.h of the tree). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 738 of 822 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| duplicate | 82/87 |  |
+| edscript | 55/58 |  |
+| merge | 144/208 |  |
+| readin | 109/115 |  |
+| skip | 35/36 |  |
+| trouble | 0/5 |  |

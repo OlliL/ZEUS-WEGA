@@ -122,5 +122,34 @@
    "note": "the name a guess",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 484,
+  "of": 645,
+  "functions": {
+   "main": {
+    "reached": "43/56"
+   },
+   "objsu": {
+    "reached": "178/213"
+   },
+   "shortsym": {
+    "reached": "45/49"
+   },
+   "longsym": {
+    "reached": "91/177"
+   },
+   "updhdr": {
+    "reached": "35/43"
+   },
+   "updrel": {
+    "reached": "62/70"
+   },
+   "copy": {
+    "reached": "30/37"
+   }
+  },
+  "reason": "longsym and the branches for long symbol tables and relocation kinds of object kinds no tool of WEGA writes."
  }
 }

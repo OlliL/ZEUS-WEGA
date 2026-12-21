@@ -30,3 +30,30 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | main | the predefined name of the system (`install("unix", eoa)` -> `install("wega", eoa)`) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1979 of 2228 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| catchsig | 0/3 |  |
+| copy | 24/29 |  |
+| ctol | 38/39 |  |
+| delexit | 66/72 |  |
+| docq | 18/24 |  |
+| dodef | 24/28 |  |
+| dodiv | 38/40 |  |
+| dodnl | 36/40 |  |
+| dodump | 25/41 |  |
+| doif | 24/25 |  |
+| doincl | 34/35 |  |
+| doundef | 29/35 |  |
+| doundiv | 133/141 |  |
+| install | 30/40 |  |
+| main | 527/646 |  |
+| max | 6/8 |  |
+| pbstr | 25/26 |  |
+| puttok | 45/49 |  |
+| yylex | 68/72 |  |
+| yyparse | 256/302 |  |

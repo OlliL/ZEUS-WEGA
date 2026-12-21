@@ -15,3 +15,19 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | total = copies * st.st_size; as a statement of its own (the assignment inside the if differs under ccv1). |
 | setopt | 0x01a8 | setopt: `if (arg[1] != 0) return(0);` in front of the switch block (not `if (arg[1] == 0) { ... }`): the switch value then takes r2 as in the original (`ld r3,r2` of arg first) (2026-12-02). |
 | bsopt | 0x02fc | #ifdef NF: the control characters pass (isascii && !isspace && c != '\b' into the line buffer, the man page: lp_nf does not filter). The bss order of V7 (b1, b2, size1, size2). libc-v4 with fgets in front of fseek and ftell (the order of lp_nf; no user of libc-v4 loses). |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 650 of 918 instructions of the own code (71 %). sitefile, quit, backsp and restart: the site file and the restart of a filter that the spooler gives only on a real printer after a fault.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| backsp | 0/43 |  |
+| banner | 144/159 |  |
+| bsopt | 219/228 |  |
+| main | 114/116 |  |
+| pr2 | 42/53 |  |
+| quit | 0/14 |  |
+| restart | 0/43 |  |
+| setopt | 96/97 |  |
+| sitefile | 0/130 |  |

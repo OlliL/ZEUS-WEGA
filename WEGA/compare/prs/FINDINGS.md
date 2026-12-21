@@ -51,3 +51,39 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | setkeep | the first element of the queue on its own |
 | chkix | the first element of the queue on its own |
 | xrm | Xcreate = Xiop = 0: the two names the other way round (every compiler stores such a chain from the right) |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2374 of 3017 instructions of the own code (79 %). Functions of the shared SCCS modules (comobj.a) it never calls; fork that fails (B2b).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| addq | 52/62 |  |
+| auxf | 26/41 |  |
+| chkix | 0/73 |  |
+| ck_lock | 0/33 |  |
+| date_ab | 127/136 |  |
+| del_ab | 96/101 |  |
+| deltblchk | 77/81 |  |
+| dodeltbl | 111/117 |  |
+| finduser | 0/53 |  |
+| flushline | 0/85 |  |
+| fmterr | 11/14 |  |
+| g2 | 31/34 |  |
+| getadel | 18/20 |  |
+| getbody | 38/41 |  |
+| logname | 0/16 |  |
+| main | 113/117 |  |
+| malloc | 9/10 |  |
+| mosize | 15/17 |  |
+| permiss | 0/46 |  |
+| printflags | 74/86 |  |
+| putline | 9/60 |  |
+| putmr | 14/19 |  |
+| read_mod | 81/86 |  |
+| readmod | 0/109 |  |
+| remq | 32/35 |  |
+| scanspec | 531/595 |  |
+| setkeep | 17/30 |  |
+| sinit | 77/83 |  |
+| xrm | 8/10 |  |

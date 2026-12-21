@@ -30,3 +30,20 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | swapd | switch((int)p): a switch on a pointer does not compile with any cc of WEGA |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 412 of 544 instructions of the own code (76 %). charge and clean for many users and a full table; the errors of open on a damaged file system.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| charge | 35/100 |  |
+| clean | 35/62 |  |
+| dsort | 37/40 |  |
+| inblks | 14/18 |  |
+| main | 97/109 |  |
+| makdlst | 124/129 |  |
+| openerr | 8/10 |  |
+| output | 13/19 |  |
+| strndx | 16/17 |  |
+| swapd | 17/24 |  |

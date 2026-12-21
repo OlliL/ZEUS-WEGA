@@ -93,3 +93,88 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | chkperm | debug output; without the second test of the mode |
 | cmtseq | the mode 0440 |
 | imsg | 7 bits |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 6962 of 8214 instructions of the own code (85 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| alarmtr | 3/4 |  |
+| call | 55/73 |  |
+| callback | 33/43 |  |
+| cgalarm | 0/4 |  |
+| chkperm | 41/49 |  |
+| chkpth | 95/113 |  |
+| cleanup | 121/138 |  |
+| cntrl | 810/1005 |  |
+| dialup | 181/220 |  |
+| direct | 74/99 |  |
+| expect | 85/98 |  |
+| expfile | 43/55 |  |
+| finds | 65/66 |  |
+| fixline | 72/82 |  |
+| fixmode | 20/30 |  |
+| gdial | 87/107 |  |
+| gename | 17/21 |  |
+| genbrk | 46/78 |  |
+| generror | 0/31 |  |
+| getseq | 42/84 |  |
+| gettty | 71/82 |  |
+| gninfo | 19/23 |  |
+| gnsys | 101/111 |  |
+| gnxseq | 101/121 |  |
+| grdblk | 28/80 |  |
+| grddata | 53/65 |  |
+| grdmsg | 24/53 |  |
+| gturnoff | 12/17 |  |
+| gturnon | 32/40 |  |
+| gtwrk | 64/66 |  |
+| gwrblk | 11/16 |  |
+| gwrdata | 64/74 |  |
+| gwrmsg | 55/62 |  |
+| intrEXIT | 0/11 |  |
+| intrHUP | 0/3 |  |
+| intrINT | 2/3 |  |
+| intrQUIT | 0/3 |  |
+| intrTERM | 2/3 |  |
+| isalock | 0/15 |  |
+| logent | 62/65 |  |
+| login | 94/112 |  |
+| main | 736/800 |  |
+| mkdirs | 40/46 |  |
+| notify | 35/36 |  |
+| onintr | 13/15 |  |
+| pkaccept | 264/291 |  |
+| pkcget | 46/53 |  |
+| pkclose | 94/118 |  |
+| pkcntl | 105/118 |  |
+| pkdata | 53/68 |  |
+| pkfail | 3/4 |  |
+| pkgetpack | 188/232 |  |
+| pkline | 0/16 |  |
+| pkoff | 0/1 |  |
+| pkopen | 87/90 |  |
+| pkoutput | 133/134 |  |
+| pkread | 119/129 |  |
+| pkrstart | 0/4 |  |
+| pkwrite | 130/159 |  |
+| pkxstart | 139/145 |  |
+| putinpub | 0/25 |  |
+| rdpth | 106/118 |  |
+| rmesg | 32/63 |  |
+| sdmail | 0/29 |  |
+| sendthem | 68/86 |  |
+| shio | 58/90 |  |
+| stalarm | 0/4 |  |
+| startup | 83/86 |  |
+| stlock | 39/59 |  |
+| stptcl | 46/53 |  |
+| systat | 59/69 |  |
+| timeout | 20/21 |  |
+| ulockf | 35/45 |  |
+| unlock | 0/12 |  |
+| xcp | 52/70 |  |
+| xuucico | 49/51 |  |
+| xuucp | 47/49 |  |
+| xuuxqt | 35/37 |  |

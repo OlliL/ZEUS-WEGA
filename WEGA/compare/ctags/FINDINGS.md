@@ -38,3 +38,16 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | F_funcs | not in the base |
 | pfnote | not in the base |
 | add_func | the message to stderr |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 820 of 963 instructions of the own code (85 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| C_funcs | 139/230 |  |
+| add_func | 157/171 |  |
+| free_tree | 0/16 |  |
+| main | 104/110 |  |
+| pfnote | 57/69 |  |
+| start_func | 130/134 |  |

@@ -279,3 +279,33 @@ expect: exit 2
 step: expr 1 2
 expect: output contains 'syntax error'
 expect: exit 2
+
+== re-forms
+# src compile, advance, ecmp (175 B4): the forms of the regular expressions of regexp.h: a back reference (also starred),
+# classes with ranges and negation, the intervals \{m\}, \{m,\}, \{m,n\} of a character, a class, a dot and a group, the
+# star of a class, the anchor $, a ^ that is not first, an escaped character, an interval out of order and too big
+-- case
+step: expr abab : '\(ab\)\1'
+step: expr aaab : '\(a\)\1*b'
+step: expr abxab : '\(ab\).\1'
+step: expr abc : '[a-c]*'
+step: expr abc : '[^x]*'
+step: expr 'a]b' : '[]a]*'
+step: expr a-b : '[a-]*'
+step: expr aaaa : 'a\{2,\}'
+step: expr aaaa : 'a\{1,3\}'
+step: expr abcabc : '[abc]\{2,4\}'
+step: expr abcd : '.\{3\}'
+step: expr abab : '\(ab\)\{2\}'
+step: expr abc : 'abc$'
+step: expr abc : 'ab$'
+step: expr 'a^b' : 'a^b'
+step: expr 'a.b' : 'a\.b'
+step: expr 'a*b' : 'a\*b'
+step: expr aaa : 'a\{3,1\}'
+step: expr aaa : 'a\{256\}'
+step: expr ab : '\(a\)\2'
+step: expr abc : '*a'
+step: expr abc : 'a**'
+step: expr abc : '[a-'
+step: expr xyz : '\(x\)y\1'

@@ -31,3 +31,18 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|
 | cat | not in the base |
 | _cat | not in the base |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 657 of 766 instructions of the own code (86 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| addibuf | 43/47 |  |
+| cat | 28/43 |  |
+| echoargs | 29/62 |  |
+| getarg | 91/114 |  |
+| insert | 49/56 |  |
+| lcall | 29/35 |  |
+| main | 246/262 |  |
+| xindex | 38/43 |  |

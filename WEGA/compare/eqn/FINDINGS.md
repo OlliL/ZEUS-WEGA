@@ -73,3 +73,40 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|
 | bshiftb | 0 - VERT(...) for -VERT(...): the same function negates elsewhere without adding 0 |
 | shift2 | 0 - VERT(...) for -VERT(...), as bshiftb |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 4154 of 4410 instructions of the own code (94 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| boverb | 125/126 |  |
+| define | 36/40 |  |
+| diacrit | 160/164 |  |
+| eqn | 108/116 |  |
+| eqnexit | 3/5 |  |
+| fromto | 182/185 |  |
+| funny | 79/83 |  |
+| getstr | 73/79 |  |
+| globfont | 23/27 |  |
+| globsize | 36/39 |  |
+| gtc | 57/58 |  |
+| lookup | 62/65 |  |
+| main | 6/8 |  |
+| move | 61/62 |  |
+| nrwid | 12/13 |  |
+| oalloc | 20/21 |  |
+| paren | 235/275 |  |
+| pbstr | 24/25 |  |
+| putout | 92/95 |  |
+| setfile | 76/81 |  |
+| setfont | 33/37 |  |
+| setps | 10/11 |  |
+| shift2 | 268/276 |  |
+| size | 38/40 |  |
+| sqrt | 87/88 |  |
+| strsave | 18/22 |  |
+| text | 118/120 |  |
+| trans | 121/223 |  |
+| yylex | 138/153 |  |
+| yyparse | 419/439 |  |

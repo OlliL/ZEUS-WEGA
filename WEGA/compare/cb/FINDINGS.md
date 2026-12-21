@@ -22,3 +22,16 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/cb.c` | `sys3 usr/src/cmd/cb.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 549 of 711 instructions of the own code (77 %). mygets, getnl and puts for lines over the buffer, comments that span the end of the input.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| comment | 21/25 |  |
+| getnl | 25/42 |  |
+| lookup | 51/55 |  |
+| main | 345/456 |  |
+| mygets | 19/40 |  |
+| puts | 20/25 |  |

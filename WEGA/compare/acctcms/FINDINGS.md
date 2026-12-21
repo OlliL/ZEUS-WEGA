@@ -16,3 +16,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | ccmp | 0x049e | exact by ccv1j (2026-12-02). Before: ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r). 2026-12-02 (phase B): rule 051 (fcpf f0,f1) needs the right operand in a register: under v1r the conversion float->double of `p2->cm_cpu` is dropped (D63 of v1c keeps it); tried (0, x), (double)x, (float)x, *&x, -(-x) (fneg), x - y == 0, !(x != y): none loads both. ccv1c (D63) has the compare but loses main, enter, ncmp, print and the return temporary of ?: (6 functions). |
 | kcmp | 0x04dc | exact by ccv1j (2026-12-02). Before: ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r). 2026-12-02 (phase B): rule 051 (fcpf f0,f1) needs the right operand in a register: under v1r the conversion float->double of `p2->cm_cpu` is dropped (D63 of v1c keeps it); tried (0, x), (double)x, (float)x, *&x, -(-x) (fneg), x - y == 0, !(x != y): none loads both. ccv1c (D63) has the compare but loses main, enter, ncmp, print and the return temporary of ?: (6 functions). |
 | print | 0x05c2 | exact by ccv1j (2026-12-02). Before: ccv1r: the floats for printf take an extra `fld sgl` conversion each (8E34 9300); the string addresses differ only by the 20 bytes of code. Same cause as ccmp. Phase B. |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 427 of 458 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| ccmp | 11/13 |  |
+| dofile | 41/56 |  |
+| enter | 68/75 |  |
+| expand | 21/22 |  |
+| kcmp | 11/13 |  |
+| main | 62/64 |  |
+| ncmp | 15/17 |  |

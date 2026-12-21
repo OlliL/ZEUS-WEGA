@@ -97,5 +97,31 @@
    "kind": "candidate",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 548,
+  "of": 631,
+  "functions": {
+   "main": {
+    "reached": "276/319"
+   },
+   "makeutime": {
+    "reached": "99/116"
+   },
+   "makeuday": {
+    "reached": "119/133"
+   },
+   "prefix": {
+    "reached": "26/29"
+   },
+   "filename": {
+    "reached": "28/29"
+   },
+   "onintr": {
+    "reached": "0/5"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

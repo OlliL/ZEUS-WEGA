@@ -31,3 +31,17 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | main | the type of the terminal, its clear sequence and the name of the system in front of login: |
 | getname | the characters go back on the screen; isupper, islower |
 | rmut | a register variable |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 451 of 514 instructions of the own code (88 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| bailout | 0/8 |  |
+| err | 6/8 |  |
+| hangup | 6/17 |  |
+| hupclr | 0/3 |  |
+| main | 238/257 |  |
+| puts | 18/20 |  |
+| utscan | 18/36 |  |

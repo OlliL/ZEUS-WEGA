@@ -79,5 +79,16 @@
    ]
   }
  },
- "note": "The source is getfile.c 1.7 of ZEUS (src/cmd/remote/getfile.c), set back to WEGA 1.6; byte-identical with ccvm. The corpus has only cases that end."
+ "note": "The source is getfile.c 1.7 of ZEUS (src/cmd/remote/getfile.c), set back to WEGA 1.6; byte-identical with ccvm. The corpus has only cases that end.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 344,
+  "of": 345,
+  "functions": {
+   "look_for_etx": {
+    "reached": "9/10"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
 }

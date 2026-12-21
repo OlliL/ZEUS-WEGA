@@ -15,3 +15,12 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | The name in argv[0] decides: chmog, chog, else "huh?, command not understood". chog passes the flag -2 (any value but 1). |
 | change | 0x0110 | The loop over the files: 'if (flag == 1 && chmod() == -1) perror; else if (chown() == -1) perror; else continue;' - comjump merges the two perror copies and keeps the first; codemove then puts the block behind the entry jump, as in the original. |
 | number | 0x01f2 | `n *= base; n += c - '0';` (two stores of the original); the bound of a digit is `'0' + base - 1`. |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 192 of 197 instructions of the own code (97 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| error | 13/15 |  |
+| main | 49/52 |  |

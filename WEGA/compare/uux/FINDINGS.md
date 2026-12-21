@@ -20,3 +20,35 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | main | by fprintf and fread |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1737 of 2364 instructions of the own code (73 %). The functions of the shared uucp modules it never calls; failures of fopen, calloc, popen (B1g: 89 % without them).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| callback | 0/43 |  |
+| chkperm | 0/49 |  |
+| chkpth | 88/113 |  |
+| cleanup | 12/14 |  |
+| delock | 0/11 |  |
+| expfile | 25/55 |  |
+| getseq | 72/84 |  |
+| gninfo | 0/23 |  |
+| gwd | 28/32 |  |
+| isalock | 0/15 |  |
+| isdir | 0/17 |  |
+| main | 746/824 |  |
+| mkdirs | 0/46 |  |
+| mlock | 0/17 |  |
+| prefix | 18/20 |  |
+| rdpth | 102/118 |  |
+| shio | 0/90 |  |
+| stlock | 38/59 |  |
+| ultouch | 0/23 |  |
+| unlock | 0/12 |  |
+| xcp | 54/70 |  |
+| xmv | 0/22 |  |
+| xuucico | 49/51 |  |
+| xuucp | 0/49 |  |
+| xuuxqt | 35/37 |  |

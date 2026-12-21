@@ -21,3 +21,19 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/sdiff.c` | `sys3 usr/src/cmd/sdiff.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 970 of 1020 instructions of the own code (95 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cmdin | 111/118 |  |
+| cpp | 20/24 |  |
+| edit | 27/30 |  |
+| error | 19/27 |  |
+| filename | 97/98 |  |
+| getlen | 40/41 |  |
+| main | 401/424 |  |
+| onintr | 3/4 |  |
+| put2 | 49/51 |  |

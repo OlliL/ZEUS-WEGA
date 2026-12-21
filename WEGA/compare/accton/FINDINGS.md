@@ -27,3 +27,11 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | Function | What |
 |---|---|
 | main | the messages through perror |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 56 of 76 instructions of the own code (74 %). The failures of acct(2) other than the permission (the file system full, a busy accounting).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 56/76 |  |

@@ -14,3 +14,23 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/cmd/ptx.c` | `sys3 usr/src/cmd/ptx.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 999 of 1139 instructions of the own code (88 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cmpline | 79/80 |  |
+| cmpword | 32/37 |  |
+| diag | 5/7 |  |
+| getline | 65/79 |  |
+| getsort | 202/239 |  |
+| hash | 78/90 |  |
+| ltrim | 45/46 |  |
+| main | 300/334 |  |
+| onintr | 7/8 |  |
+| putline | 89/104 |  |
+| putout | 25/31 |  |
+| rtrim | 44/45 |  |
+| storeh | 19/30 |  |

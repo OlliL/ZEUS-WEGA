@@ -97,5 +97,25 @@
     "error"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 269,
+  "of": 283,
+  "functions": {
+   "main": {
+    "reached": "43/47"
+   },
+   "putline": {
+    "reached": "46/52"
+   },
+   "error": {
+    "reached": "8/10"
+   },
+   "done": {
+    "reached": "19/21"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
  }
 }

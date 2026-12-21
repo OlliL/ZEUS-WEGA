@@ -293,5 +293,82 @@
    "kind": "candidate",
    "callers": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1378,
+  "of": 1776,
+  "functions": {
+   "main": {
+    "reached": "162/168"
+   },
+   "init": {
+    "reached": "67/81"
+   },
+   "modify": {
+    "reached": "84/97"
+   },
+   "cmp": {
+    "reached": "0/22"
+   },
+   "usage": {
+    "reached": "16/17"
+   },
+   "fatal": {
+    "reached": "13/15"
+   },
+   "warn": {
+    "reached": "0/16"
+   },
+   "readc": {
+    "reached": "37/45"
+   },
+   "diff": {
+    "reached": "114/137"
+   },
+   "show": {
+    "reached": "55/62"
+   },
+   "mktmps": {
+    "reached": "33/35"
+   },
+   "getline": {
+    "reached": "72/131"
+   },
+   "do_input": {
+    "reached": "42/51"
+   },
+   "lower": {
+    "reached": "11/12"
+   },
+   "finish": {
+    "reached": "71/98"
+   },
+   "add": {
+    "reached": "47/53"
+   },
+   "change": {
+    "reached": "85/155"
+   },
+   "correct": {
+    "reached": "89/111"
+   },
+   "pentry": {
+    "reached": "26/29"
+   },
+   "setup": {
+    "reached": "18/20"
+   },
+   "update": {
+    "reached": "128/196"
+   },
+   "ask": {
+    "reached": "28/34"
+   },
+   "onintr": {
+    "reached": "0/11"
+   }
+  },
+  "reason": "onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input."
  }
 }
