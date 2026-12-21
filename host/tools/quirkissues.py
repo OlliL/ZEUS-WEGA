@@ -242,6 +242,17 @@ def create(n):
     if not fs:
         print('no templates left (prepare first?)')
         return 0
+    # an issue made by a run whose answer got lost (network, ^C): its hidden mark is found in the latest issues, the template
+    # is then only referenced, not made again (the list, not the search: the search index comes late)
+    r = gh('issue', 'list', '--repo', GH_REPO, '--state', 'all', '--limit', '200', '--json', 'number,body')
+    if r.returncode:
+        print('gh issue list failed: %s' % r.stderr.strip()[:200])
+        return 1
+    made = {}
+    for i in json.loads(r.stdout or '[]'):
+        m = re.search(r'<!-- template (Q\d{4}) -->', i.get('body') or '')
+        if m:
+            made[m.group(1)] = i['number']
     done = 0
     for f in fs[:n]:
         p = os.path.join(DRAFTS, f)
@@ -249,11 +260,16 @@ def create(n):
         if '| [%s] ' % t['mark'] not in open(KNOW, encoding='utf-8').read():
             print('%s: its mark is not in KNOWLEDGE.md any more, skipped' % f)
             continue
+        if t['mark'] in made:
+            reference(t['mark'], made[t['mark']])
+            os.remove(p)
+            print('#%d %s (made before, its answer was lost: only referenced)' % (made[t['mark']], t['title']))
+            continue
         ensure_labels(t['labels'])
         a = ['issue', 'create', '--repo', GH_REPO, '--title', t['title'], '--body-file', '-']
         for l in t['labels']:
             a += ['--label', l]
-        r = gh(*a, inp=t['body'])
+        r = gh(*a, inp=t['body'] + '\n<!-- template %s -->\n' % t['mark'])
         m = re.search(r'/issues/(\d+)', r.stdout)
         if r.returncode or not m:
             print('%s: gh failed: %s' % (f, (r.stderr or r.stdout).strip()[:200]))
