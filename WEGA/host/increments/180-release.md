@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 175). Merged 2026-12-20 from 180 (whole system), 190 (installation floppies) and 191 (start disk), owner.
+open (after 178: made in the new structure, its first test). Merged 2026-12-20 from 180 (whole system), 190 (installation floppies) and 191 (start disk), owner.
 
 ## Goal
 
@@ -15,8 +15,8 @@ and without the old compilers. So no effort goes into what is thrown away then (
 
 ## Done when
 
-- `make release` on Linux and macOS without `tmp/`: install tree in `release/root` equal to the expected list, else it stops.
-- `release/` holds (each as a ZIP): the two disks as raw (dd) image and as `.chd`; the installation floppies raw, `.cqm`, `.td0` (a ZIP per kind); the start disk
+- `make release` on Linux and macOS without `tmp/`: install tree in `build/wega/root` equal to the expected list, else it stops.
+- `build/out/wega/` holds (each as a ZIP): the two disks as raw (dd) image and as `.chd`; the installation floppies raw, `.cqm`, `.td0` (a ZIP per kind); the start disk
   raw, `.cqm`, `.td0`.
 - The raw images of the 14 installation floppies and of the start disk are byte-identical with the originals (3.1 only).
 - Both disks boot in MAME by a Lua script and a list of commands runs (init, login, sh, fsck of all partitions).
@@ -41,7 +41,9 @@ and without the old compilers. So no effort goes into what is thrown away then (
 - 2026-12-20 (owner): the start disk: only what the sources of `WEGA/` give is built (kernel, boot, sa.*, text variants); the UDOS system, the firmware and the coupling
   software `WEGA` stay binaries in the repository.
 - 2026-12-20 (owner): the C99 driver `plz` lives in `host/` (WEGA-specific: paths, crt0, libp, libc), the submodule PLZ keeps the passes.
-- 2026-12-20 (owner): PREFIX is `WEGA/release/root`. Proposed: OLDROOT `release/build/oldroot`, made by the build, not in git.
+- 2026-12-21 (owner): what the build makes lies in `build/` of the tree (178, `.gitignore`): PREFIX `build/wega/root`, OLDROOT `build/wega/oldroot`, the images
+  in `build/out/wega/`. In git: the expected list `host/release/expected-wega31.csv`, the writers `host/tools/mkfloppies.py`, `mkstart.py`; the Lua
+  scripts of MAME in `host/mame/`.
 
 ## Known
 
@@ -110,11 +112,11 @@ Today stage1 links the old compilers with `/lib/libc.a` of `tmp/wega31_root`.
 Each step ends with something that works; step 4 is the largest and stops none of the others.
 
 1. [ ] **The expected list and `make release` with the tools of today.**
-   - [ ] `release/expected.csv`, in git, made once by a script from `tmp/wega31_root` without `/tmp`: path, type, mode, owner, group, links, device number, size, checksum. Owner,
+   - [ ] `host/release/expected-wega31.csv`, in git, made once by a script from `tmp/wega31_root` without `/tmp`: path, type, mode, owner, group, links, device number, size, checksum. Owner,
      modes and devices are checked against `host/floppies/manifest.csv` (the CONTENTS of the original floppies).
    - [ ] `make release` in `WEGA/`: checks the tools it needs (C compiler, make, python3, zip, `dskconv` >= 1.5.22, `chdman`; MAME and its ROMs for the boot test only) and names all
-     that are missing at once; builds, installs into `release/root`, compares with the list. A file missing, one too many or another checksum: the list of them, then the end.
-   - [ ] Everything else the build makes lies in `release/build` (OLDROOT: `release/build/oldroot`), the results in `release/out`; only the list and the scripts are in git.
+     that are missing at once; builds, installs into `build/wega/root`, compares with the list. A file missing, one too many or another checksum: the list of them, then the end.
+   - [ ] Everything else the build makes lies in `build/wega` (OLDROOT: `build/wega/oldroot`), the results in `build/out/wega`; only the list and the scripts are in git.
    - [ ] A later release writes the list anew on purpose (`make release-accept` or the like), never by the way.
 2. [ ] **The two disks.** Owner and devices come from the list: nobody has to be root, no emulator.
    - [ ] A writer for a whole disk (from `mkzfs.py`, `wegafs.py`): parameter sector, no bad tracks, the partitions `/`, `/usr`, `/tmp`, `/z` with their file systems, swap, what the boot
@@ -124,7 +126,7 @@ Each step ends with something that works; step 4 is the largest and stops none o
    - [ ] Raw image, from it the `.chd` by `chdman createhd`; a ZIP of each.
    - [ ] The Lua script that boots one of the two disks, and the test with it (from `mamerun.py`): hardware test, kernel, fsck of all partitions, multi-user, login, commands.
 3. [ ] **The floppies and the start disk** (the parts below): raw, `.cqm`, `.td0`, a ZIP for each kind.
-   - [ ] `mkfloppies.py` and `mkstart.py` with the tree of `release/root`, compared with the checksums of the originals (in git, the images are not).
+   - [ ] `mkfloppies.py` and `mkstart.py` with the tree of `build/wega/root`, compared with the checksums of the originals (in git, the images are not).
    - [ ] The start disk: its built files from the tree, the kernel by a make target, the text variants as sources.
    - [ ] Test in MAME: the start disk boots; the installation with `sa.install` from the 14 floppies gives a tree equal to the expected list.
 4. [ ] **Without `tmp/wega31_root`.**
@@ -135,8 +137,8 @@ Each step ends with something that works; step 4 is the largest and stops none o
      every other tool from `host/`, only `ccvN`, `sccvN`, the old cas and `sldo` under the emulator. The proof: the expected list.
    - [ ] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.
 5. [ ] **The native build** in MAME from disk 2: `make OLDROOT=/z/oldroot PREFIX=/z/install all install` in `/z/src`, then the install tree out of the image (`wegafs.py extract`) and the
-   same list. It also shows that the tools built here build the system again (the "self-hosted build" of the old 180). The owner runs it by hand since 2026-12-18; here it
-   becomes a script (it moves to `native/p8000-wega/` of ZEUS-WEGA later, increment 195). Not a must for this increment.
+   same list. It also shows that the tools built here build the system again (the "self-hosted build" of the old 180). The owner runs it by hand (owner 2026-12-21: about 12
+   hours in MAME without throttle; no script for it beyond the Lua script of the boot in `host/mame/`). Not a must for this increment.
    - Space (measured 2026-12-17, blocks of 512 bytes with indirect blocks): `src` after `make` 41.8 MB, OLDROOT 3.0 MB, the install tree 8.8 MB: about 105000 blocks; the `/z` of
      disk 1 (60732 blocks) is too small.
    - The sources on `/z` are dated 01/01/88, in front of the date of the WEGA machine, or make takes every source for changed.

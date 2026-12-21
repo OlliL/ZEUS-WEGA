@@ -1,30 +1,29 @@
-# 195 The final structure: ZEUS and WEGA in one tree, every package placed, the move to ZEUS-WEGA
+# 178 The final structure: ZEUS and WEGA in one tree, every package placed, the move to ZEUS-WEGA
 
 ## Status
 
-open (after 180). The plan is decided (owner 2026-12-20); next: the placement table. Takes over `future-project-structure.md` (repository root,
-deleted 2026-12-20).
+in progress (since 2026-12-21). The plan is decided (owner 2026-12-20); next: step 3, the new repository.
 
 ## Goal
 
-Before ZEUS 3.21 is begun, the place of every package in the final tree is decided; then everything moves, with its complete git history, into the new
-repository ZEUS-WEGA, and is rebuilt there in the new structure (checkall as before). ZEUS starts in that structure.
+Before the release (180) and before ZEUS 3.21 is begun, the place of every package in the final tree is decided; then everything moves, with its complete
+git history, into the new repository ZEUS-WEGA, and is rebuilt there in the new structure (checkall as before). The release of 180 is then made in this
+structure, the first test of it; ZEUS starts in it.
 
 ## Done when
 
 - A table gives every package of `WEGA/` its place in the new tree, with the reason; the owner has decided every entry.
-- The new repository holds the tree in that structure with the history of every file; checkall passes there as before the move.
-- The squashed merge of the branch `wega31` is on master, tagged `WEGA_3.1`.
+- The new repository holds the tree in that structure on the branch `wega31` with the history of every file; checkall passes there as before the move.
 
 ## Read first
 
-- `host/tools/wegarootcmp.py` (`tmp/wega31_root` against `tmp/zeus321_root`: a report in Markdown; the report of 2026-12-20, the start of the placement below,
-  was deleted that day: its numbers are in "Known", it can be written again at any time).
+- `host/tools/wegarootcmp.py` (`tmp/wega31_root` against `tmp/zeus321_root`: a report in Markdown, written again at any time; its numbers are in "Known").
 - `src/COVERAGE.md` (`host/tools/coverage.py`: every file of the WEGA root and its source).
 
 ## Background
 
-- WEGA is a copy of an older ZEUS (Zilog, machine S8000). The copyright strings were replaced with a hex editor so that nothing points to Zilog. Some
+- WEGA is a copy of an older ZEUS (Zilog, machine S8000): the ZEUS part of WEGA 3.1 is ZEUS 3.2 (owner 2026-12-21). ZEUS 3.2 itself cannot be
+  released: the parts of it that WEGA left out are missing. The copyright strings were replaced with a hex editor so that nothing points to Zilog. Some
   kernel parts were replaced by own developments for the hardware of the P8000; some programs were added.
 - The restoration of WEGA 3.1 (byte-identical) is the work of this repository. Next ZEUS 3.21 is restored byte-identically in the new repository.
 - Then the ZEUS 3.21 update (the last tape of Zilog) on top of it, byte-identically too.
@@ -33,14 +32,16 @@ repository ZEUS-WEGA, and is rebuilt there in the new structure (checkall as bef
 
 | Target | What | Kept as |
 |---|---|---|
-| WEGA 3.1 | the restoration of now, byte-identical | tag `WEGA_3.1` (branch `wega31`) |
-| ZEUS 3.21 | the latest release of ZEUS, byte-identical | tag `ZEUS_3.21` |
-| ZEUS 3.21 update | the last state Zilog ever published (`tmp/zeus321_upgrade`, the tape labelled "ZEUS 3.21 UPDATE"; no version number of its own, it brings among others the -me macros), byte-identical | tag `ZEUS_3.21_UPDATE` (name after the label of the tape; proposal) |
-| ZEUS 3.3, WEGA 3.3 | built with the newest compiler and libc, the bugs fixed | `VARIANT=zeus`, `VARIANT=wega` |
+| WEGA 3.1 | the restoration of now, byte-identical | tag `v3.1-wega` (branch `wega31`) |
+| ZEUS 3.21 | the latest release of ZEUS, byte-identical; WEGA built on it | tag `v3.21` (ZEUS 3.21 and WEGA 3.21) |
+| ZEUS 3.21 update | the last state Zilog ever published (`tmp/zeus321_upgrade`, the tape labelled "ZEUS 3.21 UPDATE"; no version number of its own, it brings among others the -me macros), byte-identical | tag `v3.21-update` (ZEUS and WEGA on that state) |
+| ZEUS 3.3, WEGA 3.3 | built with the newest compiler and libc, the bugs fixed | tag `v3.3`; `VARIANT=zeus`, `VARIANT=wega` |
 
 ## Decisions
 
-- 2026-12-20 (owner): when ZEUS 3.21 is begun, WEGA loses its claim to byte identity with 3.1 (it stays in the tag `WEGA_3.1`). The binaries of ZEUS
+- 2026-12-21 (owner): from ZEUS 3.21 on every release is both systems with one version number; the tags carry only it: `v3.21`, `v3.21-update`,
+  `v3.3`. WEGA 3.1 alone (no ZEUS of that number) is `v3.1-wega`.
+- 2026-12-20 (owner): when ZEUS 3.21 is begun, WEGA loses its claim to byte identity with 3.1 (it stays in the tag `v3.1-wega`). The binaries of ZEUS
   lead: a source that both systems have is the one of ZEUS 3.21. The sources of `src/wega` are then always built with the latest shipped compiler (that of
   ZEUS 3.21) and adapted to it, to its libc and to the headers of ZEUS where needed.
 - 2026-12-20 (owner): `src/wega` holds only what WEGA developed itself, and for now the whole kernel (whether `sys` can go to `src/common` later and `dev`
@@ -60,14 +61,14 @@ repository ZEUS-WEGA, and is rebuilt there in the new structure (checkall as bef
 - 2026-12-20 (owner): `contrib/` moves (all to `contrib/wega` first), `host/` to the top of the new tree, `compare/` moves and stays complete.
 - 2026-12-20 (owner): the corpora are to compare the programs of ZEUS and WEGA. Aim (later, to be thought through): expectations checked in, made by
   generators (as in the submodule PLZ), so that no `wega31_root` or `zeus321_root` is needed to run the corpora.
-- 2026-12-20 (owner): first the move into the new repository, the tag there. The work is always done on a branch (`wega31`); the branch goes to master as a
-  squashed merge, where `WEGA_3.1` is set; the branch stays for the whole history.
+- 2026-12-20 (owner): first the move into the new repository. The work is always done on a branch (`wega31`); the branch stays for the whole history (its
+  squashed merge to master and the tag `v3.1-wega` are increment 195, after the release of 180).
 - 2026-12-20 (owner): the history is kept completely: the whole history of P8000 goes into the branch `wega31` of the new repository (the commit ids stay
   the same; the documents quote 46 of them); on that branch `git rm` of what is not `WEGA/`, then `git mv` into the new structure; `git log --follow` leads
   through. P8000 has 3647 commits (3444 touch `WEGA/`), a pack of 40 MiB.
 - 2026-12-20 (owner): the documents of the old compilers (`OLDCC*.md`, the switch tables) go to `old/`. `KNOWLEDGE.md` stays in `host/`. Documents like
   `LIBC_MEMBERS.md` are turned over to ZEUS with its restoration. From the start of ZEUS on WEGA is kept only by its corpora.
-- 2026-12-20 (owner): what a corpus compares with: in this increment, up to the tag `WEGA_3.1`, everything with `wega31_root`. From the start of ZEUS on
+- 2026-12-20 (owner): what a corpus compares with: up to the tag `v3.1-wega` (increment 195), everything with `wega31_root`. From the start of ZEUS on
   the programs of `src/common` with the binaries of `zeus321_root` (also their WEGA build: ZEUS leads), those of `src/wega` with `wega31_root`, those of
   `src/zeus` with `zeus321_root`.
 - 2026-12-20 (owner): whether the corpus expectations are checked in is decided late, at the end of ZEUS 3.21; it will most likely be so: when ZEUS is
@@ -90,8 +91,8 @@ ZEUS-WEGA/
   contrib/       third-party sources, not part of the base system build: common/, zeus/, wega/ (today's contrib)
   host/          emulator, recon, tools, the corpus runner
   compare/       one corpus per program (both systems)
-  native/        the native build in MAME per machine: p8000-wega/, s8000-zeus/
-  build/         (.gitignore) out/zeus, out/wega
+  build/         (.gitignore) what the build makes: wega/ (root: the install tree, oldroot, the rest), out/wega/ (disk images,
+                 floppies, start disk); the same for zeus
 ```
 
 No `ref/` (owner 2026-12-20). The old plan had it: a directory in git with copies of the shipped files of both systems (what lies outside git today in
@@ -122,7 +123,7 @@ later against checked-in expectations; the original roots stay outside git, read
   `gram.y`). The host tools (coverage.py, checkall) read the same file instead of the Makefiles.
 - Names by evidence (a date from an sccsid, from the programs built with it), so that they also hold for ZEUS; a `libc-vN` that is a mix keeps a descriptive
   name with a comment in `BUILD.*`.
-- After `ZEUS_3.21`: `git rm -r old/`; in the Makefiles the include line goes, `$(CC_x)` becomes `$(CC)`, `$(LIBC_x)` becomes `-lc`. The corpora find what
+- After `v3.21`: `git rm -r old/`; in the Makefiles the include line goes, `$(CC_x)` becomes `$(CC)`, `$(LIBC_x)` becomes `-lc`. The corpora find what
   then behaves differently; they stay in the tree.
 
 ### Corpora for both systems
@@ -135,9 +136,10 @@ later against checked-in expectations; the original roots stay outside git, read
 
 ### Native build in MAME
 
-Per machine one run that puts the git files on a file system image, boots single-user in MAME, builds with the native make and tools, ends MAME properly,
-takes the install tree out and compares it with the cross build. `native/<machine>/`: the boot dialogue, the script in the guest, the disk layout; the
-shared tools (file system images, MAME) in `host/` (first versions from 180: `wegafs.py`, `mkzfs.py`, `mamerun.py`).
+The owner runs it by hand (owner 2026-12-21: about 12 hours in MAME without throttle): the git files onto `/z` of a disk image, boot single-user, make,
+the install tree out of the image, compared with the cross build. No directory of its own: the Lua scripts that boot a machine in MAME (P8000 and S8000,
+single-user and multi-user) lie in `host/mame/`; `mamerun.py`, `mkzfs.py`, `wegafs.py` in `host/tools/`. The expected list of a release and the writers of
+its images belong to `host/` too (180: `host/release/expected-wega31.csv`, `host/tools/mkfloppies.py`, `mkstart.py`).
 
 ### Trade-offs
 
@@ -166,8 +168,8 @@ Rules (owner 2026-12-20):
   (`zmenu` has none, made by ccv0, byte-identical in ZEUS).
 - Headers only of WEGA stay in `src/wega`; the other headers go to `src/common`.
 - The manual pages stay complete in `src/wega` (and ZEUS's in `src/zeus`): German against English, for now.
-- The -me macros go to `src/common`: ZEUS 3.21 forgot them, the ZEUS upgrade (`tmp/zeus321_upgrade`) brings them as a third version after `ZEUS_3.21`.
-- `lib/libu8000` is `libz8000` of ZEUS: `src/common`. Until `WEGA_3.1` it is installed as `libu8000` only; from the start of ZEUS on always as `libz8000`, on
+- The -me macros go to `src/common`: ZEUS 3.21 forgot them, the ZEUS upgrade (`tmp/zeus321_upgrade`) brings them as a third version after `v3.21`.
+- `lib/libu8000` is `libz8000` of ZEUS: `src/common`. Until `v3.1-wega` it is installed as `libu8000` only; from the start of ZEUS on always as `libz8000`, on
   WEGA with a hard link `libu8000` beside it (compatibility).
 - The developers of WEGA did not use SCCS (nor Zilog's own system): a source with SCCS lines is Zilog's. So killall (a shell script in WEGA, a program in ZEUS,
   both with Zilog's SCCS line) is a ZEUS original: `src/common`.
@@ -221,7 +223,7 @@ that differ only in the copyright and crt0 strings.
 
 ## Open questions (the owner's)
 
-None at the moment (2026-12-20).
+None at the moment.
 
 ## Steps
 
@@ -232,27 +234,10 @@ None at the moment (2026-12-20).
 4. [ ] `git mv` into the new structure, package by package, with the Makefiles, the paths of `host/` and `compare/`; checkall after each step.
 5. [ ] The old tool chain to `old/` (BUILD.wega, one `oldcc.h`), the cleaned compiler in `src/common`; checkall.
 6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA.
-7. [ ] Squashed merge to master, tag `WEGA_3.1`.
-8. [ ] The quirks as GitHub issues (owner 2026-12-20), the last step before increment 200 (ZEUS 3.21): every row of the two tables of `host/KNOWLEDGE.md`,
-   "Bugs and quirks of the originals" and "Quirks fixed in the shipped build" (counted 2026-12-20: about 470 and 570 table lines, the same quirk can stand in
-   both), becomes one issue of the repository ZEUS-WEGA, made with `gh` (the owner installs it; Claude writes them). Then the rows are deleted from
-   KNOWLEDGE.md. From then on what is found new, and what more is learned about a known quirk, goes into the issues; for ZEUS 3.3 the issues are fixed.
-   - Labels (proposal): `kept` / `fixed-in-shipped` (how the build handles it), `wega`, `zeus`, `both` (whom it concerns), the program (`prog:cas` ...),
-     the kind (`bug`, `quirk`, `dead-code`, `undefined`).
-   - One issue per quirk: the rows of both tables that describe the same quirk become one issue.
-   - The references: about 260 places of `src`, `compare` and `host` name KNOWLEDGE.md (code comments, corpora: "a quirk of the original"); a table
-     row -> issue number is kept, and the references are turned to the issue numbers.
-   - The rules of CLAUDE.md (the quirks table kept current) and HOWTO_reconstruct.md are changed to the issues.
-   - The issues go to the new repository itself (owner 2026-12-20). Before the first one is made the owner confirms its visibility (the issues are public
-     when the repository is).
 
-After this increment: increment 200, ZEUS 3.21 byte-identically (with `old/`, `BUILD.zeus`), tag `ZEUS_3.21`, then `old/` removed, more packages to `src/common`, the bugs
-fixed (each on the owner's word, from the table "Bugs and quirks of the originals"), ZEUS 3.3 and WEGA 3.3.
+After this increment: increment 180 (the release, made in this structure: a test of it), then 195 (the squashed merge, the tag `v3.1-wega`, the quirks as
+issues), then 200 (ZEUS 3.21).
 
 ## Not part of it
 
-- ZEUS 3.21 itself; the split of the kernel into `sys` and `dev`.
-
-## Log
-
-- 2026-12-20: created from the discussion with the owner; `future-project-structure.md` taken over and deleted.
+- The release (180); the squashed merge, the tag `v3.1-wega` and the quirks as issues (195); ZEUS 3.21 itself; the split of the kernel into `sys` and `dev`.

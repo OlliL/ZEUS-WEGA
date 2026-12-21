@@ -3,7 +3,7 @@
 ## Status
 
 done 2026-12-21 (in work since 2026-12-19; planned by the owner 2026-11-25): the inventory, phase A (the emulator and the runner) and phase B (the
-cases, the coverage 72 -> 87.5 %). The devices still missing went to increment 176. Runs at the end of the restoration, before the tag `WEGA_3.1`.
+cases, the coverage 72 -> 87.5 %). The devices still missing went to increment 176. Runs at the end of the restoration, before the tag `v3.1-wega`.
 
 ## Goal
 
