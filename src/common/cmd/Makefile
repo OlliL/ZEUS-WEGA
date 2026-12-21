@@ -9,9 +9,12 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the programs
 
-# The parts: the rules of the single-file commands stand in Make.bin, Make.usr.bin.1, .2, Make.etc, Make.lib, Make.usr.lib, by the
+# The parts: the rules of the single-file commands stand in Make.bin.1, .2, Make.usr.bin.1, .2, Make.etc, Make.lib, Make.usr.lib, by the
 # directory they are installed to, each with the install lines of its commands and scripts. The make of WEGA has 64K for everything it reads, lines of at
 # most 2500 characters (also with the macros filled in) and 100 targets on the left side: one file with all of them ends with "Memory fault".
+# A part must also run through for real: make grows with every command and every file of the directory, and when it is full it
+# starts the commands with an empty environment (issue #571). The test: WEGA's make under z8k-emu, make -f Make.PART all, the parts in
+# their order (host/increments/180-release.md, step 5).
 # A new command goes into one of the parts (its name into PROGS there and into SIMPLE here), its crt0-NAME to the two lists at the end.
 # make NAME or make NAME.o finds its part (.DEFAULT).
 
@@ -19,7 +22,7 @@ SHELL = /bin/sh
 
 include Make.vars
 
-PARTS = bin usr.bin.1 usr.bin.2 etc lib usr.lib
+PARTS = bin.1 bin.2 usr.bin.1 usr.bin.2 etc lib usr.lib
 
 # single-file commands, each with its own compiler and its own libc (byte-identical with the original)
 SUBDIRS=	remote ps pstat csh sh adb cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub plz plz/cg plz/uimage plz/asm plz/sys units news queuer backend problems screen lex sed ctags awk comm.d zmenu

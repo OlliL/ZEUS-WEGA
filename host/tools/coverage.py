@@ -202,7 +202,7 @@ def _find_source(rel):
 
 
 def read_make(path):
-    """a Makefile with its parts beside it: Make.vars and the parts by install directory, Make.bin, Make.usr.bin.1 ...
+    """a Makefile with its parts beside it: Make.vars and the parts by install directory, Make.bin.1, Make.usr.bin.1 ...
     (src/common/cmd: too much for the make of WEGA in one file)"""
     d = os.path.dirname(path)
     parts = sorted(f for f in os.listdir(d) if re.match(r'Make\.[\w.]+$', f)) if os.path.isdir(d) else []

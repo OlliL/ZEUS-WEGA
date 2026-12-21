@@ -214,6 +214,14 @@ Each step ends with something that works; step 4 is the largest and stops none o
    - The sources on `/z` are dated 01/01/88, in front of the date of the WEGA machine, or make takes every source for changed.
    - File names: the kernel cuts them at 14 characters; all of `src` and of what the build makes are short enough, but for `libtermlib-v1.a` (no other name begins so).
    - The make of WEGA: no variables of the command line for a sub-make, no line of more than 511 characters, no comment inside of commands, the last line needs its newline.
+   - (2026-12-21) The owner's first run stopped in `src/common/cmd`, `Make.bin` at chown.c: "cannot load /lib/v1/cparse". The save state of MAME
+     showed why: `ccv1` was started with an empty environment (no PATH, so it looks for its passes at /lib/v1), because the make of
+     `Make.bin` had filled its 64 KB (directory entries and names, never freed) and its `setenv` takes the 0 of a failed `calloc` for a
+     table (issue #571). `Make.bin` split into `Make.bin.1` and `Make.bin.2`. The measure is a real run of WEGA's make under z8k-emu
+     (`make -f Make.PART all` in a copy of the built tree, the parts in their order without a clean between them; `Z8K_SC_TRACE`, the
+     highest break of the top make), not `make -n`: the old `Make.bin` stops there with "Make: out of memory." at file.c; the parts end at
+     the breaks bin.1 0xb7cc, bin.2 0xafcc, usr.bin.1 0xcfcc, usr.bin.2 0xc7cc, etc 0xbfcc, lib 0x6bcc, usr.lib 0x73cc (the stack near
+     0xff40; the make of the native run failed at an arena of 0xe77a), the 161 programs identical with those of the build.
 
 ## Part: the installation floppies (was 190)
 

@@ -2488,6 +2488,11 @@ compared using `cmp` and are identical.
 - `cmd/doscopy/mk` is a one-line helper (`make doscat ...`) that duplicates
   the `all` target; not used.
 - `lib/libc` has no Makefile of its own yet.
+- The make of WEGA natively (measured 2026-12-21, issue #571): the data space of 64 KB holds what it reads, every name and the
+  entries of the directories it searches (src/common/cmd: 886 files after the build), and grows with every command; nothing is
+  freed. When it is full, the commands start with an empty environment (`setenv` takes the 0 of `calloc`), or make stops with
+  "Make: out of memory.". Under the emulator's build make runs on the host and never shows it; the measure for a part of
+  src/common/cmd is a real run of WEGA's make under z8k-emu (the highest break of the top make in `Z8K_SC_TRACE`), not `make -n`.
 
 ## The host tool chain: what is native
 
