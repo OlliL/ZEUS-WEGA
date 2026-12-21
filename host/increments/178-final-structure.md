@@ -2,7 +2,7 @@
 
 ## Status
 
-in progress (since 2026-12-21). The plan is decided (owner 2026-12-20); next: step 6, the corpus format for both systems (in `~/git/ZEUS-WEGA`, branch `wega31`).
+in progress (since 2026-12-21). The plan is decided (owner 2026-12-20); next: step 7, the cleaning up of the Makefiles of the commands (in `~/git/ZEUS-WEGA`, branch `wega31`).
 
 ## Goal
 
@@ -274,7 +274,7 @@ None at the moment.
      OLDROOT, `lib/old/cas`, under the emulator). The matrix tools (`oldcc.sh`, `oldvar.sh`, `matrixfind.py`, `matrixrun.py`) build in
      `old/cc` and stay in `host/recon`; whether the matrix reads the switches of `old/cc/oldcc.h` right is shown only by a whole
      `oldcc.sh matrix check` (not run in 5a: the old passes were compared byte by byte instead, 51 of 51).
-6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA. The key of an original's result in the store no longer depends on
+6. [x] (2026-12-21, checkall ALL OK) The corpus format for both systems (`system:`), the corpora declare WEGA (`SYSTEMS = ('wega',)`). The key of an original's result in the store no longer depends on
    the candidates and their paths (CANDIDATES in `corpus.py`, owner 2026-12-21): only what the original's run reads counts, so that moving sources does
    not make the store cold (the move of step 4 did: `corpus.py` of 333 corpora and `corpusrun.py` changed).
 7. [ ] Cleaning up the Makefiles of the commands (owner 2026-12-21):
