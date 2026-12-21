@@ -292,7 +292,10 @@ None at the moment.
      -B -k` gives the same 514 commands as the old parts, the 189 install lines are the same.
 
 8. [ ] What was left open on the way (owner 2026-12-21: done in 178, before it is closed):
-   - [ ] a whole `host/recon/oldcc.sh matrix check` with the one header `old/cc/oldcc.h` (in 5a the old passes were compared byte by
+   - [ ] (run 2026-12-21: no switch new or gone, the sets of every version read from `old/cc/oldcc.h` are those of the tables; 438
+     rows "the sources of its pass builds changed since 7f6f2e15": the key holds path and sha of every source, the move to old/cc
+     changed them; matrixrun takes a header switch out by blanking its #define line (generic, now for all passes). Open: re-key
+     the rows (the old passes are byte-identical, 51 of 51) or measure again) a whole `host/recon/oldcc.sh matrix check` with the one header `old/cc/oldcc.h` (in 5a the old passes were compared byte by
      byte instead, 51 of 51); the matrix tools build in `old/cc`;
    - [ ] `host/tools/coverage.py` (`host/COVERAGE.md`) in the new tree (it maps to the paths of before inside; it needs the install
      tree of `checkall.sh -b`);
