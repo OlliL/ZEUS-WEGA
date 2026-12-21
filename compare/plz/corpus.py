@@ -28,8 +28,8 @@ HOSTPASSES = [('../cc/cpp/cpp', '/lib/cpp', 'cpp'), ('../PLZ/sys/plzsys', '/usr/
 
 def HOST_ENV(root):
     """the files of the tree (crt0, libp, libc: ld finds them) below WEGA_ROOT; the date of the listing of the host plzcg (UTC
-    of SOURCE_DATE_EPOCH) as the original's of the case listing (machine: time 605545021; the original plzcg writes it one hour
-    ahead of UTC whatever TZ says, measured 2026-12-21)"""
+    of SOURCE_DATE_EPOCH) as the original's of the case listing (machine: time 605545021; ctime of the original plzcg, V7, takes
+    the zone of the kernel, MET, not TZ: compare/plzcg/corpus.py)"""
     return {'WEGA_ROOT': root, 'SOURCE_DATE_EPOCH': str(605545021 + 3600)}
 
 

@@ -709,7 +709,7 @@ void process(void)
 	static int disp;
 	static int base;
 	register int fd, rfd;
-	int i, x = 0, v, xa, xb;	/* host: x set (the original keeps what its stack held: a secaddr of the linkage section) */
+	int i, x = 0, v, xa, xb;	/* host: x set (the original keeps what its stack held: a secaddr of the linkage section, issue #568) */
 
 	cur = (struct sect *)-1;
 	rbits = 0;
