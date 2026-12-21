@@ -285,6 +285,10 @@ None at the moment.
      WEGA's make: 64K for everything it reads, 2500 characters a line, at most 100 names on one left side (today's parts have up to 43 commands and 137
      targets and run); a part is cut further only if WEGA's make under z8k-emu (`make -n -f Make.usr.bin`) ends with "Memory fault". `make NAME`
      keeps finding its part (`.DEFAULT`). checkall: the install tree the same.
+     Done 2026-12-21: `Make.bin` (57), `Make.usr.bin.1` (35), `Make.usr.bin.2` (34: WEGA's make said "Cannot allocate memory" for
+     one part of 69, 30 KB; 16 and 14 KB are read), `Make.etc` (29), `Make.lib` (1), `Make.usr.lib` (5), written by a script from
+     the old parts; an object two parts need (ttytype.o: init, login) has its rule in both. Checked before the checkall: `make -n
+     -B -k` gives the same 514 commands as the old parts, the 189 install lines are the same.
 
 After this increment: increment 180 (the release, made in this structure: a test of it), then 195 (the squashed merge, the tag `v3.1-wega`, the quirks as
 issues), then 200 (ZEUS 3.21).

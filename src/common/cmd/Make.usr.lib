@@ -1,0 +1,75 @@
+# Make.usr.lib: the single-file commands installed to /usr/lib (Makefile: "The parts"): calprog makekey atrun diff3prog diffh.
+
+include Make.vars
+
+PROGS = calprog makekey atrun diff3prog diffh
+
+all: $(PROGS)
+
+# calprog: System III calprog.c (2.1 07/23/82) with the WEGA sccsid, the egrep pattern of the original (a tab in the class, %d/ without 0)
+calprog.o: calprog.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c calprog.c
+
+calprog: crt0-calprog.o calprog.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-calprog.o calprog.o $(LIBC_V1)
+
+# makekey: System III makekey.c (1.1 07/24/82) with the WEGA sccsid, ccv0; libc-v1 with crypt 0_2 (cut from the original)
+makekey.o: makekey.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c makekey.c
+
+makekey: crt0-makekey.o makekey.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-makekey.o makekey.o $(LIBC_V1)
+
+# atrun: V7 atrun.c with the edits of WEGA (1.3 07/23/82: the mode check of the at file, csh or sh by its first character,
+# the close(fp) of a FILE pointer kept), ccv0; libc-v1 with scanf 0_3, doscan 0_5, nice, setgid. Open: main (the sixth
+# argument of sscanf goes through a temporary in every compiler, the original loads it directly) and innum of doscan
+atrun.o: atrun.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c atrun.c
+
+atrun: crt0-atrun.o atrun.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-atrun.o atrun.o $(LIBC_V1)
+
+# diff3prog: System III diff3prog.c (1.1 07/23/82) with the WEGA sccsid; the stdio.h of the time (oldv7: the V7 getc)
+diff3prog.o: diff3prog.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c diff3prog.c
+
+diff3prog: crt0-diff3p.o diff3prog.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-diff3p.o diff3prog.o $(LIBC_V1)
+
+# diffh: System III diffh.c with the WEGA sccsid (1.3 01/26/83) and its changes: exit status 1 when the files differ, output()
+# without a value (each caller returns 1), cmp without the debug print
+diffh.o: diffh.c
+	$(CCV1) $(CFLAGS) -c diffh.c
+
+diffh: crt0-diffh.o diffh.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-diffh.o diffh.o $(LIBC_V4)
+
+crt0-calprog.s crt0-makekey.s crt0-atrun.s crt0-diff3p.s crt0-diffh.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
+
+crt0-calprog.o: crt0-calprog.s
+crt0-makekey.o: crt0-makekey.s
+crt0-atrun.o: crt0-atrun.s
+crt0-diff3p.o: crt0-diff3p.s
+crt0-diffh.o: crt0-diffh.s
+
+crt0-calprog.o crt0-makekey.o crt0-atrun.o crt0-diff3p.o crt0-diffh.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+
+/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
+
+install: $(PROGS)
+	sh ../../mkdirs.sh $(PREFIX)/usr/lib
+	cp atrun      $(PREFIX)/usr/lib/atrun     ; $(STRIP) $(PREFIX)/usr/lib/atrun     ; chmod 4751 $(PREFIX)/usr/lib/atrun
+	cp calprog    $(PREFIX)/usr/lib/calprog   ; $(STRIP) $(PREFIX)/usr/lib/calprog   ; chmod  751 $(PREFIX)/usr/lib/calprog
+	cp crontab.sh $(PREFIX)/usr/lib/crontab   ; chmod 644 $(PREFIX)/usr/lib/crontab
+	cp diff3prog  $(PREFIX)/usr/lib/diff3prog ; $(STRIP) $(PREFIX)/usr/lib/diff3prog ; chmod  751 $(PREFIX)/usr/lib/diff3prog
+	cp diffh      $(PREFIX)/usr/lib/diffh     ; $(STRIP) $(PREFIX)/usr/lib/diffh     ; chmod  751 $(PREFIX)/usr/lib/diffh
+	cp makekey    $(PREFIX)/usr/lib/makekey   ; $(STRIP) $(PREFIX)/usr/lib/makekey   ; chmod  751 $(PREFIX)/usr/lib/makekey
+
+clean:
+	rm -f $(PROGS)
+	rm -f calprog.o makekey.o atrun.o diff3prog.o diffh.o
+	rm -f crt0-calprog.o crt0-calprog.s crt0-makekey.o crt0-makekey.s crt0-atrun.o crt0-atrun.s crt0-diff3p.o crt0-diff3p.s crt0-diffh.o crt0-diffh.s
+
+.PHONY: all install clean
