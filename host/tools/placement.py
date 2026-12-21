@@ -33,7 +33,7 @@ WEGA_CMD = {
     'new.install.sh': 'a shell script only of WEGA', 'uuclear.sh': 'a shell script only of WEGA',
     'sysgen.sh': 'a shell script only of WEGA',
 }
-WEGA_HEAD = {'sys/koppel.h', 'sys/pk.p', 'sys/sio.h', 'sys/sioconst.h', 'sys/z.out.h'}
+WEGA_HEAD = {'sys/koppel.h', 'sys/sio.h', 'sys/sioconst.h', 'sys/z.out.h'}
 WEGA_ETC = {'default/dos', 'whois', 'mnttab', 'motd', 'ttytype', 'termcap', 'dot.cshrc'}
 DIR_MAKEFILES = ('Makefile', 'Make.vars', 'Make.1', 'Make.2', 'Make.3', 'Make.4', 'Make.5', '.gitignore')
 

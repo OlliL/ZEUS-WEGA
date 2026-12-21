@@ -167,6 +167,8 @@ Rules (owner 2026-12-20):
 - A package that ZEUS 3.21 does not have and that WEGA made itself (shipped `cc`/`scc`, no SCCS lines): `src/wega`. Missing SCCS lines alone are no proof
   (`zmenu` has none, made by ccv0, byte-identical in ZEUS).
 - Headers only of WEGA stay in `src/wega`; the other headers go to `src/common`.
+  A header with an SCCS line is Zilog's even when only WEGA has it: `sys/pk.p` (used by uucp only) goes to `src/common`; with 3.21 it is deleted
+  or moved to its user (owner 2026-12-21).
 - The manual pages stay complete in `src/wega` (and ZEUS's in `src/zeus`): German against English, for now.
 - The -me macros go to `src/common`: ZEUS 3.21 forgot them, the ZEUS upgrade (`tmp/zeus321_upgrade`) brings them as a third version after `v3.21`.
 - `lib/libu8000` is `libz8000` of ZEUS: `src/common`. Until `v3.1-wega` it is installed as `libu8000` only; from the start of ZEUS on always as `libz8000`, on
@@ -189,7 +191,7 @@ Rules (owner 2026-12-20):
 | `cmd/UGETT1.sh`, `cmd/mlf.sh`, `cmd/new.install.sh`, `cmd/uuclear.sh`, `cmd/sysgen.sh` | /etc, /bin | cc, shell scripts only of WEGA |
 | `etc/whois`, `etc/default/dos` | /etc | only in WEGA |
 | `etc`: mnttab, motd, ttytype, termcap, dot.cshrc | /etc, /.cshrc | the configuration of the machine, other than in ZEUS (P8 against vz terminals, WEGA's termcap 3735 bytes against 11202, the motd): one copy per system |
-| the headers only of WEGA (`sys/koppel.h`, `pk.p`, `sio.h`, `sioconst.h`, `z.out.h`) | /usr/include/sys | |
+| the headers only of WEGA (`sys/koppel.h`, `sio.h`, `sioconst.h`, `z.out.h`) | /usr/include/sys | |
 | `man` | /usr/man | German |
 
 **src/common**, with parts built for WEGA only (one package, never split): `cmd/plz` (plz, plzsys, plzcg, uimage: ccv0z, as), `cmd/text` (nroffv7, troffv7:
