@@ -109,4 +109,5 @@ files); `extract_start.py` is the one-time reader of the original. The file syst
 
 - From the install tree of `make release` (2026-12-21) the 14 floppies and the start disk are byte for byte the originals (raw).
 - The `.cqm` of `dskconv` holds the time of its writing: two runs differ there (the `.td0` does not).
-- The boot of root1 and `sa.install` were not checked here (no MAME on macOS).
+- The installation with `sa.install` from the start disk and the 14 floppies in MAME: `host/release/installtest.py` (2026-12-21: the
+  disk holds the expected list).

@@ -31,7 +31,7 @@ ROMS8 = paths.MAME_ROMS8	# the ROMs flat, among them the
 # *_nur8bit of the machine p8000 (the 8-bit board alone): a session links them into WORK/roms/p8000
 
 LUA = r'''
--- the control of a session: polls CTL for "nmi", "reset", "swap N FILE", "exit"
+-- the control of a session: polls CTL for "nmi", "reset", "swap N FILE", "eject N", "exit"
 local ctl = "%s"
 local nmi
 for k,v in pairs(manager.machine.ioport.ports[":NMI"].fields) do nmi = v end
@@ -52,6 +52,8 @@ emu.register_periodic(function()
   elseif cmd == "swap" then
     local im = manager.machine.images[":i8272:" .. a .. ":525qd"]
     im:unload(); im:load(b)
+  elseif cmd == "eject" then
+    manager.machine.images[":i8272:" .. a .. ":525qd"]:unload()
   elseif cmd == "exit" then manager.machine:exit()
   end
 end)
@@ -170,6 +172,11 @@ class Session:
         self.flop[n] = mfi
         self.control('swap %d %s' % (n - 1, mfi))
         return mfi	# mfi_to_raw(it, RAW) after the session: the disk as MAME left it
+
+    def eject(self, n):
+        """take the floppy out of drive n (1, 2) while the machine runs"""
+        self.control('eject %d' % (n - 1))
+        self.flop.pop(n, None)
 
     def floppy_raw(self, n, raw):
         """the image of drive n as MAME left it, as RAW (after the session)"""

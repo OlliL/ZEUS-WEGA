@@ -163,7 +163,14 @@ Each step ends with something that works; step 4 is the largest and stops none o
      of `dskconv` holds the time of its writing (two runs give two ZIPs of `.cqm`; raw and `.td0` are the same).
    - [x] The start disk: its built files from the tree, the kernel by a make target, the text variants as sources. Done 2026-12-21 (see "To do" of
      the part start disk).
-   - [ ] Test in MAME: the start disk boots; the installation with `sa.install` from the 14 floppies gives a tree equal to the expected list.
+   - [x] Test in MAME: the start disk boots; the installation with `sa.install` from the 14 floppies gives a tree equal to the expected list.
+     Done 2026-12-21: `host/release/installtest.py` (in `make -C host release-test`): an empty disk 1024/5/18, the start disk in drive 0,
+     O U, sa.format, sa.mkfs of md(0,0) and md(0,16000), sa.install loaded with the start disk in drive 0 and drive 1 empty, then the start
+     disk out and the floppies one after the other into drive 1 (`fd(1,0)`; `mamerun.py` `eject`, `insert`), root1..5 to md(0,16000),
+     usr1..9 to md(0,0), the kernel, `/etc/new.install` (j, the sizes as given): 1330 of 1330 entries of the list on the disk (`/etc/mnttab`,
+     written by mount, not compared); 18 minutes in MAME. The dialogue from the log of a real installation
+     (www.pofo.de/P8000/notes/install/install_WEGA_3.1.log): its fsck counts of / and /usr (278 files 5937 blocks 781 free, 1026 files 11277
+     blocks 1201 free) are those of disk 1 of `mkdisk.py`.
 4. [ ] **Without `tmp/wega31_root`.**
    - [ ] The missing C99 tools (table above): yacc, lex, chkout, uimage, plz, lint1 from the sources in `src`; each with its corpus as the others (candidate `host`).
    - [ ] The generators compiled for the host.

@@ -64,10 +64,12 @@ plz:
 release:
 	sh release/release.sh
 
-# the two disks of the release booted in MAME (multi-user, login, commands); after make release
+# the two disks of the release booted in MAME (multi-user, login, commands), the installation from the start disk and the
+# 14 floppies onto an empty disk (about 20 minutes); after make release
 release-test:
 	python3 release/boottest.py ../build/wega/images/disk1/disk1.chd ../build/wega/boottest1
 	python3 release/boottest.py ../build/wega/images/disk2/disk2.chd ../build/wega/boottest2
+	python3 release/installtest.py ../build/wega/images ../build/wega/installtest
 
 checkall:
 	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh
