@@ -91,14 +91,13 @@ forms (the mask kept, unused locals in gmatch and missdir). The source of the fr
   there; FINDINGS.md (`findings.py NAME`) leaves out the exact ones without a note (HOWTO step 5).
 - 2026-11-18 (owner): `bin/pr` instead of `bin/ls`: ls needs libc members that no libc-vN has yet (setup.py: libc-v4 covers
   2780 of 5382 bytes); that is library work (150). pr: shipped cc, `/lib/libc.a` without a gap.
-
 - 2026-11-18 (owner): measure the token cost: `usr/bin/cpio` with the agents (agents and main session counted apart, the
   main session from the usage lines of its transcript), then the same task by one fresh session without the agents
   (`claude -p --model opus --output-format json` in a git worktree at the commit before cpio; its result is thrown away).
   The cheaper way is the one for 160.
-
 - 2026-11-18 (owner): the agents are dropped. One fresh session (opus) per program, without agents, with a short start
   message (HOWTO); the definitions stay in `.claude/agents/`, used only when the owner names them.
+- 2026-12-12 (owner): the agents where removed from the repository
 
 ## Not part of it
 
@@ -124,3 +123,4 @@ The other programs: 150, 160.
 - 2026-11-17: pilot sum by the agents: IDENTICAL, corpus 19 of 19 (2ddd31ec); checkall.sh fixed for a git ref as CHECK_PATCH (45d6a086).
 - 2026-11-17 (owner): a program of one C file goes to `src/common/cmd/NAME.c` with its rules in `src/common/cmd/Makefile` (V7 layout), not to
   `src/common/cmd/NAME/`; sum moved, recon-setup, recon-match, recon-corpus and the HOWTO say so.
+- 2026-12-12 (owner): the agents where removed from the repository 
