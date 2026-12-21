@@ -290,8 +290,8 @@ step: nroff t.in nofile
 
 == options
 # src: n1.c main: -o list, +n, -n N, -s N, -r aN, -i, -m name
-# (no case for "Too many page numbers", a -o list of more than 20: it ends with the mode 0 for the current directory,
-# host/KNOWLEDGE.md quirks; host/increments/175-corpora-completeness.md)
+# (no case for "Too many page numbers", a -o list of more than 20; measured 2026-12-21: nroff keeps the mode of the current
+# directory, its mesg sets it back only after it was read (did_mesg); the mode 0 is the quirk of nroffv7 and troffv7, issue #437)
 .pl 10
 page \n% reg \na
 .bp

@@ -18,6 +18,8 @@ Title `ORIGIN/PROGRAM: ...`; labels: the origin (`common`, `wega`, `zeus`: where
 without its s and .a: libPW),
 `fixed-in-shipped` (the quirk is in the second table). Every quirk is kept by the byte-identical build; an issue is closed when the
 quirk is fixed (3.3). The kind of a quirk (bug, quirk, dead code, undefined) is not set: the text does not tell it reliably.
+Done 2026-12-21 (#1 to #567); the tables were then deleted from KNOWLEDGE.md: prepare, create, relabel, status find no rows
+any more (kept as the record of how the issues were made).
 """
 import difflib
 import json

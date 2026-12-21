@@ -10,6 +10,7 @@ quirks (increment 178, step 7b; the issues: host/tools/quirkissues.py).
   quirkrefs.py apply [FILE]    the rows of the TSV with something in their column `issue` (auto, or filled in by hand: N, N,M or
                                prog:NAME): the reference in the line becomes "issue #N", "issues #N, #M" or "the issues labelled
                                prog:NAME"
+Done 2026-12-21 (178 step 7b); the tables of KNOWLEDGE.md were deleted afterwards: kept as the record.
 """
 import csv
 import os
