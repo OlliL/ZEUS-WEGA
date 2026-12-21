@@ -87,7 +87,7 @@ ZEUS-WEGA/
     common/      the official sources of both systems (from ZEUS 3.21 on: its versions), the headers
     zeus/        what only ZEUS has, and ZEUS's copy of a package that WEGA developed itself
     wega/        WEGA's own developments and the kernel
-  old/           the old tool chain: cc/ with all OLD_ switches, the old cas and sld, libc/, BUILD.mk
+  old/           the old tool chain: cc/ with all OLD_ switches, the old cas and sld, libc/
   contrib/       third-party sources, not part of the base system build: common/, zeus/, wega/ (today's contrib)
   host/          emulator, recon, tools, the corpus runner
   compare/       one corpus per program (both systems)
@@ -118,14 +118,12 @@ later against checked-in expectations; the original roots stay outside git, read
   options (head of `codgen/oldcc.h`). This changes the compiler build: with checkall, after asking the owner. `oldcc.sh`, `oldvar.sh` move along; the
   second copy `host/cc/codgen/oldcc.h` is to be cleared.
 - `old/libc`: the old libraries. `src/common` keeps the shipped libc.
-- `old/BUILD.mk`: per program compiler and libc of the original (a make include file, one block per program: `CC_ed = ...`, `LIBC_ed = ...`). One file
-  for both systems (owner 2026-12-21): a program has one compiler at any time (until `v3.1-wega` those of WEGA 3.1; from 3.21 on ZEUS leads, a program
-  of `src/common` is built for both systems with ZEUS's compiler; those of `src/wega` and `src/zeus` exist in one system only). WEGA's make: `include`
-  takes a fixed path, no macros, exactly one blank behind the word (a bug of `gram.y`). The host tools (coverage.py, checkall) read the same file
-  instead of the Makefiles.
+- No separate table of the compiler per program (owner 2026-12-21, instead of a `BUILD.mk`): a rule keeps naming its compiler and its libc
+  (`$(CCV1)`, `$(LIBC_V6)`); the variables of the old tools and libraries point to `old/`. A table would have to be included by every part (WEGA's make:
+  64K for everything it reads; about 24K for 300 programs) and would go again with 3.21/3.3.
 - Names by evidence (a date from an sccsid, from the programs built with it), so that they also hold for ZEUS; a `libc-vN` that is a mix keeps a descriptive
-  name with a comment in `BUILD.mk`.
-- After `v3.21`: `git rm -r old/`; in the Makefiles the include line goes, `$(CC_x)` becomes `$(CC)`, `$(LIBC_x)` becomes `-lc`. The corpora find what
+  name with a comment where its variable is set.
+- After `v3.21`: `git rm -r old/`; in the Makefiles `$(CCV...)` becomes `$(CC)`, `$(LIBC_V...)` becomes `$(LIBC)` (sed). The corpora find what
   then behaves differently; they stay in the tree.
 
 ### Corpora for both systems
@@ -273,10 +271,7 @@ None at the moment.
 6. [ ] The corpus format for both systems (`system:`), the corpora declare WEGA. The key of an original's result in the store no longer depends on
    the candidates and their paths (CANDIDATES in `corpus.py`, owner 2026-12-21): only what the original's run reads counts, so that moving sources does
    not make the store cold (the move of step 4 did: `corpus.py` of 333 corpora and `corpusrun.py` changed).
-7. [ ] Cleaning up the Makefiles of the commands (owner 2026-12-21), together with `old/BUILD.mk` (the Makefiles are written once):
-   - `old/BUILD.mk`: per program the compiler and the libc of the original (`CC_mv = ccv1`, `LIBC_mv = $(OLD)/lib/libc-v6.a`); the rules say
-     `$(CC_mv)`, `$(LIBC_mv)`; the Makefiles include it by a fixed path (one that runs below its directory, `build/X`, needs the path of that depth,
-     or the variables come from the Makefile above: decided in this step); coverage.py and checkall read it instead of the Makefiles.
+7. [ ] Cleaning up the Makefiles of the commands (owner 2026-12-21):
    - `src/wega/cmd`: the rules of `Make.1` back into its `Makefile` (a few commands: one file is enough); `Make.vars` goes, its variables into the
      `Makefile`.
    - `src/common/cmd`: the parts `Make.1` .. `Make.5` (cut at random) become parts by the directory a command is installed to: `Make.bin` (57
