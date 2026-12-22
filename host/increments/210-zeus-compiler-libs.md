@@ -13,7 +13,7 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 
 - Every file of stage 1 exact against ZEUS 3.21: the headers (`head`), `lib/libc` and the other libraries, `cmd/cc` (cc, scc, cpp, the
   passes), cas, ld, sld, ar, yacc, lex, the files of `lib`; the libraries only ZEUS has (libacu, libdm, libz8000) with their sources.
-- The WEGA build still builds what it builds (its corpora; the old versions of 205 unchanged).
+- The WEGA build is built with them (`src/wega` always with the system's compiler); the corpora of WEGA pass; the old versions of 205 unchanged.
 
 ## Read first
 
@@ -38,7 +38,8 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 2. [ ] libc and slibc of ZEUS: the members by their SCCS lines against WEGA's; new members; the order of the archives.
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
 4. [ ] The other libraries; the new ones (libacu, libdm).
-5. [ ] What WEGA builds with them: the packages of WEGA that need the old compiler or libc go to vw and libc-v21 in their Makefiles.
+5. [ ] The packages of `src/common` whose ZEUS binary was built with the shipped compiler of WEGA 3.1: ccvw, sccvw, libc-v21, slibc-v14
+   in their Makefiles (205 step 6: decided per package, measured against ZEUS).
 
 ## Decisions
 

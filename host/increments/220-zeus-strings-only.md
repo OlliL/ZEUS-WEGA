@@ -12,8 +12,7 @@ stamps and copyright, for both systems (owner 2026-12-22: no distinction between
 
 ## Done when
 
-- Every file of stage 2 exact against ZEUS 3.21 (checkall of ZEUS); the WEGA build of the same packages carries the same strings and
-  differs from WEGA 3.1 only in them (its corpora as before).
+- Every file of stage 2 exact against ZEUS 3.21 (checkall); the corpora of WEGA as before.
 - `VERSION` of their corpora `'3.21'`; the changelog has their entry (no change of function: one line for all of them).
 
 ## Read first
@@ -28,7 +27,7 @@ stamps and copyright, for both systems (owner 2026-12-22: no distinction between
 
 ## Steps
 
-1. [ ] The strings of ZEUS into the sources (the SCCS lines, the crt0 list); how the WEGA build is checked without the strings of 3.1 (207).
+1. [ ] The strings of ZEUS into the sources (the SCCS lines, the crt0 list).
 2. [ ] The packages, in batches by compiler (the same old compiler: one batch); each with its corpus.
 
 ## Decisions

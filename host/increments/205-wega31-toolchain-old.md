@@ -71,12 +71,13 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
    Done 2026-12-22 (owner: only those that change in content): of the 81, 62 differ only in comments (the text after cpp the same),
    19 in content: curses.h, segio.h, sgtty.h, signal.h, ssignal.h, stdio.h (_NFILE 20 / 40), termio.h, sys/buf.h, conf.h, file.h,
    ioctl.h, mmu.h, param.h, proc.h, state.h, sysparm.h, systm.h, tty.h, user.h. They are in `old/head/wega31` (as WEGA 3.1); the libc of
-   `old/lib/libc` is built with `-I` on it (printf.c: oldv7 in front). What else of WEGA needs them comes with step 6.
+   `old/lib/libc` is built with `-I` on it (printf.c: oldv7 in front).
 5. [ ] Other libraries (libm, libtermlib, libcurses, ...) as old versions where a program of WEGA needs the one of 3.1 (shown in 210).
-6. [ ] The Makefiles of `src/` on vw (owner 2026-12-22, after step 3): every call of the shipped tools (`CC = cc`, `SCC = scc`,
-   `CAS = cas`, `LD = ld`, `LDBIN`, the rules that call them, `Make.vars`, make shipped) to ccvw, sccvw and the parts of vw, so that
-   nothing of WEGA changes when 210 brings ZEUS's tools; 210 to 240 take a package back to cc where ZEUS built it anew. hbin.sh (the
-   release with the host tools) maps ccvw, sccvw and the vw parts to the host ports. Measured 2026-12-22: 94 Makefiles set one of these.
+6. [-] (dropped 2026-12-22, owner) The Makefiles of `src/` on vw: not a blanket change. `src/wega` is always built with the compiler
+   of the system; WEGA is no longer compared byte by byte (only its corpora). vw (ccvw, sccvw, libc-v21, slibc-v14) is taken by a
+   package of `src/common` only where its ZEUS 3.21 binary was built with the shipped compiler of WEGA 3.1: decided per package in 210
+   to 240, measured against ZEUS. What that needs (cas, ld, sld of vw in the PATH, the names of hbin.sh for the release with the host
+   tools, the libc of the host driver) comes with the first such package.
 7. [ ] `old/OLDCC.md` (the version vw, section 2: done with step 1), `old/cc/README.md`, `host/KNOWLEDGE.md`; the release and checkall as in
    "Done when", once at the end (owner 2026-12-22).
 
@@ -88,7 +89,8 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
   other copyright strings. Measured: cas, ld, sld are newer in ZEUS; gopt only strings; crt0.o, scrt0.o the same.
 - 2026-12-22 (owner): `old/` itself stays built by the tools of the system (stage1: the old compilers by the system's cc, ld,
   libc); should that become a problem, checkall shows it when the system's compiler is worked on (210).
-- 2026-12-22 (owner): the Makefiles of `src/` go to vw before 210 (step 6); the release and checkall once at the end of 205.
+- 2026-12-22 (owner): the release and checkall once at the end of 205. Step 6 (all Makefiles on vw) dropped: `src/wega` is always
+  built with the system's compiler, WEGA is not compared byte by byte any more; vw is for the packages of ZEUS that need it.
 - 2026-12-22: the name vw (WEGA 3.1), as the letters of the other versions (vm, vz, vq, vk, vl, vc).
 
 - 2026-12-22 (owner): only ZEUS's SCCS and copyright strings from now on (200). For `old/` that means: an old version gives the
