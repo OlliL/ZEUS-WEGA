@@ -77,7 +77,7 @@ Never in phase A: change a compiler pass or a switch, change cas, edit a shipped
 Phase A looks for changes of the source only (forms, options, headers of the build, WEGA's own edits). Differences that no
 source change removes are kept for phase B in `findings.json`: grouped into clusters where several functions show the same
 kind of difference (probably one cause), each with its functions, what was tried and the findings or guesses so far. A trace
-of a pass (KDBG, poptrace) is phase B (owner 2026-11-23).
+of a pass (KDBG) is phase B (owner 2026-11-23).
 Every program leaves phase A with three things, whether it is byte-identical or not (owner 2026-11-30): its corpus
 (step 4, with its line in `compare/CORPORA`: checkall runs only the corpora listed there), its Makefile target and its install (step 2: `make install` builds and installs it). One that is not
 byte-identical yet stays in `host/OPEN_ZEUS` (reported, not counted; kept by hand: a file comes out when it is identical, checkall
@@ -201,16 +201,14 @@ For what is left: finding the source form of a hard function, and changing the c
   each with all its witnesses at once (gopt: K5, K7/K8 were each one mechanism behind several functions). A witness that
   becomes exact leaves its row; a row without witnesses leaves the file. When the program is done the file is deleted:
   the switches it led to go to `compare/NAME/COMPILER.md` (switch, pass, mechanism, witnesses), the rest to `OLDCC_LOG.md`.
-- How popt treats a function: `recon/poptrace.sh PROG FUNC`, or popt built with `-DTRACE`. Which copy of a tail stays depends on the order iterate, comjump, rmove (`OLDCC.md`, D20). When the mechanism is clear but the form is not, try the combinations by script instead of by hand.
-- A change of a pass, measured in a copy: `recon/oldvar.sh NAME PATCH.py [PASS]`. Removing a switch: a patch deleting its `#define`.
+- How popt treats a function: popt built with `-DTRACE`. Which copy of a tail stays depends on the order iterate, comjump, rmove (`OLDCC.md`, D20). When the mechanism is clear but the form is not, try the combinations by script instead of by hand.
 - Before a compiler change, understand the mechanism by a trace: a temporary `printf("KDBG ...")` in the pass (codgen: rsuse
   in getreg and rsreturn, rbusy, a tree dump in order), the module compiled with `-S` by a compiler in a copy of OLDROOT
   (fnc.py: `FNC_ROOT`), never committed. The trace often shows the source form (a variable used for two purposes, a
   statement order) instead of a switch.
 - The masked compare (fnc.py) hides frame offsets, constants, globals and members: when the masked count is complete, link
   and compare strictly (`host/tools/bincmp.py`; segmented: `recon/framemap.py`, the frame offsets new -> orig per function).
-- The checks of each compiler change, before its commit: "Evidence rules", the last item (`oldcc.sh build codgen v0`,
-  `v0a`, `v0p`: remove the installed file first); checkall on the change as a variant (`R=$(git stash create); make -C host
+- The checks of each compiler change, before its commit: "Evidence rules", the last item; checkall on the change as a variant (`R=$(git stash create); make -C host
   checkall ... NAME=x PATCH=$R`). The shipped codgen, scodgen, popt stay byte-identical: change them only inside `#ifdef OLD_*`; a cosmetic change of the
   passes (names, macros) is compared against a fixed good commit, every variant and `/lib` (a baseline rebuilt on the way
   hid one wrong instruction, 2026-11-22). 2-3 switch changes per checkall, each measured alone first.
@@ -218,7 +216,7 @@ For what is left: finding the source form of a hard function, and changing the c
   `src/common/cmd/cc/popt`, `build/segvc/spopt`), then into OLDROOT/lib/vc; experiments in a copy of OLDROOT (`FNC_ROOT`). The
   text of the vc scodgen is near 64 KiB: measure its size after each change.
 - Compiler changes are in `src/common/cmd/{cparse,codgen,popt,cas}` behind a switch, set in the version (`codgen/oldcc.h`, the `build/nonsegVER` rules of the pass Makefile). The normal build stays identical.
-- Function-level check for a program with a model: `RECON_PROG=NAME python3 host/recon/strictcmp.py` (`-c` also compares call forms, `STRICT_CTX=12 ... -v FUNC` shows context). A model (`MODULES`, `model_link` in `compare/NAME/progcfg.py` like `compare/cpp` or `popt/tools`) is needed for a program of v0p; add it to PROGS of `recon/switchmatrix.py`.
+- Function-level check of the linked program: `RECON_PROG=NAME python3 host/recon/strictcmp.py` (`-c` also compares call forms, `STRICT_CTX=12 ... -v FUNC` shows context).
 - Structs and names when the bytes stand: `rename.py OLD NEW [-n] [-m]` (sources, tables, findings.json, the .md of the program, KNOWLEDGE.md; `-m`: OLD is a placeholder for a function that exists under the name NEW, e.g. `fn1d22` in a module whose neighbour is written later: gopt; the external names must differ in their first 7 characters: delquad and delquads clash); `findings.py PROG` then writes FINDINGS.md; sizes from address distances, names from debug strings, then System III, then Plexus for Z8000 parts (the WEGA changes: `compare/NAME/SYSIII.md`). The exact count must not drop.
 
 ## Evidence rules for the old compilers
@@ -231,13 +229,12 @@ For what is left: finding the source form of a hard function, and changing the c
 - A switch needs two independent functions, preferably in different programs. A function and its segmented copy are one. A function that fits only through a switch nothing else needs is a suspect source form. Exceptions only by the owner; they are noted at the switch in `OLDCC.md`, section 3.
 - No regression: every exact function stays exact in every program of the same compiler version. A program of another time is no counter-witness.
 - The odder a form, the less likely it was written, even when the bytes fit. An odd form that fits is recorded in `findings.json`; a plainer form or a switch stays possible.
-- The test bench (`recon/witness.py`, the System III sources of `tmp/sys3`) is read only by comparison with and without a switch: WEGA changed many System III sources.
 - A switch name has at most 8 characters: the cpp of the old compilers reads no more (`OLD_D2POV` was `OLD_D2PO`; the matrix then shows no witness for either).
-- After a switch (new or changed), before its commit: the v0/v0p models (`oldcc.sh build codgen v0|v0p`, then `oldcc.sh model P`
-  for cparse scparse codgen scodgen popt spopt cpp: strictly equal) and `oldcc.sh bench` (not worse); `oldcc.sh matrix log` and
+- The old passes are done (owner 2026-12-22): the models and the test bench of the compiler work (oldcc.sh model, bench, build,
+  d12model, witness, oldvar, poptrace) are gone; a switch is changed only for a new version between WEGA 3.1 and ZEUS 3.21.
+- After a switch (new or changed), before its commit: `oldcc.sh matrix log` and
   `oldcc.sh matrix VERSION` (every version whose pass builds the switch is in) and `oldcc.sh matrix check`; (matrixfind finds the pass builds by `make -n -B install` in the
   working tree: the `crt0.o` of cparse, codgen and popt must be there, `make clean` in `src/common/cmd` removes them and the
   pass is silently missing from the tables: `make crt0.o` in each first); the whole program at work (fnc.py -a, no regression);
   `make -C host checkall` (umask 002: the emulator tests expect it); `OLDCC.md` updated. A vc switch also: the text of the vc
-  scodgen stays below 64 KiB (`OLDCC.md`, vc), and the cas model of vc runs (checkall builds /bin/cas with the shipped scc,
-  not with sccvc: d12model RECON_PROG=cas with sccvc, or `MATRIX_VER=vc oldcc.sh matrix OLD_X`, whose baseline builds cas). `OLDCC_SWITCHES_<VERSION>.md` are generated (`host/recon/matrixrun.py`, increment 165): one per compiler version, every switch of its pass builds taken out alone and every module of the version (programs and library members, as the build log of `oldcc.sh matrix log` shows them) compared with the build function by function; the data of a module are a row of their own. Rerun them (`oldcc.sh matrix VERSION`) after every change of a pass or a switch and when a program or module of a version is added; `oldcc.sh matrix check` reports what is out of date.
+  scodgen stays below 64 KiB (`OLDCC.md`, vc), and `MATRIX_VER=vc oldcc.sh matrix OLD_X` (its baseline builds cas with sccvc). `OLDCC_SWITCHES_<VERSION>.md` are generated (`host/recon/matrixrun.py`, increment 165): one per compiler version, every switch of its pass builds taken out alone and every module of the version (programs and library members, as the build log of `oldcc.sh matrix log` shows them) compared with the build function by function; the data of a module are a row of their own. Rerun them (`oldcc.sh matrix VERSION`) after every change of a pass or a switch and when a program or module of a version is added; `oldcc.sh matrix check` reports what is out of date.

@@ -1,12 +1,12 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand).",
- "compiler": "ccv0p",
- "binary": "/lib/cpp",
+ "compiler": "ccvz",
+ "binary": "/lib/cpp (ZEUS 3.21)",
  "functions": {
   "sayline": {
    "file": "cpp.c",
    "orig": "0x002a",
-   "size_orig": 76,
+   "size_orig": 80,
    "status": "exact",
    "deviations": [
     {
@@ -17,8 +17,8 @@
   },
   "dump": {
    "file": "cpp.c",
-   "orig": "0x0076",
-   "size_orig": 94,
+   "orig": "0x007a",
+   "size_orig": 90,
    "status": "exact",
    "deviations": [
     {
@@ -30,12 +30,12 @@
   "refill": {
    "file": "cpp.c",
    "orig": "0x00d4",
-   "size_orig": 480,
+   "size_orig": 484,
    "status": "exact"
   },
   "cotoken": {
    "file": "cpp.c",
-   "orig": "0x02b4",
+   "orig": "0x02b8",
    "size_orig": 1332,
    "status": "exact",
    "deviations": [
@@ -47,20 +47,20 @@
   },
   "skipbl": {
    "file": "cpp.c",
-   "orig": "0x07e8",
+   "orig": "0x07ec",
    "size_orig": 48,
    "status": "exact"
   },
   "unfill": {
    "file": "cpp.c",
-   "orig": "0x0818",
-   "size_orig": 308,
+   "orig": "0x081c",
+   "size_orig": 302,
    "status": "exact"
   },
   "doincl": {
    "file": "cpp.c",
-   "orig": "0x094c",
-   "size_orig": 550,
+   "orig": "0x094a",
+   "size_orig": 544,
    "status": "exact",
    "deviations": [
     {
@@ -71,14 +71,14 @@
   },
   "equfrm": {
    "file": "cpp.c",
-   "orig": "0x0b72",
-   "size_orig": 60,
+   "orig": "0x0b6a",
+   "size_orig": 64,
    "status": "exact"
   },
   "dodef": {
    "file": "cpp.c",
-   "orig": "0x0bae",
-   "size_orig": 1002,
+   "orig": "0x0baa",
+   "size_orig": 990,
    "status": "exact",
    "deviations": [
     {
@@ -89,8 +89,8 @@
   },
   "control": {
    "file": "cpp.c",
-   "orig": "0x0f98",
-   "size_orig": 574,
+   "orig": "0x0f88",
+   "size_orig": 560,
    "status": "exact",
    "deviations": [
     {
@@ -101,38 +101,38 @@
   },
   "stsym": {
    "file": "cpp.c",
-   "orig": "0x11d6",
+   "orig": "0x11b8",
    "size_orig": 138,
    "status": "exact"
   },
   "ppsym": {
    "file": "cpp.c",
-   "orig": "0x1260",
-   "size_orig": 52,
+   "orig": "0x1242",
+   "size_orig": 48,
    "status": "exact"
   },
   "pperror": {
    "file": "cpp.c",
-   "orig": "0x1294",
-   "size_orig": 106,
+   "orig": "0x1272",
+   "size_orig": 104,
    "status": "exact"
   },
   "yyerror": {
    "file": "cpy.c",
-   "orig": "0x12fe",
-   "size_orig": 26,
+   "orig": "0x12da",
+   "size_orig": 18,
    "status": "exact"
   },
   "ppwarn": {
    "file": "cpp.c",
-   "orig": "0x1318",
-   "size_orig": 42,
+   "orig": "0x12ec",
+   "size_orig": 36,
    "status": "exact"
   },
   "lookup": {
    "file": "cpp.c",
-   "orig": "0x1342",
-   "size_orig": 202,
+   "orig": "0x1310",
+   "size_orig": 204,
    "status": "exact",
    "deviations": [
     {
@@ -143,8 +143,8 @@
   },
   "slookup": {
    "file": "cpp.c",
-   "orig": "0x140c",
-   "size_orig": 134,
+   "orig": "0x13dc",
+   "size_orig": 136,
    "status": "exact",
    "deviations": [
     {
@@ -155,38 +155,38 @@
   },
   "subst": {
    "file": "cpp.c",
-   "orig": "0x1492",
-   "size_orig": 640,
+   "orig": "0x1464",
+   "size_orig": 650,
    "status": "exact"
   },
   "trmdir": {
    "file": "cpp.c",
-   "orig": "0x1712",
+   "orig": "0x16ee",
    "size_orig": 48,
    "status": "exact"
   },
   "copy": {
    "file": "cpp.c",
-   "orig": "0x1742",
+   "orig": "0x171e",
    "size_orig": 34,
    "status": "exact"
   },
   "strdex": {
    "file": "cpp.c",
-   "orig": "0x1764",
+   "orig": "0x1740",
    "size_orig": 42,
    "status": "exact"
   },
   "yywrap": {
    "file": "cpp.c",
-   "orig": "0x178e",
-   "size_orig": 4,
+   "orig": "0x176a",
+   "size_orig": 8,
    "status": "exact"
   },
   "main": {
    "file": "cpp.c",
-   "orig": "0x1792",
-   "size_orig": 1180,
+   "orig": "0x1772",
+   "size_orig": 1214,
    "status": "exact",
    "deviations": [
     {
@@ -197,24 +197,24 @@
   },
   "yylex": {
    "file": "cpy.c",
-   "orig": "0x1c2e",
-   "size_orig": 556,
+   "orig": "0x1c30",
+   "size_orig": 570,
    "status": "exact"
   },
   "tobinary": {
    "file": "cpy.c",
-   "orig": "0x1e5a",
+   "orig": "0x1e6a",
    "size_orig": 184,
    "status": "exact"
   },
   "yyparse": {
    "file": "cpy.c",
-   "orig": "0x1f12",
-   "size_orig": 864,
+   "orig": "0x1f22",
+   "size_orig": 868,
    "status": "exact"
   }
  },
- "measured_at": "51e6f11f",
+ "measured_at": "increment 210, 2026-12-22: cmp equal with ZEUS_ROOT/lib/cpp",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 2673,

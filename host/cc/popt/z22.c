@@ -12,7 +12,7 @@
 #include <ctype.h>
 #include "z2.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]z22.c\t1.6  01/18/83 19:21:46 Copr.1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)z22.c\t1.2  8/27/84 - Zilog Inc";
 
 #define TB	0x00		/* byte */
 #define TW	0x10		/* word */
@@ -458,6 +458,8 @@ rmove(void)
 		r12 = isreg(RT2);
 		if (r12 < 0 || r12 >= 8)
 			goto disp;
+		if (isjump(p->forw))
+			goto disp;
 		p1 = (struct node *)alloc(sizeof (struct node));
 		if (p->op == SRA) {
 			p1->code = copy(1, "rX", (char *)0);
@@ -495,6 +497,8 @@ rmove(void)
 			goto disp;
 		r12 = isreg(RT2);
 		if (r12 < 0 || r12 >= 8)
+			goto disp;
+		if (isjump(p->forw))
 			goto disp;
 		p->op = LD;
 		p->subop = SBYTE;
@@ -689,7 +693,7 @@ jumpsw(void)
 	register struct node *p, *p1;
 	register int n;
 	register struct node *t;
-	int count, d1;
+	int count;
 
 	n = 0;
 	count = 0;
@@ -698,8 +702,8 @@ jumpsw(void)
 	for (p = first.forw; p; p = p1) {
 		p1 = p->forw;
 		if (p->op == CJP && p1->op == JP && p->ref && p1->ref) {
-			d1 = abs_(p1->refc - p1->ref->refc);
-			if (abs_(p->refc - p->ref->refc) > d1 && p->ref != p1->ref) {
+			if (abs_(p->refc - p->ref->refc) > abs_(p1->refc - p1->ref->refc) &&
+			    p->ref != p1->ref) {
 				p->subop = revbr[(int)p->subop];
 				t = p1->ref;
 				p1->ref = p->ref;
@@ -1118,10 +1122,8 @@ memreg(char *s, int size)
 		if (strncmp(s, regs[TL + i], len) != 0)
 			continue;
 		if (regs[TL + i][len] == '+')
-			roff = atoi(&regs[TL + i][len] + 1);
-		if (off > roff + 3)
-			continue;
-		if (roff >= off + n)
+			roff = atoi(&regs[TL + i][len + 1]);
+		if (off > roff + 3 || roff >= off + n)
 			continue;
 		return i + 0x200;
 	}
@@ -1131,10 +1133,8 @@ memreg(char *s, int size)
 		if (strncmp(s, regs[TW + i], len) != 0)
 			continue;
 		if (regs[TW + i][len] == '+')
-			roff = atoi(&regs[TW + i][len] + 1);
-		if (off > roff + 1)
-			continue;
-		if (roff >= off + n)
+			roff = atoi(&regs[TW + i][len + 1]);
+		if (off > roff + 1 || roff >= off + n)
 			continue;
 		return i + 0x100;
 	}
@@ -1144,10 +1144,8 @@ memreg(char *s, int size)
 		if (strncmp(s, regs[TB + i], len) != 0)
 			continue;
 		if (regs[TB + i][len] == '+')
-			roff = atoi(&regs[TB + i][len] + 1);
-		if (off > roff)
-			continue;
-		if (roff >= off + n)
+			roff = atoi(&regs[TB + i][len + 1]);
+		if (off > roff || roff >= off + n)
 			continue;
 		return i;
 	}
@@ -1680,7 +1678,7 @@ redunbr(struct node *p)
 	decref(p->ref);
 	p->ref = t->ref;
 	p->labno = t->labno;
-	++p->ref->refc;
+	p->ref->refc++;
 }
 
 /* known value of the operand held in regs[n] */
@@ -1710,9 +1708,7 @@ compare(int cc, char *a, char *b)
 {
 	short va, vb;		/* 16 bit as in the original */
 
-	if (*a++ != '#')
-		return -1;
-	if (*b++ != '#')
+	if (*a++ != '#' || *b++ != '#')
 		return -1;
 	va = 0;
 	while (*b >= '0' && *b <= '9') {
@@ -1757,25 +1753,12 @@ setcon(char *val, char *loc)
 
 	l = loc;
 	v = val;
-	if (*v == '#' && natural(loc)) {
+	if (*v == '#' && natural(l)) {
 		for (d = conloc; (*d++ = *l++);)
 			;
 		for (d = conval; (*d++ = *v++);)
 			;
-		/*
-		 * In the original conloc has 20 bytes and the statistic counters follow it (ndirect, then nbrbr, 16 bit big
-		 * endian): a longer name overwrites them (quirk table).
-		 */
-		{
-			int k, n = strlen(loc) + 1;
-
-			for (k = 20; k < n && k < 24; k++) {
-				int *w = k < 22 ? &ndirect : &nbrbr;
-				int sh = (k & 1) ? 0 : 8;
-
-				*w = (*w & ~(0xff << sh) & 0xffff) | ((unsigned char)loc[k] << sh);
-			}
-		}
+		/* ZEUS 3.21: conloc has 64 bytes, conval follows it (WEGA 3.1: 20 bytes, the counters ndirect and nbrbr behind) */
 	}
 }
 
@@ -1820,3 +1803,15 @@ natural(char *s)
 	return 1;
 }
 
+
+/* ZEUS 3.21: is the node a jump (JP, JPX, CJP)? (the name a guess) */
+int
+isjump(struct node *p)
+{
+	char op;
+
+	op = p->op;
+	if (op == JP || op == JPX || op == CJP)
+		return 1;
+	return 0;
+}

@@ -5,7 +5,7 @@
 
 extern char _sobuf[];
 
-static char sccsid[] __attribute__((unused)) = "@[$]z21.c\t1.4  12/21/82 17:58:05 Copr.1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)z21.c\t1.2  8/27/84 - Zilog Inc";
 
 
 /* hash of the first three characters, read without a test as the original does (names "{" and "}" are padded with a NUL, see z20.c) */
@@ -459,7 +459,7 @@ output(struct node *n)
 		return;
 	case JSW:
 #ifdef SPOPT
-		printf("\t.long\tL%d\n", n->labno);
+		printf("\t.addr\tL%d\n", n->labno);
 #else
 		printf("\t.word\tL%d\n", n->labno);
 #endif
@@ -738,7 +738,7 @@ iterate(void)
 				nbrbr++;
 				p->labno = rp->labno;
 				decref(p->ref);
-				++rp->ref->refc;
+				rp->ref->refc++;
 				p->ref = rp->ref;
 				nchange++;
 			}

@@ -21,16 +21,3 @@ TABLES = []
 REPO_ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 
 
-def model_link(work, objs):
-    """the link of d12model.py: crt0, our modules, the libc of the program, like `make ld`"""
-    here = os.path.dirname(os.path.abspath(__file__))
-    ld = os.path.normpath(os.path.join(here, '..', '..', 'src', 'common', 'cmd', 'ld'))
-    libc = [os.path.join(here, '..', '..', 'old', 'lib', 'libc-v9.a')]
-    hostld = os.path.normpath(os.path.join(ld, '..', '..', '..', 'host', 'ld', 'ld'))
-    return [os.environ.get('LDBIN', hostld), '-i', '-e', 'start', os.path.join(ld, 'crt0.o')] + objs + libc + ['-o', 'ldm']
-
-
-# the strict comparison runs on the d12model link (our data layout differs from the original only by D12)
-MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_ld', 'ldm')
-STRICT_INPUT = MODEL_OUT
-

@@ -1,4 +1,4 @@
-static char sccsid[] __attribute__((unused)) = "@[$]cpp.c\t1.5  12/10/82 10:36:07 Copr.1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)cpp.c\t1.2  8/27/84 - Zilog Inc";
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -201,7 +201,7 @@ int macdam;	/* offset to macforw due to buffer shifting */
 int plvl;	/* parenthesis level during scan for macro actuals */
 struct symtab *lneloc;
 int maclin;	/* line number of macro call requiring actuals */
-char buffer[8+BUFSZ+BUFSZ+8];
+char buffer[64+BUFSZ+BUFSZ+64];
 int rflag;	/* allow macro recursion */
 int fins[MAXINC];
 int pflag;	/* don't put out lines "# 12 foo.c" */
@@ -903,7 +903,7 @@ static struct symtab *
 slookup(char *p1, char *p2, int enterf){
 	char *p3; char c2,c3; struct symtab *np;
 	         c2= *p2; *p2='\0';	/* mark end of token */
-	if ((p2-p1)>8) p3=p1+8; else p3=p2;
+	if ((p2-p1)>64) p3=p1+64; else p3=p2;
 			 c3= *p3; *p3='\0';	/* truncate to 8 chars or less */
 /* top: (label not used) */
 	if (enterf) p1=copy(p1);
@@ -1225,7 +1225,7 @@ main(int argc, char **argv)
 		lookup(*cp2++, DROP);
 	}
 	fnames[ifno]=tf;
-	pbeg=buffer+8; pbuf=pbeg+BUFSZ; pend=pbuf+BUFSZ;
+	pbeg=buffer+64; pbuf=pbeg+BUFSZ; pend=pbuf+BUFSZ;
 
 	trulvl = 0; flslvl = 0;
 	lineno[0] = 1; sayline();

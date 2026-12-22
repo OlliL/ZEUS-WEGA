@@ -8,13 +8,13 @@ Used by the programs of `src/common/cmd` with a `tools/` directory. The layout o
 - `SYSIII.md` (where it exists): what the source has that System III has not, what is WEGA's.
 
 Nothing in `tools/` runs: the scripts are here and take the program by name (`RECON_PROG=NAME`, a name or a
-directory); `host/tools/corpus.sh NAME` runs the corpus of a program, `oldcc.sh` the work on the old compilers. No
+directory); `host/tools/corpus.sh NAME` runs the corpus of a program, `oldcc.sh` the switch matrix of the old compilers. No
 Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA system without them.
 
 | Script | Purpose |
 |---|---|
 | `progcfg.py` | loads the program configuration |
-| `findings.py PROG` | `findings.json`: `compiler`, `measured_at`, per function `file`, `orig`, `size_orig`, `status` from strictcmp, `note` by hand, writes `FINDINGS.md`; through `oldcc.sh findings PROG` |
+| `findings.py PROG` | `findings.json`: `compiler`, `measured_at`, per function `file`, `orig`, `size_orig`, `status` from strictcmp, `note` by hand (the status written by the work on the program); writes `FINDINGS.md` |
 | `odis.py NAME` / `odis.py LO HI` | disassemble the original code of a function (NAME: orig and size_orig in findings.json) |
 | `basecmp.py rank/diff/merge` | the base of our sources (increment 171): every function against the function of the same name in System III, V7, BSD, Plexus, System V; what differs; comments and layout of the base taken over |
 | `basetry.py FILE.c ...`, `baserec.py VERDICTS FILE.c ...`, `baserec.py groups -w` (the suspects by group and driver, into `ODD_FORMS.md`) | increment 171, 1.2: the forms of the base put back automatically where the object stays the same; bases and verdicts written to `bases.json` and the `findings.json` |
@@ -28,17 +28,13 @@ Makefile of `src` refers to `tools/` or `host/`, so `src` can go to a WEGA syste
 | `paramreload.py BINARY [-v]` | in each function of a nonsegmented binary (no source needed) the reads of a parameter's frame home while its register still holds it (R; `-v` also the reads of the register, K), with the predecessors of the place; the scan that found `OLD_D3K2` |
 | `reloaddiff.py BINARY OBJ...` | per function of our objects (located in the original by its first instructions) the R events of paramreload against the original's: where our compiler and the original disagree about a parameter reload |
 | `fncheck.py DRAFT LO HI` | a draft compiled alone against a range of the original (masked, a first look) |
-| `d12model.py` | our modules linked under the data layout of the old cc (strings at the end of each file, unpadded); data compared; the input of strictcmp |
 | `rename.py OLD NEW ...` | rename everywhere: sources, tables, findings.json, the .md files of the tools and of the project |
 | `inventory.py`, `own_table.py` | function starts and call graph of an original (nonsegmented or segmented), the first `findings.json` |
 | `libc.py COMMAND ...` | the work with the libc of the old programs: which library, which members, cut, fit, the table and the groups (chapter "Work with the libc" below) |
 | `datemap.py [-m] [WEGA]` | the build dates of all original programs (crt0 stamp, own SCCS ids, libc marks, D12 read from the data), the input of `old/OLDCC_DATES.md` |
-| `witness.py [-c ARGS] [PROG ...]` | test bench of the old compiler v1: the System III sources (SYS3SRC, not in git) of 26 WEGA programs of the v1 time compiled with ccv1 (or another compiler) and aligned with the originals; equal functions per program, compared with and without a switch |
-| `oldvar.sh NAME PATCH.py [PASS]` | a change of a pass of ccv0p measured in a copy: the three models with it, the functions that changed against the last `oldcc.sh model` |
-| `poptrace.sh PROG FUNC` | what popt does with one function: the nodes after each iteration, the blocks moved by codemove |
 | `corpusrun.py` | corpus test of a program (through `host/tools/corpus.sh NAME`): the original and every candidate on the cases of `compare/NAME/corpus.py` and `compare/NAME/cases/`; the store `.corpus` (head comment: the case format) |
 | `corpusc.py` | the inputs of the corpus of the compiler passes: the C sources and what the original earlier passes make of them |
-| `oldcc.sh` | the work on the old compilers: model, lines, findings, matrix, bench |
+| `oldcc.sh` | the switch matrix of the old compilers: `matrix log`, `matrix [VERSION]`, `matrix check` (the models and the test bench went away in increment 210) |
 | `framemap.py` | a linked segmented program against the original when the layout is the same: per function the frame offsets new -> orig (declaration and chain order), and with -o the other differing pairs (constants, globals, members, jumps); gopt |
 | `matrixfind.py [--log DIR] [VERSION ...]` | the switch matrix, step 1: the versions (drivers of src/common/cmd/cc), their pass builds, the switches of each build and where each acts; with the build log the programs and modules of each version |
 | `matrixstage.py check --log DIR` | the store (`WEGA/.matrix`) and the stage runner of the matrix: every module of the build log stage by stage, every other call again; the baseline must be the build |

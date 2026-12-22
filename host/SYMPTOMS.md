@@ -180,6 +180,8 @@ Remedy:
   10. The return temporary lies behind the autos of the block of the return: a local that only an inner block without
      a return uses goes into that block, the frame ends at the autos (bcheck chkindex `{ long n; n = countbits(..); }`,
      ccv1p, OLD_D53).
+  6. ZEUS 3.21 (popt jumpsw, 2026-12-22): a compare of two calls `abs(a) > abs(b)` spills the right one into a frame
+     temporary; a variable `d1 = abs(b); if (abs(a) > d1)` adds a frame word of its own (the frame one word larger).
 Examples (14, generated): adb frsize, bcheck chkindex, cparse buildtree, gopt initopts, ld slookup, popt toofar, ps
   kpseek, regcmp regcmp, scparse buildtree, sld slookup, sld pslookup, spopt toofar, str getseq, str parse
 
@@ -280,6 +282,12 @@ Remedy, in this order:
   12. rr0 and rr6 against rr2 for a new pair right behind a store (v0): the original keeps no name in a word register after
      an assignment, so the register of the stored value is plain idle and rr2 is taken (eqn shift2, bshiftb `VERT(...)`);
      v0 `OLD_D2NW` (rnassign; v0a has it for globals only, `OLD_D2NS`; 2026-12-09).
+  ZEUS 3.21 (popt, 2026-12-22): in one `||` chain of two compares the second takes r3 (`if (off > roff + 3 || roff >=
+  off + n)`, `if (reg == r10 + 2 || reg == r10 + 3)`), two separate `if` give r2 twice; a call as the first term of the
+  chain (`ovlap(...) || reg == r10 + 2 || ...`) gives r2 twice too: the call split into an `if` of its own gave ZEUS's
+  (isused). `if (*a++ != '#' || *b++ != '#') return -1;` keeps the argument register (r6) where two `if` load r2
+  (compare). `natural(l)` of the register copy `l = loc` gives `ld r7,r6`, `natural(loc)` the reload from the frame
+  (setcon). `} while ((n /= 10) > 0);` divides in rr2, `n /= 10; } while (n > 0);` in rr4 (itoa_).
 Examples (71, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, awk
   relop, awk assign, awk instat, cas opmatch, cas symtype, cas asmword, chkin readchk, chkin apply, chkout wfprintf,
   chkout readchk, chkout getat, code main, codgen sortsyms, codgen mapnm, eqn funny, eqn shift2, gopt asgfold, gopt
@@ -363,6 +371,8 @@ Remedy:
   6. A long ANDed with a small constant gets `ldk r2,#0` for its high word (`and r2,#0`, popt); the original has none:
      the mask has the high word 0xffff, whose and codgen leaves out: `n & ~0xfff8` (also `0xffff0007L`, `~0xfff8L`)
      for `n & 7` (bcheck tstbit; setbit and clrbit beside it have `n & 7`). Casts, `7L`, `7 & n` change nothing.
+  7. ZEUS 3.21 (popt isjump, 2026-12-22): `if (c) return 1; return 0;` (and `c ? 1 : 0`) give `sub r2,r2` for the 0,
+     `return (c);` of a condition `ldk r2,#0`.
 Examples (17, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, codgen usable, codgen optim, cparse
   optim, dqueuer backmgr, dqueuer summary, dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, ps prcom, scodgen
   usable, scodgen optim, scparse optim
@@ -452,6 +462,8 @@ Remedy:
   Limit: an assignment operator (`x += e`) takes the address of x first when its need su is larger than that of e
      (codgen setasop `sul > sur`); a float e loaded from memory has su 0, so `ub[i].f += (double)l/c` cannot get the
      right side first by a source form (acctprc2 enter).
+  14. ZEUS 3.21 (popt memreg, 2026-12-22): `&regs[i][len + 1]` gives `lda r3,1(r12); add r2,r3`, `&regs[i][len] + 1`
+     gives `add r2,r12; inc r2,#1`.
 Examples (38, generated): banner banfil, banner banset, banner banprt, cas stalloc, cas italloc, cas namalloc, cas
   stabp, cas itabp, cas exprval, cas symadjust, cas jsymadj, chkout setnames, codgen argplace, codgen rsmerge, codgen
   endline, dqueuer backmgr, ex getone, gopt almap, gopt dfs, gopt initlive, gopt killdefs, gopt initreach, gopt
@@ -511,7 +523,7 @@ Remedy, in this order:
      switches): the popt that gives the layout names the pass (od putn, dd match). An odd form found against a popt rule
      can hide a rule that is too wide: sh getch `goto dq`, inout `break` and csh Dword became plain forms when OLD_D20
      was narrowed (`OLDCC_LOG.md`, 2026-11-28). prs printflags and objsu longsym (v1, 01/83 and 03/83): byte-identical
-     with the popt of v1j, the driver ccv1p (`OLDCC.md`, v1p; `host/recon/poptrace.sh` PV=v1, IN=file.s; 2026-12-08).
+     with the popt of v1j, the driver ccv1p (`OLDCC.md`, v1p; measured with poptrace.sh, gone since increment 210; 2026-12-08).
      The same for odd forms that were made for ccv1: bcheck chkdict (a plain for with break), error substitute (ccv1l
      was taken for the file), lint1 chkstr (the three `return( 1 )` of System III) are plain forms by ccv1p; OLD_D20 is
      what moves them (popt built with OLD_D20 or OLD_D52 alone, 2026-12-08).
@@ -547,7 +559,7 @@ Remedy, in this order:
      (man manual, 2026-12-08). Method when no form is found: every block order of the raw `cc -S` output through the
      shipped popt (a script; the orders that come out exact show what the input must have), then source forms by
      script; a popt with a print at the loop inversion (z21.c, behind `n = 24` the CJP found) shows which jump turns it.
-Tools: `host/recon/poptrace.sh PROG FUNC` (the CM trace: `tend 1xxxx`). For ccv1: build popt of v1 with `-DTRACE -DOLD_D20
+Tools: popt built with `-DTRACE` (the CM trace: `tend 1xxxx`; poptrace.sh went away in increment 210). For ccv1: build popt of v1 with `-DTRACE -DOLD_D20
   -DOLD_D52` in a copy of src/common/cmd/cc/popt/build/nonsegv1 (CFLAGS as in src/common/cmd/cc/popt/Makefile, a `head` link for
   `-I../../../../../head/oldv7`), run it on the raw `ccv1 -S` (without -O) of the function cut out from `_f::` to `/* _f */`.
   A `-I` of the old cc must be RELATIVE to the working directory (the guest does not see host paths: an absolute path
@@ -720,6 +732,10 @@ Remedy:
   8. yacc: the token numbers follow the order of the `%token` lines (read them from a table of token values, as expr's
      `op[]`); a token with a type (`%token <s> A_STRING`) on a line of its own moves to the end. `yyval = yypv[1]` of
      yyparse as `lda; ld @` (a copy of a struct) instead of one `ld`: YYSTYPE is a `%union` (expr).
+  ZEUS 3.21 (2026-12-22): the SCCS string of a libc member linked into a binary of ZEUS is Zilog's (`- Zilog Inc`) where
+  WEGA's binaries have `- 87wega3.2` (the WEGA developers rewrote them; malloc 3.3 of the libc of 09/83, old/lib/libc
+  malloc.c); the strings of ZEUS's own sources have the form `@(#)NAME\t1.2  8/27/84 - Zilog Inc` (cpp, popt; cparse and
+  codgen 8/28/84).
 Examples (8, generated): SEND getch, chkin main, chkwhat main, dd chkres, dqueuer summary, expr yyparse, gopt setsym,
   yacc error
 
@@ -755,6 +771,11 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   `spare0`, ps and pstat stay identical). A segment whose data+bss end is not a multiple of 256 where the original's is
   (yacc segment 1: 0xD0A6 against 0xD100): an older sld pads the segment that a bss block (the commons) does not fit
   behind; sldo (src/common/cmd/sld, make old) has it as OLD_SLDP, yacc is linked by it (2026-12-09).
+  ZEUS 3.21 (cpp, 2026-12-22): a shift that starts at one variable (`addresses new -> orig` of bincmp) comes from an array
+  in front of it that changed its size: cpp `buffer[8+BUFSIZ+BUFSIZ+8]` became 64 (the significant characters); the same
+  number then stands in the code too (`(p2-p1)>8`, `buffer+8`), which bincmp masks: read the small constant pairs of
+  `addresses` (`0008 -> 0040`). yacc's own order yylval, yyval, yyv (WEGA's Makefile of cpp had moved yylval behind yyv by
+  sed; ZEUS keeps yacc's order).
 Examples (12, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, more initterm, pcat
   getdict, script main, split main, sum main, talk main, unpack getdict
 

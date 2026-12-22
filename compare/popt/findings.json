@@ -1,14 +1,14 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand: an open difference, an odd form, a guessed name, dead code). Which switch a function needs: old/OLDCC_SWITCHES_<VERSION>.md.",
- "compiler": "ccv0p",
- "binary": "/lib/popt",
+ "compiler": "ccvz",
+ "binary": "/lib/popt (ZEUS 3.21)",
  "comparison": "strictcmp on the d12model link (oldcc.sh model); -c for call against calr",
- "measured_at": "4a78a352",
+ "measured_at": "increment 210, 2026-12-22: cmp equal with ZEUS_ROOT/lib/popt",
  "functions": {
   "main": {
    "file": "z21.c",
    "orig": "0x002a",
-   "size_orig": 670,
+   "size_orig": 662,
    "status": "exact",
    "deviations": [
     {
@@ -19,7 +19,7 @@
   },
   "statline": {
    "file": "z21.c",
-   "orig": "0x0322",
+   "orig": "0x031a",
    "size_orig": 54,
    "status": "exact",
    "deviations": [
@@ -31,8 +31,8 @@
   },
   "input": {
    "file": "z21.c",
-   "orig": "0x0358",
-   "size_orig": 382,
+   "orig": "0x0350",
+   "size_orig": 394,
    "status": "exact",
    "deviations": [
     {
@@ -43,7 +43,7 @@
   },
   "jswcheck": {
    "file": "z21.c",
-   "orig": "0x02c8",
+   "orig": "0x02c0",
    "size_orig": 90,
    "status": "exact",
    "deviations": [
@@ -55,8 +55,8 @@
   },
   "getline": {
    "file": "z21.c",
-   "orig": "0x04d6",
-   "size_orig": 252,
+   "orig": "0x04da",
+   "size_orig": 244,
    "status": "exact",
    "deviations": [
     {
@@ -67,7 +67,7 @@
   },
   "getnum": {
    "file": "z21.c",
-   "orig": "0x05d2",
+   "orig": "0x05ce",
    "size_orig": 62,
    "status": "exact",
    "deviations": [
@@ -79,8 +79,8 @@
   },
   "output": {
    "file": "z21.c",
-   "orig": "0x06ba",
-   "size_orig": 574,
+   "orig": "0x06b2",
+   "size_orig": 580,
    "status": "exact",
    "deviations": [
     {
@@ -91,7 +91,7 @@
   },
   "dumperr": {
    "file": "z21.c",
-   "orig": "0x08f8",
+   "orig": "0x08f6",
    "size_orig": 50,
    "status": "exact",
    "note": "Dead code: not called in the original; name guessed.",
@@ -104,8 +104,8 @@
   },
   "outerr": {
    "file": "z21.c",
-   "orig": "0x092a",
-   "size_orig": 58,
+   "orig": "0x0928",
+   "size_orig": 56,
    "status": "exact",
    "note": "Dead code: not called in the original; name guessed.",
    "deviations": [
@@ -117,7 +117,7 @@
   },
   "prefix": {
    "file": "z21.c",
-   "orig": "0x0630",
+   "orig": "0x0628",
    "size_orig": 138,
    "status": "exact",
    "deviations": [
@@ -129,8 +129,8 @@
   },
   "copy": {
    "file": "z21.c",
-   "orig": "0x0964",
-   "size_orig": 136,
+   "orig": "0x0960",
+   "size_orig": 134,
    "status": "exact",
    "deviations": [
     {
@@ -141,7 +141,7 @@
   },
   "opsetup": {
    "file": "z21.c",
-   "orig": "0x09ec",
+   "orig": "0x09e6",
    "size_orig": 88,
    "status": "exact",
    "deviations": [
@@ -153,7 +153,7 @@
   },
   "cclook": {
    "file": "z21.c",
-   "orig": "0x0a44",
+   "orig": "0x0a3e",
    "size_orig": 190,
    "status": "exact",
    "deviations": [
@@ -165,7 +165,7 @@
   },
   "oplook": {
    "file": "z21.c",
-   "orig": "0x0b02",
+   "orig": "0x0afc",
    "size_orig": 414,
    "status": "exact",
    "deviations": [
@@ -177,8 +177,8 @@
   },
   "refcount": {
    "file": "z21.c",
-   "orig": "0x0ca0",
-   "size_orig": 378,
+   "orig": "0x0c9a",
+   "size_orig": 374,
    "status": "exact",
    "deviations": [
     {
@@ -189,8 +189,8 @@
   },
   "iterate": {
    "file": "z21.c",
-   "orig": "0x0e1a",
-   "size_orig": 500,
+   "orig": "0x0e10",
+   "size_orig": 504,
    "status": "exact",
    "deviations": [
     {
@@ -201,7 +201,7 @@
   },
   "xjump": {
    "file": "z21.c",
-   "orig": "0x100e",
+   "orig": "0x1008",
    "size_orig": 126,
    "status": "exact",
    "deviations": [
@@ -213,7 +213,7 @@
   },
   "insertl": {
    "file": "z21.c",
-   "orig": "0x108c",
+   "orig": "0x1086",
    "size_orig": 118,
    "status": "exact",
    "deviations": [
@@ -225,8 +225,8 @@
   },
   "codemove": {
    "file": "z21.c",
-   "orig": "0x1102",
-   "size_orig": 484,
+   "orig": "0x10fc",
+   "size_orig": 482,
    "status": "exact",
    "deviations": [
     {
@@ -237,8 +237,8 @@
   },
   "comjump": {
    "file": "z21.c",
-   "orig": "0x12e6",
-   "size_orig": 86,
+   "orig": "0x12de",
+   "size_orig": 82,
    "status": "exact",
    "deviations": [
     {
@@ -249,8 +249,8 @@
   },
   "backjmp": {
    "file": "z21.c",
-   "orig": "0x133c",
-   "size_orig": 122,
+   "orig": "0x1330",
+   "size_orig": 120,
    "status": "exact",
    "deviations": [
     {
@@ -261,7 +261,7 @@
   },
   "alloc": {
    "file": "z22.c",
-   "orig": "0x2476",
+   "orig": "0x242a",
    "size_orig": 94,
    "status": "exact",
    "deviations": [
@@ -273,7 +273,7 @@
   },
   "nonlab": {
    "file": "z22.c",
-   "orig": "0x244e",
+   "orig": "0x2402",
    "size_orig": 40,
    "status": "exact",
    "deviations": [
@@ -285,7 +285,7 @@
   },
   "decref": {
    "file": "z22.c",
-   "orig": "0x2416",
+   "orig": "0x23ca",
    "size_orig": 56,
    "status": "exact",
    "deviations": [
@@ -297,7 +297,7 @@
   },
   "equstr": {
    "file": "z22.c",
-   "orig": "0x3340",
+   "orig": "0x32f6",
    "size_orig": 34,
    "status": "exact",
    "deviations": [
@@ -309,8 +309,8 @@
   },
   "abs": {
    "file": "z22.c",
-   "orig": "0x23a0",
-   "size_orig": 20,
+   "orig": "0x2346",
+   "size_orig": 24,
    "status": "exact",
    "deviations": [
     {
@@ -321,8 +321,8 @@
   },
   "equop": {
    "file": "z22.c",
-   "orig": "0x23b4",
-   "size_orig": 98,
+   "orig": "0x235e",
+   "size_orig": 108,
    "status": "exact",
    "deviations": [
     {
@@ -333,7 +333,7 @@
   },
   "clearreg": {
    "file": "z22.c",
-   "orig": "0x24d4",
+   "orig": "0x2488",
    "size_orig": 34,
    "status": "exact",
    "deviations": [
@@ -345,8 +345,8 @@
   },
   "savereg": {
    "file": "z22.c",
-   "orig": "0x24f6",
-   "size_orig": 100,
+   "orig": "0x24aa",
+   "size_orig": 94,
    "status": "exact",
    "deviations": [
     {
@@ -357,8 +357,8 @@
   },
   "findreg": {
    "file": "z22.c",
-   "orig": "0x255a",
-   "size_orig": 92,
+   "orig": "0x2508",
+   "size_orig": 86,
    "status": "exact",
    "deviations": [
     {
@@ -369,8 +369,8 @@
   },
   "findbyte": {
    "file": "z22.c",
-   "orig": "0x25b6",
-   "size_orig": 62,
+   "orig": "0x255e",
+   "size_orig": 58,
    "status": "exact",
    "deviations": [
     {
@@ -382,8 +382,8 @@
   },
   "findword": {
    "file": "z22.c",
-   "orig": "0x25f4",
-   "size_orig": 98,
+   "orig": "0x2598",
+   "size_orig": 96,
    "status": "exact",
    "deviations": [
     {
@@ -394,8 +394,8 @@
   },
   "findlong": {
    "file": "z22.c",
-   "orig": "0x2656",
-   "size_orig": 108,
+   "orig": "0x25f8",
+   "size_orig": 106,
    "status": "exact",
    "deviations": [
     {
@@ -406,8 +406,8 @@
   },
   "findcopy": {
    "file": "z22.c",
-   "orig": "0x26c2",
-   "size_orig": 76,
+   "orig": "0x2662",
+   "size_orig": 74,
    "status": "exact",
    "note": "An unused local word behind r (frame 8); a guess.",
    "symptoms": [
@@ -422,8 +422,8 @@
   },
   "memreg": {
    "file": "z22.c",
-   "orig": "0x270e",
-   "size_orig": 416,
+   "orig": "0x26ac",
+   "size_orig": 436,
    "status": "exact",
    "deviations": [
     {
@@ -434,8 +434,8 @@
   },
   "setreg": {
    "file": "z22.c",
-   "orig": "0x28ae",
-   "size_orig": 218,
+   "orig": "0x2860",
+   "size_orig": 212,
    "status": "exact",
    "deviations": [
     {
@@ -446,7 +446,7 @@
   },
   "makereg": {
    "file": "z22.c",
-   "orig": "0x2988",
+   "orig": "0x2934",
    "size_orig": 108,
    "status": "exact",
    "deviations": [
@@ -458,8 +458,8 @@
   },
   "dest": {
    "file": "z22.c",
-   "orig": "0x29f4",
-   "size_orig": 82,
+   "orig": "0x29a0",
+   "size_orig": 92,
    "status": "exact",
    "note": "Dead code of the original: the second test sub == 0 in the EXTS case (quirks table).",
    "symptoms": [
@@ -475,8 +475,8 @@
   },
   "killreg": {
    "file": "z22.c",
-   "orig": "0x2a46",
-   "size_orig": 464,
+   "orig": "0x29fc",
+   "size_orig": 466,
    "status": "exact",
    "deviations": [
     {
@@ -487,7 +487,7 @@
   },
   "cleargroup": {
    "file": "z22.c",
-   "orig": "0x2c16",
+   "orig": "0x2bce",
    "size_orig": 52,
    "status": "exact",
    "deviations": [
@@ -499,8 +499,8 @@
   },
   "singop": {
    "file": "z22.c",
-   "orig": "0x2c4a",
-   "size_orig": 40,
+   "orig": "0x2c02",
+   "size_orig": 38,
    "status": "exact",
    "deviations": [
     {
@@ -511,8 +511,8 @@
   },
   "dualop": {
    "file": "z22.c",
-   "orig": "0x2c72",
-   "size_orig": 102,
+   "orig": "0x2c28",
+   "size_orig": 108,
    "status": "exact",
    "deviations": [
     {
@@ -523,7 +523,7 @@
   },
   "findslot": {
    "file": "z22.c",
-   "orig": "0x2cd8",
+   "orig": "0x2c94",
    "size_orig": 74,
    "status": "exact",
    "deviations": [
@@ -535,7 +535,7 @@
   },
   "isreg": {
    "file": "z22.c",
-   "orig": "0x2d22",
+   "orig": "0x2cde",
    "size_orig": 184,
    "status": "exact",
    "deviations": [
@@ -547,8 +547,8 @@
   },
   "ccinval": {
    "file": "z22.c",
-   "orig": "0x2dda",
-   "size_orig": 30,
+   "orig": "0x2d96",
+   "size_orig": 24,
    "status": "exact",
    "deviations": [
     {
@@ -559,8 +559,8 @@
   },
   "regprefix": {
    "file": "z22.c",
-   "orig": "0x2df8",
-   "size_orig": 52,
+   "orig": "0x2dae",
+   "size_orig": 50,
    "status": "exact",
    "deviations": [
     {
@@ -571,8 +571,8 @@
   },
   "repladdr": {
    "file": "z22.c",
-   "orig": "0x2e2c",
-   "size_orig": 412,
+   "orig": "0x2de0",
+   "size_orig": 408,
    "status": "exact",
    "deviations": [
     {
@@ -583,8 +583,8 @@
   },
   "movedat": {
    "file": "z22.c",
-   "orig": "0x2fc8",
-   "size_orig": 292,
+   "orig": "0x2f78",
+   "size_orig": 302,
    "status": "exact",
    "deviations": [
     {
@@ -595,8 +595,8 @@
   },
   "redunbr": {
    "file": "z22.c",
-   "orig": "0x30ec",
-   "size_orig": 170,
+   "orig": "0x30a6",
+   "size_orig": 176,
    "status": "exact",
    "deviations": [
     {
@@ -607,8 +607,8 @@
   },
   "findcon": {
    "file": "z22.c",
-   "orig": "0x3196",
-   "size_orig": 86,
+   "orig": "0x3156",
+   "size_orig": 80,
    "status": "exact",
    "deviations": [
     {
@@ -619,8 +619,8 @@
   },
   "compare": {
    "file": "z22.c",
-   "orig": "0x31ec",
-   "size_orig": 260,
+   "orig": "0x31a6",
+   "size_orig": 258,
    "status": "exact",
    "deviations": [
     {
@@ -631,8 +631,8 @@
   },
   "setcon": {
    "file": "z22.c",
-   "orig": "0x32f0",
-   "size_orig": 80,
+   "orig": "0x32a8",
+   "size_orig": 78,
    "status": "exact",
    "deviations": [
     {
@@ -643,7 +643,7 @@
   },
   "setcc": {
    "file": "z22.c",
-   "orig": "0x3362",
+   "orig": "0x3318",
    "size_orig": 52,
    "status": "exact",
    "deviations": [
@@ -655,7 +655,7 @@
   },
   "natural": {
    "file": "z22.c",
-   "orig": "0x3396",
+   "orig": "0x334c",
    "size_orig": 64,
    "status": "exact",
    "deviations": [
@@ -667,7 +667,7 @@
   },
   "jumpsw": {
    "file": "z22.c",
-   "orig": "0x207e",
+   "orig": "0x2046",
    "size_orig": 190,
    "status": "exact",
    "deviations": [
@@ -679,8 +679,8 @@
   },
   "shortjump": {
    "file": "z22.c",
-   "orig": "0x213c",
-   "size_orig": 194,
+   "orig": "0x2104",
+   "size_orig": 186,
    "status": "exact",
    "deviations": [
     {
@@ -691,8 +691,8 @@
   },
   "toofar": {
    "file": "z22.c",
-   "orig": "0x21fe",
-   "size_orig": 78,
+   "orig": "0x21be",
+   "size_orig": 76,
    "status": "exact",
    "note": "n = ilen(q); sum += n: whether the frame word of the call value is the source or a rule of the old compiler is open.",
    "symptoms": [
@@ -707,8 +707,8 @@
   },
   "ilen": {
    "file": "z22.c",
-   "orig": "0x224c",
-   "size_orig": 262,
+   "orig": "0x220a",
+   "size_orig": 242,
    "status": "exact",
    "deviations": [
     {
@@ -719,8 +719,8 @@
   },
   "adrlen": {
    "file": "z22.c",
-   "orig": "0x2352",
-   "size_orig": 78,
+   "orig": "0x22fc",
+   "size_orig": 74,
    "status": "exact",
    "note": "r is used by spopt only: an unused word in the frame of popt.",
    "deviations": [
@@ -732,8 +732,8 @@
   },
   "rmove": {
    "file": "z22.c",
-   "orig": "0x13b6",
-   "size_orig": 3272,
+   "orig": "0x13a8",
+   "size_orig": 3230,
    "status": "exact",
    "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas. One switch, the ends of the cases written out (popt merges them). Odd form left: cp_tst inside the block behind goto cp_chk (17 other orders of the blocks), del as a label in the first if.",
    "symptoms": [
@@ -749,8 +749,8 @@
   },
   "itoa_": {
    "file": "z23.c",
-   "orig": "0x3c06",
-   "size_orig": 84,
+   "orig": "0x3be0",
+   "size_orig": 80,
    "status": "exact",
    "deviations": [
     {
@@ -761,8 +761,8 @@
   },
   "ovlap": {
    "file": "z23.c",
-   "orig": "0x3c5a",
-   "size_orig": 1692,
+   "orig": "0x3c30",
+   "size_orig": 1696,
    "status": "exact",
    "deviations": [
     {
@@ -773,7 +773,7 @@
   },
   "ishigh": {
    "file": "z23.c",
-   "orig": "0x42f6",
+   "orig": "0x42d0",
    "size_orig": 36,
    "status": "exact",
    "note": "Dead code behind ovlap; name guessed.",
@@ -786,8 +786,8 @@
   },
   "nwords": {
    "file": "z23.c",
-   "orig": "0x431a",
-   "size_orig": 18,
+   "orig": "0x42f4",
+   "size_orig": 20,
    "status": "exact",
    "note": "Dead code behind ovlap; name guessed.",
    "deviations": [
@@ -799,8 +799,8 @@
   },
   "usesreg": {
    "file": "z23.c",
-   "orig": "0x38d0",
-   "size_orig": 714,
+   "orig": "0x388c",
+   "size_orig": 754,
    "status": "exact",
    "note": "Less usual form: out1 inside the case LD, dflt inside if (reg != r10 && reg != r10 + 1) of MUL; at the end of the function they give other code (popt moves the block).",
    "symptoms": [
@@ -815,8 +815,8 @@
   },
   "isused": {
    "file": "z23.c",
-   "orig": "0x3838",
-   "size_orig": 152,
+   "orig": "0x37f2",
+   "size_orig": 154,
    "status": "exact",
    "deviations": [
     {
@@ -827,8 +827,8 @@
   },
   "markregs": {
    "file": "z23.c",
-   "orig": "0x432c",
-   "size_orig": 246,
+   "orig": "0x4308",
+   "size_orig": 254,
    "status": "exact",
    "deviations": [
     {
@@ -839,8 +839,8 @@
   },
   "rename_regs": {
    "file": "z23.c",
-   "orig": "0x36d0",
-   "size_orig": 252,
+   "orig": "0x368c",
+   "size_orig": 250,
    "status": "exact",
    "deviations": [
     {
@@ -851,7 +851,7 @@
   },
   "fixldm": {
    "file": "z23.c",
-   "orig": "0x37cc",
+   "orig": "0x3786",
    "size_orig": 108,
    "status": "exact",
    "deviations": [
@@ -863,8 +863,8 @@
   },
   "procopt": {
    "file": "z23.c",
-   "orig": "0x33d6",
-   "size_orig": 720,
+   "orig": "0x33b6",
+   "size_orig": 688,
    "status": "exact",
    "deviations": [
     {
@@ -875,8 +875,8 @@
   },
   "regof": {
    "file": "z23.c",
-   "orig": "0x36a6",
-   "size_orig": 42,
+   "orig": "0x3666",
+   "size_orig": 38,
    "status": "exact",
    "note": "Dead code behind procopt, the source form is inferred; name guessed. Saves r14 without using it: a register variable for the result.",
    "symptoms": [
@@ -891,8 +891,8 @@
   },
   "dumpnodes": {
    "file": "z21.c",
-   "orig": "0x0610",
-   "size_orig": 32,
+   "orig": "0x060c",
+   "size_orig": 28,
    "status": "exact",
    "deviations": [
     {
@@ -903,8 +903,8 @@
   },
   "reverse": {
    "file": "z23.c",
-   "orig": "0x3b9a",
-   "size_orig": 108,
+   "orig": "0x3b7e",
+   "size_orig": 98,
    "status": "exact",
    "deviations": [
     {
@@ -942,6 +942,14 @@
      "reason": "c2 as Zilog made it for the Z8000: other operations and registers, the window of OLD_D29 and OLD_D51"
     }
    ]
+  },
+  "isjump": {
+   "file": "z22.c",
+   "orig": "0x338c",
+   "size_orig": 42,
+   "status": "exact",
+   "note": "new in ZEUS 3.21 (rmove: no shift by 8 in front of a jump); the name a guess",
+   "symptoms": []
   }
  },
  "coverage": {

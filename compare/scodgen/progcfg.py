@@ -15,8 +15,5 @@ OWN_LIM = 0xc022    # the own code ends here; the libc part follows
 SRCDIR = os.path.normpath(os.path.join(HERE, '..', '..', 'src', 'common', 'cmd', 'cc', 'codgen'))
 CCFLAGS = ['-DSEG']
 MODULES = _p.MODULES
-model_link = _p.model_link
-MODEL_OUT = os.path.join(paths.RECON_TMP, 'd12model_scodgen', os.path.basename(_p.MODEL_OUT))
-STRICT_INPUT = MODEL_OUT
 
 

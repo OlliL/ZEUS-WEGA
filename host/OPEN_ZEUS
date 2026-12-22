@@ -254,13 +254,11 @@ lib/asz2d
 lib/cnvt.o
 lib/codgen
 lib/cparse
-lib/cpp
 lib/doprnt.o
 lib/gopt
 lib/libl.a
 lib/libm.a
 lib/liby.a
-lib/popt
 lib/scnvt.o
 lib/scodgen
 lib/scparse
@@ -269,7 +267,6 @@ lib/slibc.a
 lib/slibl.a
 lib/slibm.a
 lib/sliby.a
-lib/spopt
 lost+found/.contents
 usr/.contents
 usr/acu/.contents

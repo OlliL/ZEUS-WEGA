@@ -7,12 +7,15 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'host', 'recon'))
 import casefile  # noqa: E402
 import corpusc  # noqa: E402
+import paths  # noqa: E402
 
 NAME = 'cpp'
 ORIG = 'lib/cpp'
 PROG = 'cpp'
 CANDIDATES = {'wega': 'src/common/cmd/cc/cpp/cpp', 'host': 'host/cc/cpp/cpp'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 210)
+VERSION = '3.21'
 ROOT_FILES = ['usr/include']
 TIMEOUT = 20
 
@@ -23,11 +26,12 @@ def HOST_ENV(root):
 
 
 def normalize(what, data):
-    """the host cpp names the include directory as it was given (CPP_INCLUDE), the original as /usr/include"""
-    root = os.path.join(corpusc.root(), 'usr', 'include')
-    if isinstance(data, str):
-        return data.replace(root, '/usr/include')
-    return data.replace(root.encode(), b'/usr/include')
+    """the host cpp names the include directory as it was given (CPP_INCLUDE: that of the root the original runs on, WEGA's
+    or ZEUS's), the original as /usr/include"""
+    for r in (corpusc.root(), paths.ZEUS_ROOT):
+        inc = os.path.join(r, 'usr', 'include')
+        data = data.replace(inc, '/usr/include') if isinstance(data, str) else data.replace(inc.encode(), b'/usr/include')
+    return data
 
 
 # expectations on chosen cases (the original really preprocesses them)

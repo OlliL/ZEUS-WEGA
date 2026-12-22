@@ -165,45 +165,45 @@ int isused();
 
 /*
  * The globals in the order of their places in the bss of the original: every module includes this list, the
- * first one linked gives the commons their order. popt is of Zilog (no historical source) and not of the PLZ order
- * (old/OLDCC.md D17): the list stays (increment 166).
+ * first one linked gives the commons their order. ZEUS 3.21 (increment 210): the order of ZEUS's /lib/popt (built by
+ * its cparse, ccvz), conloc, conval and ccloc of 64 characters (WEGA 3.1: 20, in another order).
  */
-int nchange;
-int nrename;
-int npushpop;
-char conval[20];
-char debug;
-int nshft;
-int ncmot;
-char ccloc[20];
-int nredunj;
-int nsaddr;
-int njp1;
-char regs[NREGS][32];
-int nrlab;
 char flag136a;
-char conloc[20];
-int ndirect;
-int nbrbr;
-int heapbase;
-int ncomj;
-char line[LSIZE];
-int nskip;
-int nrevbr;
-struct node first;
-int nxjump;
-int npushdirect;
-struct optab *ophash[OPHS];
-int nlda;
-int redunm;
-int nclr;
-int nsob;
-int iaftbr;
-int loopiv;
+char debug;
+char *curlp;
 int heapcur;
 int heaplim;
-char *curlp;
+int heapbase;
+char conloc[64];
+char conval[64];
+char ccloc[64];
+char line[LSIZE];
+char regs[NREGS][32];
+int nchange;
+int iaftbr;
+int loopiv;
+int nbrbr;
+int nshft;
+int nclr;
+int ncmot;
+int ncomj;
+int ndirect;
+int njp1;
+int nlda;
+int npushpop;
+int npushdirect;
+int nredunj;
+int nrevbr;
+int nrlab;
+int nrename;
 int nrtst;
+int nsaddr;
+int nskip;
+int nsob;
+int nxjump;
+int redunm;
+struct node first;
+struct optab *ophash[OPHS];
 int keepcmt;
 char _sobuf[512];
 struct node *rmnode;

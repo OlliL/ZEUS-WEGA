@@ -103,9 +103,23 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    sccvl, the changes spread over the function; perhaps ZEUS's own scc: after step 3); then arhdr.s from ZEUS's archives and
    mkar.sh again.
    The passes of ZEUS (measured 2026-12-22): cpp 17966 bytes (WEGA 16522), cparse 83952 (67520; vz 66740), codgen 79092 (80884),
-   popt 26366 (25620), gopt the same but for its strings; their SCCS lines are gone (only malloc.c 3.3 of the libc): step 3 is a
-   reconstruction of its own size, from the binaries, WEGA's passes as the start.
+   popt 26366 (25620), gopt the same but for its strings; their SCCS strings are `@(#)NAME\t1.2  8/27/84 - Zilog Inc` (cparse, codgen
+   8/28/84, scan1.c 1.4 9/5/84; corrected 2026-12-22: not gone, only in another form). cpp (2026-12-22): WEGA's source with ZEUS's
+   SCCS strings, by ccvz (ccvw the same), ZEUS's headers, libc-v15 (libc.py walk: no gap) and ZEUS's crt0.o: byte-identical; the
+   growth of the passes is largely the libc of 1984.
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
+   Done 2026-12-22: cpp, popt, spopt byte-identical with ZEUS (cmp in the tree): WEGA's sources with ZEUS's changes, built by
+   ccvz (ZEUS's own cc gives the same objects), linked with the crt0.o of the libc and libc-v15 (libc.py walk; malloc 3.3 of
+   old/lib/libc with Zilog's SCCS string, the ZEUS form). cpp: 64 significant characters (buffer, the name compare), the
+   hex digits of #if (+10), yylval in yacc's order. popt: isjump (new) in rmove, a call through @rN in isused, memreg,
+   jumpsw without d1, conloc/conval/ccloc of 64 and the bss order of ZEUS (z2.h), `t[k].len = sprintf(...)` (issue #72),
+   refc++ postfix (twice); spopt `.addr` in switch tables. The host ports (host/cc/cpp, popt) follow; corpora on ZEUS
+   (SYSTEM 'zeus', VERSION '3.21'). The models of the old compilers and the test bench were deleted on the way (owner
+   2026-12-22: the old passes are done; oldcc.sh keeps the matrix only; checkall without its cas model); the matrix tables
+   are out of date since the INC change (matrix check: 125) and are measured again after this bundle (oldcc.sh matrix log,
+   matrix). Open: cparse, codgen (and their segmented ones), the drivers, cas, ld, sld, ar, yacc, lex.
+   Full checkall (all corpora, also for the change of corpusrun.py's HOST_ENV) when every pass of cc is ZEUS's: then the shipped C
+   compiler is a new one as a whole (owner 2026-12-22); until then checkall -b per bundle.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
    When libcurses is ZEUS's: `curses.h` of `src/zeus/head` to `src/common/head`, WEGA's of `src/wega/head` deleted (step 1; the

@@ -1,5 +1,7 @@
-# cpp: the C preprocessor of WEGA (/lib/cpp, SCCS cpp.c 1.5, cpy.y 1.2, yylex.c 1.1), reconstructed after the cpp of
-# System III (cmd/cc/vax/cpp). /lib/cpp is a combined program (code and data together, no -i). Byte-identical as installed (stripped).
+# cpp: the C preprocessor (/lib/cpp), reconstructed after the cpp of System III (cmd/cc/vax/cpp); as ZEUS 3.21 has it (increment
+# 210): the code of WEGA's (SCCS 1.5, 1.2, 1.1) with ZEUS's SCCS strings (cpp.c, cpy.y, yylex.c 1.2 8/27/84), built by ccvz (the
+# cparse of ZEUS; ccvw gives the same) with ZEUS's headers and linked with libc-v15 and the crt0.o of the libc (ZEUS's).
+# /lib/cpp is a combined program (code and data together, no -i). Byte-identical as installed (stripped).
 #
 #   make             cpp
 #   make install PREFIX=dir
@@ -15,21 +17,17 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv0p
+CC = ccvz
 CAS = casvw
 LD = ldvw
 YACC = yacc
-CFLAGS = -O -I../../../../../old/head/oldv7
-# the symbols in the order of the PLZ assembler (the old cas -H, old/OLDCC.md D17): the commons of cpp.c stand as in
-# System III; make shipped: empty
-PLZ = -:a-H
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
-CRT = ../../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
-LIBC = ../../../../../old/lib/libc-v2.a
+LIBC = ../../../../../old/lib/libc-v15.a
 COBJS = cpp.o cpy.o
 
 all: cpp
@@ -38,22 +36,19 @@ cpp: crt0.o $(COBJS) $(LIBC)
 	$(LD) -e start crt0.o $(COBJS) $(LIBC) -o $@
 
 cpp.o: cpp.c
-	$(CC) $(PLZ) $(CFLAGS) -c $(INC) cpp.c
+	$(CC) $(CFLAGS) -c $(INC) cpp.c
 
 cpy.o: cpy.c yylex.c
 	$(CC) $(CFLAGS) -c $(INC) cpy.c
 
+# yylval, yyval, yyv in yacc's order (ZEUS 3.21; WEGA 3.1 had yylval behind yyv)
 cpy.c: cpy.y
 	$(YACC) cpy.y
-	sed -e 's/^YYSTYPE yylval, yyval;/extern YYSTYPE yylval; YYSTYPE yyval;/' -e 's/^\(YYSTYPE yyv\[.*\)$$/\1\
-YYSTYPE yylval;/' y.tab.c > cpy.c
-	rm -f y.tab.c
+	mv y.tab.c cpy.c
 
-crt0.s: $(CRT)/mkcrt0.sh $(CRT)/crt0.s.in $(CRT)/crt0.list
-	sh $(CRT)/mkcrt0.sh cpp > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
+# the crt0.o of the libc (ZEUS's /lib/crt0.o)
+crt0.o: ../../../lib/libc/build/nonseg/crt0.o
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else cp ../../../lib/libc/build/nonseg/crt0.o $@; fi
 
 install: cpp
 	sh ../../../../mkdirs.sh $(PREFIX)/lib

@@ -1141,7 +1141,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         if argv[0] in aliases and native:
             e = dict(env)
             he = getattr(cfg, 'HOST_ENV', {})
-            e.update(he(ROOT) if callable(he) else he)
+            e.update(he(RUNROOT) if callable(he) else he)	# the root the original runs on (SYSTEM)
             e.update(SYSENV)		# the environment of the system (SYSTEM)
             e.update(senv)		# the env: of the case over HOST_ENV
             args = [os.path.join(progdir, argv[0])] + argv[1:]

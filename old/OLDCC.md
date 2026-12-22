@@ -22,7 +22,7 @@ popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. 
   The normal build sets none, so it stays byte-identical with the shipped passes.
 - **version** vN: a set of switches that together give one old compiler (section 2), built in `src/common/cmd/<pass>/vN` and
   run through the driver `ccvN`.
-- **witness**: a function whose original code a switch makes equal. **Test bench**: `host/recon/witness.py`, the
+- **witness**: a function whose original code a switch makes equal. **Test bench** (gone since increment 210, in git): `host/recon/witness.py`, the
   System III sources of WEGA programs of one compiler time, compiled with a version and aligned with the originals. WEGA
   changed many of these sources, so a difference on the bench is not a compiler difference by itself.
 
@@ -136,7 +136,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   `/lib/v1/cparse`, `/lib/v1/codgen`, `/lib/v1j/popt`.
 - Byte-identical: `/usr/bin/prs` (01/26/83), `/usr/bin/objsu` (03/25/83). With the popt of v1 `OLD_D20` moves a block
   behind the tail that comjump made common (prs printflags, objsu longsym); the originals have no such move: popt took
-  `OLD_D20`, `OLD_D52` after 03/83 (measured with `host/recon/poptrace.sh`, 2026-12-08).
+  `OLD_D20`, `OLD_D52` after 03/83 (measured with `host/recon/poptrace.sh`, 2026-12-08; gone since increment 210).
 - Byte-identical too: `/usr/bin/error` (02/04/83; errorsubr.c no longer by ccv1l), `/usr/lib/lint1`, `/usr/lib/lint2`
   (05/10/83; chkstr with the plain returns of System III), and the code of `/usr/bin/bcheck` (03/83; chkdict a plain
   for). Measured with popt built with one switch alone: OLD_D20 is what these need off (OLD_D52 changes none of
@@ -186,7 +186,7 @@ v1j (11/82 .. 01/07/83): no temporary for a return, `?:` through a temporary, an
 - Switches: `OLDCC_SWITCHES_ccv0.md` (codgen: the block `OLD_V0` of `oldcc.h`, which v0a, v0p and vc take too; none
   in popt). cparse: `OLD_D85` (two labels more for each function; not in v0p). Not `OLD_D1`, not `OLD_D3`. cas: the old one (D17).
 - Byte-identical modules of libc-v1.a from C: getpwuid 0_2, getpwent 0_2, fdopen 0_2, isatty 0_1, stty 0_1, ftell 0_1, readsym 0_1, system 0_1, swap 0_2, printf 0_3, fseek 0_2.
-- Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`): 171 of 175 functions equal, 107 differing lines.
+- Test bench (System III sources of 38 programs of 1982, `oldcc.sh bench`, gone since increment 210): 171 of 175 functions equal, 107 differing lines.
 - Byte-identical: `/bin/dc`, `/usr/bin/ranlib`, `/bin/sum`, `/bin/mkdir` (the address form of `OLD_D5S`), `/bin/bc` (yacc output of bc.y), `/bin/chkout` (07/23/82; its witness of `OLD_D2LP` and `OLD_D19K`).
 
 ### v0a (10/82, ex)
@@ -859,7 +859,7 @@ write these operands in the order that gives the bytes (`argregs`, `rmconv`, `cl
 - How popt places a block, and so what the source must look like: `codemove` moves a block behind a jump to the site of a jump to it. What
   decides is whether the node in front of a target is a jump: `if (c) goto L; L:` leaves `jpr L2; L:` and codemove takes the block,
   `if (!c) { L: ... }` does not. `xjump` in iterate looks one hop along a chain of jumps, and `comjump` runs before `rmove`: how many jumps
-  stand behind a statement decides which copy of a tail stays (sucomp). `poptrace.sh` shows the passes for one function.
+  stand behind a statement decides which copy of a tail stays (sucomp). popt built with `-DTRACE` shows the passes for one function.
 
 ### D22 Doubles in rq4
 

@@ -137,5 +137,5 @@ term:
 	| number
 		{$$= $1;}
 %%
-static char Sccsid[] __attribute__((unused)) = "@[$]cpy.y\t1.2  10/13/82 18:47:37 Copr.1981 87wega3.2.";
+static char Sccsid[] __attribute__((unused)) = "@(#)cpy.y\t1.2  8/27/84 - Zilog Inc";
 # include "yylex.c"

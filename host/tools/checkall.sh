@@ -261,21 +261,6 @@ else
 fi
 stamp '2 cmp of the ZEUS build with ZEUS 3.21'
 
-# vc, the compiler of /bin/cas (old/OLDCC.md): every source of cas compiled by sccvc of OLDROOT and assembled by its old
-# cas, the functions against /bin/cas (the cas model of the vc matrix). Not a corpus; the /bin/cas of make above is built
-# by the shipped scc, so without this a vc that no longer compiles cas passes (2026-11-22, OLD_D13)
-printf '#!/bin/sh\nexec %s -r %s /lib/old/cas "$@"\n' $EMU $OLD > $T/cas_old
-chmod +x $T/cas_old
-mkdir -p $T/vcmodel
-(cd $T/tree/WEGA && RECON_TMP=$T/vcmodel OLDROOT=$OLD WEGA_ROOT=$WEGA RECON_PROG=cas CCHOST=$T/bin/sccvc CAS=$T/cas_old \
-	timeout 1800 python3 host/recon/d12model.py -q && RECON_TMP=$T/vcmodel OLDROOT=$OLD WEGA_ROOT=$WEGA RECON_PROG=cas \
-	timeout 600 python3 host/recon/strictcmp.py) > $T/vcmodel.log 2>&1
-VM=`tail -1 $T/vcmodel.log`
-case "$VM" in
-'same '*', differ 0 (strict)') result 'cas by vc (model)' ok "$VM" ;;
-*) result 'cas by vc (model)' fail "$VM; see $T/vcmodel.log" ;;
-esac
-stamp '2 cas by vc (the model)'
 
 [ $BUILDONLY = 1 ] && finish
 

@@ -19,9 +19,9 @@
  *	grow, a new segment is made.
  */
 #ifndef SEG
-static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:32:30 - 87wega3.2";
+static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:32:30 - Zilog Inc";
 #else
-static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:36:52 - 87wega3.2";
+static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:36:52 - Zilog Inc";
 #endif
 
 #ifndef SEG

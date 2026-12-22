@@ -2245,7 +2245,7 @@ empty). What the last steps were: jpr by two switches of the vc spopt (`OLD_D50`
 by the way its members were made: the cut members `old/lib/oldslibc/NAME/0_2.s` are assembled by the shipped `cas` (the libc of
 /bin/cas has bit 31 of its address constants clear, the modules of cas itself have it set), `errlst` is compiled by sccvc (both
 pointer tables in front of the strings), and the commons `_rc` (printf) and `__pfile` (doprnt) get their addresses in the order
-of the symbols of printf.o (`.comm 2,_rc` first). The way to jpr: `old/OLDCC_LOG.md` ("cas jpr"), the scripts in `host/recon/poptveto/README.md`.
+of the symbols of printf.o (`.comm 2,_rc` first). The way to jpr: `old/OLDCC_LOG.md` ("cas jpr"; the scripts of host/recon/poptveto went away in increment 210, in git).
 
 ## cas on the host (`host/cas`)
 

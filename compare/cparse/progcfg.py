@@ -26,30 +26,4 @@ REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 D18 = True
 
 
-def model_prepare(work):
-    """cgram1.c from cgram1.y with the yacc of WEGA, as src/common/cmd/cc/cparse/Makefile (cgram1.c is a build product, not in git)"""
-    import subprocess
-    root = paths.WEGA_ROOT
-    emu = os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')
-    subprocess.check_call([emu, '-r', root, '/usr/bin/yacc', 'cgram1.y'], cwd=work, stdout=subprocess.DEVNULL)
-    os.replace(os.path.join(work, 'y.tab.c'), os.path.join(work, 'cgram1.c'))
-
-
-def model_link(work, objs):
-    """the link of d12model.py: crt0.o (make crt0.o), our modules, the libc of the program, like `make cparse`"""
-    import os
-    here = os.path.dirname(os.path.abspath(__file__))
-    cp = os.path.normpath(os.path.join(here, '..', '..', 'src', 'common', 'cmd', 'cc', 'cparse'))
-    crt = os.path.join(cp, 'crt0.o')
-    hostld = os.path.normpath(os.path.join(cp, '..', '..', '..', '..', 'host', 'ld', 'ld'))
-    libc = [os.path.join(here, '..', '..', 'old', 'lib', 'libc-v7.a')]
-    return [os.environ.get('LDBIN', hostld), '-i', '-e', 'start', crt] + objs + libc + ['-o', 'cparsem']
-
-
-# the strict comparison runs on the d12model link (our data layout differs from the original only by D12)
 import os as _os  # noqa: E402
-MODEL_OUT = _os.path.join(paths.RECON_TMP, 'd12model_cparse', 'cparsem')
-STRICT_INPUT = MODEL_OUT
-
-# D6: the switch tables of the model in the layout of the old cc (host/recon/d12model.py d6tables)
-D6TABLES = True

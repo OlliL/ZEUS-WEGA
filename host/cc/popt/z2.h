@@ -163,6 +163,7 @@ void movedat(void);
 /* z23.c */
 void procopt(void);
 int isused(struct node *p, char *reg);
+int isjump(struct node *p);
 
 /*
  * The globals in the order of their places in the bss of the original: every module includes this list, the
@@ -177,18 +178,18 @@ int isused(struct node *p, char *reg);
 GLOBAL int nchange;
 GLOBAL int nrename;
 GLOBAL int npushpop;
-GLOBAL char conval[32];		/* the original has 20 */
+GLOBAL char conval[64];		/* ZEUS 3.21 has 64 (WEGA 3.1: 20) */
 GLOBAL char debug;
 GLOBAL int nshft;
 GLOBAL int ncmot;
-GLOBAL char ccloc[32];		/* the original has 20 */
+GLOBAL char ccloc[64];		/* ZEUS 3.21 has 64 (WEGA 3.1: 20) */
 GLOBAL int nredunj;
 GLOBAL int nsaddr;
 GLOBAL int njp1;
 GLOBAL char regs[NREGS][32];
 GLOBAL int nrlab;
 GLOBAL char flag136a;
-GLOBAL char conloc[32];		/* the original has 20; setcon() reproduces the overflow */
+GLOBAL char conloc[64];		/* ZEUS 3.21 has 64 (WEGA 3.1: 20) */
 GLOBAL int ndirect;
 GLOBAL int nbrbr;
 GLOBAL int ncomj;
