@@ -37,7 +37,10 @@ programs of `tmp/wega31_root` run as the reference, the old compilers run on tha
 
 ## Steps
 
-1. [ ] `ZEUS_ROOT` in paths.sh, paths.py; the scripts on the variables.
+1. [x] `ZEUS_ROOT` in paths.sh, paths.py; the scripts on the variables.
+   Done 2026-12-22: `ZEUS_ROOT` (default tmp/zeus321_root; macOS: `wegaroot.sh zeus`, the root of ZEUS has getty/GETTY and init/INIT
+   as WEGA's); the defaults of 15 Python scripts (paths.WEGA_ROOT, paths.ZEUS_ROOT), the five scripts of recon/regslots and the
+   Makefiles of host, host/cas, host/ld (WEGA from paths.sh) take the roots from paths.sh; only comments name them.
 2. [ ] z8k-emu with the binaries of ZEUS (a set of programs of each kind: nonsegmented, segmented, the compiler passes).
 3. [ ] The corpora: `system:`, `VERSION`, the overview.
 4. [ ] checkall against ZEUS, the WEGA build with its corpora; the coverage of ZEUS. The safeguard of the files not yet byte-identical (today the variable `OPEN` of

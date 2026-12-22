@@ -26,8 +26,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 from sout import SOut  # noqa: E402
+import paths  # noqa: E402
 
-ROOT = os.environ.get('WEGA_ROOT') or os.path.normpath(os.path.join(REPO, 'tmp', 'wega31_root'))
+ROOT = paths.WEGA_ROOT
 SRCEXT = ('.c', '.s', '.y', '.l', '.p', '.plz', '.m')
 
 

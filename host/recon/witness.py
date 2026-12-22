@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools')); sys.path.insert(0, HERE)
 from sout import SOut; import zcode
 S3 = paths.SYS3SRC
-R = os.path.abspath(os.environ.get('WEGA', os.path.join(HERE, '..', '..', 'tmp', 'wega31_root')))
+R = os.path.abspath(os.environ.get('WEGA') or paths.WEGA_ROOT)
 OLDROOT = os.path.abspath(os.environ.get('OLDROOT', os.path.join(HERE, '..', '..', 'tmp', 'oldroot')))
 EMU = os.environ.get('EMU') or os.path.join(HERE, '..', 'z8k-emu', 'z8k-emu')
 PROGS=[('bin/chgrp','chgrp.c'),('bin/chown','chown.c'),('bin/mv','mv.c'),('bin/date','date.c'),('bin/df','df.c'),

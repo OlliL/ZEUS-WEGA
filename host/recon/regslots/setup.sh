@@ -12,7 +12,7 @@ set -e
 HERE=$(cd $(dirname $0) && pwd)
 WEGA=$(cd $HERE/../../.. && pwd)
 WORK=${RS_WORK:-$WEGA/tmp/tmp/regslots}
-ROOT=${WEGA_ROOT:-$WEGA/tmp/wega31_root}
+ROOT=$(PATHS_MODE=print sh $WEGA/host/tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 WBIN=${WBIN:-$WEGA/tmp/wbin}
 EMU=$WEGA/host/z8k-emu/z8k-emu
 mkdir -p $WORK; cd $WORK

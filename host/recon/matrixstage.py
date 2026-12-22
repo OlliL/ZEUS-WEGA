@@ -345,7 +345,9 @@ def compile_module(store, root, mod, passes, binsha={}, link=None, asm=None):
 
 # ---------------------------------------------------------------- the other calls of the log, and whole programs
 
-WEGA_ROOT = os.environ.get('WEGA_ROOT') or os.environ.get('WEGA') or os.path.join(REPO, 'tmp', 'wega31_root')
+sys.path.insert(0, os.path.join(REPO, 'host', 'tools'))
+import paths  # noqa: E402
+WEGA_ROOT = paths.WEGA_ROOT
 # the guest program of each tool of wbin.sh and the root it runs in (wbin.sh: the old compilers and sldo in OLDROOT)
 GUEST = {'yacc': '/usr/bin/yacc', 'strip': '/usr/bin/strip'}
 

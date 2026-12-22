@@ -145,7 +145,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'host', 'tools'))
 import mkmachine  # noqa: E402
-ROOT = os.environ.get('WEGA_ROOT') or os.environ.get('WEGA') or os.path.normpath(os.path.join(REPO, 'tmp', 'wega31_root'))
+import paths  # noqa: E402
+ROOT = paths.WEGA_ROOT
 EMU = os.environ.get('EMU') or os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')
 STORE = os.environ.get('CORPUS_DB') or os.path.join(REPO, '.corpus')
 WORK = os.path.join(os.environ.get('CORPUS_TMP', '/tmp/wega_corpus'), 'corpusrun')

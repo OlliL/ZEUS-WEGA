@@ -14,7 +14,8 @@ CFLAGS = -O2 -g -Wall -Wno-unused -Wno-implicit-fallthrough -funsigned-char
 ifeq ($(shell uname -s),Darwin)
 LDFLAGS += -Wl,-S
 endif
-WEGA = ../../tmp/wega31_root
+# the WEGA 3.1 tree: WEGA_ROOT of ../tools/paths.sh
+WEGA := $(shell PATHS_MODE=print sh ../tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 EMU  = $(abspath ../z8k-emu/z8k-emu)
 
 OBJS = main.o error.o ifile.o getops.o instr.o scanner.o nodes.o parser.o pst.o subr.o symbols.o \

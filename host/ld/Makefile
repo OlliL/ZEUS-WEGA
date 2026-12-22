@@ -6,7 +6,8 @@
 
 HOSTCC = cc
 CFLAGS = -O2 -Wall -Wextra -std=gnu99 -I../tools/lib
-WEGA = ../../tmp/wega31_root
+# the WEGA 3.1 tree: WEGA_ROOT of ../tools/paths.sh
+WEGA := $(shell PATHS_MODE=print sh ../tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 EMU  = $(abspath ../z8k-emu/z8k-emu)
 
 all: ld sld gld

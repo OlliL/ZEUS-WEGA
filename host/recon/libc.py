@@ -405,7 +405,7 @@ Output: markdown tables."""
 pl_HERE = _RECON
 pl_TOP = os.path.normpath(os.path.join(pl_HERE, '..', '..'))
 
-pl_WEGA = os.environ.get('WEGA', os.path.normpath(os.path.join(pl_TOP, 'tmp', 'wega31_root')))
+pl_WEGA = os.environ.get('WEGA') or paths.WEGA_ROOT
 pl_OLDLIBC = os.path.join(pl_TOP, 'old', 'lib', 'oldlibc')
 pl_LIBCOBJ = os.path.join(pl_TOP, 'src', 'common', 'lib', 'libc', 'build', 'nonseg')
 pl_SKIP = ('fakcu',)
@@ -1823,7 +1823,7 @@ Environment: WEGA, OLDROOT (with bin/ccvN), JOBS, LIBC_TMP (scratch, default /tm
 ft_HERE = _TOOLS
 
 ft_REPO = os.path.normpath(os.path.join(ft_HERE, '..', '..'))
-ft_WEGA = os.environ.get('WEGA', os.path.normpath(os.path.join(ft_REPO, 'tmp', 'wega31_root')))
+ft_WEGA = os.environ.get('WEGA') or paths.WEGA_ROOT
 ft_OLDROOT = os.environ.get('OLDROOT', os.path.normpath(os.path.join(ft_REPO, 'tmp', 'oldroot')))
 ft_SYS3 = paths.SYS3LIBC
 ft_TMP = os.environ.get('LIBC_TMP', '/tmp/wega_libc')

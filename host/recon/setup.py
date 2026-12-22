@@ -32,7 +32,8 @@ import libc  # noqa: E402  (host/recon/libc.py: the walk of "libc.py walk")
 import zcode  # noqa: E402
 from sout import SOut  # noqa: E402
 
-ROOT = os.environ.get('WEGA', os.path.join(REPO, 'tmp', 'wega31_root'))
+import paths  # noqa: E402
+ROOT = os.environ.get('WEGA') or paths.WEGA_ROOT
 SYS3 = os.path.join(REPO, 'tmp', 'sys3', 'usr', 'src')
 LIBDIR = os.path.join(W, 'src', 'common', 'lib')
 

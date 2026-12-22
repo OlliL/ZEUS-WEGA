@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """datemap.py - the build dates of the original binaries, to find the times of the compiler versions.
 
-Usage: datemap.py [-m] [WEGA]      (WEGA: the original tree, default tmp/wega31_root; -m: a markdown table)
+Usage: datemap.py [-m] [ROOT]      (ROOT: an original tree, default WEGA_ROOT of paths.sh; -m: a markdown table)
 
 For every s.out program of the tree (magic E7xx nonsegmented, E6xx segmented; objects and archives are left out) it
 prints: the stamp of the start-up file (`crt0.s Rev : 3.x date`, made at the build), the SCCS ids of the own sources
@@ -176,7 +176,8 @@ def main():
     a = sys.argv[1:]
     md = '-m' in a
     a = [x for x in a if x != '-m']
-    root = os.path.abspath(a[0] if a else os.path.join(HERE, '..', '..', 'tmp', 'wega31_root'))
+    import paths
+    root = os.path.abspath(a[0] if a else paths.WEGA_ROOT)
     libc = libc_names()
     rows = []
     for d, _, files in os.walk(root):

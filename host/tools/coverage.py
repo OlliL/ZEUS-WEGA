@@ -35,7 +35,8 @@ def oldp(p):
 
 def side(p):
     return p.split('/', 1)[0] if p.split('/', 1)[0] in ('common', 'wega', 'zeus') else 'common'
-WEGA = os.environ.get('WEGA') or os.path.join(REPO, 'tmp', 'wega31_root')
+import paths  # noqa: E402
+WEGA = os.environ.get('WEGA') or paths.WEGA_ROOT
 SYS3 = os.environ.get('SYS3') or os.path.join(REPO, 'tmp', 'sys3')
 INSTALL = os.environ.get('INSTALL') or os.path.join(os.environ.get('CHECK_TMP', '/tmp/wega_check'), 'install')
 DATES = os.path.join(REPO, 'old', 'OLDCC_DATES.md')

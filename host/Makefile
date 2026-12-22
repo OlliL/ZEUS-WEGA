@@ -27,8 +27,8 @@
 #   make src             the same and ../src/common/cmd
 #
 
-# WEGA: the original WEGA 3.1 file tree (ROOT of the emulator); default: the placeholder of CLAUDE.md (tmp/wega31_root, not in git)
-WEGA = ../tmp/wega31_root
+# WEGA: the original WEGA 3.1 file tree (ROOT of the emulator); default: WEGA_ROOT of tools/paths.sh
+WEGA := $(shell PATHS_MODE=print sh tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 # the complete root of WEGA of this host (tools/wegaroot.sh: macOS gets getty, GETTY, init, INIT)
 WEGAABS = $(shell WEGA_ROOT=$(abspath $(WEGA)) sh tools/wegaroot.sh)
 EMU  = $(abspath z8k-emu/z8k-emu)

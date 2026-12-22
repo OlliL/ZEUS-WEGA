@@ -35,8 +35,8 @@ def _load(name, path):
 cmp = _load('wegarootcmp', os.path.join(HERE, 'wegarootcmp.py'))
 datemap = _load('datemap', os.path.join(REPO, 'host', 'recon', 'datemap.py'))
 
-WEGA = os.path.join(REPO, 'tmp', 'wega31_root')
-ZEUS = os.path.join(REPO, 'tmp', 'zeus321_root')
+WEGA = paths.WEGA_ROOT
+ZEUS = paths.ZEUS_ROOT
 COVERAGE = os.path.join(REPO, 'host', 'COVERAGE.md')
 
 # files only in ZEUS: (prefix of the path, package); the first that matches

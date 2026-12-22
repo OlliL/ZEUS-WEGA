@@ -41,7 +41,9 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(REPO, 'src')
-ROOT = os.environ.get('WEGA_ROOT') or os.environ.get('WEGA') or os.path.join(REPO, 'tmp', 'wega31_root')
+sys.path.insert(0, os.path.join(REPO, 'host', 'tools'))
+import paths  # noqa: E402
+ROOT = paths.WEGA_ROOT
 EMU = os.environ.get('EMU') or os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')
 PREFIX = '/@P'
 STAGES = ['cpp', 'cparse', 'gopt', 'codgen', 'popt', 'cas']

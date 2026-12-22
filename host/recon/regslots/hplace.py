@@ -5,7 +5,8 @@ without s_head, without v_lines, without both); per combination the number of fu
 import itertools,subprocess,shutil,os,re
 H=os.path.dirname(os.path.abspath(__file__)); WEGA=os.path.normpath(H+'/../../..')
 W=os.environ.get('RS_WORK',os.path.normpath(WEGA+'/tmp/tmp/regslots'))
-I=os.environ.get('WEGA_ROOT',os.path.normpath(WEGA+'/tmp/wega31_root'))+'/usr/include/s.out.h'
+import sys; sys.path.insert(0,WEGA+'/host/tools'); import paths
+I=paths.WEGA_ROOT+'/usr/include/s.out.h'
 src=open(I).read()
 SOUT={'full':src,
  'nohead':re.sub(r'/\* Complete s.out header.*?(?=/\* Line table)','',src,flags=re.S),

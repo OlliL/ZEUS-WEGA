@@ -8,6 +8,8 @@
 #   REPO         the top of the repository; tmp/ in it (not in git, a directory or a symbolic link) holds the originals and the scratch
 #   WEGA_ROOT    the WEGA 3.1 file tree (ROOT of z8k-emu -r); $WEGA is taken too. macOS: the complete copy on the case-sensitive
 #                volume once host/tools/wegaroot.sh has made it (the checkout lacks getty/GETTY, init/INIT)
+#   ZEUS_ROOT    the ZEUS 3.21 file tree (increment 207; the reference of checkall); macOS: its complete copy on the volume
+#                (host/tools/wegaroot.sh zeus), as WEGA_ROOT
 #   OLDROOT      the tree of the old compilers (make -C host oldroot)
 #   WBIN         the tools of WEGA under the emulator for the PATH of make (host/tools/wbin.sh)
 #   EMU          the emulator
@@ -36,6 +38,10 @@ if [ -z "$WEGA_ROOT" ]; then
 	WEGA_ROOT=${WEGA:-$REPO/tmp/wega31_root}
 	[ "$_pu" != Darwin ] || WEGA_ROOT=`WEGA_ROOT=$WEGA_ROOT sh "$REPO/host/tools/wegaroot.sh"`
 fi
+if [ -z "$ZEUS_ROOT" ]; then
+	ZEUS_ROOT=$REPO/tmp/zeus321_root
+	[ "$_pu" != Darwin ] || ZEUS_ROOT=`ZEUS_ROOT=$ZEUS_ROOT sh "$REPO/host/tools/wegaroot.sh" zeus`
+fi
 [ -n "$OLDROOT" ] || OLDROOT=$REPO/tmp/oldroot
 [ -n "$WBIN" ] || WBIN=$REPO/tmp/wbin
 [ -n "$EMU" ] || EMU=$REPO/host/z8k-emu/z8k-emu
@@ -50,11 +56,11 @@ if [ -z "$CHDMAN" ]; then
 	[ -x "$CHDMAN" ] || CHDMAN=chdman
 fi
 [ -n "$DSKCONV" ] || DSKCONV=dskconv
-export REPO WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV
+export REPO WEGA_ROOT ZEUS_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV
 unset _pu _pm
 case "${PATHS_MODE-}" in
 print)
-	for _n in REPO WEGA_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV; do
+	for _n in REPO WEGA_ROOT ZEUS_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV; do
 		eval "echo $_n=\$$_n"
 	done ;;
 esac

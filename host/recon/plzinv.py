@@ -20,7 +20,7 @@ from sout import SOut  # noqa: E402
 
 FILES = ['bin/as', 'lib/as2', 'lib/asz2', 'lib/as2d', 'lib/asz2d', 'usr/bin/plz', 'usr/bin/plzsys', 'usr/bin/plzcg',
          'usr/bin/uimage', 'usr/lib/plzcg2', 'usr/lib/plzcg2d', 'usr/lib/plzcg3', 'usr/lib/plzcg3d', 'usr/lib/libp.a']
-ZEUS = os.path.join(paths.REPO, 'tmp', 'zeus321_root')
+ZEUS = paths.ZEUS_ROOT
 
 
 def path(f):
