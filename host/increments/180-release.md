@@ -213,6 +213,10 @@ Each step ends with something that works; step 4 is the largest and stops none o
      `WEGA_ROOT`; parser.y by the host yacc: the same y.tab.c as on WEGA; the fault of a specification without %% kept, issue #570;
      the overrun into the environment, issue #412): corpus 20 of 20, also with the sanitizers; in `hbin.sh`: the release 1197 of 1197,
      15 of 15.
+   - Decisions (owner 2026-12-22): "without tmp/" is for release.sh only (checkall and the corpora keep tmp/wega31_root as the
+     oracle); the root of the emulator for the old compilers is made by a pre-stage from src (build/wega/boot: the headers, the
+     libraries, the passes the old drivers run, built by the host tools; WEGA_ROOT of the host tools the same); release.sh builds with
+     the host tools by default, RELEASE_WBIN=1 the way of wbin.sh with the originals; the run on macOS later, by the owner.
    - [ ] pre-stage1: `libc.a`, `slibc.a`, the start-up objects with the C99 cc/scc/cas/ar; then the old compilers (stage1) with the C99 tools, linked with them; from there the stages as now,
      every other tool from `host/`, only `ccvN`, `sccvN`, the old cas and `sldo` under the emulator. The proof: the expected list.
    - [ ] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.

@@ -2,7 +2,16 @@
 # release.sh: the release WEGA 3.1 from the files of git (increment 180; make -C host release).
 #   1. the tools it needs, all missing ones named at once (MAME and its ROMs only warned: the boot test alone needs them)
 #   2. a copy of the files of git (src old host) in build/wega/tree: the working tree is not written
-#   3. make all, make install PREFIX=build/wega/root (OLDROOT build/wega/oldroot, the tools under the emulator build/wega/bin)
+#   3. the tools: the C99 tools of host/ (make -C host all, hbin.sh: build/wega/hbin); the pre-stage: build/wega/boot, the root
+#      of the build made from src by the host tools in a copy of its own (build/wega/boottree): the headers, the libraries and
+#      loose objects as make shipinstall of src/common/lib makes them, yaccpar, and the passes the old compiler drivers run under
+#      the emulator (cpp, cparse, scparse, codgen, scodgen, popt, spopt, gopt, cas, ld, sld, by make shipped of src/common/cmd;
+#      /bin/mv, which they run to move the files of gopt and fpf);
+#      WEGA_ROOT of the host tools and the root of OLDROOT (build/wega/oldroot); under the emulator only the old compilers
+#      (build/wega/bin, wbin.sh). Its second half: with the old compilers of that root, make check stage1 lib stage2 and the
+#      passes and mv in build/wega/boottree, as the release makes them, installed over those of the first half. make check stage1 lib, the libraries of lib installed over those of the pre-stage in
+#      build/wega/boot, make stage2 cmds uts, make install PREFIX=build/wega/root. RELEASE_WBIN=1: instead the tools of WEGA_ROOT
+#      (the originals, tmp/wega31_root) under the emulator, make all as checkall does.
 #   4. the install tree against host/release/expected-wega31.csv (mkexpected.py check): stops on a difference
 #   5. the 14 installation floppies and the start disk (host/floppies, legacy/followup*.py: the layout of the originals), raw,
 #      .cqm, .td0; the raw images against host/release/images-wega31.sha256 (the checksums of the originals): stops on a difference
@@ -12,11 +21,14 @@
 #      wega31-disk1-raw.zip, -chd; wega31-disk2-raw.zip, -chd), the times of the files fixed (SOURCE_DATE_EPOCH, default
 #      600000000), so that two runs give the same ZIP
 # The boot test of the disks in MAME: make -C host release-test (boottest.py; after this).
-# Today with the tools of checkall (the originals of WEGA_ROOT under the emulator); without them: step 4 of 180.
 # The logs: build/wega/make.log, install.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
-# Environment: as paths.sh; MAKEJOBS (default -jNPROC); RELEASE_HOSTTOOLS=1: the C99 tools of host/ (hbin.sh) in front of wbin.sh.
+# Environment: as paths.sh; MAKEJOBS (default -jNPROC); RELEASE_WBIN=1: the tools of WEGA_ROOT under the emulator (no host tools).
 HERE=`cd "\`dirname "$0"\`" && pwd`
 REPO=`cd $HERE/../.. && pwd`
+if [ -z "$RELEASE_WBIN" ]; then
+	WEGA_ROOT=$REPO/build/wega/boot	# made below (3.): nothing of tmp/ is read
+	export WEGA_ROOT
+fi
 . $REPO/host/tools/paths.sh
 NPROC=`nproc 2>/dev/null || sysctl -n hw.ncpu`
 J=${MAKEJOBS:--j$NPROC}
@@ -34,8 +46,8 @@ m=`python3 -c "import sys; sys.path.insert(0, '$REPO/host/floppies'); import mkf
   $m"
 "$CHDMAN" --help > /dev/null 2>&1 || command -v "$CHDMAN" > /dev/null 2>&1 || miss="$miss
   chdman ($CHDMAN; CHDMAN=PATH)"
-[ -d "$WEGA_ROOT/bin" ] || miss="$miss
-  the WEGA root $WEGA_ROOT (still needed: step 4 of increment 180)"
+[ -n "$RELEASE_WBIN" ] && [ ! -d "$WEGA_ROOT/bin" ] && miss="$miss
+  the WEGA root $WEGA_ROOT (RELEASE_WBIN)"
 if [ -n "$miss" ]; then
 	echo "release: missing:$miss" >&2
 	exit 1
@@ -47,28 +59,73 @@ if [ "`uname -s`" = Darwin ] && [ ! -e $REPO/build ]; then
 	mkdir -p $WORK/build && ln -s $WORK/build $REPO/build
 fi
 B=$REPO/build/wega
-rm -rf $B/tree $B/root $B/bin
+rm -rf $B/tree $B/root $B/bin $B/hbin $B/boot $B/boottree $B/oldroot
 mkdir -p $B/tree $B/root
 (cd $REPO && git ls-files -co --exclude-standard -- src old host | tar cf - -T - 2>/dev/null) | (cd $B/tree && tar xf -) || exit 1
 echo "release: the files of git in $B/tree"
 
 # 3. build and install
-sh $REPO/host/tools/oldroot.sh $WEGA_ROOT $B/oldroot || exit 1
-sh $REPO/host/tools/wbin.sh $B/bin $WEGA_ROOT $B/oldroot $EMU || exit 1
-P=$B/bin
-if [ -n "$RELEASE_HOSTTOOLS" ]; then	# step 4 of 180: the C99 tools of host/ in front of the originals
-	rm -rf $B/hbin
+if [ -n "$RELEASE_WBIN" ]; then	# the originals of WEGA_ROOT under the emulator, as checkall
+	sh $REPO/host/tools/oldroot.sh $WEGA_ROOT $B/oldroot || exit 1
+	sh $REPO/host/tools/wbin.sh $B/bin $WEGA_ROOT $B/oldroot $EMU || exit 1
+	RUN=wrun
+	export RUN
+	if (cd $B/tree/src && PATH=$B/bin:$PATH make all OLDROOT=$B/oldroot MAKEARGS="$J") > $B/make.log 2>&1; then :; else
+		echo "release: make all failed, see $B/make.log" >&2
+		exit 1
+	fi
+	P=$B/bin
+else
 	make -C $REPO/host all > $B/hbin.log 2>&1 && sh $HERE/hbin.sh $B/hbin >> $B/hbin.log 2>&1 ||
 		{ echo "release: the host tools, see $B/hbin.log" >&2; exit 1; }
+	sh $REPO/host/tools/wbin.sh $B/bin $WEGA_ROOT $B/oldroot $EMU > /dev/null || exit 1	# the old compilers (OLDROOT made below)
 	P=$B/hbin:$B/bin
-	export WEGA_ROOT	# the files of the system the host tools read (today the original root)
-fi
-RUN=wrun
-[ -n "$RELEASE_HOSTTOOLS" ] && RUN=hrun	# hbin.sh: cpp, lint1 and cp of the host, the rest by wrun
-export RUN
-if (cd $B/tree/src && PATH=$P:$PATH make all OLDROOT=$B/oldroot MAKEARGS="$J") > $B/make.log 2>&1; then :; else
-	echo "release: make all failed, see $B/make.log" >&2
-	exit 1
+	RUN=hrun	# hbin.sh: cpp, lint1, cp and the generators of the host, the rest by wrun
+	export RUN
+	# the pre-stage: build/wega/boot from a copy of its own (its objects must not stand in the tree of the build)
+	mkdir -p $B/boottree $WEGA_ROOT/usr/lib
+	(cd $REPO && git ls-files -co --exclude-standard -- src old | tar cf - -T - 2>/dev/null) | (cd $B/boottree && tar xf -) || exit 1
+	BT=$B/boottree/src/common
+	if (cd $BT/head && make install PREFIX=$WEGA_ROOT) && (cd $B/boottree/src/wega/head && make install PREFIX=$WEGA_ROOT) &&
+	   (cd $BT/lib && PATH=$P:$PATH make shipinstall PREFIX=$WEGA_ROOT MAKEARGS="$J") &&
+	   cp $BT/cmd/yacc/yaccpar $WEGA_ROOT/usr/lib/yaccpar &&
+	   (cd $BT/cmd && PATH=$P:$PATH make shipped PARTS= SUBDIRS="cc/cpp cc/cparse cc/codgen cc/popt cc/gopt cas ld sld" MAKEARGS="$J") &&
+	   (cd $BT/cmd/cc/cpp && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT CC=cc LIBC=/lib/libc.a CRT0MODE=1) &&
+	   (cd $BT/cmd/cc/cparse && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT) &&
+	   (cd $BT/cmd/cc/codgen && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT) &&
+	   (cd $BT/cmd/cc/popt && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT) &&
+	   (cd $BT/cmd/cc/gopt && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT SCC=scc SLD=sld LIBC=/lib/slibc.a CRT0MODE=1) &&
+	   (cd $BT/cmd/cas && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT) &&
+	   (cd $BT/cmd/ld && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT) &&
+	   (cd $BT/cmd/sld && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT SCC=scc LIBC=/lib/slibc.a CRT0MODE=1) &&
+	   (cd $BT/cmd && PATH=$P:$PATH make -f Make.bin.1 mv CCV1=cc LIBC_V6=/lib/libc.a OLDV7= CRT0MODE=1 CFLAGS="-O -DSHIPPED") &&
+	   mkdir -p $WEGA_ROOT/bin && cp $BT/cmd/mv $WEGA_ROOT/bin/mv; then :; else
+		echo "release: the pre-stage failed, see $B/boot.log" >&2
+		exit 1
+	fi > $B/boot.log 2>&1
+	sh $REPO/host/tools/oldroot.sh $WEGA_ROOT $B/oldroot || exit 1
+	# the second half of the pre-stage: the passes of the first half are not those of WEGA (gopt and cas of make shipped
+	# behave as the originals only where these do not read what their frame holds), so the old compilers, made with them,
+	# make in build/wega/boottree the libraries and the passes as the release does; they replace those of the first half
+	PS="cc/cpp cc/cparse cc/codgen cc/popt cc/gopt cas ld sld"
+	if (cd $B/boottree/src && PATH=$P:$PATH make check stage1 lib OLDROOT=$B/oldroot MAKEARGS="$J") &&
+	   (cd $BT/lib && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT) &&
+	   (cd $B/boottree/src && PATH=$P:$PATH make stage2 OLDROOT=$B/oldroot MAKEARGS="$J") &&
+	   (for d in $PS; do (cd $BT/cmd/$d && PATH=$P:$PATH make clean && PATH=$P:$PATH make MAKEARGS="$J" &&
+	        PATH=$P:$PATH make install PREFIX=$WEGA_ROOT) || exit 1; done) &&
+	   (cd $BT/cmd && rm -f mv mv.o crt0-mv.o crt0-mv.s && PATH=$P:$PATH make -f Make.bin.1 mv) &&
+	   cp $BT/cmd/mv $WEGA_ROOT/bin/mv; then :; else
+		echo "release: the pre-stage (second half) failed, see $B/boot.log" >&2
+		exit 1
+	fi >> $B/boot.log 2>&1
+	echo "release: the pre-stage in $WEGA_ROOT"
+	# the build: the old compilers, the libraries (then over those of the pre-stage), the rest
+	if (cd $B/tree/src && PATH=$P:$PATH make check stage1 lib OLDROOT=$B/oldroot MAKEARGS="$J") > $B/make.log 2>&1 &&
+	   (cd $B/tree/src/common/lib && PATH=$P:$PATH make install PREFIX=$WEGA_ROOT) >> $B/make.log 2>&1 &&
+	   (cd $B/tree/src && PATH=$P:$PATH make stage2 cmds uts OLDROOT=$B/oldroot MAKEARGS="$J") >> $B/make.log 2>&1; then :; else
+		echo "release: make failed, see $B/make.log" >&2
+		exit 1
+	fi
 fi
 if (cd $B/tree/src && PATH=$P:$PATH make install PREFIX=$B/root MAKEARGS="$J") > $B/install.log 2>&1; then :; else
 	echo "release: make install failed, see $B/install.log" >&2
