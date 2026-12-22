@@ -47,8 +47,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 195 | [WEGA 3.1 complete: the squashed merge, the tag `v3.1-wega`, the quirks as issues](195-wega31-tag.md) | done 2026-12-22 |
 | 200 | [ZEUS 3.21: the start, and the plan of its increments](200-zeus-321.md) | open (next) |
 | 205 | [The tool chain of WEGA 3.1 as an old version (vw)](205-wega31-toolchain-old.md) | done 2026-12-22 |
-| 207 | [The frame for two systems: WEGA 3.1 and ZEUS 3.21 side by side](207-two-systems-frame.md) | open (active) |
-| 210 | [ZEUS 3.21: the compiler and all libraries](210-zeus-compiler-libs.md) | open (after 207) |
+| 207 | [The frame for two systems: WEGA 3.1 and ZEUS 3.21 side by side](207-two-systems-frame.md) | done 2026-12-22 |
+| 210 | [ZEUS 3.21: the compiler and all libraries](210-zeus-compiler-libs.md) | open (active) |
 | 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | open (after 210) |
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | open (after 220) |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | open (after 230; cut when begun) |

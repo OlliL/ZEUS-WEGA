@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 207). Planned 2026-12-22 (increment 200, stage 1 of the owner).
+open (active). Planned 2026-12-22 (increment 200, stage 1 of the owner).
 
 ## Goal
 
