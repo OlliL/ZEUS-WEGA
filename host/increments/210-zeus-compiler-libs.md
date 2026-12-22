@@ -38,9 +38,9 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    Done 2026-12-22: the 62 headers that differ only in comments take ZEUS's text in `src/common/head`; the 19
    that differ in content: WEGA's to `src/wega/head`, ZEUS's to `src/zeus/head` (an installed header cannot carry an #ifdef and be
    byte-identical). Owner 2026-12-22: ZEUS leads, the WEGA binaries need no byte identity: only where the systems really differ
-   does WEGA keep its own (sgtty.h: SHOWFD of the floppy driver; termio.h: the speeds of the tty driver; the 12 kernel headers until
+   does WEGA keep its own (sgtty.h: SHOWFD of the floppy driver; the 12 kernel headers until
    250; curses.h until the libcurses is ZEUS's, step 4); stdio.h, segio.h (WEGA's ended in a comment: CHANGELOG), signal.h,
-   ssignal.h and sys/signal.h are ZEUS's for both, in `src/common/head`. The 11 only ZEUS has to `src/zeus/head`, `sys/pk.p` (only WEGA) to `src/wega/head`; the .contents files of
+   ssignal.h, termio.h (EXTA 016 and EXTB: 19200 for both in WEGA's siospeed; SSPEED unused) and sys/signal.h are ZEUS's for both, in `src/common/head`. The 11 only ZEUS has to `src/zeus/head`, `sys/pk.p` (only WEGA) to `src/wega/head`; the .contents files of
    usr/include are the frame (270). lint builds the layouts of its libraries from WEGA's header where there is one
    (`HEADW`); mklayout.py reads WEGA's kernel headers from `src/wega/head` first. From here on WEGA is not compared byte by byte:
    checkall installs it, checks the files COVERAGE.md expects and runs its corpora; `release.sh` (the list of WEGA 3.1) belongs

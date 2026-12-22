@@ -8,6 +8,7 @@ One entry per release, seen from the release before it. Each program in short fo
 
 - **libc** `tzset` (ZEUS only): without TZ the zone, its names and the daylight flag come from `ftime` (the kernel); WEGA 3.1 took EST, EDT and 5 hours, and WEGA still does.
 - **libc**, **include** `stdio.h`: stdio takes 40 open files (`_NFILE`); WEGA 3.1 took 20.
+- **include** `termio.h`: `EXTB`; `EXTA` is 016 (on the P8000 both 19200 baud as before).
 - **libc** `sys_errlist`: three messages more: "Deadlock imminent", "No such segment", "Profiling failed".
 
 ### Fixed Bugs

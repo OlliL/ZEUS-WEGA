@@ -40,8 +40,7 @@ the WEGA kernel needs no byte identity: it is built from the common `sys` and it
   `lpr.c`), as WEGA does for sysgen; the ICP drivers in `usr/sys/icp/zpd` (acu, apt, bs3, bsc, ilp, itty, oly, sna, icp.o, ...).
 - WEGA's kernel (`src/wega/uts`): `sys` (LIB1, 29 files), `dev` (LIB2 and drivers), `conf`, `h`.
 - The kernel headers of both systems (`src/wega/head/sys`, `src/zeus/head/sys`, increment 210): buf.h, conf.h, file.h, ioctl.h,
-  mmu.h, param.h, proc.h, state.h, sysparm.h, systm.h, tty.h, user.h differ in content; `sgtty.h` (SHOWFD of WEGA's floppy driver)
-  and `termio.h` (the speeds of the tty driver) belong to the kernel interface too.
+  mmu.h, param.h, proc.h, state.h, sysparm.h, systm.h, tty.h, user.h differ in content; `sgtty.h` (SHOWFD of WEGA's floppy driver) belongs to the kernel interface too (termio.h is common, 210).
 - uname (207): the emulator answers with the utsname of the WEGA kernel; the kernel /zeus holds "SYS 8000", "ZEUS", "SYS III",
   "3.21" at 10 bytes from each other: what ZEUS's uname gives is known only with its source (here) or a run on the machine.
 - The emulator speaks the system calls of the WEGA kernel; ZEUS's new ones (64 ulimit, 67 syscon, ftime's zone) as `sys` shows them.
@@ -51,8 +50,8 @@ the WEGA kernel needs no byte identity: it is built from the common `sys` and it
 1. [ ] `sys` (LIB1) of ZEUS from WEGA's `sys` and the binary, in `src/common/uts/sys`, byte-identical with ZEUS's LIB1.
 2. [ ] The kernel headers of ZEUS to `src/common/head/sys` (and `src/common/uts/h`); what stays per system, with its reason.
 3. [ ] `dev`, `conf`, `fpe`, `icp` of ZEUS in `src/zeus/uts`; `/zeus` and `usr/sys` byte-identical; uname.
-4. [ ] WEGA's `dev` and `conf` on the common `sys` and headers; the WEGA kernel boots in MAME, the corpora of WEGA pass; sgtty.h and
-   termio.h common where the drivers allow it.
+4. [ ] WEGA's `dev` and `conf` on the common `sys` and headers; the WEGA kernel boots in MAME, the corpora of WEGA pass; sgtty.h common
+   where the drivers allow it.
 5. [ ] The emulator: the system calls and ftime of ZEUS (as `sys` shows them); ZEUS in MAME as far as it goes.
 
 ## Decisions
