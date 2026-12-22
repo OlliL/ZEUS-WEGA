@@ -39,6 +39,11 @@ eaterrors(r_errorc, r_errorv)
 		break;
 	unquote(inbuffer);
 	wordvbuild(inbuffer, &wordc, &wordv);
+#ifdef SHIPPED
+	/* a line without words: wordv has no words for the classes to look at (issue #592) */
+	if (wordc == 0)
+		continue;
+#endif
 	/*
 	 *	for convience, convert wordv to be 1 based, instead
 	 *	of 0 based.

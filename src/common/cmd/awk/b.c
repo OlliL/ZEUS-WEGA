@@ -63,6 +63,11 @@ node *p;
 {
 	switch(type(p)) {
 		LEAF
+#ifdef SHIPPED
+			/* point, foll and setvec hold MAXLIN leaves, the last one is FINAL (issue #591) */
+			if (line >= MAXLIN-1)
+				error(FATAL, "regular expression too long\n");
+#endif
 			left(p) = (node *) line;
 			point[line++] = p;
 			break;

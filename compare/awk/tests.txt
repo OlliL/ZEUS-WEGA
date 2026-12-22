@@ -264,6 +264,7 @@ step: awk -f p46 t.in
 
 == x-re-bad
 # the errors of the regular expressions
+# p08 (300 leaves) overruns point, foll and setvec of the original, which then prints every line (issue #591)
 -- t.in
 alpha 3 4.5 x
 beta -7 0 y
@@ -314,6 +315,7 @@ step: awk -f p10 t.in
 step: awk -f p11 t.in
 step: awk -f p12 t.in
 step: awk -f p13 t.in
+fixed: output 'step 8 awk: exit=0\nalpha 3 4.5 x\nbeta -7 0 y\ngamma 12 1e3 z\n\ndelta 0 abc alpha\na.b+c (x) [y] $5\n' 'step 8 awk: exit=2\n-- stderr\nawk: regular expression too long\n\n'
 
 == x-arith
 # arith, incrdecr, assign, uminus, relop, boolop of every kind of value
