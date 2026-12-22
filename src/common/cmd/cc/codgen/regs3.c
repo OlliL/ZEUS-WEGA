@@ -4,7 +4,6 @@
 #include "mfile3"
 
 extern void memname();
-extern void tmpdump();
 extern struct tmpent tmptab[];
 static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
 char *regerr = "regfile: case %s can't free %s";	/* ZEUS 3.21 (the name is a guess) */
@@ -206,19 +205,6 @@ tmpcleanup()
 				break;
 			}
 		}
-	}
-}
-
-void
-tmpdump()
-{
-	register int i;
-
-	printf("\tTEMP\tREFREM\tOFST/REG\n");
-	for (i = 0; tmptab[i].off >= 0; ) {
-		printf("\t%d\t%d\t%d\n", tmptab[i].off, tmptab[i].done, tmptab[i].reg);
-		if (++i >= 0x4f)
-			break;
 	}
 }
 

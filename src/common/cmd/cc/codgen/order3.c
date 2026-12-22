@@ -6,7 +6,6 @@
 extern int argfreg;
 extern struct arg argl[];
 extern int crslab;
-extern void mkrall();
 extern int nargs;
 extern int ordflag;
 static char sccsid[] = "@(#)order3.c\t1.2  8/28/84 - Zilog Inc";
@@ -187,28 +186,6 @@ sucomp(p)
 		}
 	}
 }
-
-/* make sure the use of p gets done with register r: simulates offstar */
-void
-mkrall( p, r ) register NODE *p; register int r; {
-	/* insure that the use of p gets done with register r; in effect, */
-	/* simulate offstar */
-	if( p->in.op == FLD ){
-		p->in.left->in.rall = p->in.rall;
-		p = p->in.left;
-		}
-	if( p->in.op != UNARY MUL ) return;  /* no more to do */
-	p = p->in.left;
-	if( p->in.op == UNARY MUL ){
-		p->in.rall = r;
-		p = p->in.left;
-		}
-	if( p->in.op == PLUS && p->in.right->in.op == ICON ){
-		p->in.rall = r;
-		p = p->in.left;
-		}
-	rallo( p, r );
-	}
 
 /* register preferences for the subtrees */
 void

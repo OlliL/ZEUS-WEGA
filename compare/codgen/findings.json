@@ -232,7 +232,7 @@
   "mkhash": {
    "file": "rdr3.c",
    "status": "open",
-   "note": "open: ZEUS loads symtab again into r3 for fpsym1 (r2 busy), here into r2; tried: symtab0 = symtab as a statement, &symtab[1], symtab0 + 1; the ZEUS cparse and codgen give the same code as ours",
+   "note": "open: ZEUS loads symtab again into r3 for fpsym1 only; `symtab0 = symtab = getmem()` gives r2 in every statement, symtab and symtab0 set one after the other r3 in every statement (r2 stays busy); the ZEUS cparse and codgen give the same code as ours",
    "symptoms": [
     "S-REG-SCRATCH"
    ],
@@ -433,7 +433,7 @@
   "acon": {
    "file": "local3.c",
    "status": "open",
-   "note": "open: the test `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: `c == ascii[...]`, the second term in parentheses, c set as a statement before the if (the first compare then takes c from the frame)",
+   "note": "open: the second term of `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: negated, *(ascii + n), an if chain, repeated printf, comma, a block local c",
    "symptoms": [
     "S-REG-SCRATCH"
    ],
@@ -710,9 +710,10 @@
   "allo": {
    "file": "allo3.c",
    "status": "open",
-   "note": "open: one frame word more here, the code equal; ZEUS 3.21: TEMPWORDS divides the size of a structure with sign (PARMWORDS as before); p and q register parameters",
+   "note": "cls declared in the block of each of the two loops (one frame word less than a local of the function); ZEUS 3.21: TEMPWORDS divides the size of a structure with sign (PARMWORDS as before); p and q register parameters",
    "symptoms": [
-    "S-FRAME-SIZE"
+    "S-FRAME-SIZE",
+    "S-REG-VARS"
    ],
    "orig": "0x6878",
    "size_orig": 854
@@ -975,7 +976,7 @@
   "argsize": {
    "file": "comm3.c",
    "status": "open",
-   "note": "open: the frame of the original is 2 bytes smaller and the value of `t = u = szty(...)` goes through r3 (`ld r3,r2 ... ld r2,r3`); `return t = u = ...` and the WEGA form give the same 33 instructions. ZEUS 3.21: a NAME of a union is passed by its size too",
+   "note": "open: `ld 4(r15),r2; ld r3,r2; ld 2(r15),r2; ld r2,r3` for the value; with one local t the frame is right (8) and the store to 4(r15) and the copy are missing, with two (t = u = ...) the frame has a word too many; other types, block locals, comma, separate statements change nothing. ZEUS 3.21: a NAME of a union is passed by its size too",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-REG-SCRATCH"
@@ -1423,28 +1424,17 @@
    "orig": "0x0260",
    "size_orig": 1248
   },
-  "mkrall": {
-   "file": "order3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
   "reclaim": {
    "file": "allo3.c",
    "status": "open",
-   "note": "open: `(p->in.rall & NOPREF) | want` in r3 in the original, r2 here; ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame; the loop over respref with `if (cookie & r->cform)` (not continue)",
+   "note": "the body stands inside `case REG:` of the switch (its value stays busy in r2, `(p->in.rall & NOPREF) | want` in r3) and the function ends with an explicit `return;` (popt moves the block of done: behind the dispatch only when it ends with a jump); ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame",
    "symptoms": [
     "S-REG-SCRATCH",
+    "S-POPT-MOVE",
     "S-FRAME-ORDER"
    ],
    "orig": "0x7014",
    "size_orig": 738
-  },
-  "pairmate": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
   },
   "rsbuild": {
    "file": "regallo3.c",
@@ -1453,66 +1443,6 @@
    "symptoms": [],
    "orig": "0x7342",
    "size_orig": 174
-  },
-  "rsdump": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "rcount_reset": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "nullsyms": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "rspush": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "rsmerge": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "rsmatch": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "rsrelall": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "rsrestart": {
-   "file": "regallo3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "syserr": {
-   "file": "comm3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
-  },
-  "tmpdump": {
-   "file": "regs3.c",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
   },
   "rfind": {
    "file": "regs3.c",
@@ -1523,12 +1453,6 @@
    ],
    "orig": "0x92ee",
    "size_orig": 48
-  },
-  "freopen": {
-   "file": "?",
-   "status": "gone?",
-   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
-   "symptoms": []
   },
   "rdline": {
    "orig": "0x0740",
@@ -1595,10 +1519,9 @@
    "size_orig": 594,
    "file": "local3.c",
    "status": "open",
-   "note": "open: the block `k = 1` stands behind the jump of the first arm of the ?: of rclass in ZEUS (codemove), behind `clr k` here; `if (cls != RCPAIR) k = 0; else k = 1;` gives the jump sense. ZEUS 3.21: the parameters of the entry fi of ftab (-F); `first = 0` behind the if overwrites ftab[fi].a (the original's code); a structure of up to 4 bytes is passed in a register: `(cls = LONG, cls)` in both arms of the inner ?: stores cls and reads it back as the original",
+   "note": "ZEUS 3.21: the parameters of the entry fi of ftab (-F); `first = 0` behind the if overwrites ftab[fi].a (the original's code); a structure of up to 4 bytes is passed in a register, as nested ifs with three calls of rclass: popt merges the calls and that puts `k = 1` behind the first of them",
    "symptoms": [
     "S-POPT-MOVE",
-    "S-ODD-FORM",
     "S-QUIRK"
    ]
   },
@@ -1677,7 +1600,7 @@
    "orig": "0x5a90",
    "size_orig": 388,
    "status": "open",
-   "note": "open: the dispatch of the switch (`add r4,r4; neg r4; jp @r2`) stands behind the float arm in the original (codemove), behind `jr ne` here; the goto skeleton of WEGA with the cases c2, c1, c4 in this order; `default: goto def` changes nothing",
+   "note": "open: the dispatch of the switch (`add r4,r4; neg r4; jp @r2`) stands behind the float arm in the original, behind `jr ne` here. By popt's loop inversion the switch head stood early and a `jp` to it in front of `def:`; about 60 arrangements tried (cases inline or outside, repeated ends, stop inside the switch): none",
    "symptoms": [
     "S-POPT-MOVE"
    ]

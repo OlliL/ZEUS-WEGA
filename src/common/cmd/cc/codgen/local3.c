@@ -96,8 +96,6 @@ tsuffix(t)
 	}
 }
 
-char fldd[] = "fldd";
-char flds[] = "flds";
 
 /* the end of the text of a function */
 void
@@ -305,6 +303,9 @@ regsave(a, sz, b, w, tot)
 	}
 }
 
+char fldd[] = "fldd";
+char flds[] = "flds";
+
 /* the registers that arrive as arguments but live in the frame go to their place */
 static void
 regargs(tot)
@@ -328,18 +329,28 @@ regargs(tot)
 		s = parmtab[i].sym;
 		reg = parmtab[i].reg;
 		/* ZEUS 3.21: a structure of up to 4 bytes comes in a register (a pair for 4) */
-		cls = rclass(s->stype != STRTY && s->stype != UNIONTY || s->ssize / SZCHAR > 4 ? s->stype :
-			(s->ssize / SZCHAR == 4 ? (cls = LONG, cls) : (cls = INT, cls)), reg);
+		if (s->stype == STRTY || s->stype == UNIONTY) {
+			if (s->ssize / SZCHAR > 4)
+				cls = rclass(s->stype, reg);
+			else {
+				if (s->ssize / SZCHAR == 4)
+					cls = LONG;
+				else
+					cls = INT;
+				cls = rclass(cls, reg);
+			}
+		} else
+			cls = rclass(s->stype, reg);
 		n = rfind(reg, cls);
 		if ((!n || n->sym != s) && cls < RCFLOAT) {
 			int k;
 
 			if (lo > reg)
 				lo = reg;
-			if (cls != RCPAIR)
-				k = 0;
-			else
+			if (cls == RCPAIR)
 				k = 1;
+			else
+				k = 0;
 			if (hi < reg + k)
 				hi = reg + k;
 			if (s->soffset / SZCHAR < (unsigned long)(unsigned)t) {

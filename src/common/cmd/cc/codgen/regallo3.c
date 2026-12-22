@@ -4,21 +4,14 @@
 #include "mfile3"
 
 extern struct rs *newnode();
-extern void nullsyms();
 extern struct rs pool[];
-extern void rcount_reset();
 extern int rsdepth;
-extern void rsdump();
 extern struct rs *rsexcl;
 extern int rsflag1;
 extern int rsflag2;
 extern void rsinsert();
-extern void rsmerge();
 extern struct rs *rspool;
-extern void rspush();
-extern void rsrelall();
 extern void rsrelease();
-extern void rsrestart();
 extern struct rssave rsstk[];
 extern int rstab1[];
 extern int rstab2[];
@@ -34,18 +27,6 @@ static char rcname[][8] = {
 #define D2PN(t)	(!((t)->sym && (t)->sym->sclass == PARAM && (t)->reg >= 4))	/* v0, vc: not the words of a parameter in r4..r7 (gopt testbit) */
 
 #define D2LPN(t)	1
-
-/* the other register of a pair */
-int
-pairmate(r)
-	register int r;
-{
-	if (r & 1)
-		r--;
-	else
-		r++;
-	return r;
-}
 
 void
 rsinit()
@@ -113,28 +94,6 @@ rsbuild()
 }
 
 /* debug: print a list of register nodes */
-
-void
-rsdump(l)
-	register struct rs *l;
-{
-	register struct rs *n;
-
-	printf("//\n//   Reg No.\tType\tSymbol\tusecount\toffset\taddr\tdtype\n");
-	for (n = l; n; n = n->next) {
-		printf("//\t%d", n->reg);
-		printf("\t%s", rcname[n->cls - 1]);
-		printf("\t%s", ascii + n->sym->nameoff);
-		printf("\t%d", n->busy);
-		printf("\t\t%ld", n->off);
-		printf("\t%d", n->flags >> 15 & 1);
-		if (n->kind == RKVAR)
-			printf("\tDNULL");
-		else if (n->kind == RKTEMP)
-			printf("\tDETMP");
-		putchar('\n');
-	}
-}
 
 /*
  * Split the node n into two nodes of class k: a long node into two words, a word node into two bytes,
@@ -243,12 +202,6 @@ rsinsert(n, mode)
 		b->next = n;
 		n->next = a;
 	}
-}
-
-void
-rcount_reset()
-{
-	/* the original has this empty function at 0x778e and nobody calls it; p2compile() clears nrecur */
 }
 
 /* does register reg of class cls overlap the register of the node n? */
@@ -721,25 +674,6 @@ rsreturn(cls, reg)
 	}
 }
 
-/* the registers in use no longer hold symbols */
-void
-nullsyms(mode)
-	int mode;
-{
-	register struct rs *n;
-
-	for (n = rsuse; n; n = n->next) {
-		switch (mode) {
-		case 1:
-			if (n->cls <= RCFLOAT)
-				n->sym = 0;
-			break;
-		default:
-			cerror("nullist: illegal case");
-		}
-	}
-}
-
 /*
  * Free the nodes of rsuse that flag selects: 1 the variables of the classes up to 4 that are not
  * register variables (kind 6), 2 the nodes of the classes above 4, 3 all of them.
@@ -772,141 +706,6 @@ ret:
 	}
 }
 
-/* save rsuse (with a mark) and start with an empty list; never called */
-void
-rspush(mark)
-	int mark;
-{
-	register int spare;
-
-	if (rsdepth < 3) {
-		rsstk[rsdepth].list = rsuse;
-		rsstk[rsdepth].mark = mark;
-		rsdepth++;
-		rsuse = 0;
-	}
-}
-
-/* put the nodes of a saved list back: those that overlap one of rsuse or rsexcl replace or are dropped */
-void
-rsmerge(hp)
-	struct rs **hp;
-{
-	register struct rs *q, *p, *prev, *n;
-	char gone1, gone2, drop1, drop2;
-
-	if (rsuse == 0) {
-		rsuse = *hp;
-		rsexcl = 0;
-		return;
-	}
-	gone1 = gone2 = 0;
-	for (prev = n = *hp; n; ) {
-		drop1 = drop2 = 0;
-		q = p = rsexcl;
-		while (p) {
-			if (roverlap(p->cls, p->reg, n)) {
-				gone1 = 1;
-				if (p->cls < n->cls) {
-					drop1 = 0;
-					if (q == p)
-						q = rsexcl = p->next;
-					else
-						q->next = p->next;
-					p->next = rspool;
-					rspool = p;
-					p = q;
-					if (q == rsexcl)
-						continue;
-				} else
-					drop1 = 1;
-			}
-			q = p;
-			p = p->next;
-		}
-		if (!drop1) {
-			q = p = rsuse;
-			while (p) {
-				if (roverlap(p->cls, p->reg, n)) {
-					gone2 = 1;
-					if (p->cls < n->cls) {
-						drop2 = 0;
-						if (q == p)
-							q = rsuse = p->next;
-						else
-							q->next = p->next;
-						p->next = rspool;
-						rspool = p;
-					} else {
-						drop2 = 1;
-						if (q == p)
-							q = rsuse = p->next;
-						else
-							q->next = p->next;
-						p->next = rsexcl;
-						rsexcl = p;
-					}
-					p = q;
-					if (q == rsuse)
-						continue;
-				}
-				q = p;
-				p = p->next;
-			}
-		}
-		if (gone2 || gone1) {
-			if (!drop1 && !drop2) {
-				if (prev == n)
-					prev = *hp = prev->next;
-				else
-					prev->next = n->next;
-				n->next = rsexcl;
-				rsexcl = n;
-			} else {
-				if (prev == n)
-					prev = *hp = prev->next;
-				else
-					prev->next = n->next;
-				n->next = rspool;
-				rspool = n;
-			}
-		} else {
-			if (prev == n)
-				prev = *hp = prev->next;
-			else
-				prev->next = n->next;
-			n->next = rsuse;
-			rsuse = n;
-		}
-		n = prev;
-		if (prev != *hp)
-			n = n->next;
-	}
-}
-
-/* merge the saved lists whose marks are all in rstab1; 0 when one is missing; never called */
-int
-rsmatch()
-{
-	register int i;
-	register int j;
-
-	if (rsflag2 <= 0)
-		return 0;
-	for (i = rsflag2; i > 0; i--) {
-		for (j = 0; j < rsdepth; j++)
-			if (rsstk[j].mark == rstab1[i - 1])
-				goto next;
-		return 0;
-	next:	;
-	}
-	for (i = rsflag2; i > 0; i--)
-		for (j = 0; j < rsdepth; j++)
-			if (rsstk[j].mark == rstab1[i - 1])
-				rsmerge(&rsstk[j].list);
-	return 1;
-}
-
 /* give the nodes of a list back to the pool */
 void
 rsrelease(l)
@@ -923,33 +722,3 @@ rsrelease(l)
 	rspool = l;
 }
 
-/* give back the saved lists named in rstab2 (the loop runs only for a negative count: dead code); never called */
-void
-rsrelall()
-{
-	register int i;
-	register int j;
-
-	for (i = rsflag1; i < 0; i--)
-		for (j = 0; j < rsdepth; j++)
-			if (rsstk[j].mark == rstab2[i])
-				rsrelease(rsstk[j].list);
-}
-
-/* take the registers of rsuse again on a fresh free list; never called */
-void
-rsrestart()
-{
-	register struct rs *l;
-	register struct rs *n;
-	register struct rs *last;
-
-	rsbuild();
-	if (rsuse == 0)
-		return;
-	l = rsuse;
-	rsuse = 0;
-	for (last = n = l; n; last = n, n = n->next)
-		getreg(n->cls, n->reg, 0x2000, 0);	/* (any flag but RJAM: none from the used list) */
-	rsrelease(l);
-}

@@ -3,7 +3,7 @@
  * rdr 2.5); included by their headers mfile2.h and mfile3. A guess at a shared header (the name too): the two have the
  * same symbol and the same ascii table size; neither binary has an SCCS line of it. See host/KNOWLEDGE.md.
  */
-#define MAXASCII	0x1194	/* the ascii table (the names of the symbols) */
+#define MAXASCII	0x1964	/* the ascii table (the names of the symbols) */
 
 #define SYMSZ	22	/* the size of a symbol in the symbol table file */
 

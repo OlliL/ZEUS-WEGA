@@ -76,7 +76,6 @@ allo(p, q)
 	register int need, k, k0;
 	register int b;
 	register struct rs *s;
-	int cls;
 
 	need = q->needs;
 	b = need;
@@ -93,6 +92,8 @@ allo(p, q)
 	}
 	k0 = k;
 	while (b & NACOUNT) {				/* the registers stay busy only for the code of the entry */
+		int cls;
+
 		if (((b & NAMASK) && szty(p->in.type) == 2) || (p->in.op == STASG && p->stn.stsize == 4) ||
 		    (dope[p->in.op] & DIVFLG))
 			cls = RCPAIR;
@@ -114,6 +115,8 @@ allo(p, q)
 	}
 	k0 = k;
 	while (b & NBCOUNT) {
+		int cls;
+
 		cls = rclass(p->in.type, resc[k0].tn.rval);
 		b -= NBREG;
 		k0--;
@@ -468,7 +471,53 @@ found:
 	c->in.op = FREE;
 	switch (p->in.op) {
 	case REG:
-		goto isreg;
+		if (!rtyflg) {
+			if (p->in.type == SHORT)
+				p->in.type = INT;
+			else if (p->in.type == USHORT)
+				p->in.type = UNSIGNED;
+		}
+		if (rw & RESC) {			/* the second register of a long result */
+			want = p->tn.rval;
+			want++;
+			if (!(p->in.rall & MUSTDO))
+				p->in.rall = (p->in.rall & NOPREF) | want;
+			rfree(p->tn.rval, p->in.type);
+			if (getreg(RCWORD, want, RJAM, p->in.sname) != want)
+				cerror("reclaim: cannot find register free");
+			p->tn.rval = want;
+			if (p->in.type == LONG)
+				p->in.type = INT;
+			else if (p->in.type == ULONG)
+				;
+			p->in.type = UNSIGNED;		/* sic: also after the LONG case (the original jumps to this store) */
+			if (p->in.rall & MUSTDO)
+				want = p->in.rall & ~MUSTDO;
+		} else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
+			if (p->in.type == LONG || p->in.type == ULONG) {
+				rfree(p->tn.rval, p->in.type);
+				if (getreg(RCPAIR, R4, RJAM, 0) != R4)
+					cerror("reclaim: cannot find register free");
+				p->tn.rval = R4;
+				if (!(p->in.rall & MUSTDO))
+					p->in.rall = (p->in.rall & NOPREF) | R4;
+			}
+		}
+		if (!(p->in.rall & MUSTDO))
+			goto done;
+		if (!(rw & RESC)) {
+			want = p->in.rall & ~MUSTDO;
+			if (want & NOPREF)
+				goto done;
+		}
+		if (want == p->tn.rval)
+			goto done;
+		rfree(p->tn.rval, p->in.type);
+		if (getreg(rclass(p->in.type, want), want, RJAM, p->in.sname) != want)
+			cerror("reclaim dest reg not free");
+		rmove(want, p->tn.rval, p->in.type);
+		p->tn.rval = want;
+		break;
 	case OREG:
 		break;
 	}
@@ -476,52 +525,4 @@ done:
 	tmpcleanup();
 	rfreeall(0);
 	return;
-isreg:
-	if (!rtyflg) {
-		if (p->in.type == SHORT)
-			p->in.type = INT;
-		else if (p->in.type == USHORT)
-			p->in.type = UNSIGNED;
-	}
-	if (rw & RESC) {			/* the second register of a long result */
-		want = p->tn.rval;
-		want++;
-		if (!(p->in.rall & MUSTDO))
-			p->in.rall = (p->in.rall & NOPREF) | want;
-		rfree(p->tn.rval, p->in.type);
-		if (getreg(RCWORD, want, RJAM, p->in.sname) != want)
-			cerror("reclaim: cannot find register free");
-		p->tn.rval = want;
-		if (p->in.type == LONG)
-			p->in.type = INT;
-		else if (p->in.type == ULONG)
-			;
-		p->in.type = UNSIGNED;		/* sic: also after the LONG case (the original jumps to this store) */
-		if (p->in.rall & MUSTDO)
-			want = p->in.rall & ~MUSTDO;
-	} else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
-		if (p->in.type == LONG || p->in.type == ULONG) {
-			rfree(p->tn.rval, p->in.type);
-			if (getreg(RCPAIR, R4, RJAM, 0) != R4)
-				cerror("reclaim: cannot find register free");
-			p->tn.rval = R4;
-			if (!(p->in.rall & MUSTDO))
-				p->in.rall = (p->in.rall & NOPREF) | R4;
-		}
-	}
-	if (!(p->in.rall & MUSTDO))
-		goto done;
-	if (!(rw & RESC)) {
-		want = p->in.rall & ~MUSTDO;
-		if (want & NOPREF)
-			goto done;
-	}
-	if (want == p->tn.rval)
-		goto done;
-	rfree(p->tn.rval, p->in.type);
-	if (getreg(rclass(p->in.type, want), want, RJAM, p->in.sname) != want)
-		cerror("reclaim dest reg not free");
-	rmove(want, p->tn.rval, p->in.type);
-	p->tn.rval = want;
-	goto done;
 }
