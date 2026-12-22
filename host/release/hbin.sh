@@ -11,6 +11,11 @@ for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas ar/ar binutils/ranlib binutils
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
 	ln -sf $H/$t "$1/"
 done
+# vw (increment 205, the tool chain of WEGA 3.1 as an old version): the names of src/common, the same host ports (they are
+# ports of WEGA 3.1's cc, scc, cas, ld, sld)
+for t in cc/cc:ccvw cc/scc:sccvw cas/cas:casvw ld/ld:ldvw ld/sld:sldvw; do
+	ln -sf $H/${t%%:*} "$1/${t#*:}"
+done
 # the PLZ tools: the driver plz and uimage of plzdriver/, the assembler and PLZ/SYS of the submodule PLZ under the names of WEGA
 for t in plzdriver/plz:plz plzdriver/uimage:uimage PLZ/z8000/plzasm/plzasmz8000:as PLZ/sys/plzsys:plzsys PLZ/z8000/plzcg/plzcgz8000:plzcg; do
 	[ -x $H/${t%%:*} ] || { echo "hbin.sh: $H/${t%%:*} is missing (make -C host all)" >&2; exit 1; }

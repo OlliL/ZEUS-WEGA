@@ -10,8 +10,8 @@
 SHELL = /bin/sh
 
 CC = ccv0z
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS =
 PREFIX = /
 STRIP = strip

@@ -13,7 +13,7 @@ SHELL = /bin/sh
 
 CC = ccv1
 SCC = sccv1
-CAS = cas
+CAS = casvw
 AS = as
 PREFIX = /
 CFLAGS = -O $(SHIP)

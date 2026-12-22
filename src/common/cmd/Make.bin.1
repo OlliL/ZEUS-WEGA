@@ -73,7 +73,7 @@ cmp.o: cmp.c
 	$(CCVM) $(CFLAGS) -c cmp.c
 
 cmp: crt0-cmp.o cmp.o
-	$(LD) -e start -o $@ crt0-cmp.o cmp.o -lc
+	$(LD) -e start -o $@ crt0-cmp.o cmp.o $(LIBC)
 
 chmod.o: chmod.c
 	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c chmod.c
@@ -189,7 +189,7 @@ du.o: du.c
 	$(CCVM) $(CFLAGS) -c du.c
 
 du: crt0-du.o du.o
-	$(LD) -e start -o $@ crt0-du.o du.o -lc
+	$(LD) -e start -o $@ crt0-du.o du.o $(LIBC)
 
 env.o: env.c
 	$(CCV0) $(CFLAGS) $(OLDV7) -c env.c

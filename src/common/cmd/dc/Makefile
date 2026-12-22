@@ -10,8 +10,8 @@ SHELL = /bin/sh
 CC = ccv0
 # the symbol order of the PLZ assembler (the old cas); empty in make shipped
 PLZ = -:a-H
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip

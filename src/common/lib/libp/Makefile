@@ -7,12 +7,14 @@
 #   make install PREFIX=dir   dir/usr/lib/libp.a
 #   make clean
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
 PLZ = plz
 PFLAGS =
 AS = as
-CAS = cas
+CAS = casvw
 PREFIX = /
 # make shipped (../Makefile): BUILDDIR=shipped-, MKAR: ../../../shipar.sh (ar)
 BUILDDIR =

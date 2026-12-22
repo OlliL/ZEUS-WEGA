@@ -8,14 +8,15 @@
 SHELL = /bin/sh
 
 CC = ccvm
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O
 # nroff, the allocation list of 511 blocks with long offsets (tdef.h); not in CFLAGS: make shipped sets those
 DEFS = -DNROFF -DBIG=511
 PREFIX = /
 STRIP = strip
-LIBC = /lib/libc.a
+# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
+LIBC = ../../../../../old/lib/libc-v21.a
 # troffv7 (09/09/83) has the library of that time: libc-v9.a (ttyname, mktemp, strcat, strcpy differ)
 LIBC_V9 = ../../../../../old/lib/libc-v9.a
 CRT = ../../../lib/libc/nonseg/crt

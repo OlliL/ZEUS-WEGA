@@ -8,15 +8,16 @@
 
 SHELL = /bin/sh
 
-CC = cc
+CC = ccvw
 CCV0 = ccv0
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 STRIP = strip
 PLZ = -:a-H
 CFLAGS = -O
 LIBC_V1 = ../../../../old/lib/libc-v1.a
-LIBC = /lib/libc.a
+# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
+LIBC = ../../../../old/lib/libc-v21.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o), copied by the cp of the guest
 CRT0MODE =

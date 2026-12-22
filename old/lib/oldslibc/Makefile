@@ -86,8 +86,9 @@ LIBv13 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_
 ../slibc-v13.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv13)
 
-tmp/created:
-	cd tmp ; ar x /lib/slibc.a
+# the members of the slibc.a of WEGA 3.1 (slibc-v14.a of ../libc, increment 205), not of the system
+tmp/created: ../slibc-v14.a
+	cd tmp ; ar x ../../slibc-v14.a
 	touch tmp/created
 
 doprnt/0_1.o: doprnt/0_1.s

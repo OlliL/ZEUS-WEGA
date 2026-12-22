@@ -12,8 +12,8 @@ SHELL = /bin/sh
 CC = ccv0
 # the symbols in the order of the PLZ assembler (the old cas -H, old/OLDCC.md D17); make shipped: empty
 PLZ = -:a-H
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 YACC = yacc
 CFLAGS = -O -I../../../../../old/head/oldv7
 # neqn, not eqn (integral.c); not in CFLAGS: make shipped sets those

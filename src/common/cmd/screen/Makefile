@@ -13,9 +13,9 @@ SHELL = /bin/sh
 CC = ccv0
 # the symbol order of the PLZ assembler (the old cas)
 PLZ = -:a-H
-CAS = cas
+CAS = casvw
 SHIP =
-LD = ld
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7 -I../../../../old/lib/oldcurses
 PREFIX = /
 STRIP = strip

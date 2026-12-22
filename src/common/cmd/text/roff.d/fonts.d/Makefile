@@ -8,8 +8,8 @@
 
 SHELL = /bin/sh
 
-CC = cc
-LD = ld
+CC = ccvw
+LD = ldvw
 PREFIX = /
 FONTS = ftB ftBC ftC ftCE ftCI ftCK ftCS ftCW ftG ftGI ftGM ftGR ftI ftL ftLI ftPA ftPB ftPI ftR ftS ftSB ftSI ftSM ftUD ftXM
 

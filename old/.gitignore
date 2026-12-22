@@ -3,6 +3,9 @@
 !**/build/*/.keep
 crt0.s
 scrt0.s
+# the start-up sources of the libc of WEGA 3.1 are sources, not made (increment 205)
+!/lib/libc/nonseg/csu/crt0.s
+!/lib/libc/seg/csu/scrt0.s
 /cas/old/*
 !/cas/old/.keep
 /sld/sldo

@@ -10,12 +10,14 @@
 #   make                       build the five programs here
 #   make install PREFIX=dir    install them to dir/usr/lib (stripped, mode 751)
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
 CCV0 = ccv0
 CCV1 = ccv1
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O
 PREFIX = /
 STRIP = strip

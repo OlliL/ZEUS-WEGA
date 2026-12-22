@@ -7,9 +7,9 @@
 
 SHELL = /bin/sh
 
-CC = cc
-CAS = cas
-LD = ld
+CC = ccvw
+CAS = casvw
+LD = ldvw
 LEX = lex
 CFLAGS = -O
 PREFIX = /

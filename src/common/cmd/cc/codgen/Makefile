@@ -8,8 +8,8 @@
 
 SHELL = /bin/sh
 CC = ccv0p
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O -I../../../../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip

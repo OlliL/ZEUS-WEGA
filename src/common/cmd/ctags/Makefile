@@ -9,8 +9,8 @@
 SHELL = /bin/sh
 
 CC = ccv1
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 LEX = lex
 CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /

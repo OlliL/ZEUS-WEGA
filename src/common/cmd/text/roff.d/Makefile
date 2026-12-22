@@ -11,9 +11,9 @@
 SHELL = /bin/sh
 
 CC = ccv1m
-CCS = cc
-CAS = cas
-LD = ld
+CCS = ccvw
+CAS = casvw
+LD = ldvw
 CFLAGS = -O
 DEFS = -DNROFF
 STRIP = strip

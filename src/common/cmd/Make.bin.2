@@ -29,7 +29,7 @@ grep.o: grep.c
 	$(CCVM) $(CFLAGS) -c grep.c
 
 grep: crt0-grep.o grep.o
-	$(LD) -e start -o $@ crt0-grep.o grep.o -lc
+	$(LD) -e start -o $@ crt0-grep.o grep.o $(LIBC)
 
 # egrep: egrep.y (System III), yacc (the yaccpar of WEGA), y.tab.c -> egrep.c; ccvm (egrep.y 2.2 11/18/83)
 egrep.c: egrep.y
@@ -39,7 +39,7 @@ nl.o: nl.c
 	$(CCVM) $(CFLAGS) -c nl.c
 
 nl: crt0-nl.o nl.o
-	$(LD) -e start -o $@ crt0-nl.o nl.o -lc
+	$(LD) -e start -o $@ crt0-nl.o nl.o $(LIBC)
 
 su.o: su.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c su.c
@@ -101,14 +101,14 @@ who.o: who.c
 	$(CCVM) $(CFLAGS) -c who.c
 
 who: crt0-who.o who.o
-	$(LD) -e start -o $@ crt0-who.o who.o -lc
+	$(LD) -e start -o $@ crt0-who.o who.o $(LIBC)
 
 # diff: diff.c of Plexus (as System III) with the WEGA sccsid, ccvm (the frame words of prepare, equiv, main, stone: OLD_D1S) and libc, split I/D
 diff.o: diff.c
 	$(CCVM) $(CFLAGS) -c diff.c
 
 diff: crt0-diff.o diff.o
-	$(LD) -i -e start -o $@ crt0-diff.o diff.o -lc
+	$(LD) -i -e start -o $@ crt0-diff.o diff.o $(LIBC)
 
 # newgrp: V7 newgrp.c as WEGA changed it (no argument: the passwd group; root; stderr; done starts the shell as -name), the shipped cc, libc-v12.a
 newgrp.o: newgrp.c
@@ -170,14 +170,14 @@ egrep.o: egrep.c
 	$(CCVM) $(CFLAGS) -c egrep.c
 
 egrep: crt0-egrep.o egrep.o
-	$(LD) -e start -o $@ crt0-egrep.o egrep.o -lc
+	$(LD) -e start -o $@ crt0-egrep.o egrep.o $(LIBC)
 
 # nm: nm.c of System III rewritten by WEGA for s.out (nm.c 2.6 11/18/83); ccvm
 nm.o: nm.c
 	$(CCVM) $(CFLAGS) -c nm.c
 
 nm: crt0-nm.o nm.o
-	$(LD) -e start -o $@ crt0-nm.o nm.o -lc
+	$(LD) -e start -o $@ crt0-nm.o nm.o $(LIBC)
 
 # stty: stty.c of System III with the WEGA speeds (stty.c 2.3 12/21/83), the shipped cc, libc-v15 (its doprnt sets two
 # more locals to 0)
@@ -200,7 +200,7 @@ pr.o: pr.c
 	$(CCVM) $(CFLAGS) -c pr.c
 
 pr: crt0-pr.o pr.o
-	$(LD) -e start -o $@ crt0-pr.o pr.o -lc
+	$(LD) -e start -o $@ crt0-pr.o pr.o $(LIBC)
 
 crt0-gets.s crt0-sort.s crt0-touch.s crt0-grep.s crt0-nl.s crt0-su.s crt0-mkdir.s crt0-find.s crt0-df.s crt0-time.s \
 	crt0-date.s crt0-dd.s crt0-regcmp.s crt0-who.s crt0-diff.s crt0-newgrp.s crt0-passwd.s crt0-mail.s crt0-echo2.s \

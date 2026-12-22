@@ -7,14 +7,16 @@
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
 CCV0 = ccv0
 CCV1 = ccv1
 CCV1L = ccv1l
 CCV1J = ccv1j
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 STRIP = strip
 CFLAGS = -O
 LIBC = ../../../../old/lib/libc-v10.a

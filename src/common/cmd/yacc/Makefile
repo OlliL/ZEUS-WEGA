@@ -7,11 +7,13 @@
 #   make                       build ./yacc
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
 SCCV1 = sccv1
 SCCFLAGS = -O -I../../../../old/head/oldv7
-CAS = cas
+CAS = casvw
 SLD = sldo
 SLDFLAGS = -i -z -e start
 SLIBC = ../../../../old/lib/slibc-v13.a

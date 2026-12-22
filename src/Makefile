@@ -14,7 +14,9 @@
 #                         _doprnt the dummy _fegcvt of ffltioc.o (from /lib/libc.a) is linked in front of libc.a, otherwise the
 #                         first _fegcvt of libc.a, the real fltioc.o with the floating point output, comes in (text overflow of
 #                         the vc scodgen); the shipped _doprnt.o stands behind fltioc.o in libc.a and gets them from ffltioc.o.
-#   make lib              lib/libc/libc.a and lib/libc-vN.a, with the shipped tools and the old compilers
+#   make lib              the libc of WEGA 3.1 and the old libc versions (old: make libc), the tool chain of WEGA 3.1 as the old
+#                         version vw below OLDROOT (old: make vw; common/ builds with ccvw, sccvw, casvw, ldvw, sldvw, increment 205),
+#                         common/lib, the other old libraries (old: make librest)
 #   make stage2           what of the old compilers needs the libraries of make lib: the scparse of sccvk (its malloc counts, cmd/cc/cparse/Makefile)
 #                         and sldo; installed below OLDROOT. The others are those of stage1: built with the libc of their time they give the same code
 #   make cmds             cmd/
@@ -48,8 +50,10 @@ stage1:
 
 # not everything in lib/ is threadsafe
 lib::
+	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) libc
+	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) OLDROOT=$(OLDROOT) vw
 	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS)
-	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) lib
+	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) librest
 
 stage2:
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) OLDROOT=$(OLDROOT) stage2

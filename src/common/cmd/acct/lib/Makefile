@@ -6,6 +6,8 @@
 # _cat and _zregex; System III's acct/lib had copies of the older libPW), regex.c as of 01/83 with two debug printf in
 # _zregex (measured in acctcom of 01/83, which links a1.a; no other accounting program links them)
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 CCV0 = ccv0
 CCV1L = ccv1l
 CCV1J = ccv1j

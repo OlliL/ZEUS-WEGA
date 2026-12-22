@@ -12,6 +12,8 @@
 #   make              comobj.a
 #   make clean
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 CCV1 = ccv1
 CCV1L = ccv1l
 AR = ar

@@ -15,11 +15,11 @@ SHELL = /bin/sh
 CC = ccv0
 # the symbol order of the PLZ assembler (the old cas): the global symbols of zmenu.o
 PLZ = -:a-H
-CAS = cas
+CAS = casvw
 # symcut, a tool of the build: by the shipped cc, run under the emulator ($(RUN): wrun; empty on WEGA)
-CCS = cc
+CCS = ccvw
 SHIP =
-LD = ld
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7 -I../../../../old/lib/oldcurses
 PREFIX = /
 STRIP = strip

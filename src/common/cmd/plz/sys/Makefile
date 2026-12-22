@@ -8,14 +8,16 @@
 #   make install PREFIX=dir    install below dir/usr/bin (mode 751, stripped)
 #   make clean
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
 PLZDRV = plz
 # SHIP: -DSHIPPED in make shipped of src/cmd (the bugs of the original fixed; plz runs cpp)
 SHIP =
 AS = as
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 STRIP = strip
 PREFIX = /
 LIBC = ../../../../../../old/lib/libc-v19.a

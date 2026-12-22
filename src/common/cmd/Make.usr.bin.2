@@ -101,13 +101,13 @@ tsort.o: tsort.c
 	$(CCVM) $(CFLAGS) -c tsort.c
 
 tsort: crt0-tsort.o tsort.o
-	$(LD) -e start -o $@ crt0-tsort.o tsort.o -lc
+	$(LD) -e start -o $@ crt0-tsort.o tsort.o $(LIBC)
 
 uniq.o: uniq.c
 	$(CCVM) $(CFLAGS) -c uniq.c
 
 uniq: crt0-uniq.o uniq.o
-	$(LD) -e start -o $@ crt0-uniq.o uniq.o -lc
+	$(LD) -e start -o $@ crt0-uniq.o uniq.o $(LIBC)
 
 ptx.o: ptx.c
 	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c ptx.c
@@ -160,7 +160,7 @@ whoami.o: whoami.c
 	$(CCVM) $(CFLAGS) -c whoami.c
 
 whoami: crt0-whoami.o whoami.o
-	$(LD) -e start -o $@ crt0-whoami.o whoami.o -lc
+	$(LD) -e start -o $@ crt0-whoami.o whoami.o $(LIBC)
 
 # script: 3BSD script.c (System III has none) with the WEGA sccsid; ccv0, oldv7, libc-v1 (script.c 1.2 07/24/82)
 script.o: script.c
@@ -174,7 +174,7 @@ strings.o: strings.c
 	$(CCVM) $(CFLAGS) -c strings.c
 
 strings: crt0-strings.o strings.o
-	$(LD) -e start -o $@ crt0-strings.o strings.o -lc
+	$(LD) -e start -o $@ crt0-strings.o strings.o $(LIBC)
 
 # quot: V7 quot.c with the WEGA sccsid and changes (getopt, the mounted file systems of /etc/mnttab with getnmount of df,
 # a table of 1000 users found by uid); ccvm (quot.c 2.4 11/18/83)
@@ -182,7 +182,7 @@ quot.o: quot.c
 	$(CCVM) $(CFLAGS) -c quot.c
 
 quot: crt0-quot.o quot.o
-	$(LD) -e start -o $@ crt0-quot.o quot.o -lc
+	$(LD) -e start -o $@ crt0-quot.o quot.o $(LIBC)
 
 whatis.o: whatis.c
 	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c whatis.c
@@ -195,7 +195,7 @@ whois.o: whois.c
 	$(CCVM) $(CFLAGS) -c whois.c
 
 whois: crt0-whois.o whois.o
-	$(LD) -e start -o $@ crt0-whois.o whois.o -lc
+	$(LD) -e start -o $@ crt0-whois.o whois.o $(LIBC)
 
 # objhdr: a binary of Zilog (objhdr.c 1.5 11/18/83; ZEUS 3.21 has a later build of it), no source in WEGA 3.1: written
 # from the binary; ccvm, the shipped libc
@@ -203,7 +203,7 @@ objhdr.o: objhdr.c
 	$(CCVM) $(CFLAGS) -c objhdr.c
 
 objhdr: crt0-objhdr.o objhdr.o
-	$(LD) -e start -o $@ crt0-objhdr.o objhdr.o -lc
+	$(LD) -e start -o $@ crt0-objhdr.o objhdr.o $(LIBC)
 
 # objdu: a binary of Zilog (objdu.c 1.3 11/18/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
 # ccvm, the shipped libc
@@ -211,7 +211,7 @@ objdu.o: objdu.c
 	$(CCVM) $(CFLAGS) -c objdu.c
 
 objdu: crt0-objdu.o objdu.o
-	$(LD) -e start -o $@ crt0-objdu.o objdu.o -lc
+	$(LD) -e start -o $@ crt0-objdu.o objdu.o $(LIBC)
 
 # objsu: a binary of Zilog (objsu.c 1.3 03/25/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
 # ccv1p (the popt of v1j: 03/83), libc-v9 with goodmagic 0_1

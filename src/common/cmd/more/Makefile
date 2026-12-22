@@ -12,8 +12,8 @@ SHELL = /bin/sh
 
 CC = ccv1
 CFLAGS = -O -I. -I../../../../old/head/oldv7
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 STRIP = strip
 PREFIX = /
 LIBC = ../../../../old/lib/libc-v16.a

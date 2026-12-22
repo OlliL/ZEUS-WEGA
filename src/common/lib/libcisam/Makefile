@@ -12,7 +12,7 @@ SHELL = /bin/sh
 
 CC = ccv1c
 SCC = sccv1c
-CAS = cas
+CAS = casvw
 PREFIX = /
 CFLAGS = -O -I../.. $(SHIP)
 # make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar)

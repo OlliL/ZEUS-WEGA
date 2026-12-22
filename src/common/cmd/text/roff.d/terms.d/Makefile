@@ -8,7 +8,7 @@
 
 SHELL = /bin/sh
 
-CC = cc
+CC = ccvw
 PREFIX = /
 FILES = tab2631 tab2631-e tab300 tab300-12 tab300s tab300s-12 tab37 tab382 tab4000A tab450 tab450-12 tab832 taba1 tablp tabtn300 tabX
 

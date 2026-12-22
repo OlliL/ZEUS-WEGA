@@ -10,9 +10,9 @@
 
 SHELL = /bin/sh
 
-CC = cc
-SCC = scc
-CAS = cas
+CC = ccvw
+SCC = sccvw
+CAS = casvw
 PREFIX = /
 CFLAGS = $(OLDH) $(SHIP)
 # make shipped (../Makefile): BUILDDIR=shipped-, SHIP=-DSHIPPED, MKAR: ../../../shipar.sh (ar), OLDH empty (/usr/include)

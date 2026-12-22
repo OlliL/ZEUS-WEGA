@@ -5,15 +5,17 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
-SCC = scc
+SCC = sccvw
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
-LDBIN = sld
-CAS = cas
+LDBIN = sldvw
+CAS = casvw
 LIBC = ../../../../old/lib/slibc-v9.a
 CFLAGS = -O
 PREFIX = /

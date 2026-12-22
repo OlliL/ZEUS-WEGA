@@ -8,8 +8,10 @@
 #                         /lib/libc.a; installed below OLDROOT. printf, fprintf, sprintf and _doprnt come from the old libc
 #                         (lib/stage1lib.a, OLDPRINTF; ../src/Makefile says why)
 #   make lib              lib/*.a, with the old compilers (after the libraries of ../src/common/lib)
-#   make stage2           what of the old compilers needs the libraries: the scparse of sccvk and sldo, and vw (the cpp, passes,
-#                         cas, ld, sld of WEGA 3.1, increment 205); installed below OLDROOT
+#   make libc, make vw, make librest   the parts of lib as ../src/Makefile runs them: the libc of WEGA 3.1 and the old libc
+#                         versions; vw (the cpp, passes, cas, ld, sld, libc of WEGA 3.1, increment 205) below OLDROOT; the other
+#                         old libraries (after ../src/common/lib)
+#   make stage2           what of the old compilers needs the libraries: the scparse of sccvk and sldo; installed below OLDROOT
 #   make clean
 
 CC = cc
@@ -35,25 +37,40 @@ stage1: lib/stage1lib.a
 	cd cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
 	cd cc        ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF)  /lib/libc.a'
 
+# the names in OLDROOT/bin under which ../src/common calls cas, ld, sld of vw
+vwnames:
+	cp $(OLDROOT)/lib/vw/cas $(OLDROOT)/bin/casvw
+	cp $(OLDROOT)/lib/vw/ld $(OLDROOT)/bin/ldvw
+	cp $(OLDROOT)/lib/vw/sld $(OLDROOT)/bin/sldvw
+
 # with two colons and nothing behind them the commands run always (lib is also the name of a directory)
 lib::
+	$(MAKE) libc
+	$(MAKE) librest
+
+# libc: the libc of WEGA 3.1 (lib/libc: libc-v21.a, slibc-v14.a) and the old libc versions made of it (oldlibc, oldslibc); they
+# need nothing of ../src (make vw can follow at once)
+libc::
 	cd lib/libc ; $(MAKE)
 	cp lib/libc/build/nonseg/libc.a lib/libc-v21.a
 	cp lib/libc/build/seg/slibc.a lib/slibc-v14.a
 	cd lib/oldlibc ; $(MAKE)
+	cd lib/oldslibc ; $(MAKE)
+
+# librest: the other old libraries; oldlibPW and oldscreen take members and sources of ../src/common/lib (after it)
+librest::
 	cd lib/oldtermlib ; $(MAKE)
 	cd lib/oldcurses ; $(MAKE)
 	cd lib/oldscreen ; $(MAKE)
 	cd lib/oldlibPW ; $(MAKE)
-	cd lib/oldslibc ; $(MAKE)
 
 stage2:
 	cd cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
 	cd sld       ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
-	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vw OLDROOT=$(OLDROOT)
 
-# vw: the tool chain of WEGA 3.1 as an old version (increment 205): its cpp, passes, cas, ld, sld in OLDROOT/lib/vw (the
-# drivers ccvw, sccvw are made by stage1); built by old compilers and old libraries, so after lib
+# vw: the tool chain of WEGA 3.1 as an old version (increment 205): its cpp, passes, cas, ld, sld in OLDROOT/lib/vw, cas, ld, sld
+# also as OLDROOT/bin/casvw, ldvw, sldvw, its libc as lib/vw/libc.a, slibc.a (the drivers ccvw, sccvw are made by stage1); built by
+# old compilers and the old libc, so after make libc; before ../src/common/lib, which builds with casvw (../src/Makefile, lib)
 vw:
 	cd cc/cpp    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
 	cd cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
@@ -64,6 +81,7 @@ vw:
 	cd sld       ; $(MAKE) vwinstall PREFIX=$(OLDROOT)
 	cp lib/libc-v21.a $(OLDROOT)/lib/vw/libc.a
 	cp lib/slibc-v14.a $(OLDROOT)/lib/vw/slibc.a
+	$(MAKE) vwnames OLDROOT=$(OLDROOT)
 
 clean::
 	rm -f lib/stage1lib.a
@@ -76,4 +94,4 @@ clean::
 	cd lib/oldscreen ; $(MAKE) clean
 	cd lib/oldslibc ; $(MAKE) clean
 
-.PHONY: all stage1 lib stage2 vw clean
+.PHONY: all stage1 lib libc librest stage2 vw vwnames clean

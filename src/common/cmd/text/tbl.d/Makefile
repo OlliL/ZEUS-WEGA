@@ -8,12 +8,13 @@
 SHELL = /bin/sh
 
 CC = ccvm
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = /lib/libc.a
+# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
+LIBC = ../../../../../old/lib/libc-v21.a
 CRT = ../../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)

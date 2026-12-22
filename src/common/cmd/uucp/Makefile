@@ -15,7 +15,7 @@
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
 PREFIX = /
-CC = cc
+CC = ccvw
 CFLAGS = -O
 STRIP = strip
 

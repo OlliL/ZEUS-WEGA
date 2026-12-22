@@ -19,12 +19,12 @@
 
 SHELL = /bin/sh
 
-CC = cc
+CC = ccvw
 CCV0 = ccv0
 CCV0A = ccv0a
 CCV0P = ccv0p
 PLZ = -:a-H
-LD = ld
+LD = ldvw
 PREFIX = /
 STRIP = strip
 VERSION = 2.13

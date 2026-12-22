@@ -9,11 +9,15 @@
 #   make                       build ./dqueuer, ./xq and ./nq
 #   make install PREFIX=dir    install dir/etc/dqueuer, dir/usr/bin/xq, dir/usr/bin/nq (4751; lpr a link of nq) and below dir/usr/spool/queuer (config mode 664, logfile mode 640)
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
+# the libc of WEGA 3.1 (libc-v21.a: vw, increment 205)
+LIBC = ../../../../old/lib/libc-v21.a
 SHELL = /bin/sh
 
 CCVQ = ccvq
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
@@ -49,7 +53,7 @@ crt0.o: crt0.s
 $(DQOBJ) $(XQOBJ) $(NQOBJ): queuer.h
 
 xq: crt0-xq.o $(XQOBJ)
-	$(LD) -i -e start -o $@ crt0-xq.o $(XQOBJ) -lc
+	$(LD) -i -e start -o $@ crt0-xq.o $(XQOBJ) $(LIBC)
 
 crt0-xq.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh xq > $@
@@ -58,7 +62,7 @@ crt0-xq.o: crt0-xq.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-xq.s; fi
 
 nq: crt0-nq.o $(NQOBJ)
-	$(LD) -i -e start -o $@ crt0-nq.o $(NQOBJ) -lc
+	$(LD) -i -e start -o $@ crt0-nq.o $(NQOBJ) $(LIBC)
 
 crt0-nq.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh nq > $@

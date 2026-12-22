@@ -38,8 +38,8 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 2. [ ] libc and slibc of ZEUS: the members by their SCCS lines against WEGA's; new members; the order of the archives.
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
 4. [ ] The other libraries; the new ones (libacu, libdm).
-5. [ ] The packages of `src/common` whose ZEUS binary was built with the shipped compiler of WEGA 3.1: ccvw, sccvw, libc-v21, slibc-v14
-   in their Makefiles (205 step 6: decided per package, measured against ZEUS).
+5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
+   ZEUS); `src/wega` is always on the system's.
 
 ## Decisions
 

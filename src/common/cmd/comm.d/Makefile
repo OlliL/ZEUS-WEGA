@@ -19,9 +19,10 @@ CC = ccv0
 # LOAD: ccvm and the shipped libc.a; SHIP: -DSHIPPED in make shipped
 CCVM = ccvm
 SHIP =
-LIBCS = /lib/libc.a
-CAS = cas
-LD = ld
+# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
+LIBCS = ../../../../old/lib/libc-v21.a
+CAS = casvw
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip

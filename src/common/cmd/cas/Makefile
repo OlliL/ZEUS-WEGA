@@ -8,6 +8,8 @@
 # and bss to segment 5 and the three tables of the symbol table (stable, itable, ntable) to
 # the segments 7, 8 and 9.
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
 # the compiler nearest to /bin/cas (sccvc, old/OLDCC.md; the old cas of the old compilers is in ../../../../old/cas)
@@ -16,7 +18,7 @@ SCCFLAGS = -O -I../../../../../old/head/oldv7
 # the flags of parser.c and assemble.c, compiled without -O (make shipped: -DSHIPPED)
 NOOPT = -I../../../../../old/head/oldv7
 YACC = yacc
-SLD = sld
+SLD = sldvw
 SLDFLAGS = -i -e start -z -Mt4 -Md5 -Mb5
 SCRT0 = /lib/scrt0.o
 SLIBC = ../../../../../old/lib/slibc-v11.a

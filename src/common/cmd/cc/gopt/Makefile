@@ -19,9 +19,11 @@
 # -Ms without contents gets no table entry), installed to OLDROOT/bin/sldo by stage2 of src/Makefile.
 # The compiler is sccvc by measurement (compare/gopt/findings.json), not the one of the date (v1).
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SCC = sccvc
 CFLAGS = -O -I../../../../../old/head/oldv7
-CAS = cas
+CAS = casvw
 SCRT0 = /lib/scrt0.o
 AR = ar
 SLD = sldo

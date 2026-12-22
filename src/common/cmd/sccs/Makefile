@@ -11,14 +11,16 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
 CCV1 = ccv1
 # prs (01/26/83): the passes of v1 with the popt of v1j
 CCV1P = ccv1p
 CCV1L = ccv1l
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip

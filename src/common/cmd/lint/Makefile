@@ -22,13 +22,15 @@
 #   make                       lint1, lint2 and the .ln files
 #   make install PREFIX=dir    install below dir/usr/lib
 
+# the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+CC = ccvw
 SHELL = /bin/sh
 
 PREFIX = /
 HEAD = ../../head
 CCV1P = ccv1p
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 STRIP = strip
 CFLAGS = -O
 OLDV7 = -I../../../../old/head/oldv7

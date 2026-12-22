@@ -11,8 +11,8 @@
 SHELL = /bin/sh
 
 CC = ccv1
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7
 DEFS = -DSYS3
 PREFIX = /

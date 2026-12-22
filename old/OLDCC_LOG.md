@@ -3687,3 +3687,6 @@ byte-identical (scratch and tree).
   with every `OLD_` switch taken out (unifdef) is the source of `src/common/cmd/cc` but for the include of oldcc.h; old/cas, old/sld
   the same as src/common/cmd/cas, sld; ld copied to old/ld. The drivers now look for cpp and ld relative to themselves too (only vw has
   them in /lib/vw). The ten parts of `make vw` byte-identical with WEGA's (stripped); five programs with ccvw and sccvw as with cc and scc.
+- 2026-12-22 (increment 205): the old drivers on the parts of vw (cpp, cas, ld, libc) taken back: they needed vw before it is built
+  (by old compilers with the old libc), a first vw by the system's tools and a second build. They take the system's parts again;
+  only ccvw, sccvw take vw. make lib of ../src: old libc (libc-v21, oldlibc, oldslibc), vw, common/lib, the rest of the old libraries.

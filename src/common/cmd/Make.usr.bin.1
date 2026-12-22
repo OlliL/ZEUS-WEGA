@@ -12,7 +12,7 @@ head.o: head.c
 	$(CCVM) $(CFLAGS) -c head.c
 
 head: crt0-head.o head.o
-	$(LD) -e start -o $@ crt0-head.o head.o -lc
+	$(LD) -e start -o $@ crt0-head.o head.o $(LIBC)
 
 line.o: line.c
 	$(CCV0) $(CFLAGS) -c line.c
@@ -90,7 +90,7 @@ comm.o: comm.c
 	$(CCVM) $(CFLAGS) -c comm.c
 
 comm: crt0-comm.o comm.o
-	$(LD) -e start -o $@ crt0-comm.o comm.o -lc
+	$(LD) -e start -o $@ crt0-comm.o comm.o $(LIBC)
 
 cb.o: cb.c
 	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c cb.c
@@ -108,7 +108,7 @@ fgrep.o: fgrep.c
 	$(CCVM) $(CFLAGS) -c fgrep.c
 
 fgrep: crt0-fgrep.o fgrep.o
-	$(LD) -e start -o $@ crt0-fgrep.o fgrep.o -lc
+	$(LD) -e start -o $@ crt0-fgrep.o fgrep.o $(LIBC)
 
 id.o: id.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c id.c
@@ -132,14 +132,14 @@ expr.o: expr.c
 	$(CCVM) $(CFLAGS) -c expr.c
 
 expr: crt0-expr.o expr.o
-	$(LD) -e start -o $@ crt0-expr.o expr.o -lc
+	$(LD) -e start -o $@ crt0-expr.o expr.o $(LIBC)
 
 # csplit: System III csplit.c with the WEGA sccsid; ccvm (csplit.c 2.1 11/18/83)
 csplit.o: csplit.c
 	$(CCVM) $(CFLAGS) -c csplit.c
 
 csplit: crt0-csplit.o csplit.o
-	$(LD) -e start -o $@ crt0-csplit.o csplit.o -lc
+	$(LD) -e start -o $@ crt0-csplit.o csplit.o $(LIBC)
 
 # cw: System III cw.c with the WEGA sccsid; the shipped cc, libc-v12 (cw.c 1.1 09/13/83)
 cw.o: cw.c
@@ -218,7 +218,7 @@ flow.o: flow.c
 	$(CCVM) $(CFLAGS) -c flow.c
 
 flow: crt0-flow.o flow.o
-	$(LD) -e start -o $@ crt0-flow.o flow.o -lc
+	$(LD) -e start -o $@ crt0-flow.o flow.o $(LIBC)
 
 # bcheck: the C-ISAM B-tree checker 1.00 (Informix; no SCCS lines, crt0 3.1 03/06/83), no source known: written from the
 # binary; ccv1p (the popt without OLD_D20: the loop of chkdict as a plain for), the shipped libcisam (the code of
@@ -239,7 +239,7 @@ cpio.o: cpio.c
 	$(CCVM) $(CFLAGS) -c cpio.c
 
 cpio: crt0-cpio.o cpio.o
-	$(LD) -e start -o $@ crt0-cpio.o cpio.o -lc
+	$(LD) -e start -o $@ crt0-cpio.o cpio.o $(LIBC)
 
 crt0-line.s crt0-cut.s crt0-head.s crt0-getopt.s crt0-cal.s crt0-code.s crt0-banner.s crt0-hyphen.s crt0-crypt.s \
 	crt0-checkeq.s crt0-expand.s crt0-col.s crt0-join.s crt0-comm.s crt0-cb.s crt0-checkcw.s crt0-fgrep.s crt0-id.s \

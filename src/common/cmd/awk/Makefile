@@ -11,9 +11,9 @@
 SHELL = /bin/sh
 
 CC = ccv1
-CCS = cc
-CAS = cas
-LD = ld
+CCS = ccvw
+CAS = casvw
+LD = ldvw
 LEX = lex
 YACC = yacc
 CFLAGS = -O -I../../../../old/head/oldv7

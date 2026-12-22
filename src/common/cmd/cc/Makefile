@@ -6,8 +6,8 @@
 
 SHELL = /bin/sh
 
-CC = cc
-LD = ld
+CC = ccvw
+LD = ldvw
 CFLAGS = -O
 PREFIX = /
 STRIP = strip

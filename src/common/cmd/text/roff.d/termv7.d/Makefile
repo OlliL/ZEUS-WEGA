@@ -6,7 +6,7 @@
 
 SHELL = /bin/sh
 
-CC = cc
+CC = ccvw
 STRIP = strip
 PREFIX = /
 TABS = tab300 tab300-12 tab300s tab300s-12 tab37 tab450 tab450-12 tab450-12-8 tab832 taba1 tablp tabtn300

@@ -9,11 +9,11 @@
 
 SHELL = /bin/sh
 
-CC = cc
+CC = ccvw
 CCV0 = ccv0
 CCV1 = ccv1
-CAS = cas
-LD = ld
+CAS = casvw
+LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7
 PREFIX = /
 STRIP = strip
