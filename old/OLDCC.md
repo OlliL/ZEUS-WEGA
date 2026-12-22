@@ -290,6 +290,15 @@ member at run time, as v0 and v1 do (D65), the shipped codgen not. `ccvq` (`-DOL
 the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen with `OLD_D65`, built by the shipped cc as every old pass. Its
 users: dqueuer (nq, xq and lpr have the same idiom in setstat of icom.c).
 
+### vw: the shipped compiler of WEGA 3.1 as an old version
+
+ZEUS 3.21 has another compiler (cpp, cparse, codgen, popt, the drivers), another cas, ld and sld (increment 205). `ccvw` and `sccvw`
+(`-DOLD_VW`, `build/nonsegvw`, `build/segvw`) run `/lib/vw/cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`, `spopt`, `cas`, `ld`,
+`sld` (relative to the driver, as the passes of the other versions) and the system's gopt (ZEUS changes only its strings). The parts are
+the default builds of `old/cc`, `old/cas`, `old/ld`, `old/sld` without any switch, built by `make vw` in `old/` (stage2: they are built by
+old compilers with old libraries). Measured 2026-12-22: the ten parts, stripped, byte-identical with those of WEGA 3.1; cat, ls, sort,
+stty, sum built with ccvw and sccvw, stripped, the bytes of cc and scc (unstripped only the name of the temporary object differs).
+
 ### The old scc of cas
 
 cas was built by an older scc; its parser and `assemble` without `-O`, the other modules with `-O`. The working compiler

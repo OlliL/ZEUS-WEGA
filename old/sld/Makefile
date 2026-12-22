@@ -46,6 +46,11 @@ ldmo.o: ldm.c ld.h
 	$(SCC) $(CFLAGS) -DOLD_SLDS -DOLD_SLDP -c ldmo.c
 	rm -f ldmo.c
 
+# vw: the shipped sld of WEGA 3.1, the old version vw (increment 205), dir/lib/vw; after make lib (its compiler and libc are old ones)
+vwinstall: sld
+	sh ../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp sld $(PREFIX)/lib/vw/sld
+
 oldinstall: sldo
 	sh ../../src/mkdirs.sh $(PREFIX)/bin
 	cp sldo $(PREFIX)/bin/sldo

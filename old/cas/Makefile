@@ -41,6 +41,11 @@ install: build/cas
 	cp build/cas $(PREFIX)/bin/cas
 	$(STRIP) $(PREFIX)/bin/cas
 
+# vw: the shipped cas of WEGA 3.1, the old version vw (increment 205), dir/lib/vw; after make lib (its compiler and libc are old ones)
+vwinstall: build/cas
+	sh ../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp build/cas $(PREFIX)/lib/vw/cas
+
 oldinstall: old/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/lib/old
 	cp old/cas $(PREFIX)/lib/old/cas

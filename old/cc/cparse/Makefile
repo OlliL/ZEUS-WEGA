@@ -103,6 +103,12 @@ oldinstall: $(OLD_TARGETS)
 	[ -d $(PREFIX)/lib/vl ] || mkdir $(PREFIX)/lib/vl
 	cp build/segvl/scparse $(PREFIX)/lib/vl/scparse
 
+# vw: the shipped cparse and scparse of WEGA 3.1, the old version vw (increment 205), dir/lib/vw; after make lib (its compiler and libc are old ones)
+vwinstall: $(ALL_TARGETS)
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp build/nonseg/cparse $(PREFIX)/lib/vw/cparse
+	cp build/seg/scparse $(PREFIX)/lib/vw/scparse
+
 vkinstall: build/segvk/scparse
 	[ -d $(PREFIX)/lib/vk ] || mkdir $(PREFIX)/lib/vk
 	cp build/segvk/scparse $(PREFIX)/lib/vk/scparse

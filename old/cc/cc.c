@@ -51,7 +51,11 @@ FILE	*diag = stderr;
 static int	intign, quitign, hupign, termign;
 static int	unused1, nfiles;
 char	*fname = "basic";
+#ifdef OLD_VW
+char	*cpp		= "/lib/vw/cpp";	/* vw: the cpp of WEGA 3.1 (ZEUS 3.21 has another) */
+#else
 char	*cpp		= "/lib/cpp";
+#endif
 #ifdef OLD_V0Z
 /* ccv0z (v0z/Makefile): v0 with the code generator of the Zilog programs (1981) in /lib/v0z */
 char	*cparse		= "/lib/v0/cparse";
@@ -168,6 +172,14 @@ char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/vl/codgen", "/lib/vl/scodgen");
 char	*popt		= SEG("/lib/popt", "/lib/spopt");
 #else
+#ifdef OLD_VW
+/* ccvw, sccvw (nonsegvw, segvw): the shipped compiler of WEGA 3.1 as an old version (increment 205): its passes, cpp, cas, ld
+   and sld in /lib/vw; gopt is the system's (ZEUS 3.21 changes only its strings) */
+char	*cparse		= SEG("/lib/vw/cparse", "/lib/vw/scparse");
+char	*gopt		= "/lib/gopt";
+char	*codgen		= SEG("/lib/vw/codgen", "/lib/vw/scodgen");
+char	*popt		= SEG("/lib/vw/popt", "/lib/vw/spopt");
+#else
 #define SHIPDRV		/* cc, scc: the shipped drivers, not one of the old compilers */
 char	*cparse		= SEG("/lib/cparse", "/lib/scparse");
 char	*gopt		= "/lib/gopt";
@@ -189,14 +201,23 @@ char	*popt		= SEG("/lib/popt", "/lib/spopt");
 #endif
 #endif
 #endif
+#endif
 char	*clist		= "/lib/clist";
 #if defined(OLD_V0) || defined(OLD_V0P) || defined(OLD_VC)
 /* v0, v0p and sccvc: the assembler with the early jump optimization (../cas/old) */
 char	*cas		= "/lib/old/cas";
 #else
+#ifdef OLD_VW
+char	*cas		= "/lib/vw/cas";
+#else
 char	*cas		= "/bin/cas";
 #endif
+#endif
+#ifdef OLD_VW
+char	*ld		= SEG("/lib/vw/ld", "/lib/vw/sld");
+#else
 char	*ld		= SEG("/bin/ld", "/bin/sld");
+#endif
 char	*fpf		= "/z/bin/lib/fpf";
 char	*fpe		= SEG("/z/bin/lib/fpe.o", "/z/bin/lib/sfpe.o");
 char	*fpent		= SEG("/z/bin/lib/fpent.o", "/z/bin/lib/sfpent.o");
@@ -274,8 +295,8 @@ char	*alloc(), *savestr(), *cat(), *basename(), *lastchar(), *setsuf(), *cutsuf(
 #ifndef SHIPDRV
 /*
  * The old compilers (not in the originals): their own passes, /lib/vN and /lib/old, are looked for relative to the directory
- * of the driver (DIR/ccvN: DIR/../lib/vN), so that the tree of make oldinstall can stand anywhere. The rest (cpp, gopt, the
- * shipped passes, ld, crt0.o, libc.a) is that of the system.
+ * of the driver (DIR/ccvN: DIR/../lib/vN), so that the tree of make oldinstall can stand anywhere: the passes, cas, and cpp and
+ * ld when they are in /lib/vN (vw). The rest (gopt, crt0.o, libc.a, and the shipped passes a version takes) is that of the system.
  */
 static char	*owndir;	/* the directory of the driver with a / at its end, 0: not found */
 
@@ -352,6 +373,8 @@ char	**argv;
 	codgen = ownpass(codgen);
 	popt = ownpass(popt);
 	cas = ownpass(cas);
+	cpp = ownpass(cpp);
+	ld = ownpass(ld);
 #endif
 	av = (char **)alloc((argc + 20) * 2);
 	av[1] = "-X";

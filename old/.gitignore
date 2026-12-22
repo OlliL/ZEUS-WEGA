@@ -11,3 +11,10 @@ scrt0.s
 /lib/oldslibc/tmp/*
 !/lib/oldslibc/tmp/.keep
 /lib/oldslibc/errlst/0_2.s
+# vw (increment 205): the shipped tools of WEGA 3.1 built in old/
+/cas/build/*
+!/cas/build/.keep
+/cc/cpp/cpp
+/cc/cpp/cpy.c
+/ld/ld
+/sld/sld

@@ -47,6 +47,11 @@ crt0.s: $(CRT)/mkcrt0.sh $(CRT)/crt0.s.in $(CRT)/crt0.list
 crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
+# vw: the shipped cpp of WEGA 3.1, the old version vw (increment 205), dir/lib/vw; after make lib (its compiler and libc are old ones)
+vwinstall: cpp
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp cpp $(PREFIX)/lib/vw/cpp
+
 install: cpp
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib
 	cp cpp $(PREFIX)/lib/cpp

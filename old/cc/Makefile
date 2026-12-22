@@ -1,7 +1,7 @@
 # cc and scc, the drivers. cc.c is the source of both: scc is cc.c compiled with -DSCC.
 #
 #   make              build/nonseg/cc, build/seg/scc
-#   make old          the drivers of the old compilers in build/nonsegVER, build/segv1 (sccv1), build/segv1c (sccv1c)
+#   make old          the drivers of the old compilers in build/nonsegVER, build/segv1 (sccv1), build/segv1c (sccv1c), build/segvw (sccvw)
 #   make install PREFIX=dir, make oldinstall PREFIX=dir (dir/bin/ccVER, sccv1; they find their passes in dir/lib/VER, wherever dir is)
 #   make clean
 
@@ -18,7 +18,7 @@ CRT0 = /lib/crt0.o
 NONSEG_OBJS = cc.o
 SEG_OBJS = cc.o
 ALL_TARGETS = build/nonseg/cc build/seg/scc
-OLD_TARGETS = build/nonsegv0/cc build/nonsegv0a/cc build/nonsegv0z/cc build/nonsegv0p/cc build/nonsegv1/cc build/nonsegv1p/cc build/nonsegv1m/cc build/nonsegv1l/cc build/nonsegv1j/cc build/nonsegv1c/cc build/segv1/scc build/segv1c/scc build/segvk/scc build/segvc/scc build/nonsegvl/cc build/segvl/scc build/nonsegvm/cc build/nonsegvz/cc build/nonsegvq/cc
+OLD_TARGETS = build/nonsegv0/cc build/nonsegv0a/cc build/nonsegv0z/cc build/nonsegv0p/cc build/nonsegv1/cc build/nonsegv1p/cc build/nonsegv1m/cc build/nonsegv1l/cc build/nonsegv1j/cc build/nonsegv1c/cc build/segv1/scc build/segv1c/scc build/segvk/scc build/segvc/scc build/nonsegvl/cc build/segvl/scc build/nonsegvm/cc build/nonsegvz/cc build/nonsegvq/cc build/nonsegvw/cc build/segvw/scc
 
 all: $(ALL_TARGETS)
 
@@ -68,6 +68,11 @@ build/nonsegvq/cc: FORCE
 build/nonsegvz/cc: FORCE
 	cd build/nonsegvz ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VZ"
 
+# vw: the shipped driver of WEGA 3.1 as an old version (increment 205): its passes, cpp, cas, ld, sld in lib/vw
+build/nonsegvw/cc: FORCE
+	cd build/nonsegvw ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VW"
+build/segvw/scc: FORCE
+	cd build/segvw ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSCC -DOLD_VW"
 build/segvk/scc: FORCE
 	cd build/segvk ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scc CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSCC -DOLD_VK"
 
@@ -100,6 +105,8 @@ oldinstall: $(OLD_TARGETS)
 	cp build/nonsegvm/cc $(PREFIX)/bin/ccvm
 	cp build/nonsegvz/cc $(PREFIX)/bin/ccvz
 	cp build/nonsegvq/cc $(PREFIX)/bin/ccvq
+	cp build/nonsegvw/cc $(PREFIX)/bin/ccvw
+	cp build/segvw/scc $(PREFIX)/bin/sccvw
 
 ##################
 # bin targets

@@ -7,7 +7,8 @@
 #                         /lib/libc.a; installed below OLDROOT. printf, fprintf, sprintf and _doprnt come from the old libc
 #                         (lib/stage1lib.a, OLDPRINTF; ../src/Makefile says why)
 #   make lib              lib/*.a, with the old compilers (after the libraries of ../src/common/lib)
-#   make stage2           what of the old compilers needs the libraries: the scparse of sccvk and sldo; installed below OLDROOT
+#   make stage2           what of the old compilers needs the libraries: the scparse of sccvk and sldo, and vw (the cpp, passes,
+#                         cas, ld, sld of WEGA 3.1, increment 205); installed below OLDROOT
 #   make clean
 
 CC = cc
@@ -45,9 +46,22 @@ lib::
 stage2:
 	cd cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
 	cd sld       ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
+	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vw OLDROOT=$(OLDROOT)
+
+# vw: the tool chain of WEGA 3.1 as an old version (increment 205): its cpp, passes, cas, ld, sld in OLDROOT/lib/vw (the
+# drivers ccvw, sccvw are made by stage1); built by old compilers and old libraries, so after lib
+vw:
+	cd cc/cpp    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
+	cd cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
+	cd cc/codgen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
+	cd cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
+	cd cas       ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
+	cd ld        ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
+	cd sld       ; $(MAKE) vwinstall PREFIX=$(OLDROOT)
 
 clean::
 	rm -f lib/stage1lib.a
+	cd ld ; $(MAKE) clean
 	cd lib/oldlibPW ; $(MAKE) clean
 	cd lib/oldlibc ; $(MAKE) clean
 	cd lib/oldtermlib ; $(MAKE) clean
@@ -55,4 +69,4 @@ clean::
 	cd lib/oldscreen ; $(MAKE) clean
 	cd lib/oldslibc ; $(MAKE) clean
 
-.PHONY: all stage1 lib stage2 clean
+.PHONY: all stage1 lib stage2 vw clean

@@ -3683,3 +3683,7 @@ byte-identical (scratch and tree).
   old cas reads cas:old, was old:old); the drivers call their passes relative to their own directory (/bin/../lib/v0/codgen), the variant
   passes stood under /lib/v0/codgen: no module was built with a variant, every witness 0 (matrixstage guest_bin: the normal path; every
   measurement since the drivers were changed would have shown it).
+- 2026-12-22 (increment 205): the version vw, the shipped compiler of WEGA 3.1 before ZEUS 3.21 takes `src/common/cmd/cc`: `old/cc`
+  with every `OLD_` switch taken out (unifdef) is the source of `src/common/cmd/cc` but for the include of oldcc.h; old/cas, old/sld
+  the same as src/common/cmd/cas, sld; ld copied to old/ld. The drivers now look for cpp and ld relative to themselves too (only vw has
+  them in /lib/vw). The ten parts of `make vw` byte-identical with WEGA's (stripped); five programs with ccvw and sccvw as with cc and scc.

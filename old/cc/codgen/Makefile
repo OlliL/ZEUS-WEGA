@@ -87,6 +87,12 @@ install: $(ALL_TARGETS)
 	cp build/seg/scodgen   $(PREFIX)/lib/scodgen
 	$(STRIP) $(PREFIX)/lib/scodgen
 
+# vw: the shipped codgen and scodgen of WEGA 3.1, the old version vw (increment 205), dir/lib/vw; after make lib (its compiler and libc are old ones)
+vwinstall: $(ALL_TARGETS)
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp build/nonseg/codgen $(PREFIX)/lib/vw/codgen
+	cp build/seg/scodgen $(PREFIX)/lib/vw/scodgen
+
 oldinstall: $(OLD_TARGETS)
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib/v1
 	for v in v0 v0a v0z v0p v1 v1l v1j; do \

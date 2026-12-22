@@ -41,9 +41,14 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
 
 ## Steps
 
-1. [ ] vw: the version targets of `old/cc` (driver, cpp, cparse, gopt, codgen, popt; nonsegmented and segmented) without a switch, the
+1. [x] vw: the version targets of `old/cc` (driver, cpp, cparse, gopt, codgen, popt; nonsegmented and segmented) without a switch, the
    passes in `/lib/vw` (not gopt: ZEUS changes only its strings); the cas of vw from `old/cas` without `OLD_CAS`; ld and sld of WEGA
-   3.1 (`old/sld`, the ld of `src/common/cmd/ld` into `old/`) for vw: ZEUS's cas, ld and sld are newer revisions. Measured: each
+   3.1 (`old/sld`, the ld of `src/common/cmd/ld` into `old/`) for vw: ZEUS's cas, ld and sld are newer revisions.
+   Done 2026-12-22: `-DOLD_VW` in `old/cc/cc.c` (ccvw, sccvw; cpp and ld looked for relative to the driver as the passes), `vwinstall`
+   in the Makefiles of cpp, cparse, codgen, popt, cas, ld, sld, `make vw` at the end of stage2 of `old/Makefile` (the parts are built by
+   old compilers with old libraries); `old/ld` copied from `src/common/cmd/ld`. Measured: the ten parts in `tmp/oldroot/lib/vw`,
+   stripped, byte-identical with WEGA 3.1; cat, ls, sort, stty, sum with ccvw, sccvw as with cc, scc (stripped; the .s the same);
+   `oldcc.sh matrix check` clean. Not yet the release (one proof at the end, step 7). Measured: each
    pass byte-identical with the shipped one; the programs of the shipped cc built with ccvw, sccvw.
 2. [ ] The other versions on vw: every path of the system in `old/cc/cc.c` (and `oldroot.sh`) to the part of vw; `make -C host oldroot`,
    `host/recon/oldcc.sh matrix check`; every file of `host/COVERAGE.md` built by an old compiler still exact.
@@ -52,7 +57,12 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
 4. [ ] The headers: what the old versions read from `/usr/include` (cpp of vw, the -I of the Makefiles), the headers of WEGA 3.1 in
    `old/head` where ZEUS changes them (81 of the headers differ, `host/ZEUSPKG.md`).
 5. [ ] Other libraries (libm, libtermlib, libcurses, ...) as old versions where a program of WEGA needs the one of 3.1 (shown in 210).
-6. [ ] `old/OLDCC.md` (the version vw, section 2), `old/cc/README.md`, `host/KNOWLEDGE.md`; the release and checkall as in "Done when".
+6. [ ] The Makefiles of `src/` on vw (owner 2026-12-22, after step 3): every call of the shipped tools (`CC = cc`, `SCC = scc`,
+   `CAS = cas`, `LD = ld`, `LDBIN`, the rules that call them, `Make.vars`, make shipped) to ccvw, sccvw and the parts of vw, so that
+   nothing of WEGA changes when 210 brings ZEUS's tools; 210 to 240 take a package back to cc where ZEUS built it anew. hbin.sh (the
+   release with the host tools) maps ccvw, sccvw and the vw parts to the host ports. Measured 2026-12-22: 94 Makefiles set one of these.
+7. [ ] `old/OLDCC.md` (the version vw, section 2: done with step 1), `old/cc/README.md`, `host/KNOWLEDGE.md`; the release and checkall as in
+   "Done when", once at the end (owner 2026-12-22).
 
 ## Decisions
 
@@ -60,8 +70,10 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
   other libraries when they are needed.
 - 2026-12-22 (owner): cas, ld and sld (and any other part) go to `old/` only when ZEUS 3.21 has another one than WEGA 3.1, not only
   other copyright strings. Measured: cas, ld, sld are newer in ZEUS; gopt only strings; crt0.o, scrt0.o the same.
+- 2026-12-22 (owner): the Makefiles of `src/` go to vw before 210 (step 6); the release and checkall once at the end of 205.
 - 2026-12-22: the name vw (WEGA 3.1), as the letters of the other versions (vm, vz, vq, vk, vl, vc).
 
 ## Log
 
 - 2026-12-22: created; the measure of `old/cc` without switches.
+- 2026-12-22: step 1 (vw).
