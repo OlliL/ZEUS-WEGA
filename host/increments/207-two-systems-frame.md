@@ -31,6 +31,9 @@ ZEUS is checked against `tmp/zeus321_root`. Not a switch from one root to the ot
   setup.py, matrixfind.py, matrixstage.py, idiff.py, regslots, wegarootcmp.py, zeuspkg.py, release.sh, wegaroot.sh, the Makefiles of
   host, host/cas, host/ld, ...); `paths.sh` has `WEGA_ROOT` only.
 - Whether z8k-emu runs ZEUS binaries is not measured yet.
+- From 220 on the sources carry ZEUS's SCCS lines, crt0 stamps and copyright for both systems (owner 2026-12-22): the WEGA build
+  differs from WEGA 3.1 in them. checkall of WEGA compares without those strings (`wegarootcmp.py` normalizes them already); the
+  tag `v3.1-wega` holds the byte-identical WEGA 3.1.
 
 ## Steps
 

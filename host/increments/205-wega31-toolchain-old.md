@@ -79,6 +79,10 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
 - 2026-12-22 (owner): the Makefiles of `src/` go to vw before 210 (step 6); the release and checkall once at the end of 205.
 - 2026-12-22: the name vw (WEGA 3.1), as the letters of the other versions (vm, vz, vq, vk, vl, vc).
 
+- 2026-12-22 (owner): only ZEUS's SCCS and copyright strings from now on (200). For `old/` that means: an old version gives the
+  bytes it gave (ZEUS 3.21 has files byte-identical with WEGA's, old strings in them); the strings a program gets from its sources and
+  the crt0 list in `src/` are ZEUS's.
+
 ## Log
 
 - 2026-12-22: created; the measure of `old/cc` without switches.
