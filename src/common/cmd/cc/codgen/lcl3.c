@@ -4,9 +4,7 @@
 #include "mfile3"
 
 static char sccsid[] = "@(#)lcl3.c\t1.2  8/28/84 - Zilog Inc";
-#ifndef SEG
 char *swtmperr = "switch tmp cannot be put on rslist";	/* ZEUS 3.21 (the name is a guess) */
-#endif
 
 
 #define SCONV	110
@@ -21,18 +19,20 @@ void
 gswitch(p)
 	register NODE *p;
 {
-	register NODE *x, *y;
 	register long n;
 	register int dlab, tab;
-	NODE *r, *l;
-	int reg, a6, save, t2, ac, tlab, rb, ra, t, cnt;
+	register NODE *r, *l;
+	int reg, a6, save, t2, tlab, rb, ra, t, cnt;	/* ra: used by the nonsegmented version only */
 
 	l = p->in.left;
 	r = p->in.right;
 	n = r->in.right->tn.lval;
 	tab = r->in.right->tn.rval;
 	dlab = -r->in.left->tn.lval;
-	reg = (l->in.op == REG ? l : l->in.left)->tn.rval;
+	if (l->in.op == REG)
+		reg = l->tn.rval;
+	else
+		reg = l->in.left->tn.rval;
 	if (l->in.op != SEARCH) {
 		mapnm(l->in.left);
 		delay(l);
@@ -40,12 +40,13 @@ gswitch(p)
 		printf("\tcp\t%s,#%ld\n", rnames[reg], n);
 		printf("\tjpr\tugt,L%d\n", dlab);
 		if (reg == 0) {
-			save = reg;
+			/* r0 cannot index: the value goes to another register (ZEUS 3.21: r0 is taken from the list first) */
+			if ((save = getreg(RCWORD, reg, RJAM, 0)) == -1)
+				cerror(swtmperr);
 			reg = getreg(RCWORD, -1, RJAM, 0);
 			rmove(reg, save, SHORT);
 			rfree(save, SHORT);
 		}
-		{
 		a6 = getreg(RCPAIR, -1, RJAM, 0);
 		if (reg == a6 || (reg ^ 1) == a6 || a6 == 0) {
 			save = a6;
@@ -57,13 +58,10 @@ gswitch(p)
 			}
 			rfree(save, LONG);
 		}
-		}
 		printf("\trl\t%s,#2\n", rnames[reg]);
 		printf("\tldl\tr%s,L%d(%s)\n", rnames[a6], tab, rnames[reg]);
 		printf("\tjp\t@r%s\n", rnames[a6]);
-		return;
-	}
-	if (l->in.op == SEARCH) {
+	} else if (l->in.op == SEARCH) {
 		cnt = (int)l->in.right->tn.lval;
 		tlab = l->in.right->tn.rval;
 		a6 = getreg(RCPAIR, -1, RJAM, 0);
@@ -228,16 +226,17 @@ clocal(p)
 			r->tn.rval = FP;
 			p = member(makeblock(STREF, r, p, 0));
 			q = p->in.left;
-			if (q->in.op == PLUS && q->in.right->in.op == ICON) {
-				if (SFISPMEM(s->sflags))
-					q->in.right->in.sname = fpsym2;
-				else
-					q->in.right->in.sname = fpsym1;
-			}
+			if (q->in.op == PLUS) {
+				if (q->in.right->in.op == ICON) {
+					if (SFISPMEM(s->sflags))
+						q->in.right->in.sname = fpsym2;
+					else
+						q->in.right->in.sname = fpsym1;
+				}
 #ifdef SEG
-			if (q->in.op == PLUS)	/* scodgen as WEGA's until it is reconstructed */
 				chk(q);
 #endif
+			}
 			break;
 		case AUTO:
 		aut:
@@ -250,12 +249,13 @@ clocal(p)
 			r->tn.rval = FP;
 			p = member(makeblock(STREF, r, p, 0));
 			q = p->in.left;
-			if (q->in.op == PLUS && q->in.right->in.op == ICON && x == 0)
-				q->in.right->in.sname = fpsym1;
+			if (q->in.op == PLUS) {
+				if (q->in.right->in.op == ICON && x == 0)
+					q->in.right->in.sname = fpsym1;
 #ifdef SEG
-			if (q->in.op == PLUS)
 				chk(q);
 #endif
+			}
 			break;
 		case STATIC:
 		case LABEL:

@@ -133,7 +133,11 @@ member(p)
 
 	m = p->in.right->in.sname;
 	l = p->in.left;
+#ifdef SEG
+	if (m && m != symtab0 && m != fpsym1 && m != fpsym2) {
+#else
 	if (m && m != fpsym1) {
+#endif
 		nt = l->in.type = INCREF(m->stype);
 		o = m->soffset;
 	} else {

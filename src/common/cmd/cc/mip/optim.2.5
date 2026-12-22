@@ -316,38 +316,36 @@ conval( p, o, q ) register NODE *p, *q; {
 	case PLUS:
 #ifdef SEG
 		if( ISPTR(p->in.type) ){
-			p->tn.lval = ((val & 0x7f00ffffL) + p->tn.lval) & 0x7f00ffffL;
-			break;
-			}
-#endif
-		p->tn.lval += val;
-		if( nncon(p) ){
-			p->in.type = q->in.type;
 # ifdef PASS3
-			p->in.sname = q->in.sname ? q->in.sname : p->in.sname;
+			if( p->in.sname ) p->tn.lval += val;	/* ZEUS 3.21: with a name the whole sum */
+			else p->tn.lval = ((unsigned)val + p->tn.lval) & 0x7f00ffffL;
 # else
-			p->tn.rval = q->tn.rval;
+			p->tn.lval = ((val & 0x7f00ffffL) + p->tn.lval) & 0x7f00ffffL;
 # endif
+			}
+		else
+#endif
+			{
+			p->tn.lval += val;
+			if( nncon(p) ){
+				p->in.type = q->in.type;
+# ifdef PASS3
+				p->in.sname = q->in.sname ? q->in.sname : p->in.sname;
+# else
+				p->tn.rval = q->tn.rval;
+# endif
+				}
 			}
 		break;
 	case MINUS:
 #ifdef SEG
-# ifdef PASS3
-		if( ISPTR(p->in.type) ){	/* the difference of pointer constants: its offset */
-			p->tn.lval = (p->tn.lval - val) & 0xffL;
-			return( 1 );
-			}
-		p->tn.lval -= val;
-# else
 		if( ISPTR(p->in.type) ) p->tn.lval = (p->tn.lval - val) & 0xffL;
-		else p->tn.lval -= val;
-# endif
-#else
+		else
+#endif
 		p->tn.lval -= val;
 # ifdef PASS3
 		if( p->in.type == UNSIGNED ) p->tn.lval &= 0xffffL;	/* ZEUS 3.21 */
 # endif
-#endif
 		break;
 	case MUL:
 		p->tn.lval *= val;

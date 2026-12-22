@@ -14,14 +14,15 @@ void
 hdrout()
 {
 #ifdef SEG
-	printf("\t.seg\n\t.psec data\n\t.data\n\n");
-	printf("\n\tfp\t\t:= r15;\n");
+	printf("\t.seg\n\n");
 	printf("\tsp\t\t:= rr14;\n");
+	printf("\tfp\t\t:= r15;\n\n");
+	printf("\t.psec data\n");
 #else
 	printf("\tsp\t\t:= r15;\n");
 	printf("\tfp\t\t:= r15;\n\n");
-	printf("\t.data\n\n");
 #endif
+	printf("\t.data\n\n");
 }
 
 void
@@ -196,10 +197,9 @@ fbegin(s)
 		if (s->sclass == EXTDEF)
 			printf("/*~~%s:*/\n", ascii + s->nameoff);
 #ifdef SEG
-		printf("\n\t.psec\n\t.code\n\n");
-#else
-		printf("\t.code\n");
+		printf("\t.psec\n");
 #endif
+		printf("\t.code\n");
 	}
 	/* ZEUS 3.21, -F (Fortran): the further entries of a function share its entry label */
 	if (!fflag || !nftab)

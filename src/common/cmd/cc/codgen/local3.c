@@ -725,8 +725,8 @@ zzzcode(p, c)
 				break;
 			if (fldoff) {
 #ifdef SEG
-				if (p->in.left->in.left->tn.lval != 0)
-					p->in.left->in.left->tn.lval += 1;
+				if (p->in.left->in.left->in.op != OREG || p->in.left->in.left->tn.lval != 0)
+					p->in.left->in.left->tn.lval++;
 				else
 					printf("\tinc\t%s,#1\n", rnames[p->in.left->in.left->tn.rval + 1]);
 #else
@@ -1262,7 +1262,7 @@ oregput(p)
 	register NODE *p;
 {
 #ifdef SEG
-	int bar = 0;
+	register int bar = 0;		/* a short offset stands between bars */
 #endif
 
 	if (p->tn.rval == FP) {
@@ -1271,6 +1271,13 @@ oregput(p)
 		    (p->in.sname == fpsym1 && (unsigned)(int)(p->tn.lval + maxoff) <= 0xFF)) {
 			bar++;
 			putchar('|');
+		} else if (p->in.sname == 0) {
+			/* ZEUS 3.21: a frame operand without symbol is relative to _stkseg too */
+			if ((unsigned)(int)(p->tn.lval + maxoff) <= 0xFF) {
+				bar++;
+				putchar('|');
+			}
+			printf("_stkseg+");
 		}
 #endif
 		acon(p);
@@ -1379,7 +1386,14 @@ adrput(p)
 		if (rlmode)
 			printf("%s", rlnames[r]);
 		else {
+#ifdef SEG
+			/* ZEUS 3.21: the stack pointer pair is written rr14 by itself */
+			if (rmode && r == FP)
+				r = R14;
+			if (rmode && r != R14 && r != FP)
+#else
 			if (rmode)
+#endif
 				printf("r");
 			printf("%s", rnames[r]);
 		}
@@ -1396,7 +1410,14 @@ adrput(p)
 			}
 		} else if (p->tn.lval == 0 && p->in.sname == 0 && p->stn.stsize == 0)
 #ifdef SEG
-			printf("@r%s", rnames[r]);
+		{
+			if (rmode && r == FP)
+				r = R14;
+			if (r == R14 || r == FP)
+				printf("@%s", rnames[r]);
+			else
+				printf("@r%s", rnames[r]);
+		}
 #else
 			printf("@%s", rnames[r]);
 #endif
@@ -1481,7 +1502,7 @@ gencall(p, cookie)
 	register int fop;
 	register int indirect;
 #ifdef SEG
-	long save;
+	register long save;
 #endif
 
 	/* generate the call given by p */

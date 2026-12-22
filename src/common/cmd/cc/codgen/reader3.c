@@ -311,7 +311,8 @@ mainp2(argc, argv)
 				printf("\t.addr\tL%d\n", n);
 			}
 #ifdef SEG
-			printf("\t.psec\n\t.code\n");
+			printf("\t.psec\n");
+			printf("\t.code\n");
 #else
 			printf("\t.code\n");
 #endif

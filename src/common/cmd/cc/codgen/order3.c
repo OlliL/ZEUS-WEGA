@@ -363,8 +363,8 @@ void
 offstar(p)
 	register NODE *p;
 {
-	register NODE *l;
 	register int spare;
+	register NODE *l;
 
 	if (p->in.op == UNARY MUL) {
 		l = p->in.left;
