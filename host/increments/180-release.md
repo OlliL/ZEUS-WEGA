@@ -217,9 +217,15 @@ Each step ends with something that works; step 4 is the largest and stops none o
      oracle); the root of the emulator for the old compilers is made by a pre-stage from src (build/wega/boot: the headers, the
      libraries, the passes the old drivers run, built by the host tools; WEGA_ROOT of the host tools the same); release.sh builds with
      the host tools by default, RELEASE_WBIN=1 the way of wbin.sh with the originals; the run on macOS later, by the owner.
-   - [ ] pre-stage1: `libc.a`, `slibc.a`, the start-up objects with the C99 cc/scc/cas/ar; then the old compilers (stage1) with the C99 tools, linked with them; from there the stages as now,
+   - [x] (2026-12-22) pre-stage1: `libc.a`, `slibc.a`, the start-up objects with the C99 cc/scc/cas/ar; then the old compilers (stage1) with the C99 tools, linked with them; from there the stages as now,
      every other tool from `host/`, only `ccvN`, `sccvN`, the old cas and `sldo` under the emulator. The proof: the expected list.
+     Done as build/wega/boot of release.sh (KNOWLEDGE.md, "The release without the originals"): its first half by make shipinstall
+     of src/common/lib and make shipped of the passes (cpp, cparse, scparse, codgen, scodgen, popt, spopt, gopt, cas, ld, sld) and mv;
+     with those alone /bin/sld and /usr/bin/nroff differ (the shipped gopt and cas), so its second half makes them again with the
+     old compilers (stage1, lib, stage2 and the passes in build/wega/boottree); then the release in a tree of its own: 1197 of 1197,
+     15 of 15, 2 disks, 10 ZIPs.
    - [ ] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.
+     Linux done (2026-12-22): tmp/ renamed for the run, release.sh 1197 of 1197, 15 of 15, no tmp/ made. macOS: the owner, later.
 5. [ ] **The native build** in MAME from disk 2: `make OLDROOT=/z/oldroot PREFIX=/z/install all install` in `/z/src`, then the install tree out of the image (`wegafs.py extract`) and the
    same list. It also shows that the tools built here build the system again (the "self-hosted build" of the old 180). The owner runs it by hand (owner 2026-12-21: about 12
    hours in MAME without throttle; no script for it beyond the Lua script of the boot in `host/mame/`). Not a must for this increment.

@@ -2518,6 +2518,15 @@ What differs from the original source besides the K&R to ANSI conversion (each i
 Taken over anew from `src/common/cmd/cc/cparse` (same files; `scparse` is the same source with `-DSEG`; `cgram1.y` for `bison -y`, K&R definitions converted by `host/tools/kr2ansi.py`, prototypes in `cpproto.h`). Corpus (`compare/cparse`, `compare/scparse`): 287 of 287 inputs identical for each (cpp output of every C source of the tree, the `.I`, `.D` and `.S` file compared), also built with `-fsanitize=address,undefined`; `-Wall -Wextra` fgets. The rules it needed are in `HANDOFF_wega_disasm.md` ("Front end of the compiler"); the places where the original reads outside its data are in the quirks table.
 
 
+- The release without the originals (2026-12-22, `host/release/release.sh`): every tool is a C99 tool of `host/` but the old
+  compilers, which run under the emulator in a root made from `src` (`build/wega/boot`). That root needs the headers, the
+  libraries, `yaccpar`, and the programs the old drivers start: `/lib/cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`,
+  `spopt`, `/lib/gopt`, `/bin/cas`, `/bin/ld`, `/bin/sld` and `/bin/mv` (old/cc/cc.c moves the files of gopt and fpf with it).
+  Those of `make shipped` (cc, -DSHIPPED) are not enough: with them `/bin/sld` and `/usr/bin/nroff` differ (nroff in 4 bytes, the
+  offsets of a frame; the shipped gopt and cas behave as the originals only where these do not read what their frame holds),
+  so the pre-stage makes them twice: first by make shipped, then by the old compilers that the first half makes possible, as
+  the release does; with the second ones the release is byte-identical.
+
 ## sld: how far the reconstruction is
 
 Byte-identical since 2026-11-07 (`compare/sld/FINDINGS.md`: the odd source forms). What holds for the program:

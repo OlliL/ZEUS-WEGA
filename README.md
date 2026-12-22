@@ -47,7 +47,10 @@ The paths of a machine are set in one place, `host/tools/paths.sh` (every variab
 
 `make release` (`host/release/release.sh`) checks the tools first, copies the files of git to `build/wega/tree`, builds the
 system there (`make all`, `make install`), compares the installed tree with `host/release/expected-wega31.csv` and writes
-the 14 installation floppies, the start disk and two hard disks (raw, `.cqm`, `.td0`, `.chd`), each kind as a ZIP.
+the 14 installation floppies, the start disk and two hard disks (raw, `.cqm`, `.td0`, `.chd`), each kind as a ZIP. It needs
+nothing of `tmp/`: the files of the system that the build reads (the headers, the libraries, the passes the old compilers
+run) come from a pre-stage made from `src` (`build/wega/boot`). `RELEASE_WBIN=1` builds with the originals of
+`tmp/wega31_root` under the emulator instead, as `checkall` does.
 
 ### The host tools
 
@@ -55,10 +58,13 @@ The Makefiles of `src/` call the tools by their WEGA names (`cc`, `scc`, `as`, `
 system as WEGA does (`/lib/libc.a`, `/lib/crt0.o`, `/usr/include`): they run unchanged under WEGA. On the host the PATH of
 make decides what these names are:
 
-- `host/tools/wbin.sh`: the original programs of the WEGA tree under the emulator `z8k-emu` (`tmp/wega31_root`);
-- `host/release/hbin.sh`: the C99 tools of `host/` under the WEGA names (`RELEASE_HOSTTOOLS=1` for `release.sh`): `cc` and
-  `scc` (`host/cc`, with their passes `cpp`, `cparse`, `codgen`, `popt`, `gopt`), `cas`, `ld`, `sld`, `gld`, `ar`, `ranlib`,
-  `strip`, `size`, the PLZ tools (`host/plzdriver`, the submodule `host/PLZ`) and the `sh` of the host.
+- `host/release/hbin.sh` (the release): the C99 tools of `host/` under the WEGA names: `cc` and `scc` (`host/cc`, with their
+  passes `cpp`, `cparse`, `codgen`, `popt`, `gopt`), `cas`, `ld`, `sld`, `gld`, `ar`, `ranlib`, `strip`, `size`, `yacc`,
+  `lex`, `chkout`, the PLZ tools (`host/plzdriver`, the submodule `host/PLZ`) and the `sh` of the host; `hrun`, the `$(RUN)`
+  of the Makefiles (a program of the system a Makefile runs itself): `cpp`, `lint1` (`host/lint1`), `cp` and the generators
+  of the build (`host/gen`: `mkstr`, `xstr`, `maketerms`, ...);
+- `host/tools/wbin.sh`: the original programs of the WEGA tree under the emulator `z8k-emu` (`checkall` and
+  `RELEASE_WBIN=1`: `tmp/wega31_root`; the release: only the old compilers, in the root of the pre-stage).
 
 A host tool needs no configuration: it finds what belongs to `host/` next to its own executable (the driver `cc` its passes),
 and the files of the WEGA system below `WEGA_ROOT` (`crt0`, `libc`, the headers, an absolute name such as `/lib/libc.a`).
