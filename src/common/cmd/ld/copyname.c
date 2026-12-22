@@ -1,5 +1,5 @@
 
-static char sccsid[] = "@[$]copyname.c\t1.3  03/11/83 10:28:51 - 87wega3.2";
+static char sccsid[] = "@[$]copyname.c\t1.3  05/26/84 22:23:00 - Zilog Inc";
 int spare05d6 = 0;	/* unused word after the stamp in the data of the original (0x05d6); guess: a variable of copyname.c */
 
 /* unpack_run: copy a symbol name in the table form (8 bytes, or a long name with its continuation entries) to dst,

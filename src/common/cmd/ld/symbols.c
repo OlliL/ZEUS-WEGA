@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-static char sccsid[] = "@[$]symbols.c\t1.8  03/11/83 10:29:38 - 87wega3.2";
+static char sccsid[] = "@[$]symbols.c\t1.9  05/26/84 22:23:49 - Zilog Inc";
 
 #include "ld.h"
 
@@ -50,8 +50,8 @@ char c;
 		return;
 	if (sp->stype != 0x20 || sp->svalue != 0) {
 		if (put_name(sp->sname) < 8)
-			(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = 9) : _flsbuf((unsigned)9, stderr));
-		(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = 0x20) : _flsbuf((unsigned)0x20, stderr));
+			putc('\t', stderr);
+		putc(' ', stderr);
 		error(1, "-- Multiply defined");
 		return;
 	}
@@ -154,13 +154,17 @@ enter(hp)
 struct symbol **hp;
 {
 	register struct symbol *sp;
+	register int n;
 
 	if (*hp == 0) {
 		if (symindex >= 0x0923)
 			error(2, "Symbol table overflow");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
-		symindex = unpack_run(cursym.sname, sp->sname) + symindex;
+		for (n = unpack_run(cursym.sname, sp->sname); n; n--) {
+			symhash[symindex] = 0;
+			symindex++;
+		}
 		sp->stype = cursym.stype;
 		sp->svalue = cursym.svalue;
 		return 1;
@@ -233,8 +237,7 @@ put_all()
 	}
 }
 
-/* warn_sym_redef: warning that a symbol of an archive member is defined already (the archive symbol is ignored). The
-   (char) casts of the putc forms give the sign extension of the original stdio (char *_ptr) (sld warn_sym_redef;
+/* warn_sym_redef: warning that a symbol of an archive member is defined already (the archive symbol is ignored). (sld warn_sym_redef;
    0x2862..0x294e of /bin/ld) */
 warn_sym_redef(p, a)
 struct symbol *p;
@@ -262,8 +265,8 @@ struct symbol *a;
 			return;
 	}
 	if (put_name(a->sname) < 8)
-		(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = 9) : _flsbuf((unsigned)9, stderr));
-	(--stderr->_cnt >= 0 ? (int)(char)(*stderr->_ptr++ = 0x20) : _flsbuf((unsigned)0x20, stderr));
+		putc('\t', stderr);
+	putc(' ', stderr);
 	error(0, "- warning: symbol redefined in archive");
 }
 
@@ -274,6 +277,7 @@ struct rlent *p;
 int n;
 {
 	register int r;
+	int i;
 	struct rlent *e;
 	char *q;
 	struct symbol *q2;
@@ -335,6 +339,7 @@ register struct symbol *p;
 {
 	register int b;
 	register char *e;
+	int i, n;
 
 	b = p->sname[0];
 	if (b & 0x80) {
@@ -373,8 +378,9 @@ unsigned long n;
 			if (rlbuf == (char *)-1)
 				error(2, "table of contents overflow");
 			rlsize = n;
-		} else
-			return grow_rlbuf(n);
+			return rlbuf;
+		}
+		return grow_rlbuf(n);
 	}
 	return rlbuf;
 }

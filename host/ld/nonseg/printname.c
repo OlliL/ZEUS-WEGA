@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-static char sccsid[] __attribute__((unused)) = "@[$]printname.c\t1.5  03/11/83 10:29:11 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]printname.c\t1.5  05/26/84 22:23:23 - Zilog Inc";
 
 #include "ld.h"
 

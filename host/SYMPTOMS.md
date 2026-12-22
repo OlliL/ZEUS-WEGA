@@ -122,23 +122,28 @@ Remedy:
      and N dummy `extern int` in front of each function in turn; then replace the dummies by forward declarations of
      functions defined later, unused headers, or a local that removes a word (oldname: `copy(buf, dirname(path))`).
      What no plain form gives stays as unused externs or an unused local (an odd form, increment 171).
+     The names count too (ZEUS 3.21, ld, 2026-12-23): clearst frees the entries along the hash chains, so the names of the
+     locals of this and the earlier functions decide which block a register local gets; a spare that an older compiler needed
+     moves the count as well. Take the names of Plexus or System III first, then search names, order and count together
+     (cparse and codgen alone, `/lib/vm/cparse -E e < x.i; /lib/vl/codgen -E e < e.I`: 0.3 s a trial; hill climbing over the
+     number of wrong frames). A header that declares less (ld.h without its 36 `int f();`) needs fewer dummies.
   10. One frame word less than with a local of the function: the variable declared in the blocks that use it (codgen
      allo: `int cls;` in both loops; 2026-12-22).
   11. A few bytes too many (ZEUS 3.21, cparse clocal, 26 against 24, 2026-12-22): `return( p )` of a pointer reserves a
      temporary of 4 bytes above the locals of the block that is open. Directly behind a block with locals it lies above
      those; in a `{ }` of its own (`else { ...; return( p ); }`) codgen gets the base anew at the brace.
-Examples (90, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (95, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas asmrel, chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree,
   cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse lookup, csh echo, date main, datem
   date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt
   optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt
-  initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld index16, ld main, passwd main, plz
-  suffix, popt findcopy, ps access, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode,
-  scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3,
-  shut broadcast, sld lookloc, sld table16_entry, sld flush, sld list_move_after, sld swab12, sld index16, sld load2arg,
-  sld load2, sld load2td, sld readhdr, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig
-  main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname, whois find, whois
-  setfield, whois setstr, whois update
+  initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib,
+  ld load2, ld main, ld load1, ld middle, passwd main, plz suffix, popt findcopy, ps access, scparse defid, scparse
+  argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse
+  lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld table16_entry, sld flush,
+  sld list_move_after, sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld readhdr, sld slookup, sld
+  pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser,
+  whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -557,7 +562,9 @@ Remedy, in this order:
      ... return; }` (optim).
   7. Cases that end with `return (v)` in place of `break` (cas symreloc: else the return block behind the switch is
      moved); `default: error(...); break;` as the first case (cas exprtype, evalint).
-  8. Method: the raw codgen output (`-S` without -O) through every popt (v0, v0p, shipped, v1 with and without its
+  8. A load or clear stands in front of the jump to a common `return` and the original has it at the target: write the
+     return out (`return 0;` for `goto done`, a `return p;` in the inner branch; ld load1, ensure_buf, 2026-12-23).
+  9. Method: the raw codgen output (`-S` without -O) through every popt (v0, v0p, shipped, v1 with and without its
      switches): the popt that gives the layout names the pass (od putn, dd match). An odd form found against a popt rule
      can hide a rule that is too wide: sh getch `goto dq`, inout `break` and csh Dword became plain forms when OLD_D20
      was narrowed (`OLDCC_LOG.md`, 2026-11-28). prs printflags and objsu longsym (v1, 01/83 and 03/83): byte-identical
@@ -610,11 +617,11 @@ Tools: popt built with `-DTRACE` (the CM trace: `tend 1xxxx`; poptrace.sh went a
      ZEUS 3.21): not found by hand or by 5000 C forms. Search at the input of popt, not in C: take the code codgen wrote for a near form,
      cut it into blocks, arrange them at random (order, goto against copy, jump inside against outside), run the host popt and compare the
      order of the instructions: 600 forms a second against 20 to 40 through the whole compiler, three hits in 25000; then write the hit in C.
-Examples (34, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
+Examples (36, generated): adb doprnt, adb runpcs, cas yylex, cas exprreloc, cas igetexpr, cas jpr, cas lstsync, chkout
   nextcmd, chmog change, codgen rsfreeall, codgen clocal, codgen reclaim, codgen regargs, codgen argscan, csh Dword, dd
-  match, dqueuer main, dqueuer dispatch, error substitute, gopt clropt, man manual, objsu longsym, od putn, prs
-  printflags, quot main, scodgen regargs, scodgen argscan, sh copy, spellprog vowel, ttyconfig lookup, upkeep change,
-  vls command, whois modify, zmprint phelp
+  match, dqueuer main, dqueuer dispatch, error substitute, gopt clropt, ld ensure_buf, ld load1, man manual, objsu
+  longsym, od putn, prs printflags, quot main, scodgen regargs, scodgen argscan, sh copy, spellprog vowel, ttyconfig
+  lookup, upkeep change, vls command, whois modify, zmprint phelp
 
 ### S-LOOP-LAYOUT  the loop tests at the bottom (or at the top)
 Keywords: loop, while, for, do, test at the bottom, test on top, loop inversion, inverted, goto skeleton, body, test, dead jump, xjump, break target,
@@ -875,14 +882,14 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
   Before that the whole file without the odd form by every neighbour driver (lp: ccv0, not ccv0p, 2026-12-16); for an unused label in an `if (c) { ... }`
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
-Examples (59, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
+Examples (60, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
   yylex, cas jpr, cc main, cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim,
   dfilter main, eqn bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge,
   gopt insrtlive, gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld
-  index16, ld main, nroff caserr, nroff casenr, passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen
-  argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout,
-  sld ins_block, sld lay_out, strings main, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process,
-  upkeep readc, whois setstr
+  next_entry, ld index16, ld load2, nroff caserr, nroff casenr, passwd main, popt rmove, popt usesreg, ps prcom, ps
+  access, scodgen argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute, sed dosub, sld
+  endload, sld setupout, sld ins_block, sld lay_out, strings main, troff getcw, uimage putsym, uimage readhdr, uimage
+  setsects, uimage process, upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour

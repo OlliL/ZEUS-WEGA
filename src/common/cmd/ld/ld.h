@@ -97,35 +97,22 @@ struct symbol **lookup_name();
 extern struct symbol *symtab;
 /* flag of -w (sld: wflag); put_name writes a symbol name and returns its length (copyname.c / printname.c) */
 extern int wflag;
-int put_name();
 /* output of words and bytes (sld: mput, put_int_buf); the swap flag of the input (sld: swapflg) */
-int mput();
 extern int swapflg;
-int longswap();
 /* flags and output buffers of the symbol output (sld: sflag, xflag, soutb); torigin: start of the text of the current object (Plexus) */
 extern int sflag, xflag;
 extern struct buf soutb;
 extern int torigin, nlocsym;
-int unpack_run();
-int put_sym();
 /* relocation bases of the object: text, data, bss (sld: ctrel, cdrel, cbrel) */
 extern int ctrel, cdrel, cbrel;
 limit_msg();
 extern struct symbol **symhash[];
 extern struct symbol *lastsym;
-int enter();
 extern struct symbol *nsym;
-int index16();
-int getfile();
-int dseek();
-int load2();
-int mkfsym();
-int load2arg();
 extern struct stream reloc;
 extern char libname[];
 extern char libpath[];
 extern int noswap;
-int getfile();
 char *rindex();
 char *grow_rlbuf();
 /* entry of the ranlib table (sld: rlent, 12 bytes) */
@@ -134,19 +121,9 @@ struct rlent {
 	char rname[8];
 };
 struct symbol **pslookup();
-int chk_ranlib();
-int sbrk();
-int load1();
-int swap();
-int load_header();
 extern struct rlent *rltab;
 extern int rlcnt;
-int ranlib_scan();
 char *ensure_buf();
-int lock_rlbuf();
-int unlock_rlbuf();
-int chk_ranlib();
-int getfile();
 /* output header of ld (sld: filhdr), 16 bit fields at bss 0x1062: the offsets are those of the code (readhdr, init_entry);
    ftsize and fdsize are the sizes of text and data in the file (8-bit objects: from hy and hx, else tsize and dsize) */
 struct filhdr {
@@ -187,25 +164,12 @@ struct fseg {
 };
 extern int hdrsz, segtsz;
 extern int idsep;
-int swab();
-int swap_quad();
-int readhdr();
 extern int oflag, iflag, fttotal, fdtotal;
 extern struct symbol *entrypt;
-int load2td();
-int half();
-int read_entry_hdr();
-int put_name();
-int symreloc();
-int put_sym();
-int dseek();
 struct symbol **lookup_name();
-int swap();
-int putw();
 struct areas { char kind; char pad; int tstart; int tsize; int tend; };
 extern struct areas areas[4];
 extern char secflg[5];
 extern char *secnam[4];
 extern int secorg[4];
-int place_sec();
 struct symbol **slookup();

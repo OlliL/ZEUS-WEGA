@@ -9,12 +9,10 @@
 bin/.contents
 bin/acctcom
 bin/adb
-bin/ar
 bin/as
 bin/bc
 bin/cas
 bin/cat
-bin/cc
 bin/chgrp
 bin/chkdiff
 bin/chkin
@@ -48,7 +46,6 @@ bin/grep
 bin/hd
 bin/kill
 bin/last
-bin/ld
 bin/ln
 bin/local
 bin/login
@@ -78,7 +75,6 @@ bin/rm
 bin/rmail
 bin/rmdir
 bin/rsh
-bin/scc
 bin/sh
 bin/size
 bin/sld
@@ -253,15 +249,11 @@ lib/as2d
 lib/asz2d
 lib/cnvt.o
 lib/doprnt.o
-lib/libl.a
 lib/libm.a
-lib/liby.a
 lib/scnvt.o
 lib/sdoprnt.o
 lib/slibc.a
-lib/slibl.a
 lib/slibm.a
-lib/sliby.a
 lost+found/.contents
 usr/.contents
 usr/acu/.contents
@@ -333,7 +325,6 @@ usr/bin/isrio
 usr/bin/join
 usr/bin/learn
 usr/bin/leave
-usr/bin/lex
 usr/bin/line
 usr/bin/lint
 usr/bin/logname
@@ -417,7 +408,6 @@ usr/bin/whois
 usr/bin/xargs
 usr/bin/xq
 usr/bin/xstr
-usr/bin/yacc
 usr/boot
 usr/dict/.contents
 usr/dict/hlista
@@ -1077,7 +1067,6 @@ usr/lib/learn/morefiles/L7.1a
 usr/lib/learn/play/.contents
 usr/lib/learn/tee
 usr/lib/lex/.contents
-usr/lib/lex/ncform
 usr/lib/libPW.a
 usr/lib/libacu.a
 usr/lib/libcisam.a
@@ -1197,7 +1186,6 @@ usr/lib/vtz/.contents
 usr/lib/vtz/numpad
 usr/lib/vtz/vipad
 usr/lib/whatis
-usr/lib/yaccpar
 usr/lost+found/.contents
 usr/man/.contents
 usr/man/man1/.contents

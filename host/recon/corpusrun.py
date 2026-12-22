@@ -1076,6 +1076,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         shutil.rmtree(md, ignore_errors=True)
     os.makedirs(md)
     env = dict(os.environ)
+    env['WEGA_ROOT'] = RUNROOT	# a native program looks its libraries up in the tree the original runs in (SYSTEM)
     env['Z8K_MACHINE'] = md
     env['Z8K_OVERLAY'] = overlay
     env['Z8K_WEGAFS'] = os.path.join(REPO, 'host', 'tools', 'wegafs.py')

@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact: the program is byte-identical, checked by host/tools/checkall.sh), note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
- "binary": "/bin/ld",
+ "compiler": "ccvm",
+ "binary": "/bin/ld (ZEUS 3.21)",
  "functions": {
   "f0000": {
    "file": "crt0",
@@ -23,13 +23,13 @@
   },
   "record": {
    "file": "ld.c",
-   "orig": "0x050c",
+   "orig": "0x0508",
    "size_orig": 112,
    "status": "exact"
   },
   "restore": {
    "file": "ld.c",
-   "orig": "0x057c",
+   "orig": "0x0578",
    "size_orig": 140,
    "status": "exact",
    "deviations": [
@@ -41,7 +41,7 @@
   },
   "putw": {
    "file": "ld.c",
-   "orig": "0x221e",
+   "orig": "0x221c",
    "size_orig": 80,
    "status": "exact",
    "deviations": [
@@ -53,31 +53,31 @@
   },
   "grow_rlbuf": {
    "file": "symbols.c",
-   "orig": "0x2b92",
+   "orig": "0x2b8e",
    "size_orig": 100,
    "status": "exact"
   },
   "lock_rlbuf": {
    "file": "symbols.c",
-   "orig": "0x2bf6",
+   "orig": "0x2bf2",
    "size_orig": 6,
    "status": "exact"
   },
   "unlock_rlbuf": {
    "file": "symbols.c",
-   "orig": "0x2bfc",
+   "orig": "0x2bf8",
    "size_orig": 6,
    "status": "exact"
   },
   "grow_heap": {
    "file": "symbols.c",
-   "orig": "0x2c20",
+   "orig": "0x2c1c",
    "size_orig": 44,
    "status": "exact"
   },
   "mget": {
    "file": "ld.c",
-   "orig": "0x1a9a",
+   "orig": "0x1a98",
    "size_orig": 112,
    "status": "exact",
    "deviations": [
@@ -89,7 +89,7 @@
   },
   "dseek": {
    "file": "ld.c",
-   "orig": "0x1b38",
+   "orig": "0x1b36",
    "size_orig": 290,
    "status": "exact",
    "deviations": [
@@ -101,7 +101,7 @@
   },
   "get": {
    "file": "ld.c",
-   "orig": "0x1c6c",
+   "orig": "0x1c6a",
    "size_orig": 118,
    "status": "exact",
    "deviations": [
@@ -113,7 +113,7 @@
   },
   "error": {
    "file": "ld.c",
-   "orig": "0x1e86",
+   "orig": "0x1e84",
    "size_orig": 156,
    "status": "exact",
    "deviations": [
@@ -125,7 +125,7 @@
   },
   "half": {
    "file": "ld.c",
-   "orig": "0x1c5a",
+   "orig": "0x1c58",
    "size_orig": 18,
    "status": "exact",
    "deviations": [
@@ -137,7 +137,7 @@
   },
   "high_byte": {
    "file": "ld.c",
-   "orig": "0x1a74",
+   "orig": "0x1a72",
    "size_orig": 38,
    "status": "exact",
    "deviations": [
@@ -149,7 +149,7 @@
   },
   "lookloc": {
    "file": "ld.c",
-   "orig": "0x1f22",
+   "orig": "0x1f20",
    "size_orig": 66,
    "status": "exact",
    "deviations": [
@@ -161,7 +161,7 @@
   },
   "eq": {
    "file": "ld.c",
-   "orig": "0x21f2",
+   "orig": "0x21f0",
    "size_orig": 44,
    "status": "exact",
    "deviations": [
@@ -173,7 +173,7 @@
   },
   "put_int_buf": {
    "file": "ld.c",
-   "orig": "0x226e",
+   "orig": "0x226c",
    "size_orig": 46,
    "status": "exact",
    "deviations": [
@@ -185,7 +185,7 @@
   },
   "flush": {
    "file": "ld.c",
-   "orig": "0x229c",
+   "orig": "0x229a",
    "size_orig": 76,
    "status": "exact",
    "deviations": [
@@ -197,7 +197,7 @@
   },
   "copy": {
    "file": "ld.c",
-   "orig": "0x1a12",
+   "orig": "0x1a10",
    "size_orig": 98,
    "status": "exact",
    "deviations": [
@@ -221,7 +221,7 @@
   },
   "tcreat": {
    "file": "ld.c",
-   "orig": "0x120e",
+   "orig": "0x120a",
    "size_orig": 154,
    "status": "exact",
    "deviations": [
@@ -234,12 +234,12 @@
   "put_all": {
    "file": "symbols.c",
    "orig": "0x282e",
-   "size_orig": 52,
+   "size_orig": 48,
    "status": "exact"
   },
   "slookup": {
    "file": "symbols.c",
-   "orig": "0x26ac",
+   "orig": "0x2698",
    "size_orig": 30,
    "status": "exact",
    "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word).",
@@ -249,31 +249,36 @@
   },
   "pslookup": {
    "file": "symbols.c",
-   "orig": "0x26ca",
+   "orig": "0x26b6",
    "size_orig": 30,
    "status": "exact"
   },
   "lookup_name": {
    "file": "symbols.c",
-   "orig": "0x25dc",
-   "size_orig": 208,
+   "orig": "0x25cc",
+   "size_orig": 204,
    "status": "exact"
   },
   "next_entry": {
    "file": "symbols.c",
-   "orig": "0x2aa6",
+   "orig": "0x2aa2",
    "size_orig": 94,
-   "status": "exact"
+   "status": "exact",
+   "note": "Odd form: two unused locals (4 bytes) for the frame of the original.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ]
   },
   "warn_sym_redef": {
    "file": "symbols.c",
-   "orig": "0x2862",
+   "orig": "0x285e",
    "size_orig": 236,
    "status": "exact"
   },
   "mput": {
    "file": "ld.c",
-   "orig": "0x1b0a",
+   "orig": "0x1b08",
    "size_orig": 46,
    "status": "exact",
    "deviations": [
@@ -291,7 +296,7 @@
   },
   "add": {
    "file": "ld.c",
-   "orig": "0x089a",
+   "orig": "0x0896",
    "size_orig": 50,
    "status": "exact",
    "deviations": [
@@ -303,37 +308,37 @@
   },
   "unpack_run": {
    "file": "copyname.c",
-   "orig": "0x22e8",
-   "size_orig": 120,
+   "orig": "0x22e6",
+   "size_orig": 116,
    "status": "exact"
   },
   "cp8c": {
    "file": "copyname.c",
-   "orig": "0x2360",
-   "size_orig": 130,
+   "orig": "0x235a",
+   "size_orig": 126,
    "status": "exact"
   },
   "put_name": {
    "file": "printname.c",
-   "orig": "0x23e2",
-   "size_orig": 184,
+   "orig": "0x23d8",
+   "size_orig": 178,
    "status": "exact"
   },
   "read_entry_hdr": {
    "file": "symbols.c",
-   "orig": "0x249a",
+   "orig": "0x248a",
    "size_orig": 104,
    "status": "exact"
   },
   "ldrsym": {
    "file": "symbols.c",
-   "orig": "0x2502",
+   "orig": "0x24f2",
    "size_orig": 160,
    "status": "exact"
   },
   "mkfsym": {
    "file": "symbols.c",
-   "orig": "0x25a2",
+   "orig": "0x2592",
    "size_orig": 58,
    "status": "exact"
   },
@@ -345,19 +350,20 @@
   },
   "limit_msg": {
    "file": "symbols.c",
-   "orig": "0x2c02",
+   "orig": "0x2bfe",
    "size_orig": 30,
    "status": "exact"
   },
   "enter": {
    "file": "symbols.c",
-   "orig": "0x26e8",
-   "size_orig": 126,
-   "status": "exact"
+   "orig": "0x26d4",
+   "size_orig": 146,
+   "status": "exact",
+   "note": "ZEUS 1.9 clears the hash slots of the entries a long name takes; WEGA 1.8 left them as they were."
   },
   "index16": {
    "file": "symbols.c",
-   "orig": "0x2b04",
+   "orig": "0x2b00",
    "size_orig": 54,
    "status": "exact",
    "note": "Odd form: unused local spare for the frame of the original (sld index16, built by the shipped scc, has the same word: in the common source, a guess).",
@@ -368,7 +374,7 @@
   },
   "load2arg": {
    "file": "ld.c",
-   "orig": "0x13ca",
+   "orig": "0x13c8",
    "size_orig": 136,
    "status": "exact",
    "deviations": [
@@ -380,7 +386,7 @@
   },
   "getfile": {
    "file": "ld.c",
-   "orig": "0x1ce2",
+   "orig": "0x1ce0",
    "size_orig": 420,
    "status": "exact",
    "deviations": [
@@ -392,30 +398,35 @@
   },
   "ensure_buf": {
    "file": "symbols.c",
-   "orig": "0x2b3a",
+   "orig": "0x2b36",
    "size_orig": 88,
-   "status": "exact"
+   "status": "exact",
+   "note": "`return rlbuf;` in the branch that takes the new buffer, `return grow_rlbuf(n);` behind it: with one return at the end popt moves its load in front of the jump.",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ]
   },
   "chk_ranlib": {
    "file": "symbols.c",
-   "orig": "0x294e",
+   "orig": "0x294a",
    "size_orig": 136,
    "status": "exact",
-   "note": "`if (q2 == 0) continue;` in front of the test of the type (as in sld); the register variable r is not used: it saves r14 as the original.",
+   "note": "`if (q2 == 0) continue;` in front of the test of the type (as in sld); the register variable r and the local in front of e are not used: r14 and a frame word as the original.",
    "symptoms": [
     "S-REG-SCRATCH",
-    "S-REG-RELOAD"
+    "S-REG-RELOAD",
+    "S-FRAME-SIZE"
    ]
   },
   "table16_entry": {
    "file": "symbols.c",
-   "orig": "0x29d6",
+   "orig": "0x29d2",
    "size_orig": 208,
    "status": "exact"
   },
   "finishout": {
    "file": "ld.c",
-   "orig": "0x194a",
+   "orig": "0x1948",
    "size_orig": 200,
    "status": "exact",
    "deviations": [
@@ -427,7 +438,7 @@
   },
   "load_header": {
    "file": "ld.c",
-   "orig": "0x0714",
+   "orig": "0x0710",
    "size_orig": 158,
    "status": "exact",
    "deviations": [
@@ -439,7 +450,7 @@
   },
   "ranlib_scan": {
    "file": "ld.c",
-   "orig": "0x07b2",
+   "orig": "0x07ae",
    "size_orig": 232,
    "status": "exact",
    "deviations": [
@@ -463,7 +474,7 @@
   },
   "load1arg": {
    "file": "ld.c",
-   "orig": "0x0608",
+   "orig": "0x0604",
    "size_orig": 268,
    "status": "exact",
    "deviations": [
@@ -475,8 +486,8 @@
   },
   "init_entry": {
    "file": "ld.c",
-   "orig": "0x12a8",
-   "size_orig": 290,
+   "orig": "0x12a4",
+   "size_orig": 292,
    "status": "exact",
    "deviations": [
     {
@@ -487,7 +498,7 @@
   },
   "readhdr": {
    "file": "ld.c",
-   "orig": "0x1f64",
+   "orig": "0x1f62",
    "size_orig": 654,
    "status": "exact",
    "deviations": [
@@ -499,7 +510,7 @@
   },
   "setupout": {
    "file": "ld.c",
-   "orig": "0x108e",
+   "orig": "0x108a",
    "size_orig": 384,
    "status": "exact",
    "deviations": [
@@ -511,7 +522,7 @@
   },
   "load2": {
    "file": "ld.c",
-   "orig": "0x1452",
+   "orig": "0x1450",
    "size_orig": 732,
    "status": "exact",
    "deviations": [
@@ -519,11 +530,16 @@
      "verdict": "wega",
      "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
     }
+   ],
+   "note": "`char *calloc();` in front of it (likewise strchr, strrchr and atoi in front of get, getfile, readhdr) is not used: it counts as a symbol entry.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
    ]
   },
   "load2td": {
    "file": "ld.c",
-   "orig": "0x172e",
+   "orig": "0x172c",
    "size_orig": 540,
    "status": "exact",
    "deviations": [
@@ -535,7 +551,7 @@
   },
   "place_sec": {
    "file": "ld.c",
-   "orig": "0x0d9c",
+   "orig": "0x0d98",
    "size_orig": 754,
    "status": "exact",
    "deviations": [
@@ -550,10 +566,9 @@
    "orig": "0x009c",
    "size_orig": 724,
    "status": "exact",
-   "note": "Odd form: unused local num for the frame of the original.",
+   "note": "Unused local num: Plexus main uses it (unsigned num).",
    "symptoms": [
-    "S-FRAME-SIZE",
-    "S-ODD-FORM"
+    "S-FRAME-SIZE"
    ],
    "deviations": [
     {
@@ -565,7 +580,7 @@
   "endload": {
    "file": "ld.c",
    "orig": "0x45e",
-   "size_orig": 174,
+   "size_orig": 170,
    "status": "exact",
    "deviations": [
     {
@@ -584,6 +599,11 @@
      "verdict": "wega",
      "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
     }
+   ],
+   "note": "Plain `return 0;` behind the message: with a goto to a common return popt moves the clear in front of the jump. The names of the locals (ndef, nloc, mtype of Plexus) count, see middle.",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-FRAME-SIZE"
    ]
   },
   "middle": {
@@ -596,6 +616,10 @@
      "verdict": "wega",
      "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
     }
+   ],
+   "note": "The frame words of vm depend on the names of the locals of this and the functions before it (the order in which clearst frees the entries): the names are a set that gives the frames of the original, not proven.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "(ld.c)": {

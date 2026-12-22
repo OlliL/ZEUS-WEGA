@@ -1,6 +1,6 @@
-# ld: the nonsegmented loader of WEGA (/bin/ld, E711, SCCS ld.c 1.18), reconstructed from /bin/ld.
+# ld: the nonsegmented loader of ZEUS 3.21 (/bin/ld, E711, SCCS ld.c 1.18 05/26/84), byte-identical.
 #
-#   make link        ld, linked with libc-v9.a
+#   make link        ld, linked with the libc of the system (../../lib/libc)
 #   make install PREFIX=dir
 #   make clean
 
@@ -14,14 +14,14 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
+CC = ccvm
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
 LDBIN = ldvw
 CAS = casvw
-LIBC = ../../../../old/lib/libc-v9.a
+LIBC = ../../lib/libc/build/nonseg/libc.a
 CFLAGS = -O
 PREFIX = /
 STRIP = strip

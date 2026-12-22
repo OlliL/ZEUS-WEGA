@@ -10,7 +10,7 @@
 #include "ld.h"
 #include <errno.h>
 
-static char sccsid[] __attribute__((unused)) = "@[$]ld.c\t1.18  06/27/83 16:44:24 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]ld.c\t1.18  05/26/84 22:15:38 - Zilog Inc";
 
 char premeof[] = "Premature EOF";
 char symdef[] = "__.SYMDEF";
