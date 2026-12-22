@@ -13,6 +13,14 @@
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv0
@@ -56,13 +64,13 @@ crt0-SEND.o crt0-LOAD.o: crt0-SEND.s crt0-LOAD.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 SEND.o: SEND.c
-	$(CC) $(CFLAGS) -c SEND.c
+	$(CC) $(CFLAGS) -c $(INC) SEND.c
 
 getch.o: getch.c
-	$(CC) $(CFLAGS) -c getch.c
+	$(CC) $(CFLAGS) -c $(INC) getch.c
 
 LOAD.o: LOAD.c
-	$(CCVM) -O $(SHIP) -c LOAD.c
+	$(CCVM) -O $(SHIP) -c $(INC) LOAD.c
 
 install: SEND
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin

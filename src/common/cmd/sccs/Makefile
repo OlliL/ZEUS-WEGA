@@ -12,6 +12,14 @@
 #   make clean
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 SHELL = /bin/sh
 
@@ -56,7 +64,7 @@ crt0-admin.o: crt0-admin.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-admin.s; fi
 
 admin.o: src/admin.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/admin.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/admin.c
 
 bdiff: crt0-bdiff.o bdiff.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-bdiff.o bdiff.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
@@ -68,7 +76,7 @@ crt0-bdiff.o: crt0-bdiff.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-bdiff.s; fi
 
 bdiff.o: src/bdiff.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/bdiff.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/bdiff.c
 
 comb: crt0-comb.o comb.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-comb.o comb.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
@@ -80,7 +88,7 @@ crt0-comb.o: crt0-comb.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-comb.s; fi
 
 comb.o: src/comb.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/comb.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/comb.c
 
 delta: crt0-delta.o delta.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-delta.o delta.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
@@ -92,7 +100,7 @@ crt0-delta.o: crt0-delta.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-delta.s; fi
 
 delta.o: src/delta.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/delta.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/delta.c
 
 get: crt0-get.o get.o lib/comobj.a $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-get.o get.o lib/comobj.a $(LIBPW) $(LIBC_V9)
@@ -104,7 +112,7 @@ crt0-get.o: crt0-get.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-get.s; fi
 
 get.o: src/get.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/get.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/get.c
 
 help: crt0-help.o help.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-help.o help.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
@@ -116,7 +124,7 @@ crt0-help.o: crt0-help.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-help.s; fi
 
 help.o: src/help.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/help.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/help.c
 
 prs: crt0-prs.o prs.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-prs.o prs.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
@@ -128,7 +136,7 @@ crt0-prs.o: crt0-prs.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-prs.s; fi
 
 prs.o: src/prs.c hdr/defines.h hdr/had.h
-	$(CCV1P) $(CFLAGS) -I../../head -c src/prs.c
+	$(CCV1P) $(CFLAGS) -I../../head -c $(INC) src/prs.c
 
 rmchg: crt0-rmchg.o rmchg.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-rmchg.o rmchg.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
@@ -140,7 +148,7 @@ crt0-rmchg.o: crt0-rmchg.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-rmchg.s; fi
 
 rmchg.o: src/rmchg.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/rmchg.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/rmchg.c
 
 unget: crt0-unget.o unget.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-unget.o unget.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
@@ -152,7 +160,7 @@ crt0-unget.o: crt0-unget.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-unget.s; fi
 
 unget.o: src/unget.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/unget.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/unget.c
 
 val: crt0-val.o val.o lib/comobj.a $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-val.o val.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
@@ -164,7 +172,7 @@ crt0-val.o: crt0-val.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-val.s; fi
 
 val.o: src/val.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c src/val.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/val.c
 
 lib/comobj.a: FORCE
 	cd lib ; $(MAKE) CCV1=$(CCV1) CCV1L=$(CCV1L) comobj.a
@@ -173,7 +181,7 @@ FORCE:
 
 # macros.h (src/head) declares Statbuf: the bss of the original has it
 what.o: src/what.c
-	$(CCV1) $(CFLAGS) -I../../head -c src/what.c
+	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/what.c
 
 install: what admin bdiff comb delta get help prs rmchg unget val
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) install PREFIX=$(PREFIX) ; cd .. ; done

@@ -10,6 +10,14 @@
 #   make install PREFIX=dir    install dir/etc/dqueuer, dir/usr/bin/xq, dir/usr/bin/nq (4751; lpr a link of nq) and below dir/usr/spool/queuer (config mode 664, logfile mode 640)
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 # the libc of WEGA 3.1 (libc-v21.a: vw, increment 205)
 LIBC = ../../../../old/lib/libc-v21.a
@@ -48,7 +56,7 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 .c.o:
-	$(CCVQ) $(CFLAGS) -c $<
+	$(CCVQ) $(CFLAGS) -c $(INC) $<
 
 $(DQOBJ) $(XQOBJ) $(NQOBJ): queuer.h
 
@@ -72,13 +80,13 @@ crt0-nq.o: crt0-nq.s
 
 # the modules of nq and xq (-DNQXQ) in xqmod/
 xqmod/acfdigest.o: acfdigest.c
-	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../acfdigest.c
+	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../acfdigest.c
 xqmod/summary.o: summary.c
-	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../summary.c
+	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../summary.c
 xqmod/icom.o: icom.c
-	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../icom.c
+	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../icom.c
 xqmod/misc.o: misc.c
-	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c ../misc.c
+	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../misc.c
 
 install: dqueuer xq nq
 	sh ../../../mkdirs.sh $(PREFIX)/etc

@@ -7,6 +7,13 @@
 #   make install PREFIX=dir, make oldinstall PREFIX=dir (dir/lib/VER/)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 CC = ccv0p
 CAS = cas
@@ -30,46 +37,46 @@ all: $(ALL_TARGETS)
 old: $(OLD_TARGETS)
 
 build/nonseg/codgen: crt0.o FORCE
-	cd build/nonseg    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen
+	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen
 build/nonsegv0/codgen: crt0.o FORCE
-	cd build/nonsegv0  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0"
+	cd build/nonsegv0  ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0"
 build/nonsegv0a/codgen: crt0.o FORCE
-	cd build/nonsegv0a ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0A"
+	cd build/nonsegv0a ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0A"
 build/nonsegv0z/codgen: crt0.o FORCE
-	cd build/nonsegv0z ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0Z"
+	cd build/nonsegv0z ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0Z"
 build/nonsegv0p/codgen: crt0.o FORCE
-	cd build/nonsegv0p ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0P"
+	cd build/nonsegv0p ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0P"
 build/nonsegv1/codgen: crt0.o FORCE
-	cd build/nonsegv1  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1"
+	cd build/nonsegv1  ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1"
 build/nonsegv1c/codgen: crt0.o FORCE
-	cd build/nonsegv1c ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1C"
+	cd build/nonsegv1c ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1C"
 # v1j (01/04/83, the acct programs of that day); v1l (01/14/83: lex, regcmp; the users of the former v1q): the switch sets of both in oldcc.h
 build/nonsegv1j/codgen: crt0.o FORCE
-	cd build/nonsegv1j ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1J"
+	cd build/nonsegv1j ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1J"
 build/nonsegv1l/codgen: crt0.o FORCE
-	cd build/nonsegv1l ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1L"
+	cd build/nonsegv1l ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1L"
 
 build/seg/scodgen: crt0.o FORCE
-	cd build/seg   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CFLAGS="$(CFLAGS) -DSEG"
+	cd build/seg   ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CFLAGS="$(CFLAGS) -DSEG"
 build/segv1/scodgen: crt0.o FORCE
-	cd build/segv1 ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_V1"
+	cd build/segv1 ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_V1"
 build/segv1c/scodgen: crt0.o FORCE
-	cd build/segv1c ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_V1C"
+	cd build/segv1c ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_V1C"
 
 build/segvc/scodgen: crt0.o FORCE
-	cd build/segvc ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VC"
+	cd build/segvc ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VC"
 
 build/nonsegvl/codgen: crt0.o FORCE
-	cd build/nonsegvl ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VL"
+	cd build/nonsegvl ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VL"
 build/segvl/scodgen: crt0.o FORCE
-	cd build/segvl ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VL"
+	cd build/segvl ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VL"
 
 # vq: the shipped codgen with OLD_D65, for the spooler programs dqueuer, nq, xq, lpr
 build/nonsegvq/codgen: crt0.o FORCE
-	cd build/nonsegvq ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VQ"
+	cd build/nonsegvq ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VQ"
 
 build/segvk/scodgen: crt0.o FORCE
-	cd build/segvk ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VK"
+	cd build/segvk ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VK"
 
 clean:
 	for d in $(ALL_TARGETS) $(OLD_TARGETS) ; do\
@@ -141,33 +148,33 @@ scodgen: $(SEG_OBJS) ../../crt0.o
 $(NONSEG_OBJS) $(SEG_OBJS): ../../mfile3 ../../../mip/manifest ../../../mip/rdr.h ../../../z8000/macdefs ../../../z8000/mac2defs
 
 reader3.o: ../../reader3.c
-	$(CC) $(CFLAGS) -c ../../reader3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../reader3.c
 rdr3.o: ../../rdr3.c ../../../mip/rdr.2.5
-	$(CC) $(CFLAGS) -c ../../rdr3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../rdr3.c
 local3.o: ../../local3.c
-	$(CC) $(CFLAGS) -c ../../local3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../local3.c
 order3.o: ../../order3.c
-	$(CC) $(CFLAGS) -c ../../order3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../order3.c
 match3.o: ../../match3.c
-	$(CC) $(CFLAGS) -c ../../match3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../match3.c
 allo3.o: ../../allo3.c
-	$(CC) $(CFLAGS) -c ../../allo3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../allo3.c
 regallo3.o: ../../regallo3.c
-	$(CC) $(CFLAGS) -c ../../regallo3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../regallo3.c
 comm3.o: ../../comm3.c ../../../mip/common.2.5
-	$(CC) $(CFLAGS) -c ../../comm3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../comm3.c
 wrt3.o: ../../wrt3.c
-	$(CC) $(CFLAGS) -c ../../wrt3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../wrt3.c
 regs3.o: ../../regs3.c
-	$(CC) $(CFLAGS) -c ../../regs3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../regs3.c
 lcl3.o: ../../lcl3.c
-	$(CC) $(CFLAGS) -c ../../lcl3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../lcl3.c
 tr3.o: ../../tr3.c
-	$(CC) $(CFLAGS) -c ../../tr3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../tr3.c
 optim3.o: ../../optim3.c ../../../mip/optim.2.5
-	$(CC) $(CFLAGS) -c ../../optim3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../optim3.c
 table3.o: ../../table3.c ../../table3.nzcc.c ../../table3.szcc.c
-	$(CC) $(CFLAGS) -c ../../table3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../table3.c
 
 FORCE:
 

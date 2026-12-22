@@ -8,6 +8,14 @@
 #   make install PREFIX=dir   dir/usr/lib/libcisam.a, dir/usr/lib/slibcisam.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1c
@@ -24,10 +32,10 @@ OBJS = build.o open.o read.o audit.o btree.o node.o item.o key.o lock.o supp.o b
 all: build/nonseg/libcisam.a build/seg/slibcisam.a
 
 build/nonseg/libcisam.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcisam.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcisam.a
 
 build/seg/slibcisam.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcisam.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcisam.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
@@ -57,33 +65,33 @@ slibcisam.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library_s.SC
 ###################
 
 build.o: ../../build.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../build.c
+	$(CC) $(CFLAGS) -c $(INC) ../../build.c
 open.o: ../../open.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../open.c
+	$(CC) $(CFLAGS) -c $(INC) ../../open.c
 read.o: ../../read.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../read.c
+	$(CC) $(CFLAGS) -c $(INC) ../../read.c
 audit.o: ../../audit.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../audit.c
+	$(CC) $(CFLAGS) -c $(INC) ../../audit.c
 btree.o: ../../btree.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../btree.c
+	$(CC) $(CFLAGS) -c $(INC) ../../btree.c
 node.o: ../../node.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../node.c
+	$(CC) $(CFLAGS) -c $(INC) ../../node.c
 item.o: ../../item.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../item.c
+	$(CC) $(CFLAGS) -c $(INC) ../../item.c
 key.o: ../../key.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../key.c
+	$(CC) $(CFLAGS) -c $(INC) ../../key.c
 lock.o: ../../lock.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../lock.c
+	$(CC) $(CFLAGS) -c $(INC) ../../lock.c
 supp.o: ../../supp.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../supp.c
+	$(CC) $(CFLAGS) -c $(INC) ../../supp.c
 buf.o: ../../buf.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../buf.c
+	$(CC) $(CFLAGS) -c $(INC) ../../buf.c
 util.o: ../../util.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../util.c
+	$(CC) $(CFLAGS) -c $(INC) ../../util.c
 isdef.o: ../../isdef.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../isdef.c
+	$(CC) $(CFLAGS) -c $(INC) ../../isdef.c
 isperror.o: ../../isperror.c ../../isint.h
-	$(CC) $(CFLAGS) -c ../../isperror.c
+	$(CC) $(CFLAGS) -c $(INC) ../../isperror.c
 
 FORCE:
 

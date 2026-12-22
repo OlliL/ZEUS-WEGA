@@ -8,6 +8,14 @@
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 SHELL = /bin/sh
 
@@ -35,7 +43,7 @@ acctdisk: crt0-acdisk.o acctdisk.o $(LIBC)
 	$(LD) -e start -o $@ crt0-acdisk.o acctdisk.o $(LIBC)
 
 acctdisk.o: acctdisk.c acctdef.h tacct.h
-	$(CCV1J) $(CFLAGS) -c acctdisk.c
+	$(CCV1J) $(CFLAGS) -c $(INC) acctdisk.c
 
 crt0-acdisk.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctdisk > $@
@@ -47,7 +55,7 @@ accton: crt0-accton.o accton.o $(LIBC)
 	$(LD) -e start -o $@ crt0-accton.o accton.o $(LIBC)
 
 accton.o: accton.c
-	$(CCV1J) $(CFLAGS) -c accton.c
+	$(CCV1J) $(CFLAGS) -c $(INC) accton.c
 
 crt0-accton.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh accton > $@
@@ -59,7 +67,7 @@ acctwtmp: crt0-acwtmp.o acctwtmp.o $(LIBC)
 	$(LD) -e start -o $@ crt0-acwtmp.o acctwtmp.o $(LIBC)
 
 acctwtmp.o: acctwtmp.c
-	$(CCV1J) $(CFLAGS) -c acctwtmp.c
+	$(CCV1J) $(CFLAGS) -c $(INC) acctwtmp.c
 
 crt0-acwtmp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctwtmp > $@
@@ -71,7 +79,7 @@ acctcon2: crt0-accon2.o acctcon2.o $(LIBC)
 	$(LD) -e start -o $@ crt0-accon2.o acctcon2.o $(LIBC)
 
 acctcon2.o: acctcon2.c acctdef.h ctmp.h tacct.h
-	$(CCV1J) $(CFLAGS) -c acctcon2.c
+	$(CCV1J) $(CFLAGS) -c $(INC) acctcon2.c
 
 crt0-accon2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctcon2 > $@
@@ -83,7 +91,7 @@ wtmpfix: crt0-wtmpfix.o wtmpfix.o $(LIBC)
 	$(LD) -e start -o $@ crt0-wtmpfix.o wtmpfix.o $(LIBC)
 
 wtmpfix.o: wtmpfix.c
-	$(CCV1J) $(CFLAGS) -c wtmpfix.c
+	$(CCV1J) $(CFLAGS) -c $(INC) wtmpfix.c
 
 crt0-wtmpfix.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh wtmpfix > $@
@@ -95,7 +103,7 @@ fwtmp: crt0-fwtmp.o fwtmp.o $(LIBC)
 	$(LD) -e start -o $@ crt0-fwtmp.o fwtmp.o $(LIBC)
 
 fwtmp.o: fwtmp.c
-	$(CCV1J) $(CFLAGS) -c fwtmp.c
+	$(CCV1J) $(CFLAGS) -c $(INC) fwtmp.c
 
 crt0-fwtmp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh fwtmp > $@
@@ -107,7 +115,7 @@ acctdusg: crt0-acdusg.o acctdusg.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acdusg.o acctdusg.o $(ACCTLIB) $(LIBC)
 
 acctdusg.o: acctdusg.c
-	$(CCV1J) $(CFLAGS) -c acctdusg.c
+	$(CCV1J) $(CFLAGS) -c $(INC) acctdusg.c
 
 crt0-acdusg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctdusg > $@
@@ -119,7 +127,7 @@ acctcms: crt0-acctcms.o acctcms.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acctcms.o acctcms.o $(ACCTLIB) $(LIBC)
 
 acctcms.o: acctcms.c acctdef.h
-	$(CCV1J) $(CFLAGS) -c acctcms.c
+	$(CCV1J) $(CFLAGS) -c $(INC) acctcms.c
 
 crt0-acctcms.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctcms > $@
@@ -131,7 +139,7 @@ acctprc2: crt0-acprc2.o acctprc2.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acprc2.o acctprc2.o $(ACCTLIB) $(LIBC)
 
 acctprc2.o: acctprc2.c acctdef.h ptmp.h tacct.h
-	$(CCV1J) $(CFLAGS) -c acctprc2.c
+	$(CCV1J) $(CFLAGS) -c $(INC) acctprc2.c
 
 crt0-acprc2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctprc2 > $@
@@ -143,7 +151,7 @@ acctmerg: crt0-acmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acmerg.o acctmerg.o $(ACCTLIB) $(LIBC)
 
 acctmerg.o: acctmerg.c acctdef.h tacct.h
-	$(CCV1J) $(CFLAGS) -c acctmerg.c
+	$(CCV1J) $(CFLAGS) -c $(INC) acctmerg.c
 
 crt0-acmerg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctmerg > $@
@@ -155,7 +163,7 @@ acctprc1: crt0-acprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
 	$(LD) -e start -o $@ crt0-acprc1.o acctprc1.o $(ACCTLIB) $(LIBC)
 
 acctprc1.o: acctprc1.c acctdef.h ctmp.h ptmp.h
-	$(CCV1J) $(CFLAGS) -c acctprc1.c
+	$(CCV1J) $(CFLAGS) -c $(INC) acctprc1.c
 
 crt0-acprc1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctprc1 > $@
@@ -167,7 +175,7 @@ acctcon1: crt0-accon1.o acctcon1.o $(ACCTLIB1) $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-accon1.o acctcon1.o $(ACCTLIB1) $(LIBC_V9)
 
 acctcon1.o: acctcon1.c acctdef.h ctmp.h
-	$(CCV1) $(CFLAGS) -c acctcon1.c
+	$(CCV1) $(CFLAGS) -c $(INC) acctcon1.c
 
 crt0-accon1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctcon1 > $@
@@ -179,7 +187,7 @@ acctcom: crt0-acctcom.o acctcom.o $(ACCTLIB1) $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-acctcom.o acctcom.o $(ACCTLIB1) $(LIBC_V4)
 
 acctcom.o: acctcom.c acctdef.h
-	$(CCV1) $(CFLAGS) -c acctcom.c
+	$(CCV1) $(CFLAGS) -c $(INC) acctcom.c
 
 crt0-acctcom.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh acctcom > $@

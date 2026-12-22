@@ -8,6 +8,14 @@
 #   make install PREFIX=dir    install dir/usr/bin/nroff (751, stripped) and below dir/usr/lib (mode 644)
 
 # CC: nroff (the compiler of 07/83: ccv1m, the passes of v1 with the cparse of vm); CCS: the programs of the build (suftabmake, bldtab)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1m
@@ -30,7 +38,7 @@ all: nroff suftab
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done
 
 suftab: suftabmake.c suftab.c
-	$(CCS) $(SHIP) -o suftabmake suftabmake.c
+	$(CCS) $(SHIP) -o suftabmake $(INC) suftabmake.c
 	$(RUN) ./suftabmake
 	rm -f suftabmake
 
@@ -55,10 +63,10 @@ rqtab.dt: bldtab def.rq.names
 	$(RUN) ./bldtab 350 def.rq.names > $@
 
 bldtab: bldtab.c tdef.hd
-	$(CCS) $(SHIP) -O -o bldtab bldtab.c
+	$(CCS) $(SHIP) -O -o bldtab $(INC) bldtab.c
 
 .c.o:
-	$(CC) $(CFLAGS) $(DEFS) -c $<
+	$(CC) $(CFLAGS) $(DEFS) -c $(INC) $<
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib

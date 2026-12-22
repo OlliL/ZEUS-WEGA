@@ -9,6 +9,14 @@
 #   make clean
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 SHELL = /bin/sh
 
@@ -38,13 +46,13 @@ scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
 ps.o: ps.c
-	$(SCC) $(CFLAGS) -c ps.c
+	$(SCC) $(CFLAGS) -c $(INC) ps.c
 
 kva.o: kva.c
-	$(SCCVK) $(CFLAGS) -c kva.c
+	$(SCCVK) $(CFLAGS) -c $(INC) kva.c
 
 kpa.o: kpa.c
-	$(SCCVK) $(CFLAGS) -c kpa.c
+	$(SCCVK) $(CFLAGS) -c $(INC) kpa.c
 
 install: ps
 	sh ../../../mkdirs.sh $(PREFIX)/bin

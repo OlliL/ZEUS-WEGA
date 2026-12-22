@@ -5,6 +5,14 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and LIB1
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 SCCVK = sccvk
@@ -27,26 +35,26 @@ LIB1: $(OBJ) arhdr.s ../mkar.sh
 	sh ../mkar.sh LIB1 arhdr.o $(OBJ)
 
 .c.o:
-	$(SCCVK) $(CFLAGS) -c $<
+	$(SCCVK) $(CFLAGS) -c $(INC) $<
 
 # the modules of WEGA (no version string): the shipped scc
 machdep.o: machdep.c
-	$(CC) $(CFLAGS) -c machdep.c
+	$(CC) $(CFLAGS) -c $(INC) machdep.c
 
 main.o: main.c
-	$(CC) $(CFLAGS) -c main.c
+	$(CC) $(CFLAGS) -c $(INC) main.c
 
 prf.o: prf.c
-	$(CC) $(CFLAGS) -c prf.c
+	$(CC) $(CFLAGS) -c $(INC) prf.c
 
 rdwri.o: rdwri.c
-	$(CC) $(CFLAGS) -c rdwri.c
+	$(CC) $(CFLAGS) -c $(INC) rdwri.c
 
 timer.o: timer.c
-	$(CC) $(CFLAGS) -c timer.c
+	$(CC) $(CFLAGS) -c $(INC) timer.c
 
 trap.o: trap.c
-	$(CC) $(CFLAGS) -c trap.c
+	$(CC) $(CFLAGS) -c $(INC) trap.c
 
 install: LIB1
 	sh ../../../mkdirs.sh $(IDIR)

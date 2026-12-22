@@ -6,6 +6,13 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -31,16 +38,16 @@ ld: $(COBJS) $(LINKOBJS)
 	$(LDBIN) -i -e start $(LINKOBJS) $(LIBC) -o $@
 
 copyname.o: copyname.c ld.h
-	$(CC) $(CFLAGS) -c copyname.c
+	$(CC) $(CFLAGS) -c $(INC) copyname.c
 
 ld.o: ld.c ld.h
-	$(CC) $(CFLAGS) -c ld.c
+	$(CC) $(CFLAGS) -c $(INC) ld.c
 
 printname.o: printname.c ld.h
-	$(CC) $(CFLAGS) -c printname.c
+	$(CC) $(CFLAGS) -c $(INC) printname.c
 
 symbols.o: symbols.c ld.h
-	$(CC) $(CFLAGS) -c symbols.c
+	$(CC) $(CFLAGS) -c $(INC) symbols.c
 
 crt0.s: $(CRT)/mkcrt0.sh $(CRT)/crt0.s.in $(CRT)/crt0.list
 	sh $(CRT)/mkcrt0.sh ld > $@

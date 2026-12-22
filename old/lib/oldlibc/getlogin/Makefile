@@ -1,5 +1,12 @@
 # oldlibc/getlogin: the modules of the libraries, made by ../Makefile (target objs)
 
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = cc
@@ -12,11 +19,11 @@ CAS = cas
 objs: 0_1.o 0_2.o
 
 0_1.o: 0_1.c
-	$(CCV1) -O -c 0_1.c
+	$(CCV1) -O -c $(INC) 0_1.c
 
 # 0_2: the same source by ccv0 (zmenu, zmprint)
 0_2.o: 0_1.c
 	-@mkdir 0_2.d 2>/dev/null
-	cd 0_2.d ; $(CCV0) -O -I../../../../head/oldv7 -c ../0_1.c ; mv 0_1.o ../0_2.o
+	cd 0_2.d ; $(CCV0) -O -I../../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../0_1.c ; mv 0_1.o ../0_2.o
 
 .PHONY: objs

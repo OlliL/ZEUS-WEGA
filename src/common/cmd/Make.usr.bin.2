@@ -1,5 +1,13 @@
 # Make.usr.bin.2: the single-file commands installed to /usr/bin (a half: WEGA's make has too little memory for all) (Makefile: "The parts"): reset tabs xstr strip ranlib mkstr paste tty xargs pcat wc unpack mesg split pwck tsort uniq ptx pack sdiff prof timex users talk whoami script strings quot whatis whois objhdr objdu objsu sprof.
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 include Make.vars
 
 PROGS = reset tabs xstr strip ranlib mkstr paste tty xargs pcat wc unpack mesg split pwck tsort uniq ptx pack sdiff \
@@ -8,127 +16,127 @@ PROGS = reset tabs xstr strip ranlib mkstr paste tty xargs pcat wc unpack mesg s
 all: $(PROGS)
 
 reset.o: reset.c
-	$(CC) $(CFLAGS) -c reset.c
+	$(CC) $(CFLAGS) -c $(INC) reset.c
 
 reset: crt0-reset.o reset.o $(LIBC)
 	$(LD) -e start -o $@ crt0-reset.o reset.o $(LIBC)
 
 tabs.o: tabs.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c tabs.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) tabs.c
 
 tabs: crt0-tabs.o tabs.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-tabs.o tabs.o $(LIBC_V1)
 
 xstr.o: xstr.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c xstr.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) xstr.c
 
 xstr: crt0-xstr.o xstr.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-xstr.o xstr.o $(LIBC_V11)
 
 mkstr.o: mkstr.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c mkstr.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) mkstr.c
 
 mkstr: crt0-mkstr.o mkstr.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-mkstr.o mkstr.o $(LIBC_V11)
 
 strip.o: strip.c
-	$(CCV1) $(CFLAGS) -c strip.c
+	$(CCV1) $(CFLAGS) -c $(INC) strip.c
 
 strip: crt0-strip.o strip.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-strip.o strip.o $(LIBC_V4)
 
 ranlib.o: ranlib.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c ranlib.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) ranlib.c
 
 ranlib: crt0-ranlib.o ranlib.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-ranlib.o ranlib.o $(LIBC_V1)
 
 paste.o: paste.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c paste.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) paste.c
 
 paste: crt0-paste.o paste.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-paste.o paste.o $(LIBC_V1)
 
 tty.o: tty.c
-	$(CCV0) $(CFLAGS) -c tty.c
+	$(CCV0) $(CFLAGS) -c $(INC) tty.c
 
 tty: crt0-tty.o tty.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-tty.o tty.o $(LIBC_V1)
 
 xargs.o: xargs.c
-	$(CCV1) $(CFLAGS) -c xargs.c
+	$(CCV1) $(CFLAGS) -c $(INC) xargs.c
 
 xargs: crt0-xargs.o xargs.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-xargs.o xargs.o $(LIBC_V4)
 
 pcat.o: pcat.c
-	$(CCV0P) $(PLZ) $(CFLAGS) -c pcat.c
+	$(CCV0P) $(PLZ) $(CFLAGS) -c $(INC) pcat.c
 
 pcat: crt0-pcat.o pcat.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-pcat.o pcat.o $(LIBC_V1)
 
 wc.o: wc.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c wc.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) wc.c
 
 wc: crt0-wc.o wc.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-wc.o wc.o $(LIBC_V1)
 
 unpack.o: unpack.c
-	$(CCV0P) $(PLZ) $(CFLAGS) -c unpack.c
+	$(CCV0P) $(PLZ) $(CFLAGS) -c $(INC) unpack.c
 
 unpack: crt0-unpack.o unpack.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-unpack.o unpack.o $(LIBC_V1)
 
 mesg.o: mesg.c
-	$(CCV0) $(CFLAGS) -c mesg.c
+	$(CCV0) $(CFLAGS) -c $(INC) mesg.c
 
 mesg: crt0-mesg.o mesg.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-mesg.o mesg.o $(LIBC_V1)
 
 split.o: split.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c split.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) split.c
 
 split: crt0-split.o split.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-split.o split.o $(LIBC_V1)
 
 pwck.o: pwck.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c pwck.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) pwck.c
 
 pwck: crt0-pwck.o pwck.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-pwck.o pwck.o $(LIBC_V1)
 
 tsort.o: tsort.c
-	$(CCVM) $(CFLAGS) -c tsort.c
+	$(CCVM) $(CFLAGS) -c $(INC) tsort.c
 
 tsort: crt0-tsort.o tsort.o
 	$(LD) -e start -o $@ crt0-tsort.o tsort.o $(LIBC)
 
 uniq.o: uniq.c
-	$(CCVM) $(CFLAGS) -c uniq.c
+	$(CCVM) $(CFLAGS) -c $(INC) uniq.c
 
 uniq: crt0-uniq.o uniq.o
 	$(LD) -e start -o $@ crt0-uniq.o uniq.o $(LIBC)
 
 ptx.o: ptx.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c ptx.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) ptx.c
 
 ptx: crt0-ptx.o ptx.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-ptx.o ptx.o $(LIBC_V1)
 
 pack.o: pack.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c pack.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) pack.c
 
 pack: crt0-pack.o pack.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-pack.o pack.o $(LIBC_V1)
 
 sdiff.o: sdiff.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c sdiff.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) sdiff.c
 
 sdiff: crt0-sdiff.o sdiff.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-sdiff.o sdiff.o $(LIBC_V1)
 
 prof.o: prof.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c prof.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) prof.c
 
 prof: crt0-prof.o prof.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-prof.o prof.o $(LIBC_V1)
@@ -136,42 +144,42 @@ prof: crt0-prof.o prof.o $(LIBC_V1)
 # timex: System III sa/timex.c with the WEGA sccsid, nlist.h (/wega), disk3, struct iostat of the System III elog.h;
 # ccv1, oldv7, libc-v9 (timex.c 1.2 02/17/83)
 timex.o: timex.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c timex.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) timex.c
 
 timex: crt0-timex.o timex.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-timex.o timex.o $(LIBC_V9)
 
 # users: 4BSD users.c (System III has none) with the WEGA sccsid; ccv0, oldv7, libc-v1 (users.c 1.1 07/24/82)
 users.o: users.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c users.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) users.c
 
 users: crt0-users.o users.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-users.o users.o $(LIBC_V1)
 
 # talk: V7 write.c with the WEGA sccsid and a handshake (System III has no talk); ccv0, oldv7, libc-v1 (talk.c 1.2 07/24/82)
 talk.o: talk.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c talk.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) talk.c
 
 talk: crt0-talk.o talk.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-talk.o talk.o $(LIBC_V1)
 
 # whoami: 4BSD whoami.c (System III has none) with the WEGA sccsid, the uid in a variable and another message; ccvm (whoami.c 1.2 11/18/83)
 whoami.o: whoami.c
-	$(CCVM) $(CFLAGS) -c whoami.c
+	$(CCVM) $(CFLAGS) -c $(INC) whoami.c
 
 whoami: crt0-whoami.o whoami.o
 	$(LD) -e start -o $@ crt0-whoami.o whoami.o $(LIBC)
 
 # script: 3BSD script.c (System III has none) with the WEGA sccsid; ccv0, oldv7, libc-v1 (script.c 1.2 07/24/82)
 script.o: script.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c script.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) script.c
 
 script: crt0-script.o script.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-script.o script.o $(LIBC_V1)
 
 # strings: 3BSD strings.c (System III has none) with the WEGA sccsid; ccvm (strings.c 1.3 11/18/83)
 strings.o: strings.c
-	$(CCVM) $(CFLAGS) -c strings.c
+	$(CCVM) $(CFLAGS) -c $(INC) strings.c
 
 strings: crt0-strings.o strings.o
 	$(LD) -e start -o $@ crt0-strings.o strings.o $(LIBC)
@@ -179,20 +187,20 @@ strings: crt0-strings.o strings.o
 # quot: V7 quot.c with the WEGA sccsid and changes (getopt, the mounted file systems of /etc/mnttab with getnmount of df,
 # a table of 1000 users found by uid); ccvm (quot.c 2.4 11/18/83)
 quot.o: quot.c
-	$(CCVM) $(CFLAGS) -c quot.c
+	$(CCVM) $(CFLAGS) -c $(INC) quot.c
 
 quot: crt0-quot.o quot.o
 	$(LD) -e start -o $@ crt0-quot.o quot.o $(LIBC)
 
 whatis.o: whatis.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c whatis.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) whatis.c
 
 whatis: crt0-whatis.o whatis.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-whatis.o whatis.o $(LIBC_V11)
 
 # whois: no source in WEGA 3.1 (not the network whois of BSD): written from the binary; whois.c 2.5 11/18/83, ccvm
 whois.o: whois.c
-	$(CCVM) $(CFLAGS) -c whois.c
+	$(CCVM) $(CFLAGS) -c $(INC) whois.c
 
 whois: crt0-whois.o whois.o
 	$(LD) -e start -o $@ crt0-whois.o whois.o $(LIBC)
@@ -200,7 +208,7 @@ whois: crt0-whois.o whois.o
 # objhdr: a binary of Zilog (objhdr.c 1.5 11/18/83; ZEUS 3.21 has a later build of it), no source in WEGA 3.1: written
 # from the binary; ccvm, the shipped libc
 objhdr.o: objhdr.c
-	$(CCVM) $(CFLAGS) -c objhdr.c
+	$(CCVM) $(CFLAGS) -c $(INC) objhdr.c
 
 objhdr: crt0-objhdr.o objhdr.o
 	$(LD) -e start -o $@ crt0-objhdr.o objhdr.o $(LIBC)
@@ -208,7 +216,7 @@ objhdr: crt0-objhdr.o objhdr.o
 # objdu: a binary of Zilog (objdu.c 1.3 11/18/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
 # ccvm, the shipped libc
 objdu.o: objdu.c
-	$(CCVM) $(CFLAGS) -c objdu.c
+	$(CCVM) $(CFLAGS) -c $(INC) objdu.c
 
 objdu: crt0-objdu.o objdu.o
 	$(LD) -e start -o $@ crt0-objdu.o objdu.o $(LIBC)
@@ -216,7 +224,7 @@ objdu: crt0-objdu.o objdu.o
 # objsu: a binary of Zilog (objsu.c 1.3 03/25/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
 # ccv1p (the popt of v1j: 03/83), libc-v9 with goodmagic 0_1
 objsu.o: objsu.c
-	$(CCV1P) $(CFLAGS) $(OLDV7) -c objsu.c
+	$(CCV1P) $(CFLAGS) $(OLDV7) -c $(INC) objsu.c
 
 objsu: crt0-objsu.o objsu.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-objsu.o objsu.o $(LIBC_V9)
@@ -224,7 +232,7 @@ objsu: crt0-objsu.o objsu.o $(LIBC_V9)
 # sprof: a binary of Zilog (sprof.c 2.1 11/01/82, ZEUS 3.21 the same): prof.c for the mon.out of segmon(3) (segmented
 # symbols, a table of segment buffers), no -v; ccv0p as prof; libc-v11 (owner 2026-12-08: the libc of the 11/82 programs)
 sprof.o: sprof.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c sprof.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) sprof.c
 
 sprof: crt0-sprof.o sprof.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-sprof.o sprof.o $(LIBC_V11)

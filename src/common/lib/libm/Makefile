@@ -9,6 +9,14 @@
 #   make install PREFIX=dir   dir/lib/libm.a, dir/lib/slibm.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -26,10 +34,10 @@ COBJS = asin.o atan.o fmod.o gamma.o hypot.o jn.o j0.o j1.o pow.o log.o sin.o ta
 all: build/nonseg/libm.a build/seg/slibm.a
 
 build/nonseg/libm.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) FPUTIL=fputil.s -f ../../Makefile libm.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) FPUTIL=fputil.s -f ../../Makefile libm.a
 
 build/seg/slibm.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) FPUTIL=sfputil.s -f ../../Makefile slibm.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) FPUTIL=sfputil.s -f ../../Makefile slibm.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/lib
@@ -61,35 +69,35 @@ slibm.a: $(COBJS) fputil.o ../../sarhdr.s ../../mkar.sh ../../Library.SC
 fputil.o: ../../$(FPUTIL)
 	$(AS) -f -o fputil.o ../../$(FPUTIL)
 asin.o: ../../asin.c
-	$(CC) $(CFLAGS) -c ../../asin.c
+	$(CC) $(CFLAGS) -c $(INC) ../../asin.c
 atan.o: ../../atan.c
-	$(CC) $(CFLAGS) -c ../../atan.c
+	$(CC) $(CFLAGS) -c $(INC) ../../atan.c
 fmod.o: ../../fmod.c
-	$(CC) $(CFLAGS) -c ../../fmod.c
+	$(CC) $(CFLAGS) -c $(INC) ../../fmod.c
 gamma.o: ../../gamma.c
-	$(CC) $(CFLAGS) -c ../../gamma.c
+	$(CC) $(CFLAGS) -c $(INC) ../../gamma.c
 hypot.o: ../../hypot.c
-	$(CC) $(CFLAGS) -c ../../hypot.c
+	$(CC) $(CFLAGS) -c $(INC) ../../hypot.c
 jn.o: ../../jn.c
-	$(CC) $(CFLAGS) -c ../../jn.c
+	$(CC) $(CFLAGS) -c $(INC) ../../jn.c
 j0.o: ../../j0.c
-	$(CC) $(CFLAGS) -c ../../j0.c
+	$(CC) $(CFLAGS) -c $(INC) ../../j0.c
 j1.o: ../../j1.c
-	$(CC) $(CFLAGS) -c ../../j1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../j1.c
 pow.o: ../../pow.c
-	$(CC) $(CFLAGS) -c ../../pow.c
+	$(CC) $(CFLAGS) -c $(INC) ../../pow.c
 log.o: ../../log.c
-	$(CC) $(CFLAGS) -c ../../log.c
+	$(CC) $(CFLAGS) -c $(INC) ../../log.c
 sin.o: ../../sin.c
-	$(CC) $(CFLAGS) -c ../../sin.c
+	$(CC) $(CFLAGS) -c $(INC) ../../sin.c
 tan.o: ../../tan.c
-	$(CC) $(CFLAGS) -c ../../tan.c
+	$(CC) $(CFLAGS) -c $(INC) ../../tan.c
 tanh.o: ../../tanh.c
-	$(CC) $(CFLAGS) -c ../../tanh.c
+	$(CC) $(CFLAGS) -c $(INC) ../../tanh.c
 sinh.o: ../../sinh.c
-	$(CC) $(CFLAGS) -c ../../sinh.c
+	$(CC) $(CFLAGS) -c $(INC) ../../sinh.c
 exp.o: ../../exp.c
-	$(CC) $(CFLAGS) -c ../../exp.c
+	$(CC) $(CFLAGS) -c $(INC) ../../exp.c
 
 FORCE:
 

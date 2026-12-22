@@ -4,6 +4,14 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -21,10 +29,10 @@ ALL_TARGETS = build/nonseg/cc build/seg/scc
 all: $(ALL_TARGETS)
 
 build/nonseg/cc: FORCE
-	cd build/nonseg    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc
+	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc
 
 build/seg/scc: FORCE
-	cd build/seg   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scc CFLAGS="$(CFLAGS) -DSCC"
+	cd build/seg   ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scc CFLAGS="$(CFLAGS) -DSCC"
 
 clean:
 	for d in $(ALL_TARGETS) ; do\
@@ -56,7 +64,7 @@ scc: $(SEG_OBJS)
 ###################
 
 cc.o: ../../cc.c
-	$(CC) $(CFLAGS) -c ../../cc.c
+	$(CC) $(CFLAGS) -c $(INC) ../../cc.c
 
 FORCE:
 

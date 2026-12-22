@@ -8,6 +8,14 @@
 #   make install PREFIX=dir   dir/usr/lib/libcurses.a, dir/usr/lib/slibcurses.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -27,10 +35,10 @@ OBJS = box.o clear.o clrtobot.o delch.o deleteln.o endwin.o initscr.o cr_tty.o d
 all: build/nonseg/libcurses.a build/seg/slibcurses.a
 
 build/nonseg/libcurses.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcurses.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libcurses.a
 
 build/seg/slibcurses.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcurses.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibcurses.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
@@ -58,73 +66,73 @@ slibcurses.a: $(OBJS) ../../sarhdr.s ../../mkar.sh
 ###################
 
 box.o: ../../box.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../box.c
+	$(CC) $(CFLAGS) -c $(INC) ../../box.c
 clear.o: ../../clear.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../clear.c
+	$(CC) $(CFLAGS) -c $(INC) ../../clear.c
 clrtobot.o: ../../clrtobot.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../clrtobot.c
+	$(CC) $(CFLAGS) -c $(INC) ../../clrtobot.c
 delch.o: ../../delch.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../delch.c
+	$(CC) $(CFLAGS) -c $(INC) ../../delch.c
 deleteln.o: ../../deleteln.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../deleteln.c
+	$(CC) $(CFLAGS) -c $(INC) ../../deleteln.c
 endwin.o: ../../endwin.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../endwin.c
+	$(CC) $(CFLAGS) -c $(INC) ../../endwin.c
 initscr.o: ../../initscr.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../initscr.c
+	$(CC) $(CFLAGS) -c $(INC) ../../initscr.c
 cr_tty.o: ../../cr_tty.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../cr_tty.c
+	$(CC) $(CFLAGS) -c $(INC) ../../cr_tty.c
 delwin.o: ../../delwin.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../delwin.c
+	$(CC) $(CFLAGS) -c $(INC) ../../delwin.c
 insch.o: ../../insch.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../insch.c
+	$(CC) $(CFLAGS) -c $(INC) ../../insch.c
 insertln.o: ../../insertln.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../insertln.c
+	$(CC) $(CFLAGS) -c $(INC) ../../insertln.c
 longname.o: ../../longname.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../longname.c
+	$(CC) $(CFLAGS) -c $(INC) ../../longname.c
 mvprintw.o: ../../mvprintw.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../mvprintw.c
+	$(CC) $(CFLAGS) -c $(INC) ../../mvprintw.c
 mvscanw.o: ../../mvscanw.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../mvscanw.c
+	$(CC) $(CFLAGS) -c $(INC) ../../mvscanw.c
 mvwin.o: ../../mvwin.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../mvwin.c
+	$(CC) $(CFLAGS) -c $(INC) ../../mvwin.c
 newwin.o: ../../newwin.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../newwin.c
+	$(CC) $(CFLAGS) -c $(INC) ../../newwin.c
 overlay.o: ../../overlay.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../overlay.c
+	$(CC) $(CFLAGS) -c $(INC) ../../overlay.c
 overwrite.o: ../../overwrite.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../overwrite.c
+	$(CC) $(CFLAGS) -c $(INC) ../../overwrite.c
 printw.o: ../../printw.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../printw.c
+	$(CC) $(CFLAGS) -c $(INC) ../../printw.c
 addstr.o: ../../addstr.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../addstr.c
+	$(CC) $(CFLAGS) -c $(INC) ../../addstr.c
 scanw.o: ../../scanw.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../scanw.c
+	$(CC) $(CFLAGS) -c $(INC) ../../scanw.c
 getstr.o: ../../getstr.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../getstr.c
+	$(CC) $(CFLAGS) -c $(INC) ../../getstr.c
 getch.o: ../../getch.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../getch.c
+	$(CC) $(CFLAGS) -c $(INC) ../../getch.c
 addch.o: ../../addch.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../addch.c
+	$(CC) $(CFLAGS) -c $(INC) ../../addch.c
 clrtoeol.o: ../../clrtoeol.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../clrtoeol.c
+	$(CC) $(CFLAGS) -c $(INC) ../../clrtoeol.c
 move.o: ../../move.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../move.c
+	$(CC) $(CFLAGS) -c $(INC) ../../move.c
 standout.o: ../../standout.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../standout.c
+	$(CC) $(CFLAGS) -c $(INC) ../../standout.c
 unctrl.o: ../../unctrl.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../unctrl.c
+	$(CC) $(CFLAGS) -c $(INC) ../../unctrl.c
 refresh.o: ../../refresh.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../refresh.c
+	$(CC) $(CFLAGS) -c $(INC) ../../refresh.c
 cr_put.o: ../../cr_put.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../cr_put.c
+	$(CC) $(CFLAGS) -c $(INC) ../../cr_put.c
 erase.o: ../../erase.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../erase.c
+	$(CC) $(CFLAGS) -c $(INC) ../../erase.c
 scroll.o: ../../scroll.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../scroll.c
+	$(CC) $(CFLAGS) -c $(INC) ../../scroll.c
 curses.o: ../../curses.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../curses.c
+	$(CC) $(CFLAGS) -c $(INC) ../../curses.c
 touchwin.o: ../../touchwin.c ../../curses.ext
-	$(CC) $(CFLAGS) -c ../../touchwin.c
+	$(CC) $(CFLAGS) -c $(INC) ../../touchwin.c
 
 FORCE:
 

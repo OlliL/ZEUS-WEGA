@@ -5,6 +5,14 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the program
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SCC = scc
 GLD = gld
 SCRT0 = /lib/scrt0.o
@@ -16,7 +24,7 @@ OBJECTS = pb.o pb.command.o pb.cmdline.o pb.file.o pb.buf.o pb.devud.o
 all: pburn
 
 .c.o:
-	$(SCC) $(SHIP) -c $<
+	$(SCC) $(SHIP) -c $(INC) $<
 
 pb.buf.c.o: pb.buf.c
 pb.c.o: pb.c

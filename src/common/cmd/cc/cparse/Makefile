@@ -7,6 +7,14 @@
 #
 # The parser cgram1.y is made into cgram1.c by yacc.
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 CC = ccv0p
 CAS = casvw
@@ -28,10 +36,10 @@ ALL_TARGETS = build/nonseg/cparse build/seg/scparse
 all: $(ALL_TARGETS)
 
 build/nonseg/cparse: crt0.o FORCE
-	cd build/nonseg    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse
+	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse
 
 build/seg/scparse: crt0.o FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CFLAGS="$(CFLAGS) -DSEG"
+	cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CFLAGS="$(CFLAGS) -DSEG"
 
 clean:
 	for d in $(ALL_TARGETS) ; do\
@@ -78,29 +86,29 @@ cgram1.c: ../../cgram1.y
 	$(YACC) ../../cgram1.y
 	mv y.tab.c cgram1.c
 cgram1.o: cgram1.c
-	$(CC) $(CFLAGS) -I../../ -c cgram1.c
+	$(CC) $(CFLAGS) -I../../ -c $(INC) cgram1.c
 xdefs1.o: ../../xdefs1.c
-	$(CC) $(CFLAGS) -c ../../xdefs1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xdefs1.c
 scan1.o: ../../scan1.c
-	$(CC) $(CFLAGS) -c ../../scan1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../scan1.c
 pftn1.o: ../../pftn1.c
-	$(CC) $(CFLAGS) -c ../../pftn1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../pftn1.c
 trees1.o: ../../trees1.c
-	$(CC) $(CFLAGS) -c ../../trees1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../trees1.c
 optim1.o: ../../optim1.c ../../../mip/optim.2.5
-	$(CC) $(CFLAGS) -c ../../optim1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../optim1.c
 code1.o: ../../code1.c
-	$(CC) $(CFLAGS) -c ../../code1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../code1.c
 local1.o: ../../local1.c
-	$(CC) $(CFLAGS) -c ../../local1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../local1.c
 comm1.o: ../../comm1.c ../../../mip/common.2.5
-	$(CC) $(CFLAGS) -c ../../comm1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../comm1.c
 vinit1.o: ../../vinit1.c
-	$(CC) $(CFLAGS) -c ../../vinit1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../vinit1.c
 sym1.o: ../../sym1.c
-	$(CC) $(CFLAGS) -c ../../sym1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../sym1.c
 sym2.o: ../../sym2.c
-	$(CC) $(CFLAGS) -c ../../sym2.c
+	$(CC) $(CFLAGS) -c $(INC) ../../sym2.c
 
 FORCE:
 

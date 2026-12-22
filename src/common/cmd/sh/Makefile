@@ -8,6 +8,14 @@
 #   make install PREFIX=dir    (bin/sh and its link bin/rsh)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -40,10 +48,10 @@ crt0.o: crt0.s
 $(OBJECTS): defs.h mac.h mode.h name.h stak.h brkincr.h ctype.h
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 service.o: service.c
-	$(CCS) $(CFLAGS) -c service.c
+	$(CCS) $(CFLAGS) -c $(INC) service.c
 
 install: sh
 	sh ../../../mkdirs.sh $(PREFIX)/bin

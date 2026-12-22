@@ -17,6 +17,14 @@
 # sdoprnt.o: not the members of libc.a; _hexchar for %X) by v1 without -O (ccv1, sccv1; doprnt with the stdio.h of
 # src/head/oldv7), mcrt0.o and smcrt0.o (the start-up code for profiling, cc -p) by as (PLZ/ASM).
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -88,10 +96,10 @@ clean:
 objs: nonseg seg
 
 nonseg: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CFLAGS="$(CFLAGS) $(SHIP)" -f ../../Makefile $(NOBJS)
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) CFLAGS="$(CFLAGS) $(SHIP)" -f ../../Makefile $(NOBJS)
 
 seg: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="-DSEG $(SHIP)" -f ../../Makefile $(SOBJS)
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="-DSEG $(SHIP)" -f ../../Makefile $(SOBJS)
 
 # shipped: every library and loose object of /lib by the shipped cc, scc, as, cas and ar, with -DSHIPPED (the bugs of the
 # original fixed: libc doprnt), the headers of /usr/include (OLDH empty), archives by ar (shipar.sh, not mkar.sh: the
@@ -119,10 +127,10 @@ shipinstall: shipped
 ###################
 
 cnvt.o: ../../cnvt.c
-	$(CC) $(CFLAGS) -c ../../cnvt.c
+	$(CC) $(CFLAGS) -c $(INC) ../../cnvt.c
 
 doprnt.o: ../../doprnt.c
-	$(CC) $(CFLAGS) $(OLDH) -c ../../doprnt.c
+	$(CC) $(CFLAGS) $(OLDH) -c $(INC) ../../doprnt.c
 
 mcrt0.o: ../../mcrt0.s
 	$(AS) -o mcrt0.o ../../mcrt0.s

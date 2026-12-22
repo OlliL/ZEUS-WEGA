@@ -5,6 +5,14 @@
 #   make install PREFIX=dir    install dir/usr/bin/sed (751, stripped)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvm
@@ -32,9 +40,9 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 sed0.o: sed0.c sed.h
-	$(CC) $(CFLAGS) -c sed0.c
+	$(CC) $(CFLAGS) -c $(INC) sed0.c
 sed1.o: sed1.c sed.h
-	$(CC) $(CFLAGS) -c sed1.c
+	$(CC) $(CFLAGS) -c $(INC) sed1.c
 
 install: sed
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin

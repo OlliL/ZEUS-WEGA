@@ -45,6 +45,21 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (`HEADW`); mklayout.py reads WEGA's kernel headers from `src/wega/head` first. From here on WEGA is not compared byte by byte:
    checkall installs it, checks the files COVERAGE.md expects and runs its corpora; `release.sh` (the list of WEGA 3.1) belongs
    to the tag v3.1-wega until 270. checkall -b: ALL OK, "176 identical with ZEUS 3.21, 1857 open".
+1a. [x] The headers of the tree in every build (owner 2026-12-22: never those of the system that builds, also natively on a
+   P8000 or S8000): until now every compile took /usr/include of the root it ran on (WEGA_ROOT, or OLDROOT: links to WEGA), the
+   headers of src were only installed. Now every Makefile that compiles has `INC` and `CPPFLAGS = $(INC)` (the built-in rules):
+   src/common, src/wega, src/zeus (107): `INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head`, `VARIANT` from src/Makefile;
+   old/ (107; the old versions are of WEGA's time, the same in both builds): `INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head`.
+   `$(INC)` stands in every call of a compiler (cc, scc, ccvw, the old ccvN ...) before the first file and behind the options of
+   the rule: the drivers of WEGA take an -I only before the file it is for (measured: an -I behind the file does nothing; behind
+   the files of a link ld gets it), and the first -I wins (measured), so the -I of a rule (old/head/oldv7 ...) comes first; before
+   the files of /lib/cpp too. A `cd DIR` in a line takes the way from there; `SRCTOP` is the way to src from the directory make
+   runs in, a make in a build directory gets it from its caller (`$(MAKE) SRCTOP=../../$(SRCTOP) -f ../../Makefile`). Made by a
+   script once (1368 calls, 106 sub-makes). old/head only where the bytes need it (owner): measured against a build without INC,
+   every product of old/ (1471 files) compared, then each header of old/head/wega31 taken away in turn: only stdio.h is needed
+   (_NFILE 20: oldlibc data 0_1, libc-v21, slibc-v14, and fdfopen of libPW-v1, which oldlibPW now makes itself from the source
+   of src instead of taking the object of src/common/lib/libPW); the other 18 are gone (14 were the same as src/wega/head). Every
+   product of old/ is then as before but for the dates in the headers of the archive members; ZEUS: 182 identical as before.
 2. [ ] libc and slibc of ZEUS: the members by their SCCS lines against WEGA's; new members; the order of the archives.
    2026-12-22, measured: libc.a of ZEUS 181 members (165 as WEGA's, 14 other: getgrent doscan printf doprnt filbuf endopen data
    ctime crypt malloc errlst qsort ulimit Library.SC; new dial, syscon; mpx gone), slibc.a 185 (172 as WEGA's; other printf doprnt

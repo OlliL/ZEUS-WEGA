@@ -7,6 +7,14 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and LIB2
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 AS = as
@@ -34,32 +42,32 @@ LIB2: $(OBJ) arhdr.s ../mkar.sh
 	sh ../mkar.sh LIB2 arhdr.o $(OBJ)
 
 .c.o:
-	$(SCCVK) $(CFLAGS) -c $<
+	$(SCCVK) $(CFLAGS) -c $(INC) $<
 
 # the modules of WEGA (no version string): the shipped scc
 bio.o: bio.c
-	$(CC) $(CFLAGS) -c bio.c
+	$(CC) $(CFLAGS) -c $(INC) bio.c
 
 cpu2.o: cpu2.c
-	$(CC) $(CFLAGS) -c cpu2.c
+	$(CC) $(CFLAGS) -c $(INC) cpu2.c
 
 dump.o: dump.c
-	$(CC) $(CFLAGS) -c dump.c
+	$(CC) $(CFLAGS) -c $(INC) dump.c
 
 fd.o: fd.c
-	$(CC) $(CFLAGS) -c fd.c
+	$(CC) $(CFLAGS) -c $(INC) fd.c
 
 lp.o: lp.c
-	$(CC) $(CFLAGS) -c lp.c
+	$(CC) $(CFLAGS) -c $(INC) lp.c
 
 md.o: md.c
-	$(CC) $(CFLAGS) -c md.c
+	$(CC) $(CFLAGS) -c $(INC) md.c
 
 siok.o: siok.c
-	$(CC) $(CFLAGS) -c siok.c
+	$(CC) $(CFLAGS) -c $(INC) siok.c
 
 ud.o: ud.c
-	$(CC) $(CFLAGS) -c ud.c
+	$(CC) $(CFLAGS) -c $(INC) ud.c
 
 koppel.o: koppel.s
 	$(AS) -u -o $@ koppel.s

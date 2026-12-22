@@ -7,6 +7,14 @@
 #   make install PREFIX=dir   dir/usr/lib/libmp.a, dir/usr/lib/slibmp.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -24,10 +32,10 @@ OBJS = pow.o gcd.o msqrt.o mdiv.o mout.o mult.o madd.o util.o
 all: build/nonseg/libmp.a build/seg/slibmp.a
 
 build/nonseg/libmp.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libmp.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libmp.a
 
 build/seg/slibmp.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibmp.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibmp.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
@@ -57,21 +65,21 @@ slibmp.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 ###################
 
 pow.o: ../../pow.c
-	$(CC) $(CFLAGS) -c ../../pow.c
+	$(CC) $(CFLAGS) -c $(INC) ../../pow.c
 gcd.o: ../../gcd.c
-	$(CC) $(CFLAGS) -c ../../gcd.c
+	$(CC) $(CFLAGS) -c $(INC) ../../gcd.c
 msqrt.o: ../../msqrt.c
-	$(CC) $(CFLAGS) -c ../../msqrt.c
+	$(CC) $(CFLAGS) -c $(INC) ../../msqrt.c
 mdiv.o: ../../mdiv.c
-	$(CC) $(CFLAGS) -c ../../mdiv.c
+	$(CC) $(CFLAGS) -c $(INC) ../../mdiv.c
 mout.o: ../../mout.c
-	$(CC) $(CFLAGS) -c ../../mout.c
+	$(CC) $(CFLAGS) -c $(INC) ../../mout.c
 mult.o: ../../mult.c
-	$(CC) $(CFLAGS) -c ../../mult.c
+	$(CC) $(CFLAGS) -c $(INC) ../../mult.c
 madd.o: ../../madd.c
-	$(CC) $(CFLAGS) -c ../../madd.c
+	$(CC) $(CFLAGS) -c $(INC) ../../madd.c
 util.o: ../../util.c
-	$(CC) $(CFLAGS) -c ../../util.c
+	$(CC) $(CFLAGS) -c $(INC) ../../util.c
 
 FORCE:
 

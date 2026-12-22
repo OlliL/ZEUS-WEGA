@@ -12,6 +12,14 @@
 #                              751; plzcg2d, plzcg3d, plzcg.errs: 644)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 PLZDRV = plz
@@ -48,7 +56,7 @@ all: build/plzcg
 
 build/plzcg: FORCE
 	for d in build build/cg0 build/cg1 build/cg2 build/cg3 ; do test -d $$d || mkdir $$d ; done
-	cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
+	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
@@ -84,7 +92,7 @@ plzcg3: plzcg3.ov ovsplit
 	$(RUN) ./ovsplit plzcg3.ov plzcg3 plzcg3d 256
 
 ovsplit: ../../asm/ovsplit.c
-	cp ../../asm/ovsplit.c . ; $(OVCC) -o $@ ovsplit.c
+	cp ../../asm/ovsplit.c . ; $(OVCC) -o $@ $(INC) ovsplit.c
 
 crt0-plzcg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh plzcg > $@
@@ -96,7 +104,7 @@ crt0-plzcg.o: crt0-plzcg.s
 /lib/libc.a:
 
 cg0/scgov.o: ../cg0/scgov.c
-	cp ../cg0/scgov.c cg0 ; cd cg0 ; $(CC) $(CFLAGS) -c scgov.c
+	cp ../cg0/scgov.c cg0 ; cd cg0 ; $(CC) $(CFLAGS) -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head scgov.c
 
 # PLZ/SYS: plz names the object after the path of the source (plz -c ../x.p writes ../x.o), so it runs on a copy here
 cg0/AddrMath.o: ../cg0/AddrMath.p
@@ -270,24 +278,24 @@ cg3/END.OVL.o: ../cg3/END.OVL.p
 
 # PLZ/ASM
 cg0/ovrlay1.o: ../cg0/ovrlay1.s
-	$(RUN) /lib/cpp -P $(SHIP) ../cg0/ovrlay1.s cg0/ovrlay1.s && $(AS) -u -o cg0/ovrlay1.o cg0/ovrlay1.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/ovrlay1.s cg0/ovrlay1.s && $(AS) -u -o cg0/ovrlay1.o cg0/ovrlay1.s
 cg0/ssmain.o: ../cg0/ssmain.s
-	$(RUN) /lib/cpp -P $(SHIP) ../cg0/ssmain.s cg0/ssmain.s && $(AS) -u -o cg0/ssmain.o cg0/ssmain.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/ssmain.s cg0/ssmain.s && $(AS) -u -o cg0/ssmain.o cg0/ssmain.s
 cg0/io.asm.o: ../cg0/io.asm.s
-	$(RUN) /lib/cpp -P $(SHIP) ../cg0/io.asm.s cg0/io.asm.s && $(AS) -u -o cg0/io.asm.o cg0/io.asm.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg0/io.asm.s cg0/io.asm.s && $(AS) -u -o cg0/io.asm.o cg0/io.asm.s
 
 cg3/ptime.o: ../cg3/ptime.s
-	$(RUN) /lib/cpp -P $(SHIP) ../cg3/ptime.s cg3/ptime.s && $(AS) -u -o cg3/ptime.o cg3/ptime.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../cg3/ptime.s cg3/ptime.s && $(AS) -u -o cg3/ptime.o cg3/ptime.s
 
 # the zero bytes behind the groups of modules (README.md)
 pad2.o: ../cg0/pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=2 ../cg0/pad.s pad2.s && $(AS) -u -o pad2.o pad2.s
+	$(RUN) /lib/cpp -P -DPADSIZE=2 $(INC) ../cg0/pad.s pad2.s && $(AS) -u -o pad2.o pad2.s
 pad250.o: ../cg0/pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=250 ../cg0/pad.s pad250.s && $(AS) -u -o pad250.o pad250.s
+	$(RUN) /lib/cpp -P -DPADSIZE=250 $(INC) ../cg0/pad.s pad250.s && $(AS) -u -o pad250.o pad250.s
 pad74.o: ../cg0/pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=74 ../cg0/pad.s pad74.s && $(AS) -u -o pad74.o pad74.s
+	$(RUN) /lib/cpp -P -DPADSIZE=74 $(INC) ../cg0/pad.s pad74.s && $(AS) -u -o pad74.o pad74.s
 pad20.o: ../cg0/pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=20 ../cg0/pad.s pad20.s && $(AS) -u -o pad20.o pad20.s
+	$(RUN) /lib/cpp -P -DPADSIZE=20 $(INC) ../cg0/pad.s pad20.s && $(AS) -u -o pad20.o pad20.s
 
 FORCE:
 

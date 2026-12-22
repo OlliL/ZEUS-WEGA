@@ -10,6 +10,14 @@
 #   make disk2/wega [Z2=n]     the kernel of a disk with a /z of n blocks (default 200000: disk 2 of the release, increment 180)
 #   make clean                 remove the objects and the results
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 AS = as
@@ -55,7 +63,7 @@ start/wega: $(START_OBJ)
 
 start/ver.o: ver.c+
 	sh ../../../mkdirs.sh start
-	cd start ; CHKOUT_TIME=614975893 $(CHKOUT) ../ver.c+ ; $(SCC) -c ver.c
+	cd start ; CHKOUT_TIME=614975893 $(CHKOUT) ../ver.c+ ; $(SCC) -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ver.c
 
 # the kernel of disk 2 of the release (increment 180): wega with another size of /z (md4), the rest as wega; wpar.c compiled
 # in disk2/c with a copy of the headers in disk2/h (../h/mdsize.h with Z2 for Z; ../h itself is installed as it is)
@@ -70,7 +78,7 @@ disk2/c/wpar.o: wpar.c ../h/sysparm.h ../h/mdsize.h ../h/ver.h
 	cp wpar.c disk2/c/wpar.c
 	cp ../h/sysparm.h ../h/ver.h disk2/h
 	sed 's/^#define Z	.*/#define Z	$(Z2)/' ../h/mdsize.h > disk2/h/mdsize.h
-	cd disk2/c ; $(SCC) $(CFLAGS) -c wpar.c
+	cd disk2/c ; $(SCC) $(CFLAGS) -c -I../../$(SRCTOP)/$(VARIANT)/head -I../../$(SRCTOP)/common/head wpar.c
 
 floppies: start/wega
 	cp start/wega $(FLOPPIES)/wega
@@ -89,23 +97,23 @@ floppies: start/wega
 	cd ../dev/wega ; $(MAKE) event.o
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 conf.o: conf.c
-	$(SCC) $(CFLAGS) -c conf.c
+	$(SCC) $(CFLAGS) -c $(INC) conf.c
 
 wpar.o: wpar.c ../h/sysparm.h ../h/mdsize.h ../h/ver.h
-	$(SCC) $(CFLAGS) -c wpar.c
+	$(SCC) $(CFLAGS) -c $(INC) wpar.c
 
 # the wpar.o installed in usr/sys/conf is older than wpar.c and the wega linked here: its own source and configuration
 wpar30/wpar.o: wpar30/wpar.c wpar30/sysparm.h wpar30/mdsize.h wpar30/ver.h
-	cd wpar30 ; $(SCC) $(CFLAGS) -c wpar.c
+	cd wpar30 ; $(SCC) $(CFLAGS) -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head wpar.c
 
 ver.c: ver.c+
 	$(CHKOUT) ver.c+
 
 ver.o: ver.c
-	$(SCC) -c ver.c
+	$(SCC) -c $(INC) ver.c
 
 # the assembler sources (original PLZ/ASM)
 bmch.o: bmch.s

@@ -5,6 +5,14 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv0p
@@ -30,10 +38,10 @@ cpp: crt0.o $(COBJS) $(LIBC)
 	$(LD) -e start crt0.o $(COBJS) $(LIBC) -o $@
 
 cpp.o: cpp.c
-	$(CC) $(PLZ) $(CFLAGS) -c cpp.c
+	$(CC) $(PLZ) $(CFLAGS) -c $(INC) cpp.c
 
 cpy.o: cpy.c yylex.c
-	$(CC) $(CFLAGS) -c cpy.c
+	$(CC) $(CFLAGS) -c $(INC) cpy.c
 
 cpy.c: cpy.y
 	$(YACC) cpy.y

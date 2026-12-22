@@ -9,6 +9,14 @@
 #   make clean
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 SHELL = /bin/sh
 
@@ -32,7 +40,7 @@ PARP = P.PARP1.o P.PARP2.o P.PARP3.o P.PARP4.o P.PARP5.o
 all: build/plzsys
 
 build/plzsys: FORCE
-	test -d build || mkdir build ; cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" -f ../Makefile plzsys
+	test -d build || mkdir build ; cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" -f ../Makefile plzsys
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin
@@ -139,19 +147,19 @@ P.PARP5.o: ../P.PARP5.p
 
 # PLZ/ASM
 Main.asm.o: ../Main.asm.s
-	$(RUN) /lib/cpp -P $(SHIP) ../Main.asm.s Main.asm.s && $(AS) -u -o Main.asm.o Main.asm.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../Main.asm.s Main.asm.s && $(AS) -u -o Main.asm.o Main.asm.s
 io.asm.o: ../io.asm.s
-	$(RUN) /lib/cpp -P $(SHIP) ../io.asm.s io.asm.s && $(AS) -u -o io.asm.o io.asm.s
+	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../io.asm.s io.asm.s && $(AS) -u -o io.asm.o io.asm.s
 
 # the zero bytes behind the groups
 pad204.o: ../pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=204 ../pad.s pad204.s && $(AS) -u -o pad204.o pad204.s
+	$(RUN) /lib/cpp -P -DPADSIZE=204 $(INC) ../pad.s pad204.s && $(AS) -u -o pad204.o pad204.s
 pad46.o: ../pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=46 ../pad.s pad46.s && $(AS) -u -o pad46.o pad46.s
+	$(RUN) /lib/cpp -P -DPADSIZE=46 $(INC) ../pad.s pad46.s && $(AS) -u -o pad46.o pad46.s
 pad20.o: ../pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=20 ../pad.s pad20.s && $(AS) -u -o pad20.o pad20.s
+	$(RUN) /lib/cpp -P -DPADSIZE=20 $(INC) ../pad.s pad20.s && $(AS) -u -o pad20.o pad20.s
 pad54.o: ../pad.s
-	$(RUN) /lib/cpp -P -DPADSIZE=54 ../pad.s pad54.s && $(AS) -u -o pad54.o pad54.s
+	$(RUN) /lib/cpp -P -DPADSIZE=54 $(INC) ../pad.s pad54.s && $(AS) -u -o pad54.o pad54.s
 
 FORCE:
 

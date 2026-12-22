@@ -14,6 +14,14 @@
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 PREFIX = /
 CC = ccvw
 CFLAGS = -O
@@ -22,47 +30,47 @@ STRIP = strip
 all: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
 
 uuname: uuname.o uucpname.o
-	$(CC) -o uuname uuname.o uucpname.o
+	$(CC) -o uuname $(INC) uuname.o uucpname.o
 
 uulog: uulog.o prefix.o xqt.o ulockf.o gnamef.o
-	$(CC) -o uulog uulog.o prefix.o xqt.o ulockf.o gnamef.o
+	$(CC) -o uulog $(INC) uulog.o prefix.o xqt.o ulockf.o gnamef.o
 
 uulog.o: uulog.c uucp.h uucpdefs.h
-	$(CC) $(CFLAGS) -c uulog.c
+	$(CC) $(CFLAGS) -c $(INC) uulog.c
 
 prefix.o: prefix.c uucp.h
-	$(CC) $(CFLAGS) -c prefix.c
+	$(CC) $(CFLAGS) -c $(INC) prefix.c
 
 xqt.o: xqt.c uucp.h
-	$(CC) $(CFLAGS) -c xqt.c
+	$(CC) $(CFLAGS) -c $(INC) xqt.c
 
 ulockf.o: ulockf.c uucp.h
-	$(CC) $(CFLAGS) -c ulockf.c
+	$(CC) $(CFLAGS) -c $(INC) ulockf.c
 
 gnamef.o: gnamef.c uucp.h
-	$(CC) $(CFLAGS) -c gnamef.c
+	$(CC) $(CFLAGS) -c $(INC) gnamef.c
 
 UUXO = uux.o gwd.o anyread.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o chkpth.o getargs.o getprm.o uucpname.o versys.o
 
 UUCPO = uucp.o gwd.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o chkpth.o getargs.o logent.o uucpname.o versys.o
 
 uucp: $(UUCPO)
-	$(CC) -o uucp $(UUCPO)
+	$(CC) -o uucp $(INC) $(UUCPO)
 
 uucp.o: uucp.c uucp.h uucpdefs.h
-	$(CC) $(CFLAGS) -c uucp.c
+	$(CC) $(CFLAGS) -c $(INC) uucp.c
 
 logent.o: logent.c uucp.h
-	$(CC) $(CFLAGS) -c logent.c
+	$(CC) $(CFLAGS) -c $(INC) logent.c
 
 # uuclean: 32V uuclean.c and sdmail.c (the same in 3BSD, 4BSD) with the modules of the others
 UUCLEANO = uuclean.o gnamef.o prefix.o sdmail.o getpwinfo.o
 
 uuclean: $(UUCLEANO)
-	$(CC) -o uuclean $(UUCLEANO)
+	$(CC) -o uuclean $(INC) $(UUCLEANO)
 
 uuclean.o: uuclean.c uucp.h
-	$(CC) $(CFLAGS) -c uuclean.c
+	$(CC) $(CFLAGS) -c $(INC) uuclean.c
 
 # uuxqt: 3BSD uuxqt.c with the changes of WEGA (cmdok reads the commands from /usr/lib/uucp/L-cmd, Cmds[] kept unused;
 # PATH with /z/bin; notify only for a status not 0; stcico = 1 behind the S line of a remote output; sleep(5) in front of
@@ -70,125 +78,125 @@ uuclean.o: uuclean.c uucp.h
 UUXQTO = uuxqt.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o sdmail.o getprm.o gnamef.o logent.o uucpname.o
 
 uuxqt: $(UUXQTO)
-	$(CC) -o uuxqt $(UUXQTO)
+	$(CC) -o uuxqt $(INC) $(UUXQTO)
 
 uuxqt.o: uuxqt.c uucp.h uucpdefs.h
-	$(CC) $(CFLAGS) -c uuxqt.c
+	$(CC) $(CFLAGS) -c $(INC) uuxqt.c
 
 # uusetty: setty.c (WEGA, D. Gierth 02/22/89; written from the binary, which is not stripped), shipped cc, /lib/libc.a
 uusetty: setty.o
-	$(CC) -o uusetty setty.o
+	$(CC) -o uusetty $(INC) setty.o
 
 setty.o: setty.c uucp.h uucpdefs.h
-	$(CC) $(CFLAGS) -c setty.c
+	$(CC) $(CFLAGS) -c $(INC) setty.c
 
 sdmail.o: sdmail.c uucp.h
-	$(CC) $(CFLAGS) -c sdmail.c
+	$(CC) $(CFLAGS) -c $(INC) sdmail.c
 
 # uucico: the modules of the 3BSD makefile, in its order (setret.h for setjmp.h)
 UUCICOO = cico.o cntrl.o conn.o pk0.o pk1.o gio.o anyread.o sdmail.o pkon.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o \
 	anlwrk.o chkpth.o getargs.o gnamef.o gnsys.o gnxseq.o imsg.o logent.o sysacct.o systat.o uucpname.o
 
 uucico: $(UUCICOO)
-	$(CC) -o uucico $(UUCICOO)
+	$(CC) -o uucico $(INC) $(UUCICOO)
 
 cico.o cntrl.o conn.o pk0.o pk1.o gio.o pkon.o anlwrk.o gnsys.o gnxseq.o imsg.o sysacct.o systat.o: uucp.h uucpdefs.h
 
 cico.o: cico.c
-	$(CC) $(CFLAGS) -c cico.c
+	$(CC) $(CFLAGS) -c $(INC) cico.c
 
 cntrl.o: cntrl.c
-	$(CC) $(CFLAGS) -c cntrl.c
+	$(CC) $(CFLAGS) -c $(INC) cntrl.c
 
 conn.o: conn.c
-	$(CC) $(CFLAGS) -c conn.c
+	$(CC) $(CFLAGS) -c $(INC) conn.c
 
 pk0.o: pk0.c pk.h
-	$(CC) $(CFLAGS) -c pk0.c
+	$(CC) $(CFLAGS) -c $(INC) pk0.c
 
 pk1.o: pk1.c pk.h
-	$(CC) $(CFLAGS) -c pk1.c
+	$(CC) $(CFLAGS) -c $(INC) pk1.c
 
 gio.o: gio.c pk.h
-	$(CC) $(CFLAGS) -c gio.c
+	$(CC) $(CFLAGS) -c $(INC) gio.c
 
 pkon.o: pkon.c
-	$(CC) $(CFLAGS) -c pkon.c
+	$(CC) $(CFLAGS) -c $(INC) pkon.c
 
 anlwrk.o: anlwrk.c
-	$(CC) $(CFLAGS) -c anlwrk.c
+	$(CC) $(CFLAGS) -c $(INC) anlwrk.c
 
 gnsys.o: gnsys.c
-	$(CC) $(CFLAGS) -c gnsys.c
+	$(CC) $(CFLAGS) -c $(INC) gnsys.c
 
 gnxseq.o: gnxseq.c
-	$(CC) $(CFLAGS) -c gnxseq.c
+	$(CC) $(CFLAGS) -c $(INC) gnxseq.c
 
 imsg.o: imsg.c
-	$(CC) $(CFLAGS) -c imsg.c
+	$(CC) $(CFLAGS) -c $(INC) imsg.c
 
 sysacct.o: sysacct.c
-	$(CC) $(CFLAGS) -c sysacct.c
+	$(CC) $(CFLAGS) -c $(INC) sysacct.c
 
 systat.o: systat.c
-	$(CC) $(CFLAGS) -c systat.c
+	$(CC) $(CFLAGS) -c $(INC) systat.c
 
 uusend: uusend.o
-	$(CC) -o uusend uusend.o
+	$(CC) -o uusend $(INC) uusend.o
 
 uusend.o: uusend.c
-	$(CC) $(CFLAGS) -c uusend.c
+	$(CC) $(CFLAGS) -c $(INC) uusend.c
 
 uux: $(UUXO)
-	$(CC) -o uux $(UUXO)
+	$(CC) -o uux $(INC) $(UUXO)
 
 uux.o: uux.c uucp.h
-	$(CC) $(CFLAGS) -c uux.c
+	$(CC) $(CFLAGS) -c $(INC) uux.c
 
 gwd.o: gwd.c uucp.h
-	$(CC) $(CFLAGS) -c gwd.c
+	$(CC) $(CFLAGS) -c $(INC) gwd.c
 
 anyread.o: anyread.c uucp.h
-	$(CC) $(CFLAGS) -c anyread.c
+	$(CC) $(CFLAGS) -c $(INC) anyread.c
 
 cpmv.o: cpmv.c uucp.h
-	$(CC) $(CFLAGS) -c cpmv.c
+	$(CC) $(CFLAGS) -c $(INC) cpmv.c
 
 expfile.o: expfile.c uucp.h
-	$(CC) $(CFLAGS) -c expfile.c
+	$(CC) $(CFLAGS) -c $(INC) expfile.c
 
 gename.o: gename.c uucp.h
-	$(CC) $(CFLAGS) -c gename.c
+	$(CC) $(CFLAGS) -c $(INC) gename.c
 
 getpwinfo.o: getpwinfo.c uucp.h
-	$(CC) $(CFLAGS) -c getpwinfo.c
+	$(CC) $(CFLAGS) -c $(INC) getpwinfo.c
 
 index.o: index.c uucp.h
-	$(CC) $(CFLAGS) -c index.c
+	$(CC) $(CFLAGS) -c $(INC) index.c
 
 lastpart.o: lastpart.c uucp.h
-	$(CC) $(CFLAGS) -c lastpart.c
+	$(CC) $(CFLAGS) -c $(INC) lastpart.c
 
 shio.o: shio.c uucp.h
-	$(CC) $(CFLAGS) -c shio.c
+	$(CC) $(CFLAGS) -c $(INC) shio.c
 
 chkpth.o: chkpth.c uucp.h
-	$(CC) $(CFLAGS) -c chkpth.c
+	$(CC) $(CFLAGS) -c $(INC) chkpth.c
 
 getargs.o: getargs.c uucp.h
-	$(CC) $(CFLAGS) -c getargs.c
+	$(CC) $(CFLAGS) -c $(INC) getargs.c
 
 getprm.o: getprm.c uucp.h
-	$(CC) $(CFLAGS) -c getprm.c
+	$(CC) $(CFLAGS) -c $(INC) getprm.c
 
 versys.o: versys.c uucp.h
-	$(CC) $(CFLAGS) -c versys.c
+	$(CC) $(CFLAGS) -c $(INC) versys.c
 
 uuname.o: uuname.c uucp.h
-	$(CC) $(CFLAGS) -c uuname.c
+	$(CC) $(CFLAGS) -c $(INC) uuname.c
 
 uucpname.o: uucpname.c uucp.h
-	$(CC) $(CFLAGS) -c uucpname.c
+	$(CC) $(CFLAGS) -c $(INC) uucpname.c
 
 install: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
 	sh ../../../mkdirs.sh $(PREFIX)/bin

@@ -1,5 +1,13 @@
 # Make.bin.2: the single-file commands installed to /bin (a part of 2: the make of WEGA runs out of memory with all of them) (Makefile: "The parts"): gets sort touch grep nl su mkdir find df time date dd regcmp who diff newgrp passwd mail echo2 printenv whereis dog gpasswd egrep nm stty ls pr.
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 include Make.vars
 
 PROGS = gets sort touch grep nl su mkdir find df time date dd regcmp who diff newgrp passwd mail echo2 printenv whereis \
@@ -8,25 +16,25 @@ PROGS = gets sort touch grep nl su mkdir find df time date dd regcmp who diff ne
 all: $(PROGS)
 
 gets.o: gets.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c gets.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) gets.c
 
 gets: crt0-gets.o gets.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-gets.o gets.o $(LIBC_V1)
 
 sort.o: sort.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c sort.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) sort.c
 
 sort: crt0-sort.o sort.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-sort.o sort.o $(LIBC_V6)
 
 touch.o: touch.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c touch.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) touch.c
 
 touch: crt0-touch.o touch.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-touch.o touch.o $(LIBC_V6)
 
 grep.o: grep.c
-	$(CCVM) $(CFLAGS) -c grep.c
+	$(CCVM) $(CFLAGS) -c $(INC) grep.c
 
 grep: crt0-grep.o grep.o
 	$(LD) -e start -o $@ crt0-grep.o grep.o $(LIBC)
@@ -36,54 +44,54 @@ egrep.c: egrep.y
 	$(YACC) egrep.y ; mv y.tab.c egrep.c
 
 nl.o: nl.c
-	$(CCVM) $(CFLAGS) -c nl.c
+	$(CCVM) $(CFLAGS) -c $(INC) nl.c
 
 nl: crt0-nl.o nl.o
 	$(LD) -e start -o $@ crt0-nl.o nl.o $(LIBC)
 
 su.o: su.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c su.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) su.c
 
 su: crt0-su.o su.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-su.o su.o $(LIBC_V4)
 
 mkdir.o: mkdir.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c mkdir.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) mkdir.c
 
 mkdir: crt0-mkdir.o mkdir.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-mkdir.o mkdir.o $(LIBC_V1)
 
 # find: the stdio.h of the tree (getc with --_cnt < 0 first), not oldv7
 find.o: find.c
-	$(CCV0P) $(PLZ) $(CFLAGS) -c find.c
+	$(CCV0P) $(PLZ) $(CFLAGS) -c $(INC) find.c
 
 find: crt0-find.o find.o $(LIBC_V7)
 	$(LD) -e start -o $@ crt0-find.o find.o $(LIBC_V7)
 
 # df: System III df.c as WEGA changed it: the mount table of Nmount entries (getnmount: nlist of /wega, /dev/kmem, calloc), free blocks counted from the super-block (no ustat), sync; partial: alloc, calloc
 df.o: df.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c df.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) df.c
 
 df: crt0-df.o df.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-df.o df.o $(LIBC_V6)
 
 # time: written from /bin/time (WEGA's own output); register p in front of the longs (its frame place, OLD_D1)
 time.o: time.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c time.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) time.c
 
 time: crt0-time.o time.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-time.o time.o $(LIBC_V4)
 
 # date: System III date.c as WEGA changed it (-u, the usage message, ftime for the zone, asctime and printf for the output); register tzn in front of tb (its frame place, OLD_D1)
 date.o: date.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c date.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) date.c
 
 date: crt0-date.o date.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-date.o date.o $(LIBC_V6)
 
 # dd: System III dd.c as WEGA changed it (files=, chkres: the message of reserv(1), the zero count message); ddname behind number (the place of the string); ccv1j, libc-v13 (open 0_1)
 dd.o: dd.c
-	$(CCV1J) $(CFLAGS) $(OLDV7) -c dd.c
+	$(CCV1J) $(CFLAGS) $(OLDV7) -c $(INC) dd.c
 
 dd: crt0-dd.o dd.o $(LIBC_V13)
 	$(LD) -e start -o $@ crt0-dd.o dd.o $(LIBC_V13)
@@ -91,90 +99,90 @@ dd: crt0-dd.o dd.o $(LIBC_V13)
 # regcmp: System III regcmp.c (char %s[] = {, the WEGA sccsid), ccv1; libPW-v1.a: its regcmp 0_1 is the source of the
 # libPW member (../lib/libPW/regcmp.c) built by ccv1l, the compiler of lex (old/OLDCC.md, v1l)
 regcmp.o: regcmp.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c regcmp.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) regcmp.c
 
 regcmp: crt0-regcmp.o regcmp.o $(LIBPW_V1) $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-regcmp.o regcmp.o $(LIBPW_V1) $(LIBC_V4)
 
 # who: System III who.c with -g (the group) and the WEGA messages, ccvm and libc
 who.o: who.c
-	$(CCVM) $(CFLAGS) -c who.c
+	$(CCVM) $(CFLAGS) -c $(INC) who.c
 
 who: crt0-who.o who.o
 	$(LD) -e start -o $@ crt0-who.o who.o $(LIBC)
 
 # diff: diff.c of Plexus (as System III) with the WEGA sccsid, ccvm (the frame words of prepare, equiv, main, stone: OLD_D1S) and libc, split I/D
 diff.o: diff.c
-	$(CCVM) $(CFLAGS) -c diff.c
+	$(CCVM) $(CFLAGS) -c $(INC) diff.c
 
 diff: crt0-diff.o diff.o
 	$(LD) -i -e start -o $@ crt0-diff.o diff.o $(LIBC)
 
 # newgrp: V7 newgrp.c as WEGA changed it (no argument: the passwd group; root; stderr; done starts the shell as -name), the shipped cc, libc-v12.a
 newgrp.o: newgrp.c
-	$(CC) $(CFLAGS) -c newgrp.c
+	$(CC) $(CFLAGS) -c $(INC) newgrp.c
 
 newgrp: crt0-newgrp.o newgrp.o $(LIBC_V12)
 	$(LD) -e start -o $@ crt0-newgrp.o newgrp.o $(LIBC_V12)
 
 # passwd: System III passwd.c with the lock of WEGA (lkdata/unlk of the passwd file), chmod 0644, a spare long in main (the frame); ccv1, libc-v4.a
 passwd.o: passwd.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c passwd.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) passwd.c
 
 passwd: crt0-passwd.o passwd.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-passwd.o passwd.o $(LIBC_V4)
 
 # mail: System III mail.c as WEGA changed it (/usr/spool/mail, setret, ~ in getarg, setuid in system, getuid for chown; an unused <sys/dir.h> for the frame words of OLD_D1S), ccvm, libc-v12.a; rmail is a link
 mail.o: mail.c
-	$(CCVM) $(CFLAGS) -c mail.c
+	$(CCVM) $(CFLAGS) -c $(INC) mail.c
 
 mail: crt0-mail.o mail.o $(LIBC_V12)
 	$(LD) -e start -o $@ crt0-mail.o mail.o $(LIBC_V12)
 
 # echo2: the echo of V7 on stderr (written from /bin/echo2), ccv0, libc-v1.a
 echo2.o: echo2.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c echo2.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) echo2.c
 
 echo2: crt0-echo2.o echo2.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-echo2.o echo2.o $(LIBC_V1)
 
 # printenv: 2BSD printenv.c (Bill Joy) with the WEGA sccsid, ccv0, libc-v1.a
 printenv.o: printenv.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c printenv.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) printenv.c
 
 printenv: crt0-prenv.o printenv.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-prenv.o printenv.o $(LIBC_V1)
 
 # whereis: 2.9BSD whereis.c as WEGA changed it, ccv0, libc-v1.a
 whereis.o: whereis.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c whereis.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) whereis.c
 
 whereis: crt0-whereis.o whereis.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-whereis.o whereis.o $(LIBC_V1)
 
 # dog: written from /bin/dog (WEGA, no source), ccv1, libc-v6.a
 dog.o: dog.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c dog.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) dog.c
 
 dog: crt0-dog.o dog.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-dog.o dog.o $(LIBC_V6)
 
 # gpasswd: written from /bin/gpasswd (WEGA, after System III passwd.c), the shipped cc, libc-v12.a
 gpasswd.o: gpasswd.c
-	$(CC) $(CFLAGS) -c gpasswd.c
+	$(CC) $(CFLAGS) -c $(INC) gpasswd.c
 
 gpasswd: crt0-gpasswd.o gpasswd.o $(LIBC_V12)
 	$(LD) -e start -o $@ crt0-gpasswd.o gpasswd.o $(LIBC_V12)
 
 egrep.o: egrep.c
-	$(CCVM) $(CFLAGS) -c egrep.c
+	$(CCVM) $(CFLAGS) -c $(INC) egrep.c
 
 egrep: crt0-egrep.o egrep.o
 	$(LD) -e start -o $@ crt0-egrep.o egrep.o $(LIBC)
 
 # nm: nm.c of System III rewritten by WEGA for s.out (nm.c 2.6 11/18/83); ccvm
 nm.o: nm.c
-	$(CCVM) $(CFLAGS) -c nm.c
+	$(CCVM) $(CFLAGS) -c $(INC) nm.c
 
 nm: crt0-nm.o nm.o
 	$(LD) -e start -o $@ crt0-nm.o nm.o $(LIBC)
@@ -182,7 +190,7 @@ nm: crt0-nm.o nm.o
 # stty: stty.c of System III with the WEGA speeds (stty.c 2.3 12/21/83), the shipped cc, libc-v15 (its doprnt sets two
 # more locals to 0)
 stty.o: stty.c
-	$(CC) $(CFLAGS) -c stty.c
+	$(CC) $(CFLAGS) -c $(INC) stty.c
 
 stty: crt0-stty.o stty.o $(LIBC_V15)
 	$(LD) -e start -o $@ crt0-stty.o stty.o $(LIBC_V15)
@@ -191,13 +199,13 @@ stty: crt0-stty.o stty.o $(LIBC_V15)
 # getpwuid/getgrgid, -R collected in pentry, and its own printf (lsprintf) and _doprnt (integers and strings, through
 # pputchar) (ls.c 1.7 02/23/83); ccv1, libc-v6
 ls.o: ls.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c ls.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) ls.c
 
 ls: crt0-ls.o ls.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-ls.o ls.o $(LIBC_V6)
 
 pr.o: pr.c
-	$(CCVM) $(CFLAGS) -c pr.c
+	$(CCVM) $(CFLAGS) -c $(INC) pr.c
 
 pr: crt0-pr.o pr.o
 	$(LD) -e start -o $@ crt0-pr.o pr.o $(LIBC)

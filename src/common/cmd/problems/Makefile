@@ -7,6 +7,14 @@
 #   make install PREFIX=dir    install below dir/usr/bin and dir/usr/lib/problems (the modes of the WEGA root)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -34,10 +42,10 @@ crt0-str.o: crt0-str.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-str.s; fi
 
 str.o: str.c
-	$(CC) $(CFLAGS) -c str.c
+	$(CC) $(CFLAGS) -c $(INC) str.c
 
 getfield.o: getfield.c
-	$(CC) $(CFLAGS) -c getfield.c
+	$(CC) $(CFLAGS) -c $(INC) getfield.c
 
 # make shipped links with the library of the guest: nothing to make on the host
 /lib/libc.a:

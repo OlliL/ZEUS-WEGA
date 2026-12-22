@@ -8,6 +8,14 @@
 #   make install PREFIX=dir    install more and its link page below dir/bin, more.help below dir/usr/lib (the modes of
 #                              the WEGA root)
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -35,10 +43,10 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 more.o: more.c whoami.h
-	$(CC) $(CFLAGS) -c more.c
+	$(CC) $(CFLAGS) -c $(INC) more.c
 
 regex.o: regex.c
-	$(CC) $(CFLAGS) -c regex.c
+	$(CC) $(CFLAGS) -c $(INC) regex.c
 
 install: more
 	sh ../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/lib

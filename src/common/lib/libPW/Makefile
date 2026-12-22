@@ -8,6 +8,14 @@
 #   make install PREFIX=dir   dir/usr/lib/libPW.a, dir/usr/lib/slibPW.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -27,10 +35,10 @@ OBJS = anystr.o bal.o curdir.o fdfopen.o giveup.o imatch.o index.o lockit.o logn
 all: build/nonseg/libPW.a build/seg/slibPW.a
 
 build/nonseg/libPW.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libPW.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libPW.a
 
 build/seg/slibPW.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="$(CFLAGS) -DSEG" -f ../../Makefile slibPW.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) CFLAGS="$(CFLAGS) -DSEG" -f ../../Makefile slibPW.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
@@ -60,89 +68,89 @@ slibPW.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 ###################
 
 anystr.o: ../../anystr.c
-	$(CC) $(CFLAGS) -c ../../anystr.c
+	$(CC) $(CFLAGS) -c $(INC) ../../anystr.c
 bal.o: ../../bal.c
-	$(CC) $(CFLAGS) -c ../../bal.c
+	$(CC) $(CFLAGS) -c $(INC) ../../bal.c
 curdir.o: ../../curdir.c
-	$(CC) $(CFLAGS) -c ../../curdir.c
+	$(CC) $(CFLAGS) -c $(INC) ../../curdir.c
 fdfopen.o: ../../fdfopen.c
-	$(CC) $(CFLAGS) -c ../../fdfopen.c
+	$(CC) $(CFLAGS) -c $(INC) ../../fdfopen.c
 giveup.o: ../../giveup.c
-	$(CC) $(CFLAGS) -c ../../giveup.c
+	$(CC) $(CFLAGS) -c $(INC) ../../giveup.c
 imatch.o: ../../imatch.c
-	$(CC) $(CFLAGS) -c ../../imatch.c
+	$(CC) $(CFLAGS) -c $(INC) ../../imatch.c
 index.o: ../../index.c
-	$(CC) $(CFLAGS) -c ../../index.c
+	$(CC) $(CFLAGS) -c $(INC) ../../index.c
 lockit.o: ../../lockit.c
-	$(CC) $(CFLAGS) -c ../../lockit.c
+	$(CC) $(CFLAGS) -c $(INC) ../../lockit.c
 logname.o: ../../logname.c
-	$(CC) $(CFLAGS) -c ../../logname.c
+	$(CC) $(CFLAGS) -c $(INC) ../../logname.c
 move.o: ../../move.c
-	$(CC) $(CFLAGS) -c ../../move.c
+	$(CC) $(CFLAGS) -c $(INC) ../../move.c
 patoi.o: ../../patoi.c
-	$(CC) $(CFLAGS) -c ../../patoi.c
+	$(CC) $(CFLAGS) -c $(INC) ../../patoi.c
 patol.o: ../../patol.c
-	$(CC) $(CFLAGS) -c ../../patol.c
+	$(CC) $(CFLAGS) -c $(INC) ../../patol.c
 regcmp.o: ../../regcmp.c
-	$(CC) $(CFLAGS) -c ../../regcmp.c
+	$(CC) $(CFLAGS) -c $(INC) ../../regcmp.c
 regex.o: ../../regex.c
-	$(CC) $(CFLAGS) -c ../../regex.c
+	$(CC) $(CFLAGS) -c $(INC) ../../regex.c
 rename.o: ../../rename.c
-	$(CC) $(CFLAGS) -c ../../rename.c
+	$(CC) $(CFLAGS) -c $(INC) ../../rename.c
 repeat.o: ../../repeat.c
-	$(CC) $(CFLAGS) -c ../../repeat.c
+	$(CC) $(CFLAGS) -c $(INC) ../../repeat.c
 repl.o: ../../repl.c
-	$(CC) $(CFLAGS) -c ../../repl.c
+	$(CC) $(CFLAGS) -c $(INC) ../../repl.c
 satoi.o: ../../satoi.c
-	$(CC) $(CFLAGS) -c ../../satoi.c
+	$(CC) $(CFLAGS) -c $(INC) ../../satoi.c
 setsig.o: ../../setsig.c
-	$(CC) $(CFLAGS) -c ../../setsig.c
+	$(CC) $(CFLAGS) -c $(INC) ../../setsig.c
 sname.o: ../../sname.c
-	$(CC) $(CFLAGS) -c ../../sname.c
+	$(CC) $(CFLAGS) -c $(INC) ../../sname.c
 strend.o: ../../strend.c
-	$(CC) $(CFLAGS) -c ../../strend.c
+	$(CC) $(CFLAGS) -c $(INC) ../../strend.c
 substr.o: ../../substr.c
-	$(CC) $(CFLAGS) -c ../../substr.c
+	$(CC) $(CFLAGS) -c $(INC) ../../substr.c
 trnslat.o: ../../trnslat.c
-	$(CC) $(CFLAGS) -c ../../trnslat.c
+	$(CC) $(CFLAGS) -c $(INC) ../../trnslat.c
 userdir.o: ../../userdir.c
-	$(CC) $(CFLAGS) -c ../../userdir.c
+	$(CC) $(CFLAGS) -c $(INC) ../../userdir.c
 username.o: ../../username.c
-	$(CC) $(CFLAGS) -c ../../username.c
+	$(CC) $(CFLAGS) -c $(INC) ../../username.c
 verify.o: ../../verify.c
-	$(CC) $(CFLAGS) -c ../../verify.c
+	$(CC) $(CFLAGS) -c $(INC) ../../verify.c
 any.o: ../../any.c
-	$(CC) $(CFLAGS) -c ../../any.c
+	$(CC) $(CFLAGS) -c $(INC) ../../any.c
 xcreat.o: ../../xcreat.c
-	$(CC) $(CFLAGS) -c ../../xcreat.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xcreat.c
 xlink.o: ../../xlink.c
-	$(CC) $(CFLAGS) -c ../../xlink.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xlink.c
 xopen.o: ../../xopen.c
-	$(CC) $(CFLAGS) -c ../../xopen.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xopen.c
 xpipe.o: ../../xpipe.c
-	$(CC) $(CFLAGS) -c ../../xpipe.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xpipe.c
 xunlink.o: ../../xunlink.c
-	$(CC) $(CFLAGS) -c ../../xunlink.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xunlink.c
 xwrite.o: ../../xwrite.c
-	$(CC) $(CFLAGS) -c ../../xwrite.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xwrite.c
 xmsg.o: ../../xmsg.c
-	$(CC) $(CFLAGS) -c ../../xmsg.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xmsg.c
 cat.o: ../../cat.c
-	$(CC) $(CFLAGS) -c ../../cat.c
+	$(CC) $(CFLAGS) -c $(INC) ../../cat.c
 dname.o: ../../dname.c
-	$(CC) $(CFLAGS) -c ../../dname.c
+	$(CC) $(CFLAGS) -c $(INC) ../../dname.c
 xalloc.o: ../../xalloc.c
-	$(CC) $(CFLAGS) -c ../../xalloc.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xalloc.c
 fatal.o: ../../fatal.c
-	$(CC) $(CFLAGS) -c ../../fatal.c
+	$(CC) $(CFLAGS) -c $(INC) ../../fatal.c
 clean.o: ../../clean.c
-	$(CC) $(CFLAGS) -c ../../clean.c
+	$(CC) $(CFLAGS) -c $(INC) ../../clean.c
 userexit.o: ../../userexit.c
-	$(CC) $(CFLAGS) -c ../../userexit.c
+	$(CC) $(CFLAGS) -c $(INC) ../../userexit.c
 zero.o: ../../zero.c
-	$(CC) $(CFLAGS) -c ../../zero.c
+	$(CC) $(CFLAGS) -c $(INC) ../../zero.c
 zeropad.o: ../../zeropad.c
-	$(CC) $(CFLAGS) -c ../../zeropad.c
+	$(CC) $(CFLAGS) -c $(INC) ../../zeropad.c
 
 FORCE:
 

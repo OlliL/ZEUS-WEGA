@@ -11,6 +11,14 @@
 #   make                       build fse, fsc and fc
 #   make install PREFIX=dir    install fse, fsc and fc below dir/bin and the documentation below dir/usr/doc (mode 644)
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = scc
@@ -21,10 +29,10 @@ OBJS = fsetty.o fseglob.o fsedmp.o fsetxt0.o fsetxt1.o fsetxt2.o fsemain.o
 all: fse fsc fc
 
 fsc: fsc.c fseerror.h system
-	$(CC) -O $(SHIP) -s -i -o fsc fsc.c
+	$(CC) -O $(SHIP) -s -i -o fsc $(INC) fsc.c
 
 fc: fc.c fseerror.h system
-	$(CC) -O $(SHIP) -o fc fc.c
+	$(CC) -O $(SHIP) -o fc $(INC) fc.c
 	@if [ -z "$(SHIP)" ]; then \
 		echo "Patching fc with scratchfilename used in original scc (contains PID)" ; \
 		dd if=fc of=fc1 bs=1 count=1921 >/dev/null 2>&1 ; \
@@ -36,10 +44,10 @@ fc: fc.c fseerror.h system
 	fi
 
 fsen: $(OBJS)
-	$(CC) -s -o fsen $(OBJS) /usr/lib/slibtermlib.a
+	$(CC) -s -o fsen $(INC) $(OBJS) /usr/lib/slibtermlib.a
 
 fsepar: fsepar.c fsetab.h
-	$(CC) -O $(SHIP) -s -i -o fsepar fsepar.c /usr/lib/slibtermlib.a
+	$(CC) -O $(SHIP) -s -i -o fsepar $(INC) fsepar.c /usr/lib/slibtermlib.a
 
 fse: fsen fsepar
 	cp fsen fse

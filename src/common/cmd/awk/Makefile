@@ -8,6 +8,14 @@
 #   make install PREFIX=dir    install dir/usr/bin/awk (751, stripped)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -48,14 +56,14 @@ awk.lx.c: awk.lx.l
 
 proctab.c: proc.c token.c awk.h
 	cp token.c proctok.c
-	$(CCS) $(SHIP) -o proc proc.c proctok.c
+	$(CCS) $(SHIP) -o proc $(INC) proc.c proctok.c
 	-$(RUN) ./proc > proctab.c
 	rm -f proc proc.o proctok.c proctok.o
 
 $(OBJS): awk.h awk.def
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 # make shipped (../Makefile) links with LIBC=/lib/libc.a, the library of the guest: nothing to make on the host
 /lib/libc.a /lib/libm.a:

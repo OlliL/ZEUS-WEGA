@@ -1,5 +1,12 @@
 # oldlibc/abs: the modules of the libraries, made by ../Makefile (target objs)
 
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = cc
 CCV1 = ccv1
 CCV1L = ccv1l
@@ -10,6 +17,6 @@ CAS = cas
 objs: 0_1.o
 
 0_1.o: ../../../../old/lib/libc/common/gen/abs.c
-	$(CCV0) -O -c ../../../../old/lib/libc/common/gen/abs.c ; mv abs.o 0_1.o
+	$(CCV0) -O -c $(INC) ../../../../old/lib/libc/common/gen/abs.c ; mv abs.o 0_1.o
 
 .PHONY: objs

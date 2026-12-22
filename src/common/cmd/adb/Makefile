@@ -8,6 +8,14 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -42,15 +50,15 @@ fpcvt.o: fpcvt.s
 	$(CAS) -u -o $@ fpcvt.s
 
 kva.o: ../ps/kva.c
-	$(CC) $(CFLAGS) -c ../ps/kva.c
+	$(CC) $(CFLAGS) -c $(INC) ../ps/kva.c
 
 kpa.o: ../ps/kpa.c
-	$(CC) $(CFLAGS) -c ../ps/kpa.c
+	$(CC) $(CFLAGS) -c $(INC) ../ps/kpa.c
 
 $(OBJECTS): defs.h glob.h mac.h mode.h machine.h suser.h
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 install: adb
 	sh ../../../mkdirs.sh $(PREFIX)/bin

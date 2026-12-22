@@ -6,6 +6,14 @@
 #   make clean
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 SHELL = /bin/sh
 
@@ -37,28 +45,28 @@ install: sld
 	$(STRIP) $(PREFIX)/bin/sld
 
 copyname.o: copyname.c ld.h
-	$(SCC) $(CFLAGS) -c copyname.c
+	$(SCC) $(CFLAGS) -c $(INC) copyname.c
 
 dump.o: dump.c ld.h
-	$(SCC) $(CFLAGS) -c dump.c
+	$(SCC) $(CFLAGS) -c $(INC) dump.c
 
 ext.o: ext.c ld.h
-	$(SCC) $(CFLAGS) -c ext.c
+	$(SCC) $(CFLAGS) -c $(INC) ext.c
 
 ld.o: ld.c ld.h
-	$(SCC) $(CFLAGS) -c ld.c
+	$(SCC) $(CFLAGS) -c $(INC) ld.c
 
 ldm.o: ldm.c ld.h
-	$(SCC) $(CFLAGS) -c ldm.c
+	$(SCC) $(CFLAGS) -c $(INC) ldm.c
 
 printname.o: printname.c ld.h
-	$(SCC) $(CFLAGS) -c printname.c
+	$(SCC) $(CFLAGS) -c $(INC) printname.c
 
 swap.o: swap.c ld.h
-	$(SCC) $(CFLAGS) -c swap.c
+	$(SCC) $(CFLAGS) -c $(INC) swap.c
 
 symbols.o: symbols.c ld.h
-	$(SCC) $(CFLAGS) -c symbols.c
+	$(SCC) $(CFLAGS) -c $(INC) symbols.c
 
 scrt0.s: $(CRT)/mkcrt0.sh $(CRT)/scrt0.s.in $(CRT)/crt0.list
 	sh $(CRT)/mkcrt0.sh sld > $@

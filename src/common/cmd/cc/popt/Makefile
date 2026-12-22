@@ -5,6 +5,14 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv0p
@@ -22,10 +30,10 @@ ALL_TARGETS = build/nonseg/popt build/seg/spopt
 all: $(ALL_TARGETS)
 
 build/nonseg/popt: FORCE
-	cd build/nonseg    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile popt
+	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile popt
 
 build/seg/spopt: FORCE
-	cd build/seg   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile spopt CFLAGS="$(CFLAGS) -DSPOPT"
+	cd build/seg   ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile spopt CFLAGS="$(CFLAGS) -DSPOPT"
 
 clean:
 	for d in $(ALL_TARGETS) ; do\
@@ -60,13 +68,13 @@ spopt: $(SEG_OBJS)
 $(NONSEG_OBJS): ../../z2.h ../../../../../../../old/head/oldv7/stdio.h
 
 z20.o: ../../z20.c
-	$(CC) $(CFLAGS) -c ../../z20.c
+	$(CC) $(CFLAGS) -c $(INC) ../../z20.c
 z21.o: ../../z21.c
-	$(CC) $(CFLAGS) -c ../../z21.c
+	$(CC) $(CFLAGS) -c $(INC) ../../z21.c
 z22.o: ../../z22.c
-	$(CC) $(CFLAGS) -c ../../z22.c
+	$(CC) $(CFLAGS) -c $(INC) ../../z22.c
 z23.o: ../../z23.c
-	$(CC) $(CFLAGS) -c ../../z23.c
+	$(CC) $(CFLAGS) -c $(INC) ../../z23.c
 
 FORCE:
 

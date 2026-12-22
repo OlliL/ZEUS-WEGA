@@ -8,6 +8,13 @@
 #   make        ../libtermlib-v1.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CCV0 = ccv0
 # the symbol order of the PLZ assembler (-H of the old cas): zmenu keeps its symbol table (2026-12-09)
 PLZ = -:a-H
@@ -22,11 +29,11 @@ all: ../libtermlib-v1.a
 	$(AR) r $@ $(OBJS)
 
 termcap.o: termcap.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c termcap.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) termcap.c
 tgoto.o: tgoto.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c tgoto.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) tgoto.c
 tputs.o: tputs.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c tputs.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) tputs.c
 
 clean:
 	rm -f ../libtermlib-v1.a $(OBJS)

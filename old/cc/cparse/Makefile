@@ -8,6 +8,13 @@
 #
 # The parser cgram1.y is made into cgram1.c by yacc.
 
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 CC = ccv0p
 CAS = cas
@@ -32,42 +39,42 @@ all: $(ALL_TARGETS)
 old: $(OLD_TARGETS)
 
 build/nonseg/cparse: crt0.o FORCE
-	cd build/nonseg    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse
+	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse
 build/nonsegv0/cparse: crt0.o FORCE
-	cd build/nonsegv0  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0"
+	cd build/nonsegv0  ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0"
 build/nonsegv0p/cparse: crt0.o FORCE
-	cd build/nonsegv0p ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0P"
+	cd build/nonsegv0p ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0P"
 build/nonsegv1/cparse: crt0.o FORCE
-	cd build/nonsegv1  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1"
+	cd build/nonsegv1  ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1"
 
 # vm: the shipped cparse with OLD_D1S (built by cc as the other old passes; the malloc of libc-v7.a, which the shipped
 # cparse has, and of /lib/libc.a give the same frame words: measured)
 build/nonsegvm/cparse: crt0.o FORCE
-	cd build/nonsegvm  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VM"
+	cd build/nonsegvm  ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VM"
 # v1m: vm as nroff (07/08/83) needs it: a cast of a constant folded only by optim (OLD_D82), a string ends at its first null byte (OLD_D83)
 build/nonsegv1m/cparse: crt0.o FORCE
-	cd build/nonsegv1m ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1M"
+	cd build/nonsegv1m ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V1M"
 
 # vz: the shipped cparse with OLD_D12B (local of 02/84: its statics in the .bss)
 build/nonsegvz/cparse: crt0.o FORCE
-	cd build/nonsegvz  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VZ"
+	cd build/nonsegvz  ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VZ"
 
 build/seg/scparse: crt0.o FORCE
-	cd build/seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CFLAGS="$(CFLAGS) -DSEG"
+	cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CFLAGS="$(CFLAGS) -DSEG"
 build/segv1/scparse: crt0.o FORCE
-	cd build/segv1 ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_V1"
+	cd build/segv1 ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_V1"
 
 build/segvc/scparse: crt0.o FORCE
-	cd build/segvc ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VC"
+	cd build/segvc ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VC"
 
 # vk: not in OLD_TARGETS. OLD_D1S reads what a malloc'd symbol entry held before, so the malloc linked in decides; with the one
 # of the shipped /lib/libc.a (stage1) three kernel modules (sys4, lock, iget) come out with other frames. It needs $(LIBC)
 # (libc-v5.a), which is there only after make lib: vkinstall, stage2 of src/Makefile.
 build/segvk/scparse: crt0.o FORCE
-	cd build/segvk ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VK"
+	cd build/segvk ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VK"
 
 build/segvl/scparse: crt0.o FORCE
-	cd build/segvl ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VL"
+	cd build/segvl ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VL"
 
 clean:
 	for d in $(ALL_TARGETS) $(OLD_TARGETS) build/segvk/scparse ; do\
@@ -142,29 +149,29 @@ cgram1.c: ../../cgram1.y
 	$(YACC) ../../cgram1.y
 	mv y.tab.c cgram1.c
 cgram1.o: cgram1.c
-	$(CC) $(CFLAGS) -I../../ -c cgram1.c
+	$(CC) $(CFLAGS) -I../../ -c $(INC) cgram1.c
 xdefs1.o: ../../xdefs1.c
-	$(CC) $(CFLAGS) -c ../../xdefs1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../xdefs1.c
 scan1.o: ../../scan1.c
-	$(CC) $(CFLAGS) -c ../../scan1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../scan1.c
 pftn1.o: ../../pftn1.c
-	$(CC) $(CFLAGS) -c ../../pftn1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../pftn1.c
 trees1.o: ../../trees1.c
-	$(CC) $(CFLAGS) -c ../../trees1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../trees1.c
 optim1.o: ../../optim1.c ../../../mip/optim.2.5
-	$(CC) $(CFLAGS) -c ../../optim1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../optim1.c
 code1.o: ../../code1.c
-	$(CC) $(CFLAGS) -c ../../code1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../code1.c
 local1.o: ../../local1.c
-	$(CC) $(CFLAGS) -c ../../local1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../local1.c
 comm1.o: ../../comm1.c ../../../mip/common.2.5
-	$(CC) $(CFLAGS) -c ../../comm1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../comm1.c
 vinit1.o: ../../vinit1.c
-	$(CC) $(CFLAGS) -c ../../vinit1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../vinit1.c
 sym1.o: ../../sym1.c
-	$(CC) $(CFLAGS) -c ../../sym1.c
+	$(CC) $(CFLAGS) -c $(INC) ../../sym1.c
 sym2.o: ../../sym2.c
-	$(CC) $(CFLAGS) -c ../../sym2.c
+	$(CC) $(CFLAGS) -c $(INC) ../../sym2.c
 
 FORCE:
 

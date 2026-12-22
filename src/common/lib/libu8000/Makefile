@@ -8,6 +8,14 @@
 #   make install PREFIX=dir   dir/usr/lib/libu8000.a, dir/usr/lib/slibu8000.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -24,10 +32,10 @@ OBJS = disasm.o
 all: build/nonseg/libu8000.a build/seg/slibu8000.a
 
 build/nonseg/libu8000.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libu8000.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libu8000.a
 
 build/seg/slibu8000.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibu8000.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibu8000.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
@@ -57,7 +65,7 @@ slibu8000.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library_s.SC
 ###################
 
 disasm.o: ../../disasm.c
-	$(CC) $(CFLAGS) -c ../../disasm.c
+	$(CC) $(CFLAGS) -c $(INC) ../../disasm.c
 
 FORCE:
 

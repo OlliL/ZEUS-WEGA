@@ -13,6 +13,14 @@
 #   make clean
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 CCV1 = ccv1
 CCV1L = ccv1l
@@ -32,11 +40,11 @@ comobj.a: $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5)
 	$(AR) r comobj.a $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5)
 
 .c.o:
-	$(CCV1) $(CFLAGS) -c $<
+	$(CCV1) $(CFLAGS) -c $(INC) $<
 
 # auxf: the frame of v1 with the jumps of the popt of v1j (the end of the switch behind the first case): ccv1l
 auxf.o: auxf.c
-	$(CCV1L) $(CFLAGS) -c auxf.c
+	$(CCV1L) $(CFLAGS) -c $(INC) auxf.c
 
 clean:
 	rm -f comobj.a $(OBJ1) $(OBJ2) $(OBJ3) $(OBJ4) $(OBJ5)

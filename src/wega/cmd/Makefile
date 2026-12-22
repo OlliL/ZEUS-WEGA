@@ -7,6 +7,14 @@
 #   make shipped               everything with the shipped cc and scc (-DSHIPPED), as ../../common/cmd
 #   make clean                 remove the objects and the programs
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CAS = cas
@@ -91,7 +99,7 @@ clean:
 # a fixed offset of the byte-identical build; make shipped ($(SHIP) set) has another layout, there the offset is other data
 # (in bd, getud, putud the statics of malloc: the first malloc looped)
 getud: getud.c
-	$(CC) $(SHIP) -o $@ getud.c
+	$(CC) $(SHIP) -o $@ $(INC) getud.c
 	@if [ -z "$(SHIP)" ]; then \
 		echo "Patching getud with scratchfilename used in original cc (contains PID)" ; \
 		dd if=getud of=getud1 bs=1 count=6975 >/dev/null 2>&1 ; \
@@ -103,7 +111,7 @@ getud: getud.c
 	fi
 
 putud: putud.c
-	$(CC) $(SHIP) -o $@ putud.c
+	$(CC) $(SHIP) -o $@ $(INC) putud.c
 	@if [ -z "$(SHIP)" ]; then \
 		echo "Patching putud with scratchfilename used in original cc (contains PID)" ; \
 		dd if=putud of=putud1 bs=1 count=6885 >/dev/null 2>&1 ; \
@@ -117,7 +125,7 @@ putud: putud.c
 # bcmp: a WEGA program (no System III source), separate I and D (-i), not stripped: the name of its object in the symbol table
 # is the scratch file of the original cc, cc.211.o (the PID)
 bcmp: bcmp.c
-	$(CC) -i -O $(SHIP) -o $@ bcmp.c
+	$(CC) -i -O $(SHIP) -o $@ $(INC) bcmp.c
 	@if [ -z "$(SHIP)" ]; then \
 		echo "Patching bcmp with scratchfilename used in original cc (contains PID)" ; \
 		dd if=bcmp of=bcmp1 bs=1 count=6965 >/dev/null 2>&1 ; \
@@ -131,7 +139,7 @@ bcmp: bcmp.c
 # bd: a WEGA program (no System III source), not stripped: the name of its object in the symbol table is the scratch file of
 # the original cc, cc.818.o (the PID)
 bd: bd.c
-	$(CC) -O $(SHIP) -o $@ bd.c
+	$(CC) -O $(SHIP) -o $@ $(INC) bd.c
 	@if [ -z "$(SHIP)" ]; then \
 		echo "Patching bd with scratchfilename used in original cc (contains PID)" ; \
 		dd if=bd of=bd1 bs=1 count=6539 >/dev/null 2>&1 ; \
@@ -143,22 +151,22 @@ bd: bd.c
 	fi
 
 dump.o: dump.c
-	$(CC) $(CFLAGS) -c dump.c
+	$(CC) $(CFLAGS) -c $(INC) dump.c
 dump: dump.o
 	$(LD) -e start -o $@ /lib/crt0.o dump.o -lc
 
 dumpdir.o: dumpdir.c
-	$(CC) $(CFLAGS) -c $@ dumpdir.c
+	$(CC) $(CFLAGS) -c $(INC) $@ dumpdir.c
 dumpdir: dumpdir.o
 	$(LD) -e start -o $@ /lib/crt0.o dumpdir.o -lc
 
 restor.o: restor.c
-	$(CC) $(CFLAGS) -c $@ restor.c
+	$(CC) $(CFLAGS) -c $(INC) $@ restor.c
 restor: restor.o
 	$(LD) -e start -o $@ /lib/crt0.o restor.o -lc
 
 tar.o: tar.c
-	$(CC) $(CFLAGS) -c $@ tar.c
+	$(CC) $(CFLAGS) -c $(INC) $@ tar.c
 tar: tar.o
 	$(LD) -e start -o $@ /lib/crt0.o tar.o -lc
 
@@ -172,7 +180,7 @@ gld: gld.o $(SCRT0) $(SLIBC)
 	$(SLD) -z -e start -o $@ $(SCRT0) gld.o $(SLIBC)
 
 gld.o: gld.c
-	$(SCC) $(SHIP) -c gld.c
+	$(SCC) $(SHIP) -c $(INC) gld.c
 
 
 # dfilter: no source in WEGA 3.1 (the printer filter of dfilter.1): written from the binary, the names from its symbol
@@ -181,7 +189,7 @@ gld.o: gld.c
 # of the original cc (cc.1315.o) and the stamp of malloc.c of its libc.a ("WEGA2 187") are patched in, not in make shipped
 dfilter: crt0-dfilter.o dfilter.c
 	if [ -d dfilter.t ] ; then : ; else mkdir dfilter.t ; fi ; cp crt0-dfilter.o dfilter.t/crt0.o
-	$(CC) $(SHIP) -TFdfilter.t/crt0.o -o $@ dfilter.c
+	$(CC) $(SHIP) -TFdfilter.t/crt0.o -o $@ $(INC) dfilter.c
 	rm -rf dfilter.t
 	@if [ -z "$(SHIP)" ]; then \
 		echo "Patching dfilter with scratchfilename used in original cc (contains PID) and the stamp of malloc.c" ; \

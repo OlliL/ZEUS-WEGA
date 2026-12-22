@@ -7,6 +7,14 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -38,11 +46,11 @@ getfile: crt0-getfile.o getfile.o $(LIBC)
 	$(LD) -e start -o $@ crt0-getfile.o getfile.o $(LIBC)
 
 remote.o: remote.c
-	$(CCVM) $(CFLAGS) -c remote.c
+	$(CCVM) $(CFLAGS) -c $(INC) remote.c
 putfile.o: putfile.c
-	$(CCVM) $(CFLAGS) -c putfile.c
+	$(CCVM) $(CFLAGS) -c $(INC) putfile.c
 getfile.o: getfile.c
-	$(CCVM) $(CFLAGS) -c getfile.c
+	$(CCVM) $(CFLAGS) -c $(INC) getfile.c
 
 crt0-remote.s crt0-putfile.s crt0-getfile.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\)\.s'` > $@
@@ -55,7 +63,7 @@ crt0-remote.o crt0-putfile.o crt0-getfile.o: crt0-remote.s crt0-putfile.s crt0-g
 # libc-v14 (the libc of 1984: _NFILE 40, data, filbuf, doscan, printf, doprnt, malloc); ld then warns about the members of
 # /lib/libc.a that cc adds behind it (symbol redefined): libc-v14 has already given all of them
 local: local.c
-	$(CCVZ) -O $(SHIP) -o $@ local.c $(LIBC_V14)
+	$(CCVZ) -O $(SHIP) -o $@ $(INC) local.c $(LIBC_V14)
 	@if [ -z "$(SHIP)" ]; then \
 		echo "Patching local with scratchfilename used in original cc (contains PID)" ; \
 		dd if=local of=local1 bs=1 count=9007 >/dev/null 2>&1 ; \

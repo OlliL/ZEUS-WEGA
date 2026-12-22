@@ -8,6 +8,14 @@
 #   make install PREFIX=dir   dir/usr/lib/libscreen.a, dir/usr/lib/slibscreen.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -25,10 +33,10 @@ OBJS = io.o mesg.o mvcursor.o scrn.o
 all: build/nonseg/libscreen.a build/seg/slibscreen.a
 
 build/nonseg/libscreen.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libscreen.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile libscreen.a
 
 build/seg/slibscreen.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibscreen.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile slibscreen.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
@@ -58,13 +66,13 @@ slibscreen.a: $(OBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 ###################
 
 io.o: ../../io.c
-	$(CC) $(CFLAGS) -c ../../io.c
+	$(CC) $(CFLAGS) -c $(INC) ../../io.c
 mesg.o: ../../mesg.c
-	$(CC) $(CFLAGS) -c ../../mesg.c
+	$(CC) $(CFLAGS) -c $(INC) ../../mesg.c
 mvcursor.o: ../../mvcursor.c
-	$(CC) $(CFLAGS) -c ../../mvcursor.c
+	$(CC) $(CFLAGS) -c $(INC) ../../mvcursor.c
 scrn.o: ../../scrn.c
-	$(CC) $(CFLAGS) -c ../../scrn.c
+	$(CC) $(CFLAGS) -c $(INC) ../../scrn.c
 
 FORCE:
 

@@ -9,6 +9,14 @@
 # the segments 7, 8 and 9.
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 SHELL = /bin/sh
 
@@ -29,7 +37,7 @@ ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbol
 all: build/cas
 
 build/cas: FORCE
-	cd build ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile cas
+	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile cas
 
 install: build/cas
 	sh ../../../mkdirs.sh $(PREFIX)/bin
@@ -66,64 +74,64 @@ parser.c: ../parser.y
 scanner.o: y.tab.h
 
 parser.o: parser.c
-	$(SCC) -c -I../ $(NOOPT) parser.c
+	$(SCC) -c -I../ $(NOOPT) $(INC) parser.c
 # without -O, as in /bin/cas
 assemble.o: ../assemble.c
-	$(SCC) -c $(NOOPT) ../assemble.c
+	$(SCC) -c $(NOOPT) $(INC) ../assemble.c
 
 stable.o: ../stable.c
-	$(SCC) $(SCCFLAGS) -c ../stable.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../stable.c
 itable.o: ../itable.c
-	$(SCC) $(SCCFLAGS) -c ../itable.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../itable.c
 ntable.o: ../ntable.c
-	$(SCC) $(SCCFLAGS) -c ../ntable.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../ntable.c
 
 ifile.o: ../ifile.c
-	$(SCC) $(SCCFLAGS) -c ../ifile.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../ifile.c
 instr.o: ../instr.c
-	$(SCC) $(SCCFLAGS) -c ../instr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../instr.c
 scanner.o: ../scanner.c
-	$(SCC) $(SCCFLAGS) -I. -c ../scanner.c
+	$(SCC) $(SCCFLAGS) -I. -c $(INC) ../scanner.c
 main.o: ../main.c
-	$(SCC) $(SCCFLAGS) -c ../main.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../main.c
 nodes.o: ../nodes.c
-	$(SCC) $(SCCFLAGS) -c ../nodes.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../nodes.c
 pst.o: ../pst.c
-	$(SCC) $(SCCFLAGS) -c ../pst.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../pst.c
 subr.o: ../subr.c
-	$(SCC) $(SCCFLAGS) -c ../subr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../subr.c
 symbols.o: ../symbols.c
-	$(SCC) $(SCCFLAGS) -c ../symbols.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../symbols.c
 ssymtab.o: ../ssymtab.c ../plzperm.h
-	$(SCC) $(SCCFLAGS) -c ../ssymtab.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../ssymtab.c
 table1.o: ../table1.c
-	$(SCC) $(SCCFLAGS) -c ../table1.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../table1.c
 table2.o: ../table2.c
-	$(SCC) $(SCCFLAGS) -c ../table2.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../table2.c
 locntr.o: ../locntr.c
-	$(SCC) $(SCCFLAGS) -c ../locntr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../locntr.c
 expr.o: ../expr.c
-	$(SCC) $(SCCFLAGS) -c ../expr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../expr.c
 p2loop.o: ../p2loop.c
-	$(SCC) $(SCCFLAGS) -c ../p2loop.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../p2loop.c
 ofile.o: ../ofile.c
-	$(SCC) $(SCCFLAGS) -c ../ofile.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../ofile.c
 gen.o: ../gen.c
-	$(SCC) $(SCCFLAGS) -c ../gen.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../gen.c
 getops.o: ../getops.c
-	$(SCC) $(SCCFLAGS) -c ../getops.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../getops.c
 error.o: ../error.c
-	$(SCC) $(SCCFLAGS) -c ../error.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../error.c
 pstab.o: ../pstab.c
-	$(SCC) $(SCCFLAGS) -c ../pstab.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../pstab.c
 jpr.o: ../jpr.c
-	$(SCC) $(SCCFLAGS) -c ../jpr.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../jpr.c
 jpr2.o: ../jpr2.c
-	$(SCC) $(SCCFLAGS) -c ../jpr2.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../jpr2.c
 optim.o: ../optim.c
-	$(SCC) $(SCCFLAGS) -c ../optim.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../optim.c
 listing.o: ../listing.c
-	$(SCC) $(SCCFLAGS) -c ../listing.c
+	$(SCC) $(SCCFLAGS) -c $(INC) ../listing.c
 
 FORCE:
 

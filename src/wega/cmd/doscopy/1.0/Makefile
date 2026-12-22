@@ -7,6 +7,14 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the programs
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = cc
@@ -24,32 +32,32 @@ I = /usr/include
 all: $(PROGS)
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 $(OBJECTS): dos.h
 
 doscat: doscat.o dosplit.o dosdev.o dosopn.o dosout.o
-	$(CC) doscat.o dosplit.o dosdev.o dosopn.o dosout.o -o $@
+	$(CC) $(INC) doscat.o dosplit.o dosdev.o dosopn.o dosout.o -o $@
 
 dosrm: dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o
-	$(CC) dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
+	$(CC) $(INC) dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
 
 doscp: doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosin.o dosout.o
-	$(CC) doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosin.o \
+	$(CC) $(INC) doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosin.o \
 	dosout.o -o $@
 
 dosdir: dosdir.o dosplit.o dosdev.o dosopn.o
-	$(CC) dosdir.o dosplit.o dosdev.o dosopn.o -o $@
+	$(CC) $(INC) dosdir.o dosplit.o dosdev.o dosopn.o -o $@
 
 dosls: dosls.o dosplit.o dosdev.o dosopn.o
-	$(CC) dosls.o dosplit.o dosdev.o dosopn.o -o $@
+	$(CC) $(INC) dosls.o dosplit.o dosdev.o dosopn.o -o $@
 
 dosmkdir: dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o
-	$(CC) dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o \
+	$(CC) $(INC) dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o \
 	-o $@
 
 dosrmdir: dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o
-	$(CC) dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
+	$(CC) $(INC) dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
 
 install: $(PROGS)
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin

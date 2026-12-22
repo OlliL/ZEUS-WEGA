@@ -8,6 +8,14 @@
 #   make install PREFIX=dir   dir/lib/liby.a, dir/lib/sliby.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -25,10 +33,10 @@ SOBJS = main.s.o yyerror.s.o
 all: build/nonseg/liby.a build/seg/sliby.a
 
 build/nonseg/liby.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile liby.a
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(CC) -f ../../Makefile liby.a
 
 build/seg/sliby.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile sliby.a
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) CC=$(SCC) -f ../../Makefile sliby.a
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/lib
@@ -58,14 +66,14 @@ sliby.a: $(SOBJS) ../../sarhdr.s ../../mkar.sh ../../Library.SC
 ###################
 
 main.o: ../../main.c
-	$(CC) $(CFLAGS) -c ../../main.c
+	$(CC) $(CFLAGS) -c $(INC) ../../main.c
 yyerror.o: ../../yyerror.c
-	$(CC) $(CFLAGS) -c ../../yyerror.c
+	$(CC) $(CFLAGS) -c $(INC) ../../yyerror.c
 main.s.o: ../../main.c
-	$(CC) $(CFLAGS) -c ../../main.c
+	$(CC) $(CFLAGS) -c $(INC) ../../main.c
 	mv main.o main.s.o
 yyerror.s.o: ../../yyerror.c
-	$(CC) $(CFLAGS) -c ../../yyerror.c
+	$(CC) $(CFLAGS) -c $(INC) ../../yyerror.c
 	mv yyerror.o yyerror.s.o
 
 FORCE:

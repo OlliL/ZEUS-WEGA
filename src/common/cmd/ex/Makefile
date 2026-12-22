@@ -17,6 +17,14 @@
 #   make                       ex, ex2.13strings and ex2.13preserve
 #   make install PREFIX=dir    install dir/bin/ex (links edit, vi, view), dir/lib/ex2.13strings, dir/usr/lib/ex2.13preserve
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -52,11 +60,11 @@ HFILES = ex.h ex_argv.h ex_re.h ex_temp.h ex_tty.h ex_tune.h ex_vars.h ex_vis.h
 all: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 
 mkstr: ../mkstr.c
-	$(CC) -O $(SHIP) -o mkstr ../mkstr.c
+	$(CC) -O $(SHIP) -o mkstr $(INC) ../mkstr.c
 
 # xstr: the tool of this build (its output counts, not its bytes); /usr/bin/xstr is built in ../Makefile (ccv0p)
 xstr: ../xstr.c
-	$(CCV0A) -O $(SHIP) -o xstr ../xstr.c
+	$(CCV0A) -O $(SHIP) -o xstr $(INC) ../xstr.c
 
 ex$(VERSION)strings: mkstr $(CFILES)
 	rm -f ex$(VERSION)strings
@@ -66,132 +74,132 @@ ex$(VERSION)strings: mkstr $(CFILES)
 # zNAME.c: the source without its messages (mkstr: all of them stand in ex2.13strings already) and through the preprocessor
 zex.c: ex.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex.c > xex.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex.c > xex.i
 	mv xex.i zex.c ; rm -f xex.c
 
 zex_addr.c: ex_addr.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_addr.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_addr.c > xex_addr.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_addr.c > xex_addr.i
 	mv xex_addr.i zex_addr.c ; rm -f xex_addr.c
 
 zex_cmds.c: ex_cmds.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_cmds.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_cmds.c > xex_cmds.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_cmds.c > xex_cmds.i
 	mv xex_cmds.i zex_cmds.c ; rm -f xex_cmds.c
 
 zex_cmds2.c: ex_cmds2.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_cmds2.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_cmds2.c > xex_cmds2.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_cmds2.c > xex_cmds2.i
 	mv xex_cmds2.i zex_cmds2.c ; rm -f xex_cmds2.c
 
 zex_cmdsub.c: ex_cmdsub.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_cmdsub.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_cmdsub.c > xex_cmdsub.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_cmdsub.c > xex_cmdsub.i
 	mv xex_cmdsub.i zex_cmdsub.c ; rm -f xex_cmdsub.c
 
 zex_data.c: ex_data.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_data.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_data.c > xex_data.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_data.c > xex_data.i
 	mv xex_data.i zex_data.c ; rm -f xex_data.c
 
 zex_get.c: ex_get.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_get.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_get.c > xex_get.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_get.c > xex_get.i
 	mv xex_get.i zex_get.c ; rm -f xex_get.c
 
 zex_io.c: ex_io.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_io.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_io.c > xex_io.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_io.c > xex_io.i
 	mv xex_io.i zex_io.c ; rm -f xex_io.c
 
 zex_put.c: ex_put.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_put.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_put.c > xex_put.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_put.c > xex_put.i
 	mv xex_put.i zex_put.c ; rm -f xex_put.c
 
 zex_re.c: ex_re.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_re.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_re.c > xex_re.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_re.c > xex_re.i
 	mv xex_re.i zex_re.c ; rm -f xex_re.c
 
 zex_set.c: ex_set.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_set.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_set.c > xex_set.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_set.c > xex_set.i
 	mv xex_set.i zex_set.c ; rm -f xex_set.c
 
 zex_subr.c: ex_subr.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_subr.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_subr.c > xex_subr.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_subr.c > xex_subr.i
 	mv xex_subr.i zex_subr.c ; rm -f xex_subr.c
 
 zex_temp.c: ex_temp.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_temp.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_temp.c > xex_temp.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_temp.c > xex_temp.i
 	mv xex_temp.i zex_temp.c ; rm -f xex_temp.c
 
 zex_tty.c: ex_tty.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_tty.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_tty.c > xex_tty.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_tty.c > xex_tty.i
 	mv xex_tty.i zex_tty.c ; rm -f xex_tty.c
 
 zex_unix.c: ex_unix.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_unix.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_unix.c > xex_unix.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_unix.c > xex_unix.i
 	mv xex_unix.i zex_unix.c ; rm -f xex_unix.c
 
 zex_v.c: ex_v.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_v.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_v.c > xex_v.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_v.c > xex_v.i
 	mv xex_v.i zex_v.c ; rm -f xex_v.c
 
 zex_vadj.c: ex_vadj.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vadj.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vadj.c > xex_vadj.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_vadj.c > xex_vadj.i
 	mv xex_vadj.i zex_vadj.c ; rm -f xex_vadj.c
 
 zex_vget.c: ex_vget.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vget.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vget.c > xex_vget.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_vget.c > xex_vget.i
 	mv xex_vget.i zex_vget.c ; rm -f xex_vget.c
 
 zex_vmain.c: ex_vmain.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vmain.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vmain.c > xex_vmain.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_vmain.c > xex_vmain.i
 	mv xex_vmain.i zex_vmain.c ; rm -f xex_vmain.c
 
 zex_voper.c: ex_voper.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_voper.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_voper.c > xex_voper.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_voper.c > xex_voper.i
 	mv xex_voper.i zex_voper.c ; rm -f xex_voper.c
 
 zex_vops.c: ex_vops.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vops.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vops.c > xex_vops.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_vops.c > xex_vops.i
 	mv xex_vops.i zex_vops.c ; rm -f xex_vops.c
 
 zex_vops2.c: ex_vops2.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vops2.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vops2.c > xex_vops2.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_vops2.c > xex_vops2.i
 	mv xex_vops2.i zex_vops2.c ; rm -f xex_vops2.c
 
 zex_vops3.c: ex_vops3.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vops3.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vops3.c > xex_vops3.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_vops3.c > xex_vops3.i
 	mv xex_vops3.i zex_vops3.c ; rm -f xex_vops3.c
 
 zex_vput.c: ex_vput.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vput.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vput.c > xex_vput.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_vput.c > xex_vput.i
 	mv xex_vput.i zex_vput.c ; rm -f xex_vput.c
 
 zex_vwind.c: ex_vwind.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x ex_vwind.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xex_vwind.c > xex_vwind.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xex_vwind.c > xex_vwind.i
 	mv xex_vwind.i zex_vwind.c ; rm -f xex_vwind.c
 
 zprintf.c: printf.c mkstr ex$(VERSION)strings $(HFILES)
 	$(RUN) ./mkstr - ex$(VERSION)strings x printf.c
-	$(CCV0) -E $(CFLAGS) $(OPTIONS) xprintf.c > xprintf.i
+	$(CCV0) -E $(CFLAGS) $(OPTIONS) $(INC) xprintf.c > xprintf.i
 	mv xprintf.i zprintf.c ; rm -f xprintf.c
 
 # yNAME.c: the source without its strings, what is compiled. One after the other: xstr numbers the strings in the order it sees them. A yNAME.c that
@@ -213,175 +221,175 @@ objs: texts shrink.sh
 objects: $(OBJS) strings.o
 
 ex.o: yex.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex.c
 	sh shrink.sh yex.s
-	$(CCV0A) -c yex.s
+	$(CCV0A) -c $(INC) yex.s
 	mv yex.o ex.o ; rm -f yex.s
 
 ex_addr.o: yex_addr.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_addr.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_addr.c
 	sh shrink.sh yex_addr.s
-	$(CCV0A) -c yex_addr.s
+	$(CCV0A) -c $(INC) yex_addr.s
 	mv yex_addr.o ex_addr.o ; rm -f yex_addr.s
 
 ex_cmds.o: yex_cmds.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_cmds.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_cmds.c
 	sh shrink.sh yex_cmds.s
-	$(CCV0A) -c yex_cmds.s
+	$(CCV0A) -c $(INC) yex_cmds.s
 	mv yex_cmds.o ex_cmds.o ; rm -f yex_cmds.s
 
 ex_cmds2.o: yex_cmds2.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_cmds2.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_cmds2.c
 	sh shrink.sh yex_cmds2.s
-	$(CCV0A) -c yex_cmds2.s
+	$(CCV0A) -c $(INC) yex_cmds2.s
 	mv yex_cmds2.o ex_cmds2.o ; rm -f yex_cmds2.s
 
 ex_cmdsub.o: yex_cmdsub.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_cmdsub.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_cmdsub.c
 	sh shrink.sh yex_cmdsub.s
-	$(CCV0A) -c yex_cmdsub.s
+	$(CCV0A) -c $(INC) yex_cmdsub.s
 	mv yex_cmdsub.o ex_cmdsub.o ; rm -f yex_cmdsub.s
 
 ex_data.o: yex_data.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_data.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_data.c
 	sh shrink.sh yex_data.s
-	$(CCV0A) -c yex_data.s
+	$(CCV0A) -c $(INC) yex_data.s
 	mv yex_data.o ex_data.o ; rm -f yex_data.s
 
 ex_get.o: yex_get.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_get.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_get.c
 	sh shrink.sh yex_get.s
-	$(CCV0A) -c yex_get.s
+	$(CCV0A) -c $(INC) yex_get.s
 	mv yex_get.o ex_get.o ; rm -f yex_get.s
 
 ex_io.o: yex_io.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_io.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_io.c
 	sh shrink.sh yex_io.s
-	$(CCV0A) -c yex_io.s
+	$(CCV0A) -c $(INC) yex_io.s
 	mv yex_io.o ex_io.o ; rm -f yex_io.s
 
 ex_put.o: yex_put.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_put.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_put.c
 	sh shrink.sh yex_put.s
-	$(CCV0A) -c yex_put.s
+	$(CCV0A) -c $(INC) yex_put.s
 	mv yex_put.o ex_put.o ; rm -f yex_put.s
 
 ex_re.o: yex_re.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_re.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_re.c
 	sh shrink.sh yex_re.s
-	$(CCV0A) -c yex_re.s
+	$(CCV0A) -c $(INC) yex_re.s
 	mv yex_re.o ex_re.o ; rm -f yex_re.s
 
 ex_set.o: yex_set.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_set.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_set.c
 	sh shrink.sh yex_set.s
-	$(CCV0A) -c yex_set.s
+	$(CCV0A) -c $(INC) yex_set.s
 	mv yex_set.o ex_set.o ; rm -f yex_set.s
 
 ex_subr.o: yex_subr.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_subr.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_subr.c
 	sh shrink.sh yex_subr.s
-	$(CCV0A) -c yex_subr.s
+	$(CCV0A) -c $(INC) yex_subr.s
 	mv yex_subr.o ex_subr.o ; rm -f yex_subr.s
 
 ex_temp.o: yex_temp.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_temp.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_temp.c
 	sh shrink.sh yex_temp.s
-	$(CCV0A) -c yex_temp.s
+	$(CCV0A) -c $(INC) yex_temp.s
 	mv yex_temp.o ex_temp.o ; rm -f yex_temp.s
 
 ex_tty.o: yex_tty.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_tty.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_tty.c
 	sh shrink.sh yex_tty.s
-	$(CCV0A) -c yex_tty.s
+	$(CCV0A) -c $(INC) yex_tty.s
 	mv yex_tty.o ex_tty.o ; rm -f yex_tty.s
 
 ex_unix.o: yex_unix.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_unix.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_unix.c
 	sh shrink.sh yex_unix.s
-	$(CCV0A) -c yex_unix.s
+	$(CCV0A) -c $(INC) yex_unix.s
 	mv yex_unix.o ex_unix.o ; rm -f yex_unix.s
 
 ex_v.o: yex_v.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_v.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_v.c
 	sh shrink.sh yex_v.s
-	$(CCV0A) -c yex_v.s
+	$(CCV0A) -c $(INC) yex_v.s
 	mv yex_v.o ex_v.o ; rm -f yex_v.s
 
 ex_vadj.o: yex_vadj.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_vadj.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vadj.c
 	sh shrink.sh yex_vadj.s
-	$(CCV0A) -c yex_vadj.s
+	$(CCV0A) -c $(INC) yex_vadj.s
 	mv yex_vadj.o ex_vadj.o ; rm -f yex_vadj.s
 
 ex_vget.o: yex_vget.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_vget.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vget.c
 	sh shrink.sh yex_vget.s
-	$(CCV0A) -c yex_vget.s
+	$(CCV0A) -c $(INC) yex_vget.s
 	mv yex_vget.o ex_vget.o ; rm -f yex_vget.s
 
 ex_vmain.o: yex_vmain.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_vmain.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vmain.c
 	sh shrink.sh yex_vmain.s
-	$(CCV0A) -c yex_vmain.s
+	$(CCV0A) -c $(INC) yex_vmain.s
 	mv yex_vmain.o ex_vmain.o ; rm -f yex_vmain.s
 
 ex_voper.o: yex_voper.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_voper.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_voper.c
 	sh shrink.sh yex_voper.s
-	$(CCV0A) -c yex_voper.s
+	$(CCV0A) -c $(INC) yex_voper.s
 	mv yex_voper.o ex_voper.o ; rm -f yex_voper.s
 
 ex_vops.o: yex_vops.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_vops.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vops.c
 	sh shrink.sh yex_vops.s
-	$(CCV0A) -c yex_vops.s
+	$(CCV0A) -c $(INC) yex_vops.s
 	mv yex_vops.o ex_vops.o ; rm -f yex_vops.s
 
 ex_vops2.o: yex_vops2.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_vops2.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vops2.c
 	sh shrink.sh yex_vops2.s
-	$(CCV0A) -c yex_vops2.s
+	$(CCV0A) -c $(INC) yex_vops2.s
 	mv yex_vops2.o ex_vops2.o ; rm -f yex_vops2.s
 
 ex_vops3.o: yex_vops3.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_vops3.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vops3.c
 	sh shrink.sh yex_vops3.s
-	$(CCV0A) -c yex_vops3.s
+	$(CCV0A) -c $(INC) yex_vops3.s
 	mv yex_vops3.o ex_vops3.o ; rm -f yex_vops3.s
 
 ex_vput.o: yex_vput.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_vput.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vput.c
 	sh shrink.sh yex_vput.s
-	$(CCV0A) -c yex_vput.s
+	$(CCV0A) -c $(INC) yex_vput.s
 	mv yex_vput.o ex_vput.o ; rm -f yex_vput.s
 
 ex_vwind.o: yex_vwind.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yex_vwind.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vwind.c
 	sh shrink.sh yex_vwind.s
-	$(CCV0A) -c yex_vwind.s
+	$(CCV0A) -c $(INC) yex_vwind.s
 	mv yex_vwind.o ex_vwind.o ; rm -f yex_vwind.s
 
 printf.o: yprintf.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) yprintf.c
+	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yprintf.c
 	sh shrink.sh yprintf.s
-	$(CCV0A) -c yprintf.s
+	$(CCV0A) -c $(INC) yprintf.s
 	mv yprintf.o printf.o ; rm -f yprintf.s
 
 strings.o: texts
 	$(RUN) ./xstr
-	$(CCV0A) $(SHIP) -S xs.c
-	$(CCV0A) -c xs.s
+	$(CCV0A) $(SHIP) -S $(INC) xs.c
+	$(CCV0A) -c $(INC) xs.s
 	mv xs.o strings.o ; rm -f xs.c xs.s
 
 crt0-ex.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh ex > $@
 
 crt0-ex.o: crt0-ex.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0A) -c crt0-ex.s; fi
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0A) -c $(INC) crt0-ex.s; fi
 
 exbss.o: exbss.c
-	$(CCV0A) $(SHIP) -c exbss.c
+	$(CCV0A) $(SHIP) -c $(INC) exbss.c
 
 ex: objs crt0-ex.o exbss.o $(TERMLIB) $(LIBC_V11)
 	$(LD) -i -e start -o $@ crt0-ex.o exbss.o ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o \
@@ -395,31 +403,31 @@ ex$(VERSION)preserve: crt0-expre.o expreserve.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-expre.o expreserve.o $(LIBC_V11)
 
 expreserve.o: expreserve.c
-	$(CCV0P) $(SHIP) $(OLDV7) -S expreserve.c
-	$(CCV0P) -c expreserve.s ; rm -f expreserve.s
+	$(CCV0P) $(SHIP) $(OLDV7) -S $(INC) expreserve.c
+	$(CCV0P) -c $(INC) expreserve.s ; rm -f expreserve.s
 
 crt0-expre.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh ex$(VERSION)preserve > $@
 
 crt0-expre.o: crt0-expre.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0) -c crt0-expre.s; fi
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0) -c $(INC) crt0-expre.s; fi
 
 # ex2.13recover: exrecover.c of Plexus with the WEGA sccsid, ccv0p -O (nearest, host/increments/168-usr-lib.md), libc-v18
 ex$(VERSION)recover: crt0-exrec.o exrecbss.o exrecover.o $(LIBC_V18)
 	$(LD) -e start -o $@ crt0-exrec.o exrecbss.o exrecover.o $(LIBC_V18)
 
 exrecbss.o: exrecbss.c
-	$(CCV0A) $(SHIP) -c exrecbss.c
+	$(CCV0A) $(SHIP) -c $(INC) exrecbss.c
 
 exrecover.o: exrecover.c
-	$(CCV0P) -O $(SHIP) $(OLDV7) -S exrecover.c
-	$(CCV0P) $(PLZ) -c exrecover.s ; rm -f exrecover.s
+	$(CCV0P) -O $(SHIP) $(OLDV7) -S $(INC) exrecover.c
+	$(CCV0P) $(PLZ) -c $(INC) exrecover.s ; rm -f exrecover.s
 
 crt0-exrec.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh ex$(VERSION)recover > $@
 
 crt0-exrec.o: crt0-exrec.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0P) -c crt0-exrec.s; fi
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0P) -c $(INC) crt0-exrec.s; fi
 
 install: ex ex$(VERSION)strings ex$(VERSION)preserve ex$(VERSION)recover
 	sh ../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/lib

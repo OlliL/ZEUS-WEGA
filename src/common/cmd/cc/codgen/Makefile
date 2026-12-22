@@ -6,6 +6,14 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 CC = ccv0p
 CAS = casvw
@@ -26,10 +34,10 @@ ALL_TARGETS = build/nonseg/codgen build/seg/scodgen
 all: $(ALL_TARGETS)
 
 build/nonseg/codgen: crt0.o FORCE
-	cd build/nonseg    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen
+	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen
 
 build/seg/scodgen: crt0.o FORCE
-	cd build/seg   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CFLAGS="$(CFLAGS) -DSEG"
+	cd build/seg   ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CFLAGS="$(CFLAGS) -DSEG"
 
 clean:
 	for d in $(ALL_TARGETS) ; do\
@@ -75,33 +83,33 @@ scodgen: $(SEG_OBJS) ../../crt0.o
 $(NONSEG_OBJS) $(SEG_OBJS): ../../mfile3 ../../../mip/manifest ../../../mip/rdr.h ../../../z8000/macdefs ../../../z8000/mac2defs
 
 reader3.o: ../../reader3.c
-	$(CC) $(CFLAGS) -c ../../reader3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../reader3.c
 rdr3.o: ../../rdr3.c ../../../mip/rdr.2.5
-	$(CC) $(CFLAGS) -c ../../rdr3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../rdr3.c
 local3.o: ../../local3.c
-	$(CC) $(CFLAGS) -c ../../local3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../local3.c
 order3.o: ../../order3.c
-	$(CC) $(CFLAGS) -c ../../order3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../order3.c
 match3.o: ../../match3.c
-	$(CC) $(CFLAGS) -c ../../match3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../match3.c
 allo3.o: ../../allo3.c
-	$(CC) $(CFLAGS) -c ../../allo3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../allo3.c
 regallo3.o: ../../regallo3.c
-	$(CC) $(CFLAGS) -c ../../regallo3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../regallo3.c
 comm3.o: ../../comm3.c ../../../mip/common.2.5
-	$(CC) $(CFLAGS) -c ../../comm3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../comm3.c
 wrt3.o: ../../wrt3.c
-	$(CC) $(CFLAGS) -c ../../wrt3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../wrt3.c
 regs3.o: ../../regs3.c
-	$(CC) $(CFLAGS) -c ../../regs3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../regs3.c
 lcl3.o: ../../lcl3.c
-	$(CC) $(CFLAGS) -c ../../lcl3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../lcl3.c
 tr3.o: ../../tr3.c
-	$(CC) $(CFLAGS) -c ../../tr3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../tr3.c
 optim3.o: ../../optim3.c ../../../mip/optim.2.5
-	$(CC) $(CFLAGS) -c ../../optim3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../optim3.c
 table3.o: ../../table3.c ../../table3.nzcc.c ../../table3.szcc.c
-	$(CC) $(CFLAGS) -c ../../table3.c
+	$(CC) $(CFLAGS) -c $(INC) ../../table3.c
 
 FORCE:
 

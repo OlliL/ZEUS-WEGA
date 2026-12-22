@@ -7,6 +7,13 @@
 #   make        ../libscreen-v1.a
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CCV0 = ccv0
 # the symbol order of the PLZ assembler (the old cas, -:a-H)
 PLZ = -:a-H
@@ -24,13 +31,13 @@ all: ../libscreen-v1.a
 $(OBJS): ../oldcurses/curses.h ../../../src/common/head/screen.h
 
 io.o: $(SRC)/io.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(SRC)/io.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) $(SRC)/io.c
 mesg.o: $(SRC)/mesg.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(SRC)/mesg.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) $(SRC)/mesg.c
 mvcursor.o: $(SRC)/mvcursor.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(SRC)/mvcursor.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) $(SRC)/mvcursor.c
 scrn.o: $(SRC)/scrn.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(SRC)/scrn.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) $(SRC)/scrn.c
 
 clean:
 	rm -f ../libscreen-v1.a $(OBJS)

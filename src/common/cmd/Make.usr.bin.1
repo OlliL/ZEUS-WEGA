@@ -1,5 +1,13 @@
 # Make.usr.bin.1: the single-file commands installed to /usr/bin (a half: WEGA's make has too little memory for all) (Makefile: "The parts"): line cut head getopt cal code banner hyphen crypt checkeq expand col join comm cb checkcw fgrep id man expr csplit cw ct cu deroff daytime getNAME apropos look at cpio logname grpck flow bcheck.
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 include Make.vars
 
 PROGS = line cut head getopt cal code banner hyphen crypt checkeq expand col join comm cb checkcw fgrep id man expr \
@@ -9,115 +17,115 @@ all: $(PROGS)
 
 # head: 3BSD head.c (System III has none) with the WEGA sccsid; ccvm (head.c 1.1 11/18/83)
 head.o: head.c
-	$(CCVM) $(CFLAGS) -c head.c
+	$(CCVM) $(CFLAGS) -c $(INC) head.c
 
 head: crt0-head.o head.o
 	$(LD) -e start -o $@ crt0-head.o head.o $(LIBC)
 
 line.o: line.c
-	$(CCV0) $(CFLAGS) -c line.c
+	$(CCV0) $(CFLAGS) -c $(INC) line.c
 
 line: crt0-line.o line.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-line.o line.o $(LIBC_V1)
 
 cut.o: cut.c
-	$(CCV0) $(CFLAGS) -c cut.c
+	$(CCV0) $(CFLAGS) -c $(INC) cut.c
 
 cut: crt0-cut.o cut.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-cut.o cut.o $(LIBC_V1)
 
 getopt.o: getopt.c
-	$(CCV0) $(CFLAGS) -c getopt.c
+	$(CCV0) $(CFLAGS) -c $(INC) getopt.c
 
 getopt: crt0-getopt.o getopt.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-getopt.o getopt.o $(LIBC_V1)
 
 cal.o: cal.c
-	$(CCV0) $(CFLAGS) -c cal.c
+	$(CCV0) $(CFLAGS) -c $(INC) cal.c
 
 cal: crt0-cal.o cal.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-cal.o cal.o $(LIBC_V1)
 
 code.o: code.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c code.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) code.c
 
 code: crt0-code.o code.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-code.o code.o $(LIBC_V1)
 
 banner.o: banner.c
-	$(CCV0) $(CFLAGS) -c banner.c
+	$(CCV0) $(CFLAGS) -c $(INC) banner.c
 
 banner: crt0-banner.o banner.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-banner.o banner.o $(LIBC_V1)
 
 hyphen.o: hyphen.c
-	$(CCV1) $(CFLAGS) -c hyphen.c
+	$(CCV1) $(CFLAGS) -c $(INC) hyphen.c
 
 hyphen: crt0-hyphen.o hyphen.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-hyphen.o hyphen.o $(LIBC_V4)
 
 crypt.o: crypt.c
-	$(CCV0P) $(CFLAGS) $(OLDV7) -c crypt.c
+	$(CCV0P) $(CFLAGS) $(OLDV7) -c $(INC) crypt.c
 
 crypt: crt0-crypt.o crypt.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-crypt.o crypt.o $(LIBC_V11)
 
 checkeq.o: checkeq.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c checkeq.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) checkeq.c
 
 checkeq: crt0-checkeq.o checkeq.o $(LIBC_V3)
 	$(LD) -e start -o $@ crt0-checkeq.o checkeq.o $(LIBC_V3)
 
 expand.o: expand.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c expand.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) expand.c
 
 expand: crt0-expand.o expand.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-expand.o expand.o $(LIBC_V11)
 
 col.o: col.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c col.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) col.c
 
 col: crt0-col.o col.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-col.o col.o $(LIBC_V1)
 
 join.o: join.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c join.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) join.c
 
 join: crt0-join.o join.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-join.o join.o $(LIBC_V1)
 
 comm.o: comm.c
-	$(CCVM) $(CFLAGS) -c comm.c
+	$(CCVM) $(CFLAGS) -c $(INC) comm.c
 
 comm: crt0-comm.o comm.o
 	$(LD) -e start -o $@ crt0-comm.o comm.o $(LIBC)
 
 cb.o: cb.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c cb.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) cb.c
 
 cb: crt0-cb.o cb.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-cb.o cb.o $(LIBC_V1)
 
 checkcw.o: checkcw.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c checkcw.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) checkcw.c
 
 checkcw: crt0-checkcw.o checkcw.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-checkcw.o checkcw.o $(LIBC_V9)
 
 fgrep.o: fgrep.c
-	$(CCVM) $(CFLAGS) -c fgrep.c
+	$(CCVM) $(CFLAGS) -c $(INC) fgrep.c
 
 fgrep: crt0-fgrep.o fgrep.o
 	$(LD) -e start -o $@ crt0-fgrep.o fgrep.o $(LIBC)
 
 id.o: id.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c id.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) id.c
 
 id: crt0-id.o id.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-id.o id.o $(LIBC_V6)
 
 man.o: man.c
-	$(CC) $(CFLAGS) -c man.c
+	$(CC) $(CFLAGS) -c $(INC) man.c
 
 man: crt0-man.o man.o $(LIBC_V12)
 	$(LD) -e start -o $@ crt0-man.o man.o $(LIBC_V12)
@@ -129,21 +137,21 @@ expr.c: expr.y
 	$(YACC) expr.y ; mv y.tab.c expr.c
 
 expr.o: expr.c
-	$(CCVM) $(CFLAGS) -c expr.c
+	$(CCVM) $(CFLAGS) -c $(INC) expr.c
 
 expr: crt0-expr.o expr.o
 	$(LD) -e start -o $@ crt0-expr.o expr.o $(LIBC)
 
 # csplit: System III csplit.c with the WEGA sccsid; ccvm (csplit.c 2.1 11/18/83)
 csplit.o: csplit.c
-	$(CCVM) $(CFLAGS) -c csplit.c
+	$(CCVM) $(CFLAGS) -c $(INC) csplit.c
 
 csplit: crt0-csplit.o csplit.o
 	$(LD) -e start -o $@ crt0-csplit.o csplit.o $(LIBC)
 
 # cw: System III cw.c with the WEGA sccsid; the shipped cc, libc-v12 (cw.c 1.1 09/13/83)
 cw.o: cw.c
-	$(CC) $(CFLAGS) -c cw.c
+	$(CC) $(CFLAGS) -c $(INC) cw.c
 
 cw: crt0-cw.o cw.o $(LIBC_V12)
 	$(LD) -e start -o $@ crt0-cw.o cw.o $(LIBC_V12)
@@ -151,49 +159,49 @@ cw: crt0-cw.o cw.o $(LIBC_V12)
 # ct: System III ct.c with the WEGA sccsid (a blank in front, none before 87wega3.2); ccv1, oldv7, libc-v9 (ct.c 2.1
 # 07/27/83)
 ct.o: ct.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c ct.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) ct.c
 
 ct: crt0-ct.o ct.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-ct.o ct.o $(LIBC_V9)
 
 # cu: System III cu.c with the changes of WEGA (cu.c 3.6 12/21/83); the shipped cc, libc-v15
 cu.o: cu.c
-	$(CC) $(CFLAGS) -Dddt -c cu.c
+	$(CC) $(CFLAGS) -Dddt -c $(INC) cu.c
 
 cu: crt0-cu.o cu.o $(LIBC_V15)
 	$(LD) -e start -o $@ crt0-cu.o cu.o $(LIBC_V15)
 
 # deroff: System III deroff.c with the WEGA sccsid; ccv0, oldv7, libc-v1 (deroff.c 1.2 07/23/82)
 deroff.o: deroff.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c deroff.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) deroff.c
 
 deroff: crt0-deroff.o deroff.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-deroff.o deroff.o $(LIBC_V1)
 
 # daytime: 2BSD daytime.c (System III has none) with the WEGA sccsid, twelve quadrants of five minutes; ccv0, oldv7, libc-v1 (daytime.c 1.1 07/23/82)
 daytime.o: daytime.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c daytime.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) daytime.c
 
 daytime: crt0-daytime.o daytime.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-daytime.o daytime.o $(LIBC_V1)
 
 # getNAME: 3BSD getNAME.c (System III has none) with the WEGA sccsid; ccv0p, oldv7, crt0 stamp1, libc-v11 (getNAME.c 1.1 11/01/82)
 getNAME.o: getNAME.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c getNAME.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) getNAME.c
 
 getNAME: crt0-getNAME.o getNAME.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-getNAME.o getNAME.o $(LIBC_V11)
 
 # apropos: 3BSD apropos.c (System III has none) with the WEGA sccsid, "appropriate" spelt right; ccv0p, oldv7, crt0 stamp1, libc-v11 (apropos.c 1.2 11/01/82)
 apropos.o: apropos.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c apropos.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) apropos.c
 
 apropos: crt0-apropos.o apropos.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-apropos.o apropos.o $(LIBC_V11)
 
 # look: V7 look.c (System III has none) with the WEGA sccsid; ccv1, oldv7, libc-v9 with puts (look.c 1.3 04/20/83)
 look.o: look.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c look.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) look.c
 
 look: crt0-look.o look.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-look.o look.o $(LIBC_V9)
@@ -201,13 +209,13 @@ look: crt0-look.o look.o $(LIBC_V9)
 # at: V7 at.c with the WEGA sccsid and changes (a first line # is copied and the environment written as csh setenv,
 # the file made mode 0440 at the end); ccv0, oldv7, crt0 stamp1, libc-v11 (at.c 1.3 11/01/82)
 at.o: at.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c at.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) at.c
 
 at: crt0-at.o at.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-at.o at.o $(LIBC_V11)
 
 grpck.o: grpck.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c grpck.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) grpck.c
 
 grpck: crt0-grpck.o grpck.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-grpck.o grpck.o $(LIBC_V1)
@@ -215,7 +223,7 @@ grpck: crt0-grpck.o grpck.o $(LIBC_V1)
 # flow: a binary of Zilog (flow.c 2.3 11/18/83; ZEUS 3.21 has flow.c 2.4), no source known: written from the binary;
 # ccvm, the shipped libc
 flow.o: flow.c
-	$(CCVM) $(CFLAGS) -c flow.c
+	$(CCVM) $(CFLAGS) -c $(INC) flow.c
 
 flow: crt0-flow.o flow.o
 	$(LD) -e start -o $@ crt0-flow.o flow.o $(LIBC)
@@ -224,19 +232,19 @@ flow: crt0-flow.o flow.o
 # binary; ccv1p (the popt without OLD_D20: the loop of chkdict as a plain for), the shipped libcisam (the code of
 # /usr/lib/libcisam.a from 0x1660), libc-v9 (lkdata, unlk added for it)
 bcheck.o: bcheck.c
-	$(CCV1P) $(CFLAGS) -c bcheck.c
+	$(CCV1P) $(CFLAGS) -c $(INC) bcheck.c
 
 bcheck: crt0-bcheck.o bcheck.o $(LIBCISAM) $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-bcheck.o bcheck.o $(LIBCISAM) $(LIBC_V9)
 
 logname.o: logname.c
-	$(CCV1) $(CFLAGS) -c logname.c
+	$(CCV1) $(CFLAGS) -c $(INC) logname.c
 
 logname: crt0-logname.o logname.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-logname.o logname.o $(LIBPW) $(LIBC_V4)
 
 cpio.o: cpio.c
-	$(CCVM) $(CFLAGS) -c cpio.c
+	$(CCVM) $(CFLAGS) -c $(INC) cpio.c
 
 cpio: crt0-cpio.o cpio.o
 	$(LD) -e start -o $@ crt0-cpio.o cpio.o $(LIBC)

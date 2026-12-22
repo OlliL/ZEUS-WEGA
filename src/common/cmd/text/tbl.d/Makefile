@@ -5,6 +5,14 @@
 #   make install PREFIX=dir    install dir/usr/bin/tbl (751, stripped)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvm
@@ -35,7 +43,7 @@ crt0.o: crt0.s
 $(OBJS): t..c
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 install: tbl
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin

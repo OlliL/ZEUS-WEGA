@@ -6,6 +6,14 @@
 #
 #   make install PREFIX=dir    install the tables below dir/usr/lib/cref
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -29,7 +37,7 @@ upost: crt0-upost.o upost.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-upost.o upost.o $(LIBC_V1)
 
 upost.o: upost.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c upost.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) upost.c
 
 crt0-upost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh upost > $@
@@ -41,7 +49,7 @@ crpost: crt0-crpost.o crpost.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-crpost.o crpost.o $(LIBC_V1)
 
 crpost.o: crpost.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c crpost.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) crpost.c
 
 crt0-crpost.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh crpost > $@
@@ -53,9 +61,9 @@ crt0-crpost.o: crt0-crpost.s
 /lib/libc.a:
 
 mtab: mtab.c econs.h
-	$(CC) $(SHIP) mtab.c -o mtab
+	$(CC) $(SHIP) $(INC) mtab.c -o mtab
 mign: mign.c mcons.h
-	$(CC) $(SHIP) mign.c -o mign
+	$(CC) $(SHIP) $(INC) mign.c -o mign
 
 ctab: mtab ctable
 	$(RUN) ./mtab ctable ctab
@@ -80,13 +88,13 @@ cref: crt0-cref.o dr.o put.o acts.o
 	$(LD) -e start -o $@ crt0-cref.o dr.o put.o acts.o $(LIBC)
 
 dr.o: dr.c ccmn.h mcons.h
-	$(CC) $(CFLAGS) -c dr.c
+	$(CC) $(CFLAGS) -c $(INC) dr.c
 
 put.o: put.c ccmn.h
-	$(CC) $(CFLAGS) -c put.c
+	$(CC) $(CFLAGS) -c $(INC) put.c
 
 acts.o: acts.c ccmn.h mcons.h
-	$(CC) $(CFLAGS) -c acts.c
+	$(CC) $(CFLAGS) -c $(INC) acts.c
 
 crt0-cref.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh cref > $@

@@ -52,23 +52,23 @@ stage1:
 lib::
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) libc
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) OLDROOT=$(OLDROOT) vw
-	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS) VDEF=$(VDEF)
+	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS) VDEF=$(VDEF) VARIANT=$(VARIANT)
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) librest
 
 stage2:
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) OLDROOT=$(OLDROOT) stage2
 
 cmds::
-	cd common/cmd ; $(MAKE) all VDEF=$(VDEF)
-	cd $(VARIANT)/cmd ; $(MAKE) all VDEF=$(VDEF)
+	cd common/cmd ; $(MAKE) all VDEF=$(VDEF) VARIANT=$(VARIANT)
+	cd $(VARIANT)/cmd ; $(MAKE) all VDEF=$(VDEF) VARIANT=$(VARIANT)
 
 uts::
 	cd $(VARIANT)/uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
 
 install::
-	cd common/lib  ; $(MAKE) install PREFIX=$(PREFIX) VDEF=$(VDEF)
-	cd common/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF)
-	cd $(VARIANT)/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF)
+	cd common/lib  ; $(MAKE) install PREFIX=$(PREFIX) VDEF=$(VDEF) VARIANT=$(VARIANT)
+	cd common/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF) VARIANT=$(VARIANT)
+	cd $(VARIANT)/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF) VARIANT=$(VARIANT)
 	cd common/etc  ; $(MAKE) install PREFIX=$(PREFIX) VARIANT=$(VARIANT)
 	cd $(VARIANT)/etc  ; $(MAKE) install PREFIX=$(PREFIX)
 	cd $(VARIANT)/man  ; $(MAKE) install PREFIX=$(PREFIX)

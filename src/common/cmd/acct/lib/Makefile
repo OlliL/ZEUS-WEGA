@@ -7,6 +7,14 @@
 # _zregex (measured in acctcom of 01/83, which links a1.a; no other accounting program links them)
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 CCV0 = ccv0
 CCV1L = ccv1l
@@ -22,85 +30,85 @@ a.a: $(OBJS)
 	rm -f a.a ; $(AR) r a.a $(OBJS)
 
 pnpsplit.o: pnpsplit.c
-	$(CCV1J) $(CFLAGS) -I.. -c pnpsplit.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) pnpsplit.c
 
 copyn.o: copyn.c
-	$(CCV0) $(CFLAGS) -I.. -c copyn.c
+	$(CCV0) $(CFLAGS) -I.. -c $(INC) copyn.c
 
 devtolin.o: devtolin.c
-	$(CCV1J) $(CFLAGS) -I.. -c devtolin.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) devtolin.c
 
 expand.o: expand.c
-	$(CCV1J) $(CFLAGS) -I.. -c expand.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) expand.c
 
 lintodev.o: lintodev.c
-	$(CCV1J) $(CFLAGS) -I.. -c lintodev.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) lintodev.c
 
 namtouid.o: namtouid.c
-	$(CCV1J) $(CFLAGS) -I.. -c namtouid.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) namtouid.c
 
 tmless.o: tmless.c
-	$(CCV0) $(CFLAGS) -I.. -c tmless.c
+	$(CCV0) $(CFLAGS) -I.. -c $(INC) tmless.c
 
 tmsecs.o: tmsecs.c
-	$(CCV0) $(CFLAGS) -I.. -c tmsecs.c
+	$(CCV0) $(CFLAGS) -I.. -c $(INC) tmsecs.c
 
 uidtonam.o: uidtonam.c
-	$(CCV1J) $(CFLAGS) -I.. -c uidtonam.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) uidtonam.c
 
 substr.o: substr.c
-	$(CCV1J) $(CFLAGS) -I.. -c substr.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) substr.c
 
 cat.o: cat.c
-	$(CCV1J) $(CFLAGS) -I.. -c cat.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) cat.c
 
 regex.o: regex.c
-	$(CCV1J) $(CFLAGS) -I.. -c regex.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) regex.c
 
 regcmp.o: regcmp.c
-	$(CCV1J) $(CFLAGS) -I.. -c regcmp.c
+	$(CCV1J) $(CFLAGS) -I.. -c $(INC) regcmp.c
 
 a1.a: $(OBJS1)
 	rm -f a1.a ; $(AR) r a1.a $(OBJS1)
 
 o1/pnpsplit2.o: pnpsplit2.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../pnpsplit2.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../pnpsplit2.c
 
 o1/copyn.o: copyn.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../copyn.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../copyn.c
 
 o1/devtolin.o: devtolin.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../devtolin.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../devtolin.c
 
 o1/expand.o: expand.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../expand.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../expand.c
 
 o1/lintodev.o: lintodev.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../lintodev.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../lintodev.c
 
 o1/namtouid.o: namtouid.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../namtouid.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../namtouid.c
 
 o1/tmless.o: tmless.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../tmless.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../tmless.c
 
 o1/tmsecs.o: tmsecs.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../tmsecs.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../tmsecs.c
 
 o1/uidtonam.o: uidtonam.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../uidtonam.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../uidtonam.c
 
 o1/substr.o: substr.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../substr.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../substr.c
 
 o1/cat.o: cat.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../cat.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../cat.c
 
 o1/regex.o: regex.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../regex.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../regex.c
 
 o1/regcmp.o: regcmp.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c ../regcmp.c
+	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../regcmp.c
 
 clean:
 	rm -f a.a a1.a

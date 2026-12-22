@@ -6,6 +6,14 @@
 #
 #   make install PREFIX=dir    install below dir/usr/lib/font (mode 644)
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -16,55 +24,55 @@ FONTS = ftB ftBC ftC ftCE ftCI ftCK ftCS ftCW ftG ftGI ftGM ftGR ftI ftL ftLI ft
 all: $(FONTS)
 
 ftB: ftB.c
-	$(CC) -c ftB.c ; $(LD) -i -s -o ftB ftB.o ; rm -f ftB.o
+	$(CC) -c $(INC) ftB.c ; $(LD) -i -s -o ftB ftB.o ; rm -f ftB.o
 ftBC: ftBC.c
-	$(CC) -c ftBC.c ; $(LD) -i -s -o ftBC ftBC.o ; rm -f ftBC.o
+	$(CC) -c $(INC) ftBC.c ; $(LD) -i -s -o ftBC ftBC.o ; rm -f ftBC.o
 ftC: ftC.c
-	$(CC) -c ftC.c ; $(LD) -i -s -o ftC ftC.o ; rm -f ftC.o
+	$(CC) -c $(INC) ftC.c ; $(LD) -i -s -o ftC ftC.o ; rm -f ftC.o
 ftCE: ftCE.c
-	$(CC) -c ftCE.c ; $(LD) -i -s -o ftCE ftCE.o ; rm -f ftCE.o
+	$(CC) -c $(INC) ftCE.c ; $(LD) -i -s -o ftCE ftCE.o ; rm -f ftCE.o
 ftCI: ftCI.c
-	$(CC) -c ftCI.c ; $(LD) -i -s -o ftCI ftCI.o ; rm -f ftCI.o
+	$(CC) -c $(INC) ftCI.c ; $(LD) -i -s -o ftCI ftCI.o ; rm -f ftCI.o
 ftCK: ftCK.c
-	$(CC) -c ftCK.c ; $(LD) -i -s -o ftCK ftCK.o ; rm -f ftCK.o
+	$(CC) -c $(INC) ftCK.c ; $(LD) -i -s -o ftCK ftCK.o ; rm -f ftCK.o
 ftCS: ftCS.c
-	$(CC) -c ftCS.c ; $(LD) -i -s -o ftCS ftCS.o ; rm -f ftCS.o
+	$(CC) -c $(INC) ftCS.c ; $(LD) -i -s -o ftCS ftCS.o ; rm -f ftCS.o
 ftCW: ftCW.c
-	$(CC) -c ftCW.c ; $(LD) -i -s -o ftCW ftCW.o ; rm -f ftCW.o
+	$(CC) -c $(INC) ftCW.c ; $(LD) -i -s -o ftCW ftCW.o ; rm -f ftCW.o
 ftG: ftG.c
-	$(CC) -c ftG.c ; $(LD) -i -s -o ftG ftG.o ; rm -f ftG.o
+	$(CC) -c $(INC) ftG.c ; $(LD) -i -s -o ftG ftG.o ; rm -f ftG.o
 ftGI: ftGI.c
-	$(CC) -c ftGI.c ; $(LD) -i -s -o ftGI ftGI.o ; rm -f ftGI.o
+	$(CC) -c $(INC) ftGI.c ; $(LD) -i -s -o ftGI ftGI.o ; rm -f ftGI.o
 ftGM: ftGM.c
-	$(CC) -c ftGM.c ; $(LD) -i -s -o ftGM ftGM.o ; rm -f ftGM.o
+	$(CC) -c $(INC) ftGM.c ; $(LD) -i -s -o ftGM ftGM.o ; rm -f ftGM.o
 ftGR: ftGR.c
-	$(CC) -c ftGR.c ; $(LD) -i -s -o ftGR ftGR.o ; rm -f ftGR.o
+	$(CC) -c $(INC) ftGR.c ; $(LD) -i -s -o ftGR ftGR.o ; rm -f ftGR.o
 ftI: ftI.c
-	$(CC) -c ftI.c ; $(LD) -i -s -o ftI ftI.o ; rm -f ftI.o
+	$(CC) -c $(INC) ftI.c ; $(LD) -i -s -o ftI ftI.o ; rm -f ftI.o
 ftL: ftL.c
-	$(CC) -c ftL.c ; $(LD) -i -s -o ftL ftL.o ; rm -f ftL.o
+	$(CC) -c $(INC) ftL.c ; $(LD) -i -s -o ftL ftL.o ; rm -f ftL.o
 ftLI: ftLI.c
-	$(CC) -c ftLI.c ; $(LD) -i -s -o ftLI ftLI.o ; rm -f ftLI.o
+	$(CC) -c $(INC) ftLI.c ; $(LD) -i -s -o ftLI ftLI.o ; rm -f ftLI.o
 ftPA: ftPA.c
-	$(CC) -c ftPA.c ; $(LD) -i -s -o ftPA ftPA.o ; rm -f ftPA.o
+	$(CC) -c $(INC) ftPA.c ; $(LD) -i -s -o ftPA ftPA.o ; rm -f ftPA.o
 ftPB: ftPB.c
-	$(CC) -c ftPB.c ; $(LD) -i -s -o ftPB ftPB.o ; rm -f ftPB.o
+	$(CC) -c $(INC) ftPB.c ; $(LD) -i -s -o ftPB ftPB.o ; rm -f ftPB.o
 ftPI: ftPI.c
-	$(CC) -c ftPI.c ; $(LD) -i -s -o ftPI ftPI.o ; rm -f ftPI.o
+	$(CC) -c $(INC) ftPI.c ; $(LD) -i -s -o ftPI ftPI.o ; rm -f ftPI.o
 ftR: ftR.c
-	$(CC) -c ftR.c ; $(LD) -i -s -o ftR ftR.o ; rm -f ftR.o
+	$(CC) -c $(INC) ftR.c ; $(LD) -i -s -o ftR ftR.o ; rm -f ftR.o
 ftS: ftS.c
-	$(CC) -c ftS.c ; $(LD) -i -s -o ftS ftS.o ; rm -f ftS.o
+	$(CC) -c $(INC) ftS.c ; $(LD) -i -s -o ftS ftS.o ; rm -f ftS.o
 ftSB: ftSB.c
-	$(CC) -c ftSB.c ; $(LD) -i -s -o ftSB ftSB.o ; rm -f ftSB.o
+	$(CC) -c $(INC) ftSB.c ; $(LD) -i -s -o ftSB ftSB.o ; rm -f ftSB.o
 ftSI: ftSI.c
-	$(CC) -c ftSI.c ; $(LD) -i -s -o ftSI ftSI.o ; rm -f ftSI.o
+	$(CC) -c $(INC) ftSI.c ; $(LD) -i -s -o ftSI ftSI.o ; rm -f ftSI.o
 ftSM: ftSM.c
-	$(CC) -c ftSM.c ; $(LD) -i -s -o ftSM ftSM.o ; rm -f ftSM.o
+	$(CC) -c $(INC) ftSM.c ; $(LD) -i -s -o ftSM ftSM.o ; rm -f ftSM.o
 ftUD: ftUD.c
-	$(CC) -c ftUD.c ; $(LD) -i -s -o ftUD ftUD.o ; rm -f ftUD.o
+	$(CC) -c $(INC) ftUD.c ; $(LD) -i -s -o ftUD ftUD.o ; rm -f ftUD.o
 ftXM: ftXM.c
-	$(CC) -c ftXM.c ; $(LD) -i -s -o ftXM ftXM.o ; rm -f ftXM.o
+	$(CC) -c $(INC) ftXM.c ; $(LD) -i -s -o ftXM ftXM.o ; rm -f ftXM.o
 
 install: all
 	sh ../../../../../mkdirs.sh $(PREFIX)/usr/lib/font

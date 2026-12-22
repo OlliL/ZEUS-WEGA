@@ -10,6 +10,14 @@
 #   make install PREFIX=dir    install below dir/usr/bin (the modes of the WEGA root)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv0
@@ -54,7 +62,7 @@ crt0-zmprint.o: crt0-zmprint.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-zmprint.s; fi
 
 zmprint.o: zmprint.c
-	$(CC) $(PLZ) $(CFLAGS) -c zmprint.c
+	$(CC) $(PLZ) $(CFLAGS) -c $(INC) zmprint.c
 
 crt0-zmenu.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh zmenu > $@
@@ -63,10 +71,10 @@ crt0-zmenu.o: crt0-zmenu.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-zmenu.s; fi
 
 symcut: symcut.c
-	$(CCS) -O -o $@ symcut.c
+	$(CCS) -O -o $@ $(INC) symcut.c
 
 zmenu.o: zmenu.c
-	$(CC) $(PLZ) $(CFLAGS) -c zmenu.c
+	$(CC) $(PLZ) $(CFLAGS) -c $(INC) zmenu.c
 
 # make shipped links with the libraries of the guest: nothing to make on the host
 /lib/libc.a /usr/lib/libcurses.a /usr/lib/libtermlib.a:

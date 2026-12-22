@@ -6,6 +6,14 @@
 #   make                       build LIB2W and event.o
 #   make clean                 remove the objects and LIB2W
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = scc
 CFLAGS = -O
 AS = as
@@ -24,7 +32,7 @@ event.o: event.s
 	cd .. ; $(MAKE) LIB2
 
 .c.o:
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 clean:
 	rm -f lp.o siok.o cpu2.o event.o LIB2W

@@ -25,7 +25,11 @@ beside it; the tag `v3.21` (both systems under one version number, 178).
 
 1. [ ] The list of ZEUS, the frame files, the tapes.
 2. [ ] MAME: the S8000, the boot and installation tests.
-3. [ ] The release, the tag.
+3. [ ] The old versions without users (owner 2026-12-22): every old compiler (`ccvN`, `sccvN`, vw, their passes and switches)
+   and every old library (`libc-vN`, `slibc-vN`, `libcurses-v1`, ...) and header directory of `old/head` that no Makefile of the
+   tree uses any more since the packages went to ZEUS 3.21 is deleted from `old/` (with its switches in `old/OLDCC.md` and the
+   generated `old/OLDCC_SWITCHES*.md`; `host/recon/oldcc.sh matrix check`); then checkall.
+4. [ ] The release, the tag.
 
 ## Decisions
 

@@ -17,6 +17,14 @@
 #
 #   make install PREFIX=dir    install below dir/usr/dict and dir/usr/lib/spell
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -42,7 +50,7 @@ spellprog: crt0.o spell.o $(LIBC)
 	$(LD) $(SPLIT) -e start -o $@ crt0.o spell.o $(LIBC)
 
 spell.o: spell.c spell.h
-	$(CCV0) $(PLZ) $(CFLAGS) -c spell.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) spell.c
 
 crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh spell > $@
@@ -55,11 +63,11 @@ crt0.o: crt0.s
 spellin: crt0-spellin.o spellin.o $(LIBC)
 	$(LD) $(SPLIT) -e start -o $@ crt0-spellin.o spellin.o $(LIBC)
 spellin.o: spellin.c spell.h
-	$(CCV0) $(PLZ) $(CFLAGS) -c spellin.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) spellin.c
 spellout: crt0-spout.o spellout.o $(LIBC)
 	$(LD) $(SPLIT) -e start -o $@ crt0-spout.o spellout.o $(LIBC)
 spellout.o: spellout.c spell.h
-	$(CCV0) $(PLZ) $(CFLAGS) -c spellout.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) spellout.c
 crt0-spellin.s crt0-spout.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
 crt0-spellin.o crt0-spout.o: crt0-spellin.s crt0-spout.s

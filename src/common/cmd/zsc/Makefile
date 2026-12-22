@@ -7,6 +7,14 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccvw
@@ -37,7 +45,7 @@ crt0-chkwhat.o: crt0-chkwhat.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-chkwhat.s; fi
 
 chkwhat.o: chkwhat.c
-	$(CCV1) $(CFLAGS) -c chkwhat.c
+	$(CCV1) $(CFLAGS) -c $(INC) chkwhat.c
 
 chkout: crt0-chkout.o chkout.o chkout-com.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-chkout.o chkout.o chkout-com.o $(LIBC_V1)
@@ -49,10 +57,10 @@ crt0-chkout.o: crt0-chkout.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-chkout.s; fi
 
 chkout.o: chkout.c chkout.h
-	$(CCV0) $(CFLAGS) -c chkout.c
+	$(CCV0) $(CFLAGS) -c $(INC) chkout.c
 
 chkout-com.o: common.c chkout.h
-	cp common.c chkout-com.c ; $(CCV0) $(CFLAGS) -DCHKOUT -c chkout-com.c ; rm -f chkout-com.c
+	cp common.c chkout-com.c ; $(CCV0) $(CFLAGS) -DCHKOUT -c $(INC) chkout-com.c ; rm -f chkout-com.c
 
 chkin: crt0-chkin.o chkin.o chkin-com.o $(LIBC_V12)
 	$(LD) -e start -o $@ crt0-chkin.o chkin.o chkin-com.o $(LIBC_V12)
@@ -64,10 +72,10 @@ crt0-chkin.o: crt0-chkin.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-chkin.s; fi
 
 chkin.o: chkin.c chkout.h
-	$(CC) -O $(SHIP) -c chkin.c
+	$(CC) -O $(SHIP) -c $(INC) chkin.c
 
 chkin-com.o: common.c chkout.h
-	cp common.c chkin-com.c ; $(CC) -O $(SHIP) -c chkin-com.c ; rm -f chkin-com.c
+	cp common.c chkin-com.c ; $(CC) -O $(SHIP) -c $(INC) chkin-com.c ; rm -f chkin-com.c
 
 install: chkwhat chkout chkin
 	sh ../../../mkdirs.sh $(PREFIX)/bin

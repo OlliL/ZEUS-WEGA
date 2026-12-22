@@ -7,6 +7,14 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects, libb.a and the programs
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 AS = as   # the original standalone build assembles with as
@@ -35,7 +43,7 @@ sa.function.o: sa.function.s
 	$(AS) -o $@ $<
 
 bmisc.o: $(BMISC_C)
-	$(CC) $(CFLAGS) -c -o bmisc.o $(BMISC_C)
+	$(CC) $(CFLAGS) -c -o bmisc.o $(INC) $(BMISC_C)
 
 libb.a: sa.function.o bmisc.o
 	rm -f libb.a
@@ -43,13 +51,13 @@ libb.a: sa.function.o bmisc.o
 	chmod 644 libb.a
 
 sa.mkfs.o: sa.mkfs.c
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 sa.mkfs: sa.mkfs.o libb.a
 	$(LD) -o $@ sa.mkfs.o libb.a
 
 sa.cat.o: sa.cat.c
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 sa.cat: sa.cat.o libb.a
 	$(LD) -o $@ sa.cat.o libb.a
@@ -58,34 +66,34 @@ sa.inout.o: sa.inout.s
 	$(AS) -o $@ $<
 
 sa.timer.o: sa.timer.c
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 sa.timer: sa.timer.o sa.function.o sa.inout.o bmisc.o
 	$(LD) -o $@ sa.timer.o sa.function.o sa.inout.o bmisc.o
 
 sa.install.o: sa.install.c
-	$(CC) $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $(INC) $<
 
 sa.install: sa.install.o libb.a
 	$(LD) -o $@ sa.install.o libb.a
 
 ft41.o: sa.format.c
 	cp sa.format.c ft41.c
-	$(CC) $(SHIP) -c -o ft41.o ft41.c
+	$(CC) $(SHIP) -c -o ft41.o $(INC) ft41.c
 
 sa.format: ft41.o wdc.o libb.a
 	$(LD) -o $@ ft41.o wdc.o libb.a
 
 vf41.o: sa.verify.c
 	cp sa.verify.c vf41.c
-	$(CC) $(SHIP) -c -o vf41.o vf41.c
+	$(CC) $(SHIP) -c -o vf41.o $(INC) vf41.c
 
 sa.verify: vf41.o wdc.o libb.a
 	$(LD) -o $@ vf41.o wdc.o libb.a
 
 sd41.o: sa.shipdisk.c
 	cp sa.shipdisk.c sd41.c
-	$(CC) $(SHIP) -c -o sd41.o sd41.c
+	$(CC) $(SHIP) -c -o sd41.o $(INC) sd41.c
 
 sa.shipdisk: sd41.o wdc.o libb.a
 	$(LD) -o $@ sd41.o wdc.o libb.a

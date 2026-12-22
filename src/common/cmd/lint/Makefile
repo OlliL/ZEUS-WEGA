@@ -23,6 +23,14 @@
 #   make install PREFIX=dir    install below dir/usr/lib
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 SHELL = /bin/sh
 
@@ -56,27 +64,27 @@ lint1: crt0-lint1.o $(OFILES1) $(LIBC_V9)
 	$(LD) -i -e start -o $@ crt0-lint1.o $(OFILES1) $(LIBC_V9)
 
 trees.o: mip/trees.c mip/messages.h $(MFILES)
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/trees.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) mip/trees.c
 pftn.o: mip/pftn.c mip/messages.h $(MFILES)
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/pftn.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) mip/pftn.c
 scan.o: mip/scan.c mip/messages.h $(MFILES)
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/scan.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) mip/scan.c
 comm1.o: mip/comm1.c mip/common $(MFILES)
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/comm1.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) mip/comm1.c
 optim.o: mip/optim.c $(MFILES)
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/optim.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) mip/optim.c
 xdefs.o: mip/xdefs.c $(MFILES)
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/xdefs.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) mip/xdefs.c
 cgram.c: mip/cgram.y
 	$(YACC) mip/cgram.y ; mv y.tab.c cgram.c
 cgram.o: cgram.c mip/messages.h $(MFILES)
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c cgram.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) cgram.c
 lerror.o: lerror.c lerror.h mip/messages.h
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lerror.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) lerror.c
 msgbuf.o: msgbuf.c lerror.h mip/messages.h
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c msgbuf.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) msgbuf.c
 lint.o: lint.c lerror.h lmanifest mip/messages.h $(MFILES)
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lint.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) lint.c
 
 crt0-lint1.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh lint1 > $@
@@ -88,13 +96,13 @@ lint2: crt0-lint2.o $(OFILES2) $(LIBC_V9)
 	$(LD) -i -e start -o $@ crt0-lint2.o $(OFILES2) $(LIBC_V9)
 
 lpass2.o: lpass2.c lerror.h lmanifest lpass2.h mip/manifest
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lpass2.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) lpass2.c
 lerror2.o: lerror2.c lerror.h lmanifest lpass2.h mip/manifest mip/messages.h
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c lerror2.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) lerror2.c
 messages.o: mip/messages.c mip/messages.h
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c mip/messages.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) mip/messages.c
 msgbuf2.o: msgbuf2.c lerror.h
-	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c msgbuf2.c
+	$(CCV1P) $(CFLAGS) $(LINTFLAGS) $(OLDV7) -c $(INC) msgbuf2.c
 
 crt0-lint2.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh lint2 > $@
@@ -116,14 +124,14 @@ headers: $(HEAD)/ctype.h
 llib-lc.ln: llib-lc headers
 	sh ../../../mkdirs.sh ln
 	( echo '/* 2.2. */' ; echo '	/*LINTLIBRARY*/' ; sed '1d' llib-lc ) > ln/llib-lc
-	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) llib-lc | $(RUN) /usr/lib/lint1 -vx -H../hlint > ../llib-lc.ln
+	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head llib-lc | $(RUN) /usr/lib/lint1 -vx -H../hlint > ../llib-lc.ln
 	rm -f hlint
 
 # after llib-lc.ln: both rules use and remove the file hlint of lint1 (in parallel one removes it while the other reads it)
 llib-port.ln: llib-port headers llib-lc.ln
 	sh ../../../mkdirs.sh ln
 	cp llib-port ln/llib-port
-	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) llib-port | $(RUN) /usr/lib/lint1 -vxp -H../hlint > ../llib-port.ln
+	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head llib-port | $(RUN) /usr/lib/lint1 -vxp -H../hlint > ../llib-port.ln
 	rm -f hlint
 
 install: all

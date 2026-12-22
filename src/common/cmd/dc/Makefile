@@ -5,6 +5,14 @@
 #   make install PREFIX=dir
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv0
@@ -33,10 +41,10 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 dc1.o: dc1.c
-	$(CC) $(PLZ) $(CFLAGS) -c dc1.c
+	$(CC) $(PLZ) $(CFLAGS) -c $(INC) dc1.c
 
 dc2.o: dc2.c
-	$(CC) $(PLZ) $(CFLAGS) -c dc2.c
+	$(CC) $(PLZ) $(CFLAGS) -c $(INC) dc2.c
 
 dc1.o dc2.o: dc.h
 

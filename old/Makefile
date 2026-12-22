@@ -1,8 +1,8 @@
 # old: the old tool chain of WEGA 3.1 (increment 178): the compilers of their time (cc/ with all OLD_ switches: the drivers
 # ccvN, sccvN and their passes), the old cas (cas/, -DOLD_CAS) and the old sld (sld/, sldo), the libraries of the old programs
 # (lib/: libc-vN.a, slibc-vN.a, libtermlib-v1.a, libcurses-v1.a, libscreen-v1.a, libPW-v1.a; lib/libc: the libc of WEGA 3.1,
-# libc-v21.a and slibc-v14.a, the base of the others) and the headers of their time (head/oldv7, oldcptr, oldnfile40, wega31: those
-# of WEGA 3.1 that ZEUS 3.21 changes in content). It goes after v3.21. Called by ../src/Makefile:
+# libc-v21.a and slibc-v14.a, the base of the others) and the headers of their time (head/oldv7, oldcptr, oldnfile40, wega31: the stdio.h
+# of WEGA 3.1, _NFILE 20, where the bytes need it; the other headers come from ../src, increment 210). It goes after v3.21. Called by ../src/Makefile:
 #
 #   make stage1           the old compilers (but for the scparse of sccvk) including their cas, with the shipped tools and the shipped
 #                         /lib/libc.a; installed below OLDROOT. printf, fprintf, sprintf and _doprnt come from the old libc
@@ -13,6 +13,13 @@
 #                         old libraries (after ../src/common/lib)
 #   make stage2           what of the old compilers needs the libraries: the scparse of sccvk and sldo; installed below OLDROOT
 #   make clean
+
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
 
 CC = cc
 CAS = cas
@@ -25,7 +32,7 @@ MAKEARGS =
 all: stage1 lib stage2
 
 lib/stage1lib.a:
-	cd lib/oldlibc/printf ; cp 0_5.c s1p.c ; $(CC) -O -c s1p.c ; rm -f s1p.c
+	cd lib/oldlibc/printf ; cp 0_5.c s1p.c ; $(CC) -O -c -I../../../$(SRCTOP)/wega/head -I../../../$(SRCTOP)/common/head s1p.c ; rm -f s1p.c
 	cd lib/oldlibc/doprnt ; cp 0_5.s s1d.s ; $(CAS) -u -o s1d.o s1d.s ; rm -f s1d.s
 	cd lib/oldlibc/doprnt ; ar x /lib/libc.a ffltioc.o ; mv ffltioc.o s1f.o
 	ar cr lib/stage1lib.a lib/oldlibc/printf/s1p.o lib/oldlibc/doprnt/s1d.o lib/oldlibc/doprnt/s1f.o

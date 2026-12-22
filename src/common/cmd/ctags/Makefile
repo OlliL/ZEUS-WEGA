@@ -6,6 +6,14 @@
 #   make install PREFIX=dir    install dir/usr/bin/ctags (751, stripped)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv1
@@ -33,14 +41,14 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 ctags.o: ctags.c
-	$(CC) $(CFLAGS) -c ctags.c
+	$(CC) $(CFLAGS) -c $(INC) ctags.c
 ftags.c: ftags.lex
 	$(LEX) ftags.lex
 	mv lex.yy.c ftags.c
 ftags.o: ftags.c
-	$(CC) $(CFLAGS) -c ftags.c
+	$(CC) $(CFLAGS) -c $(INC) ftags.c
 yywrap.o: yywrap.c
-	$(CC) $(CFLAGS) -c yywrap.c
+	$(CC) $(CFLAGS) -c $(INC) yywrap.c
 
 # make shipped (../Makefile) links with LIBC=/lib/libc.a, the library of the guest: nothing to make on the host
 /lib/libc.a:

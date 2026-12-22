@@ -11,6 +11,14 @@
 #   make install PREFIX=dir    install them to dir/usr/lib (stripped, mode 751)
 
 # the make rules (.c.o) and $(CC): the shipped cc of WEGA 3.1 (vw, increment 205)
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 CC = ccvw
 SHELL = /bin/sh
 
@@ -49,25 +57,25 @@ text_nf: crt0-text_nf.o text_nf.o $(LIBC_V9)
 	$(LD) -i -e start -o $@ crt0-text_nf.o text_nf.o $(LIBC_V9)
 
 lp.o: backend.c
-	cp backend.c lp.c ; $(CCV0) $(CFLAGS) $(OLDV7) -c lp.c ; rm -f lp.c
+	cp backend.c lp.c ; $(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) lp.c ; rm -f lp.c
 
 lp_ban.o: backend.c
-	cp backend.c lp_ban.c ; $(CCV0) $(CFLAGS) $(OLDV7) -DBANNER -c lp_ban.c ; rm -f lp_ban.c
+	cp backend.c lp_ban.c ; $(CCV0) $(CFLAGS) $(OLDV7) -DBANNER -c $(INC) lp_ban.c ; rm -f lp_ban.c
 
 lp_nf.o: backend.c
-	cp backend.c lp_nf.c ; $(CCV1) $(CFLAGS) $(OLDV7) -DNF -c lp_nf.c ; rm -f lp_nf.c
+	cp backend.c lp_nf.c ; $(CCV1) $(CFLAGS) $(OLDV7) -DNF -c $(INC) lp_nf.c ; rm -f lp_nf.c
 
 text.o: backend.c
-	cp backend.c text.c ; $(CCV1) $(CFLAGS) $(OLDV7) -DTEXT -c text.c ; rm -f text.c
+	cp backend.c text.c ; $(CCV1) $(CFLAGS) $(OLDV7) -DTEXT -c $(INC) text.c ; rm -f text.c
 
 text_nf.o: backend.c
-	cp backend.c text_nf.c ; $(CCV1) $(CFLAGS) $(OLDV7) -DTEXT -DNF -c text_nf.c ; rm -f text_nf.c
+	cp backend.c text_nf.c ; $(CCV1) $(CFLAGS) $(OLDV7) -DTEXT -DNF -c $(INC) text_nf.c ; rm -f text_nf.c
 
 chrtab.o: chrtab.c
-	$(CCV0) $(CFLAGS) -c chrtab.c
+	$(CCV0) $(CFLAGS) -c $(INC) chrtab.c
 
 chrtab_nf.o: chrtab.c
-	cp chrtab.c chrtab_nf.c ; $(CCV1) $(CFLAGS) -DNF -c chrtab_nf.c ; rm -f chrtab_nf.c
+	cp chrtab.c chrtab_nf.c ; $(CCV1) $(CFLAGS) -DNF -c $(INC) chrtab_nf.c ; rm -f chrtab_nf.c
 
 crt0-lp.s crt0-lp_ban.s crt0-lp_nf.s crt0-text.s crt0-text_nf.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\)\.s'` > $@

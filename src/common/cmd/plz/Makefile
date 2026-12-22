@@ -7,6 +7,14 @@
 #   make install PREFIX=dir    install below dir/usr/bin (mode 751, stripped)
 #   make clean
 
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
 SHELL = /bin/sh
 
 CC = ccv0z
@@ -26,7 +34,7 @@ plz: crt0-plz.o nplz.o $(LIBC)
 	$(LD) -X -e start -o $@ crt0-plz.o nplz.o $(LIBC)
 
 nplz.o: nplz.c
-	$(CC) $(CFLAGS) -c nplz.c
+	$(CC) $(CFLAGS) -c $(INC) nplz.c
 
 crt0-plz.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh plz > $@
