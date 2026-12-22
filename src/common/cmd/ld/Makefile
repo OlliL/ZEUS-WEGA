@@ -33,7 +33,7 @@ all: ld
 
 link: ld
 
-ld: $(COBJS) $(LINKOBJS)
+ld: $(COBJS) $(LINKOBJS) $(LIBC)
 	$(LDBIN) -i -e start $(LINKOBJS) $(LIBC) -o $@
 
 copyname.o: copyname.c ld.h

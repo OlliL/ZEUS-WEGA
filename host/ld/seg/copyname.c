@@ -14,7 +14,7 @@
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]copyname.c\t3.1  10/27/83 12:14:19 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]copyname.c\t3.3  08/07/84 21:19:28 - Zilog Inc";
 
 /*
  * The global variables of sld (all uninitialized ones; the initialized ones are defined in the file that owns them).
@@ -110,7 +110,7 @@ int16_t bseg;
 int16_t maxseg;
 struct rlent *rltab;
 int16_t rlcnt;
-char liblist[1024];
+char liblist[2048];
 struct areas areas[5];
 char secspec;
 char secflg[128][5];
@@ -141,8 +141,8 @@ int16_t unpack_run(char *src, char *dst)
 	d = dst;
 	if ((ch = *s) & 0x80) {
 		ch &= 0x7f;
-		n = (ch + 7) / 16;
-		ch = n * 16 + 8;
+		n = (ch - 9) / 14 + 1;
+		ch = n * 14 + 8;
 	} else if (cmpmode > 0)
 		ch = 14;
 	else
@@ -180,7 +180,7 @@ void cp8c(char *from, char *to)
 			*t++ = *q++;
 		cnt -= 8;
 		while (cnt > 0)
-			cnt -= 16;
+			cnt -= 14;
 		while (cnt-- != 0)
 			*t++ = 0;
 	}

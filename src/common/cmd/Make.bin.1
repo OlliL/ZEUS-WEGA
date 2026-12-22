@@ -21,7 +21,8 @@ all: $(PROGS)
 ar.o: ar.c
 	$(CCVM) $(CFLAGS) -c $(INC) ar.c
 
-ar: ar.o crt0-ar.o
+# the library is a prerequisite: that of the other system has another ctime.o
+ar: ar.o crt0-ar.o $(LIBC_SYS)
 	$(LD) -e start -o $@ crt0-ar.o ar.o $(LIBC_SYS)
 
 # sync: ccv0, libc-v1 (byte-identical with cc; make shipped: CCV0=cc)

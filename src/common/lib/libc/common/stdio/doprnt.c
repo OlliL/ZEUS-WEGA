@@ -75,16 +75,11 @@ FILE *file;
 	val.l = 0;
 	count = 0;
 	fpap = fbuf;
-#ifdef SEG
-	fldone = 0;
-#endif
 	ap = argp;
 	if (nreg == 5)
 		ap = stkap;
 	fmtlen = _length(fmt);
-#ifndef SEG
 	fldone = 0;
-#endif /* ! SEG */
 	while (fmtlen--) {
 		if ((c = *fmt++) != '%') {
 			putc(c, file);
@@ -297,25 +292,12 @@ FILE *file;
 				p = buf + (n = 2);
 			} else
 				p = buf;
-#ifdef SEG
-			if (base == -10 && val.l < 0) {
-				if (val.l == 0x80000000)
-					base = 10;
-				val.l *= -1;
-				putc('-', file);
-				count++;
-			}
-#endif
-#ifndef SEG
 			str = buf;
 			if (base == -10 && val.l == 0x80000000) {
 				p = &buf[1];
 				len = (int) _cnvt(p, 10, val.l) + 1;
 				break;
 			}
-#else
-			str = buf;
-#endif
 #ifndef SEG
 			len = (int) _cnvt(p, base, val.l) + n;
 #else
@@ -354,7 +336,6 @@ FILE *file;
 		case 'E': case 'G': case 'e': case 'f': case 'g':
 			if (!fldone++)
 				_stfl(fbuf);
-#ifndef SEG
 			sap = 0;
 			if (fpn < 4 && nreg <= 5) {
 				sap = ap;
@@ -366,18 +347,6 @@ FILE *file;
 				nreg += 5;
 				fpn++;
 			}
-#else
-			if (fpn < 4) {
-				sap = ap;
-				ap = (int *)fpap;
-				fpap += 8;
-				fpn++;
-			} else {
-				sap = 0;
-				ap = stkap;
-				nreg += 5;
-			}
-#endif
 			str = _fegcvt(*(double *)ap, prec, buf, c);
 			if (sap)
 				ap = sap;
@@ -475,7 +444,6 @@ FILE *file;
 				putc(fill, file);
 				count++;
 			}
-#ifndef SEG
 		if (base == -10 && val.l < 0) {
 			val.l *= -1;
 			putc('-', file);
@@ -483,7 +451,6 @@ FILE *file;
 			str++;
 			len--;
 		}
-#endif /* ! SEG */
 		while (len--) {
 			putc((int)*str++, file);
 			count++;

@@ -77,7 +77,6 @@ bin/rmdir
 bin/rsh
 bin/sh
 bin/size
-bin/sld
 bin/sleep
 bin/sort
 bin/stty
@@ -252,7 +251,6 @@ lib/doprnt.o
 lib/libm.a
 lib/scnvt.o
 lib/sdoprnt.o
-lib/slibc.a
 lib/slibm.a
 lost+found/.contents
 usr/.contents

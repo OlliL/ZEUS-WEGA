@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]ldm.c\t3.10  10/27/83 12:21:07 - 87wega3.2";
+static char sccsid[] = "@[$]ldm.c\t3.10  08/07/84 21:27:09 - Zilog Inc";
 int np2new = -1;
 
 /* scan_m_opt: scan a -M option (memory layout) and fill the segment lists (0x3c16..0x410c of /bin/sld) */
@@ -443,10 +443,6 @@ int lay_out()
 	register struct p1seg *cur;
 	register struct p2seg *p;
 	int max;
-	int u0;
-	int u1;
-	int u2;
-	int u3;
 	struct p2seg *l1;
 	struct p2seg *l2;
 	int cnt;
@@ -1008,8 +1004,6 @@ struct p2seg *p;
 	register int n;
 	register long q;
 	struct p2seg *cur;
-	int k;
-	long w;
 	char buf[512];
 	int j;
 	struct p1seg *rec;
@@ -1082,7 +1076,6 @@ struct p2seg *e;
 {
 	register struct p2seg *q;
 	register struct p2seg *r;
-	int spare[2];	/* unused: the frame of the original has 4 more bytes */
 
 	q = p->prv;
 	r = e->nxt;

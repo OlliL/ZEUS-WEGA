@@ -14,7 +14,7 @@
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]ldm.c\t3.10  10/27/83 12:21:07 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]ldm.c\t3.10  08/07/84 21:27:09 - Zilog Inc";
 int16_t np2new = -1;
 
 /* scan_m_opt: scan a -M option (memory layout) and fill the segment lists (0x3c16..0x410c of /bin/sld) */

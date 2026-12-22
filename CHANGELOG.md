@@ -29,6 +29,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **codgen**, **scodgen**: the exit code of a function gets all its values (#190); no test of an operator class against an operator while a tree is read (#189).
 - **cparse**, **scparse**: `typedef void NAME;` and `->` behind an array of structures are accepted; an octal constant whose digits exceed 16 bits is a long also when its value is cut back to them; the .S file has no members for a structure used but never defined (#154, #178; its tag is undefined now); no right operand is read for `!` (#153).
 - **cparse**, **scparse**: an initialized structure that is never defined (`struct s x = { 1 };`) gives a message; the pass of ZEUS 3.21 died (#154).
+- **sld**: a long symbol name takes one table entry for each 14 bytes behind the first 8, as in the object file (WEGA 3.1 counted 16); its entries no longer keep an old hash slot; the list of the archive members holds 512 entries (256) and its overflow is an error.
 - **ld**: the table entries of a symbol with a long name no longer keep an old hash slot; when an archive member was dropped again, WEGA 3.1 cleared through it.
 - **popt**, **spopt**: a location name of more than 19 characters no longer overwrites the counters of `-d` (#78).
 

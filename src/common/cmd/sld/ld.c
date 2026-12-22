@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]ld.c\t3.8  10/27/83 12:16:07 - 87wega3.2";
+static char sccsid[] = "@[$]ld.c\t3.10  08/07/84 21:22:02 - Zilog Inc";
 int stksegn = -1;
 int cmpmode = 0;
 int mlhead = 0;
@@ -545,7 +545,10 @@ char *p;
 		chk_ranlib(rltab, rlcnt);
 		while (ranlib_scan())
 			;
-		*libp++ = -1;
+		*libp = -1;
+		if (libp == (long *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
+		libp++;
 		break;
 	case 3:
 		error(0, "out of date (warning)");
@@ -564,7 +567,10 @@ long p;
 
 	dseek(&text, p, 0x1c);
 	if (text.size <= 0) {
-		*libp++ = -1;
+		*libp = -1;
+		if (libp == (long *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
+		libp++;
 		return 0;
 	}
 	mget(&archdr, 0x1a);
@@ -573,7 +579,10 @@ long p;
 		magic = swap(magic);
 	if (magic == 0xe707 || magic == 0xe711 || magic == 0xe607 || magic == 0xe611) {
 		if (load1(1, p + 13)) {
-			*libp++ = p;
+			*libp = p;
+			if (libp == (long *)&liblist[2044])
+				error(2, "internal error: liblist overrun");
+			libp++;
 		}
 	}
 	return 1;
@@ -634,9 +643,7 @@ long c;
 	int saved;
 	char type;
 	char d;
-	long u1;
 	struct symbol **p2;
-	long u2;
 
 	readhdr(c, 1);
 	cnt = 0;
@@ -714,9 +721,7 @@ int k;
 	register int i;
 	register int z;
 	register unsigned r8;
-	int u0;
 	struct areas *q;
-	int u1;
 	int a;
 	int b;
 	int c;
@@ -732,7 +737,7 @@ int k;
 	areas[1].tsize = a;
 	areas[2].tsize = b;
 	areas[3].tsize = c;
-	for (i = 0; i < 4; i++) {
+	for (i = 0; i <= 4; i++) {
 		areas[i].tend = 0;
 		areas[i].tstart = 0;
 	}
@@ -882,8 +887,6 @@ int setupout()
 {
 	register int n;
 	register struct p2seg *p;
-	long u1;
-	int u2;
 	char arr[8192];
 	char hdr[24];
 
@@ -982,7 +985,6 @@ char *acp;
 {
 	register char *cp;
 	register long *lp;
-	int spare[2];	/* unused: the frame of the original has 4 more bytes */
 
 	cp = acp;
 	if (getfile(cp) == 0) {
@@ -998,11 +1000,15 @@ char *acp;
 	} else {
 		lp = libp;
 		while (*lp != -1) {
+			if (lp == (long *)&liblist[2044])
+				break;
 			dseek(&text, *lp, 26);
 			mget(&archdr, 26);
 			load2(*lp + 13, (char *)&archdr);
 			lp++;
 		}
+		if (lp == (long *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
 		lp++;
 		libp = lp;
 	}
@@ -1020,7 +1026,6 @@ char *b;
 	int n;
 	char c;
 	char d;
-	int spare[5];	/* unused: the frame of the original has 10 more bytes */
 
 	readhdr(a, 2);
 	mkfsym(b);
@@ -1119,7 +1124,6 @@ struct buf *q;
 struct buf *r;
 {
 	struct symbol *save;
-	int spare[3];	/* unused: the frame of the original has 6 more bytes */
 	int flag;
 	register int w13;
 	register int w12;
@@ -1384,9 +1388,10 @@ int an;
 
 	aloc = a;
 	k = an >> 1;
-	do {
-		put_int_buf(*aloc++, buf);
-	} while (--k);
+	if (k > 0)
+		do {
+			put_int_buf(*aloc++, buf);
+		} while (--k);
 }
 
 /* dseek: seek in the input to a given position (page buffered) (0x2f3a..0x3090 of /bin/sld) */
@@ -1577,7 +1582,6 @@ int a;
 	register int x;
 	register struct local *p;
 	register struct local *e;
-	int spare[5];	/* unused: the frame of the original has 10 more bytes */
 
 	e = end;
 	k = (a >> 4) & 0x0fff;
@@ -1599,7 +1603,6 @@ int b;
 	int magic;
 	struct objhdr tmp;
 	struct fseg rec[512];
-	int spare[3];	/* unused: the frame of the original has 6 more bytes (rec is 8198 bytes?) */
 	register struct fseg *p;
 	register int n;
 	register int w;
@@ -1753,7 +1756,6 @@ flush(p)
 register struct buf *p;
 {
 	register int n;
-	int spare;
 
 	n = (char *)p->xnext - (char *)p->iobuf;
 	if (n > 0) {
@@ -1771,7 +1773,6 @@ char *a;
 	register int k;
 	register int t;
 	register char *p;
-	char spare[8];
 
 	p = a;
 	k = 12;
@@ -1790,8 +1791,6 @@ struct symbol *a;
 {
 	register char *s;
 	char c;
-	int n;
-	int m;
 
 	if (wflag)
 		return;

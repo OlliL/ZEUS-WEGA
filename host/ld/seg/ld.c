@@ -15,7 +15,7 @@
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]ld.c\t3.8  10/27/83 12:16:07 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]ld.c\t3.10  08/07/84 21:22:02 - Zilog Inc";
 int16_t stksegn = -1;
 int16_t cmpmode = 0;
 int16_t mlhead = 0;
@@ -579,7 +579,10 @@ void load1arg(char *p)
 		chk_ranlib(rltab, rlcnt);
 		while (ranlib_scan())
 			;
-		*libp++ = -1;
+		*libp = -1;
+		if (libp == (int32_t *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
+		libp++;
 		break;
 	case 3:
 		error(0, "out of date (warning)");
@@ -598,7 +601,10 @@ int16_t load_header(int32_t p)
 
 	dseek(&text, p, 0x1c);
 	if (text.size <= 0) {
-		*libp++ = -1;
+		*libp = -1;
+		if (libp == (int32_t *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
+		libp++;
 		return 0;
 	}
 	mget(raw, 0x1a);
@@ -609,7 +615,10 @@ int16_t load_header(int32_t p)
 		magic = swap(magic);
 	if (magic == 0xe707 || magic == 0xe711 || magic == 0xe607 || magic == 0xe611) {
 		if (load1(1, p + 13)) {
-			*libp++ = p;
+			*libp = p;
+			if (libp == (int32_t *)&liblist[2044])
+				error(2, "internal error: liblist overrun");
+			libp++;
 		}
 	}
 	return 1;
@@ -755,7 +764,7 @@ void place_sec(struct p2seg *p, int16_t k)
 	areas[1].tsize = a;
 	areas[2].tsize = b;
 	areas[3].tsize = c;
-	for (i = 0; i < 4; i++) {
+	for (i = 0; i <= 4; i++) {
 		areas[i].tend = 0;
 		areas[i].tstart = 0;
 	}
@@ -1030,6 +1039,8 @@ whole:
 		lp = libp;
 		goto test1;
 body1:
+		if (lp == (int32_t *)&liblist[2044])
+			goto end1;
 		dseek(&text, *lp, 26);
 		mget(raw, 26);
 		rd_archdr(raw, &archdr);
@@ -1038,6 +1049,9 @@ body1:
 test1:
 		if (*lp != -1)
 			goto body1;
+end1:
+		if (lp == (int32_t *)&liblist[2044])
+			error(2, "internal error: liblist overrun");
 		lp++;
 		libp = lp;
 	}
@@ -1441,6 +1455,8 @@ void mput(struct buf *buf, const void *a, int16_t an)
 
 	aloc = a;
 	k = an >> 1;
+	if (k <= 0)
+		return;
 	do {
 		put_int_buf((int16_t)rd16(aloc), buf);
 		aloc += 2;

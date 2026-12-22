@@ -14,7 +14,7 @@
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]ext.c\t3.3  10/27/83 12:15:38 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]ext.c\t3.3  08/07/84 21:21:34 - Zilog Inc";
 int16_t nblks = -1;
 struct p1seg **blktab = 0;
 int16_t unused3be = 0;

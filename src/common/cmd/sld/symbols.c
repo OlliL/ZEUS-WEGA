@@ -4,7 +4,7 @@
 
 #include "ld.h"
 
-static char sccsid[] = "@[$]symbols.c\t3.2  10/27/83 12:25:22 - 87wega3.2";
+static char sccsid[] = "@[$]symbols.c\t3.5  08/07/84 21:31:39 - Zilog Inc";
 struct fsym fsym = {{0, 0, 0, 0, 0, 0, 0, 0}, 0, 0};
 int unused15d8 = 0;
 unsigned rlsize = 0;
@@ -19,7 +19,6 @@ read_entry_hdr()
 	char *end;
 	struct ssym r;
 	char *q;
-	char *base;
 
 	result = 0;
 	if (segobj) {
@@ -35,15 +34,12 @@ read_entry_hdr()
 			cnt = cursym.sname[0] & 0x7f;
 			cur = (char *) &r;
 			end = r.ssnam + cnt;
-			base = lnbuf;
 			q = lnbuf;
 			while ((cur += 14) < end) {
 				mget(q, 14);
 				q += 14;
 			}
-			result = ((int)q - (int)base) / 16;
-			if (((int)q - (int)base) % 16 != 0)
-				result++;
+			result = (cnt - 9) / 14 + 1;
 		}
 	} else {
 		mget(&fsym, 12);
@@ -232,13 +228,17 @@ enter(hp)
 struct symbol **hp;
 {
 	register struct symbol *sp;
+	register int n;
 
 	if (*hp == 0) {
 		if (symindex >= 0x0ffa)
 			error(2, "Symbol table overflow");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
-		symindex = unpack_run(cursym.sname, sp->sname) + symindex;
+		for (n = unpack_run(cursym.sname, sp->sname); n; n--) {
+			symhash[symindex] = 0;
+			symindex++;
+		}
 		sp->stype = cursym.stype;
 		sp->svalue = cursym.svalue;
 		sp->sseg = cursym.sseg;
@@ -429,16 +429,11 @@ struct symbol *next_entry(p)
 register struct symbol *p;
 {
 	register int b;
-	register char *e;
 
 	b = p->sname[0];
-	if (b & 0x80) {
-		e = p->sname + (b & 0x7f);
-		p++;
-		while (e > (char *)p)
-			p++;
-	} else
-		p++;
+	if (b & 0x80)
+		p += ((b & 0x7f) - 9) / 14 + 1;
+	p++;
 	if (p >= symtab && p < symtab + nsym)
 		return p;
 	error(2, "Error in stepsym");

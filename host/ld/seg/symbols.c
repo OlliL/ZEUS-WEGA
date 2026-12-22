@@ -14,7 +14,7 @@
 #include <sys/stat.h>
 #include "ld.h"
 
-static char sccsid[] __attribute__((unused)) = "@[$]symbols.c\t3.2  10/27/83 12:25:22 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]symbols.c\t3.5  08/07/84 21:31:39 - Zilog Inc";
 struct fsym fsym = {{0, 0, 0, 0, 0, 0, 0, 0}, 0, 0};
 int16_t unused15d8 = 0;
 uint16_t rlsize = 0;
@@ -30,7 +30,6 @@ int16_t read_entry_hdr(void)
 	uint8_t r[14];	/* a symbol of a segmented object: ssval (4), sstyp, ssseg, ssnam (8) */
 	uint8_t raw[12];
 	char *q;
-	char *base;
 
 	result = 0;
 	if (segobj) {
@@ -46,7 +45,6 @@ int16_t read_entry_hdr(void)
 			cnt = cursym.sname[0] & 0x7f;
 			cur = (char *) r;
 			end = (char *) r + 6 + cnt;
-			base = lnbuf;
 			q = lnbuf;
 			goto test;
 body:
@@ -56,9 +54,7 @@ test:
 			cur += 14;
 			if (cur < end)
 				goto body;
-			result = (int16_t)((q - base) / 16);
-			if ((q - base) % 16 != 0)
-				result++;
+			result = (cnt - 9) / 14 + 1;
 		}
 	} else {
 		mget(raw, 12);
@@ -243,13 +239,17 @@ struct symbol **pslookup(char *p)
 int16_t enter(struct symbol **hp)
 {
 	register struct symbol *sp;
+	int16_t n;
 
 	if (*hp == 0) {
 		if (symindex >= 0x0ffa)
 			error(2, "Symbol table overflow");
 		symhash[symindex] = hp;
 		*hp = lastsym = sp = table16_entry(symindex++);
-		symindex = unpack_run(cursym.sname, sp->sname) + symindex;
+		for (n = unpack_run(cursym.sname, sp->sname); n; n--) {
+			symhash[symindex] = 0;
+			symindex++;
+		}
 		sp->stype = cursym.stype;
 		sp->svalue = cursym.svalue;
 		sp->sseg = cursym.sseg;
@@ -444,16 +444,11 @@ void resize_symtab(int16_t a)
 struct symbol *next_entry(struct symbol *p)
 {
 	register int16_t b;
-	register char *e;
 
 	b = p->sname[0];
-	if (b & 0x80) {
-		e = p->sname + (b & 0x7f);
-		p++;
-		while (e > (char *)p)
-			p++;
-	} else
-		p++;
+	if (b & 0x80)
+		p += ((b & 0x7f) - 9) / 14 + 1;
+	p++;
 	if (p >= symtab && p < symtab + nsym)
 		return p;
 	error(2, "Error in stepsym");

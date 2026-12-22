@@ -117,7 +117,7 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (SYSTEM 'zeus', VERSION '3.21'). The models of the old compilers and the test bench were deleted on the way (owner
    2026-12-22: the old passes are done; oldcc.sh keeps the matrix only; checkall without its cas model); the matrix tables
    are out of date since the INC change (matrix check: 125) and are measured again after this bundle (oldcc.sh matrix log,
-   matrix). Open: cas, sld.
+   matrix). Open: cas.
    Full checkall (all corpora, also for the change of corpusrun.py's HOST_ENV) when every pass of cc is ZEUS's: then the shipped C
    compiler is a new one as a whole (owner 2026-12-22); until then checkall -b per bundle.
    codgen and scodgen are ZEUS's, byte-identical (2026-12-22; libc-v15, ccvz, the libc's crt0.o; compare/codgen and compare/scodgen).
@@ -144,6 +144,10 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    from WEGA's (crt0.list too). Corpora against ZEUS: yacc 18 of 18, lex 20 of 20 (built, host).
    ar is ZEUS's, byte-identical (2026-12-22): the code of WEGA 3.1 by ccvm (ccvl the same), the crt0 of 05/28/84, linked with the
    libc.a of ZEUS 3.21 itself (LIBC_SYS of Make.vars), the first program that is.
+   sld: byte-identical (2026-12-23), by sccvw, slibc.a of the system, crt0 of 08/07/84; the spares of WEGA's source gone; ld.c 3.10,
+   symbols.c 3.5, copyname.c 3.3: names in entries of 14 bytes, liblist of 2048 bytes with a check. Corpus 147 of 147, host 132 of 132.
+   slibc.a: byte-identical as a file (2026-12-23): doprnt 0_9 of slibc.a is the nonsegmented form (fldone, the sign at fin:, the
+   float arguments), by sccvl; not ZEUS's own scc. seg/arhdr.s from ZEUS's archive, mkar.sh for both libraries.
    ld: byte-identical (2026-12-23), by ccvm (ccvl gives the same), LIBC_SYS, crt0 of 05/26/84; the plain putc of ZEUS's stdio.h,
    swapsegt of the libc, enter of symbols.c 1.9; ld.h without its 36 `int f();`. The frames by the names of the locals (SYMPTOMS
    S-FRAME-SIZE 9). Corpus against ZEUS 172 of 172 (built, host).

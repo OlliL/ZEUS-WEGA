@@ -1,6 +1,6 @@
-# sld: the segmented loader of WEGA, reconstructed from /bin/sld.
+# sld: the segmented loader of ZEUS 3.21, byte-identical with /bin/sld.
 #
-#   make link        sld, linked with slibc-v9.a
+#   make link        sld, linked with the slibc.a of the system (../../lib/libc)
 #   (sldo, the old sld of the old compilers, is in ../../../../old/sld)
 #   make install PREFIX=dir
 #   make clean
@@ -24,7 +24,7 @@ CRT = ../../lib/libc/nonseg/crt
 CRT0MODE =
 LDBIN = sldvw
 CAS = casvw
-LIBC = ../../../../old/lib/slibc-v9.a
+LIBC = ../../lib/libc/build/seg/slibc.a
 CFLAGS = -O
 PREFIX = /
 STRIP = strip

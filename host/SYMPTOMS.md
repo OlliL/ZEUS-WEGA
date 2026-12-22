@@ -127,12 +127,14 @@ Remedy:
      moves the count as well. Take the names of Plexus or System III first, then search names, order and count together
      (cparse and codgen alone, `/lib/vm/cparse -E e < x.i; /lib/vl/codgen -E e < e.I`: 0.3 s a trial; hill climbing over the
      number of wrong frames). A header that declares less (ld.h without its 36 `int f();`) needs fewer dummies.
+     A program built again by a newer compiler (sld of ZEUS 3.21 by vw, 2026-12-23): the spares written for the older one are the
+     whole difference; take them out first (13 functions of sld).
   10. One frame word less than with a local of the function: the variable declared in the blocks that use it (codgen
      allo: `int cls;` in both loops; 2026-12-22).
   11. A few bytes too many (ZEUS 3.21, cparse clocal, 26 against 24, 2026-12-22): `return( p )` of a pointer reserves a
      temporary of 4 bytes above the locals of the block that is open. Directly behind a block with locals it lies above
      those; in a `{ }` of its own (`else { ...; return( p ); }`) codgen gets the base anew at the brace.
-Examples (95, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (87, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas asmrel, chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree,
   cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse lookup, csh echo, date main, datem
   date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt
@@ -140,10 +142,9 @@ Examples (95, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek
   initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib,
   ld load2, ld main, ld load1, ld middle, passwd main, plz suffix, popt findcopy, ps access, scparse defid, scparse
   argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse
-  lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld lookloc, sld table16_entry, sld flush,
-  sld list_move_after, sld swab12, sld index16, sld load2arg, sld load2, sld load2td, sld readhdr, sld slookup, sld
-  pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser,
-  whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+  lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld table16_entry, sld index16, sld
+  slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois
+  newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
