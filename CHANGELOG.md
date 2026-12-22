@@ -6,6 +6,7 @@ One entry per release, seen from the release before it. Each program in short fo
 
 ### New Features
 
+- **libc** `tzset`: without TZ the zone, its names and the daylight flag come from `ftime` (the kernel); WEGA 3.1 took EST, EDT and 5 hours.
 - **libc** `sys_errlist`: three messages more: "Deadlock imminent", "No such segment", "Profiling failed".
 
 ### Fixed Bugs

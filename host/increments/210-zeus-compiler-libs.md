@@ -69,6 +69,9 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    the changed member lists was broken (the commit 49272c75 did not build: gld found nothing in slibc.a; fixed). Open of the libc:
    ctime, crypt, dial; doprnt of slibc.a (ZEUS 70 bytes more code than doprnt 0_9 by sccvl, the same symbols); then arhdr.s with
    ZEUS's headers and mkar.sh. checkall -b ALL OK.
+   ctime of ZEUS: WEGA's ctime.c with timezone not initialized, a table char *tz[24][2] of the zone names by hours west of
+   Greenwich, and tzset taking ftime when TZ is missing (issue #586: the index has no bound); byte-identical, libc.a by ccvw,
+   slibc.a by sccvl (CCZ).
    The passes of ZEUS (measured 2026-12-22): cpp 17966 bytes (WEGA 16522), cparse 83952 (67520; vz 66740), codgen 79092 (80884),
    popt 26366 (25620), gopt the same but for its strings; their SCCS lines are gone (only malloc.c 3.3 of the libc): step 3 is a
    reconstruction of its own size, from the binaries, WEGA's passes as the start.
