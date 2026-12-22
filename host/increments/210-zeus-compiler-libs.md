@@ -126,10 +126,10 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    regargs), passes small structures in registers, reads the symbol table with member offsets per section (rdr), drops
    freopen/lineout/syserr/erflag, has uerror/cerror/werror twice (common.2.5). Open: argsize, mkhash, acon
    (registers), argscan (a popt move); the code has the size of the original (the functions ZEUS dropped are gone);
-   then the data and the bss (ZEUS's order of the commons differs from WEGA's: grouped by module; dataname.py does
-   nonsegmented programs now) and cmp; then scodgen; cparse after it (compare/cparse/progcfg.py prepared: segmented,
-   ZEUS's scodgen with _stkseg frame operands needed). scodgen builds with ccvz again since the few globals of -F stand
-   in their modules (cparse ran out of memory on table3.c -DSEG).
+   data and bss are ZEUS's (the order of the commons by dataname.py, the code table by codgentab.py, both for ZEUS too):
+   code, data and bss have the size of the original, unmasked only these four functions differ. Then scodgen (its table
+   is ZEUS's already); cparse after it (compare/cparse/progcfg.py prepared: segmented, ZEUS's scodgen with _stkseg frame
+   operands needed). table3.c skips the globals of mfile3 (TABLE3): with -DSEG the cparse of ccvz ran out of memory.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
    When libcurses is ZEUS's: `curses.h` of `src/zeus/head` to `src/common/head`, WEGA's of `src/wega/head` deleted (step 1; the

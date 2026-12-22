@@ -3,11 +3,6 @@
  */
 #include "mfile3"
 
-extern int fflag;		/* ZEUS 3.21, -F (Fortran ENTRY): reader3.c */
-extern char funcname[];
-extern int nftab;
-extern struct fent ftab[];
-
 extern int mcountlab;
 extern int structlab;
 extern long structsz;

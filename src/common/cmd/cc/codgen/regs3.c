@@ -6,7 +6,6 @@
 extern void memname();
 extern struct tmpent tmptab[];
 static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
-char *regerr = "regfile: case %s can't free %s";	/* ZEUS 3.21 (the name is a guess) */
 
 
 #define SUBST(from) \
@@ -459,6 +458,8 @@ rnnull(reg, type)
 		n->kind = RKVAR;
 	}
 }
+
+char *regerr = "regfile: case %s can't free %s";	/* ZEUS 3.21 (the name is a guess) */
 
 void
 nxwork(p, nx)

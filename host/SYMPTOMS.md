@@ -82,8 +82,8 @@ Remedy:
   3. A jam on one expression: the expression reduced to the smallest case, then the form changed (codgen regargs: the
      cast of a long quotient on the left of a compare went away; cas: `(char *)STAB + idx` needed OLD_D13 in vc).
   4. "malloc: Not enough core" of cparse (ccvz and ccv0p are nonsegmented; ZEUS's own cparse is segmented) on codgen
-     table3.c with -DSEG (2026-12-22): seven more globals in mfile3 were too many; declarations that few modules use
-     stand in those modules (and a struct tag in mfile3).
+     table3.c with -DSEG (2026-12-22): seven more globals in mfile3 were too many; the file that needs none of them
+     skips the list (`#define TABLE3` in front of the include).
 Examples: (generated) none yet
 
 <a id="frame"></a>

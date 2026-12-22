@@ -1519,7 +1519,7 @@
    "size_orig": 594,
    "file": "local3.c",
    "status": "open",
-   "note": "ZEUS 3.21: the parameters of the entry fi of ftab (-F); `first = 0` behind the if overwrites ftab[fi].a (the original's code); a structure of up to 4 bytes is passed in a register, as nested ifs with three calls of rclass: popt merges the calls and that puts `k = 1` behind the first of them",
+   "note": "ZEUS 3.21: the parameters of the entry fi of ftab (-F); `first = 0` behind the if overwrites ftab[fi].a (the original's code, issue #589); a structure of up to 4 bytes is passed in a register, as nested ifs with three calls of rclass: popt merges the calls and that puts `k = 1` behind the first of them",
    "symptoms": [
     "S-POPT-MOVE",
     "S-QUIRK"

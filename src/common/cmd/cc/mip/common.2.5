@@ -263,6 +263,9 @@ struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
 	RETURN, "RETURN", BITYPE|ASGFLG|ASGOPFLG,
 	CAST, "CAST", BITYPE|ASGFLG|ASGOPFLG,
 	GOTO, "GOTO", UTYPE,
+# ifdef PASS3
+	IBRANCH, "IBRANCH", UTYPE,	/* ZEUS 3.21 */
+# endif
 	STASG, "STASG", BITYPE|ASGFLG,
 	STARG, "STARG", UTYPE,
 	STCALL, "STCALL", BITYPE|CALLFLG,
@@ -492,6 +495,9 @@ getmem( n ) register n; { /* n bytes of memory, from a hunk of at least 2000 byt
 
 	if( memfirst ){
 		memfirst = 0;
+# ifdef PASS3
+		if( 0 ) cerror( "sbrk fails" );	/* the string stands in the data of ZEUS 3.21, no code uses it */
+# endif
 		memcur = memtop = (char *) sbrk( 0 );
 		}
 	n += 1;
@@ -499,7 +505,7 @@ getmem( n ) register n; { /* n bytes of memory, from a hunk of at least 2000 byt
 	if( memcur + n >= memtop ){
 		if( n > 2000 ) incr = n;
 		else incr = 2000;
-		if( sbrk( incr ) == -1 ) cerror( "Code generator: out of space\n" );
+		if( sbrk( incr ) == -1 ) cerror( "out of space\n" );
 		memtop += incr;
 		}
 	p = memcur;

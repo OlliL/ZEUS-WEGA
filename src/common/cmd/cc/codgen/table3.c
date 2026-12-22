@@ -1,4 +1,5 @@
 /* the code generator table: table3.nzcc.c (codgen) or table3.szcc.c (scodgen, -DSEG) */
+#define TABLE3
 #include "mfile3"
 
 static char sccsid[] = "@(#)table3.c\t1.2  8/28/84 - Zilog Inc";

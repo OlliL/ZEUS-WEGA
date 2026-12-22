@@ -7,7 +7,7 @@ Usage: codgentab.py /lib/codgen > table3.nzcc.c   (/lib/scodgen > table3.szcc.c;
 
 The table of the PCC second pass is an array of 10 word entries
   op visit lshape ltype rshape rtype needs nx rewrite cstring
-that follows the version string "table3.nzcc.c" (codgen) or "table3.szcc.c" (scodgen) in the data;
+that follows the version string "table3.nzcc.c" (codgen) or "table3.szcc.c" (scodgen) in the data (ZEUS 3.21: table3.n.c, table3.s.c);
 cstring points to the template text. Entries are printed with their numbers so that the
 comments /* nnn */ of the templates can be found again.
 """
@@ -23,7 +23,7 @@ NAMES = ("op", "visit", "lshape", "ltype", "rshape", "rtype", "needs", "nx", "re
 HERE = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
 MANIFEST = HERE + "/../../src/common/cmd/cc/mip/manifest"
 
-# the names of the fields (mfile3; the pseudo operators in the order of ocnames of match3.c, the WEGA strings)
+# the names of the fields (mfile3; the pseudo operators in the order of ocnames of match3.c in WEGA 3.1)
 OPCLASS = ("OPSIMP", "OPCOMM", "OPMUL", "OPDIV", "OPUNARY", "OPLEAF", "OPANY", "OPLOG", "OPLONG", "OPSHFT", "OPBIT",
            "OPFLOAT", "OPLTYPE")
 COOKIES = ((0x4000, "FORREW"), (0x2000, "FORARG"), (0x1000, "INTEMP"), (0x20, "FORCC"), (0x10, "INTBREG"),
@@ -137,8 +137,8 @@ def cstr(b):
 def main(path, numbers=False):
     s = SOut(open(path, "rb").read())
     d = s.image[s.segs[0]["code"]:]
-    tag = b"table3.n" if b"table3.nzcc.c" in d else b"table3.s"
-    i = d.index(tag + b"zcc.c")
+    # WEGA 3.1: table3.nzcc.c, table3.szcc.c; ZEUS 3.21: table3.n.c, table3.s.c
+    i = next(d.index(t) for t in (b"table3.nzcc.c", b"table3.szcc.c", b"table3.n.c", b"table3.s.c") if t in d)
     i = d.index(b"\0", i) + 1
     if i & 1:
         i += 1
@@ -156,7 +156,7 @@ def main(path, numbers=False):
             break
     prog = path.split("/")[-1]
     print("/* the table of %s (table3.c includes it): %d entries, found at data offset 0x%x */" % (prog, len(ents), start))
-    stamps = re.findall(rb"@\[\$\]table3[^\0]*", d)
+    stamps = re.findall(rb"@(?:\[\$\]|\(#\))table3[^\0]*", d)
     print("static char tabsccs[] = \"%s\";" % stamps[1].decode().replace("\t", "\\t"))
     print()
     print("struct optab table[] = {")

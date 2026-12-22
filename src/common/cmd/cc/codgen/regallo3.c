@@ -6,15 +6,11 @@
 extern struct rs *newnode();
 extern struct rs pool[];
 extern int rsdepth;
-extern struct rs *rsexcl;
 extern int rsflag1;
 extern int rsflag2;
 extern void rsinsert();
 extern struct rs *rspool;
 extern void rsrelease();
-extern struct rssave rsstk[];
-extern int rstab1[];
-extern int rstab2[];
 static char sccsid[] = "@(#)regallo3.c\t1.2  8/28/84 - Zilog Inc";
 static char rcname[][8] = {
 	"TBYTE", "TWORD", "TLONG", "TFLOAT", "GBYTE", "GWORD", "GLONG", "GFLOAT", "RANY", "NULL"

@@ -3,11 +3,6 @@
  */
 #include "mfile3"
 
-extern int fflag;		/* ZEUS 3.21, -F (Fortran ENTRY): reader3.c */
-extern int nftab;
-extern struct fent ftab[];
-int fi;				/* the entry prolog writes the code of (the name is a guess) */
-
 extern int cbflag;
 extern void d3kjump();
 extern struct hoptab fhoptab[];
@@ -324,7 +319,7 @@ regargs(tot)
 		first = ftab[fi].a;
 	else
 		last = nparmtab - 1;
-	first = 0;	/* also behind ftab: the first entry is always 0 (the original) */
+	first = 0;	/* also behind ftab: every entry starts at 0 (issue #589) */
 	for (i = last; i >= first; i--) {
 		s = parmtab[i].sym;
 		reg = parmtab[i].reg;
@@ -500,7 +495,6 @@ geninc(op, n)
 	return n;
 }
 
-int unused9 = 0;
 static char *tcctab[] = {
 	"\ttcc\teq,A1\n",
 	"\ttcc\tne,A1\n",
@@ -1092,12 +1086,6 @@ zzzcode(p, c)
  * rmove: copy register `from` to register `to` (assembler text) and let `to` take over what `from` holds
  * (symbol, offset, kind); when `from` is on no list `to` holds nothing known afterwards (0x3cf2)
  */
-/* the results reclaim prefers: the cookie (cform) and the shape of the result for it (mform) */
-struct respref respref[] = {
-	{ INTAREG|INTBREG, INTAREG|INTBREG }, { INAREG|INTAREG|INBREG, SAREG|SBREG|SNAME|SCON|SOREG|STARREG },
-	{ INTEMP, INTEMP }, { FORARG, FORARG }, { INTAREG, SNAME|SOREG }, { 0, 0 }
-};
-
 void
 rmove(to, from, type)
 	register int to, from;
@@ -1142,6 +1130,12 @@ copied:
 	} else
 		printf("\t%s,%s\n", rnames[to], rnames[from]);
 }
+
+/* the results reclaim prefers: the cookie (cform) and the shape of the result for it (mform) */
+struct respref respref[] = {
+	{ INTAREG|INTBREG, INTAREG|INTBREG }, { INAREG|INTAREG|INBREG, SAREG|SBREG|SNAME|SCON|SOREG|STARREG },
+	{ INTEMP, INTEMP }, { FORARG, FORARG }, { INTAREG, SNAME|SOREG }, { 0, 0 }
+};
 
 /* an operator that is a leaf, or (with p) a UNARY MUL over a leaf that shumul accepts */
 int

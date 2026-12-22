@@ -44,11 +44,6 @@ static char sccsid[] = "@(#)reader3.c\t1.2  8/28/84 - Zilog Inc";
 int fflag = 0;			/* option -F: Fortran, functions with ENTRY points (ZEUS 3.21; the name is a guess) */
 char funcname[10] = { 0 };	/* the name of an ENTRY (command N), written by fbegin (the name is a guess) */
 char *ferrmsg = "intermediate file format error";	/* (the name is a guess) */
-char ibuf[BUFSIZ];	/* the buffers of stdin, the symbol table file and the data file (ZEUS 3.21; the names are guesses) */
-char sbuf[BUFSIZ];
-char dbuf[BUFSIZ];
-int nftab;		/* -F: the entries of the function so far */
-struct fent ftab[20];
 int lmulflag = 0;
 int pflag = 0;
 int rflag = 0;
