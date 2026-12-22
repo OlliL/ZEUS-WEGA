@@ -72,6 +72,11 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    ctime of ZEUS: WEGA's ctime.c with timezone not initialized, a table char *tz[24][2] of the zone names by hours west of
    Greenwich, and tzset taking ftime when TZ is missing (issue #586: the index has no bound); byte-identical, libc.a by ccvw,
    slibc.a by sccvl (CCZ).
+   State 2026-12-22 evening: libc.a 179 of 181 members, slibc.a 182 of 185 byte-identical. Open, each from the binary (phase A):
+   crypt (ZEUS: code 992, data 840, bss 1130 bytes, only encrypt at 0 and crypt at 0x19e global, no setkey; WEGA's: code 1046,
+   data 1970; System III, System V pdp11, R3, R4 do not fit), dial (new, 9272 bytes; System V's port/gen/dial.c the start, it needs
+   string.h), doprnt of slibc.a (848 instructions against 828 of doprnt 0_9 by sccvl, the changes spread over the function);
+   then arhdr.s from ZEUS's archives and mkar.sh again.
    The passes of ZEUS (measured 2026-12-22): cpp 17966 bytes (WEGA 16522), cparse 83952 (67520; vz 66740), codgen 79092 (80884),
    popt 26366 (25620), gopt the same but for its strings; their SCCS lines are gone (only malloc.c 3.3 of the libc): step 3 is a
    reconstruction of its own size, from the binaries, WEGA's passes as the start.
