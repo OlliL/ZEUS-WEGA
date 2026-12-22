@@ -1,26 +1,32 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand: an open difference, an odd form, a guessed name, dead code). Which switch a function needs: old/OLDCC_SWITCHES_<VERSION>.md.",
- "compiler": "ccv0p",
- "binary": "/lib/scparse",
- "comparison": "strictcmp on the d12model link (oldcc.sh model); -c for call against calr",
- "measured_at": "4a78a352",
+ "compiler": "sccvz",
+ "binary": "/lib/scparse (ZEUS 3.21)",
+ "comparison": "cmp of the build (checkall); addresses and sizes from the symbols of the unstripped build",
+ "measured_at": "increment 210, 2026-12-22: cmp equal with ZEUS_ROOT/lib/scparse",
  "functions": {
+  "start": {
+   "file": "crt0",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0"
+  },
   "mkty": {
    "file": "cgram1.y",
-   "orig": "0x002a",
-   "size_orig": 36,
+   "orig": "0x0042",
+   "size_orig": 38,
    "status": "exact"
   },
   "bdty": {
    "file": "cgram1.y",
-   "orig": "0x004e",
-   "size_orig": 102,
+   "orig": "0x0068",
+   "size_orig": 142,
    "status": "exact"
   },
   "dstash": {
    "file": "cgram1.y",
-   "orig": "0x00b4",
-   "size_orig": 46,
+   "orig": "0x00f6",
+   "size_orig": 62,
    "status": "exact",
    "deviations": [
     {
@@ -31,20 +37,20 @@
   },
   "savebc": {
    "file": "cgram1.y",
-   "orig": "0x00e2",
-   "size_orig": 78,
+   "orig": "0x0134",
+   "size_orig": 114,
    "status": "exact"
   },
   "resetbc": {
    "file": "cgram1.y",
-   "orig": "0x0130",
-   "size_orig": 68,
+   "orig": "0x01a6",
+   "size_orig": 96,
    "status": "exact"
   },
   "addcase": {
    "file": "cgram1.y",
-   "orig": "0x0174",
-   "size_orig": 108,
+   "orig": "0x0206",
+   "size_orig": 146,
    "status": "exact",
    "deviations": [
     {
@@ -55,8 +61,8 @@
   },
   "adddef": {
    "file": "cgram1.y",
-   "orig": "0x01e0",
-   "size_orig": 80,
+   "orig": "0x0298",
+   "size_orig": 110,
    "status": "exact",
    "deviations": [
     {
@@ -67,8 +73,8 @@
   },
   "swstart": {
    "file": "cgram1.y",
-   "orig": "0x0230",
-   "size_orig": 32,
+   "orig": "0x0306",
+   "size_orig": 46,
    "status": "exact",
    "deviations": [
     {
@@ -79,8 +85,8 @@
   },
   "swend": {
    "file": "cgram1.y",
-   "orig": "0x0250",
-   "size_orig": 194,
+   "orig": "0x0334",
+   "size_orig": 262,
    "status": "exact",
    "deviations": [
     {
@@ -91,14 +97,14 @@
   },
   "yyparse": {
    "file": "cgram1.y",
-   "orig": "0x0312",
-   "size_orig": 4194,
+   "orig": "0x043a",
+   "size_orig": 5632,
    "status": "exact"
   },
   "scnames": {
    "file": "xdefs1.c",
-   "orig": "0x1374",
-   "size_orig": 66,
+   "orig": "0x1a3a",
+   "size_orig": 88,
    "status": "exact",
    "deviations": [
     {
@@ -109,8 +115,8 @@
   },
   "mainp1": {
    "file": "scan1.c",
-   "orig": "0x13b6",
-   "size_orig": 120,
+   "orig": "0x1a92",
+   "size_orig": 162,
    "status": "exact",
    "deviations": [
     {
@@ -121,7 +127,7 @@
   },
   "lxstart": {
    "file": "scan1.c",
-   "orig": "0x142e",
+   "orig": "0x1b34",
    "size_orig": 6,
    "status": "exact",
    "deviations": [
@@ -133,8 +139,8 @@
   },
   "lxclass": {
    "file": "scan1.c",
-   "orig": "0x1434",
-   "size_orig": 54,
+   "orig": "0x1b3a",
+   "size_orig": 66,
    "status": "exact",
    "deviations": [
     {
@@ -145,14 +151,14 @@
   },
   "lxenter": {
    "file": "scan1.c",
-   "orig": "0x146a",
-   "size_orig": 42,
+   "orig": "0x1b7c",
+   "size_orig": 62,
    "status": "exact"
   },
   "lxinit": {
    "file": "scan1.c",
-   "orig": "0x1494",
-   "size_orig": 128,
+   "orig": "0x1bba",
+   "size_orig": 208,
    "status": "exact",
    "deviations": [
     {
@@ -163,8 +169,8 @@
   },
   "sfinit": {
    "file": "scan1.c",
-   "orig": "0x1514",
-   "size_orig": 42,
+   "orig": "0x1c8a",
+   "size_orig": 54,
    "status": "exact",
    "deviations": [
     {
@@ -175,8 +181,8 @@
   },
   "dimtinit": {
    "file": "scan1.c",
-   "orig": "0x153e",
-   "size_orig": 114,
+   "orig": "0x1cc0",
+   "size_orig": 138,
    "status": "exact",
    "deviations": [
     {
@@ -187,8 +193,8 @@
   },
   "lxtitle": {
    "file": "scan1.c",
-   "orig": "0x15b0",
-   "size_orig": 352,
+   "orig": "0x1d4a",
+   "size_orig": 444,
    "status": "exact",
    "deviations": [
     {
@@ -199,8 +205,8 @@
   },
   "lxmore": {
    "file": "scan1.c",
-   "orig": "0x1710",
-   "size_orig": 130,
+   "orig": "0x1f06",
+   "size_orig": 156,
    "status": "exact",
    "deviations": [
     {
@@ -211,8 +217,8 @@
   },
   "savestr": {
    "file": "scan1.c",
-   "orig": "0x1792",
-   "size_orig": 208,
+   "orig": "0x1fa2",
+   "size_orig": 108,
    "status": "exact",
    "deviations": [
     {
@@ -223,8 +229,8 @@
   },
   "lxstr": {
    "file": "scan1.c",
-   "orig": "0x1862",
-   "size_orig": 564,
+   "orig": "0x200e",
+   "size_orig": 702,
    "status": "exact",
    "deviations": [
     {
@@ -235,8 +241,8 @@
   },
   "lxcom": {
    "file": "scan1.c",
-   "orig": "0x1a96",
-   "size_orig": 148,
+   "orig": "0x22cc",
+   "size_orig": 192,
    "status": "exact",
    "deviations": [
     {
@@ -247,13 +253,9 @@
   },
   "yylex": {
    "file": "scan1.c",
-   "orig": "0x1b2a",
-   "size_orig": 2026,
-   "note": "The long jp of the old cas (OLDCC.md D17): gone with a test cas.",
+   "orig": "0x238c",
+   "size_orig": 2640,
    "status": "exact",
-   "symptoms": [
-    "S-JUMP-FORM"
-   ],
    "deviations": [
     {
      "verdict": "wega",
@@ -263,8 +265,8 @@
   },
   "lxres": {
    "file": "scan1.c",
-   "orig": "0x2314",
-   "size_orig": 308,
+   "orig": "0x2ddc",
+   "size_orig": 366,
    "status": "exact",
    "deviations": [
     {
@@ -275,8 +277,8 @@
   },
   "defid": {
    "file": "pftn1.c",
-   "orig": "0x2448",
-   "size_orig": 1946,
+   "orig": "0x2f4a",
+   "size_orig": 2406,
    "status": "exact",
    "deviations": [
     {
@@ -284,35 +286,21 @@
      "reason": "as the others; the tables of the symbol"
     }
    ],
-   "note": "k, cname and oname are not used (a guess): they stand in the base, whose own compare loop is a strcmp here; with them and memp in the block the frame is that of the original."
+   "note": "k is not used (a guess): it stands in the base; with it, memp and cname in the block the frame is that of the original.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "psave": {
    "file": "pftn1.c",
-   "orig": "0x2be2",
-   "size_orig": 44,
+   "orig": "0x38b0",
+   "size_orig": 62,
    "status": "exact"
-  },
-  "psavel": {
-   "file": "pftn1.c",
-   "orig": "0x2c0e",
-   "size_orig": 54,
-   "note": "Odd form: *(long *)(ip = &paramstk[paramno]) = l; ip is not used again (the original saves r14 and leaves it unused).",
-   "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
-    }
-   ]
   },
   "ftnend": {
    "file": "pftn1.c",
-   "orig": "0x2c44",
-   "size_orig": 366,
+   "orig": "0x38ee",
+   "size_orig": 522,
    "status": "exact",
    "deviations": [
     {
@@ -323,8 +311,8 @@
   },
   "argalloc": {
    "file": "pftn1.c",
-   "orig": "0x2db2",
-   "size_orig": 330,
+   "orig": "0x3af8",
+   "size_orig": 384,
    "status": "exact",
    "deviations": [
     {
@@ -335,8 +323,8 @@
   },
   "dclargs": {
    "file": "pftn1.c",
-   "orig": "0x2efc",
-   "size_orig": 584,
+   "orig": "0x3c78",
+   "size_orig": 886,
    "status": "exact",
    "deviations": [
     {
@@ -347,8 +335,8 @@
   },
   "setreg": {
    "file": "pftn1.c",
-   "orig": "0x3144",
-   "size_orig": 166,
+   "orig": "0x3fee",
+   "size_orig": 214,
    "status": "exact",
    "deviations": [
     {
@@ -359,8 +347,8 @@
   },
   "initpreg": {
    "file": "pftn1.c",
-   "orig": "0x31ea",
-   "size_orig": 32,
+   "orig": "0x40c4",
+   "size_orig": 38,
    "status": "exact",
    "deviations": [
     {
@@ -371,8 +359,8 @@
   },
   "getpreg": {
    "file": "pftn1.c",
-   "orig": "0x320a",
-   "size_orig": 202,
+   "orig": "0x40ea",
+   "size_orig": 240,
    "status": "exact",
    "deviations": [
     {
@@ -383,8 +371,8 @@
   },
   "rstruct": {
    "file": "pftn1.c",
-   "orig": "0x32d4",
-   "size_orig": 172,
+   "orig": "0x41da",
+   "size_orig": 272,
    "status": "exact",
    "deviations": [
     {
@@ -395,8 +383,8 @@
   },
   "moedef": {
    "file": "pftn1.c",
-   "orig": "0x3380",
-   "size_orig": 60,
+   "orig": "0x42ea",
+   "size_orig": 88,
    "status": "exact",
    "deviations": [
     {
@@ -407,8 +395,8 @@
   },
   "bstruct": {
    "file": "pftn1.c",
-   "orig": "0x33bc",
-   "size_orig": 202,
+   "orig": "0x4342",
+   "size_orig": 252,
    "status": "exact",
    "deviations": [
     {
@@ -419,31 +407,35 @@
   },
   "dclstruct": {
    "file": "pftn1.c",
-   "orig": "0x3486",
-   "size_orig": 600,
+   "orig": "0x443e",
+   "size_orig": 736,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "int i stands between the register variables and high, low: these are spilled and take their frame places in the order of the declarations.",
+   "symptoms": [
+    "S-FRAME-ORDER"
    ]
   },
   "yyerror": {
    "file": "pftn1.c",
-   "orig": "0x36de",
+   "orig": "0x471e",
    "size_orig": 18,
    "status": "exact"
   },
   "yyaccpt": {
    "file": "pftn1.c",
-   "orig": "0x36f0",
+   "orig": "0x4730",
    "size_orig": 4,
    "status": "exact"
   },
   "ftnarg": {
    "file": "pftn1.c",
-   "orig": "0x36f4",
+   "orig": "0x4734",
    "size_orig": 56,
    "status": "exact",
    "deviations": [
@@ -455,8 +447,8 @@
   },
   "talign": {
    "file": "pftn1.c",
-   "orig": "0x372c",
-   "size_orig": 170,
+   "orig": "0x476c",
+   "size_orig": 198,
    "status": "exact",
    "deviations": [
     {
@@ -467,8 +459,8 @@
   },
   "tsize": {
    "file": "pftn1.c",
-   "orig": "0x37d6",
-   "size_orig": 164,
+   "orig": "0x4832",
+   "size_orig": 196,
    "status": "exact",
    "deviations": [
     {
@@ -479,8 +471,8 @@
   },
   "inforce": {
    "file": "pftn1.c",
-   "orig": "0x387a",
-   "size_orig": 188,
+   "orig": "0x48f6",
+   "size_orig": 222,
    "status": "exact",
    "deviations": [
     {
@@ -491,8 +483,8 @@
   },
   "vfdalign": {
    "file": "pftn1.c",
-   "orig": "0x3936",
-   "size_orig": 68,
+   "orig": "0x49d4",
+   "size_orig": 74,
    "status": "exact",
    "deviations": [
     {
@@ -503,32 +495,25 @@
   },
   "argdebug": {
    "file": "pftn1.c",
-   "orig": "0x397a",
-   "size_orig": 10,
-   "note": "Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess.",
+   "orig": "0x4a1e",
+   "size_orig": 22,
    "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "Name and purpose assumed (every argument of a call passes through it). The unused register a is a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "buildtree": {
    "file": "trees1.c",
-   "orig": "0x3984",
-   "size_orig": 2450,
-   "note": "Odd form: case QUEST: { int a1, a2, a3; ... } gives the temporary at 0x12. Unused words at the function level and in the STREF block; these names are guesses.",
+   "orig": "0x4a34",
+   "size_orig": 3020,
    "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE",
-    "S-FRAME-TEMP",
-    "S-SWITCH",
-    "S-ODD-FORM"
-   ],
    "deviations": [
     {
      "verdict": "wega",
@@ -541,30 +526,39 @@
      "bytes": "the place of the temporary",
      "group": "G-FRAME-OTHER"
     }
+   ],
+   "note": "Odd form: case QUEST: { int a1, a2, a3; ... }, the three words are not used; the names are guesses.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
    ]
   },
   "strargs": {
    "file": "trees1.c",
-   "orig": "0x4316",
-   "size_orig": 112,
+   "orig": "0x5600",
+   "size_orig": 142,
    "status": "exact"
   },
   "chkstr": {
    "file": "trees1.c",
-   "orig": "0x4386",
-   "size_orig": 148,
+   "orig": "0x568e",
+   "size_orig": 166,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "kk is declared before k. The test against DIMTABSZ comes after dimtab[k] has been read (issue #593).",
+   "symptoms": [
+    "S-FRAME-ORDER"
    ]
   },
   "chkpun": {
    "file": "trees1.c",
-   "orig": "0x441a",
-   "size_orig": 470,
+   "orig": "0x5734",
+   "size_orig": 558,
    "status": "exact",
    "deviations": [
     {
@@ -575,8 +569,8 @@
   },
   "stref": {
    "file": "trees1.c",
-   "orig": "0x45f0",
-   "size_orig": 362,
+   "orig": "0x5962",
+   "size_orig": 426,
    "status": "exact",
    "deviations": [
     {
@@ -587,8 +581,8 @@
   },
   "notlval": {
    "file": "trees1.c",
-   "orig": "0x475a",
-   "size_orig": 72,
+   "orig": "0x5b0c",
+   "size_orig": 90,
    "status": "exact",
    "deviations": [
     {
@@ -599,20 +593,20 @@
   },
   "bcon": {
    "file": "trees1.c",
-   "orig": "0x47a2",
-   "size_orig": 54,
+   "orig": "0x5b66",
+   "size_orig": 80,
    "status": "exact"
   },
   "bpsize": {
    "file": "trees1.c",
-   "orig": "0x47d8",
-   "size_orig": 40,
+   "orig": "0x5bb6",
+   "size_orig": 52,
    "status": "exact"
   },
   "psize": {
    "file": "trees1.c",
-   "orig": "0x4800",
-   "size_orig": 80,
+   "orig": "0x5bea",
+   "size_orig": 94,
    "status": "exact",
    "deviations": [
     {
@@ -623,8 +617,8 @@
   },
   "convert": {
    "file": "trees1.c",
-   "orig": "0x4850",
-   "size_orig": 140,
+   "orig": "0x5c48",
+   "size_orig": 176,
    "status": "exact",
    "deviations": [
     {
@@ -635,20 +629,20 @@
   },
   "econvert": {
    "file": "trees1.c",
-   "orig": "0x48dc",
-   "size_orig": 166,
+   "orig": "0x5cf8",
+   "size_orig": 186,
    "status": "exact"
   },
   "pconvert": {
    "file": "trees1.c",
-   "orig": "0x4982",
-   "size_orig": 90,
+   "orig": "0x5db2",
+   "size_orig": 104,
    "status": "exact"
   },
   "oconvert": {
    "file": "trees1.c",
-   "orig": "0x49dc",
-   "size_orig": 188,
+   "orig": "0x5e1a",
+   "size_orig": 246,
    "status": "exact",
    "deviations": [
     {
@@ -659,8 +653,8 @@
   },
   "ptmatch": {
    "file": "trees1.c",
-   "orig": "0x4a98",
-   "size_orig": 302,
+   "orig": "0x5f10",
+   "size_orig": 374,
    "status": "exact",
    "deviations": [
     {
@@ -671,8 +665,8 @@
   },
   "tymatch": {
    "file": "trees1.c",
-   "orig": "0x4bc6",
-   "size_orig": 450,
+   "orig": "0x6086",
+   "size_orig": 562,
    "status": "exact",
    "deviations": [
     {
@@ -680,12 +674,15 @@
      "reason": "as the others"
     }
    ],
-   "note": "p1 is not used: it stands in Plexus, whose code with it is not here."
+   "note": "The unused local int cv is a guess (a frame word of the original).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "makety": {
    "file": "trees1.c",
-   "orig": "0x4d88",
-   "size_orig": 292,
+   "orig": "0x62b8",
+   "size_orig": 352,
    "status": "exact",
    "deviations": [
     {
@@ -696,8 +693,8 @@
   },
   "block": {
    "file": "trees1.c",
-   "orig": "0x4eac",
-   "size_orig": 82,
+   "orig": "0x6418",
+   "size_orig": 104,
    "status": "exact",
    "deviations": [
     {
@@ -708,8 +705,8 @@
   },
   "lcons": {
    "file": "trees1.c",
-   "orig": "0x4efe",
-   "size_orig": 56,
+   "orig": "0x6480",
+   "size_orig": 70,
    "status": "exact",
    "deviations": [
     {
@@ -720,8 +717,8 @@
   },
   "icons": {
    "file": "trees1.c",
-   "orig": "0x4f36",
-   "size_orig": 74,
+   "orig": "0x64c6",
+   "size_orig": 96,
    "status": "exact",
    "deviations": [
     {
@@ -732,24 +729,24 @@
   },
   "opact": {
    "file": "trees1.c",
-   "orig": "0x4f80",
-   "size_orig": 552,
-   "note": "PLUS falls through into SUBSR, no break.",
+   "orig": "0x6526",
+   "size_orig": 614,
    "status": "exact",
-   "symptoms": [
-    "S-SWITCH"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "PLUS falls through into SUBSR, no break.",
+   "symptoms": [
+    "S-SWITCH"
    ]
   },
   "moditype": {
    "file": "trees1.c",
-   "orig": "0x51a8",
-   "size_orig": 58,
+   "orig": "0x678c",
+   "size_orig": 60,
    "status": "exact",
    "deviations": [
     {
@@ -760,8 +757,8 @@
   },
   "doszof": {
    "file": "trees1.c",
-   "orig": "0x51e2",
-   "size_orig": 82,
+   "orig": "0x67c8",
+   "size_orig": 96,
    "status": "exact",
    "deviations": [
     {
@@ -772,8 +769,8 @@
   },
   "prtdcon": {
    "file": "trees1.c",
-   "orig": "0x5234",
-   "size_orig": 174,
+   "orig": "0x6828",
+   "size_orig": 222,
    "status": "exact",
    "deviations": [
     {
@@ -784,8 +781,8 @@
   },
   "ecomp": {
    "file": "trees1.c",
-   "orig": "0x52e2",
-   "size_orig": 72,
+   "orig": "0x6906",
+   "size_orig": 100,
    "status": "exact",
    "deviations": [
     {
@@ -796,8 +793,8 @@
   },
   "prtree": {
    "file": "trees1.c",
-   "orig": "0x532a",
-   "size_orig": 458,
+   "orig": "0x696a",
+   "size_orig": 560,
    "status": "exact",
    "deviations": [
     {
@@ -808,24 +805,24 @@
   },
   "argregs": {
    "file": "trees1.c",
-   "orig": "0x54f4",
-   "size_orig": 214,
-   "note": "break in the cases 1 and 4, return( 0 ) behind the switch.",
+   "orig": "0x6b9a",
+   "size_orig": 254,
    "status": "exact",
-   "symptoms": [
-    "S-SWITCH"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "Each case returns by itself, no common return behind the switch.",
+   "symptoms": [
+    "S-SWITCH"
    ]
   },
   "tempnode": {
    "file": "trees1.c",
-   "orig": "0x55ca",
-   "size_orig": 86,
+   "orig": "0x6c98",
+   "size_orig": 110,
    "status": "exact",
    "deviations": [
     {
@@ -835,9 +832,9 @@
    ]
   },
   "fortarg": {
-   "file": "optim1.c",
-   "orig": "0x5620",
-   "size_orig": 78,
+   "file": "optim.2.5",
+   "orig": "0x6d06",
+   "size_orig": 92,
    "status": "exact",
    "deviations": [
     {
@@ -847,41 +844,43 @@
    ]
   },
   "optim": {
-   "file": "optim1.c",
-   "orig": "0x566e",
-   "size_orig": 1628,
-   "note": "Odd form: the MINUS loop as a goto loop with its test inside the if (no switch of popt needed, OLD_D20L removed); the constant folding a while with a goto into its body; the joined and folded trees are tested again.",
+   "file": "optim.2.5",
+   "orig": "0x6d62",
+   "size_orig": 1852,
    "status": "exact",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-POPT-MOVE",
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM",
-    "S-COMP-SWITCH"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "rmconv, differences of sums, pointers kept, division by a power of two, two constants compared; the MINUS loop: ODD_FORMS.md, \"Step 2\""
     }
+   ],
+   "note": "One variable of the function, t1, in two places instead of one local per block (the define b, only for cparse); the MINUS loop is a goto loop with its test inside the if, the constant folding a while with a goto into its body.",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-LOOP-LAYOUT",
+    "S-ODD-FORM"
    ]
   },
   "conval": {
-   "file": "optim1.c",
-   "orig": "0x5cca",
-   "size_orig": 672,
+   "file": "optim.2.5",
+   "orig": "0x749e",
+   "size_orig": 810,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "nncon for the test of rval, the segmented pointer"
     }
+   ],
+   "note": "The sum of a pointer without a name is p->tn.lval + (unsigned)val in cparse, the other way round in codgen.",
+   "symptoms": [
+    "S-EXPR-ORDER"
    ]
   },
   "treeeq": {
-   "file": "optim1.c",
-   "orig": "0x5f6a",
-   "size_orig": 118,
+   "file": "optim.2.5",
+   "orig": "0x77c8",
+   "size_orig": 142,
    "status": "exact",
    "deviations": [
     {
@@ -891,9 +890,9 @@
    ]
   },
   "rmconv": {
-   "file": "optim1.c",
-   "orig": "0x5fe0",
-   "size_orig": 294,
+   "file": "optim.2.5",
+   "orig": "0x7856",
+   "size_orig": 344,
    "status": "exact",
    "deviations": [
     {
@@ -903,9 +902,9 @@
    ]
   },
   "notflt": {
-   "file": "optim1.c",
-   "orig": "0x6106",
-   "size_orig": 34,
+   "file": "optim.2.5",
+   "orig": "0x79ae",
+   "size_orig": 38,
    "status": "exact",
    "deviations": [
     {
@@ -916,8 +915,8 @@
   },
   "main": {
    "file": "code1.c",
-   "orig": "0x6128",
-   "size_orig": 248,
+   "orig": "0x79d4",
+   "size_orig": 262,
    "status": "exact",
    "deviations": [
     {
@@ -928,8 +927,8 @@
   },
   "openfiles": {
    "file": "code1.c",
-   "orig": "0x6220",
-   "size_orig": 376,
+   "orig": "0x7ada",
+   "size_orig": 676,
    "status": "exact",
    "deviations": [
     {
@@ -940,8 +939,8 @@
   },
   "fnfile": {
    "file": "code1.c",
-   "orig": "0x6398",
-   "size_orig": 106,
+   "orig": "0x7d7e",
+   "size_orig": 132,
    "status": "exact",
    "deviations": [
     {
@@ -952,8 +951,8 @@
   },
   "fltlab": {
    "file": "code1.c",
-   "orig": "0x6402",
-   "size_orig": 210,
+   "orig": "0x7e02",
+   "size_orig": 262,
    "status": "exact",
    "deviations": [
     {
@@ -964,8 +963,8 @@
   },
   "fhashv": {
    "file": "code1.c",
-   "orig": "0x64d4",
-   "size_orig": 62,
+   "orig": "0x7f08",
+   "size_orig": 88,
    "status": "exact",
    "deviations": [
     {
@@ -976,20 +975,24 @@
   },
   "newsect": {
    "file": "code1.c",
-   "orig": "0x6512",
-   "size_orig": 284,
+   "orig": "0x7f60",
+   "size_orig": 342,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "if/else for k, not ?:.",
+   "symptoms": [
+    "S-IF-LAYOUT"
    ]
   },
   "sectfull": {
    "file": "code1.c",
-   "orig": "0x662e",
-   "size_orig": 36,
+   "orig": "0x80b6",
+   "size_orig": 42,
    "status": "exact",
    "deviations": [
     {
@@ -1000,8 +1003,8 @@
   },
   "sectadd": {
    "file": "code1.c",
-   "orig": "0x6652",
-   "size_orig": 56,
+   "orig": "0x80e0",
+   "size_orig": 60,
    "status": "exact",
    "deviations": [
     {
@@ -1012,8 +1015,8 @@
   },
   "bstart": {
    "file": "code1.c",
-   "orig": "0x668a",
-   "size_orig": 162,
+   "orig": "0x811c",
+   "size_orig": 204,
    "status": "exact",
    "deviations": [
     {
@@ -1024,8 +1027,8 @@
   },
   "bend": {
    "file": "code1.c",
-   "orig": "0x672c",
-   "size_orig": 100,
+   "orig": "0x81e8",
+   "size_orig": 120,
    "status": "exact",
    "deviations": [
     {
@@ -1036,8 +1039,8 @@
   },
   "defalign": {
    "file": "code1.c",
-   "orig": "0x6790",
-   "size_orig": 96,
+   "orig": "0x8260",
+   "size_orig": 114,
    "status": "exact",
    "deviations": [
     {
@@ -1048,8 +1051,8 @@
   },
   "getlab": {
    "file": "code1.c",
-   "orig": "0x67f0",
-   "size_orig": 10,
+   "orig": "0x82d2",
+   "size_orig": 30,
    "status": "exact",
    "deviations": [
     {
@@ -1060,8 +1063,8 @@
   },
   "locctr": {
    "file": "code1.c",
-   "orig": "0x67fa",
-   "size_orig": 104,
+   "orig": "0x82f0",
+   "size_orig": 136,
    "status": "exact",
    "deviations": [
     {
@@ -1072,8 +1075,8 @@
   },
   "deflab": {
    "file": "code1.c",
-   "orig": "0x6862",
-   "size_orig": 30,
+   "orig": "0x8378",
+   "size_orig": 40,
    "status": "exact",
    "deviations": [
     {
@@ -1082,26 +1085,34 @@
     }
    ]
   },
+  "bsscode": {
+   "file": "code1.c",
+   "orig": "0x83a0",
+   "size_orig": 348,
+   "status": "exact",
+   "note": "The name is a guess (new in ZEUS 3.21: the static without a value goes to the .bss).",
+   "symptoms": []
+  },
   "efcode": {
    "file": "code1.c",
-   "orig": "0x6880",
-   "size_orig": 182,
-   "note": "An unused long behind size (4 frame bytes of the original); the name is a guess.",
+   "orig": "0x84fc",
+   "size_orig": 230,
    "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "An unused long behind size (4 frame bytes of the original); the name is a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "bfcode": {
    "file": "code1.c",
-   "orig": "0x6936",
-   "size_orig": 456,
+   "orig": "0x85e2",
+   "size_orig": 566,
    "status": "exact",
    "deviations": [
     {
@@ -1112,8 +1123,8 @@
   },
   "bccode": {
    "file": "code1.c",
-   "orig": "0x6afe",
-   "size_orig": 62,
+   "orig": "0x8818",
+   "size_orig": 82,
    "status": "exact",
    "deviations": [
     {
@@ -1124,8 +1135,8 @@
   },
   "bfend": {
    "file": "code1.c",
-   "orig": "0x6b3c",
-   "size_orig": 14,
+   "orig": "0x886a",
+   "size_orig": 20,
    "status": "exact",
    "deviations": [
     {
@@ -1136,8 +1147,8 @@
   },
   "defnam": {
    "file": "code1.c",
-   "orig": "0x6b4a",
-   "size_orig": 104,
+   "orig": "0x887e",
+   "size_orig": 136,
    "status": "exact",
    "deviations": [
     {
@@ -1148,8 +1159,8 @@
   },
   "zecode": {
    "file": "code1.c",
-   "orig": "0x6bb2",
-   "size_orig": 90,
+   "orig": "0x8906",
+   "size_orig": 106,
    "status": "exact",
    "deviations": [
     {
@@ -1160,14 +1171,14 @@
   },
   "fldal": {
    "file": "code1.c",
-   "orig": "0x6c0c",
-   "size_orig": 22,
+   "orig": "0x8970",
+   "size_orig": 26,
    "status": "exact"
   },
   "lineid": {
    "file": "code1.c",
-   "orig": "0x6c22",
-   "size_orig": 84,
+   "orig": "0x898a",
+   "size_orig": 116,
    "status": "exact",
    "deviations": [
     {
@@ -1178,38 +1189,48 @@
   },
   "genswitch": {
    "file": "code1.c",
-   "orig": "0x6c76",
-   "size_orig": 1118,
+   "orig": "0x89fe",
+   "size_orig": 1392,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "n = n+1; the nodes are locals of each block, not of the function.",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-EXPR-ORDER"
    ]
   },
   "cast": {
    "file": "local1.c",
-   "orig": "0x70d4",
-   "size_orig": 72,
+   "orig": "0x8f6e",
+   "size_orig": 98,
    "status": "exact"
   },
   "clocal": {
    "file": "local1.c",
-   "orig": "0x711c",
-   "size_orig": 1270,
+   "orig": "0x8fd0",
+   "size_orig": 1636,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the PCC as Zilog made it: pointers into the symbol table in place of its index, long sizes, registers for the arguments, the segments (SEG), PLZ output; casts against the warnings"
     }
+   ],
+   "note": "The label retype in PCONV, SCONV goes to it; the return of the else arm stands in its own { }, which gives the frame of the original. j and k are not used (a guess).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-TEMP"
    ]
   },
   "cisreg": {
    "file": "local1.c",
-   "orig": "0x7612",
-   "size_orig": 78,
+   "orig": "0x9634",
+   "size_orig": 98,
    "status": "exact",
    "deviations": [
     {
@@ -1220,8 +1241,8 @@
   },
   "offcon": {
    "file": "local1.c",
-   "orig": "0x7660",
-   "size_orig": 52,
+   "orig": "0x9696",
+   "size_orig": 64,
    "status": "exact",
    "deviations": [
     {
@@ -1232,8 +1253,8 @@
   },
   "incode": {
    "file": "local1.c",
-   "orig": "0x7694",
-   "size_orig": 160,
+   "orig": "0x96d6",
+   "size_orig": 198,
    "status": "exact",
    "deviations": [
     {
@@ -1244,8 +1265,8 @@
   },
   "fincode": {
    "file": "local1.c",
-   "orig": "0x7734",
-   "size_orig": 112,
+   "orig": "0x979c",
+   "size_orig": 142,
    "status": "exact",
    "deviations": [
     {
@@ -1256,8 +1277,8 @@
   },
   "cinit": {
    "file": "local1.c",
-   "orig": "0x77a4",
-   "size_orig": 248,
+   "orig": "0x982a",
+   "size_orig": 308,
    "status": "exact",
    "deviations": [
     {
@@ -1268,8 +1289,8 @@
   },
   "cprint": {
    "file": "local1.c",
-   "orig": "0x789c",
-   "size_orig": 336,
+   "orig": "0x995e",
+   "size_orig": 436,
    "status": "exact",
    "deviations": [
     {
@@ -1280,8 +1301,8 @@
   },
   "vfdzero": {
    "file": "local1.c",
-   "orig": "0x79ec",
-   "size_orig": 134,
+   "orig": "0x9b12",
+   "size_orig": 176,
    "status": "exact",
    "deviations": [
     {
@@ -1292,8 +1313,8 @@
   },
   "exname": {
    "file": "local1.c",
-   "orig": "0x7a72",
-   "size_orig": 134,
+   "orig": "0x9bc2",
+   "size_orig": 180,
    "status": "exact",
    "deviations": [
     {
@@ -1304,20 +1325,20 @@
   },
   "ctype": {
    "file": "local1.c",
-   "orig": "0x7af8",
+   "orig": "0x9c76",
    "size_orig": 66,
    "status": "exact"
   },
   "noinit": {
    "file": "local1.c",
-   "orig": "0x7b3a",
-   "size_orig": 4,
+   "orig": "0x9cb8",
+   "size_orig": 8,
    "status": "exact"
   },
   "commdec": {
    "file": "local1.c",
-   "orig": "0x7b3e",
-   "size_orig": 98,
+   "orig": "0x9cc0",
+   "size_orig": 126,
    "status": "exact",
    "deviations": [
     {
@@ -1328,14 +1349,14 @@
   },
   "isitfloat": {
    "file": "local1.c",
-   "orig": "0x7ba0",
-   "size_orig": 30,
+   "orig": "0x9d3e",
+   "size_orig": 28,
    "status": "exact"
   },
   "ecode": {
    "file": "local1.c",
-   "orig": "0x7bbe",
-   "size_orig": 138,
+   "orig": "0x9d5a",
+   "size_orig": 168,
    "status": "exact",
    "deviations": [
     {
@@ -1344,22 +1365,10 @@
     }
    ]
   },
-  "syserr": {
-   "file": "comm1.c",
-   "orig": "0x7c48",
-   "size_orig": 36,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
   "uerror": {
-   "file": "comm1.c",
-   "orig": "0x7c6c",
-   "size_orig": 62,
+   "file": "common.2.5",
+   "orig": "0x9e02",
+   "size_orig": 80,
    "status": "exact",
    "deviations": [
     {
@@ -1368,10 +1377,18 @@
     }
    ]
   },
+  "uerror2": {
+   "file": "common.2.5",
+   "orig": "0x9e52",
+   "size_orig": 80,
+   "status": "exact",
+   "note": "A second copy of uerror; the name is a guess.",
+   "symptoms": []
+  },
   "cerror": {
-   "file": "comm1.c",
-   "orig": "0x7caa",
-   "size_orig": 128,
+   "file": "common.2.5",
+   "orig": "0x9ea2",
+   "size_orig": 164,
    "status": "exact",
    "deviations": [
     {
@@ -1380,10 +1397,18 @@
     }
    ]
   },
+  "cerror2": {
+   "file": "common.2.5",
+   "orig": "0x9f46",
+   "size_orig": 168,
+   "status": "exact",
+   "note": "A second copy of cerror, not called; the name is a guess.",
+   "symptoms": []
+  },
   "werror": {
-   "file": "comm1.c",
-   "orig": "0x7d2a",
-   "size_orig": 62,
+   "file": "common.2.5",
+   "orig": "0x9fee",
+   "size_orig": 78,
    "status": "exact",
    "deviations": [
     {
@@ -1392,10 +1417,18 @@
     }
    ]
   },
+  "werror2": {
+   "file": "common.2.5",
+   "orig": "0xa03c",
+   "size_orig": 82,
+   "status": "exact",
+   "note": "A second copy of werror; the name is a guess.",
+   "symptoms": []
+  },
   "tinit": {
-   "file": "comm1.c",
-   "orig": "0x7d68",
-   "size_orig": 40,
+   "file": "common.2.5",
+   "orig": "0xa08e",
+   "size_orig": 54,
    "status": "exact",
    "deviations": [
     {
@@ -1405,10 +1438,9 @@
    ]
   },
   "talloc": {
-   "file": "comm1.c",
-   "orig": "0x7d90",
-   "size_orig": 84,
-   "note": "An unused third local NODE *r (the frame word at 4 of the original).",
+   "file": "common.2.5",
+   "orig": "0xa0c4",
+   "size_orig": 96,
    "status": "exact",
    "deviations": [
     {
@@ -1418,9 +1450,9 @@
    ]
   },
   "tcheck": {
-   "file": "comm1.c",
-   "orig": "0x7de4",
-   "size_orig": 58,
+   "file": "common.2.5",
+   "orig": "0xa124",
+   "size_orig": 70,
    "status": "exact",
    "deviations": [
     {
@@ -1430,39 +1462,39 @@
    ]
   },
   "tfree": {
-   "file": "comm1.c",
-   "orig": "0x7e1e",
+   "file": "common.2.5",
+   "orig": "0xa16a",
    "size_orig": 28,
    "status": "exact"
   },
   "tfree1": {
-   "file": "comm1.c",
-   "orig": "0x7e3a",
-   "size_orig": 28,
+   "file": "common.2.5",
+   "orig": "0xa186",
+   "size_orig": 32,
    "status": "exact"
   },
   "fwalk": {
-   "file": "comm1.c",
-   "orig": "0x7e56",
-   "size_orig": 120,
+   "file": "common.2.5",
+   "orig": "0xa1a6",
+   "size_orig": 168,
    "status": "exact"
   },
   "walkf": {
-   "file": "comm1.c",
-   "orig": "0x7ece",
-   "size_orig": 88,
+   "file": "common.2.5",
+   "orig": "0xa24e",
+   "size_orig": 96,
    "status": "exact"
   },
   "mkdope": {
-   "file": "comm1.c",
-   "orig": "0x7f26",
-   "size_orig": 52,
+   "file": "common.2.5",
+   "orig": "0xa2ae",
+   "size_orig": 76,
    "status": "exact"
   },
   "bsize": {
-   "file": "comm1.c",
-   "orig": "0x7f5a",
-   "size_orig": 76,
+   "file": "common.2.5",
+   "orig": "0xa2fa",
+   "size_orig": 84,
    "status": "exact",
    "deviations": [
     {
@@ -1472,9 +1504,9 @@
    ]
   },
   "szty": {
-   "file": "comm1.c",
-   "orig": "0x7fa6",
-   "size_orig": 52,
+   "file": "common.2.5",
+   "orig": "0xa34e",
+   "size_orig": 54,
    "status": "exact",
    "deviations": [
     {
@@ -1484,9 +1516,9 @@
    ]
   },
   "argsize": {
-   "file": "comm1.c",
-   "orig": "0x7fda",
-   "size_orig": 90,
+   "file": "common.2.5",
+   "orig": "0xa384",
+   "size_orig": 108,
    "status": "exact",
    "deviations": [
     {
@@ -1496,9 +1528,9 @@
    ]
   },
   "where": {
-   "file": "comm1.c",
-   "orig": "0x8034",
-   "size_orig": 30,
+   "file": "common.2.5",
+   "orig": "0xa3f0",
+   "size_orig": 44,
    "status": "exact",
    "deviations": [
     {
@@ -1508,9 +1540,9 @@
    ]
   },
   "tbytes": {
-   "file": "comm1.c",
-   "orig": "0x8052",
-   "size_orig": 52,
+   "file": "common.2.5",
+   "orig": "0xa41c",
+   "size_orig": 54,
    "status": "exact",
    "deviations": [
     {
@@ -1520,9 +1552,9 @@
    ]
   },
   "dexit": {
-   "file": "comm1.c",
-   "orig": "0x8086",
-   "size_orig": 26,
+   "file": "common.2.5",
+   "orig": "0xa452",
+   "size_orig": 22,
    "status": "exact",
    "deviations": [
     {
@@ -1532,9 +1564,9 @@
    ]
   },
   "branch": {
-   "file": "comm1.c",
-   "orig": "0x80a0",
-   "size_orig": 30,
+   "file": "common.2.5",
+   "orig": "0xa468",
+   "size_orig": 40,
    "status": "exact",
    "deviations": [
     {
@@ -1544,14 +1576,10 @@
    ]
   },
   "ncopy": {
-   "file": "comm1.c",
-   "orig": "0x80be",
-   "size_orig": 34,
-   "note": "An unused register i (the original saves r12).",
+   "file": "common.2.5",
+   "orig": "0xa490",
+   "size_orig": 36,
    "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ],
    "deviations": [
     {
      "verdict": "wega",
@@ -1560,22 +1588,25 @@
    ]
   },
   "tcopy": {
-   "file": "comm1.c",
-   "orig": "0x80e0",
-   "size_orig": 88,
-   "note": "A register r = p->rval as in Plexus, unused afterwards (the original saves r12, r13, r14).",
+   "file": "common.2.5",
+   "orig": "0xa4b4",
+   "size_orig": 106,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "rbusy with the name and the offset of the value; none in gopt"
     }
+   ],
+   "note": "A register r = p->rval, used by PASS3 only.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "ispow2": {
-   "file": "comm1.c",
-   "orig": "0x8138",
-   "size_orig": 78,
+   "file": "common.2.5",
+   "orig": "0xa51e",
+   "size_orig": 76,
    "status": "exact",
    "deviations": [
     {
@@ -1585,9 +1616,9 @@
    ]
   },
   "nncon": {
-   "file": "comm1.c",
-   "orig": "0x8186",
-   "size_orig": 34,
+   "file": "common.2.5",
+   "orig": "0xa56a",
+   "size_orig": 28,
    "status": "exact",
    "deviations": [
     {
@@ -1596,34 +1627,10 @@
     }
    ]
   },
-  "getmem": {
-   "file": "comm1.c",
-   "orig": "0x81a8",
-   "size_orig": 124,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "resetmem": {
-   "file": "vinit1.c",
-   "orig": "0x8224",
-   "size_orig": 34,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
   "beginit": {
    "file": "vinit1.c",
-   "orig": "0x8246",
-   "size_orig": 248,
+   "orig": "0xa586",
+   "size_orig": 318,
    "status": "exact",
    "deviations": [
     {
@@ -1634,8 +1641,8 @@
   },
   "instk": {
    "file": "vinit1.c",
-   "orig": "0x833e",
-   "size_orig": 454,
+   "orig": "0xa6c4",
+   "size_orig": 526,
    "status": "exact",
    "deviations": [
     {
@@ -1646,8 +1653,8 @@
   },
   "getstr": {
    "file": "vinit1.c",
-   "orig": "0x8504",
-   "size_orig": 260,
+   "orig": "0xa8d2",
+   "size_orig": 312,
    "status": "exact",
    "deviations": [
     {
@@ -1658,14 +1665,24 @@
   },
   "putbyte": {
    "file": "vinit1.c",
-   "orig": "0x8608",
-   "size_orig": 44,
+   "orig": "0xaa0a",
+   "size_orig": 56,
    "status": "exact"
+  },
+  "getword": {
+   "file": "vinit1.c",
+   "orig": "0xaa42",
+   "size_orig": 100,
+   "status": "exact",
+   "note": "The name is a guess (new in ZEUS 3.21: reads the file of the strings). wordbuf is a static without a value.",
+   "symptoms": [
+    "S-DATA-STRINGS"
+   ]
   },
   "putstrs": {
    "file": "vinit1.c",
-   "orig": "0x8634",
-   "size_orig": 224,
+   "orig": "0xaaa6",
+   "size_orig": 440,
    "status": "exact",
    "deviations": [
     {
@@ -1676,8 +1693,8 @@
   },
   "endinit": {
    "file": "vinit1.c",
-   "orig": "0x8714",
-   "size_orig": 378,
+   "orig": "0xac5e",
+   "size_orig": 440,
    "status": "exact",
    "deviations": [
     {
@@ -1688,8 +1705,8 @@
   },
   "doinit": {
    "file": "vinit1.c",
-   "orig": "0x888e",
-   "size_orig": 452,
+   "orig": "0xae16",
+   "size_orig": 538,
    "status": "exact",
    "deviations": [
     {
@@ -1700,8 +1717,8 @@
   },
   "gotscal": {
    "file": "vinit1.c",
-   "orig": "0x8a52",
-   "size_orig": 302,
+   "orig": "0xb030",
+   "size_orig": 320,
    "status": "exact",
    "deviations": [
     {
@@ -1712,14 +1729,14 @@
   },
   "ilbrace": {
    "file": "vinit1.c",
-   "orig": "0x8b80",
-   "size_orig": 112,
+   "orig": "0xb170",
+   "size_orig": 138,
    "status": "exact"
   },
   "irbrace": {
    "file": "vinit1.c",
-   "orig": "0x8bf0",
-   "size_orig": 52,
+   "orig": "0xb1fa",
+   "size_orig": 74,
    "status": "exact",
    "deviations": [
     {
@@ -1730,7 +1747,7 @@
   },
   "hash": {
    "file": "sym1.c",
-   "orig": "0x8c24",
+   "orig": "0xb244",
    "size_orig": 62,
    "status": "exact",
    "deviations": [
@@ -1742,8 +1759,8 @@
   },
   "upoff": {
    "file": "sym1.c",
-   "orig": "0x8c62",
-   "size_orig": 80,
+   "orig": "0xb282",
+   "size_orig": 98,
    "status": "exact",
    "deviations": [
     {
@@ -1754,15 +1771,9 @@
   },
   "oalloc": {
    "file": "sym1.c",
-   "orig": "0x8cb2",
-   "size_orig": 288,
-   "note": "The body of the first two tests written twice (popt merges it).",
+   "orig": "0xb2e4",
+   "size_orig": 330,
    "status": "exact",
-   "symptoms": [
-    "S-POPT-MOVE",
-    "S-IF-LAYOUT",
-    "S-COMP-SWITCH"
-   ],
    "deviations": [
     {
      "verdict": "wega",
@@ -1772,8 +1783,8 @@
   },
   "falloc": {
    "file": "sym1.c",
-   "orig": "0x8dd2",
-   "size_orig": 444,
+   "orig": "0xb42e",
+   "size_orig": 512,
    "status": "exact",
    "deviations": [
     {
@@ -1784,26 +1795,30 @@
   },
   "nidcl": {
    "file": "sym1.c",
-   "orig": "0x8f8e",
-   "size_orig": 278,
+   "orig": "0xb62e",
+   "size_orig": 326,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the two messages about the size of an automatic array; commflag is global"
     }
+   ],
+   "note": "Two ifs, STATIC in front of EXTDEF.",
+   "symptoms": [
+    "S-IF-LAYOUT"
    ]
   },
   "types": {
    "file": "sym1.c",
-   "orig": "0x90a4",
-   "size_orig": 270,
+   "orig": "0xb774",
+   "size_orig": 310,
    "status": "exact"
   },
   "tymerge": {
    "file": "sym1.c",
-   "orig": "0x91b2",
-   "size_orig": 232,
+   "orig": "0xb8aa",
+   "size_orig": 254,
    "status": "exact",
    "deviations": [
     {
@@ -1814,24 +1829,24 @@
   },
   "tyreduce": {
    "file": "sym1.c",
-   "orig": "0x929a",
-   "size_orig": 156,
-   "note": "The dimension through a long local (4 frame bytes of the original); the name off is a guess.",
+   "orig": "0xb9a8",
+   "size_orig": 166,
    "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "dstash takes a long: the dimension extended without its sign first (five shorter spellings give other code, 2026-12-17)"
     }
+   ],
+   "note": "The dimension through a long local; the name off is a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "fixtype": {
    "file": "sym1.c",
-   "orig": "0x9336",
-   "size_orig": 346,
+   "orig": "0xba4e",
+   "size_orig": 380,
    "status": "exact",
    "deviations": [
     {
@@ -1842,8 +1857,8 @@
   },
   "uclass": {
    "file": "sym1.c",
-   "orig": "0x9490",
-   "size_orig": 38,
+   "orig": "0xbbca",
+   "size_orig": 42,
    "status": "exact",
    "deviations": [
     {
@@ -1854,8 +1869,8 @@
   },
   "fixclass": {
    "file": "sym1.c",
-   "orig": "0x94b6",
-   "size_orig": 308,
+   "orig": "0xbbf4",
+   "size_orig": 366,
    "status": "exact",
    "deviations": [
     {
@@ -1866,8 +1881,8 @@
   },
   "regfree": {
    "file": "sym1.c",
-   "orig": "0x95ea",
-   "size_orig": 78,
+   "orig": "0xbd62",
+   "size_orig": 90,
    "status": "exact",
    "deviations": [
     {
@@ -1878,24 +1893,25 @@
   },
   "lookup": {
    "file": "sym1.c",
-   "orig": "0x9638",
-   "size_orig": 506,
-   "note": "One unused int between i and n (a frame word of the original); the name j is a guess.",
+   "orig": "0xbdbc",
+   "size_orig": 664,
    "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ],
    "deviations": [
     {
      "verdict": "wega",
      "reason": "not in the base"
     }
+   ],
+   "note": "The spilled registers prev and next are declared behind the ints; the int j is not used, its name is a guess.",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-FRAME-SIZE"
    ]
   },
   "copysym": {
    "file": "sym1.c",
-   "orig": "0x9832",
-   "size_orig": 376,
+   "orig": "0xc054",
+   "size_orig": 496,
    "status": "exact",
    "deviations": [
     {
@@ -1906,8 +1922,8 @@
   },
   "hide": {
    "file": "sym1.c",
-   "orig": "0x99aa",
-   "size_orig": 258,
+   "orig": "0xc244",
+   "size_orig": 362,
    "status": "exact",
    "deviations": [
     {
@@ -1918,8 +1934,8 @@
   },
   "unhide": {
    "file": "sym1.c",
-   "orig": "0x9aac",
-   "size_orig": 110,
+   "orig": "0xc3ae",
+   "size_orig": 146,
    "status": "exact",
    "deviations": [
     {
@@ -1930,8 +1946,8 @@
   },
   "refid": {
    "file": "sym1.c",
-   "orig": "0x9b1a",
-   "size_orig": 284,
+   "orig": "0xc440",
+   "size_orig": 342,
    "status": "exact",
    "deviations": [
     {
@@ -1942,8 +1958,8 @@
   },
   "clearst": {
    "file": "sym1.c",
-   "orig": "0x9c36",
-   "size_orig": 238,
+   "orig": "0xc596",
+   "size_orig": 248,
    "status": "exact",
    "deviations": [
     {
@@ -1954,8 +1970,8 @@
   },
   "sinit": {
    "file": "sym1.c",
-   "orig": "0x9d24",
-   "size_orig": 56,
+   "orig": "0xc68e",
+   "size_orig": 78,
    "status": "exact",
    "deviations": [
     {
@@ -1966,8 +1982,8 @@
   },
   "sheader": {
    "file": "sym1.c",
-   "orig": "0x9d5c",
-   "size_orig": 44,
+   "orig": "0xc6dc",
+   "size_orig": 60,
    "status": "exact",
    "deviations": [
     {
@@ -1978,8 +1994,8 @@
   },
   "putrefsyms": {
    "file": "sym1.c",
-   "orig": "0x9d88",
-   "size_orig": 42,
+   "orig": "0xc718",
+   "size_orig": 50,
    "status": "exact",
    "deviations": [
     {
@@ -1990,20 +2006,25 @@
   },
   "putsym": {
    "file": "sym1.c",
-   "orig": "0x9db2",
-   "size_orig": 418,
+   "orig": "0xc74a",
+   "size_orig": 594,
    "status": "exact",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "not in the base"
     }
+   ],
+   "note": "For a tag without members the original jumps over the else: x.s_tag stays undefined (issue #154).",
+   "symptoms": [
+    "S-IF-LAYOUT",
+    "S-QUIRK"
    ]
   },
   "putnames": {
    "file": "sym1.c",
-   "orig": "0x9f54",
-   "size_orig": 124,
+   "orig": "0xc99c",
+   "size_orig": 158,
    "status": "exact",
    "deviations": [
     {
@@ -2014,8 +2035,8 @@
   },
   "puttags": {
    "file": "sym1.c",
-   "orig": "0x9fd0",
-   "size_orig": 38,
+   "orig": "0xca3a",
+   "size_orig": 52,
    "status": "exact",
    "deviations": [
     {
@@ -2026,8 +2047,8 @@
   },
   "putrefs": {
    "file": "sym1.c",
-   "orig": "0x9ff6",
-   "size_orig": 40,
+   "orig": "0xca6e",
+   "size_orig": 54,
    "status": "exact",
    "deviations": [
     {
@@ -2037,16 +2058,14 @@
    ]
   },
   "sputc": {
-   "file": "sym1.c",
-   "orig": "0xa01e",
-   "size_orig": 54,
-   "status": "exact"
-  },
-  "aobeg": {
-   "file": "sym1.c",
-   "orig": "0xa054",
-   "size_orig": 2,
-   "status": "exact"
+   "file": "sym2.c",
+   "orig": "0xcaa4",
+   "size_orig": 62,
+   "status": "exact",
+   "note": "Own module (the name sym2.c is a guess): putnames reaches sputc by a long call.",
+   "symptoms": [
+    "S-JUMP-FORM"
+   ]
   },
   "(cgram1.y)": {
    "file": "cgram1.y",

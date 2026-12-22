@@ -93,8 +93,8 @@ the caller: the modes of the files are not in the keys of the store.
                       a quirk of the original that the sources fix under -DSHIPPED (an issue of ZEUS-WEGA with the label
                       fixed-in-shipped): the candidates are compared with the original's result in which OLD is replaced by NEW
                       (in the output of the steps, or in the file PATH afterwards; escapes as in output is), or the bytes
-                      FROM .. TO-1 of the file are 0; file PATH '' 'NEW': a file the original did not write (it stops
-                      before, e.g. a crash the fix removes) with the contents NEW, mode 644; the same for every case:
+                      FROM .. TO-1 of the file are 0; file PATH '' 'NEW': a file the original did not write, or left empty
+                      (it stops before, e.g. a crash the fix removes), with the contents NEW, mode 644 (an empty one: its own); the same for every case:
                       fixed(name, data) of corpus.py (a file afterwards as the fixed program writes it)
 A host candidate that always has its fixes, while the build of src/ is the original byte for byte: host_keep(dir) of
 corpus.py gives what is needed of the original's files afterwards (kept with its result), and host_fixed(case, orig, host,
@@ -1278,7 +1278,10 @@ def fixed_result(cfg, case, res, rd):
     create = {}	# file PATH '' 'NEW': written into rd for the listing, removed afterwards
     for f in case['fixed']:
         if f[0] == 'file' and f[2] == '':
-            if os.path.lexists(os.path.join(rd, f[1])) or f[1] in create:
+            p = os.path.join(rd, f[1])
+            if os.path.isfile(p) and not os.path.getsize(p) and f[1] not in files:	# there, but empty
+                files[f[1]] = [lambda d, new=_esc(f[3]).encode('latin-1'): new]
+            elif os.path.lexists(p) or f[1] in create:
                 stale.append(' '.join(f))
             else:
                 create[f[1]] = _esc(f[3]).encode('latin-1')

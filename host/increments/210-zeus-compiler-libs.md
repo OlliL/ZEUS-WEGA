@@ -130,9 +130,9 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    cparse and scparse are ZEUS's, byte-identical (2026-12-22): one source, scparse with -DSEG; segmented programs by sccvz (WEGA's
    scodgen gives the same program) and sldvw -X -i -z -Mt0 -Md1 -Mb1, libc slibc-v15 (slibc-v14 with doprnt 0_4: WEGA's doprnt.c with
    base and val set to 0, by sccvl without -O). codgen and scodgen stay identical with the changed common.2.5 and optim.2.5.
-   To do for them: the host port (host/cc/cparse, host/cc/mip), the corpora against ZEUS (compare/cparse, scparse; ZEUS in cchain and
-   scchain), findings.json, SYMPTOMS.md (source forms: the place of a static without value, the order of the locals, a block
-   around a return, if/else for ?:), CHANGELOG, the quirks as issues (s_tag of a tag without members in putsym).
+   Their corpora run against ZEUS (shipped build: 1136 of 1136 both, 2026-12-22), findings.json, SYMPTOMS.md and CHANGELOG are
+   up to date; new issues #593, #594 (cparse), #591, #592 (awk, error: fixed under SHIPPED). To do: the host port
+   (host/cc/cparse, host/cc/mip), then ZEUS in the corpora of cchain and scchain.
    Full checkall c211full (2026-12-22): all but five corpora pass: cparse, scparse (still WEGA's passes), vls (unstable under
    load), awk x-re-bad (issue #591) and error empty (issue #592), both undefined in the original and other in the shipped
    build since it has ZEUS's libc.

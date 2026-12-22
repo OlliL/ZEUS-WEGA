@@ -16,6 +16,9 @@ One entry per release, seen from the release before it. Each program in short fo
 - **popt**, **spopt**: no byte shift by 8 is rewritten in front of a jump; a call through a register (`@rN`) counts as a use of it; spopt writes the entries of a switch table as `.addr` (WEGA 3.1: `.long`).
 - **codgen**, **scodgen**: Fortran functions with several entries (`-F`, the command `N` of the intermediate file); structures of up to 4 bytes are taken from registers at the entry of a function; 119 formal parameters (WEGA 3.1: 10); the ascii table of the symbols holds 6500 bytes (4500); a file name as argument is an error; after a fatal error the exit status is 3 (64).
 - **scodgen**: every operand of the stack frame is relative to `_stkseg`.
+- **cparse**, **scparse**: segmented programs; string constants wait in a file (`NAME.T`, unlinked at once), not in memory; the buffer of one holds 800 bytes (WEGA 3.1: 512); 175 parameters and members on the stack (150), 150 break and continue labels (100), 950 entries of the dimension table (1000); option `-f` with the name of the source.
+- **cparse**, **scparse**: a static variable without a value goes to the `.bss`; WEGA 3.1 wrote zeros into the data.
+- **cparse**, **scparse**: HUP, INT and TERM are not caught any more; a file that cannot be made is a compiler error ("can't access intermediate file").
 
 ### Fixed Bugs
 
@@ -23,6 +26,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **include** `segio.h`: complete again; WEGA 3.1's ended in the middle of a comment after `CREAT`.
 - **cpp**: the hexadecimal digits a to f (A to F) in `#if` have the values 10 to 15; WEGA 3.1 took 0 to 5.
 - **codgen**, **scodgen**: the exit code of a function gets all its values (#190); no test of an operator class against an operator while a tree is read (#189).
+- **cparse**, **scparse**: `typedef void NAME;` and `->` behind an array of structures are accepted; an octal constant whose digits exceed 16 bits is a long also when its value is cut back to them; the .S file has no members for a structure used but never defined (#154, #178; its tag is undefined now); no right operand is read for `!` (#153).
 - **popt**, **spopt**: a location name of more than 19 characters no longer overwrites the counters of `-d` (#78).
 
 ## WEGA 3.1 (2026-12-22)

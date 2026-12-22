@@ -688,10 +688,10 @@ dclstruct( oparam ){
 	/* paramstack contains:
 		paramstack[ oparam ] = previous instruct
 		paramstack[ oparam+1 ] = previous class
-		paramstk[ oparam+2, oparam+3 ] = previous strucoff (a long)
-		paramstk[ oparam+4 ] = structure name
+		paramstk[ oparam+2 ] = previous strucoff
+		paramstk[ oparam+3 ] = structure name
 
-		paramstk[ oparam+5, ... ]  = member entries
+		paramstk[ oparam+4, ... ]  = member entries
 
 		*/
 
