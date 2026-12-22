@@ -7,6 +7,8 @@
 #   2. make install PREFIX=CHECK_TMP/install: every file there against the file of the same name in WEGA with cmp (the
 #      Makefiles strip as the originals are stripped); every file host/COVERAGE.md has as exact or partial must be there
 #      (host/tools/covcheck.py; a file not listed yet is no error); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
+#      the ZEUS build (make install VARIANT=zeus) against the root of ZEUS 3.21 (ZEUS_ROOT, host/tools/zeuscmp.py): every file
+#      byte-identical or in host/OPEN_ZEUS (kept by hand; one in it that is identical now fails);
 #   3. the corpora of compare/CORPORA (host/tools/corpus.sh, side by side; host/recon/corpusrun.py: the prepared inputs and the
 #      results are kept in the store .corpus of the working tree, by keys of their contents), every candidate: the WEGA program
 #      built by make shipped (the shipped cc, scc and libc; the byte-identical builds are proven by 2) and the host build;
@@ -251,6 +253,27 @@ else
 fi
 echo "open, not counted:$o"
 stamp '2 cmp of the install root with WEGA'
+
+# ZEUS 3.21 (increment 207): the ZEUS build (src/common and src/zeus, make install VARIANT=zeus) against the root of ZEUS, the
+# files not yet byte-identical in host/OPEN_ZEUS (kept by hand). The objects of src/common are those of the build above: no
+# source of src/common differs by system yet (#ifdef WEGA/ZEUS); the first that does needs a build of each system.
+# The comparison of the WEGA build above stays until ZEUS's own sources come in (210, owner 2026-12-22)
+IZ=$T/install.zeus
+rm -rf $IZ
+mkdir -p $IZ
+if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install VARIANT=zeus VDEF=-DZEUS PREFIX=$IZ MAKEARGS="$J") > $T/install.zeus.log 2>&1; then
+	ZR=`sh $HERE/wegaroot.sh zeus` || ZR=
+	if [ -z "$ZR" ]; then
+		result 'ZEUS root' fail 'root of ZEUS (wegaroot.sh zeus)'
+	elif python3 $HERE/zeuscmp.py $IZ $ZR $T/tree/WEGA/host/OPEN_ZEUS > $T/zeuscmp.txt; then
+		result 'ZEUS 3.21' ok "`tail -1 $T/zeuscmp.txt | sed 's/^zeuscmp: //'`"
+	else
+		result 'ZEUS 3.21' fail "`grep -v '^zeuscmp:' $T/zeuscmp.txt | head -4 | tr '\n' ' '`(all: $T/zeuscmp.txt)"
+	fi
+else
+	result 'make install zeus' fail "see $T/install.zeus.log"
+fi
+stamp '2 cmp of the ZEUS build with ZEUS 3.21'
 
 # vc, the compiler of /bin/cas (old/OLDCC.md): every source of cas compiled by sccvc of OLDROOT and assembled by its old
 # cas, the functions against /bin/cas (the cas model of the vc matrix). Not a corpus; the /bin/cas of make above is built

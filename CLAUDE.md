@@ -86,6 +86,9 @@ image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mo
                                                   # A run that passed prunes the corpus store .corpus: what its
                                                   # corpora did not use goes (host/tools/corpus_prune.py)
     make -C host checkall-nocache WEGA=<WEGA_ROOT>   # the same, the corpora without their store (.corpus)
+                                                  # ZEUS 3.21 (increment 207): checkall also installs the ZEUS build (VARIANT=zeus) and
+                                                  # compares it with ZEUS_ROOT; what is not identical yet stands in host/OPEN_ZEUS
+                                                  # (kept by hand: take a file out when it is identical, checkall says so)
     host/tools/corpus.sh [--wega|--host] [PROG ...]   # the corpus of a program (compare/PROG/corpus.py, host/recon/corpusrun.py): the original against every candidate
     host/tools/coverage.py                            # host/COVERAGE.md: every file of the WEGA root, its source in src/, status (exact, partial, source, sys3, todo; checkall fails when an exact or partial file is not installed), compiler, libc (needs the install tree of checkall.sh -b)
 

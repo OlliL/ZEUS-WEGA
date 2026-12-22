@@ -10,7 +10,7 @@ the CPU: /dev/kmem gives ENXIO there), the physical memory from byte 1024. Every
 
 What it holds, made of the lines (the layouts of the structures from kernel_layout.json, measured by mklayout.py with
 the kernel's compiler; the addresses of the symbols from the name list):
-  kernel FILE         the name list (a guest path, default /wega): the symbols, and the initialized data of the kernel
+  kernel FILE         the name list (a guest path, default /wega; /zeus on the root of ZEUS): the symbols, and the initialized data of the kernel
                       (the data of its segment 1: _Nproc 70, _Ninode 200, _Nmount 20, _swplo 1, ... as /wega has them)
                       at the place of that segment: a quiet system's values, not invented
   segment N [base=CLICK] [limit=L] [attr=A]   the descriptor of kernel segment N; default: segment 1 at click 0,
@@ -111,7 +111,9 @@ class Machine:
         self.clock = clock
         self.dev = devnums()
         kern = [l for l in lines if l[0] == 'kernel']
-        self.kernel = kern[-1][1] if kern else '/wega'
+        # default: the kernel of the root (/wega, or /zeus on the root of ZEUS 3.21, increment 207; the layouts of the
+        # structures, kernel_layout.json, are those measured on WEGA's kernel)
+        self.kernel = kern[-1][1] if kern else ('/zeus' if os.path.exists(root + '/zeus') and not os.path.exists(root + '/wega') else '/wega')
         k = kernel_of(root + self.kernel, self.kernel)
         self.sym = k.sym
         self.mmu = bytearray(1024)

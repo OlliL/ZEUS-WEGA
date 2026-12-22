@@ -4,7 +4,8 @@ cases, compared. Usage: corpusrun.py [-c CANDIDATE[,CANDIDATE]] [-k] [-f FILTER]
 host/tools/corpus.sh). --show: only the original, every case printed (run in parallel, JOBS, printed in order) (steps with output and exit status, the files
 afterwards, the expectations that fail); no store, no candidate: for writing cases.
 
-A corpus is compare/NAME/corpus.py (NAME, ORIG, PROG, CANDIDATES, optional RC_UNDEFINED (the exit status is not compared:
+A corpus is compare/NAME/corpus.py (NAME, ORIG, PROG, CANDIDATES, optional SYSTEM ('wega', 'zeus': the root and environment
+of the original, increment 207), VERSION (the release the program is at, '3.1' until it is worked on), RC_UNDEFINED (the exit status is not compared:
 main of the original ends without exit), ROOT_FILES, ROOT_ENV, ALIASES, DEPENDS, HOST_ENV, TIMEOUT (seconds per step, default 600), ROOT_COPY (files of the tree a case may change: each case gets a copy in its layer, e.g.
 etc/mnttab), ROOT_WRITES (paths of the tree, a directory with a trailing /, that the program may write without a copy:
 every other write into the tree that the case did not put into the layer itself and that is a change at the end fails the
@@ -156,6 +157,11 @@ os.environ.setdefault('WEGA_ROOT', ROOT)
 ROOTLOG = '.z8k_rootlog'
 os.environ['Z8K_ROOTLOG'] = ROOTLOG
 RUNROOT = ROOT		# the tree the original and the WEGA programs of the steps run in (ROOT_ENV of the corpus, else ROOT)
+# the system of the corpus (SYSTEM of corpus.py, increment 207): 'wega' (default) runs on WEGA_ROOT, 'zeus' on ZEUS_ROOT with the TZ
+# of ZEUS's /etc/profile in every step (the libc of ZEUS 3.21 needs it: /bin/date ends with a memory fault without TZ); env: of a
+# case wins. VERSION of corpus.py: the release the program is at ('3.1' until it is worked on, increment 200)
+SYSTEMS = {'wega': (paths.WEGA_ROOT, {}), 'zeus': (paths.ZEUS_ROOT, {'TZ': 'PST8PDT'})}
+SYSENV = {}
 
 _SHA = {}
 
@@ -1135,6 +1141,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             e = dict(env)
             he = getattr(cfg, 'HOST_ENV', {})
             e.update(he(ROOT) if callable(he) else he)
+            e.update(SYSENV)		# the environment of the system (SYSTEM)
             e.update(senv)		# the env: of the case over HOST_ENV
             args = [os.path.join(progdir, argv[0])] + argv[1:]
         else:
@@ -1145,7 +1152,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             else:
                 prog = '/bin/' + argv[0]
             args = [EMU]
-            for k, v in senv.items():
+            for k, v in dict(SYSENV, **senv).items():
                 args += ['-e', '%s=%s' % (k, v)]
             shell = script_shell(prog, rd, overlay)
             if shell:	# a shell script: the shell runs it as execvp() does when exec fails (# first: csh), $0 the name
@@ -1639,7 +1646,12 @@ def main():
             print('%s: %s (%s) not built' % (cfg.NAME, path, c))
             return 1
         cands[c] = path
-    global RUNROOT
+    global RUNROOT, SYSENV
+    system = getattr(cfg, 'SYSTEM', 'wega')
+    if system not in SYSTEMS:
+        print('%s: SYSTEM %r is not one of %s' % (cfg.NAME, system, ', '.join(SYSTEMS)))
+        return 1
+    RUNROOT, SYSENV = SYSTEMS[system]
     if getattr(cfg, 'ROOT_ENV', None):
         RUNROOT = os.environ.get(cfg.ROOT_ENV)
         if not RUNROOT or not os.path.isdir(RUNROOT):
@@ -1649,6 +1661,8 @@ def main():
     base = [fstate(os.path.join(RUNROOT, cfg.ORIG)), sha1file(EMU), runner_key(), corpus_key(os.path.abspath(cfg.__file__))]
     base += [f + ' ' + (sha1tree(os.path.join(RUNROOT, f)) if os.path.exists(os.path.join(RUNROOT, f)) else 'missing')
              for f in getattr(cfg, 'ROOT_FILES', [])]
+    if system != 'wega':
+        base.append('system %s %s' % (system, sorted(SYSENV.items())))	# (not for wega: the keys of the store stay)
     work = os.path.join(WORK, cfg.NAME)
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)

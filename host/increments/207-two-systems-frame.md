@@ -42,8 +42,28 @@ programs of `tmp/wega31_root` run as the reference, the old compilers run on tha
    as WEGA's); the defaults of 15 Python scripts (paths.WEGA_ROOT, paths.ZEUS_ROOT), the five scripts of recon/regslots and the
    Makefiles of host, host/cas, host/ld (WEGA from paths.sh) take the roots from paths.sh; only comments name them.
 2. [ ] z8k-emu with the binaries of ZEUS (a set of programs of each kind: nonsegmented, segmented, the compiler passes).
-3. [ ] The corpora: `system:`, `VERSION`, the overview.
-4. [ ] checkall against ZEUS, the WEGA build with its corpora; the coverage of ZEUS. The safeguard of the files not yet byte-identical (today the variable `OPEN` of
+   2026-12-22, measured (z8k-emu -r tmp/zeus321_root): ls, sh, cc and scc of ZEUS (cpp, cparse, codgen, popt, cas, ld, sld of ZEUS)
+   compile and link a program, nonsegmented and segmented; it runs. Found: (a) /bin/date of ZEUS (05/29/84, the libc of 1984) ends
+   with a memory fault without TZ in the environment (a strlen-like loop at 0x1a78 reads beyond its segment, at 0x4544); with TZ set
+   (EST5EDT, GMT0, MEZ-1) it prints the date. ZEUS's /etc/rc and /etc/profile set TZ=PST8PDT (WEGA's MEZ-1MES): the ZEUS runs set TZ
+   (Claude, zur Prüfung: TZ=PST8PDT, as ZEUS's /etc/profile). The cause in the libc is not analysed yet (210, libc). (b) uname: the
+   emulator answers with the utsname of the WEGA kernel (P8000 WEGA 3.2 " 3.1 4/5"); the kernel /zeus holds "SYS 8000", "ZEUS",
+   "SYS III", "3.21" at 10 bytes from each other, not as one utsname of 4 x 9 bytes: what ZEUS's uname gives is not known without its
+   source or a run on the machine; the emulator stays as it is until then (250, the kernel).
+3. [x] The corpora: `system:`, `VERSION`, the overview.
+   Done 2026-12-22 (Claude, zur Prüfung): `SYSTEM` of corpus.py ('wega' default, 'zeus': the original runs on ZEUS_ROOT, every step
+   with TZ=PST8PDT as ZEUS's /etc/profile; env: of a case wins; the store keys of a corpus of ZEUS name the system, those of WEGA stay)
+   in place of a field system: per case (a corpus is one program of one system); `VERSION` of corpus.py ('3.1' when it is missing);
+   `host/tools/versions.py` writes `host/VERSIONS.md` (333 corpora: wega 3.1). mkmachine.py takes /zeus as the kernel of the ZEUS
+   root (the layouts of kernel_layout.json are WEGA's: a program that reads the kernel's structures, ps, needs them measured for
+   ZEUS, 250). Tried: the corpus of date as SYSTEM 'zeus' (--show): ZEUS's date runs, "PST" in its output.
+4. [ ] checkall against ZEUS, the WEGA build with its corpora; the coverage of ZEUS.
+   2026-12-22: `src/zeus` (cmd, uts, etc, man, head: empty Makefiles, the frame of `make VARIANT=zeus`); checkall installs the ZEUS
+   build (`make install VARIANT=zeus VDEF=-DZEUS`, the objects of src/common from the build of WEGA: no source of src/common has an
+   `#ifdef WEGA/ZEUS` yet, the first one needs a build of each system) and compares it with ZEUS_ROOT by `host/tools/zeuscmp.py`;
+   `host/OPEN_ZEUS` written once (1950 paths: 84 of 1992 files of ZEUS are byte-identical already, 42 files the build installs that
+   ZEUS has not). The byte comparison of the WEGA build stays until 210 (Claude, zur Prüfung: as the release, owner's answer
+   2026-12-22). Open: the coverage of ZEUS. The safeguard of the files not yet byte-identical (today the variable `OPEN` of
    `checkall.sh`) becomes a file of its own per system, kept by hand, never fed from COVERAGE.md (owner 2026-12-22: COVERAGE.md is made
    from the tree of the check, hen and egg): a file in it is reported and not counted, one not in it must be identical, one in it that
    is identical now makes checkall fail until it is taken out. It is written once at the start (every file of `tmp/zeus321_root` that
@@ -51,6 +71,10 @@ programs of `tmp/wega31_root` run as the reference, the old compilers run on tha
 5. [ ] `host/HOWTO_reconstruct.md` written anew for ZEUS 3.21 (owner 2026-12-22): the rules of every reconstruction, for both
    systems (ZEUS leads: its strings; `#ifdef` only for content; the versions of `old/`; `system:` and `VERSION`; the phases and tools
    as they are then); what is only of WEGA 3.1 out of it.
+   Draft 2026-12-22 (Claude, zur Prüfung): the goal (ZEUS against ZEUS_ROOT, WEGA by its corpora), the rules (strings, #ifdef
+   only for content, places, the compilers: src/common on vw, src/wega on the system's; the start of a program of ZEUS; VERSION and
+   SYSTEM; CHANGELOG.md; the tools with WEGA=$ZEUS_ROOT), OPEN to host/OPEN_ZEUS; working rules, phase B and the evidence rules
+   as they were.
 
 ## Decisions
 

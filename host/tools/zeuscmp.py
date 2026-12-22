@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""zeuscmp.py: the install tree of the ZEUS build against the root of ZEUS 3.21 (increment 207), with the list of the files
+not yet byte-identical (host/OPEN_ZEUS, kept by hand: the safeguard, never made from COVERAGE.md).
+
+Usage: zeuscmp.py INSTALL ROOT [OPEN]       (OPEN default host/OPEN_ZEUS)
+       zeuscmp.py --write INSTALL ROOT [OPEN] writes OPEN once: every file that is not byte-identical (in both and other, in
+                                              one of them only), sorted; afterwards it is kept by hand and only shrinks
+
+Every file below INSTALL and below ROOT (not ROOT/tmp, no symbolic links) is either byte-identical or in OPEN. A file in OPEN
+that is byte-identical now fails ("identical now: take it out of OPEN"), as one that is not identical and not in OPEN.
+Prints one line per failure and a last line with the counts; exit status 0 when nothing failed.
+"""
+import filecmp
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OPEN = os.path.join(HERE, '..', 'OPEN_ZEUS')
+
+
+def files(root, skip_tmp):
+    out = set()
+    for d, dirs, names in os.walk(root):
+        if skip_tmp and os.path.abspath(d) == os.path.abspath(root):
+            dirs[:] = [x for x in dirs if x != 'tmp']
+        for n in names:
+            p = os.path.join(d, n)
+            if not os.path.islink(p):
+                out.add(os.path.relpath(p, root))
+    return out
+
+
+def read_open(path):
+    with open(path) as f:
+        return {l.strip() for l in f if l.strip() and not l.startswith('#')}
+
+
+def compare(inst, root):
+    a, z = files(inst, False), files(root, True)
+    same = {f for f in a & z if filecmp.cmp(os.path.join(inst, f), os.path.join(root, f), shallow=False)}
+    return a | z, same, a, z
+
+
+def main():
+    args = sys.argv[1:]
+    write = args and args[0] == '--write'
+    if write:
+        args = args[1:]
+    if len(args) not in (2, 3):
+        sys.exit(__doc__)
+    inst, root = args[0], args[1]
+    opath = args[2] if len(args) == 3 else OPEN
+    every, same, a, z = compare(inst, root)
+    if write:
+        with open(opath, 'w') as f:
+            f.write('# The files of ZEUS 3.21 (and of the ZEUS build) not yet byte-identical (increment 207): kept by hand, never made from\n'
+                    '# COVERAGE.md; checkall fails on a file in here that is identical now, and on one not in here that is not.\n'
+                    '# Written once by host/tools/zeuscmp.py --write; a path per line.\n')
+            for p in sorted(every - same):
+                f.write(p + '\n')
+        print('zeuscmp: %d paths written to %s' % (len(every - same), opath))
+        return 0
+    opn = read_open(opath)
+    bad = 0
+    for p in sorted(every):
+        if p in opn:
+            if p in same:
+                print('identical now: take it out of OPEN_ZEUS: %s' % p)
+                bad += 1
+        elif p not in same:
+            why = 'not in the ZEUS root' if p not in z else 'not built' if p not in a else 'differs'
+            print('%s: %s' % (why, p))
+            bad += 1
+    print('zeuscmp: %d identical with ZEUS 3.21, %d open, %d failed' % (len(same), len(opn & (every - same)), bad))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

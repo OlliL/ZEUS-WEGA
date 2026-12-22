@@ -1,11 +1,19 @@
-# HOWTO: reconstructing a WEGA binary
+# HOWTO: reconstructing a binary of ZEUS 3.21 (and WEGA)
 
-Goal: `make install` gives the original, `cmp` is the only proof (`checkall`). Bugs of the original are rebuilt and recorded as issues of github.com/OlliL/ZEUS-WEGA (`../CLAUDE.md`, Rules). Rules of the project: `../CLAUDE.md`. The plan: `increments/README.md` (the programs: increment 160 with its parts 167, 168, 169; PLZ: 170).
+(Draft for ZEUS 3.21, increment 207 step 5, 2026-12-22, Claude, zur Prüfung des Owners. The parts from the time of WEGA 3.1 are
+kept where they hold for both systems.)
+
+Goal: `make install` of the ZEUS build gives the original of ZEUS 3.21 (`ZEUS_ROOT`), `cmp` is the only proof (`checkall`: the
+ZEUS build against ZEUS_ROOT, the files not yet byte-identical in `host/OPEN_ZEUS`). WEGA is built from the same tree
+(`src/common` and `src/wega`) and checked by its corpora, no longer byte by byte (owner 2026-12-22; WEGA 3.1 byte-identical is the
+tag `v3.1-wega`). Bugs of the original are rebuilt and recorded as issues of github.com/OlliL/ZEUS-WEGA (`../CLAUDE.md`, Rules;
+the origin `zeus` for a bug only ZEUS has). Rules of the project: `../CLAUDE.md`. The plan: `increments/README.md` (ZEUS 3.21:
+increments 205 to 280; the work list `host/ZEUSPKG.md`, the stages of the owner).
 
 Phase A of a program is done in the running session, step by step, from `setup.py` to the commit. Phase B (an open
 block that needs the compiler) follows when phase A is through, for the open blocks of one or several programs with
 the same mechanism.
-Phase B is the final phase: it ends only with the program byte-identical. Leaving it in `OPEN` of checkall is never a
+Phase B is the final phase: it ends only with the program byte-identical. Leaving it in `host/OPEN_ZEUS` is never a
 result of phase B; when only a fitted mechanism (a switch, a compiler version of its own, a tool option) gives the bytes,
 it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findings.json` (owner 2026-12-12).
 
@@ -14,9 +22,24 @@ it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findi
 - ZEUS 3.21 leads (owner 2026-12-22): what the user does not see, the SCCS lines, the crt0 stamps and the copyright strings, is
   ZEUS's in every source, for both systems; there is no distinction between WEGA and ZEUS in them, no variable and no `#ifdef`.
   An `#ifdef` of the system only where the content differs: what a user sees (the name zeus or wega in an output, the
-  terminals of the P8000, ...) and function. WEGA 3.1 byte-identical is the tag `v3.1-wega`.
-
-(This file comes from the time of WEGA 3.1; it is written anew for ZEUS 3.21 in increment 207.)
+  terminals of the P8000, ...) and function (`#ifdef WEGA`, `#ifdef ZEUS`: VDEF of `src/Makefile`). The first source of
+  `src/common` with such an `#ifdef` needs a build of each system in checkall (today the ZEUS build installs the objects of the
+  WEGA build, increment 207).
+- The place of a package (178): `src/common` what both systems have (one package, never split; WEGA's own changes under
+  `#ifdef WEGA`), `src/zeus` what only ZEUS has, `src/wega` what only WEGA has. A package of ZEUS that WEGA developed itself:
+  ZEUS's copy in `src/zeus`, WEGA's in `src/wega` (`diff` shows WEGA's change).
+- The compilers: `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1 as an
+  old version, increment 205) or with an older version of `old/`; a package goes to the compiler of the system (ZEUS's, from 210)
+  where its ZEUS binary was built by it (measured: `host/recon/datemap.py $ZEUS_ROOT`, the crt0 stamps, the libc of 09/83, D12, D1).
+  `src/wega` builds with the compiler of the system, always. `make shipped` takes the shipped tools of the system.
+- The start of a program of ZEUS: the source of WEGA (a newer SCCS revision in ZEUS: WEGA's source is the starting point, its
+  history in git), else System III (`tmp/sys3`), Plexus (`tmp/plexus`), System V (`tmp/sysv`), the unix-history-archive.
+- A program is at version 3.21 when its corpus runs on ZEUS (`SYSTEM = 'zeus'`, `VERSION = '3.21'` in its corpus.py) and checkall
+  passes; `host/VERSIONS.md` (`host/tools/versions.py`) shows the state of all.
+- What a program of ZEUS changes against WEGA 3.1 in content and function goes into `CHANGELOG.md` (one short line per program,
+  "New Features" or "Fixed Bugs" with the issue, which is closed with it).
+- The tools take the root of WEGA by default (`WEGA_ROOT`, `WEGA`); for ZEUS they get `WEGA=$ZEUS_ROOT` (setup.py, libc.py,
+  datemap.py take the root as their argument or from WEGA) until they know the system themselves.
 
 ## Working rules (context economy)
 
@@ -52,8 +75,8 @@ kind of difference (probably one cause), each with its functions, what was tried
 of a pass (KDBG, poptrace) is phase B (owner 2026-11-23).
 Every program leaves phase A with three things, whether it is byte-identical or not (owner 2026-11-30): its corpus
 (step 4, with its line in `compare/CORPORA`: checkall runs only the corpora listed there), its Makefile target and its install (step 2: `make install` builds and installs it). One that is not
-byte-identical yet goes into `OPEN` of `host/tools/checkall.sh` (reported, not counted), so that checkall builds it and its
-corpus runs.
+byte-identical yet stays in `host/OPEN_ZEUS` (reported, not counted; kept by hand: a file comes out when it is identical, checkall
+says so), so that checkall builds it and its corpus runs.
 
 1. **Setup: `python3 host/recon/setup.py NAME [ORIG]`** (ORIG below the WEGA root, default `bin/NAME`; nonsegmented programs, E707 or E711; the library part includes a termlib linked before the libc).
    It does the mechanical start and prints a report (RESULT, SCCS, SOURCE, DATE, COMPILER, OWN_LIM, LIBC, FILES); an existing
@@ -125,10 +148,11 @@ corpus runs.
    The Makefile rules: an `install` target that strips when the original is stripped and sets the mode of the original (`ls -l` of the WEGA root: setmnt 700, clri 4750); `make install` of `src/common/cmd` must reach it (a directory: SUBDIRS, `shipped`). One file of `src/common/cmd` (the pattern: `dcheck`, `setmnt`) takes seven places of `src/common/cmd/Makefile`: SIMPLE, its rules (`NAME.o`, `NAME` with `crt0-NAME.o` and its LIBC), the two lists of the crt0 rules (`crt0-NAME.s`, `crt0-NAME.o`), the install line, the three `rm -f` lines of clean (`NAME.o`, `crt0-NAME.o`, `crt0-NAME.s`). The product goes into `src/common/cmd/.gitignore`, the one file for all of `src/common/cmd` (`/NAME`; a program of a subdirectory `/DIR/NAME`; no `.gitignore` of its own in a subdirectory; `*.o` and `crt0-*.s` are there already). A hard link or a 1:1 copy of another file (the same inode, or `cmp` equal) is no program of its own: `ln` (or `cp`) in the install target of the original. A rule that does not take `CFLAGS` carries `$(SHIP)` (`-DSHIPPED` in `make shipped`).
 3. **No source.** One C file per module, K&R, a draft per function from `odis.py`, compared by `fncheck.py DRAFT LO HI` (compiled with progcfg CC under `WEGA_ROOT`; for an old compiler: `CC = '/bin/ccv1'` and `WEGA_ROOT=$OLDROOT`). Names from messages, system calls, strings. The source carries no status; findings go to `findings.json` only.
 4. **Corpus**. The bytes do not prove a draft while it is open. The original and ours run under the emulator on the same cases; outputs, messages, exit codes and the files left behind are compared: `compare/NAME/corpus.py` and `compare/NAME/cases/` or the blocks of `compare/NAME/tests.txt` (`host/recon/casefile.py`; dc, rm, mv, tar, sum are patterns: every case with an expectation from the man page or the source) (the case format: head comment of `host/recon/corpusrun.py`; `--show` runs the original alone; the C sources as inputs: `host/recon/corpusc.py`; design: `host/increments/110-corpus-architecture.md`), run by `host/tools/corpus.sh NAME` (`CORPUS_BIN_WEGA=FILE`: a build outside the tree); a line in `compare/CORPORA`, placed by the TIME line of its run (the list is sorted by time), lets checkall run it. The case format, its special cases (files a program writes into the tree, daemons) and the troubleshooting: `compare/README.md`. Run it after each batch, and at the end of the program against the byte-identical build: `cmp` and the local corpus run are the proof of a program; `checkall` runs the corpus again on `make shipped` (the shipped cc, `-DSHIPPED`), so what it can still find is a defect of the shipped build (step 5). A quirk of the original that makes a case fail there (mostly a read of what the original leaves undefined: a null pointer, the frame, a buffer) is fixed in the source under `#ifdef SHIPPED`, recorded as an issue with the label `fixed-in-shipped`, and the case gets a `fixed:` line (or `fixed()` in corpus.py; the head comment of corpusrun.py); the cause first, per corpus.
-5. **Handoff or done.** `IDENTICAL`: the install target lets `checkall` compare it; no `make clean` before it: checkall copies the working tree with `git ls-files -co --exclude-standard`, so what `.gitignore` names (programs, `*.o`, `crt0-*.s`) stays out; only a file neither tracked nor ignored goes along (`git status` shows it); `make clean` in `src/common/cmd` also removes the `crt0.o` of the passes that the matrix needs. When `cmp` is equal: the functions of `findings.json` get their names (`f<entry>` -> the name: `nm -n` of the unstripped build, or `rename.py` where the sources must change too; the start-up code has status `crt0`) and status `exact`; `findings.py NAME` writes `FINDINGS.md`, which lists only the open and masked functions and the exact ones with a note (odd forms, guessed names, dead code, a kept bug); `findings.json` keeps every function. `host/COVERAGE.md` comes once at the end of the session (below): `WEGA=<WEGA_ROOT> CHECK_NAME=cov sh host/tools/checkall.sh -b` (build and install only, the install tree stays in /tmp/wega_check.cov/install), `INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py`. Not identical: the program in `OPEN` of `host/tools/checkall.sh`, the open functions and their clusters in `findings.json` (the compiler, what was tried), COVERAGE shows it `partial`. Either way: `cmp` and the local corpus run (`host/tools/corpus.sh NAME`) pass, report, commit. **checkall** (owner 2026-11-30, 2026-12-06, 2026-12-07): `checkall -b` (build, install, `cmp` of every file) only after every 3 or 4 programs and after a change of an existing libc, not after each program; the corpus of each new or changed program is run by hand against its byte-identical build and against its shipped build (`make shipped` of its directory with the shiplayer, `CORPUS_BIN_WEGA=`; compare/README.md, troubleshooting). That is all a full run adds for these programs, so a full checkall (hours) runs only after agreement with the owner, also after a change of a compiler, a library, the emulator, the corpus runner or a shared tool. A program that changes no compiler, library, emulator or runner can only show a defect of its shipped build there (a quirk fixed under `#ifdef SHIPPED`, step 4). `host/COVERAGE.md` (coverage.py) and `host/LIBC_MEMBERS.md` (`libc.py table`) are made once at the end of the session, not after each program (owner 2026-12-07): the last `checkall.sh -b` of the session keeps its install tree for coverage.py, then one commit. After a change of a compiler the generated tables of the compiler come before the commit, made by
+5. **Handoff or done.** (ZEUS: the file out of `host/OPEN_ZEUS`, `VERSION = '3.21'` and `SYSTEM = 'zeus'` in its corpus.py,
+   `host/tools/versions.py`, its line in `CHANGELOG.md`.) `IDENTICAL`: the install target lets `checkall` compare it; no `make clean` before it: checkall copies the working tree with `git ls-files -co --exclude-standard`, so what `.gitignore` names (programs, `*.o`, `crt0-*.s`) stays out; only a file neither tracked nor ignored goes along (`git status` shows it); `make clean` in `src/common/cmd` also removes the `crt0.o` of the passes that the matrix needs. When `cmp` is equal: the functions of `findings.json` get their names (`f<entry>` -> the name: `nm -n` of the unstripped build, or `rename.py` where the sources must change too; the start-up code has status `crt0`) and status `exact`; `findings.py NAME` writes `FINDINGS.md`, which lists only the open and masked functions and the exact ones with a note (odd forms, guessed names, dead code, a kept bug); `findings.json` keeps every function. `host/COVERAGE.md` comes once at the end of the session (below): `WEGA=<WEGA_ROOT> CHECK_NAME=cov sh host/tools/checkall.sh -b` (build and install only, the install tree stays in /tmp/wega_check.cov/install), `INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py`. Not identical: the program in `host/OPEN_ZEUS`, the open functions and their clusters in `findings.json` (the compiler, what was tried), COVERAGE shows it `partial`. Either way: `cmp` and the local corpus run (`host/tools/corpus.sh NAME`) pass, report, commit. **checkall** (owner 2026-11-30, 2026-12-06, 2026-12-07): `checkall -b` (build, install, `cmp` of every file) only after every 3 or 4 programs and after a change of an existing libc, not after each program; the corpus of each new or changed program is run by hand against its byte-identical build and against its shipped build (`make shipped` of its directory with the shiplayer, `CORPUS_BIN_WEGA=`; compare/README.md, troubleshooting). That is all a full run adds for these programs, so a full checkall (hours) runs only after agreement with the owner, also after a change of a compiler, a library, the emulator, the corpus runner or a shared tool. A program that changes no compiler, library, emulator or runner can only show a defect of its shipped build there (a quirk fixed under `#ifdef SHIPPED`, step 4). `host/COVERAGE.md` (coverage.py) and `host/LIBC_MEMBERS.md` (`libc.py table`) are made once at the end of the session, not after each program (owner 2026-12-07): the last `checkall.sh -b` of the session keeps its install tree for coverage.py, then one commit. After a change of a compiler the generated tables of the compiler come before the commit, made by
       whoever made the change: `checkall.sh -b` (it is enough for that test), then `oldcc.sh matrix log`, `oldcc.sh matrix
       VERSION` and `matrix check` (compiler, Evidence rules); LIBC_MEMBERS.md and COVERAGE.md at the end of the session. `host/tools/checkall.sh` is not edited while a run goes (bash reads the script piece by piece: a later
-      line runs garbled); OPEN changes before the start or after the end.
+      line runs garbled); `host/OPEN_ZEUS` changes before the start or after the end.
 
 ### Forms that often decide
 
@@ -153,7 +177,7 @@ pattern is `src/common/lib/libl` (Makefile with build/nonseg and build/seg, `mka
 2. **Makefile** after `src/common/lib/libl/Makefile`: the compiler of the time (`Library.SC` dates the sources; `OLDCC.md`, section
    2), the members in the order of the archive; `install` to `lib` or `usr/lib`; `src/common/lib/Makefile` must reach it.
 3. **Members:** each member to EXACT as in phase A, step 2 (source forms, at most 6 attempts per member, a member that stays
-   open: `findings.json` of `compare/libX`, the archive in `OPEN` of checkall). A member without a source: note it.
+   open: `findings.json` of `compare/libX`, the archive in `host/OPEN_ZEUS`). A member without a source: note it.
 4. **Done:** the archive byte-identical (`cmp`), the two tables, `COVERAGE.md`, commit. A library has no corpus of its own:
    the programs that link it are its test.
 
