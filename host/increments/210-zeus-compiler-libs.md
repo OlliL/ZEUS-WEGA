@@ -57,6 +57,12 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    sys_errlist (dev_errlist as WEGA's; System V's errlst.c does not fit): byte-identical in libc.a and slibc.a. ctime of ZEUS (3516
    bytes, WEGA's 2940, System V's 2980 with ccvw) calls ftime as well (the zone without TZ: likely the memory fault of ZEUS's date
    without TZ under the emulator, 207); to be written from the binary.
+   syscon (new, the system call 67; libc.a and slibc.a): syscon.s written from the binaries, byte-identical; in the member
+   lists after sync.o, mpx.o out of both, chkseg.o out of slibc.a (as ZEUS). crypt of ZEUS (3732 bytes, WEGA's 6114) has no setkey
+   (encrypt and crypt only: a reduced version); none of System III, System V (pdp11, R4) fits: to be written from the binary.
+   dial (9272 bytes, new; ZEUS's strings: /usr/lib/uucp/L-devices, /usr/spool/uucp/LCK.., "write to acu", "%s: Semaphore failure"):
+   System V's port/gen/dial.c is near (it needs string.h, which WEGA and ZEUS lack): to be fitted. Still open of libc.a: ctime,
+   crypt, dial, Library.SC and the archive headers (arhdr.s) with ZEUS's members; of slibc.a also doprnt, malloc, sprofil.
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
