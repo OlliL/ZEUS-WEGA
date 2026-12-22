@@ -36,10 +36,18 @@ optim(p) register NODE *p; {
 	/* local optimizations, most of which are probably machine independent */
 
 	register o, ty;
+# ifdef PASS3
 	register NODE *a, *b;
+# else
+	register NODE *a;
+# endif
 	int i;
 	NODE *sp;
 	TWORD t;
+# ifndef PASS3
+	NODE *t1;	/* ZEUS 3.21: one variable of the function in both places below (the frame of cparse) */
+# define b t1
+# endif
 
 # ifndef PASS3
 	if( (t=BTYPE(p->in.type))==ENUMTY || t==MOETY ) econvert(p);
@@ -139,7 +147,7 @@ optim(p) register NODE *p; {
 			p->tn.lval = 0;
 			return( p );
 # else
-			p->tn.rval = NONAME;
+			p->sn.rsym = NONAME;
 			p->tn.lval = 0;
 			p = clocal( p );
 			break;
@@ -163,7 +171,11 @@ optim(p) register NODE *p; {
 		if( (o == MINUS || o == PLUS) && nncon(p->in.right) && RV(p) == 0 ) goto zapright;
 		/* make ops tower to the left, not the right */
 		if( RO(p) == o && !ISPTR(p->in.type) && !ISPTR(p->in.right->in.left->in.type) ){
+# ifdef PASS3
 			NODE *t1, *t2, *t3;
+# else
+			NODE *t2, *t3;
+# endif
 			t1 = p->in.left;
 			sp = p->in.right;
 			t2 = sp->in.left;
@@ -223,7 +235,7 @@ optim(p) register NODE *p; {
 			p->in.right->in.type = p->in.right->fn.csiz = INT;
 			RV(p) = i;
 			p->in.op = FREE;
-			p = buildtree( o, p->in.left, p->in.right );
+			p = buildtree( LS, p->in.left, p->in.right );
 			}
 
 		/* change +'s of negative consts back to - */
@@ -245,7 +257,11 @@ optim(p) register NODE *p; {
 		if( ISUNSIGNED(p->in.type) && nncon(a) && ispow2(a->tn.lval) > 0 ){
 			if( o == MOD || o == ASG MOD ){
 				p->in.op = (o == ASG MOD) ? ASG AND : AND;
-				a->tn.lval -= 1;
+				a->tn.lval--;
+# ifndef PASS3
+				if( p->in.left->in.type != p->in.type )
+					p->in.left = makety( p->in.left, p->in.type, p->fn.cdim, p->fn.csiz );
+# endif
 				a->in.type = p->in.left->in.type;
 				}
 			else {
@@ -298,6 +314,10 @@ optim(p) register NODE *p; {
 	return(p);
 	}
 
+# ifndef PASS3
+# undef b
+# endif
+
 conval( p, o, q ) register NODE *p, *q; {
 	/* apply the op o to the lval part of p; if binary, rhs is val */
 	int i, u;
@@ -320,7 +340,8 @@ conval( p, o, q ) register NODE *p, *q; {
 			if( p->in.sname ) p->tn.lval += val;	/* ZEUS 3.21: with a name the whole sum */
 			else p->tn.lval = ((unsigned)val + p->tn.lval) & 0x7f00ffffL;
 # else
-			p->tn.lval = ((val & 0x7f00ffffL) + p->tn.lval) & 0x7f00ffffL;
+			if( p->sn.rsym ) p->tn.lval += val;
+			else p->tn.lval = (p->tn.lval + (unsigned)val) & 0x7f00ffffL;
 # endif
 			}
 		else
@@ -332,7 +353,7 @@ conval( p, o, q ) register NODE *p, *q; {
 # ifdef PASS3
 				p->in.sname = q->in.sname ? q->in.sname : p->in.sname;
 # else
-				p->tn.rval = q->tn.rval;
+				p->sn.rsym = q->sn.rsym;
 # endif
 				}
 			}
@@ -343,9 +364,7 @@ conval( p, o, q ) register NODE *p, *q; {
 		else
 #endif
 		p->tn.lval -= val;
-# ifdef PASS3
 		if( p->in.type == UNSIGNED ) p->tn.lval &= 0xffffL;	/* ZEUS 3.21 */
-# endif
 		break;
 	case MUL:
 		p->tn.lval *= val;
@@ -369,11 +388,11 @@ conval( p, o, q ) register NODE *p, *q; {
 		break;
 	case LS:
 		i = val;
-		p->tn.lval = p->tn.lval << i;
+		p->tn.lval <<= i;
 		break;
 	case RS:
 		i = val;
-		p->tn.lval = p->tn.lval >> i;
+		p->tn.lval >>= i;
 		break;
 
 	case UNARY MINUS:
@@ -430,8 +449,10 @@ treeeq( p, q ) register NODE *p, *q; { /* are the trees p and q equal */
 	case LTYPE:
 # ifdef PASS3
 		if( o == NAME || o == ICON ) return( p->in.sname == q->in.sname && p->tn.lval == q->tn.lval );
-# endif
 		return( p->tn.lval == q->tn.lval && p->tn.rval == q->tn.rval );
+# else
+		return( p->tn.lval == q->tn.lval && p->sn.rsym == q->sn.rsym );
+# endif
 
 	case BITYPE:
 		if( !treeeq( p->in.right, q->in.right ) ) return( 0 );

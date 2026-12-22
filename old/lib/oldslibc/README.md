@@ -15,6 +15,7 @@ The version numbers are invented (`0_1`: sld, `0_2`: cas); the same bytes have t
 |---|---|---|
 | `slibc-v9.a` | sld (07/83) | printf 0_1, doprnt 0_1 (another revision than the shipped member) |
 | `slibc-v11.a` | cas | fseek rdwr printf doprnt filbuf flsbuf endopen findiop perror cnvt length malloc mktemp strcpy strncpy strlen (0_2), errlst 0_2 |
+| `slibc-v15.a` | cparse, scparse of ZEUS 3.21 (08/84) | doprnt 0_4 (`0_4.c` by sccvl without `-O`); the rest slibc-v14 |
 
 How the modules were found and cut: `host/recon/libc.py cut -s` (sld; the data of printf and doprnt:
 `host/recon/libc.py cut -d`), `host/recon/libc.py cut -s` (cas, text and data verified against `/bin/cas`); every other

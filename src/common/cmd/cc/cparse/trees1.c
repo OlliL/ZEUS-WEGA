@@ -109,7 +109,7 @@ buildtree( o, l, r ) register NODE *l, *r; {
 	register opty;
 	register struct symtab *sp;
 	NODE *lr, *ll;
-	int i;
+	struct symtab *i;
 	TWORD t;
 	int n;
 
@@ -274,10 +274,10 @@ buildtree( o, l, r ) register NODE *l, *r; {
 		case NAME:
 			sp = idname;
 			if( sp->stype == UNDEF ){
-				uerror( "%s undefined", &ntab[sp->sname] );
+				uerror2( "%s undefined", &ntab[sp->sname] );
 				/* make p look reasonable */
 				p->in.type = p->fn.cdim = p->fn.csiz = INT;
-				p->tn.rval = (int) idname;
+				p->sn.rsym = (long) idname;
 				p->tn.lval = 0;
 				defid( p, SNULL );
 				break;
@@ -286,10 +286,10 @@ buildtree( o, l, r ) register NODE *l, *r; {
 			p->fn.cdim = sp->dimoff;
 			p->fn.csiz = sp->sizoff;
 			p->tn.lval = 0;
-			p->tn.rval = (int) idname;
+			p->sn.rsym = (long) idname;
 			/* special case: MOETY is really an ICON... */
 			if( p->in.type == MOETY ){
-				p->tn.rval = NONAME;
+				p->sn.rsym = NONAME;
 				p->tn.lval = sp->offset;
 				p->fn.cdim = 0;
 				p->in.type = ENUMTY;
@@ -333,7 +333,7 @@ buildtree( o, l, r ) register NODE *l, *r; {
 			p->in.type = INCREF( p->in.right->in.type );
 #endif
 
-			sp = STP(i = r->tn.rval);
+			sp = i = STP(r->sn.rsym);
 			if( sp->sclass != MOS && sp->sclass != MOU && !(sp->sclass&FIELD) ){
 				uerror( "member of structure or union required" );
 				}
@@ -341,22 +341,24 @@ buildtree( o, l, r ) register NODE *l, *r; {
 				/* WEGA: a member name of several structures: the member of this one */
 				char *cp2, *cp1;
 				int m;
-				int j, k;
+				int j;
+				struct symtab *k;
 
-				for( j = dimtab[l->fn.csiz+1]; k = dimtab[j]; ++j ){
-					cp1 = &ntab[STP(k)->sname];
-					cp2 = &ntab[STP(i)->sname];
-					if( (STP(k)->sflags&SMEMB) && !strcmp( cp2, cp1 ) ){
-						r->tn.rval = i = k;
-						r->in.type = STP(k)->stype;
-						p->in.type = INCREF( STP(k)->stype );
-						if( !STP(k)->slevel ) refid( STP(k) );
+				for( j = dimtab[l->fn.csiz+1]; k = (struct symtab *) dimtab[j]; ++j ){
+					cp1 = &ntab[k->sname];
+					cp2 = &ntab[i->sname];
+					if( (k->sflags&SMEMB) && !strcmp( cp2, cp1 ) ){
+						i = k;
+						r->sn.rsym = (long) i;
+						r->in.type = k->stype;
+						p->in.type = INCREF( k->stype );
+						if( !k->slevel ) refid( k );
 						break;
 						}
 					}
 				}
-			else if( l->in.type != PTR+STRTY && l->in.type != PTR+UNIONTY ){
-				if( STP(i)->sflags&SMEMB ) uerror( "non-unique name demands struct/union or struct/union pointer" );
+			else if( l->in.type != PTR+STRTY && l->in.type != PTR+UNIONTY && l->in.type != ARY+STRTY && l->in.type != ARY+UNIONTY ){
+				if( i->sflags&SMEMB ) uerror( "non-unique name demands struct/union or struct/union pointer" );
 				else if( tsize( l->in.type, l->fn.cdim, l->fn.csiz ) != SZPOINT ) uerror( "illegal type of struct/union pointer" );
 				else werror( "struct/union or struct/union pointer required" );
 				}
@@ -365,7 +367,7 @@ buildtree( o, l, r ) register NODE *l, *r; {
 
 				if( (j=l->fn.csiz+1)<0 ) cerror( "undefined structure or union" );
 				else if( !chkstr( i, (int)dimtab[j], DECREF(l->in.type) ) ){
-					werror( "illegal member use: %s", &ntab[STP(i)->sname] );
+					werror2( "illegal member use: %s", &ntab[i->sname] );
 					}
 				}
 
@@ -558,26 +560,27 @@ strargs( p ) register NODE *p;  { /* rewrite structure flavored arguments */
 	return( p );
 	}
 
-chkstr( i, j, type ) TWORD type; {
+chkstr( i, j, type ) struct symtab *i; TWORD type; {
 	/* is the MOS or MOU i OK for strict reference by a ptr */
 	/* i has been checked to contain a MOS or MOU */
 	/* j is the index in dimtab of the members... */
-	int k, kk;
+	struct symtab *kk;
+	int k;
 
 	if( (k = j) < 0 ) uerror( "undefined structure or union" );
 	else {
-		for( ; kk = dimtab[k]; ++k ){
-			if( kk >= SYMTSZ ){
+		for( ; kk = (struct symtab *) dimtab[k]; ++k ){
+			if( k >= DIMTABSZ ){
 				cerror( "gummy structure" );
 				return(1);
 				}
 			if( kk == i ) return( 1 );
-			switch( STP(kk)->stype ){
+			switch( kk->stype ){
 
 			case STRTY:
 			case UNIONTY:
 				if( type == STRTY ) continue;  /* no recursive looking for strs */
-				if( chkstr( i, (int)dimtab[STP(kk)->sizoff+1], STP(kk)->stype ) ) return(1);
+				if( chkstr( i, (int)dimtab[kk->sizoff+1], kk->stype ) ) return(1);
 				}
 			}
 		}
@@ -607,9 +610,9 @@ chkpun(p) register NODE *p; {
 	if( t1==ENUMTY || t2==ENUMTY ) { /* check for enumerations */
 		if( t1==ENUMTY && t2==ENUMTY ){
 			if( p->in.left->fn.csiz != p->in.right->fn.csiz )
-				werror( "operands are from different enumerations, operator %s", opst[p->in.op] );
+				werror2( "operands are from different enumerations, operator %s", opst[p->in.op] );
 			}
-		else if( t1 != INT && t2 != INT ) uerror( "enumeration type clash, operator %s", opst[p->in.op] );
+		else if( t1 != INT && t2 != INT ) uerror2( "enumeration type clash, operator %s", opst[p->in.op] );
 		return;
 		}
 
@@ -669,7 +672,7 @@ stref( p ) register NODE *p; {
 	/* WEGA: the STREF node stays, codgen computes the offset */
 
 	ptr = 1;
-	q = STP(p->in.right->tn.rval);
+	q = STP(p->in.right->sn.rsym);
 	dsc = q->sclass;
 	t = INCREF( q->stype );
 	d = q->dimoff;
@@ -680,7 +683,8 @@ stref( p ) register NODE *p; {
 	if( !ISPTR(p->in.type) ) p->in.type = p->in.type + PTR;
 	if( !ISPTR(p->in.left->in.type) ){
 		ptr = 0;
-		p->in.left->in.type = p->in.left->in.type + PTR;
+		p->in.left->in.type = DECREF( p->in.left->in.type );
+		p->in.left->in.type = INCREF( p->in.left->in.type );
 		}
 
 	if( dsc & FIELD ){ /* build field info */
@@ -732,7 +736,7 @@ bcon( i ){ /* make a constant node with value i */
 
 	p = block( ICON, NIL, NIL, INT, 0, INT );
 	p->tn.lval = i;
-	p->tn.rval = NONAME;
+	p->sn.rsym = NONAME;
 	return( clocal(p) );
 	}
 
@@ -929,7 +933,7 @@ tymatch(p)  register NODE *p; {
 
 	register o, u;
 	register TWORD t1, t2, t, tu;
-	register NODE *p1;
+	int cv;
 	int cvl;	/* the left operand may be converted */
 
 	o = p->in.op;
@@ -1034,7 +1038,7 @@ block( o, l, r, t, d, s ) register NODE *l, *r; TWORD t; {
 	register NODE *p;
 
 	p = talloc();
-	p->tn.rval = 0;	/* WEGA */
+	p->sn.rsym = 0;	/* WEGA */
 	p->in.op = o;
 	p->in.left = l;
 	p->in.right = r;
@@ -1219,7 +1223,7 @@ opact( p )  NODE *p; {
 		else if( (mt1&MINT) && (mt2&MPTR) ) return( TYPR+CVTL+OTHER );
 
 		}
-	uerror( "operands of %s have incompatible types ", opst[o] );
+	uerror2( "operands of %s have incompatible types ", opst[o] );
 	return( NCVT );
 	}
 
@@ -1258,7 +1262,6 @@ moditype( ty ) TWORD ty; {
 		}
 	}
 
-int aregs = 0, afregs = 0;	/* the argument registers of a call that are still free (argregs) */
 int afull;	/* the argument registers are used up */
 
 NODE *
@@ -1274,6 +1277,7 @@ doszof( p )  register NODE *p; {
 	else if( i < 0 ) werror( "sizeof overflow; may be meaningful if cast unsigned" );
 	return( bcon( i ) );
 	}
+
 
 prtdcon( p ) register NODE *p; {
 	int lab;
@@ -1310,6 +1314,8 @@ ecomp( p ) register NODE *p; {
 	tfree(p);
 	}
 
+static int aregs, afregs;	/* the argument registers of a call that are still free (argregs) */
+
 prtree(p) register NODE *p; {
 
 	register struct symtab *q;
@@ -1326,7 +1332,7 @@ prtree(p) register NODE *p; {
 		}
 	if( ty != BITYPE ) {
 		if( p->in.op == ICON ) fprintf( outfile, "0\t" );
-		else if( p->in.op == NAME ) fprintf( outfile, "%d\t", STP(p->tn.rval)->symno );
+		else if( p->in.op == NAME ) fprintf( outfile, "%d\t", STP(p->sn.rsym)->symno );
 		else fprintf( outfile, "%d\t", p->tn.rval );
 		}
 	if( p->in.op == TEMP ) fprintf( outfile, "%d\t", p->fn.csiz );
@@ -1371,6 +1377,7 @@ prtree(p) register NODE *p; {
 
 	}
 
+
 argregs( p ) register NODE *p; { /* the stack words of the arguments p of a call (those that are not in registers) */
 	register n;
 
@@ -1402,21 +1409,17 @@ argregs( p ) register NODE *p; { /* the stack words of the arguments p of a call
 			}
 	case 1:
 		--aregs;
-		break;
+		return( 0 );
 	case 4:
-		if( aregs != 7 ){
-			aregs = 1;
-			afull = 1;
-			return( n*2 );
+		if( aregs == 7 ){
+			aregs -= 4;
+			return( 0 );
 			}
-		aregs -= 4;
-		break;
 	default:
 		aregs = 1;
 		afull = 1;
 		return( n*2 );
 		}
-	return( 0 );
 	}
 
 NODE *

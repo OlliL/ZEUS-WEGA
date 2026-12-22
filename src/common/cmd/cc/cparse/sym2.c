@@ -3,6 +3,3 @@
 sputc( c, f ) FILE *f; {
 	return( putc( c, f ) );
 	}
-
-aobeg(){
-	}

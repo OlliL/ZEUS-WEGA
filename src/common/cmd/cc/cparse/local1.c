@@ -29,17 +29,16 @@ clocal(p) NODE *p; {
 	register struct symtab *q;
 	register NODE *r, *l;
 	register x;
-	int i;
+	int j, k, i;
 
 	l = p->in.left;
 	r = p->in.right;
-	o = p->in.op;
 
 
-	switch( o ){
+	switch( o = p->in.op ){
 
 	case NAME:
-		q = STP(p->tn.rval);
+		q = STP(p->sn.rsym);
 		switch( q->sclass ){
 
 		case LABEL:
@@ -75,24 +74,19 @@ clocal(p) NODE *p; {
 			break;
 			}
 		if( l->in.op == ICON ) l->tn.lval &= 0x7f00ffffL;
-		l->in.type = p->in.type;
-		l->fn.cdim = p->fn.cdim;
-		l->fn.csiz = p->fn.csiz;
-		p->in.op = FREE;
-		p = l;
-		return( p );
 #else
 		if( (m == CHAR || m == UCHAR || m == LONG || m == ULONG) && l->in.op != ICON ){
 			p->in.op = o = SCONV;
 			break;
 			}
+#endif
+	retype:
 		l->in.type = p->in.type;
 		l->fn.cdim = p->fn.cdim;
 		l->fn.csiz = p->fn.csiz;
 		p->in.op = FREE;
 		p = l;
 		return( p );
-#endif
 
 	case SCONV:
 		ml = p->in.type == FLOAT || p->in.type == DOUBLE;
@@ -155,14 +149,12 @@ clocal(p) NODE *p; {
 #ifdef SEG
 		else if( ISPTR(ml) ) break;
 #endif
-		if( tbytes( ml ) == tbytes( m ) ){
-			l->in.type = p->in.type;
-			l->fn.cdim = p->fn.cdim;
-			l->fn.csiz = p->fn.csiz;
+		if( tbytes( ml ) == tbytes( m ) ) goto retype;
+		else {
+			p->in.op = FREE;
+			p = l;
+			return( p );
 			}
-		p->in.op = FREE;
-		p = l;
-		return( p );
 
 	case ASSIGN:
 		if( r->in.op == SCONV ){
@@ -208,7 +200,8 @@ clocal(p) NODE *p; {
 		}
 
 	/* WEGA: a compare of a char with a constant that fits */
-	if( logop( p->in.op ) && r->in.op == ICON && l->in.op == SCONV && (l->in.left->in.type == CHAR || l->in.left->in.type == UCHAR) &&
+	if( logop( p->in.op ) && optype( p->in.op ) == BITYPE )
+	if( r->in.op == ICON && l->in.op == SCONV && (l->in.left->in.type == CHAR || l->in.left->in.type == UCHAR) &&
 			r->tn.lval >= -256 && r->tn.lval <= 255 ){
 		l->in.op = FREE;
 		l = p->in.left = l->in.left;
@@ -241,8 +234,8 @@ offcon( off, t, d, s ) OFFSZ off; TWORD t; register d, s; {
 
 	}
 
-int inwd = 0;	/* current bit offsed in word */
-int word = 0;	/* word being built from fields */
+static int inwd;	/* current bit offsed in word */
+static int word;	/* word being built from fields */
 
 incode( p, sz ) register NODE *p; register sz; {
 
@@ -295,7 +288,7 @@ cinit( p, sz ) register NODE *p; register sz; {
 		return;
 
 	case NAME:
-		q = STP(p->in.left->tn.rval);
+		q = STP(p->in.left->sn.rsym);
 		if( q->sclass == STATIC && q->slevel > 0 ) fprintf( dfile, "\t.addr\tL%ld\n", q->offset );
 		else {
 			s = exname( q->sname );
@@ -318,19 +311,20 @@ cinit( p, sz ) register NODE *p; register sz; {
 	}
 
 cprint( p ) register NODE *p; { /* print the constant expression p into the .D file (name is a guess) */
-	register o;
+	register t, o;
 	struct symtab *q;
 	char *s;
 
-	if( (o = optype(p->in.op)) == LTYPE ){
-		switch( p->in.op ){
+	o = p->in.op;
+	if( (t = optype(o)) == LTYPE ){
+		switch( o ){
 
 		case ICON:
 			fprintf( dfile, "%d", p->tn.lval );
 			break;
 
 		case NAME:
-			q = STP(p->tn.rval);
+			q = STP(p->sn.rsym);
 			if( q->sclass == STATIC && q->slevel > 0 ) fprintf( dfile, "L%ld", q->offset );
 			else if( q->sclass == MOS ) fprintf( dfile, "%d", q->offset/SZCHAR );
 			else {
@@ -345,22 +339,27 @@ cprint( p ) register NODE *p; { /* print the constant expression p into the .D f
 			}
 		return;
 		}
-	if( o == UTYPE ){
+	if( t == UTYPE ){
 		cprint( p->in.left );
 		return;
 		}
-	cprint( p->in.left );
-	switch( p->in.op ){
+	switch( o ){
 
 	case PLUS:
 	case STREF:
 	case SUBSR:
+		if( p->in.left->in.op != STREF ) cprint( p->in.left );
+		else cprint( p->in.left->in.left );
 		putc( '+', dfile );
 		break;
 
 	case MINUS:
+		cprint( p->in.left );
 		putc( '-', dfile );
 		break;
+
+	default:
+		cprint( p->in.left );
 		}
 	cprint( p->in.right );
 	}
@@ -384,7 +383,7 @@ vfdzero( n ) register n; { /* define n bits of zeros in a vfd */
 	word = 0;
 	}
 
-char extext[128] = "";	/* the external name made by exname */
+static char extext[128];	/* the external name made by exname */
 
 char *
 exname( s ){ /* make a name look like an external name in the local machine */
@@ -452,8 +451,9 @@ ecode( p ) NODE *p; {
 		p->in.right->in.op = FREE;
 		p->in.op = FREE;
 		}
-	if( p->in.op == FREE ) return;
+	if( p->in.op != FREE ){
 	putc( '.', outfile );
 	fprintf( outfile, "%d\t%s\n", lineno, ftitle );
 	prtree( p );
+	}
 	}

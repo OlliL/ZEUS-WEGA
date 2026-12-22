@@ -17,14 +17,6 @@ int cunused[NCUNUSED] = { 0 };	/* zeros in the data, not referenced (cparse 16 b
 
 NODE *lastfree;  /* pointer to last free node; (for allocator) */
 
-# ifndef PASS3
-	/* VARARGS1 */
-syserr( s ) char *s; { /* a system call failed: die (not in the passes of ZEUS 3.21: cparse until it is reconstructed) */
-	fprintf( stderr, "system call error: " );
-	perror( s );
-	dexit( 64 );
-	}
-# endif
 uerror( s, a ) char *s; { /* nonfatal error message */
 	/* the routine where is different for pass 1 and pass 2;
 	/*  it tells where the error took place */
@@ -35,8 +27,9 @@ uerror( s, a ) char *s; { /* nonfatal error message */
 	fprintf( stderr, "\n" );
 	if( nerrors > 30 ) cerror( "too many errors");
 	}
-	/* ZEUS 3.21: the same function twice, the second called nowhere (its name is a guess) */
-uerror2( s, a ) char *s; { /* nonfatal error message */
+	/* ZEUS 3.21: the same function twice (its name is a guess): cparse calls the second with a string to print, the code
+	   generators only the first */
+uerror2( s, a ) char *s, *a; { /* nonfatal error message */
 	/* the routine where is different for pass 1 and pass 2;
 	/*  it tells where the error took place */
 
@@ -60,9 +53,10 @@ cerror( s, a, b, c ) char *s; { /* compiler error: die */
 		}
 	dexit( 64 );
 	}
-	/* ZEUS 3.21: the same function twice, the second called nowhere (its name is a guess) */
+	/* ZEUS 3.21: the same function twice (its name is a guess): cparse calls the second with a string to print, the code
+	   generators only the first */
 	/* VARARGS1 */
-cerror2( s, a, b, c ) char *s; { /* compiler error: die */
+cerror2( s, a, b, c ) char *s, *a; { /* compiler error: die */
 	where('c');
 	if( nerrors && nerrors <= 30 ){ /* give the compiler the benefit of the doubt */
 		fprintf( stderr, "cannot recover from earlier errors\n" );
@@ -82,9 +76,10 @@ werror( s, a, b ) char *s; {  /* warning */
 	fprintf( stderr, s, a, b );
 	fprintf( stderr, "\n" );
 	}
-	/* ZEUS 3.21: the same function twice, the second called nowhere (its name is a guess) */
+	/* ZEUS 3.21: the same function twice (its name is a guess): cparse calls the second with a string to print, the code
+	   generators only the first */
 	/* VARARGS1 */
-werror2( s, a, b ) char *s; {  /* warning */
+werror2( s, a, b ) char *s, *a; {  /* warning */
 	where('w');
 	fprintf( stderr, "warning: " );
 	fprintf( stderr, s, a, b );
@@ -263,9 +258,7 @@ struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
 	RETURN, "RETURN", BITYPE|ASGFLG|ASGOPFLG,
 	CAST, "CAST", BITYPE|ASGFLG|ASGOPFLG,
 	GOTO, "GOTO", UTYPE,
-# ifdef PASS3
 	IBRANCH, "IBRANCH", UTYPE,	/* ZEUS 3.21 */
-# endif
 	STASG, "STASG", BITYPE|ASGFLG,
 	STARG, "STARG", UTYPE,
 	STCALL, "STCALL", BITYPE|CALLFLG,
@@ -355,11 +348,12 @@ argsize(p)
 }
 # else
 argsize( p ) register NODE *p; { /* the size of an argument in words */
-	int s1, s2;
+	int t;
 
 	if( p->in.op == STARG )
 		return( (tsize( STRTY, p->in.left->fn.cdim, p->in.left->fn.csiz ) + 7) / SZINT );
-	return( s1 = s2 = szty( p->in.type == FLOAT ? DOUBLE : p->in.type ) );
+	t = p->in.type == FLOAT ? szty( DOUBLE ) : szty( p->in.type );
+	return( t );
 	}
 # endif
 
@@ -394,24 +388,12 @@ callreg(p)
 		return F0;
 	return R2;
 }
-# else
-	/* mapping relationals when the sides are reversed (optim) */
-short revrel[] ={ EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
-char *memtop = 0, *memcur = 0;	/* the hunk of getmem */
-int memfirst = 1;	/* getmem has not been called yet */
 # endif
 
-# ifdef PASS3
 dexit(){	/* ZEUS 3.21: the exit status is always 3 */
 	fflush( stdout );
 	exit( 3 );
 	}
-# else
-dexit( v ){
-	fflush( stdout );
-	exit( v );
-	}
-# endif
 
 # ifdef PASS3
 branch( n ) register n; { /* the jump to label n */
@@ -423,6 +405,9 @@ extern FILE *outfile;
 branch( n ) register n; { /* a branch record of the intermediate file */
 	fprintf( outfile, "B%d\t\n", n );
 	}
+
+	/* mapping relationals when the sides are reversed (optim) */
+short revrel[] ={ EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
 # endif
 
 ncopy( q, p ) register NODE *q, *p; {
@@ -479,7 +464,7 @@ nncon( p ) register NODE *p; {
 # ifdef PASS3
 	return( p->in.op == ICON && p->in.sname == 0 && p->tn.rval >= 0 );
 # else
-	return( p->in.op == ICON && p->tn.rval == NONAME );
+	return( p->in.op == ICON && p->sn.rsym == NONAME );
 # endif
 	}
 
@@ -487,7 +472,6 @@ nncon( p ) register NODE *p; {
 int revrel[] = { EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
 static char *memtop, *memcur;	/* the hunk of getmem (0x4060, 0x405e) */
 static int memfirst = 1;	/* 0x4062 */
-# endif
 
 char *
 getmem( n ) register n; { /* n bytes of memory, from a hunk of at least 2000 bytes */
@@ -513,6 +497,7 @@ getmem( n ) register n; { /* n bytes of memory, from a hunk of at least 2000 byt
 	memcur += n;
 	return( p );
 	}
+# endif
 
 # ifdef PASS3
 void

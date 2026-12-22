@@ -117,7 +117,7 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (SYSTEM 'zeus', VERSION '3.21'). The models of the old compilers and the test bench were deleted on the way (owner
    2026-12-22: the old passes are done; oldcc.sh keeps the matrix only; checkall without its cas model); the matrix tables
    are out of date since the INC change (matrix check: 125) and are measured again after this bundle (oldcc.sh matrix log,
-   matrix). Open: cparse, scparse, gopt, the drivers, cas, ld, sld, ar, yacc, lex.
+   matrix). Open: gopt, the drivers, cas, ld, sld, ar, yacc, lex.
    Full checkall (all corpora, also for the change of corpusrun.py's HOST_ENV) when every pass of cc is ZEUS's: then the shipped C
    compiler is a new one as a whole (owner 2026-12-22); until then checkall -b per bundle.
    codgen and scodgen are ZEUS's, byte-identical (2026-12-22; libc-v15, ccvz, the libc's crt0.o; compare/codgen and compare/scodgen).
@@ -127,6 +127,15 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    compiler (S-REG-ARRAY, S-CALL-MERGED, S-POPT-MOVE 7). Corpora against ZEUS's passes: codgen 958/958, scodgen 956/956
    (rebuild and host port); cparse after it (compare/cparse/progcfg.py prepared: segmented, ZEUS's scodgen with _stkseg frame
    operands needed). table3.c skips the globals of mfile3 (TABLE3): with -DSEG the cparse of ccvz ran out of memory.
+   cparse and scparse are ZEUS's, byte-identical (2026-12-22): one source, scparse with -DSEG; segmented programs by sccvz (WEGA's
+   scodgen gives the same program) and sldvw -X -i -z -Mt0 -Md1 -Mb1, libc slibc-v15 (slibc-v14 with doprnt 0_4: WEGA's doprnt.c with
+   base and val set to 0, by sccvl without -O). codgen and scodgen stay identical with the changed common.2.5 and optim.2.5.
+   To do for them: the host port (host/cc/cparse, host/cc/mip), the corpora against ZEUS (compare/cparse, scparse; ZEUS in cchain and
+   scchain), findings.json, SYMPTOMS.md (source forms: the place of a static without value, the order of the locals, a block
+   around a return, if/else for ?:), CHANGELOG, the quirks as issues (s_tag of a tag without members in putsym).
+   Full checkall c211full (2026-12-22): all but five corpora pass: cparse, scparse (still WEGA's passes), vls (unstable under
+   load), awk x-re-bad (issue #591) and error empty (issue #592), both undefined in the original and other in the shipped
+   build since it has ZEUS's libc.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
    When libcurses is ZEUS's: `curses.h` of `src/zeus/head` to `src/common/head`, WEGA's of `src/wega/head` deleted (step 1; the

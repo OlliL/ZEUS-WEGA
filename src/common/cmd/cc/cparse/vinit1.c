@@ -19,11 +19,6 @@ int ilocctr = 0;  /* location counter for current initialization */
 
 	/* the string literals that are kept until the end of the function (putstrs) */
 
-resetmem( p ) char *p; { /* give the memory of getmem back (name is a guess) */
-	brk( p );
-	memcur = memtop = p;
-	--memtop;
-	}
 
 beginit( curid ) struct symtab *curid; {
 	/* beginning of initilization; set location ctr and set type */
@@ -52,8 +47,9 @@ beginit( curid ) struct symtab *curid; {
 		ilocctr = ISARY(p->stype)?ADATA:DATA;
 		locctr( ilocctr );
 		defalign( talign( p->stype, p->sizoff ) );
-		if( (sz = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR) > 0xfffe )
-			uerror( "size of %s too large", &ntab[p->sname] );
+		sz = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR;
+		if( sz > 0xfffe )
+			uerror2( "size of %s too large", &ntab[p->sname] );
 		else if( sectfull( 1, sz ) ) newsect( 1 );
 		lineid();
 		defnam( p );
@@ -154,7 +150,7 @@ getstr(){ /* decide if the string is external or an initializer, and get the con
 		l = getlab();
 		strflg = 0;
 		savestr( 0, l ); /* get the contents */
-		if( curloc == STRNG && strhead && iclass != STATIC ) putstrs();
+		if( curloc == STRNG && iclass != STATIC ) putstrs();
 		locctr( oloc );
 		p = buildtree( STRING, NIL, NIL );
 		p->tn.rval = -l;
@@ -169,31 +165,44 @@ putbyte( v ){ /* simulate byte v appearing in a list of integer values */
 	gotscal();
 	}
 
+static char wordbuf[10];	/* a word of the file of the strings */
+
+char *getword(){ /* the next word of the file of the strings (name is a guess) */
+	if( fscanf( strfile, "%s", wordbuf ) == EOF ) wordbuf[0] = 0;
+	getc( strfile );
+	return( wordbuf );
+	}
+
 putstrs(){ /* the string literals of the function into the .D file (name is a guess) */
 	char *s;
-	int i;
+	int n, i, c;
+	long end;
+	char *p;
 
-	strcur = strhead;
-	do {
-		fprintf( dfile, "L%d:\n", strcur->s_lab );
-		s = strcur->s_str;
+	end = ftell( strfile );
+	fseek( strfile, 0L, 0 );
+	while( ftell( strfile ) < end ){
+		if( strcmp( s = getword(), "INIT" ) ) cerror( "bad temporary string file format: need INIT" );
+		fscanf( strfile, "%*o %d", &n );
+		n = -n;
+		fprintf( dfile, "L%d:\n", n );
 		i = 0;
-		do {
+		while( !strcmp( s = getword(), "CHAR" ) ){
 			if( i%8 == 0 ){
 				if( i ) fprintf( dfile, "\n" );
 				fprintf( dfile, "\t.byte\t" );
 				}
 			else fprintf( dfile, "," );
-			fprintf( dfile, "%%%x", *s & 0377 );
+			fscanf( strfile, "%x", &c );
+			fprintf( dfile, "%%%x", c & 0377 );
 			++i;
-			} while( *s++ || i < strcur->s_len );
+			}
+		if( strcmp( s, "NIL" ) ) cerror( "bad temporary string file format: need NIL" );
 		fprintf( dfile, "\n" );
-		free( strcur->s_str );
-		free( strcur );
-		} while( strcur = strcur->s_next );
+		}
 	fprintf( dfile, "    .even\n" );
-	strcur = 0;
-	strhead = 0;
+	if( ftell( strfile ) > end ) cerror( "error in temporary strings file: file too long" );
+	fseek( strfile, 0L, 0 );
 	}
 
 endinit(){
@@ -206,7 +215,7 @@ endinit(){
 	case AUTO:
 	case EXTERN:
 	case REGISTER:
-		if( strhead ) putstrs();
+		putstrs();
 		return;
 		}
 
@@ -244,12 +253,13 @@ endinit(){
 	vfdalign( (OFFSZ)AL_INIT );
 	inoff = 0;
 	iclass = SNULL;
-	if( (sz = (tsize( t, d, s ) + 15) / 16 * 2) > 0xfffe ) uerror( "size too large" );
+	sz = (tsize( t, d, s ) + 15) / 16 * 2;
+	if( sz > 0xfffe ) uerror( "size too large" );
 #ifdef SEG
 	else if( sectfull( 1, sz ) ) uerror( "section overflow, first dim size = %d", (int)dimtab[d] );
 #endif
 	else sectadd( 1, sz );
-	if( strhead ) putstrs();
+	putstrs();
 
 	}
 doinit( p ) register NODE *p; {
@@ -285,7 +295,7 @@ doinit( p ) register NODE *p; {
 	case REGISTER:
 		/* do the initialization and get out, without regard
 		    for filing out the variable with zeros, etc. */
-		bccode();
+		bccode( 1 );
 		idname = pstk->in_id;
 		p = buildtree( ASSIGN, buildtree( NAME, NIL, NIL ), p );
 		ecomp(p);

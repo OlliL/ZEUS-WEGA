@@ -71,7 +71,8 @@ shipped:
 		cc/popt) X="CRT0=/lib/crt0.o LIBC=/lib/libc.a" ;; \
 		cas) X="SCC=scc SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
 		yacc) X="SCCV1=scc SLD=sld SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
-		cc/cpp|cc/cparse|cc/codgen|cc|dc|ed|bc|m4|error|sh|csh|units|sed|ctags|cref|make|news|queuer) X="LIBC=/lib/libc.a" ;; \
+		cc/cparse) X="SCC=scc SLD=sld LIBC=/lib/slibc.a" ;; \
+		cc/cpp|cc/codgen|cc|dc|ed|bc|m4|error|sh|csh|units|sed|ctags|cref|make|news|queuer) X="LIBC=/lib/libc.a" ;; \
 		comm.d) X="LIBC=/lib/libc.a LIBCS=/lib/libc.a" ;; \
 		text) X="LIBC=/lib/libc.a LIBL=/lib/libl.a" ;; \
 		spell) X="LIBC=/lib/libc.a SPLIT=-i" ;; \

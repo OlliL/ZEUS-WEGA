@@ -7,8 +7,9 @@
 #   slibc-v11.a  cas
 #   slibc-v12.a  gopt (03/83): the slibc sources by sccvc -O -DSEG with the old stdio.h (v12/NAME.o), the older ones as NAME/0_3.s
 #   slibc-v13.a  yacc (07/83): slibc-v11 with malloc 0_4 (cut from /usr/bin/yacc) in place of 0_2 (cas needs 0_2; owner 2026-12-08)
+#   slibc-v15.a  cparse, scparse of ZEUS 3.21 (08/84): slibc-v14 with doprnt 0_4 (doprnt/0_4.c by sccvl without -O)
 #
-#   make        (needs sccvc in OLDROOT for errlst)
+#   make        (needs sccvc in OLDROOT for errlst, sccvl for doprnt 0_4)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
@@ -21,20 +22,21 @@ CPPFLAGS = $(INC)
 CAS = cas
 AR = ar
 
-LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a ../slibc-v13.a
+LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a ../slibc-v13.a ../slibc-v15.a
 # slibc-v11.a: cas; NAME/0_2.s are cut from /bin/cas (host/recon/libc.py cut -s), the other members are those of /lib/slibc.a.
 # The members were made by the shipped assembler (bit 31 of an address constant clear, not as the modules of cas itself): the
 # 0_2.s go through $(CAS), not through the assembler of sccvc. errlst is ../../../old/lib/libc/common/gen/errlst.c by sccvc (the strings behind
 # both tables, the data order of the old compiler), assembled by $(CAS) too.
 SCCVC = sccvc
+SCCVL = sccvl
 
 all: $(LIBS)
 
 # The modules, in groups with a make of their own: the make of WEGA keeps every directory of a target or source open and has
 # no more than 20 files ("Directory strlen/: Make: Cannot open."): no group may have more than about 12 directories, and
 # the libraries do not name the modules as their sources.
-ARGS = CAS=$(CAS) SCCVC=$(SCCVC)
-OBJS_1 = printf/0_1.o printf/0_2.o printf/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o fseek/0_2.o fseek/0_3.o \
+ARGS = CAS=$(CAS) SCCVC=$(SCCVC) SCCVL=$(SCCVL)
+OBJS_1 = printf/0_1.o printf/0_2.o printf/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o doprnt/0_4.o fseek/0_2.o fseek/0_3.o \
 	rdwr/0_2.o filbuf/0_2.o flsbuf/0_2.o flsbuf/0_3.o endopen/0_2.o endopen/0_3.o findiop/0_2.o
 OBJS_2 = perror/0_2.o cnvt/0_2.o length/0_2.o malloc/0_2.o malloc/0_3.o malloc/0_4.o errlst/0_2.o mktemp/0_2.o \
 	strcpy/0_2.o strncpy/0_2.o strlen/0_2.o
@@ -92,6 +94,13 @@ LIBv13 = tmp/freopen.o fseek/0_2.o rdwr/0_2.o tmp/fopen.o printf/0_2.o doprnt/0_
 
 ../slibc-v13.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv13)
+
+# cparse, scparse of ZEUS 3.21: the library of WEGA 3.1 with doprnt 0_4
+../slibc-v15.a: objs ../slibc-v14.a
+	rm -rf v15.d ; mkdir v15.d ; cp doprnt/0_4.o v15.d/doprnt.o
+	rm -f $@ ; cp ../slibc-v14.a $@
+	cd v15.d ; $(AR) r ../../slibc-v15.a doprnt.o
+	rm -rf v15.d
 
 # the members of the slibc.a of WEGA 3.1 (slibc-v14.a of ../libc, increment 205), not of the system
 tmp/created: ../slibc-v14.a
@@ -234,6 +243,9 @@ doscan/0_3.o: doscan/0_3.s
 printf/0_3.o: printf/0_3.s
 	cd printf ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
+doprnt/0_4.o: doprnt/0_4.c
+	cd doprnt ; $(SCCVL) -DSEG -I../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_4.c
+
 doprnt/0_3.o: doprnt/0_3.s
 	cd doprnt ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
@@ -265,7 +277,7 @@ read/0_3.o: read/0_3.s
 write/0_3.o: write/0_3.s
 	cd write ; $(SCCVC) -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head 0_3.s
 
-CLEAN_OBJECTS_1 = chmod/0_3.o cnvt/0_2.o creat/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o doscan/0_3.o ecvt/0_3.o \
+CLEAN_OBJECTS_1 = chmod/0_3.o cnvt/0_2.o creat/0_3.o doprnt/0_1.o doprnt/0_2.o doprnt/0_3.o doprnt/0_4.o doscan/0_3.o ecvt/0_3.o \
 	endopen/0_2.o endopen/0_3.o errlst/0_2.o filbuf/0_2.o findiop/0_2.o flsbuf/0_2.o flsbuf/0_3.o fltioc/0_3.o \
 	fseek/0_2.o fseek/0_3.o ftell/0_3.o length/0_2.o malloc/0_2.o malloc/0_3.o malloc/0_4.o mktemp/0_2.o \
 	open/0_3.o perror/0_2.o printf/0_1.o printf/0_2.o printf/0_3.o rdwr/0_2.o read/0_3.o strcpy/0_2.o \
