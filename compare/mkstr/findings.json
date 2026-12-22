@@ -1,0 +1,164 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/mkstr",
+ "functions": {
+  "f0000": {
+   "file": "crt0-mkstr.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "f0010": {
+   "file": "crt0-mkstr.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "f0018": {
+   "file": "crt0-mkstr.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "start-up: crt0.s.in, kind stamp1 of crt0.list (the stamp in front of the word %0000 in the data)",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "main": {
+   "file": "src/common/cmd/mkstr.c",
+   "orig": "0x0042",
+   "size_orig": 340,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "name": "main",
+   "note": "The globals are declared in the order of the bss of the original."
+  },
+  "process": {
+   "file": "src/common/cmd/mkstr.c",
+   "orig": "0x0196",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "name": "process"
+  },
+  "match": {
+   "file": "src/common/cmd/mkstr.c",
+   "orig": "0x0256",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0196"
+   ],
+   "name": "match"
+  },
+  "copystr": {
+   "file": "src/common/cmd/mkstr.c",
+   "orig": "0x02fc",
+   "size_orig": 362,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0196"
+   ],
+   "name": "copystr"
+  },
+  "octdigit": {
+   "file": "src/common/cmd/mkstr.c",
+   "orig": "0x0466",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02fc"
+   ],
+   "name": "octdigit"
+  },
+  "inithash": {
+   "file": "src/common/cmd/mkstr.c",
+   "orig": "0x047e",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "name": "inithash"
+  },
+  "hashit": {
+   "file": "src/common/cmd/mkstr.c",
+   "orig": "0x04c6",
+   "size_orig": 326,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02fc",
+    "0x047e"
+   ],
+   "name": "hashit"
+  },
+  "fgetNUL": {
+   "file": "src/common/cmd/mkstr.c",
+   "orig": "0x060c",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x047e",
+    "0x04c6"
+   ],
+   "name": "fgetNUL"
+  }
+ },
+ "libc": "../lib/libc-v11.a (oldlibc/Makefile LIBv11): the members in the order of the original, all found exactly (modfind); new modules: perror 0_3 (ccv0), rew 0_1 (ccv0), calloc 0_1 (C, with a label)",
+ "headers": "-I../head/oldv7 (getc/putc of the time)",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 465,
+  "of": 535,
+  "functions": {
+   "main": {
+    "reached": "89/101"
+   },
+   "process": {
+    "reached": "58/60"
+   },
+   "match": {
+    "reached": "53/55"
+   },
+   "copystr": {
+    "reached": "73/119"
+   },
+   "octdigit": {
+    "reached": "6/10"
+   },
+   "hashit": {
+    "reached": "98/102"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

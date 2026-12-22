@@ -1,0 +1,229 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/ptx",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "ptx.c",
+   "orig": "0x0042",
+   "size_orig": 1098,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "msg": {
+   "file": "ptx.c",
+   "orig": "0x048c",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x04aa"
+   ]
+  },
+  "diag": {
+   "file": "ptx.c",
+   "orig": "0x04aa",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0848"
+   ]
+  },
+  "getline": {
+   "file": "ptx.c",
+   "orig": "0x04bc",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmpline": {
+   "file": "ptx.c",
+   "orig": "0x05a2",
+   "size_orig": 258,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmpword": {
+   "file": "ptx.c",
+   "orig": "0x06a4",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05a2"
+   ]
+  },
+  "putline": {
+   "file": "ptx.c",
+   "orig": "0x070c",
+   "size_orig": 316,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05a2"
+   ]
+  },
+  "getsort": {
+   "file": "ptx.c",
+   "orig": "0x0848",
+   "size_orig": 784,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "rtrim": {
+   "file": "ptx.c",
+   "orig": "0x0b58",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0848"
+   ]
+  },
+  "ltrim": {
+   "file": "ptx.c",
+   "orig": "0x0be2",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0848"
+   ]
+  },
+  "putout": {
+   "file": "ptx.c",
+   "orig": "0x0c6e",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0848"
+   ]
+  },
+  "onintr": {
+   "file": "ptx.c",
+   "orig": "0x0cca",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "hash": {
+   "file": "ptx.c",
+   "orig": "0x0ce0",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x05a2"
+   ]
+  },
+  "storeh": {
+   "file": "ptx.c",
+   "orig": "0x0de8",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 999,
+  "of": 1139,
+  "functions": {
+   "main": {
+    "reached": "300/334"
+   },
+   "diag": {
+    "reached": "5/7"
+   },
+   "getline": {
+    "reached": "65/79"
+   },
+   "cmpline": {
+    "reached": "79/80"
+   },
+   "cmpword": {
+    "reached": "32/37"
+   },
+   "putline": {
+    "reached": "89/104"
+   },
+   "getsort": {
+    "reached": "202/239"
+   },
+   "rtrim": {
+    "reached": "44/45"
+   },
+   "ltrim": {
+    "reached": "45/46"
+   },
+   "putout": {
+    "reached": "25/31"
+   },
+   "onintr": {
+    "reached": "7/8"
+   },
+   "hash": {
+    "reached": "78/90"
+   },
+   "storeh": {
+    "reached": "19/30"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

@@ -1,0 +1,1980 @@
+# The cases of the corpus of admin (compare/admin/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/common/cmd/sccs/src/admin.c and lib/. The messages go to stderr; the exit status is compared.
+
+== new
+# man: -n -i: a new SCCS file from the text
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/prs -d":I:" s.a
+expect: output is '1.1\n'
+
+== new-empty
+# man: -n without -i: an empty file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n s.b
+step: /usr/bin/prs -d":I:" s.b
+expect: output is '1.1\n'
+
+== release
+# man: -r the release of the first delta
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia -r3 s.a
+step: /usr/bin/prs -d":I:" s.a
+expect: output is '3.1\n'
+
+== text
+# man: -t the descriptive text
+-- a
+one
+two
+-- case
+host: printf "about it\n" > t
+step: /usr/bin/admin -n -ia -tt s.a
+host: cat s.a
+expect: output contains 'about it'
+
+== flags
+# man: -f sets flags, -d deletes them
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -fb -fqhello -fmmod -fttyp -fv s.a
+step: /usr/bin/prs -d":Q: :M: :Y:" s.a
+step: /usr/bin/admin -dq s.a
+step: /usr/bin/prs -d":Q:" s.a
+
+== users
+# man: -a adds, -e erases login names
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -aroot -abin s.a
+step: /usr/bin/admin -ebin s.a
+host: cat s.a
+expect: output contains 'root'
+
+== comment
+# man: -y the comment of the first delta
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia -y"first one" s.a
+step: /usr/bin/prs -d":C:" s.a
+expect: output contains 'first one'
+
+== check
+# man: -h checks the structure
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/admin -h s.a
+expect: output is ''
+
+== checksum
+# man: -z recomputes the checksum
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+host: chmod 644 s.a
+host: python3 -c "import re;s=open('s.a','rb').read();open('s.a','wb').write(s[:2]+b'00000'+s[7:])"
+step: /usr/bin/admin -h s.a
+step: /usr/bin/admin -z s.a
+step: /usr/bin/admin -h s.a
+expect: output is ''
+
+== exists
+# src: -n on an existing file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -n s.a
+expect: output contains '(ad19)'
+
+== not-exist
+# src: a file that does not exist
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -fb s.x
+expect: output contains '(ad20)'
+
+== no-file
+# src: no file argument
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n
+expect: output contains '(cm3)'
+
+== not-sccs
+# src: a name without s.
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia a.b
+expect: output contains '(co1)'
+
+== d-with-n
+# src: -d with -n
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -dq s.a
+expect: output contains '(ad18)'
+
+== bad-flag
+# src: an unknown flag
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -fz s.a
+expect: output contains 'unknown flag'
+
+== twice
+# src: a key letter twice
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -n s.a
+expect: output contains '(cm2)'
+
+== floor
+# src: the floor flag out of range
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -ff0 s.a
+expect: output contains '(ad23)'
+
+== ceiling
+# src: the ceiling flag not numeric
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -fcx s.a
+expect: output contains '(ad24)'
+
+== i-directory
+# src: -i names a directory
+-- a
+one
+two
+-- case
+host: mkdir d
+step: /usr/bin/admin -n -id s.a
+expect: output contains '(ad29)'
+
+== flags-all
+# src main, admin: each flag set, changed and deleted; l with lists, adjust, pos_ser
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/admin -fb s.h'
+/usr/bin/admin -fb s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fi s.h'
+/usr/bin/admin -fi s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fn s.h'
+/usr/bin/admin -fn s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fj s.h'
+/usr/bin/admin -fj s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fv s.h'
+/usr/bin/admin -fv s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fvprog s.h'
+/usr/bin/admin -fvprog s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ff2 s.h'
+/usr/bin/admin -ff2 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fc4 s.h'
+/usr/bin/admin -fc4 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fd1.1 s.h'
+/usr/bin/admin -fd1.1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fttyp s.h'
+/usr/bin/admin -fttyp s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fmmod s.h'
+/usr/bin/admin -fmmod s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fqsec s.h'
+/usr/bin/admin -fqsec s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/^\001U/,/^\001T/p"'
+cat s.h | sed -n "/^\001U/,/^\001T/p"
+echo "= $?"
+echo '$ /usr/bin/admin -fl1,2 s.h'
+/usr/bin/admin -fl1,2 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -fl3 s.h'
+/usr/bin/admin -fl3 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -dl1 s.h'
+/usr/bin/admin -dl1 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -dl2,3 s.h'
+/usr/bin/admin -dl2,3 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -fl1 s.h'
+/usr/bin/admin -fl1 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -fla s.h'
+/usr/bin/admin -fla s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -dl s.h'
+/usr/bin/admin -dl s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -fl1,2,3 -dl2 s.h'
+/usr/bin/admin -fl1,2,3 -dl2 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -fl5,6,7 s.h'
+/usr/bin/admin -fl5,6,7 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -dl6 s.h'
+/usr/bin/admin -dl6 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -dl5,7 s.h'
+/usr/bin/admin -dl5,7 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -fl4,10 s.h'
+/usr/bin/admin -fl4,10 s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -dla s.h'
+/usr/bin/admin -dla s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -fl1,a s.h'
+/usr/bin/admin -fl1,a s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | grep "^\001f l"'
+cat s.h | grep "^\001f l"
+echo "= $?"
+echo '$ /usr/bin/admin -di -dn -dj -dv -df -dc -dd -dt -dm -dq -db s.h'
+/usr/bin/admin -di -dn -dj -dv -df -dc -dd -dt -dm -dq -db s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/^\001U/,/^\001T/p"'
+cat s.h | sed -n "/^\001U/,/^\001T/p"
+echo "= $?"
+exit 0
+-- case
+step: sh s
+
+== flags-errors
+# src main: wrong values
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/admin -f s.h'
+/usr/bin/admin -f s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -d s.h'
+/usr/bin/admin -d s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fz s.h'
+/usr/bin/admin -fz s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -dz s.h'
+/usr/bin/admin -dz s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fb1 s.h'
+/usr/bin/admin -fb1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -dbx s.h'
+/usr/bin/admin -dbx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fb -fb s.h'
+/usr/bin/admin -fb -fb s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -db -db s.h'
+/usr/bin/admin -db -db s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ffx s.h'
+/usr/bin/admin -ffx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ff123456 s.h'
+/usr/bin/admin -ff123456 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fcx s.h'
+/usr/bin/admin -fcx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fc0 s.h'
+/usr/bin/admin -fc0 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fc12345 s.h'
+/usr/bin/admin -fc12345 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fd s.h'
+/usr/bin/admin -fd s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fdx s.h'
+/usr/bin/admin -fdx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ft s.h'
+/usr/bin/admin -ft s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fm s.h'
+/usr/bin/admin -fm s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fq s.h'
+/usr/bin/admin -fq s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -flx s.h'
+/usr/bin/admin -flx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -dlx s.h'
+/usr/bin/admin -dlx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -fl123456 s.h'
+/usr/bin/admin -fl123456 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -dl123456 s.h'
+/usr/bin/admin -dl123456 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -rx s.h'
+/usr/bin/admin -rx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -r0 s.h'
+/usr/bin/admin -r0 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -r123456 s.h'
+/usr/bin/admin -r123456 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -a s.h'
+/usr/bin/admin -a s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -e s.h'
+/usr/bin/admin -e s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -z1 -z1 s.h'
+/usr/bin/admin -z1 -z1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -h -h s.h'
+/usr/bin/admin -h -h s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -k s.h'
+/usr/bin/admin -k s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -y s.h'
+/usr/bin/admin -y s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -m s.h'
+/usr/bin/admin -m s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ffx s.h'
+/usr/bin/admin -ffx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -r2 s.h'
+/usr/bin/admin -r2 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -n -fv -mx s.h'
+/usr/bin/admin -n -fv -mx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -n s.h'
+/usr/bin/admin -n s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -aa -ab -ac -ad -ae -af -ag -ah -ai -aj -ak s.h'
+/usr/bin/admin -aa -ab -ac -ad -ae -af -ag -ah -ai -aj -ak s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ea -eb -ec -ed -ee -ef -eg -eh -ei -ej -ek s.h'
+/usr/bin/admin -ea -eb -ec -ed -ee -ef -eg -eh -ei -ej -ek s.h 2>&1
+echo "= $?"
+exit 0
+-- case
+step: sh s
+
+== new-options
+# src main, admin: -n with -t, -m, -y, -f, the standard input, MRs, users; the errors
+-- a
+text
+-- t
+description
+-- i
+%I% line
+-- x
+ab
+\001cd
+-- d/q
+x
+-- ok
+echo "($1) ($2) ($3) ($4)"; exit 0
+-- no
+exit 1
+-- s
+chmod 755 ok no; PATH=.:/bin:/usr/bin; export PATH
+echo '$ echo inp | /usr/bin/admin -i s.1'
+echo inp | /usr/bin/admin -i s.1
+echo "= $?"
+echo '$ /usr/bin/admin -n -t s.2'
+/usr/bin/admin -n -t s.2 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -n -tt s.2'
+/usr/bin/admin -n -tt s.2 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -n -td s.3'
+/usr/bin/admin -n -td s.3 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -n -tnofile s.3'
+/usr/bin/admin -n -tnofile s.3 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -nofile s.3'
+/usr/bin/admin -nofile s.3 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -inofile s.3'
+/usr/bin/admin -inofile s.3 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ix s.3'
+/usr/bin/admin -ix s.3 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia -r5 -y s.4'
+/usr/bin/admin -ia -r5 -y s.4 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia -ttt -y"two
+lines" s.5'
+/usr/bin/admin -ia -ttt -y"two
+lines" s.5 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia -fv -m"m1 m2 m3" -yx s.6'
+/usr/bin/admin -ia -fv -m"m1 m2 m3" -yx s.6 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia -fvok -m"m1  m2 " -fttt s.7'
+/usr/bin/admin -ia -fvok -m"m1  m2 " -fttt s.7 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia -fvno -mm1 s.8'
+/usr/bin/admin -ia -fvno -mm1 s.8 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia -fv s.9'
+/usr/bin/admin -ia -fv s.9 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia -mm1 s.9'
+/usr/bin/admin -ia -mm1 s.9 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia -fi s.9'
+/usr/bin/admin -ia -fi s.9 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ii -fi -auser -fl -fmm s.9'
+/usr/bin/admin -ii -fi -auser -fl -fmm s.9 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia s.10 s.11'
+/usr/bin/admin -ia s.10 s.11 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -n s.12 s.13'
+/usr/bin/admin -n s.12 s.13 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -n -db s.14'
+/usr/bin/admin -n -db s.14 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -ia d'
+/usr/bin/admin -ia d 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -n -t d'
+/usr/bin/admin -n -t d 2>&1
+echo "= $?"
+echo '$ cat s.*'
+cat s.* 2>&1
+echo "= $?"
+exit 0
+-- case
+step: sh s
+
+== users-text
+# src admin: -a and -e of several names, -t of an old file, a directory of files
+-- s.h
+\001h37787
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+joe
+bin
+adm
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- t
+new text
+-- d/s.a
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- d/s.b
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/admin -auucp -adoc -ejoe -ebin s.h'
+/usr/bin/admin -auucp -adoc -ejoe -ebin s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/^\001U/,/^\001T/p"'
+cat s.h | sed -n "/^\001U/,/^\001T/p"
+echo "= $?"
+echo '$ /usr/bin/admin -ejoe s.h'
+/usr/bin/admin -ejoe s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/admin -tt s.h'
+/usr/bin/admin -tt s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/^\001U/,/^\001T/p"'
+cat s.h | sed -n "/^\001U/,/^\001T/p"
+echo "= $?"
+echo '$ /usr/bin/admin -t s.h'
+/usr/bin/admin -t s.h 2>&1
+echo "= $?"
+echo '$ cat s.h | sed -n "/^\001U/,/^\001T/p"'
+cat s.h | sed -n "/^\001U/,/^\001T/p"
+echo "= $?"
+echo '$ /usr/bin/admin -fb d'
+/usr/bin/admin -fb d 2>&1
+echo "= $?"
+echo '$ cat d/s.a d/s.b | grep "^\001f"'
+cat d/s.a d/s.b | grep "^\001f"
+echo "= $?"
+echo '$ echo s.h | /usr/bin/admin -fn -'
+echo s.h | /usr/bin/admin -fn -
+echo "= $?"
+echo '$ cat s.h | sed -n "/^\001U/,/^\001T/p"'
+cat s.h | sed -n "/^\001U/,/^\001T/p"
+echo "= $?"
+exit 0
+-- case
+step: sh s
+
+== broken
+# src: -h, -z and a flag on files with errors
+-- s.a
+\001h21957
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.b
+\001h36834
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001q fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.c
+\001h36827
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001K 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.d
+\001h36659
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+-- s.e
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWo
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.f
+no sccs file
+-- s.g
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+-- s.i
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+-- s.j
+\001h36688
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.k
+\001h36842
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001z D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.l
+\001h36822
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001W
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.m
+\001h36819
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 4
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.n
+\001h36824
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 9
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.o
+\001h36817
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 2
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.p
+\001h36821
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/15/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.q
+\001h36823
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001w
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.r
+\001h36642
+\001s 00001/00000/00003
+\001d D 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.s
+\001h35844
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+chmod 644 s.*
+for i in s.a s.b s.c s.d s.e s.f s.g s.h s.i s.j s.k s.l s.m s.n s.o s.p s.q s.r s.s; do
+echo "== $i"
+/usr/bin/admin -h $i 2>&1
+/usr/bin/admin -fb $i 2>&1
+/usr/bin/admin -z $i 2>&1
+/usr/bin/admin -h $i 2>&1
+done
+exit 0
+-- case
+machine: pids
+step: sh s
+
+== errors
+# src: no val, the lock, no file to write, no name for the user
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo 12345 > z.h
+echo '$ /usr/bin/admin -fb s.h'
+/usr/bin/admin -fb s.h 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: user 77 10
+machine: pids
+machine: pace 50
+step: sh s
+step: /usr/bin/admin -n s.x
+step: rm -f z.h
+host: chmod 555 .
+step: /usr/bin/admin -fb s.h
+host: chmod 755 .
+
+== too-many-mrs
+# dohist.c: too many MRs, too long
+-- s
+PATH=/bin:/usr/bin; export PATH
+i=; for j in 1 2 3 4 5 6 7 8 9; do i="$i a$j b$j c$j d$j e$j f$j g$j h$j i$j j$j"; done
+echo '$ /usr/bin/admin -n -fv -m"$i" s.a'
+/usr/bin/admin -n -fv -m"$i" s.a 2>&1
+echo "= $?"
+i=; for j in 1 2 3 4 5 6 7 8 9; do i="$i aaaaaaaaaabbbbbbbbbbcccccccccddddddddddeeeeeeeeeeffffffffffggggggggggg$j"; done
+echo '$ /usr/bin/admin -n -fv -m"$i" s.b'
+/usr/bin/admin -n -fv -m"$i" s.b 2>&1
+echo "= $?"
+exit 0
+-- case
+step: sh s

@@ -1,0 +1,90 @@
+{
+ "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libm.a (ccv1 -O) and slibm.a (sccv1 -O).",
+ "compiler": "v1 (ccv1, sccv1) with OLD_D61 and OLD_D62 (old/OLDCC.md), dated 01/18/83 by Library.SC",
+ "binary": "/lib/libm.a, /lib/slibm.a",
+ "members": {
+  "asin.o": {
+   "file": "asin.c",
+   "status": "exact"
+  },
+  "fmod.o": {
+   "file": "fmod.c",
+   "status": "exact"
+  },
+  "hypot.o": {
+   "file": "hypot.c",
+   "status": "exact"
+  },
+  "tanh.o": {
+   "file": "tanh.c",
+   "status": "exact"
+  },
+  "pow.o": {
+   "file": "pow.c",
+   "status": "exact",
+   "note": "Source form (l & 1) != 0 for if (l & 1): the bytes of the nonsegmented member (compare/libm/SYSIII.md)."
+  },
+  "jn.o": {
+   "file": "jn.c",
+   "status": "exact",
+   "note": "WEGA added sign (jn of a negative x): compare/libm/SYSIII.md."
+  },
+  "atan.o": {
+   "file": "atan.c",
+   "status": "exact"
+  },
+  "exp.o": {
+   "file": "exp.c",
+   "status": "exact"
+  },
+  "gamma.o": {
+   "file": "gamma.c",
+   "status": "exact"
+  },
+  "j0.o": {
+   "file": "j0.c",
+   "status": "exact"
+  },
+  "j1.o": {
+   "file": "j1.c",
+   "status": "exact"
+  },
+  "log.o": {
+   "file": "log.c",
+   "status": "exact"
+  },
+  "sin.o": {
+   "file": "sin.c",
+   "status": "exact"
+  },
+  "sinh.o": {
+   "file": "sinh.c",
+   "status": "exact"
+  },
+  "tan.o": {
+   "file": "tan.c",
+   "status": "exact"
+  },
+  "fputil.o": {
+   "file": "fputil.s, sfputil.s",
+   "status": "exact",
+   "note": "PLZ/ASM, no source in System III or BSD: written by host/tools/s2as.py from the original members."
+  }
+ },
+ "functions": {
+  "jn": {
+   "file": "jn.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a negative argument"
+    }
+   ]
+  },
+  "pow": {
+   "file": "pow.c",
+   "status": "exact"
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1943,
+  "of": 2676,
+  "functions": {
+   "overlay": {
+    "reached": "5/9"
+   },
+   "scgov": {
+    "reached": "16/48"
+   },
+   "scgdov": {
+    "reached": "77/102"
+   },
+   "wraps": {
+    "reached": "17/19"
+   },
+   "maxptr": {
+    "reached": "0/10"
+   },
+   "pmain": {
+    "reached": "49/53"
+   },
+   "setproc": {
+    "reached": "50/52"
+   },
+   "openout": {
+    "reached": "15/19"
+   },
+   "putbuf": {
+    "reached": "28/31"
+   },
+   "getbuf": {
+    "reached": "0/31"
+   },
+   "seek": {
+    "reached": "0/21"
+   },
+   "truncate": {
+    "reached": "12/15"
+   },
+   "flush": {
+    "reached": "0/39"
+   },
+   "gettb": {
+    "reached": "0/23"
+   },
+   "gettw": {
+    "reached": "0/18"
+   },
+   "puttb": {
+    "reached": "0/20"
+   },
+   "puttw": {
+    "reached": "0/50"
+   },
+   "putow": {
+    "reached": "14/34"
+   },
+   "putch": {
+    "reached": "15/18"
+   },
+   "blanks": {
+    "reached": "0/16"
+   },
+   "putdecw": {
+    "reached": "0/45"
+   },
+   "puthexw": {
+    "reached": "0/52"
+   },
+   "putstr": {
+    "reached": "19/58"
+   },
+   "puthex4": {
+    "reached": "0/12"
+   },
+   "main": {
+    "reached": "8/15"
+   },
+   "cgmain": {
+    "reached": "34/70"
+   },
+   "initmem": {
+    "reached": "18/22"
+   },
+   "alloc": {
+    "reached": "26/28"
+   },
+   "resetmem": {
+    "reached": "0/10"
+   },
+   "fatal": {
+    "reached": "37/40"
+   },
+   "ioabort": {
+    "reached": "55/63"
+   },
+   "GETSEQ": {
+    "reached": "30/35"
+   },
+   "PUTSEQ": {
+    "reached": "57/61"
+   },
+   "OPEN": {
+    "reached": "95/107"
+   },
+   "DELETE": {
+    "reached": "21/24"
+   },
+   "stop": {
+    "reached": "4/7"
+   },
+   "checkesc": {
+    "reached": "6/33"
+   },
+   "bstream": {
+    "reached": "17/20"
+   },
+   "pass2": {
+    "reached": "0/6"
+   },
+   "pass3": {
+    "reached": "0/6"
+   },
+   "setext": {
+    "reached": "56/59"
+   },
+   "options": {
+    "reached": "47/48"
+   },
+   "openall": {
+    "reached": "120/184"
+   },
+   "procdata": {
+    "reached": "143/183"
+   },
+   "prochdr": {
+    "reached": "113/121"
+   }
+  },
+  "reason": "Functions of the shared units of the PLZ compiler that it never calls (B2i)."
+ }
+}

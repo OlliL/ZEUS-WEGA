@@ -1,0 +1,291 @@
+# The cases of the corpus of putud (compare/putud/corpus.py); the format: host/recon/casefile.py. A case runs on the
+# console (machine: console) with a UDOS disk in drive 0 (an image made by host/tools/udosfs.py) and the model of the
+# 8-bit part behind /dev/ud (host/z8k-emu/models/ud8.py). Compared: the output, what the 8-bit part prints on its console
+# ("8-bit console:" at the end of the record), the disk image and the files. udosfs.py ls shows the directory.
+# Where an expectation comes from: man = /usr/man/man1/putud.1, src = src/wega/cmd/putud.c, k = the coupling software
+# (UDOS/WEGA/K.ACT.S: request L).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== machine base default
+# the machine of every case of this file
+-- case
+machine: ud
+
+== ascii
+# man: putud writes a file in UDOS format onto the floppy; src: an ASCII file, newlines become returns; k: type A, record
+# length 200H, the end mark FFH, the last record filled with FFH
+-- text
+first line
+second line
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud text
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py cat disk.img text | od -c | head -3
+expect: output contains 'text                             A0   -          1 0200    23'
+expect: output contains 'f   i   r   s   t       l   i   n   e  \r'
+
+== binary
+# man: -b the next file is binary: no conversion; k: type B
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+host: printf 'a\nb\n\001\377' > bin
+step: putud -b bin
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py cat disk.img bin | od -c | head -2
+expect: output contains 'bin                              B0   -          1 0200     6'
+expect: output contains 'a  \n   b  \n 001 377'
+
+== b-only-next
+# man: -b holds for the next file only, -B for all files; the second call replaces t2 (ASCII) by a binary file (measured
+# in MAME: an existing file takes the type asked for)
+-- t1
+one
+-- t2
+two
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud -b t1 t2
+step: putud -B t1 t2
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+expect: output contains 't1                               B0'
+expect: output contains 't2                               B0'
+
+== b-then-ascii
+# src: the flags are reset after every file (BINARY, EXEC): the second file is ASCII again
+-- t1
+one
+-- t2
+two
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud -b t1 t2
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+expect: output contains 't1                               B0'
+expect: output contains 't2                               A0'
+
+== verbose
+# man: -v prints the names of the files
+-- text
+x
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud -v text
+expect: output contains 'file text is written to udos-disk'
+
+== many
+# man: several files in one call; a long file (blocks of 64 bytes, several records)
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+host: seq 1 400 > long && printf 'x\n' > short
+step: putud long short
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py cat disk.img long | tr '\r' '\n' | cmp - long && echo long ok
+expect: output contains 'long ok'
+expect: output contains 'long                             A0   -          3 0200   468'
+
+== path
+# src: the directory part of a name is left away (the UDOS name is the last part)
+-- d/sub/text
+x
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud d/sub/text
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+expect: output contains 'text                             A0'
+
+== no-console
+# man: only on the system console ("unable to open /dev/ud"); src (ud driver): open fails without the console
+-- text
+x
+-- case
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud text
+expect: output contains 'unable to open /dev/ud'
+
+== unable-to-open
+# man: "unable to open file": a file WEGA cannot open
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud nosuch
+expect: output contains 'nosuch unable to open file'
+
+# ---- what the source has besides (src, k) -------------------------------------------------------------------------
+
+== zero-length
+# src: an empty file is not sent ("file NAME has length of zero")
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+host: : > empty
+step: putud empty
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+expect: output contains 'file empty has length of zero'
+
+== executable
+# src: an executable file gets the flag EXEC; k: binary and EXEC make type P, EXEC alone (ASCII) changes nothing
+-- prog
+\043!x
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+host: chmod 755 prog && cp prog prog2
+step: putud -b prog prog2
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+expect: output contains 'prog                             P0'
+expect: output contains 'prog2                            A0'
+
+== replace
+# k: an existing file is opened for OUTPUT: its records are deleted and written again; measured in MAME: it takes the
+# record length 200H of the coupling software, its date of creation stays
+-- text
+new contents
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && printf 'old\r' > old && python3 $WEGA_HOST/tools/udosfs.py put disk.img text A 100 old 870101
+step: putud text
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py cat disk.img text
+expect: output contains 'text                             A0   -          1 0200    13 870101   890509'
+expect: output contains 'new contents'
+
+== replace-type
+# measured in MAME (the real coupling software): an existing binary file is replaced by an ASCII file without an error
+# (OPNFIL sets the attributes asked for before OPEN, the type check after it finds them equal)
+-- text
+x
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && printf 'bin' > b && python3 $WEGA_HOST/tools/udosfs.py put disk.img text B 100 b
+step: putud text
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+expect: output contains 'text                             A0   -          1 0200'
+
+== invalid-name
+# k (ISNAME): a name with a blank or ';' is error 46H; the message shows NAMLEN of the last good name (ISNAME sets it only
+# for a good name): here 4 characters of "a b c"
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+host: echo x > good && echo y > 'a b c'
+step: putud good 'a b c'
+expect: output contains 'File a b  Error 46'
+
+== no-disk
+# k: no disk in a drive: NOT READY C2
+-- text
+x
+-- case
+machine: console
+step: putud text
+expect: output contains 'File text Error C2'
+
+== disk-full
+# k: no room on the disk: DISK FULL D3 (the model's writer; the disk is filled first: 2551 sectors are free after
+# formatting, BIG takes 2528 records, its descriptor and 21 pointer sectors; one sector is left, a file needs three)
+-- text
+x
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && head -c 647168 /dev/zero > big && python3 $WEGA_HOST/tools/udosfs.py put disk.img BIG B 100 big
+step: putud text
+expect: output contains 'Error D3'
+
+== descriptor
+# src: -f sends a UDOS file with its descriptor (k: the first 80H bytes: 6 times MAGIC 0D607H and the attributes);
+# a file made by getud -f -b of a procedure file, sent back under another name; -b too: without it putud turns every
+# newline byte of the data into a return, also with -f
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && python3 -c "import sys; sys.stdout.buffer.write(bytes(i * 37 % 256 for i in range(700)))" > p && python3 $WEGA_HOST/tools/udosfs.py put disk.img PROG P 100 p
+step: getud -f -b PROG
+host: mv PROG COPY
+step: putud -f -b COPY
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py cat disk.img COPY | cmp - p && echo same data
+expect: output contains 'COPY                             P0'
+expect: output contains 'same data'
+
+== descriptor-invalid
+# k (WRTDES): -f with a file that does not begin with MAGIC: "INVALID DESCRIPTOR" on the 8-bit console when its first
+# 80H bytes have come (a shorter file never fills the descriptor: not a case, what then happens is not known)
+-- case
+host: seq 1 100 > text
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img
+step: putud -f text
+expect: output contains 'INVALID DESCRIPTOR'
+
+== two-drives
+# measured in MAME: a new file goes onto the last drive that has a disk (drive 1), also when drive 0 has more room
+-- text
+x
+-- case
+machine: console
+machine: drive 0 disk0.img
+machine: drive 1 disk1.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk0.img && python3 $WEGA_HOST/tools/udosfs.py format disk1.img
+step: putud text
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk1.img | grep -q '^text ' && echo on-drive-1
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk0.img | grep -q '^text ' || echo not-on-drive-0
+expect: output contains 'on-drive-1'
+expect: output contains 'not-on-drive-0'
+
+# ---- the signals (src: main, del_pro) -----------------------------------------------------------------------------
+# putud catches INT (del_pro: caught again, the flag del set); HUP, QUIT, ILL, TRAP, IOT, SEGV, SYS, PIPE, ALRM, TERM
+# are ignored. `p` is a FIFO: putud waits in its open until the signal comes.
+
+== signal-int
+# src: INT while p is opened: the open ends with EINTR ("p unable to open file"); del is set, so for the next file the
+# answer to its first block is taken for ESC: CAN, the whole run ends (exit status 1: one file not sent); k: the 8-bit
+# part has the block already and closes the file with it (text has its one block)
+-- text
+first line
+second line
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && mkfifo p
+step: putud p text
+signal: INT after 2
+host: python3 $WEGA_HOST/tools/udosfs.py ls disk.img
+expect: output contains 'p unable to open file'
+expect: output contains 'step 1 putud: exit=1'
+expect: output contains 'text                             A0'
+
+== signal-quit-ignored
+# src: QUIT is ignored: putud goes on waiting in the open (the step ends by its TIMEOUT)
+-- case
+machine: console
+machine: drive 0 disk.img
+host: python3 $WEGA_HOST/tools/udosfs.py format disk.img && mkfifo p
+step: putud p
+signal: QUIT after 2
+expect: exit -999
+

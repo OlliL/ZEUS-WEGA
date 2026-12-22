@@ -1,0 +1,260 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1j",
+ "binary": "/usr/lib/acct/acctcms",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "",
+   "orig": "0x0042",
+   "size_orig": 188,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III acctcms.c with the WEGA sccsid and expand.c of System III's acct/lib; ccv1r with a KCORE of our own (acctdef.h has one only for pdp11 and vax): the sizes fit but ccmp, kcmp (8 bytes each) and print (4 bytes); built since 2026-12-02 (src/common/cmd/acct/Makefile), in OPEN of checkall. KCORE: acctdef.h has a default for WEGA (clicks/4, a guess; 2, 8, 16 change nothing in the differing blocks)."
+  },
+  "dofile": {
+   "file": "",
+   "orig": "0x00fe",
+   "size_orig": 304,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "enter": {
+   "file": "",
+   "orig": "0x022e",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00fe",
+    "0x0302"
+   ]
+  },
+  "fixjunk": {
+   "file": "",
+   "orig": "0x0302",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmadd": {
+   "file": "",
+   "orig": "0x036a",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x022e",
+    "0x0302",
+    "0x0548"
+   ]
+  },
+  "squeeze": {
+   "file": "",
+   "orig": "0x03ce",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ccmp": {
+   "file": "",
+   "orig": "0x049e",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "exact by ccv1j (2026-12-02). Before: ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r). 2026-12-02 (phase B): rule 051 (fcpf f0,f1) needs the right operand in a register: under v1r the conversion float->double of `p2->cm_cpu` is dropped (D63 of v1c keeps it); tried (0, x), (double)x, (float)x, *&x, -(-x) (fneg), x - y == 0, !(x != y): none loads both. ccv1c (D63) has the compare but loses main, enter, ncmp, print and the return temporary of ?: (6 functions).",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
+  },
+  "kcmp": {
+   "file": "",
+   "orig": "0x04dc",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "exact by ccv1j (2026-12-02). Before: ccv1r (best: 12 blocks): the float compare `p1->cm_x == p2->cm_x` is `flds f0; fld sgl f0,f0; fcps f0,mem` in ccv1r, the original loads both (`flds f0; flds f1; fcp f0,f1`) as only ccv1c does (ccv1c is worse elsewhere: 22 blocks); a cast to double changes nothing. Phase B (codgen: float compare of v1c with the rest of v1r). 2026-12-02 (phase B): rule 051 (fcpf f0,f1) needs the right operand in a register: under v1r the conversion float->double of `p2->cm_cpu` is dropped (D63 of v1c keeps it); tried (0, x), (double)x, (float)x, *&x, -(-x) (fneg), x - y == 0, !(x != y): none loads both. ccv1c (D63) has the compare but loses main, enter, ncmp, print and the return temporary of ?: (6 functions).",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
+  },
+  "ncmp": {
+   "file": "",
+   "orig": "0x051a",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "outputa": {
+   "file": "",
+   "orig": "0x0548",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "print": {
+   "file": "",
+   "orig": "0x05c2",
+   "size_orig": 254,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0548"
+   ],
+   "note": "exact by ccv1j (2026-12-02). Before: ccv1r: the floats for printf take an extra `fld sgl` conversion each (8E34 9300); the string addresses differ only by the 20 bytes of code. Same cause as ccmp. Phase B.",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
+  },
+  "outputc": {
+   "file": "",
+   "orig": "0x06c0",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "expand": {
+   "file": "",
+   "orig": "0x06f4",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00fe"
+   ]
+  },
+  "_fltuse": {
+   "file": "",
+   "orig": "0x0736",
+   "size_orig": 2,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": [],
+   "note": "libc: fltioc 0_2 (old/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "_inflt": {
+   "file": "",
+   "orig": "0x0738",
+   "size_orig": 836,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "gcvt": {
+   "file": "",
+   "orig": "0x0a7c",
+   "size_orig": 32,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "fegcvt": {
+   "file": "",
+   "orig": "0x0a9c",
+   "size_orig": 34,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "_fegcvt": {
+   "file": "",
+   "orig": "0x0abe",
+   "size_orig": 470,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  },
+  "freopen": {
+   "file": "",
+   "orig": "0x0c94",
+   "size_orig": 40,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x00fe"
+   ],
+   "note": "libc: freopen 0_2 (old/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10."
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 427,
+  "of": 458,
+  "functions": {
+   "main": {
+    "reached": "62/64"
+   },
+   "dofile": {
+    "reached": "41/56"
+   },
+   "enter": {
+    "reached": "68/75"
+   },
+   "ccmp": {
+    "reached": "11/13"
+   },
+   "kcmp": {
+    "reached": "11/13"
+   },
+   "ncmp": {
+    "reached": "15/17"
+   },
+   "expand": {
+    "reached": "21/22"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

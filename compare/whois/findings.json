@@ -1,0 +1,554 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/whois",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "newuser": {
+   "file": "whois.c",
+   "orig": "0x0042",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c"
+   ],
+   "note": "calloc(1, strlen(name) + 6) as one expression: the word at 4 is the temporary of the nested call, not a local; the new entry is name and five colons (six fields)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "hasmeta": {
+   "file": "whois.c",
+   "orig": "0x00e2",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0d70"
+   ],
+   "note": "the parameter stays in its frame word and is copied into a register local (q = s)",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "copy": {
+   "file": "whois.c",
+   "orig": "0x010c",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c",
+    "0x0762",
+    "0x0cee",
+    "0x0e42",
+    "0x0f0c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "cpfile": {
+   "file": "whois.c",
+   "orig": "0x012a",
+   "size_orig": 242,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c"
+   ],
+   "note": "quirk: the message of an output error passes the FILE pointer for %s",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "modify": {
+   "file": "whois.c",
+   "orig": "0x021c",
+   "size_orig": 536,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0b42"
+   ],
+   "note": "the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: \"%s: not a valid field\" and \"%s: ambiguous field name\" are printed without an argument (the %s prints what r6 holds; fixed under -DSHIPPED: the word typed, KNOWLEDGE.md); a caller without a passwd line only gets \"The password file says you don't exist\" (no newline) and goes on; at the end of the standard input the loop asks \"OK?\" for ever",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-QUIRK"
+   ]
+  },
+  "init": {
+   "file": "whois.c",
+   "orig": "0x0434",
+   "size_orig": 260,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0b42"
+   ],
+   "note": "vm words (OLDCC.md, \"vm\"): ccvm gives the register locals the unused frame words of the original only with the cparse entries in front of the original: five headers after <sys/lockblk.h> (sys/types.h, sys/stat.h, pwd.h, grp.h, sys/dir.h, unused)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "dirname": {
+   "file": "whois.c",
+   "orig": "0x0538",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0434",
+    "0x0cee"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "prentry": {
+   "file": "whois.c",
+   "orig": "0x05ae",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c",
+    "0x0d70"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "rdline": {
+   "file": "whois.c",
+   "orig": "0x0650",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x085c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "error": {
+   "file": "whois.c",
+   "orig": "0x0702",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x012a",
+    "0x021c",
+    "0x0434",
+    "0x0538",
+    "0x0650",
+    "0x0762",
+    "0x07d2",
+    "0x085c",
+    "0x0a26",
+    "0x0b42",
+    "0x0cee",
+    "0x0d70",
+    "0x0dfe",
+    "0x0e42",
+    "0x0f0c",
+    "0x0ff2",
+    "0x12d2",
+    "0x1370"
+   ],
+   "note": "four parameters (the 4th unused: ldm saves r4..r7)",
+   "symptoms": []
+  },
+  "lower": {
+   "file": "whois.c",
+   "orig": "0x0762",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a26"
+   ],
+   "note": "`char *p, *q;` in front of `register n;`: the order of the declarations decides the vm word of n",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "field": {
+   "file": "whois.c",
+   "orig": "0x07d2",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c",
+    "0x05ae",
+    "0x0a26",
+    "0x0ff2"
+   ],
+   "note": "quirk: a field number behind the last field reads past the end of the entry (while (*p++ != ':'))",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "getline": {
+   "file": "whois.c",
+   "orig": "0x085c",
+   "size_orig": 458,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x021c",
+    "0x0434",
+    "0x0a26",
+    "0x0ff2"
+   ],
+   "note": "`*pp = calloc(..); if (*pp == 0)` as two statements (the original loads *pp again)",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "lookup": {
+   "file": "whois.c",
+   "orig": "0x0a26",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c",
+    "0x0d70"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "intr": {
+   "file": "whois.c",
+   "orig": "0x0ad8",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "tolow": {
+   "file": "whois.c",
+   "orig": "0x0b20",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0faa"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "whois.c",
+   "orig": "0x0b42",
+   "size_orig": 336,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "which": {
+   "file": "whois.c",
+   "orig": "0x0c92",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x021c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "oldname": {
+   "file": "whois.c",
+   "orig": "0x0cee",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ff2"
+   ],
+   "note": "`do q--; while (*q != '/');` (cpb on the byte); copy(buf, dirname(path)) without a local: the original has no vm word for one",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-FRAME-SIZE"
+   ]
+  },
+  "find": {
+   "file": "whois.c",
+   "orig": "0x0d70",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0b42"
+   ],
+   "note": "odd form (increment 171): an unused `int unused;` gives e the vm word of the original (OLDCC.md: a word that no count gives stays an unused local)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "mv": {
+   "file": "whois.c",
+   "orig": "0x0dfe",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0ff2"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setfield": {
+   "file": "whois.c",
+   "orig": "0x0e42",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c"
+   ],
+   "note": "strlen(*pe) + strlen(val) + 2 in one expression (the right call first, the left one into a temporary); vm words (OLDCC.md, \"vm\"): ccvm gives the register locals the unused frame words of the original only with the cparse entries in front of the original (the five headers)",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-FRAME-SIZE"
+   ]
+  },
+  "setstr": {
+   "file": "whois.c",
+   "orig": "0x0f0c",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0434"
+   ],
+   "note": "`*pp = calloc(..); if (*pp == 0)` as two statements; vm words (OLDCC.md, \"vm\"): eleven new entries between oldname and setstr give those of setstr and update (11 in front of find, 11 or 12 in front of setstr, 48 in front of oldname); taken as eleven unused `extern int` in front of find (odd form, increment 171). No header of WEGA that a whois would include has that many; of all 85 only <disasm.h> and <sys/text.h> fit. Until 2026-12-16 two lines with 8 and 12 names.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM",
+    "S-REG-RELOAD"
+   ]
+  },
+  "any": {
+   "file": "whois.c",
+   "orig": "0x0f8a",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "dead: never called",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "prefix": {
+   "file": "whois.c",
+   "orig": "0x0faa",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c92"
+   ],
+   "note": "tolow(*a++) != tolow(*b++): the right operand is evaluated first",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "update": {
+   "file": "whois.c",
+   "orig": "0x0ff2",
+   "size_orig": 390,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c"
+   ],
+   "note": "quirks: an empty data base gets the entry twice (once before the loop, once as not found); chown(file, 3) without the group (r5 holds it); its vm words need the eleven entries in front of find (see setstr)",
+   "symptoms": [
+    "S-QUIRK",
+    "S-FRAME-SIZE"
+   ]
+  },
+  "warning": {
+   "file": "whois.c",
+   "orig": "0x1178",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c",
+    "0x0b42",
+    "0x0d70"
+   ],
+   "note": "four parameters (the 4th unused); 's': the second argument is the message, 'S' and 'c': fprintf(stderr, third, second)",
+   "symptoms": []
+  },
+  "gmatch": {
+   "file": "whois.c",
+   "orig": "0x11ce",
+   "size_orig": 260,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0a26"
+   ],
+   "note": "the shell's gmatch as one loop: declarations `char scc, lc; int ok; char c, cc;`, cases in the order [, *, 0, default, ?; \"Missing ]\" goes to the standard output",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-SWITCH",
+    "S-EXPR-BYTE"
+   ]
+  },
+  "lock": {
+   "file": "whois.c",
+   "orig": "0x12d2",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "unlock": {
+   "file": "whois.c",
+   "orig": "0x1370",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0b42",
+    "0x12d2"
+   ],
+   "note": "the parameter is never used; intr and main call it without an argument",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1489,
+  "of": 1668,
+  "functions": {
+   "newuser": {
+    "reached": "48/51"
+   },
+   "cpfile": {
+    "reached": "66/82"
+   },
+   "modify": {
+    "reached": "150/160"
+   },
+   "init": {
+    "reached": "87/91"
+   },
+   "dirname": {
+    "reached": "37/40"
+   },
+   "rdline": {
+    "reached": "55/61"
+   },
+   "error": {
+    "reached": "19/29"
+   },
+   "lower": {
+    "reached": "35/38"
+   },
+   "field": {
+    "reached": "48/51"
+   },
+   "getline": {
+    "reached": "128/146"
+   },
+   "lookup": {
+    "reached": "55/58"
+   },
+   "intr": {
+    "reached": "0/22"
+   },
+   "main": {
+    "reached": "96/107"
+   },
+   "which": {
+    "reached": "35/36"
+   },
+   "oldname": {
+    "reached": "42/45"
+   },
+   "find": {
+    "reached": "48/51"
+   },
+   "mv": {
+    "reached": "15/21"
+   },
+   "setfield": {
+    "reached": "70/73"
+   },
+   "setstr": {
+    "reached": "40/43"
+   },
+   "any": {
+    "reached": "0/16"
+   },
+   "update": {
+    "reached": "107/121"
+   },
+   "warning": {
+    "reached": "25/27"
+   },
+   "lock": {
+    "reached": "38/48"
+   },
+   "unlock": {
+    "reached": "24/30"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

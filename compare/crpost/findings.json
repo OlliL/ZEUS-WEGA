@@ -1,0 +1,120 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/lib/cref/crpost",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "crpost.c",
+   "orig": "0x0042",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "edf": {
+   "file": "crpost.c",
+   "orig": "0x013e",
+   "size_orig": 634,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "copy": {
+   "file": "crpost.c",
+   "orig": "0x03b8",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "comp": {
+   "file": "crpost.c",
+   "orig": "0x03f2",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "get": {
+   "file": "crpost.c",
+   "orig": "0x042a",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x013e"
+   ]
+  },
+  "put": {
+   "file": "crpost.c",
+   "orig": "0x0484",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x013e"
+   ]
+  },
+  "flsh": {
+   "file": "crpost.c",
+   "orig": "0x052a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0484"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 371,
+  "of": 397,
+  "functions": {
+   "main": {
+    "reached": "71/73"
+   },
+   "edf": {
+    "reached": "189/191"
+   },
+   "put": {
+    "reached": "30/50"
+   },
+   "flsh": {
+    "reached": "16/18"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

@@ -1,0 +1,3086 @@
+# The cases of the corpus of tbl (compare/tbl/corpus.py); the format: host/recon/casefile.py. man = src/wega/man/man1/tbl.1 (the WEGA
+# page, usr/man/man1/tbl.1), src = src/common/cmd/text/tbl.d. Each case runs tbl on t.in (the block of the case); \011 is a tab.
+# The messages of the source no case reaches yet: host/increments/175-corpora-completeness.md, tbl.
+
+== plain
+# man: the text outside .TS/.TE is copied; l r c columns, the data separated by tabs
+Text before.
+.TS
+l r c.
+left\011right\011centre
+a\011b\011c
+longer entry\01112\011x
+.TE
+Text after.
+-- case
+step: tbl t.in
+step: tbl < t.in
+step: tbl -
+
+== numeric
+# man: n aligns the numbers at the decimal point (or at \&), a is an alphabetic subcolumn
+.TS
+n a.
+1.5\011one
+22.25\011two and more
+333\011three
+.5\011x
+1\&0\011y
+text\011z
+.TE
+-- case
+step: tbl t.in
+
+== span
+# man: s spans horizontally, ^ vertically; several format lines, the last one for the rest
+.TS
+c s s
+l c r
+l n n.
+A title over all
+name\011first\011second
+alpha\0111\0112
+beta\01110\01120
+.TE
+.TS
+l l
+^ l.
+tall\011one
+\011two
+x\011three
+.TE
+-- case
+step: tbl t.in
+
+== options
+# man: center, expand, box, allbox, doublebox, tab(x), linesize(n), delim(xy)
+.TS
+center;
+l l.
+a\011b
+.TE
+.TS
+expand;
+l r.
+a\011b
+.TE
+.TS
+box;
+l l.
+a\011b
+c\011d
+.TE
+.TS
+allbox;
+c c.
+a\011b
+c\011d
+.TE
+.TS
+doublebox, center;
+l l.
+a\011b
+.TE
+.TS
+tab(:);
+l l.
+a:b
+c:d
+.TE
+.TS
+box, linesize(6), tab(/);
+l l.
+a/b
+.TE
+.TS
+delim($$), box;
+l l.
+$x sub 1$\011text
+.TE
+-- case
+step: tbl t.in
+
+== lines
+# man: _ and = as a data line, as an entry, \_ a short line, \Rx repeats; | and || in the format
+.TS
+l | l || r.
+a\011b\011c
+_
+d\011e\011f
+=
+g\011_\011h
+i\011\_\011j
+k\011=\011l
+m\011\Rx\011n
+.TE
+.TS
+box;
+l | c | r
+_ _ _
+l | c | r.
+one\011two\011three
+1\0112\0113
+.TE
+.TS
+l l.
+_
+a\011b
+_
+.TE
+-- case
+step: tbl t.in
+
+== modifiers
+# man: the key letter modifiers: f font, p size, v spacing, w width, e equal width, t top, z zero width, a number for the gap, u
+.TS
+lfB cfI rf(CW).
+bold\011italic\011cw
+.TE
+.TS
+lp8 cp+2 rp-2.
+a\011b\011c
+.TE
+.TS
+lv12 lw(2i) lw10.
+a\011b\011c
+.TE
+.TS
+le ce re.
+a\011bbbbbb\011c
+.TE
+.TS
+lt l
+^ l.
+top\011one
+\011two
+.TE
+.TS
+lz l5 r0 n.
+zero\011gap five\011none\0111.5
+.TE
+.TS
+L R C N A.
+upper\011case\011keys\0111.5\011a
+.TE
+.TS
+lb li lB.
+bold\011italic\011bold
+.TE
+-- case
+step: tbl t.in
+
+== textblock
+# man: T{ ... T} is a text block; several in a line and in a table
+.TS
+l lw(3i).
+key\011T{
+A block of text that is
+set by troff in a diversion.
+T}
+second\011T{
+Another block.
+T}\011
+.TE
+.TS
+box;
+lw(1i) | lw(1i).
+T{
+left block
+T}\011T{
+right block
+T}
+.TE
+-- case
+step: tbl t.in
+
+== tand
+# man: .T& changes the format within a table; troff requests within the data are passed
+.TS
+c s
+l r.
+Title
+a\0111
+.sp
+b\0112
+.T&
+c s
+r l.
+Second title
+3\011c
+.ft B
+4\011d
+.TE
+-- case
+step: tbl t.in
+
+== vspan
+# man: \^ as an entry is a vertical span; the vertical lines of a boxed table with spans
+.TS
+allbox;
+c c c
+l l l.
+a\011b\011c
+tall\011x\011y
+\^\011z\011w
+\^\011\^\011v
+.TE
+.TS
+box;
+c | c s
+^ | c c
+l | n n.
+name\011values
+\011a\011b
+_
+x\0111\0112
+y\01133\01144
+.TE
+-- case
+step: tbl t.in
+
+== macros
+# src: t1.c: -ms and -mm put the macro file in front, -TX is the 1403 mode (no fractional line motions)
+.TS
+box;
+l l.
+a\011b
+_
+c\011d
+.TE
+-- case
+step: tbl -TX t.in
+step: tbl -ms t.in
+step: tbl -mm t.in
+step: tbl -TX -ms t.in
+step: tbl -x t.in
+
+== files
+# src: several files, - is the standard input, a file that is not there
+.TS
+l.
+one
+.TE
+-- two.in
+between
+.TS
+r.
+two
+.TE
+-- case
+step: tbl t.in two.in
+step: tbl two.in - t.in < two.in
+step: tbl nofile
+step: tbl t.in nofile
+
+== errors-options
+# src: t3.c: Misspelled global option, Illegal option
+.TS
+boxes;
+l.
+a
+.TE
+-- ill.in
+.TS
+box foo;
+l.
+a
+.TE
+-- case
+step: tbl t.in
+step: tbl ill.in
+
+== errors-format
+# src: t4.c: the messages of the format lines
+.TS
+l x.
+a
+.TE
+-- nospec.in
+.TS
+.
+a
+.TE
+-- dot.in
+.TS
+l. l
+a
+.TE
+-- widen.in
+.TS
+l l.
+a\011b
+.T&
+l l l.
+a\011b\011c
+.TE
+-- firsts.in
+.TS
+s l.
+a
+.TE
+-- firstv.in
+.TS
+^ l.
+a
+.TE
+-- font.in
+.TS
+lf(ABC) l.
+a
+.TE
+-- psize.in
+.TS
+lp12345 l.
+a
+.TE
+-- psize2.in
+.TS
+lp99 l.
+a
+.TE
+-- vsize.in
+.TS
+lv12345 l.
+a
+.TE
+-- width.in
+.TS
+lw(12345678901234567890123456) l.
+a
+.TE
+-- eof.in
+.TS
+l l
+-- case
+step: tbl t.in
+step: tbl nospec.in
+step: tbl dot.in
+step: tbl widen.in
+step: tbl firsts.in
+step: tbl firstv.in
+step: tbl font.in
+step: tbl psize.in
+step: tbl psize2.in
+step: tbl vsize.in
+step: tbl width.in
+step: tbl eof.in
+
+== errors-data
+# src: t9.c, t5.c, te.c: no data, vertical spanning in the first row, the unexpected end
+.TS
+l.
+.TE
+-- nolines.in
+.TS
+l.
+.sp
+.TE
+-- vfirst.in
+.TS
+l l.
+\^\011a
+b\011c
+.TE
+-- noend.in
+.TS
+l l.
+a\011b
+-- block.in
+.TS
+l l.
+a\011T{
+never ends
+-- case
+step: tbl t.in
+step: tbl nolines.in
+step: tbl vfirst.in
+step: tbl noend.in
+step: tbl block.in
+
+
+== limits
+# src: the limits of 175 B3: t4.c too many columns (a second format line wider than the first: qcol comes from the first),
+# too long spec line (FLNLIM 200), tr.c too many columns for registers (39 columns), t5.c vertical spanning in the first
+# row (below a full line), t9.c no real lines (more than 200 lines, all full lines), tg.c too many text block diversions
+# (63 blocks), tc.c no delimiters left. tb.c "no space for characters" comes when calloc fails (measured with 150 lines of four entries of 100
+# characters: line 98 in the original, line 83 in the shipped build, whose data are larger): no case, the line depends on the build.
+# Not reachable: "tried to widen table in T&" (findcol limits the columns of every format line to those of the first,
+# so oncol+2 < ncol never holds), "Wierd. No data in table." (yetmore runs only after 200 stored lines), "Too many
+# characters in table" (calloc fails before 20 vectors), "too much backup" (at most FLNLIM+2 characters are put back)
+-- cols2.in
+.TS
+l l,
+l l l l.
+a\011b
+.TE
+-- vfull.in
+.TS
+l.
+_
+\^
+.TE
+-- case
+host: python3 -c "open('ls.in','w').write('.TS\n'+'l'*210+'.\na\n.TE\n')"
+host: python3 -c "open('c39.in','w').write('.TS\n'+'l '*39+'.\n'+'\t'.join('x'*39)+'\n.TE\n')"
+host: python3 -c "open('real.in','w').write('.TS\nl.\n'+'_\n'*250+'.TE\n')"
+host: python3 -c "open('tb.in','w').write('.TS\nl.\n'+'T{\nx\nT}\n'*70+'.TE\n')"
+host: python3 -c "open('dl.in','w').write('.TS\nl.\n'+'\2\3\5\6\7:_~^\x60@;,<=>#%&!/?{}+-*ABCDEFGHIJKMNOPQRSTUVWXZabcdefgjkoqrstuwxyz'+'\n.TE\n')"
+step: tbl cols2.in
+step: tbl vfull.in
+step: tbl ls.in
+step: tbl c39.in
+step: tbl real.in
+step: tbl tb.in
+step: tbl dl.in
+
+== many
+# src: t4.c too many lines in specification (MAXHEAD 44: 45 format lines), 31 columns (MAXCOL 30), a line of 20 entries
+.TS
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l.
+a
+.TE
+-- cols31.in
+.TS
+l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l.
+a
+.TE
+-- cols20.in
+.TS
+l l l l l l l l l l l l l l l l l l l l.
+1\0112\0113\0114\0115\0116\0117\0118\0119\01110\01111\01112\01113\01114\01115\01116\01117\01118\01119\01120
+.TE
+-- case
+step: tbl t.in
+step: tbl cols31.in
+step: tbl cols20.in
+
+== x-tables0
+# every option, format and kind of data: t4.c, t5.c, t6.c, t7.c, t8.c, tv.c, tu.c
+-- t00
+.TS
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t01
+.TS
+box;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t02
+.TS
+allbox;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t03
+.TS
+doublebox;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t04
+.TS
+center box;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t05
+.TS
+expand;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t06
+.TS
+expand allbox;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t07
+.TS
+CENTER DOUBLEBOX;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t08
+.TS
+frame tab(:);
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t09
+.TS
+delim($$) box;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t10
+.TS
+linesize(12) allbox;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t11
+.TS
+tab(@) doubleframe;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- case
+step: tbl t00
+step: tbl t01
+step: tbl t02
+step: tbl t03
+step: tbl t04
+step: tbl t05
+step: tbl t06
+step: tbl t07
+step: tbl t08
+step: tbl t09
+step: tbl t10
+step: tbl t11
+
+== x-tables1
+# every option, format and kind of data: t4.c, t5.c, t6.c, t7.c, t8.c, tv.c, tu.c
+-- t12
+.TS
+EXPAND BOX DELIM(##);
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t13
+.TS
+l | c | r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t14
+.TS
+l || c || r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t15
+.TS
+| l | c | r |.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t16
+.TS
+|| l || c || r ||.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t17
+.TS
+| l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t18
+.TS
+l c r |.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t19
+.TS
+lB cI rf3.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t20
+.TS
+lfB cf(CW) rfI.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t21
+.TS
+lb ci rb.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t22
+.TS
+lp8 cp+2 rp-1.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t23
+.TS
+lv12 cv+2 rv-2.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- case
+step: tbl t12
+step: tbl t13
+step: tbl t14
+step: tbl t15
+step: tbl t16
+step: tbl t17
+step: tbl t18
+step: tbl t19
+step: tbl t20
+step: tbl t21
+step: tbl t22
+step: tbl t23
+
+== x-tables2
+# every option, format and kind of data: t4.c, t5.c, t6.c, t7.c, t8.c, tv.c, tu.c
+-- t24
+.TS
+lw(1i) cw(20) rw5.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t25
+.TS
+le ce re.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t26
+.TS
+lt ct rt.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t27
+.TS
+lT cT rT.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t28
+.TS
+ld cd rd.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t29
+.TS
+l5 c10 r1.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t30
+.TS
+l5|c10||r1.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t31
+.TS
+n n n.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t32
+.TS
+a a a.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t33
+.TS
+n a r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t34
+.TS
+l s r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t35
+.TS
+c s s
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- case
+step: tbl t24
+step: tbl t25
+step: tbl t26
+step: tbl t27
+step: tbl t28
+step: tbl t29
+step: tbl t30
+step: tbl t31
+step: tbl t32
+step: tbl t33
+step: tbl t34
+step: tbl t35
+
+== x-tables3
+# every option, format and kind of data: t4.c, t5.c, t6.c, t7.c, t8.c, tv.c, tu.c
+-- t36
+.TS
+c s s
+_
+l | c | r
+=
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t37
+.TS
+l ^ c
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t38
+.TS
+l l l
+^ l l
+l ^ ^
+l l l.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t39
+.TS
+c, l r n
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t40
+.TS
+L C R.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t41
+.TS
+N A S.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t43
+.TS
+l - r
+l | _ | r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t44
+.TS
+lB5p12v14w(2c) | c | r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t45
+.TS
+lz cz rz.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t46
+.TS
+lu cu ru.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t47
+.TS
+lmXX c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- case
+step: tbl t36
+step: tbl t37
+step: tbl t38
+step: tbl t39
+step: tbl t40
+step: tbl t41
+step: tbl t43
+step: tbl t44
+step: tbl t45
+step: tbl t46
+step: tbl t47
+
+== x-tables4
+# every option, format and kind of data: t4.c, t5.c, t6.c, t7.c, t8.c, tv.c, tu.c
+-- t48
+.TS
+l w(1i) c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t49
+.TS
+l  f  B c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t50
+.TS
+allbox;
+l | c | r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t51
+.TS
+doublebox;
+l | c | r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t52
+.TS
+box;
+l | c | r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t53
+.TS
+allbox;
+| l | c | r |.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t54
+.TS
+doublebox;
+| l | c | r |.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t55
+.TS
+box;
+| l | c | r |.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t56
+.TS
+allbox;
+c s s
+^ l r
+l | c || r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t57
+.TS
+doublebox;
+c s s
+^ l r
+l | c || r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t58
+.TS
+box;
+c s s
+^ l r
+l | c || r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t59
+.TS
+allbox;
+n s a
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- case
+step: tbl t48
+step: tbl t49
+step: tbl t50
+step: tbl t51
+step: tbl t52
+step: tbl t53
+step: tbl t54
+step: tbl t55
+step: tbl t56
+step: tbl t57
+step: tbl t58
+step: tbl t59
+
+== x-tables5
+# every option, format and kind of data: t4.c, t5.c, t6.c, t7.c, t8.c, tv.c, tu.c
+-- t60
+.TS
+doublebox;
+n s a
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t61
+.TS
+box;
+n s a
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- t62
+.TS
+box;
+l l.
+a	b
+.sp
+c	d
+.T&
+c c c.
+e	f
+.T&
+r | r.
+g	h
+_
+.ft B
+i	j
+.TE
+-- t63
+.TS
+l l l.
+a	b	c	d	e
+x
+
+y	z
+\
+q	r
+cont\
+inued	b
+.TE
+-- t64
+.TS
+n.
+1
+22.5
+-3.125
+1,234.5
+abc
+1.2.3
+\&
+5\&6
+$3.00
+10%
+.
+1.
+.TE
+-- t65
+.TS
+delim($$);
+n l.
+$x sup 2$	$y$
+1.5 $z$	$a b
+.TE
+-- t66
+.TS
+box;
+l l.
+\s+2big\s0	\fBbold\fR
+\h'1i'x	\(em
+\^	\^
+.TE
+-- t67
+.TS
+l.
+line 0
+line 1
+line 2
+line 3
+line 4
+line 5
+line 6
+line 7
+line 8
+line 9
+line 10
+line 11
+line 12
+line 13
+line 14
+line 15
+line 16
+line 17
+line 18
+line 19
+line 20
+line 21
+line 22
+line 23
+line 24
+line 25
+line 26
+line 27
+line 28
+line 29
+line 30
+line 31
+line 32
+line 33
+line 34
+line 35
+line 36
+line 37
+line 38
+line 39
+line 40
+line 41
+line 42
+line 43
+line 44
+line 45
+line 46
+line 47
+line 48
+line 49
+line 50
+line 51
+line 52
+line 53
+line 54
+line 55
+line 56
+line 57
+line 58
+line 59
+line 60
+line 61
+line 62
+line 63
+line 64
+line 65
+line 66
+line 67
+line 68
+line 69
+line 70
+line 71
+line 72
+line 73
+line 74
+line 75
+line 76
+line 77
+line 78
+line 79
+line 80
+line 81
+line 82
+line 83
+line 84
+line 85
+line 86
+line 87
+line 88
+line 89
+line 90
+line 91
+line 92
+line 93
+line 94
+line 95
+line 96
+line 97
+line 98
+line 99
+line 100
+line 101
+line 102
+line 103
+line 104
+line 105
+line 106
+line 107
+line 108
+line 109
+line 110
+line 111
+line 112
+line 113
+line 114
+line 115
+line 116
+line 117
+line 118
+line 119
+line 120
+line 121
+line 122
+line 123
+line 124
+line 125
+line 126
+line 127
+line 128
+line 129
+line 130
+line 131
+line 132
+line 133
+line 134
+line 135
+line 136
+line 137
+line 138
+line 139
+line 140
+line 141
+line 142
+line 143
+line 144
+line 145
+line 146
+line 147
+line 148
+line 149
+line 150
+line 151
+line 152
+line 153
+line 154
+line 155
+line 156
+line 157
+line 158
+line 159
+line 160
+line 161
+line 162
+line 163
+line 164
+line 165
+line 166
+line 167
+line 168
+line 169
+line 170
+line 171
+line 172
+line 173
+line 174
+line 175
+line 176
+line 177
+line 178
+line 179
+line 180
+line 181
+line 182
+line 183
+line 184
+line 185
+line 186
+line 187
+line 188
+line 189
+line 190
+line 191
+line 192
+line 193
+line 194
+line 195
+line 196
+line 197
+line 198
+line 199
+line 200
+line 201
+line 202
+line 203
+line 204
+line 205
+line 206
+line 207
+line 208
+line 209
+line 210
+line 211
+line 212
+line 213
+line 214
+line 215
+line 216
+line 217
+line 218
+line 219
+line 220
+line 221
+line 222
+line 223
+line 224
+line 225
+line 226
+line 227
+line 228
+line 229
+_
+=
+.sp
+last
+\^
+.TE
+-- t68
+.TS
+box;
+l n a.
+line 0	0.0	z0
+line 1	1.7	z1
+line 2	2.14	z2
+line 3	3.21	z3
+line 4	4.28	z4
+line 5	5.35	z5
+line 6	6.42	z6
+line 7	7.49	z7
+line 8	8.56	z8
+line 9	9.63	z9
+line 10	10.70	z10
+line 11	11.77	z11
+line 12	12.84	z12
+line 13	13.91	z13
+line 14	14.98	z14
+line 15	15.105	z15
+line 16	16.112	z16
+line 17	17.119	z17
+line 18	18.126	z18
+line 19	19.133	z19
+line 20	20.140	z20
+line 21	21.147	z21
+line 22	22.154	z22
+line 23	23.161	z23
+line 24	24.168	z24
+line 25	25.175	z25
+line 26	26.182	z26
+line 27	27.189	z27
+line 28	28.196	z28
+line 29	29.203	z29
+line 30	30.210	z30
+line 31	31.217	z31
+line 32	32.224	z32
+line 33	33.231	z33
+line 34	34.238	z34
+line 35	35.245	z35
+line 36	36.252	z36
+line 37	37.259	z37
+line 38	38.266	z38
+line 39	39.273	z39
+line 40	40.280	z40
+line 41	41.287	z41
+line 42	42.294	z42
+line 43	43.301	z43
+line 44	44.308	z44
+line 45	45.315	z45
+line 46	46.322	z46
+line 47	47.329	z47
+line 48	48.336	z48
+line 49	49.343	z49
+line 50	50.350	z50
+line 51	51.357	z51
+line 52	52.364	z52
+line 53	53.371	z53
+line 54	54.378	z54
+line 55	55.385	z55
+line 56	56.392	z56
+line 57	57.399	z57
+line 58	58.406	z58
+line 59	59.413	z59
+line 60	60.420	z60
+line 61	61.427	z61
+line 62	62.434	z62
+line 63	63.441	z63
+line 64	64.448	z64
+line 65	65.455	z65
+line 66	66.462	z66
+line 67	67.469	z67
+line 68	68.476	z68
+line 69	69.483	z69
+line 70	70.490	z70
+line 71	71.497	z71
+line 72	72.504	z72
+line 73	73.511	z73
+line 74	74.518	z74
+line 75	75.525	z75
+line 76	76.532	z76
+line 77	77.539	z77
+line 78	78.546	z78
+line 79	79.553	z79
+line 80	80.560	z80
+line 81	81.567	z81
+line 82	82.574	z82
+line 83	83.581	z83
+line 84	84.588	z84
+line 85	85.595	z85
+line 86	86.602	z86
+line 87	87.609	z87
+line 88	88.616	z88
+line 89	89.623	z89
+line 90	90.630	z90
+line 91	91.637	z91
+line 92	92.644	z92
+line 93	93.651	z93
+line 94	94.658	z94
+line 95	95.665	z95
+line 96	96.672	z96
+line 97	97.679	z97
+line 98	98.686	z98
+line 99	99.693	z99
+line 100	100.700	z100
+line 101	101.707	z101
+line 102	102.714	z102
+line 103	103.721	z103
+line 104	104.728	z104
+line 105	105.735	z105
+line 106	106.742	z106
+line 107	107.749	z107
+line 108	108.756	z108
+line 109	109.763	z109
+line 110	110.770	z110
+line 111	111.777	z111
+line 112	112.784	z112
+line 113	113.791	z113
+line 114	114.798	z114
+line 115	115.805	z115
+line 116	116.812	z116
+line 117	117.819	z117
+line 118	118.826	z118
+line 119	119.833	z119
+line 120	120.840	z120
+line 121	121.847	z121
+line 122	122.854	z122
+line 123	123.861	z123
+line 124	124.868	z124
+line 125	125.875	z125
+line 126	126.882	z126
+line 127	127.889	z127
+line 128	128.896	z128
+line 129	129.903	z129
+line 130	130.910	z130
+line 131	131.917	z131
+line 132	132.924	z132
+line 133	133.931	z133
+line 134	134.938	z134
+line 135	135.945	z135
+line 136	136.952	z136
+line 137	137.959	z137
+line 138	138.966	z138
+line 139	139.973	z139
+line 140	140.980	z140
+line 141	141.987	z141
+line 142	142.994	z142
+line 143	143.1001	z143
+line 144	144.1008	z144
+line 145	145.1015	z145
+line 146	146.1022	z146
+line 147	147.1029	z147
+line 148	148.1036	z148
+line 149	149.1043	z149
+line 150	150.1050	z150
+line 151	151.1057	z151
+line 152	152.1064	z152
+line 153	153.1071	z153
+line 154	154.1078	z154
+line 155	155.1085	z155
+line 156	156.1092	z156
+line 157	157.1099	z157
+line 158	158.1106	z158
+line 159	159.1113	z159
+line 160	160.1120	z160
+line 161	161.1127	z161
+line 162	162.1134	z162
+line 163	163.1141	z163
+line 164	164.1148	z164
+line 165	165.1155	z165
+line 166	166.1162	z166
+line 167	167.1169	z167
+line 168	168.1176	z168
+line 169	169.1183	z169
+line 170	170.1190	z170
+line 171	171.1197	z171
+line 172	172.1204	z172
+line 173	173.1211	z173
+line 174	174.1218	z174
+line 175	175.1225	z175
+line 176	176.1232	z176
+line 177	177.1239	z177
+line 178	178.1246	z178
+line 179	179.1253	z179
+line 180	180.1260	z180
+line 181	181.1267	z181
+line 182	182.1274	z182
+line 183	183.1281	z183
+line 184	184.1288	z184
+line 185	185.1295	z185
+line 186	186.1302	z186
+line 187	187.1309	z187
+line 188	188.1316	z188
+line 189	189.1323	z189
+line 190	190.1330	z190
+line 191	191.1337	z191
+line 192	192.1344	z192
+line 193	193.1351	z193
+line 194	194.1358	z194
+line 195	195.1365	z195
+line 196	196.1372	z196
+line 197	197.1379	z197
+line 198	198.1386	z198
+line 199	199.1393	z199
+line 200	200.1400	z200
+line 201	201.1407	z201
+line 202	202.1414	z202
+line 203	203.1421	z203
+line 204	204.1428	z204
+line 205	205.1435	z205
+line 206	206.1442	z206
+line 207	207.1449	z207
+line 208	208.1456	z208
+line 209	209.1463	z209
+line 210	210.1470	z210
+line 211	211.1477	z211
+line 212	212.1484	z212
+line 213	213.1491	z213
+line 214	214.1498	z214
+line 215	215.1505	z215
+line 216	216.1512	z216
+line 217	217.1519	z217
+line 218	218.1526	z218
+line 219	219.1533	z219
+line 220	220.1540	z220
+line 221	221.1547	z221
+line 222	222.1554	z222
+line 223	223.1561	z223
+line 224	224.1568	z224
+line 225	225.1575	z225
+line 226	226.1582	z226
+line 227	227.1589	z227
+line 228	228.1596	z228
+line 229	229.1603	z229
+_
+last	1.25	x
+.TE
+-- t69
+.TS
+l l l l l l l l l l l l l l l l l l l l.
+c0	c1	c2	c3	c4	c5	c6	c7	c8	c9	c10	c11	c12	c13	c14	c15	c16	c17	c18	c19
+.TE
+-- t70
+.TS
+allbox;
+cw(1) cw(1) cw(1) cw(1) cw(1) cw(1) cw(1) cw(1) cw(1) cw(1).
+T{
+t0
+T}	T{
+t0
+T}	T{
+t0
+T}	T{
+t0
+T}	T{
+t0
+T}	T{
+t0
+T}	T{
+t0
+T}	T{
+t0
+T}	T{
+t0
+T}	T{
+t0
+T}
+T{
+t0
+T}	T{
+t1
+T}	T{
+t2
+T}	T{
+t3
+T}	T{
+t4
+T}	T{
+t5
+T}	T{
+t6
+T}	T{
+t7
+T}	T{
+t8
+T}	T{
+t9
+T}
+T{
+t0
+T}	T{
+t2
+T}	T{
+t4
+T}	T{
+t6
+T}	T{
+t8
+T}	T{
+t10
+T}	T{
+t12
+T}	T{
+t14
+T}	T{
+t16
+T}	T{
+t18
+T}
+T{
+t0
+T}	T{
+t3
+T}	T{
+t6
+T}	T{
+t9
+T}	T{
+t12
+T}	T{
+t15
+T}	T{
+t18
+T}	T{
+t21
+T}	T{
+t24
+T}	T{
+t27
+T}
+.TE
+-- t71
+.TS H
+l l.
+head	x
+.TH
+a	b
+.TE
+-- case
+step: tbl t60
+step: tbl t61
+step: tbl t62
+step: tbl t63
+step: tbl t64
+step: tbl t65
+step: tbl t66
+step: tbl t67
+step: tbl t68
+step: tbl t69
+step: tbl t70
+step: tbl t71
+
+== x-tables6
+# every option, format and kind of data: t4.c, t5.c, t6.c, t7.c, t8.c, tv.c, tu.c
+-- t72
+.lf 5
+.de XX
+..
+.TS
+box;
+l.
+x
+.TE
+.TS
+l
+.TE
+-- case
+step: tbl t72
+
+== x-bad
+# the messages of the source
+-- b00
+.TS
+l q.
+a
+.TE
+-- b01
+.TS
+foo;
+l.
+a
+.TE
+-- b02
+.TS
+boxx;
+l.
+a
+.TE
+-- b03
+.TS
+l. x
+a
+.TE
+-- b04
+.TS
+l
+-- b05
+.TS
+box;
+-- b06
+.TS
+lf(B.
+a
+.TE
+-- b07
+.TS
+lp99.
+a
+.TE
+-- b08
+.TS
+lp+20.
+a
+.TE
+-- b09
+.TS
+lp1000.
+a
+.TE
+-- b10
+.TS
+lv500.
+a
+.TE
+-- b11
+.TS
+s l.
+a	b
+.TE
+-- b12
+.TS
+^ l.
+a	b
+.TE
+-- b13
+.TS
+.
+a
+.TE
+-- b14
+.TS
+l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l.
+a
+.TE
+-- b15
+.TS
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l
+l l.
+a	b
+.TE
+-- b16
+.TS
+l.
+.TE
+-- b17
+.TS
+l.
+
+-- b18
+.TS
+l.
+T{
+open
+-- b19
+.TS
+l.
+T{
+a
+.TE
+b
+.TE
+-- b20
+.TS
+l l.
+a	b
+.T&
+l l l l l.
+a	b
+.TE
+-- b21
+.TS
+llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll.
+a
+.TE
+-- b22
+.TS
+l.
+_
+=
+.TE
+-- b23
+.TS
+tab(
+l.
+a
+.TE
+-- b24
+.TS
+l.
+T{
+b0
+T}
+T{
+b1
+T}
+T{
+b2
+T}
+T{
+b3
+T}
+T{
+b4
+T}
+T{
+b5
+T}
+T{
+b6
+T}
+T{
+b7
+T}
+T{
+b8
+T}
+T{
+b9
+T}
+T{
+b10
+T}
+T{
+b11
+T}
+T{
+b12
+T}
+T{
+b13
+T}
+T{
+b14
+T}
+T{
+b15
+T}
+T{
+b16
+T}
+T{
+b17
+T}
+T{
+b18
+T}
+T{
+b19
+T}
+T{
+b20
+T}
+T{
+b21
+T}
+T{
+b22
+T}
+T{
+b23
+T}
+T{
+b24
+T}
+T{
+b25
+T}
+T{
+b26
+T}
+T{
+b27
+T}
+T{
+b28
+T}
+T{
+b29
+T}
+T{
+b30
+T}
+T{
+b31
+T}
+T{
+b32
+T}
+T{
+b33
+T}
+T{
+b34
+T}
+T{
+b35
+T}
+T{
+b36
+T}
+T{
+b37
+T}
+T{
+b38
+T}
+T{
+b39
+T}
+T{
+b40
+T}
+T{
+b41
+T}
+T{
+b42
+T}
+T{
+b43
+T}
+T{
+b44
+T}
+T{
+b45
+T}
+T{
+b46
+T}
+T{
+b47
+T}
+T{
+b48
+T}
+T{
+b49
+T}
+T{
+b50
+T}
+T{
+b51
+T}
+T{
+b52
+T}
+T{
+b53
+T}
+T{
+b54
+T}
+T{
+b55
+T}
+T{
+b56
+T}
+T{
+b57
+T}
+T{
+b58
+T}
+T{
+b59
+T}
+.TE
+-- b25
+.TS
+l.
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+.TE
+-- b26
+.TS
+l.
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+.TE
+-- b27
+.TS
+lw(0i) lw(1i) lw(2i) lw(3i) lw(4i) lw(5i) lw(6i) lw(7i) lw(8i) lw(9i) lw(10i) lw(11i) lw(12i) lw(13i) lw(14i) lw(15i) lw(16i) lw(17i) lw(18i) lw(19i) lw(20i) lw(21i) lw(22i) lw(23i) lw(24i) lw(25i) lw(26i) lw(27i) lw(28i) lw(29i).
+a
+.TE
+-- b28
+.TS
+l w.
+a
+.TE
+-- b29
+.TS
+delim(;
+l.
+a
+.TE
+-- case
+step: tbl b00
+step: tbl b01
+step: tbl b02
+step: tbl b03
+step: tbl b04
+step: tbl b05
+step: tbl b06
+step: tbl b07
+step: tbl b08
+step: tbl b09
+step: tbl b10
+step: tbl b11
+step: tbl b12
+step: tbl b13
+step: tbl b14
+step: tbl b15
+step: tbl b16
+step: tbl b17
+step: tbl b18
+step: tbl b19
+step: tbl b20
+step: tbl b21
+step: tbl b22
+step: tbl b23
+step: tbl b24
+step: tbl b25
+step: tbl b26
+step: tbl b27
+step: tbl b28
+step: tbl b29
+
+== x-options
+# the options and the files
+-- a
+.TS
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- b
+.TS
+box;
+l c r.
+a	bb	ccc
+1.5	22	3.25
+\^	x	y
+_
+=
+left	T{
+text block
+of lines
+T}	right
+	T{
+T}	
+\_	\=	_
+\Rx	-	\&.5
+.TE
+-- case
+step: tbl -ms a
+step: tbl -mm a
+step: tbl -me a
+step: tbl -TX a
+step: tbl -T a
+step: tbl -x a
+step: tbl -q a
+step: tbl a b
+step: tbl a nofile b
+step: tbl nofile
+step: tbl 
+stdin: a

@@ -1,0 +1,171 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/etc/icheck",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "icheck.c",
+   "orig": "0x0042",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "check": {
+   "file": "icheck.c",
+   "orig": "0x0106",
+   "size_orig": 692,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "pass1": {
+   "file": "icheck.c",
+   "orig": "0x03ba",
+   "size_orig": 614,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106"
+   ],
+   "note": "WEGA: a FIFO (IFIFO) is a known mode, not counted and not \"bad file mode\" (V7: \"bad mode\").",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a FIFO is a known mode; another message"
+    }
+   ]
+  },
+  "chk": {
+   "file": "icheck.c",
+   "orig": "0x0620",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106",
+    "0x03ba"
+   ]
+  },
+  "duped": {
+   "file": "icheck.c",
+   "orig": "0x06c4",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106",
+    "0x0620",
+    "0x0938"
+   ]
+  },
+  "alloc": {
+   "file": "icheck.c",
+   "orig": "0x072e",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106"
+   ]
+  },
+  "bfree": {
+   "file": "icheck.c",
+   "orig": "0x0800",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0938"
+   ]
+  },
+  "bread": {
+   "file": "icheck.c",
+   "orig": "0x0894",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106",
+    "0x03ba",
+    "0x072e"
+   ]
+  },
+  "bwrite": {
+   "file": "icheck.c",
+   "orig": "0x08fc",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0800",
+    "0x0938"
+   ]
+  },
+  "makefree": {
+   "file": "icheck.c",
+   "orig": "0x0938",
+   "size_orig": 396,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0106"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 632,
+  "of": 818,
+  "functions": {
+   "check": {
+    "reached": "194/202"
+   },
+   "pass1": {
+    "reached": "48/191"
+   },
+   "alloc": {
+    "reached": "47/58"
+   },
+   "bread": {
+    "reached": "17/32"
+   },
+   "bwrite": {
+    "reached": "15/18"
+   },
+   "makefree": {
+    "reached": "121/127"
+   }
+  },
+  "reason": "pass1 for indirect blocks (files larger than ten blocks on the image) and the errors of bread and bwrite on a device."
+ }
+}

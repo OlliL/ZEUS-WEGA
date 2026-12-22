@@ -1,0 +1,107 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/strings",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "strings.c",
+   "orig": "0x0042",
+   "size_orig": 420,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "sep = header.hdr.s_magic == N_MAGIC3 ? 0 : 0: the original makes the compare and stores 0, a separate I&D file is searched in the data of segment 0; the struct of header and the name sep are guessed; main ends without exit",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out with its segments"
+    }
+   ]
+  },
+  "find": {
+   "file": "strings.c",
+   "orig": "0x01e6",
+   "size_orig": 244,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "dirt": {
+   "file": "strings.c",
+   "orig": "0x02da",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e6"
+   ]
+  },
+  "ismagic": {
+   "file": "strings.c",
+   "orig": "0x0316",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out"
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 258,
+  "of": 262,
+  "functions": {
+   "main": {
+    "reached": "141/143"
+   },
+   "find": {
+    "reached": "80/81"
+   },
+   "ismagic": {
+    "reached": "15/16"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

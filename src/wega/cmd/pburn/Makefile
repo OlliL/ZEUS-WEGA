@@ -1,0 +1,13 @@
+# 2.1 is the version on WEGA 3.1
+
+PBURN_VERSION = 2.1
+PREFIX = /
+
+all:
+	cd $(PBURN_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $@
+
+clean:
+	cd $(PBURN_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $@
+
+install:
+	cd $(PBURN_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)

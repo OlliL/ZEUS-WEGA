@@ -1,0 +1,568 @@
+# The cases of the corpus of cu (compare/cu/corpus.py); the format: host/recon/casefile.py. Where an expectation comes
+# from: man = src/wega/man/man1/cu.1, src = src/common/cmd/cu.c (Plexus cu.c with the changes of WEGA, -Dddt). The L-devices of
+# the WEGA tree has the DIR lines tty4 .. tty7 and no ACU; the emulator has no tty4 (ENXIO): without a "machine: line" a connection ends at
+# "Connect failed". The lock file
+# /usr/spool/uucp/LCK..tty4 is made and removed by the child of die.
+
+== usage
+# src: no telephone number
+-- case
+step: cu
+expect: output contains 'usage: cu [-s speed] [-a acu] [-l line] [ h ] [-o | -e] telno | "dir"'
+expect: exit 1
+
+== bad-telno
+# src: a character that is not in legal[]; display takes the '%' of msg[20] for a format (quirk: '' in place of '%')
+-- case
+step: cu 12x34
+expect: output contains "Only digits, '&', '', ' '(space) or '-'s in telno"
+expect: exit 1
+
+== dir-no-line
+# man: dir needs -l
+-- case
+step: cu dir
+expect: output contains 'usage: cu'
+expect: exit 1
+
+== parity-both
+# src: -e and -o together
+-- case
+step: cu -e -o 123
+expect: output contains 'usage: cu'
+expect: exit 1
+
+== bad-option
+# src: an unknown option
+-- case
+step: cu -x 123
+expect: output contains 'usage: cu'
+expect: exit 1
+
+== dir-line
+# man: -l line dir: the line of L-devices, its speed from there (9600); the open fails in the emulator
+-- case
+step: cu -l tty4 dir
+expect: output contains '/dev/tty4: No such device or address'
+expect: output contains 'Connect failed: line problem'
+expect: exit 6
+
+== dir-line-path
+# src: the line given as /dev/tty4
+-- case
+step: cu -l /dev/tty4 dir
+expect: output contains 'Connect failed: line problem'
+expect: exit 6
+
+== no-line
+# src: a line that L-devices does not have
+-- case
+step: cu -l tty9 dir
+expect: output contains 'Device "tty9" not known'
+expect: exit 8
+
+== no-acu
+# src: a number without an ACU line in L-devices
+-- case
+step: cu 5551234
+expect: output contains 'No line known at 300 baud'
+expect: exit 8
+
+== no-acu-speed
+# man: -s speed
+-- case
+step: cu -s 1200 5551234
+expect: output contains 'No line known at 1200 baud'
+expect: exit 8
+
+== acu-named
+# src: -a acu and no ACU line
+-- case
+step: cu -a acu0 5551234
+expect: output contains 'Device "acu0" not known'
+expect: exit 8
+
+== line-and-acu
+# src: -l and -a together
+-- case
+step: cu -l tty4 -a acu0 5551234
+expect: output contains '"tty4" with "acu0" not known at 300 baud'
+expect: exit 8
+
+== hayes-telno
+# src: the characters of WEGA in a number (blank, ATDK, &, %, comma, /, ?)
+-- case
+step: cu 'ATD 0,1&2%3/4?'
+expect: output contains 'No line known at 300 baud'
+
+== debug
+# src: -d (ddt): the trace of find_dev, connect, die and mode
+-- case
+step: cu -d -l tty4 dir
+expect: output contains 'call find_dev(, tty4, 300)'
+expect: output contains 'L-devices: DIR tty4 tty4 9600'
+expect: output contains 'call connect(/dev/tty4,/dev/tty4,dir,9600)'
+expect: output contains 'connect ends with er=6, fd=-1'
+expect: output contains 'call die(6)'
+expect: exit 6
+
+== speed-kept
+# src (WEGA): -s keeps the speed against the one of L-devices (sflag)
+-- case
+step: cu -d -s 1200 -l tty4 dir
+expect: output contains 'call connect(/dev/tty4,/dev/tty4,dir,1200)'
+
+# ---- with a peer on the line (machine: line; what it got is in peer.log) ----
+
+== direct
+# man: cu -l LINE dir: the line of L-devices, the terminal raw, ~. ends the connection
+-- peer
+send \r\nlogin:\s
+expect guest\r
+send \r\nhello\r\n$\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp; echo 'DIR tty2 0 9600' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type 'guest\r'
+operator: at '$ ' type '~.\r'
+expect: output contains "Connected"
+expect: output contains "Disconnected"
+
+== dial
+# man: cu TELNO: the number, ended with <. src find_dev: the dialer is the line itself, not the third word of L-devices (quirk)
+-- acu
+expect <
+-- peer
+expect 4711<
+send \r\nlogin:\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp; echo 'ACU tty2 tty3 300' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu 4711
+operator: at 'login: ' type '~.\r'
+expect: file peer.log contains "4711<"
+
+== escapes
+# the escapes: one that is none, ~~, a break (~%b, ~%break), ~%nostop, a command that is none, wrong numbers of arguments, a file that is not there;
+# erase, kill and DEL in the line of an escape
+-- peer
+send \r\nlogin:\s
+expect ~tilde
+send \r\ngot one\s
+expect last
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type '~x\r'
+operator: at 'start line' type '~~tilde\r'
+operator: at 'got one ' type '~%b\r~%break\r~%nostop\r~%foo\r'
+operator: at 'foo unknown' type '~%take\r'
+operator: at 'take from' type '~%put\r'
+operator: at 'put from' type '~%put none\r'
+operator: at 'open: none' type '~ab\177'
+operator: at 'ab' type '~%fox\010o\r'
+operator: at 'unknown to cu' type 'last\r'
+operator: at 'bye ' type '~.\r'
+expect: output contains '~%foo unknown to cu'
+expect: output contains 'usage: ~%take from [to]'
+expect: output contains 'usage: ~%put from [to]'
+expect: output contains 'Can not open: none'
+expect: file peer.log contains "~tilde"
+expect: file peer.log contains "logout"
+
+== shell
+# ~!command, ~! (a shell here), ~$command: its output goes to the line; ~.. ends without "logout"
+-- peer
+send \r\nlogin:\s
+expect to the line
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type '~!echo here; ls\r'
+operator: at 'here' type '~!\r'
+operator: at '# ' type 'echo in the shell\nexit\n'
+operator: at 'in the shell'
+operator: at '!' type '~$echo to the line\r'
+operator: at 'bye ' type '~..\r'
+expect: file peer.log contains "to the line"
+
+== take
+# ~%take from to: the commands for the other side, the diversion ~>:file ... ~>; ~>>:file adds to one (~>>file: the first character of the name is lost); a file that cannot be made; a lone ~>x line
+-- peer
+send \r\nlogin:\s
+expect mesg y
+send \r\n~>:to\r\nline one\r\nline two\r\n~>\r\n
+wait 1
+send first\s
+expect cat from
+send \r\n~>>:to\r\nline three\r\n~>queer\r\n~>\r\n~>>new\r\nx\r\n~>\r\n~>:no/dir\r\nshown\r\n~>\r\n
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type '~%take from to\r'
+operator: at 'first ' type '~%take from\r'
+operator: at 'bye ' type '~.\r'
+expect: output contains '2 lines/'
+expect: output contains "Can't divert no/dir"
+expect: file to contains "line three"
+expect: file ew contains "x"
+
+== take-long
+# a line of more than 512 characters in a diversion
+-- long
+0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+-- peer
+send \r\nlogin:\s
+send \r\n~>:to\r\n
+file long
+send ~>\r\n
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'bye ' type '~.\r'
+expect: output contains '2 lines/'
+
+== take-interrupted
+# DEL while a ~%take is under way: "file transmission interrupted", the end of the diversion is asked for; the NUL character: a break
+-- peer
+send \r\nlogin:\s
+expect mesg y
+send \r\nnow\s
+expect echo '~>'
+expect a
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type '~%take from to\r'
+operator: at 'now ' type '\177'
+operator: at 'interrupted' type 'a\000'
+operator: at 'bye ' type '~.\r'
+expect: output contains 'file transmission interrupted'
+
+== put
+# ~%put from to: stty -echo, the lines, the erase and kill characters of this terminal with \\, ^D; a pause every 256 characters
+-- from
+line 0 with some words, \010 and \025 and \043 and @ x
+line 1 with some words, \010 and \025 and \043 and @ x
+line 2 with some words, \010 and \025 and \043 and @ x
+line 3 with some words, \010 and \025 and \043 and @ x
+line 4 with some words, \010 and \025 and \043 and @ x
+line 5 with some words, \010 and \025 and \043 and @ x
+line 6 with some words, \010 and \025 and \043 and @ x
+line 7 with some words, \010 and \025 and \043 and @ x
+line 8 with some words, \010 and \025 and \043 and @ x
+line 9 with some words, \010 and \025 and \043 and @ x
+-- small
+one
+-- peer
+send \r\nlogin:\s
+expect cat - > to
+expect line 9
+expect cat - > small
+expect z
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type '~%put from to\r'
+operator: at 'lines/' type '~%put small\r'
+operator: at '1 lines/' type 'z\r'
+operator: at 'bye ' type '~.\r'
+expect: output contains '10 lines/'
+expect: output contains '1 lines/'
+expect: file peer.log contains "cat - > to"
+
+== put-parity
+# -e: no ~%put ("parity problem"); half duplex: what is typed is shown here
+-- from
+x
+-- peer
+send \r\nlogin:\s
+expect here
+wait 1
+send \r\ngot\s
+expect z
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -h -e -l tty2 dir
+operator: at 'login: ' type 'echoed here\r'
+operator: at 'got ' type '~%put from\r'
+operator: at 'parity problem' type 'z\r'
+operator: at 'bye ' type '~.\r'
+expect: output contains 'echoed here'
+expect: output contains 'parity problem'
+
+== lost
+# the line is lost: "Lost carrier"
+-- peer
+send \r\nlogin:\s
+wait 1
+hangup
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer modem
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -o -l tty2 dir
+operator: at 'Disconnected'
+expect: output contains 'Lost carrier'
+expect: output contains 'Disconnected'
+
+== debug-session
+# -d: the trace of a session, ~t and ~l: the state of terminal and line
+-- peer
+send \r\nlogin:\s
+wait 4
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -d -l tty2 dir
+operator: at 'login: ' type '~t\r'
+operator: at 'fd=0' type '~l\r'
+operator: at 'fd=3' type '~!true\r'
+operator: at 'call shell' type '~%b\r'
+operator: at 'bye ' type '~.\r'
+
+== speed-110
+# the speeds of the list
+-- peer
+send \r\nlogin:\s
+
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -s 110 -l tty2 dir
+operator: at 'login: ' type '~.\r'
+expect: output contains 'Connected'
+
+== speed-150
+# the speeds of the list
+-- peer
+send \r\nlogin:\s
+
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -s 150 -l tty2 dir
+operator: at 'login: ' type '~.\r'
+expect: output contains 'Connected'
+
+== speed-1200
+# the speeds of the list
+-- peer
+send \r\nlogin:\s
+
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -s 1200 -l tty2 dir
+operator: at 'login: ' type '~.\r'
+expect: output contains 'Connected'
+
+== speed-4800
+# the speeds of the list
+-- peer
+send \r\nlogin:\s
+
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -s 4800 -l tty2 dir
+operator: at 'login: ' type '~.\r'
+expect: output contains 'Connected'
+
+== speed-19200
+# the speeds of the list (one that is none: 300)
+-- peer
+send \r\nlogin:\s
+
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -s 19200 -l tty2 dir
+operator: at 'login: ' type '~.\r'
+expect: output contains 'Connected'
+
+== dial-modem
+# a number that begins with K: CR, K and the digits with pauses (a modem of its own)
+-- peer
+expect K47<
+send \r\nlogin:\s
+
+-- acu
+expect <
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu K47
+operator: at 'login: ' type '~.\r'
+expect: file peer.log contains "K47<"
+
+== no-answer
+# the carrier goes after the number: "no answer" after the time of the alarm
+-- peer
+expect <
+hangup
+-- acu
+expect <
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu K1
+operator: at 'failed'
+expect: output contains 'Connect failed: no answer'
+
+== dial-interrupt
+# no carrier: cu waits for ever when it opens the dialer, which is the line itself (no alarm yet); an interrupt ends it
+-- acu
+expect <
+-- case
+machine: console tty
+machine: user 0 0
+machine: device tty2 line:none modem
+machine: line tty3 acu
+machine: pids
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -d 1
+signal: INT after 3
+operator: at 'failed'
+expect: output contains 'Connect failed: interrupt'
+
+== lock-there
+# the line is locked by another one; the next line of the list is taken, then none is free
+-- peer
+send \r\nlogin:\s
+
+-- acu
+expect <
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2
+step: cu 4711
+expect: output contains 'No line available at 300 baud'
+
+== lock-there-line
+# the same with -l
+-- peer
+send \r\nlogin:\s
+
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2
+step: cu -l tty2 dir
+expect: output contains 'Device "tty2" not available'
+
+== acu-of-list
+# -a with an ACU line of the list; -a with a direct line
+-- peer
+expect 12<
+send \r\nlogin:\s
+
+-- acu
+expect <
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\nACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -a tty2 -d 12
+operator: at 'login: ' type '~.\r'
+expect: output contains 'dialing 12<'
+
+== no-list
+# no L-devices
+-- case
+machine: user 0 0
+step: rm -f /usr/lib/uucp/L-devices
+step: cu 1
+expect: output contains 'Can not open: /usr/lib/uucp/L-devices'
+
+== put-interrupted
+# an interrupt while ~%put sends (the emulator looks at the keyboard while cu sleeps)
+-- from
+line
+-- peer
+send \r\nlogin:\s
+expect stty echo
+wait 5
+send \r\nnow\s
+expect z
+wait 1
+send \r\nbye\s
+-- case
+machine: console tty
+machine: user 0 0
+machine: line tty2 peer
+host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
+step: cu -l tty2 dir
+operator: at 'login: ' type '~%put from\r'
+operator: at '~%put from' type '\177'
+operator: at 'bytes' type 'z\r'
+operator: at 'bye ' type '~.\r'
+expect: output contains 'file transmission interrupted'

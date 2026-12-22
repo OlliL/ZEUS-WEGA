@@ -1,0 +1,329 @@
+# Make.usr.bin.2: the single-file commands installed to /usr/bin (a half: WEGA's make has too little memory for all) (Makefile: "The parts"): reset tabs xstr strip ranlib mkstr paste tty xargs pcat wc unpack mesg split pwck tsort uniq ptx pack sdiff prof timex users talk whoami script strings quot whatis whois objhdr objdu objsu sprof.
+
+include Make.vars
+
+PROGS = reset tabs xstr strip ranlib mkstr paste tty xargs pcat wc unpack mesg split pwck tsort uniq ptx pack sdiff \
+	prof timex users talk whoami script strings quot whatis whois objhdr objdu objsu sprof
+
+all: $(PROGS)
+
+reset.o: reset.c
+	$(CC) $(CFLAGS) -c reset.c
+
+reset: crt0-reset.o reset.o $(LIBC)
+	$(LD) -e start -o $@ crt0-reset.o reset.o $(LIBC)
+
+tabs.o: tabs.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c tabs.c
+
+tabs: crt0-tabs.o tabs.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-tabs.o tabs.o $(LIBC_V1)
+
+xstr.o: xstr.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c xstr.c
+
+xstr: crt0-xstr.o xstr.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-xstr.o xstr.o $(LIBC_V11)
+
+mkstr.o: mkstr.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c mkstr.c
+
+mkstr: crt0-mkstr.o mkstr.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-mkstr.o mkstr.o $(LIBC_V11)
+
+strip.o: strip.c
+	$(CCV1) $(CFLAGS) -c strip.c
+
+strip: crt0-strip.o strip.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-strip.o strip.o $(LIBC_V4)
+
+ranlib.o: ranlib.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c ranlib.c
+
+ranlib: crt0-ranlib.o ranlib.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-ranlib.o ranlib.o $(LIBC_V1)
+
+paste.o: paste.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c paste.c
+
+paste: crt0-paste.o paste.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-paste.o paste.o $(LIBC_V1)
+
+tty.o: tty.c
+	$(CCV0) $(CFLAGS) -c tty.c
+
+tty: crt0-tty.o tty.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-tty.o tty.o $(LIBC_V1)
+
+xargs.o: xargs.c
+	$(CCV1) $(CFLAGS) -c xargs.c
+
+xargs: crt0-xargs.o xargs.o $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-xargs.o xargs.o $(LIBC_V4)
+
+pcat.o: pcat.c
+	$(CCV0P) $(PLZ) $(CFLAGS) -c pcat.c
+
+pcat: crt0-pcat.o pcat.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-pcat.o pcat.o $(LIBC_V1)
+
+wc.o: wc.c
+	$(CCV0) $(CFLAGS) $(OLDV7) -c wc.c
+
+wc: crt0-wc.o wc.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-wc.o wc.o $(LIBC_V1)
+
+unpack.o: unpack.c
+	$(CCV0P) $(PLZ) $(CFLAGS) -c unpack.c
+
+unpack: crt0-unpack.o unpack.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-unpack.o unpack.o $(LIBC_V1)
+
+mesg.o: mesg.c
+	$(CCV0) $(CFLAGS) -c mesg.c
+
+mesg: crt0-mesg.o mesg.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-mesg.o mesg.o $(LIBC_V1)
+
+split.o: split.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c split.c
+
+split: crt0-split.o split.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-split.o split.o $(LIBC_V1)
+
+pwck.o: pwck.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c pwck.c
+
+pwck: crt0-pwck.o pwck.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-pwck.o pwck.o $(LIBC_V1)
+
+tsort.o: tsort.c
+	$(CCVM) $(CFLAGS) -c tsort.c
+
+tsort: crt0-tsort.o tsort.o
+	$(LD) -e start -o $@ crt0-tsort.o tsort.o -lc
+
+uniq.o: uniq.c
+	$(CCVM) $(CFLAGS) -c uniq.c
+
+uniq: crt0-uniq.o uniq.o
+	$(LD) -e start -o $@ crt0-uniq.o uniq.o -lc
+
+ptx.o: ptx.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c ptx.c
+
+ptx: crt0-ptx.o ptx.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-ptx.o ptx.o $(LIBC_V1)
+
+pack.o: pack.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c pack.c
+
+pack: crt0-pack.o pack.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-pack.o pack.o $(LIBC_V1)
+
+sdiff.o: sdiff.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c sdiff.c
+
+sdiff: crt0-sdiff.o sdiff.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-sdiff.o sdiff.o $(LIBC_V1)
+
+prof.o: prof.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c prof.c
+
+prof: crt0-prof.o prof.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-prof.o prof.o $(LIBC_V1)
+
+# timex: System III sa/timex.c with the WEGA sccsid, nlist.h (/wega), disk3, struct iostat of the System III elog.h;
+# ccv1, oldv7, libc-v9 (timex.c 1.2 02/17/83)
+timex.o: timex.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c timex.c
+
+timex: crt0-timex.o timex.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-timex.o timex.o $(LIBC_V9)
+
+# users: 4BSD users.c (System III has none) with the WEGA sccsid; ccv0, oldv7, libc-v1 (users.c 1.1 07/24/82)
+users.o: users.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c users.c
+
+users: crt0-users.o users.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-users.o users.o $(LIBC_V1)
+
+# talk: V7 write.c with the WEGA sccsid and a handshake (System III has no talk); ccv0, oldv7, libc-v1 (talk.c 1.2 07/24/82)
+talk.o: talk.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c talk.c
+
+talk: crt0-talk.o talk.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-talk.o talk.o $(LIBC_V1)
+
+# whoami: 4BSD whoami.c (System III has none) with the WEGA sccsid, the uid in a variable and another message; ccvm (whoami.c 1.2 11/18/83)
+whoami.o: whoami.c
+	$(CCVM) $(CFLAGS) -c whoami.c
+
+whoami: crt0-whoami.o whoami.o
+	$(LD) -e start -o $@ crt0-whoami.o whoami.o -lc
+
+# script: 3BSD script.c (System III has none) with the WEGA sccsid; ccv0, oldv7, libc-v1 (script.c 1.2 07/24/82)
+script.o: script.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c script.c
+
+script: crt0-script.o script.o $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-script.o script.o $(LIBC_V1)
+
+# strings: 3BSD strings.c (System III has none) with the WEGA sccsid; ccvm (strings.c 1.3 11/18/83)
+strings.o: strings.c
+	$(CCVM) $(CFLAGS) -c strings.c
+
+strings: crt0-strings.o strings.o
+	$(LD) -e start -o $@ crt0-strings.o strings.o -lc
+
+# quot: V7 quot.c with the WEGA sccsid and changes (getopt, the mounted file systems of /etc/mnttab with getnmount of df,
+# a table of 1000 users found by uid); ccvm (quot.c 2.4 11/18/83)
+quot.o: quot.c
+	$(CCVM) $(CFLAGS) -c quot.c
+
+quot: crt0-quot.o quot.o
+	$(LD) -e start -o $@ crt0-quot.o quot.o -lc
+
+whatis.o: whatis.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c whatis.c
+
+whatis: crt0-whatis.o whatis.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-whatis.o whatis.o $(LIBC_V11)
+
+# whois: no source in WEGA 3.1 (not the network whois of BSD): written from the binary; whois.c 2.5 11/18/83, ccvm
+whois.o: whois.c
+	$(CCVM) $(CFLAGS) -c whois.c
+
+whois: crt0-whois.o whois.o
+	$(LD) -e start -o $@ crt0-whois.o whois.o -lc
+
+# objhdr: a binary of Zilog (objhdr.c 1.5 11/18/83; ZEUS 3.21 has a later build of it), no source in WEGA 3.1: written
+# from the binary; ccvm, the shipped libc
+objhdr.o: objhdr.c
+	$(CCVM) $(CFLAGS) -c objhdr.c
+
+objhdr: crt0-objhdr.o objhdr.o
+	$(LD) -e start -o $@ crt0-objhdr.o objhdr.o -lc
+
+# objdu: a binary of Zilog (objdu.c 1.3 11/18/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
+# ccvm, the shipped libc
+objdu.o: objdu.c
+	$(CCVM) $(CFLAGS) -c objdu.c
+
+objdu: crt0-objdu.o objdu.o
+	$(LD) -e start -o $@ crt0-objdu.o objdu.o -lc
+
+# objsu: a binary of Zilog (objsu.c 1.3 03/25/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
+# ccv1p (the popt of v1j: 03/83), libc-v9 with goodmagic 0_1
+objsu.o: objsu.c
+	$(CCV1P) $(CFLAGS) $(OLDV7) -c objsu.c
+
+objsu: crt0-objsu.o objsu.o $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-objsu.o objsu.o $(LIBC_V9)
+
+# sprof: a binary of Zilog (sprof.c 2.1 11/01/82, ZEUS 3.21 the same): prof.c for the mon.out of segmon(3) (segmented
+# symbols, a table of segment buffers), no -v; ccv0p as prof; libc-v11 (owner 2026-12-08: the libc of the 11/82 programs)
+sprof.o: sprof.c
+	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c sprof.c
+
+sprof: crt0-sprof.o sprof.o $(LIBC_V11)
+	$(LD) -e start -o $@ crt0-sprof.o sprof.o $(LIBC_V11)
+
+crt0-reset.s crt0-tabs.s crt0-xstr.s crt0-strip.s crt0-ranlib.s crt0-mkstr.s crt0-paste.s crt0-tty.s crt0-xargs.s \
+	crt0-pcat.s crt0-wc.s crt0-unpack.s crt0-mesg.s crt0-split.s crt0-pwck.s crt0-tsort.s crt0-uniq.s crt0-ptx.s \
+	crt0-pack.s crt0-sdiff.s crt0-prof.s crt0-timex.s crt0-users.s crt0-talk.s crt0-whoami.s crt0-script.s crt0-strings.s \
+	crt0-quot.s crt0-whatis.s crt0-whois.s crt0-objhdr.s crt0-objdu.s crt0-objsu.s crt0-sprof.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `echo $@ | sed -e 's/^crt0-//' -e 's/\.s$$//'` > $@
+
+crt0-reset.o: crt0-reset.s
+crt0-tabs.o: crt0-tabs.s
+crt0-xstr.o: crt0-xstr.s
+crt0-strip.o: crt0-strip.s
+crt0-ranlib.o: crt0-ranlib.s
+crt0-mkstr.o: crt0-mkstr.s
+crt0-paste.o: crt0-paste.s
+crt0-tty.o: crt0-tty.s
+crt0-xargs.o: crt0-xargs.s
+crt0-pcat.o: crt0-pcat.s
+crt0-wc.o: crt0-wc.s
+crt0-unpack.o: crt0-unpack.s
+crt0-mesg.o: crt0-mesg.s
+crt0-split.o: crt0-split.s
+crt0-pwck.o: crt0-pwck.s
+crt0-tsort.o: crt0-tsort.s
+crt0-uniq.o: crt0-uniq.s
+crt0-ptx.o: crt0-ptx.s
+crt0-pack.o: crt0-pack.s
+crt0-sdiff.o: crt0-sdiff.s
+crt0-prof.o: crt0-prof.s
+crt0-timex.o: crt0-timex.s
+crt0-users.o: crt0-users.s
+crt0-talk.o: crt0-talk.s
+crt0-whoami.o: crt0-whoami.s
+crt0-script.o: crt0-script.s
+crt0-strings.o: crt0-strings.s
+crt0-quot.o: crt0-quot.s
+crt0-whatis.o: crt0-whatis.s
+crt0-whois.o: crt0-whois.s
+crt0-objhdr.o: crt0-objhdr.s
+crt0-objdu.o: crt0-objdu.s
+crt0-objsu.o: crt0-objsu.s
+crt0-sprof.o: crt0-sprof.s
+
+crt0-reset.o crt0-tabs.o crt0-xstr.o crt0-strip.o crt0-ranlib.o crt0-mkstr.o crt0-paste.o crt0-tty.o crt0-xargs.o \
+	crt0-pcat.o crt0-wc.o crt0-unpack.o crt0-mesg.o crt0-split.o crt0-pwck.o crt0-tsort.o crt0-uniq.o crt0-ptx.o \
+	crt0-pack.o crt0-sdiff.o crt0-prof.o crt0-timex.o crt0-users.o crt0-talk.o crt0-whoami.o crt0-script.o crt0-strings.o \
+	crt0-quot.o crt0-whatis.o crt0-whois.o crt0-objhdr.o crt0-objdu.o crt0-objsu.o crt0-sprof.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+
+/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
+
+install: $(PROGS)
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
+	cp mesg     $(PREFIX)/usr/bin/mesg    ; $(STRIP) $(PREFIX)/usr/bin/mesg    ; chmod  751 $(PREFIX)/usr/bin/mesg
+	cp mkstr    $(PREFIX)/usr/bin/mkstr   ; $(STRIP) $(PREFIX)/usr/bin/mkstr
+	cp objdu    $(PREFIX)/usr/bin/objdu   ; $(STRIP) $(PREFIX)/usr/bin/objdu   ; chmod  751 $(PREFIX)/usr/bin/objdu
+	cp objhdr   $(PREFIX)/usr/bin/objhdr  ; $(STRIP) $(PREFIX)/usr/bin/objhdr  ; chmod  751 $(PREFIX)/usr/bin/objhdr
+	cp objsu    $(PREFIX)/usr/bin/objsu   ; $(STRIP) $(PREFIX)/usr/bin/objsu   ; chmod  751 $(PREFIX)/usr/bin/objsu
+	cp pack     $(PREFIX)/usr/bin/pack    ; $(STRIP) $(PREFIX)/usr/bin/pack    ; chmod  751 $(PREFIX)/usr/bin/pack
+	cp paste    $(PREFIX)/usr/bin/paste   ; $(STRIP) $(PREFIX)/usr/bin/paste   ; chmod  751 $(PREFIX)/usr/bin/paste
+	cp pcat     $(PREFIX)/usr/bin/pcat    ; $(STRIP) $(PREFIX)/usr/bin/pcat    ; chmod  751 $(PREFIX)/usr/bin/pcat
+	cp prof     $(PREFIX)/usr/bin/prof    ; $(STRIP) $(PREFIX)/usr/bin/prof    ; chmod  751 $(PREFIX)/usr/bin/prof
+	cp ptx      $(PREFIX)/usr/bin/ptx     ; $(STRIP) $(PREFIX)/usr/bin/ptx     ; chmod  751 $(PREFIX)/usr/bin/ptx
+	cp pwck     $(PREFIX)/usr/bin/pwck    ; $(STRIP) $(PREFIX)/usr/bin/pwck    ; chmod  751 $(PREFIX)/usr/bin/pwck
+	cp quot     $(PREFIX)/usr/bin/quot    ; $(STRIP) $(PREFIX)/usr/bin/quot    ; chmod 4751 $(PREFIX)/usr/bin/quot
+	cp ranlib   $(PREFIX)/usr/bin/ranlib  ; $(STRIP) $(PREFIX)/usr/bin/ranlib
+	cp reset    $(PREFIX)/usr/bin/reset   ; $(STRIP) $(PREFIX)/usr/bin/reset   ; chmod  751 $(PREFIX)/usr/bin/reset
+	cp script   $(PREFIX)/usr/bin/script  ; $(STRIP) $(PREFIX)/usr/bin/script  ; chmod  751 $(PREFIX)/usr/bin/script
+	cp sdiff    $(PREFIX)/usr/bin/sdiff   ; $(STRIP) $(PREFIX)/usr/bin/sdiff   ; chmod  751 $(PREFIX)/usr/bin/sdiff
+	cp split    $(PREFIX)/usr/bin/split   ; $(STRIP) $(PREFIX)/usr/bin/split   ; chmod  751 $(PREFIX)/usr/bin/split
+	cp sprof    $(PREFIX)/usr/bin/sprof   ; $(STRIP) $(PREFIX)/usr/bin/sprof   ; chmod  751 $(PREFIX)/usr/bin/sprof
+	cp strings  $(PREFIX)/usr/bin/strings ; $(STRIP) $(PREFIX)/usr/bin/strings ; chmod  751 $(PREFIX)/usr/bin/strings
+	cp strip    $(PREFIX)/usr/bin/strip   ; $(STRIP) $(PREFIX)/usr/bin/strip
+	cp tabs     $(PREFIX)/usr/bin/tabs    ; $(STRIP) $(PREFIX)/usr/bin/tabs    ; chmod  751 $(PREFIX)/usr/bin/tabs
+	cp talk     $(PREFIX)/usr/bin/talk    ; $(STRIP) $(PREFIX)/usr/bin/talk    ; chmod  751 $(PREFIX)/usr/bin/talk
+	cp timex    $(PREFIX)/usr/bin/timex   ; $(STRIP) $(PREFIX)/usr/bin/timex   ; chmod  751 $(PREFIX)/usr/bin/timex
+	cp tsort    $(PREFIX)/usr/bin/tsort   ; $(STRIP) $(PREFIX)/usr/bin/tsort   ; chmod  751 $(PREFIX)/usr/bin/tsort
+	cp tty      $(PREFIX)/usr/bin/tty     ; $(STRIP) $(PREFIX)/usr/bin/tty     ; chmod  751 $(PREFIX)/usr/bin/tty
+	cp uniq     $(PREFIX)/usr/bin/uniq    ; $(STRIP) $(PREFIX)/usr/bin/uniq    ; chmod  751 $(PREFIX)/usr/bin/uniq
+	cp unpack   $(PREFIX)/usr/bin/unpack  ; $(STRIP) $(PREFIX)/usr/bin/unpack  ; chmod  751 $(PREFIX)/usr/bin/unpack
+	cp users    $(PREFIX)/usr/bin/users   ; $(STRIP) $(PREFIX)/usr/bin/users   ; chmod  751 $(PREFIX)/usr/bin/users
+	cp wc       $(PREFIX)/usr/bin/wc      ; $(STRIP) $(PREFIX)/usr/bin/wc      ; chmod  751 $(PREFIX)/usr/bin/wc
+	cp whatis   $(PREFIX)/usr/bin/whatis  ; $(STRIP) $(PREFIX)/usr/bin/whatis  ; chmod  751 $(PREFIX)/usr/bin/whatis
+	cp whoami   $(PREFIX)/usr/bin/whoami  ; $(STRIP) $(PREFIX)/usr/bin/whoami  ; chmod  751 $(PREFIX)/usr/bin/whoami
+	cp whois    $(PREFIX)/usr/bin/whois   ; $(STRIP) $(PREFIX)/usr/bin/whois   ; chmod 4751 $(PREFIX)/usr/bin/whois
+	cp xargs    $(PREFIX)/usr/bin/xargs   ; $(STRIP) $(PREFIX)/usr/bin/xargs   ; chmod  751 $(PREFIX)/usr/bin/xargs
+	cp xstr     $(PREFIX)/usr/bin/xstr    ; $(STRIP) $(PREFIX)/usr/bin/xstr    ; chmod  751 $(PREFIX)/usr/bin/xstr
+
+clean:
+	rm -f $(PROGS)
+	rm -f reset.o tabs.o xstr.o strip.o ranlib.o mkstr.o paste.o tty.o xargs.o pcat.o
+	rm -f wc.o unpack.o mesg.o split.o pwck.o tsort.o uniq.o ptx.o pack.o sdiff.o
+	rm -f prof.o timex.o users.o talk.o whoami.o script.o strings.o quot.o whatis.o whois.o
+	rm -f objhdr.o objdu.o objsu.o sprof.o
+	rm -f crt0-reset.o crt0-reset.s crt0-tabs.o crt0-tabs.s crt0-xstr.o crt0-xstr.s crt0-strip.o crt0-strip.s crt0-ranlib.o crt0-ranlib.s crt0-mkstr.o crt0-mkstr.s crt0-paste.o crt0-paste.s crt0-tty.o crt0-tty.s crt0-xargs.o crt0-xargs.s crt0-pcat.o crt0-pcat.s
+	rm -f crt0-wc.o crt0-wc.s crt0-unpack.o crt0-unpack.s crt0-mesg.o crt0-mesg.s crt0-split.o crt0-split.s crt0-pwck.o crt0-pwck.s crt0-tsort.o crt0-tsort.s crt0-uniq.o crt0-uniq.s crt0-ptx.o crt0-ptx.s crt0-pack.o crt0-pack.s crt0-sdiff.o crt0-sdiff.s
+	rm -f crt0-prof.o crt0-prof.s crt0-timex.o crt0-timex.s crt0-users.o crt0-users.s crt0-talk.o crt0-talk.s crt0-whoami.o crt0-whoami.s crt0-script.o crt0-script.s crt0-strings.o crt0-strings.s crt0-quot.o crt0-quot.s crt0-whatis.o crt0-whatis.s crt0-whois.o crt0-whois.s
+	rm -f crt0-objhdr.o crt0-objhdr.s crt0-objdu.o crt0-objdu.s crt0-objsu.o crt0-objsu.s crt0-sprof.o crt0-sprof.s
+
+.PHONY: all install clean

@@ -1,0 +1,107 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/banner",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "banner.c",
+   "orig": "0x0042",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III banner.c with the WEGA sccsid, ccv0; quirk: a character with the eighth bit set indexes ctbl[c] with a negative char (the bytes in front of the table)"
+  },
+  "banner": {
+   "file": "banner.c",
+   "orig": "0x009e",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "banfil": {
+   "file": "banner.c",
+   "orig": "0x0104",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x009e"
+   ],
+   "note": "p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "banset": {
+   "file": "banner.c",
+   "orig": "0x0166",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x009e"
+   ],
+   "note": "p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "banprt": {
+   "file": "banner.c",
+   "orig": "0x01a8",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "p->alpha[i][j] as in System III: pointer + (row + column) by OLD_D5G of v0.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 147,
+  "of": 149,
+  "functions": {
+   "main": {
+    "reached": "27/29"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

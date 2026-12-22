@@ -1,0 +1,1080 @@
+# The cases of the corpus of deroff (compare/deroff/corpus.py); the format: host/recon/casefile.py. Where an
+# expectation comes from: man = src/wega/man/man1/deroff.1, src = src/common/cmd/deroff.c (System III). The input is t.in.
+
+== requests
+# man: the requests and macro calls go, the text stays
+.TH TEST 1
+.SH NAME
+test \- a page
+.PP
+Some \fBbold\fP and \fIitalic\fR text.
+.br
+More text.
+-- case
+step: deroff t.in
+expect: output contains 'More text.'
+
+== escapes
+# man: backslash constructions go: fonts, sizes, strings, specials, numbers, motions
+A \s+2big\s0 word, a \*(Tm string, an \(em dash, \n(PN number, \h'1i'motion, \v'-1v'up, \w'x'width
+\ka mark, \e escape, \& zero, \- minus, \0 digit space, \| thin
+-- case
+step: deroff t.in
+
+== words
+# man: -w one word per line
+The quick brown fox, jumps over the lazy dog's back.
+It's done -- 42 times; x-ray.
+-- case
+step: deroff -w t.in
+expect: output contains "dog's"
+
+== eqn
+# man: the lines between .EQ and .EN go
+before
+.EQ
+x sup 2 + y sub 1
+.EN
+after
+-- case
+step: deroff t.in
+
+== eqn-delim
+# man: delim of eqn: the text between the delimiters goes
+.EQ
+delim $$
+.EN
+a $x sup 2$ b $y$ c
+-- case
+step: deroff t.in
+expect: output is 'a   b   c\n'
+
+== tbl
+# man: tbl: the format lines go, the data stay (tabs)
+.TS
+tab(:);
+l l.
+one:two
+three:four
+.TE
+end
+-- case
+step: deroff t.in
+
+== macro-def
+# src: the text of a macro definition goes (.de ... ..)
+.de XX
+macro text
+..
+text
+.XX
+-- case
+step: deroff t.in
+
+== ignore
+# src: .ig ... ..
+.ig
+ignored text
+..
+kept
+-- case
+step: deroff t.in
+
+== mm
+# man: -mm: the mm macros, only the sentences
+.H 1 "Heading One"
+.P
+A paragraph of text.
+.BL
+.LI
+an item
+.LE
+.DS
+display text
+.DE
+.FS
+footnote
+.FE
+end.
+-- case
+step: deroff -mm t.in
+
+== ms
+# man: -ms: the ms macros
+.NH
+Section
+.PP
+Text of ms.
+.KS
+keep
+.KE
+.DS
+display
+.DE
+-- case
+step: deroff -ms t.in
+
+== ml
+# man: -ml: also the lists of mm
+.BL
+.LI
+item one
+.LI
+item two
+.LE
+text
+-- case
+step: deroff -ml t.in
+
+== mm-words
+# man: -w with -mm
+.P
+One two, three.
+-- case
+step: deroff -w -mm t.in
+
+== so
+# man: .so and .nx follow the named file
+first
+.so inc
+last
+-- inc
+included
+-- case
+step: deroff t.in
+expect: output is 'first\nincluded\nlast\n'
+
+== nx
+# src: .nx goes on with the named file
+first
+.nx next
+not seen
+-- next
+the next file
+-- case
+step: deroff t.in
+
+== so-missing
+# src: opn: a .so file that cannot be opened
+.so nosuch
+-- case
+step: deroff t.in
+expect: output contains 'Deroff: Cannot open file nosuch'
+
+== files
+# man: several files
+-- a
+.PP
+file a
+-- b
+file b
+-- case
+step: deroff a b
+
+== stdin
+# man: no file: the standard input
+.B bold
+-- case
+step: deroff
+stdin: t.in
+
+== cannot-open
+# src: a file of the command line
+-- case
+step: deroff nosuch
+expect: output contains 'Deroff: Cannot open file nosuch'
+
+== bad-macro
+# src: -m with another letter
+-- case
+step: deroff -mx t.in
+expect: output contains 'usage: deroff [ -w ] [ -m (m s l) ] [ file ] ...'
+
+== bad-option
+# src: an unknown option
+-- case
+step: deroff -z t.in
+expect: output contains 'usage: deroff'
+
+== mm-requests
+# src: comline: the requests of mm and ms; SKIP_TO_COM goes on to the next request with a capital
+.TL
+The Title
+.AU "A. Author" dept
+.AI
+Institute
+.PP
+First paragraph.
+.NR Pt 1
+.ND "May 1"
+.OK key words
+more
+.P
+Second one.
+.SH
+Section head
+.PP
+Third.
+.NH 2
+Numbered head
+.LP
+Fourth.
+.FS
+A footnote
+.FE
+.LP
+Fifth.
+.H 1 "Head"
+.HU "Head unnumbered"
+.HM x
+Sixth.
+.hw hy-phen-ate
+Last.
+-- case
+step: deroff t.in
+step: deroff -w t.in
+step: deroff -mm t.in
+step: deroff -ms t.in
+step: deroff -ml t.in
+step: deroff -w -mm t.in
+step: deroff -w -ms t.in
+expect: exit 0
+
+== lists-displays
+# src: sdis: lists, displays, keeps, .nf to .fi; an equation in a display; lines with a dot alone in them
+Begin.
+.BL
+.LI
+one item
+.LE
+.RL
+.LI
+reference
+.LE
+Middle.
+.DS
+display
+.
+.x
+.EQ
+x sup 2
+.EN
+.sp
+.DE
+.KS
+keep
+.KE
+.KF
+floating
+.KE
+.NS
+note
+.NE
+.PS
+picture
+.PE
+.nf
+no fill
+.fi
+End.
+-- case
+step: deroff t.in
+step: deroff -w t.in
+step: deroff -mm t.in
+step: deroff -ms t.in
+step: deroff -ml t.in
+step: deroff -w -mm t.in
+step: deroff -w -ms t.in
+expect: exit 0
+
+== center
+# src: sce: .ce with and without a number, a number of ten digits, a .ce 0 and other requests before the lines are over
+Start.
+.ce
+centered one
+not centered
+.ce 2
+c one
+.sp
+.cx
+.cex 1
+c two
+text
+.ce 5
+c one
+.ce 3
+.ce 0
+text after
+.ce 00000000012
+c one
+c two
+.ce 0
+Finish.
+-- case
+step: deroff t.in
+step: deroff -w t.in
+step: deroff -mm t.in
+step: deroff -ms t.in
+step: deroff -ml t.in
+step: deroff -w -mm t.in
+step: deroff -w -ms t.in
+expect: exit 0
+
+== table
+# src: tbl, stbl, regline: .TS with options and format, .T&, T{ T} in a table; with -m the table goes
+Before.
+.TS
+center, tab(:);
+c s
+l l.
+Name:Value
+T{
+long text
+T}:T{
+second
+T}
+Tall:Text
+.T&
+l r.
+three:four
+.TE
+Between.
+.TS
+l.
+x
+.xx
+.Tx
+.TE
+After T{ outside.
+-- case
+step: deroff t.in
+step: deroff -w t.in
+step: deroff -mm t.in
+step: deroff -ms t.in
+step: deroff -ml t.in
+step: deroff -w -mm t.in
+step: deroff -w -ms t.in
+expect: exit 0
+
+== equations
+# src: eqn: delim, delim off, delim alone, define, a dot at the end, blanks before EN, a quote, words with d
+Text $not yet$ here.
+.EQ
+delim $$
+define X "y"
+del
+deliver
+.EN
+Now $x sup 2$ and $ "a $ \" b" over c $ done.
+.EQ
+x = y.
+'  EN
+.EQ
+.xx
+y dot
+. EN
+.EQ
+delim off
+.EN
+Now $x$ stays.
+.EQ
+delim @!
+.EN
+Now @x@ goes! here.
+.EQ
+delim
+.EN
+Now @x! stays.
+-- case
+step: deroff t.in
+step: deroff -w t.in
+step: deroff -mm t.in
+step: deroff -ms t.in
+step: deroff -ml t.in
+step: deroff -w -mm t.in
+step: deroff -w -ms t.in
+expect: exit 0
+
+== backslashes
+# src: backsl: each construction, over the end of the line, nested, and at the end of a line
+a\"comment
+b\s\n(PSc d\s-12e \s0f \sxg
+\f(CWh\fBi\nxj\n(xxk\*yl\*(yym
+n\(emo \(
+p\$1q \$
+r\b'(\|)'s\x'1\w'a'u't\v'1'u\o'ab'v\l'1i\(ul'w\L'1'x
+y\h
+z\h'open
+A\\nB\\(emC\\
+D\eE\&F\
+G
+'br \fBquote\fP
+.XX \\$1 \\fBmacro \\\\fP "a string" ab I'm 12
+-- case
+step: deroff t.in
+step: deroff -w t.in
+step: deroff -mm t.in
+step: deroff -ms t.in
+step: deroff -ml t.in
+step: deroff -w -mm t.in
+step: deroff -w -ms t.in
+expect: exit 0
+
+== macros
+# src: macro: .de, .ig, .am with their end, with -m the search for ..; .. outside; requests in a definition
+One.
+.de AA
+.br
+in aa
+.de BB
+.if n .sp
+..
+Two.
+.am AA
+'in am
+.x
+...
+..
+Three.
+.ig
+.so nosuch
+..
+....
+Four.
+.ig xx
+. .
+..
+Five.
+.
+.x
+-- case
+step: deroff t.in
+step: deroff -w t.in
+step: deroff -mm t.in
+step: deroff -ms t.in
+step: deroff -ml t.in
+step: deroff -w -mm t.in
+step: deroff -w -ms t.in
+expect: exit 0
+
+== macro-arguments
+# src: putmac, putwords: the words of a request of two letters and more, quotes, blanks, tabs, digits, apostrophes
+.XX one "two words" a bc def 1st "" ''tis dogs'' &amp&	tab	x
+.yy one "two words" a bc def 1st "" ''tis dogs'' &amp&	tab	x
+''one' 'two'' a b' 12 x1 &&c&& it's
+ leading blank
+-- case
+step: deroff t.in
+step: deroff -w t.in
+step: deroff -mm t.in
+step: deroff -ms t.in
+step: deroff -ml t.in
+step: deroff -w -mm t.in
+step: deroff -w -ms t.in
+expect: exit 0
+
+== so-names
+# src: getfname: blanks before the name, words, a tab and a comment after it, a name used before is not read again; .so in a .so
+1
+.so   a x y
+2
+.so a
+3
+.so b	tab
+4
+.so c\"comment
+5
+-- a
+in a
+-- b
+in b
+.so d
+b again
+.EQ
+delim $$
+.EN
+$x$
+-- c
+in c
+-- d
+in d
+.TS
+l.
+x
+.TE
+-- case
+step: deroff t.in
+expect: output is '1\nin a\n2\n3\nin b\nin d\n\nl.\nx\nb again\n\ndelim $$\n\n$x$\n4\nin c\n5\n'
+step: deroff -mm t.in
+expect: exit 0
+
+== nx-again
+# src: .nx with a file named before ends deroff; from the standard input
+1
+.nx a
+2
+-- a
+in a
+.nx t2
+no
+-- t2
+in t2
+.nx a
+no
+-- case
+step: deroff t.in
+expect: output is '1\nin a\nin t2\n'
+step: deroff
+stdin: t.in
+step: deroff t.in a
+expect: exit 0
+
+== end-of-file
+# src: eof: the end of the input inside an equation, a string, a table, a macro, a display, a name, a backslash, a centering
+
+-- case
+host: printf 'a\n.EQ\ndelim $$\n.EN\nb $x' > e1
+host: printf 'a\n.EQ\ndelim $$\n.EN\nb $\"x' > e2
+host: printf 'a\n.EQ\ndelim $$\n.EN\nb $\"x\134' > e3
+host: printf 'a\n.EQ\nx' > e4
+host: printf 'a\n.TS\nl' > e5
+host: printf 'a\n.de x\nb' > e6
+host: printf 'a\n.DS\nb' > e7
+host: printf 'a\n.so b' > e8
+host: printf 'a\n.ce 3\nb' > e9
+host: printf 'a\134f' > e10
+host: echo next > n
+step: deroff e1 n
+step: deroff -mm e1 n
+step: deroff e2 n
+step: deroff -mm e2 n
+step: deroff e3 n
+step: deroff -mm e3 n
+step: deroff e4 n
+step: deroff -mm e4 n
+step: deroff e5 n
+step: deroff -mm e5 n
+step: deroff e6 n
+step: deroff -mm e6 n
+step: deroff e7 n
+step: deroff -mm e7 n
+step: deroff e8 n
+step: deroff -mm e8 n
+step: deroff e9 n
+step: deroff -mm e9 n
+step: deroff e10 n
+step: deroff -mm e10 n
+
+== cut-mm-requests
+# src: the end of a file (eof() opens the next one and goes on in the same place) after every byte of the input of mm-requests
+.TL
+The Title
+.AU "A. Author" dept
+.AI
+Institute
+.PP
+First paragraph.
+.NR Pt 1
+.ND "May 1"
+.OK key words
+more
+.P
+Second one.
+.SH
+Section head
+.PP
+Third.
+.NH 2
+Numbered head
+.LP
+Fourth.
+.FS
+A footnote
+.FE
+.LP
+Fifth.
+.H 1 "Head"
+.HU "Head unnumbered"
+.HM x
+Sixth.
+.hw hy-phen-ate
+Last.
+-- case
+host: i=1; while [ $i -le 283 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+expect: exit 0
+
+== cut-lists-displays
+# src: the end of a file (eof() opens the next one and goes on in the same place) after every byte of the input of lists-displays
+Begin.
+.BL
+.LI
+one item
+.LE
+.RL
+.LI
+reference
+.LE
+Middle.
+.DS
+display
+.
+.x
+.EQ
+x sup 2
+.EN
+.sp
+.DE
+.KS
+keep
+.KE
+.KF
+floating
+.KE
+.NS
+note
+.NE
+.PS
+picture
+.PE
+.nf
+no fill
+.fi
+End.
+-- case
+host: i=1; while [ $i -le 178 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+expect: exit 0
+
+== cut-center
+# src: the end of a file (eof() opens the next one and goes on in the same place) after every byte of the input of center
+Start.
+.ce
+centered one
+not centered
+.ce 2
+c one
+.sp
+.cx
+.cex 1
+c two
+text
+.ce 5
+c one
+.ce 3
+.ce 0
+text after
+.ce 00000000012
+c one
+c two
+.ce 0
+Finish.
+-- case
+host: i=1; while [ $i -le 151 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+expect: exit 0
+
+== cut-table
+# src: the end of a file (eof() opens the next one and goes on in the same place) after every byte of the input of table
+Before.
+.TS
+center, tab(:);
+c s
+l l.
+Name:Value
+T{
+long text
+T}:T{
+second
+T}
+Tall:Text
+.T&
+l r.
+three:four
+.TE
+Between.
+.TS
+l.
+x
+.xx
+.Tx
+.TE
+After T{ outside.
+-- case
+host: i=1; while [ $i -le 158 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+expect: exit 0
+
+== cut-equations
+# src: the end of a file (eof() opens the next one and goes on in the same place) after every byte of the input of equations
+Text $not yet$ here.
+.EQ
+delim $$
+define X "y"
+del
+deliver
+.EN
+Now $x sup 2$ and $ "a $ \" b" over c $ done.
+.EQ
+x = y.
+'  EN
+.EQ
+.xx
+y dot
+. EN
+.EQ
+delim off
+.EN
+Now $x$ stays.
+.EQ
+delim @!
+.EN
+Now @x@ goes! here.
+.EQ
+delim
+.EN
+Now @x! stays.
+-- case
+host: i=1; while [ $i -le 243 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+expect: exit 0
+
+== cut-backslashes
+# src: the end of a file (eof() opens the next one and goes on in the same place) after every byte of the input of backslashes; after
+# each file one with two newlines: an unfinished line goes on in the next file, and line[512] has no bound, \\s at its begin goes before it (KNOWLEDGE.md)
+a\"comment
+b\s\n(PSc d\s-12e \s0f \sxg
+\f(CWh\fBi\nxj\n(xxk\*yl\*(yym
+n\(emo \(
+p\$1q \$
+r\b'(\|)'s\x'1\w'a'u't\v'1'u\o'ab'v\l'1i\(ul'w\L'1'x
+y\h
+z\h'open
+A\\nB\\(emC\\
+D\eE\&F\
+G
+'br \fBquote\fP
+.XX \\$1 \\fBmacro \\\\fP "a string" ab I'm 12
+-- case
+host: i=1; while [ $i -le 242 ]; do head -c $i t.in > p`expr 1000 + $i`; (echo; echo) > p`expr 1000 + $i`n; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+expect: exit 0
+
+== cut-macros
+# src: the end of a file (eof() opens the next one and goes on in the same place) after every byte of the input of macros
+One.
+.de AA
+.br
+in aa
+.de BB
+.if n .sp
+..
+Two.
+.am AA
+'in am
+.x
+...
+..
+Three.
+.ig
+.so nosuch
+..
+....
+Four.
+.ig xx
+. .
+..
+Five.
+.
+.x
+-- case
+host: i=1; while [ $i -le 131 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+expect: exit 0
+
+== cut-so-names
+# src: the end of a file (eof() opens the next one and goes on in the same place) after every byte of the input of so-names
+1
+.so   a x y
+2
+.so a
+3
+.so b	tab
+4
+.so c\"comment
+5
+-- a
+in a
+-- b
+in b
+.so d
+b again
+.EQ
+delim $$
+.EN
+$x$
+-- c
+in c
+-- d
+in d
+.TS
+l.
+x
+.TE
+-- case
+host: i=1; while [ $i -le 140 ]; do head -c $i t.in > p`expr 1000 + $i`; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+expect: output contains 'Deroff: Cannot open file '
+
+== delimiters-everywhere
+# src: the macro C reads over the text between the delimiters at every place where it stands: in names of requests, after them, in
+# displays, tables, definitions and backslash constructions; each line alone after the equation with delim, then all
+.EQ
+delim $$
+.EN
+.$x$TL
+.T$x$L
+.TL$x$ a
+.AU $x$
+.S$x$H $x$ a
+$x$ b
+.P
+.DS $x$
+$x$.
+.$x$
+.D$x$E
+.DE $x$
+.ce $x$
+$x$ b
+.$x$c
+.c$x$e
+.ce$x$3
+c
+.so$x$ n
+.hw $x$
+.de $x$
+$x$
+.$x$.
+..$x$
+.TS $x$
+.$x$
+l $x$.
+a T{$x$
+T$x$}
+.T$x$&
+.TE$x$
+a\$x$b\f$x$c\f($x$\s$x$\s\$x$\h$x$a$x$\b'$x$' d\"$x$
+.nr$x$ a $x$
+.BL $x$
+a$x$
+.LE
+.EQ $x$
+delim $$
+.EN $x$
+e
+-- case
+host: echo in n > n; sed -n 1,3p t.in > h; i=4; while [ $i -le 43 ]; do (cat h; sed -n "$i,\$p" t.in) > p`expr 100 + $i`; i=`expr $i + 1`; done
+step: deroff p1*
+step: deroff -mm p1*
+step: deroff -ms p1*
+step: deroff -ml p1*
+step: deroff -w p1*
+expect: exit 0
+
+== delimiters-mm-requests
+# src: the input of mm-requests with text between delimiters at the end of each line (a), before it (b) and behind its first three characters (c)
+.TL
+The Title
+.AU "A. Author" dept
+.AI
+Institute
+.PP
+First paragraph.
+.NR Pt 1
+.ND "May 1"
+.OK key words
+more
+.P
+Second one.
+.SH
+Section head
+.PP
+Third.
+.NH 2
+Numbered head
+.LP
+Fourth.
+.FS
+A footnote
+.FE
+.LP
+Fifth.
+.H 1 "Head"
+.HU "Head unnumbered"
+.HM x
+Sixth.
+.hw hy-phen-ate
+Last.
+-- case
+host: for i in 1 2 3; do printf '.EQ\ndelim $$\n.EN\n' > h$i; done
+host: (cat h1; sed 's/$/ $x$/' t.in) > a; (cat h2; sed 's/^/$x$/' t.in) > b; (cat h3; sed 's/^\(...\)/\1$x$/' t.in) > c; echo in > nosuch; echo in > 'nosuch$x$'
+step: deroff a
+step: deroff -mm a
+step: deroff -ms a
+step: deroff b
+step: deroff -mm b
+step: deroff -ms b
+step: deroff c
+step: deroff -mm c
+step: deroff -ms c
+expect: exit 0
+
+== delimiters-center
+# src: the input of center with text between delimiters at the end of each line (a), before it (b) and behind its first three characters (c)
+Start.
+.ce
+centered one
+not centered
+.ce 2
+c one
+.sp
+.cx
+.cex 1
+c two
+text
+.ce 5
+c one
+.ce 3
+.ce 0
+text after
+.ce 00000000012
+c one
+c two
+.ce 0
+Finish.
+-- case
+host: for i in 1 2 3; do printf '.EQ\ndelim $$\n.EN\n' > h$i; done
+host: (cat h1; sed 's/$/ $x$/' t.in) > a; (cat h2; sed 's/^/$x$/' t.in) > b; (cat h3; sed 's/^\(...\)/\1$x$/' t.in) > c; echo in > nosuch; echo in > 'nosuch$x$'
+step: deroff a
+step: deroff -mm a
+step: deroff -ms a
+step: deroff b
+step: deroff -mm b
+step: deroff -ms b
+step: deroff c
+step: deroff -mm c
+step: deroff -ms c
+expect: exit 0
+
+== delimiters-table
+# src: the input of table with text between delimiters at the end of each line (a), before it (b) and behind its first three characters (c)
+Before.
+.TS
+center, tab(:);
+c s
+l l.
+Name:Value
+T{
+long text
+T}:T{
+second
+T}
+Tall:Text
+.T&
+l r.
+three:four
+.TE
+Between.
+.TS
+l.
+x
+.xx
+.Tx
+.TE
+After T{ outside.
+-- case
+host: for i in 1 2 3; do printf '.EQ\ndelim $$\n.EN\n' > h$i; done
+host: (cat h1; sed 's/$/ $x$/' t.in) > a; (cat h2; sed 's/^/$x$/' t.in) > b; (cat h3; sed 's/^\(...\)/\1$x$/' t.in) > c; echo in > nosuch; echo in > 'nosuch$x$'
+step: deroff a
+step: deroff -mm a
+step: deroff -ms a
+step: deroff b
+step: deroff -mm b
+step: deroff -ms b
+step: deroff c
+step: deroff -mm c
+step: deroff -ms c
+expect: exit 0
+
+== delimiters-macros
+# src: the input of macros with text between delimiters at the end of each line (a), before it (b) and behind its first three characters (c)
+One.
+.de AA
+.br
+in aa
+.de BB
+.if n .sp
+..
+Two.
+.am AA
+'in am
+.x
+...
+..
+Three.
+.ig
+.so nosuch
+..
+....
+Four.
+.ig xx
+. .
+..
+Five.
+.
+.x
+-- case
+host: for i in 1 2 3; do printf '.EQ\ndelim $$\n.EN\n' > h$i; done
+host: (cat h1; sed 's/$/ $x$/' t.in) > a; (cat h2; sed 's/^/$x$/' t.in) > b; (cat h3; sed 's/^\(...\)/\1$x$/' t.in) > c; echo in > nosuch; echo in > 'nosuch$x$'
+step: deroff a
+step: deroff -mm a
+step: deroff -ms a
+step: deroff b
+step: deroff -mm b
+step: deroff -ms b
+step: deroff c
+step: deroff -mm c
+step: deroff -ms c
+expect: exit 0
+
+== line-length
+# src: line[512] without a bound: 511 characters are the longest line that fits (a longer one overwrites what follows line: not compared)
+-- case
+host: i=0; while [ $i -lt 51 ]; do printf 'abcdefghi '; i=`expr $i + 1`; done > t; echo x >> t; echo next >> t
+step: deroff t
+expect: output contains 'next'
+expect: exit 0

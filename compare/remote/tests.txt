@@ -1,0 +1,936 @@
+# The cases of the corpus of remote (compare/remote/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/remote/remote.c.
+# The database /usr/spool/uucp/remotelines: per line a system name, a blank or tab, the device, a blank or tab, the speed.
+# No case: the user stops a file that comes in (load): the signal cuts a read of the protocol short, remote goes on with the character
+# before, and what follows depends on the moment.
+
+== no-system
+-- case
+host: printf 'WEGA_A /dev/tty0 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote ZEUS
+
+== empty-database
+-- case
+host: : > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+
+== empty-database-system
+-- case
+host: : > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote WEGA_A
+
+== bad-line
+-- case
+host: printf 'WEGA_A\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote WEGA_A
+
+# ---- with a peer on the line (machine: line; what it got is in peer.log) ----
+
+== connect
+# src main, try, xlucent: the newline to wake the other system, the bytes both ways; the quit character (FS, \034): "logout"
+-- peer
+expect \n
+send \r\nWEGA login:\s
+expect guest\r
+send \r\nhello\r\n$\s
+expect logout\n
+-- case
+machine: console tty
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'login: ' type 'guest\r'
+operator: at '$ ' type '\034'
+expect: output contains "hello"
+expect: file peer.log contains "guest"
+
+== getfile
+# src send, sendrec: the peer is a second WEGA; getfile there fetches a file of this system
+-- text
+A file of this system.
+It has two lines.
+-- peer
+expect \n
+system two /bin/sh
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: mkdir two; printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at '$ ' type 'getfile text; echo d\\one\n'
+operator: at 'done'
+operator: at '$ ' type '\034'
+expect: file two/text contains "two lines"
+
+== putfile
+# src load, getname, getrec: putfile of the second WEGA sends a file, here it is new
+-- two/text
+A file of the other system.
+It has two lines.
+-- peer
+expect \n
+system two /bin/sh
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at '$ ' type 'putfile text; echo d\\one\n'
+operator: at 'done'
+operator: at '$ ' type '\034'
+expect: file text contains "two lines"
+
+== timed-out
+# nothing is typed in 20 seconds: "timed out"
+-- peer
+expect \n
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'timed out'
+expect: output contains 'remote line to WEGA_A timed out'
+
+== interrupted
+# DEL at first: "interrupted"
+-- peer
+expect \n
+send ready
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type '\177'
+expect: output contains 'remote: interrupted'
+
+== locked
+# the line is used by another one: who and where (the lock file)
+-- peer
+expect \n
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines; printf 'hans\ntty5\n' > $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2
+step: remote
+expect: output contains 'hans at tty5 is using the remote line to WEGA_A'
+
+== no-device
+# the device is not there
+-- peer
+expect \n
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/ttyxx 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+expect: output contains 'unable to open device for system WEGA_A device /dev/ttyxx'
+
+== bad-speed
+# a speed that is none
+-- peer
+expect \n
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 1234\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+expect: output contains 'remote: invalid baud rate'
+
+== speed-300
+# the speeds; the second system of the list, tabs
+-- peer
+expect \n
+send over
+expect g
+
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/ttyxx 9600\nZEUS\t/dev/tty2\t300\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote ZEUS
+operator: at 'over' type 'g\034'
+expect: output contains 'over'
+
+== speed-1200
+# the speeds; the second system of the list, tabs
+-- peer
+expect \n
+send over
+expect g
+
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/ttyxx 9600\nZEUS\t/dev/tty2\t1200\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote ZEUS
+operator: at 'over' type 'g\034'
+expect: output contains 'over'
+
+== speed-2400
+# the speeds; the second system of the list, tabs
+-- peer
+expect \n
+send over
+expect g
+
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/ttyxx 9600\nZEUS\t/dev/tty2\t2400\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote ZEUS
+operator: at 'over' type 'g\034'
+expect: output contains 'over'
+
+== speed-4800
+# the speeds; the second system of the list, tabs
+-- peer
+expect \n
+send over
+expect g
+
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/ttyxx 9600\nZEUS\t/dev/tty2\t4800\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote ZEUS
+operator: at 'over' type 'g\034'
+expect: output contains 'over'
+
+== speed-19200
+# the speeds; the second system of the list, tabs
+-- peer
+expect \n
+send over
+expect g
+
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/ttyxx 9600\nZEUS\t/dev/tty2\t19200\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote ZEUS
+operator: at 'over' type 'g\034'
+expect: output contains 'over'
+
+== no-speed
+# no speed in the list: 9600
+-- peer
+expect \n
+send over
+expect g
+
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'over' type 'g\034'
+
+== end-quit
+# local of the other system: Q ends, K ends with the logout; a lone SOH, SOH ESC and another letter are shown
+-- peer
+expect \n
+send ready\r\n
+expect g
+send a\001b\001\033xc\r\n\001\033Q
+expect Q
+wait 1
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'the end of remote'
+
+== end-kill
+# K: the end with the logout
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033K
+expect K
+send \006
+expect logout
+wait 1
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'the end of remote'
+expect: file peer.log contains "logout"
+
+== load
+# putfile by hand: the name, a record, the end
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \000
+expect \006
+send \002new\003\174
+expect \006
+send \002\000\004one\134012\003n
+expect \006
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: file new contains "one"
+
+== load-name
+# the name: a message, a wrong first character, a name too long, a wrong checksum, then the right one; an executable file
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \020
+expect \006
+send \033a message\003
+send zz\003z
+expect \030
+send \002a\137name\137that\137is\137too\137long\003T
+expect \030
+send \002new\003\175
+expect \025
+send \002new\003\174
+expect \006
+send \002\000\004one\134012\003n
+expect \006
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: output contains 'a message'
+expect: output contains 'illegal first character of file name'
+expect: output contains 'file name too long'
+expect: output contains 'checksum error ... retry'
+
+== load-name-cancel
+# the other side gives up at the name
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \000
+expect \006
+send \030
+wait 1
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+
+== load-noise
+# records: a message, a wrong checksum, no ETX, a wrong first character; without messages (-f)
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \000
+expect \006
+send \002new\003\174
+expect \006
+send \033not yet\003
+send \002\000\004one\134012\003o
+expect \025
+send \002\000\004one\134012\004
+expect \025
+send \002\000\004one\134012\003n
+expect \006
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: output contains 'not yet'
+expect: output contains 'checksum error ... retry'
+
+== load-illegal
+# a wrong first character of a record: the transfer is cancelled
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \004
+expect \006
+send \002new\003\174
+expect \006
+send z
+expect \030
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: output contains 'illegal first character in block transfer'
+
+== load-timeout
+# a record that stops: after 10 seconds NAK; in the data, before the ETX, before the checksum
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \000
+expect \006
+send \002new\003\174
+expect \006
+send \002\000\004on
+expect \025
+send \002\000\004one\134012
+expect \025
+send \002\000\004one\134012\003
+expect \025
+send \002\000\004one\134012\003n
+expect \006
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: file new contains "one"
+
+== load-big
+# more than a disk block
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \001
+expect \006
+send \002new\003\174
+expect \006
+send \002\000\100aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\003\000
+expect \006
+send \002\000\100bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\003\000
+expect \006
+send \002\000\100cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\003\000
+expect \006
+send \002\000\100dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\003\000
+expect \006
+send \002\000\100eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\003\000
+expect \006
+send \002\000\100ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\003\000
+expect \006
+send \002\000\100gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg\003\000
+expect \006
+send \002\000\100hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh\003\000
+expect \006
+send \002\000\100iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii\003\000
+expect \006
+send \002\000\100jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj\003\000
+expect \006
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: file new contains "jjjjj"
+
+== load-full
+# no space on the disk
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \001
+expect \006
+send \002new\003\174
+expect \006
+send \002\000\100aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\003\000
+expect \006
+send \002\000\100bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\003\000
+expect \006
+send \002\000\100cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\003\000
+expect \006
+send \002\000\100dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\003\000
+expect \006
+send \002\000\100eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\003\000
+expect \006
+send \002\000\100ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\003\000
+expect \006
+send \002\000\100gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg\003\000
+expect \006
+send \002\000\100hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh\003\000
+expect \006
+send \002\000\100iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii\003\000
+expect \030
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+machine: space . 0
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+
+== load-no-file
+# the file cannot be made
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \000
+expect \006
+send \002dir\003\177
+expect \030
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines; mkdir dir
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: output contains 'unable to open file on local system'
+
+== load-query-yes
+# -q and a file that is there: y
+-- new
+old
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \002
+expect \006
+send \002new\003\174
+expect \006
+send \002\000\004one\134012\003n
+expect \006
+send \030
+expect \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at '(y/n)?' type 'y'
+operator: at 'over' type '\034'
+expect: file new contains "one"
+
+== load-query-no
+# -q: n
+-- new
+old
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033L
+expect \006
+send \002
+expect \006
+send \002new\003\174
+expect \030
+send \030
+wait 1
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at '(y/n)?' type 'n'
+operator: at 'over' type '\034'
+expect: file new contains "old"
+
+== send
+# getfile by hand: the name, the records (a wrong one again), the end
+-- f
+one
+two
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033S
+expect \006
+send \000
+expect \006
+send \002f\003f
+expect \006
+expect two
+send \025
+expect two
+send \006
+expect \004
+send \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: output contains 'checksum error ... retry'
+
+== send-exec
+# an executable file
+-- f
+one
+two
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033S
+expect \006
+send \004
+expect \006
+send \002f\003f
+expect \020
+expect two
+send \006
+expect \004
+send \006
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines; chmod 755 f
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+
+== send-none
+# a file that is not there; the other side answers with CAN or not
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033S
+expect \006
+send \000
+expect \006
+send \002none\003\134012
+expect \030
+send \030
+expect \006
+send \001\033S
+expect \006
+send \000
+expect \006
+send \002none\003\134012
+expect \030
+send x
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: output contains 'unable to open file'
+expect: output contains 'unexpected character received'
+
+== send-empty
+# an empty file
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033S
+expect \006
+send \000
+expect \006
+send \002e\003e
+expect \030
+send \030
+expect \006
+send \001\033S
+expect \006
+send \000
+expect \006
+send \002e\003e
+expect \030
+send x
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines; > e
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: output contains 'has length of zero'
+
+== send-cancel
+# the other side cancels a record; a wrong answer
+-- f
+one
+two
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033S
+expect \006
+send \000
+expect \006
+send \002f\003f
+expect \006
+expect two
+send \030
+expect \030
+expect \006
+send \001\033S
+expect \006
+send \000
+expect \006
+send \002f\003f
+expect \006
+expect two
+send z
+expect \030
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+expect: output contains 'transfer aborted'
+expect: output contains 'illegal acknowledge'
+
+== send-name-cancel
+# the other side gives up at the name
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033S
+expect \006
+send \000
+expect \006
+send \030
+wait 1
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at 'over' type '\034'
+
+== send-abort-this
+# the user stops this file; -f: no message when the signal has cut the read short and the block is sent again (peer.log then has it twice: not compared)
+-- f
+1111111111111111111111111111111111111111111111111111111111111111two
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033S
+expect \006
+send \004
+expect \006
+send \002f\003f
+expect \006
+expect \003
+send \006
+expect two
+wait 3
+send \006
+expect \030
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at '.' type '\030'
+operator: at 'over' type '\034'
+host: rm -f peer.log
+expect: output contains 'transfer aborted'
+
+== send-abort-all
+# the user stops all files; -f: no message when the signal has cut the read short and the block is sent again (peer.log then has it twice: not compared)
+-- f
+1111111111111111111111111111111111111111111111111111111111111111two
+-- peer
+expect \n
+send ready\r\n
+expect g
+send \001\033S
+expect \006
+send \004
+expect \006
+send \002f\003f
+expect \006
+expect \003
+send \006
+expect two
+wait 3
+send \006
+expect \033
+wait 1
+send \r\nover
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+operator: at 'ready' type 'g'
+operator: at '.' type '\033'
+operator: at 'over' type '\034'
+host: rm -f peer.log
+expect: output contains 'transfer aborted'
+
+== no-database
+# no remotelines
+-- case
+step: rm -f /usr/spool/uucp/remotelines
+step: remote
+expect: output contains 'cannot access remote database'
+
+== hang-up
+# SIGHUP: the logout is sent to the other system
+-- peer
+expect \n
+expect logout
+wait 1
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+signal: HUP after 2
+
+== signal
+# SIGINT while remote waits: the signal is at its default, the lock stays (not compared: without a login name it has what stands at address 0)
+-- peer
+expect \n
+-- case
+machine: console tty
+machine: pids
+machine: line tty2 peer
+host: printf 'WEGA_A /dev/tty2 9600\n' > $Z8K_OVERLAY/usr/spool/uucp/remotelines
+step: remote
+signal: INT after 2
+host: rm -f $Z8K_OVERLAY/usr/spool/uucp/LCK..tty2

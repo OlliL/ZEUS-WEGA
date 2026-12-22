@@ -1,0 +1,99 @@
+# The cases of the corpus of uusetty (compare/uusetty/corpus.py); the format: host/recon/casefile.py. src =
+# src/common/cmd/uucp/setty.c. /etc/utmp: records of 20 bytes (line[8], name[8], time); the tree has no /etc/utmp.
+
+== no-utmp
+# src: /etc/utmp cannot be opened: exit(0), nothing changed
+-- case
+step: /usr/lib/uucp/uusetty tt12 !
+expect: exit 0
+
+== logged-in
+# src: the line has a user in /etc/utmp: exit(0), nothing changed
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tt11\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000tt12\000\000\000\000root\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+step: /usr/lib/uucp/uusetty tt12 !
+expect: exit 0
+
+== free-no-line
+# src: the line is free; /etc/inittab of the tree has no line 2:..:/etc/UGETTY tt12: "tspeed==0", inittab.tmp removed
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tt12\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+step: /usr/lib/uucp/uusetty tt12 !
+expect: output contains "tspeed==0"
+
+== not-in-utmp
+# src: the line is not in /etc/utmp at all (read to its end): as free-no-line
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tt11\000\000\000\000root\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+step: /usr/lib/uucp/uusetty tt12 !
+expect: output contains "tspeed==0"
+
+== speed-zero
+# src: the inittab line is found and changed in inittab.tmp, but its speed field reads 0 (atoi): "tspeed==0", inittab.tmp
+# removed, /etc/inittab unchanged
+-- case
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tt12\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp && printf '1:00:k:/etc/GETTY tty0 !\n2:12:c:/etc/UGETTY tt12 0\n' > $Z8K_OVERLAY/etc/inittab
+step: /usr/lib/uucp/uusetty tt12 !
+expect: output contains "tspeed==0"
+
+== take
+# src: the line is free: its entry gets k and the speed !, init 2 (kill of process 1: the signal is in kill.log), /dev/tty5 mode 666; then the entry is cut to "2:05::tty5"; the exit status is the speed (2)
+-- case
+machine: user 0 0
+machine: pids
+host: mkdir -p $Z8K_OVERLAY/etc $Z8K_OVERLAY/dev && printf 'console\000root\000\000\000\000\000\000\000\000tty5\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+host: printf '1:05:k:/etc/UGETTY tty5 !\n2:05:c:/etc/UGETTY tty5 2\n2:06:c:/etc/UGETTY tty6 3\n2:07:c:/etc/GETTY tty7 2\n' > $Z8K_OVERLAY/etc/inittab
+step: /usr/lib/uucp/uusetty tty5 !
+step: cat /etc/inittab
+step: ls -l /dev/tty5
+host: ls $Z8K_OVERLAY/etc; sed "s/^/kill /" $Z8K_KILLLOG 2>/dev/null
+
+== give
+# src: with a speed: the entry gets "c:/etc/UGETTY tty5 4", init 2; chmod goes to the text, not to the device
+-- case
+machine: user 0 0
+machine: pids
+host: mkdir -p $Z8K_OVERLAY/etc $Z8K_OVERLAY/dev && printf 'console\000root\000\000\000\000\000\000\000\000tty5\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+host: printf '1:05:k:/etc/UGETTY tty5 !\n2:05:c:/etc/UGETTY tty5 2\n2:06:c:/etc/UGETTY tty6 3\n2:07:c:/etc/GETTY tty7 2\n' > $Z8K_OVERLAY/etc/inittab
+host: sed -i 's/^2:05:.*/2:05::tty5/' $Z8K_OVERLAY/etc/inittab
+step: /usr/lib/uucp/uusetty tty5 4
+expect: exit 0
+step: cat /etc/inittab
+step: ls -l /dev/tty5
+host: ls $Z8K_OVERLAY/etc; sed "s/^/kill /" $Z8K_KILLLOG 2>/dev/null
+
+== give-long
+# src: the line is cut to 26 characters: a speed of more than one digit loses its end and the newline, the next entry is on the same line
+-- case
+machine: user 0 0
+machine: pids
+host: mkdir -p $Z8K_OVERLAY/etc $Z8K_OVERLAY/dev && printf 'console\000root\000\000\000\000\000\000\000\000tty5\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+host: printf '1:05:k:/etc/UGETTY tty5 !\n2:05:c:/etc/UGETTY tty5 2\n2:06:c:/etc/UGETTY tty6 3\n2:07:c:/etc/GETTY tty7 2\n' > $Z8K_OVERLAY/etc/inittab
+host: sed -i 's/^2:05:.*/2:05::tty5/' $Z8K_OVERLAY/etc/inittab
+step: /usr/lib/uucp/uusetty tty5 1200
+expect: exit 0
+step: cat /etc/inittab
+step: ls -l /dev/tty5
+host: ls $Z8K_OVERLAY/etc; sed "s/^/kill /" $Z8K_KILLLOG 2>/dev/null
+
+== give-no-line
+# src: with a speed, no entry of the line: nothing is changed but the file is written again; init 2
+-- case
+machine: user 0 0
+machine: pids
+host: mkdir -p $Z8K_OVERLAY/etc $Z8K_OVERLAY/dev && printf 'console\000root\000\000\000\000\000\000\000\000tty5\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/etc/utmp
+host: printf '1:05:k:/etc/UGETTY tty5 !\n2:05:c:/etc/UGETTY tty5 2\n2:06:c:/etc/UGETTY tty6 3\n2:07:c:/etc/GETTY tty7 2\n' > $Z8K_OVERLAY/etc/inittab
+step: /usr/lib/uucp/uusetty tty3 1200
+expect: exit 0
+step: cat /etc/inittab
+step: ls -l /dev/tty5
+host: ls $Z8K_OVERLAY/etc; sed "s/^/kill /" $Z8K_KILLLOG 2>/dev/null
+
+== short-read
+# src: /etc/utmp ends within an entry
+-- case
+machine: user 0 0
+machine: pids
+host: mkdir -p $Z8K_OVERLAY/etc && printf 'tty4\000\000\000\000ab' > $Z8K_OVERLAY/etc/utmp
+step: /usr/lib/uucp/uusetty tty5 !
+expect: output contains "tspeed==0"

@@ -1,0 +1,127 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/at",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "at.c",
+   "orig": "0x0042",
+   "size_orig": 1014,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA: a first line that starts with # is copied and switches the environment to csh (setenv NAME 'VALUE'); chmod(fname, 0440) at the end; int i and int csh declared in front of and behind the V7 locals (the frame offsets)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a job of csh: its first line \"#\", the environment as setenv, the mode 0440"
+    }
+   ]
+  },
+  "makeutime": {
+   "file": "at.c",
+   "orig": "0x0438",
+   "size_orig": 340,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "makeuday": {
+   "file": "at.c",
+   "orig": "0x058c",
+   "size_orig": 476,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "the form of V7 (2026-12-16: the label nw: in front of now = ... was not needed, the object is the same without it).",
+   "symptoms": []
+  },
+  "prefix": {
+   "file": "at.c",
+   "orig": "0x0768",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x058c"
+   ]
+  },
+  "filename": {
+   "file": "at.c",
+   "orig": "0x07bc",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "onintr": {
+   "file": "at.c",
+   "orig": "0x081a",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 548,
+  "of": 631,
+  "functions": {
+   "main": {
+    "reached": "276/319"
+   },
+   "makeutime": {
+    "reached": "99/116"
+   },
+   "makeuday": {
+    "reached": "119/133"
+   },
+   "prefix": {
+    "reached": "26/29"
+   },
+   "filename": {
+    "reached": "28/29"
+   },
+   "onintr": {
+    "reached": "0/5"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

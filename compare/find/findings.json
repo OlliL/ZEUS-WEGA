@@ -1,0 +1,490 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p",
+ "binary": "/bin/find",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "find.c",
+   "orig": "0x0042",
+   "size_orig": 502,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "exp": {
+   "file": "find.c",
+   "orig": "0x0238",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0238",
+    "0x0362"
+   ]
+  },
+  "e1": {
+   "file": "find.c",
+   "orig": "0x0286",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0238",
+    "0x0286"
+   ]
+  },
+  "e2": {
+   "file": "find.c",
+   "orig": "0x030c",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0286"
+   ]
+  },
+  "e3": {
+   "file": "find.c",
+   "orig": "0x0362",
+   "size_orig": 1216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x030c"
+   ]
+  },
+  "mk": {
+   "file": "find.c",
+   "orig": "0x0822",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0238",
+    "0x0286",
+    "0x030c",
+    "0x0362"
+   ]
+  },
+  "nxtarg": {
+   "file": "find.c",
+   "orig": "0x085e",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0238",
+    "0x0286",
+    "0x030c",
+    "0x0362"
+   ]
+  },
+  "f0892": {
+   "file": "find.c",
+   "orig": "0x0892",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "or": {
+   "file": "find.c",
+   "orig": "0x08ea",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "not": {
+   "file": "find.c",
+   "orig": "0x092e",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "glob": {
+   "file": "find.c",
+   "orig": "0x095c",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "print": {
+   "file": "find.c",
+   "orig": "0x0976",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "mtime": {
+   "file": "find.c",
+   "orig": "0x0982",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "atime": {
+   "file": "find.c",
+   "orig": "0x09ac",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ctime": {
+   "file": "find.c",
+   "orig": "0x09d6",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "user": {
+   "file": "find.c",
+   "orig": "0x0a00",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ino": {
+   "file": "find.c",
+   "orig": "0x0a1e",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "group": {
+   "file": "find.c",
+   "orig": "0x0a3c",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "links": {
+   "file": "find.c",
+   "orig": "0x0a58",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "size": {
+   "file": "find.c",
+   "orig": "0x0a76",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "perm": {
+   "file": "find.c",
+   "orig": "0x0aa6",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "type": {
+   "file": "find.c",
+   "orig": "0x0ad4",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "exeq": {
+   "file": "find.c",
+   "orig": "0x0af4",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ok": {
+   "file": "find.c",
+   "orig": "0x0b12",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "mklong": {
+   "file": "find.c",
+   "orig": "0x0bec",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c28"
+   ]
+  },
+  "cpio": {
+   "file": "find.c",
+   "orig": "0x0c28",
+   "size_orig": 702,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "bintochar": {
+   "file": "find.c",
+   "orig": "0x0ee6",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c28"
+   ]
+  },
+  "newer": {
+   "file": "find.c",
+   "orig": "0x0f5c",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "scomp": {
+   "file": "find.c",
+   "orig": "0x0f6a",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "doex": {
+   "file": "find.c",
+   "orig": "0x0fa2",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getunum": {
+   "file": "find.c",
+   "orig": "0x105c",
+   "size_orig": 338,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0362"
+   ]
+  },
+  "descend": {
+   "file": "find.c",
+   "orig": "0x11ae",
+   "size_orig": 702,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x11ae"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "an empty Pathname is \"/\""
+    }
+   ]
+  },
+  "gmatch": {
+   "file": "find.c",
+   "orig": "0x146c",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0362"
+   ]
+  },
+  "amatch": {
+   "file": "find.c",
+   "orig": "0x1498",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x146c",
+    "0x1498"
+   ]
+  },
+  "umatch": {
+   "file": "find.c",
+   "orig": "0x1568",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "bwrite": {
+   "file": "find.c",
+   "orig": "0x159a",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c28"
+   ]
+  },
+  "writehdr": {
+   "file": "find.c",
+   "orig": "0x1620",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c28"
+   ]
+  },
+  "chgreel": {
+   "file": "find.c",
+   "orig": "0x1698",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x159a",
+    "0x1620"
+   ]
+  },
+  "pr": {
+   "file": "find.c",
+   "orig": "0x1762",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x030c",
+    "0x0362",
+    "0x085e",
+    "0x0c28",
+    "0x11ae",
+    "0x1698"
+   ]
+  },
+  "popen": {
+   "file": "find.c",
+   "orig": "0x1778",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "pclose": {
+   "file": "find.c",
+   "orig": "0x1832",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "fgets": {
+   "file": "find.c",
+   "orig": "0x18ba",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x1698"
+   ]
+  },
+  "fputs": {
+   "file": "find.c",
+   "orig": "0x192a",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1762"
+   ]
+  }
+ },
+ "note": "exact 2026-11-23 (phase B, source forms only, no compiler change): find.c of System III + the WEGA sccsid, chdir(strlen(Pathname)? Pathname: \"/\") in descend, the globals declared in the order of the bss of the original, and in scomp an unused label in front of the second if (a label no jump names: OLD_D3K forgets the parameter s there, so it gets its home at the entry, ld %0000(r15),r5, and is reloaded, cpb %0001(r15),#%2D). ccv0p with the stdio.h of the tree; libc-v7.a with the members of find added (popen, fgets 0_2, puts, sleep 0_2 with the ret_buf of 10 words, data 0_1, length 0_3). On the way, measured in a copy and refuted as compiler rules: a char parameter not kept at a jump (rmconv), a parameter in r5 (mk), the loops of d3klabel swapped (mklong), busy at the jump (10 functions of the passes), a byte register (none is taken in scomp).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1798,
+  "of": 1876,
+  "functions": {
+   "main": {
+    "reached": "139/150"
+   },
+   "e2": {
+    "reached": "25/29"
+   },
+   "ok": {
+    "reached": "60/64"
+   },
+   "mklong": {
+    "reached": "14/20"
+   },
+   "cpio": {
+    "reached": "188/200"
+   },
+   "doex": {
+    "reached": "62/64"
+   },
+   "getunum": {
+    "reached": "106/112"
+   },
+   "descend": {
+    "reached": "178/208"
+   },
+   "writehdr": {
+    "reached": "37/38"
+   },
+   "chgreel": {
+    "reached": "60/62"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

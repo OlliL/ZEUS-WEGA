@@ -1,0 +1,154 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/bin/time",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "time.c",
+   "orig": "0x0042",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "register p declared in front of the longs before, after (2026-11-24): under OLD_D1 of v1 a register variable has a frame place at its declaration, the free word at 0x18 of the original; at the end (as before) it lay at 0x20 and the longs at 0x18/0x1c.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-ORDER",
+    "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-v, a message for each signal"
+    }
+   ]
+  },
+  "cputime": {
+   "file": "time.c",
+   "orig": "0x015c",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x016e"
+   ],
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "printt": {
+   "file": "time.c",
+   "orig": "0x016e",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "prtime": {
+   "file": "time.c",
+   "orig": "0x0210",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x016e"
+   ],
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "prreal": {
+   "file": "time.c",
+   "orig": "0x026c",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x016e"
+   ],
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "pr2": {
+   "file": "time.c",
+   "orig": "0x0300",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x026c"
+   ],
+   "note": "name guessed (written from the code; no source of WEGA time is known)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  }
+ },
+ "note": "No source: WEGA wrote its own output (not System III, not V7, not BSD). libc-v4.a extended 2026-11-23: fork, times 0_1 (an int result: xor r4,r4; ld r2,r4), wait.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 214,
+  "of": 239,
+  "functions": {
+   "main": {
+    "reached": "74/85"
+   },
+   "prreal": {
+    "reached": "35/49"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

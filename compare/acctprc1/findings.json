@@ -1,0 +1,308 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1j",
+ "binary": "/usr/lib/acct/acctprc1",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "acctprc1.c",
+   "orig": "0x0042",
+   "size_orig": 400,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "getname": {
+   "file": "acctprc1.c",
+   "orig": "0x01d2",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "readctmp": {
+   "file": "acctprc1.c",
+   "orig": "0x01f8",
+   "size_orig": 312,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "getnamc": {
+   "file": "acctprc1.c",
+   "orig": "0x0330",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01d2"
+   ]
+  },
+  "pnpsplit": {
+   "file": "lib/pnpsplit.c",
+   "orig": "0x03ce",
+   "size_orig": 386,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "checkhol": {
+   "file": "acctprc1.c",
+   "orig": "0x0550",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "ssh": {
+   "file": "acctprc1.c",
+   "orig": "0x05b8",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "copyn": {
+   "file": "lib/copyn.c",
+   "orig": "0x05f4",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "expand": {
+   "file": "lib/expand.c",
+   "orig": "0x0622",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "tmless": {
+   "file": "lib/tmless.c",
+   "orig": "0x0664",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "tmsecs": {
+   "file": "lib/tmsecs.c",
+   "orig": "0x069e",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03ce"
+   ]
+  },
+  "uidtonam": {
+   "file": "lib/uidtonam.c",
+   "orig": "0x06e4",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01d2"
+   ]
+  },
+  "getpwuid": {
+   "file": "",
+   "orig": "0x0756",
+   "size_orig": 46,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x06e4"
+   ],
+   "note": "libc: getpwuid (the shipped getpwuid.o, exact) and getpwent 0_3 (old/lib/oldlibc, cut from acctprc1 as .s; its names guessed after the shipped getpwent.o) in front of fltioc; libc-v10."
+  },
+  "setpwent": {
+   "file": "",
+   "orig": "0x0784",
+   "size_orig": 34,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x06e4",
+    "0x0756"
+   ]
+  },
+  "endpwent": {
+   "file": "",
+   "orig": "0x07a6",
+   "size_orig": 20,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x0756"
+   ]
+  },
+  "pwskip": {
+   "file": "",
+   "orig": "0x07ba",
+   "size_orig": 56,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x07f2"
+   ]
+  },
+  "getpwent": {
+   "file": "",
+   "orig": "0x07f2",
+   "size_orig": 178,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x0756"
+   ]
+  },
+  "_fltuse": {
+   "file": "",
+   "orig": "0x08a4",
+   "size_orig": 2,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": [],
+   "note": "libc: fltioc 0_2 (old/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "_inflt": {
+   "file": "",
+   "orig": "0x08a6",
+   "size_orig": 836,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  },
+  "gcvt": {
+   "file": "",
+   "orig": "0x0bea",
+   "size_orig": 32,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "fegcvt": {
+   "file": "",
+   "orig": "0x0c0a",
+   "size_orig": 34,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "_fegcvt": {
+   "file": "",
+   "orig": "0x0c2c",
+   "size_orig": 470,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  },
+  "rewind": {
+   "file": "",
+   "orig": "0x0e7c",
+   "size_orig": 78,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x0784"
+   ],
+   "note": "libc: rew (the shipped rew.o, exact), in front of rdwr; libc-v10."
+  },
+  "fgets": {
+   "file": "",
+   "orig": "0x0e02",
+   "size_orig": 122,
+   "status": "libc",
+   "kind": "proven",
+   "callers": [
+    "0x07f2"
+   ],
+   "note": "libc: fgets 0_3 (old/lib/oldlibc, cut from the original as .s), in front of rdwr; libc-v10."
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 433,
+  "of": 551,
+  "functions": {
+   "main": {
+    "reached": "90/100"
+   },
+   "readctmp": {
+    "reached": "70/94"
+   },
+   "getnamc": {
+    "reached": "37/49"
+   },
+   "pnpsplit": {
+    "reached": "82/115"
+   },
+   "checkhol": {
+    "reached": "29/33"
+   },
+   "expand": {
+    "reached": "21/22"
+   },
+   "tmless": {
+    "reached": "13/21"
+   },
+   "tmsecs": {
+    "reached": "0/24"
+   },
+   "uidtonam": {
+    "reached": "35/37"
+   }
+  },
+  "reason": "tmsecs and the branches of readctmp and pnpsplit for sessions over holidays and prime time across midnight."
+ }
+}

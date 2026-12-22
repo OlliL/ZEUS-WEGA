@@ -1,0 +1,1242 @@
+# The cases of the corpus of more (compare/more/corpus.py); the format: host/recon/casefile.py (the default step is
+# more a). Where an expectation comes from: src = src/common/cmd/more/more.c (function).
+
+== noreopen
+# src reopen: the standard error is not open for reading and writing and has no terminal (ttyname): the message on the
+# standard output, exit 5, before the file is looked at
+-- a
+line one
+-- case
+expect: exit 5
+expect: output is 'Can'"'"'t reopen stderr for reading\n'
+
+== noreopen-stdin
+# src reopen: the same without a file
+-- case
+step: more
+stdin: a
+expect: exit 5
+expect: output is 'Can'"'"'t reopen stderr for reading\n'
+-- a
+x
+
+== machine screen
+# a terminal with the line discipline: the keys are typed ahead (the files k0, k1, ... of the steps)
+-- case
+machine: console tty
+machine: user 0 0
+machine: time 600000000
+machine: pids
+
+== page
+# command: blank, z, return, d, ctrl-D, s, f with and without a number; the number of z, d and return stays
+-- k0
+ 
+3 5z 
+ d4dd\004s2sf2f=q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+
+== page-numbers
+# number: the kill character (^X) begins it again; a dot repeats the last command with its number
+-- k0
+3
+
+122 . 2s.3d..=.x q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+expect: output contains '...skipping 2 lines'
+
+== end
+# the end of the file: the last screen has no prompt; at the end of the typed input more ends
+-- k0
+50 40 20 
+-- k1
+  
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more a
+stdin: k1
+
+== search
+# /, n and their numbers, the quote goes back, ctrl-L shows the screen again, = the number of the line
+-- k0
+/line 3
+=n'\0143n'/5$
+.2/^line 6
+=q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+expect: output contains '***Back***'
+expect: output contains '...skipping'
+
+== search-none
+# a pattern that is not there, no pattern before, an empty pattern takes the last one
+-- k0
+n/
+/nothing here
+/line 20
+/
+ q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+expect: output contains 'No previous regular expression'
+expect: output contains 'Pattern not found'
+
+== option-lines
+# -N lines, +N the first line, +/PATTERN, -d the long prompt, a key that is none
+-- k0
+xq
+-- k1
+q
+-- k2
+ q
+-- k3
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more -3 a
+stdin: k0
+step: more +30 a
+stdin: k1
+step: more -d -2 +/7 a
+stdin: k2
+step: more -dfl4 +x a
+stdin: k3
+expect: output contains '[Hit space to continue]'
+expect: output contains 'line 30'
+
+== option-search-none
+# +/PATTERN without a match
+-- k0
+ q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more +/nothing a
+stdin: k0
+expect: output contains 'Pattern not found'
+
+== files
+# prnames: the names of the files, the prompt with the next one, :n :p :f with numbers, the first and the last file
+-- k0
+ :f:n:f:p:f2:n:f:p5:p:f9:n:f :n
+-- k1
+ 100   
+-- k2
+:q
+-- k3
+:Q
+-- k4
+:xq
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a b c
+stdin: k0
+step: more a c
+stdin: k1
+step: more a b
+stdin: k2
+step: more a b
+stdin: k3
+step: more a b
+stdin: k4
+expect: output contains '...Skipping to file b'
+expect: output contains '...Skipping back to file a'
+expect: output contains '(Next file: '
+
+== files-dot
+# the dot after :n, :f and :p; search and back in the second file
+-- k0
+:f.:n.:p.:n/text 9
+=':fq
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a b c
+stdin: k0
+
+== shell
+# !: a command of the shell; % the name of the file, \% and \!, ! the last command; the dot
+-- k0
+!echo one
+!!
+!!two %
+!echo \% \! \a
+.:!echo colon
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+env: SHELL=/bin/sh
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+expect: output contains '------------------------'
+
+== shell-first
+# ! in the first command: none to substitute; without SHELL /bin/sh; a shell that is not there
+-- k0
+!!
+!echo $0
+q
+-- k1
+!echo
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: sh -c 'SHELL=/bin/nosh; export SHELL; more a'
+stdin: k1
+expect: output contains 'No previous command to substitute for'
+expect: output contains 'exec failed'
+
+== typing
+# ttyin: erase and kill in the pattern, behind a backslash, control characters, ESC ends it, erase at the begin gives the prompt again
+-- k0
+/lineX\010\001\010\010 2
+/abcline 3
+/a\\010\010\010line 4
+/a\\010\0104
+/\010/line 5\033/\001\177
+=q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+
+== typing-long
+# more than 78 characters: the message
+-- k0
+/abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+expect: output contains 'Line too long'
+
+== skip-over-end
+# s over the end of the file: the next file, or the end
+-- k0
+200s  q
+-- k1
+   200s
+
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a c
+stdin: k0
+step: more a
+stdin: k1
+
+== files-within
+# back while the second file is shown: to its begin; with a terminal with xs
+-- k0
+:n :p :f2:pq
+-- k1
+:n :pq
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:xs:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a b c
+stdin: k0
+step: more a b c
+stdin: k1
+
+== erase-key
+# the erase character as a command: the prompt again
+-- k0
+\010\010 q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+
+== help
+# h: the file of the help; with a terminal that does not scroll
+-- k0
+hq
+-- k1
+hq
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: page a
+stdin: k1
+expect: output contains 'Zeigt diese Kommandobeschreibung an'
+
+== no-help
+# the help file is not there
+-- k0
+hq
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: rm -f /usr/lib/more.help
+step: more a
+stdin: k0
+expect: output contains 'open help file'
+
+== vi
+# v: /bin/vi with the line and the file, then the prompt again
+-- k0
+  v:q
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+env: SHELL=/bin/sh
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+
+== page-name
+# the name page, a terminal with ns: the screen is cleared, one line more
+-- k0
+  q
+-- k1
+ sq
+-- k2
+/9
+q
+-- k3
+ 
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: page a
+stdin: k0
+step: page -4 a
+stdin: k1
+step: page +10 a
+stdin: k2
+step: page c a
+stdin: k3
+
+== ns
+# ns: as page; the prompt of a pipe
+-- k0
+  hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:ns:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: sh -c 'more < a'
+stdin: k1
+
+== pipe
+# the standard input is no terminal: no percentage, no way back; :f, :p, v, ctrl-L and the quote ring; another file after it
+-- k0
+ '\014:f:pv= /line 4
+nq
+-- k1
+   :nq
+-- k2
+ 100  q
+-- k3
+ /nothing
+
+-- k4
+!echo %
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c 'more < a'
+stdin: k0
+step: sh -c 'more - a < c'
+stdin: k1
+step: sh -c 'more a < c'
+stdin: k2
+step: sh -c 'more < a'
+stdin: k3
+step: sh -c 'more < a'
+stdin: k4
+expect: output contains '[Not a file] line'
+expect: output contains 'Pattern not found'
+
+== pipe-options
+# +N, +/PATTERN and a form feed first on the standard input
+-- ff
+\014first
+second
+3
+4
+5
+6
+7
+8
+9
+-- k0
+q
+-- k1
+q
+-- k2
+q
+-- k3
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c 'more +40 < a'
+stdin: k0
+step: sh -c 'more +/5 < a'
+stdin: k1
+step: sh -c 'more < ff'
+stdin: k2
+step: sh -c 'more +400 < a'
+stdin: k3
+
+== fifo
+# a pipe by its name: no percentage
+-- k0
+ q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c '/etc/mknod p p; cat c > p & more p'
+stdin: k0
+
+== output-file
+# the output is no terminal: the files are copied, with their names; the standard input
+-- k0
+
+-- k1
+
+-- k2
+
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c 'more a c > o1'
+stdin: k0
+step: sh -c 'more c > o2'
+stdin: k1
+step: sh -c 'more > o3 < c'
+stdin: k2
+expect: file o1 contains '::::::::::::::\n'
+expect: file o2 same-as c
+expect: file o3 same-as c
+
+== usage
+# no file and the standard input is the terminal
+-- k0
+
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more
+stdin: k0
+expect: output contains '[-dfln] [+linenum | +/pattern] name1 name2 ...'
+expect: exit 1
+
+== checkf
+# a directory, a file that is not there, one that cannot be read, the magic numbers
+-- d/x
+x
+-- m0
+\005\005\000
+-- m1
+\007\005\000
+-- m2
+\021\005\000
+-- m3
+\005\006\000
+-- m4
+\007\006\000
+-- m5
+\021\006\000
+-- m6
+\005\007\000
+-- m7
+\007\007\000
+-- m8
+\021\007\000
+-- m9
+\145\377\000
+-- m10
+\345\177\000
+-- k0
+q
+-- k1
+ q
+-- k2
+
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more d none a
+stdin: k0
+step: more m0 m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 c
+stdin: k1
+step: more none
+stdin: k2
+expect: output contains '*** d: directory ***'
+expect: output contains '******** m0: Not a text file ********'
+expect: output contains 'none: No such file or directory'
+
+== lines
+# getline, 40 columns: folded lines, exactly 40 and 41, tabs, backspace, carriage return, control characters, a line longer than the buffer (256)
+-- l
+1234567890123456789012345678901234567890
+12345678901234567890123456789012345678901
+123456789012345678901234567890	tab
+	a	b	c	d	e	f
+ab\010\010xy\015over\001\002\177z
+form\014feed
+\014
+abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi abcdefghi 
+last
+-- k0
+   q
+-- k1
+   q
+-- k2
+   q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more l
+stdin: k0
+step: more -f l
+stdin: k1
+step: more -f -l l
+stdin: k2
+
+== tabs
+# a terminal with tabs of its own (stty tabs): the first tab over the prompt erases it, then goes on
+-- l
+one
+	tab
+a	b
+		c
+five
+six
+  	x
+abcdefghijklmno	p
+nine
+ten
+			z
+-- k0
+
+
+
+
+
+
+
+ q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c '/bin/stty tabs; more -2 l'
+stdin: k0
+
+== tabs-no-ce
+# the same without ce: blanks instead of the tab
+-- l
+one
+	tab
+a	b
+		c
+five
+six
+  	x
+abcdefghijklmno	p
+nine
+ten
+			z
+-- k0
+
+
+
+
+
+
+
+ q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c '/bin/stty tabs; more -2 l'
+stdin: k0
+
+== form-feed
+# a form feed as first character clears the screen; in the file it stops the output, not with -l
+-- f
+\014one
+two\014
+three
+four\014five
+six
+-- k0
+  q
+-- k1
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more f
+stdin: k0
+step: more -l f
+stdin: k1
+
+== empty
+# an empty file, one without a newline at its end
+-- k0
+  
+-- k1
+ 
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+host: > e; printf 'no newline' > n
+step: more e c
+stdin: k0
+step: more n
+stdin: k1
+
+== term-no-wrap
+# no am: a newline after a full line
+-- l
+1234567890123456789012345678901234567890
+	tab
+a	b
+12345678901234567890123456789012345678901234567890
+x
+y
+z
+1
+2
+	tab
+3
+4
+5
+6
+7
+8
+	tab
+x	b
+x
+-- k0
+ 
+/line 4
+/abline 5
+/x\010\010!echo
+=\014'hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-xs
+# xs: the prompt is erased before the next line
+-- l
+1234567890123456789012345678901234567890
+	tab
+a	b
+12345678901234567890123456789012345678901234567890
+x
+y
+z
+1
+2
+	tab
+3
+4
+5
+6
+7
+8
+	tab
+x	b
+x
+-- k0
+ 
+/line 4
+/abline 5
+/x\010\010!echo
+=\014'hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:xs:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-no-ce
+# no ce: blanks over the prompt
+-- l
+1234567890123456789012345678901234567890
+	tab
+a	b
+12345678901234567890123456789012345678901234567890
+x
+y
+z
+1
+2
+	tab
+3
+4
+5
+6
+7
+8
+	tab
+x	b
+x
+-- k0
+ 
+/line 4
+/abline 5
+/x\010\010!echo
+=\014'hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-no-so
+# no so and se, no cl
+-- l
+1234567890123456789012345678901234567890
+	tab
+a	b
+12345678901234567890123456789012345678901234567890
+x
+y
+z
+1
+2
+	tab
+3
+4
+5
+6
+7
+8
+	tab
+x	b
+x
+-- k0
+ 
+/line 4
+/abline 5
+/x\010\010!echo
+=\014'hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-so-blank
+# so begins with a blank
+-- l
+1234567890123456789012345678901234567890
+	tab
+a	b
+12345678901234567890123456789012345678901234567890
+x
+y
+z
+1
+2
+	tab
+3
+4
+5
+6
+7
+8
+	tab
+x	b
+x
+-- k0
+ 
+/line 4
+/abline 5
+/x\010\010!echo
+=\014'hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so= <S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-hard
+# hc: a terminal with paper: the bell for the prompt
+-- l
+1234567890123456789012345678901234567890
+	tab
+a	b
+12345678901234567890123456789012345678901234567890
+x
+y
+z
+1
+2
+	tab
+3
+4
+5
+6
+7
+8
+	tab
+x	b
+x
+-- k0
+ 
+/line 4
+/abline 5
+/x\010\010!echo
+=\014'hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:hc:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-pc
+# pc and padding: ce with a delay
+-- l
+1234567890123456789012345678901234567890
+	tab
+a	b
+12345678901234567890123456789012345678901234567890
+x
+y
+z
+1
+2
+	tab
+3
+4
+5
+6
+7
+8
+	tab
+x	b
+x
+-- k0
+ 
+/line 4
+/abline 5
+/x\010\010!echo
+=\014'hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=5<E>:cl=9<C>:so=2<S>:se=2<s>:pc=@:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-no-size
+# no li and co
+-- l
+1234567890123456789012345678901234567890
+	tab
+a	b
+12345678901234567890123456789012345678901234567890
+x
+y
+z
+1
+2
+	tab
+3
+4
+5
+6
+7
+8
+	tab
+x	b
+x
+-- k0
+ 
+/line 4
+/abline 5
+/x\010\010!echo
+=\014'hq
+-- k1
+  q
+-- case
+machine: use screen
+env: TERMCAP=x|test:am:ce=<E>:cl=<C>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-unknown
+# a TERM that is not in /etc/termcap: dumb, 24 lines of 80
+-- l
+a
+	b
+c
+-- k0
+ 
+/line 60
+!echo
+q
+-- k1
+  
+-- case
+machine: use screen
+env: TERM=nosuch
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more l
+stdin: k1
+
+== term-p8
+# the terminal of the P8000, from /etc/termcap
+-- k0
+ /line 60
+\014q
+-- case
+machine: use screen
+env: TERM=P8
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+
+== signals
+# quit at the prompt: the hint, once; with -d nothing; the interrupt ends more
+-- k0
+\034\034 \034\177
+-- k1
+\034q
+-- k2
+/abc\034q\177
+-- k3
+/abc\177
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more a
+stdin: k0
+step: more -d a
+stdin: k1
+step: more a
+stdin: k2
+step: more a
+stdin: k3
+expect: output contains '[Use q or Q to quit]'
+
+== quit-reading
+# quit while the first screen is read: it stops at the next line (Pause)
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c '/etc/mknod p p; (echo one; echo two; sleep 4; cat c) > p & more p'
+operator: type ' '
+signal: QUIT after 1
+
+== interrupt-reading
+# the interrupt while the first screen is read: a newline, the end
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c '/etc/mknod p p; (echo one; echo two; sleep 4) > p & more p'
+operator: type ' '
+signal: INT after 1
+
+== quit-second
+# quit while the second screen is read: back to the prompt (longret)
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: sh -c '/etc/mknod p p; (cat c; sleep 4) > p & more p'
+operator: type ' '
+signal: QUIT after 1
+
+== re
+# re_comp, re_exec: each kind of pattern, from the begin of the file: the line found is the third of the screen
+-- r
+top
+top
+abc
+xabc
+aXc
+cd
+3d
+abcabcd
+a]b
+-z
+1.2
+abab
+aaab
+xxyyz
+a12
+*a
+a$b
+no
+-- k0
+q
+-- k1
+q
+-- k2
+q
+-- k3
+q
+-- k4
+q
+-- k5
+q
+-- k6
+q
+-- k7
+q
+-- k8
+q
+-- k9
+q
+-- k10
+q
+-- k11
+q
+-- k12
+q
+-- k13
+q
+-- k14
+q
+-- k15
+q
+-- k16
+q
+-- k17
+q
+-- k18
+q
+-- k19
+q
+-- k20
+q
+-- k21
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more -3 '+/a.c' r
+stdin: k0
+step: more -3 '+/ab*c' r
+stdin: k1
+step: more -3 '+/^abc' r
+stdin: k2
+step: more -3 '+/c$' r
+stdin: k3
+step: more -3 '+/[abc]d' r
+stdin: k4
+step: more -3 '+/[^a-z]d' r
+stdin: k5
+step: more -3 '+/[a-c]*d' r
+stdin: k6
+step: more -3 '+/[]x]' r
+stdin: k7
+step: more -3 '+/[a-]z' r
+stdin: k8
+step: more -3 '+/[^0-9]*b$' r
+stdin: k9
+step: more -3 '+/\(a\)*' r
+stdin: k10
+step: more -3 '+/\(xx*\)y*\1' r
+stdin: k11
+step: more -3 '+/\.' r
+stdin: k12
+step: more -3 '+/\(ab\)\1' r
+stdin: k13
+step: more -3 '+/\(a\)\1*b' r
+stdin: k14
+step: more -3 '+/\(a\)\1*ab' r
+stdin: k15
+step: more -3 '+/\(a\)\1*c' r
+stdin: k16
+step: more -3 '+/x*y*z$' r
+stdin: k17
+step: more -3 '+/[0-9][0-9]*$' r
+stdin: k18
+step: more -3 '+/*a' r
+stdin: k19
+step: more -3 '+/a$b' r
+stdin: k20
+step: more -3 '+/.*z' r
+stdin: k21
+
+== re-errors
+# each message of re_comp; a group used before it is there finds nothing ("botch" never comes: KNOWLEDGE.md)
+-- k0
+/\(a
+/a\)
+/[abc
+/\(a\)\(a\)\(a\)\(a\)\(a\)\(a\)\(a\)\(a\)\(a\)\(a\)
+/\1
+/\1*
+/[ -~][ -~][ -~][ -~][ -~][ -~]
+/\(a\)\2
+/[^
+/a\(b\)*
+q
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
+step: more -2 a
+stdin: k0
+expect: output contains 'unmatched \('
+expect: output contains 'unmatched \)'
+expect: output contains 'missing ]'
+expect: output contains 'too many \(\) pairs'
+expect: output contains 'Regular expression too long'

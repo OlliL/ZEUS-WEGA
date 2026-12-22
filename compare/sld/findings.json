@@ -1,0 +1,1039 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (exact: the program is byte-identical, checked by host/tools/checkall.sh), note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "shipped scc",
+ "binary": "/bin/sld",
+ "functions": {
+  "delexit": {
+   "file": "ld.c",
+   "orig": "0x0a5c",
+   "size_orig": 94,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "init_signals": {
+   "file": "ld.c",
+   "orig": "0x0aba",
+   "size_orig": 74,
+   "status": "exact"
+  },
+  "lookloc": {
+   "file": "ld.c",
+   "orig": "0x34b8",
+   "size_orig": 94,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "eq": {
+   "file": "ld.c",
+   "orig": "0x3a30",
+   "size_orig": 88,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "table16_entry": {
+   "file": "symbols.c",
+   "orig": "0x6fd0",
+   "size_orig": 46,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original; no register local, so not D1S (old/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "table32_entry": {
+   "file": "symbols.c",
+   "orig": "0x719e",
+   "size_orig": 44,
+   "status": "exact"
+  },
+  "unpack_run": {
+   "file": "copyname.c",
+   "orig": "0x0056",
+   "size_orig": 152,
+   "status": "exact"
+  },
+  "swap_pair": {
+   "file": "swap.c",
+   "orig": "0x65ec",
+   "size_orig": 52,
+   "status": "exact"
+  },
+  "swap_quad": {
+   "file": "swap.c",
+   "orig": "0x6620",
+   "size_orig": 100,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "copy_leafname": {
+   "file": "ldm.c",
+   "orig": "0x4444",
+   "size_orig": 162,
+   "status": "exact"
+  },
+  "flush": {
+   "file": "ld.c",
+   "orig": "0x3ac6",
+   "size_orig": 88,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "add": {
+   "file": "ld.c",
+   "orig": "0x1664",
+   "size_orig": 50,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "swap_bytes": {
+   "file": "swap.c",
+   "orig": "0x65c6",
+   "size_orig": 38,
+   "status": "exact"
+  },
+  "list_move_after": {
+   "file": "ldm.c",
+   "orig": "0x642e",
+   "size_orig": 162,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "finishout": {
+   "file": "ld.c",
+   "orig": "0x2cbc",
+   "size_orig": 144,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "init_entry": {
+   "file": "ld.c",
+   "orig": "0x2346",
+   "size_orig": 184,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "load_header": {
+   "file": "ld.c",
+   "orig": "0x14a4",
+   "size_orig": 188,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "get_block": {
+   "file": "ext.c",
+   "orig": "0x06c6",
+   "size_orig": 156,
+   "status": "exact"
+  },
+  "tcreat": {
+   "file": "ld.c",
+   "orig": "0x22a4",
+   "size_orig": 162,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "cp8c": {
+   "file": "copyname.c",
+   "orig": "0x00ee",
+   "size_orig": 138,
+   "status": "exact"
+  },
+  "put_name": {
+   "file": "printname.c",
+   "orig": "0x6522",
+   "size_orig": 164,
+   "status": "exact"
+  },
+  "ensure_buf": {
+   "file": "symbols.c",
+   "orig": "0x7112",
+   "size_orig": 116,
+   "status": "exact"
+  },
+  "swab12": {
+   "file": "ld.c",
+   "orig": "0x3b1e",
+   "size_orig": 58,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "pack_entry": {
+   "file": "symbols.c",
+   "orig": "0x6866",
+   "size_orig": 60,
+   "status": "exact"
+  },
+  "walk_entries": {
+   "file": "dump.c",
+   "orig": "0x01d2",
+   "size_orig": 78,
+   "status": "exact"
+  },
+  "next_entry": {
+   "file": "symbols.c",
+   "orig": "0x705e",
+   "size_orig": 112,
+   "status": "exact"
+  },
+  "read_entry_hdr": {
+   "file": "symbols.c",
+   "orig": "0x6684",
+   "size_orig": 380,
+   "status": "exact"
+  },
+  "read_words": {
+   "file": "ld.c",
+   "orig": "0x0f26",
+   "size_orig": 330,
+   "status": "exact"
+  },
+  "error": {
+   "file": "ld.c",
+   "orig": "0x3408",
+   "size_orig": 176,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "endload": {
+   "file": "ld.c",
+   "orig": "0x11ea",
+   "size_orig": 378,
+   "status": "exact",
+   "note": "The bodies of the cases stand behind the switch (goto bt, consume, nn, ll, mm): in the switch the register of its value is not free, the original uses r2 there; of 860 forms (every subset of the five inside, every order) no other fits. `if (1) goto next; load2arg(a);` of case 'R': a dead call that keeps the block in its place.",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "lookup_name": {
+   "file": "symbols.c",
+   "orig": "0x6a58",
+   "size_orig": 258,
+   "status": "exact"
+  },
+  "alloc_segment": {
+   "file": "ldm.c",
+   "orig": "0x5eec",
+   "size_orig": 516,
+   "status": "exact"
+  },
+  "copy_blocks": {
+   "file": "ldm.c",
+   "orig": "0x620e",
+   "size_orig": 544,
+   "status": "exact"
+  },
+  "load1": {
+   "file": "ld.c",
+   "orig": "0x1696",
+   "size_orig": 604,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "setupout": {
+   "file": "ld.c",
+   "orig": "0x2056",
+   "size_orig": 590,
+   "status": "exact",
+   "note": "Odd form: ((unsigned)p->torig & 0xffffL): spopt turns and r4,#0 into ldk r4,#0 and drops the first ldk of the conversion (ld r5,r2; ldk r4,#0).",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "main": {
+   "file": "ld.c",
+   "orig": "0x078c",
+   "size_orig": 720,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "scan_options": {
+   "file": "ld.c",
+   "orig": "0x0b04",
+   "size_orig": 1058,
+   "status": "exact"
+  },
+  "index16": {
+   "file": "symbols.c",
+   "orig": "0x70ce",
+   "size_orig": 68,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original; no register local, so not D1S (old/OLDCC_LOG.md 2026-11-28, sccvm); index16 of ld (v1) has the same word.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "limit_msg": {
+   "file": "symbols.c",
+   "orig": "0x7186",
+   "size_orig": 24,
+   "status": "exact"
+  },
+  "dump_sym": {
+   "file": "dump.c",
+   "orig": "0x0220",
+   "size_orig": 276,
+   "status": "exact"
+  },
+  "dump_p2": {
+   "file": "dump.c",
+   "orig": "0x03fc",
+   "size_orig": 362,
+   "status": "exact"
+  },
+  "dump_res": {
+   "file": "dump.c",
+   "orig": "0x0566",
+   "size_orig": 352,
+   "status": "exact"
+  },
+  "middle": {
+   "file": "ldm.c",
+   "orig": "0x44e6",
+   "size_orig": 1154,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "scan_m_opt": {
+   "file": "ldm.c",
+   "orig": "0x3c16",
+   "size_orig": 1270,
+   "status": "exact"
+  },
+  "make_blk": {
+   "file": "ld.c",
+   "orig": "0x3760",
+   "size_orig": 720,
+   "status": "exact"
+  },
+  "place_sec": {
+   "file": "ld.c",
+   "orig": "0x18f2",
+   "size_orig": 1700,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "ins_block": {
+   "file": "ldm.c",
+   "orig": "0x5a2c",
+   "size_orig": 1216,
+   "status": "exact",
+   "note": "Odd form: if (size <= ...) { switch } instead of continue; case 4: goto gotblk (its code is there once); the then part of case 3 is a label setdat in front of case 3, reached by goto (its code stands in front of the test in the original).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-IF-LAYOUT",
+    "S-ODD-FORM"
+   ]
+  },
+  "lay_out": {
+   "file": "ldm.c",
+   "orig": "0x4a16",
+   "size_orig": 4118,
+   "status": "exact",
+   "note": "`for (...; k++, cnt++) { if (res > 500) { if (res != 2000) { ... } } }`: && clears the register knowledge of codgen (the original keeps r2, r3); u0 .. u4 are not used.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-ODD-FORM"
+   ]
+  },
+  "dmp_p1": {
+   "file": "dump.c",
+   "orig": "0x0334",
+   "size_orig": 200,
+   "status": "exact"
+  },
+  "startcode": {
+   "file": null,
+   "orig": "0x0018",
+   "size_orig": 62,
+   "status": "exact"
+  },
+  "high_byte": {
+   "file": "ld.c",
+   "orig": "0x2e4c",
+   "size_orig": 42,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "put_int_buf": {
+   "file": "ld.c",
+   "orig": "0x3a88",
+   "size_orig": 62,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "warn_sym_redef": {
+   "file": "ld.c",
+   "orig": "0x3b58",
+   "size_orig": 190,
+   "status": "exact"
+  },
+  "segtab_alloc": {
+   "file": "ext.c",
+   "orig": "0x0762",
+   "size_orig": 42,
+   "status": "exact"
+  },
+  "symtab_alloc": {
+   "file": "symbols.c",
+   "orig": "0x6ffe",
+   "size_orig": 44,
+   "status": "exact"
+  },
+  "load1arg": {
+   "file": "ld.c",
+   "orig": "0x1364",
+   "size_orig": 320,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "reg_sect_addr": {
+   "file": "ld.c",
+   "orig": "0x1070",
+   "size_orig": 378,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "load2arg": {
+   "file": "ld.c",
+   "orig": "0x23fe",
+   "size_orig": 148,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "getfile": {
+   "file": "ld.c",
+   "orig": "0x3144",
+   "size_orig": 708,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "load2": {
+   "file": "ld.c",
+   "orig": "0x2492",
+   "size_orig": 402,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "mget": {
+   "file": "ld.c",
+   "orig": "0x2e76",
+   "size_orig": 142,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "dseek": {
+   "file": "ld.c",
+   "orig": "0x2f3a",
+   "size_orig": 342,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "half": {
+   "file": "ld.c",
+   "orig": "0x3090",
+   "size_orig": 20,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "get": {
+   "file": "ld.c",
+   "orig": "0x30a4",
+   "size_orig": 160,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "trunc_name": {
+   "file": "copyname.c",
+   "orig": "0x0178",
+   "size_orig": 90,
+   "status": "exact"
+  },
+  "ranlib_scan": {
+   "file": "ld.c",
+   "orig": "0x1560",
+   "size_orig": 260,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "split_seg": {
+   "file": "ld.c",
+   "orig": "0x1f96",
+   "size_orig": 192,
+   "status": "exact"
+  },
+  "load2seg": {
+   "file": "ld.c",
+   "orig": "0x2624",
+   "size_orig": 436,
+   "status": "exact"
+  },
+  "load2td": {
+   "file": "ld.c",
+   "orig": "0x27d8",
+   "size_orig": 1252,
+   "status": "exact",
+   "note": "A loop with two switches, case 1 goes on with `continue`, the store of both words behind them (2026-12-16, until then written as the jumps of the binary). Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S); no driver and no number of entries gives it (old/OLDCC_LOG.md 2026-11-28, 2026-12-16).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "patch_hdr": {
+   "file": "ld.c",
+   "orig": "0x2d4c",
+   "size_orig": 146,
+   "status": "exact"
+  },
+  "copy": {
+   "file": "ld.c",
+   "orig": "0x2dde",
+   "size_orig": 110,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "mput": {
+   "file": "ld.c",
+   "orig": "0x2f04",
+   "size_orig": 54,
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "readhdr": {
+   "file": "ld.c",
+   "orig": "0x3516",
+   "size_orig": 586,
+   "status": "exact",
+   "note": "Unused local spare for the frame of the original: in kind the register slots of a scparse with stale sfldc (D1S), not reproducible without guessed declarations (old/OLDCC_LOG.md 2026-11-28, sccvm).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  },
+  "mlist_add": {
+   "file": "ldm.c",
+   "orig": "0x410c",
+   "size_orig": 492,
+   "status": "exact"
+  },
+  "resv_seg": {
+   "file": "ldm.c",
+   "orig": "0x42f8",
+   "size_orig": 332,
+   "status": "exact"
+  },
+  "alloc_resv": {
+   "file": "ldm.c",
+   "orig": "0x4968",
+   "size_orig": 174,
+   "status": "exact"
+  },
+  "seg_pad": {
+   "file": "ldm.c",
+   "orig": "0x60f0",
+   "size_orig": 68,
+   "status": "exact"
+  },
+  "copy_segs": {
+   "file": "ldm.c",
+   "orig": "0x6134",
+   "size_orig": 218,
+   "status": "exact"
+  },
+  "put_pad": {
+   "file": "ldm.c",
+   "orig": "0x64d0",
+   "size_orig": 82,
+   "status": "exact"
+  },
+  "cvt_fsym": {
+   "file": "symbols.c",
+   "orig": "0x6800",
+   "size_orig": 102,
+   "status": "exact"
+  },
+  "ldrsym": {
+   "file": "symbols.c",
+   "orig": "0x68a2",
+   "size_orig": 358,
+   "status": "exact"
+  },
+  "mkfsym": {
+   "file": "symbols.c",
+   "orig": "0x6a08",
+   "size_orig": 80,
+   "status": "exact"
+  },
+  "slookup": {
+   "file": "symbols.c",
+   "orig": "0x6b5a",
+   "size_orig": 42,
+   "status": "exact",
+   "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word of the original).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-TEMP"
+   ]
+  },
+  "enter": {
+   "file": "symbols.c",
+   "orig": "0x6bae",
+   "size_orig": 188,
+   "status": "exact"
+  },
+  "map_sym": {
+   "file": "symbols.c",
+   "orig": "0x6c6a",
+   "size_orig": 318,
+   "status": "exact"
+  },
+  "symreloc": {
+   "file": "symbols.c",
+   "orig": "0x6da8",
+   "size_orig": 114,
+   "status": "exact"
+  },
+  "put_sym": {
+   "file": "symbols.c",
+   "orig": "0x6e1a",
+   "size_orig": 228,
+   "status": "exact"
+  },
+  "chk_ranlib": {
+   "file": "symbols.c",
+   "orig": "0x6f46",
+   "size_orig": 138,
+   "status": "exact",
+   "note": "`if (q2 == 0) continue;` in front of the test of the type: with && or a nested if codgen knows q2 in its register (2026-12-16, until then a label no goto named).",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "put_all": {
+   "file": "symbols.c",
+   "orig": "0x6efe",
+   "size_orig": 72,
+   "status": "exact"
+  },
+  "pslookup": {
+   "file": "symbols.c",
+   "orig": "0x6b84",
+   "size_orig": 42,
+   "status": "exact",
+   "note": "As Plexus slookup: return(lookup_name()) (its return temporary is the frame word of the original).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-TEMP"
+   ]
+  },
+  "resize_symtab": {
+   "file": "symbols.c",
+   "orig": "0x702a",
+   "size_orig": 52,
+   "status": "exact"
+  },
+  "(ld.c)": {
+   "file": "ld.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, segments, long names, both byte orders, swapped output, -v; rewritten from the V7 ld"
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 6828,
+  "of": 7867,
+  "functions": {
+   "unpack_run": {
+    "reached": "45/47"
+   },
+   "cp8c": {
+    "reached": "22/47"
+   },
+   "trunc_name": {
+    "reached": "0/28"
+   },
+   "walk_entries": {
+    "reached": "0/21"
+   },
+   "dump_sym": {
+    "reached": "0/75"
+   },
+   "dmp_p1": {
+    "reached": "0/46"
+   },
+   "dump_p2": {
+    "reached": "0/85"
+   },
+   "dump_res": {
+    "reached": "0/73"
+   },
+   "get_block": {
+    "reached": "34/40"
+   },
+   "segtab_alloc": {
+    "reached": "9/12"
+   },
+   "main": {
+    "reached": "175/182"
+   },
+   "delexit": {
+    "reached": "21/23"
+   },
+   "scan_options": {
+    "reached": "245/247"
+   },
+   "read_words": {
+    "reached": "76/85"
+   },
+   "endload": {
+    "reached": "109/112"
+   },
+   "load_header": {
+    "reached": "44/47"
+   },
+   "ranlib_scan": {
+    "reached": "68/73"
+   },
+   "add": {
+    "reached": "13/15"
+   },
+   "load1": {
+    "reached": "146/150"
+   },
+   "place_sec": {
+    "reached": "434/468"
+   },
+   "split_seg": {
+    "reached": "54/57"
+   },
+   "setupout": {
+    "reached": "144/160"
+   },
+   "tcreat": {
+    "reached": "42/44"
+   },
+   "load2": {
+    "reached": "97/103"
+   },
+   "load2seg": {
+    "reached": "114/117"
+   },
+   "load2td": {
+    "reached": "308/361"
+   },
+   "finishout": {
+    "reached": "29/30"
+   },
+   "patch_hdr": {
+    "reached": "31/40"
+   },
+   "high_byte": {
+    "reached": "11/14"
+   },
+   "dseek": {
+    "reached": "101/105"
+   },
+   "lookloc": {
+    "reached": "19/25"
+   },
+   "readhdr": {
+    "reached": "130/156"
+   },
+   "flush": {
+    "reached": "28/31"
+   },
+   "swab12": {
+    "reached": "0/19"
+   },
+   "warn_sym_redef": {
+    "reached": "57/59"
+   },
+   "scan_m_opt": {
+    "reached": "337/340"
+   },
+   "resv_seg": {
+    "reached": "64/82"
+   },
+   "copy_leafname": {
+    "reached": "45/48"
+   },
+   "middle": {
+    "reached": "290/293"
+   },
+   "alloc_resv": {
+    "reached": "42/45"
+   },
+   "lay_out": {
+    "reached": "973/1073"
+   },
+   "ins_block": {
+    "reached": "281/310"
+   },
+   "alloc_segment": {
+    "reached": "148/156"
+   },
+   "copy_blocks": {
+    "reached": "128/140"
+   },
+   "put_pad": {
+    "reached": "19/24"
+   },
+   "swap_bytes": {
+    "reached": "0/14"
+   },
+   "swap_pair": {
+    "reached": "0/18"
+   },
+   "swap_quad": {
+    "reached": "0/39"
+   },
+   "read_entry_hdr": {
+    "reached": "78/95"
+   },
+   "cvt_fsym": {
+    "reached": "0/36"
+   },
+   "pack_entry": {
+    "reached": "0/21"
+   },
+   "ldrsym": {
+    "reached": "105/118"
+   },
+   "lookup_name": {
+    "reached": "81/82"
+   },
+   "enter": {
+    "reached": "47/50"
+   },
+   "put_sym": {
+    "reached": "64/67"
+   },
+   "symtab_alloc": {
+    "reached": "9/12"
+   },
+   "resize_symtab": {
+    "reached": "11/14"
+   },
+   "next_entry": {
+    "reached": "32/35"
+   },
+   "index16": {
+    "reached": "17/20"
+   },
+   "ensure_buf": {
+    "reached": "21/29"
+   },
+   "limit_msg": {
+    "reached": "0/5"
+   },
+   "table32_entry": {
+    "reached": "10/13"
+   },
+   "swap": {
+    "reached": "0/14"
+   },
+   "longswap": {
+    "reached": "0/18"
+   },
+   "swapsegt": {
+    "reached": "0/39"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

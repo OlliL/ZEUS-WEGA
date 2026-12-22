@@ -1,0 +1,157 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/lp_nf",
+ "functions": {
+  "f0000": {
+   "file": "crt0-lp_nf.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0-lp_nf.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0-lp_nf.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "backend.c",
+   "orig": "0x0042",
+   "size_orig": 358,
+   "status": "exact",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "total = copies * st.st_size; as a statement of its own (the assignment inside the if differs under ccv1)."
+  },
+  "setopt": {
+   "file": "backend.c",
+   "orig": "0x01a8",
+   "size_orig": 340,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "setopt: `if (arg[1] != 0) return(0);` in front of the switch block (not `if (arg[1] == 0) { ... }`): the switch value then takes r2 as in the original (`ld r3,r2` of arg first) (2026-12-02).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "bsopt": {
+   "file": "backend.c",
+   "orig": "0x02fc",
+   "size_orig": 796,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "#ifdef NF: the control characters pass (isascii && !isspace && c != '\\b' into the line buffer, the man page: lp_nf does not filter). The bss order of V7 (b1, b2, size1, size2). libc-v4 with fgets in front of fseek and ftell (the order of lp_nf; no user of libc-v4 loses)."
+  },
+  "pr1": {
+   "file": "backend.c",
+   "orig": "0x0618",
+   "size_orig": 108,
+   "status": "exact",
+   "callers": [
+    "0x02fc"
+   ]
+  },
+  "pr2": {
+   "file": "backend.c",
+   "orig": "0x0684",
+   "size_orig": 164,
+   "status": "exact",
+   "callers": [
+    "0x02fc"
+   ]
+  },
+  "banner": {
+   "file": "backend.c",
+   "orig": "0x0728",
+   "size_orig": 520,
+   "status": "exact",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "sitefile": {
+   "file": "backend.c",
+   "orig": "0x0930",
+   "size_orig": 418,
+   "status": "exact",
+   "callers": []
+  },
+  "quit": {
+   "file": "backend.c",
+   "orig": "0x0ad2",
+   "size_orig": 52,
+   "status": "exact",
+   "callers": []
+  },
+  "backsp": {
+   "file": "backend.c",
+   "orig": "0x0b06",
+   "size_orig": 150,
+   "status": "exact",
+   "callers": []
+  },
+  "restart": {
+   "file": "backend.c",
+   "orig": "0x0b9c",
+   "size_orig": 148,
+   "status": "exact",
+   "callers": []
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 650,
+  "of": 918,
+  "functions": {
+   "main": {
+    "reached": "114/116"
+   },
+   "setopt": {
+    "reached": "96/97"
+   },
+   "bsopt": {
+    "reached": "219/228"
+   },
+   "pr2": {
+    "reached": "42/53"
+   },
+   "banner": {
+    "reached": "144/159"
+   },
+   "sitefile": {
+    "reached": "0/130"
+   },
+   "quit": {
+    "reached": "0/14"
+   },
+   "backsp": {
+    "reached": "0/43"
+   },
+   "restart": {
+    "reached": "0/43"
+   }
+  },
+  "reason": "sitefile, quit, backsp and restart: the site file and the restart of a filter that the spooler gives only on a real printer after a fault."
+ }
+}

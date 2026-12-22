@@ -1,0 +1,3 @@
+# the terminal tests hold CR and control characters
+tty.in -text
+tty.out -text

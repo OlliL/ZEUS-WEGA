@@ -1,0 +1,131 @@
+# The cases of the corpus of chown (compare/chown/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/chown.c.
+
+== usage
+# src: fewer than two arguments: "usage: chown uid file ...", exit 4
+data
+-- case
+step: chown 0
+
+== usage-none
+data
+-- case
+step: chown
+
+== number
+# src: a number is taken as the uid
+data
+-- case
+step: chown 0 t.in
+
+== number-other
+data
+-- case
+step: chown 1 t.in
+
+== number-big
+data
+-- case
+step: chown 99999 t.in
+
+== name
+# src: a name of /etc/passwd
+data
+-- case
+step: chown root t.in
+
+== name-2
+data
+-- case
+step: chown bin t.in
+
+== unknown
+# src: "unknown user id: %s" (printf), exit 4
+data
+-- case
+step: chown nosuchname t.in
+
+== mixed
+# src: a name with a digit is a name
+data
+-- case
+step: chown 1x t.in
+
+== missing
+# src: a file that is not there: perror, status 1, the other files go on
+data
+-- case
+step: chown 0 nofile t.in
+
+== several
+data
+-- case
+host: cp t.in u
+step: chown 0 t.in u nofile
+
+== directory
+data
+-- case
+host: mkdir d
+step: chown 0 d
+
+== empty-name
+data
+-- case
+step: chown '' t.in
+
+== user-own
+# as user 100 (the emulator models the owners, machine: user): a file of its own
+data
+-- case
+machine: user 100 100
+step: chown 1 t.in
+
+== user-missing
+# src: stat and chown of a missing file fail: perror "nofile: No such file or directory", status 1
+data
+-- case
+machine: user 100 100
+step: chown 1 nofile t.in
+
+== user-not-owner
+# src: a file of root (/.cshrc of the root): perror "Not owner"
+data
+-- case
+machine: user 100 100
+step: chown 1 /.cshrc
+
+== user-twice
+# the second change of the same file: the owner of the first
+data
+-- case
+machine: user 100 100
+step: chown 1 t.in
+step: chown 0 t.in
+
+== root-other
+# as root: any file
+data
+-- case
+machine: user 0 0
+step: chown 5 t.in
+step: chown 6 t.in
+
+# ---- special files (increment 162 step 2) -------------------------------------------------------------------------
+
+== special-file
+# a special file made by /etc/mknod: chown changes its owner as for any file
+-- case
+machine: user 0 0
+step: /etc/mknod d b 0 2
+host: touch -d @500000000 d
+step: chown 5 d
+step: /bin/ls -ln d
+expect: output contains ' 5 '
+
+== dev-root
+# as root: an entry of the machine's /dev
+-- case
+machine: user 0 0
+step: chown 7 /dev/null
+step: /bin/ls -ln /dev/null
+expect: output contains ' 7 '

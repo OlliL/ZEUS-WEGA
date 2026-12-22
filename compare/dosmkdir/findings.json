@@ -1,0 +1,53 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1645,
+  "of": 2662,
+  "functions": {
+   "main": {
+    "reached": "82/85"
+   },
+   "msubdir": {
+    "reached": "492/519"
+   },
+   "putdir": {
+    "reached": "109/111"
+   },
+   "dosplit": {
+    "reached": "138/144"
+   },
+   "dosdev": {
+    "reached": "216/218"
+   },
+   "dosopn": {
+    "reached": "91/104"
+   },
+   "getde": {
+    "reached": "135/140"
+   },
+   "dosnxt": {
+    "reached": "60/67"
+   },
+   "dosin": {
+    "reached": "0/611"
+   },
+   "fatfree": {
+    "reached": "145/147"
+   },
+   "putde": {
+    "reached": "0/109"
+   },
+   "dosdel": {
+    "reached": "0/141"
+   },
+   "fatdel": {
+    "reached": "0/85"
+   },
+   "fatput": {
+    "reached": "105/109"
+   }
+  },
+  "reason": "dosin, dosdel, fatdel, putde of the shared DOS modules, never called (96 % without them); write errors of a floppy (B2c)."
+ }
+}

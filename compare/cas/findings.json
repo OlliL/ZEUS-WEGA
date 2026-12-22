@@ -1,0 +1,1213 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand: an open difference, an odd form, a guessed name, dead code). Which switch a function needs: old/OLDCC_SWITCHES_<VERSION>.md.",
+ "compiler": "sccvc (scparse, scodgen with OLD_VC, spopt with OLD_D13, /lib/old/cas), -O except parser.y and assemble.c; old/lib/slibc-v11.a",
+ "binary": "/bin/cas",
+ "comparison": "strictcmp on the d12model link (RECON_PROG=cas, CCHOST=sccvc, CAS=/lib/old/cas); -c for call against calr",
+ "measured_at": "2d75c764",
+ "functions": {
+  "iputb": {
+   "file": "ifile.c",
+   "orig": "0x0042",
+   "status": "exact"
+  },
+  "iputw": {
+   "file": "ifile.c",
+   "orig": "0x0080",
+   "status": "exact"
+  },
+  "iputl": {
+   "file": "ifile.c",
+   "orig": "0x009e",
+   "status": "exact"
+  },
+  "sputb": {
+   "file": "ifile.c",
+   "orig": "0x00c0",
+   "status": "exact"
+  },
+  "sputw": {
+   "file": "ifile.c",
+   "orig": "0x00fe",
+   "status": "exact"
+  },
+  "sputl": {
+   "file": "ifile.c",
+   "orig": "0x011c",
+   "status": "exact"
+  },
+  "sgetb": {
+   "file": "ifile.c",
+   "orig": "0x013e",
+   "status": "exact"
+  },
+  "sgetw": {
+   "file": "ifile.c",
+   "orig": "0x017c",
+   "status": "exact"
+  },
+  "sgetl": {
+   "file": "ifile.c",
+   "orig": "0x01a0",
+   "status": "exact"
+  },
+  "igetb": {
+   "file": "ifile.c",
+   "orig": "0x01d0",
+   "status": "exact"
+  },
+  "igetw": {
+   "file": "ifile.c",
+   "orig": "0x020e",
+   "status": "exact"
+  },
+  "igetl": {
+   "file": "ifile.c",
+   "orig": "0x0232",
+   "status": "exact"
+  },
+  "igetaddr": {
+   "file": "ifile.c",
+   "orig": "0x0262",
+   "status": "exact",
+   "note": "Source: `switch (sizeof(struct irow *)) { case 4: return ((struct irow *)igetl()); case 2: return ((struct irow *)igetw()); }`: the compiler drops the dispatch of a constant switch and keeps the load of its value (`ldk r2,#4`). The body of case 2 is dead and a guess.",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-SWITCH"
+   ]
+  },
+  "iputnode": {
+   "file": "ifile.c",
+   "orig": "0x0270",
+   "status": "exact"
+  },
+  "sputnode": {
+   "file": "ifile.c",
+   "orig": "0x02a8",
+   "status": "exact"
+  },
+  "iputexpr": {
+   "file": "ifile.c",
+   "orig": "0x02e0",
+   "status": "exact",
+   "note": "Source: the tag written by a switch with three cases (23, 24, 25: c2; default: the type), compared one after the other (OLD_D6C), not by `?:`; the cases of the second switch in the order 6, 7-9, 1, 2, 3, 23-25.",
+   "symptoms": [
+    "S-SWITCH",
+    "S-IF-LAYOUT",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "sputexpr": {
+   "file": "ifile.c",
+   "orig": "0x03b2",
+   "status": "exact",
+   "note": "As iputexpr."
+  },
+  "iputloc": {
+   "file": "ifile.c",
+   "orig": "0x0484",
+   "status": "exact"
+  },
+  "iputline": {
+   "file": "ifile.c",
+   "orig": "0x04aa",
+   "status": "exact"
+  },
+  "putins": {
+   "file": "instr.c",
+   "orig": "0x04f6",
+   "status": "exact",
+   "note": "Source: the cases in the order 63, 64, 65, 62.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
+  },
+  "opmatch": {
+   "file": "instr.c",
+   "orig": "0x05de",
+   "status": "exact",
+   "note": "The original keeps the register parameter p in the scratch pair rr6 (a leaf function: procopt of popt renames), sccvc in rr12 (cluster K-LEAF). Cluster K11.",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "putrow": {
+   "file": "instr.c",
+   "orig": "0x0662",
+   "status": "exact",
+   "note": "Source: `len` is a register variable (r10 in the original); the row address written by `switch (sizeof(row)) { case 4: iputl(row); break; case 2: iputw(row); break; }` (`ldk r2,#4` in front of the call, as igetaddr; with it the first loop keeps its test on top). The body of case 2 is dead and a guess.",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-EXPR-FOLD",
+    "S-LOOP-LAYOUT",
+    "S-SWITCH"
+   ]
+  },
+  "putfill": {
+   "file": "instr.c",
+   "orig": "0x075e",
+   "status": "exact"
+  },
+  "yylex": {
+   "file": "scanner.c",
+   "orig": "0x078a",
+   "status": "exact",
+   "note": "Cluster K8, K12, K13, K14. Exact under popt OLD_D49 (vc). Odd form: the done switch stands behind `tok = 3` with `goto invalid` / `goto unknown` and `ret: return (tok);`, the two bodies at the end of the function end in `goto ret` (the original's bodies jump back to the `ld r2,r13; jp exit` of the head; with `return (tok)` in the last body xjump joins the head to it).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "getch": {
+   "file": "scanner.c",
+   "orig": "0x11b2",
+   "status": "exact"
+  },
+  "ungetch": {
+   "file": "scanner.c",
+   "orig": "0x1240",
+   "status": "exact"
+  },
+  "main": {
+   "file": "main.c",
+   "orig": "0x1278",
+   "status": "exact",
+   "note": "Cluster K4.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "sigdone": {
+   "file": "main.c",
+   "orig": "0x1a88",
+   "status": "exact"
+  },
+  "done": {
+   "file": "main.c",
+   "orig": "0x1a90",
+   "status": "exact"
+  },
+  "chknodes": {
+   "file": "nodes.c",
+   "orig": "0x1b02",
+   "status": "exact"
+  },
+  "mknode1": {
+   "file": "nodes.c",
+   "orig": "0x1b2e",
+   "status": "exact"
+  },
+  "mknode6": {
+   "file": "nodes.c",
+   "orig": "0x1b96",
+   "status": "exact"
+  },
+  "mknode7": {
+   "file": "nodes.c",
+   "orig": "0x1c06",
+   "status": "exact"
+  },
+  "mknode2": {
+   "file": "nodes.c",
+   "orig": "0x1c6a",
+   "status": "exact"
+  },
+  "escape": {
+   "file": "nodes.c",
+   "orig": "0x1cdc",
+   "status": "exact",
+   "note": "Cluster K9.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "mkstring": {
+   "file": "nodes.c",
+   "orig": "0x1d78",
+   "status": "exact"
+  },
+  "mknode25": {
+   "file": "nodes.c",
+   "orig": "0x1e74",
+   "status": "exact"
+  },
+  "yyerror": {
+   "file": "parser.y",
+   "orig": "0x1ef8",
+   "status": "exact"
+  },
+  "synrecover": {
+   "file": "parser.y",
+   "orig": "0x1fbe",
+   "status": "exact"
+  },
+  "pstlook": {
+   "file": "pst.c",
+   "orig": "0x3b06",
+   "status": "exact",
+   "note": "Source: `register int h` between the two pointers, no `q` (r11 in the original).",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "pstcmp": {
+   "file": "pst.c",
+   "orig": "0x3b6a",
+   "status": "exact",
+   "note": "Source: `if ((c = isupper(s[i]) ? tolower(s[i]) : s[i]) != t[i]) goto bad;` with `bad: return(-1);` at the end."
+  },
+  "casechk": {
+   "file": "pst.c",
+   "orig": "0x3be0",
+   "status": "exact",
+   "note": "Source: `if (upper ? islower(s[i]) : isupper(s[i])) return(-1);`."
+  },
+  "xtol": {
+   "file": "pst.c",
+   "orig": "0x3c8e",
+   "status": "exact"
+  },
+  "digval": {
+   "file": "pst.c",
+   "orig": "0x3cdc",
+   "status": "exact"
+  },
+  "hash": {
+   "file": "subr.c",
+   "orig": "0x3d1e",
+   "status": "exact"
+  },
+  "defsym": {
+   "file": "symbols.c",
+   "orig": "0x3d90",
+   "status": "exact"
+  },
+  "defalias": {
+   "file": "symbols.c",
+   "orig": "0x4084",
+   "status": "exact"
+  },
+  "symval": {
+   "file": "symbols.c",
+   "orig": "0x40f4",
+   "status": "exact"
+  },
+  "isdef": {
+   "file": "symbols.c",
+   "orig": "0x4184",
+   "status": "exact"
+  },
+  "symreloc": {
+   "file": "symbols.c",
+   "orig": "0x41d6",
+   "status": "exact",
+   "note": "Source: the inner cases in the order 1, 0, 2. Left: the merged tail `v |= ... << 16` stays at the second copy in the original. Cluster K12.",
+   "symptoms": [
+    "S-SWITCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "defcomm": {
+   "file": "symbols.c",
+   "orig": "0x4312",
+   "status": "exact"
+  },
+  "deflabels": {
+   "file": "symbols.c",
+   "orig": "0x4368",
+   "status": "exact"
+  },
+  "putstabn": {
+   "file": "symbols.c",
+   "orig": "0x43d4",
+   "status": "exact"
+  },
+  "putstabp": {
+   "file": "symbols.c",
+   "orig": "0x4472",
+   "status": "exact"
+  },
+  "putstabr": {
+   "file": "symbols.c",
+   "orig": "0x44ee",
+   "status": "exact"
+  },
+  "stalloc": {
+   "file": "ssymtab.c",
+   "orig": "0x457a",
+   "status": "exact",
+   "note": "Source: the address as one expression `(char *)TAB + offset`.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "italloc": {
+   "file": "ssymtab.c",
+   "orig": "0x4618",
+   "status": "exact",
+   "note": "Source: the address as one expression `(char *)TAB + offset`.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "namalloc": {
+   "file": "ssymtab.c",
+   "orig": "0x46b6",
+   "status": "exact",
+   "note": "Source: the address as one expression `(char *)TAB + offset`.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "stabp": {
+   "file": "ssymtab.c",
+   "orig": "0x4772",
+   "status": "exact",
+   "note": "Source: `return ((struct sym *)((char *)STAB + idx));` (one expression; sccvc needs OLD_D13 of scodgen for it).",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "itabp": {
+   "file": "ssymtab.c",
+   "orig": "0x4788",
+   "status": "exact",
+   "note": "Source: `return ((struct sym *)((char *)ITAB + idx));` (one expression; sccvc needs OLD_D13 of scodgen for it).",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "stenter": {
+   "file": "ssymtab.c",
+   "orig": "0x479e",
+   "status": "exact",
+   "note": "Cluster K12. Cluster K12.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "setsym": {
+   "file": "ssymtab.c",
+   "orig": "0x4926",
+   "status": "exact",
+   "note": "Source: `(char *)italloc(n) - (char *)ITAB` in both cases (the original subtracts the offset of ITAB through a register, `ld r2,#%30; sub r3,r2`; the two cases share their tail).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-TAIL"
+   ]
+  },
+  "stlook": {
+   "file": "ssymtab.c",
+   "orig": "0x4996",
+   "status": "exact",
+   "note": "Source: `for (;;) { if ((p = stabp(i)) == 0) return (0); ... }`."
+  },
+  "blkopen": {
+   "file": "ssymtab.c",
+   "orig": "0x4a0e",
+   "status": "exact"
+  },
+  "blkclose": {
+   "file": "ssymtab.c",
+   "orig": "0x4a30",
+   "status": "exact"
+  },
+  "locadv": {
+   "file": "locntr.c",
+   "orig": "0x4b3e",
+   "status": "exact"
+  },
+  "setsub": {
+   "file": "locntr.c",
+   "orig": "0x4bb0",
+   "status": "exact"
+  },
+  "secname": {
+   "file": "locntr.c",
+   "orig": "0x4bbc",
+   "status": "exact"
+  },
+  "setsec": {
+   "file": "locntr.c",
+   "orig": "0x4cb4",
+   "status": "exact"
+  },
+  "even": {
+   "file": "locntr.c",
+   "orig": "0x4cda",
+   "status": "exact"
+  },
+  "endpass1": {
+   "file": "locntr.c",
+   "orig": "0x4d10",
+   "status": "exact"
+  },
+  "odd": {
+   "file": "locntr.c",
+   "orig": "0x4dc4",
+   "status": "exact"
+  },
+  "dotval": {
+   "file": "locntr.c",
+   "orig": "0x4df6",
+   "status": "exact"
+  },
+  "setdot": {
+   "file": "locntr.c",
+   "orig": "0x4e6a",
+   "status": "exact"
+  },
+  "exprtype": {
+   "file": "expr.c",
+   "orig": "0x4ecc",
+   "status": "exact"
+  },
+  "evalint": {
+   "file": "expr.c",
+   "orig": "0x4f52",
+   "status": "exact"
+  },
+  "exprreloc": {
+   "file": "expr.c",
+   "orig": "0x4fb2",
+   "status": "exact",
+   "note": "Source: case 0x24 as `if (v & 8) v |= 0; else v |= 0;` (the compare without a jump: both bits are 0, likely macros). Exact under popt OLD_D20S (vc): the `return (0L)` of the outer default stays in front of the exit.",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "exprval": {
+   "file": "expr.c",
+   "orig": "0x50b6",
+   "status": "exact",
+   "note": "Source: `v = -x` (unary minus; `0 - x` gives another sequence).",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "opshort": {
+   "file": "expr.c",
+   "orig": "0x52c6",
+   "status": "exact"
+  },
+  "opseg": {
+   "file": "expr.c",
+   "orig": "0x538a",
+   "status": "exact"
+  },
+  "opoff": {
+   "file": "expr.c",
+   "orig": "0x543c",
+   "status": "exact",
+   "note": "Quirk of the original: `^O` of a constant passes `(unsigned char)value` where mknode1 takes a long (issue #554).",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-QUIRK"
+   ]
+  },
+  "opxor": {
+   "file": "expr.c",
+   "orig": "0x54e0",
+   "status": "exact"
+  },
+  "opor": {
+   "file": "expr.c",
+   "orig": "0x5598",
+   "status": "exact"
+  },
+  "opand": {
+   "file": "expr.c",
+   "orig": "0x5650",
+   "status": "exact"
+  },
+  "opshr": {
+   "file": "expr.c",
+   "orig": "0x5708",
+   "status": "exact"
+  },
+  "opshl": {
+   "file": "expr.c",
+   "orig": "0x57c0",
+   "status": "exact"
+  },
+  "opmul": {
+   "file": "expr.c",
+   "orig": "0x5876",
+   "status": "exact"
+  },
+  "opdiv": {
+   "file": "expr.c",
+   "orig": "0x5928",
+   "status": "exact"
+  },
+  "opneg": {
+   "file": "expr.c",
+   "orig": "0x59dc",
+   "status": "exact"
+  },
+  "opsub": {
+   "file": "expr.c",
+   "orig": "0x59fc",
+   "status": "exact",
+   "note": "Source: `if (rt == 3 && lt == 5 || rt == 5 && lt == 5)` with `(unsigned char)5` (the original passes the 5 as a byte).",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  },
+  "opplus": {
+   "file": "expr.c",
+   "orig": "0x5cac",
+   "status": "exact"
+  },
+  "opadd": {
+   "file": "expr.c",
+   "orig": "0x5ccc",
+   "status": "exact",
+   "note": "Source: as opsub, `if (rt == 3 && lt == 5 || rt == 5 && lt == 3)` with `(unsigned char)5`.",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  },
+  "pass2": {
+   "file": "p2loop.c",
+   "orig": "0x5f32",
+   "status": "exact"
+  },
+  "p2tag": {
+   "file": "p2loop.c",
+   "orig": "0x5fc2",
+   "status": "exact",
+   "note": "Source: case 11 `x = igetw(); x += lcaux[cursec][cursub].la_0;` (the original keeps the value of the call in x first).",
+   "symptoms": [
+    "S-SWITCH"
+   ]
+  },
+  "p2rep": {
+   "file": "p2loop.c",
+   "orig": "0x6262",
+   "status": "exact"
+  },
+  "ohdrinit": {
+   "file": "ofile.c",
+   "orig": "0x6394",
+   "status": "exact",
+   "note": "Source: `register unsigned i`, `p->sg_atr = p->sg_atr | SG_...` (the original loads, ors and stores). Left: `lctab[i][1]` with the constant offset folded into the address in the original (cluster K-IDX).",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-EXPR-FOLD",
+    "S-EXPR-BYTE",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "ohdrput": {
+   "file": "ofile.c",
+   "orig": "0x6634",
+   "status": "exact"
+  },
+  "symtype": {
+   "file": "ofile.c",
+   "orig": "0x66cc",
+   "status": "exact",
+   "note": "The int value widened to long stays in the pair of its register in the original (`ldk r2,#0` to r3), sccvc takes rr4 (OLD_D2X is for binary operators only; left for the end). Cluster K5.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "osymout": {
+   "file": "ofile.c",
+   "orig": "0x676a",
+   "status": "exact"
+  },
+  "stabout": {
+   "file": "ofile.c",
+   "orig": "0x6952",
+   "status": "exact",
+   "note": "Cluster K12. Cluster K12.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "nlwrite": {
+   "file": "ofile.c",
+   "orig": "0x6ad6",
+   "status": "exact"
+  },
+  "ofinish": {
+   "file": "ofile.c",
+   "orig": "0x6b96",
+   "status": "exact"
+  },
+  "symadjust": {
+   "file": "ofile.c",
+   "orig": "0x6cb2",
+   "status": "exact",
+   "note": "Source: the address as one expression `(char *)TAB + offset`.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "genb": {
+   "file": "gen.c",
+   "orig": "0x6da6",
+   "status": "exact"
+  },
+  "genw": {
+   "file": "gen.c",
+   "orig": "0x6e9a",
+   "status": "exact"
+  },
+  "genl": {
+   "file": "gen.c",
+   "orig": "0x6f66",
+   "status": "exact"
+  },
+  "genlop": {
+   "file": "gen.c",
+   "orig": "0x6fba",
+   "status": "exact"
+  },
+  "genwop": {
+   "file": "gen.c",
+   "orig": "0x70b0",
+   "status": "exact"
+  },
+  "genaddr": {
+   "file": "gen.c",
+   "orig": "0x7192",
+   "status": "exact"
+  },
+  "genbop": {
+   "file": "gen.c",
+   "orig": "0x71c2",
+   "status": "exact"
+  },
+  "seekout": {
+   "file": "gen.c",
+   "orig": "0x7286",
+   "status": "exact",
+   "note": "Source: the relocation offset of subsection 0 without the even mask (case 0), as in /bin/cas.",
+   "symptoms": [
+    "S-SWITCH"
+   ]
+  },
+  "asmins": {
+   "file": "assemble.c",
+   "orig": "0x742a",
+   "status": "exact"
+  },
+  "asmword": {
+   "file": "assemble.c",
+   "orig": "0x75da",
+   "status": "exact",
+   "note": "An indexed byte load `tab(r3)` goes to rl2 in the original (rl3 here); a copy of the parameter to rr6. Cluster K14.",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "asmfield": {
+   "file": "assemble.c",
+   "orig": "0x773a",
+   "status": "exact",
+   "note": "Source: `code = code - 0x3C` (and 20, 0x47): the original computes in int, `code -= ...` gives a byte subtraction.",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  },
+  "asmimm": {
+   "file": "assemble.c",
+   "orig": "0x7958",
+   "status": "exact",
+   "note": "Source: `c0` unsigned (the original shifts `c0 >> 4` logically).",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  },
+  "asmfix": {
+   "file": "assemble.c",
+   "orig": "0x7c18",
+   "status": "exact"
+  },
+  "asmfix2": {
+   "file": "assemble.c",
+   "orig": "0x7cde",
+   "status": "exact"
+  },
+  "asmrel": {
+   "file": "assemble.c",
+   "orig": "0x7d7c",
+   "status": "exact",
+   "note": "Source: an unused register variable between v and idx (its register r10 is saved in the original).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "asmreg": {
+   "file": "assemble.c",
+   "orig": "0x7ea0",
+   "status": "exact"
+  },
+  "putbits": {
+   "file": "assemble.c",
+   "orig": "0x7f1c",
+   "status": "exact",
+   "note": "Source: the parameter `n` unsigned (the original compares `nbits + n > 16` without sign).",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  },
+  "rangechk": {
+   "file": "assemble.c",
+   "orig": "0x7fa6",
+   "status": "exact",
+   "note": "Source: one `if` with `||` for both tests (the original has one `return (0)`).",
+   "symptoms": [
+    "S-IF-LAYOUT"
+   ]
+  },
+  "igetexpr": {
+   "file": "getops.c",
+   "orig": "0x7fee",
+   "status": "exact",
+   "note": "Source: case 37 as the cases 35 and 36, `l = igetexpr(); return (opseg(l));` (the copy to rr10 is dead in front of the exit and goes).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH"
+   ]
+  },
+  "sgetexpr": {
+   "file": "getops.c",
+   "orig": "0x8146",
+   "status": "exact",
+   "note": "As igetexpr."
+  },
+  "getop": {
+   "file": "getops.c",
+   "orig": "0x829e",
+   "status": "exact"
+  },
+  "sgetnode": {
+   "file": "getops.c",
+   "orig": "0x8358",
+   "status": "exact",
+   "note": "Source: no `return (np)` behind the switch (quirk: the value of the last call is still in rr2; in the default case, after error, np is not returned at all).",
+   "symptoms": [
+    "S-SWITCH",
+    "S-QUIRK"
+   ]
+  },
+  "error": {
+   "file": "error.c",
+   "orig": "0x8400",
+   "status": "exact",
+   "note": "Cluster K7. Cluster K7.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "jpr": {
+   "file": "jpr.c",
+   "orig": "0x84fc",
+   "status": "exact",
+   "note": "Cluster K8, K12. Exact under popt OLD_D50 and OLD_D51 (vc; old/OLDCC.md). Form: first switch `case 0x36`, `default: plain: jpput(tok, list); return (0);`, `case 0x56: break;`, `goto plain` in case 3 and at the type test of case 0x19. Odd form: the loop is `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the unnamed break label in front of done keeps the test out of the bottom, OLD_D49); with `for (p = list; p; p = p->n_next)` 12 lines are left (the step and the test go behind case 0x19).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-SWITCH",
+    "S-ODD-FORM",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "jprnew": {
+   "file": "jpr.c",
+   "orig": "0x8640",
+   "status": "exact",
+   "note": "Source: `(char *)p - (char *)ITAB` as in setsym; left: the registers of that difference (r3 against r0) and of the address of lcaux."
+  },
+  "jprange": {
+   "file": "jpr.c",
+   "orig": "0x8734",
+   "status": "exact",
+   "note": "Cluster K8. Cluster K8.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "jprput": {
+   "file": "jpr.c",
+   "orig": "0x88ac",
+   "status": "exact"
+  },
+  "jpput": {
+   "file": "jpr.c",
+   "orig": "0x893e",
+   "status": "exact",
+   "note": "Source: `return;` at the end. Left: the two compares of the switch stand behind the bodies in the original (cluster K-SWB). Cluster K8.",
+   "symptoms": [
+    "S-SWITCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "jrput": {
+   "file": "jpr.c",
+   "orig": "0x8980",
+   "status": "exact",
+   "note": "As jpput (cluster K-SWB). Cluster K8.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "jpr2": {
+   "file": "jpr2.c",
+   "orig": "0x89c2",
+   "status": "exact"
+  },
+  "optim": {
+   "file": "optim.c",
+   "orig": "0x8af4",
+   "status": "exact",
+   "note": "Cluster K7. Cluster K7.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "jinit": {
+   "file": "optim.c",
+   "orig": "0x8c26",
+   "status": "exact"
+  },
+  "newrec": {
+   "file": "optim.c",
+   "orig": "0x8c6e",
+   "status": "exact"
+  },
+  "jdeps": {
+   "file": "optim.c",
+   "orig": "0x8cfa",
+   "status": "exact",
+   "note": "Cluster K12. Cluster K12.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "jdist": {
+   "file": "optim.c",
+   "orig": "0x8e72",
+   "status": "exact"
+  },
+  "jiter": {
+   "file": "optim.c",
+   "orig": "0x8ffc",
+   "status": "exact",
+   "note": "Cluster K4.",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "jsum": {
+   "file": "optim.c",
+   "orig": "0x916a",
+   "status": "exact"
+  },
+  "jsymadj": {
+   "file": "optim.c",
+   "orig": "0x922e",
+   "status": "exact",
+   "note": "Source: the address as one expression `(char *)TAB + offset`.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "copyfile": {
+   "file": "listing.c",
+   "orig": "0x92f6",
+   "status": "exact"
+  },
+  "listhead": {
+   "file": "listing.c",
+   "orig": "0x9398",
+   "status": "exact"
+  },
+  "lstloc": {
+   "file": "listing.c",
+   "orig": "0x93ac",
+   "status": "exact"
+  },
+  "lstw": {
+   "file": "listing.c",
+   "orig": "0x93ec",
+   "status": "exact"
+  },
+  "lstb": {
+   "file": "listing.c",
+   "orig": "0x941c",
+   "status": "exact"
+  },
+  "lstflag": {
+   "file": "listing.c",
+   "orig": "0x9452",
+   "status": "exact"
+  },
+  "lstend": {
+   "file": "listing.c",
+   "orig": "0x949c",
+   "status": "exact"
+  },
+  "lstsync": {
+   "file": "listing.c",
+   "orig": "0x94d4",
+   "status": "exact",
+   "note": "Block order of the loop (the lnl branch in front in the original); if/else turned, for: no effect (cluster K-BLK). Cluster K12.",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-IF-LAYOUT",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "lstline": {
+   "file": "listing.c",
+   "orig": "0x9534",
+   "status": "exact"
+  },
+  "lstrest": {
+   "file": "listing.c",
+   "orig": "0x9638",
+   "status": "exact"
+  }
+ },
+ "note": "byte-identical since 2026-11-14 (checkall), all 152 functions exact, compiler sccvc (old/OLDCC.md, \"The old scc of cas\"). Open, not for the bytes: jpr keeps its odd loop `for (p = list; ; p = p->n_next) { if (p == 0) goto done; ... } done:` (the natural `for (p = list; p; ...)` has 12 lines under OLD_D50/D51: the classic inversion at the step label must not be made; two limits of the inversion tried, both change other modules: OLDCC_LOG 2026-11-14); OLD_D45, D20S, D49, D50, D51 have one witness each (OLDCC.md, section 3, at each switch). The search for jpr: OLDCC_LOG \"cas jpr\", scripts host/recon/poptveto/README.md.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 9410,
+  "of": 10627,
+  "functions": {
+   "start": {
+    "reached": "17/20"
+   },
+   "iputb": {
+    "reached": "12/16"
+   },
+   "sputb": {
+    "reached": "12/16"
+   },
+   "sgetb": {
+    "reached": "12/16"
+   },
+   "igetb": {
+    "reached": "12/16"
+   },
+   "sputnode": {
+    "reached": "17/22"
+   },
+   "sputexpr": {
+    "reached": "38/72"
+   },
+   "putins": {
+    "reached": "72/75"
+   },
+   "yylex": {
+    "reached": "724/790"
+   },
+   "ungetch": {
+    "reached": "10/14"
+   },
+   "main": {
+    "reached": "435/484"
+   },
+   "sigdone": {
+    "reached": "2/3"
+   },
+   "done": {
+    "reached": "24/26"
+   },
+   "mknode6": {
+    "reached": "28/31"
+   },
+   "mknode7": {
+    "reached": "24/27"
+   },
+   "mknode2": {
+    "reached": "29/89"
+   },
+   "mkstring": {
+    "reached": "64/77"
+   },
+   "yyerror": {
+    "reached": "44/45"
+   },
+   "yyparse": {
+    "reached": "1488/1593"
+   },
+   "casechk": {
+    "reached": "0/58"
+   },
+   "defsym": {
+    "reached": "211/217"
+   },
+   "symreloc": {
+    "reached": "89/95"
+   },
+   "stalloc": {
+    "reached": "33/37"
+   },
+   "italloc": {
+    "reached": "33/37"
+   },
+   "namalloc": {
+    "reached": "40/44"
+   },
+   "setsym": {
+    "reached": "38/39"
+   },
+   "setsec": {
+    "reached": "7/11"
+   },
+   "exprtype": {
+    "reached": "43/45"
+   },
+   "evalint": {
+    "reached": "28/32"
+   },
+   "exprreloc": {
+    "reached": "83/85"
+   },
+   "exprval": {
+    "reached": "144/162"
+   },
+   "opshort": {
+    "reached": "53/59"
+   },
+   "opseg": {
+    "reached": "45/51"
+   },
+   "opoff": {
+    "reached": "41/47"
+   },
+   "opxor": {
+    "reached": "40/53"
+   },
+   "opor": {
+    "reached": "40/53"
+   },
+   "opand": {
+    "reached": "40/53"
+   },
+   "opshr": {
+    "reached": "40/53"
+   },
+   "opshl": {
+    "reached": "39/52"
+   },
+   "opmul": {
+    "reached": "38/51"
+   },
+   "opdiv": {
+    "reached": "39/52"
+   },
+   "opsub": {
+    "reached": "94/192"
+   },
+   "opadd": {
+    "reached": "114/171"
+   },
+   "p2rep": {
+    "reached": "84/87"
+   },
+   "ohdrinit": {
+    "reached": "187/195"
+   },
+   "ohdrput": {
+    "reached": "21/33"
+   },
+   "symtype": {
+    "reached": "53/55"
+   },
+   "osymout": {
+    "reached": "133/137"
+   },
+   "stabout": {
+    "reached": "94/107"
+   },
+   "nlwrite": {
+    "reached": "45/49"
+   },
+   "ofinish": {
+    "reached": "53/71"
+   },
+   "genb": {
+    "reached": "57/61"
+   },
+   "genw": {
+    "reached": "46/50"
+   },
+   "genlop": {
+    "reached": "70/74"
+   },
+   "genwop": {
+    "reached": "60/63"
+   },
+   "seekout": {
+    "reached": "88/101"
+   },
+   "asmins": {
+    "reached": "113/131"
+   },
+   "asmword": {
+    "reached": "92/104"
+   },
+   "asmfield": {
+    "reached": "97/141"
+   },
+   "asmimm": {
+    "reached": "150/199"
+   },
+   "asmfix": {
+    "reached": "38/62"
+   },
+   "asmfix2": {
+    "reached": "47/51"
+   },
+   "asmrel": {
+    "reached": "83/88"
+   },
+   "putbits": {
+    "reached": "28/31"
+   },
+   "igetexpr": {
+    "reached": "62/118"
+   },
+   "sgetexpr": {
+    "reached": "0/118"
+   },
+   "getop": {
+    "reached": "47/54"
+   },
+   "sgetnode": {
+    "reached": "33/48"
+   },
+   "jpr": {
+    "reached": "100/101"
+   },
+   "newrec": {
+    "reached": "29/33"
+   },
+   "jdist": {
+    "reached": "127/128"
+   },
+   "copyfile": {
+    "reached": "29/37"
+   },
+   "lstrest": {
+    "reached": "12/23"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

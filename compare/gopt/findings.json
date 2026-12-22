@@ -1,0 +1,6174 @@
+{
+ "schema": "functions: name -> orig (SEG:OFFSET), size_orig (to the next start), status (open, exact), kind (proven: a call target; candidate: after an unconditional ret/jump, no jump reaches it), module (a guess unless noted), note (by hand: an odd source form, a guessed name, dead code); part_of: the function a case block or tail of the original belongs to (fnc.py takes it into the range)",
+ "compiler": "sccvc (vc: v0p for segmented code with the vc switches, old/OLDCC.md)",
+ "binary": "/lib/gopt",
+ "functions": {
+  "f4_0000": {
+   "orig": "4:0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "note": "the start-up code of the library (/lib/scrt0.o, Rev 3.2: it saves rr8 first); calls main at 4:0042, __callex at 5:bc2a",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "main": {
+   "orig": "4:0042",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "note": "the putc loop of case / is `while (putc(getc(infile), stdout) != '/n')`: '/n' is a typo of '\\n' in the original, the loop never ends (kept); qfree = 0 in case {; the space loop of case C ends in `continue;`; v1, v2 declared before i (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-SWITCH",
+    "S-QUIRK"
+   ]
+  },
+  "f4_00fc": {
+   "orig": "4:00fc",
+   "size_orig": 292,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "main"
+  },
+  "f4_0220": {
+   "orig": "4:0220",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "main"
+  },
+  "f4_029c": {
+   "orig": "4:029c",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "main"
+  },
+  "f4_02c2": {
+   "orig": "4:02c2",
+   "size_orig": 176,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "main"
+  },
+  "f4_0372": {
+   "orig": "4:0372",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "main"
+  },
+  "f4_0434": {
+   "orig": "4:0434",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "main"
+  },
+  "f4_0470": {
+   "orig": "4:0470",
+   "size_orig": 398,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "main"
+  },
+  "f4_05fe": {
+   "orig": "4:05fe",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "main"
+  },
+  "dotree": {
+   "orig": "4:0714",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "note": "`curproc = p;` in both branches (0x76, 0x77); the else (mapall, dotree2) has no return",
+   "symptoms": [
+    "S-EXPR-CALL"
+   ]
+  },
+  "dotree2": {
+   "orig": "4:07ba",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reader2.c",
+   "file": "reader2.c"
+  },
+  "cutree": {
+   "orig": "4:083c",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reader2.c",
+   "file": "reader2.c"
+  },
+  "f4_087c": {
+   "orig": "4:087c",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "cutree"
+  },
+  "f4_0886": {
+   "orig": "4:0886",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "cutree"
+  },
+  "pr": {
+   "orig": "4:08f4",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "note": "prints the tag with %% in the format (kept); the test `optype == UTYPE` before \", rval = %d\" as in the binary",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "f4_09ae": {
+   "orig": "4:09ae",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "pr"
+  },
+  "f4_09f6": {
+   "orig": "4:09f6",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "part_of": "pr"
+  },
+  "abortpass": {
+   "orig": "4:0a66",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reader2.c",
+   "file": "reader2.c"
+  },
+  "passes": {
+   "orig": "4:0a7c",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reader2.c",
+   "file": "reader2.c"
+  },
+  "prtbl": {
+   "orig": "4:0b28",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reader2.c",
+   "file": "reader2.c",
+   "note": "prints the pointer arhigh[i] with %d, cast (int) (kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "genquads": {
+   "orig": "4:0b5e",
+   "size_orig": 726,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "genquads(p): the quads of a tree (the operands p1 p2 p3 of the node: struct qa, p3 the result; qop[] gives the quad op of the node op); the labels rl1 .. rl4 no goto names: p1, p2, p3 are read again behind them",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "f4_0e34": {
+   "orig": "4:0e34",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "genquads"
+  },
+  "f4_0ea4": {
+   "orig": "4:0ea4",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "genquads"
+  },
+  "f4_0ed8": {
+   "orig": "4:0ed8",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "genquads"
+  },
+  "f4_0ef8": {
+   "orig": "4:0ef8",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "genquads"
+  },
+  "f4_0f34": {
+   "orig": "4:0f34",
+   "size_orig": 292,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "genquads"
+  },
+  "f4_1058": {
+   "orig": "4:1058",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "genquads"
+  },
+  "f4_113a": {
+   "orig": "4:113a",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "genquads"
+  },
+  "f4_11a4": {
+   "orig": "4:11a4",
+   "size_orig": 766,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "genquads"
+  },
+  "fold1": {
+   "orig": "4:14a2",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "names guessed"
+  },
+  "fold2": {
+   "orig": "4:14e8",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "names guessed; the star nodes on the way get op 126 (an op that is not in the table)"
+  },
+  "asgop2": {
+   "orig": "4:1550",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "t declared in front of op and q (frame order); `q = t = talloc(); ncopy(q, p);`, then t",
+   "symptoms": [
+    "S-FRAME-ORDER"
+   ]
+  },
+  "asgsimp": {
+   "orig": "4:15f0",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": ""
+  },
+  "cmwalk": {
+   "orig": "4:1640",
+   "size_orig": 466,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "`return;` at the end of the CM branch, the leaf case behind it (with else p is not reloaded)",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "operand": {
+   "orig": "4:1812",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "static struct qa opnd (6 bytes) in the data; `opnd.w4 = p->in.sname - symtab` directly; the tail `opnd.w0 = p->in.type; break;` of the NAME case written twice; a, b, c in front of i (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-SWITCH",
+    "S-TAIL"
+   ]
+  },
+  "f4_1840": {
+   "orig": "4:1840",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "operand"
+  },
+  "f4_18a8": {
+   "orig": "4:18a8",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "operand"
+  },
+  "f4_18fc": {
+   "orig": "4:18fc",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "operand"
+  },
+  "f4_1920": {
+   "orig": "4:1920",
+   "size_orig": 274,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "operand"
+  },
+  "f4_1a32": {
+   "orig": "4:1a32",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "operand"
+  },
+  "f4_1a56": {
+   "orig": "4:1a56",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "operand"
+  },
+  "tlookup": {
+   "orig": "4:1aea",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "name guessed"
+  },
+  "constlook": {
+   "orig": "4:1b28",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "name guessed; `ctmp_no`: see operand"
+  },
+  "fconstlook": {
+   "orig": "4:1ba2",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "name guessed; reads 4 words from the data file with fscanf (the .word lines of the intermediate file)"
+  },
+  "addquad": {
+   "orig": "4:1d22",
+   "size_orig": 482,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  },
+  "insertquad": {
+   "orig": "4:1f04",
+   "size_orig": 434,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  },
+  "delquad": {
+   "orig": "4:20b6",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "prev is unset when q is the head of the list (kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "movequad": {
+   "orig": "4:215e",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  },
+  "delrun": {
+   "orig": "4:21bc",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  },
+  "normop": {
+   "orig": "4:220c",
+   "size_orig": 170,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  },
+  "denorm": {
+   "orig": "4:22b6",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "the pointer parameter comes back at a label without a frame home (the frame slot is reserved, rr6 is not stored)",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "map": {
+   "orig": "4:231c",
+   "size_orig": 250,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "map(p, f, t): ?: && || and the comma are made into jumps (f, t: the labels of the context); written as 4 blocks with their own locals; `lab = (long)t == 0 ? newtmpno() : t`, `return map(l) || map(r)`, mknode(.., 0L) (a long 0 as the type), `ncopy(p, p->in.right)` before q is freed, `y = c = talloc(); ncopy(y, t1)`; the second talloc of case 0x17/0x18 goes to x (the original reuses the variable); case 0x15 declares no t1",
+   "symptoms": [
+    "S-SWITCH",
+    "S-IF-LAYOUT"
+   ]
+  },
+  "f4_2416": {
+   "orig": "4:2416",
+   "size_orig": 678,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "map"
+  },
+  "f4_26bc": {
+   "orig": "4:26bc",
+   "size_orig": 516,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "map"
+  },
+  "f4_28c0": {
+   "orig": "4:28c0",
+   "size_orig": 312,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "map"
+  },
+  "f4_29f8": {
+   "orig": "4:29f8",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "part_of": "map"
+  },
+  "mknode": {
+   "orig": "4:2a48",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c",
+   "note": "names guessed (all of 2a48 .. 2bcc)"
+  },
+  "bcon": {
+   "orig": "4:2ab0",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  },
+  "mktemp2": {
+   "orig": "4:2aee",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  },
+  "newtmpno": {
+   "orig": "4:2b4a",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  },
+  "labquad": {
+   "orig": "4:2b58",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c|debug2.c",
+   "file": "quads2.c"
+  },
+  "jmpquad": {
+   "orig": "4:2b96",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c|debug2.c",
+   "file": "quads2.c"
+  },
+  "mapall": {
+   "orig": "4:2bcc",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c|debug2.c",
+   "file": "quads2.c",
+   "note": "the callee 4:231c is `map` (the strings \"// map: ...\" belong to it)"
+  },
+  "mkqnames": {
+   "orig": "4:2c10",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "note": "the table qtab (84 quad operators: op, name, operator of the trees) is the data of the module; qop[] (operator of the trees -> quad op) is used by genquads"
+  },
+  "prquads": {
+   "orig": "4:2c62",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "module": "debug2.c",
+   "file": "debug2.c"
+  },
+  "prquad": {
+   "orig": "4:2c8c",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "note": "`if (q == 0) { printf(..); return; }`: q is reloaded from the frame behind it",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "propnd": {
+   "orig": "4:2d3e",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "note": "the cases stand in the order 1 7 2 3 4 5 6 8 (the code order of the original)",
+   "symptoms": [
+    "S-SWITCH"
+   ]
+  },
+  "f4_2d5e": {
+   "orig": "4:2d5e",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "part_of": "propnd"
+  },
+  "f4_2d8a": {
+   "orig": "4:2d8a",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "part_of": "propnd"
+  },
+  "f4_2da4": {
+   "orig": "4:2da4",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "part_of": "propnd"
+  },
+  "f4_2dc8": {
+   "orig": "4:2dc8",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "part_of": "propnd"
+  },
+  "f4_2dd8": {
+   "orig": "4:2dd8",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "part_of": "propnd"
+  },
+  "f4_2e00": {
+   "orig": "4:2e00",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "part_of": "propnd"
+  },
+  "f4_2e10": {
+   "orig": "4:2e10",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "part_of": "propnd"
+  },
+  "f4_2e20": {
+   "orig": "4:2e20",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "debug2.c",
+   "file": "debug2.c",
+   "part_of": "propnd"
+  },
+  "prstats": {
+   "orig": "4:2e8e",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "module": "debug2.c",
+   "file": "debug2.c"
+  },
+  "rdsym": {
+   "orig": "4:2ec6",
+   "size_orig": 482,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "readsyms": {
+   "orig": "4:30a8",
+   "size_orig": 624,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "note": "the debug print \"index = %d\" prints the pointer tab with %d (kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "readtab": {
+   "orig": "4:3318",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "readnums": {
+   "orig": "4:33c0",
+   "size_orig": 296,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "readmems": {
+   "orig": "4:34e8",
+   "size_orig": 814,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "note": "`top:` label at the start (n is compared in the frame); fseek whence 0 (int) here, 0L in rdsym; mem[550] static in the data",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-DATA-BSS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "sortsyms": {
+   "orig": "4:3816",
+   "size_orig": 240,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "prtags": {
+   "orig": "4:3906",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "note": "name guessed",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "tagfind": {
+   "orig": "4:3964",
+   "size_orig": 312,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "mapn": {
+   "orig": "4:3a9c",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "mapsym": {
+   "orig": "4:3ad4",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "mapnm": {
+   "orig": "4:3b26",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "mkhash": {
+   "orig": "4:3b7e",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "note": "`(symtab = (struct sym *)taballoc(22, 0))->nameoff = 0;` (symtab is loaded again behind it)",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "nlcheck": {
+   "orig": "4:3baa",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "eread": {
+   "orig": "4:3bf8",
+   "size_orig": 740,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "note": "an unused local int x (frame); the test `op == 0x73` after optype() is dead (erflag is never set), as in codgen/rdr3.c; the file position of the input after an erflag is kept in ifpos; x declared in front of c (frame order)",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-ORDER"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "comment records, LAB, FCON, TEMP with its size, no names in the records"
+    }
+   ]
+  },
+  "rdin": {
+   "orig": "4:3edc",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c|comm2.c",
+   "file": "rdr2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "rdin2": {
+   "orig": "4:3ef2",
+   "size_orig": 236,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c",
+   "file": "rdr2.c",
+   "note": "the bad character: `if (c >= 0 && c <= 9) {...; continue;}` first, the error behind it",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "uerror": {
+   "orig": "4:3fde",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no BUFSTDERR"
+    }
+   ]
+  },
+  "cerror": {
+   "orig": "4:402e",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the text; ends by dexit"
+    }
+   ]
+  },
+  "werror": {
+   "orig": "4:40d2",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no flag -w, no BUFSTDERR"
+    }
+   ]
+  },
+  "tinit": {
+   "orig": "4:4120",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "module": "rdr2.c|comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable (System III has none either)"
+    }
+   ]
+  },
+  "talloc": {
+   "orig": "4:415e",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "note": "an unused local int x (frame 10); the second ring walk prints the opcodes (\"talloc: opcode = %d\")",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable; sname or the whole node cleared; the print of the tree space. The unused third local is a frame word of the original, its name a guess"
+    }
+   ]
+  },
+  "tcheck": {
+   "orig": "4:4220",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no register variable; the message names the node"
+    }
+   ]
+  },
+  "tfree": {
+   "orig": "4:426c",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c"
+  },
+  "tfree1": {
+   "orig": "4:428a",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "note": "the message of the original starts with a blank: \" freeing blank tree!\" (kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the text of the message"
+    }
+   ]
+  },
+  "fwalk": {
+   "orig": "4:42a8",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c"
+  },
+  "walkf": {
+   "orig": "4:434e",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c"
+  },
+  "mkdope": {
+   "orig": "4:43aa",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c"
+  },
+  "tprint": {
+   "orig": "4:43e8",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "note": "parameters (t, fp): t in r7, fp in rr4; the fprintf call of FTN is shared by PTR and ARY",
+   "symptoms": [
+    "S-REG-ARGS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "to a file of the caller; a type out of the table"
+    }
+   ]
+  },
+  "bsize": {
+   "orig": "4:448a",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "note": "pointer: returns 16 also in the segmented program (comm3.c: 32 with SEG); the tails 4:44a8, 4:44b2, 4:44b8 are its returns; dead tests: `(t & 060) == 020` before a return with the same value in szty and tbytes",
+   "symptoms": [
+    "S-TAIL"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "f4_44a8": {
+   "orig": "4:44a8",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "part_of": "bsize"
+  },
+  "f4_44b2": {
+   "orig": "4:44b2",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "part_of": "bsize"
+  },
+  "f4_44b8": {
+   "orig": "4:44b8",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "part_of": "bsize"
+  },
+  "szty": {
+   "orig": "4:44de",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "float, double, pointers by macdefs (SEG)"
+    }
+   ]
+  },
+  "f4_44f8": {
+   "orig": "4:44f8",
+   "size_orig": 4,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "part_of": "szty"
+  },
+  "f4_44fc": {
+   "orig": "4:44fc",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "part_of": "szty"
+  },
+  "argsize": {
+   "orig": "4:4512",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "where": {
+   "orig": "4:457e",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the form file:line"
+    }
+   ]
+  },
+  "tbytes": {
+   "orig": "4:45aa",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "f4_45d2": {
+   "orig": "4:45d2",
+   "size_orig": 4,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "part_of": "tbytes"
+  },
+  "f4_45d6": {
+   "orig": "4:45d6",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "part_of": "tbytes"
+  },
+  "dexit": {
+   "orig": "4:45ec",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "stdout flushed, the status of the caller"
+    }
+   ]
+  },
+  "branch": {
+   "orig": "4:460c",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the record B of the intermediate file; jpr in common.2.4"
+    }
+   ]
+  },
+  "ncopy": {
+   "orig": "4:462e",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "tcopy": {
+   "orig": "4:465a",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rbusy with the name and the offset of the value; none in gopt"
+    }
+   ]
+  },
+  "ispow2": {
+   "orig": "4:46c4",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "note": "the shift by one of a register variable goes through a register (ld r2,#1; neg r2; sdal)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a register for the argument"
+    }
+   ]
+  },
+  "nncon": {
+   "orig": "4:4712",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "sname of the constant"
+    }
+   ]
+  },
+  "taballoc": {
+   "orig": "4:4738",
+   "size_orig": 508,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "tabfree": {
+   "orig": "4:4934",
+   "size_orig": 276,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c",
+   "file": "comm2.c",
+   "note": "the pointer parameter p cast to long is taken from its register (ldl rr2,rr4)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "tabavail": {
+   "orig": "4:4a48",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "module": "comm2.c|wrtil2.c",
+   "file": "comm2.c",
+   "note": "name guessed (an area allocator: ssgbrk/mkseg, areas 0..10)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "writeil": {
+   "orig": "4:4a8e",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "writeil(): the quads are written (12 cases of the quad op: 0x2e start of the function, 0x11 its end with the S lines and the temp size, 6 and 0x3b tables, 0x1a 0x1c labels, 9 and 0x32 the call arguments (pend), 0x28 0x29 0x2b the registers and the symbols); the local array regsym (name guessed); the STARG block uses v (u elsewhere); both \"assigning S%d\" prints show q->a.w4",
+   "symptoms": [
+    "S-SWITCH"
+   ]
+  },
+  "f4_4b36": {
+   "orig": "4:4b36",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_4b94": {
+   "orig": "4:4b94",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_4c5a": {
+   "orig": "4:4c5a",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_4c96": {
+   "orig": "4:4c96",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_4c9e": {
+   "orig": "4:4c9e",
+   "size_orig": 296,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_4dc6": {
+   "orig": "4:4dc6",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_4de0": {
+   "orig": "4:4de0",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_4dfa": {
+   "orig": "4:4dfa",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_4e48": {
+   "orig": "4:4e48",
+   "size_orig": 478,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_5026": {
+   "orig": "4:5026",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_5090": {
+   "orig": "4:5090",
+   "size_orig": 516,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "f4_5294": {
+   "orig": "4:5294",
+   "size_orig": 348,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "writeil"
+  },
+  "mktree": {
+   "orig": "4:53f0",
+   "size_orig": 1114,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "mktree(q): a quad is added to the tree (the cases 4:584a ... 4:5d0e are blocks of it); the label l7e no goto names: p is read again behind it",
+   "symptoms": [
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
+  },
+  "f4_584a": {
+   "orig": "4:584a",
+   "size_orig": 250,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5944": {
+   "orig": "4:5944",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5982": {
+   "orig": "4:5982",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_59b8": {
+   "orig": "4:59b8",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_59ee": {
+   "orig": "4:59ee",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5a72": {
+   "orig": "4:5a72",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5af6": {
+   "orig": "4:5af6",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5b7a": {
+   "orig": "4:5b7a",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5bf2": {
+   "orig": "4:5bf2",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5c3c": {
+   "orig": "4:5c3c",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5c88": {
+   "orig": "4:5c88",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5cd6": {
+   "orig": "4:5cd6",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "f4_5d0e": {
+   "orig": "4:5d0e",
+   "size_orig": 554,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mktree"
+  },
+  "addrof": {
+   "orig": "4:5f38",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c"
+  },
+  "needustar": {
+   "orig": "4:5fd2",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "`if (p->in.left->in.op == TEMP) return 1;` first, then the loop, and the end as one condition `if (q->in.op == TEMP && q->tn.w6 == 0 || optype(q->in.op) != LTYPE && q->in.op != FLD) return 1; return 0;`"
+  },
+  "mkleaf": {
+   "orig": "4:6050",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "the cases in the order 4 5 1 7 2 6 3; `for (r = node; ...; ++r)`, `*(ctpos + a->w4) -= 1` as a statement; the FCON case sets lval = 0 (its tail is that of case 5); the constants of the float table go to the data file",
+   "symptoms": [
+    "S-SWITCH"
+   ]
+  },
+  "f4_6078": {
+   "orig": "4:6078",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mkleaf"
+  },
+  "f4_60e4": {
+   "orig": "4:60e4",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mkleaf"
+  },
+  "f4_612c": {
+   "orig": "4:612c",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mkleaf"
+  },
+  "f4_6166": {
+   "orig": "4:6166",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mkleaf"
+  },
+  "f4_61aa": {
+   "orig": "4:61aa",
+   "size_orig": 376,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mkleaf"
+  },
+  "f4_6322": {
+   "orig": "4:6322",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mkleaf"
+  },
+  "f4_63ca": {
+   "orig": "4:63ca",
+   "size_orig": 472,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "mkleaf"
+  },
+  "tlfind": {
+   "orig": "4:65a2",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c"
+  },
+  "cleartrees": {
+   "orig": "4:65e4",
+   "size_orig": 564,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "the second loop has `p->in.op == FREE;` (a compare as a statement: a typo of = in the original, no effect; kept); the temporaries are numbered by tmpoff",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "wrline": {
+   "orig": "4:6818",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c"
+  },
+  "wrtree": {
+   "orig": "4:687e",
+   "size_orig": 270,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "two unused register variables (r10, r11) as in eread; the cases STCALL/USTCALL stand in front of STASG/STARG",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-SWITCH"
+   ]
+  },
+  "f4_698c": {
+   "orig": "4:698c",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "wrtree"
+  },
+  "f4_69ba": {
+   "orig": "4:69ba",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "part_of": "wrtree"
+  },
+  "treeeq": {
+   "orig": "4:6a36",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "the cases BITYPE (falls into UTYPE) LTYPE in that order; LTYPE returns the && expression",
+   "symptoms": [
+    "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "asgfold": {
+   "orig": "4:6abe",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "the frame place of an automatic pointer is found in the pair an assignment named (vc OLD_D2FA)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "prtcounts": {
+   "orig": "4:6b66",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "module": "wrtil2.c",
+   "file": "wrtil2.c",
+   "note": "prints ctpos[i], ctneg[i] of the 1000 temporaries (debug)"
+  },
+  "itfind": {
+   "orig": "4:6bc6",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "names guessed (a table at the pointer 0x70da, 0x70de entries); the first function of alias2.c (setposition calls it with calr: same file)",
+   "symptoms": [
+    "S-JUMP-FORM"
+   ]
+  },
+  "setposition": {
+   "orig": "4:6c0a",
+   "size_orig": 834,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "setposition(cls, p, X, Y): enters an operand in the list of the addresses X (nadr) and of the pointers Y (nptr), with its structure members (recursive); name from the debug text; an unused local pointer before i (frame); the array-of-pointer case appends to Y without the search (shared with the cases 0x18 0x1e 0x2f)",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-SWITCH"
+   ]
+  },
+  "f4_6f4c": {
+   "orig": "4:6f4c",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "wrtil2.c|alias2.c",
+   "file": "alias2.c",
+   "part_of": "setposition"
+  },
+  "f4_6fa4": {
+   "orig": "4:6fa4",
+   "size_orig": 228,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "setposition"
+  },
+  "aliasm": {
+   "orig": "4:7088",
+   "size_orig": 736,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "every arm of the loop body ends in `continue;` (an if ... else if chain without it leaves the skiphdrs code behind its test, 12 lines apart); taballoc((unsigned)nadr * 2, 6)",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-IF-LAYOUT"
+   ]
+  },
+  "ind": {
+   "orig": "4:7368",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "gotos neg/done inside the p < nadr block (the sx14 block and p >= nptr stand behind the return); symtab[altab[p]].stype is read through altab[p] again, not v; name from the strings",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "clrbit": {
+   "orig": "4:7464",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "clears bit j of row i of a bit matrix (rows of dim words); debug text says setbit (kept)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "setbit": {
+   "orig": "4:74c6",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c"
+  },
+  "testbit": {
+   "orig": "4:7526",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "the parameter dim is copied before the mult (ld r1,r3) and the word read with the indexed form",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "clrmat": {
+   "orig": "4:7582",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "register variables in r4 r5 r6 (scratch, sccvc)",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "copymat": {
+   "orig": "4:75be",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c"
+  },
+  "matmul": {
+   "orig": "4:7618",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "names guessed: the boolean product a = b x c over testbit/setbit"
+  },
+  "closure": {
+   "orig": "4:76a8",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "names guessed: transitive closure of the matrix"
+  },
+  "diag": {
+   "orig": "4:772c",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "names guessed"
+  },
+  "pralias": {
+   "orig": "4:775e",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "names guessed: prints the alias map (debug)"
+  },
+  "prmat": {
+   "orig": "4:77e6",
+   "size_orig": 490,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "names guessed: prints a matrix with the names of the variables; `putchar(' ')` before each bit, if/else for the 1 and 0",
+   "symptoms": [
+    "S-IF-LAYOUT"
+   ]
+  },
+  "fndcall": {
+   "orig": "4:79d0",
+   "size_orig": 174,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "names guessed"
+  },
+  "tmpsearch": {
+   "orig": "4:7a7e",
+   "size_orig": 312,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "p = p->next: the pair of the computed value is found for p->op (vc OLD_D2FA for parameters)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "fndparm": {
+   "orig": "4:7bb6",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "name guessed (the string says checkand, actual param & op found); the assignment s = q->a of a local structure"
+  },
+  "checkops": {
+   "orig": "4:7c68",
+   "size_orig": 404,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "the &t arm of the ?: as `if (0) { lft: opnd70c8 = t; goto r1; }` behind the post code, the end `if (found) goto lft; opnd70c8 = s; r1: return 1;`; the mode == 1 test under a label m1 (`} else { m1: if (mode == 1) ... }`) that no goto names (mode and q are reloaded from the frame behind it; `else if (mode == 1)` is 12 lines apart)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-IF-LAYOUT",
+    "S-ODD-FORM"
+   ]
+  },
+  "f4_7dfc": {
+   "orig": "4:7dfc",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "checkops"
+  },
+  "f4_7e62": {
+   "orig": "4:7e62",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "checkops"
+  },
+  "f4_7ef0": {
+   "orig": "4:7ef0",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "checkops"
+  },
+  "f4_7f18": {
+   "orig": "4:7f18",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "checkops"
+  },
+  "f4_7f44": {
+   "orig": "4:7f44",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "checkops"
+  },
+  "f4_7fd8": {
+   "orig": "4:7fd8",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "checkops"
+  },
+  "almap": {
+   "orig": "4:8074",
+   "size_orig": 682,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "almap(p, op): the position of the operand in the alias table (op 3 addresses nadr..nptr, 0x18/0x1e pointers nptr..nal, else sx14); name from the debug strings; gotos zero/neg/done: zero and neg in the first if, the done block (the debug tail and the return) behind the switch; each loop leaves with goto done; p->w4 == altab[i] in this order",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-SWITCH",
+    "S-ODD-FORM"
+   ]
+  },
+  "addaffect": {
+   "orig": "4:831e",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "addaffect(lop, lp, rop, rp): lop QSTORE 0x2f / QIDR 0x18,0x1e / 0x34, rop 3, 7, 0x18, 0x1e, 0x2f; the four parameters r7, rr4, r3 and the stack (r6 stays free by the pair alignment); affect, modval, affdim: names guessed (70d4, 70ae, 70b6)",
+   "symptoms": [
+    "S-REG-ARGS"
+   ]
+  },
+  "f4_838c": {
+   "orig": "4:838c",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_83d0": {
+   "orig": "4:83d0",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_8438": {
+   "orig": "4:8438",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_8488": {
+   "orig": "4:8488",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_8526": {
+   "orig": "4:8526",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_857c": {
+   "orig": "4:857c",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_85b2": {
+   "orig": "4:85b2",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_861c": {
+   "orig": "4:861c",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_8678": {
+   "orig": "4:8678",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_871a": {
+   "orig": "4:871a",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "f4_8768": {
+   "orig": "4:8768",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "part_of": "addaffect"
+  },
+  "initaffect": {
+   "orig": "4:87e6",
+   "size_orig": 474,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "every arm of the loop body ends in `continue;` (an if ... else if chain without it leaves the skiphdrs code behind its test, 12 lines apart)",
+   "symptoms": [
+    "S-IF-LAYOUT"
+   ]
+  },
+  "alalloc": {
+   "orig": "4:89c0",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "the free list alfree (70bc) of 6 byte nodes; name from the string"
+  },
+  "alret": {
+   "orig": "4:8a1e",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "name guessed (the strings say: nodes put on alfree)"
+  },
+  "chkallist": {
+   "orig": "4:8a9e",
+   "size_orig": 238,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "goto repeated (the block of the repeated list stands behind the return); n is not reset per list (as the original); names of the globals guessed (allist 70d0, alcur 70b2, alast 70e0, ndist 70c0, nlist 70ba)"
+  },
+  "initallist": {
+   "orig": "4:8b8c",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "the global pointer is loaded again after the word store at offset 0 (vc OLD_D2K)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "addallist": {
+   "orig": "4:8c60",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "the global pointer is loaded again after the word store at offset 0 (vc OLD_D2K)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "pralvars": {
+   "orig": "4:8d16",
+   "size_orig": 288,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "mkallist": {
+   "orig": "4:8e36",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "name guessed (the alias lists from the rows of the affect matrix)"
+  },
+  "checkalias": {
+   "orig": "4:8ed4",
+   "size_orig": 398,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "checkalias(q, ot): the first parameter is the pointer (rr6, ot in r5); rtab (0xb9c) is a pointer to 10 byte entries (guessed)",
+   "symptoms": [
+    "S-REG-ARGS"
+   ]
+  },
+  "affsize": {
+   "orig": "4:9062",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "name guessed (the affect matrix: rows affdim <= 225, matw words per row); `matw = affdim / 16 + 1` (affdim, not nal)"
+  },
+  "praldim": {
+   "orig": "4:90be",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "name guessed"
+  },
+  "aliasmat": {
+   "orig": "4:9108",
+   "size_orig": 374,
+   "status": "exact",
+   "kind": "proven",
+   "module": "alias2.c",
+   "file": "alias2.c",
+   "note": "name guessed (the driver of the alias analysis: matrix, closure, product, alias lists); tmp 1800 words; sdebug the statistics flag"
+  },
+  "flow_graph": {
+   "orig": "4:927e",
+   "size_orig": 372,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "the name from the string; blocks: quads of the op 0x3b with a.w4 = the predecessor list, b.w4 = the successor list (edges); the loops are for (q = blks[i]->next; ...); jmp: the previous block ended in a jump; 0xa: r->c.w0 = 1 of the first label of the target block"
+  },
+  "f4_93f2": {
+   "orig": "4:93f2",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "part_of": "flow_graph"
+  },
+  "f4_9476": {
+   "orig": "4:9476",
+   "size_orig": 342,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "part_of": "flow_graph"
+  },
+  "f4_95cc": {
+   "orig": "4:95cc",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "part_of": "flow_graph"
+  },
+  "f4_9666": {
+   "orig": "4:9666",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "part_of": "flow_graph"
+  },
+  "f4_9738": {
+   "orig": "4:9738",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "part_of": "flow_graph"
+  },
+  "f4_97a6": {
+   "orig": "4:97a6",
+   "size_orig": 256,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "part_of": "flow_graph"
+  },
+  "optflow": {
+   "orig": "4:98a6",
+   "size_orig": 438,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name guessed (the optimizations of the flow graph with the debug output); an unused local j (the pad before q)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "blkof": {
+   "orig": "4:9a5c",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name guessed: the number of the basic block of a label (table of the labels per block)"
+  },
+  "marklab": {
+   "orig": "4:9aae",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name guessed: the first label quad from q on gets the mark c.b2 = 1, c.w4 = 1"
+  },
+  "addedge": {
+   "orig": "4:9aee",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "`if (*q < 0) *q = nedge++; else { x = *q; while (..) x = edges[x].next; edges[x].next = nedge++; }` (no q = &edges[x].next)"
+  },
+  "deledge": {
+   "orig": "4:9b96",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "dead `if (0) v = 0;` at the start (v is compared from the frame); the else branch enters the loop body by `goto in;` into `while (v != edges[x].blk)` (the first block is known to differ; HANDOFF step 10: the loop-head goto forms stay)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "rmlabels": {
+   "orig": "4:9c58",
+   "size_orig": 1252,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "names guessed; fna66e(a, b, c) a placeholder (4:a66e), params: y, x, 2 / pj, pi, 1; the loop test `p && p->op != 0x3b`"
+  },
+  "blkempty": {
+   "orig": "4:a13c",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name guessed: the block has only labels and the ops 6, 0xf"
+  },
+  "rmjumps": {
+   "orig": "4:a198",
+   "size_orig": 866,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name guessed: blocks that only jump are removed (the jumps to them are turned to the target); pp is assigned and never read (as the original); the loops share q = q->next"
+  },
+  "rm_deadblks": {
+   "orig": "4:a4fa",
+   "size_orig": 372,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name from the string; an unused local pp (the original frame is 4 bytes bigger); the check blks[i] != 0 in the debug test is in the original",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "joinblk": {
+   "orig": "4:a66e",
+   "size_orig": 718,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name guessed: the edges of block a are appended to those of b, mode 1/2/3 drops edges"
+  },
+  "jmplabel": {
+   "orig": "4:a93c",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name guessed: the label of a block that consists only of a jump (op 0x1a) and the ops 6, 0xf, labels"
+  },
+  "f4_a994": {
+   "orig": "4:a994",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "part_of": "jmplabel"
+  },
+  "dfs": {
+   "orig": "4:aaac",
+   "size_orig": 298,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "dfn[v] = ndfs = ndfs + 1 and vertex[ndfs] = label[v] = v (chains); the arrays dfn, label, vertex, ancest, child, size, parent indexed by block + 1: names guessed (the dominator algorithm of Lengauer and Tarjan)",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "compress": {
+   "orig": "4:abd6",
+   "size_orig": 260,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "the path compression of Lengauer and Tarjan; dfn[label[ancest[v]]] loads each base again"
+  },
+  "eval": {
+   "orig": "4:acda",
+   "size_orig": 180,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "the eval of Lengauer and Tarjan; the else branch with >= (t = label[v] first)"
+  },
+  "linkp": {
+   "orig": "4:ad8e",
+   "size_orig": 622,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "linkp(v, w): the balanced link of Lengauer and Tarjan; arrays child (712a), size (7132); name from the string; a lone label rl1"
+  },
+  "addbucket": {
+   "orig": "4:affc",
+   "size_orig": 220,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name from the string; the buckets bucket (713e) and the entries bent (7100, as struct edge), nbent (70fe)"
+  },
+  "delbucket": {
+   "orig": "4:b0d8",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "`prev = t = bucket[i]`, the loop leaves by goto found past the cerror (no second t < 0 test), `if (prev == t) bucket[i] = ...; else bent[prev].next = ...`"
+  },
+  "dominators": {
+   "orig": "4:b1be",
+   "size_orig": 1766,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "the dominators of Lengauer and Tarjan; dom (713a), idfn (7120), arrays guessed; n = maxblk + 1; the debug prints of the arrays (ddebug)"
+  },
+  "linkdom": {
+   "orig": "4:b8a4",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name from the string; struct dnode {next, down, dblkno} guessed; darr (712e)"
+  },
+  "mkdomtree": {
+   "orig": "4:b928",
+   "size_orig": 652,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "`(domroot = (struct dnode *)taballoc(12, 4))->next = 0;` (domroot is loaded again); name guessed",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "prlist": {
+   "orig": "4:bbb4",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name guessed (debug)"
+  },
+  "prloops": {
+   "orig": "4:bc02",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name guessed (debug); struct loop {bls, hdr, link ...} guessed"
+  },
+  "addblk": {
+   "orig": "4:bc46",
+   "size_orig": 214,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "`*(*lp == 0 ? lp : (struct bl **)p) = q;` (one store); q declared in front of p (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER"
+   ]
+  },
+  "deletblk": {
+   "orig": "4:bd1c",
+   "size_orig": 180,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name from the string"
+  },
+  "chkhdr": {
+   "orig": "4:bdd0",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name guessed (loops with the header h: bit flags found |= 2 / 1); ++q->cnt; struct loop bit fields b15..b12 at 0x12"
+  },
+  "exitblks": {
+   "orig": "4:be98",
+   "size_orig": 398,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name guessed (blocks of the list with a successor outside it); the two copies of the allocation of a node are in the original; nbl2 (7108) a counter"
+  },
+  "addhdrlist": {
+   "orig": "4:c026",
+   "size_orig": 576,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name from the string; struct loop {bls, hdr, link, exits, tail, cnt, flag bits b15..b11} 20 bytes guessed"
+  },
+  "traversefg": {
+   "orig": "4:c266",
+   "size_orig": 288,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name from the string; the printf of the inner while passes e first, then edges[e].blk"
+  },
+  "pushblk": {
+   "orig": "4:c386",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name guessed; an unused local x (the frame is 4 bytes bigger)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "checkloop": {
+   "orig": "4:c3e4",
+   "size_orig": 214,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name from the string; e = blks[b]->b.w4 (the succ list); pb == p->blk; an unused local x",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "findloop": {
+   "orig": "4:c4ba",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name from the string"
+  },
+  "mkloops": {
+   "orig": "4:c538",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name guessed"
+  },
+  "domspace": {
+   "orig": "4:c5a4",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "b stays known in r3 over the stores to the other frame slots (vc spopt OLD_D64)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "prlstats": {
+   "orig": "4:c610",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c",
+   "file": "dom2.c",
+   "note": "name guessed (debug)"
+  },
+  "domloops": {
+   "orig": "4:c65a",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "module": "dom2.c|init2.c",
+   "file": "dom2.c",
+   "note": "name guessed; falls off the end without a return value when olevel <= 3 (as the original)",
+   "symptoms": [
+    "S-EXPR-CALL"
+   ]
+  },
+  "initopts": {
+   "orig": "4:c69e",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "module": "init2.c",
+   "file": "init2.c",
+   "note": "name guessed (the options of the pass; the case blocks in the address order of the original: y q d l p f e t a b r s Z E 5 4 3 2 1); the register variable t is unused; an unused pointer stands before buf (frame); argv[i - 1] in the messages is the original; the results of strcpy and strcat in fopen(strcat(strcpy(buf, ..), ..), ..) share one temporary (vc OLD_D14T)",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-TEMP",
+    "S-REG-VARS",
+    "S-SWITCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "f4_c6e8": {
+   "orig": "4:c6e8",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c6f4": {
+   "orig": "4:c6f4",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c700": {
+   "orig": "4:c700",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c70c": {
+   "orig": "4:c70c",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c718": {
+   "orig": "4:c718",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c724": {
+   "orig": "4:c724",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c730": {
+   "orig": "4:c730",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c73c": {
+   "orig": "4:c73c",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c748": {
+   "orig": "4:c748",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c754": {
+   "orig": "4:c754",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c760": {
+   "orig": "4:c760",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c76c": {
+   "orig": "4:c76c",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c778": {
+   "orig": "4:c778",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c784": {
+   "orig": "4:c784",
+   "size_orig": 362,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c8ee": {
+   "orig": "4:c8ee",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c8f8": {
+   "orig": "4:c8f8",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c902": {
+   "orig": "4:c902",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c90c": {
+   "orig": "4:c90c",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "f4_c916": {
+   "orig": "4:c916",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "init2.c",
+   "file": "init2.c",
+   "part_of": "initopts"
+  },
+  "prqflags": {
+   "orig": "4:c974",
+   "size_orig": 224,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed (debug)"
+  },
+  "prqall": {
+   "orig": "4:ca54",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed (debug)"
+  },
+  "islive": {
+   "orig": "4:ca88",
+   "size_orig": 452,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "the pointer parameter comes back at a label without a frame home (vc OLD_D3JL)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "settmptable": {
+   "orig": "4:cc4c",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "the tail `if (!islive(t, 0, 0) && nlv > 480) return 0;`; the bit set as `*(int *)((char *)betatbl + (t * 10 + 8)) |= 1 << 13`; betatbl a table of 10 byte entries (guessed)",
+   "symptoms": [
+    "S-TAIL"
+   ]
+  },
+  "insrtlive": {
+   "orig": "4:cd58",
+   "size_orig": 290,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "the first (a == 0) and the last return 1 are `goto r1` to the return 1 of the op 0x2f test",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "setsymtable": {
+   "orig": "4:ce7a",
+   "size_orig": 580,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "the body under `if (!(symtab[t].sflags & 1)) { .. } return 1;`; the op of the local tq stored as `((char *)&tq)[4] = 0x2f` (a guess: the original may have had another type for tq); `tq.a.w4 = (t = betatbl[..].x1, t)` (the comma: the copy ld r2,r0); an unused pointer before t (frame); a temporary of beta (OABTEMP) sets only b2 and w4 of tq.a, the rest is what the frame holds: almap (via insrtlive, checkalias) reads tq.a.w0 (ISPTR) uninitialized (MemorySanitizer on the host build, 2026-11-29); the host build (host/cc/gopt) clears tq, the source of the shipped build keeps it",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-QUIRK"
+   ]
+  },
+  "setsym": {
+   "orig": "4:d0be",
+   "size_orig": 374,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "case 3 is `if (!(...)) goto r1; goto r0;` with r1 at the default return 1 and r0 at the case 1 return 0; the default case is `default: goto bad;` with `bad: cerror(..); goto r1;` behind the switch (the order of the strings)",
+   "symptoms": [
+    "S-SWITCH",
+    "S-DATA-STRINGS",
+    "S-ODD-FORM"
+   ]
+  },
+  "markblkvar": {
+   "orig": "4:d234",
+   "size_orig": 272,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string"
+  },
+  "markall": {
+   "orig": "4:d344",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed; falls off the end without a return value (as the original)",
+   "symptoms": [
+    "S-EXPR-CALL"
+   ]
+  },
+  "marklpvar": {
+   "orig": "4:d384",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string"
+  },
+  "issym": {
+   "orig": "4:d408",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "BOPT form (see initlive); name from the string"
+  },
+  "f4_d42c": {
+   "orig": "4:d42c",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "live2.c",
+   "file": "live2.c",
+   "part_of": "issym"
+  },
+  "f4_d546": {
+   "orig": "4:d546",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "live2.c",
+   "file": "live2.c",
+   "part_of": "issym"
+  },
+  "f4_d64e": {
+   "orig": "4:d64e",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "live2.c",
+   "file": "live2.c",
+   "part_of": "issym"
+  },
+  "adddef": {
+   "orig": "4:d6e8",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed"
+  },
+  "countreachdefs": {
+   "orig": "4:d742",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string; two unused locals (the frame is 4 bytes bigger)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "setlbit": {
+   "orig": "4:d7da",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "the parameter word i in r5 is given back for rr4 (vc OLD_D2PP)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "clrlbit": {
+   "orig": "4:d806",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "the parameter word i in r5 is given back for rr4 (vc OLD_D2PP)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "tstlbit": {
+   "orig": "4:d834",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "dead code `i = 0;` behind `return 0;` (i is stored at the entry: a leftover of code popt deleted)",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "prvec": {
+   "orig": "4:d868",
+   "size_orig": 390,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed (debug print of a bit vector)"
+  },
+  "allocvec": {
+   "orig": "4:d9ee",
+   "size_orig": 436,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string; struct lrec (7 pointers, 28 bytes) in the header quad at 6, guessed"
+  },
+  "alloclivevecs": {
+   "orig": "4:dba2",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string"
+  },
+  "bitpos": {
+   "orig": "4:dc6a",
+   "size_orig": 458,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the strings; case 3 uses t before it is set (a bug of the original, kept)",
+   "symptoms": [
+    "S-SWITCH",
+    "S-QUIRK"
+   ]
+  },
+  "initlive": {
+   "orig": "4:de34",
+   "size_orig": 724,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string; BOPT(j) = (*(int *)((char *)betatbl + (j * 10 + 8)) >> 13) & 1 (the offset is added to the index before the base)",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "allocreachvecs": {
+   "orig": "4:e108",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string"
+  },
+  "linkreachdefs": {
+   "orig": "4:e400",
+   "size_orig": 802,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "q is found in its register only for a name matched alone (vc OLD_D2FA)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "srchdef": {
+   "orig": "4:e722",
+   "size_orig": 560,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "`for (pi = &p->idx; *++pi != -1; ) { if (defs[*pi] != q) continue; break; }`"
+  },
+  "killdefs": {
+   "orig": "4:e952",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string; BBIT(j, 11) the address form of betatbl",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "initreach": {
+   "orig": "4:ea4a",
+   "size_orig": 488,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed; an unused local j; q == defs[*pk] (operand order)",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-EXPR-ORDER"
+   ]
+  },
+  "setwords": {
+   "orig": "4:ec32",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed"
+  },
+  "clrvec": {
+   "orig": "4:ec68",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed (placeholder fnec68 renamed)"
+  },
+  "copyvec": {
+   "orig": "4:ec92",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed"
+  },
+  "eqvec": {
+   "orig": "4:ecc8",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed"
+  },
+  "andnotvec": {
+   "orig": "4:ed06",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed"
+  },
+  "orvec": {
+   "orig": "4:ed4a",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed"
+  },
+  "initvecs": {
+   "orig": "4:ed82",
+   "size_orig": 294,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed; the first loop is a while, the second a for (as the original)"
+  },
+  "confluence": {
+   "orig": "4:eea8",
+   "size_orig": 484,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name from the string; kind 2: predecessors (a.w4) and f8, kind 1: successors (b.w4) and f4 (tmpv: the or of them); an unused long local z",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "transfer": {
+   "orig": "4:f08c",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed (out = gen or (in and not kill))"
+  },
+  "solvereach": {
+   "orig": "4:f128",
+   "size_orig": 274,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "solvelive": {
+   "orig": "4:f23a",
+   "size_orig": 274,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "clearflags": {
+   "orig": "4:f34c",
+   "size_orig": 364,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed; the clear of bit 13 of betatbl[..] through the address form *(int *)((char *)betatbl + (j * 10 + 8)) &= ~(1 << 13); x before flag (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-EXPR-ORDER"
+   ]
+  },
+  "prreachstat": {
+   "orig": "4:f4b8",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed"
+  },
+  "prlivestat": {
+   "orig": "4:f4de",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed"
+  },
+  "livevars": {
+   "orig": "4:f504",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed (the driver of the live variable analysis)"
+  },
+  "reachdefs": {
+   "orig": "4:f592",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "name guessed (the driver of the reaching definitions)"
+  },
+  "betainit": {
+   "orig": "4:f5fe",
+   "size_orig": 260,
+   "status": "exact",
+   "kind": "proven",
+   "module": "beta2.c",
+   "file": "beta2.c",
+   "note": "flag declared in front of i (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER"
+   ]
+  },
+  "f4_f702": {
+   "orig": "4:f702",
+   "size_orig": 426,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "beta2.c",
+   "part_of": "betainit"
+  },
+  "f4_f8ac": {
+   "orig": "4:f8ac",
+   "size_orig": 206,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "beta2.c",
+   "part_of": "betainit"
+  },
+  "f4_f97a": {
+   "orig": "4:f97a",
+   "size_orig": 206,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "beta2.c",
+   "part_of": "betainit"
+  },
+  "betaset": {
+   "orig": "4:fa48",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "module": "beta2.c",
+   "file": "beta2.c"
+  },
+  "betanew": {
+   "orig": "4:faa4",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "module": "beta2.c",
+   "file": "beta2.c"
+  },
+  "betaprint": {
+   "orig": "4:fb06",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "module": "beta2.c",
+   "file": "beta2.c",
+   "note": "BBIT(i, 13) form; if (!bit) FALSE else TRUE"
+  },
+  "isvarty": {
+   "orig": "4:fbe8",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "module": "beta2.c",
+   "file": "beta2.c"
+  },
+  "f4_fc3a": {
+   "orig": "4:fc3a",
+   "size_orig": 352,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc?"
+  },
+  "f4_fd9a": {
+   "orig": "4:fd9a",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc?"
+  },
+  "f4_fe50": {
+   "orig": "4:fe50",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc?"
+  },
+  "f4_fed0": {
+   "orig": "4:fed0",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc?"
+  },
+  "f4_ff54": {
+   "orig": "4:ff54",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc?"
+  },
+  "f4_ff78": {
+   "orig": "4:ff78",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc?"
+  },
+  "ebbopt": {
+   "orig": "5:0000",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c",
+   "note": "name guessed (loop over the extended basic blocks: ebbinit, fn5_0114 finds the end, fn5_0b94 optimizes it)"
+  },
+  "ebbinit": {
+   "orig": "5:00c0",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c",
+   "note": "name guessed (the tables of the extended basic block are cleared: htab[32], flags)"
+  },
+  "vnumber": {
+   "orig": "5:0114",
+   "size_orig": 188,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c",
+   "note": "the end of the folding and of the identop arm is `q->b.b2 = OANONE; goto cu;`, cu: the common end behind exprfind; QCOPY: an else-if chain with one `continue;` behind it; the inner switch with break/default around the constant fold",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-EXPR-FOLD",
+    "S-SWITCH",
+    "S-IF-LAYOUT",
+    "S-TAIL"
+   ]
+  },
+  "f5_01d0": {
+   "orig": "5:01d0",
+   "size_orig": 260,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "f5_02d4": {
+   "orig": "5:02d4",
+   "size_orig": 472,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "f5_04ac": {
+   "orig": "5:04ac",
+   "size_orig": 338,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "f5_05fe": {
+   "orig": "5:05fe",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "f5_06c6": {
+   "orig": "5:06c6",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "f5_0718": {
+   "orig": "5:0718",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "f5_0778": {
+   "orig": "5:0778",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "f5_07b4": {
+   "orig": "5:07b4",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "f5_07d2": {
+   "orig": "5:07d2",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "vnumber"
+  },
+  "vnfind": {
+   "orig": "5:0894",
+   "size_orig": 420,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "updateopnd": {
+   "orig": "5:0a38",
+   "size_orig": 348,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "ebbfix": {
+   "orig": "5:0b94",
+   "size_orig": 486,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "exprfind": {
+   "orig": "5:0d7a",
+   "size_orig": 514,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "exprenter": {
+   "orig": "5:0f7c",
+   "size_orig": 236,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "constfold": {
+   "orig": "5:1068",
+   "size_orig": 880,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c",
+   "note": "`r.w0 = q->c.w0; return r;` in both branches; the static return area in the data (vc scparse OLD_D12R)",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "f5_13d8": {
+   "orig": "5:13d8",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1412": {
+   "orig": "5:1412",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1422": {
+   "orig": "5:1422",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1428": {
+   "orig": "5:1428",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1438": {
+   "orig": "5:1438",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_144e": {
+   "orig": "5:144e",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_145c": {
+   "orig": "5:145c",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_146a": {
+   "orig": "5:146a",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1478": {
+   "orig": "5:1478",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1486": {
+   "orig": "5:1486",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1490": {
+   "orig": "5:1490",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_149e": {
+   "orig": "5:149e",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_14ae": {
+   "orig": "5:14ae",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_14be": {
+   "orig": "5:14be",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_14ce": {
+   "orig": "5:14ce",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_14dc": {
+   "orig": "5:14dc",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_14e8": {
+   "orig": "5:14e8",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_154c": {
+   "orig": "5:154c",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1576": {
+   "orig": "5:1576",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_157e": {
+   "orig": "5:157e",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_158c": {
+   "orig": "5:158c",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_15aa": {
+   "orig": "5:15aa",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_15c0": {
+   "orig": "5:15c0",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_15d6": {
+   "orig": "5:15d6",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_15ec": {
+   "orig": "5:15ec",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1602": {
+   "orig": "5:1602",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1610": {
+   "orig": "5:1610",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_1626": {
+   "orig": "5:1626",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "f5_163a": {
+   "orig": "5:163a",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "constfold"
+  },
+  "identop": {
+   "orig": "5:1684",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "f5_16b8": {
+   "orig": "5:16b8",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "identop"
+  },
+  "f5_1708": {
+   "orig": "5:1708",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "ebbo2.c",
+   "part_of": "identop"
+  },
+  "nostore": {
+   "orig": "5:1742",
+   "size_orig": 274,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "clear": {
+   "orig": "5:1854",
+   "size_orig": 752,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "killed": {
+   "orig": "5:1b44",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "canopt": {
+   "orig": "5:1b7e",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c",
+   "note": "the pointer parameter comes back at a label without a frame home (vc OLD_D3JL)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "ebbcall": {
+   "orig": "5:1bc0",
+   "size_orig": 272,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "checkuse": {
+   "orig": "5:1cd0",
+   "size_orig": 546,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "inuse": {
+   "orig": "5:1ef2",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "addstore": {
+   "orig": "5:1f2c",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "resetbb": {
+   "orig": "5:1ffc",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c",
+   "file": "ebbo2.c"
+  },
+  "ebbclean": {
+   "orig": "5:206c",
+   "size_orig": 204,
+   "status": "exact",
+   "kind": "proven",
+   "module": "ebbo2.c|lpinv2.c",
+   "file": "ebbo2.c"
+  },
+  "clearblocks": {
+   "orig": "5:2138",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c",
+   "note": "an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "marklpblocks": {
+   "orig": "5:21a4",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c",
+   "note": "an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "qmkstore": {
+   "orig": "5:2212",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "srchdflist": {
+   "orig": "5:226a",
+   "size_orig": 700,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c",
+   "note": "the compare `betatbl[x->c.w4].x1 == betatbl[q->c.w4].x1` in this order",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "clrsymflag": {
+   "orig": "5:2526",
+   "size_orig": 350,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "clropt": {
+   "orig": "5:2684",
+   "size_orig": 438,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c",
+   "note": "gotos in the original block order: the clrsymflag code as `if (0) { l468: ... }` in the a.b2 == 3 branch, behind it `opt: if (q->op == 7) return; goto op2;`, the other branches goto l468 / goto opt, the op2 part behind the chain",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-POPT-MOVE",
+    "S-ODD-FORM"
+   ]
+  },
+  "setopt": {
+   "orig": "5:283a",
+   "size_orig": 664,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "alloclpdef": {
+   "orig": "5:2ad2",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "skiphdrs": {
+   "orig": "5:2bca",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "addlpdef": {
+   "orig": "5:2c88",
+   "size_orig": 364,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "isglobal": {
+   "orig": "5:2df4",
+   "size_orig": 426,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c",
+   "note": "the alias loop under `if ((p = checkalias(q, 1)) != 0) for (; p != 0; p = p->next)` (p is tested once more before the loop)"
+  },
+  "findlpdefs": {
+   "orig": "5:2f9e",
+   "size_orig": 682,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "liveonexit": {
+   "orig": "5:3248",
+   "size_orig": 512,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c",
+   "note": "an automatic pointer is found in the pair an assignment named with its frame place (vc OLD_D2FA); no local h",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "findsubdtree": {
+   "orig": "5:3448",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "isdom": {
+   "orig": "5:34d2",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "isdefined": {
+   "orig": "5:3524",
+   "size_orig": 826,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "domexits": {
+   "orig": "5:385e",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "invopnds": {
+   "orig": "5:38c6",
+   "size_orig": 582,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "notlive": {
+   "orig": "5:3b0c",
+   "size_orig": 262,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "domuse": {
+   "orig": "5:3c12",
+   "size_orig": 336,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "marklpinv": {
+   "orig": "5:3d62",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "prlpdefs": {
+   "orig": "5:3e04",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "chkbscindvar": {
+   "orig": "5:3e34",
+   "size_orig": 466,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "samebetalpdef": {
+   "orig": "5:4006",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "qparvbetalpdef": {
+   "orig": "5:409c",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "lpinv": {
+   "orig": "5:414e",
+   "size_orig": 1066,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "insrtdomnode": {
+   "orig": "5:4578",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "updatelooplist": {
+   "orig": "5:460c",
+   "size_orig": 388,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c",
+   "note": "`for (y = x = p->bls; ..)` and `if (x == p->bls) {bls branch} else {y->next branch}`; the labels rl1, rl2 no goto names: p->bls and y are read again behind them",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "addpreheader": {
+   "orig": "5:4790",
+   "size_orig": 1938,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "inbl": {
+   "orig": "5:4f22",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "orderbl": {
+   "orig": "5:4f56",
+   "size_orig": 180,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c",
+   "note": "(x = x->next) == 0 copies the pointer in rr0 (vc OLD_D2AV); i, t declared in front of x, y (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "proceslp": {
+   "orig": "5:500a",
+   "size_orig": 450,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "marksloop": {
+   "orig": "5:51cc",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "prlpstats": {
+   "orig": "5:524e",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "loopopt": {
+   "orig": "5:5298",
+   "size_orig": 668,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpinv2.c",
+   "file": "lpinv2.c"
+  },
+  "lpow2": {
+   "orig": "5:5534",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "the left shift r << 1 goes through a register (ld r0,#1; sdal)"
+  },
+  "ceval": {
+   "orig": "5:556a",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "(l = ispow2(x)) > 0 has no copy of the long (vc OLD_D2AV)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "f5_55e4": {
+   "orig": "5:55e4",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "ceval"
+  },
+  "f5_560c": {
+   "orig": "5:560c",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "ceval"
+  },
+  "f5_5614": {
+   "orig": "5:5614",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "ceval"
+  },
+  "f5_5622": {
+   "orig": "5:5622",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "ceval"
+  },
+  "f5_5630": {
+   "orig": "5:5630",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "ceval"
+  },
+  "qmove": {
+   "orig": "5:567e",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c"
+  },
+  "insrtstmpmove": {
+   "orig": "5:56cc",
+   "size_orig": 404,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "the address of a frame place by lda without the mask (vc OLD_D24L)",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "moveindquad": {
+   "orig": "5:5860",
+   "size_orig": 428,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c"
+  },
+  "mkconstopnd": {
+   "orig": "5:5a0c",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "the copy of the pointer parameter p goes to rr0 first (dead: rr0 is no base), then to rr2 (vc OLD_D2P)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "insrtopstmp": {
+   "orig": "5:5a86",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "the address of a frame place by lda without the mask (vc OLD_D24L)",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "f5_5b04": {
+   "orig": "5:5b04",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "insrtopstmp"
+  },
+  "f5_5c0c": {
+   "orig": "5:5c0c",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "insrtopstmp"
+  },
+  "f5_5c4c": {
+   "orig": "5:5c4c",
+   "size_orig": 296,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "insrtopstmp"
+  },
+  "copyopndstmp": {
+   "orig": "5:5d74",
+   "size_orig": 336,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c"
+  },
+  "fillindvar": {
+   "orig": "5:5ec4",
+   "size_orig": 1080,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "the kind 2 code with p->f11 set stands at the end of the kind 3 branch as `if (0) { k2: ... }`, the kind 2 branch is `if (p->f11) goto k2; ok = copyopndstmp(...)`",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "indupdate": {
+   "orig": "5:62fc",
+   "size_orig": 362,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "`opcode = opcode == 1 ? 48 : 1;` and the insertquad call in both branches of `if (ind->v > 0)`; an unused struct qa beside c (frame)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "freelist": {
+   "orig": "5:6466",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "`if (x != 0) { for (..) ; x->next = lpdefs; } else flpdefs = lpdefs;` (the branch with the loop first; both lists)"
+  },
+  "insrtlpdef": {
+   "orig": "5:6502",
+   "size_orig": 274,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "the address of a frame place by lda without the mask (vc OLD_D24L)",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "deltmplpdefs": {
+   "orig": "5:6614",
+   "size_orig": 458,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "`lpdefs = lpdefs->next; prev = lpdefs;` (two statements, not the chain prev = lpdefs = ...)",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "delindvar": {
+   "orig": "5:67de",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c"
+  },
+  "chklpdefs": {
+   "orig": "5:68f4",
+   "size_orig": 766,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "the r != dp->q code at the loop top as `if (0) { lr: ...; continue; }`, reached by `if (r != dp->q) goto lr;`, in it the ternary test as `if (0) { lt: ... }` reached by `if (q->op == 1 || q->op == 48) goto lt; so:`; delindvar(dp->l10, dp->x20)",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-ODD-FORM"
+   ]
+  },
+  "chkfamindvar": {
+   "orig": "5:6bf2",
+   "size_orig": 334,
+   "status": "exact",
+   "kind": "proven",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "note": "the pointer-kind test as `!(((a & 0x30) == 0x10) ^ ((b & 0x30) == 0x10))` (xor); the case 45 tests q->b.b2 (not a.b2: as the original); the cases are the block f5_6d40 (switch 1,34,44,48 / 14,45)",
+   "symptoms": [
+    "S-SWITCH"
+   ]
+  },
+  "f5_6d40": {
+   "orig": "5:6d40",
+   "size_orig": 410,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "lpind2.c",
+   "file": "lpind2.c",
+   "part_of": "chkfamindvar"
+  },
+  "optimize": {
+   "orig": "5:6eda",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "marklps": {
+   "orig": "5:6f14",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "chkcalls": {
+   "orig": "5:6f52",
+   "size_orig": 280,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c",
+   "note": "two for loops, `goto found` out of the inner one to the code behind the return; `p = lp->bls;` in front of that return (a store nobody reads: a guess); x declared in front of q (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "symflags": {
+   "orig": "5:706a",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "assignreg": {
+   "orig": "5:70e4",
+   "size_orig": 748,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "include": {
+   "orig": "5:73d0",
+   "size_orig": 524,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "buildgraph": {
+   "orig": "5:75dc",
+   "size_orig": 636,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c",
+   "note": "both arms of the loop body end in `continue;` (as aliasm); the second test reads q->c.fl",
+   "symptoms": [
+    "S-IF-LAYOUT"
+   ]
+  },
+  "degrees": {
+   "orig": "5:7858",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "mergevectors": {
+   "orig": "5:78be",
+   "size_orig": 250,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "updatevector": {
+   "orig": "5:79b8",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c",
+   "note": "`for (p = srchdef(q, 1); *++p != -1; )`"
+  },
+  "setedges": {
+   "orig": "5:7a88",
+   "size_orig": 556,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c",
+   "note": "the int parameter is copied before the mult (ld r3,r7; mult rr2); j, k, c declared in front of the pointers (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-REG-RELOAD"
+   ]
+  },
+  "colorgraph": {
+   "orig": "5:7cb4",
+   "size_orig": 504,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "restoredges": {
+   "orig": "5:7eac",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "pickcolor": {
+   "orig": "5:7f2e",
+   "size_orig": 258,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "findnode": {
+   "orig": "5:8030",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "rmnode": {
+   "orig": "5:8092",
+   "size_orig": 262,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "savecolors": {
+   "orig": "5:8198",
+   "size_orig": 872,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c",
+   "note": "12 unused bytes behind r (two struct qa: a guess), r2 declared last (frame); prints the flow graph (prgraph) before propagation",
+   "symptoms": [
+    "S-FRAME-ORDER"
+   ]
+  },
+  "addreg": {
+   "orig": "5:8500",
+   "size_orig": 320,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "addrestore": {
+   "orig": "5:8640",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "addsave": {
+   "orig": "5:8726",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "markreg": {
+   "orig": "5:87e4",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "addsavequads": {
+   "orig": "5:8838",
+   "size_orig": 402,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "rmrestorequad": {
+   "orig": "5:89ca",
+   "size_orig": 478,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "propagate": {
+   "orig": "5:8ba8",
+   "size_orig": 588,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "r_used": {
+   "orig": "5:8df4",
+   "size_orig": 360,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "rquad": {
+   "orig": "5:8f5c",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "findend": {
+   "orig": "5:9020",
+   "size_orig": 284,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "ebbtail": {
+   "orig": "5:913c",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "nodeno": {
+   "orig": "5:91fc",
+   "size_orig": 374,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c",
+   "note": "c = q + 6 does not go into the pair of the parameter (vc OLD_D2XP); i, j declared in front of c, c2 (frame order)",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "insameebbo": {
+   "orig": "5:9372",
+   "size_orig": 256,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "canshare": {
+   "orig": "5:9472",
+   "size_orig": 474,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c",
+   "note": "the int parameter is copied before the mult (ld r3,r7; mult rr2)",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "decdeg": {
+   "orig": "5:964c",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "getheader": {
+   "orig": "5:9892",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "usefirst": {
+   "orig": "5:992e",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "usedlater": {
+   "orig": "5:9a02",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "inreach": {
+   "orig": "5:9adc",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c"
+  },
+  "isebbend": {
+   "orig": "5:9b3c",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "alias2b.c",
+   "file": "alias2b.c"
+  },
+  "nullfn": {
+   "orig": "5:9bbe",
+   "size_orig": 2,
+   "status": "libc",
+   "kind": "candidate",
+   "module": "alias2b.c",
+   "note": "not gopt code: 5:9bbe is __fltuse (ret), the first word of the libc member fltioc (old/lib/oldslibc/fltioc/0_3.s)",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "f5_9bc0": {
+   "orig": "5:9bc0",
+   "size_orig": 830,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_9efe": {
+   "orig": "5:9efe",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_9f2c": {
+   "orig": "5:9f2c",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_9f5e": {
+   "orig": "5:9f5e",
+   "size_orig": 530,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_a170": {
+   "orig": "5:a170",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_a1aa": {
+   "orig": "5:a1aa",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_a1ea": {
+   "orig": "5:a1ea",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_a264": {
+   "orig": "5:a264",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_a29a": {
+   "orig": "5:a29a",
+   "size_orig": 512,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_a49a": {
+   "orig": "5:a49a",
+   "size_orig": 754,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_a78c": {
+   "orig": "5:a78c",
+   "size_orig": 338,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_a8de": {
+   "orig": "5:a8de",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_a94e": {
+   "orig": "5:a94e",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_a9b0": {
+   "orig": "5:a9b0",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_aa06": {
+   "orig": "5:aa06",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_aa8a": {
+   "orig": "5:aa8a",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_ab06": {
+   "orig": "5:ab06",
+   "size_orig": 440,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_acbe": {
+   "orig": "5:acbe",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_acc4": {
+   "orig": "5:acc4",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_acf8": {
+   "orig": "5:acf8",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_ad00": {
+   "orig": "5:ad00",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_ad08": {
+   "orig": "5:ad08",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_ad42": {
+   "orig": "5:ad42",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_ad4a": {
+   "orig": "5:ad4a",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_ad52": {
+   "orig": "5:ad52",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_ad5a": {
+   "orig": "5:ad5a",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_ad62": {
+   "orig": "5:ad62",
+   "size_orig": 280,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_ae7a": {
+   "orig": "5:ae7a",
+   "size_orig": 222,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_af58": {
+   "orig": "5:af58",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_afc8": {
+   "orig": "5:afc8",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_affa": {
+   "orig": "5:affa",
+   "size_orig": 546,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b21c": {
+   "orig": "5:b21c",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b2ba": {
+   "orig": "5:b2ba",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b326": {
+   "orig": "5:b326",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b32e": {
+   "orig": "5:b32e",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b336": {
+   "orig": "5:b336",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b37e": {
+   "orig": "5:b37e",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3c0": {
+   "orig": "5:b3c0",
+   "size_orig": 4,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3c4": {
+   "orig": "5:b3c4",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3ca": {
+   "orig": "5:b3ca",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3d8": {
+   "orig": "5:b3d8",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3e2": {
+   "orig": "5:b3e2",
+   "size_orig": 4,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3e6": {
+   "orig": "5:b3e6",
+   "size_orig": 4,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3ea": {
+   "orig": "5:b3ea",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3f0": {
+   "orig": "5:b3f0",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b3fa": {
+   "orig": "5:b3fa",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b400": {
+   "orig": "5:b400",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b418": {
+   "orig": "5:b418",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b42c": {
+   "orig": "5:b42c",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b440": {
+   "orig": "5:b440",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b49e": {
+   "orig": "5:b49e",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b4b4": {
+   "orig": "5:b4b4",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_b4cc": {
+   "orig": "5:b4cc",
+   "size_orig": 444,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b688": {
+   "orig": "5:b688",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b69c": {
+   "orig": "5:b69c",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b712": {
+   "orig": "5:b712",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b81e": {
+   "orig": "5:b81e",
+   "size_orig": 276,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b932": {
+   "orig": "5:b932",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b99c": {
+   "orig": "5:b99c",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_b9c8": {
+   "orig": "5:b9c8",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_ba54": {
+   "orig": "5:ba54",
+   "size_orig": 304,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_bb84": {
+   "orig": "5:bb84",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_bc00": {
+   "orig": "5:bc00",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_bc2a": {
+   "orig": "5:bc2a",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_bc32": {
+   "orig": "5:bc32",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_bc3e": {
+   "orig": "5:bc3e",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_bd58": {
+   "orig": "5:bd58",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_bdf6": {
+   "orig": "5:bdf6",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_be20": {
+   "orig": "5:be20",
+   "size_orig": 644,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c0a4": {
+   "orig": "5:c0a4",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c0d4": {
+   "orig": "5:c0d4",
+   "size_orig": 224,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_c1b4": {
+   "orig": "5:c1b4",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c1dc": {
+   "orig": "5:c1dc",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "f5_c1fa": {
+   "orig": "5:c1fa",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c218": {
+   "orig": "5:c218",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c252": {
+   "orig": "5:c252",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c282": {
+   "orig": "5:c282",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c2a8": {
+   "orig": "5:c2a8",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c2d0": {
+   "orig": "5:c2d0",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c2e0": {
+   "orig": "5:c2e0",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c306": {
+   "orig": "5:c306",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c31e": {
+   "orig": "5:c31e",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c332": {
+   "orig": "5:c332",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c342": {
+   "orig": "5:c342",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c36a": {
+   "orig": "5:c36a",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c392": {
+   "orig": "5:c392",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c3a2": {
+   "orig": "5:c3a2",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c3b8": {
+   "orig": "5:c3b8",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c3c0": {
+   "orig": "5:c3c0",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c3e8": {
+   "orig": "5:c3e8",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "module": "libc"
+  },
+  "f5_c414": {
+   "orig": "5:c414",
+   "size_orig": 236,
+   "status": "exact",
+   "kind": "candidate",
+   "module": "libc"
+  },
+  "eqopnd": {
+   "orig": "4:fc06",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "module": "beta2.c",
+   "file": "beta2.c",
+   "note": "two nested if (`if (a->b2 == b->b2) if (a->w4 == b->w4) return 1;`), not &&"
+  },
+  "sameopnd": {
+   "orig": "4:e1d0",
+   "size_orig": 560,
+   "status": "exact",
+   "kind": "proven",
+   "module": "live2.c",
+   "file": "live2.c",
+   "note": "(long)(checkalias(p, pw) == a1) (the comparison tested as a long value: tcc, exts, testl); the switches over pw and qw in the order 2, 3, 1; name from the strings",
+   "symptoms": [
+    "S-EXPR-BIT"
+   ]
+  },
+  "prcgraph": {
+   "orig": "5:9698",
+   "size_orig": 506,
+   "status": "exact",
+   "kind": "proven",
+   "module": "reg2.c",
+   "file": "reg2.c",
+   "note": "a load through rr6(r3) goes into the pair of the odd index (vc OLD_D2Q)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "prgraph": {
+   "orig": "4:a9ac",
+   "size_orig": 256,
+   "status": "exact",
+   "kind": "proven",
+   "module": "flow2.c",
+   "file": "flow2.c",
+   "note": "name guessed: the graph printed (debug); register variables i (r13) and e (r12)",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "dconstlook": {
+   "orig": "4:1c88",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "module": "quads2.c",
+   "file": "quads2.c"
+  }
+ },
+ "status_note": "exact: /lib/gopt is byte-identical with the original (src/common/cmd/cc/gopt, make; checkall); the notes say what is odd in the source",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 12585,
+  "of": 15266,
+  "functions": {
+   "vnumber": {
+    "reached": "329/417"
+   },
+   "dotree": {
+    "reached": "30/43"
+   },
+   "dotree2": {
+    "reached": "55/58"
+   },
+   "pr": {
+    "reached": "0/78"
+   },
+   "updateopnd": {
+    "reached": "32/69"
+   },
+   "ebbfix": {
+    "reached": "138/146"
+   },
+   "exprfind": {
+    "reached": "139/148"
+   },
+   "constfold": {
+    "reached": "452/455"
+   },
+   "clear": {
+    "reached": "154/156"
+   },
+   "canopt": {
+    "reached": "6/8"
+   },
+   "ebbcall": {
+    "reached": "47/49"
+   },
+   "checkuse": {
+    "reached": "16/18"
+   },
+   "addquad": {
+    "reached": "129/138"
+   },
+   "inuse": {
+    "reached": "3/5"
+   },
+   "addstore": {
+    "reached": "64/68"
+   },
+   "ebbclean": {
+    "reached": "8/17"
+   },
+   "delquad": {
+    "reached": "33/37"
+   },
+   "srchdflist": {
+    "reached": "20/21"
+   },
+   "map": {
+    "reached": "123/145"
+   },
+   "clrsymflag": {
+    "reached": "93/101"
+   },
+   "clropt": {
+    "reached": "112/131"
+   },
+   "setopt": {
+    "reached": "133/150"
+   },
+   "prquads": {
+    "reached": "0/12"
+   },
+   "addlpdef": {
+    "reached": "0/2"
+   },
+   "prquad": {
+    "reached": "0/50"
+   },
+   "propnd": {
+    "reached": "0/46"
+   },
+   "isglobal": {
+    "reached": "0/37"
+   },
+   "prstats": {
+    "reached": "0/10"
+   },
+   "rdsym": {
+    "reached": "37/47"
+   },
+   "findlpdefs": {
+    "reached": "37/58"
+   },
+   "readsyms": {
+    "reached": "62/101"
+   },
+   "liveonexit": {
+    "reached": "2/48"
+   },
+   "readtab": {
+    "reached": "18/42"
+   },
+   "readnums": {
+    "reached": "22/30"
+   },
+   "findsubdtree": {
+    "reached": "23/30"
+   },
+   "isdefined": {
+    "reached": "114/164"
+   },
+   "prtags": {
+    "reached": "0/24"
+   },
+   "tagfind": {
+    "reached": "79/88"
+   },
+   "mapn": {
+    "reached": "12/15"
+   },
+   "mapsym": {
+    "reached": "11/15"
+   },
+   "mapnm": {
+    "reached": "21/26"
+   },
+   "nlcheck": {
+    "reached": "22/24"
+   },
+   "domuse": {
+    "reached": "29/98"
+   },
+   "marklpinv": {
+    "reached": "51/55"
+   },
+   "chkbscindvar": {
+    "reached": "42/51"
+   },
+   "rdin2": {
+    "reached": "67/76"
+   },
+   "uerror": {
+    "reached": "0/9"
+   },
+   "samebetalpdef": {
+    "reached": "0/9"
+   },
+   "cerror": {
+    "reached": "18/24"
+   },
+   "qparvbetalpdef": {
+    "reached": "6/14"
+   },
+   "tcheck": {
+    "reached": "0/22"
+   },
+   "tfree1": {
+    "reached": "8/11"
+   },
+   "tprint": {
+    "reached": "0/42"
+   },
+   "bsize": {
+    "reached": "0/28"
+   },
+   "argsize": {
+    "reached": "0/32"
+   },
+   "insrtdomnode": {
+    "reached": "0/2"
+   },
+   "tbytes": {
+    "reached": "0/22"
+   },
+   "dexit": {
+    "reached": "6/8"
+   },
+   "updatelooplist": {
+    "reached": "0/9"
+   },
+   "ispow2": {
+    "reached": "20/26"
+   },
+   "nncon": {
+    "reached": "0/15"
+   },
+   "addpreheader": {
+    "reached": "112/114"
+   },
+   "tabfree": {
+    "reached": "41/76"
+   },
+   "tabavail": {
+    "reached": "19/21"
+   },
+   "writeil": {
+    "reached": "292/298"
+   },
+   "orderbl": {
+    "reached": "47/49"
+   },
+   "proceslp": {
+    "reached": "115/120"
+   },
+   "loopopt": {
+    "reached": "51/92"
+   },
+   "mktree": {
+    "reached": "89/93"
+   },
+   "ceval": {
+    "reached": "73/78"
+   },
+   "qmove": {
+    "reached": "15/20"
+   },
+   "insrtstmpmove": {
+    "reached": "111/116"
+   },
+   "needustar": {
+    "reached": "36/39"
+   },
+   "indupdate": {
+    "reached": "103/109"
+   },
+   "insrtlpdef": {
+    "reached": "29/41"
+   },
+   "deltmplpdefs": {
+    "reached": "117/124"
+   },
+   "chklpdefs": {
+    "reached": "120/128"
+   },
+   "prtcounts": {
+    "reached": "0/25"
+   },
+   "setposition": {
+    "reached": "173/200"
+   },
+   "symflags": {
+    "reached": "6/8"
+   },
+   "aliasm": {
+    "reached": "15/18"
+   },
+   "assignreg": {
+    "reached": "171/173"
+   },
+   "ind": {
+    "reached": "0/32"
+   },
+   "include": {
+    "reached": "0/39"
+   },
+   "clrbit": {
+    "reached": "22/28"
+   },
+   "setbit": {
+    "reached": "21/27"
+   },
+   "testbit": {
+    "reached": "23/29"
+   },
+   "pralias": {
+    "reached": "0/36"
+   },
+   "prmat": {
+    "reached": "0/32"
+   },
+   "degrees": {
+    "reached": "0/26"
+   },
+   "mergevectors": {
+    "reached": "0/62"
+   },
+   "updatevector": {
+    "reached": "0/5"
+   },
+   "fndcall": {
+    "reached": "28/51"
+   },
+   "setedges": {
+    "reached": "42/73"
+   },
+   "fndparm": {
+    "reached": "45/49"
+   },
+   "colorgraph": {
+    "reached": "115/125"
+   },
+   "restoredges": {
+    "reached": "27/36"
+   },
+   "pickcolor": {
+    "reached": "64/67"
+   },
+   "findnode": {
+    "reached": "12/16"
+   },
+   "almap": {
+    "reached": "4/8"
+   },
+   "rmnode": {
+    "reached": "53/70"
+   },
+   "savecolors": {
+    "reached": "93/108"
+   },
+   "addaffect": {
+    "reached": "97/114"
+   },
+   "addreg": {
+    "reached": "60/68"
+   },
+   "addrestore": {
+    "reached": "44/48"
+   },
+   "addsave": {
+    "reached": "33/41"
+   },
+   "initaffect": {
+    "reached": "19/20"
+   },
+   "addsavequads": {
+    "reached": "101/110"
+   },
+   "rmrestorequad": {
+    "reached": "20/22"
+   },
+   "alret": {
+    "reached": "28/33"
+   },
+   "chkallist": {
+    "reached": "60/64"
+   },
+   "initallist": {
+    "reached": "4/7"
+   },
+   "propagate": {
+    "reached": "42/46"
+   },
+   "addallist": {
+    "reached": "37/44"
+   },
+   "pralvars": {
+    "reached": "0/58"
+   },
+   "r_used": {
+    "reached": "0/17"
+   },
+   "mkallist": {
+    "reached": "41/42"
+   },
+   "checkalias": {
+    "reached": "36/39"
+   },
+   "findend": {
+    "reached": "6/19"
+   },
+   "affsize": {
+    "reached": "20/22"
+   },
+   "praldim": {
+    "reached": "0/13"
+   },
+   "aliasmat": {
+    "reached": "10/12"
+   },
+   "ebbtail": {
+    "reached": "23/36"
+   },
+   "nodeno": {
+    "reached": "14/27"
+   },
+   "flow_graph": {
+    "reached": "63/67"
+   },
+   "insameebbo": {
+    "reached": "58/64"
+   },
+   "canshare": {
+    "reached": "116/119"
+   },
+   "optflow": {
+    "reached": "30/37"
+   },
+   "usefirst": {
+    "reached": "48/54"
+   },
+   "usedlater": {
+    "reached": "11/20"
+   },
+   "blkof": {
+    "reached": "20/24"
+   },
+   "dfs": {
+    "reached": "18/21"
+   },
+   "compress": {
+    "reached": "79/82"
+   },
+   "eval": {
+    "reached": "52/55"
+   },
+   "linkp": {
+    "reached": "191/195"
+   },
+   "addbucket": {
+    "reached": "56/60"
+   },
+   "delbucket": {
+    "reached": "41/64"
+   },
+   "dominators": {
+    "reached": "61/62"
+   },
+   "initopts": {
+    "reached": "113/167"
+   },
+   "prqflags": {
+    "reached": "0/59"
+   },
+   "prqall": {
+    "reached": "0/16"
+   },
+   "islive": {
+    "reached": "92/127"
+   },
+   "settmptable": {
+    "reached": "56/73"
+   },
+   "insrtlive": {
+    "reached": "83/88"
+   },
+   "setsymtable": {
+    "reached": "126/151"
+   },
+   "setsym": {
+    "reached": "101/109"
+   },
+   "markblkvar": {
+    "reached": "72/82"
+   },
+   "markall": {
+    "reached": "20/22"
+   },
+   "marklpvar": {
+    "reached": "37/41"
+   },
+   "issym": {
+    "reached": "193/205"
+   },
+   "adddef": {
+    "reached": "17/22"
+   },
+   "countreachdefs": {
+    "reached": "45/47"
+   },
+   "prvec": {
+    "reached": "0/93"
+   },
+   "allocvec": {
+    "reached": "107/119"
+   },
+   "alloclivevecs": {
+    "reached": "57/59"
+   },
+   "bitpos": {
+    "reached": "93/119"
+   },
+   "initlive": {
+    "reached": "173/202"
+   },
+   "allocreachvecs": {
+    "reached": "57/59"
+   },
+   "sameopnd": {
+    "reached": "79/143"
+   },
+   "linkreachdefs": {
+    "reached": "170/210"
+   },
+   "srchdef": {
+    "reached": "109/144"
+   },
+   "killdefs": {
+    "reached": "72/75"
+   },
+   "initreach": {
+    "reached": "109/135"
+   },
+   "confluence": {
+    "reached": "113/129"
+   },
+   "solvereach": {
+    "reached": "54/76"
+   },
+   "solvelive": {
+    "reached": "55/77"
+   },
+   "clearflags": {
+    "reached": "71/108"
+   },
+   "prreachstat": {
+    "reached": "0/7"
+   },
+   "prlivestat": {
+    "reached": "0/7"
+   },
+   "livevars": {
+    "reached": "32/34"
+   },
+   "reachdefs": {
+    "reached": "28/29"
+   },
+   "betainit": {
+    "reached": "308/309"
+   },
+   "betaprint": {
+    "reached": "0/59"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

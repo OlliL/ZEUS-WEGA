@@ -1,0 +1,359 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/cpio",
+ "functions": {
+  "f0000": {
+   "file": "crt0",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "mklong": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0042",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0082",
+   "size_orig": 1898,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA calls fprintf(stderr, ...) where System III calls err(); err() is gone from the program (compare/cpio/SYSIII.md)",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
+  },
+  "usage": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x07ec",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0082"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...); -r is not in the usage line of -p"
+    }
+   ]
+  },
+  "getname": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0808",
+   "size_orig": 400,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
+  },
+  "bintochar": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0998",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the format without .6 and h (16 bit int)"
+    }
+   ]
+  },
+  "chartobin": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0a0e",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the sscanf format has 12 conversions (the last %s) but 11 pointers: the name goes through whatever word follows on the stack (kept, issue #217)",
+   "symptoms": [
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the format without h; the name too (%s)"
+    }
+   ]
+  },
+  "gethdr": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0ae2",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
+  },
+  "ckname": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0baa",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "openout": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0c48",
+   "size_orig": 452,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
+  },
+  "bread": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0e0c",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "readhdr": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0e92",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "bwrite": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0f0a",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "writehdr": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x0f90",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "postml": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x1008",
+   "size_orig": 400,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
+  },
+  "pentry": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x1198",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "nmatch": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x125c",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "gmatch": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x12b6",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "umatch": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x1368",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "makdir": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x139a",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "swap": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x13f6",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "set_time": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x142a",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "chgreel": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x145c",
+   "size_orig": 228,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
+  },
+  "missdir": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x1540",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "pwd": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x158e",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "cd": {
+   "file": "src/common/cmd/cpio.c",
+   "orig": "0x15d8",
+   "size_orig": 288,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "fprintf(stderr, ...) in place of err(...)"
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1440,
+  "of": 1812,
+  "reason": "postml (the links of -l across file systems), gmatch of character classes in patterns; chgreel is reached on a floppy (case reel-write).",
+  "functions": {
+   "mklong": {
+    "reached": "14/20"
+   },
+   "main": {
+    "reached": "487/558"
+   },
+   "usage": {
+    "reached": "7/8"
+   },
+   "getname": {
+    "reached": "97/115"
+   },
+   "chartobin": {
+    "reached": "44/56"
+   },
+   "gethdr": {
+    "reached": "62/64"
+   },
+   "ckname": {
+    "reached": "22/54"
+   },
+   "openout": {
+    "reached": "117/152"
+   },
+   "readhdr": {
+    "reached": "37/38"
+   },
+   "writehdr": {
+    "reached": "34/38"
+   },
+   "postml": {
+    "reached": "0/127"
+   },
+   "pentry": {
+    "reached": "52/56"
+   },
+   "nmatch": {
+    "reached": "29/37"
+   },
+   "gmatch": {
+    "reached": "43/75"
+   },
+   "makdir": {
+    "reached": "28/32"
+   },
+   "pwd": {
+    "reached": "20/22"
+   },
+   "cd": {
+    "reached": "80/93"
+   }
+  }
+ }
+}

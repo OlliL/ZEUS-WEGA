@@ -1,0 +1,557 @@
+# The cases of the corpus of chkin (compare/chkin/corpus.py); the format: host/recon/casefile.py (the default file is a,
+# the default step chkin -c note a). Every file of a case ends with a newline (casefile).
+# Where an expectation comes from: man = /usr/man/man1/chkin.1 and /usr/man/man5/qcv.5, src = src/common/cmd/zsc/chkin.c and
+# common.c. The clock of the guest is fixed (time:), the &H line holds it.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== man-new-chkfile
+# man: without a chkfile it is made with the whole file; qcv(5): &R, &H, &C, the lines as a0 of diff -f, &D
+-- case
+machine: time 605545021
+expect: file a+ contains '&R\n&H '
+expect: file a+ contains '&C note\na0\none\ntwo\n.\n&D\n'
+-- a
+one
+two
+
+== man-read-only-replaces
+# man: the file is replaced by the read-only version of chkout; qcv(5): $R$ is the version
+-- case
+machine: time 605545021
+expect: file a contains 'version 1.1 of a'
+-- a
+version $R$ of $M$
+
+== man-r-removes
+# man: -r removes the file
+-- case
+machine: time 605545021
+step: chkin -r -c note a
+expect: missing a
+expect: file a+ contains 'a0\nx\n.\n&D\n'
+-- a
+x
+
+== man-new-version
+# man: with a chkfile and its lock file the differences of diff go in, the lock file goes; src: the comment behind &H
+-- case
+machine: time 605545021
+step: chkin -c second a
+expect: file a+ contains '&C second\nc2\nTWO\n.\n&D\n'
+expect: missing a-
+-- a
+one
+TWO
+three
+-- a-
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+a0
+one
+two
+three
+.
+&D
+
+== man-new-version-keyword
+# man: the read-only file of the new version; qcv(5): $R$
+-- case
+machine: time 605545021
+step: chkin -c second a
+expect: file a contains 'v 1.2'
+-- a
+v $R$
+x
+-- a-
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+a0
+v $R$
+.
+&D
+
+== man-b-release
+# man: -b the next release, level 1: a new &R line in front of the version
+-- case
+machine: time 605545021
+step: chkin -b -c rel a
+expect: file a+ contains '&D\n&R\n&H '
+-- a
+y
+-- a-
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+a0
+x
+.
+&D
+
+== man-no-lock-file
+# man: without the lock file the file is not taken; src: "no lock file", exit status 1
+-- case
+machine: time 605545021
+expect: output contains 'no lock file for a'
+expect: exit 1
+-- a
+y
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+a0
+x
+.
+&D
+
+== man-d-dir
+# man: -d dir takes the file from dir
+-- case
+machine: time 605545021
+host: mkdir d ; echo one > d/a
+step: chkin -r -c note -d d a
+expect: file a+ contains 'a0\none\n.\n&D\n'
+expect: missing d/a
+
+# ---- what the source has besides ----------------------------------------------------------------------------------
+
+== src-escape-lines
+# src: a line of the file that starts with & or . gets an & in front (putline of chkout takes it away)
+-- case
+machine: time 605545021
+step: chkin -r -c note a
+expect: file a+ contains 'a0\n&&x\n&.\nz\n.\n&D\n'
+-- a
+&x
+.
+z
+
+== src-cannot-access
+# src: "cannot access file" when the file is missing; the exit status stays 0
+-- case
+step: chkin -c note b
+expect: output contains 'cannot access file b'
+expect: exit 0
+
+== src-usage
+# src: the usage message for an unknown option, exit status 1
+-- case
+step: chkin -x a
+expect: output contains 'Usage:'
+expect: exit 1
+
+== src-bad-version
+# src: -v takes only rel.1 with rel above 0: "bad version", exit status 1
+-- case
+step: chkin -v 2.2 -c note a
+expect: output contains '2.2: bad version'
+expect: exit 1
+
+== options
+# src main, getvers: every option, versions that are wrong
+-- a
+x
+-- case
+machine: time 605545021
+machine: pids
+step: chkin
+step: chkin -r
+step: chkin -v
+step: chkin -c
+step: chkin -d
+step: chkin -z a
+step: chkin -v 1 a
+step: chkin -v 0.1 a
+step: chkin -v 2.2 a
+step: chkin -v 2.x a
+step: chkin nofile nodir/a
+step: chkin averylongname12
+expect: exit 1
+
+== version-new
+# src doit, mkversion: -v for a new file; every keyword; single $ and unknown ones
+-- a
+$R$ $M$ $D$ $Z$ $W$ $X$ $ $$ a$
+$ none
+plain
+.dot
+&and
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+step: chkin -v 3.1 -c note a
+step: cat a a+
+
+== version-later
+# src doit, header, apply: the third version: changes, deletions, text behind lines; -v of a later release
+-- a
+ONE
+three
+half
+.x
+&y
+last $R$
+-- a-
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+&C first
+a0
+one
+two
+three
+four
+.
+&D
+&H hugo at Wed Jan 13 11:23:45 1988
+&C second
+d2
+a3
+three and a half
+&.
+.
+c1
+ONE
+.
+&D
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+step: chkin -v 5.1 -c third a
+step: cat a a+
+
+== comments-terminal
+# src header: the comments typed: one that has a control character; several files take the same ones
+-- a
+x
+-- b
+y
+-- k
+line one
+bad \033 here
+with \007 bell
+line	two
+\004
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+machine: console tty
+step: chkin a b
+stdin: k
+step: cat a+ b+
+
+== comments-none
+# src header: no -c and no terminal: no comment
+-- a
+x
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+step: chkin a
+step: cat a+
+
+== names
+# src setnames, notplain: directories in the place of the files; a name with +, with a directory; -d
+-- d/a
+x
+-- b
+b
+-- e
+e
+-- g
+g
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+host: mkdir b+ e- f; cp d/a a
+step: chkin -c x b
+step: chkin -c x e
+step: chkin -c x f
+step: chkin -c x d/a
+step: chkin -c x g+
+step: chkin -c x -d d a
+step: chkin -r -c x -d nodir a
+step: cat g+
+
+== read-only
+# src doit: a chkfile that cannot be written, a directory without the right to write, a file that cannot be read
+-- a
+x
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+&C first
+a0
+one
+two
+three
+four
+.
+&D
+&H hugo at Wed Jan 13 11:23:45 1988
+&C second
+d2
+a3
+three and a half
+&.
+.
+c1
+ONE
+.
+&D
+-- a-
+-- b
+b
+-- d/c
+c
+-- e
+e
+-- e+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+&C first
+a0
+one
+two
+three
+four
+.
+&D
+&H hugo at Wed Jan 13 11:23:45 1988
+&C second
+d2
+a3
+three and a half
+&.
+.
+c1
+ONE
+.
+&D
+-- e-
+-- case
+machine: time 605545021
+machine: user 4 1
+machine: pids
+host: chmod 444 a+; chmod 0 b e; chmod 555 d
+step: chkin -c x a
+step: chkin -c x b
+step: chkin -c x e
+step: chkin -c x d/c
+host: chmod 644 b e; chmod 755 d; ls
+
+== read-only-here
+# src doit, mkversion: nothing can be made here
+-- a
+x
+-- b
+x
+-- b+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+&C first
+a0
+one
+two
+three
+four
+.
+&D
+&H hugo at Wed Jan 13 11:23:45 1988
+&C second
+d2
+a3
+three and a half
+&.
+.
+c1
+ONE
+.
+&D
+-- b-
+-- case
+machine: time 605545021
+machine: user 4 1
+machine: pids
+host: chmod 555 .
+step: chkin -c x a
+step: chkin -c x b
+host: chmod 755 .
+step: chkin -r -c x a
+
+== no-remove
+# src doit: -r of a file in a directory that cannot be written
+-- d/a
+x
+-- case
+machine: time 605545021
+machine: user 4 1
+machine: pids
+host: chmod 555 d
+step: chkin -r -c x -d d a
+step: chkin -c x -d d a
+host: chmod 755 d; ls
+
+== corrupt
+# src readchk, nextcmd: damaged chkfiles
+-- a
+x
+-- a-
+-- a+
+&R
+&D
+-- b
+x
+-- b-
+-- b+
+&R
+&H x
+a0
+one
+.
+&D
+&H y
+q2
+&D
+-- c
+x
+-- c-
+-- c+
+-- d
+x
+-- d-
+-- d+
+&R
+&H x
+&X
+a0
+one
+.
+&D
+&H y
+c1 1
+zwei
+.
+&D
+&H z
+&D
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+step: chkin -c x a
+step: chkin -c x b
+step: chkin -c x d
+step: cat d+ d
+
+== no-temp
+# src doit: no file in /tmp
+-- a
+x
+-- a-
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+&C first
+a0
+one
+two
+three
+four
+.
+&D
+&H hugo at Wed Jan 13 11:23:45 1988
+&C second
+d2
+a3
+three and a half
+&.
+.
+c1
+ONE
+.
+&D
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+machine: space /tmp 0 0
+step: chkin -c x a
+
+== full
+# src ioerror, copyfile: the file system is full
+-- a
+x
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+machine: space . 2
+host: i=0; while [ $i -lt 400 ]; do echo line $i; i=`expr $i + 1`; done > big
+step: chkin -c x big
+host: ls big+; rm -f big big+
+
+== no-diff
+# src delta: diff fails
+-- a
+x
+-- a-
+-- a+
+&R
+&H hugo at Tue Jan 12 11:23:45 1988
+&C first
+a0
+one
+two
+three
+four
+.
+&D
+&H hugo at Wed Jan 13 11:23:45 1988
+&C second
+d2
+a3
+three and a half
+&.
+.
+c1
+ONE
+.
+&D
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+step: rm /bin/diff
+step: chkin -c x a
+step: cat a+
+
+== interrupt
+# src onintr: the interrupt at the comments: the files it made go
+-- a
+x
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+machine: console tty
+step: chkin a
+operator: at '> ' type '\177'
+host: ls
+
+== long-line
+# src newfile: a line of 511 characters and more is cut into lines
+-- case
+machine: time 605545021
+machine: user 0 0
+machine: pids
+host: python3 -c "open('a','w').write('a'*510+'\n'+'b'*511+'\n'+'c'*1200+'\n')"
+step: chkin -c x a
+host: cksum a+

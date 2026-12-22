@@ -1,0 +1,177 @@
+# The cases of the corpus of bdiff (compare/bdiff/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/common/cmd/sccs/src/bdiff.c and lib/. The messages go to stderr; the exit status is compared.
+
+== diff
+# man: the output of diff
+-- a
+one
+two
+-- case
+host: printf "one\nTWO\nthree\n" > b
+step: /usr/bin/bdiff a b
+expect: output contains '> TWO'
+
+== same
+# man: equal files: no output
+-- a
+one
+two
+-- case
+host: cp a b
+step: /usr/bin/bdiff a b
+expect: output is ''
+
+== segment
+# man: n the segment size
+-- a
+one
+two
+-- case
+host: seq 1 50 > a; seq 1 50 | sed s/7/X/ > b
+step: /usr/bin/bdiff a b 10
+expect: output contains 'X'
+
+== silent
+# man: -s no diagnostics
+-- a
+one
+two
+-- case
+step: /usr/bin/bdiff a nosuch -s
+
+== arg-count
+# src: one argument
+-- a
+one
+two
+-- case
+step: /usr/bin/bdiff a
+expect: output contains '(bd1)'
+
+== both-stdin
+# src: both files -
+-- a
+one
+two
+-- case
+step: /usr/bin/bdiff - -
+expect: output contains '(bd2)'
+
+== limit
+# src: a non-numeric limit
+-- a
+one
+two
+-- case
+host: cp a b
+step: /usr/bin/bdiff a b x
+expect: output contains '(bd4)'
+
+== stdin
+# man: - is the standard input
+-- a
+one
+two
+-- case
+host: printf "one\nthree\n" > b
+step: /usr/bin/bdiff - b
+stdin: a
+expect: output contains '< two'
+
+== old-prefix
+# src addgen: the old file is the start of the new one: "nan,n" without diff
+-- a
+one
+two
+-- b
+one
+two
+three
+four
+-- case
+step: /usr/bin/bdiff a b
+expect: output is '2a3,4\n> three\n> four\n'
+
+== new-prefix
+# src delgen: the new file is the start of the old one
+-- a
+one
+two
+three
+-- b
+one
+-- case
+step: /usr/bin/bdiff a b
+expect: output is '2,3d1\n< two\n< three\n'
+
+== segment-rest
+# src main: behind a segment one of the files has lines left
+-- a
+x
+b
+c
+-- b
+y
+b
+c
+d
+e
+-- case
+step: /usr/bin/bdiff a b 3
+step: /usr/bin/bdiff b a 3
+
+== segment-equal
+# src main: both end with a segment
+-- a
+x
+b
+-- b
+y
+b
+-- case
+step: /usr/bin/bdiff a b 2 -s
+
+== no-diff
+# src main: no diff in PATH
+-- a
+x
+-- b
+y
+-- case
+machine: pids
+step: /usr/bin/bdiff a b
+env: PATH=/none
+
+== diff-fails
+# src main: diff ends with another status than 0 and 1 (a diff of the case)
+-- a
+x
+-- b
+y
+-- case
+machine: pids
+host: printf '\043!/bin/sh\nexit 7\n' > diff; chmod 755 diff
+step: /usr/bin/bdiff a b
+env: PATH=.:/bin:/usr/bin
+
+== no-temp
+# src maket: /tmp is full
+-- a
+x
+-- b
+y
+-- case
+machine: space /tmp 0 0
+machine: pids
+step: /usr/bin/bdiff a b
+
+== interrupt
+# sccs setsig, clean_up: the interrupt while it waits for the standard input: the files in /tmp go
+-- b
+y
+-- case
+machine: pids
+step: /usr/bin/bdiff - b
+signal: INT after 1

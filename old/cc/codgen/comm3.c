@@ -1,0 +1,11 @@
+/*
+ * comm3.c - errors, the tree pool, tree walks, small helpers, memory
+ */
+#include "mfile3"
+
+extern char *sbrk();
+extern NODE node[], *lastfree;	/* mfile3 (cparse: common) */
+static char sccsid[] = "@[$]comm3.c\t2.1  11/15/82 12:48:27 Copr. 1981 87wega3.2.";
+char unused6[16] = { 0 };
+char ftitle[16] = { 0 };
+#include "../mip/common.2.5"

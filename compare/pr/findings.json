@@ -1,0 +1,276 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/bin/pr",
+ "functions": {
+  "f0000": {
+   "file": "crt0",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "fixtty": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0042",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01bc"
+   ]
+  },
+  "GETDATE": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x00aa",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0562"
+   ]
+  },
+  "ffiler": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x00fe",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0d5c"
+   ]
+  },
+  "main": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x011a",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "findopt": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x01bc",
+   "size_orig": 866,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x011a"
+   ]
+  },
+  "intopt": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x051e",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "print": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0562",
+   "size_orig": 398,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x011a"
+   ]
+  },
+  "putpage": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x06f0",
+   "size_orig": 402,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0562"
+   ]
+  },
+  "nexbuf": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0882",
+   "size_orig": 318,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0562"
+   ]
+  },
+  "balance": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x09c0",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0882"
+   ]
+  },
+  "get": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0a54",
+   "size_orig": 322,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0562",
+    "0x06f0"
+   ]
+  },
+  "put": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0b96",
+   "size_orig": 244,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x06f0"
+   ]
+  },
+  "putspace": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0c8a",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0562",
+    "0x06f0",
+    "0x0b96"
+   ]
+  },
+  "atoix": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0d2a",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01bc"
+   ]
+  },
+  "mustopen": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0d5c",
+   "size_orig": 316,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x011a",
+    "0x0562"
+   ]
+  },
+  "getspace": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0e98",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01bc",
+    "0x0d5c"
+   ]
+  },
+  "die": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0eb8",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x011a",
+    "0x01bc",
+    "0x0882",
+    "0x0e98"
+   ]
+  },
+  "onintr": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0f04",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "errprint": {
+   "file": "src/common/cmd/pr.c",
+   "orig": "0x0f12",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x011a",
+    "0x0eb8"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1063,
+  "of": 1230,
+  "functions": {
+   "fixtty": {
+    "reached": "22/31"
+   },
+   "main": {
+    "reached": "49/53"
+   },
+   "findopt": {
+    "reached": "245/265"
+   },
+   "print": {
+    "reached": "83/123"
+   },
+   "putpage": {
+    "reached": "124/127"
+   },
+   "nexbuf": {
+    "reached": "91/100"
+   },
+   "get": {
+    "reached": "98/107"
+   },
+   "put": {
+    "reached": "60/72"
+   },
+   "putspace": {
+    "reached": "45/47"
+   },
+   "mustopen": {
+    "reached": "82/103"
+   },
+   "getspace": {
+    "reached": "10/12"
+   },
+   "die": {
+    "reached": "17/24"
+   },
+   "onintr": {
+    "reached": "0/5"
+   },
+   "errprint": {
+    "reached": "8/32"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

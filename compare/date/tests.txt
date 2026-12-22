@@ -1,0 +1,50 @@
+# The cases of the corpus of date (compare/date/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/date.c.
+
+== machine base default
+# the machine of every case of this file
+-- case
+machine: time 605545021
+
+== plain
+-- case
+step: date
+
+== u
+-- case
+step: date -u
+
+== u-format
+-- case
+step: date -u +%H
+
+== usage
+-- case
+step: date -x
+
+== fmt-all
+-- case
+step: date "+%m %d %y %D %H %M %S %T %j %w %a %h %r %n %t %%"
+
+== fmt-bad
+-- case
+step: date +%q
+
+== fmt-text
+-- case
+step: date "+today is %a"
+
+== set
+-- case
+step: date 0101120083
+
+== set-bad
+-- case
+step: date 1301120083
+
+== set-short
+-- case
+step: date 01
+
+== set-p
+-- case
+step: date 01011200p

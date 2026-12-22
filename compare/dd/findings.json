@@ -1,0 +1,213 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1j; libc-v13 (libc-v10 with open 0_1)",
+ "binary": "/bin/dd",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "dd.c",
+   "orig": "0x0042",
+   "size_orig": 1092,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "files=, chkres() behind open and creat, ioctl(ibf, 0x6300, files)",
+     "verdict": "wega",
+     "reason": "files on tape, the state of a device; another text of the message on zero counts"
+    }
+   ],
+   "note": "WEGA: files= (ioctl(ibf, 0x6300, files) before skip), chkres after the open/creat messages, the zero count message."
+  },
+  "flsh": {
+   "file": "dd.c",
+   "orig": "0x0486",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "match": {
+   "file": "dd.c",
+   "orig": "0x04d6",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "exact with the popt of v1r without OLD_D20 (2026-11-24): the loop keeps its test on top.",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT",
+    "S-COMP-SWITCH",
+    "S-COMP-VERSION"
+   ]
+  },
+  "number": {
+   "file": "dd.c",
+   "orig": "0x0518",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cnull": {
+   "file": "dd.c",
+   "orig": "0x059a",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "null": {
+   "file": "dd.c",
+   "orig": "0x05dc",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ascii": {
+   "file": "dd.c",
+   "orig": "0x0606",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ebcdic": {
+   "file": "dd.c",
+   "orig": "0x066e",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "ibm": {
+   "file": "dd.c",
+   "orig": "0x0704",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "term": {
+   "file": "dd.c",
+   "orig": "0x079a",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0486"
+   ]
+  },
+  "stats": {
+   "file": "dd.c",
+   "orig": "0x07ac",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x079a"
+   ]
+  },
+  "chkres": {
+   "file": "dd.c",
+   "orig": "0x07ec",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "name guessed; written from the code: stat of the file that failed, perror(ddname) and exit(1) when stat fails, the reserv(1) message for a character device with mode 0. ddname[] = \"dd\" is a global behind number (the data in front of the strings, as the original), not a literal.",
+   "symptoms": [
+    "S-DATA-STRINGS"
+   ],
+   "deviations": [
+    {
+     "base": "(nothing)",
+     "ours": "the function and ddname[]",
+     "verdict": "wega",
+     "reason": "new function, no base; that \"dd\" is an array and no literal follows from the place in the data"
+    }
+   ]
+  }
+ },
+ "note": "libc-v10.a: the open stub differs (ld r2,r5 in ours at 0x1778), not looked into. The \"not enough memory\" test of System III is gone from the code (pointer < 0 is never true), its string stays.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 545,
+  "of": 676,
+  "functions": {
+   "main": {
+    "reached": "322/360"
+   },
+   "flsh": {
+    "reached": "21/25"
+   },
+   "number": {
+    "reached": "42/48"
+   },
+   "ascii": {
+    "reached": "30/36"
+   },
+   "ebcdic": {
+    "reached": "19/49"
+   },
+   "ibm": {
+    "reached": "19/49"
+   },
+   "term": {
+    "reached": "5/7"
+   },
+   "stats": {
+    "reached": "13/17"
+   },
+   "chkres": {
+    "reached": "11/22"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

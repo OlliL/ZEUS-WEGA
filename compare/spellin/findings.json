@@ -1,0 +1,64 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/spellin",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "prime": {
+   "file": "spell.h",
+   "orig": "0x0042",
+   "size_orig": 188,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00fe"
+   ],
+   "note": "prime() of spell.h (fopen \"ri\", the hash table)"
+  },
+  "main": {
+   "file": "spellin.c",
+   "orig": "0x00fe",
+   "size_orig": 242,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III spellin.c without notusedVER, the WEGA sccsid; the messages by fprintf(stderr, \"...\") (System III: fwrite of the char arrays errmsg1, errmsg2); ccv0, oldv7, libc-v1"
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 125,
+  "of": 130,
+  "functions": {
+   "main": {
+    "reached": "72/77"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

@@ -1,0 +1,31 @@
+exec: child 127, 5
+word 1234 errno 0
+signal: child 127, 16
+written 5678 errno 0
+outside -1 errno 5
+no request -1 errno 5
+registers at 9d8, errno 0
+write pc errno 0
+write uid errno 5
+step: child 127, 5
+step: child 127, 5
+step: child 127, 5
+word 5678
+exit: child 0, 3
+gone errno 3
+exec: child 127, 5
+USR1: child 127, 16
+handler 16
+USR1 again: child 127, 16
+without it 0
+USR2, ignored: child 127, 17
+TERM: child 127, 15
+end: child 15, 0
+exec: child 127, 5
+running errno 3
+USR1: child 127, 16
+pause over
+its child: 17
+its child has ended: child 0, 0
+exec: child 127, 5
+killed: child 5, 0

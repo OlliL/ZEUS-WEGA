@@ -1,0 +1,13 @@
+# 1.5 is the version on WEGA 3.1
+
+VERIFY_VERSION = 1.5
+PREFIX = /
+
+all:
+	cd $(VERIFY_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $@
+
+clean:
+	cd $(VERIFY_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $@
+
+install:
+	cd $(VERIFY_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)

@@ -1,0 +1,263 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p",
+ "binary": "/usr/lib/ex2.13recover",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "exrecover.c",
+   "orig": "0x0042",
+   "size_orig": 458,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "eq(argv[1], \"-r\") of ex.h: the shipped cc takes the string constant in the && for 0 (a vi -r that lists nothing), so the shipped build has strcmp alone."
+  },
+  "error": {
+   "file": "exrecover.c",
+   "orig": "0x020c",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0502",
+    "0x09c2",
+    "0x0ab6"
+   ]
+  },
+  "listfiles": {
+   "file": "exrecover.c",
+   "orig": "0x024e",
+   "size_orig": 380,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "enter": {
+   "file": "exrecover.c",
+   "orig": "0x03ca",
+   "size_orig": 232,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x024e"
+   ]
+  },
+  "qucmp": {
+   "file": "exrecover.c",
+   "orig": "0x04b2",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "findtmp": {
+   "file": "exrecover.c",
+   "orig": "0x0502",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "searchdir": {
+   "file": "exrecover.c",
+   "orig": "0x0574",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0502"
+   ]
+  },
+  "yeah": {
+   "file": "exrecover.c",
+   "orig": "0x0648",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0574"
+   ]
+  },
+  "preserve": {
+   "file": "exrecover.c",
+   "orig": "0x06c4",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "scrapbad": {
+   "file": "exrecover.c",
+   "orig": "0x06c6",
+   "size_orig": 442,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "putfile": {
+   "file": "exrecover.c",
+   "orig": "0x0880",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "wrerror": {
+   "file": "exrecover.c",
+   "orig": "0x0946",
+   "size_orig": 4,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0880"
+   ]
+  },
+  "clrstats": {
+   "file": "exrecover.c",
+   "orig": "0x094a",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0880"
+   ]
+  },
+  "getline": {
+   "file": "exrecover.c",
+   "orig": "0x0960",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0880"
+   ]
+  },
+  "getblock": {
+   "file": "exrecover.c",
+   "orig": "0x09c2",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0960"
+   ]
+  },
+  "blkio": {
+   "file": "exrecover.c",
+   "orig": "0x0a74",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09c2"
+   ]
+  },
+  "syserror": {
+   "file": "exrecover.c",
+   "orig": "0x0ab6",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0946",
+    "0x0a74"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 677,
+  "of": 902,
+  "functions": {
+   "main": {
+    "reached": "125/136"
+   },
+   "error": {
+    "reached": "18/20"
+   },
+   "listfiles": {
+    "reached": "102/108"
+   },
+   "enter": {
+    "reached": "41/75"
+   },
+   "qucmp": {
+    "reached": "23/25"
+   },
+   "preserve": {
+    "reached": "0/1"
+   },
+   "scrapbad": {
+    "reached": "71/127"
+   },
+   "putfile": {
+    "reached": "49/65"
+   },
+   "wrerror": {
+    "reached": "0/2"
+   },
+   "getline": {
+    "reached": "27/34"
+   },
+   "getblock": {
+    "reached": "40/54"
+   },
+   "blkio": {
+    "reached": "20/21"
+   },
+   "syserror": {
+    "reached": "0/19"
+   },
+   "printf": {
+    "reached": "0/22"
+   },
+   "fprintf": {
+    "reached": "21/23"
+   },
+   "sprintf": {
+    "reached": "0/30"
+   }
+  },
+  "reason": "scrapbad (a buffer whose line pointers point beyond its end: a damaged temporary file), the write and system errors, the debug printf of exrecover; preserve is a stub."
+ }
+}

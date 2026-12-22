@@ -1,0 +1,13 @@
+# what the build of the old tool chain makes (../src/Makefile: stage1, lib, stage2 by old/Makefile)
+**/build/*/*
+!**/build/*/.keep
+crt0.s
+scrt0.s
+/cas/old/*
+!/cas/old/.keep
+/sld/sldo
+/lib/*.a
+/lib/*.d/
+/lib/oldslibc/tmp/*
+!/lib/oldslibc/tmp/.keep
+/lib/oldslibc/errlst/0_2.s

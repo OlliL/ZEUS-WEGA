@@ -1,0 +1,83 @@
+# The cases of the corpus of chroot (compare/chroot/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/wega/man/manM/chroot.M, src = src/common/cmd/chroot.c.
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== root
+# man: chroot newroot command: the command runs with newroot as its root, in its root directory
+-- r/f
+in the root
+-- case
+machine: user 0 0
+host: mkdir r/bin ; cp $WEGA_ROOT/bin/ls $WEGA_ROOT/bin/pwd $WEGA_ROOT/bin/cat r/bin
+step: chroot r /bin/ls /
+step: chroot r /bin/pwd
+step: chroot r /bin/cat /f
+step: chroot r /bin/cat ../../f
+expect: exit 0
+expect: output is 'in the root\n'
+
+== command-not-found
+# src: execv fails: "COMMAND: not found" (the name is looked up in the new root), exit 1
+-- r/bin/y
+-- case
+machine: user 0 0
+step: chroot r /bin/x
+expect: exit 1
+expect: output contains '/bin/x: not found'
+
+== root-is-a-file
+# src: perror(argv[1]): Not a directory
+-- f
+-- case
+machine: user 0 0
+step: chroot f /bin/ls
+expect: exit 1
+expect: output contains 'f: '
+
+== of-the-tree
+# src: a directory of the tree as the new root: its names without it
+-- case
+machine: user 0 0
+step: chroot /usr/lib /acct/accton
+step: chroot /etc /wall
+
+== not-root
+# man: only the super-user: another user gets the message of perror (Not owner), exit 1
+-- r/bin/x
+-- case
+machine: user 100 10
+step: chroot r /bin/x
+expect: exit 1
+expect: output contains 'r: '
+
+== args
+# src: the arguments behind the command are passed on (argv[argc] = 0)
+-- case
+machine: user 0 0
+step: chroot / /bin/echo a b c
+expect: exit 0
+expect: output is 'a b c\n'
+
+# ---- the messages and exit statuses (source) ----------------------------------------------------------------------
+
+== usage-none
+# src: fewer than 2 arguments: "usage: chroot rootdir command arg ..." on stdout, exit 1
+-- case
+step: chroot
+expect: exit 1
+expect: output is 'usage: chroot rootdir command arg ...\n'
+
+== usage-one
+-- case
+step: chroot /
+expect: exit 1
+expect: output is 'usage: chroot rootdir command arg ...\n'
+
+== missing-root
+# src: perror(argv[1]) when chroot fails (a new root that does not exist)
+-- case
+machine: user 0 0
+step: chroot nothere /bin/x
+expect: exit 1
+expect: output contains 'nothere: '

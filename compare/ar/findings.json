@@ -1,0 +1,258 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccvm",
+ "binary": "/bin/ar",
+ "functions": {
+  "main": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the name of the program for the messages (av0 = trim(argv[0])); the temporary names as strings"
+    }
+   ]
+  },
+  "rcmd": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "xcmd": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "mcmd": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "qcmd": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "init": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "getaf": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "getqf": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "usage": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "noar": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "notfound": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "cleanup": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "install": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "movefil": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a member name has 13 characters at most, the 14th is 0"
+    }
+   ]
+  },
+  "bamatch": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "phserr": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  },
+  "longt": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "%ld in place of %D"
+    }
+   ]
+  },
+  "(ar.c)": {
+   "file": "ar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages name the program by argv[0] (av0)"
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 962,
+  "of": 1149,
+  "functions": {
+   "main": {
+    "reached": "119/130"
+   },
+   "rcmd": {
+    "reached": "46/52"
+   },
+   "dcmd": {
+    "reached": "26/27"
+   },
+   "xcmd": {
+    "reached": "50/52"
+   },
+   "pcmd": {
+    "reached": "29/30"
+   },
+   "mcmd": {
+    "reached": "6/50"
+   },
+   "tcmd": {
+    "reached": "28/29"
+   },
+   "init": {
+    "reached": "24/31"
+   },
+   "getqf": {
+    "reached": "50/59"
+   },
+   "usage": {
+    "reached": "7/8"
+   },
+   "noar": {
+    "reached": "7/8"
+   },
+   "sigdone": {
+    "reached": "2/3"
+   },
+   "done": {
+    "reached": "12/18"
+   },
+   "install": {
+    "reached": "65/104"
+   },
+   "stats": {
+    "reached": "17/21"
+   },
+   "copyfil": {
+    "reached": "56/60"
+   },
+   "getdir": {
+    "reached": "24/28"
+   },
+   "bamatch": {
+    "reached": "11/44"
+   },
+   "phserr": {
+    "reached": "0/6"
+   },
+   "trim": {
+    "reached": "27/28"
+   },
+   "wrerr": {
+    "reached": "0/5"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

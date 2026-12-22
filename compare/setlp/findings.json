@@ -1,0 +1,79 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/etc/setlp",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "setlp.c",
+   "orig": "0x0042",
+   "size_orig": 404,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "The SETLPR/SHOWLPR of sgtty.h; `case '?': default:` (no match calls usage too)."
+  },
+  "usage": {
+   "file": "setlp.c",
+   "orig": "0x01d6",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "number": {
+   "file": "setlp.c",
+   "orig": "0x01ec",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "`'0' <= *p` gives the int compare of the original (`*p >= '0'` gives cpb).",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 147,
+  "of": 157,
+  "functions": {
+   "main": {
+    "reached": "108/117"
+   },
+   "usage": {
+    "reached": "5/6"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

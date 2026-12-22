@@ -1,0 +1,83 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "cc",
+ "binary": "/bin/uusend",
+ "functions": {
+  "start": {
+   "file": "crt0",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "uusend.c",
+   "orig": "0x002a",
+   "size_orig": 1278,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "2.11BSD uusend main (RECOVER) with the changes of WEGA: the usage with -fname, a directory as source refused (exit 6), uux without -gn -z, the default directory test appends to dnbuf, makedir and chmod 0777 apart; count initialised in its declaration.",
+   "symptoms": [
+    "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-r, whole directories"
+    }
+   ]
+  },
+  "index": {
+   "file": "uusend.c",
+   "orig": "0x0528",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getfname": {
+   "file": "uusend.c",
+   "orig": "0x0550",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "makedir": {
+   "file": "uusend.c",
+   "orig": "0x057a",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the default case first in the switch, a return behind exit(1) in the child; no mode argument (main calls chmod).",
+   "symptoms": [
+    "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 433,
+  "of": 447,
+  "functions": {
+   "main": {
+    "reached": "368/374"
+   },
+   "makedir": {
+    "reached": "28/36"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

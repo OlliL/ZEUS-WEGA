@@ -1,0 +1,976 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "/bin/ccv1",
+ "binary": "/bin/sh",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0"
+  },
+  "options": {
+   "status": "exact",
+   "file": "args.c",
+   "orig": "0x0042",
+   "size_orig": 446,
+   "note": "WEGA: loginsh = -1 when argv[0] starts with \"-\", else 0.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the - in front of the name of a login shell"
+    }
+   ]
+  },
+  "setargs": {
+   "status": "exact",
+   "file": "args.c",
+   "orig": "0x0200",
+   "size_orig": 72
+  },
+  "freeargs": {
+   "status": "exact",
+   "file": "args.c",
+   "orig": "0x0248",
+   "size_orig": 68
+  },
+  "clearup": {
+   "status": "exact",
+   "file": "args.c",
+   "orig": "0x028c",
+   "size_orig": 24
+  },
+  "useargs": {
+   "status": "exact",
+   "file": "args.c",
+   "orig": "0x02a4",
+   "size_orig": 44
+  },
+  "copyargs": {
+   "status": "exact",
+   "file": "args.c",
+   "orig": "0x02d0",
+   "size_orig": 94,
+   "note": "WEGA: not LOCAL, after useargs (execscr calls it).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not local"
+    }
+   ]
+  },
+  "malloc": {
+   "status": "exact",
+   "file": "blok.c",
+   "orig": "0x032e",
+   "size_orig": 126
+  },
+  "addblok": {
+   "status": "exact",
+   "file": "blok.c",
+   "orig": "0x03ac",
+   "size_orig": 170
+  },
+  "free": {
+   "status": "exact",
+   "file": "blok.c",
+   "orig": "0x0456",
+   "size_orig": 32
+  },
+  "builtin": {
+   "status": "exact",
+   "file": "builtin.c",
+   "orig": "0x0476",
+   "size_orig": 50
+  },
+  "bfailed": {
+   "status": "exact",
+   "file": "builtin.c",
+   "orig": "0x04a8",
+   "size_orig": 62
+  },
+  "makefork": {
+   "status": "exact",
+   "file": "cmd.c",
+   "orig": "0x04e6",
+   "size_orig": 110
+  },
+  "cmd": {
+   "status": "exact",
+   "file": "cmd.c",
+   "orig": "0x0554",
+   "size_orig": 1558
+  },
+  "exitset": {
+   "status": "exact",
+   "file": "error.c",
+   "orig": "0x0b6a",
+   "size_orig": 14
+  },
+  "sigchk": {
+   "status": "exact",
+   "file": "error.c",
+   "orig": "0x0b78",
+   "size_orig": 16
+  },
+  "failed": {
+   "status": "exact",
+   "file": "error.c",
+   "orig": "0x0b88",
+   "size_orig": 50
+  },
+  "error": {
+   "status": "exact",
+   "file": "error.c",
+   "orig": "0x0bba",
+   "size_orig": 14
+  },
+  "exitsh": {
+   "status": "exact",
+   "file": "error.c",
+   "orig": "0x0bc8",
+   "size_orig": 54,
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
+  },
+  "done": {
+   "status": "exact",
+   "file": "error.c",
+   "orig": "0x0bfe",
+   "size_orig": 46
+  },
+  "rmtemp": {
+   "status": "exact",
+   "file": "error.c",
+   "orig": "0x0c2c",
+   "size_orig": 44
+  },
+  "expand": {
+   "status": "exact",
+   "file": "expand.c",
+   "orig": "0x0c58",
+   "size_orig": 520
+  },
+  "gmatch": {
+   "status": "exact",
+   "file": "expand.c",
+   "orig": "0x0e60",
+   "size_orig": 448
+  },
+  "makearg": {
+   "status": "exact",
+   "file": "expand.c",
+   "orig": "0x1020",
+   "size_orig": 26
+  },
+  "chgquot": {
+   "status": "exact",
+   "file": "expand.c",
+   "orig": "0x103a",
+   "size_orig": 94
+  },
+  "fault": {
+   "status": "exact",
+   "file": "fault.c",
+   "orig": "0x1098",
+   "size_orig": 122
+  },
+  "stdsigs": {
+   "status": "exact",
+   "file": "fault.c",
+   "orig": "0x1112",
+   "size_orig": 24
+  },
+  "ignsig": {
+   "status": "exact",
+   "file": "fault.c",
+   "orig": "0x112a",
+   "size_orig": 68
+  },
+  "getsig": {
+   "status": "exact",
+   "file": "fault.c",
+   "orig": "0x116e",
+   "size_orig": 44
+  },
+  "oldsigs": {
+   "status": "exact",
+   "file": "fault.c",
+   "orig": "0x119a",
+   "size_orig": 60
+  },
+  "clrsig": {
+   "status": "exact",
+   "file": "fault.c",
+   "orig": "0x11d6",
+   "size_orig": 80
+  },
+  "chktrap": {
+   "status": "exact",
+   "file": "fault.c",
+   "orig": "0x1226",
+   "size_orig": 84
+  },
+  "initf": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x127a",
+   "size_orig": 72
+  },
+  "estabf": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x12c2",
+   "size_orig": 66
+  },
+  "push": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x1304",
+   "size_orig": 38
+  },
+  "pop": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x132a",
+   "size_orig": 52
+  },
+  "chkpipe": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x135e",
+   "size_orig": 46
+  },
+  "chkopen": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x138c",
+   "size_orig": 48
+  },
+  "rename": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x13bc",
+   "size_orig": 88
+  },
+  "create": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x1414",
+   "size_orig": 48
+  },
+  "tmpfil": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x1444",
+   "size_orig": 36
+  },
+  "copy": {
+   "status": "exact",
+   "file": "io.c",
+   "orig": "0x1468",
+   "size_orig": 1520,
+   "note": "The range includes the statics of macro.c (copyto, skipto, getch: no symbols; strictcmp compares the range against copy alone, bincmp shows it equal). getch in the System III form (popt OLD_D20: the return block in front of the exit moves).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "macro": {
+   "status": "exact",
+   "file": "macro.c",
+   "orig": "0x1a58",
+   "size_orig": 392
+  },
+  "subst": {
+   "status": "exact",
+   "file": "macro.c",
+   "orig": "0x1be0",
+   "size_orig": 160
+  },
+  "main": {
+   "status": "exact",
+   "file": "main.c",
+   "orig": "0x1c80",
+   "size_orig": 932,
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
+  },
+  "chkpr": {
+   "status": "exact",
+   "file": "main.c",
+   "orig": "0x2024",
+   "size_orig": 38
+  },
+  "settmp": {
+   "status": "exact",
+   "file": "main.c",
+   "orig": "0x204a",
+   "size_orig": 40
+  },
+  "Ldup": {
+   "status": "exact",
+   "file": "main.c",
+   "orig": "0x2072",
+   "size_orig": 60
+  },
+  "syslook": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x20ae",
+   "size_orig": 70
+  },
+  "setlist": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x20f4",
+   "size_orig": 74
+  },
+  "setname": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x213e",
+   "size_orig": 280
+  },
+  "replace": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x2256",
+   "size_orig": 32
+  },
+  "dfault": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x2276",
+   "size_orig": 20
+  },
+  "assign": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x228a",
+   "size_orig": 44,
+   "note": "System III source unchanged; exact by codgen OLD_D3B of v1 (old/OLDCC.md D3): behind the test the copy of n in r2 goes back, the then part reloads n from r7 (ld r2,r7; ld r7,4(r2)) as the original.",
+   "symptoms": [
+    "S-REG-RELOAD",
+    "S-IF-LAYOUT",
+    "S-COMP-SWITCH"
+   ]
+  },
+  "readvar": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x22b6",
+   "size_orig": 496
+  },
+  "assnum": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x24a6",
+   "size_orig": 26
+  },
+  "make": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x24c0",
+   "size_orig": 58
+  },
+  "lookup": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x24fa",
+   "size_orig": 206
+  },
+  "namscan": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x25c8",
+   "size_orig": 62
+  },
+  "printnam": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x2606",
+   "size_orig": 132
+  },
+  "exname": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x268a",
+   "size_orig": 60
+  },
+  "printflg": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x26c6",
+   "size_orig": 74
+  },
+  "getenv": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x2710",
+   "size_orig": 56
+  },
+  "countnam": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x2748",
+   "size_orig": 12
+  },
+  "pushnam": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x2754",
+   "size_orig": 28
+  },
+  "setenv": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x2770",
+   "size_orig": 60
+  },
+  "unsetnam": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x27ac",
+   "size_orig": 28,
+   "note": "WEGA: the builtin unset (guessed names unsetnam, rmnode, rplnode, parent, anc, side): the name leaves the binary tree of names; the first three levels of the tree may not be removed (\"Node may not be removed\").",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "rmnode": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x27c8",
+   "size_orig": 208,
+   "note": "WEGA (see unsetnam).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "rplnode": {
+   "status": "exact",
+   "file": "name.c",
+   "orig": "0x2898",
+   "size_orig": 254,
+   "note": "WEGA (see unsetnam): the in-order predecessor is copied into the removed node with strcpy over its strings (a longer name or value overwrites memory: a bug of the original, kept).",
+   "symptoms": [
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "newline": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x2996",
+   "size_orig": 6
+  },
+  "blank": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x299c",
+   "size_orig": 8
+  },
+  "prp": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x29a4",
+   "size_orig": 32
+  },
+  "prs": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x29c4",
+   "size_orig": 44
+  },
+  "prc": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x29f0",
+   "size_orig": 26
+  },
+  "prt": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x2a0a",
+   "size_orig": 130
+  },
+  "prn": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x2a8c",
+   "size_orig": 18
+  },
+  "itos": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x2a9e",
+   "size_orig": 94
+  },
+  "stoi": {
+   "status": "exact",
+   "file": "print.c",
+   "orig": "0x2afc",
+   "size_orig": 122
+  },
+  "monitor": {
+   "status": "exact",
+   "file": "profile.c",
+   "orig": "0x2b76",
+   "size_orig": 252
+  },
+  "initio": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x2c72",
+   "size_orig": 288
+  },
+  "simple": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x2d92",
+   "size_orig": 48
+  },
+  "getpath": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x2dc2",
+   "size_orig": 94
+  },
+  "pathopen": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x2e20",
+   "size_orig": 54
+  },
+  "catpath": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x2e56",
+   "size_orig": 102
+  },
+  "execa": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x2ebc",
+   "size_orig": 84
+  },
+  "execscr": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x2f10",
+   "size_orig": 674,
+   "note": "WEGA (guessed name): on ENOEXEC the shell of the first line runs the script (#!/path, #!sh, #!csh; # alone csh, no # sh); a non-ASCII byte or another #! is an error. For #!/path the path is copied through the pointer shell, which is not set on that path (an uninitialised local: a bug of the original, kept).",
+   "symptoms": [
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "postclr": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x31b2",
+   "size_orig": 38
+  },
+  "post": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x31d8",
+   "size_orig": 54
+  },
+  "await": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x320e",
+   "size_orig": 384,
+   "note": "service.c is built by ccvm (the stale sfldc of OLD_D1S): the frame words of await, mactrim, scan and gsort come from the symbol entries made before them. The file includes <sgtty.h> (17 entries, unused) and declares prp and prn (both first called in await) after defs.h: a guess; measured equivalent: any two of blank, prn, prp, wait declared there, with 17 further entries in front of the first function (or 54, the period of 1 KB).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-COMP-SWITCH",
+    "S-COMP-VERSION"
+   ]
+  },
+  "trim": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x338e",
+   "size_orig": 78
+  },
+  "mactrim": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x33dc",
+   "size_orig": 30
+  },
+  "scan": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x33fa",
+   "size_orig": 290
+  },
+  "getarg": {
+   "status": "exact",
+   "file": "service.c",
+   "orig": "0x351c",
+   "size_orig": 212
+  },
+  "setbrk": {
+   "status": "exact",
+   "file": "setbrk.c",
+   "orig": "0x35f0",
+   "size_orig": 34
+  },
+  "getstak": {
+   "status": "exact",
+   "file": "stak.c",
+   "orig": "0x3612",
+   "size_orig": 38
+  },
+  "locstak": {
+   "status": "exact",
+   "file": "stak.c",
+   "orig": "0x3638",
+   "size_orig": 52
+  },
+  "savstak": {
+   "status": "exact",
+   "file": "stak.c",
+   "orig": "0x366c",
+   "size_orig": 10
+  },
+  "endstak": {
+   "status": "exact",
+   "file": "stak.c",
+   "orig": "0x3676",
+   "size_orig": 34
+  },
+  "tdystak": {
+   "status": "exact",
+   "file": "stak.c",
+   "orig": "0x3698",
+   "size_orig": 70
+  },
+  "stakchk": {
+   "status": "exact",
+   "file": "stak.c",
+   "orig": "0x36de",
+   "size_orig": 24
+  },
+  "cpystak": {
+   "status": "exact",
+   "file": "stak.c",
+   "orig": "0x36f6",
+   "size_orig": 32
+  },
+  "movstr": {
+   "status": "exact",
+   "file": "string.c",
+   "orig": "0x3716",
+   "size_orig": 30
+  },
+  "any": {
+   "status": "exact",
+   "file": "string.c",
+   "orig": "0x3734",
+   "size_orig": 40
+  },
+  "cf": {
+   "status": "exact",
+   "file": "string.c",
+   "orig": "0x375c",
+   "size_orig": 46
+  },
+  "length": {
+   "status": "exact",
+   "file": "string.c",
+   "orig": "0x378a",
+   "size_orig": 36
+  },
+  "word": {
+   "status": "exact",
+   "file": "word.c",
+   "orig": "0x37ae",
+   "size_orig": 768
+  },
+  "nextc": {
+   "status": "exact",
+   "file": "word.c",
+   "orig": "0x3aae",
+   "size_orig": 128
+  },
+  "readc": {
+   "status": "exact",
+   "file": "word.c",
+   "orig": "0x3b2e",
+   "size_orig": 316
+  },
+  "execute": {
+   "status": "exact",
+   "file": "xec.c",
+   "orig": "0x3c6a",
+   "size_orig": 2452,
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "unset; the empty builtin ESC B"
+    }
+   ]
+  },
+  "execexp": {
+   "status": "exact",
+   "file": "xec.c",
+   "orig": "0x45fe",
+   "size_orig": 82
+  },
+  "test": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x4650",
+   "size_orig": 118
+  },
+  "nxtarg": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x46c6",
+   "size_orig": 64
+  },
+  "exp": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x4706",
+   "size_orig": 100
+  },
+  "e1": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x476a",
+   "size_orig": 50
+  },
+  "e2": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x479c",
+   "size_orig": 48
+  },
+  "e3": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x47cc",
+   "size_orig": 1014,
+   "note": "Unused local: INT unused; as the last declaration (owner 2026-11-28): the original has a word between the autos and the temporaries of codgen (traced, OLDCC_LOG 2026-11-28), cause not found. test.c also defines INT spare; behind av (owner 2026-11-28): the original has an unused word there, in front of the signal table of the libc (0xeba against 0xeb8).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-LIB-MEMBER"
+   ],
+   "deviations": [
+    {
+     "base": "(no such local)",
+     "ours": "INT unused;",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-REG-SLOT"
+    }
+   ]
+  },
+  "tio": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x4bc2",
+   "size_orig": 26
+  },
+  "ftype": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x4bdc",
+   "size_orig": 48
+  },
+  "fsizep": {
+   "status": "exact",
+   "file": "test.c",
+   "orig": "0x4c0c",
+   "size_orig": 46
+  },
+  "exfile": {
+   "file": "main.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
+  },
+  "execs": {
+   "file": "service.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a script is run by the shell of its first line (execscr); longret"
+    }
+   ]
+  }
+ },
+ "libc": "libc-v9 (extended for sh 2026-11-26): the libc part equals the original",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 5514,
+  "of": 6110,
+  "functions": {
+   "options": {
+    "reached": "146/148"
+   },
+   "freeargs": {
+    "reached": "11/25"
+   },
+   "useargs": {
+    "reached": "0/15"
+   },
+   "bfailed": {
+    "reached": "16/18"
+   },
+   "makefork": {
+    "reached": "36/38"
+   },
+   "cmd": {
+    "reached": "518/535"
+   },
+   "failed": {
+    "reached": "14/16"
+   },
+   "error": {
+    "reached": "5/7"
+   },
+   "exitsh": {
+    "reached": "15/18"
+   },
+   "done": {
+    "reached": "13/16"
+   },
+   "expand": {
+    "reached": "153/177"
+   },
+   "gmatch": {
+    "reached": "136/169"
+   },
+   "chgquot": {
+    "reached": "25/38"
+   },
+   "fault": {
+    "reached": "32/39"
+   },
+   "ignsig": {
+    "reached": "22/23"
+   },
+   "clrsig": {
+    "reached": "26/28"
+   },
+   "chkpipe": {
+    "reached": "13/15"
+   },
+   "chkopen": {
+    "reached": "16/17"
+   },
+   "create": {
+    "reached": "15/16"
+   },
+   "copy": {
+    "reached": "82/141"
+   },
+   "subst": {
+    "reached": "41/49"
+   },
+   "main": {
+    "reached": "253/283"
+   },
+   "setlist": {
+    "reached": "24/26"
+   },
+   "setname": {
+    "reached": "88/93"
+   },
+   "assign": {
+    "reached": "15/16"
+   },
+   "readvar": {
+    "reached": "140/164"
+   },
+   "lookup": {
+    "reached": "77/78"
+   },
+   "rmnode": {
+    "reached": "63/65"
+   },
+   "prt": {
+    "reached": "0/40"
+   },
+   "stoi": {
+    "reached": "42/43"
+   },
+   "monitor": {
+    "reached": "0/81"
+   },
+   "initio": {
+    "reached": "97/101"
+   },
+   "getpath": {
+    "reached": "28/31"
+   },
+   "execa": {
+    "reached": "25/28"
+   },
+   "execscr": {
+    "reached": "126/208"
+   },
+   "post": {
+    "reached": "18/20"
+   },
+   "await": {
+    "reached": "115/121"
+   },
+   "trim": {
+    "reached": "26/27"
+   },
+   "word": {
+    "reached": "250/252"
+   },
+   "nextc": {
+    "reached": "40/45"
+   },
+   "readc": {
+    "reached": "89/99"
+   },
+   "execute": {
+    "reached": "675/741"
+   },
+   "e3": {
+    "reached": "340/352"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

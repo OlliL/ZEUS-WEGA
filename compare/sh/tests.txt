@@ -1,0 +1,1051 @@
+# The cases of the corpus of sh (compare/sh/corpus.py); the format: host/recon/casefile.py (the default step: sh t.in).
+# Where an expectation comes from: src = src/common/cmd/sh (the file and function named).
+
+== echo
+# xec.c: echo is not a builtin: /bin/echo of the tree; quoting keeps the blanks
+-- case
+step: sh t.in
+expect: output is 'hello world\na  b c  d\n'
+-- t.in
+echo hello   world
+echo "a  b" 'c  d'
+
+== variables
+# name.c, macro.c: assignment, the ${...} forms; ${e?word} ends a script
+-- case
+step: sh t.in
+expect: exit 1
+expect: output is '1 two words 1x def set new new\n-- stderr\nt.in: e: missing\n'
+-- t.in
+a=1 b="two words"
+echo $a "$b" ${a}x ${c-def} ${a+set} ${d=new} $d
+echo ${e?missing}
+
+== unset
+# name.c unsetnam (WEGA): unset removes a name from the tree; an unknown name: "not in environment"
+-- case
+step: sh t.in
+expect: exit 1
+expect: output is '26\n[]\n-- stderr\nt.in: nonesuch: not in environment\n'
+-- t.in
+a=1
+b=2
+c=3
+z=26
+echo $z
+unset z
+echo [$z]
+unset nonesuch
+echo never
+
+== unset-root
+# name.c rmnode (WEGA): a name of the first three levels of the tree may not be removed
+-- case
+step: sh t.in
+expect: exit 1
+expect: output is '-- stderr\nt.in: PATH: Node may not be removed\n'
+-- t.in
+unset PATH
+echo never
+
+== control
+# xec.c: if, while, until, for, case, break, continue
+-- case
+step: sh t.in
+expect: output is 'i=1\ni=3\nn=1\nn=2\nn=0\nabc a\nx12 digit\nzz other\n'
+-- t.in
+for i in 1 2 3 4
+do
+	if test $i = 2
+	then continue
+	elif test $i = 4
+	then break
+	fi
+	echo i=$i
+done
+n=0
+while test $n -lt 2; do n=`expr $n + 1`; echo n=$n; done
+until test $n -eq 0; do n=`expr $n - 1`; done; echo n=$n
+for w in abc x12 zz
+do
+	case $w in
+	a*) echo $w a;;
+	*[0-9]*) echo $w digit;;
+	*) echo $w other;;
+	esac
+done
+
+== test
+# test.c: the builtin test and [
+-- case
+step: sh t.in
+expect: exit 1
+expect: output is 'file\ndir\nand\nempty\nor\n-- stderr\nt.in: test: argument expected\n'
+-- t.in
+test -f t.in && echo file
+[ -d . ] && echo dir
+test 3 -gt 2 -a abc = abc && echo and
+[ ! -z "" ] || echo empty
+test x -o "" && echo or
+[ 1 -eq ]
+echo after
+
+== parameters
+# args.c, macro.c: $# $* $@, shift, set --
+-- case
+step: sh t.in one two three
+expect: output is '3 one three\n2 two three\n2 b c\n<a>\n<b c>\n'
+-- t.in
+echo $# $1 $3
+shift
+echo $# $*
+set -- a "b c"
+echo $# $2
+for x in "$@"; do echo "<$x>"; done
+
+== heredoc
+# io.c, macro.c: here documents with and without substitution
+-- case
+step: sh t.in
+expect: output is 'v is val\nv is $v\n'
+-- t.in
+v=val
+cat <<END
+v is $v
+END
+cat <<'END'
+v is $v
+END
+
+== redirect
+# io.c, xec.c: > >> < 2>&1 and a failing open
+-- case
+step: sh t.in
+expect: output is 'a\nb\ncat: cannot open nofile\nstatus 2\n'
+-- t.in
+echo a > f
+echo b >> f
+cat < f
+cat nofile 2>&1 >/dev/null
+echo status $?
+
+== subst
+# macro.c comsubst: command substitution, quoting
+-- case
+step: sh t.in
+expect: output is 'hi there\nhi\nthere\n$x $x $x\n'
+-- t.in
+x=`echo hi; echo there`
+echo $x
+echo "$x"
+echo '$x' \$x "\$x"
+
+== trap
+# fault.c, xec.c: trap on exit, the list of traps
+-- case
+step: sh t.in
+expect: output is 'body\nbye\n-- stderr\n0: echo bye\n'
+-- t.in
+trap 'echo bye' 0
+trap
+echo body
+
+== exit
+# xec.c SYSEXIT, $? of false and of a subshell
+-- case
+step: sh t.in
+expect: exit 3
+expect: output is '255\n7\n'
+-- t.in
+false
+echo $?
+(exit 7)
+echo $?
+exit 3
+
+== trace
+# args.c options: -x, the trace on stderr
+-- case
+step: sh -x t.in
+expect: output is '1\n-- stderr\na=1\n+ echo 1 \n'
+-- t.in
+a=1
+echo $a
+
+== set-e
+# args.c options: set -e: a failing command ends the shell
+-- case
+step: sh t.in
+expect: exit 255
+expect: output is 'before\n'
+-- t.in
+set -e
+echo before
+false
+echo never
+
+== script-type
+# service.c execscr (WEGA): a script without #! runs in sh, #!sh in sh, #!csh in csh, # alone in csh
+-- case
+host: printf 'echo plain\n' > a ; printf '#!sh\necho sh2\n' > b ; printf '#!csh\nset x = csh2\necho $x\n' > c ; printf '#\nset x = csh3\necho $x\n' > d ; chmod 755 a b c d
+step: sh t.in
+expect: output is 'plain\nsh2\ncsh2\ncsh3\n'
+-- t.in
+./a
+./b
+./c
+./d
+
+== script-path
+# service.c execscr (WEGA): #!/bin/sh, the path copied through the pointer shell (not set: a bug of the original)
+-- case
+host: printf '#!/bin/sh\necho path\n' > p ; chmod 755 p
+step: sh t.in
+expect: output is 'path\nafter\n'
+-- t.in
+./p
+echo after
+
+== script-unknown
+# service.c execscr (WEGA): another #!: bad, failed "Cannot determine type of shell to use."; the original prints
+# "not found" (measured; why: not traced)
+-- case
+host: printf '#!ksh\necho x\n' > e ; chmod 755 e
+step: sh t.in
+expect: output is 'after\n-- stderr\nt.in: ./e: not found\n'
+-- t.in
+./e
+echo after
+
+== cflag
+# main.c: -c command with arguments
+-- case
+step: sh -c 'echo $0 $1 ok; exit 2' x y
+expect: exit 2
+expect: output is 'x y ok\n'
+
+== readonly
+# name.c: readonly and an assignment to it
+-- case
+step: sh t.in
+expect: exit 1
+expect: output is '-- stderr\nt.in: a: is read only\n'
+-- t.in
+a=1
+readonly a
+a=2
+echo never
+
+== syntax
+# cmd.c: a syntax error
+-- case
+step: sh t.in
+expect: exit 2
+expect: output is '-- stderr\nt.in: syntax error at line 2: `then'"'"' unexpected\n'
+-- t.in
+if then
+
+== notfound
+# service.c execa: a command not found
+-- case
+step: sh t.in
+expect: output is 'after\n-- stderr\nt.in: nosuchcmd: not found\n'
+-- t.in
+nosuchcmd
+echo after
+
+== umask
+# xec.c SYSUMASK: the mask is printed on fd 2 (output is 2 in builtins: measured)
+-- case
+step: sh t.in
+expect: output is '-- stderr\n0027\n'
+-- t.in
+umask 027
+umask
+
+== terminal
+# src main exfile, chkpr, fault: the prompts, errors go on, mail, set -x, times, & with the number, read, trap
+-- k
+echo a
+for i in a b
+do echo $i
+done
+cat <<X
+here $i
+X
+nosuch
+./nosuch
+cd nosuch
+cd a b
+if
+fi
+)
+echo 'a
+b'
+echo "c
+d"
+PS1='<> ' PS2='-> '
+echo \
+on
+MAIL=box
+echo mail > box
+echo 1
+echo more >> box
+echo 2
+MAIL=nobox
+echo 3
+sleep 1 &
+wait
+wait 99
+set -x
+echo x $i
+set +x
+set -
+read a b
+one two three
+echo "$a|$b"
+read 1x
+readonly r
+r=1
+echo ${nosuch?}
+echo ${nosuch?with a text}
+echo ${nosuch
+echo `nosuch`
+trap 'echo int' 2
+trap
+kill -2 $$
+trap 2
+trap '' 2
+kill -2 $$
+trap x 99
+trap x 11
+shift 5
+shift
+export
+readonly
+set
+eval echo e
+eval 'echo $a; nosuch'
+. nofile
+. ./s
+exec nosuch
+umask 22
+umask
+newgrp nosuch x
+times > /dev/null
+set -z
+set -i
+: a b
+break
+continue 2
+return
+test
+[ a
+[ a = b ]
+exec echo end
+-- s
+echo from s
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+step: sh
+stdin: k
+env: HOME=.
+env: PATH=/bin:/usr/bin
+
+== login
+# src main: a name that begins with -: /etc/profile and .profile; a .profile with an error
+-- .profile
+/bin/echo profile $0
+nosuchcmd
+set -x
+/bin/echo last
+-- L/etc/profile
+/bin/echo system
+-- k
+/bin/echo in
+exit
+-- case
+machine: pids
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; ln -s ../x x 2>/dev/null; cp "$WEGA_ROOT/bin/sh" -- ./-sh; chmod 755 ./-sh
+step: sh -c "PATH=.; export PATH; HOME=.; export HOME; -sh"
+stdin: k
+host: rm -f ./-sh x
+
+== restricted
+# src execute SYSCD, rshflg: sh -r, rsh: cd, PATH, names with /, >
+-- t
+cd /
+-- t2
+PATH=/
+-- t3
+/bin/echo x
+-- t4
+echo x > y
+-- t5
+exec echo a
+-- t6
+newgrp
+-- t7
+echo ok; pwd > /dev/null
+-- case
+step: sh -r t
+step: sh -r t2
+step: sh -r t3
+step: sh -r t4
+step: sh -r t5
+step: sh -r t6
+step: sh -r t7
+step: sh -c "SHELL=rsh; export SHELL; sh t"
+step: /bin/rsh t
+
+== test-all
+# src test.c: every question, (, ), !, -a, -o, the errors
+-- t.in
+for e in "-r f" "-w ro" "-x f" "-x x" "-d d" "-d f" "-c /dev/null" "-b /dev/md0" "-f f" "-f d" "-u u" "-g g" "-k k" "-u f" "-s f" "-s e" "-s nosuch" "-t" "-t 1" "-t 0" "-z a" "a = a" "a = b" "a != b" "1 -eq 1" "1 -ne 1" "1 -gt 2" "1 -lt 2" "1 -ge 1" "2 -le 1" "70000 -gt 5" "-5 -lt 3" "a -eq 0" "! a" "! -f nosuch" "( a = b )" "a -a b" "a -o b" "-f f -a -d d" "-f f -a ( 1 -eq 2 -o 1 -eq 1 )" "-t 1 -a a" "-t 1 -o a" "-r = -r" "! ! a" "a" ""
+do
+	test $e; echo "$e: $?"
+	[ $e ]; echo "[ $e ]: $?"
+done
+test "" ; echo $?
+test -n "" ; echo $?
+test -z "" ; echo $?
+-- f
+x
+-- e
+-- x
+x
+-- ro
+r
+-- case
+machine: user 100 10
+host: mkdir d; chmod 755 x; chmod 444 ro; cp f u; cp f g; cp f k; chmod 4755 u; chmod 2755 g; chmod 1644 k
+step: sh t.in
+stdin: f
+step: sh -c 'test -f; echo $?'
+step: sh -c 'test a b; echo $?'
+step: sh -c 'test a b c; echo $?'
+step: sh -c 'test a -xx b; echo $?'
+step: sh -c 'test ( a; echo $?'
+step: sh -c 'test ( a b; echo $?'
+step: sh -c 'test ! ; echo $?'
+step: sh -c 'test a -a; echo $?'
+step: sh -c 'test a -eq; echo $?'
+step: sh -c 'test a = b c; echo $?'
+step: sh -c '[ a = a; echo $?'
+
+== variables-odd
+# src name.c: exports, readonly, the environment changed, unset, -k, names that are wrong, ${} forms, read with IFS
+-- t.in
+a=1 b=2; export a; readonly b
+printenv a
+a=3 printenv a; echo $a
+export; readonly
+unset a; echo "${a-unset}"; printenv a
+set -k; echo x=1 y; printenv q q=5; set +k
+echo ${c-d} ${c=e} $c ${c+f} ${a+g}. ${c?h}
+IFS=:; read u v w < p; echo "$u" "$v" "$w"
+IFS=' 	
+'
+read l < p; echo "$l"
+read x y < e; echo $? "[$x]"
+read z < b; echo "$z"
+echo $- $# $? $* $@
+set a 'b c' d; echo $# "$2"; for i do echo $i; done; for i in "$@"; do echo "$i"; done
+shift; echo $1 $#; shift; shift; echo $#
+set -- -x; echo $1
+set -u; echo in
+for i in 1 2 3; do for j in a b c; do test $j = b && continue 2; test $i = 3 && break 2; echo $i$j; done; done
+i=0; until test $i = 3; do i=`expr $i + 1`; echo $i; done
+while read x; do echo "<$x>"; done < p
+case abc in a) echo no;; [x-z]*|a?c) echo yes;; *) echo no;; esac
+case '*' in '*') echo star;; esac
+case a in [!b]) echo nb;; esac
+case - in [a-]) echo minus;; esac
+case ] in [\]]) echo br;; esac
+echo *.in [a-c] [!a-z]* ?.in .* nosuch* "*" \* d/*
+echo a{b} `echo \`echo n\`` `echo '\\$x'` 
+echo $nosuch
+echo not
+-- p
+a:b c:d:e
+line two
+-- e
+-- b
+one \
+\two
+-- c
+c
+-- d/x
+x
+-- case
+step: sh t.in p1 p2
+env: HOME=.
+
+== unset-root-2
+# src name.c rmnode, rplnode: variables of the tree taken out in every place: no child, one, two
+-- t.in
+m=m
+f=f
+s=s
+b=b
+h=h
+p=p
+v=v
+a=a
+c=c
+g=g
+j=j
+n=n
+q=q
+t=t
+x=x
+unset a
+set
+unset m
+set
+unset s
+set
+unset f
+set
+unset n
+set
+unset h
+set
+unset v
+set
+unset x
+set
+unset
+echo done
+unset nosuch
+-- case
+step: sh t.in
+env: HOME=/
+env: PATH=/bin:/usr/bin
+
+== jobs
+# src service.c await, fault.c: programs ended by signals, the messages, status; traps in scripts; & in scripts
+-- t.in
+sh -c 'kill -9 $$'; echo $?
+sh -c 'kill -15 $$'; echo $?
+sh -c 'kill -13 $$'; echo $?
+sh -c 'kill -2 $$'; echo $?
+sh -c 'kill -10 $$'; echo $?
+sh -c 'kill -9 $$' | cat; echo $?
+(exit 3); echo $?
+(exit 3) & wait; echo $?
+(exit 4) & wait $!; echo $?
+trap 'echo fifteen' 15; kill -15 $$; echo after
+trap 'echo bye' 0
+trap
+trap 15; trap '' 1; kill -1 $$; echo alive
+sleep 1 & echo bg; wait
+echo a | cat | cat | sh -c 'cat; exit 7'; echo $?
+true && echo and; false && echo no; false || echo or; true || echo no
+{ echo group; echo two; } | cat
+(echo sub; cd /; pwd); echo $?
+exit 5
+-- case
+machine: pids
+step: sh t.in
+
+== redirections
+# src io.c: <, >, >>, <&, >&, <&-, <<, <<-, <<\\, files that do not open, no place for them
+-- t.in
+echo a > f1; echo b >> f1; cat < f1
+echo c 1>f2 2>f3; cat f2
+(echo out; echo err >&2) > f4 2>&1; cat f4
+exec 3> f5; echo three >&3; exec 3>&-; cat f5
+exec 4< f1; cat <&4; exec 4<&-
+cat <<A <<B
+a
+A
+b $x `echo c` \\$x
+B
+cat <<\\A
+$x `x`
+A
+cat <<-A
+	tab
+	A
+cat < nosuch
+echo behind
+> f6
+echo x > d
+echo y > ro
+cat f1 - < f2
+echo x >&9
+echo z <&7
+cat <<A | (read x; echo $x; cat)
+l1
+l2
+A
+while read x; do echo $x; done <<A
+$x
+A
+echo end
+-- d/x
+x
+-- ro
+r
+-- case
+machine: user 100 10
+machine: pids
+host: chmod 444 ro
+step: sh t.in
+
+== full
+# src io.c, word.c: no place for the files of << and of >
+-- t.in
+cat <<A
+x
+A
+echo behind
+-- t2
+echo x > y
+echo behind
+-- case
+machine: pids
+machine: space /tmp 0 0
+machine: space . 0 0
+step: sh t.in
+step: sh t2
+
+== option-v
+# src args.c: the option -v t a b
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -v t a b
+stdin: k
+
+== option-n
+# src args.c: the option -n t
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -n t
+stdin: k
+
+== option-e
+# src args.c: the option -e t
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -e t
+stdin: k
+
+== option-u
+# src args.c: the option -u t
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -u t
+stdin: k
+
+== option-k
+# src args.c: the option -k t
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -k t
+stdin: k
+
+== option-t
+# src args.c: the option -t
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -t
+stdin: k
+
+== option-s
+# src args.c: the option -s a b
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -s a b
+stdin: k
+
+== option-i
+# src args.c: the option -i
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -i
+stdin: k
+
+== option-x
+# src args.c: the option -xv t
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -xv t
+stdin: k
+
+== option-none
+# src args.c: the option none
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh 
+stdin: k
+
+== option-dash
+# src args.c: the option - t a
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh - t a
+stdin: k
+
+== option-dashes
+# src args.c: the option -- t a
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -- t a
+stdin: k
+
+== option-plus
+# src args.c: the option +x t
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh +x t
+stdin: k
+
+== option-c
+# src args.c: the option -c
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -c
+stdin: k
+
+== option-bad
+# src args.c: the option -z t
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -z t
+stdin: k
+
+== option-nofile
+# src args.c: the option nosuch
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh nosuch
+stdin: k
+
+== option-cargs
+# src args.c: the option -c "echo $0 $1" n a
+-- t
+echo t $0 $* $-
+false
+echo $nosuch
+echo x=1
+-- k
+echo one $* $-
+echo two
+-- case
+step: sh -c "echo $0 $1" n a
+stdin: k
+
+== unset-HOME
+# src name.c unsetnam: HOME cannot be taken out
+-- t.in
+unset HOME
+echo behind
+-- case
+step: sh t.in
+
+== unset-PATH
+# src name.c unsetnam: PATH cannot be taken out
+-- t.in
+unset PATH
+echo behind
+-- case
+step: sh t.in
+
+== unset-PS1
+# src name.c unsetnam: PS1 cannot be taken out
+-- t.in
+unset PS1
+echo behind
+-- case
+step: sh t.in
+
+== unset-IFS
+# src name.c unsetnam: IFS cannot be taken out
+-- t.in
+unset IFS
+echo behind
+-- case
+step: sh t.in
+
+== unset-nosuch
+# src name.c unsetnam: nosuch cannot be taken out
+-- t.in
+unset nosuch
+echo behind
+-- case
+step: sh t.in
+
+== syntax-exitbad
+# src cmd.c, word.c: a syntax error
+-- t
+exit x
+-- case
+step: sh t
+
+== syntax-if
+# src cmd.c, word.c: a syntax error
+-- t
+if true
+echo x
+-- case
+step: sh t
+
+== syntax-for
+# src cmd.c, word.c: a syntax error
+-- t
+for 1x in a; do echo; done
+-- case
+step: sh t
+
+== syntax-done
+# src cmd.c, word.c: a syntax error
+-- t
+done
+-- case
+step: sh t
+
+== syntax-quote
+# src cmd.c, word.c: a syntax error
+-- t
+echo "a
+-- case
+step: sh t
+
+== syntax-bquote
+# src cmd.c, word.c: a syntax error
+-- t
+echo `a
+-- case
+step: sh t
+
+== syntax-case
+# src cmd.c, word.c: a syntax error
+-- t
+case a in
+a) echo x
+-- case
+step: sh t
+
+== syntax-paren
+# src cmd.c, word.c: a syntax error
+-- t
+(echo a
+-- case
+step: sh t
+
+== syntax-amp
+# src cmd.c, word.c: a syntax error
+-- t
+& echo
+-- case
+step: sh t
+
+== syntax-semi
+# src cmd.c, word.c: a syntax error
+-- t
+echo a;; echo
+-- case
+step: sh t
+
+== syntax-here
+# src cmd.c, word.c: a syntax error
+-- t
+cat <<X
+a
+-- case
+step: sh t
+
+== syntax-brace
+# src cmd.c, word.c: a syntax error
+-- t
+{ echo a
+-- case
+step: sh t
+
+== syntax-subst
+# src cmd.c, word.c: a syntax error
+-- t
+echo ${a b}
+-- case
+step: sh t
+
+== syntax-pipe
+# src cmd.c, word.c: a syntax error
+-- t
+true |
+-- case
+step: sh t
+
+== syntax-redir
+# src cmd.c, word.c: a syntax error
+-- t
+echo a >
+-- case
+step: sh t
+
+== syntax-word
+# src cmd.c, word.c: a syntax error
+-- t
+for i in a b c
+echo
+-- case
+step: sh t
+
+== syntax-while
+# src cmd.c, word.c: a syntax error
+-- t
+while
+done
+-- case
+step: sh t
+
+== interrupt
+# src fault, await: INT in a script with and without a trap, at read, in a loop
+-- t
+trap "echo trapped; exit 3" 2
+echo waits
+sleep 20
+echo not
+-- t2
+echo waits
+sleep 20
+echo not
+-- case
+machine: pids
+step: sh t
+signal: INT at 'waits'
+step: sh t2
+signal: INT at 'waits'
+step: sh t2
+signal: QUIT at 'waits'
+
+== big
+# src blok.c, stak.c, fault.c: more memory: long words, a large file, many files in a pattern
+-- t.in
+i=x; for n in 1 2 3 4 5 6 7 8 9 10; do i=$i$i; done
+echo $i | wc
+set $i $i $i; echo $# ; echo "$1$2" | wc
+echo d/* | wc
+j=`cat big`; echo "$j" | wc
+for k in `cat big`; do l=$k; done; echo $l
+unset i j; echo done
+-- case
+host: mkdir d; for i in $(seq 1 400); do : > d/file$i; done; seq 1 400 > big
+step: sh t.in
+host: rm -rf d big

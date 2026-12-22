@@ -1,0 +1,35 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 965,
+  "of": 1024,
+  "functions": {
+   "main": {
+    "reached": "106/120"
+   },
+   "dosplit": {
+    "reached": "138/144"
+   },
+   "dosdev": {
+    "reached": "216/218"
+   },
+   "dosopn": {
+    "reached": "91/104"
+   },
+   "dosrde": {
+    "reached": "43/45"
+   },
+   "getde": {
+    "reached": "129/140"
+   },
+   "dosnxt": {
+    "reached": "64/67"
+   },
+   "dosout": {
+    "reached": "151/159"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

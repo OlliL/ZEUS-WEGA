@@ -1,0 +1,398 @@
+
+# include "../z8000/macdefs"
+# include "../mip/manifest"
+
+/*	storage classes  */
+# define SNULL 0
+# define AUTO 1
+# define EXTERN 2
+# define STATIC 3
+# define REGISTER 4
+# define EXTDEF 5
+# define LABEL 6
+# define ULABEL 7
+# define MOS 8
+# define PARAM 9
+# define STNAME 10
+# define MOU 11
+# define UNAME 12
+# define TYPEDEF 13
+# define FORTRAN 14
+# define ENAME 15
+# define MOE 16
+# define UFORTRAN 17
+# define USTATIC 18
+	/* field size is ORed in */
+# define FIELD 0100
+# define FLDSIZ 077
+extern char *scnames();
+
+/*	location counters */
+# define PROG 0
+# define DATA 1
+# define ADATA 2
+# define STRNG 5	/* WEGA (PCC 3) */
+# define ISTRNG 6	/* WEGA (PCC 4) */
+# define STAB 7	/* (WEGA value open) */
+# define BSS 6
+
+
+/* symbol table flags */
+# define SMOS 01
+# define SHIDDEN 02
+# define SHIDES 04
+# define SSET 010
+# define SREF 020
+# define SMEMB 040	/* WEGA: a member or a structure name (defid) */
+
+# ifndef FIXDEF
+# define FIXDEF(p)
+#endif
+
+	/* alignment of initialized quantities */
+# ifndef AL_INIT
+#	define	AL_INIT ALINT
+# endif
+
+struct symtab {	/* WEGA: 26 bytes from malloc, in hash chains linked by the xor of the two neighbours */
+	struct symtab *slink;	/* xor of the previous and the next entry of the chain */
+	int sname;	/* offset of the name in ntab */
+	TWORD stype;  /* type word */
+
+	char sclass;  /* storage class */
+	char slevel;  /* scope level */
+	int sfld8;	/* (use open) */
+	char sflags;  /* flags for set, use, hidden, mos, etc. */
+	char sfldb;	/* (use open) */
+	char sfldc;	/* (use open) */
+	OFFSZ offset;  /* offset or value */
+	short dimoff; /* offset into the dimension table */
+	short sizoff; /* offset into the size table */
+	short suse;  /* line number of last use of the variable */
+	short symno;	/* number of the symbol in the .S file */
+	};
+
+
+# ifdef ONEPASS
+/* NOPREF must be defined for use in first pass tree machine */
+# define NOPREF 020000  /* no preference for register assignment */
+#else
+
+union ndu {
+	struct {
+		int op;
+		TWORD type;
+		int cdim, csiz;
+		}fn; /* front node */
+	struct {
+		int op;
+		TWORD type;
+		int cdim, csiz;
+		NODE *left;
+		NODE * right;
+		}in; /* interior node */
+	
+	struct {
+		/* this structure is the same as above,
+		   but is used when a value, rather than
+		   address, is kept in +left */
+		int op;
+		TWORD type;
+		int cdim, csiz;
+		CONSZ lval;
+		int rval;
+		}tn; /* terminal node */
+	
+	struct {
+		/* this structure is used when a floating point constant
+		   is being computed */
+		int op;
+		TWORD type;
+		int cdim, csiz;
+		double dval;
+		}fpn; /* floating point node */
+
+	};
+# endif
+
+struct sw {
+	CONSZ sval;
+	int slab;
+	};
+
+extern struct sw swtab[];
+extern struct sw *swp;
+extern int swx;
+
+extern int ftnno;
+extern int blevel;
+extern int instruct, stwart;
+
+extern int lineno, nerrors;
+typedef union {
+	int intval;
+	NODE * nodep;
+	long yylong;	/* WEGA: YYSTYPE has 4 bytes (yyval, yyv of the parser) */
+	} YYSTYPE;
+extern YYSTYPE yylval;
+
+extern CONSZ lastcon;
+extern double dcon;
+
+extern char ftitle[];
+
+struct strlist {	/* WEGA: a string constant, kept until the data are written (vinit1 putstrs) */
+	int s_lab;	/* its label */
+	int s_len;	/* its bytes */
+	char *s_str;
+	struct strlist *s_next;
+	};
+extern struct strlist *strhead, *strcur;
+# define HASHSZ 64	/* WEGA: the hash chains of the symbol table */
+# define NTABSZ 6500	/* WEGA: the name table */
+extern FILE *outfile;	/* WEGA: the .I file (for codgen) */
+extern FILE *dfile;	/* WEGA: the .D file (data and strings) */
+extern FILE *sfile;	/* WEGA: the .S file (symbols for the debugger) */
+extern char *memtop, *memcur;	/* WEGA: the hunk of getmem */
+extern int curloc;	/* WEGA: the current location counter (locctr) */
+# define STP(x) ((struct symtab *)(x))	/* WEGA: the rval of a NAME node points to its entry */
+extern char ntab[];	/* the names: locals from the bottom (ntabindx), globals from the top (ntab_globals) */
+extern int ntabindx, ntab_globals;
+extern struct symtab *hashtab[];
+extern struct symtab *curftn;
+extern int curclass;
+extern int curdim;
+extern OFFSZ dimtab[];
+extern int paramstk[];	/* WEGA: int (PCC OFFSZ) */
+extern int paramno;
+extern OFFSZ autooff, strucoff;
+extern int regvar;
+extern int minrvar;
+extern int fregvar, fminrvar;	/* WEGA: the same for the float registers */
+extern int lregvar;
+extern int symcount;	/* WEGA: the number of the next symbol of the .S file */
+extern int tmpno, tmpoff;	/* WEGA: the TEMP nodes of a function */
+extern long ftnpos;	/* WEGA: the function head in the .I file */
+extern int crslab;	/* the next label */
+extern int Fflag;	/* WEGA: -F */
+extern FILE *Ffile;
+extern long maxoff;	/* WEGA: the most stack words of the arguments of a call in the function (prtree) */
+char getpreg();	/* WEGA: the next register pair for a long register variable */
+extern int brkflag;
+extern char yytext[];
+
+extern int strflg;
+
+extern OFFSZ inoff;
+
+extern int reached;
+
+/*	tunnel to buildtree for name id's */
+
+extern struct symtab *idname;	/* WEGA: a pointer (PCC: an index of stab) */
+extern int ncharsig;	/* significant characters of a name */
+
+extern NODE node[];
+extern NODE *lastfree;
+
+extern int cflag, hflag, pflag;
+
+/* various labels */
+extern int brklab;
+extern int contlab;
+extern int flostat;
+extern int retlab;
+extern int retstat;
+extern int asavbc[], *psavbc;
+
+/*	flags used in structures/unions */
+
+# define SEENAME 01
+# define INSTRUCT 02
+# define INUNION 04
+# define FUNNYNAME 010
+
+/*	flags used in the (elementary) flow analysis ... */
+
+# define FBRK 02
+# define FCONT 04
+# define FDEF 010
+# define FLOOP 020
+
+/*	flags used for return status */
+
+# define RETVAL 1
+# define NRETVAL 2
+
+/*	used to mark a constant with no name field */
+
+# define NONAME 0	/* WEGA: 0 (PCC 040000); nncon of /lib/cparse tests rval against 0 */
+# define NCUNUSED 8	/* the size of cunused (common.2.5): 16 bytes of zeros in the data of /lib/cparse (0x357e) */
+
+	/* mark an offset which is undefined */
+
+# define NOOFFSET (-10201)
+
+/*	declarations of various functions */
+
+extern NODE
+	*buildtree(),
+	*bdty(),
+	*mkty(),
+	*rstruct(),
+	*dclstruct(),
+	*getstr(),
+	*tymerge(),
+	*stref(),
+	*offcon(),
+	*bcon(),
+	*bpsize(),
+	*convert(),
+	*pconvert(),
+	*oconvert(),
+	*ptmatch(),
+	*tymatch(),
+	*makety(),
+	*block(),
+	*doszof(),
+	*talloc(),
+	*optim(),
+	*strargs(),
+	*clocal();
+
+OFFSZ	tsize(),
+	psize();
+
+TWORD	types();
+
+
+double atof();
+
+char *exname(), *exdcon();
+
+# define checkst(x)
+
+# ifndef CHARCAST
+/* to make character constants into character connstants */
+/* this is a macro to defend against cross-compilers, etc. */
+# define CHARCAST(x) (char)(x)
+# endif
+
+# define BCSZ 100 /* size of the table to save break and continue labels */
+# define SYMTSZ 500 /* WEGA: only the limit of chkstr */
+# define DIMTABSZ 1000 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
+# define PARAMSZ 150 /* size of the parameter stack */
+# define SWITSZ 300 /* size of switch table (WEGA: the bss of /lib/cparse) */
+
+/*	special interfaces for yacc alone */
+/*	These serve as abbreviations of 2 or more ops:
+	ASOP	=, = ops
+	RELOP	LE,LT,GE,GT
+	EQUOP	EQ,NE
+	DIVOP	DIV,MOD
+	SHIFTOP	LS,RS
+	ICOP	ICR,DECR
+	UNOP	NOT,COMPL
+	STROP	DOT,STREF
+
+	*/
+# define ASOP 25
+# define RELOP 26
+# define EQUOP 27
+# define DIVOP 28
+# define SHIFTOP 29
+# define INCOP 30
+# define UNOP 31
+# define STROP 32
+
+struct instk {	/* WEGA: 22 bytes */
+	OFFSZ in_sz;   /* size of array element */
+	int in_x;    /* current index for structure member in structure initializations */
+	int in_n;    /* number of initializations seen */
+	int in_s;    /* sizoff */
+	int in_d;    /* dimoff */
+	TWORD in_t;    /* type */
+	struct symtab *in_id;   /* the symbol (PCC: stab index) */
+	int in_fl;   /* flag which says if this level is controlled by {} */
+	OFFSZ in_off;  /* offset of the beginning of this level */
+	};
+struct shdr { int h_magic; long h_syms; long h_names; int h_tags; int h_refs; };
+struct ref { long r_id; char r_flag; };
+
+/* the globals in the order of their places in the bss of /lib/cparse: every module includes this list, the first
+ * one linked (cgram1) gives the commons their order. No historical layout gives it (cparse is not of the PLZ order,
+ * old/OLDCC.md D17; with the definitions in their modules as PCC has them 34 of 73 in order; measured 2026-11-29,
+ * increment 166); bssgap1, bssgap2 hold the places of globals of the original that are not known */
+struct symtab *curftn;
+int asavbc[100];
+int instruct;
+char ntab[6500];
+int bssgap1;
+int brklab;
+YYSTYPE yyval;
+int stwart;
+YYSTYPE yyv[150];
+int contlab;
+int paramno;
+FILE *Ffile;
+int flostat;
+CONSZ lastcon;
+int curdim;
+struct symtab *idname;
+OFFSZ strucoff;
+double dcon;
+int blevel;
+int regvar;
+int curclass;
+int retstat;
+YYSTYPE yylval;
+struct sw swtab[300];
+struct sw *swp;
+int swx;
+OFFSZ autooff;
+int lregvar;
+OFFSZ dimtab[1000];
+FILE *dfile;
+NODE node[350];
+char *dpath;
+FILE *sfile;
+FILE *outfile;
+int minrvar;
+long ftnpos;
+char dfname[50];
+int fminrvar;
+OFFSZ inoff;
+char ifname[50];
+char *ipath;
+int fregvar;
+char sfname[50];
+char *spath;
+int strflg;
+long maxoff;
+short lxmask[129];
+int lxmatch;
+char yytext[125];
+char *lxgcp;
+struct lxdope *lxcp[129];
+int pregvar;
+int paramstk[150];
+long dpos;
+int pfregvar;
+int dope[129];
+int afull;
+char *opst[129];
+char dbuf[512];
+char ibuf[512];
+char sbuf[512];
+NODE *lastfree;
+struct instk instack[10];
+int iclass;
+struct instk *pstk;
+struct symtab *hashtab[64];
+int bssgap2;
+long shdrpos;
+struct ref reftab[551];
+int commflag;
+struct shdr shdr;
+struct symtab *refsym[551];
+int taglist[500];

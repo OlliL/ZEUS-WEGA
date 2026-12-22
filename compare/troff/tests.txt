@@ -1,0 +1,2196 @@
+# The cases of the corpus of troff (compare/troff/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/text/troff.d.
+# Each case runs troff on t.in (the block of the case). No case uses the date registers or the process id.
+
+== fill
+# filling and adjusting, .br .sp .ce .nf .fi .ad .na
+This is a paragraph of text that is long enough to be filled over more than one
+output line, so that the adjusting of the words shows in the output of the program.
+.br
+A break.
+.sp 2
+.ce 2
+centred one
+centred two
+.nf
+no fill
+   keeps   blanks
+.fi
+.na
+Not adjusted text that is again long enough to run over the end of the line and so shows the ragged right margin.
+.ad r
+Right adjusted text that is again long enough to run over the end of the line length of the page.
+.ad c
+Centre adjusted text that is again long enough to run over the end of the line length of the page.
+.ad b
+-- case
+step: troff -t t.in
+step: troff -t < t.in
+
+== page
+# .ll .in .ti .po .pl .bp .ne .ls .pn .lt .tl
+.pl 20
+.ll 40
+.po 5
+.in 4
+.ti -4
+A hanging paragraph that is filled to a line length of forty and so takes some lines of the page here.
+.ls 2
+Double spaced lines of text that take more room on the short page and so reach the next one soon enough.
+.ls 1
+.ne 30
+.lt 30
+.tl 'left'centre'right'
+.pn 7
+.bp
+.tl 'page %''end'
+Last.
+-- case
+step: troff -t t.in
+
+== macros
+# .de .am .ds .as .rm .rn, arguments, .nr with formats and auto increment, .af
+.de XX
+arg1=\\$1 arg2=\\$2 n=\\n(.$
+..
+.XX a b
+.XX "one two" three four
+.am XX
+appended
+..
+.XX
+.ds S a string
+.as S " and more
+\*S
+.rn XX YY
+.YY x
+.rm YY
+.nr a 5 2
+\na \n+a \n+a \n-a
+.af a i
+\na
+.af a I
+\na
+.af a A
+\na
+.af a 001
+\na
+.nr b \na*3+1
+\nb
+.nr c (4+2)*3/2%5
+\nc
+-- case
+step: troff -t t.in
+
+== cond
+# .if .ie .el with numbers, strings, o e n t, the block braces
+.if 1 one
+.if 0 zero
+.if !0 notzero
+.if 'a'a' same
+.if 'a'b' differ
+.if n nroff
+.if t troff
+.if o odd
+.if e even
+.ie 2>1 \{\
+yes
+more\}
+.el no
+.ie 2<1 yes
+.el \{\
+no
+more\}
+.nr x 3
+.if \nx=3 three
+.if \nx>2&\nx<4 between
+.if \nx<2:\nx>2 either
+-- case
+step: troff -t t.in
+
+== divert
+# .di .da, the registers dn dl, .wh .ch .dt traps, .it, .em
+.pl 30
+.de HD
+'sp 1
+.tl ''head''
+'sp 1
+..
+.de FT
+'sp 1
+.tl ''foot %''
+'bp
+..
+.wh 0 HD
+.wh -4 FT
+.di DV
+diverted line one
+.br
+diverted line two
+.br
+.di
+size \n(dn \n(dl
+.DV
+.da DV
+appended
+.br
+.da
+.DV
+.it 2 IT
+.de IT
+input trap
+..
+one
+two
+three
+.de EM
+the end macro
+..
+.em EM
+.ch FT -6
+filler text
+.sp 20
+more filler text
+-- case
+step: troff -t t.in
+
+== tabs
+# .ta .tc .lc .fc, tabs and leaders
+.nf
+.ta 10 20 30
+a\011b\011c\011d
+.ta 10R 20C 30L
+a\011b\011c\011d
+.tc .
+a\011b
+.tc
+.lc -
+a\001b
+.fc # ^
+\043left^centre^right#
+.fc
+-- case
+step: troff -t t.in
+
+== chars
+# .tr .ul .cu .bd .cc .c2 .ec .eo, escapes \e \& \% \- \| \^ \0 \h \v \u \d \l \L \o \z \k \w \c
+.tr ab
+abab
+.tr aabb
+.ul
+underlined words here
+.cu 1
+continuous underline here
+.cc +
++br
+.cc
+.c2 !
+!br
+.c2
+x\ey \&. hy\%phen a\-b a\|b a\^b a\0b
+a\h'5'b a\v'1'b\v'-1' a\ub\d
+\l'10' \l'10-'
+\o'a_' \zab
+\w'abc' \kxabc\nx
+line \c
+joined
+.eo
+\n(.l
+.ec
+\n(.l
+.ec %
+%n(.l
+.ec
+-- case
+step: troff -t t.in
+
+== hyphen
+# .hy .nh .hc .hw, the suffix and digram tables
+.ll 20
+.hy 1
+representation international communication characteristically hyphenation
+.br
+.hw ex-traor-di-nary
+extraordinary extraordinary extraordinary
+.br
+.hc ^
+manu^script manu^script manu^script
+.br
+.nh
+representation international communication
+.br
+.hy 14
+establishment considerable alternatively
+-- case
+step: troff -t t.in
+
+== env
+# .ev, .mk .rt, .sv .os, .ns .rs, .vs, .nm .nn, .mc
+.pl 40
+.ev 1
+.ll 30
+.in 5
+In environment one the line length is thirty and the indent is five places wide.
+.br
+.ev
+Back in environment zero with the old line length.
+.br
+.mk
+one
+.rt
+two
+.br
+.sv 3
+.os
+.ns
+.sp 5
+after no space
+.rs
+.sp 1
+.nm 1 2 1 3
+numbered line
+.br
+numbered line
+.br
+.nn 1
+not numbered
+.br
+numbered line
+.br
+.nm
+.mc |
+a line with a margin character
+.br
+.mc
+-- case
+step: troff -t t.in
+
+== files
+# .so .nx .tm .ig .ex, several files
+.so inc.in
+before
+.ig
+ignored
+..
+.tm a message to the terminal
+.nx next.in
+never
+-- inc.in
+from the included file
+.br
+-- next.in
+from the next file
+.br
+.ex
+never
+-- case
+step: troff -t t.in
+step: troff -t t.in inc.in
+step: troff -t nofile
+step: troff -t t.in nofile
+
+== options
+# src: n1.c main: -o list, +n, -n N, -s N, -r aN, -i, -m name
+# (no case for "Too many page numbers", a -o list of more than 20: it ends with the mode 0 for the current directory,
+# issue #439; host/increments/175-corpora-completeness.md)
+.pl 10
+page \n% reg \na
+.bp
+page \n% reg \na
+.bp
+page \n% reg \na
+.bp
+page \n% reg \na
+-- case
+step: troff -t -o2 t.in
+step: troff -t -o1,3-4 t.in
+step: troff -t -o-2 t.in
+step: troff -t -o3- t.in
+step: troff -t +3 t.in
+step: troff -t -n5 t.in
+step: troff -t -ra7 t.in
+step: troff -t -mnofile t.in
+
+== errors
+# src: if-else overflow, Cannot divert (nested too deep is not reached), a request with a missing file
+.el orphan
+.so nofile
+.nx
+text
+-- case
+step: troff -t t.in
+
+== typesetter
+# src: n1.c -a (the ASCII approximation), -t (the codes of the typesetter on the standard output), -z, -f, -pN; t6.c:
+# .ps .ss .cs .bd .ft .fp .lg, \s \f; fp: bad font position, fp: no font name, Cannot open the font
+.ps 12
+.vs 14
+Text in twelve point, \s8small\s0 and \s+2larger\s-2, \fIitalic\fP, \fBbold\fR, \f(BIboth\fP.
+.br
+.ss 20
+wide word spaces here
+.br
+.cs R 20
+constant spacing
+.cs R
+.br
+.bd R 3
+emboldened
+.bd R
+.br
+.lg 0
+fi fl ffi
+.lg
+fi fl ffi
+.br
+.fp 3 H
+.ft 3
+another font
+.br
+.fp 9 H
+.fp 3
+.fp 3 XX
+-- case
+step: troff -a t.in
+step: troff -t t.in
+step: troff -t -f t.in
+step: troff -z t.in
+step: troff -a -p12 t.in
+
+== x-numbers
+# setn, roman, setaf, atoi1: registers with increment and formats, units, operators, the division by zero
+-- t.in
+.nf
+.nr a 5 2
+\na \n+a \n+a \n-a \n(.s \n(.v \n(.l \n(.i \n(.o \n(.p \n(.t \n(.z| \n(.A \n(.H \n(.T \n(.V \n(.c \n(.f \n(.h \n(.j \n(.n \n(.u \n(.w \n(.a \n(.d \n(.$ \n(.x \n(.R \n(.L
+.af a i
+\na \ga
+.af a I
+\na \ga
+.nr a 1994
+\na
+.nr a 3999
+\na
+.nr a 4000
+\na
+.af a i
+\na
+.af a a
+\na \ga
+.nr a 27
+\na
+.nr a 703
+\na
+.af a A
+\na \ga
+.nr a -3
+\na
+.nr a 0
+\na
+.af a 001
+\na \ga
+.nr a 1234567
+\na
+.af a 1
+\na \ga \g(zz \n(zz
+.nr b 1i+2c-3p*4m/5n%7u
+\nb
+.nr b 1v+1P
+\nb
+.nr b (3+4)*2
+\nb
+.nr b 3>2
+\nb
+.nr b 3<2
+\nb
+.nr b 3=3
+\nb
+.nr b 3>=4
+\nb
+.nr b 3<=4
+\nb
+.nr b 3==3
+\nb
+.nr b 1&0
+\nb
+.nr b 1:0
+\nb
+.nr b -5+-3
+\nb
+.nr b |2i
+\nb
+.nr b 1.5i
+\nb
+.nr b 7/0
+\nb
+.nr b 7%0
+\nb
+.nr b (3+4
+\nb
+.nr b +3
+\nb
+.nr b -10
+\nb
+.nr b 99999999
+\nb
+.nr b x
+\nb
+.nr
+.nr b
+.af
+.af b
+.af b z
+.rr b
+\nb
+.rr
+.rr zz
+\n(nl \n(dn \n(dl \n(ln \n(ct \n(sb \n(st \n% \n(hp
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-draw
+# the line and bracket functions: \\l \\L \\b \\o \\z \\k \\h \\v \\u \\d \\r \\x \\w
+-- t.in
+.nf
+\l'2i' \l'1i.' \l'1i\(ul' \l'10\(em' \l'-5n' \l'0'
+a\L'3'b
+c\L'-3'd
+e\L'2\(br'f
+\L'5v|'x
+\b'abc' \b'\(lt\(lk\(lb' \b'x' \b''
+\o'e\'' \o'abcdefgh' \o'oo' \o''
+\zab \z\(sqx
+a\kxbcd\h'|\nxu'X \h'2n'y\h'-1n'z \h'1i'w \h'|3i'v
+\u\d\r\d\d a\ub\dc a\v'1'b\v'-1'c \v'1i'd\v'-1i'
+\x'1'extra \x'-1'before
+\w'abc' \w'\(em' \w'' \w'\s+2a\s0' \w'a
+\0\|\^\&\c
+joined\'\`\-\_\e\.\%x\
+concealed \" a comment
+\(zz \(co \(rg \(*a \(*W \(12 \(hy \(bu \(dg \(fi \(ff
+\s5small\s0 \s+3x\s-3 \s36big\s0 \s(12a \s99y\s0
+\fBbold\fP \f2ital\f1 \fXnone \f(CWx\fP \f3b\fR
+\p \j \ka \g \$1 \*x \*(yy \n
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-fields
+# setfield, tabs: the delimiter and the pad character, the tab kinds, leaders
+-- t.in
+.nf
+.fc # @
+.ta 2i 4iR 5iC
+\043left@right#	#@centred@#	#@right#	x
+\043one@two@three#
+\043no pad#	#@@#
+\043a too long field that does not fit into the width of the tab stop at all@x#
+\043open@field
+.fc #
+\043left right#
+.fc
+\043off@#
+.ta 1i 1.5i 2iR 3iC +1i +1iR
+a	b	c	d	e	f	g
+	right	centred text	x
+.ta
+a	b
+.ta 8n 16n
+.tc *
+a	b	c
+.tc
+a	b
+.lc -
+a\ab\ac
+.lc
+a\ab
+.ta 1i 2i 3i 4i 5i 6i 7i 8i 9i 10i 11i 12i 13i 14i 15i 16i 17i 18i 19i 20i
+1	2	3	4	5	6	7	8	9	10
+.ta 5 3 x
+a	b
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-fonts
+# requests of the typesetter: ps ft ss cs bd lg fp fz vs uf cu ul
+-- t.in
+.ft B
+bold text fi ff fl ffi ffl
+.ft
+back
+.ft Q
+.ft 3
+three
+.ft P
+.ps 12
+twelve
+.ps +2
+.ps -4
+.ps
+.ps 7.5
+.ps 100
+huge
+.ps 1
+.ps 10
+.vs 14p
+.vs
+.vs 0
+.ss 20
+word space wide
+.ss
+.ss 12
+.cs R 24
+constant spacing
+.cs R 24 10
+.cs R
+.cs
+.bd B 3
+.ft B
+emboldened
+.bd B
+.bd S B 4
+\(*a\(*b
+.bd S B
+.bd
+.ft R
+.lg 0
+fi ff fl ffi ffl
+.lg 2
+fi ff fl ffi ffl
+.lg 1
+fi ff fl ffi ffl
+.lg
+.fp 2 B
+.fp 1 nofont
+.fp 9 R
+.fp
+.fp 4 S
+.fz R 2
+.fz 1 -2
+small by fz
+.fz S R 3
+.fz R
+.fz
+.uf B
+.ul 2
+underlined one
+two with \fBbold\fR
+three
+.cu 2
+continuous underline here
+two
+.uf S
+.uf
+.ul
+one
+.ul 0
+.cu 0
+none
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-sizes
+# uf, fz, li, ul: the underline font, the size of a font, literal lines
+-- t.in
+.uf B
+.ul 2
+underlined one
+two
+.uf S
+.uf
+.li 2
+.literal
+'literal
+.li
+.one
+.fz R 2
+text
+.fz 1 -2
+small by fz
+.fz S R 3
+\(*a
+.fz B 14
+\fBbold\fP
+.fz R
+.fz
+.fz S
+.fz Q 3
+.ps 12
+text \s-2small\s0
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-input
+# rd, so, pm, fl: other sources of text
+-- t.in
+.nf
+.tm a message
+.tm
+.so inc.in
+.so nofile
+.so
+before rd
+.rd prompt
+after rd
+.rd
+the end
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+stdin: answer
+
+== x-pm
+# pm: the names and sizes of the macros; pc, ht, fl
+-- t.in
+.nf
+.pm
+.pm t
+.de XX
+macro \\$1
+..
+.ds st a string
+.ds s2 long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long 
+.pm
+.pm x
+.fl
+.pc #
+.tl 'left'#'right'
+.pc
+.tl 'a'%'b'
+.tl
+.tl x
+.ht 4
+a	b
+.ht
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-unix
+# cf, co, nx, .! : files copied, the command
+-- t.in
+.nf
+.cf inc.in
+.cf nofile
+.cf
+.co
+.!echo hello
+.! echo two; echo three
+.!
+text
+.nx nofile
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-next
+# nx: the rest of the file is left out
+-- t.in
+text
+.nx inc.in
+never
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-pipe
+# pi: the output through a program
+-- t.in
+.pi /bin/cat
+text
+.pi
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-pipe2
+# pi behind output
+-- t.in
+text
+.br
+.pi /bin/cat
+more
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-abort
+# ab, with a message
+-- t.in
+text
+.ab the end
+never
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-traps
+# wh, ch, dt, it, em, rt, mk, ne, sv, os, ns, rs, nm, nn, mc
+-- t.in
+.pl 30
+.de HD
+'sp 1
+.tl 'head'%'\\n(nl'
+'sp 1
+..
+.de FO
+'sp 1
+.tl '\\n(.d'- % -'foot'
+'bp
+..
+.wh 0 HD
+.wh -4 FO
+.wh 10 IT
+.de IT
+[trap at \\n(nl next \\n(.t]
+.br
+..
+.em EN
+.de EN
+the end macro
+.br
+..
+.it 2 IT
+line one
+line two
+line three
+.it
+.mk
+.mk z
+a
+.br
+b
+.br
+.rt
+c
+.br
+.rt \nzu
+.rt 3
+.sp |5
+.sv 40
+.sv 3
+.os
+.ns
+.sp 3
+no space held it
+.rs
+.sp 2
+.nm 1 2 3 1
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.nn 2
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.nm
+.nm +5
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.nm
+.mc |
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.mc \(em 2
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.mc
+.ch IT 20
+.ch IT
+.ch FO -6
+.ch ZZ 5
+.wh
+.wh 12
+.wh 5 A
+.wh 5 B
+.di DD
+.dt 2 IT
+diverted one
+.br
+diverted two
+.br
+diverted three
+.br
+.dt
+.di
+.dt 3 IT
+.nf
+.DD
+.fi
+\n(dn \n(dl
+.ne 100
+.bp 7
+.bp +2
+.bp
+.pn 12
+.pn +1
+.bp
+.pl 8
+.pl
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-names
+# rn, rm, am, as, da, ig, cc, c2, ec, eo, tr, hw, hy, hc, ev
+-- t.in
+.de AA
+first
+..
+.am AA
+second
+..
+.rn AA BB
+.AA
+.BB
+.rn NO XX
+.rn
+.rm BB
+.BB
+.rm
+.ds ab one
+.as ab " two
+.as new three
+\*(ab \*(new
+.ds
+.as
+.de
+.am
+.ig
+ignored
+.zz
+..
+.ig XX
+ignored too
+.XX
+.cc !
+!br
+.br is text
+!cc
+.c2 `
+`br
+.c2
+.ec @
+@*(ab \*(ab
+.eo
+@*(ab \*(ab
+.ec
+\*(ab
+.tr abAB
+abab
+.tr aabb
+.tr x
+axb
+.tr
+.hw ex-am-ple hy-phen-a-tion
+.hw
+.ll 12
+example hyphenation example international characteristics responsibility
+.hy 2
+example hyphenation international characteristics responsibility
+.hy 4
+characteristics responsibility
+.hy 8
+characteristics responsibility
+.hy 14
+characteristics responsibility
+.nh
+characteristics responsibility
+.hy
+.hc ^
+char^acter^istics in^ter^national
+.hc
+super\%cali\%fragi\%listic \%characteristics
+.ll 65
+.ev 1
+in environment one
+.ll 30
+.ev 2
+in two
+.ev 3
+.ev 0
+.ev 1
+.ev
+.ev
+.ev
+.ev
+back
+.di X1
+inner
+.di X2
+nested
+.di
+.da X1
+more
+.di
+.da
+.X1
+.di X1
+.X1
+.di
+.fi
+.ad l
+.ad x
+.ad
+.na
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-blocks
+# conditions and blocks: if ie el, strings, numbers, builtin names, negation, nesting, \{ \}
+-- t.in
+.nf
+.if t troff
+.if n nroff
+.if o odd
+.if e even
+.if !e not even
+.if !o not odd
+.if 1 one
+.if 0 zero
+.if !0 not zero
+.if -1 minus
+.if 'a'a' equal
+.if 'a'b' unequal
+.if !'a'b' not equal
+.if "x"x" quoted
+.if '\(em'\(em' special
+.if \n(.$ args
+.ie 1 then
+.el else
+.ie 0 then
+.el else
+.ie 1 \{\
+.ie 0 no
+.el inner else
+more \}
+.el \{\
+not this
+.br
+\}
+.ie 0 \{ a
+.if 1 \{ b \}
+c \}
+.el \{ d
+e \}
+.if
+.ie
+.el
+.if 1 .if 0 .if 1 x
+.el lonely
+.de RE
+\\$1
+.if \\$1 .RE \\$1-1
+..
+.RE 5
+.de SH
+\\n(.$ \\$1 \\$2 \\$9 |\\$0
+.shift
+..
+.SH "a b" c "d ""e"" f" 4 5 6 7 8 9 10
+.SH
+.SH "open
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-limits
+# the messages of the limits: macros, recursion, words, lines
+-- t.in
+.ds L xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+wordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordwordword
+\*L\*L\*L
+.nf
+long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line long line 
+.fi
+.de M
+\\$1
+\\$2
+\\$3
+\\$4
+\\$5
+\\$6
+\\$7
+\\$8
+\\$9
+..
+.M yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+.M "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz" "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz" "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz" "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz" "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz" "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz" "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz" "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz" "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-manynames
+# too many names of strings and registers
+-- t.in
+.ds Aa x
+.ds Ab x
+.ds Ac x
+.ds Ad x
+.ds Ae x
+.ds Af x
+.ds Ag x
+.ds Ah x
+.ds Ai x
+.ds Aj x
+.ds Ak x
+.ds Al x
+.ds Am x
+.ds An x
+.ds Ao x
+.ds Ap x
+.ds Aq x
+.ds Ar x
+.ds As x
+.ds At x
+.ds Ba x
+.ds Bb x
+.ds Bc x
+.ds Bd x
+.ds Be x
+.ds Bf x
+.ds Bg x
+.ds Bh x
+.ds Bi x
+.ds Bj x
+.ds Bk x
+.ds Bl x
+.ds Bm x
+.ds Bn x
+.ds Bo x
+.ds Bp x
+.ds Bq x
+.ds Br x
+.ds Bs x
+.ds Bt x
+.ds Ca x
+.ds Cb x
+.ds Cc x
+.ds Cd x
+.ds Ce x
+.ds Cf x
+.ds Cg x
+.ds Ch x
+.ds Ci x
+.ds Cj x
+.ds Ck x
+.ds Cl x
+.ds Cm x
+.ds Cn x
+.ds Co x
+.ds Cp x
+.ds Cq x
+.ds Cr x
+.ds Cs x
+.ds Ct x
+.ds Da x
+.ds Db x
+.ds Dc x
+.ds Dd x
+.ds De x
+.ds Df x
+.ds Dg x
+.ds Dh x
+.ds Di x
+.ds Dj x
+.ds Dk x
+.ds Dl x
+.ds Dm x
+.ds Dn x
+.ds Do x
+.ds Dp x
+.ds Dq x
+.ds Dr x
+.ds Ds x
+.ds Dt x
+.ds Ea x
+.ds Eb x
+.ds Ec x
+.ds Ed x
+.ds Ee x
+.ds Ef x
+.ds Eg x
+.ds Eh x
+.ds Ei x
+.ds Ej x
+.ds Ek x
+.ds El x
+.ds Em x
+.ds En x
+.ds Eo x
+.ds Ep x
+.ds Eq x
+.ds Er x
+.ds Es x
+.ds Et x
+.ds Fa x
+.ds Fb x
+.ds Fc x
+.ds Fd x
+.ds Fe x
+.ds Ff x
+.ds Fg x
+.ds Fh x
+.ds Fi x
+.ds Fj x
+.ds Fk x
+.ds Fl x
+.ds Fm x
+.ds Fn x
+.ds Fo x
+.ds Fp x
+.ds Fq x
+.ds Fr x
+.ds Fs x
+.ds Ft x
+.ds Ga x
+.ds Gb x
+.ds Gc x
+.ds Gd x
+.ds Ge x
+.ds Gf x
+.ds Gg x
+.ds Gh x
+.ds Gi x
+.ds Gj x
+.ds Gk x
+.ds Gl x
+.ds Gm x
+.ds Gn x
+.ds Go x
+.ds Gp x
+.ds Gq x
+.ds Gr x
+.ds Gs x
+.ds Gt x
+.ds Ha x
+.ds Hb x
+.ds Hc x
+.ds Hd x
+.ds He x
+.ds Hf x
+.ds Hg x
+.ds Hh x
+.ds Hi x
+.ds Hj x
+.ds Hk x
+.ds Hl x
+.ds Hm x
+.ds Hn x
+.ds Ho x
+.ds Hp x
+.ds Hq x
+.ds Hr x
+.ds Hs x
+.ds Ht x
+.ds Ia x
+.ds Ib x
+.ds Ic x
+.ds Id x
+.ds Ie x
+.ds If x
+.ds Ig x
+.ds Ih x
+.ds Ii x
+.ds Ij x
+.ds Ik x
+.ds Il x
+.ds Im x
+.ds In x
+.ds Io x
+.ds Ip x
+.ds Iq x
+.ds Ir x
+.ds Is x
+.ds It x
+.ds Ja x
+.ds Jb x
+.ds Jc x
+.ds Jd x
+.ds Je x
+.ds Jf x
+.ds Jg x
+.ds Jh x
+.ds Ji x
+.ds Jj x
+.ds Jk x
+.ds Jl x
+.ds Jm x
+.ds Jn x
+.ds Jo x
+.ds Jp x
+.ds Jq x
+.ds Jr x
+.ds Js x
+.ds Jt x
+.ds Ka x
+.ds Kb x
+.ds Kc x
+.ds Kd x
+.ds Ke x
+.ds Kf x
+.ds Kg x
+.ds Kh x
+.ds Ki x
+.ds Kj x
+.ds Kk x
+.ds Kl x
+.ds Km x
+.ds Kn x
+.ds Ko x
+.ds Kp x
+.ds Kq x
+.ds Kr x
+.ds Ks x
+.ds Kt x
+.ds La x
+.ds Lb x
+.ds Lc x
+.ds Ld x
+.ds Le x
+.ds Lf x
+.ds Lg x
+.ds Lh x
+.ds Li x
+.ds Lj x
+.ds Lk x
+.ds Ll x
+.ds Lm x
+.ds Ln x
+.ds Lo x
+.ds Lp x
+.ds Lq x
+.ds Lr x
+.ds Ls x
+.ds Lt x
+.ds Ma x
+.ds Mb x
+.ds Mc x
+.ds Md x
+.ds Me x
+.ds Mf x
+.ds Mg x
+.ds Mh x
+.ds Mi x
+.ds Mj x
+.ds Mk x
+.ds Ml x
+.ds Mm x
+.ds Mn x
+.ds Mo x
+.ds Mp x
+.ds Mq x
+.ds Mr x
+.ds Ms x
+.ds Mt x
+.ds Na x
+.ds Nb x
+.ds Nc x
+.ds Nd x
+.ds Ne x
+.ds Nf x
+.ds Ng x
+.ds Nh x
+.ds Ni x
+.ds Nj x
+.ds Nk x
+.ds Nl x
+.ds Nm x
+.ds Nn x
+.ds No x
+.ds Np x
+.ds Nq x
+.ds Nr x
+.ds Ns x
+.ds Nt x
+.ds Oa x
+.ds Ob x
+.ds Oc x
+.ds Od x
+.ds Oe x
+.ds Of x
+.ds Og x
+.ds Oh x
+.ds Oi x
+.ds Oj x
+.ds Ok x
+.ds Ol x
+.ds Om x
+.ds On x
+.ds Oo x
+.ds Op x
+.ds Oq x
+.ds Or x
+.ds Os x
+.ds Ot x
+.ds Pa x
+.ds Pb x
+.ds Pc x
+.ds Pd x
+.ds Pe x
+.ds Pf x
+.ds Pg x
+.ds Ph x
+.ds Pi x
+.ds Pj x
+.ds Pk x
+.ds Pl x
+.ds Pm x
+.ds Pn x
+.ds Po x
+.ds Pp x
+.ds Pq x
+.ds Pr x
+.ds Ps x
+.ds Pt x
+.ds Qa x
+.ds Qb x
+.ds Qc x
+.ds Qd x
+.ds Qe x
+.ds Qf x
+.ds Qg x
+.ds Qh x
+.ds Qi x
+.ds Qj x
+.ds Qk x
+.ds Ql x
+.ds Qm x
+.ds Qn x
+.ds Qo x
+.ds Qp x
+.ds Qq x
+.ds Qr x
+.ds Qs x
+.ds Qt x
+.ds Ra x
+.ds Rb x
+.ds Rc x
+.ds Rd x
+.ds Re x
+.ds Rf x
+.ds Rg x
+.ds Rh x
+.ds Ri x
+.ds Rj x
+.ds Rk x
+.ds Rl x
+.ds Rm x
+.ds Rn x
+.ds Ro x
+.ds Rp x
+.ds Rq x
+.ds Rr x
+.ds Rs x
+.ds Rt x
+.ds Sa x
+.ds Sb x
+.ds Sc x
+.ds Sd x
+.ds Se x
+.ds Sf x
+.ds Sg x
+.ds Sh x
+.ds Si x
+.ds Sj x
+.ds Sk x
+.ds Sl x
+.ds Sm x
+.ds Sn x
+.ds So x
+.ds Sp x
+.ds Sq x
+.ds Sr x
+.ds Ss x
+.ds St x
+.ds Ta x
+.ds Tb x
+.ds Tc x
+.ds Td x
+.ds Te x
+.ds Tf x
+.ds Tg x
+.ds Th x
+.ds Ti x
+.ds Tj x
+.ds Tk x
+.ds Tl x
+.ds Tm x
+.ds Tn x
+.ds To x
+.ds Tp x
+.ds Tq x
+.ds Tr x
+.ds Ts x
+.ds Tt x
+.ds Ua x
+.ds Ub x
+.ds Uc x
+.ds Ud x
+.ds Ue x
+.ds Uf x
+.ds Ug x
+.ds Uh x
+.ds Ui x
+.ds Uj x
+.ds Uk x
+.ds Ul x
+.ds Um x
+.ds Un x
+.ds Uo x
+.ds Up x
+.ds Uq x
+.ds Ur x
+.ds Us x
+.ds Ut x
+.ds Va x
+.ds Vb x
+.ds Vc x
+.ds Vd x
+.ds Ve x
+.ds Vf x
+.ds Vg x
+.ds Vh x
+.ds Vi x
+.ds Vj x
+.ds Vk x
+.ds Vl x
+.ds Vm x
+.ds Vn x
+.ds Vo x
+.ds Vp x
+.ds Vq x
+.ds Vr x
+.ds Vs x
+.ds Vt x
+.ds Wa x
+.ds Wb x
+.ds Wc x
+.ds Wd x
+.ds We x
+.ds Wf x
+.ds Wg x
+.ds Wh x
+.ds Wi x
+.ds Wj x
+.ds Wk x
+.ds Wl x
+.ds Wm x
+.ds Wn x
+.ds Wo x
+.ds Wp x
+.ds Wq x
+.ds Wr x
+.ds Ws x
+.ds Wt x
+.ds Xa x
+.ds Xb x
+.ds Xc x
+.ds Xd x
+.ds Xe x
+.ds Xf x
+.ds Xg x
+.ds Xh x
+.ds Xi x
+.ds Xj x
+.ds Xk x
+.ds Xl x
+.ds Xm x
+.ds Xn x
+.ds Xo x
+.ds Xp x
+.ds Xq x
+.ds Xr x
+.ds Xs x
+.ds Xt x
+.ds Ya x
+.ds Yb x
+.ds Yc x
+.ds Yd x
+.ds Ye x
+.ds Yf x
+.ds Yg x
+.ds Yh x
+.ds Yi x
+.ds Yj x
+.ds Yk x
+.ds Yl x
+.ds Ym x
+.ds Yn x
+.ds Yo x
+.ds Yp x
+.ds Yq x
+.ds Yr x
+.ds Ys x
+.ds Yt x
+.ds Za x
+.ds Zb x
+.ds Zc x
+.ds Zd x
+.ds Ze x
+.ds Zf x
+.ds Zg x
+.ds Zh x
+.ds Zi x
+.ds Zj x
+.ds Zk x
+.ds Zl x
+.ds Zm x
+.ds Zn x
+.ds Zo x
+.ds Zp x
+.ds Zq x
+.ds Zr x
+.ds Zs x
+.ds Zt x
+.nr Aa 1
+.nr Ab 1
+.nr Ac 1
+.nr Ad 1
+.nr Ae 1
+.nr Af 1
+.nr Ag 1
+.nr Ah 1
+.nr Ai 1
+.nr Aj 1
+.nr Ak 1
+.nr Al 1
+.nr Am 1
+.nr An 1
+.nr Ao 1
+.nr Ap 1
+.nr Aq 1
+.nr Ar 1
+.nr As 1
+.nr At 1
+.nr Ba 1
+.nr Bb 1
+.nr Bc 1
+.nr Bd 1
+.nr Be 1
+.nr Bf 1
+.nr Bg 1
+.nr Bh 1
+.nr Bi 1
+.nr Bj 1
+.nr Bk 1
+.nr Bl 1
+.nr Bm 1
+.nr Bn 1
+.nr Bo 1
+.nr Bp 1
+.nr Bq 1
+.nr Br 1
+.nr Bs 1
+.nr Bt 1
+.nr Ca 1
+.nr Cb 1
+.nr Cc 1
+.nr Cd 1
+.nr Ce 1
+.nr Cf 1
+.nr Cg 1
+.nr Ch 1
+.nr Ci 1
+.nr Cj 1
+.nr Ck 1
+.nr Cl 1
+.nr Cm 1
+.nr Cn 1
+.nr Co 1
+.nr Cp 1
+.nr Cq 1
+.nr Cr 1
+.nr Cs 1
+.nr Ct 1
+.nr Da 1
+.nr Db 1
+.nr Dc 1
+.nr Dd 1
+.nr De 1
+.nr Df 1
+.nr Dg 1
+.nr Dh 1
+.nr Di 1
+.nr Dj 1
+.nr Dk 1
+.nr Dl 1
+.nr Dm 1
+.nr Dn 1
+.nr Do 1
+.nr Dp 1
+.nr Dq 1
+.nr Dr 1
+.nr Ds 1
+.nr Dt 1
+.nr Ea 1
+.nr Eb 1
+.nr Ec 1
+.nr Ed 1
+.nr Ee 1
+.nr Ef 1
+.nr Eg 1
+.nr Eh 1
+.nr Ei 1
+.nr Ej 1
+.nr Ek 1
+.nr El 1
+.nr Em 1
+.nr En 1
+.nr Eo 1
+.nr Ep 1
+.nr Eq 1
+.nr Er 1
+.nr Es 1
+.nr Et 1
+.nr Fa 1
+.nr Fb 1
+.nr Fc 1
+.nr Fd 1
+.nr Fe 1
+.nr Ff 1
+.nr Fg 1
+.nr Fh 1
+.nr Fi 1
+.nr Fj 1
+.nr Fk 1
+.nr Fl 1
+.nr Fm 1
+.nr Fn 1
+.nr Fo 1
+.nr Fp 1
+.nr Fq 1
+.nr Fr 1
+.nr Fs 1
+.nr Ft 1
+.nr Ga 1
+.nr Gb 1
+.nr Gc 1
+.nr Gd 1
+.nr Ge 1
+.nr Gf 1
+.nr Gg 1
+.nr Gh 1
+.nr Gi 1
+.nr Gj 1
+.nr Gk 1
+.nr Gl 1
+.nr Gm 1
+.nr Gn 1
+.nr Go 1
+.nr Gp 1
+.nr Gq 1
+.nr Gr 1
+.nr Gs 1
+.nr Gt 1
+.nr Ha 1
+.nr Hb 1
+.nr Hc 1
+.nr Hd 1
+.nr He 1
+.nr Hf 1
+.nr Hg 1
+.nr Hh 1
+.nr Hi 1
+.nr Hj 1
+.nr Hk 1
+.nr Hl 1
+.nr Hm 1
+.nr Hn 1
+.nr Ho 1
+.nr Hp 1
+.nr Hq 1
+.nr Hr 1
+.nr Hs 1
+.nr Ht 1
+.nr Ia 1
+.nr Ib 1
+.nr Ic 1
+.nr Id 1
+.nr Ie 1
+.nr If 1
+.nr Ig 1
+.nr Ih 1
+.nr Ii 1
+.nr Ij 1
+.nr Ik 1
+.nr Il 1
+.nr Im 1
+.nr In 1
+.nr Io 1
+.nr Ip 1
+.nr Iq 1
+.nr Ir 1
+.nr Is 1
+.nr It 1
+.nr Ja 1
+.nr Jb 1
+.nr Jc 1
+.nr Jd 1
+.nr Je 1
+.nr Jf 1
+.nr Jg 1
+.nr Jh 1
+.nr Ji 1
+.nr Jj 1
+.nr Jk 1
+.nr Jl 1
+.nr Jm 1
+.nr Jn 1
+.nr Jo 1
+.nr Jp 1
+.nr Jq 1
+.nr Jr 1
+.nr Js 1
+.nr Jt 1
+.nr Ka 1
+.nr Kb 1
+.nr Kc 1
+.nr Kd 1
+.nr Ke 1
+.nr Kf 1
+.nr Kg 1
+.nr Kh 1
+.nr Ki 1
+.nr Kj 1
+.nr Kk 1
+.nr Kl 1
+.nr Km 1
+.nr Kn 1
+.nr Ko 1
+.nr Kp 1
+.nr Kq 1
+.nr Kr 1
+.nr Ks 1
+.nr Kt 1
+.nr La 1
+.nr Lb 1
+.nr Lc 1
+.nr Ld 1
+.nr Le 1
+.nr Lf 1
+.nr Lg 1
+.nr Lh 1
+.nr Li 1
+.nr Lj 1
+.nr Lk 1
+.nr Ll 1
+.nr Lm 1
+.nr Ln 1
+.nr Lo 1
+.nr Lp 1
+.nr Lq 1
+.nr Lr 1
+.nr Ls 1
+.nr Lt 1
+.nr Ma 1
+.nr Mb 1
+.nr Mc 1
+.nr Md 1
+.nr Me 1
+.nr Mf 1
+.nr Mg 1
+.nr Mh 1
+.nr Mi 1
+.nr Mj 1
+.nr Mk 1
+.nr Ml 1
+.nr Mm 1
+.nr Mn 1
+.nr Mo 1
+.nr Mp 1
+.nr Mq 1
+.nr Mr 1
+.nr Ms 1
+.nr Mt 1
+.nr Na 1
+.nr Nb 1
+.nr Nc 1
+.nr Nd 1
+.nr Ne 1
+.nr Nf 1
+.nr Ng 1
+.nr Nh 1
+.nr Ni 1
+.nr Nj 1
+.nr Nk 1
+.nr Nl 1
+.nr Nm 1
+.nr Nn 1
+.nr No 1
+.nr Np 1
+.nr Nq 1
+.nr Nr 1
+.nr Ns 1
+.nr Nt 1
+.nr Oa 1
+.nr Ob 1
+.nr Oc 1
+.nr Od 1
+.nr Oe 1
+.nr Of 1
+.nr Og 1
+.nr Oh 1
+.nr Oi 1
+.nr Oj 1
+.nr Ok 1
+.nr Ol 1
+.nr Om 1
+.nr On 1
+.nr Oo 1
+.nr Op 1
+.nr Oq 1
+.nr Or 1
+.nr Os 1
+.nr Ot 1
+.nr Pa 1
+.nr Pb 1
+.nr Pc 1
+.nr Pd 1
+.nr Pe 1
+.nr Pf 1
+.nr Pg 1
+.nr Ph 1
+.nr Pi 1
+.nr Pj 1
+.nr Pk 1
+.nr Pl 1
+.nr Pm 1
+.nr Pn 1
+.nr Po 1
+.nr Pp 1
+.nr Pq 1
+.nr Pr 1
+.nr Ps 1
+.nr Pt 1
+.nr Qa 1
+.nr Qb 1
+.nr Qc 1
+.nr Qd 1
+.nr Qe 1
+.nr Qf 1
+.nr Qg 1
+.nr Qh 1
+.nr Qi 1
+.nr Qj 1
+.nr Qk 1
+.nr Ql 1
+.nr Qm 1
+.nr Qn 1
+.nr Qo 1
+.nr Qp 1
+.nr Qq 1
+.nr Qr 1
+.nr Qs 1
+.nr Qt 1
+text
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-restricted
+# adjusting of every kind with indents, temporary indents, page offset, line length
+-- t.in
+.in 5
+.ti +3
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.ti -10
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.in -3
+.in
+.in -20
+.ll 5
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.ll
+.ll 400
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.ll -300
+.po 10
+.po -3
+.po
+.po -30
+.ls 3
+The quick brown fox jumps over the lazy dog and runs away from the angry farmer who sleeps under an old tree. 
+.ls
+.lt 20
+.tl 'left part'the centre'right part'
+.lt
+.ce 3
+one
+two
+three
+.ce
+four
+.ce 0
+.br
+a.
+b!
+c?  d.)
+e.\*(x"
+ leading blank
+   three
+
+empty above
+.sp -3
+.sp 1i
+.sp |1i
+.sp |0
+.sp 200
+-- inc.in
+included text
+.br
+-- answer
+line one
+line two
+
+second block
+
+-- case
+step: troff -t t.in
+
+== x-options
+# the options one by one: values missing, wrong ones, files missing
+-- t.in
+.nf
+\na \n(ab x
+.bp
+page two \fBbold\fR
+.rd
+.bp
+three
+-- case
+step: troff -t -n t.in
+stdin: t.in
+step: troff -t -n3 t.in
+stdin: t.in
+step: troff -t -n-2 t.in
+stdin: t.in
+step: troff -t -s1 t.in
+stdin: t.in
+step: troff -t -s t.in
+stdin: t.in
+step: troff -t -ra5 t.in
+stdin: t.in
+step: troff -t -r t.in
+stdin: t.in
+step: troff -t -rab7 t.in
+stdin: t.in
+step: troff -t -ra t.in
+stdin: t.in
+step: troff -t -o1 t.in
+stdin: t.in
+step: troff -t -o t.in
+stdin: t.in
+step: troff -t -o1-2 t.in
+stdin: t.in
+step: troff -t -o-1 t.in
+stdin: t.in
+step: troff -t -o2- t.in
+stdin: t.in
+step: troff -t -o9 t.in
+stdin: t.in
+step: troff -t -o1,2,3 t.in
+stdin: t.in
+step: troff -t -ox t.in
+stdin: t.in
+step: troff -t -o1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69 t.in
+stdin: t.in
+step: troff -t -i t.in
+stdin: t.in
+step: troff -t -q t.in
+stdin: t.in
+step: troff -t -h t.in
+stdin: t.in
+step: troff -t -z t.in
+stdin: t.in
+step: troff -t -e t.in
+stdin: t.in
+step: troff -t -T t.in
+stdin: t.in
+step: troff -t -Tnone t.in
+stdin: t.in
+step: troff -t -Tlp t.in
+stdin: t.in
+step: troff -t -T37 t.in
+stdin: t.in
+step: troff -t -u t.in
+stdin: t.in
+step: troff -t -u2 t.in
+stdin: t.in
+step: troff -t -a t.in
+stdin: t.in
+step: troff -t -f t.in
+stdin: t.in
+step: troff -t -x t.in
+stdin: t.in
+step: troff -t -g t.in
+stdin: t.in
+step: troff -t -p t.in
+stdin: t.in
+step: troff -t -p12 t.in
+stdin: t.in
+step: troff -t -mnone t.in
+stdin: t.in
+step: troff -t -m t.in
+stdin: t.in
+step: troff -t -mxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx t.in
+stdin: t.in
+step: troff -t -man t.in
+stdin: t.in
+step: troff -t -c t.in
+stdin: t.in
+step: troff -t -cnone t.in
+stdin: t.in
+step: troff -t -k t.in
+stdin: t.in
+step: troff -t -kcc t.in
+stdin: t.in
+step: troff -t -y t.in
+stdin: t.in
+step: troff -t - t.in
+stdin: t.in
+step: troff -t - t.in
+stdin: t.in
+step: troff -t -ra1+1 t.in
+stdin: t.in
+step: troff -t -l t.in
+stdin: t.in
+step: troff -t -rA-3 t.in
+stdin: t.in
+step: troff -t nofile t.in
+stdin: t.in
+step: troff -t t.in t.in
+stdin: t.in

@@ -1,0 +1,187 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/sdiff",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "sdiff.c",
+   "orig": "0x0042",
+   "size_orig": 1394,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "the code exact; _odes behind _diffcmd in the bss (PLZ slot 518): slot 471 is taken by EXT, one of the two names (EXT, FOR) the table of the PLZ assembler of 1982 had and the /bin/as of WEGA 3.1 lacks (OLDCC.md D17, 2026-12-09)"
+  },
+  "putline": {
+   "file": "sdiff.c",
+   "orig": "0x05b4",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmd": {
+   "file": "sdiff.c",
+   "orig": "0x064c",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "getlen": {
+   "file": "sdiff.c",
+   "orig": "0x06e6",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05b4",
+    "0x064c",
+    "0x08ca"
+   ]
+  },
+  "putmid": {
+   "file": "sdiff.c",
+   "orig": "0x0746",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "error": {
+   "file": "sdiff.c",
+   "orig": "0x085c",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05b4",
+    "0x064c"
+   ]
+  },
+  "onintr": {
+   "file": "sdiff.c",
+   "orig": "0x08ca",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05b4",
+    "0x064c"
+   ]
+  },
+  "remove": {
+   "file": "sdiff.c",
+   "orig": "0x0904",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0bd6"
+   ]
+  },
+  "cmdin": {
+   "file": "sdiff.c",
+   "orig": "0x095e",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "cpp": {
+   "file": "sdiff.c",
+   "orig": "0x0968",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0904"
+   ]
+  },
+  "edit": {
+   "file": "sdiff.c",
+   "orig": "0x0994",
+   "size_orig": 400,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 970,
+  "of": 1020,
+  "functions": {
+   "main": {
+    "reached": "401/424"
+   },
+   "put2": {
+    "reached": "49/51"
+   },
+   "getlen": {
+    "reached": "40/41"
+   },
+   "error": {
+    "reached": "19/27"
+   },
+   "onintr": {
+    "reached": "3/4"
+   },
+   "cmdin": {
+    "reached": "111/118"
+   },
+   "cpp": {
+    "reached": "20/24"
+   },
+   "edit": {
+    "reached": "27/30"
+   },
+   "filename": {
+    "reached": "97/98"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

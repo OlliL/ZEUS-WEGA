@@ -1,0 +1,314 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/usr/lib/acct/acctcon1",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "acctcon1.c",
+   "orig": "0x0042",
+   "size_orig": 310,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "wread": {
+   "file": "acctcon1.c",
+   "orig": "0x0178",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "valid": {
+   "file": "acctcon1.c",
+   "orig": "0x0198",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "WEGA (acctcon1.c 1.4): ' ' and '.' count as characters of a name, only '\\0' ends it (System III: ' ' ends it too).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a blank and a point are valid in the name of a line"
+    }
+   ]
+  },
+  "fixup": {
+   "file": "acctcon1.c",
+   "orig": "0x0210",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "loop": {
+   "file": "acctcon1.c",
+   "orig": "0x0282",
+   "size_orig": 170,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "bootshut": {
+   "file": "acctcon1.c",
+   "orig": "0x032c",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0282"
+   ]
+  },
+  "iline": {
+   "file": "acctcon1.c",
+   "orig": "0x039c",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0282"
+   ]
+  },
+  "upall": {
+   "file": "acctcon1.c",
+   "orig": "0x0422",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0282"
+   ]
+  },
+  "update": {
+   "file": "acctcon1.c",
+   "orig": "0x044e",
+   "size_orig": 284,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0282",
+    "0x0422"
+   ]
+  },
+  "printrep": {
+   "file": "acctcon1.c",
+   "orig": "0x056a",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "printlin": {
+   "file": "acctcon1.c",
+   "orig": "0x05f2",
+   "size_orig": 316,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "prctmp": {
+   "file": "acctcon1.c",
+   "orig": "0x072e",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x044e"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the format of the name"
+    }
+   ]
+  },
+  "pnpsplit": {
+   "file": "lib/pnpsplit2.c",
+   "orig": "0x0778",
+   "size_orig": 522,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x044e"
+   ],
+   "note": "WEGA pnpsplit of 03/83 (src/common/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the holidays are read from /usr/lib/acct/holidays"
+    }
+   ]
+  },
+  "checkhol": {
+   "file": "lib/pnpsplit2.c",
+   "orig": "0x0982",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another message"
+    }
+   ]
+  },
+  "ssh": {
+   "file": "lib/pnpsplit2.c",
+   "orig": "0x09ea",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  },
+  "copyn": {
+   "file": "lib/copyn.c",
+   "orig": "0x0a26",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  },
+  "lintodev": {
+   "file": "lib/lintodev.c",
+   "orig": "0x0a56",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x039c"
+   ]
+  },
+  "namtouid": {
+   "file": "lib/namtouid.c",
+   "orig": "0x0a9a",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x044e"
+   ]
+  },
+  "tmless": {
+   "file": "lib/tmless.c",
+   "orig": "0x0b24",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  },
+  "tmsecs": {
+   "file": "lib/tmsecs.c",
+   "orig": "0x0b5e",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0778"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 716,
+  "of": 860,
+  "functions": {
+   "main": {
+    "reached": "95/102"
+   },
+   "valid": {
+    "reached": "44/46"
+   },
+   "fixup": {
+    "reached": "0/32"
+   },
+   "loop": {
+    "reached": "49/51"
+   },
+   "bootshut": {
+    "reached": "0/37"
+   },
+   "iline": {
+    "reached": "37/42"
+   },
+   "update": {
+    "reached": "63/79"
+   },
+   "printrep": {
+    "reached": "30/41"
+   },
+   "pnpsplit": {
+    "reached": "148/152"
+   },
+   "checkhol": {
+    "reached": "29/33"
+   },
+   "ssh": {
+    "reached": "17/23"
+   },
+   "lintodev": {
+    "reached": "19/20"
+   },
+   "namtouid": {
+    "reached": "35/44"
+   },
+   "tmless": {
+    "reached": "13/21"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

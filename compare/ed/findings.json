@@ -1,0 +1,699 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/bin/ed",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "compile": {
+   "file": "ed.c",
+   "orig": "0x0042",
+   "size_orig": 1028,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "step": {
+   "file": "ed.c",
+   "orig": "0x0446",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "advance": {
+   "file": "ed.c",
+   "orig": "0x04b0",
+   "size_orig": 704,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getrnge": {
+   "file": "ed.c",
+   "orig": "0x0770",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ecmp": {
+   "file": "ed.c",
+   "orig": "0x07aa",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "onpipe": {
+   "file": "ed.c",
+   "orig": "0x07e0",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "ed.c",
+   "orig": "0x07e6",
+   "size_orig": 476,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
+  },
+  "commands": {
+   "file": "ed.c",
+   "orig": "0x09c2",
+   "size_orig": 1510,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e6"
+   ]
+  },
+  "address": {
+   "file": "ed.c",
+   "orig": "0x0fa8",
+   "size_orig": 416,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09c2"
+   ]
+  },
+  "setdot": {
+   "file": "ed.c",
+   "orig": "0x1148",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09c2"
+   ]
+  },
+  "setall": {
+   "file": "ed.c",
+   "orig": "0x116c",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "setnoaddr": {
+   "file": "ed.c",
+   "orig": "0x119a",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "nonzero": {
+   "file": "ed.c",
+   "orig": "0x11a8",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09c2"
+   ]
+  },
+  "newline": {
+   "file": "ed.c",
+   "orig": "0x11c2",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "filename": {
+   "file": "ed.c",
+   "orig": "0x120e",
+   "size_orig": 296,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "exfile": {
+   "file": "ed.c",
+   "orig": "0x1336",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "onintr": {
+   "file": "ed.c",
+   "orig": "0x1356",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "onhup": {
+   "file": "ed.c",
+   "orig": "0x1394",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "error": {
+   "file": "ed.c",
+   "orig": "0x13e4",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09c2",
+    "0x0fa8",
+    "0x1148",
+    "0x11a8",
+    "0x19b6",
+    "0x1ba6",
+    "0x1cc8",
+    "0x2376",
+    "0x26a8"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
+  },
+  "getchr": {
+   "file": "ed.c",
+   "orig": "0x14a2",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x09c2",
+    "0x0fa8",
+    "0x13e4",
+    "0x25ee"
+   ]
+  },
+  "gettty": {
+   "file": "ed.c",
+   "orig": "0x150a",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "getfile": {
+   "file": "ed.c",
+   "orig": "0x1596",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "putfile": {
+   "file": "ed.c",
+   "orig": "0x16a2",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "append": {
+   "file": "ed.c",
+   "orig": "0x179e",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "unixcom": {
+   "file": "ed.c",
+   "orig": "0x182e",
+   "size_orig": 392,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "quit": {
+   "file": "ed.c",
+   "orig": "0x19b6",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e6"
+   ]
+  },
+  "delete": {
+   "file": "ed.c",
+   "orig": "0x19e4",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "rdelete": {
+   "file": "ed.c",
+   "orig": "0x1a00",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "gdelete": {
+   "file": "ed.c",
+   "orig": "0x1a48",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getline": {
+   "file": "ed.c",
+   "orig": "0x1aac",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09c2"
+   ]
+  },
+  "putline": {
+   "file": "ed.c",
+   "orig": "0x1b0e",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getblock": {
+   "file": "ed.c",
+   "orig": "0x1ba6",
+   "size_orig": 290,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1aac"
+   ]
+  },
+  "blkio": {
+   "file": "ed.c",
+   "orig": "0x1cc8",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1ba6"
+   ]
+  },
+  "init": {
+   "file": "ed.c",
+   "orig": "0x1d08",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e6"
+   ]
+  },
+  "global": {
+   "file": "ed.c",
+   "orig": "0x1dc8",
+   "size_orig": 288,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "join": {
+   "file": "ed.c",
+   "orig": "0x1ee8",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "substitute": {
+   "file": "ed.c",
+   "orig": "0x1f70",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "compsub": {
+   "file": "ed.c",
+   "orig": "0x2026",
+   "size_orig": 242,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getsub": {
+   "file": "ed.c",
+   "orig": "0x2118",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "dosub": {
+   "file": "ed.c",
+   "orig": "0x2146",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "place": {
+   "file": "ed.c",
+   "orig": "0x223e",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "move": {
+   "file": "ed.c",
+   "orig": "0x2272",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "reverse": {
+   "file": "ed.c",
+   "orig": "0x2334",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getcopy": {
+   "file": "ed.c",
+   "orig": "0x2350",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "error1": {
+   "file": "ed.c",
+   "orig": "0x2376",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "execute": {
+   "file": "ed.c",
+   "orig": "0x238a",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "putd": {
+   "file": "ed.c",
+   "orig": "0x241a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09c2",
+    "0x241a"
+   ]
+  },
+  "puts": {
+   "file": "ed.c",
+   "orig": "0x2454",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e6",
+    "0x09c2",
+    "0x13e4",
+    "0x26a8"
+   ]
+  },
+  "putchr": {
+   "file": "ed.c",
+   "orig": "0x247e",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x09c2",
+    "0x13e4",
+    "0x241a",
+    "0x2454"
+   ]
+  },
+  "crblock": {
+   "file": "ed.c",
+   "orig": "0x2558",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1ba6"
+   ]
+  },
+  "getkey": {
+   "file": "ed.c",
+   "orig": "0x25ee",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e6"
+   ]
+  },
+  "crinit": {
+   "file": "ed.c",
+   "orig": "0x26a8",
+   "size_orig": 682,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07e6",
+    "0x2952"
+   ]
+  },
+  "makekey": {
+   "file": "ed.c",
+   "orig": "0x2952",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1d08"
+   ]
+  },
+  "globaln": {
+   "file": "ed.c",
+   "orig": "0x29cc",
+   "size_orig": 402,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "eopen": {
+   "file": "ed.c",
+   "orig": "0x2b5e",
+   "size_orig": 318,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no test of the directory of the file"
+    }
+   ]
+  },
+  "eclose": {
+   "file": "ed.c",
+   "orig": "0x2c9c",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x13e4"
+   ]
+  },
+  "mkfunny": {
+   "file": "ed.c",
+   "orig": "0x2cba",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getime": {
+   "file": "ed.c",
+   "orig": "0x2d20",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "chktime": {
+   "file": "ed.c",
+   "orig": "0x2d40",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "newtime": {
+   "file": "ed.c",
+   "orig": "0x2d60",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "red": {
+   "file": "ed.c",
+   "orig": "0x2d76",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "save": {
+   "file": "ed.c",
+   "orig": "0x2dc0",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "undo": {
+   "file": "ed.c",
+   "orig": "0x2e00",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ },
+ "note": "Phase A started 2026-11-25 (handoff: host/increments/161-bin-phase-a.md, \"ed: phase A started\"). Source: System III ed.c with the WEGA sccsid, setret/longret for setjmp/longjmp (WEGA has no setjmp.h), -DPWB. libc-v4 extended for ed (fakcu, strncpy 0_2, chown, dup, pipe; mktemp in front of setret). Open: ustat (not among the members of the original: RESEARCH?) and execlp (no libc defines it: execvp or execl in WEGA).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 3760,
+  "of": 3918,
+  "functions": {
+   "compile": {
+    "reached": "296/311"
+   },
+   "onpipe": {
+    "reached": "0/3"
+   },
+   "main": {
+    "reached": "142/151"
+   },
+   "commands": {
+    "reached": "456/472"
+   },
+   "address": {
+    "reached": "143/145"
+   },
+   "filename": {
+    "reached": "97/101"
+   },
+   "onintr": {
+    "reached": "14/18"
+   },
+   "onhup": {
+    "reached": "24/25"
+   },
+   "error": {
+    "reached": "54/57"
+   },
+   "putfile": {
+    "reached": "68/79"
+   },
+   "append": {
+    "reached": "41/44"
+   },
+   "unixcom": {
+    "reached": "122/128"
+   },
+   "quit": {
+    "reached": "15/16"
+   },
+   "getblock": {
+    "reached": "55/91"
+   },
+   "blkio": {
+    "reached": "19/21"
+   },
+   "global": {
+    "reached": "93/99"
+   },
+   "compsub": {
+    "reached": "75/81"
+   },
+   "dosub": {
+    "reached": "83/87"
+   },
+   "place": {
+    "reached": "18/20"
+   },
+   "error1": {
+    "reached": "6/8"
+   },
+   "crblock": {
+    "reached": "49/54"
+   },
+   "crinit": {
+    "reached": "212/216"
+   },
+   "globaln": {
+    "reached": "121/129"
+   },
+   "eopen": {
+    "reached": "95/99"
+   },
+   "mkfunny": {
+    "reached": "42/43"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

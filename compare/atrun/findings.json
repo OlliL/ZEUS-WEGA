@@ -1,0 +1,104 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/lib/atrun",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "atrun.c",
+   "orig": "0x0042",
+   "size_orig": 378,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "kept bug of the original: close(fp) of a FILE pointer; the bss word behind nowyear (uniqno) is a guessed name: no code uses it",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the job must have the mode 0100440; its first character decides between sh and csh"
+    }
+   ]
+  },
+  "makenowtime": {
+   "file": "atrun.c",
+   "orig": "0x01bc",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "updatetime": {
+   "file": "atrun.c",
+   "orig": "0x01fc",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "run": {
+   "file": "atrun.c",
+   "orig": "0x023c",
+   "size_orig": 296,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "csh for a job of csh; the file descriptors of it"
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 177,
+  "of": 231,
+  "functions": {
+   "main": {
+    "reached": "82/109"
+   },
+   "updatetime": {
+    "reached": "14/19"
+   },
+   "run": {
+    "reached": "63/85"
+   }
+  },
+  "reason": "A job that fails to run (fork, exec), updatetime on a file that cannot be written."
+ }
+}

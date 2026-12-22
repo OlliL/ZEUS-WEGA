@@ -1,0 +1,13 @@
+# 1.5 is the version on WEGA 3.1
+
+COPYDISK_VERSION = 1.5
+PREFIX = /
+
+all:
+	cd $(COPYDISK_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $@
+
+clean:
+	cd $(COPYDISK_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $@
+
+install:
+	cd $(COPYDISK_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)

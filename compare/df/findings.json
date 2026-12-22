@@ -1,0 +1,123 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1 (with OLD_D53 since 2026-11-24, for nlist of libc-v9)",
+ "binary": "/bin/df",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "df.c",
+   "orig": "0x0042",
+   "size_orig": 476,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "as System III, with the table of getnmount (M, Mp, nmount: names guessed) instead of M[NMOUNT] and the division of the read count.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the size of the mount table from the kernel (getnmount)"
+    }
+   ]
+  },
+  "printit": {
+   "file": "df.c",
+   "orig": "0x021e",
+   "size_orig": 258,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "WEGA: no ustat; the free blocks counted with alloc in both branches, sync first.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the free blocks counted by alloc() in place of ustat"
+    }
+   ]
+  },
+  "alloc": {
+   "file": "df.c",
+   "orig": "0x0320",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021e"
+   ]
+  },
+  "bread": {
+   "file": "df.c",
+   "orig": "0x03d8",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x021e",
+    "0x0320"
+   ]
+  },
+  "getnmount": {
+   "file": "df.c",
+   "orig": "0x042e",
+   "size_orig": 222,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "name guessed (no symbols); written from the code: nlist(\"/wega\") of _Nmount, read from /dev/kmem, calloc of the table; the test after calloc is mp == 0 (the parameter, not *mp: a bug of the original, kept).",
+   "symptoms": [
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  }
+ },
+ "note": "libc-v9.a: calloc 0_2 (the System III calloc with size declared int, not unsigned: num *= size takes size from r6, 2026-11-24), nlist 0_1 (ccv1 with OLD_D53: no return temporary in nlist, its frame over 1250 bytes; readby keeps it), stat, sync. The corpus is thin: the emulator has no /dev/kmem (increment 162).",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 336,
+  "of": 374,
+  "functions": {
+   "main": {
+    "reached": "145/154"
+   },
+   "getnmount": {
+    "reached": "36/65"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

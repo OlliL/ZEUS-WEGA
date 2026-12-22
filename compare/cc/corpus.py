@@ -1,0 +1,61 @@
+"""Corpus of the driver cc (host/recon/corpusrun.py): the command lines of cmdlines.txt, run with -:n -:z (nothing is
+executed: compared are the command lines the driver builds, its messages, its exit status and the files afterwards); the
+original against the shipped build and the host build. scc (compare/scc/corpus.py) uses the same lines."""
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
+
+NAME = 'cc'
+ORIG = 'bin/cc'
+PROG = 'cc'
+CANDIDATES = {'wega': 'src/common/cmd/cc/build/nonseg/cc', 'host': 'host/cc/cc'}
+SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+# pass paths that exist in both worlds, so that the access() tests agree
+PASSES = '-TO/bin/sh -TP/bin/sh'    # /bin/ld does not exist on macOS
+
+
+# the passes of the host driver (next to it, host/cc) and their names on WEGA
+HOSTPASSES = [('cpp/cpp', '/lib/cpp'), ('cparse/cparse', '/lib/cparse'), ('cparse/scparse', '/lib/scparse'), ('gopt/gopt', '/lib/gopt'),
+              ('codgen/codgen', '/lib/codgen'), ('codgen/scodgen', '/lib/scodgen'), ('popt/popt', '/lib/popt'),
+              ('popt/spopt', '/lib/spopt'), ('../cas/cas', '/bin/cas'), ('../ld/ld', '/bin/ld'), ('../ld/sld', '/bin/sld')]
+
+
+def normalize(what, data):
+    """the process id in the names of the temporary files (cc.<pid>.<x>); the passes and the files of the host driver as on WEGA"""
+    if isinstance(data, str):
+        h = os.path.realpath(os.path.join(REPO, 'host', 'cc'))
+        for rel, name in HOSTPASSES:
+            data = data.replace(h + '/' + rel, name)
+        root = os.environ.get('WEGA_ROOT')     # crt0 and libc of the host driver below the tree
+        if root:
+            data = data.replace(root.rstrip('/') + '/lib/', '/lib/').replace(root.rstrip('/') + '/z/', '/z/')
+        return re.sub(r'cc\.-?[0-9]+', 'cc.PID', data)
+    return data
+
+
+def make_host_setup(prog, candidate):
+    def host_setup(progdir):
+        """the driver finds its passes next to its executable (host/cc): the candidate becomes a link to it"""
+        p = os.path.join(progdir, prog)
+        os.remove(p)
+        os.symlink(os.path.join(REPO, candidate), p)
+    return host_setup
+
+
+host_setup = make_host_setup(PROG, CANDIDATES['host'])
+
+
+def lines_case(prog):
+    """one case: the starting files, then for every line of cmdlines.txt the driver, then the files"""
+    t = ["host: echo 'main(){}' > a.c; echo 'f(){}' > b.c; : > x.s; : > y.o; : > z.f"]
+    for args in open(os.path.join(HERE, 'cmdlines.txt')).read().split('\n'):
+        if args.strip():
+            t += ['host: rm -f *.o', 'step: %s -:n -:z %s %s' % (prog, PASSES, args), 'host: ls']
+    t += ['expect: output contains /lib/cpp']
+    return '\n'.join(t) + '\n'
+
+
+def generate(g):
+    yield g.case(None, None, lines_case(PROG), name='cmdlines')

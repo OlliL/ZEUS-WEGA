@@ -1,0 +1,284 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 13005,
+  "of": 13757,
+  "functions": {
+   "main": {
+    "reached": "1/2"
+   },
+   "flushrun": {
+    "reached": "98/113"
+   },
+   "dataaddr": {
+    "reached": "62/86"
+   },
+   "datalong": {
+    "reached": "16/23"
+   },
+   "datarep": {
+    "reached": "31/33"
+   },
+   "finish": {
+    "reached": "177/180"
+   },
+   "dbgsym": {
+    "reached": "149/151"
+   },
+   "putz": {
+    "reached": "51/55"
+   },
+   "fillufl": {
+    "reached": "23/27"
+   },
+   "copyleft": {
+    "reached": "50/58"
+   },
+   "store_pseudo": {
+    "reached": "72/81"
+   },
+   "load": {
+    "reached": "132/143"
+   },
+   "store": {
+    "reached": "117/136"
+   },
+   "dropcode": {
+    "reached": "35/39"
+   },
+   "unary": {
+    "reached": "123/133"
+   },
+   "binary": {
+    "reached": "129/133"
+   },
+   "gencall": {
+    "reached": "77/79"
+   },
+   "casepush": {
+    "reached": "17/21"
+   },
+   "chainnext": {
+    "reached": "29/32"
+   },
+   "fillchain": {
+    "reached": "57/60"
+   },
+   "casejump": {
+    "reached": "41/43"
+   },
+   "jumpback": {
+    "reached": "77/87"
+   },
+   "reljump": {
+    "reached": "49/51"
+   },
+   "structjump": {
+    "reached": "38/43"
+   },
+   "negjump": {
+    "reached": "47/60"
+   },
+   "setlabel": {
+    "reached": "352/386"
+   },
+   "assign": {
+    "reached": "85/87"
+   },
+   "addlong": {
+    "reached": "36/39"
+   },
+   "putconst": {
+    "reached": "109/118"
+   },
+   "dataadr": {
+    "reached": "33/42"
+   },
+   "varaddr": {
+    "reached": "32/34"
+   },
+   "addr": {
+    "reached": "24/26"
+   },
+   "convert": {
+    "reached": "99/122"
+   },
+   "errorp": {
+    "reached": "22/31"
+   },
+   "start": {
+    "reached": "6/9"
+   },
+   "quit": {
+    "reached": "90/93"
+   },
+   "chktable": {
+    "reached": "14/19"
+   },
+   "newobj": {
+    "reached": "133/138"
+   },
+   "hashstat": {
+    "reached": "71/74"
+   },
+   "numtext": {
+    "reached": "86/103"
+   },
+   "endline": {
+    "reached": "143/150"
+   },
+   "stars": {
+    "reached": "0/23"
+   },
+   "addstmt": {
+    "reached": "21/30"
+   },
+   "giveup": {
+    "reached": "504/517"
+   },
+   "compile": {
+    "reached": "112/117"
+   },
+   "pctfull": {
+    "reached": "33/38"
+   },
+   "putstr": {
+    "reached": "0/13"
+   },
+   "putdec": {
+    "reached": "20/132"
+   },
+   "same": {
+    "reached": "155/170"
+   },
+   "next": {
+    "reached": "188/196"
+   },
+   "decimal": {
+    "reached": "43/52"
+   },
+   "hexnum": {
+    "reached": "44/46"
+   },
+   "trace": {
+    "reached": "7/15"
+   },
+   "PUTSEQ": {
+    "reached": "59/61"
+   },
+   "OPEN": {
+    "reached": "73/107"
+   },
+   "DELETE": {
+    "reached": "22/24"
+   },
+   "pmain": {
+    "reached": "49/53"
+   },
+   "bstream": {
+    "reached": "17/20"
+   },
+   "skipstmt": {
+    "reached": "43/47"
+   },
+   "constexpr": {
+    "reached": "51/55"
+   },
+   "constprim": {
+    "reached": "132/141"
+   },
+   "constterm": {
+    "reached": "157/158"
+   },
+   "compmod": {
+    "reached": "56/57"
+   },
+   "padding": {
+    "reached": "33/37"
+   },
+   "allocate": {
+    "reached": "70/72"
+   },
+   "simpletype": {
+    "reached": "60/62"
+   },
+   "putstring": {
+    "reached": "23/25"
+   },
+   "addrconst": {
+    "reached": "100/108"
+   },
+   "vardecls": {
+    "reached": "76/77"
+   },
+   "nextid": {
+    "reached": "17/19"
+   },
+   "typedecls": {
+    "reached": "54/55"
+   },
+   "pointertype": {
+    "reached": "220/231"
+   },
+   "recordtype": {
+    "reached": "81/87"
+   },
+   "initvalue": {
+    "reached": "235/243"
+   },
+   "initlist": {
+    "reached": "197/201"
+   },
+   "initvars": {
+    "reached": "59/62"
+   },
+   "rdbyte": {
+    "reached": "19/21"
+   },
+   "rdtok": {
+    "reached": "20/22"
+   },
+   "rdnum": {
+    "reached": "43/47"
+   },
+   "initprim": {
+    "reached": "201/223"
+   },
+   "readinit": {
+    "reached": "90/92"
+   },
+   "initconv": {
+    "reached": "55/66"
+   },
+   "idlist": {
+    "reached": "188/190"
+   },
+   "procdecl": {
+    "reached": "244/250"
+   },
+   "ifstmt": {
+    "reached": "123/126"
+   },
+   "call": {
+    "reached": "177/183"
+   },
+   "assignment": {
+    "reached": "156/161"
+   },
+   "selectors": {
+    "reached": "266/286"
+   },
+   "leftside": {
+    "reached": "44/47"
+   },
+   "factor": {
+    "reached": "212/225"
+   },
+   "relation": {
+    "reached": "123/127"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

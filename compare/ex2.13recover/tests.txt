@@ -1,0 +1,86 @@
+# The cases of the corpus of ex2.13recover (compare/ex2.13recover/corpus.py); the format: host/recon/casefile.py.
+# src = src/common/cmd/ex/exrecover.c. The buffers are made by the original ex of the tree: :preserve saves the buffer of /tmp
+# to /usr/preserve (by /usr/lib/ex2.13preserve); the user hans (50) owns them.
+
+== usage
+# src: neither -r nor two arguments: " Wrong number of arguments to exrecover", exit 1
+-- case
+machine: user 50 7
+step: /usr/lib/ex2.13recover
+step: /usr/lib/ex2.13recover a b c
+
+== none
+# src listfiles: no buffer of the user: "No files saved."
+-- case
+machine: user 50 7
+host: mkdir -p "$Z8K_OVERLAY/usr/preserve"
+step: /usr/lib/ex2.13recover -r
+
+== saved
+# a buffer preserved by ex (the commands through a pipe: ex seeks a file on its standard input to the end), listed by
+# -r, written back by DIR NAME; a name that has no buffer: " File not found"
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- cmds
+a
+line one
+line two
+line three
+.
+preserve
+q!
+-- cmds2
+a
+other text
+.
+preserve
+q!
+-- case
+machine: pids
+machine: user 50 7
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR" "$Z8K_OVERLAY/usr/preserve"
+step: sh -c 'cat cmds | /bin/ex f'
+step: sh -c 'ls /usr/preserve | wc -l'
+step: /usr/lib/ex2.13recover -r
+step: /usr/lib/ex2.13recover /usr/preserve f
+step: /usr/lib/ex2.13recover /usr/preserve nosuch
+step: /usr/lib/ex2.13recover /nodir f
+
+== versions
+# src findtmp, searchdir: two buffers of the same name (the newest is taken: ", newest of 2 saved"), a second name; one
+# copy in /tmp (DIR is searched first, then /usr/preserve); -r sorts by name, then the newest first
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- cmds
+a
+first version
+.
+preserve
+q!
+-- cmds2
+a
+second version
+with two lines
+.
+preserve
+q!
+-- cmds3
+a
+of another file
+.
+preserve
+q!
+-- case
+machine: pids
+machine: user 50 7
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR" "$Z8K_OVERLAY/usr/preserve"
+step: sh -c 'cat cmds | /bin/ex f'
+step: sh -c 'cat cmds3 | /bin/ex g'
+step: sh -c 'cat cmds2 | /bin/ex f'
+step: /usr/lib/ex2.13recover -r
+step: /usr/lib/ex2.13recover /usr/preserve f
+step: sh -c 'mv /usr/preserve/`ls /usr/preserve | sed -n 2p` /tmp'
+step: /usr/lib/ex2.13recover /tmp g
+step: /usr/lib/ex2.13recover /tmp f

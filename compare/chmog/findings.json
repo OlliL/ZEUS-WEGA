@@ -1,0 +1,109 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/etc/chmog",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "chmog.c",
+   "orig": "0x0042",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "The name in argv[0] decides: chmog, chog, else \"huh?, command not understood\". chog passes the flag -2 (any value but 1)."
+  },
+  "chmog": {
+   "file": "chmog.c",
+   "orig": "0x00dc",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "change": {
+   "file": "chmog.c",
+   "orig": "0x0110",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x00dc"
+   ],
+   "note": "The loop over the files: 'if (flag == 1 && chmod() == -1) perror; else if (chown() == -1) perror; else continue;' - comjump merges the two perror copies and keeps the first; codemove then puts the block behind the entry jump, as in the original.",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-IF-LAYOUT"
+   ]
+  },
+  "number": {
+   "file": "chmog.c",
+   "orig": "0x01f2",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x00dc",
+    "0x0110"
+   ],
+   "note": "`n *= base; n += c - '0';` (two stores of the original); the bound of a digit is `'0' + base - 1`."
+  },
+  "error": {
+   "file": "chmog.c",
+   "orig": "0x0264",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x00dc",
+    "0x0110"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 192,
+  "of": 197,
+  "functions": {
+   "main": {
+    "reached": "49/52"
+   },
+   "error": {
+    "reached": "13/15"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

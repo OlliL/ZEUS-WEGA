@@ -1,0 +1,13 @@
+# 1.1 is the version on WEGA 3.1
+
+DOSCOPY_VERSION = 1.1
+PREFIX = /
+
+all:
+	cd $(DOSCOPY_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $@
+
+clean:
+	cd $(DOSCOPY_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $@
+
+install:
+	cd $(DOSCOPY_VERSION) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)

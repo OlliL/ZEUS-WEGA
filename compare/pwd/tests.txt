@@ -1,0 +1,43 @@
+# The cases of the corpus of pwd (compare/pwd/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/pwd.c.
+
+== here
+# src: the path of the working directory, found by walking up with ".."
+-- case
+step: pwd
+
+== with-files
+# the other entries of the directories do not matter
+-- d/f
+x
+-- e
+-- case
+step: pwd
+
+== args
+# src: arguments are not looked at
+-- case
+step: pwd a b
+
+== root
+# src: in /: the i-node is its own parent
+-- case
+step: sh -c 'cd /; pwd; cd /bin; pwd; cd /usr; pwd; cd /usr/lib/uucp; pwd'
+
+== no-read
+# src: a directory above that cannot be read, or not be entered
+-- case
+machine: user 100 10
+step: sh -c 'mkdir d d/e; cd d/e; chmod 333 ..; pwd; chmod 755 ..; chmod 0 .; pwd; chmod 755 .'
+step: sh -c 'mkdir f f/e f/e/g; cd f/e/g; chmod 444 ..; pwd; echo $?'
+host: chmod 755 f/e d/e
+
+== removed
+# src: the directory is gone from its parent: the read ends
+-- case
+step: sh -c 'mkdir d d/e; cd d/e; (cd ..; rmdir e); pwd; echo $?'
+
+== long
+# src cat: more than 511 characters: the part it has so far, without an error
+-- case
+step: sh -c 'i=0; while test $i -lt 40; do mkdir aaaabbbbccccdd; cd aaaabbbbccccdd; i=`expr $i + 1`; done; pwd'
+host: rm -rf aaaabbbbccccdd

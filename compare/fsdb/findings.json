@@ -1,0 +1,250 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/etc/fsdb",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "fsdb.c",
+   "orig": "0x0042",
+   "size_orig": 3164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "Only bp is a register variable (System III: cptr, c, iptr too).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages; two sectors (setret)"
+    },
+    {
+     "verdict": "wega",
+     "reason": "cptr and iptr are no register variables (every compiler would give them registers)"
+    }
+   ]
+  },
+  "getnumb": {
+   "file": "fsdb.c",
+   "orig": "0x0c9e",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "get": {
+   "file": "fsdb.c",
+   "orig": "0x0da6",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x1d82"
+   ]
+  },
+  "icheck": {
+   "file": "fsdb.c",
+   "orig": "0x0e70",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "putf": {
+   "file": "fsdb.c",
+   "orig": "0x0eaa",
+   "size_orig": 402,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "put": {
+   "file": "fsdb.c",
+   "orig": "0x103c",
+   "size_orig": 356,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "case 4 stores a long: *(long *)bptr"
+    }
+   ]
+  },
+  "getblk": {
+   "file": "fsdb.c",
+   "orig": "0x11a0",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "insert": {
+   "file": "fsdb.c",
+   "orig": "0x12ac",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "allign": {
+   "file": "fsdb.c",
+   "orig": "0x12d4",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "err": {
+   "file": "fsdb.c",
+   "orig": "0x1346",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
+  },
+  "devcheck": {
+   "file": "fsdb.c",
+   "orig": "0x1396",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "nullblk": {
+   "file": "fsdb.c",
+   "orig": "0x13c2",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "dircheck": {
+   "file": "fsdb.c",
+   "orig": "0x13e0",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "puta": {
+   "file": "fsdb.c",
+   "orig": "0x1410",
+   "size_orig": 480,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "fprnt": {
+   "file": "fsdb.c",
+   "orig": "0x15f0",
+   "size_orig": 1936,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "maj and min decimal (%3.3d) from di_addr[1] and di_addr[2] (System III: octal, di_addr[1] and di_addr[0]).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "major and minor decimal, from other bytes of the address"
+    }
+   ]
+  },
+  "reload": {
+   "file": "fsdb.c",
+   "orig": "0x1d80",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "bcomp": {
+   "file": "fsdb.c",
+   "orig": "0x1dee",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "bmap": {
+   "file": "fsdb.c",
+   "orig": "0x1e38",
+   "size_orig": 306,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 2148,
+  "of": 2350,
+  "functions": {
+   "main": {
+    "reached": "809/901"
+   },
+   "getnumb": {
+    "reached": "72/77"
+   },
+   "get": {
+    "reached": "54/64"
+   },
+   "putf": {
+    "reached": "117/122"
+   },
+   "put": {
+    "reached": "90/112"
+   },
+   "getblk": {
+    "reached": "76/80"
+   },
+   "allign": {
+    "reached": "39/40"
+   },
+   "err": {
+    "reached": "19/23"
+   },
+   "puta": {
+    "reached": "124/144"
+   },
+   "fprnt": {
+    "reached": "525/564"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

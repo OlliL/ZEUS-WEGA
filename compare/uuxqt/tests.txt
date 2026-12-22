@@ -1,0 +1,428 @@
+# The cases of the corpus of uuxqt (compare/uuxqt/corpus.py); the format: host/recon/casefile.py. src =
+# src/common/cmd/uucp/uuxqt.c: the lock LCK.XQT, every X. file of the spool whose files are there is run, then removed.
+
+== empty
+# src: no X. file: the lock is taken and removed again
+-- case
+step: /usr/lib/uucp/uuxqt
+
+== unknown-flag
+# src: an unknown flag: "unknown flag -z" (WEGA: fprintf, 3BSD had sprintf(stderr, ...)), then as empty
+-- case
+step: /usr/lib/uucp/uuxqt -z
+expect: output contains "unknown flag -z"
+
+== echo
+# src: an X. file with the allowed command echo (L-cmd): run with its output to /dev/null, status 0 (no mail), the X.
+# file removed
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucp && printf 'U root wega\nC echo hello\n' > $Z8K_OVERLAY/usr/spool/uucp/X.wegaX0001
+step: /usr/lib/uucp/uuxqt
+
+== missing-file
+# src: an X. file whose required file (F line) is not there: not run, left in the spool
+-- case
+host: mkdir -p $Z8K_OVERLAY/usr/spool/uucp && printf 'U root wega\nF D.wegaB0001\nI D.wegaB0001\nC cat\n' > $Z8K_OVERLAY/usr/spool/uucp/X.wegaX0002
+step: /usr/lib/uucp/uuxqt
+
+== run
+# the standard input and output of a command, ~ in its arguments, a file under its name in .XQTDIR
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+F D.WEGAB0001
+I D.WEGAB0001
+F D.WEGAA0002 name
+O /usr/work/out WEGA
+C cat - name ~hans/h
+-- L/usr/spool/uucp/D.WEGAB0001
+standard input
+-- L/usr/spool/uucp/D.WEGAA0002
+the file name
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt
+step: cat /usr/work/out
+step: sh -c 'cd /usr/spool/mail; for i in *; do echo "== $i"; cat $i; done; ls /usr/lib/uucp/.XQTDIR'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'the file name'
+expect: output contains 'von hans'
+
+== run-remote
+# the output goes to another system: a C. file, then uucico
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans other
+O ~/result other
+C echo hello
+-- L/usr/spool/uucp/X.WEGAX0002
+U hans other
+O out third
+C echo to third
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt
+step: sh -c 'cd /usr/spool/mail; for i in *; do echo "== $i"; cat $i; done; ls /usr/lib/uucp/.XQTDIR'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains '~/result hans - D.otherO'
+expect: output contains '/usr/spool/uucp/out hans - D.thirdO'
+
+== status
+# a command that fails: mail to the user here, rmail does not say it; the status is written behind the output
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+O /usr/work/o1 WEGA
+C cat nofile
+-- L/usr/spool/uucp/X.WEGAX0003
+U hans WEGA
+C rmail nobody
+-- L/usr/spool/uucp/X.WEGAX0004
+U nobody WEGA
+C mail nobody
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt
+step: cat /usr/work/o1
+step: sh -c 'cd /usr/spool/mail; for i in *; do echo "== $i"; cat $i; done; ls /usr/lib/uucp/.XQTDIR'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'uuxqt cmd (cat nofile)'
+
+== status-remote
+# a command of another system that fails: the mail goes back by uux
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0002
+U karl other
+C cat nofile
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt
+step: sh -c 'cd /usr/spool/mail; for i in *; do echo "== $i"; cat $i; done; ls /usr/lib/uucp/.XQTDIR'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'rmail karl'
+
+== denied
+# a command that is not in L-cmd, also behind a semicolon or a pipe; the files it needs go too
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+F D.WEGAB0001
+C rm -rf /
+-- L/usr/spool/uucp/X.WEGAX0002
+U hans WEGA
+C echo a ; rm x
+-- L/usr/spool/uucp/X.WEGAX0003
+U hans WEGA
+C echo a | cat ^ pr
+-- L/usr/spool/uucp/D.WEGAB0001
+x
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt
+step: sh -c 'cd /usr/spool/mail; for i in *; do echo "== $i"; cat $i; done; ls /usr/lib/uucp/.XQTDIR'
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'XQT DENIED'
+
+== no-list
+# without L-cmd every command is allowed
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+O /usr/work/out WEGA
+C date +%y
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /bin/rm -f /usr/lib/uucp/L-cmd
+step: /usr/lib/uucp/uuxqt
+step: cat /usr/work/out
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== needed
+# a needed file is missing: the command waits; a file here may be needed by its path; an empty X. file runs the command of the one before again
+# # (KNOWLEDGE.md)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+F D.no
+C echo a
+-- L/usr/spool/uucp/X.WEGAX0002
+U hans WEGA
+F /usr/work/f
+C echo b
+-- L/usr/spool/uucp/X.WEGAX0003
+
+-- L/usr/spool/uucp/Y
+x
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== debug
+# -x
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+F D.WEGAA0002 name
+O /usr/work/out WEGA
+C cat name
+-- L/usr/spool/uucp/D.WEGAA0002
+x
+-- L/usr/spool/uucp/X.WEGAX0002
+C rm x
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt -x9
+step: /usr/lib/uucp/uuxqt -x
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'exit cmd - 0'
+
+== locked
+# another uuxqt runs: it ends at once; an old lock
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+C echo a
+-- L/usr/spool/uucp/LCK.XQT
+x
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== old-lock
+# an old lock is taken away
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+C echo a
+-- L/usr/spool/uucp/LCK.XQT
+x
+-- case
+machine: user 0 0
+machine: pids
+machine: time 2100000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /usr/lib/uucp/uuxqt
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== link-fails
+# mvxfiles: .XQTDIR is a file
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+zwei
+-- L/usr/work/g
+drei
+-- L/usr/hans/h
+von hans
+-- L/usr/spool/uucp/X.WEGAX0001
+U hans WEGA
+F D.WEGAA0002 name
+C cat name
+-- L/usr/spool/uucp/D.WEGAA0002
+x
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; true
+step: /bin/rmdir /usr/lib/uucp/.XQTDIR
+step: /bin/cp /usr/work/f /usr/lib/uucp/.XQTDIR
+step: /usr/lib/uucp/uuxqt
+step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+expect: output contains 'LINK RET'

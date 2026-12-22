@@ -1,0 +1,73 @@
+{
+ "commit": "5f0fc784",
+ "defined_not_used": [],
+ "modules": {
+  "src/common/cmd/queuer/acfdigest.o": {
+   "OLD_D65": {}
+  },
+  "src/common/cmd/queuer/backmgr.o": {
+   "OLD_D65": {
+    "_backmgr": 88
+   }
+  },
+  "src/common/cmd/queuer/dqueuer.o": {
+   "OLD_D65": {
+    "_dispatch": 22
+   }
+  },
+  "src/common/cmd/queuer/icom.o": {
+   "OLD_D65": {
+    "_setstat": 15
+   }
+  },
+  "src/common/cmd/queuer/misc.o": {
+   "OLD_D65": {}
+  },
+  "src/common/cmd/queuer/nq.o": {
+   "OLD_D65": {}
+  },
+  "src/common/cmd/queuer/qparse.o": {
+   "OLD_D65": {}
+  },
+  "src/common/cmd/queuer/summary.o": {
+   "OLD_D65": {
+    "_summary": 11
+   }
+  },
+  "src/common/cmd/queuer/xq.o": {
+   "OLD_D65": {
+    "_main": 37
+   }
+  },
+  "src/common/cmd/queuer/xqmod/acfdigest.o": {
+   "OLD_D65": {}
+  },
+  "src/common/cmd/queuer/xqmod/icom.o": {
+   "OLD_D65": {
+    "_setstat": 15
+   }
+  },
+  "src/common/cmd/queuer/xqmod/misc.o": {
+   "OLD_D65": {}
+  },
+  "src/common/cmd/queuer/xqmod/summary.o": {
+   "OLD_D65": {
+    "_summary": 11
+   }
+  }
+ },
+ "switches": {
+  "OLD_D65": {
+   "builds": [
+    "old/cc/codgen/build/nonsegvq"
+   ],
+   "error": null,
+   "from": [
+    "old/cc/oldcc.h:117"
+   ],
+   "same_binary": false,
+   "sources": "9fa668170421eb5560e850e95c5ef63a97fe73fc"
+  }
+ },
+ "version": "ccvq"
+}

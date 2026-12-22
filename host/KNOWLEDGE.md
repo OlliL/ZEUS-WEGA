@@ -1,0 +1,2655 @@
+# WEGA tool chain: what we know
+
+For the procedure of reconstructing a binary (function starts, libc cut, own code, C work file, findings,
+split, link) read `host/HOWTO_reconstruct.md` first. This file holds the facts.
+
+## Directory layout
+
+- `src/...`  WEGA source code, as it would sit in /usr/src of a WEGA
+  system, compiled by the WEGA tools (cc, scc, cas, as, ld, gld, ...) and
+  meant to build with WEGA's own `make` as well. Layout as in V7
+  (/usr/src/cmd): a command with one source file is a file in `src/common/cmd/`
+  (`ar.c`, `tar.c`, ...); a command with several files or its own libc part
+  has its own subdirectory with its own Makefile (`doscopy`, `standalone`,
+  `BOOT0`, `cas`, `cc`, `size`, `strip`, `ranlib`). Where
+  several shipped versions of a command exist (`pburn` 1.4/2.1/2.3/2.6,
+  `copydisk`, `format`, `verify` 1.5/1.6, `standalone/sa.diags` p8000/p8000c),
+  every version has its own subdirectory and the Makefile one level up builds
+  the version shipped with WEGA 3.1. Start-up variants are in
+  `src/common/lib/libc/nonseg/crt/`, libc.a and slibc.a in `src/common/lib/libc` (`src/common/lib/README.md`), the other libc versions (libc states inside
+  size, strip, ranlib, cc) in `old/lib/oldlibc`, headers in `src/common/head`, kernel in `src/wega/uts`. Objects
+  and programs are built next to the sources. `make` there needs the tool
+  variables (`CC SCC CAS AS LD GLD AR STRIP`; `src/common/cmd/cas` also `SLD`,
+  `YACC`); `src/make_linux.sh` is the owner's wrapper that runs `make`
+  with the original tools under z8k-emu and the host driver `host/cc/cc` as
+  `CC` (it holds the owner's local paths; the generic recipe is in `CLAUDE.md`).
+- `host/...` the Linux side. `z8k-emu` (the oracle that runs the original
+  binaries), `tools` (analysis scripts), and the Linux-native cross tools
+  `cc`, `scc` (the drivers), `popt`, `cas`, `ar` and `ranlib`, `strip`, `size`
+  (`binutils`): their source is in the same directory, they behave like the
+  WEGA originals and replace the emulator calls later. Check scripts and
+  `Makefile` targets: `make -C host check` (cc, ar, binutils, cas, popt,
+  libc, oldcc). `make -C host checkall` builds `src` with the original
+  tools under the emulator (`host/tools/wbin.sh`), installs it into an empty root
+  and compares every file with the original (`cas` differs, see "cas: decompilation").
+- `contrib/wega/...` third-party and own extras, unchanged.
+
+Living document. Goal: rebuild the WEGA tool chain (cc, scc, cas, as, ld, sld,
+gld, ar, ranlib, libc, ...) as C that builds on modern Linux and produces
+byte-identical objects and binaries. Long-term goal: the whole WEGA OS as
+sources. See `HANDOFF_wega_disasm.md` for the state and the next steps, and
+`../CLAUDE.md` for how to compile and where to look things up.
+
+Facts here come from documents (man pages, WEGA-Dienstprogramme Band A/B)
+or from measurements on the original files. Guesses are marked as such.
+
+## Inputs (not in git)
+
+Copyrighted material and original binaries stay out of the repository.
+Local copies used in the work:
+
+- WEGA man pages (man0..man7, manM), German. They are also inside the file
+  tree below as packed files (`usr/man/man1/gld.1.z`); the original `pcat`
+  reads them under the oracle: `z8k-emu -r ROOT /usr/bin/pcat
+  /usr/man/man1/gld.1`.
+- WEGA-Dienstprogramme Band A (calling conventions, Teil 7) and Band B
+  (cas assembler, Teil 2; C specifics, Teil 5), transcribed by the owner
+  (may contain typos).
+- The WEGA file tree from the owner's machine, as an original tar and as a
+  big-endian binary cpio (uuencoded). Not a stock install, but all tool
+  chain files are present. tar and cpio agree byte for byte on every tool
+  chain file; only runtime files (utmp, wtmp, logs, core) differ. This tree
+  is the reference for every "identical": the version
+  subdirectories under `src/common/cmd` build exactly the versions found here (the
+  owner calls them the versions shipped with WEGA 3.1; the SCCS ids in the
+  binaries end in `87wega3.2`; the suffix is a literal string in the binaries, not an
+  identifier with a meaning: the owner reports that the WEGA developers edited out what looked like ZEUS or
+  Zilog provenance from the binaries, so such strings are reproduced as they are, not interpreted or corrected).
+- WEGA 3.1 start and floppy disks (images and raw conversions). The owner
+  compared `BOOT0` and `standalone/sa.diags` with them; `sa.diags` is not
+  part of the file tree.
+- Z8000/Z8001/Z8002 CPU manuals (scans with OCR text) and the books named in
+  the old handoff (Leventhal, Moore, Mateosian). Not in git.
+- Kernel sources (KERN 3.2, EAW/ZFT 1985-89) with the owner's hand
+  decompilations of 17 files (author "O.Lehmann", based on Plexus/V7):
+  clist.s mem.c partab.c sys.c tt0.c tty.c acct.c break.c lock.c nami.c
+  sig.c subr.c sys2.c sys3.c sys4.c sysent.c ureg.c. These are test input,
+  never a reference for byte equality.
+
+Note: the `*.o.asm` kernel listings from 2009 were made with MAME's
+debugger disassembler (not with WEGA's adb) and decode segmented code as
+non-segmented. Not used.
+
+## Ground rules from the owner
+
+The rules for the work (language, git, Makefiles, originals, Plexus) are in `CLAUDE.md`. Not repeated here.
+
+## Files of the tool chain
+
+All binaries are stripped (`SF_STRIP`: no relocation, no symbols).
+Size = s_imsize, I&D = combined (E?07) or separate (E?11).
+
+| file | magic | mode | text | data | bss | modules (SCCS ids in the binary) |
+|---|---|---|---|---|---|---|
+| /bin/cc | E707 | nonseg | 11228 | 2940 | 2192 | driver |
+| /bin/scc | E707 | nonseg | 11240 | 2966 | 2192 | driver |
+| /lib/cpp | E707 | nonseg | 13064 | 3418 | 23766 | cpp.c 1.5, cpy.y 1.2, yylex.c 1.1 |
+| /lib/clist | E707 | nonseg | 5328 | 550 | 1800 | clist.c (no SCCS line; src/common/cmd/clist.c written from the binary), libc-v2 |
+| /lib/cparse | E711 | nonseg | 48896 | 18584 | 28804 | cgram1.y 2.5, code1.c, comm1.c, local1.c, optim1.c, pftn1.c, scan1.c, sym1.c, trees1.c, vinit1.c, xdefs1.c, common, optim |
+| /lib/scparse | E711 | nonseg | 49152 | 18634 | 28804 | same module set as cparse |
+| /lib/codgen | E711 | nonseg | 53760 | 27084 | 17522 | allo3, comm3, lcl3, local3, match3, optim3, order3, rdr3, reader3, regallo3, regs3, table3, table3.nzcc, tr3, wrt3 |
+| /lib/scodgen | E711 | nonseg | 54784 | 28730 | 17512 | as codgen, table3.szcc instead of table3.nzcc |
+| /lib/gopt | E611 | seg (4 segments) | 65534+... | | 42496 | alias2, beta2, comm2, debug2, dom2, ebbo2, flow2, init2, live2, lpind2, lpinv2, quads2, rdr2, reader2, reg2, wrtil2 |
+| /lib/popt, /lib/spopt | E711 | nonseg | 22272 / 22528 | 3308 / 3312 | 3420 | z20.c 1.3, z21.c 1.4, z22.c 1.6, z23.c 1.6 |
+| /bin/cas | E611 | seg (segs 4,5,7,8,9) | 46848 | 38360+1280+1280+1280 | 12328 | parser.y, main.c, getops.c, ifile.c, ofile.c, pst.c, assemble.c, error.c, expr.c, gen.c, instr.c, itable.c, jpr.c, jpr2.c, listing.c, locntr.c, nodes.c, ntable.c, optim.c, p2loop.c, scanner.c, ssymtab.c, stable.c, subr.c, symbols.c, table1.c, table2.c |
+| /bin/ld | E711 | nonseg | 18944 | 2748 | 27082 | ld.c 1.18, copyname.c 1.3, printname.c 1.5, symbols.c 1.8, crt0.s |
+| /bin/sld | E611 | seg | 38912 | 7090 | 31054+63488 | ld.c, ldm.c, dump.c, ext.c, swap.c, copyname.c, printname.c, symbols.c, malloc.c, scrt0.s |
+| /bin/gld | E607 | seg | 22924 | 4652 | 4680 | gld.c, malloc.c |
+| /bin/ar | E707 | nonseg | 10060 | 2296 | 1738 | ar.c 2.2, malloc.c 3.3, crt0.s |
+| /usr/bin/ranlib | E707 | nonseg | 7124 | 568 | 9560 | ranlib.c 1.1 |
+| /bin/nm | E707 | nonseg | 10870 | 1116 | 9278 | nm.c 2.6, malloc.c, crt0.s |
+| /bin/size | E707 | nonseg | 5652 | 518 | 5124 | size.c 2.1, crt0.s |
+| /usr/bin/strip | E707 | nonseg | 8146 | 886 | 5198 | strip.c 1.2, crt0.s |
+| /usr/bin/objhdr, objdu | E707 | nonseg | 6926 / 8684 | 1280 / 1488 | 1036 / 1046 | objhdr.c 1.5, objdu.c 1.3 |
+
+Runtime and libraries: crt0.o, mcrt0.o, scrt0.o, smcrt0.o, libc.a (180
+members), slibc.a (185), libm.a / slibm.a (17), liby.a / sliby.a,
+libl.a / slibl.a, doprnt.o / sdoprnt.o, cnvt.o / scnvt.o, the full
+/usr/include. Each library contains a member `Library.SC` with the SCCS
+ids of the member sources (e.g. `crt0.s Rev 3.2`, `fgets.c 2.1`). libc.a
+has no `__.SYMDEF` (not ranlib'ed). Missing on the machine: libu8000.a /
+slibu8000.a (native disassembler library, disasm(3)), lint1/lint2.
+(`/usr/lib/yaccpar` is there: the original `yacc` runs with it, see "Done:
+parser".)
+
+Oracle pairs with original source and object: `/usr/sys/dev/{lp,udev1..6}.c`
+vs members of `/usr/sys/dev/LIB2`; `/usr/sys/conf/wpar.c` vs `wpar.o`
+(built with `scc -O -c`, see `make.wega`); `bstart.c` vs `bstart.o`.
+The kernel sources cover most members of LIB1/LIB2. Each kernel object
+carries its revision string (e.g. `_breakwstr`).
+
+The kernel assembler sources (mch.s, event.s, fpe.s, ...) are PLZ/ASM
+(`as`), not cas syntax. They are still a ground truth for encodings.
+
+## Compiler pipeline (cc(1), scc(1))
+
+- `cc` (Z8002 code): `/lib/cpp` -> `/lib/cparse` -> [`/lib/gopt`, `-Ol`
+  loops, `-Or` registers and loops] -> `/lib/codgen` -> [`/lib/popt`, `-O`]
+  -> `cas -u -o x.o` -> `ld -X -e start /lib/crt0.o ... /lib/libc.a`.
+  `/lib/clist` for `-Sl`. Profiling `-p` uses mcrt0.o. Temp files /tmp/cc.?.
+- `scc` (Z8001 code): `/lib/cpp` -> `/lib/scparse` -> `/lib/scodgen` ->
+  [`/lib/spopt`] -> `cas -o x.o` -> `sld -X -e start /lib/scrt0.o ...
+  /lib/slibc.a`. No global optimizer.
+- PCC derived (System III C): void, enum, struct assignment, unsigned char,
+  initialised bit fields. `u8000` predefined as 1.
+- Register variables r8..r14 (nonseg, 7) / r8..r13 (seg, 6); `register
+  char` ignored. int/short 16, long 32, pointer 16 (nonseg) / 32 (seg),
+  float 32, double 64 (80 bit in registers).
+
+### Code generator output (strings in scodgen)
+
+The code generator prints cas source through format strings, e.g.:
+
+```
+	.psec data / .data / .even / L%d: / .addr L%d     (switch tables)
+	.psec / .code
+	~L1 := %u / ~L2 := %u                               (frame sizes)
+	}	/* %s */                                         (end of local block)
+	ldm	%s,_stkseg+%d(fp),#%d / ldm _stkseg+%d(fp),%s,#%d
+	ld	r%d,|_stkseg+~L1+%u|(fp)
+	inc	fp,#~L2 / add fp,#~L2 / dec fp,#~L2 / sub fp,#~L2
+	tcc	eq,A1 ... tcc ugt,A1, tcc feq,A1 ... (float compares)
+	.extern	__fltuse
+	.line	%d	%s
+	extsl rq4 / subl rr4,rr4 / ldk A1,#0
+```
+
+So: each function is a local block `{ ... }`, stack frame offsets are
+written as `_stkseg+~L1+n` with `fp` (frame pointer register name), in
+segmented mode as short-offset indexed addresses `|_stkseg+...|(fp)`.
+Floating point uses EPU mnemonics (`fadd`, `fldd`, ...).
+
+## Calling conventions (Band A Teil 7, Band B Teil 5)
+
+- Scratch r0..r7. Safe r8..r14 (nonseg) / r8..r13 (seg).
+- Stack pointer r15 (nonseg) / rr14 (seg); optional frame pointer r14 / rr12.
+- Arguments left to right into r7, r6, ... r2: the highest free register of
+  matching length whose byte subregisters are all free (long -> rr6, rr4,
+  rr2); floating point into fr3..fr0. Once one argument is on the stack, all
+  following ones are too. Results from r2 upward (long in rr2), fr0 upward.
+- Floating point arguments (measured 2026-10-27 with `scc -O -S`): a `double` parameter comes in f3 for the last one, then
+  f2, f1, f0 for the earlier ones (K&R order). The caller stores the value and loads it with `fldd f3,mem`; the callee spills
+  each with `fldd` at the prologue. Word arguments follow the word rule (r6 for the first in the test, r5 r4 r3 r2 after a long).
+  Varargs (`...`) are not in the old cc: the message printer 0x79ca takes the long format in rr6, four words (r5..r2) and four
+  doubles (f0..f3). Its prologue spills the doubles (`fstd` at the frame) and the words, then copies the words to an argument
+  block (words at 0x36, doubles at 0x3e..0x55) and calls the format core 0x7c26 with that block; 0x7c26 walks it like
+  `_doprnt` in `src/common/lib/libc/common/stdio/doprnt.c` (`*(double *)ap`, `_align` for longs).
+- Argument blocks of a call (measured 2026-10-27): a block of words and doubles that is passed by address is built
+  with separate scalar locals (`int wb0; ... double db0;`) and the address of the first one is passed in the call
+  (`&wb0`). Arrays or structs passed by address are stored through a pointer (not frame-direct). Shown by 0x79ca.
+- Saved registers in the frame as after `sub r15,#2n; ldm @r15,rx,#n`.
+- One register serves as frame and stack pointer; no frame chain.
+  setjmp/longjmp are replaced by setret/longret.
+- Big endian.
+
+## cas assembler (Band B Teil 2, cas(1))
+
+- Two passes, yacc parser (`parser.y`, error "Yacc stack overflow"),
+  intermediate file /tmp/as*. Symbols enter the symbol table in order of
+  definition.
+- Options: `-d` internal labels into the symbol table, `-l` listing,
+  `-o objfile`, `-u` undefined symbols become external.
+- Labels: `L:` internal, `L::` global, `~L:` local (only inside `{ }`),
+  `.extern`, `.comm size,names`. Assignment `:=`, global `::=`.
+  Numbers `%FA2E`, `%(8)7726`, `%(2)1001`. Comments `//` and `/* */`.
+  Separators blank, tab, `;`. Strings with escapes incl. `\%nn`.
+- Operators: unary `+ - ^B ^C ^F ^FD ^FS ^S ^O`, binary `* / ^< ^> ^$ ^| ^X
+  + -`, all unsigned 32 bit. `<<seg>>offset` long segmented address,
+  `|addr|` short offset.
+- Directives: `.seg .nonseg .even .odd .line .comm .extern .code .data .bss
+  .psec [name] .csec name .asec .byte .word .long .quad .extend .addr .blkb
+  .blkw .blkl`, debugger `.stable .stabn .stabp .stabr`. Start state: data
+  area of the unnamed psec. Up to 256 sections.
+- `JPR`/`CALLR` pseudo instructions: JR/CALR when the target is in the same
+  section and in range, else JP/CALL. Decided early (long) when `.=` is used
+  or a difference of two relocatables spans an optimisable jump.
+- cas(1) lists as unsupported in this release: floating constants and
+  `^F ^FD ^FS`, `.quad .extend .asec .csec`, `.psec` in nonseg mode,
+  `.line`, `\` continuation, `^B ^C`. (To be checked against the binary;
+  the code generator does emit `.line`.)
+
+## s.out object format (a.out(5), /usr/include/s.out.h)
+
+- Header `struct s_exec`, 24 bytes, big endian: `int s_magic; long s_imsize;
+  long s_bss; unsigned s_segt; unsigned s_syms; long s_entry; unsigned
+  s_flag; unsigned s_codesz; unsigned s_unused`.
+- Magic: E607 / E611 / E605 segmented (combined / separate I&D / overlay),
+  E707 / E711 / E705 nonseg, E507 / E511 / E505 8 bit.
+- Flags: SF_STRIP 1, SF_OPREP 2, SF_Z8 4, SF_Z80 8, SF_SEND 0x10,
+  SF_7FSTK 0x20.
+- Segment table at 0x18, `struct segt` 16 bytes: `char sg_segno, sg_coff,
+  sg_doff, sg_boff; unsigned sg_code, sg_data, sg_bss; int sg_atr; long
+  sg_unused`. sg_atr: CODE 1, DATA 2, BSS 4, STACK 8, OCODE 0x10, ODATA
+  0x20, OBSS 0x40, BOUND 0x80.
+- Then text of all segments, data of all segments, relocation (same size
+  as the image, one word per word, absent if SF_STRIP), symbols.
+  Verified: file size = 24 + s_segt + 2 * s_imsize + s_syms for all kernel
+  and library objects.
+- Relocation word: bit 3 = 1 external: bits 2-0 kind (0 16 bit value /
+  offset, 1 segment part, 2 short segmented address, 3 12 bit relative
+  CALR, 4 16 bit relative LDR/LDAR), bits 15-4 symbol index. Bit 3 = 0:
+  bits 2-1 area (abs, text, data, bss); bit 0 = 1 segmented: bits 15-8
+  segment table index, bits 6-4 kind as above.
+- In the code, a long segmented address to an external symbol is stored as
+  `8000 0000` (segment bit set, offset = addend).
+- `struct s_nlist` 14 bytes: `long sn_value; char sn_type; char sn_segt;
+  char sn_name[8]`. Long names: `sn_name[0]` has bit 7 set, low 7 bits =
+  length including the length byte; the name continues over the following
+  entries, zero padded to whole entries. Types N_UNDF 0, N_ABS 1, N_CODE 2,
+  N_DATA 3, N_BSS 4, N_REG 0x14, N_SN 0x1E, N_FN 0x1F, flags N_EXT 0x20,
+  N_SEG 0x40. Undefined external with value != 0: common of that size.
+- The symbol number in an external relocation word counts 14-byte entries,
+  so a long name that spills into following entries also uses up their
+  numbers (e.g. section name `udev2_s_p` takes two). Verified: with this
+  numbering all 13882 external relocations of the libraries point to
+  undefined symbols.
+- Objects from PLZ/ASM (`as`) carry section name symbols (N_SN) like
+  `udev2_s_p` / `udev2_s_d`.
+- Segmented C objects (scc) have two segment table entries (code in segment
+  0, data in segment 1; data symbols have values 0x01xxxxxx). A
+  hand-written cas object (clist.o) has one entry with code and data.
+
+## ar format (ar(5), /usr/include/ar.h)
+
+`ARMAG` 0177545 (0xFF65), then per member `struct ar_hdr { char
+ar_name[14]; long ar_date; char ar_uid; char ar_gid; int ar_mode; long
+ar_size; }` (26 bytes), data padded to even length. ranlib adds a first
+member `__.SYMDEF` (entries of 12 bytes, see the ranlib section; checked
+against the `__.SYMDEF` that the original ranlib produces under the oracle,
+see "ranlib, strip, size on the host").
+
+## ld / sld / gld (ld(1), sld(1), gld(1))
+
+- ld: nonseg and 8 bit. Options -b, -d, -e, -i, -l x (/lib, /usr/lib,
+  /z/bin/lib), -N s|l, -o, -r, -s, -t, -u, -w, -x, -X (keep locals except
+  section names and names starting with `L`). Reserved _etext, _edata, _end.
+  Libraries are searched once in order.
+- ld and sld take no archive member for a common (an undefined name with a size): measured 2026-11-29
+  (`host/recon/matrixfind.py --log`, the names of code of each program before strip against the members taken):
+  /bin/chkin (ld) has not the member of _tmpnam and _tmpfile, /bin/ps (sld) not that of _swap, though each defines
+  a name that is a common of the program.
+- sld: segmented; -M/-R map sections to segments, segments 0..127;
+  `__.SYMDEF` is searched repeatedly. Kernel link: `sld -Ns -o wega -e start
+  -X -i -Ms62 ...`.
+- Which linker (measured): `scc` links with `/bin/sld`, with `-X -e start -z`. The string `gld` does
+  not occur in the `/bin/scc` binary, so `gld` is not part of the `scc` pipeline (the driver `host/cc`
+  built as `scc` is checked against the original, 74 command lines identical). `gld` is for very
+  large programs and is called by hand (owner). Do not confuse the two (`sld`, not `gld`).
+- gld (gld(1), `gld.1 1.0`, "segmented U8001 loader for very large programs"):
+  segmented like sld; sections can be placed in logical segments, the
+  default mapping is text in segments 0-31, data 32-63, bss 64-95, stack
+  segment 128; segments can grow to `0xFFFE` by system calls. Options `-e label`, `-l x` (= `/lib/slibx.a`, then
+  `/usr/lib`, `/z/bin/lib`), `-L path`, `-o name`, `-s`, `-t`, `-w`, `-M`
+  (prints the library modules loaded). Libraries are searched at the position
+  of their name; `__.SYMDEF` is searched repeatedly. No relocation information
+  stays in the output (cannot be used for another gld run); no output file
+  when references stay unresolved; `_stkseg` is reserved. WEGA programs use
+  `-e start` with `/lib/scrt0.o`. Verified use: `pburn` 2.1 is compiled with
+  `scc -c` and linked with `gld /lib/scrt0.o <objects> /lib/slibc.a -o pburn`;
+  the result is byte-identical to `/bin/pburn`.
+
+### ld on the host (`host/ld/nonseg`, taken over from `src/common/cmd/ld`; measured with the original `/bin/ld`, ld.c 1.18)
+
+`host/ld/nonseg` is `src/common/cmd/ld` ported by the rules of `HANDOFF_wega_disasm.md` (146 command lines identical to the original in the corpus
+`compare/ld`, also built with the sanitizers; `-Wall -Wextra` fgets). It has everything of the source (8 bit objects E507/E511, `-T`, `-v`). The
+structures that come from or go to a file, and the names that run over several entries of the symbol table, are kept as the byte image of the
+Z8000 (big endian) and read with `rd16`/`rd32`; the integers of the program are `int16_t`/`int32_t`. Where the original reads outside its
+data the host does the same on defined data: `areas[4]` (a kind of 4 in `place_sec`) is an all-zero entry, `libpath` has 26 bytes (the name
+"/z/bin/lib/libxxxxxxxx.a" runs into `spare7054`), `sym16` has 10 entries (140 bytes) behind it for a long name at its end, `symhash[]` entries
+behind a long name are null and are skipped where the original stores 0 at address 0. The heap of the original (64 KB: "Symbol table overflow",
+"table of contents overflow") is `malloc`/`realloc` here. Facts found in the binary and by comparison:
+
+- **Two passes.** Pass 1 runs while the arguments are read (an option and a file are handled in the order of the command line, `-u`/`-e`
+  enter their symbol at that point): it collects the global symbols and the sizes. Pass 2 (after the options) reads the files again in
+  load order and writes the image. Output: header, text, data, relocation (only with `-r`), symbols. Without `-r` the output has
+  `SF_STRIP` (the relocation is dropped) but keeps the symbols (`-s` drops them).
+- **Global symbol table** = array of 14 byte entries (`s_nlist`); a long name continues in the following entries (first name byte
+  `0x80 | (length+1)`, the entry number of a symbol counts these slots, so a relocation index is the slot). Order = order of first
+  mention (also a reference); the symbols are written in this order after the local ones. With `-Ns` the names are stored whole but
+  compared by their first 8 characters.
+- **Stale byte.** The `segt` byte (offset 5) of a global entry is never written: it keeps what the slot held before. The entries of an
+  archive member that was dropped (it defined nothing that was undefined) stay in the array, so an entry that reuses their slots carries
+  an old byte (for example `0x74` from a long name). `host/ld` keeps this byte per slot (`stale5`) to write identical files.
+- **Locals** are copied from the objects in load order, each file after an `N_FN` entry (file name: the base name, or the member name,
+  cut to 8 characters; value = start of its text). `-x` and `-s` drop all of them, `-X` drops `N_SN` and names that begin with `L`, `-S` keeps
+  only the types 0, 2, 3, 4.
+- **Archives.** Without `__.SYMDEF` the members are scanned once in order: a member is loaded when it defines a symbol that is undefined
+  at that moment (its symbols are entered tentatively and removed again if nothing was needed; only a larger common size of an
+  existing undefined symbol survives). With `__.SYMDEF` (12 byte entries `{long offset, char name[8]}`, a long name continues in the
+  following entries and starts with the length byte `0x80|len+1`) the table is scanned again and again until nothing is loaded; a
+  `__.SYMDEF` older than the archive file gives "out of date (warning)" and a plain scan. The original `ranlib` loses most long
+  names (see the ranlib section), so the tests make the tables with `host/ld/test/mklib.py`.
+- **Commons and special symbols.** An undefined symbol with a value is a common of that size; unless `-r` (or `-d` with `-r`) it is
+  allocated (size rounded up to even, in table order) in front of the bss, whose symbols follow it. `_etext`, `_edata`, `_end` are only
+  looked up, never entered: they are defined (code: text size, data: data size, bss: bss size) when they are undefined with value 0,
+  otherwise the message "-- Multiply defined" is given.
+- **Undefined symbols** (value 0, not the three above) without `-r`: the list "Undefined:" and one name per line go to stderr, the
+  output becomes a relocatable one internally (relocation kept, `-s`, `-O`, `-b`, `-t` dropped), and the output file is removed because
+  the exit status is 1.
+- **Relocation** (E711 objects, data addresses start at 0, bss addresses at the data size): internal text/data/bss words get the base
+  of their area, external words the value of the symbol; with `-r` an external word of a still undefined symbol keeps its kind and gets
+  the index `slot + number of local slots`, a defined one becomes an internal relocation of the type of the symbol. The kinds 1 to 4
+  (segment part, short address, relative) are not changed by `ld`.
+- **Areas** (`-b`, `-t`, `-i`): records 0 program (anchor), 1 text, 2 data, 3 bss (commons in front). An area starts where the area it
+  follows ends (text follows the anchor, data the text, bss the data; with `-i` the text starts at 0 and the data follows the anchor).
+  `-bX [sel]` sets the start (rounded up to 256, the warning "top or bottom rounded" is given), `-tX` sets the end (start = (X - size)
+  & 0xFF00, size rounded up to 256). An area in front of an area with a selector is padded so that its end is a multiple of 256; with
+  `-i` and without `-r` the text size is rounded up to 256. `-b`/`-t` without a selector (letters `t`, `d`, `b`) is moved to the text
+  (data with `-i`) and overrides the selectors of the other areas ("warning, -b overrides -bt"). The areas must not overlap ("X and Y
+  areas overlap", error). The segment table holds the padded sizes; `OCODE`/`ODATA`/`OBSS` (0x10/0x20/0x40) and `coff`/`doff`/`boff` (address
+  / 256) are set for the areas with a selector. `-r` overrides `-b`/`-t`.
+- **Exit status.** It is the level of the last message (0 warning, 1 error), not "any error": the warning "only 8 characters of name
+  are significant" that comes while the undefined list is printed turns the status back to 0. A fatal error (bad option, cannot open,
+  Bad format, ...) ends with status 4, no arguments with 4, "cannot create output" with 2.
+- **Checks in pass 2:** a symbol defined with another type or value than in the table gives "- Multiply defined" (error).
+
+### sld on the host (`host/ld/seg`, taken over from `src/common/cmd/sld`; measured with the original `/bin/sld`, ld.c 3.8)
+
+`host/ld/seg` is `src/common/cmd/sld` ported by the same rules (91 command lines identical in the corpus `compare/sld`, also with the sanitizers; `-Wall -Wextra`
+fgets; all options of the source: `-f`, `-A`, `-b`, `-t`, `-M`). Differences from the original source: `get_block(-1)` (the index -1 of `copy_blocks`) is an
+all-zero block, the words of the output are written big endian, a segment record of `p1seg`/`p2seg` is decoded from and encoded to its 16 byte image, the
+value of a symbol is a long whose high word is the segment (`map_sym`, the high word is cleared by `& 0xffff`), 16 bit sums are cut where the original
+adds `unsigned` words (`middle`), and `load1` has the two parameters the callers pass (the original declares a third that nobody passes). Earlier it was
+an independent reconstruction that wrote the same files on 91 command lines (`make -C host/ld check`), among them the `cas` link of `src/common/cmd/cas`
+(`-i -s -e start -z -Mt4 -Md5 -Mb5 ... -Md7 stable.o ...`) and the kernel link of `usr/sys/conf/make.wega` (`-Ns -e start -X -i -Ms62`, the
+objects of the system and its LIB1/LIB2, a `ver.o` of our own). It shares the symbol table, archive and message logic with `ld.c`
+(see "ld on the host"); `sld` is another program (it has `dump.c`, `ext.c`, `ldm.c`; the debug dump strings are in the binary but no
+option reaches them). Facts:
+
+- **Objects.** Segmented objects have one segment table entry per section kind (scc: entry 0 code, entry 1 data; `signal.o`: 3 entries). A
+  symbol value is `entry << 24 | offset`, the `segt` byte is the entry; commons are undefined symbols with the size as value. In an entry
+  that holds code and data (cas with one `.psec`) the data offsets count from the start of the entry: subtract the code size (and the
+  data size for bss), as in a combined `ld` object.
+- **Streams and chains.** `-M n` sets the start segment of text, data and bss (with `-i`: text n, data and bss n+1), `-Mt/-Md/-Mb n` one of
+  them; the options act on the files that follow, the rightmost conflicting one wins. Default: all 0, with `-i` text 0, data and bss 1.
+  The sections of one start segment form a chain of segments. A section that does not fit (limit 0xFFFE bytes per segment, code + data +
+  bss) goes to the lowest segment number that is neither in use nor the start of a chain.
+- **Placement.** Text: first fit over the chain. Data: first fit from the last segment of the chain that holds text on (so data does not
+  fall back into an earlier segment). Bss of the files and the commons together form one block: if it fits behind the last segment it
+  goes there, else it gets a segment of its own (the number above all used ones) when it fits into one segment, else it is split
+  next-fit from the last segment on. Inside a segment: code, data, bss. A segment is padded by a full or partial 256 (new size =
+  `(size | 0xFF) + 1`, at most 0xFFFE), the pad belongs to the last area (bss, else data, else code); the segment made for the bss block is
+  not padded (the old sld of yacc 06/83, sldo with OLD_SLDP, pads the segment the bss block did not fit behind, when all
+  blocks are placed). Not seen the same way in the original: more than one start segment overflowing in combined mode (it writes segment 0xFF
+  and `_end` = 0), a `-M` that changes between the files with large sections, `-M` with the `:t`/`:b` offsets and the `+file+` lists, `-f`,
+  `-A`, `-b`, `-t`: not implemented.
+- **Table.** Entries in the order of the segment numbers; the image is, per segment, its code and then its data (not all code first).
+  `atr`: 1 code, 2 data, 4 bss, 8 stack; a stack in a segment that also holds other areas ors the 8 in. `-R n` makes an empty entry
+  (atr 4) and reserves the number. Header: magic E611 with `-i`, E605 with `-O`, else E607; flag 1 (no relocation), 0x20 with `-z`
+  (stack segment 127, no entry); entry = the symbol of `-e`, else offset 0 of the lowest text segment.
+- **Stack.** `_stkseg` is defined by the linker (type 0x61, segt = segment). A stack entry is made only when `_stkseg` is referenced or `-Ms n` was
+  given (without a reference: "sld: warning: _stkseg undefined" on stdout, status 1). Segment: `-z` 127; `-Ms n`; one used segment: that
+  one; a plain `-M n` (or no `-M`) without `-i`, `-R` and `-Mt/-Md/-Mb`: the highest segment with code or data (no entry); else a new entry
+  above everything used or named in `-M`/`-R`.
+- **Symbols.** Defined externals get type | 0x40 (`SEG`), area symbols value `seg << 24 | offset` and `segt` = seg; `_etext`, `_edata`,
+  `_end` = the end of the text, data, bss in the last segment of the chain that has such an area (the original gives 0 when it is an overflow
+  segment that also holds earlier areas). The `segt` byte of the other symbols (abs, undefined) is the one of the object **plus the number of
+  segment table entries of the files loaded before** (so `_u` of the kernel has 62 + 6). Locals: `N_FN` (value: start of the text of the file, 0
+  without text) and the symbols of the file, area symbols moved; `-X` keeps `N_SN` here (unlike `ld`), drops names with `L`.
+- **Relocation.** Kind 0 offset: add the offset; kind 1 segment part: `(x & 0x8000) | seg << 8`; kind 2 short address: `seg << 8 | (low byte + offset) & 0xFF`.
+- **Undefined symbols and `-r`.** The output is relocatable (flag 0, relocation words kept, commons not allocated, the reserved symbols stay
+  undefined, no padding, all external symbols type | 0x40, `segt` of the object without the entry base), and the file stays (status 1, "Undefined:"
+  on stderr; unlike `ld`). `-r -d` defines commons and `_etext`, `_edata`, `_end`. A relocation word keeps the output **segment number** in bits 15-8;
+  an external word of an undefined symbol gets `slot + number of local slots` as index. With `-i` and no `-z` the stack entry is also made when
+  the output is relocatable by undefined symbols (not with an explicit `-r`).
+
+### gld on the host (`host/ld/gld.c`, measured with the original `/bin/gld`, gld.c V1.0 06/22/88, ZFT-KEAW)
+
+The source of the WEGA developers was `ld.c` of 4.3BSD (1986; 171, 2026-12-16), made to write s.out; not `sld` and not the `ld` of V7.
+
+`gld.c` writes the same files and messages as `/bin/gld` (`make -C host/ld check`). `gld` is a loader of its own, not the `sld` with another
+mapping: no `-i -r -R -z -M n -d`, no relocation output, no stack segment entry; fixed mapping text segments 0-31, data 32-63, bss and
+commons 64-95. Options (the letters of one argument are scanned one by one): `-L` (a directory attached: `-Ldir`; the rest of the argument
+is not looked at), `-M` (prints the file names and, with a tab, the loaded members), `-e sym`, `-l x`, `-o file`, `-s`, `-t`, `-w`; `-X -i -x
+-z` are accepted and ignored. All messages go to the standard output. Facts:
+
+- **Messages.** `error(level, text)`: "gld:" in front of the first message only (until an error or warning has set the status), then the
+  file name, `(member)` for level 0/1, `: `, the text. Level 1 ends the program (status 4, removes `l.out`), level 0 is a warning (the
+  final status becomes 2, the output file keeps mode 0666 & ~umask instead of 0777 & ~umask), -1 a message only. Undefined symbols:
+  `Undefined:` and the names, then level 1 with an empty text ("gld:" alone on the line).
+- **Passes.** Pass 1 loads the objects and the needed archive members in argument order and builds the symbol table (symbols of the
+  output in table order, locals are dropped, `segt` byte always 0, the 0x80 of an archive definition is dropped on output). Between the
+  passes: `_stkseg` (if referenced) becomes ABS|EXT 0x7F000000, commons are allocated in the bss in table order (an even address when the
+  size is at least 2; the symbol becomes BSS|EXT), the three current segments are padded to a multiple of 256, undefined symbols are
+  reported. Pass 2 reads the loaded objects again in the same order and copies and relocates the text and data.
+- **Placement.** Per entry of an object, in order: code, data, bss go behind what is in the current segment of their kind; when
+  `size + new >= 0xFFFE` the segment is padded to a multiple of 256 (at most 0xFFFE) and the next number is used (limit 32 text, 32 data,
+  32 bss segments: "too many text segments"). A symbol value is `segment << 24 | offset` of the area it is in; data offsets are not
+  corrected by a code size (objects of the compilers have one entry per area). The image of an object holds code and data entry by
+  entry (not all code first); this holds for `sld` too (fixed in `sld.c`, `tools/sout.py`).
+- **Output.** Header magic E611, flag 0x21, `entry` = value of the `-e` symbol (a warning "entry point not in text" when it is not a text
+  symbol; 0 without `-e`), `imsize` = text + data, then the segment table (text, data, bss segments, even when empty), the images, the
+  symbols (not with `-s`). The file is written as `l.out` and renamed to `a.out` unless `-o` is given (then it is written under that
+  name, an existing executable file keeps its mode).
+- **Symbols.** The first definition wins; a common is replaced by a definition of another type (a definition of type text is ignored
+  when the common has a non-zero size). Archive: with a table of contents (`__.SYMDEF`) the entries are scanned repeatedly while symbols
+  were added; the name is the C string at `e+4` of the 12 byte entry (so long names never match); an entry whose symbol is defined by a
+  plain object gives "- warning  symbol (x) redefined" (not with `-w`). Without a table every member is tried once in order; a member
+  is loaded when it defines a symbol that is undefined or a common. A table older than the archive: "warning: table of contents is out
+  of date" and the members are tried as without a table (the table itself skipped). The member `Library.SC` is skipped. Pass 2 warns
+  "   name: gld:file:  - warning: multiply defined" (`-w` silences) when a definition differs from the first one.
+- **Relocation.** Same word format as `ld`/`sld` (kind 0 offset, 1 segment, 2 short, 3 12 bit relative, 4 16 bit relative). Kind 3 and 4
+  against an external symbol print "extern 12bit rel. adr. name" (16bit: "extern 16bit rel. adr. name") on every use, fail with "external
+  relativ adress(12|16) to another segment" and (12 bit) "relativ adress(12) to large". Kinds 2-4 of an internal reference only print
+  "aufgeloeste short seg adress", "aufgeloeste 12bit rel. adress", "aufgeloeste 16bit rel.adress" and change nothing.
+- **Not reproduced.** The original writes undefined data when no object was loaded at all (the table of segments is allocated with the
+  first object: `gld libq.a` alone gives a header with segment number 127 and sizes of unrelated memory); the host stops with an error.
+  The original hangs (or runs very long) when a single section comes near 64K (`gld` with one 60000 byte text); not investigated.
+
+### sld: cut of the original (2026-10-27)
+
+- `/bin/sld` (E611, stripped): segment 0 code 38912 bytes, segment 1 data 7090, bss 31054 (segment 1) and 63488 (segment 2).
+  Data offsets in segment 0 addresses: `off & 0x7fff` (the `%8000` form). Stack segment 127 is `_stkseg`.
+- Own code 0x0018..0x8680 (34408 bytes) assembles byte-identical as one block (`src/common/cmd/sld/sld_own.s`, `host/recon/libc.py cut -s`).
+  Since 2026-10-27 the start 0x18..0x55 is `scrt0.o` (template `src/common/lib/libc/nonseg/crt/scrt0.s.in`); `sld_own.s` is 0x56..0x8680 (34346 bytes, verified from 0x56).
+- Data references of the own code (decoded with the segmented flag, as the cut does): 348 direct and 58 indexed references
+  into segment 1 (data), 442 direct into segment 2 (bss), 1816 stack references (segment 127). Data references do not say
+  which module owns the code: a global of one module is used by code of another. The SCCS modules of the data (scrt0.s,
+  copyname.c, dump.c, ext.c, ld.c, ldm.c, printname.c, swap.c, symbols.c, malloc.c) have no code boundaries yet.
+  Correction: an earlier reading "only three direct data addresses" came from decoding with the non-segmented flag.
+- Function boundaries of the own code (`compare/sld/findings.json`): 94 functions, entries = call targets and proven
+- Start-up code of the segmented programs (2026-10-27, measured): the 62 bytes at 0x18..0x55 of `/bin/sld` are the same code as
+  the start of `/bin/ps`, `/bin/pstat` and `/usr/bin/yacc` (stamp `@[$]scrt0.s`, revision 3.2). They differ only in the segment of
+  `_environ` (sld and yacc: segment 2, byte 0x82; ps and pstat: segment 0, byte 0x80) and in the relocated words. The code takes
+  argc and argv from the stack and sets `_environ` to argv + 4 * (argc + 1); it calls `_main` and then `__callex`, exit by `sc #1`.
+  Template `src/common/lib/libc/nonseg/crt/scrt0.s.in` (ENVSEG, REVNUM, STAMPTIME); it assembles to these 62 bytes, and the stamp line equals
+  the one in the program (sld and ps checked). Rows in `crt0.list` with template `scrt0`; `host/tools/crt0list.py` finds them.
+  The SCCS list of the library (`Library.SC` in `lib/slibc.a`) carries the stamp 09/12/83 00:05:11 for scrt0.s (not a program).
+  `_environ` (2026-12-05): `/lib/scrt0.o` declares it as a common of 4 bytes (`nm`: `0004 C _environ`), and sld allocates the
+  commons in the order of first mention: scrt0 comes first, so `_environ` takes offset 0 of the commons segment (ENVSEG),
+  where the code stores it (`ldl <<ENVSEG>>%0000,rr2`). The template has `.comm 4,_environ` since then: yacc needs it (all of
+  its segment 2 was 4 bytes low without it); sld had the 4 bytes as `long spare0` in copyname.c (removed; the host copy
+  of sld keeps no such variable either: its corpus [host] is unchanged), ps and pstat (ENVSEG 0) stay identical.
+  starts. The start code 0x18 is not `/lib/scrt0.o`: `scrt0.o` (code 66 bytes) has the word pair `5df8 0000` after its first
+  word, which sld lacks; the stack operands are 0x7f04/0x7f06 in sld and 0x0004/0x0006 in scrt0.o (relocated words of the
+  stack segment, so the values may differ at link time: guess, not checked).
+- Call form (checked with `compare/sld/fncheck.py`): scc emits `calr` for a callee defined in the same object within
+  reach, `call` for an undefined callee or one out of reach (the original calls 0x3408 from 0x71c0 with `call`, the distance
+  is above the calr range). The form of the final sld is therefore decided by the whole-file compile.
+- Segment operands in the object are `<<0>>` (not linked); the stack is `<<127>>` after the link. Compare without segments.
+- Stream layout of the input side (read from 0x7808 and 0x30a4, not yet confirmed by a draft): a long pointer to the next
+  character at offset 0 (advanced by its low word at offset 2), a word count of the characters left at offset 4; count
+  below zero refills through 0x86fa (filbuf-like, the stream as argument), a character pushed back goes through 0x8688
+  (ungetc-like). The output side of 0x30a4 uses the same count at offset 4 and refills through 0x2f3a (`dseek`).
+  `dseek` (2026-10-27, draft matches the instructions up to layout and register forms): the object at offset 12 is a
+  pointer to one of two buffers (0x0004 and 0x020a, a counter word at offset 0 and the block number at offset 2). It seeks
+  to block (v >> 8) * 512 on the file `infil`, reads 512 bytes into the buffer at +6, stores the word count (bytes / 2) at +4,
+  and sets the pointer at offset 6 of the object to buffer + 6 + 2 * low byte of v.
+  The write buffer of 0x3ac6 (flush) has another layout (word at offset 2, pointer at offset 4, end at offset 6).
+- Word buffer object used by 0x30a4 (callers 0x2820, 0x287c, 0x2ef0, 0x3384 pass the address: base 0x0414, and 0x0424 at
+  the second use): word count at +4 (0x0418, decremented by 0x30a4 and by 0x2e76), long pointer at +6 (0x041a, copied from by
+  0x2e76), second word count at +10 (0x041e), and the counter at base-4 (0x0410) incremented on the refill path. The value
+  returned by 0x30a4 is stored as a word by the caller (0x2e76). Layout from the callers; confirmed by the draft of 0x30a4 (get in sld.c, D2): the refill call f2f3a(object, (word at +2 + 1) << 8, -1) is equal.
+- Field scanner 0x7808 (`scan_field` in sld.c, D2/D5): called only from 0x7578 in the deferred scanf front end 0x7526. Arguments:
+  `rr6` = destination (may be 0), `rr4` = conversion word in the low half (`c`, `s`, `[` as 0x63, 0x73, 0x5b) and the field
+  width in the high half (0x7530 with `%c` means width 1), `rr2` = input stream (layout above), and a pointer to the
+  result count as fourth argument (on the stack). Returns 1 when a field was stored, else 0. The character class table
+  0x17ba (filled by make_ccl 0x7956) decides the skipped and the stopping characters.
+- Message function 0x79ca (own code, deferred): every call (about 90 sites) passes the format in `rr6` and up to four
+  argument words in `r5`, `r4`, `r3`, `r2` (in that order; a long argument is the pair `r4:r5` or `r2:r3`), e.g. `ld r5,..`
+  `ld r4,..` `ld r3,..` `ld r2,..` then `ldl rr6,#fmt` and `call 79CA`. It saves the argument registers into its frame and
+  passes a pointer to them to 0x7c26 (the formatting core, deferred). Inferred from the call sites, not from its body.
+- Error function 0x3408 (own code): the callers seen set `r7` (the level) and `rr4` (the message) and nothing else (not checked for all call sites); the printf
+  arguments that 0x3408 passes on are therefore whatever the caller left in `r2`, `r3`, `r5`, the stack (a quirk to check).
+  Layout read from the code (2026-10-27, `error` in `sld.c`): level `r7`, message `rr4`, two words `r2`, `r3`, three stack
+  words after the frame; it prints the program name (`pname`), the file name (`pE4C0`) and the text `archdr` through the message
+  printer 0x79ca, the message with the words (`r5` = the word from `r3`, `r4` = from `r2`, `r3` and `r2` from the stack, one more on
+  the stack), a closing line, then calls `delexit` for level above 1 and stores the level in `errlev`.
+- 0x85f8 (last own function) has no `ret`: it falls into the shipped ffltioc, whose first word 9e08 is a `ret`.
+- libc part 0x8680..0x9800: the members of `/lib/slibc.a` except printf and doprnt, another revision
+  (`old/lib/oldslibc`, `slibc-v9.a`; README.md there).
+- Sources of the cut use the names of `host/tools/link_libc_seg.py` (module starts by module name, others `f<addr>`).
+
+## codgen / scodgen (`/lib/codgen`, `/lib/scodgen`): reconstruction status
+
+Second pass of a Portable C Compiler (PCC) derivation: `cparse` (pass 1) writes three files, `codgen` reads them and prints cas source.
+`cc` calls `cparse -E base <x.p`, which creates `base.I` (the trees, text), `base.D` (initialised data, text) and `base.S` (symbol table,
+binary, big endian), then `codgen [-l] [-p] [-R] -E base <base.I >x.s`; `gopt` (cc -O1..5) rewrites `base.I` in between. `-R`: register
+variables for -O3/-O5, `-l`/`-p`: line numbers, profiling. `codgen` is E711 (non-segmented programs), `scodgen` generates Z8001 code.
+Module versions (strings in the binary): reader3.c 2.5, rdr3.c 2.1, local3.c 2.4, order3.c 2.4, match3.c 2.4, allo3.c 2.4, regallo3.c 2.5,
+comm3.c 2.1, common 2.5, table3.c 2.2 with table3.nzcc.c 2.4 (scodgen: table3.szcc), wrt3.c 2.4, regs3.c 2.5, lcl3.c 2.4, tr3.c 2.3,
+optim3.c 2.4, all 08/83-10/83. The names follow PCC (`reader`, `match`, `allo`, `order`, `local`, `table`, `optim`, `comm2`). This is not
+the Plexus `pcc` (it prints `csv2`/`cret2`); the Plexus sources only help to read the structure (private reference).
+
+### Status (current)
+
+Status of codgen and scodgen: `compare/codgen/FINDINGS.md`; both are byte-identical with v0p (`OLDCC.md`).
+
+### codgen fidelity: method and reading rules
+- **Limit of "D only (pattern-verified)"**: `patterns.py` checks the kind of each differing instruction, every extra or missing
+  instruction included (`explained()`), and the order of moved blocks (`structure_flags`). The length gap is not a warning of its own:
+  the 20 functions with a length difference (`acon`, `rsinsert`, `rsmerge`, `tcmd`, `markcall`, `conput`, `treeeq`, `shtemp`, `mapregs`,
+  `makeblock`, `oregfix`, `readsyms`, `setstr`, `init`, `ncopy`, `fixstarg`, `argsort`, `rdsym`) were checked one by one in round
+  "20 new cases": all their extra instructions are reloads (D3), frame changes (D1), byte operations (D8), the table form of a switch
+  (D6) or the boolean value form (D7), with no unexplained instruction. The check is at the level of instruction kinds: `explained()`
+  accepts a generic reload such as `ld rS,F` as D3 without proof of its purpose, so the verdict is a pattern verdict, not a proof of the
+  per-instruction behaviour. A function whose original body is not cut at its last `ret` gets an explicit end (`orig_end` in
+  findings.json, e.g. `rdsym` 0x1b64); `extent(..., explicit=True)` keeps the internal returns.
+
+- The pairing is by name (object markers and source order, `locate.py`), then by the instruction multiset with addresses, frame offsets,
+  call targets and scratch registers masked (`confirm.py`, `patterns.py`).
+- The original declares `register` variables in an order that determines the registers: declaration order from r14 downwards (a `long`
+  takes a pair); K&R parameters first, then the locals. A register parameter is copied from r7, r6, ... into its register at the entry.
+- Some original functions keep register variables that nothing uses (`offstar` without SEG: `l`; `rfree`: `prev`; `oreg2`, `eread`,
+  `fbegin`, `buildstar`, `rsbuild`). The source is shared with the SEG variant, so they are kept as `spareN` declarations.
+- In leaf functions the shipped cc puts register variables into scratch registers where the original uses r8-r14 (D2). Those cannot match.
+- The saved register sets (`ldm`) are equal for all non-leaf functions checked.
+- Static functions without a symbol (only reached by `calr`) are named by their caller (`static_<address>` until named).
+- Frame layout (segmented scodgen, measured on /lib/gopt 2026-11-21, `host/recon/framemap.py`): from 0 up the area for the stack
+  arguments of the calls (`~L1`), then the saved register parameters, then the locals in the order of their declaration (the
+  first declared has the lowest offset; a `char` takes the low byte of its word), then the locals of inner blocks (sibling
+  blocks share places), then the temporaries of the expressions (`paroff`, reset at each statement), then the saved
+  registers (`ldm`). An unused local still takes its place: a frame of the original larger than ours means an unused
+  local (or a register variable that is an auto in the original), smaller means one too many (or one variable used for two
+  purposes). `calr` reaches only a function of the same assembly file (the module boundary). A masked compare (fnc.py)
+  hides all of this, and the wrong global, member or constant too: the strict compare of the linked file finds it.
+
+### Function map of `/lib/codgen` (addresses of the original)
+
+Module map by the version strings in the data, the string pools and the `calr`s (a `calr` never crosses a module: all 303 of the
+program stay inside these ranges): `reader3.c` 0x2a (`options` .. `argprep`), `rdr3.c` with `rdr` 0x19ac, `local3.c` 0x2780 (`psuffix` ..
+`mycanon`, the forwarder `main` 0x4868), `order3.c` 0x487e (`stoasg` ..), `match3.c` 0x5e92, `allo3.c` 0x66bc, `regallo3.c` 0x73f0, `comm3.c` with
+`common` 0x854c, `table3.c` with `table3.nzcc.c` (no code), `wrt3.c` 0x8c0c, `regs3.c` 0x910e, `lcl3.c` 0xa7e0 (`gswitch`, `chk`, `clocal`), `tr3.c`
+0xaece, `optim3.c` with `optim` 0xb178, then the C library from 0xbbc4 in the order of libc.a. Our source has these modules since 2026-11-02;
+which of `wrt3`/`regs3` holds the functions without strings near the border is free, the bytes do not depend on it.
+
+Operator numbers: `CM` (comma of the arguments) is 56, `COMOP` 59, `QUEST` 21, `UCALL` 72, `FCALL` 73, `UFCALL` 75, `INIT` 116;
+`ULE .. UGT` are 86-89 and `FEQ .. FGT` 90-95.
+
+`main3.c`: `options` 0x002a, `init` 0x019e, `main` 0x023c (the command loop; `{` begins a function: reads the sizes, the data file section,
+the symbol file; `.` a statement tree into `delay`; a non-option argument is reopened as stdin and, a quirk of the original, scanned again
+after the end of the input). `rdr3.c`: `rdin` 0x269a/0x26ae, `eread` 0x2480, the loaders of the symbol file (`rdsym` 0x1a86, `readsyms`
+0x1b64, `readtab`, `readnums`, `readmems`, sorted tag list with binary search) and `mapnm` 0x20c0, `rddata` 0x19ac. `efcode3.c`: the function
+exit and entry text (`efcode` 0x28f6, `epilog` 0x2990, `prolog` 0x2aca, `regargs` 0x2c0e).
+
+`/lib/codgen` in detail: `reader3.c` (`codgen` 0x0aaa, `prcook`, `order` 0x0ba2 with the PCC structure and the tables at data 0x140/0x1a4,
+`store` 0x1084, `constore`, `markcall`, `stoarg`, `cbranch` 0x12bc, `ffld` 0x15d0, `oreg2` 0x175e, `canon` 0x1884, `argprep` 0x18be,
+`delay` 0x0838 with `delay1`/`delay2`), `gen3.c` (`gencall`, `genscall`, `nextcook`, `lastchance`, `icright` 0x46d0, `canon2` 0x46fe,
+`mycanon` 0x4804, `stoasg` 0x487e, `mkadrs` 0x48a0), `optim3.c` (`optim` 0xb178, the second pass; `conval` 0xb774, `treeeq` 0xb9ea,
+`convelim` 0xba7c), `comm3.c`.
+
+**Symbol table file `base.S`** (binary, big endian; `rdr3`, functions at 0x1a86..0x2090): a long G (offset of the last section = the global
+symbols), then sections up to the end of the file, one per function (`{`) and the global one last. A section: word flag (member table
+present), long bytes of symbols, long bytes of the ascii table, word bytes of the number table, word bytes of the member table, then the
+22 byte symbol entries (11 words: name offset, type, class/flags, ..., the tag in `w8 >> 4 & 0xFFF`, last word 0xFFFF), the ascii table
+(names, NUL terminated), the number table (2 byte entries), the member table (6 byte entries). The symbols are sorted by tag for the
+lookups (binary search at 0x1f82). `base.D` is copied to the output in pieces: a 7 digit count, TAB, LF, then that many bytes; one piece at
+each `{` and `}`.
+
+**Intermediate file `base.I`** (text; numbers decimal and tab terminated). A record starts with one character (table at data 0x98 in
+codgen: `# . / B C F L R S T [ ] { }`):
+- `{ n TAB autooff TAB size TAB nreg TAB`: begin of a function (generates the prologue); `}`: end (epilogue, `~L1`, `~L2` lines).
+- `[ autooff TAB maxtreg TAB x TAB` begin and `]` end of a block; `. lineno TAB "file"` followed by an expression tree;
+  `L n TAB` label, `B n TAB` branch label, `F n`, `S n`, `T n`, `R a TAB b [TAB c]`, `C n TAB l1 TAB l2 ... TAB` switch table, `# text` and
+  `/ text` copied or ignored lines.
+- A tree node in prefix order: `op TAB [lval TAB] [rval TAB] type(octal) TAB name LF`; `lval` for leaves, `rval` except for binary nodes,
+  `stsize TAB stalign LF` instead of the name for STASG, STARG, STCALL, USTCALL (101, 102, 103, 105). Then the left subtree and the right
+  subtree (binary nodes). Operator numbers and arity come from a table of 12 byte entries (op, name[8], flags; flags & 0xE: 2 leaf, 4 unary,
+  8 binary) at data 0x3b92 (89 operators: NAME 2, STRING 3, ICON 4, FCON 5, + 6, ... PROC 118).
+- `host/tools/cgread.py` reads these files with these rules (100 of 100 corpus files).
+
+**Options** of codgen (list at data 0x58): `E M O R a e f l o p r s t u x y`; `-E base` names the files.
+
+**Constants** (the same values and names as the PCC pass 2, in octal): shapes SANY 01, SAREG 02, STAREG 04, SBREG 010, STBREG 020, SCC 040,
+SNAME 0100, SCON 0200, SFLD 0400, SOREG 01000, STARNM 02000, STARREG 04000, INTEMP 010000, FORARG 020000, SWADD 040000, SPECIAL 0100000;
+types TCHAR 01, TSHORT 02, TINT 04, TLONG 010, TFLOAT 020, TDOUBLE 040, TPOINT 0100, TUCHAR 0200, TUSHORT 0400, TUNSIGNED 01000,
+TULONG 02000, TANY 010000, TSTRUCT 020000. A node is 0x12 bytes: op, rall (0x2000 = none), type, +6, +8 (symbol of a NAME), +0xA (struct
+size, TEMP number), lval (long, +0xC), left (+0xE), rval (+0x10). `src/common/cmd/cc/codgen/mfile3` has them.
+
+**Table.** The templates are an array of 10 word entries `op visit lshape ltype rshape rtype needs nx rewrite cstring` behind the version
+string `table3.nzcc.c` (codgen: 150 entries, sentinel "/*NULL*/") or `table3.szcc.c` (scodgen: 174 entries, sentinel "/*hi mom*/"). The
+text of a template begins with its number as a comment (`/* 000 */` ...), which shows in the output. `host/tools/codgentab.py <original>`
+writes the table as C source (`table3.nzcc.c`, `table3.szcc.c`, the SCCS names of the original; `table3.c` includes one of them by `#ifdef SEG`).
+
+**Test harness.** `host/tools/corpus.sh codgen` (and `scodgen`): for every C source the original `cc -S -:d` (`scc`) keeps
+`x.I .D .S`; `codgen -E x <x.I` of ours and of the original are compared (assembler text, messages and exit status).
+
+### codgen / scodgen: register machinery (function map of `/lib/codgen`)
+
+Register classes (`rclass(type, reg)` at 0x6bf4): 2 word register r0-r7, 3 long register (rr), 4 float register f0-f3 (regs 16-19), 6 word
+variable register r8+, 7 long variable register, 8 float variable register (20-23). `rstatus[]` (data 0x27da): r0-r7 0x6 (SAREG|STAREG), r8-r15 0x2,
+f0-f3 0x18, f4-f7 0x8. The register status list nodes are 14 bytes: reg (byte 0), class (byte 1), byte 3 busy count, next pointer at +0xA; a pool
+of nodes (0xa2d8..0xa79a) feeds two lists: 0xa154 the registers that are free (built by `rsbuild` 0x7458 in the order rr2 rr4 rr6 rr0, f0-f3, r14, rr8 rr10 rr12,
+f4-f7 for every function) and 0xa166 the ones in use. Function map (address, PCC name where it is the same job):
+
+| address | function |
+|---|---|
+| 0x66bc | rbusy(r, t): count a register as busy; a word register inside a long one splits the long entry (errors "rbusy: register %d not free", "... not found on rslist") |
+| 0x6792 | freeparm(k): k words of the parameter area of a call (`tmpoff`, errors against `maxoff`) |
+| 0x67e8 | allo(p, q): resources for an entry: `needs` nibbles count A registers (bits 0-3), B registers (4-7), temps (8-9, 10-11); fills `resc[0..2]` (0x12 byte nodes at 0x8f24) |
+| 0x6ba6 | argument offset (`paroff`, `parmax`) |
+| 0x6bf4 | rclass(type, reg) |
+| 0x98e4 | nxwork(p, nx) (the messages call it "regfile"): what the register lists know after the template ran, selected by the field `nx` of the entry (35 cases, a jump table at 0x5f2e): 8-15 the left or an operand now holds what the other holds, 18-32 forget the contents of registers (word, long, REG node), 33/34 move r4/r5/rr4 that a call destroys to other registers (the code is there twice); done in `regfile3.c` (helpers 0x9722-0x989e) |
+| 0x9308 | tmpcleanup: the table of temporaries at 0xa7be (8 byte entries, 80) loses the finished ones (the last entry takes the place); done in `tmp3.c` with tmpdump 0x93f4 |
+| 0x3cf2 | rmove(to, from, type): prints `ld rTO,rFROM` (`/* rmove */`) and copies symbol/offset/kind in the register lists; done in `local3.c` (it uses `tsuffix` 0x2796, the type suffix b/l/s/d of `out3.c`, which sets the modes V and W) |
+| 0x6c4e | getreg for a node (register variable or free register, "register jam") |
+| 0x6d5a | freereg(p, r, cookie): look for a free or reusable register |
+| 0x6e78 | usable(p, side, r): does the operand already live in register r |
+| 0x6efa / 0x6f76 | rfree for the registers of a node / rfree(r, t) |
+| 0x7058 | reclaim(p, rewrite, cookie): after the code was printed, rewrite the tree by RLEFT/RRIGHT/RESC1-3 (bits 0-4 of rewrite), result in a register: REG node, type adjusted (SHORT to INT 3->4, 13->14), fix of the reg class |
+| 0x73f0 | the other half of a register pair (r ^ 1) |
+| 0x740c, 0x7458, 0x750c | rsinit, rsbuild, rsdump (debug table "Reg No. Type Symbol usecount offset addr dtype") |
+| 0x75e0, 0x7650, 0x7790 | new list node by class, ordered insert into the list, overlap test of a class and a register (error "roverlap: illegal base type") |
+| 0x7790 | roverlap(class, reg, node): do register reg of class and the register of the node overlap |
+| 0x7916 | regjam(class, reg, flag, sym): take a used but unbusy node (or split one, or free the smaller registers inside a long one) for a symbol |
+| 0x7c10 | getreg(class, reg, flag, sym): a register of the class (reg -1 = any); register variables (classes 5-8) by name; a node that still holds the symbol; a free node; split a larger free node (long into words, word into bytes); with flag 0x1000 regjam |
+| 0x7f50 | rsreturn(class, reg): a register is free again, moved from the use list to the free list, merged with its partner (reg ^ 1) into a node of the next class |
+| 0x811e, 0x815e, 0x81c4, 0x81fe, 0x8502 | nullsyms, rsfreeall, rspush (save the use list, up to 3), rsmerge (restore and merge with what the code in between used), rsrestart (rebuild the lists, re-get the registers of the saved list with flag 0x2000); all done in `regallo3.c`, with rsdump 0x750c, rsmatch 0x83ec and rsrelall 0x84b6 (`rsrelall` loops only for a negative count: dead code). rspush, rsmatch, rsrelall, rsrestart and rsdump are never called in codgen (no `call` to them in the binary) |
+| 0x49f0 | sucomp(p): the register need of a subtree in two bytes of the node, `su` (word registers, byte 6) and `fsu` (float registers, byte 7); `fregs` 8 at 0x8f8a and `ffregs` 4 at 0x8f88; a call takes all, leaves 0, assignments, long `* / %`, `&&`/`||` and the general binary case have their own formulas (as in the PCC `sucomp`, but twice) |
+| 0x51c0, 0x5222 | mkrall(p, r), rallo(p, down): register preferences down the tree (jump table of 20 operators at 0x33d6; the long `* / %` get 0x1006/0x1004/0x1002, RET 0x1002 or 0x1010, floats only count `fltused` 0x33d4) |
+| 0x5338, 0x53fa, 0x547a | orderadd (orders the operands of an address sum, returns how many), offstar(p), niceuty(p) |
+| 0x54c4, 0x5678, 0x56c6, 0x576e, 0x57b0 | setbin, setstr, setasg, lmuldiv, setasop (they return 1 when they ordered something, 0 when the table can be used); same names and jobs as in the Plexus `order.c`, but the bodies differ (two need numbers, `istnode` = REG with `rstatus & 0x14`) |
+| 0x59d4, 0x59de | getlab (`crslab` 0x3426, starts at 10000), deflab |
+| 0x59f4 .. 0x5e90 | genargs(p): the first arguments of a call go to registers (r7 downwards, floats f3 downwards): argscan 0x5a4c collects (register, node) pairs at 0xa1a0, argsort 0x5bcc, fixstarg 0x5c1c, argstrip 0x5c7a, argplace 0x5d2c (orders what needs most first, prints `extsb` / `ldb rh,#0` for char arguments) |
+| 0x847a | rsrelease(list): the nodes of a list go back to the pool (87 nodes at 0xa2d8) |
+
+## Z8000 decoder (tools/z8k.py)
+
+Own table, written from the Z8000 encoding rules, segmented and
+nonsegmented (in segmented mode address registers are pairs: `@rr2`,
+`rr14(#d)`, `rr2(r4)`; I/O indirect stays `@rN`).
+
+Validation:
+
+- Linear sweep over the text of all 469 objects in libc, slibc, libm,
+  slibm, liby, libl, LIB1, LIB2, BOOTLIB: 42601 instructions, none
+  undecodable; every one of the 17221 relocation entries lands on an
+  operand word of the matching role (segment word, offset word, short
+  address, CALR opcode, LDR displacement). This checks instruction lengths
+  and address forms, including the EPU instructions.
+- Against the original PLZ/ASM kernel sources (mch.s, fpe.s): `di vi,nvi` is
+  7C00, `ei vi,nvi` 7C04; `rldb rl1,rh1` is BE19 (first operand in nibble
+  3); `tccb c,rh1` AE17; `resflg c` 8D83, `resflg p` 8D13; `ldctlb
+  rh0,flags` 8C01, `ldctlb flags,rh0` 8C09.
+- EPU (floating point) instructions 0E/0F/4E/4F/8E/8F: template word + one
+  word (+ address for 4E/4F). `tools/epugen.py` (deleted 2026-12-21, in the history) derived the register-form templates by brute force
+  from the original `as -f` (needs the emulator; output `tools/epu_data.py`), `tools/epu.py` decodes
+  them (`fld r8,f3` = 8F30 8804: bare `fld` = extended, `flds`/`fldd` = single/double; reg-reg
+  forms are size independent). `tools/s2as.py obj.o` writes a PLZ/ASM source (`as -f`) from an
+  object; ecvt.o rebuilds byte-identical that way. sdis.py still prints EPU as `.word`.
+
+## Tools (tools/)
+
+- `recon/strictcmp.py` (the strict comparison of a model with the original, ranges from findings.json): a function
+  without `-O` (cas parser.y, assemble.c) has its prologue at its end and its entry jumps there; the range of the
+  original then starts with the prologue block of the function in front. strictcmp moves such a range behind its
+  leading prologue block (frame saves up to the jump) and its end behind the next; calls go to the moved entry. An
+  unnamed range of findings.json ("(module addr)") without a symbol of ours is the tail of the function in front.
+  `-V` prints the diffs of all differing functions in one run.
+- `recon/findings.py PROG`: status exact/masked/open from strictcmp for the programs of PROGS and for every program
+  whose findings.json has `comparison` (cas, measured on its model in RECON_TMP); notes only by hand.
+- `sout.py` s.out reader: header, segment table, symbols, relocations
+  (`-r`), hex (`-x`).
+- `war.py` ar reader: `list`, `extract`.
+- `cpio_be.py` reader for big-endian binary cpio archives.
+- `wegafs.py` the WEGA file system (System III) in an image (floppy, partition): info, ls, cat, extract (the owners in
+  DIR.owners), format (byte for byte WEGA's /etc/mkfs, measured for 100 ... 65000 blocks: BLOCKS/25 i-node blocks, m/n
+  1 72, s_tfree one too high), put, mkdir (valid: WEGA's fsck finds nothing; not the kernel's choice of blocks); built
+  like `udosfs.py`; the same trees as `mame/tools/wegafs.py` of the repository P8000 on all 17 WEGA 3.1 disks. The
+  installation floppies are such file systems; their files carry the owners of the original (e.g. uucp: uid 2,
+  set-user-id).
+- `sstrings.py` NUL-terminated strings from the data sections.
+- `z8k.py` Z8000 decoder.
+- `check_reloc.py` decoder self-check against relocations.
+- `cmpmod.py`, `cmpdata.py`, `cmpyacc.py` compare a module/data/yacc tables with a range of a binary (cas work, see "cas: decompilation").
+- `swcmp.py` lists the switches of two segmented programs (case value -> body) and compares them; noisy, see its text.
+- `libc.py members` which libc members a linked program contains and which libc version it was linked with (`--catalog` for
+  the table in `old/lib/oldlibc/CATALOG.md`), see "oldlibc" below.
+- `sdis.py` symbolic disassembler for objects: labels from the symbol
+  table, relocated operands as symbol+addend, synthetic labels for internal
+  branch targets, `-l` adds addresses and code words. Output close to the
+  code generator's cas syntax, e.g. `ldm _stkseg+2(r15),r10,#4`.
+- `sdis.py -l` of a segmented program lists every segment one after the other, each from its own offset 0: the data
+  segment follows the code under the same addresses (`// segment table entry N`). A script that reads the listing by address
+  must stop at the second entry (`host/recon/seglstcmp.py` does), else the data words overwrite the code (2026-12-05).
+- `host/recon/seglstcmp.py`: per-function masked comparison of a segmented program with one code segment (our build
+  matched to the original's function starts by its first instructions); used for yacc.
+
+## Observations from disassembly
+
+- scc function prologue/epilogue (lp.o): `dec r15,#n` / `ldm
+  _stkseg+2(r15),r10,#4` ... `ldm r10,_stkseg+2(r15),#4` / `inc r15,#n` /
+  `ret`. Calls to functions in the same module use `calr`, others `call`
+  with a long segmented address.
+- LIB2 member udev2.o (16 bytes, jp _unexint) is built from the PLZ/ASM
+  file udev2.d.s, not from udev2.c.
+
+## Reference: lcc (contrib/wega/lcc)
+
+A later C compiler for WEGA (sources from the Akademie der Wissenschaften
+Berlin, ZKI; the owner fixed bugs in it). Not our target: it generates
+different code. Useful as a reference for:
+
+- PCC structure: `cmd/comp/common` (cgram.y, scan.c, trees.c, pftn.c,
+  reader.c, match.c, allo.c, cost.c, sty.y) and the Z8000 back end
+  `cmd/comp/u8k` (local.c, local2.c, table.c). It is a newer PCC (pcc2 with
+  sty table generator). The WEGA code generator uses the same template
+  language (`AL`, `AR`, `A1`, `U1`, `Z...` escapes, e.g. `\tZtZi\tUL,AR\n`,
+  `\tld\tAL,A1\n`), so zzzcode()/local2.c show how such escapes work.
+- cas syntax in real use: `lib/libc/u8k` is written in cas (`.seg`,
+  `sp := r15`, `SP := rr14`, `{ ... }` blocks, `|_stkseg+4|(sp)`,
+  `ret nc`, `jp c,cerror`). A cas test corpus.
+- WEGA system call interface (segmented): arguments in r0.. (e.g. `ldm
+  r0,|_stkseg+4|(sp),#4` for read), `sc #n` with V7 numbers (exit 1, fork
+  2, read 3, break 17, ...), result in r4 (r4/r5), carry set on error with
+  errno in r4 and a device error in r5; fork returns twice (`sc #2; jr L1`).
+  lcc's own calling convention passes arguments on the stack, unlike scc.
+- `cmd/ar.c` (ar format), `cmd/lld.c` (a BSD ld "string table version"
+  adapted to s.out, not WEGA's ld).
+
+## Oracle: z8k-emu (z8k-emu/)
+
+A user-mode Z8001/Z8002 interpreter in C that runs the original WEGA
+executables on Linux. It is the reference ("oracle") for everything we
+reconstruct: run the original tool, run our rebuilt tool, compare the output
+byte for byte.
+
+    z8k-emu [-r ROOT] [-t|-T] [-v] [-e NAME=VALUE] [-0 ARGV0] PROGRAM [ARG...]
+
+`ROOT` is the extracted WEGA disk image; absolute guest paths are looked up
+below it (`/dev/*` goes to the host, `ROOT/tmp` is created). `-t` traces every
+instruction (`-T` also those of the floating point emulator), `-v` reports
+lazily allocated segments, `-0` gives the guest another argv[0].
+Models built for the corpora (increment 120, `z8k-emu/README.md`): a link to a
+directory renames it (mv dir1 dir2); the guest /tmp of `Z8K_TMPDIR` is a mount
+whose `..` is ROOT, so that /bin/pwd finds /tmp/NAME (without it pwd walks the
+host tree with 14-character names and 16-bit inodes and prints a wrong path).
+
+Results (all byte-identical to the objects shipped with WEGA, see
+`z8k-emu/selftest.sh`, `make check-oracle`):
+
+- `scc -O -c` reproduces kernel LIB2 members lp, bio, mem, partab, sys, md, ud,
+  fd and `conf/wpar.o`.
+- `cc -c` and `cc -O -c` both reproduce `conf/bstart.o`.
+- Of the hand decompilations (by the WEGA developers, completed by the owner; list of the developers' sources:
+  `increments/171-odd-forms.md`), `mem.c`, `partab.c` and `sys.c` compile to
+  objects identical to the shipped ones (so those three are in fact exact).
+- `tty.c` differs (our copy is the owner's revised "4.2+" source), `udev*.o` in
+  LIB2 are only dummy objects (`dev/Makefile`: "use dummy objects").
+- `cc -O -o hello hello.c` links and the result runs (exit status 5 as expected),
+  so the whole pipeline cpp, cparse, codgen, popt, cas, ld works unmodified.
+- ar, size run correctly; nothing in the tool chain needed more than the
+  system calls listed below.
+- The whole `src/common/cmd` builds under the oracle (`CC SCC CAS AS LD SLD GLD YACC AR STRIP`
+  all run as `z8k-emu -r ROOT <tool>`). The segmented chain `scc` -> `gld` (E607/E611, `gld` called by hand) reproduces
+  `pburn` 2.1 byte for byte. `make` itself runs on the host, not in the
+  emulator.
+- Paths: absolute guest paths are looked up below ROOT, relative ones refer
+  to the host working directory (so builds happen in place in `src/common/cmd`);
+  guest `/tmp` is `ROOT/tmp`. A file outside ROOT and outside the working
+  directory is invisible to the guest.
+
+### Loader
+
+- Magic E707/E607 combined, E711/E611 separate I&D. For non-segmented E711 the
+  instruction and data spaces are separate 64K spaces (data at 0).
+- File layout: header (24), segment table (16 per entry), text of all segments in
+  table order, data of all segments. Per segment: code at `coff*256`, data
+  right behind the code (or at `doff*256` if set), bss behind the data.
+  Combined binaries place data directly after the text (no padding) - the
+  rebuilt `ar` and `size` ran correctly with this, so it is right.
+- Initial stack (non-segmented, top 0xFFFE): `argc`, `argv[]`, NULL, `envp[]`,
+  NULL, then the strings, argv[0] first (crt0 clears the word below argv[0]).
+  Segmented: same with 32-bit pointers `seg<<24|off`, stack segment 0x7F (flag
+  7FSTK); SP is rr14 = (0x7F00, offset).
+- Entry: `s_entry` (`seg<<24|off` for segmented).
+
+### System call ABI (verified in libc/slibc stubs and in the kernel sources)
+
+- `sc #n` is the word `7F00|n`. Numbers from `sys/sysent.c` (System III based,
+  e.g. 1 exit, 2 fork, 3 read, 4 write, 5 open, 6 close, 7 wait, 8 creat, 11 exec,
+  17 break, 19 seek, 28 fstat, 38 fcntl, 41 dup, 42 pipe, 45 ssgbrk, 48 signal,
+  59 exece). `fcntl` (38: fd, cmd, arg) passes straight to the host `fcntl`
+  (added 2026-10-18).
+- The kernel reads the arguments from the saved registers r0, r1, ... in order
+  (`machdep.c: scfunc`): a 16-bit value takes one register, a 32-bit value two,
+  a pointer one (non-segmented) or two (segmented: segment word `0sssssss 00000000`,
+  offset). The libc stubs shuffle the compiler's argument registers (r7, r6, r5/rr4,
+  r3 ...) into r0.. first, e.g. `lseek(fd, long off, whence)`: r0 fd, rr1(r1,r2) off,
+  r3 whence.
+- Result in r4 (r5 for a second value: wait = pid, status; pipe = two fds; lseek,
+  time = rr4). Error: carry set, error number in r4. `cerror` stores it in `_errno`.
+- `fork`: the stub is `sc #2; jr L; <parent code>`; the child continues at the
+  `jr` (r4 = parent value, carry clear), the parent skips the `jr` (r4 = child pid).
+- `signal` stub installs per-signal trampolines (`calr` table) and passes the
+  trampoline address (or 0/1) to the kernel, which returns the old value in r4.
+- `ssgbrk(seg, nbytes)` grows a segment in 256 byte clicks and returns
+  (seg<<8, old size). `break` in segmented mode takes a segmented address.
+- `struct stat` is 26 bytes: dev, ino, mode, nlink, uid, gid, rdev (16 bit each),
+  size, atime, mtime, ctime (32 bit each), big endian.
+
+### EPU (floating point)
+
+EPU instructions (0E/0F/4E/4F/8E/8F) run through a C port of the kernel's
+floating point emulator `src/wega/uts/conf/fpe.s` (2026-10-22; the emulator of the shipped kernel:
+`usr/sys/conf/fpe.o` and `wega` built from it are byte-identical): `z8k-emu/fpe2c.py`
+translates it instruction by instruction into `z8k-emu/fpe_gen.c`, which
+`z8k-emu/epu.c` runs on a second CPU context with the semantics of the CPU
+core, `struct state` and `u.u_fpstate` in its memory, like `uniminstr` in
+`trap.c`. `gettext`, `getmem`, `putmem` come from `mch.s` (word counts) and are
+written in C. Details and limits: `z8k-emu/README.md`.
+
+- Checked on the host with random operands against exact arithmetic (Python
+  fractions): add, sub, div, sqrt correctly rounded to 64 bits; fint, BCD and
+  integer conversion, over/underflow, special values, segmented and
+  non-segmented addressing, the varargs spill `4FFC 8303 off` give sensible
+  results.
+- Quirk of `fpe.s` (reproduced, not fixed): in `mulno`, when the mantissa
+  product is below 2, the normalising shift takes bit 55 (`addb rl0,rl0`)
+  instead of bit 63 and the guard byte rh0 is not shifted, so about 1 in 5
+  extended products has a wrong last bit.
+- Not checked: whether `fpe.s` is the code of the shipped kernel (compare with
+  the kernel object on the disk image), and the run of `/lib/cparse` on
+  `src/wega/cmd/doscopy/dosopn.c` (no WEGA tree on the development machine).
+- Defaults: control registers 0 (round to nearest, projective infinity, no
+  traps); exec sets the registers to 1.0 (`setregs()` in `sys1.c`). SIGFPE and
+  SIGSEG from the emulator stop z8k-emu with a message (no signal handlers).
+
+### Not yet emulated
+
+- Signal handlers installed by the guest (signals keep their host default or
+  are ignored for SIG_IGN), terminal ioctls (always ENOTTY), I/O and
+  privileged instructions (user mode only).
+- Flags that nothing in the tool chain looked at are approximate: V after
+  shifts and rotates, C/V after `div`, DA/H after anything but byte add/sub.
+  The `cpir`/`cpsir` family sets Z = condition true, P/V = counter reached zero.
+
+## macOS host (arm64, Apple clang, BSD tools; since 2026-11-27)
+
+`make all` and `make checkall` run on macOS and Linux; what differs is guarded by `__APPLE__`, a shim or `uname`.
+
+- Volume: `checkall.sh` makes and mounts a case-sensitive APFS image (`host/tools/macvol.sh`) for the corpus store, and a scratch image of its own for CHECK_TMP (`macvol.sh scratch`): after a run that passed it is detached and deleted (`macvol.sh drop`, seconds; `rm -rf` of the 10 GB of small files took over 10 minutes), after a failed run it stays mounted for the logs. The scratch volume is mounted in a directory of its own (`/private/tmp/ws/NAME`, CHECK_TMP is `/private/tmp/ws/NAME/c`; the paths are short on purpose: the guest cc breaks on long ones with "local ascii table overflow", the build log of the matrix bakes them in), not beside the persistent one: the root of every APFS volume is i-node 2 and the emulator gives all host volumes the same st_dev, so the guest `pwd` (walks `..` by dev and i-node) took the other volume's name from `/private/tmp` (corpus `pwd` UNSTABLE). If dropping the volume fails, checkall ends with status 1.
+  The default volume is case-insensitive: the cc driver keeps `cc.PID.s` (assembler) and `cc.PID.S` (symbol table) side by side
+  (in the guest /tmp without `-:d`), one file there, so codgen stops with "local ascii table overflow" or "error in reading symbol
+  table file" (measured 2026-11-30: `cc -s tail.c` with ROOT/tmp on the default volume; fine with `Z8K_TMPDIR` on the image).
+  z8k-emu warns when its /tmp or working directory is on such a volume (`host_check_case`; `Z8K_NOCASEWARN=1` silences it).
+  It is mounted `noatime`: with atime updates the host sets the atime of a file to today while the guest clock is 1989, `find -atime +N`
+  in `man.dbmgr` then never matches and the csh loop of the mandbmgr corpus runs without end.
+- Shims for what BSD lacks (`host/tools/shim/`: timeout, touch -d, stat, wc, od; PATH only on macOS); `sed` has no newline in the
+  replacement text and no `-i` without a suffix (Makefiles of ps, pstat use awk), `cmp -n` reports EOF at the exact length.
+- XNU: `shutdown(SHUT_WR)` on a socketpair does not always wake a reader that already blocks on the other end (lost wakeup, seen
+  as hanging doscat, dosformat, getud). `devproc_end` in `z8k-emu/dev.c` closes the end after 300 ms without EOF and waits for the
+  model (`LOCAL_PEERPID`); the model child closes all inherited descriptors; `ud8.py` takes EPIPE as EOF.
+- `long double` is 64 bit: `host/cc/cparse/local1.c` uses a software extended format (issue #186, `wega_atof`).
+- Binaries must be the same on every build, the cache key of a corpus holds the hash of the candidate: `host/cas` links with
+  `-Wl,-S` on macOS (`-g` puts the mtimes of the objects in the binary).
+- The cache key of a case that names a `device:` holds the hash of the model (`models/ud8.py`, `model_key` in `corpusrun.py`).
+- No `/proc`: `corpus_prune.py` uses `ps`. The corpora expect no fixed uid/gid (`@UID@` tokens in the cases).
+
+## The 8-bit part and /dev/ud (increment 117)
+
+Sources: `UDOS/WEGA/koppeldoc` and `K.*.S` (beside `WEGA/`: the coupling software of the 8-bit part, version 3.1,
+1989), `src/wega/uts/dev/ud.c`, `koppel.s`, `src/wega/man/man4/fd.4`, `ud.4`, `devnames.4`, the UDOS Systemhandbuch chapter 5.
+
+- The P8000 has two computer boards: the 16-bit one (U8000, WEGA) and the 8-bit one (U880, UDOS, the floppy drives,
+  the EPROM programmer). The coupling software runs on the 8-bit board; it is the UDOS procedure file `WEGA` of the WEGA
+  start disk (ud(4)). WEGA reaches it through the driver `ud` (character device, major 2): `/dev/ud`.
+- Requests (koppeldoc 1.2 b, ud(4)): `L` LOAD (receive a UDOS file: getud), `S` SEND (send a UDOS file: putud), `P`
+  PROM (pburn), `R`/`W` READ/WRITE floppy blocks (the kernel's floppy driver), `F` FORMAT, `V` VERIFY, `C` COPYDISK.
+- Floppies (fd(4)): driver `fd`, major 1, block (`/dev/fd*`) and raw character (`/dev/rfd*`) devices. Minor: bits 4-7
+  the format number, bits 0-1 the drive (0, 1 built in; 2, 3 an external unit). Formats: 1 = 48ss26 (77 tracks, 26 x
+  128, 8 inch, drives 2, 3 only), 2 = 48ds16, 3 = 48ss16, 4 = 48ds5 (raw only), 5 = 96ds16, 6 = 96ds9 (standard, `fdx`),
+  7 = 96ds5 (raw only), 8 = 48ds9, 9 = 48ss9, 10 = 96ss9 (48/96: 40/80 tracks; ss/ds: sides; N: sectors per track; 9 x
+  512, 16 x 256, 5 x 1024). Example of fd(4): `mknod fd296ds9 b 1 98` (6 << 4 | 2). `/dev/tardev`, `/dev/dumpdev` are
+  links to raw floppy devices; without them tar uses `/dev/rfd1` (devnames(4)).
+- The floppy commands (format, verify, copydisk, tar on a floppy, dump, restor) are meant for the system console only
+  (fd(4)).
+- The UDOS file system (NDOS; `host/tools/udosfs.py` reads it): UDOS floppies are 96ds16 (80 cylinders, 2 sides, 16
+  sectors of 256 bytes: 655360 bytes). A disk address is two bytes, (sector, track): the sector 0..31 counted over both
+  sides (16..31: side 1), the track the cylinder. Numbers of two bytes are low byte first (the record length 100H is
+  stored 00 01). Sector 0 of track 0 holds the boot code and the volume label (offset 90H, e.g. "P8000SYS"). The
+  directory is a file with its descriptor at (0, 16H): records of entries (a byte: bits 0-5 the length of the name, bit
+  7 secret; the name; the address of the descriptor), FFH after the last entry. The descriptor (256 bytes): 06/07 back
+  to the directory record, 08/09 first and 0A/0B last data record, 0C type (bit 4 B, 5 A, 6 D, 7 P, bits 0-3 subtype),
+  0D/0E number of records, 0F/10 record length (80H to 1000H), 11/12 block length, 13 properties (bit 2 F, 3 R, 4 S, 5
+  L, 6 E, 7 W), 14/15 entry point, 16/17 bytes in the last record, 18-1F and 20-27 dates of creation and change (6
+  digits YYMMDD and two filler bytes), 80/81 the first pointer sector. A pointer sector: two-byte addresses of the data
+  records (in the first one bytes 00/01 are the address of the descriptor), FA/FB the offset of the last entry, FC/FD
+  the previous pointer sector (the first one: the descriptor), FE/FF the next one (FFFFH: none). A record longer than
+  256 bytes occupies consecutive sectors from its address. The allocation map is on the disk (UDOS Systemhandbuch, FORMAT: 9 sectors are
+  always used, 7 for the directory and 2 for the allocation map and the usage statistics), in track 17H: sector 0
+  holds the disk name (24 bytes, CR filled; NDOS uses it to tell whether the map in memory belongs to the disk) and from
+  18H the map, sector 1 the rest of the map (88 bytes), from 5CH 27 bytes 77H, at 77H/78H the number of used sectors, at
+  79H-7BH 01 20H 50H (32 sectors per track, 80 tracks), at 7CH/7DH the number of free sectors. The map has one bit per
+  sector, track by track, the high bit first, 1 used; on a system disk it also holds the 38 sectors of the system (the
+  boot loader and the GET/SAVE package of the monitor) that belong to no file. Checked on 8 sample disks (the map equals
+  the sectors of the files on every data disk) and with UDOS in MAME (STATUS shows the two counts). Measured: `udossys.cqm` (UDOS system disk, 75 files) and `w31start.cqm` (WEGA start
+  disk, 57 files), converted with `dskconv -itype copyqm -otype raw`; the lists agree with `mame/LOG.md` section 8 (the repository P8000), and
+  `MON8_1_3.1`, `MON16_1H_3.1_UDOS`, `MON8_1_3.1_UDOS` read from them are byte-identical with the ROM dumps of MAME,
+  `sa.install` (records of 200H) with `/sa.install` of the WEGA tree.
+
+- The `ud` driver (`src/wega/uts/dev/ud.c`): open fails with ENXIO unless WEGA was started from the start disk (`udos ==
+  2`), the controlling terminal is the console, and no other process has a coupling device open (`ksflag`); read waits
+  for one byte and returns every byte that has arrived; write passes the bytes on.
+- WEGA's `/dev` (the file CONTENTS of the installation floppy root1, copied to `host/z8k-emu/devtab.wega`): `md*`/`rmd*`
+  (major 0), the floppies `fd*`/`rfd*` (major 1; `fd0`, `rfd0`, `fd1`, `rfd1` are links to the 96ds9 devices, `tardev`
+  and `dumpdev` to `rfd196ds9`), `ud` (c 2 0), `mem`, `kmem`, `null` (c 6 0..2), `lp`, `rlp` (c 9 3, 67), `tty` (c 7 0),
+  `tty0`..`tty7` (c 8 0..7) with `console` = c 8 1 (`tty1` another name of it).
+- Requests L and S (the remote telegram, `K.ACT.S`; the WEGA side `putud.c`, `getud.c`): the request letter, the 8-bit
+  part answers ACK; the flag byte (WEGA: 01H binary, 04H descriptor transfer (putud -f, a UDOS procedure file), 08H all
+  binary, 10H executable; the 8-bit part makes the UDOS type P for binary+exec, B for binary, A otherwise), ACK; the
+  file name as STX NAME ETX and the xor of the name as checksum (a wrong checksum: NAK, the name again; the 8-bit part
+  keeps 32 characters; a name with ';', blank, tab or empty is error 46H). L (putud, the 8-bit part writes): the file is
+  opened for output with record length 200H (an error: "File NAME Error XX" on the 8-bit console, CAN); ACK; blocks of
+  at most 64 bytes as STX, count high, count low, the data, ETX, xor checksum; ACK or NAK; WEGA ends with CAN (ESC: abort
+  everything); the 8-bit part closes the file (an ASCII file gets FFH as its end mark) and answers ACK. putud turns
+  newlines into returns for ASCII files and sets the executable flag from the Unix mode.
+- Measured with UDOS and WEGA in MAME (`/mnt/share/git/mame/mame`, `host/tools/mamerun.py`, 2026-11-16):
+  `format_disk` of udosfs.py is byte-identical with a disk formatted by `FORMAT D=1` (the filler of its dates 00 00);
+  UDOS reads disks written by udosfs.py (STATUS, CAT, PRINT, COPY of a file with 2 pointer sectors: equal); NDOS
+  places a file on a fresh disk from track 13H on, downwards, the records of a track staggered by about 5 to 6 sectors
+  (not modelled). Under WEGA (start disk, single-user mode): putud makes a new file on the last drive with a disk
+  (drive 1 with disks in 0 and 1, also when drive 0 has more room); putud onto an existing file replaces it with the
+  type and record length asked for, without error 48, the date of creation stays; getud of a file of the other kind is
+  error 48; getud changes the date of last change of the file it read; the 8-bit part prints "File NAME Error XX" on
+  the console; the descriptor of a file written by putud is the one of the model (record length 200H, counts,
+  segment, HIGADR, 30H-79H FFH, the last record filled with FFH); the system date of the 8-bit part was 890706, the
+  filler of the dates 00 00. The EPROM programmer is not emulated by MAME (nothing on PIO1): pburn is checked against
+  the sources only.
+- Further sample floppies (owner, 2026-11-16; shipped disks and one of sources): `irts14/24/34`, `src`, `udosprog`,
+  `wgaend12` (`.cqm` beside the others). Read by udosfs.py without a fault (record count = pointer entries on all 8
+  disks); chains of 2 and 3 pointer sectors (`FORTRAN`, `FORLIB.OBJ` on udosprog, `LIB1`, `wega` on wgaend12 and the
+  start disk); every directory has 5 records, 2 to 4 of them start with FFH (all entries deleted). An ASCII file ends
+  with FFH directly behind its byte count (the FFH is not counted). `src.cqm` holds the sources of the coupling
+  software (`K.*.S`, `koppeldoc`: equal to `UDOS/WEGA/` of the repository, with CR line ends) and files written from
+  WEGA with putud (Unix names `p8t.5.*.s`, `p8tld`, `readme` type A, `makefile`, `s.menu.c`, `udosprom.o` type B):
+  record length 200H (the RL of K.ACT.S), ASCII with CR line ends, binary with LF, block length 0, properties 0, the
+  rest of the last record filled with FFH (CLRBUF of K.ACT.S presets the buffer with FFH; a file written under UDOS
+  keeps other bytes there). Disks without a system have no boot sector: track 0 holds file data.
+- Request P (pburn 2.1 `pb.devud.c`, `K.PROM.S` prom, `K.P8000.S`): every action opens /dev/ud anew. The header: `P`,
+  the action (1 read, 2 write, 3 erase check, 4 CRC, 5 board), the EPROM type (0 2708, 1 2716, 7 2732, 8 2732A, 9 2764,
+  10 2764A, 11 27128, 12 27128A, 13 27256, 15 27512), start address and length (high byte first), Vpp (1 25 V, 2 21 V,
+  3 12.5 V), the program mode (1 standard speed: read back after writing, 0 high speed); the 8-bit part answers `q`.
+  Write: the data in blocks of 64 bytes, each answered `q`; a byte that does not take its value (an EPROM bit goes
+  only from 1 to 0) is status 3 and a question (`n` stops); FFH bytes are not programmed; then the status (0, or 1 the
+  card does not take the type, 2 short circuit), in standard speed mode the result of the read back. Read: the status,
+  then the data in blocks of 64, each answered by one byte. Erase check: 0 or 3 (not erased). CRC: 0, 3 (not empty) or
+  the error, then the two bytes of the CRC (the SDLC polynomial, start FFFFH: CRC-CCITT; `sdlc` of K.P8000.S checked on
+  "123456789" = 29B1H). Board: `1` (the old card: types 0, 1, 7-9) or `2` (the new card: 1, 7-13, 15); the card tells
+  itself by its PIO (FFH old, 00H new).
+- Requests F, V, C (format, verify, copydisk 1.5; `K.BLK.S` BLKFO), R, W (`K.BLK.S` RBLOCK/BLKRD, WBLOCK/BLKWT; the kernel's
+  floppy driver): F, V: the minor number of the device; C: the minors of source and destination. TYP takes the format
+  from the upper 4 bits of the minor (the table of the monitor; types 8, 9, 10 by table 6 with another geometry, types
+  above 10 as 6), the drive from the low bits. Track by track: F formats (side 0, and side 1 of a double sided format)
+  and reads back; C formats the destination track, reads the source track, writes it and reads it back (so the
+  destination is formatted even when the source cannot be read); V reads. The answer: ACK, or the error code of the
+  floppy routine (C2 not ready, C3 write protected, C4 sector error, C5 track error, C6 data transfer error; UDOS
+  Systemhandbuch); an error of the source of C with bit 5 (E2, E4 ...: copydisk prints the code & DFH). R, W: the
+  minor, a block number (blocks of 512 bytes; the position in the disk is linear: cylinder by cylinder, side 0 then 1)
+  and a length, both high byte first; R: ACK, the data, then one byte from WEGA; W: the data, then ACK or the error.
+- NDOS OPEN (UDOS Systemhandbuch 5.3.4): modes INPUT 0 (C7 file not found), OUTPUT 1 (an existing file is cleared),
+  NEW 2 (D0 duplicate file), APPEND 3, UPDATE 4; errors C2 not ready, C3 protection, CC unit already open, D1 wrong
+  disk, CA pointer error, D2 invalid attribute, D3 disk full, D6 file already open, D8 properties protection, D9 invalid
+  open request, DA insufficient memory ("Belegungsplaene": NDOS keeps the allocation of a disk in memory); warnings 81,
+  82, 84.
+
+## Bugs and quirks of the originals
+
+They are the issues of github.com/OlliL/ZEUS-WEGA (#1 to #567, made from the two tables of this section on 2026-12-21:
+"Bugs and quirks of the originals" and "Quirks fixed in the shipped build", the label `fixed-in-shipped`). A new quirk is
+made an issue there (`../CLAUDE.md`, Rules); a source, a corpus or a finding names it as "issue #N". The tables are in
+the history of this file (git log).
+
+## ar (reconstructed, byte-identical)
+
+`src/common/cmd/ar.c` + `src/common/lib/libc/nonseg/crt/crt0-ar.s` (made from `crt0.s.in`) rebuild `/bin/ar` byte for byte (`make -C host checkall`).
+
+- Source is the System III/V7 ar, version string `@[$]ar.c 2.2 11/18/83 - 87wega3.2`;
+  WEGA additions: `-l` (local temp files `vXXXXX`), `av0 = trim(argv[0])` in all
+  messages, sticky bit `t` in the mode tables, `qcmd`/`cleanup` use `stats()`.
+- Link: `ld -s -e start crt0-ar.o ar.o /lib/libc.a`, cc flags `-O`. `crt0-ar.s` is a
+  crt0 variant (`jr` over a 22-byte version string, then the usual start-up);
+  assemble with `cas -u`.
+- Binary layout: crt0 (0x00-0x42), ar.o, then the libc members in archive order.
+- Compiler behaviour learned while matching:
+  - `register` locals are saved with `ld`/`ldm` below the frame; a plain unused
+    `int` local adds one 2-byte frame slot (rcmd, notfound, longt each declare an
+    unused `int u;` to reproduce the original frame size).
+  - `if((a[i] = *cp) != 0) cp++;` compiles to `testb rl2`; the form
+    `a[i] = *cp; if(*cp) cp++;` gives `testb @r14`.
+  - `f(g())` keeps g's result in a frame temp.
+  - Strings, tables and jump tables are emitted in function order.
+
+## ranlib (work in progress) and emulator findings
+
+- `/usr/bin/ranlib` (E707, text 7124): `ranlib.c 1.1 07/24/82`, a 4.1BSD ranlib
+  adapted to s.out (24-byte `s_exec` header, 14-byte `s_nlist`, long names via
+  `readsym`, `goodmagic`/`swab`/`longswap` for byte-swapped objects,
+  `__.SYMDEF` entries of 12 bytes `{long cloc; char cname[8]}`, max 700 symbols,
+  `ar rlb`/`ar rl` via `system`, `fixdate` sets the archive date +5 s).
+  Layout: crt0 variant (as in ar, but no data string), `ranlib.o` = 0x42-0x53a
+  (trim, main, nextel, stash, fnew, fixdate), then libc members.
+- The libc members inside this binary come from an OLDER libc than the shipped
+  `/lib/libc.a` (e.g. fseek has a 14-byte frame, shipped fseek.o 20 bytes). They
+  are now linked from the old modules in `old/lib/oldlibc` and the libc part is
+  identical (see "Start-up files (crt0) and the libc part as building blocks");
+  `ranlib.o` itself can only be compared instruction-wise.
+- The original ranlib.o was compiled with different optimizer behaviour than
+  `cc -O` of the shipped compiler: `register` variables of leaf functions sit in
+  scratch registers (r1, r3), parameters are not spilled and the frame keeps the
+  slots. Not reproduced yet (tried -O, -Ol, -Or and register/auto variants).
+  The "unused local" slots seen in ar (rcmd, notfound, longt) are probably the same effect.
+- Oracle: segmented binaries (`/lib/gopt`, `sld`, ...) put the stack in segment
+  0x3F unless header flag SF_7FSTK (0x20) is set; z8k-emu used 0x7F always, so
+  `gopt` silently produced no output. Fixed; `cc -Ol/-Or` now run. gopt reports
+  "coloring failed" for one function of ranlib.c (line 188) and falls back.
+- z8k-emu debugging aids: `Z8K_EXEC_TRACE=1` prints every exec,
+  `Z8K_SC_TRACE=FILE` logs system calls to a host file (guest may close fd 2).
+  `Z8K_TMPLOG=FILE` appends one line per event of every emulator process (start, exec, fork, exit with its status,
+  getpid with the pid the guest sees, creat and unlink of every file, open/link below the guest /tmp); `host/tools/tmpclash.py FILE` finds two process trees
+  using the same /tmp file or getting the same guest pid while both live. checkall sets it ($T/tmplog.log) and prints
+  the result at the end.
+- z8k-emu, the guest pid (found 2026-11-15, fixed): the guest sees a pid as a 16-bit int, and the emulator handed it the
+  host pid, cut to 16 bits. A host pid that is a multiple of 65536 (pid_max 4194304) gave the parent of a fork the child
+  pid 0: the libc `fork` returns the child's pid to the parent, so the parent took itself for the child. Seen in the
+  tmplog of checkall (cchain corpus, case dosfat.c -O: `fork child 196608 guest 0`): the original cc ran popt itself in
+  place of mv and cas, ended with popt's status 0 and no message, the object was not written. The same explains the
+  occasional "cannot open" of an object in the parallel builds (2026-11-10, `make oldroot`, `ld: match3.o: cannot open`
+  after a compile of match3.c without a message, no clash in /tmp). Also: a pid above 32767 was negative for the guest
+  (`cc.-8.s`; `fork() < 0` would read as a failure), and kill passed the cut value to the host (another host process
+  with that pid could get the signal). Now (`proc.c` gpid, hostpid): the guest pid is `(hostpid - 1) % 32767 + 1`
+  (1 .. 32767, pids up to 32767 unchanged) for getpid, the result of fork, of wait and the parent pid of a child; kill
+  maps it back to the host pid of the process itself, a child, the parent or another z8k-emu of the same session
+  (`/proc`: candidates g + k*32767). Processes alive at the same time have near pids, so the mapping gives them
+  different guest pids as before (tmpclash).
+- `src/common/lib/libc/nonseg/csu/crt0.s` (PLZ/ASM, Rev 3.2 09/12/83) matches the shipped
+  `/lib/crt0.o` (42 bytes text, data `.word 0`). The ar/ranlib binaries use a
+  later crt0 variant (version string in the text; ar also has the SCCS stamp in the data,
+  ranlib not), made from `src/common/lib/libc/nonseg/crt/crt0.s.in` (see "Start-up files").
+
+### sld: limits of the old compiler for the work file (2026-10-28)
+
+- Only the first 8 characters of an identifier count; an external name is `_` + 7 characters in the object. Identifiers equal in
+  the first 8 characters are one symbol. `compare/sld/check_names.py` lists such groups (renamed for that:
+  `table16_index` -> `index16`, `report_limit` -> `limit_msg`; `saved_av`/`saved_argc` are locals and differ at the 8th character).
+- The symbol table of scc is small: a file with more than about 560 global names stops with "Symbol table out of space".
+  `sld.c` has about 310 file-scope names and 620 identifiers in total.
+- Near the limit the compiler loses the name of a function now and then: the assembler text then has an empty label
+  (`/*~~:*/`, `_::`), and with two such functions the assembler stops with "Symbol redefined". It depends on the exact names
+  (`ld_innum` and `scan_options` triggered it together; `ld_inum` does not). `accept.py` now checks the whole file for empty
+  labels (`scc -S`). A rename can trigger it again.
+- Which function loses its name is chaotic, not a length budget (measured 2026-10-28: renaming one identifier to a shorter one
+  can trigger it, renaming three together does not). The cure is the split: sld.c is cut into the C files of the program
+  (`src/common/cmd/sld/{copyname,dump,ext,ld,ldm,printname,swap,symbols}.c` and `ld.h`) and every file is compiled alone; none of them loses a
+  name (checked with the real libc names, 512 identifiers in all). The temporary alias of the libc names to `f<address>`
+  (`fncheck.alias_text`, `LDALIAS=1`) is off since then.
+- Split of 2026-10-28: `tools/split_sld.py` (one-off) cut the 90 blocks of sld.c into the files of `tools/module_ranges.txt` (functions in
+  address order). `ld.h` holds the structs, the function declarations (types from the definitions) and the variables as extern;
+  `ext.c` defines all variables (`DEFINE_VARS`). With the variables defined in `ext.c` and extern elsewhere the audit
+  (`strict_audit.py`) of all functions stays the same except two single jumps (`load2` one `jr` fewer in the difference, `resv_seg` one
+  `jp` instead of `jr` in the switch): the choice between `jr` and `jp` depends on whether a variable is defined in the same file.
+  The real owner of each variable (bss band of its C file) can be found with this effect; open.
+
+### sld: printf core 0x7c26 and the stream macro (2026-10-28)
+
+- The printf core of sld (`0x7c26`, int result) and its callers: `0x79ca` (printf: stream `str194e`, four doubles), `0x7a5e` (fprintf:
+  stream as first argument, two word arguments, four doubles) and `0x7ae2` (sprintf: builds a local stream `{ptr, cnt = 0x7fff,
+  base, flag = 0x42}` at flag offset 10, calls the core, stores the end byte). All three keep the stream in `pE90E4` and the
+  result in `bE90E2`. The core returns -1 if `pE90E4` is set and its flag byte (offset 10) has bit 0x20, else the count `nout`.
+- The stream writes of the original are the stdio macro `putc`: `--p->cnt < 0 ? f880e(c, p) : (int)(*p->ptr++ = c)` with
+  `struct sio { unsigned char *ptr; int cnt; char *base; char flag; }` (cnt at +4, flag at +10), written as an expression
+  statement. With that form the compiler produces the original sequence (slow path first, `inc` of the low pointer word, the
+  zero-extended result `subb rh2,rh2`). `if`/`else` forms do not (earlier drafts assumed a `ptr - 1` store quirk: not real).
+  The string output of the core is `putc(*s++, p)` with the pointer in a frame slot.
+- Argument pointers are `char *` (`ap`, `dp`, `sptr`, `wptr`): `wptr += 2` is `inc low word`; a long parameter cast to a
+  pointer is read from its spill slot instead (D4).
+- `fncheck.py` compared frame offsets as `ADDR` until 2026-10-28; a wrong frame field was invisible. It now keeps `(r15)`
+  displacements and local addresses (`#%7Fxxxxxx`, stack segment mapped to 0); `STRICT=0` restores the old behaviour and
+  `SCCFLAGS` sets the compiler flags (default `-O`; without `-O` the code is not that of the original).
+- Layout rules measured with `scc -O -S` (scratch `tmp/layout`): if/else keeps the source order; loops are rotated (D7).
+
+### sld: names of the libc functions called by the own code (2026-10-28)
+
+`compare/sld/libc_names.txt` maps the 34 call targets above 0x8680 to the members of slibc.a: `exit` 0x8a50 (= cuexit.o:
+`__cleanup`, then `sc #1`; `__callex` calls it), `atoi`, `_cnvt`, `_length`, `malloc`/`free`/`realloc`/`calloc`, `mktemp`,
+`strchr`/`strrchr`/`rindex`, `swab`, `strcat`, `strncmp`, `strcpy`, `swap`, `tolower` and the system call stubs (`access`
+`chmod` `close` `creat` `fstat` `link` `lseek` `open` `read` `signal` `unlink` `write`; the number after `sc` fits the call).
+Evidence: the sizes of the slibc.a members fill the address gaps exactly (isatty 38, mktemp 134, stty 48, strchr 50, strrchr 54,
+swab 72, rindex 54, strcat 60, strncmp 84, strcpy 50, swap 190, tolower 38), the offsets inside malloc.o (`free` +902,
+`realloc` +958, `calloc` +1232) and flsbuf.o (`_fflush` +278, `__cleanup` +384) land on the called addresses, and the argument
+lists fit (the printf core calls 0x8684 with the double: `__fegcvt`; `doscan` calls 0x8686: `__inflt`).
+Findings (2026-10-28, `host/recon/libc.py cut -s`): (1) `strcmp` is not in sld (0x943c is `strcpy`), `rindex` is a second copy
+of `strrchr` (0x9376). (2) The code of ALL 41 libc objects of sld (0x8682..0x9730) equals the member of `/lib/slibc.a` with the
+relocated words masked: they are the shipped objects, not an older revision. (3) `ffltioc` (3 stubs of 2 bytes: `__fltuse`,
+`__fegcvt`, `__inflt`) lies at 0x8682..0x8688, not at 0x8680: the `ret` at 0x8680 ends the own code (function 0x85f8), `sld_own.s`
+is 0x56..0x8682; `__fegcvt` = 0x8684 (printf), `__inflt` = 0x8686 (scanf). `ungetc.o` starts at 0x8688. (4) The earlier module
+split (filbuf, flsbuf, cnvt, decimal, stty, swab, swap, signal, stubs) had wrong boundaries and placeholder labels; the
+directories `old/lib/oldslibc/<object>/0_1.s` followed the objects (now only printf and doprnt are kept: README.md there). The code of the link is right: `make link`
+in `src/common/cmd/sld` gives a code segment that differs from /bin/sld in 78 bytes, all data addresses (the data of sld is not cut).
+
+### sld: layout of data and bss (2026-10-28)
+
+`make link` in `src/common/cmd/sld` now gives the data (7090) and bss (31054 + 63488) of `/bin/sld` and every variable at its original address. Facts
+found on the way: (1) sld allocates the commons (`.comm`, undefined symbols with a size) in the order of its global symbol table, i.e. in the
+order of the first mention in the objects in link order, and fills the segment of the commons from the LAST segment of the chain
+on: the original has the variables of segment 2 first in its order, then those of segment 1 (p2tab ... libpath, then the `__sobuf`/`__sibuf`
+of libc). Our definitions therefore stand in `copyname.c` (the first object) in this order; in `ext.c` the references of `dump.o` would come first.
+`tools/order_vars.py` sorts the list (lowest referenced address of a variable from `var_addr.txt`; spare variables fill the gaps that no
+function uses). (2) The old compiler does not share equal string literals, and the pool of a function follows the order of the
+source: the original of getfile has one "" for three uses and "", "/usr", "/z/bin" before "/lib/slib"; the rebuild writes them as static
+char arrays in front of the function (same code: the address constant of an array), see the comment in ld.c. (3) The data of the libc objects lies in
+link order, `data.o` (`__iob`) behind the data of filbuf and `ctype_.o` behind malloc (measured: `&_iob[1]` = 0x194e is used by printf);
+printf and doprnt of the older revision need their data (strings, the 22 conversion letters, 36 jump table longs) as `.data` with labels, the
+absolute addresses of the cut tool are no use when the layout shifts. (4) `bE466`/`bE467` are the two bytes of one 2-byte variable, `pname` has a
+second word at 0xe4d8; an array size of the original is the distance of the addresses (cmdargv 8000 bytes, cmdbuf 10000).
+
+### sld: what fixed the findings functions (2026-10-28)
+
+Rules found while bringing the "findings" functions of sld to the exact code (strict_audit.py, 57 of 90 equal, 33 left). Each came from
+reading the original code with `tools/odis.py NAME`:
+
+- **Argument registers.** The first argument is in rr6 (|4| in the spill), the second in rr4 (|0|), a word argument after them in r5/r3. A
+  wrong parameter order or type (`long` for `int`) shows as spilled offsets that differ (cvt_fsym, lookloc, seg_pad, eq, mput).
+  The callers show the order (mput(stream, data, n); warn_sym_redef(p, a) with p null-checked).
+- **Register variables.** The old compiler gives register variables from r13 downwards in the order of declaration, the pair of a pointer
+  takes two registers, a `register` parameter comes first (rr12). `ldm` saves exactly the used ones. A copy `ldl rr12,rr6` of a spilled
+  parameter means a local `register char *p; p = a;`; no spill of an argument means the parameter itself is `register`
+  (put_int_buf, next_entry). A register that is incremented (`inc r13,#1` on a pointer in rr12) is the pointer, not a counter
+  (warn_sym_redef, trunc_name). Unused local arrays give the frame bytes that the original has more (load2, load2arg, lookloc: `spare`).
+- **Loops.** The original loop of `while`/`for` tests at the bottom (`jr test; body; test: ...; jr cc,body`). Our compiler writes
+  `while` with the test on top (`jr ncc,end; body; jr top`), which is also what some original loops have (next_entry:
+  `p += 16; while (e > p) p += 16;`). Bottom tests are written with goto (`goto test; body: ...; test: if (c) goto body;`)
+  (get_block, chk_ranlib, cp8c, unpack_run, load2arg).
+- **Expressions.** `switch (ep[4])` with the case values 0x20.. instead of `switch (ep[4] - 0x20)` gives `ld r2,r3; sub r2,#0x20`
+  (middle). `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `bit` (chk_ranlib). `if ((ch = *s) & 0x80)` avoids a copy
+  (unpack_run). `x = n; x >>= 1;` gives `ld r9,r5; sra r9,#1` (mget). `return *(*(int **)(q + 6))++;` keeps the old value in a local (get);
+  `if (--*(int *)(q + 4) < 0)` is the pre-decrement test (get). `!c & 0x20` (precedence bug of the original) gives `ldk 1/0; bit` (warn_sym_redef).
+  `flag ? "a" : "b"` as argument gives one call (tcreat). A function without a `return` at the end leaves r2 as it is (put_pad).
+  `reslist[x].d` (8-byte rows) instead of `*(int *)(tabF338 + x * 8)` (alloc_resv, resv_seg). The offset of a field in a stack struct is
+  `(char *)&h.f - (char *)&h` (patch_hdr); a 14-byte record built on the stack is a struct (put_sym).
+- **Stack records.** A stack array accessed with constant offsets in the original (`|C|(r15)`) is a struct of words/bytes in the source,
+  not `char tmp[16]` with casts (load2seg: `struct { int tw0 ... tw7; } tmp`; put_sym, read_entry_hdr: the 14-byte symbol record).
+- **Stream pick-up (load2td).** The relocation loop is the inlined `get` of Plexus `load2td` (private reference): `if (--size <= 0) { if (size < 0)
+  break; size++; w = get(s); } else if (--nibuf < 0) { nibuf++; size++; w = get(s); } else w = *ptr++;` for the text stream (text,
+  size +10, nibuf +4, ptr +6) and the relocation stream (reloc; "Relocation error" when size < 0). `for (;;)` with the break at the top is
+  turned around by our compiler (test moved to the bottom); a `top:` label with `goto end` keeps the original order. `(w13 & 8) ? w13 :
+  (w13 >> 4)) & 7` is part of the external-symbol arithmetic as well; `cursym.sseg << 8` (no mask), `if ((w12 = ...) & 0xff00)` and
+  `if (!(a & b & c))` give the `and` forms of the original.
+- **Open layout (lay_out 0x4a16, ins_block 0x5a2c).** The original places the later arms of the section selection (`i = a / b / c`, `l1 = s2 / s3 / s4`)
+  behind the then-arm of the delta statement that follows (the selection arms share one store, popt tail merge, and jump back with
+  `jr 0x5002`), and the bodies of the cases 3 and 4 of the first `switch (kind)` of ins_block behind the dispatch of the second switch
+  (all three bodies end in the shared `ld |4|,r2`, `jr 0x5a96`). Our compiler writes the arms and bodies in source order, so 66
+  (lay_out) and 82 (ins_block) instructions stay different; case permutations in the source did not help (94 -> 82). Not solved.
+- **Call with a register copy.** `r = p; ... getfile(r)` (the copy, not the parameter) gives the call without the extra `ldl rr4,rr6`
+  (load1arg, load2arg). `for (n = 1; load_header(n); n = ((archdr.asize + 27) >> 1) + n) ;` per case reproduces the shared `n =` head of the
+  loop (load1arg). The 24-byte header in readhdr is a struct (mixed int/long fields), its record buffer 8198 bytes; `secflg[g][k]`-style
+  indexing with a variable row is `(tab42b4 + g * 5)[k]`.
+- **Cold blocks and the library call (main, endload).** The original puts the call for a non-option argument (`load1arg(s)`,
+  `load2arg(a)`) at the end of the loop body in front of the increment (`if (s[0] != '-') goto lib; ... lib: call; next: i++`), not in an
+  `if` block at the top; with that the loop head and the dispatch lie right behind the entry jump. The case bodies of a switch with shared tails
+  lie in the order of the code of the original (endload: f, b/t falling into the shared `k++; av++`, `default: j++; goto scan`, N, l, M, R);
+  the jump table sends several characters to one body. `saved_av++; av = saved_av;` is the `inc |10|,#4` of the restore.
+- **Moved error blocks (scan_m_opt).** popt moves an error block (call of error) into the gap behind an earlier `break` and shares the common
+  tail with the other error calls (`ldl rr2,s; call error`); a goto stub in the source reproduces the code (49 -> 7 differences)
+  but puts the string into the pool in the wrong place, so it is not used.
+- **Case order.** The cases of a switch lie in the code in the order of the source (resv_seg: 'r', 's', 'M').
+- Remaining differences are the old compiler's own: the optimizer moves non-register locals into scratch registers (split_seg: `e` stays in
+  rr2 in the original; ours keeps it on the stack), `and r2,#0xFFFE` becomes `res r2,#0` in the original (load2), `jr cc,a; jr b` is
+  merged by ours (cp8c).
+
+### sld: corpus test of the rebuilt sld
+
+`host/tools/corpus.sh sld` links the test objects of `compare/ld/test` with the rebuilt sld and with the original `/bin/sld`
+under z8k-emu (the segmented command lines of `compare/sld/fixtures.py`: options, areas, `-r` chains, the objects big1..big8 with
+many segments, the kernel link of `make.wega`, random lines) and compares the output file, stdout/stderr and the exit
+status: 91 of 91 identical (2026-11-07). Errors of the reconstruction found on the way, which a comparison of instruction
+forms with masked addresses does not show:
+(1) `dseek`: `*(int **)(obj + 6) = cur->buf + (lo << 1)` scaled the offset (pointer arithmetic on `int *`): "Invalid segment attributes";
+(2) `map_sym`: `i = fblk + 0x0470` is the VARIABLE `cursym.sseg` (`add r7,<<2>>%0470`, memory operand), not the constant: "Multiply defined" for every symbol;
+(3) `dseek`: `lseek(fd, (v & 0xff00) << 1, 0)` cleared the high word of the long, the original masks only the low word (`v & 0xffffff00L`);
+(4) `ldrsym`: the values of `_etext/_edata/_end` are `(unsigned)` sums (zero extension), an `int` sum gave 0xffff in the segment word
+(2026-10-28); found at byte identity (2026-11-07), by jump targets and the order of the strings:
+(5) `place_sec`: the settings of `areas[0..2].kind`, `areas[0].tsize` and `placekd` belong inside `if (secflg[k][0])`;
+(6) `load2td`: the external case 1 has no `w11 = w13`;
+(7) `read_words`: `p > libname` gives "Command file arguments too long", `idx > 2000` "Too many command file arguments" (they were swapped);
+(8) `scan_m_opt`: after `strrchr(p, '/')` the original takes the leaf name without the slash (`q++; p = q`), the source had a spare `cnt++`.
+Method for such errors: run both programs with `z8k-emu -t`, extract the calls (opcode `call`/`calr`, the next trace line is the
+callee), map the addresses to function names and compare the sequences with their arguments; the first divergence names the
+function. A memory operand `ADDR` against an immediate `#ADDR` is a real difference of the source, not a register choice.
+
+### sld: the structs (2026-10-28)
+
+The raw offsets of the sources are replaced by structs (`src/common/cmd/sld/ld.h`); the code is unchanged (`strict_audit.py` 58 of 90 exact, data equal, corpus
+test identical). Names come from the debug strings of the original (`dump.c`: segno, s_coff, s_doff, s_boff, s_code, s_data, s_bss, atr, torig, dorig,
+borig, ctrel, cdrel, cbrel, ncoff, ndoff, nboff, ncode, ndata, nbss, xtnext, datnext, bssnext, txtptr, datptr, bssptr, res) and from Plexus
+`ld.z8000.c` (page, stream, buf, symbol, local, archdr, filhdr, fpage); the old cc keeps members of different structs with equal name, offset and type
+(`s_code` is in p1seg, p2seg and fseg; `bno`, `nibuf` in page and stream).
+
+| struct | size | what | variables |
+|---|---|---|---|
+| page | 518 | input buffer page (Plexus page) | `page[2]` (was b0004, b020a) |
+| pghdr | 4 | dummy page (Plexus fpage) | `fpage` (was bE410, bE412) |
+| stream | 16 | input stream (sres, bno, nibuf, ptr, size, pno) | `text` (was bE414, bE420), `reloc` (was bE424, bE430) |
+| buf | 520 | output buffer (Plexus buf) | toutb, tmpoutb, doutb, troutb, droutb, routb, soutb |
+| archdr | 26 | archive member header (the times and the size are longs) | `archdr` (was bE438, bE446, bE44A, bE44E) |
+| filhdr | 24 | header of the object being read / of the output | `filhdr` (was bE452..bE468) |
+| objhdr | 24 | the header as it is read from a file | tmp of readhdr, init_entry |
+| symbol | 16 | symbol table entry; `cursym` is the current symbol (svalue, stype, sxtra, sseg, sname[8]) | `symtab` (was gE47E), `cursym` (was bE46A, bE46E, bE470, bE472) |
+| fsym | 12 | symbol of a nonsegmented file (Plexus symbol) | `fsym` (was bE15CC, bE15D4, bE15D6) |
+| ssym | 14 | symbol of a segmented file | locals of read_entry_hdr, put_sym |
+| local | 6 | local symbol table (locindex, locsymbol) | local[4081] |
+| rlent | 12 | entry of the ranlib table of contents (roff, rname[8]) | rltab |
+| p1seg | 54 | pass one segment table entry | get_block, blktab |
+| p2seg | 32 | pass two segment table entry (list nxt/prv) | p2tab[256], p2head, p2tail, dsplseg, bsplseg |
+| fseg | 16 | segment table entry of an object file (first 16 bytes of a p1seg) | rec of readhdr |
+| reslist | 8 | per segment number: txtptr, datptr, bssptr, res | reslist[128] |
+| mlist | 12 | entry of the -M file list (mtext, mdata, mbss, mnext, mname) | mlist[50] |
+| areas | 8 | areas of a section in place_sec (kind, tstart, tsize, tend) | areas[5] |
+
+The special symbols p_etext (_etext), p_edata (_edata), p_end (_end), p_stkseg (_stkseg), entrypt (entry) and lastsym (last symbol entered) are `struct symbol *`.
+The hash table hshtab holds 4092 `struct symbol *`, symhash the slots of the entries in use. The 6 bytes in front of `page` are the commons `_rc` (printf) and `__pfile` (doprnt) of the libc; the bytes
+of the old `spare` variables are not explained.
+
+### sld: names of the functions (2026-10-28)
+
+All 27 functions that were named by their address got a name; Plexus `ld.z8000.c` names where the function is the same (load2td, copy, mput, readhdr,
+ldrsym, mkfsym, slookup, enter, symreloc), otherwise own names. External names are significant for 7 characters (the symbol is `_name` in 8), so `check_names.py` must
+show no two own functions with equal first 7 characters (put_sym / put_all, slookup / pslookup, symtab_alloc / resize_symtab).
+
+| old | new | role |
+|---|---|---|
+| f0178 | trunc_name | name of a symbol longer than 8 characters: warning "symbol name truncated", then unpack_run |
+| f1560 | ranlib_scan | one pass over the ranlib table of contents: load the members that define undefined symbols |
+| f1f96 | split_seg | split a pass two segment (data or bss part into a new segment) |
+| f2624 | load2seg | load2 of the segments of one object file: the loop over its segment table entries |
+| f27d8 | load2td | text and data with relocation words of a segment (Plexus load2td) |
+| f2d4c | patch_hdr | reopen the output, write the symbol count into the header |
+| f2dde | copy | copy a temporary file into the output (Plexus copy) |
+| f2f04 | mput | write a block of words to an output buffer (Plexus mput) |
+| f3516 | readhdr | read the header and the segment table of an object file (Plexus readhdr) |
+| f410c | mlist_add | enter a file into the -M list |
+| f42f8 | resv_seg | mark a segment number as reserved (-Mx, -R, -z) |
+| f4968 | alloc_resv | pass two segment for a reserved segment number |
+| f60f0 | seg_pad | pad the output behind the blocks of a segment |
+| f6134 | copy_segs | flush the temporary files and copy all blocks of all segments |
+| f64d0 | put_pad | write n padding bytes |
+| f6800 | cvt_fsym | file symbol (nonsegmented) -> cursym |
+| f68a2 | ldrsym | define _etext/_edata/_end/_stkseg (Plexus ldrsym) |
+| f6a08 | mkfsym | file name symbol (Plexus mkfsym) |
+| f6b5a / f6b84 | slookup / pslookup | find a symbol by name (packed from a string / from a packed name) |
+| f6bae | enter | enter a symbol into the table (Plexus enter) |
+| f6c6a | map_sym | map cursym of a file to the output segment and offset |
+| f6da8 | symreloc | add the relocation of the current file by type (Plexus symreloc) |
+| f6e1a / f6efe | put_sym / put_all | write one symbol / all symbols to the output |
+| f6f46 | chk_ranlib | warn about symbols of the ranlib table that are already defined |
+| f702a | resize_symtab | realloc of the symbol table (-As) |
+
+### sld: names of the global variables (2026-10-28)
+
+The addresses of the original are in `tools/var_addr.txt`. Names follow Plexus/V7 `ld` where the variable is the same (symtab, hshtab, symhash, symindex, lastsym, local, libp, liblist, entrypt, p_etext, p_edata, p_end, tfname, premeof, delarg, infil, filname, flags xflag Xflag Sflag rflag arflag sflag dflag iflag Oflag wflag zflag); strings of the original give toutb/tmpoutb/doutb/troutb/droutb. Own names otherwise (WEGA additions: -M lists, segment tables, pass two segments, split segments).
+
+| old | new |
+|---|---|
+| g0474 | stksegn |
+| g0476 | cmpmode |
+| bE478 | mlhead |
+| g047a | mlcnt |
+| bE47C | tcum |
+| bE480 | dcum |
+| g0486 | libp |
+| bE048A | aoutnam |
+| p0494 | ofilename |
+| g049e | tfname |
+| ptrs04ac | secnam |
+| g04ce | symdef |
+| g04d8 | premeof |
+| g04e6 | nundef |
+| g04e8 | delarg |
+| g04ea | nlflag |
+| bE4EC | maxblk |
+| g04ee | nsym |
+| bE4F0 | nwsym |
+| bE0F8E | np2new |
+| bE1532 | pnflag |
+| bE15DA | rlsize |
+| bE190DE | rlbuf |
+| bE3B8 | nblks |
+| g03ba | blktab |
+| tab1c02 | p2tab |
+| bE3C02 | fblk |
+| bE3C04 | np2seg |
+| pE3C0A | lastt |
+| pE3C06 | lastd |
+| pE3C0E | lastb |
+| b3C12 | p2tail |
+| bF32E | p2head |
+| bE3C16 | tsize |
+| bE3C1A | dsize |
+| b3C1E | bsize |
+| tab3c22 | mlist |
+| bE3E7A | ncopied |
+| bE3E7C | dseg |
+| bE3E7E | tseg |
+| bE3E80 | bseg |
+| bE3E82 | maxseg |
+| bE3E84 | rltab |
+| bE3E88 | rlcnt |
+| tab3e8a | liblist |
+| bE42B2 | secspec |
+| bE42B4 | secflg |
+| tab4534 | secorg |
+| tab428a | areas |
+| f4a34 | placekd |
+| bE434 | segtsz |
+| bE436 | hdrsz |
+| bE4A36 | curarg |
+| bE4A3A | errlev |
+| bE4A3C | cmdfile |
+| g4a40 | cmdav |
+| bE4A44 | cmdac |
+| bE4A46 | incmd |
+| tab4a48 | cmdargv |
+| buf6988 | cmdbuf |
+| buf9098 | libname |
+| buf90b6 | libpath |
+| bE49A | iflag |
+| bE4A0 | Oflag |
+| bE496 | arflag |
+| bE498 | dflag |
+| bE49C | mcnt |
+| bE4A2 | rflag |
+| bE4A4 | sflag |
+| bE4A6 | Sflag |
+| bE4A8 | tbflag |
+| bE4AA | xflag |
+| bE4AC | Xflag |
+| bE4AE | zflag |
+| bE4B0 | fsegflg |
+| bE4B2 | segobj |
+| bE4B4 | segmode |
+| bE4B6 | swapflg |
+| bE4BA | wflag |
+| bE4BC | ofilfnd |
+| bE4BE | infil |
+| bE4C0 | filname |
+| bE4C8 | comsize |
+| bE4CE | symbytes |
+| bE4D0 | ctrel |
+| bE4D2 | cdrel |
+| bE4D4 | cbrel |
+| pE4D6 | pname |
+| bE4FA | symindex |
+| bE4FC | lastsym |
+| gE47E | symtab |
+| tab44E8 | hshtab |
+| tblE500 | symhash |
+| tab84d8 | local |
+| bEF312 | nsymf |
+| bEF32C | nblk |
+| bF320 | dsplf |
+| bF322 | bsplf |
+| bF324 | dsplseg |
+| bF328 | bsplseg |
+| bE4DA | toutb |
+| bE6E2 | tmpoutb |
+| bE8EA | doutb |
+| bEF02 | troutb |
+| bEAF2 | droutb |
+| bECFA | routb |
+| bF10A | soutb |
+| bE482 | p_etext |
+| bE486 | p_edata |
+| bE48A | p_end |
+| bE48E | p_stkseg |
+| bE492 | entrypt |
+| tblF332 | reslist |
+
+Spare variables that fill gaps of the original layout (not used by any function of sld): spare0, spare4b8, spare4c4, spare4d0 (the address in its name is E4CC), sparef314, unused15d8, unused484, unused3be.
+
+### sld: C files of the program and the libc objects in the own range (2026-10-28)
+
+`compare/sld/module_map.py` (output `module_map.txt`) assigns every function to a C file by the string literals it uses. The data
+area starts with the SCCS strings of the files in link order: copyname.c 0x2c, dump.c 0x78, ext.c 0x38a, ld.c 0x448, ldm.c 0xf60,
+printname.c 0x14fe, swap.c 0x156c, symbols.c 0x159a; the code of the files is in the same order and the assignment is monotonic
+(no file after a later one). Code ranges (function boundaries; the cuts at the first function of the next file):
+copyname 0x56..0x1d2, dump 0x1d2..0x6c6, ext 0x6c6..0x78c, ld 0x78c..0x3c16, ldm 0x3c16..0x6522, printname 0x6522..0x65c6,
+swap 0x65c6..0x6684, symbols 0x6684..0x71ca. `unpack_run` and `cp8c` (0x56..0x178) use no string and lie before the first
+copyname string function: copyname by order. References to variables are no witness (a file uses the variables of the others).
+
+From 0x71ca on there is no own code: the objects are members of slibc.a, in the order the original linker took them:
+`putchar` 0x71ca, `scanf` 0x7212, `doscan` 0x7300 (all three equal the shipped members, 0 differing words; the reconstructed
+C functions `ld_scanf`, `ld_doscan`, `ld_inum` ... were the libc sources, now taken out of sld.c, audit data in
+`tools/libc_archive.json`), `printf` 0x79ca (498 bytes against 314 of the member: four double arguments, EPU) and `doprnt`
+0x7bbc..0x8682 (2758 bytes against 2792; `__align` 106 bytes equal to the member, `__doprnt` 0x7c26, `__atoip` 0x85f8), then
+`ffltioc` 0x8682 and the objects of the libc part (oldslibc README). `printf` and `doprnt` are another revision than the
+shipped member: they are the only objects that need their assembler source (`old/lib/oldslibc/printf`, `doprnt`; the C
+sources of this revision are not reconstructed, by decision). The data of the libc objects (doscan 176 bytes, doprnt 198, ...)
+lies in the data area behind the symbols.c data (0x17ba..0x1958 and the objects up to 0x1bb2).
+
+### sld: the string literals and the data of the C files (2026-10-28)
+
+`compare/sld/fill_strings.py` put the original texts into the C files (the placeholders "x" are gone; every file starts with
+`static char sccsid[]`, the SCCS what-string of the binary). Method: the compiler emits the string literals of a file in source
+order into the data and the original keeps that order. (1) The literals of one function are consecutive: the k-th literal of the
+function is the k-th lowest string address among the string references (`#%0100XXXX`) of the original function. (2) A literal that
+already had text is checked against the original (176 equal). Result: data sizes of the objects against the data range of
+the file in the original: copyname 76 = 76, dump 786 = 786, swap 46 = 46 (equal); ext 182 of 190, ld 2764 of 2840, ldm 1436 of
+1438, printname 108 of 110, symbols 564 against 544 (the duplicate literals of next_entry and index16). The differences are the
+initialized variables of the files (not modelled yet: all variables are defined without value in ext.c).
+Findings from the order of the strings (`fill_strings.py` prints them):
+- Some strings are global initialized arrays, not literals: "/tmp/ldaXXXXX" (0x49e, tmpname), "Premature EOF" (0x4d8), "__.SYMDEF"
+  (0x4ce), the empty string (0xe38, used three times), they lie at the start of the data of ld.c, before the strings of the
+  functions. The functions refer to them by name.
+- `next_entry` and `index16` have one error string in the original, two literals in our source (the original calls `error`
+  from one place); the texts are equal for now.
+- The literals of `scan_options`, `reg_sect_addr`, `scan_m_opt` are in another order in the original source than in ours (e.g. the symbol
+  table size handler comes before the pass 1 segment table handler in the original): the order of the statements in our source differs;
+  with the right order the block layout (D15) of these functions may come out right. In `read_words` the check of the `idx`
+  and of the pointer follow the data order (Bad command file read, Command file arguments too long, Too many command file
+  arguments, Command file arguments too long) with our statement order.
+
+### sld: initialized variables and the data of the files (2026-10-28)
+
+Tools (`compare/sld`): `var_addr.py` (address of each global variable of our sources: the instruction sequences of ours and the
+original are aligned by mnemonic and the variable operands paired; votes in `var_addr.txt`, per function `var_fn_addr.txt`),
+`data_map.py` (the data area per C file: SCCS string, strings, jump tables, words), `check_data.py` (data section of each compiled C file
+against the original range; relocated words, jump tables and pointers into segment 1/2 are masked). Result: the data of copyname.c,
+dump.c, ext.c, ldm.c, printname.c, swap.c and symbols.c equals the original byte for byte; ld.c to 0x0e38 (getfile).
+What the data showed:
+- The initialized variables of a file come first (after the SCCS string) in the order of their definition, then the strings of the
+  functions, and variables can sit between functions (`char tmpname[] = "l.out"` at 0x66c, before delexit). A pointer
+  initialized with a string is followed by the string (`char *aoutnam = "a.out"` 0x48a, `char *ofilename = "l.out"` 0x494), an array of
+  pointers by its strings (`secnam` = "all", "text", "data", "bss"); a `long *` can be initialized with the address of a bss array
+  (`long *libp = (long *)liblist`, a cursor: the code does `*libp++ = -1`). Variables initialized with 0 are data, not bss.
+- Names that were one name in our sources for two variables (bE47A: an int counter at data 0x47a in ld.c/ldm.c, a buffer at bss2 0x47a in
+  symbols.c; p_edata: the cursor in data 0x486, `_edata` at bss2 0xe486 in ldm.c; nrflag: the template string array at 0x49e and an int at
+  bss2 0xe49e) are split (mlcnt/lnbuf, libp/p_edata, tfname/nrflag); aliases of one address are merged (e.g. bE474 and stksegn).
+- Dead giveaways of the source order: the order of the string literals is the order of the statements of the original source. Reordering
+  our statements to that order improved the code, too (differing lines of the strict audit): scan_m_opt 145 -> 49 (the `+` list case before
+  the switch), load2td 61 -> 38 (the case bodies inside the two switches, the table behind the strings), scan_options 80 -> 33 (case 's' before
+  'p'), get_block 30 -> 23 (the block table is the pointer `char **blktab` that calloc fills, not an array), next_entry 36 -> 32 and
+  index16 20 -> 11 (one error call per function: the original has one string).
+- Open in ld.c (getfile, 285 bytes after 0x0e38): the original has the empty string once for three uses and the directory strings
+  ("", "/usr", "/z/bin") before "/lib/slib", "/lib/lib": either the old compiler shares equal literals of a function and
+  orders them differently, or the source differs; not solved.
+- bss: all variables without value are still defined in ext.c (one place); their files follow from the bss bands, open.
+
+### sld: section allocator (0x4a16 lay_out, 0x18f2 place_sec, 0x5a2c ins_block) (2026-10-28)
+
+- Records: the block record (`get_block`, size unknown: sizes f4/f6/f8 at +4/+6/+8, pointers to the three segment records s2/s3/s4
+  at +0x16/+0x1a/+0x1e, section ids f22/f24/f26 at +0x22/+0x24/+0x26, next-in-chain n2/n3/n4 at +0x30/+0x32/+0x34) and the
+  32-byte segment record (`table32_entry`: type byte, f4/f6/f8 sizes, flags at +10, list links +0x12/+0x16, start values
+  f1a/f1c/f1e at +0x1a/+0x1c/+0x1e). `reslist[128]` (8 bytes: text, data, bss block id, state d) holds the chain heads;
+  state d: values 50, 100, 500, 1000, 2000, 3000 are tested; the meanings (guess: 50/100 free, 500 moved, 1000/3000 fixed, 2000 skipped) are not verified. Section kinds 2/3/4 = text/data/bss, `t`/`d`/`b`/`s` in the
+  segment allocator `alloc_segment`.
+- `lay_out` (pass 1 end): inserts all blocks into the chains (`ins_block`), compacts `reslist`, walks the chains, aligns each
+  section start to 0x100 (the "delta" with the `0x100 - (x & 0xff)` and the -2 correction near 0xff00), calls `place_sec` per
+  chain head and finally sorts the segment record list by its type byte with `list_move_after` (bubble sort).
+- Compiler facts (measured with the strict check): a call whose conditional argument is a `?:` expression is compiled with the
+  call duplicated in both arms (tail merge restores one call); write it as `if`/`else` with two calls. A `switch` with
+  three case constants is `cpir` + jump table, the tests run in ascending order, the bodies in source order. A case body that is
+  identical to an earlier one is merged by popt, which keeps the later copy for `if` arms with a shared then-block (D11) and the
+  earlier one for `goto` targets. Struct fields declared `unsigned` give `ule/ugt` branches; `(unsigned)x` in `long += x` gives
+  `ldk r4,#0` (zero extension), a plain int `exts`.
+- Not reproducible (D15, recorded in findings.json): the original places the else arms of the section selection and of the
+  delta calculation (text section) after the next unconditional jump; with `goto` labels our compiler keeps the source order
+  (see D15), so the layout of those blocks differs although the instruction multiset is the same.
+
+## Plexis System III sources (s3plxsrc.tar.gz, not in git)
+
+- Zilog Z8000 SysIII source tree from Plexis (cmd/, lib/, uts/, ...), 2440 files.
+  No ranlib/`__.SYMDEF` anywhere (only a BUGS mention).
+- Contains the PCC based Z8000 compiler: `cmd/cc/z8000/pcc` (ccom: order.c,
+  local2.c, table.c, code.c), `c2` (peephole optimizer, c20-c23, ancestor of
+  popt z20-z23), `cpp`, assembler `cmd/as/z8000`, `cmd/sld`, `lib/libc/z8000`
+  (stdio, gen, sys, crt, csu/crt0.s), sources of ar, size, nm, strip.
+- crt0 revision strings in WEGA binaries are an era fingerprint: 3.1 (10/82 -
+  03/83) vs 3.2 (07/83 - 12/83), e.g. size = 3.1 01/14/83, strip = 3.1 01/24/83,
+  ar/nm = 3.2 11/18/83, ld = 3.2 07/26/83, ranlib/cas/cc passes carry none.
+- Check: Plexis `lib/libc/z8000/stdio/fseek.c` compiled with the shipped cc -O has
+  exactly the instruction sequence of the OLD fseek embedded in ranlib; only the
+  register/frame allocation differs (old: frame 14, temps in r1/rr0/rr6; shipped
+  compiler: frame 20, temps in r4/r5). So the sources are right, the old
+  compiler's code generator/optimizer is the missing piece.
+
+## size and the Plexus a.out (findings from the Plexus sources)
+
+- `size` (E707, text 5652): own code is only main() at 0x42-0x224 (s.out aware:
+  `goodmagic`, `swab`, segment table of 16 byte entries, prints
+  `%U + %U + %U = ` and `%U = 0x%lx`), then the old libc (fread at 0x224, fwrite
+  at 0x2a0, ...). Reconstructed in `src/common/cmd/size.c`; the own code is identical,
+  see "size and strip".
+
+## libc check against the original library
+
+`libc/check.sh WEGA_ROOT LIBC_SRC ORIG_MEMBERS [member ...]` rebuilds each
+member of `src/common/lib/libc` with the original tools and compares it byte for byte
+with the original member: `.s` with `/bin/as` (PLZ/ASM; `-u`, `-f` tried), `.s` without a
+`module` header with `cas`, `.c` with `/bin/cc` (-O, "", -Or, -Ol).
+
+- `/bin/as` is the PLZ/ASM assembler (not `cas`). It execs the overlay `/lib/as2`
+  (magic E705), so the emulator implements overlay exec (I-space replaced, data,
+  stack and registers kept). `-f` allows the EPU (floating point) mnemonics
+  (`fldctl`, `flds`, `fmul`, `fldd`, ...); without it they give ERROR 91.
+  Module names matter: they appear as `<module>_p`/`<module>_d` symbols
+  (abort.s is module `abort_s`).
+- The archive as a whole is byte-identical too (2026-11-05, `arhdr.s`, `mkar.sh`). Result: 175 of the 179 members identical (`/lib/libc.a` holds 179 objects and `Library.SC`); the 4 others are kept as cas sources in
+  the compiler vl (a little older than the shipped cc; `old/OLDCC.md`, "vl: the compiler of libc.a and slibc.a"); since
+  2026-11-15 every C member of libc.a and slibc.a is built from C by vl.
+- `daddr_t` of `sys/param.h`: `long` up to 04/83 (icheck 03/11/83 and df 04/23/83 compare and divide signed), `unsigned long` from 08/83 (the kernel, 08/27/83: badblock, bmap, namei, ulimit; fsck 11/18/83). `sys/types.h` has `long` to this day. Every other C source with `sys/param.h` compiles the same with both (2026-12-16). The old one: `old/head/oldv7/sys/param.h`.
+- `printf` needs the stdio.h of `old/head/oldv7` with the shipped cc: `char *_ptr`, so `extsb` behind putc. check.sh tries it.
+- Source forms that gave these members (2026-11-04):
+  - Arguments come in registers: printf and scanf copy them into a local array `regs[5]` and hand it over beside the address of the first
+    argument on the stack; `_doprnt(fmt, regs, &args, flag, file)`, `_doscan(iop, fmt, regs, &args)`. With doubles also the four
+    floating registers into `double fregs[4]`, and `_doprnt(fmt, regs, fregs, &args, flag, file)`. A global `rc` (not `_rc`) takes the result.
+  - The place of a `register` declaration in the list of locals moves the others: a `register` variable has a slot in the frame in the
+    old compilers (doprnt 0_6: `int fpn; int *ap, *sap;` first, then `register c, fmtlen, len;`).
+  - Spare locals that fit only the frame of the original, no other reason known: `long l` in `sprintf`, `int unused` in `_instr`, `long l` in
+    `_getccl`. The original may have had a `register` there; odd forms until then. The segmented member of `_instr` (slibc) has no such
+    slot (a guess: a `register` that gets a frame slot in nonsegmented code only); the spare locals of `ctime.c` are `char *`, which the
+    segmented member shows (the nonsegmented one cannot tell). Further forms that only the segmented members show and that keep libc
+    identical: `execvp` (`index()` not declared `char *`), `popen`/`system` (`execl(..., (char *)0)`), `fltioc` (`char c` before the
+    register variables).
+  - `fltioc` (`stdio/fltioc.c`): the digit copying of `_fegcvt` is written with `goto` into the `if` chain: the plain forms all gave another block order in popt; odd form.
+  - `endopen` 0_3: `mode[0] = 'a'` for `rw` and `wr` (the shipped one has `'r'`).
+  - `endopen` 0_6 (shut): 0_3.c by ccv1j (0_3 itself is ccv0); 0_5 (umask, chmod, `'r'`) appears only from 01/83 (write).
+  - `doscan` 0_3 (shut): 0_1 with the hex digit test of `innum` as a goto form (`if (isdigit(c)) goto dig; if (base != 16) break;
+    if (a..f || A..F) { dig: ...`): the tcc of v1l comes only at the root of a condition; odd form.
+- Findings while fixing sources: getpass uses `struct termio` (`c_lflag`, ioctl 0x5401/0x5404/0x5403);
+  execvp is the 4.3BSD one with `index`, a `/bin/csh` fallback (`whichshell`) and `-` as
+  path separator in `execat`; malloc is a variant that extends the top free block when the
+  break is contiguous (`maxbytes` 0xFFF8, `maxblocks` 64 as data); nlist/readsym use the
+  s.out long-name encoding (`readby`, `(len+13)/14` entries).
+
+### gopt (-Or) output with register pointer parameters: real behaviour, not an emulator bug
+
+`cc -Or -S` on `f(str) register char *str; { register int i; i=0; while(*str++) i++; return(i); }`
+emits `ld ~L1+12(fp),r7` / `ld r4,~L1+-1275(fp)` with `~L2 := 12`. Verified on real
+WEGA hardware (photos of the terminal, same output, same constant -1275), so this is a
+genuine gopt defect and the emulator reproduces it faithfully. `-Ol` on the hardware gives
+exactly the emulator's output (`ld r1,r7`, `ldk r3,#0`, `ld @fp,r1` ... `~L2 := 10`).
+Consequence: not a cause of the length, nlist, swap, malloc differences.
+
+## size and strip (reconstructed, byte-identical with the old compiler v1)
+
+- `src/common/cmd/size.c` + `crt0-size.s` and `src/common/cmd/strip.c` + `crt0-strip.s` (both made from
+  `src/common/lib/libc/nonseg/crt/crt0.s.in`) are byte-identical with `/bin/size` and `/usr/bin/strip` when built with the old
+  compiler v1 (`make CC=ccv1`, OLDCC.md; `checkall`).
+- size: `size.c 2.1 01/14/83`; strip: `strip.c 1.2 11/19/82`, crt0 3.1 01/24/83.
+- The libc parts inside these binaries are an OLDER libc revision (Jan 1983): `printf`,
+  `doprnt`, `fprintf`, `malloc`, `length`, `swap` are not the members of the shipped
+  libc.a (those are dated Sep/Nov 1983). The old members can be reconstructed from these
+  binaries (printf family in size/strip, malloc in strip/ranlib) - they are the
+  predecessors of the float stdio cluster; they are now kept as modules in `old/lib/oldlibc`.
+- strip: `strip [-h] file ...`. `-h` removes header and segment table. For the 8-bit
+  magics (E507/E511/E505) it rewrites image size/codesz and filters the image through the
+  relocation bytes (`rcopy`). Signals 1-3 are ignored while copying. `hflag` is
+  uninitialised when no option is given (as in the original). Temp file `/tmp/sXXXXXX`,
+  opened `w+` and unlinked at once.
+- size/strip/ranlib/objhdr/objdu call `goodmagic(magic)` (value, not pointer), `swab`,
+  `longswap`, `swap_flg` from the libc.
+
+
+## Old (Jan 1983) libc inside size/strip/ranlib
+
+- Members found unchanged in size: fopen, decimal, isatty, stty, swab, brk and all syscall stubs.
+  Everything else (fread/fwrite, printf family, _doprnt, _flsbuf, _filbuf, fflush, fclose, _cleanup,
+  endopen, malloc, strlen, goodmagic ...) differs from the shipped libc.a only through the compiler
+  revision, plus the printf family/_doprnt which use an older interface:
+  `_doprnt(fmt, regargs, fpargs, stackargs, nreg, file)`; `printf` passes nreg=0, fprintf/sprintf 1.
+- `_doprnt` walks the register argument block (r6,r5,r4,r3,r2 stored in that order), switches to the
+  stack arguments after 5 words, uses fix() to align longs, supports `- * 0 .` flags, d o u x c s
+  D O U X, l-prefix, and e/f/g via an empty stub (no float support in this revision).
+- `src/common/lib/libc/common/stdio/doprnt.c` is the Nov-1983 `_doprnt` and now rebuilds byte-identical with the shipped cc -O
+  (findings: `static char nullstr[]` declared after `fldone` explains the data order, `_pfile` must be
+  declared between `_align` and `_doprnt` for the symbol order, `putc((int)*str++,f)` gives
+  `extsb r6; ld r7,r6`, `if ((c = *str++) < '0' || c > '9')` keeps c in rl3, `_align` falls into the
+  swap after the first branch, float tail jumps to the shared `len = r2` store).
+
+## oldlibc: libc versions and assembler sources of objects made by the old cc
+
+Objects that an older cc revision produced cannot be rebuilt from C with the shipped cc. For those
+a directory `oldcc/<member>/<version>.s` (cas syntax) can hold the cut member, which the original `cas -u` turns into the
+byte-identical original member (step 1 of `checkall`). libc.a and slibc.a have none since 2026-11-15 (all from C by vl). They are generated from the original objects with
+`tools/sdis.py -a` (all symbols are pre-declared in symbol-table order, otherwise the symbol table
+of the rebuilt object differs). Sources that the shipped cc reproduces byte for byte get NO `.s`
+listing in git.
+
+Formerly covered so (libc: malloc, nlist, swap, symscan; slibc: those and scanf, printf, segmon, doprnt), now from C. `ecvt` is
+PLZ/ASM (`as -f`), built from `src/common/lib/libc/nonseg/gen/ecvt.s`.
+
+### libl.a, slibl.a, ncform
+
+From System III `usr/src/lib/libl/lib/*.c` unchanged (allprint, main, reject, yyless, yywrap), one source for both libraries
+(the two `Library.SC` are byte-equal, all files `1.1 02/11/83`). Compiler v1 (`ccv1 -O`, `sccv1 -O`): main is identical with
+every compiler, reject, yyless, yywrap only with v1; allprint needs the popt switch `OLD_D52` of v1 (`old/OLDCC.md`) and the
+`stdio.h` of `old/head/oldcptr` (`char *_ptr`). `ncform` is the System III file plus `/* @[$]ncform 2.1 */` and a tab before a
+comment; `nrform` is not in WEGA. Archives: `arhdr_libl.s`, `arhdr_slibl.s` (member headers of the originals; slibl names
+its members `NAME.s.o`), `mkar.sh` without a padding byte.
+
+### liby.a, sliby.a
+
+From System III `usr/src/lib/liby` (`libmai.c` is `main.c`, `libzer.c` is `yyerror.c`; the names of WEGA's `Library.SC`, both
+`1.1 02/10/83`, the two `Library.SC` byte-equal), one source for both libraries, compiler v1 (`ccv1 -O`, `sccv1 -O`; both
+members are the same with v1, the former v1q and v1r and the shipped cc). `yyerror.c` unchanged; WEGA changed `main.c` to
+`return(yyparse());` (the original reserves the 2-byte return slot, `dec r15,#2`; System III's `yyparse();` gives none). The
+4.4BSD `main.c` (`exit(yyparse())` with a sccsid string) is not the base. Archives: `arhdr_liby.s`, `arhdr_sliby.s` with the
+padding byte of the odd last member `Library.SC` (103 bytes; `%79` and `%28`, what was in ar's buffer), the `mkar.sh` of libc.
+
+### libm.a, slibm.a
+
+From System III `usr/src/lib/libm` (15 C members; the two `Library.SC` byte-equal, 01/18/83 and jn.c 2.1 of 01/19/83), one
+source for both libraries, compiler v1 (`ccv1 -O`, `sccv1 -O`). `fputil.s` (frexp, ldexp, modf, initfp, floor, ceil, fabs,
+sqrt) has no source in System III or BSD: written by `host/tools/s2as.py` from the original members (`fputil.s`,
+`sfputil.s`, module `fputil`), byte-identical with `as -f`. WEGA changed `exp.c` (`maxf` 709), `jn.c` (`sign`: jn of a
+negative x), `pow.c` (only the form `(l & 1) != 0`): `compare/libm/SYSIII.md`. The C members are not yet identical: v1 rounds
+the left operand of a floating compare, and the original keeps EPU intermediates in frame temporaries
+(`compare/libm/findings.json`, `OLDCC_LOG.md` 2026-11-17); both archives are in OPEN of `checkall.sh`.
+EPU control instructions of `as -f` not in `epu_data.py` (measured): `fsetmode rn|rz|rp|rm` = `%8E04,%C640+2*mode`;
+`fldctl CTL,rrN` = `%8F<c>8,%C<N>01`, `fldctl rrN,CTL` = `%8F<c>0,%C<N>01` (c: scon 0, fflags 4, user 5; memory form
+`fldctl @r15,fflags` = `%0FFC,%C401`); `s2as.py` writes them.
+
+### libc.a and slibc.a: one tree (since 2026-11-15)
+
+`src/common/lib/libc` builds both: `common/` (the sources of both; C with `#ifdef SEG` where the segmented member differs, the
+symbol given by the Makefile to the segmented build only), `nonseg/` (only libc.a), `seg/` (only slibc.a), each with the
+subdirectories `crt csu gen stdio sys` of the System III layout; the objects are made in `build/nonseg` and `build/seg`.
+No cpp symbol of scc tells it from cc except `NULL` (`0L` in scc). What differs:
+- C, the segmented calling convention (pointer arguments in rr6, rr4, rr2, then the stack): `common/stdio/doscan.c`
+  (`++nreg == 2`, no spare local `unused` in `_instr`), `scanf.c`, `printf.c` (2 or 4 register arguments, the arguments in a
+  structure `regs` (printf 4 and 2 ints, scanf 5 pointers) handed over by its address, the flag of `_doprnt` 1 and 3),
+  `doprnt.c` (revision 2.8 against 2.9 of libc, `%s` a 4 byte pointer, `_pfile != NULL`, the block `lng:` behind the cases
+  `O X U D l`); `common/gen/malloc.c` (the arena a segment: `mkseg`/`ssgbrk`, BLOCK 2048, maxblocks 32, `INT long`, its own
+  `sccsid`), `common/gen/symscan.c` (only the SCCS comment line). Only libc: `nonseg/gen/mon.c`; only slibc:
+  `seg/gen/segmon.c` (names guessed).
+- Assembler (no conditional assembly: two files): every segmented PLZ/ASM source has `$segmented` and segmented instructions;
+  all `.s` in `crt`, `gen`, `sys` differ; only in slibc: `seg/sys/` chkseg, mkseg, sgbrk, sgstat, sprofil, ssgbrk,
+  `seg/csu/scrt0.s`; `crt/mcount.s` another program (`_ctbase`, `_cntno`); `sys/ulimit.s` another system call number;
+  `gen/stfl.s` (cas) segmented; `gen/atof.s`: the jump table `LONG := label`, the state table bytes doubled (offsets into
+  4-byte entries); only in libc: `nonseg/sys/brk.s`, `nonseg/csu/crt0.s`. PLZ/ASM: `out` is a mnemonic, a segmented address
+  constant is `LONG := label`, the stack segment `|_stkseg+n|(r15)` with `_stkseg` external. `host/tools/s2as.py -s` drafts a
+  segmented member.
+- The archive headers: `nonseg/arhdr.s`, `nonseg/Library.SC`, `seg/arhdr.s`, `seg/Library.SC`; `mkar.sh` for both.
+- The headers of the sources are those of libc, except the files rewritten for slibc (SCCS line of `Library.SC` of slibc).
+- Guess: libc's `int unused` in `_instr` (doscan) may be a `register` that gets a frame slot only in nonsegmented code.
+
+### The libraries of the old programs (2026-11-04)
+
+Programs were linked from real libraries: with `ar` archives of the members, `ld` gives the original bytes (`make` in `src/`, `checkall`). Programs whose module versions and order do not conflict share a library. `old/lib/oldlibc/Makefile` builds them:
+
+Which program takes which library and which version of each member: `host/LIBC_MEMBERS.md` (generated by
+`host/recon/libc.py table`). Why a library has its members and their order (the program that forced a member or a place,
+the users measured unchanged, the conflicts, the owner's decisions with their dates): the comment at the head of
+`old/lib/oldlibc/Makefile`, kept current there (2026-12-05; the table that stood here repeated both).
+
+The numbers are ours. cparse differs from codgen and popt in the order (`ctype_`) and the `data` module; ld from mv and rm in `data` against `flsbuf`. `perror` and `errlst` are in codgen because `cerror` in `comm3.c` calls `perror`. `slibc.a`: see "libc.a and slibc.a: one tree".
+A real library also answers a question of the order: `ld` takes members in archive order, so the original order of the members is a list the original library had.
+
+`popt` (`z23.c`) uses the value of `sprintf`, the buffer: `strlen(sprintf(t[k].s1, "r%d", n))`. The `sprintf` of the shipped libc returns a count; popt then silently loses its register substitution (r1 becomes r14 without being saved) and the code it makes is wrong. So stage 1 links the old `printf` in front of the shipped libc.
+
+The sources that need the libc of their time build with the shipped cc and the shipped libc when `-DSHIPPED` is set (`make shipped` in `src/common/cmd`; without it the bytes of the originals are rebuilt): `popt` (`z23.c`, macro `SPRINTFV`: the buffer instead of the value of `sprintf`), `ranlib` (the old `readsym` as a function of its own), `ld` (`swap_quad` in C, the shipped libc has none), `size` (`return(0)`: the original leaves argc 0 in the register, the shipped cc another value; exit status 0 in the original). `delta` (the value of `sprintf`, 2026-12-20; no other source of src uses it). `codgen`, `scodgen`, `popt`, `spopt` also link the old `doprnt` (the `%s` defect of the shipped one). Measured 2026-11-08: all corpora of these programs are identical on the `make shipped` build.
+
+`recon/libc.py walk` masks every hex constant of an instruction (addresses and immediates alike): a member it fits can differ in a frame size or a constant (acct, 2026-12-02: freopen, atoi, getenv, mktemp, fseek fitted, but their frames differ from every version in the tree; ecvt and pow10 of acctcon2 are 2 bytes shorter than the shipped ones). `libc.py walk` extracts each library with `ar x`: of members with the same name only the last survives, so a trial archive with several versions of a member is measured with one of them. A member is exact only when the bytes outside the relocated words are equal: cut it (`libc.py cut`), assemble it and compare with the objects of the tree.
+
+### libc versions (measured with `recon/libc.py members`)
+
+A program carries the libc members it was linked with. `libc.py members` decodes the text of a program, normalises
+addresses and relocated values (in the members of the archive every relocated word is masked, in the program
+every address and every immediate from 0x100 up) and searches each member of `lib/libc.a` as a contiguous
+instruction sequence. What is found is "identical to the shipped member"; the rest behind the own code is split at
+the call targets and fingerprinted (md5 of the normalised instructions). `--catalog` writes `old/lib/oldlibc/CATALOG.md`.
+Results (nonsegmented programs of `src/common/cmd`):
+
+- Version **shipped**: ar, getud, putud, tar, dump, dumpdir, restor, copydisk, format, verify, sync. Every function
+  behind the own code is a member of the shipped libc.a (this includes the 10 members of `libc/oldcc`, which are
+  in the shipped library and were made by an older cc). SCCS ids in these programs: `malloc.c 3.3 09/12/83`.
+- Version **cc**: cc and scc (same libc part, byte for byte). 9 functions differ from the shipped library
+  (printf with EPU register saves, `_doprnt` 714 instructions, malloc, strcat, strcpy, ...); cnvt and length are
+  the code that size and strip also contain. No `malloc.c` SCCS id.
+- Versions **size**, **strip**, **ranlib**: each has its own libc part (13, 14, 10 functions differ). size and strip share
+  4 functions (rew, ttyname, 2 swap) and the cnvt and length of cc; their `_doprnt` is the same function with another
+  frame size and another post-increment code: the two programs were not compiled by the same compiler. ranlib
+  shares only `ffltioc` with the others (see below) and tiny stubs.
+- Counted as no difference: functions of up to 3 instructions (`__callex`, `fakcu`, the `sync` stub). SCCS ids of the
+  own sources: ar.c 2.2 11/18/83, size.c 2.1 01/14/83, strip.c 1.2 11/19/82, ranlib.c 1.1 07/24/82; cc has none.
+- The names of the nearest members are a hint only (members of another revision look different; below ratio 0.6 they
+  are guesses). Not measured: the segmented programs (cas, sld, ...) with slibc.a.
+- Still open: how many older compilers and how many libc source revisions are behind the versions cc, size, strip,
+  ranlib (the evidence so far: `_doprnt` of size and strip differs by compiler only).
+
+### Start-up files (crt0) and the libc part as building blocks
+
+- `crt0` of the system programs is one piece of code. It differs only in the 21 characters behind the first jump (`COPR. 1981
+  87wega3.2.`, `......1981 87wega3.2.`, ...), the revision (3.1, 3.2) and the SCCS stamp in the data (`@[$]crt0.s <tab><tab>Rev :
+  x <tab> date time`), which is the build time of the program (about 60 different stamps). `src/common/lib/libc/nonseg/crt/crt0.s.in` is the
+  template, `crt0.list` the table (made by `tools/crt0list.py` from the original tree: 240 programs have this form, 169 of them with a stamp and 71 without
+  (empty stamp, the data starts with the program's own strings, ranlib is one); 16 have the stamp elsewhere, 60 have another start-up), `mkcrt0.sh NAME` writes `crt0-NAME.s`. The Makefiles of `src/common/cmd` (ar), `src/common/cmd/size`, `src/common/cmd/strip` and `src/common/cmd/ranlib` build the
+  start-up files that way (same bytes as the files that were kept before).
+- `recon/libc.py cut` cuts the libc part of a linked program into assembler modules (idea: a "Baukasten" of objects per libc
+  module and version, `old/lib/oldlibc/<module>/0_<n>.s`, version numbers invented, `VERSIONS` lists the programs). Facts it
+  relies on: the assembler cannot relocate `calr`/`jr`/`djnz` to another object (checked: `calr _g` to an external symbol is
+  assembled as a call to itself), so a module is a stretch of text that no relative branch and no jump table crosses; `call` and
+  `jp` between modules are normal relocations; the commons (`.comm`) are allocated in the order of the first mention in the
+  symbol tables; the names and addresses of the symbols that the own objects use are found from their relocations. The module
+  boundaries and names come from a spec written by hand (`src/common/cmd/size/size.spec`): entry points from the call graph, the
+  sizes of the shipped members (text and data, `recon/libc.py members`, the symbol table of `libc.a`), the layout of the data in link
+  order. For size (`src/common/cmd/size.c`): 13 old modules + 19 shipped members, no libc.a is linked; with the size.o of the older cc the file is
+  byte-identical with `/bin/size` (6210 bytes), with the current cc it is 6212 bytes (checked: same output on several files). Findings on the way: size's libc is the shipped libc in older revisions
+  (flsbuf.o holds `_flsbuf _fflush __cleanup _fclose`, rdwr.o `_fread _fwrite`, printf.o `_printf _fprintf _sprintf`, doprnt.o
+  `__align __doprnt __atoip`, as in the shipped library); `__sobuf` is allocated before `__sibuf` in size, strip, ranlib and cc (cc: `_rc` before `__pfile`, the order of the `.comm` lines in the module matters); malloc's data is 12 bytes
+  (62 in the shipped one). strip (`src/common/cmd/strip.c`): 16 old modules + 24 shipped members; the
+  libc part is instruction-identical (`cmpins` 0 blocks), the file is 6 bytes longer than the original (data of strip.o, D12) and
+  its own code has the 2 known blocks (D2). Six old modules (cnvt, ffltioc, findiop, flsbuf, goodmagic, length) are the same text
+  in size and strip (cnvt, ffltioc and length also in cc and scc, ffltioc also in ranlib, strcpy in cc, scc and strip). In strip the data of the libc modules is: doprnt 124, filbuf 20, endopen 12, `data` 162, cnvt 12, malloc 12,
+  mktemp 2, goodmagic 20, brk 2, cerror 4. ranlib (`src/common/cmd/ranlib.c`): 24 old modules + 19 shipped members; the libc part is instruction-identical
+  (1999 instructions, 5786 bytes), the own code is not (ranlib.o: 6 bytes less text, 6 bytes more data, 4 bytes more bss), so the
+  spec has the symbol addresses (`noown`). The old `readsym` is now an assembler module like the others; the start-up code has
+  no stamp. The data of the libc modules is: system 30, doprnt 80, filbuf 20, `data` 162, malloc 12, goodmagic 20, brk 2, fork 2,
+  cerror 4. ranlib's isatty, stty, swab, open, strncmp, strncpy are old modules (not the shipped ones). The built ranlib gives the
+  same archives as the original (libc.a, slibc.a; only the time stamp differs). The own object size.o would have to be the one of the older cc (no `.even` behind string literals, D12); that is left for the
+  work on the older cc.
+
+## cas: analysis of the binary (`/bin/cas`)
+
+Tool: `tools/casmap.py /bin/cas` (function entries, text blocks). Results of the first analysis, the base
+for the decompilation (`src/common/cmd/cas/`, then `host/cas`); ranges are text offsets in segment 4.
+
+**Origin.** The SCCS ids and strings show Zilog's U8000 assembler (`"U8000 assembler"`, source tree
+`/as/as/*.c`, ids from 03/1983 to 07/1983, `Copr. 1981`). It is not the Plexus `as` (`tmp/plexus/cmd/as`:
+two passes with an ifile as well, but hand written scanner/parser, other messages and tables); the module
+names `ifile`, `ofile`, `expr`, `symbols`, `table1`, `table2` coincide, so a relation is possible.
+Plexus is read only where a place in the binary is unclear.
+
+**File.** E611 (segmented, separate I&D), `-e` entry `04000000`, flags STRIP|7FSTK. Segments: 4 code
+(46848 bytes), 5 data (38360) + bss (12328), 7, 8, 9 each 1280 bytes data. Code from `scrt0` (0x0..0x41), the
+modules of cas (`compare/cas/MODULES`), then the libc members (from 0x9694, about 8.3 KB: stdio, `_doprnt`, `sys_errlist`, syscall stubs).
+Segment 5 holds the data of all modules in link order (each begins with its SCCS id); segments 7, 8, 9 are
+the three symbol tables `stable.c`, `itable.c`, `ntable.c`: each starts with its SCCS id and has the table
+area at offset 0x30. `ssymtab.c` allocates from them like a bump allocator and grows the segment by 1024
+bytes with `ssgbrk` (syscall 45) when it is full (`0x457a`, `0x4618`, `0x46b6` for segment 7, 8, 9).
+Pointers into the tables are 32 bit `seg:off` (`0x87000030` ...).
+
+**Calls.** Inside one module `calr` is used, between modules `call <<4>>addr`; so blocks that no `calr`
+crosses are module boundaries. Together with the SCCS order of the data (modules are linked in the order of
+the SCCS ids in segment 5: ifile, instr, scanner, main, nodes, parser, pst, subr, symbols, ssymtab, table1,
+table2, locntr, expr, p2loop, ofile, gen, assemble, getops, error, jpr, jpr2, optim, listing; the three
+table segments last) and the strings each function loads:
+
+| module | text | note |
+|---|---|---|
+| scrt0 | 0000-0041 | start, `exit` |
+| ifile | 0042-04f5 | 20 small functions: put byte/word/long into the intermediate file (via `fwrite`), expression nodes (`Unknown expression type`) |
+| instr | 04f6-0789 | 4 functions, `Illegal opcode`, `Invalid operand combination`, use of `table2` data |
+| scanner | 078a-1277 | `yylex` (2600 bytes), 2 helpers; `::=`, `^FS`, `^FD`, `Invalid token`, `Unknown keyword` |
+| main | 1278-1a87 | `main` (2064 bytes, option switch on `c - '^'`, jump table at data 0x350) |
+| done | 1a88-1b01 | `sigdone` 1a88, `done` 1a90 (exit with the messages; no SCCS id, a module of its own) |
+| nodes | 1b02-1ef7 | 8 functions, node allocation (`Out of nodes`) |
+| parser | 1ef8-3b05 | `yyparse` 0x1ff6 (6910 bytes, with YYDEBUG strings), stub 0x3af4, helpers; actions print `Expecting ...` |
+| pst | 3b06-3d1d | 5 functions: look up a name in the permanent symbol table (mnemonics, registers), case insensitive compare (`3b6a`); called by the scanner, the nodes and the jpr modules |
+| subr | 3d1e-3d8f | one function, the name hash (`3d1e`); `3b06` calls it with `call`, not `calr`, so it is another module; also used by ssymtab (`479e`, `4996`, `4a30`) |
+| symbols | 3d90-4579 | 10 functions; the last three (`43d4`, `4472`, `44ee`) write records of type `0x2a`/`0x2b` to the symbol file and are called by `yyparse` directly |
+| ssymtab | 457a-4b3d | the three table allocators (`457a`, `4618`, `46b6`) and accessors (`4772`, `4788`, `479e` ...) |
+| table1, table2 | data only | 0x5526-0x655e, 0x655e-0x6b82: instruction and operand tables (5.7 KB) |
+| locntr | 4b3e-4ecb | location counters per section, 9 functions |
+| expr | 4ecc-5f31 | expression evaluation, 18 functions (the operators `+ - * / ^< ^> ^& ^\| ^X ^S ^O` ...) |
+| p2loop | 5f32-6393 | pass 2 main loop, 3 functions |
+| ofile | 6394-6da5 | object file writer: header (24 bytes `fwrite`), segment table, relocation, the 14 byte symbol entries (`6b66`), appends the temporary files (`6b96`), `6cb2` adjusts the values of the symbols in segment 7 |
+| gen | 6da6-7429 | code generation, 8 functions linked by `calr` (6da6, 6e9a, 6f66, 6fba, 70b0, 7192, 71c2, 7286; the last one runs to 7424) |
+| assemble | 742a-7fed | instruction assembly (the block `729e` that had no `calr` partner is the second half of `seekout` in gen) |
+| getops | 7fee-83ff | operand parsing helpers, 4 functions |
+| error | 8400-84fb | one function (`error`, uses `listing`, `ifile`) |
+| jpr, jpr2 | 84fc-89c1, 89c2-8af3 | JPR/CALLR pseudo instruction (jr/jp, calr/call) |
+| optim | 8af4-92f5 | jump optimisation (`jump optimization`), 8 functions |
+| listing | 92f6-9693 | listing (`LOC    OBJ CODE    STMT SOURCE STATEMENT`, `%04x `), the last function copies the rest of the source file with `getc` inline |
+| libc | 9694-b6ff | stdio, `fprintf`, `ssgbrk` (b516), `exit` (abc8), `strerror` tables |
+
+**Libc members inside cas** (matched with `slibc.a` by instruction sequence and by the `sc` numbers; it is an
+older revision, so some match only partly): `freopen` 9694, `fseek` 96ce, `fread` 982e, `fwrite` 98b2,
+`fopen` 9938, `printf` 995c, `fprintf` 99f0, `sprintf` 9a74, `_align` 9b4a, `_doprnt` 9bb0, `_atoip` a58a,
+`ungetc` a61a, `_filbuf` a68c, `_flsbuf` a7a0, `fflush` a8b6, `_cleanup` a924, `fclose` a950, `_endopen`
+a9dc (+ `ab1e` a creat/close/open/chmod helper of it), `_findiop` ab9e, `exit` abc8/abd0, `perror` abdc,
+`_cnvt` aca6, `_deciml` adbe, `_length` ae5c, `calloc` ae8a, `malloc` aef6, `free` b168, `realloc` b198,
+`isatty` b276, `mktemp` b29c, `strcmp` b356, `strcpy` b39a, `strncpy` b3cc, `strlen` b422, `tolower` b458,
+the stubs `access` b446, `chmod` b47e, `close` b490, `creat` b4a0, `getpid` b4b0, `ioctl` b4b6, `lseek`
+b4ce, `mkseg` b4e2, `open` b4f2, `read` b504, `ssgbrk` b516, `signal` b52c, `umask` b5e6, `unlink` b5ee,
+`write` b5fe; `sys_errlist` data after the listing strings; the text ends with zero padding from 0xb624.
+
+**Options of `main`** (`c - '^'` indexes a jump table of 25 words at data 0x350): `-o file` (output name,
+default `a.out`, pointer at 0x316), `-d` (0x348, read by ofile: internal labels into the symbol table),
+`-l` (0x34a, listing; used by main), `-u` (0x342, read by ofile: undefined symbols become external),
+`-v` (0x344, main: the messages `Pass 1`, `Pass 2`), `-^` (0x346, scanner), and the register counters
+`-i` `-r` `-t` `-m` (r11, r12, r10, r9): keep the intermediate, relocation, symbol and object-symbol
+file under the fixed names `i.out`, `r.out`, `sym.out`, `osym.out` instead of a temporary; with `-d`
+the name is built from a base name (0x32a) with the last character replaced (`i`, `t`, ...). Any other
+letter: `invalid option -%c`. The documented options of cas(1) are `-d -l -o -u`; the others are debug aids.
+
+**Temporary files** (from `main`, read in detail): `/tmp/as{i,r,s,o,t}XXXXXX` are templates (pointers at data
+0x31a-0x32a); i = the intermediate file (FILE at 0x9630, name `i.out`), s = the symbol file (FILE 0x962c,
+`sym.out`; option -t keeps it), r = relocation (FILE 0xa31e, `r.out`), o = the output symbols (FILE 0xa2ba,
+`osym.out`), t = the temporary copy of a source read from stdin when a listing is wanted. The listing is
+`list.out` (stdin) or the source name with the last character replaced by `l`; likewise `i`, `t`/s, `r`, `m`.
+Each file is created `w+`, and removed at once with `unlink` unless its option asks to keep it. The
+errors of pass 1 (`synerr`, `semerr`, data 0x34c, 0x34e) end the run with `Abort because of syntax errors`,
+those of pass 2 with `Abort because of semantic errors`; `done(-1)` prints `Assembler Abort`, `done(0)`
+`Assembly Complete` with -v.
+
+**Plexus yacc.** `tmp/plexus/cmd/yacc` (y1-y4.c, `yaccpar`, `dextern`, `files`; private reference) builds on the host with
+`gcc -std=gnu89 -w` after `PARSER` in `files` points to the local `yaccpar`; the tables it writes (`yyexca`,
+`yyact`, `yypact`, `yypgo`, `yyr1`, `yyr2`, `yychk`, `yydef`, tokens from 257, `yychk[0] = -1000`) have the
+layout and order of the cas parser, and its `yaccpar` has the debug strings of the binary (`state %d, char 0%o`,
+`error recovery pops state %d, uncovers %d`, `reduce %d`, `yacc stack overflow`, `syntax error`). So the grammar
+rebuilt from the tables can be checked by running this yacc on it and comparing the tables with the binary.
+Only as a local tool: the sources are not copied into git.
+
+**bss** (0x95d8-0xc5ff, 12328 bytes) by direct use (module = who uses it, the owner may be another one):
+0x9628-0x9638 file pointers/state of ifile and main, 0xa234-0xa236 parser/instr, 0xa236-0xa2b6 scanner,
+0xa2ba-0xa366 main (options, names, the files 0xa2ba/0xa31a/0xa31e), 0xa382 nodes, 0xa9c2 and
+0xac20-0xac24 parser, 0xac26-0xac28 jpr/optim, 0xb826 and 0xb83a ssymtab (the allocator state),
+0xc00a-0xc0b1 and 0xc138 ofile (header `0xc08e`, section tables `0xc0a6`), 0xc13c-0xc14a assemble,
+0xc152-0xc162 optim. The data of the modules before 0x95d8 holds the initialised variables, tables
+and strings.
+
+**Raw structures in files.** Intermediate file: single bytes, words and longs (`fwrite` of 1, 2, 4 bytes
+from `ifile` and `gen`). Object file (`ofile`): `fwrite(&header, 24, 1, f)` (the `s_exec` header, bss 0xc08e),
+a buffer of `n` bytes (`6672`, `66a8`) and arrays of 14 byte `s_nlist` entries (`6b66`): the host
+version has to write these big endian and without padding explicitly.
+
+**System calls** in the binary: exit, read, write, open, creat, close, unlink, chmod, lseek, getpid, access,
+signal (48), umask (60), ioctl (54), `mkseg` (55) and `ssgbrk` (45).
+Temporary files `/tmp/as{i,r,s,o,t}XXXXXX` (the letters: see "Temporary files" above), debug
+names `i.out`, `sym.out`, `list.out`, `r.out`, `osym.out`, default output `a.out`.
+
+**yacc (parser.y 1.2).** System III yacc skeleton (`yaccpar`) with YYDEBUG strings (`state %d, char 0%o`,
+`reduce %d`, `error recovery ...`), but no name tables. Data at 0x5c0 (SCCS id) then, by the base
+addresses used in `yyparse`: scalars 0x5f6-0x604, `yyexca` 0x606-0x6f9 (122 words), `yyact` 0x6fa (1408
+words), `yypact` 0x11fa (379 states), `yypgo` 0x14f0 (55), `yyr1` 0x155e (287 productions), `yyr2` 0x179c
+(287), `yychk` 0x19da (379), `yydef` 0x1cd0 (379), the action switch table of `yyparse` from 0x1fce
+(32 bit pointers into segment 4, about 318 entries), the `Expecting ...` strings in 0x24c6-0x388d (they are
+the parser's `yyerror` texts, one per rule). The tables are the original ones; the grammar can be rebuilt
+from them: the automaton gives for every production the accessing symbols (`yychk`) of the states a
+reduction pops, so the right hand side of each rule follows. Token names are not in the binary (no
+`yytoks`), they follow from `yylex` (return values) and from the action texts. The original `/usr/bin/yacc`
+(with `/usr/lib/yaccpar`) runs under z8k-emu and turns the rebuilt grammar into the tables of the binary (see
+"Done: parser"); a parser made by another yacc is not equivalent (see "cas on the host").
+
+**To do for the decompilation** (the list of the first analysis; all of it is done now, see the sections
+below): the border symbols/ssymtab, the bss layout per module (the module bss
+variables are in link order; only 56 addresses are used directly), the intermediate file records
+(ifile/p2loop), the grammar from the tables (Plexus has a SysIII `yacc` with `yaccpar` in
+`tmp/plexus/cmd/yacc` that can be built locally to regenerate and compare the tables; not for git), and the places that depend on the Z8000 types (16 bit `int`, 32 bit
+pointers `seg:off` in nodes and tables; the tables in segments 7-9 become heap arrays on the host; the
+intermediate files: the small functions of `ifile` (0x42-0x1d0) write single bytes, words and longs with
+`fwrite`, which is good for the host; whether other places write raw structures is not checked yet).
+
+## cas: decompilation (src/common/cmd/cas)
+
+Method and tools: `compare/cas/check.sh` (compile a module with the original `scc` under the oracle, compare
+with the range of `/bin/cas` by `tools/cmpmod.py`), `MODULES` (ranges and state), `ADDRESSES` (names against
+addresses), `DATA` (data ranges), `findings.json`/`FINDINGS.md` (the state per function, `host/recon/findings.py cas`), the corpus
+(`host/tools/corpus.sh cas`: the `cc -S -O` and `scc -S -O` output of every C source, assembled by both). The work goes in link order; the
+aim is the same code and then the same behaviour of the complete program (tested against the original, see "Test of the complete cas"
+below: the code comparison alone is not enough); byte identity is not expected.
+
+**The compiler that built cas.** The binary was built by an older scc with `scc -O -c` (the parser without `-O`);
+its differences from the shipped scc are listed per module in OLDCC.md. `check.sh` compiles with the shipped `scc -O` (closest),
+`parser.c` and `assemble.c` without `-O` (prologues behind the bodies, as in the binary; `cmpmod.py` converts the prologue behind the body back
+to the front form and pairs the functions of assemble shifted by the prologue fragments). The names of functions and variables are ours (the
+binary is stripped); `cas.h` declares the node layout. `parser.c` is made by the original `yacc -d parser.y` (`y.tab.c` renamed; `y.tab.h`
+gives scanner.c its `YYSTYPE`); its data: the tables and strings are the same, but the shipped scc places the strings of a function in front
+of the data that follow, the old one at the end of the module, so `cmpdata` reports differences.
+
+`check.sh` does NOT prove the behaviour: it did not show a swapped pair of case labels, undeclared functions that return a long or a pointer
+(the result cut to an int), a long argument passed as an int, or a forgotten assignment. These were found by running the program against the
+original ("Test of the complete cas"); check.sh helps to find the place when a test fails.
+
+**Done: ifile, nodes, instr, scanner, main, done (code).** Every function was compared with `cmpmod.py` and the remaining differences read by
+eye: they are those of the old compiler (the tool cannot hide them all, so its counts of
+"differing" functions are not a measure; `nodes` has 6 of 8 and `ifile` 4 of 19 functions identical, the rest
+show only such differences). Data (`cmpdata.py`): the order of strings and jump tables differs (D12).
+
+- Node (16 bytes, `cas.h`): `n_type` (unsigned char, 0), `n_next` (long pointer, 2), then a union at 6: a long;
+  a word and a long (type 6); a word at 8 (types 7-9); two longs at 6 and 10; or two bytes at 6, 7 and two
+  longs at 8 and 12 (type 25). Node types seen: 1 byte value, 2 word, 3 long, 6 word + node, 7-9 word,
+  22 (0x16) string (chain of type 1 nodes, the last one in the long at 6), 23-25 operations (the operator
+  byte at 7, the operands at 8 and 12); the others are `Unknown expression type`. The pool is `nodes[100]` in
+  the bss (0xa382), `nalloc` and `nfreed` (unsigned, data 0x514, 0x512) count the nodes handed out and
+  written to the intermediate file; at the end of a statement they must be equal (`Nodes allocated at end
+  of statement`), else both are reset.
+- Intermediate files (`ifile.c`): two sets of routines with the same shape for the intermediate file
+  (`ifile`, bss 0x9630, name in the variable at data 0x32e) and the symbol file (`sfile`, 0x962c, name at
+  0x336): put/get a byte, a word (high byte first) and a long (high word first); a failed `fwrite`/`fread` of
+  one byte gives `perror(name); done(-1)`. Expressions are written in prefix order: the operator or type byte,
+  then the value (1: byte, 2: word, 3: long, 6: word and the node list, 7-9: word, 23-25: both operands). The
+  record codes seen: 10 (and four zero bytes, `075e`), 11 + word (the location counter of the current section:
+  `lctab[cursec][cursub]`, 12 bytes per section), 15 + word (line number) or 16, 17, 18 for the next 1, 2, 3
+  lines (the variables at data 0x38, 0x3a start with 1).
+
+**Done: pst, subr and the tables table1, table2, pstab.**
+
+- Permanent symbol table: 403 entries of 12 bytes `{int tok; char b2; unsigned char n; struct irow *rows; char *name}`
+  at data 0x38c2, then the names; an instruction entry has its forms in `rows` (n of them, `itab1`), `tok` is
+  the token the scanner returns (62..65 for the four instruction kinds that write a trailer record). The hash:
+  `hash(503, name)` of `subr.c` (the characters, folded to one case, go alternately into the high and the
+  low byte of a word and every step adds that word: `*p = c; h += k`; the result is `h % n`), the buckets are
+  `pbuckets[503]` of `{next, entry}` (the module `pstab`, no code, no SCCS id, between error and jpr in the
+  data), the chains run inside the array. `pstlook` compares the name case-insensitively with the stored
+  lower case name (`pstcmp`: -1 = different, anything else = equal; the original returns a stale register
+  for "equal", the caller tests only against -1).
+- `itab1` (684 rows of 6 bytes, base opcode word, offset of the operand template, index into `instlen`, one
+  more byte), `opcls` (operand templates, 522 bytes, each ends with 0x12 or 0x1c), `clstype` (30 bytes, the node
+  type an operand class needs), `instlen` (162 records `{len; 5 bytes}`). `tools/casgen.py BINARY DIR`
+  writes `pstdata.h`, `table1.c`, `table2.c`, `pstab.c` from the binary; scc compiles them to data that
+  equals the binary byte for byte (`tools/cmpdata.py`: table1 4152, table2 1572, pst 6860, pstab 4024 bytes;
+  only the relocated pointers are not compared).
+- Scanner tokens seen (`yylex`): 2 float constant, 3 `.` (location counter), 4 `+`, 5 `-`, 6 `^FS`, 7 `^FD`,
+  8 `^F`, 9 `/`, 10 `*`, 11 `^<`, 12 `^>`, 13 `^&`, 14 `^|`, 15 `^X`, 16 `<<`, 17 `>>`, 18 `|`, 19 `:`,
+  20 `::`, 21 `#`, 22 `@`, 23 `^S`, 24 `^O`, 25 `{`, 26 `}`, 27 `(`, 28 `)`, 29 end of line, 30 `,`, 31 `=`,
+  32 `::=`, 33 `:=`, 34 invalid token, 35 unknown keyword, 36 symbol index (yylval.i), 85 number (yylval.l),
+  86 new name, 87 new local name, 88 string, -1 end of file; the others (37 ... 84) come from the permanent
+  symbol table (directives such as `.comm` 37, `.extern` 38, `.even` 39, `.odd` 40, `.byte` 41, `.blkb` 44,
+  `.bss` 77, `.code` 75, `.data` 76, `.seg` 78, `.nonseg` 79, `.psec` 82, `.addr` 83, `.line` 84, then the
+  registers and mnemonics).
+- `scanner.c` details: the name path is shared by `~name` (local names, mode 6) and plain names; a name goes
+  first to `pstlook`, then to the user symbols (`stlook(name, mode)`); an alias entry (type 3) is followed
+  through the itable and masked with `0x7F00FFFF`; `%1F` hex, `%(2)101` binary, `%(8)17` octal, decimal,
+  `1.5` / `.5` floats (token 2; `1e5` without a dot is an invalid token); strings `"..."` and `'...'` end at
+  the same quote (no check for end of line); operators are matched against a table of 35 `{string, token}`
+  with `ungetc` for the characters read too far; `/* */` and `//` comments are skipped (the line counter
+  `curline` is incremented there).
+
+**Done: parser (`parser.y`).** The grammar was rebuilt from the tables and the yydebug traces and written as
+`src/common/cmd/cas/parser.y`; the ORIGINAL `/usr/bin/yacc` (run under z8k-emu, `yacc -d`; `/usr/lib/yaccpar` is the
+skeleton of the binary) turns it into tables that are identical to those of `/bin/cas` in all 8 arrays
+(`yyexca yyact yypact yypgo yyr1 yyr2 yychk yydef`; `tools/cmpyacc.py`, run by `check.sh parser`). That fixes the
+rules and their order, the token numbers (declared in increasing order) and the order of the nonterminals:
+39 typed nonterminals come first (`%type`, in the order of `parser.y`), then the 15 untyped ones in order of
+first appearance. yacc reports 3 shift/reduce conflicts (as for the original grammar: the tables are equal).
+- `%union {long l; int i; char *p; struct pst *pp; NODE *np;}`: the scanner returns `yylval.i` (symbol index, token 36),
+  `.l` (number, 85), `.p` (names 86/87, string 88) and `.pp` (the entries of the permanent symbol table, 37..84).
+  `scanner.c` includes the generated `y.tab.h` for `YYSTYPE`; `yylval` is defined by the parser (yacc writes
+  `YYSTYPE yylval, yyval;`; `yyval` is at bss 0xa9c2, `yylval` at 0xa2b6).
+- The value stack element is 4 bytes; `yyparse` is the skeleton of `yaccpar` (`yydebug` data 0x1fc6, `yychar` 0x1fc8,
+  `yynerrs` 0x1fca, `yyerrflag` 0x1fcc, `yyv[150]`). `yyerror(s)` (0x1ef8): `"yacc stack overflow"` -> `error(4, msg)`;
+  `"syntax error"` -> the three lines `Syntax error(s) found / Syntax checking will continue / No object file will be
+  created` once (`synerr`); any other text -> `error(3, msg)` and `synrecover()` (skip tokens up to the end of line
+  token 29, `yyerrflag = 0`, `nfreed = nalloc`). The actions of the productions that only say `Expecting ...`
+  call `yyerror` with that text (about 140 messages, all in `parser.y`).
+- Variables of the parser (data): `plist` 0x5f6 (labels waiting for the next statement), `segmode` 0x5fa (`.seg` /
+  `.nonseg`), `fpflag` 0x5fc, `fpmode` 0x5fe, counters of rounding / infinity modes 0x600, 0x602 (the second test of
+  the infinity case uses the rounding counter: kept), `nameflag` 0x604 (a name was read: its index goes to the
+  symbol file with record 0x15), `errmsg[80]` 0x606; bss: `listp` 0xac20, `symmode` 0xac24 (6 local name, 0 other;
+  passed as `(unsigned char)`). Node kinds the grammar builds with `mknode2(type, a, b)`: 0x56 address operand, 0x60
+  indirect `@r`, 0x61 `expr(r)`, 0x62 immediate `#expr`, 0x63 `r(#expr)`, 0x64 `r(r)`; register nodes
+  `mknode2(tok, mknode1(1, regnumber), 0)`; the kind byte at offset 6 of a name node (0 extern/common, 2 `::=`, 3 `::`, 4 `:=`, 5 `:`)
+  is set before `defsym` (0x3d90) or the label list.
+- Functions of other modules that the actions call (first called by address, now named, see `compare/cas/ADDRESSES`):
+  `even` / `odd` (4cda, 4dc4), `setsub` (4bb0), `blkopen` / `blkclose` (4a0e, 4a30: `{` / `}`), `jpr` (84fc, jpr / callr), `exprtype`
+  (4ecc), the operators of `expr.c` (`opshort opseg opoff opadd opsub opshl opshr opand opor opxor opmul opdiv opneg opplus`), `dotval`
+  (4df6, the value of `.`).
+- Code check: `cmpmod.py` on `parser.o` (compiled WITHOUT `-O`, as `yyparse` has the prologue behind the body there):
+  the sequence of the 283 calls of the module is identical to the binary (checked by a script, only the names of
+  `yyerror`/`synrecover` differ), the remaining differences are those of the old compiler (D2, D3, D5, D6, D10). Data: the tables are equal, the strings are the same set; the layout
+  differs (D12), so `cmpdata.py` shows differences for this module.
+
+**Done: symbols (`symbols.c`, 3d90-4579).** Ten functions; names are ours. A name in the grammar is a node of
+kind 7-9 whose word at offset 8 is the index of the symbol in the symbol table (`stabp(idx)`, `struct sym`:
+`s_0` word, `s_2` long, `s_type` byte 6 (0 unknown, 1 defined, 3 alias of a reserved word), `s_7` flags byte 7
+(bit 0, bits 1-2 = scope 0/2/4/6), `s_8` index of the itable entry, `s_12` block level of the definition); the
+value is in the itable entry (`itabp(s_8)`: `s_0` = `section << 8 | subsection`, `s_2` the value).
+- `defsym(np, val)` (3d90): `Unknown symbol`; an already defined symbol: a kind-0 name (extern) only counts `nfreed += 2`;
+  scope 6 (local, `:=`) in the same block level -> `Symbol redefined`, in another level a new generation of the
+  symbol (`stenter(s_2, 6)`); other scopes -> `Symbol redefined`. Records 0x14 + word go to the intermediate file, and to
+  the symbol file for a new symbol. Then a switch on the expression type (`exprtype`): 3 constant (value into the itable
+  entry, kept if not larger when redefined), 1 relative to another symbol (copy of its `s_0`, value `evalint(val)`),
+  0 and 4-7 `Invalid assignment`. `s_0` is taken from the pair table `lcaux[cursec][cursub]` (bss 0xac26, stride 4).
+- `defalias` (4084, `:=` with a reserved word): type 3, the itable entry holds the pointer to the permanent symbol.
+- `symval(idx)` (40f4) (a relocatable symbol carries its section in bits 24-30), `isdef(idx)` (4184: type 1, scope
+  bits set, bit 0 clear), `symreloc(idx)` (41d6: relocation word of a symbol in an expression: scope 0 gives
+  `index << 4 | 8` (`| 9` in the high word with `.seg`), scopes 2/4/6 add 2/4/6 for the area 0/1/2 (`Unknown area`) and with
+  `.seg` the section byte; `Unknown scope`; a statement `v != 0;` without effect is in the binary).
+- `defcomm(size, list)` (4312, .comm: `Invalid constant` unless the size is constant, then `defsym` for every name),
+  `deflabels()` (4368: gives the labels of `plist` the value of the location counter, `plist = 0`),
+  `putstabn/putstabp/putstabr` (43d4, 4472, 44ee: records 0x2a, 0x2a, 0x2b with the quoted string and the node
+  operands in the symbol file).
+- Variables seen: `blklevel` (data 0x54e0, nesting level of `{ }`, max 10), `cursec` 0x6bb2, `cursub` 0x6bb4.
+- Check: every function compared with `cmpmod.py`; the remaining differences are those of the old compiler; the
+  strings are the same set, the data layout differs (D12).
+
+**Done: ssymtab (`ssymtab.c`, 457a-4b3d).** The three tables of the user symbols in the segments 7 (symbols, `struct sym`),
+8 (itable, the values) and 9 (names) grow by `ssgbrk(seg, 0x400)` (`perror("symtab" / "infotab" / "namtab")` and
+`done(-1)` when that fails); the first 0x30 bytes of a segment are not used, an index is the offset less 0x30 (0 = none).
+- `stalloc(n)`, `italloc(n)`, `namalloc(s)` (457a, 4618, 46b6): bump allocators with the variables `stoff stlim itoff itlim
+  ntoff nmlim` (data 0x54e2 ... 0x54ec, start 2 and 0x400); `stabp(idx)`, `itabp(idx)` (4772, 4788): index to address, 0 gives 0.
+- `stenter(name, mode)` (479e) makes a symbol: a new hash chain head (10 bytes) or a chained entry (16 bytes: `s_14` =
+  next, `s_7 = 8`); mode bits 1-2 = 6 (local, `~name`) put it on the list of the block (`blkstack[level-1]`, `s_10`
+  = next of the block, `s_12` = block level, `s_7 |= 6`); an empty name always gets a fresh entry. `hashtab[1000]`
+  (bss 0xb83a) holds the index of the first symbol of each `hash(1000, name)`, `blkstack[10]` (0xb826) the first local
+  symbol of each level; `blklevel` starts with 1.
+- `setsym(idx, type, kind)` (4926): `s_type`, `s_7 |= kind`, and an itable entry of 6 bytes (types 1, 3, 4) or 12
+  (type 2) whose index goes to `s_8`. `stlook(name, mode)` (4996: `mode` unused) follows the chain (`s_7 & 8`, `s_14`)
+  and compares the names. `blkopen()` (4a0e: `Nesting too deep` at level 10), `blkclose()` (4a30: takes the local
+  symbols of the block out of their hash chains again).
+- Check: all functions compared with `cmpmod.py` (the remaining differences: D13, the order of code from tail merging
+  in `stenter`, scratch registers); the strings are the same set (D12).
+
+**Done: locntr (`locntr.c`, 4b3e-4ecb).** Nine functions. `lctab[cursec][cursub]` (bss 0x9634) is the location counter of
+each section (up to 255, `setsec`: `Too many segments`) and subsection (0 code, 1 data, 2 bss); the variables `cursec`
+(data 0x6bb2, starts 0), `cursub` (0x6bb4, starts 1), `nsect` (0x6bb6, starts 1).
+- `locadv(n)` (4b3e): `Segment overflow` when the counter would pass 0x10000, else adds n. `setsub(n)` (4bb0), `setsec(n)` (4cb4).
+- `secname(np)` (4bbc, `.psec name`): a known section name (symbol type 4) selects its section (record 0x29 + number),
+  an unknown one (type 0) becomes section `nsect++` (symbol type 4, kind 2; the itable entry holds `nsect<<8|1` and the
+  number), anything else is `Invalid section name`; `.psec` without a name is `setsec(0)` and records 0x29, 0.
+- `even()` (4cda) and `odd()` (4dc4): `locadv(1); iputloc()` when the counter has the wrong parity.
+- `endpass1()` (4d10): for every section the three subsections are made even (records 0x29, section, then 13/12/14 for
+  data/code/bss), then the current section and subsection are selected again.
+- `dotval()` (4df6, the value of `.`): a fresh unnamed symbol (`stenter("", 0)`, type 1, kind 5) whose value is the
+  location counter, returned as a name node. `setdot(np)` (4e6a, `. = expression`): for a type 1 expression the
+  counter is advanced by the difference (`locadv`), then `iputloc()` and `nfreed += 3`; other types are ignored.
+- Check: every function compared with `cmpmod.py` (the remaining differences: D2, D3, D4 in `setsub`, D6 in `endpass1`); the strings
+  are the same set.
+
+**Done: expr (`expr.c`, 4ecc-5f31).** Eighteen functions. An expression is a tree of nodes: constant (type 3, value in the
+long at 6), name (type 7, the symbol index at 8) or operation (type 25: `c1` type of the result, `c2` operator, `l1` and
+`l2` the operands). Operators: 0x1A +, 0x1B -, 0x1C *, 0x1D /, 0x1E ^<, 0x1F ^>, 0x20 ^&, 0x21 ^|, 0x22 ^X,
+0x23 `| |` (short segmented address), 0x24 ^O (offset), 0x25 ^S (segment). The parser calls the `op...` functions; they fold
+constants and build a type 25 node for the rest, which `exprval`/`exprreloc` evaluate in pass 2.
+- `exprtype(np)` (4ecc) gives the type: 3 constant; a name: 7 undefined, 6 not a plain symbol, 4 external, 1 defined;
+  an operation: its `c1`. Types seen: 0 (operand not known yet), 1 relocatable, 3 constant, 4 external, 5 short address, 6
+  invalid (`Invalid expression type ...`), 7 undefined. `evalint(np)` (4f52): a name, or name + constant, as an int
+  (`Must be simple expression`).
+- `opadd`/`opsub` (5ccc, 59fc; `opplus`, `opneg` call them with a zero constant): constant + constant is folded
+  (and two nodes are given back: `nfreed += 2`); relocatable/external/undefined plus or minus a constant keeps the
+  operation node and folds the constant into its right operand (`(x + a) - b` becomes `x + (a - b)` or `x - (b - a)`); two
+  relocatable operands of type 1 are evaluated with `symval` and give a constant (`Invalid addition expression` /
+  `Invalid subtraction expression` for the rest). The binary operators `opmul opdiv opshl opshr opand opor opxor`
+  need two constants (`Both sides of ^X must be constants`), or an operand of type 0 (then a node is built); each checks
+  the type of the right side first (`Invalid expression type for right side of ...`).
+- `opshort`, `opseg`, `opoff` (`| |`, ^S, ^O): a constant gives `((v >> 16) & 0xFF00) | (unsigned char)v`, `(v >> 16) & 0xFF00`,
+  `(unsigned char)v` (the last one is passed as an int to `mknode1`, whose second argument is a long: the high word of the argument
+  is whatever rr4 holds); other types give an operation node (the result type: 1 and 4 become 5, 0 and 7 become 0).
+- `exprval(np)` (50b6, pass 2): the value of a type 1 or 4 operation (`symval(idx)` plus or minus the constant), of
+  type 5 (`| |`: `Value too large` warning when the offset does not fit in a byte, ^O the offset, ^S the segment);
+  `Undefined symbol` for 0 and 7, `Erroneous expression type` for 6. `exprreloc(np)` (4fb2): the relocation word
+  (`symreloc`) of type 1 and 4, and for type 5 the flags 0x20/0x02 (`| |`), 0x10/0x01 (^S) depending on bit 3 of the
+  relocation of the operand; ^O only tests it (no effect). It counts the short operators in `shortop` (bss 0xc00a, tested and
+  cleared in assemble.c).
+- Check: all functions compared with `cmpmod.py`; `opneg` and `opplus` are identical, the others show the differences of
+  the old compiler (D2, D3, D4, D6, D10); the strings are the same set; the four jump tables (data 0x6c22-0x6c9f) are there (D12).
+
+**Done: p2loop (`p2loop.c`, 5f32-6393).** Three functions, the loop of pass 2. `pass2()` (5f32) calls four initialisations of the
+object file and the code generator (`symadjust` 0x6cb2, `ohdrinit` 0x6394, `osymout` 0x676a, `ohdrput` 0x6634), sets `cursec = 0`, `cursub = 1`, `curline = 1`, reads the
+tags of the intermediate file with `igetb()` until 0xF0 and calls `p2tag` and `chknodes()` for each; at the end it
+writes the last listing line (`-l`) and, without semantic errors, the object file (`ofinish` 0x6b96). `p2tag(tag)` (5fc2) is a switch over
+the tags: 15 line number (`curline = igetw()`, listing line 0x94d4 with `-l`), 16/17/18 the next 1/2/3 lines, 11 location
+counter (`igetw() + lcaux[cursec][cursub].la_0`; in code and data the gap to the counter is generated by 0x6da6, with the
+listing switched off meanwhile, in bss the counter is set), 1/2/3 a byte, word or long element (`genb`, `genw`, `genl`), 10 an
+instruction (`asmins` 0x742a), 12/13/14 the subsection 0/1/2, 41 the section (`setsec(igetb())`, subsection 1), 6 a repeat
+record (`p2rep(igetw())`), 7/8/9 an operand from a name (`mknode7(igetw())`) and 23/24/25 an operand read by
+0x7fee, given to 0x6fba/0x70b0/0x71c2 (7 and 25, 8 and 24, 9 and 23 are pairs), 20 a word that is skipped, 38/39 jpr (0x89c2);
+every other tag is `Unknown tag in intermediate file`. `p2rep(n)` (6262) reads the tag of the element that follows
+and does the same n times (elements 1/2/3 with the count as the third argument, 7/8/9/23/24/25 in a loop), then `nfreed = nalloc`.
+- Variables: `subsw` (data 0x72ec; set on every change of the subsection, tested and cleared in gen.c), `savelflag` (0x72ee).
+- Check: all three compared with `cmpmod.py`; `pass2` is identical, the others differ in the old compiler's way (D2, D3, D6, D8); data
+  and strings are equal in size (536 bytes) and content.
+
+**Done: ofile (`ofile.c`, 6394-6da5).** Eight functions; the source includes `<s.out.h>`; the sccsid is `@[$]/as/as/ofile.c`.
+- `symadjust()` (6cb2, the first call of pass 2): walks the symbol table (entries of 10 bytes, 16 for chained or local ones) and adds
+  to the value of every defined relocatable symbol the sizes that precede it: data symbols the size of the code of their section (only
+  with `.seg`), bss symbols the size of the data and (with `.seg`) of the code.
+- `ohdrinit()` (6394): the header `hdr` (bss 0xc08e; magic 0xE607 with `.seg`, else 0xE711), the segment table `segtab` (16 bytes per
+  section, `calloc`, error `segment table`) and a table of two longs per section `seektab` (`seek offset table`) are made from the
+  location counters, which are cleared; `s_imsize` is code + data, `s_bss` the bss, `imoff` (0xc00c) = `s_segt + 24`. `ohdrput()` (6634)
+  writes the header and the segment table at the start of the output file.
+- `osymout()` (676a, reads the symbol file of pass 1): for the records 0x14 (a symbol) and 0x15 (a use; with `-u` an undefined one becomes
+  external) it writes an s_nlist entry per symbol (not for local symbols, scope 6, and without `-d` not for scope 4);
+  value = value | section << 24 for relocatable ones; `symtype()` (66cc) gives the type byte (1 abs, 2 code, 3 data, 4 bss, + 0x20 external, 0x20
+  alone for an undefined symbol, whose value is cleared). The records 0x2a/0x2b (stabs, `stabout`, 6952) hold a string and constant
+  expressions (value, section, type) and are written only with `-d` (`Stab field must be constant`). `nlwrite()` (6ad6) writes
+  an entry: a name of more than 8 characters is stored with the length byte `(len+1)|0x80` and takes `(len-7)/14 + 2` entries of 14 bytes.
+  `hdr.s_syms` = number of entries * 14.
+- `ofinish()` (6b96, after the object code was written): appends the relocation file and the osym file, word by word, to the output file.
+- Variables (bss): `imoff` 0xc00c, `stabname[128]` 0xc00e, `hdr` 0xc08e, `seektab` 0xc0a6, `nl` (the entry being written, with 128 bytes for the name) 0xc0aa, `segtab`
+  0xc138; `shortop` (0xc00a) belongs to expr.c.
+- Check: all functions compared with `cmpmod.py` (`ohdrput` and `ofinish` identical, the rest D2, D3, D6, D8); the strings are the same set.
+
+**Done: gen (`gen.c`, 6da6-7429; the end was 729d before: `seekout` runs on to 7424 and `assemble` starts at 742a).** Eight functions that
+write the object code; `fwrite` errors are `perror(outname)` (the relocation file: `perror(rfname)`) and `done(-1)`. In bss (`cursub == 2`)
+`Bss cannot be initialized`; a changed subsection (`subsw`) first calls `seekout()`.
+- `genb(c, a, n)` (6da6): n bytes c to the object file; if the location counter is odd the relocation word a goes to the relocation file; with `-l` the
+  listing is told (0x941c); then `locadv(1)`. `genw(w, a, n)` (6e9a): n words and each time a relocation word, listing 0x93ec, `locadv(2)`;
+  `genl(l, a, n)` (6f66): n times two words (high, low).
+- `genlop(np, flag)` (6fba, a long operand): a number (with `.seg` and while `genaddr` runs the segment bit 0x80000000 is set), a name
+  (`symval`, `symreloc`) or an expression (`exprval`, `exprreloc`; with `shortop` set only a word is written). `genwop(np, flag)`
+  (70b0, a word operand, types 2 3 0x13, 7 8, 0x18 0x19; bit 0x8000 with `.seg` and flag; range check 0x7fae with the mask 0xFFFF0000), `genbop(np, flag)` (71c2, a byte:
+  1 3 0x13, 7 9; mask 0xFFFFFF00). In `genbop` a `break` is missing before `default`: a name always gives `Must be number or relative address`
+  (and, if its relocation word is not 0, `Bad relocation bits` before that); the binary has it so. `genaddr(np)` (7192): `addrflag++`, `genlop(np, 1)`
+  with `.seg`, else `genwop(np, 1)`.
+- `seekout()` (7286): positions the object file at `seektab[cursec].sk_off` (subsection 0) or `.sk_end` (subsection 1) + `imoff` + counter, and the relocation
+  file at the same offset without `imoff` and with the counter rounded down to even.
+- Variables: `addrflag` (data 0x75ee).
+- Check: all compared with `cmpmod.py` (`genw` identical, the others D2, D3, D6, D8); the strings are the same set; the jump tables of the original are fewer
+  (the old compiler uses compare chains for up to 3 cases, D6), so the data of this module is larger when rebuilt (D12).
+
+**Done: assemble (`assemble.c`, 742a-7fed; compiled without `-O` like the parser: the prologues are behind the bodies).** Pass 2 assembles an instruction.
+A record 10 of the intermediate file points to a row of `itab1`. `asmins(row)` (742a): `opcls + row->ir_cls` is the list of operand classes up to 0x12 or
+0x1C; every class reads operands with `getop(n)` (829e, getops.c) into `ops[0..3]` (bss 0xc13e): 6/12/13 two operands; 8 the low 4 bits of the value;
+17 the value `>> 4`; 9/10/11 a relative address (`asmrel(n, pc, class)`, pc = counter + length of the instruction); 0x1C one more operand. Then
+`asmword(row)` (75ee) assembles the words: `instlen[kind].x[0..4]` are field codes: 1 ... 8 and 0xff take bits of the opcode word of the row (8 bits >> 8,
+4 >> 12, 4 (>>4)&F, 4 &F, bit 7, bit 3, 2 bits >> 6, 7 bits >> 9; 0xff all 16), 9 goes on with the next descriptor; the other codes go to `asmfield(code)`
+(774e): 14-18 and 21-23 (value less 1), 61-63 (value 0-7), 73/74 (value * 5 - 1) a 4 bit register field (`asmreg`, 7eb8, range check, `putbits(4, ...)`),
+26-28 `genbop`, 29-31 `genwop`, 32-34 `genaddr`, 36/37 `genlop`, else `asmimm(code)` (7964): immediate fields of 1 to 16 bits made from the constants of
+operands 0 and 1 (and 2, 3): masks, negation, `Operand too large`; then `asmfix` (7c2c, fixed fields 4 bits 0 15 14 2, 8 bits 0 0xff, 1 bit 0 1, 2 bits 0,
+16 bits 1) and `asmfix2` (7ce6, 8 bits 0x8e 0x8f 0x0f 0x4f, 4 bits 4 8 0 12; else `Unexpected tag in intermediate file`).
+`putbits(n, v)` (7f2c) collects the bits into `word` (bss 0xc13c; `nbits`, data 0x7716): more than 16 bits give `Too many bits assembled for word`, a full word is
+written with `genw`; `rangechk(v, mask)` (7fae): `Value too large` (a warning) when neither v nor -v fits the mask. `asmrel` (7d84) turns a symbol or expression
+operand into a node of type 0x13 holding the distance to the instruction (class 9 in words, 10 in bytes, 11 backwards in words; `Mixed relocatable and
+absolute`, `Must be relative address`). The operand nodes are given back after the instruction (`nfreed++`, `ops[i] = 0`).
+- Check: `cmpmod.py` pairs the functions of this module shifted by the prologue fragments (the labels in its list are those of the prologues), so its
+  per-function counts are only a guide; the sequence of the 86 calls and the set of strings are identical to the binary.
+
+**Done: getops (`getops.c`, 7fee-83ff).** Four functions that read operands. `igetexpr()` (7fee) and `sgetexpr()` (8146) read an expression in prefix
+order from the intermediate file or the symbol file (tag 3 a long, 7 a name: `isdef` gives a constant node of its value, else a name node;
+26 ... 34 two operands for `opadd opsub opmul opdiv opshl opshr opand opor opxor`, 35/36/37 one operand for `opshort opoff opseg`).
+`getop(n)` (829e) reads operand n of an instruction from the intermediate file into `ops[n]`: tag 1 a byte, 2 a word (unsigned), 3 a long, 7/8/9 a name
+(constant if defined), 23/24/25 an expression; else `Unexpected tag in intermediate file`. `sgetnode()` (8358) does the same for a node of the symbol file
+(tag 2 gives a signed word; `Unexpected tag in symbol file`). Names: ours; the sccsid is `@[$]/as/as/getops.c`.
+- Check: `cmpmod.py` differences are D3, D6 and D11 (the old popt shares the call of `mknode1` and the store into `ops[n]` between the cases, the functions
+  are 20 instructions shorter); the strings are the same set.
+
+**Done: error (`error.c`, 8400-84fb).** `error(n, msg)`: 1 a warning (`Warning: line %d: `, then the message as a format; returns 0), 2 an error of the
+program (`Fatal error: line %d: `; only the first one of a line is printed, `lasterr` data 0x7d78 holds that line; `semerr++`; `nfreed = nalloc`
+drops the nodes of the statement), 3 a syntax error (`Syntax error: line %d: `, `lasterr = curline`), 4 `Immediately fatal error: line %d: ` and `done(-1)`.
+The messages go to `stderr` with `fprintf`. Check: one function, the differences are D3 and D6, the strings are the same set.
+
+**Done: jpr (`jpr.c`, 84fc-89c1).** `jpr(tok, list)` (parser: `jpr`/`callr`, tok 0x50 jpr, 0x51 callr) looks at the operand list: nodes of type
+0x36 are condition codes (counted in `ncc`; with callr `Invalid operand combination`), type 0x56 an expression, which must be a name or
+name+/-constant (otherwise `jpput`, or `Expressions used in jpr must be constant`). With a known label (exprtype 1) `jprange` (8734) decides:
+d1 = value of the label - location counter + offset, d2 = d1 less the growth of all jpr entries since the definition (`lcaux[][].la_0` minus
+`sym->s_0`, times 2, 4 with `segmode`). jpr: -254 ... 256, callr: -4092 ... 4098. Both in range: 0 = `jrput` (jr/calr by `putins`), none: 1 = `jpput`
+(jp/call), one: 2 = undecided. Undecided (or label not known): `jprnew` (8640) makes an itable entry `struct jent` (14 bytes: +0 `cursec<<8 & cursub`
+(sic, `&`), +2 location counter, +4 symbol, +6 offset, +10 previous entry, +13 tok), counts `la_0++`, chains it in `la_1`; `jprput` (88ac) writes
+tag 38 (jpr) or 39 (callr), the index, 2/1 (with/without condition) and both fields of every operand node to the intermediate file (read by `fn89C2`
+in pass 2). Check: 6 functions; differences D3, D4, D6, D7, D8, D12 only; the strings are the same set (SCCS id 1.2 03/24/83).
+
+**Done: jpr2 (`jpr2.c`, 89c2-8af3).** `jpr2(tag)` (pass 2, tags 38/39 of `p2tag`) reads the entry index and the condition flag, then looks at
+`j_12` of the entry (set by the second pass logic when the jump became long): long = `jp`/`call` (`asmins` of row 4 of `jp` with a condition, else row 1;
+`call` row 1) and `la_0` of the location counter grows by 4 (2 without `segmode`); short = `jr`/`calr` (row 1 with a condition, else row 0).
+(`j_12` is set by `optim` at the end of pass 1, see below.) Check: one function, the differences are the address calculation of `lcaux[][]` (D3 class).
+
+**Done: optim (`optim.c`, 8af4-92f5).** `optim(sub, sec)` (main calls it for every section with sub 1, 0, 2 at the end of pass 1) decides the length of the
+undecided jpr/callr entries (`struct jent`, chained newest first through `j_10`, `jn = lcaux[sec][sub].la_0` of them). It gets a new segment
+(`mkseg` b4e2, system call 55) of `(jn + jcap) * 6` bytes, `jcap = 2 * jn`: `jtab[jn]` of 6-byte records (`jr_0` distance, `jr_2` list) and behind it the room for list
+entries (`newrec` 8c6e takes them, and grows by 0xC00 bytes with `ssgbrk` and `jcap += 0x200` when it is full; error `jump optimization`).
+`jdist` (8e72): distance d1 of the entry to its symbol now, d2 with all entries between made long (2 bytes each, 4 with `segmode`);
+a symbol that is not defined (or not relocatable) makes the entry long (`j_12 = 1`, distance 0x1004); both in range (jpr -254 ... 256, callr -4092 ... 4098)
+gives 0, otherwise d1. `jdeps` (8cfa) puts, for each entry with a distance not 0, its index into the list of every entry in between (those that move the target).
+`jiter` (8ffc) repeats until nothing changes: an entry out of range becomes long (`j_12 = 1`) and the distances in its list grow by 2 (4 with `segmode`) away from zero.
+`jsum` (916a) makes `jadj[i]` the sum of the growth of the entries up to i (`jadj` overlays `jtab`), `jsymadj` (922e) adds `jadj[s_0 - 1]` to every label of the section and
+subsection (symbol table walk, 10 or 16 bytes per symbol), at the end the location counter grows by `jadj[jn - 1]`. `la_0` and `la_1` are cleared.
+`jpr2` (pass 2) then reads `j_12`. Check: 8 functions, the differences are D3, D4, D6, D7, D8, D11 and the `lcaux`/`lctab` address calculation; the strings are the same set.
+
+**Done: listing (`listing.c`, 92f6-9693).** The listing (`-l`) is written in pass 2 to `listf`: a line is the location counter (`%04x `, only at the start of a line,
+`lcol` is the column, 1 = start), the code (`lstb` a byte `%02x`, `lstw` a word `%04x`, then `lstflag`: `* ` relocatable (flag bit 3), `' ` symbolic (bits 1, 2), else two blanks)
+and, behind column 19, the line number (`%5d `) and the source line (`lstline`, read from stdin, which was reopened, with `getc`/`putc`). A line of code that is
+longer than 16 columns gets its source line at once (`lstend`, `lnl` counts the lines of code that wait); `lstsync(n)` (called when the line number changes) prints
+the source lines up to n, `lstrest` the rest of the file at the end. `listhead` writes the head `LOC    OBJ CODE    STMT SOURCE STATEMENT`; `copyfile(dst, dname, src, sname)`
+copies stdin to the temporary file with `fread`/`fwrite` (main). The variable at 0x95d4 that it clears and tests is `errno` (libc).
+Check: 10 functions, `copyfile`, `listhead`, `lstw`, `lstend` identical, the rest differs by D3, D7, D8 and the inline `getc`/`putc` layout; the strings are the same set.
+
+**Link of the complete cas.** `make` in `src/common/cmd/cas` links with `sld -i -e start -z -Mt4 -Md5 -Mb5 /lib/scrt0.o <modules in the order of MODULES> -Md7 stable.o
+-Md8 itable.o -Md9 ntable.o -Md5 /lib/slibc.a -o cas` (the original was linked with `-s`; `make install` strips). Measured: the text is 46848 bytes like the original; `-z` gives the header flags 0x21 (STRIP, 7FSTK: stack in
+segment 127, no stack segment in the table); without `-Mb5` the bss goes to segment 1, without the second `-Md5` the data of `slibc.a` go to segment 9. The three
+table modules (`stable.c`, `itable.c`, `ntable.c`, sccsid ids from the binary) consist of the id and `char x[1024] = {0}`: id (48 bytes with padding) + 1024 =
+1072 bytes, 1280 with the click, as in the original (`ssymtab.c` starts at 0x30 and grows the segment by 1024 bytes). The bss variables that no module defined
+yet: `lctab[256][3]` (long, 9634) and `lcaux[256][3]` (struct of two ints, ac26) in `locntr.c`, `shortaddr` (a234) in `instr.c`; the variable at 0x95d4 is libc's `errno`.
+data 38906 / bss 12294 against 38360 / 12328 of the original: the shipped scc lays out strings and alignment differently (D12), no difference in contents.
+
+**Test of the complete cas.** Method: the original `/bin/cas` (z8k-emu) and the rebuilt one assemble the same source, messages (stderr, return code) and object must be equal;
+scripts in `compare/cas/test/` (README there). Used: (1) every opcode that `tools/z8k.py` decodes (37308 nonsegmented, 30444 short segmented, 30388 long segmented), written as
+source; lines that the original refuses are removed and both runs are compared; (2) about 346 000 operand patterns for the mnemonics that z8k.py does not decode (EPU,
+block and flag instructions), nonsegmented and segmented; (3) jr, djnz, dbjnz, calr, ldr/ldar, jpr, callr at 23 distances (0 ... 3000 words) and chains of up to 80
+jpr at the limit of the short form (jpr.c, jpr2.c, optim.c); (4) 228 assembler files made by `cc -S` and `scc -S` from src/common/cmd and src/common/lib/libc; (5) the options -l -d -r -t -i -m -v -^
+on 38 of these files (380 runs; for -i only the length of the intermediate file is compared, it holds addresses of the tables; after a semantic error only the messages, the
+listing then shows leftovers of memory in the original too). Result: no difference. The 16 usable files of the kernel and library sources (the others are PLZ/ASM, which the
+original does not accept) are equal too.
+The Z8000 disassembler of the owner (`/mnt/share/git/Z8000-Disassembler`, GPL, not copied) has lists of all valid opcodes with text (`VERIF/`); as a check of z8k.py: mnemonic and length
+agree for all 36253 nonsegmented rows; in the segmented lists 184 rows of res/set/bit with `@rr` are wrong in the list (made before the owner's fix; z8k.py rejects them, the original
+cas gives the other encoding).
+Faults that the tests found and that `cmpmod.py` had not shown (it compares calls, constants and stack slots, not the meaning of a case label or the type of a result): `putins`
+(trailer of the EPU instructions: token 62 -> 0, 63 -> 4, 64 -> 3, 65 -> 1; the jump table of the original, not the order of the cases, decides), `asmword` (the codes 9 = whole word and
+0xFF = next row were swapped), `cas.h` (`symreloc`, `italloc`, `stalloc`, `namalloc`, `mkseg`, `ssgbrk` must be declared: an implicit int cuts a long or a pointer), `asmins` (`asmrel` takes
+a long: `(long)(unsigned)`), `symtype` (an external symbol gets its number `n`), the file `listing.c` (`errno`). Lesson: a function that returns a long or a pointer needs a declaration, an argument
+must have the type of the parameter (K&R), and the case labels of a switch with a jump table are read from the table (`tools/swcmp.py` compares the switches of two programs).
+Not equal, because the original has undefined behaviour there: (a) more than one semantic error in one statement with an expression (`.word 1^>Lab,1^>ext`): `error()` returns a long
+whose low word is whatever `r3` held (the original) or `curline` (the shipped scc), the parser uses it as a pointer; (b) `"\%4"` or `"\%"` (less than two hex digits): the scanner goes
+past the end of the string, the original ends with `Out of nodes`, the memory behind `nodes[]` differs; (c) the original itself does not terminate on a syntax error in the last statement
+of a file and on some tokens (`<<`, `^$`, `5|3`); the test `exp.py` therefore leaves out the statements that hang the original.
+
+### /bin/cas byte-identical (2026-11-14)
+
+`make` in `src/common/cmd/cas` (sccvc, `old/lib/slibc-v11.a`), stripped, is byte-identical with `/bin/cas`; checkall counts it (`OPEN` is
+empty). What the last steps were: jpr by two switches of the vc spopt (`OLD_D50`, `OLD_D51`, `old/OLDCC.md`); the libc part
+by the way its members were made: the cut members `old/lib/oldslibc/NAME/0_2.s` are assembled by the shipped `cas` (the libc of
+/bin/cas has bit 31 of its address constants clear, the modules of cas itself have it set), `errlst` is compiled by sccvc (both
+pointer tables in front of the strings), and the commons `_rc` (printf) and `__pfile` (doprnt) get their addresses in the order
+of the symbols of printf.o (`.comm 2,_rc` first). The way to jpr: `old/OLDCC_LOG.md` ("cas jpr"), the scripts in `host/recon/poptveto/README.md`.
+
+## cas on the host (`host/cas`)
+
+`host/cas` is the cas assembler for Linux: the decompilation of `src/common/cmd/cas` moved to a 32/64 bit host and to ANSI C (see `host/cas/README` for what changed: 16 bit
+types where the width shows, nodes and symbol tables without pointers in longs, big endian binary files, `mkstemp`). Same options, messages, return codes, objects and
+listings as `/bin/cas`. Checks: the corpus `compare/cas` (`host/tools/corpus.sh cas`: the original, the build of `src/common/cmd/cas` and the host build on the same inputs; the inputs are the same
+every time, see `compare/cas/test/README`): all opcodes of the three address modes (`casgen.py`), operand patterns, jumps at 23 distances, the 230 compiler outputs and the fixed
+sources `compare/cas/test/jpr/*.s` for the decision of `jpr` and `callr`, each also with the options `-l -d -r -t -i -m -v -^`. 643 of 643 inputs identical for both candidates.
+`compare/casold` runs `host/cas/casold` against the old cas of `src/common/cmd/cas/old` (installed as `/lib/old/cas` of OLDROOT; there is no original binary of the old cas) on the same inputs
+and on `old_block.s`, `old_max.s`, `old_label.s` (the rules of D17): 649 of 649 identical. The fixed sources were chosen with gcov and mutants of the host source (the thresholds of
+`jdist`, `jiter`, `jdeps`, the growth in `jprange`: found; three mutants of the `d2` limits in `jprange` were not found, probably because the entry is then decided in `optim` and the object is the same; line coverage `jpr2.c` 100 %, `jpr.c` and `optim.c` all lines except the failure paths of `malloc` and the error of a non-constant operand).
+A source on which the original does not terminate, or whose result depends on leftover memory (`jpr eq` without a target), is no input.
+
+Earlier results (the scripts `rel.py`, `exh.py`, `opts.py`, `exp.py` are replaced by the corpus): `rel.py` 48 files, no difference; `exh.py` ns/ss/sl (all opcodes of the three address modes) no difference; `fz`/`fzs` (about 346 000 operand patterns)
+differ only in lines `jpr cc` without an address (undefined in the original); `opts.py` on the 228 compiler outputs, 10 option sets each, 2280 runs, no difference;
+about 600 single statements (scanner, numbers, strings, comments, nesting depth, expressions, directives, stab records) and 570 random files compared with the original:
+one difference (a statement with `\` after a name: another one of the `error` rules). ASAN/UBSAN over 4800 random files (earlier state) and 1100 files with the final code (`parser.c` built without the object-size and bounds checks: the yacc driver uses `yys - 1`): no report, no hang.
+
+Findings of this work:
+- **A yacc of the host is not enough.** bison does not use a default reduction in a state that can shift `error`; the yacc of WEGA does. So a syntax error at the start of
+  a line is found before `lineinit` is reduced (bison: rule `line: error`, "Expecting beginning of line") or after (WEGA: `stmt: error`, "Expecting beginning of program").
+  `host/cas/parser.c` is therefore made by the original yacc under z8k-emu (`mkparser.sh`) and kept in the repository. The stack of its driver has 150 entries: a list of
+  75 elements gives "yacc stack overflow", the same limit in both programs (74 elements pass).
+- **Value of a rule after a syntax error.** The original goes on with the stack leftovers; in practice a symbol that was assigned such a value stays undefined (e.g. `x:= ^o .data` and `x` in the next line is still a new name). `host/cas` gives these rules a node of the invalid type 6 (`synnode`); a constant 0 defined `x` and changed the next syntax error. Strings: a NUL inside a string is a character, the scanner passes the length (`toklen`).
+- **Pool of nodes.** The original goes on counting `nalloc` behind `NNODES = 100`; after "Out of nodes" the pool stays full and the next statement fails too. A
+  syntax error before the first token of a line (`line: error`) allocates no node, the pool is not emptied by it.
+- **`opoff` of a constant** in `src/common/cmd/cas/expr.c` had a cast `(unsigned char)` that the binary does not have in effect : fixed there. In the binary the value of `^O n` is `n`
+  (`.word ^O %12345` gives %12345 and `Value too large`): the original passes the argument `(unsigned char)` of a long as a word in `r6` and does not set
+  `r4:r5`, from which `mknode1` takes its long `val` (K&R call without a prototype); `r4:r5` happen to hold the number just read, except under `-^`
+  (`^O 5` gives %9028). `opoff` therefore calls `mknode1(3, np->n_u.l)`; the shipped scc compiled the cast to another garbage value.
+- Shifts: the count is the low byte of the right operand as a signed number, a negative count shifts the other way, 32 or more gives 0 (or the sign for a left shift of a
+  negative number); `x/0` is `x` (unsigned division by the library routine). Measured in the original.
+- Not reproduced, undefined in the original: the values after an error message in the same statement, `jpr cc` without address, `^O n` with the option `-^`, a string
+  or comment that is not closed at the end of the file (the original does not terminate; the host stops), `}` too many.
+
+## ar on the host (`host/ar`)
+
+`host/ar/ar.c` is the WEGA `ar` for Linux, derived from `src/common/cmd/ar.c`: same commands (`rdxtpmq`),
+options (`cuvnbail`), messages, exit codes and archives. `make -C host/ar check` runs 79 commands
+(`compare/ar/cases/scenario`: create, replace, update, delete, move, extract, print, list, quick append, position
+options, error cases) with the original `/bin/ar` under z8k-emu and with `host/ar/ar`, in five time
+zone settings, and compares output, exit codes, archives and extracted files; also `tv` of the
+shipped `libc.a` and `slibc.a`. All identical.
+
+- The 26 byte header (`name[14]`, big endian `date`, `uid`, `gid`, 16 bit `mode`, 32 bit `size`) and
+  the magic `FF 65` are packed by hand; widths of the Z8000 are kept where visible (uid/gid are
+  signed chars, dates 32 bit).
+- `tv` prints with the WEGA `ctime`, not with the host's: `host/tools/lib/wctime.c` is a port of
+  `src/common/lib/libc/common/gen/ctime.c`. Without `TZ` the time zone is EST5EDT with the US rule of that time
+  (last Sunday in April to last Sunday in October, special days in 1974/75); `TZ` has the form
+  `ESTn` or `ESTnEDT` (e.g. `MET-1MEST`), the same as on WEGA. Verified with `-e TZ=...` in the oracle.
+- Temporary files: `mkstemp` instead of `mktemp`; the `l` option keeps them in the current directory.
+- Differences that cannot be avoided: the text after `ar write error:` comes from the host's
+  `strerror`.
+- Test pitfall: files extracted by `x` get the current time; the scenarios reset it with `touch`,
+  otherwise archives built later contain it. Member names are cut to 13 characters.
+
+## ranlib, strip, size on the host (`host/binutils`)
+
+`ranlib`, `strip` and `size` for Linux, derived from `src/common/cmd/{ranlib,strip,size}/*.c`. `make -C
+host/binutils check` runs 40 cases with the originals under z8k-emu and with the host programs on
+copies of a corpus (all members of `libc.a`/`slibc.a`, binaries, 30 libraries of the tree, byte swapped
+copies, damaged and non-object files, archives with swapped, stripped, text and too many members) and
+compares output, exit code and every file afterwards: all identical.
+
+- Helpers in `host/tools/lib`: `sobj.c` (the file structures are byte arrays in the Z8000 layout; libc
+  `goodmagic`, `swab`, `longswap` ported, so byte swapped objects behave as there) and `conf.c`.
+- `size`: exit status always 0. `strip`: exit 2 for usage and errors that stop, 1 for a file that was
+  skipped. 8-bit objects (E507, E511, E505) with relocation removal are not supported (the original
+  result depends on uninitialised variables, no such file exists in the tree): the host strip refuses.
+- `strip` closes the output file at once; the original leaves it open, but a second use of the same file
+  in one call already sees the data.
+- `ranlib` calls `ar` like the original (`ar rlb first archive __.SYMDEF` for a new table, `ar rl
+  archive __.SYMDEF` to replace one) and then sets the date of the first member to now + 5 s. The
+  host `ar` is `../ar/ar` next to the executable, `RANLIB_AR` can name another.
+- What the original ranlib really does (found with the oracle, and confirmed in the binary): the
+  `ar` command line is `ar rl <archive> __.SYMDEF` (the new table `ar rlb first archive __.SYMDEF`);
+  `goodmagic` gets the magic value; and the `readsym` linked into the binary is the one of an OLDER
+  libc than the shipped `libc.a`: it reads the continuation pieces of a long name over the symbol
+  itself (`fread(sym, 14, n)`, not `sym + 1`). So a symbol with a long name (more than 7
+  characters after the length byte, e.g. `_getgrgid`) is tested and stashed with the first piece
+  of the name text: most long names are missing in the table and some enter it with garbage
+  (entries with an empty name). The table of `libc.a` has 238 entries, not the ~290 a correct
+  ranlib would write. That is the behaviour of the WEGA binary, not a bug of ours; the host ranlib
+  and `src/common/cmd/ranlib.c` keep it (identical `__.SYMDEF`). The tables are not cleared between two
+  archives of one call.
+- `src/common/cmd/ranlib.c` now follows the binary: the earlier version had the `ar rl` arguments swapped
+  and passed `&exp` to `goodmagic`; the old readsym is linked as the module `old/lib/oldlibc/readsym/0_1.s`
+  by `src/common/cmd/Makefile` (`src/common/cmd/ranlib/readsym.c` is its C form, not built). Built with the WEGA cc the program behaves exactly like the original (same
+  `__.SYMDEF` for libc.a, slibc.a, libcurses.a); the code is not byte identical because the original
+  was compiled by an older cc (own code and readsym differ in register use, frame and spills).
+
+## tar (reconstructed, byte-identical)
+
+`src/wega/cmd/tar.c` rebuilds `/bin/tar` (Version 1.8.88, 22494 bytes) byte for byte with the shipped
+`cc -O -s` under the oracle (`cmp` against the original, header and data included).
+
+- Compare method: `tools/cmpins.py` on the own code (0x42 up to the first libc member at 0x1db8), then
+  `cmp` of the whole file. Differences in the data section show up as shifted string addresses.
+- String pool order is the order of the strings in the source, but `popt` moves code blocks
+  (`codemove` in `src/common/cmd/cc/popt/z21.c`: a `jr` to a block that is preceded by an unconditional jump or
+  `ret` is replaced by the block itself; loop inversion). So the code order of the original can differ
+  from the source order. Use the string addresses to recover the lexical order: in `readarchiv` and
+  `writearchiv` the "change error-disk" / "format error-disk" blocks stand before the read/write in
+  the code, but behind it in the source (retry with `goto readblock` / `goto writeblock`).
+- A `goto` or `done(n)` written in several places is not merged by `popt`; the shared `done(2)` of
+  `writearchiv` comes from the source form `if (...) { ...; goto writeblock; } done(2);`.
+- Initialised `int` globals go to the data section, uninitialised ones to bss: `disks` has no
+  initialiser (a `= 1` adds a data word and moves the other bss variables).
+- Operand order matters: `BLOCKS * disks` gives `ld r3,BLOCKS; mult rr2,disks`, `disks * BLOCKS` the reverse.
+- The frame of a function is locals + 2 bytes (a spilled argument counts as a local): `writearchiv` has
+  `char cmd[98]` for `sub r15,#0x66`.
+- `dumpblock()` (debug dump of the header block, `dflag >= 2`) prints each byte as `%02x`, then
+  `"%c"` for printable characters or three blanks, and at the end `Checksummme: gelesen = %o berechnet = %o`.
+
+## popt (C optimizer, /lib/popt)
+
+Source: `src/common/cmd/cc/popt/` (K&R, modules z20.c, z21.c, z22.c, z23.c, as in the original; z20 tables, z21 input/output and jump
+optimizations, z22 rmove and the register tables, z23 isused, usesreg, procopt). Written from the binary, not from Plexus c2.
+Status (2026-10-27): NOT byte-identical yet. Measured against the original in z8k-emu:
+- Corpus (`cmp.sh`, 816 comparisons): 813 identical; the 3 differences are the `-d` K core line (program size), not the output.
+- Function level: 68 of 75 functions are paired with the original; 3 are byte-identical (`dumpnodes`, `clearreg`, `comjump`).
+  Remaining text is 608 bytes larger than the original (the 68 functions, sum of the instruction ranges).
+- The differences are classified per function (D1, D2, D4, D5, D6, D7, D8, D16, D17; OLDCC.md), and as findings in
+  `compare/popt/findings.json` (popt-01 .. popt-33; open: popt-29 text sum, popt-30 codemove, popt-31 regprefix,
+  popt-32 ovlap, popt-33 call forms = D17). `FINDINGS.md` is generated from findings.json.
+- Open items that need the old compiler: D2, D4, D5, D6, D16 per function. The call form D17 is the old cas (OLDCC.md): popt is byte-identical with it.
+Reproduced quirks: singop reads address 0 when a node has no operand text; conloc is 20 bytes and overwritten into the
+counters ndirect, nbrbr; movedat clears nothing; fixldm uses strrchr. See the issues labelled `prog:popt`.
+
+## cc (compiler driver, /bin/cc)
+
+`host/cc/cc.c` is a decompilation of the WEGA `/bin/cc` driver (14208 bytes, E707
+combined I/D; own code 0x2a-0x15f0, libc from 0x15f2).  It is a portable K&R
+C program; `make -C host/cc` builds it for Linux with the host compiler.
+
+- The driver only runs other programs: `/lib/cpp`, `/lib/cparse`,
+  `/lib/gopt` (levels -O0-5, skipped for '0'), `/lib/codgen`, optionally
+  `fpf` (-F) and `/lib/popt` (-O), then `/bin/cas` and `/bin/ld`.  Passes
+  talk through `/tmp/cc.<pid>.{I,D,s,o,p,z,S}` (names `cc.<pid>.x` in the
+  current directory with -:d).
+- Command lines are built with sprintf and executed by `callsys`, a small
+  tokenizer (`<in`, `>out`, `>>out`) + fork + `execv`; ENOEXEC goes to
+  `/bin/sh`.  `-:z` echoes every command line, `-:n` executes nothing; this
+  is what `cc/check.sh` uses to compare the original (under z8k-emu) with the
+  portable build: 74 option combinations, command lines, messages, exit codes
+  and created files identical (pid normalized).
+- `scc` is the same program (`host/cc/cc.c` built with `-DSCC`, `make -C host/cc` builds `cc` and
+  `scc`). Measured against the original `/bin/scc` (disassembly diff of both drivers, then
+  `check.sh PROG=scc`, 74 command lines identical): only the strings differ. Defaults `/lib/scparse`,
+  `/lib/scodgen`, `/lib/spopt`, `/bin/sld`, `/lib/scrt0.o`, `/lib/smcrt0.o`, `/lib/slibc.a`,
+  `/z/bin/lib/sfpe.o`, `sfpent.o`, `slibcfpf.a`, `/z/bin/sbasic`, `/z/bin/sf77`; cpp is called with
+  `-DNULL=0L`; gopt gets the flag `-Z` (initialised `gbuf`); the loader gets `-X -e start -z`.
+  Verified end to end under the emulator:
+  `scc -O -o h h.c` with the original passes gives the same executable as the original `/bin/scc`
+  (only the process id inside the temporary names differs, as between two runs of the original).
+- Paths (2026-12-21, owner: no configuration files): the passes are those of `host/` next to the driver
+  (`cpp/cpp`, `cparse/cparse` or `scparse`, `gopt/gopt`, `codgen/codgen` or `scodgen`, `popt/popt` or `spopt`,
+  `../cas/cas`, `../ld/ld` or `sld`; found from the executable, symbolic links resolved: `host/tools/lib/exedir.c`);
+  `crt0`, `mcrt0`, `libc` and the fpf files below `$WEGA_ROOT` (the tree of the build; not set: as on WEGA).
+  The host `cpp` takes its headers from `$WEGA_ROOT/usr/include` (`CPP_INCLUDE` wins); `ld`, `sld`, `gld` look an
+  absolute name up below `$WEGA_ROOT` first, `ar` an archive it only reads (x, t, p): the Makefiles of `src` keep
+  the names of WEGA (`/lib/libc.a`) and run natively. `-T<x>` replaces a pass; a pass may be a command with
+  arguments, e.g. `-Ta"EMU -r ROOT /bin/cas"` (then `access()` checks of `gopt`/`fpf` are skipped and `ld` is
+  exec'ed with its arguments in front).
+- Pass paths can be changed with `-Tx<path>`, flags of a pass with `-:x<flags>`,
+  all passes can be taken from a directory with `-B<dir>` (+ `-a<ids>`).
+- Quirks kept: `-o file.c` prints "would overwrite" and exits 1; an unknown
+  option letter is handed to ld one letter at a time (`-x`); `-Ns` adds `-Ns`
+  for ld and `-L` for cparse and ends the argument; `-l...` is passed to ld
+  with the preceding byte overwritten by '-'; `-o` as last argument leaves
+  outfile NULL (the original reads a zero byte at address 0).
+- `-Sl` runs the listing program `/lib/clist`; failures of gopt, popt and fpf
+  only print a warning and the compile goes on without that pass.
+- The WEGA source `src/common/cmd/cc/cc.c` (see below) is the rebuild with the WEGA cc; `host/cc/cc.c` is the
+  separate Linux version.
+
+### cc, scc rebuilt with the WEGA cc (`src/common/cmd/cc/cc.c`)
+
+- `src/common/cmd/cc/cc.c` is one source for both drivers (`scc` = `-DSCC`); `make` in `src/common/cmd/cc` compiles it
+  with the shipped `cc -O` and links `ld -s -e start /lib/crt0.o x.o` plus the libc part (see below). Both are non-segmented
+  programs (E707), also scc. Built under z8k-emu: cc 14370 bytes (original 14208), scc 14408 (14246).
+- **Own code, data and strings are identical** to `/bin/cc` and `/bin/scc`: all 37 functions compare equal
+  instruction by instruction including stack offsets; the data of the program (pointers, strings, switch
+  tables, buffers in the original order) is identical; `tools/cmpins.py cc /bin/cc 0x15f2 0x15f2 0x2a` gives
+  0 differing blocks (scc: 0x15fe). The only differing words are addresses behind the own code that moved
+  because the libc part is longer (+112 bytes of text, so +112 for data addresses and +162 for bss).
+- **The libc part** of the originals is an older libc (printf and fprintf save the EPU registers, `_doprnt` has 714 instructions,
+  malloc, strcat, strcpy, strlen are older versions). It is cut out of the originals as assembler modules and linked instead of
+  `libc.a`, see `src/common/cmd/cc` and `old/lib/oldlibc`: with these `cc` and `scc` are **byte-identical** with `/bin/cc` and `/bin/scc`
+  (`make` in `src/common/cmd/cc`; 9 old modules + 33 shipped members + the shipped /lib/crt0.o). A linked `cc` of the shipped libc is 14370
+  bytes (162 longer).
+- Behaviour check: the rebuilt cc and scc, started under z8k-emu with the original passes, give the same
+  messages, exit codes and files as `/bin/cc`, `/bin/scc` for 40 option combinations (`-c -S -E -P -O -Ol -Or
+  -O2 -p -F -D -I -o`, two files, missing file, bad `-T -a -N -:` options, `-:v -:z -:n`); the only difference
+  is the process id inside names (`cc.<pid>.o`), also in the symbol table of a linked program.
+- Layout of the original (needed to get the same bytes): `main` is the first function, then compile, gopass,
+  asspass, load, callsys, doexec, dbg, dexit, setsigs, idexit, await, testfile, a dead `closeout`, cleanup,
+  a dead `nonempty` (stat), mktmps, unl, nameit, getsuf, basename, lastchar, setsuf, a dead `cantopen`, alloc,
+  savestr, cutsuf, cat, a dead `any`, nodup, error (+ 2 variants, one is a duplicate), fatal (+ 3 variants, one
+  unused). Data: libs, diag (initialised with stderr), four signal flags, pass names with their strings behind
+  the pointer, flag strings, `optlev`, then arrays and the pointers into them, then the int flags. bss
+  (`.comm`) in this order: pid, cmd[200], curpass[200], fbuf[20], seven temp names of 26 bytes in the order
+  I D s p o z S, cppbuf[512], obj1, av, clp.
+- Odd constructs that the original has (all kept, see the header of `cc.c`): `-o` tests `argv[i + 1]` with an
+  `i` that was never set (the register still holds 0), an error in a `-:` option falls into `-N`, `cutsuf`
+  uses an unset pointer when there is no `.`, `gonce` and `dexited` are function-local statics, "gopt not on
+  system" tests with `access()`.
+- Compiler findings from this work (shipped cc -O): uninitialised globals become `.comm` and are allocated in
+  the order of their first mention, so a forward `extern char buf[];` in front of a pointer initialiser keeps
+  `buf` last; uninitialised `static` variables and all initialised ones go to the data section in declaration
+  order; the string of a pointer initialiser follows the pointer; strings of a function are pooled in source
+  order, the table of a `switch` follows the switch; a leaf function with `register` variables gets scratch
+  registers (r1, r3, ...) instead of r14; `(char)f(x) == 'c'` compiles to `cpb`; `x >> 8` on an int is `ldb rl,rh;
+  extsb`; the temporaries of nested calls (`f(g(x))`) get stack slots in a fixed order, which is why `cat` and
+  `savestr` are single statements; a `switch` with 6 or more labels in a dense range gets a jump table, fewer or
+  sparse ones a `cpir` search; popt moves blocks, so the order of the `case` bodies, the `default` and a `goto`
+  target after the `switch` decides the final layout (see `compile`).
+
+### codgen input files: byte order and sizes (for the host version)
+
+- The symbol table file `base.S` begins with a 4-byte `long` (big endian) read by `main3.c` (`options`, `-E`).
+  The file is written by the WEGA `cparse`; a little-endian host must read it byte by byte.
+- The WEGA `int` is 16 bit and `long` 32 bit; on the Linux host `int` is 32 bit and `long` 64 bit. Any value that is read from a
+  file or printed with a format must keep the WEGA width (see `host/cc/codgen` for the places already handled).
+
+## Layout of src and the build
+
+`cmd/chkdiff.sh`, `cmd/uuclear.sh` and `cmd/whodo.sh` are text scripts (installed without the `.sh`); they were
+compared using `cmp` and are identical.
+
+`getud` and `putud` are unstripped: the symbol table holds the name of a temporary file of cc with its PID. With that PID replaced in the binary (`dd`, the shipped value) both are byte-identical (owner).
+
+- `popt` and the Linux versions of the tools (`host/cc`, `host/ar`, `host/binutils`, `host/cas`, `host/ld`) are Linux-side tools and live in `host/`; the WEGA source of `cc` and `scc` is `cmd/cc/cc.c`.
+
+- The single-file commands are flat in `cmd/` (V7 layout): `ar`, `dump`,
+  `dumpdir`, `getud`, `putud`, `restor`, `sync`, `tar`. `size`, `strip`,
+  `ranlib` and `cc` have their own subdirectory, because they are linked from
+  their own libc part (`lib/oldlibc`); `cas` has several files.
+- For some commands several versions exist. For those, subdirectories were
+  created, one per version (even if it is a single C source). The `Makefile`
+  in the subdirectory builds the version shipped with WEGA 3.1; the others
+  are not built. This applies to `pburn` (2.1; others 1.4/2.3/2.6),
+  `copydisk`, `format` and `verify` (1.5; 1.6 alternative).
+- `BOOT0`, `doscopy`, `standalone` have their own template Makefiles and are
+  built by `make` in `cmd/` (`SUBDIRS`; `doscopy` by a separate line before
+  them); `cas` too (it needs `SCC`, `SLD` and `YACC`).
+  `standalone/sa.diags` is separate and built as well, but only the p8000
+  version shipped with WEGA 3.1 (`p8000c` is for the P8000 compact, a newer
+  hardware, not relevant here); its
+  Makefile needs `ASFLAGS=-u` (the original `as` needs `-u` for external
+  symbols like `_printf`).
+- `cmd/doscopy/mk` is a one-line helper (`make doscat ...`) that duplicates
+  the `all` target; not used.
+- `lib/libc` has no Makefile of its own yet.
+- The make of WEGA natively (measured 2026-12-21, issue #571): the data space of 64 KB holds what it reads, every name and the
+  entries of the directories it searches (src/common/cmd: 886 files after the build), and grows with every command; nothing is
+  freed. When it is full, the commands start with an empty environment (`setenv` takes the 0 of `calloc`), or make stops with
+  "Make: out of memory.". Under the emulator's build make runs on the host and never shows it; the measure for a part of
+  src/common/cmd is a real run of WEGA's make under z8k-emu (the highest break of the top make in `Z8K_SC_TRACE`), not `make -n`.
+
+## The host tool chain: what is native
+
+- Host tool chain (compile without z8k-emu): native on the host are the `cc`/`scc` drivers, `popt`, `cas`, `ar`, `ranlib`, `strip`, `size` and
+  `ld` (`host/ld/nonseg`) and `sld` (`host/ld/seg`), both taken over from `src/common/cmd` (146 and 91 command lines identical to the originals). `gld` (`host/ld/gld.c`, same files and messages as `/bin/gld`; not reproduced: the original's undefined output when no object is loaded, its memory limit ("out of memory(load2td)" with sections of about 50000 bytes) and hangs with sections near 64K). Still only the
+  original binaries under the emulator: `cpp`, `cparse`/`scparse`, `gopt`, `as`. `spopt` is done (`host/cc/popt`, `make spopt`). `host/ld/ld.c` is written from the binary and measurements, not transcribed function by function.
+
+### codgen host version (`host/cc/codgen`, ANSI C)
+
+Taken over anew from `src/common/cmd/cc/codgen` by the port rules in `HANDOFF_wega_disasm.md` (same files, same order; `scodgen` is the same source with `-DSEG`, which
+makes `table3.c` include `table3.szcc.c`). Corpus (`compare/codgen`, `compare/scodgen`): 282 of 282 inputs identical for each, also built with `-fsanitize=address,undefined`; `-Wall -Wextra` fgets.
+What differs from the original source besides the K&R to ANSI conversion (each is a rule of the port, the behaviour is the original's):
+- The symbol file (`x.S`) is decoded field by field, big endian (`rd16`, `rd32`, `symdecode`; the host `struct sym` has another size); the nodes are separate fields, `bn.label` is `long`.
+- `setbuf(dfile, malloc(0x200))`: glibc writes `BUFSIZ` bytes into it; `setvbuf(..., 0x200)`. A bump allocator on one arena replaces the break (`allocinit`, `alloc`, `inarena`: words of `sname` that hold numbers are not read as symbols).
+- `opclass[]`, `dope[]`, `opptr[]` have 129 entries (`setrew` runs to `op 128`); `rweight[16]` (the original has 8 entries and reads past them for the registers 8..15; defined values here, the value is used only for the classes 2 and 3).
+- Reads through a null `sname` (the original reads address 0, a zero word): `fixname` returns for a `NAME` without symbol (a label); `zzzcode` tests `op == NAME` before `sname->sclass`; `mkoreg` (SEG) and `oreg2` test the symbol of an `ICON` before `nameoff` and `sclass`; `mapnm(NULL)`.
+- `prolog()` is called with three arguments by the original (`w`, `tot` are stack leftovers); the STREF/UAND rewrite in `mapregs` (`lcl3.c`) copies `left` and `right` as well (the original's `lval`/`rval` overlay them).
+- `oregput` (SEG): the bar test is `(lval & 0xFFFF) <= 0xFF` for `symtab0`, `((lval + maxoff) & 0xFFFF) <= 0xFF` for `fpsym1` (`maxoff`, not `frame0`; found with a memory dump of the emulator).
+- `clocal` returns `p` where the original has `return;` without value; `cerror` and `dexit` are `noreturn`; the format strings of `printf(cnames[i])` and the like go through `fputs`; the old `printf` ignores the precision of an integer (`%0.2x`), so the messages use `%x`.
+
+### cparse host version (`host/cc/cparse`, ANSI C)
+
+Taken over anew from `src/common/cmd/cc/cparse` (same files; `scparse` is the same source with `-DSEG`; `cgram1.y` for `bison -y`, K&R definitions converted by `host/tools/kr2ansi.py`, prototypes in `cpproto.h`). Corpus (`compare/cparse`, `compare/scparse`): 287 of 287 inputs identical for each (cpp output of every C source of the tree, the `.I`, `.D` and `.S` file compared), also built with `-fsanitize=address,undefined`; `-Wall -Wextra` fgets. The rules it needed are in `HANDOFF_wega_disasm.md` ("Front end of the compiler"); the places where the original reads outside its data are in the quirks table.
+
+
+- The release without the originals (2026-12-22, `host/release/release.sh`): every tool is a C99 tool of `host/` but the old
+  compilers, which run under the emulator in a root made from `src` (`build/wega/boot`). That root needs the headers, the
+  libraries, `yaccpar`, and the programs the old drivers start: `/lib/cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`,
+  `spopt`, `/lib/gopt`, `/bin/cas`, `/bin/ld`, `/bin/sld` and `/bin/mv` (old/cc/cc.c moves the files of gopt and fpf with it).
+  Those of `make shipped` (cc, -DSHIPPED) are not enough: with them `/bin/sld` and `/usr/bin/nroff` differ (nroff in 4 bytes, the
+  offsets of a frame; the shipped gopt and cas behave as the originals only where these do not read what their frame holds),
+  so the pre-stage makes them twice: first by make shipped, then by the old compilers that the first half makes possible, as
+  the release does; with the second ones the release is byte-identical.
+
+## sld: how far the reconstruction is
+
+Byte-identical since 2026-11-07 (`compare/sld/FINDINGS.md`: the odd source forms). What holds for the program:
+
+- `/bin/sld` is segmented (E611): code 38912 bytes in segment 0, data 7090, bss 31054 + 63488; stripped. Modules from the SCCS strings of the data, in link order: scrt0.s, copyname.c 3.1, dump.c 3.1, ext.c 3.3, ld.c 3.8, ldm.c 3.10, printname.c, swap.c, symbols.c, malloc.c. The sources are `src/common/cmd/sld/{copyname,dump,ext,ld,ldm,printname,swap,symbols}.c` and `ld.h`; `host/ld/sld.c` is a guide for names only.
+- Own code to 0x71ca, then libc: putchar, scanf, doscan are shipped members of `/lib/slibc.a`; printf and doprnt (0x79ca..0x8682) are another revision and stay cas sources in `old/lib/oldslibc`. `libc.py cut -s` cuts segmented modules (`libc.py cut` handles nonsegmented ones only).
+- The layout equals the original, every variable at its address: the commons are allocated in the order of the first mention in the objects in link order, so all are defined in copyname.c in the order of the original; cmdargv has 2000 pointers; unused gaps are spare variables; bE466, bE467 are the two bytes of one struct; the prefixes "", "/usr", "/z/bin" of getfile are static arrays in front of the function; data.o links behind filbuf.o, ctype_.o behind malloc.o.
+- Tools: `fncheck.py` (strict, frame offsets), `accept.py`, `rename.py`, `strict_audit.py`, `check_names.py`, `tryname.py`, `odis.py`, `check_data.py`. The compiler keeps 8 characters of a function name.
+
+## pack on the host (`host/pack`)
+
+`host/pack/pack.c` is the WEGA `pack` (Huffman packer, `NAME` to `NAME.z`) for Linux and macOS (gcc, clang), derived from
+`src/common/cmd/pack.c`. The corpus `compare/pack` runs the host candidate too (`corpus.sh --host pack`: 11 of 11 identical, also
+cold); 114 of 150 manual pages packed with the original under z8k-emu and with the host `pack` give the same `.z` and the
+same messages (the others: "no saving"). The floppy writer (`host/floppies`) packs the manuals with it, and the 385 `.z` of
+the originals come out byte for byte.
+
+- The output is host independent: the 4 byte mask is a `uint32_t`, its bytes are taken most significant first (the Z8000 is big
+  endian); counts are `int32_t`.
+- Deviations: `outfile` starts at -1 (the original closes file 0 when the first file fails before the output file exists);
+  `utime` goes through `struct utimbuf`; the messages start with the base name of `argv[0]` (the corpus calls the host tool by its
+  path). Everything else is kept: the `utime` on the `.z` name on an "already exists" path, a block device passes as a
+  directory test (`st_mode & 040000`), the percentage `%.1f`.
+
+## The PLZ files of the root (increment 170, step 0.1, measured 2026-12-12)
+
+`host/recon/plzinv.py` gives every number of this section (`header`, `zeus`, `sccs`, `map`, `share A B`). PLZ (Programming
+Language Zilog) is a family: PLZ/ASM (the assembler `as`) and PLZ/SYS (`plzsys`, the code generator `plzcg`, the driver
+`plz`, `uimage` from zobj to a.out); WEGA Dienstprogramme Band A, parts 5 and 6.
+
+| File | Size | Magic | code / data / bss | Entry | ZEUS 3.21 | SCCS |
+|---|---|---|---|---|---|---|
+| bin/as | 74536 | E711 | 46592 / 27904 / 1030 | 0 | 31 bytes | S8K.VERSION.S 1.6 05/10/82 |
+| lib/as2 | 33320 | E705 | 33280 / 0 / 1030 | 0x36 | equal | - |
+| lib/asz2 | 30248 | E705 | 30208 / 0 / 1030 | 0x36 | equal | - |
+| lib/as2d | 26408 | E705 | 0 / 26368 / 0 | 0x36 | 18 bytes | S8K.VERSION.S 1.6 |
+| lib/asz2d | 26920 | E705 | 0 / 26880 / 0 | 0x36 | 18 bytes | S8K.VERSION.S 1.6 |
+| usr/bin/plz | 10970 | E707 | 8818 / 2112 / 1892 | 0 | not there | /z/joseph/u/nplz.c 1.2 12/10/81 |
+| usr/bin/plzsys | 86038 | E711 | 51456 / 34542 / 2 | 0 | not there | 41 modules (below) |
+| usr/bin/plzcg | 56360 | E711 | 13824 / 42496 / 1030 | 0 | not there | 25 modules (below) |
+| usr/bin/uimage | 15302 | E707 | 11392 / 3870 / 7730 | 0 | 32 bytes | ztoc.1.c 1.5 11/09/81 |
+| usr/lib/plzcg2 | 64808 | E705 | 64768 / 0 / 1030 | 0x104a | equal | - |
+| usr/lib/plzcg2d | 42024 | E705 | 0 / 41984 / 0 | 0x104a | 502 bytes | 61 modules (below) |
+| usr/lib/plzcg3 | 34088 | E705 | 34048 / 0 / 1030 | 0x104a | equal | - |
+| usr/lib/plzcg3d | 30248 | E705 | 0 / 30208 / 0 | 0x104a | 306 bytes | 38 modules (below) |
+| usr/lib/libp.a | 5328 | archive | 6 members | - | 48 bytes | below |
+
+- **Binaries of Zilog.** Every patch against ZEUS 3.21 is in a string, of the same length: "ZILOG, INC." and "Zilog, Inc"
+  to "87wega3.2" (the SCCS lines, the copyright), "unix" to "wega" (uimage messages, `moan.unix.p` to `moan.wega.p` in
+  plzcg2d only: plzcg and plzcg3d keep `moan.unix.p`), "Z8000" to "U8000" (plzcg2d, plzcg3d). The code is Zilog's;
+  ZEUS 3.21 has no plz, plzsys, plzcg (the tree of the owner).
+- **All stripped**, no symbols; the members of libp.a keep theirs.
+- **SCCS lines** (`@[$]NAME<tab>VERSION DATE`, in the order of the link):
+  - plzsys: Main.asm.s, P.GEND1.p, P.GEND2.p, P.GENP0.p .. P.GENP6.p, P.ERRU.p, P.firstmod.p, P.FLAGS.8K.p,
+    P.HASHLOOK.p, P.inoutu.p, P.INOUTZ.p, P.LASTMOD.p, P.mainu.p, P.OBJTAB.p, P.OBJTABZ.p, P.OTDUMP.p, P.PTR.WORD.p,
+    P.scan.p, P.SCANZ.p, P.TRACEU.p, P.VERSIONU.p (1.3 04/22/82), PLZ.IO.N.p, Driver.p, io.asm.s, P.PARD1.p ..
+    P.PARD7.p, P.PARP1.p .. P.PARP5.p (P.PARP4.p 1.2 04/21/82); all others 1.1 11/05/81.
+  - plzcg, the resident part (the same in plzcg2d, plzcg3d): ovrlay1.s, /plz/cg/cg0/scgov.c (1.1 12/03/81),
+    AddrMath.p, CloseFiles.p, DateCode.p (1.4 04/22/82), Driver.u.p, Flags.p, IO.Level1.p .. IO.Level3.p, ssmain.s,
+    Main.s8k.p, MemManager.p, moan.unix.p, PLZ.IO.N.p, sysinter.p, io.asm.s, END.RES.p, Dummy.p; then the overlay of
+    pass 1 (plzcg): OpenFiles.p, ProcDatSec.p, ProcHeader.p, ProcessPET.p, DataPad.p, END.OVL.p.
+  - plzcg2d, the overlay of pass 2 (behind the resident part): Apply.p, Augment.p, Binop.p, Cases.p, ClearReg.p,
+    /plz/cg/cg2/Coerce.p (1.2 02/07/82), SafeReg.p, Desc.Const.p, Desc.p, Displace.p, DumpTree.p, Eval.p, FormTab.p (1.3
+    02/03/82), Jumps.p, /plz/cg/cg2/LoadStore.p (1.2), MemoryOps.p, Mimic.p, Multiple.p, Multiply.p, Conversion.p,
+    Identify.p, Parse.p, InParm.p (1.3 04/22/82), /plz/cg/cg2/OutParm.p (1.2), Retype.p, Expand.p, OperandSor.p,
+    Optim.p, Order.p, ProcessCod.p, /plz/cg/cg2/Procs.p (1.2), RegMap.p, RegNote.p, Shift.p, Size.p, Spec.Const.p,
+    Spec.p, StackDepth.p, StmtMatch.p, ZcodeFilte.p, ZcodeStora.p, END.OVL.p.
+  - plzcg3d, the overlay of pass 3: CaseTables.p, CreateInst.p, Fixups.p, Format.p, Inst.p, List.p, MachCode1.p ..
+    MachCode3.p, ObjectCode.p, OpndCount.p, PeepOptim.p, PhaseTwo.p, Pred.p, ReadSymCod.p, StmtFixups.p, Update.p,
+    END.OVL.p.
+  - The names are cut to 10 characters before `.p` (OperandSor, ZcodeFilte, ProcessCod): a limit of the file names
+    of Zilog's system (guess). The SCCS lines sit in the data, so the code files (plzcg2, plzcg3, as2, asz2) have none.
+  - libp.a: PLZ.IO.N.o (PLZ.IO.N.p 1.1 02/03/82: `_OPEN _CLOSE _GETSEQ _PUTSEQ _SEEK _TRUNC _DELETE`), bgetseq.o,
+    bputseq.o, bstream.o, LuTable.o, Exit.o (PLZ/ASM `.s`, 1.1 11/09/81; sections `Name_P`, `Name_D`).
+- **One overlay scheme for as and plzcg.** A program is a resident part and an overlay; pass 2 (as2, asz2) and passes 2
+  and 3 (plzcg2, plzcg3) are files with the same resident part and another overlay, exec'd by the resident part (the
+  emulator: I-space replaced, data, stack, registers kept, KNOWLEDGE "libc check"). Code and data of an overlay are two
+  files (code: E705 with bss 1030; d file: E705 with data only), both with the entry of the program.
+  - as: resident 0x0000..0x2c6e (equal in as, as2, asz2: `share bin/as lib/as2`), overlay of pass 1 from 0x2c70. plzcg:
+    resident 0x0000..0x29b4 (equal in plzcg, plzcg2, plzcg3), overlay from 0x29b6.
+  - Resident of plzcg: crt0 (0x0000..0x002a), ovrlay1.s (0x002a), scgov.c (C, from 0x0044), PLZ 0x021a..0x1bd8 (81
+    procedures, with ssmain.s at 0x104a, the entry of the overlays), C and asm 0x1bd8..0x24c4, libc 0x24c4..0x29b4.
+  - Resident of as: crt0, an asm module (0x002a; the entry 0x0036 calls the PLZ main 0x0f6a), C from 0x0054 (an
+    other version of the loader of plzcg: `share bin/as usr/bin/plzcg 15`), libc 0x0a78..0x0f6a (as far as known
+    libc-v2), PLZ 0x0f6a..0x2c6e.
+  - The C and libc part of as 0x01e2..0x0f6c equals plzcg 0x1c2e..0x29b8 (1181 instructions, addresses masked).
+  - How the code and the d files were made is not known: `ld -O` writes E705 (src/common/cmd/ld/ld.c, oflag), but not a file
+    of code only or of data only.
+- **PLZ/SYS code** (`push @r15,r14; ld r14,r15`): as 252 procedures (0x0f6a..0xb55e, about 42 KB of 46.5 KB), as2 187,
+  asz2 173, plzsys 301 (0x0030..0xc61c), plzcg 99, plzcg2 421, plzcg3 222; plz and uimage none (C). The original
+  plzsys, plzcg, uimage give these prologues (`push @r15,r14; ld r14,r15; dec r15,#12; ldm %FFF4(r14),r8,#6; push
+  @r15,r6; push @r15,r7; dec r15,#2`, the result through a frame word into r2; a procedure without body `dec r15,#12;
+  push @r15,r7`, no ldm).
+- **plzsys rebuilt** (2026-12-15, src/common/cmd/plz/sys, byte-identical). Zilog linked it in two steps: four groups joined with
+  `ld -r` (GEND1..GENP6, ERRU..io.asm, PARD1..7, PARP1..5), the code of each rounded up to 256 bytes (the group ends
+  lie at 0x30 + n * 0x100), then the start-up, Main.asm.s, the groups and libc. The ld of WEGA rounds only the last link
+  (ld.c place_sec: not with -r), so src/common/cmd/plz/sys/pad.s gives those zeros. The same may hold for the zeros in
+  /bin/as (endres.s; not checked).
+- **plzcg rebuilt** (2026-12-15, src/common/cmd/plz/cg, byte-identical with its passes). Three programs with one resident part
+  (cg0): pass 1 copies head and data section and reads the options, pass 2 reads the Z code into trees and writes
+  instructions with their operands into the temporary file (unit 6), pass 3 reads them, shortens the jumps, makes the CASE
+  searches and their tables and writes code, listing and sizes. Each pass ends in scgov.c, which loads the data of the next
+  one at 0x60be and execs its code; the number of the pass lies in the resident data. In pass 2 an operand is a descriptor
+  (Desc.p: where the value is), a specification (Spec.p) says where it is wanted, coerce (Coerce.p) looks up what to do in
+  a table; the registers in use are bits by groups of four (RegMap.p), RegNote.p remembers which register holds which
+  variable.
+- **PLZ.IO.N.p** (the PLZ I/O package): libp.a's member is in plzsys (0x743a..0x79fe) and plzcg (0x156c..0x1b30) whole
+  (437 instructions, addresses masked); as has another version (10 blocks equal, 0x103c..0x1622; the string "plzio
+  810325").
+- **as, earlier measurements** (2026-11-19, increment 150): the strings of as name the overlays ("Overlay file: %s",
+  /lib/as2, /lib/asz2, /lib/as2d, /lib/asz2d) and "plzio 810325"; the libc part of as2 (walk): cuexit, cnvt, decimal,
+  length, malloc, close, creat, ioctl, lseek, open, read, brk, write, cerror, best libc-v2 with gaps 0x0e4a..0x0e94,
+  0x0eb0..0x0ec4; the C part looks like cc without -O (`ld r7,r7`). The data of as is 0x6d00 bytes (`_environ` at
+  0x6d00, the overlays use its bss); as2d covers 0x0000..0x6700 of that space (read in before the exec of the overlay,
+  presumably; not traced).
+- **The C parts and the libc of the Zilog programs** (2026-12-13): the moves `ld r7,r7` come from the compiler of
+  Zilog, rebuilt as ccv0z (v0 and OLD_D2Z, old/OLDCC.md). plz and uimage (1981) link libc-v19.a (length `i<=256`),
+  /bin/as (05/82) libc-v20.a (length `i<=512`, execve). All three are byte-identical.
+- **u8as of the cross package** (tmp/wega_cross: w30crs13, /z/bin/u8as and /z/u8asm/u8as2, u8as2d, u8asz2, u8asz2d):
+  the U881 assembler, built from the sources of /bin/as (the same scheme: resident part, overlay of pass 1, pass 2 as
+  code file and data file, E705); not stripped, so its symbols name the modules (s.plzio, dsasov, e.cmdlin, e.p2main,
+  e.p2vars, e.getops, e.sout, e.listio, e.files, ...), the GLOBAL procedures and the variables. Its pass 2 has the
+  procedure addresses of /lib/as2 from 0x341e to 0x49e2. u8as2 and u8as2d carry the same symbol table: one link,
+  split. The names of src/common/cmd/plz/asm come from there where the code pairs (increment 170).
+- **The tails**: as 0xb564.., plzsys 0xc8ba.., plzcg 0x352e.. share 18 to 40 instructions (a module at the end of the
+  link, asm).

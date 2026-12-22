@@ -1,0 +1,214 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1l",
+ "binary": "/usr/bin/units",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "units.c",
+   "orig": "0x0042",
+   "size_orig": 284,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "WEGA: the sccsid, /usr/lib/units, printf(\"Initializing the units table\\n\") behind signal(8, fperr). The double argument first: OLD_D69 in v1l (2026-12-08; SWITCH_CANDIDATES.md K1).",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a message"
+    }
+   ]
+  },
+  "units": {
+   "file": "units.c",
+   "orig": "0x015e",
+   "size_orig": 204,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x053e"
+   ]
+  },
+  "pu": {
+   "file": "units.c",
+   "orig": "0x022a",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x015e"
+   ]
+  },
+  "convr": {
+   "file": "units.c",
+   "orig": "0x02ee",
+   "size_orig": 188,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x053e"
+   ],
+   "note": "no rounding fld dbl before the compare with 0.: OLD_D62 in v1l (2026-12-08; SWITCH_CANDIDATES.md K2a).",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "lookup": {
+   "file": "units.c",
+   "orig": "0x03aa",
+   "size_orig": 366,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "equal": {
+   "file": "units.c",
+   "orig": "0x0518",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0960"
+   ]
+  },
+  "init": {
+   "file": "units.c",
+   "orig": "0x053e",
+   "size_orig": 590,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "WEGA: char c (System III int c); the copy loop of a unit without value counts with a fourth int j (the name a guess; the frame offsets, which bincmp masked, 2026-12-09); printf of %u instead of %l. The compare without rounding: OLD_D62 in v1l (2026-12-08).",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "other types and formats"
+    }
+   ]
+  },
+  "getflt": {
+   "file": "units.c",
+   "orig": "0x078c",
+   "size_orig": 346,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ee",
+    "0x078c"
+   ],
+   "note": "`d*10.` before `(double)c` and the value of getflt() kept in f0 for d/getflt(): OLD_D77 in v1l (2026-12-09; the float need orders a float operator).",
+   "symptoms": [
+    "S-COMP-SWITCH"
+   ]
+  },
+  "get": {
+   "file": "units.c",
+   "orig": "0x08e6",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02ee",
+    "0x053e",
+    "0x078c"
+   ],
+   "note": "WEGA: char get() (declared at the top), the end of the input by feof(inp) instead of c == EOF (System III: int, EOF)",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a char; feof"
+    }
+   ]
+  },
+  "hash": {
+   "file": "units.c",
+   "orig": "0x0960",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x053e"
+   ]
+  },
+  "fperr": {
+   "file": "units.c",
+   "orig": "0x09dc",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  }
+ },
+ "clusters": {
+  "K1": "see compare/units/SWITCH_CANDIDATES.md: OLD_D69 (v1j) makes main exact",
+  "K2": "see compare/units/SWITCH_CANDIDATES.md: OLD_D62 makes convr and init exact; getflt open (no switch, no source form found)"
+ },
+ "note": "solved, the program is byte-identical. Before: open: with OLD_D62 and OLD_D69 added to v1l only getflt is left (SWITCH_CANDIDATES.md); the library: libc-v3 with fltioc 0_4 in front, ungetc, atof, ecvt 0_2, pow10 0_1, strcpy 0_1, ctype_, signal",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 677,
+  "of": 724,
+  "functions": {
+   "main": {
+    "reached": "76/78"
+   },
+   "units": {
+    "reached": "60/68"
+   },
+   "pu": {
+    "reached": "51/60"
+   },
+   "lookup": {
+    "reached": "97/98"
+   },
+   "init": {
+    "reached": "144/166"
+   },
+   "fperr": {
+    "reached": "0/5"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

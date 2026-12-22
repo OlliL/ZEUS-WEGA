@@ -1,0 +1,146 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "?",
+ "binary": "/usr/lib/acct/acctprc2",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "acctprc2.c",
+   "orig": "0x0042",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III acctprc2.c, built since 2026-12-02 (ccv1r), in OPEN of checkall; KCORE: acctdef.h has a default for WEGA (clicks/4, a guess; 2, 8, 16 change nothing in the differing blocks)."
+  },
+  "enter": {
+   "file": "acctprc2.c",
+   "orig": "0x008c",
+   "size_orig": 492,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "OLD_D69 (setasop takes the right side first when it needs a float register), ccv1j."
+  },
+  "squeeze": {
+   "file": "acctprc2.c",
+   "orig": "0x0278",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "ucmp": {
+   "file": "acctprc2.c",
+   "orig": "0x035e",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "output": {
+   "file": "acctprc2.c",
+   "orig": "0x038e",
+   "size_orig": 174,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "OLD_D75 (ccv1j): a store to a member of a global keeps a float register that holds another member (f0 .. f3).",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ]
+  },
+  "_fltuse": {
+   "file": "",
+   "orig": "0x043c",
+   "size_orig": 2,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": [],
+   "note": "libc: fltioc 0_2 (old/lib/oldlibc/fltioc/0_2.s, cut from acctcon2 as .s; the same bytes in the acct programs of 01/83), in front of rdwr; libc-v10.",
+   "symptoms": [
+    "S-LIB-MEMBER"
+   ]
+  },
+  "_inflt": {
+   "file": "",
+   "orig": "0x043e",
+   "size_orig": 836,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  },
+  "gcvt": {
+   "file": "",
+   "orig": "0x0782",
+   "size_orig": 32,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "fegcvt": {
+   "file": "",
+   "orig": "0x07a2",
+   "size_orig": 34,
+   "status": "libc",
+   "kind": "candidate",
+   "callers": []
+  },
+  "_fegcvt": {
+   "file": "",
+   "orig": "0x07c4",
+   "size_orig": 470,
+   "status": "libc",
+   "kind": "proven",
+   "callers": []
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 236,
+  "of": 249,
+  "functions": {
+   "enter": {
+    "reached": "102/111"
+   },
+   "ucmp": {
+    "reached": "13/17"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

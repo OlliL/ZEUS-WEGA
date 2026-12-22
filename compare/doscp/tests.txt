@@ -1,0 +1,337 @@
+# The cases of the corpus of doscp (compare/doscp/corpus.py); the format: host/recon/casefile.py. Every case starts with a
+# floppy in drive 1 formatted by the original dosformat (the prefix of corpus.py; `y` answers format's question) and the
+# clock of the guest standing at 600000000 (1989). Where an expectation comes from: man = /usr/man/man1/dos.1.
+
+== text
+# man: doscp WEGA-file device:name; a text file gets CR LF on the DCP disk; doscat gives it back without the CR
+-- y
+y
+-- text
+line one
+line two
+-- case
+step: doscp text /dev/rfd1:memo.txt
+step: /usr/bin/dosls /dev/rfd1:
+step: /usr/bin/doscat /dev/rfd1:memo.txt
+step: /usr/bin/doscat -r /dev/rfd1:memo.txt
+host: echo crlf=$(od -c d1 | grep -c 'l   i   n   e       o   n   e  \\r  \\n')
+expect: output contains 'crlf=1'
+expect: output contains 'MEMO     TXT'
+expect: output contains 'line two'
+
+== raw
+# man: -r copies byte for byte (no CR is added)
+-- y
+y
+-- case
+host: printf 'a\nb\n' > f && touch -d '1989-01-05 05:39:00 UTC' f
+step: doscp -r f /dev/rfd1:f.bin
+step: /usr/bin/doscat -r /dev/rfd1:f.bin
+host: echo lf=$(od -c d1 | grep -c ' a  \\n   b  \\n')
+expect: output contains 'lf=1'
+
+== back
+# man: doscp device:name WEGA-file copies from the DCP disk; the CR is taken away
+-- y
+y
+-- text
+alpha
+beta
+-- case
+step: doscp text /dev/rfd1:t.txt
+step: doscp /dev/rfd1:t.txt copy
+host: cmp text copy && echo same
+expect: output contains 'same'
+
+== directory
+# man: doscp file ... directory: into a directory of the DCP disk (names in upper case, as dosmkdir makes them)
+-- y
+y
+-- case
+host: echo one > f1 && echo two > f2 && touch -d '1989-01-05 05:39:00 UTC' f1 f2
+step: /usr/bin/dosmkdir /dev/rfd1:sub
+step: doscp f1 f2 /dev/rfd1:SUB
+step: /usr/bin/dosls /dev/rfd1:SUB
+step: /usr/bin/dosdir /dev/rfd1:
+expect: output contains 'F1'
+expect: output contains 'F2'
+
+== remove
+# man: dosrm removes a file of the DCP disk
+-- y
+y
+-- case
+host: echo x > f && touch -d '1989-01-05 05:39:00 UTC' f
+step: doscp f /dev/rfd1:f.txt
+step: /usr/bin/dosrm /dev/rfd1:f.txt
+step: /usr/bin/dosls /dev/rfd1:
+expect: output contains '/dev/rfd1:/'
+
+== usage
+# src main: no argument, one, options
+-- y
+y
+-- t
+text
+-- case
+step: doscp
+step: doscp x
+step: doscp -z a b
+step: doscp -- a b
+step: doscp - t /dev/rfd1:t
+step: doscp a b c
+step: doscp /dev/rfd1:a /dev/rfd1:b
+step: doscp t /dev/rfd1:a /dev/rfd1:
+
+== native
+# src main: WEGA files on both sides: /bin/cp (one file, a directory)
+-- y
+y
+-- t
+text
+-- case
+host: mkdir d
+step: doscp t u
+step: doscp t d
+step: doscp t nofile d
+step: doscp nofile u2
+
+== to-directory
+# src main: from the DCP disk into a WEGA directory: names in lower case; a WEGA file among them, files that are not there, a directory that cannot be written
+-- y
+y
+-- a
+file a
+-- b
+file b
+-- case
+host: mkdir d e
+step: /usr/bin/dosmkdir /dev/rfd1:sub
+step: doscp a b /dev/rfd1:
+step: doscp a /dev/rfd1:sub/in.txt
+step: doscp /dev/rfd1:a /dev/rfd1:sub/in.txt b /dev/rfd1:nofile /dev/rfd1: /dev/rfd2:a /dev/rfd1:b d
+step: doscp -r /dev/rfd1:a d
+host: cat d/*; mkdir d/b.x
+step: doscp /dev/rfd1:a nodir/x
+step: doscp /dev/rfd1:a /dev/rfd1:b nodir
+step: doscp /dev/rfd1:nofile x
+step: doscp /dev/rfd2:a x
+step: doscp /dev/rfd1: x
+step: doscp Q:a x
+step: doscp Q:a d
+
+== onto-disk
+# src main, dosin: files onto the DCP disk: one that is there already, a directory above that is not there or a file, a WEGA file that is not there, a directory
+-- y
+y
+-- a
+file a
+-- b
+this is the file b
+-- averylongname.extension
+x
+-- case
+host: mkdir d; touch -d '1989-01-05 05:39:00 UTC' a b
+step: doscp a /dev/rfd1:x.y
+step: doscp b /dev/rfd1:x.y
+step: doscp a /dev/rfd1:no/x
+step: doscp a /dev/rfd1:x.y/z
+step: doscp a nofile d b /dev/rfd1:
+step: doscp nofile /dev/rfd1:n
+step: doscp d /dev/rfd1:n
+step: doscp a b /dev/rfd1:nodir
+step: doscp a b /dev/rfd1:x.y
+step: doscp a /dev/rfd2:n
+step: doscp a Q:
+step: doscp d/../a averylongname.extension /dev/rfd1:
+step: /usr/bin/dosls /dev/rfd1:
+step: /usr/bin/doscat /dev/rfd1:x.y
+host: python3 $WEGA_HOST/tools/dcpimg.py entries d1; python3 $WEGA_HOST/tools/dcpimg.py free d1
+
+== read-only
+# src dosdel: a file with the read-only attribute, a directory in the place of the file
+-- y
+y
+-- a
+file a
+-- dd
+x
+-- case
+host: touch -d '1989-01-05 05:39:00 UTC' a
+step: doscp a /dev/rfd1:a
+step: /usr/bin/dosmkdir /dev/rfd1:dd
+host: python3 $WEGA_HOST/tools/dcpimg.py attr d1 A 21
+step: doscp a /dev/rfd1:a
+step: doscp a /dev/rfd1:
+step: doscp a dd /dev/rfd1:
+step: doscp a /dev/rfd1:DD/A
+step: doscp /dev/rfd1:dd x
+
+== replace-chain
+# src fatdel: a file of several clusters is replaced: its clusters are free again
+-- y
+y
+-- case
+host: i=0; while [ $i -lt 400 ]; do echo line $i; i=`expr $i + 1`; done > big; echo small > small; touch -d '1989-01-05 05:39:00 UTC' big small
+step: doscp big /dev/rfd1:f
+host: python3 $WEGA_HOST/tools/dcpimg.py chain d1 F; python3 $WEGA_HOST/tools/dcpimg.py free d1
+step: doscp small /dev/rfd1:f
+host: python3 $WEGA_HOST/tools/dcpimg.py chain d1 F; python3 $WEGA_HOST/tools/dcpimg.py free d1
+step: /usr/bin/dosmkdir /dev/rfd1:s
+step: doscp big /dev/rfd1:s/f
+step: doscp small /dev/rfd1:s/f
+step: doscp big small /dev/rfd1:s
+step: doscp /dev/rfd1:s/big back
+host: cmp big back; python3 $WEGA_HOST/tools/dcpimg.py free d1
+
+== raw-sizes
+# src dosin, dosout: lengths around a cluster, with and without the conversion
+-- y
+y
+-- case
+host: for i in 1 1023 1024 1025 2048 3000; do python3 -c "open('f$i','wb').write((b'abcdefg\n'*400)[:$i])"; done; touch -d '1989-01-05 05:39:00 UTC' f*
+step: doscp f1 f1023 f1024 f1025 f2048 f3000 /dev/rfd1:
+step: doscp -r f1 f1023 f1024 f1025 f2048 f3000 /dev/rfd1:
+host: mkdir o
+step: doscp -r /dev/rfd1:f1 /dev/rfd1:f1023 /dev/rfd1:f1024 /dev/rfd1:f1025 /dev/rfd1:f2048 /dev/rfd1:f3000 o
+host: for i in f*; do cmp $i o/$i; done
+step: /usr/bin/dosls /dev/rfd1:
+host: rm -rf o
+
+== cr-text
+# src dosout: CR at the end of a chunk, CR without LF, ctrl-Z
+-- y
+y
+-- case
+host: python3 -c "open('f','wb').write(b'a'*1023+b'\r\nnext\rx\r\nend\r\n\x1arest'); open('g','wb').write(b'a\rb\r\n'+b'x'*2000+b'\x1a'+b'y'*500)"; touch -d '1989-01-05 05:39:00 UTC' f g
+step: doscp -r f g /dev/rfd1:
+host: mkdir o
+step: doscp /dev/rfd1:f /dev/rfd1:g o
+host: cksum o/*
+
+== disk-full
+# src dosin, fatfree: one cluster is free (with none: KNOWLEDGE.md)
+-- y
+y
+-- a
+file a
+-- case
+host: touch -d '1989-01-05 05:39:00 UTC' a; python3 $WEGA_HOST/tools/dcpimg.py fillfat d1; python3 $WEGA_HOST/tools/dcpimg.py setfat d1 5 0
+step: doscp a /dev/rfd1:a
+host: python3 $WEGA_HOST/tools/dcpimg.py entries d1
+
+== subdir-grows
+# src dosin: a directory whose cluster is full gets another one
+-- y
+y
+-- case
+host: for i in $(seq 1 34); do echo $i > g$i; done; touch -d '1989-01-05 05:39:00 UTC' g*
+step: /usr/bin/dosmkdir /dev/rfd1:d
+step: doscp g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g11 g12 g13 g14 g15 g16 g17 g18 g19 g20 g21 g22 g23 g24 g25 g26 g27 g28 g29 g30 g31 g32 g33 g34 /dev/rfd1:d
+host: python3 $WEGA_HOST/tools/dcpimg.py chain d1 D; python3 $WEGA_HOST/tools/dcpimg.py free d1; rm g*
+step: /usr/bin/dosls /dev/rfd1:d
+step: doscp /dev/rfd1:d/g34 x
+
+== root-full
+# src dosin: the root directory is full: an error of writing
+-- y
+y
+-- case
+host: for i in $(seq 1 113); do echo $i > h$i; done; touch -d '1989-01-05 05:39:00 UTC' h*
+step: doscp h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 h69 h70 h71 h72 h73 h74 h75 h76 h77 h78 h79 h80 h81 h82 h83 h84 h85 h86 h87 h88 h89 h90 h91 h92 h93 h94 h95 h96 h97 h98 h99 h100 h101 h102 h103 h104 h105 h106 h107 h108 h109 h110 h111 h112 h113 /dev/rfd1:
+host: rm h*
+
+== hd-fat12
+# src dosdev, fatfree, fatput, dosnxt: a hard disk with a partition with a FAT of 12 bits
+-- y
+y
+-- case
+host: i=0; while [ $i -lt 200 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '1989-01-05 05:39:00 UTC' big; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 1 A.DAT=big
+step: doscp /dev/rfd1:a.dat x
+host: tr -d "\r" < x | cmp - big
+step: doscp big /dev/rfd1:b.dat
+step: doscp y /dev/rfd1:b.dat
+step: doscp big /dev/rfd1:a.dat
+step: doscp -r /dev/rfd1:a.dat y2
+step: /usr/bin/dosls /dev/rfd1:
+host: cksum y2
+
+== hd-fat16
+# src dosdev, fatfree, fatput, dosnxt: a hard disk with a partition with a FAT of 16 bits
+-- y
+y
+-- case
+host: i=0; while [ $i -lt 200 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '1989-01-05 05:39:00 UTC' big; python3 $WEGA_HOST/tools/dcpimg.py mkhd d1 4 A.DAT=big
+step: doscp /dev/rfd1:a.dat x
+host: tr -d "\r" < x | cmp - big
+step: doscp big /dev/rfd1:b.dat
+step: doscp y /dev/rfd1:b.dat
+step: doscp big /dev/rfd1:a.dat
+step: doscp -r /dev/rfd1:a.dat y2
+step: /usr/bin/dosls /dev/rfd1:
+host: cksum y2
+
+== letters
+# src dosplit: the letters of /etc/default/dos and of .dos
+-- y
+y
+-- .dos
+Z=/dev/rfd1
+-- a
+x
+-- case
+step: doscp a B:a
+env: HOME=.
+step: doscp a Z:/b
+env: HOME=.
+step: doscp a Z:c
+step: doscp a b:d
+step: rm /etc/default/dos
+step: doscp a B:a
+step: /usr/bin/dosls /dev/rfd1:
+
+== device-bad
+# src dosdev: an image that is no DCP disk, one that is too short, one block that cannot be read
+-- y
+y
+-- a
+x
+-- case
+machine: bad d1 7
+host: touch -d '1989-01-05 05:39:00 UTC' a; cp d1 d1.keep
+step: doscp a /dev/rfd1:a
+host: python3 -c "open('d1','r+b').write(bytes([0]))"
+step: doscp a /dev/rfd1:a
+step: doscp /dev/rfd1:a b
+host: : > d1
+step: doscp a /dev/rfd1:a
+step: doscp /dev/rfd1:a b
+host: printf "\353abc" > d1
+step: doscp a /dev/rfd1:a
+step: doscp /dev/rfd1:a /dev/rfd1:b .
+host: rm d1.keep
+
+== wega-full
+# src main, dosout: the WEGA file system is full
+-- y
+y
+-- case
+machine: space . 3
+host: i=0; while [ $i -lt 400 ]; do echo line $i; i=`expr $i + 1`; done > big; touch -d '1989-01-05 05:39:00 UTC' big; mkdir d
+step: doscp big /dev/rfd1:f
+host: rm big
+step: doscp /dev/rfd1:f x
+step: doscp /dev/rfd1:f d
+host: rm -rf x d
+
+== disk-full-file
+# src dosin: a file larger than what is free: the write behind the last block of the diskette fails (the drive gives an error there)
+-- y
+y
+-- case
+host: python3 -c "open('big','wb').write(b'x'*400000); open('big2','wb').write(b'y'*400000)"; touch -d '1989-01-05 05:39:00 UTC' big big2
+step: doscp -r big /dev/rfd1:big
+step: doscp -r big2 /dev/rfd1:big2
+step: /usr/bin/dosls /dev/rfd1:
+step: doscp -r /dev/rfd1:big back
+host: cmp big back; rm -f big big2 back; stat -c %s d1

@@ -1,0 +1,9 @@
+{
+ "note": "This file holds only the coverage of the corpus.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 0,
+  "of": 0,
+  "functions": {}
+ }
+}

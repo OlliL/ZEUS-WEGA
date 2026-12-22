@@ -1,0 +1,28 @@
+ . .. a
+ b
+ . .. -a b
+ . .. c b
+size 64
+link 0
+links +1
+d1: dir, like d1 1
+d2: dir, like d1 1
+d2/x: file, like d1 0
+d1/y: file, like d1 0
+again -1
+unlink d1 0
+d1: none
+d2: dir, like d1 1
+d2/y: file, like d1 0
+link 0
+unlink d3 0
+d2: dir, like d1 1
+d3: none
+unlink d2 0
+../d2: none
+x: file, like d1 0
+unlink .. 0
+/tmp: dir, like d1 0
+/tmp/dirsabs: dir, like d1 0
+unlink 0
+roots 2 2 2 2

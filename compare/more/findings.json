@@ -1,0 +1,540 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/bin/more",
+ "note": "Plexus more.c (Berkeley 4.1) and regex.c as WEGA changed them, built without -DSYS3 (the sgtty branch), ccv1 -O with the stdio.h of the time (head/oldv7), termlib, libc-v16 (2026-11-30, with labelit and init; before libc-v6, owner 2026-11-26). Byte-identical. The prompt text is --[Hit space to continue]; stty is ioctl TIOCSETP (Plexus: TIOCSETN); an unused word in the bss behind screen_start (named unused).",
+ "functions": {
+  "main": {
+   "file": "more.c",
+   "orig": "0x0042",
+   "size_orig": 978,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA calls reopen first.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the file is opened again; setret"
+    }
+   ]
+  },
+  "checkf": {
+   "file": "more.c",
+   "orig": "0x0414",
+   "size_orig": 320,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA: ispipe (name guessed) for a fifo; the magic numbers as WEGA wrote them (0x505 ... 0x711, 0177545): the first byte is sign extended and the second shifted, so no WEGA magic (E707 gives 0xffe7) is matched (issue #13).",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a pipe is recognised; the magic numbers of s.out"
+    }
+   ]
+  },
+  "putch": {
+   "file": "more.c",
+   "orig": "0x0554",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "screen": {
+   "file": "more.c",
+   "orig": "0x0584",
+   "size_orig": 344,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "setret of the system in place of setjmp"
+    }
+   ]
+  },
+  "onquit": {
+   "file": "more.c",
+   "orig": "0x06dc",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
+  },
+  "end_it": {
+   "file": "more.c",
+   "orig": "0x076a",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "copy_file": {
+   "file": "more.c",
+   "orig": "0x0796",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "reopen": {
+   "file": "more.c",
+   "orig": "0x07fc",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA (name guessed): unless the standard error is open for reading and writing it is reopened on its terminal (ttyname, freopen r+); without one the message Can't reopen stderr for reading on the standard output and exit 5; then unbuffered.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "printf": {
+   "file": "more.c",
+   "orig": "0x084e",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA: the five register arguments into an array and xprintf (name guessed) with the place of the stack arguments; no return (a return(expr) gives the frame word).",
+   "symptoms": [
+    "S-EXPR-CALL"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "xprintf": {
+   "file": "more.c",
+   "orig": "0x087c",
+   "size_orig": 222,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "Plexus printf with the switch to the stack arguments after five.",
+   "symptoms": [
+    "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "printd": {
+   "file": "more.c",
+   "orig": "0x095a",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "scanstr": {
+   "file": "more.c",
+   "orig": "0x09c8",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "sprintf": {
+   "file": "more.c",
+   "orig": "0x09de",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "strlen": {
+   "file": "more.c",
+   "orig": "0x0a12",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "tailequ": {
+   "file": "more.c",
+   "orig": "0x0a34",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "prompt": {
+   "file": "more.c",
+   "orig": "0x0a82",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA: no percentage for a fifo (ispipe).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another prompt"
+    }
+   ]
+  },
+  "getline": {
+   "file": "more.c",
+   "orig": "0x0b48",
+   "size_orig": 512,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "erase": {
+   "file": "more.c",
+   "orig": "0x0d48",
+   "size_orig": 206,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "kill_line": {
+   "file": "more.c",
+   "orig": "0x0e16",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "pr": {
+   "file": "more.c",
+   "orig": "0x0e50",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "prbuf": {
+   "file": "more.c",
+   "orig": "0x0ea8",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "doclear": {
+   "file": "more.c",
+   "orig": "0x0efe",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "command": {
+   "file": "more.c",
+   "orig": "0x0f46",
+   "size_orig": 910,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no 0 at the end of the arguments of execute"
+    }
+   ]
+  },
+  "colon": {
+   "file": "more.c",
+   "orig": "0x12d4",
+   "size_orig": 294,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "number": {
+   "file": "more.c",
+   "orig": "0x13fa",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "do_shell": {
+   "file": "more.c",
+   "orig": "0x1458",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "no 0 at the end of the arguments of execute"
+    }
+   ]
+  },
+  "search": {
+   "file": "more.c",
+   "orig": "0x14e6",
+   "size_orig": 356,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "execute": {
+   "file": "more.c",
+   "orig": "0x164a",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA: execl with three arguments (the callers pass no 0); the standard input from the standard error when it is no terminal.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments one by one; the input is opened again"
+    }
+   ]
+  },
+  "skiplns": {
+   "file": "more.c",
+   "orig": "0x16ee",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "skipf": {
+   "file": "more.c",
+   "orig": "0x1752",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "initterm": {
+   "file": "more.c",
+   "orig": "0x17dc",
+   "size_orig": 406,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "buf and clearbuf static (in the data of the original); savetty (name guessed) keeps the flags for reset_tty.",
+   "symptoms": [
+    "S-DATA-BSS"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "static names; the flags are kept"
+    }
+   ]
+  },
+  "readch": {
+   "file": "more.c",
+   "orig": "0x1972",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "char (no extsb of the value); end_it on a read error other than EINTR.",
+   "symptoms": [
+    "S-EXPR-BYTE"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "ends by end_it; a char"
+    }
+   ]
+  },
+  "ttyin": {
+   "file": "more.c",
+   "orig": "0x19a4",
+   "size_orig": 624,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
+  },
+  "expand": {
+   "file": "more.c",
+   "orig": "0x1c14",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "show": {
+   "file": "more.c",
+   "orig": "0x1cee",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "error": {
+   "file": "more.c",
+   "orig": "0x1d4e",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "longret of the system in place of longjmp"
+    }
+   ]
+  },
+  "set_tty": {
+   "file": "more.c",
+   "orig": "0x1db4",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "reset_tty": {
+   "file": "more.c",
+   "orig": "0x1dcc",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "WEGA: the flags of the start (savetty) back.",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the flags of the start"
+    }
+   ]
+  },
+  "rdline": {
+   "file": "more.c",
+   "orig": "0x1de4",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "re_comp": {
+   "file": "regex.c",
+   "orig": "0x1e62",
+   "size_orig": 596,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "re_exec": {
+   "file": "regex.c",
+   "orig": "0x20b6",
+   "size_orig": 558,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "backref": {
+   "file": "regex.c",
+   "orig": "0x22e4",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "cclass": {
+   "file": "regex.c",
+   "orig": "0x231e",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "advance": {
+   "file": "regex.c",
+   "status": "exact"
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 2859,
+  "of": 2962,
+  "functions": {
+   "main": {
+    "reached": "310/320"
+   },
+   "checkf": {
+    "reached": "95/101"
+   },
+   "screen": {
+    "reached": "107/110"
+   },
+   "onquit": {
+    "reached": "40/44"
+   },
+   "end_it": {
+    "reached": "13/14"
+   },
+   "xprintf": {
+    "reached": "69/75"
+   },
+   "printd": {
+    "reached": "29/36"
+   },
+   "erase": {
+    "reached": "56/66"
+   },
+   "kill_line": {
+    "reached": "16/19"
+   },
+   "doclear": {
+    "reached": "19/22"
+   },
+   "command": {
+    "reached": "280/289"
+   },
+   "colon": {
+    "reached": "93/99"
+   },
+   "search": {
+    "reached": "105/111"
+   },
+   "execute": {
+    "reached": "53/55"
+   },
+   "readch": {
+    "reached": "15/16"
+   },
+   "ttyin": {
+    "reached": "172/192"
+   },
+   "show": {
+    "reached": "27/31"
+   },
+   "error": {
+    "reached": "30/32"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

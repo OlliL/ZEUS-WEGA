@@ -1,0 +1,191 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/tabs",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "tabs.c",
+   "orig": "0x0042",
+   "size_orig": 290,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "System III tabs.c with the WEGA sccsid; getenv(\"TERM\", \"\") with a second argument; without TERM termadj compares a null pointer (the code at address 0) with the table: the default entry (measured, KNOWLEDGE.md)"
+  },
+  "scantab": {
+   "file": "tabs.c",
+   "orig": "0x0164",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x02cc"
+   ]
+  },
+  "repetab": {
+   "file": "tabs.c",
+   "orig": "0x01c4",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0164"
+   ]
+  },
+  "arbitab": {
+   "file": "tabs.c",
+   "orig": "0x0232",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0164"
+   ]
+  },
+  "filetab": {
+   "file": "tabs.c",
+   "orig": "0x02cc",
+   "size_orig": 390,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0164"
+   ]
+  },
+  "termadj": {
+   "file": "tabs.c",
+   "orig": "0x0452",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "settabs": {
+   "file": "tabs.c",
+   "orig": "0x0482",
+   "size_orig": 504,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cleartabs": {
+   "file": "tabs.c",
+   "orig": "0x067a",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0482"
+   ]
+  },
+  "getnum": {
+   "file": "tabs.c",
+   "orig": "0x06e0",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x01c4",
+    "0x0232"
+   ]
+  },
+  "error": {
+   "file": "tabs.c",
+   "orig": "0x0728",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0164",
+    "0x0232",
+    "0x02cc"
+   ]
+  },
+  "endup": {
+   "file": "tabs.c",
+   "orig": "0x0760",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0728"
+   ]
+  },
+  "stdtab": {
+   "file": "tabs.c",
+   "orig": "0x078e",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0164"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 615,
+  "of": 655,
+  "functions": {
+   "main": {
+    "reached": "72/89"
+   },
+   "scantab": {
+    "reached": "31/32"
+   },
+   "filetab": {
+    "reached": "114/116"
+   },
+   "settabs": {
+    "reached": "154/161"
+   },
+   "error": {
+    "reached": "16/19"
+   },
+   "endup": {
+    "reached": "3/13"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

@@ -1,0 +1,1630 @@
+/*
+ * local3.c - machine dependent code: entry and exit of a function, the escape codes "Z" of the templates, operands, calls
+ */
+#include "mfile3"
+
+static void epilog(int a, long sz, int b, long w, int tot);
+static void regrestore(int a, long sz, int b, long w, int tot);
+static void fpinc(unsigned tot);
+static void prolog(int a, long sz, int b, long w, int tot);
+static void fpdec(unsigned tot);
+static void regsave(int a, long sz, int b, long w, int tot);
+static void regargs(int tot);
+
+extern int cbflag;
+extern struct hoptab fhoptab[];
+extern struct hoptab ihoptab[];
+extern char *rhnames[];
+extern char *rlnames[];
+extern int upperlval;
+static char sccsid[] __attribute__((unused)) = "@[$]local3.c\t2.4  08/24/83 11:48:31 Copr. 1981 87wega3.2.";
+char *rhnames[] = { "rh0", "rh1", "rh2", "rh3", "rh4", "rh5", "rh6", "rh7" };
+char *rlnames[] = { "rl0", "rl1", "rl2", "rl3", "rl4", "rl5", "rl6", "rl7" };
+int rstatus[] = {
+	SAREG | STAREG, SAREG | STAREG, SAREG | STAREG, SAREG | STAREG,
+	SAREG | STAREG, SAREG | STAREG, SAREG | STAREG, SAREG | STAREG,
+	SAREG, SAREG, SAREG, SAREG, SAREG, SAREG, SAREG, SAREG,
+	SBREG | STBREG, SBREG | STBREG, SBREG | STBREG, SBREG | STBREG,
+	SBREG, SBREG, SBREG, SBREG,
+};
+int rmode = 0;
+int rlmode = 0;
+int nosuffix = 0;
+
+
+
+/* the test condition codes for ZN, by relation */
+
+
+#define FREE_	100
+
+static void fpinc(unsigned tot);
+static void fpdec(unsigned tot);
+static void regrestore(int a, long sz, int b, long w, int tot);
+static void regsave(int a, long sz, int b, long w, int tot);
+static void epilog(int a, long sz, int b, long w, int tot);
+static void regargs(int tot);
+static void prolog(int a, long sz, int b, long w, int tot);
+
+/* the type suffix of the type of the node */
+void
+psuffix(NODE *p)
+{
+	tsuffix(p->in.type);
+}
+
+void
+tsuffix(int t)
+{
+	if (nosuffix)
+		return;
+	switch (t) {
+	case FLOAT:
+		putchar('s');
+		break;
+	case DOUBLE:
+		putchar('d');
+		break;
+	case LONG:
+	case ULONG:
+		putchar('l');
+		rmode++;
+		break;
+	case CHAR:
+	case UCHAR:
+		putchar('b');
+		rlmode++;
+		break;
+	case SHORT:
+	case INT:
+	case USHORT:
+	case UNSIGNED:
+		break;
+	default:
+		if (!ISPTR(t))
+			cerror("zzzcode - bad type");
+#ifdef SEG
+		putchar('l');
+		rmode++;
+#endif
+	}
+}
+
+char fldd[] = "fldd";
+char flds[] = "flds";
+
+void
+lineout(int line, char *file)
+{
+	printf("\t.line\t%d\t%s\t\n", (int)line, file);
+}
+
+/* the end of the text of a function */
+void
+eobl2(int a, int b)
+{
+	printf("\n");
+	if (fltused) {
+		fltused = 0;
+		printf("\t.extern\t__fltuse\n");
+	}
+	printf("\t~L1 := %u\n", a);
+	printf("\t~L2 := %u\n", b);
+	printf("\n\t}\t/* %s */\n\n", fname);
+#ifdef SEG
+	printf("\t.psec data\n");
+#endif
+	printf("\t.data\n\n");
+	endline();
+}
+
+/* the end of the function: entry and exit code with the frame sizes now known */
+void
+efcode(void)
+{
+	register int a, b, tot;
+	register long sz;
+	long w;
+
+	sz = parmax + maxoff;
+	sz /= 8;
+	if (sz % 2)
+		sz = (sz / 2 + 1) << 1;
+#ifdef SEG
+	a = R13 - minreg;
+#else
+	a = R14 - minreg;
+#endif
+	b = F7 - maxreg;
+	w = a * 2 + sz;
+	tot = b * 8 + w;
+	epilog(a, sz, b, w, tot);
+	/* the original passes three arguments to a function of five: the rest is what the call of epilog left on the stack (w and tot) */
+	prolog(a, sz, tot, w, tot);
+}
+
+/* the exit of the function: the label, the registers back, ret */
+static void
+epilog(int a, long sz, int b, long w, int tot)
+{
+	if (!structret)
+		deflab(retlab);
+	else
+		structretcode();
+	regrestore(a, sz, b, w, tot);
+	fpinc(tot);
+	printf("\tret\n");
+}
+
+/* load back the registers saved in the frame: a word registers, b float registers */
+static void
+regrestore(int a, long sz, int b, long w, int tot)
+{
+	int k, off;
+
+	if (!tot)
+		return;
+#ifdef SEG
+	if (a > 1)
+		printf("\tldm\t%s,_stkseg+%d(fp),#%d\n", rnames[minreg + 1], (int)sz, a);
+	else if (a == 1)
+		printf("\tld\t%s,_stkseg+%d(fp)\n", rnames[minreg + 1], (int)sz);
+#else
+	if (a > 1) {
+		if (sz != 0)
+			printf("\tldm\t%s,%d(fp),#%d\n", rnames[minreg + 1], (int)sz, a);
+		else
+			printf("\tldm\t%s,@fp,#%d\n", rnames[minreg + 1], a);
+	} else if (a == 1) {
+		if (sz != 0)
+			printf("\tld\t%s,%d(fp)\n", rnames[minreg + 1], (int)sz);
+		else
+			printf("\tld\t%s,@fp\n", rnames[minreg + 1]);
+	}
+#endif
+	if (b >= 1) {
+		k = maxreg;
+		off = (int)w;
+		for (; k < F7; k++, off += SZDOUBLE / SZCHAR)
+#ifdef SEG
+			printf("\tfldd\t%s,_stkseg+%d(fp)\n", rnames[k + 1], off);
+#else
+			printf("\tfldd\t%s,%d(fp)\n", rnames[k + 1], off);
+#endif
+	}
+}
+
+/* ~L2 grows or shrinks the frame pointer */
+static void
+fpinc(unsigned tot)
+{
+	if (tot) {
+		if (tot <= 0x10)
+			printf("\tinc\tfp,#~L2\n");
+		else
+			printf("\tadd\tfp,#~L2\n");
+	}
+}
+
+/* the entry of the function */
+static void
+prolog(int a, long sz, int b, long w, int tot)
+{
+	deflab(entlab);
+	fpdec(tot);
+	regsave(a, sz, b, w, tot);
+	regargs(tot);
+	branch(jlab);
+	eobl2((int)(maxoff / SZCHAR), tot);
+}
+
+static void
+fpdec(unsigned tot)
+{
+	if (tot) {
+		if (tot <= 0x10)
+			printf("\tdec\tfp,#~L2\n");
+		else
+			printf("\tsub\tfp,#~L2\n");
+	}
+}
+
+static void
+regsave(int a, long sz, int b, long w, int tot)
+{
+	int k, off;
+
+	if (tot) {
+#ifdef SEG
+	if (a > 1)
+		printf("\tldm\t_stkseg+%d(fp),%s,#%d\n", (int)sz, rnames[minreg + 1], a);
+	else if (a == 1)
+		printf("\tld\t_stkseg+%d(fp),%s\n", (int)sz, rnames[minreg + 1]);
+#else
+	if (a > 1) {
+		if (sz != 0)
+			printf("\tldm\t%d(fp),%s,#%d\n", (int)sz, rnames[minreg + 1], a);
+		else
+			printf("\tldm\t@fp,%s,#%d\n", rnames[minreg + 1], a);
+	} else if (a == 1) {
+		if (sz != 0)
+			printf("\tld\t%d(fp),%s\n", (int)sz, rnames[minreg + 1]);
+		else
+			printf("\tld\t@fp,%s\n", rnames[minreg + 1]);
+	}
+#endif
+	}
+	if (b >= 1) {
+		k = maxreg;
+		off = (int)w;
+		for (; k < F7; k++, off += SZDOUBLE / SZCHAR)
+#ifdef SEG
+			printf("\tfldd\t_stkseg+%d(fp),%s\n", off, rnames[k + 1]);
+#else
+			printf("\tfldd\t%d(fp),%s\n", off, rnames[k + 1]);
+#endif
+	}
+}
+
+/* the registers that arrive as arguments but live in the frame go to their place */
+static void
+regargs(int tot)
+{
+	register int lo, hi, t;
+	int i, cls, reg;
+	struct sym *s;
+	struct rs *n;
+
+	lo = 7;
+	hi = 2;
+	t = tot;
+	for (i = nparmtab - 1; i >= 0; i--) {
+		s = parmtab[i].sym;
+		reg = parmtab[i].reg;
+		cls = rclass(s->stype, reg);
+		n = rfind(reg, cls);
+		if ((!n || n->sym != s) && cls < RCFLOAT) {
+			int k;
+
+			if (lo > reg)
+				lo = reg;
+			if (cls == RCPAIR)
+				k = 1;
+			else
+				k = 0;
+			if (hi < reg + k)
+				hi = reg + k;
+			if ((unsigned long)(s->soffset / SZCHAR) < (unsigned long)(unsigned)t) {
+				t = (int)(s->soffset / SZCHAR);
+				if (t & 1)
+					t--;
+			}
+		} else if (cls == RCFLOAT) {
+			char *mn;
+
+			if (s->stype == FLOAT)
+				mn = flds;
+			else
+				mn = fldd;
+#ifdef SEG
+			printf("\t%s\t|_stkseg+~L1+%ld|(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
+#else
+			if (maxoff + s->soffset)
+				printf("\t%s\t~L1+%ld(fp),%s\n", mn, s->soffset / SZCHAR, rnames[reg]);
+			else
+				printf("\t%s\t@fp,%s\n", mn, rnames[reg]);
+#endif
+		}
+	}
+	if (hi < lo)
+		return;
+#ifdef SEG
+	if (hi == lo)
+		printf("\tld\t|_stkseg+~L1+%u|(fp),r%d\n", t, lo);
+	else if (!(lo & 1) && hi - lo == 1)
+		printf("\tldl\t|_stkseg+~L1+%u|(fp),rr%d\n", t, lo);
+	else
+		printf("\tldm\t|_stkseg+~L1+%u|(fp),r%d,#%d\n", t, lo, hi - lo + 1);
+#else
+	if (hi == lo) {
+		if ((long)(unsigned)t + maxoff)
+			printf("\tld\t~L1+%u(fp),r%d\n", t, lo);
+		else
+			printf("\tld\t@fp,r%d\n", lo);
+	} else if (!(lo & 1) && hi - lo == 1) {
+		if ((long)(unsigned)t + maxoff)
+			printf("\tldl\t~L1+%u(fp),rr%d\n", t, lo);
+		else
+			printf("\tldl\t@fp,rr%d\n", lo);
+	} else {
+		if ((long)(unsigned)t + maxoff)
+			printf("\tldm\t~L1+%u(fp),r%d,#%d\n", t, lo, hi - lo + 1);
+		else
+			printf("\tldm\t@fp,r%d,#%d\n", lo, hi - lo + 1);
+	}
+#endif
+}
+
+/* the opcodes of hopcode: floating and integer */
+struct hoptab fhoptab[] = {
+	{ ASG PLUS, "fadd", TFLOAT|TDOUBLE },
+	{ ASG MINUS, "fsub", TFLOAT|TDOUBLE },
+	{ ASG MUL, "fmul", TFLOAT|TDOUBLE },
+	{ ASG DIV, "fdiv", TFLOAT|TDOUBLE },
+	{ PLUS, "fadd", TFLOAT|TDOUBLE },
+	{ MINUS, "fsub", TFLOAT|TDOUBLE },
+	{ MUL, "fmul", TFLOAT|TDOUBLE },
+	{ DIV, "fdiv", TFLOAT|TDOUBLE },
+	{ -1, 0, 0 }
+};
+
+struct hoptab ihoptab[] = {
+	{ ASG PLUS, "add", TANY },
+	{ ASG MINUS, "sub", TANY },
+	{ ASG OR, "or", TANY },
+	{ ASG AND, "and", TANY },
+	{ ASG ER, "xor", TANY },
+	{ ASG MUL, "mul", TANY },
+	{ ASG DIV, "div", TANY },
+	{ ASG MOD, "div", TANY },
+	{ ASG LS, "sla", TANY },
+	{ ASG RS, "srl", TUCHAR|TUSHORT|TUNSIGNED|TULONG },
+	{ ASG RS, "sra", TANY },
+	{ PLUS, "add", TANY },
+	{ MINUS, "sub", TANY },
+	{ OR, "or", TANY },
+	{ AND, "and", TANY },
+	{ ER, "xor", TANY },
+	{ MUL, "mul", TANY },
+	{ DIV, "div", TANY },
+	{ MOD, "div", TANY },
+	{ RS, "srl", TUCHAR|TUSHORT|TUNSIGNED|TULONG },
+	{ LS, "sla", TANY },
+	{ RS, "sra", TANY },
+	{ -1, 0, 0 }
+};
+
+
+void
+hopcode(NODE *p)
+{
+	register int o = p->in.op;
+	register struct hoptab *q;
+	register int t = p->in.type;
+
+	q = (t == DOUBLE || t == FLOAT) ? fhoptab : ihoptab;
+	for (; q->op >= 0; q++)
+		if (q->op == o && ttype(t, q->tword)) {
+			printf("%s", q->str);
+			return;
+		}
+	cerror("no hoptab for %s", opst[o]);
+}
+
+/* print inc/dec or add/sub for the operator, depending on the size of the constant n; returns the constant to print */
+long
+geninc(int op, long n)
+{
+	switch (op) {
+	case PLUS:
+	case ASG PLUS:
+	case INCR:
+		if (n < 0) {
+			n = -n;
+			goto dec;
+		}
+	inc:
+		if (n != 0 && n <= 16)
+			printf("inc");
+		else
+			printf("add");
+		break;
+	case MINUS:
+	case ASG MINUS:
+	case DECR:
+		if (n < 0) {
+			n = -n;
+			goto inc;
+		}
+	dec:
+		if (n != 0 && n <= 16)
+			printf("dec");
+		else
+			printf("sub");
+		break;
+	default:
+		cerror("geninc: bad op: %s\n", opst[op]);
+	}
+	return n;
+}
+
+int unused9 = 0;
+static char *tcctab[] = {
+	"\ttcc\teq,A1\n",
+	"\ttcc\tne,A1\n",
+	"\ttcc\tle,A1\n",
+	"\ttcc\tlt,A1\n",
+	"\ttcc\tge,A1\n",
+	"\ttcc\tgt,A1\n",
+	"\ttcc\tule,A1\n",
+	"\ttcc\tult,A1\n",
+	"\ttcc\tuge,A1\n",
+	"\ttcc\tugt,A1\n",
+	"\ttcc\tfeq,A1\n",
+	"\ttcc\tfneu,A1\n",
+	"\ttcc\tfle,A1\n",
+	"\ttcc\tflt,A1\n",
+	"\ttcc\tfge,A1\n",
+	"\ttcc\tfgt,A1\n",
+};
+
+void
+zzzcode(NODE *p, char c)
+{
+	register int n;
+	register NODE *z;
+	register NODE *l;
+	register NODE *q, *r;
+	register NODE *u;
+	int ut;		/* the type, kept in the pointer u in the original */
+	int x;
+	struct rs *rp;
+
+	switch (c) {
+	case '<':
+	case '>':
+		/* the type suffix of the left or the right operand */
+		l = getlr(p, c == '<' ? 'L' : 'R');
+	/* fall through */
+	case 'B':
+		/* the type suffix of the node, none when a float operation works on registers only */
+		if (p->in.type == FLOAT || p->in.type == DOUBLE) {
+			q = getlr(p, 'L');
+			r = getlr(p, 'R');
+			if (q->in.op == REG && r->in.op == REG)
+				return;
+		}
+		psuffix(c == 'B' ? p : l);
+		return;
+	case 'R':
+		/* "sgl," or "dbl," */
+		q = getlr(p, 'L');
+		if (q->in.type == FLOAT)
+			printf("sgl,");
+		else if (q->in.type == DOUBLE)
+			printf("dbl,");
+		return;
+	case 'f':
+		if (p->in.op == FNE || p->in.op == FEQ)
+			return;
+		putchar('x');
+		return;
+	case 'U':
+		printf(".word\t");
+		return;
+	case 'V':
+		printf(".byte\t");
+		return;
+	case 'W':
+		printf(".long\t");
+		return;
+	case 'F':
+	case 'I':
+		cbgen(p->in.op, p->bn.label, c);
+		return;
+	case '2':
+		/* log2 of the constant */
+		printf("%d", ispow2(p->in.right->tn.lval));
+		return;
+	case '~':
+		printf("%d", ispow2(~p->in.right->tn.lval));
+		return;
+	case 'i':
+		/* inc/dec/add/sub or the mnemonic of the operator, with the type suffix */
+		if (!tshape(z = getlr(p, 'R'), SCON))
+			cerror("bad Zi");
+		if (nncon(z))
+			z->tn.lval = geninc(p->in.op, z->tn.lval);
+		else
+			hopcode(p);
+		psuffix(p);
+		return;
+	case 't':
+		nosuffix++;
+		return;
+	case 'C':
+		if (p->in.type == CHAR)
+			p->in.type = INT;
+		else if (p->in.type == UCHAR)
+			p->in.type = UNSIGNED;
+		else
+			cerror("bad ZC");
+		return;
+	case 'c':
+		/* float <-> double: the operand has to be in a B register */
+		if (p->in.type == FLOAT)
+			p->in.type = DOUBLE;
+		else
+			p->in.type = FLOAT;
+		if (!tshape(p->in.left, STBREG))
+			order(p->in.left, STBREG);
+		return;
+	case 'N':
+		/* a comparison used as a value: 0 or 1 */
+		switch ((int)p->tn.lval) {
+		case EQ:
+		case NE:
+		case LE:
+		case LT:
+		case GE:
+		case GT:
+		case ULE:
+		case ULT:
+		case UGE:
+		case UGT:
+		case FEQ:
+		case FNE:
+		case FLE:
+		case FLT:
+		case FGE:
+		case FGT:
+			deflab(p->bn.label);
+			expand(p, FOREFF, "\tldk\tA1,#0\n");
+			expand(p, FOREFF, tcctab[negrel[p->tn.lval - EQ] - EQ]);
+			return;
+		}
+		expand(p, FOREFF, "\tldk\tA1,#1\n");
+		cbgen(0, n = getlab(), 'I');
+		deflab(p->bn.label);
+		expand(p, FOREFF, "\tldk\tA1,#0\n");
+		deflab(n);
+		return;
+	case 'H':
+	case 'h':
+		/* the low byte register of a word register */
+		p = getlr(p, c == 'H' ? 'L' : 'R');
+		if (p->tn.rval > R7 || p->tn.rval < 0)
+			cerror("bad %c call: register = %s\n", c, rnames[p->tn.rval]);
+		fputs(rhnames[p->tn.rval], stdout);
+		return;
+	case 'l':
+	case 'r':
+		/* the upper half of a long operand */
+		upperlval = 1;
+		adrput(getlr(p, c));
+		upperlval = 0;
+		return;
+	case 'Q':
+		if (p->in.type == LONG)
+			printf("\textsl\trq4\n");
+		else
+			printf("\tsubl\trr4,rr4\n");
+		return;
+	case '0':
+		/* give the registers back that were moved around a call (nxwork 33 and 34) */
+		while (nsave) {
+			int m, k;
+
+			nsave--;
+			x = savecls[nsave] == RCPAIR ? LONG : INT;
+			m = rmode;
+			k = rlmode;
+			if (x == LONG)
+				rmode = 1;
+			else
+				rmode = 0;
+			rlmode = 0;
+			rmove(saveorig[nsave], savereg[nsave], x);
+			rp = rfind(saveorig[nsave], savecls[nsave]);
+			if (!rp)
+				cerror("zzzcode : can't find %d on rslist\n", saveorig[nsave]);
+			rp->busy = 1;
+			rp = rfind(savereg[nsave], savecls[nsave]);
+			if (!rp)
+				cerror("zzzcode : can't find %d on rslist\n", savereg[nsave]);
+			rp->busy = 0;
+			if ((p->in.left->in.op == REG || p->in.left->in.op == OREG) && p->in.left->tn.rval == savereg[nsave])
+				p->in.left->tn.rval = saveorig[nsave];
+			if ((p->in.right->in.op == REG || p->in.right->in.op == OREG) && p->in.right->tn.rval == savereg[nsave])
+				p->in.right->tn.rval = saveorig[nsave];
+			rmode = m;
+			rlmode = k;
+		}
+		return;
+	case 'u':
+#ifdef SEG
+		u = p->in.left;
+		if (u->in.op != OREG || u->tn.lval != 0 || u->in.sname != 0 || (u->in.op == OREG && u->stn.stsize < 0)) {
+			expand(p, FOREFF, "\tZtZi\tUL,AR\n");
+			return;
+		}
+		printf("\tinc\t%s,#2\n", rnames[u->tn.rval + 1]);
+		expand(p, FOREFF, "\tZtZi\tAL,AR\n");
+		printf("\tdec\t%s,#2\n", rnames[u->tn.rval + 1]);
+		return;
+#else
+		expand(p, FOREFF, "\tZtZi\tUL,AR\n");
+		return;
+#endif
+	case 'K':
+		/* store into a field: bit instructions, a byte, a word or the general mask and shift */
+		switch (fldsz) {
+		case 1:
+		case 2:
+			if (p->in.right->tn.lval & 1)
+				expand(p, FOREFF, "\tset\tAL,");
+			else
+				expand(p, FOREFF, "\tres\tAL,");
+			printf("#%d\n", fldshf);
+			if (fldsz == 1)
+				return;
+			if (p->in.right->tn.lval & 2)
+				expand(p, FOREFF, "\tset\tAL,");
+			else
+				expand(p, FOREFF, "\tres\tAL,");
+			printf("#%d\n", fldshf + 1);
+			return;
+		case 8:
+			if (fldoff % SZCHAR)
+				break;
+			if (fldoff) {
+#ifdef SEG
+				if (p->in.left->in.left->tn.lval != 0)
+					p->in.left->in.left->tn.lval += 1;
+				else
+					printf("\tinc\t%s,#1\n", rnames[p->in.left->in.left->tn.rval + 1]);
+#else
+				p->in.left->in.left->tn.lval += 1;
+#endif
+			}
+			if (p->in.right->tn.lval & BITMASK(SZINT))
+				expand(p, FOREFF, "\tldb\tWAL,AR\n");
+			else
+				expand(p, FOREFF, "\tclrb\tWAL\n");
+			return;
+		case 16:
+			if (p->in.right->tn.lval)
+				expand(p, FOREFF, "\tld\tAL,AR\n");
+			else
+				expand(p, FOREFF, "\tclr\tAL\n");
+			return;
+		}
+		expand(p, FOREFF, "\tld\tA1,AL\n\tand\tA1,#N\n");
+		if (p->in.right->tn.lval) {
+			expand(p, FOREFF, "\tor\tA1,");
+			printf("#%d\n", (int16_t)(((int)p->in.right->tn.lval & ~(int)((unsigned)-1 << fldsz)) << fldshf));	/* an int of WEGA */
+		}
+		expand(p, FOREFF, "\tld\tAL,A1\n");
+		return;
+	case 'L':
+		/* the address of the left operand into the register A1 */
+		if ((u = getlr(p, 'L'))->in.op == NAME) {
+			expand(p, FOREFF, "\tldZB\tA1,#AL\n");
+			return;
+		}
+		if (R2TEST(u->tn.rval) || u->tn.lval != 0 || u->in.sname != 0 || (u->in.op == OREG && u->stn.stsize < 0)) {
+#ifdef SEG
+			expand(p, FOREFF, "\tlda\tVA1X,AL\n");
+			expand(p, FOREFF, "\tand\tA1,#%7f00\n");
+#else
+			expand(p, FOREFF, "\tlda\tA1,AL\n");
+#endif
+			return;
+		}
+		expand(p, FOREFF, "\tldZB\tA1");
+#ifdef SEG
+		printf(",r%s\n", rnames[u->tn.rval]);
+#else
+		printf(",%s\n", rnames[u->tn.rval]);
+#endif
+		return;
+	case 'M':
+		/* load the operand into U1 and extend it */
+		{
+		int t;
+
+		u = p->in.left;
+		t = u->in.type;
+		if (t == UCHAR)
+			expand(p, FOREFF, "\tldk\tU1,#0\n");
+		if (u->in.op != REG || getlr(p, '1')->tn.rval + 1 != u->tn.rval)
+			expand(u, FOREFF, "\tldZB\tU1,AL\n");
+		if (t == CHAR)
+			expand(p, FOREFF, "\textsb\tU1\n");
+		if (!(dope[p->in.op] & DIVFLG))
+			return;
+		if ((unsigned)t <= ULONG && (unsigned)t >= UCHAR)
+			expand(p, FOREFF, "\tldk\tA1,#0\n");
+		else
+			expand(p, FOREFF, "\texts\tVA1\n");
+		return;
+		}
+	case 'S':
+	case 's':
+		/* the structure assignment: a word, a long or a block move */
+		{
+		NODE *r2;
+		int n2;
+		char *name;
+		int rn;
+		NODE *rg, *tmp;
+		struct rs *rp2;
+		int k2;
+		int cls;
+
+		if (p->in.op != STASG)
+			cerror("zzzcode: bad ZS");
+		u = p->in.left;
+		r2 = p->in.right;
+		n2 = p->stn.stsize;
+		rg = getlr(p, '1');
+		rn = rg->tn.rval;
+		name = rnames[rn];
+		k2 = szty(rg->in.type) == 2 ? LONG : INT;
+		cls = rclass(rg->in.type, -1);
+		rp2 = rfind(rn, cls);
+		if (rp2)	/* the original writes through a null pointer (data byte 3, inside sccsid of reader3.c) */
+			rp2->busy = 1;
+		if (n2 <= 4) {
+			tmp = 0;
+			if (r2->in.op == ICON) {
+				tmp = tcopy(r2);
+				r2->in.op = NAME;
+				r2->in.type = UDECREF(r2->in.type);
+			} else if (!tshape(r2, STAREG | SAREG))
+				order(r2, STAREG | SAREG);
+			if (r2->in.op == REG) {
+				if (notoff(r2->in.type, r2->tn.rval, 0L, (char *)0))
+					order(r2, STAREG);
+				tmp = tcopy(r2);
+				r2->in.op = OREG;
+				r2->in.sname = 0;
+				r2->stn.stsize = 0;
+			}
+			printf("\tld");
+			if (n2 == 4) {
+				printf("l\tr%s,", name);
+				rmode++;
+			} else
+				printf("\t%s,", name);
+			expand(p, FOREFF, "AR\n\tld");
+			if (n2 == 4) {
+				putchar('l');
+				rmode++;
+			}
+			expand(p, FOREFF, "\tAL,");
+			printf(n2 != 4 ? "%s\n" : "r%s\n", name);
+			rfree(rn, k2);
+			if (tmp) {
+				walkf(r2, recl2);
+				tfree(r2);
+				p->in.right = tmp;
+			}
+		} else {
+			tmp = 0;
+			if (!tshape(r2, STAREG))
+				order(r2, STAREG);
+			if (notoff(r2->in.type, r2->tn.rval, 0L, (char *)0))
+				order(r2, STAREG);
+			if (u->in.op == OREG && u->tn.lval == 0 && u->in.sname == 0 && u->tn.rval < 0x100) {
+				tmp = tcopy(u);
+				u->in.op = REG;
+				if (!ISPTR(u->in.type))
+					u->in.type = INCREF(u->in.type);
+			}
+			if (!tshape(u, STAREG)) {
+				if (!tmp)
+					tmp = tcopy(u);
+				order(u, STAREG);
+			}
+			if (notoff(u->in.type, u->tn.rval, 0L, (char *)0))
+				order(u, STAREG);
+			n2 >>= 1;
+			if (n2 < 16)
+				printf("\tldk\t%s,#%d\n", name, n2);
+			else
+				printf("\tld\t%s,#%d\n", name, n2);
+#ifdef SEG
+			expand(p, FOREFF, "\tldir\t@rAL,@rAR,");
+#else
+			expand(p, FOREFF, "\tldir\t@AL,@AR,");
+#endif
+			printf("%s\n", name);
+			rfree(rn, k2);
+			if (c == 's') {
+				if (!tmp || (tmp && (tmp->in.op == REG || tmp->in.op == OREG) && tmp->tn.rval == u->tn.rval))
+#ifdef SEG
+					printf("\tsub\t%s,#%d\n", rnames[u->tn.rval + 1], n2 * 2);
+#else
+					printf("\tsub\t%s,#%d\n", rnames[u->tn.rval], n2 * 2);
+#endif
+			} else
+#ifdef SEG
+				printf("\tsub\t%s,#%d\n", rnames[r2->tn.rval + 1], n2 * 2);
+#else
+				printf("\tsub\t%s,#%d\n", rnames[r2->tn.rval], n2 * 2);
+#endif
+			if (tmp) {
+				if (c == 's') {
+					walkf(u, recl2);
+					tfree(u);
+					p->in.left = tmp;
+				} else {
+					walkf(tmp, recl2);
+					tfree(tmp);
+				}
+			}
+		}
+		if (c == 's')
+			p->in.type = p->in.left->in.type;
+		return;
+		}
+	case 'A':
+		/* an argument that is a structure: up to 4 bytes through a register, else ldm */
+		{
+		int n3, m3, k3;
+
+		if (p->in.op != STARG)
+			cerror("zzzcode: bad ZA");
+		u = p->in.left;
+		n3 = p->stn.stsize;
+		if (n3 <= 0 || n3 > 0x6b5d)
+			cerror("structure size out of range: %ld", (long)n3);
+		if (n3 <= 4) {
+			if (u->in.op == ICON)
+				u->in.op = NAME;
+			if (!tshape(u, SNAME | STAREG | SAREG))
+				order(u, SNAME | STAREG | SAREG);
+			if (u->in.op == REG) {
+				if (notoff(u->in.type, u->tn.rval, 0L, (char *)0))
+					order(u, STAREG);
+				u->in.op = OREG;
+				u->in.sname = 0;
+				u->stn.stsize = 0;
+			}
+			printf("\tld");
+			if (n3 == 4) {
+				printf("l\tr");
+				rmode++;
+			} else
+				putchar('\t');
+			m3 = p->in.rall & 0xEFFF;
+			printf("%s,", rnames[m3]);
+			expand(p, FOREFF, "AL\n");
+			k3 = getreg(n3 == 4 ? RCPAIR : RCWORD, m3, RJAM, p->in.sname);
+			if (m3 == k3) {
+				rbusy(m3, n3 == 4 ? LONG : INT, p->in.sname, p->tn.lval);
+				return;
+			}
+			rfree(k3, n3 == 4 ? LONG : INT);
+			rsreturn(n3 == 4 ? RCPAIR : RCWORD, k3);
+			return;
+		}
+		if (!tshape(u, STAREG))
+			order(u, STAREG);
+		if (notoff(u->in.type, u->tn.rval, 0L, (char *)0))
+			order(u, STAREG);
+		n3 >>= 1;
+		printf("\tldm\t%s,", rnames[p->in.rall & 0xEFFF]);
+#ifdef SEG
+		expand(p, FOREFF, "@VAL");
+#else
+		expand(p, FOREFF, "@AL");
+#endif
+		printf(",#%d\n", n3);
+		return;
+		}
+	case 'T':
+		/* the second word of a long operand, for the conversion to a shorter type */
+		ut = p->in.type;
+		p = p->in.left;
+		n = p->in.type;
+		switch (p->in.op) {
+		case NAME:
+		case OREG:
+#ifdef SEG
+			if (p->tn.rval == FP)
+				goto frame;
+			order(p, INAREG|INTAREG);
+		/* fall through */
+		case REG:
+			if (szty(n) != 2)
+				return;
+			rfree(p->tn.rval, p->in.type);
+			rfreeall(0);
+			p->tn.rval++;
+			p->in.type = ut;
+			if (p->tn.rval <= R7 && getreg(RCWORD, p->tn.rval, RJAM, 0) != p->tn.rval)
+				cerror("zzzcode: case 'T'  reg not found");
+			return;
+		frame:
+			if (p->in.op == NAME && p->in.sname && p->in.sname->sclass == STATIC && !(SFISGLOBAL(p->in.sname->sflags)) && p->tn.rval >= 0) {
+				if (szty(n) == 2) {
+					if (ut == 2 || ut == 12)
+						p->tn.rval += 3;
+					else {
+						if (ut == 3 || ut == 13) {
+							}
+						p->tn.rval += SZINT / SZCHAR;
+					}
+				} else
+					p->tn.rval += 1;
+				return;
+			}
+			if (szty(n) == 2) {
+				if (ut == 2 || ut == 12)
+					p->tn.lval += 3;
+				else {
+					if (ut == 3 || ut == 13) {
+						}
+					p->tn.lval += 2;
+				}
+			} else
+				p->tn.lval += 1;
+			return;
+#else
+			if (p->in.op == NAME && p->in.sname && p->in.sname->sclass == STATIC && !(SFISGLOBAL(p->in.sname->sflags)) && p->tn.rval >= 0) {
+				if (szty(n) == 2) {
+					if (ut == 2 || ut == 12)
+						p->tn.rval += 3;
+					else {
+						if (ut == 3 || ut == 13) {
+							}
+						p->tn.rval += SZINT / SZCHAR;
+					}
+				} else
+					p->tn.rval += 1;
+				return;
+			}
+			if (szty(n) == 2) {
+				if (ut == 2 || ut == 12)
+					p->tn.lval += 3;
+				else {
+					if (ut == 3 || ut == 13) {
+						}
+					p->tn.lval += 2;
+				}
+			} else
+				p->tn.lval += 1;
+			return;
+		case REG:
+			if (szty(n) != 2)
+				return;
+			rfree(p->tn.rval, p->in.type);
+			rfreeall(0);
+			p->tn.rval++;
+			p->in.type = ut;
+			if (p->tn.rval <= R7 && getreg(RCWORD, p->tn.rval, RJAM, 0) != p->tn.rval)
+				cerror("zzzcode: case 'T'  reg not found");
+			return;
+#endif
+		default:
+			cerror("Illegal ZT type conversion");
+			return;
+		}
+	case 'P':
+		/* the argument registers r4 .. r7 on the use list are free again after a call */
+		{
+		struct rs *a, *b;
+
+		for (a = rsuse; a; a = b) {
+			b = a->next;
+			switch (a->reg) {
+			case 4:
+			case 5:
+			case 6:
+			case 7:
+				rsreturn(RCANY, a->reg);
+			}
+		}
+		return;
+		}
+	default:
+		cerror("illegal zzzcode: %c", c);
+	}
+}
+
+/*
+ * rmove: copy register `from` to register `to` (assembler text) and let `to` take over what `from` holds
+ * (symbol, offset, kind); when `from` is on no list `to` holds nothing known afterwards (0x3cf2)
+ */
+/* the results reclaim prefers: the cookie (cform) and the shape of the result for it (mform) */
+struct respref respref[] = {
+	{ INTAREG|INTBREG, INTAREG|INTBREG }, { INAREG|INTAREG|INBREG, SAREG|SBREG|SNAME|SCON|SOREG|STARREG },
+	{ INTEMP, INTEMP }, { FORARG, FORARG }, { INTAREG, SNAME|SOREG }, { 0, 0 }
+};
+
+void
+rmove(int to, int from, int type)
+{
+	register struct rs *t, *f;
+
+	for (t = rsuse; t; t = t->next)
+		if (t->reg == to)
+			goto tfound;
+	for (t = rsfree; t; t = t->next)
+		if (t->reg == to)
+			goto tfound;
+	cerror("rmove: destination reg not found");
+tfound:
+	for (f = rsuse; f; f = f->next)
+		if (f->reg == from)
+			goto ffound;
+	for (f = rsfree; f; f = f->next)
+		if (f->reg == from)
+			goto ffound;
+	t->sym = 0;
+	t->off = 0;
+	t->kind = RKVAR;
+	goto copied;
+ffound:
+	t->sym = f->sym;
+	t->off = f->off;
+	t->kind = f->kind;
+copied:
+	if (type == FLOAT || type == DOUBLE)
+		printf("/* rmove */\n\tfld");
+	else
+		printf("/* rmove */\n\tld");
+	tsuffix(type);
+	if (rmode) {
+		printf("\tr%s,r%s\n", rnames[to], rnames[from]);
+		rmode = 0;
+	} else if (rlmode) {
+		printf("\t%s,%s\n", rlnames[to], rlnames[from]);
+		rlmode = 0;
+	} else
+		printf("\t%s,%s\n", rnames[to], rnames[from]);
+}
+
+/* an operator that is a leaf, or (with p) a UNARY MUL over a leaf that shumul accepts */
+int
+shltype(int op, NODE *p)
+{
+	if (op == NAME || op == REG || op == ICON || op == OREG)
+		return 1;
+	return op == UNARY MUL && p != 0 && shumul(p->in.left);
+}
+
+/* the operator is a leaf that can be addressed: NAME, REG, ICON, OREG */
+int
+ltypeop(NODE *p)
+{
+	register int o;
+
+	o = p->in.op;
+	return o == NAME || o == REG || o == ICON || o == OREG;
+}
+
+/* UNARY MUL over p: a register variable or a constant (operand that needs no register) */
+int
+shtemp(NODE *p)
+{
+	if (p->in.op == UNARY MUL)
+		p = p->in.left;
+	if (p->in.op == REG || p->in.op == OREG)
+		return !istreg(p->tn.rval);
+	return p->in.op == NAME || p->in.op == ICON;
+}
+
+/* does an increment of incr bytes on a pointer of type t step by the size of the object it points to? */
+int
+shincr(int t, long incr)
+{
+	if (!ISPTR(t))
+		return 0;
+	t = UDECREF(t);
+	if (ISPTR(t))
+		return incr == SZPOINT / SZCHAR;	/* a pointer to a pointer */
+	switch (t) {
+	case CHAR: case UCHAR: return incr == 1;
+	case SHORT: case INT: case USHORT: case UNSIGNED: return incr == SZINT / SZCHAR;
+	case FLOAT: return incr == SZFLOAT / SZCHAR;
+	case DOUBLE: return incr == SZDOUBLE / SZCHAR;
+	}
+	return 0;
+}
+
+/* UNARY MUL over p: which address shapes does it fit? STARNM for a name, STARREG for a post increment through a register */
+int
+shumul(NODE *p)
+{
+	register int o = p->in.op;
+
+	if (o == NAME || o == OREG || o == ICON)
+		return STARNM;
+	if ((o == INCR || o == ASG MINUS) && p->in.left->in.op == REG && p->in.right->in.op == ICON && p->in.right->in.sname == 0 &&
+	    shincr(p->in.left->in.type, p->in.right->tn.lval))
+		return STARREG;
+	return 0;
+}
+
+/* print a long mask of the M and N templates */
+void
+prlong(long v)
+{
+	printf("%ld", v);
+}
+
+/* a constant or a register as an operand part */
+void
+conput(NODE *p)
+{
+	switch (p->in.op) {
+	case ICON:
+		acon(p);
+		break;
+	case REG:
+		if (rlmode)
+			printf("%s", rlnames[p->tn.rval]);
+		else {
+			if (rmode)
+				printf("r");
+			printf("%s", rnames[p->tn.rval]);
+		}
+		break;
+	case OREG:
+		if (p->tn.lval >= 0x100)
+			cerror("bad oreg in conput");
+		else if (p->tn.lval != 0 || p->in.sname != 0 || (p->in.op == OREG && p->stn.stsize < 0))
+			oregput(p);
+		else
+#ifdef SEG
+			printf("@r%s", rnames[p->tn.rval]);
+#else
+			printf("@%s", rnames[p->tn.rval]);
+#endif
+		break;
+	default:
+		cerror("illegal conput");
+	}
+}
+
+void
+insput(NODE *p)
+{
+	(void)p;
+	cerror("insput");
+}
+
+/* offset(register) of an OREG */
+void
+oregput(NODE *p)
+{
+#ifdef SEG
+	int bar = 0;
+
+#endif
+	if (p->tn.rval == FP) {
+#ifdef SEG
+		if ((p->in.sname == symtab0 && (unsigned)(int)p->tn.lval <= 0xFF) ||
+		    (p->in.sname == fpsym1 && (unsigned)(int)(p->tn.lval + maxoff) <= 0xFF)) {
+			bar++;
+			putchar('|');
+		}
+#endif
+		acon(p);
+#ifdef SEG
+		if (bar)
+			putchar('|');
+#endif
+		printf("(fp)");
+	} else {
+		acon(p);
+		printf("(%s)", rnames[p->tn.rval]);
+	}
+}
+
+/* the second word of an operand */
+void
+upput(NODE *p)
+{
+	register long save;
+	register int r;
+#ifdef SEG
+	register int r2;
+#endif
+
+	if (p->in.op == FLD)
+		p = p->in.left;
+	save = p->tn.lval;
+	switch (p->in.op) {
+	case NAME:
+		p->tn.lval += SZINT / SZCHAR;
+		if (p->tn.rval < 0)
+			goto ac;
+		r = p->tn.rval;
+		p->tn.rval += SZINT / SZCHAR;
+		acon(p);
+		p->tn.rval = r;
+		break;
+	case ICON:
+		p->tn.lval &= BITMASK(SZINT);
+		putchar('#');
+		goto ac;
+	case REG:
+		if (rlmode) {
+			printf("%s", rlnames[p->tn.rval + 1]);
+			return;
+		}
+		printf("%s", rnames[p->tn.rval + 1]);
+		break;
+	case OREG:
+		if (R2TEST(p->tn.rval))
+			cerror("illegal OREG upput");
+#ifdef SEG
+		if (p->tn.lval != 0 || p->in.sname != 0 || (p->in.op == OREG && p->stn.stsize < 0)) {
+			p->tn.lval += SZINT / SZCHAR;
+			oregput(p);
+		} else {
+			p->tn.lval = SZINT / SZCHAR;
+			r2 = p->tn.rval;
+			p->tn.rval = R2BASE(p->tn.rval);
+			adrput(p);
+			p->tn.rval = r2;
+		}
+#else
+		p->tn.lval += SZINT / SZCHAR;
+		oregput(p);
+#endif
+		break;
+	default:
+		cerror("illegal upper address");
+		break;
+	ac:
+		acon(p);
+	}
+	p->tn.lval = save;
+}
+
+/* an operand */
+void
+adrput(NODE *p)
+{
+	long save;
+	register int r;
+
+	if (p->in.op == FLD)
+		p = p->in.left;
+	switch (p->in.op) {
+	case NAME:
+		acon(p);
+		break;
+	case ICON:
+		if (upperlval) {			/* the high word of a long constant */
+			save = p->tn.lval;
+			p->tn.lval = (p->tn.lval >> SZINT) & BITMASK(SZINT);
+			putchar('#');
+			acon(p);
+			p->tn.lval = save;
+		} else {
+			putchar('#');
+			acon(p);
+		}
+		break;
+	case REG:
+		if (rlmode)
+			printf("%s", rlnames[p->tn.rval]);
+		else {
+			if (rmode)
+				printf("r");
+			printf("%s", rnames[p->tn.rval]);
+		}
+		break;
+	case OREG:
+		r = p->tn.rval;
+		if (R2TEST(r)) {			/* base and index register */
+			if (r & 0xFF)
+				printf("r%s(%s)", rnames[R2UPK1(r)], rnames[R2UPK2(r)]);
+			else {
+				printf("r%s(#", rnames[R2UPK1(r)]);
+				acon(p);
+				putchar(')');
+			}
+		} else if (p->tn.lval == 0 && p->in.sname == 0 && p->stn.stsize == 0)
+#ifdef SEG
+			printf("@r%s", rnames[r]);
+#else
+			printf("@%s", rnames[r]);
+#endif
+		else
+			oregput(p);
+		break;
+	default:
+		cerror("illegal address: %d (%s)", p->in.op, opst[p->in.op]);
+	}
+}
+
+/* a name or constant: label, name, +offset */
+void
+acon(NODE *p)
+{
+	char c;
+
+	/* print out a constant */
+	if (p->in.op == ICON && p->tn.rval < 0)
+		printf("L%d", -p->tn.rval);
+	else if (p->in.op == OREG && p->stn.stsize < 0)
+		printf("L%d", -p->stn.stsize);
+	else if (p->in.op == NAME && p->tn.rval < 0)
+		printf("L%d", -p->tn.rval);
+	else {
+		if (p->in.sname == 0) {	/* constant only */
+			printf("%ld", p->tn.lval);
+			return;
+		}
+#ifdef SEG
+		if (p->in.sname != symtab0 && ascii[p->in.sname->nameoff] != '~') {
+			if (p->in.op == NAME && p->in.sname->sclass == STATIC && !(SFISGLOBAL(p->in.sname->sflags))) {
+				putchar('L');
+				printf("%ld", p->in.sname->soffset);
+				p->tn.lval = p->tn.rval;
+			} else {
+				putchar('_');
+				printf("%s", ascii + p->in.sname->nameoff);
+			}
+		} else {		/* an address in the stack segment: _stkseg+~L1+offset */
+			printf("_stkseg");
+			if ((c = ascii[p->in.sname->nameoff]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c)
+				printf("+%s", ascii + p->in.sname->nameoff);
+		}
+#else
+		if (p->in.sname && ascii[p->in.sname->nameoff] != '~') {
+			if (p->in.op == NAME && p->in.sname->sclass == STATIC && !(SFISGLOBAL(p->in.sname->sflags))) {	/* a local static: its label */
+				putchar('L');
+				printf("%ld", p->in.sname->soffset);
+				p->tn.lval = p->tn.rval;
+			} else {
+				putchar('_');
+				printf("%s", ascii + p->in.sname->nameoff);
+			}
+		} else if ((c = ascii[p->in.sname->nameoff]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c)
+			printf("%s", ascii + p->in.sname->nameoff);		/* ~L1, ~L2 */
+#endif
+	}
+	if (p->tn.lval) {
+		putchar('+');
+		printf("%ld", p->tn.lval);
+	}
+}
+
+int
+genscall(NODE *p, int cookie)
+{	/* structure valued call */
+	return gencall(p, cookie);
+}
+
+/* generate a call: the function address (an expression) is made addressable, the arguments are placed, then the call itself */
+int
+gencall(NODE *p, int cookie)
+{
+	(void)cookie;
+	register NODE *f;
+	register int fop;
+	register int indirect;
+#ifdef SEG
+	long save;
+#endif
+
+	/* generate the call given by p */
+	f = p->in.left;
+	fop = f->in.op;
+	indirect = 0;
+	argstop = 0;
+	if (fop != ICON) {
+		if (p->in.right) {
+			indirect = 1;
+			order(f, INTEMP);
+		} else if (fop != REG || f->tn.rval == R0) {
+			order(f, INAREG|INTAREG);
+			if (f->tn.rval == R0)
+				order(f, INAREG|INTAREG);
+			rfree(f->tn.rval, PTR|INT);
+		}
+	}
+	if (p->in.right) {
+		genargs(p->in.right);
+	}
+#ifdef SEG
+	if (indirect) {
+		if (argstop == 0 && argreg >= R3) {
+			/* the address is still in reach of a free register pair */
+			f->in.rall = MUSTDO|R2;
+			order(f, INAREG|INTAREG);
+			rfree(f->tn.rval, PTR|INT);
+			indirect = 0;
+		} else {
+			/* rr8 holds the address during the call; its old contents wait in a temporary */
+			save = freetemp(2) / SZCHAR;
+			printf("\tldl\t_stkseg+~L1+%ld(fp),rr8\n", save);
+			printf("\tldl\trr8,_stkseg+~L1+%ld(fp)\n", f->tn.lval);
+			f->tn.rval = R8;
+			f->tn.lval = 0;
+			f->in.sname = 0;
+		}
+	}
+#else
+	if (indirect) {
+		if (maxoff + f->tn.lval)
+			printf("\tld\tr1,~L1+%ld(fp)\n", f->tn.lval);
+		else
+			printf("\tld\tr1,@fp\n");
+		f->tn.rval = R1;
+		f->tn.lval = 0;
+		f->in.sname = 0;
+	}
+#endif
+	if (f->in.op == REG) {
+		f->in.op = OREG;
+		f->stn.stsize = 0;
+	}
+	p->in.op = UNARY CALL;
+	rsfreeall(1);
+	tmpoff = 0;
+#ifdef SEG
+	fop = match(p, INAREG|INTAREG|INTBREG);
+	if (indirect)
+		printf("\tldl\trr8,_stkseg+~L1+%ld(fp)\n", save);
+	return fop != MDONE;
+#else
+	return match(p, INAREG|INTAREG|INTBREG) != MDONE;
+#endif
+}
+
+/* the table of the conditional jumps by relation */
+static char *jprtab[] = {
+	"\tjpr\teq,L%d\n",
+	"\tjpr\tne,L%d\n",
+	"\tjpr\tle,L%d\n",
+	"\tjpr\tlt,L%d\n",
+	"\tjpr\tge,L%d\n",
+	"\tjpr\tgt,L%d\n",
+	"\tjpr\tule,L%d\n",
+	"\tjpr\tult,L%d\n",
+	"\tjpr\tuge,L%d\n",
+	"\tjpr\tugt,L%d\n",
+	"\tjpr\tfeq,L%d\n",
+	"\tjpr\tfneu,L%d\n",
+	"\tjpr\tfle,L%d\n",
+	"\tjpr\tflt,L%d\n",
+	"\tjpr\tfge,L%d\n",
+	"\tjpr\tfgt,L%d\n",
+};
+
+/* the relation with the operands exchanged (EQ stays EQ, LE becomes GE ...) */
+
+/* a jump to the label lab when the relation o holds (o 0: always); mode 'F': the operands are exchanged */
+void
+cbgen(int o, int lab, int mode)
+{
+
+	/* print conditional and unconditional branches */
+	if (o == 0) {
+		printf("\tjpr\tL%d\n", lab);
+		return;
+	}
+	if (o > FGT) {
+		cerror("bad conditional branch: %s", opst[o]);
+		return;
+	}
+	if (mode == 'F')
+		o = revrel[o - EQ];
+	printf(jprtab[o - EQ], lab);
+	cbflag = 0;
+}
+
+/* the next cookie to try when no table entry matched */
+int
+nextcook(NODE *p, int cookie)
+{
+	/* we have failed to match p with cookie; try another */
+	if (cookie == FORREW)
+		return 0;	/* hopeless! */
+	if (!(cookie & (INTAREG|INTBREG)))
+		return INTAREG|INTBREG;
+	if (!(cookie & INTEMP) && asgop(p->in.op))
+		return INTEMP|INAREG|INTAREG|INTBREG|INBREG;
+	return FORREW;
+}
+
+/* the last chance: a name or an OREG may go to a register by the rewrite tables */
+int
+lastchance(NODE *p, int cookie)
+{
+	if (cookie == FORARG && (p->in.op == OREG || p->in.op == NAME))
+		return 1;
+	return 0;
+}
+
+/* a constant operand of an AND goes to the right */
+void
+icright(NODE *p)
+{
+	register NODE *t;
+
+	switch (p->in.op) {
+	case AND:
+		if (p->in.left->in.op == ICON) {
+			t = p->in.left;
+			p->in.left = p->in.right;
+			p->in.right = t;
+		}
+	}
+}
+
+/* canon, then the constants of the ANDs to the right */
+void
+canon2(NODE *p)
+{
+	p = canon(p);
+	walkf(p, icright);
+}
+
+/* the SPECIAL shapes: small constants and powers of two */
+int
+special(NODE *p, int shape)
+{
+	if (p->in.op != ICON)
+		return 0;
+	if (p->in.sname) {
+		if (shape != SADCON)
+			return 0;
+		return 1;
+	}
+	if (p->tn.rval < 0)
+		return 0;
+	switch (shape) {
+	case SKCON:
+		return p->tn.lval >= 0 && p->tn.lval <= 15;
+	case SSCON:
+		return p->tn.lval >= -16 && p->tn.lval <= 16;
+	case SBCON:
+		return p->tn.lval >= -256 && p->tn.lval <= 255;
+	case SINCON:
+		if (!nncon(p))
+			return 0;
+		/* FALLTHROUGH */
+	case SICON:
+		return p->tn.lval >= -32768 && p->tn.lval <= 32767;
+	case SCONSET:
+		return ispow2(p->tn.lval) >= 0;
+	case SCONRES:
+		return ispow2(~p->tn.lval) >= 0;
+	case SADCON:
+		return 0;
+	}
+	cerror("bad special shape: SPECIAL | %%%x", shape - SPECIAL);
+	return 0;
+}
+
+/* a comparison with a register on the right goes with the operands exchanged */
+static int rev[] = { EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
+
+void
+mycanon(NODE *p)
+{
+	register NODE *t;
+
+	switch (p->in.op) {
+	case EQ: case NE: case GE: case GT: case LE: case LT: case UGE: case UGT: case ULE: case ULT:
+		break;
+	default:
+		return;
+	}
+	if (p->in.right->in.op != REG)
+		return;
+	if (p->in.left->in.op == REG)
+		return;
+	if (p->in.left->in.op == ICON && p->in.left->tn.lval == 0)
+		return;
+	t = p->in.left;
+	p->in.left = p->in.right;
+	p->in.right = t;
+	p->in.op = rev[p->in.op - EQ];
+}
+
+int
+main(int argc, char **argv)
+{
+	return mainp2(argc, argv);
+}

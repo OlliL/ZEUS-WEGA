@@ -1,0 +1,4 @@
+parent 100
+forked 24051 24209
+wait gave 24209 status 3
+wait gave 24051 signal 15

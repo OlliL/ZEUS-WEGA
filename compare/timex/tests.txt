@@ -1,0 +1,56 @@
+# The cases of the corpus of timex (compare/timex/corpus.py); the format: host/recon/casefile.py. Where an expectation
+# comes from: man = src/wega/man/man1/timex.1, src = src/common/cmd/timex.c (System III sa/timex.c with the changes of WEGA). The
+# report goes to stderr; the counters come from _sysinfo and _hpstat of /wega through /dev/kmem of the machine (kernel
+# segment 3). The emulator counts system calls, bytes, logical reads and writes, names and user time (z8k-emu ktab.c); the rest stands
+# still, so a command of less than a tick gives 0/0 (NAN) for the percentages
+# (masked in the short cases, corpus.py).
+
+== machine timex default
+-- case
+machine: segment 3 base=0x200
+
+== report
+# man: the command runs, then real, user, sys and the system activity on stderr
+-- case
+step: timex /bin/echo hi
+expect: output contains 'hi'
+expect: output contains 'real'
+expect: output contains 'disk3 I/O'
+expect: output contains 'chars written'
+expect: exit 0
+
+== report-work
+# man: the same with a command that reads, writes and uses time
+-- case
+host: i=0; while [ $i -lt 400 ]; do echo "line $((i * 7919 % 1000))"; i=$((i + 1)); done > f
+step: timex /bin/sort -o g f
+expect: output contains '100%'
+expect: exit 0
+
+== no-command
+# src: without a command timex reads the counters and exits 0, no report
+-- case
+step: timex
+expect: output is ''
+expect: exit 0
+
+== exit-status
+# src: the exit status of the command is timex's
+-- case
+step: timex /bin/sh -c 'exit 3'
+expect: output contains 'dirblk'
+expect: exit 3
+
+== not-found
+# src: execvp fails in the child: the name and sys_errlist[errno]; the parent reports as well
+-- case
+step: timex nosuchcmd
+expect: output contains 'nosuchcmd: No such file or directory'
+expect: exit 1
+
+== abnormal
+# src: a command ended by a signal
+-- case
+step: timex /bin/sh -c 'kill -9 $$'
+expect: output contains 'Command terminated abnormally.'
+

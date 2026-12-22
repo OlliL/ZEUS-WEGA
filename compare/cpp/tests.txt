@@ -1,0 +1,516 @@
+# The cases of the corpus of cpp, written for what the sources of the tree do not use (the format: host/recon/casefile.py). In the files
+# NAME.in a percent sign at the start of a line stands for the number sign, an @ between blanks for the percent sign.
+
+== macros
+# cpp.c, cpy.y: macros: arguments, strings, joined words, defined again
+-- macros.c.in
+%define A 1
+%define F(x) x+A
+%define G(x,y) x y "x" 'y' xy
+%define E
+%define H() h
+%define M(a,b) {a;\
+ b}
+%define N F(2)
+A F(3) F (4) F(F(5)) G(a,b) G((a,b),c) G("a,b",',') G(,) [E] H() H N M(1,2)
+F(a
+b) F(1,2) F() G(1) G(1,2,3)
+A1 xA A.A "A" 'A' /* A */ A\
+A
+%define A 2
+A
+%define A 2
+%undef A
+A
+%undef nothing
+% define SP 1
+ %define NOT 2
+%define B C
+%define C D
+%define D x
+B C D
+%define CAT(a,b) a/**/b
+CAT(un,ix) unix z8000 __FILE__ __LINE__
+%define STR(s) "s" 's'
+STR(a b) STR("q")
+-- case
+host: for f in *.in sub/*.in; do test -f $f && sed 's/^\( *\)%/\1\x23/; s/ @ / % /' $f > `echo $f | sed 's/.in$//'`; done
+step: cpp macros.c
+step: cpp -P macros.c
+step: cpp -C macros.c
+step: cpp -B macros.c
+step: cpp -R macros.c out
+host: cat out
+step: cpp
+stdin: macros.c
+
+== macro-bad
+# cpp.c, cpy.y: macros that go wrong: recursion, formal parameters, the end of the file in a call
+-- macro-bad.c.in
+%define R R
+R
+%define V W
+%define W V
+V
+%define P(a a
+%define P(a,) a
+%define P(1) a
+%define
+%define 1x 2
+%define Q(a,b) a b
+Q(1
+-- case
+host: for f in *.in sub/*.in; do test -f $f && sed 's/^\( *\)%/\1\x23/; s/ @ / % /' $f > `echo $f | sed 's/.in$//'`; done
+step: cpp macro-bad.c
+
+== cond
+# cpp.c, cpy.y: the expressions of an if, what is left out
+-- cond.c.in
+%ifdef unix
+unix
+%else
+no
+%endif
+%ifndef unix
+no
+%else
+yes
+%endif
+%define A 5
+%if A
+t
+%endif
+%if 1 + 2 == 3
+T 0
+%else
+F 0
+%endif
+%if 2 - 1
+T 1
+%else
+F 1
+%endif
+%if 3 * 2 == 6
+T 2
+%else
+F 2
+%endif
+%if 7 / 2 == 3
+T 3
+%else
+F 3
+%endif
+%if 7 @ 4 == 3
+T 4
+%else
+F 4
+%endif
+%if 1 << 3 == 8
+T 5
+%else
+F 5
+%endif
+%if 16 >> 2 == 4
+T 6
+%else
+F 6
+%endif
+%if 1 < 2
+T 7
+%else
+F 7
+%endif
+%if 2 <= 1
+T 8
+%else
+F 8
+%endif
+%if 1 > 2
+T 9
+%else
+F 9
+%endif
+%if 2 >= 2
+T 10
+%else
+F 10
+%endif
+%if 1 != 1
+T 11
+%else
+F 11
+%endif
+%if 1 && 0
+T 12
+%else
+F 12
+%endif
+%if 0 || 1
+T 13
+%else
+F 13
+%endif
+%if ~0
+T 14
+%else
+F 14
+%endif
+%if !0
+T 15
+%else
+F 15
+%endif
+%if -1 < 0
+T 16
+%else
+F 16
+%endif
+%if 6 & 3
+T 17
+%else
+F 17
+%endif
+%if 6 | 1
+T 18
+%else
+F 18
+%endif
+%if 6 ^ 6
+T 19
+%else
+F 19
+%endif
+%if 1 ? 0 : 1
+T 20
+%else
+F 20
+%endif
+%if 0 ? 0 : 1
+T 21
+%else
+F 21
+%endif
+%if (1 , 0)
+T 22
+%else
+F 22
+%endif
+%if (2)
+T 23
+%else
+F 23
+%endif
+%if defined A
+T 24
+%else
+F 24
+%endif
+%if defined(A)
+T 25
+%else
+F 25
+%endif
+%if defined B
+T 26
+%else
+F 26
+%endif
+%if !defined(B) && A == 5
+T 27
+%else
+F 27
+%endif
+%if 'a' == 97
+T 28
+%else
+F 28
+%endif
+%if '\n' == 10
+T 29
+%else
+F 29
+%endif
+%if '\101' == 65
+T 30
+%else
+F 30
+%endif
+%if 'ab'
+T 31
+%else
+F 31
+%endif
+%if 0x10 == 16
+T 32
+%else
+F 32
+%endif
+%if 0XfF == 255
+T 33
+%else
+F 33
+%endif
+%if 010 == 8
+T 34
+%else
+F 34
+%endif
+%if 10L
+T 35
+%else
+F 35
+%endif
+%if UNDEF
+T 36
+%else
+F 36
+%endif
+%if A
+T 37
+%else
+F 37
+%endif
+%if 5 == A
+T 38
+%else
+F 38
+%endif
+%if "s"
+T 39
+%else
+F 39
+%endif
+%if 1 +
+T 40
+%else
+F 40
+%endif
+%if (1
+T 41
+%else
+F 41
+%endif
+%if 1)
+T 42
+%else
+F 42
+%endif
+%if 
+T 43
+%else
+F 43
+%endif
+%if $
+T 44
+%else
+F 44
+%endif
+%if 1 2
+T 45
+%else
+F 45
+%endif
+%if '\'' == 39
+T 46
+%else
+F 46
+%endif
+%if '\t'
+T 47
+%else
+F 47
+%endif
+%if '\b' + '\r' + '\f'
+T 48
+%else
+F 48
+%endif
+%if '\x'
+T 49
+%else
+F 49
+%endif
+%if 100000 > 65536
+T 50
+%else
+F 50
+%endif
+%if /* c */ 1
+T 51
+%else
+F 51
+%endif
+%if 0
+%if 1
+no
+%else
+no
+%endif
+%ifdef x
+%ifndef y
+%endif
+%endif
+%include "nofile"
+%define Z 1
+" ' unclosed
+%else
+Z
+%endif
+-- case
+host: for f in *.in sub/*.in; do test -f $f && sed 's/^\( *\)%/\1\x23/; s/ @ / % /' $f > `echo $f | sed 's/.in$//'`; done
+step: cpp cond.c
+step: cpp -DA=0 -DB -Uunix cond.c
+
+== cond-bad
+# cpp.c, cpy.y: conditions without a partner
+-- cond-bad.c.in
+%else
+%endif
+%if 1
+%else
+%else
+%endif
+%ifdef
+%ifdef 1
+%endif extra
+%if 1
+-- case
+host: for f in *.in sub/*.in; do test -f $f && sed 's/^\( *\)%/\1\x23/; s/ @ / % /' $f > `echo $f | sed 's/.in$//'`; done
+step: cpp cond-bad.c
+
+== include
+# cpp.c, cpy.y: the search for a file
+-- include.c.in
+%include "a.h"
+%include <a.h>
+%include <b.h>
+%include "sub/c.h"
+%define INC "a.h"
+%include INC
+%include
+%include "unclosed
+%include <unclosed
+%include "nofile.h"
+%include <nofile.h>
+%include a.h
+%include <sys/types.h>
+end
+-- sub/b.h.in
+in sub b
+-- sub/c.h.in
+%include "d.h"
+after
+-- sub/d.h.in
+in sub d
+-- a.h.in
+in a __LINE__
+-- case
+host: for f in *.in sub/*.in; do test -f $f && sed 's/^\( *\)%/\1\x23/; s/ @ / % /' $f > `echo $f | sed 's/.in$//'`; done
+step: cpp include.c
+step: cpp -Isub include.c
+step: cpp -Isub -I. include.c
+
+== line
+# cpp.c, cpy.y: line numbers, directives that do not exist
+-- line.c.in
+a
+%line 20 "x.c"
+b
+%line 30
+c
+% 40 "y.c"
+d
+%line
+%line x
+%
+%unknown thing
+%pragma x
+
+
+
+far
+
+
+%ident "x"
+e
+-- case
+host: for f in *.in sub/*.in; do test -f $f && sed 's/^\( *\)%/\1\x23/; s/ @ / % /' $f > `echo $f | sed 's/.in$//'`; done
+step: cpp line.c
+step: cpp -P line.c
+step: cpp -C line.c
+step: cpp -B line.c
+step: cpp -R line.c out
+host: cat out
+step: cpp
+stdin: line.c
+
+== text
+# cpp.c, cpy.y: comments, strings, characters, open at the end
+-- text.c.in
+a /* comment
+over
+lines */ b /**/ c /***/ d /* * / */ e
+"string /* not */" 'c' '"' "\"" '\'' "a\
+b" 1.5e3 x1 _y
+/ * // /x
+"open string
+'open char
+tab	and @ $ ` \\ back
+x = a-/*c*/-b;
+/* open comment
+-- case
+host: for f in *.in sub/*.in; do test -f $f && sed 's/^\( *\)%/\1\x23/; s/ @ / % /' $f > `echo $f | sed 's/.in$//'`; done
+step: cpp text.c
+step: cpp -P text.c
+step: cpp -C text.c
+step: cpp -B text.c
+step: cpp -R text.c out
+host: cat out
+step: cpp
+stdin: text.c
+
+== deep
+# cpp.c, cpy.y: a file that includes itself
+-- deep.c.in
+%include "deep.c"
+-- case
+host: for f in *.in sub/*.in; do test -f $f && sed 's/^\( *\)%/\1\x23/; s/ @ / % /' $f > `echo $f | sed 's/.in$//'`; done
+step: cpp deep.c
+
+== options
+# cpp.c main: -D -U -I -P -E -C -B -R, unknown ones, too many, files missing
+-- t.c
+A B unix F(1)
+-- case
+step: cpp -DA t.c
+step: cpp -DA=2 -DB=A t.c
+step: cpp -D t.c
+step: cpp -UA -DA t.c
+step: cpp -Uunix t.c
+step: cpp -E t.c
+step: cpp -x t.c
+step: cpp - t.c
+step: cpp nofile
+step: cpp t.c /nodir/out
+step: cpp t.c out extra
+step: cpp -I1 -I2 -I3 -I4 -I5 -I6 -I7 -I8 -I9 -I10 t.c
+step: cpp -DX0 -DX1 -DX2 -DX3 -DX4 -DX5 -DX6 -DX7 -DX8 -DX9 -DX10 -DX11 -DX12 -DX13 -DX14 -DX15 -DX16 -DX17 -DX18 -DX19 t.c
+step: cpp -UX0 -UX1 -UX2 -UX3 -UX4 -UX5 -UX6 -UX7 -UX8 -UX9 -UX10 -UX11 -UX12 -UX13 -UX14 -UX15 -UX16 -UX17 -UX18 -UX19 t.c
+step: cpp '-DF(x)=x+x' t.c
+step: cpp '-DA b' t.c
+
+== limits
+# too many macros, a long argument, a long line, long names, many parameters, a text that grows
+-- case
+host: awk 'BEGIN{for(i=0;i<2100;i++)printf "%cdefine name%d %d\n",35,i,i; print "name5 name2099"}' > many.c
+host: awk 'BEGIN{printf "%cdefine F(x) x\nF(",35; for(i=0;i<400;i++)printf "a"; print ")"}' > arg.c
+host: awk 'BEGIN{for(i=0;i<6000;i++)printf "ab "; print ""; for(i=0;i<3000;i++)printf "c"; print ""}' > long.c
+host: awk 'BEGIN{printf "%cdefine F(",35; for(i=0;i<40;i++)printf "a%d,",i; print "z) a1 z"; printf "F("; for(i=0;i<40;i++)printf "%d,",i; print "9)"}' > params.c
+host: awk 'BEGIN{printf "%cdefine abcdefghijkl1 1\n%cdefine abcdefghijkl2 2\n",35,35; print "abcdefghijkl1 abcdefghijkl2 abcdefgh abcdefghi"}' > names.c
+host: awk 'BEGIN{printf "%cdefine A0 x\n",35; for(i=1;i<30;i++)printf "%cdefine A%d A%d A%d\n",35,i,i-1,i-1; print "A8"}' > grow.c
+step: cpp many.c
+step: cpp arg.c
+step: cpp long.c
+step: cpp params.c
+step: cpp names.c
+step: cpp grow.c

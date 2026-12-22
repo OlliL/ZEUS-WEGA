@@ -1,0 +1,137 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/zmprint",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "zmprint.c",
+   "orig": "0x002a",
+   "size_orig": 1200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start"
+   ],
+   "note": "the switch on sels[j].type takes rr2 for the index of sels as the original (`ld r3,%0008(r15); mult rr2,#%00A6; ld r2,%0E26(r3)`, also in case 0) by OLD_D2PT in v0 (2026-12-08; before rr0: the TEMP of the switch value busy in r2). Tried before without change: an if chain, (int), +0, *&. Forward declarations `char *getenv(), *getlogin();` without ctime (ctime returns int by default, the same code): every external name takes a label number of ccv0, and only one name fewer in front of main gives the labels of the original, whose slots in the table of -H put the globals of the module in the order of the original symbol table (2026-12-09; the same in zmprint and zmenu).",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-SWITCH"
+   ]
+  },
+  "phelp": {
+   "file": "zmprint.c",
+   "orig": "0x04da",
+   "size_orig": 882,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "the box of the last page (fill, 'continue') stands in the source before the box of 'more' (the order of the strings) and ends with a return (1) of its own; two nested `for (;;)`, the pages in the inner one (2026-12-16, until then three labels); strncat(line, blank, ++n); the original reads no input: the prompts of the boxes are text only the declarations in front of it (long time(); char *ctime(); int atou(), ttyslot(), ungetc();) are there for the labels: with OLD_D85 of v0 they put _time into slot 1512 of the PLZ order as in the symbol table of the original (2026-12-12).",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "menopn": {
+   "file": "zmprint.c",
+   "orig": "0x084c",
+   "size_orig": 310,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "atou": {
+   "file": "zmprint.c",
+   "orig": "0x0982",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "pheader",
+    "getmen"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "pheader": {
+   "file": "zmprint.c",
+   "orig": "0x09d4",
+   "size_orig": 1160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "reads ap[2] unset (strncpy of 2 characters) for the hour of ZMTIME=AMPM: under SHIPPED ap[2] = 0",
+   "symptoms": []
+  },
+  "getmen": {
+   "file": "zmprint.c",
+   "orig": "0x0e5c",
+   "size_orig": 418,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "mprint": {
+   "file": "zmprint.c",
+   "orig": "0x0ffe",
+   "size_orig": 606,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "start",
+    "main"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1230,
+  "of": 1297,
+  "functions": {
+   "main": {
+    "reached": "321/330"
+   },
+   "phelp": {
+    "reached": "234/236"
+   },
+   "menopn": {
+    "reached": "74/88"
+   },
+   "atou": {
+    "reached": "26/28"
+   },
+   "pheader": {
+    "reached": "300/336"
+   },
+   "getmen": {
+    "reached": "117/121"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

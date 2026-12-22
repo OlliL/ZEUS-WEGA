@@ -1,0 +1,67 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/bin/mkdir",
+ "functions": {
+  "f0000": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "mkdir.c",
+   "orig": "0x0042",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "mkdir": {
+   "file": "mkdir.c",
+   "orig": "0x00b2",
+   "size_orig": 336,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ },
+ "note": "exact 2026-11-23 (phase B): with the address form of OLD_D5S (codgen mapregs) and OLD_D5T in v0 (old/OLDCC.md, D5). Before: the one place strcpy(pname+slash, \".\") in mkdir(); source forms tried in phase A: &pname[slash], slash+pname, &slash[pname], &pname[0]+slash, pname+(int)slash, and ccv0p, ccv1, ccv1r.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 115,
+  "of": 136,
+  "functions": {
+   "main": {
+    "reached": "36/39"
+   },
+   "mkdir": {
+    "reached": "79/97"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

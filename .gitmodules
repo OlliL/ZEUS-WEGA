@@ -1,0 +1,3 @@
+[submodule "host/PLZ"]
+	path = host/PLZ
+	url = ../PLZ.git

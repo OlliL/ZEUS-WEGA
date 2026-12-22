@@ -1,0 +1,196 @@
+/*
+ * copyname.c - part of sld (WEGA 3.1), reconstructed from /bin/sld; the code range is in tools/module_ranges.txt.
+ */
+
+#include "ld.h"
+
+static char sccsid[] = "@[$]copyname.c\t3.1  10/27/83 12:14:19 - 87wega3.2";
+
+/*
+ * The global variables of sld (all uninitialized ones; the initialized ones are defined in the file that owns them).
+ * sld allocates the commons in the order of its global symbol table, i.e. in the order of the first mention in the objects
+ * in link order. copyname.c is the first object of the program, so the order of this list is the order of the allocation: the
+ * variables of the segment with the large tables first, then those of the segment of the data (tools/order_vars.py sorts them).
+ */
+/* the global variables of sld */
+/* 2:0000 is _environ, the common of the start-up code (scrt0.s.in) */
+struct page page[2];
+struct pghdr fpage;
+struct stream text;
+struct stream reloc;
+int segtsz;
+int hdrsz;
+struct archdr archdr;
+struct filhdr filhdr;
+struct symbol cursym;
+char lnbuf[128];
+int symindex;
+struct symbol *lastsym;
+struct symbol **symhash[4090];
+struct symbol *hshtab[4092];
+struct local local[4081];
+struct symbol *symtab;
+struct symbol *p_etext;
+struct symbol *p_edata;
+struct symbol *p_end;
+struct symbol *p_stkseg;
+struct symbol *entrypt;
+int arflag;
+int dflag;
+int iflag;
+int mcnt;
+int nrflag;
+int Oflag;
+int rflag;
+int sflag;
+int Sflag;
+int tbflag;
+int xflag;
+int Xflag;
+int zflag;
+int fsegflg;
+int segobj;
+int segmode;
+int swapflg;
+int spare4b8;
+int wflag;
+int ofilfnd;
+int infil;
+char *filname;
+long spare4c4;
+long comsize;
+int spare4d0;
+int symbytes;
+int ctrel;
+int cdrel;
+int cbrel;
+char *pname;
+struct buf toutb;
+struct buf tmpoutb;
+struct buf doutb;
+struct buf droutb;
+struct buf routb;
+struct buf troutb;
+struct buf soutb;
+int nsymf;
+char sparef314[12];
+int dsplf;
+int bsplf;
+struct p2seg *dsplseg;
+struct p2seg *bsplseg;
+int nblk;
+struct p2seg *p2head;
+struct reslist reslist[128];
+struct p2seg p2tab[256];
+int fblk;
+int np2seg;
+struct p2seg *lastd;
+struct p2seg *lastt;
+struct p2seg *lastb;
+struct p2seg *p2tail;
+long tsize;
+long dsize;
+long bsize;
+struct mlist mlist[50];
+int ncopied;
+int dseg;
+int tseg;
+int bseg;
+int maxseg;
+struct rlent *rltab;
+int rlcnt;
+char liblist[1024];
+struct areas areas[5];
+char secspec;
+char secflg[128][5];
+int secorg[128][5];
+int placekd;
+char **curarg;
+int errlev;
+char **cmdfile;
+char **cmdav;
+int cmdac;
+int incmd;
+char *cmdargv[2000];
+char cmdbuf[10000];
+char libname[30];
+char libpath[40];
+long rlbuf;
+
+/* unpack_run: copy the name field of a symbol (8 or 14 bytes, or the long form with length byte 0x80|n) zero padded; returns the number of extra 16 byte entries (0x0056..0x00ee of /bin/sld) */
+int unpack_run(src, dst)
+char *src;
+char *dst;
+{
+	register char *s;
+	register char *d;
+	int n;
+	char ch;
+
+	n = 0;
+	s = src;
+	d = dst;
+	if ((ch = *s) & 0x80) {
+		ch &= 0x7f;
+		n = (ch + 7) / 16;
+		ch = n * 16 + 8;
+	} else if (cmpmode > 0)
+		ch = 14;
+	else
+		ch = 8;
+	while (ch-- != 0) {
+		if ((*d++ = *s) != 0)
+			s++;
+	}
+	return n;
+}
+
+/* cp8c: build the table form of a C string: up to 8 characters padded, longer names with the length byte 0x80|n and padding to 16 bytes (0x00ee..0x0178 of /bin/sld) */
+cp8c(from, to)
+char *from;
+char *to;
+{
+	register char *q;
+	register char *t;
+	register char *f;
+	char cnt;
+
+	f = from;
+	q = from;
+	t = to;
+	cnt = 0;
+	while (*f++)
+		cnt++;
+	if (cnt <= 8)
+		unpack_run(q, t);
+	else {
+		*t++ = cnt | 0x80;
+		f--;
+		while (q < f)
+			*t++ = *q++;
+		cnt -= 8;
+		while (cnt > 0)
+			cnt -= 16;
+		while (cnt-- != 0)
+			*t++ = 0;
+	}
+}
+
+/* trunc_name: copy a name into the 8 character field; warns "symbol name truncated" when it is longer (0x0178..0x01d2 of /bin/sld) */
+trunc_name(src, dst)
+char *src;
+char *dst;
+{
+	register char *s;
+
+	s = src;
+	if (*src & 0x80) {
+		if ((*s++ & 0x7f) > 8) {
+			s--;
+			put_name(s);
+			error(1, "-- symbol name truncated\n");
+			s++;
+		}
+	}
+	unpack_run(s, dst);
+}

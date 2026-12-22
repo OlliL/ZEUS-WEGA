@@ -1,0 +1,9 @@
+kill -group 0
+group: its child ended, status 0
+first the leader status 5
+kill -group again -1
+the other 0
+then the other status 6
+read -1 hit 100, alarm left 0
+alarm as set
+dup2 9 pipe text

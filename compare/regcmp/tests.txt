@@ -1,0 +1,60 @@
+# The cases of the corpus of regcmp (compare/regcmp/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/regcmp.c.
+
+== simple
+name "abc"
+num "[0-9]+"
+-- case
+step: regcmp t.in
+
+== stdout
+name "a.*b"
+id "([a-z]+)$0"
+-- case
+step: regcmp - t.in
+
+== several
+a "x"
+-- f2
+b "y{2,3}"
+-- case
+step: regcmp t.in f2
+
+== continued
+long "abc"
+	"def"
+-- case
+step: regcmp - t.in
+
+== no-quote
+bad abc
+-- case
+step: regcmp t.in
+
+== eof
+bad "abc
+-- case
+step: regcmp t.in
+
+== fail
+bad "a(b"
+-- case
+step: regcmp t.in
+
+== missing
+-- case
+step: regcmp nofile
+
+== none
+-- case
+step: regcmp
+
+== octal
+# src getnm (175 B4): an octal escape in the string, of one, two and three digits, and one with a fourth digit behind it
+# (\134 is the backslash in this file)
+o1 "a\1347b"
+o2 "a\13412b"
+o3 "a\134101b"
+o4 "a\1341014"
+o5 "\1348x"
+-- case
+step: regcmp - t.in

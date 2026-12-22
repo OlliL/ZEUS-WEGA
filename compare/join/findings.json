@@ -1,0 +1,101 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0",
+ "binary": "/usr/bin/join",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "join.c",
+   "orig": "0x0042",
+   "size_orig": 1086,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ]
+  },
+  "input": {
+   "file": "join.c",
+   "orig": "0x0480",
+   "size_orig": 208,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "output": {
+   "file": "join.c",
+   "orig": "0x0550",
+   "size_orig": 330,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "temp = ppi[olistf[i]][olist[i]] as in System III: (row + column) + ppi with the product in rr2 (ld r3,_olistf(r2); mult rr2,#40) needs OLD_D5G with OLD_D5GR (v0) and OLD_D2M for a factor loaded through an even index register (2026-12-05).",
+   "symptoms": [
+    "S-EXPR-ORDER",
+    "S-REG-SCRATCH"
+   ]
+  },
+  "error": {
+   "file": "join.c",
+   "orig": "0x069a",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "cmp": {
+   "file": "join.c",
+   "orig": "0x06e0",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 509,
+  "of": 511,
+  "functions": {
+   "error": {
+    "reached": "17/19"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

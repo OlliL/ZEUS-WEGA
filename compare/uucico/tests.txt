@@ -1,0 +1,3635 @@
+# The cases of the corpus of uucico (compare/uucico/corpus.py); the format: host/recon/casefile.py. src =
+# src/common/cmd/uucp/cico.c and the modules. First the paths of a master without a call.
+
+== unknown-flag
+# src: an unknown flag: "unknown flag -z" on stdout, then the master loop (-r1; without it the slave reads the line)
+-- case
+step: /usr/lib/uucp/uucico -r1 -z -sunknownsys
+expect: output contains "unknown flag -z"
+
+== bad-system
+# src: -s with a system not in L.sys: gnsys finds none, nothing is called
+-- case
+step: /usr/lib/uucp/uucico -r1 -snosuchsys
+
+# ---- a call: a line with a peer (machine: line; what it got is in peer.log), a dialer ----
+
+== call
+# src: the whole of a call by a dialer: the number, the login (L.sys), the handshake, the packet protocol, the file of a request of
+# uucp; the other end is the uucico of a second WEGA (two)
+-- two/machine
+user 0 0
+time 600000000
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cd $Z8K_OVERLAY; mkdir -p usr/lib/uucp usr/spool/uucp/uucppublic; echo 'ACU tty2 tty3 300' > usr/lib/uucp/L-devices; echo 'K1840 Any ACU 300 4711 login: uucp' > usr/lib/uucp/L.sys; echo 'A file for the other system.' > usr/spool/uucp/uucppublic/file
+host: mkdir -p two/root/usr/spool/uucp/uucppublic; chmod 777 two/root/usr/spool/uucp two/root/usr/spool/uucp/uucppublic
+step: /bin/uucp -r /usr/spool/uucp/uucppublic/file K1840!/usr/spool/uucp/uucppublic/copy
+step: /usr/lib/uucp/uucico -r1 -sK1840
+expect: exit 0
+expect: file two/root/usr/spool/uucp/uucppublic/copy contains "other system"
+
+# ---- two WEGAs, the one under test calls or is called; the other one and its files are in two/
+
+== send
+# the caller sends: an empty and a longer file, a copy of the spool, directories made by -d, a place that is refused, one that cannot be written (the
+# file goes to the public directory), files that are not there or not readable; mail with -m
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans - D.0 644
+S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans -m D.0 666
+S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans -d D.0 600
+S /usr/work/d ~hans/h hans - D.otherA0009 666
+S /usr/spool/uucp/uucppublic/f1 /etc/denied hans -m D.0 666
+S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans -m D.0 666
+S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans -m D.0 666
+S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans -m D.0 666
+S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans -m D.0 666
+-- L/usr/spool/uucp/uucppublic/f1
+file one
+-- L/usr/spool/uucp/uucppublic/empty
+
+-- L/usr/spool/uucp/uucppublic/long
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- L/usr/spool/uucp/D.otherA0009
+the copy in the spool
+-- L/usr/work/d
+the file itself
+-- L/usr/spool/uucp/uucppublic/secret
+secret
+-- L/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/spool/uucp/uucppublic/g1
+from the other
+-- two/root/usr/spool/uucp/uucppublic/glong
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- two/root/usr/spool/uucp/uucppublic/ro/x
+x
+-- two/root/usr/hans/x
+x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; chmod 600 "$Z8K_OVERLAY"/usr/spool/uucp/uucppublic/secret; rm -rf two/root/usr/spool/uucp/uucppublic/ro/f; mkdir two/root/usr/spool/uucp/uucppublic/ro/f; mkdir two/root/usr/spool/uucp/uucppublic/ro/f/f1; > two/root/usr/spool/uucp/uucppublic/ro/f/f1/x
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+expect: output contains 'remote access to path/file denied'
+
+== receive
+# the caller fetches: the same from the other side
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans -m
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans -
+R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans -dm
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/no/dir/r3 hans -m
+R /etc/x /usr/spool/uucp/uucppublic/r4 hans -m
+R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans -m
+R /usr/spool/uucp/uucppublic/g1 /etc/r6 hans -m
+R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -
+-- L/usr/spool/uucp/uucppublic/f1
+file one
+-- L/usr/spool/uucp/uucppublic/empty
+
+-- L/usr/spool/uucp/uucppublic/long
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- L/usr/spool/uucp/D.otherA0009
+the copy in the spool
+-- L/usr/work/d
+the file itself
+-- L/usr/spool/uucp/uucppublic/secret
+secret
+-- L/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/spool/uucp/uucppublic/g1
+from the other
+-- two/root/usr/spool/uucp/uucppublic/glong
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- two/root/usr/spool/uucp/uucppublic/ro/x
+x
+-- two/root/usr/hans/x
+x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+expect: output contains 'copy succeeded'
+
+== execute
+# X: uucp there, one with a semicolon, a file that is refused
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+X /usr/spool/uucp/uucppublic/g1 other!/usr/spool/uucp/uucppublic/x1 hans -
+X /usr/spool/uucp/uucppublic/g1;date other!x hans -
+X /etc/passwd other!x hans -
+-- L/usr/spool/uucp/uucppublic/f1
+file one
+-- L/usr/spool/uucp/uucppublic/empty
+
+-- L/usr/spool/uucp/uucppublic/long
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- L/usr/spool/uucp/D.otherA0009
+the copy in the spool
+-- L/usr/work/d
+the file itself
+-- L/usr/spool/uucp/uucppublic/secret
+secret
+-- L/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/spool/uucp/uucppublic/g1
+from the other
+-- two/root/usr/spool/uucp/uucppublic/glong
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- two/root/usr/spool/uucp/uucppublic/ro/x
+x
+-- two/root/usr/hans/x
+x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== called-receives
+# the called one receives: the requests of "send" from a second WEGA
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- peer
+system two /usr/lib/uucp/uucico -r1 -sother
+-- two/root/usr/lib/uucp/L.sys
+other Any ACU 300 1 "" ""
+-- two/root/usr/lib/uucp/L-devices
+ACU console null 300
+-- two/root/usr/spool/uucp/uucppublic/f1
+file one
+-- two/root/usr/spool/uucp/uucppublic/empty
+
+-- two/root/usr/spool/uucp/uucppublic/long
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- two/root/usr/spool/uucp/D.otherA0009
+the copy in the spool
+-- two/root/usr/work/d
+the file itself
+-- two/root/usr/spool/uucp/uucppublic/secret
+secret
+-- two/root/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- L/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- L/usr/spool/uucp/uucppublic/g1
+from the other
+-- L/usr/spool/uucp/uucppublic/glong
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- L/usr/spool/uucp/uucppublic/ro/x
+x
+-- L/usr/hans/x
+x
+-- two/root/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans - D.0 644
+S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans -m D.0 666
+S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans -d D.0 600
+S /usr/work/d ~hans/h hans - D.otherA0009 666
+S /usr/spool/uucp/uucppublic/f1 /etc/denied hans -m D.0 666
+S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans -m D.0 666
+S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans -m D.0 666
+S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans -m D.0 666
+S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans -m D.0 666
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f two/root/usr/spool/uucp/LCK..*
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+expect: output contains 'COPY (SUCCEEDED)'
+
+== called-sends
+# the called one sends: the requests of "receive"
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- peer
+system two /usr/lib/uucp/uucico -r1 -sother
+-- two/root/usr/lib/uucp/L.sys
+other Any ACU 300 1 "" ""
+-- two/root/usr/lib/uucp/L-devices
+ACU console null 300
+-- two/root/usr/spool/uucp/uucppublic/f1
+file one
+-- two/root/usr/spool/uucp/uucppublic/empty
+
+-- two/root/usr/spool/uucp/uucppublic/long
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- two/root/usr/spool/uucp/D.otherA0009
+the copy in the spool
+-- two/root/usr/work/d
+the file itself
+-- two/root/usr/spool/uucp/uucppublic/secret
+secret
+-- two/root/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- L/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- L/usr/spool/uucp/uucppublic/g1
+from the other
+-- L/usr/spool/uucp/uucppublic/glong
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- L/usr/spool/uucp/uucppublic/ro/x
+x
+-- L/usr/hans/x
+x
+-- two/root/usr/spool/uucp/C.otherA0001
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans -m
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans -
+R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans -dm
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/no/dir/r3 hans -m
+R /etc/x /usr/spool/uucp/uucppublic/r4 hans -m
+R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans -m
+R /usr/spool/uucp/uucppublic/g1 /etc/r6 hans -m
+R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f two/root/usr/spool/uucp/LCK..*
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== called-executes
+# X on the called one: uucp is started, the wrong ones are refused
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- peer
+system two /usr/lib/uucp/uucico -r1 -sother
+-- two/root/usr/lib/uucp/L.sys
+other Any ACU 300 1 "" ""
+-- two/root/usr/lib/uucp/L-devices
+ACU console null 300
+-- two/root/usr/spool/uucp/uucppublic/f1
+file one
+-- two/root/usr/spool/uucp/uucppublic/empty
+
+-- two/root/usr/spool/uucp/uucppublic/long
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- two/root/usr/spool/uucp/D.otherA0009
+the copy in the spool
+-- two/root/usr/work/d
+the file itself
+-- two/root/usr/spool/uucp/uucppublic/secret
+secret
+-- two/root/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- L/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- L/usr/spool/uucp/uucppublic/g1
+from the other
+-- L/usr/spool/uucp/uucppublic/glong
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- L/usr/spool/uucp/uucppublic/ro/x
+x
+-- L/usr/hans/x
+x
+-- two/root/usr/spool/uucp/C.otherA0001
+X /usr/spool/uucp/uucppublic/g1 other!/usr/spool/uucp/uucppublic/x1 hans -
+X /usr/spool/uucp/uucppublic/g1;date other!x hans -
+X /etc/passwd other!x hans -
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f two/root/usr/spool/uucp/LCK..*
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+expect: output contains 'XUUCP DENIED'
+
+== turn
+# the called one has work too: the roles change, in both directions
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- peer
+system two /usr/lib/uucp/uucico -r1 -sother
+-- two/root/usr/lib/uucp/L.sys
+other Any ACU 300 1 "" ""
+-- two/root/usr/lib/uucp/L-devices
+ACU console null 300
+-- L/usr/spool/uucp/uucppublic/f1
+file one
+-- L/usr/spool/uucp/uucppublic/empty
+
+-- L/usr/spool/uucp/uucppublic/long
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- L/usr/spool/uucp/D.otherA0009
+the copy in the spool
+-- L/usr/work/d
+the file itself
+-- L/usr/spool/uucp/uucppublic/secret
+secret
+-- L/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/spool/uucp/uucppublic/g1
+from the other
+-- two/root/usr/spool/uucp/uucppublic/glong
+line 0000 of a longer file
+line 0001 of a longer file
+line 0002 of a longer file
+line 0003 of a longer file
+line 0004 of a longer file
+line 0005 of a longer file
+line 0006 of a longer file
+line 0007 of a longer file
+line 0008 of a longer file
+line 0009 of a longer file
+line 0010 of a longer file
+line 0011 of a longer file
+line 0012 of a longer file
+line 0013 of a longer file
+line 0014 of a longer file
+line 0015 of a longer file
+line 0016 of a longer file
+line 0017 of a longer file
+line 0018 of a longer file
+line 0019 of a longer file
+line 0020 of a longer file
+line 0021 of a longer file
+line 0022 of a longer file
+line 0023 of a longer file
+line 0024 of a longer file
+line 0025 of a longer file
+line 0026 of a longer file
+line 0027 of a longer file
+line 0028 of a longer file
+line 0029 of a longer file
+line 0030 of a longer file
+line 0031 of a longer file
+line 0032 of a longer file
+line 0033 of a longer file
+line 0034 of a longer file
+line 0035 of a longer file
+line 0036 of a longer file
+line 0037 of a longer file
+line 0038 of a longer file
+line 0039 of a longer file
+line 0040 of a longer file
+line 0041 of a longer file
+line 0042 of a longer file
+line 0043 of a longer file
+line 0044 of a longer file
+line 0045 of a longer file
+line 0046 of a longer file
+line 0047 of a longer file
+line 0048 of a longer file
+line 0049 of a longer file
+line 0050 of a longer file
+line 0051 of a longer file
+line 0052 of a longer file
+line 0053 of a longer file
+line 0054 of a longer file
+line 0055 of a longer file
+line 0056 of a longer file
+line 0057 of a longer file
+line 0058 of a longer file
+line 0059 of a longer file
+line 0060 of a longer file
+line 0061 of a longer file
+line 0062 of a longer file
+line 0063 of a longer file
+line 0064 of a longer file
+line 0065 of a longer file
+line 0066 of a longer file
+line 0067 of a longer file
+line 0068 of a longer file
+line 0069 of a longer file
+line 0070 of a longer file
+line 0071 of a longer file
+line 0072 of a longer file
+line 0073 of a longer file
+line 0074 of a longer file
+line 0075 of a longer file
+line 0076 of a longer file
+line 0077 of a longer file
+line 0078 of a longer file
+line 0079 of a longer file
+line 0080 of a longer file
+line 0081 of a longer file
+line 0082 of a longer file
+line 0083 of a longer file
+line 0084 of a longer file
+line 0085 of a longer file
+line 0086 of a longer file
+line 0087 of a longer file
+line 0088 of a longer file
+line 0089 of a longer file
+line 0090 of a longer file
+line 0091 of a longer file
+line 0092 of a longer file
+line 0093 of a longer file
+line 0094 of a longer file
+line 0095 of a longer file
+line 0096 of a longer file
+line 0097 of a longer file
+line 0098 of a longer file
+line 0099 of a longer file
+line 0100 of a longer file
+line 0101 of a longer file
+line 0102 of a longer file
+line 0103 of a longer file
+line 0104 of a longer file
+line 0105 of a longer file
+line 0106 of a longer file
+line 0107 of a longer file
+line 0108 of a longer file
+line 0109 of a longer file
+-- two/root/usr/spool/uucp/uucppublic/ro/x
+x
+-- two/root/usr/hans/x
+x
+-- L/usr/spool/uucp/C.WEGAB0001
+S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/t1 hans - D.0 644
+S /usr/spool/uucp/uucppublic/empty /usr/spool/uucp/uucppublic/ hans -m D.0 666
+S /usr/spool/uucp/uucppublic/long /usr/spool/uucp/uucppublic/sub hans -d D.0 600
+S /usr/work/d ~hans/h hans - D.otherA0009 666
+S /usr/spool/uucp/uucppublic/f1 /etc/denied hans -m D.0 666
+S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans -m D.0 666
+S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans -m D.0 666
+S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans -m D.0 666
+S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans -m D.0 666
+-- L/usr/spool/uucp/C.WEGAB0002
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans -m
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans -
+R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans -dm
+R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/no/dir/r3 hans -m
+R /etc/x /usr/spool/uucp/uucppublic/r4 hans -m
+R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans -m
+R /usr/spool/uucp/uucppublic/g1 /etc/r6 hans -m
+R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -
+-- two/root/usr/spool/uucp/C.otherA0001
+R /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/y hans -
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f two/root/usr/spool/uucp/LCK..*
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== called-debug
+# -x4 of the caller: the called one writes AUDIT
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- peer
+system two /usr/lib/uucp/uucico -r1 -x4 -sother
+-- two/root/usr/lib/uucp/L.sys
+other Any ACU 300 1 "" ""
+-- two/root/usr/lib/uucp/L-devices
+ACU console null 300
+-- two/root/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f two/root/usr/spool/uucp/LCK..*
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== debug
+# -x9
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: /usr/lib/uucp/uucico -r1 -x9 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== every-system
+# without -s: every system with work; one may not be called now, one is not known, of one the last call failed
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+third Never ACU 300 1 x x
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- L/usr/spool/uucp/C.thirdA0002
+S x y hans - D.0 666
+-- L/usr/spool/uucp/C.nosysA0003
+S x y hans - D.0 666
+-- L/usr/spool/uucp/C.failedA0004
+S x y hans - D.0 666
+-- L/usr/spool/uucp/STST.failed
+4 99 600000000 LOGIN failed
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: /usr/lib/uucp/uucico -r1
+host: sleep 2
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== sequence
+# SQFILE: the numbers of the conversations agree
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- L/usr/lib/uucp/SQFILE
+third 3
+other 7 1/4-1:1
+last
+-- two/root/usr/lib/uucp/SQFILE
+WEGA 7
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== sequence-wrong
+# they do not: BADSEQ; the next call is not made
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- L/usr/lib/uucp/SQFILE
+other 5
+-- two/root/usr/lib/uucp/SQFILE
+WEGA 9999
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+expect: output contains 'BAD SEQ'
+
+== called-sequence
+# the same for the called one, twice
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- peer
+system two /usr/lib/uucp/uucico -r1 -sother
+-- two/root/usr/lib/uucp/L.sys
+other Any ACU 300 1 "" ""
+-- two/root/usr/lib/uucp/L-devices
+ACU console null 300
+-- L/usr/lib/uucp/SQFILE
+WEGA 5
+-- two/root/usr/lib/uucp/SQFILE
+other 9
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+expect: output contains 'BAD SEQ'
+
+== hand-refused
+# refused: the system is locked there
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+send junk\020Shere\000
+expect S
+send \020RLCK\000
+wait 1
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== hand-callback
+# refused: it calls back
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+send junk\020Shere\000
+expect S
+send \020RCB\000
+wait 1
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== hand-protocol
+# no common protocol: UN
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+send junk\020Shere\000
+expect S
+send \020ROK\000\020Pxyz\000
+wait 1
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== hand-lost
+# the line is lost: before the first message, after it, in the start of the protocol
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+call 1
+send login:\s
+expect uucp\n
+wait 1
+hangup
+call 2
+send login:\s
+expect uucp\n
+send junk\020Shere\000
+expect S
+wait 1
+hangup
+call 3
+send login:\s
+expect uucp\n
+send junk\020Shere\000
+expect S
+send \020ROK\000\020Pg\000
+expect Ug
+wait 1
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: /usr/lib/uucp/uucico -r1 -sother
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
+
+== called-hand-sequence
+# the called one: a wrong number, options
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q5 -x4 -g -z\000
+wait 1
+hangup
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-hand-no-protocol
+# the called one: the caller has no protocol
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect Pg
+send \020UN\000
+wait 1
+hangup
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-hand-garbage
+# the called one: another message first, then the line is lost
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send hello\020Xother\000
+wait 1
+hangup
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-protocol
+# the called one: a protocol that is none is chosen
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect Pg
+send \020Uq\000
+wait 1
+hangup
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-locked
+# the called one: a lock of the caller is there: RLCK
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect LCK
+-- L/usr/spool/uucp/LCK..other
+x
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
+
+== called-callback
+# USERFILE: the user is called back: RCB, a C. file, uucico is started (twice; the log is locked, so that each has a file of its own, which has the number of its process: not compared)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect CB
+-- L/usr/spool/uucp/LCK.LOG
+x
+-- L/usr/lib/uucp/USERFILE
+root, c /usr
+, /
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+host: sleep 2; rm -f "$Z8K_OVERLAY"/usr/spool/uucp/LOG.*
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-bad-before
+# the number was wrong before (STST): BADSEQ was meant, but callok gives 0 for it (KNOWLEDGE.md): the conversation begins
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect Pg
+send \020UN\000
+-- L/usr/spool/uucp/STST.other
+5 0 600000000 BAD SEQUENCE other
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-packets
+# the packets of the caller made by hand: the start, "H", "HY", the end
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect Pg
+send \020Ug\000
+wait 1
+send \134020\134011\134157\134252\134073\134367\134020\134011\134171\134252\134061\134353\134020\134011\134177\134252\134053\134367
+wait 1
+send \134020\134002\134373\134212\134210\134373\134110\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000
+expect HY
+send \134020\134011\134211\134252\134041\134013\134020\134002\134240\134154\134221\134137\134110\134131\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000
+wait 1
+send \134020\134011\134210\134252\134042\134011\134020\134011\134242\134252\134010\134011
+expect OOOOO
+send \020OOOOOOO\000
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+expect: output contains 'OK (conversation complete)'
+
+== called-noise
+# the same with noise: other bytes, a wrong header, a wrong control packet, a packet of another size, a wrong checksum (RJ), an old packet, SRJ,
+# an INITA of 0; then RJ of the caller: the answer is sent again
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect Pg
+send \020Ug\000
+wait 1
+send \134020\134011\134157\134252\134073\134367\134020\134011\134171\134252\134061\134353\134020\134011\134177\134252\134053\134367
+wait 1
+send \134101\134102\134020\134103
+wait 1
+send \134020\134011\134000\134000\134044\134054
+wait 1
+send \134020\134011\134213\134252\134040\134010
+wait 1
+send \134020\134005\134001\134000\134210\134214
+wait 1
+send \134020\134002\134376\134212\134210\134376\134110\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000
+wait 1
+send \134020\134002\134052\134244\134200\134014\134157\134154\134144\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000
+wait 1
+send \134020\134011\134221\134252\134031\134053
+wait 1
+send \134020\134011\134162\134252\134070\134351
+wait 1
+send \134020\134011\134342\134251\134310\134212
+wait 1
+send \134020\134002\134373\134212\134210\134373\134110\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000
+expect HY
+send \134020\134011\134232\134252\134020\134051
+expect HY
+send \134020\134011\134211\134252\134041\134013\134020\134002\134240\134154\134221\134137\134110\134131\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000
+wait 1
+send \134020\134011\134210\134252\134042\134011\134020\134011\134242\134252\134010\134011
+expect OOOOO
+send \020OOOOOOO\000
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-requests
+# a request that is none
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect Pg
+send \020Ug\000
+wait 1
+send \134020\134011\134157\134252\134073\134367\134020\134011\134171\134252\134061\134353\134020\134011\134177\134252\134053\134367
+wait 1
+send \134020\134002\134316\134143\134210\134047\134121\134040\134167\134150\134141\134164\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000
+expect OOOOO
+send \020OOOOOOO\000
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
+
+== called-arguments
+# an S with too few words: ARG COUNT
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+send \020Sother -Q0\000
+expect Pg
+send \020Ug\000
+wait 1
+send \134020\134011\134157\134252\134073\134367\134020\134011\134171\134252\134061\134353\134020\134011\134177\134252\134053\134367
+wait 1
+send \134020\134002\134350\134150\134210\134012\134123\134040\134141\134040\134142\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000\134000
+wait 1
+hangup
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== login-dialogue
+# expect and send in turn: nothing to wait for, NL, EOT, CTRL/Z, BREAK
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+expect \n
+send login:
+expect \004
+send name:
+expect @
+send password:
+send ok:
+expect @
+send >:
+expect last
+send \020Shere\000
+expect S
+send \020RLCK\000
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 "" NL ogin: EOT name: BREAK sword: CTRL/Z ok: BREAK2 >: last
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== login-lost
+# the line is lost in the login
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:
+expect uucp
+hangup
+send \020Shere\000
+expect S
+send \020RLCK\000
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp word: x
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
+
+== login-long
+# more than 300 characters without the text
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+wait 1
+hangup
+send \020Shere\000
+expect S
+send \020RLCK\000
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== login-timeout
+# the text does not come for 20 seconds: the second text of login:-NL-login: is sent, then it comes
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+timeout 40
+expect \n
+send login:
+expect uucp
+send \020Shere\000
+expect S
+send \020RLCK\000
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login:-NL-login: uucp
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== time-Wk0500-0600
+# ifdate (Thursday 05:40): the days of the week, the hours
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:
+expect uucp
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Wk0500-0600 ACU 300 4711 login: uucp
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
+
+== time-SuMoTh
+# ifdate (Thursday 05:40): one of the days
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:
+expect uucp
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other SuMoTh ACU 300 4711 login: uucp
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
+
+== time-Fr
+# ifdate (Thursday 05:40): another day
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:
+expect uucp
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Fr ACU 300 4711 login: uucp
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
+
+== time-Any0800-1000
+# ifdate (Thursday 05:40): another hour
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:
+expect uucp
+hangup
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any0800-1000 ACU 300 4711 login: uucp
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: rm -f peer.log
+
+== dial-no-device
+# gdial, ckdev, dialup: no device of this speed
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty4 1200
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 1 x x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-short-line
+# gdial, ckdev, dialup: a line of L-devices with three words
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 1 x x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-many
+# gdial, ckdev, dialup: more than ten devices
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 1 x x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-empty
+# gdial, ckdev, dialup: no device at all
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 1 x x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-few-fields
+# gdial, ckdev, dialup: L.sys without a login
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send \020Shere\000
+expect S
+send \020RLCK\000
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 1
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-speed
+# gdial, ckdev, dialup: a speed that fixline does not know
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 110
+-- L/usr/lib/uucp/L.sys
+other Any ACU 110 1 x x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-no-acu
+# gdial, ckdev, dialup: a dialer that cannot be opened
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 nosuch 300
+ACU tty5 none 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 1 x x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-no-carrier
+# the modem gives no carrier: 30 seconds, two tries
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- case
+machine: line tty2 none modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== direct
+# a direct line: uusetty takes it from init; UGETTY says it is free by the file GET.tty2; at the end init gets it back
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+DIR tty2 tty2 9600
+-- L/usr/lib/uucp/L.sys
+other Any tty2 9600 tty2 login: uucp
+-- L/etc/inittab
+2:co:c:/etc/GETTY console 2
+2:02:c:/etc/UGETTY tty2 3
+-- L/etc/utmp
+tty2\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: sh -c '(sleep 3; > /usr/spool/uucp/GET.tty2) & /usr/lib/uucp/uucico -r1 -sother'
+step: /bin/cat /etc/inittab
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+expect: output contains '2:02:c:/etc/UGETTY tty2'
+
+== direct-in-use
+# somebody is logged in on the line: no speed
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+DIR tty2 tty2 9600
+-- L/usr/lib/uucp/L.sys
+other Any tty2 9600 tty2 login: uucp
+-- L/etc/inittab
+2:co:c:/etc/GETTY console 2
+2:02:c:/etc/UGETTY tty2 3
+-- L/etc/utmp
+tty2\000\000\000\000hans\000\000\000\000\000\000\000\000
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== direct-every
+# without -s the line goes back before the next system
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+DIR tty2 tty2 9600
+-- L/usr/lib/uucp/L.sys
+other Any tty2 9600 tty2 login: uucp
+-- L/etc/inittab
+2:co:c:/etc/GETTY console 2
+2:02:c:/etc/UGETTY tty2 3
+-- L/etc/utmp
+tty2\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000
+-- L/usr/spool/uucp/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: sh -c '(sleep 3; > /usr/spool/uucp/GET.tty2) & /usr/lib/uucp/uucico -r1'
+step: /bin/cat /etc/inittab
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== status-1
+# callok: STST of the last call: 1 0 600000000 NO DEVICE
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/spool/uucp/STST.other
+1 0 600000000 NO DEVICE
+-- case
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== status-2
+# callok: STST of the last call: 2 0 600000000 CALL BACK
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/spool/uucp/STST.other
+2 0 600000000 CALL BACK
+-- case
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== status-3-new
+# callok: STST of the last call: 3 0 599999000 TALKING
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/spool/uucp/STST.other
+3 0 599999000 TALKING
+-- case
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== status-3-old
+# callok: STST of the last call: 3 0 500000000 TALKING
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/spool/uucp/STST.other
+3 0 500000000 TALKING
+-- case
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== status-4
+# callok: STST of the last call: 4 11 500000000 LOGIN FAILED
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/spool/uucp/STST.other
+4 11 500000000 LOGIN FAILED
+-- case
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== status-4-few
+# callok: STST of the last call: 4 2 600000100 LOGIN FAILED
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/spool/uucp/STST.other
+4 2 600000100 LOGIN FAILED
+-- case
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== status-5
+# callok: STST of the last call: 5 0 600000000 BAD SEQUENCE
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/spool/uucp/STST.other
+5 0 600000000 BAD SEQUENCE
+-- case
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== status-0
+# callok: STST of the last call: empty
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- L/usr/lib/uucp/L.sys
+other Never ACU 300 1 x x
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/spool/uucp/STST.other
+
+-- case
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -x4 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-signal-term
+# SIGTERM while the called one waits: SIGNAL n CAUGHT, the locks go
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+wait 5
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2'
+signal: TERM after 1
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-signal-int
+# SIGINT while the called one waits: SIGNAL n CAUGHT, the locks go
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+wait 5
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2'
+signal: INT after 1
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== called-signal-ill
+# SIGILL while the called one waits: abort
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- peer
+expect here
+wait 5
+-- case
+machine: line tty2 peer
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: sh -c 'exec /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2'
+signal: ILL after 1
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== locked
+# the system or the device is locked by another uucico
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/spool/uucp/LCK..other
+x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+host: rm "$Z8K_OVERLAY/usr/spool/uucp/LCK..other"; > "$Z8K_OVERLAY/usr/spool/uucp/LCK..tty2"
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== flags
+# -d another spool directory, -g, -G: the packet driver of the kernel is not there
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/work/C.otherA0001
+S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: /usr/lib/uucp/uucico -r1 -d/usr/work -sother
+step: /usr/lib/uucp/uucico -r1 -G -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*
+
+== unknown-user
+# a user who is not in passwd: BAD UID
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- case
+machine: user 77 7
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true

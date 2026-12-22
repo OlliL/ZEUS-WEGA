@@ -1,0 +1,344 @@
+/*
+ * mfile3 - the header of codgen / scodgen, pass 3 of the WEGA C compiler (as mfile2 of pass 2 of System III; the name
+ * after the files ...3.c, the original name is not known):
+ * the constants and layouts read from the original binary (names after its strings: SAREG, TBYTE, RLEFT ...), the
+ * structures the modules share, and the declarations they share (the host port of src/common/cmd/cc/codgen/mfile3).
+ * See host/KNOWLEDGE.md, "codgen / scodgen".
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <unistd.h>
+#define PASS3		/* codgen: what common.2.5 (and the other units) have for codgen only */
+#define NONAME	0
+#define NCUNUSED	9	/* the size of cunused (common.2.5): 18 bytes of zeros in the data of /lib/codgen */
+#include "../z8000/macdefs"
+#include "../z8000/mac2defs"
+#include "../mip/manifest"
+#define UDECREF(x)	((((unsigned)(x) >> TSHIFT) & ~BTMASK) | ((x) & BTMASK))	/* DECREF of manifest shifts an int arithmetically (wrt3 fbegin); most of codgen shifts unsigned */
+#include "../mip/rdr.h"
+
+#define FOREFF	01
+#define INAREG	02
+#define INTAREG	04
+#define INBREG	010
+#define INTBREG	020
+#define FORCC	040
+
+/* shapes of the table entries (octal as in the PCC) */
+#define SANY	0000001
+#define SAREG	0000002
+#define STAREG	0000004
+#define SBREG	0000010
+#define STBREG	0000020
+#define SCC	0000040
+#define SNAME	0000100
+#define SCON	0000200
+#define SFLD	0000400
+#define SOREG	0001000
+#define STARNM	0002000
+#define STARREG	0004000
+#define INTEMP	0010000
+#define FORARG	0020000
+#define SWADD	0040000
+#ifdef SEG
+#define NREGVAR	11	/* entries of regvar */
+#else
+#define NREGVAR	12
+#endif
+#define SPECIAL	0100000
+#define SZERO	SPECIAL
+
+/* types of the table entries */
+#define TCHAR	0000001
+#define TSHORT	0000002
+#define TINT	0000004
+#define TLONG	0000010
+#define TFLOAT	0000020
+#define TDOUBLE	0000040
+#define TPOINT	0000100
+#define TUCHAR	0000200
+#define TUSHORT	0000400
+#define TUNSIGNED 0001000
+#define TULONG	0002000
+#define TPTRTO	0004000
+#define TANY	0010000
+#define TSTRUCT	0020000
+
+/* WEGA types of the table beyond the PCC (match3.c ttype; names guessed, the PCC has TFIT 040000 for its 0x4000) */
+#define TSAME	0x4000		/* both operands of the same type */
+#define TFIT	0x8000		/* both operands of the same size */
+
+/* the SPECIAL shapes (local3.c special): SSCON and SICON are the names prcook prints, SCONSET and SCONRES those of
+   Plexus mac2defs (one bit set, one bit clear), the others are guessed */
+#define SKCON	(SPECIAL|1)	/* a constant 0 .. 15 */
+#define SSCON	(SPECIAL|2)	/* a constant -16 .. 16 */
+#define SBCON	(SPECIAL|3)	/* a constant -256 .. 255 */
+#define SICON	(SPECIAL|4)	/* a constant -32768 .. 32767 */
+#define SINCON	(SPECIAL|5)	/* the same, and nncon */
+#define SCONSET	(SPECIAL|6)	/* a power of two */
+#define SCONRES	(SPECIAL|7)	/* the complement a power of two */
+#define SADCON	(SPECIAL|8)	/* a constant with a name (an address) */
+
+/* the cookie of a rewrite rule and the answers of match */
+#define FORREW	0x4000
+#define NOMATCH	0x1000
+#define MDONE	0x1001
+
+/* the operator classes of the table (op 0x1000 + 2k, ASG: + 1; the order of ocnames and opclass of match3.c) */
+#define OPSIMP	0x1000
+#define OPCOMM	0x1002
+#define OPMUL	0x1004
+#define OPDIV	0x1006
+#define OPUNARY	0x1008
+#define OPLEAF	0x100a
+#define OPANY	0x100c
+#define OPLOG	0x100e
+#define OPLONG	0x1010
+#define OPSHFT	0x1012
+#define OPBIT	0x1014
+#define OPFLOAT	0x1016
+#define OPLTYPE	0x1018
+
+/* needs: registers (A: bits 0-3, B: 4-7), temporaries of the frame (8-9) and of the parameter area (10-11) */
+#define NAREG	01
+#define NACOUNT	03
+#define NAMASK	017
+#define NASL	04		/* share left register */
+#define NASR	010		/* share right register */
+#define NBREG	020
+#define NBCOUNT	060
+#define NBMASK	0360
+#define NBSL	0100
+#define NBSR	0200
+#define NTEMP	0400
+#define NTMASK	01400		/* WEGA: two bits (the PCC has 07400) */
+#define NPTEMP	02000		/* a temporary of the parameter area (name guessed) */
+#define NPTMASK	06000
+#define REWRITE	0x1000		/* in q->needs: the entry only rewrites the tree, q->rewrite is the answer */
+
+/* rewrite: what the tree becomes */
+#define RNULL	0
+#define RLEFT	01
+#define RRIGHT	02
+#define RESC1	04
+#define RESC2	010
+#define RESC3	020
+#define RESC	02000		/* rewrite & 0x400: the second register of a long result */
+#define RESCC	04000
+#define RNOP	010000
+
+/* register classes of struct rs (the names are guessed; the numbers are measured from rclass, roverlap, rsreturn):
+   a byte, a word, a pair (long, segmented pointer), a float register; 5..8 the same as register variables (5 is never made); RCANY only for rsreturn */
+#define RCBYTE	1
+#define RCWORD	2
+#define RCPAIR	3
+#define RCFLOAT	4
+#define RCVBYTE	5
+#define RCVWORD	6
+#define RCVPAIR	7
+#define RCVFLOAT	8
+#define RCANY	9
+
+/* an OREG with a base and an index register (the names as SysIII mfile2): rval = ((base + 1) << 8) | (index + 1), index + 1 == 0: no index */
+#define R2TEST(x)	((x) >= 0x100)
+#define R2PACK(x, y)	((((x) + 1) << 8) | ((y) + 1))
+#define R2BASE(x)	(((x) + 1) << 8)
+#define R2UPK1(x)	(((x) >> 8) - 1)
+#define R2UPK2(x)	(((x) & 0xFF) - 1)
+
+#define isbreg(r)	(rstatus[r] & SBREG)	/* as PCC mfile2 */
+#define istreg(r)	(rstatus[r] & (STBREG|STAREG))	/* as PCC mfile2 */
+#define BITMASK(n)	((1L << n) - 1)	/* the low n bits (as PCC local2.c) */
+
+/* the words a temporary for the result of p needs (macros in the original: expanded twice in allo); a parameter
+   temporary of a float takes a double */
+#define STRWORDS(p)	((unsigned)(SZCHAR * p->stn.stsize + (SZINT - 1)) / SZINT)
+#define ISSTOP(p)	(p->in.op == STCALL || p->in.op == STARG || p->in.op == UNARY STCALL || p->in.op == STASG)
+#define TEMPWORDS(p, nfield) \
+	(ISSTOP(p) ? STRWORDS(p) : (p->in.type == LONG || p->in.type == ULONG) ? SZLONG / SZINT : \
+	 ISPTR(p->in.type) ? SZPOINT / SZINT : p->in.type == DOUBLE ? SZDOUBLE / SZINT : p->in.type == FLOAT ? SZFLOAT / SZINT : (nfield))
+#define PARMWORDS(p, nfield) \
+	(ISSTOP(p) ? STRWORDS(p) : (p->in.type == LONG || p->in.type == ULONG) ? SZLONG / SZINT : \
+	 ISPTR(p->in.type) ? SZPOINT / SZINT : p->in.type == DOUBLE ? SZDOUBLE / SZINT : p->in.type == FLOAT ? SZDOUBLE / SZINT : (nfield))
+
+#define MUSTDO	010000
+#define NOPREF	020000
+
+union ndu {
+	struct {
+		int	op;
+		int	rall;		/* register preference, NOPREF when none */
+		int	type;
+		char	su;		/* 6: registers the subtree needs (word registers) */
+		char	fsu;		/* 7: float registers the subtree needs */
+		struct sym *sname;	/* 8: symbol of a NAME or ICON; non-zero: the constant has a name; the label of a compare */
+		int	stsize;		/* 0xA: STASG size, TEMP number */
+		int	hi;		/* 0xC: the high word of lval; STASG alignment */
+		NODE	*left;		/* 0xE: overlays the low word of lval */
+		NODE	*right;		/* 0x10: overlays rval */
+	}in;				/* interior node */
+	struct {
+		int	op;
+		int	rall;
+		int	type;
+		char	su;
+		char	fsu;
+		struct sym *sname;
+		int	stsize;
+		long	lval;		/* 0xC: the value of a leaf */
+		int	rval;		/* 0x10: the register, the tag */
+	}tn;				/* terminal node */
+	struct {
+		int	op;
+		int	rall;
+		int	type;
+		char	su;
+		char	fsu;
+		long	label;		/* 8: for use with branching (overlays sname; long: as wide as the pointer) */
+	}bn;				/* branch node */
+	struct {
+		int	op;
+		int	rall;
+		int	type;
+		char	su;
+		char	fsu;
+		struct sym *sname;
+		int	stsize;		/* sizes of structure objects */
+		int	stalign;	/* alignment of structure objects */
+	}stn;				/* structure node */
+};
+
+extern char ascii[];		/* the ascii table (names of the symbols) */
+extern struct sym *fpsym1, *fpsym2;	/* the pseudo symbols ~L1 and ~L2 of the frame */
+
+/* struct rs (the names are guessed, the meaning is measured): kind */
+#define RKTEMP	6	/* the register holds a temporary (TEMP of tmptab) */
+#define RKVAR	8	/* the register holds the symbol a getreg asked for */
+/* struct rs: flags */
+#define RSCONST	0x8000	/* the register holds a constant (fpsym1, off = the value; 'C' of expand); nothing tests it; rsprint prints bit 15 */
+#define RSD3J	0x4000	/* OLD_D3J: given back to a parameter after a jump (d3jmark) */
+#define RSD3H	0x2000	/* OLD_D3H: given out inside a condition */
+#define RSASG	0x0400	/* OLD_D2FA: named by the assignment of a computed value */
+/* struct tmpent: flags */
+#define TMPINREG	0x8000	/* the temporary is in a register */
+/* getreg: flag */
+#define RJAM	0x1000	/* if no register is free, take one from the used list (regjam) */
+
+struct rs {
+	char reg;	/* register number (byte registers 0..15, word registers 0..15, long registers even) */
+	char cls;	/* RCBYTE ... RCANY */
+	char kind;	/* RKTEMP, RKVAR */
+	char busy;	/* use count */
+	long	off;		/* frame offset of the symbol it holds */
+	int	flags;		/* RSCONST, RSD3J, RSD3H, RSASG */
+	struct rs *next;
+	struct sym *sym;
+};
+extern int fregs, ffregs;	/* 0x8f8a, 0x8f88: the number of word and float registers (8, 4) */
+extern struct rs *rsfree, *rsuse, *rspool;
+
+struct optab {
+	int	op;
+	int	visit;
+	int	lshape;
+	int	ltype;
+	int	rshape;
+	int	rtype;
+	int	needs;		/* registers needed (counts in nibbles), 0x1000: the entry only rewrites the tree */
+	int	nx;		/* 0xE: not used by match(); small flags (1, 2, 5, 0xd ...), meaning not yet known */
+	int	rewrite;	/* 0x10: RLEFT, RRIGHT, RESC1 ... */
+	char	*cstring;
+};
+extern struct optab table[];
+
+#define NRECUR	5000	/* rcount: the recursions of one expression (PCC NRECUR) */
+#define DELAYS	20
+#undef TREESZ		/* manifest has the 350 of pass 1 */
+#define TREESZ	500
+#define NPOOL	87
+
+struct rv { struct sym *sym; int rtag; int rreg; int rtype; int rcls; };
+struct hoptab { int op; char *str; int tword; };
+struct tmpent {
+	int	off;		/* +0: frame offset of the temporary, negative: end of the table */
+	char	done;		/* +2: not zero: the temporary is still needed */
+	char	cls;		/* +3: class of the register */
+	int flags;		/* +4: TMPINREG */
+	int	reg;		/* +6: the register */
+};
+struct arg { int reg; NODE *node; };
+#include "cgproto.h"
+int inarena(const void *p);
+int rd16(FILE *f);
+long rd32(FILE *f);
+
+struct parment { struct sym *sym; int reg; };	/* parmtab (bss3.c) */
+struct tagent { int tag; struct sym *sym; };	/* tagtab (bss3.c) */
+struct rssave { struct rs *list; int mark; };	/* rsstk (bss3.c) */
+
+/* what more than one module uses (as src/common/cmd/cc/codgen/mfile3) */
+extern int argreg;
+extern int argstop;
+extern char ascii[];
+extern long baseoff;
+extern FILE *dfile;
+extern int eflag;
+extern int entlab;
+extern int ffregs;
+extern int fldoff;
+extern int fldshf;
+extern int fldsz;
+extern int fltused;
+extern char fname[];
+extern struct sym *fpsym1;
+extern struct sym *fpsym2;
+extern long frame0;
+extern int fregs;
+extern char ftitle[];
+extern char unused6[];	/* in front of ftitle in WEGA (endline) */
+extern int jlab;
+extern int lflag;
+extern int lineno;
+extern long maxoff;
+extern int maxreg;
+extern long maxtemp;
+extern int minreg;
+extern int negrel[];
+extern int nerrors;
+extern NODE node[];
+extern int nosuffix;
+extern int nparmtab;
+extern int nsave;
+extern long parmax;
+extern struct parment parmtab[];
+extern long paroff;
+extern int pflag;
+extern struct rv regvar[];
+extern NODE resc[];
+extern int retlab;
+extern int revrel[];
+extern int rflag;
+extern int rlmode;
+extern int rmode;
+extern char *rnames[];
+extern struct rs *rsfree;
+extern void rsreturn(int cls, int reg);
+extern int rstatus[];
+extern struct rs *rsuse;
+extern struct respref { int cform; int mform; } respref[];
+extern int savecls[];
+extern int saveorig[];
+extern int savereg[];
+extern FILE *stfile;
+extern long stg;
+extern int stocook;
+extern NODE *stotree;
+extern long stpos;
+extern int structret;
+extern struct sym *symtab;
+extern struct sym *symtab0;
+extern int rtyflg;
+extern long tmpoff;

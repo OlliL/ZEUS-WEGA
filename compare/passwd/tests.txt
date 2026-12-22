@@ -1,0 +1,543 @@
+# The cases of the corpus of passwd (compare/passwd/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/passwd.c.
+
+== none
+-- case
+step: passwd
+
+== unknown
+-- case
+step: passwd nosuchuser
+
+== machine root
+# a terminal with the line discipline, the fixed clock and process numbers; root
+-- case
+machine: console tty
+machine: user 0 0
+machine: time 600000000
+machine: pids
+
+== machine user
+# the same, a user
+-- case
+machine: console tty
+machine: user 50 7
+machine: time 600000000
+machine: pids
+
+== change
+# a user changes his own password: the old one is asked; the file before is /etc/opasswd
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+expect: output contains 'Re-enter new password:'
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== change-again
+# a /etc/opasswd of before is replaced; the new password is the old one of the next change
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- L/etc/opasswd
+older
+-- t2
+Abc123
+longer
+longer
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: passwd hans
+stdin: t2
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== login-name
+# without an argument the name of /etc/utmp: the terminal is the second entry
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- L/etc/utmp
+tty3\000\000\000\000root\000\000\000\000\000\000\000\000console\000hans\000\000\000\000\000\000\000\000
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd
+stdin: t.in
+expect: output contains 'Changing password for hans'
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== login-slot
+# the terminal is the first entry of /etc/utmp: the getlogin of the old libc takes slot 0 for none (KNOWLEDGE.md)
+-- t.in
+x
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- L/etc/utmp
+console\000hans\000\000\000\000\000\000\000\000
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd
+stdin: t.in
+expect: output contains 'Usage: passwd user'
+expect: exit 1
+fixed: output 'Usage: passwd user\r\n' 'Changing password for hans\r\nOld password:\r\nSorry.\r\n'
+
+== salt
+# other clocks: the letters of the salt from each range
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+machine: time 600000796
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== salt-2
+# the same, the other way round
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+machine: time 600002498
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== wrong-old
+# the old password is wrong: Sorry.
+-- t.in
+wrong
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+expect: output contains 'Sorry.'
+expect: exit 1
+
+== denied
+# the entry of another user, a name that is not there
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd last
+step: passwd nobody
+expect: output contains 'Permission denied.'
+expect: exit 1
+
+== root
+# root: no old password, the rules of length only as advice; three times too simple, then it is taken
+-- t.in
+123
+ab
+AB
+x
+x
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+expect: output contains 'Please use at least one non-numeric character.'
+expect: output contains 'Please use a longer password.'
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== rules
+# the rules: at least 4 characters, not the old one; each class of characters with its least length
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- t1
+secret1
+abc
+-- t2
+secret1
+secret1
+-- t3
+secret1
+12345
+abcde
+ABC1
+aB-1
+aB-1
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t1
+step: passwd hans
+stdin: t2
+step: passwd hans
+stdin: t3
+expect: output contains 'Too short. Password unchanged.'
+expect: output contains 'Password unchanged.'
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== accept-letters
+# the rules: abcdef
+-- t.in
+secret1
+abcdef
+abcdef
+abcdef
+abcdef
+abcdef
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== accept-capitals
+# the rules: ABCDEF
+-- t.in
+secret1
+ABCDEF
+ABCDEF
+ABCDEF
+ABCDEF
+ABCDEF
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== accept-letters-digits
+# the rules: abcd1
+-- t.in
+secret1
+abcd1
+abcd1
+abcd1
+abcd1
+abcd1
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== accept-capitals-digits
+# the rules: ABCD1
+-- t.in
+secret1
+ABCD1
+ABCD1
+ABCD1
+ABCD1
+ABCD1
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== accept-both-cases
+# the rules: abCDe
+-- t.in
+secret1
+abCDe
+abCDe
+abCDe
+abCDe
+abCDe
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== accept-special
+# the rules: a-b-
+-- t.in
+secret1
+a-b-
+a-b-
+a-b-
+a-b-
+a-b-
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== mismatch
+# the second input differs: three times, then the end
+-- t.in
+secret1
+Abc123
+Abc124
+Abc123
+Abc1
+Abc123
+x
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+expect: output contains "They don't match; try again."
+expect: output contains 'Too many tries; try again later.'
+expect: exit 1
+
+== age
+# the age field: the week of the change is written
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go,80..:50:7::/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== age-soon
+# changed this week, the least time is 2 weeks
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go,80UD:50:7::/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+expect: output contains 'Sorry: < 2 weeks since the last change'
+expect: exit 1
+
+== age-never
+# the least time above the greatest: only root changes it
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go,./..:50:7::/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+expect: output contains 'You may not change this password.'
+expect: exit 1
+
+== age-zero
+# greatest time 0: the field goes at the change; the age does not hold root
+-- t.in
+secret1
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go,..:50:7::/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use user
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== age-root
+# root changes it before the least time
+-- t.in
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go,80UD:50:7::/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== busy
+# /etc/ptmp is there: another passwd runs
+-- t.in
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- L/etc/ptmp
+x
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+expect: output contains 'Temporary file busy; try again later.'
+expect: exit 1
+
+== etc-full
+# no room for the new file: putpwent does not say it, the short file becomes /etc/passwd
+-- t.in
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use root
+machine: space /etc 0 9
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+step: cat /etc/passwd
+step: ls /etc/opasswd /etc/ptmp
+
+== etc-no-inode
+# no i-node for the new file
+-- t.in
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- case
+machine: use root
+machine: space /etc 9 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in
+expect: output contains 'Cannot create temporary file'
+expect: exit 1
+
+== opasswd-directory
+# /etc/opasswd is a directory with a file
+-- t.in
+Abc123
+Abc123
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans:abmizb72ph5go:50:7:Hans:/usr/hans:/bin/sh
+last::99:7:gcos field:/:/bin/sh
+-- L/etc/opasswd/f
+x
+-- case
+machine: use root
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: passwd hans
+stdin: t.in

@@ -1,0 +1,531 @@
+# The cases of the corpus of login (compare/login/corpus.py); the format: host/recon/casefile.py (the default step is login).
+# Where an expectation comes from: src = src/common/cmd/login.c (main), man = /usr/man/man1/login.1.
+# t.in is the console input: the name, then the password (getpass reads /dev/tty, the console). At the end of the input
+# getchar gives EOF and login exits 0. The output compared is the standard output, then "-- stderr" and the standard error
+# (getpass writes Password: and a newline there). The prompt is the node name of uname (WEGA) and " login: ".
+
+== machine base default
+# the machine of every case of this file
+-- case
+machine: console
+
+== unknown
+# src: a name without an entry gets nouser (password "nope"), so any password is wrong
+-- case
+step: login
+stdin: t.in
+expect: exit 0
+expect: output is 'WEGA login: Login incorrect\nWEGA login: Login incorrect\nWEGA login: -- stderr\nPassword:\nPassword:\n'
+-- t.in
+nobody
+secret
+
+== wrongpw
+# src: daemon has the password x in /etc/passwd, which no crypt gives
+-- case
+step: login
+stdin: t.in
+expect: exit 0
+expect: output is 'WEGA login: Login incorrect\nWEGA login: Login incorrect\nWEGA login: -- stderr\nPassword:\nPassword:\n'
+-- t.in
+daemon
+x
+
+== eof
+# src: EOF at the prompt: exit(0)
+-- case
+step: login
+stdin: t.in
+expect: exit 0
+expect: output is 'WEGA login: '
+-- t.in
+
+== empty
+# src: an empty line leaves ut_name empty: the prompt again (three empty lines, made by host: a file of the case cannot hold only newlines; four prompts)
+-- case
+host: printf '\n\n\n' > t.in
+step: login
+stdin: t.in
+expect: exit 0
+expect: output is 'WEGA login: WEGA login: WEGA login: WEGA login: '
+
+== argv
+# src: argv[1] is the name, no prompt for it; then the prompt again after the wrong password
+-- case
+step: login daemon
+stdin: t.in
+expect: exit 0
+expect: output is 'Login incorrect\nWEGA login: -- stderr\nPassword:\n'
+-- t.in
+x
+
+== argvdash
+# src: a - in front of argv[1] sets quiet and is dropped
+-- case
+step: login -daemon
+stdin: t.in
+expect: exit 0
+expect: output is 'Login incorrect\nWEGA login: -- stderr\nPassword:\n'
+-- t.in
+x
+
+== dash
+# src: a typed - in front of the name sets quiet and is dropped
+-- case
+step: login
+stdin: t.in
+expect: exit 0
+expect: output is 'WEGA login: Login incorrect\nWEGA login: Login incorrect\nWEGA login: -- stderr\nPassword:\nPassword:\n'
+-- t.in
+-daemon
+x
+
+== nul
+# src: a NUL as the first character prints a newline and asks again
+-- case
+step: login
+stdin: t.in
+expect: exit 0
+expect: output is 'WEGA login: \nWEGA login: WEGA login: Login incorrect\nWEGA login: Login incorrect\nWEGA login: -- stderr\nPassword:\nPassword:\n'
+-- t.in
+\000
+nobody
+x
+
+== blanks
+# src: a blank in the name becomes _; only 8 characters are kept
+-- case
+step: login
+stdin: t.in
+expect: exit 0
+expect: output is 'WEGA login: Login incorrect\nWEGA login: Login incorrect\nWEGA login: Login incorrect\nWEGA login: Login incorrect\nWEGA login: -- stderr\nPassword:\nPassword:\nPassword:\nPassword:\n'
+-- t.in
+no body
+x
+averyveryverylongname
+x
+
+== hangup
+# src: argv[2] is the alarm time (atoi), the input ends before it
+-- case
+step: login daemon 5
+stdin: t.in
+expect: exit 0
+expect: output is 'Login incorrect\nWEGA login: -- stderr\nPassword:\n'
+-- t.in
+x
+
+== machine session
+# a terminal with the line discipline, the fixed clock and process numbers; login runs as root
+-- case
+machine: console tty
+machine: user 0 0
+machine: time 600000000
+machine: pids
+
+== session
+# login: name, password, utmp and wtmp, the owner of the console, motd, the environment, the shell as -sh
+-- t.in
+hans
+secret1
+echo $HOME $SHELL $PATH $LOGNAME $TERM $OTHER; pwd; id
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+Message of the day
+-- case
+machine: use session
+env: HOME=h
+env: SHELL=s
+env: PATH=p
+env: LOGNAME=l
+env: TERM=t
+env: OTHER=o
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+step: ls -l /dev/console
+step: who
+expect: output contains 'Message of the day'
+expect: output contains '/usr/hans /bin/sh :/bin:/usr/bin:/z/bin hans P8 o'
+expect: output contains 'uid=50(hans) gid=7'
+
+== session-quiet
+# a - before the name: no motd; mail in /usr/spool/mail/hans; the third try is right; no shell in the entry: csh
+-- t.in
+hans
+wrong
+nobody
+secret1
+-hans
+secret1
+echo $HOME $SHELL $TERM
+exit
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+Message of the day
+-- L/usr/spool/mail/hans
+From x Sat Jan  1 00:00:00 1983\n\nhello
+-- L/usr/hans/.login
+echo in .login
+-- case
+machine: use session
+env: HOME=h
+env: SHELL=s
+env: PATH=p
+env: LOGNAME=l
+env: TERM=t
+env: OTHER=o
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+expect: output contains 'You have mail.'
+
+== session-argv
+# the name as argument, with the time of the alarm; an empty mail file says nothing; the motd of the tree
+-- t.in
+secret1
+echo one
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/usr/spool/mail/hans
+-- t2
+secret1
+echo two
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login hans 30
+stdin: t.in
+step: login -hans
+stdin: t2
+
+== no-entry
+# /etc/utmp without the line of the terminal: exit 5
+-- t.in
+hans
+secret1
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:/bin/sh
+-- L/etc/utmp
+tty3\000\000\000\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+expect: output contains 'No entry in utmp'
+expect: exit 5
+
+== second-entry
+# utscan: the entry of the console is the second one
+-- t.in
+hans
+secret1
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:/bin/sh
+-- L/etc/utmp
+tty3\000\000\000\000root\000\000\000\000\000\000\000\000console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+step: who
+expect: output contains 'hans     console'
+
+== no-utmp
+# no /etc/utmp and no wtmp: the login goes on
+-- t.in
+hans
+secret1
+id
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:/bin/sh
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+expect: output contains 'uid=50'
+
+== no-directory
+# the home directory is not there: exit 2
+-- t.in
+hans
+secret1
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/nohome:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+expect: output contains 'No directory'
+expect: exit 2
+
+== no-shell
+# the shell is not there: exit 7; a shell without a slash is searched in the PATH of login
+-- t.in
+hans
+secret1
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:/bin/nosh
+fritz:abmizb72ph5go:51:7::/usr/hans:sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- t2
+secret1
+id
+-- case
+machine: use session
+env: PATH=/bin
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+expect: output contains 'No shell'
+step: login fritz
+stdin: t2
+expect: output contains 'uid=51'
+
+== big-id
+# a user and a group number above MAXUID (60000): the kernel compares them with a sign and takes them, "Invalid ID" comes only
+# without root rights
+-- t.in
+secret1
+id
+-- L/etc/passwd
+hans:abmizb72ph5go:65000:7::/usr/hans:/bin/sh
+fritz:abmizb72ph5go:51:65000::/usr/hans:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login hans
+stdin: t.in
+step: login fritz
+stdin: t.in
+
+== root
+# uid 0: no check of the terminal (CONSOLE is not defined)
+-- t.in
+secret1
+id
+-- L/etc/passwd
+root:abmizb72ph5go:0:0::/:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login root
+stdin: t.in
+expect: output contains 'uid=0'
+
+== no-password
+# without a password: /bin/passwd for the name, as the user
+-- t.in
+hans
+secret1
+secret1
+-- L/etc/passwd
+hans::50:7::/usr/hans:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+step: cat /etc/passwd
+expect: output contains "You don't have a password.  Choose one."
+
+== expired
+# the age field: the last change 992 weeks ago, at most 1: /bin/passwd, the field gets the new week
+-- t.in
+hans
+secret1
+secret1
+newsecr2
+newsecr2
+-- L/etc/passwd
+hans:abmizb72ph5go,/...:50:7::/usr/hans:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+step: cat /etc/passwd
+expect: output contains 'Your password has expired. Choose a new one'
+
+== not-expired
+# the week of the last change is this one; a least time above the greatest: never
+-- t.in
+hans
+secret1
+id
+-- L/etc/passwd
+hans:abmizb72ph5go,/.UD:50:7::/usr/hans:/bin/sh
+fritz:abmizb72ph5go,./..:51:7::/usr/hans:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- t2
+secret1
+id
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login
+stdin: t.in
+step: login fritz
+stdin: t2
+expect: output contains 'uid=50'
+expect: output contains 'uid=51'
+
+== subsystem
+# the shell *: chroot to the home directory and the login there (/etc/login, /bin/login), with its own passwd (and /bin/passwd, which is not there); no such root: the prompt again;
+# no login in it: exit 11
+-- t.in
+sub
+secret1
+inner
+echo in sub; echo /*
+-- L/etc/passwd
+sub:abmizb72ph5go:60:7::/sub:*
+none:abmizb72ph5go:61:7::/nosub:*
+empty:abmizb72ph5go:62:7::/empty:*
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- L/etc/motd
+motd
+-- L/sub/etc/passwd
+inner::70:7::/:/bin/sh
+-- t2
+secret1
+nobody
+x
+-- t3
+secret1
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+host: mkdir -p "$Z8K_OVERLAY/sub/bin" "$Z8K_OVERLAY/sub/etc" "$Z8K_OVERLAY/sub/dev" "$Z8K_OVERLAY/empty"; cp "$WEGA_ROOT/bin/login" "$WEGA_ROOT/bin/sh" "$Z8K_OVERLAY/sub/bin"
+step: login none
+stdin: t2
+step: login
+stdin: t.in
+step: login empty
+stdin: t3
+expect: output contains 'No Root Directory'
+expect: output contains 'Subsystem root: /sub'
+expect: output contains 'No login in /etc or /bin on root'
+expect: exit 11
+
+== alarm
+# bailout: SIGALRM at the prompt: the line down (B0, HUPCL), exit 1
+-- case
+machine: use session
+step: login
+signal: ALRM after 1
+expect: exit 1
+
+== alarm-time
+# the second argument is the time of the alarm
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:/bin/sh
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+step: login hans 1
+signal: PWR after 3
+expect: exit 1
+
+== motd-interrupt
+# an interrupt during the motd ends it (catch), the login goes on: the motd is a pipe here, the signal comes while it is read
+-- L/etc/passwd
+hans:abmizb72ph5go:50:7::/usr/hans:/bin/sh
+-- L/etc/utmp
+console\000root\000\000\000\000\000\000\000\000
+-- L/usr/adm/wtmp
+-- L/usr/hans/x
+x
+-- case
+machine: use session
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
+host: mkfifo "$Z8K_OVERLAY/etc/motd"
+step: login hans
+operator: at 'Password:' type 'secret1\n'
+signal: INT after 2

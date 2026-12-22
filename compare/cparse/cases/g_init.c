@@ -1,0 +1,13 @@
+int a = 1, b = 1 + 2 * 3 - 4 / 2 % 3, c = (1 << 4) | 3 & 6 ^ 1, d = ~5, e = -7, f = !0, g = 1 ? 2 : 3, h = 5 > 3, i = 5 >= 3, j = 1 < 2, k = 2 <= 1, l = 1 == 1, m = 1 != 1, n = 1 && 0, o = 0 || 1;
+char s1[] = "string", s2[3] = "ab", *s3 = "pointer", s4[10] = "x", s5[] = { 'a', 'b', 0 };
+int arr[] = { 1, 2, 3 }, arr2[5] = { 1, 2 }, m1[2][3] = { { 1, 2, 3 }, { 4, 5, 6 } }, m2[2][3] = { 1, 2, 3, 4 }, m3[][2] = { { 1 }, { 2 } };
+struct p { int x; char *y; long z; char w[4]; } ps = { 1, "two", 3L, "abc" }, pa[] = { { 1, "a", 2, "b" }, { 3 } }, pb[2] = { 1, "a", 2L, { 'x', 'y' }, 5 };
+struct q { struct p in; int r; } qq = { { 1, "i", 2, "j" }, 3 };
+long la = 100000, lb = 5, lc = -1L, ld = 0x12345678, le = 0177777777; unsigned ua = 65535, ub = 0xffff;
+float fa = 1.5, fb = 3; double da = 1e10, db = -2.5e-3, dc = .5, dd = 5.;
+int x, *px = &x, *py = &arr[2], *pz = arr + 1; int fn(); int (*pf)() = fn; char *cp = &s1[2], *cq = s2;
+struct p *pps = &ps, *pps2 = &pa[1]; int *pm = &ps.x;
+struct b { int b1:3; unsigned b2:5; int b3:8; } bb = { 1, 2, 3 }, bc[] = { { 1 }, { 2, 3 } };
+enum e { e1, e2 } ee = e2; int en = (int)e2;
+int oldinit 5; int sz = sizeof(int), sz2 = sizeof arr, sz3 = sizeof(struct p); int big[100] = { 1 };
+char esc[] = "\n\t\b\r\f\\\'\"\0\17\377", ch = '\n', c2 = '\'', c3 = '\0', c4 = '\101'; int two = 'ab';

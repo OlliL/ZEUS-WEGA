@@ -1,0 +1,374 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p",
+ "binary": "/etc/upkeep",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "upkeep.c",
+   "orig": "0x0042",
+   "size_orig": 532,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "while (flags) switch (flags): two flags given as two arguments (-l -d) match no case and loop for ever (a bug of the original)."
+  },
+  "list": {
+   "file": "upkeep.c",
+   "orig": "0x0256",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "close(fd) of a register variable never set (a bug: closes what the caller left in r14); qsort gets (last - ep) / sizeof(struct entry), the pointer difference divided twice: only a part of the entries is sorted."
+  },
+  "init": {
+   "file": "upkeep.c",
+   "orig": "0x02d4",
+   "size_orig": 272,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "modify": {
+   "file": "upkeep.c",
+   "orig": "0x03e4",
+   "size_orig": 334,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "`if (getline(&ans, stdin) == 0) ;`: the result is compared and not used (a cp without a jump; also change and correct).",
+   "symptoms": [
+    "S-EXPR-BIT"
+   ]
+  },
+  "cmp": {
+   "file": "upkeep.c",
+   "orig": "0x0532",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "usage": {
+   "file": "upkeep.c",
+   "orig": "0x0564",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "fatal": {
+   "file": "upkeep.c",
+   "orig": "0x05a4",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "warn": {
+   "file": "upkeep.c",
+   "orig": "0x05da",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "readc": {
+   "file": "upkeep.c",
+   "orig": "0x0616",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "`n = (int)st.st_size & 0377777L`: an odd form that gives the bytes (the int of the size, sign extended, the high word masked with 1); what was written is not known. The file is never closed.",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "diff": {
+   "file": "upkeep.c",
+   "orig": "0x06aa",
+   "size_orig": 480,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "find": {
+   "file": "upkeep.c",
+   "orig": "0x088a",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "out": {
+   "file": "upkeep.c",
+   "orig": "0x08c2",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "show": {
+   "file": "upkeep.c",
+   "orig": "0x08f6",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "mktmps": {
+   "file": "upkeep.c",
+   "orig": "0x09bc",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getline": {
+   "file": "upkeep.c",
+   "orig": "0x0a28",
+   "size_orig": 414,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "`*pp = calloc(..); if (*pp == 0)` as two statements."
+  },
+  "do_input": {
+   "file": "upkeep.c",
+   "orig": "0x0bc6",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "lookup": {
+   "file": "upkeep.c",
+   "orig": "0x0c5e",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "prefix": {
+   "file": "upkeep.c",
+   "orig": "0x0cba",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "lower": {
+   "file": "upkeep.c",
+   "orig": "0x0cfe",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "finish": {
+   "file": "upkeep.c",
+   "orig": "0x0d20",
+   "size_orig": 328,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "write(nfd, start, (last - start) * sizeof(struct entry)): the original multiplies rr2 in place (`mult rr2,#22; ld r5,r3`): OLD_D2MO of ccv0p (owner 2026-12-01; old/OLDCC.md), no source form gave it.",
+   "symptoms": []
+  },
+  "add": {
+   "file": "upkeep.c",
+   "orig": "0x0e68",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "delete": {
+   "file": "upkeep.c",
+   "orig": "0x0f1e",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "change": {
+   "file": "upkeep.c",
+   "orig": "0x0f54",
+   "size_orig": 518,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "`i = 0; for (;;) { if (feof(stdin)) { cfree(ans); return; } ... i = 0; }`: the return inside gives the place of the loop end; with `while`, `for (...)` or a break popt moves the loop head. `continue` (an unknown field) passes by the `i = 0` at the end: i stays negative and \"huh ? what's that again ?\" is printed. Until 2026-12-16 a goto into a do loop.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-POPT-MOVE"
+   ]
+  },
+  "correct": {
+   "file": "upkeep.c",
+   "orig": "0x115a",
+   "size_orig": 364,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "pentry": {
+   "file": "upkeep.c",
+   "orig": "0x12c6",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "setup": {
+   "file": "upkeep.c",
+   "orig": "0x1332",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getname": {
+   "file": "upkeep.c",
+   "orig": "0x1370",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "update": {
+   "file": "upkeep.c",
+   "orig": "0x13c6",
+   "size_orig": 696,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ask": {
+   "file": "upkeep.c",
+   "orig": "0x167e",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "onintr": {
+   "file": "upkeep.c",
+   "orig": "0x16ee",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1378,
+  "of": 1776,
+  "functions": {
+   "main": {
+    "reached": "162/168"
+   },
+   "init": {
+    "reached": "67/81"
+   },
+   "modify": {
+    "reached": "84/97"
+   },
+   "cmp": {
+    "reached": "0/22"
+   },
+   "usage": {
+    "reached": "16/17"
+   },
+   "fatal": {
+    "reached": "13/15"
+   },
+   "warn": {
+    "reached": "0/16"
+   },
+   "readc": {
+    "reached": "37/45"
+   },
+   "diff": {
+    "reached": "114/137"
+   },
+   "show": {
+    "reached": "55/62"
+   },
+   "mktmps": {
+    "reached": "33/35"
+   },
+   "getline": {
+    "reached": "72/131"
+   },
+   "do_input": {
+    "reached": "42/51"
+   },
+   "lower": {
+    "reached": "11/12"
+   },
+   "finish": {
+    "reached": "71/98"
+   },
+   "add": {
+    "reached": "47/53"
+   },
+   "change": {
+    "reached": "85/155"
+   },
+   "correct": {
+    "reached": "89/111"
+   },
+   "pentry": {
+    "reached": "26/29"
+   },
+   "setup": {
+    "reached": "18/20"
+   },
+   "update": {
+    "reached": "128/196"
+   },
+   "ask": {
+    "reached": "28/34"
+   },
+   "onintr": {
+    "reached": "0/11"
+   }
+  },
+  "reason": "onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input."
+ }
+}

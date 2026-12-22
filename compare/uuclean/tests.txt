@@ -1,0 +1,136 @@
+# The cases of the corpus of uuclean (compare/uuclean/corpus.py); the format: host/recon/casefile.py. src =
+# src/common/cmd/uucp/uuclean.c.
+
+== old
+# src main: the clock long after the ctime: the files with a prefix go, the others stay
+-- C.sysA1234
+x
+-- D.sysB5678
+y
+-- LOGFILE
+z
+-- case
+machine: time 2000000000
+step: uuclean -d. -pC. -pD.
+
+== young
+# src main: the clock before the ctime: nothing goes
+-- C.sysA1234
+x
+-- D.sysB5678
+y
+-- case
+machine: time 600000000
+step: uuclean -d. -pC. -pD.
+
+== no-prefix
+# src chkpre: without -p no name has a prefix
+-- C.sysA1234
+x
+-- case
+machine: time 2000000000
+step: uuclean -d.
+
+== hours-overflow
+# src main: -n (hours) through atoi into a 16-bit int: 100000 becomes -31072, a negative age, every file with a prefix goes
+-- C.sysA1234
+x
+-- case
+machine: time 2000000000
+step: uuclean -d. -pC. -n100000
+
+== dir
+# src main: a directory with a prefix stays
+-- C.dir/f
+x
+-- C.file
+y
+-- case
+machine: time 2000000000
+step: uuclean -d. -pC.
+
+== debug
+# src main: -x, the DEBUG lines
+-- C.sysA1234
+x
+-- case
+machine: time 2000000000
+step: uuclean -x5 -d. -pC.
+
+== unknown-flag
+# src main: an unknown flag is printed and skipped
+-- C.sysA1234
+x
+-- case
+machine: time 2000000000
+step: uuclean -z -d. -pC.
+
+== no-dir
+# src main: a spool directory that does not open
+-- case
+step: uuclean -dnodir -pC.
+
+== many-prefixes
+# src stpre: at most 8 prefixes (MAXPRE - 2) are kept
+-- a1
+-- b1
+-- c1
+-- d1
+-- e1
+-- f1
+-- g1
+-- h1
+-- i1
+-- j1
+-- case
+machine: time 2000000000
+step: uuclean -d. -pa -pb -pc -pd -pe -pf -pg -ph -pi -pj
+
+== mail
+# src main, sdmail.c: -m: a mail to the owner of each file; an owner without an entry in /etc/passwd gets none
+-- C.a
+x
+-- C.b
+y
+-- case
+machine: time 2000000000
+machine: user 10 1
+machine: pids
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/mail"
+step: uuclean -m -d. -pC.
+step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+
+# no case for files of uucp (uid 2): sdmail compares the owner with pw_uid of a NULL pointer, 2 by chance, and takes the name from there
+# (KNOWLEDGE.md): undefined, the shipped build reads other bytes
+
+== mail-nobody
+-- C.a
+x
+-- case
+machine: time 2000000000
+machine: user 77 0
+step: uuclean -m -d. -pC.
+
+== no-stat
+# src main: files that cannot be looked at: the directory can be read, but not be entered (chdir is not checked)
+-- L/usr/spool/x/C.a
+x
+-- case
+machine: time 2000000000
+machine: user 100 10
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; chmod 644 "$Z8K_OVERLAY/usr/spool/x"
+step: uuclean -x5 -d/usr/spool/x -pC.
+host: chmod 755 "$Z8K_OVERLAY/usr/spool/x"
+
+== options
+# src main: -x without a number, -n0, a whole name as the prefix, an empty -p (every name)
+-- C.a
+x
+-- D.a
+x
+-- D.b
+x
+-- case
+machine: time 2000000000
+step: uuclean -x -d. -n0 -pD.a
+step: uuclean -d. -p

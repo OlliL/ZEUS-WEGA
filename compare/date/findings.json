@@ -1,0 +1,104 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
+ "binary": "/bin/date",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "date.c",
+   "orig": "0x0042",
+   "size_orig": 1096,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "rewritten by WEGA (from the code): -u (GMT, gmtime), the usage message, tzset and ftime first (the zone from timeb), asctime, printf for the output and the messages, close of wtmp, *--aptr in the bad format message. register char *tzn declared in front of tb (2026-11-24): under OLD_D1 of v1 a register variable has a frame place at its declaration, the free word in front of tb (tb at 0xc) of the original.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-FRAME-ORDER",
+    "S-COMP-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rewritten: -u, ftime, gmtime/localtime, printf"
+    }
+   ]
+  },
+  "gtime": {
+   "file": "date.c",
+   "orig": "0x048a",
+   "size_orig": 338,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "as System III without the tzset (main calls it).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without tzset"
+    }
+   ]
+  },
+  "gpair": {
+   "file": "date.c",
+   "orig": "0x05dc",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x048a"
+   ]
+  },
+  "itoa": {
+   "file": "date.c",
+   "orig": "0x0634",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  }
+ },
+ "note": "long ntime: a 4-byte common of the original between cbp and uflag (bss), unused; its name is a guess. dmsize is static in date.c (ctime 0_1 of libc-v6 has its own). z8k-emu has no ftime (system call 35, \"unimplemented\"): the corpus runs without the zone of timeb.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 483,
+  "of": 528,
+  "functions": {
+   "main": {
+    "reached": "316/345"
+   },
+   "gtime": {
+    "reached": "89/105"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

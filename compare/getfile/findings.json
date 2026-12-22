@@ -1,0 +1,94 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/bin/getfile",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 16,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "f0010": {
+   "file": "crt0.s",
+   "orig": "0x0010",
+   "size_orig": 8,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "f0018": {
+   "file": "crt0.s",
+   "orig": "0x0018",
+   "size_orig": 42,
+   "status": "crt0",
+   "kind": "candidate",
+   "callers": []
+  },
+  "main": {
+   "file": "getfile.c",
+   "orig": "0x0042",
+   "size_orig": 1128,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "getfile.c 1.7 of ZEUS 3.21 (tmp/zeus321_root/usr/src, Zilog 11/19/84) set back to 1.6: the version line; the scanf of the 1.6 quirk passes c, not &c (twice).",
+   "symptoms": [
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "scanf gets the value of c, not its address (corrected by Zilog in 3.21)"
+    }
+   ]
+  },
+  "time_out": {
+   "file": "getfile.c",
+   "orig": "0x04aa",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": []
+  },
+  "look_for_etx": {
+   "file": "getfile.c",
+   "orig": "0x04bc",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ]
+  },
+  "aread": {
+   "file": "getfile.c",
+   "orig": "0x04d8",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x04bc"
+   ]
+  }
+ },
+ "note": "The source is getfile.c 1.7 of ZEUS (src/common/cmd/remote/getfile.c), set back to WEGA 1.6; byte-identical with ccvm. The corpus has only cases that end.",
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 344,
+  "of": 345,
+  "functions": {
+   "look_for_etx": {
+    "reached": "9/10"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

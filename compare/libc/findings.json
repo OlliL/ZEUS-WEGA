@@ -1,0 +1,355 @@
+{
+ "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
+ "compiler": "ccvl, sccvl",
+ "binary": "libc",
+ "functions": {
+  "abs": {
+   "file": "common/gen/abs.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "an if in place of ?:"
+    }
+   ]
+  },
+  "gmtime": {
+   "file": "common/gen/ctime.c",
+   "status": "exact"
+  },
+  "asctime": {
+   "file": "common/gen/ctime.c",
+   "status": "exact"
+  },
+  "tzset": {
+   "file": "common/gen/ctime.c",
+   "status": "exact"
+  },
+  "execvp": {
+   "file": "common/gen/execvp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the shell of a script (whichshell)"
+    }
+   ]
+  },
+  "execat": {
+   "file": "common/gen/execvp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a path that starts with - is none"
+    }
+   ]
+  },
+  "whichshell": {
+   "file": "common/gen/execvp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "getgrent": {
+   "file": "common/gen/getgrent.c",
+   "status": "exact"
+  },
+  "ltol3": {
+   "file": "common/gen/l3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another loop, by registers"
+    }
+   ]
+  },
+  "l3tol": {
+   "file": "common/gen/l3.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "another loop, by registers"
+    }
+   ]
+  },
+  "mktemp": {
+   "file": "common/gen/mktemp.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the X is not put back"
+    }
+   ]
+  },
+  "nlist": {
+   "file": "common/gen/nlist.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "s.out, long names, more symbols at a time"
+    }
+   ]
+  },
+  "readby": {
+   "file": "common/gen/nlist.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "perror": {
+   "file": "common/gen/perror.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the messages of a device (deverr)"
+    }
+   ]
+  },
+  "qs1": {
+   "file": "common/gen/qsort.c",
+   "status": "exact"
+  },
+  "_doscan": {
+   "file": "common/stdio/doscan.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments from the registers and the stack"
+    }
+   ]
+  },
+  "_innum": {
+   "file": "common/stdio/doscan.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "without floating point (doscan calls the conversion elsewhere)"
+    }
+   ]
+  },
+  "_instr": {
+   "file": "common/stdio/doscan.c",
+   "status": "exact"
+  },
+  "_getccl": {
+   "file": "common/stdio/doscan.c",
+   "status": "exact"
+  },
+  "_endopen": {
+   "file": "common/stdio/endopen.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rw and r+ are the same"
+    }
+   ]
+  },
+  "fdopen": {
+   "file": "common/stdio/fdopen.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "rw as r+"
+    }
+   ]
+  },
+  "fclose": {
+   "file": "common/stdio/flsbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "returns at once"
+    }
+   ]
+  },
+  "getpass": {
+   "file": "common/stdio/getpass.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "TCSETAW in place of TCSETA"
+    }
+   ]
+  },
+  "getw": {
+   "file": "common/stdio/getw.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the order of the bytes of the Z8000"
+    }
+   ]
+  },
+  "popen": {
+   "file": "common/stdio/popen.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a cast of the last argument"
+    }
+   ]
+  },
+  "putchar": {
+   "file": "common/stdio/putchar.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "returns nothing"
+    }
+   ]
+  },
+  "putw": {
+   "file": "common/stdio/putw.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the order of the bytes of the Z8000"
+    }
+   ]
+  },
+  "sscanf": {
+   "file": "common/stdio/scanf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "(scanf.c)": {
+   "file": "common/stdio/scanf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "scanf": {
+   "file": "common/stdio/scanf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "fscanf": {
+   "file": "common/stdio/scanf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the arguments in registers"
+    }
+   ]
+  },
+  "_filbuf": {
+   "file": "common/stdio/filbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: a cast"
+    }
+   ]
+  },
+  "_flsbuf": {
+   "file": "common/stdio/flsbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: casts"
+    }
+   ]
+  },
+  "fflush": {
+   "file": "common/stdio/flsbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: casts"
+    }
+   ]
+  },
+  "fseek": {
+   "file": "common/stdio/fseek.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: casts"
+    }
+   ]
+  },
+  "ftell": {
+   "file": "common/stdio/ftell.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: a cast"
+    }
+   ]
+  },
+  "rewind": {
+   "file": "common/stdio/rew.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: a cast"
+    }
+   ]
+  },
+  "setbuf": {
+   "file": "common/stdio/setbuf.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: a cast"
+    }
+   ]
+  },
+  "ungetc": {
+   "file": "common/stdio/ungetc.c",
+   "status": "exact",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "_ptr is unsigned char * in the stdio.h of WEGA: casts"
+    }
+   ]
+  }
+ }
+}

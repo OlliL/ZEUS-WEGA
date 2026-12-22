@@ -1,0 +1,395 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "scc (ps.c), sccvk (kva.c, kpa.c)",
+ "binary": "/bin/ps",
+ "functions": {
+  "start": {
+   "file": "crt0",
+   "orig": "0x0018",
+   "size_orig": 62,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": []
+  },
+  "main": {
+   "file": "ps.c",
+   "orig": "0x0056",
+   "size_orig": 1632,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "From Plexus ps.c: -k kcore (memf = coref = optarg) new, the cases s and c gone from the switch (s: and c: stay in the getopt string), Nproc (sizeof int) read before swplo.",
+   "symptoms": [
+    "S-SWITCH"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-k, the help"
+    }
+   ]
+  },
+  "getdev": {
+   "file": "ps.c",
+   "orig": "0x06b6",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "getarg": {
+   "file": "ps.c",
+   "orig": "0x07d0",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "gettty": {
+   "file": "ps.c",
+   "orig": "0x0838",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "round": {
+   "file": "ps.c",
+   "orig": "0x08b2",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "Plexus round() (there under #ifdef pdp11)."
+  },
+  "prcom": {
+   "file": "ps.c",
+   "orig": "0x08da",
+   "size_orig": 2236,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "odd forms: ctob((long)(char *)USIZE): the pointer cast keeps 10L<<8 from being folded (old/OLDCC.md, v1, folding); the pointer to the arguments as (long)argp & 0xffff (the offset), read from the last word of the user stack, its segment word with the bytes swapped (SWAP, a union); -k: a user block of a swapped process is zeroed, not read. The register variables ip, cp, cp1 only (tp, ttyp, str: autos).",
+   "symptoms": [
+    "S-EXPR-FOLD",
+    "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the segments of the Z8001 (mmu); the arguments from the stack"
+    },
+    {
+     "base": "ctob(USIZE)",
+     "ours": "ctob((long)(char *)USIZE)",
+     "verdict": "suspect",
+     "bytes": "the constant computed at run time",
+     "group": "G-CONST-FOLD"
+    }
+   ]
+  },
+  "getbyte": {
+   "file": "ps.c",
+   "orig": "0x1196",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a long offset and a buffer"
+    }
+   ]
+  },
+  "getword": {
+   "file": "ps.c",
+   "orig": "0x11aa",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a long offset and a buffer"
+    }
+   ]
+  },
+  "access": {
+   "file": "ps.c",
+   "orig": "0x11be",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "odd: two unused locals (int *word = 0 of Plexus, and a char * whose name is guessed: wp); returns 1 instead of the word read.",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-ODD-FORM"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "a long offset and a buffer"
+    },
+    {
+     "base": "(no such local)",
+     "ours": "a char * that is not used",
+     "verdict": "suspect",
+     "bytes": "one word more in the frame",
+     "group": "G-REG-SLOT"
+    }
+   ]
+  },
+  "within": {
+   "file": "ps.c",
+   "orig": "0x125e",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "bug kept: the bounds are declared pos (unsigned) but the callers pass longs (map b1/e1): the callee takes the low word of the lower bound and its high word as the upper bound.",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-QUIRK"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "long in place of pos"
+    }
+   ]
+  },
+  "done": {
+   "file": "ps.c",
+   "orig": "0x127e",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "search": {
+   "file": "ps.c",
+   "orig": "0x1290",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "uopt": {
+   "file": "ps.c",
+   "orig": "0x12ca",
+   "size_orig": 470,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the function of the library is getpwnam"
+    }
+   ]
+  },
+  "getunam": {
+   "file": "ps.c",
+   "orig": "0x14a0",
+   "size_orig": 232,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "ufind": {
+   "file": "ps.c",
+   "orig": "0x1588",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "l_lseek": {
+   "file": "ps.c",
+   "orig": "0x15ce",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "-k: return after a good kvseek, the error falls into the lseek part (no else).",
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "-k"
+    }
+   ]
+  },
+  "r_read": {
+   "file": "ps.c",
+   "orig": "0x1636",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "k_lseek": {
+   "file": "ps.c",
+   "orig": "0x1668",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "not in the base"
+    }
+   ]
+  },
+  "prtim": {
+   "file": "ps.c",
+   "orig": "0x169c",
+   "size_orig": 258,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "przom": {
+   "file": "ps.c",
+   "orig": "0x179e",
+   "size_orig": 398,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the state letters through a local char *stat = \"OSWRIZT\" declared last.",
+   "symptoms": [
+    "S-FRAME-ORDER"
+   ],
+   "deviations": [
+    {
+     "verdict": "wega",
+     "reason": "the letters through a pointer"
+    }
+   ]
+  },
+  "nothing": {
+   "file": "ps.c",
+   "orig": "0x192c",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "dead code, name guessed: an empty function behind przom (a ret)."
+  },
+  "getmmu": {
+   "file": "kva.c",
+   "orig": "0x192e",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "kva.c by sccvk (the compiler of the kernel objects): its MMU table is read once (mmuok).",
+   "symptoms": [
+    "S-COMP-VERSION"
+   ]
+  },
+  "kvtop": {
+   "file": "kva.c",
+   "orig": "0x198c",
+   "size_orig": 224,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "register order seg, attr, off, base (sccvk gives seg r1).; the limit test differs from the MMU (U8010 data sheet 3.1.2, 5.4: offsets 0 .. 256 N + 255, with DIRW 256 N .. 65535): kvtop takes off > (N + 1) << 8 as outside (the offset (N + 1) << 8 passes) and, with DIRW, off < (256 - N) << 8; the emulator's /dev/kmem follows the MMU (host/z8k-emu/drv_mm.c), so a dump and the live kernel can differ at a limit (2026-11-29)",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "kvseek": {
+   "file": "kva.c",
+   "orig": "0x1a6c",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "bug kept: tests getmmu() == -1, but getmmu returns 0 on an error: an unreadable table is not reported here (kvtop then answers -1 for every address, mmuok being 0).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "kptop": {
+   "file": "kpa.c",
+   "orig": "0x1ac0",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": []
+  },
+  "kpseek": {
+   "file": "kpa.c",
+   "orig": "0x1ad2",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "return(lseek(fd, kptop(addr), 0)): the nested call leaves its temporary in the frame.",
+   "symptoms": [
+    "S-FRAME-TEMP"
+   ]
+  }
+ },
+ "coverage": {
+  "measured": "2026-12-21",
+  "reached": 1468,
+  "of": 1669,
+  "functions": {
+   "main": {
+    "reached": "346/367"
+   },
+   "getdev": {
+    "reached": "58/68"
+   },
+   "gettty": {
+    "reached": "34/35"
+   },
+   "prcom": {
+    "reached": "421/508"
+   },
+   "getbyte": {
+    "reached": "0/7"
+   },
+   "access": {
+    "reached": "23/45"
+   },
+   "within": {
+    "reached": "12/14"
+   },
+   "done": {
+    "reached": "4/6"
+   },
+   "uopt": {
+    "reached": "106/118"
+   },
+   "getunam": {
+    "reached": "55/60"
+   },
+   "l_lseek": {
+    "reached": "21/26"
+   },
+   "k_lseek": {
+    "reached": "9/14"
+   },
+   "przom": {
+    "reached": "86/91"
+   },
+   "nothing": {
+    "reached": "0/1"
+   },
+   "kvtop": {
+    "reached": "52/66"
+   },
+   "kvseek": {
+    "reached": "21/23"
+   }
+  },
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+ }
+}

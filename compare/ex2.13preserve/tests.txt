@@ -1,0 +1,269 @@
+# The cases of the corpus of ex2.13preserve (compare/ex2.13preserve/corpus.py); the format: host/recon/casefile.py.
+# src = src/common/cmd/ex/expreserve.c: with one argument or more only the super user may run it (it preserves all of /tmp);
+# without an argument it preserves the buffer on its standard input.
+
+== not-super-user
+# src: an argument and not the super user: "NOT super user", exit(1)
+-- case
+machine: user 100 1
+step: /usr/lib/ex2.13preserve -a
+expect: exit 1
+expect: output contains "NOT super user"
+
+== stdin-empty
+# src: no argument: the header of the buffer from the standard input; an empty input
+-- case
+machine: user 100 1
+step: /usr/lib/ex2.13preserve
+stdin: t.in
+
+== stdin-garbage
+# src: no argument: a header that is no editor buffer
+hello this is not an editor temporary file at all
+-- case
+machine: user 100 1
+step: /usr/lib/ex2.13preserve
+stdin: t.in
+
+== root-tmp
+# src: as root with an argument: every Ex* file of /tmp; one that is no buffer (a format error), one name too long
+-- case
+machine: user 0 0
+host: printf 'garbage' > $Z8K_TMPDIR/Exa12345 && printf 'x' > $Z8K_TMPDIR/Exabcdefghij
+step: /usr/lib/ex2.13preserve -a
+
+== stdin
+# a buffer of the user on the standard input: the copy in /usr/preserve belongs to him, the mail; "your phone was hung up"
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- case
+machine: pids
+machine: user 50 7
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'/usr/hans/file',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" buf
+step: sh -c "/usr/lib/ex2.13preserve <> buf"
+step: sh -c 'ls -l /usr/preserve | cut -c1-33'
+step: sh -c 'for i in /usr/spool/mail/*; do echo == $i; cat $i; done; ls /usr/preserve /tmp'
+expect: output contains 'of your file "/usr/hans/file"'
+expect: output contains 'your phone was hung up'
+
+== stdin-no-name
+# a buffer without a name: LOST is put into the header (the input is open for writing too)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- case
+machine: pids
+machine: user 50 7
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" buf
+step: sh -c "/usr/lib/ex2.13preserve <> buf"
+step: sh -c 'for i in /usr/spool/mail/*; do echo == $i; cat $i; done; ls /usr/preserve /tmp'
+expect: output contains 'it has been named "LOST"'
+
+== stdin-unknown-user
+# the user has no entry in passwd: no mail
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- case
+machine: pids
+machine: user 77 7
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,77,3,b'f',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" buf
+step: /usr/lib/ex2.13preserve
+stdin: buf
+step: ls /usr/preserve
+
+== format
+# headers that are no buffer: the first blocks, lines below 0, another user
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- case
+machine: pids
+machine: user 50 7
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'f',*([1,3]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" buf
+step: /usr/lib/ex2.13preserve
+stdin: buf
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'f',*([2,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" buf
+step: /usr/lib/ex2.13preserve
+stdin: buf
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,-1,b'f',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" buf
+step: /usr/lib/ex2.13preserve
+stdin: buf
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,51,3,b'f',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" buf
+step: /usr/lib/ex2.13preserve
+stdin: buf
+expect: output contains 'Buffer format error'
+expect: exit 1
+
+== tmp
+# root, an argument: every buffer of /tmp, each with a name of its own; the user of each gets a mail: "the system went down"; a directory
+# Ex..., other names, a buffer of no format stay
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- case
+machine: pids
+machine: user 0 0
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'one',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" /tmp/Ex00001
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,0,3,b'two',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of b '*10)" /tmp/Ex00002
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of c '*10)" /tmp/Ex00003
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'x',*([0,0]+[0]*123)).ljust(512,bytes(1))+b'text of d '*10)" /tmp/Ex00004
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'y',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of e '*10)" /tmp/Rx00005
+host: mkdir "$Z8K_TMPDIR/Ex00006"; echo x > "$Z8K_TMPDIR/Ey"
+step: /usr/lib/ex2.13preserve -
+step: sh -c 'for i in /usr/spool/mail/*; do echo == $i; cat $i; done; ls /usr/preserve /tmp'
+expect: output contains 'the system went down'
+
+== names
+# mknext: the names that are there are passed over: aab ... ; from z on the letter before
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/preserve/Exaaa00100
+x
+-- L/usr/preserve/Exaab00100
+x
+-- L/usr/preserve/Exaac00100
+x
+-- L/usr/preserve/Exaad00100
+x
+-- L/usr/preserve/Exaae00100
+x
+-- L/usr/preserve/Exaaf00100
+x
+-- L/usr/preserve/Exaag00100
+x
+-- L/usr/preserve/Exaah00100
+x
+-- L/usr/preserve/Exaai00100
+x
+-- L/usr/preserve/Exaaj00100
+x
+-- L/usr/preserve/Exaak00100
+x
+-- L/usr/preserve/Exaal00100
+x
+-- L/usr/preserve/Exaam00100
+x
+-- L/usr/preserve/Exaan00100
+x
+-- L/usr/preserve/Exaao00100
+x
+-- L/usr/preserve/Exaap00100
+x
+-- L/usr/preserve/Exaaq00100
+x
+-- L/usr/preserve/Exaar00100
+x
+-- L/usr/preserve/Exaas00100
+x
+-- L/usr/preserve/Exaat00100
+x
+-- L/usr/preserve/Exaau00100
+x
+-- L/usr/preserve/Exaav00100
+x
+-- L/usr/preserve/Exaaw00100
+x
+-- L/usr/preserve/Exaax00100
+x
+-- L/usr/preserve/Exaay00100
+x
+-- L/usr/preserve/Exaaz00100
+x
+-- L/usr/preserve/Exaba00100
+x
+-- case
+machine: pids
+machine: user 50 7
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'f',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*10)" buf
+step: /usr/lib/ex2.13preserve
+stdin: buf
+step: ls /usr/preserve
+
+== create-fails
+# no i-node left: the message of creat, exit 1; no room: the copy is removed; with an argument nothing is said
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- case
+machine: pids
+machine: user 0 0
+machine: space /usr/preserve 99 0
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,0,3,b'f',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*210)" buf
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'g',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of b '*10)" /tmp/Ex00001
+step: /usr/lib/ex2.13preserve
+stdin: buf
+step: /usr/lib/ex2.13preserve -
+step: ls /usr/preserve /tmp
+
+== no-room
+# the copy does not fit: it is removed
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- case
+machine: pids
+machine: user 0 0
+machine: space /usr/preserve 2 9
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,0,3,b'f',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*210)" buf
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'g',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of b '*210)" /tmp/Ex00001
+step: /usr/lib/ex2.13preserve
+stdin: buf
+step: /usr/lib/ex2.13preserve -
+step: ls /usr/preserve /tmp
+
+== read-error
+# a block of the buffer cannot be read: the message only with an argument
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- case
+machine: pids
+machine: user 0 0
+machine: bad buf 2
+machine: bad /tmp/Ex00001 2
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,0,3,b'f',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of a '*210)" buf
+host: python3 -c "import struct,sys,os; n=os.environ['Z8K_TMPDIR']+sys.argv[1][4:] if sys.argv[1][0]=='/' else sys.argv[1]; open(n,'wb').write(struct.pack('>LHh128s125h',599990000,50,3,b'g',*([1,2]+[0]*123)).ljust(512,bytes(1))+b'text of b '*210)" /tmp/Ex00001
+step: /usr/lib/ex2.13preserve
+stdin: buf
+step: /usr/lib/ex2.13preserve -
+step: ls /usr/preserve /tmp
+
+== ex
+# the editor: :preserve calls it, the copy comes back with ex -r
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- a
+line one
+line two
+-- k1
+1,$p
+w b
+q
+-- case
+machine: pids
+machine: console tty
+machine: user 50 7
+env: TERM=P8
+env: HOME=/
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/usr/preserve" "$Z8K_OVERLAY/usr/spool/mail"; chmod 777 "$Z8K_TMPDIR"
+step: ex a
+operator: type '$a\nadded\n.\npreserve\n'
+operator: at 'reserved' type 'q!\n'
+step: sh -c 'for i in /usr/spool/mail/*; do echo == $i; cat $i; done; ls /usr/preserve /tmp'
+step: ex -r a
+stdin: k1
+step: cat b
+expect: output contains 'added'

@@ -1,0 +1,746 @@
+# The cases of the corpus of unget (compare/unget/corpus.py); the format: host/recon/casefile.py. The SCCS file s.a (versions
+# 1.1 "one two" and, where a case makes it, 1.2 "one TWO three") is made in the case by admin, get -e and delta of the
+# tree (the command under test is the candidate there). Where an expectation comes from: man = /usr/man/man1, src =
+# src/common/cmd/sccs/src/unget.c (sact) and lib/. The messages go to stderr; the exit status is compared.
+
+== unget
+# man: undoes get -e
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/unget s.a
+host: ls
+expect: output contains 's.a'
+
+== rsid
+# man: -r the SID of the new delta
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/unget -r1.3 s.a
+expect: output contains '1.3'
+
+== keep
+# man: -n keeps the g-file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/unget -n s.a
+host: ls
+expect: output contains 'a'
+
+== silent
+# man: -s no SID
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/unget -s s.a
+expect: output is ''
+
+== sact
+# man: sact lists the edits
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/sact s.a
+expect: output contains '1.2 1.3 wega'
+
+== sact-none
+# man: sact of a file not edited
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/sact s.a
+
+== not-in-pfile
+# src: -r not in the p-file
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/get -e s.a
+host: printf 'one\nTWO\nthree\n' > a
+step: /usr/bin/delta -y"second" s.a
+step: /usr/bin/get -e s.a
+step: /usr/bin/unget -r1.7 s.a
+expect: output contains '(un3)'
+
+== no-file
+# src: no file
+-- a
+one
+two
+-- case
+step: /usr/bin/unget
+expect: output contains '(cm3)'
+
+== unknown
+# src: an unknown key letter
+-- a
+one
+two
+-- case
+step: /usr/bin/unget -z s.a
+expect: output contains '(cm1)'
+
+== several
+# src edpfile: several edits: -r is wanted; one is taken, the others stay; nobody else's
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- p.h
+1.1 1.2 wega 83/01/01 00:00:00
+1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+1.1 1.1.1.1 joe 83/01/01 00:00:00
+-- h
+x
+-- s.j
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- p.j
+1.1 1.2 joe 83/01/01 00:00:00
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/unget s.h'
+/usr/bin/unget s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget -r s.h'
+/usr/bin/unget -r s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget -r1.2 -n s.h'
+/usr/bin/unget -r1.2 -n s.h 2>&1
+echo "= $?"
+echo '$ cat p.h'
+cat p.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget -r1.2 s.h'
+/usr/bin/unget -r1.2 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget -r1.1.1.1 s.h'
+/usr/bin/unget -r1.1.1.1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/sact s.h s.j'
+/usr/bin/sact s.h s.j 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget s.h'
+/usr/bin/unget s.h 2>&1
+echo "= $?"
+echo '$ cat p.h'
+cat p.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget s.j'
+/usr/bin/unget s.j 2>&1
+echo "= $?"
+echo '$ /usr/bin/sact -s s.h'
+/usr/bin/sact -s s.h 2>&1
+echo "= $?"
+echo '$ echo s.h | /usr/bin/sact -'
+echo s.h | /usr/bin/sact -
+echo "= $?"
+ls
+exit 0
+-- case
+machine: pids
+step: sh s
+
+== errors
+# src: options, several files, no p-file, the lock, a bad p-file
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- d/s.a
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- d/s.b
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- p.b
+bad
+-- s.b
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- s.z
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- p.z
+1.1 1.2 wega 83/01/01 00:00:00
+1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+1.1 1.1.1.1 joe 83/01/01 00:00:00
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/unget -n1 s.h'
+/usr/bin/unget -n1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget -n -n s.h'
+/usr/bin/unget -n -n s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget -s1 s.h'
+/usr/bin/unget -s1 s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget -rx s.h'
+/usr/bin/unget -rx s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget -r1.1.1. s.h'
+/usr/bin/unget -r1.1.1. s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget s.h'
+/usr/bin/unget s.h 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget d'
+/usr/bin/unget d 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget nofile'
+/usr/bin/unget nofile 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget x'
+/usr/bin/unget x 2>&1
+echo "= $?"
+echo '$ /usr/bin/unget s.b'
+/usr/bin/unget s.b 2>&1
+echo "= $?"
+echo 1 > z.z
+echo '$ /usr/bin/unget -r1.2 s.z'
+/usr/bin/unget -r1.2 s.z 2>&1
+echo "= $?"
+rm -f z.z
+echo '$ /usr/bin/unget -r1.2 s.z'
+/usr/bin/unget -r1.2 s.z 2>&1
+echo "= $?"
+echo '$ cat p.z'
+cat p.z 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: pids
+machine: pace 50
+step: sh s
+
+== read-only
+# src: no q-file can be made
+-- s.h
+\001h36820
+\001s 00001/00000/00003
+\001d D 2.2 83/06/07 08:09:10 wega 6 5
+\001x 3
+\001g 2
+\001m mr6
+\001c sixth
+\001c second line
+\001e
+\001s 00001/00000/00003
+\001d D 2.1 83/05/06 10:11:12 joe 5 2
+\001i 3
+\001m mr5
+\001m mr5b
+\001c fifth
+\001e
+\001s 00001/00000/00003
+\001d R 1.3 83/03/15 00:00:00 wega 4 2
+\001c removed
+\001e
+\001s 00001/00000/00003
+\001d D 1.1.1.1 83/03/01 12:00:00 joe 3 1
+\001c comment
+\001e
+\001s 00001/00000/00003
+\001d D 1.2 83/02/01 01:02:03 wega 2 1
+\001m mr2
+\001c comment
+\001e
+\001s 00005/00000/00000
+\001d D 1.1 83/01/01 00:00:00 wega 1 0
+\001c date and time created 83/01/01 00:00:00 by wega
+\001e
+\001u
+\001U
+\001t
+about it
+\001T
+\001I 1
+one
+\001I 3
+branch line
+\001E 3
+\001D 2
+two
+\001E 2
+\001I 2
+TWO
+\001I 5
+five
+\001E 5
+\001E 2
+%M% %I% line
+\001D 6
+last
+\001E 6
+\001I 6
+six
+\001E 6
+\001E 1
+-- p.h
+1.1 1.2 wega 83/01/01 00:00:00
+1.2 1.3 wega 83/01/01 00:00:00 -i1.1 -x1.2
+1.1 1.1.1.1 joe 83/01/01 00:00:00
+-- s
+PATH=/bin:/usr/bin; export PATH
+echo '$ /usr/bin/unget -r1.2 s.h'
+/usr/bin/unget -r1.2 s.h 2>&1
+echo "= $?"
+exit 0
+-- case
+machine: user 10 1
+machine: pids
+machine: pace 50
+host: chmod 555 .
+step: sh s
+host: chmod 755 .
