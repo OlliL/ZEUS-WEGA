@@ -18,3 +18,16 @@ if [ `expr $s % 2` = 1 ]
 then
 	dd if=$h bs=1 skip=$n count=1 >> $out 2>/dev/null
 fi
+# the sizes in the table are ZEUS 3.21's: a member of another size (ctime.o of the WEGA build) makes every member behind it
+# unreadable; then ar makes the archive (../shipar.sh, as in make shipped; from the build directory)
+l=
+k=0
+for f in `ar t $out`
+do
+	l=$f
+	k=`expr $k + 1`
+done
+if [ "$k $l" != "$# Library.SC" ]
+then
+	sh ../../../shipar.sh $out $h $*
+fi
