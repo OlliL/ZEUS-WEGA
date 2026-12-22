@@ -3695,3 +3695,10 @@ byte-identical (scratch and tree).
   .bss but kept all data in segment 1; ZEUS's `scc -S` showed `.psec modul_b` in front of each `.bss` (the initialised data
   after it then lie in that section too); d12bss writes it under SEG as code1.c does. crypt of slibc.a byte-identical with sccvz;
   the assembler is not the cause (ZEUS's cas gives the same object from our .s).
+
+## 2026-12-22: the binary src/common/cmd/yacc/sldp removed
+
+A linker of 52752 bytes (the strings of sld 10/27/83, the symbol `_sldpseg`) that no Makefile and no document named: by its
+name, its symbol and its commit a trial build of sld with `OLD_SLDP`, committed by mistake with 980154b7 (2026-12-09, yacc
+exact; on the branch wega31). The switch went into sldo (`old/sld/Makefile`), which links yacc. Deleted by commit 134432b5; the
+file is in the history before it.
