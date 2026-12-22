@@ -332,13 +332,14 @@ int szty(TWORD t)
 int
 argsize(NODE *p)
 {
-	int t, u;
+	int t;
 
 	if (p->in.op == STARG)
 		return (unsigned)p->stn.stsize >> 1;
 	if (p->in.op == NAME && (p->in.type == STRTY || p->in.type == UNIONTY))
 		return p->in.sname->ssize / SZINT;
-	return t = u = szty(p->in.type == FLOAT ? DOUBLE : p->in.type);
+	t = p->in.type == FLOAT ? szty(DOUBLE) : szty(p->in.type);
+	return t;
 }
 # else
 int argsize(NODE *p)

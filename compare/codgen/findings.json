@@ -3,19 +3,11 @@
  "compiler": "ccvz",
  "binary": "/lib/codgen (ZEUS 3.21)",
  "comparison": "fnc.py (host/recon/fnc.py) masked per function; cmp of the build (checkall)",
- "measured_at": "increment 210, 2026-12-22: function table of ZEUS (start match), status open",
+ "measured_at": "increment 210, 2026-12-22: cmp equal with ZEUS_ROOT/lib/codgen",
  "functions": {
-  "tart": {
-   "file": "?",
-   "status": "open",
-   "note": "",
-   "symptoms": [],
-   "orig": "0x0000",
-   "size_orig": 42
-  },
   "p2compile": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x078a",
@@ -23,7 +15,7 @@
   },
   "delay": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x086e",
@@ -31,7 +23,7 @@
   },
   "codgen": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x0ae0",
@@ -39,7 +31,7 @@
   },
   "prcook": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x0b2a",
@@ -47,7 +39,7 @@
   },
   "order": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x0bdc",
@@ -55,7 +47,7 @@
   },
   "store": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x10d2",
@@ -63,7 +55,7 @@
   },
   "constore": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x1228",
@@ -71,7 +63,7 @@
   },
   "markcall": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x1264",
@@ -79,7 +71,7 @@
   },
   "stoarg": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x12c6",
@@ -87,7 +79,7 @@
   },
   "cbranch": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x1314",
@@ -95,7 +87,7 @@
   },
   "rcount": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x161c",
@@ -103,7 +95,7 @@
   },
   "ffld": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x1632",
@@ -111,7 +103,7 @@
   },
   "oreg2": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x17c8",
@@ -119,7 +111,7 @@
   },
   "canon": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x18e0",
@@ -127,7 +119,7 @@
   },
   "argprep": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x191a",
@@ -135,7 +127,7 @@
   },
   "rddata": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "`n -= 0x200` (not `n = n - 0x200`); the flag ok of WEGA is gone",
    "symptoms": [],
    "orig": "0x1a08",
@@ -143,7 +135,7 @@
   },
   "rdsym": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the global ascii table counts in the overflow test; offsets 0 for the local section",
    "symptoms": [],
    "orig": "0x1ac8",
@@ -151,7 +143,7 @@
   },
   "readsyms": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the offset of the member indices (off) for STNAME, UNAME, ENAME; `if (n <= 0) return;` (not `if (n > 0) {...}`): the label behind the return makes codgen load the parameter again from the frame",
    "symptoms": [
     "S-REG-RELOAD"
@@ -161,7 +153,7 @@
   },
   "readtab": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "early return as readsyms",
    "symptoms": [
     "S-REG-RELOAD"
@@ -171,7 +163,7 @@
   },
   "readnums": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the numbers go to numtab[off] directly (the local section from 0, the global one at the top: 1000 - gnumcount); early return as readsyms",
    "symptoms": [
     "S-REG-RELOAD"
@@ -181,7 +173,7 @@
   },
   "readmems": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: readsyms gets the kind as `(int)(MAXASCII - gasciibytes)` (WEGA passed a long, read as an int by luck) and the offset of the global member indices; gnumcount set as a statement",
    "symptoms": [],
    "orig": "0x1d30",
@@ -189,7 +181,7 @@
   },
   "sortsyms": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x1ef0",
@@ -197,7 +189,7 @@
   },
   "tagfind": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x1fb0",
@@ -205,7 +197,7 @@
   },
   "mapn": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x206c",
@@ -213,7 +205,7 @@
   },
   "mapsym": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "`if (p->tn.rval == 0) return;`: early return as readsyms",
    "symptoms": [
     "S-REG-RELOAD"
@@ -223,7 +215,7 @@
   },
   "mapnm": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: an ICON of symtab0 stays too; the debug strings name in.op, tn.rval, in.sname",
    "symptoms": [],
    "orig": "0x20f4",
@@ -231,17 +223,17 @@
   },
   "mkhash": {
    "file": "rdr3.c",
-   "status": "open",
-   "note": "open: ZEUS loads symtab again into r3 for fpsym1 only; `symtab0 = symtab = getmem()` gives r2 in every statement, symtab and symtab0 set one after the other r3 in every statement (r2 stays busy); the ZEUS cparse and codgen give the same code as ours. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "status": "exact",
+   "note": "symtab0, fpsym1 and fpsym2 are one array (fpsyms): the store to fpsym1 forgets that r2 holds symtab0, so only the first statement has r3; symtab and symtab0 set in two statements",
    "symptoms": [
-    "S-REG-SCRATCH"
+    "S-REG-ARRAY"
    ],
    "orig": "0x2434",
    "size_orig": 64
   },
   "nlcheck": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x2474",
@@ -249,7 +241,7 @@
   },
   "eread": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: no CBRANCH test (erflag gone); no spare registers",
    "symptoms": [],
    "orig": "0x24a8",
@@ -257,7 +249,7 @@
   },
   "rdin": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x26ac",
@@ -265,7 +257,7 @@
   },
   "rdin2": {
    "file": "rdr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x26ba",
@@ -273,7 +265,7 @@
   },
   "psuffix": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x278e",
@@ -281,7 +273,7 @@
   },
   "tsuffix": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x27a4",
@@ -289,7 +281,7 @@
   },
   "eobl2": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x288e",
@@ -297,7 +289,7 @@
   },
   "efcode": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "`tot = (int)w + b * 8`: ZEUS adds the low word of w (int addition); w is a register long and prolog gets all five values as epilog (WEGA's form had prolog(a, sz, tot))",
    "symptoms": [
     "S-EXPR-BYTE",
@@ -308,7 +300,7 @@
   },
   "hopcode": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x2eae",
@@ -316,7 +308,7 @@
   },
   "geninc": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x2f1a",
@@ -324,7 +316,7 @@
   },
   "zzzcode": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away)",
    "symptoms": [
     "S-ODD-FORM"
@@ -334,7 +326,7 @@
   },
   "rmove": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x3dd6",
@@ -342,7 +334,7 @@
   },
   "shltype": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x3efe",
@@ -350,7 +342,7 @@
   },
   "ltypeop": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x3f46",
@@ -358,7 +350,7 @@
   },
   "shtemp": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x3f6e",
@@ -366,7 +358,7 @@
   },
   "shincr": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x3fb6",
@@ -374,7 +366,7 @@
   },
   "shumul": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x402e",
@@ -382,7 +374,7 @@
   },
   "prlong": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x40a8",
@@ -390,7 +382,7 @@
   },
   "conput": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x40bc",
@@ -398,7 +390,7 @@
   },
   "insput": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x4170",
@@ -406,7 +398,7 @@
   },
   "oregput": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x4180",
@@ -414,7 +406,7 @@
   },
   "upput": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x41b6",
@@ -422,7 +414,7 @@
   },
   "adrput": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "r declared before save, both register; case REG reads `r = p->tn.rval` first",
    "symptoms": [
     "S-REG-VARS"
@@ -432,17 +424,17 @@
   },
   "acon": {
    "file": "local3.c",
-   "status": "open",
-   "note": "open: the second term of `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: negated, *(ascii + n), an if chain, repeated printf, comma, a block local c. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "status": "exact",
+   "note": "fpsym2 and fpsym1 are elements of one array (fpsyms): the load of the second takes r3, which held the first",
    "symptoms": [
-    "S-REG-SCRATCH"
+    "S-REG-ARRAY"
    ],
    "orig": "0x445a",
    "size_orig": 422
   },
   "genscall": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x4600",
@@ -450,7 +442,7 @@
   },
   "gencall": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "cookie is a register parameter; the call through a register clears sname and stsize of f",
    "symptoms": [
     "S-REG-VARS"
@@ -460,7 +452,7 @@
   },
   "cbgen": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x46ea",
@@ -468,7 +460,7 @@
   },
   "nextcook": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x4750",
@@ -476,7 +468,7 @@
   },
   "lastchance": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x478a",
@@ -484,7 +476,7 @@
   },
   "icright": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x47ac",
@@ -492,7 +484,7 @@
   },
   "canon2": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x47da",
@@ -500,7 +492,7 @@
   },
   "special": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x47f6",
@@ -508,7 +500,7 @@
   },
   "mycanon": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "the body stands inside the case of the switch: the switch value stays busy in r2, the tests take r3",
    "symptoms": [
     "S-REG-SCRATCH"
@@ -518,7 +510,7 @@
   },
   "main": {
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x4946",
@@ -526,7 +518,7 @@
   },
   "stoasg": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x4956",
@@ -534,7 +526,7 @@
   },
   "mkadrs": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x4976",
@@ -542,7 +534,7 @@
   },
   "notoff": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x4a9a",
@@ -550,7 +542,7 @@
   },
   "sucomp": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "fl a register variable (r8), fr, nf, t in the frame",
    "symptoms": [
     "S-REG-VARS"
@@ -560,7 +552,7 @@
   },
   "rallo": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x5234",
@@ -568,7 +560,7 @@
   },
   "offstar": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x542a",
@@ -576,7 +568,7 @@
   },
   "niceuty": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x54aa",
@@ -584,7 +576,7 @@
   },
   "setbin": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x54f4",
@@ -592,7 +584,7 @@
   },
   "setstr": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x56a8",
@@ -600,7 +592,7 @@
   },
   "setasg": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x56f6",
@@ -608,7 +600,7 @@
   },
   "setasop": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x57e8",
@@ -616,7 +608,7 @@
   },
   "getlab": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x5a16",
@@ -624,7 +616,7 @@
   },
   "deflab": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x5a28",
@@ -632,7 +624,7 @@
   },
   "genargs": {
    "file": "order3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x5a3c",
@@ -640,7 +632,7 @@
   },
   "tshape": {
    "file": "match3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x5f1a",
@@ -648,7 +640,7 @@
   },
   "ttype": {
    "file": "match3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x608a",
@@ -656,7 +648,7 @@
   },
   "setrew": {
    "file": "match3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x6176",
@@ -664,7 +656,7 @@
   },
   "match": {
    "file": "match3.c",
-   "status": "open",
+   "status": "exact",
    "note": "one register variable t for rv, opmtemp and the left node (r9); the TFIT test `bsize(r) != bsize(l)` with a temporary",
    "symptoms": [
     "S-REG-VARS",
@@ -675,7 +667,7 @@
   },
   "expand": {
    "file": "match3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x64d4",
@@ -683,7 +675,7 @@
   },
   "getlr": {
    "file": "match3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x66cc",
@@ -691,7 +683,7 @@
   },
   "rbusy": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "reg a register parameter; l set in both arms of an if (not ?:)",
    "symptoms": [
     "S-REG-VARS"
@@ -701,7 +693,7 @@
   },
   "freeparm": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: both values long (%ld, %ld)",
    "symptoms": [],
    "orig": "0x681e",
@@ -709,7 +701,7 @@
   },
   "allo": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "cls declared in the block of each of the two loops (one frame word less than a local of the function); ZEUS 3.21: TEMPWORDS divides the size of a structure with sign (PARMWORDS as before); p and q register parameters",
    "symptoms": [
     "S-FRAME-SIZE",
@@ -720,7 +712,7 @@
   },
   "freetemp": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x6bce",
@@ -728,7 +720,7 @@
   },
   "rclass": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "type and reg register parameters",
    "symptoms": [
     "S-REG-VARS"
@@ -738,7 +730,7 @@
   },
   "allocreg": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "p a register parameter",
    "symptoms": [
     "S-REG-VARS"
@@ -748,7 +740,7 @@
   },
   "freereg": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter",
    "symptoms": [
     "S-REG-VARS",
@@ -759,7 +751,7 @@
   },
   "usable": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x6e40",
@@ -767,7 +759,7 @@
   },
   "recl2": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x6ebe",
@@ -775,7 +767,7 @@
   },
   "rfree": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "no prev",
    "symptoms": [],
    "orig": "0x6f3a",
@@ -783,7 +775,7 @@
   },
   "rwprint": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "rw a register parameter",
    "symptoms": [
     "S-REG-VARS"
@@ -793,7 +785,7 @@
   },
   "rsinit": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x72f6",
@@ -801,7 +793,7 @@
   },
   "newnode": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x73f0",
@@ -809,7 +801,7 @@
   },
   "rsinsert": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x7462",
@@ -817,7 +809,7 @@
   },
   "roverlap": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x759e",
@@ -825,7 +817,7 @@
   },
   "regjam": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "w a register variable",
    "symptoms": [
     "S-REG-VARS"
@@ -835,7 +827,7 @@
   },
   "getreg": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x7a00",
@@ -843,7 +835,7 @@
   },
   "rsreturn": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x7d44",
@@ -851,7 +843,7 @@
   },
   "rsfreeall": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "case 1 falls into the return (case 3), case 2 jumps to it from behind",
    "symptoms": [
     "S-POPT-MOVE"
@@ -861,7 +853,7 @@
   },
   "rsrelease": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x7f7a",
@@ -869,7 +861,7 @@
   },
   "uerror": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x7fb6",
@@ -877,7 +869,7 @@
   },
   "cerror": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x802e",
@@ -885,7 +877,7 @@
   },
   "werror": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x812a",
@@ -893,7 +885,7 @@
   },
   "tinit": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x81a2",
@@ -901,7 +893,7 @@
   },
   "talloc": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x81d2",
@@ -909,7 +901,7 @@
   },
   "tcheck": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x823c",
@@ -917,7 +909,7 @@
   },
   "tfree": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8280",
@@ -925,7 +917,7 @@
   },
   "tfree1": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x829a",
@@ -933,7 +925,7 @@
   },
   "fwalk": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x82b6",
@@ -941,7 +933,7 @@
   },
   "walkf": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x832e",
@@ -949,7 +941,7 @@
   },
   "mkdope": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8384",
@@ -957,7 +949,7 @@
   },
   "bsize": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x83b4",
@@ -965,7 +957,7 @@
   },
   "szty": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "`default: if (ISPTR(t)) return ...` inside the switch: the switch value stays busy, the test loads into r7",
    "symptoms": [
     "S-REG-SCRATCH"
@@ -975,18 +967,18 @@
   },
   "argsize": {
    "file": "comm3.c",
-   "status": "open",
-   "note": "open: `ld 4(r15),r2; ld r3,r2; ld 2(r15),r2; ld r2,r3` for the value; with one local t the frame is right (8) and the store to 4(r15) and the copy are missing, with two (t = u = ...) the frame has a word too many; other types, block locals, comma, separate statements change nothing. ZEUS 3.21: a NAME of a union is passed by its size too. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "status": "exact",
+   "note": "ZEUS 3.21: `t = c ? szty(DOUBLE) : szty(type); return t;` (two calls, merged by popt; the value of the ?: in a temporary); a NAME of a union is passed by its size too",
    "symptoms": [
-    "S-FRAME-SIZE",
-    "S-REG-SCRATCH"
+    "S-CALL-MERGED",
+    "S-FRAME-TEMP"
    ],
    "orig": "0x8430",
    "size_orig": 106
   },
   "where": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x849a",
@@ -994,7 +986,7 @@
   },
   "tbytes": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "as szty",
    "symptoms": [
     "S-REG-SCRATCH"
@@ -1004,7 +996,7 @@
   },
   "callreg": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x84e6",
@@ -1012,7 +1004,7 @@
   },
   "dexit": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the exit status is always 3 (no parameter)",
    "symptoms": [],
    "orig": "0x8512",
@@ -1020,7 +1012,7 @@
   },
   "branch": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8522",
@@ -1028,7 +1020,7 @@
   },
   "ncopy": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x853c",
@@ -1036,7 +1028,7 @@
   },
   "tcopy": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8554",
@@ -1044,7 +1036,7 @@
   },
   "ispow2": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8628",
@@ -1052,7 +1044,7 @@
   },
   "nncon": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8672",
@@ -1060,7 +1052,7 @@
   },
   "getmem": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x869c",
@@ -1068,7 +1060,7 @@
   },
   "allocinit": {
    "file": "comm3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8718",
@@ -1076,7 +1068,7 @@
   },
   "hdrout": {
    "file": "wrt3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: `sp := r15`, `fp := r15` and `.data` (in this order)",
    "symptoms": [],
    "orig": "0x8736",
@@ -1084,7 +1076,7 @@
   },
   "endrun": {
    "file": "wrt3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8750",
@@ -1092,7 +1084,7 @@
   },
   "endline": {
    "file": "wrt3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8756",
@@ -1100,7 +1092,7 @@
   },
   "parminit": {
    "file": "wrt3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: -F: the range of parameters of the current entry in ftab; parmtab of 121 entries (`rinit: formal parameter array overflow`, spelled right now)",
    "symptoms": [],
    "orig": "0x87b0",
@@ -1108,7 +1100,7 @@
   },
   "structretcode": {
    "file": "wrt3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8b12",
@@ -1116,7 +1108,7 @@
   },
   "fbegin": {
    "file": "wrt3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: endline(0) first; -F (Fortran ENTRY): a further entry of a function writes no `.code` and no `{`, takes the entry label of the first, `name::` of the command N, `jpr` to its own label and `ld r0,#i` (the entry number for prolog); `out of space for fortran entries` at 20",
    "symptoms": [],
    "orig": "0x8b6e",
@@ -1124,7 +1116,7 @@
   },
   "regtabinit": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8d56",
@@ -1132,7 +1124,7 @@
   },
   "tabfind": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x8d5e",
@@ -1140,7 +1132,7 @@
   },
   "tabclear": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "key a register parameter",
    "symptoms": [
     "S-REG-VARS"
@@ -1150,7 +1142,7 @@
   },
   "fixtemp": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the flag of a temporary in a register is a bit field (bit 15 of the word +4: the base address is added before the access); an OREG temporary gets its offset from stsize + frame0",
    "symptoms": [],
    "orig": "0x8dce",
@@ -1158,7 +1150,7 @@
   },
   "tmpcleanup": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "the bit field inreg (see fixtemp)",
    "symptoms": [],
    "orig": "0x8f50",
@@ -1166,7 +1158,7 @@
   },
   "fixfld": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x9042",
@@ -1174,7 +1166,7 @@
   },
   "mapregs": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: `&` of an OREG with lval >= 0 is folded too",
    "symptoms": [],
    "orig": "0x910a",
@@ -1182,7 +1174,7 @@
   },
   "symuse": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x9256",
@@ -1190,7 +1182,7 @@
   },
   "rfreeall": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x92a0",
@@ -1198,7 +1190,7 @@
   },
   "nxwork": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: SAVEREGS with the name of the case (A4UW, A4UL) in `cerror(regerr, c, \"r4\")`; a word register taken from getreg is taken again (up to 8 times) while it is r0 or the other register of the pair; case 35 (rnnullcall); t and i register variables, l in the frame",
    "symptoms": [
     "S-REG-VARS"
@@ -1208,7 +1200,7 @@
   },
   "symreg": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: no type parameter",
    "symptoms": [],
    "orig": "0x9ce8",
@@ -1216,7 +1208,7 @@
   },
   "regforsym": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "symreg without type",
    "symptoms": [],
    "orig": "0x9d46",
@@ -1224,7 +1216,7 @@
   },
   "fixname": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x9dd2",
@@ -1232,7 +1224,7 @@
   },
   "oregfix": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x9e38",
@@ -1240,7 +1232,7 @@
   },
   "fcmd": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "n a register parameter, no spare",
    "symptoms": [
     "S-REG-VARS"
@@ -1250,7 +1242,7 @@
   },
   "regreset": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x9f60",
@@ -1258,7 +1250,7 @@
   },
   "rcmd": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xa000",
@@ -1266,7 +1258,7 @@
   },
   "scmd": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xa1b8",
@@ -1274,7 +1266,7 @@
   },
   "tcmd": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xa2ee",
@@ -1282,7 +1274,7 @@
   },
   "memname": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xa446",
@@ -1290,7 +1282,7 @@
   },
   "findtemp": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xa4bc",
@@ -1298,7 +1290,7 @@
   },
   "gswitch": {
    "file": "lcl3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: r0 as the switch value is first taken from the list (getreg of it, cerror(swtmperr) when it cannot) and then moved; no a6; long n, dlab, tab, r, l register variables",
    "symptoms": [
     "S-REG-VARS"
@@ -1308,7 +1300,7 @@
   },
   "clocal": {
    "file": "lcl3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: an OREG goes the way of an AUTO (`case OREG: x++; goto aut;` in front of NAME: codemove puts the AUTO block behind the dispatch), keeping its offset and sname; a global STATIC returns a null pointer; no chk",
    "symptoms": [
     "S-POPT-MOVE"
@@ -1318,7 +1310,7 @@
   },
   "makeblock": {
    "file": "tr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xabb2",
@@ -1326,7 +1318,7 @@
   },
   "foldadd": {
    "file": "tr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xabf6",
@@ -1334,7 +1326,7 @@
   },
   "buildstar": {
    "file": "tr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xacc6",
@@ -1342,7 +1334,7 @@
   },
   "bcon": {
    "file": "tr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xad7e",
@@ -1350,7 +1342,7 @@
   },
   "member": {
    "file": "tr3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: no member symbol (or fpsym1): the type and the byte offset of the left side; an OREG right side gives its sname to the offset constant; clocal(makeblock(...)) with a temporary",
    "symptoms": [
     "S-FRAME-TEMP"
@@ -1360,7 +1352,7 @@
   },
   "optim": {
    "file": "optim3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the constant left side is swapped unless it is a pointer ICON; an unsigned power-of-two MOD changes only the type of the constant",
    "symptoms": [],
    "orig": "0xae90",
@@ -1368,7 +1360,7 @@
   },
   "conval": {
    "file": "optim3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21 (PASS3): PLUS takes no rval; MINUS of an UNSIGNED masks to 16 bits",
    "symptoms": [],
    "orig": "0xb4be",
@@ -1376,7 +1368,7 @@
   },
   "treeeq": {
    "file": "optim3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: ICON compared by sname and lval as NAME",
    "symptoms": [],
    "orig": "0xb746",
@@ -1384,7 +1376,7 @@
   },
   "rmconv": {
    "file": "optim3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xb7e2",
@@ -1392,7 +1384,7 @@
   },
   "notflt": {
    "file": "optim3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0xb910",
@@ -1400,7 +1392,7 @@
   },
   "p2init": {
    "file": "reader3.c",
-   "status": "gone?",
+   "status": "exact",
    "note": "ZEUS 3.21: option -F (fflag, data word behind the SCCS line), setbuf of stdin, the symbol table and the data file on three bss buffers (ibuf, sbuf, dbuf: names guessed), a word that is no option is cerror(\"invalid command line\"), returns 0",
    "symptoms": [],
    "orig": "0x002a",
@@ -1408,7 +1400,7 @@
   },
   "init": {
    "file": "reader3.c",
-   "status": "gone?",
+   "status": "exact",
    "note": "ZEUS 3.21: nftab = 0, ftab[0].a = ftab[0].b = -1 behind rsbuild (names guessed)",
    "symptoms": [],
    "orig": "0x01be",
@@ -1416,7 +1408,7 @@
   },
   "mainp2": {
    "file": "reader3.c",
-   "status": "gone?",
+   "status": "exact",
    "note": "ZEUS 3.21: no file arguments (freopen gone), the line of `.` read by rdline and written by endline(1) (lineout gone), rdsym before rddata, the new command N reads a name of up to 9 characters into funcname (not used), every format error is cerror(ferrmsg)",
    "symptoms": [
     "S-LOOP-LAYOUT"
@@ -1426,7 +1418,7 @@
   },
   "reclaim": {
    "file": "allo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "the body stands inside `case REG:` of the switch (its value stays busy in r2, `(p->in.rall & NOPREF) | want` in r3) and the function ends with an explicit `return;` (popt moves the block of done: behind the dispatch only when it ends with a jump); ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame",
    "symptoms": [
     "S-REG-SCRATCH",
@@ -1438,7 +1430,7 @@
   },
   "rsbuild": {
    "file": "regallo3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x7342",
@@ -1446,7 +1438,7 @@
   },
   "rfind": {
    "file": "regs3.c",
-   "status": "open",
+   "status": "exact",
    "note": "reg and cls register parameters (a leaf: r1, r3, r4)",
    "symptoms": [
     "S-REG-VARS"
@@ -1458,7 +1450,7 @@
    "orig": "0x0740",
    "size_orig": 74,
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21, new (name guessed): lineno and ftitle of the command `.`",
    "symptoms": []
   },
@@ -1466,7 +1458,7 @@
    "orig": "0x297e",
    "size_orig": 82,
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1474,7 +1466,7 @@
    "orig": "0x29d0",
    "size_orig": 182,
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "k and off register variables",
    "symptoms": [
     "S-REG-VARS"
@@ -1484,7 +1476,7 @@
    "orig": "0x2a86",
    "size_orig": 40,
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1492,7 +1484,7 @@
    "orig": "0x2aae",
    "size_orig": 206,
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: with -F one entry per element of ftab, chosen by r0 (`cp r0,#i; jpr ne`), each with regargs and a jump to its label",
    "symptoms": []
   },
@@ -1500,7 +1492,7 @@
    "orig": "0x2b7c",
    "size_orig": 40,
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1508,7 +1500,7 @@
    "orig": "0x2ba4",
    "size_orig": 184,
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "k and off register variables",
    "symptoms": [
     "S-REG-VARS"
@@ -1518,9 +1510,10 @@
    "orig": "0x2c5c",
    "size_orig": 594,
    "file": "local3.c",
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the parameters of the entry fi of ftab (-F); `first = 0` behind the if overwrites ftab[fi].a (the original's code, issue #589); a structure of up to 4 bytes is passed in a register, as nested ifs with three calls of rclass: popt merges the calls and that puts `k = 1` behind the first of them",
    "symptoms": [
+    "S-CALL-MERGED",
     "S-POPT-MOVE",
     "S-QUIRK"
    ]
@@ -1529,7 +1522,7 @@
    "file": "comm3.c",
    "orig": "0x7ff2",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: common.2.5 has uerror, cerror and werror twice, each copy behind its original with its own strings; the copies are called nowhere (names guessed)",
    "symptoms": [
     "S-QUIRK"
@@ -1539,7 +1532,7 @@
    "file": "comm3.c",
    "orig": "0x80ac",
    "size_orig": 126,
-   "status": "open",
+   "status": "exact",
    "note": "see uerror2",
    "symptoms": [
     "S-QUIRK"
@@ -1549,7 +1542,7 @@
    "file": "comm3.c",
    "orig": "0x8166",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "note": "see uerror2",
    "symptoms": [
     "S-QUIRK"
@@ -1559,7 +1552,7 @@
    "file": "reader3.c",
    "orig": "0x097e",
    "size_orig": 136,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1567,13 +1560,13 @@
    "file": "reader3.c",
    "orig": "0x0a3c",
    "size_orig": 164,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
   "delstrip": {
    "file": "reader3.c",
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": [],
    "orig": "0x0a06",
@@ -1583,7 +1576,7 @@
    "file": "order3.c",
    "orig": "0x5350",
    "size_orig": 218,
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the side that needs all registers (su >= fregs or fsu >= ffregs) goes first, not the call",
    "symptoms": []
   },
@@ -1591,7 +1584,7 @@
    "file": "order3.c",
    "orig": "0x57a0",
    "size_orig": 72,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1599,17 +1592,18 @@
    "file": "order3.c",
    "orig": "0x5a90",
    "size_orig": 388,
-   "status": "open",
-   "note": "open: the dispatch of the switch (`add r4,r4; neg r4; jp @r2`) stands behind the float arm in the original, behind `jr ne` here. By popt's loop inversion the switch head stood early and a `jp` to it in front of `def:`; about 60 arrangements tried (cases inline or outside, repeated ends, stop inside the switch): none. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "status": "exact",
+   "note": "ZEUS 3.21: the way out of the float arm and the switch are reached by goto (`else goto sw;`), `def`, `retp` and `stop` stand in front of `sw:`, case 4 and the end of the switch have their own copy of `argstop = 1; argreg = R1;`, case 2 goes to `def`: popt merges the copies (xjump), turns the switch head round and moves `stop` in front of it. Several orders of the three blocks give the same code; no form without goto was found",
    "symptoms": [
-    "S-POPT-MOVE"
+    "S-POPT-MOVE",
+    "S-ODD-FORM"
    ]
   },
   "argsort": {
    "file": "order3.c",
    "orig": "0x5c14",
    "size_orig": 120,
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: equal su sorted by fsu",
    "symptoms": []
   },
@@ -1617,7 +1611,7 @@
    "file": "order3.c",
    "orig": "0x5c8c",
    "size_orig": 94,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1625,7 +1619,7 @@
    "file": "order3.c",
    "orig": "0x5cea",
    "size_orig": 178,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1633,7 +1627,7 @@
    "file": "order3.c",
    "orig": "0x5d9c",
    "size_orig": 382,
-   "status": "open",
+   "status": "exact",
    "note": "`cnt[...]++` (postfix): the address computed twice as the original",
    "symptoms": [
     "S-ODD-FORM"
@@ -1643,7 +1637,7 @@
    "file": "regs3.c",
    "orig": "0x931e",
    "size_orig": 172,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1651,7 +1645,7 @@
    "file": "regs3.c",
    "orig": "0x93ca",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1659,7 +1653,7 @@
    "file": "regs3.c",
    "orig": "0x9414",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1667,7 +1661,7 @@
    "file": "regs3.c",
    "orig": "0x943a",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1675,7 +1669,7 @@
    "file": "regs3.c",
    "orig": "0x9464",
    "size_orig": 34,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1683,7 +1677,7 @@
    "file": "regs3.c",
    "orig": "0x9486",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1691,7 +1685,7 @@
    "file": "regs3.c",
    "orig": "0x9492",
    "size_orig": 70,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   }

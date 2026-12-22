@@ -343,7 +343,8 @@ mapnm(NODE *p)
 void
 mkhash(void)
 {
-	symtab0 = symtab = (struct sym *)getmem(3 * sizeof (struct sym));	/* 0x42 bytes in the original */
+	symtab = (struct sym *)getmem(3 * sizeof (struct sym));	/* 0x42 bytes in the original */
+	symtab0 = symtab;
 	fpsym1 = symtab + 1;	/* +0x16 */
 	fpsym2 = symtab + 2;	/* +0x2C */
 	symtab->nameoff = 0;

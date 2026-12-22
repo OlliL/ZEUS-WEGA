@@ -211,7 +211,11 @@ union ndu {
 };
 
 extern char ascii[];		/* the ascii table (names of the symbols) */
-extern struct sym *fpsym1, *fpsym2;	/* the pseudo symbols ~L1 and ~L2 of the frame */
+/* one array, as in ZEUS 3.21 */
+#define symtab0	fpsyms[0]	/* the symbol without name */
+#define fpsym1	fpsyms[1]	/* the pseudo symbols ~L1 and ~L2 of the frame */
+#define fpsym2	fpsyms[2]
+extern struct sym *fpsyms[];
 
 /* struct rs (the names are guessed, the meaning is measured): kind */
 #define RKTEMP	6	/* the register holds a temporary (TEMP of tmptab) */
@@ -290,8 +294,6 @@ extern int fldshf;
 extern int fldsz;
 extern int fltused;
 extern char fname[];
-extern struct sym *fpsym1;
-extern struct sym *fpsym2;
 extern long frame0;
 extern int fregs;
 extern char ftitle[];
@@ -330,7 +332,6 @@ extern NODE *stotree;
 extern long stpos;
 extern int structret;
 extern struct sym *symtab;
-extern struct sym *symtab0;
 extern int rtyflg;
 extern long tmpoff;
 /* ZEUS 3.21, -F (Fortran ENTRY): an entry of a function: its label, the first and the last of its parameters in parmtab */

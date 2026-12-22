@@ -117,20 +117,15 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (SYSTEM 'zeus', VERSION '3.21'). The models of the old compilers and the test bench were deleted on the way (owner
    2026-12-22: the old passes are done; oldcc.sh keeps the matrix only; checkall without its cas model); the matrix tables
    are out of date since the INC change (matrix check: 125) and are measured again after this bundle (oldcc.sh matrix log,
-   matrix). Open: cparse, codgen (and their segmented ones), the drivers, cas, ld, sld, ar, yacc, lex.
+   matrix). Open: cparse, scparse, gopt, the drivers, cas, ld, sld, ar, yacc, lex.
    Full checkall (all corpora, also for the change of corpusrun.py's HOST_ENV) when every pass of cc is ZEUS's: then the shipped C
    compiler is a new one as a whole (owner 2026-12-22); until then checkall -b per bundle.
-   codgen of ZEUS (2026-12-22, in work; libc-v15, ccvz, the libc's crt0.o; compare/codgen/findings.json with ZEUS's
-   function table, the moved functions mapped by WEGA's order; fnc.py: plain offsets): masked per function, 195 of 199
-   equal. ZEUS 3.21 adds Fortran ENTRY points (-F: the command N, ftab, prolog per entry in r0, fbegin, parminit,
-   regargs), passes small structures in registers, reads the symbol table with member offsets per section (rdr), drops
-   freopen/lineout/syserr/erflag, has uerror/cerror/werror twice (common.2.5). Open: argsize, mkhash, acon
-   (registers), argscan (a popt move); the code has the size of the original (the functions ZEUS dropped are gone);
-   data and bss are ZEUS's (the order of the commons by dataname.py, the code table by codgentab.py, both for ZEUS too):
-   code, data and bss have the size of the original, unmasked only these four functions differ. scodgen: the same
-   four functions, everything else as the original (its findings.json by aligning the linked rebuild). Corpora against ZEUS's passes
-   (2026-12-22): codgen 958/958, scodgen 956/956 (rebuild and host port): the open forms change no output. ZEUS's own chain
-   compiles the four functions as ccvz does: source forms, not the compiler; cparse after it (compare/cparse/progcfg.py prepared: segmented, ZEUS's scodgen with _stkseg frame
+   codgen and scodgen are ZEUS's, byte-identical (2026-12-22; libc-v15, ccvz, the libc's crt0.o; compare/codgen and compare/scodgen).
+   ZEUS 3.21 adds Fortran ENTRY points (-F: the command N, ftab, prolog per entry in r0, fbegin, parminit, regargs), passes
+   small structures in registers, reads the symbol table with member offsets per section (rdr), drops
+   freopen/lineout/syserr/erflag, has uerror/cerror/werror twice (common.2.5). The last functions were source forms, not the
+   compiler (S-REG-ARRAY, S-CALL-MERGED, S-POPT-MOVE 7). Corpora against ZEUS's passes: codgen 958/958, scodgen 956/956
+   (rebuild and host port); cparse after it (compare/cparse/progcfg.py prepared: segmented, ZEUS's scodgen with _stkseg frame
    operands needed). table3.c skips the globals of mfile3 (TABLE3): with -DSEG the cparse of ccvz ran out of memory.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).

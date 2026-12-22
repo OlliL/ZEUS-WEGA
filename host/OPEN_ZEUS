@@ -252,7 +252,6 @@ lib/.contents
 lib/as2d
 lib/asz2d
 lib/cnvt.o
-lib/codgen
 lib/cparse
 lib/doprnt.o
 lib/gopt
@@ -260,7 +259,6 @@ lib/libl.a
 lib/libm.a
 lib/liby.a
 lib/scnvt.o
-lib/scodgen
 lib/scparse
 lib/sdoprnt.o
 lib/slibc.a

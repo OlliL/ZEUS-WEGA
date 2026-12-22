@@ -775,43 +775,45 @@ argscan(p)
 		goto ret;
 	} else
 		goto sw;
-c2:
-	if (--argreg & 1)
-		argreg--;
-	if (argreg < R2)
-		goto def;
-c1:
-	argl[nargs].reg = argreg;
-	argl[nargs].node = p;
-	nargs++;
-	argl[nargs].node = 0;
-	argreg--;
-	goto ret;
-c4:
-	if (argreg != R7)
-		goto def;
-	argl[nargs].reg = argreg - 3;
-	argl[nargs].node = p;
-	nargs++;
-	argl[nargs].node = 0;
-	argreg -= 4;
-	goto ret;
+def:
+	argstop = 1;
+	argreg = R1;
+	goto retp;
+retp:
+	return p;
 stop:
 	argstop = 1;
 	goto retp;
 sw:
 	switch (argsize(p)) {
-	case 4:
-		goto c4;
-	case 1:
-		goto c1;
 	case 2:
-		goto c2;
+		if (--argreg & 1)
+			argreg--;
+		if (argreg < R2)
+			goto def;
+	/* FALLTHROUGH */
+	case 1:
+		argl[nargs].reg = argreg;
+		argl[nargs].node = p;
+		nargs++;
+		argl[nargs].node = 0;
+		argreg--;
+		goto ret;
+	case 4:
+		if (argreg == R7) {
+			argl[nargs].reg = argreg - 3;
+			argl[nargs].node = p;
+			nargs++;
+			argl[nargs].node = 0;
+			argreg -= 4;
+			goto ret;
+		}
+		argstop = 1;
+		argreg = R1;
+		goto retp;
 	}
-def:
 	argstop = 1;
 	argreg = R1;
-retp:
 	return p;
 }
 

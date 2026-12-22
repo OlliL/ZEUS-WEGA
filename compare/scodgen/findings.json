@@ -3,7 +3,7 @@
  "compiler": "ccvz",
  "binary": "/lib/scodgen (ZEUS 3.21)",
  "comparison": "fnc.py (host/recon/fnc.py) masked per function; cmp of the build (checkall)",
- "measured_at": "increment 210, 2026-12-22: function table by aligning the linked rebuild with the original",
+ "measured_at": "increment 210, 2026-12-22: cmp equal with ZEUS_ROOT/lib/scodgen",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 12071,
@@ -377,7 +377,7 @@
    "file": "reader3.c",
    "orig": "0x002a",
    "size_orig": 404,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -385,7 +385,7 @@
    "file": "reader3.c",
    "orig": "0x01be",
    "size_orig": 162,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -393,7 +393,7 @@
    "file": "reader3.c",
    "orig": "0x0260",
    "size_orig": 1264,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -401,7 +401,7 @@
    "file": "reader3.c",
    "orig": "0x0750",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -409,7 +409,7 @@
    "file": "reader3.c",
    "orig": "0x079a",
    "size_orig": 228,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -417,7 +417,7 @@
    "file": "reader3.c",
    "orig": "0x087e",
    "size_orig": 272,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -425,7 +425,7 @@
    "file": "reader3.c",
    "orig": "0x098e",
    "size_orig": 136,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -433,7 +433,7 @@
    "file": "reader3.c",
    "orig": "0x0a16",
    "size_orig": 54,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -441,7 +441,7 @@
    "file": "reader3.c",
    "orig": "0x0a4c",
    "size_orig": 164,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -449,7 +449,7 @@
    "file": "reader3.c",
    "orig": "0x0af0",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -457,7 +457,7 @@
    "file": "reader3.c",
    "orig": "0x0b3a",
    "size_orig": 178,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -465,7 +465,7 @@
    "file": "reader3.c",
    "orig": "0x0bec",
    "size_orig": 1282,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -473,7 +473,7 @@
    "file": "reader3.c",
    "orig": "0x10ee",
    "size_orig": 342,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -481,7 +481,7 @@
    "file": "reader3.c",
    "orig": "0x1244",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -489,7 +489,7 @@
    "file": "reader3.c",
    "orig": "0x1280",
    "size_orig": 98,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -497,7 +497,7 @@
    "file": "reader3.c",
    "orig": "0x12e2",
    "size_orig": 78,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -505,7 +505,7 @@
    "file": "reader3.c",
    "orig": "0x1330",
    "size_orig": 776,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -513,7 +513,7 @@
    "file": "reader3.c",
    "orig": "0x1638",
    "size_orig": 22,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -521,7 +521,7 @@
    "file": "reader3.c",
    "orig": "0x164e",
    "size_orig": 406,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -529,7 +529,7 @@
    "file": "reader3.c",
    "orig": "0x17e4",
    "size_orig": 214,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -537,7 +537,7 @@
    "file": "reader3.c",
    "orig": "0x18ba",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -545,7 +545,7 @@
    "file": "reader3.c",
    "orig": "0x18f4",
    "size_orig": 238,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -553,7 +553,7 @@
    "file": "rdr3.c",
    "orig": "0x19e2",
    "size_orig": 192,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -561,7 +561,7 @@
    "file": "rdr3.c",
    "orig": "0x1aa2",
    "size_orig": 234,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -569,7 +569,7 @@
    "file": "rdr3.c",
    "orig": "0x1b8c",
    "size_orig": 248,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -577,7 +577,7 @@
    "file": "rdr3.c",
    "orig": "0x1c84",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -585,7 +585,7 @@
    "file": "rdr3.c",
    "orig": "0x1cbe",
    "size_orig": 76,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -593,7 +593,7 @@
    "file": "rdr3.c",
    "orig": "0x1d0a",
    "size_orig": 448,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -601,7 +601,7 @@
    "file": "rdr3.c",
    "orig": "0x1eca",
    "size_orig": 192,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -609,7 +609,7 @@
    "file": "rdr3.c",
    "orig": "0x1f8a",
    "size_orig": 188,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -617,7 +617,7 @@
    "file": "rdr3.c",
    "orig": "0x2046",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -625,7 +625,7 @@
    "file": "rdr3.c",
    "orig": "0x2076",
    "size_orig": 88,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -633,7 +633,7 @@
    "file": "rdr3.c",
    "orig": "0x20ce",
    "size_orig": 832,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -641,17 +641,17 @@
    "file": "rdr3.c",
    "orig": "0x240e",
    "size_orig": 64,
-   "status": "open",
-   "note": "open: ZEUS loads symtab again into r3 for fpsym1 only; `symtab0 = symtab = getmem()` gives r2 in every statement, symtab and symtab0 set one after the other r3 in every statement (r2 stays busy); the ZEUS cparse and codgen give the same code as ours. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "status": "exact",
+   "note": "symtab0, fpsym1 and fpsym2 are one array (fpsyms): the store to fpsym1 forgets that r2 holds symtab0, so only the first statement has r3; symtab and symtab0 set in two statements",
    "symptoms": [
-    "S-REG-SCRATCH"
+    "S-REG-ARRAY"
    ]
   },
   "nlcheck": {
    "file": "rdr3.c",
    "orig": "0x244e",
    "size_orig": 52,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -659,7 +659,7 @@
    "file": "rdr3.c",
    "orig": "0x2482",
    "size_orig": 516,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -667,7 +667,7 @@
    "file": "rdr3.c",
    "orig": "0x2686",
    "size_orig": 14,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -675,7 +675,7 @@
    "file": "rdr3.c",
    "orig": "0x2694",
    "size_orig": 212,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -683,7 +683,7 @@
    "file": "local3.c",
    "orig": "0x2768",
    "size_orig": 22,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -691,7 +691,7 @@
    "file": "local3.c",
    "orig": "0x277e",
    "size_orig": 244,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -699,7 +699,7 @@
    "file": "local3.c",
    "orig": "0x2872",
    "size_orig": 102,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -707,7 +707,7 @@
    "file": "local3.c",
    "orig": "0x28d8",
    "size_orig": 146,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -715,7 +715,7 @@
    "file": "local3.c",
    "orig": "0x296a",
    "size_orig": 82,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -723,7 +723,7 @@
    "file": "local3.c",
    "orig": "0x29bc",
    "size_orig": 136,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -731,7 +731,7 @@
    "file": "local3.c",
    "orig": "0x2a44",
    "size_orig": 40,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -739,7 +739,7 @@
    "file": "local3.c",
    "orig": "0x2a6c",
    "size_orig": 206,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -747,7 +747,7 @@
    "file": "local3.c",
    "orig": "0x2b3a",
    "size_orig": 40,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -755,7 +755,7 @@
    "file": "local3.c",
    "orig": "0x2b62",
    "size_orig": 138,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -763,15 +763,19 @@
    "file": "local3.c",
    "orig": "0x2bec",
    "size_orig": 502,
-   "status": "open",
-   "note": "",
-   "symptoms": []
+   "status": "exact",
+   "note": "as codgen: three calls of rclass in nested ifs, merged by popt; the parameters of an entry (issue #589)",
+   "symptoms": [
+    "S-CALL-MERGED",
+    "S-POPT-MOVE",
+    "S-QUIRK"
+   ]
   },
   "hopcode": {
    "file": "local3.c",
    "orig": "0x2de2",
    "size_orig": 108,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -779,7 +783,7 @@
    "file": "local3.c",
    "orig": "0x2e4e",
    "size_orig": 152,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -787,7 +791,7 @@
    "file": "local3.c",
    "orig": "0x2ee6",
    "size_orig": 3810,
-   "status": "open",
+   "status": "exact",
    "note": "as codgen; an OREG at offset 0 gets the inc of the register, everything else lval++",
    "symptoms": []
   },
@@ -795,7 +799,7 @@
    "file": "local3.c",
    "orig": "0x3dc8",
    "size_orig": 296,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -803,7 +807,7 @@
    "file": "local3.c",
    "orig": "0x3ef0",
    "size_orig": 72,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -811,7 +815,7 @@
    "file": "local3.c",
    "orig": "0x3f38",
    "size_orig": 40,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -819,7 +823,7 @@
    "file": "local3.c",
    "orig": "0x3f60",
    "size_orig": 72,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -827,7 +831,7 @@
    "file": "local3.c",
    "orig": "0x3fa8",
    "size_orig": 120,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -835,7 +839,7 @@
    "file": "local3.c",
    "orig": "0x4020",
    "size_orig": 122,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -843,7 +847,7 @@
    "file": "local3.c",
    "orig": "0x409a",
    "size_orig": 20,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -851,7 +855,7 @@
    "file": "local3.c",
    "orig": "0x40ae",
    "size_orig": 180,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -859,7 +863,7 @@
    "file": "local3.c",
    "orig": "0x4162",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -867,7 +871,7 @@
    "file": "local3.c",
    "orig": "0x4172",
    "size_orig": 268,
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: a frame operand without symbol is written relative to _stkseg (short form up to 0xFF)",
    "symptoms": []
   },
@@ -875,7 +879,7 @@
    "file": "local3.c",
    "orig": "0x427e",
    "size_orig": 324,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -883,7 +887,7 @@
    "file": "local3.c",
    "orig": "0x43c2",
    "size_orig": 492,
-   "status": "open",
+   "status": "exact",
    "note": "ZEUS 3.21: the stack pointer stays r15/r14 where a pair is written (rmode): `r14` becomes rr14, no `r` in front",
    "symptoms": []
   },
@@ -891,17 +895,17 @@
    "file": "local3.c",
    "orig": "0x45ae",
    "size_orig": 434,
-   "status": "open",
-   "note": "open: the second term of `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: negated, *(ascii + n), an if chain, repeated printf, comma, a block local c. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "status": "exact",
+   "note": "fpsym2 and fpsym1 are elements of one array (fpsyms): the load of the second takes r3, which held the first",
    "symptoms": [
-    "S-REG-SCRATCH"
+    "S-REG-ARRAY"
    ]
   },
   "genscall": {
    "file": "local3.c",
    "orig": "0x4760",
    "size_orig": 14,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -909,7 +913,7 @@
    "file": "local3.c",
    "orig": "0x476e",
    "size_orig": 296,
-   "status": "open",
+   "status": "exact",
    "note": "save a register long",
    "symptoms": []
   },
@@ -917,7 +921,7 @@
    "file": "local3.c",
    "orig": "0x4896",
    "size_orig": 102,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -925,7 +929,7 @@
    "file": "local3.c",
    "orig": "0x48fc",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -933,7 +937,7 @@
    "file": "local3.c",
    "orig": "0x4936",
    "size_orig": 34,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -941,7 +945,7 @@
    "file": "local3.c",
    "orig": "0x4958",
    "size_orig": 46,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -949,7 +953,7 @@
    "file": "local3.c",
    "orig": "0x4986",
    "size_orig": 28,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -957,7 +961,7 @@
    "file": "local3.c",
    "orig": "0x49a2",
    "size_orig": 236,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -965,7 +969,7 @@
    "file": "local3.c",
    "orig": "0x4a8e",
    "size_orig": 100,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -973,7 +977,7 @@
    "file": "local3.c",
    "orig": "0x4af2",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -981,7 +985,7 @@
    "file": "order3.c",
    "orig": "0x4b02",
    "size_orig": 32,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -989,7 +993,7 @@
    "file": "order3.c",
    "orig": "0x4b22",
    "size_orig": 292,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -997,7 +1001,7 @@
    "file": "order3.c",
    "orig": "0x4c46",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1005,7 +1009,7 @@
    "file": "order3.c",
    "orig": "0x4c72",
    "size_orig": 1932,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1013,7 +1017,7 @@
    "file": "order3.c",
    "orig": "0x53fe",
    "size_orig": 284,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1021,7 +1025,7 @@
    "file": "order3.c",
    "orig": "0x551a",
    "size_orig": 298,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1029,7 +1033,7 @@
    "file": "order3.c",
    "orig": "0x5644",
    "size_orig": 218,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1037,7 +1041,7 @@
    "file": "order3.c",
    "orig": "0x571e",
    "size_orig": 170,
-   "status": "open",
+   "status": "exact",
    "note": "a register variable in front of l that nothing uses",
    "symptoms": []
   },
@@ -1045,7 +1049,7 @@
    "file": "order3.c",
    "orig": "0x57c8",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1053,7 +1057,7 @@
    "file": "order3.c",
    "orig": "0x5812",
    "size_orig": 430,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1061,7 +1065,7 @@
    "file": "order3.c",
    "orig": "0x59c0",
    "size_orig": 78,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1069,7 +1073,7 @@
    "file": "order3.c",
    "orig": "0x5a0e",
    "size_orig": 168,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1077,7 +1081,7 @@
    "file": "order3.c",
    "orig": "0x5ab6",
    "size_orig": 72,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1085,7 +1089,7 @@
    "file": "order3.c",
    "orig": "0x5afe",
    "size_orig": 582,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1093,7 +1097,7 @@
    "file": "order3.c",
    "orig": "0x5d44",
    "size_orig": 18,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1101,7 +1105,7 @@
    "file": "order3.c",
    "orig": "0x5d56",
    "size_orig": 20,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1109,7 +1113,7 @@
    "file": "order3.c",
    "orig": "0x5d6a",
    "size_orig": 84,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1117,17 +1121,18 @@
    "file": "order3.c",
    "orig": "0x5dbe",
    "size_orig": 388,
-   "status": "open",
-   "note": "open: the dispatch of the switch (`add r4,r4; neg r4; jp @r2`) stands behind the float arm in the original, behind `jr ne` here. By popt's loop inversion the switch head stood early and a `jp` to it in front of `def:`; about 60 arrangements tried (cases inline or outside, repeated ends, stop inside the switch): none. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "status": "exact",
+   "note": "ZEUS 3.21: the way out of the float arm and the switch are reached by goto (`else goto sw;`), `def`, `retp` and `stop` stand in front of `sw:`, case 4 and the end of the switch have their own copy of `argstop = 1; argreg = R1;`, case 2 goes to `def`: popt merges the copies (xjump), turns the switch head round and moves `stop` in front of it. Several orders of the three blocks give the same code; no form without goto was found",
    "symptoms": [
-    "S-POPT-MOVE"
+    "S-POPT-MOVE",
+    "S-ODD-FORM"
    ]
   },
   "argsort": {
    "file": "order3.c",
    "orig": "0x5f42",
    "size_orig": 120,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1135,7 +1140,7 @@
    "file": "order3.c",
    "orig": "0x5fba",
    "size_orig": 94,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1143,7 +1148,7 @@
    "file": "order3.c",
    "orig": "0x6018",
    "size_orig": 178,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1151,7 +1156,7 @@
    "file": "order3.c",
    "orig": "0x60ca",
    "size_orig": 382,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1159,7 +1164,7 @@
    "file": "match3.c",
    "orig": "0x6248",
    "size_orig": 368,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1167,7 +1172,7 @@
    "file": "match3.c",
    "orig": "0x63b8",
    "size_orig": 236,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1175,7 +1180,7 @@
    "file": "match3.c",
    "orig": "0x64a4",
    "size_orig": 176,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1183,7 +1188,7 @@
    "file": "match3.c",
    "orig": "0x6554",
    "size_orig": 686,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1191,7 +1196,7 @@
    "file": "match3.c",
    "orig": "0x6802",
    "size_orig": 504,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1199,7 +1204,7 @@
    "file": "match3.c",
    "orig": "0x69fa",
    "size_orig": 136,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1207,7 +1212,7 @@
    "file": "allo3.c",
    "orig": "0x6a82",
    "size_orig": 202,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1215,7 +1220,7 @@
    "file": "allo3.c",
    "orig": "0x6b4c",
    "size_orig": 90,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1223,7 +1228,7 @@
    "file": "allo3.c",
    "orig": "0x6ba6",
    "size_orig": 850,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1231,7 +1236,7 @@
    "file": "allo3.c",
    "orig": "0x6ef8",
    "size_orig": 64,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1239,7 +1244,7 @@
    "file": "allo3.c",
    "orig": "0x6f38",
    "size_orig": 98,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1247,7 +1252,7 @@
    "file": "allo3.c",
    "orig": "0x6f9a",
    "size_orig": 236,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1255,7 +1260,7 @@
    "file": "allo3.c",
    "orig": "0x7086",
    "size_orig": 256,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1263,7 +1268,7 @@
    "file": "allo3.c",
    "orig": "0x7186",
    "size_orig": 190,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1271,7 +1276,7 @@
    "file": "allo3.c",
    "orig": "0x7244",
    "size_orig": 124,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1279,7 +1284,7 @@
    "file": "allo3.c",
    "orig": "0x72c0",
    "size_orig": 90,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1287,7 +1292,7 @@
    "file": "allo3.c",
    "orig": "0x731a",
    "size_orig": 134,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1295,7 +1300,7 @@
    "file": "allo3.c",
    "orig": "0x73a0",
    "size_orig": 738,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1303,7 +1308,7 @@
    "file": "regallo3.c",
    "orig": "0x7682",
    "size_orig": 76,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1311,7 +1316,7 @@
    "file": "regallo3.c",
    "orig": "0x76ce",
    "size_orig": 160,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1319,7 +1324,7 @@
    "file": "regallo3.c",
    "orig": "0x776e",
    "size_orig": 114,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1327,7 +1332,7 @@
    "file": "regallo3.c",
    "orig": "0x77e0",
    "size_orig": 316,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1335,7 +1340,7 @@
    "file": "regallo3.c",
    "orig": "0x791c",
    "size_orig": 390,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1343,7 +1348,7 @@
    "file": "regallo3.c",
    "orig": "0x7aa2",
    "size_orig": 732,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1351,7 +1356,7 @@
    "file": "regallo3.c",
    "orig": "0x7d7e",
    "size_orig": 836,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1359,7 +1364,7 @@
    "file": "regallo3.c",
    "orig": "0x80c2",
    "size_orig": 462,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1367,7 +1372,7 @@
    "file": "regallo3.c",
    "orig": "0x8290",
    "size_orig": 104,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1375,7 +1380,7 @@
    "file": "regallo3.c",
    "orig": "0x82f8",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1383,7 +1388,7 @@
    "file": "comm3.c",
    "orig": "0x8334",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1391,7 +1396,7 @@
    "file": "comm3.c",
    "orig": "0x8370",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1399,7 +1404,7 @@
    "file": "comm3.c",
    "orig": "0x83ac",
    "size_orig": 126,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1407,7 +1412,7 @@
    "file": "comm3.c",
    "orig": "0x842a",
    "size_orig": 126,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1415,7 +1420,7 @@
    "file": "comm3.c",
    "orig": "0x84a8",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1423,7 +1428,7 @@
    "file": "comm3.c",
    "orig": "0x84e4",
    "size_orig": 60,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1431,7 +1436,7 @@
    "file": "comm3.c",
    "orig": "0x8520",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1439,7 +1444,7 @@
    "file": "comm3.c",
    "orig": "0x8550",
    "size_orig": 106,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1447,7 +1452,7 @@
    "file": "comm3.c",
    "orig": "0x85ba",
    "size_orig": 68,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1455,7 +1460,7 @@
    "file": "comm3.c",
    "orig": "0x85fe",
    "size_orig": 26,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1463,7 +1468,7 @@
    "file": "comm3.c",
    "orig": "0x8618",
    "size_orig": 28,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1471,7 +1476,7 @@
    "file": "comm3.c",
    "orig": "0x8634",
    "size_orig": 120,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1479,7 +1484,7 @@
    "file": "comm3.c",
    "orig": "0x86ac",
    "size_orig": 86,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1487,7 +1492,7 @@
    "file": "comm3.c",
    "orig": "0x8702",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1495,7 +1500,7 @@
    "file": "comm3.c",
    "orig": "0x8732",
    "size_orig": 76,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1503,7 +1508,7 @@
    "file": "comm3.c",
    "orig": "0x877e",
    "size_orig": 50,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1511,18 +1516,18 @@
    "file": "comm3.c",
    "orig": "0x87b0",
    "size_orig": 106,
-   "status": "open",
-   "note": "open: `ld 4(r15),r2; ld r3,r2; ld 2(r15),r2; ld r2,r3` for the value; with one local t the frame is right (8) and the store to 4(r15) and the copy are missing, with two (t = u = ...) the frame has a word too many; other types, block locals, comma, separate statements change nothing. ZEUS 3.21: a NAME of a union is passed by its size too. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "status": "exact",
+   "note": "ZEUS 3.21: `t = c ? szty(DOUBLE) : szty(type); return t;` (two calls, merged by popt; the value of the ?: in a temporary); a NAME of a union is passed by its size too",
    "symptoms": [
-    "S-FRAME-SIZE",
-    "S-REG-SCRATCH"
+    "S-CALL-MERGED",
+    "S-FRAME-TEMP"
    ]
   },
   "where": {
    "file": "comm3.c",
    "orig": "0x881a",
    "size_orig": 28,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1530,7 +1535,7 @@
    "file": "comm3.c",
    "orig": "0x8836",
    "size_orig": 50,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1538,7 +1543,7 @@
    "file": "comm3.c",
    "orig": "0x8868",
    "size_orig": 44,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1546,7 +1551,7 @@
    "file": "comm3.c",
    "orig": "0x8894",
    "size_orig": 16,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1554,7 +1559,7 @@
    "file": "comm3.c",
    "orig": "0x88a4",
    "size_orig": 26,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1562,7 +1567,7 @@
    "file": "comm3.c",
    "orig": "0x88be",
    "size_orig": 24,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1570,7 +1575,7 @@
    "file": "comm3.c",
    "orig": "0x88d6",
    "size_orig": 212,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1578,7 +1583,7 @@
    "file": "comm3.c",
    "orig": "0x89aa",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1586,7 +1591,7 @@
    "file": "comm3.c",
    "orig": "0x89f4",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1594,7 +1599,7 @@
    "file": "comm3.c",
    "orig": "0x8a1e",
    "size_orig": 124,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1602,7 +1607,7 @@
    "file": "comm3.c",
    "orig": "0x8a9a",
    "size_orig": 30,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1610,7 +1615,7 @@
    "file": "wrt3.c",
    "orig": "0x8ab8",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1618,7 +1623,7 @@
    "file": "wrt3.c",
    "orig": "0x8ae2",
    "size_orig": 6,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1626,7 +1631,7 @@
    "file": "wrt3.c",
    "orig": "0x8ae8",
    "size_orig": 90,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1634,7 +1639,7 @@
    "file": "wrt3.c",
    "orig": "0x8b42",
    "size_orig": 866,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1642,7 +1647,7 @@
    "file": "wrt3.c",
    "orig": "0x8ea4",
    "size_orig": 92,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1650,7 +1655,7 @@
    "file": "wrt3.c",
    "orig": "0x8f00",
    "size_orig": 512,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1658,7 +1663,7 @@
    "file": "regs3.c",
    "orig": "0x9100",
    "size_orig": 8,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1666,7 +1671,7 @@
    "file": "regs3.c",
    "orig": "0x9108",
    "size_orig": 58,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1674,7 +1679,7 @@
    "file": "regs3.c",
    "orig": "0x9142",
    "size_orig": 54,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1682,7 +1687,7 @@
    "file": "regs3.c",
    "orig": "0x9178",
    "size_orig": 390,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1690,7 +1695,7 @@
    "file": "regs3.c",
    "orig": "0x92fe",
    "size_orig": 242,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1698,7 +1703,7 @@
    "file": "regs3.c",
    "orig": "0x93f0",
    "size_orig": 200,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1706,7 +1711,7 @@
    "file": "regs3.c",
    "orig": "0x94b8",
    "size_orig": 332,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1714,7 +1719,7 @@
    "file": "regs3.c",
    "orig": "0x9604",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1722,7 +1727,7 @@
    "file": "regs3.c",
    "orig": "0x964e",
    "size_orig": 78,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1730,7 +1735,7 @@
    "file": "regs3.c",
    "orig": "0x969c",
    "size_orig": 48,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1738,7 +1743,7 @@
    "file": "regs3.c",
    "orig": "0x96cc",
    "size_orig": 172,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1746,7 +1751,7 @@
    "file": "regs3.c",
    "orig": "0x9778",
    "size_orig": 74,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1754,7 +1759,7 @@
    "file": "regs3.c",
    "orig": "0x97c2",
    "size_orig": 38,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1762,7 +1767,7 @@
    "file": "regs3.c",
    "orig": "0x97e8",
    "size_orig": 42,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1770,7 +1775,7 @@
    "file": "regs3.c",
    "orig": "0x9812",
    "size_orig": 34,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1778,7 +1783,7 @@
    "file": "regs3.c",
    "orig": "0x9834",
    "size_orig": 12,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1786,7 +1791,7 @@
    "file": "regs3.c",
    "orig": "0x9840",
    "size_orig": 70,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1794,7 +1799,7 @@
    "file": "regs3.c",
    "orig": "0x9886",
    "size_orig": 2064,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1802,7 +1807,7 @@
    "file": "regs3.c",
    "orig": "0xa096",
    "size_orig": 94,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1810,7 +1815,7 @@
    "file": "regs3.c",
    "orig": "0xa0f4",
    "size_orig": 140,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1818,7 +1823,7 @@
    "file": "regs3.c",
    "orig": "0xa180",
    "size_orig": 102,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1826,7 +1831,7 @@
    "file": "regs3.c",
    "orig": "0xa1e6",
    "size_orig": 154,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1834,7 +1839,7 @@
    "file": "regs3.c",
    "orig": "0xa280",
    "size_orig": 142,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1842,7 +1847,7 @@
    "file": "regs3.c",
    "orig": "0xa30e",
    "size_orig": 160,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1850,7 +1855,7 @@
    "file": "regs3.c",
    "orig": "0xa3ae",
    "size_orig": 440,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1858,7 +1863,7 @@
    "file": "regs3.c",
    "orig": "0xa566",
    "size_orig": 324,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1866,7 +1871,7 @@
    "file": "regs3.c",
    "orig": "0xa6aa",
    "size_orig": 358,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1874,7 +1879,7 @@
    "file": "regs3.c",
    "orig": "0xa810",
    "size_orig": 126,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1882,7 +1887,7 @@
    "file": "regs3.c",
    "orig": "0xa88e",
    "size_orig": 50,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1890,7 +1895,7 @@
    "file": "lcl3.c",
    "orig": "0xa8c0",
    "size_orig": 978,
-   "status": "open",
+   "status": "exact",
    "note": "as codgen; ra is declared and used by the nonsegmented version only",
    "symptoms": []
   },
@@ -1898,7 +1903,7 @@
    "file": "lcl3.c",
    "orig": "0xac92",
    "size_orig": 68,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1906,7 +1911,7 @@
    "file": "lcl3.c",
    "orig": "0xacd6",
    "size_orig": 922,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1914,7 +1919,7 @@
    "file": "tr3.c",
    "orig": "0xb070",
    "size_orig": 68,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1922,7 +1927,7 @@
    "file": "tr3.c",
    "orig": "0xb0b4",
    "size_orig": 208,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1930,7 +1935,7 @@
    "file": "tr3.c",
    "orig": "0xb184",
    "size_orig": 184,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1938,7 +1943,7 @@
    "file": "tr3.c",
    "orig": "0xb23c",
    "size_orig": 50,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1946,7 +1951,7 @@
    "file": "tr3.c",
    "orig": "0xb26e",
    "size_orig": 236,
-   "status": "open",
+   "status": "exact",
    "note": "as codgen; the symbols that take the offset of the left side: none, symtab0, fpsym1, fpsym2",
    "symptoms": []
   },
@@ -1954,7 +1959,7 @@
    "file": "optim3.c",
    "orig": "0xb35a",
    "size_orig": 1582,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1962,7 +1967,7 @@
    "file": "optim3.c",
    "orig": "0xb988",
    "size_orig": 728,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1970,7 +1975,7 @@
    "file": "optim3.c",
    "orig": "0xbc60",
    "size_orig": 156,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1978,7 +1983,7 @@
    "file": "optim3.c",
    "orig": "0xbcfc",
    "size_orig": 302,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   },
@@ -1986,7 +1991,7 @@
    "file": "optim3.c",
    "orig": "0xbe2a",
    "size_orig": 34,
-   "status": "open",
+   "status": "exact",
    "note": "",
    "symptoms": []
   }
