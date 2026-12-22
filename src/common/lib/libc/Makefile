@@ -19,7 +19,9 @@ CAS = casvw
 AS = as
 BUILDDIR =
 SHIP =
-MKAR = sh ../../mkar.sh
+# the archives by ar until the members of ZEUS 3.21 are all there (increment 210: the table of arhdr.s holds the headers and sizes
+# of WEGA 3.1's members, which no longer fit); then arhdr.s with the headers of ZEUS's archives and mkar.sh again
+MKAR = sh ../../../shipar.sh
 # the stdio.h of the time for printf.c
 OLDH = -I../../../../../../old/head/oldv7
 # ZEUS 3.21 (increment 210): the members ZEUS built again with the shipped cc of WEGA (printf, doscan, getgrent, qsort,

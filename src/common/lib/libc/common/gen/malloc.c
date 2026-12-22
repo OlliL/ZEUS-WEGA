@@ -255,7 +255,11 @@ unsigned nbytes;
 char *
 calloc(num, size)
 unsigned num;
+#ifndef SEG
 unsigned size;
+#else
+int size;		/* ZEUS 3.21: unsigned in libc.a only */
+#endif
 {
 #ifndef SEG
 	register int *q;
@@ -265,7 +269,7 @@ unsigned size;
 	register m;
 	register char *mp;
 #ifdef SEG
-	int spare;		/* unused: the frame of the original is 2 bytes larger (cause not found) */
+	long spare;		/* unused: the frame of the original is 4 bytes larger (cause not found; WEGA 3.1: 2, an int) */
 #endif
 	char *malloc();
 

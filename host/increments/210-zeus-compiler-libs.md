@@ -63,6 +63,15 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    dial (9272 bytes, new; ZEUS's strings: /usr/lib/uucp/L-devices, /usr/spool/uucp/LCK.., "write to acu", "%s: Semaphore failure"):
    System V's port/gen/dial.c is near (it needs string.h, which WEGA and ZEUS lack): to be fitted. Still open of libc.a: ctime,
    crypt, dial, Library.SC and the archive headers (arhdr.s) with ZEUS's members; of slibc.a also doprnt, malloc, sprofil.
+   Later the same day: sprofil of slibc.a (r7 in place of r8 and r9) and malloc of slibc.a (calloc keeps int size; its frame 4 bytes
+   larger, long spare, an odd form, cause not found) byte-identical; Library.SC of ZEUS in both archives. The archives are made by ar
+   (MKAR = shipar.sh) until every member is ZEUS's: the table of arhdr.s held WEGA's headers and sizes, the archive mkar.sh made with
+   the changed member lists was broken (the commit 49272c75 did not build: gld found nothing in slibc.a; fixed). Open of the libc:
+   ctime, crypt, dial; doprnt of slibc.a (ZEUS 70 bytes more code than doprnt 0_9 by sccvl, the same symbols); then arhdr.s with
+   ZEUS's headers and mkar.sh. checkall -b ALL OK.
+   The passes of ZEUS (measured 2026-12-22): cpp 17966 bytes (WEGA 16522), cparse 83952 (67520; vz 66740), codgen 79092 (80884),
+   popt 26366 (25620), gopt the same but for its strings; their SCCS lines are gone (only malloc.c 3.3 of the libc): step 3 is a
+   reconstruction of its own size, from the binaries, WEGA's passes as the start.
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
