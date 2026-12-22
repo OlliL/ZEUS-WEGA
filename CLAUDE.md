@@ -1,14 +1,14 @@
 # WEGA tool chain: instructions for Claude
 
 Project: rebuild the WEGA (Z8000/P8000) tool chain and system sources, output-identical to the
-originals. Branch `wega31` of github.com/OlliL/ZEUS-WEGA (the history of github.com/OlliL/P8000 in it). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
+originals. Branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
 ## Rules
 
 - Conversation in German, short messages. Git content (files, commits) in English.
-- Commits are allowed, but pushes are not. Only allowed branch to work on is `wega31`.
+- Commits are allowed, but pushes are not. Only allowed branch to work on is `zeus321`; `wega31` and `master` are not changed.
 - `host/increments/` holds only the plan (one file per increment, kept current while working); keep `host/KNOWLEDGE.md` current and say which files changed.
 - Facts only from documents or measurements; mark guesses as guesses.
 - Every bug, oddity or dead code found in an original program becomes an issue of github.com/OlliL/ZEUS-WEGA while working
