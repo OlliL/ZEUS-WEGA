@@ -50,8 +50,14 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
    stripped, byte-identical with WEGA 3.1; cat, ls, sort, stty, sum with ccvw, sccvw as with cc, scc (stripped; the .s the same);
    `oldcc.sh matrix check` clean. Not yet the release (one proof at the end, step 7). Measured: each
    pass byte-identical with the shipped one; the programs of the shipped cc built with ccvw, sccvw.
-2. [ ] The other versions on vw: every path of the system in `old/cc/cc.c` (and `oldroot.sh`) to the part of vw; `make -C host oldroot`,
+2. [x] The other versions on vw: every path of the system in `old/cc/cc.c` (and `oldroot.sh`) to the part of vw; `make -C host oldroot`,
    `host/recon/oldcc.sh matrix check`; every file of `host/COVERAGE.md` built by an old compiler still exact.
+   Done 2026-12-22: every old driver runs the cpp, cas (but v0, v0p, vc: /lib/old/cas), ld and sld of /lib/vw; vz, vq, vm, vl the
+   shipped passes of /lib/vw; the shipped driver (SHIPDRV) unchanged; oldroot.sh needs nothing. Measured: the 23 drivers of
+   tmp/oldroot before and after on cat, sort, sum (-S and linked, stripped): 138 of 138 the same; without lib/vw/codgen ccvm stops
+   ("cannot load /bin/../lib/vw/codgen"), without lib/vw/cas ccv1. The files of COVERAGE.md: with the release at the end (step 7).
+   Still of the system: the tools that build `old/` itself (the cc, cas, ld, sld, ar of its Makefiles, stage1 builds the old
+   compilers with the shipped cc) and gopt, crt0, libc; the first with step 6, crt0 and libc with step 3.
 3. [ ] The libc of WEGA 3.1 in `old/`: its sources (today `src/common/lib/libc`) as the base of `old/lib/oldlibc` ("../libc"), built as
    `libc-v21.a`, `slibc-v14.a` with the crt0 files; vw links with them; byte-identical with `/lib/libc.a`, `/lib/slibc.a`.
 4. [ ] The headers: what the old versions read from `/usr/include` (cpp of vw, the -I of the Makefiles), the headers of WEGA 3.1 in
@@ -77,3 +83,4 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
 
 - 2026-12-22: created; the measure of `old/cc` without switches.
 - 2026-12-22: step 1 (vw).
+- 2026-12-22: step 2 (the old drivers on vw).

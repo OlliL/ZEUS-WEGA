@@ -51,11 +51,7 @@ FILE	*diag = stderr;
 static int	intign, quitign, hupign, termign;
 static int	unused1, nfiles;
 char	*fname = "basic";
-#ifdef OLD_VW
-char	*cpp		= "/lib/vw/cpp";	/* vw: the cpp of WEGA 3.1 (ZEUS 3.21 has another) */
-#else
 char	*cpp		= "/lib/cpp";
-#endif
 #ifdef OLD_V0Z
 /* ccv0z (v0z/Makefile): v0 with the code generator of the Zilog programs (1981) in /lib/v0z */
 char	*cparse		= "/lib/v0/cparse";
@@ -147,22 +143,22 @@ char	*popt		= "/lib/vk/spopt";
 /* ccvz (nonsegvz): the shipped passes with the cparse of local (02/84) in /lib/vz (OLD_D12B) */
 char	*cparse		= "/lib/vz/cparse";
 char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/codgen";
-char	*popt		= "/lib/popt";
+char	*codgen		= "/lib/vw/codgen";
+char	*popt		= "/lib/vw/popt";
 #else
 #ifdef OLD_VQ
 /* ccvq (nonsegvq): the shipped passes with the codgen of the spooler programs (dqueuer, nq, xq, lpr) in /lib/vq (OLD_D65) */
-char	*cparse		= "/lib/cparse";
+char	*cparse		= "/lib/vw/cparse";
 char	*gopt		= "/lib/gopt";
 char	*codgen		= "/lib/vq/codgen";
-char	*popt		= "/lib/popt";
+char	*popt		= "/lib/vw/popt";
 #else
 #ifdef OLD_VM
 /* ccvm (nonsegvm): the shipped passes with the cparse of the programs of 11/18/83 in /lib/vm (OLD_D1S) */
 char	*cparse		= "/lib/vm/cparse";
 char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/codgen";
-char	*popt		= "/lib/popt";
+char	*codgen		= "/lib/vw/codgen";
+char	*popt		= "/lib/vw/popt";
 #else
 #ifdef OLD_VL
 /* ccvl, sccvl (nonsegvl, segvl): the shipped passes with the code generator of libc.a and slibc.a in /lib/vl
@@ -170,11 +166,11 @@ char	*popt		= "/lib/popt";
 char	*cparse		= SEG("/lib/vm/cparse", "/lib/vl/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/vl/codgen", "/lib/vl/scodgen");
-char	*popt		= SEG("/lib/popt", "/lib/spopt");
+char	*popt		= SEG("/lib/vw/popt", "/lib/vw/spopt");
 #else
 #ifdef OLD_VW
-/* ccvw, sccvw (nonsegvw, segvw): the shipped compiler of WEGA 3.1 as an old version (increment 205): its passes, cpp, cas, ld
-   and sld in /lib/vw; gopt is the system's (ZEUS 3.21 changes only its strings) */
+/* ccvw, sccvw (nonsegvw, segvw): the shipped compiler of WEGA 3.1 as an old version (increment 205): its passes in /lib/vw (cpp,
+   cas, ld and sld of /lib/vw are those of every old version); gopt is the system's (ZEUS 3.21 changes only its strings) */
 char	*cparse		= SEG("/lib/vw/cparse", "/lib/vw/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/vw/codgen", "/lib/vw/scodgen");
@@ -207,16 +203,16 @@ char	*clist		= "/lib/clist";
 /* v0, v0p and sccvc: the assembler with the early jump optimization (../cas/old) */
 char	*cas		= "/lib/old/cas";
 #else
-#ifdef OLD_VW
-char	*cas		= "/lib/vw/cas";
-#else
+#ifdef SHIPDRV
 char	*cas		= "/bin/cas";
-#endif
-#endif
-#ifdef OLD_VW
-char	*ld		= SEG("/lib/vw/ld", "/lib/vw/sld");
 #else
+char	*cas		= "/lib/vw/cas";	/* the old versions: the cas of WEGA 3.1 (vw, increment 205) */
+#endif
+#endif
+#ifdef SHIPDRV
 char	*ld		= SEG("/bin/ld", "/bin/sld");
+#else
+char	*ld		= SEG("/lib/vw/ld", "/lib/vw/sld");	/* the old versions: the ld and sld of WEGA 3.1 (vw) */
 #endif
 char	*fpf		= "/z/bin/lib/fpf";
 char	*fpe		= SEG("/z/bin/lib/fpe.o", "/z/bin/lib/sfpe.o");
@@ -295,8 +291,8 @@ char	*alloc(), *savestr(), *cat(), *basename(), *lastchar(), *setsuf(), *cutsuf(
 #ifndef SHIPDRV
 /*
  * The old compilers (not in the originals): their own passes, /lib/vN and /lib/old, are looked for relative to the directory
- * of the driver (DIR/ccvN: DIR/../lib/vN), so that the tree of make oldinstall can stand anywhere: the passes, cas, and cpp and
- * ld when they are in /lib/vN (vw). The rest (gopt, crt0.o, libc.a, and the shipped passes a version takes) is that of the system.
+ * of the driver (DIR/ccvN: DIR/../lib/vN), so that the tree of make oldinstall can stand anywhere: the passes, and cpp, cas, ld,
+ * sld of WEGA 3.1 in /lib/vw (increment 205; v0, v0p, vc: the cas of /lib/old). The rest (gopt, crt0.o, libc.a) is that of the system.
  */
 static char	*owndir;	/* the directory of the driver with a / at its end, 0: not found */
 
@@ -373,7 +369,7 @@ char	**argv;
 	codgen = ownpass(codgen);
 	popt = ownpass(popt);
 	cas = ownpass(cas);
-	cpp = ownpass(cpp);
+	cpp = ownpass("/lib/vw/cpp");	/* the old versions: the cpp of WEGA 3.1 (vw, increment 205) */
 	ld = ownpass(ld);
 #endif
 	av = (char **)alloc((argc + 20) * 2);
