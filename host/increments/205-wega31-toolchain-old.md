@@ -1,0 +1,60 @@
+# 205 The tool chain of WEGA 3.1 as an old version (vw)
+
+## Status
+
+open (active). Created 2026-12-22 (owner): before ZEUS's compiler and libraries come into `src/` (210), today's compiler and libc
+become versions of `old/`, as the other old compilers and libraries are.
+
+## Goal
+
+The shipped compiler of WEGA 3.1 is an old compiler like v0 ... vz: the version **vw** (drivers `ccvw`, `sccvw`, its passes in
+`/lib/vw`), built from `old/cc` without any switch; today's libc is an old libc (`libc-v21.a`, `slibc-v14.a`). Nothing of `old/` takes
+a part of the system any more (`/lib/cpp`, `/lib/gopt`, `/lib/cparse`, `/lib/codgen`, `/lib/popt`, `/bin/cas`, `/bin/ld`, `/bin/sld`, the
+crt0 files, `/lib/libc.a`, `/lib/slibc.a`, the headers): when `src/` becomes ZEUS 3.21, every old version builds what it builds today.
+
+## Done when
+
+- `ccvw`, `sccvw` and their passes are built by `old/` (make stage1) and give the bytes of the shipped cc and scc of WEGA 3.1: every
+  program of WEGA that the shipped cc built is byte-identical when built with `ccvw` or `sccvw`.
+- `libc-v21.a` and `slibc-v14.a` are byte-identical with `/lib/libc.a` and `/lib/slibc.a` of WEGA 3.1, built from sources in `old/`.
+- The other versions of `old/` take what they took from the system from vw; the libraries libc-vN.a take their members "of ../libc"
+  from the sources of the libc of WEGA 3.1 in `old/`.
+- The release of WEGA 3.1 (`make -C host release`) is still 1197 of 1197 and checkall passes.
+
+## Read first
+
+- `old/OLDCC.md` sections 1 and 2 (terms, the versions); `old/cc/README.md`; `old/Makefile`; `old/lib/oldlibc/Makefile` (head).
+
+## Known
+
+- 2026-12-22, measured: `old/cc` with every `OLD_` switch taken out (`unifdef -U...`) is the source of `src/common/cmd/cc` but for the
+  include of `../oldcc.h` in `cparse/mfile1` and `codgen/mfile3` (which only sets switches); the Makefiles differ (the version targets).
+- The drivers of the old versions (`old/cc/cc.c`) run the passes of the system where a version has none of its own: `/lib/cpp` and
+  `/lib/gopt` (all), `/lib/cparse` (vq), `/lib/codgen` (vm, vz), `/lib/popt` (vm, vz, vq, vl), all three (the plain driver), `/bin/cas`
+  (all but v0, v0p: `/lib/old/cas`), `/bin/ld`, `/bin/sld`, `/lib/crt0.o` ..., `/lib/libc.a`, `/lib/slibc.a`; cpp reads `/usr/include`.
+- `old/lib/oldlibc`: a libc-vN.a is the members of its time (NAME/0_n) and "the other members are those of ../libc", i.e. of the libc
+  built from `src/common/lib/libc`.
+
+## Steps
+
+1. [ ] vw: the version targets of `old/cc` (driver, cpp, cparse, gopt, codgen, popt; nonsegmented and segmented) without a switch, the
+   passes in `/lib/vw`; the cas of vw from `old/cas` without `OLD_CAS`; ld and sld of WEGA 3.1 (`old/sld`, ld) for vw. Measured: each
+   pass byte-identical with the shipped one; the programs of the shipped cc built with ccvw, sccvw.
+2. [ ] The other versions on vw: every path of the system in `old/cc/cc.c` (and `oldroot.sh`) to the part of vw; `make -C host oldroot`,
+   `host/recon/oldcc.sh matrix check`; every file of `host/COVERAGE.md` built by an old compiler still exact.
+3. [ ] The libc of WEGA 3.1 in `old/`: its sources (today `src/common/lib/libc`) as the base of `old/lib/oldlibc` ("../libc"), built as
+   `libc-v21.a`, `slibc-v14.a` with the crt0 files; vw links with them; byte-identical with `/lib/libc.a`, `/lib/slibc.a`.
+4. [ ] The headers: what the old versions read from `/usr/include` (cpp of vw, the -I of the Makefiles), the headers of WEGA 3.1 in
+   `old/head` where ZEUS changes them (81 of the headers differ, `host/ZEUSPKG.md`).
+5. [ ] Other libraries (libm, libtermlib, libcurses, ...) as old versions where a program of WEGA needs the one of 3.1 (shown in 210).
+6. [ ] `old/OLDCC.md` (the version vw, section 2), `old/cc/README.md`, `host/KNOWLEDGE.md`; the release and checkall as in "Done when".
+
+## Decisions
+
+- 2026-12-22 (owner): the compiler that `old/` gives without any switch is the new old version; today's libc a new oldlibc version;
+  other libraries when they are needed.
+- 2026-12-22: the name vw (WEGA 3.1), as the letters of the other versions (vm, vz, vq, vk, vl, vc).
+
+## Log
+
+- 2026-12-22: created; the measure of `old/cc` without switches.
