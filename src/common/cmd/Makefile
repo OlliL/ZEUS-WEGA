@@ -49,7 +49,7 @@ SHIPFLAGS = -O -DSHIPPED
 # LINTINC: the lint libraries from the headers of /usr/include.
 # SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build; a variable of the command
 # line, so every sub-make has it)
-SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 CC=cc SCC=scc CAS=cas LD=ld SLD=sld OVCC=cc \
+SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 LIBCRT0= CC=cc SCC=scc CAS=cas LD=ld SLD=sld OVCC=cc \
 	CCV0=cc CCV0P=cc CCV1=cc \
 	CCV1P=cc CCV1L=cc CCV1J=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a \
 	LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a \
@@ -68,9 +68,10 @@ shipped:
 		ps) X="SCCVK=scc LIBC=/lib/slibc.a" ;; \
 		pstat) X="SCC=scc SCCVK=scc LIBC=/lib/slibc.a" ;; \
 		cc/gopt) X="SCC=scc SLD=sld LIBC=/lib/slibc.a" ;; \
+		cc/popt) X="CRT0=/lib/crt0.o LIBC=/lib/libc.a" ;; \
 		cas) X="SCC=scc SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
 		yacc) X="SCCV1=scc SLD=sld SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
-		cc/cpp|cc/cparse|cc/codgen|cc/popt|cc|dc|ed|bc|m4|error|sh|csh|units|sed|ctags|cref|make|news|queuer) X="LIBC=/lib/libc.a" ;; \
+		cc/cpp|cc/cparse|cc/codgen|cc|dc|ed|bc|m4|error|sh|csh|units|sed|ctags|cref|make|news|queuer) X="LIBC=/lib/libc.a" ;; \
 		comm.d) X="LIBC=/lib/libc.a LIBCS=/lib/libc.a" ;; \
 		text) X="LIBC=/lib/libc.a LIBL=/lib/libl.a" ;; \
 		spell) X="LIBC=/lib/libc.a SPLIT=-i" ;; \
@@ -80,7 +81,7 @@ shipped:
 		awk) X="LIBC=/lib/libc.a LIBM=/lib/libm.a" ;; \
 		remote) X="LIBC_V14= LIBC=/lib/libc.a" ;; \
 		plz|plz/uimage|plz/sys) X="LIBC=/lib/libc.a" ;; \
-		plz/asm) X="LIBC=/lib/libc.a BSS=0x6e00" ;; \
+		plz/asm) X="LIBC=/lib/libc.a BSS=0x6f00" ;; \
 		plz/cg) X="LIBC=/lib/libc.a" ;; \
 		zmenu) X="LIBC=/lib/libc.a LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \
 		screen) X="LIBC=/lib/libc.a LIBSCREEN=/usr/lib/libscreen.a LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \

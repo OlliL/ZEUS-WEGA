@@ -27,6 +27,8 @@ STRIP = strip
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
+# the crt0.o of the libc; empty in make shipped, which does not build the libc in its place
+LIBCRT0 = ../../../lib/libc/build/nonseg/crt0.o
 LIBC = ../../../../../old/lib/libc-v15.a
 COBJS = cpp.o cpy.o
 
@@ -47,8 +49,8 @@ cpy.c: cpy.y
 	mv y.tab.c cpy.c
 
 # the crt0.o of the libc (ZEUS's /lib/crt0.o)
-crt0.o: ../../../lib/libc/build/nonseg/crt0.o
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else cp ../../../lib/libc/build/nonseg/crt0.o $@; fi
+crt0.o: $(LIBCRT0)
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else cp $(LIBCRT0) $@; fi
 
 install: cpp
 	sh ../../../../mkdirs.sh $(PREFIX)/lib

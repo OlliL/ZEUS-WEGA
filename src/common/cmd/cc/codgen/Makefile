@@ -25,6 +25,8 @@ LIBC = ../../../../../../../old/lib/libc-v15.a
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
+# the crt0.o of the libc; empty in make shipped, which does not build the libc in its place
+LIBCRT0 = ../../../lib/libc/build/nonseg/crt0.o
 
 NONSEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 SEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
@@ -58,8 +60,8 @@ install: $(ALL_TARGETS)
 # CRT0 Target
 ##################
 # the crt0.o of the libc (ZEUS's /lib/crt0.o)
-crt0.o: ../../../lib/libc/build/nonseg/crt0.o
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else cp ../../../lib/libc/build/nonseg/crt0.o $@; fi
+crt0.o: $(LIBCRT0)
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else cp $(LIBCRT0) $@; fi
 
 ##################
 # bin targets

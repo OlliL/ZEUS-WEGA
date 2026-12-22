@@ -213,7 +213,8 @@ texts: xstr $(ZFILES)
 	done
 	touch texts
 
-# a make of its own: it sees the times of the yNAME.c after the run above
+# a make of its own: it sees the times of the yNAME.c after the run above. The yNAME.c are through cc -E already: no
+# $(OPTIONS) there, with them and $(INC) the line for cpp is longer than the 200 bytes cc has for it (cmd in cc.c)
 objs: texts shrink.sh
 	$(MAKE) $(MAKEARGS) objects CCV0A="$(CCV0A)" CFLAGS="$(CFLAGS)" SHIP="$(SHIP)" RUN="$(RUN)"
 	touch objs
@@ -221,157 +222,157 @@ objs: texts shrink.sh
 objects: $(OBJS) strings.o
 
 ex.o: yex.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex.c
 	sh shrink.sh yex.s
 	$(CCV0A) -c $(INC) yex.s
 	mv yex.o ex.o ; rm -f yex.s
 
 ex_addr.o: yex_addr.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_addr.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_addr.c
 	sh shrink.sh yex_addr.s
 	$(CCV0A) -c $(INC) yex_addr.s
 	mv yex_addr.o ex_addr.o ; rm -f yex_addr.s
 
 ex_cmds.o: yex_cmds.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_cmds.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_cmds.c
 	sh shrink.sh yex_cmds.s
 	$(CCV0A) -c $(INC) yex_cmds.s
 	mv yex_cmds.o ex_cmds.o ; rm -f yex_cmds.s
 
 ex_cmds2.o: yex_cmds2.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_cmds2.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_cmds2.c
 	sh shrink.sh yex_cmds2.s
 	$(CCV0A) -c $(INC) yex_cmds2.s
 	mv yex_cmds2.o ex_cmds2.o ; rm -f yex_cmds2.s
 
 ex_cmdsub.o: yex_cmdsub.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_cmdsub.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_cmdsub.c
 	sh shrink.sh yex_cmdsub.s
 	$(CCV0A) -c $(INC) yex_cmdsub.s
 	mv yex_cmdsub.o ex_cmdsub.o ; rm -f yex_cmdsub.s
 
 ex_data.o: yex_data.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_data.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_data.c
 	sh shrink.sh yex_data.s
 	$(CCV0A) -c $(INC) yex_data.s
 	mv yex_data.o ex_data.o ; rm -f yex_data.s
 
 ex_get.o: yex_get.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_get.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_get.c
 	sh shrink.sh yex_get.s
 	$(CCV0A) -c $(INC) yex_get.s
 	mv yex_get.o ex_get.o ; rm -f yex_get.s
 
 ex_io.o: yex_io.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_io.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_io.c
 	sh shrink.sh yex_io.s
 	$(CCV0A) -c $(INC) yex_io.s
 	mv yex_io.o ex_io.o ; rm -f yex_io.s
 
 ex_put.o: yex_put.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_put.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_put.c
 	sh shrink.sh yex_put.s
 	$(CCV0A) -c $(INC) yex_put.s
 	mv yex_put.o ex_put.o ; rm -f yex_put.s
 
 ex_re.o: yex_re.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_re.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_re.c
 	sh shrink.sh yex_re.s
 	$(CCV0A) -c $(INC) yex_re.s
 	mv yex_re.o ex_re.o ; rm -f yex_re.s
 
 ex_set.o: yex_set.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_set.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_set.c
 	sh shrink.sh yex_set.s
 	$(CCV0A) -c $(INC) yex_set.s
 	mv yex_set.o ex_set.o ; rm -f yex_set.s
 
 ex_subr.o: yex_subr.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_subr.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_subr.c
 	sh shrink.sh yex_subr.s
 	$(CCV0A) -c $(INC) yex_subr.s
 	mv yex_subr.o ex_subr.o ; rm -f yex_subr.s
 
 ex_temp.o: yex_temp.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_temp.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_temp.c
 	sh shrink.sh yex_temp.s
 	$(CCV0A) -c $(INC) yex_temp.s
 	mv yex_temp.o ex_temp.o ; rm -f yex_temp.s
 
 ex_tty.o: yex_tty.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_tty.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_tty.c
 	sh shrink.sh yex_tty.s
 	$(CCV0A) -c $(INC) yex_tty.s
 	mv yex_tty.o ex_tty.o ; rm -f yex_tty.s
 
 ex_unix.o: yex_unix.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_unix.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_unix.c
 	sh shrink.sh yex_unix.s
 	$(CCV0A) -c $(INC) yex_unix.s
 	mv yex_unix.o ex_unix.o ; rm -f yex_unix.s
 
 ex_v.o: yex_v.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_v.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_v.c
 	sh shrink.sh yex_v.s
 	$(CCV0A) -c $(INC) yex_v.s
 	mv yex_v.o ex_v.o ; rm -f yex_v.s
 
 ex_vadj.o: yex_vadj.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vadj.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_vadj.c
 	sh shrink.sh yex_vadj.s
 	$(CCV0A) -c $(INC) yex_vadj.s
 	mv yex_vadj.o ex_vadj.o ; rm -f yex_vadj.s
 
 ex_vget.o: yex_vget.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vget.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_vget.c
 	sh shrink.sh yex_vget.s
 	$(CCV0A) -c $(INC) yex_vget.s
 	mv yex_vget.o ex_vget.o ; rm -f yex_vget.s
 
 ex_vmain.o: yex_vmain.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vmain.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_vmain.c
 	sh shrink.sh yex_vmain.s
 	$(CCV0A) -c $(INC) yex_vmain.s
 	mv yex_vmain.o ex_vmain.o ; rm -f yex_vmain.s
 
 ex_voper.o: yex_voper.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_voper.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_voper.c
 	sh shrink.sh yex_voper.s
 	$(CCV0A) -c $(INC) yex_voper.s
 	mv yex_voper.o ex_voper.o ; rm -f yex_voper.s
 
 ex_vops.o: yex_vops.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vops.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_vops.c
 	sh shrink.sh yex_vops.s
 	$(CCV0A) -c $(INC) yex_vops.s
 	mv yex_vops.o ex_vops.o ; rm -f yex_vops.s
 
 ex_vops2.o: yex_vops2.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vops2.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_vops2.c
 	sh shrink.sh yex_vops2.s
 	$(CCV0A) -c $(INC) yex_vops2.s
 	mv yex_vops2.o ex_vops2.o ; rm -f yex_vops2.s
 
 ex_vops3.o: yex_vops3.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vops3.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_vops3.c
 	sh shrink.sh yex_vops3.s
 	$(CCV0A) -c $(INC) yex_vops3.s
 	mv yex_vops3.o ex_vops3.o ; rm -f yex_vops3.s
 
 ex_vput.o: yex_vput.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vput.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_vput.c
 	sh shrink.sh yex_vput.s
 	$(CCV0A) -c $(INC) yex_vput.s
 	mv yex_vput.o ex_vput.o ; rm -f yex_vput.s
 
 ex_vwind.o: yex_vwind.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yex_vwind.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yex_vwind.c
 	sh shrink.sh yex_vwind.s
 	$(CCV0A) -c $(INC) yex_vwind.s
 	mv yex_vwind.o ex_vwind.o ; rm -f yex_vwind.s
 
 printf.o: yprintf.c shrink.sh
-	$(CCV0A) -S $(CFLAGS) $(OPTIONS) $(INC) yprintf.c
+	$(CCV0A) -S $(CFLAGS) $(INC) yprintf.c
 	sh shrink.sh yprintf.s
 	$(CCV0A) -c $(INC) yprintf.s
 	mv yprintf.o printf.o ; rm -f yprintf.s

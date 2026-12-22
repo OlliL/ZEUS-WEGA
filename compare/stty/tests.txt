@@ -31,8 +31,10 @@ step: stty -a
 step: stty -g
 
 == speeds
-# each one set and printed; 50, 1800, extb (System III) are no WEGA speeds
+# each one set and printed; 50, 1800, extb (System III) are no WEGA speeds; exta is 016 (19200) in the termio.h of ZEUS 3.21,
+# which the source takes (increment 210), 017 in WEGA's
 -- case
+fixed: output ':bf:' ':be:'
 step: stty sane
 step: stty 0
 step: stty -g

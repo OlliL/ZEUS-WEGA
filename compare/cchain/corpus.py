@@ -10,7 +10,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'host', 'recon'))
+sys.path.insert(0, os.path.join(REPO, 'host', 'tools'))
 import corpusc  # noqa: E402
+import paths  # noqa: E402
 
 NAME = 'cchain'
 ORIG = 'bin/cc'
@@ -23,12 +25,20 @@ CANDIDATES = {'host': 'host/cc/cc'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 
 
-def derived(passes, crt0, libc):
-    """DEPENDS, ROOT_FILES that follow from the passes and the start-up file and library (also for scchain)"""
-    return {'host': [v[0] for v in passes.values()]}, ['usr/include', 'bin/mv', crt0, libc] + [v[1] for v in passes.values()]
+# the passes that are ZEUS 3.21's (increment 210): the original driver runs them from ZEUS_ROOT, laid over the tree of WEGA; the
+# others are still WEGA's. A pass that becomes ZEUS's is added here (also in compare/scchain/corpus.py)
+ZEUS = ('cpp', 'codgen', 'popt')
 
 
-DEPENDS, ROOT_FILES = derived(PASSES, CRT0, LIBC)
+def derived(passes, crt0, libc, zeus):
+    """DEPENDS, ROOT_FILES, COMPANIONS that follow from the passes, those of ZEUS and the start-up file and library (also for
+    scchain); ZEUS's passes stand in ROOT_FILES with their whole path: they are part of the key of the original's results"""
+    z = {passes[p][1]: os.path.join(paths.ZEUS_ROOT, passes[p][1]) for p in zeus}
+    return ({'host': [v[0] for v in passes.values()]},
+            ['usr/include', 'bin/mv', crt0, libc] + [z.get(v[1], v[1]) for v in passes.values()], {'orig': z})
+
+
+DEPENDS, ROOT_FILES, COMPANIONS = derived(PASSES, CRT0, LIBC, ZEUS)
 
 
 def HOST_ENV(root):

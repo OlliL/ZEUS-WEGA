@@ -19,6 +19,7 @@ CANDIDATES = {'wega': 'src/wega/cmd/bcmp'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
+RC_UNDEFINED = True   # after the comparison main ends without exit: the status is what main leaves in r2
 
 
 def generate(g):
