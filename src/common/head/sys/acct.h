@@ -1,4 +1,4 @@
-/* acct.h */
+/* @[$]acct.h	4.1  08/27/83 13:30:33 - Zilog Inc */
 
 /*
  * Accounting structures

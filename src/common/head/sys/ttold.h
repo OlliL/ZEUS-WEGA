@@ -1,4 +1,4 @@
-/* ttold.h */
+/* @[$]ttold.h	4.2  06/11/84 12:31:31 - Zilog Inc */
 
 /*
  * This module is contains the old terminal structure and defines for the old 

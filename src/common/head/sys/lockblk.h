@@ -1,4 +1,4 @@
-/* lockblk.h */
+/* @[$]lockblk.h	4.1  06/11/84 12:31:02 - Zilog Inc */
 
 struct lockblk 
 {

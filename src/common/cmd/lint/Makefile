@@ -28,6 +28,8 @@ SHELL = /bin/sh
 
 PREFIX = /
 HEAD = ../../head
+# WEGA's version of the headers ZEUS 3.21 changes in content (stdio.h, sgtty.h, ...; increment 210): taken from here when it is here
+HEADW = ../../../wega/head
 CCV1P = ccv1p
 CAS = casvw
 LD = ldvw
@@ -104,10 +106,10 @@ crt0-lint2.o: crt0-lint2.s
 /lib/libc.a:
 
 # one rule with one target (a rule with several targets would run its commands once for each of them under make -j)
-headers: $(HEAD)/stdio.h
+headers: $(HEAD)/ctype.h
 	sh ../../../mkdirs.sh include/sys
-	for f in $(B2) ; do sed '2{/^$$/d;}' $(HEAD)/$$f > include/$$f ; done
-	for f in $(NBJ) ; do awk '$$0 == "" {next} $$0 == "{" && have == 1 { printf "%s{\n", prev; have = 0; next } have == 1 { print prev } { prev = $$0; have = 1 } END { if (have == 1) print prev }' $(HEAD)/$$f > include/$$f ; done
+	for f in $(B2) ; do h=$(HEADW)/$$f ; [ -f $$h ] || h=$(HEAD)/$$f ; sed '2{/^$$/d;}' $$h > include/$$f ; done
+	for f in $(NBJ) ; do h=$(HEADW)/$$f ; [ -f $$h ] || h=$(HEAD)/$$f ; awk '$$0 == "" {next} $$0 == "{" && have == 1 { printf "%s{\n", prev; have = 0; next } have == 1 { print prev } { prev = $$0; have = 1 } END { if (have == 1) print prev }' $$h > include/$$f ; done
 	sed '1d' $(HEAD)/sys/times.h > include/sys/times.h
 	touch headers
 

@@ -1,4 +1,4 @@
-/* iobuf.h */
+/* @[$]iobuf.h	4.2  06/11/84 12:30:59 - Zilog Inc */
 
 /*
  * Each block device has a iobuf, which contains private state stuff and 2 list
@@ -12,11 +12,17 @@
 
 struct iobuf
 {
+	/*
+	 * The first five entries in this structure parallel the buf
+	 * structure and must remain in place in order to occupy the
+	 * same positions taken by b_flags through av_back.
+	 */
 	int		b_flags;	/* see buf.h 			      */
 	struct buf 	*b_forw;	/* first buffer for this dev 	      */
 	struct buf 	*b_back;	/* last buffer for this dev 	      */
 	struct buf 	*b_actf;	/* head of I/O queue 		      */
 	struct buf 	*b_actl;	/* tail of I/O queue 		      */
+
 	dev_t		b_dev;		/* major+minor device name 	      */
 	char		b_active;	/* busy flag 			      */
 	char		b_errcnt;	/* error count (for recovery) 	      */

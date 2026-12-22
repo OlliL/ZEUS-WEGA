@@ -1,4 +1,4 @@
-/* prim.h */
+/* @[$]prim.h	4.1  06/11/84 12:31:09 - Zilog Inc */
 
 # define NOSLEEP	0400
 # define FORCE		01000

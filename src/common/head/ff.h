@@ -1,4 +1,16 @@
-/* ff.h	*/
+/* @[$]ff.h	1.1  07/23/82 17:36:03 - Zilog Inc */
+/**************************************************************/
+/*  This program was written by Bruce S. Borden
+/*
+/*  Permission to copy, either in whole or in part, is	hereby
+/*  granted  to  anyone  wishing to do so with the restriction
+/*  that this notice must accompany any copies.
+/*
+/*  Copyright (c) 1978 by Bruce S. Borden
+/*			  The Rand Corporation
+/*			  1700 Main Street
+/*			  Santa Monica, California 90406
+/**************************************************************/
 
 /* #define DEBUG        /* for bug squashing code */
 /* #define UNIXV7       /* if this is Version 7 */

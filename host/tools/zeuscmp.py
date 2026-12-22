@@ -71,6 +71,9 @@ def main():
             why = 'not in the ZEUS root' if p not in z else 'not built' if p not in a else 'differs'
             print('%s: %s' % (why, p))
             bad += 1
+    for p in sorted(opn - every):
+        print('not there any more: take it out of OPEN_ZEUS: %s' % p)
+        bad += 1
     print('zeuscmp: %d identical with ZEUS 3.21, %d open, %d failed' % (len(same), len(opn & (every - same)), bad))
     return 1 if bad else 0
 

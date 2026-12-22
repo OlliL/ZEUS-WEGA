@@ -34,7 +34,14 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 
 ## Steps
 
-1. [ ] The headers: the ZEUS headers in `src/common/head` (or `src/zeus/head` where WEGA keeps its own; 178's rules of placement).
+1. [x] The headers: the ZEUS headers in `src/common/head` (or `src/zeus/head` where WEGA keeps its own; 178's rules of placement).
+   Done 2026-12-22 (Claude, zur Prüfung): the 62 headers that differ only in comments take ZEUS's text in `src/common/head`; the 19
+   that differ in content: WEGA's to `src/wega/head`, ZEUS's to `src/zeus/head` (an installed header cannot carry an #ifdef and be
+   byte-identical); the 11 only ZEUS has to `src/zeus/head`, `sys/pk.p` (only WEGA) to `src/wega/head`; the .contents files of
+   usr/include are the frame (270). lint builds the layouts of its libraries from WEGA's header where there is one
+   (`HEADW`); mklayout.py reads WEGA's kernel headers from `src/wega/head` first. From here on WEGA is not compared byte by byte:
+   checkall installs it, checks the files COVERAGE.md expects and runs its corpora; `release.sh` (the list of WEGA 3.1) belongs
+   to the tag v3.1-wega until 270. checkall -b: ALL OK, "176 identical with ZEUS 3.21, 1857 open".
 2. [ ] libc and slibc of ZEUS: the members by their SCCS lines against WEGA's; new members; the order of the archives.
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS

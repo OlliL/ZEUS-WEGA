@@ -1,4 +1,4 @@
-/* filsys.h */
+/* @[$]filsys.h	4.1  06/11/84 12:30:56 - Zilog Inc */
 
 /*
  * Structure of the super-block

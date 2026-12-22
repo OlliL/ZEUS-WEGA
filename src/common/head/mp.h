@@ -1,5 +1,4 @@
-/* mp.h */
-
+/* @[$]mp.h	1.1  07/23/82 17:36:07 - Zilog Inc */
 #define MINT struct mint
 MINT
 {	int len;

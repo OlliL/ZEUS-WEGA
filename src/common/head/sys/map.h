@@ -1,4 +1,4 @@
-/* map.h */
+/* @[$]map.h	4.1  06/11/84 12:31:03 - Zilog Inc */
 
 struct map
 {

@@ -1,5 +1,5 @@
-/* disasm.h */
-/* disasm/disinit  .... disassembler include file */
+/* @[$]disasm.h	1.1  07/23/82 17:35:59 - Zilog Inc */
+/*   disasm/disinit  .... disassembler include file */
 
 typedef struct address { char a_segno;
 	      long a_offset;

@@ -4,8 +4,8 @@
 # Works on copies of the files known to git (also changed and new ones, not the built ones) below CHECK_TMP, so that it
 # proves the repository alone is enough and leaves the working tree alone:
 #   1. make in src: the old compilers with the shipped tools, the libraries, the old compilers again, cmd/, uts/;
-#   2. make install PREFIX=CHECK_TMP/install: every file there against the file of the same name in WEGA with cmp (the
-#      Makefiles strip as the originals are stripped); every file host/COVERAGE.md has as exact or partial must be there
+#   2. make install PREFIX=CHECK_TMP/install: the WEGA build (not compared byte by byte since increment 210); every file
+#      host/COVERAGE.md has as exact or partial must be there
 #      (host/tools/covcheck.py; a file not listed yet is no error); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
 #      the ZEUS build (make install VARIANT=zeus) against the root of ZEUS 3.21 (ZEUS_ROOT, host/tools/zeuscmp.py): every file
 #      byte-identical or in host/OPEN_ZEUS (kept by hand; one in it that is identical now fails);
@@ -86,8 +86,6 @@ stamp() {
 	LAST=$n
 }
 
-# not byte-identical yet: reported, not counted (compare/NAME/findings.json)
-OPEN=''
 
 # the snapshot, made once: the files known to git (or the tree of the git commit CHECK_PATCH), the patch CHECK_PATCH applied
 snapshot() {
@@ -222,20 +220,10 @@ fi
 stamp '2 make install'
 # the complete root of WEGA (macOS: with getty, GETTY, init, INIT, see host/tools/wegaroot.sh)
 WR=`sh $HERE/wegaroot.sh` || { result 'reference' fail 'root of WEGA (wegaroot.sh)'; finish; }
-refof() {
-	echo $WR/$1
-}
-same=0
-o=
-for f in `cd $I && find . -type f | sed 's|^\./||' | sort`; do
-	case " $OPEN " in *" $f "*)
-		cmp -s $I/$f `refof $f` && result "$f" fail 'identical now: remove it from OPEN' || o="$o $f"
-		continue ;;
-	esac
-	r=`refof $f`
-	if cmp -s $I/$f $r; then same=`expr $same + 1`; else result "$f" fail "python3 host/tools/bincmp.py $r $I/$f"; fi
-done
-result 'install root' ok "$same files identical with WEGA ($I)"
+# WEGA is not compared byte by byte any more (owner 2026-12-22, increment 210: ZEUS's headers and strings come in; WEGA 3.1
+# byte-identical is the tag v3.1-wega): its install tree must hold what COVERAGE.md lists and the directories of WEGA, its
+# programs are checked by their corpora (3.)
+result 'install root' ok "`cd $I && find . -type f | wc -l | tr -d ' '` files installed ($I), not compared with WEGA"
 # what must be there: every file host/COVERAGE.md has as exact or partial (a directory that failed in make install leaves
 # its files out without an error of make); a file it does not list yet is no error (coverage.py takes it in after the run)
 if python3 $HERE/covcheck.py $T/tree/WEGA/host/COVERAGE.md $I > $T/covcheck.txt; then
@@ -251,13 +239,11 @@ if cmp -s $T/dirs.wega $T/dirs.install; then
 else
 	result 'install directories' fail "`diff $T/dirs.wega $T/dirs.install | head -6 | tr '\n' ' '`"
 fi
-echo "open, not counted:$o"
-stamp '2 cmp of the install root with WEGA'
+stamp '2 the install root of WEGA'
 
 # ZEUS 3.21 (increment 207): the ZEUS build (src/common and src/zeus, make install VARIANT=zeus) against the root of ZEUS, the
 # files not yet byte-identical in host/OPEN_ZEUS (kept by hand). The objects of src/common are those of the build above: no
 # source of src/common differs by system yet (#ifdef WEGA/ZEUS); the first that does needs a build of each system.
-# The comparison of the WEGA build above stays until ZEUS's own sources come in (210, owner 2026-12-22)
 IZ=$T/install.zeus
 rm -rf $IZ
 mkdir -p $IZ

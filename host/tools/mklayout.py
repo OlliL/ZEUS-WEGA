@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """mklayout.py [OUT]: the layouts of the kernel's structures (increment 162 step 5), measured with the kernel's compiler:
-the members of each structure of STRUCTS are read from its header of src/common/head/sys, a program that prints the offset and
+the members of each structure of STRUCTS are read from its header of src/common/head/sys (src/wega/head/sys first), a program that prints the offset and
 the size of every member is compiled with sccvk (the old compilers' tree OLDROOT) and run under z8k-emu; the result is
 OUT (default host/tools/kernel_layout.json): {struct: {'size': N, 'members': {name: [offset, size, element size]}}}.
 The offsets are never written by hand: run this after a change of a header. Environment: OLDROOT (default
@@ -16,6 +16,14 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 HEAD = os.path.join(REPO, 'src', 'common', 'head')
+# the headers of WEGA's kernel: those of ../../src/wega/head/sys over those of common (WEGA's version of the ones ZEUS 3.21 changes
+# in content, increment 210)
+WHEAD = os.path.join(REPO, 'src', 'wega', 'head')
+
+
+def hpath(h):
+    p = os.path.join(WHEAD, 'sys', h)
+    return p if os.path.exists(p) else os.path.join(HEAD, 'sys', h)
 # the headers in the order the kernel's sources include them (pstat.c, ps.c, df.c), and the structures measured
 INCLUDES = ['param.h', 'conf.h', 'tty.h', 'inode.h', 'text.h', 'proc.h', 'dir.h', 's.out.h', 'mmu.h',
             'user.h', 'file.h', 'mount.h', 'filsys.h', 'fblk.h', 'map.h', 'sysinfo.h']
@@ -73,11 +81,13 @@ def main(args):
     ok = False
     try:
         shutil.copytree(os.path.join(HEAD, 'sys'), os.path.join(w, 'h', 'sys'))
-        inc = [h for h in INCLUDES if os.path.exists(os.path.join(HEAD, 'sys', h))]
+        for h in os.listdir(os.path.join(WHEAD, 'sys')):
+            shutil.copy(os.path.join(WHEAD, 'sys', h), os.path.join(w, 'h', 'sys', h))
+        inc = [h for h in INCLUDES if os.path.exists(hpath(h))]
         src = ''.join('#include <sys/%s>\n' % h for h in inc) + 'main()\n{\n'
         mem = {}
         for s, h in STRUCTS.items():
-            mem[s] = members(open(os.path.join(HEAD, 'sys', h)).read(), s)
+            mem[s] = members(open(hpath(h)).read(), s)
             src += '\tprintf("S %s %%d\\n", sizeof(struct %s));\n' % (s, s)
             for n, arr in mem[s]:
                 e = '((struct %s *)0)->%s' % (s, n)

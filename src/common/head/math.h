@@ -1,5 +1,4 @@
-/* math.h */
-
+/* @[$]math.h	1.1  07/23/82 17:36:06 - Zilog Inc */
 extern double fabs(), floor(), ceil(), fmod(), ldexp();
 extern double sqrt(), hypot(), atof();
 extern double sin(), cos(), tan(), asin(), acos(), atan(), atan2();

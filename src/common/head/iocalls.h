@@ -1,11 +1,11 @@
-/* iocalls.h */
+/* @[$]iocalls.h	1.1  07/23/82 17:36:04 - Zilog Inc */
 
 
-/*	iocalls.h - header for runtime	 */
-/*	environment modules		 */
+				/*	iocalls.h - header for runtime	 */
+				/*	environment modules		 */
 
-/* file should be moved to /usr/include  */
-/* before compiling runtime env. modules */
+				/* file should be moved to /usr/include  */
+				/* before compiling runtime env. modules */
 
 
 

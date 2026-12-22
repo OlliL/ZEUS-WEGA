@@ -1,5 +1,4 @@
-/* ct.h */
-
+/* @[$]ct.h	1.2  07/23/82 17:35:56 - Zilog Inc */
 /*
  * cartridge tape device header file
  */

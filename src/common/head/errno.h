@@ -1,5 +1,4 @@
-/* errno.h */
-
+/* @[$]errno.h	2.2  10/26/82 11:37:01 - Zilog Inc */
 /*
  * Error codes
  */

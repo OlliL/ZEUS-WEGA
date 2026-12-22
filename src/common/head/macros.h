@@ -1,5 +1,4 @@
-/* macros.h */
-
+/* @[$]macros.h	1.1  07/23/82 17:36:05 - Zilog Inc */
 /*
 	numeric() is useful in while's, if's, etc., but don't use *p++
 	max() and min() depend on the types of the operands

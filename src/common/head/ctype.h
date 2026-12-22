@@ -1,5 +1,4 @@
-/* ctype.h */
-
+/* @[$]ctype.h	2.1  07/23/82 17:35:56 - Zilog Inc */
 #define	_U	01
 #define	_L	02
 #define	_N	04

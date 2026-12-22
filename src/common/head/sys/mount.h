@@ -1,4 +1,4 @@
-/* mount.h */
+/* @[$]mount.h	4.1  06/11/84 12:31:04 - Zilog Inc */
 
 /*
  * Mount structure.  One allocated on every mount.

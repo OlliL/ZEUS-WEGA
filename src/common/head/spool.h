@@ -1,10 +1,9 @@
-/* spool.h */
-
+/* @[$]spool.h	2.3  10/26/82 16:54:01 - Zilog Inc */
 /* include file for spooler routines ... especially backends */
 
 /***************************************************************
 **
-** Instructions for writing backends for the wega printer spooler
+** Instructions for writing backends for the Zeus printer spooler
 **
 **
 ** The purpose of a backend is to do the actual printing for the
@@ -19,7 +18,7 @@
 ** pages and burst pages for easy separation and identification of
 ** print requests.
 ** 
-** Backends for the wega printer spooler are expected to copy input
+** Backends for the Zeus printer spooler are expected to copy input
 ** from RFFD to SFFD while doing any filtering required. Other
 ** than copying input to output, there is only one other condition
 ** backends must handle.  If they receive a '-B' on the command

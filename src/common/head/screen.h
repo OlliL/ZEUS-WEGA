@@ -1,11 +1,12 @@
-/* screen.h */
+/* @[$]screen.h	1.2  07/23/82 17:36:14 - Zilog Inc */
 
 /*
  * screen.h
+ * Copyright 1982 Zilog Inc.
  *
  * this header file is part of the "screen-oriented" interface; see
  * the Design Objectives and Requirements for the "Screen-Oriented"
- * Interface 
+ * Interface (document # 00100-001)
  *
  */
 

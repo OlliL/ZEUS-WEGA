@@ -1,4 +1,4 @@
-/* times.h */
+/* @[$]times.h	4.1  06/11/84 12:31:30 - Zilog Inc */
 /*
  * Structure returned by times()
  */

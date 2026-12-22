@@ -1,5 +1,4 @@
-/* mmu.h */
-
+/* @[$]mmu.h	3.2  03/07/83 17:28:04 - Zilog Inc */
 struct	segd {			/* segment descriptor */
 		unsigned sg_base;
 		char sg_limit;

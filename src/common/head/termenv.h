@@ -1,5 +1,4 @@
-/* termenv.h */
-
+/* @[$]termenv.h	1.2  11/01/82 20:20:45 - Zilog Inc. */
 /* change EOF to NULL in te fopen of TTYTYPES to eliminate warning msg
  *   --ejm 3/26/81
  */

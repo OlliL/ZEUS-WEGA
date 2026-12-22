@@ -1,4 +1,4 @@
-/* dumprestor.h	*/
+/* @[$]dumprestor.h	1.2 07/23/82 17:35:59 - Zilog Inc */
 
 #define NTREC   	8
 #define MLEN    	16

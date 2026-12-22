@@ -1,4 +1,4 @@
-/* callo.h */
+/* @[$]callo.h	4.1  08/27/83 13:30:39 - Zilog Inc */
 
 /*
  * The callout structure is for a routine arranging to be called by the clock 
