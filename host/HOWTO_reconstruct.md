@@ -63,6 +63,11 @@ What costs context is the output of the tools, not the thinking. Rules:
   corpus `[host]` (`host/tools/corpus.sh --host NAME`).
 - Before trying anything on an open problem: `grep` its topic in `OLDCC_LOG.md` and the program's `findings.json`; what was
   tried stands there (the HANDOFF is only a summary).
+- checkall is bundled (owner 2026-12-22): each change is first proven alone and fast (`cmp` of the object or program against
+  the original, in the scratchpad or the tree); a change that is ready while a checkall runs waits, and the next checkall takes
+  all the changes made meanwhile together (one commit per change after it passed); no checkall per single change. When a
+  bundle fails, the failing change is found from the log, or by variants of the bundle (`CHECK_NAME=x CHECK_PATCH=$(git stash
+  create)`) in parallel.
 - Every `z8k-emu` run gets `timeout N`; after a run, and after stopping one, look for leftovers (`pgrep -x z8k-emu`; never
   `pkill -f` with a pattern that matches the own shell): experimental builds can loop.
 
