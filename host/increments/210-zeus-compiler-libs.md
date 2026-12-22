@@ -22,6 +22,9 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 
 ## Known
 
+- The rules of `host/HOWTO_reconstruct.md` (207: written for ZEUS), above all: the SCCS lines, crt0 stamps and copyright of ZEUS in
+  every source, for both systems; `#ifdef` of the system only where the content differs.
+
 - Stage 1 (`host/ZEUSPKG.md`, 2026-12-22): head 92 (81 other, 11 only ZEUS), cmd/cc 10 (9 other: cc, scc, cpp, cparse, scparse,
   codgen, scodgen, popt, spopt; gopt only strings), lib 6, lib/libc 4, libl 3, libPW, libcisam, libcurses, libm, libmp, libscreen,
   libtermlib, liby, libu8000 (libz8000 in ZEUS) 2 each, libp 1; cas, ld, sld, ar newer; yacc, lex strings only; new: libacu (with

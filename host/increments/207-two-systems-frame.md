@@ -41,10 +41,15 @@ ZEUS is checked against `tmp/zeus321_root`. Not a switch from one root to the ot
 2. [ ] z8k-emu with the binaries of ZEUS (a set of programs of each kind: nonsegmented, segmented, the compiler passes).
 3. [ ] The corpora: `system:`, `VERSION`, the overview.
 4. [ ] checkall and coverage for both systems.
+5. [ ] `host/HOWTO_reconstruct.md` written anew for ZEUS 3.21 (owner 2026-12-22): the rules of every reconstruction, for both
+   systems (ZEUS leads: its strings; `#ifdef` only for content; the versions of `old/`; `system:` and `VERSION`; the phases and tools
+   as they are then); what is only of WEGA 3.1 out of it.
 
 ## Decisions
 
 - 2026-12-22 (owner): the frame is an increment of its own between 205 and 210.
+- 2026-12-22 (owner): `host/HOWTO_reconstruct.md` holds the rules of every reconstruction; it comes from the WEGA time and is written
+  anew for ZEUS 3.21 here (step 5); the rule of the strings is in it already.
 
 ## Log
 

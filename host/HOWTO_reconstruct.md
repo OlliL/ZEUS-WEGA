@@ -9,6 +9,15 @@ Phase B is the final phase: it ends only with the program byte-identical. Leavin
 result of phase B; when only a fitted mechanism (a switch, a compiler version of its own, a tool option) gives the bytes,
 it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findings.json` (owner 2026-12-12).
 
+## Rules for every reconstruction
+
+- ZEUS 3.21 leads (owner 2026-12-22): what the user does not see, the SCCS lines, the crt0 stamps and the copyright strings, is
+  ZEUS's in every source, for both systems; there is no distinction between WEGA and ZEUS in them, no variable and no `#ifdef`.
+  An `#ifdef` of the system only where the content differs: what a user sees (the name zeus or wega in an output, the
+  terminals of the P8000, ...) and function. WEGA 3.1 byte-identical is the tag `v3.1-wega`.
+
+(This file comes from the time of WEGA 3.1; it is written anew for ZEUS 3.21 in increment 207.)
+
 ## Working rules (context economy)
 
 What costs context is the output of the tools, not the thinking. Rules:
