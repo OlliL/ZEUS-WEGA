@@ -1,2 +1,3 @@
-# "@[$]cshprofile	2.1 07/26/82 12:06:24 - 87wega3.2"
-setenv TZ MEZ-1MES
+# "@[$]cshprofile	2.1 07/26/82 12:06:24 - Zilog Inc"
+@WEGA@setenv TZ MEZ-1MES
+@ZEUS@setenv TZ PST8PDT

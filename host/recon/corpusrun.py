@@ -158,7 +158,8 @@ ROOTLOG = '.z8k_rootlog'
 os.environ['Z8K_ROOTLOG'] = ROOTLOG
 RUNROOT = ROOT		# the tree the original and the WEGA programs of the steps run in (ROOT_ENV of the corpus, else ROOT)
 # the system of the corpus (SYSTEM of corpus.py, increment 207): 'wega' (default) runs on WEGA_ROOT, 'zeus' on ZEUS_ROOT with the TZ
-# of ZEUS's /etc/profile in every step (the libc of ZEUS 3.21 needs it: /bin/date ends with a memory fault without TZ); env: of a
+# of ZEUS's /etc/profile in every step (without TZ the tzset of ZEUS 3.21 indexes its table by the zone of ftime, -60 in the
+# emulator as in the WEGA kernel: /bin/date ends with a memory fault, issue #586; the runs of WEGA set no TZ); env: of a
 # case wins. VERSION of corpus.py: the release the program is at ('3.1' until it is worked on, increment 200)
 SYSTEMS = {'wega': (paths.WEGA_ROOT, {}), 'zeus': (paths.ZEUS_ROOT, {'TZ': 'PST8PDT'})}
 SYSENV = {}

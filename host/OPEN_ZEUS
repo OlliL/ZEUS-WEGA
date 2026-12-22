@@ -187,7 +187,6 @@ etc/chroot
 etc/clri
 etc/crash
 etc/cron
-etc/cshprofile
 etc/datem
 etc/dcheck
 etc/ddate
@@ -206,7 +205,6 @@ etc/icheck
 etc/icpcntrl
 etc/icpload
 etc/init
-etc/inittab
 etc/install
 etc/kdb
 etc/killall
@@ -228,10 +226,6 @@ etc/mount
 etc/mvdir
 etc/ncheck
 etc/package
-etc/passwd
-etc/profile
-etc/rc
-etc/rc_csh
 etc/reservrc
 etc/restor
 etc/rmuser

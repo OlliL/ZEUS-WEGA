@@ -2,7 +2,7 @@
 
 ## Status
 
-done 2026-12-22 (the HOWTO a draft for the owner; uname of ZEUS open for 250). Created 2026-12-22 (owner): the frame step of 210 as an increment of its own.
+done 2026-12-22 (the HOWTO accepted by the owner 2026-12-22; uname of ZEUS open for 250). Created 2026-12-22 (owner): the frame step of 210 as an increment of its own.
 
 ## Goal
 
@@ -45,14 +45,18 @@ programs of `tmp/wega31_root` run as the reference, the old compilers run on tha
    2026-12-22, measured (z8k-emu -r tmp/zeus321_root): ls, sh, cc and scc of ZEUS (cpp, cparse, codgen, popt, cas, ld, sld of ZEUS)
    compile and link a program, nonsegmented and segmented; it runs. Found: (a) /bin/date of ZEUS (05/29/84, the libc of 1984) ends
    with a memory fault without TZ in the environment (a strlen-like loop at 0x1a78 reads beyond its segment, at 0x4544); with TZ set
-   (EST5EDT, GMT0, MEZ-1) it prints the date. ZEUS's /etc/rc and /etc/profile set TZ=PST8PDT (WEGA's MEZ-1MES): the ZEUS runs set TZ
-   (Claude, zur Prüfung: TZ=PST8PDT, as ZEUS's /etc/profile). The cause in the libc is not analysed yet (210, libc). (b) uname: the
+   (EST5EDT, GMT0, MEZ-1) it prints the date. ZEUS's /etc/rc and /etc/profile set TZ=PST8PDT (WEGA's MEZ-1MES): the corpus runs of ZEUS set TZ=PST8PDT
+   (corpusrun.py, SYSTEMS), those of WEGA none. The cause in the libc: issue #586 (210, ctime). The files of /etc themselves
+   (profile, cshprofile, rc, inittab, passwd) are one source each in src/common/etc, the lines of one system marked @WEGA@ or
+   @ZEUS@; make install keeps those of VARIANT (src/common/etc/sys.sh; increment 178, "etc made by the build"; done 2026-12-22). (b) uname: the
    emulator answers with the utsname of the WEGA kernel (P8000 WEGA 3.2 " 3.1 4/5"); the kernel /zeus holds "SYS 8000", "ZEUS",
    "SYS III", "3.21" at 10 bytes from each other, not as one utsname of 4 x 9 bytes: what ZEUS's uname gives is not known without its
    source or a run on the machine; the emulator stays as it is until then (250, the kernel).
 3. [x] The corpora: `system:`, `VERSION`, the overview.
-   Done 2026-12-22 (Claude, zur Prüfung): `SYSTEM` of corpus.py ('wega' default, 'zeus': the original runs on ZEUS_ROOT, every step
-   with TZ=PST8PDT as ZEUS's /etc/profile; env: of a case wins; the store keys of a corpus of ZEUS name the system, those of WEGA stay)
+   Done 2026-12-22: `SYSTEM` of corpus.py ('wega' default, 'zeus': the original runs on ZEUS_ROOT, every step
+   with TZ=PST8PDT, the zone of ZEUS's /etc/profile: without TZ the tzset of ZEUS indexes its table by the zone of ftime, and
+   the emulator answers with the value of the WEGA kernel, -60: a read in front of the table, issue #586; the runs of WEGA set
+   no TZ; env: of a case wins; the store keys of a corpus of ZEUS name the system, those of WEGA stay)
    in place of a field system: per case (a corpus is one program of one system); `VERSION` of corpus.py ('3.1' when it is missing);
    `host/tools/versions.py` writes `host/VERSIONS.md` (333 corpora: wega 3.1). mkmachine.py takes /zeus as the kernel of the ZEUS
    root (the layouts of kernel_layout.json are WEGA's: a program that reads the kernel's structures, ps, needs them measured for
@@ -62,8 +66,8 @@ programs of `tmp/wega31_root` run as the reference, the old compilers run on tha
    build (`make install VARIANT=zeus VDEF=-DZEUS`, the objects of src/common from the build of WEGA: no source of src/common has an
    `#ifdef WEGA/ZEUS` yet, the first one needs a build of each system) and compares it with ZEUS_ROOT by `host/tools/zeuscmp.py`;
    `host/OPEN_ZEUS` written once (1950 paths: 84 of 1992 files of ZEUS are byte-identical already, 42 files the build installs that
-   ZEUS has not). The byte comparison of the WEGA build stays until 210 (Claude, zur Prüfung: as the release, owner's answer
-   2026-12-22). The coverage of ZEUS: `coverage.py --zeus` writes `host/COVERAGE_ZEUS.md` (the install tree of the ZEUS build of
+   ZEUS has not). The byte comparison of the WEGA build is gone (owner 2026-12-22: WEGA is checked by its corpora, its byte
+   identity is the tag v3.1-wega; taken out of checkall in 210, step 1). The coverage of ZEUS: `coverage.py --zeus` writes `host/COVERAGE_ZEUS.md` (the install tree of the ZEUS build of
    `checkall.sh -b`: 1925 files, exact 84, partial 481, source 494, sys3 83, todo 783; no dating of ZEUS's binaries in it). checkall -b
    ALL OK with the comparison: "84 identical with ZEUS 3.21, 1950 open, 0 failed". The safeguard of the files not yet byte-identical (today the variable `OPEN` of
    `checkall.sh`) becomes a file of its own per system, kept by hand, never fed from COVERAGE.md (owner 2026-12-22: COVERAGE.md is made
@@ -73,7 +77,7 @@ programs of `tmp/wega31_root` run as the reference, the old compilers run on tha
 5. [x] `host/HOWTO_reconstruct.md` written anew for ZEUS 3.21 (owner 2026-12-22): the rules of every reconstruction, for both
    systems (ZEUS leads: its strings; `#ifdef` only for content; the versions of `old/`; `system:` and `VERSION`; the phases and tools
    as they are then); what is only of WEGA 3.1 out of it.
-   Draft 2026-12-22 (Claude, zur Prüfung): the goal (ZEUS against ZEUS_ROOT, WEGA by its corpora), the rules (strings, #ifdef
+   Written 2026-12-22, accepted by the owner 2026-12-22: the goal (ZEUS against ZEUS_ROOT, WEGA by its corpora), the rules (strings, #ifdef
    only for content, places, the compilers: src/common on vw, src/wega on the system's; the start of a program of ZEUS; VERSION and
    SYSTEM; CHANGELOG.md; the tools with WEGA=$ZEUS_ROOT), OPEN to host/OPEN_ZEUS; working rules, phase B and the evidence rules
    as they were.

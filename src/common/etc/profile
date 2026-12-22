@@ -1,3 +1,4 @@
-: "@[$]profile	2.1 08/19/82 09:33:46 - 87wega3.2"
-TZ=MEZ-1MES
+: "@[$]profile	2.1 08/19/82 09:33:46 - Zilog Inc"
+@WEGA@TZ=MEZ-1MES
+@ZEUS@TZ=PST8PDT
 export TZ

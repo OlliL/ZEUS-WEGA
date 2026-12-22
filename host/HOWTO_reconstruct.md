@@ -1,6 +1,6 @@
 # HOWTO: reconstructing a binary of ZEUS 3.21 (and WEGA)
 
-(Draft for ZEUS 3.21, increment 207 step 5, 2026-12-22, Claude, zur Prüfung des Owners. The parts from the time of WEGA 3.1 are
+(For ZEUS 3.21, increment 207 step 5, 2026-12-22; accepted by the owner 2026-12-22. The parts from the time of WEGA 3.1 are
 kept where they hold for both systems.)
 
 Goal: `make install` of the ZEUS build gives the original of ZEUS 3.21 (`ZEUS_ROOT`), `cmp` is the only proof (`checkall`: the
