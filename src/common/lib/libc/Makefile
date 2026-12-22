@@ -27,14 +27,19 @@ CAS = casvw
 AS = as
 BUILDDIR =
 SHIP =
-# the archives by ar until the members of ZEUS 3.21 are all there (increment 210: the table of arhdr.s holds the headers and sizes
-# of WEGA 3.1's members, which no longer fit); then arhdr.s with the headers of ZEUS's archives and mkar.sh again
-MKAR = sh ../../../shipar.sh
+# the archives: libc.a by mkar.sh with the headers of ZEUS 3.21 (nonseg/arhdr.s); slibc.a by ar until all its members are ZEUS's
+# (increment 210: crypt and doprnt wait for ZEUS's scc; the table of seg/arhdr.s holds WEGA 3.1's sizes, which no longer fit)
+MKARN = sh ../../mkar.sh
+MKARS = sh ../../../shipar.sh
 # the stdio.h of the time for printf.c
 OLDH = -I../../../../../../old/head/oldv7
 # ZEUS 3.21 (increment 210): the members ZEUS built again with the shipped cc of WEGA (printf, doscan, getgrent, qsort,
 # endopen of libc.a: ccvw; slibc.a: SCC), and the headers of ZEUS for those that take _NFILE 40 (data, filbuf)
 CCZN = ccvw
+# dial (new in ZEUS 3.21): libc.a by ccvw (CCZN), slibc.a by sccvw (SCCW)
+SCCW = sccvw
+# crypt: the cparse of ZEUS 3.21 (statics in the .bss): libc.a by ccvz (CCZCN); slibc.a by SCC until ZEUS's scc (step 3 of 210)
+CCZCN = ccvz
 ZH = -I../../../../../zeus/head
 # the system (../../../Makefile: -DWEGA, -DZEUS) for what differs in function (ctime: the tzset of ZEUS takes ftime without TZ); the file
 # vdef in the build directory holds it, a change of the system makes those members again
@@ -46,9 +51,9 @@ ALL_TARGETS = build/nonseg/libc.a build/seg/slibc.a
 all: $(ALL_TARGETS)
 
 build/nonseg/libc.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=nonseg VDEF='$(VDEF)' CC="$(CC)" CCZ="$(CCZN)" ZH="$(ZH)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=nonseg VDEF='$(VDEF)' CC="$(CC)" CCZ="$(CCZN)" CCW="$(CCZN)" CCZC="$(CCZCN)" ZH="$(ZH)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg MKAR="$(MKARN)" CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
 build/seg/slibc.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=seg VDEF='$(VDEF)' CC="$(SCC)" CCZ="$(SCC)" ZH="$(ZH)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=seg VDEF='$(VDEF)' CC="$(SCC)" CCZ="$(SCC)" CCW="$(SCCW)" CCZC="$(SCC)" ZH="$(ZH)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg MKAR="$(MKARS)" CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
 
 install: $(ALL_TARGETS)
 	sh ../../../mkdirs.sh $(PREFIX)/lib
@@ -59,7 +64,7 @@ install: $(ALL_TARGETS)
 
 CLEAN_OBJECTS_1 = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o arhdr.o atof.o atoi.o atol.o brk.o \
 	bsearch.o cerror.o chdir.o chkseg.o chmod.o chown.o chroot.o close.o clrerr.o cnvt.o creat.o crt0.o crypt.o \
-	ctermid.o ctime.o ctype_.o cuexit.o cuserid.o data.o decimal.o doprnt.o doscan.o dup.o dup2.o ecvt.o \
+	ctermid.o ctime.o ctype_.o cuexit.o cuserid.o data.o decimal.o dial.o doprnt.o doscan.o dup.o dup2.o ecvt.o \
 	endopen.o errlst.o execl.o execle.o execlp.o execv.o execve.o execvp.o exit.o fakcu.o fcntl.o fdopen.o \
 	ffltioc.o fgetc.o fgets.o filbuf.o findiop.o flsbuf.o fltioc.o fopen.o fork.o fputc.o fputs.o freopen.o \
 	fseek.o fstat.o ftell.o ftime.o getchar.o getegid.o getenv.o geteuid.o getgid.o getgrent.o getgrgid.o \
@@ -81,7 +86,7 @@ FORCE:
 
 # the members in the order of the original archives
 LIBC_MEMBERS =arhdr.o getgrgid.o getgrnam.o getgrent.o cuserid.o getpass.o getpwnam.o getpwuid.o putpwent.o getpwent.o \
-	ctermid.o getopt.o fgetc.o fputc.o getchar.o putchar.o popen.o fltioc.o freopen.o fgets.o fputs.o getpw.o fseek.o \
+	ctermid.o getopt.o dial.o fgetc.o fputc.o getchar.o putchar.o popen.o fltioc.o freopen.o fgets.o fputs.o getpw.o fseek.o \
 	ftell.o rew.o symscan.o readsym.o rdwr.o system.o tmpfile.o tmpnam.o fopen.o fdopen.o scanf.o doscan.o printf.o \
 	doprnt.o stfl.o ffltioc.o gets.o getw.o puts.o putw.o ungetc.o atof.o ecvt.o pow10.o filbuf.o setbuf.o strout.o \
 	flsbuf.o endopen.o findiop.o clrerr.o data.o __callex.o mcount.o cuexit.o execlp.o execvp.o ctime.o getenv.o \
@@ -103,7 +108,7 @@ SLIBC_MEMBERS =arhdr.o getgrgid.o getopt.o segmon.o ctermid.o cuserid.o getgrnam
 	length.o crypt.o malloc.o errlst.o fakcu.o isatty.o l3.o lsearch.o mktemp.o nlist.o qsort.o rand.o setret.o \
 	ssignal.o stty.o strtok.o strchr.o strcspn.o strpbrk.o strrchr.o strspn.o swab.o tell.o ctype_.o index.o rindex.o \
 	strcat.o strncat.o strcmp.o strncmp.o strcpy.o strncpy.o strlen.o goodmagic.o swap.o a64l.o l64a.o access.o tolower.o \
-	toupper.o acct.o alarm.o chdir.o chroot.o chmod.o chown.o close.o creat.o dup.o dup2.o execl.o execle.o execv.o \
+	toupper.o dial.o acct.o alarm.o chdir.o chroot.o chmod.o chown.o close.o creat.o dup.o dup2.o execl.o execle.o execv.o \
 	execve.o exit.o fcntl.o fork.o fstat.o ftime.o getgid.o getegid.o getpgrp.o getpid.o getppid.o getuid.o geteuid.o \
 	ioctl.o mdmctl.o kill.o link.o lkdata.o lock.o lseek.o mknod.o mount.o mkseg.o nice.o open.o pause.o pipe.o profil.o \
 	ptrace.o read.o setgid.o setpgrp.o setuid.o sgbrk.o sptrace.o sgstat.o ssgbrk.o signal.o stat.o stime.o sync.o syscon.o time.o \

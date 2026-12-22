@@ -90,11 +90,18 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    ctime of ZEUS: WEGA's ctime.c with timezone not initialized, a table char *tz[24][2] of the zone names by hours west of
    Greenwich, and tzset taking ftime when TZ is missing (issue #586: the index has no bound); byte-identical, libc.a by ccvw,
    slibc.a by sccvl (CCZ).
-   State 2026-12-22 evening: libc.a 179 of 181 members, slibc.a 182 of 185 byte-identical. Open, each from the binary (phase A):
-   crypt (ZEUS: code 992, data 840, bss 1130 bytes, only encrypt at 0 and crypt at 0x19e global, no setkey; WEGA's: code 1046,
-   data 1970; System III, System V pdp11, R3, R4 do not fit), dial (new, 9272 bytes; System V's port/gen/dial.c the start, it needs
-   string.h), doprnt of slibc.a (848 instructions against 828 of doprnt 0_9 by sccvl, the changes spread over the function);
-   then arhdr.s from ZEUS's archives and mkar.sh again.
+   dial of ZEUS (new, 2026-12-22): written from the binary on System V's port/gen/dial.c 1.4 (pdp11) with the acucap ACUs
+   (getconfig, get_acap, bld_telno of libacu; the capabilities IF, SC, ... as common symbols in dial.o); byte-identical,
+   libc.a by ccvw, slibc.a by sccvw (not sccvl as the other members ZEUS made again: SCCW); dial.h to src/common/head
+   (the libc is common); issues #587 (AB written to the closed ACU line), #588 (the debug output prints b[0]). The arrays
+   cul, cua, lock are not initialized (strcpy of DEVDIR instead); the string of their sizeof stands behind each (cc).
+   crypt of ZEUS (2026-12-22): WEGA's crypt.c (V7) with the body of setkey in crypt (key: the block; setkey gone) and encrypt
+   without edflag (`register c, i, j, k`); libc.a byte-identical by ccvz (the cparse of ZEUS: OLD_D12B, the statics in the
+   .bss); the code of slibc.a is ZEUS's by sccvw/sccvl, but ZEUS has the statics in a .bss segment: no segmented vz, so
+   slibc.a's crypt waits for ZEUS's scc (step 3; CCZC = SCC until then).
+   State 2026-12-22 evening: libc.a 181 of 181 members, slibc.a 183 of 185 byte-identical. Open: crypt of slibc.a (above), doprnt of slibc.a (848 instructions against 828 of doprnt 0_9 by
+   sccvl, the changes spread over the function; perhaps ZEUS's own scc: after step 3); then arhdr.s from ZEUS's archives and
+   mkar.sh again.
    The passes of ZEUS (measured 2026-12-22): cpp 17966 bytes (WEGA 16522), cparse 83952 (67520; vz 66740), codgen 79092 (80884),
    popt 26366 (25620), gopt the same but for its strings; their SCCS lines are gone (only malloc.c 3.3 of the libc): step 3 is a
    reconstruction of its own size, from the binaries, WEGA's passes as the start.

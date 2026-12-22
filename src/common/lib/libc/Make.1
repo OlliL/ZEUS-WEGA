@@ -13,12 +13,12 @@ OLDH = -I../../../../../../old/head/oldv7
 
 NONSEG = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o atof.o atoi.o atol.o brk.o bsearch.o cerror.o chdir.o \
 	chmod.o chown.o chroot.o close.o clrerr.o cnvt.o creat.o crypt.o ctermid.o ctime.o ctype_.o cuexit.o cuserid.o data.o \
-	decimal.o doprnt.o doscan.o dup.o dup2.o ecvt.o endopen.o errlst.o execl.o execle.o execlp.o execv.o execve.o \
+	decimal.o dial.o doprnt.o doscan.o dup.o dup2.o ecvt.o endopen.o errlst.o execl.o execle.o execlp.o execv.o execve.o \
 	execvp.o exit.o fakcu.o fcntl.o fdopen.o ffltioc.o fgetc.o fgets.o filbuf.o findiop.o flsbuf.o fltioc.o fopen.o \
 	fork.o fputc.o fputs.o freopen.o fseek.o fstat.o ftell.o
 SEG = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o atof.o atoi.o atol.o bsearch.o cerror.o chdir.o chkseg.o \
 	chmod.o chown.o chroot.o close.o clrerr.o cnvt.o creat.o crypt.o ctermid.o ctime.o ctype_.o cuexit.o cuserid.o data.o \
-	decimal.o doprnt.o doscan.o dup.o dup2.o ecvt.o endopen.o errlst.o execl.o execle.o execlp.o execv.o execve.o \
+	decimal.o dial.o doprnt.o doscan.o dup.o dup2.o ecvt.o endopen.o errlst.o execl.o execle.o execlp.o execv.o execve.o \
 	execvp.o exit.o fakcu.o fcntl.o fdopen.o ffltioc.o fgetc.o fgets.o filbuf.o findiop.o flsbuf.o fltioc.o fopen.o \
 	fork.o fputc.o fputs.o freopen.o fseek.o fstat.o ftell.o
 
@@ -71,9 +71,11 @@ cnvt.o: ../../common/gen/cnvt.c
 creat.o: ../../$(V)/sys/creat.s
 	$(AS) -o creat.o ../../$(V)/sys/creat.s
 crypt.o: ../../common/gen/crypt.c
-	$(CC) $(CFLAGS) -c $(INC) ../../common/gen/crypt.c
+	$(CCZC) $(CFLAGS) -c $(INC) ../../common/gen/crypt.c
 ctermid.o: ../../common/stdio/ctermid.c
 	$(CC) $(CFLAGS) -c $(INC) ../../common/stdio/ctermid.c
+dial.o: ../../common/gen/dial.c
+	$(CCW) $(CFLAGS) -c $(INC) ../../common/gen/dial.c
 ctime.o: ../../common/gen/ctime.c vdef
 	$(CCZ) $(CFLAGS) $(VDEF) -c $(INC) ../../common/gen/ctime.c
 ctype_.o: ../../common/gen/ctype_.c

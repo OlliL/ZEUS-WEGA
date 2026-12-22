@@ -1,4 +1,4 @@
-# zeus/head: the headers only of ZEUS 3.21 (dial.h, whoami.h, sys/block0.h, cio.h, kcore.h, scc.h, sched.h,
+# zeus/head: the headers only of ZEUS 3.21 (whoami.h, sys/block0.h, cio.h, kcore.h, scc.h, sched.h,
 # sys/icp/icp.h, icpcomm.h, iih.h) and ZEUS's version of those that differ in content from WEGA's (WEGA's in ../../wega/head;
 # increment 210); the others are in ../../common/head. As they are, mode 444 as the originals.
 #

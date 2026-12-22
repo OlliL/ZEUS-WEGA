@@ -257,7 +257,6 @@ lib/cparse
 lib/cpp
 lib/doprnt.o
 lib/gopt
-lib/libc.a
 lib/libl.a
 lib/libm.a
 lib/liby.a
