@@ -52,7 +52,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | open (after 210) |
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | open (after 220) |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | open (after 230; cut when begun) |
-| 250 | [ZEUS 3.21: the kernel](250-zeus-kernel.md) | open |
+| 250 | [ZEUS 3.21: the kernel, one source for both systems](250-zeus-kernel.md) | open |
 | 260 | [ZEUS 3.21: the manual pages](260-zeus-man.md) | open |
 | 270 | [ZEUS 3.21: the frame and the release v3.21](270-zeus-release.md) | open (last of 3.21) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 270) |

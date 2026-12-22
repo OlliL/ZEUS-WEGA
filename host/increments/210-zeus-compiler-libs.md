@@ -35,9 +35,12 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 ## Steps
 
 1. [x] The headers: the ZEUS headers in `src/common/head` (or `src/zeus/head` where WEGA keeps its own; 178's rules of placement).
-   Done 2026-12-22 (Claude, zur Prüfung): the 62 headers that differ only in comments take ZEUS's text in `src/common/head`; the 19
+   Done 2026-12-22: the 62 headers that differ only in comments take ZEUS's text in `src/common/head`; the 19
    that differ in content: WEGA's to `src/wega/head`, ZEUS's to `src/zeus/head` (an installed header cannot carry an #ifdef and be
-   byte-identical); the 11 only ZEUS has to `src/zeus/head`, `sys/pk.p` (only WEGA) to `src/wega/head`; the .contents files of
+   byte-identical). Owner 2026-12-22: ZEUS leads, the WEGA binaries need no byte identity: only where the systems really differ
+   does WEGA keep its own (sgtty.h: SHOWFD of the floppy driver; termio.h: the speeds of the tty driver; the 12 kernel headers until
+   250; curses.h until the libcurses is ZEUS's, step 4); stdio.h, segio.h (WEGA's ended in a comment: CHANGELOG), signal.h,
+   ssignal.h and sys/signal.h are ZEUS's for both, in `src/common/head`. The 11 only ZEUS has to `src/zeus/head`, `sys/pk.p` (only WEGA) to `src/wega/head`; the .contents files of
    usr/include are the frame (270). lint builds the layouts of its libraries from WEGA's header where there is one
    (`HEADW`); mklayout.py reads WEGA's kernel headers from `src/wega/head` first. From here on WEGA is not compared byte by byte:
    checkall installs it, checks the files COVERAGE.md expects and runs its corpora; `release.sh` (the list of WEGA 3.1) belongs
@@ -83,6 +86,8 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
+   When libcurses is ZEUS's: `curses.h` of `src/zeus/head` to `src/common/head`, WEGA's of `src/wega/head` deleted (step 1; the
+   comment of `src/wega/head/Makefile`).
 5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
    ZEUS); `src/wega` is always on the system's.
 

@@ -1,35 +1,65 @@
-# 250 ZEUS 3.21: the kernel
+# 250 ZEUS 3.21: the kernel, one source for both systems
 
 ## Status
 
-open (after 240, or earlier when a package needs it). Planned 2026-12-22 (increment 200).
+open (after 240, or earlier when a package needs it). Planned 2026-12-22 (increment 200); rewritten 2026-12-22 (owner): one kernel
+for both systems instead of a comparison file by file.
 
 ## Goal
 
 The kernel of ZEUS 3.21 (`/zeus`, `usr/sys`: 35 files) and the ICP (`usr/sys/icp`, `etc/icpcntrl`, `etc/icpload`: 13 files)
-byte-identical from `src/zeus/uts` (or `src/common/uts` for what both kernels share).
+byte-identical, from one source of both systems: what is not bound to the machine (`uts/sys`, the library LIB1, and the kernel
+headers) is ZEUS's and lies in `src/common`; only what belongs to the hardware stays per system: `dev` and `conf` (with `mch.s`,
+the start, the configuration) of the P8000 in `src/wega/uts`, of the System 8000 (with `fpe`, `icp`) in `src/zeus/uts`. ZEUS leads;
+the WEGA kernel needs no byte identity: it is built from the common `sys` and its own `dev` and `conf`.
 
 ## Done when
 
-- `/zeus` and the objects and libraries of `usr/sys` (conf, dev, fpe, h, sys, icp) exact against ZEUS 3.21; the WEGA kernel as before.
-- ZEUS boots in MAME (the S8000; the Lua scripts of 270).
+- `/zeus` and the objects and libraries of `usr/sys` (conf, dev, fpe, h, sys, icp) exact against ZEUS 3.21.
+- `src/common/uts/sys` and the kernel headers in `src/common/head/sys` serve both kernels; `src/wega/head/sys` and `src/zeus/head/sys`
+  hold only what really differs by hardware (each with its reason in the Makefile's head comment).
+- The WEGA kernel from the common `sys`: WEGA boots in MAME (p8000, p8000_16), the corpora of WEGA pass.
+- ZEUS boots in MAME (the S8000; the Lua scripts of 270), or as far as MAME's S8000 goes.
+
+## Rules
+
+- Whole packages move (the rule of 178): `uts/sys` as one package to `src/common/uts/sys`; `dev` and `conf` stay per system. Not
+  file by file: a file of `sys` is not kept twice because the WEGA version differs; WEGA's `dev` and `conf` are adapted to the
+  common `sys` and its headers instead.
+- A difference of the systems inside `sys` that is real (the MMU of the P8000 against the S8000's, the floppy, `SHOWFD`) goes to `dev`
+  or `conf` where it can; an `#ifdef WEGA/ZEUS` in `sys` only where it cannot, and only for content.
 
 ## Read first
 
-- `200-zeus-321.md`; `src/wega/uts` (the WEGA kernel, how it was rebuilt); `tmp/zeus321_root/usr/sys`.
+- `200-zeus-321.md`; `src/wega/uts/README.md` (the WEGA kernel, how it was rebuilt); `tmp/zeus321_root/usr/sys`.
 
 ## Known
 
-- ZEUS ships the kernel as objects and libraries (`usr/sys/conf/*.o` in icp and nicp variants, `usr/sys/dev/LIB2`, `ver.c`, `z.c`)
-  with a few sources (`dev/udev1.c` ... `udev6.c`, `lpr.c`), as WEGA does for sysgen.
+- ZEUS ships the kernel as objects and libraries (`usr/sys/sys/LIB1`, `usr/sys/dev/LIB2` and driver objects, `usr/sys/conf/*.o` in
+  icp and nicp variants, `mch.o`, `fpe/fpe.o`, `ver.c`, `z.c`, `h/sysparm.h`) with a few sources (`dev/udev1.c` ... `udev6.c`,
+  `lpr.c`), as WEGA does for sysgen; the ICP drivers in `usr/sys/icp/zpd` (acu, apt, bs3, bsc, ilp, itty, oly, sna, icp.o, ...).
+- WEGA's kernel (`src/wega/uts`): `sys` (LIB1, 29 files), `dev` (LIB2 and drivers), `conf`, `h`.
+- The kernel headers of both systems (`src/wega/head/sys`, `src/zeus/head/sys`, increment 210): buf.h, conf.h, file.h, ioctl.h,
+  mmu.h, param.h, proc.h, state.h, sysparm.h, systm.h, tty.h, user.h differ in content; `sgtty.h` (SHOWFD of WEGA's floppy driver)
+  and `termio.h` (the speeds of the tty driver) belong to the kernel interface too.
+- uname (207): the emulator answers with the utsname of the WEGA kernel; the kernel /zeus holds "SYS 8000", "ZEUS", "SYS III",
+  "3.21" at 10 bytes from each other: what ZEUS's uname gives is known only with its source (here) or a run on the machine.
+- The emulator speaks the system calls of the WEGA kernel; ZEUS's new ones (64 ulimit, 67 syscon, ftime's zone) as `sys` shows them.
 
 ## Steps
 
-1. [ ] What of the WEGA kernel ZEUS shares (`src/common`), what is ZEUS's own.
-2. [ ] The objects, the libraries, `/zeus`; the ICP.
+1. [ ] `sys` (LIB1) of ZEUS from WEGA's `sys` and the binary, in `src/common/uts/sys`, byte-identical with ZEUS's LIB1.
+2. [ ] The kernel headers of ZEUS to `src/common/head/sys` (and `src/common/uts/h`); what stays per system, with its reason.
+3. [ ] `dev`, `conf`, `fpe`, `icp` of ZEUS in `src/zeus/uts`; `/zeus` and `usr/sys` byte-identical; uname.
+4. [ ] WEGA's `dev` and `conf` on the common `sys` and headers; the WEGA kernel boots in MAME, the corpora of WEGA pass; sgtty.h and
+   termio.h common where the drivers allow it.
+5. [ ] The emulator: the system calls and ftime of ZEUS (as `sys` shows them); ZEUS in MAME as far as it goes.
 
 ## Decisions
 
+- 2026-12-22 (owner): one kernel source for both systems, whole packages: `sys` common (ZEUS's), `dev`/`conf` per system; no
+  comparison file by file.
+
 ## Log
 
-- 2026-12-22: planned.
+- 2026-12-22: planned; rewritten to one kernel source for both systems.
