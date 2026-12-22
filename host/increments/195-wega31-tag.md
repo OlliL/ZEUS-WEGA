@@ -23,13 +23,19 @@ tag `v3.1-wega`; the quirks of the originals leave `host/KNOWLEDGE.md` and becom
 
 - 2026-12-20 (owner): the work is done on the branch `wega31`; it goes to master as a squashed merge, where `v3.1-wega` is set; the branch stays for the whole
   history.
+- 2026-12-22 (owner): the target branch is `master`. PLZ is tagged `v3.1-wega` by Claude (the owner pushes the tag); the release uses that
+  version. The last release build before the tag; the owner sets the tag and makes the release on GitHub with the artifacts of `build/out/wega`.
 
 ## Steps
 
-1. [ ] The submodule PLZ (`host/PLZ`) tagged first (owner 2026-12-21): a tag in the repository PLZ (proposal: `v3.1-wega`) on the commit the
+1. [x] The submodule PLZ (`host/PLZ`) tagged first (owner 2026-12-21): a tag in the repository PLZ (proposal: `v3.1-wega`) on the commit the
    submodule points to (`git submodule status`); the owner pushes it. The submodule pins that commit already; the tag keeps it from being lost (a
    rewritten branch of PLZ) and names the state of PLZ that belongs to 3.1.
-2. [ ] Squashed merge to master, tag `v3.1-wega`.
+   Done 2026-12-22: the annotated tag `v3.1-wega` on 81145c9f in host/PLZ (on origin/master of PLZ; local, the owner pushes it:
+   `git -C host/PLZ push origin v3.1-wega`). `release.sh` stops when host/PLZ is not the commit the repository pins or has changes, and
+   copies PLZ into the build tree from that commit (`git archive`), not from its working tree.
+2. [ ] Squashed merge to master, tag `v3.1-wega` (the owner). The release on GitHub: the ZIPs and SHA256SUMS of `build/out/wega`
+   (`make -C host release`, last run 2026-12-22).
 3. [x] (taken forward and done 2026-12-21: #1 to #567, by host/tools/quirkissues.py and quirkrefs.py, both deleted afterwards and in the history; the references turned in 178 step 7b, the tables of
    KNOWLEDGE.md deleted) The quirks as GitHub issues (owner 2026-12-20), the last step before increment 200 (ZEUS 3.21): every row of the two tables of `host/KNOWLEDGE.md`,
    "Bugs and quirks of the originals" and "Quirks fixed in the shipped build" (counted 2026-12-20: about 470 and 570 table lines, the same quirk can stand in

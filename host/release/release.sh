@@ -19,7 +19,7 @@
 #      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src and old on /z), raw and .chd (chdman createhd)
 #   7. build/out/wega: a ZIP per kind (wega31-floppies-raw.zip, -cqm, -td0; wega31-start-raw.zip, -cqm, -td0;
 #      wega31-disk1-raw.zip, -chd; wega31-disk2-raw.zip, -chd), the times of the files fixed (SOURCE_DATE_EPOCH, default
-#      600000000), so that two runs give the same ZIP
+#      600000000), so that two runs give the same ZIP; SHA256SUMS of them
 # The boot test of the disks in MAME: make -C host release-test (boottest.py; after this).
 # The logs: build/wega/make.log, install.log. macOS: build/ is a link to the case-sensitive volume (getty and GETTY).
 # Environment: as paths.sh; MAKEJOBS (default -jNPROC); RELEASE_WBIN=1: the tools of WEGA_ROOT under the emulator (no host tools).
@@ -79,7 +79,17 @@ fi
 rm -rf $B/tree $B/root $B/bin $B/hbin $B/boot $B/boottree $B/oldroot
 mkdir -p $B/tree $B/root
 (cd $REPO && git ls-files -co --exclude-standard -- src old host | tar cf - -T - 2>/dev/null) | (cd $B/tree && tar xf -) || exit 1
-echo "release: the files of git in $B/tree"
+# the submodule PLZ from the commit the repository pins (tag v3.1-wega of PLZ), not its working tree (objects of a host build)
+PLZC=`cd $REPO && git ls-tree HEAD host/PLZ | awk '{print $3}'`
+# the host tools are made in $REPO/host (below): its PLZ must be that commit without a change
+if [ "`cd $REPO/host/PLZ && git rev-parse HEAD`" != "$PLZC" ] || [ -n "`cd $REPO/host/PLZ && git status --porcelain --untracked-files=no`" ]; then
+	echo "release: host/PLZ is not the commit $PLZC the repository pins, or has changes (git submodule update host/PLZ)"
+	exit 1
+fi
+rm -rf $B/tree/host/PLZ && mkdir -p $B/tree/host/PLZ || exit 1
+(cd $REPO/host/PLZ && git archive --format=tar $PLZC) | (cd $B/tree/host/PLZ && tar xf -)
+[ -f $B/tree/host/PLZ/Makefile ] || { echo "release: host/PLZ: no files of $PLZC"; exit 1; }
+echo "release: the files of git in $B/tree, PLZ $PLZC `cd $REPO/host/PLZ && git describe --tags --exact-match $PLZC 2>/dev/null`"
 
 # 3. build and install
 if [ -n "$RELEASE_WBIN" ]; then	# the originals of WEGA_ROOT under the emulator, as checkall
@@ -201,3 +211,6 @@ for k in floppies:raw floppies:cqm floppies:td0 start:raw start:cqm start:td0 di
 	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega31-$k-$e.zip `ls *.$e | LC_ALL=C sort`) || exit 1	# C: the same order on every host
 done
 echo "release: `ls $O | wc -l | tr -d ' '` ZIPs in $O"
+# the checksums of the ZIPs (for the release on GitHub)
+(cd $O && if command -v sha256sum >/dev/null 2>&1; then sha256sum *.zip; else shasum -a 256 *.zip; fi > SHA256SUMS) || exit 1
+echo "release: $O/SHA256SUMS"
