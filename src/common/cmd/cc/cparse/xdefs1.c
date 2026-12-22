@@ -1,6 +1,6 @@
 # include "mfile1"
 
-static char sccsid[] = "@[$]xdefs1.c\t2.3  08/24/83 15:25:15 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)xdefs1.c\t1.2  8/28/84 - Zilog Inc";
 
 /*	communication between lexical routines	*/
 

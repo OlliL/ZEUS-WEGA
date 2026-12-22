@@ -282,6 +282,11 @@ binary; of the passes only the cparse makes a difference (the ZEUS cparse with t
 lines that make no bytes (`.data` at the head, the order of `sp`, `fp`, an `.even` behind each initialised item): not modelled.
 Measured: local.c and three test files with every kind of static (char, char arrays, structs, pointers, float, double, long,
 short, unsigned, unions, enums, statics of a function) give the object of the ZEUS cparse.
+`sccvz` (`-DOLD_VZ -DSCC`, `build/segvz`; increment 210) runs the shipped segmented passes with `/lib/vz/scparse`: the shipped
+scparse with `OLD_D12B`, whose `.bss` gets the named section in front (`.psec modul_b`, as code1.c writes it for segmented code):
+the segmented cc of ZEUS 3.21 as far as measured. Its witness: crypt of slibc.a of ZEUS (the statics in the .bss of segment 2, the
+initialised tables behind the first `.bss` with them), byte-identical; ZEUS's own `scc -S` writes the same `.psec modul_b` lines.
+Its users: crypt of slibc.a; cparse, scparse, gopt of ZEUS (segmented programs, E611) are built by it (increment 210).
 
 ### vq: the codgen of the spooler programs (09/12/83)
 
@@ -717,7 +722,7 @@ Not reproduced in v1: ld load1 (the store behind a dead `ldl rr4,rr2` shared wit
   behind them as one pool, aligned only at its start and end, equal strings not merged. The shipped one writes the strings of a
   function in front of it, each padded to an even address.
 - vz `OLD_D12B` (cparse, sym1.c nidcl, d12bss): an uninitialised static goes into the .bss (`.bss`, the name, `.=.+n`, `.data`)
-  instead of zeros in the data; a char, an array of chars and a float (not an array of floats) have `.even` on both sides (measured on the ZEUS cparse). Witness: local.
+  instead of zeros in the data; a char, an array of chars and a float (not an array of floats) have `.even` on both sides (measured on the ZEUS cparse). Witness: local.; segmented (sccvz): `.psec` with the name of the data section in front of the `.bss` (crypt of slibc.a of ZEUS 3.21)
 - v0p `OLD_D12K` (codgen, reader3.c: d12kdata instead of rddata, a walk behind eread): a double constant goes into the data at its statement, not with the .D data at the head of
   the function (buildtree). The owner's exception (`OLDCC_LOG.md`).
 - vc `OLD_D12R` (scparse; scan1.c, code1.c): the static area of a function that returns a structure is zeros in the data,

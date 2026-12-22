@@ -38,8 +38,9 @@ OLDH = -I../../../../../../old/head/oldv7
 CCZN = ccvw
 # dial (new in ZEUS 3.21): libc.a by ccvw (CCZN), slibc.a by sccvw (SCCW)
 SCCW = sccvw
-# crypt: the cparse of ZEUS 3.21 (statics in the .bss): libc.a by ccvz (CCZCN); slibc.a by SCC until ZEUS's scc (step 3 of 210)
+# crypt: the cparse of ZEUS 3.21 (statics in the .bss): libc.a by ccvz (CCZCN), slibc.a by sccvz (SCCZC)
 CCZCN = ccvz
+SCCZC = sccvz
 ZH = -I../../../../../zeus/head
 # the system (../../../Makefile: -DWEGA, -DZEUS) for what differs in function (ctime: the tzset of ZEUS takes ftime without TZ); the file
 # vdef in the build directory holds it, a change of the system makes those members again
@@ -53,7 +54,7 @@ all: $(ALL_TARGETS)
 build/nonseg/libc.a: FORCE
 	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=nonseg VDEF='$(VDEF)' CC="$(CC)" CCZ="$(CCZN)" CCW="$(CCZN)" CCZC="$(CCZCN)" ZH="$(ZH)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg MKAR="$(MKARN)" CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
 build/seg/slibc.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=seg VDEF='$(VDEF)' CC="$(SCC)" CCZ="$(SCC)" CCW="$(SCCW)" CCZC="$(SCC)" ZH="$(ZH)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg MKAR="$(MKARS)" CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=seg VDEF='$(VDEF)' CC="$(SCC)" CCZ="$(SCC)" CCW="$(SCCW)" CCZC="$(SCCZC)" ZH="$(ZH)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg MKAR="$(MKARS)" CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
 
 install: $(ALL_TARGETS)
 	sh ../../../mkdirs.sh $(PREFIX)/lib

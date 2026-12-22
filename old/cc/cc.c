@@ -144,11 +144,12 @@ char	*codgen		= "/lib/vk/scodgen";
 char	*popt		= "/lib/vk/spopt";
 #else
 #ifdef OLD_VZ
-/* ccvz (nonsegvz): the shipped passes with the cparse of local (02/84) in /lib/vz (OLD_D12B) */
-char	*cparse		= "/lib/vz/cparse";
+/* ccvz, sccvz (nonsegvz, segvz): the shipped passes with the cparse of local (02/84) in /lib/vz (OLD_D12B); sccvz: the
+   segmented cc of ZEUS 3.21 as far as measured (crypt of slibc.a, cparse, gopt) */
+char	*cparse		= SEG("/lib/vz/cparse", "/lib/vz/scparse");
 char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/codgen";
-char	*popt		= "/lib/popt";
+char	*codgen		= SEG("/lib/codgen", "/lib/scodgen");
+char	*popt		= SEG("/lib/popt", "/lib/spopt");
 #else
 #ifdef OLD_VQ
 /* ccvq (nonsegvq): the shipped passes with the codgen of the spooler programs (dqueuer, nq, xq, lpr) in /lib/vq (OLD_D65) */

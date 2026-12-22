@@ -1,6 +1,6 @@
 # include "mfile1"
 
-static char sccsid[] = "@[$]sym1.c\t2.8  08/24/83 14:45:09 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)sym1.c\t1.2  8/28/84 - Zilog Inc";
 
 extern int ddebug;
 extern FILE *sfile;	/* the .S file: the symbols for the debugger */

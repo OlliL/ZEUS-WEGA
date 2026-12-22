@@ -51,7 +51,7 @@
 #define OLD_D83
 #define OLD_D8L
 #endif
-#ifdef OLD_VZ		/* nonsegvz */
+#ifdef OLD_VZ		/* nonsegvz, segvz */
 #define OLD_D12B
 #endif
 #ifdef OLD_VC		/* segvc */

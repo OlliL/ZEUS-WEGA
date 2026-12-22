@@ -205,7 +205,15 @@ d12bss( q ) register struct symtab *q; { /* vz: an uninitialized static in the .
 	locctr( ADATA );
 	sz = tsize( q->stype, q->dimoff, q->sizoff ) / SZCHAR;
 	if( sectfull( ADATA, sz ) ) newsect( ADATA );
-	else fprintf( dfile, "\t.bss\n" );
+	else {
+#ifdef SEG
+		/* sccvz: the named section of the .bss in front, as code1.c does (crypt of slibc.a of ZEUS 3.21) */
+		extern char sectname[3][24];
+
+		fprintf( dfile, "\t.psec %s\n", sectname[ADATA] );
+#endif
+		fprintf( dfile, "\t.bss\n" );
+		}
 	sectadd( ADATA, sz );
 	/* a char, an array of chars and a float (not an array of floats) get .even on both sides (measured) */
 	for( t = q->stype; ISARY(t); t = DECREF(t) ) ;

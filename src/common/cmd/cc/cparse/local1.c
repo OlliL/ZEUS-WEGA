@@ -1,6 +1,6 @@
 # include "mfile1"
 
-static char sccsid[] = "@[$]local1.c\t2.7  08/24/83 14:27:54 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)local1.c\t1.2  8/28/84 - Zilog Inc";
 
 char *dignames[] = { "0", "1", "2" };	/* a name that starts with one of these gets $ (exname; name is a guess) */
 

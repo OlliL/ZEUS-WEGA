@@ -106,7 +106,7 @@
 %left LB LP STROP
 %nonassoc error RP ELSE /* only the precedence, the conflicts resolve to shift as before */
 %{
-static char sccsid[] = "@[$]cgram1.y\t2.5  10/06/83 12:58:30 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)cgram1.y\t1.2  8/28/84 - Zilog Inc";
 # include "mfile1"
 %}
 

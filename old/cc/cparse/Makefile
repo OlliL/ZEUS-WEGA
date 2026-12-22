@@ -32,7 +32,7 @@ CRT0MODE =
 NONSEG_OBJS = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o comm1.o vinit1.o sym1.o sym2.o
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/cparse build/seg/scparse
-OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segv1/scparse build/segvc/scparse build/segvl/scparse
+OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segvz/scparse build/segv1/scparse build/segvc/scparse build/segvl/scparse
 
 all: $(ALL_TARGETS)
 
@@ -58,6 +58,9 @@ build/nonsegv1m/cparse: crt0.o FORCE
 # vz: the shipped cparse with OLD_D12B (local of 02/84: its statics in the .bss)
 build/nonsegvz/cparse: crt0.o FORCE
 	cd build/nonsegvz  ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_VZ"
+# sccvz: the shipped scparse with OLD_D12B (the segmented cc of ZEUS 3.21 as far as measured: crypt of slibc.a, cparse, gopt)
+build/segvz/scparse: crt0.o FORCE
+	cd build/segvz  ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VZ"
 
 build/seg/scparse: crt0.o FORCE
 	cd build/seg ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CFLAGS="$(CFLAGS) -DSEG"
@@ -105,6 +108,7 @@ oldinstall: $(OLD_TARGETS)
 	cp build/nonsegv1m/cparse $(PREFIX)/lib/v1m/cparse
 	[ -d $(PREFIX)/lib/vz ] || mkdir $(PREFIX)/lib/vz
 	cp build/nonsegvz/cparse $(PREFIX)/lib/vz/cparse
+	cp build/segvz/scparse $(PREFIX)/lib/vz/scparse
 	[ -d $(PREFIX)/lib/vc ] || mkdir $(PREFIX)/lib/vc
 	cp build/segvc/scparse $(PREFIX)/lib/vc/scparse
 	[ -d $(PREFIX)/lib/vl ] || mkdir $(PREFIX)/lib/vl

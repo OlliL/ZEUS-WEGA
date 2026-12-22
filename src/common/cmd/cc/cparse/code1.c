@@ -1,7 +1,7 @@
 # include "mfile1"
 # include <signal.h>
 
-static char sccsid[] = "@[$]code1.c\t2.7  08/24/83 14:23:01 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)code1.c\t1.2  8/28/84 - Zilog Inc";
 
 int lflag = 0;	/* -l: write .line directives into the .D file */
 int pflag = 0;	/* -p: profiling, a counter word for each function */

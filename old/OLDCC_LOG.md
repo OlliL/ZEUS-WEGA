@@ -3690,3 +3690,8 @@ byte-identical (scratch and tree).
 - 2026-12-22 (increment 205): the old drivers on the parts of vw (cpp, cas, ld, libc) taken back: they needed vw before it is built
   (by old compilers with the old libc), a first vw by the system's tools and a second build. They take the system's parts again;
   only ccvw, sccvw take vw. make lib of ../src: old libc (libc-v21, oldlibc, oldslibc), vw, common/lib, the rest of the old libraries.
+- 2026-12-22 (increment 210): sccvz, the segmented vz: cparse, scparse and gopt of ZEUS 3.21 are segmented programs (E611), built by
+  ZEUS's scc; crypt of ZEUS's slibc.a has its statics in the .bss of a second segment. scparse with OLD_D12B alone put them into the
+  .bss but kept all data in segment 1; ZEUS's `scc -S` showed `.psec modul_b` in front of each `.bss` (the initialised data
+  after it then lie in that section too); d12bss writes it under SEG as code1.c does. crypt of slibc.a byte-identical with sccvz;
+  the assembler is not the cause (ZEUS's cas gives the same object from our .s).
