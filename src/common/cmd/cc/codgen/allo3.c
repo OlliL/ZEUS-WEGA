@@ -4,7 +4,7 @@
 #include "mfile3"
 
 extern void rwprint();
-static char sccsid[] = "@[$]allo3.c\t2.4  08/24/83 11:29:34 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)allo3.c\t1.2  8/28/84 - Zilog Inc";
 
 
 static int d2qfree();
@@ -13,7 +13,7 @@ static int d2ofree();
 /* count the register of an operand as busy; sym and lval are only passed on */
 void
 rbusy(reg, type, sym, lv)
-	int reg;
+	register int reg;
 	int type;
 	struct sym *sym;
 	long lv;
@@ -28,7 +28,10 @@ rbusy(reg, type, sym, lv)
 		if (n->cls == cls && n->reg == reg)
 			goto found;
 	if (cls == RCWORD) {
-		l = reg & 1 ? reg - 1 : reg;		/* the long register that holds the word register */
+		if (reg & 1)			/* the long register that holds the word register */
+			l = reg - 1;
+		else
+			l = reg;
 		for (prev = n = rsuse; n; prev = n, n = n->next)
 			if (n->cls == RCPAIR && n->reg == l) {
 				rsreturn(RCPAIR, l);
@@ -55,7 +58,7 @@ freeparm(k)
 
 	tmpoff += k << 4;
 	if (tmpoff > maxoff)
-		cerror("paroff exceeds parmax, %d, %ld", (int)tmpoff / SZCHAR, maxoff / SZCHAR);
+		cerror("paroff exceeds parmax, %ld, %ld", tmpoff / SZCHAR, maxoff / SZCHAR);
 	return t;
 }
 
@@ -67,11 +70,10 @@ freeparm(k)
  */
 int
 allo(p, q)
-	NODE *p;
-	struct optab *q;
+	register NODE *p;
+	register struct optab *q;
 {
 	register int need, k, k0;
-	register int spare;
 	register int b;
 	register struct rs *s;
 	int cls;
@@ -168,8 +170,8 @@ freetemp(k)
 
 int
 rclass(type, reg)
-	int type;
-	int reg;
+	register int type;
+	register int reg;
 {
 	register int c;
 
@@ -202,7 +204,7 @@ rclass(type, reg)
 /* a register for the result of p; cookie says what the caller wants */
 int
 allocreg(p, cookie)
-	NODE *p;
+	register NODE *p;
 	int cookie;
 {
 	register int want, r, cls;
@@ -237,17 +239,14 @@ allocreg(p, cookie)
 /* a register that the operand of the result can reuse */
 int
 freereg(p, r, cookie)
-	NODE *p;
+	register NODE *p;
 	int r;
 	int cookie;
 {
-	register NODE *q;
 	register int ty;
-	register NODE *spare;
 	register int reg;
 	register struct sym *sym;
 	char side;
-	int cls;
 
 	if (cookie & NASL | NBSL)	/* sic: always true (precedence), see the quirks table */
 		side = 'L';
@@ -255,8 +254,6 @@ freereg(p, r, cookie)
 		side = 'R';
 	else
 		return -1;
-	q = getlr(p, side);
-	spare = q->in.right;
 	ty = p->in.type;
 	sym = p->in.sname;
 	if (r == -1) {
@@ -264,8 +261,7 @@ freereg(p, r, cookie)
 			for (reg = R0; reg <= R7; reg++)
 				if (usable(p, side, reg) > 0) {
 					rfree(reg, ty);
-					cls = rclass(ty, reg);
-					return getreg(cls, reg, RJAM, sym);
+					return getreg(rclass(ty, reg), reg, RJAM, sym);
 				}
 		} else if (cookie & NBSL | NBSR) {
 			for (reg = F0; ; reg++) {
@@ -273,8 +269,7 @@ freereg(p, r, cookie)
 					return -1;
 				if (usable(p, side, reg) > 0) {
 					rfree(reg, ty);
-					cls = rclass(ty, reg);
-					return getreg(cls, reg, RJAM, sym);
+					return getreg(rclass(ty, reg), reg, RJAM, sym);
 				}
 			}
 		}
@@ -283,8 +278,7 @@ freereg(p, r, cookie)
 	if (usable(p, side, r) <= 0)
 		return -1;
 	rfree(r, ty);
-	cls = rclass(ty, r);
-	return getreg(cls, r, RJAM, sym);
+	return getreg(rclass(ty, r), r, RJAM, sym);
 }
 
 /* ---- getting registers ------------------------------------------------------------------------------- */
@@ -351,7 +345,7 @@ rfree(reg, type)
 	register int reg;
 	register int type;
 {
-	register struct rs *n, *prev;
+	register struct rs *n;
 	register int cls = rclass(type, reg);
 
 #ifdef SEG
@@ -377,7 +371,7 @@ rfree(reg, type)
  */
 void
 rwprint(rw)
-	int rw;
+	register int rw;
 {
 	register int i, flag;
 	static char *rwnames[] = {
@@ -410,16 +404,16 @@ rwprint(rw)
 
 void
 reclaim(p, rw, cookie)
-	NODE *p;
-	int rw;
-	int cookie;
+	register NODE *p;
+	register int rw;
+	register int cookie;
 {
 	register int want;
 	register NODE *c;
 	register NODE **ap;
 	register int o;
-	register struct respref *r;
 	NODE *a[5];
+	register struct respref *r;	/* in the frame: no register is left */
 
 	o = p->in.op;
 	if (rw == RNOP)
@@ -453,13 +447,11 @@ reclaim(p, rw, cookie)
 	if (ap == a)
 		cerror("illegal reclaim");
 	*ap = NIL;
-	for (r = respref; r->cform; ++r) {
-		if (!(cookie & r->cform))
-			continue;
-		for (ap = a; (c = *ap) != NIL; ap++)
-			if (tshape(c, r->mform))
-				goto found;
-	}
+	for (r = respref; r->cform; ++r)
+		if (cookie & r->cform)
+			for (ap = a; (c = *ap) != NIL; ap++)
+				if (tshape(c, r->mform))
+					goto found;
 	cerror("cannot reclaim");
 found:
 	if (o == STARG)
@@ -510,7 +502,7 @@ isreg:
 	} else if (o == MOD || o == ASG MOD) {	/* a long remainder goes to rr4 */
 		if (p->in.type == LONG || p->in.type == ULONG) {
 			rfree(p->tn.rval, p->in.type);
-			if (getreg(RCPAIR, R4, RJAM, p->in.sname) != R4)
+			if (getreg(RCPAIR, R4, RJAM, 0) != R4)
 				cerror("reclaim: cannot find register free");
 			p->tn.rval = R4;
 			if (!(p->in.rall & MUSTDO))

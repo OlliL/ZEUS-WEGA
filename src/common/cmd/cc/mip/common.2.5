@@ -11,17 +11,32 @@ static char sccsid2[] = "@(#)common\t1.2  8/28/84 - Zilog Inc";
 # endif
 
 int nerrors = 0;  /* number of errors */
-int cunused[NCUNUSED] = { 0 };	/* zeros in the data, not referenced (cparse 16 bytes at 0x357e, codgen 18); meaning open */
+# ifdef NCUNUSED
+int cunused[NCUNUSED] = { 0 };	/* zeros in the data, not referenced (cparse 16 bytes at 0x357e); meaning open; not in codgen of ZEUS 3.21 */
+# endif
 
 NODE *lastfree;  /* pointer to last free node; (for allocator) */
 
+# ifndef PASS3
 	/* VARARGS1 */
-syserr( s ) char *s; { /* a system call failed: die */
+syserr( s ) char *s; { /* a system call failed: die (not in the passes of ZEUS 3.21: cparse until it is reconstructed) */
 	fprintf( stderr, "system call error: " );
 	perror( s );
 	dexit( 64 );
 	}
+# endif
 uerror( s, a ) char *s; { /* nonfatal error message */
+	/* the routine where is different for pass 1 and pass 2;
+	/*  it tells where the error took place */
+
+	++nerrors;
+	where('u');
+	fprintf( stderr, s, a );
+	fprintf( stderr, "\n" );
+	if( nerrors > 30 ) cerror( "too many errors");
+	}
+	/* ZEUS 3.21: the same function twice, the second called nowhere (its name is a guess) */
+uerror2( s, a ) char *s; { /* nonfatal error message */
 	/* the routine where is different for pass 1 and pass 2;
 	/*  it tells where the error took place */
 
@@ -45,9 +60,31 @@ cerror( s, a, b, c ) char *s; { /* compiler error: die */
 		}
 	dexit( 64 );
 	}
+	/* ZEUS 3.21: the same function twice, the second called nowhere (its name is a guess) */
+	/* VARARGS1 */
+cerror2( s, a, b, c ) char *s; { /* compiler error: die */
+	where('c');
+	if( nerrors && nerrors <= 30 ){ /* give the compiler the benefit of the doubt */
+		fprintf( stderr, "cannot recover from earlier errors\n" );
+		}
+	else {
+		fprintf( stderr, "compiler error: " );
+		fprintf( stderr, s, a, b, c );
+		putc( '\n', stderr );
+		}
+	dexit( 64 );
+	}
 
 	/* VARARGS1 */
 werror( s, a, b ) char *s; {  /* warning */
+	where('w');
+	fprintf( stderr, "warning: " );
+	fprintf( stderr, s, a, b );
+	fprintf( stderr, "\n" );
+	}
+	/* ZEUS 3.21: the same function twice, the second called nowhere (its name is a guess) */
+	/* VARARGS1 */
+werror2( s, a, b ) char *s; {  /* warning */
 	where('w');
 	fprintf( stderr, "warning: " );
 	fprintf( stderr, s, a, b );
@@ -67,7 +104,7 @@ tinit(){ /* initialize expression tree search */
 
 NODE *
 talloc(){
-	NODE *p, *q, *r;
+	NODE *p, *q;
 
 	q = lastfree;
 	for( p = TNEXT(q); p!=q; p= TNEXT(p))
@@ -293,8 +330,9 @@ szty( t ) TWORD t; { /* the size of a scalar type in words */
 	case ENUMTY:
 	case UNSIGNED:
 		return( 1 );
+	default:
+		if( ISPTR(t) ) return( SZPOINT/SZINT );
 		}
-	if( ISPTR(t) ) return( SZPOINT/SZINT );
 	return( 1 );
 	}
 
@@ -307,10 +345,9 @@ argsize(p)
 
 	if (p->in.op == STARG)
 		return (unsigned)p->stn.stsize >> 1;
-	if (p->in.op == NAME && p->in.type == STRTY)
+	if (p->in.op == NAME && (p->in.type == STRTY || p->in.type == UNIONTY))
 		return p->in.sname->ssize / SZINT;
-	t = u = szty(p->in.type == FLOAT ? DOUBLE : p->in.type);
-	return t;
+	return t = u = szty(p->in.type == FLOAT ? DOUBLE : p->in.type);
 }
 # else
 argsize( p ) register NODE *p; { /* the size of an argument in words */
@@ -337,8 +374,9 @@ tbytes( t ) TWORD t; { /* the size of a scalar type in bytes, at most 4 */
 	case SHORT:
 	case USHORT:
 		return( SZSHORT/SZCHAR );
+	default:
+		if( ISPTR(t) ) return( SZPOINT/SZCHAR );
 		}
-	if( ISPTR(t) ) return( SZPOINT/SZCHAR );
 	return( SZINT/SZCHAR );
 	}
 
@@ -359,10 +397,17 @@ char *memtop = 0, *memcur = 0;	/* the hunk of getmem */
 int memfirst = 1;	/* getmem has not been called yet */
 # endif
 
+# ifdef PASS3
+dexit(){	/* ZEUS 3.21: the exit status is always 3 */
+	fflush( stdout );
+	exit( 3 );
+	}
+# else
 dexit( v ){
 	fflush( stdout );
 	exit( v );
 	}
+# endif
 
 # ifdef PASS3
 branch( n ) register n; { /* the jump to label n */
@@ -379,7 +424,6 @@ branch( n ) register n; { /* a branch record of the intermediate file */
 ncopy( q, p ) register NODE *q, *p; {
 	/* copy the contents of p into q, without any feeling for
 	   the contents */
-	register i;
 
 	*q = *p;
 	}

@@ -3,12 +3,17 @@
  */
 #include "mfile3"
 
-static char sccsid[] = "@[$]lcl3.c\t2.4  10/06/83 10:39:09 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)lcl3.c\t1.2  8/28/84 - Zilog Inc";
+#ifndef SEG
+char *swtmperr = "switch tmp cannot be put on rslist";	/* ZEUS 3.21 (the name is a guess) */
+#endif
 
 
 #define SCONV	110
 
+#ifdef SEG
 static void chk();
+#endif
 
 /* the code for a switch: a jump table, or a search with cpir */
 #ifdef SEG
@@ -101,18 +106,20 @@ void
 gswitch(p)
 	register NODE *p;
 {
-	register NODE *x, *y;
 	register long n;
 	register int dlab, tab;
-	NODE *r, *l;
-	int reg, a6, save, t2, ac, tlab, rb, ra, t, cnt;
+	register NODE *r, *l;
+	int reg, save, t2, tlab, rb, ra, t, cnt;
 
 	l = p->in.left;
 	r = p->in.right;
 	n = r->in.right->tn.lval;
 	tab = r->in.right->tn.rval;
 	dlab = -r->in.left->tn.lval;
-	reg = (l->in.op == REG ? l : l->in.left)->tn.rval;
+	if (l->in.op == REG)
+		reg = l->tn.rval;
+	else
+		reg = l->in.left->tn.rval;
 	if (l->in.op != SEARCH) {
 		mapnm(l->in.left);
 		delay(l);
@@ -120,7 +127,9 @@ gswitch(p)
 		printf("\tcp\t%s,#%ld\n", rnames[reg], n);
 		printf("\tjpr\tugt,L%d\n", dlab);
 		if (reg == 0) {
-			save = reg;
+			/* r0 cannot index: the value goes to another register (ZEUS 3.21: r0 is taken from the list first) */
+			if ((save = getreg(RCWORD, reg, RJAM, 0)) == -1)
+				cerror(swtmperr);
 			reg = getreg(RCWORD, -1, RJAM, 0);
 			rmove(reg, save, SHORT);
 			rfree(save, SHORT);
@@ -128,51 +137,49 @@ gswitch(p)
 		printf("\trl\t%s,#1\n", rnames[reg]);
 		printf("\tld\t%s,L%d(%s)\n", rnames[reg], tab, rnames[reg]);
 		printf("\tjp\t@%s\n", rnames[reg]);
-		return;
-	}
-	if (l->in.op == SEARCH) {
-	cnt = (int)l->in.right->tn.lval;
-	tlab = l->in.right->tn.rval;
-	if (reg == 0) {
-		t = reg;
-		reg = getreg(RCWORD, -1, RJAM, 0);
-		rmove(reg, t, SHORT);
-		rfree(t, SHORT);
-	}
-	ra = getreg(RCWORD, -1, RJAM, 0);
-	if (reg == ra || ra == 0) {
-		t = ra;
+	} else if (l->in.op == SEARCH) {
+		cnt = (int)l->in.right->tn.lval;
+		tlab = l->in.right->tn.rval;
+		if (reg == 0) {
+			if ((t = getreg(RCWORD, reg, RJAM, 0)) == -1)
+				cerror(swtmperr);
+			reg = getreg(RCWORD, -1, RJAM, 0);
+			rmove(reg, t, SHORT);
+			rfree(t, SHORT);
+		}
 		ra = getreg(RCWORD, -1, RJAM, 0);
 		if (reg == ra || ra == 0) {
-			t2 = ra;
+			t = ra;
 			ra = getreg(RCWORD, -1, RJAM, 0);
-			rfree(t2, SHORT);
+			if (reg == ra || ra == 0) {
+				t2 = ra;
+				ra = getreg(RCWORD, -1, RJAM, 0);
+				rfree(t2, SHORT);
+			}
+			rfree(t, SHORT);
 		}
-		rfree(t, SHORT);
-	}
-	rb = getreg(RCWORD, -1, RJAM, 0);
-#define D6RBAD(r)	(reg == (r) || (r) == 0)
-	if (D6RBAD(rb)) {
-		t = rb;
 		rb = getreg(RCWORD, -1, RJAM, 0);
-		if (D6RBAD(rb)) {
-			t2 = rb;
+		if (reg == rb || rb == 0) {
+			t = rb;
 			rb = getreg(RCWORD, -1, RJAM, 0);
-			rfree(t2, SHORT);
+			if (reg == rb || rb == 0) {
+				t2 = rb;
+				rb = getreg(RCWORD, -1, RJAM, 0);
+				rfree(t2, SHORT);
+			}
+			rfree(t, SHORT);
 		}
-		rfree(t, SHORT);
-	}
-	printf("\tld\t%s,#L%d\n", rnames[ra], tlab);
-	printf("\tld\t%s,#%d\n", rnames[rb], cnt);
-	printf("\tcpir\t%s,@%s,%s,eq\n", rnames[reg], rnames[ra], rnames[rb]);
-	printf("\tjpr\tne,L%d\n", dlab);
-	printf("\tsll\t%s,#1\n", rnames[rb]);
-	printf("\tneg\t%s\n", rnames[rb]);
-	printf("\tld\t%s,L%d+%d(%s)\n", rnames[reg], tab, (cnt - 1) * 2, rnames[rb]);
-	printf("\tjp\t@%s\n", rnames[reg]);
-	rfree(ra, SHORT);
-	rfree(rb, SHORT);
-	rfree(reg, SHORT);
+		printf("\tld\t%s,#L%d\n", rnames[ra], tlab);
+		printf("\tld\t%s,#%d\n", rnames[rb], cnt);
+		printf("\tcpir\t%s,@%s,%s,eq\n", rnames[reg], rnames[ra], rnames[rb]);
+		printf("\tjpr\tne,L%d\n", dlab);
+		printf("\tsll\t%s,#1\n", rnames[rb]);
+		printf("\tneg\t%s\n", rnames[rb]);
+		printf("\tld\t%s,L%d+%d(%s)\n", rnames[reg], tab, (cnt - 1) * 2, rnames[rb]);
+		printf("\tjp\t@%s\n", rnames[reg]);
+		rfree(ra, SHORT);
+		rfree(rb, SHORT);
+		rfree(reg, SHORT);
 	}
 }
 #endif
@@ -193,28 +200,25 @@ chk(p)
 	p->in.right = r;
 	r->in.type = INT;
 }
-#else
-/* a debugging hook that does nothing */
-static void
-chk()
-{
-	register int spare;
-}
 #endif
 
 /* the node p after the conversions: names to addresses of their class, conversions of constants */
 NODE *
 clocal(p)
-	NODE *p;
+	register NODE *p;
 {
-	register int o, pf, lf;
+	register int pf, lf;
 	register struct sym *s;
 	register NODE *r, *l, *q;
 	int x;
 
 	l = p->in.left;
 	r = p->in.right;
-	switch (o = p->in.op) {
+	x = 0;
+	switch (p->in.op) {
+	case OREG:
+		x++;
+		goto aut;
 	case NAME:
 		s = p->in.sname;
 		switch (s->sclass) {
@@ -224,32 +228,39 @@ clocal(p)
 			r->tn.rval = FP;
 			p = member(makeblock(STREF, r, p, 0));
 			q = p->in.left;
-			if (q->in.op == PLUS) {
-				if (q->in.right->in.op == ICON) {
-					if (SFISPMEM(s->sflags))
-						q->in.right->in.sname = fpsym2;
-					else
-						q->in.right->in.sname = fpsym1;
-				}
-				chk(q);
+			if (q->in.op == PLUS && q->in.right->in.op == ICON) {
+				if (SFISPMEM(s->sflags))
+					q->in.right->in.sname = fpsym2;
+				else
+					q->in.right->in.sname = fpsym1;
 			}
+#ifdef SEG
+			if (q->in.op == PLUS)	/* scodgen as WEGA's until it is reconstructed */
+				chk(q);
+#endif
 			break;
 		case AUTO:
+		aut:
+			/* ZEUS 3.21: an OREG goes the same way (x: it keeps its sname) */
 			r = makeblock(REG, 0, 0, PTR|STRTY);
-			r->tn.lval = s->soffset / SZCHAR;
+			if (p->in.op == OREG)
+				r->tn.lval = p->tn.lval;
+			else
+				r->tn.lval = s->soffset / SZCHAR;
 			r->tn.rval = FP;
 			p = member(makeblock(STREF, r, p, 0));
 			q = p->in.left;
-			if (q->in.op == PLUS) {
-				if (q->in.right->in.op == ICON)
-					q->in.right->in.sname = fpsym1;
+			if (q->in.op == PLUS && q->in.right->in.op == ICON && x == 0)
+				q->in.right->in.sname = fpsym1;
+#ifdef SEG
+			if (q->in.op == PLUS)
 				chk(q);
-			}
+#endif
 			break;
 		case STATIC:
 		case LABEL:
 			if ((SFISGLOBAL(s->sflags)) == 1)
-				return;
+				return (NIL);	/* ZEUS 3.21: a null pointer (WEGA: no value) */
 			p->tn.lval = 0;
 			p->tn.rval = -s->soffset;
 			break;

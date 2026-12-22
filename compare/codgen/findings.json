@@ -1,2895 +1,1776 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (exact, masked, open; written by host/recon/findings.py), lines, note (by hand: an open difference, an odd source form, a guessed name, dead code). The names of the functions are guesses from PCC and the strings unless the note says more. Which switch a function needs: old/OLDCC_SWITCHES_<VERSION>.md.",
- "compiler": "ccv0p (assumption: the same compiler as cparse and popt; not proved for codgen)",
- "binary": "/lib/codgen",
- "comparison": "strictcmp on the d12model link (oldcc.sh model); -c for call against calr",
- "measured_at": "4a78a352",
+ "compiler": "ccvz",
+ "binary": "/lib/codgen (ZEUS 3.21)",
+ "comparison": "fnc.py (host/recon/fnc.py) masked per function; cmp of the build (checkall)",
+ "measured_at": "increment 210, 2026-12-22: function table of ZEUS (start match), status open",
  "functions": {
-  "p2init": {
-   "file": "reader3.c",
-   "orig": "0x002a",
-   "size_orig": 372,
-   "status": "exact",
-   "note": "Odd form: two register variables without use; strcpy and strcat through a local x, setbuf through a local b (frame words).",
-   "symptoms": [
-    "S-FRAME-SIZE",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "init": {
-   "file": "reader3.c",
-   "orig": "0x019e",
-   "size_orig": 158,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "mainp2": {
-   "file": "reader3.c",
-   "orig": "0x023c",
-   "size_orig": 1310,
-   "status": "exact",
-   "note": "The main loop is a for without init and step, the blank skipping of case C a while with continue: both decide what popt moves (OLDCC_LOG 2026-11-03).",
-   "symptoms": [
-    "S-POPT-MOVE",
-    "S-LOOP-LAYOUT",
-    "S-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+  "tart": {
+   "file": "?",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x0000",
+   "size_orig": 42
   },
   "p2compile": {
    "file": "reader3.c",
-   "orig": "0x075a",
-   "size_orig": 222,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x078a",
+   "size_orig": 228
   },
   "delay": {
    "file": "reader3.c",
-   "orig": "0x0838",
-   "size_orig": 278,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x086e",
+   "size_orig": 272
+  },
+  "codgen": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x0ae0",
+   "size_orig": 74
+  },
+  "prcook": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x0b2a",
+   "size_orig": 178
+  },
+  "order": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x0bdc",
+   "size_orig": 1270
+  },
+  "store": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x10d2",
+   "size_orig": 342
+  },
+  "constore": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x1228",
+   "size_orig": 60
+  },
+  "markcall": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x1264",
+   "size_orig": 98
+  },
+  "stoarg": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x12c6",
+   "size_orig": 78
+  },
+  "cbranch": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x1314",
+   "size_orig": 776
+  },
+  "rcount": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x161c",
+   "size_orig": 22
+  },
+  "ffld": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x1632",
+   "size_orig": 406
+  },
+  "oreg2": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x17c8",
+   "size_orig": 280
+  },
+  "canon": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x18e0",
+   "size_orig": 58
+  },
+  "argprep": {
+   "file": "reader3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x191a",
+   "size_orig": 238
+  },
+  "rddata": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "`n -= 0x200` (not `n = n - 0x200`); the flag ok of WEGA is gone",
+   "symptoms": [],
+   "orig": "0x1a08",
+   "size_orig": 192
+  },
+  "rdsym": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: the global ascii table counts in the overflow test; offsets 0 for the local section",
+   "symptoms": [],
+   "orig": "0x1ac8",
+   "size_orig": 234
+  },
+  "readsyms": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: the offset of the member indices (off) for STNAME, UNAME, ENAME; `if (n <= 0) return;` (not `if (n > 0) {...}`): the label behind the return makes codgen load the parameter again from the frame",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ],
+   "orig": "0x1bb2",
+   "size_orig": 248
+  },
+  "readtab": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "early return as readsyms",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ],
+   "orig": "0x1caa",
+   "size_orig": 58
+  },
+  "readnums": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: the numbers go to numtab[off] directly (the local section from 0, the global one at the top: 1000 - gnumcount); early return as readsyms",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ],
+   "orig": "0x1ce4",
+   "size_orig": 76
+  },
+  "readmems": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: readsyms gets the kind as `(int)(MAXASCII - gasciibytes)` (WEGA passed a long, read as an int by luck) and the offset of the global member indices; gnumcount set as a statement",
+   "symptoms": [],
+   "orig": "0x1d30",
+   "size_orig": 448
+  },
+  "sortsyms": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x1ef0",
+   "size_orig": 192
+  },
+  "tagfind": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x1fb0",
+   "size_orig": 188
+  },
+  "mapn": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x206c",
+   "size_orig": 48
+  },
+  "mapsym": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "`if (p->tn.rval == 0) return;`: early return as readsyms",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ],
+   "orig": "0x209c",
+   "size_orig": 88
+  },
+  "mapnm": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: an ICON of symtab0 stays too; the debug strings name in.op, tn.rval, in.sname",
+   "symptoms": [],
+   "orig": "0x20f4",
+   "size_orig": 832
+  },
+  "mkhash": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "open: ZEUS loads symtab again into r3 for fpsym1 (r2 busy), here into r2; tried: symtab0 = symtab as a statement, &symtab[1], symtab0 + 1; the ZEUS cparse and codgen give the same code as ours",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ],
+   "orig": "0x2434",
+   "size_orig": 64
+  },
+  "nlcheck": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x2474",
+   "size_orig": 52
+  },
+  "eread": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: no CBRANCH test (erflag gone); no spare registers",
+   "symptoms": [],
+   "orig": "0x24a8",
+   "size_orig": 516
+  },
+  "rdin": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x26ac",
+   "size_orig": 14
+  },
+  "rdin2": {
+   "file": "rdr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x26ba",
+   "size_orig": 212
+  },
+  "psuffix": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x278e",
+   "size_orig": 22
+  },
+  "tsuffix": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x27a4",
+   "size_orig": 234
+  },
+  "eobl2": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x288e",
+   "size_orig": 94
+  },
+  "efcode": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "`tot = (int)w + b * 8`: ZEUS adds the low word of w (int addition); w is a register long and prolog gets all five values as epilog (WEGA's form had prolog(a, sz, tot))",
+   "symptoms": [
+    "S-EXPR-BYTE",
+    "S-REG-VARS"
+   ],
+   "orig": "0x28ec",
+   "size_orig": 146
+  },
+  "hopcode": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x2eae",
+   "size_orig": 108
+  },
+  "geninc": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x2f1a",
+   "size_orig": 152
+  },
+  "zzzcode": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "case 'T': an ICON only takes the type (`case ICON: p->in.type = (int)u; return;`, the jump table of ZEUS); case 'Z' width 8: `lval++` (not `+= 1`) gives the address of the member computed twice (`inc r3,#12` thrown away)",
+   "symptoms": [
+    "S-ODD-FORM"
+   ],
+   "orig": "0x2fb2",
+   "size_orig": 3620
+  },
+  "rmove": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x3dd6",
+   "size_orig": 296
+  },
+  "shltype": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x3efe",
+   "size_orig": 72
+  },
+  "ltypeop": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x3f46",
+   "size_orig": 40
+  },
+  "shtemp": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x3f6e",
+   "size_orig": 72
+  },
+  "shincr": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x3fb6",
+   "size_orig": 120
+  },
+  "shumul": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x402e",
+   "size_orig": 122
+  },
+  "prlong": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x40a8",
+   "size_orig": 20
+  },
+  "conput": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x40bc",
+   "size_orig": 180
+  },
+  "insput": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x4170",
+   "size_orig": 16
+  },
+  "oregput": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x4180",
+   "size_orig": 54
+  },
+  "upput": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x41b6",
+   "size_orig": 256
+  },
+  "adrput": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "r declared before save, both register; case REG reads `r = p->tn.rval` first",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x42b6",
+   "size_orig": 420
+  },
+  "acon": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "open: the test `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: `c == ascii[...]`, the second term in parentheses, c set as a statement before the if (the first compare then takes c from the frame)",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ],
+   "orig": "0x445a",
+   "size_orig": 422
+  },
+  "genscall": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x4600",
+   "size_orig": 14
+  },
+  "gencall": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "cookie is a register parameter; the call through a register clears sname and stsize of f",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x460e",
+   "size_orig": 220
+  },
+  "cbgen": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x46ea",
+   "size_orig": 102
+  },
+  "nextcook": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x4750",
+   "size_orig": 58
+  },
+  "lastchance": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x478a",
+   "size_orig": 34
+  },
+  "icright": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x47ac",
+   "size_orig": 46
+  },
+  "canon2": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x47da",
+   "size_orig": 28
+  },
+  "special": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x47f6",
+   "size_orig": 236
+  },
+  "mycanon": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "the body stands inside the case of the switch: the switch value stays busy in r2, the tests take r3",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ],
+   "orig": "0x48e2",
+   "size_orig": 100
+  },
+  "main": {
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x4946",
+   "size_orig": 16
+  },
+  "stoasg": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x4956",
+   "size_orig": 32
+  },
+  "mkadrs": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x4976",
+   "size_orig": 292
+  },
+  "notoff": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x4a9a",
+   "size_orig": 44
+  },
+  "sucomp": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "fl a register variable (r8), fr, nf, t in the frame",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x4ac6",
+   "size_orig": 1902
+  },
+  "rallo": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x5234",
+   "size_orig": 284
+  },
+  "offstar": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x542a",
+   "size_orig": 128
+  },
+  "niceuty": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x54aa",
+   "size_orig": 74
+  },
+  "setbin": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x54f4",
+   "size_orig": 436
+  },
+  "setstr": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x56a8",
+   "size_orig": 78
+  },
+  "setasg": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x56f6",
+   "size_orig": 170
+  },
+  "setasop": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x57e8",
+   "size_orig": 558
+  },
+  "getlab": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x5a16",
+   "size_orig": 18
+  },
+  "deflab": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x5a28",
+   "size_orig": 20
+  },
+  "genargs": {
+   "file": "order3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x5a3c",
+   "size_orig": 84
+  },
+  "tshape": {
+   "file": "match3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x5f1a",
+   "size_orig": 368
+  },
+  "ttype": {
+   "file": "match3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x608a",
+   "size_orig": 236
+  },
+  "setrew": {
+   "file": "match3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x6176",
+   "size_orig": 176
+  },
+  "match": {
+   "file": "match3.c",
+   "status": "open",
+   "note": "one register variable t for rv, opmtemp and the left node (r9); the TFIT test `bsize(r) != bsize(l)` with a temporary",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-FRAME-TEMP"
+   ],
+   "orig": "0x6226",
+   "size_orig": 686
+  },
+  "expand": {
+   "file": "match3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x64d4",
+   "size_orig": 504
+  },
+  "getlr": {
+   "file": "match3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x66cc",
+   "size_orig": 136
+  },
+  "rbusy": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "reg a register parameter; l set in both arms of an if (not ?:)",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x6754",
+   "size_orig": 202
+  },
+  "freeparm": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: both values long (%ld, %ld)",
+   "symptoms": [],
+   "orig": "0x681e",
+   "size_orig": 90
+  },
+  "allo": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "open: one frame word more here, the code equal; ZEUS 3.21: TEMPWORDS divides the size of a structure with sign (PARMWORDS as before); p and q register parameters",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ],
+   "orig": "0x6878",
+   "size_orig": 854
+  },
+  "freetemp": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x6bce",
+   "size_orig": 64
+  },
+  "rclass": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "type and reg register parameters",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x6c0e",
+   "size_orig": 86
+  },
+  "allocreg": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "p a register parameter",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x6c64",
+   "size_orig": 220
+  },
+  "freereg": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: no q; rclass as argument of getreg (a temporary); p a register parameter",
+   "symptoms": [
+    "S-REG-VARS",
+    "S-FRAME-TEMP"
+   ],
+   "orig": "0x6d40",
+   "size_orig": 256
+  },
+  "usable": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x6e40",
+   "size_orig": 126
+  },
+  "recl2": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x6ebe",
+   "size_orig": 124
+  },
+  "rfree": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "no prev",
+   "symptoms": [],
+   "orig": "0x6f3a",
+   "size_orig": 84
+  },
+  "rwprint": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "rw a register parameter",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x6f8e",
+   "size_orig": 134
+  },
+  "rsinit": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x72f6",
+   "size_orig": 76
+  },
+  "newnode": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x73f0",
+   "size_orig": 114
+  },
+  "rsinsert": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x7462",
+   "size_orig": 316
+  },
+  "roverlap": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x759e",
+   "size_orig": 390
+  },
+  "regjam": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "w a register variable",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x7724",
+   "size_orig": 732
+  },
+  "getreg": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x7a00",
+   "size_orig": 836
+  },
+  "rsreturn": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x7d44",
+   "size_orig": 462
+  },
+  "rsfreeall": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "case 1 falls into the return (case 3), case 2 jumps to it from behind",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ],
+   "orig": "0x7f12",
+   "size_orig": 104
+  },
+  "rsrelease": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x7f7a",
+   "size_orig": 60
+  },
+  "uerror": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x7fb6",
+   "size_orig": 60
+  },
+  "cerror": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x802e",
+   "size_orig": 126
+  },
+  "werror": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x812a",
+   "size_orig": 60
+  },
+  "tinit": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x81a2",
+   "size_orig": 48
+  },
+  "talloc": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x81d2",
+   "size_orig": 106
+  },
+  "tcheck": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x823c",
+   "size_orig": 68
+  },
+  "tfree": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8280",
+   "size_orig": 26
+  },
+  "tfree1": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x829a",
+   "size_orig": 28
+  },
+  "fwalk": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x82b6",
+   "size_orig": 120
+  },
+  "walkf": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x832e",
+   "size_orig": 86
+  },
+  "mkdope": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8384",
+   "size_orig": 48
+  },
+  "bsize": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x83b4",
+   "size_orig": 76
+  },
+  "szty": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "`default: if (ISPTR(t)) return ...` inside the switch: the switch value stays busy, the test loads into r7",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ],
+   "orig": "0x8400",
+   "size_orig": 48
+  },
+  "argsize": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "open: the frame of the original is 2 bytes smaller and the value of `t = u = szty(...)` goes through r3 (`ld r3,r2 ... ld r2,r3`); `return t = u = ...` and the WEGA form give the same 33 instructions. ZEUS 3.21: a NAME of a union is passed by its size too",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-REG-SCRATCH"
+   ],
+   "orig": "0x8430",
+   "size_orig": 106
+  },
+  "where": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x849a",
+   "size_orig": 28
+  },
+  "tbytes": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "as szty",
+   "symptoms": [
+    "S-REG-SCRATCH"
+   ],
+   "orig": "0x84b6",
+   "size_orig": 48
+  },
+  "callreg": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x84e6",
+   "size_orig": 44
+  },
+  "dexit": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: the exit status is always 3 (no parameter)",
+   "symptoms": [],
+   "orig": "0x8512",
+   "size_orig": 16
+  },
+  "branch": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8522",
+   "size_orig": 26
+  },
+  "ncopy": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x853c",
+   "size_orig": 24
+  },
+  "tcopy": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8554",
+   "size_orig": 212
+  },
+  "ispow2": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8628",
+   "size_orig": 74
+  },
+  "nncon": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8672",
+   "size_orig": 42
+  },
+  "getmem": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x869c",
+   "size_orig": 124
+  },
+  "allocinit": {
+   "file": "comm3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8718",
+   "size_orig": 30
+  },
+  "hdrout": {
+   "file": "wrt3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: `sp := r15`, `fp := r15` and `.data` (in this order)",
+   "symptoms": [],
+   "orig": "0x8736",
+   "size_orig": 26
+  },
+  "endrun": {
+   "file": "wrt3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8750",
+   "size_orig": 6
+  },
+  "endline": {
+   "file": "wrt3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8756",
+   "size_orig": 90
+  },
+  "parminit": {
+   "file": "wrt3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: -F: the range of parameters of the current entry in ftab; parmtab of 121 entries (`rinit: formal parameter array overflow`, spelled right now)",
+   "symptoms": [],
+   "orig": "0x87b0",
+   "size_orig": 866
+  },
+  "structretcode": {
+   "file": "wrt3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8b12",
+   "size_orig": 92
+  },
+  "fbegin": {
+   "file": "wrt3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: endline(0) first; -F (Fortran ENTRY): a further entry of a function writes no `.code` and no `{`, takes the entry label of the first, `name::` of the command N, `jpr` to its own label and `ld r0,#i` (the entry number for prolog); `out of space for fortran entries` at 20",
+   "symptoms": [],
+   "orig": "0x8b6e",
+   "size_orig": 488
+  },
+  "regtabinit": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8d56",
+   "size_orig": 8
+  },
+  "tabfind": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x8d5e",
+   "size_orig": 58
+  },
+  "tabclear": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "key a register parameter",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x8d98",
+   "size_orig": 54
+  },
+  "fixtemp": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: the flag of a temporary in a register is a bit field (bit 15 of the word +4: the base address is added before the access); an OREG temporary gets its offset from stsize + frame0",
+   "symptoms": [],
+   "orig": "0x8dce",
+   "size_orig": 386
+  },
+  "tmpcleanup": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "the bit field inreg (see fixtemp)",
+   "symptoms": [],
+   "orig": "0x8f50",
+   "size_orig": 242
+  },
+  "fixfld": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x9042",
+   "size_orig": 200
+  },
+  "mapregs": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: `&` of an OREG with lval >= 0 is folded too",
+   "symptoms": [],
+   "orig": "0x910a",
+   "size_orig": 332
+  },
+  "symuse": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x9256",
+   "size_orig": 74
+  },
+  "rfreeall": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x92a0",
+   "size_orig": 78
+  },
+  "nxwork": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: SAVEREGS with the name of the case (A4UW, A4UL) in `cerror(regerr, c, \"r4\")`; a word register taken from getreg is taken again (up to 8 times) while it is r0 or the other register of the pair; case 35 (rnnullcall); t and i register variables, l in the frame",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x94d8",
+   "size_orig": 2064
+  },
+  "symreg": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: no type parameter",
+   "symptoms": [],
+   "orig": "0x9ce8",
+   "size_orig": 94
+  },
+  "regforsym": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "symreg without type",
+   "symptoms": [],
+   "orig": "0x9d46",
+   "size_orig": 140
+  },
+  "fixname": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x9dd2",
+   "size_orig": 102
+  },
+  "oregfix": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x9e38",
+   "size_orig": 154
+  },
+  "fcmd": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "n a register parameter, no spare",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x9ed2",
+   "size_orig": 142
+  },
+  "regreset": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x9f60",
+   "size_orig": 160
+  },
+  "rcmd": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xa000",
+   "size_orig": 440
+  },
+  "scmd": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xa1b8",
+   "size_orig": 310
+  },
+  "tcmd": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xa2ee",
+   "size_orig": 344
+  },
+  "memname": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xa446",
+   "size_orig": 118
+  },
+  "findtemp": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xa4bc",
+   "size_orig": 50
+  },
+  "gswitch": {
+   "file": "lcl3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: r0 as the switch value is first taken from the list (getreg of it, cerror(swtmperr) when it cannot) and then moved; no a6; long n, dlab, tab, r, l register variables",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0xa4ee",
+   "size_orig": 888
+  },
+  "clocal": {
+   "file": "lcl3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: an OREG goes the way of an AUTO (`case OREG: x++; goto aut;` in front of NAME: codemove puts the AUTO block behind the dispatch), keeping its offset and sname; a global STATIC returns a null pointer; no chk",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ],
+   "orig": "0xa866",
+   "size_orig": 844
+  },
+  "makeblock": {
+   "file": "tr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xabb2",
+   "size_orig": 68
+  },
+  "foldadd": {
+   "file": "tr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xabf6",
+   "size_orig": 208
+  },
+  "buildstar": {
+   "file": "tr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xacc6",
+   "size_orig": 184
+  },
+  "bcon": {
+   "file": "tr3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xad7e",
+   "size_orig": 50
+  },
+  "member": {
+   "file": "tr3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: no member symbol (or fpsym1): the type and the byte offset of the left side; an OREG right side gives its sname to the offset constant; clocal(makeblock(...)) with a temporary",
+   "symptoms": [
+    "S-FRAME-TEMP"
+   ],
+   "orig": "0xadb0",
+   "size_orig": 224
+  },
+  "optim": {
+   "file": "optim3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: the constant left side is swapped unless it is a pointer ICON; an unsigned power-of-two MOD changes only the type of the constant",
+   "symptoms": [],
+   "orig": "0xae90",
+   "size_orig": 1582
+  },
+  "conval": {
+   "file": "optim3.c",
+   "status": "open",
+   "note": "ZEUS 3.21 (PASS3): PLUS takes no rval; MINUS of an UNSIGNED masks to 16 bits",
+   "symptoms": [],
+   "orig": "0xb4be",
+   "size_orig": 648
+  },
+  "treeeq": {
+   "file": "optim3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: ICON compared by sname and lval as NAME",
+   "symptoms": [],
+   "orig": "0xb746",
+   "size_orig": 156
+  },
+  "rmconv": {
+   "file": "optim3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xb7e2",
+   "size_orig": 302
+  },
+  "notflt": {
+   "file": "optim3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0xb910",
+   "size_orig": 34
+  },
+  "p2init": {
+   "file": "reader3.c",
+   "status": "gone?",
+   "note": "ZEUS 3.21: option -F (fflag, data word behind the SCCS line), setbuf of stdin, the symbol table and the data file on three bss buffers (ibuf, sbuf, dbuf: names guessed), a word that is no option is cerror(\"invalid command line\"), returns 0",
+   "symptoms": [],
+   "orig": "0x002a",
+   "size_orig": 404
+  },
+  "init": {
+   "file": "reader3.c",
+   "status": "gone?",
+   "note": "ZEUS 3.21: nftab = 0, ftab[0].a = ftab[0].b = -1 behind rsbuild (names guessed)",
+   "symptoms": [],
+   "orig": "0x01be",
+   "size_orig": 162
+  },
+  "mainp2": {
+   "file": "reader3.c",
+   "status": "gone?",
+   "note": "ZEUS 3.21: no file arguments (freopen gone), the line of `.` read by rdline and written by endline(1) (lineout gone), rdsym before rddata, the new command N reads a name of up to 9 characters into funcname (not used), every format error is cerror(ferrmsg)",
+   "symptoms": [
+    "S-LOOP-LAYOUT"
+   ],
+   "orig": "0x0260",
+   "size_orig": 1248
+  },
+  "mkrall": {
+   "file": "order3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "reclaim": {
+   "file": "allo3.c",
+   "status": "open",
+   "note": "open: `(p->in.rall & NOPREF) | want` in r3 in the original, r2 here; ZEUS 3.21: rr4 of a long remainder is taken without a symbol; a[5] in front of r in the frame; the loop over respref with `if (cookie & r->cform)` (not continue)",
+   "symptoms": [
+    "S-REG-SCRATCH",
+    "S-FRAME-ORDER"
+   ],
+   "orig": "0x7014",
+   "size_orig": 738
+  },
+  "pairmate": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rsbuild": {
+   "file": "regallo3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x7342",
+   "size_orig": 174
+  },
+  "rsdump": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rcount_reset": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "nullsyms": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rspush": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rsmerge": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rsmatch": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rsrelall": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rsrestart": {
+   "file": "regallo3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "syserr": {
+   "file": "comm3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "tmpdump": {
+   "file": "regs3.c",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rfind": {
+   "file": "regs3.c",
+   "status": "open",
+   "note": "reg and cls register parameters (a leaf: r1, r3, r4)",
+   "symptoms": [
+    "S-REG-VARS"
+   ],
+   "orig": "0x92ee",
+   "size_orig": 48
+  },
+  "freopen": {
+   "file": "?",
+   "status": "gone?",
+   "note": "no start of ZEUS 3.21 matched (removed, merged or changed beyond the match; increment 210)",
+   "symptoms": []
+  },
+  "rdline": {
+   "orig": "0x0740",
+   "size_orig": 74,
+   "file": "reader3.c",
+   "status": "open",
+   "note": "ZEUS 3.21, new (name guessed): lineno and ftitle of the command `.`",
+   "symptoms": []
+  },
+  "epilog": {
+   "orig": "0x297e",
+   "size_orig": 82,
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "regrestore": {
+   "orig": "0x29d0",
+   "size_orig": 182,
+   "file": "local3.c",
+   "status": "open",
+   "note": "k and off register variables",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "fpinc": {
+   "orig": "0x2a86",
+   "size_orig": 40,
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "prolog": {
+   "orig": "0x2aae",
+   "size_orig": 206,
+   "file": "local3.c",
+   "status": "open",
+   "note": "ZEUS 3.21: with -F one entry per element of ftab, chosen by r0 (`cp r0,#i; jpr ne`), each with regargs and a jump to its label",
+   "symptoms": []
+  },
+  "fpdec": {
+   "orig": "0x2b7c",
+   "size_orig": 40,
+   "file": "local3.c",
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "regsave": {
+   "orig": "0x2ba4",
+   "size_orig": 184,
+   "file": "local3.c",
+   "status": "open",
+   "note": "k and off register variables",
+   "symptoms": [
+    "S-REG-VARS"
+   ]
+  },
+  "regargs": {
+   "orig": "0x2c5c",
+   "size_orig": 594,
+   "file": "local3.c",
+   "status": "open",
+   "note": "open: the block `k = 1` stands behind the jump of the first arm of the ?: of rclass in ZEUS (codemove), behind `clr k` here; `if (cls != RCPAIR) k = 0; else k = 1;` gives the jump sense. ZEUS 3.21: the parameters of the entry fi of ftab (-F); `first = 0` behind the if overwrites ftab[fi].a (the original's code); a structure of up to 4 bytes is passed in a register: `(cls = LONG, cls)` in both arms of the inner ?: stores cls and reads it back as the original",
+   "symptoms": [
+    "S-POPT-MOVE",
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
+  },
+  "uerror2": {
+   "file": "comm3.c",
+   "orig": "0x7ff2",
+   "size_orig": 60,
+   "status": "open",
+   "note": "ZEUS 3.21: common.2.5 has uerror, cerror and werror twice, each copy behind its original with its own strings; the copies are called nowhere (names guessed)",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "cerror2": {
+   "file": "comm3.c",
+   "orig": "0x80ac",
+   "size_orig": 126,
+   "status": "open",
+   "note": "see uerror2",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "werror2": {
+   "file": "comm3.c",
+   "orig": "0x8166",
+   "size_orig": 60,
+   "status": "open",
+   "note": "see uerror2",
+   "symptoms": [
+    "S-QUIRK"
    ]
   },
   "delay1": {
    "file": "reader3.c",
-   "orig": "0x094e",
-   "size_orig": 132,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "delstrip": {
-   "file": "reader3.c",
-   "orig": "0x09d2",
-   "size_orig": 56,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "orig": "0x097e",
+   "size_orig": 136,
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "delay2": {
    "file": "reader3.c",
-   "orig": "0x0a0a",
-   "size_orig": 160,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "orig": "0x0a3c",
+   "size_orig": 164,
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
-  "codgen": {
+  "delstrip": {
    "file": "reader3.c",
-   "orig": "0x0aaa",
-   "size_orig": 76,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "prcook": {
-   "file": "reader3.c",
-   "orig": "0x0af6",
-   "size_orig": 172,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "order": {
-   "file": "reader3.c",
-   "orig": "0x0ba2",
-   "size_orig": 1250,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "store": {
-   "file": "reader3.c",
-   "orig": "0x1084",
-   "size_orig": 342,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "constore": {
-   "file": "reader3.c",
-   "orig": "0x11da",
-   "size_orig": 56,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "markcall": {
-   "file": "reader3.c",
-   "orig": "0x1212",
-   "size_orig": 88,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "stoarg": {
-   "file": "reader3.c",
-   "orig": "0x126a",
-   "size_orig": 82,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "cbranch": {
-   "file": "reader3.c",
-   "orig": "0x12bc",
-   "size_orig": 766,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "as the others"
-    }
-   ]
-  },
-  "rcount": {
-   "file": "reader3.c",
-   "orig": "0x15ba",
-   "size_orig": 22,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "ffld": {
-   "file": "reader3.c",
-   "orig": "0x15d0",
-   "size_orig": 398,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "oreg2": {
-   "file": "reader3.c",
-   "orig": "0x175e",
-   "size_orig": 294,
-   "status": "exact",
-   "note": "One unused register variable. if (ql->rval < 0) { ... } else stw = 0, the short case last.",
-   "symptoms": [
-    "S-FRAME-SIZE",
-    "S-SWITCH",
-    "S-IF-LAYOUT"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "canon": {
-   "file": "reader3.c",
-   "orig": "0x1884",
-   "size_orig": 58,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "argprep": {
-   "file": "reader3.c",
-   "orig": "0x18be",
-   "size_orig": 238,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "rddata": {
-   "file": "rdr3.c",
-   "orig": "0x19ac",
-   "size_orig": 218,
-   "status": "exact",
-   "note": "Odd form: ok is set and never read; if/else for constants written to the frame.",
-   "symptoms": [
-    "S-IF-LAYOUT",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "rdsym": {
-   "file": "rdr3.c",
-   "orig": "0x1a86",
-   "size_orig": 222,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "readsyms": {
-   "file": "rdr3.c",
-   "orig": "0x1b64",
-   "size_orig": 204,
-   "status": "exact",
-   "note": "One unused word in the frame.",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "readtab": {
-   "file": "rdr3.c",
-   "orig": "0x1c30",
-   "size_orig": 60,
-   "status": "exact",
-   "note": "Left: ld r5,2(r15) for (int)n behind the test of n, ours from r5 (step 6).",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "readnums": {
-   "file": "rdr3.c",
-   "orig": "0x1c6c",
-   "size_orig": 162,
-   "status": "exact",
-   "note": "Form: the address of the table by (char *)numtab + (base << 2), the table is a table of pairs.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "readmems": {
-   "file": "rdr3.c",
-   "orig": "0x1d0e",
-   "size_orig": 436,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "sortsyms": {
-   "file": "rdr3.c",
-   "orig": "0x1ec2",
-   "size_orig": 192,
-   "status": "exact",
-   "note": "Exact with rweight { 3, 4, 2, 3, ... } of v0 and OLD_D2G: an idle r0 does not win a tie of weight.",
-   "symptoms": [
-    "S-REG-SCRATCH",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "tagfind": {
-   "file": "rdr3.c",
-   "orig": "0x1f82",
-   "size_orig": 182,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "mapn": {
-   "file": "rdr3.c",
-   "orig": "0x2038",
-   "size_orig": 50,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "mapsym": {
-   "file": "rdr3.c",
-   "orig": "0x206a",
-   "size_orig": 86,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "mapnm": {
-   "file": "rdr3.c",
-   "orig": "0x20c0",
-   "size_orig": 838,
-   "note": "Exact with rweight { 3, 4, 2, 3, ... } of v0.",
-   "status": "exact",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "mkhash": {
-   "file": "rdr3.c",
-   "orig": "0x2406",
-   "size_orig": 68,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "nlcheck": {
-   "file": "rdr3.c",
-   "orig": "0x244a",
-   "size_orig": 54,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "eread": {
-   "file": "rdr3.c",
-   "orig": "0x2480",
-   "size_orig": 538,
-   "note": "Odd form: op is reused for its type class; if (op == 0x73) erflag = 1 can never hold (quirk table); three unused register variables.",
-   "status": "exact",
-   "symptoms": [
-    "S-FRAME-SIZE",
-    "S-ODD-FORM",
-    "S-QUIRK"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "comment records, LAB, FCON, TEMP with its size, no names in the records"
-    }
-   ]
-  },
-  "rdin": {
-   "file": "rdr3.c",
-   "orig": "0x269a",
-   "size_orig": 20,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "rdin2": {
-   "file": "rdr3.c",
-   "orig": "0x26ae",
-   "size_orig": 210,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "psuffix": {
-   "file": "local3.c",
-   "orig": "0x2780",
-   "size_orig": 22,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "tsuffix": {
-   "file": "local3.c",
-   "orig": "0x2796",
-   "size_orig": 234,
-   "status": "exact",
-   "note": "t is a register variable; the bodies in the order s, d, l, b, popt merges the putchar code.",
-   "symptoms": [
-    "S-REG-VARS",
-    "S-POPT-MOVE",
-    "S-TAIL"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "lineout": {
-   "file": "local3.c",
-   "orig": "0x2880",
-   "size_orig": 26,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "eobl2": {
-   "file": "local3.c",
-   "orig": "0x289a",
-   "size_orig": 92,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "efcode": {
-   "file": "local3.c",
-   "orig": "0x28f6",
-   "size_orig": 154,
-   "note": "Form: prolog gets three of its five arguments; it finds w and tot on the stack where epilog's call left them (quirk table).",
-   "status": "exact",
-   "symptoms": [
-    "S-QUIRK"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "epilog": {
-   "file": "local3.c",
-   "orig": "0x2990",
-   "size_orig": 78,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "regrestore": {
-   "file": "local3.c",
-   "orig": "0x29de",
-   "size_orig": 196,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "fpinc": {
-   "file": "local3.c",
-   "orig": "0x2aa2",
-   "size_orig": 40,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "prolog": {
-   "file": "local3.c",
-   "orig": "0x2aca",
-   "size_orig": 86,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "fpdec": {
-   "file": "local3.c",
-   "orig": "0x2b20",
-   "size_orig": 40,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "regsave": {
-   "file": "local3.c",
-   "orig": "0x2b48",
-   "size_orig": 198,
-   "status": "exact",
-   "note": "if (tot) around the integer registers only; the float registers are saved also when tot is 0.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "regargs": {
-   "file": "local3.c",
-   "orig": "0x2c0e",
-   "size_orig": 466,
-   "status": "exact",
-   "note": "Form: if / else if / else as in the SEG branch, no goto. One unused frame word.",
-   "symptoms": [
-    "S-IF-LAYOUT"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "hopcode": {
-   "file": "local3.c",
-   "orig": "0x2de0",
-   "size_orig": 108,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the table by node and type (fhoptab, ihoptab), the entry found by ttype"
-    }
-   ]
-  },
-  "geninc": {
-   "file": "local3.c",
-   "orig": "0x2e4c",
-   "size_orig": 144,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "zzzcode": {
-   "file": "local3.c",
-   "orig": "0x2edc",
-   "size_orig": 3606,
-   "status": "exact",
-   "note": "Odd form: if (u == 3 || u == 13) ; in ZT, for a cp of the original without a jump behind it; a register holds a type there (u).",
-   "symptoms": [
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "rmove": {
-   "file": "local3.c",
-   "orig": "0x3cf2",
-   "size_orig": 298,
-   "status": "exact",
-   "note": "The two searches end in the cerror, found jumps past it; no second test of t and f.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "shltype": {
-   "file": "local3.c",
-   "orig": "0x3e1c",
-   "size_orig": 74,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "parameter names; UNARY MUL only with a node"
-    }
-   ]
-  },
-  "ltypeop": {
-   "file": "local3.c",
-   "orig": "0x3e66",
-   "size_orig": 40,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "shtemp": {
-   "file": "local3.c",
-   "orig": "0x3e8e",
-   "size_orig": 72,
-   "status": "exact",
-   "note": "One conditional expression with two logical arms.",
-   "symptoms": [
-    "S-IF-LAYOUT"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the return type written out"
-    }
-   ]
-  },
-  "shincr": {
-   "file": "local3.c",
-   "orig": "0x3ed6",
-   "size_orig": 120,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "shumul": {
-   "file": "local3.c",
-   "orig": "0x3f4e",
-   "size_orig": 118,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "sname in place of the name array, shincr for spsz"
-    }
-   ]
-  },
-  "prlong": {
-   "file": "local3.c",
-   "orig": "0x3fc4",
-   "size_orig": 22,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "conput": {
-   "file": "local3.c",
-   "orig": "0x3fda",
-   "size_orig": 174,
-   "status": "exact",
-   "note": "bad oreg goes to the end, it is the first arm of an else if.",
-   "symptoms": [
-    "S-IF-LAYOUT"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "rlmode, rmode for the halves and pairs; the OREG case is of the Z8000"
-    }
-   ]
-  },
-  "insput": {
-   "file": "local3.c",
-   "orig": "0x4088",
-   "size_orig": 18,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the return type written out"
-    }
-   ]
-  },
-  "oregput": {
-   "file": "local3.c",
-   "orig": "0x409a",
-   "size_orig": 58,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "upput": {
-   "file": "local3.c",
-   "orig": "0x40d4",
-   "size_orig": 252,
-   "status": "exact",
-   "note": "Form: the ICON case ends with goto ac, the label stands behind a break inside the switch (at any such place).",
-   "symptoms": [
-    "S-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the high word: the segment (SEG), a temporary in a register (rval), `#` for `$`; rnames of the Z8000"
-    }
-   ]
-  },
-  "adrput": {
-   "file": "local3.c",
-   "orig": "0x41d0",
-   "size_orig": 430,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the addresses of the Z8000: upperlval, rlmode, rmode, the index register (R2TEST), a frame place without a name"
-    }
-   ]
-  },
-  "acon": {
-   "file": "local3.c",
-   "orig": "0x437e",
-   "size_orig": 418,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "genscall": {
-   "file": "local3.c",
-   "orig": "0x4520",
-   "size_orig": 20,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "declarations written out"
-    }
-   ]
-  },
-  "gencall": {
-   "file": "local3.c",
-   "orig": "0x4534",
-   "size_orig": 218,
-   "status": "exact",
-   "note": "Form: long save in the frame also without SEG, unused there.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "cbgen": {
-   "file": "local3.c",
-   "orig": "0x460e",
-   "size_orig": 102,
-   "status": "exact",
-   "note": "Odd form: two unused register variables behind the parameters.",
-   "symptoms": [
-    "S-FRAME-SIZE",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the mode F turns the condition; float conditions (FGT); the two unused registers: ODD_FORMS.md, G-REG-SLOT"
-    }
-   ]
-  },
-  "nextcook": {
-   "file": "local3.c",
-   "orig": "0x4674",
-   "size_orig": 58,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "declarations written out"
-    }
-   ]
-  },
-  "lastchance": {
-   "file": "local3.c",
-   "orig": "0x46ae",
-   "size_orig": 34,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "icright": {
-   "file": "local3.c",
-   "orig": "0x46d0",
-   "size_orig": 46,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "canon2": {
-   "file": "local3.c",
-   "orig": "0x46fe",
-   "size_orig": 28,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "special": {
-   "file": "local3.c",
-   "orig": "0x471a",
-   "size_orig": 234,
-   "status": "exact",
-   "note": "Exact with cparse OLD_D6D: the base of a direct switch stays a long (bcon cuts it to int otherwise), sub r2,#32769. One witness, on the owner's word.",
-   "symptoms": [
-    "S-SWITCH",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "mycanon": {
-   "file": "local3.c",
-   "orig": "0x4804",
-   "size_orig": 100,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "main": {
-   "file": "local3.c",
-   "orig": "0x4868",
-   "size_orig": 22,
-   "note": "The forwarder of mainp2 at 0x4868: PCC form, called by the start code.",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "declarations written out"
-    }
-   ]
-  },
-  "stoasg": {
-   "file": "order3.c",
-   "orig": "0x487e",
-   "size_orig": 34,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "declarations written out"
-    }
-   ]
-  },
-  "mkadrs": {
-   "file": "order3.c",
-   "orig": "0x48a0",
-   "size_orig": 288,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "stotree and stocook set directly for SETSTO; the float registers a subtree needs (fsu)"
-    }
-   ]
-  },
-  "notoff": {
-   "file": "order3.c",
-   "orig": "0x49c0",
-   "size_orig": 48,
-   "status": "exact",
-   "note": "Four parameters as in the PCC, cp unused.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "an index register (R2TEST); r0 is no base of the Z8000"
-    }
-   ]
-  },
-  "sucomp": {
-   "file": "order3.c",
-   "orig": "0x49f0",
-   "size_orig": 2000,
-   "status": "exact",
-   "note": "Form found by search over the combinations: plain if / else everywhere and an else chain in place of the returns in the BITYPE case; a conditional expression or a return changes which copy of ld r2,fl stays (xjump and comjump of popt).",
-   "symptoms": [
-    "S-SWITCH",
-    "S-IF-LAYOUT",
-    "S-TAIL"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "mkrall": {
-   "file": "order3.c",
-   "orig": "0x51c0",
-   "size_orig": 98,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "declarations written out"
-    }
-   ]
-  },
-  "rallo": {
-   "file": "order3.c",
-   "orig": "0x5222",
-   "size_orig": 278,
-   "status": "exact",
-   "note": "RET tests the types the other way round.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the registers of the Z8000 (long products in rr6, rr4, results in r2, f0), fltused"
-    }
-   ]
+   "status": "open",
+   "note": "",
+   "symptoms": [],
+   "orig": "0x0a06",
+   "size_orig": 54
   },
   "orderadd": {
    "file": "order3.c",
-   "orig": "0x5338",
-   "size_orig": 194,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "offstar": {
-   "file": "order3.c",
-   "orig": "0x53fa",
-   "size_orig": 128,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "niceuty": {
-   "file": "order3.c",
-   "orig": "0x547a",
-   "size_orig": 74,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "double too"
-    }
-   ]
-  },
-  "setbin": {
-   "file": "order3.c",
-   "orig": "0x54c4",
-   "size_orig": 436,
-   "status": "exact",
-   "note": "Form: no goto; the test of istnode(l) with niceuty, offstar and order written out in the first if and at the end. popt moves the blocks.",
-   "symptoms": [
-    "S-POPT-MOVE"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the float registers a subtree needs (fsu), OFFSTARA and OFFSTARL for the registers of an address"
-    }
-   ]
-  },
-  "setstr": {
-   "file": "order3.c",
-   "orig": "0x5678",
-   "size_orig": 78,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the return type written out"
-    }
-   ]
-  },
-  "setasg": {
-   "file": "order3.c",
-   "orig": "0x56c6",
-   "size_orig": 168,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "OFFSTARA, OFFSTARL; the left side first when it needs more registers"
-    }
-   ]
+   "orig": "0x5350",
+   "size_orig": 218,
+   "status": "open",
+   "note": "ZEUS 3.21: the side that needs all registers (su >= fregs or fsu >= ffregs) goes first, not the call",
+   "symptoms": []
   },
   "lmuldiv": {
    "file": "order3.c",
-   "orig": "0x576e",
-   "size_orig": 66,
-   "status": "exact",
-   "note": "default: return 0 inside the switch.",
-   "symptoms": [
-    "S-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "setasop": {
-   "file": "order3.c",
-   "orig": "0x57b0",
-   "size_orig": 548,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "long products and quotients (lmuldiv), fsu; the cases of the PDP-11 bytes are gone"
-    }
-   ]
-  },
-  "getlab": {
-   "file": "order3.c",
-   "orig": "0x59d4",
-   "size_orig": 10,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the return type written out"
-    }
-   ]
-  },
-  "deflab": {
-   "file": "order3.c",
-   "orig": "0x59de",
-   "size_orig": 22,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "declarations written out"
-    }
-   ]
-  },
-  "genargs": {
-   "file": "order3.c",
-   "orig": "0x59f4",
-   "size_orig": 88,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
+   "orig": "0x57a0",
+   "size_orig": 72,
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "argscan": {
    "file": "order3.c",
-   "orig": "0x5a4c",
-   "size_orig": 384,
-   "status": "exact",
-   "note": "Odd form: the switch with only case 4 in place, cases 1 and 2 and default in front of it by goto; --argreg & 1; default has its own copy that popt merges.",
+   "orig": "0x5a90",
+   "size_orig": 388,
+   "status": "open",
+   "note": "open: the dispatch of the switch (`add r4,r4; neg r4; jp @r2`) stands behind the float arm in the original (codemove), behind `jr ne` here; the goto skeleton of WEGA with the cases c2, c1, c4 in this order; `default: goto def` changes nothing",
    "symptoms": [
-    "S-POPT-MOVE",
-    "S-SWITCH",
-    "S-TAIL",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
+    "S-POPT-MOVE"
    ]
   },
   "argsort": {
    "file": "order3.c",
-   "orig": "0x5bcc",
-   "size_orig": 80,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
+   "orig": "0x5c14",
+   "size_orig": 120,
+   "status": "open",
+   "note": "ZEUS 3.21: equal su sorted by fsu",
+   "symptoms": []
   },
   "fixstarg": {
    "file": "order3.c",
-   "orig": "0x5c1c",
+   "orig": "0x5c8c",
    "size_orig": 94,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "argstrip": {
    "file": "order3.c",
-   "orig": "0x5c7a",
+   "orig": "0x5cea",
    "size_orig": 178,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "argplace": {
    "file": "order3.c",
-   "orig": "0x5d2c",
-   "size_orig": 358,
-   "status": "exact",
-   "note": "cnt is reached by ++cnt[x]: the postfix form computes the address twice. for loops with nargs++ as their step.",
-   "symptoms": [
-    "S-EXPR-ORDER",
-    "S-LOOP-LAYOUT"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "tshape": {
-   "file": "match3.c",
-   "orig": "0x5e92",
-   "size_orig": 356,
-   "note": "Case FLD stands before STAR in the source, the order of the bodies in the original.",
-   "status": "exact",
-   "symptoms": [
-    "S-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "ttype": {
-   "file": "match3.c",
-   "orig": "0x5ff6",
-   "size_orig": 236,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "setrew": {
-   "file": "match3.c",
-   "orig": "0x60e2",
-   "size_orig": 180,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "match": {
-   "file": "match3.c",
-   "orig": "0x6196",
-   "size_orig": 686,
-   "status": "exact",
-   "note": "The for loop of the PCC. In front of it a switch with the cases LTYPE, UTYPE, BITYPE in this order and the test !asgop first: other orders give other code (144 forms tried, the bytes of 12 are equal).",
-   "symptoms": [
-    "S-POPT-MOVE",
-    "S-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "expand": {
-   "file": "match3.c",
-   "orig": "0x6444",
-   "size_orig": 498,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "getlr": {
-   "file": "match3.c",
-   "orig": "0x6636",
-   "size_orig": 134,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "rbusy": {
-   "file": "allo3.c",
-   "orig": "0x66bc",
-   "size_orig": 214,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "freeparm": {
-   "file": "allo3.c",
-   "orig": "0x6792",
-   "size_orig": 86,
-   "status": "exact",
-   "note": "Exact with OLD_D3L: a word cast of a global long is not taken from the register that holds the long. One witness, on the owner's word.",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "allo": {
-   "file": "allo3.c",
-   "orig": "0x67e8",
-   "size_orig": 958,
-   "status": "exact",
-   "note": "The words of a temporary for parameters: a float takes 4 (PARMWORDS), of a temporary 2 (TEMPWORDS).",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "freetemp": {
-   "file": "allo3.c",
-   "orig": "0x6ba6",
-   "size_orig": 78,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "rclass": {
-   "file": "allo3.c",
-   "orig": "0x6bf4",
-   "size_orig": 90,
-   "status": "exact",
-   "note": "Exact: OLD_D3J restores parameters also at a label with several jumps.",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "allocreg": {
-   "file": "allo3.c",
-   "orig": "0x6c4e",
-   "size_orig": 268,
-   "status": "exact",
-   "note": "Form: if / else if / else, no goto.",
-   "symptoms": [
-    "S-IF-LAYOUT"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "freereg": {
-   "file": "allo3.c",
-   "orig": "0x6d5a",
-   "size_orig": 286,
-   "note": "The second loop tests at the top with a return inside, the first one in its head.",
-   "status": "exact",
-   "symptoms": [
-    "S-LOOP-LAYOUT"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "usable": {
-   "file": "allo3.c",
-   "orig": "0x6e78",
-   "size_orig": 130,
-   "status": "exact",
-   "note": "(rv >> 8) - 1 + 1 keeps add r2,#0: cparse folds it to x + 0 and the optim of codgen v0p does not take a zero away (OLD_D23).",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "recl2": {
-   "file": "allo3.c",
-   "orig": "0x6efa",
-   "size_orig": 124,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "rfree": {
-   "file": "allo3.c",
-   "orig": "0x6f76",
-   "size_orig": 84,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "rwprint": {
-   "file": "allo3.c",
-   "orig": "0x6fca",
-   "size_orig": 142,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "as the others"
-    }
-   ]
-  },
-  "reclaim": {
-   "file": "allo3.c",
-   "orig": "0x7058",
-   "size_orig": 920,
-   "status": "exact",
-   "note": "Odd form: done in front of the code for a register result, reached by goto from behind it.",
+   "orig": "0x5d9c",
+   "size_orig": 382,
+   "status": "open",
+   "note": "`cnt[...]++` (postfix): the address computed twice as the original",
    "symptoms": [
     "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "pairmate": {
-   "file": "regallo3.c",
-   "orig": "0x73f0",
-   "size_orig": 28,
-   "status": "exact"
-  },
-  "rsinit": {
-   "file": "regallo3.c",
-   "orig": "0x740c",
-   "size_orig": 76,
-   "status": "exact"
-  },
-  "rsbuild": {
-   "file": "regallo3.c",
-   "orig": "0x7458",
-   "size_orig": 180,
-   "status": "exact"
-  },
-  "rsdump": {
-   "file": "regallo3.c",
-   "orig": "0x750c",
-   "size_orig": 212,
-   "status": "exact"
-  },
-  "newnode": {
-   "file": "regallo3.c",
-   "orig": "0x75e0",
-   "size_orig": 112,
-   "status": "exact",
-   "note": "m->reg = n->reg = n->reg * 2 in case 2 and 6: the tail is merged behind the first load, as in the original.",
-   "symptoms": [
-    "S-SWITCH",
-    "S-TAIL"
-   ]
-  },
-  "rsinsert": {
-   "file": "regallo3.c",
-   "orig": "0x7650",
-   "size_orig": 318,
-   "note": "Exact with OLD_D3J forgetting all jump records at a label no jump has named (d3klabel); one witness, taken on the owner's word. No else return: with another mode a and b are not set (quirk table).",
-   "status": "exact",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-QUIRK",
-    "S-COMP-SWITCH"
-   ]
-  },
-  "rcount_reset": {
-   "file": "regallo3.c",
-   "orig": "0x778e",
-   "size_orig": 2,
-   "status": "exact"
-  },
-  "roverlap": {
-   "file": "regallo3.c",
-   "orig": "0x7790",
-   "size_orig": 390,
-   "status": "exact"
-  },
-  "regjam": {
-   "file": "regallo3.c",
-   "orig": "0x7916",
-   "size_orig": 762,
-   "status": "exact",
-   "note": "roverlap(1, reg) without a third argument (quirk table).",
-   "symptoms": [
-    "S-SWITCH",
-    "S-QUIRK"
-   ]
-  },
-  "getreg": {
-   "file": "regallo3.c",
-   "orig": "0x7c10",
-   "size_orig": 832,
-   "status": "exact"
-  },
-  "rsreturn": {
-   "file": "regallo3.c",
-   "orig": "0x7f50",
-   "size_orig": 462,
-   "status": "exact",
-   "note": "Odd form: if (rspool) n->next = rspool; n->next is 0 from before. The whole rest of the function stands inside the search loop.",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
-  },
-  "nullsyms": {
-   "file": "regallo3.c",
-   "orig": "0x811e",
-   "size_orig": 64,
-   "status": "exact"
-  },
-  "rsfreeall": {
-   "file": "regallo3.c",
-   "orig": "0x815e",
-   "size_orig": 102,
-   "status": "exact",
-   "note": "Form: case 1 ends with goto ret into case 3, case 2 falls through, no default.",
-   "symptoms": [
-    "S-SWITCH"
-   ]
-  },
-  "rspush": {
-   "file": "regallo3.c",
-   "orig": "0x81c4",
-   "size_orig": 58,
-   "status": "exact"
-  },
-  "rsmerge": {
-   "file": "regallo3.c",
-   "orig": "0x81fe",
-   "size_orig": 494,
-   "note": "The chars gone1, gone2, drop1, drop2 on the frame; while loops, a for gives another target for continue; q = rsexcl = p->next in a chain.",
-   "status": "exact",
-   "symptoms": [
-    "S-EXPR-ORDER",
-    "S-LOOP-LAYOUT"
-   ]
-  },
-  "rsmatch": {
-   "file": "regallo3.c",
-   "orig": "0x83ec",
-   "size_orig": 142,
-   "status": "exact",
-   "note": "The next mark by goto next out of the inner loop."
-  },
-  "rsrelease": {
-   "file": "regallo3.c",
-   "orig": "0x847a",
-   "size_orig": 60,
-   "status": "exact"
-  },
-  "rsrelall": {
-   "file": "regallo3.c",
-   "orig": "0x84b6",
-   "size_orig": 76,
-   "status": "exact"
-  },
-  "rsrestart": {
-   "file": "regallo3.c",
-   "orig": "0x8502",
-   "size_orig": 74,
-   "status": "exact"
-  },
-  "syserr": {
-   "file": "comm3.c",
-   "orig": "0x854c",
-   "size_orig": 36,
-   "note": "Dead code: no caller; name guessed; pulls perror and errlst into the program.",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "uerror": {
-   "file": "comm3.c",
-   "orig": "0x8570",
-   "size_orig": 62,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "no BUFSTDERR"
-    }
-   ]
-  },
-  "cerror": {
-   "file": "comm3.c",
-   "orig": "0x85ae",
-   "size_orig": 128,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the text; ends by dexit"
-    }
-   ]
-  },
-  "werror": {
-   "file": "comm3.c",
-   "orig": "0x862e",
-   "size_orig": 62,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "no flag -w, no BUFSTDERR"
-    }
-   ]
-  },
-  "tinit": {
-   "file": "comm3.c",
-   "orig": "0x866c",
-   "size_orig": 48,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "no register variable (System III has none either)"
-    }
-   ]
-  },
-  "talloc": {
-   "file": "comm3.c",
-   "orig": "0x869c",
-   "size_orig": 94,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "no register variable; sname or the whole node cleared; the print of the tree space. The unused third local is a frame word of the original, its name a guess"
-    }
-   ]
-  },
-  "tcheck": {
-   "file": "comm3.c",
-   "orig": "0x86fa",
-   "size_orig": 66,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "no register variable; the message names the node"
-    }
-   ]
-  },
-  "tfree": {
-   "file": "comm3.c",
-   "orig": "0x873c",
-   "size_orig": 28,
-   "status": "exact"
-  },
-  "tfree1": {
-   "file": "comm3.c",
-   "orig": "0x8758",
-   "size_orig": 28,
-   "status": "exact"
-  },
-  "fwalk": {
-   "file": "comm3.c",
-   "orig": "0x8774",
-   "size_orig": 120,
-   "status": "exact"
-  },
-  "walkf": {
-   "file": "comm3.c",
-   "orig": "0x87ec",
-   "size_orig": 88,
-   "status": "exact"
-  },
-  "mkdope": {
-   "file": "comm3.c",
-   "orig": "0x8844",
-   "size_orig": 52,
-   "status": "exact"
-  },
-  "bsize": {
-   "file": "comm3.c",
-   "orig": "0x8878",
-   "size_orig": 76,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "szty": {
-   "file": "comm3.c",
-   "orig": "0x88c4",
-   "size_orig": 50,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "float, double, pointers by macdefs (SEG)"
-    }
-   ]
-  },
-  "argsize": {
-   "file": "comm3.c",
-   "orig": "0x88f6",
-   "size_orig": 92,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "where": {
-   "file": "comm3.c",
-   "orig": "0x8952",
-   "size_orig": 30,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the form file:line"
-    }
-   ]
-  },
-  "tbytes": {
-   "file": "comm3.c",
-   "orig": "0x8970",
-   "size_orig": 50,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "callreg": {
-   "file": "comm3.c",
-   "orig": "0x89a2",
-   "size_orig": 44,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "f0 and r2; without a node r2"
-    }
-   ]
-  },
-  "dexit": {
-   "file": "comm3.c",
-   "orig": "0x89ce",
-   "size_orig": 26,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "stdout flushed, the status of the caller"
-    }
-   ]
-  },
-  "branch": {
-   "file": "comm3.c",
-   "orig": "0x89e8",
-   "size_orig": 26,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the record B of the intermediate file; jpr in common.2.4"
-    }
-   ]
-  },
-  "ncopy": {
-   "file": "comm3.c",
-   "orig": "0x8a02",
-   "size_orig": 34,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "tcopy": {
-   "file": "comm3.c",
-   "orig": "0x8a24",
-   "size_orig": 210,
-   "status": "exact",
-   "note": "Quirk: the second rbusy has two arguments (quirk table).",
-   "symptoms": [
-    "S-QUIRK"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "rbusy with the name and the offset of the value; none in gopt"
-    }
-   ]
-  },
-  "ispow2": {
-   "file": "comm3.c",
-   "orig": "0x8af6",
-   "size_orig": 78,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "a register for the argument"
-    }
-   ]
-  },
-  "nncon": {
-   "file": "comm3.c",
-   "orig": "0x8b44",
-   "size_orig": 42,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "sname of the constant"
-    }
-   ]
-  },
-  "getmem": {
-   "file": "comm3.c",
-   "orig": "0x8b6e",
-   "size_orig": 124,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "allocinit": {
-   "file": "comm3.c",
-   "orig": "0x8bea",
-   "size_orig": 34,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "hdrout": {
-   "file": "wrt3.c",
-   "orig": "0x8c0c",
-   "size_orig": 18,
-   "status": "exact"
-  },
-  "endrun": {
-   "file": "wrt3.c",
-   "orig": "0x8c1e",
-   "size_orig": 4,
-   "status": "exact"
-  },
-  "endline": {
-   "file": "wrt3.c",
-   "orig": "0x8c22",
-   "size_orig": 82,
-   "status": "exact",
-   "note": "The pointer assigned inside the first test: if (*(cp = &ftitle[n - 1]) == '\"').",
-   "symptoms": [
-    "S-EXPR-ORDER"
-   ]
-  },
-  "parminit": {
-   "file": "wrt3.c",
-   "orig": "0x8c74",
-   "size_orig": 778,
-   "status": "exact",
-   "note": "Form: one register variable for the type and then for the register number of the symbol; the index of rnames is long (-p->lval)."
-  },
-  "structretcode": {
-   "file": "wrt3.c",
-   "orig": "0x8f7e",
-   "size_orig": 92,
-   "status": "exact"
-  },
-  "fbegin": {
-   "file": "wrt3.c",
-   "orig": "0x8fda",
-   "size_orig": 308,
-   "status": "exact"
-  },
-  "regtabinit": {
-   "file": "regs3.c",
-   "orig": "0x910e",
-   "size_orig": 8,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "tabfind": {
-   "file": "regs3.c",
-   "orig": "0x9116",
-   "size_orig": 60,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "tabclear": {
-   "file": "regs3.c",
-   "orig": "0x9152",
-   "size_orig": 60,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "fixtemp": {
-   "file": "regs3.c",
-   "orig": "0x918e",
-   "size_orig": 378,
-   "status": "exact",
-   "note": "tmptab[i].reg = j = getreg(...); i used for the temporary number first.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "tmpcleanup": {
-   "file": "regs3.c",
-   "orig": "0x9308",
-   "size_orig": 236,
-   "status": "exact",
-   "note": "The loop test and the end of the table in one for condition; the inner for tests off < 0 with the body inside.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "tmpdump": {
-   "file": "regs3.c",
-   "orig": "0x93f4",
-   "size_orig": 86,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "fixfld": {
-   "file": "regs3.c",
-   "orig": "0x944a",
-   "size_orig": 200,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "mapregs": {
-   "file": "regs3.c",
-   "orig": "0x9512",
-   "size_orig": 314,
-   "status": "exact",
-   "note": "Odd form: (sflags >> 2 & 1) == 0 written with the comparison: without it the compiler takes bit, the original has and and test.",
-   "symptoms": [
-    "S-EXPR-BIT",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "symuse": {
-   "file": "regs3.c",
-   "orig": "0x964c",
-   "size_orig": 74,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "rfreeall": {
-   "file": "regs3.c",
-   "orig": "0x9696",
-   "size_orig": 80,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "rfind": {
-   "file": "regs3.c",
-   "orig": "0x96e6",
-   "size_orig": 60,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
    ]
   },
   "rnassign": {
    "file": "regs3.c",
-   "orig": "0x9722",
-   "size_orig": 170,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "orig": "0x931e",
+   "size_orig": 172,
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "rnnullp": {
    "file": "regs3.c",
-   "orig": "0x97cc",
+   "orig": "0x93ca",
    "size_orig": 74,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "rnnullcall": {
    "file": "regs3.c",
-   "orig": "0x9816",
+   "orig": "0x9414",
    "size_orig": 38,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "rnnullall": {
    "file": "regs3.c",
-   "orig": "0x983c",
-   "size_orig": 46,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "orig": "0x943a",
+   "size_orig": 42,
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "rnnulll": {
    "file": "regs3.c",
-   "orig": "0x986a",
+   "orig": "0x9464",
    "size_orig": 34,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "rnnullw": {
    "file": "regs3.c",
-   "orig": "0x988c",
-   "size_orig": 18,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "orig": "0x9486",
+   "size_orig": 12,
+   "status": "open",
+   "note": "",
+   "symptoms": []
   },
   "rnnull": {
    "file": "regs3.c",
-   "orig": "0x989e",
+   "orig": "0x9492",
    "size_orig": 70,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "nxwork": {
-   "file": "regs3.c",
-   "orig": "0x98e4",
-   "size_orig": 1784,
-   "status": "exact",
-   "note": "Form: the holes of the table as explicit empty cases, default only for values out of range (the table sends holes to the end, the range check to cerror).",
-   "symptoms": [
-    "S-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "symreg": {
-   "file": "regs3.c",
-   "orig": "0x9fdc",
-   "size_orig": 94,
-   "status": "exact",
-   "note": "Odd form: if (s == 0) ; for the lone cp r1,#0.",
-   "symptoms": [
-    "S-EXPR-BIT",
-    "S-ODD-FORM"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "regforsym": {
-   "file": "regs3.c",
-   "orig": "0xa03a",
-   "size_orig": 140,
-   "status": "exact",
-   "note": "symreg with its third argument also for the frame pointer symbols.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "fixname": {
-   "file": "regs3.c",
-   "orig": "0xa0c6",
-   "size_orig": 100,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "oregfix": {
-   "file": "regs3.c",
-   "orig": "0xa12a",
-   "size_orig": 144,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "fcmd": {
-   "file": "regs3.c",
-   "orig": "0xa1ba",
-   "size_orig": 152,
-   "status": "exact",
-   "note": "As scmd.",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "regreset": {
-   "file": "regs3.c",
-   "orig": "0xa252",
-   "size_orig": 162,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "rcmd": {
-   "file": "regs3.c",
-   "orig": "0xa2f4",
-   "size_orig": 438,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "scmd": {
-   "file": "regs3.c",
-   "orig": "0xa4aa",
-   "size_orig": 308,
-   "status": "exact",
-   "note": "The argument -n is taken from the frame (OLD_D3AW).",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "tcmd": {
-   "file": "regs3.c",
-   "orig": "0xa5de",
-   "size_orig": 342,
-   "note": "As scmd.",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "memname": {
-   "file": "regs3.c",
-   "orig": "0xa734",
-   "size_orig": 120,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "findtemp": {
-   "file": "regs3.c",
-   "orig": "0xa7ac",
-   "size_orig": 52,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "gswitch": {
-   "file": "lcl3.c",
-   "orig": "0xa7e0",
-   "size_orig": 862,
-   "status": "exact",
-   "note": "Odd form: two register variables and two stack words without any use (the original saves and skips them); the two paths as if (op != 124) { ... return; } and a second if (op == 124), the original tests twice.",
-   "symptoms": [
-    "S-ODD-FORM"
-   ]
-  },
-  "chk": {
-   "file": "lcl3.c",
-   "orig": "0xab3e",
-   "size_orig": 10,
-   "status": "exact"
-  },
-  "clocal": {
-   "file": "lcl3.c",
-   "orig": "0xab48",
-   "size_orig": 902,
-   "note": "Form: case 9 and case 1 written out, an empty case 18, return; without a value in case 3, 6 (quirk table). Form: the cases of pf in the order 2, 12, 14, 4; p = l; goto ret in both arms.",
-   "status": "exact",
-   "symptoms": [
-    "S-SWITCH",
-    "S-QUIRK"
-   ]
-  },
-  "makeblock": {
-   "file": "tr3.c",
-   "orig": "0xaece",
-   "size_orig": 70,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "foldadd": {
-   "file": "tr3.c",
-   "orig": "0xaf14",
-   "size_orig": 208,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "buildstar": {
-   "file": "tr3.c",
-   "orig": "0xafe4",
-   "size_orig": 188,
-   "note": "clocal after the switch, also for STAR and UAND; no default.",
-   "status": "exact",
-   "symptoms": [
-    "S-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "bcon": {
-   "file": "tr3.c",
-   "orig": "0xb0a0",
-   "size_orig": 52,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "a value in bits, makeblock for block"
-    }
-   ]
-  },
-  "member": {
-   "file": "tr3.c",
-   "orig": "0xb0d4",
-   "size_orig": 164,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "optim": {
-   "file": "optim3.c",
-   "orig": "0xb178",
-   "size_orig": 1532,
-   "status": "exact",
-   "note": "Odd forms: the MINUS loop as a goto loop with its test inside the if; if (...) { zapleft: ... } if (...) goto zapleft; the joined and folded trees are tested again. OLD_D20L and OLD_D20C removed.",
-   "symptoms": [
-    "S-EXPR-FOLD",
-    "S-POPT-MOVE",
-    "S-LOOP-LAYOUT",
-    "S-ODD-FORM",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "rmconv, differences of sums, pointers kept, division by a power of two, two constants compared; the MINUS loop: ODD_FORMS.md, \"Step 2\""
-    }
-   ]
-  },
-  "conval": {
-   "file": "optim3.c",
-   "orig": "0xb774",
-   "size_orig": 630,
-   "status": "exact",
-   "note": "The body of ULT stands in front of ULE.",
-   "symptoms": [
-    "S-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "nncon for the test of rval, the segmented pointer"
-    }
-   ]
-  },
-  "treeeq": {
-   "file": "optim3.c",
-   "orig": "0xb9ea",
-   "size_orig": 146,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "rmconv": {
-   "file": "optim3.c",
-   "orig": "0xba7c",
-   "size_orig": 294,
-   "status": "exact",
-   "note": "Exact: OLD_D3J, the record ] between a jump and a label does not count.",
-   "symptoms": [
-    "S-REG-RELOAD",
-    "S-COMP-SWITCH"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "notflt": {
-   "file": "optim3.c",
-   "orig": "0xbba2",
-   "size_orig": 34,
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
-  },
-  "(reader3.c)": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d80in": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3acparm": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3ac": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3k2mark": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3k2kept": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3k2first": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3kqwalk": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3kqforget": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "parmwalk": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3kforget": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3kincr": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3qincr": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3words": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d14qarm": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d14larm": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d87call": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3hparm": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d2faandor": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "optpre": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "optpost": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3kreset": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3kjump": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3klabel": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d3jmark": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d12kname": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d12kdata": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d12kcopy": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "d12kout": {
-   "file": "reader3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "(match3.c)": {
-   "file": "match3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "(allo3.c)": {
-   "file": "allo3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "(regs3.c)": {
-   "file": "regs3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
-  },
-  "(optim3.c)": {
-   "file": "optim3.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the PCC as Zilog made it for the Z8000: its own table and templates, registers in pairs, the segments (SEG)"
-    }
-   ]
+   "status": "open",
+   "note": "",
+   "symptoms": []
   }
  },
  "coverage": {

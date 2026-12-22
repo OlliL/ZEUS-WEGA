@@ -9,7 +9,7 @@ extern int crslab;
 extern void mkrall();
 extern int nargs;
 extern int ordflag;
-static char sccsid[] = "@[$]order3.c\t2.4  08/24/83 13:27:43 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)order3.c\t1.2  8/28/84 - Zilog Inc";
 int fltused = 0;
 
 #define FREE_	100
@@ -41,10 +41,8 @@ static void argplace();
 
 /* an assignment under an indirection: nothing to store, the check only */
 int
-stoasg( p, o ) register NODE *p; int o; {
-	/* should the assignment op p be stored,
-	   given that it lies as the right operand of o
-	   (or the left, if o==UNARY MUL) */
+stoasg( p ) register NODE *p; {
+	/* should the assignment op p be stored (ZEUS 3.21: without the operator o of PCC, which it never read) */
 	return( shltype(p->in.left->in.op, p->in.left ) );
 	}
 
@@ -85,10 +83,9 @@ mkadrs(p)
 
 /* 0x49c0: is the register (rval of a REG node) unusable as the base of an address: r0, or class 1 in the high byte */
 int
-notoff( t, r, off, cp ) int t; register int r; long off; char *cp; {
-	/* is it legal to make an OREG or NAME entry which has an
-	/* offset of off, (from a register of r), if the
-	/* resulting thing had type t; WEGA: not with r0 as the base */
+notoff( r ) register int r; {
+	/* is it legal to make an OREG or NAME entry from a register of r: not with r0 as the base
+	   (ZEUS 3.21: without the type, offset and symbol of PCC, which it never read) */
 	if( R2TEST(r) ) return( R2UPK1(r) == R0 );
 	return( r == R0 );
 	}
@@ -97,8 +94,8 @@ void
 sucomp(p)
 	register NODE *p;
 {
-	register int o, ty, sul, sur, nr;
-	int fl, fr, nf, t;
+	register int o, ty, sul, sur, nr, fl;
+	int fr, nf, t;
 
 	o = p->in.op;
 	ty = optype(o);
@@ -353,8 +350,9 @@ orderadd(p)
 
 	n = 0;
 	if (p->in.op == PLUS || p->in.op == MINUS) {
-		if (p->in.left->in.op == CALL || p->in.left->in.op == UNARY CALL) {
-			if (p->in.right->in.op == CALL || p->in.right->in.op == UNARY CALL) {
+		/* ZEUS 3.21: by the registers a side needs, not by a call */
+		if (p->in.left->in.su >= fregs || p->in.left->in.fsu >= ffregs) {
+			if (p->in.right->in.su >= fregs || p->in.right->in.fsu >= ffregs) {
 				order(p->in.right, INTEMP);
 				n++;
 				order(p->in.left, INAREG|INTAREG);
@@ -430,7 +428,6 @@ void
 offstar(p)
 	register NODE *p;
 {
-	register NODE *l;		/* not used here: the declarations are those of the segmented version */
 	register NODE *star;
 	register int save;
 
@@ -764,7 +761,7 @@ static NODE *
 argscan(p)
 	register NODE *p;
 {
-	register NODE *rest, *q;
+	register NODE *rest;
 
 	rest = p;
 	if (p->in.op == CM) {
@@ -801,11 +798,6 @@ argscan(p)
 		goto ret;
 	} else
 		goto sw;
-def:
-	argstop = 1;
-	argreg = R1;
-retp:
-	return p;
 c2:
 	if (--argreg & 1)
 		argreg--;
@@ -818,29 +810,32 @@ c1:
 	argl[nargs].node = 0;
 	argreg--;
 	goto ret;
+c4:
+	if (argreg != R7)
+		goto def;
+	argl[nargs].reg = argreg - 3;
+	argl[nargs].node = p;
+	nargs++;
+	argl[nargs].node = 0;
+	argreg -= 4;
+	goto ret;
 stop:
 	argstop = 1;
 	goto retp;
 sw:
 	switch (argsize(p)) {
 	case 4:
-		if (argreg != R7)
-			goto def;
-		argl[nargs].reg = argreg - 3;
-		argl[nargs].node = p;
-		nargs++;
-		argl[nargs].node = 0;
-		argreg -= 4;
-		goto ret;
+		goto c4;
 	case 1:
 		goto c1;
 	case 2:
 		goto c2;
-	default:
-		argstop = 1;
-		argreg = R1;
-		goto retp;
 	}
+def:
+	argstop = 1;
+	argreg = R1;
+retp:
+	return p;
 }
 
 /* the largest need first */
@@ -854,7 +849,8 @@ argsort()
 #define ARGSU(q)	((q)->in.su)
 	for (ai = argl; ai->node; ai++)
 		for (aj = ai + 1; aj->node; aj++)
-			if (ARGSU(ai->node) < ARGSU(aj->node)) {
+			if (ARGSU(ai->node) < ARGSU(aj->node) ||
+			    ARGSU(ai->node) == ARGSU(aj->node) && ai->node->in.fsu < aj->node->in.fsu) {
 				r = aj->reg;
 				n = aj->node;
 				aj->reg = ai->reg;
@@ -952,7 +948,7 @@ argplace()
 		}
 		nleft -= argsize(q);
 		regs = 3;
-		++cnt[argl[nargs].reg / 2];
+		cnt[argl[nargs].reg / 2]++;
 		for (i = 1; i < 4; i++)
 			if (cnt[i])
 				regs--;

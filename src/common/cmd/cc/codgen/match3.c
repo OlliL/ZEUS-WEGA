@@ -7,7 +7,7 @@
 extern int opclass[];
 extern struct optab *opptr[];
 extern struct optab *rwdefault;
-static char sccsid[] = "@[$]match3.c\t2.4  08/24/83 13:18:24 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)match3.c\t1.2  8/28/84 - Zilog Inc";
 int opclass[] = {
 	SIMPFLG, SIMPFLG|ASGFLG, COMMFLG, COMMFLG|ASGFLG, MULFLG, MULFLG|ASGFLG, DIVFLG, DIVFLG|ASGFLG,
 	UTYPE, TYFLG, LTYPE, TYFLG, 0, ASGOPFLG|ASGFLG, LOGFLG, TYFLG,
@@ -184,10 +184,7 @@ match(p, cookie)
 {
 	register struct optab *q;
 	register NODE *r, *l;
-	register int spare;
-	int x = 0;
-	int t;
-	int y;
+	register int t;
 
 	rcount();
 	switch optype(p->in.op) {
@@ -214,11 +211,9 @@ match(p, cookie)
 		}
 		if (p->in.right->in.op == NAME) {
 			if ((p->in.type == LONG || p->in.type == ULONG) && ((dope[p->in.op] & MULFLG) || (dope[p->in.op] & DIVFLG))) {
-				register int rv;
-
-				rv = p->in.right->tn.rval;
+				t = p->in.right->tn.rval;
 				/* mult and div use r4..r7: a right operand in r6 (or r4 for div) goes to memory */
-				if (rv == R6 || ((dope[p->in.op] & DIVFLG) && rv == R4)) {
+				if (t == R6 || ((dope[p->in.op] & DIVFLG) && t == R4)) {
 					oregfix(p->in.right);
 					break;
 				}
@@ -237,12 +232,10 @@ match(p, cookie)
 			if (q->op != p->in.op)
 				continue;
 		} else {
-			register int opmtemp;
-
-			if ((opmtemp = opclass[q->op - OPSIMP]) & SPFLG) {
+			if ((t = opclass[q->op - OPSIMP]) & SPFLG) {
 				if (p->in.op != NAME && p->in.op != ICON && p->in.op != OREG && !shltype(p->in.op, p))
 					continue;
-			} else if ((dope[p->in.op] & (opmtemp | ASGFLG)) != opmtemp)
+			} else if ((dope[p->in.op] & (t | ASGFLG)) != t)
 				continue;
 		}
 		if (!(q->visit & cookie))
@@ -261,8 +254,7 @@ match(p, cookie)
 			if (r->in.type != l->in.type)
 				continue;
 		} else if (q->ltype == TFIT || q->rtype == TFIT) {	/* of the same size */
-			t = bsize(l->in.type);
-			if (bsize(r->in.type) != t)
+			if (bsize(r->in.type) != bsize(l->in.type))
 				continue;
 		}
 		if ((p->in.type == FLOAT || p->in.type == DOUBLE) && q->ltype == TFIT && q->rtype == TFIT)

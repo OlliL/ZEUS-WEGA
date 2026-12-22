@@ -18,7 +18,6 @@ extern void ffld();
 extern void fwalk();
 extern void init();
 extern int lmulflag;
-extern char *malloc();
 extern void markcall();
 extern int deli;
 extern int nerrors;
@@ -41,7 +40,15 @@ extern void stoarg();
 extern void store();
 extern void tcheck();
 extern void tinit();
-static char sccsid[] = "@[$]reader3.c\t2.5  08/24/83 13:32:32 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)reader3.c\t1.2  8/28/84 - Zilog Inc";
+int fflag = 0;			/* option -F: Fortran, functions with ENTRY points (ZEUS 3.21; the name is a guess) */
+char funcname[10] = { 0 };	/* the name of an ENTRY (command N), written by fbegin (the name is a guess) */
+char *ferrmsg = "intermediate file format error";	/* (the name is a guess) */
+char ibuf[BUFSIZ];	/* the buffers of stdin, the symbol table file and the data file (ZEUS 3.21; the names are guesses) */
+char sbuf[BUFSIZ];
+char dbuf[BUFSIZ];
+int nftab;		/* -F: the entries of the function so far */
+struct fent ftab[20];
 int lmulflag = 0;
 int pflag = 0;
 int rflag = 0;
@@ -74,12 +81,10 @@ p2init(argc, argv)
 {
 	register int i;
 	register char *cp;
-	register int err, r11, r10;
 	char buf[50];
-	char *x, *b;
+	char *x;
 	extern char *strcpy(), *strcat();
 
-	err = 0;
 	for (i = 1; i < argc; i++) {
 		cp = argv[i];
 		if (*cp == '-') {
@@ -91,6 +96,9 @@ p2init(argc, argv)
 				case 'e':
 					eflag++;
 					break;
+				case 'F':
+					fflag++;
+					break;
 				case 'O':
 					oflag++;
 					break;
@@ -98,11 +106,13 @@ p2init(argc, argv)
 					i++;
 					break;
 				case 'E':
+					setbuf(stdin, ibuf);
 					x = strcpy(buf, argv[++i]);
 					x = strcat(x, ".S");
 					stfile = fopen(x, "r");
 					if (!stfile)
 						printf("// error in opening symbol table file %s\n", argv[i - 1]);
+					setbuf(stfile, sbuf);
 					fread(&stg, 4, 1, stfile);
 					stpos = ftell(stfile);
 					x = strcpy(buf, argv[i]);
@@ -110,10 +120,8 @@ p2init(argc, argv)
 					dfile = fopen(x, "r");
 					if (!dfile)
 						printf("// error in opening data file %s\n", argv[i - 1]);
-					else {
-						b = malloc(0x200);
-						setbuf(dfile, b);
-					}
+					else
+						setbuf(dfile, dbuf);
 					break;
 				case 'p':
 					pflag++;
@@ -136,20 +144,18 @@ p2init(argc, argv)
 				}
 			}
 		} else
-			err = 1;
+			cerror("invalid command line");
 	}
 	hdrout();
 	mkdope();
 	setrew();
-	return err;
+	return 0;
 }
 
 /* the state of the run */
 void
 init()
 {
-	register int spare;
-
 	regD = 1;
 	fregs = 8;
 	ffregs = 4;
@@ -172,6 +178,9 @@ init()
 	regtabinit();
 	rsinit();
 	rsbuild();
+	nftab = 0;
+	ftab[0].a = -1;
+	ftab[0].b = -1;
 }
 
 int
@@ -179,26 +188,16 @@ mainp2(argc, argv)
 	int argc;
 	char *argv[];
 {
-	register int files;
 	register int temp;
 	register int c;
-	register char *cp;
 	register NODE *p;
+	register int n;
+	register char *cp;
 	register int a, b;
-	int x, y;
-	int n;
 	char ch;
 
-	files = p2init(argc, argv);
+	p2init(argc, argv);
 	tinit();
-reread:
-	if (files) {
-		while (files < argc && argv[files][0] == '-')
-			++files;
-		if (files > argc)
-			return nerrors;
-		freopen(argv[files], "r", stdin);
-	}
 	for (; (c = getchar()) > 0; ) {
 		switch (c) {
 		case '{':
@@ -210,10 +209,10 @@ reread:
 			maxoff += frame0 << 3;
 			nparm = rdin(10);
 			nlcheck();
-			if (!rddata())
-				cerror("error in reading data file");
 			if (!rdsym())
 				cerror("error in reading symbol table file");
+			if (!rddata())
+				cerror("error in reading data file");
 			continue;
 		case '}':
 			SETOFF(parmax, ALSTACK);
@@ -240,16 +239,22 @@ reread:
 			continue;
 		case '.':
 			/* compile code for an expression */
-			lineno = rdin(10);
-			for (cp = ftitle; (*cp = getchar()) != '\n'; ++cp)
-				;
-			*cp = '\0';
-			if (lflag)
-				lineout(lineno, ftitle);
+			rdline();
+			endline(1);
 			paroff = baseoff;
 			tmpoff = 0;
 			p = eread();
 			p2compile(p);
+			continue;
+		case 'N':
+			/* the name of an ENTRY (ZEUS 3.21, Fortran) */
+			if ((ch = getchar()) != '\t')
+				cerror(ferrmsg);
+			for (cp = funcname; (*cp = getchar()) != '\t'; )
+				if (++cp > &funcname[8])
+					cerror(ferrmsg);
+			*cp = '\0';
+			nlcheck();
 			continue;
 		case 'L':
 			temp = rdin(10);
@@ -322,7 +327,7 @@ reread:
 				;
 			continue;
 		default:
-			cerror("intermediate file format error");
+			cerror(ferrmsg);
 		}
 	}
 	/* EOF */
@@ -330,10 +335,19 @@ reread:
 		ungetc(ch, dfile);
 		rddata();
 	}
-	if (files)
-		goto reread;
 	endrun();
 	return nerrors;
+}
+
+/* the line of the command `.`: the line number and the name of the file (ZEUS 3.21; the name is a guess) */
+rdline()
+{
+	register char *cp;
+
+	lineno = rdin(10);
+	for (cp = ftitle; (*cp = getchar()) != '\n'; ++cp)
+		;
+	*cp = '\0';
 }
 
 
@@ -392,7 +406,6 @@ delay(p)
 	/* look in all legal places for COMOP's and ++ and -- ops to delay */
 	register int i, ret, sz;
 	long off;
-	int x;
 
 	sz = ret = 0;
 	deli = 0;
@@ -879,7 +892,7 @@ store(p)
 		break;
 	case UNARY MUL:
 		if asgop(p->in.left->in.op)
-			stoasg(p->in.left, UNARY MUL);
+			stoasg(p->in.left);
 		break;
 	case CALL:
 	case FORTCALL:
@@ -929,7 +942,7 @@ store(p)
 		return;
 	}
 	if asgop(p->in.right->in.op)
-		stoasg(p->in.right, o);
+		stoasg(p->in.right);
 	if (p->in.su > fregs || p->in.fsu > ffregs)	/* must store */
 		mkadrs(p);	/* set up stotree and stocook to subtree that must be stored */
 	store(p->in.right);
@@ -1196,7 +1209,7 @@ ffld(p, down, down1, down2)
 	p->in.right->tn.rval = 0;
 	p->in.right->in.sname = 0;
 	p->in.right->tn.lval <<= s;
-	p->in.right->tn.lval -= 1;
+	p->in.right->tn.lval--;
 
 	/* now, if a shift is needed, do it */
 	if (o != 0) {
@@ -1222,7 +1235,6 @@ oreg2(p)
 	register NODE *p;
 {
 	register NODE *q;
-	register int spare1;		/* unused: the original reserves this register */
 	register int r;
 	register struct sym *cp;
 	register NODE *ql, *qr;
@@ -1279,7 +1291,7 @@ oreg2(p)
 		} else
 			return;
 	}
-	if (notoff(p->in.type, r, temp, cp))
+	if (notoff(r))
 		return;
 	p->in.op = OREG;
 	p->tn.rval = r;
@@ -1310,14 +1322,12 @@ argprep(p, cookie)
 {
 	register NODE *copy;
 	struct optab fake;
-	NODE *n;
 
 	if (p->in.op == STARG && cookie == INTEMP) {
 		copy = tcopy(p->in.left);
 		walkf(p->in.left, recl2);
 		tfree(p->in.left);
-		n = p->in.left = talloc();
-		ncopy(n, p);
+		ncopy(p->in.left = talloc(), p);
 		p->in.left->in.op = STASG;
 		p->in.left->in.type = INCREF(p->in.left->in.type);
 		p->in.left->in.right = copy;

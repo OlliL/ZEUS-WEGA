@@ -7,7 +7,6 @@
  */
 #define PASS3		/* codgen: what common.2.5 (and the other units) have for codgen only */
 #define NONAME	0		/* the rval of a constant without a name (as cparse, mfile1) */
-#define NCUNUSED	9	/* the size of cunused (common.2.5): 18 bytes of zeros in the data of /lib/codgen */
 #include "../z8000/macdefs"
 #include "../z8000/mac2defs"
 #include "../mip/manifest"
@@ -149,10 +148,10 @@
 
 /* the words a temporary for the result of p needs (macros in the original: expanded twice in allo); a parameter
    temporary of a float takes a double */
-#define STRWORDS(p)	((unsigned)(SZCHAR * p->stn.stsize + (SZINT - 1)) / SZINT)
+#define STRWORDS(p)	((unsigned)(SZCHAR * p->stn.stsize + (SZINT - 1)) / SZINT)	/* PARMWORDS; TEMPWORDS divides with sign (ZEUS 3.21) */
 #define ISSTOP(p)	(p->in.op == STCALL || p->in.op == STARG || p->in.op == UNARY STCALL || p->in.op == STASG)
 #define TEMPWORDS(p, nfield) \
-	(ISSTOP(p) ? STRWORDS(p) : (p->in.type == LONG || p->in.type == ULONG) ? SZLONG / SZINT : \
+	(ISSTOP(p) ? (SZCHAR * p->stn.stsize + (SZINT - 1)) / SZINT : (p->in.type == LONG || p->in.type == ULONG) ? SZLONG / SZINT : \
 	 ISPTR(p->in.type) ? SZPOINT / SZINT : p->in.type == DOUBLE ? SZDOUBLE / SZINT : p->in.type == FLOAT ? SZFLOAT / SZINT : (nfield))
 #define PARMWORDS(p, nfield) \
 	(ISSTOP(p) ? STRWORDS(p) : (p->in.type == LONG || p->in.type == ULONG) ? SZLONG / SZINT : \
@@ -214,8 +213,7 @@ extern char ascii[];		/* the ascii table (names of the symbols) */
 #define RSCONST	0x8000	/* the register holds a constant (fpsym1, off = the value; 'C' of expand); nothing tests it; rsprint prints bit 15 */
 #define RSD3H	0x2000	/* OLD_D3H: given out inside a condition */
 #define RSASG	0x0400	/* OLD_D2FA: named by the assignment of a computed value */
-/* struct tmpent: flags */
-#define TMPINREG	0x8000	/* the temporary is in a register */
+/* struct tmpent: inreg (bit 15 of the word +4) */
 /* getreg: flag */
 #define RJAM	0x1000	/* if no register is free, take one from the used list (regjam) */
 
@@ -257,7 +255,7 @@ struct tmpent {
 	int	off;		/* +0: frame offset of the temporary, negative: end of the table */
 	char	done;		/* +2: not zero: the temporary is still needed */
 	char	cls;		/* +3: class of the register */
-	int flags;		/* +4: TMPINREG */
+	unsigned inreg:1;	/* +4, bit 15: the temporary is in a register */
 	int	reg;		/* +6: the register */
 };
 struct arg { int reg; NODE *node; };
@@ -305,7 +303,6 @@ extern void gswitch();
 extern void hdrout();
 extern void hopcode();
 extern void insput();
-extern void lineout();
 extern NODE *makeblock();
 extern struct sym *mapn();
 extern void mapnm();
@@ -389,6 +386,10 @@ long paroff;	/* next free place for the parameters of a call (bits) */
 int regG;
 int regA;
 FILE *stfile;	/* the symbol table file */
+/* ZEUS 3.21, -F (Fortran ENTRY): an entry of a function: its label, the first and the last of its parameters in parmtab
+   (ftab in reader3.c; the names are guesses). Declarations used by few modules stand in those modules: one more
+   global here and the cparse of ccvz (and ccv0p) runs out of memory on table3.c with -DSEG */
+struct fent { int lab, a, b; };
 int unused1;
 int regC;
 char *opst[129];
@@ -398,7 +399,7 @@ int regtop;
 int lflag;
 NODE resc[3];	/* the work registers RESC1 .. RESC3 (0x8f24); the contents stay from call to call; a 4th entry because allo reads one past the last */
 int callflag;
-struct parment parmtab[11];
+struct parment parmtab[121];
 int ffregs;	/* set to 4 */
 int fregs;	/* set to 8 by the start of the program */
 int regD;	/* (7), 0x8f1e (0x10), 0x8e18 (0x13), 0x8f8c (1) */

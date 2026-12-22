@@ -22,7 +22,7 @@ extern void rsrestart();
 extern struct rssave rsstk[];
 extern int rstab1[];
 extern int rstab2[];
-static char sccsid[] = "@[$]regallo3.c\t2.5  08/24/83 13:36:00 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)regallo3.c\t1.2  8/28/84 - Zilog Inc";
 static char rcname[][8] = {
 	"TBYTE", "TWORD", "TLONG", "TFLOAT", "GBYTE", "GWORD", "GLONG", "GFLOAT", "RANY", "NULL"
 };
@@ -79,7 +79,6 @@ rsbuild()
 {
 	register struct rs *n;
 	register struct rs *last;
-	register struct rs *unused;	/* the original has a third register pointer here that nothing uses */
 	register int r;
 
 	if (rsfree)
@@ -366,7 +365,7 @@ regjam(cls, reg, flag, sym)
 			goto fail;
 	}
 	if (cls == RCBYTE || cls == RCWORD || cls == RCVWORD) {
-		struct rs *w;
+		register struct rs *w;
 
 		for (prev = n = rsuse; n; prev = n, n = n->next) {
 			if (!(n->cls <= RCPAIR || (n->cls == RCVPAIR && cls == RCVWORD)) || n->busy > 0)
@@ -761,13 +760,14 @@ rsfreeall(flag)
 				continue;
 			if (n->kind == RKTEMP)
 				continue;
-			goto ret;
-		case 2:
-			if (n->cls <= RCFLOAT)
-				continue;
 		case 3:
 ret:
 			rsreturn(n->cls, n->reg);
+			break;
+		case 2:
+			if (n->cls <= RCFLOAT)
+				continue;
+			goto ret;
 		}
 	}
 }

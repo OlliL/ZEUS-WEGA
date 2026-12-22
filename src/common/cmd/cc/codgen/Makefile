@@ -15,14 +15,13 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
-CC = ccv0p
+CC = ccvz
 CAS = casvw
 LD = ldvw
-CFLAGS = -O -I../../../../../../../old/head/oldv7
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../../../../old/lib/libc-v5.a
-CRT = ../../../lib/libc/nonseg/crt
+LIBC = ../../../../../../../old/lib/libc-v15.a
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
@@ -58,11 +57,9 @@ install: $(ALL_TARGETS)
 #################
 # CRT0 Target
 ##################
-crt0.s: $(CRT)/mkcrt0.sh $(CRT)/crt0.s.in $(CRT)/crt0.list
-	sh $(CRT)/mkcrt0.sh codgen > $@
-
-crt0.o: crt0.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ $<; fi
+# the crt0.o of the libc (ZEUS's /lib/crt0.o)
+crt0.o: ../../../lib/libc/build/nonseg/crt0.o
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else cp ../../../lib/libc/build/nonseg/crt0.o $@; fi
 
 ##################
 # bin targets

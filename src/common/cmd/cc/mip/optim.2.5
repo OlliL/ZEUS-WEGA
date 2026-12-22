@@ -156,7 +156,8 @@ optim(p) register NODE *p; {
 	case ER:
 		/* commutative ops; for now, just collect constants */
 		/* someday, do it right */
-		if( nncon(p->in.left) || ( LCON(p) && !RCON(p) && !( RO(p) == REG && p->in.right->tn.rval == 15 ) &&
+		if( nncon(p->in.left) && ( !ISPTR(p->in.left->in.type) || LO(p) != ICON ) ||
+				( LCON(p) && !RCON(p) && !( RO(p) == REG && p->in.right->tn.rval == 15 ) &&
 				!ISPTR(p->in.type) ) ) SWAP( p->in.left, p->in.right );
 		/* (OLD_D23: codgen v0p, an exception in mip: host/increments/155) */
 		if( (o == MINUS || o == PLUS) && nncon(p->in.right) && RV(p) == 0 ) goto zapright;
@@ -245,7 +246,7 @@ optim(p) register NODE *p; {
 			if( o == MOD || o == ASG MOD ){
 				p->in.op = (o == ASG MOD) ? ASG AND : AND;
 				a->tn.lval -= 1;
-				a->in.type = p->in.type = p->in.left->in.type;
+				a->in.type = p->in.left->in.type;
 				}
 			else {
 				p->in.op = (o == ASG DIV) ? ASG RS : RS;
@@ -322,9 +323,10 @@ conval( p, o, q ) register NODE *p, *q; {
 		p->tn.lval += val;
 		if( nncon(p) ){
 			p->in.type = q->in.type;
-			p->tn.rval = q->tn.rval;
 # ifdef PASS3
 			p->in.sname = q->in.sname ? q->in.sname : p->in.sname;
+# else
+			p->tn.rval = q->tn.rval;
 # endif
 			}
 		break;
@@ -342,6 +344,9 @@ conval( p, o, q ) register NODE *p, *q; {
 # endif
 #else
 		p->tn.lval -= val;
+# ifdef PASS3
+		if( p->in.type == UNSIGNED ) p->tn.lval &= 0xffffL;	/* ZEUS 3.21 */
+# endif
 #endif
 		break;
 	case MUL:
@@ -426,7 +431,7 @@ treeeq( p, q ) register NODE *p, *q; { /* are the trees p and q equal */
 
 	case LTYPE:
 # ifdef PASS3
-		if( o == NAME ) return( p->in.sname == q->in.sname && p->tn.lval == q->tn.lval );
+		if( o == NAME || o == ICON ) return( p->in.sname == q->in.sname && p->tn.lval == q->tn.lval );
 # endif
 		return( p->tn.lval == q->tn.lval && p->tn.rval == q->tn.rval );
 

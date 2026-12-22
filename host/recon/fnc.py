@@ -28,8 +28,16 @@ os.makedirs(TMP, exist_ok=True)
 FN = json.load(open(CFG.FINDINGS))['functions']
 
 
+def pos(orig):
+    """(segment, offset) of an orig: SEG:OFFSET of a program with several code segments, else a plain hex offset"""
+    if ':' in orig:
+        s, o = orig.split(':')
+        return int(s), int(o, 16)
+    return 0, int(orig, 16)
+
+
 def key_order():
-    return sorted(FN, key=lambda k: (int(FN[k]['orig'].split(':')[0]), int(FN[k]['orig'].split(':')[1], 16)))
+    return sorted((k for k in FN if 'orig' in FN[k]), key=lambda k: pos(FN[k]['orig']))
 
 
 def span(name):
@@ -45,12 +53,14 @@ def span(name):
 def run(src, name):
     k0, k1 = span(name)
     a = FN[k0]['orig']
-    hi = '%x' % (int(FN[k1]['orig'].split(':')[1], 16) + FN[k1]['size_orig'])
+    hi = '%x' % (pos(FN[k1]['orig'])[1] + FN[k1]['size_orig'])
+    if ':' not in a:
+        a = '%x' % pos(a)[1]
     td = tempfile.mkdtemp(prefix='fnc', dir=TMP)
     dd = os.path.join(td, os.path.basename(src))
     open(dd, 'w').write(re.sub(r'(?m)^static ', '', open(src).read()))
     env = dict(os.environ, FNC_ROOT=os.environ.get('FNC_ROOT', os.path.join(CFG.REPO, 'tmp', 'oldroot')),
-               FNC_CC=os.environ.get('FNC_CC', '/bin/sccvc'), FNC_OLDV7='1',
+               FNC_CC=os.environ.get('FNC_CC', '/bin/sccvc'), FNC_OLDV7=os.environ.get('FNC_OLDV7', '1'),
                FNC_EXTRA=os.environ.get('FNC_EXTRA', ' '.join(f for f in os.listdir(CFG.SRCDIR) if f.startswith('ops_'))),
                FNC_DROP=os.environ.get('FNC_DROP', ''), FNC_DROPRAW=os.environ.get('FNC_DROPRAW', ''))
     r = subprocess.run([sys.executable, os.path.join(HERE, 'fncheck.py'), dd, a, hi, name], env=env, capture_output=True, text=True)
@@ -73,7 +83,7 @@ def main():
     if a and a[0] == '-a':
         src = a[1]
         base = os.path.basename(src)
-        names = [k for k, f in FN.items() if f.get('file') == base and not f.get('part_of')
+        names = [k for k, f in FN.items() if f.get('file') == base and not f.get('part_of') and 'orig' in f
                  and not re.match(r'f\d_', k)]
         res = {}
         for k in sorted(names, key=lambda k: key_order().index(k)):

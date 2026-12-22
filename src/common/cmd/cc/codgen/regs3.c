@@ -6,7 +6,8 @@
 extern void memname();
 extern void tmpdump();
 extern struct tmpent tmptab[];
-static char sccsid[] = "@[$]regs3.c\t2.5  10/06/83 10:55:19 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)regs3.c\t1.2  8/28/84 - Zilog Inc";
+char *regerr = "regfile: case %s can't free %s";	/* ZEUS 3.21 (the name is a guess) */
 
 
 #define SUBST(from) \
@@ -15,13 +16,13 @@ static char sccsid[] = "@[$]regs3.c\t2.5  10/06/83 10:55:19 Copr. 1981 87wega3.2
 	if ((p->in.right->in.op == REG || p->in.right->in.op == OREG) && p->in.right->tn.rval == from) \
 		p->in.right->tn.rval = r
 
-/* r4 and r5 hold values that are still needed: move them to other registers */
-#define SAVEREGS \
+/* r4 and r5 hold values that are still needed: move them to other registers (c: the name of the case in the
+   message); ZEUS 3.21: a word register is taken again while it is r0 or the other one of the pair */
+#define SAVEREGS(c) \
 	n = rfind(4, RCPAIR); \
 	if (n && n->busy > 0) { \
-		r = getreg(RCPAIR, -1, RJAM, p->in.sname); \
-		if (r < 0) \
-			cerror("regfile: case A4UW can't free rr4 on %s\n", opst[p->in.op]); \
+		if ((r = getreg(RCPAIR, -1, RJAM, p->in.sname)) < 0) \
+			cerror(regerr, c, "rr4"); \
 		rmode++; \
 		savereg[nsave] = r; \
 		saveorig[nsave] = 4; \
@@ -33,9 +34,16 @@ static char sccsid[] = "@[$]regs3.c\t2.5  10/06/83 10:55:19 Copr. 1981 87wega3.2
 	} else { \
 		n = rfind(4, RCWORD); \
 		if (n && n->busy > 0) { \
-			r = getreg(RCWORD, -1, RJAM, p->in.sname); \
-			if (r < 0) \
-				cerror("regfile: case A4UW can't free r4 on %s\n", opst[p->in.op]); \
+			if ((r = getreg(RCWORD, -1, RJAM, p->in.sname)) < 0) \
+				cerror(regerr, c, "r4"); \
+			for (i = 0; r == 0 || r == 5; ) { \
+				if (i++ > 8) \
+					cerror(regerr, c, "r4"); \
+				t = r; \
+				if ((r = getreg(RCWORD, -1, RJAM, p->in.sname)) < 0) \
+					cerror(regerr, c, "r4"); \
+				rfree(t, SHORT); \
+			} \
 			savereg[nsave] = r; \
 			saveorig[nsave] = 4; \
 			savecls[nsave] = 2; \
@@ -46,14 +54,15 @@ static char sccsid[] = "@[$]regs3.c\t2.5  10/06/83 10:55:19 Copr. 1981 87wega3.2
 		} \
 		n = rfind(5, RCWORD); \
 		if (n && n->busy > 0) { \
-			r = getreg(RCWORD, -1, RJAM, p->in.sname); \
-			if (r < 0) \
-				cerror("regfile: case A4UW can't free r5 on %s\n", opst[p->in.op]); \
-			if (r == 4) { \
-				r = getreg(RCWORD, -1, RJAM, p->in.sname); \
-				if (r < 0) \
-					cerror("regfile: case A4UW can't free r5 on %s\n", opst[p->in.op]); \
-				rfree(4, INT); \
+			if ((r = getreg(RCWORD, -1, RJAM, p->in.sname)) < 0) \
+				cerror(regerr, c, "r5"); \
+			for (i = 0; r == 0 || r == 4; ) { \
+				if (i++ > 8) \
+					cerror(regerr, c, "r5"); \
+				t = r; \
+				if ((r = getreg(RCWORD, -1, RJAM, p->in.sname)) < 0) \
+					cerror(regerr, c, "r5"); \
+				rfree(t, SHORT); \
 			} \
 			savereg[nsave] = r; \
 			saveorig[nsave] = 5; \
@@ -100,7 +109,7 @@ tabfind(key)
 
 void
 tabclear(key)
-	int key;
+	register int key;
 {
 	register int i;
 
@@ -134,7 +143,7 @@ fixtemp(p)
 			cerror("TEMP table overflow\n");
 		tmptab[i].off = p->tn.rval;
 		if (p->tn.lval == -1) {
-			tmptab[i].flags |= TMPINREG;
+			tmptab[i].inreg = 1;
 			cls = rclass(p->in.type, -1);
 			tmptab[i].reg = j = getreg(cls, -1, RJAM, 0);
 			tmptab[i].cls = cls;
@@ -142,20 +151,20 @@ fixtemp(p)
 			n->kind = RKTEMP;
 			n->busy = 0;
 		} else {
-			tmptab[i].flags &= ~TMPINREG;
+			tmptab[i].inreg = 0;
 			tmptab[i].reg = (int)((long)(unsigned)p->stn.stsize + frame0);
 		}
 		if (i + 1 != 0x50)
 			tmptab[i + 1].off = -1;
 	}
 	tmptab[i].done = p->tn.lval;
-	if ((tmptab[i].flags >> 15 & 1) == 1) {
+	if (tmptab[i].inreg == 1) {
 		p->in.op = REG;
 		p->tn.lval = 0;
 		p->tn.rval = tmptab[i].reg;
 	} else {
 		p->in.op = OREG;
-		p->tn.lval = (long)(unsigned)tmptab[i].reg;
+		p->tn.lval = (long)(unsigned)p->stn.stsize + frame0;
 		p->tn.rval = FP;
 		p->stn.stsize = 0;
 #ifdef SEG
@@ -177,7 +186,7 @@ tmpcleanup()
 	for (i = 0; i <= 0x4f && tmptab[i].off >= 0; i++) {
 		if (tmptab[i].done)
 			continue;
-		if ((tmptab[i].flags >> 15 & 1) == 1) {
+		if (tmptab[i].inreg == 1) {
 			n = rfind(tmptab[i].reg, tmptab[i].cls);
 			if (n) {
 				n->kind = RKVAR;
@@ -281,7 +290,8 @@ mapregs(p)
 		break;
 	case UNARY AND:
 		m = p->in.left;
-		if (m->in.op == NAME && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0) {
+		if (m->in.op == NAME && (SFISGLOBAL(m->in.sname->sflags)) == 0 && m->tn.rval >= 0 ||
+		    m->in.op == OREG && m->tn.lval >= 0) {
 			m = clocal(m);
 			if (m->in.op == UNARY MUL) {
 				m->in.op = FREE;
@@ -342,8 +352,8 @@ rfreeall(flag)
 /* the status node of the register reg of class cls on the use list */
 struct rs *
 rfind(reg, cls)
-	int reg;
-	int cls;
+	register int reg;
+	register int cls;
 {
 	register struct rs *n;
 
@@ -470,7 +480,8 @@ nxwork(p, nx)
 	register int nx;
 {
 	register struct rs *n;
-	register int r, m, l;
+	register int r, t, i, m;
+	int l;
 
 	switch (nx) {
 	case 0:
@@ -556,8 +567,11 @@ nxwork(p, nx)
 			l = rlmode;
 			rmode = 0;
 			rlmode = 0;
-			SAVEREGS;
+			SAVEREGS("A4UW");
 		}
+		rnnullcall();
+		break;
+	case 35:		/* ZEUS 3.21 */
 		rnnullcall();
 		break;
 	case 34:
@@ -566,7 +580,7 @@ nxwork(p, nx)
 		rmode = 0;
 		rlmode = 0;
 		nsave = 0;
-		SAVEREGS;
+		SAVEREGS("A4UL");
 		rnnullcall();
 		break;
 	default:
@@ -578,10 +592,9 @@ nxwork(p, nx)
 
 /* the register that holds the symbol (and offset), marked busy; -1 if none */
 int
-symreg(s, off, type)
+symreg(s, off)
 	register struct sym *s;
 	long off;
-	register int type;
 {
 	register struct rs *n;
 	register struct sym *f1, *f2;
@@ -623,12 +636,12 @@ regforsym(reg, s, type, off)
 		return -1;
 	}
 	if (s == fpsym1 || s == fpsym2)
-		return symreg(s, off, type);
+		return symreg(s, off);
 	if (type != s->stype)
 		return -1;
 	if (reg != -1 && reg != s->sbyte5)
 		return -1;	/* (OLD_D3P: the register that holds it also when another one is wanted, a copy follows) */
-	return symreg(s, 0L, type);
+	return symreg(s, 0L);
 }
 
 
@@ -654,8 +667,6 @@ void
 oregfix(p)
 	register NODE *p;
 {
-	register int spare;
-
 	if ((SFISGLOBAL(p->in.sname->sflags)) == 1)
 		return;
 	if (p->in.op == NAME && p->in.sname->sclass == STATIC)
@@ -672,10 +683,9 @@ oregfix(p)
 /* command F: a register variable or a temporary is released */
 void
 fcmd(n)
-	int n;
+	register int n;
 {
 	register int i;
-	register int spare;	/* unused: the original reserves this register */
 	register struct sym *s;
 
 	if (n > 0) {
@@ -907,7 +917,6 @@ memname(s, off)
 	register struct sym *s;
 	long off;
 {
-	int x;
 
 	if (s && (SFISGLOBAL(s->sflags)))
 		printf("_%s", ascii + s->nameoff);

@@ -3,7 +3,7 @@
  */
 #include "mfile3"
 
-static char sccsid[] = "@[$]tr3.c\t2.3  08/24/83 13:57:35 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@(#)tr3.c\t1.2  8/28/84 - Zilog Inc";
 
 #define SCONV	110
 
@@ -76,7 +76,6 @@ buildstar(op, l, r)
 	register NODE *l, *r;
 {
 	register NODE *n;
-	register int spare1, spare2, spare3, spare4;	/* unused: the original reserves these registers */
 
 	n = makeblock(op, l, r, 4);
 	switch (n->in.op) {
@@ -128,23 +127,26 @@ member(p)
 	register NODE *p;
 {
 	register int nt;
-	register int spare;		/* unused: the original keeps a register here */
-	register int sz, cl;		/* set from the symbol and not used afterwards */
 	register struct sym *m;
+	register NODE *l, *off;
 	long o;
-	NODE *off, *n;
 
 	m = p->in.right->in.sname;
-	cl = m->sclass;
+	l = p->in.left;
+	if (m && m != fpsym1) {
+		nt = l->in.type = INCREF(m->stype);
+		o = m->soffset;
+	} else {
+		/* ZEUS 3.21: no member symbol: the offset in the left side (bytes) */
+		nt = l->in.type = INCREF(l->in.type);
+		o = l->tn.lval << 3;
+	}
+	off = bcon(o);
+	if (p->in.right->in.op == OREG)
+		off->in.sname = p->in.right->in.sname;
 	p->in.right->in.op = FREE;
 	p->in.op = FREE;
-	p = p->in.left;
-	nt = p->in.type = INCREF(m->stype);
-	sz = (int)m->ssize;
-	o = m->soffset;
-	off = bcon(o);
-	n = makeblock(PLUS, p, off, nt);
-	p = clocal(n);
+	p = clocal(makeblock(PLUS, l, off, nt));
 	if (!ISPTR(p->in.type))
 		p->in.type = p->in.type + 16;
 	p = buildstar(UNARY MUL, p, 0);
