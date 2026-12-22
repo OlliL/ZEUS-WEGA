@@ -1,5 +1,5 @@
 """Corpus of yacc (host/recon/corpusrun.py): the original /usr/bin/yacc against the build (src/common/cmd/yacc: y1.c .. y4.c of
-System III with the WEGA sccsids; sccv1, slibc-v11), on the cases of compare/yacc/tests.txt (host/recon/casefile.py):
+System III with Zilog's sccsids; sccv1, slibc-v11), on the cases of compare/yacc/tests.txt (host/recon/casefile.py):
 grammars with the options -v (y.output), -d (y.tab.h), the skeleton /usr/lib/yaccpar of the tree, the conflicts and the
 messages of the grammar reader (error, errori, errorc, errorii)."""
 import os
@@ -19,6 +19,8 @@ def HOST_ENV(root):
     """the host yacc reads its skeleton /usr/lib/yaccpar below WEGA_ROOT"""
     return {'WEGA_ROOT': root}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 210)
+VERSION = '3.21'
 TIMEOUT = 120
 
 

@@ -1,4 +1,4 @@
-static char Sccsid[] = "@[$]lmain.c	2.1  01/14/83 20:57:19 - 87wega3.2";
+static char Sccsid[] = "@[$]lmain.c	2.1  01/14/83 20:57:19 - Zilog Inc";
 /* lmain.c */
 # include "ldefs.c"
 # include "once.c"

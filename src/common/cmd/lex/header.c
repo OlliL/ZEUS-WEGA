@@ -1,4 +1,4 @@
-static char Sccsid[] = "@[$]header.c	2.1  01/14/83 21:12:35 - 87wega3.2";
+static char Sccsid[] = "@[$]header.c	2.1  01/14/83 21:12:35 - Zilog Inc";
 /* header.c */
 # include "ldefs.c"
 phead1(){

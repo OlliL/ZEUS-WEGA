@@ -1,5 +1,5 @@
 #
-/* @[$]yaccpar	1.1  07/24/82 02:17:32 - 87wega3.2 */
+/* @[$]yaccpar	1.1  07/24/82 02:17:32 - Zilog Inc */
 # define YYFLAG -1000
 # define YYERROR goto yyerrlab
 # define YYACCEPT return(0)

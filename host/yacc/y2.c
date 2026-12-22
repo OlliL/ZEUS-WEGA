@@ -1,4 +1,4 @@
-static char sccsid[] __attribute__((unused)) = "@[$]y2.c\t1.1  06/03/83 17:13:01 - 87wega3.2";
+static char sccsid[] __attribute__((unused)) = "@[$]y2.c\t1.1  06/03/83 17:13:01 - Zilog Inc";
 # include "dextern"
 # define IDENTIFIER 257
 # define MARK 258

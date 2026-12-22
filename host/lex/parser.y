@@ -9,7 +9,7 @@
 %left '*' '+' '?'
 
 %{
-static char Sccsid[] __attribute__((unused)) = "@[$]parser.y\t2.1  01/14/83 20:58:34 - 87wega3.2";
+static char Sccsid[] __attribute__((unused)) = "@[$]parser.y\t2.1  01/14/83 20:58:34 - Zilog Inc";
 # include "ldefs.c"
 # define YYSTYPE intptr_t	/* host: the values hold pointers too (int on WEGA) */
 %}

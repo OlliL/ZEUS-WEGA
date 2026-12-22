@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> orig (SEG:OFFSET), size_orig (to the next start), status (open, exact), kind (proven: a call target; candidate: after an unconditional ret/jump, no jump reaches it), module (a guess unless noted), note (by hand: an odd source form, a guessed name, dead code).",
  "compiler": "sccv1",
- "binary": "/usr/bin/yacc",
+ "binary": "/usr/bin/yacc (ZEUS 3.21; that of WEGA 3.1 but for the copyright strings)",
  "functions": {
   "f0_0000": {
    "orig": "0:0000",

@@ -29,6 +29,8 @@ def HOST_ENV(root):
     """the host lex reads its driver /usr/lib/lex/ncform below WEGA_ROOT"""
     return {'WEGA_ROOT': root}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 210)
+VERSION = '3.21'
 TIMEOUT = 60
 
 

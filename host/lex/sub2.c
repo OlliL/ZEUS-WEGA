@@ -1,4 +1,4 @@
-static char Sccsid[] __attribute__((unused)) = "@[$]sub2.c	2.1  01/14/83 21:05:24 - 87wega3.2";
+static char Sccsid[] __attribute__((unused)) = "@[$]sub2.c	2.1  01/14/83 21:05:24 - Zilog Inc";
 /* sub2.c */
 # include "ldefs.c"
 void cfoll(int v)
