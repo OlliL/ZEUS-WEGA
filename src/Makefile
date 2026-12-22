@@ -52,7 +52,7 @@ stage1:
 lib::
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) libc
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) OLDROOT=$(OLDROOT) vw
-	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS)
+	cd common/lib ; $(MAKE) MAKEARGS=$(MAKEARGS) VDEF=$(VDEF)
 	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) librest
 
 stage2:
@@ -66,7 +66,7 @@ uts::
 	cd $(VARIANT)/uts ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
 
 install::
-	cd common/lib  ; $(MAKE) install PREFIX=$(PREFIX)
+	cd common/lib  ; $(MAKE) install PREFIX=$(PREFIX) VDEF=$(VDEF)
 	cd common/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF)
 	cd $(VARIANT)/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF)
 	cd common/etc  ; $(MAKE) install PREFIX=$(PREFIX) VARIANT=$(VARIANT)

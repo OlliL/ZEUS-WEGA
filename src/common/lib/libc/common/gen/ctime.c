@@ -70,12 +70,17 @@ int	dmsize[12] =
 	31
 };
 
+#ifdef ZEUS
 long timezone;
+#else
+long timezone	= 5*60*60;
+#endif
 char *tzname[] =
 {
 	"EST",
 	"EDT",
 };
+#ifdef ZEUS
 /* ZEUS 3.21 (increment 210): without TZ, tzset takes the zone and its names from ftime: tz[hours west of Greenwich] */
 char *tz[24][2] = {
 	"GMT", "",
@@ -103,6 +108,7 @@ char *tz[24][2] = {
 	"", "",
 	"", "",
 };
+#endif
 int	daylight = 1;	/* Allow daylight conversion */
 /*
  * The following table is used for 1974 and 1975 and
@@ -297,7 +303,9 @@ tzset()
 	register char *p, *q;
 	register int n;
 	int sign;
+#ifdef ZEUS
 	struct timeb tb;
+#endif
 	char *getenv();
 
 	if((p = getenv ("TZ")) && *p) {
@@ -319,7 +327,9 @@ tzset()
 			do *q++ = *p? *p++: ' ';
 			while(--n);
 		}
-	} else {
+	}
+#ifdef ZEUS
+	else {
 		/* the index is not bounded: a zone east of Greenwich (tb.timezone < 0) reads in front of tz (issue #586) */
 		ftime(&tb);
 		timezone = tb.timezone * 60;
@@ -327,4 +337,5 @@ tzset()
 		tzname[1] = tz[tb.timezone / 60][1];
 		daylight = tb.dstflag;
 	}
+#endif
 }

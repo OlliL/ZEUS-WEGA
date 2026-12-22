@@ -25,6 +25,8 @@ AS = as
 PREFIX = /
 CFLAGS =
 BUILDDIR =
+# the system (../../Makefile), down to libc
+VDEF = -DWEGA
 SHIP =
 # the stdio.h of the time for doprnt.c (empty in make shipped)
 OLDH = -I../../../../../old/head/oldv7
@@ -32,7 +34,7 @@ NOBJS = cnvt.o doprnt.o mcrt0.o
 SOBJS = cnvt.o doprnt.o smcrt0.o
 
 all: objs
-	cd libc ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
+	cd libc ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) VDEF='$(VDEF)'
 	cd libl ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd liby ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libm ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
@@ -53,7 +55,7 @@ install: objs
 	cp build/$(BUILDDIR)seg/cnvt.o $(PREFIX)/lib/scnvt.o
 	cp build/$(BUILDDIR)seg/doprnt.o $(PREFIX)/lib/sdoprnt.o
 	cp build/$(BUILDDIR)seg/smcrt0.o $(PREFIX)/lib/smcrt0.o
-	cd libc ; $(MAKE) install PREFIX=$(PREFIX)
+	cd libc ; $(MAKE) install PREFIX=$(PREFIX) VDEF='$(VDEF)'
 	cd libl ; $(MAKE) install PREFIX=$(PREFIX)
 	cd liby ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libm ; $(MAKE) install PREFIX=$(PREFIX)
@@ -100,7 +102,7 @@ SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcis
 
 shipped: FORCE
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) objs
-	for d in $(SHIPLIBS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) all) || exit 1 ; done
+	for d in $(SHIPLIBS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) VDEF='$(VDEF)' all) || exit 1 ; done
 
 shipinstall: shipped
 	sh ../../mkdirs.sh $(PREFIX)/lib
@@ -110,7 +112,7 @@ shipinstall: shipped
 	cp build/shipped-seg/cnvt.o $(PREFIX)/lib/scnvt.o
 	cp build/shipped-seg/doprnt.o $(PREFIX)/lib/sdoprnt.o
 	cp build/shipped-seg/smcrt0.o $(PREFIX)/lib/smcrt0.o
-	for d in $(SHIPLIBS) ; do (cd $$d ; $(MAKE) $(SHIPVARS) install PREFIX=$(PREFIX)) || exit 1 ; done
+	for d in $(SHIPLIBS) ; do (cd $$d ; $(MAKE) $(SHIPVARS) VDEF='$(VDEF)' install PREFIX=$(PREFIX)) || exit 1 ; done
 
 ###################
 # obj targets
