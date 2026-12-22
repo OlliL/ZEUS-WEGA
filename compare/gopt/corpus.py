@@ -14,6 +14,8 @@ ORIG = 'lib/gopt'
 PROG = 'gopt'
 CANDIDATES = {'wega': 'src/common/cmd/cc/gopt/gopt', 'host': 'host/cc/gopt/gopt'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 210)
+VERSION = '3.21'
 # the longest corpus (942 inputs, 5 levels each): 6 jobs instead of the 2 that checkall gives (owner 2026-11-22)
 JOBS = 6
 TIMEOUT = 60

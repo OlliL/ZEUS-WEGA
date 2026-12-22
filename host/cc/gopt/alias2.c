@@ -2,7 +2,7 @@
  * alias2.c - gopt: the alias analysis (the affect matrix, the alias matrix, the bit matrices). Written from /lib/gopt (no source known);
  * names guessed, the callees of other modules by the address (fnXXXX).
  */
-static char sccsid[] __attribute__((unused)) = "@[$]alias2.c\t1.5  02/07/83 15:50:16 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]alias2.c\t1.5  02/07/83 15:50:16 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 extern int *affect, *modval;

@@ -1,9 +1,11 @@
 /*
  * rdr.h - the symbol table file of cparse as the passes that read it with the unit rdr see it (gopt: rdr 2.4, codgen:
  * rdr 2.5); included by their headers mfile2.h and mfile3. A guess at a shared header (the name too): the two have the
- * same symbol and the same ascii table size; neither binary has an SCCS line of it. See host/KNOWLEDGE.md.
+ * same symbol and, until ZEUS 3.21, the same ascii table size; neither binary has an SCCS line of it. See host/KNOWLEDGE.md.
  */
+#ifndef MAXASCII	/* gopt (mfile2.h) has the smaller table of WEGA 3.1, in ZEUS 3.21 too */
 #define MAXASCII	0x1964	/* the ascii table (the names of the symbols) */
+#endif
 
 #define SYMSZ	22	/* the size of a symbol in the symbol table file */
 

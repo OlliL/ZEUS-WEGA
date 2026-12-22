@@ -3,7 +3,7 @@
  * original by comm2.c 1.1 07/07/82 of the optimizer). Written from /lib/gopt (no source known); the relative is
  * ../codgen/comm3.c (the same file one version later: 2.5 08/24/83).
  */
-static char sccsid[] __attribute__((unused)) = "@[$]comm2.c\t1.1  07/07/82 15:54:49 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]comm2.c\t1.1  07/07/82 15:54:49 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 extern NODE *lastfree;

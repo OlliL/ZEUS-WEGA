@@ -253,7 +253,6 @@ lib/as2d
 lib/asz2d
 lib/cnvt.o
 lib/doprnt.o
-lib/gopt
 lib/libl.a
 lib/libm.a
 lib/liby.a

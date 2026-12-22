@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> orig (SEG:OFFSET), size_orig (to the next start), status (open, exact), kind (proven: a call target; candidate: after an unconditional ret/jump, no jump reaches it), module (a guess unless noted), note (by hand: an odd source form, a guessed name, dead code); part_of: the function a case block or tail of the original belongs to (fnc.py takes it into the range)",
  "compiler": "sccvc (vc: v0p for segmented code with the vc switches, old/OLDCC.md)",
- "binary": "/lib/gopt",
+ "binary": "/lib/gopt (ZEUS 3.21; that of WEGA 3.1 but for the copyright in the SCCS strings)",
  "functions": {
   "f4_0000": {
    "orig": "4:0000",

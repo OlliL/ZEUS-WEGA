@@ -2,7 +2,7 @@
  * lpind2.c - gopt: the induction variables of the loops (segment 5). Written from /lib/gopt (no source known); names guessed,
  * the callees by the address (fnXXXX).
  */
-static char sccsid[] __attribute__((unused)) = "@[$]lpind2.c\t1.5  02/07/83 15:54:28 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]lpind2.c\t1.5  02/07/83 15:54:28 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 /* 2 to the power n (name guessed) */

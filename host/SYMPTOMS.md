@@ -804,6 +804,9 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   Also: Initialised globals (also with 0) are data, uninitialised ones bss: a `= 1` adds a data word and moves the bss
   (tar disks); a forward `extern char buf[];` in front of a pointer initialiser keeps buf last; the order of the `.comm`
   lines of a module matters (cc: `_rc` before `__pfile`; doprnt: `_pfile` declared between `_align` and `_doprnt`).
+  Also: the data of the original smaller by a round number (gopt 2048 bytes with the padding, 2000 without; 2026-12-22): the size
+  of a table in a header that several programs share was changed for one of them (`MAXASCII` in cc/mip/rdr.h, 6500 in ZEUS's
+  codgen, 4500 in ZEUS's gopt). Compare the sizes of the objects with those of the last good build.
   Also: sld fills the commons from the last segment of the chain on (segment 2 first, then segment 1); two names equal
   in the first 8 characters are one symbol (`compare/sld/check_names.py`); two bytes used apart can be one 2-byte
   variable.

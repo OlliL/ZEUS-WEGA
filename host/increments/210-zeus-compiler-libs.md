@@ -117,7 +117,7 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (SYSTEM 'zeus', VERSION '3.21'). The models of the old compilers and the test bench were deleted on the way (owner
    2026-12-22: the old passes are done; oldcc.sh keeps the matrix only; checkall without its cas model); the matrix tables
    are out of date since the INC change (matrix check: 125) and are measured again after this bundle (oldcc.sh matrix log,
-   matrix). Open: gopt, the drivers, cas, ld, sld, ar, yacc, lex.
+   matrix). Open: the drivers, cas, ld, sld, ar, yacc, lex.
    Full checkall (all corpora, also for the change of corpusrun.py's HOST_ENV) when every pass of cc is ZEUS's: then the shipped C
    compiler is a new one as a whole (owner 2026-12-22); until then checkall -b per bundle.
    codgen and scodgen are ZEUS's, byte-identical (2026-12-22; libc-v15, ccvz, the libc's crt0.o; compare/codgen and compare/scodgen).
@@ -131,8 +131,13 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    scodgen gives the same program) and sldvw -X -i -z -Mt0 -Md1 -Mb1, libc slibc-v15 (slibc-v14 with doprnt 0_4: WEGA's doprnt.c with
    base and val set to 0, by sccvl without -O). codgen and scodgen stay identical with the changed common.2.5 and optim.2.5.
    Their corpora run against ZEUS (shipped build: 1136 of 1136 both, 2026-12-22), findings.json, SYMPTOMS.md and CHANGELOG are
-   up to date; new issues #593, #594 (cparse), #591, #592 (awk, error: fixed under SHIPPED). To do: the host port
-   (host/cc/cparse, host/cc/mip), then ZEUS in the corpora of cchain and scchain.
+   up to date; new issues #593, #594, #595 (cparse), #591, #592 (awk, error: fixed under SHIPPED). The host port follows ZEUS
+   (host/cc/cparse, host/cc/mip); cchain and scchain take ZEUS's cparse, scparse.
+   The crash of instk (issue #154) is fixed under SHIPPED (owner 2026-12-22); SHIPPED_FIXED of corpusrun.py lets the shipped build
+   have it. Corpora: cparse, scparse 1136 of 1136 (shipped, host), cchain, scchain 1922 of 1922.
+   gopt is ZEUS's, byte-identical (2026-12-22): only the copyright of the SCCS strings differs from WEGA's ("Zilog Inc."). Its
+   ascii table stays 4500 bytes; since rdr.h had codgen's 6500 the built gopt was not even WEGA's any more, and no check said so
+   (nothing of the WEGA build is compared since the increment). Corpus against ZEUS: 1714 of 1714 (built, host). Next: a full checkall, then the drivers.
    Full checkall c211full (2026-12-22): all but five corpora pass: cparse, scparse (still WEGA's passes), vls (unstable under
    load), awk x-re-bad (issue #591) and error empty (issue #592), both undefined in the original and other in the shipped
    build since it has ZEUS's libc.

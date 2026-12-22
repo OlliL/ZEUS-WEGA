@@ -2,7 +2,7 @@
  * lpinv2.c - gopt: the loop invariant code motion (segment 5). Written from /lib/gopt (no source known); names guessed, the
  * callees by the address (fnXXXX).
  */
-static char sccsid[] __attribute__((unused)) = "@[$]lpinv2.c\t1.10  03/04/83 15:58:16 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]lpinv2.c\t1.10  03/04/83 15:58:16 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 static int lblcnt = 15000;

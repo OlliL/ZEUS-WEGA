@@ -2,7 +2,7 @@
  * dom2.c - gopt: the dominators of the flow graph (depth first search; the arrays are indexed by the block number + 1). Written from
  * /lib/gopt (no source known); names guessed, the callees of other modules by the address (fnXXXX).
  */
-static char sccsid[] __attribute__((unused)) = "@[$]dom2.c\t1.2  01/07/83 13:38:58 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@[$]dom2.c\t1.2  01/07/83 13:38:58 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 extern int *dfn, *label, *ancest, *child, *size, *parent, *dom;

@@ -2,7 +2,7 @@
  * reader2.c - gopt: main, the reader of the intermediate file and the pass control. Written from /lib/gopt (no source known);
  * the names of the callees in other modules are placeholders (fnXXXX = the address in /lib/gopt, segment 4) until their modules exist.
  */
-static char sccsid[] = "@[$]reader2.c\t1.5  03/04/83 16:01:42 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@[$]reader2.c\t1.5  03/04/83 16:01:42 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 #include "gdata.h"
 

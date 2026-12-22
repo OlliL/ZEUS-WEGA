@@ -2,7 +2,7 @@
  * ebbo2.c - gopt: the optimization of the extended basic blocks (segment 5). Written from /lib/gopt (no source known); names guessed, the
  * callees by the address (fnXXXX).
  */
-static char sccsid[] = "@[$]ebbo2.c\t1.8  03/04/83 15:54:14 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@[$]ebbo2.c\t1.8  03/04/83 15:54:14 Copr. 1981 Zilog Inc.";
 #include "mfile2.h"
 
 extern struct stent stores[];
