@@ -75,13 +75,13 @@ cuexit.o: ../../$(V)/gen/cuexit.s
 cuserid.o: ../../common/stdio/cuserid.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/cuserid.c
 data.o: ../../common/stdio/data.c
-	$(CC) $(CFLAGS) -c ../../common/stdio/data.c
+	$(CC) $(CFLAGS) $(ZH) -c ../../common/stdio/data.c
 decimal.o: ../../$(V)/gen/decimal.s
 	$(AS) -o decimal.o ../../$(V)/gen/decimal.s
 doprnt.o: ../../common/stdio/doprnt.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/doprnt.c
 doscan.o: ../../common/stdio/doscan.c
-	$(CC) $(CFLAGS) -c ../../common/stdio/doscan.c
+	$(CCZ) $(CFLAGS) -c ../../common/stdio/doscan.c
 dup.o: ../../$(V)/sys/dup.s
 	$(AS) -o dup.o ../../$(V)/sys/dup.s
 dup2.o: ../../$(V)/sys/dup2.s
@@ -89,7 +89,7 @@ dup2.o: ../../$(V)/sys/dup2.s
 ecvt.o: ../../$(V)/gen/ecvt.s
 	$(AS) -f -o ecvt.o ../../$(V)/gen/ecvt.s
 endopen.o: ../../common/stdio/endopen.c
-	$(CC) $(CFLAGS) -c ../../common/stdio/endopen.c
+	$(CCZ) $(CFLAGS) -c ../../common/stdio/endopen.c
 errlst.o: ../../common/gen/errlst.c
 	$(CC) $(CFLAGS) -c ../../common/gen/errlst.c
 execl.o: ../../$(V)/sys/execl.s
@@ -119,7 +119,7 @@ fgetc.o: ../../common/stdio/fgetc.c
 fgets.o: ../../common/stdio/fgets.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/fgets.c
 filbuf.o: ../../common/stdio/filbuf.c
-	$(CC) $(CFLAGS) -c ../../common/stdio/filbuf.c
+	$(CC) $(CFLAGS) $(ZH) -c ../../common/stdio/filbuf.c
 findiop.o: ../../common/stdio/findiop.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/findiop.c
 flsbuf.o: ../../common/stdio/flsbuf.c

@@ -1,3 +1,4 @@
+/* printf.c of ZEUS 3.21 (increment 210; WEGA 3.1's in old/lib/libc): without _pfile and the unused long of sprintf */
 #ifndef SEG
 /* @[$] printf.c	2.4  09/12/83 11:14:45 - 87wega3.2 */
 #else
@@ -5,7 +6,6 @@
 #endif
 
 #include <stdio.h>
-extern FILE *_pfile;
 int rc;
 
 #ifndef SEG
@@ -35,7 +35,6 @@ char *fmt;
 	regs.r2 = a3;
 	regs.r3 = a4;
 #endif
-	_pfile = stdout;
 #ifndef SEG
 	rc = _doprnt(fmt, regs, &args, 0, stdout);
 #else
@@ -72,7 +71,6 @@ char *fmt;
 	regs.r0 = a1;
 	regs.r1 = a2;
 #endif
-	_pfile = iop;
 #ifndef SEG
 	rc = _doprnt(fmt, regs, &args, 1, iop);
 #else
@@ -93,9 +91,11 @@ register char *fmt;
 char *fmt;
 #endif
 {
-	FILE _strbuf;
 #ifndef SEG
 	register int x, n = 0;
+#endif /* ! SEG */
+	FILE _strbuf;
+#ifndef SEG
 	int regs[5];
 #else
 	struct { int r0, r1; } regs;
@@ -114,7 +114,6 @@ char *fmt;
 	regs.r0 = a1;
 	regs.r1 = a2;
 #endif
-	_pfile = &_strbuf;
 #ifndef SEG
 	rc = _doprnt(fmt, regs, &args, 1, &_strbuf);
 #else

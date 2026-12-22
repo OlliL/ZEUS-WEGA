@@ -1,3 +1,6 @@
+/* doprnt.c of ZEUS 3.21 (increment 210; WEGA 3.1's in old/lib/libc): the putc of stdio.h, no _pfile (ferror of the file),
+ * base and val cleared, the arguments on the stack when nreg is 5, %ld of 0x80000000 by itself, the float arguments only
+ * while nreg <= 5, the base of a negative number left at -10 */
 #ifndef SEG
 /* @[$] doprnt.c	2.3  11/17/83 10:26:03 - 87wega3.2 */
 #else
@@ -6,8 +9,6 @@
 
 #include	<stdio.h>
 
-#undef	putc
-#define	putc(x,p) (--(p)->_cnt>=0? (int)(*(char *)(p)->_ptr++=(x)): _flsbuf((x),p))
 
 static	int fldone;
 static	char nullstr[] = "(null)";
@@ -45,8 +46,6 @@ int *stkap;
 	(*app)[1] = tmp;
 }
 
-FILE	*_pfile;
-
 _doprnt(fmt, argp, stkap, nreg, file)
 register unsigned char *fmt;
 int *argp;
@@ -72,12 +71,16 @@ FILE *file;
 	int conv;
 
 	fpn = 0;
+	base = 0;
+	val.l = 0;
 	count = 0;
 	fpap = fbuf;
 #ifdef SEG
 	fldone = 0;
 #endif
 	ap = argp;
+	if (nreg == 5)
+		ap = stkap;
 	fmtlen = _length(fmt);
 #ifndef SEG
 	fldone = 0;
@@ -201,6 +204,7 @@ FILE *file;
 			if (++nreg == 5)
 				ap = stkap;
 			goto conv_int;
+#ifdef SEG
 		case 'O':
 			base = 8;
 			goto lng;
@@ -213,24 +217,59 @@ FILE *file;
 		case 'D':
 			base = -10;
 			goto lng;
+#endif
 		case 'l':
 			if (fmtlen == 0)
 				goto fin;
 			fmtlen--;
-			if ((c = *fmt++) == 'o')
+			if ((c = *fmt++) == 'o') {
+#ifndef SEG
+		case 'O':
+#endif /* ! SEG */
 				base = 8;
-			else if (c == 'x')
+#ifndef SEG
+			} else if (c == 'x') {
+		case 'X':
+#else
+				goto lng;
+			}
+			if (c == 'x') {
+#endif
 				base = 16;
-			else if (c == 'd')
+#ifndef SEG
+			} else if (c == 'd') {
+		case 'D':
+#else
+				goto lng;
+			}
+			if (c == 'd') {
+#endif
 				base = -10;
-			else if (c == 'u')
+#ifndef SEG
+			} else if (c == 'u') {
+		case 'U':
+#else
+				goto lng;
+			}
+			if (c == 'u') {
+#endif
 				base = 10;
-			else {
+#ifndef SEG
+			} else {
 				putc('l', file);
 				putc(c, file);
 				count += 2;
 				goto fin;
+#else
+				goto lng;
+#endif
 			}
+#ifdef SEG
+			putc('l', file);
+			putc(c, file);
+			count += 2;
+			goto fin;
+#endif
 		lng:
 			if (nreg < 5)
 				_align(&nreg, &ap, stkap);
@@ -267,7 +306,16 @@ FILE *file;
 				count++;
 			}
 #endif
+#ifndef SEG
 			str = buf;
+			if (base == -10 && val.l == 0x80000000) {
+				p = &buf[1];
+				len = (int) _cnvt(p, 10, val.l) + 1;
+				break;
+			}
+#else
+			str = buf;
+#endif
 #ifndef SEG
 			len = (int) _cnvt(p, base, val.l) + n;
 #else
@@ -306,20 +354,30 @@ FILE *file;
 		case 'E': case 'G': case 'e': case 'f': case 'g':
 			if (!fldone++)
 				_stfl(fbuf);
+#ifndef SEG
+			sap = 0;
+			if (fpn < 4 && nreg <= 5) {
+				sap = ap;
+				ap = (int *)fpap;
+				fpap += 8;
+				fpn++;
+			} else if (fpn == 4 && nreg <= 5) {
+				ap = stkap;
+				nreg += 5;
+				fpn++;
+			}
+#else
 			if (fpn < 4) {
 				sap = ap;
 				ap = (int *)fpap;
 				fpap += 8;
 				fpn++;
-#ifndef SEG
-			} else if (fpn == 4) {
-#else
 			} else {
-#endif
 				sap = 0;
 				ap = stkap;
 				nreg += 5;
 			}
+#endif
 			str = _fegcvt(*(double *)ap, prec, buf, c);
 			if (sap)
 				ap = sap;
@@ -419,7 +477,6 @@ FILE *file;
 			}
 #ifndef SEG
 		if (base == -10 && val.l < 0) {
-			base = 10;
 			val.l *= -1;
 			putc('-', file);
 			count++;
@@ -437,11 +494,7 @@ FILE *file;
 				count++;
 			}
 	}
-#ifndef SEG
-	if (_pfile && ferror(_pfile))
-#else
-	if (_pfile != NULL && ferror(_pfile))
-#endif
+	if (ferror(file))
 		return(EOF);
 	return(count);
 }

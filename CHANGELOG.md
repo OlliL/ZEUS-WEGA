@@ -8,6 +8,8 @@ One entry per release, seen from the release before it. Each program in short fo
 
 ### Fixed Bugs
 
+- **libc** `ulimit`: calls the system call 64 (ulimit) in libc.a and slibc.a; WEGA 3.1 called 54 (ioctl) and 65 (#203).
+
 ## WEGA 3.1 (2026-12-22)
 
 WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).

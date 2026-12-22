@@ -1,3 +1,4 @@
+/* doscan.c of ZEUS 3.21 (increment 210; WEGA 3.1's in old/lib/libc): without the unused locals of _instr and _getccl */
 /* @[$] doscan.c	2.1  09/12/83 11:06:06 - 87wega3.2 */
 
 #include <stdio.h>
@@ -171,11 +172,11 @@ struct _iobuf *iop;
 		**(short **)ptr = lcval;
 		break;
 
-	case (INT<<4) | REGULAR:
+	case REGULAR:
 		**(int **)ptr = lcval;
 		break;
 
-	case (INT<<4) | LONG:
+	case LONG:
 		**(long **)ptr = lcval;
 		break;
 	}

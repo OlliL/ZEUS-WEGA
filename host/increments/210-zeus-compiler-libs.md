@@ -43,6 +43,16 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    checkall installs it, checks the files COVERAGE.md expects and runs its corpora; `release.sh` (the list of WEGA 3.1) belongs
    to the tag v3.1-wega until 270. checkall -b: ALL OK, "176 identical with ZEUS 3.21, 1857 open".
 2. [ ] libc and slibc of ZEUS: the members by their SCCS lines against WEGA's; new members; the order of the archives.
+   2026-12-22, measured: libc.a of ZEUS 181 members (165 as WEGA's, 14 other: getgrent doscan printf doprnt filbuf endopen data
+   ctime crypt malloc errlst qsort ulimit Library.SC; new dial, syscon; mpx gone), slibc.a 185 (172 as WEGA's; other printf doprnt
+   filbuf data ctime crypt malloc errlst ulimit sprofil Library.SC; new dial, syscon; mpx, chkseg gone); the order of the others kept.
+   ZEUS built printf, doscan, getgrent, qsort, endopen of libc.a again with the shipped cc of WEGA (ccvw; slibc.a: sccvl as before),
+   data and filbuf with its stdio.h (_NFILE 40); printf, doscan, doprnt, malloc are ZEUS's sources (the versions 0_8, 0_2, 0_9,
+   0_7 of old/lib/oldlibc, libc-v14 of local 02/84; the SHIPPED fixes of WEGA kept); ulimit calls 64 (issue #203, fixed in ZEUS).
+   Done so in src/common/lib/libc (CCZN, ZH of its Makefile): libc.a 175 of 181 members byte-identical, slibc.a 176 of 185. Open:
+   ctime, crypt, errlst (other contents: System V's libc, tmp/sysv/sysv-pdp11_usr/src/lib/libc/port/gen, has ctime.c, crypt.c,
+   errlst.c, dial.c; errlst has "Deadlock imminent", "No such segment", "Profiling failed", "QI/O error" more), dial, syscon (new),
+   doprnt, malloc, sprofil of slibc.a, Library.SC, the archives (order, headers).
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).

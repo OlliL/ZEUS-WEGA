@@ -31,7 +31,7 @@ geteuid.o: ../../$(V)/sys/geteuid.s
 getgid.o: ../../$(V)/sys/getgid.s
 	$(AS) -o getgid.o ../../$(V)/sys/getgid.s
 getgrent.o: ../../common/gen/getgrent.c
-	$(CC) $(CFLAGS) -c ../../common/gen/getgrent.c
+	$(CCZ) $(CFLAGS) -c ../../common/gen/getgrent.c
 getgrgid.o: ../../common/gen/getgrgid.c
 	$(CC) $(CFLAGS) -c ../../common/gen/getgrgid.c
 getgrnam.o: ../../common/gen/getgrnam.c
@@ -123,7 +123,7 @@ popen.o: ../../common/stdio/popen.c
 pow10.o: ../../$(V)/gen/pow10.s
 	$(AS) -f -o pow10.o ../../$(V)/gen/pow10.s
 printf.o: ../../common/stdio/printf.c
-	$(CC) $(CFLAGS) $(OLDH) -c ../../common/stdio/printf.c
+	$(CCZ) $(CFLAGS) -c ../../common/stdio/printf.c
 profil.o: ../../$(V)/sys/profil.s
 	$(AS) -o profil.o ../../$(V)/sys/profil.s
 ptrace.o: ../../$(V)/sys/ptrace.s
@@ -137,7 +137,7 @@ puts.o: ../../common/stdio/puts.c
 putw.o: ../../common/stdio/putw.c
 	$(CC) $(CFLAGS) -c ../../common/stdio/putw.c
 qsort.o: ../../common/gen/qsort.c
-	$(CC) $(CFLAGS) -c ../../common/gen/qsort.c
+	$(CCZ) $(CFLAGS) -c ../../common/gen/qsort.c
 rand.o: ../../common/gen/rand.c
 	$(CC) $(CFLAGS) -c ../../common/gen/rand.c
 rdwr.o: ../../common/stdio/rdwr.c

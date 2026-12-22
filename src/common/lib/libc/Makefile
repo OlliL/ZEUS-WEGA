@@ -22,6 +22,10 @@ SHIP =
 MKAR = sh ../../mkar.sh
 # the stdio.h of the time for printf.c
 OLDH = -I../../../../../../old/head/oldv7
+# ZEUS 3.21 (increment 210): the members ZEUS built again with the shipped cc of WEGA (printf, doscan, getgrent, qsort,
+# endopen of libc.a: ccvw; slibc.a: SCC), and the headers of ZEUS for those that take _NFILE 40 (data, filbuf)
+CCZN = ccvw
+ZH = -I../../../../../zeus/head
 PREFIX = /
 
 ALL_TARGETS = build/nonseg/libc.a build/seg/slibc.a
@@ -29,9 +33,9 @@ ALL_TARGETS = build/nonseg/libc.a build/seg/slibc.a
 all: $(ALL_TARGETS)
 
 build/nonseg/libc.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../Make.$$m V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../Make.$$m V=nonseg CC="$(CC)" CCZ="$(CCZN)" ZH="$(ZH)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
 build/seg/slibc.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../Make.$$m V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; for m in 1 2 3 ; do $(MAKE) $(MAKEARGS) -f ../../Make.$$m V=seg CC="$(SCC)" CCZ="$(SCC)" ZH="$(ZH)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
 
 install: $(ALL_TARGETS)
 	sh ../../../mkdirs.sh $(PREFIX)/lib

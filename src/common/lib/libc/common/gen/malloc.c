@@ -18,11 +18,6 @@
  *	in units of BLOCK bytes (at most 32 blocks per call); when it cannot
  *	grow, a new segment is made.
  */
-#ifndef SEG
-static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:32:30 - 87wega3.2";
-#else
-static char sccsid[] = "@[$]malloc.c\t3.3  09/12/83 10:36:52 - 87wega3.2";
-#endif
 
 #ifndef SEG
 #define INT int
@@ -121,7 +116,7 @@ register unsigned nbytes;
 		last = alloct;
 	}
 #endif
-	temp =((long)(nw - (alloct - last) + first)*WORD + BLOCK-1)/BLOCK;
+	temp = ((long)(nw - (alloct - last) + first)*WORD + BLOCK-1)/BLOCK;
 	if(temp > maxblocks)
 		return(NULL);
 #ifndef SEG
@@ -260,7 +255,7 @@ unsigned nbytes;
 char *
 calloc(num, size)
 unsigned num;
-int size;
+unsigned size;
 {
 #ifndef SEG
 	register int *q;
