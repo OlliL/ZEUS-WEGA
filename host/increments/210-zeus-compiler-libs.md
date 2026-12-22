@@ -53,6 +53,10 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    ctime, crypt, errlst (other contents: System V's libc, tmp/sysv/sysv-pdp11_usr/src/lib/libc/port/gen, has ctime.c, crypt.c,
    errlst.c, dial.c; errlst has "Deadlock imminent", "No such segment", "Profiling failed", "QI/O error" more), dial, syscon (new),
    doprnt, malloc, sprofil of slibc.a, Library.SC, the archives (order, headers).
+   errlst: WEGA's errlst.c with "Deadlock imminent", "No such segment", "Profiling failed" behind "Result too large" in
+   sys_errlist (dev_errlist as WEGA's; System V's errlst.c does not fit): byte-identical in libc.a and slibc.a. ctime of ZEUS (3516
+   bytes, WEGA's 2940, System V's 2980 with ccvw) calls ftime as well (the zone without TZ: likely the memory fault of ZEUS's date
+   without TZ under the emulator, 207); to be written from the binary.
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).

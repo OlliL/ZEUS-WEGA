@@ -6,6 +6,8 @@ One entry per release, seen from the release before it. Each program in short fo
 
 ### New Features
 
+- **libc** `sys_errlist`: three messages more: "Deadlock imminent", "No such segment", "Profiling failed".
+
 ### Fixed Bugs
 
 - **libc** `ulimit`: calls the system call 64 (ulimit) in libc.a and slibc.a; WEGA 3.1 called 54 (ioctl) and 65 (#203).
