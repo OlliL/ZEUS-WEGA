@@ -298,6 +298,7 @@ extern struct sym *fpsym2;
 extern long frame0;
 extern int fregs;
 extern char ftitle[];
+extern char unused6[];	/* in front of ftitle in WEGA (endline) */
 extern int jlab;
 extern int lflag;
 extern int lineno;

@@ -51,9 +51,9 @@ int nmems;
 int nnums;
 int nsyms;	/* the symbols read so far */
 #ifdef SEG
-struct rv regvar[11];
+struct rv regvar[17];	/* host: 11 in WEGA; a floating register (16 to 23) indexes up to 16, over gnumcount and numtab of WEGA (issue #583) */
 #else
-struct rv regvar[12];	/* symbol, tag of the symbol or of the temporary, register, type, saved class */
+struct rv regvar[17];	/* host: 12 in WEGA, see above; symbol, tag of the symbol or of the temporary, register, type, saved class */
 #endif
 int gnumcount;	/* only written */
 int numtab[1001];	/* the number table, a word and a -1 per entry */

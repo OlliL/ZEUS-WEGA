@@ -122,7 +122,7 @@ char **cmdfile;
 char **cmdav;
 int16_t cmdac;
 int16_t incmd;
-char *cmdargv[2000];
+char *cmdargv[2001];	/* host: 2000 in WEGA; read_words stores cmdargv[2000] over the first word of cmdbuf (issue #580) */
 char cmdbuf[10000];
 char libname[30];
 char libpath[40];

@@ -38,7 +38,8 @@ endline(void)
 
 	if (lflag) {
 		n = strlen(ftitle);
-		if (*(cp = &ftitle[n - 1]) == '"')
+		/* host: an empty ftitle: WEGA reads ftitle[-1], the last byte of unused6 (issue #582) */
+		if (*(cp = n ? &ftitle[n - 1] : &unused6[15]) == '"')
 			cp--;
 		if (*cp-- == 'c' && *cp == '.')
 			printf("\t.line\t%d\t%s\t\n", lineno, ftitle);

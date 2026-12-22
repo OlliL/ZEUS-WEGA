@@ -1018,10 +1018,14 @@ test0:
 		for (;;) {
 			if (cp < acp)
 				break;
+			if (cp == acp)	/* host: WEGA reads acp[-1] here; '/' or not, load2 gets acp */
+				goto whole;
 			if (*--cp == 0x2f)
 				break;
 		}
-		load2(0L, ++cp);
+		++cp;
+whole:
+		load2(0L, cp);
 	} else {
 		lp = libp;
 		goto test1;

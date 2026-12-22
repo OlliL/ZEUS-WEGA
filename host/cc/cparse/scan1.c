@@ -546,7 +546,7 @@ int yylex(void)
 					/* convert in octal */
 					register char *cp;
 					for( cp = yytext+1; *cp; ++cp ){
-						lastcon <<= 3;
+						lastcon = (CONSZ)((uint32_t)lastcon << 3);	/* host: wraps as the Z8000 */
 						lastcon += *cp - '0';
 						}
 					goto hexlong;
@@ -555,7 +555,7 @@ int yylex(void)
 					/* convert in decimal */
 					register char *cp;
 					for( cp = yytext; *cp; ++cp ){
-						lastcon = lastcon * 10 + *cp - '0';
+						lastcon = (CONSZ)((uint32_t)lastcon * 10 + (uint32_t)(*cp - '0'));	/* host: wraps */
 						}
 					}
 

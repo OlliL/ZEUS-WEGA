@@ -50,7 +50,8 @@ test:
 /* segtab_alloc: allocate the segment table (0x0762..0x078c of /bin/sld) */
 void segtab_alloc(int16_t a)
 {
-	blktab = (struct p1seg **) calloc(a, sizeof (struct p1seg *));
+	/* host: a + 1 entries: get_block fills blktab[a] (n == maxblk passes its test), one word behind the block of WEGA (issue #579) */
+	blktab = (struct p1seg **) calloc(a + 1, sizeof (struct p1seg *));
 	if (!blktab)
 		error(2, "malloc unable to allocate enough memory");
 }

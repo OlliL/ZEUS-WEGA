@@ -31,7 +31,8 @@ int flow_graph(void)
 			q = delquad(q);
 	for (q = qhead; q != 0; q = q->next) {
 		if (q->op != QLABEL && q->op != QBLOCK && q->op != QEBLOCK && nb != 0) {
-			lab[blkno] = -1;
+			if (blkno < 512)	/* host: WEGA writes on behind lab in the frame; the test after the loop stops (issue #581) */
+				lab[blkno] = -1;
 			tabzalloc((int)sizeof(struct quad *), 4, 8);
 			blks[blkno] = last;
 			blkno++;
@@ -41,7 +42,8 @@ int flow_graph(void)
 		}
 		switch (q->op) {
 		case QLABEL:
-			lab[blkno] = q->a.w4;
+			if (blkno < 512)	/* host: as above */
+				lab[blkno] = q->a.w4;
 			tabzalloc((int)sizeof(struct quad *), 4, 8);
 			blks[blkno] = last;
 			blkno++;

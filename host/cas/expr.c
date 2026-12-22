@@ -124,13 +124,13 @@ exprval(NODE *np)
 			if (np->n_c2 == 0x1A)
 				v = np->n_b->n_val;
 			else
-				v = 0 - np->n_b->n_val;
+				v = (int32_t)(0u - (uint32_t)np->n_b->n_val);	/* host: wraps as the Z8000 */
 		} else {
 			v = symval(np->n_a->n_w);
 			if (np->n_c2 == 0x1A)
-				v += np->n_b->n_val;
+				v = (int32_t)((uint32_t)v + (uint32_t)np->n_b->n_val);	/* host: wraps as the Z8000 */
 			else
-				v -= np->n_b->n_val;
+				v = (int32_t)((uint32_t)v - (uint32_t)np->n_b->n_val);
 		}
 		nfreed += 2;
 		break;
@@ -391,7 +391,7 @@ opsub(NODE *l, NODE *r)
 	if (lt == 6)
 		error(2, "Invalid expression type for left side of subtraction\n");
 	if (rt == 3 && lt == 3) {
-		np = mknode1(3, l->n_val - r->n_val);
+		np = mknode1(3, (int32_t)((uint32_t)l->n_val - (uint32_t)r->n_val));	/* host: wraps */
 		nfreed += 2;
 		return (np);
 	}

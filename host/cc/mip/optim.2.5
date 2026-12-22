@@ -317,11 +317,11 @@ int conval(NODE *p, int o, NODE *q)
 	case PLUS:
 #ifdef SEG
 		if( ISPTR(p->in.type) ){
-			p->tn.lval = ((val & 0x7f00ffffL) + p->tn.lval) & 0x7f00ffffL;
+			p->tn.lval = (CONSZ)((uint32_t)(val & 0x7f00ffffL) + (uint32_t)p->tn.lval) & 0x7f00ffffL;
 			break;
 			}
 #endif
-		p->tn.lval += val;
+		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval + (uint32_t)val);	/* host: wraps as the Z8000 */
 		if( nncon(p) ){
 			p->in.type = q->in.type;
 			p->tn.rval = q->tn.rval;
@@ -334,20 +334,20 @@ int conval(NODE *p, int o, NODE *q)
 #ifdef SEG
 # ifdef PASS3
 		if( ISPTR(p->in.type) ){	/* the difference of pointer constants: its offset */
-			p->tn.lval = (p->tn.lval - val) & 0xffL;
+			p->tn.lval = (CONSZ)(((uint32_t)p->tn.lval - (uint32_t)val) & 0xffL);
 			return( 1 );
 			}
-		p->tn.lval -= val;
+		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval - (uint32_t)val);
 # else
-		if( ISPTR(p->in.type) ) p->tn.lval = (p->tn.lval - val) & 0xffL;
-		else p->tn.lval -= val;
+		if( ISPTR(p->in.type) ) p->tn.lval = (CONSZ)(((uint32_t)p->tn.lval - (uint32_t)val) & 0xffL);
+		else p->tn.lval = (CONSZ)((uint32_t)p->tn.lval - (uint32_t)val);
 # endif
 #else
-		p->tn.lval -= val;
+		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval - (uint32_t)val);
 #endif
 		break;
 	case MUL:
-		p->tn.lval *= val;
+		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval * (uint32_t)val);
 		break;
 	case DIV:
 		if( val == 0 ) uerror( "division by 0" );
@@ -368,7 +368,7 @@ int conval(NODE *p, int o, NODE *q)
 		break;
 	case LS:
 		i = val;
-		p->tn.lval = p->tn.lval << i;
+		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval << i);	/* host: a negative value shifted as the Z8000 */
 		break;
 	case RS:
 		i = val;
@@ -376,7 +376,7 @@ int conval(NODE *p, int o, NODE *q)
 		break;
 
 	case UNARY MINUS:
-		p->tn.lval = - p->tn.lval;
+		p->tn.lval = (CONSZ)(0u - (uint32_t)p->tn.lval);	/* host: wraps as the Z8000 */
 		break;
 	case COMPL:
 		p->tn.lval = ~p->tn.lval;

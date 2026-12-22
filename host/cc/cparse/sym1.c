@@ -75,7 +75,7 @@ struct ref reftab[551];	/* the references of a function */
 int taglist[500];	/* the member lists */
 int commflag;	/* the declaration is a common (nidcl, commdec) */
 struct symtab *hashtab[HASHSZ];	/* the hash chains */
-char ntab[NTABSZ];	/* the names */
+char ntabmem[NTABPRE + NTABSZ];	/* the names (ntab, mfile1) */
 
 int falloc(struct symtab *p, int w, int new, NODE *pty)
 {

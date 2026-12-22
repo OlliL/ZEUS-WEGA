@@ -427,13 +427,14 @@ static int
 load1(const unsigned char *data, size_t len, int member, const char *file, const char *mname)
 {
 	struct obj *o = xmalloc(sizeof *o);
-	unsigned magic = be16(data), segt, syms, i, pos;
+	unsigned magic, segt, syms, i, pos;
 	const unsigned char *st;
 	int count = 0, saved = lastsym, k;
 
 	memset(o, 0, sizeof *o);
 	if (len < 24)
 		error(1, "premature EOF");
+	magic = be16(data);	/* host: after the test of the length (a file of one byte) */
 	if (magic != 0xE611 && magic != 0xE607) {
 		if (magic == ARMAG)
 			error(1, "old archive");

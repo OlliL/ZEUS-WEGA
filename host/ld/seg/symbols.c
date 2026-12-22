@@ -271,17 +271,17 @@ void map_sym(void)
 	case 2:
 	case 0x22:
 	text:
-		cursym.svalue = (int32_t)((uint32_t)(uint16_t)(p->ncode->segno << 8) << 16 | (uint16_t)(p->ctrel + p->ncoff + p->ncode->torig + (int16_t)cursym.svalue));
+		cursym.svalue = (int32_t)((uint32_t)(uint16_t)((unsigned)p->ncode->segno << 8) << 16 | (uint16_t)(p->ctrel + p->ncoff + p->ncode->torig + (int16_t)cursym.svalue));
 		cursym.sseg = p->ncode->segidx;
 		return;
 	case 3:
 	case 0x23:
-		cursym.svalue = (int32_t)((uint32_t)(uint16_t)(p->ndata->segno << 8) << 16 | (uint16_t)(p->cdrel + p->ndoff + p->ndata->dorig + (int16_t)cursym.svalue));
+		cursym.svalue = (int32_t)((uint32_t)(uint16_t)((unsigned)p->ndata->segno << 8) << 16 | (uint16_t)(p->cdrel + p->ndoff + p->ndata->dorig + (int16_t)cursym.svalue));
 		cursym.sseg = p->ndata->segidx;
 		return;
 	case 4:
 	case 0x24:
-		cursym.svalue = (int32_t)((uint32_t)(uint16_t)(p->nbss->segno << 8) << 16 | (uint16_t)(p->cbrel + p->nboff + p->nbss->borig + (int16_t)cursym.svalue));
+		cursym.svalue = (int32_t)((uint32_t)(uint16_t)((unsigned)p->nbss->segno << 8) << 16 | (uint16_t)(p->cbrel + p->nboff + p->nbss->borig + (int16_t)cursym.svalue));
 		cursym.sseg = p->nbss->segidx;
 		return;
 	case 0x1f:

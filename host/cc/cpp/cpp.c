@@ -207,7 +207,7 @@ int fins[MAXINC];
 int pflag;	/* don't put out lines "# 12 foo.c" */
 int trulvl;
 char _sobuf[BUFSZ];
-char *dirs[10];	/* -I and <> directories */
+char *dirs[11];	/* -I and <> directories; host: 10 in WEGA, eight -I fill dirs[10] with the 0 at the end (issue #578) */
 char *macforw;	/* pointer which must be exceeded to decrease nesting level */
 char *fnames[MAXINC];
 char *bufstack[MAXFRE], *instack[MAXFRE];

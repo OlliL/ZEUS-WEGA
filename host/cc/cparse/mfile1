@@ -155,7 +155,12 @@ extern FILE *sfile;	/* WEGA: the .S file (symbols for the debugger) */
 extern char *memtop, *memcur;	/* WEGA: the hunk of getmem */
 extern int curloc;	/* WEGA: the current location counter (locctr) */
 # define STP(x) ((struct symtab *)(intptr_t)(x))	/* WEGA: the rval of a NAME node points to its entry */
-extern char ntab[];	/* the names: locals from the bottom (ntabindx), globals from the top (ntab_globals) */
+/* host: room in front of the name table: a parameter declared extern (f(a) extern a;) takes its length off ntabindx,
+   and dclargs copies the name to ntab[ntabindx] < 0; WEGA writes it over instruct and asavbc in front of ntab, and
+   bfcode stops with "bad argument" right after it (issue #584) */
+# define NTABPRE 1024
+extern char ntabmem[];
+# define ntab (ntabmem + NTABPRE)	/* the names: locals from the bottom (ntabindx), globals from the top (ntab_globals) */
 extern int ntabindx, ntab_globals;
 extern struct symtab *hashtab[];
 extern struct symtab *curftn;
@@ -296,7 +301,7 @@ struct ref { long r_id; char r_flag; };
 GLOBAL struct symtab *curftn;
 GLOBAL int asavbc[100];
 GLOBAL int instruct;
-extern char ntab[6500];
+/* extern char ntab[6500]; (WEGA): host: ntab is defined above */
 GLOBAL int brklab;
 GLOBAL int stwart;
 GLOBAL int contlab;

@@ -475,6 +475,7 @@ void dclargs(void)
 		{ /* the name of a parameter goes to the locals of ntab */
 			char *dst, *src;
 
+			if( ntabindx < -NTABPRE ) cerror( "name table overflow - 2" );	/* host: beyond the room in front of ntab */
 			dst = &ntab[ntabindx];
 			src = &ntab[p->sname];
 			p->sname = ntabindx;
