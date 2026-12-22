@@ -232,7 +232,7 @@
   "mkhash": {
    "file": "rdr3.c",
    "status": "open",
-   "note": "open: ZEUS loads symtab again into r3 for fpsym1 only; `symtab0 = symtab = getmem()` gives r2 in every statement, symtab and symtab0 set one after the other r3 in every statement (r2 stays busy); the ZEUS cparse and codgen give the same code as ours",
+   "note": "open: ZEUS loads symtab again into r3 for fpsym1 only; `symtab0 = symtab = getmem()` gives r2 in every statement, symtab and symtab0 set one after the other r3 in every statement (r2 stays busy); the ZEUS cparse and codgen give the same code as ours. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
    "symptoms": [
     "S-REG-SCRATCH"
    ],
@@ -433,7 +433,7 @@
   "acon": {
    "file": "local3.c",
    "status": "open",
-   "note": "open: the second term of `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: negated, *(ascii + n), an if chain, repeated printf, comma, a block local c",
+   "note": "open: the second term of `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: negated, *(ascii + n), an if chain, repeated printf, comma, a block local c. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
    "symptoms": [
     "S-REG-SCRATCH"
    ],
@@ -976,7 +976,7 @@
   "argsize": {
    "file": "comm3.c",
    "status": "open",
-   "note": "open: `ld 4(r15),r2; ld r3,r2; ld 2(r15),r2; ld r2,r3` for the value; with one local t the frame is right (8) and the store to 4(r15) and the copy are missing, with two (t = u = ...) the frame has a word too many; other types, block locals, comma, separate statements change nothing. ZEUS 3.21: a NAME of a union is passed by its size too",
+   "note": "open: `ld 4(r15),r2; ld r3,r2; ld 2(r15),r2; ld r2,r3` for the value; with one local t the frame is right (8) and the store to 4(r15) and the copy are missing, with two (t = u = ...) the frame has a word too many; other types, block locals, comma, separate statements change nothing. ZEUS 3.21: a NAME of a union is passed by its size too. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-REG-SCRATCH"
@@ -1600,7 +1600,7 @@
    "orig": "0x5a90",
    "size_orig": 388,
    "status": "open",
-   "note": "open: the dispatch of the switch (`add r4,r4; neg r4; jp @r2`) stands behind the float arm in the original, behind `jr ne` here. By popt's loop inversion the switch head stood early and a `jp` to it in front of `def:`; about 60 arrangements tried (cases inline or outside, repeated ends, stop inside the switch): none",
+   "note": "open: the dispatch of the switch (`add r4,r4; neg r4; jp @r2`) stands behind the float arm in the original, behind `jr ne` here. By popt's loop inversion the switch head stood early and a `jp` to it in front of `def:`; about 60 arrangements tried (cases inline or outside, repeated ends, stop inside the switch): none. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
    "symptoms": [
     "S-POPT-MOVE"
    ]

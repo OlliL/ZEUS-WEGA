@@ -13,6 +13,8 @@ ORIG = 'lib/scodgen'
 PROG = 'scodgen'
 CANDIDATES = {'wega': 'src/common/cmd/cc/codgen/build/seg/scodgen', 'host': 'host/cc/codgen/scodgen'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 210)
+VERSION = '3.21'
 PREP_FILES = ['bin/scc', 'lib/cpp', 'lib/scparse', 'usr/include']
 EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: output contains _abs\n'}
 

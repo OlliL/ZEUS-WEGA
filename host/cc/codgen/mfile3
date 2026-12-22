@@ -12,8 +12,7 @@
 #include <stdint.h>
 #include <unistd.h>
 #define PASS3		/* codgen: what common.2.5 (and the other units) have for codgen only */
-#define NONAME	0
-#define NCUNUSED	9	/* the size of cunused (common.2.5): 18 bytes of zeros in the data of /lib/codgen */
+#define NONAME	0		/* the rval of a constant without a name (as cparse, mfile1) */
 #include "../z8000/macdefs"
 #include "../z8000/mac2defs"
 #include "../mip/manifest"
@@ -87,7 +86,7 @@
 #define NOMATCH	0x1000
 #define MDONE	0x1001
 
-/* the operator classes of the table (op 0x1000 + 2k, ASG: + 1; the order of ocnames and opclass of match3.c) */
+/* the operator classes of the table (op 0x1000 + 2k, ASG: + 1; the order of opclass of match3.c) */
 #define OPSIMP	0x1000
 #define OPCOMM	0x1002
 #define OPMUL	0x1004
@@ -155,10 +154,10 @@
 
 /* the words a temporary for the result of p needs (macros in the original: expanded twice in allo); a parameter
    temporary of a float takes a double */
-#define STRWORDS(p)	((unsigned)(SZCHAR * p->stn.stsize + (SZINT - 1)) / SZINT)
+#define STRWORDS(p)	((unsigned)(SZCHAR * p->stn.stsize + (SZINT - 1)) / SZINT)	/* PARMWORDS; TEMPWORDS divides with sign (ZEUS 3.21) */
 #define ISSTOP(p)	(p->in.op == STCALL || p->in.op == STARG || p->in.op == UNARY STCALL || p->in.op == STASG)
 #define TEMPWORDS(p, nfield) \
-	(ISSTOP(p) ? STRWORDS(p) : (p->in.type == LONG || p->in.type == ULONG) ? SZLONG / SZINT : \
+	(ISSTOP(p) ? (SZCHAR * p->stn.stsize + (SZINT - 1)) / SZINT : (p->in.type == LONG || p->in.type == ULONG) ? SZLONG / SZINT : \
 	 ISPTR(p->in.type) ? SZPOINT / SZINT : p->in.type == DOUBLE ? SZDOUBLE / SZINT : p->in.type == FLOAT ? SZFLOAT / SZINT : (nfield))
 #define PARMWORDS(p, nfield) \
 	(ISSTOP(p) ? STRWORDS(p) : (p->in.type == LONG || p->in.type == ULONG) ? SZLONG / SZINT : \
@@ -222,8 +221,7 @@ extern struct sym *fpsym1, *fpsym2;	/* the pseudo symbols ~L1 and ~L2 of the fra
 #define RSD3J	0x4000	/* OLD_D3J: given back to a parameter after a jump (d3jmark) */
 #define RSD3H	0x2000	/* OLD_D3H: given out inside a condition */
 #define RSASG	0x0400	/* OLD_D2FA: named by the assignment of a computed value */
-/* struct tmpent: flags */
-#define TMPINREG	0x8000	/* the temporary is in a register */
+/* struct tmpent: inreg (bit 15 of the word +4) */
 /* getreg: flag */
 #define RJAM	0x1000	/* if no register is free, take one from the used list (regjam) */
 
@@ -266,7 +264,7 @@ struct tmpent {
 	int	off;		/* +0: frame offset of the temporary, negative: end of the table */
 	char	done;		/* +2: not zero: the temporary is still needed */
 	char	cls;		/* +3: class of the register */
-	int flags;		/* +4: TMPINREG */
+	unsigned inreg:1;	/* +4, bit 15: the temporary is in a register */
 	int	reg;		/* +6: the register */
 };
 struct arg { int reg; NODE *node; };
@@ -277,7 +275,6 @@ long rd32(FILE *f);
 
 struct parment { struct sym *sym; int reg; };	/* parmtab (bss3.c) */
 struct tagent { int tag; struct sym *sym; };	/* tagtab (bss3.c) */
-struct rssave { struct rs *list; int mark; };	/* rsstk (bss3.c) */
 
 /* what more than one module uses (as src/common/cmd/cc/codgen/mfile3) */
 extern int argreg;
@@ -298,12 +295,6 @@ extern struct sym *fpsym2;
 extern long frame0;
 extern int fregs;
 extern char ftitle[];
-extern char unused6[];	/* in front of ftitle in WEGA (endline) */
-extern int jlab;
-extern int lflag;
-extern int lineno;
-extern long maxoff;
-extern int maxreg;
 extern long maxtemp;
 extern int minreg;
 extern int negrel[];
@@ -342,3 +333,62 @@ extern struct sym *symtab;
 extern struct sym *symtab0;
 extern int rtyflg;
 extern long tmpoff;
+/* ZEUS 3.21, -F (Fortran ENTRY): an entry of a function: its label, the first and the last of its parameters in parmtab */
+struct fent { int lab, a, b; };
+extern int fflag, nftab, fi;
+extern char funcname[];
+extern struct fent ftab[];
+extern int lineno;
+extern int nlabsave;
+extern int regtop;
+extern int regmask;
+extern int maxreg;
+extern char ibuf[];
+extern char sbuf[];
+extern char dbuf[];
+extern int nrecur;
+extern int lflag;
+extern int regD;
+extern long maxoff;
+extern int regE;
+extern int regF;
+extern int regG;
+extern int regA;
+extern int regB;
+extern int regC;
+extern int nparm;
+extern NODE *deltrees[];
+extern int deli;
+extern int callflag;
+extern struct tagent tagtab[];
+extern int numtab[];
+extern int nmembytes;
+extern int nnumbytes;
+extern long nsymbytes;
+extern long nasciibytes;
+extern int nsyms;
+extern int nmems;
+extern int nnums;
+extern int gnumbytes;
+extern long gsymbytes;
+extern long gasciibytes;
+extern long symbase;
+extern int gnumcount;
+extern int nglob;
+extern int jlab;
+extern int cbflag;
+extern int upperlval;
+extern int argfreg;
+extern int ordflag;
+extern struct arg argl[];
+extern int nargs;
+extern struct optab *rwdefault;
+extern struct optab *opptr[];
+extern struct rs pool[];
+extern int rsdepth;
+extern int rsflag2;
+extern int rsflag1;
+extern int mcountlab;
+extern int structlab;
+extern long structsz;
+extern struct tmpent tmptab[];

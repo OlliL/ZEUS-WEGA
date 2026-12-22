@@ -29,6 +29,7 @@
 # define STRUCT 35
 # define RETURN 36
 # define GOTO 37
+# define IBRANCH 38	/* ZEUS 3.21: codgen, a jump to an address (the code of IF, which no tree has) */
 # define IF 38
 # define ELSE 39
 # define SWITCH 40

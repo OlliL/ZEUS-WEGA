@@ -416,7 +416,31 @@
   "delay": {
    "file": "reader3.c",
    "orig": "0x087e",
-   "size_orig": 626,
+   "size_orig": 272,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "delay1": {
+   "file": "reader3.c",
+   "orig": "0x098e",
+   "size_orig": 136,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "delstrip": {
+   "file": "reader3.c",
+   "orig": "0x0a16",
+   "size_orig": 54,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "delay2": {
+   "file": "reader3.c",
+   "orig": "0x0a4c",
+   "size_orig": 164,
    "status": "open",
    "note": "",
    "symptoms": []
@@ -618,7 +642,7 @@
    "orig": "0x240e",
    "size_orig": 64,
    "status": "open",
-   "note": "open: ZEUS loads symtab again into r3 for fpsym1 only; `symtab0 = symtab = getmem()` gives r2 in every statement, symtab and symtab0 set one after the other r3 in every statement (r2 stays busy); the ZEUS cparse and codgen give the same code as ours",
+   "note": "open: ZEUS loads symtab again into r3 for fpsym1 only; `symtab0 = symtab = getmem()` gives r2 in every statement, symtab and symtab0 set one after the other r3 in every statement (r2 stays busy); the ZEUS cparse and codgen give the same code as ours. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -682,7 +706,63 @@
   "efcode": {
    "file": "local3.c",
    "orig": "0x28d8",
-   "size_orig": 1290,
+   "size_orig": 146,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "epilog": {
+   "file": "local3.c",
+   "orig": "0x296a",
+   "size_orig": 82,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "regrestore": {
+   "file": "local3.c",
+   "orig": "0x29bc",
+   "size_orig": 136,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "fpinc": {
+   "file": "local3.c",
+   "orig": "0x2a44",
+   "size_orig": 40,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "prolog": {
+   "file": "local3.c",
+   "orig": "0x2a6c",
+   "size_orig": 206,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "fpdec": {
+   "file": "local3.c",
+   "orig": "0x2b3a",
+   "size_orig": 40,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "regsave": {
+   "file": "local3.c",
+   "orig": "0x2b62",
+   "size_orig": 138,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "regargs": {
+   "file": "local3.c",
+   "orig": "0x2bec",
+   "size_orig": 502,
    "status": "open",
    "note": "",
    "symptoms": []
@@ -812,7 +892,7 @@
    "orig": "0x45ae",
    "size_orig": 434,
    "status": "open",
-   "note": "open: the second term of `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: negated, *(ascii + n), an if chain, repeated printf, comma, a block local c",
+   "note": "open: the second term of `(c = ascii[...]) == ascii[fpsym1->nameoff] || ascii[fpsym2->nameoff] == c` loads fpsym2 into r3/r4 in ZEUS, r4/r6 here (r3 still known as fpsym1); tried without change: negated, *(ascii + n), an if chain, repeated printf, comma, a block local c. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
    "symptoms": [
     "S-REG-SCRATCH"
    ]
@@ -940,7 +1020,15 @@
   "mkoreg": {
    "file": "order3.c",
    "orig": "0x551a",
-   "size_orig": 516,
+   "size_orig": 298,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "orderadd": {
+   "file": "order3.c",
+   "orig": "0x5644",
+   "size_orig": 218,
    "status": "open",
    "note": "",
    "symptoms": []
@@ -980,7 +1068,15 @@
   "setasg": {
    "file": "order3.c",
    "orig": "0x5a0e",
-   "size_orig": 240,
+   "size_orig": 168,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "lmuldiv": {
+   "file": "order3.c",
+   "orig": "0x5ab6",
+   "size_orig": 72,
    "status": "open",
    "note": "",
    "symptoms": []
@@ -1012,7 +1108,49 @@
   "genargs": {
    "file": "order3.c",
    "orig": "0x5d6a",
-   "size_orig": 1246,
+   "size_orig": 84,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "argscan": {
+   "file": "order3.c",
+   "orig": "0x5dbe",
+   "size_orig": 388,
+   "status": "open",
+   "note": "open: the dispatch of the switch (`add r4,r4; neg r4; jp @r2`) stands behind the float arm in the original, behind `jr ne` here. By popt's loop inversion the switch head stood early and a `jp` to it in front of `def:`; about 60 arrangements tried (cases inline or outside, repeated ends, stop inside the switch): none. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
+   "symptoms": [
+    "S-POPT-MOVE"
+   ]
+  },
+  "argsort": {
+   "file": "order3.c",
+   "orig": "0x5f42",
+   "size_orig": 120,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "fixstarg": {
+   "file": "order3.c",
+   "orig": "0x5fba",
+   "size_orig": 94,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "argstrip": {
+   "file": "order3.c",
+   "orig": "0x6018",
+   "size_orig": 178,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "argplace": {
+   "file": "order3.c",
+   "orig": "0x60ca",
+   "size_orig": 382,
    "status": "open",
    "note": "",
    "symptoms": []
@@ -1374,7 +1512,7 @@
    "orig": "0x87b0",
    "size_orig": 106,
    "status": "open",
-   "note": "open: `ld 4(r15),r2; ld r3,r2; ld 2(r15),r2; ld r2,r3` for the value; with one local t the frame is right (8) and the store to 4(r15) and the copy are missing, with two (t = u = ...) the frame has a word too many; other types, block locals, comma, separate statements change nothing. ZEUS 3.21: a NAME of a union is passed by its size too",
+   "note": "open: `ld 4(r15),r2; ld r3,r2; ld 2(r15),r2; ld r2,r3` for the value; with one local t the frame is right (8) and the store to 4(r15) and the copy are missing, with two (t = u = ...) the frame has a word too many; other types, block locals, comma, separate statements change nothing. ZEUS 3.21: a NAME of a union is passed by its size too. Compiled by ZEUS's own chain (/bin/cc of ZEUS_ROOT) the difference is the same: a source form, not the compiler",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-REG-SCRATCH"
@@ -1591,7 +1729,63 @@
   "rfind": {
    "file": "regs3.c",
    "orig": "0x969c",
-   "size_orig": 490,
+   "size_orig": 48,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "rnassign": {
+   "file": "regs3.c",
+   "orig": "0x96cc",
+   "size_orig": 172,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "rnnullp": {
+   "file": "regs3.c",
+   "orig": "0x9778",
+   "size_orig": 74,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "rnnullcall": {
+   "file": "regs3.c",
+   "orig": "0x97c2",
+   "size_orig": 38,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "rnnullall": {
+   "file": "regs3.c",
+   "orig": "0x97e8",
+   "size_orig": 42,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "rnnulll": {
+   "file": "regs3.c",
+   "orig": "0x9812",
+   "size_orig": 34,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "rnnullw": {
+   "file": "regs3.c",
+   "orig": "0x9834",
+   "size_orig": 12,
+   "status": "open",
+   "note": "",
+   "symptoms": []
+  },
+  "rnnull": {
+   "file": "regs3.c",
+   "orig": "0x9840",
+   "size_orig": 70,
    "status": "open",
    "note": "",
    "symptoms": []
@@ -1695,9 +1889,17 @@
   "gswitch": {
    "file": "lcl3.c",
    "orig": "0xa8c0",
-   "size_orig": 1046,
+   "size_orig": 978,
    "status": "open",
    "note": "as codgen; ra is declared and used by the nonsegmented version only",
+   "symptoms": []
+  },
+  "chk": {
+   "file": "lcl3.c",
+   "orig": "0xac92",
+   "size_orig": 68,
+   "status": "open",
+   "note": "",
    "symptoms": []
   },
   "clocal": {

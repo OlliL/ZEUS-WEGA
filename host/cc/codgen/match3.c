@@ -6,39 +6,11 @@
 extern int opclass[];
 extern struct optab *opptr[];
 extern struct optab *rwdefault;
-static char sccsid[] __attribute__((unused)) = "@[$]match3.c\t2.4  08/24/83 13:18:24 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)match3.c\t1.2  8/28/84 - Zilog Inc";
 int opclass[] = {
 	SIMPFLG, SIMPFLG|ASGFLG, COMMFLG, COMMFLG|ASGFLG, MULFLG, MULFLG|ASGFLG, DIVFLG, DIVFLG|ASGFLG,
 	UTYPE, TYFLG, LTYPE, TYFLG, 0, ASGOPFLG|ASGFLG, LOGFLG, TYFLG,
 	LTYFLG, LTYFLG|ASGFLG, SHFFLG, SHFFLG|ASGFLG, BITFLG, BITFLG|ASGFLG, FLOFLG, FLOFLG|ASGFLG, SPFLG, TYFLG,
-};
-char *ocnames[] = {
-	"OPSIMP",
-	"ASG OPSIMP",
-	"OPCOMM",
-	"ASG OPCOMM",
-	"OPMUL",
-	"ASG OPMUL",
-	"OPDIV",
-	"ASG OPDIV",
-	"OPUNARY",
-	"ASG OPUNARY",
-	"OPLEAF",
-	"ASG OPLEAF",
-	"OPANY",
-	"ASG OPANY",
-	"OPLOG",
-	"ASG OPLOG",
-	"OPLONG",
-	"ASG OPLONG",
-	"OPSHFT",
-	"ASG OPSHFT",
-	"OPBIT",
-	"ASG OPBIT",
-	"OPFLOAT",
-	"ASG OPFLOAT",
-	"OPLTYPE",
-	"ASG OPLTYPE",
 };
 
 
@@ -175,121 +147,90 @@ match(NODE *p, int cookie)
 {
 	register struct optab *q;
 	register NODE *r, *l;
+	register int t;
 	NODE *lt;
-	int t;
 
 	rcount();
 	switch optype(p->in.op) {
-	case BITYPE:
-		if (p->in.left->in.op == NAME && optype(p->in.right->in.op) == LTYPE) {
-			if asgop(p->in.op)
-				goto asg;
-			fixname(p->in.left);
-		}
-		goto rgt;
-	elsq:
-		q = opptr[p->in.op];
-		goto top;
-	fxl:
-		fixname(p->in.left);
-	cont:
-		if (cookie != FORREW)
-			goto elsq;
-		q = rwdefault;
-		goto top;
 	case LTYPE:
 		if (p->in.op != NAME)
-			goto cont;
+			break;
 		fixname(p);
-		goto cont;
+		break;
 	case UTYPE:
 		if (p->in.left->in.op == NAME)
-			goto fxl;
-		if (p->in.left->in.op == SCONV && p->in.left->in.left->in.op == NAME)
+			fixname(p->in.left);
+		else if (p->in.left->in.op == SCONV && p->in.left->in.left->in.op == NAME)
 			fixname(p->in.left->in.left);
-		goto cont;
-	asg:		/* an assignment: the target must stay in memory */
-		lt = p->in.left;	/* t in the original */
+		break;
+	case BITYPE:
+		if (p->in.left->in.op == NAME && optype(p->in.right->in.op) == LTYPE) {
+			if (!asgop(p->in.op))
+				fixname(p->in.left);
+			else {
+		lt = p->in.left;
 		symuse(lt->in.sname);
 		oregfix(lt);
-	rgt:
+			}
+		}
 		if (p->in.right->in.op == NAME) {
 			if ((p->in.type == LONG || p->in.type == ULONG) && ((dope[p->in.op] & MULFLG) || (dope[p->in.op] & DIVFLG))) {
-				register int rv;
-
-				rv = p->in.right->tn.rval;
+				t = p->in.right->tn.rval;
 				/* mult and div use r4..r7: a right operand in r6 (or r4 for div) goes to memory */
-				if (rv == R6 || ((dope[p->in.op] & DIVFLG) && rv == R4)) {
+				if (t == R6 || ((dope[p->in.op] & DIVFLG) && t == R4)) {
 					oregfix(p->in.right);
-					goto cont;
+					break;
 				}
 			}
 			if (optype(p->in.left->in.op) == LTYPE || p->in.left->in.op == FLD)
 				fixname(p->in.right);
 		}
-		goto cont;
+		break;
 	}
-	goto cont;
-aa:
-	if (q->op == p->in.op)
-		goto cand;
-	goto next;
-zz:
-	if (p->in.op == NAME)
-		goto cand;
-	if (p->in.op == ICON)
-		goto cand;
-	if (p->in.op == OREG)
-		goto cand;
-	if (shltype(p->in.op, p))
-		goto cand;
-next:
-	++q;
-top:
-	if (q->op == FREE)
-		goto nom;
-	if (q->op < OPSIMP)
-		goto aa;
-	{
-		register int opmtemp;
-
-		if ((opmtemp = opclass[q->op - OPSIMP]) & SPFLG)
-			goto zz;
-		if ((dope[p->in.op] & (opmtemp | ASGFLG)) == opmtemp) {
-cand:
+	if (cookie == FORREW)
+		q = rwdefault;
+	else
+		q = opptr[p->in.op];
+	for (; q->op != FREE; ++q) {
+		if (q->op < OPSIMP) {
+			if (q->op != p->in.op)
+				continue;
+		} else {
+			if ((t = opclass[q->op - OPSIMP]) & SPFLG) {
+				if (p->in.op != NAME && p->in.op != ICON && p->in.op != OREG && !shltype(p->in.op, p))
+					continue;
+			} else if ((dope[p->in.op] & (t | ASGFLG)) != t)
+				continue;
+		}
 		if (!(q->visit & cookie))
-			goto next;
+			continue;
 		l = r = getlr(p, 'L');
 		if (!tshape(r, q->lshape))
-			goto next;
+			continue;
 		if (!ttype(r->in.type, q->ltype))
-			goto next;
+			continue;
 		r = getlr(p, 'R');
 		if (!tshape(r, q->rshape))
-			goto next;
+			continue;
 		if (!ttype(r->in.type, q->rtype))
-			goto next;
+			continue;
 		if (q->ltype == TSAME || q->rtype == TSAME) {		/* both operands of the same type */
 			if (r->in.type != l->in.type)
-				goto next;
+				continue;
 		} else if (q->ltype == TFIT || q->rtype == TFIT) {	/* of the same size */
-			t = bsize(l->in.type);
-			if (bsize(r->in.type) != t)
-				goto next;
+			if (bsize(r->in.type) != bsize(l->in.type))
+				continue;
 		}
 		if ((p->in.type == FLOAT || p->in.type == DOUBLE) && q->ltype == TFIT && q->rtype == TFIT)
-			goto next;
+			continue;
 		if (q->needs & REWRITE)
 			return q->rewrite;
 		if (!allo(p, q))
-			goto next;
+			continue;
 		expand(p, cookie, q->cstring);
 		reclaim(p, q->rewrite, cookie);
 		return MDONE;
-		}
-		goto next;
 	}
-nom:
 	return NOMATCH;
 }
 

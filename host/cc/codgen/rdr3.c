@@ -20,7 +20,7 @@ extern int numtab[];
 extern int stflag;
 extern long symbase;
 extern struct tagent tagtab[];
-static char sccsid[] __attribute__((unused)) = "@[$]rdr3.c\t2.1  11/15/82 12:49:01 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)rdr3.c\t1.2  8/28/84 - Zilog Inc";
 /*
  * The symbol table file is written by cparse of the Z8000: big endian, 16 bit words, 32 bit longs, records of 22 bytes. It is read
  * field by field (the host struct sym has another size and byte order).

@@ -9,10 +9,13 @@ static char sccsid2[] __attribute__((unused)) = "@[$]common\t2.5  08/24/83 16:19
 # endif
 
 int nerrors = 0;  /* number of errors */
-int cunused[NCUNUSED] = { 0 };	/* zeros in the data, not referenced (cparse 16 bytes at 0x357e, codgen 18); meaning open */
+# ifdef NCUNUSED
+int cunused[NCUNUSED] = { 0 };	/* zeros in the data, not referenced (cparse 16 bytes at 0x357e); meaning open; not in codgen of ZEUS 3.21 */
+# endif
 
 NODE *lastfree;  /* pointer to last free node; (for allocator) */
 
+# ifndef PASS3
 	/* VARARGS1 */
 int syserr(char *s)
 { /* a system call failed: die */
@@ -20,6 +23,7 @@ int syserr(char *s)
 	perror( s );
 	dexit( 64 );
 	}
+# endif
 void uerror(char *s, ...)
 {
 	va_list ap;
@@ -245,6 +249,9 @@ struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
 	{ RETURN, "RETURN", BITYPE|ASGFLG|ASGOPFLG },
 	{ CAST, "CAST", BITYPE|ASGFLG|ASGOPFLG },
 	{ GOTO, "GOTO", UTYPE },
+# ifdef PASS3
+	{ IBRANCH, "IBRANCH", UTYPE },	/* ZEUS 3.21 */
+# endif
 	{ STASG, "STASG", BITYPE|ASGFLG },
 	{ STARG, "STARG", UTYPE },
 	{ STCALL, "STCALL", BITYPE|CALLFLG },
@@ -315,8 +322,9 @@ int szty(TWORD t)
 	case ENUMTY:
 	case UNSIGNED:
 		return( 1 );
+	default:
+		if( ISPTR(t) ) return( SZPOINT/SZINT );
 		}
-	if( ISPTR(t) ) return( SZPOINT/SZINT );
 	return( 1 );
 	}
 
@@ -328,10 +336,9 @@ argsize(NODE *p)
 
 	if (p->in.op == STARG)
 		return (unsigned)p->stn.stsize >> 1;
-	if (p->in.op == NAME && p->in.type == STRTY)
+	if (p->in.op == NAME && (p->in.type == STRTY || p->in.type == UNIONTY))
 		return p->in.sname->ssize / SZINT;
-	t = u = szty(p->in.type == FLOAT ? DOUBLE : p->in.type);
-	return t;
+	return t = u = szty(p->in.type == FLOAT ? DOUBLE : p->in.type);
 }
 # else
 int argsize(NODE *p)
@@ -362,8 +369,9 @@ int tbytes(TWORD t)
 	case SHORT:
 	case USHORT:
 		return( SZSHORT/SZCHAR );
+	default:
+		if( ISPTR(t) ) return( SZPOINT/SZCHAR );
 		}
-	if( ISPTR(t) ) return( SZPOINT/SZCHAR );
 	return( SZINT/SZCHAR );
 	}
 
@@ -385,6 +393,9 @@ int memfirst = 1;	/* getmem has not been called yet */
 
 void dexit(int v)
 {
+# ifdef PASS3
+	v = 3;	/* ZEUS 3.21: codgen has no parameter here, the exit status is always 3 */
+# endif
 	fflush( stdout );
 	exit( v );
 	}
@@ -523,7 +534,7 @@ char *getmem(int n)
 		if( n > 2000 ) incr = n;
 		else incr = 2000;
 		/* the original moves the break; the host takes a new hunk (nobody calls getmem) */
-		if( (memcur = malloc( incr )) == 0 ) cerror( "Code generator: out of space\n" );
+		if( (memcur = malloc( incr )) == 0 ) cerror( "out of space\n" );
 		memtop = memcur + incr;
 		}
 	p = memcur;

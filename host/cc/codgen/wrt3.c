@@ -6,7 +6,7 @@
 extern int mcountlab;
 extern int structlab;
 extern long structsz;
-static char sccsid[] __attribute__((unused)) = "@[$]wrt3.c\t2.4  08/24/83 14:01:53 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)wrt3.c\t1.2  8/28/84 - Zilog Inc";
 
 
 /* the header of the assembler text */
@@ -14,34 +14,38 @@ void
 hdrout(void)
 {
 #ifdef SEG
-	printf("\t.seg\n\t.psec data\n\t.data\n\n");
-	printf("\n\tfp\t\t:= r15;\n");
+	printf("\t.seg\n\n");
 	printf("\tsp\t\t:= rr14;\n");
+	printf("\tfp\t\t:= r15;\n\n");
+	printf("\t.psec data\n");
 #else
-	printf("\n\tfp\t\t:= r15;\n");
 	printf("\tsp\t\t:= r15;\n");
+	printf("\tfp\t\t:= r15;\n\n");
 #endif
+	printf("\t.data\n\n");
 }
 
 void
 endrun(void)
 {
-	endline();
+	endline(0);
 }
 
 /* with -l: the line directive for a source file with the extension .c */
 void
-endline(void)
+endline(int f)
 {
 	register int n;
 	register char *cp;
 
+	static char nul[2];
+
 	if (lflag) {
 		n = strlen(ftitle);
-		/* host: an empty ftitle: WEGA reads ftitle[-1], the last byte of unused6 (issue #582) */
-		if (*(cp = n ? &ftitle[n - 1] : &unused6[15]) == '"')
+		/* host: an empty ftitle: the original reads ftitle[-1], a NUL behind the SCCS line (issue #582) */
+		if (*(cp = n ? &ftitle[n - 1] : &nul[1]) == '"')
 			cp--;
-		if (*cp-- == 'c' && *cp == '.')
+		if ((*cp-- == 'c' && *cp == '.') || f)
 			printf("\t.line\t%d\t%s\t\n", lineno, ftitle);
 	}
 }
@@ -139,8 +143,15 @@ parminit(NODE *p, int down, int *down1, int *down2)
 			s->sflags &= ~SFPMEM;
 			return;
 		}
-		if (nparmtab > 9)
-			cerror("rinit: formal paramter array overflow");
+		if (fflag) {
+			/* ZEUS 3.21, -F: the parameters of the current entry */
+			if (ftab[nftab - 1].a < 0)
+				ftab[nftab - 1].a = nparmtab;
+			if (ftab[nftab - 1].b < nparmtab)
+				ftab[nftab - 1].b = nparmtab;
+		}
+		if (nparmtab > 119)
+			cerror("rinit: formal parameter array overflow");
 		parmtab[nparmtab].reg = s->sbyte5;
 		parmtab[nparmtab].sym = s;
 		nparmtab++;
@@ -179,22 +190,39 @@ fbegin(struct sym *s)
 {
 	register int t;
 	register char *cp, *np;
-	endline();
+
+	endline(0);
 	cp = fname;
 	*cp++ = '_';
 	for (np = ascii + s->nameoff; (*cp++ = *np++); )
 		;
-	if (s->sclass == EXTDEF)
-		printf("/*~~%s:*/\n", ascii + s->nameoff);
+	if (!fflag || !nftab) {
+		if (s->sclass == EXTDEF)
+			printf("/*~~%s:*/\n", ascii + s->nameoff);
 #ifdef SEG
-	printf("\n\t.psec\n\t.code\n\n");
-#else
-	printf("\n\t.code\n\n");
+		printf("\t.psec\n");
 #endif
-	printf("\t%s:", fname);
+		printf("\t.code\n");
+	}
+	/* ZEUS 3.21, -F (Fortran): the further entries of a function share its entry label */
+	if (!fflag || !nftab)
+		entlab = getlab();
+	jlab = getlab();
+	if (fflag && *funcname) {
+		printf("\t%s::\n", funcname);
+		*funcname = '\0';
+	}
+	if (fflag && nftab) {
+		printf("\tjpr\tL%d\n", jlab);
+		printf("%s:", fname);
+	} else
+		printf("\t%s:", fname);
 	if (s->sclass == EXTDEF)
 		printf(":");
-	printf("\n\t{\n\n");
+	if (!fflag || !nftab)
+		printf("\n\t{\n\n");
+	else
+		printf("\n\n");
 	t = s->stype;
 	t = DECREF(t);
 	structret = t == STRTY || t == UNIONTY;
@@ -215,8 +243,15 @@ fbegin(struct sym *s)
 		printf("\tcall\tmcount\n\tinc\tsp,#2\n");
 #endif
 	}
-	entlab = getlab();
-	jlab = getlab();
+	if (fflag) {
+		/* the entry number in r0 (prolog chooses by it) */
+		ftab[nftab].lab = jlab;
+		printf("\tld\tr0,#%d\n", nftab++);
+		if (nftab >= 20)
+			cerror("out of space for fortran entries");
+		ftab[nftab].a = -1;
+		ftab[nftab].b = -1;
+	}
 	printf("\tjpr\tL%d\n", entlab);
 	printf("L%d:\n", jlab);
 }
