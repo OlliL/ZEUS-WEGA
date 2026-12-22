@@ -1606,6 +1606,18 @@ Consequence: not a cause of the length, nlist, swap, malloc differences.
   `extsb r6; ld r7,r6`, `if ((c = *str++) < '0' || c > '9')` keeps c in rl3, `_align` falls into the
   swap after the first branch, float tail jumps to the shared `len = r2` store).
 
+## The tool chain of WEGA 3.1 as an old version (vw, increment 205)
+
+Before ZEUS 3.21 takes `src/common/cmd/cc` and `src/common/lib/libc`, the shipped compiler and libc of WEGA 3.1 are versions of
+`old/` (`old/OLDCC.md`, "vw"): ccvw and sccvw run cpp, cparse, scparse, codgen, scodgen, popt, spopt, cas, ld, sld and libc.a,
+slibc.a of `/lib/vw` (gopt and crt0 of the system: ZEUS changes only the strings of gopt). `old/lib/libc` is the libc of WEGA 3.1
+(libc-v21.a, slibc-v14.a, byte-identical), the base of every libc-vN.a and slibc-vN.a; `old/head/wega31` the 19 headers ZEUS changes in
+content. `src/common` builds with ccvw, sccvw, casvw, ldvw, sldvw (OLDROOT/bin) and libc-v21, slibc-v14; `src/wega` and make shipped
+with the tools of the system; the other old versions take the parts of the system (one goes to vw when they change its output).
+make lib of `src` runs: old `make libc` (libc-v21, oldlibc, oldslibc), old `make vw`, common/lib (casvw), old `make librest` (oldlibPW
+and oldscreen take of common/lib). Measured 2026-12-22: the ten parts and the two libraries byte-identical with WEGA 3.1; checkall
+ALL OK with src/common on vw.
+
 ## oldlibc: libc versions and assembler sources of objects made by the old cc
 
 Objects that an older cc revision produced cannot be rebuilt from C with the shipped cc. For those

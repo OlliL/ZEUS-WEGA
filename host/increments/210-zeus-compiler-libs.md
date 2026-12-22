@@ -37,7 +37,8 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 1. [ ] The headers: the ZEUS headers in `src/common/head` (or `src/zeus/head` where WEGA keeps its own; 178's rules of placement).
 2. [ ] libc and slibc of ZEUS: the members by their SCCS lines against WEGA's; new members; the order of the archives.
 3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
-4. [ ] The other libraries; the new ones (libacu, libdm).
+4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
+   changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
 5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
    ZEUS); `src/wega` is always on the system's.
 

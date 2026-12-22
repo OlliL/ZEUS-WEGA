@@ -4,7 +4,8 @@ The driver and the passes of the C compiler in one tree, cut as the SCCS lines o
 cut, and as close to cc/pcc of System III (and Plexus) as byte identity allows (host/increments/155-compiler-tree.md).
 
 ```
-cc.c        the driver: cc (nonsegmented), scc (-DSCC); the drivers of the old compilers (OLD_V0 ... OLD_VL)
+cc.c        the driver: cc (nonsegmented), scc (-DSCC); the drivers of the old compilers (OLD_V0 ... OLD_VL, OLD_VW:
+            ccvw, sccvw, the shipped compiler of WEGA 3.1 as an old version, increment 205)
 Makefile    the driver
 mip/        the machine-independent units the passes share, one file per SCCS version, included by the wrappers:
             common.2.4 (gopt), common.2.5 (cparse, codgen), optim.2.5 (cparse, codgen), rdr.2.4 (gopt),

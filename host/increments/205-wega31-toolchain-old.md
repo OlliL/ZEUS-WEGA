@@ -2,7 +2,7 @@
 
 ## Status
 
-open (active). Created 2026-12-22 (owner): before ZEUS's compiler and libraries come into `src/` (210), today's compiler and libc
+done 2026-12-22 (step 5 moved to 210). Created 2026-12-22 (owner): before ZEUS's compiler and libraries come into `src/` (210), today's compiler and libc
 become versions of `old/`, as the other old compilers and libraries are.
 
 ## Goal
@@ -77,7 +77,7 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
    19 in content: curses.h, segio.h, sgtty.h, signal.h, ssignal.h, stdio.h (_NFILE 20 / 40), termio.h, sys/buf.h, conf.h, file.h,
    ioctl.h, mmu.h, param.h, proc.h, state.h, sysparm.h, systm.h, tty.h, user.h. They are in `old/head/wega31` (as WEGA 3.1); the libc of
    `old/lib/libc` is built with `-I` on it (printf.c: oldv7 in front).
-5. [ ] Other libraries (libm, libtermlib, libcurses, ...) as old versions where a program of WEGA needs the one of 3.1 (shown in 210).
+5. [-] (moved to 210, step 4) Other libraries (libm, libtermlib, libcurses, ...) as old versions where a program of WEGA needs the one of 3.1 (shown in 210).
 6. [ ] The Makefiles of `src/common` on vw (owner 2026-12-22): every use of the shipped tools (`CC = cc`, `SCC = scc`, `CAS = cas`,
    `LD = ld`, `sld`, the libc of `/lib` and of `src/common/lib/libc`) to ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the
    bytes of ZEUS 3.21 need them where ZEUS kept WEGA's build; 210 to 240 take a package to the system's compiler where ZEUS built it
@@ -93,8 +93,10 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
    (OLDROOT/lib/vw, bin/casvw, ldvw, sldvw: built once, as their Makefiles build them, by the old compilers with the parts of the
    system), common/lib, old `make librest` (oldlibPW and oldscreen take of common/lib). Open for 210:
    the host driver (hbin.sh ccvw) links the libc of `$WEGA_ROOT/lib` (the same bytes until 210 brings ZEUS's libc).
-7. [ ] `old/OLDCC.md` (the version vw, section 2: done with step 1), `old/cc/README.md`, `host/KNOWLEDGE.md`; the release and checkall as in
+7. [x] `old/OLDCC.md` (the version vw, section 2: done with step 1), `old/cc/README.md`, `host/KNOWLEDGE.md`; the release and checkall as in
    "Done when", once at the end (owner 2026-12-22).
+   Done 2026-12-22: OLDCC.md, OLDCC_LOG.md, old/cc/README.md, KNOWLEDGE.md ("The tool chain of WEGA 3.1 as an old version");
+   checkall ALL OK; the release (host tools) 1197 of 1197, 15 of 15.
 
 ## Decisions
 
@@ -122,3 +124,4 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
 - 2026-12-22: step 1 (vw).
 - 2026-12-22: step 2 (the old drivers on vw).
 - 2026-12-22: steps 3 and 4 (libc-v21, slibc-v14, old/head/wega31).
+- 2026-12-22: step 6 (src/common on vw), step 2 taken back, step 7; done.

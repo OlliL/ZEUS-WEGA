@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 205, before 210). Created 2026-12-22 (owner): the frame step of 210 as an increment of its own.
+open (active). Created 2026-12-22 (owner): the frame step of 210 as an increment of its own.
 
 ## Goal
 
