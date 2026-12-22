@@ -9,8 +9,8 @@ become versions of `old/`, as the other old compilers and libraries are.
 
 The shipped compiler of WEGA 3.1 is an old compiler like v0 ... vz: the version **vw** (drivers `ccvw`, `sccvw`, its passes in
 `/lib/vw`), built from `old/cc` without any switch; today's libc is an old libc (`libc-v21.a`, `slibc-v14.a`). Nothing of `old/` takes
-a part of the system any more (`/lib/cpp`, `/lib/gopt`, `/lib/cparse`, `/lib/codgen`, `/lib/popt`, `/bin/cas`, `/bin/ld`, `/bin/sld`, the
-crt0 files, `/lib/libc.a`, `/lib/slibc.a`, the headers): when `src/` becomes ZEUS 3.21, every old version builds what it builds today.
+a part of the system any more that ZEUS 3.21 changes: when `src/` becomes ZEUS 3.21, every old version builds what it builds today.
+A part goes to `old/` only when the one of ZEUS 3.21 is another program, not only other copyright strings (owner 2026-12-22).
 
 ## Done when
 
@@ -32,13 +32,18 @@ crt0 files, `/lib/libc.a`, `/lib/slibc.a`, the headers): when `src/` becomes ZEU
 - The drivers of the old versions (`old/cc/cc.c`) run the passes of the system where a version has none of its own: `/lib/cpp` and
   `/lib/gopt` (all), `/lib/cparse` (vq), `/lib/codgen` (vm, vz), `/lib/popt` (vm, vz, vq, vl), all three (the plain driver), `/bin/cas`
   (all but v0, v0p: `/lib/old/cas`), `/bin/ld`, `/bin/sld`, `/lib/crt0.o` ..., `/lib/libc.a`, `/lib/slibc.a`; cpp reads `/usr/include`.
+- What ZEUS 3.21 changes (`host/ZEUSPKG.md`, 2026-12-22): cpp, cparse, scparse, codgen, scodgen, popt, spopt, cc, scc (other code); cas
+  (as/ifile.c, main.c, parser.y, ofile.c, getops.c newer), ld (symbols.c 1.9), sld (copyname.c, ld.c, symbols.c newer); libc.a, slibc.a
+  (other); 81 headers other, 11 new. The same in ZEUS but for the strings: gopt; byte-identical: crt0.o, scrt0.o. So gopt and the crt0
+  files of the system stay those of the old versions.
 - `old/lib/oldlibc`: a libc-vN.a is the members of its time (NAME/0_n) and "the other members are those of ../libc", i.e. of the libc
   built from `src/common/lib/libc`.
 
 ## Steps
 
 1. [ ] vw: the version targets of `old/cc` (driver, cpp, cparse, gopt, codgen, popt; nonsegmented and segmented) without a switch, the
-   passes in `/lib/vw`; the cas of vw from `old/cas` without `OLD_CAS`; ld and sld of WEGA 3.1 (`old/sld`, ld) for vw. Measured: each
+   passes in `/lib/vw` (not gopt: ZEUS changes only its strings); the cas of vw from `old/cas` without `OLD_CAS`; ld and sld of WEGA
+   3.1 (`old/sld`, the ld of `src/common/cmd/ld` into `old/`) for vw: ZEUS's cas, ld and sld are newer revisions. Measured: each
    pass byte-identical with the shipped one; the programs of the shipped cc built with ccvw, sccvw.
 2. [ ] The other versions on vw: every path of the system in `old/cc/cc.c` (and `oldroot.sh`) to the part of vw; `make -C host oldroot`,
    `host/recon/oldcc.sh matrix check`; every file of `host/COVERAGE.md` built by an old compiler still exact.
@@ -53,6 +58,8 @@ crt0 files, `/lib/libc.a`, `/lib/slibc.a`, the headers): when `src/` becomes ZEU
 
 - 2026-12-22 (owner): the compiler that `old/` gives without any switch is the new old version; today's libc a new oldlibc version;
   other libraries when they are needed.
+- 2026-12-22 (owner): cas, ld and sld (and any other part) go to `old/` only when ZEUS 3.21 has another one than WEGA 3.1, not only
+  other copyright strings. Measured: cas, ld, sld are newer in ZEUS; gopt only strings; crt0.o, scrt0.o the same.
 - 2026-12-22: the name vw (WEGA 3.1), as the letters of the other versions (vm, vz, vq, vk, vl, vc).
 
 ## Log

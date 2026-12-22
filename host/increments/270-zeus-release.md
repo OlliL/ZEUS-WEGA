@@ -1,0 +1,34 @@
+# 270 ZEUS 3.21: the frame and the release v3.21
+
+## Status
+
+open (last of 3.21). Planned 2026-12-22 (increment 200).
+
+## Goal
+
+The release of ZEUS 3.21 as of WEGA 3.1 in 180: the install tree against a list, the tape images, the boot in MAME; WEGA built
+beside it; the tag `v3.21` (both systems under one version number, 178).
+
+## Done when
+
+- `make release` builds ZEUS 3.21 (the install tree against a list made from `tmp/zeus321_root`) and WEGA (its own list).
+- The tapes of ZEUS (SIMH `.tap`), the device nodes (`dev`: 65), the lists `.contents` (80), the data files, `.profile`,
+  `.login`, `.logout`, `usr/src` (5 files ZEUS ships as sources).
+- ZEUS boots in MAME (the S8000, Lua scripts in `host/mame/`) and installs from the tapes.
+- The changelog for `v3.21` complete; the tag; the release on GitHub with the artifacts.
+
+## Read first
+
+- `180-release.md` (how WEGA 3.1 was released); `200-zeus-321.md`.
+
+## Steps
+
+1. [ ] The list of ZEUS, the frame files, the tapes.
+2. [ ] MAME: the S8000, the boot and installation tests.
+3. [ ] The release, the tag.
+
+## Decisions
+
+## Log
+
+- 2026-12-22: planned.
