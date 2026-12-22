@@ -1811,7 +1811,7 @@ def main():
             if isinstance(ok, dict) and deps_ok(RUNROOT, ok.get('deps')):
                 res[c] = not msgs
                 if ok.get('known'):
-                    known[label] = ok['known']
+                    known[label, c] = ok['known']
                 continue
             indir = getin()
             if indir is None:
