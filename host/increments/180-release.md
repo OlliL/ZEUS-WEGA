@@ -2,7 +2,7 @@
 
 ## Status
 
-open (next; made in the new structure of 178, its first test). Merged 2026-12-20 from 180 (whole system), 190 (installation floppies) and 191 (start disk), owner.
+done 2026-12-22 (Linux; the run on macOS: issue #585; step 5, the native build in MAME, by the owner, not a must). Made in the new structure of 178, its first test. Merged 2026-12-20 from 180 (whole system), 190 (installation floppies) and 191 (start disk), owner.
 
 ## Goal
 
@@ -137,7 +137,7 @@ Today stage1 links the old compilers with `/lib/libc.a` of `tmp/wega31_root`.
 
 Each step ends with something that works; step 4 is the largest and stops none of the others.
 
-1. [ ] **The expected list and `make release` with the tools of today.**
+1. [x] **The expected list and `make release` with the tools of today.**
    - [x] `host/release/expected-wega31.csv`, in git, made once by a script from `tmp/wega31_root` without `/tmp`: path, type, mode, owner, group, links, device number, size, checksum. Owner,
      modes and devices are checked against `host/floppies/manifest.csv` (the CONTENTS of the original floppies). Done 2026-12-21: `host/release/mkexpected.py write`
      (no remark), `check TREE` compares an install tree (the root itself and the install tree of a checkall: 1197 of 1197).
@@ -178,7 +178,7 @@ Each step ends with something that works; step 4 is the largest and stops none o
      written by mount, not compared); 18 minutes in MAME. The dialogue from the log of a real installation
      (www.pofo.de/P8000/notes/install/install_WEGA_3.1.log): its fsck counts of / and /usr (278 files 5937 blocks 781 free, 1026 files 11277
      blocks 1201 free) are those of disk 1 of `mkdisk.py`.
-4. [ ] **Without `tmp/wega31_root`.**
+4. [x] **Without `tmp/wega31_root`.** (Linux; macOS: issue #585)
    - [x] The missing C99 tools (table above): yacc and lex (done), chkout (done 2026-12-22: `host/chkout`, the ctime of System III for $D$, the clock CHKOUT_TIME or the host's; hbin.sh: a wrapper with the time 605545021 and no TZ, as wbin.sh; corpus wega 19 of 19, host 18 of 18, also with the sanitizers; the release with it 1197 of 1197, 15 of 15), uimage and plz (done), lint1 (done 2026-12-22: `host/lint1`, System III's mip and lint.c ported; the .ln records and the header message buffer file -H written as on WEGA, the sizes of the Z8000; llib-lc.ln and llib-port.ln byte-identical, lint2 of WEGA reads its files as those of the original; corpus: the cases p1-* run lint1 alone, wega 97 of 98 (good-init: only outside of checkall), host 9 of 9 (issue #573: host_fixed null-pstk), also with the sanitizers; issues #572, #573; in the build by hrun); each with its corpus as the others (candidate `host`).
    - [x] (2026-12-22) `$(RUN)` on the host tools: `hrun` of hbin.sh (release.sh with RELEASE_HOSTTOOLS: RUN=hrun): /lib/cpp the host cpp
      (the PLZ/ASM sources of plz/asm the same output as the original's, with and without -DSHIPPED), /usr/lib/lint1 host/lint1,
@@ -224,8 +224,9 @@ Each step ends with something that works; step 4 is the largest and stops none o
      with those alone /bin/sld and /usr/bin/nroff differ (the shipped gopt and cas), so its second half makes them again with the
      old compilers (stage1, lib, stage2 and the passes in build/wega/boottree); then the release in a tree of its own: 1197 of 1197,
      15 of 15, 2 disks, 10 ZIPs.
-   - [ ] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.
-     Linux done (2026-12-22): tmp/ renamed for the run, release.sh 1197 of 1197, 15 of 15, no tmp/ made. macOS: the owner, later.
+   - [x] The proof that nothing else is read: a run where `tmp/` is not there, on Linux and on macOS.
+     Linux done (2026-12-22): tmp/ renamed for the run, release.sh 1197 of 1197, 15 of 15, no tmp/ made. macOS: issue #585 (what was checked
+     without a Mac: the volume, the scripts, clang, the sanitizers of macOS over every host corpus, issues #576 to #584, z8k-emu; what only a Mac shows).
 5. [ ] **The native build** in MAME from disk 2: `make OLDROOT=/z/oldroot PREFIX=/z/install all install` in `/z/src`, then the install tree out of the image (`wegafs.py extract`) and the
    same list. It also shows that the tools built here build the system again (the "self-hosted build" of the old 180). The owner runs it by hand (owner 2026-12-21: about 12
    hours in MAME without throttle; no script for it beyond the Lua script of the boot in `host/mame/`). Not a must for this increment.
@@ -436,3 +437,5 @@ Coupling software, firmware, `DO` and `DAY` stay binaries (decision of 2026-12-2
   `mkfloppies.convert` takes a format and reads `host/floppies/libdskrc` (`p8000udos`) through a temporary `$HOME/.libdskrc`.
 - 2026-12-20: the kernel of the start disk found: the sysgen kernel with the plain LIB2 (section Kernel).
 - 2026-12-20: 180, 190, 191 merged; the decisions of the owner about the release.
+- 2026-12-22: step 4 done on Linux; macOS hardened without a Mac (release.sh and the volume, clang without warnings, ASan and UBSan over every
+  corpus with a host candidate: issues #576 to #584), the run on macOS is issue #585; 180 closed.
