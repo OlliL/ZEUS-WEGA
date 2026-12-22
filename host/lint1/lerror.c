@@ -136,7 +136,6 @@ static int puthrec( HRECORD *r, FILE *fp )
 
 void tmpopen(void)
 {
-    extern FILE	*fopen( );
 
 
     /* host: the temporary directory of the host (TMPDIR, else /tmp), not the /usr/tmp of WEGA */
@@ -490,7 +489,6 @@ void bufhdr(int code, char *filename, int msgndx, intptr_t arg1, intptr_t arg2)
 
 void unbuffer(void)
 {
-    extern FILE		*fopen( );
 
     extern char		*outmsg[ ],
 			*outformat[ ];

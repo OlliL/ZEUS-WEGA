@@ -26,7 +26,7 @@
 # define FIELD 0100
 # define FLDSIZ 077
 # ifndef BUG1
-extern char *scnames();
+/* host: scnames: a prototype of proto.h */
 # endif
 
 /*	location counters */
@@ -208,40 +208,13 @@ extern int asavbc[], *psavbc;
 
 /*	declarations of various functions */
 
-extern NODE
-	*buildtree(),
-	*bdty(),
-	*mkty(),
-	*rstruct(),
-	*dclstruct(),
-	*getstr(),
-	*tymerge(),
-	*stref(),
-	*offcon(),
-	*bcon(),
-	*bpsize(),
-	*convert(),
-	*pconvert(),
-	*oconvert(),
-	*ptmatch(),
-	*tymatch(),
-	*makety(),
-	*block(),
-	*doszof(),
-	*talloc(),
-	*optim(),
-	*strargs(),
-	*clocal();
-
-OFFSZ	tsize(),
-	psize();
-
-TWORD	types();
+/* host: the declarations of these functions (extern NODE *buildtree() ..., OFFSZ tsize(), psize(), TWORD types()) are the
+   prototypes of proto.h */
 
 
-double atof();
+/* host: atof of <stdlib.h> */
 
-char *exname(), *exdcon();
+/* host: exname: a prototype of proto.h (exdcon is not defined) */
 
 # define checkst(x)
 

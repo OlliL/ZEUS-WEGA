@@ -190,6 +190,8 @@ int open_acc(int i);
 int devioctl(Z8K *c, int fd, unsigned cmd, Ad p);
 void backend_dup(int from, int to);
 const char *fdpath(int fd, char *buf, size_t n);
+ssize_t host_exe(pid_t pid, char *buf, size_t n);
+int host_mknod(const char *path, mode_t mode, dev_t dev);
 void host_stream_end(int fd);
 void host_check_case(const char *dir, const char *what);
 int owners_find(const struct stat *st, int *uid, int *gid);

@@ -3,7 +3,7 @@
 # ../HANDOFF_wega_disasm.md; the prototypes in proto.h). The tree of lex holds pointers in int (WEGA): intptr_t here.
 # The driver /usr/lib/lex/ncform (nrform) is read below $WEGA_ROOT. parser.y is made into y.tab.c by the yacc of
 # ../yacc with the skeleton of ../../src/common/cmd/yacc/yaccpar (the same y.tab.c as on WEGA); y.tab.c is compiled
-# without the warnings of that skeleton (K&R: yyparse without a type, the label yyerrlab, a case that falls through).
+# without the warnings of that skeleton (K&R: yyparse without a type, the label yyerrlab, a case that falls through; &yys[-1], clang).
 #
 #   make                 build ./lex
 #   test                 ../tools/corpus.sh --host lex
@@ -30,7 +30,7 @@ y.tab.c: parser.y $(YACCPAR)
 	rm -rf yroot
 
 y.tab.o: y.tab.c ldefs.c proto.h
-	$(HOSTCC) $(CFLAGS) -Wno-implicit-int -Wno-unused-label -Wno-implicit-fallthrough -I$(LIB) $(NOBOUNDS) -c y.tab.c
+	$(HOSTCC) $(CFLAGS) -Wno-implicit-int -Wno-unused-label -Wno-implicit-fallthrough -Wno-array-bounds -I$(LIB) $(NOBOUNDS) -c y.tab.c
 
 lmain.o: lmain.c once.c ldefs.c proto.h
 	$(HOSTCC) $(CFLAGS) -I$(LIB) -c lmain.c

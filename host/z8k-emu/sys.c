@@ -392,7 +392,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 			k = spec_put(hp, (i & S_IFMT) == S_IFBLK ? 'b' : 'c', (j >> 8) & 255, j & 255, i & 07777);
 			return k < 0 ? sc_err(c, -k) : sc_ok(c, 0);
 		}
-		return sc_res(c, mknod(hp, i, j));
+		return sc_res(c, host_mknod(hp, i, j));
 	case 15:	/* chmod */
 		p = a_ptr(&a); i = a_int(&a); gstr(c, p, gp, sizeof gp);
 		if (!(hp = layer_cow(hostpath(gp, hb, sizeof hb), hbw, sizeof hbw, LAYER_MOD)))

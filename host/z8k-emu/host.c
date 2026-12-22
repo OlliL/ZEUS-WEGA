@@ -1,5 +1,49 @@
 /* host.c - what differs between the hosts (Linux, macOS) (split from wega.c, increment 162 step 0a) */
 #include "wega.h"
+#ifdef __APPLE__
+#include <libproc.h>
+#include <mach-o/dyld.h>
+#endif
+
+/* mknod of the guest for what is not a directory or a device (those are made elsewhere): a fifo by mkfifo (macOS: mknod is
+ * for the super-user only, a fifo too), a plain file on macOS by open (mknod of S_IFREG is the super-user's there) */
+int host_mknod(const char *path, mode_t mode, dev_t dev)
+{
+	if ((mode & S_IFMT) == S_IFIFO) return mkfifo(path, mode & 07777);
+#ifdef __APPLE__
+	if ((mode & S_IFMT) == S_IFREG || (mode & S_IFMT) == 0) {
+		int fd = open(path, O_WRONLY | O_CREAT | O_EXCL, mode & 07777);
+		(void)dev;
+		if (fd < 0) return -1;
+		close(fd);
+		return 0;
+	}
+#endif
+	return mknod(path, mode, dev);
+}
+
+/* the path of the program of the host process pid (0: this one) into buf, its length (<= 0: unknown): /proc/PID/exe on Linux;
+ * macOS: proc_pidpath of libproc, for this process _NSGetExecutablePath (both made real: a link in the path is resolved, as the
+ * link of /proc is) */
+ssize_t host_exe(pid_t pid, char *buf, size_t n)
+{
+#ifdef __APPLE__
+	char p[PROC_PIDPATHINFO_MAXSIZE], r[PATH_MAX];
+	uint32_t l = sizeof p;
+	if (pid == 0 ? _NSGetExecutablePath(p, &l) != 0 : proc_pidpath(pid, p, sizeof p) <= 0) return -1;
+	if (!realpath(p, r) || strlen(r) >= n) return -1;
+	strcpy(buf, r);
+	return (ssize_t)strlen(buf);
+#else
+	char l[64];
+	ssize_t k;
+	if (pid == 0) snprintf(l, sizeof l, "/proc/self/exe");
+	else snprintf(l, sizeof l, "/proc/%ld/exe", (long)pid);
+	k = readlink(l, buf, n - 1);
+	if (k > 0) buf[k] = 0;
+	return k;
+#endif
+}
 
 /* the host path of an open file (NULL: unknown): F_GETPATH on macOS, /proc/self/fd elsewhere */
 const char *fdpath(int fd, char *buf, size_t n)

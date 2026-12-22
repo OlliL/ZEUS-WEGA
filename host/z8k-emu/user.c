@@ -246,7 +246,7 @@ int um_call(Z8K *c, unsigned n)
 		if ((i & S_IFMT) == S_IFBLK || (i & S_IFMT) == S_IFCHR) {	/* a device: a special file (dev.c) */
 			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, spec_put(hp, (i & S_IFMT) == S_IFBLK ? 'b' : 'c', (j >> 8) & 255, j & 255, i & 07777) < 0 ? -1 : 0);	/* errno: the open's */
 		} else
-			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, (i & S_IFMT) == S_IFDIR ? mkdir(hp, i & 07777) : mknod(hp, i, j));
+			k = UM_RETRY(dir, S_IWUSR | S_IXUSR, (i & S_IFMT) == S_IFDIR ? mkdir(hp, i & 07777) : host_mknod(hp, i, j));
 		if (k < 0) return sc_err(c, errno);
 		if (stat(hp, &st) == 0) um_setown(&st, um_euid, um_egid);
 		return sc_ok(c, 0);

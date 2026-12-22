@@ -3,7 +3,7 @@
 # messages.c, cgram.y), lerror.c, msgbuf.c, lint.c of ../../src/common/cmd/lint (port rules: ../HANDOFF_wega_disasm.md;
 # the prototypes in proto.h, lproto.h). cgram.y is made into cgram.c by the yacc of ../yacc with the skeleton of
 # ../../src/common/cmd/yacc/yaccpar; cgram.c is compiled without the warnings of that skeleton (K&R: yyparse without
-# a type, the label yyerrlab, a case that falls through). The .ln records and the header message buffer file (-H, read by
+# a type, the label yyerrlab, a case that falls through; &yys[-1], clang). The .ln records and the header message buffer file (-H, read by
 # lint2 of WEGA) are written as WEGA writes them (lint.c putlrec, lerror.c puthdrs, puthrec); the sizes of the types are
 # those of the Z8000.
 #
@@ -29,11 +29,11 @@ lint1: $(OBJS)
 
 cgram.c: mip/cgram.y $(YACCPAR)
 	rm -rf yroot ; mkdir -p yroot/usr/lib ; cp $(YACCPAR) yroot/usr/lib/yaccpar
-	WEGA_ROOT=`pwd`/yroot $(YACC) mip/cgram.y ; mv y.tab.c cgram.c
+	WEGA_ROOT=`pwd`/yroot $(YACC) mip/cgram.y && mv y.tab.c cgram.c
 	rm -rf yroot
 
 cgram.o: cgram.c $(H)
-	$(HOSTCC) $(CFLAGS) $(DEFS) -Wno-implicit-int -Wno-unused-label -Wno-implicit-fallthrough $(NOBOUNDS) -c cgram.c
+	$(HOSTCC) $(CFLAGS) $(DEFS) -Wno-implicit-int -Wno-unused-label -Wno-implicit-fallthrough -Wno-array-bounds $(NOBOUNDS) -c cgram.c
 
 trees.o: mip/trees.c $(H)
 	$(HOSTCC) $(CFLAGS) $(DEFS) -c mip/trees.c

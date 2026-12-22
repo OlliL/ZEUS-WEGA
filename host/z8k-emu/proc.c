@@ -183,17 +183,14 @@ pid_t hostpid(int g)
 	if (g == gpid(getpid())) return getpid();
 	for (int i = 0; i < NKIDS; i++) if (kids[i] && g == gpid(kids[i])) return kids[i];
 	if (g == gpid(getppid())) return getppid();
-	{	/* another emulator of this session: the host pids g + k*GPIDMAX (/proc: the same program, the same session) */
-		char self[512], exe[512], path[64];
-		ssize_t n = readlink("/proc/self/exe", self, sizeof self - 1);
+	{	/* another emulator of this session: the host pids g + k*GPIDMAX (host_exe: the same program, the same session) */
+		char self[PATH_MAX], exe[PATH_MAX];
+		ssize_t n = host_exe(0, self, sizeof self);
 		pid_t sid = getsid(0);
 		if (n > 0) {
-			self[n] = 0;
 			for (long h = g; h <= 4194304; h += GPIDMAX) {
 				ssize_t m;
-				snprintf(path, sizeof path, "/proc/%ld/exe", h);
-				if ((m = readlink(path, exe, sizeof exe - 1)) <= 0) continue;
-				exe[m] = 0;
+				if ((m = host_exe((pid_t)h, exe, sizeof exe)) <= 0) continue;
 				if (strcmp(exe, self) == 0 && getsid((pid_t)h) == sid) return (pid_t)h;
 			}
 		}

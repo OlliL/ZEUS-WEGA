@@ -29,7 +29,7 @@ void line_start(const char *argv0)
 {
 	ssize_t n;
 	if (!getcwd(startdir, sizeof startdir)) *startdir = 0;
-	if ((n = readlink("/proc/self/exe", emu, sizeof emu - 1)) > 0) emu[n] = 0;
+	if ((n = host_exe(0, emu, sizeof emu)) > 0) ;
 	else if (!strchr(argv0, '/') || !realpath(argv0, emu)) snprintf(emu, sizeof emu, "%s", argv0);
 }
 

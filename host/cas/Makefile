@@ -32,6 +32,12 @@ cas: $(OBJS)
 # parser.c is kept in the repository (mkparser.sh): no rule of make may overwrite it with bison
 %.c: %.y
 
+# the skeleton of yacc sets its stack pointers to &yys[-1] (the first push increments them): no bounds check of the sanitizers
+# there (clang's -fsanitize=undefined of macOS stops at it)
+NOBOUNDS = -fno-sanitize=bounds
+parser.o: parser.c cas.h
+	$(HOSTCC) $(CFLAGS) $(NOBOUNDS) -c -o $@ parser.c
+
 parser:
 	WEGA=$(abspath $(WEGA)) EMU=$(EMU) sh mkparser.sh
 

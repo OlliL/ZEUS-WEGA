@@ -1,5 +1,6 @@
 static char sccsid[] __attribute__((unused)) = "@[$]y1.c\t1.1  06/03/83 17:12:57 - 87wega3.2";
 # include "dextern"
+# include <stdint.h>	/* host: uintptr_t */
 
 	/* variables used locally */
 
@@ -173,7 +174,7 @@ void summary(void)
 		fprintf( foutput, "%d/%d grammar rules, %d/%d states\n", nprod, NPROD, nstate, NSTATES );
 		fprintf( foutput, "%d shift/reduce, %d reduce/reduce conflicts reported\n", zzsrconf, zzrrconf );
 		fprintf( foutput, "%d/%d working sets used\n", (int)(zzcwp-wsets),  WSETSIZE );
-		fprintf( foutput, "memory: states,etc. %d/%d, parser %d/%d\n", (int)(zzmemsz-mem0), MEMSIZE,
+		fprintf( foutput, "memory: states,etc. %d/%d, parser %d/%d\n", (int)(zzmemsz-mem0-mempad), MEMSIZE,	/* host: - mempad */
 			    (int)(memp-amem), ACTSIZE );
 		fprintf( foutput, "%d/%d distinct lookahead sets\n", nlset, LSETSIZE );
 		fprintf( foutput, "%d extra closures\n", zzclose - 2*nstate );
@@ -441,7 +442,7 @@ void putitem(int *ptr, struct looksets *lptr)
 	pstate[nstate+1] = ++j;
 	if( (int *)j > zzmemsz ){
 		zzmemsz = (int *)j;
-		if( zzmemsz >=  &mem0[MEMSIZE] ) error( "out of state space" );
+		if( zzmemsz - mempad >=  &mem0[MEMSIZE] ) error( "out of state space" );	/* host: - mempad */
 		}
 	}
 
@@ -528,6 +529,12 @@ void stagen(void)
 	/* someday, alloc should be used to allocate all this stuff... for now, we
 	 * accept that if pointers don't fit in integers, there is a problem... */
 
+	/* host: the items hold pointers, wider than an int here: mem goes up to the alignment of a struct item (on WEGA an
+	   int and a pointer are as wide, there is nothing to skip) */
+	{	int *m = (int *)(((uintptr_t)mem + __alignof__(struct item) - 1) & ~(uintptr_t)(__alignof__(struct item) - 1));
+		mempad = m - mem;	/* not counted below: the numbers of WEGA (its segmented yacc: an item is 4 ints there as here) */
+		mem = m;
+	}
 	pstate[0] = pstate[1] = (struct item *)mem;
 	aryfil( clset.lset, tbitset, 0 );
 	putitem( prdptr[0]+1, &clset );

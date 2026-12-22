@@ -26,5 +26,4 @@ extern char chkname[];
 extern char outname[];
 extern char *dir;
 
-struct ver *readchk();
-char *setnames();
+/* host: readchk, setnames: prototypes of proto.h */

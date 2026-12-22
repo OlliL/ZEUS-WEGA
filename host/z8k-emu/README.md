@@ -17,6 +17,10 @@ WEGA system. How it is built: `ARCHITECTURE.md`.
     make devtab          # devtab_gen.c anew from devtab.wega (checked in)
     make fpe             # fpe_gen.c anew from src/wega/uts/conf/fpe.s (checked in; needs python3)
 
+What differs between the hosts is in `host.c` (`host.h`): the path of an open file (`fdpath`: F_GETPATH on macOS), the program of a
+process (`host_exe`: /proc on Linux, proc_pidpath and _NSGetExecutablePath on macOS), mknod of a fifo or a plain file (`host_mknod`:
+mkfifo; macOS gives mknod to the super-user only), the end of a stream to a model, the warning for a case-insensitive volume.
+
 `make all` in `host` builds it as well.
 
 ## Prerequisites (not in git)

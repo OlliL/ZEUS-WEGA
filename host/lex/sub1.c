@@ -371,24 +371,41 @@ loop:
 error("Premature EOF");
 return(0);	/* host: error ends lex */
 }
+/* host: fin closed at its end may be read and closed again (the parser goes on after a syntax error): the stdio of WEGA
+   gives EOF for a getc of a closed FILE and does nothing for a second fclose; that of the host frees it twice (issue #577) */
+static int fin_closed;
+
+static int fgetc_w(FILE *f)
+{
+	return fin_closed ? EOF : getc(f);
+}
+
+static void fclose_w(FILE *f)
+{
+	if (!fin_closed)
+		fclose(f);
+	fin_closed = 1;
+}
+
 int gch(void)
 {
 	register int c;
 	prev = pres;
 	c = pres = peek;
-	peek = pushptr > pushc ? *--pushptr : getc(fin);
+	peek = pushptr > pushc ? *--pushptr : fgetc_w(fin);
 	if(peek == EOF && sargc > 1){
-		fclose(fin);
+		fclose_w(fin);
 		fin = fopen(sargv[++fptr],"r");
+		fin_closed = 0;
 		if(fin == NULL)
 			error("Cannot open file %s",sargv[fptr]);
-		peek = getc(fin);
+		peek = fgetc_w(fin);
 		sargc--;
 		sargv++;
 		}
 	if(c == EOF) {
 		eof = TRUE;
-		fclose(fin);
+		fclose_w(fin);
 		return(0);
 		}
 	if(c == '\n')yyline++;

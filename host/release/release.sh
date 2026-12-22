@@ -55,10 +55,27 @@ fi
 [ -x "$MAME_BIN" ] || echo "release: no MAME ($MAME_BIN): the boot test cannot run" >&2
 
 # 2. the copy
-if [ "`uname -s`" = Darwin ] && [ ! -e $REPO/build ]; then
-	mkdir -p $WORK/build && ln -s $WORK/build $REPO/build
+# macOS: build is a link to the case-sensitive volume of paths.sh (macvol.sh, mounted on WORK); a link whose target is gone (the
+# volume made anew) is made again. B is the physical path: the emulator and the tools see no link in it.
+if [ "`uname -s`" = Darwin ]; then
+	mount | grep -q " on $WORK (" || { echo "release: the case-sensitive volume is not mounted on $WORK (host/tools/macvol.sh)" >&2; exit 1; }
+	[ -L $REPO/build ] && [ ! -e $REPO/build ] && rm -f $REPO/build
+	[ -e $REPO/build ] || { mkdir -p $WORK/build && ln -s $WORK/build $REPO/build; } || exit 1
 fi
-B=$REPO/build/wega
+mkdir -p $REPO/build/wega || exit 1
+B=`cd $REPO/build/wega && pwd -P`
+# the build needs a file system that tells getty from GETTY (macOS: the volume above)
+c=$B/.case$$
+rm -f $c.a $c.A && : > $c.a && if [ -e $c.A ]; then
+	rm -f $c.a
+	echo "release: $B does not tell upper from lower case (macOS: build must be the link to the volume of host/tools/macvol.sh)" >&2
+	exit 1
+fi
+rm -f $c.a
+if [ -z "$RELEASE_WBIN" ]; then
+	WEGA_ROOT=$B/boot	# the physical path of what 1. named
+	export WEGA_ROOT
+fi
 rm -rf $B/tree $B/root $B/bin $B/hbin $B/boot $B/boottree $B/oldroot
 mkdir -p $B/tree $B/root
 (cd $REPO && git ls-files -co --exclude-standard -- src old host | tar cf - -T - 2>/dev/null) | (cd $B/tree && tar xf -) || exit 1
@@ -181,6 +198,6 @@ mkdir -p $O
 T=`python3 -c "import time; print(time.strftime('%Y%m%d%H%M.%S', time.gmtime(${SOURCE_DATE_EPOCH:-600000000})))"`
 for k in floppies:raw floppies:cqm floppies:td0 start:raw start:cqm start:td0 disk1:raw disk1:chd disk2:raw disk2:chd; do
 	e=${k#*:} k=${k%%:*}
-	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega31-$k-$e.zip `ls *.$e | sort`) || exit 1
+	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega31-$k-$e.zip `ls *.$e | LC_ALL=C sort`) || exit 1	# C: the same order on every host
 done
 echo "release: `ls $O | wc -l | tr -d ' '` ZIPs in $O"

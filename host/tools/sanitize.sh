@@ -21,10 +21,13 @@ T=${SAN_TMP:-/tmp/wega_san}
 OLD=${OLDROOT:-$REPO/tmp/oldroot}
 STORE=${CORPUS_DB:-$REPO/.corpus}
 NPROC=`nproc 2>/dev/null || sysctl -n hw.ncpu`
-case `uname -s` in
-Darwin) SAN="-fsanitize=address,undefined -fno-sanitize-recover=undefined" ;;
-*) SAN="-fsanitize=memory -fsanitize-memory-track-origins" ;;
-esac
+# SAN: the sanitizers (default: macOS ASan and UBSan, else MSan; SAN given: those, e.g. the ones of macOS on Linux)
+if [ -z "$SAN" ]; then
+	case `uname -s` in
+	Darwin) SAN="-fsanitize=address,undefined -fno-sanitize-recover=undefined" ;;
+	*) SAN="-fsanitize=memory -fsanitize-memory-track-origins" ;;
+	esac
+fi
 HCC="clang $SAN -g -O1 -fno-omit-frame-pointer"
 
 rm -rf $T

@@ -718,6 +718,7 @@ void process(void)
 	keep = 0;
 	pc = 0;
 	left = fd = rfd = 0;
+	(void) left;	/* host: counted below, never read (the original, issue #576) */
 	while ((op = getb()) != 3) {
 		switch (op) {
 		case 32:

@@ -198,6 +198,7 @@ extern struct wset *cwp;
 	/* storage for productions */
 
 extern int mem0[];
+extern int mempad;	/* host: y2.c */
 extern int *mem;
 
 	/* storage for action table */

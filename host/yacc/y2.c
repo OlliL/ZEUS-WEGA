@@ -56,7 +56,9 @@ FILE * foutput;		/* y.output file */
 
 	/* storage for grammar rules */
 
-int mem0[MEMSIZE] ; /* production storage */
+int mem0[MEMSIZE + 4] __attribute__((aligned(sizeof(void *)))) ; /* production storage */	/* host: aligned for the items, and room for the
+				   ints that mempad skips (see y1.c) */
+int mempad;	/* host: the ints skipped for the alignment of the items (y1.c); 0 on WEGA */
 int *mem = mem0;
 int nprod= 1;	/* number of productions */
 int *prdptr[NPROD];	/* pointers to descriptions of productions */

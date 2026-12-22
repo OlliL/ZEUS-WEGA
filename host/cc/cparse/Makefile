@@ -19,14 +19,24 @@ all: cparse scparse
 parser:
 	WEGA=$(abspath $(WEGA)) EMU=$(EMU) sh mkparser.sh
 
-cparse: $(SRCS) $(HDRS)
-	$(HOSTCC) $(CFLAGS) -I. -o $@ $(SRCS)
+# cgram1.c an object of its own: the skeleton of yacc sets its stack pointers to &yys[-1] (the first push increments them), no
+# bounds check of the sanitizers there (clang's -fsanitize=undefined of macOS stops at it)
+NOBOUNDS = -fno-sanitize=bounds
 
-scparse: $(SRCS) $(HDRS)
-	$(HOSTCC) $(CFLAGS) -I. -DSEG -o $@ $(SRCS)
+cgram1.o: cgram1.c $(HDRS)
+	$(HOSTCC) $(CFLAGS) $(NOBOUNDS) -I. -c -o $@ cgram1.c
+
+scgram1.o: cgram1.c $(HDRS)
+	$(HOSTCC) $(CFLAGS) $(NOBOUNDS) -I. -DSEG -c -o $@ cgram1.c
+
+cparse: cgram1.o $(SRCS) $(HDRS)
+	$(HOSTCC) $(CFLAGS) -I. -o $@ cgram1.o $(OBJS:=.c)
+
+scparse: scgram1.o $(SRCS) $(HDRS)
+	$(HOSTCC) $(CFLAGS) -I. -DSEG -o $@ scgram1.o $(OBJS:=.c)
 
 clean:
-	rm -f cparse scparse
+	rm -f cparse scparse cgram1.o scgram1.o
 
 # no rule of make may overwrite cgram1.c with a yacc of the host
 %.c: %.y
