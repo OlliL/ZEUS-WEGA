@@ -6,4 +6,6 @@ ORIG = 'bin/ar'
 PROG = 'ar'
 CANDIDATES = {'wega': 'src/common/cmd/ar', 'host': 'host/ar/ar'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 210)
+VERSION = '3.21'
 ROOT_FILES = ['lib/libc.a', 'lib/slibc.a']

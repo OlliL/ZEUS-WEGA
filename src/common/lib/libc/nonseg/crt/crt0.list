@@ -1,7 +1,7 @@
 # Start-up files of the original programs: name, text behind the jump, revision, SCCS stamp, path
 # made by host/tools/crt0list.py from the original file tree
 adb	.......... 87wega3.2.	3.2	09/28/83 00:05:03	bin/adb
-ar	......1981 87wega3.2.	3.2	11/18/83 00:05:06	bin/ar
+ar	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:07	bin/ar
 bc	......1981 87wega3.2.			bin/bc
 cat	......1981 87wega3.2.	3.1	10/29/82 08:29:20	bin/cat	stamp1
 chgrp	......1981 87wega3.2.	3.1	03/11/83 00:05:05	bin/chgrp

@@ -3,7 +3,7 @@
 # libc has its own subdirectory with its own Makefile (dc, cc, cas, cc/cpp, cc/cparse, cc/codgen, cc/popt, ld, sld, ...).
 # The commands only of WEGA are in ../../wega/cmd (increment 178). Start-up variants of the commands live in
 # ../lib/libc/nonseg/crt (crt0.s.in + crt0.list, made into crt0-<command>.s by mkcrt0.sh).
-# cc/cc.c is the source of both drivers, cc and scc (scc is cc.c compiled with -DSCC).
+# cc/cc.c is the source of the driver cc; scc is the same program under another name.
 #
 #   make                       build everything (with the WEGA cc/scc/cas/as/ld/sld/gld/yacc)
 #   make install PREFIX=dir    install below dir (default /)
@@ -54,7 +54,7 @@ SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 L
 	CCV1P=cc CCV1L=cc CCV1J=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a \
 	LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a \
 	LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a \
-	LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a \
+	LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBC_SYS=/lib/libc.a LIBPW=/usr/lib/libPW.a \
 	LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a \
 	SCRT0=/lib/scrt0.o
 

@@ -16,13 +16,13 @@ PROGS = ar sync mv rm rmdir write size cat echo cmp chmod chgrp chown pwd kill s
 all: $(PROGS)
 
 
-# ccvm (CCVM): the cparse of the programs of 11/18/83 (OLD_D1S, old/OLDCC.md vm): ar, cmp, cpio, diff, du, grep,
+# ccvm (CCVM): the cparse of the programs of 11/18/83 (OLD_D1S, old/OLDCC.md vm): ar (05/84 in ZEUS 3.21, the same code), cmp, cpio, diff, du, grep,
 # mail, nl, pr, who (and make and remote in their directories)
 ar.o: ar.c
 	$(CCVM) $(CFLAGS) -c $(INC) ar.c
 
 ar: ar.o crt0-ar.o
-	$(LD) -e start -o $@ crt0-ar.o ar.o $(LIBC)
+	$(LD) -e start -o $@ crt0-ar.o ar.o $(LIBC_SYS)
 
 # sync: ccv0, libc-v1 (byte-identical with cc; make shipped: CCV0=cc)
 sync.o: sync.c
