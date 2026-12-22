@@ -108,6 +108,10 @@ instk( id, t, d, s, off ) struct symtab *id; OFFSZ off; TWORD t; {
 			continue;
 			}
 		else if( t == STRTY ){
+#ifdef SHIPPED
+			/* a structure that is never defined has no member list, its index is -1 (issue #154) */
+			if( pstk->in_x < 0 ) cerror( "insane structure member list" );
+#endif
 			id = (struct symtab *) dimtab[pstk->in_x];
 			p = id;
 			if( p->sclass != MOS && !(p->sclass&FIELD) ) cerror( "insane structure member list" );

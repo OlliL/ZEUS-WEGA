@@ -1,7 +1,7 @@
 # include "mfile1"
-# include <signal.h>
+# include <sys/stat.h>
 
-static char sccsid[] __attribute__((unused)) = "@[$]code1.c\t2.7  08/24/83 14:23:01 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)code1.c\t1.2  8/28/84 - Zilog Inc";
 
 int lflag = 0;	/* -l: write .line directives into the .D file */
 int pflag = 0;	/* -p: profiling, a counter word for each function */
@@ -12,26 +12,30 @@ long sectsize[3] = { 0, 0, 0 };	/* bytes used in each section */
 
 FILE *Ffile;	/* the file of -F */
 long ftnpos;	/* position of the function head in the .I file (rewritten by ftnend) */
-FILE *outfile, *sfile;	/* the .I and the .S file */
+FILE *outfile, *sfile, *strfile;	/* the .I and the .S file, the file of the strings */
 FILE *dfile;	/* the .D file */
-char ifname[50], dfname[50], sfname[50];	/* the names of the output files */
-char *ipath, *dpath, *spath;
+char ifname[50], dfname[50], sfname[50], tfname[50];	/* the names of the output files */
+char *ipath, *dpath, *spath, *tpath;
 #define BUFSZ 512	/* BUFSIZ of the stdio.h of the WEGA (setbuf) */
-char ibuf[BUFSZ], dbuf[BUFSZ], sbuf[BUFSZ];
+char ibuf[BUFSZ], dbuf[BUFSZ], sbuf[BUFSZ], tbuf[BUFSZ];
 extern int crslab, curloc, ftnno, retlab, regflag;
 extern struct symtab *curftn;
+
+char *flerr = "can't access flow file\n";
+char *tmperr = "can't access intermediate file\n";
 
 int main(int argc, char *argv[])
 {
 	register int i;
 
-	if(signal( SIGHUP, SIG_IGN) != SIG_IGN) signal(SIGHUP, dexit);
-	if(signal( SIGINT, SIG_IGN) != SIG_IGN) signal(SIGINT, dexit);
-	if(signal( SIGTERM, SIG_IGN) != SIG_IGN) signal(SIGTERM, dexit);
 	openfiles( argc, argv );
 
 	for( i=1; i<argc; ++i )
 		if( *argv[i] == '-' ) switch( argv[i][1] ){
+
+		case 'f':
+			strcpy( ftitle, argv[++i] );
+			break;
 
 		case 'l':
 			++lflag;
@@ -56,11 +60,11 @@ int main(int argc, char *argv[])
 
 	i = mainp1();
 
+	fclose( strfile );
 	fclose( outfile );
 	fclose( sfile );
 	fclose( dfile );
-	--lineno;
-	lineid();
+	/* the original calls lineid() here: with -l it writes to the .D file it has just closed, nothing comes of it */
 	return( i );
 	}
 
@@ -70,53 +74,56 @@ void openfiles(int argc, char *argv[])
 	register char *cp;
 
 	for( i=1; i<argc; ++i ){
-		cp = argv[i];
-		if( *cp == '-' && *++cp == 'E' ){
+		if( *(cp = argv[i]) == '-' && *++cp == 'E' ){
 			++i;
 			ipath = (char *) strcpy( ifname, argv[i] );
 			ipath = (char *) strcat( ipath, ".I" );
-			if( (fd = creat( ipath, 0660 )) < 0 ) syserr( ipath );
-			if( (outfile = fdopen( fd, "w" )) == NULL ) syserr( ipath );
+			if( (fd = creat( ipath, 0660 )) < 0 ) cerror( tmperr );
+			if( (outfile = fdopen( fd, "w" )) == NULL ) cerror( tmperr );
 			setvbuf( outfile, ibuf, _IOFBF, BUFSZ );
 			dpath = (char *) strcpy( dfname, argv[i] );
 			dpath = (char *) strcat( dpath, ".D" );
-			if( (fd = creat( dpath, 0660 )) < 0 ) syserr( dpath );
-			if( (dfile = fdopen( fd, "w" )) == NULL ) syserr( dpath );
+			if( (fd = creat( dpath, 0660 )) < 0 ) cerror( tmperr );
+			if( (dfile = fdopen( fd, "w" )) == NULL ) cerror( tmperr );
 			setvbuf( dfile, dbuf, _IOFBF, BUFSZ );
 			spath = (char *) strcpy( sfname, argv[i] );
 			spath = (char *) strcat( spath, ".S" );
-			if( (fd = creat( spath, 0660 )) < 0 ) syserr( spath );
-			if( (sfile = fdopen( fd, "w" )) == NULL ) syserr( spath );
+			if( (fd = creat( spath, 0660 )) < 0 ) cerror( tmperr );
+			if( (sfile = fdopen( fd, "w" )) == NULL ) cerror( tmperr );
 			setvbuf( sfile, sbuf, _IOFBF, BUFSZ );
+			tpath = (char *) strcpy( tfname, argv[i] );
+			tpath = (char *) strcat( tpath, ".T" );
+			if( (strfile = fopen( tpath, "w+" )) == NULL ) cerror( tmperr );
+			if( chmod( tpath, 0660 ) ) cerror( tmperr );
+			if( unlink( tpath ) ) cerror( tmperr );
+			setvbuf( strfile, tbuf, _IOFBF, BUFSZ );
 			}
 		}
-	if( outfile == NULL ){	/* no -E: the original fails at its first output */
-		fprintf( stderr, "system call error: Error 0\n" );
-		dexit( 64 );
-		}
+	if( outfile == NULL ) cerror( tmperr );	/* no -E: the original dies at its first output */
 	}
 
 void fnfile(char *s)
 { /* -F s: the names go to the file s */
 	++Fflag;
-	if( (Ffile = fopen( s, "w" )) == NULL ) syserr( s );
+	if( (Ffile = fopen( s, "w" )) == NULL ) cerror( flerr );
 	if( !ftitle[0] ){
-		if( fprintf( Ffile, "+%s\n", s ) < 0 ) syserr( s );
+		if( fprintf( Ffile, "+%s\n", s ) < 0 ) cerror( flerr );
 		}
-	else if( fprintf( Ffile, "+%s\n", ftitle ) < 0 ) syserr( ftitle );
+	else if( fprintf( Ffile, "+%s\n", ftitle ) < 0 ) cerror( flerr );
 	}
+
+int sectnew = 1;	/* no section has been started yet */
+int nsect = 3;	/* the number of sections */
 
 struct fcon {	/* a floating constant of the .D file, with its label */
 	struct fcon *fnext;
 	double fval;
 	int flab;
 	};
-struct fcon *fhash[61] = { 0 };	/* the hash chains */
-struct fcon *fcp = 0;	/* the newest entry */
+static struct fcon *fhash[61];	/* the hash chains */
+static struct fcon *fcp;	/* the newest entry */
 int fccnt = 0;	/* entries made (50 of them in each malloc) */
 int fcfail = 0;	/* malloc failed */
-int sectnew = 1;	/* no section has been started yet */
-int nsect = 3;	/* the number of sections */
 
 int fltlab(double d)
 { /* the label of the floating constant d; crslab if it is new */
@@ -148,13 +155,13 @@ int fltlab(double d)
 int fhashv(char *p, int n)
 { /* hash of the double at p */
 	char *q;
-	union { long l; char c[4]; } u;
+	union { long l; struct { char c0, c1, c2, c3; } c; } u;
 
-	q = p;
-	u.c[0] = 0;
-	u.c[1] = q[3];
-	u.c[2] = q[1];
-	u.c[3] = q[2];
+	q = (char *) p;
+	u.c.c0 = 0;
+	u.c.c1 = q[3];
+	u.c.c2 = q[1];
+	u.c.c3 = q[2];
 	return( u.l % n );
 	}
 
@@ -170,6 +177,7 @@ void newsect(int sec)
 #else
 	if( nsect >= 3 ) uerror( "too many sections" );
 #endif
+	sectsize[sec] = 0;
 	n = ++nsect;
 	cp = &buf[3];
 	*cp = 0;
@@ -179,12 +187,12 @@ void newsect(int sec)
 		n /= 10;
 		++len;
 		}
-	k = len + sectpre > 21 ? 21 - len : sectpre;
-	q = &sectname[sec][k];
+	if( len + sectpre > 21 ) k = 21 - len;
+	else k = sectpre;
+	q = sectname[sec] + k;
 	for( ; *cp; ++q, ++cp ) *q = *cp;
 	*q = 0;
 	sectnew = 0;
-	sectsize[sec] = 0;
 #ifdef SEG
 	fprintf( dfile, "\t.psec %s\n", sectname[sec] );
 #endif
@@ -203,8 +211,9 @@ void sectadd(int sec, long n)
 	else sectsize[sec] += n;
 	}
 
-void bstart(long off, int regs, int fregs)
+void bstart(int n, long off, int regs, int fregs)
 { /* the head of a function body in the .I file */
+	(void) n;	/* not used in the original either */
 	++ftnno;
 	putc( '[', outfile );
 	fprintf( outfile, "%ld\t", off );
@@ -258,6 +267,34 @@ int locctr(int l)
 void deflab(int n)
 {
 	fprintf( outfile, "L%d\t\n", n );
+	}
+
+void bsscode(struct symtab *p)
+{ /* an external without a value: its place in the .bss (name is a guess) */
+	int al;
+	long size;
+
+	al = talign( p->stype, p->sizoff ) / SZCHAR;
+	if( al > 1 ){
+		if( sectsize[ADATA] & 1 ) al = 1;
+		else al = 0;
+		}
+	size = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR;
+	if( size > 0xfffeL ) uerror2( "size of %s too large", &ntab[p->sname] );
+	if( ISARY(p->stype) && size == 0 ) uerror2( "warning: empty array declaration - no space reserved" );
+	if( sectfull( ADATA, size + al ) ) newsect( ADATA );
+	else {
+#ifdef SEG
+		fprintf( dfile, "\t.psec %s\n", sectname[ADATA] );
+#endif
+		fprintf( dfile, "\t.bss\n" );
+		}
+	if( al ) fprintf( dfile, "    .even\n" );
+	sectadd( ADATA, size + al );
+	defnam( p );
+	fprintf( dfile, "\t.=.+%ld\n", size );
+	fprintf( dfile, "\t.data\n" );
+	lineid();
 	}
 
 void efcode(void)
@@ -342,10 +379,10 @@ void bfcode(struct symtab *a[], int n)
 		}
 	}
 
-void bccode(void)
+void bccode(int n)
 { /* called just before the first executable statment */
 	SETOFF( autooff, SZINT );
-	bstart( autooff, minrvar, fminrvar );
+	bstart( n, autooff, minrvar, fminrvar );
 	}
 
 void bfend(void)
@@ -403,17 +440,18 @@ void genswitch(struct sw *p, int n)
 	int swlab;
 	long size;
 	NODE *q;
-	int tlab;
-	NODE *tn;
-	NODE *s, *t, *r;
 
-	range = p[++n].sval-p[2].sval;
+	n = n+1;
+	range = p[n].sval-p[2].sval;
 	q = *(NODE **)p;
 
 	if( range>0 && range <= 3*n && n>=5 ){ /* implement a direct switch */
+		NODE *t, *r;
+
 		dlab = p[1].slab >= 0 ? p[1].slab : getlab();
 		q->tn.lval = -1;
-		r = p[2].sval ? block( MINUS, q, bcon( p[2].sval ), INT, 0, INT ) : q;
+		if( p[2].sval ) r = block( MINUS, q, bcon( p[2].sval ), INT, 0, INT );
+		else r = q;
 		t = block( DESC, NIL, NIL, 0, 0, 0 );
 		t->tn.lval = range;
 		t->tn.rval = swlab = getlab();
@@ -438,6 +476,9 @@ void genswitch(struct sw *p, int n)
 		}
 
 	if( n >= 4 ){ /* a search in a table of the values */
+		int tlab;
+		NODE *s, *t;
+
 		dlab = p[1].slab >= 0 ? p[1].slab : getlab();
 		tlab = getlab();
 		swlab = getlab();
@@ -449,10 +490,8 @@ void genswitch(struct sw *p, int n)
 		t = block( DESC, NIL, NIL, 0, 0, 0 );
 		t->tn.lval = n-1;
 		t->tn.rval = swlab;
-		r = bcon( -dlab );
-		t = block( CM, r, t, 0, 0, 0 );
-		r = block( SWTCH, s, t, 0, 0, 0 );
-		ecomp( r );
+		t = block( CM, bcon( -dlab ), t, 0, 0, 0 );
+		ecomp( block( SWTCH, s, t, 0, 0, 0 ) );
 		locctr( 4 );
 		defalign( ALINT );
 #ifdef SEG
@@ -477,12 +516,14 @@ void genswitch(struct sw *p, int n)
 		}
 
 	for( i=2; i<=n; ++i ){ /* a compare for each case */
-		tn = bcon( p[i].sval );
+		NODE *x, *s, *t, *r;
+
+		x = bcon( p[i].sval );
 		s = bcon( p[i].slab );
 		r = t = talloc();
 		ncopy( r, q );
 		t->tn.lval = n-i;
-		t = block( NE, t, tn, INT, 0, INT );
+		t = block( NE, t, x, INT, 0, INT );
 		r = block( CBRANCH, t, s, INT, 0, INT );
 		ecomp( r );
 		}

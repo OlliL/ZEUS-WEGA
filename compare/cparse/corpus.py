@@ -23,10 +23,14 @@ ROOT_FILES = ['usr/include']
 PREP_FILES = ['lib/cpp', 'usr/include']
 EXPECT = {'src/common/lib/libc/common/gen/abs.c': 'expect: exit 0\nexpect: file t.I contains abs\n'}
 
+UNDEF_TAG = (10, 12, 15)	# STNAME, UNAME, ENAME (cc/mip/manifest)
+
+
 def normalize(what, data):
     """the .S file without the register byte (+5) of the symbols that are no register variable and no field: cparse sets
     it only for these, else the byte is what the heap held before (issue #180); it differs in a
-    build with another data layout"""
+    build with another data layout; and without the tag number (+18) of a structure, union or enumeration that is never
+    defined (size 0): the original leaves it undefined (issue #154)"""
     if isinstance(data, str) or not what.endswith('.S'):
         return data
     d = bytearray(data)
@@ -37,8 +41,27 @@ def normalize(what, data):
         for k in range(pos + 14, pos + 14 + ns, 22):
             if k + 5 < len(d) and d[k + 4] != 4 and d[k + 4] < 0x40:
                 d[k + 5] = 0
+            if k + 22 <= len(d) and d[k + 4] in UNDEF_TAG and not any(d[k + 12:k + 16]):
+                d[k + 18:k + 20] = b'\0\0'
         pos += 14 + ns + na + nn + nm
     return bytes(d)
+
+
+SHIPPED_FIXED = ('wega',)	# instk has the fix under -DSHIPPED too
+
+
+def host_fixed(name, orig, host, kept, d):
+    """the original dies (signal 11): instk takes dimtab[-1] for a member when a structure that is never defined is initialized (issue
+    #154), the host program and the shipped build say so, behind the same messages; without -E it writes to a file it never opened, the host program stops"""
+    o, h = orig['steps'][0], host['steps'][0]
+    if len(orig['steps']) != 1 or 'exit=-11' not in o or 'exit=3' not in h:
+        return None
+    if name == 'option00' and "can't access intermediate file" in h:
+        return 'no -E'
+    om, hm = ([x for x in t.split('\n')[1:] if x and x != '-- stderr'] for t in (o, h))
+    if len(hm) != len(om) + 1 or hm[:-1] != om:
+        return None
+    return 'undefined-struct' if hm[-1].endswith(('cannot recover from earlier errors', 'insane structure member list')) else None
 
 
 def fixed_void(prog):

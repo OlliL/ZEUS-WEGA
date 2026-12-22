@@ -8,7 +8,7 @@ char *swtmperr = "switch tmp cannot be put on rslist";	/* ZEUS 3.21 (the name is
 static void chk(NODE *p);
 #endif
 
-static char sccsid[] __attribute__((unused)) = "@[$]lcl3.c\t2.4  10/06/83 10:39:09 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)lcl3.c\t1.2  8/28/84 - Zilog Inc";
 
 
 #define SCONV	110

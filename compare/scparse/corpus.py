@@ -16,6 +16,8 @@ VERSION = '3.21'
 ROOT_FILES = _c.ROOT_FILES
 PREP_FILES = _c.PREP_FILES
 normalize = _c.normalize
+host_fixed = _c.host_fixed
+SHIPPED_FIXED = _c.SHIPPED_FIXED
 
 
 def generate(g):

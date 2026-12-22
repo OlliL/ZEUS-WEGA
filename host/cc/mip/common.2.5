@@ -2,7 +2,7 @@
  * common.2.5 (host): the port of src/common/cmd/cc/mip/common.2.5 for cparse (comm1.c) and codgen (comm3.c); codgen's own
  * parts under PASS3 (mfile3), as there.
  */
-static char sccsid2[] __attribute__((unused)) = "@[$]common\t2.5  08/24/83 16:19:58 Copr. 1981 87wega3.2.";
+static char sccsid2[] __attribute__((unused)) = "@(#)common\t1.2  8/28/84 - Zilog Inc";
 
 # ifndef EXIT
 # define EXIT exit
@@ -15,15 +15,6 @@ int cunused[NCUNUSED] = { 0 };	/* zeros in the data, not referenced (cparse 16 b
 
 NODE *lastfree;  /* pointer to last free node; (for allocator) */
 
-# ifndef PASS3
-	/* VARARGS1 */
-int syserr(char *s)
-{ /* a system call failed: die */
-	fprintf( stderr, "system call error: " );
-	perror( s );
-	dexit( 64 );
-	}
-# endif
 void uerror(char *s, ...)
 {
 	va_list ap;
@@ -249,9 +240,7 @@ struct dopest { int dopeop; char opst[8]; int dopeval; } indope[] = {
 	{ RETURN, "RETURN", BITYPE|ASGFLG|ASGOPFLG },
 	{ CAST, "CAST", BITYPE|ASGFLG|ASGOPFLG },
 	{ GOTO, "GOTO", UTYPE },
-# ifdef PASS3
 	{ IBRANCH, "IBRANCH", UTYPE },	/* ZEUS 3.21 */
-# endif
 	{ STASG, "STASG", BITYPE|ASGFLG },
 	{ STARG, "STARG", UTYPE },
 	{ STCALL, "STCALL", BITYPE|CALLFLG },
@@ -344,11 +333,12 @@ argsize(NODE *p)
 # else
 int argsize(NODE *p)
 { /* the size of an argument in words */
-	int s1, s2;
+	int t;
 
 	if( p->in.op == STARG )
 		return( (tsize( STRTY, p->in.left->fn.cdim, p->in.left->fn.csiz ) + 7) / SZINT );
-	return( s1 = s2 = szty( p->in.type == FLOAT ? DOUBLE : p->in.type ) );
+	t = p->in.type == FLOAT ? szty( DOUBLE ) : szty( p->in.type );
+	return( t );
 	}
 # endif
 
@@ -385,18 +375,11 @@ callreg(NODE *p)
 		return F0;
 	return R2;
 }
-# else
-	/* mapping relationals when the sides are reversed (optim) */
-short revrel[] ={ EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
-char *memtop = 0, *memcur = 0;	/* the hunk of getmem */
-int memfirst = 1;	/* getmem has not been called yet */
 # endif
 
 void dexit(int v)
-{
-# ifdef PASS3
-	v = 3;	/* ZEUS 3.21: codgen has no parameter here, the exit status is always 3 */
-# endif
+{	/* ZEUS 3.21: the exit status is always 3 */
+	v = 3;
 	fflush( stdout );
 	exit( v );
 	}
@@ -413,6 +396,9 @@ void branch(int n)
 { /* a branch record of the intermediate file */
 	fprintf( outfile, "B%d\t\n", n );
 	}
+
+	/* mapping relationals when the sides are reversed (optim) */
+short revrel[] ={ EQ, NE, GE, GT, LE, LT, UGE, UGT, ULE, ULT };
 # endif
 
 void ncopy(NODE *q, NODE *p)
@@ -479,7 +465,7 @@ int nncon(NODE *p)
 # ifdef PASS3
 	return( p->in.op == ICON && p->in.sname == 0 && p->tn.rval >= 0 );
 # else
-	return( p->in.op == ICON && p->tn.rval == NONAME );
+	return( p->in.op == ICON && p->sn.rsym == NONAME );
 # endif
 	}
 
@@ -519,27 +505,4 @@ allocinit(char *base)
 {
 	curbrk = base;
 }
-# else
-char *getmem(int n)
-{ /* n bytes of memory, from a hunk of at least 2000 bytes */
-	register char *p;
-	int incr;
-
-	if( memfirst ){
-		memfirst = 0;
-		memcur = memtop = 0;
-		}
-	n += 1;
-	n &= ~1;
-	if( memcur + n >= memtop ){
-		if( n > 2000 ) incr = n;
-		else incr = 2000;
-		/* the original moves the break; the host takes a new hunk (nobody calls getmem) */
-		if( (memcur = malloc( incr )) == 0 ) cerror( "out of space\n" );
-		memtop = memcur + incr;
-		}
-	p = memcur;
-	memcur += n;
-	return( p );
-	}
 # endif

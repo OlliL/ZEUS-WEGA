@@ -1,7 +1,7 @@
 # include "mfile1"
 
 # include <ctype.h>
-static char sccsid[] __attribute__((unused)) = "@[$]scan1.c\t2.4  10/06/83 13:10:32 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)scan1.c\t1.4  9/5/84 - Zilog Inc";
 
 	/* temporarily */
 
@@ -116,8 +116,10 @@ struct lxdope {
 
 struct lxdope *lxcp[CSSZ+1];
 
-char strbuf[512] = "";	/* the bytes of a string constant (savestr) */
-int strsize = 0;	/* the number of bytes in strbuf */
+extern char *rderr;
+
+static char strbuf[800];	/* the bytes of a string constant (savestr) */
+static int strsize;	/* the number of bytes in strbuf */
 
 
 int lxmatch;  /* character to be matched in char or string constant */
@@ -126,7 +128,6 @@ int lxmatch;  /* character to be matched in char or string constant */
 
 
 
-extern char *spath;
 
 
 int mainp1(void)
@@ -214,20 +215,20 @@ void lxinit(void)
 
 	}
 
+char *rderr = "stdin read\n";
+
 void sfinit(void)
 { /* the first word of the .S file (rewritten by mainp1) */
 	long zero;
 
 	zero = 0;
 	put32( sfile, zero );
-	if( ferror( sfile ) ) syserr( spath );
+	if( ferror( sfile ) ) cerror( tmperr );
 	}
 
 void dimtinit(void)
 { /* dimension table initialization */
 
-	/* dimtab[-1]: lregvar in the original; putsym models its read (origword), instk tests the index */
-	dimtabx[0] = 0;
 	dimtab[0] = 0;
 	dimtab[CHAR] = SZCHAR;
 	dimtab[INT] = SZINT;
@@ -252,7 +253,7 @@ void lxtitle(void)
 
 	for(;;){  /* might be several such lines in a row */
 		if( (c=getchar()) != '#' ){
-			if( c != EOF && ungetc(c,stdin) == EOF ) syserr( "stdin" );
+			if( c != EOF && ungetc(c,stdin) == EOF ) cerror( rderr );
 			return;
 			}
 
@@ -261,7 +262,7 @@ void lxtitle(void)
 		for( c=getchar(); isdigit(c); c=getchar() ){
 			val = val*10+ c - '0';
 			}
-		if( ungetc( c, stdin ) == EOF ) syserr( "stdin" );
+		if( ungetc( c, stdin ) == EOF ) cerror( rderr );
 		lineno = val;
 		lxget( ' ', LEXWS );
 		if( (c=getchar()) != '\n' ){
@@ -284,29 +285,18 @@ void lxmore(int c, int m)
 			*++cp = c;
 			}
 		}
-	if( ungetc(c,stdin) == EOF ) syserr( "stdin" );
+	if( ungetc(c,stdin) == EOF ) cerror( rderr );
 	*(lxgcp = cp+1) = '\0';
 	}
 
 void savestr(int ct, int lab)
-{ /* a string constant: read it and keep it with its label in the list strhead */
-	char *cp;
+{ /* a string constant: read it and write it with its label to the file of the strings (putstrs reads it) */
+	int i;
 
-	if( !strhead ){
-		if( (strhead = (struct strlist *) zalloc( Z_STRLIST, sizeof(struct strlist), 2 )) == 0 ) syserr( "malloc" );
-		strcur = strhead;
-		}
-	else {
-		if( (strcur->s_next = (struct strlist *) zalloc( Z_STRLIST, sizeof(struct strlist), 2 )) == 0 ) syserr( "malloc" );
-		strcur = strcur->s_next;
-		}
-	strcur->s_next = 0;
-	strcur->s_lab = lab;
 	lxstr( ct );
-	strcur->s_len = strsize;
-	if( (strcur->s_str = (char *) zalloc( strcur->s_len, strcur->s_len, 3 )) == 0 ) syserr( "malloc" );
-	strsize = 0;
-	for( cp = strcur->s_str; strsize < strcur->s_len; ++strsize ) *cp++ = strbuf[strsize];
+	fprintf( strfile, "INIT\t%o\t-%d\n", CHAR, lab );
+	for( i=0; i<strsize; ++i ) fprintf( strfile, "CHAR\t%x\n", strbuf[i] );
+	fprintf( strfile, "NIL\n" );
 	}
 
 void lxstr(int ct)
@@ -449,16 +439,20 @@ void lxcom(void)
 
 int yylex(void)
 {
+	int ovf;	/* the constant has more than 16 bits */
+
 	for(;;){
 
 		int lxchar;
 		register struct lxdope *p;
 		register struct symtab *sp;
 
-		switch( lxchar=getchar(), (p=lxcp[lxchar+1])->lxact ){
+		ovf = 0;
+		lxchar = getchar();
+		switch( (p=lxcp[lxchar+1])->lxact ){
 
 		onechar:
-			if( ungetc( lxchar ,stdin) == EOF ) syserr( "stdin" );
+			if( ungetc( lxchar ,stdin) == EOF ) cerror( rderr );
 
 		/* fall through */
 		case A_1C:
@@ -476,14 +470,14 @@ int yylex(void)
 			lxget( lxchar, LEXLET|LEXDIG );
 			if( (lxchar=lxres()) > 0 ) return( lxchar ); /* reserved word */
 			if( lxchar== 0 ) continue;
-			sp = (struct symtab *) lookup( yytext, (stwart&(INSTRUCT|INUNION|FUNNYNAME))?SMOS:0, 1, 0 );
+			sp = lookup( yytext, (stwart&(INSTRUCT|INUNION|FUNNYNAME))?SMOS:0, 1, 0 );
 			if( sp->sclass == TYPEDEF && !stwart ){
 				stwart = instruct;
 				yylval.nodep = mkty( sp->stype, sp->dimoff, sp->sizoff );
 				return( TYPE );
 				}
 			stwart = (stwart&SEENAME) ? instruct : 0;
-			yylval.intval = (intptr_t) sp;
+			yylval.yylong = (intptr_t) sp;
 			return( NAME );
 
 		case A_DIG:
@@ -512,7 +506,7 @@ int yylex(void)
 			hexlong:
 				/* criterion for longness for hex and octal constants is that it
 				   fit within 0177777 */
-				if( lastcon & ~0177777L ) yylval.intval = 1;
+				if( (lastcon & ~0177777L) || ovf ) yylval.intval = 1;
 				else yylval.intval = 0;
 
 				goto islong;
@@ -548,6 +542,7 @@ int yylex(void)
 					for( cp = yytext+1; *cp; ++cp ){
 						lastcon = (CONSZ)((uint32_t)lastcon << 3);	/* host: wraps as the Z8000 */
 						lastcon += *cp - '0';
+						if( (lastcon & ~0177777L) && *cp ) ovf = 1;
 						}
 					goto hexlong;
 					}

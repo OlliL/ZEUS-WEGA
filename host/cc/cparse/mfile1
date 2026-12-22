@@ -67,7 +67,6 @@ struct symtab {	/* WEGA: 26 bytes from malloc, in hash chains linked by the xor 
 	OFFSZ offset;  /* offset or value */
 	short dimoff; /* offset into the dimension table */
 	short sizoff; /* offset into the size table */
-	short suse;  /* line number of last use of the variable */
 	short symno;	/* number of the symbol in the .S file */
 	};
 
@@ -99,8 +98,17 @@ union ndu {
 		TWORD type;
 		int cdim, csiz;
 		CONSZ lval;
-		intptr_t rval;	/* also holds a pointer to a symbol (STP) */
+		int rval __attribute__((aligned(8)));	/* a label, the number of a temporary; in the place of rsym and right */
 		}tn; /* terminal node */
+
+	struct {
+		/* the entry of the symbol of a NAME in the place of the rval; 0: no name */
+		int op;
+		TWORD type;
+		int cdim, csiz;
+		CONSZ lval;
+		intptr_t rsym;
+		}sn;
 	
 	struct {
 		/* this structure is used when a floating point constant
@@ -129,9 +137,9 @@ extern int instruct, stwart;
 
 extern int lineno, nerrors;
 typedef union {
-	intptr_t intval;	/* also holds a pointer to a symbol (yylex) */
+	int intval;
 	NODE * nodep;
-	long yylong;	/* WEGA: YYSTYPE has 4 bytes (yyval, yyv of the parser) */
+	intptr_t yylong;	/* the entry of a symbol (yylex) */
 	} YYSTYPE;
 extern YYSTYPE yylval;
 
@@ -140,19 +148,13 @@ extern double dcon;
 
 extern char ftitle[];
 
-struct strlist {	/* WEGA: a string constant, kept until the data are written (vinit1 putstrs) */
-	int s_lab;	/* its label */
-	int s_len;	/* its bytes */
-	char *s_str;
-	struct strlist *s_next;
-	};
-extern struct strlist *strhead, *strcur;
+extern FILE *strfile;	/* the .T file: the string constants until the data are written (vinit1 putstrs) */
+extern char *tmperr;
 # define HASHSZ 64	/* WEGA: the hash chains of the symbol table */
 # define NTABSZ 6500	/* WEGA: the name table */
 extern FILE *outfile;	/* WEGA: the .I file (for codgen) */
 extern FILE *dfile;	/* WEGA: the .D file (data and strings) */
 extern FILE *sfile;	/* WEGA: the .S file (symbols for the debugger) */
-extern char *memtop, *memcur;	/* WEGA: the hunk of getmem */
 extern int curloc;	/* WEGA: the current location counter (locctr) */
 # define STP(x) ((struct symtab *)(intptr_t)(x))	/* WEGA: the rval of a NAME node points to its entry */
 /* host: room in front of the name table: a parameter declared extern (f(a) extern a;) takes its length off ntabindx,
@@ -166,10 +168,8 @@ extern struct symtab *hashtab[];
 extern struct symtab *curftn;
 extern int curclass;
 extern int curdim;
-/* dimtab has one element in front of it: the original reads dimtab[-1] (lregvar) for a structure tag without members (putsym: origword) */
-extern OFFSZ dimtabx[];
-# define dimtab (dimtabx + 1)
-extern intptr_t paramstk[];	/* WEGA: int (PCC OFFSZ) */
+extern OFFSZ dimtab[];
+extern intptr_t paramstk[];	/* also longs and pointers */
 extern int paramno;
 extern OFFSZ autooff, strucoff;
 extern int regvar;
@@ -232,7 +232,6 @@ extern int asavbc[], *psavbc;
 /*	used to mark a constant with no name field */
 
 # define NONAME 0	/* WEGA: 0 (PCC 040000); nncon of /lib/cparse tests rval against 0 */
-# define NCUNUSED 8	/* the size of cunused (common.2.5): 16 bytes of zeros in the data of /lib/cparse (0x357e) */
 
 	/* mark an offset which is undefined */
 
@@ -249,10 +248,10 @@ extern int asavbc[], *psavbc;
 # define CHARCAST(x) (char)(x)
 # endif
 
-# define BCSZ 100 /* size of the table to save break and continue labels */
+# define BCSZ 150 /* size of the table to save break and continue labels */
 # define SYMTSZ 500 /* WEGA: only the limit of chkstr */
-# define DIMTABSZ 1000 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
-# define PARAMSZ 150 /* size of the parameter stack */
+# define DIMTABSZ 950 /* size of the dimension/size table (WEGA: the bss of /lib/cparse) */
+# define PARAMSZ 175 /* size of the parameter stack */
 # define SWITSZ 300 /* size of switch table (WEGA: the bss of /lib/cparse) */
 
 /*	special interfaces for yacc alone */
@@ -299,7 +298,7 @@ struct ref { long r_id; char r_flag; };
 #endif
 
 GLOBAL struct symtab *curftn;
-GLOBAL int asavbc[100];
+GLOBAL int asavbc[BCSZ];
 GLOBAL int instruct;
 /* extern char ntab[6500]; (WEGA): host: ntab is defined above */
 GLOBAL int brklab;
@@ -344,7 +343,7 @@ extern int lxmatch;
 extern char *lxgcp;
 extern struct lxdope *lxcp[129];
 extern int pregvar;
-GLOBAL intptr_t paramstk[150];
+GLOBAL intptr_t paramstk[PARAMSZ];
 extern long dpos;
 extern int pfregvar;
 extern int dope[129];
@@ -353,6 +352,10 @@ extern char *opst[129];
 extern char dbuf[512];
 extern char ibuf[512];
 extern char sbuf[512];
+extern char tbuf[512];
+extern FILE *strfile;
+extern char tfname[50];
+extern char *tpath;
 extern NODE *lastfree;
 extern struct instk instack[10];
 extern int iclass;
@@ -369,10 +372,12 @@ extern int taglist[500];
 /* the storage allocator of the libc on a model of its heap (zalloc.c): the sizes of the blocks on the Z8000 */
 void *zalloc(size_t modelsize, size_t hostsize, int kind);
 void zfree(void *p);
-/* scparse is a nonsegmented program like cparse (E711, built by the same cc with -DSEG for its output): the same heap and sizes;
-   lookup of /lib/scparse calls malloc(26) */
+/* the sizes in the original, a segmented program (cparse and scparse of ZEUS 3.21) */
 # define Z_SYMTAB 26
-# define Z_STRLIST 8
-# define Z_FCON 12
+# define Z_FCON 14
+
+/* the original has these functions twice (comm1.c) */
+# define uerror2 uerror
+# define werror2 werror
 
 # include "cpproto.h"

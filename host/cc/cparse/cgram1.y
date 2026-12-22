@@ -106,7 +106,7 @@
 %left LB LP STROP
 %nonassoc error RP ELSE /* only the precedence, the conflicts resolve to shift as before */
 %{
-static char sccsid[] __attribute__((unused)) = "@[$]cgram1.y\t2.5  10/06/83 12:58:30 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)cgram1.y\t1.2  8/28/84 - Zilog Inc";
 # include "mfile1"
 	static int fake = 0;
 	static char fakename[128] = "";	/* WEGA: 128 bytes of data (0x3e of /lib/cparse) */
@@ -116,12 +116,13 @@ static char sccsid[] __attribute__((unused)) = "@[$]cgram1.y\t2.5  10/06/83 12:5
 %start ext_def_list
 
 %type <intval> con_e ifelprefix ifprefix whprefix forprefix doprefix switchpart
-		enum_head str_head lcon_e name_lp
+		enum_head str_head lcon_e name_lp moe moe_list
 %type <nodep> e .e term attributes oattributes type enum_dcl struct_dcl
 		cast_type null_decl funct_idn declarator fdeclarator nfdeclarator
-		elist
+		elist init_declarator xnfdeclarator init_dcl_list declarator_list
 
-%type <intval> CLASS NAME STRUCT RELOP CM DIVOP PLUS MINUS SHIFTOP MUL AND OR ER ANDAND OROR
+%type <yylong> NAME
+%type <intval> CLASS STRUCT RELOP CM DIVOP PLUS MINUS SHIFTOP MUL AND OR ER ANDAND OROR
 		ASSIGN STROP INCOP UNOP ICON
 %type <nodep> TYPE
 
@@ -142,11 +143,11 @@ data_def:
 			{  $1->in.op = FREE; }
 		|  oattributes init_dcl_list  SM
 			{  $1->in.op = FREE;
-			    if( paramno ) uerror( "Inappropriate parameter(s" );
+			    if( paramno ) uerror( "Inappropriate parameter(s)" );
 			    }
 		|  oattributes fdeclarator {
 				defid( tymerge($1,$2), curclass==STATIC?STATIC:EXTDEF );
-				refid( STP($2->tn.rval) );
+				refid( STP($2->sn.rsym) );
 				autooff = 0;
 				}  function_body
 			{  
@@ -165,7 +166,7 @@ arg_dcl_list:	   arg_dcl_list declaration
 
 stmt_list:	   stmt_list statement
 		|  /* empty */
-			{  bccode();
+			{  bccode( 0 );
 			    locctr(PROG);
 			    }
 		;
@@ -217,11 +218,11 @@ type:		   TYPE
 enum_dcl:	   enum_head LC moe_list optcomma RC
 			{ $$ = dclstruct($1); }
 		|  ENUM NAME
-			{  $$ = rstruct($2,0);  stwart = instruct; }
+			{  $$ = rstruct(STP($2),0);  stwart = instruct; }
 		;
 
 enum_head:	   ENUM
-			{  $$ = bstruct(0,0); }
+			{  $$ = bstruct((struct symtab *)0,0); }
 		|  ENUM NAME
 			{  $$ = bstruct((struct symtab *)$2,0); }
 		;
@@ -241,11 +242,11 @@ struct_dcl:	   str_head LC type_dcl_list optsemi RC
 		|  STRUCT NAME
 			{  if( STP($2)->sclass != STNAME && STP($2)->sclass != UNAME )
 				$2 = (intptr_t) lookup( &ntab[STP($2)->sname], SMOS, 1, 1 );
-			    $$ = rstruct($2,$1); }
+			    $$ = rstruct(STP($2),$1); }
 		;
 
 str_head:	   STRUCT
-			{  $$ = bstruct(0,$1);  stwart=0; }
+			{  $$ = bstruct((struct symtab *)0,$1);  stwart=0; }
 		|  STRUCT NAME
 			{  $$ = bstruct((struct symtab *)$2,$1);  stwart=0;  }
 		;
@@ -301,14 +302,14 @@ declarator:	   fdeclarator
 		/* int (a)();   is not a function --- sorry! */
 nfdeclarator:	   MUL nfdeclarator		
 			{  umul:
-				$$ = bdty( UNARY MUL, $2, 0 ); }
+				$$ = bdty( UNARY MUL, $2, 0L ); }
 		|  nfdeclarator  LP   RP		
 			{  uftn:
-				$$ = bdty( UNARY CALL, $1, 0 );  }
+				$$ = bdty( UNARY CALL, $1, 0L );  }
 		|  nfdeclarator LB RB		
 			{  uary:
 				if( $1->in.op == LB ) uerror( "illegal null dimension" );
-				$$ = bdty( LB, $1, 0 );  }
+				$$ = bdty( LB, $1, 0L );  }
 		|  nfdeclarator LB lcon_e RB	
 			{  bary:	/* WEGA: the dimension is a long (lcon_e) */
 				if( $<yylong>3 <= 0 ) uerror( "zero or negative subscript" );
@@ -319,7 +320,7 @@ nfdeclarator:	   MUL nfdeclarator
 				$$->in.right->fn.csiz = $$->in.right->in.type = ctype( LONG );
 				}
 		|  NAME %prec CM		
-			{  $$ = bdty( NAME, NIL, $1 );  }
+			{  $$ = bdty( NAME, NIL, $<yylong>1 );  }
 		|   LP  nfdeclarator  RP 		
 			{ $$=$2; }
 		;
@@ -336,12 +337,12 @@ fdeclarator:	   MUL fdeclarator
 		|  name_lp  name_list  RP
 			{
 				if( blevel!=0 ) uerror("fcn in bad context");
-				$$ = bdty( UNARY CALL, bdty(NAME,NIL,$1), 0 );
+				$$ = bdty( UNARY CALL, bdty(NAME,NIL,$<yylong>1), 0L );
 				stwart = 0;
 				}
 		|  name_lp RP
 			{
-				$$ = bdty( UNARY CALL, bdty(NAME,NIL,$1), 0 );
+				$$ = bdty( UNARY CALL, bdty(NAME,NIL,$<yylong>1), 0L );
 				stwart = 0;
 				}
 		;
@@ -354,9 +355,9 @@ name_lp:	  NAME LP
 		;
 
 name_list:	   NAME			
-			{ ftnarg( $1 );  stwart = SEENAME; }
+			{ ftnarg( STP($1) );  stwart = SEENAME; }
 		|  name_list  CM  NAME 
-			{ ftnarg( $3 );  stwart = SEENAME; }
+			{ ftnarg( STP($3) );  stwart = SEENAME; }
 		;
 		/* always preceeded by attributes: thus the $<nodep>0's */
 init_dcl_list:	   init_declarator
@@ -367,9 +368,10 @@ init_dcl_list:	   init_declarator
 		/* always preceeded by attributes */
 xnfdeclarator:	   nfdeclarator %prec CM
 			{  defid( $1 = tymerge($<nodep>0,$1), curclass);
-			    beginit(STP($1->tn.rval));
+			    beginit(STP($1->sn.rsym));
 			    }
 		|  error
+			={  $$ = $<nodep>0;  }
 		;
 		/* always preceeded by attributes */
 init_declarator:   nfdeclarator
@@ -512,7 +514,7 @@ statement:	   e   SM
 			{  register NODE *temp;
 			    idname = curftn;
 			    temp = buildtree( NAME, NIL, NIL );
-			    if( temp->in.type == TVOID ) uerror( "void function %s cannot return value", &ntab[STP(idname)->sname] );	/* /lib/cparse: the offset of the name, not the name */
+			    if( temp->in.type == TVOID ) uerror2( "void function %s cannot return value", &ntab[STP(idname)->sname] );	/* /lib/cparse: the offset of the name, not the name */
 			    temp->in.type = DECREF( temp->in.type );
 			    temp = buildtree( RETURN, temp, $2 );
 			    /* now, we have the type of the RHS correct */
@@ -526,9 +528,9 @@ statement:	   e   SM
 		|  GOTO NAME SM
 			{  register NODE *q;
 			    q = block( FREE, NIL, NIL, INT|ARY, 0, INT );
-			    q->tn.rval = (intptr_t) (idname = (struct symtab *) $2);
+			    idname = (struct symtab *) $2;
+			    q->sn.rsym = (intptr_t) idname;
 			    defid( q, ULABEL );
-			    STP(idname)->suse = -lineno;
 			    branch( (int) STP(idname)->offset );
 			    goto rch;
 			    }
@@ -540,7 +542,7 @@ statement:	   e   SM
 label:		   NAME COLON
 			{  register NODE *q;
 			    q = block( FREE, NIL, NIL, INT|ARY, 0, LABEL );
-			    q->tn.rval = $1;
+			    q->sn.rsym = $1;
 			    defid( q, LABEL );
 			    reached = 1;
 			    }
@@ -625,10 +627,10 @@ switchpart:	   SWITCH  LP  e  RP
 				$3 = bcon( 0 );
 				}
 			    swx = swp - swtab;
-			    *(NODE **)swp = (NODE *) tempnode( $3->in.type, 0 );
+			    *(NODE **)swp = tempnode( $3->in.type, 0 );
 			    ncopy( t = talloc(), *(NODE **)swp );
 			    t->tn.lval = -1;
-			    ecomp( block( ASSIGN, t, $3, $3->in.type, 0, $3->fn.csiz ) );
+			    ecomp( block( ASSIGN, t, $3, $3->in.type, 0L, $3->fn.csiz ) );
 			    ++swp;
 			    branch( $$ = getlab() );
 			    swstart();
@@ -753,13 +755,13 @@ term:		   term INCOP
 			{  $$ = buildtree( UNARY MUL, buildtree( SUBSR, $1, $3 ), NIL ); }	/* WEGA: SUBSR */
 		|  funct_idn  RP
 			{  if( Fflag ){ /* WEGA: -F writes the names of the called functions */
-				if( $1->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP($1->tn.rval)->sname] );
+				if( $1->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP($1->sn.rsym)->sname] );
 				else fprintf( Ffile, "*???*\n" );
 				}
 			    $$=buildtree(UNARY CALL,$1,NIL); }
 		|  funct_idn elist  RP
 			{  if( Fflag ){
-				if( $1->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP($1->tn.rval)->sname] );
+				if( $1->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP($1->sn.rsym)->sname] );
 				else fprintf( Ffile, "*???*\n" );
 				}
 			    $$=buildtree(CALL,$1,$2); }
@@ -778,16 +780,15 @@ term:		   term INCOP
 				register NODE *q;
 				werror( "undeclared initializer name %s", &ntab[STP(idname)->sname] );
 				q = block( FREE, NIL, NIL, INT, 0, INT );
-				q->tn.rval = (intptr_t) idname;
+				q->sn.rsym = (intptr_t) idname;
 				defid( q, EXTERN );
 				}
 			    $$=buildtree(NAME,NIL,NIL);
-			    STP($1)->suse = -lineno;
 			}
 		|  ICON
 			{  $$=bcon(0);
 			    $$->tn.lval = lastcon;
-			    $$->tn.rval = NONAME;
+			    $$->sn.rsym = NONAME;
 			    if( $1 ) $$->fn.csiz = $$->in.type = ctype(LONG);
 			    }
 		|  FCON
@@ -809,11 +810,11 @@ cast_type:	  type null_decl
 		;
 
 null_decl:	   /* empty */ %prec CM
-			{ $$ = bdty( NAME, NIL, -1 ); }
+			{ $$ = bdty( NAME, NIL, -1L ); }
 		|  LP RP
-			{ $$ = bdty( UNARY CALL, bdty(NAME,NIL,-1),0); }
+			{ $$ = bdty( UNARY CALL, bdty(NAME,NIL,-1L),0L); }
 		|  LP null_decl RP LP RP
-			{  $$ = bdty( UNARY CALL, $2, 0 ); }
+			{  $$ = bdty( UNARY CALL, $2, 0L ); }
 		|  MUL null_decl
 			{  goto umul; }
 		|  null_decl LB RB
@@ -828,12 +829,11 @@ funct_idn:	   NAME  LP
 			{  if( STP($1)->stype == UNDEF ){
 				register NODE *q;
 				q = block( FREE, NIL, NIL, FTN|INT, 0, INT );
-				q->tn.rval = $1;
+				q->sn.rsym = $1;
 				defid( q, EXTERN );
 				}
 			    idname = (struct symtab *) $1;
 			    $$=buildtree(NAME,NIL,NIL);
-			    STP(idname)->suse = -lineno;
 			}
 		|  term  LP 
 		;
@@ -861,7 +861,7 @@ NODE *bdty(int op, NODE *p, intptr_t v)
 		break;
 
 	case NAME:
-		q->tn.rval = v;
+		q->sn.rsym = v;
 		break;
 
 	default:

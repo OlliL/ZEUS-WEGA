@@ -2529,6 +2529,11 @@ What differs from the original source besides the K&R to ANSI conversion (each i
 ### cparse host version (`host/cc/cparse`, ANSI C)
 
 Taken over anew from `src/common/cmd/cc/cparse` (same files; `scparse` is the same source with `-DSEG`; `cgram1.y` for `bison -y`, K&R definitions converted by `host/tools/kr2ansi.py`, prototypes in `cpproto.h`). Corpus (`compare/cparse`, `compare/scparse`): 287 of 287 inputs identical for each (cpp output of every C source of the tree, the `.I`, `.D` and `.S` file compared), also built with `-fsanitize=address,undefined`; `-Wall -Wextra` fgets. The rules it needed are in `HANDOFF_wega_disasm.md` ("Front end of the compiler"); the places where the original reads outside its data are in the quirks table.
+Since increment 210 (2026-12-22) it follows ZEUS 3.21's cparse, a segmented program: the heap model `zalloc.c` has the slibc's sizes
+(words of 4 bytes, blocks of 2048; `struct symtab` 26, `struct fcon` 14 bytes). `rval` (int) and `rsym` (the symbol of a NAME) share
+one place as in the original: `rval` is the high word of the pointer there, 0 when there is no symbol; the host aligns `rval` to 8 so
+that it lies on `rsym` and `right`. Corpora against ZEUS: 1136 of 1136 for both; of these 20 where the original dies and the host gives
+a message (issue #154, and no `-E`). The tag number of a structure that is never defined is undefined in the original and not compared.
 
 
 - The release without the originals (2026-12-22, `host/release/release.sh`): every tool is a C99 tool of `host/` but the old

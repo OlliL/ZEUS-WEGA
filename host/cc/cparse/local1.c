@@ -3,7 +3,7 @@
 #include <float.h>
 #include <math.h>
 
-static char sccsid[] __attribute__((unused)) = "@[$]local1.c\t2.7  08/24/83 14:27:54 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)local1.c\t1.2  8/28/84 - Zilog Inc";
 
 char *dignames[] = { "0", "1", "2" };	/* a name that starts with one of these gets $ (exname; name is a guess) */
 
@@ -35,12 +35,11 @@ NODE *clocal(NODE *p)
 
 	l = p->in.left;
 	r = p->in.right;
-	o = p->in.op;
 
-	switch( o ){
+	switch( o = p->in.op ){
 
 	case NAME:
-		q = STP(p->tn.rval);
+		q = STP(p->sn.rsym);
 		switch( q->sclass ){
 
 		case LABEL:
@@ -77,20 +76,19 @@ NODE *clocal(NODE *p)
 			break;
 			}
 		if( l->in.op == ICON ) l->tn.lval &= 0x7f00ffffL;
-	paint:
+#else
+		if( (m == CHAR || m == UCHAR || m == LONG || m == ULONG) && l->in.op != ICON ){
+			p->in.op = o = SCONV;
+			break;
+			}
+#endif
+	retype:
 		l->in.type = p->in.type;
 		l->fn.cdim = p->fn.cdim;
 		l->fn.csiz = p->fn.csiz;
 		p->in.op = FREE;
 		p = l;
 		return( p );
-#else
-		if( (m == CHAR || m == UCHAR || m == LONG || m == ULONG) && l->in.op != ICON ){
-			p->in.op = o = SCONV;
-			break;
-			}
-		goto paint;
-#endif
 
 	case SCONV:
 		ml = p->in.type == FLOAT || p->in.type == DOUBLE;
@@ -154,19 +152,12 @@ NODE *clocal(NODE *p)
 #ifdef SEG
 		else if( ISPTR(ml) ) break;
 #endif
-#ifdef SEG
-		if( tbytes( ml ) == tbytes( m ) ) goto paint;
-#else
-		if( tbytes( ml ) == tbytes( m ) ){
-		paint:
-			l->in.type = p->in.type;
-			l->fn.cdim = p->fn.cdim;
-			l->fn.csiz = p->fn.csiz;
+		if( tbytes( ml ) == tbytes( m ) ) goto retype;
+		else {
+			p->in.op = FREE;
+			p = l;
+			return( p );
 			}
-#endif
-		p->in.op = FREE;
-		p = l;
-		return( p );
 
 	case ASSIGN:
 		if( r->in.op == SCONV ){
@@ -213,7 +204,8 @@ NODE *clocal(NODE *p)
 		}
 
 	/* WEGA: a compare of a char with a constant that fits */
-	if( logop( p->in.op ) && r && r->in.op == ICON && l->in.op == SCONV && (l->in.left->in.type == CHAR || l->in.left->in.type == UCHAR) &&
+	if( logop( p->in.op ) && optype( p->in.op ) == BITYPE )
+	if( r->in.op == ICON && l->in.op == SCONV && (l->in.left->in.type == CHAR || l->in.left->in.type == UCHAR) &&
 			r->tn.lval >= -256 && r->tn.lval <= 255 ){
 		l->in.op = FREE;
 		l = p->in.left = l->in.left;
@@ -250,8 +242,8 @@ NODE *offcon(OFFSZ off, TWORD t, int d, int s)
 
 	}
 
-int inwd = 0;	/* current bit offsed in word */
-int16_t word = 0;	/* word being built from fields (16 bits: a negative word prints with 4 digits) */
+static int inwd;	/* current bit offsed in word */
+static int16_t word;	/* word being built from fields (16 bits: a negative word prints with 4 digits) */
 
 /* a shift of a 32 bit value; a negative count shifts the other way (sdll/sdal of the Z8000) */
 static int32_t shl32(int32_t v, int n)
@@ -319,7 +311,7 @@ void cinit(NODE *p, int sz)
 		return;
 
 	case NAME:
-		q = STP(p->in.left->tn.rval);
+		q = STP(p->in.left->sn.rsym);
 		if( q->sclass == STATIC && q->slevel > 0 ) fprintf( dfile, "\t.addr\tL%ld\n", q->offset );
 		else {
 			s = exname( q->sname );
@@ -343,19 +335,20 @@ void cinit(NODE *p, int sz)
 
 void cprint(NODE *p)
 { /* print the constant expression p into the .D file (name is a guess) */
-	int o;
+	int t, o;
 	struct symtab *q;
 	char *s;
 
-	if( (o = optype(p->in.op)) == LTYPE ){
-		switch( p->in.op ){
+	o = p->in.op;
+	if( (t = optype(o)) == LTYPE ){
+		switch( o ){
 
 		case ICON:
 			fprintf( dfile, "%d", p->tn.lval );
 			break;
 
 		case NAME:
-			q = STP(p->tn.rval);
+			q = STP(p->sn.rsym);
 			if( q->sclass == STATIC && q->slevel > 0 ) fprintf( dfile, "L%ld", q->offset );
 			else if( q->sclass == MOS ) fprintf( dfile, "%d", (int) (q->offset/SZCHAR) );
 			else {
@@ -370,22 +363,27 @@ void cprint(NODE *p)
 			}
 		return;
 		}
-	if( o == UTYPE ){
+	if( t == UTYPE ){
 		cprint( p->in.left );
 		return;
 		}
-	cprint( p->in.left );
-	switch( p->in.op ){
+	switch( o ){
 
 	case PLUS:
 	case STREF:
 	case SUBSR:
+		if( p->in.left->in.op != STREF ) cprint( p->in.left );
+		else cprint( p->in.left->in.left );
 		putc( '+', dfile );
 		break;
 
 	case MINUS:
+		cprint( p->in.left );
 		putc( '-', dfile );
 		break;
+
+	default:
+		cprint( p->in.left );
 		}
 	cprint( p->in.right );
 	}
@@ -410,7 +408,7 @@ void vfdzero(int n)
 	word = 0;
 	}
 
-char extext[128] = "";	/* the external name made by exname */
+static char extext[128];	/* the external name made by exname */
 
 char *exname(int s)
 { /* make a name look like an external name in the local machine */
@@ -656,8 +654,9 @@ void ecode(NODE *p)
 		p->in.right->in.op = FREE;
 		p->in.op = FREE;
 		}
-	if( p->in.op == FREE ) return;
+	if( p->in.op != FREE ){
 	putc( '.', outfile );
 	fprintf( outfile, "%d\t%s\n", lineno, ftitle );
 	prtree( p );
+	}
 	}

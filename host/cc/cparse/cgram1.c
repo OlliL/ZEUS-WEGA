@@ -48,7 +48,7 @@
 # define ASSIGN 58
 
 # line 109 "cgram1.y"
-static char sccsid[] __attribute__((unused)) = "@[$]cgram1.y\t2.5  10/06/83 12:58:30 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)cgram1.y\t1.2  8/28/84 - Zilog Inc";
 # include "mfile1"
 	static int fake = 0;
 	static char fakename[128] = "";	/* WEGA: 128 bytes of data (0x3e of /lib/cparse) */
@@ -87,7 +87,7 @@ NODE *bdty(int op, NODE *p, intptr_t v)
 		break;
 
 	case NAME:
-		q->tn.rval = v;
+		q->sn.rsym = v;
 		break;
 
 	default:
@@ -276,11 +276,11 @@ short yyact[]={
   95, 145, 119,  80,  79, 120, 113, 121, 109, 124,
   34, 122, 123, 125, 111, 118, 113, 116,  10,   9,
   14,  81,   7,  82,  27,  32, 155, 245, 103, 130,
- 114,  29, 115,  49,  16, 117,  25,  59, 119, 304,
-  44, 120, 200, 121, 112, 124, 126, 122, 123, 125,
- 111, 118, 113, 116,  88,  53,  56, 159, 204, 102,
-  61,  60,  37,   3,   2, 147, 114,  83, 115,  11,
-  12, 117,   5,  23, 119, 301,  13, 120,  15, 121,
+ 114,  29, 115,  49,  16, 117,  59,  44, 119, 304,
+ 200, 120,  88, 121, 112, 124, 126, 122, 123, 125,
+ 111, 118, 113, 116,  53, 159, 204, 102,  61,  60,
+  37,   3,   2,  25, 147,  83, 114,  11, 115,  12,
+   5, 117,  56,  23, 119, 301,  13, 120,  15, 121,
  112, 124, 126, 122, 123, 125, 111, 118, 113, 116,
  238, 236, 237, 235, 233, 234,   1,   0,   0,   0,
    0,   0, 114,   0, 115,   0,   0, 117,   0,   0,
@@ -394,32 +394,32 @@ short yypact[]={
 short yypgo[]={
 
    0, 406,  40, 405, 404, 403, 402, 401, 400, 388,
- 386,  14, 383,   0,   2,  82,  28, 382, 168, 380,
- 379,  34,  72, 377,   8,  86,   1, 375, 374, 373,
-  29, 372, 371, 370,  67, 369, 368,  10, 367,  35,
- 332, 366,  21,  52, 365, 364,  64, 352, 350,  73,
+ 386,  14, 383,  52, 382,   0,   2,  82,  28, 380,
+ 168, 379, 377,  34,  72, 375,   8,  86,   1, 374,
+  73, 373,  29,  35, 372, 371, 370, 369, 368,  67,
+ 367, 366,  10, 365, 332,  21, 364, 352,  64, 350,
  347, 346, 343,  26,  25, 339, 338, 337, 336, 300 };
 short yyr1[]={
 
-   0,   1,   1,  28,  28,  29,  29,  31,  29,  32,
-  33,  33,  36,  36,  38,  38,  38,  35,  35,  35,
-  17,  17,  16,  16,  16,  16,  40,  18,  18,  18,
-  18,  18,  19,  19,   9,   9,  41,  41,  43,  43,
-  20,  20,  10,  10,  44,  44,  46,  46,  39,  47,
-  39,  24,  24,  24,  24,  24,  26,  26,  26,  26,
-  26,  26,  25,  25,  25,  25,  25,  25,  25,  12,
-  48,  48,  30,  50,  30,  51,  51,  49,  49,  49,
-  49,  53,  53,  54,  54,  42,  42,  45,  45,  52,
-  52,  55,  34,  56,  37,  37,  37,  37,  37,  37,
-  37,  37,  37,  37,  37,  37,  37,  37,  37,  37,
-  37,  57,  57,  57,   7,   4,   3,   5,   6,   8,
-  58,   2,  59,  11,  14,  14,  27,  27,  13,  13,
-  13,  13,  13,  13,  13,  13,  13,  13,  13,  13,
-  13,  13,  13,  13,  13,  13,  13,  13,  13,  13,
-  13,  13,  13,  15,  15,  15,  15,  15,  15,  15,
+   0,   1,   1,  34,  34,  35,  35,  36,  35,  37,
+  38,  38,  41,  41,  43,  43,  43,  40,  40,  40,
+  19,  19,  18,  18,  18,  18,  44,  20,  20,  20,
+  20,  20,  21,  21,   9,   9,  14,  14,  13,  13,
+  22,  22,  10,  10,  46,  46,  48,  48,  33,  49,
+  33,  26,  26,  26,  26,  26,  28,  28,  28,  28,
+  28,  28,  27,  27,  27,  27,  27,  27,  27,  12,
+  50,  50,  32,  51,  32,  31,  31,  30,  30,  30,
+  30,  53,  53,  54,  54,  45,  45,  47,  47,  52,
+  52,  55,  39,  56,  42,  42,  42,  42,  42,  42,
+  42,  42,  42,  42,  42,  42,  42,  42,  42,  42,
+  42,  57,  57,  57,   7,   4,   3,   5,   6,   8,
+  58,   2,  59,  11,  16,  16,  29,  29,  15,  15,
   15,  15,  15,  15,  15,  15,  15,  15,  15,  15,
-  15,  21,  22,  22,  22,  22,  22,  22,  22,  23,
-  23 };
+  15,  15,  15,  15,  15,  15,  15,  15,  15,  15,
+  15,  15,  15,  17,  17,  17,  17,  17,  17,  17,
+  17,  17,  17,  17,  17,  17,  17,  17,  17,  17,
+  17,  23,  24,  24,  24,  24,  24,  24,  24,  25,
+  25 };
 short yyr2[]={
 
    0,   2,   0,   1,   1,   2,   3,   0,   4,   2,
@@ -443,37 +443,37 @@ short yyr2[]={
    2 };
 short yychk[]={
 
--1000,-   1,-  28,-  29, 256,-  17,-  16,-  40,-  18,  34,
-  33,-  20,-  19,-  10,  35,-   9,  49,  57,-  30,-  25,
--  49,  11,  50,-  12,-  26,-  51,   2, 256,-  18,-  40,
-  33,  52,   2,  52,   2,  57,  56,-  31,  50,  54,
--  26,-  25,-  26,-  25,-  48,  51,   2,  50,  54,-  52,
-  58,  50,  33,-  44,-  46,-  18,-  41,-  43,   2,-  50,
--  32,-  33,  51,  55,-  11,-  59,  51,  51,  51,  56,
-  51,  55,-  11,-  13,  52,-  15,  11,  14,   8,  31,
-  30,  48,  50,-  23,   2,   4,   5,   3,-  45,  57,
--  39,-  24,-  25,-  26,  22, 256,-  42,  56,  58,-  49,
--  25,-  34,-  35,-  56,-  16, 256,  52,  55,-  13,   2,
+-1000,-   1,-  34,-  35, 256,-  19,-  18,-  44,-  20,  34,
+  33,-  22,-  21,-  10,  35,-   9,  49,  57,-  32,-  27,
+-  30,  11,  50,-  12,-  28,-  31,   2, 256,-  20,-  44,
+  33,  52,   2,  52,   2,  57,  56,-  36,  50,  54,
+-  28,-  27,-  28,-  27,-  50,  51,   2,  50,  54,-  52,
+  58,  50,  33,-  46,-  48,-  20,-  14,-  13,   2,-  51,
+-  37,-  38,  51,  55,-  11,-  59,  51,  51,  51,  56,
+  51,  55,-  11,-  15,  52,-  17,  11,  14,   8,  31,
+  30,  48,  50,-  25,   2,   4,   5,   3,-  47,  57,
+-  33,-  26,-  27,-  28,  22, 256,-  45,  56,  58,-  30,
+-  27,-  39,-  40,-  56,-  18, 256,  52,  55,-  15,   2,
   55,  26,  56,  28,   6,   8,  29,  11,  27,  14,
-  17,  19,  23,  24,  21,  25,  58,-  53,-  54,-  13,
--  55,  52,  30,  54,  32,  50,-  15,-  15,-  15,-  15,
--  15,-  15,  50,-  21,-  13,-  18,  51,-  27,-  13,  50,
-  53,-  46,  56,  22,-   2,-  58,  53,-  43,-   2,-  38,
--  39,  57,  57,-  13,-  13,-  13,  58,-  13,  58,-  13,
-  58,-  13,  58,-  13,  58,-  13,-  13,  58,-  13,  58,
--  13,  58,-  13,-  13,-  13,-  13,-  13,-  42,  56,-  53,
--  13,   2,-  21,  51,  51,-  22,  50,  11,  56,  51,
--  47,-   2,-  13,-  16,-  36,  57,-  13,-  13,-  13,-  13,
--  13,-  13,-  13,-  13,  22,  53,-  54,-  42,  55,  51,
--  15,  54,  51,-  22,-  22,-  13,-  24,  57,-  30,-  37,
-  53,-  13,-  34,-   4,-   3,-   5,-   7,-   6,-   8,  41,
+  17,  19,  23,  24,  21,  25,  58,-  53,-  54,-  15,
+-  55,  52,  30,  54,  32,  50,-  17,-  17,-  17,-  17,
+-  17,-  17,  50,-  23,-  15,-  20,  51,-  29,-  15,  50,
+  53,-  48,  56,  22,-   2,-  58,  53,-  13,-   2,-  43,
+-  33,  57,  57,-  15,-  15,-  15,  58,-  15,  58,-  15,
+  58,-  15,  58,-  15,  58,-  15,-  15,  58,-  15,  58,
+-  15,  58,-  15,-  15,-  15,-  15,-  15,-  45,  56,-  53,
+-  15,   2,-  23,  51,  51,-  24,  50,  11,  56,  51,
+-  49,-   2,-  15,-  18,-  41,  57,-  15,-  15,-  15,-  15,
+-  15,-  15,-  15,-  15,  22,  53,-  54,-  45,  55,  51,
+-  17,  54,  51,-  24,-  24,-  15,-  26,  57,-  32,-  42,
+  53,-  15,-  39,-   4,-   3,-   5,-   7,-   6,-   8,  41,
   42,  36,  37,  57, 256,-  57,  38,  43,  44,  45,
-  40,   2,  47,  46,-  13,  53,  55,-  11,  51,  57,
-  57,-  37,-  37,-  37,-  37,-  14,-  13,-  37,  57,  57,
-  57,-  13,   2,  57,  53,-  37,  50,  50,  50,  50,
-  22,-  13,  22,  55,  50,  39,  43,  51,  57,  57,
--  13,-  13,-  14,-  13,  22,  51,  50,-  37,  51,  51,
-  57,  51,-  13,-  14,  51,  57,  57 };
+  40,   2,  47,  46,-  15,  53,  55,-  11,  51,  57,
+  57,-  42,-  42,-  42,-  42,-  16,-  15,-  42,  57,  57,
+  57,-  15,   2,  57,  53,-  42,  50,  50,  50,  50,
+  22,-  15,  22,  55,  50,  39,  43,  51,  57,  57,
+-  15,-  15,-  16,-  15,  22,  51,  50,-  42,  51,  51,
+  57,  51,-  15,-  16,  51,  57,  57 };
 short yydef[]={
 
    2,-   2,   1,   3,   4,   0,  20,  24,  25,  26,
@@ -645,31 +645,31 @@ int yyparse(void) {
 		switch(yym){
 			
 case 2:
-# line 133 "cgram1.y"
+# line 134 "cgram1.y"
 { ftnend(); } break;
 case 3:
-# line 136 "cgram1.y"
+# line 137 "cgram1.y"
 { curclass = SNULL;  blevel = 0; } break;
 case 4:
-# line 138 "cgram1.y"
+# line 139 "cgram1.y"
 { curclass = SNULL;  blevel = 0; } break;
 case 5:
-# line 142 "cgram1.y"
+# line 143 "cgram1.y"
 {  yypvt[-1].nodep->in.op = FREE; } break;
 case 6:
-# line 144 "cgram1.y"
+# line 145 "cgram1.y"
 {  yypvt[-2].nodep->in.op = FREE;
-			    if( paramno ) uerror( "Inappropriate parameter(s" );
+			    if( paramno ) uerror( "Inappropriate parameter(s)" );
 			    } break;
 case 7:
-# line 147 "cgram1.y"
+# line 148 "cgram1.y"
 {
 				defid( tymerge(yypvt[-1].nodep,yypvt[-0].nodep), curclass==STATIC?STATIC:EXTDEF );
-				refid( STP(yypvt[-0].nodep->tn.rval) );
+				refid( STP(yypvt[-0].nodep->sn.rsym) );
 				autooff = 0;
 				} break;
 case 8:
-# line 152 "cgram1.y"
+# line 153 "cgram1.y"
 {  
 			    if( blevel ) cerror( "fcn level error" );
 			    if( reached ) retstat |= NRETVAL; 
@@ -677,90 +677,90 @@ case 8:
 			    ftnend();
 			    } break;
 case 11:
-# line 163 "cgram1.y"
+# line 164 "cgram1.y"
 {  blevel = 1; } break;
 case 13:
-# line 168 "cgram1.y"
-{  bccode();
+# line 169 "cgram1.y"
+{  bccode( 0 );
 			    locctr(PROG);
 			    } break;
 case 14:
-# line 174 "cgram1.y"
+# line 175 "cgram1.y"
 {  yypvt[-1].nodep->in.op = FREE; } break;
 case 15:
-# line 176 "cgram1.y"
+# line 177 "cgram1.y"
 {  yypvt[-2].nodep->in.op = FREE; } break;
 case 17:
-# line 180 "cgram1.y"
+# line 181 "cgram1.y"
 { curclass = SNULL;  yypvt[-2].nodep->in.op = FREE; } break;
 case 18:
-# line 182 "cgram1.y"
+# line 183 "cgram1.y"
 { curclass = SNULL;  yypvt[-1].nodep->in.op = FREE; } break;
 case 19:
-# line 184 "cgram1.y"
+# line 185 "cgram1.y"
 {  curclass = SNULL; } break;
 case 21:
-# line 188 "cgram1.y"
+# line 189 "cgram1.y"
 {  yyval.nodep = mkty(INT,0,INT);  curclass = SNULL; } break;
 case 22:
-# line 191 "cgram1.y"
+# line 192 "cgram1.y"
 {  yyval.nodep = yypvt[-0].nodep; } break;
 case 24:
-# line 194 "cgram1.y"
+# line 195 "cgram1.y"
 {  yyval.nodep = mkty(INT,0,INT); } break;
 case 25:
-# line 196 "cgram1.y"
+# line 197 "cgram1.y"
 { curclass = SNULL ; } break;
 case 26:
-# line 201 "cgram1.y"
+# line 202 "cgram1.y"
 {  curclass = yypvt[-0].intval; } break;
 case 28:
-# line 206 "cgram1.y"
+# line 207 "cgram1.y"
 {  yypvt[-1].nodep->in.type = types( yypvt[-1].nodep->in.type, yypvt[-0].nodep->in.type, UNDEF );
 			    yypvt[-0].nodep->in.op = FREE;
 			    } break;
 case 29:
-# line 210 "cgram1.y"
+# line 211 "cgram1.y"
 {  yypvt[-2].nodep->in.type = types( yypvt[-2].nodep->in.type, yypvt[-1].nodep->in.type, yypvt[-0].nodep->in.type );
 			    yypvt[-1].nodep->in.op = yypvt[-0].nodep->in.op = FREE;
 			    } break;
 case 32:
-# line 218 "cgram1.y"
+# line 219 "cgram1.y"
 { yyval.nodep = dclstruct(yypvt[-4].intval); } break;
 case 33:
-# line 220 "cgram1.y"
-{  yyval.nodep = rstruct(yypvt[-0].intval,0);  stwart = instruct; } break;
+# line 221 "cgram1.y"
+{  yyval.nodep = rstruct(STP(yypvt[-0].yylong),0);  stwart = instruct; } break;
 case 34:
-# line 224 "cgram1.y"
-{  yyval.intval = bstruct(0,0); } break;
+# line 225 "cgram1.y"
+{  yyval.intval = bstruct((struct symtab *)0,0); } break;
 case 35:
-# line 226 "cgram1.y"
-{  yyval.intval = bstruct((struct symtab *)yypvt[-0].intval,0); } break;
+# line 227 "cgram1.y"
+{  yyval.intval = bstruct((struct symtab *)yypvt[-0].yylong,0); } break;
 case 38:
-# line 234 "cgram1.y"
-{  moedef( yypvt[-0].intval ); } break;
+# line 235 "cgram1.y"
+{  moedef( yypvt[-0].yylong ); } break;
 case 39:
-# line 236 "cgram1.y"
-{  strucoff = yypvt[-0].intval;  moedef( yypvt[-2].intval ); } break;
+# line 237 "cgram1.y"
+{  strucoff = yypvt[-0].intval;  moedef( yypvt[-2].yylong ); } break;
 case 40:
-# line 240 "cgram1.y"
+# line 241 "cgram1.y"
 { yyval.nodep = dclstruct(yypvt[-4].intval);  } break;
 case 41:
-# line 242 "cgram1.y"
-{  if( STP(yypvt[-0].intval)->sclass != STNAME && STP(yypvt[-0].intval)->sclass != UNAME )
-				yypvt[-0].intval = (intptr_t) lookup( &ntab[STP(yypvt[-0].intval)->sname], SMOS, 1, 1 );
-			    yyval.nodep = rstruct(yypvt[-0].intval,yypvt[-1].intval); } break;
+# line 243 "cgram1.y"
+{  if( STP(yypvt[-0].yylong)->sclass != STNAME && STP(yypvt[-0].yylong)->sclass != UNAME )
+				yypvt[-0].yylong = (intptr_t) lookup( &ntab[STP(yypvt[-0].yylong)->sname], SMOS, 1, 1 );
+			    yyval.nodep = rstruct(STP(yypvt[-0].yylong),yypvt[-1].intval); } break;
 case 42:
-# line 248 "cgram1.y"
-{  yyval.intval = bstruct(0,yypvt[-0].intval);  stwart=0; } break;
+# line 249 "cgram1.y"
+{  yyval.intval = bstruct((struct symtab *)0,yypvt[-0].intval);  stwart=0; } break;
 case 43:
-# line 250 "cgram1.y"
-{  yyval.intval = bstruct((struct symtab *)yypvt[-0].intval,yypvt[-1].intval);  stwart=0;  } break;
+# line 251 "cgram1.y"
+{  yyval.intval = bstruct((struct symtab *)yypvt[-0].yylong,yypvt[-1].intval);  stwart=0;  } break;
 case 46:
-# line 258 "cgram1.y"
+# line 259 "cgram1.y"
 { if( curclass != MOU ) curclass = SNULL;  stwart=0; yypvt[-1].nodep->in.op = FREE; } break;
 case 47:
-# line 260 "cgram1.y"
+# line 261 "cgram1.y"
 {  if( curclass != MOU ){
 				curclass = SNULL;
 				}
@@ -773,16 +773,16 @@ case 47:
 			    yypvt[-0].nodep->in.op = FREE;
 			    } break;
 case 48:
-# line 275 "cgram1.y"
+# line 276 "cgram1.y"
 { defid( tymerge(yypvt[-1].nodep,yypvt[-0].nodep), curclass);  stwart = instruct; } break;
 case 49:
-# line 276 "cgram1.y"
+# line 277 "cgram1.y"
 {yyval.nodep=yypvt[-2].nodep;} break;
 case 50:
-# line 277 "cgram1.y"
+# line 278 "cgram1.y"
 { (void)yypvt[-1].nodep; defid( tymerge(yypvt[-4].nodep,yypvt[-0].nodep), curclass);  stwart = instruct; } break;
 case 53:
-# line 283 "cgram1.y"
+# line 284 "cgram1.y"
 {  if( !(instruct&INSTRUCT) ) uerror( "field outside struct" );
 			    if( yypvt[-0].intval<0 || yypvt[-0].intval >= FIELD ){
 				uerror( "illegal field size" );
@@ -792,29 +792,29 @@ case 53:
 			    yyval.nodep = NIL;
 			    } break;
 case 54:
-# line 293 "cgram1.y"
+# line 294 "cgram1.y"
 {  if( !(instruct&INSTRUCT) ) uerror( "field outside struct" );
 			    falloc( (struct symtab *) 0, yypvt[-0].intval, -1, yypvt[-2].nodep );  /* alignment or hole */
 			    yyval.nodep = NIL;
 			    } break;
 case 55:
-# line 298 "cgram1.y"
+# line 299 "cgram1.y"
 {  yyval.nodep = NIL; } break;
 case 56:
-# line 303 "cgram1.y"
+# line 304 "cgram1.y"
 {  umul:
-				yyval.nodep = bdty( UNARY MUL, yypvt[-0].nodep, 0 ); } break;
+				yyval.nodep = bdty( UNARY MUL, yypvt[-0].nodep, 0L ); } break;
 case 57:
-# line 306 "cgram1.y"
+# line 307 "cgram1.y"
 {  uftn:
-				yyval.nodep = bdty( UNARY CALL, yypvt[-2].nodep, 0 );  } break;
+				yyval.nodep = bdty( UNARY CALL, yypvt[-2].nodep, 0L );  } break;
 case 58:
-# line 309 "cgram1.y"
+# line 310 "cgram1.y"
 {  uary:
 				if( yypvt[-2].nodep->in.op == LB ) uerror( "illegal null dimension" );
-				yyval.nodep = bdty( LB, yypvt[-2].nodep, 0 );  } break;
+				yyval.nodep = bdty( LB, yypvt[-2].nodep, 0L );  } break;
 case 59:
-# line 313 "cgram1.y"
+# line 314 "cgram1.y"
 {  bary:	/* WEGA: the dimension is a long (lcon_e) */
 				if( yypvt[-1].yylong <= 0 ) uerror( "zero or negative subscript" );
 				else if( yypvt[-1].yylong > 0x10000L ) uerror( "dimension too large" );
@@ -824,90 +824,93 @@ case 59:
 				yyval.nodep->in.right->fn.csiz = yyval.nodep->in.right->in.type = ctype( LONG );
 				} break;
 case 60:
-# line 322 "cgram1.y"
-{  yyval.nodep = bdty( NAME, NIL, yypvt[-0].intval );  } break;
+# line 323 "cgram1.y"
+{  yyval.nodep = bdty( NAME, NIL, yypvt[-0].yylong );  } break;
 case 61:
-# line 324 "cgram1.y"
+# line 325 "cgram1.y"
 { yyval.nodep=yypvt[-1].nodep; } break;
 case 62:
-# line 327 "cgram1.y"
+# line 328 "cgram1.y"
 {  goto umul; } break;
 case 63:
-# line 329 "cgram1.y"
+# line 330 "cgram1.y"
 {  goto uftn; } break;
 case 64:
-# line 331 "cgram1.y"
+# line 332 "cgram1.y"
 {  goto uary; } break;
 case 65:
-# line 333 "cgram1.y"
+# line 334 "cgram1.y"
 {  goto bary; } break;
 case 66:
-# line 335 "cgram1.y"
+# line 336 "cgram1.y"
 { yyval.nodep = yypvt[-1].nodep; } break;
 case 67:
-# line 337 "cgram1.y"
+# line 338 "cgram1.y"
 {
 				if( blevel!=0 ) uerror("fcn in bad context");
-				yyval.nodep = bdty( UNARY CALL, bdty(NAME,NIL,yypvt[-2].intval), 0 );
+				yyval.nodep = bdty( UNARY CALL, bdty(NAME,NIL,yypvt[-2].yylong), 0L );
 				stwart = 0;
 				} break;
 case 68:
-# line 343 "cgram1.y"
+# line 344 "cgram1.y"
 {
-				yyval.nodep = bdty( UNARY CALL, bdty(NAME,NIL,yypvt[-1].intval), 0 );
+				yyval.nodep = bdty( UNARY CALL, bdty(NAME,NIL,yypvt[-1].yylong), 0L );
 				stwart = 0;
 				} break;
 case 69:
-# line 350 "cgram1.y"
+# line 351 "cgram1.y"
 {
 				/* turn off typedefs for argument names */
 				stwart = SEENAME;
 				} break;
 case 70:
-# line 357 "cgram1.y"
-{ ftnarg( yypvt[-0].intval );  stwart = SEENAME; } break;
+# line 358 "cgram1.y"
+{ ftnarg( STP(yypvt[-0].yylong) );  stwart = SEENAME; } break;
 case 71:
-# line 359 "cgram1.y"
-{ ftnarg( yypvt[-0].intval );  stwart = SEENAME; } break;
+# line 360 "cgram1.y"
+{ ftnarg( STP(yypvt[-0].yylong) );  stwart = SEENAME; } break;
 case 73:
-# line 364 "cgram1.y"
+# line 365 "cgram1.y"
 {yyval.nodep=yypvt[-2].nodep;} break;
 case 74:
-# line 365 "cgram1.y"
+# line 366 "cgram1.y"
 { (void)yypvt[-1].nodep; } break;
 case 75:
-# line 369 "cgram1.y"
+# line 370 "cgram1.y"
 {  defid( yypvt[-0].nodep = tymerge(yypvt[-1].nodep,yypvt[-0].nodep), curclass);
-			    beginit(STP(yypvt[-0].nodep->tn.rval));
+			    beginit(STP(yypvt[-0].nodep->sn.rsym));
 			    } break;
+case 76:
+# line 374 "cgram1.y"
+{  yyval.nodep = yypvt[-1].nodep;  } break;
 case 77:
-# line 376 "cgram1.y"
+# line 378 "cgram1.y"
 {  nidcl( tymerge(yypvt[-1].nodep,yypvt[-0].nodep) ); } break;
 case 78:
-# line 378 "cgram1.y"
+# line 380 "cgram1.y"
 {  defid( tymerge(yypvt[-1].nodep,yypvt[-0].nodep), uclass(curclass) );
 			} break;
 case 79:
-# line 382 "cgram1.y"
+# line 384 "cgram1.y"
 {  doinit( yypvt[-0].nodep );
 			    endinit(); } break;
 case 80:
-# line 385 "cgram1.y"
+# line 387 "cgram1.y"
 {  endinit(); } break;
 case 83:
-# line 394 "cgram1.y"
+# line 396 "cgram1.y"
 {  doinit( yypvt[-0].nodep ); } break;
 case 84:
-# line 396 "cgram1.y"
+# line 398 "cgram1.y"
 {  irbrace(); } break;
 case 89:
-# line 408 "cgram1.y"
+# line 410 "cgram1.y"
 {  werror( "old-fashioned initialization" ); } break;
 case 91:
-# line 413 "cgram1.y"
+# line 415 "cgram1.y"
 {  ilbrace(); } break;
 case 92:
-# line 419 "cgram1.y"
+# line 421 "cgram1.y"
 {  --blevel;
 			    if( blevel == 1 ) blevel = 0;
 			    clearst( blevel );
@@ -918,7 +921,7 @@ case 92:
 			    bfend();
 			    } break;
 case 93:
-# line 431 "cgram1.y"
+# line 433 "cgram1.y"
 {  if( blevel == 1 ) dclargs();
 			    ++blevel;
 			    if( psavbc > &asavbc[BCSZ-2] ) cerror( "nesting too deep" );
@@ -928,22 +931,22 @@ case 93:
 			    psavbc += 2;
 			    } break;
 case 94:
-# line 442 "cgram1.y"
+# line 444 "cgram1.y"
 { ecomp( yypvt[-1].nodep ); } break;
 case 96:
-# line 445 "cgram1.y"
+# line 447 "cgram1.y"
 { deflab(yypvt[-1].intval);
 			   reached = 1;
 			   } break;
 case 97:
-# line 449 "cgram1.y"
+# line 451 "cgram1.y"
 {  if( yypvt[-1].intval != NOLAB ){
 				deflab( yypvt[-1].intval );
 				reached = 1;
 				}
 			    } break;
 case 98:
-# line 455 "cgram1.y"
+# line 457 "cgram1.y"
 {  branch(  contlab );
 			    deflab( brklab );
 			    if( (flostat&FBRK) || !(flostat&FLOOP)) reached = 1;
@@ -951,7 +954,7 @@ case 98:
 			    resetbc(0);
 			    } break;
 case 99:
-# line 462 "cgram1.y"
+# line 464 "cgram1.y"
 {  deflab( contlab );
 			    if( flostat & FCONT ) reached = 1;
 			    ecomp( buildtree( CBRANCH, buildtree( NOT, yypvt[-2].nodep, NIL ), bcon( yypvt[-6].intval ) ) );
@@ -960,7 +963,7 @@ case 99:
 			    resetbc(0);
 			    } break;
 case 100:
-# line 470 "cgram1.y"
+# line 472 "cgram1.y"
 {  deflab( contlab );
 			    if( flostat&FCONT ) reached = 1;
 			    if( yypvt[-2].nodep ) ecomp( yypvt[-2].nodep );
@@ -971,7 +974,7 @@ case 100:
 			    resetbc(0);
 			    } break;
 case 101:
-# line 480 "cgram1.y"
+# line 482 "cgram1.y"
 {  if( reached ) branch( brklab );
 			    deflab( yypvt[-1].intval );
 			    if( reached ) swend();
@@ -985,21 +988,21 @@ case 101:
 			    resetbc(FCONT);
 			    } break;
 case 102:
-# line 493 "cgram1.y"
+# line 495 "cgram1.y"
 {  if( brklab == NOLAB ) uerror( "illegal break");
 			    else if(reached) branch( brklab );
 			    flostat |= FBRK;
 			    reached = 0;
 			    } break;
 case 103:
-# line 499 "cgram1.y"
+# line 501 "cgram1.y"
 {  if( contlab == NOLAB ) uerror( "illegal continue");
 			    else branch( contlab );
 			    flostat |= FCONT;
 			    goto rch;
 			    } break;
 case 104:
-# line 505 "cgram1.y"
+# line 507 "cgram1.y"
 {  retstat |= NRETVAL;
 			    branch( retlab );
 			rch:
@@ -1007,11 +1010,11 @@ case 104:
 			    reached = 0;
 			    } break;
 case 105:
-# line 512 "cgram1.y"
+# line 514 "cgram1.y"
 {  register NODE *temp;
 			    idname = curftn;
 			    temp = buildtree( NAME, NIL, NIL );
-			    if( temp->in.type == TVOID ) uerror( "void function %s cannot return value", &ntab[STP(idname)->sname] );	/* /lib/cparse: the offset of the name, not the name */
+			    if( temp->in.type == TVOID ) uerror2( "void function %s cannot return value", &ntab[STP(idname)->sname] );	/* /lib/cparse: the offset of the name, not the name */
 			    temp->in.type = DECREF( temp->in.type );
 			    temp = buildtree( RETURN, temp, yypvt[-1].nodep );
 			    /* now, we have the type of the RHS correct */
@@ -1023,36 +1026,36 @@ case 105:
 			    reached = 0;
 			    } break;
 case 106:
-# line 527 "cgram1.y"
+# line 529 "cgram1.y"
 {  register NODE *q;
 			    q = block( FREE, NIL, NIL, INT|ARY, 0, INT );
-			    q->tn.rval = (intptr_t) (idname = (struct symtab *) yypvt[-1].intval);
+			    idname = (struct symtab *) yypvt[-1].yylong;
+			    q->sn.rsym = (intptr_t) idname;
 			    defid( q, ULABEL );
-			    STP(idname)->suse = -lineno;
 			    branch( (int) STP(idname)->offset );
 			    goto rch;
 			    } break;
 case 111:
-# line 541 "cgram1.y"
+# line 543 "cgram1.y"
 {  register NODE *q;
 			    q = block( FREE, NIL, NIL, INT|ARY, 0, LABEL );
-			    q->tn.rval = yypvt[-1].intval;
+			    q->sn.rsym = yypvt[-1].yylong;
 			    defid( q, LABEL );
 			    reached = 1;
 			    } break;
 case 112:
-# line 548 "cgram1.y"
+# line 550 "cgram1.y"
 {  addcase(yypvt[-1].nodep);
 			    reached = 1;
 			    } break;
 case 113:
-# line 552 "cgram1.y"
+# line 554 "cgram1.y"
 {  reached = 1;
 			    adddef();
 			    flostat |= FDEF;
 			    } break;
 case 114:
-# line 558 "cgram1.y"
+# line 560 "cgram1.y"
 {  savebc();
 			    if( !reached ) werror( "loop not entered at top");
 			    brklab = getlab();
@@ -1061,19 +1064,19 @@ case 114:
 			    reached = 1;
 			    } break;
 case 115:
-# line 567 "cgram1.y"
+# line 569 "cgram1.y"
 {  ecomp( buildtree( CBRANCH, yypvt[-1].nodep, bcon( yyval.intval=getlab()) ) ) ;
 			    reached = 1;
 			    } break;
 case 116:
-# line 572 "cgram1.y"
+# line 574 "cgram1.y"
 {  if( reached ) branch( yyval.intval = getlab() );
 			    else yyval.intval = NOLAB;
 			    deflab( yypvt[-2].intval );
 			    reached = 1;
 			    } break;
 case 117:
-# line 580 "cgram1.y"
+# line 582 "cgram1.y"
 {  savebc();
 			    if( !reached ) werror( "loop not entered at top");
 			    if( yypvt[-1].nodep->in.op == ICON && yypvt[-1].nodep->tn.lval != 0 ) flostat = FLOOP;
@@ -1084,7 +1087,7 @@ case 117:
 			    else ecomp( buildtree( CBRANCH, yypvt[-1].nodep, bcon( brklab) ) );
 			    } break;
 case 118:
-# line 591 "cgram1.y"
+# line 593 "cgram1.y"
 {  if( yypvt[-3].nodep ) ecomp( yypvt[-3].nodep );
 			    else if( !reached ) werror( "loop not entered at top");
 			    savebc();
@@ -1096,7 +1099,7 @@ case 118:
 			    else flostat |= FLOOP;
 			    } break;
 case 119:
-# line 603 "cgram1.y"
+# line 605 "cgram1.y"
 {  NODE *t;	/* WEGA: the value goes to a TEMP, kept in swtab for genswitch */
 			    savebc();
 			    brklab = getlab();
@@ -1122,38 +1125,38 @@ case 119:
 				yypvt[-1].nodep = bcon( 0 );
 				}
 			    swx = swp - swtab;
-			    *(NODE **)swp = (NODE *) tempnode( yypvt[-1].nodep->in.type, 0 );
+			    *(NODE **)swp = tempnode( yypvt[-1].nodep->in.type, 0 );
 			    ncopy( t = talloc(), *(NODE **)swp );
 			    t->tn.lval = -1;
-			    ecomp( block( ASSIGN, t, yypvt[-1].nodep, yypvt[-1].nodep->in.type, 0, yypvt[-1].nodep->fn.csiz ) );
+			    ecomp( block( ASSIGN, t, yypvt[-1].nodep, yypvt[-1].nodep->in.type, 0L, yypvt[-1].nodep->fn.csiz ) );
 			    ++swp;
 			    branch( yyval.intval = getlab() );
 			    swstart();
 			    reached = 0;
 			    } break;
 case 120:
-# line 639 "cgram1.y"
+# line 641 "cgram1.y"
 { yyval.intval=instruct; stwart=instruct=0; } break;
 case 121:
-# line 641 "cgram1.y"
+# line 643 "cgram1.y"
 {  yyval.intval = icons( yypvt[-0].nodep );  instruct=yypvt[-1].intval; } break;
 case 122:
-# line 643 "cgram1.y"
+# line 645 "cgram1.y"
 { yyval.intval=instruct; stwart=instruct=0; } break;
 case 123:
-# line 645 "cgram1.y"
+# line 647 "cgram1.y"
 {  yyval.yylong = lcons( yypvt[-0].nodep );  instruct=yypvt[-1].intval; } break;
 case 125:
-# line 649 "cgram1.y"
+# line 651 "cgram1.y"
 { yyval.nodep=0; } break;
 case 126:
-# line 653 "cgram1.y"
+# line 655 "cgram1.y"
 {  yyval.nodep = argdebug( yypvt[-0].nodep ); } break;
 case 127:
-# line 655 "cgram1.y"
+# line 657 "cgram1.y"
 {  yyval.nodep = buildtree( yypvt[-1].intval, yypvt[-2].nodep, argdebug( yypvt[-0].nodep ) ); } break;
 case 128:
-# line 659 "cgram1.y"
+# line 661 "cgram1.y"
 {
 			preconf:	/* WEGA: no precedence warnings */
 			precplaint:
@@ -1161,89 +1164,89 @@ case 128:
 			    yyval.nodep = buildtree( yypvt[-1].intval, yypvt[-2].nodep, yypvt[-0].nodep );
 			    } break;
 case 129:
-# line 666 "cgram1.y"
+# line 668 "cgram1.y"
 {  yypvt[-1].intval = COMOP;
 			    goto bop;
 			    } break;
 case 130:
-# line 670 "cgram1.y"
+# line 672 "cgram1.y"
 {  goto bop; } break;
 case 131:
-# line 672 "cgram1.y"
+# line 674 "cgram1.y"
 {  if(yychar==SHIFTOP) goto precplaint; else goto bop; } break;
 case 132:
-# line 674 "cgram1.y"
+# line 676 "cgram1.y"
 {  if(yychar==SHIFTOP ) goto precplaint; else goto bop; } break;
 case 133:
-# line 676 "cgram1.y"
+# line 678 "cgram1.y"
 {  if(yychar==PLUS||yychar==MINUS) goto precplaint; else goto bop; } break;
 case 134:
-# line 678 "cgram1.y"
+# line 680 "cgram1.y"
 {  goto bop; } break;
 case 135:
-# line 680 "cgram1.y"
+# line 682 "cgram1.y"
 {  goto preconf; } break;
 case 136:
-# line 682 "cgram1.y"
+# line 684 "cgram1.y"
 {  if( yychar==RELOP||yychar==EQUOP ) goto preconf;  else goto bop; } break;
 case 137:
-# line 684 "cgram1.y"
-{  if(yychar==RELOP||yychar==EQUOP) goto preconf; else goto bop; } break;
-case 138:
 # line 686 "cgram1.y"
 {  if(yychar==RELOP||yychar==EQUOP) goto preconf; else goto bop; } break;
-case 139:
+case 138:
 # line 688 "cgram1.y"
-{  goto bop; } break;
-case 140:
+{  if(yychar==RELOP||yychar==EQUOP) goto preconf; else goto bop; } break;
+case 139:
 # line 690 "cgram1.y"
 {  goto bop; } break;
-case 141:
+case 140:
 # line 692 "cgram1.y"
+{  goto bop; } break;
+case 141:
+# line 694 "cgram1.y"
 {  abop:
 				yyval.nodep = buildtree( ASG yypvt[-2].intval, yypvt[-3].nodep, yypvt[-0].nodep );
 				} break;
 case 142:
-# line 696 "cgram1.y"
-{  goto abop; } break;
-case 143:
 # line 698 "cgram1.y"
 {  goto abop; } break;
-case 144:
+case 143:
 # line 700 "cgram1.y"
 {  goto abop; } break;
-case 145:
+case 144:
 # line 702 "cgram1.y"
 {  goto abop; } break;
-case 146:
+case 145:
 # line 704 "cgram1.y"
 {  goto abop; } break;
-case 147:
+case 146:
 # line 706 "cgram1.y"
 {  goto abop; } break;
-case 148:
+case 147:
 # line 708 "cgram1.y"
 {  goto abop; } break;
-case 149:
+case 148:
 # line 710 "cgram1.y"
+{  goto abop; } break;
+case 149:
+# line 712 "cgram1.y"
 {  yyval.nodep=buildtree(QUEST, yypvt[-4].nodep, buildtree( COLON, yypvt[-2].nodep, yypvt[-0].nodep ) );
 			    } break;
 case 150:
-# line 713 "cgram1.y"
+# line 715 "cgram1.y"
 {  werror( "old-fashioned assignment operator" );  goto bop; } break;
 case 151:
-# line 715 "cgram1.y"
+# line 717 "cgram1.y"
 {  goto bop; } break;
 case 153:
-# line 719 "cgram1.y"
+# line 721 "cgram1.y"
 {  yyval.nodep = buildtree( yypvt[-0].intval, yypvt[-1].nodep, bcon(1) ); } break;
 case 154:
-# line 721 "cgram1.y"
+# line 723 "cgram1.y"
 { ubop:
 			    yyval.nodep = buildtree( UNARY yypvt[-1].intval, yypvt[-0].nodep, NIL );
 			    } break;
 case 155:
-# line 725 "cgram1.y"
+# line 727 "cgram1.y"
 {  if( ISFTN(yypvt[-0].nodep->in.type) || ISARY(yypvt[-0].nodep->in.type) ){
 				werror( "& before array or function: ignored" );
 				yyval.nodep = yypvt[-0].nodep;
@@ -1251,129 +1254,127 @@ case 155:
 			    else goto ubop;
 			    } break;
 case 156:
-# line 732 "cgram1.y"
+# line 734 "cgram1.y"
 {  goto ubop; } break;
 case 157:
-# line 734 "cgram1.y"
+# line 736 "cgram1.y"
 {
 			    yyval.nodep = buildtree( yypvt[-1].intval, yypvt[-0].nodep, NIL );
 			    } break;
 case 158:
-# line 738 "cgram1.y"
+# line 740 "cgram1.y"
 {  yyval.nodep = buildtree( yypvt[-1].intval==INCR ? ASG PLUS : ASG MINUS,
 						yypvt[-0].nodep,
 						bcon(1)  );
 			    } break;
 case 159:
-# line 743 "cgram1.y"
+# line 745 "cgram1.y"
 {  yyval.nodep = doszof( yypvt[-0].nodep ); } break;
 case 160:
-# line 745 "cgram1.y"
+# line 747 "cgram1.y"
 {  yyval.nodep = buildtree( CAST, yypvt[-2].nodep, yypvt[-0].nodep );
 			    yyval.nodep->in.left->in.op = FREE;
 			    yyval.nodep->in.op = FREE;
 			    yyval.nodep = yyval.nodep->in.right;
 			    } break;
 case 161:
-# line 751 "cgram1.y"
+# line 753 "cgram1.y"
 {  yyval.nodep = doszof( yypvt[-1].nodep ); } break;
 case 162:
-# line 753 "cgram1.y"
+# line 755 "cgram1.y"
 {  yyval.nodep = buildtree( UNARY MUL, buildtree( SUBSR, yypvt[-3].nodep, yypvt[-1].nodep ), NIL ); } break;
 case 163:
-# line 755 "cgram1.y"
+# line 757 "cgram1.y"
 {  if( Fflag ){ /* WEGA: -F writes the names of the called functions */
-				if( yypvt[-1].nodep->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP(yypvt[-1].nodep->tn.rval)->sname] );
+				if( yypvt[-1].nodep->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP(yypvt[-1].nodep->sn.rsym)->sname] );
 				else fprintf( Ffile, "*???*\n" );
 				}
 			    yyval.nodep=buildtree(UNARY CALL,yypvt[-1].nodep,NIL); } break;
 case 164:
-# line 761 "cgram1.y"
+# line 763 "cgram1.y"
 {  if( Fflag ){
-				if( yypvt[-2].nodep->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP(yypvt[-2].nodep->tn.rval)->sname] );
+				if( yypvt[-2].nodep->in.op == NAME ) fprintf( Ffile, "%s\n", &ntab[STP(yypvt[-2].nodep->sn.rsym)->sname] );
 				else fprintf( Ffile, "*???*\n" );
 				}
 			    yyval.nodep=buildtree(CALL,yypvt[-2].nodep,yypvt[-1].nodep); } break;
 case 165:
-# line 767 "cgram1.y"
+# line 769 "cgram1.y"
 {  if( yypvt[-1].intval == DOT ){
 				if( notlval( yypvt[-2].nodep ) ) uerror( "structure reference must be addressable" );
 				yypvt[-2].nodep = buildtree( UNARY AND, yypvt[-2].nodep, NIL );
 				}
-			    idname = (struct symtab *) yypvt[-0].intval;
+			    idname = (struct symtab *) yypvt[-0].yylong;
 			    yyval.nodep = buildtree( STREF, yypvt[-2].nodep, buildtree( NAME, NIL, NIL ) );
 			    } break;
 case 166:
-# line 775 "cgram1.y"
-{  idname = (struct symtab *) yypvt[-0].intval;
+# line 777 "cgram1.y"
+{  idname = (struct symtab *) yypvt[-0].yylong;
 			    /* recognize identifiers in initializations */
 			    if( blevel==0 && STP(idname)->stype == UNDEF ) {
 				register NODE *q;
 				werror( "undeclared initializer name %s", &ntab[STP(idname)->sname] );
 				q = block( FREE, NIL, NIL, INT, 0, INT );
-				q->tn.rval = (intptr_t) idname;
+				q->sn.rsym = (intptr_t) idname;
 				defid( q, EXTERN );
 				}
 			    yyval.nodep=buildtree(NAME,NIL,NIL);
-			    STP(yypvt[-0].intval)->suse = -lineno;
 			} break;
 case 167:
-# line 788 "cgram1.y"
+# line 789 "cgram1.y"
 {  yyval.nodep=bcon(0);
 			    yyval.nodep->tn.lval = lastcon;
-			    yyval.nodep->tn.rval = NONAME;
+			    yyval.nodep->sn.rsym = NONAME;
 			    if( yypvt[-0].intval ) yyval.nodep->fn.csiz = yyval.nodep->in.type = ctype(LONG);
 			    } break;
 case 168:
-# line 794 "cgram1.y"
+# line 795 "cgram1.y"
 {  yyval.nodep=buildtree(FCON,NIL,NIL);
 			    yyval.nodep->fpn.dval = dcon;
 			    } break;
 case 169:
-# line 798 "cgram1.y"
+# line 799 "cgram1.y"
 {  yyval.nodep = getstr(); /* get string contents */ } break;
 case 170:
-# line 800 "cgram1.y"
+# line 801 "cgram1.y"
 { yyval.nodep=yypvt[-1].nodep; } break;
 case 171:
-# line 804 "cgram1.y"
+# line 805 "cgram1.y"
 {
 			yyval.nodep = tymerge( yypvt[-1].nodep, yypvt[-0].nodep );
 			yyval.nodep->in.op = NAME;
 			yypvt[-1].nodep->in.op = FREE;
 			} break;
 case 172:
-# line 812 "cgram1.y"
-{ yyval.nodep = bdty( NAME, NIL, -1 ); } break;
+# line 813 "cgram1.y"
+{ yyval.nodep = bdty( NAME, NIL, -1L ); } break;
 case 173:
-# line 814 "cgram1.y"
-{ yyval.nodep = bdty( UNARY CALL, bdty(NAME,NIL,-1),0); } break;
+# line 815 "cgram1.y"
+{ yyval.nodep = bdty( UNARY CALL, bdty(NAME,NIL,-1L),0L); } break;
 case 174:
-# line 816 "cgram1.y"
-{  yyval.nodep = bdty( UNARY CALL, yypvt[-3].nodep, 0 ); } break;
+# line 817 "cgram1.y"
+{  yyval.nodep = bdty( UNARY CALL, yypvt[-3].nodep, 0L ); } break;
 case 175:
-# line 818 "cgram1.y"
+# line 819 "cgram1.y"
 {  goto umul; } break;
 case 176:
-# line 820 "cgram1.y"
+# line 821 "cgram1.y"
 {  goto uary; } break;
 case 177:
-# line 822 "cgram1.y"
+# line 823 "cgram1.y"
 {  goto bary;  } break;
 case 178:
-# line 824 "cgram1.y"
+# line 825 "cgram1.y"
 { yyval.nodep = yypvt[-1].nodep; } break;
 case 179:
-# line 828 "cgram1.y"
-{  if( STP(yypvt[-1].intval)->stype == UNDEF ){
+# line 829 "cgram1.y"
+{  if( STP(yypvt[-1].yylong)->stype == UNDEF ){
 				register NODE *q;
 				q = block( FREE, NIL, NIL, FTN|INT, 0, INT );
-				q->tn.rval = yypvt[-1].intval;
+				q->sn.rsym = yypvt[-1].yylong;
 				defid( q, EXTERN );
 				}
-			    idname = (struct symtab *) yypvt[-1].intval;
+			    idname = (struct symtab *) yypvt[-1].yylong;
 			    yyval.nodep=buildtree(NAME,NIL,NIL);
-			    STP(idname)->suse = -lineno;
 			} break;
 		}
 		goto yystack;  /* stack new state and value */

@@ -14,11 +14,12 @@ PASSES = {'cpp': ('host/cc/cpp/cpp', 'lib/cpp'), 'cparse': ('host/cc/cparse/scpa
 CRT0, LIBC = 'lib/scrt0.o', 'lib/slibc.a'
 CANDIDATES = {'host': 'host/cc/scc'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
-ZEUS = ('cpp', 'codgen', 'popt')	# the passes that are ZEUS 3.21's (compare/cchain/corpus.py)
+ZEUS = ('cpp', 'cparse', 'codgen', 'popt')	# the passes that are ZEUS 3.21's (compare/cchain/corpus.py)
 DEPENDS, ROOT_FILES, COMPANIONS = _c.derived(PASSES, CRT0, LIBC, ZEUS)
 HOST_ENV = _c.HOST_ENV
 host_setup = _c.make_host_setup(PROG, CANDIDATES['host'])
 normalize = _c.normalize
+host_fixed = _c.host_fixed
 
 
 def generate(g):

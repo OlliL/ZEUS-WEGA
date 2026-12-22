@@ -1,6 +1,6 @@
 # include "mfile1"
 
-static char sccsid[] __attribute__((unused)) = "@[$]sym1.c\t2.8  08/24/83 14:45:09 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)sym1.c\t1.2  8/28/84 - Zilog Inc";
 
 extern int ddebug;
 extern FILE *sfile;	/* the .S file: the symbols for the debugger */
@@ -176,16 +176,18 @@ void nidcl(NODE *p)
 
 	defid( p, class );
 
-	if( class==EXTDEF || class==STATIC ){
-		beginit( STP(p->tn.rval) );
+	if( class==STATIC ) bsscode( STP(p->sn.rsym) );
+	if( class==EXTDEF ){
+		beginit( STP(p->sn.rsym) );
 		endinit();
 		}
 	if( commflag ){
-		commdec( STP(p->tn.rval) );
+		commdec( STP(p->sn.rsym) );
 		commflag = 0;
 		}
 	if( class == AUTO ){
-		if( (sz = tsize( STP(p->tn.rval)->stype, STP(p->tn.rval)->dimoff, STP(p->tn.rval)->sizoff )/SZCHAR) > 0xfffe )
+		sz = tsize( STP(p->sn.rsym)->stype, STP(p->sn.rsym)->dimoff, STP(p->sn.rsym)->sizoff )/SZCHAR;
+		if( sz > 0xfffe )
 			uerror( "size too large" );
 		}
 	}
@@ -311,7 +313,7 @@ void tyreduce(NODE *p)
 		dstash( off );
 		}
 
-	p->tn.rval = p->in.left->tn.rval;
+	p->sn.rsym = p->in.left->sn.rsym;
 	p->in.type = p->in.left->in.type;
 
 	}
@@ -484,10 +486,10 @@ struct symtab *lookup(char *name, int s, int mk, int cls)
 	register char *t;
 	register char *u;
 	register struct symtab *q;
-	register struct symtab *prev;
-	register struct symtab *next;
 	int i;
 	int n;
+	register struct symtab *prev;
+	register struct symtab *next;
 
 	i = 0;
 	for( t = name; *t; ++t, ++i ) if( i >= ncharsig ) break;
@@ -654,19 +656,14 @@ void refid(struct symtab *p)
 void clearst(int lev)
 { /* clear entries of internal scope  from the symbol table */
 	register struct symtab *p, *prev, *next;
-	register int temp;
 	int i;
 
-	temp = lineno;
 	for( i=0; i<HASHSZ; ++i ){
 		for( p = hashtab[i], prev = 0; p; prev = p, p = next ){
 			next = (struct symtab *)((uintptr_t)p->slink ^ (uintptr_t)prev);
-			lineno = p->suse;
-			if( lineno < 0 ) lineno = - lineno;
 			if( p->slevel>lev ){ /* must clobber */
 				if( p->stype == UNDEF || ( p->sclass == ULABEL && lev < 2 ) ){
-					lineno = temp;
-					uerror( "%s undefined", &ntab[p->sname] );
+					uerror2( "%s undefined", &ntab[p->sname] );
 					}
 				if( lev >= 0 || (p->sflags & SREF) ) putsym( p );
 				if( p->sflags & SHIDES ) unhide( p, prev );
@@ -685,7 +682,6 @@ void clearst(int lev)
 				}
 			}
 		}
-	lineno = temp;
 	}
 
 /* the header of the .S file: magic (2), syms (4), names (4), tags (2), refs (2) */
@@ -756,22 +752,18 @@ void putsym(struct symtab *p)
 	x.s_f2 = 0;
 	x.s_f3 = 0;
 	x.s_x = -1;
-	if( (x.s_type&BTMASK) == STRTY && x.s_class != STNAME ){
+	x.s_tag = 0;	/* the original leaves it undefined for a structure that is never defined (issue #154) */
+	if( ((x.s_type&BTMASK) == STRTY && x.s_class != STNAME) || ((x.s_type&BTMASK) == UNIONTY && x.s_class != UNAME) ||
+			((x.s_type&BTMASK) == ENUMTY && x.s_class != ENAME) ){
 		if( (struct symtab *) dimtab[p->sizoff+3] ) x.s_tag = ((struct symtab *) dimtab[p->sizoff+3])->symno;
 		else x.s_tag = -1;
 		}
-	else if( x.s_class == STNAME ){
-		i = dimtab[p->sizoff+1];
+	else if( x.s_class == STNAME || x.s_class == UNAME || x.s_class == ENAME ){
+		if( (i = dimtab[p->sizoff+1]) >= 0 ){	/* else s_tag is left undefined */
 		x.s_tag = ntaglist;
-		if( i == -1 ){
-			/* a structure that is never defined: the original reads dimtab[-1], the word in front of the table, which
-			   is lregvar (the bss order of xdefs1.c), takes it for a symbol and writes its symno, the word at data
-			   address lregvar+24: a piece of the SCCS line at the start of the data (issue #178) */
-			if( lregvar ) taglist[ntaglist++] = origword( lregvar + 24 );
-			i = 0;
-			}
 		while( dimtab[i] ) taglist[ntaglist++] = ((struct symtab *) dimtab[i++])->symno;
 		taglist[ntaglist++] = dimtab[i];
+		}
 		}
 	else x.s_tag = 0;
 	put16( sfile, x.s_name );
@@ -787,14 +779,6 @@ void putsym(struct symtab *p)
 	shdr.h_syms += 22;
 	}
 
-int origword(int a)
-{ /* the word at data address a of the original /lib/cparse (and /lib/scparse): the start of its data */
-	static const unsigned char d[] = "\0\0@[$]cgram1.y\t2.5  10/06/83 12:58:30 Copr. 1981 87wega3.2.";
-
-	if( a < 0 || a + 1 >= (int) sizeof(d) ) cerror( "origword: address %d outside the start of the data", a );
-	return( (d[a] << 8) | d[a+1] );
-	}
-
 void putnames(void)
 { /* the names into the .S file */
 	int i;
@@ -802,7 +786,10 @@ void putnames(void)
 
 	pos = ftell( sfile );
 	if( blevel < 0 ) for( i=ntab_globals; i<NTABSZ; ++i ) sputc( ntab[i], sfile );
-	else for( i=0; i<ntabindx; ++i ) sputc( ntab[i], sfile );
+	else {
+		for( i=0; i<ntabindx; ++i ) sputc( ntab[i], sfile );
+		ntabindx = 0;
+		}
 	end = ftell( sfile );
 	shdr.h_names = end - pos;
 	}

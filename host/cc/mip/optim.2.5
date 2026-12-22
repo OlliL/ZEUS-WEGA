@@ -2,7 +2,7 @@
  * optim.2.5 (host): the port of src/common/cmd/cc/mip/optim.2.5 for cparse (optim1.c) and codgen (optim3.c); codgen's own
  * parts under PASS3 (mfile3), as there.
  */
-static char sccsid2[] __attribute__((unused)) = "@[$]optim\t2.5  10/06/83 10:17:28 Copr. 1981 87wega3.2.";
+static char sccsid2[] __attribute__((unused)) = "@(#)optim\t1.2  8/28/84 - Zilog Inc";
 
 # define SWAP(p,q) {sp=p; p=q; q=sp;}
 # define RCON(p) (p->in.right->in.op==ICON)
@@ -35,7 +35,13 @@ NODE *optim(NODE *p)
 	/* local optimizations, most of which are probably machine independent */
 
 	int o, ty;
-	register NODE *a, *b;
+	register NODE *a;
+# ifdef PASS3
+	register NODE *b;
+# else
+	NODE *t1;	/* ZEUS 3.21: one variable of the function in both places below */
+# define b t1
+# endif
 	int i __attribute__((unused));	/* (host: codgen does not use i and t) */
 	NODE *sp;
 	TWORD t __attribute__((unused));
@@ -136,7 +142,7 @@ NODE *optim(NODE *p)
 			p->tn.lval = 0;
 			return( p );
 # else
-			p->tn.rval = NONAME;
+			p->sn.rsym = NONAME;
 			p->tn.lval = 0;
 			p = clocal( p );
 			break;
@@ -154,7 +160,7 @@ NODE *optim(NODE *p)
 	case ER:
 		/* commutative ops; for now, just collect constants */
 		/* someday, do it right */
-		if( nncon(p->in.left) && ( !ISPTR(p->in.left->in.type) || LO(p) != ICON ) ||
+		if( (nncon(p->in.left) && ( !ISPTR(p->in.left->in.type) || LO(p) != ICON )) ||
 				( LCON(p) && !RCON(p) && !( RO(p) == REG && p->in.right->tn.rval == 15 ) &&
 				!ISPTR(p->in.type) ) ) SWAP( p->in.left, p->in.right );
 # if !defined(PASS3) || !defined(OLD_D23)
@@ -163,7 +169,11 @@ NODE *optim(NODE *p)
 # endif
 		/* make ops tower to the left, not the right */
 		if( RO(p) == o && !ISPTR(p->in.type) && !ISPTR(p->in.right->in.left->in.type) ){
+# ifdef PASS3
 			NODE *t1, *t2, *t3;
+# else
+			NODE *t2, *t3;
+# endif
 			t1 = p->in.left;
 			sp = p->in.right;
 			t2 = sp->in.left;
@@ -223,7 +233,7 @@ NODE *optim(NODE *p)
 			p->in.right->in.type = p->in.right->fn.csiz = INT;
 			RV(p) = i;
 			p->in.op = FREE;
-			p = buildtree( o, p->in.left, p->in.right );
+			p = buildtree( LS, p->in.left, p->in.right );
 			}
 
 		/* change +'s of negative consts back to - */
@@ -246,7 +256,11 @@ NODE *optim(NODE *p)
 		if( ISUNSIGNED(p->in.type) && nncon(a) && ispow2(a->tn.lval) > 0 ){
 			if( o == MOD || o == ASG MOD ){
 				p->in.op = (o == ASG MOD) ? ASG AND : AND;
-				a->tn.lval -= 1;
+				a->tn.lval--;
+# ifndef PASS3
+				if( p->in.left->in.type != p->in.type )
+					p->in.left = makety( p->in.left, p->in.type, p->fn.cdim, p->fn.csiz );
+# endif
 				a->in.type = p->in.left->in.type;
 				}
 			else {
@@ -299,6 +313,10 @@ NODE *optim(NODE *p)
 	return(p);
 	}
 
+# ifndef PASS3
+# undef b
+# endif
+
 int conval(NODE *p, int o, NODE *q)
 {
 	/* apply the op o to the lval part of p; if binary, rhs is val */
@@ -323,7 +341,8 @@ int conval(NODE *p, int o, NODE *q)
 			if( p->in.sname ) p->tn.lval = (CONSZ)((uint32_t)p->tn.lval + (uint32_t)val);
 			else p->tn.lval = (CONSZ)((uint32_t)(val & 0xffff) + (uint32_t)p->tn.lval) & 0x7f00ffffL;
 # else
-			p->tn.lval = (CONSZ)((uint32_t)(val & 0x7f00ffffL) + (uint32_t)p->tn.lval) & 0x7f00ffffL;
+			if( p->sn.rsym ) p->tn.lval = (CONSZ)((uint32_t)p->tn.lval + (uint32_t)val);
+			else p->tn.lval = (CONSZ)((uint32_t)p->tn.lval + (uint32_t)(uint16_t)val) & 0x7f00ffffL;
 # endif
 			}
 		else
@@ -335,7 +354,7 @@ int conval(NODE *p, int o, NODE *q)
 # ifdef PASS3
 				p->in.sname = q->in.sname ? q->in.sname : p->in.sname;
 # else
-				p->tn.rval = q->tn.rval;
+				p->sn.rsym = q->sn.rsym;
 # endif
 				}
 			}
@@ -346,9 +365,7 @@ int conval(NODE *p, int o, NODE *q)
 		else
 #endif
 		p->tn.lval -= val;
-# ifdef PASS3
 		if( p->in.type == UNSIGNED ) p->tn.lval &= 0xffffL;	/* ZEUS 3.21 */
-# endif
 		break;
 	case MUL:
 		p->tn.lval = (CONSZ)((uint32_t)p->tn.lval * (uint32_t)val);
@@ -376,7 +393,7 @@ int conval(NODE *p, int o, NODE *q)
 		break;
 	case RS:
 		i = val;
-		p->tn.lval = p->tn.lval >> i;
+		p->tn.lval >>= i;
 		break;
 
 	case UNARY MINUS:
@@ -434,8 +451,10 @@ int treeeq(NODE *p, NODE *q)
 	case LTYPE:
 # ifdef PASS3
 		if( o == NAME || o == ICON ) return( p->in.sname == q->in.sname && p->tn.lval == q->tn.lval );
-# endif
 		return( p->tn.lval == q->tn.lval && p->tn.rval == q->tn.rval );
+# else
+		return( p->tn.lval == q->tn.lval && p->sn.rsym == q->sn.rsym );
+# endif
 
 	case BITYPE:
 		if( !treeeq( p->in.right, q->in.right ) ) return( 0 );

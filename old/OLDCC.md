@@ -8,7 +8,7 @@ found, attempts, refuted ideas and removed switches are in `OLDCC_LOG.md`; which
 
 ## State
 
-With `make PROG CC=ccv0p` and strip these are byte-identical with the originals: cpp, cparse, scparse, codgen, scodgen,
+With `make PROG CC=ccv0p` and strip these are byte-identical with the originals of WEGA 3.1 (tag `v3.1-wega`; the passes in `src/common` are ZEUS 3.21's since increment 210): cpp, cparse, scparse, codgen, scodgen,
 popt, spopt. With v1: strip, ld, sh, csh, df, date, time, mv (also cp, ln), rm. With v1p: prs, objsu, error, bcheck, lint1, lint2. With v1l: lex, size, od (hd). With v1j: dd, write, rmdir, the acct programs of 01/04/83. With v0: dc, ranlib. With vc (sccvc): /bin/cas, /lib/gopt. With vm: the programs of 11/18/83 (make, diff, mail, ar, cpio, nl and others). v1l (the former v1q) builds libc modules of its time. Every file of `host/COVERAGE.md` built by an old compiler is exact.
 
 ## 1 Terms and building

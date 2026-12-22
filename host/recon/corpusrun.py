@@ -99,7 +99,8 @@ the caller: the modes of the files are not in the keys of the store.
 A host candidate that always has its fixes, while the build of src/ is the original byte for byte: host_keep(dir) of
 corpus.py gives what is needed of the original's files afterwards (kept with its result), and host_fixed(case, orig, host,
 kept, dir) is asked only for the candidate host and only when its result differs: the name of the fixed bug when every
-difference is one that this bug explains, else None (DIFF as ever). The other candidates are compared as before. The
+difference is one that this bug explains, else None (DIFF as ever). The other candidates are compared as before, but those
+of SHIPPED_FIXED in corpus.py (e.g. ('wega',): the sources have the same fix under -DSHIPPED) are asked too. The
 numbers of these cases are printed by the name of the bug
 Compared: per step its output (stdout, then stderr apart; after_step(argv, rc, out, err, dir) of the corpus may cut what the
 original leaves undefined) and exit status, afterwards every entry of the directory: type, mode, size,
@@ -1748,7 +1749,7 @@ def main():
     bad = []
     skipped = []
     native_na = {}	# per candidate: the cases with user: and those of NATIVE_NA (not for a native program)
-    known = {}	# the cases of the host candidate whose difference host_fixed() of corpus.py explains: label -> the reason
+    known = {}	# the cases whose difference host_fixed() of corpus.py explains: (label, candidate) -> the reason
     fixed_cases = []	# the cases compared with the original's result with its quirks fixed (fixed:, fixed())
 
     def one(job):
@@ -1831,11 +1832,11 @@ def main():
                     shutil.rmtree(rd(c), ignore_errors=True)
                 continue
             why = None
-            if c == 'host' and hasattr(cfg, 'host_fixed'):
+            if (c == 'host' or c in getattr(cfg, 'SHIPPED_FIXED', ())) and hasattr(cfg, 'host_fixed'):
                 why = cfg.host_fixed(cname, r1c, r2, r1.get('keep'), rd(c))
             if why:
                 store_write('ok', ckey, {'deps': r2['deps'], 'known': why})
-                known[label] = why
+                known[label, c] = why
                 res[c] = not msgs
                 if not keep:
                     shutil.rmtree(rd(c), ignore_errors=True)
@@ -1863,11 +1864,14 @@ def main():
                 bad.append(label)
                 print('DIFF %s: %s' % (label, '\n    '.join(msgs)), flush=True)
     if known:
-        n = {}
-        for why in known.values():
-            n[why] = n.get(why, 0) + 1
-        print('%s [host]: bugs of the original fixed in the host program, checked by host_fixed(): %s' % (
-            cfg.NAME, ', '.join('%s %d' % kv for kv in sorted(n.items()))), flush=True)
+        for c in cands:
+            n = {}
+            for (_, kc), why in known.items():
+                if kc == c:
+                    n[why] = n.get(why, 0) + 1
+            if n:
+                print('%s [%s]: bugs of the original fixed in the %s, checked by host_fixed(): %s' % (
+                    cfg.NAME, c, 'host program' if c == 'host' else 'shipped build', ', '.join('%s %d' % kv for kv in sorted(n.items()))), flush=True)
     for c in cands:
         na = native_na.get(c, 0)
         print('%s [%s]: %d of %d inputs identical (%d sources skipped%s%s)' % (

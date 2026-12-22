@@ -1,6 +1,6 @@
 # include "mfile1"
 
-static char sccsid[] __attribute__((unused)) = "@[$]vinit1.c\t2.3  10/06/83 13:13:44 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)vinit1.c\t1.2  8/28/84 - Zilog Inc";
 
 extern int regflag;	/* the flag at 0x1aa0 (char and short register variables get a word on the stack; name is a guess) */
 
@@ -18,12 +18,6 @@ int ilocctr = 0;  /* location counter for current initialization */
 
 	/* the string literals that are kept until the end of the function (putstrs) */
 
-void resetmem(char *p)
-{ /* give the memory of getmem back (name is a guess) */
-	/* brk( p ) of the original: getmem takes its hunks from malloc here */
-	memcur = memtop = p;
-	--memtop;
-	}
 
 void beginit(struct symtab *curid)
 {
@@ -53,8 +47,9 @@ void beginit(struct symtab *curid)
 		ilocctr = ISARY(p->stype)?ADATA:DATA;
 		locctr( ilocctr );
 		defalign( talign( p->stype, p->sizoff ) );
-		if( (sz = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR) > 0xfffe )
-			uerror( "size of %s too large", &ntab[p->sname] );
+		sz = (tsize( p->stype, p->dimoff, p->sizoff ) + 7) / SZCHAR;
+		if( sz > 0xfffe )
+			uerror2( "size of %s too large", &ntab[p->sname] );
 		else if( sectfull( 1, sz ) ) newsect( 1 );
 		lineid();
 		defnam( p );
@@ -158,7 +153,7 @@ NODE *getstr(void)
 		l = getlab();
 		strflg = 0;
 		savestr( 0, l ); /* get the contents */
-		if( curloc == STRNG && strhead && iclass != STATIC ) putstrs();
+		if( curloc == STRNG && iclass != STATIC ) putstrs();
 		locctr( oloc );
 		p = buildtree( STRING, NIL, NIL );
 		p->tn.rval = -l;
@@ -174,34 +169,45 @@ void putbyte(int v)
 	gotscal();
 	}
 
+static char wordbuf[10];	/* a word of the file of the strings */
+
+char *getword(void)
+{ /* the next word of the file of the strings (name is a guess) */
+	if( fscanf( strfile, "%s", wordbuf ) == EOF ) wordbuf[0] = 0;
+	getc( strfile );
+	return( wordbuf );
+	}
+
 void putstrs(void)
 { /* the string literals of the function into the .D file (name is a guess) */
 	char *s;
-	struct strlist *nextstr;
-	int i;
+	int n, i, c;
+	long end;
 
-	strcur = strhead;
-	do {
-		fprintf( dfile, "L%d:\n", strcur->s_lab );
-		s = strcur->s_str;
+	end = ftell( strfile );
+	fseek( strfile, 0L, 0 );
+	while( ftell( strfile ) < end ){
+		if( strcmp( s = getword(), "INIT" ) ) cerror( "bad temporary string file format: need INIT" );
+		if( fscanf( strfile, "%*o %d", &n ) != 1 ) n = 0;
+		n = -n;
+		fprintf( dfile, "L%d:\n", n );
 		i = 0;
-		do {
+		while( !strcmp( s = getword(), "CHAR" ) ){
 			if( i%8 == 0 ){
 				if( i ) fprintf( dfile, "\n" );
 				fprintf( dfile, "\t.byte\t" );
 				}
 			else fprintf( dfile, "," );
-			fprintf( dfile, "%%%x", *s & 0377 );
+			if( fscanf( strfile, "%x", (unsigned *) &c ) != 1 ) c = 0;
+			fprintf( dfile, "%%%x", c & 0377 );
 			++i;
-			} while( *s++ || i < strcur->s_len );
+			}
+		if( strcmp( s, "NIL" ) ) cerror( "bad temporary string file format: need NIL" );
 		fprintf( dfile, "\n" );
-		nextstr = strcur->s_next;	/* the original reads s_next after the free */
-		zfree( strcur->s_str );
-		zfree( strcur );
-		} while( (strcur = nextstr) );
+		}
 	fprintf( dfile, "    .even\n" );
-	strcur = 0;
-	strhead = 0;
+	if( ftell( strfile ) > end ) cerror( "error in temporary strings file: file too long" );
+	fseek( strfile, 0L, 0 );
 	}
 
 void endinit(void)
@@ -215,7 +221,7 @@ void endinit(void)
 	case AUTO:
 	case EXTERN:
 	case REGISTER:
-		if( strhead ) putstrs();
+		putstrs();
 		return;
 		}
 
@@ -254,12 +260,13 @@ void endinit(void)
 	vfdalign( (OFFSZ)AL_INIT );
 	inoff = 0;
 	iclass = SNULL;
-	if( (sz = (tsize( t, d, s ) + 15) / 16 * 2) > 0xfffe ) uerror( "size too large" );
+	sz = (tsize( t, d, s ) + 15) / 16 * 2;
+	if( sz > 0xfffe ) uerror( "size too large" );
 #ifdef SEG
 	else if( sectfull( 1, sz ) ) uerror( "section overflow, first dim size = %d", (int)dimtab[d] );
 #endif
 	else sectadd( 1, sz );
-	if( strhead ) putstrs();
+	putstrs();
 
 	}
 void doinit(NODE *p)
@@ -296,7 +303,7 @@ void doinit(NODE *p)
 	case REGISTER:
 		/* do the initialization and get out, without regard
 		    for filing out the variable with zeros, etc. */
-		bccode();
+		bccode( 1 );
 		idname = pstk->in_id;
 		p = buildtree( ASSIGN, buildtree( NAME, NIL, NIL ), p );
 		ecomp(p);

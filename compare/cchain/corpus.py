@@ -27,7 +27,7 @@ SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among t
 
 # the passes that are ZEUS 3.21's (increment 210): the original driver runs them from ZEUS_ROOT, laid over the tree of WEGA; the
 # others are still WEGA's. A pass that becomes ZEUS's is added here (also in compare/scchain/corpus.py)
-ZEUS = ('cpp', 'codgen', 'popt')
+ZEUS = ('cpp', 'cparse', 'codgen', 'popt')
 
 
 def derived(passes, crt0, libc, zeus):
@@ -64,6 +64,15 @@ def normalize(what, data):
         return data
     data = data.replace(os.path.join(corpusc.root(), 'usr', 'include'), '/usr/include')
     return re.sub(r'cc\.-?[0-9]+', 'cc.PID', data)
+
+
+def host_fixed(name, orig, host, kept, d):
+    """the original cparse (scparse) dies when a structure that is never defined is initialized, the host program stops with a message
+    (issue #154; the same in compare/cparse/corpus.py)"""
+    o, h = ''.join(orig['steps']), ''.join(host['steps'])
+    if 'Termination code : 13 in /lib/' in o and 'parse' in o and ('cannot recover from earlier errors' in h or 'insane structure member list' in h):
+        return 'undefined-struct'
+    return None
 
 
 def prepare_link(src, work):

@@ -1,12 +1,12 @@
 # include "mfile1"
 
 
-static char sccsid[] __attribute__((unused)) = "@[$]pftn1.c\t2.7  08/24/83 14:40:11 Copr. 1981 87wega3.2.";
+static char sccsid[] __attribute__((unused)) = "@(#)pftn1.c\t1.2  8/28/84 - Zilog Inc";
 
 	/* defines used for getting things off of the initialization stack */
 
 
-int pregfull = 0;	/* the parameter registers are used up (getpreg) */
+static int pregfull;	/* the parameter registers are used up (getpreg) */
 int pregvar, pfregvar;	/* the next parameter register, the next float one */
 
 
@@ -61,15 +61,12 @@ void defid(NODE *q, int class)
 	int scl;
 	int dsym, ddef;
 	int slev, temp;
-	int len;
-	char *cp1, *cp2;	/* cp1 also walks over paramstk */
-# define PSYM (*(struct symtab **)cp1)
 
 	if( q == NIL ) return;  /* an error was detected */
 
 	if( q < node || q >= &node[TREESZ] ) cerror( "defid call" );
 
-	idp = STP(q->tn.rval);
+	idp = STP(q->sn.rsym);
 
 	if( idp == 0 ) cerror( "tyreduce" );
 	p = idp;
@@ -86,7 +83,7 @@ void defid(NODE *q, int class)
 		if( blevel==1 && stp!=FARG ) switch( class ){
 
 		default:
-			if(!(class&FIELD)) uerror( "declared argument %s is missing", &ntab[p->sname] );
+			if(!(class&FIELD)) uerror2( "declared argument %s is missing", &ntab[p->sname] );
 		case MOS:
 		case STNAME:
 		case MOU:
@@ -100,48 +97,21 @@ void defid(NODE *q, int class)
 		}
 	scl = p->sclass;
 	if( class == PARAM && blevel == 1 && stp != FARG && !(class&FIELD) )
-		uerror( "declared argument %s is missing", &ntab[p->sname] );
+		uerror2( "declared argument %s is missing", &ntab[p->sname] );
 	if( type != stp ) goto mismatch;
 	/* test (and possibly adjust) dimensions */
 	dsym = p->dimoff;
 	ddef = q->fn.cdim;
-	temp = type;
-	goto dimtest;
-dimloop:
-	{
+	for( temp=type; temp&TMASK; temp = DECREF(temp) ){
 		if( ISARY(temp) ){
-			if( dimtab[dsym] ){
-				if( dimtab[ddef]!=0 && dimtab[dsym] != dimtab[ddef] ){
-				mismatch:	/* WEGA: this block stands here in the original */
-				/* WEGA: members and structure names have their own name space */
-				if( ( (class==MOU || class==MOS || class&FIELD) && (scl==MOU || scl==MOS || scl&FIELD) ) ||
-						( (class==MOU || class==MOS || class&FIELD) && (scl==UNAME || scl==STNAME) ) ||
-						( (class==UNAME || class==STNAME) && (scl==MOU || scl==MOS || class&FIELD) ) ){
-					p->sflags |= SMEMB;
-					cp1 = (char *) &paramstk[paramno-1];
-					mtest:
-					while( PSYM ){
-						if( PSYM->sclass == STNAME || PSYM->sclass == UNAME ) break;
-						if( PSYM->sflags&SMEMB && !strcmp( &ntab[p->sname], &ntab[PSYM->sname] ) ){
-							uerror( "redeclaration1 of: %s", &ntab[p->sname] );
-							break;
-							}
-						goto mstep;
-						}
-					p = (struct symtab *) copysym( &idp );
-					goto enter;
-					}
-					goto redecl;
-					}
+			if( dimtab[dsym] == 0 ) dimtab[dsym] = dimtab[ddef];
+			else if( dimtab[ddef]!=0 && dimtab[dsym] != dimtab[ddef] ){
+				goto mismatch;
 				}
-			else dimtab[dsym] = dimtab[ddef];
 			++dsym;
 			++ddef;
 			}
 		}
-	temp = DECREF(temp);
-dimtest:
-	if( temp&TMASK ) goto dimloop;
 
 	/* check that redeclarations are to the same structure */
 	if( (temp==STRTY||temp==UNIONTY||temp==ENUMTY) && p->sizoff != q->fn.csiz &&
@@ -239,31 +209,45 @@ dimtest:
 		;  /* mismatch.. */
 
 		}
-	goto mismatch;
+	mismatch:
+	/* allow nonunique structure/union member names */
+	/* WEGA: members and structure names have their own name space */
 
-	mstep:
-	cp1 -= sizeof(paramstk[0]);
-	goto mtest;
-
-	redecl:
+	if( ( (class==MOU || class==MOS || class&FIELD) && (scl==MOU || scl==MOS || scl&FIELD) ) ||
+			( (class==MOU || class==MOS || class&FIELD) && (scl==UNAME || scl==STNAME) ) ||
+			( (class==UNAME || class==STNAME) && (scl==MOU || scl==MOS || class&FIELD) ) ){/* make a new entry */
+		struct symtab ** memp;
+		p->sflags |= SMEMB;
+		/* determine if name has occurred in this structure/union */
+		for( memp = (struct symtab **) &paramstk[paramno-1];
+			/* while */ *memp && (*memp)->sclass != STNAME
+				&& (*memp)->sclass != UNAME;
+			/* iterate */ --memp){
+			if( (*memp)->sflags & SMEMB && !strcmp( &ntab[p->sname], &ntab[(*memp)->sname] ) ){
+				uerror2( "redeclaration1 of: %s", &ntab[p->sname] );
+				break;
+				}
+			}
+		p = (struct symtab *) copysym( &idp ); /* update p and idp to new entry */
+		goto enter;
+		}
 	if( blevel > slev && class != EXTERN && !( class == LABEL && slev >= 2 ) ){
-		idp = (struct symtab *) hide( p ); q->tn.rval = (intptr_t) idp;
+		idp = (struct symtab *) hide( p ); q->sn.rsym = (intptr_t) idp;
 		p = idp;
 		goto enter;
 		}
-	uerror( "redeclaration of %s", &ntab[p->sname] );
+	uerror2( "redeclaration of %s", &ntab[p->sname] );
 	if( class==EXTDEF && ISFTN(type) ) curftn = idp;
 	return;
 
 	enter:  /* make a new entry */
 
-	if( type == UNDEF ) uerror( "%s", "illegal use of void type" );
+	if( type == UNDEF && class != TYPEDEF ) uerror2( "%s", "illegal use of void type" );
 	p->stype = type;
 	p->sclass = class;
 	p->slevel = blevel;
 	p->sfld8 = ftnno+1;
 	p->offset = NOOFFSET;
-	p->suse = lineno;
 	p->symno = symcount++;
 	if( class == STNAME || class == UNAME || class == ENAME ) {
 		p->sizoff = curdim;
@@ -318,6 +302,9 @@ dimtest:
 		p->slevel = 0;
 		if( blevel ) refid( idp );
 		if( blevel ){ /* the name goes to the globals at the top of ntab */
+			int len;
+			char *cp1, *cp2;
+
 			len = strlen( &ntab[p->sname] ) + 1;
 			ntab_globals -= len;
 			cp1 = &ntab[ntab_globals];
@@ -362,16 +349,6 @@ void psave(intptr_t i)
 	paramstk[ paramno++ ] = i;
 	}
 
-void psavel(long l)
-{ /* a long on the parameter stack (two words) */
-	register intptr_t *ip;
-
-	if( paramno >= PARAMSZ-1 ){
-		cerror( "parameter stack overflow");
-		}
-	*(long *)(ip = &paramstk[paramno]) = l;
-	paramno += 2;
-	}
 
 int firstfn = 1;	/* no function has been ended yet */
 long maxoff;	/* written into the function head by ftnend (set by initpreg) */
@@ -436,10 +413,10 @@ void argalloc(NODE *a[], int n)
 
 	j = 0;
 	for( i=n-1; i>=0; --i ){
-		p = STP(a[i]->tn.rval);
+		p = STP(a[i]->sn.rsym);
 		if( p->sfldc == 1 && p->stype != DOUBLE ){
 			if( j ){
-				q = STP(a[j]->tn.rval);
+				q = STP(a[j]->sn.rsym);
 				sz = (tsize( q->stype, q->dimoff, q->sizoff ) + 15) / 16;
 				if( -a[j]->tn.lval + sz != -a[i]->tn.lval )
 					autooff += (-a[i]->tn.lval + a[j]->tn.lval - sz) * SZINT;
@@ -449,7 +426,7 @@ void argalloc(NODE *a[], int n)
 			}
 		}
 	for( i=n-1; i>=0; --i ){
-		p = STP(a[i]->tn.rval);
+		p = STP(a[i]->sn.rsym);
 		if( p->sfldc == 1 && p->stype == DOUBLE ){
 			if( oalloc( p, &autooff ) ) cerror( "bad argument" );
 			}
@@ -461,7 +438,6 @@ void dclargs(void)
 	int i, n;
 	register struct symtab *p;
 	register NODE *q, *t;
-	register struct symtab *s;
 	NODE *args[PARAMSZ] = { 0 };
 	OFFSZ off;
 
@@ -470,7 +446,7 @@ void dclargs(void)
 	tmpno = 0;
 	tmpoff = 0;
 	off = ARGINIT;
-	for( i=n; i<paramno; ++i ){
+	for( i=0; i<paramno; ++i ){
 		p = STP(paramstk[i]);
 		{ /* the name of a parameter goes to the locals of ntab */
 			char *dst, *src;
@@ -488,18 +464,19 @@ void dclargs(void)
 			}
 		if( p->stype == FARG ) {
 			q = block( NAME, NIL, NIL, INT, 0, INT );
-			q->tn.rval = (intptr_t) p;
+			q->sn.rsym = (intptr_t) p;
 			defid( q, PARAM );
 			}
 		else {
 			q = block( NAME, NIL, NIL, p->stype, 0, p->sizoff );
-			q->tn.rval = (intptr_t) p;
+			q->sn.rsym = (intptr_t) p;
 			}
 		args[n++] = q;
 		q->tn.lval = getpreg( p, p->stype );
 		if( p->sfldc == 2 ){ /* on the stack: the offset */
 			long o;
 			char c;
+			struct symtab *s;
 
 			s = STP(paramstk[i]);
 			c = s->sclass;
@@ -520,12 +497,12 @@ void dclargs(void)
 		t = args[0];
 		for( i=1; i<n; ++i ) t = block( CM, args[i], t, 0, 0, 0 );
 		q = block( NAME, NIL, NIL, curftn->stype, 0, curftn->sizoff );
-		q->tn.rval = (intptr_t) curftn;
+		q->sn.rsym = (intptr_t) curftn;
 		t = block( PROC, q, t, q->in.type, 0, 0 );
 		}
 	else {
 		q = block( NAME, NIL, NIL, curftn->stype, 0, curftn->sizoff );
-		q->tn.rval = (intptr_t) curftn;
+		q->sn.rsym = (intptr_t) curftn;
 		t = block( UPROC, q, NIL, q->in.type, 0, 0 );
 		}
 	bfcode( (struct symtab **) paramstk, paramno );
@@ -578,7 +555,6 @@ void setreg(struct symtab *p, TWORD t)
 
 void initpreg(void)
 { /* before the parameters of a function */
-
 	pregfull = 0;
 	pregvar = 7;
 	pfregvar = 19;
@@ -606,10 +582,6 @@ char getpreg(struct symtab *p, TWORD t)
 			k = (tsize( STRTY, p->dimoff, p->sizoff ) + 7) / 8;
 			if( k == 2 ) goto intreg;
 			if( k == 4 ) goto longreg;
-			if( k == 8 && pregvar == 7 ){
-				pregvar -= 3;
-				goto intreg;
-				}
 			break;
 		gotreg:
 			return( pregvar-- );
@@ -638,31 +610,34 @@ char getpreg(struct symtab *p, TWORD t)
 	return( 15 );
 	}
 
-NODE *rstruct(intptr_t idn, int soru)
+NODE *rstruct(struct symtab *idn, int soru)
 { /* reference to a structure or union, with no definition */
 	register struct symtab *p;
 	register NODE *q;
-	p = STP(idn);
+	p = idn;
 	switch( p->stype ){
 
 	case UNDEF:
 	def:
 		q = block( FREE, NIL, NIL, 0, 0, 0 );
-		q->tn.rval = idn;
+		q->sn.rsym = (long) idn;
 		q->in.type = (soru&INSTRUCT) ? STRTY : ( (soru&INUNION) ? UNIONTY : ENUMTY );
 		defid( q, (soru&INSTRUCT) ? STNAME : ( (soru&INUNION) ? UNAME : ENAME ) );
 		break;
 
 	case STRTY:
 		if( soru & INSTRUCT ) break;
+		uerror2( "%s previously defined as struct", &ntab[p->sname] );
 		goto def;
 
 	case UNIONTY:
 		if( soru & INUNION ) break;
+		uerror2( "%s previously defined as union", &ntab[p->sname] );
 		goto def;
 
 	case ENUMTY:
 		if( !(soru&(INUNION|INSTRUCT)) ) break;
+		uerror2( "%s previously defined as enum", &ntab[p->sname] );
 		goto def;
 
 		}
@@ -675,7 +650,7 @@ void moedef(intptr_t idn)
 	register NODE *q;
 
 	q = block( FREE, NIL, NIL, MOETY, 0, 0 );
-	q->tn.rval = idn;
+	q->sn.rsym = idn;
 	if( idn ) defid( q, MOE );
 	}
 
@@ -685,11 +660,11 @@ int bstruct(struct symtab *idn, int soru)
 
 	psave( instruct );
 	psave( curclass );
-	psavel( strucoff );
+	psave( strucoff );
 	strucoff = 0;
 	instruct = soru;
 	q = block( FREE, NIL, NIL, 0, 0, 0 );
-	q->tn.rval = (intptr_t) idn;
+	q->sn.rsym = (intptr_t) idn;
 	if( instruct==INSTRUCT ){
 		curclass = MOS;
 		q->in.type = STRTY;
@@ -705,32 +680,31 @@ int bstruct(struct symtab *idn, int soru)
 		q->in.type = ENUMTY;
 		if( idn ) defid( q, ENAME );
 		}
-	psave( (intptr_t) (idn = STP(q->tn.rval)) );
-	if( idn ) idn->suse = lineno;
-	return( paramno-5 );
+	psave( (intptr_t) (idn = STP(q->sn.rsym)) );
+	return( paramno-4 );
 	}
 
 NODE *dclstruct(int oparam)
 {
 	register struct symtab *p;
-	intptr_t i;
 	int al, sa, szindex;
 	register TWORD temp;
+	int i;
 	int high, low;
 	OFFSZ sz;
 
 	/* paramstack contains:
 		paramstack[ oparam ] = previous instruct
 		paramstack[ oparam+1 ] = previous class
-		paramstk[ oparam+2, oparam+3 ] = previous strucoff (a long)
-		paramstk[ oparam+4 ] = structure name
+		paramstk[ oparam+2 ] = previous strucoff
+		paramstk[ oparam+3 ] = structure name
 
-		paramstk[ oparam+5, ... ]  = member entries
+		paramstk[ oparam+4, ... ]  = member entries
 
 		*/
 
 
-	if( (i=paramstk[oparam+4]) == 0 ){
+	if( (p = STP(paramstk[oparam+3])) == 0 ){
 		szindex = curdim;
 		dstash( (OFFSZ) 0 );  /* size */
 		dstash( (OFFSZ) -1 );  /* index to member names */
@@ -738,7 +712,7 @@ NODE *dclstruct(int oparam)
 		dstash( (OFFSZ) -lineno );	/* the (missing) name */
 		}
 	else {
-		szindex = STP(i)->sizoff;
+		szindex = p->sizoff;
 		}
 
 	temp = (instruct&INSTRUCT)?STRTY:((instruct&INUNION)?UNIONTY:ENUMTY);
@@ -749,7 +723,7 @@ NODE *dclstruct(int oparam)
 
 	high = low = 0;
 
-	for( i = oparam+5;  i< paramno; ++i ){
+	for( i = oparam+4;  i< paramno; ++i ){
 		p = STP(paramstk[i]);
 		dstash( (OFFSZ) (intptr_t) p );
 		if( temp == ENUMTY ){
@@ -766,7 +740,7 @@ NODE *dclstruct(int oparam)
 			sz = tsize( p->stype, p->dimoff, p->sizoff );
 			}
 		if( sz == 0 ){
-			uerror( "illegal zero sized structure member: %s", &ntab[p->sname] );
+			uerror2( "illegal zero sized structure member: %s", &ntab[p->sname] );
 			}
 		if( sz > strucoff ) strucoff = sz;  /* for use with unions */
 		SETOFF( al, sa );
@@ -786,9 +760,9 @@ NODE *dclstruct(int oparam)
 	if( strucoff == 0 ) uerror( "zero sized structure" );
 	dimtab[ szindex ] = strucoff;
 	dimtab[ szindex+2 ] = al;
-	dimtab[ szindex+3 ] = paramstk[ oparam+4 ];
+	dimtab[ szindex+3 ] = paramstk[ oparam+3 ];
 
-	strucoff = *(long *)&paramstk[ oparam+2 ];
+	strucoff = paramstk[ oparam+2 ];
 	paramno = oparam;
 
 	return( mkty( temp, 0, szindex ) );
@@ -806,14 +780,14 @@ void yyaccpt(void)
 	ftnend();
 	}
 
-void ftnarg(intptr_t idn)
+void ftnarg(struct symtab *idn)
 {
-	if( STP(idn)->stype != UNDEF ){
-		idn = (intptr_t) hide( STP(idn));
+	if( idn->stype != UNDEF ){
+		idn = hide( idn );
 		}
-	STP(idn)->stype = FARG;
-	STP(idn)->sclass = PARAM;
-	psave( idn );
+	idn->stype = FARG;
+	idn->sclass = PARAM;
+	psave( (long) idn );
 	}
 
 int talign(unsigned ty, int s)
