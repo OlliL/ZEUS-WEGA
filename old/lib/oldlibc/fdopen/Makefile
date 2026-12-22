@@ -9,8 +9,8 @@ CAS = cas
 
 objs: 0_1.o 0_2.o 0_3.o
 
-0_1.o: ../../../../src/common/lib/libc/common/stdio/fdopen.c
-	$(CCV0P) -O -I../../../../src/common/lib/libc/common/stdio -c ../../../../src/common/lib/libc/common/stdio/fdopen.c ; mv fdopen.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/stdio/fdopen.c
+	$(CCV0P) -O -I../../../../old/lib/libc/common/stdio -c ../../../../old/lib/libc/common/stdio/fdopen.c ; mv fdopen.o 0_1.o
 
 0_2.o: 0_2.c
 	$(CCV0) -O -c 0_2.c

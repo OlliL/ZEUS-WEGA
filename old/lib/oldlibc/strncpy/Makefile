@@ -10,14 +10,14 @@ CAS = cas
 
 objs: 0_1.o 0_2.o 0_3.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/strncpy.c
-	$(CCV0P) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/strncpy.c ; mv strncpy.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/strncpy.c
+	$(CCV0P) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/strncpy.c ; mv strncpy.o 0_1.o
 
-0_2.o: ../../../../src/common/lib/libc/common/gen/strncpy.c
-	$(CCV1) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/strncpy.c ; mv strncpy.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/gen/strncpy.c
+	$(CCV1) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/strncpy.c ; mv strncpy.o 0_2.o
 
 # 0_3 (acct 01/83): ccv1j
-0_3.o: ../../../../src/common/lib/libc/common/gen/strncpy.c
-	$(CCV1J) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/strncpy.c ; mv strncpy.o 0_3.o
+0_3.o: ../../../../old/lib/libc/common/gen/strncpy.c
+	$(CCV1J) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/strncpy.c ; mv strncpy.o 0_3.o
 
 .PHONY: objs

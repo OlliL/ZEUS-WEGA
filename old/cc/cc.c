@@ -292,7 +292,8 @@ char	*alloc(), *savestr(), *cat(), *basename(), *lastchar(), *setsuf(), *cutsuf(
 /*
  * The old compilers (not in the originals): their own passes, /lib/vN and /lib/old, are looked for relative to the directory
  * of the driver (DIR/ccvN: DIR/../lib/vN), so that the tree of make oldinstall can stand anywhere: the passes, and cpp, cas, ld,
- * sld of WEGA 3.1 in /lib/vw (increment 205; v0, v0p, vc: the cas of /lib/old). The rest (gopt, crt0.o, libc.a) is that of the system.
+ * sld, libc.a, slibc.a of WEGA 3.1 in /lib/vw (increment 205; v0, v0p, vc: the cas of /lib/old). gopt and crt0.o are the system's
+ * (ZEUS 3.21 changes only the strings of gopt, crt0.o not at all).
  */
 static char	*owndir;	/* the directory of the driver with a / at its end, 0: not found */
 
@@ -370,6 +371,7 @@ char	**argv;
 	popt = ownpass(popt);
 	cas = ownpass(cas);
 	cpp = ownpass("/lib/vw/cpp");	/* the old versions: the cpp of WEGA 3.1 (vw, increment 205) */
+	libs[0] = ownpass(SEG("/lib/vw/libc.a", "/lib/vw/slibc.a"));	/* and its libc (libc-v21.a, slibc-v14.a) */
 	ld = ownpass(ld);
 #endif
 	av = (char **)alloc((argc + 20) * 2);

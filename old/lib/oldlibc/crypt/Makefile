@@ -9,8 +9,8 @@ CAS = cas
 
 objs: 0_1.o 0_2.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/crypt.c
-	$(CCV1) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/crypt.c ; mv crypt.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/crypt.c
+	$(CCV1) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/crypt.c ; mv crypt.o 0_1.o
 
 0_2.o: 0_2.s ; $(CAS) -u -o 0_2.o 0_2.s
 

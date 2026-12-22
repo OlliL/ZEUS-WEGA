@@ -9,8 +9,8 @@ CAS = cas
 
 objs: 0_1.o
 
-# 0_1 (df, 04/83): the nlist.c of ../../../../src/common/lib/libc with ccv1
-0_1.o: ../../../../src/common/lib/libc/common/gen/nlist.c
-	$(CCV1) -O -c ../../../../src/common/lib/libc/common/gen/nlist.c ; mv nlist.o 0_1.o
+# 0_1 (df, 04/83): the nlist.c of ../../../../old/lib/libc with ccv1
+0_1.o: ../../../../old/lib/libc/common/gen/nlist.c
+	$(CCV1) -O -c ../../../../old/lib/libc/common/gen/nlist.c ; mv nlist.o 0_1.o
 
 .PHONY: objs

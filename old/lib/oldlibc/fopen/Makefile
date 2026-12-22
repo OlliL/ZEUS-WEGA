@@ -10,10 +10,10 @@ CAS = cas
 
 objs: 0_1.o 0_2.o
 
-0_1.o: ../../../../src/common/lib/libc/common/stdio/fopen.c
-	$(CCV0P) -O -I../../../../src/common/lib/libc/common/stdio -c ../../../../src/common/lib/libc/common/stdio/fopen.c ; mv fopen.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/stdio/fopen.c
+	$(CCV0P) -O -I../../../../old/lib/libc/common/stdio -c ../../../../old/lib/libc/common/stdio/fopen.c ; mv fopen.o 0_1.o
 
-0_2.o: ../../../../src/common/lib/libc/common/stdio/fopen.c
-	$(CCV1J) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/fopen.c ; mv fopen.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/stdio/fopen.c
+	$(CCV1J) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/fopen.c ; mv fopen.o 0_2.o
 
 .PHONY: objs

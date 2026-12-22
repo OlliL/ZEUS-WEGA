@@ -15,8 +15,8 @@ objs: 0_1.o 0_2.o
 	$(CCV0P) -O -c 0_1.c
 
 # libc-v14 (local): the data.c of ../libc with _NFILE 40
-0_2.o: ../../../../src/common/lib/libc/common/stdio/data.c
+0_2.o: ../../../../old/lib/libc/common/stdio/data.c
 	-@mkdir 0_2.d 2>/dev/null
-	cd 0_2.d ; $(CC) -O -I../../../../head/oldnfile40 -c ../../../../../src/common/lib/libc/common/stdio/data.c ; mv data.o ../0_2.o
+	cd 0_2.d ; $(CC) -O -I../../../../head/oldnfile40 -c ../../../../../old/lib/libc/common/stdio/data.c ; mv data.o ../0_2.o
 
 .PHONY: objs

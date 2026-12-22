@@ -57,11 +57,21 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
    tmp/oldroot before and after on cat, sort, sum (-S and linked, stripped): 138 of 138 the same; without lib/vw/codgen ccvm stops
    ("cannot load /bin/../lib/vw/codgen"), without lib/vw/cas ccv1. The files of COVERAGE.md: with the release at the end (step 7).
    Still of the system: the tools that build `old/` itself (the cc, cas, ld, sld, ar of its Makefiles, stage1 builds the old
-   compilers with the shipped cc) and gopt, crt0, libc; the first with step 6, crt0 and libc with step 3.
-3. [ ] The libc of WEGA 3.1 in `old/`: its sources (today `src/common/lib/libc`) as the base of `old/lib/oldlibc` ("../libc"), built as
+   compilers with the shipped cc; so it stays, owner 2026-12-22) and gopt, crt0, libc (libc: step 3).
+3. [x] The libc of WEGA 3.1 in `old/`: its sources (today `src/common/lib/libc`) as the base of `old/lib/oldlibc` ("../libc"), built as
    `libc-v21.a`, `slibc-v14.a` with the crt0 files; vw links with them; byte-identical with `/lib/libc.a`, `/lib/slibc.a`.
-4. [ ] The headers: what the old versions read from `/usr/include` (cpp of vw, the -I of the Makefiles), the headers of WEGA 3.1 in
+   Done 2026-12-22: `old/lib/libc` (a copy of the 279 files of `src/common/lib/libc`, the paths of its Makefiles one level less deep),
+   built by `make lib` of `old/` first, copied to `lib/libc-v21.a`, `lib/slibc-v14.a` and installed by `make vw` as `lib/vw/libc.a`,
+   `slibc.a`; every old driver links with them; the 78 Makefiles and scripts of `old/` that named `src/common/lib/libc` (the members of
+   oldlibc and oldslibc, mklib.sh, the crt0 list) name `old/lib/libc`. Measured: libc-v21.a and slibc-v14.a byte-identical with WEGA
+   3.1; the 24 libc-vN.a and slibc-vN.a against those built before: the same members and contents (only the dates of the archive
+   headers); cat, ls, stty, sum with ccvw, sccvw as with cc, scc.
+4. [x] The headers: what the old versions read from `/usr/include` (cpp of vw, the -I of the Makefiles), the headers of WEGA 3.1 in
    `old/head` where ZEUS changes them (81 of the headers differ, `host/ZEUSPKG.md`).
+   Done 2026-12-22 (owner: only those that change in content): of the 81, 62 differ only in comments (the text after cpp the same),
+   19 in content: curses.h, segio.h, sgtty.h, signal.h, ssignal.h, stdio.h (_NFILE 20 / 40), termio.h, sys/buf.h, conf.h, file.h,
+   ioctl.h, mmu.h, param.h, proc.h, state.h, sysparm.h, systm.h, tty.h, user.h. They are in `old/head/wega31` (as WEGA 3.1); the libc of
+   `old/lib/libc` is built with `-I` on it (printf.c: oldv7 in front). What else of WEGA needs them comes with step 6.
 5. [ ] Other libraries (libm, libtermlib, libcurses, ...) as old versions where a program of WEGA needs the one of 3.1 (shown in 210).
 6. [ ] The Makefiles of `src/` on vw (owner 2026-12-22, after step 3): every call of the shipped tools (`CC = cc`, `SCC = scc`,
    `CAS = cas`, `LD = ld`, `LDBIN`, the rules that call them, `Make.vars`, make shipped) to ccvw, sccvw and the parts of vw, so that
@@ -76,6 +86,8 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
   other libraries when they are needed.
 - 2026-12-22 (owner): cas, ld and sld (and any other part) go to `old/` only when ZEUS 3.21 has another one than WEGA 3.1, not only
   other copyright strings. Measured: cas, ld, sld are newer in ZEUS; gopt only strings; crt0.o, scrt0.o the same.
+- 2026-12-22 (owner): `old/` itself stays built by the tools of the system (stage1: the old compilers by the system's cc, ld,
+  libc); should that become a problem, checkall shows it when the system's compiler is worked on (210).
 - 2026-12-22 (owner): the Makefiles of `src/` go to vw before 210 (step 6); the release and checkall once at the end of 205.
 - 2026-12-22: the name vw (WEGA 3.1), as the letters of the other versions (vm, vz, vq, vk, vl, vc).
 
@@ -88,3 +100,4 @@ A part goes to `old/` only when the one of ZEUS 3.21 is another program, not onl
 - 2026-12-22: created; the measure of `old/cc` without switches.
 - 2026-12-22: step 1 (vw).
 - 2026-12-22: step 2 (the old drivers on vw).
+- 2026-12-22: steps 3 and 4 (libc-v21, slibc-v14, old/head/wega31).

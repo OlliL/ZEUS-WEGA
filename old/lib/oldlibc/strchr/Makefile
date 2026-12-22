@@ -9,7 +9,7 @@ CAS = cas
 
 objs: 0_1.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/strchr.c
-	$(CCV0) -O -c ../../../../src/common/lib/libc/common/gen/strchr.c ; mv strchr.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/strchr.c
+	$(CCV0) -O -c ../../../../old/lib/libc/common/gen/strchr.c ; mv strchr.o 0_1.o
 
 .PHONY: objs

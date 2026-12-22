@@ -15,5 +15,5 @@ objs: 0_1.o 0_2.o
 
 .PHONY: objs
 
-0_2.o: ../../../../src/common/lib/libc/common/gen/toupper.c
-	$(CCV0) -O -c ../../../../src/common/lib/libc/common/gen/toupper.c ; mv toupper.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/gen/toupper.c
+	$(CCV0) -O -c ../../../../old/lib/libc/common/gen/toupper.c ; mv toupper.o 0_2.o

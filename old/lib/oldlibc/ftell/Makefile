@@ -9,11 +9,11 @@ CAS = cas
 
 objs: 0_1.o 0_2.o 0_3.o 0_4.o
 
-0_1.o: ../../../../src/common/lib/libc/common/stdio/ftell.c
-	$(CCV0) -O -I../../../../src/common/lib/libc/common/stdio -c ../../../../src/common/lib/libc/common/stdio/ftell.c ; mv ftell.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/stdio/ftell.c
+	$(CCV0) -O -I../../../../old/lib/libc/common/stdio -c ../../../../old/lib/libc/common/stdio/ftell.c ; mv ftell.o 0_1.o
 
-0_2.o: ../../../../src/common/lib/libc/common/stdio/ftell.c
-	$(CCV0P) -O -I../../../../src/common/lib/libc/common/stdio -c ../../../../src/common/lib/libc/common/stdio/ftell.c ; mv ftell.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/stdio/ftell.c
+	$(CCV0P) -O -I../../../../old/lib/libc/common/stdio -c ../../../../old/lib/libc/common/stdio/ftell.c ; mv ftell.o 0_2.o
 
 0_3.o: 0_3.s
 	$(CAS) -u -o 0_3.o 0_3.s

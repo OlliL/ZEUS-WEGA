@@ -10,13 +10,13 @@ CAS = cas
 
 objs: 0_1.o 0_2.o 0_3.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/ttyname.c
-	$(CCV1J) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/ttyname.c ; mv ttyname.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/ttyname.c
+	$(CCV1J) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/ttyname.c ; mv ttyname.o 0_1.o
 
-0_2.o: ../../../../src/common/lib/libc/common/gen/ttyname.c
-	$(CCV1) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/ttyname.c ; mv ttyname.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/gen/ttyname.c
+	$(CCV1) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/ttyname.c ; mv ttyname.o 0_2.o
 
-0_3.o: ../../../../src/common/lib/libc/common/gen/ttyname.c
-	$(CCV0P) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/ttyname.c ; mv ttyname.o 0_3.o
+0_3.o: ../../../../old/lib/libc/common/gen/ttyname.c
+	$(CCV0P) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/ttyname.c ; mv ttyname.o 0_3.o
 
 .PHONY: objs

@@ -9,7 +9,7 @@ CAS = cas
 
 objs: 0_1.o
 
-0_1.o: ../../../../src/common/lib/libc/common/stdio/fgetc.c
-	$(CCV0) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/fgetc.c ; mv fgetc.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/stdio/fgetc.c
+	$(CCV0) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/fgetc.c ; mv fgetc.o 0_1.o
 
 .PHONY: objs

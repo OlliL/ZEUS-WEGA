@@ -9,7 +9,7 @@ CAS = cas
 
 objs: 0_1.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/swab.c
-	$(CCV0P) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/swab.c ; mv swab.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/swab.c
+	$(CCV0P) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/swab.c ; mv swab.o 0_1.o
 
 .PHONY: objs

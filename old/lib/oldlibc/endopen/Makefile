@@ -16,14 +16,14 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o 0_6.o
 	-@mkdir 0_1.d 2>/dev/null
 	cd 0_1.d ; $(CCV1L) -O -I../../../../head/oldv7 -c ../0_5.c ; mv 0_5.o ../0_1.o
 
-0_2.o: ../../../../src/common/lib/libc/common/stdio/endopen.c
-	$(CCV1) -O -I../../../../src/common/lib/libc/common/stdio -c ../../../../src/common/lib/libc/common/stdio/endopen.c ; mv endopen.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/stdio/endopen.c
+	$(CCV1) -O -I../../../../old/lib/libc/common/stdio -c ../../../../old/lib/libc/common/stdio/endopen.c ; mv endopen.o 0_2.o
 
 0_3.o: 0_3.c
 	$(CCV0P) -O -c 0_3.c
 
-0_4.o: ../../../../src/common/lib/libc/common/stdio/endopen.c
-	$(CCV0P) -O -I../../../../src/common/lib/libc/common/stdio -c ../../../../src/common/lib/libc/common/stdio/endopen.c ; mv endopen.o 0_4.o
+0_4.o: ../../../../old/lib/libc/common/stdio/endopen.c
+	$(CCV0P) -O -I../../../../old/lib/libc/common/stdio -c ../../../../old/lib/libc/common/stdio/endopen.c ; mv endopen.o 0_4.o
 
 0_5.o: 0_5.c
 	$(CCV1J) -O -I../../../head/oldv7 -c 0_5.c

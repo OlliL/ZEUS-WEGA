@@ -9,11 +9,11 @@ CAS = cas
 
 objs: 0_1.o 0_2.o 0_3.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/getenv.c
-	$(CCV0) -O -c ../../../../src/common/lib/libc/common/gen/getenv.c ; mv getenv.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/getenv.c
+	$(CCV0) -O -c ../../../../old/lib/libc/common/gen/getenv.c ; mv getenv.o 0_1.o
 
-0_2.o: ../../../../src/common/lib/libc/common/gen/getenv.c
-	$(CCV1) -O -c ../../../../src/common/lib/libc/common/gen/getenv.c ; mv getenv.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/gen/getenv.c
+	$(CCV1) -O -c ../../../../old/lib/libc/common/gen/getenv.c ; mv getenv.o 0_2.o
 
 0_3.o: 0_3.s
 	$(CAS) -u -o 0_3.o 0_3.s

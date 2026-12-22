@@ -14,8 +14,8 @@ objs: 0_1.o 0_2.o 0_3.o
 0_1.o: 0_1.c
 	$(CCV0) -O -c 0_1.c
 
-0_2.o: ../../../../src/common/lib/libc/common/stdio/system.c
-	$(CCV1) -O -I../../../../src/common/lib/libc/common/stdio -c ../../../../src/common/lib/libc/common/stdio/system.c ; mv system.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/stdio/system.c
+	$(CCV1) -O -I../../../../old/lib/libc/common/stdio -c ../../../../old/lib/libc/common/stdio/system.c ; mv system.o 0_2.o
 
 0_3.o: 0_1.c
 	-@mkdir 0_3.d 2>/dev/null

@@ -1,7 +1,7 @@
 # oldlibc: the libraries libc-vN.a of the time of the old programs, in ..
 #
 # Each original program was linked from a libc of its time. Their modules are here in the versions the originals hold:
-# NAME/0_n, from C with the compiler of the rule (a source of ../../../src/common/lib/libc or NAME/...) or, where a compiler or a source is still
+# NAME/0_n, from C with the compiler of the rule (a source of ../../../old/lib/libc or NAME/...) or, where a compiler or a source is still
 # missing, from NAME/0_n.s; the other members are those of ../libc. The order of a library is the order of the members in
 # the original programs, ld takes what is referenced. Version numbers of the modules are invented.
 #
@@ -98,7 +98,7 @@
 #              2026-11-30); kdb (08/31/83, ccvm as fsdb: perror 0_2 behind abort, errlst 0_2 behind malloc, nlist 0_1
 #              behind isatty, strncmp behind strcmp added; cc, scc, fsdb stay identical; owner 2026-11-30)
 #   libc-v9.a  ld (07/83); sh (08/83: atol 0_1 (ccv1), fakcu behind it, setret, dup, execve, fcntl, fork, geteuid, pipe,
-#              profil, times (the long one of ../../../src/common/lib/libc), wait; owner 2026-11-26; ld and login stay identical); csh
+#              profil, times (the long one of ../../../old/lib/libc), wait; owner 2026-11-26; ld and login stay identical); csh
 #              (08/83: perror 0_2, errlst 0_2, abort, dup2, _exit, getgid, getuid; owner 2026-11-26); its order
 #              conflicts with v6, its versions do not; login (07/83: getpass, getpwnam, getpwent, fgets, fputs 0_2, rew,
 #              fopen, setbuf, endopen 0_2, findiop 0_1, execlp, execvp 0_2, getenv 0_2, sleep, ttyname 0_2, atoi 0_2,
@@ -116,11 +116,11 @@
 #              getpwent, gets 0_1 in front of filbuf, kill behind ioctl added (no v9 user links them; 2026-12-05)
 #              ct /usr/bin/ct (07/83): getgrgid 0_1 and getgrent 0_1 in front of getpwent, strchr behind strlen, getopt 0_1 and fputc 0_1 behind it, setpgrp behind
 #              setgid added, gets 0_1 moved in front of ungetc (no v9 user forces that order; 2026-12-06)
-#              look /usr/bin/look (04/83): puts 0_2 (puts.c of ../../../src/common/lib/libc by ccv1; 0_1 is ccv0p) behind ffltioc added
+#              look /usr/bin/look (04/83): puts 0_2 (puts.c of ../../../old/lib/libc by ccv1; 0_1 is ccv0p) behind ffltioc added
 #              (no other v9 user links puts; 2026-12-06)
 #              ctags /usr/bin/ctags (03/83): system 0_2 behind rdwr 0_2 (in front of fopen) added (no other v9 user
 #              links system; 2026-12-06)
-#              nroff /usr/bin/nroff (07/83): abs (../../../src/common/lib/libc) behind ttyname 0_2 added (no other v9 user links abs; owner
+#              nroff /usr/bin/nroff (07/83): abs (../../../old/lib/libc) behind ttyname 0_2 added (no other v9 user links abs; owner
 #              2026-12-07); objsu /usr/bin/objsu (03/83): goodmagic 0_1 in front of swap 0_1 added (no other v9 user links
 #              goodmagic; owner 2026-12-07); bcheck /usr/bin/bcheck (03/83): the system calls lkdata behind kill and unlk
 #              behind unlink added (no other v9 user links them; owner 2026-12-07: an extension without losers)
@@ -192,7 +192,7 @@
 #              11/81): ctime 0_5, ftime and time for plzcg3 (owner 2026-12-15).
 #              No other library takes them: brk moved in libc-v1.a breaks 66 of its users (checkall -b), every other
 #              libc-vN collides (host/recon/libc.py place; owner 2026-12-12)
-#   make        (needs ../../../src/common/lib/libc made, and ccv1, ccv0, ccv0p)
+#   make        (needs ../../../old/lib/libc made, and ccv1, ccv0, ccv0p)
 #   make clean
 
 SHELL = /bin/sh
@@ -216,7 +216,7 @@ LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-
 
 all: $(LIBS)
 
-# the lists: NAME/0_n.o a module of this directory, +/NAME.o the member of ../../../src/common/lib/libc/build/nonseg (mklib.sh fills it in: the make of WEGA has
+# the lists: NAME/0_n.o a module of this directory, +/NAME.o the member of ../../../old/lib/libc/build/nonseg (mklib.sh fills it in: the make of WEGA has
 # no room for lines of more than 2500 characters)
 LIBv1 = fltioc/0_5.o popen/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwnam/0_2.o getpwent/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o getpw/0_1.o rew/0_1.o readsym/0_1.o getopt/0_2.o fputc/0_2.o fputs/0_1.o rdwr/0_3.o system/0_1.o fgetc/0_1.o fopen/0_1.o fdopen/0_2.o scanf/0_3.o doscan/0_5.o printf/0_3.o doprnt/0_3.o \
 	 +/ffltioc.o puts/0_1.o ungetc/0_1.o +/atof.o ecvt/0_1.o pow10/0_1.o gets/0_2.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
@@ -389,24 +389,24 @@ LIBv11 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o
 	sh mklib.sh $@ $(AR) $(LIBv11) || exit 1
 
 # the shipped library with two members replaced (ar r keeps their places)
-../libc-v12.a: objs ../../../src/common/lib/libc/build/nonseg/libc.a
+../libc-v12.a: objs ../../../old/lib/libc/build/nonseg/libc.a
 	rm -rf v12.d ; mkdir v12.d ; cp printf/0_4.o v12.d/printf.o ; cp doprnt/0_4.o v12.d/doprnt.o
-	rm -f $@ ; cp ../../../src/common/lib/libc/build/nonseg/libc.a $@
+	rm -f $@ ; cp ../../../old/lib/libc/build/nonseg/libc.a $@
 	cd v12.d ; $(AR) r ../../libc-v12.a printf.o doprnt.o
 	rm -rf v12.d
 
 # local (02/84): the shipped library with six members replaced (the libc of ZEUS 3.21 has the same members; _NFILE 40)
-../libc-v14.a: objs ../../../src/common/lib/libc/build/nonseg/libc.a
+../libc-v14.a: objs ../../../old/lib/libc/build/nonseg/libc.a
 	rm -rf v14.d ; mkdir v14.d ; cp data/0_2.o v14.d/data.o ; cp filbuf/0_5.o v14.d/filbuf.o ; cp doscan/0_2.o v14.d/doscan.o
 	cp printf/0_8.o v14.d/printf.o ; cp doprnt/0_9.o v14.d/doprnt.o ; cp malloc/0_7.o v14.d/malloc.o
-	rm -f $@ ; cp ../../../src/common/lib/libc/build/nonseg/libc.a $@
+	rm -f $@ ; cp ../../../old/lib/libc/build/nonseg/libc.a $@
 	cd v14.d ; $(AR) r ../../libc-v14.a data.o filbuf.o doscan.o printf.o doprnt.o malloc.o
 	rm -rf v14.d
 
 # stty (12/83): the shipped library with doprnt 0_10
-../libc-v15.a: objs ../../../src/common/lib/libc/build/nonseg/libc.a
+../libc-v15.a: objs ../../../old/lib/libc/build/nonseg/libc.a
 	rm -rf v15.d ; mkdir v15.d ; cp doprnt/0_10.o v15.d/doprnt.o
-	rm -f $@ ; cp ../../../src/common/lib/libc/build/nonseg/libc.a $@
+	rm -f $@ ; cp ../../../old/lib/libc/build/nonseg/libc.a $@
 	cd v15.d ; $(AR) r ../../libc-v15.a doprnt.o
 	rm -rf v15.d
 

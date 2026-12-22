@@ -9,11 +9,11 @@ CAS = cas
 
 objs: 0_1.o 0_2.o
 
-0_1.o: ../../../../src/common/lib/libc/common/stdio/putchar.c
-	$(CCV0) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/putchar.c ; mv putchar.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/stdio/putchar.c
+	$(CCV0) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/putchar.c ; mv putchar.o 0_1.o
 
 # 0_2 (hyphen 01/83): ccv1 -O with the oldv7 stdio.h (the frame keeps a word for the register parameter, OLD_D1)
-0_2.o: ../../../../src/common/lib/libc/common/stdio/putchar.c
-	$(CCV1) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/putchar.c ; mv putchar.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/stdio/putchar.c
+	$(CCV1) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/putchar.c ; mv putchar.o 0_2.o
 
 .PHONY: objs

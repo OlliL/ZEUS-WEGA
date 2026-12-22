@@ -10,10 +10,10 @@ CAS = cas
 
 objs: 0_1.o 0_2.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/strcmp.c
-	$(CCV0P) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/strcmp.c ; mv strcmp.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/strcmp.c
+	$(CCV0P) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/strcmp.c ; mv strcmp.o 0_1.o
 
-0_2.o: ../../../../src/common/lib/libc/common/gen/strcmp.c
-	$(CCV1J) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/strcmp.c ; mv strcmp.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/gen/strcmp.c
+	$(CCV1J) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/strcmp.c ; mv strcmp.o 0_2.o
 
 .PHONY: objs

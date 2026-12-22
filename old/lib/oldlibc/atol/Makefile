@@ -9,10 +9,10 @@ CAS = cas
 
 objs: 0_1.o 0_2.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/atol.c
-	$(CCV1) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/atol.c ; mv atol.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/atol.c
+	$(CCV1) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/atol.c ; mv atol.o 0_1.o
 
-0_2.o: ../../../../src/common/lib/libc/common/gen/atol.c
-	$(CCV0) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/atol.c ; mv atol.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/gen/atol.c
+	$(CCV0) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/atol.c ; mv atol.o 0_2.o
 
 .PHONY: objs

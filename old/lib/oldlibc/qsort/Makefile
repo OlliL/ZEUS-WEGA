@@ -10,8 +10,8 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o
 0_1.o: 0_1.c
 	$(CCV1) -O -c 0_1.c
 
-0_2.o: ../../../../src/common/lib/libc/common/gen/qsort.c
-	$(CCV0P) -O -c ../../../../src/common/lib/libc/common/gen/qsort.c ; mv qsort.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/gen/qsort.c
+	$(CCV0P) -O -c ../../../../old/lib/libc/common/gen/qsort.c ; mv qsort.o 0_2.o
 
 # 0_3 (upkeep 11/83): the same text as 0_2 since the unused local of qs1 is gone (the word comes from OLD_D1S), ccv0p
 0_3.o: 0_3.c

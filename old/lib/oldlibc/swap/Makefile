@@ -12,7 +12,7 @@ objs: 0_1.o 0_2.o
 0_1.o: 0_1.s
 	$(CAS) -u -o 0_1.o 0_1.s
 
-0_2.o: ../../../../src/common/lib/libc/common/gen/swap.c
-	$(CCV0) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/swap.c ; mv swap.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/gen/swap.c
+	$(CCV0) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/swap.c ; mv swap.o 0_2.o
 
 .PHONY: objs

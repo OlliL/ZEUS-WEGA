@@ -9,11 +9,11 @@ CAS = cas
 
 objs: 0_1.o 0_2.o
 
-0_1.o: ../../../../src/common/lib/libc/common/stdio/fputc.c
-	$(CCV1) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/fputc.c ; mv fputc.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/stdio/fputc.c
+	$(CCV1) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/fputc.c ; mv fputc.o 0_1.o
 
 # 0_2 (getopt 07/82): ccv0 -O with the oldv7 stdio.h
-0_2.o: ../../../../src/common/lib/libc/common/stdio/fputc.c
-	$(CCV0) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/fputc.c ; mv fputc.o 0_2.o
+0_2.o: ../../../../old/lib/libc/common/stdio/fputc.c
+	$(CCV0) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/fputc.c ; mv fputc.o 0_2.o
 
 .PHONY: objs

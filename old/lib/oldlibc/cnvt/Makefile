@@ -10,13 +10,13 @@ CAS = cas
 
 objs: 0_1.o 0_2.o 0_3.o
 
-0_1.o: ../../../../src/common/lib/libc/common/gen/cnvt.c
-	$(CCV1) -O -I../../../../src/common/lib/libc/common/gen -c ../../../../src/common/lib/libc/common/gen/cnvt.c ; mv cnvt.o 0_1.o
+0_1.o: ../../../../old/lib/libc/common/gen/cnvt.c
+	$(CCV1) -O -I../../../../old/lib/libc/common/gen -c ../../../../old/lib/libc/common/gen/cnvt.c ; mv cnvt.o 0_1.o
 
 0_2.o: 0_2.s
 	$(CAS) -u -o 0_2.o 0_2.s
 
-0_3.o: ../../../../src/common/lib/libc/common/gen/cnvt.c
-	$(CCV1J) -O -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/cnvt.c ; mv cnvt.o 0_3.o
+0_3.o: ../../../../old/lib/libc/common/gen/cnvt.c
+	$(CCV1J) -O -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/cnvt.c ; mv cnvt.o 0_3.o
 
 .PHONY: objs

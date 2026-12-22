@@ -17,7 +17,7 @@ AR = ar
 LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a ../slibc-v13.a
 # slibc-v11.a: cas; NAME/0_2.s are cut from /bin/cas (host/recon/libc.py cut -s), the other members are those of /lib/slibc.a.
 # The members were made by the shipped assembler (bit 31 of an address constant clear, not as the modules of cas itself): the
-# 0_2.s go through $(CAS), not through the assembler of sccvc. errlst is ../../../src/common/lib/libc/common/gen/errlst.c by sccvc (the strings behind
+# 0_2.s go through $(CAS), not through the assembler of sccvc. errlst is ../../../old/lib/libc/common/gen/errlst.c by sccvc (the strings behind
 # both tables, the data order of the old compiler), assembled by $(CAS) too.
 SCCVC = sccvc
 
@@ -163,50 +163,50 @@ LIBv12 = fseek/0_3.o ftell/0_3.o v12/rdwr.o v12/fopen.o v12/getw.o fltioc/0_3.o 
 ../slibc-v12.a: objs
 	sh -x mklib.sh $@ $(AR) $(LIBv12)
 
-v12/data.o: ../../../src/common/lib/libc/common/stdio/data.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/data.c
+v12/data.o: ../../../old/lib/libc/common/stdio/data.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/data.c
 
-v12/cnvt.o: ../../../src/common/lib/libc/common/gen/cnvt.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/cnvt.c
+v12/cnvt.o: ../../../old/lib/libc/common/gen/cnvt.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/cnvt.c
 
-v12/filbuf.o: ../../../src/common/lib/libc/common/stdio/filbuf.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/filbuf.c
+v12/filbuf.o: ../../../old/lib/libc/common/stdio/filbuf.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/filbuf.c
 
-v12/findiop.o: ../../../src/common/lib/libc/common/stdio/findiop.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/findiop.c
+v12/findiop.o: ../../../old/lib/libc/common/stdio/findiop.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/findiop.c
 
-v12/fopen.o: ../../../src/common/lib/libc/common/stdio/fopen.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/fopen.c
+v12/fopen.o: ../../../old/lib/libc/common/stdio/fopen.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/fopen.c
 
-v12/isatty.o: ../../../src/common/lib/libc/common/gen/isatty.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/isatty.c
+v12/isatty.o: ../../../old/lib/libc/common/gen/isatty.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/isatty.c
 
-v12/length.o: ../../../src/common/lib/libc/common/gen/length.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/length.c
+v12/length.o: ../../../old/lib/libc/common/gen/length.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/length.c
 
-v12/rdwr.o: ../../../src/common/lib/libc/common/stdio/rdwr.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/rdwr.c
+v12/rdwr.o: ../../../old/lib/libc/common/stdio/rdwr.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/rdwr.c
 
-v12/scanf.o: ../../../src/common/lib/libc/common/stdio/scanf.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/scanf.c
+v12/scanf.o: ../../../old/lib/libc/common/stdio/scanf.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/scanf.c
 
-v12/strcat.o: ../../../src/common/lib/libc/common/gen/strcat.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/strcat.c
+v12/strcat.o: ../../../old/lib/libc/common/gen/strcat.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/strcat.c
 
-v12/strcpy.o: ../../../src/common/lib/libc/common/gen/strcpy.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/strcpy.c
+v12/strcpy.o: ../../../old/lib/libc/common/gen/strcpy.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/strcpy.c
 
-v12/stty.o: ../../../src/common/lib/libc/common/gen/stty.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/stty.c
+v12/stty.o: ../../../old/lib/libc/common/gen/stty.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/stty.c
 
-v12/tolower.o: ../../../src/common/lib/libc/common/gen/tolower.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/gen/tolower.c
+v12/tolower.o: ../../../old/lib/libc/common/gen/tolower.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/gen/tolower.c
 
-v12/ungetc.o: ../../../src/common/lib/libc/common/stdio/ungetc.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/ungetc.c
+v12/ungetc.o: ../../../old/lib/libc/common/stdio/ungetc.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/ungetc.c
 
-v12/getw.o: ../../../src/common/lib/libc/common/stdio/getw.c
-	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../src/common/lib/libc/common/stdio/getw.c
+v12/getw.o: ../../../old/lib/libc/common/stdio/getw.c
+	cd v12 ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c ../../../../old/lib/libc/common/stdio/getw.c
 
 flsbuf/0_3.o: flsbuf/0_3.c
 	cd flsbuf ; $(SCCVC) -O -DSEG -I../../../head/oldv7 -c 0_3.c
