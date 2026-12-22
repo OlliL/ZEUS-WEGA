@@ -72,3 +72,27 @@ x.s nonexist.s
 -Sc a.c
 -E -c a.c
 -P -S a.c
+-g a.c
+-g -O3 -p a.c
+-F -g a.c
+-Z -c a.c
+-Z -O2 -F a.c
+-Z -p a.c
+-F -Z a.c
+-Tv/lib/x.a a.c
+-Tq a.c
+-:z:x a.c
+-Wp,-C a.c
+-W0,-L,-X a.c
+-W1,-R a.c
+-W2,-q a.c
+-Wa,-v a.c
+-Wl,-s,-n a.c
+-Wx,-y a.c
+-W a.c
+-a2 a.c
+-B -a2 a.c
+-Bfoo/ -a012alp a.c
+-Bfoo/ -aO -O2 a.c
+-Bfoo/ -a a.c
+-S -c -g a.c

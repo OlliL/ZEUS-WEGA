@@ -801,6 +801,8 @@ Seen: the variables of the bss in another order; an array size off.
 Cause: commons are allocated in the order of first mention in link order (`KNOWLEDGE.md`, sld layout).
 Remedy: the declarations in the order of the bss of the original (dcheck, sum, mkstr); array sizes are address distances;
   a static with an initialiser goes to the data, not the bss (chkin header, more initterm).
+  A static without a value: in the data (zeros) by ccvw, ccvl and WEGA's cc, in the bss by ccvz and ZEUS's cc: the size of data and
+  bss, off by the same number, names the compiler (cc of ZEUS 3.21: 148 bytes, 2026-12-22).
   Also: Initialised globals (also with 0) are data, uninitialised ones bss: a `= 1` adds a data word and moves the bss
   (tar disks); a forward `extern char buf[];` in front of a pointer initialiser keeps buf last; the order of the `.comm`
   lines of a module matters (cc: `_rc` before `__pfile`; doprnt: `_pfile` declared between `_align` and `_doprnt`).
@@ -873,14 +875,14 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
   Before that the whole file without the odd form by every neighbour driver (lp: ccv0, not ccv0p, 2026-12-16); for an unused label in an `if (c) { ... }`
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
-Examples (57, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
-  yylex, cas jpr, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, dfilter main, eqn
-  bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt insrtlive,
-  gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld index16, ld main,
-  nroff caserr, nroff casenr, passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen argscan, scparse
-  buildtree, scparse optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block,
-  sld lay_out, strings main, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc,
-  whois setstr
+Examples (59, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cas
+  yylex, cas jpr, cc main, cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim,
+  dfilter main, eqn bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge,
+  gopt insrtlive, gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld
+  index16, ld main, nroff caserr, nroff casenr, passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen
+  argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout,
+  sld ins_block, sld lay_out, strings main, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process,
+  upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour

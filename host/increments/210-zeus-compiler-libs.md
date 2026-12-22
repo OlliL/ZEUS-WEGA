@@ -117,7 +117,7 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (SYSTEM 'zeus', VERSION '3.21'). The models of the old compilers and the test bench were deleted on the way (owner
    2026-12-22: the old passes are done; oldcc.sh keeps the matrix only; checkall without its cas model); the matrix tables
    are out of date since the INC change (matrix check: 125) and are measured again after this bundle (oldcc.sh matrix log,
-   matrix). Open: the drivers, cas, ld, sld, ar, yacc, lex.
+   matrix). Open: cas, ld, sld.
    Full checkall (all corpora, also for the change of corpusrun.py's HOST_ENV) when every pass of cc is ZEUS's: then the shipped C
    compiler is a new one as a whole (owner 2026-12-22); until then checkall -b per bundle.
    codgen and scodgen are ZEUS's, byte-identical (2026-12-22; libc-v15, ccvz, the libc's crt0.o; compare/codgen and compare/scodgen).
@@ -138,6 +138,12 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    gopt is ZEUS's, byte-identical (2026-12-22): only the copyright of the SCCS strings differs from WEGA's ("Zilog Inc."). Its
    ascii table stays 4500 bytes; since rdr.h had codgen's 6500 the built gopt was not even WEGA's any more, and no check said so
    (nothing of the WEGA build is compared since the increment). Corpus against ZEUS: 1714 of 1714 (built, host). Next: a full checkall, then the drivers.
+   cc, scc are ZEUS's, byte-identical (2026-12-22): one program (driver.c 1.4) by ccvw with libc-v15, scc by its name or -Z; the host
+   driver follows; corpora against ZEUS with 24 lines more; issues #596 to #598.
+   yacc, lex, yaccpar, ncform, liby, sliby, libl, slibl are ZEUS's, byte-identical (2026-12-22): only the copyright strings differ
+   from WEGA's (crt0.list too). Corpora against ZEUS: yacc 18 of 18, lex 20 of 20 (built, host).
+   ar is ZEUS's, byte-identical (2026-12-22): the code of WEGA 3.1 by ccvm (ccvl the same), the crt0 of 05/28/84, linked with the
+   libc.a of ZEUS 3.21 itself (LIBC_SYS of Make.vars), the first program that is.
    Full checkall c211full (2026-12-22): all but five corpora pass: cparse, scparse (still WEGA's passes), vls (unstable under
    load), awk x-re-bad (issue #591) and error empty (issue #592), both undefined in the original and other in the shipped
    build since it has ZEUS's libc.

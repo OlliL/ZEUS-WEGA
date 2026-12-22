@@ -19,6 +19,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cparse**, **scparse**: segmented programs; string constants wait in a file (`NAME.T`, unlinked at once), not in memory; the buffer of one holds 800 bytes (WEGA 3.1: 512); 175 parameters and members on the stack (150), 150 break and continue labels (100), 950 entries of the dimension table (1000); option `-f` with the name of the source.
 - **cparse**, **scparse**: a static variable without a value goes to the `.bss`; WEGA 3.1 wrote zeros into the data.
 - **cparse**, **scparse**: HUP, INT and TERM are not caught any more; a file that cannot be made is a compiler error ("can't access intermediate file").
+- **cc**, **scc**: one program, scc by its name or by `-Z`; `-g` (cparse, codgen, `-lg`), `-W<pass>,<flags>` (p, 0, 1, 2, a, l), `-Tv<file>` (the libc); flags for popt (`-:o`) arrive; the messages name the pass that failed. `-F` runs `/z/bin/lib/fas` (WEGA 3.1: fpf) and links libfpc.a and libfp.a; `-a` takes the letters p, 0, 1, 2, a, l, and `-B` alone is /lib/n (known: #596, #597).
 
 ### Fixed Bugs
 

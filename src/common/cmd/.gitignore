@@ -70,7 +70,6 @@
 
 # files in subdirectories
 /cc/build/*/cc
-/cc/build/*/scc
 /cc/codgen/build/*/codgen
 /cc/codgen/build/*/scodgen
 /cas/*/parser.c

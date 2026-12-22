@@ -2378,6 +2378,12 @@ counters ndirect, nbrbr; movedat clears nothing; fixldm uses strrchr. See the is
 
 ## cc (compiler driver, /bin/cc)
 
+Since increment 210 (2026-12-22) `src/common/cmd/cc/cc.c` is the driver of ZEUS 3.21 (Zilog's `driver.c` 1.4, 8/31/84),
+byte-identical by ccvw with libc-v15: one program, `/bin/scc` is a copy of `/bin/cc`; `seg()` sets the segmented passes when the
+name ends in scc (`strrchr(argv[0], 's')`) or at `-Z`. New against WEGA's: `-g`, `-W`, `-Tv`, `fas` with `libfpc.a` and `libfp.a`
+in place of `fpf`, the letters of `-a`. `host/cc/cc.c` follows it (scc a copy of cc). What stands below about two programs,
+`-DSCC`, `fpf`, sizes and the libc is that of WEGA 3.1 (tag v3.1-wega).
+
 `host/cc/cc.c` is a decompilation of the WEGA `/bin/cc` driver (14208 bytes, E707
 combined I/D; own code 0x2a-0x15f0, libc from 0x15f2).  It is a portable K&R
 C program; `make -C host/cc` builds it for Linux with the host compiler.

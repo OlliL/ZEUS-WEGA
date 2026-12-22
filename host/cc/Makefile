@@ -2,7 +2,7 @@
 # like /bin/cc of WEGA; it runs the passes, which are the WEGA programs run
 # under z8k-emu for now). Source: cc.c, taken over from ../../src/common/cmd/cc by the port rules in ../HANDOFF_wega_disasm.md.
 #
-#   make                 build ./cc and ./scc (the same source, scc with -DSCC)
+#   make                 build ./cc and ./scc (the same program, scc by its name)
 #   test                 ../tools/corpus.sh --host cc scc   (the corpora of ../../compare/cc and scc, no make target)
 
 HOSTCC = cc
@@ -15,8 +15,8 @@ LIB  = ../tools/lib
 cc: cc.c $(LIB)/exedir.c $(LIB)/exedir.h
 	$(HOSTCC) $(CFLAGS) -I$(LIB) -o $@ cc.c $(LIB)/exedir.c
 
-scc: cc.c $(LIB)/exedir.c $(LIB)/exedir.h
-	$(HOSTCC) $(CFLAGS) -DSCC -I$(LIB) -o $@ cc.c $(LIB)/exedir.c
+scc: cc
+	cp cc scc
 
 clean:
 	rm -f cc scc

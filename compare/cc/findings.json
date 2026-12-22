@@ -1,5 +1,324 @@
 {
- "note": "This file holds only the coverage of the corpus.",
+ "binary": "/bin/cc (ZEUS 3.21, driver.c 1.4; /bin/scc is the same file)",
+ "compiler": "ccvw (ccvz, ccvl, ccv1 differ), ldvw, libc-v15",
+ "functions": {
+  "start": {
+   "file": "cc.c",
+   "orig": "0x0000",
+   "size_orig": 42,
+   "status": "crt0",
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "cc.c",
+   "orig": "0x002a",
+   "size_orig": 2674,
+   "status": "exact",
+   "note": "i is never set in front of \"-o\" (argv[i + 1]: the register holds 0, issue #75 for the last argument); an error of -: falls into the case of -N; -B without -a ends with an error (issue #596); the first -W gives ld the argument \" \" (issue #597); the test of the name for scc has no test of the pointer (issue #598).",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "seg": {
+   "file": "cc.c",
+   "orig": "0x0a9c",
+   "size_orig": 122,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "compile": {
+   "file": "cc.c",
+   "orig": "0x0b16",
+   "size_orig": 376,
+   "status": "exact",
+   "note": "the labels bad1 and bad2 behind the default of the switch: the case of pass2 falls into that of the assembly (fatal1 does not come back).",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "gopass": {
+   "file": "cc.c",
+   "orig": "0x0c8e",
+   "size_orig": 332,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "asspass": {
+   "file": "cc.c",
+   "orig": "0x0dda",
+   "size_orig": 430,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "load": {
+   "file": "cc.c",
+   "orig": "0x0f88",
+   "size_orig": 230,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "callsys": {
+   "file": "cc.c",
+   "orig": "0x106e",
+   "size_orig": 334,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "doexec": {
+   "file": "cc.c",
+   "orig": "0x11bc",
+   "size_orig": 72,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "dbg": {
+   "file": "cc.c",
+   "orig": "0x1204",
+   "size_orig": 30,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "dexit": {
+   "file": "cc.c",
+   "orig": "0x1222",
+   "size_orig": 60,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setsigs": {
+   "file": "cc.c",
+   "orig": "0x125e",
+   "size_orig": 72,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "idexit": {
+   "file": "cc.c",
+   "orig": "0x12a6",
+   "size_orig": 38,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "await": {
+   "file": "cc.c",
+   "orig": "0x12cc",
+   "size_orig": 112,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "testfile": {
+   "file": "cc.c",
+   "orig": "0x133c",
+   "size_orig": 54,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "closeout": {
+   "file": "cc.c",
+   "orig": "0x1372",
+   "size_orig": 68,
+   "status": "exact",
+   "note": "never called.",
+   "symptoms": []
+  },
+  "cleanup": {
+   "file": "cc.c",
+   "orig": "0x13b6",
+   "size_orig": 62,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nonempty": {
+   "file": "cc.c",
+   "orig": "0x13f4",
+   "size_orig": 48,
+   "status": "exact",
+   "note": "never called.",
+   "symptoms": []
+  },
+  "mktmps": {
+   "file": "cc.c",
+   "orig": "0x1424",
+   "size_orig": 72,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "unl": {
+   "file": "cc.c",
+   "orig": "0x146c",
+   "size_orig": 34,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nameit": {
+   "file": "cc.c",
+   "orig": "0x148e",
+   "size_orig": 42,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getsuf": {
+   "file": "cc.c",
+   "orig": "0x14b8",
+   "size_orig": 52,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "basename": {
+   "file": "cc.c",
+   "orig": "0x14ec",
+   "size_orig": 32,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lastchar": {
+   "file": "cc.c",
+   "orig": "0x150c",
+   "size_orig": 28,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setsuf": {
+   "file": "cc.c",
+   "orig": "0x1528",
+   "size_orig": 26,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "cantopen": {
+   "file": "cc.c",
+   "orig": "0x1542",
+   "size_orig": 18,
+   "status": "exact",
+   "note": "never called.",
+   "symptoms": []
+  },
+  "alloc": {
+   "file": "cc.c",
+   "orig": "0x1554",
+   "size_orig": 38,
+   "status": "exact",
+   "note": "falls off its end without return p (issue #69).",
+   "symptoms": []
+  },
+  "savestr": {
+   "file": "cc.c",
+   "orig": "0x157a",
+   "size_orig": 38,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "cutsuf": {
+   "file": "cc.c",
+   "orig": "0x15a0",
+   "size_orig": 74,
+   "status": "exact",
+   "note": "r is not set when the name has no '.'.",
+   "symptoms": []
+  },
+  "cat": {
+   "file": "cc.c",
+   "orig": "0x15ea",
+   "size_orig": 70,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "any": {
+   "file": "cc.c",
+   "orig": "0x1630",
+   "size_orig": 32,
+   "status": "exact",
+   "note": "never called.",
+   "symptoms": []
+  },
+  "nodup": {
+   "file": "cc.c",
+   "orig": "0x1650",
+   "size_orig": 50,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "error": {
+   "file": "cc.c",
+   "orig": "0x1682",
+   "size_orig": 48,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "error1": {
+   "file": "cc.c",
+   "orig": "0x16b2",
+   "size_orig": 34,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "error2": {
+   "file": "cc.c",
+   "orig": "0x16d4",
+   "size_orig": 34,
+   "status": "exact",
+   "note": "the same as error1.",
+   "symptoms": []
+  },
+  "fatal": {
+   "file": "cc.c",
+   "orig": "0x16f6",
+   "size_orig": 48,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fatal1": {
+   "file": "cc.c",
+   "orig": "0x1726",
+   "size_orig": 34,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fatal2": {
+   "file": "cc.c",
+   "orig": "0x1748",
+   "size_orig": 34,
+   "status": "exact",
+   "note": "the same as fatal1.",
+   "symptoms": []
+  },
+  "fatal3": {
+   "file": "cc.c",
+   "orig": "0x176a",
+   "size_orig": 40,
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  }
+ },
  "coverage": {
   "measured": "2026-12-21",
   "reached": 1447,
