@@ -86,6 +86,8 @@ int sgstat();
 int utssys();
 int exece();
 int umask();
+int ulimit();
+int getsw();
 int chroot();
 int mdmctl();
 int nosys();
@@ -156,10 +158,10 @@ struct sysent sysent[] =
 	2, chroot,		     /* 61 = chroot */
 	4, mdmctl,		     /* 62 = mdmctl */
 	0, nosys,		     /* 63 = x */
-	3, nosys,		     /* 64 = x */
+	3, ulimit,		     /* 64 = ulimit */
 	0, nosys,		     /* 65 = x */
 	0, nosys,		     /* 66 = x */
-	0, nosys,		     /* 67 = x */
+	2, getsw,		     /* 67 = getsw */
 	0, nosys,		     /* 68 = x */
 	0, nosys,		     /* 69 = x */
 	0, nosys,		     /* 70 = x */

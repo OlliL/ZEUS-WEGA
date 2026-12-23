@@ -18,6 +18,7 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 AS = as
+AR = ar
 CAS = cas
 SCCVK = sccvk
 CC = scc
@@ -36,10 +37,9 @@ IFILES = blockdev.c chardev.c lp.c ttydev.c udev1.c udev2.c udev3.c udev4.c \
 all: LIB2
 	cd wega ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
 
-# the headers of the shipped archive: arhdr.s, ../mkar.sh
-LIB2: $(OBJ) arhdr.s ../mkar.sh
-	$(CAS) -u -o arhdr.o arhdr.s
-	sh ../mkar.sh LIB2 arhdr.o $(OBJ)
+LIB2: $(OBJ)
+	rm -f LIB2
+	$(AR) rc LIB2 $(OBJ)
 
 .c.o:
 	$(SCCVK) $(CFLAGS) -c $(INC) $<
@@ -102,7 +102,7 @@ install: LIB2
 	for f in $(IFILES); do cp $$f $(IDIR)/$$f; done
 
 clean:
-	rm -f $(OBJ) arhdr.o LIB2
+	rm -f $(OBJ) LIB2
 	cd wega ; $(MAKE) clean
 
 .PHONY: all install clean

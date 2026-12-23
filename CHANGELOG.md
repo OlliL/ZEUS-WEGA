@@ -132,7 +132,7 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **libc** `crypt`: makes the key schedule itself; `setkey` is gone, `encrypt` only encrypts (one argument).
 - **libc** `dial`, `undial` (new): a line to a remote through L-devices, the ACU described by the acucap data base (libacu).
 - **libc** `sys_errlist`: three messages more: "Deadlock imminent", "No such segment", "Profiling failed".
-- **libc** `syscon` (new): calls the system call 67 of the kernel of ZEUS 3.21 (on WEGA it fails, see wega/lib).
+- **libc** `syscon` (new): calls the system call 67 of the kernel of ZEUS 3.21 (what the machine has: memory, terminals, switches; `/etc/model` and `/etc/wbz` of ZEUS use it).
 - **libc** `mpx`, and `chkseg` of slibc.a, are gone.
 - **libc** `tzset`: without TZ the zone, its names and the daylight flag come from `ftime` (the kernel); WEGA 3.1 took EST, EDT and 5 hours.
 - **libc**, **include** `stdio.h`: stdio takes 40 open files (`_NFILE`); WEGA 3.1 took 20.
@@ -174,16 +174,19 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **libc** `tzset` without TZ, two faults of the original of ZEUS 3.21 that WEGA does not take over: a time zone east of Greenwich or outside the table of the
   names read beside the table ([#586]); with a zone more than 9 hours west of Greenwich the local time was wrong by 65536 seconds ([#632]).
 
-##### Known Limitations
-
-- **libc** `ulimit`, `syscon`: can be called, but always fail on WEGA: they return -1 with `errno` EINVAL. The libraries are those of ZEUS and use its system
-  calls 64 and 67; the kernel of WEGA has nothing behind these numbers ([#637]). WEGA 3.1: `ulimit` did not work either, `syscon` did not exist.
-
 #### wega/uts
 
 ##### New Features
 
 - **kernel**: tells the programs that the zone has summer time (`DSTFLAG` 1), so the time is right in summer also when TZ is not set; WEGA 3.1 needed TZ=MEZ-1MES for it.
+- **kernel**: the system call 64, `ulimit`: a program can ask for its limit of the file size, set it, and ask for the highest break. WEGA 3.1 had no such call.
+- **kernel**: the system call 67, `syscon` of libc: gives the size of the kernel, the memory for programs and the number of terminals. The fields for switches of
+  the CPU board, FPP, cache and ECC memory are 0 (not on the P8000).
+
+##### Known Limitations
+
+- **kernel** `ulimit`: the limit is kept, but a write beyond it is not refused, and it is 0 until it is set, not the 5000 blocks ulimit(2) names; the kernel of ZEUS 3.21
+  does the same ([#637]).
 
 ### zeus: ZEUS only
 

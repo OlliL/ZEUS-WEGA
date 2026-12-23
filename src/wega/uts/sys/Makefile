@@ -18,7 +18,7 @@ SHELL = /bin/sh
 SCCVK = sccvk
 CC = scc
 CFLAGS = -O
-CAS = cas
+AR = ar
 PREFIX = /
 IDIR = $(PREFIX)/usr/sys/sys
 
@@ -29,10 +29,9 @@ OBJ = main.o trap.o sig.o iget.o prf.o slp.o subr.o rdwri.o fio.o malloc.o \
 
 all: LIB1
 
-# the headers of the shipped archive: arhdr.s, ../mkar.sh
-LIB1: $(OBJ) arhdr.s ../mkar.sh
-	$(CAS) -u -o arhdr.o arhdr.s
-	sh ../mkar.sh LIB1 arhdr.o $(OBJ)
+LIB1: $(OBJ)
+	rm -f LIB1
+	$(AR) rc LIB1 $(OBJ)
 
 .c.o:
 	$(SCCVK) $(CFLAGS) -c $(INC) $<
@@ -61,6 +60,6 @@ install: LIB1
 	cp LIB1 $(IDIR)/LIB1
 
 clean:
-	rm -f $(OBJ) arhdr.o LIB1
+	rm -f $(OBJ) LIB1
 
 .PHONY: all install clean

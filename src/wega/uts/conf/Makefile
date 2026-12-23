@@ -21,7 +21,7 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 AS = as
-CAS = cas
+AR = ar
 CC = cc
 SCC = scc
 CFLAGS = -O
@@ -48,10 +48,9 @@ wega: $(WEGA_OBJ)
 boot: bstart.o BOOTLIB
 	$(LD) -s -e start -b 0x8000 -o boot bstart.o BOOTLIB
 
-# the headers of the shipped archive: arhdr.s, ../mkar.sh
-BOOTLIB: $(BL_OBJ) arhdr.s ../mkar.sh
-	$(CAS) -u -o arhdr.o arhdr.s
-	sh ../mkar.sh BOOTLIB arhdr.o $(BL_OBJ)
+BOOTLIB: $(BL_OBJ)
+	rm -f BOOTLIB
+	$(AR) rc BOOTLIB $(BL_OBJ)
 
 # the kernel of the start disk (increment 180): the line of make.wega, as sysgen links it (../dev/LIB2 and the event.o of conf,
 # where wega has the LIB2W and event.o of dev/wega); its ver.c checked out at 27.06.1989 14:38:13 (CHKOUT_TIME: the clock of
@@ -144,7 +143,7 @@ install: all
 	cp wega $(PREFIX)/wega
 
 clean:
-	rm -f $(BL_OBJ) $(OBJ) arhdr.o ver.c ver.o BOOTLIB wega boot wpar30/wpar.o
+	rm -f $(BL_OBJ) $(OBJ) ver.c ver.o BOOTLIB wega boot wpar30/wpar.o
 	rm -rf start disk2
 
 .PHONY: all install floppies clean

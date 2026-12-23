@@ -657,3 +657,36 @@ ulimit()
 		break;
 	}
 }
+
+/*
+ * What the machine has (system call 67, syscon of libc), as getsw of ZEUS 3.21.
+ * For now: the full one comes with the kernel of ZEUS (increment 250).
+ * The P8000 has no switch for the boot device, no FPP, no cache and no ECC
+ * memory: c_switch and c_flags are 0.
+ */
+getsw()
+{
+	register struct a {
+		caddr_t	cp;
+	} *uap;
+	struct {
+		int	c_switch;	/* ZEUS: switches of the CPU board    */
+		long	c_kernel;	/* size of the kernel (bytes)         */
+		long	c_memory;	/* memory for the user (bytes)        */
+		char	c_numterm;	/* max number of allowable terminals  */
+		char	c_flags;	/* ZEUS: 0x80 hpcpu, 0x40 cache,      */
+					/* 0x20 ECC memory, 0x10 FPP          */
+		long	c_spare;
+	} c;
+	extern int kclicks;
+
+	uap = (struct a *)u.u_ap;
+	c.c_switch = 0;
+	c.c_kernel = ctob((long)kclicks);
+	c.c_memory = ctob((long)umemory);
+	c.c_numterm = numterm;
+	c.c_flags = 0;
+	c.c_spare = 0;
+	if (copyout((caddr_t)&c, uap->cp, sizeof(c)) < 0)
+		u.u_error = EFAULT;
+}
