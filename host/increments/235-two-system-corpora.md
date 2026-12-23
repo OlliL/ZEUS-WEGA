@@ -68,3 +68,6 @@ Status: active (owner 2026-12-23), before the next programs of 230.
 - The first full run, both systems (9.6 h of single runs): ZEUS 230 of 270 corpora identical, 21834 of 22143 cases. All differences looked at so far were the harness (modes, input files, exit statuses, stack
   left over) but one: val died in the shipped build (issue #451, corrected there; it was compiled without -DSHIPPED). ld r129 is marked (issue #79). WEGA: 214 of 324 corpora, 18723 of 24785 cases; to be judged.
 - The trees have the modes of the original system, WEGA then those of ZEUS (keepmodes.py twice).
+- Owner 2026-12-23: no marks for the cases made from our own sources (4600 of the 6000 differences of WEGA: the compiler of 3.21 against that of 3.1; a mark holds the exact difference, so every change of
+  a source would make checkall fail). They run on ZEUS only, as long as the program is the same file in both trees (`proved_on_zeus`, measured in each run; a native program is the same anyhow); when it
+  differs, they run on WEGA again. The cases written by hand stay on both systems, with marks for what is intended.

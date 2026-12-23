@@ -1710,6 +1710,17 @@ def model_key(case):
     return [sha1file(m) for k, m in (('ud', UD8), ('line', LINE)) if mline(case, k) is not None and os.path.exists(m)]
 
 
+def proved_on_zeus(cfg, cname, sy, cands):
+    """a case made from a source of the repository, on WEGA, of a program that is the same file in both trees: ZEUS is its measure (owner
+    2026-12-23). The original of WEGA 3.1 is an older program there, and each change of a source would ask for a new mark"""
+    if not re.match(r'(src|old|contrib|host)/', cname) or 'zeus' not in sy or not SHIPROOT['zeus']:
+        return False
+    if 'wega' in cands:
+        z = os.path.join(SHIPROOT['zeus'], cfg.CANDPATH)
+        return os.path.isfile(z) and sha1file(z) == sha1file(cands['wega'])
+    return True
+
+
 def takes_over(cfg, case, cdir):
     """the case can be the same run on both systems (increment 235): both run it, no machine: (terminal, user, processes: the kernels
     differ), nothing on the host reads a tree, and no text of it names the TZ, the one variable that differs"""
@@ -1828,6 +1839,7 @@ def main():
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
     jobs = []
+    on_zeus = set()	# the cases left to the run on ZEUS (proved_on_zeus)
     for cname, cdir in cases(cfg):
         if filt and filt not in cname:
             continue
@@ -1842,6 +1854,9 @@ def main():
         except CaseError as e:
             print('CASE %s' % e)
             return 1
+        if system == 'wega' and not show and proved_on_zeus(cfg, cname, sy, cands):
+            on_zeus.add(cname)
+            continue
         ch = case_hash(cdir)
         indir = os.path.join(cdir, 'in')
         for vi, var in enumerate(case['variants'] or [{'env': {}, 'words': []}]):
@@ -1864,6 +1879,9 @@ def main():
             except CaseError as e:
                 print('CASE %s' % e)
                 return 1
+            if system == 'wega' and not show and proved_on_zeus(cfg, g.name, sy, cands):
+                on_zeus.add(g.name)
+                continue
             pkey = g.key()
             ch = mix(pkey, g.text)
             for vi, var in enumerate(case['variants'] or [{'env': {}, 'words': []}]):
@@ -2085,6 +2103,8 @@ def main():
             ', %d not for a native program (user:, NATIVE_NA)' % na if na else '',
             (', %d against the original with its quirks fixed' % len(fixed_cases) if fixed_cases else '')
             + (', %d by their run on ZEUS' % len(taken) if taken and c == 'wega' else '')), flush=True)
+    if on_zeus:
+        print('%s %s: %d cases from the sources of the repository only on ZEUS (the program is the same file)' % (cfg.NAME, system, len(on_zeus)))
     print('TIME %-8s wall %7.1f   %d cases' % (cfg.NAME + '.' + system, time.monotonic() - t0, len(jobs)))
     return 1 if bad or any(same[c] != len(jobs) - len(skipped) - native_na.get(c, 0) for c in cands) else 0
 
