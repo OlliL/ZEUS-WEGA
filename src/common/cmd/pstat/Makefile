@@ -19,6 +19,9 @@ CPPFLAGS = $(INC)
 CC = ccvw
 SHELL = /bin/sh
 
+# the system (-DWEGA, -DZEUS; ../../../Makefile): the object depends on vdef (vdef.sh)
+VDEF = -DWEGA
+
 SCC = sccvw
 SCCVK = sccvk
 CAS = casvw
@@ -28,8 +31,7 @@ CFLAGS = -O -I../../head
 NOOPT = -I../../head
 PREFIX = /
 STRIP = strip
-# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
-LIBC = ../../../../old/lib/slibc-v14.a
+LIBC = ../../lib/libc/build/seg/slibc.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -46,8 +48,8 @@ scrt0.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 scrt0.o: scrt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ scrt0.s; fi
 
-pstat.o: pstat.c
-	$(SCC) $(NOOPT) -c $(INC) pstat.c
+pstat.o: pstat.c vdef
+	$(SCC) $(NOOPT) $(VDEF) -c $(INC) pstat.c
 
 kva.o: ../ps/kva.c
 	cp ../ps/kva.c kva.c ; $(SCCVK) $(CFLAGS) -c $(INC) kva.c ; rm -f kva.c
@@ -55,13 +57,18 @@ kva.o: ../ps/kva.c
 kpa.o: ../ps/kpa.c
 	cp ../ps/kpa.c kpa.c ; $(SCCVK) $(CFLAGS) -c $(INC) kpa.c ; rm -f kpa.c
 
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:
+
 install: pstat
 	sh ../../../mkdirs.sh $(PREFIX)/bin
 	cp pstat $(PREFIX)/bin/pstat
 	$(STRIP) $(PREFIX)/bin/pstat
 
 clean:
-	rm -f kpa.o kva.o pstat.o scrt0.o scrt0.s pstat
+	rm -f kpa.o kva.o pstat.o scrt0.o scrt0.s vdef pstat
 
 # the library of /lib is not made here (the shipped build)
 /lib/slibc.a:

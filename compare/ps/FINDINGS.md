@@ -14,8 +14,8 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0056 | From Plexus ps.c: -k kcore (memf = coref = optarg) new, the cases s and c gone from the switch (s: and c: stay in the getopt string), Nproc (sizeof int) read before swplo. |
 | round | 0x08b2 | Plexus round() (there under #ifdef pdp11). |
-| prcom | 0x08da | odd forms: ctob((long)(char *)USIZE): the pointer cast keeps 10L<<8 from being folded (old/OLDCC.md, v1, folding); the pointer to the arguments as (long)argp & 0xffff (the offset), read from the last word of the user stack, its segment word with the bytes swapped (SWAP, a union); -k: a user block of a swapped process is zeroed, not read. The register variables ip, cp, cp1 only (tp, ttyp, str: autos). |
-| access | 0x11be | odd: two unused locals (int *word = 0 of Plexus, and a char * whose name is guessed: wp); returns 1 instead of the word read. |
+| prcom | 0x08da | odd forms: ctob((long)(char *)USIZE): the pointer cast keeps 10L<<8 from being folded (old/OLDCC.md, v1, folding); the pointer to the arguments as (long)argp & 0xffff (the offset), read from the last word of the user stack, its segment word with the bytes swapped (SWAP, a union); -k: a user block of a swapped process is zeroed, not read. The register variables ip, cp, cp1 only (tp, ttyp, str: autos). 3.3: an unused pointer more behind addr (the name ap is a guess). |
+| access | 0x11be | odd: an unused local (int *word = 0 of Plexus); WEGA 3.1 had a second one. Returns 1 instead of the word read. |
 | within | 0x125e | bug kept: the bounds are declared pos (unsigned) but the callers pass longs (map b1/e1): the callee takes the low word of the lower bound and its high word as the upper bound. |
 | l_lseek | 0x15ce | -k: return after a good kvseek, the error falls into the lseek part (no else). |
 | przom | 0x179e | the state letters through a local char *stat = "OSWRIZT" declared last. |

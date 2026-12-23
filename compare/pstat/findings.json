@@ -111,7 +111,8 @@
      "verdict": "wega",
      "reason": "s.out; the tables read from /dev/kmem, their sizes from the kernel; another layout"
     }
-   ]
+   ],
+   "note": "3.4: without the unused long of 3.2 (WEGA 3.1)."
   },
   "dotty": {
    "file": "pstat.c",
@@ -161,5 +162,6 @@
    }
   },
   "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
- }
+ },
+ "note": "The source is the one of ZEUS 3.21 (sccvw, the libc of the system; kva.o, kpa.o without an SCCS line there); byte-identical for ZEUS with -DZEUS (the kernel /zeus) and ZEUS's headers. The corpus runs against the program of WEGA 3.1: its machine is a dump of the WEGA kernel, and the code is the same."
 }

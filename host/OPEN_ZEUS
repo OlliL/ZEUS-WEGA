@@ -14,8 +14,6 @@ bin/ed
 bin/edit
 bin/ex
 bin/last
-bin/ps
-bin/pstat
 bin/rsh
 bin/sh
 bin/tar

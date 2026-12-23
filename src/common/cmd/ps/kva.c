@@ -3,8 +3,6 @@
  * that the dump holds in its first 1024 bytes (the segment descriptors at 256). Written from /bin/ps (WEGA).
  */
 
-static char sccsid[] = "@[$]kva.c\t1.1  08/25/83 09:28:57 - Zilog Inc";
-
 #include <sys/mmu.h>
 
 static char mmubuf[1024];

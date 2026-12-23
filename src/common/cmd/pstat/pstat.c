@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]pstat.c	3.2  11/18/83 16:28:14 - Zilog Inc";
+static char sccsid[] = "@[$]pstat.c	3.4  05/26/84 16:44:33 - Zilog Inc";
 /*
  * Print system stuff
  */
@@ -14,11 +14,18 @@ static char sccsid[] = "@[$]pstat.c	3.2  11/18/83 16:28:14 - Zilog Inc";
 #include <sys/dir.h>
 #include <sys/s.out.h>
 #include <sys/mmu.h>
+#ifdef ZEUS
+#include <sys/signal.h>	/* NSIG: in the sys/param.h of WEGA */
+#endif
 #include <sys/user.h>
 #include <sys/file.h>
 
 char	*fcore	= "/dev/kmem";
+#ifdef ZEUS
+char	*fnlist	= "/zeus";
+#else
 char	*fnlist	= "/wega";
+#endif
 
 struct nlist setup[] = {
 #define	SINODE	0
@@ -160,7 +167,6 @@ register i;
 {
 	register long a;
 	int n;
-	long x;
 
 	if (a = setup[i].nl_value) {
 		SEEK(a);
