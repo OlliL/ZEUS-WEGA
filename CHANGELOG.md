@@ -1,7 +1,8 @@
 # Changelog
 
 One entry per release, seen from the release before it. Each program in short form; a fixed bug names its issue.
-The entries stand by the system they concern (common: both), then by the part of the source tree: cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
+The entries stand by the place of their source: common, wega or zeus, there cmd (programs), lib (libraries, headers), uts (kernel), etc (files).
+An entry with "(ZEUS only)" or "(WEGA only)" concerns the build for this system; the other build stays as WEGA 3.1 there.
 
 Checked against the history: every commit of `d618be3e..1929601c` (from the tag `v3.1-wega` on, branch `zeus321`; checked 2026-12-23: the commit texts,
 every changed source, the installed files against WEGA 3.1, the closed and fixed issues). What these commits add or fix stands below; the next check
@@ -11,7 +12,7 @@ begins behind `1929601c`.
 
 The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS lines and the copyright are those of ZEUS (WEGA had put `87wega3.2` or blanks in their place).
 
-### common: ZEUS and WEGA
+### common: src/common, the sources of both systems
 
 #### common/cmd
 
@@ -22,6 +23,7 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **acctcom** is in `/bin` (WEGA 3.1: `/usr/bin`).
 - **acctprc1**: the holidays come from `/usr/lib/acct/holidays` as those of acctcon1 (WEGA 3.1: the table of 1983 in the program).
 - **adb**: `F` shows a double right (WEGA 3.1 converted its first half as a float).
+- (ZEUS only) **adb**: the version line and the name of the kernel are those of the system (S8000, `/zeus`).
 - **adduser**: finds the free user number in one pass over the numbers in use; an empty answer or one of several words is no syntax error any more.
 - **admin**: a name given twice with `-a` is entered once, one already in the list is not entered again.
 - **at**: a memo file for the shell sets the variables of the environment with quotes and exports them.
@@ -48,6 +50,7 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **file**: "executable , not stripped , ".
 - **flow**: the option `-I` for cpp (at most eight), in front or between the files.
 - **fsck**: the free list spacing assumed without one in the super block is 7 102 (WEGA 3.1: 9 72), up to 256 blocks in a cylinder.
+- (ZEUS only) **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000.
 - **gets**: an empty line gives the argument (the default) instead; WEGA 3.1 never wrote it.
 - **getty**: speed 8 (4800 baud); the speeds 0 and 1 are 300 and 1200 baud for the whole login (WEGA 3.1 changed the speed behind the name); VTIME 0 while the name is read.
 - **init**: no message of `perror` for a file or a program that does not open.
@@ -62,6 +65,7 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **mkfs**: the interleave without an argument is 9 (WEGA 3.1: 1).
 - **mm**, **mmt**, `/usr/lib/macros/vmca`: the packages of System V (mmn 10.131, mmt 15.130, vmca 1.9), without comments and spare blanks; the strings `*-` and `An` are gone, `Tm` (trademark) is new in vmca; Bell Laboratories is the company name again unless `.AF` sets it.
 - **more**, **page**: an unknown option gives the usage message.
+- (ZEUS only) **more**: the help is in English.
 - **mount**, **umount**, **setmnt**: 64 mounted file systems (WEGA 3.1: 40).
 - **nq**, **lpr**: the temporary request file has a name of its own.
 - **popt**, **spopt**: no byte shift by 8 is rewritten in front of a jump; a call through a register (`@rN`) counts as a use of it; spopt writes the entries of a switch table as `.addr` (WEGA 3.1: `.long`).
@@ -69,13 +73,16 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **remote**: a read of the line does not end after a second without a character (VTIME 0; WEGA 3.1: 10).
 - **scodgen**: every operand of the stack frame is relative to `_stkseg`.
 - **sh**: a script without `#` or with `#!sh` runs in the shell itself, not in a new /bin/sh; the first 80 bytes (not the first line) decide whether it is no text.
+- (ZEUS only) **spell**: the American word lists.
 - **str**: asks for a copy by mail, for the business name and for the city; the report names the version of the system; the editor gets the description only; `-l` prints with nq (WEGA 3.1: lpr); the documentation report (`dtr`) is gone.
 - **strprint**: waits 5 seconds before it removes the file that lpr prints.
 - **stty** `raw`: VTIME is 0 (WEGA 3.1: 1).
 - **su**: `su -` puts LOGNAME and SHELL into the environment as well.
+- (ZEUS only) **su**: without a name the user is zeus.
 - **tmac.an** (`man`): the line length comes from the register `LL`, a page length of 1 line at the end; the bottom line has the name of the system.
 - **tmac.s**, **tmac.e**, **help** (SCCS): the texts of ZEUS.
 - **uimage** says "not unix compatible".
+- (ZEUS only) **units**: the disk zd.
 - **/usr/lib/macros** `osdd`, `ptx`, `ucmp.n.m`, `ucmp.t.m`, **/usr/lib/tmac** `tmac.org`, `tmac.osd`, `tmac.ptx` (new): the macros for OSDD documents and the output of ptx, the parts of the compacted mm.
 - **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: the uucp of System III with the changes of Zilog in place of the BSD one: a job number and a status for every request, the public directory is `/usr/spool/uucppublic` (in WEGA for `uusend` too; WEGA 3.1: `/usr/spool/uucp/uucppublic`), options `-m` (mail), `-n` (tell the user there), `-r` (queue only); lines with 8 bits, 2400 and 19200 baud, a system called `passive` in L.sys.
 - **uustat** (new): the state of the jobs and of the systems, `-k` takes a job back.
@@ -104,7 +111,10 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **ed**: the first line of a file is read for its tab specification only; WEGA 3.1 read it for nothing ([#4]).
 - **error**: a line without words is skipped; it was classified by what lies behind the word list ([#592]).
 - **fsck**: the counts of free blocks and free i-nodes in the super block are checked and set right ([#285]); a mounted file system is found with `ustat` ([#284]).
+- (ZEUS only) **fsdb**: a byte is read and written with its value; the original of ZEUS 3.21 wrote 0 ([#610]).
 - **getfile**: after a refused file and at the end of a file the answer of the local system is read into the variable, not to an address made of its value ([#355]).
+- (WEGA only) **getty**, **UGETTY**: a login name typed slowly is accepted. This went wrong only in builds between WEGA 3.1 and this release: getty ended at once when no
+  key was waiting ([#615]).
 - **init**: a terminal type of up to eight characters fits into TERM of the environment.
 - **ld**: the table entries of a symbol with a long name no longer keep an old hash slot; when an archive member was dropped again, WEGA 3.1 cleared through it.
 - **mkfs**: the block of the root directory is subtracted from the count of free blocks ([#244]).
@@ -131,18 +141,21 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **libc** `calloc` (libc.a): the size of an element is unsigned (up to 65535 bytes; WEGA 3.1: 32767).
 - **libc** `crypt`: makes the key schedule itself; `setkey` is gone, `encrypt` only encrypts (one argument).
 - **libc** `dial`, `undial` (new): a line to a remote through L-devices, the ACU described by the acucap data base (libacu).
+- **libc** `mpx`, and `chkseg` of slibc.a, are gone.
 - **libc** `sys_errlist`: three messages more: "Deadlock imminent", "No such segment", "Profiling failed".
 - **libc** `syscon` (new): calls the system call 67 of the kernel of ZEUS 3.21 (what the machine has: memory, terminals, switches; `/etc/model` and `/etc/wbz` of ZEUS use it).
-- **libc** `mpx`, and `chkseg` of slibc.a, are gone.
 - **libc** `tzset`: without TZ the zone, its names and the daylight flag come from `ftime` (the kernel); WEGA 3.1 took EST, EDT and 5 hours.
 - **libc**, **include** `stdio.h`: stdio takes 40 open files (`_NFILE`); WEGA 3.1 took 20.
 - **libcurses**, `curses.h`: those of ZEUS 3.21, an older state (4.1cBSD) than WEGA 3.1's (4.2BSD): the flags `_ENDLINE` to `_FLUSH` have other values (programs must be compiled again). Not better: `scanw` stores only one item ([#602]), `mvscanw` cannot be linked ([#603]), `delch` ([#601]).
 - **libdm**, `slibdm.a` (new): the library of the programs on a development module (dm(3)); as in ZEUS 3.21 a program that uses its input or output cannot be linked ([#605]). Also [#606], [#607], [#608].
 - **libz8000**, `slibz8000.a`: the disassembler of WEGA 3.1's libu8000 under the name of ZEUS 3.21 (link with `-lz8000`), with the names of the ZEUS system calls.
+- (WEGA only) **libz8000**: also installed under the name of WEGA 3.1, libu8000: programs linked with `-lu8000` need no change.
 
 ##### Fixed Bugs
 
 - **include** `segio.h`: complete again; WEGA 3.1's ended in the middle of a comment after `CREAT`.
+- (WEGA only) **libc** `tzset` without TZ, two faults of the original of ZEUS 3.21 that WEGA does not take over: a time zone east of Greenwich or outside the table of the
+  names read beside the table ([#586]); with a zone more than 9 hours west of Greenwich the local time was wrong by 65536 seconds ([#632]).
 - **libc** `ulimit`: calls the system call 64 (ulimit) in libc.a and slibc.a; WEGA 3.1 called 54 (ioctl) and 65 ([#203]).
 - **libcurses**: `printw` takes any number of arguments and no longer cuts them to a byte ([#24], [#25]); `subwin` writes no messages ([#26]).
 - **libPW** `repl`: replaces only the character given; WEGA 3.1 passed the two characters without an end to `trnslat`, so others were replaced too ([#560]).
@@ -152,27 +165,10 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 ##### New Features
 
 - **/etc/passwd**: a new user `guest`, and `local`, both without a password (WEGA 3.1: `local` locked, no `guest`); the home directory of `uucp` is `/usr/lib/uucp`, its password another one. The file is that of ZEUS but for the line of the superuser.
+- (ZEUS only) The time zone PST8PDT, `tty3` in `/etc/inittab`, the user zeus, the times of `crontab`, the holidays of 1984, the devices of `L-devices`, the news item `zeus`.
 - `/usr/pub/termlist`: the text of ZEUS, some twenty terminals more.
 
-### wega: WEGA only
-
-#### wega/cmd
-
-##### Fixed Bugs
-
-- **getty**, **UGETTY**: a login name typed slowly is accepted. This went wrong only in builds between WEGA 3.1 and this release: getty ended at once when no
-  key was waiting ([#615]).
-
-#### wega/lib
-
-##### New Features
-
-- **libz8000**: also installed under the name of WEGA 3.1, libu8000: programs linked with `-lu8000` need no change.
-
-##### Fixed Bugs
-
-- **libc** `tzset` without TZ, two faults of the original of ZEUS 3.21 that WEGA does not take over: a time zone east of Greenwich or outside the table of the
-  names read beside the table ([#586]); with a zone more than 9 hours west of Greenwich the local time was wrong by 65536 seconds ([#632]).
+### wega: src/wega, the sources only WEGA has
 
 #### wega/uts
 
@@ -187,31 +183,6 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 
 - **kernel** `ulimit`: the limit is kept, but a write beyond it is not refused, and it is 0 until it is set, not the 5000 blocks ulimit(2) names; the kernel of ZEUS 3.21
   does the same ([#637]).
-
-### zeus: ZEUS only
-
-Where the ZEUS build differs; in the WEGA build these stay as in WEGA 3.1.
-
-#### zeus/cmd
-
-##### New Features
-
-- **adb**: the version line and the name of the kernel are those of the system (S8000, `/zeus`).
-- **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000.
-- **more**: the help is in English.
-- **spell**: the American word lists.
-- **su**: without a name the user is zeus.
-- **units**: the disk zd.
-
-##### Fixed Bugs
-
-- **fsdb**: a byte is read and written with its value; the original of ZEUS 3.21 wrote 0 ([#610]).
-
-#### zeus/etc
-
-##### New Features
-
-- The time zone PST8PDT, `tty3` in `/etc/inittab`, the user zeus, the times of `crontab`, the holidays of 1984, the devices of `L-devices`, the news item `zeus`.
 
 ## WEGA 3.1 (2026-12-22)
 
