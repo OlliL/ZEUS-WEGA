@@ -39,8 +39,12 @@ it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findi
 - What a program of ZEUS changes against WEGA 3.1 in content and function goes into `CHANGELOG.md` (one short line per program,
   "New Features", "Changed Behaviour", "Fixed Bugs" with the issue, which is closed with it, or "Known Limitations").
   An issue is closed when the source without -DSHIPPED no longer has the fault, on both systems, in every program it names, and its line stands in
-  `CHANGELOG.md`. A fix under -DSHIPPED only does not count (owner 2026-12-23: the shipped build is never delivered): the issue stays open, with the label
-  `fixed-in-shipped`, and no line in the changelog. One that is fixed for one system or in some programs only stays open too.
+  `CHANGELOG.md`. A fix under -DSHIPPED only does not count for 3.21: the issue stays open, with the label
+  `fixed-in-shipped`, and no line in the changelog.
+  The releases (owner 2026-12-23): **3.21** is delivered without -DSHIPPED: ZEUS byte-identical, WEGA with the same faults as ZEUS 3.21. In WEGA 3.21 only that is
+  repaired what the step to 3.21 itself breaks there (as the VMIN of getty with WEGA's kernel, `#ifdef WEGA`), not what was wrong in 3.1 already or is wrong in
+  ZEUS 3.21 too. **3.3** (WEGA and ZEUS) delivers the shipped build, and all bugs still open are to be fixed for it. Until then a fix goes under -DSHIPPED only when the
+  fault shows in the shipped build alone or hinders the corpora. The corpora test the shipped build for this reason; a byte-identical program needs no corpus. One that is fixed for one system or in some programs only stays open too.
   It stands under the place of its source (src/common, src/wega, src/zeus; what an `#ifdef` makes for one system only: "(ZEUS only)" or
   "(WEGA only)" in front of it), there under cmd, lib, uts or etc, new features and fixed bugs apart, in the order
   of the alphabet; an issue is written `#N`, `host/tools/changelog_links.py` then makes the links (GitHub links no bare number in a file).
