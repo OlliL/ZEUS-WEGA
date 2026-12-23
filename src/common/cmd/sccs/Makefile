@@ -3,8 +3,8 @@
 # WEGA's own source control is not SCCS: src/cmd/zsc.
 #   what (System III src/what.c with the WEGA sccsid; ccv1, libPW, libc-v4.a); sccsdiff (the script, with the WEGA sccsid);
 #   admin, bdiff, comb, delta, help, prs, rmchg (with the links cdc and rmdel), unget (with the link sact), val: the
-#   commands of 01/83 (ccv1, comobj, libPW-v1.a of ../../../../old/lib/oldlibPW, libc-v4.a); get (07/83: ccv1, comobj, the shipped
-#   libPW, libc-v9.a). The WEGA sccsid in place of SCCSID(), setret(Fjmp) for setjmp(Fjmp) (WEGA's fatal.h); the other
+#   commands of 01/83 (ccv1, comobj, libPW-v1.a of ../../../../old/lib/oldlibPW, libc-v4.a); get (07/83: ccv1, comobj, the libPW
+#   of WEGA 3.1, libPW-v2.a, libc-v9.a). The WEGA sccsid in place of SCCSID(), setret(Fjmp) for setjmp(Fjmp) (WEGA's fatal.h); the other
 #   changes in compare/<command>/SYSIII.md. All byte-identical but prs (printflags: the layout of popt, open).
 #
 #   make              build
@@ -34,7 +34,7 @@ PREFIX = /
 STRIP = strip
 LIBC_V4 = ../../../../old/lib/libc-v4.a
 LIBC_V9 = ../../../../old/lib/libc-v9.a
-LIBPW = ../../lib/libPW/build/nonseg/libPW.a
+LIBPW = ../../../../old/lib/libPW-v2.a
 LIBPW_V1 = ../../../../old/lib/libPW-v1.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by

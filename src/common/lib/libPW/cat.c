@@ -6,6 +6,9 @@
 	returns destination.
 */
 
+# include	<sys/types.h>
+# include	<sys/stat.h>
+
 #ifndef SEG
 char *cat(dest, a1, a2, a3, a4, a5, args)
 char *dest, *a1, *a2, *a3, *a4, *a5;
@@ -25,11 +28,11 @@ char *args;
 	regs[4] = a5;
 	_cat(dest, regs, &args);
 #else
-	struct { char *r0, *r1; } regs;
+	char *r0, *r1;
 
-	regs.r0 = a1;
-	regs.r1 = a2;
-	_cat(dest, &regs, &args);
+	r0 = a1;
+	r1 = a2;
+	_cat(dest, &r0, &args);
 #endif
 	return(dest);
 }

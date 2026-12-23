@@ -1,6 +1,6 @@
 # libPW: /usr/lib/libPW.a and /usr/lib/slibPW.a (the PWB library of SCCS, nonsegmented and segmented), from the System III
 # sources (tmp/sys3/usr/src/lib/libPW; move.c after its pdp11/move.c). Both libraries are made from the same sources
-# (Library.SC 07/22/83) by v1 (ccv1, sccv1 from OLDROOT); the segmented one with -DSEG. WEGA passes the first
+# (Library.SC 05/26/84, ZEUS 3.21) by vl (ccvl, sccvl from OLDROOT); the segmented one with -DSEG. WEGA passes the first
 # arguments in registers: cat, regcmp and regex copy them into an array (as printf does); xalloc grows a segment of
 # its own with ssgbrk in slibPW (compare/libPW/SYSIII.md). Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
@@ -18,8 +18,8 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
-SCC = sccv1
+CC = ccvl
+SCC = sccvl
 CAS = casvw
 PREFIX = /
 CFLAGS = -O $(SHIP)

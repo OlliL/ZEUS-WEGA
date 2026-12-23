@@ -130,6 +130,9 @@ Remedy:
      whole difference; take them out first (13 functions of sld).
   10. One frame word less than with a local of the function: the variable declared in the blocks that use it (codgen
      allo: `int cls;` in both loops; 2026-12-22).
+  11. K differs between the nonsegmented and the segmented form (libPW cat of ZEUS 3.21: 24..26 and 23): a structure in one form only makes
+     entries of its own (its members); plain locals (`char *r0, *r1;`, the address of the first passed) made both right with the same headers.
+     Headers count only when the guest sees them: an absolute -I of the host is ignored, use a relative one.
   11. A few bytes too many (ZEUS 3.21, cparse clocal, 26 against 24, 2026-12-22): `return( p )` of a pointer reserves a
      temporary of 4 bytes above the locals of the block that is open. Directly behind a block with locals it lies above
      those; in a `{ }` of its own (`else { ...; return( p ); }`) codgen gets the base anew at the brace.

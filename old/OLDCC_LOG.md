@@ -3710,3 +3710,11 @@ file is in the history before it.
   every other compiler version had no effect. The reason is one rule of lcl3.c (ZEUS 1.2, 08/28/84). Owner 2026-12-23: a switch of vz,
   no new version. With it cas is byte-identical; scparse and crypt stay so; cparse, scparse and crypt give the same objects with ZEUS's scc.
 - `OLD_VZ` stands in both parts of oldcc.h: under OLDCC_CPARSE (OLD_D12B) and under OLDCC_CODGEN (OLD_D6Z).
+
+## 2026-12-23: libPW of ZEUS 3.21 is of vl
+
+- The sources are those of 07/83 (repl 1.2 is new), all made again on 05/26/84: ccvl and sccvl give 38 of the 42 C members at once, vw 38 and 36,
+  vz 34 and 32. cat needs the words of OLD_D1S: with K `extern int` in front _cat is right for K = 24..26 (nonseg) and 23 (seg);
+  with sys/types.h and sys/stat.h and two plain locals in place of the structure both forms are identical. regex does not
+  react to K = 0..419, headers, names or order: unused locals.
+- slibPW of WEGA 3.1 (sccv1: OLD_D24, OLD_D25, OLD_D2CW) is no longer built; its witnesses go with the next measurement of the matrix.

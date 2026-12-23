@@ -161,7 +161,8 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
    Done 2026-12-23: libm, libmp, libp, libcisam, libscreen, libtermlib (both forms, eleven archives): only the SCCS lines differed, and
-   in libcisam the copyright (WEGA wrote x over it). Open: libPW (14 of 43 members the same), libcurses (another version), libz8000
+   in libcisam the copyright (WEGA wrote x over it). libPW: byte-identical by ccvl, sccvl (05/26/84); that of WEGA 3.1 is
+   old/lib/libPW-v2.a (get, what, logname). Open: libcurses (another version), libz8000
    (libu8000 of WEGA), the new libacu, libdm.
    When libcurses is ZEUS's: `curses.h` of `src/zeus/head` to `src/common/head`, WEGA's of `src/wega/head` deleted (step 1; the
    comment of `src/wega/head/Makefile`).

@@ -1,6 +1,6 @@
 {
- "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libPW.a (ccv1 -O) and slibPW.a (sccv1 -O -DSEG).",
- "compiler": "v1 (ccv1, sccv1) with OLD_D24, OLD_D2CW (scodgen) and OLD_D25 (scparse) and the narrowed OLD_D20 and OLD_D52 of popt (old/OLDCC.md), dated 07/22/83 by Library.SC",
+ "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libPW.a (ccvl -O) and slibPW.a (sccvl -O -DSEG).",
+ "compiler": "vl (ccvl, sccvl; old/OLDCC.md), dated 05/26/84 by Library.SC (ZEUS 3.21). The libPW of WEGA 3.1 (07/22/83, ccv1, sccv1): old/lib/oldlibPW, libPW-v2.a",
  "binary": "/usr/lib/libPW.a, /usr/lib/slibPW.a",
  "members": {
   "anystr.o": {
@@ -60,7 +60,10 @@
   "regex.o": {
    "file": "regex.c",
    "status": "exact",
-   "note": "WEGA form: regex() copies the register arguments into regs[NREGS] (4, seg 1) and calls _zregex(addrc, addrl, regs, &args); in _zregex a register declaration stands between in and cur (frame slot order). The third argument of __cclass is cast to char at the three compares ((char)(ep[-1]==(CCL|RNGE)), (char)(ep[-1]==(CCL|PLUS))): an odd form that fits (extsb in the original). PINT for the stack pointers and the returns; seg __advance has long i behind gflg."
+   "note": "WEGA form: regex() copies the register arguments into regs[NREGS] (4, seg 1) and calls _zregex(addrc, addrl, regs, &args); in _zregex a register declaration stands between in and cur (frame slot order). The third argument of __cclass is cast to char at the three compares ((char)(ep[-1]==(CCL|RNGE)), (char)(ep[-1]==(CCL|PLUS))): an odd form that fits (extsb in the original). PINT for the stack pointers and the returns; seg __advance has long i behind gflg. ZEUS 3.21: unused locals (spare, spare2; seg also in __advance and __cclass) give the frames; an odd form: 0 to 419 entries in front, 57 header sets, about 90 sets of names and the order of the declarations do not change the frame of _zregex (2026-12-23).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "rename.o": {
    "file": "rename.c",
@@ -72,7 +75,8 @@
   },
   "repl.o": {
    "file": "repl.c",
-   "status": "exact"
+   "status": "exact",
+   "note": "1.2 of ZEUS 3.21: the two characters in strings of their own (issue #560); n[1] is cleared before o[1]."
   },
   "satoi.o": {
    "file": "satoi.c",
@@ -148,7 +152,10 @@
   "cat.o": {
    "file": "cat.c",
    "status": "exact",
-   "note": "WEGA form: cat() copies the register arguments into regs[] (nonseg 5: char *regs[5]; seg 2: struct { char *r0, *r1; } as printf of slibc) and calls _cat(dest, regs, &args), which takes the registers first and then the stack."
+   "note": "cat() copies the register arguments into locals (nonseg char *regs[5]; seg char *r0, *r1, in this order) and calls _cat(dest, regs, &args), which takes the registers first and then the stack. The frame words of _cat are those of OLD_D1S: they need about 24 symbol entries in front of the function; sys/types.h with sys/stat.h (a guess: several other pairs of headers give the same bytes).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "dname.o": {
    "file": "dname.c",

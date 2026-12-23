@@ -1058,7 +1058,6 @@ usr/lib/learn/morefiles/L7.1a
 usr/lib/learn/play/.contents
 usr/lib/learn/tee
 usr/lib/lex/.contents
-usr/lib/libPW.a
 usr/lib/libacu.a
 usr/lib/libcurses.a
 usr/lib/libdm.a
@@ -1108,7 +1107,6 @@ usr/lib/plzcg3d
 usr/lib/problems/.contents
 usr/lib/problems/seqno
 usr/lib/screen/.contents
-usr/lib/slibPW.a
 usr/lib/slibacu.a
 usr/lib/slibcurses.a
 usr/lib/slibdm.a
