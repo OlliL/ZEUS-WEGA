@@ -211,6 +211,7 @@ register struct state *state;
 		case SYSACCT:
 		case UTSSYS:
 		case CHROOT:
+		case GETSW:
 			u.u_arg[0] &= 0x7f00;
 			break;
 		case READS:
@@ -277,6 +278,7 @@ register struct state *state;
 		case TIMES:
 		case SYSACCT:
 		case CHROOT:
+		case GETSW:
 			u.u_arg[0] = nsseg(u.u_arg[1] = sreg[0]);
 			break;
 		case MOUNT:

@@ -81,6 +81,7 @@
 # define LINK 	 	9 	
 # define LKDATA		49	
 # define MDMCTL		62	
+# define GETSW		67	
 # define MKNOD		14 	
 # define MOUNT		21 	
 # define OPENS    	5 	
@@ -132,7 +133,7 @@
 # define CBSIZE		14		/* number of chars in a clist block   */
 # define CROUND		017		/* sizeof(int *) + CBSIZE - 1 	      */
 # define INDSCID	0		/* indirect system call id value      */
-# define MAXSCID	64		/* max number of system calls 	      */
+# define MAXSCID	67		/* max number of system calls 	      */
 # define BADSCID	63		/* bad system call id value 	      */
 # define NSUSER		0x3F00		/* SEG non-seg user segment nbr       */
 

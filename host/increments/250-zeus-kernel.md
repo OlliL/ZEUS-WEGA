@@ -47,6 +47,9 @@ the WEGA kernel needs no byte identity: it is built from the common `sys` and it
 - `getsw` (67, `syscon` of libc; called by /etc/model and /etc/wbz): WEGA has a provisional one in `sys4.c` (2026-12-23, owner): 16 bytes as ZEUS's:
   the word read from port FFC1 (switches of the CPU board; WEGA 0: there it is the SCR), `kclicks` and `umemory` in bytes (longs), `numterm`
   (byte), flags (0x80 hpcpu, 0x40 cache, 0x20 eccmem, 0x10 fpp; WEGA 0), a long 0. The full one is made from ZEUS's here (step 1).
+  A new system call also needs MAXSCID (param.h) and, for an address argument, its case in both switches of `scfunc` (machdep.c): without them EINVAL.
+  Tested in MAME (2026-12-23, disk 1 of the release with the new /wega): boottest.py 12 of 12; ulimit and syscon, non-segmented and segmented,
+  give what the kernel prints at its start (172288, 876288, 8).
 - `ulimit` (64): the function of both kernels is the same; neither sets the 5000 blocks of ulimit(2) at the start nor checks a write (#637).
 - WEGA's LIB1, LIB2 and BOOTLIB are made by `ar` (no fixed member headers since 2026-12-23).
 
