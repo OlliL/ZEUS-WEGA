@@ -150,6 +150,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ##### Known Limitations
 
+- **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation, as in ZEUS 3.21 ([#640]; WEGA 3.1 could do it). Make the file first, then `admin -aNAME s.FILE`.
 - **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]); `-W` for another pass than ld ends with "ld: : cannot open" unless `-c` is given ([#597]).
 - **comb**, **delta**, **unget**: still give no message about included and excluded deltas ([#449]).
 - **cu**: the number of characters reported for an interrupted `~%put` is wrong ([#398]).
@@ -271,3 +272,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#637]: https://github.com/OlliL/ZEUS-WEGA/issues/637
 [#638]: https://github.com/OlliL/ZEUS-WEGA/issues/638
 [#639]: https://github.com/OlliL/ZEUS-WEGA/issues/639
+[#640]: https://github.com/OlliL/ZEUS-WEGA/issues/640
