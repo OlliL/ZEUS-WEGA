@@ -7,8 +7,9 @@
 # goes through xstr (the shared strings, collected in the file strings, in this order): the files yNAME.c (target texts). Each of them is
 # compiled by its own rule: the compiler writes yNAME.s, shrink.sh changes it, the old cas makes the object (ccv0a -c: the driver runs /lib/old/cas, D17 of old/OLDCC.md; the call and
 # jump forms of /bin/ex need it). The compiler is v0a (ccv0a: v0 with OLD_D3AW, old/OLDCC.md); the libraries
-# linked in (libc-v11.a, libtermlib-v1.a) are of v0 (ccv0). Then xstr writes xs.c with the strings (strings.o). mkstr (../mkstr.c) and xstr
+# linked in is of v0 (ccv0; libc-v23.a), the libtermlib that of the system. Then xstr writes xs.c with the strings (strings.o). mkstr (../mkstr.c) and xstr
 # (../xstr.c) are programs of the WEGA system that make runs itself: RUN is "wrun" under the emulator, empty on WEGA.
+# exdebug.c is not compiled: texts of old debugging code in the strings of ZEUS 3.21, read by xstr last. version.c is the SCCS line.
 # printf.c is WEGA's printf (printf and doprnt of the libc of the time printing by putchar), not pprintf.c of Plexus.
 #
 # ex2.13preserve: expreserve.c of Plexus with the WEGA sccsid; ccv0p without -O (the original has the frames and jumps of
@@ -42,8 +43,9 @@ CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
 CRT0MODE =
-TERMLIB = ../../../../old/lib/libtermlib-v1.a
+TERMLIB = ../../lib/libtermlib/build/nonseg/libtermlib.a
 LIBC_V11 = ../../../../old/lib/libc-v11.a
+LIBC_V23 = ../../../../old/lib/libc-v23.a
 LIBC_V18 = ../../../../old/lib/libc-v18.a
 OLDV7 = -I../../../../old/head/oldv7
 SRCS = ex ex_addr ex_cmds ex_cmds2 ex_cmdsub ex_data ex_get ex_io ex_put ex_re ex_set ex_subr ex_temp ex_tty ex_unix ex_v ex_vadj ex_vget \
@@ -205,12 +207,13 @@ zprintf.c: printf.c mkstr ex$(VERSION)strings $(HFILES)
 # yNAME.c: the source without its strings, what is compiled. One after the other: xstr numbers the strings in the order it sees them. A yNAME.c that
 # comes out as before keeps its time, so only the modules that have changed are compiled again.
 # (set +e: make of WEGA runs sh -ce, whose -e also ends at the cmp in the if)
-texts: xstr $(ZFILES)
+texts: xstr exdebug.c $(ZFILES)
 	rm -f strings
 	set +e ; for f in $(SRCS) ; do \
 		$(RUN) ./xstr -c - < z$$f.c || exit 1 ; \
 		if cmp -s x.c y$$f.c ; then rm -f x.c ; else mv x.c y$$f.c ; fi ; \
 	done
+	$(RUN) ./xstr -c - < exdebug.c ; rm -f x.c
 	touch texts
 
 # a make of its own: it sees the times of the yNAME.c after the run above. The yNAME.c are through cc -E already: no
@@ -389,13 +392,16 @@ crt0-ex.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-ex.o: crt0-ex.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CCV0A) -c $(INC) crt0-ex.s; fi
 
+version.o: version.c
+	$(CCV0A) -c $(INC) version.c
+
 exbss.o: exbss.c
 	$(CCV0A) $(SHIP) -c $(INC) exbss.c
 
-ex: objs crt0-ex.o exbss.o $(TERMLIB) $(LIBC_V11)
+ex: objs crt0-ex.o exbss.o version.o $(TERMLIB) $(LIBC_V23)
 	$(LD) -i -e start -o $@ crt0-ex.o exbss.o ex.o ex_addr.o ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o \
 		ex_set.o ex_subr.o ex_temp.o ex_tty.o ex_unix.o ex_v.o ex_vadj.o ex_vget.o ex_vmain.o ex_voper.o ex_vops.o ex_vops2.o \
-		ex_vops3.o ex_vput.o ex_vwind.o printf.o strings.o $(TERMLIB) $(LIBC_V11)
+		ex_vops3.o ex_vput.o ex_vwind.o printf.o strings.o version.o $(TERMLIB) $(LIBC_V23)
 
 # the libraries of the tree are not made here (make shipped: /lib/libc.a, /usr/lib/libtermlib.a)
 /lib/libc.a /usr/lib/libtermlib.a:
@@ -447,7 +453,7 @@ clean:
 		xex_vwind.c xprintf.c xs.c xs.s strings texts objs crt0-ex.o crt0-expre.o crt0-exrec.o ex.o ex_addr.o \
 		ex_cmds.o ex_cmds2.o ex_cmdsub.o ex_data.o ex_get.o ex_io.o ex_put.o ex_re.o ex_set.o ex_subr.o \
 		ex_temp.o ex_tty.o ex_unix.o ex_v.o ex_vadj.o ex_vget.o ex_vmain.o ex_voper.o ex_vops.o ex_vops2.o \
-		ex_vops3.o ex_vput.o ex_vwind.o exbss.o expreserve.o exrecbss.o exrecover.o printf.o strings.o \
+		ex_vops3.o ex_vput.o ex_vwind.o exbss.o version.o expreserve.o exrecbss.o exrecover.o printf.o strings.o \
 		crt0-ex.s ex$(VERSION)preserve crt0-expre.s expreserve.s ex$(VERSION)recover crt0-exrec.s \
 		exrecover.s
 	rm -f yex.c yex_addr.c yex_cmds.c yex_cmds2.c yex_cmdsub.c yex_data.c yex_get.c yex_io.c yex_put.c yex_re.c yex_set.c yex_subr.c yex_temp.c \

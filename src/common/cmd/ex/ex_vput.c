@@ -69,8 +69,10 @@ vclreol()
 		return;
 	destline += destcol / WCOLS;
 	destcol %= WCOLS;
-	if (destline < 0 || destline > WECHO)
-		error("Internal error: vclreol");
+	if (destline < 0)
+		destline = 0;
+	if (destline > WECHO)
+		destline = WECHO;
 	i = WCOLS - destcol;
 	tp = vtube[destline] + destcol;
 	if (CE) {
@@ -524,7 +526,7 @@ vinschar(c)
 				return;
 			i = destcol;
 			vinslin(c, 1, vcline);
-			DEPTH(vcline)++;
+			DEPTH(vcline) += 1;
 			vigoto(c, i);
 			vprepins();
 		}
@@ -715,7 +717,7 @@ vnpins(dosync)
 		vclreol();
 		return;
 	}
-	DEPTH(vcline)++;
+	DEPTH(vcline) += 1;
 	if (e < WECHO) {
 		e = vglitchup(vcline, d);
 		vigoto(e, 0); vclreol();

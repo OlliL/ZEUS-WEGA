@@ -199,7 +199,7 @@ glob(gp)
 			while (*v && !isspace(*v))
 				*cp++ = *v++;
 			*cp++ = 0;
-			gp->argc0++;
+			gp->argc0 += 1;
 		}
 		*argv = 0;
 		return;
@@ -240,7 +240,7 @@ glob(gp)
 		if (cp != *argv) {
 			--nleft;
 			*cp++ = 0;
-			gp->argc0++;
+			gp->argc0 += 1;
 			if (gp->argc0 >= NARGS)
 				error("Arg list too long");
 			argv++;
