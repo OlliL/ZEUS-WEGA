@@ -64,7 +64,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **sh**: a script without `#` or with `#!sh` runs in the shell itself, not in a new /bin/sh; the first 80 bytes (not the first line) decide whether it is no text.
 - **str**: asks for a copy by mail, for the business name and for the city; the report names the version of the system; the editor gets the description only; `-l` prints with nq (WEGA 3.1: lpr); the documentation report (`dtr`) is gone.
 - **putfile**: a directory is refused with a message.
-- **local**: only from the login shell ("Not login shell"); the commands for the local system (`local CMD`) of WEGA 3.1 are gone, no remote answered them.
+- **local**: only from the login shell ("Not login shell"); the commands for the local system (`local CMD`, in no manual) of WEGA 3.1 are gone; the `remote` of WEGA did not know them.
 - **remote**: a read of the line does not end after a second without a character (VTIME 0; WEGA 3.1: 10).
 - **cu**: `V` is allowed in a number (`ATDV...`), a number ends with a carriage return (WEGA 3.1: `<`).
 - **admin**: a name given twice with `-a` is entered once, one already in the list is not entered again.

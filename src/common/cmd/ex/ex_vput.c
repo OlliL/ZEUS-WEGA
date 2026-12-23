@@ -69,6 +69,10 @@ vclreol()
 		return;
 	destline += destcol / WCOLS;
 	destcol %= WCOLS;
+#ifdef notdef	/* mkstr reads it all the same: the text stands in ex2.13strings of ZEUS 3.21 */
+	if (destline < 0 || destline > WECHO)
+		error("Internal error: vclreol");
+#endif
 	if (destline < 0)
 		destline = 0;
 	if (destline > WECHO)

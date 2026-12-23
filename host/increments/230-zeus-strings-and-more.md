@@ -83,3 +83,13 @@ Order: 1 NSIG (adb, ps, pstat); 2 plzcg; 3 uimage; 4 m4; 5 LOAD; 6 adb version; 
 - 8 user name (su, init): the #ifdef stay, the user 0 is zeus or wega in passwd (owner).
 - 9 system name in texts (fsck, fsdb, str, summary.c, backend.c): the #ifdef and the texts of WEGA stay as they are (owner).
 - 10 fse: not touched, WEGA/VENIX/XENIX are the switches of its author (owner). All decided and done 2026-12-23 (1, 3, 4 changed something).
+
+My own decisions of the night, gone through with the owner (from 2026-12-23), one after the other:
+- ed: the ed.c of Ultrix 3.1 in the unix-history-archive may be copied from as the base (owner).
+- acctdusg stays put aside (owner): 4 bytes in inblks (OLD_D72 in ccvm); looked at again when another program shows the same.
+- acctcom stays put aside (owner): 146 bytes of data of regex.o, a state of the compiler nobody else shows so far.
+- texts by system, configuration (L.sys, L-devices, remotelines, queuer config, crontab, holidays, runacct, rc): stays by system (owner).
+- texts by system, help and word lists (more.help, spell words.wega/local.wega, news, units, tmac.an): stay by system (owner).
+- str: ZEUS's 1.5 for both, dtr stays gone (owner): WEGA 3.1 had neither a command dtr nor its directory.
+- local: ZEUS's 1.3 for both (owner); local CMD of WEGA 3.1 was in no manual, whether a PC1715 or A7100 answered it is not known.
+- libu8000: the hard links of the plan (178, 200) were forgotten: WEGA gets libu8000.a and slibu8000.a beside libz8000.a, slibz8000.a; disasm(3) and CHANGELOG follow (owner). To do.

@@ -42,7 +42,8 @@ CRT0MODE =
 
 PROGS = uuname uuclean uulog uustat uusub uucp uux uuxqt uucico
 
-HDR = uucp.h uust.h uusub.h pk.h pk.p
+# vdef: the system of the last build (vdef.sh); no source has an #ifdef of it, but the headers of the two systems differ (sys/param.h, ...)
+HDR = uucp.h uust.h uusub.h pk.h pk.p vdef
 
 # the modules in the order of the original programs
 UUNAMEO = s83/uuname.o s83/uucpname.o s83/uucpdefs.o
@@ -79,6 +80,11 @@ all: $(PROGS)
 	$(CCVM) $(CFLAGS) -c $(INC) $<
 
 $(UULOGO) uustat.o lastpart.o cpmv.o us_open.o getpwinfo.o uusub.o uidset.o $(UUCPO) uux.o anyread.o getprm.o: $(HDR)
+
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:
 
 s83/done: $(SRC83) $(HDR) stands stand.sh
 	sh stand.sh s83 "$(CCV1)" "$(CFLAGS)" "$(INCS)" $(M83)
@@ -198,7 +204,7 @@ install: $(PROGS)
 /lib/libc.a:
 
 clean:
-	rm -f $(PROGS) *.o crt0-*.s
+	rm -f $(PROGS) *.o crt0-*.s vdef
 	rm -rf s83 s31
 
 .PHONY: all install clean
