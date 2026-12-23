@@ -422,6 +422,8 @@ Remedy:
      for `n & 7` (bcheck tstbit; setbit and clrbit beside it have `n & 7`). Casts, `7L`, `7 & n` change nothing.
   7. ZEUS 3.21 (popt isjump, 2026-12-22): `if (c) return 1; return 0;` (and `c ? 1 : 0`) give `sub r2,r2` for the 0,
      `return (c);` of a condition `ldk r2,#0`.
+  8. A test and its call that nothing reaches behind an unconditional `jr` (without popt): the front part of an `&&` is constant,
+     `if (sizeof(char *) != sizeof(int) && n < 5) f();`: the nonsegmented object keeps the code, the segmented one runs it (the loose doprnt.o).
 Examples (11, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, dqueuer backmgr, dqueuer summary,
   dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, ps prcom
 

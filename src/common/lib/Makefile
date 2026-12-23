@@ -14,8 +14,8 @@
 #   make clean
 #
 # The loose objects of /lib (build/nonseg, build/seg, from the sources in this directory): cnvt.o, doprnt.o (and scnvt.o,
-# sdoprnt.o: not the members of libc.a; _hexchar for %X) by v1 without -O (ccv1, sccv1; doprnt with the stdio.h of
-# src/head/oldv7), mcrt0.o and smcrt0.o (the start-up code for profiling, cc -p) by as (PLZ/ASM).
+# sdoprnt.o: not the members of libc.a; _hexchar for %X) by the compiler of ZEUS 3.21 without -O (ccvz, sccvz),
+# mcrt0.o and smcrt0.o (the start-up code for profiling, cc -p) by as (PLZ/ASM).
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
 # behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
@@ -27,8 +27,8 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
-SCC = sccv1
+CC = ccvz
+SCC = sccvz
 AS = as
 PREFIX = /
 CFLAGS =
@@ -36,8 +36,6 @@ BUILDDIR =
 # the system (../../Makefile), down to libc
 VDEF = -DWEGA
 SHIP =
-# the stdio.h of the time for doprnt.c (empty in make shipped)
-OLDH = -I../../../../../old/head/oldv7
 NOBJS = cnvt.o doprnt.o mcrt0.o
 SOBJS = cnvt.o doprnt.o smcrt0.o
 
@@ -130,7 +128,7 @@ cnvt.o: ../../cnvt.c
 	$(CC) $(CFLAGS) -c $(INC) ../../cnvt.c
 
 doprnt.o: ../../doprnt.c
-	$(CC) $(CFLAGS) $(OLDH) -c $(INC) ../../doprnt.c
+	$(CC) $(CFLAGS) -c $(INC) ../../doprnt.c
 
 mcrt0.o: ../../mcrt0.s
 	$(AS) -o mcrt0.o ../../mcrt0.s

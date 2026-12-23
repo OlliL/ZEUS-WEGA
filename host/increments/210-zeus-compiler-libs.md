@@ -117,7 +117,8 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (SYSTEM 'zeus', VERSION '3.21'). The models of the old compilers and the test bench were deleted on the way (owner
    2026-12-22: the old passes are done; oldcc.sh keeps the matrix only; checkall without its cas model); the matrix tables
    are out of date since the INC change (matrix check: 125) and are measured again after this bundle (oldcc.sh matrix log,
-   matrix). The programs are done (2026-12-23); open: the loose lib/doprnt.o, lib/sdoprnt.o of ZEUS.
+   matrix). The programs are done (2026-12-23); the loose lib/cnvt.o, scnvt.o, doprnt.o,
+   sdoprnt.o of ZEUS too: byte-identical by ccvz, sccvz without -O (cnvt.c unchanged, doprnt.c from the 0_9 of libc.a).
    Full checkall (all corpora, also for the change of corpusrun.py's HOST_ENV) when every pass of cc is ZEUS's: then the shipped C
    compiler is a new one as a whole (owner 2026-12-22); until then checkall -b per bundle.
    codgen and scodgen are ZEUS's, byte-identical (2026-12-22; libc-v15, ccvz, the libc's crt0.o; compare/codgen and compare/scodgen).

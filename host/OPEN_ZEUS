@@ -245,11 +245,7 @@ fpp.u.code
 lib/.contents
 lib/as2d
 lib/asz2d
-lib/cnvt.o
-lib/doprnt.o
 lib/libm.a
-lib/scnvt.o
-lib/sdoprnt.o
 lib/slibm.a
 lost+found/.contents
 usr/.contents

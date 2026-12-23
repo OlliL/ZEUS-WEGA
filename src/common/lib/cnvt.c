@@ -1,6 +1,7 @@
 /*
  * _cnvt of /lib/cnvt.o and /lib/scnvt.o (not the member of libc.a: _hexchar, set by doprnt.c, gives the hex digits in
- * upper case for %X), written from the objects; the base is src/lib/libc/common/gen/cnvt.c. v1 without -O (ccv1, sccv1).
+ * upper case for %X), written from the objects; the base is src/lib/libc/common/gen/cnvt.c. The cc and scc of ZEUS 3.21
+ * (ccvz, sccvz) without -O.
  */
 
 char _hexchar;

@@ -1,15 +1,14 @@
 /*
- * _doprnt of /lib/doprnt.o and /lib/sdoprnt.o (not the member of libc.a: %X in upper case through _hexchar of cnvt.c,
- * no %O %D %U), written from the objects; the base is src/lib/oldlibc/doprnt/0_6.c. v1 without -O (ccv1, sccv1 -DSEG),
- * the stdio.h of src/head/oldv7. The segmented object comes from another revision: SEG decides the frame order of count,
- * the long pointer of %s, the last float argument and the test of _pfile (as in the doprnt.c of libc).
+ * _doprnt of /lib/doprnt.o and /lib/sdoprnt.o of ZEUS 3.21 (not the member of libc.a: %X in upper case through _hexchar of cnvt.c, no
+ * %O %D %U), by cc and scc without -O. The base is the doprnt.c of libc.a (libc/common/stdio) with the flags, %l and the
+ * scans of the float text as in the loose object of WEGA 3.1; _align of %s is decided by sizeof (the code stands in the
+ * nonsegmented object too, never reached).
  */
 
 #include	<stdio.h>
 
-#undef	putc
-#define	putc(x,p) (--(p)->_cnt>=0? (int)(*(char *)(p)->_ptr++=(x)): _flsbuf((x),p))
 
+static	int fldone = 0;
 static	char nullstr[] = "(null)";
 
 union lw {
@@ -46,19 +45,16 @@ int *stkap;
 	(*app)[1] = tmp;
 }
 
-FILE	*_pfile;
-
-_doprnt(fmt, argp, fpap, stkap, nreg, file)
+_doprnt(fmt, argp, stkap, nreg, file)
 register unsigned char *fmt;
 int *argp;
-char *fpap;
 int *stkap;
 int nreg;
 FILE *file;
 {
+	register c, fmtlen, len;
 	int fpn;
 	int *ap, *sap;
-	register c, fmtlen, len;
 	int width, prec, base;
 	union lw val;
 	char *str;
@@ -66,19 +62,22 @@ FILE *file;
 	char *p;
 	char c1, c2, sign;
 	char *p2;
-#ifndef SEG
 	int left, pad, count, alt, space, plus, n;
-#else
-	int left, pad, alt, space, plus, n;
-	int count;
-#endif
+	char fbuf[32];
+	char *fpap;
 	char fill;
 	int conv;
 
 	fpn = 0;
+	base = 0;
+	val.l = 0;
 	count = 0;
+	fpap = fbuf;
 	ap = argp;
+	if (nreg == 5)
+		ap = stkap;
 	fmtlen = _length(fmt);
+	fldone = 0;
 	while (fmtlen--) {
 		if ((c = *fmt++) != '%') {
 			putc(c, file);
@@ -90,6 +89,11 @@ FILE *file;
 		fmtlen--;
 		c = *fmt++;
 		width = 0;
+#ifdef SHIPPED
+		/* the sign at fin: below tests base and val, which only the number conversions set: without this a %s or %c
+		 * behind a stale -10 and a negative value prints a '-' and drops a character (issue #543) */
+		base = 0;
+#endif
 		prec = -1;
 		fill = ' ';
 		n = 0;
@@ -247,23 +251,19 @@ FILE *file;
 				p = buf + (n = 2);
 			} else
 				p = buf;
-			if (base == -10 && val.l < 0) {
-				if (val.l == 0x80000000)
-					base = 10;
-				val.l *= -1;
-				putc('-', file);
-				count++;
-			}
 			str = buf;
-			len = (int) _cnvt(p, base, val.l) + n;
+			if (base == -10 && val.l == 0x80000000)
+				len = (int) _cnvt(&buf[1], 10, val.l) + 1;
+			else
+				len = (int) _cnvt(p, base, val.l) + n;
 			break;
 		case 's':
 			fill = ' ';
+			if (sizeof(char *) != sizeof(int) && nreg < 5)
+				_align(&nreg, &ap, stkap);
 #ifndef SEG
 			str = (char *)*ap++;
 #else
-			if (nreg < 5)
-				_align(&nreg, &ap, stkap);
 			str = *(char **)ap;
 			ap += 2;
 #endif
@@ -287,19 +287,18 @@ FILE *file;
 				ap = stkap;
 			break;
 		case 'E': case 'G': case 'e': case 'f': case 'g':
-			if (fpn < 4) {
+			if (!fldone++)
+				_stfl(fbuf);
+			sap = 0;
+			if (fpn < 4 && nreg <= 5) {
 				sap = ap;
 				ap = (int *)fpap;
 				fpap += 8;
 				fpn++;
-#ifndef SEG
-			} else if (fpn == 4) {
-#else
-			} else {
-#endif
-				sap = 0;
+			} else if (fpn == 4 && nreg <= 5) {
 				ap = stkap;
 				nreg += 5;
+				fpn++;
 			}
 			str = _fegcvt(*(double *)ap, prec, buf, c);
 			if (sap)
@@ -392,6 +391,13 @@ FILE *file;
 				putc(fill, file);
 				count++;
 			}
+		if (base == -10 && val.l < 0) {
+			val.l *= -1;
+			putc('-', file);
+			count++;
+			str++;
+			len--;
+		}
 		while (len--) {
 			putc((int)*str++, file);
 			count++;
@@ -402,11 +408,7 @@ FILE *file;
 				count++;
 			}
 	}
-#ifndef SEG
-	return(_pfile && ferror(_pfile) ? EOF : count);
-#else
-	return(_pfile != NULL && ferror(_pfile) ? EOF : count);
-#endif
+	return(ferror(file) ? EOF : count);
 }
 
 _atoip(str, len, result)
