@@ -2,6 +2,10 @@
 
 One entry per release, seen from the release before it. Each program in short form; a fixed bug names its issue.
 
+Checked against the history: every commit of `d618be3e..1929601c` (from the tag `v3.1-wega` on, branch `zeus321`; checked 2026-12-23: the commit texts,
+every changed source, the installed files against WEGA 3.1, the closed and fixed issues). What these commits add or fix stands below; the next check
+begins behind `1929601c`.
+
 ## 3.21
 
 ### New Features
@@ -13,6 +17,9 @@ One entry per release, seen from the release before it. Each program in short fo
 - **libc** `dial`, `undial` (new): a line to a remote through L-devices, the ACU described by the acucap data base (libacu).
 - **libc** `crypt`: makes the key schedule itself; `setkey` is gone, `encrypt` only encrypts (one argument).
 - **libc** `sys_errlist`: three messages more: "Deadlock imminent", "No such segment", "Profiling failed".
+- **libc** `syscon` (new): the system call 67 of ZEUS 3.21; the kernel of WEGA does not have it (nor 64, `ulimit`). `mpx`, and `chkseg` of slibc.a, are gone.
+- **libc** `calloc` (libc.a): the size of an element is unsigned (up to 65535 bytes; WEGA 3.1: 32767).
+- **include** `dial.h`, `sys/signal.h` (new): for `dial`; the signals, with `SIGSEG` and `SIGTRM` as second names.
 - **doprnt.o**, **sdoprnt.o** (`/lib`, `%X` in upper case): `_doprnt` is called as the one of libc.a, without the buffer of the float arguments (WEGA 3.1 took it as the third argument).
 - **ed**: `s/x/y/N` replaces the N-th match of a line (1 to 512); `-p STRING` sets the prompt; tab specifications (`<:t...:>`, fspec) in the first line of a file; `w` asks again when the file system is nearly full, writes an empty buffer and keeps the mode of the file; a hangup saves to `$HOME/ed.hup` when `ed.hup` cannot be made here; after a file with illegal characters `w` and `q` warn first.
 - **300**, **300s**, **450** (new): filters for the printing terminals DASI 300, 300s and 450; **greek** (new) picks the one of `-T` or `$TERM`.
@@ -32,13 +39,24 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cas**: the operator `^C` (complement of a constant expression); `^S` and `^O` no longer choose the short address form of an instruction by themselves; `-v` says "Z8000 assembler".
 - The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS lines and the copyright are those of ZEUS (WEGA had put `87wega3.2` or blanks in their place).
 - **m4** defines `unix` (in WEGA `wega` too); **uimage** says "not unix compatible".
-- **fsdb**, **kdb**, **quot**, **timex**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000 (ZEUS only; in WEGA: WEGA, `/wega`, U8000 as before).
+- **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000 (ZEUS only; in WEGA: WEGA, `/wega`, U8000 as before).
+- ZEUS only (WEGA as before): the time zone PST8PDT, `tty3` in `/etc/inittab`, the user zeus, the times of `crontab`, the holidays of 1984, the devices of `L-devices`, the disk zd in **units**, the help of **more** in English, the news item `zeus`, the American word lists of **spell**.
+- **/etc/passwd**: a new user `guest`, and `local`, both without a password (WEGA 3.1: `local` locked, no `guest`); the home directory of `uucp` is `/usr/lib/uucp`, its password another one.
+- **whodo**: takes the columns of `ps -af` (WEGA 3.1: `ps -a`).
+- **adduser**: finds the free user number in one pass over the numbers in use; an empty answer or one of several words is no syntax error any more.
+- **strprint**: waits 5 seconds before it removes the file that lpr prints.
+- **ckpacct**: takes a new `/usr/adm/pacct` from 1000 blocks on (WEGA 3.1: 800).
+- **lint**: its own name of the standard library is `unix` (WEGA 3.1: `wega`).
+- **mm**, **mmt**, `/usr/lib/macros/vmca`: the packages of System V (mmn 10.131, mmt 15.130, vmca 1.9), without comments and spare blanks; the strings `*-` and `An` are gone, `Tm` (trademark) is new in vmca; Bell Laboratories is the company name again unless `.AF` sets it.
+- **/usr/lib/macros** `osdd`, `ptx`, `ucmp.n.m`, `ucmp.t.m`, **/usr/lib/tmac** `tmac.org`, `tmac.osd`, `tmac.ptx` (new): the macros for OSDD documents and the output of ptx, the parts of the compacted mm.
+- **tmac.an** (`man`): the line length comes from the register `LL`, a page length of 1 line at the end; the bottom line has the name of the system.
+- **tmac.s**, **tmac.e**, **help** (SCCS), `/usr/pub/termlist`: the texts of ZEUS; termlist with some twenty terminals more.
 - **bcheck** shows its copyright line.
 - **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: the uucp of System III with the changes of Zilog in place of the BSD one: a job number and a status for every request, the public directory is `/usr/spool/uucppublic` (in WEGA for `uusend` too; WEGA 3.1: `/usr/spool/uucp/uucppublic`), options `-m` (mail), `-n` (tell the user there), `-r` (queue only); lines with 8 bits, 2400 and 19200 baud, a system called `passive` in L.sys.
 - **uustat** (new): the state of the jobs and of the systems, `-k` takes a job back.
 - **uusub** (new, `/usr/lib/uucp`): the traffic with the systems of a subnetwork.
 - **uuto**, **uupick** (new): files for a user of another system, and fetching them; **uuclear**, **uustart** (new, `/usr/lib/uucp`).
-- **uuxqt**: the commands a remote system may run stand in `/usr/lib/uucp/L-cmds` (WEGA 3.1: L-cmd), `Any` allows all; without the file none is allowed (WEGA 3.1: every one).
+- **uuxqt**: the commands a remote system may run stand in `/usr/lib/uucp/L-cmds` (WEGA 3.1: L-cmd, #43), `Any` allows all; without the file none is allowed (WEGA 3.1: every one).
 - **su**: `su -` puts LOGNAME and SHELL into the environment as well; without a name the user is zeus (in WEGA: wega as before).
 - **code**: the option `-o` shows the codes in octal.
 - **gets**: an empty line gives the argument (the default) instead; WEGA 3.1 never wrote it.
@@ -78,6 +96,14 @@ One entry per release, seen from the release before it. Each program in short fo
 
 ### Fixed Bugs
 
+- **awk**: a regular expression of 256 leaves or more is refused ("regular expression too long"); it overran three tables (#591).
+- **error**: a line without words is skipped; it was classified by what lies behind the word list (#592).
+- **ed**: the first line of a file is read for its tab specification only; WEGA 3.1 read it for nothing (#4).
+- **df**: the result of `calloc` is tested, not the address it goes to (#353).
+- **uucp**, **uux**, **uucico**: a copy into a directory no longer takes the search permission from the directory (#403).
+- **dqueuer**: its functions for the signals SEGV to PIPE are installed (#305).
+- **acctdusg**: a login name of 8 characters has room for its end.
+- **vi** and **leave**, faults only of builds after WEGA 3.1: the interrupt in the command mode of vi was lost (#633); leave went on calling with nobody logged in (#636).
 - **prs**: the two-letter keywords (`:Dt:`, `:DL:`, `:FL:` ...) and with them the default output are expanded (#446).
 - **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change a delta of another user; WEGA 3.1 asked for the owner of both.
 - **admin**, **get**, **prs**, **rmchg**: the messages for included and excluded deltas come again (#449; not yet in comb, delta, unget).
