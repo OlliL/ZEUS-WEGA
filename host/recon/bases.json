@@ -4032,5 +4032,8 @@
  },
  "src/common/cmd/450.c": {
   "base": "sys3 usr/src/cmd/450.c"
+ },
+ "src/common/cmd/clear.c": {
+  "base": "plexus/cmd/plx/clear.c"
  }
 }

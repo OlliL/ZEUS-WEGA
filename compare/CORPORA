@@ -334,9 +334,14 @@ init
 true
 printenv
 getfile
+300
+300s
+450
 false
 acctdisk
 acctwtmp
 acctcon2
 acctprc2
 logname
+edcrypt
+clear

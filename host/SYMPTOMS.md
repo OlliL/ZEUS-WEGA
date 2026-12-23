@@ -924,7 +924,7 @@ Examples (21, generated): adb printtrace, atrun main, chkin header, clist main, 
 
 ### S-LIB-MEMBER  a libc function differs, or the library code is at other addresses
 Keywords: libc, library, member, libc-vN, oldlibc, libc.py, walk, place, printf, doprnt, _doprnt, link order, gap,
-  common pulls member, crt0, call target, C name, fegcvt, archive order, member sizes
+  common pulls member, crt0, call target, C name, fegcvt, archive order, member sizes, not stripped, symbol table, nm, cc.PID
 Seen: the own code exact, the library part not; a member missing or one too many.
 Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `old/lib/oldlibc`); ld takes a member for an undefined name,
   not for a common (`KNOWLEDGE.md`, ld).
@@ -940,6 +940,10 @@ Remedy: `host/recon/libc.py walk`, `host/recon/libc.py place PROG`; the printf/_
   member: look for that member in the original first (it may be missing there, the code segment padded with zeros to 256).
   Also: one member of the library compiled without -O (longer code, a jump to the next instruction) while the rest has it:
   doprnt of slibc-v15 (cparse, scparse of ZEUS 3.21, 2026-12-22; old/lib/oldslibc/doprnt/0_4.c by sccvl).
+  Also: an original that is not stripped: compare the symbols first (`nm -n`: the addresses name the member with another length, `nm -p`: the
+  order). A longer symbol table: `ld -X`, as cc gives it. The file symbols are the names of the objects (cc.PID.o, crt0.o: copy them to these names
+  for ld). The externs of crt0 in another order: the kind `old` of crt0.list. A member at the same address in another place: its place in the
+  old library (clear of ZEUS 3.21: ctype_ in libc-v4; only an unstripped program shows a member without code).
   Also: the floating point output: codgen writes `.extern __fltuse` for a module that uses floats, so the real fltioc
   must stand in front of the members that reference the dummy (units: fltioc 0_4 first in libc-v3).
 Examples (19, generated): acctcms _fltuse, acctdusg fgets, acctmerg _fltuse, acctprc1 _fltuse, acctprc2 _fltuse, adb
@@ -968,10 +972,14 @@ Examples (62, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, 
   putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
-Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour
+Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index
 Seen: the original does something wrong or useless; the right code would differ.
-Remedy: rebuild the bug and enter it in "Bugs and quirks of the originals" (`KNOWLEDGE.md`); fixed only when the owner
-  says so.
+Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says so.
+  A corpus case where the shipped build differs while the ZEUS build has the bytes: the original may depend by luck on what lies beside its
+  data. ctype.h with a value below -1 (vi: ATTN, -2, in isdigit; issue #633) takes the byte in front of `_ctype`, another one in every link.
+  To find it: make the case independent of the time first (`operator: at 'TEXT'`: TEXT may hold control characters themselves, not \ooo), then
+  `z8k-emu -t` of the shipped program, the addresses turned into functions (`nm`), from the signal handler on. The shipped build must
+  behave as the original: corrected there under `#ifdef SHIPPED`.
 Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags

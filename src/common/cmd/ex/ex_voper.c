@@ -114,7 +114,11 @@ operate(c, cnt)
 	 * Had an operator, so accept another count.
 	 * Multiply counts together.
 	 */
+#ifdef SHIPPED		/* issue #633 */
+	if (peekkey() != ATTN && isdigit(peekkey()) && peekkey() != '0') {
+#else
 	if (isdigit(peekkey()) && peekkey() != '0') {
+#endif
 		cnt *= vgetcnt();
 		Xcnt = cnt;
 		forbid (cnt <= 0);

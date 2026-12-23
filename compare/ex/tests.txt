@@ -2970,7 +2970,9 @@ host: rm -f "$Z8K_OVERLAY"/usr/preserve/*
 q!
 
 == interrupt
-# src onintr, vintr: the interrupt typed at commands, in an insertion, at a :, in a search, behind d
+# src onintr, vintr: the interrupt typed at commands, in an insertion, at a :, in a search, behind d. Each waits for the answer to the one
+# before (the bell, 007; behind a : command the cursor put back, 036 or ESC =): an interrupt throws away what is typed
+# ahead and is taken in another way while a : command runs, so without it the speed of the program decides
 -- t.in
 The first sentence.  The second one (with a paren)!  Is this "the third?"  Yes.
 It goes on here, in line two; and two_words w0rds +-*/ more.
@@ -2996,15 +2998,24 @@ next(a)
 	return a;
 }
 /* end */
--- k
-\177\1772j\177oabc\177xd\177:s/a\177/zz\177"\177r\177m\177\033\033:w! out\015:q!\015
 -- case
 machine: console tty
 machine: pids
 machine: user 0 0
 machine: time 605545021
 step: vi t.in
-stdin: k
+operator: at '413 characters' type '2j:f\r'
+operator: at '%-- ' type '\177'
+operator: at '' type 'oabc'
+operator: at 'abc' type '\177'
+operator: at '' type 'x:f\r'
+operator: at '%-- =#!' type 'd\177'
+operator: at '' type ':s/a'
+operator: at ':s/a' type '\177'
+operator: at '' type '/zz'
+operator: at '/zz' type '\177'
+operator: at '' type ':w! out\r'
+operator: at 'characters' type ':q!\r'
 env: TERM=P8
 
 == interrupt-ex

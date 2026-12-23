@@ -72,6 +72,8 @@
 #              another; 2026-12-05)
 #              acctcom /usr/bin/acctcom (01/83): getgrnam 0_1, getgrent 0_1 in front of getpwnam, fltioc 0_3 and freopen
 #              behind getpwent, atof, ecvt 0_2, pow10 0_1 behind ungetc (no other v4 user links them; 2026-12-06)
+#              clear /usr/bin/clear of ZEUS 3.21 (not stripped: its symbols show the order): ctype_ behind stty, in front of
+#              the string functions as in v1 and v12 (it was behind l64a; 2026-12-23)
 #   libc-v5.a  codgen, scodgen, popt, spopt
 #   libc-v6.a  rm, mv, cp, ln (05/83 .. 07/83), chgrp, chown, sort, touch (02/83 .. 03/83), uname, test (01/83), tr
 #              (05/83), dog (03/83: freopen, setbuf, ttyname 0_2, strcat 0_1, fcntl, fstat); fakcu (for test, which has
@@ -271,9 +273,9 @@ LIBv4 = putchar/0_2.o cuserid/0_1.o getpass/0_1.o putpwent/0_1.o getgrnam/0_1.o 
 	 +/data.o +/__callex.o +/cuexit.o +/execlp.o execvp/0_2.o ctime/0_1.o getenv/0_2.o getlogin/0_1.o perror/0_2.o sleep/0_3.o +/abort.o \
 	 ttyslot/0_1.o ttyname/0_2.o atoi/0_2.o +/fakcu.o cnvt/0_1.o +/decimal.o \
 	 length/0_1.o crypt/0_1.o malloc/0_2.o errlst/0_2.o +/isatty.o mktemp/0_1.o +/setret.o \
-	 +/stty.o +/tolower.o +/index.o +/swab.o strcat/0_1.o +/strcmp.o \
+	 +/stty.o +/ctype_.o +/tolower.o +/index.o +/swab.o strcat/0_1.o +/strcmp.o \
 	 +/strncmp.o strcpy/0_1.o strncpy/0_2.o goodmagic/0_1.o swap/0_1.o strlen/0_1.o rindex/0_1.o a64l/0_1.o l64a/0_1.o \
-	 +/ctype_.o +/access.o +/alarm.o +/brk.o +/chdir.o +/chroot.o \
+	 +/access.o +/alarm.o +/brk.o +/chdir.o +/chroot.o \
 	 +/chmod.o +/chown.o +/close.o +/creat.o +/dup.o +/execl.o \
 	 +/execv.o +/fork.o +/fstat.o +/getgid.o +/getpid.o +/getuid.o \
 	 +/ioctl.o +/kill.o +/lkdata.o +/link.o +/lseek.o +/nice.o \

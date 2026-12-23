@@ -16,6 +16,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **doprnt.o**, **sdoprnt.o** (`/lib`, `%X` in upper case): `_doprnt` is called as the one of libc.a, without the buffer of the float arguments (WEGA 3.1 took it as the third argument).
 - **ed**: `s/x/y/N` replaces the N-th match of a line (1 to 512); `-p STRING` sets the prompt; tab specifications (`<:t...:>`, fspec) in the first line of a file; `w` asks again when the file system is nearly full, writes an empty buffer and keeps the mode of the file; a hangup saves to `$HOME/ed.hup` when `ed.hup` cannot be made here; after a file with illegal characters `w` and `q` warn first.
 - **300**, **300s**, **450** (new): filters for the printing terminals DASI 300, 300s and 450; **greek** (new) picks the one of `-T` or `$TERM`.
+- **clear** (new): clears the screen of the terminal (`$TERM`, termcap).
 - **which** (new): the program a command name of csh stands for (aliases, path).
 - **ex**, **edit**, **vi**, **view**: a line to clear outside the screen is taken as its first or last line; WEGA 3.1 gave up with "Internal error: vclreol".
 - **cpp**: names are significant to 64 characters (WEGA 3.1: 8).

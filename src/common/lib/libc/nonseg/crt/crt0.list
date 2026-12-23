@@ -132,6 +132,7 @@ cb	COPR. 1981 ZILOG INC.			usr/bin/cb
 cdc	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/bin/cdc
 checkcw	COPR. 1981 ZILOG INC.	3.2	08/01/83 00:05:05	usr/bin/checkcw
 checkeq	COPR. 1981 ZILOG INC.	3.1	01/19/83 00:05:05	usr/bin/checkeq
+clear	COPR. 1981 ZILOG INC.	3.1	05/09/83 00:05:05	usr/bin/clear	old
 code	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:07	usr/bin/code
 col	COPR. 1981 ZILOG INC.			usr/bin/col
 comb	COPR. 1981 ZILOG INC.	3.1	01/26/83 00:05:05	usr/bin/comb

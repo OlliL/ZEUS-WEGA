@@ -101,4 +101,10 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
 - ed identical with ZEUS 3.21 (2026-12-23): from Ultrix 3.1 and System III, ccvz -DPWB, the libc of the system. ZEUS's is the one without encryption (ed.nocrypt.c): -x and X
   stay in WEGA, under #ifdef WEGA (owner); their cases: compare/edcrypt, against the ed of WEGA 3.1.
 - 300, 300s, 450, greek, which identical (2026-12-23, of 240): Make.usr.bin.3, for WEGA too, as bcheck.
-- next: clear (4.1 Berkeley, Plexus cmd/plx/clear.c; ccv1 is near, not stripped in ZEUS), tar, last, leave, killall.
+- ex, the corpus on the shipped build: the interrupt in command mode was lost there (isdigit(ATTN) reads in front of the table, issue #633);
+  `#ifdef SHIPPED` in ex_vmain.c, ex_voper.c, ex_vget.c. The case `interrupt` waits for the answer to each interrupt now. edcrypt, 300, 300s and
+  450 stand in compare/CORPORA.
+- clear: Plexus cmd/plx/clear.c with the SCCS line of Berkeley 4.1; ccv1 without -O, the old stdio.h, libc-v4, crt0 3.1 05/09/83 with the old externs. ZEUS has it
+  unstripped: identical with its symbols (`ld -X`, the objects under the names crt0.o and cc.7810.o). Its symbols show ctype_ behind stty in libc-v4
+  (moved; nice, tee, time, regcmp, chroot, devnm, hyphen, logname, diffh as before).
+- next: tar, last, leave, killall.
