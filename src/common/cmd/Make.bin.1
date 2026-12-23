@@ -254,6 +254,8 @@ crt0-ar.o crt0-sync.o crt0-mv.o crt0-rm.o crt0-rmdir.o crt0-write.o crt0-size.o 
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
 
+# cp and ln are one file, mv is another: it is setuid root on the system (mvdir), cp must never be. By way of new names: cp and ln are
+# there all the time, also when they are the ones that run (PREFIX=/)
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc
 	cp chkdiff.sh $(PREFIX)/bin/chkdiff ; chmod 755 $(PREFIX)/bin/chkdiff
@@ -270,7 +272,8 @@ install: $(PROGS)
 	cp file     $(PREFIX)/bin/file     ; $(STRIP) $(PREFIX)/bin/file
 	cp kill     $(PREFIX)/bin/kill     ; $(STRIP) $(PREFIX)/bin/kill
 	cp login    $(PREFIX)/bin/login    ; $(STRIP) $(PREFIX)/bin/login ; rm -f $(PREFIX)/etc/login ; ln $(PREFIX)/bin/login $(PREFIX)/etc/login
-	cp mv       $(PREFIX)/bin/mv       ; $(STRIP) $(PREFIX)/bin/mv ; rm -f $(PREFIX)/bin/cp $(PREFIX)/bin/ln ; ln $(PREFIX)/bin/mv $(PREFIX)/bin/cp ; ln $(PREFIX)/bin/mv $(PREFIX)/bin/ln
+	cp mv       $(PREFIX)/bin/mv       ; $(STRIP) $(PREFIX)/bin/mv
+	rm -f $(PREFIX)/bin/cp.n $(PREFIX)/bin/ln.n ; cp mv $(PREFIX)/bin/cp.n ; $(STRIP) $(PREFIX)/bin/cp.n ; ln $(PREFIX)/bin/cp.n $(PREFIX)/bin/ln.n ; mv -f $(PREFIX)/bin/cp.n $(PREFIX)/bin/cp ; mv -f $(PREFIX)/bin/ln.n $(PREFIX)/bin/ln
 	cp nice     $(PREFIX)/bin/nice     ; $(STRIP) $(PREFIX)/bin/nice
 	cp nohup    $(PREFIX)/bin/nohup    ; $(STRIP) $(PREFIX)/bin/nohup
 	cp od       $(PREFIX)/bin/od       ; $(STRIP) $(PREFIX)/bin/od ; rm -f $(PREFIX)/bin/hd ; ln $(PREFIX)/bin/od $(PREFIX)/bin/hd

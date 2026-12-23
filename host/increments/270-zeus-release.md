@@ -38,3 +38,6 @@ beside it; the tag `v3.21` (both systems under one version number, 178).
 ## Log
 
 - 2026-12-22: planned.
+- Found by the corpora (2026-12-23): the modes and owners of a release come from a list (`host/release/expected-wega31.csv` for 3.1), not from `make install`, which
+  leaves them to cp and the umask. ZEUS has modes of its own (755, 754, 4755 where WEGA has 751, 750, 4751): 3.21 needs a list for ZEUS too, and one for WEGA with the new
+  programs (setuid: bin/login, bin/mv, bin/mail, ...).

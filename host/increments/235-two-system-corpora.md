@@ -57,3 +57,7 @@ Status: active (owner 2026-12-23), before the next programs of 230.
   What a case writes itself does not count: /tmp and /dev are left out, any other file it makes lies in its layer or directory, and the state of the *trees* is compared,
   where it is missing on both sides. A path with a process number must be missing in both, too. Measured with `cc -o a a.c`: the passes, crt0.o equal; libc.a differs
   (tzset under `#ifdef WEGA`), so a link runs on both, a compile (-c, -S) need not. Together with the two items above.
+- First results of ZEUS (2026-12-23): what differed in halt, mail, login, down, mvdir were the modes of our install (now `host/tools/keepmodes.py` in checkall: a file the system has
+  keeps its mode, as with cp over it). mv: `make install` made mv, cp and ln one file; cp would have become setuid root with mv (corrected in Make.bin.1; the 3.1 disks are right).
+  Open: ld, sld, prof, sprof, objdu work on files of the tree (libc.a is ours with -DSHIPPED): their input has to be the same on both sides; nq, xq, dqueuer
+  (activeconfig, the backend `be`), admin broken, prs no-get, xstr (exit status of od).
