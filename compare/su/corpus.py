@@ -16,6 +16,8 @@ ORIG = 'bin/su'
 PROG = 'su'
 CANDIDATES = {'wega': 'src/common/cmd/su'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 TIMEOUT = 60
 ROOT_WRITES = ['usr/adm/sulog']	# what the program writes into the tree: the log of every su
 

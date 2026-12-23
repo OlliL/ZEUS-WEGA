@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]file.c\t1.2  07/24/82 00:15:39 - Zilog Inc";
+static char sccsid[] = "@[$]file.c\t1.3  05/28/84 20:24:31 - Zilog Inc";
 
 /*
  * determine type of file
@@ -20,6 +20,7 @@ static char sccsid[] = "@[$]file.c\t1.2  07/24/82 00:15:39 - Zilog Inc";
 
 int in;
 int i  = 0;
+int	ifile;
 char buf[BUFSZ];
 char *fort[] = {
 	"function","subroutine","common","dimension","block","integer",
@@ -46,8 +47,7 @@ char *plzsys[] = {
 	"module","CONSTANT","TYPE","MODULE","EXTERNAL","GLOBAL","LOCAL",0};
 char *z8name = "Z8";
 char *z80name = "Z80";
-char *nstrip = ",not stripped";
-int	ifile;
+char *nstrip = ", not stripped";
 
 main(argc, argv)
 char **argv;
@@ -163,9 +163,9 @@ spcl:
 	case 0x07e6:
 	case 0x07e7:
 exec:
-		printf("executable");
+		printf("executable ");
 		if(((struct s_exec *)buf)->s_syms)
-			printf("%s ", nstrip);
+			printf("%s , ", nstrip);
 		if ((*(int *)buf & 0x100) != 0)
 			printf(" non-");
 		printf("segmented\n");

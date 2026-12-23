@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]atrun.c\t1.3  07/23/82 18:03:40 - Zilog Inc";
+static char sccsid[] = "@[$]atrun.c\t1.3  05/28/84 20:18:33 - Zilog Inc";
 /*
  * Run programs submitted by at.
  */
@@ -12,12 +12,12 @@ static char sccsid[] = "@[$]atrun.c\t1.3  07/23/82 18:03:40 - Zilog Inc";
 # define PDIR	"past"
 # define LASTF "/usr/spool/at/lasttimedone"
 
-int	nowdate;
 int	nowtime;
+int	nowdate;
 int	nowyear;
-int	uniqno;		/* the name is a guess: a word of bss in the original that no code uses */
 int	cshflag;
 FILE	*fp;
+int	uniqno;		/* the name is a guess: a word of bss in the original that no code uses */
 
 main(argc, argv)
 char **argv;

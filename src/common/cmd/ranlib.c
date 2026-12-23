@@ -3,56 +3,32 @@
  * Reconstruction of WEGA ranlib 1.1 (07/24/82), derived from the
  * 4.1BSD ranlib adapted to the s.out object format.
  */
-static char sccsid[] = "@[$]ranlib.c\t1.1  07/24/82 02:49:23 - Zilog Inc";
+static char sccsid[] = "@[$]ranlib.c\t1.1  05/22/84 16:35:49 - Zilog Inc";
 
 #include <stdio.h>
 #include <ar.h>
 #include <s.out.h>
 
 #define	TABSZ	700
-FILE	*fo;
-int	longnm, new;
+struct	ar_hdr	archdr;
+struct	s_exec	exp;
 FILE	*fi, *fo;
+long	off, oldoff;
 struct	tab {
 	long	cloc;
 	char	cname[8];
 } tab[TABSZ];
-int	swap_flg;
-struct	ar_hdr	archdr;
-long	off, offdelta;
-char	*av0;
-char	firstname[18];
-long	oldoff;
-struct	s_exec	exp;
 int	tnum;
+int	new;
+int	longnm;
+char	firstname[18];
+long	offdelta;
+char	*av0;
+int	swap_flg;
 char	tempnm[] = "__.SYMDEF";
 
 char	*trim();
 
-#ifdef SHIPPED
-/* readsym of the old libc (src/lib/oldlibc/readsym/0_1.c): the pieces of a long name are read over the symbol, not behind it as
- * the readsym of the shipped libc.a does; the original ranlib has this one */
-readsym(sym, stream)
-struct s_nlist *sym;
-FILE *stream;
-{
-	register int foo2;
-	char foo1;
-
-	if(fread(sym,14,1,stream)!=1)
-		return(0xffff);
-
-	if(!((*sym->sn_name)&128))
-		return(0);
-
-	foo2 = ((foo1 = ((*sym->sn_name)&127)-8)+13)/14;
-
-	if(fread(sym,14,foo2,stream) != foo2)
-		foo2 = 0xffff;
-
-	return(foo2);
-}
-#endif
 long	offdelta;
 
 char *
@@ -120,8 +96,12 @@ char **argv;
 				longnm = readsym((char *)&sym, fi);
 				n -= longnm;
 				if((sym.sn_type & N_EXT) != 0)
-					if((sym.sn_type & N_TYPE) != 0)
+					switch(sym.sn_type & N_TYPE) {
+					case N_UNDF:
+						break;
+					default:
 						stash(&sym);
+					}
 			}
 		} while(nextel(fi));
 		new = fnew();
@@ -156,7 +136,7 @@ FILE *af;
 	r = fread((char *)&archdr, 1, sizeof(struct ar_hdr), af);
 	if (r <= 0)
 		return(0);
-	if ((archdr.ar_size & 1) != 0)
+	if (archdr.ar_size & 1)
 		archdr.ar_size++;
 	off = ftell(af) + archdr.ar_size;
 	return(1);

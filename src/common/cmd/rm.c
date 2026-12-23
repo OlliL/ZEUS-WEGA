@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]rm.c\t1.8  05/19/83 11:33:28 - Zilog Inc";
+static char sccsid[] = "@[$]rm.c\t1.9  06/01/84 16:14:37 - Zilog Inc";
 
 /*
 **	rm [-fir] file ...
@@ -189,11 +189,11 @@ interact()
 {
 	struct	direct	dir;
 	struct	stat	st;
-	char	cmd[16];
+	char	cmd[22];
 	register int fd;
 	register int i, j;
 	char	ans[80];
-	char	name[22];
+	char	name[16];
 
 	if((fd = open(".", 0)) < 0) {
 		perror(".");
@@ -225,7 +225,7 @@ interact()
 		if(stat(dir.d_name, &st) < 0)
 			perror(name);
 		if(st.st_mode & S_IFDIR) {
-			printf("%s--directory: ");
+			printf("%s--directory: ", dir.d_name);
 			if(gets(ans) == NULL)
 				continue;
 			if(ans[0] != 'y')

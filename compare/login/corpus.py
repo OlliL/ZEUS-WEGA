@@ -13,7 +13,8 @@ NAME = 'login'
 ORIG = 'bin/login'
 PROG = 'login'
 CANDIDATES = {'wega': 'src/common/cmd/login'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 ROOT_WRITES = ['etc/opasswd']	# /bin/passwd, run by login
 TESTS = os.path.join(HERE, 'tests.txt')
 

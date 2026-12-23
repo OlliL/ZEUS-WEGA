@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]xargs.c\t2.2  01/24/83 21:02:07 - Zilog Inc.";
+static char sccsid[] = "@[$]xargs.c\t2.3  07/08/84 17:15:30 - Zilog Inc.";
 #include "sys/types.h"
 #include "macros.h"
 #define FALSE 0
@@ -277,12 +277,19 @@ for ( ; ; c = getchr() )
 		break;
 	}
 }
-ermsg(messages)
-char *messages;
+ermsg(m1, m2, m3, m4, m5, m6)
+char *m1, *m2, *m3, *m4, *m5, *m6;
 {
 register char **pmsg;
+char *messages[6];
 
-pmsg = (&messages)-1;
+messages[0] = m1;
+messages[1] = m2;
+messages[2] = m3;
+messages[3] = m4;
+messages[4] = m5;
+messages[5] = m6;
+pmsg = messages-1;
 write(2,"xargs: ",7);
 while ( *++pmsg )
 	write(2,*pmsg,length(*pmsg));

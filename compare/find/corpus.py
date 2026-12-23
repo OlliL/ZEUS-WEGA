@@ -16,6 +16,8 @@ ORIG = 'bin/find'
 PROG = 'find'
 CANDIDATES = {'wega': 'src/common/cmd/find'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 INSTALLED = True
 TIMEOUT = 60
 

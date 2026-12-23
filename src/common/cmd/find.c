@@ -4,7 +4,7 @@
 #include "sys/dir.h"
 #include "sys/stat.h"
 
-static char sccsid[] = "@[$]find.c\t2.2  10/25/83 14:25:23 - Zilog Inc";
+static char sccsid[] = "@[$]find.c\t2.2  05/28/84 12:52:48 - Zilog Inc";
 #define PATHLEN	256
 #define A_DAY	86400L /* a day full of seconds */
 #define EQ(x, y)	(strcmp(x, y)==0)

@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
- "compiler": "ccv1",
+ "compiler": "ccvz",
  "binary": "/bin/su",
  "functions": {
   "main": {
@@ -11,7 +11,8 @@
      "verdict": "wega",
      "reason": "the name of the super user is wega"
     }
-   ]
+   ],
+   "note": "LOGNAME and SHELL in the environment of \"su -\", strrchr (su.c 2.2 of ZEUS 3.21; issue #613)."
   },
   "log": {
    "file": "su.c",

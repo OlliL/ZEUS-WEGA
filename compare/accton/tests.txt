@@ -22,7 +22,7 @@ step: /bin/echo hi
 step: accton on
 step: accton
 step: /bin/echo not counted
-step: /usr/bin/acctcom /usr/adm/pacct
+step: /bin/acctcom /usr/adm/pacct
 expect: output contains '#accton'
 
 == off-root

@@ -118,11 +118,11 @@ expect: output contains 'Invalid month specified; Try again'
 expect: output contains '0304134585'
 
 == bad-year
-# src: the year: more than two characters, not two digits, below 81: "Invalid year specified" each
+# src: the year: more than two characters, not two digits, below 70 (WEGA 3.1: 81): "Invalid year specified" each
 -- in
 3/4/123
 3/4/8x
-3/4/80
+3/4/69
 3/4/99
 13:45
 -- case

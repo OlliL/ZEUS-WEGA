@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctmerg.c\t1.2  01/04/83 10:01:56 - Zilog Inc";
+static char sccsid[] = "@[$]acctmerg.c\t1.2  05/29/84 13:03:34 - Zilog Inc";
 /*
  *	acctmerg [-a] [-i] [-p] [-t] [-u] [-v] [file...]
  *	-a	output in tacct.h/ascii (instead of tacct.h)

@@ -136,7 +136,7 @@ Remedy:
   11. A few bytes too many (ZEUS 3.21, cparse clocal, 26 against 24, 2026-12-22): `return( p )` of a pointer reserves a
      temporary of 4 bytes above the locals of the block that is open. Directly behind a block with locals it lies above
      those; in a `{ }` of its own (`else { ...; return( p ); }`) codgen gets the base anew at the brace.
-Examples (97, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (98, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkout putline, codgen allo, cparse defid, cparse argdebug,
   cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse lookup, csh
   echo, date main, datem date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt talloc, gopt wrtree,
@@ -144,11 +144,11 @@ Examples (97, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek
   countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld
   index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu
   agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, passwd main, plz suffix, popt findcopy, ps
-  access, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse
-  tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld
-  table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main,
-  ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield,
-  whois setstr, whois update
+  access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse
+  clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut
+  broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main,
+  ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname, whois find,
+  whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -323,16 +323,16 @@ Remedy, in this order:
   14. The switch value in r0 copied to r1 (`ld r1,r0; rl r1,#2`) where we copy it to another register: the scodgen of ZEUS 3.21
      (08/28/84), `OLD_D6Z` of sccvz; no source form (cas genwop, genbop; 40 tried, 2026-12-23). Measure with ZEUS's own scc
      (`z8k-emu -r tmp/zeus321_root /bin/scc`) before searching a form.
-Examples (76, generated): acctdusg makdlst, acctdusg charge, acctprc2 output, adb stfind, adb getreg, adb findsym, awk
-  relop, awk assign, awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas genlop, cas
-  genwop, cas genbop, chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen
-  mycanon, codgen szty, codgen tbytes, codgen reclaim, eqn funny, eqn shift2, gopt asgfold, gopt clrmat, gopt tmpsearch,
-  gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt solvereach, gopt
-  solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt mkconstopnd, gopt
-  nodeno, gopt prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2 chkcompat, lp_nf setopt, m4 yyparse,
-  nroff ptout1, paste main, sld lay_out, text setopt, text dostty, text_nf setopt, text_nf dostty, troff mesg, troff
-  caseso, troff casedi, troff atoi1, troff quant, troff donum, troff chkpn, troff setov, vls getwd, vls wsavescrn, vnews
-  wsavescrn, yacc setup, yacc hideprod, zmprint main
+Examples (77, generated): acctdusg makdlst, acctdusg charge, acctdusg inblks, acctprc2 output, adb stfind, adb getreg,
+  adb findsym, awk relop, awk assign, awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc,
+  cas genlop, cas genwop, cas genbop, chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code
+  main, codgen mycanon, codgen szty, codgen tbytes, codgen reclaim, eqn funny, eqn shift2, gopt asgfold, gopt clrmat,
+  gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt
+  solvereach, gopt solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt
+  mkconstopnd, gopt nodeno, gopt prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2 chkcompat, lp_nf
+  setopt, m4 yyparse, nroff ptout1, paste main, sld lay_out, text setopt, text dostty, text_nf setopt, text_nf dostty,
+  troff mesg, troff caseso, troff casedi, troff atoi1, troff quant, troff donum, troff chkpn, troff setov, vls getwd,
+  vls wsavescrn, vnews wsavescrn, yacc setup, yacc hideprod, zmprint main
 
 ### S-REG-ARRAY  another scratch register, because neighbouring globals are one array
 Keywords: scratch register, r3 against r2, r3/r4 against r4/r6, neighbouring globals, consecutive addresses, array, struct, element,
@@ -459,7 +459,7 @@ Examples (20, generated): adb within, bcmp main, cas ohdrinit, cas asmfield, cas
   setupout, units get, whois oldname, whois gmatch
 
 ### S-EXPR-BIT  `bit` against `and; test`, and other test forms
-Keywords: bit, and, test, tcc, testl, comparison, != 0, == 0, mask, flag test, cp, compare as statement, testb, addl,
+Keywords: bit, and, test, tcc, testl, comparison, ld r2,r3, switch, case 0, != 0, == 0, mask, flag test, cp, compare as statement, testb, addl,
   !*b++, testb rl2, testb @r14, & 0xff00, precedence
 Seen: `bit rN,#k` where the original has `and; test` (or the other way round), or a `tcc`.
 Remedy: `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `bit` (chk_ranlib); `(x >> 2 & 1) == 0`
@@ -473,7 +473,10 @@ Remedy: `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `b
   bit` (sld warn_sym_redef).
   Also: a long `&` as the condition of an `if` is copied through a new pair by the shipped cc (`ldl rr4,rr2; and r4,r6; and r5,r7; ldl rr2,rr4; testl rr4`), the old
   compilers and in place (OLD_D2X); with the shipped cc the comparison `!= 0` does it.
-Examples (5, generated): chkin copyfile, chkout wfprintf, gopt sameopnd, troff ptps, upkeep modify
+  Also: `extsb r3; and r3,#7; ld r2,r3; test r3; jr eq`: a `switch` on the masked value with an empty `case 0` and a `default` (ranlib of
+  ZEUS 3.21: `switch (sym.sn_type & N_TYPE) { case N_UNDF: break; default: stash(&sym); }`); no form of `if` gives the copy.
+Examples (7, generated): chkin copyfile, chkout wfprintf, gopt sameopnd, ranlib main, ranlib nextel, troff ptps, upkeep
+  modify
 
 ### S-EXPR-ORDER  the operands, the address arithmetic or the stores in another order
 Keywords: operand order, order of evaluation, commutative, address arithmetic, index, base, (char *)TAB + offset,
@@ -829,8 +832,8 @@ Remedy:
   WEGA's binaries have `- 87wega3.2` (the WEGA developers rewrote them; malloc 3.3 of the libc of 09/83, old/lib/libc
   malloc.c); the strings of ZEUS's own sources have the form `@(#)NAME\t1.2  8/27/84 - Zilog Inc` (cpp, popt; cparse and
   codgen 8/28/84).
-Examples (10, generated): SEND getch, chkin main, chkwhat main, cparse getword, dd chkres, dqueuer summary, expr
-  yyparse, gopt setsym, scparse getword, yacc error
+Examples (11, generated): SEND getch, acctcom (library), chkin main, chkwhat main, cparse getword, dd chkres, dqueuer
+  summary, expr yyparse, gopt setsym, scparse getword, yacc error
 
 ### S-DATA-BSS  the globals lie at other addresses
 Keywords: bss, globals, common, .comm, order of the globals, first mention, link order, declaration order, static,
@@ -842,6 +845,8 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   a static with an initialiser goes to the data, not the bss (chkin header, more initterm).
   A static without a value: in the data (zeros) by ccvw, ccvl and WEGA's cc, in the bss by ccvz and ZEUS's cc: the size of data and
   bss, off by the same number, names the compiler (cc of ZEUS 3.21: 148 bytes, 2026-12-22).
+  Same size, only addresses of the bss differ: link ours once without strip, take its variables (`nm -n`) and pair the addresses of the
+  two listings (`diff` of `sdis.py`): that is the order of the original at once (ranlib, atrun, file of ZEUS 3.21, 2026-12-23).
   Also: Initialised globals (also with 0) are data, uninitialised ones bss: a `= 1` adds a data word and moves the bss
   (tar disks); a forward `extern char buf[];` in front of a pointer initialiser keeps buf last; the order of the `.comm`
   lines of a module matters (cc: `_rc` before `__pfile`; doprnt: `_pfile` declared between `_align` and `_doprnt`).
@@ -874,8 +879,8 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   number then stands in the code too (`(p2-p1)>8`, `buffer+8`), which bincmp masks: read the small constant pairs of
   `addresses` (`0008 -> 0040`). yacc's own order yylval, yyval, yyv (WEGA's Makefile of cpp had moved yylval behind yyv by
   sed; ZEUS keeps yacc's order).
-Examples (12, generated): adb printtrace, chkin header, clist main, dcheck main, gopt readmems, more initterm, pcat
-  getdict, script main, split main, sum main, talk main, unpack getdict
+Examples (16, generated): adb printtrace, atrun main, chkin header, clist main, dcheck main, file type, gopt readmems,
+  more initterm, newgrp done, pcat getdict, ranlib main, script main, split main, sum main, talk main, unpack getdict
 
 <a id="library-and-link"></a>
 ## Library and link

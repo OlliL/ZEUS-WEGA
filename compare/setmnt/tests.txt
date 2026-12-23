@@ -107,9 +107,9 @@ stdin: t.in
 step: /bin/cp /etc/mnttab mt
 expect: exit 0
 
-== forty-one
-# src: a line more than NMOUNT finds no free entry but is counted: the write takes 41 entries from mtab, the last 70 bytes
-# from the bss behind the table (a quirk of the original, KNOWLEDGE.md); the shipped build writes 40 (fixed() of corpus.py)
+== sixty-five
+# src: a line more than NMOUNT finds no free entry but is counted: the write takes 65 entries from mtab, the last 70 bytes
+# from the bss behind the table (a quirk of the original, KNOWLEDGE.md); the shipped build writes 64 (fixed() of corpus.py)
 /dev/md0 /m0
 /dev/md1 /m1
 /dev/md2 /m2
@@ -151,6 +151,30 @@ expect: exit 0
 /dev/md38 /m38
 /dev/md39 /m39
 /dev/md40 /m40
+/dev/md41 /m41
+/dev/md42 /m42
+/dev/md43 /m43
+/dev/md44 /m44
+/dev/md45 /m45
+/dev/md46 /m46
+/dev/md47 /m47
+/dev/md48 /m48
+/dev/md49 /m49
+/dev/md50 /m50
+/dev/md51 /m51
+/dev/md52 /m52
+/dev/md53 /m53
+/dev/md54 /m54
+/dev/md55 /m55
+/dev/md56 /m56
+/dev/md57 /m57
+/dev/md58 /m58
+/dev/md59 /m59
+/dev/md60 /m60
+/dev/md61 /m61
+/dev/md62 /m62
+/dev/md63 /m63
+/dev/md64 /m64
 -- case
 step: setmnt
 stdin: t.in

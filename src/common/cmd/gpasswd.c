@@ -3,7 +3,7 @@
  * System III passwd.c). The members of the group get a mail. The names are guesses.
  */
 
-static char sccsid[] = "@[$]gpasswd.c\t1.4  09/12/83 22:05:09 - Zilog Inc";
+static char sccsid[] = "@[$]gpasswd.c\t1.4  05/28/84 23:37:50 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>

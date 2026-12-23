@@ -42,10 +42,10 @@ mv: crt0-mv.o mv.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-mv.o mv.o $(LIBC_V6)
 
 rm.o: rm.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) rm.c
+	$(CCVM) $(CFLAGS) -c $(INC) rm.c
 
-rm: crt0-rm.o rm.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-rm.o rm.o $(LIBC_V6)
+rm: crt0-rm.o rm.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-rm.o rm.o $(LIBC_SYS)
 
 rmdir.o: rmdir.c
 	$(CCV1J) $(CFLAGS) $(OLDV7) -c $(INC) rmdir.c
@@ -134,10 +134,10 @@ uname: crt0-uname.o uname.o $(LIBC_V6)
 
 # file: file.c of System III rewritten by WEGA (file.c 1.2 07/24/82: Z8000, PLZ, s.out); ccv0, libc-v1
 file.o: file.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) file.c
+	$(CCVM) $(CFLAGS) -c $(INC) file.c
 
-file: crt0-file.o file.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-file.o file.o $(LIBC_V1)
+file: crt0-file.o file.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-file.o file.o $(LIBC_SYS)
 
 # test: V7 test.c with the operators of System III (sh/test.c: -x -c -b -u -g -k, access)
 test.o: test.c
@@ -167,19 +167,19 @@ od.o: od.c
 od: crt0-od.o od.o $(LIBC_V3)
 	$(LD) -e start -o $@ crt0-od.o od.o $(LIBC_V3)
 
-# login: System III login.c as WEGA changed it (the node name in the prompt, -name and a leading - for no motd, /bin/csh,
+# login: System III login.c as ZEUS 3.21 has it (2.4 11/13/84) (the node name in the prompt, -name and a leading - for no motd, /bin/csh,
 # HOME SHELL PATH LOGNAME TERM put into the environment of getty, motd by fgets, mail in /usr/spool/mail) and ttytype.c
-# (the type from /etc/ttytype; getcl, not called, brings in termcap); ccv1, libc-v9, termcap of libtermlib.
+# (the type from /etc/ttytype; getcl, not called, brings in termcap); ccvz, termcap of libtermlib.
 # utscan: the lseek offset as -(long)(char *)sizeof(wtmp): the pointer cast keeps the constant from cparse's folding,
 # so the original negates 20L at run time (compare/login/findings.json).
 login.o: login.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) login.c
+	$(CCVZ) $(CFLAGS) -c $(INC) login.c
 
 ttytype.o: ttytype.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) ttytype.c
+	$(CCVZ) $(CFLAGS) -c $(INC) ttytype.c
 
-login: crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_V9)
+login: crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-login.o login.o ttytype.o $(TERMLIB) $(LIBC_SYS)
 
 sum.o: sum.c
 	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) sum.c

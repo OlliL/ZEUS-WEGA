@@ -7,7 +7,7 @@
 #include <pwd.h>
 #include <time.h>
 
-static char sccsid[] = "@[$]su.c\t2.1  02/04/83 12:02:01 - Zilog Inc";
+static char sccsid[] = "@[$]su.c\t2.2  11/19/84 12:43:07 - Zilog Inc";
 #define SULOG	"/usr/adm/sulog"
 long time();
 struct	passwd *pwd, *getpwnam();
@@ -18,9 +18,8 @@ char	*shell = "/bin/sh";
 char	su[16] = "su";
 char	term[32] = "TERM=";
 char	homedir[64] = "HOME=";
-#ifdef PWB
 char	logname[20] = "LOGNAME=";
-#endif
+char	shname[20] = "SHELL=";
 char	*path="PATH=:/bin:/usr/bin";
 char	*supath="PATH=/bin:/etc:/usr/bin";
 char	*envinit[31];
@@ -42,7 +41,11 @@ char	**argv;
 		argv++;
 		argc--;
 	}
+#ifdef ZEUS
+	nptr = (argc > 1)? argv[1]: "zeus";
+#else
 	nptr = (argc > 1)? argv[1]: "wega";
+#endif
 	if((pwd = getpwnam(nptr)) == NULL) {
 		fprintf(stderr,"Unknown id: %s\n",nptr);
 		exit(1);
@@ -51,9 +54,7 @@ char	**argv;
 	gid = pwd->pw_gid;
 	dir = strcpy(malloc(strlen(pwd->pw_dir)+1),pwd->pw_dir);
 	shprog = strcpy(malloc(strlen(pwd->pw_shell)+1),pwd->pw_shell);
-#ifdef PWB
 	name = strcpy(malloc(strlen(pwd->pw_name)+1),pwd->pw_name);
-#endif
 	if((ttyn=ttyname(0))==NULL)
 		if((ttyn=ttyname(1))==NULL)
 			if((ttyn=ttyname(2))==NULL)
@@ -79,10 +80,10 @@ ok:
 	}
 	if (eflag) {
 		strcat(homedir, dir);
-#ifdef PWB
 		strcat(logname, name);
+		strcat(shname, shprog);
 		envinit[2] = logname;
-#endif
+		envinit[3] = shname;
 		chdir(dir);
 		envinit[0] = homedir;
 		if (uid == 0)
@@ -93,7 +94,7 @@ ok:
 		if (getenv("TERM") != NULL)
 #endif
 		strcat(term, getenv("TERM"));
-		envinit[2] = term;
+		envinit[4] = term;
 		environ = envinit;
 		strcpy(su, "-su");
 	}
@@ -113,7 +114,7 @@ ok:
 		if(shprog[0] != '\0') {
 			pshell = shprog;
 			strcpy(su, eflag ? "-" : "");
-			strcat(su, rindex(pshell,'/') + 1);
+			strcat(su, strrchr(pshell,'/') + 1);
 		}
 		execl(pshell, su, 0);
 	}
@@ -164,6 +165,6 @@ int how;
 	if((logf=fopen(where,"a")) == NULL) return;
 	fprintf(logf,"SU %.2d/%.2d %.2d:%.2d %c %s %s-%s\n",
 		tmp->tm_mon+1,tmp->tm_mday,tmp->tm_hour,tmp->tm_min,
-		how?'+':'-',(rindex(ttyn,'/')+1),cuserid((char *)0),towho);
+		how?'+':'-',(strrchr(ttyn,'/')+1),cuserid((char *)0),towho);
 	fclose(logf);
 }

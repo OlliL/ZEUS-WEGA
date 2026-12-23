@@ -1,6 +1,7 @@
-static char sccsid[] = "@[$]fsck.c\t1.6  11/18/83 15:10:48 - Zilog Inc";
+static char sccsid[] = "@[$]fsck.c\t1.10  07/27/84 19:39:02 - Zilog Inc";
 #include <stdio.h>
 #include <ctype.h>
+#include <signal.h>
 #include <sys/param.h>
 #include <sys/filsys.h>
 #include <sys/dir.h>
@@ -18,9 +19,14 @@ static char sccsid[] = "@[$]fsck.c\t1.6  11/18/83 15:10:48 - Zilog Inc";
 #define	MAXDUP	10		/* limit on dup blks (per inode) */
 #define	MAXBAD	10		/* limit on bad blks (per inode) */
 
-#define STEPSIZE	9	/* default step for freelist spacing */
-#define CYLSIZE		72	/* default cyl size for spacing */
-#define MAXCYL		224	/* maximum cylinder size */
+#ifdef ZEUS
+#define BOOTMSG		"\n***** BOOT ZEUS (NO SYNC!) *****\n"
+#else
+#define BOOTMSG		"\n***** BOOT WEGA (NO SYNC!) *****\n"
+#endif
+#define STEPSIZE	7	/* default step for freelist spacing */
+#define CYLSIZE		102	/* default cyl size for spacing */
+#define MAXCYL		256	/* maximum cylinder size */
 
 #define BITSPB	8		/* number bits per byte */
 #define BITSHIFT	3	/* log2(BITSPB) */
@@ -504,15 +510,15 @@ char *dev;
 				clri("BAD/DUP",YES);
 		}
 	}
-/*
 	if(imax - n_files != superblk.s_tinode) {
 		printf("FREE INODE COUNT WRONG IN SUPERBLK");
+		if(fflag)
+			fprintf(dfp,"FREE INODE COUNT WRONG IN SUPERBLK");
 		if(reply("FIX") == YES) {
 			superblk.s_tinode = imax - n_files;
 			sbdirty();
 		}
 	}
-*/
 	flush(&dfile,&fileblk);
 
 
@@ -566,13 +572,13 @@ char *dev;
 				fixfree = 1;
 			}
 			else if(n_free != superblk.s_tfree) {
-/*
 				printf("FREE BLK COUNT WRONG IN SUPERBLK");
+				if(fflag)
+					fprintf(dfp,"FREE BLK COUNT WRONG IN SUPERBLK");
 				if(reply("FIX") == YES) {
 					superblk.s_tfree = n_free;
 					sbdirty();
 				}
-*/
 			}
 		}
 		if(fixfree) {
@@ -609,9 +615,9 @@ char *dev;
 #ifndef STANDALONE
 	sync();
 	if(dfile.mod && hotroot) {
-		printf("\n***** BOOT WEGA (NO SYNC!) *****\n");
+		printf(BOOTMSG);
 		if(fflag)
-			fprintf(dfp,"\n***** BOOT WEGA (NO SYNC!) *****\n");
+			fprintf(dfp,BOOTMSG);
 		for(;;);
 	}
 #endif
@@ -1580,7 +1586,7 @@ makefree()
 		cyl = cylsize;
 	}
 	if(step > cyl || step <= 0 || cyl <= 0 || cyl > MAXCYL) {
-		error("Default free list spacing assumed: 9 72\n");
+		error("Default free list spacing assumed: 7 102\n");
 		step = STEPSIZE;
 		cyl = CYLSIZE;
 	}
@@ -1820,9 +1826,3 @@ catch()
 	exit(4);
 }
 #endif
-
-ustat(x, s)
-char *s;
-{
-	return(-1);
-}

@@ -46,10 +46,10 @@ strip: crt0-strip.o strip.o $(LIBC_V4)
 	$(LD) -e start -o $@ crt0-strip.o strip.o $(LIBC_V4)
 
 ranlib.o: ranlib.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) ranlib.c
+	$(CCVM) $(CFLAGS) -c $(INC) ranlib.c
 
-ranlib: crt0-ranlib.o ranlib.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-ranlib.o ranlib.o $(LIBC_V1)
+ranlib: crt0-ranlib.o ranlib.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-ranlib.o ranlib.o $(LIBC_SYS)
 
 paste.o: paste.c
 	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) paste.c
@@ -64,10 +64,10 @@ tty: crt0-tty.o tty.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-tty.o tty.o $(LIBC_V1)
 
 xargs.o: xargs.c
-	$(CCV1) $(CFLAGS) -c $(INC) xargs.c
+	$(CCVZ) $(CFLAGS) -c $(INC) xargs.c
 
-xargs: crt0-xargs.o xargs.o $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-xargs.o xargs.o $(LIBC_V4)
+xargs: crt0-xargs.o xargs.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-xargs.o xargs.o $(LIBC_SYS)
 
 pcat.o: pcat.c
 	$(CCV0P) $(PLZ) $(CFLAGS) -c $(INC) pcat.c
@@ -210,8 +210,8 @@ whois: crt0-whois.o whois.o
 objhdr.o: objhdr.c
 	$(CCVM) $(CFLAGS) -c $(INC) objhdr.c
 
-objhdr: crt0-objhdr.o objhdr.o
-	$(LD) -e start -o $@ crt0-objhdr.o objhdr.o $(LIBC)
+objhdr: crt0-objhdr.o objhdr.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-objhdr.o objhdr.o $(LIBC_SYS)
 
 # objdu: a binary of Zilog (objdu.c 1.3 11/18/83, ZEUS 3.21 the same), no source in WEGA 3.1: written from the binary;
 # ccvm, the shipped libc

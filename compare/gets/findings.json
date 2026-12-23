@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
- "compiler": "ccv0",
+ "compiler": "ccvm",
  "binary": "/bin/gets",
  "functions": {
   "main": {
@@ -11,7 +11,8 @@
      "verdict": "wega",
      "reason": "the input without a buffer"
     }
-   ]
+   ],
+   "note": "the default also for an empty line (gets.c 1.4 of ZEUS 3.21; issue #614)."
   }
  },
  "coverage": {

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]mkfs.c\t1.5  12/12/83 11:19:50 - Zilog Inc";
+static char sccsid[] = "@[$]mkfs.c\t1.6  07/27/84 19:33:28 - Zilog Inc";
 
 /*
  * Make a file system prototype.
@@ -45,7 +45,7 @@ union {
 char	*fsys;
 char	*proto;
 int	f_n	= 72;
-int	f_m	= 1;
+int	f_m	= 9;
 int	error;
 ino_t	ino;
 long	getnum();
@@ -197,6 +197,7 @@ f3:
 
 	filsys.s_time = utime;
 	filsys.s_mach = 0;
+	filsys.s_tfree--;
 	wtfs((long)1, (char *)&filsys);
 	exit(error);
 }

@@ -2,7 +2,7 @@
 **	date - with format capabilities
 */
 
-static char sccsid[] = "@[$]date.c\t2.3  03/03/83 19:49:47 - Zilog Inc";
+static char sccsid[] = "@[$]date.c\t2.3  05/29/84 14:18:58 - Zilog Inc";
 #include	<utmp.h>
 #include        <stdio.h>
 #include	<time.h>

@@ -47,10 +47,10 @@ cal: crt0-cal.o cal.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-cal.o cal.o $(LIBC_V1)
 
 code.o: code.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) code.c
+	$(CCVM) $(CFLAGS) -c $(INC) code.c
 
-code: crt0-code.o code.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-code.o code.o $(LIBC_V1)
+code: crt0-code.o code.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-code.o code.o $(LIBC_SYS)
 
 banner.o: banner.c
 	$(CCV0) $(CFLAGS) -c $(INC) banner.c

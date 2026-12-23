@@ -47,17 +47,17 @@ dcheck: crt0-dcheck.o dcheck.o $(LIBC_V1)
 
 # setmnt: System III setmnt.c (2.2 03/03/83)
 setmnt.o: setmnt.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) setmnt.c
+	$(CCVM) $(CFLAGS) -c $(INC) setmnt.c
 
-setmnt: crt0-setmnt.o setmnt.o $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-setmnt.o setmnt.o $(LIBC_V9)
+setmnt: crt0-setmnt.o setmnt.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-setmnt.o setmnt.o $(LIBC_SYS)
 
 # umount: System III umount.c (2.2 03/03/83)
 umount.o: umount.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) umount.c
+	$(CCVM) $(CFLAGS) -c $(INC) umount.c
 
-umount: crt0-umount.o umount.o $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-umount.o umount.o $(LIBC_V9)
+umount: crt0-umount.o umount.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-umount.o umount.o $(LIBC_SYS)
 
 # wall: V7 wall.c (1.1 07/23/82)
 wall.o: wall.c
@@ -89,44 +89,41 @@ ncheck: crt0-ncheck.o ncheck.o
 
 # mount: System III mount.c as WEGA changed it (2.3 03/03/83), ccv1, libc-v6
 mount.o: mount.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) mount.c
+	$(CCVM) $(CFLAGS) -c $(INC) mount.c
 
-mount: crt0-mount.o mount.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-mount.o mount.o $(LIBC_V6)
+mount: crt0-mount.o mount.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-mount.o mount.o $(LIBC_SYS)
 
-# getty: Plexus getty.c as WEGA changed it (2.5 01/03/84) and ttytype.c (as login, here built by the shipped cc: gttytype.o), termcap of libtermlib, the shipped cc and libc, split I/D; GETTY a link
+# getty: Plexus getty.c as ZEUS 3.21 has it (2.9 05/16/84) and ttytype.c (gttytype.o: ccvm, the one of login is ccvz), termcap of libtermlib, split I/D; GETTY a link
 getty.o: getty.c
-	$(CC) $(CFLAGS) -c $(INC) getty.c
+	$(CCVM) $(CFLAGS) -c $(INC) getty.c
 
 gttytype.o: ttytype.c
-	cp ttytype.c gttytype.c ; $(CC) $(CFLAGS) -c $(INC) gttytype.c ; rm -f gttytype.c
+	cp ttytype.c gttytype.c ; $(CCVM) $(CFLAGS) -c $(INC) gttytype.c ; rm -f gttytype.c
 
-getty: crt0-getty.o getty.o gttytype.o $(TERMLIB)
-	$(LD) -i -e start -o $@ crt0-getty.o getty.o gttytype.o $(TERMLIB) $(LIBC)
+getty: crt0-getty.o getty.o gttytype.o $(TERMLIB) $(LIBC_SYS)
+	$(LD) -i -e start -o $@ crt0-getty.o getty.o gttytype.o $(TERMLIB) $(LIBC_SYS)
 
-# UGETTY: getty without its output (prompt, echo). WEGA's binary is getty with the 8 calls of puts and putchr patched to nop:
-# the byte-identical build patches the linked getty (ugetty.sh, it checks the calls first); the shipped build ($(SHIP) set)
-# compiles getty.c with -DUGETTY, as its code has other offsets
-UGETTY: getty ugetty.sh crt0-getty.o gttytype.o $(TERMLIB)
-	if [ -n "$(SHIP)" ]; then cp getty.c ugetty.c ; $(CC) $(CFLAGS) -DUGETTY -c $(INC) ugetty.c ; rm -f ugetty.c ; $(LD) -i -e start -o $@ crt0-getty.o ugetty.o gttytype.o $(TERMLIB) -lc ; else sh ugetty.sh getty $@ ; fi
+# UGETTY: getty without its output (prompt, echo): getty.c with -DUGETTY. Only WEGA has it; its binary was the getty of WEGA 3.1 with
+# the 8 calls of puts and putchr patched to nop
+UGETTY: getty.c crt0-getty.o gttytype.o $(TERMLIB) $(LIBC_SYS)
+	cp getty.c ugetty.c ; $(CCVM) $(CFLAGS) -DUGETTY -c $(INC) ugetty.c ; rm -f ugetty.c
+	$(LD) -i -e start -o $@ crt0-getty.o ugetty.o gttytype.o $(TERMLIB) $(LIBC_SYS)
 
 # mkfs: System III mkfs.c as WEGA changed it (1.5 12/12/83), the shipped cc and libc
 mkfs.o: mkfs.c
-	$(CC) $(CFLAGS) -c $(INC) mkfs.c
+	$(CCVM) $(CFLAGS) -c $(INC) mkfs.c
 
-mkfs: crt0-mkfs.o mkfs.o
-	$(LD) -e start -o $@ crt0-mkfs.o mkfs.o $(LIBC)
+mkfs: crt0-mkfs.o mkfs.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-mkfs.o mkfs.o $(LIBC_SYS)
 
-# init: System III init.c as WEGA changed it (2.5 04/14/83; strchr as System III, 2026-12-08) and ttytype.c (as login),
-# termcap of libtermlib, ccv1, libc-v9 (the libc of its time: login, ct, text_nf; owner 2026-12-08); INIT a link
-init.o: init.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) init.c
+# init: System III init.c as ZEUS 3.21 has it (2.6 08/20/84; strchr as System III, 2026-12-08) and ttytype.c (as getty),
+# termcap of libtermlib; INIT a link
+init.o: init.c vdef
+	$(CCVM) $(CFLAGS) $(VDEF) -c $(INC) init.c
 
-init: crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
-
-ttytype.o: ttytype.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) ttytype.c
+init: crt0-init.o init.o gttytype.o $(TERMLIB) $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-init.o init.o gttytype.o $(TERMLIB) $(LIBC_SYS)
 
 # fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccvm, libc-v8; the lobyte of param.h of the time (OLDLOBYTE)
 fsdb.o: fsdb.c vdef
@@ -136,11 +133,11 @@ fsdb: crt0-fsdb.o fsdb.o $(LIBC_V8)
 	$(LD) -e start -o $@ crt0-fsdb.o fsdb.o $(LIBC_V8)
 
 # fsck: the Plexus fsck.c as WEGA changed it (1.6 11/18/83), ccvm (the shipped cc misses its frame words), libc.a
-fsck.o: fsck.c
-	$(CCVM) $(CFLAGS) -c $(INC) fsck.c
+fsck.o: fsck.c vdef
+	$(CCVZ) $(CFLAGS) $(VDEF) -c $(INC) fsck.c
 
-fsck: crt0-fsck.o fsck.o
-	$(LD) -e start -o $@ crt0-fsck.o fsck.o $(LIBC)
+fsck: crt0-fsck.o fsck.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-fsck.o fsck.o $(LIBC_SYS)
 
 # icheck: V7 icheck.c as WEGA changed it (1.2 03/11/83), ccv1, libc-v6 (atol 0_1, l3 0_2 added for it)
 icheck.o: icheck.c
@@ -179,10 +176,10 @@ chmog: crt0-chmog.o chmog.o $(LIBC_V6)
 
 # datem: no source known, written from the binary (1.6 03/03/83), ccv1
 datem.o: datem.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) datem.c
+	$(CCVM) $(CFLAGS) -c $(INC) datem.c
 
-datem: crt0-datem.o datem.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-datem.o datem.o $(LIBC_V6)
+datem: crt0-datem.o datem.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-datem.o datem.o $(LIBC_SYS)
 
 # shut: no source known, written from the binary (1.6 11/24/82), ccv1, libc-v13
 shut.o: shut.c

@@ -40,7 +40,17 @@ machine: user 0 0
 machine: time 600000000
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su - adm -c 'echo $TERM'
-fixed: output 'h\013......1981 87wega3.2.' ''
+fixed: output 'h\013COPR. 1981 ZILOG INC.' ''
+
+== root-dash-longshell
+# src: SHELL=... goes to a buffer of 20 bytes: a shell of 14 characters and more (/usr/lib/uucp/uucico) overruns it, over the
+# pointer to the PATH of a user (issue #613)
+-- case
+machine: user 0 0
+machine: time 600000000
+env: TERM=P8
+host: mkdir -p $Z8K_OVERLAY/usr/adm
+step: su - uucp -c 'echo $SHELL ; echo $PATH ; echo $LOGNAME'
 
 == unknown
 # src: "Unknown id: %s"

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctdusg.c\t1.2  01/04/83 10:00:51 - Zilog Inc";
+static char sccsid[] = "@[$]acctdusg.c\t1.3  05/29/84 13:02:37 - Zilog Inc";
 /*
  *	disk [-u file] [-p file] > dtmp-file
  *	-u	file for names of files not charged to anyone
@@ -13,7 +13,7 @@ static char sccsid[] = "@[$]acctdusg.c\t1.2  01/04/83 10:00:51 - Zilog Inc";
 #define NAMESZ 8
  
 struct	disk{
-	char	dsk_name[NAMESZ];	/* login name */
+	char	dsk_name[NAMESZ+1];	/* login name */
 	unsigned dsk_uid;		/* user id of login name */
 	int	dsk_dirsz;	/* # letters in pathname of login directory */
 	char	*dsk_logdir;	/* ptr to path name of login directory */

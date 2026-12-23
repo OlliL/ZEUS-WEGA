@@ -1,11 +1,11 @@
-static char sccsid[] = "@[$]mount.c\t2.3  03/03/83 18:53:42 - Zilog Inc";
+static char sccsid[] = "@[$]mount.c\t2.4  05/29/84 15:17:22 - Zilog Inc";
 
 #include <sys/param.h>
 #include <sys/filsys.h>
 #include <stdio.h>
 #include <mnttab.h>
 #include <signal.h>
-#define NMOUNT 40
+#define NMOUNT 64
 
 char	*flg[] = {
 	"read/write",

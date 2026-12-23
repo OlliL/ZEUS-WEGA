@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 220). Planned 2026-12-22 (increment 200, stage 3 of the owner).
+active (2026-12-23). Planned 2026-12-22 (increment 200, stage 3 of the owner).
 
 ## Goal
 
@@ -27,7 +27,7 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 
 ## Steps
 
-1. [ ] Per package: what differs (code, data, the libc members, the compiler); the cause.
+1. [ ] (single programs of `cmd` and `acct` done, see the log) Per package: what differs (code, data, the libc members, the compiler); the cause.
 2. [ ] The packages, each with its corpus.
 
 ## Decisions
@@ -35,3 +35,13 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 ## Log
 
 - 2026-12-22: planned.
+- 2026-12-23: the programs of 05/84 are ccvm with the libc of ZEUS 3.21 (LIBC_SYS), those of 11/84 ccvz: with that and the SCCS lines of
+  ZEUS mail, find, objhdr, touch, date, passwd, gpasswd, makekey and seven programs of the accounting were identical at once. With small
+  changes of the source: mount, umount, setmnt, datem, atrun, file, mkfs, rm, ranlib, newgrp, xargs, gets, code, stty, su, accton,
+  acctcms, acctprc2, acctprc1, acctcon1 (one `acct/lib/a.a`; acctcom in `/bin`). 35 files out of OPEN_ZEUS. Issues #613, #614 new; #32, #64,
+  #65, #223, #244 closed (ZEUS has them fixed).
+  Open, put back (they need a compiler of a mixed state, no new compiler for now): **acctdusg** (inblks: ccvm with OLD_D72), **acctcom**
+  (regex.o: the frames of ccv1, the strings padded in front of the switch table).
+  Also login (ccvz), getty, init (ccvm) and fsck (ccvz): issue #615 new, #284, #285 closed; UGETTY (WEGA only) is compiled with -DUGETTY,
+  ugetty.sh is gone.
+  Not yet: df, at, man, whois, labelit, cpio, flow, ct, cu and the programs of several files.

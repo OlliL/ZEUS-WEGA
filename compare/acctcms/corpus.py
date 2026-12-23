@@ -13,6 +13,8 @@ ORIG = 'usr/lib/acct/acctcms'
 PROG = 'acctcms'
 CANDIDATES = {'wega': 'src/common/cmd/acct/acctcms'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 RC_UNDEFINED = True
 TIMEOUT = 30
 

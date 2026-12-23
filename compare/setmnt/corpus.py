@@ -13,9 +13,11 @@ ORIG = 'etc/setmnt'
 PROG = 'setmnt'
 CANDIDATES = {'wega': 'src/common/cmd/setmnt'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 TIMEOUT = 60
 ROOT_COPY = ['etc/mnttab']	# setmnt writes it anew
-NMOUNT, ENTRY = 40, 70	# src/common/cmd/setmnt.c, struct mnttab
+NMOUNT, ENTRY = 64, 70	# src/common/cmd/setmnt.c, struct mnttab
 
 
 def fixed(name, data):

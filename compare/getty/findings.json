@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "compiler": "ccvm",
  "binary": "/etc/getty",
  "functions": {
   "start": {
@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have.",
+   "note": "ttype = gettype(line) a statement of its own: as an assignment inside getcl(...) cc keeps a temporary (2C(r15)) the original does not have. c_cc[6] and VTIME 0, the table of the speeds (2.9 of ZEUS 3.21; issue #615).",
    "deviations": [
     {
      "verdict": "wega",

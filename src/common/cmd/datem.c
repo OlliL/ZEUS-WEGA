@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]datem.c\t1.6  03/03/83 19:56:37 - Zilog Inc";
+static char sccsid[] = "@[$]datem.c\t1.7  06/01/84 01:49:02 - Zilog Inc";
 
 #include <stdio.h>
 #include <ctype.h>
@@ -143,7 +143,7 @@ char *str;
 		printf("Invalid year specified; Try again\n\n");
 		return (0);
 	}
-	if (atoi(f[2]) < 81 || atoi(f[2]) > 99) {
+	if (atoi(f[2]) < 70 || atoi(f[2]) > 99) {
 		printf("Invalid year specified; Try again\n\n");
 		return (0);
 	}

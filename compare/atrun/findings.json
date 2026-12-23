@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccvm",
  "binary": "/usr/lib/atrun",
  "functions": {
   "start": {
@@ -36,12 +36,15 @@
    "callers": [
     "0x0000"
    ],
-   "note": "kept bug of the original: close(fp) of a FILE pointer; the bss word behind nowyear (uniqno) is a guessed name: no code uses it",
+   "note": "kept bug of the original: close(fp) of a FILE pointer; the bss word behind nowyear (uniqno) is a guessed name: no code uses it the order of the globals: nowtime, nowdate, nowyear, cshflag, fp and a word no code uses.",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the job must have the mode 0100440; its first character decides between sh and csh"
     }
+   ],
+   "symptoms": [
+    "S-DATA-BSS"
    ]
   },
   "makenowtime": {

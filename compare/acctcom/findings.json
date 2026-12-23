@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
+ "compiler": "ccvm",
  "binary": "/usr/bin/acctcom",
  "functions": {
   "start": {
@@ -406,6 +406,13 @@
    "status": "exact",
    "kind": "proven",
    "callers": []
+  },
+  "(library)": {
+   "status": "open",
+   "note": "cat and regex are older objects (ccv1); regex.o has each of its strings on an even address in front of the switch table (cparse of v1 without OLD_D12): no compiler of old/ gives both, 146 bytes of data open.",
+   "symptoms": [
+    "S-DATA-STRINGS"
+   ]
   }
  },
  "coverage": {

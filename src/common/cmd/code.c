@@ -1,6 +1,6 @@
-static char sccsid[] = "@[$]code.c\t1.3  07/23/82 22:28:21 - Zilog Inc";
+static char sccsid[] = "@[$]code.c\t1.4  05/28/84 10:18:40 - Zilog Inc";
 /*
- * code: the code of every key typed, in raw mode without echo, until DEL.
+ * code: the code of every key typed (hex, with -o octal), in raw mode without echo, until DEL.
  * WEGA's own program (no System III source); written from the binary /usr/bin/code.
  */
 
@@ -22,9 +22,12 @@ char **argv;
 	struct sgttyb tty, save;
 	int i;
 	char c;
+	int oflag = 0;
 
-	if (argc > 1)
-		usage("Usage: code");
+	if (argc > 2 || (argc == 2 && (argv[1][0] != '-' || argv[1][1] != 'o')))
+		usage("Usage: code [-o]");
+	else if (argc == 2)
+		oflag++;
 	gtty(0, &tty);
 	save = tty;
 	tty.sg_flags |= RAW;
@@ -33,14 +36,14 @@ char **argv;
 	setbuf(stdin, NULL);
 	for (c = getc(stdin), c &= 0177, i = c & 0177; c != '\261'; c = getc(stdin), c &= 0177, i = c & 0177) {
 		if (isprint(c) && !isspace(c))
-			printf("%c           %02x", c, i);
+			printf(oflag ? "%c\t\t%03o" : "%c\t\t%02x", c, i);
 		else if (c == 0177) {
-			printf("<del>       7f\n\r");
+			printf(oflag ? "<del>\t\t177\n\r" : "<del>\t\t7f\n\r");
 			break;
-		} else if (isspace(c))
-			printf("<%s> ( )  %02x", names[i], i);
+		} else if (c != ' ')
+			printf(oflag ? "<%s>\t(^%c)\t%03o" : "<%s>\t(^%c)\t%02x", names[i], c | 0100, i);
 		else
-			printf("<%s> (^%c)  %02x", names[i], c | 0100, i);
+			printf(oflag ? "<%s>\t(  )\t%03o" : "<%s>\t(  )\t\t%02x", names[i], i);
 		printf("\r\n");
 	}
 	stty(0, &save);

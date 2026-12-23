@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccvm",
+ "compiler": "ccvz",
  "binary": "/etc/fsck",
  "functions": {
   "start": {
@@ -91,7 +91,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "Sets the global nblks (guessed name) to 0 beside filsize, never reads it. The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code).",
+   "note": "Sets the global nblks (guessed name) to 0 beside filsize, never reads it. The free inode count check of the superblock is gone; the free block count check is an empty if body (the compare stays in the code). the two counts of the super block are checked (1.10 of ZEUS 3.21; issues #284, #285).",
    "deviations": [
     {
      "verdict": "wega",
@@ -608,17 +608,6 @@
    "status": "exact",
    "kind": "candidate",
    "callers": []
-  },
-  "ustat": {
-   "file": "fsck.c",
-   "orig": "0x270a",
-   "size_orig": 12,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1378"
-   ],
-   "note": "WEGA has no ustat system call: a stub that fails, so setup never sets hotroot for a mounted block device."
   },
   "(fsck.c)": {
    "file": "fsck.c",

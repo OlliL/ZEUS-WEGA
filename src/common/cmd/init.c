@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]init.c\t2.5  04/14/83 17:53:06 - Zilog Inc";
+static char sccsid[] = "@[$]init.c\t2.6  08/20/84 10:46:50 - Zilog Inc";
 
 #include <stdio.h>
 #include <ctype.h>
@@ -57,9 +57,13 @@ unsigned nextcmd = 0;	/* offset from start */
 char *envp[] = {
 	"HOME=/",
 	"PATH=:/bin:/usr/bin:/etc",
-	"TERM=XX",
+	"TERM=XX      ",
 	"SHELL=/bin/csh",
+#ifdef ZEUS
+	"LOGNAME=zeus",
+#else
 	"LOGNAME=wega",
+#endif
 	0
 };
 extern char **environ;
@@ -184,7 +188,6 @@ char *s;
 		rsetsigs();
 		setpgrp();
 		execl(SH, "sh", "-c", rs, 0);
-		perror("INIT");
 		err(1, "exec failed for:", s);
 	default:
 		return(pid);
@@ -245,7 +248,6 @@ runrc()
 		rsetsigs();
 		setpgrp();
 		execl(SH, "RC", "-c", rcstring, 0);
-		perror("INIT");
 		err(1, "exec failed for: RC", "");
 	}
 

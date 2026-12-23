@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "compiler": "ccvm",
  "binary": "/etc/mkfs",
  "functions": {
   "start": {
@@ -41,7 +41,8 @@
      "verdict": "wega",
      "reason": "s.out; other limits of the inode list; s_mach"
     }
-   ]
+   ],
+   "note": "s_tfree-- for the root directory, f_m = 9 (ZEUS 3.21; issue #244)."
   },
   "cfile": {
    "file": "mkfs.c",

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctcom.c\t1.2  01/24/83 16:42:25 - Zilog Inc";
+static char sccsid[] = "@[$]acctcom.c\t1.2  05/26/84 13:22:16 - Zilog Inc";
 /*
 	L. R. Satz 5/18/79
 	acctcom [-bhkmrtv] [-l name] [-u uid] [-s time] [-e time] 

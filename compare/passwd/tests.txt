@@ -91,7 +91,7 @@ step: cat /etc/passwd
 step: ls /etc/opasswd /etc/ptmp
 
 == login-slot
-# the terminal is the first entry of /etc/utmp: the getlogin of the old libc takes slot 0 for none (KNOWLEDGE.md)
+# the terminal is the first entry of /etc/utmp: slot 0 counts (the getlogin of the old libc of WEGA 3.1 took it for none)
 -- t.in
 x
 -- L/etc/passwd
@@ -105,9 +105,8 @@ machine: use user
 host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L
 step: passwd
 stdin: t.in
-expect: output contains 'Usage: passwd user'
+expect: output contains 'Changing password for hans'
 expect: exit 1
-fixed: output 'Usage: passwd user\r\n' 'Changing password for hans\r\nOld password:\r\nSorry.\r\n'
 
 == salt
 # other clocks: the letters of the salt from each range

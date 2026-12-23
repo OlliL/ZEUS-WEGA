@@ -5,7 +5,7 @@
  */
 #include	<stdio.h>
 
-static char sccsid[] = "@[$]gets.c\t1.2  07/24/82 00:39:46 - Zilog Inc";
+static char sccsid[] = "@[$]gets.c\t1.4  06/01/84 12:00:36 - Zilog Inc";
 
 /*
  * gets [ default ]
@@ -22,11 +22,11 @@ char *argv[];
 
 	setbuf(stdin, NULL);
 	
-	if (gets(buf) == NULL) {
+	if (gets(buf) == NULL)
 		if (argc == 1)
 			exit(1);
-		buf[0] = 0;
-	}
+	if (argc > 1 && buf[0] == '\0')
+		strcpy(buf, argv[1]);
 	printf("%s\n", buf);
 	exit(0);
 }

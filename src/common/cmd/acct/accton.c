@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]accton.c\t1.2  01/04/83 10:02:56 - Zilog Inc";
+static char sccsid[] = "@[$]accton.c\t1.2  05/29/84 13:04:22 - Zilog Inc";
 /*
  *	accton - calls syscall with super-user privileges
  */
@@ -18,7 +18,6 @@ char **argv;
 	if(stat(pacct,&buf) == ERROR) {
 		fprintf(stderr,"%s: cannot open %s, check turnacct\n",
 							argv[0],pacct);
-		perror("accton error:");
 		exit(1);
 	}
 	if( (uid=getuid()) == ROOT || uid==buf.st_uid){
@@ -30,14 +29,12 @@ char **argv;
 		if (argc > 1) {
 			if(acct(pacct) == ERROR) {
 				fprintf(stderr,"%s: acctg not on\n",argv[0]);
-				perror("accton error:");
 				exit(1);
 			}
 		}
 		else {
 			if(acct(0) == ERROR) {
 				fprintf(stderr,"%s: acctg not off\n",argv[0]);
-				perror("accton error:");
 				exit(1);
 			}
 		}

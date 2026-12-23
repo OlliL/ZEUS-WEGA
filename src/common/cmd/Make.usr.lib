@@ -23,19 +23,19 @@ calprog: crt0-calprog.o calprog.o $(LIBC_V1)
 
 # makekey: System III makekey.c (1.1 07/24/82) with the WEGA sccsid, ccv0; libc-v1 with crypt 0_2 (cut from the original)
 makekey.o: makekey.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) makekey.c
+	$(CCVM) $(CFLAGS) -c $(INC) makekey.c
 
-makekey: crt0-makekey.o makekey.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-makekey.o makekey.o $(LIBC_V1)
+makekey: crt0-makekey.o makekey.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-makekey.o makekey.o $(LIBC_SYS)
 
 # atrun: V7 atrun.c with the edits of WEGA (1.3 07/23/82: the mode check of the at file, csh or sh by its first character,
 # the close(fp) of a FILE pointer kept), ccv0; libc-v1 with scanf 0_3, doscan 0_5, nice, setgid. Open: main (the sixth
 # argument of sscanf goes through a temporary in every compiler, the original loads it directly) and innum of doscan
 atrun.o: atrun.c
-	$(CCV0) $(CFLAGS) $(OLDV7) -c $(INC) atrun.c
+	$(CCVM) $(CFLAGS) -c $(INC) atrun.c
 
-atrun: crt0-atrun.o atrun.o $(LIBC_V1)
-	$(LD) -e start -o $@ crt0-atrun.o atrun.o $(LIBC_V1)
+atrun: crt0-atrun.o atrun.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-atrun.o atrun.o $(LIBC_SYS)
 
 # diff3prog: System III diff3prog.c (1.1 07/23/82) with the WEGA sccsid; the stdio.h of the time (oldv7: the V7 getc)
 diff3prog.o: diff3prog.c

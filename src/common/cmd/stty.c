@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]stty.c\t2.3  12/21/83 12:03:38 - Zilog Inc";
+static char sccsid[] = "@[$]stty.c\t2.4  05/26/84 14:35:04 - Zilog Inc";
 
 /*
  * WEGA: stty.c of System III with the speeds of the WEGA termio.h (19200, no 50, 1800, extb; speed[] with 19200),
@@ -259,7 +259,7 @@ char	*argv[];
 			cb.c_line = atoi(*++argv);
 		else if (eq("raw")) {
 			cb.c_cc[VMIN] = 1;
-			cb.c_cc[VTIME] = 1;
+			cb.c_cc[VTIME] = 0;
 		}
 		else if (eq("-raw") | eq("cooked")) {
 			cb.c_cc[VEOF] = CEOF;

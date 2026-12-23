@@ -66,10 +66,11 @@ expect: output contains '** Phase 5 - Check Free List'
 expect: output contains '4 files 3 blocks 91 free'
 
 == stdin-yes
-# src: without -y or -n the answer is read from stdin (y: yes)
+# src: without -y or -n the answer is read from stdin (y: yes); the second question is the free block count
 -- f
 hi
 -- y.in
+y
 y
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
@@ -80,7 +81,7 @@ expect: exit 0
 expect: output contains '3 files 2 blocks 92 free'
 
 == counts-wrong
-# src (WEGA): the free block and i-node counts of the super block are not checked: they stay wrong (quirk)
+# src: the free block and i-node counts of the super block are wrong: both are set right (fsck 1.6 of WEGA 3.1 did not look at them)
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 host: python3 $WEGA_HOST/tools/wegafs.py super z.img s_tfree=5 s_tinode=3
@@ -1192,7 +1193,7 @@ step: fsck -s5:60 /dev/rmd4
 step: fsck -s300:3 -y /dev/rmd4
 
 == spacing-default
-# makefree: no spacing in the super block: 9 72
+# makefree: no spacing in the super block: 7 102
 -- case
 machine: device md4 image:z.img
 machine: device rmd4 image:z.img
@@ -1209,7 +1210,7 @@ host: python3 $WEGA_HOST/tools/wegafs.py put z.img /d/sub/h f 644 0 0 500000000
 # s_m, s_n = 0
 host: printf '\000\000\000\000' | dd of=z.img bs=1 seek=936 conv=notrunc 2>/dev/null
 step: fsck -s /dev/md4
-expect: output contains 'Default free list spacing assumed: 9 72'
+expect: output contains 'Default free list spacing assumed: 7 102'
 
 == answers
 # reply: yes and no typed: some entries removed, some links adjusted; the end of the input ends fsck with 8
@@ -2152,7 +2153,7 @@ step: /bin/cat /tmp/fsck.err
 expect: output contains 'CAN NOT READ: BLK'
 
 == root-device
-# hotroot: the device the root lies on was changed: BOOT WEGA (NO SYNC!), then it loops; the interrupt ends it
+# hotroot: the device the root lies on was changed: BOOT ZEUS (NO SYNC!), then it loops; the interrupt ends it
 -- case
 machine: device md2 image:z.img
 machine: device rmd2 image:z.img

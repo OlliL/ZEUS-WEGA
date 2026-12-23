@@ -9,11 +9,11 @@ machine: time 436000000
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 
 == size
-# man: mkfs filsys size: an empty file system of size blocks, size/25 i-node blocks (+2); "isize = N", "m/n = 1 72"
+# man: mkfs filsys size: an empty file system of size blocks, size/25 i-node blocks (+2); "isize = N", "m/n = 9 72"
 -- case
 step: mkfs z.img 200
 expect: exit 0
-expect: output is 'isize = 80\nm/n = 1 72\n'
+expect: output is 'isize = 80\nm/n = 9 72\n'
 
 == size-small
 # src: fewer than 25 blocks: one i-node block
@@ -56,7 +56,7 @@ $
 -- case
 step: mkfs z.img p
 expect: exit 0
-expect: output contains 'm/n = 1 72'
+expect: output contains 'm/n = 9 72'
 
 == proto-boot
 # src: a boot program of the s.out format (N_MAGIC1, s_imsize bytes behind the header of 24) to block 0

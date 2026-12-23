@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctcon1.c\t1.4  03/23/83 11:15:00 - Zilog Inc";
+static char sccsid[] = "@[$]acctcon1.c\t1.4  05/29/84 13:00:40 - Zilog Inc";
 /*
  *	acctcon1 [-p] [-t] [-l file] [-o file] <wtmp-file >ctmp-file
  *	-p	print input only, no processing

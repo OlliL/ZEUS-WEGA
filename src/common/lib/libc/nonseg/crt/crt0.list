@@ -37,7 +37,7 @@ hd	COPR. 1981 ZILOG INC.	3.1	01/14/83 00:05:14	bin/hd
 kill	COPR. 1981 ZILOG INC.			bin/kill
 ld	COPR. 1981 ZILOG INC.	3.21	05/26/84 00:05:06	bin/ld
 ln	COPR. 1981 ZILOG INC.	3.2	07/26/83 00:05:04	bin/ln
-login	COPR. 1981 ZILOG INC.	3.2	07/26/83 00:05:04	bin/login
+login	COPR. 1981 ZILOG INC.	3.21	11/19/84 00:05:07	bin/login
 ls	COPR. 1981 ZILOG INC.	3.1	02/23/83 00:05:05	bin/ls
 mail	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	bin/mail
 make	COPR. 1981 ZILOG INC.	3.2	11/18/83 00:05:06	bin/make
@@ -100,7 +100,6 @@ init	COPR. 1981 ZILOG INC.	3.21	08/20/84 00:05:06	etc/init
 kdb	COPR. 1981 ZILOG INC.	3.2	08/31/83 00:05:32	etc/kdb
 labelit	COPR. 1981 ZILOG INC.	3.21	06/12/84 00:05:06	etc/labelit
 link	COPR. 1981 ZILOG INC.			etc/link
-login	COPR. 1981 ZILOG INC.	3.21	11/19/84 00:05:07	etc/login
 mkfs	COPR. 1981 ZILOG INC.	3.21	07/27/84 00:05:07	etc/mkfs
 mknod	COPR. 1981 ZILOG INC.	3.1	02/24/83 00:05:05	etc/mknod
 mount	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	etc/mount
@@ -116,7 +115,7 @@ upkeep	COPR. 1981 ZILOG INC.	3.2	11/22/83 00:05:06	etc/upkeep
 wall	COPR. 1981 ZILOG INC.			etc/wall
 LOAD	COPR. 1981 ZILOG INC.	3.2	11/18/83 00:05:06	usr/bin/LOAD
 SEND	COPR. 1981 ZILOG INC.			usr/bin/SEND
-acctcom	COPR. 1981 ZILOG INC.	3.1	01/24/83 00:05:06	usr/bin/acctcom
+acctcom	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	bin/acctcom
 admin	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/bin/admin
 awk	COPR. 1981 ZILOG INC.	3.1	03/11/83 00:05:05	usr/bin/awk
 apropos	COPR. 1981 ZILOG INC.	3.1	11/01/82 00:05:05	usr/bin/apropos	stamp1

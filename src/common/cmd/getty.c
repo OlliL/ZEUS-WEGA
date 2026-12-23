@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]getty.c\t2.5  01/03/84 08:13:27 - Zilog Inc";
+static char sccsid[] = "@[$]getty.c\t2.9  05/16/84 15:33:51 - Zilog Inc";
 
 /*
  * getty -- adapt to terminal speed on dialup, and call login
@@ -44,14 +44,14 @@ struct	tab {
 } itab[] = {
 	'0', 1,
 	0, OPOST,
-	B1200|CREAD|CS8|CSTOPB|HUPCL, ECHOK,
+	B300|CREAD|CS8|CSTOPB|HUPCL, ECHOK,
 	IGNPAR|ISTRIP|ICRNL|IXON, OPOST|ONLCR|TAB3,
 	B300|CREAD|CS8|CSTOPB|HUPCL, ISIG|ICANON|ECHO|ECHOE|ECHOK,
 	0,
 	"\n\r",
 	1, 2,
 	0, OPOST,
-	B300|CREAD|CS8|CSTOPB|HUPCL, ECHOK,
+	B1200|CREAD|CS8|CSTOPB|HUPCL, ECHOK,
 	IGNPAR|ISTRIP|ICRNL|IXON, OPOST|ONLCR|TAB3,
 	B1200|CREAD|CS8|CSTOPB|HUPCL, ISIG|ICANON|ECHO|ECHOE|ECHOK,
 	0,
@@ -124,6 +124,13 @@ struct	tab {
 	EXTA|CREAD|CS8|CSTOPB|HUPCL, ECHOK,
 	IGNPAR|ISTRIP|ICRNL|IXON, OPOST|ONLCR|TAB3,
 	EXTA|CREAD|CS8|CSTOPB|HUPCL, ISIG|ICANON|ECHO|ECHOE|ECHOK,
+	0,
+	"\n\r",
+	'8', '8',
+	0, OPOST,
+	B4800|CREAD|CS8|CSTOPB|HUPCL, ECHOK,
+	IGNPAR|ISTRIP|ICRNL|IXON, OPOST|ONLCR|TAB3,
+	B4800|CREAD|CS8|CSTOPB|HUPCL, ISIG|ICANON|ECHO|ECHOE|ECHOK,
 	0,
 	"\n\r"
 };
@@ -248,8 +255,8 @@ char **argv;
 		tmode.c_cc[VQUIT] = CQUIT;
 		tmode.c_cc[VERASE] = CERASE;
 		tmode.c_cc[VKILL] = CKILL;
-		tmode.c_cc[VMIN] = 1;
-		tmode.c_cc[VTIME] = 1;
+		tmode.c_cc[6] = 1;	/* not VMIN (issue #615) */
+		tmode.c_cc[VTIME] = 0;
 		ioctl(0, TCSETAF, &tmode);
 		ttype = gettype(line);
 		strcpy(buf, getcl(ttype));

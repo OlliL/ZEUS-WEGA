@@ -3,7 +3,7 @@
  * membership or password, the messages to stderr, done() starts the shell of the passwd entry with the name "-name".
  */
 
-static char sccsid[] = "@[$]newgrp.c\t2.1  09/22/83 11:07:33 - Zilog Inc";
+static char sccsid[] = "@[$]newgrp.c\t2.1  11/19/84 12:38:51 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>
@@ -64,12 +64,13 @@ char	**argv;
 	done(pwd->pw_shell);
 }
 
+
 done(s)
 char *s;
 {
 	register i;
 	register char *p, *q;
-	static char name[14] = "";
+	static char name[14];
 
 	q = &name[12];
 	signal(SIGINT, SIG_DFL);

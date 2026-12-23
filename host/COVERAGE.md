@@ -272,7 +272,6 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 |---|---|---|---|---|---|
 | `usr/bin/LOAD` | binary E707 | `src/common/cmd/comm.d` | exact | ccvm | libc-v21.a |
 | `usr/bin/SEND` | binary E707 | `src/common/cmd/comm.d` | exact | ccv0 | libc-v1.a |
-| `usr/bin/acctcom` | binary E707 | `src/common/cmd/acct` | exact | ccv1 | libc-v4.a |
 | `usr/bin/admin` | binary E707 | `src/common/cmd/sccs` | exact | ccv1 | comobj.a, libc-v4.a, libPW-v1.a |
 | `usr/bin/apropos` | binary E707 | `src/common/cmd/apropos.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/at` | binary E707 | `src/common/cmd/at.c` | exact | ccv0 | libc-v11.a |

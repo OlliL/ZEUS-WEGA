@@ -1,10 +1,10 @@
-static char sccsid[] = "@[$]setmnt.c\t2.2  03/03/83 18:55:22 - Zilog Inc";
+static char sccsid[] = "@[$]setmnt.c\t2.3  05/29/84 15:22:04 - Zilog Inc";
 
 #include <stdio.h>
 #include <sys/param.h>
 #include <sys/filsys.h>
 #include <mnttab.h>
-#define NMOUNT 40
+#define NMOUNT 64
 struct mnttab mtab[NMOUNT], *mp;
 main()
 {

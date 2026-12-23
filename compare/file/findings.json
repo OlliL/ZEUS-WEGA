@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccvm",
  "binary": "/bin/file",
  "functions": {
   "start": {
@@ -47,12 +47,15 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "System III type rewritten: s.out magic numbers (also byte swapped, Z8/Z80), preprocessor and csh tests, the PLZ part; no utime, fifo, cpio. The tables cpp, csh, z8, plzasm, seg, plzsys and z8name, z80name, nstrip: names guessed.",
+   "note": "System III type rewritten: s.out magic numbers (also byte swapped, Z8/Z80), preprocessor and csh tests, the PLZ part; no utime, fifo, cpio. The tables cpp, csh, z8, plzasm, seg, plzsys and z8name, z80name, nstrip: names guessed. the texts of ZEUS 3.21; ifile in front of buf.",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "s.out, csh, PLZ, the preprocessor; the buffer is read on"
     }
+   ],
+   "symptoms": [
+    "S-DATA-BSS"
    ]
   },
   "lookup": {

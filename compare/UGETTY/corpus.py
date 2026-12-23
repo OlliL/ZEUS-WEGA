@@ -1,6 +1,5 @@
 """Corpus of UGETTY (host/recon/corpusrun.py): the original /etc/UGETTY against the build (src/common/cmd/UGETTY: getty without its
-output; the byte-identical build is the linked getty patched by src/common/cmd/ugetty.sh, the shipped build getty.c compiled with
--DUGETTY), on the cases of the getty corpus (compare/getty/tests.txt, host/recon/casefile.py; the word getty of its steps
+output; getty.c of ZEUS 3.21 compiled with -DUGETTY; the original is the getty of WEGA 3.1 with its calls patched to nop), on the cases of the getty corpus (compare/getty/tests.txt, host/recon/casefile.py; the word getty of its steps
 is the program under test here): the output (UGETTY has
 none of its own, only /etc/login behind it prints), the exit status and the entries of /etc/utmp and /usr/adm/wtmp."""
 import os

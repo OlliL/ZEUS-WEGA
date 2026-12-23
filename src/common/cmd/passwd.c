@@ -4,7 +4,7 @@
  * having write permission on /etc
  */
 
-static char sccsid[] = "@[$]passwd.c\t2.1  02/04/83 13:54:55 - Zilog Inc";
+static char sccsid[] = "@[$]passwd.c\t2.1  11/13/84 13:28:41 - Zilog Inc";
 #include <stdio.h>
 #include <signal.h>
 #include <pwd.h>

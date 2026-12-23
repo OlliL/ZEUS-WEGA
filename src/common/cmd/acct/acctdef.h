@@ -33,7 +33,7 @@ typedef	unsigned short	uid_t;
 #define KCORE(clicks)	((double) clicks/2)
 #endif
 #ifndef KCORE
-/* WEGA (z8000): not in System III; clicks/16 as for the pdp11: the corpus of acctcms (kcore) */
-#define KCORE(clicks)	((double) clicks/16)
+/* z8000: not in System III; a click has 256 bytes (WEGA 3.1 had clicks/16 as for the pdp11) */
+#define KCORE(clicks)	((double) clicks/4)
 #endif
 #define SECSINDAY	86400L

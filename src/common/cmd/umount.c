@@ -1,9 +1,9 @@
-static char sccsid[] = "@[$]umount.c\t2.2  03/03/83 18:54:43 - Zilog Inc";
+static char sccsid[] = "@[$]umount.c\t2.3  05/29/84 15:19:42 - Zilog Inc";
 
 #include <stdio.h>
 #include <sys/types.h>
 #include <mnttab.h>
-#define NMOUNT 40
+#define NMOUNT 64
 #define EQ(a,b) (!strcmp(a,b))
 
 struct mnttab mtab[NMOUNT], *mp;

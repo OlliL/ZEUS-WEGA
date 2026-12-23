@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
- "compiler": "ccv0",
+ "compiler": "ccvm",
  "binary": "/usr/bin/ranlib",
  "functions": {
   "main": {
@@ -11,6 +11,11 @@
      "verdict": "wega",
      "reason": "s.out, long names, the name of the program in the messages, both byte orders"
     }
+   ],
+   "note": "switch(sym.sn_type & N_TYPE) as in V7; the globals in the order of V7.",
+   "symptoms": [
+    "S-DATA-BSS",
+    "S-EXPR-BIT"
    ]
   },
   "nextel": {
@@ -21,6 +26,10 @@
      "verdict": "wega",
      "reason": "s.out, long names, the name of the program in the messages, both byte orders"
     }
+   ],
+   "note": "if (archdr.ar_size & 1) without != 0: the copy of the pair.",
+   "symptoms": [
+    "S-EXPR-BIT"
    ]
   },
   "stash": {
@@ -34,16 +43,6 @@
    ]
   },
   "fixdate": {
-   "file": "ranlib.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "s.out, long names, the name of the program in the messages, both byte orders"
-    }
-   ]
-  },
-  "readsym": {
    "file": "ranlib.c",
    "status": "exact",
    "deviations": [

@@ -16,103 +16,58 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 CC = ccvw
-CCV0 = ccv0
-CCV1L = ccv1l
-CCV1J = ccv1j
+CCV1 = ccv1
+CCVM = ccvm
 AR = ar
 CFLAGS = -O
-OBJS1 = o1/pnpsplit2.o o1/copyn.o o1/devtolin.o o1/expand.o o1/lintodev.o o1/namtouid.o o1/tmless.o o1/tmsecs.o o1/uidtonam.o o1/substr.o o1/cat.o o1/regex.o o1/regcmp.o
 OBJS = pnpsplit.o copyn.o devtolin.o expand.o lintodev.o namtouid.o tmless.o tmsecs.o uidtonam.o substr.o cat.o regex.o regcmp.o
 
-all: a.a a1.a
+all: a.a
 
 a.a: $(OBJS)
 	rm -f a.a ; $(AR) r a.a $(OBJS)
 
 pnpsplit.o: pnpsplit.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) pnpsplit.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) pnpsplit.c
 
 copyn.o: copyn.c
-	$(CCV0) $(CFLAGS) -I.. -c $(INC) copyn.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) copyn.c
 
 devtolin.o: devtolin.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) devtolin.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) devtolin.c
 
 expand.o: expand.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) expand.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) expand.c
 
 lintodev.o: lintodev.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) lintodev.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) lintodev.c
 
 namtouid.o: namtouid.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) namtouid.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) namtouid.c
 
 tmless.o: tmless.c
-	$(CCV0) $(CFLAGS) -I.. -c $(INC) tmless.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) tmless.c
 
 tmsecs.o: tmsecs.c
-	$(CCV0) $(CFLAGS) -I.. -c $(INC) tmsecs.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) tmsecs.c
 
 uidtonam.o: uidtonam.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) uidtonam.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) uidtonam.c
 
 substr.o: substr.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) substr.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) substr.c
 
 cat.o: cat.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) cat.c
+	$(CCV1) $(CFLAGS) -I.. -c $(INC) cat.c
 
 regex.o: regex.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) regex.c
+	$(CCV1) $(CFLAGS) -I.. -c $(INC) regex.c
 
 regcmp.o: regcmp.c
-	$(CCV1J) $(CFLAGS) -I.. -c $(INC) regcmp.c
-
-a1.a: $(OBJS1)
-	rm -f a1.a ; $(AR) r a1.a $(OBJS1)
-
-o1/pnpsplit2.o: pnpsplit2.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../pnpsplit2.c
-
-o1/copyn.o: copyn.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../copyn.c
-
-o1/devtolin.o: devtolin.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../devtolin.c
-
-o1/expand.o: expand.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../expand.c
-
-o1/lintodev.o: lintodev.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../lintodev.c
-
-o1/namtouid.o: namtouid.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../namtouid.c
-
-o1/tmless.o: tmless.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../tmless.c
-
-o1/tmsecs.o: tmsecs.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../tmsecs.c
-
-o1/uidtonam.o: uidtonam.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../uidtonam.c
-
-o1/substr.o: substr.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../substr.c
-
-o1/cat.o: cat.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../cat.c
-
-o1/regex.o: regex.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../regex.c
-
-o1/regcmp.o: regcmp.c
-	cd o1 ; $(CCV1L) $(CFLAGS) -I../.. -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../regcmp.c
+	$(CCVM) $(CFLAGS) -I.. -c $(INC) regcmp.c
 
 clean:
-	rm -f a.a a1.a
+	rm -f a.a
 	rm -f cat.o copyn.o devtolin.o expand.o lintodev.o namtouid.o pnpsplit.o regcmp.o regex.o substr.o tmless.o tmsecs.o uidtonam.o
-	rm -f o1/cat.o o1/copyn.o o1/devtolin.o o1/expand.o o1/lintodev.o o1/namtouid.o o1/pnpsplit2.o o1/regcmp.o o1/regex.o o1/substr.o o1/tmless.o o1/tmsecs.o o1/uidtonam.o
 
 .PHONY: clean

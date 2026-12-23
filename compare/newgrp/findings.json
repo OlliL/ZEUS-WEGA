@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "compiler": "ccvz",
  "binary": "/bin/newgrp",
  "functions": {
   "start": {
@@ -58,6 +58,10 @@
      "verdict": "wega",
      "reason": "not in the base"
     }
+   ],
+   "note": "static char name[14] without a value: the bss of ccvz; WEGA 3.1 had it with = \"\" in the data.",
+   "symptoms": [
+    "S-DATA-BSS"
    ]
   }
  },

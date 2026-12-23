@@ -152,7 +152,7 @@ stdin: t.in
 step: ls -l /dev/console
 step: who
 expect: output contains 'Message of the day'
-expect: output contains '/usr/hans /bin/sh :/bin:/usr/bin:/z/bin hans P8 o'
+expect: output contains '/usr/hans /bin/sh :/bin:/usr/bin:/z/bin hans vz o'
 expect: output contains 'uid=50(hans) gid=7'
 
 == session-quiet
@@ -272,6 +272,8 @@ hans:abmizb72ph5go:50:7::/usr/hans:/bin/sh
 x
 -- L/etc/motd
 motd
+-- L/etc/.wh.utmp
+-- L/usr/adm/.wh.wtmp
 -- case
 machine: use session
 host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L

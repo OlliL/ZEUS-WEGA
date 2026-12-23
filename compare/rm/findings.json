@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, status; only those that differ from the base (increment 171).",
- "compiler": "ccv1",
+ "compiler": "ccvm",
  "binary": "/bin/rm",
  "functions": {
   "main": {
@@ -41,6 +41,10 @@
      "verdict": "wega",
      "reason": "not in the base"
     }
+   ],
+   "note": "cmd[22], name[16], the argument of the question for a directory (ZEUS 3.21; issues #65, #223).",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   }
  },
