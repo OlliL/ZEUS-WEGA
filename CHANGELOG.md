@@ -5,9 +5,9 @@ The entries stand by the place of their source: common, wega or zeus, there cmd 
 New Features: what a user can do now; Changed Behaviour: what is different from the release before; Known Limitations: what does not work.
 An entry with "(ZEUS only)" or "(WEGA only)" concerns the build for this system; the other build stays as WEGA 3.1 there.
 
-Checked against the history: every commit of `d618be3e..1929601c` (from the tag `v3.1-wega` on, branch `zeus321`; checked 2026-12-23: the commit texts,
+Checked against the history: every commit of `d618be3e..3840b242` (from the tag `v3.1-wega` on, branch `zeus321`; checked 2026-12-23: the commit texts,
 every changed source, the installed files against WEGA 3.1, the closed and fixed issues). What these commits add or fix stands below; the next check
-begins behind `1929601c`.
+begins behind `3840b242`.
 
 ## 3.21
 
