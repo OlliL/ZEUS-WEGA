@@ -242,6 +242,8 @@ step: ls /usr/preserve /tmp
 
 == ex
 # the editor: :preserve calls it, the copy comes back with ex -r
+# (the commands of ex -r come from a file through sh: `stdin:` is typed at the console here, and ZEUS 3.21 has no terminal P8 in its
+# termcap: ex reports that, skips its input as after every error, lseek(0, 0, 2), and then prints "At EOF" at the dead terminal for ever)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 hans::50:7::/usr/hans:/bin/sh
