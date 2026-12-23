@@ -1,6 +1,6 @@
 ! PLZ.IO.N.p: member PLZ.IO.N.o of /usr/lib/libp.a (PLZ/SYS, Zilog 02/03/82), written from the member: the PLZ
-  I/O package (OPEN CLOSE GETSEQ PUTSEQ SEEK TRUNC DELETE on the logical units of LuTable). The SCCS line as in WEGA
-  (Zilog, Inc. patched to 87wega3.2c.). Compiled by the plzsys and plzcg of the root (code generator 2.3). !
+  I/O package (OPEN CLOSE GETSEQ PUTSEQ SEEK TRUNC DELETE on the logical units of LuTable). The SCCS line as in
+  ZEUS 3.21. Compiled by the plzsys and plzcg of the root (code generator 2.3). !
 
 plzio MODULE
 
@@ -22,7 +22,7 @@ EXTERNAL
   unlink PROCEDURE (^BYTE) RETURNS (WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]PLZ.IO.N.p%T1.1 02/03/82 12:02:36 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]PLZ.IO.N.p%T1.1 02/03/82 12:02:36 - Zilog, Inc.%00'
   version ARRAY [* BYTE] := 'PLZ.IO.U 800918'
   fname ARRAY [69 BYTE]
   istemp ARRAY [20 BYTE]

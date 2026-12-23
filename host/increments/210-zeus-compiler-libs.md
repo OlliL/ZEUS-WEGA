@@ -160,12 +160,18 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    build since it has ZEUS's libc.
 4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
+   Done 2026-12-23: libm, libmp, libp, libcisam, libscreen, libtermlib (both forms, eleven archives): only the SCCS lines differed, and
+   in libcisam the copyright (WEGA wrote x over it). Open: libPW (14 of 43 members the same), libcurses (another version), libz8000
+   (libu8000 of WEGA), the new libacu, libdm.
    When libcurses is ZEUS's: `curses.h` of `src/zeus/head` to `src/common/head`, WEGA's of `src/wega/head` deleted (step 1; the
    comment of `src/wega/head/Makefile`).
 5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
    ZEUS); `src/wega` is always on the system's.
 
 ## Decisions
+
+- 2026-12-23 (owner): step 4: a new switch only in an existing compiler (in practice vz), after the source forms are exhausted; no new
+  compiler: such a library is put back and written down.
 
 ## Log
 

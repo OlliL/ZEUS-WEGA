@@ -245,8 +245,6 @@ fpp.u.code
 lib/.contents
 lib/as2d
 lib/asz2d
-lib/libm.a
-lib/slibm.a
 lost+found/.contents
 usr/.contents
 usr/acu/.contents
@@ -1062,13 +1060,8 @@ usr/lib/learn/tee
 usr/lib/lex/.contents
 usr/lib/libPW.a
 usr/lib/libacu.a
-usr/lib/libcisam.a
 usr/lib/libcurses.a
 usr/lib/libdm.a
-usr/lib/libmp.a
-usr/lib/libp.a
-usr/lib/libscreen.a
-usr/lib/libtermlib.a
 usr/lib/libu8000.a
 usr/lib/libz8000.a
 usr/lib/lint1
@@ -1117,12 +1110,8 @@ usr/lib/problems/seqno
 usr/lib/screen/.contents
 usr/lib/slibPW.a
 usr/lib/slibacu.a
-usr/lib/slibcisam.a
 usr/lib/slibcurses.a
 usr/lib/slibdm.a
-usr/lib/slibmp.a
-usr/lib/slibscreen.a
-usr/lib/slibtermlib.a
 usr/lib/slibu8000.a
 usr/lib/slibz8000.a
 usr/lib/spell
