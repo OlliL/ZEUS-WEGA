@@ -270,13 +270,15 @@ stamp '2 cmp of the ZEUS build with ZEUS 3.21'
 
 [ $BUILDONLY = 1 ] && finish
 
-# 3. the corpora; NAME LOG: one line per candidate ("NAME [wega]: 288 of 288 inputs identical", [host] likewise)
+# 3. the corpora; NAME LOG: one line per system and candidate ("NAME zeus [wega]: 288 of 288 inputs identical", [host] likewise; a [host]
+# whose cases are all not for a native program, or run on ZEUS, has 0 of 0 and gets no line)
 corpus() {
-	sed -n 's/^\(.*\) \[\([a-z]*\)\]: \([0-9]*\) of \([0-9]*\) inputs identical.*/\1 \2 \3 \4/p' $2 > $T/corpus_lines
+	sed -n 's/^\([^ ]*\) \([a-z]*\) \[\([a-z]*\)\]: \([0-9]*\) of \([0-9]*\) inputs identical.*/\1 \2 \3 \4 \5/p' $2 > $T/corpus_lines
 	if [ ! -s $T/corpus_lines ]; then result "corpus $1" fail "see $2"; return; fi
-	while read nm cand a b; do
-		if [ "$a" = "$b" ] && [ "$b" -gt 0 ]; then result "corpus $nm [$cand]" ok "$a of $b inputs identical"
-		else result "corpus $nm [$cand]" fail "see $2"; fi
+	while read nm sy cand a b; do
+		if [ "$cand" = host ] && [ "$b" -eq 0 ]; then continue; fi
+		if [ "$a" = "$b" ] && [ "$b" -gt 0 ]; then result "corpus $nm $sy [$cand]" ok "$a of $b inputs identical"
+		else result "corpus $nm $sy [$cand]" fail "see $2"; fi
 	done < $T/corpus_lines
 }
 # the shipped build (make shipped in src/common/cmd): every command built from the same sources by the shipped cc (scc) and the

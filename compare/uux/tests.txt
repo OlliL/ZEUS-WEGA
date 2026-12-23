@@ -2,6 +2,7 @@
 
 == none
 -- case
+machine: time 600000000
 step: uux
 
 == unknown-system

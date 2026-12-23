@@ -162,7 +162,7 @@
    "+step 0 uux: exit=0",
    "-f 400 219 532e4dad 1 /usr/lib/uucp/L.sys",
    "+f 604 211 276fdaf0 1 /usr/lib/uucp/L.sys",
-   "+f 666 90 d88ddcf8 1 /usr/spool/uucp/LOGFILE"
+   "+f 666 86 96f913b8 1 /usr/spool/uucp/LOGFILE"
   ],
   "why": "as ZEUS 3.21 but for the L.sys of WEGA, the system name and the time zone"
  },

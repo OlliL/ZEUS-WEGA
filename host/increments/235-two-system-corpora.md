@@ -75,7 +75,7 @@ Status: active (owner 2026-12-23), before the next programs of 230.
   ZEUS, 5873 taken over. WEGA: 224 of 323 corpora identical, 1296 of 13502 cases differ (556 of them codgen, scodgen, cparse, scparse), unmarked yet. Looked at one of each corpus. Intended: the texts
   "Wega", the modes 644 of /etc/mnttab and the logfile, the uucp of ZEUS, fsck checks the free counts (#285), the zone of uuxqt from the kernel. Of ZEUS 3.21 itself: admin -ax dies (#622).
   To look at before marking: lp_nf, text_nf (banner-from), man show, code eighth-bit, local, nroff and troff x-options, reset from-raw, su root-dash-longshell, ex filter, pwck, sh script-binary.
-- WEGA judged (2026-12-23): every difference of a case from WEGA 3.1 is in `compare/NAME/differs.wega.json` (90 files). Where the result is that of the original of ZEUS 3.21 the mark says only so
+- WEGA judged (2026-12-23): every difference of a case from WEGA 3.1 is in `compare/NAME/differs.wega.json` (89 files). Where the result is that of the original of ZEUS 3.21 the mark says only so
   ('as ZEUS 3.21') and is compared with the stored result of that original, so it does not go stale with a change of a source. The others (398) hold the difference and the reason; compared with the
   original of ZEUS with the name of the system and the time zone masked, only what comes from files of WEGA (passwd, mnttab, checklist, L.sys, whois, the news) was left. No new fault of our
   programs. `corpusrun.py --mark 'REASON'` writes marks for what is new.
@@ -83,3 +83,5 @@ Status: active (owner 2026-12-23), before the next programs of 230.
   runner starts a script of the tree so that the exec is refused. The cases of 20 programs expected the old behaviour and are corrected.
 - Files the cases only work on are the original's on both sides (INPUT_FILES) in adb, gld, LOAD, fc, fsc, news, nroff, troff too; the memory image `core` counts by its size.
 - Open: mandbmgr and whodo run on WEGA only, mkmachine.py cannot make the memory of the kernel of ZEUS.
+- The complete checkall of the night 2026-12-24 said FAILED: its judging line took "NAME SYSTEM" for one word (every corpus failed; corrected), and three cases held the time of the day or of the build
+  (newinstall yes-small, tar absolute, uux none; corrected). The corpora with marks run again on the next day without the store, to find such cases: the same results.

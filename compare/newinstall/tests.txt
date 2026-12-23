@@ -42,7 +42,7 @@ j
 -- case
 step: /etc/new.install
 stdin: a
-host: for f in tmp z; do python3 $WEGA_HOST/tools/wegafs.py info $f.img | grep "fsize\|fname" | tr '\n' ' '; done; ls -l tmp.img z.img | cut -c20-45
+host: for f in tmp z; do python3 $WEGA_HOST/tools/wegafs.py info $f.img | grep "fsize\|fname" | tr '\n' ' '; done; wc -c < tmp.img; wc -c < z.img
 expect: output contains '/etc/mkfs /dev/rtmp 300'
 expect: output contains '/etc/mkfs /dev/rz 500'
 expect: output contains 'NEW fsname = /tmp, NEW volname = 1 -- DEL if wrong!!'

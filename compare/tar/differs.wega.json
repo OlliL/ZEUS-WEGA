@@ -1,9 +1,0 @@
-{
- "absolute": {
-  "diff": [
-   "-f 644 2048 e17e614d 1 a.tar",
-   "+f 644 2048 f2cde05d 1 a.tar"
-  ],
-  "why": "the case archives /etc/group, that of ZEUS 3.21"
- }
-}
