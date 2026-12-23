@@ -294,8 +294,10 @@ shiptree() {	# shiptree SYSTEM ORIGINAL-ROOT: log ship.SYSTEM.log, result line i
 	PATH=$T/bin:$PATH && export PATH && cd $N/WEGA/src &&
 	(cd common/lib && make shipinstall PREFIX=$N.layer VDEF=-D$F MAKEARGS="$J") &&
 	Z8K_OVERLAY=$N.layer make shipinstall VARIANT=$v VDEF=-D$F PREFIX=$N.inst MAKEARGS="$J" &&
-	rm -rf $N.root && cp -a $2/. $N.root && chmod -R u+rw $N.root && cp -a $N.inst/. $N.root && python3 $T/WEGA/host/tools/keepmodes.py $2 $N.root &&
-	python3 $T/WEGA/host/tools/keepmodes.py $ZEUS_ROOT $N.root	# WEGA too has the modes of ZEUS (owner 2026-12-23)
+	rm -rf $N.root && mkdir -p $N.root && (cd $2 && tar cf - --exclude='./dev/*' .) | (cd $N.root && tar xf -) &&	# (the devices: only root can make them, the emulator has its own)
+	chmod -R u+rw $N.root && cp -a $N.inst/. $N.root &&
+	python3 $N/WEGA/host/tools/keepmodes.py $2 $N.root &&
+	python3 $N/WEGA/host/tools/keepmodes.py $ZEUS_ROOT $N.root	# WEGA too has the modes of ZEUS (owner 2026-12-23)
 	) > $N.log 2>&1 && echo ok > $N.res || echo fail > $N.res
 }
 rm -f $T/ship.*.res
@@ -306,6 +308,10 @@ for v in zeus wega; do
 	else result "shipped tree $v" fail "see $T/ship.$v.log"
 	fi
 done
+if [ "`cat $T/ship.zeus.res $T/ship.wega.res | tr -d '\n'`" != okok ]; then
+	result corpora fail 'not run: without the trees of both systems they would compare the original with itself'
+	finish
+fi
 SHIP_ZEUS=$T/ship.zeus.root; SHIP_WEGA=$T/ship.wega.root; export SHIP_ZEUS SHIP_WEGA
 rm -rf $T/shipped; ln -s ship.wega $T/shipped	# the host programs, the runner
 stamp '3 shipped trees (zeus, wega)'
