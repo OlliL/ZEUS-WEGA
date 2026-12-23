@@ -48,3 +48,8 @@ Status: active (owner 2026-12-23), before the next programs of 230.
   host/OPEN_ZEUS, which run on WEGA only (whodo: mkmachine.py cannot make the process table of the kernel of ZEUS yet).
 - Open: the first run of all corpora, then every difference of WEGA looked at and marked or repaired; one gopt case (level 5, scc: awk/b.c, cpp.c)
   was unstable once in the checkall of 2026-12-23 and in none of 24 repetitions: the runner now logs TIMEOUT with the state of the processes.
+- To do together after the full run (each makes the store of the corpora cold): z8k-emu: the system calls 64 and 67 (as the kernel, `sys4.c`);
+  `wegafs.py` `free_data`: the blocks of the second level of a double indirect block are not freed when a file of more than 138 blocks is replaced
+  (fsck: "1 BLK(S) MISSING", 2026-12-23).
+- The changelog lacks the faults that were fixed under `-DSHIPPED` before the tag `v3.1-wega` (3.1 was delivered byte-identical, so 3.21 is the first with them):
+  45 open issues with the label `fixed-in-shipped`. Each: is the fix still in the source, then its line and the issue closed.
