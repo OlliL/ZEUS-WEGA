@@ -9,14 +9,11 @@
 bin/.contents
 bin/acctcom
 bin/adb
-bin/chkin
 bin/csh
 bin/ed
 bin/edit
 bin/ex
 bin/last
-bin/more
-bin/page
 bin/ps
 bin/pstat
 bin/rsh

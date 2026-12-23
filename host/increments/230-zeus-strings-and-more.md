@@ -52,4 +52,5 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   Then flow (ccvm) and cu (ccvz: cu.c 3.8 of 06/08/84). Issue #398 commented (fixed in part).
   Then remote, getfile, putfile, local: the sources of ZEUS's own /usr/src. local 1.5 of WEGA 3.1 (ccvz, libc-v14.a) is replaced by 1.3;
   libc-v14.a has no user any more (270: may go). Issues #3, #355 closed.
+  Then chkin and more (page): ccvm; the regex.c of more by ccv1m (acctcom's regex.o is not of it: frames of v1, strings of vm).
   Not yet: the other programs of several files.

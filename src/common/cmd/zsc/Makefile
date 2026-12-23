@@ -1,6 +1,6 @@
 # zsc: the commands of ZSC, the Zilog Source Control (WEGA renamed it qcv, "Quellcodeverwaltung", by editing the binaries;
 # qcv(5)): chkwhat (byte-identical with /bin/chkwhat: ccv1, libc-v4.a), chkout (byte-identical with /bin/chkout: ccv0,
-# libc-v1.a), chkin (byte-identical with /bin/chkin: cc, libc-v12.a); common.c is in both (chkout: -DCHKOUT).
+# libc-v1.a), chkin (byte-identical with /bin/chkin: ccvm, the libc of the system); common.c is in both (chkout: -DCHKOUT).
 # No common base with SCCS (src/cmd/sccs).
 #
 #   make              build
@@ -18,6 +18,7 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = ccvw
+CCVM = ccvm
 CCV0 = ccv0
 CCV1 = ccv1
 CAS = casvw
@@ -27,7 +28,7 @@ PREFIX = /
 STRIP = strip
 LIBC_V1 = ../../../../old/lib/libc-v1.a
 LIBC_V4 = ../../../../old/lib/libc-v4.a
-LIBC_V12 = ../../../../old/lib/libc-v12.a
+LIBC_SYS = ../../lib/libc/build/nonseg/libc.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -62,8 +63,8 @@ chkout.o: chkout.c chkout.h
 chkout-com.o: common.c chkout.h
 	cp common.c chkout-com.c ; $(CCV0) $(CFLAGS) -DCHKOUT -c $(INC) chkout-com.c ; rm -f chkout-com.c
 
-chkin: crt0-chkin.o chkin.o chkin-com.o $(LIBC_V12)
-	$(LD) -e start -o $@ crt0-chkin.o chkin.o chkin-com.o $(LIBC_V12)
+chkin: crt0-chkin.o chkin.o chkin-com.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-chkin.o chkin.o chkin-com.o $(LIBC_SYS)
 
 crt0-chkin.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh chkin > $@
@@ -72,10 +73,10 @@ crt0-chkin.o: crt0-chkin.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-chkin.s; fi
 
 chkin.o: chkin.c chkout.h
-	$(CC) -O $(SHIP) -c $(INC) chkin.c
+	$(CCVM) -O $(SHIP) -c $(INC) chkin.c
 
 chkin-com.o: common.c chkout.h
-	cp common.c chkin-com.c ; $(CC) -O $(SHIP) -c $(INC) chkin-com.c ; rm -f chkin-com.c
+	cp common.c chkin-com.c ; $(CCVM) -O $(SHIP) -c $(INC) chkin-com.c ; rm -f chkin-com.c
 
 install: chkwhat chkout chkin
 	sh ../../../mkdirs.sh $(PREFIX)/bin

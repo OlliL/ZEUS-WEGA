@@ -1,17 +1,18 @@
 /* common.c: reading a chkfile and making a version from it (WEGA qcv(5), no System III source; reconstructed from
    /bin/chkout and /bin/chkin, the names are guessed). chkout has the copy of 07/82 (-DCHKOUT, ccv0), chkin that of
-   09/83 (cc); the source is the same. */
+   05/84 (ccvm); the source is the same. */
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <time.h>
+#include <pwd.h>		/* not used: its entries in the symbol table give the frame of keyword (ccvm) */
 #include "chkout.h"
 
 #ifdef CHKOUT
 static char sccsid[] = "@[$]common.c\t1.3  07/23/82 18:25:26 - Zilog Inc";	/* the copy in chkout */
 #else
-static char sccsid[] = "@[$]common.c\t1.3  09/12/83 22:05:56 - Zilog Inc";	/* the copy in chkin */
+static char sccsid[] = "@[$]common.c\t1.3  05/28/84 21:13:44 - Zilog Inc";	/* the copy in chkin */
 #endif
 
 char *malloc();

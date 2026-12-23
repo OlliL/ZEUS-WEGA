@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "compiler": "ccvm",
  "binary": "/bin/chkin",
  "functions": {
   "start": {
@@ -324,10 +324,13 @@
    "callers": [
     "0x0926"
    ],
-   "note": "`for (p = line; *p; )`: a keyword adds 3 and goes on with `continue`, the others share the print of %c or (an unknown letter) only the p++ by `goto next`; `for (...; p++)` with p += 2 differs (2026-12-16, until then a loop of three gotos)."
+   "note": "`for (p = line; *p; )`: a keyword adds 3 and goes on with `continue`, the others share the print of %c or (an unknown letter) only the p++ by `goto next`; `for (...; p++)` with p += 2 differs (2026-12-16, until then a loop of three gotos). The frame needs ten or more entries in the symbol table behind the headers (<pwd.h>, not used).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   }
  },
- "note": "a WEGA program (qcv(5)) without a System III source, written from the disassembly (chkin.c; common.c and chkout.h with chkout); byte-identical with the shipped cc and libc-v12.a (the shipped libc.a with printf and doprnt 0_4).",
+ "note": "a program of Zilog (qcv(5)) without a System III source, written from the disassembly (chkin.c; common.c and chkout.h with chkout); byte-identical with ccvm and the libc of the system.",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 999,

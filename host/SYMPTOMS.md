@@ -38,6 +38,8 @@ Remedy:
   1. The version whose time the date of the program lies in (`OLDCC_DATES.md`), then its neighbours; measure all of them.
   2. The stdio.h of the time (`old/head/oldv7`: `char *_ptr`, the V7 getc/putc).
   3. A program of the shipped compiler with an old libc: the libc first (S-LIB-MEMBER).
+  4. One program can hold objects of two compilers: more of 05/84 has more.o of ccvm and regex.o of ccv1m. Measure each source with every version on its own (a loop over
+     the drivers with the other object fixed), also when the SCCS dates are of one day.
   Also: segmented (yacc 06/83): sccv1 gives the packed strings and the code length; the getc/putc functions (setup,
   gettok, cpyact, cpycode, cpyunion, skipcom) became equal only with the old stdio.h (`-I old/head/oldv7`). Under the
   emulator an absolute host path in -I is not seen (only ROOT and the working directory): copy the header directory
@@ -142,19 +144,21 @@ Remedy:
      front of that function (one unused name there took the word), a local moved into the block that uses it (cpio gethdr), a
      register variable in front of the ints when the offsets show the free word at the bottom (prs read_mod). When a
      search changes the source by a pattern, anchor it at the definition: `name(arg)` also matches a call in front of it.
-Examples (104, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
-  filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkout putline, codgen allo, cparse defid,
-  cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse
-  lookup, cpio gethdr, cpio missdir, csh echo, date main, datem date, datem tim, df printit, expr advance, flow mktrace,
-  flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt
-  pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt
-  indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld
-  middle, libPW _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm
-  symscan, passwd main, plz suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid, scparse
-  argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse
-  lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld table16_entry, sld index16, sld
-  slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois
-  newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+  13. Two functions want different numbers of entries: a second header (or externs) between them, in front of the later one (more ttyin: <sys/times.h> on top, <math.h> in front of readch).
+Examples (107, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
+  filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkin keyword, chkout putline, codgen allo,
+  cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse
+  tyreduce, cparse lookup, cpio gethdr, cpio missdir, csh echo, date main, datem date, datem tim, df printit, expr
+  advance, flow mktrace, flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt
+  rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt
+  confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld
+  main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt,
+  libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz suffix, popt findcopy, prs read_mod, ps
+  access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse
+  clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut
+  broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main,
+  ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname, whois find,
+  whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,

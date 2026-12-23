@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]more.c	1.13 03/31/83 09:37:26 - Zilog Inc";
+static char sccsid[] = "@[$]more.c	1.15 05/28/84 10:20:23 - Zilog Inc";
 /*
 ** more.c - General purpose tty output filter and file perusal program
 **
@@ -26,6 +26,7 @@ static char sccsid[] = "@[$]more.c	1.13 03/31/83 09:37:26 - Zilog Inc";
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <local/uparm.h>
+#include <sys/times.h>	/* not used, as math.h below: the entries of both in the symbol table give the frames (ccvm) */
 
 /* Help file will eventually go in libpath(more.help) on all systems */
 
@@ -153,6 +154,8 @@ char *argv[];
 		    stop_opt = 0;
 		else if (*s == 'f')
 		    fold_opt = 0;
+		else
+		    usage(argv[0]);
 	}
 	else if (ch == '+') {
 	    s = *fnames;
@@ -177,12 +180,8 @@ char *argv[];
     left = dlines;
     if (nfiles > 1)
 	prnames++;
-    if (!no_intty && nfiles == 0) {
-	fputs("Usage: ",stderr);
-	fputs(argv[0],stderr);
-	fputs(" [-dfln] [+linenum | +/pattern] name1 name2 ...\n",stderr);
-	exit(1);
-    }
+    if (!no_intty && nfiles == 0)
+	usage(argv[0]);
     else
 	f = stdin;
     if (!no_tty) {
@@ -446,7 +445,7 @@ reopen()
 
     if (fcntl(fileno(stderr), F_GETFL, 0) != O_RDWR) {
 	tty = ttyname(fileno(stderr));
-	if (freopen(tty, "r+", stderr) != stderr) {
+	if (tty && freopen(tty, "r+", stderr) != stderr) {
 	    pr("Can't reopen stderr for reading\n");
 	    exit(5);
 	}
@@ -1289,6 +1288,8 @@ initterm ()
     }
 }
 
+#include <math.h>
+
 char
 readch ()
 {
@@ -1535,3 +1536,13 @@ onsusp ()
 	    longjmp (restore);
 }
 #endif
+
+usage (name)
+char *name;
+{
+	fputs("Usage: ",stderr);
+	fputs(name,stderr);
+	fputs(" [-dfln] [+linenum | +/pattern] name1 name2 ...\n",stderr);
+	reset_tty ();
+	exit(1);
+}

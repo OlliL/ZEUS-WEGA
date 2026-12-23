@@ -2,21 +2,19 @@
 # more a). Where an expectation comes from: src = src/common/cmd/more/more.c (function).
 
 == noreopen
-# src reopen: the standard error is not open for reading and writing and has no terminal (ttyname): the message on the
-# standard output, exit 5, before the file is looked at
+# src reopen: the standard error is not open for reading and writing and has no terminal (ttyname): it stays as it is
+# (1.15; 1.13 of WEGA 3.1: the message "Can't reopen stderr for reading", exit 5)
 -- a
 line one
 -- case
-expect: exit 5
-expect: output is 'Can'"'"'t reopen stderr for reading\n'
+expect: exit 0
 
 == noreopen-stdin
 # src reopen: the same without a file
 -- case
 step: more
 stdin: a
-expect: exit 5
-expect: output is 'Can'"'"'t reopen stderr for reading\n'
+expect: exit 0
 -- a
 x
 
@@ -322,7 +320,7 @@ step: more a
 stdin: k0
 step: page a
 stdin: k1
-expect: output contains 'Zeigt diese Kommandobeschreibung an'
+expect: output contains 'Display this message'
 
 == no-help
 # the help file is not there
@@ -506,6 +504,17 @@ env: TERM=x
 host: i=1; while [ $i -le 100 ]; do echo "line $i"; i=`expr $i + 1`; done > a; sed 's/line/text/' a > b; sed -n '1,9s/line/last/p' a > c
 step: more
 stdin: k0
+expect: output contains '[-dfln] [+linenum | +/pattern] name1 name2 ...'
+expect: exit 1
+
+== bad-option
+# src usage (1.15): an unknown option
+-- case
+machine: use screen
+env: TERMCAP=x|test:li#8:co#40:am:ce=<E>:cl=<C>:so=<S>:se=<s>:
+env: TERM=x
+host: echo line > a
+step: more -x a
 expect: output contains '[-dfln] [+linenum | +/pattern] name1 name2 ...'
 expect: exit 1
 
