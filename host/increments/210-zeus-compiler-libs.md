@@ -163,8 +163,8 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    Done 2026-12-23: libm, libmp, libp, libcisam, libscreen, libtermlib (both forms, eleven archives): only the SCCS lines differed, and
    in libcisam the copyright (WEGA wrote x over it). libPW: byte-identical by ccvl, sccvl (05/26/84); that of WEGA 3.1 is
    old/lib/libPW-v2.a (get, what, logname). libcurses, slibcurses: byte-identical by ccvl, sccvl (newwin.c: ccvz, sccvz), `curses.h` common. libacu, slibacu with
-   /usr/acu (acucap, acutype): written from the binary, byte-identical by ccvl, sccvl. Open: libz8000
-   (libu8000 of WEGA), the new libdm.
+   /usr/acu (acucap, acutype): written from the binary, byte-identical by ccvl, sccvl. libz8000,
+   slibz8000: byte-identical by ccvw, sccvw without -O; the libu8000 of WEGA 3.1 is old/lib/libu8000-v1.a (adb). Open: the new libdm.
 5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
    ZEUS); `src/wega` is always on the system's.
 

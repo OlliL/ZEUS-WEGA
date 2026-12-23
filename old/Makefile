@@ -1,6 +1,6 @@
 # old: the old tool chain of WEGA 3.1 (increment 178): the compilers of their time (cc/ with all OLD_ switches: the drivers
 # ccvN, sccvN and their passes), the old cas (cas/, -DOLD_CAS) and the old sld (sld/, sldo), the libraries of the old programs
-# (lib/: libc-vN.a, slibc-vN.a, libtermlib-v1.a, libcurses-v1.a, libscreen-v1.a, libPW-v1.a; lib/libc: the libc of WEGA 3.1,
+# (lib/: libc-vN.a, slibc-vN.a, libtermlib-v1.a, libcurses-v1.a, libscreen-v1.a, libPW-v1.a, libPW-v2.a, libu8000-v1.a; lib/libc: the libc of WEGA 3.1,
 # libc-v21.a and slibc-v14.a, the base of the others) and the headers of their time (head/oldv7, oldcptr, oldnfile40, wega31: the stdio.h
 # of WEGA 3.1, _NFILE 20, where the bytes need it; the other headers come from ../src, increment 210). It goes after v3.21. Called by ../src/Makefile:
 #
@@ -70,6 +70,7 @@ librest::
 	cd lib/oldcurses ; $(MAKE)
 	cd lib/oldscreen ; $(MAKE)
 	cd lib/oldlibPW ; $(MAKE)
+	cd lib/oldlibu8000 ; $(MAKE)
 
 stage2:
 	cd cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
@@ -95,6 +96,7 @@ clean::
 	cd lib/libc ; $(MAKE) clean
 	cd ld ; $(MAKE) clean
 	cd lib/oldlibPW ; $(MAKE) clean
+	cd lib/oldlibu8000 ; $(MAKE) clean
 	cd lib/oldlibc ; $(MAKE) clean
 	cd lib/oldtermlib ; $(MAKE) clean
 	cd lib/oldcurses ; $(MAKE) clean

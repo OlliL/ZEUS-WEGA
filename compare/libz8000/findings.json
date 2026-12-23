@@ -1,0 +1,12 @@
+{
+ "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libz8000.a (ccvw) and slibz8000.a (sccvw), without -O.",
+ "compiler": "vw (ccvw, sccvw) without -O, disasm.c 1.5 05/20/84 by Library.SC (ZEUS 3.21)",
+ "binary": "/usr/lib/libz8000.a, /usr/lib/slibz8000.a",
+ "members": {
+  "disasm.o": {
+   "file": "disasm.c",
+   "status": "exact",
+   "note": "written from the object; disinit, disasm and 30 static functions; the data area in the object's order. The name table of the system calls has 257 entries (WEGA 3.1: 64)."
+  }
+ }
+}

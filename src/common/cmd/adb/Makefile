@@ -1,6 +1,6 @@
 # adb: /bin/adb of WEGA, the adb of Zilog's ZEUS 3.2 (no source known): written from the binary on the base of Plexus'
 # cmd/adb/z8000 (the System III adb for the Z8000). Segmented and nonsegmented s.out files, the user block of a segmented
-# kernel (suser.h), crash dumps and /dev/mem with -k (kva.c and kpa.c of ps), the disassembler disasm(3) of libu8000.
+# kernel (suser.h), crash dumps and /dev/mem with -k (kva.c and kpa.c of ps), the disassembler disasm(3) of libu8000 (WEGA 3.1; ZEUS 3.21: libz8000).
 # The shipped cc -O, separate I and D (-i); the objects in alphabetical order, fpcvt.s last; libu8000 and kva.o, kpa.o
 # behind them.
 #
@@ -26,7 +26,7 @@ PREFIX = /
 STRIP = strip
 # the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
 LIBC = ../../../../old/lib/libc-v21.a
-LIBU = ../../lib/libu8000/build/nonseg/libu8000.a
+LIBU = ../../../../old/lib/libu8000-v1.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -72,5 +72,5 @@ clean:
 .PHONY: all install clean
 
 
-# the libraries are not made here (the shipped build: /lib/libc.a, /usr/lib/libu8000.a)
-/lib/libc.a /usr/lib/libu8000.a:
+# the libraries are not made here (the shipped build: /lib/libc.a, /usr/lib/libz8000.a)
+/lib/libc.a /usr/lib/libz8000.a:

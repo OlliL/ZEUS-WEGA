@@ -105,7 +105,7 @@ the doscopy programs, the standalone programs, `/usr/lib/libcurses.a` and `slibc
   xalloc (`(char *)((long)np + usize)`, `(char *)Lastbrk`), regcmp (`sp = (char *)*adx++` through a `long *`), regex.
 - Byte-identical: `/bin/size`, `/usr/bin/strip`, `/bin/mv` (also cp, ln), `/bin/rm`, `/lib/libm.a`, `/lib/slibm.a` (Library.SC 01/83),
   the libPW of WEGA 3.1 (Library.SC 07/22/83; `libPW-v2.a`, the segmented one no longer built), `/usr/lib/libscreen.a`, `slibscreen.a` (01/30/83),
-  `/usr/lib/libu8000.a`, `slibu8000.a` (01/29/83, without -O).
+  the libu8000 of WEGA 3.1 (01/29/83, without -O; `libu8000-v1.a`, the segmented one no longer built).
 - Test bench (System III sources of 26 programs from 01/83 .. 07/83): 89 of 121 functions equal, the shipped cc 27.
 - Folding (cparse, all compilers): a cast of an integer constant to a pointer (PCONV) is folded only in optim, not in
   buildtree; a unary minus or an operator above it then stays: `-(long)(char *)sizeof(x)` gives codgen the minus of a

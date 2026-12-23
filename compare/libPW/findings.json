@@ -60,10 +60,7 @@
   "regex.o": {
    "file": "regex.c",
    "status": "exact",
-   "note": "WEGA form: regex() copies the register arguments into regs[NREGS] (4, seg 1) and calls _zregex(addrc, addrl, regs, &args); in _zregex a register declaration stands between in and cur (frame slot order). The third argument of __cclass is cast to char at the three compares ((char)(ep[-1]==(CCL|RNGE)), (char)(ep[-1]==(CCL|PLUS))): an odd form that fits (extsb in the original). PINT for the stack pointers and the returns; seg __advance has long i behind gflg. ZEUS 3.21: unused locals (spare, spare2; seg also in __advance and __cclass) give the frames; an odd form: 0 to 419 entries in front, 57 header sets, about 90 sets of names and the order of the declarations do not change the frame of _zregex (2026-12-23).",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ]
+   "note": "WEGA form: regex() copies the register arguments into regs[NREGS] (4, seg 1) and calls _zregex(addrc, addrl, regs, &args); in _zregex a register declaration stands between in and cur (frame slot order). The third argument of __cclass is cast to char at the three compares ((char)(ep[-1]==(CCL|RNGE)), (char)(ep[-1]==(CCL|PLUS))): an odd form that fits (extsb in the original). PINT for the stack pointers and the returns; seg __advance has long i behind gflg. ZEUS 3.21: unused locals (spare, spare2; seg also in __advance and __cclass) give the frames; an odd form: 0 to 419 entries in front, 57 header sets, about 90 sets of names and the order of the declarations do not change the frame of _zregex (2026-12-23)."
   },
   "rename.o": {
    "file": "rename.c",
@@ -152,10 +149,7 @@
   "cat.o": {
    "file": "cat.c",
    "status": "exact",
-   "note": "cat() copies the register arguments into locals (nonseg char *regs[5]; seg char *r0, *r1, in this order) and calls _cat(dest, regs, &args), which takes the registers first and then the stack. The frame words of _cat are those of OLD_D1S: they need about 24 symbol entries in front of the function; sys/types.h with sys/stat.h (a guess: several other pairs of headers give the same bytes).",
-   "symptoms": [
-    "S-FRAME-SIZE"
-   ]
+   "note": "cat() copies the register arguments into locals (nonseg char *regs[5]; seg char *r0, *r1, in this order) and calls _cat(dest, regs, &args), which takes the registers first and then the stack. The frame words of _cat are those of OLD_D1S: they need about 24 symbol entries in front of the function; sys/types.h with sys/stat.h (a guess: several other pairs of headers give the same bytes)."
   },
   "dname.o": {
    "file": "dname.c",
@@ -307,6 +301,10 @@
      "verdict": "wega",
      "reason": "not in the base"
     }
+   ],
+   "note": "WEGA form: regex() copies the register arguments into regs[NREGS] (4, seg 1) and calls _zregex(addrc, addrl, regs, &args); in _zregex a register declaration stands between in and cur (frame slot order). The third argument of __cclass is cast to char at the three compares ((char)(ep[-1]==(CCL|RNGE)), (char)(ep[-1]==(CCL|PLUS))): an odd form that fits (extsb in the original). PINT for the stack pointers and the returns; seg __advance has long i behind gflg. ZEUS 3.21: unused locals (spare, spare2; seg also in __advance and __cclass) give the frames; an odd form: 0 to 419 entries in front, 57 header sets, about 90 sets of names and the order of the declarations do not change the frame of _zregex (2026-12-23).",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "setsig": {
@@ -387,6 +385,14 @@
      "verdict": "wega",
      "reason": "PINT, the pointer for both builds (SEG)"
     }
+   ]
+  },
+  "_cat": {
+   "file": "cat.c",
+   "status": "exact",
+   "note": "cat() copies the register arguments into locals (nonseg char *regs[5]; seg char *r0, *r1, in this order) and calls _cat(dest, regs, &args), which takes the registers first and then the stack. The frame words of _cat are those of OLD_D1S: they need about 24 symbol entries in front of the function; sys/types.h with sys/stat.h (a guess: several other pairs of headers give the same bytes).",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   }
  }

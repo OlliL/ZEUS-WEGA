@@ -1,10 +1,10 @@
-# libu8000 against its source
+# libz8000 against its source
 
-No source is known (System III, BSD, the web, the local backups). `disasm.c` is written from the member `disasm.o` of
-`/usr/lib/libu8000.a` and `slibu8000.a` (Library.SC: disasm.c 1.2, 01/29/83, "87wega3.2"; the two differ only in the time
-of the check-out). The interface is `/usr/include/disasm.h` and disasm(3). The same disassembler is in `/bin/adb` and
-`/bin/cas` (the opcode and system call names). Measured 2026-11-18: both members byte-identical from the one source with
-ccv1 and sccv1 without -O.
+No source is known (System III, BSD, the web, the local backups). `disasm.c` is written from the member `disasm.o`, first that of
+`/usr/lib/libu8000.a` and `slibu8000.a` of WEGA 3.1 (disasm.c 1.2, 01/29/83; ccv1, sccv1 without -O; `old/lib/oldlibu8000`), since 2026-12-23
+that of `/usr/lib/libz8000.a` and `slibz8000.a` of ZEUS 3.21 (disasm.c 1.5, 05/20/84): the same code, by ccvw and sccvw without -O, and
+257 names of system calls (from 66 on "unused") for 64. The interface is `/usr/include/disasm.h` and disasm(3). The same disassembler is
+in `/bin/adb` and `/bin/cas` (the opcode and system call names). Both members byte-identical from the one source.
 
 What the object fixes:
 - The data area in the order of the object: the static variables (no bss: v1 puts them into data), the format strings and

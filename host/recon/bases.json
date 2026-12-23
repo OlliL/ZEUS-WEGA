@@ -3645,7 +3645,7 @@
  "src/common/lib/libtermlib/tputs.c": {
   "base": "4BSD usr/src/lib/libtermlib/tputs.c"
  },
- "src/common/lib/libu8000/disasm.c": {
+ "src/common/lib/libz8000/disasm.c": {
   "base": null
  },
  "src/common/lib/liby/main.c": {
