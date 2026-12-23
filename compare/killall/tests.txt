@@ -74,7 +74,7 @@ expect: exit 0
 expect: output contains 'no-log'
 
 == user
-# src: /etc/killall has the mode 744: a user may run it (nice -20 is for the super-user)
+# /etc/killall has the mode 744, in ZEUS 704: a user can read it, not start it
 -- case
 machine: user 100 10
 machine: proc 130 ppid=1 uid=3 tty=tty3 state=S cmd=-csh
@@ -82,7 +82,7 @@ machine: proc 1 ppid=0 uid=0 state=R cmd=INIT
 machine: proc 20 ppid=1 uid=0 state=S cmd=cron
 step: /etc/killall
 host: test -e $Z8K_KILLLOG && echo logged || echo no-log
-expect: exit 0
+expect: exit 1
 
 == second-group
 # src: the second group is found by fgrep on the names /etc/cron, /etc/update and /etc/dqueuer in the lines of ps -ef (the arguments of

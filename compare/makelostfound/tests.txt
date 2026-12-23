@@ -50,4 +50,4 @@ machine: user 100 10
 host: mkdir fs
 step: /etc/makelost+found fs
 expect: exit 1
-expect: output is '-- stderr\n/etc/makelost+found: Permission denied\n'
+expect: output is '-- stderr\n/etc/makelost+found: /etc/makelost+found: cannot execute\n'

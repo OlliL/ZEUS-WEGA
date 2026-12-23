@@ -121,4 +121,4 @@ expect: output contains 'man/man0/INTRO.0'
 machine: user 100 10
 step: /etc/new.install
 expect: exit 1
-expect: output is '-- stderr\n/etc/new.install: Permission denied\n'
+expect: output is '-- stderr\n/etc/new.install: /etc/new.install: cannot execute\n'

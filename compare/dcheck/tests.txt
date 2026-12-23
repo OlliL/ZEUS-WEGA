@@ -204,7 +204,7 @@ expect: output contains 'Only doing 40000 files'
 # /etc/dcheck is set-user-id root (mode 4750): another user reads a file system without read permission too
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000; chmod 200 z.img
-machine: user 100 10
+machine: user 100 0
 step: dcheck z.img
 host: chmod 644 z.img
 expect: exit 0

@@ -639,6 +639,7 @@ machine: user 4 1
 machine: pids
 machine: time 600000000
 host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+host: mkdir -p "$Z8K_OVERLAY/etc" && cp "$WEGA_ROOT/etc/dqueuer" "$Z8K_OVERLAY/etc/dqueuer" && chmod 4755 "$Z8K_OVERLAY/etc/dqueuer" && stat -c '%d %i 0 0' "$Z8K_OVERLAY/etc/dqueuer" >> "$Z8K_MACHINE/owners"	# (4704: a user may not start it)
 step: /bin/cc -o be be.c
 step: cp be /usr/lib/be
 host: rm -f be be.o

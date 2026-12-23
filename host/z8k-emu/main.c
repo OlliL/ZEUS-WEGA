@@ -80,7 +80,8 @@ int main(int argc, char **argv)
 		       ov && *ov && stat(od, &ost) == 0 && S_ISDIR(ost.st_mode) ? od : *guesttmp() ? guesttmp() : "-");
 	}
 	hp = hostpath(argv[i], hb, sizeof hb);
-	err = exec_open(hp, &x);
+	err = um_on ? um_execok(hp) : 0;	/* a user of the machine: the first program needs its x bit too */
+	if (!err) err = exec_open(hp, &x);
 	if (err) { fprintf(stderr, "z8k-emu: %s: %s\n", argv[i], strerror(err)); return 126; }
 	kc_exec(argv[i]);
 	kc_prof_reset(c);

@@ -313,6 +313,7 @@ on
 MAIL=box
 echo mail > box
 echo 1
+sleep 2
 echo more >> box
 echo 2
 MAIL=nobox

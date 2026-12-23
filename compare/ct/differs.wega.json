@@ -1,0 +1,58 @@
+{
+ "bad-option": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "hang-up": {
+  "diff": [
+   "-f 644 15 9bb79eed 1 acu.log",
+   "+f 644 17 28531ac2 1 acu.log"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; WEGA has no /usr/adm/wtmp, getty makes it (issue #281)"
+ },
+ "log": {
+  "diff": [
+   "-wega     (1200)  Wed Oct 26 HH:06:40  Wed Oct 26 HH:06:40  4711",
+   "+wega     (1200)  Wed Oct 26 HH:06:40  Wed Oct 26 HH:06:40  4711\r",
+   "-f 644 15 9bb79eed 1 acu.log",
+   "+f 644 17 28531ac2 1 acu.log"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; WEGA has no /usr/adm/wtmp, getty makes it (issue #281)"
+ },
+ "login": {
+  "diff": [
+   "-f 644 15 9bb79eed 1 acu.log",
+   "+f 644 17 28531ac2 1 acu.log"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; WEGA has no /usr/adm/wtmp, getty makes it (issue #281)"
+ },
+ "no-hang-up": {
+  "diff": [
+   "-f 644 16 36329dad 1 acu.log",
+   "+f 644 18 4123a9f8 1 acu.log"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; WEGA has no /usr/adm/wtmp, getty makes it (issue #281)"
+ },
+ "not-root": {
+  "diff": [
+   "-f 644 15 9bb79eed 1 acu.log",
+   "+f 644 17 28531ac2 1 acu.log"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; WEGA has no /usr/adm/wtmp, getty makes it (issue #281)"
+ },
+ "terminated": {
+  "diff": [
+   "-f 644 15 9bb79eed 1 acu.log",
+   "+f 644 17 28531ac2 1 acu.log"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; WEGA has no /usr/adm/wtmp, getty makes it (issue #281)"
+ },
+ "usage": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "usage-two": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

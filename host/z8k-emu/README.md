@@ -134,7 +134,7 @@ on its directory; mknod and the unlink or link of a directory only for the super
 owner the effective user. The owners: a file made by the guest belongs to its effective ids, chown changes them; a
 file without an entry belongs to root below ROOT (outside the guest /tmp), to the user of the machine elsewhere. Not
 modelled: the search permission of the directories along a path; exec permission (the host decides; a file
-below ROOT that belongs to another user of the host, as the tree of ZEUS, by its mode: as the user of the model, else as its owner).
+below ROOT that belongs to another user of the host, as the tree of ZEUS, by its mode: as the user of the model, else as its owner). The first program of the run is checked like one that is exec'd: "Permission denied", exit status 126.
 
 ### Signals
 

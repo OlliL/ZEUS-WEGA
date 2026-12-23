@@ -1,0 +1,47 @@
+{
+ "o032": {
+  "diff": [
+   "-f 644 398 7678f621 1 t2",
+   "+f 644 398 d97fde27 1 t2",
+   "-f 644 332 ebb65555 1 t5",
+   "+f 644 332 64a8783d 1 t5"
+  ],
+  "why": "t2 and t5 are those of the original of ZEUS 3.21 (0x10 in the type of two relocation entries); t0 and t1 hold the libc of WEGA"
+ },
+ "o033": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "u000": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "u001": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "u002": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "u003": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "u004": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "u005": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "u006": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "u007": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

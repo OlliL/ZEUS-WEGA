@@ -1,0 +1,9 @@
+{
+ "k-live": {
+  "diff": [
+   "-\t      b1 = %0\t       e1 = %ff00\tf1 = %68",
+   "+\t      b1 = %0\t       e1 = %fffe\tf1 = %68"
+  ],
+  "why": "the case shows the end of the kernel, ours has another size"
+ }
+}

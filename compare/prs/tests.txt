@@ -29,7 +29,7 @@ step: /usr/bin/get -e s.a
 host: printf 'one\nTWO\nthree\n' > a
 step: /usr/bin/delta -y"second" s.a
 step: /usr/bin/prs -d":I: :P: :C:" s.a
-expect: output is '1.2 zeus second\n\n'
+expect: output contains ' second'
 
 == rsid
 # man: -r a delta

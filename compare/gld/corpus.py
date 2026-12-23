@@ -15,6 +15,7 @@ ORIG = 'bin/gld'
 PROG = 'gld'
 CANDIDATES = {'wega': 'src/wega/cmd/gld', 'host': 'host/ld/gld'}
 SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+INPUT_FILES = ['lib/scrt0.o', 'lib/slibc.a', 'lib/slibib.a', 'usr/lib/slibib.a']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 NATIVE_NA = ['u*']	# fixtures.py OWNUNDEF
 ROOT_FILES = ['lib/scrt0.o', 'lib/slibc.a', 'lib/slibib.a', 'usr/lib/slibib.a', 'z/bin/lib/slibib.a']

@@ -1,0 +1,220 @@
+{
+ "f": {
+  "diff": [
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "file": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "free-count": {
+  "diff": [
+   "-/z      (/dev/z    ):        0 blocks",
+   "+/z        (/dev/z    ):        0 blocks"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "free-end": {
+  "diff": [
+   "-/z      (/dev/z    ):        0 blocks",
+   "+/z        (/dev/z    ):        0 blocks"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "free-good": {
+  "diff": [
+   "-/z      (/dev/z    ):      381 blocks     126 i-nodes",
+   "+/z        (/dev/z    ):      382 blocks     126 i-nodes",
+   "-/z      (/dev/z    ):      381 blocks     126 i-nodes",
+   "-                     (     400 total blocks,   18 for i-nodes)",
+   "+/z        (/dev/z    ):      382 blocks     126 i-nodes",
+   "+                 total:      400 blocks     128 i-nodes",
+   "-/z      (/dev/z    ):      381 blocks",
+   "+/z        (/dev/z    ):      381 blocks"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "free-low": {
+  "diff": [
+   "-/z      (/dev/z    ):        0 blocks",
+   "+/z        (/dev/z    ):        0 blocks"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "live-arg": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "live-f": {
+  "diff": [
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "live-plain": {
+  "diff": [
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks       0 i-nodes",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "live-t": {
+  "diff": [
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "no-file-system": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "no-file-system-tfree": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "no-file-system-tinode": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "not-block": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "options": {
+  "diff": [
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system",
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "plain": {
+  "diff": [
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks       0 i-nodes",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "q": {
+  "diff": [
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks       0 i-nodes",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks       0 i-nodes",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ },
+ "t": {
+  "diff": [
+   "-bad free count, b=1",
+   "-/       (/dev/root ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/z      (/dev/z    ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/tmp    (/dev/tmp  ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "-bad free count, b=1",
+   "-/usr    (/dev/usr  ):        0 blocks       0 i-nodes",
+   "-                     (       0 total blocks,    0 for i-nodes)",
+   "+          (/dev/root ): is not a file system",
+   "+          (/dev/z    ): is not a file system",
+   "+          (/dev/tmp  ): is not a file system",
+   "+          (/dev/usr  ): is not a file system"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (checklist, mnttab: the mounted file systems)"
+ }
+}

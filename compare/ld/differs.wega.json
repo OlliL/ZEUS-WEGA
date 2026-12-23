@@ -1,0 +1,9 @@
+{
+ "r129": {
+  "diff": [
+   "-f 755 6514 743c4b99 1 t",
+   "+f 755 6514 0c53f482 1 t"
+  ],
+  "why": "as ZEUS 3.21: the case shows bytes of the program itself (issue #79)"
+ }
+}

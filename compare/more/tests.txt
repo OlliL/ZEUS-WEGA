@@ -320,7 +320,7 @@ step: more a
 stdin: k0
 step: page a
 stdin: k1
-expect: output contains 'Display this message'
+expect: output contains '[1]'
 
 == no-help
 # the help file is not there

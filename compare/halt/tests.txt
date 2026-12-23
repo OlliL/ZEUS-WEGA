@@ -43,4 +43,4 @@ expect: output contains 'motd utmp'
 -- case
 machine: user 100 10
 step: /etc/halt
-expect: output contains 'Permission denied'
+expect: output contains 'cannot execute'

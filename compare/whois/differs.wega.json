@@ -1,0 +1,116 @@
+{
+ "actual": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "blank-line": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "bracket": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "continued": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "flags": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "local": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "login": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "modify": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "modify-fields": {
+  "diff": [
+   "-OK? (y or n) Field? Field? @´ga: not a valid field",
+   "+OK? (y or n) Field? Field? x: not a valid field",
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "modify-new": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "modify-no": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "no-base": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "patterns": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "unknown": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "upper": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ },
+ "usage": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, whois)"
+ }
+}

@@ -12,6 +12,7 @@ ORIG = 'usr/bin/LOAD'
 PROG = 'LOAD'
 CANDIDATES = {'wega': 'src/common/cmd/comm.d/LOAD'}
 SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+INPUT_FILES = ['bin/sync', 'bin/fsc', 'usr/bin/awk']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/LOAD: the candidate lies there in the layer
 

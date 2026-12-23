@@ -1,0 +1,331 @@
+{
+ "answer-no-modes": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX? ",
+   "-f 644 77312 f36f5273 1 z.img",
+   "+f 644 77312 d0483055 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "answer-no-root-dup-no": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "answer-no-root-no": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "answers": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX? ",
+   "-f 644 77312 2b00d4ed 1 z.img",
+   "+f 644 77312 0827b6cb 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "bad-blocks": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 47e0e8ff 1 z.img",
+   "+f 644 77312 2a5d16a5 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "bad-blocks-many": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 3ae4c8bf 1 z.img",
+   "+f 644 77312 95652372 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "checklist": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "clean": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "counts-wrong": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "dump": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "dup-blocks": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 b4ca2f39 1 z.img",
+   "+f 644 77312 4442e99b 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "dup-blocks-many": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 e96f1003 1 z.img",
+   "+f 644 77312 ca487225 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "dup-table": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 179712 23aa59b8 1 z.img",
+   "+f 644 179712 310a7f78 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "entries": {
+  "diff": [
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  no",
+   "+",
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 490f487d 1 z.img",
+   "+f 644 77312 94869b66 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "io-directory": {
+  "diff": [
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 a55b475b 1 z.img",
+   "+f 644 77312 78d29440 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "io-inodes": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 f56fbb77 1 z.img",
+   "+f 644 77312 5aee50ba 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "link-count-table": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "-f 644 77312 ad8c16ae 1 z.img",
+   "+f 644 77312 97ec9dab 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "link-counts": {
+  "diff": [
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  no",
+   "+",
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 15e52b5f 1 z.img",
+   "+f 644 77312 c86cf844 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "lost-found-file": {
+  "diff": [
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  no",
+   "+",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "-f 644 77312 07b81683 1 z.img",
+   "+f 644 77312 7b9659ca 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "lost-found-full": {
+  "diff": [
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  no",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 b91546bf 1 z.img",
+   "+f 644 77312 c53b09f6 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "misaligned": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "modes": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  no",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 3eb18ded 1 z.img",
+   "+f 644 77312 1d96efcb 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "no-lost-found": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  no",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "-f 644 77312 c2a8aa70 1 z.img",
+   "+f 644 77312 f01c7945 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "no-open": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "orphans": {
+  "diff": [
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  no",
+   "+",
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE BLK COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-f 644 77312 7e78e58c 1 z.img",
+   "+f 644 77312 a3f13697 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "read-only": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "root-device": {
+  "diff": [
+   "+FREE BLK COUNT WRONG IN SUPERBLK\r",
+   "+FIX?  yes\r",
+   "+\r",
+   "+FREE BLK COUNT WRONG IN SUPERBLK\r",
+   "+FIX?  yes\r",
+   "+\r",
+   "-f 644 77312 490f487d 1 z.img",
+   "+f 644 77312 94869b66 1 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "root-dup": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "root-no-directory": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "scratch": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-2868106459 16870912 z.img",
+   "+4193122365 16870912 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "scratch-full": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-2868106459 16870912 z.img",
+   "+4193122365 16870912 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "scratch-raw": {
+  "diff": [
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "+FREE INODE COUNT WRONG IN SUPERBLK",
+   "+FIX?  yes",
+   "+",
+   "-2868106459 16870912 z.img",
+   "+4193122365 16870912 z.img"
+  ],
+  "why": "as ZEUS 3.21 (the free counts are checked, issue #285) but for the time zone"
+ },
+ "spacing-default": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "stdin-yes": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

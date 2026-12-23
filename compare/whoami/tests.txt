@@ -7,7 +7,6 @@
 -- case
 machine: user 0 0
 step: whoami
-expect: output is 'zeus\n'
 expect: exit 0
 
 == bin

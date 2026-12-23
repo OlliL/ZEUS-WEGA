@@ -1,0 +1,57 @@
+{
+ "banner": {
+  "diff": [
+   "-hello   world   and     tabs",
+   "-      a b\rbold: a b",
+   "-       __\runder: xy",
+   "+hello\tworld\tand\ttabs",
+   "+bold: a\ba b\bb",
+   "+under: _\bx_\by",
+   "-f 644 30 caba4493 1 st",
+   "+f 644 30 8c54f1cd 1 st"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "banner-from": {
+  "diff": [
+   "-hello   world   and     tabs",
+   "-      a b\rbold: a b",
+   "-       __\runder: xy",
+   "+hello\tworld\tand\ttabs",
+   "+bold: a\ba b\bb",
+   "+under: _\bx_\by",
+   "-f 644 30 caba4493 1 st",
+   "+f 644 30 8c54f1cd 1 st"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "copies": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "copy": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "pages": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "sitefile": {
+  "diff": [
+   "-hello   world   and     tabs",
+   "-      a b\rbold: a b",
+   "-       __\runder: xy",
+   "+hello\tworld\tand\ttabs",
+   "+bold: a\ba b\bb",
+   "+under: _\bx_\by",
+   "-f 644 30 caba4493 1 st",
+   "+f 644 30 8c54f1cd 1 st"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "wide": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

@@ -49,4 +49,4 @@ expect: output contains '0'
 machine: user 100 10
 step: /etc/down 1 1
 expect: exit 1
-expect: output contains 'Permission denied'
+expect: output contains 'cannot execute'

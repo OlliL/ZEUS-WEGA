@@ -45,11 +45,12 @@ step: chroot /etc /wall
 == not-root
 # man: only the super-user: another user gets the message of perror (Not owner), exit 1
 -- r/bin/x
+# (the mode is 700, in ZEUS 704: a user cannot start the program at all)
 -- case
 machine: user 100 10
 step: chroot r /bin/x
-expect: exit 1
-expect: output contains 'r: '
+expect: exit 126
+expect: output contains 'Permission denied'
 
 == args
 # src: the arguments behind the command are passed on (argv[argc] = 0)

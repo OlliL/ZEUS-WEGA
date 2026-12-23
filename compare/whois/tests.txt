@@ -99,11 +99,11 @@ o
 1234
 y
 -- case
-host: printf 'zeus:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
+host: printf 'zeus:Super User:100:::\nwega:Super User:100:::\nhugo:Hugo Emmelmann:730::staff:\n' > $Z8K_OVERLAY/etc/whois
 step: whois -m
 stdin: in
-host: cat $Z8K_OVERLAY/etc/whois; cat $Z8K_OVERLAY/etc/owhois; ls $Z8K_OVERLAY/etc | grep -c 'whois\.\|passwd\.tmp'
-expect: output contains 'zeus:Super User:1234:::'
+host: cat $Z8K_OVERLAY/etc/whois; cat $Z8K_OVERLAY/etc/owhois 2>/dev/null; ls $Z8K_OVERLAY/etc | grep -c 'whois\.\|passwd\.tmp'
+expect: output contains ':Super User:1234:::'
 
 == modify-fields
 # bin: "You cannot modify the login name field", "%s: not a valid field", "Huh??", an empty value, Misc with blanks
@@ -119,7 +119,7 @@ group
 
 y
 -- case
-host: printf 'zeus:Super User:100::adm:old\n' > $Z8K_OVERLAY/etc/whois
+host: printf 'zeus:Super User:100::adm:old\nwega:Super User:100::adm:old\n' > $Z8K_OVERLAY/etc/whois
 step: whois -m
 stdin: in
 host: cat $Z8K_OVERLAY/etc/whois

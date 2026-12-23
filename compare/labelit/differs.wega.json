@@ -1,0 +1,115 @@
+{
+ "relabel": {
+  "diff": [
+   "-Current fsname: , Current volname: , Blocks: 100",
+   "-Date last updated: Mon Nov  4 19:53:20 1985",
+   "-NEW fsname = root, NEW volname = longvo -- DEL if wrong!!",
+   "+Current fsname: , Current volname: , Blocks: 100, Inodes: 32",
+   "+FS Units: 512b, Date last updated: Mon Nov  4 19:53:20 1985",
+   "+NEW fsname = root, NEW volname = longvo, NEW ff inode =  -- DEL if wrong!!"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "relabel-show": {
+  "diff": [
+   "-Current fsname: , Current volname: , Blocks: 100",
+   "-Date last updated: Mon Nov  4 19:53:20 1985",
+   "-NEW fsname = usr, NEW volname = p0042 -- DEL if wrong!!",
+   "+Current fsname: , Current volname: , Blocks: 100, Inodes: 32",
+   "+FS Units: 512b, Date last updated: Mon Nov  4 19:53:20 1985",
+   "+NEW fsname = usr, NEW volname = p0042, NEW ff inode =  -- DEL if wrong!!",
+   "-Current fsname: usr, Current volname: p0042, Blocks: 100",
+   "-Date last updated: Mon Nov  4 19:53:20 1985",
+   "+Current fsname: usr, Current volname: p0042, Blocks: 100, Inodes: 32",
+   "+FS Units: 512b, Date last updated: Mon Nov  4 19:53:20 1985"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "short-read": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "show": {
+  "diff": [
+   "-Current fsname: , Current volname: , Blocks: 100",
+   "-Date last updated: Mon Nov  4 19:53:20 1985",
+   "+Current fsname: , Current volname: , Blocks: 100, Inodes: 32",
+   "+FS Units: 512b, Date last updated: Mon Nov  4 19:53:20 1985"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "show-named": {
+  "diff": [
+   "-Current fsname: usr1, Current volname: back01, Blocks: 300",
+   "-Date last updated: Mon Nov  4 19:53:20 1985",
+   "+Current fsname: usr1, Current volname: back01, Blocks: 300, Inodes: 96",
+   "+FS Units: 512b, Date last updated: Mon Nov  4 19:53:20 1985"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "tape-ff-inode": {
+  "diff": [
+   "-step 2 labelit: exit=2",
+   "-Usage: labelit /dev/r??? [fsname volume [-n]]",
+   "+step 2 labelit: exit=0",
+   "+Skipping label check!",
+   "+NEW fsname = tfs, NEW volname = tvol, NEW ff inode = 1234 -- DEL if wrong!!",
+   "-Current fsname: , Current volname: , Blocks: 0",
+   "-Date last updated: Wed Dec 31 19:00:00 1969",
+   "+Volcopy tape volume: tvol, ff inode: 1234, reel 0 of 0 reels",
+   "+Written: Wed Dec 31 19:00:00 1969",
+   "+Current fsname: tfs, Current volname: tvol, Blocks: 0, Inodes: -16",
+   "+FS Units: 512b, Date last updated: Wed Dec 31 19:00:00 1969",
+   "-f 644 26624 75535479 1 snrmt0",
+   "+f 644 26624 f52eab72 1 snrmt0"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "tape-later-reel": {
+  "diff": [
+   "-Tape volume: vol1, tape 2 of 3 tapes",
+   "+Volcopy tape volume: vol1, ff inode: , reel 2 of 3 reels"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "tape-relabel": {
+  "diff": [
+   "-Tape volume: vol1, tape 1 of 1 tapes",
+   "+Volcopy tape volume: vol1, ff inode: , reel 1 of 1 reels",
+   "-Current fsname: , Current volname: , Blocks: 100",
+   "-Date last updated: Mon Nov  4 19:53:20 1985",
+   "-NEW fsname = tfs, NEW volname = tvol -- DEL if wrong!!",
+   "+Current fsname: , Current volname: , Blocks: 100, Inodes: 32",
+   "+FS Units: 512b, Date last updated: Mon Nov  4 19:53:20 1985",
+   "+NEW fsname = tfs, NEW volname = tvol, NEW ff inode =  -- DEL if wrong!!"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "tape-show": {
+  "diff": [
+   "-Tape volume: vol1, tape 1 of 3 tapes",
+   "+Volcopy tape volume: vol1, ff inode: , reel 1 of 3 reels",
+   "-Current fsname: , Current volname: , Blocks: 100",
+   "-Date last updated: Mon Nov  4 19:53:20 1985",
+   "+Current fsname: , Current volname: , Blocks: 100, Inodes: 32",
+   "+FS Units: 512b, Date last updated: Mon Nov  4 19:53:20 1985"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "tape-skip": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "usage-five-not-n": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "usage-none": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "usage-three": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

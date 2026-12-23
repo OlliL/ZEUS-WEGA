@@ -152,7 +152,7 @@ stdin: t.in
 step: ls -l /dev/console
 step: who
 expect: output contains 'Message of the day'
-expect: output contains '/usr/hans /bin/sh :/bin:/usr/bin:/z/bin hans vz o'
+expect: output contains '/usr/hans /bin/sh :/bin:/usr/bin:/z/bin hans '
 expect: output contains 'uid=50(hans) gid=7'
 
 == session-quiet

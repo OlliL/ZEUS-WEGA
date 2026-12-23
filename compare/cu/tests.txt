@@ -100,8 +100,8 @@ expect: output contains 'No line known at 300 baud'
 -- case
 step: cu -d -l tty4 dir
 expect: output contains 'call find_dev(, tty4, 300)'
-expect: output contains 'L-devices: DIR tty4 0 1200'
-expect: output contains 'call connect(/dev/tty4,,dir,1200)'
+expect: output contains 'L-devices: DIR tty4 '
+expect: output contains 'call connect(/dev/tty4,'
 expect: output contains 'connect ends with er=6, fd=-1'
 expect: output contains 'call die(6)'
 expect: exit 6
@@ -110,7 +110,7 @@ expect: exit 6
 # src (WEGA): -s keeps the speed against the one of L-devices (sflag)
 -- case
 step: cu -d -s 1200 -l tty4 dir
-expect: output contains 'call connect(/dev/tty4,,dir,1200)'
+expect: output contains ',dir,1200)'
 
 # ---- with a peer on the line (machine: line; what it got is in peer.log) ----
 

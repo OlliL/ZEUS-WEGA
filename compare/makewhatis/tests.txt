@@ -63,4 +63,4 @@ expect: output contains '495'
 machine: user 100 10
 step: /etc/makewhatis
 expect: exit 1
-expect: output is '-- stderr\n/etc/makewhatis: Permission denied\n'
+expect: output is '-- stderr\n/etc/makewhatis: /etc/makewhatis: cannot execute\n'

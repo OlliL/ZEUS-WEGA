@@ -17,7 +17,14 @@ PROG = 'adb'
 TIMEOUT = 20
 CANDIDATES = {'wega': 'src/common/cmd/adb/adb'}
 SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+INPUT_FILES = ['bin/bcmp', 'bin/bd', 'bin/fc'] + ['bin/' + f for f in ('cc', 'scc', 'cas', 'ld', 'sld')] + ['lib/' + f for f in (	# what makes the programs of the cases: the original's on both sides
+    'cpp', 'cparse', 'codgen', 'popt', 'crt0.o', 'libc.a', 'scparse', 'scodgen', 'spopt', 'scrt0.o', 'slibc.a')]
 TESTS = os.path.join(HERE, 'tests.txt')
+
+
+def normalize(name, data):
+    """core: the memory the case starts with (made with the kernel of the tree, no result), by its size"""
+    return b'the memory, %d bytes' % len(data) if name == 'core' and isinstance(data, bytes) and len(data) > 1000000 else data
 
 
 def generate(g):

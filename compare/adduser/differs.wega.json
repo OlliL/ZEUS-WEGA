@@ -1,0 +1,167 @@
+{
+ "add": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-/etc/passwd:newguy:XOkOCNPldUWaA:25:1::/usr/home/newguy:/bin/csh",
+   "+/etc/passwd:newguy:D/nZWkBZvDbgk:20:1::/usr/home/newguy:/bin/csh",
+   "-f 644 344 b4b67916 1 /etc/opasswd",
+   "-f 644 356 b541edac 1 /etc/passwd",
+   "+f 644 361 dd91f946 1 /etc/opasswd",
+   "+f 644 373 cca5aadc 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "defaults": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-plain:IatukYMockdpA:25:1::/usr/home/plain:/bin/csh",
+   "+plain:HwlY.a0agZxWk:20:1::/usr/home/plain:/bin/csh",
+   "-f 644 342 b1da5d3a 1 /etc/opasswd",
+   "-f 644 354 6523c0e0 1 /etc/passwd",
+   "+f 644 359 be0aafd3 1 /etc/opasswd",
+   "+f 644 371 ec6451b5 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "empty-name": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 346 cf9a8e6a 1 /etc/opasswd",
+   "-f 644 358 faa4f7ad 1 /etc/passwd",
+   "+f 644 363 f5f1f586 1 /etc/opasswd",
+   "+f 644 375 7003ed37 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "group-members": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 346 998f2f81 1 /etc/opasswd",
+   "-f 644 358 992bb2e9 1 /etc/passwd",
+   "+f 644 363 a3e4546d 1 /etc/opasswd",
+   "+f 644 375 44a1ba98 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "group-unknown": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 344 f6f74d2c 1 /etc/opasswd",
+   "-f 644 356 d9e39057 1 /etc/passwd",
+   "+f 644 361 9fd0cd7c 1 /etc/opasswd",
+   "+f 644 373 93d95623 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "home-empty": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 344 50067dfa 1 /etc/opasswd",
+   "-f 644 356 ca994f55 1 /etc/passwd",
+   "+f 644 361 3921fdaa 1 /etc/opasswd",
+   "+f 644 373 f72c6648 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "home-exists-no": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 345 d0437fa7 1 /etc/opasswd",
+   "-f 644 357 0defe097 1 /etc/passwd",
+   "+f 644 362 bb4109d3 1 /etc/opasswd",
+   "+f 644 374 416045db 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "home-exists-yes": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 344 d6e42a9f 1 /etc/opasswd",
+   "-f 644 356 e8475b24 1 /etc/passwd",
+   "+f 644 361 bfc3aacf 1 /etc/opasswd",
+   "+f 644 373 9afacf17 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "home-relative": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 346 e940ea24 1 /etc/opasswd",
+   "-f 644 358 855b1575 1 /etc/passwd",
+   "+f 644 363 d32b91c8 1 /etc/opasswd",
+   "+f 644 375 3cbb4364 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "long-name": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 344 1e56d89f 1 /etc/opasswd",
+   "-f 644 356 1b746d92 1 /etc/passwd",
+   "+f 644 361 777158cf 1 /etc/opasswd",
+   "+f 644 373 62902ae2 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "name-in-use": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 344 b32cedc9 1 /etc/opasswd",
+   "-f 644 356 83ec082b 1 /etc/passwd",
+   "+f 644 361 da0b6d99 1 /etc/opasswd",
+   "+f 644 373 65591a0a 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "no-shell": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 340 236ba218 1 /etc/opasswd",
+   "-f 644 352 8b8cb631 1 /etc/passwd",
+   "+f 644 357 7babae61 1 /etc/opasswd",
+   "+f 644 369 981c55d6 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "refuse": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "shell": {
+  "diff": [
+   "-Uid:             25",
+   "+Uid:             20",
+   "-shuser:IatukYMockdpA:25:1::/usr/home/shuser:/bin/sh",
+   "+shuser:HwlY.a0agZxWk:20:1::/usr/home/shuser:/bin/sh",
+   "-f 644 343 b94dd53b 1 /etc/opasswd",
+   "-f 644 355 7636a825 1 /etc/passwd",
+   "+f 644 360 980f7ba8 1 /etc/opasswd",
+   "+f 644 372 ccc51ee3 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ },
+ "user": {
+  "diff": [
+   "-f 644 303 c6960dd8 1 /etc/passwd",
+   "+f 644 320 24cea29c 1 /etc/passwd"
+  ],
+  "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
+ }
+}

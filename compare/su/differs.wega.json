@@ -1,0 +1,21 @@
+{
+ "root-dash-longshell": {
+  "diff": [
+   "-step 1 su: exit=0",
+   "-",
+   "-:/bin:/usr/bin",
+   "-",
+   "+step 1 su: exit=1",
+   "+-- stderr",
+   "+: is not an identifier"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "root-dash-noterm": {
+  "diff": [
+   "-h\u000b......1981 87wega3.2.",
+   "+"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ }
+}

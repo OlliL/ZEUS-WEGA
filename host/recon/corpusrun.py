@@ -905,6 +905,15 @@ def script_shell(prog, rd, overlay, root):
     return None
 
 
+def not_executable(case, prog, overlay, root):
+    """a script of the tree (root's there) without the x bit for the user of the case (user UID GID)"""
+    u = mline(case, 'user')
+    if u is None or u[0] == '0' or not prog.startswith('/'):
+        return False
+    p = overlay + prog if os.path.exists(overlay + prog) else root + prog
+    return not os.stat(p).st_mode & (0o10 if u[1:2] == ['0'] else 1)
+
+
 def machine_text(cfg, case, rd, md, root):
     """the file machine of the run (z8k-emu Z8K_MACHINE, run.c) of the machine lines of the case: those of the emulator
     as they are (a file of the case directory by its path), and those the runner makes into device lines:
@@ -1232,7 +1241,9 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             for k, v in dict(SYSENV, **senv).items():
                 args += ['-e', '%s=%s' % (k, v)]
             shell = script_shell(prog, rd, overlay, root)
-            if shell:	# a shell script: the shell runs it as execvp() does when exec fails (# first: csh), $0 the name
+            if shell and not_executable(case, prog, overlay, root):	# the exec fails and no shell gets it: the message of a shell that tried
+                args += ['-r', root, '-0', 'sh', '/bin/sh', '-c', 'exec "$0" ${1+"$@"}', prog] + argv[1:]
+            elif shell:	# a shell script: the shell runs it as execvp() does when exec fails (# first: csh), $0 the name
                 args += ['-r', root, '-0', os.path.basename(shell), shell, prog] + argv[1:]
             else:
                 args += ['-r', root, '-0', argv[0], prog] + argv[1:]	# argv[0] the word, as the shell gives it
@@ -1415,6 +1426,9 @@ def full_diff(r1, r2):
     return [l for l in difflib.unified_diff(a, b, lineterm='', n=0) if not l.startswith(('---', '+++', '@@'))]
 
 
+AS_ZEUS = 'the result of the original of ZEUS 3.21'	# of a mark, in place of the difference
+
+
 def marks_file(cfg, system):
     return os.path.join(cfg.DIR, 'differs.%s.json' % system)
 
@@ -1422,7 +1436,8 @@ def marks_file(cfg, system):
 def marks(cfg, system):
     """the allowed and expected differences of the system from its original (increment 235; compare/NAME/differs.wega.json: {case: {"why": the
     reason, "diff": the lines}}): WEGA has the programs of ZEUS 3.21, WEGA 3.1 had older ones. The difference must be exactly the marked one:
-    another one fails, and so does a mark whose difference is gone. --mark 'REASON' writes those of the cases that ran (-f)"""
+    another one fails, and so does a mark whose difference is gone. AS_ZEUS in place of the lines: the result must be that of the original of ZEUS
+    for the same case (the run on ZEUS stores it), so that such a mark holds nothing that changes. --mark 'REASON' writes those of the cases that ran (-f)"""
     try:
         with open(marks_file(cfg, system), encoding='utf-8') as f:
             return json.load(f)
@@ -1972,6 +1987,11 @@ def main():
                     r1 = original(indir)
                     if isinstance(r1, str):
                         return label, [r1], {c: False for c in cands}
+        zkey = mix('zeus', case['_x'], json.dumps(var, sort_keys=True))
+        if system == 'zeus' and set(systems(cfg)) >= {'zeus', 'wega'}:
+            z = {'steps': (r1.get('fixed') or r1)['steps'], 'tree': (r1.get('fixed') or r1)['tree']}
+            if store_read('zeus', zkey) != z:
+                store_write('zeus', zkey, z)
         if r1.get('expect'):
             msgs.append('EXPECT failed on the original: ' + '; '.join(r1['expect']))
         if r1.get('fixed'):
@@ -1980,12 +2000,15 @@ def main():
         good = not msgs		# the expectations hold; what another candidate does wrong is not this one's
         for c, path in cands.items():
             if c == 'host' and (mline(case, 'user') is not None or	# a native program runs as the host user: user: is the emulator's
-                                any(fnmatch.fnmatchcase(cname, p) for p in getattr(cfg, 'NATIVE_NA', ()))):
+                                any(fnmatch.fnmatchcase(cname, p) for p in getattr(cfg, 'NATIVE_NA', ())) or
+                                system == 'wega' and 'zeus' in (case['system'] or systems(cfg))):	# (the same program on both: proved on ZEUS)
                 res[c] = 'n/a'
                 continue
             ckey = mix(okey, json.dumps(r1.get('deps', {}), sort_keys=True), sha1file(path), 'mark ' + json.dumps(marked.get(label), sort_keys=True) if c == 'wega' else '',
                        *[sha1tree(os.path.join(REPO, d)) for d in getattr(cfg, 'DEPENDS', {}).get(c, [])],
                        *[sha1tree(os.path.join(REPO, d)) for d in sorted(getattr(cfg, 'COMPANIONS', {}).get(c, {}).values())])
+            if c == 'wega' and label in marked and marked[label]['diff'] == AS_ZEUS:
+                ckey = mix(ckey, json.dumps(store_read('zeus', zkey), sort_keys=True))
             if c == 'wega' and getattr(cfg, 'INPUT_FILES', ()):
                 ckey = mix(ckey, *given_files(cfg))
             ok = None if nocache else store_read('ok', ckey)
@@ -2024,16 +2047,19 @@ def main():
                 store_write('cand', xkey, {'steps': r2['steps'], 'tree': r2['tree'], 'deps': r2['deps']})
             r2c = {'steps': r2['steps'], 'tree': r2['tree']}
             diff = full_diff(r1c, r2c) if c == 'wega' and (label in marked or mark is not None) else None
+            if system == 'wega' and diff and c == 'wega' and (marked[label]['diff'] == AS_ZEUS if mark is None else store_read('zeus', zkey) == r2c):
+                if store_read('zeus', zkey) == r2c:	# a mark without the difference: the result is that of the original of ZEUS
+                    diff = AS_ZEUS
             if mark is not None and c == 'wega' and diff:
-                new_marks[label] = {'why': mark, 'diff': diff}
+                new_marks[label] = {'why': 'as ZEUS 3.21' if diff == AS_ZEUS else mark, 'diff': diff}
             if diff and (mark is not None or diff == marked[label]['diff']):	# an allowed difference; what the case expects must then hold on the candidate
-                late = check_expect(case, r2, rd(c)) if r1.get('expect') else []
+                late = check_expect(case, r2, rd(c)) if r1.get('expect') and diff != AS_ZEUS else []
                 if late:
                     res[c] = False
                     msgs.append('[%s] marked, but EXPECT fails on the candidate too: %s' % (c, '; '.join(late)))
                     continue
-                store_write('ok', ckey, {'deps': r2['deps'], 'known': 'differs from the original: ' + (mark or marked[label]['why'])})
-                known[label, c] = 'differs from the original: ' + (mark or marked[label]['why'])
+                store_write('ok', ckey, {'deps': r2['deps'], 'known': 'differs from the original: ' + new_marks.get(label, marked.get(label))['why']})
+                known[label, c] = 'differs from the original: ' + new_marks.get(label, marked.get(label))['why']
                 msgs[:] = [m for m in msgs if not m.startswith('EXPECT failed on the original')]
                 res[c] = True
                 if not keep:
@@ -2041,7 +2067,7 @@ def main():
                 continue
             if label in marked and c == 'wega' and mark is None:
                 res[c] = False
-                msgs.append('[%s] %s' % (c, 'another difference than the marked one: ' + ' | '.join(diff[:12]) if diff else 'marked as different, but identical'))
+                msgs.append('[%s] %s' % (c, 'another difference than the marked one: ' + (diff if isinstance(diff, str) else ' | '.join(diff[:12])) if diff else 'marked as different, but identical'))
                 continue
             if r1c == r2c:
                 store_write('ok', ckey, {'deps': r2['deps']})

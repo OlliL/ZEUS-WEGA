@@ -1,0 +1,90 @@
+{
+ "all": {
+  "diff": [
+   "-1.2 :DT:",
+   "+1.2 D"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "body": {
+  "diff": [
+   "-:BD:",
+   "+\u0001I 1",
+   "+one",
+   "+\u0001D 2",
+   "+two",
+   "+\u0001E 2",
+   "+\u0001I 2",
+   "+TWO",
+   "+three",
+   "+\u0001E 2",
+   "+\u0001E 1",
+   "+",
+   "-:GB:",
+   "+",
+   "+-- stderr",
+   "+ERROR [s.a]: cannot execute 'get'"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "broken": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "default": {
+  "diff": [
+   "-:Dt:\t:DL:",
+   "+D 1.2 89/01/05 05:40:00 wega 2 1\t00002/00001/00001",
+   "-:MR:COMMENTS:",
+   "+COMMENTS:",
+   "-:Dt:\t:DL:",
+   "+D 1.1 89/01/05 05:40:00 wega 1 0\t00002/00000/00000",
+   "-:MR:COMMENTS:",
+   "+COMMENTS:"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "directory": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "flags": {
+  "diff": [
+   "-:FL:",
+   "+branch",
+   "+ceiling\t5",
+   "+default SID\t1.1",
+   "+floor\t1",
+   "+id keywd err/warn",
+   "+joint edit",
+   "+locked releases\t1",
+   "+module\tm",
+   "+null delta",
+   "+csect name\tx",
+   "+type\tt",
+   "+validate MRs\t",
+   "+"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "keywords-one": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "keywords-two": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "no-get": {
+  "diff": [
+   "-ERROR [s.h]: cannot execute 'get'",
+   "-",
+   "+:BG:"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "select": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

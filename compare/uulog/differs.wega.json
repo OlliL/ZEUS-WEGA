@@ -1,0 +1,15 @@
+{
+ "not-writable": {
+  "diff": [
+   "-can't open /usr/spool/uucp/LOGFILE",
+   "-LOG.00102.0",
+   "-== LOG.00102.0",
+   "-root third (1/5-5:43-102) x (y)",
+   "+root third (1/5-5:43-102) x (y)",
+   "-f 644 32 02250fec 1 /usr/spool/uucp/LOG.00102.0",
+   "-f 666 133 8cc821f4 1 /usr/spool/uucp/LOGFILE",
+   "+f 666 165 c76540a6 1 /usr/spool/uucp/LOGFILE"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ }
+}

@@ -74,7 +74,7 @@ expect: output is 'cannot open nothere\n'
 # /etc/clri is set-user-id root (mode 4750): another user opens a file system without write permission too
 -- case
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000; chmod 444 z.img
-machine: user 100 10
+machine: user 100 0
 step: clri z.img 3
 host: chmod 644 z.img
 expect: exit 0

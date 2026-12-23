@@ -1,0 +1,9 @@
+{
+ "edit": {
+  "diff": [
+   "-f 751 1938 391915d7 1 /bin/vi",
+   "+f 755 1938 391915d7 1 /bin/vi"
+  ],
+  "why": "vi has the mode of ZEUS 3.21"
+ }
+}

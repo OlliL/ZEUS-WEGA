@@ -1,0 +1,22 @@
+{
+ "no-pacct": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "on-root": {
+  "diff": [
+   "-accton error:: Mount device busy",
+   "-step 6 /bin/acctcom: exit=126",
+   "-z8k-emu: /bin/acctcom: No such file or directory",
+   "+step 6 /bin/acctcom: exit=0",
+   "+COMMAND                      START    END          REAL     CPU    MEAN",
+   "+NAME         USER   TTYNAME  TIME     TIME       (SECS)  (SECS) SIZE(K)",
+   "+#accton    wega     ?        05:40:00 05:40:00     0.02    0.02    0.00",
+   "+echo       wega     ?        05:40:00 05:40:00     0.02    0.02    0.00",
+   "+#accton    wega     ?        05:40:00 05:40:00     0.02    0.02    0.00",
+   "-f 644 96 eb6bfc5d 1 /usr/adm/pacct",
+   "+f 644 96 f415158b 1 /usr/adm/pacct"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ }
+}

@@ -2205,7 +2205,7 @@ expect: exit 4
 -- case
 machine: device md4 image:z.img
 machine: device rmd4 image:z.img
-machine: user 50 7
+machine: user 50 0
 host: echo one > f; echo two > g; i=0; while [ $i -lt 640 ]; do echo 'line of a file'; i=`expr $i + 1`; done > big
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 200 500000000
 host: python3 $WEGA_HOST/tools/wegafs.py mkdir z.img /lost+found 755 0 0 500000000

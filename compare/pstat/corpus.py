@@ -18,5 +18,10 @@ SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TESTS = os.path.join(HERE, 'tests.txt')
 
 
+def normalize(name, data):
+    """core: the memory the case starts with (made with the kernel of the tree, no result), by its size"""
+    return b'the memory, %d bytes' % len(data) if name == 'core' and isinstance(data, bytes) and len(data) > 1000000 else data
+
+
 def generate(g):
     return casefile.generate(g, TESTS, 'pstat', prefix=['machine: pids'])

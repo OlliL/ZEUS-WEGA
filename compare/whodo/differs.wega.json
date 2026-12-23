@@ -1,0 +1,63 @@
+{
+ "list": {
+  "diff": [
+   "-   3    131   0:00 vi",
+   "-3   bob       05:40",
+   "-4   amy       05:40",
+   "-co  me        05:40",
+   "-  co    117   0:00 ps",
+   "-  co  24051   0:00 ps",
+   "+",
+   "+ 3    bob       05:40",
+   "+   3   131      0:00 [ vi ]",
+   "+",
+   "+ 4    amy       05:40",
+   "+",
+   "+co    me        05:40",
+   "+  co   117      0:00 [ ps ]",
+   "+  co 24051      0:00 ps -af"
+  ],
+  "why": "the columns of ps -af, as ZEUS 3.21 (CHANGELOG)"
+ },
+ "no-process": {
+  "diff": [
+   "-3   bob       05:40",
+   "-  co  24051   0:00 ps",
+   "+",
+   "+ 3    bob       05:40",
+   "+  co 24051      0:00 ps -af"
+  ],
+  "why": "the columns of ps -af, as ZEUS 3.21 (CHANGELOG)"
+ },
+ "no-terminal": {
+  "diff": [
+   "-3   bob       05:40",
+   "-  co  24051   0:00 ps",
+   "+",
+   "+ 3    bob       05:40",
+   "+  co 24051      0:00 ps -af"
+  ],
+  "why": "the columns of ps -af, as ZEUS 3.21 (CHANGELOG)"
+ },
+ "no-utmp": {
+  "diff": [
+   "-  co    117   0:00 ps",
+   "-  co  24051   0:00 ps",
+   "+  co   117      0:00 [ ps ]",
+   "+  co 24051      0:00 ps -af"
+  ],
+  "why": "the columns of ps -af, as ZEUS 3.21 (CHANGELOG)"
+ },
+ "not-logged-in": {
+  "diff": [
+   "-   5    140   0:00 sh",
+   "-3   bob       05:40",
+   "-  co  24051   0:00 ps",
+   "+",
+   "+ 3    bob       05:40",
+   "+   5   140      0:00 [ sh ]",
+   "+  co 24051      0:00 ps -af"
+  ],
+  "why": "the columns of ps -af, as ZEUS 3.21 (CHANGELOG)"
+ }
+}

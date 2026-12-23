@@ -113,7 +113,7 @@ step: ct -v -s 1200 4711
 step: /usr/bin/sed -e 's/(1200.*)  W/(1200)  W/' -e 's/[0-9][0-9]:06:40/HH:06:40/g' /usr/adm/ctlog
 host: rm -f $Z8K_OVERLAY/usr/adm/ctlog
 host: rm -f peer.log
-expect: output contains 'zeus     (1200'
+expect: output contains '(1200'
 
 == hang-up
 # at a terminal: "Confirm hang-up?", the terminal is hung up before the dial

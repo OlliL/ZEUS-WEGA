@@ -1,0 +1,9 @@
+{
+ "run": {
+  "diff": [
+   "-f 444 677 6ecba673 1 s.COMB24367",
+   "+f 444 876 bf079e74 1 s.COMB24367"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ }
+}

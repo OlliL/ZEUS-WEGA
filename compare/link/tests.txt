@@ -87,22 +87,26 @@ expect: exit 2
 == dir-not-root
 # src: a directory as file1: only the super-user may link it (link(2)): exit 2 for another user
 -- d/f
+# (the mode is 700, in ZEUS 704: a user cannot start the program at all)
 -- case
 machine: user 100 10
 step: link d d2
-expect: exit 2
+expect: exit 126
+expect: output contains 'Permission denied'
 expect: missing d2
 
 == no-write
 # src: no write permission on the directory of the new name: exit 2
 -- a
 -- ro/keep
+# (the mode is 700, in ZEUS 704: a user cannot start the program at all)
 -- case
 host: chmod 555 ro
 machine: user 100 10
 step: link a ro/b
 host: chmod 755 ro
-expect: exit 2
+expect: exit 126
+expect: output contains 'Permission denied'
 expect: missing ro/b
 
 == directory

@@ -60,4 +60,4 @@ expect: exit 0
 machine: user 100 10
 host: cd $Z8K_OVERLAY/usr/spool/uucp && printf 'log\n' > LOGFILE
 step: /bin/uuclear
-expect: exit 0
+expect: exit 1

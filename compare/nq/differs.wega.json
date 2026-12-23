@@ -1,0 +1,261 @@
+{
+ "attrs": {
+  "diff": [
+   "-f 640 322 31814e03 1 /usr/spool/queuer/logfile",
+   "+f 644 322 31814e03 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "bad-files": {
+  "diff": [
+   "-f 640 764 01ceb32c 1 /usr/spool/queuer/logfile",
+   "+f 644 764 01ceb32c 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "badopts": {
+  "diff": [
+   "-f 640 1073 b1dbc865 1 /usr/spool/queuer/logfile",
+   "+f 644 1073 b1dbc865 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "copy": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 2",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 2",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "copy-errors": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 1236 0a5a7159 1 /usr/spool/queuer/logfile",
+   "+f 644 1236 0a5a7159 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "copy-no-directory": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 350 df2c8082 1 /usr/spool/queuer/logfile",
+   "+f 644 350 df2c8082 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "copy-no-inode": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 340 898d520c 1 /usr/spool/queuer/logfile",
+   "+f 644 340 898d520c 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "copy-no-room": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "copydir": {
+  "diff": [
+   "-f 640 152 f0cf465d 1 /usr/spool/queuer/logfile",
+   "+f 644 152 f0cf465d 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "devices": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "down": {
+  "diff": [
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "files": {
+  "diff": [
+   "-f 640 617 f80e4826 1 /usr/spool/queuer/logfile",
+   "+f 644 617 f80e4826 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "interrupt": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "no-dqueuer": {
+  "diff": [
+   "-wega Printer Spooler: (INACTIVE) Number of entries: 1",
+   "+Wega Printer Spooler: (INACTIVE) Number of entries: 1",
+   "-f 640 103 3d96a609 1 /usr/spool/queuer/logfile",
+   "+f 644 103 3d96a609 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "no-inode": {
+  "diff": [
+   "-nq: cannot create temporary file: /usr/spool/queuer/requestdir/a",
+   "+nq: cannot create temporary file: /usr/spool/queuer/requestdir/r000100",
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-01/05/89 05:40 100 061 nq: cannot create temporary file: /usr/spool/queuer/requestdir/a (Fatal)",
+   "+01/05/89 05:40 100 061 nq: cannot create temporary file: /usr/spool/queuer/requestdir/r000100 (Fatal)",
+   "-f 640 308 caa71026 1 /usr/spool/queuer/logfile",
+   "+f 644 314 0497855e 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "no-room": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 335 63400c28 1 /usr/spool/queuer/logfile",
+   "+f 644 335 63400c28 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "noconfig": {
+  "diff": [
+   "-f 640 76 b8169716 1 /usr/spool/queuer/logfile",
+   "+f 644 76 b8169716 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "order": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 12",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 12",
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 7",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 7",
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "plain": {
+  "diff": [
+   "-f 640 161 f03ceb54 1 /usr/spool/queuer/logfile",
+   "+f 644 161 f03ceb54 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "print": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "pwd-fails": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "queue": {
+  "diff": [
+   "-f 640 541 882a3c01 1 /usr/spool/queuer/logfile",
+   "+f 644 541 882a3c01 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "remove": {
+  "diff": [
+   "-f 640 237 ca7cb268 1 /usr/spool/queuer/logfile",
+   "+f 644 237 ca7cb268 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "several": {
+  "diff": [
+   "-f 640 161 f03ceb54 1 /usr/spool/queuer/logfile",
+   "+f 644 161 f03ceb54 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "spool": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "stdin": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "stdin-long": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "stdinempty": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 0",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "super": {
+  "diff": [
+   "-wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "+Wega Printer Spooler: (ACTIVE) Number of entries: 1",
+   "-f 640 212 5368cf94 1 /usr/spool/queuer/logfile",
+   "+f 644 212 5368cf94 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "unknown-user": {
+  "diff": [
+   "-cat: cannot open /usr/spool/queuer/logfile",
+   "+01/05/89 05:40 100 060 /usr/bin/xq: system configuration file status unknown (Fatal)",
+   "+01/05/89 05:40 100 060 nq: system configuration file status unknown (Fatal)",
+   "-f 640 161 850ee5b6 1 /usr/spool/queuer/logfile",
+   "+f 644 161 850ee5b6 1 /usr/spool/queuer/logfile"
+  ],
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ }
+}

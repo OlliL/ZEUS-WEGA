@@ -186,10 +186,11 @@ expect: exit 0
 == cannot-create
 # src: creat of /etc/mnttab fails (a user without write permission on /etc): "/etc/mnttab: cannot create" (no newline), exit 1
 /dev/md2 /
+# (the mode is 700, in ZEUS 704: a user cannot start the program at all)
 -- case
 machine: user 100 100
 host: chmod 444 "$PWD.overlay/etc/mnttab"
 step: setmnt
 stdin: t.in
-expect: exit 1
-expect: output contains '/etc/mnttab: cannot create'
+expect: exit 126
+expect: output contains 'Permission denied'

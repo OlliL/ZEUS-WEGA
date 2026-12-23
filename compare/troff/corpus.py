@@ -13,6 +13,7 @@ ORIG = 'usr/bin/troff'
 PROG = 'troff'
 CANDIDATES = {'wega': 'src/common/cmd/text/troff.d/troff'}
 SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+INPUT_FILES = ['usr/lib/tmac/tmac.an']	# -man works on the original's macros
 TIMEOUT = 60
 
 
