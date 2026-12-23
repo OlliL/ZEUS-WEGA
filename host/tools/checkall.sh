@@ -234,10 +234,14 @@ fi
 # the directories: the same names with the same modes (the guest's /tmp below tmp is not part of it)
 (cd $WEGA && dirmodes -mindepth 1 -type d ! -path './tmp/*' | sort -k2) > $T/dirs.wega
 (cd $I && dirmodes -mindepth 1 -type d | sort -k2) > $T/dirs.install
-if cmp -s $T/dirs.wega $T/dirs.install; then
-	result 'install directories' ok "`wc -l < $T/dirs.wega` directories, names and modes as in WEGA"
+# a directory WEGA does not have must be one of ZEUS 3.21, with its mode (usr/acu, increment 210)
+ZR=`sh $HERE/wegaroot.sh zeus` || ZR=
+{ cat $T/dirs.wega; [ -n "$ZR" ] && (cd $ZR && dirmodes -mindepth 1 -type d ! -path './tmp/*'); } > $T/dirs.known
+{ grep -vxF -f $T/dirs.install $T/dirs.wega | sed 's/^/missing: /'; grep -vxF -f $T/dirs.known $T/dirs.install | sed 's/^/not in WEGA or ZEUS: /'; } > $T/dirs.diff
+if [ ! -s $T/dirs.diff ]; then
+	result 'install directories' ok "`wc -l < $T/dirs.install` directories, names and modes as in WEGA, the new ones as in ZEUS"
 else
-	result 'install directories' fail "`diff $T/dirs.wega $T/dirs.install | head -6 | tr '\n' ' '`"
+	result 'install directories' fail "`head -6 $T/dirs.diff | tr '\n' ' '`"
 fi
 stamp '2 the install root of WEGA'
 

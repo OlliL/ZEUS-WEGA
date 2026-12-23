@@ -15,16 +15,16 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | Directory | files | exact | partial | source | sys3 | todo |
 |---|---|---|---|---|---|---|
 | [root](#root) | 8 | 0 | 0 | 0 | 1 | 7 |
-| [bin](#bin) | 103 | 0 | 96 | 1 | 4 | 2 |
-| [etc](#etc) | 78 | 2 | 50 | 8 | 1 | 17 |
-| [lib](#lib) | 31 | 8 | 22 | 0 | 0 | 1 |
-| [usr/bin](#usr-bin) | 145 | 3 | 126 | 0 | 5 | 11 |
-| [usr/lib](#usr-lib) | 758 | 65 | 99 | 7 | 13 | 574 |
+| [bin](#bin) | 103 | 6 | 90 | 1 | 4 | 2 |
+| [etc](#etc) | 78 | 8 | 44 | 8 | 1 | 17 |
+| [lib](#lib) | 31 | 28 | 2 | 0 | 0 | 1 |
+| [usr/bin](#usr-bin) | 145 | 5 | 124 | 0 | 5 | 11 |
+| [usr/lib](#usr-lib) | 758 | 86 | 84 | 7 | 13 | 568 |
 | [usr/sys](#usr-sys) | 59 | 0 | 0 | 0 | 2 | 57 |
-| [usr/other](#usr-other) | 90 | 6 | 7 | 2 | 40 | 35 |
-| [usr/include](#usr-include) | 96 | 0 | 81 | 0 | 1 | 14 |
+| [usr/other](#usr-other) | 90 | 8 | 7 | 2 | 40 | 33 |
+| [usr/include](#usr-include) | 96 | 92 | 0 | 0 | 0 | 4 |
 | [usr/man](#usr-man) | 557 | 0 | 0 | 476 | 16 | 65 |
-| **all** | 1925 | 84 | 481 | 494 | 83 | 783 |
+| **all** | 1925 | 233 | 351 | 494 | 82 | 765 |
 
 <a id="root"></a>
 ## root
@@ -48,12 +48,12 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/.contents` | data | - | todo | - | - |
 | `bin/acctcom` | binary E707 | `tmp/sys3/usr/src/cmd/acct/acctcom.c` | sys3 | - | - |
 | `bin/adb` | binary E711 | `src/common/cmd/adb` | partial | ccvw | libc-v21.a |
-| `bin/ar` | binary E707 | `src/common/cmd/ar.c` | partial | ccvm | libc-v21.a |
+| `bin/ar` | binary E707 | `src/common/cmd/ar.c` | exact | ccvm | libc.a |
 | `bin/as` | binary E711 | `src/common/cmd/plz/asm` | partial | ccv0z | libc-v20.a |
 | `bin/bc` | binary E707 | `src/common/cmd/bc` | partial | ccv0 | libc-v1.a |
-| `bin/cas` | binary E611 | `src/common/cmd/cas` | partial | ccvw | slibc-v11.a |
+| `bin/cas` | binary E611 | `src/common/cmd/cas` | exact | ccvw | slibc-v15.a |
 | `bin/cat` | binary E707 | `src/common/cmd/cat.c` | partial | ccv0p | libc-v11.a |
-| `bin/cc` | binary E707 | `src/common/cmd/cc` | partial | ccvw | libc-v8.a |
+| `bin/cc` | binary E707 | `src/common/cmd/cc` | exact | ccvw | libc-v15.a |
 | `bin/chgrp` | binary E707 | `src/common/cmd/chgrp.c` | partial | ccv1 | libc-v6.a |
 | `bin/chkdiff` | text | `src/common/cmd/chkdiff.sh` | partial | - | - |
 | `bin/chkin` | binary E707 | `src/common/cmd/zsc` | partial | ccvw | - |
@@ -87,7 +87,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/hd` | binary E707 | `src/common/cmd/od.c` | partial | ccv1l | libc-v3.a |
 | `bin/kill` | binary E707 | `src/common/cmd/kill.c` | partial | ccv0 | libc-v1.a |
 | `bin/last` | binary E707 | - | todo | - | - |
-| `bin/ld` | binary E711 | `src/common/cmd/ld` | partial | ccv1 | libc-v9.a |
+| `bin/ld` | binary E711 | `src/common/cmd/ld` | exact | ccvm | libc.a |
 | `bin/ln` | binary E707 | `src/common/cmd/mv.c` | partial | ccv1 | libc-v6.a |
 | `bin/local` | binary E707 | `src/common/cmd/remote` | partial | ccvz | libc-v14.a |
 | `bin/login` | binary E707 | `src/common/cmd/login.c` | partial | ccv1 | libc-v9.a |
@@ -117,10 +117,10 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/rmail` | binary E707 | `src/common/cmd/mail.c` | partial | ccvm | libc-v12.a |
 | `bin/rmdir` | binary E707 | `src/common/cmd/rmdir.c` | partial | ccv1j | libc-v10.a |
 | `bin/rsh` | binary E711 | `src/common/cmd/sh` | partial | ccv1 | libc-v9.a |
-| `bin/scc` | binary E707 | `src/common/cmd/cc` | partial | ccvw | libc-v8.a |
+| `bin/scc` | binary E707 | `src/common/cmd/cc` | exact | ccvw | libc-v15.a |
 | `bin/sh` | binary E711 | `src/common/cmd/sh` | partial | ccv1 | libc-v9.a |
 | `bin/size` | binary E707 | `src/common/cmd/size.c` | partial | ccv1l | libc-v3.a |
-| `bin/sld` | binary E611 | `src/common/cmd/sld` | partial | sccvw | slibc-v9.a |
+| `bin/sld` | binary E611 | `src/common/cmd/sld` | exact | sccvw | slibc.a |
 | `bin/sleep` | binary E707 | `src/common/cmd/sleep.c` | partial | ccv0 | libc-v1.a |
 | `bin/sort` | binary E707 | `src/common/cmd/sort.c` | partial | ccv1 | libc-v6.a |
 | `bin/stty` | binary E707 | `src/common/cmd/stty.c` | partial | cc | libc-v15.a |
@@ -165,7 +165,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/clri` | binary E707 | `src/common/cmd/clri.c` | partial | ccv0 | libc-v1.a |
 | `etc/crash` | binary E607 | - | todo | - | - |
 | `etc/cron` | binary E707 | `src/common/cmd/cron.c` | partial | ccv0 | libc-v1.a |
-| `etc/cshprofile` | text | `src/common/etc/cshprofile` | partial | - | - |
+| `etc/cshprofile` | text | `src/common/etc/cshprofile` | exact | - | - |
 | `etc/datem` | binary E707 | `src/common/cmd/datem.c` | partial | ccv1 | libc-v6.a |
 | `etc/dcheck` | binary E707 | `src/common/cmd/dcheck.c` | partial | ccv0 | libc-v1.a |
 | `etc/ddate` | data | - | todo | - | - |
@@ -185,7 +185,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/icpcntrl` | binary E707 | - | todo | - | - |
 | `etc/icpload` | binary E707 | - | todo | - | - |
 | `etc/init` | binary E707 | `src/common/cmd/init.c` | partial | ccv1 | libc-v9.a |
-| `etc/inittab` | text | `src/common/etc/inittab` | partial | - | - |
+| `etc/inittab` | text | `src/common/etc/inittab` | exact | - | - |
 | `etc/install` | text | `src/common/cmd/install.sh` | partial | - | - |
 | `etc/kdb` | binary E707 | `src/common/cmd/kdb.c` | partial | ccvm | libc-v8.a |
 | `etc/killall` | binary E607 | `src/common/cmd/killall.sh` | partial | - | - |
@@ -207,10 +207,10 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/mvdir` | text | `src/common/cmd/mvdir.sh` | partial | - | - |
 | `etc/ncheck` | binary E711 | `src/common/cmd/ncheck.c` | partial | cc | libc-v21.a |
 | `etc/package` | text | - | todo | - | - |
-| `etc/passwd` | text | `src/common/etc/passwd` | partial | - | - |
-| `etc/profile` | text | `src/common/etc/profile` | partial | - | - |
-| `etc/rc` | text | `src/common/etc/rc` | partial | - | - |
-| `etc/rc_csh` | text | `src/common/etc/rc_csh` | partial | - | - |
+| `etc/passwd` | text | `src/common/etc/passwd` | exact | - | - |
+| `etc/profile` | text | `src/common/etc/profile` | exact | - | - |
+| `etc/rc` | text | `src/common/etc/rc` | exact | - | - |
+| `etc/rc_csh` | text | `src/common/etc/rc_csh` | exact | - | - |
 | `etc/reservrc` | text | - | todo | - | - |
 | `etc/restor` | binary E711 | `src/wega/cmd/restor.c` | source | cc | libc.a |
 | `etc/rmuser` | text | `src/common/cmd/rmuser.sh` | partial | - | - |
@@ -244,31 +244,31 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `lib/asz2` | binary E705 | `src/common/cmd/plz/asm` | exact | ccv0z | libc-v20.a |
 | `lib/asz2d` | binary E705 | `src/common/cmd/plz/asm` | partial | ccv0z | libc-v20.a |
 | `lib/clist` | binary E707 | `src/common/cmd/clist.c` | exact | ccv0p | libc-v2.a |
-| `lib/cnvt.o` | binary E711 | `src/common/lib` | partial | ccv1 | - |
-| `lib/codgen` | binary E711 | `src/common/cmd/cc/codgen` | partial | ccv0p | libc-v5.a |
-| `lib/cparse` | binary E611 | `src/common/cmd/cc/cparse` | partial | ccv0p | libc-v7.a |
-| `lib/cpp` | binary E707 | `src/common/cmd/cc/cpp` | partial | ccv0p | libc-v2.a |
+| `lib/cnvt.o` | binary E711 | `src/common/lib` | exact | ccvz | n/a (object) |
+| `lib/codgen` | binary E711 | `src/common/cmd/cc/codgen` | exact | ccvz | libc-v15.a |
+| `lib/cparse` | binary E611 | `src/common/cmd/cc/cparse` | exact | sccvz | slibc-v15.a |
+| `lib/cpp` | binary E707 | `src/common/cmd/cc/cpp` | exact | ccvz | libc-v15.a |
 | `lib/crt0.o` | binary E711 | `src/common/lib/libc/nonseg/csu` | exact | as | n/a (object) |
-| `lib/doprnt.o` | binary E711 | `src/common/lib` | partial | ccv1 | - |
+| `lib/doprnt.o` | binary E711 | `src/common/lib` | exact | ccvz | n/a (object) |
 | `lib/ex2.13strings` | text | `src/common/cmd/ex` | exact | ccvw | - |
-| `lib/gopt` | binary E611 | `src/common/cmd/cc/gopt` | partial | ccvw | slibc-v12.a |
-| `lib/libc.a` | archive | `src/common/lib/libc` | partial | ccvl | n/a (archive) |
-| `lib/libl.a` | archive | `src/common/lib/libl` | partial | ccv1 | n/a (archive) |
-| `lib/libm.a` | archive | `src/common/lib/libm` | partial | ccv1 | n/a (archive) |
-| `lib/liby.a` | archive | `src/common/lib/liby` | partial | ccv1 | n/a (archive) |
+| `lib/gopt` | binary E611 | `src/common/cmd/cc/gopt` | exact | ccvw | slibc-v12.a |
+| `lib/libc.a` | archive | `src/common/lib/libc` | exact | ccvl | n/a (archive) |
+| `lib/libl.a` | archive | `src/common/lib/libl` | exact | ccv1 | n/a (archive) |
+| `lib/libm.a` | archive | `src/common/lib/libm` | exact | ccv1 | n/a (archive) |
+| `lib/liby.a` | archive | `src/common/lib/liby` | exact | ccv1 | n/a (archive) |
 | `lib/mcrt0.o` | binary E711 | `src/common/lib` | exact | as | n/a (object) |
-| `lib/popt` | binary E711 | `src/common/cmd/cc/popt` | partial | ccv0p | libc-v5.a |
-| `lib/scnvt.o` | binary E607 | `src/common/lib` | partial | sccv1 | - |
-| `lib/scodgen` | binary E711 | `src/common/cmd/cc/codgen` | partial | ccv0p | libc-v5.a |
-| `lib/scparse` | binary E611 | `src/common/cmd/cc/cparse` | partial | ccv0p | libc-v7.a |
+| `lib/popt` | binary E711 | `src/common/cmd/cc/popt` | exact | ccvz | libc-v15.a |
+| `lib/scnvt.o` | binary E607 | `src/common/lib` | exact | sccvz | n/a (object) |
+| `lib/scodgen` | binary E711 | `src/common/cmd/cc/codgen` | exact | ccvz | libc-v15.a |
+| `lib/scparse` | binary E611 | `src/common/cmd/cc/cparse` | exact | sccvz | slibc-v15.a |
 | `lib/scrt0.o` | binary E607 | `src/common/lib/libc/seg/csu` | exact | as | n/a (object) |
-| `lib/sdoprnt.o` | binary E607 | `src/common/lib` | partial | sccv1 | - |
-| `lib/slibc.a` | archive | `src/common/lib/libc` | partial | sccvl | n/a (archive) |
-| `lib/slibl.a` | archive | `src/common/lib/libl` | partial | sccv1 | n/a (archive) |
-| `lib/slibm.a` | archive | `src/common/lib/libm` | partial | sccv1 | n/a (archive) |
-| `lib/sliby.a` | archive | `src/common/lib/liby` | partial | sccv1 | n/a (archive) |
+| `lib/sdoprnt.o` | binary E607 | `src/common/lib` | exact | sccvz | n/a (object) |
+| `lib/slibc.a` | archive | `src/common/lib/libc` | exact | sccvl | n/a (archive) |
+| `lib/slibl.a` | archive | `src/common/lib/libl` | exact | sccv1 | n/a (archive) |
+| `lib/slibm.a` | archive | `src/common/lib/libm` | exact | sccv1 | n/a (archive) |
+| `lib/sliby.a` | archive | `src/common/lib/liby` | exact | sccv1 | n/a (archive) |
 | `lib/smcrt0.o` | binary E607 | `src/common/lib` | exact | as | n/a (object) |
-| `lib/spopt` | binary E711 | `src/common/cmd/cc/popt` | partial | ccv0p | libc-v5.a |
+| `lib/spopt` | binary E711 | `src/common/cmd/cc/popt` | exact | ccvz | libc-v15.a |
 
 <a id="usr-bin"></a>
 ## usr/bin
@@ -337,7 +337,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/join` | binary E707 | `src/common/cmd/join.c` | partial | ccv0 | libc-v1.a |
 | `usr/bin/learn` | binary E711 | - | todo | - | - |
 | `usr/bin/leave` | binary E707 | - | todo | - | - |
-| `usr/bin/lex` | binary E711 | `src/common/cmd/lex` | partial | ccv1l | libc-v3.a |
+| `usr/bin/lex` | binary E711 | `src/common/cmd/lex` | exact | ccv1l | libc-v3.a |
 | `usr/bin/line` | binary E707 | `src/common/cmd/line.c` | partial | ccv0 | libc-v1.a |
 | `usr/bin/lint` | text | `src/common/cmd/lint.sh` | partial | - | - |
 | `usr/bin/logname` | binary E707 | `src/common/cmd/logname.c` | partial | ccv1 | libc-v4.a |
@@ -417,7 +417,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/xargs` | binary E707 | `src/common/cmd/xargs.c` | partial | ccv1 | libc-v4.a |
 | `usr/bin/xq` | binary E711 | `src/common/cmd/queuer` | partial | ccvw | libc-v21.a |
 | `usr/bin/xstr` | binary E707 | `src/common/cmd/xstr.c` | partial | ccv0p | libc-v11.a |
-| `usr/bin/yacc` | binary E611 | `src/common/cmd/yacc` | partial | ccvw | slibc-v13.a |
+| `usr/bin/yacc` | binary E611 | `src/common/cmd/yacc` | exact | ccvw | slibc-v13.a |
 | `usr/bin/zmenu` | binary E711 | `src/common/cmd/zmenu` | exact | ccv0 | libcurses-v1.a |
 | `usr/bin/zmprint` | binary E711 | `src/common/cmd/zmenu` | exact | ccv0 | libc-v1.a |
 
@@ -1063,18 +1063,18 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/learn/play/.contents` | data | - | todo | - | - |
 | `usr/lib/learn/tee` | binary E707 | `src/common/cmd/tee.c` | source | ccv1 | libc-v4.a |
 | `usr/lib/lex/.contents` | data | - | todo | - | - |
-| `usr/lib/lex/ncform` | text | `src/common/lib/libl` | partial | ccv1 | - |
+| `usr/lib/lex/ncform` | text | `src/common/lib/libl` | exact | ccv1 | - |
 | `usr/lib/lib.b` | text | `src/common/cmd/bc` | exact | ccv0 | libc-v1.a |
-| `usr/lib/libPW.a` | archive | `src/common/lib/libPW` | partial | ccv1 | n/a (archive) |
-| `usr/lib/libacu.a` | archive | - | todo | - | - |
-| `usr/lib/libcisam.a` | archive | `src/common/lib/libcisam` | partial | ccv1c | n/a (archive) |
-| `usr/lib/libcurses.a` | archive | `src/common/lib/libcurses` | partial | ccvw | n/a (archive) |
-| `usr/lib/libdm.a` | archive | - | todo | - | - |
-| `usr/lib/libmp.a` | archive | `src/common/lib/libmp` | partial | ccv1 | n/a (archive) |
-| `usr/lib/libp.a` | archive | `src/common/lib/libp` | partial | ccvw | n/a (archive) |
-| `usr/lib/libscreen.a` | archive | `src/common/lib/libscreen` | partial | ccv1 | n/a (archive) |
-| `usr/lib/libtermlib.a` | archive | `src/common/lib/libtermlib` | partial | ccv1 | n/a (archive) |
-| `usr/lib/libz8000.a` | archive | - | todo | - | - |
+| `usr/lib/libPW.a` | archive | `src/common/lib/libPW` | exact | ccvl | n/a (archive) |
+| `usr/lib/libacu.a` | archive | `src/common/lib/libacu` | exact | ccvl | n/a (archive) |
+| `usr/lib/libcisam.a` | archive | `src/common/lib/libcisam` | exact | ccv1c | n/a (archive) |
+| `usr/lib/libcurses.a` | archive | `src/common/lib/libcurses` | exact | ccvl | n/a (archive) |
+| `usr/lib/libdm.a` | archive | `src/common/lib/libdm` | exact | ccv1 | n/a (archive) |
+| `usr/lib/libmp.a` | archive | `src/common/lib/libmp` | exact | ccv1 | n/a (archive) |
+| `usr/lib/libp.a` | archive | `src/common/lib/libp` | exact | ccvw | n/a (archive) |
+| `usr/lib/libscreen.a` | archive | `src/common/lib/libscreen` | exact | ccv1 | n/a (archive) |
+| `usr/lib/libtermlib.a` | archive | `src/common/lib/libtermlib` | exact | ccv1 | n/a (archive) |
+| `usr/lib/libz8000.a` | archive | `src/common/lib/libz8000` | exact | ccvw | n/a (archive) |
 | `usr/lib/lint1` | binary E711 | `src/common/cmd/lint` | partial | ccvw | - |
 | `usr/lib/lint2` | binary E711 | `src/common/cmd/lint` | partial | ccvw | - |
 | `usr/lib/llib-lc` | text | `src/common/cmd/lint` | partial | ccvw | - |
@@ -1114,15 +1114,15 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/screen/.contents` | data | - | todo | - | - |
 | `usr/lib/screen/vlshelp` | text | `src/common/cmd/screen` | exact | ccv0 | libc-v1.a |
 | `usr/lib/screen/vnewshelp` | text | `src/common/cmd/screen` | exact | ccv0 | libc-v1.a |
-| `usr/lib/slibPW.a` | archive | `src/common/lib/libPW` | partial | sccv1 | n/a (archive) |
-| `usr/lib/slibacu.a` | archive | - | todo | - | - |
-| `usr/lib/slibcisam.a` | archive | `src/common/lib/libcisam` | partial | sccv1c | n/a (archive) |
-| `usr/lib/slibcurses.a` | archive | `src/common/lib/libcurses` | partial | sccvw | n/a (archive) |
-| `usr/lib/slibdm.a` | archive | - | todo | - | - |
-| `usr/lib/slibmp.a` | archive | `src/common/lib/libmp` | partial | sccv1 | n/a (archive) |
-| `usr/lib/slibscreen.a` | archive | `src/common/lib/libscreen` | partial | sccv1 | n/a (archive) |
-| `usr/lib/slibtermlib.a` | archive | `src/common/lib/libtermlib` | partial | sccv1 | n/a (archive) |
-| `usr/lib/slibz8000.a` | archive | - | todo | - | - |
+| `usr/lib/slibPW.a` | archive | `src/common/lib/libPW` | exact | sccvl | n/a (archive) |
+| `usr/lib/slibacu.a` | archive | `src/common/lib/libacu` | exact | sccvl | n/a (archive) |
+| `usr/lib/slibcisam.a` | archive | `src/common/lib/libcisam` | exact | sccv1c | n/a (archive) |
+| `usr/lib/slibcurses.a` | archive | `src/common/lib/libcurses` | exact | sccvl | n/a (archive) |
+| `usr/lib/slibdm.a` | archive | `src/common/lib/libdm` | exact | sccv1 | n/a (archive) |
+| `usr/lib/slibmp.a` | archive | `src/common/lib/libmp` | exact | sccv1 | n/a (archive) |
+| `usr/lib/slibscreen.a` | archive | `src/common/lib/libscreen` | exact | sccv1 | n/a (archive) |
+| `usr/lib/slibtermlib.a` | archive | `src/common/lib/libtermlib` | exact | sccv1 | n/a (archive) |
+| `usr/lib/slibz8000.a` | archive | `src/common/lib/libz8000` | exact | sccvw | n/a (archive) |
 | `usr/lib/spell` | binary E707 | `src/common/cmd/spell` | partial | ccv0 | libc-v1.a |
 | `usr/lib/suftab` | data | `src/common/cmd/text/roff.d` | exact | ccv1m | libc-v9.a |
 | `usr/lib/tabset/.contents` | data | - | todo | - | - |
@@ -1183,7 +1183,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/vtz/numpad` | text | - | todo | - | - |
 | `usr/lib/vtz/vipad` | text | - | todo | - | - |
 | `usr/lib/whatis` | text | `src/common/cmd/whatis.c` | source | ccv0p | libc-v11.a |
-| `usr/lib/yaccpar` | text | `src/common/cmd/yacc` | partial | ccvw | slibc-v13.a |
+| `usr/lib/yaccpar` | text | `src/common/cmd/yacc` | exact | ccvw | slibc-v13.a |
 
 <a id="usr-sys"></a>
 ## usr/sys
@@ -1257,8 +1257,8 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 |---|---|---|---|---|---|
 | `usr/.contents` | data | - | todo | - | - |
 | `usr/acu/.contents` | data | - | todo | - | - |
-| `usr/acu/acucap` | text | - | todo | - | - |
-| `usr/acu/acutype` | text | - | todo | - | - |
+| `usr/acu/acucap` | text | `src/common/lib/libacu` | exact | ccvl | - |
+| `usr/acu/acutype` | text | `src/common/lib/libacu` | exact | ccvl | - |
 | `usr/adm/.contents` | data | - | todo | - | - |
 | `usr/adm/wtmp` | data | - | todo | - | - |
 | `usr/boot` | binary E707 | - | todo | - | - |
@@ -1352,101 +1352,101 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | File | Source | Status |
 |---|---|---|
 | `usr/include/.contents` | - | todo |
-| `usr/include/alarm.h` | `src/common/head/alarm.h` | partial |
-| `usr/include/ar.h` | `src/common/head/ar.h` | partial |
-| `usr/include/assert.h` | `src/common/head/assert.h` | partial |
-| `usr/include/core.h` | `src/common/head/core.h` | partial |
-| `usr/include/ct.h` | `src/common/head/ct.h` | partial |
-| `usr/include/ctype.h` | `src/common/head/ctype.h` | partial |
-| `usr/include/curses.h` | `src/common/head/curses.h` | partial |
-| `usr/include/dial.h` | - | todo |
-| `usr/include/disasm.h` | `src/common/head/disasm.h` | partial |
-| `usr/include/dumprestor.h` | `src/common/head/dumprestor.h` | partial |
-| `usr/include/errno.h` | `src/common/head/errno.h` | partial |
-| `usr/include/execargs.h` | `src/common/head/execargs.h` | partial |
-| `usr/include/fatal.h` | `src/common/head/fatal.h` | partial |
-| `usr/include/fcntl.h` | `src/common/head/fcntl.h` | partial |
-| `usr/include/ff.h` | `src/common/head/ff.h` | partial |
-| `usr/include/grp.h` | `src/common/head/grp.h` | partial |
-| `usr/include/iocalls.h` | `src/common/head/iocalls.h` | partial |
-| `usr/include/isam.h` | `src/common/head/isam.h` | partial |
+| `usr/include/alarm.h` | `src/common/head/alarm.h` | exact |
+| `usr/include/ar.h` | `src/common/head/ar.h` | exact |
+| `usr/include/assert.h` | `src/common/head/assert.h` | exact |
+| `usr/include/core.h` | `src/common/head/core.h` | exact |
+| `usr/include/ct.h` | `src/common/head/ct.h` | exact |
+| `usr/include/ctype.h` | `src/common/head/ctype.h` | exact |
+| `usr/include/curses.h` | `src/common/head/curses.h` | exact |
+| `usr/include/dial.h` | `src/common/head/dial.h` | exact |
+| `usr/include/disasm.h` | `src/common/head/disasm.h` | exact |
+| `usr/include/dumprestor.h` | `src/common/head/dumprestor.h` | exact |
+| `usr/include/errno.h` | `src/common/head/errno.h` | exact |
+| `usr/include/execargs.h` | `src/common/head/execargs.h` | exact |
+| `usr/include/fatal.h` | `src/common/head/fatal.h` | exact |
+| `usr/include/fcntl.h` | `src/common/head/fcntl.h` | exact |
+| `usr/include/ff.h` | `src/common/head/ff.h` | exact |
+| `usr/include/grp.h` | `src/common/head/grp.h` | exact |
+| `usr/include/iocalls.h` | `src/common/head/iocalls.h` | exact |
+| `usr/include/isam.h` | `src/common/head/isam.h` | exact |
 | `usr/include/local/.contents` | - | todo |
-| `usr/include/local/uparm.h` | `src/common/head/local/uparm.h` | partial |
-| `usr/include/macros.h` | `src/common/head/macros.h` | partial |
-| `usr/include/math.h` | `src/common/head/math.h` | partial |
-| `usr/include/misc.h` | `src/common/head/misc.h` | partial |
-| `usr/include/mmu.h` | `src/common/head/mmu.h` | partial |
-| `usr/include/mnttab.h` | `src/common/head/mnttab.h` | partial |
-| `usr/include/mp.h` | `src/common/head/mp.h` | partial |
-| `usr/include/nlist.h` | `src/common/head/nlist.h` | partial |
-| `usr/include/pwd.h` | `src/common/head/pwd.h` | partial |
-| `usr/include/regexp.h` | `src/common/head/regexp.h` | partial |
-| `usr/include/s.out.h` | `src/common/head/s.out.h` | partial |
-| `usr/include/saio.h` | `src/common/head/saio.h` | partial |
-| `usr/include/screen.h` | `src/common/head/screen.h` | partial |
-| `usr/include/segio.h` | `src/common/head/segio.h` | partial |
-| `usr/include/setret.h` | `src/common/head/setret.h` | partial |
-| `usr/include/sgtty.h` | `src/common/head/sgtty.h` | partial |
-| `usr/include/signal.h` | `src/common/head/signal.h` | partial |
-| `usr/include/spool.h` | `src/common/head/spool.h` | partial |
-| `usr/include/ssignal.h` | `src/common/head/ssignal.h` | partial |
-| `usr/include/stdio.h` | `src/common/head/stdio.h` | partial |
+| `usr/include/local/uparm.h` | `src/common/head/local/uparm.h` | exact |
+| `usr/include/macros.h` | `src/common/head/macros.h` | exact |
+| `usr/include/math.h` | `src/common/head/math.h` | exact |
+| `usr/include/misc.h` | `src/common/head/misc.h` | exact |
+| `usr/include/mmu.h` | `src/common/head/mmu.h` | exact |
+| `usr/include/mnttab.h` | `src/common/head/mnttab.h` | exact |
+| `usr/include/mp.h` | `src/common/head/mp.h` | exact |
+| `usr/include/nlist.h` | `src/common/head/nlist.h` | exact |
+| `usr/include/pwd.h` | `src/common/head/pwd.h` | exact |
+| `usr/include/regexp.h` | `src/common/head/regexp.h` | exact |
+| `usr/include/s.out.h` | `src/common/head/s.out.h` | exact |
+| `usr/include/saio.h` | `src/common/head/saio.h` | exact |
+| `usr/include/screen.h` | `src/common/head/screen.h` | exact |
+| `usr/include/segio.h` | `src/common/head/segio.h` | exact |
+| `usr/include/setret.h` | `src/common/head/setret.h` | exact |
+| `usr/include/sgtty.h` | `src/?` | exact |
+| `usr/include/signal.h` | `src/common/head/signal.h` | exact |
+| `usr/include/spool.h` | `src/common/head/spool.h` | exact |
+| `usr/include/ssignal.h` | `src/common/head/ssignal.h` | exact |
+| `usr/include/stdio.h` | `src/common/head/stdio.h` | exact |
 | `usr/include/sys/.contents` | - | todo |
-| `usr/include/sys/acct.h` | `src/common/head/sys/acct.h` | partial |
-| `usr/include/sys/block0.h` | - | todo |
-| `usr/include/sys/buf.h` | `src/common/head/sys/buf.h` | partial |
-| `usr/include/sys/callo.h` | `src/common/head/sys/callo.h` | partial |
-| `usr/include/sys/cio.h` | - | todo |
-| `usr/include/sys/conf.h` | `src/common/head/sys/conf.h` | partial |
-| `usr/include/sys/ct.h` | `src/common/head/sys/ct.h` | partial |
-| `usr/include/sys/dir.h` | `src/common/head/sys/dir.h` | partial |
-| `usr/include/sys/fblk.h` | `src/common/head/sys/fblk.h` | partial |
-| `usr/include/sys/file.h` | `src/common/head/sys/file.h` | partial |
-| `usr/include/sys/filsys.h` | `src/common/head/sys/filsys.h` | partial |
+| `usr/include/sys/acct.h` | `src/common/head/sys/acct.h` | exact |
+| `usr/include/sys/block0.h` | `src/?` | exact |
+| `usr/include/sys/buf.h` | `src/?` | exact |
+| `usr/include/sys/callo.h` | `src/common/head/sys/callo.h` | exact |
+| `usr/include/sys/cio.h` | `src/?` | exact |
+| `usr/include/sys/conf.h` | `src/?` | exact |
+| `usr/include/sys/ct.h` | `src/common/head/sys/ct.h` | exact |
+| `usr/include/sys/dir.h` | `src/common/head/sys/dir.h` | exact |
+| `usr/include/sys/fblk.h` | `src/common/head/sys/fblk.h` | exact |
+| `usr/include/sys/file.h` | `src/?` | exact |
+| `usr/include/sys/filsys.h` | `src/common/head/sys/filsys.h` | exact |
 | `usr/include/sys/icp/.contents` | - | todo |
-| `usr/include/sys/icp/icp.h` | - | todo |
-| `usr/include/sys/icp/icpcomm.h` | - | todo |
-| `usr/include/sys/icp/iih.h` | - | todo |
-| `usr/include/sys/ino.h` | `src/common/head/sys/ino.h` | partial |
-| `usr/include/sys/inode.h` | `src/common/head/sys/inode.h` | partial |
-| `usr/include/sys/iobuf.h` | `src/common/head/sys/iobuf.h` | partial |
-| `usr/include/sys/ioctl.h` | `src/common/head/sys/ioctl.h` | partial |
-| `usr/include/sys/kcore.h` | - | todo |
-| `usr/include/sys/lockblk.h` | `src/common/head/sys/lockblk.h` | partial |
-| `usr/include/sys/lpio.h` | `src/common/head/sys/lpio.h` | partial |
-| `usr/include/sys/map.h` | `src/common/head/sys/map.h` | partial |
-| `usr/include/sys/mmu.h` | `src/common/head/sys/mmu.h` | partial |
-| `usr/include/sys/mount.h` | `src/common/head/sys/mount.h` | partial |
-| `usr/include/sys/param.h` | `src/common/head/sys/param.h` | partial |
-| `usr/include/sys/pk.h` | `src/common/head/sys/pk.h` | partial |
-| `usr/include/sys/prim.h` | `src/common/head/sys/prim.h` | partial |
-| `usr/include/sys/proc.h` | `src/common/head/sys/proc.h` | partial |
-| `usr/include/sys/s.out.h` | `src/common/head/sys/s.out.h` | partial |
-| `usr/include/sys/scc.h` | - | todo |
-| `usr/include/sys/sched.h` | - | todo |
-| `usr/include/sys/signal.h` | `tmp/sys3/usr/src/head/signal.h` | sys3 |
-| `usr/include/sys/stat.h` | `src/common/head/sys/stat.h` | partial |
-| `usr/include/sys/state.h` | `src/common/head/sys/state.h` | partial |
-| `usr/include/sys/sysinfo.h` | `src/common/head/sys/sysinfo.h` | partial |
-| `usr/include/sys/sysparm.h` | `src/common/head/sys/sysparm.h` | partial |
-| `usr/include/sys/systm.h` | `src/common/head/sys/systm.h` | partial |
-| `usr/include/sys/termio.h` | `src/common/head/sys/termio.h` | partial |
-| `usr/include/sys/text.h` | `src/common/head/sys/text.h` | partial |
-| `usr/include/sys/timeb.h` | `src/common/head/sys/timeb.h` | partial |
-| `usr/include/sys/times.h` | `src/common/head/sys/times.h` | partial |
-| `usr/include/sys/ttold.h` | `src/common/head/sys/ttold.h` | partial |
-| `usr/include/sys/tty.h` | `src/common/head/sys/tty.h` | partial |
-| `usr/include/sys/types.h` | `src/common/head/sys/types.h` | partial |
-| `usr/include/sys/user.h` | `src/common/head/sys/user.h` | partial |
-| `usr/include/sys/utsname.h` | `src/common/head/sys/utsname.h` | partial |
-| `usr/include/termenv.h` | `src/common/head/termenv.h` | partial |
-| `usr/include/termio.h` | `src/common/head/termio.h` | partial |
-| `usr/include/time.h` | `src/common/head/time.h` | partial |
-| `usr/include/tp_defs.h` | `src/common/head/tp_defs.h` | partial |
-| `usr/include/ustat.h` | `src/common/head/ustat.h` | partial |
-| `usr/include/utmp.h` | `src/common/head/utmp.h` | partial |
-| `usr/include/varargs.h` | `src/common/head/varargs.h` | partial |
-| `usr/include/whoami.h` | - | todo |
+| `usr/include/sys/icp/icp.h` | `src/?` | exact |
+| `usr/include/sys/icp/icpcomm.h` | `src/?` | exact |
+| `usr/include/sys/icp/iih.h` | `src/?` | exact |
+| `usr/include/sys/ino.h` | `src/common/head/sys/ino.h` | exact |
+| `usr/include/sys/inode.h` | `src/common/head/sys/inode.h` | exact |
+| `usr/include/sys/iobuf.h` | `src/common/head/sys/iobuf.h` | exact |
+| `usr/include/sys/ioctl.h` | `src/?` | exact |
+| `usr/include/sys/kcore.h` | `src/?` | exact |
+| `usr/include/sys/lockblk.h` | `src/common/head/sys/lockblk.h` | exact |
+| `usr/include/sys/lpio.h` | `src/common/head/sys/lpio.h` | exact |
+| `usr/include/sys/map.h` | `src/common/head/sys/map.h` | exact |
+| `usr/include/sys/mmu.h` | `src/?` | exact |
+| `usr/include/sys/mount.h` | `src/common/head/sys/mount.h` | exact |
+| `usr/include/sys/param.h` | `src/?` | exact |
+| `usr/include/sys/pk.h` | `src/common/head/sys/pk.h` | exact |
+| `usr/include/sys/prim.h` | `src/common/head/sys/prim.h` | exact |
+| `usr/include/sys/proc.h` | `src/?` | exact |
+| `usr/include/sys/s.out.h` | `src/common/head/sys/s.out.h` | exact |
+| `usr/include/sys/scc.h` | `src/?` | exact |
+| `usr/include/sys/sched.h` | `src/?` | exact |
+| `usr/include/sys/signal.h` | `src/common/head/sys/signal.h` | exact |
+| `usr/include/sys/stat.h` | `src/common/head/sys/stat.h` | exact |
+| `usr/include/sys/state.h` | `src/?` | exact |
+| `usr/include/sys/sysinfo.h` | `src/common/head/sys/sysinfo.h` | exact |
+| `usr/include/sys/sysparm.h` | `src/?` | exact |
+| `usr/include/sys/systm.h` | `src/?` | exact |
+| `usr/include/sys/termio.h` | `src/common/head/sys/termio.h` | exact |
+| `usr/include/sys/text.h` | `src/common/head/sys/text.h` | exact |
+| `usr/include/sys/timeb.h` | `src/common/head/sys/timeb.h` | exact |
+| `usr/include/sys/times.h` | `src/common/head/sys/times.h` | exact |
+| `usr/include/sys/ttold.h` | `src/common/head/sys/ttold.h` | exact |
+| `usr/include/sys/tty.h` | `src/?` | exact |
+| `usr/include/sys/types.h` | `src/common/head/sys/types.h` | exact |
+| `usr/include/sys/user.h` | `src/?` | exact |
+| `usr/include/sys/utsname.h` | `src/common/head/sys/utsname.h` | exact |
+| `usr/include/termenv.h` | `src/common/head/termenv.h` | exact |
+| `usr/include/termio.h` | `src/common/head/termio.h` | exact |
+| `usr/include/time.h` | `src/common/head/time.h` | exact |
+| `usr/include/tp_defs.h` | `src/common/head/tp_defs.h` | exact |
+| `usr/include/ustat.h` | `src/common/head/ustat.h` | exact |
+| `usr/include/utmp.h` | `src/common/head/utmp.h` | exact |
+| `usr/include/varargs.h` | `src/common/head/varargs.h` | exact |
+| `usr/include/whoami.h` | `src/?` | exact |
 
 <a id="usr-man"></a>
 ## usr/man
