@@ -71,3 +71,7 @@ Status: active (owner 2026-12-23), before the next programs of 230.
 - Owner 2026-12-23: no marks for the cases made from our own sources (4600 of the 6000 differences of WEGA: the compiler of 3.21 against that of 3.1; a mark holds the exact difference, so every change of
   a source would make checkall fail). They run on ZEUS only, as long as the program is the same file in both trees (`proved_on_zeus`, measured in each run; a native program is the same anyhow); when it
   differs, they run on WEGA again. The cases written by hand stay on both systems, with marks for what is intended.
+- First complete checkall with both trees (2026-12-23, 2 h 7 min, the corpora 1 h 56 min): ZEUS identical in all 270 corpora (vnews and uucico corrected afterwards), 11042 cases of WEGA left to
+  ZEUS, 5873 taken over. WEGA: 224 of 323 corpora identical, 1296 of 13502 cases differ (556 of them codgen, scodgen, cparse, scparse), unmarked yet. Looked at one of each corpus. Intended: the texts
+  "Wega", the modes 644 of /etc/mnttab and the logfile, the uucp of ZEUS, fsck checks the free counts (#285), the zone of uuxqt from the kernel. Of ZEUS 3.21 itself: admin -ax dies (#622).
+  To look at before marking: lp_nf, text_nf (banner-from), man show, code eighth-bit, local, nroff and troff x-options, reset from-raw, su root-dash-longshell, ex filter, pwck, sh script-binary.
