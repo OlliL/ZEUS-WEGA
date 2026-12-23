@@ -38,8 +38,9 @@ it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findi
   passes; `host/VERSIONS.md` (`host/tools/versions.py`) shows the state of all.
 - What a program of ZEUS changes against WEGA 3.1 in content and function goes into `CHANGELOG.md` (one short line per program,
   "New Features" or "Fixed Bugs" with the issue, which is closed with it).
-  An issue is closed when what is delivered (`make shipinstall`: the shipped build) no longer has the fault, on both systems, in every program it names,
-  and its line stands in `CHANGELOG.md`; the byte-identical build may keep it. One that is fixed for one system or in some programs only stays open.
+  An issue is closed when the source without -DSHIPPED no longer has the fault, on both systems, in every program it names, and its line stands in
+  `CHANGELOG.md`. A fix under -DSHIPPED only does not count (owner 2026-12-23: the shipped build is never delivered): the issue stays open, with the label
+  `fixed-in-shipped`, and no line in the changelog. One that is fixed for one system or in some programs only stays open too.
   It stands under the place of its source (src/common, src/wega, src/zeus; what an `#ifdef` makes for one system only: "(ZEUS only)" or
   "(WEGA only)" in front of it), there under cmd, lib, uts or etc, new features and fixed bugs apart, in the order
   of the alphabet; an issue is written `#N`, `host/tools/changelog_links.py` then makes the links (GitHub links no bare number in a file).

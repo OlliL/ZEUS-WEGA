@@ -79,7 +79,7 @@ install::
 	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
 	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX) VARIANT=$(VARIANT)
 
-# The whole tree of the system by the shipped tools (cc, scc, cas, ld of the system, -DSHIPPED): what is delivered, and what the corpora test
+# The whole tree of the system by the shipped tools (cc, scc, cas, ld of the system, -DSHIPPED): what the corpora test
 # (increment 235). The new libraries must be those of /lib and /usr/lib while the commands
 # are built (under the emulator: Z8K_OVERLAY, a layer with them); a source tree serves one system only.
 shipinstall::

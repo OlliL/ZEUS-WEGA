@@ -99,17 +99,14 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **acctdusg**: a login name of 8 characters has room for its end.
 - **accton**: no second message "accton error::" behind its own ([#32]).
 - **admin**, **get**, **prs**, **rmchg**: the messages for included and excluded deltas come again ([#449]; not yet in comb, delta, unget).
-- **awk**: a regular expression of 256 leaves or more is refused ("regular expression too long"); it overran three tables ([#591]).
 - **cas**: r0 as index or base register and rr0 as base or indirect register are errors ("Cannot use r0 as an index register", ...), as r0 behind `@` was; the end of the file inside a comment is an error (WEGA 3.1 read on for ever); an operator with operands of a wrong type gives 0 behind its message (WEGA 3.1: what a register held, up to a crash; [#513]); `^O` of a constant gives the constant ([#554]); a long symbol name whose length less 7 is a multiple of 14 takes one entry less.
 - **codgen**, **scodgen**: the exit code of a function gets all its values ([#190]); no test of an operator class against an operator while a tree is read ([#189]).
-- **cparse**, **scparse**: an initialized structure that is never defined (`struct s x = { 1 };`) gives a message; the pass of ZEUS 3.21 died ([#154]).
 - **cparse**, **scparse**: `typedef void NAME;` and `->` behind an array of structures are accepted; an octal constant whose digits exceed 16 bits is a long also when its value is cut back to them; the .S file has no members for a structure used but never defined ([#154], [#178]; its tag is undefined now); no right operand is read for `!` ([#153]).
 - **cpp**: the hexadecimal digits a to f (A to F) in `#if` have the values 10 to 15; WEGA 3.1 took 0 to 5.
 - **cu**: the number of characters after `~%put` and a diversion is right ([#398], not yet the one of an interrupted `~%put`).
 - **df**: the result of `calloc` is tested, not the address it goes to ([#353]).
 - **dqueuer**: its functions for the signals SEGV to PIPE are installed ([#305]).
 - **ed**: the first line of a file is read for its tab specification only; WEGA 3.1 read it for nothing ([#4]).
-- **error**: a line without words is skipped; it was classified by what lies behind the word list ([#592]).
 - **fsck**: the counts of free blocks and free i-nodes in the super block are checked and set right ([#285]); a mounted file system is found with `ustat` ([#284]).
 - (ZEUS only) **fsdb**: a byte is read and written with its value; the original of ZEUS 3.21 wrote 0 ([#610]).
 - **getfile**: after a refused file and at the end of a file the answer of the local system is read into the variable, not to an address made of its value ([#355]).
@@ -126,9 +123,7 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change a delta of another user; WEGA 3.1 asked for the owner of both.
 - **sld**: a long symbol name takes one table entry for each 14 bytes behind the first 8, as in the object file (WEGA 3.1 counted 16); its entries no longer keep an old hash slot; the list of the archive members holds 512 entries (256) and its overflow is an error.
 - **uucp**, **uux**, **uucico**: a copy into a directory no longer takes the search permission from the directory ([#403]).
-- **vi**, **leave**, faults only of builds after WEGA 3.1: the interrupt in the command mode of vi was lost ([#633]); leave went on calling with nobody logged in ([#636]).
 - **whois**: the messages for a wrong field name show the name also in the byte-identical build ([#562]).
-- **yacc**: a negative number of the tables in `y.tab.c` is written ` -40`, not `-  40` (the printf of the slibc of ZEUS 3.21; [#609]).
 
 #### common/lib
 
@@ -220,8 +215,6 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#560]: https://github.com/OlliL/ZEUS-WEGA/issues/560
 [#562]: https://github.com/OlliL/ZEUS-WEGA/issues/562
 [#586]: https://github.com/OlliL/ZEUS-WEGA/issues/586
-[#591]: https://github.com/OlliL/ZEUS-WEGA/issues/591
-[#592]: https://github.com/OlliL/ZEUS-WEGA/issues/592
 [#596]: https://github.com/OlliL/ZEUS-WEGA/issues/596
 [#597]: https://github.com/OlliL/ZEUS-WEGA/issues/597
 [#601]: https://github.com/OlliL/ZEUS-WEGA/issues/601
@@ -231,10 +224,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#606]: https://github.com/OlliL/ZEUS-WEGA/issues/606
 [#607]: https://github.com/OlliL/ZEUS-WEGA/issues/607
 [#608]: https://github.com/OlliL/ZEUS-WEGA/issues/608
-[#609]: https://github.com/OlliL/ZEUS-WEGA/issues/609
 [#610]: https://github.com/OlliL/ZEUS-WEGA/issues/610
 [#615]: https://github.com/OlliL/ZEUS-WEGA/issues/615
 [#632]: https://github.com/OlliL/ZEUS-WEGA/issues/632
-[#633]: https://github.com/OlliL/ZEUS-WEGA/issues/633
-[#636]: https://github.com/OlliL/ZEUS-WEGA/issues/636
 [#637]: https://github.com/OlliL/ZEUS-WEGA/issues/637

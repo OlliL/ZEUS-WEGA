@@ -51,5 +51,3 @@ Status: active (owner 2026-12-23), before the next programs of 230.
 - To do together after the full run (each makes the store of the corpora cold): z8k-emu: the system calls 64 and 67 (as the kernel, `sys4.c`);
   `wegafs.py` `free_data`: the blocks of the second level of a double indirect block are not freed when a file of more than 138 blocks is replaced
   (fsck: "1 BLK(S) MISSING", 2026-12-23).
-- The changelog lacks the faults that were fixed under `-DSHIPPED` before the tag `v3.1-wega` (3.1 was delivered byte-identical, so 3.21 is the first with them):
-  45 open issues with the label `fixed-in-shipped`. Each: is the fix still in the source, then its line and the issue closed.
