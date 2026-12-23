@@ -174,9 +174,10 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **libc** `crypt`: `setkey` is gone; `encrypt` has one argument and only encrypts.
 - **libc** `mpx`, and `chkseg` of the segmented library, are gone.
 - **libc** `tzset`: when TZ is not set, the time zone comes from the kernel (WEGA 3.1: always EST, 5 hours west of Greenwich).
-- **libcurses**, `curses.h`: are those of ZEUS 3.21, which are older (4.1cBSD) than those of WEGA 3.1 (4.2BSD). Programs that use them must be compiled again.
-- **libz8000**: the disassembler library of WEGA 3.1, libu8000, under its name in ZEUS (`-lz8000`), with the names of the ZEUS system calls.
-- (WEGA only) **libz8000**: is also installed as libu8000, so programs linked with `-lu8000` need no change.
+- **libcurses**, `curses.h`: are those of ZEUS 3.21, which are older (4.1cBSD) than those of WEGA 3.1 (4.2BSD). Finished programs are not affected; object files compiled with the old
+  `curses.h` must be compiled again before they are linked with the new library.
+- **libz8000**, **slibz8000**: the disassembler library has this name now (WEGA 3.1: libu8000, slibu8000), so it is linked with `-lz8000`. It shows system calls by their
+  names in ZEUS. On WEGA the old names stay as hard links to the new files: Makefiles and scripts with `-lu8000` work unchanged.
 
 ##### Fixed Bugs
 
