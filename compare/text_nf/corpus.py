@@ -1,4 +1,4 @@
-"""Corpus of text_nf (host/recon/corpusrun.py): the original /usr/lib/text_nf against the build (src/common/cmd/backend: backend.c, 2.7 05/31/83: text without the filter),
+"""Corpus of text_nf (host/recon/corpusrun.py): the original /usr/lib/text_nf against the build (src/common/cmd/backend: backend.c 2.10 10/02/84 of ZEUS 3.21: text without the filter),
 at its place in the tree (INSTALLED), on the cases of compare/text_nf/tests.txt (host/recon/casefile.py). The clock is fixed (the
 title page prints the time)."""
 import os
@@ -12,11 +12,20 @@ NAME = 'text_nf'
 ORIG = 'usr/lib/text_nf'
 PROG = 'text_nf'
 CANDIDATES = {'wega': 'src/common/cmd/backend/text_nf'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 INSTALLED = True
 TIMEOUT = 60
 
 PRE = ['machine: time 600000000']
+
+
+def normalize(name, data):
+    """the name of the system on the title page (#ifdef ZEUS): the build of WEGA against the original of ZEUS"""
+    b = isinstance(data, bytes)
+    for old, new in (('ZEUS PRINTER SPOOLER', 'wega PRINTER SPOOLER'), ('Zeus LPS', 'wega LPS')):
+        data = data.replace(old.encode(), new.encode()) if b else data.replace(old, new)
+    return data
 
 
 def generate(g):

@@ -48,6 +48,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cpio**: the option `-h` swaps the bytes of the binary headers (an archive of a machine with the other byte order).
 - **flow**: the option `-I` for cpp (at most eight), in front or between the files.
 - **more**, **page**: an unknown option gives the usage message.
+- **lp_nf**, **text_nf**: the file goes to the printer byte by byte (they dropped spaces at the end of a line and wrote overstrikes on a line of their own); they count no pages.
 - **xq**: `-q QUEUE -cp R|N|D` sets the priority of a queue (rush, normal, deferred), `-cs F|S` its selection (first in first out, size).
 - **dqueuer**: a signal like SEGV or PIPE is written to the log before the daemon ends; `xq -s` removes the copy of the cancelled file.
 - **nq**, **lpr**: the temporary request file has a name of its own.

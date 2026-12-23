@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccvz",
  "binary": "/usr/lib/lp_ban",
  "functions": {
   "f0000": {
@@ -35,7 +35,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "Plain with ccv0; the label `top:` that was here until 2026-12-16 made up for the wrong driver (ccv0p)."
+   "note": "The variables and functions that are missing in the symbol table of ZEUS are static; those in its bss (progname, jb, pos, in, out) have no initialiser.",
+   "symptoms": [
+    "S-DATA-BSS"
+   ]
   },
   "setopt": {
    "file": "backend.c",
@@ -57,7 +60,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "bsopt, pr1, pr2 and banner are those of V7addenda lpr/lpd.c (ARK's backspace optimiser) with the counters of the spooler. A form feed counts the page twice (page++ before and after the status update): kept. bss order size2, size1, b1, b2 (the declaration order of the 2.5 source)."
+   "note": "bsopt, pr1, pr2 and banner are those of V7addenda lpr/lpd.c (ARK's backspace optimiser) with the counters of the spooler. A form feed counts the page twice (issue #34)."
   },
   "pr1": {
    "file": "backend.c",
@@ -96,7 +99,7 @@
    "callers": [
     "0x0728"
    ],
-   "note": "With an empty /etc/sitefile (or none) len is 0 and `120 / len` divides by zero (the emulator gives 0: four empty lines)."
+   "note": "With an empty /etc/sitefile (or none) len is 0 and `120 / len` divides by zero (the emulator gives 0: four empty lines). buf has an initialiser (256 bytes of data)."
   },
   "quit": {
    "file": "backend.c",
@@ -120,10 +123,6 @@
    "callers": []
   }
  },
- "coverage": {
-  "measured": "2026-12-21",
-  "reached": 0,
-  "of": 0,
-  "functions": {}
- }
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "The source is backend.c 2.10 10/02/84 of ZEUS 3.21, one for lp, lp_ban, lp_nf, text and text_nf; byte-identical for ZEUS (-DZEUS: the name of the system on the title page) with the symbol table: ccvz, ld -X, not stripped; crt0 with the externs in the order of ZEUS's /lib/crt0.o (kind old of crt0.list). The addresses of the functions are those of WEGA 3.1."
 }

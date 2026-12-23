@@ -1,8 +1,4 @@
-#ifdef NF
-static char sccsid[] = "@[$]chrtab.c\t2.1  01/24/83 10:41:54 - Zilog Inc";
-#else
-static char sccsid[] = "@[$]chrtab.c\t2.1  11/22/82 10:27:05 - Zilog Inc";
-#endif
+static char sccsid[] = "@[$]chrtab.c\t2.1  10/02/84 15:03:14 - Zilog Inc";
 
 char	chrtab[][16] = {
 0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000, /*, sp, */

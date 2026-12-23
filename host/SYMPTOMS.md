@@ -340,16 +340,16 @@ Remedy, in this order:
   14. The switch value in r0 copied to r1 (`ld r1,r0; rl r1,#2`) where we copy it to another register: the scodgen of ZEUS 3.21
      (08/28/84), `OLD_D6Z` of sccvz; no source form (cas genwop, genbop; 40 tried, 2026-12-23). Measure with ZEUS's own scc
      (`z8k-emu -r tmp/zeus321_root /bin/scc`) before searching a form.
-Examples (77, generated): acctdusg makdlst, acctdusg charge, acctdusg inblks, acctprc2 output, adb stfind, adb getreg,
+Examples (75, generated): acctdusg makdlst, acctdusg charge, acctdusg inblks, acctprc2 output, adb stfind, adb getreg,
   adb findsym, awk relop, awk assign, awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc,
   cas genlop, cas genwop, cas genbop, chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code
   main, codgen mycanon, codgen szty, codgen tbytes, codgen reclaim, eqn funny, eqn shift2, gopt asgfold, gopt clrmat,
   gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt
   solvereach, gopt solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt
   mkconstopnd, gopt nodeno, gopt prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2 chkcompat, lp_nf
-  setopt, m4 yyparse, nroff ptout1, paste main, sld lay_out, text setopt, text dostty, text_nf setopt, text_nf dostty,
-  troff mesg, troff caseso, troff casedi, troff atoi1, troff quant, troff donum, troff chkpn, troff setov, vls getwd,
-  vls wsavescrn, vnews wsavescrn, yacc setup, yacc hideprod, zmprint main
+  setopt, m4 yyparse, nroff ptout1, paste main, sld lay_out, text setopt, text_nf setopt, troff mesg, troff caseso,
+  troff casedi, troff atoi1, troff quant, troff donum, troff chkpn, troff setov, vls getwd, vls wsavescrn, vnews
+  wsavescrn, yacc setup, yacc hideprod, zmprint main
 
 ### S-REG-ARRAY  another scratch register, because neighbouring globals are one array
 Keywords: scratch register, r3 against r2, r3/r4 against r4/r6, neighbouring globals, consecutive addresses, array, struct, element,
@@ -864,6 +864,10 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   bss, off by the same number, names the compiler (cc of ZEUS 3.21: 148 bytes, 2026-12-22).
   Same size, only addresses of the bss differ: link ours once without strip, take its variables (`nm -n`) and pair the addresses of the
   two listings (`diff` of `sdis.py`): that is the order of the original at once (ranlib, atrun, file of ZEUS 3.21, 2026-12-23).
+  The original is not stripped (magic E7xx with a symbol size in the header, bytes 12 and 13): read its table first (`nm -n` of a copy): a
+  function or variable that is not in it is static. The table itself: `ld -X` and no strip in the install; the names of the objects are in it
+  (link `crt0.o`, not `crt0-NAME.o`); an order of `__callex, _exit, _environ, _main` is kind `old` in crt0.list; a name too early in it
+  is a tentative `char x[];` where the original has `extern` (backend.c of ZEUS 3.21, 2026-12-23).
   Also: Initialised globals (also with 0) are data, uninitialised ones bss: a `= 1` adds a data word and moves the bss
   (tar disks); a forward `extern char buf[];` in front of a pointer initialiser keeps buf last; the order of the `.comm`
   lines of a module matters (cc: `_rc` before `__pfile`; doprnt: `_pfile` declared between `_align` and `_doprnt`).
@@ -896,8 +900,9 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   number then stands in the code too (`(p2-p1)>8`, `buffer+8`), which bincmp masks: read the small constant pairs of
   `addresses` (`0008 -> 0040`). yacc's own order yylval, yyval, yyv (WEGA's Makefile of cpp had moved yylval behind yyv by
   sed; ZEUS keeps yacc's order).
-Examples (16, generated): adb printtrace, atrun main, chkin header, clist main, dcheck main, file type, gopt readmems,
-  more initterm, newgrp done, pcat getdict, ranlib main, script main, split main, sum main, talk main, unpack getdict
+Examples (21, generated): adb printtrace, atrun main, chkin header, clist main, dcheck main, file type, gopt readmems,
+  lp main, lp_ban main, lp_nf main, more initterm, newgrp done, pcat getdict, ranlib main, script main, split main, sum
+  main, talk main, text main, text_nf main, unpack getdict
 
 <a id="library-and-link"></a>
 ## Library and link

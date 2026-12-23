@@ -233,13 +233,13 @@ ex2.13recover	COPR. 1981 ZILOG INC.	3.1	10/29/82 08:29:20	usr/lib/ex2.13recover	
 diffh	COPR. 1981 ZILOG INC.	3.1	01/26/83 00:05:05	usr/lib/diffh
 lint1	COPR. 1981 ZILOG INC.	3.1	05/12/83 00:05:05	usr/lib/lint1
 lint2	COPR. 1981 ZILOG INC.	3.1	05/12/83 00:05:05	usr/lib/lint2
-lp	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp
-lp_ban	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp_ban
-lp_nf	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp_nf
+lp	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp	old
+lp_ban	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp_ban	old
+lp_nf	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/lp_nf	old
 makekey	COPR. 1981 ZILOG INC.	3.21	11/19/84 00:05:07	usr/lib/makekey
 spell	COPR. 1981 ZILOG INC.			usr/lib/spell
-text	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/text
-text_nf	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/text_nf
+text	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/text	old
+text_nf	COPR. 1981 ZILOG INC.	3.21	10/02/84 00:05:05	usr/lib/text_nf	old
 acctcms	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/lib/acct/acctcms
 acctcon1	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/lib/acct/acctcon1
 acctcon2	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/lib/acct/acctcon2

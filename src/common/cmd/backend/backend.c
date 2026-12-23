@@ -1,60 +1,51 @@
-#ifdef TEXT
-#ifdef NF
-static char sccsid[] = "@[$]backend.c\t2.7  05/31/83 10:52:34 - Zilog Inc";
-#else
-static char sccsid[] = "@[$]backend.c\t2.7  03/23/83 09:12:29 - Zilog Inc";
-#endif
-#else
-#ifdef NF
-static char sccsid[] = "@[$]backend.c\t2.6  01/24/83 10:40:09 - Zilog Inc";
-#else
-static char sccsid[] = "@[$]backend.c\t2.5  11/22/82 10:25:05 - Zilog Inc";
-#endif
-#endif
-#ifndef NF
-#ifndef TEXT
-#define V25	/* backend.c 2.5 (lp, lp_ban) */
-#endif
-#endif
+static char sccsid[] = "@[$]backend.c\t2.10  10/02/84 15:01:52 - Zilog Inc";
 #include <stdio.h>
 #include <ctype.h>
 #include <spool.h>
 #include <sys/stat.h>
 #include <setret.h>
 
-char	from[32] = "";
-char	file[32] = "";
-char	dest[32] = "";
-char	stime[32] = "";
-char	title[32] = "";
-int	copies = 1;
-int	bflag = 0;
-int	Bflag = 0;
-int	tabs = 8;
-int	changed = 0;
-#ifdef TEXT
-char	sttyargs[64] = "";
+#ifdef ZEUS
+#define	SPOOLER	"***** ZEUS PRINTER SPOOLER *****"
+#define	LPS	"Zeus LPS"
+#else
+#define	SPOOLER	"***** wega PRINTER SPOOLER *****"
+#define	LPS	"wega LPS"
 #endif
-char	*progname = 0;
-ret_buf	jb = 0;
-long	pos = 0;
-long	total = 0;
-int	line = 1;
-int	page = 0;
-int	savepage = 0;
-int	startpage = 0;
-long	chars = 1;
-long	savechars = 1;
-long	startchars = 1;
-FILE	*in = 0;
-FILE	*out = 0;
+
+static char	from[32] = "";
+static char	file[32] = "";
+static char	dest[32] = "";
+static char	stime[32] = "";
+static char	title[32] = "";
+static int	copies = 1;
+static int	bflag = 0;
+static int	Bflag = 0;
+static int	tabs = 8;
+static int	changed = 0;
+#ifdef TEXT
+static char	sttyargs[64] = "";
+#endif
+static char	*progname;
+static ret_buf	jb;
+static long	pos;
+static long	total = 0;
+static int	line = 1;
+static int	page = 0;
+static int	savepage = 0;
+static int	startpage = 0;
+static long	chars = 1;
+static long	savechars = 1;
+static long	startchars = 1;
+static FILE	*in;
+static FILE	*out;
 
 #ifndef TEXT
-char	chrtab[][16];
+extern char	chrtab[][16];
 #endif
 char	*ctime();
 long	ftell();
-int	quit(), backsp(), restart();
+static	setopt(), sitefile(), dostty(), quit(), backsp(), restart();
 
 main(argc, argv)
 char **argv;
@@ -107,6 +98,7 @@ char **argv;
 	exit(0);
 }
 
+static
 setopt(arg, next)
 char *arg, *next;
 {
@@ -193,18 +185,13 @@ char *arg, *next;
 	return(0);
 }
 
-char	ff = '\f';
-int	first = 1;
+static char	ff = '\f';
+static int	first = 1;
 
 #define BSIZE 256
 
-#ifdef V25
-int size2, size1;
-char b1[BSIZE], b2[BSIZE];
-#else
 char b1[BSIZE], b2[BSIZE];
 int size1, size2;
-#endif
 
 bsopt()
 {
@@ -226,13 +213,14 @@ bsopt()
 	signal(SIGRES, restart);
 	signal(SIGBACK, backsp);
 	size1 = size2 = cp = 0;
+#ifdef NF
+	while ((c = getc(in)) != EOF)
+		putc(c, out);
+}
+#else
 	while ((c = getc(in)) != EOF) {
 		chars++;
-#ifdef NF
-		if (isascii(c) && !isspace(c) && c != '\b') {
-#else
 		if (isprint (c)) {
-#endif
 			if (cp < BSIZE) {
 				if (cp >= size1 || b1[cp] == ' ') {
 					while (cp >= size1)
@@ -337,6 +325,7 @@ pr2()
 	}
 	size2 = 0;
 }
+#endif
 
 #ifdef TEXT
 banner()
@@ -372,7 +361,7 @@ banner()
 	strcpy(line, tmpl);
 	fprintf(out, line);
 	putc('\n', out);
-	sprintf(&line[2], "***** wega PRINTER SPOOLER *****");
+	sprintf(&line[2], SPOOLER);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
@@ -381,7 +370,7 @@ banner()
 	strcpy(line, tmpl);
 	fprintf(out, line);
 	putc('\n', out);
-	sprintf(&line[2], "      FROM: %s", *from ? from : "wega LPS");
+	sprintf(&line[2], "      FROM: %s", *from ? from : LPS);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
@@ -439,6 +428,7 @@ banner()
 	sitefile(0, 4);
 }
 
+static
 dostty()
 {
 	char *args[50];
@@ -453,16 +443,15 @@ dostty()
 	for (p = sttyargs; *p == ' ' || *p == '\t' || *p == '\n' || *p == '\r'; p++)
 		;
 	while (i++ <= 50) {
-		if (*p) {	/* not if (*p == 0) break;: the original keeps p in r2 for args[i] = p */
-			args[i] = p;
-			for (; *p; p++)
-				if (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
-					break;
-			*p = 0;
-			while (*++p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
-				;
-		} else
+		if (*p == 0)
 			break;
+		args[i] = p;
+		for (; *p; p++)
+			if (*p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+				break;
+		*p = 0;
+		while (*++p == ' ' || *p == '\t' || *p == '\n' || *p == '\r')
+			;
 	}
 	args[i++] = 0;
 	if ((pid = fork()) == 0) {
@@ -523,7 +512,7 @@ banner()
 	strcpy(line, tmpl);
 	fprintf(out, line);
 	putc('\n', out);
-	sprintf(&line[2], "***** wega PRINTER SPOOLER *****");
+	sprintf(&line[2], SPOOLER);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
@@ -532,7 +521,7 @@ banner()
 	strcpy(line, tmpl);
 	fprintf(out, line);
 	putc('\n', out);
-	sprintf(&line[2], "      FROM: %s", *from ? from : "wega LPS");
+	sprintf(&line[2], "      FROM: %s", *from ? from : LPS);
 	for (p = &line[2]; *p++; )
 		;
 	*--p = ' ';
@@ -644,13 +633,14 @@ banner()
 #endif
 
 #endif
+static
 sitefile(s, n)
 char *s;
 {
 	char *str, *p;
 	int i, j, len, cnt;
 	FILE *fp;
-	static char buf[256];
+	static char buf[256] = "";
 
 	if (s)
 		str = s;
@@ -686,6 +676,7 @@ char *s;
 	}
 }
 
+static
 quit()
 {
 	fprintf(out, "\n********************************************\n");
@@ -695,6 +686,7 @@ quit()
 	exit(0);
 }
 
+static
 backsp()
 {
 	signal(SIGBACK, backsp);
@@ -710,6 +702,7 @@ backsp()
 	longret(jb, 1);
 }
 
+static
 restart()
 {
 	signal(SIGRES, restart);

@@ -754,9 +754,6 @@ usr/lib/learn/morefiles/L7.1a
 usr/lib/learn/play/.contents
 usr/lib/learn/tee
 usr/lib/lex/.contents
-usr/lib/lp
-usr/lib/lp_ban
-usr/lib/lp_nf
 usr/lib/macros/.contents
 usr/lib/macros/cmp.n.d.m
 usr/lib/macros/cmp.n.t.m
@@ -798,8 +795,6 @@ usr/lib/termv7/tab832
 usr/lib/termv7/taba1
 usr/lib/termv7/tablp
 usr/lib/termv7/tabtn300
-usr/lib/text
-usr/lib/text_nf
 usr/lib/tmac/.contents
 usr/lib/tmac/tmac.z
 usr/lib/uucp/.XQTDIR/.contents

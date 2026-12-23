@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
+ "compiler": "ccvz",
  "binary": "/usr/lib/text",
  "functions": {
   "f0000": {
@@ -34,6 +34,10 @@
    "status": "exact",
    "callers": [
     "0x0000"
+   ],
+   "note": "The variables and functions that are missing in the symbol table of ZEUS are static; those in its bss (progname, jb, pos, in, out) have no initialiser.",
+   "symptoms": [
+    "S-DATA-BSS"
    ]
   },
   "setopt": {
@@ -58,7 +62,8 @@
    "callers": [
     "0x0000",
     "0x0042"
-   ]
+   ],
+   "note": "bsopt, pr1, pr2 and banner are those of V7addenda lpr/lpd.c (ARK's backspace optimiser) with the counters of the spooler. A form feed counts the page twice (issue #34)."
   },
   "pr1": {
    "file": "backend.c",
@@ -97,10 +102,8 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "dostty: `if (*p) { ... } else break;` (not `if (*p == 0) break;`): p stays known in r2 for args[i] = p, the index goes to r3/r4 as in the original (2026-12-02).",
-   "symptoms": [
-    "S-REG-SCRATCH"
-   ]
+   "note": "ZEUS: `if (*p == 0) break;` (WEGA 3.1 needed `if (*p) { ... } else break;`).",
+   "symptoms": []
   },
   "sitefile": {
    "file": "backend.c",
@@ -110,7 +113,7 @@
    "callers": [
     "0x077a"
    ],
-   "note": "#ifdef TEXT: 58 columns (120 in lp_ban)."
+   "note": "#ifdef TEXT: 58 columns (120 in lp_ban). buf has an initialiser (256 bytes of data)."
   },
   "quit": {
    "file": "backend.c",
@@ -134,42 +137,6 @@
    "callers": []
   }
  },
- "coverage": {
-  "measured": "2026-12-21",
-  "reached": 1193,
-  "of": 1403,
-  "functions": {
-   "main": {
-    "reached": "117/119"
-   },
-   "setopt": {
-    "reached": "118/119"
-   },
-   "bsopt": {
-    "reached": "215/224"
-   },
-   "pr2": {
-    "reached": "42/53"
-   },
-   "banner": {
-    "reached": "464/526"
-   },
-   "dostty": {
-    "reached": "86/97"
-   },
-   "sitefile": {
-    "reached": "116/130"
-   },
-   "quit": {
-    "reached": "0/14"
-   },
-   "backsp": {
-    "reached": "0/43"
-   },
-   "restart": {
-    "reached": "0/43"
-   }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
- }
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "The source is backend.c 2.10 10/02/84 of ZEUS 3.21, one for lp, lp_ban, lp_nf, text and text_nf; byte-identical for ZEUS (-DZEUS: the name of the system on the title page) with the symbol table: ccvz, ld -X, not stripped; crt0 with the externs in the order of ZEUS's /lib/crt0.o (kind old of crt0.list). The addresses of the functions are those of WEGA 3.1."
 }

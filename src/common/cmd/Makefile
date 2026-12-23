@@ -72,12 +72,11 @@ shipped:
 		cas) X="SCC=scc SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
 		yacc) X="SCCV1=scc SLD=sld SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
 		cc/cparse) X="SCC=scc SLD=sld LIBC=/lib/slibc.a" ;; \
-		cc/cpp|cc/codgen|cc|dc|ed|bc|m4|error|sh|csh|units|sed|ctags|cref|make|news|queuer) X="LIBC=/lib/libc.a" ;; \
+		cc/cpp|cc/codgen|cc|dc|ed|bc|m4|error|sh|csh|units|sed|ctags|cref|make|news|queuer|backend) X="LIBC=/lib/libc.a" ;; \
 		comm.d) X="LIBC=/lib/libc.a LIBCS=/lib/libc.a" ;; \
 		text) X="LIBC=/lib/libc.a LIBL=/lib/libl.a" ;; \
 		spell) X="LIBC=/lib/libc.a SPLIT=-i" ;; \
 		acct|problems) X="LIBC=/lib/libc.a" ;; \
-		backend) X="LIBC_V17=/lib/libc.a" ;; \
 		lex) X="LIBC=/lib/libc.a LIBY=/lib/liby.a" ;; \
 		awk) X="LIBC=/lib/libc.a LIBM=/lib/libm.a" ;; \
 		remote) X="LIBC=/lib/libc.a" ;; \
