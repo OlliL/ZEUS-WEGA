@@ -156,6 +156,9 @@ text that another process uses. halt outside of adb goes to the program's SIGILL
   of a step is 100 and a child's number is made of its parent's number and the count of its forks (the same in every
   run, whatever the host's timing). `pids/log` lists the forks and execs. With `pids` a process group made by setpgrp is known
   too (`pids/rGROUP.NUMBER`): kill of -GROUP, and of 0 in such a group, reaches its processes only. Test: `tests/pgrp.c`.
+- A process of the host that is no guest (the parent of an orphan is the `systemd --user` of the session, the leader of the group
+  the caller of the run) gets a number, but its `pids/gNUMBER` is empty: neither a kill of the guest nor a case that kills every
+  `pids/g*` reaches it. Until 2026-12-23 the file held the host's pid: the case no-shell of init ended the session of the user. Test: `tests/hostpid.c`.
 - kill of a number that no guest process has (a process of the description) is written to `kill.log` as "PID SIGNAL"
   and granted.
 - The process table: the kernel's `_proc` in the memory of the machine holds the processes of the description and
