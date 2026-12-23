@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]command.c\t3.2  08/25/83 09:48:38 - Zilog Inc";
+static char sccsid[] = "@[$]command.c\t3.3  05/26/84 14:11:38 - Zilog Inc";
 
 #include "defs.h"
 
@@ -182,7 +182,7 @@ CHAR		defcom;
 		     L_INT	laddr;
 
 		     uaddr = uptr->u_state;
-		     uaddr -= 0x7B00;
+		     uaddr -= (UBASE&0xffff)/sizeof (INT);
 		     IF regptr==19
 		     THEN regs[18] = dot.a_segno<<8;
 			  regs[19] = shorten(dot.a_offset);

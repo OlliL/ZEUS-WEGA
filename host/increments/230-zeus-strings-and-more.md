@@ -57,4 +57,5 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   Then str 1.5 (ccvm; dtr is gone).
   Then sh and rsh (ccvm, <sgtty.h> in defs.h; service.c 2.2: execscr).
   Then csh (ccvm).
+  Then adb (ccvm, libz8000; the corpus stays on WEGA 3.1).
   Not yet: the other programs of several files.

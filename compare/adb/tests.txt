@@ -556,6 +556,8 @@ $C
 $b
 $?
 -- case
+# the format F converted the first word as a float before it took the second (WEGA 3.1); the source is the one of ZEUS 3.21
+fixed: output '1.937500000000000000e0' '1.500000000000000000e0'
 machine: pids
 machine: time 600000000
 step: cc -o prog prog.c
@@ -696,6 +698,8 @@ $C
 $b
 $?
 -- case
+# the format F converted the first word as a float before it took the second (WEGA 3.1); the source is the one of ZEUS 3.21
+fixed: output '1.937500000000000000e0' '1.500000000000000000e0'
 machine: pids
 machine: time 600000000
 step: scc -o prog prog.c

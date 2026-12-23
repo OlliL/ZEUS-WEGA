@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]format.c\t3.2  08/25/83 09:48:50 - Zilog Inc";
+static char sccsid[] = "@[$]format.c\t3.3  05/26/84 14:18:30 - Zilog Inc";
 
 #include "defs.h"
 #include <ctype.h>
@@ -191,13 +191,11 @@ STRING		ifp;
 
 		    case 'f':
 			fw.sa = wx;
-			fw = fw.fa;
-			printf("%-16.9f", fw);
+			printf("%-16.9f", fw.fa);
 			dotinc=4; break;
 
 		    case 'F':
 			fw.sa = wx;
-			fw = fw.fa;
 			fw.sb = w1;
 			fw.sc = w2;
 			printf("%-32.18F", fw);

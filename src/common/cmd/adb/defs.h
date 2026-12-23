@@ -47,7 +47,11 @@
 #ifndef OVKRNL
 /* reg.h */
 #endif
+#ifdef ZEUS
+#include <sys/signal.h>	/* NSIG: in the sys/param.h of WEGA */
+#endif
 #include "suser.h"
+#include <sys/times.h>		/* not used; which header stood here is a guess (the frames) */
 #include <sgtty.h>
 #include <disasm.h>
 #include "mac.h"

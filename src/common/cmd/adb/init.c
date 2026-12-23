@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]init.c\t3.4  09/28/83 12:03:47 - Zilog Inc";
+static char sccsid[] = "@[$]init.c\t3.4  05/26/84 14:20:36 - Zilog Inc";
 
 #include "defs.h"
 
@@ -41,7 +41,11 @@ STRING	signals[] = {
 	"child death",
 	"power fail",
 };
+#ifdef ZEUS
+STRING	kernfil = "/zeus";
+#else
 STRING	kernfil = "/wega";
+#endif
 STRING	symfil = "a.out";
 
 BKPTR	bkpthead;

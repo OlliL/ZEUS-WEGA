@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]setup.c\t3.3  09/28/83 11:57:06 - Zilog Inc";
+static char sccsid[] = "@[$]setup.c\t3.4  05/26/84 14:30:06 - Zilog Inc";
 
 #include "defs.h"
 
@@ -89,7 +89,7 @@ setsym()
 				OD
 			FI
 			sp->ss_type = -1;
-			nsyms = (sp-segsyms)/sizeof (struct segsym);
+			nsyms = sp-segsyms;
 			itolws.L = entrypt = hdr.s_entry;
 			chgtmap((CHAR)((itolws.I[0]>>8)&0177));
 		FI
@@ -134,7 +134,7 @@ setcor(argc)
 			datmap.b2 = maxstor-stksiz;
 			datmap.e2 = maxstor;
 			datmap.f2 = datmap.e1+ctob(USIZE);
-			longseek(fcor, (shorten(uptr->u_state)-0x3e00f600L)&0xffff);
+			longseek(fcor, (shorten(uptr->u_state)-UBASE)&0xffff);
 			read(fcor, regs, 40);
 			IF segflg==0 THEN regs[18] = 0; FI
 			IF magic ANDF magic!=uptr->u_exdata.s_exc.s_magic

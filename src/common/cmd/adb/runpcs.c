@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]runpcs.c\t3.2  08/25/83 09:49:03 - Zilog Inc";
+static char sccsid[] = "@[$]runpcs.c\t3.2  05/26/84 14:28:33 - Zilog Inc";
 
 #include "defs.h"
 
@@ -90,6 +90,8 @@ runpcs(runmode, execsig)
 	IF runmode != SINGLE THEN delbp(); FI
 	return(rc);
 }
+
+extern INT	doexec();
 
 endpcs()
 {
@@ -290,7 +292,7 @@ readregs()
 	REG INT		j;
 
 	uaddr = uptr->u_state;
-	uaddr -= 0x7B00;
+	uaddr -= (UBASE&0xffff)/sizeof (INT);
 	FOR p=reglist; p->rname; p++
 	DO IF segflg==1
 	   THEN regs[p->roffs] = sptrace(RUREGS,pid,(long)(uaddr+p->roffs),0);

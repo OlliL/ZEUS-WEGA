@@ -1,5 +1,7 @@
-static char sccsid[] = "@[$]output.c\t3.2  08/25/83 09:48:56 - Zilog Inc";
+static char sccsid[] = "@[$]output.c\t3.2  05/26/84 14:25:01 - Zilog Inc";
 
+#include <stdio.h>
+#include <ctype.h>	/* both not used; which headers stood here is a guess (the frames) */
 #include "defs.h"
 
 
@@ -403,7 +405,6 @@ _date(buf, tvec)
 	REG INT		i;
 	REG STRING	timeptr;
 	REG STRING	p;
-	INT		n;
 
 	p = buf;
 	timeptr = ctime(&tvec);

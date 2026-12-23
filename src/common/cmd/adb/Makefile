@@ -1,7 +1,7 @@
-# adb: /bin/adb of WEGA, the adb of Zilog's ZEUS 3.2 (no source known): written from the binary on the base of Plexus'
+# adb: /bin/adb of ZEUS 3.21 (no source known; WEGA 3.1 has the one of ZEUS 3.2): written from the binary on the base of Plexus'
 # cmd/adb/z8000 (the System III adb for the Z8000). Segmented and nonsegmented s.out files, the user block of a segmented
-# kernel (suser.h), crash dumps and /dev/mem with -k (kva.c and kpa.c of ps), the disassembler disasm(3) of libu8000 (WEGA 3.1; ZEUS 3.21: libz8000).
-# The shipped cc -O, separate I and D (-i); the objects in alphabetical order, fpcvt.s last; libu8000 and kva.o, kpa.o
+# kernel (suser.h), crash dumps and /dev/mem with -k (kva.c and kpa.c of ps), the disassembler disasm(3) of libz8000.
+# ccvm -O, the libc of the system, separate I and D (-i); the objects in alphabetical order, fpcvt.s last; libz8000 and kva.o, kpa.o
 # behind them.
 #
 #   make              build ./adb
@@ -18,15 +18,17 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccvw
+# the system (-DWEGA, -DZEUS; ../../../Makefile): the objects depend on vdef (vdef.sh)
+VDEF = -DWEGA
+
+CC = ccvm
 CAS = casvw
 LD = ldvw
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-# the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a: vw, increment 205)
-LIBC = ../../../../old/lib/libc-v21.a
-LIBU = ../../../../old/lib/libu8000-v1.a
+LIBC = ../../lib/libc/build/nonseg/libc.a
+LIBU = ../../lib/libz8000/build/nonseg/libz8000.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -55,10 +57,15 @@ kva.o: ../ps/kva.c
 kpa.o: ../ps/kpa.c
 	$(CC) $(CFLAGS) -c $(INC) ../ps/kpa.c
 
-$(OBJECTS): defs.h glob.h mac.h mode.h machine.h suser.h
+$(OBJECTS): defs.h glob.h mac.h mode.h machine.h suser.h vdef
 
 .c.o:
-	$(CC) $(CFLAGS) -c $(INC) $<
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) $<
+
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:
 
 install: adb
 	sh ../../../mkdirs.sh $(PREFIX)/bin
@@ -67,7 +74,7 @@ install: adb
 
 clean:
 	rm -f access.o command.o expr.o findfn.o format.o fpcvt.o init.o input.o kpa.o kva.o main.o message.o opset.o output.o pcs.o print.o runpcs.o setup.o sym.o version.o
-	rm -f crt0.o crt0.s adb
+	rm -f crt0.o crt0.s vdef adb
 
 .PHONY: all install clean
 
