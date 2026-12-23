@@ -60,7 +60,7 @@ EXTERNAL
   nprocs BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]PhaseTwo.p%T1.1 11/05/81 12:44:13 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]PhaseTwo.p%T1.1 11/05/81 12:44:13 - Zilog, Inc.%00'
   first PINST
   chain PINST
 

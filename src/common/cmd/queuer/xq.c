@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]xq.c\t2.1  11/18/83 16:17:44 - 87wega3.2";
+static char sccsid[] = "@[$]xq.c\t2.1  11/18/83 16:17:44 - Zilog Inc";
 
 /*
  * xq: the requests, queues and devices of the spooler (xq(1)): without options the summary; -d SEQN-list deletes

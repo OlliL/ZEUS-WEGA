@@ -2,8 +2,7 @@
 # src = src/common/cmd/screen/vnews.c, src/common/lib/libscreen. Every step runs with TERM=p8000-A (corpus.py). The keys are the standard
 # input (in), all on one line: getkey reads with CRMOD off, so \015 is <CR> and the newline at the end of a line is the
 # key j (down); every case ends with :q<CR>, at the end of the input vnews would read for ever (getkey: EOF is DEL).
-# The cursor motion of the old curses (libcurses-v1: no cm here, the output is no terminal) types the line
-# "news" again where the shipped build (the 4.2BSD libcurses) types blanks: fixed: in the cases right, moves (KNOWLEDGE.md).
+# The cursor motion of the curses (no cm here, the output is no terminal) types the line "news" again (issue #566).
 # The items of the tree are news and wega (in this order: sorted by name); a case adds items in the layer (host:).
 
 == list
@@ -51,7 +50,6 @@ w \015 \014\015:q\015
 -- case
 step: vnews
 stdin: in
-fixed: output '\r\nnews                  \n' '\r\n                      \n'
 
 == moves
 # man: f, w forward, b backward, j, k down and up; then the item under the cursor
@@ -60,7 +58,6 @@ fbwkbjl\015:q\015
 -- case
 step: vnews
 stdin: in
-fixed: output '\r\nnews                  \n' '\r\n                      \n'
 
 == help
 # man: ?<CR> shows the help file, <CR> back; ? and a backspace give it up

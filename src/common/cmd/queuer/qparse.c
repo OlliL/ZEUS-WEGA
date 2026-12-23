@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]qparse.c\t2.1  09/12/83 22:12:19 - 87wega3.2";
+static char sccsid[] = "@[$]qparse.c\t2.1  09/12/83 22:12:19 - Zilog Inc";
 
 /*
  * qparse.c: the configuration file /usr/spool/queuer/config parsed into the active configuration file: a line

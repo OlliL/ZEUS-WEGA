@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]regex.c	1.1  03/31/83 09:24:41 - 87wega3.2";
+static char sccsid[] = "@[$]regex.c	1.1  03/31/83 09:24:41 - Zilog Inc";
 #
 
 /*

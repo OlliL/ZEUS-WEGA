@@ -44,9 +44,9 @@ host: rm -f t2; head -c 20 $Z8K_OVERLAY/etc/motd; grep -c stale $Z8K_OVERLAY/etc
 expect: output contains '0'
 
 == user
-# src: /etc/down has the mode 700: a user cannot run it
+# src: /etc/down has the mode 700: a user cannot run it (the copy of the tree of ZEUS may be read by all: it ends at /etc/shut)
 -- case
 machine: user 100 10
 step: /etc/down 1 1
 expect: exit 1
-expect: output is '-- stderr\n/etc/down: Permission denied\n'
+expect: output contains 'Permission denied'

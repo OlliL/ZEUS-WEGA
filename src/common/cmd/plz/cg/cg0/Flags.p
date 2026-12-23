@@ -17,7 +17,7 @@ TYPE
   LTAB RECORD [pos WORD next PLTAB n BYTE tab PTAB]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Flags.p%T1.1 11/05/81 11:40:27 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Flags.p%T1.1 11/05/81 11:40:27 - Zilog, Inc.%00'
 
 GLOBAL
   segment BYTE  ! 1: code for the Z8001 (segmented), 0: Z8002 !

@@ -3,7 +3,7 @@
  * Reconstruction of WEGA ranlib 1.1 (07/24/82), derived from the
  * 4.1BSD ranlib adapted to the s.out object format.
  */
-static char sccsid[] = "@[$]ranlib.c\t1.1  07/24/82 02:49:23 - 87wega3.2";
+static char sccsid[] = "@[$]ranlib.c\t1.1  07/24/82 02:49:23 - Zilog Inc";
 
 #include <stdio.h>
 #include <ar.h>

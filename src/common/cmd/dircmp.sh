@@ -1,4 +1,4 @@
-: '@[$]dircmp	2.1  07/23/82 23:36:32 - 87wega3.2'
+: '@[$]dircmp	2.1  07/23/82 23:36:32 - Zilog Inc'
 PATH=/bin:/usr/bin
 trap "rm -f /tmp/dc$$*;exit" 1 2 3 15
 while [ $# -ge 2 ]

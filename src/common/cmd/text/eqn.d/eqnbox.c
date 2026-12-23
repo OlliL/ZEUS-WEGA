@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]eqnbox.c\t1.1  07/23/82 19:28:43 - 87wega3.2";
+static char sccsid[] = "@[$]eqnbox.c\t1.1  07/23/82 19:28:43 - Zilog Inc";
 # include "e.h"
 
 eqnbox(p1, p2, lu) {

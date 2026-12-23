@@ -54,7 +54,7 @@ EXTERNAL
   revcmp1 ARRAY [10 BYTE]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Expand.p%T1.1 11/05/81 12:10:56 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Expand.p%T1.1 11/05/81 12:10:56 - Zilog, Inc.%00'
 
 INTERNAL
 

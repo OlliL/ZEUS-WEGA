@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]getty.c\t2.5  01/03/84 08:13:27 - 87wega3.2";
+static char sccsid[] = "@[$]getty.c\t2.5  01/03/84 08:13:27 - Zilog Inc";
 
 /*
  * getty -- adapt to terminal speed on dialup, and call login

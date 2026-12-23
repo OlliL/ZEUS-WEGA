@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]whois.c\t2.5  11/18/83 14:57:49 - 87wega3.2.";
+static char sccsid[] = "@[$]whois.c\t2.5  11/18/83 14:57:49 - Zilog Inc.";
 
 /*
  * whois - the data base of the users of the system (/etc/whois, whois(5)): login name, actual name, office

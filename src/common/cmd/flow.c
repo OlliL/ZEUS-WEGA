@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]flow.c\t2.3  11/18/83 13:17:58 - 87wega3.2";
+static char sccsid[] = "@[$]flow.c\t2.3  11/18/83 13:17:58 - Zilog Inc";
 
 /*
  * flow - the call graph of C programs (CALLS, CALLEDBY, RESIDES).

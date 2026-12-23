@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]rm.c\t1.8  05/19/83 11:33:28 - 87wega3.2";
+static char sccsid[] = "@[$]rm.c\t1.8  05/19/83 11:33:28 - Zilog Inc";
 
 /*
 **	rm [-fir] file ...

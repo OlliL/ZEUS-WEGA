@@ -40,7 +40,7 @@ EXTERNAL
   nodeval2 PROCEDURE (PNODE) RETURNS (WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]DumpTree.p%T1.1 11/05/81 12:10:17 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]DumpTree.p%T1.1 11/05/81 12:10:17 - Zilog, Inc.%00'
   opnames ARRAY [810 BYTE] := [%7A %6C %64 %63 %20 %20 %20 %20 %20 0 %7A %6C %64 %20 %20 %20 %20 %20 %20 0 %7A %6C
       %64 %69 %20 %20 %20 %20 %20 0 %7A %6C %64 %66 %6C %64 %20 %20 %20 0 %7A %6C %64 %78 %20 %20 %20 %20 %20 0 %7A
       %73 %74 %20 %20 %20 %20 %20 %20 0 %7A %73 %74 %69 %20 %20 %20 %20 %20 0 %7A %73 %74 %66 %6C %64 %20 %20 %20 0

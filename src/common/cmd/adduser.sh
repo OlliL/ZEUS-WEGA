@@ -1,11 +1,11 @@
-# "@[$]adduser
+# "@[$]adduser	1.19  06/07/84 13:47:55 - Zilog Inc"
 # addusr - shell script to add a new user and create misc stuff for her/him
+# Copyright  Zilog, Inc. 1981, all rights reserved
 
 # set up temp file names
 	set tmp1 = /tmp/newu$$
 	set tmp2 = /tmp/nu1$$
 	set tmp3 = /tmp/nu2$$
-	set tmp4 = /tmp/uid$$
 
 # what to do if signals occur
 	onintr byebye
@@ -17,9 +17,9 @@
 
 # get new user name
 	while ( 1 )
-		/bin/echo -n "New user's name: "
+		echo -n "New user's name: "
 		set uname = `gets`
-		if ( $uname == "" ) continue
+		if ( "$uname" == "" ) continue
 		set len = `expr length $uname`
 		if ( $len > 8 ) then
 			echo "'$uname': User names limited to 8 characters maximum; Try again"
@@ -36,25 +36,27 @@
 # get the uid to assign
 	echo Scanning for a uid number. One moment, please.
 # this lovely mess finds an available uid number and sets newuid to it
-	set i = 0
-	set j = 1
-	sort -nt: +2 -3 $pwfile | sed 's/[^:]*:[^:]*:\([^:]*\):.*/\1/' > $tmp4
-next:
-	set try = `head -$j $tmp4 | tail -1l`
-	if ($try == $i) then
-		@ i++
-		@ j++
-		goto next
-	else if ($i < 20) then
-		if ($i < $try) then
-			set i = $try
+# note: the first 20 uid's are reserved for administrative logins
+
+	set try = 0
+	set uids = `sort -nut: +2 -3 $pwfile | sed 's/[^:]*:[^:]*:\([^:]*\):.*/\1/'`
+	foreach i ( $uids end )
+		if ( $i == $try ) then
+			@ try++
+		else
+			if ( $try < 20 ) then
+				if ( $i <= 20 ) then
+					set try = $i
+				else
+					set try = 19
+				endif
+				@ try++
+			else
+				set newuid = $try
+				break
+			endif
 		endif
-		@ i++
-		@ j++
-		goto next
-	endif
-	endif
-	set newuid = $i
+	end
 
 # get a home directory, and try to make it.
 # Home directory path must be explict, we check for it by an initial slash
@@ -63,7 +65,7 @@ next:
 # removal of an exiting directory on interupts
 	set newdir = 0
 	while ( 1 )
-		/bin/echo -n "Home directory: "
+		echo -n "Home directory: "
 		set homedir = `gets`
 		if ( "$homedir" == "" ) then
 			echo You must specify a home directory
@@ -81,7 +83,7 @@ next:
 				echo Warning: $homedir exists.
 				echo -n "Okay to use it? (y/n) "
 				set ok = `gets`
-				if ( $ok == "y" || $ok == "yes" )  then
+				if ( "$ok" == "y" || "$ok" == "yes" )  then
 					set dup=1
 					break
 				else
@@ -100,9 +102,9 @@ next:
 	end
 
 # get the login shell to use
-	/bin/echo -n 'Login shell (/bin/csh is the default): '
+	echo -n 'Login shell (/bin/csh is the default): '
 	set lshell = `gets`
-	if ( $lshell == "" )  then
+	if ( "$lshell" == "" )  then
 		set lshell = /bin/csh
 	else
 	if ( ! -e $lshell ) then
@@ -113,9 +115,9 @@ next:
 
 # now the default group at login
 	while ( 1 )
-		/bin/echo -n "Default group at login ('other' is the default): "
+		echo -n "Default group at login ('other' is the default): "
 		set defgrp = `gets`
-		if ( $defgrp == "" ) set defgrp = other
+		if ( "$defgrp" == "" ) set defgrp = other
 		egrep  "^${defgrp}:" $grpfile >! $tmp3
 		if ( $status == 0 ) then
 			set defnum = `sed -e "s/^[^:]*:[^:]*:\([0123456789]*\):.*/\1/" $tmp3`
@@ -135,9 +137,9 @@ next:
 
 # $tmp1 will be a sed script to actually add the user to the groups
 	while ( 1 )
-		/bin/echo -n "Group: "
+		echo -n "Group: "
 		set group = `gets`
-		if ( $group == "" ) break
+		if ( "$group" == "" ) break
 		egrep "^${group}:" $grpfile
 		if ( $status == 0 ) then
 			echo "/${group}:.*[^:]"'$'"/s/.*/&,$uname/" >> $tmp1
@@ -158,10 +160,10 @@ next:
 	echo "Login shell:     $lshell"
 	/bin/echo
 	while ( 1 )
-		/bin/echo -n "Okay to add (yes or no)? "
+		echo -n "Okay to add (yes or no)? "
 		set reply = `gets`
-		if ( $reply == "" ) continue
-		if ( $reply == "yes" || $reply == "y" ) then
+		if ( "$reply" == "" ) continue
+		if ( "$reply" == "yes" || "$reply" == "y" ) then
 			break
 		else
 			echo No action taken
@@ -195,7 +197,7 @@ next:
 	echo "${uname}:::::" >> $whoisfile
 
 # remove all temp files
-	rm -f $tmp1 $tmp2 $tmp3 $tmp4
+	rm -f $tmp1 $tmp2 $tmp3
 
 # Create mail file for user and fix modes for mail file and home directory
 	cat /dev/null > /usr/spool/mail/$uname

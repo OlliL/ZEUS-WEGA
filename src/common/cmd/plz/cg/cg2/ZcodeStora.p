@@ -16,7 +16,7 @@ EXTERNAL
   zcount WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]ZcodeStora.p%T1.1 11/05/81 12:35:43 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]ZcodeStora.p%T1.1 11/05/81 12:35:43 - Zilog, Inc.%00'
 
 GLOBAL
 

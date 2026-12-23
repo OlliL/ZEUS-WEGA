@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]head.c\t1.1  11/18/83 13:26:37 - 87wega3.2";
+static char sccsid[] = "@[$]head.c\t1.1  11/18/83 13:26:37 - Zilog Inc";
 #include <stdio.h>
 /*
  * head - give the first few lines of a stream or of each of a set of files

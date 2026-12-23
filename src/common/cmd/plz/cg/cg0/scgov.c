@@ -3,7 +3,7 @@
  * plzcg3d) into the data space from base on and execs its code (/usr/lib/plzcg2, plzcg3). Written from the binary;
  * ccv0z without -O, as plz/asm/dsasov.c.
  */
-char sccsid[] = "@[$]/plz/cg/cg0/scgov.c	1.1 12/03/81 17:44:51 87wega3.2c.";
+char sccsid[] = "@[$]/plz/cg/cg0/scgov.c	1.1 12/03/81 17:44:51 Zilog, Inc.";
 char *ovfiles[] = {
 	"/usr/bin/plzcg", "/usr/lib/plzcg2", "/usr/lib/plzcg3",
 	"/usr/lib/plzcgd", "/usr/lib/plzcg2d", "/usr/lib/plzcg3d"

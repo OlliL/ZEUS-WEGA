@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]stty.c\t2.3  12/21/83 12:03:38 - 87wega3.2";
+static char sccsid[] = "@[$]stty.c\t2.3  12/21/83 12:03:38 - Zilog Inc";
 
 /*
  * WEGA: stty.c of System III with the speeds of the WEGA termio.h (19200, no 50, 1800, extb; speed[] with 19200),

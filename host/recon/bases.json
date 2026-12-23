@@ -1579,7 +1579,7 @@
  "src/common/cmd/make/prtmem.c": {
   "base": "sys3 usr/src/cmd/make/prtmem.c"
  },
- "src/common/cmd/make/wegarules.c": {
+ "src/common/cmd/make/zeusrules.c": {
   "base": null
  },
  "src/common/cmd/makekey.c": {

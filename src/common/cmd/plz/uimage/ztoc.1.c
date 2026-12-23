@@ -1,10 +1,22 @@
-static char sccsid[] = "@[$]ztoc.1.c\t1.5 11/09/81 11:52:20 - 87wega3.2c.";
-char copyright[] = "uimage 3.2,  Copyright 87wega3.2. 81 10 16";
+static char sccsid[] = "@[$]ztoc.1.c\t1.5 11/09/81 11:52:20 - Zilog, Inc.";
+char copyright[] = "uimage 3.2,  Copyright Zilog Inc. 81 10 16";
 
 /*
  * uimage: a zobj module of the PLZ code generator (t.out) to an a.out object (s.out format).
  * Written from the binary /usr/bin/uimage (no source known; the names are guesses), increment 170.
  */
+
+#ifdef ZEUS
+#define M_SECREF	"secref is not unix compatible\n"
+#define M_SECADDR	"this secaddr is not unix compatible\n"
+#define M_ALIGN	"nonaligned zref's are not unix compatible\n"
+#define M_SHORT	"short, segment and offset are not unix compatible\n"
+#else
+#define M_SECREF	"secref is not wega compatible\n"
+#define M_SECADDR	"this secaddr is not wega compatible\n"
+#define M_ALIGN	"nonaligned zref's are not wega compatible\n"
+#define M_SHORT	"short, segment and offset are not wega compatible\n"
+#endif
 
 struct sect {			/* a section of the module while it is read */
 	int	s_size;		/* its size */
@@ -353,19 +365,19 @@ error(n)
 		printf("nop's not permitted\n");
 		break;
 	case 40:
-		printf("secref is not wega compatible\n");
+		printf(M_SECREF);
 		break;
 	case 41:
-		printf("this secaddr is not wega compatible\n");
+		printf(M_SECADDR);
 		break;
 	case 42:
-		printf("nonaligned zref's are not wega compatible\n");
+		printf(M_ALIGN);
 		break;
 	case 43:
 		printf("lobyte and hibyte can only modify ldword\n");
 		break;
 	case 44:
-		printf("short, segment and offset are not wega compatible\n");
+		printf(M_SHORT);
 		break;
 	case 45:
 		printf("rep is only supported for ldbyte, ldword, and ldlong\n");

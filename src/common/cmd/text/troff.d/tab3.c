@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tab3.c\t1.1  07/26/82 13:26:56 - 87wega3.2";
+static char sccsid[] = "@[$]tab3.c\t1.1  07/26/82 13:26:56 - Zilog Inc";
 #define BYTE 8
 #define PAIR(A,B) (A|(B<<BYTE))
 /*

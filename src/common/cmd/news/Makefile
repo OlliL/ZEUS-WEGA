@@ -45,7 +45,7 @@ news.o: news.c
 install: news
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/news
 	cp news $(PREFIX)/usr/bin/news ; $(STRIP) $(PREFIX)/usr/bin/news ; chmod 755 $(PREFIX)/usr/bin/news
-	for f in news wega ; do cp items/$$f $(PREFIX)/usr/lib/news/$$f ; chmod 664 $(PREFIX)/usr/lib/news/$$f ; done
+	for f in news $(VARIANT) ; do sh ../../etc/sys.sh $(VARIANT) < items/$$f > $(PREFIX)/usr/lib/news/$$f ; chmod 664 $(PREFIX)/usr/lib/news/$$f ; done
 
 clean:
 	rm -f crt0.o news.o crt0.s news

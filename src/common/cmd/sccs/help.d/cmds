@@ -1,4 +1,4 @@
-* @[$]cmds	2.4  01/29/83 12:04:17 - 87wega3.2
+* @[$]cmds	2.4  01/29/83 12:04:17 - Zilog Inc
 *
 *	Synopsis of SCCS commands
 *
@@ -69,7 +69,8 @@ If you don't know the error number, or you don't understand what's going on -
 Try the following, in order:
 1. Make sure the answer isn't in the documentation.
 2. Try to write(I) to anyone logged in as "adm".
-3. File an MR (see System Administrator for instructions).
+3. Contact your PWB/UNIX counsellor.
+4. File an MR (see System Administrator for instructions).
 -unget
 	unget [-r<SID>] [-s] [-n] file ...
 	unget -

@@ -1,25 +1,47 @@
 
-
-Den meisten Kommandos kann optional das Argument k vorangestellt werden. Stan-
-dard steht in [ ]. Bei *-Kommandos wird k zum neuen Standard. 
+@WEGA@
+@WEGA@Den meisten Kommandos kann optional das Argument k vorangestellt werden. Stan-
+@WEGA@dard steht in [ ]. Bei *-Kommandos wird k zum neuen Standard. 
+@ZEUS@Most commands optionally preceded by integer argument k.  Defaults in brackets.
+@ZEUS@Star (*) indicates argument becomes new default.
 -------------------------------------------------------------------------------
-<space>			Anzeige der naechsten k Zeilen [akt. Bildsch.groesse] 
-z			Anzeige der naechsten k Zeilen [akt. Bildsch.groesse]*
-<return>		Anzeige der naechsten k Zeilen [1]*
-d oder ctrl-D		Text rollt k Zeilen weiter [11]*
-q oder Q 		Beenden von more
-s			Ueberspringt k Zeilen [1]
-f			Ueberspringt k Bildsch.anzeigen [1]
-'			Zurueck zum Start des letzten Suchkommandos
-=			Anzeige der akt. Zeilennummer
-/string  		Sucht nach dem k-ten Auftreten von 'string' [1]
-n			Sucht nach dem k-ten Auftreten des letzten 'string' [1]
-!cmd oder :!cmd		Fuehrt Kommando 'cmd' in einer Subshell aus
-v			Startet /bin/vi ab akt. Zeile
-h			Zeigt diese Kommandobeschreibung an
-ctrl-l			Akt. Bildsch.anzeige wiederholen
-:n			Geht zur k-ten nachfolgenden Datei [1]
-:p			Geht zur k-ten vorhergehenden Datei [1]
-:f			Anzeige des akt. Dateinamens und Zeilennummer
-.			Wiederholt das letzte Kommando
+@WEGA@<space>			Anzeige der naechsten k Zeilen [akt. Bildsch.groesse] 
+@WEGA@z			Anzeige der naechsten k Zeilen [akt. Bildsch.groesse]*
+@WEGA@<return>		Anzeige der naechsten k Zeilen [1]*
+@WEGA@d oder ctrl-D		Text rollt k Zeilen weiter [11]*
+@WEGA@q oder Q 		Beenden von more
+@WEGA@s			Ueberspringt k Zeilen [1]
+@WEGA@f			Ueberspringt k Bildsch.anzeigen [1]
+@WEGA@'			Zurueck zum Start des letzten Suchkommandos
+@WEGA@=			Anzeige der akt. Zeilennummer
+@WEGA@/string  		Sucht nach dem k-ten Auftreten von 'string' [1]
+@WEGA@n			Sucht nach dem k-ten Auftreten des letzten 'string' [1]
+@WEGA@!cmd oder :!cmd		Fuehrt Kommando 'cmd' in einer Subshell aus
+@WEGA@v			Startet /bin/vi ab akt. Zeile
+@WEGA@h			Zeigt diese Kommandobeschreibung an
+@WEGA@ctrl-l			Akt. Bildsch.anzeige wiederholen
+@WEGA@:n			Geht zur k-ten nachfolgenden Datei [1]
+@WEGA@:p			Geht zur k-ten vorhergehenden Datei [1]
+@WEGA@:f			Anzeige des akt. Dateinamens und Zeilennummer
+@WEGA@.			Wiederholt das letzte Kommando
+@ZEUS@<space>			Display next k lines of text [current screen size]
+@ZEUS@z			Display next k lines of text [current screen size]*
+@ZEUS@<return>		Display next k lines of text [1]*
+@ZEUS@d or ctrl-D		Scroll k lines [current scroll size, initially 11]*
+@ZEUS@q or Q or <interrupt>	Exit from more
+@ZEUS@s			Skip forward k lines of text [1]
+@ZEUS@f			Skip forward k screenfuls of text [1]
+@ZEUS@'			Go to place where previous search started
+@ZEUS@=			Display current line number
+@ZEUS@/<regular expression>	Search for kth occurrence of regular expression [1]
+@ZEUS@n			Search for kth occurrence of last r.e [1]
+@ZEUS@!<cmd> or :!<cmd>	Execute <cmd> in a subshell
+@ZEUS@v			Start up /bin/vi at current line, except when input
+@ZEUS@			is from standard input
+@ZEUS@h			Display this message
+@ZEUS@ctrl-L			Redraw screen, except when input is from standard input
+@ZEUS@:n			Go to kth next file [1]
+@ZEUS@:p			Go to kth previous file [1]
+@ZEUS@:f			Display current file name and line number
+@ZEUS@.			Repeat previous command
 -------------------------------------------------------------------------------

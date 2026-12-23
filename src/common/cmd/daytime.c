@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]daytime.c\t1.1  07/23/82 23:05:35 - 87wega3.2";
+static char sccsid[] = "@[$]daytime.c\t1.1  07/23/82 23:05:35 - Zilog Inc";
 /* Copyright (c) 1979 Regents of the University of California */
 /*
  * Print out the time to a human desirable

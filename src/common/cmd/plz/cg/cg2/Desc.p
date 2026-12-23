@@ -27,7 +27,7 @@ EXTERNAL
   fatal PROCEDURE (BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Desc.p%T1.1 11/05/81 12:09:22 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Desc.p%T1.1 11/05/81 12:09:22 - Zilog, Inc.%00'
   descs ARRAY [25 DESC]  ! the descriptors; the list of the free ones starts in element 0 !
 
 INTERNAL

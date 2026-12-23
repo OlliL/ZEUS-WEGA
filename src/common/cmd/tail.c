@@ -17,7 +17,7 @@
 #include	<sys/stat.h>
 #include	<errno.h>
 
-static char sccsid[] = "@[$]tail.c\t2.1  07/28/82 14:42:27 - 87wega3.2";
+static char sccsid[] = "@[$]tail.c\t2.1  07/28/82 14:42:27 - Zilog Inc";
 
 #define	LBIN	4097
 

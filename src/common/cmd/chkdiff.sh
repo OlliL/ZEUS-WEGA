@@ -1,4 +1,4 @@
-# "@[$]chkdiff	1.8  04/05/83 14:21:31 - 87wega3.2"
+# "@[$]chkdiff	1.8  04/05/83 14:21:31 - Zilog Inc"
 if ($#argv == 0 || $#argv > 7) then
 	echo Usage: chkdiff \[-h\] \[-v rel.lev\] \[-v rel.lev\] file
 	exit 1

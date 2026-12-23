@@ -43,7 +43,7 @@ EXTERNAL
   opnds PROCEDURE (BYTE) RETURNS (BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Inst.p%T1.1 11/05/81 12:41:56 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Inst.p%T1.1 11/05/81 12:41:56 - Zilog, Inc.%00'
   y65B5 ARRAY [51 BYTE]
   regs ARRAY [16 REGO] := [[2 0] [2 1] [2 ...] [2 3] [2 4] [2 5] [2 6] [2 7] [2 8] [2 9] [2 %0A] [2 %0B] [2 %0C] [2
       %0D] [2 %0E] [2 %0F]]  ! the operands of the 16 registers !

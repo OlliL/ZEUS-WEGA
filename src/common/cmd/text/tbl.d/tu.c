@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tu.c\t2.2 11/18/83 15:01:14 - 87wega3.2";
+static char sccsid[] = "@[$]tu.c\t2.2 11/18/83 15:01:14 - Zilog Inc";
  /* tu.c: draws horizontal lines */
 # include "t..c"
 makeline(i,c,lintype)

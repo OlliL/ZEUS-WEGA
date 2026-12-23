@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]hyphen.c\t2.1  01/24/83 17:56:37 - 87wega3.2";
+static char sccsid[] = "@[$]hyphen.c\t2.1  01/24/83 17:56:37 - Zilog Inc";
 char b[242];
 char c[60];
 int nread = 1;

@@ -3,14 +3,13 @@
 # british + local, hstop from stop (spellin is a program of the WEGA system that make runs itself: RUN is "wrun" under the emulator, empty
 # on WEGA; the spellin built below, byte-identical with /usr/bin/spellin). The word lists are those of System III, changed until the tables of the WEGA root come out (the tables are bit sets, the
 # model of the hash found the words in them):
-#   list      24000 words: without "network" (hlistb of the WEGA root does not have it)
-#   local     the 16 words of System III's local that both tables have, and Zilog and motwork (not in System III's lists)
-#   american  System III's, plus 17 words of System III's local that only hlista has, "network", and the words of /usr/dict/words that no other
-#             list has (the 5769 words of that file are all in hlista)
-#   british   System III's
-#   stop      System III's without the word "vis"
-# The 123 other words of System III's local (words of Bell Laboratories: Aho, Amdahl, awk, AFIPS, ...) are not in the tables of the WEGA root.
-# words and spellhist are copied (no source in System III builds them).
+#   list      System III's without "network", with Zilog and motwork: the /usr/dict/words of ZEUS
+#   local     the 16 words of System III's local that the tables have
+#   american, british   System III's
+#   stop      System III's without the word "vis", with "outpus" (a slip in the list of ZEUS: the hstop of WEGA does not have it)
+# The other words of System III's local (words of Bell Laboratories: Aho, Amdahl, awk, AFIPS, ...) are not in the tables.
+# WEGA has German words in /usr/dict/words and in hlista: words.wega, and local.wega (17 words more of System III's local, and network);
+# a file NAME.VARIANT is only of that system, without words.VARIANT /usr/dict/words is the list. spellhist is copied.
 #
 # spellprog: /usr/lib/spell (spell.c 1.1 07/23/82) from V7's spell.c (unix-history-archive V7/usr/src/cmd/spell), ccv0 with the old cas order (-:a-H),
 # libc-v1.a (07/82), the old crt0.
@@ -25,6 +24,8 @@ SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
+# the tables of the other system are no good: they depend on vdef (vdef.sh)
+VDEF = -DWEGA
 SHELL = /bin/sh
 
 CC = ccvw
@@ -75,8 +76,8 @@ crt0-spellin.o crt0-spout.o: crt0-spellin.s crt0-spout.s
 
 hlist: spellin list
 	$(RUN) ./spellin < list > hlist
-hlista: hlist american local
-	cat american local | $(RUN) ./spellin hlist > hlista
+hlista: hlist american local vdef
+	cat american local `ls *.$(VARIANT) 2>/dev/null` | $(RUN) ./spellin hlist > hlista
 hlistb: hlist british local
 	cat british local | $(RUN) ./spellin hlist > hlistb
 hstop: spellin stop
@@ -85,7 +86,7 @@ hstop: spellin stop
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/dict
 	for f in hlista hlistb hstop ; do cp $$f $(PREFIX)/usr/dict/$$f ; chmod 644 $(PREFIX)/usr/dict/$$f ; done
-	cp words $(PREFIX)/usr/dict/words ; chmod 664 $(PREFIX)/usr/dict/words
+	if [ -f words.$(VARIANT) ]; then cp words.$(VARIANT) $(PREFIX)/usr/dict/words ; else cp list $(PREFIX)/usr/dict/words ; fi ; chmod 664 $(PREFIX)/usr/dict/words
 	cp spellhist $(PREFIX)/usr/dict/spellhist ; chmod 666 $(PREFIX)/usr/dict/spellhist
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/usr/lib/spell ; cp spellprog $(PREFIX)/usr/lib/spell ; $(STRIP) $(PREFIX)/usr/lib/spell ; chmod 751 $(PREFIX)/usr/lib/spell
@@ -99,3 +100,8 @@ clean:
 	rm -f spellin spellout spellin.o spellout.o crt0-spellin.s crt0-spellin.o crt0-spout.s crt0-spout.o hlist hlista hlistb hstop spellprog spell.o crt0.s crt0.o
 
 .PHONY: all install clean
+
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:

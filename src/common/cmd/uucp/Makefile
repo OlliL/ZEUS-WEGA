@@ -211,12 +211,12 @@ install: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
 	cp uuxqt $(PREFIX)/usr/lib/uucp/uuxqt ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuxqt ; chmod 555 $(PREFIX)/usr/lib/uucp/uuxqt
 	cp uucico $(PREFIX)/usr/lib/uucp/uucico ; $(STRIP) $(PREFIX)/usr/lib/uucp/uucico ; chmod 555 $(PREFIX)/usr/lib/uucp/uucico
 	rm -f $(PREFIX)/usr/lib/uucp/L-cmd ; cp L-cmd $(PREFIX)/usr/lib/uucp/L-cmd ; chmod 400 $(PREFIX)/usr/lib/uucp/L-cmd
-	rm -f $(PREFIX)/usr/lib/uucp/L-devices ; cp L-devices $(PREFIX)/usr/lib/uucp/L-devices ; chmod 400 $(PREFIX)/usr/lib/uucp/L-devices
-	rm -f $(PREFIX)/usr/lib/uucp/L.sys ; cp L.sys $(PREFIX)/usr/lib/uucp/L.sys ; chmod 400 $(PREFIX)/usr/lib/uucp/L.sys
+	rm -f $(PREFIX)/usr/lib/uucp/L-devices ; sh ../../etc/sys.sh $(VARIANT) < L-devices > $(PREFIX)/usr/lib/uucp/L-devices ; chmod 400 $(PREFIX)/usr/lib/uucp/L-devices
+	rm -f $(PREFIX)/usr/lib/uucp/L.sys ; sh ../../etc/sys.sh $(VARIANT) < L.sys > $(PREFIX)/usr/lib/uucp/L.sys ; chmod 400 $(PREFIX)/usr/lib/uucp/L.sys
 	rm -f $(PREFIX)/usr/lib/uucp/USERFILE ; cp USERFILE $(PREFIX)/usr/lib/uucp/USERFILE ; chmod 400 $(PREFIX)/usr/lib/uucp/USERFILE
 	rm -f $(PREFIX)/usr/lib/uucp/SQFILE ; cp SQFILE $(PREFIX)/usr/lib/uucp/SQFILE ; chmod 440 $(PREFIX)/usr/lib/uucp/SQFILE
 	sh ../../../mkdirs.sh $(PREFIX)/usr/spool/uucp
-	cp remotelines $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
+	sh ../../etc/sys.sh $(VARIANT) < remotelines > $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
 
 clean:
 	rm -f uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico anlwrk.o anyread.o chkpth.o cico.o cntrl.o conn.o cpmv.o expfile.o gename.o getargs.o getprm.o getpwinfo.o gio.o gnamef.o gnsys.o gnxseq.o gwd.o imsg.o index.o lastpart.o logent.o pk0.o pk1.o pkon.o prefix.o sdmail.o setty.o shio.o sysacct.o systat.o ulockf.o uuclean.o uucp.o uucpname.o uulog.o uuname.o uusend.o uux.o uuxqt.o versys.o xqt.o

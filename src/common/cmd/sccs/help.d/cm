@@ -1,4 +1,4 @@
-* @[$]cm	2.1  11/26/82 23:07:13 - 87wega3.2
+* @[$]cm	2.1  11/26/82 23:07:13 - Zilog Inc
 *
 *	Messages common to more than one SCCS command.
 *
@@ -22,6 +22,9 @@ There are two known reasons why this can occur.
    SCCS file resides.  If this is so, you are not allowed to
    create any files (including the ``lock file'') in that
    directory.
+
+If it is neither of the two reasons and the problem persists, contact
+your Source Code Administrator (SCA).
 -5
 "bad date/time"
 The date/time must be a legitimate date/time in the form
@@ -32,6 +35,10 @@ like leap years, so be precise.
 No SCCS identification keywords were substituted for (or found).
 If this message came from delta then you just tryed to make a
 delta without any keywords.
+
+If this message came from get then
+your source code administrator blew it.
+Complain to him/her.
 
 If this message came from admin,
 you blew it.

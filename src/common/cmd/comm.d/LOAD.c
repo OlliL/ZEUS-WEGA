@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]LOAD.c	                                  ";
+static char sccsid[] = "@[$]LOAD.c	1.3  11/18/83 13:31:24 - Zilog Inc";
 
 /*
  * LOAD: sends an s.out file (N_MAGIC1, X_MAGIC1, X_MAGIC3) to the in-circuit emulator in the standard T format:
@@ -107,7 +107,11 @@ register int fd;
 		type = 3;
 		break;
 	default:
+#ifdef ZEUS
+		error("//not Z8000 pure object file\r", 0);
+#else
 		error("//not U8000 pure object file\r", 0);
+#endif
 		break;
 	}
 	read(fd, &hdr, sizeof hdr);

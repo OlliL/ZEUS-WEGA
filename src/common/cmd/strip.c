@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]strip.c\t1.2  11/19/82 14:08:39 - 87wega3.2";
+static char sccsid[] = "@[$]strip.c\t1.2  11/19/82 14:08:39 - Zilog Inc";
 
 /*
  * strip - remove symbols and relocation information (and with -h the

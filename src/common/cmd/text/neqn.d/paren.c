@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]paren.c\t1.1  07/23/82 20:56:25 - 87wega3.2";
+static char sccsid[] = "@[$]paren.c\t1.1  07/23/82 20:56:25 - Zilog Inc";
 # include "e.h"
 
 paren(leftc, p1, rightc) int p1, leftc, rightc; {

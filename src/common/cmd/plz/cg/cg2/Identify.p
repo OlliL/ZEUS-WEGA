@@ -25,7 +25,7 @@ EXTERNAL
   zcnext PROCEDURE RETURNS (BYTE BYTE BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Identify.p%T1.1 11/05/81 12:12:17 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Identify.p%T1.1 11/05/81 12:12:17 - Zilog, Inc.%00'
 
 GLOBAL
   ! the Z codes with a number in them: first, last, its code in templates, how the number is made !

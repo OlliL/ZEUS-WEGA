@@ -3,7 +3,7 @@
  * MMU table. Written from /bin/ps (WEGA).
  */
 
-static char sccsid[] = "@[$]kpa.c\t1.1  08/25/83 09:29:20 - 87wega3.2";
+static char sccsid[] = "@[$]kpa.c\t1.1  08/25/83 09:29:20 - Zilog Inc";
 
 long
 kptop(addr)

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tabs.c\t1.2  07/24/82 03:17:40 - 87wega3.2";
+static char sccsid[] = "@[$]tabs.c\t1.2  07/24/82 03:17:40 - Zilog Inc";
 /*
  *	tabs [tabspec] [+mn] [-Ttype]
  *	set tabs (and margin, if +mn), for terminal type

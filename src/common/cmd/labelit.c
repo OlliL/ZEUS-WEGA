@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]labelit.c\t2.2  02/11/83 23:34:34 - 87wega3.2";
+static char sccsid[] = "@[$]labelit.c\t2.2  02/11/83 23:34:34 - Zilog Inc";
 
 #include <stdio.h>
 #include <sys/param.h>

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]put.c\t1.1  11/18/83 13:04:07 - 87wega3.2";
+static char sccsid[] = "@[$]put.c\t1.1  11/18/83 13:04:07 - Zilog Inc";
 int	bct[4];
 int	optr[4];
 char	bsp[2048];

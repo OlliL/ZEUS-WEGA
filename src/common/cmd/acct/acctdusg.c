@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctdusg.c\t1.2  01/04/83 10:00:51 - 87wega3.2";
+static char sccsid[] = "@[$]acctdusg.c\t1.2  01/04/83 10:00:51 - Zilog Inc";
 /*
  *	disk [-u file] [-p file] > dtmp-file
  *	-u	file for names of files not charged to anyone

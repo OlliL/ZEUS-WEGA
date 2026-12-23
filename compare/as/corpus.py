@@ -34,6 +34,9 @@ PROG = 'as'
 B = 'src/common/cmd/plz/asm/build/'
 CANDIDATES = {'wega': B + 'as', 'host': 'host/PLZ/z8000/plzasm/plzasmz8000'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
+ENV = {'TZ': None}	# no zone: as prints no time, and the size of the environment moves the stack the cases of nest.txt overflow
 # the files of pass 2 come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/as (a shipped build elsewhere,
 # host/increments/170-plz.md 3.5) takes DIR/as2 ...
 _BD = os.path.dirname(os.environ['CORPUS_BIN_WEGA']) + '/' if os.environ.get('CORPUS_BIN_WEGA') else B

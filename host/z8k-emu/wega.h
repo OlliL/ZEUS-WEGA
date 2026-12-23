@@ -216,6 +216,7 @@ int lk_wait_path(const char *hp);
 void lk_fork(void);
 void lk_close(void);
 int um_writable(const char *hp);
+int um_execok(const char *hp);
 
 /* fault.c: space, bad */
 int run_space(int i, const char **dir, long *blocks, long *inodes);

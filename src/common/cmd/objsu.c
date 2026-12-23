@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]objsu.c	1.3  03/25/83 08:44:18 - 87wega3.2";
+static char sccsid[] = "@[$]objsu.c	1.3  03/25/83 08:44:18 - Zilog Inc";
 
 /*
  * objsu: deletes the leading underscore of the names in the symbol table of s.out files (objsu.1), and corrects the

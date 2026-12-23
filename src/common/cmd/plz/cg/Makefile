@@ -5,7 +5,7 @@
 # part cg0 with the overlay loader scgov.c (ccv0z without -O), libc-v20.a, END.RES.p, then the overlay: cg1 (pass 1) for
 # plzcg, cg2 and cg3 for the files of the passes. ld -i (separate I and D) with the bss at 0xa600 (-bb 0xa600: behind the
 # data of the overlays). The passes are linked as overlays (ld -O -i, entry _main) and split by plz/asm/ovsplit.c (a
-# tool of this build, not of WEGA); in them the resident part has moan.wega.p (pass 2) and moan.unix.p (pass 3).
+# tool of this build, not of WEGA); the resident part of all is the same.
 #
 #   make                       build build/plzcg and the four files of the passes
 #   make install PREFIX=dir    install below dir/usr/bin (plzcg: mode 751, stripped) and dir/usr/lib (plzcg2, plzcg3:
@@ -20,6 +20,8 @@ SRCTOP = ../../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
+# the system (-DWEGA, -DZEUS; ../Makefile) for a source that differs by it: its object depends on vdef (vdef.sh)
+VDEF = -DWEGA
 SHELL = /bin/sh
 
 PLZDRV = plz
@@ -56,7 +58,7 @@ all: build/plzcg
 
 build/plzcg: FORCE
 	for d in build build/cg0 build/cg1 build/cg2 build/cg3 ; do test -d $$d || mkdir $$d ; done
-	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
+	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) SHIP="$(SHIP)" VDEF=$(VDEF) BSS=$(BSS) -f ../Makefile plzcg plzcg2 plzcg2d plzcg3 plzcg3d
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
@@ -75,8 +77,8 @@ clean:
 plzcg: crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL1)
 	$(LD) -X -i -e start -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL1)
 
-plzcg2.ov: crt0-plzcg.o $(RES1) cg0/moan.wega.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
-	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.wega.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
+plzcg2.ov: crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
+	$(LD) -X -O -i -e _main -bb $(BSS) -o $@ crt0-plzcg.o $(RES1) cg0/moan.unix.o $(RES2) pad2.o $(LIBC) cg0/END.RES.o $(OVL2) pad250.o
 
 plzcg2d: plzcg2
 
@@ -111,8 +113,8 @@ cg0/AddrMath.o: ../cg0/AddrMath.p
 	cp ../cg0/AddrMath.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c AddrMath.p
 cg0/CloseFiles.o: ../cg0/CloseFiles.p
 	cp ../cg0/CloseFiles.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c CloseFiles.p
-cg0/DateCode.o: ../cg0/DateCode.p
-	cp ../cg0/DateCode.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c DateCode.p
+cg0/DateCode.o: ../cg0/DateCode.p vdef
+	cp ../cg0/DateCode.p cg0 ; cd cg0 ; $(PLZDRV) $(VDEF) $(SHIP) -c DateCode.p
 cg0/Driver.u.o: ../cg0/Driver.u.p
 	cp ../cg0/Driver.u.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c Driver.u.p
 cg0/Flags.o: ../cg0/Flags.p
@@ -129,8 +131,6 @@ cg0/MemManager.o: ../cg0/MemManager.p
 	cp ../cg0/MemManager.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c MemManager.p
 cg0/moan.unix.o: ../cg0/moan.unix.p
 	cp ../cg0/moan.unix.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c moan.unix.p
-cg0/moan.wega.o: ../cg0/moan.wega.p
-	cp ../cg0/moan.wega.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c moan.wega.p
 cg0/PLZ.IO.N.o: ../cg0/PLZ.IO.N.p
 	cp ../cg0/PLZ.IO.N.p cg0 ; cd cg0 ; $(PLZDRV) $(SHIP) -c PLZ.IO.N.p
 cg0/sysinter.o: ../cg0/sysinter.p
@@ -300,3 +300,6 @@ pad20.o: ../cg0/pad.s
 FORCE:
 
 .PHONY: all install clean FORCE
+
+vdef: FORCE
+	sh ../../../../../vdef.sh '$(VDEF)'

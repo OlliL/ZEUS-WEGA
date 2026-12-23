@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]unlink.c\t2.1  07/23/82 21:19:30 - 87wega3.2";
+static char sccsid[] = "@[$]unlink.c\t2.1  07/23/82 21:19:30 - Zilog Inc";
 main(argc, argv) char *argv[]; {
 	if(argc!=2) {
 		write(2, "Usage: /etc/unlink name\n", 24);

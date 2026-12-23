@@ -76,7 +76,7 @@ EXTERNAL
   sstkparm SPEC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/Procs.p%T1.2 02/07/82 11:12:52 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/Procs.p%T1.2 02/07/82 11:12:52 - Zilog, Inc.%00'
 
 GLOBAL
   loclen WORD

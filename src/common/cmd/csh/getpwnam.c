@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]getpwnam.c\t2.1  08/10/83 15:37:32 - 87wega3.2";
+static char sccsid[] = "@[$]getpwnam.c\t2.1  08/10/83 15:37:32 - Zilog Inc";
 /*
  * Modified version of getpwnam which doesn't use stdio.
  * This is done to keep it (and hence csh) small at a small

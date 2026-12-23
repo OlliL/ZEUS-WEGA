@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]code.c\t1.3  07/23/82 22:28:21 - 87wega3.2";
+static char sccsid[] = "@[$]code.c\t1.3  07/23/82 22:28:21 - Zilog Inc";
 /*
  * code: the code of every key typed, in raw mode without echo, until DEL.
  * WEGA's own program (no System III source); written from the binary /usr/bin/code.

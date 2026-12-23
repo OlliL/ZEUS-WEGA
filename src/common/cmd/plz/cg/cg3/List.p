@@ -78,7 +78,7 @@ EXTERNAL
   idxsize BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]List.p%T1.1 11/05/81 12:42:25 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]List.p%T1.1 11/05/81 12:42:25 - Zilog, Inc.%00'
   ! 8 characters by the instruction (I...) !
   mnemos ARRAY [* BYTE] := 'ADD     AND     BIT     CALL    CLR     COM     CP      CP      '
   mnemo2 ARRAY [* BYTE] := 'DEC     DIV     EXTS    INC     JP      JR      LD      LDA     '

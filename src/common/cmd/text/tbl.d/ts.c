@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]ts.c\t2.2 11/18/83 14:59:51 - 87wega3.2";
+static char sccsid[] = "@[$]ts.c\t2.2 11/18/83 14:59:51 - Zilog Inc";
  /* ts.c: minor string processing subroutines */
 match (s1, s2)
 	char *s1, *s2;

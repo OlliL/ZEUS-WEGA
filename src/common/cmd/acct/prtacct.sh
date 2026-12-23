@@ -1,4 +1,4 @@
-: '@[$]prtacct.sh	1.1  01/04/83 09:17:52 - 87wega3.2'
+: '@[$]prtacct.sh	1.1  05/29/84 13:43:08 - Zilog Inc'
 #	"print daily/summary total accounting (any file in tacct.h format)"
 #	"prtacct file [heading]"
 PATH=/usr/lib/acct:/bin:/usr/bin:/etc

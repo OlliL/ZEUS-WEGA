@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sh.c\t2.4  08/10/83 17:24:22 - 87wega3.2";
+static char sccsid[] = "@[$]sh.c\t2.4  08/10/83 17:24:22 - Zilog Inc";
 /* changed 12/28/82 by PAF to fix .login problem */
 /*
 static char *sccsid[] = "@(#)sh.c	2.1";	/* SCCS id keyword */

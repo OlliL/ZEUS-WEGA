@@ -23,7 +23,7 @@ EXTERNAL
   stmtno BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]StackDepth.p%T1.1 11/05/81 12:32:45 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]StackDepth.p%T1.1 11/05/81 12:32:45 - Zilog, Inc.%00'
 
 GLOBAL
   depths ARRAY [20 WORD]  ! the bytes on the stack behind the frame, by the nesting of the calls !

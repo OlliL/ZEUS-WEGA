@@ -35,7 +35,7 @@ EXTERNAL
   templates ARRAY [80 TMPL]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]InParm.p%T1.3 04/22/82 11:30:32 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]InParm.p%T1.3 04/22/82 11:30:32 - Zilog, Inc.%00'
 
 GLOBAL
 

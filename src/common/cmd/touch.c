@@ -4,7 +4,7 @@
 #include <sys/stat.h>
 #include <pwd.h>
 
-static char sccsid[] = "@[$]touch.c\t2.2 03/18/83 09:04:01 - 87wega3.2";
+static char sccsid[] = "@[$]touch.c\t2.2 03/18/83 09:04:01 - Zilog Inc";
 
 struct	stat	stbuf;
 int	status;

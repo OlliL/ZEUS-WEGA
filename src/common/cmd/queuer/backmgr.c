@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]backmgr.c\t2.5  09/12/83 22:21:36 - 87wega3.2";
+static char sccsid[] = "@[$]backmgr.c\t2.5  09/12/83 22:21:36 - Zilog Inc";
 
 /*
  * backmgr.c: what the grandchild of dqueuer does for one request: it takes over the device (the pid in the request

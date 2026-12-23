@@ -47,7 +47,7 @@ units.o: units.c
 install: units
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
 	cp units $(PREFIX)/usr/bin/units ; $(STRIP) $(PREFIX)/usr/bin/units ; chmod 751 $(PREFIX)/usr/bin/units
-	cp unittab.sh $(PREFIX)/usr/lib/units ; chmod 664 $(PREFIX)/usr/lib/units
+	sh ../../etc/sys.sh $(VARIANT) < unittab.sh > $(PREFIX)/usr/lib/units ; chmod 664 $(PREFIX)/usr/lib/units
 
 clean:
 	rm -f crt0.o units.o crt0.s units

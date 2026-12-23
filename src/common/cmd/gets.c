@@ -5,7 +5,7 @@
  */
 #include	<stdio.h>
 
-static char sccsid[] = "@[$]gets.c\t1.2  07/24/82 00:39:46 - 87wega3.2";
+static char sccsid[] = "@[$]gets.c\t1.2  07/24/82 00:39:46 - Zilog Inc";
 
 /*
  * gets [ default ]

@@ -9,7 +9,7 @@ _ovbase WORD
 _passno WORD
 
 INTERNAL
-sccsid ARRAY [* BYTE] := '@[$]ovrlay1.s%T1.1 11/05/81 11:44:36 - 87wega3.2c.%00'
+sccsid ARRAY [* BYTE] := '@[$]ovrlay1.s%T1.1 11/05/81 11:44:36 - Zilog, Inc.%00'
 
 GLOBAL
 ovresult WORD := 0

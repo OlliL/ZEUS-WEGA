@@ -49,7 +49,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 205 | [The tool chain of WEGA 3.1 as an old version (vw)](205-wega31-toolchain-old.md) | done 2026-12-22 |
 | 207 | [The frame for two systems: WEGA 3.1 and ZEUS 3.21 side by side](207-two-systems-frame.md) | done 2026-12-22 |
 | 210 | [ZEUS 3.21: the compiler and all libraries](210-zeus-compiler-libs.md) | open (active) |
-| 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | open (after 210) |
+| 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | active |
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | open (after 220) |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | open (after 230; cut when begun) |
 | 250 | [ZEUS 3.21: the kernel, one source for both systems](250-zeus-kernel.md) | open |

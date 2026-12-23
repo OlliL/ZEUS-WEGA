@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]banner.c\t2.1  07/28/82 14:51:53 - 87wega3.2";
+static char sccsid[] = "@[$]banner.c\t2.1  07/28/82 14:51:53 - Zilog Inc";
 #define nchars 128	/*number of chars in char set*/
 #define nlines  7	/*number of lines in a banner character*/
 #define pposs  85	/*number of print positions on a line (must be multiple of 4)*/

@@ -12,7 +12,7 @@ TYPE
   PB ^BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]AddrMath.p%T1.1 11/05/81 11:39:45 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]AddrMath.p%T1.1 11/05/81 11:39:45 - Zilog, Inc.%00'
 
 GLOBAL
 

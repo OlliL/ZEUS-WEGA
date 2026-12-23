@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]mkfs.c\t1.5  12/12/83 11:19:50 - 87wega3.2";
+static char sccsid[] = "@[$]mkfs.c\t1.5  12/12/83 11:19:50 - Zilog Inc";
 
 /*
  * Make a file system prototype.

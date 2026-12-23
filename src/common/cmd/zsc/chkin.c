@@ -7,7 +7,7 @@
 #include <sys/stat.h>
 #include <pwd.h>
 
-static char sccsid[] = "@[$]chkin.c\t2.2  09/12/83 21:59:34 - 87wega3.2";
+static char sccsid[] = "@[$]chkin.c\t2.2  09/12/83 21:59:34 - Zilog Inc";
 char tmpl[] = "/tmp/chkinXXXXXX";
 char tmpl1[] = "chkinXXXXXX";
 char tmpl2[] = "chkinXXXXXX";

@@ -28,7 +28,7 @@ EXTERNAL
   nwords WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]MachCode3.p%T1.1 11/05/81 12:43:27 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]MachCode3.p%T1.1 11/05/81 12:43:27 - Zilog, Inc.%00'
   ! by the instruction: the form (fmt1, fmt2, fmt3) and the code for byte, word and long (%FFFF: none) !
   opcodes ARRAY [53 OPCT] := [[1 0 %0100 %1600] [1 %0600 %0700 %FFFF] [5 %2600 %2700 %FFFF] [6 %FFFF %1F00 %FFFF] [2
       %0C08 %0D08 %FFFF] [2 %0C00 %0D00 %FFFF] [1 %0A00 %0B00 %1000] [%18 %0C01 %0D01 %FFFF] [3 %2A00 %2B00 %FFFF] [1

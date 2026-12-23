@@ -173,6 +173,7 @@ lumen			cd sr
 lux			cd sr/m2
 
 / Money
+@ZEUS@/ epoch Nov 10, 1978 wall st j
 
 $			dollar
 argentinapeso		.0011 $
@@ -240,7 +241,8 @@ sucre			equadorsucre
 poundsterling		britainpound
 cruzeiro		brazilcruzeiro
 
-/ P8000
+@WEGA@/ P8000
+@ZEUS@/ S8000
 
 baud			bit/sec
 byte			8 bit
@@ -248,9 +250,12 @@ word			2 byte
 block			512 byte
 sector			1 block
 K			1024 word
-mdtrack			18 block
-mdcylinder		6 mdtrack
-md			820 mdcylinder
+@WEGA@mdtrack			18 block
+@WEGA@mdcylinder		6 mdtrack
+@WEGA@md			820 mdcylinder
+@ZEUS@zdtrack			24 block
+@ZEUS@zdcylinder		3 zdtrack
+@ZEUS@zd			200 zdcylinder
 
 / Trivia
 

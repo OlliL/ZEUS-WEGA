@@ -219,9 +219,10 @@ install: all
 	rm -f $(PREFIX)/usr/lib/acct/acctprc1 ; cp acctprc1 $(PREFIX)/usr/lib/acct/acctprc1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctprc1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctprc1
 	rm -f $(PREFIX)/usr/bin/acctcom ; cp acctcom $(PREFIX)/usr/bin/acctcom ; $(STRIP) $(PREFIX)/usr/bin/acctcom ; chmod 750 $(PREFIX)/usr/bin/acctcom
 	rm -f $(PREFIX)/usr/lib/acct/acctcon1 ; cp acctcon1 $(PREFIX)/usr/lib/acct/acctcon1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctcon1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctcon1
-	for f in chargefee ckpacct dodisk lastlogin monacct nulladm prctmp prdaily prtacct remove runacct sdisk shutacct startup turnacct ; do rm -f $(PREFIX)/usr/lib/acct/$$f ; cp $$f.sh $(PREFIX)/usr/lib/acct/$$f ; chmod 750 $(PREFIX)/usr/lib/acct/$$f ; done
+	for f in chargefee ckpacct dodisk lastlogin monacct nulladm prctmp prdaily prtacct remove sdisk shutacct startup turnacct ; do rm -f $(PREFIX)/usr/lib/acct/$$f ; cp $$f.sh $(PREFIX)/usr/lib/acct/$$f ; chmod 750 $(PREFIX)/usr/lib/acct/$$f ; done
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/acct
-	rm -f $(PREFIX)/usr/lib/acct/holidays ; cp holidays $(PREFIX)/usr/lib/acct/holidays ; chmod 750 $(PREFIX)/usr/lib/acct/holidays
+	rm -f $(PREFIX)/usr/lib/acct/runacct ; sh ../../etc/sys.sh $(VARIANT) < runacct.sh > $(PREFIX)/usr/lib/acct/runacct ; chmod 750 $(PREFIX)/usr/lib/acct/runacct
+	rm -f $(PREFIX)/usr/lib/acct/holidays ; sh ../../etc/sys.sh $(VARIANT) < holidays > $(PREFIX)/usr/lib/acct/holidays ; chmod 750 $(PREFIX)/usr/lib/acct/holidays
 
 clean:
 	rm -f acctdisk accton acctwtmp acctcon2 wtmpfix fwtmp acctdusg acctcms acctprc2 acctmerg acctprc1 acctcon1 acctcom

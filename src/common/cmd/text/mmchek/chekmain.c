@@ -38,7 +38,7 @@
 	 * MV 1F49 X6646 soon ? to be changed.
 	 */
 
-static char sccsid[] = "@[$]chekmain.c\t1.1  08/19/83 13:49:49 - 87wega3.2";
+static char sccsid[] = "@[$]chekmain.c\t1.1  08/19/83 13:49:49 - Zilog Inc";
 char xxxvers[] = "@(#)mmchek.src	1.1";
 
 #include <stdio.h>

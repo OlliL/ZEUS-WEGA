@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]m4.c\t1.1  07/23/82 20:30:59 - 87wega3.2";
+static char sccsid[] = "@[$]m4.c\t1.1  07/23/82 20:30:59 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>
@@ -137,7 +137,11 @@ char **argv;
 	install("UNIX", eoa);
 #endif
 #ifndef M4
+#ifdef ZEUS
+	install("unix", eoa);
+#else
 	install("wega", eoa);
+#endif
 #endif
 #endif
 

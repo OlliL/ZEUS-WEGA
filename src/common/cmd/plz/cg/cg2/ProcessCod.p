@@ -47,7 +47,7 @@ EXTERNAL
   optverb BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]ProcessCod.p%T1.1 11/05/81 12:17:07 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]ProcessCod.p%T1.1 11/05/81 12:17:07 - Zilog, Inc.%00'
 
 GLOBAL
   outlen WORD

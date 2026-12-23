@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]xargs.c\t2.2  01/24/83 21:02:07 - 87wega3.2.";
+static char sccsid[] = "@[$]xargs.c\t2.2  01/24/83 21:02:07 - Zilog Inc.";
 #include "sys/types.h"
 #include "macros.h"
 #define FALSE 0

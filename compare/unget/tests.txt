@@ -78,7 +78,7 @@ host: printf 'one\nTWO\nthree\n' > a
 step: /usr/bin/delta -y"second" s.a
 step: /usr/bin/get -e s.a
 step: /usr/bin/sact s.a
-expect: output contains '1.2 1.3 wega'
+expect: output contains '1.2 1.3 zeus'
 
 == sact-none
 # man: sact of a file not edited

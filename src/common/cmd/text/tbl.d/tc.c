@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tc.c\t2.3 11/18/83 14:55:38 - 87wega3.2";
+static char sccsid[] = "@[$]tc.c\t2.3 11/18/83 14:55:38 - Zilog Inc";
  /* tc.c: find character not in table to delimit fields */
 # include "t..c"
 choochar()

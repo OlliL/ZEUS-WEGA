@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]nq.c\t2.6  11/18/83 16:17:32 - 87wega3.2";
+static char sccsid[] = "@[$]nq.c\t2.6  11/18/83 16:17:32 - Zilog Inc";
 
 /*
  * nq: puts files (or the standard input) into a queue of the spooler (nq(1)); lpr is the same file. Each file becomes a

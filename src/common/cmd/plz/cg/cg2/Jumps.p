@@ -3,7 +3,7 @@
 jumps MODULE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Jumps.p%T1.1 11/05/81 12:13:07 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Jumps.p%T1.1 11/05/81 12:13:07 - Zilog, Inc.%00'
   cctab ARRAY [10 BYTE] := [6 2 9 1 %0A %0E 3 %0F 7 %0B]  ! the condition codes of ZEQ .. ZUGT !
 
 GLOBAL

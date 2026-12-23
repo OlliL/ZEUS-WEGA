@@ -28,7 +28,7 @@ EXTERNAL
   closing BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]IO.Level1.p%T1.1 11/05/81 11:40:35 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]IO.Level1.p%T1.1 11/05/81 11:40:35 - Zilog, Inc.%00'
   iorc BYTE
   iocount WORD
 

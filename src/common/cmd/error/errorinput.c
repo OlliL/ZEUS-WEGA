@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]errorinput.c\t1.1  02/04/83 13:57:43 - 87wega3.2";
+static char sccsid[] = "@[$]errorinput.c\t1.1  02/04/83 13:57:43 - Zilog Inc";
 #include <stdio.h>
 #include <ctype.h>
 #include "error.h"

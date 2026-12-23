@@ -23,8 +23,8 @@ expect: output contains 'alias (1C)'
 == suffix
 # src: a name with a section suffix (.1) is cut
 -- case
-step: /usr/bin/whatis menu.5
-expect: output contains 'menu (5)'
+step: /usr/bin/whatis acct.5
+expect: output contains 'acct (5)'
 
 == path
 # src: a path: the last component
@@ -47,5 +47,5 @@ expect: output is '-- stderr\nwhatis name ...\n'
 == twice
 # src: a name given twice
 -- case
-step: /usr/bin/whatis menu menu
-expect: output contains 'menu (5)'
+step: /usr/bin/whatis acct acct
+expect: output contains 'acct (5)'

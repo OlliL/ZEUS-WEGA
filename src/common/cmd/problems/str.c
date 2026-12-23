@@ -10,7 +10,7 @@
 #include <time.h>
 #include <sys/lockblk.h>
 
-static char sccsid[] = "@[$]str.c\t1.3  09/12/83 21:57:53 - 87wega3.2";
+static char sccsid[] = "@[$]str.c\t1.3  09/12/83 21:57:53 - Zilog Inc";
 char	tmpname[] = "/tmp/t.XXXXXX";
 char	strdir[] = "/usr/lib/problems/";
 char	dtrdir[] = "/z/sw_trouble_rpt/dtrs/";

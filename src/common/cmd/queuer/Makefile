@@ -96,7 +96,7 @@ install: dqueuer xq nq
 	rm -f $(PREFIX)/usr/bin/nq $(PREFIX)/usr/bin/lpr ; cp nq $(PREFIX)/usr/bin/nq ; $(STRIP) $(PREFIX)/usr/bin/nq ; chmod 4751 $(PREFIX)/usr/bin/nq
 	ln $(PREFIX)/usr/bin/nq $(PREFIX)/usr/bin/lpr
 	sh ../../../mkdirs.sh $(PREFIX)/usr/spool/queuer
-	cp config $(PREFIX)/usr/spool/queuer/config ; chmod 664 $(PREFIX)/usr/spool/queuer/config
+	sh ../../etc/sys.sh $(VARIANT) < config > $(PREFIX)/usr/spool/queuer/config ; chmod 664 $(PREFIX)/usr/spool/queuer/config
 	cp logfile $(PREFIX)/usr/spool/queuer/logfile ; chmod 640 $(PREFIX)/usr/spool/queuer/logfile
 
 # make shipped: LIBC_V12=/lib/libc.a, the library of the guest

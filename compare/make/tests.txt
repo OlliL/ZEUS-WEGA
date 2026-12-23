@@ -243,7 +243,7 @@ expect: output contains "Don't know how to make x.o"
 expect: exit 1
 
 == man-p
-# man: -p prints the macros and the target descriptions; src: the built-in rules of WEGA (wegarules.c): .c+ suffixes,
+# man: -p prints the macros and the target descriptions; src: the built-in rules of WEGA (zeusrules.c): .c+ suffixes,
 # CHKOUT, PLZ, PASCAL
 t:
 	echo t
@@ -391,7 +391,7 @@ expect: output contains 'echo default zz'
 # ---- WEGA (src) --------------------------------------------------------------------------------------------------
 
 == wega-builtin-c+
-# src: wegarules.c: x.c is made from x.c+ by $(CHKOUT) $(CHKFLAGS) $< (shown by -n)
+# src: zeusrules.c: x.c is made from x.c+ by $(CHKOUT) $(CHKFLAGS) $< (shown by -n)
 x.o: x.c
 	echo compile
 -- case
@@ -401,7 +401,7 @@ expect: output contains 'chkout  x.c+'
 expect: output contains 'echo compile'
 
 == wega-get-chkout
-# src: wegarules.c .c+.c: x.c is checked out from the chkfile x.c+ by chkout
+# src: zeusrules.c .c+.c: x.c is checked out from the chkfile x.c+ by chkout
 t: x.c
 	cat x.c
 -- case

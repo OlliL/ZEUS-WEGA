@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]n3.c\t1.1  07/26/82 13:25:50 - 87wega3.2";
+static char sccsid[] = "@[$]n3.c\t1.1  07/26/82 13:25:50 - Zilog Inc";
 #include "tdef.h"
 extern
 #include "d.h"

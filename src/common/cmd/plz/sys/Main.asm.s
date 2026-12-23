@@ -7,7 +7,7 @@ EXTERNAL
 _pmain PROCEDURE
 
 INTERNAL
-sccsid ARRAY [* BYTE] := '@[$]Main.asm.s%T1.1 11/05/81 11:35:12 - 87wega3.2c.%00'
+sccsid ARRAY [* BYTE] := '@[$]Main.asm.s%T1.1 11/05/81 11:35:12 - Zilog, Inc.%00'
 
 GLOBAL
 _main PROCEDURE

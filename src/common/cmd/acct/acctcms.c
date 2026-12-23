@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctcms.c\t1.2  01/04/83 09:37:35 - 87wega3.2";
+static char sccsid[] = "@[$]acctcms.c\t1.2  01/04/83 09:37:35 - Zilog Inc";
 /*
  *	acctcms [-a] [-j] [-s] [file...]
  *	summarize per-process accounting

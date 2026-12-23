@@ -128,9 +128,9 @@ init: crt0-init.o init.o ttytype.o $(TERMLIB) $(LIBC_V9)
 ttytype.o: ttytype.c
 	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) ttytype.c
 
-# fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccvm, libc-v8
-fsdb.o: fsdb.c
-	$(CCVM) $(CFLAGS) -c $(INC) fsdb.c
+# fsdb: System III fsdb.c as WEGA changed it (3.2 09/01/83), ccvm, libc-v8; the lobyte of param.h of the time (OLDLOBYTE)
+fsdb.o: fsdb.c vdef
+	$(CCVM) $(CFLAGS) $(OLDLOBYTE) $(VDEF) -c $(INC) fsdb.c
 
 fsdb: crt0-fsdb.o fsdb.o $(LIBC_V8)
 	$(LD) -e start -o $@ crt0-fsdb.o fsdb.o $(LIBC_V8)
@@ -157,8 +157,8 @@ setlp: crt0-setlp.o setlp.o $(LIBC_V12)
 	$(LD) -e start -o $@ crt0-setlp.o setlp.o $(LIBC_V12)
 
 # kdb: no source known, written from the binary (1.1 08/31/83), ccvm, libc-v8 (perror, errlst, nlist, strncmp added for it)
-kdb.o: kdb.c
-	$(CCVM) $(CFLAGS) -c $(INC) kdb.c
+kdb.o: kdb.c vdef
+	$(CCVM) $(CFLAGS) $(VDEF) -c $(INC) kdb.c
 
 kdb: crt0-kdb.o kdb.o $(LIBC_V8)
 	$(LD) -e start -o $@ crt0-kdb.o kdb.o $(LIBC_V8)
@@ -313,3 +313,8 @@ clean:
 	rm -f crt0-icheck.o crt0-icheck.s crt0-setlp.o crt0-setlp.s crt0-kdb.o crt0-kdb.s crt0-ttycfg.o crt0-ttycfg.s crt0-chmog.o crt0-chmog.s crt0-datem.o crt0-datem.s crt0-shut.o crt0-shut.s crt0-upkeep.o crt0-upkeep.s
 
 .PHONY: all install clean
+
+vdef: FORCE
+	sh ../../vdef.sh '$(VDEF)'
+
+FORCE:

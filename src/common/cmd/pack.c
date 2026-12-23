@@ -5,7 +5,7 @@
  *		- option: enable/disable listing of statistics
  */
 
-static char sccsid[] = "@[$]pack.c\t2.1  07/28/82 14:45:34 - 87wega3.2";
+static char sccsid[] = "@[$]pack.c\t2.1  07/28/82 14:45:34 - Zilog Inc";
 
 #include  <stdio.h>
 #include <sys/types.h>

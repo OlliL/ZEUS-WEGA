@@ -7,7 +7,7 @@
 #include	<sys/stat.h>
 #include	<sys/dir.h>
 
-static char sccsid[] = "@[$]pwd.c\t1.3  07/24/82 02:46:34 - 87wega3.2";
+static char sccsid[] = "@[$]pwd.c\t1.3  07/24/82 02:46:34 - Zilog Inc";
 
 struct	stat	d, dd;
 struct	direct	dir;

@@ -25,7 +25,7 @@ EXTERNAL
   ident PB
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.GEND1.p%T1.1 11/05/81 09:57:19 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.GEND1.p%T1.1 11/05/81 09:57:19 - Zilog, Inc.%00'
 
 GLOBAL
   rcglobal BYTE := 5  ! the record codes: of a GLOBAL name (setcodes: other ones for the Z80) !

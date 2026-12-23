@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]crypt.c\t2.2 10/25/82 13:23:26 - 87wega3.2";
+static char sccsid[] = "@[$]crypt.c\t2.2 10/25/82 13:23:26 - Zilog Inc";
 /*
  *	A one-rotor machine designed along the lines of Enigma
  *	but considerably trivialized.

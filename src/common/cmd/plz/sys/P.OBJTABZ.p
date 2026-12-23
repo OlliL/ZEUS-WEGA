@@ -47,7 +47,7 @@ EXTERNAL
   textmax WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.OBJTABZ.p%T1.1 11/05/81 10:39:07 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.OBJTABZ.p%T1.1 11/05/81 10:39:07 - Zilog, Inc.%00'
   strinit POBJ
   typename ARRAY [46 BYTE] := [2 %2A %42 2 %2A %57 2 %2A %58 2 %2A %53 2 %2A %49 2 %2A %45 2 %2A %5E 2 %2A %41 2 %2A
       %52 2 %2A %50 2 %2A %43 2 %2A %4C 2 %2A %20 2 %2A %54 2 %2A %4E 0]  ! the names of the types of the language !

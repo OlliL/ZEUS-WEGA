@@ -14,6 +14,8 @@ ORIG = 'bin/nohup'
 PROG = 'nohup'
 CANDIDATES = {'wega': 'src/common/cmd/nohup'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 INSTALLED = True	# called by its path from a shell
 TIMEOUT = 60
 

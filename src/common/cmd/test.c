@@ -3,7 +3,7 @@
  *	[ expression ]
  */
 
-static char sccsid[] = "@[$]test.c\t1.2  01/20/83 16:58:17 - 87wega3.2";
+static char sccsid[] = "@[$]test.c\t1.2  01/20/83 16:58:17 - Zilog Inc";
 
 #include <stdio.h>
 #include <sys/types.h>

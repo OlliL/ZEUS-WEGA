@@ -65,7 +65,7 @@ EXTERNAL
   ident PB
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.PARD2.p%T1.1 11/05/81 11:22:40 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.PARD2.p%T1.1 11/05/81 11:22:40 - Zilog, Inc.%00'
 
 GLOBAL
   declclass BYTE  ! the class: OGLOBAL, OINTERN, OEXTERN, OTYPE, OCONST !

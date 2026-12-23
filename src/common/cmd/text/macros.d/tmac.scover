@@ -22,8 +22,8 @@
 .ll 7.0i
 .vs 12p
 .nf
-.if t \h'7n'\s24\(bs\s12\f3  \s16\f1Cover Sheet for Technical Memorandum
-.if n Cover Sheet for Technical Memorandum
+.if t \h'7n'\s24\(bs\s12\f3  Bell Laboratories        \s16\f1Cover Sheet for Technical Memorandum
+.if n Bell Laboratories        Cover Sheet for Technical Memorandum
 .if t .sp .5v
 .if n .sp
 .if t \s6\l'7i'
@@ -31,6 +31,8 @@
 .ps 9
 .ft 2
 .if t .sp 2p
+.if \\n(.$<=6 The information contained herein is for the use of employees of Bell Laboratories and is not for publication.  (See GEI 13.9-3)\p
+.if \\n(.$>6 Warning: studying this document may cause drowsiness.  Do not read before driving or operating machinery.  (See GEI 13.9-3)\p
 .ft 1
 .nf
 .if \\n(IB>0 .bd 2 \\n(IB
@@ -223,6 +225,7 @@ Pages Text   \\*(K1	Other   \\*(K2	Total   \\*(K3
 .ps 12
 .br
 .ft 3
+\tBell Laboratories
 .ft 1
 .nr SJ \\n(.j
 .na

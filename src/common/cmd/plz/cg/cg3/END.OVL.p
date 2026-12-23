@@ -3,7 +3,7 @@
 end_ovl MODULE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]END.OVL.p%T1.1 11/05/81 12:41:15 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]END.OVL.p%T1.1 11/05/81 12:41:15 - Zilog, Inc.%00'
   y746E ARRAY [2 BYTE] := [%8E %38]
 
 END end_ovl

@@ -36,7 +36,7 @@ EXTERNAL
   nextlen BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.scan.p%T1.1 11/05/81 10:43:48 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.scan.p%T1.1 11/05/81 10:43:48 - Zilog, Inc.%00'
   idbuf ARRAY [257 BYTE]  ! the length, the characters !
   idptr PB
 

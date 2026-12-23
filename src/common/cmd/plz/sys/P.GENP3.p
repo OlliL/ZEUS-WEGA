@@ -39,7 +39,7 @@ EXTERNAL
   codebuf ARRAY [1000 BYTE]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.GENP3.p%T1.1 11/05/81 10:23:29 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.GENP3.p%T1.1 11/05/81 10:23:29 - Zilog, Inc.%00'
 
 GLOBAL
   pjqp PW  ! the chain that the last jump was added to !

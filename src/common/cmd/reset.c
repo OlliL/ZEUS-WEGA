@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]reset.c\t1.3  12/13/83 18:10:53 - 87wega3.2.";
+static char sccsid[] = "@[$]reset.c\t1.3  12/13/83 18:10:53 - Zilog Inc.";
 
 /*
  * reset - set the teletype mode bits to be sensible

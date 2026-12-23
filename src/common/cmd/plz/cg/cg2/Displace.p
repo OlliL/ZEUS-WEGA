@@ -65,7 +65,7 @@ EXTERNAL
   sindex SPEC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Displace.p%T1.1 11/05/81 12:09:45 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Displace.p%T1.1 11/05/81 12:09:45 - Zilog, Inc.%00'
 
 INTERNAL
 

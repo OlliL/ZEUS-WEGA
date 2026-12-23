@@ -22,6 +22,9 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cparse**, **scparse**: HUP, INT and TERM are not caught any more; a file that cannot be made is a compiler error ("can't access intermediate file").
 - **cc**, **scc**: one program, scc by its name or by `-Z`; `-g` (cparse, codgen, `-lg`), `-W<pass>,<flags>` (p, 0, 1, 2, a, l), `-Tv<file>` (the libc); flags for popt (`-:o`) arrive; the messages name the pass that failed. `-F` runs `/z/bin/lib/fas` (WEGA 3.1: fpf) and links libfpc.a and libfp.a; `-a` takes the letters p, 0, 1, 2, a, l, and `-B` alone is /lib/n (known: #596, #597).
 - **cas**: the operator `^C` (complement of a constant expression); `^S` and `^O` no longer choose the short address form of an instruction by themselves; `-v` says "Z8000 assembler".
+- The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS lines and the copyright are those of ZEUS (WEGA had put `87wega3.2` or blanks in their place).
+- **m4** defines `unix`, **fsdb**, **kdb**, **quot**, **timex**, **uimage**, **plzcg**, **LOAD** name ZEUS, `/zeus`, unix and Z8000 (ZEUS only; in WEGA: wega, WEGA, `/wega`, U8000 as before).
+- **bcheck** shows its copyright line.
 
 ### Fixed Bugs
 
@@ -40,6 +43,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **libz8000**, `slibz8000.a`: the disassembler of WEGA 3.1's libu8000 under the name of ZEUS 3.21 (link with `-lz8000`), with the names of the ZEUS system calls.
 - **libdm**, `slibdm.a` (new): the library of the programs on a development module (dm(3)); as in ZEUS 3.21 a program that uses its input or output cannot be linked (#605). Also #606, #607, #608.
 - **libcurses**, `curses.h`: those of ZEUS 3.21, an older state (4.1cBSD) than WEGA 3.1's (4.2BSD): the flags `_ENDLINE` to `_FLUSH` have other values (programs must be compiled again); `printw` takes any number of arguments and no longer cuts them to a byte (#24, #25); `subwin` writes no messages (#26). Not better: `scanw` stores only one item (#602), `mvscanw` cannot be linked (#603), `delch` (#601).
+- **fsdb** (ZEUS only): a byte is read and written with its value; the original of ZEUS 3.21 wrote 0 (#610).
 - **popt**, **spopt**: a location name of more than 19 characters no longer overwrites the counters of `-d` (#78).
 
 ## WEGA 3.1 (2026-12-22)

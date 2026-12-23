@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]script.c\t1.2  07/24/82 02:58:25 - 87wega3.2";
+static char sccsid[] = "@[$]script.c\t1.2  07/24/82 02:58:25 - Zilog Inc";
  /*
   *
   * script - makes copy of terminal conversation. usage:

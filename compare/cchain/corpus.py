@@ -23,6 +23,8 @@ PASSES = {'cpp': ('host/cc/cpp/cpp', 'lib/cpp'), 'cparse': ('host/cc/cparse/cpar
 CRT0, LIBC = 'lib/crt0.o', 'lib/libc.a'
 CANDIDATES = {'host': 'host/cc/cc'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 
 
 # the passes that are ZEUS 3.21's (increment 210), all of them with cas and ld: the original driver (ZEUS's too) runs them from ZEUS_ROOT, laid
@@ -63,7 +65,8 @@ def normalize(what, data):
     """the process id in the names of the temporary files (cc.<pid>.<x>); the include directory of the host cpp"""
     if not isinstance(data, str):
         return data
-    data = data.replace(os.path.join(corpusc.root(), 'usr', 'include'), '/usr/include')
+    for root in (corpusc.root(), paths.ZEUS_ROOT):
+        data = data.replace(os.path.join(root, 'usr', 'include'), '/usr/include')
     return re.sub(r'cc\.-?[0-9]+', 'cc.PID', data)
 
 

@@ -37,11 +37,11 @@ chmod +x ccx
 
 # the test set
 rm -rf ts; mkdir -p ts/make
-for f in Makefile defs main.c doname.c misc.c files.c wegarules.c dosys.c gram.y dyndep.c prtmem.c; do
+for f in Makefile defs main.c doname.c misc.c files.c zeusrules.c dosys.c gram.y dyndep.c prtmem.c; do
 	git -C $WEGA show 16097d04:WEGA/src/cmd/make/$f > ts/make/$f	# make before its unused locals
 done
 (cd ts/make && PATH=$WBIN:$PATH yacc gram.y >/dev/null && mv y.tab.c gram.c)
-echo "make bin/make main.c doname.c misc.c files.c wegarules.c dosys.c gram.c dyndep.c prtmem.c" > ts/list
+echo "make bin/make main.c doname.c misc.c files.c zeusrules.c dosys.c gram.c dyndep.c prtmem.c" > ts/list
 for p in diff mail nl; do mkdir -p ts/$p; grep -v 'int unused;\|int spare;' $WEGA/src/common/cmd/$p.c > ts/$p/$p.c; echo "$p bin/$p $p.c" >> ts/list; done
 for p in comm csplit tsort uniq; do mkdir -p ts/$p; cp $WEGA/tmp/sys3/usr/src/cmd/$p.c ts/$p/; echo "$p usr/bin/$p $p.c" >> ts/list; done
 for p in ar cmp du grep pr putfile who; do mkdir -p ts/$p; f=$WEGA/src/common/cmd/$p.c; [ -f $f ] || f=$WEGA/src/common/cmd/remote/$p.c; cp $f ts/$p/; echo "$p bin/$p $p.c" >> ts/list; done

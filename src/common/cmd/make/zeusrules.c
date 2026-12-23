@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]wegarules.c\t2.2  11/18/83 13:40:14 - 87wega3.2";
+static char sccsid[] = "@[$]zeusrules.c\t2.2  11/18/83 13:40:14 - Zilog Inc";
 #include "defs"
 /* DEFAULT RULES FOR WEGA: rules.c of System III with the suffixes .f (FC), .p (PLZ, PASCAL) and the checkout of
  * the chkout tree (.X+, CHKOUT, CHKFLAGS); no lex rules (from the strings of the original) */

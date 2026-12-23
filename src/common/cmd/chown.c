@@ -8,7 +8,7 @@
 #include <sys/stat.h>
 #include <pwd.h>
 
-static char sccsid[] = "@[$]chown.c\t1.1  03/11/83 17:03:20 - 87wega3.2";
+static char sccsid[] = "@[$]chown.c\t1.1  03/11/83 17:03:20 - Zilog Inc";
 
 struct	passwd	*pwd,*getpwnam();
 struct	stat	stbuf;

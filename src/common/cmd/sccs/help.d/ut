@@ -1,4 +1,4 @@
-* @[$]ut	2.1  11/26/82 23:07:49 - 87wega3.2
+* @[$]ut	2.1  11/26/82 23:07:49 - Zilog Inc
 *
 *	Messages for PWB utilities.
 *
@@ -13,7 +13,7 @@ the directory.  Do a "ls -ld ..." to check the modes.
 The system's table of open files is full,
 and temporarily no more opens
 can be accepted.
-If this error recurs, report it to your local support group.
+If this error recurs, report it to your local UNIX support group.
 -4
 "`...' nonexistent"
 The file does not exist.  Check for typos.
@@ -41,7 +41,8 @@ Better go to "help stuck".
 -10
 "no space!"
 The file system (on which the file which caused the error is being written)
-is out of space.  Very serious!! 
+is out of space.  Very serious!!  Contact someone in
+your local UNIX Support Group immediately!
 Also, if you can remove any files please do so.
 -11
 "errno = ..., function = `...'"
@@ -50,10 +51,11 @@ Try "help stuck".
 -12
 "SIGNAL: ..."
 This error is most likely due to an intermittent hardware error.
-You should report this to your local support group
+You should report this to your local UNIX support group
 immediately, since others may be getting the same error and it is useful
 to discover a pattern if one exists.  After reporting it, if you rerun
-the command it will probably not recur.  
+the command it will probably not recur.  If it won't go away contact
+your PWB counsellor (a program bug can also generate this error).
 
 (If required, a core dump will be produced if the file "dump.core" exists
 in the current directory.)

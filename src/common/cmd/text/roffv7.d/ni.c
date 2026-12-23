@@ -1,7 +1,7 @@
 #ifdef NROFF
-static char sccsid[] = "@[$]ni.c\t1.3  09/20/83 14:17:23 - 87wega3.2";
+static char sccsid[] = "@[$]ni.c\t1.3  09/20/83 14:17:23 - Zilog Inc";
 #else
-static char sccsid[] = "@[$]ni.c\t1.2  09/09/83 12:18:06 - 87wega3.2";
+static char sccsid[] = "@[$]ni.c\t1.2  09/09/83 12:18:06 - Zilog Inc";
 #endif
 #include "tdef.h"
 char obuf[OBUFSZ];

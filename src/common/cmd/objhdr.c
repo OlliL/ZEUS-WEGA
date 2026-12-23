@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]objhdr.c	1.5  11/18/83 13:51:18 - 87wega3.2";
+static char sccsid[] = "@[$]objhdr.c	1.5  11/18/83 13:51:18 - Zilog Inc";
 
 /*
  * objhdr: the header and the segment table of an s.out file in hex (objhdr.1). A binary of Zilog (ZEUS 3.21 has a later

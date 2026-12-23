@@ -1,5 +1,5 @@
 %{
-static char sccsid[] = "@[$]bc.y\t1.2 07/26/82 17:03:37 - 87wega3.2";
+static char sccsid[] = "@[$]bc.y\t1.2 07/26/82 17:03:37 - Zilog Inc";
 	int *getout();
 %}
 %right '='

@@ -1,4 +1,4 @@
-: '@[$]chargefee.sh	1.1  01/04/83 09:17:48 - 87wega3.2'
+: '@[$]chargefee.sh	1.1  05/29/84 13:42:41 - Zilog Inc'
 :	"chargefee login-name number"
 :	"emits tacct.h/ascii record to charge name $number"
 cd /usr/adm

@@ -20,7 +20,7 @@ EXTERNAL
   freemem PROCEDURE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]MemManager.p%T1.1 11/05/81 11:41:22 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]MemManager.p%T1.1 11/05/81 11:41:22 - Zilog, Inc.%00'
 
 GLOBAL
   procs PPTAB  ! the procedures: number in the Z code (val) and address (adr, pass 3) !

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]prof.c\t1.2  07/24/82 02:33:32 - 87wega3.2";
+static char sccsid[] = "@[$]prof.c\t1.2  07/24/82 02:33:32 - Zilog Inc";
 
 /*
  *  Print execution profile

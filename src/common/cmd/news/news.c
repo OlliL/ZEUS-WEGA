@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]news.c\t2.2  11/18/83 13:39:32 - 87wega3.2";
+static char sccsid[] = "@[$]news.c\t2.2  11/18/83 13:39:32 - Zilog Inc";
 /*
  *	news foo	prints /usr/news/foo
  *	news -a		prints all news items, latest first

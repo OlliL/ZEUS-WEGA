@@ -30,7 +30,7 @@
 %token	LASTTOKEN	/* has to be last */
 
 %{
-static char sccsid[] = "@[$]awk.g.y\t1.1  03/11/83 16:28:43 - 87wega3.2";
+static char sccsid[] = "@[$]awk.g.y\t1.1  03/11/83 16:28:43 - Zilog Inc";
 #include "awk.def"
 #ifndef	DEBUG	
 #	define	PUTS(x)

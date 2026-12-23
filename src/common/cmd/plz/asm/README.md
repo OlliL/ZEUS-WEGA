@@ -103,11 +103,10 @@ e.pass2., e.p2jpr., e.getops, e.ofile., e.sout.o or e.zobj.o, e.listio, e.files.
 characters: end.two is a guess). The data of a module from its variables, the data-only modules p2vars and format
 where u8as2 has them (2026-12-13: the split checked by the link, all four files byte-identical).
 
-The link of as2 (2026-12-13: the resident objects of /bin/as, then p2main.o .. end.two.o) gives the text of /lib/as2 and the data of /lib/as2d but the 22 bytes of the
-version line (as2d has `COPYRIGHT by 87wega3.2 . 19`, /bin/as dots there; step 3.3). The text ends at 0x8116 and is
+The link of as2 (2026-12-13: the resident objects of /bin/as, then p2main.o .. end.two.o) gives the text of /lib/as2 and the data of /lib/as2d. The text ends at 0x8116 and is
 filled with zeros to 0x8200 by ld. asz2 links the same way with zobj.o for sout.o: its text
 equals /lib/asz2 to its end at 0x7480 (the original is filled with zeros to 0x7600, our ld to 0x7500), the data
-equal /lib/asz2d but the version line. The procedures of zobj.p the other modules call carry the names of sout.p.
+equal /lib/asz2d. The procedures of zobj.p the other modules call carry the names of sout.p.
 
 Names of procedures and variables not known yet are their addresses (pADDR, xADDR).
 
@@ -132,9 +131,8 @@ Pass 2 is linked as an overlay (`ld -X -O -i -e _main -bb 0x6d00`: E705, a.out(5
 does not document -O, sld(1) does) and split by ovsplit.c, a tool of this build, into the code file (the text padded
 with zeros to a multiple of 512, the bss kept) and the data file (the data only); both keep the entry 0x36 (_main of
 smain.s) and have no symbols. No tool of WEGA or of its cross package does that split; u8as2 and u8as2d of the cross
-package (the U881 assembler, built the same way) carry one symbol table, so they come from one link too. The resident
-data of the data files take version2.s: WEGA patched the copyright line there to `COPYRIGHT by 87wega3.2 .` (dots in
-/bin/as). /lib/as2, /lib/as2d, /lib/asz2 and /lib/asz2d are byte-identical.
+package (the U881 assembler, built the same way) carry one symbol table, so they come from one link too.
+/lib/as2, /lib/as2d, /lib/asz2 and /lib/asz2d are byte-identical.
 
 ## Not yet
 

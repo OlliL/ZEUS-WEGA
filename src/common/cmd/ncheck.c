@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]ncheck.c\t2.1  11/18/83 15:11:05 - 87wega3.2";
+static char sccsid[] = "@[$]ncheck.c\t2.1  11/18/83 15:11:05 - Zilog Inc";
 
 /*
  * ncheck -- obtain file names from reading filesystem

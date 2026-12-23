@@ -9,9 +9,9 @@
 #include "chkout.h"
 
 #ifdef CHKOUT
-static char sccsid[] = "@[$]common.c\t1.3  07/23/82 18:25:26 - 87wega3.2";	/* the copy in chkout */
+static char sccsid[] = "@[$]common.c\t1.3  07/23/82 18:25:26 - Zilog Inc";	/* the copy in chkout */
 #else
-static char sccsid[] = "@[$]common.c\t1.3  09/12/83 22:05:56 - 87wega3.2";	/* the copy in chkin */
+static char sccsid[] = "@[$]common.c\t1.3  09/12/83 22:05:56 - Zilog Inc";	/* the copy in chkin */
 #endif
 
 char *malloc();

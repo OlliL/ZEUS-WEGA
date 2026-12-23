@@ -10,7 +10,7 @@ _write PROCEDURE
 _exit PROCEDURE
 
 INTERNAL
-sccsid ARRAY [* BYTE] := '@[$]io.asm.s%T1.1 11/05/81 11:43:43 - 87wega3.2c.%00'
+sccsid ARRAY [* BYTE] := '@[$]io.asm.s%T1.1 11/05/81 11:43:43 - Zilog, Inc.%00'
 
 GLOBAL
 _LuTable ARRAY [16 WORD] := [0 1 1 %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF %FFFF]

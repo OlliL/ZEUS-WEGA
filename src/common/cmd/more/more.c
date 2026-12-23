@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]more.c	1.13 03/31/83 09:37:26 - 87wega3.2";
+static char sccsid[] = "@[$]more.c	1.13 03/31/83 09:37:26 - Zilog Inc";
 /*
 ** more.c - General purpose tty output filter and file perusal program
 **

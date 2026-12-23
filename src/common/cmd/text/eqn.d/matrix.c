@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]matrix.c\t1.1  07/23/82 19:29:06 - 87wega3.2";
+static char sccsid[] = "@[$]matrix.c\t1.1  07/23/82 19:29:06 - Zilog Inc";
 #include "e.h"
 
 column(type, p1) int type, p1; {

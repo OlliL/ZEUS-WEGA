@@ -1,7 +1,7 @@
 # include "../hdr/defines.h"
 # include "../hdr/had.h"
 
-static char sccsid[] = "@[$]rmchg.c	2.1  01/26/83 16:58:58 - 87wega3.2";
+static char sccsid[] = "@[$]rmchg.c	2.1  01/26/83 16:58:58 - Zilog Inc";
 
 /*
 	Program to remove a specified delta from an SCCS file,

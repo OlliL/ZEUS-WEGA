@@ -7,7 +7,7 @@
  *	kpa.c), the arguments of a process read through its user stack.
  */
 
-static char sccsid[] = "@[$]ps.c\t3.2  11/18/83 14:13:13 - 87wega3.2";
+static char sccsid[] = "@[$]ps.c\t3.2  11/18/83 14:13:13 - Zilog Inc";
 
 #include <stdio.h>
 #include <nlist.h>

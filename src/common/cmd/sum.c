@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sum.c	2.1  07/28/82 13:16:30 - 87wega3.2";
+static char sccsid[] = "@[$]sum.c	2.1  07/28/82 13:16:30 - Zilog Inc";
 /*
  * Sum bytes in file mod 2^16
  */

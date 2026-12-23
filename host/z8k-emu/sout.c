@@ -206,7 +206,7 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 	hp = hostpath(gp, hb, sizeof hb);
 	tmplog("exec %s", gp);
 	if (piddir()) pidlog("exec %d %s", gpid(getpid()), gp);
-	if (access(hp, X_OK) < 0) return sc_err(c, errno);
+	if ((e = um_execok(hp)) != 0) return sc_err(c, e);
 	e = exec_open(hp, &x);
 	av = NULL;
 	for (i = 0; e == ENOEXEC && i < 4; i++) {	/* a text file that starts with #!: the kernel runs the program named there, with the file as its argument */
@@ -227,7 +227,7 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 		if (!strchr(q, '/')) {	/* no path: /bin, then /usr/bin (seen on the real system: #!sh in /usr/bin/sccsdiff) */
 			char t[300];
 			snprintf(t, sizeof t, "/bin/%s", q);
-			if (access(hostpath(t, hb, sizeof hb), X_OK) < 0) snprintf(t, sizeof t, "/usr/bin/%s", q);
+			if (um_execok(hostpath(t, hb, sizeof hb)) != 0) snprintf(t, sizeof t, "/usr/bin/%s", q);
 			snprintf(ip, sizeof ip, "%s", t);
 		} else
 			snprintf(ip, sizeof ip, "%s", q);
@@ -237,7 +237,7 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 		{ int k = 1; if (arg) nv[k++] = strdup(arg); nv[k++] = strdup(gp); for (int j = 1; j < na; j++) nv[k++] = av[j]; free(av[0]); free(av); nv[k] = NULL; av = nv; na = k; }
 		snprintf(gp, sizeof gp, "%s", ip);
 		hp = hostpath(gp, hb, sizeof hb);
-		if (access(hp, X_OK) < 0) { e = errno; break; }
+		if ((e = um_execok(hp)) != 0) break;
 		e = exec_open(hp, &x);
 	}
 	if (e) return sc_err(c, e);

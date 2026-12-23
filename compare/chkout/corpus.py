@@ -18,6 +18,9 @@ ORIG = 'bin/chkout'
 PROG = 'chkout'
 CANDIDATES = {'wega': 'src/common/cmd/zsc/chkout', 'host': 'host/chkout/chkout'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
+ENV = {'TZ': 'EST5EDT'}	# the times of the cases
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 10
 

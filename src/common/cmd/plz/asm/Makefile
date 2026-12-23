@@ -4,8 +4,7 @@
 # libc-v20.a, the resident part (zdriver.p ... endres.s), then the overlay: of pass 1 (p1main.p ... end.one.p) for
 # /bin/as, of pass 2 (p2main.p ... end.two.p) for the files of pass 2; the modules and their names are those of u8as
 # (README.md). ld -i (separate I and D) with the bss at 0x6d00 (-bb 0x6d00: behind the data of the overlays). Pass 2 is linked as an overlay (ld -O -i, entry _main) and split by
-# ovsplit (a tool of this build, not of WEGA) into the code file and the data file the loader reads; its resident data
-# take version2.s (the copyright line as in the data files).
+# ovsplit (a tool of this build, not of WEGA) into the code file and the data file the loader reads.
 #
 #   make                       build build/as and the four files of pass 2
 #   make install PREFIX=dir    install below dir/bin (as: mode 751, stripped) and dir/lib (as2, asz2: 751; the d
@@ -44,7 +43,7 @@ RES = extlib.o smain.o dsasov.o
 MODS = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
 	main.o endres.o p1main.o pass1.o init.o noncom.o jpr.o scanner.o symtab.o parser.o instruct.o ifile.o expr.o \
 	recur.o declare.o types.o initial.o xopcode.o direct.o ifdo.o end.one.o
-RES2 = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version2.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
+RES2 = zdriver.o plzio.o unixio.o sstpage.o soverlay.o version.o fio.o pst.o cmdline.o symstore.o cmdio.o tables.o longmath.o cpu.o \
 	main.o endres.o p2main.o p2vars.o format.o pass2.o p2jpr.o getops.o ofile.o
 AOUT2 = sout.o listio.o files.o cpuasm.o end.two.o
 ZOBJ2 = zobj.o listio.o files.o cpuasm.o end.two.o
@@ -201,8 +200,6 @@ tables.o: ../tables.s
 	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../tables.s tables.s && $(AS) -u -o tables.o tables.s
 endres.o: ../endres.s
 	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../endres.s endres.s && $(AS) -u -o endres.o endres.s
-version2.o: ../version2.s
-	$(RUN) /lib/cpp -P $(SHIP) $(INC) ../version2.s version2.s && $(AS) -u -o version2.o version2.s
 
 FORCE:
 

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]/z/joseph/u/nplz.c\t1.2 12/10/81 18:15:23 - 87wega3.2c.";
+static char sccsid[] = "@[$]/z/joseph/u/nplz.c\t1.2 12/10/81 18:15:23 - Zilog, Inc.";
 
 /*
  * plz: the driver of the PLZ/SYS compiler (/usr/bin/plz): cpp, plzsys, plzcg, uimage, as and ld.

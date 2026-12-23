@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]t2.c\t2.2 11/18/83 14:45:37 - 87wega3.2";
+static char sccsid[] = "@[$]t2.c\t2.2 11/18/83 14:45:37 - Zilog Inc";
  /* t2.c:  subroutine sequencing for one table */
 # include "t..c"
 tableput()

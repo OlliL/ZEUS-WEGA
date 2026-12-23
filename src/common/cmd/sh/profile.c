@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]profile.c\t2.1  08/06/83 19:36:49 - 87wega3.2";
+static char sccsid[] = "@[$]profile.c\t2.1  08/06/83 19:36:49 - Zilog Inc";
 char *mktemp();
 
 monitor(lowpc, highpc, buf, bufsiz, cntsiz)

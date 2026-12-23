@@ -68,7 +68,7 @@ EXTERNAL
   sword SPEC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Multiple.p%T1.1 11/05/81 12:14:18 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Multiple.p%T1.1 11/05/81 12:14:18 - Zilog, Inc.%00'
 
 INTERNAL
 

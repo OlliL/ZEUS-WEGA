@@ -1,11 +1,11 @@
-: '@[$]ckpacct.sh	1.1  01/04/83 09:17:48 - 87wega3.2'
+: '@[$]ckpacct.sh	1.1  05/29/84 13:42:47 - Zilog Inc'
 :       "periodically check the size of /usr/adm/pacct"
 :       "if over $1 blocks (1000) default, execute turnacct switch"
 :       "should be run as adm"
 PATH=/usr/lib/acct:/bin:/usr/bin:/etc
 export PATH
 
-max=${1-800}
+max=${1-1000}
 cd /usr/adm
 
 cp /dev/null cklock

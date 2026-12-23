@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]df.c\t1.5  04/23/83 13:43:12 - 87wega3.2";
+static char sccsid[] = "@[$]df.c\t1.5  04/23/83 13:43:12 - Zilog Inc";
 #include <stdio.h>
 #include <sys/param.h>
 #include <mnttab.h>

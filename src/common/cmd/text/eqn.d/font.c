@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]font.c\t1.1  07/23/82 19:28:49 - 87wega3.2";
+static char sccsid[] = "@[$]font.c\t1.1  07/23/82 19:28:49 - Zilog Inc";
 # include "e.h"
 
 setfont(ch1) char ch1; {

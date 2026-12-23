@@ -1,7 +1,7 @@
 /*
  * Deal with duplicated lines in a file
  */
-static char sccsid[] = "@[$]uniq.c\t1.1  11/18/83 14:46:22 - 87wega3.2";
+static char sccsid[] = "@[$]uniq.c\t1.1  11/18/83 14:46:22 - Zilog Inc";
 
 #include <stdio.h>
 #include <ctype.h>

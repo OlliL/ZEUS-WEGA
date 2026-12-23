@@ -6,7 +6,7 @@
 #include <pwd.h>
 #include "chkout.h"
 
-static char sccsid[] = "@[$]chkout.c\t1.6  07/23/82 18:25:34 - 87wega3.2";
+static char sccsid[] = "@[$]chkout.c\t1.6  07/23/82 18:25:34 - Zilog Inc";
 char usage[] = "Usage: %s [-e] [-p] [-h] [-v rel.lev] [-d dir] file ...\n";
 
 char lockname[512];

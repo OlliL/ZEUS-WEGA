@@ -9,7 +9,7 @@
 
 #include <stdio.h>
 
-static char sccsid[] = "@[$]grep.c\t2.1  11/18/83 13:23:43 - 87wega3.2";
+static char sccsid[] = "@[$]grep.c\t2.1  11/18/83 13:23:43 - Zilog Inc";
 
 /*
  * define some macros for rexexp.h

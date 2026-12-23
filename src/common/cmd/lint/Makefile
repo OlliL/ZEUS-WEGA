@@ -9,7 +9,7 @@
 #   blank second line taken out:                grp.h nlist.h pwd.h sgtty.h s.out.h stdio.h sys/lockblk.h sys/stat.h time.h
 #   all blank lines out and { joined to its line: sys/timeb.h sys/utsname.h
 #   first line (the comment) out:               sys/times.h
-# llib-lc of the root has the comment and /*LINTLIBRARY*/ in one line, the library was made with two lines (the line numbers).
+# llib-lc of ZEUS 3.21: the comment and /*LINTLIBRARY*/ in two lines, as the library was made (WEGA 3.1 had them in one).
 #
 # lint1 (05/83): System III's mip (trees.c, pftn.c, scan.c, comm1.c with common, messages.c, optim.c, xdefs.c, cgram.y by
 # yacc), lerror.c, msgbuf.c, lint.c (System III's own sccs string of lint.c out), with the WEGA sccsids, ccv1p (the popt without OLD_D20:
@@ -123,7 +123,7 @@ headers: $(HEAD)/ctype.h
 
 llib-lc.ln: llib-lc headers
 	sh ../../../mkdirs.sh ln
-	( echo '/* 2.2. */' ; echo '	/*LINTLIBRARY*/' ; sed '1d' llib-lc ) > ln/llib-lc
+	cp llib-lc ln/llib-lc
 	cd ln ; $(RUN) /lib/cpp -C $(LINTINC) -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head llib-lc | $(RUN) /usr/lib/lint1 -vx -H../hlint > ../llib-lc.ln
 	rm -f hlint
 

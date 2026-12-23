@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]n1.c\t2.1  07/08/83 11:09:24 - 87wega3.2";
+static char sccsid[] = "@[$]n1.c\t2.1  07/08/83 11:09:24 - Zilog Inc";
 /*
  *	roff.src  -  v 1.115 of 5/8/80
  *

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tg.c\t2.3 11/18/83 14:56:57 - 87wega3.2";
+static char sccsid[] = "@[$]tg.c\t2.3 11/18/83 14:56:57 - Zilog Inc";
  /* tg.c: process included text blocks */
 # include "t..c"
 gettext(sp, ilin,icol, fn, sz)

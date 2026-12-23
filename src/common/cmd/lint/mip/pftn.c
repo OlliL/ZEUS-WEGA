@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]pftn.c\t2.1  05/10/83 17:22:13 - 87wega3.2. ";
+static char sccsid[] = "@[$]pftn.c\t2.1  05/10/83 17:22:13 - Zilog Inc. ";
 # include "messages.h"
 # include "mfile1"
 

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]size.c\t1.1  07/23/82 19:29:15 - 87wega3.2";
+static char sccsid[] = "@[$]size.c\t1.1  07/23/82 19:29:15 - Zilog Inc";
 # include "e.h"
 
 setsize(p)	/* set size as found in p */

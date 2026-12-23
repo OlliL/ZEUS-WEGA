@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tf.c\t2.3 11/18/83 14:56:32 - 87wega3.2";
+static char sccsid[] = "@[$]tf.c\t2.3 11/18/83 14:56:32 - Zilog Inc";
  /* tf.c: save and restore fill mode around table */
 # include "t..c"
 savefill()

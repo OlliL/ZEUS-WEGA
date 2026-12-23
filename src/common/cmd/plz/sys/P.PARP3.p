@@ -52,7 +52,7 @@ EXTERNAL
   loopstart WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.PARP3.p%T1.1 11/05/81 11:31:33 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.PARP3.p%T1.1 11/05/81 11:31:33 - Zilog, Inc.%00'
 
 GLOBAL
 

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]csplit.c\t2.1  11/18/83 13:02:58 - 87wega3.2";
+static char sccsid[] = "@[$]csplit.c\t2.1  11/18/83 13:02:58 - Zilog Inc";
 
 /*
 *	csplit - Context or line file splitter

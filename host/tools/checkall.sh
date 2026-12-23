@@ -246,8 +246,8 @@ fi
 stamp '2 the install root of WEGA'
 
 # ZEUS 3.21 (increment 207): the ZEUS build (src/common and src/zeus, make install VARIANT=zeus) against the root of ZEUS, the
-# files not yet byte-identical in host/OPEN_ZEUS (kept by hand). The objects of src/common are those of the build above: no
-# source of src/common differs by system yet (#ifdef WEGA/ZEUS); the first that does needs a build of each system.
+# files not yet byte-identical in host/OPEN_ZEUS (kept by hand). The objects of src/common are those of the build above; those
+# whose source differs by system (#ifdef ZEUS) depend on vdef (src/vdef.sh) and are made again for ZEUS here.
 IZ=$T/install.zeus
 rm -rf $IZ
 mkdir -p $IZ

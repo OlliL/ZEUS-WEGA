@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]dog.c\t1.8  03/14/83 14:27:00 - 87wega3.2";
+static char sccsid[] = "@[$]dog.c\t1.8  03/14/83 14:27:00 - Zilog Inc";
 
 /*
  * dog - page the files on the terminal (WEGA; no source, written from /bin/dog 1.8). The names are guesses.

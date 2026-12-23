@@ -1,5 +1,6 @@
 #	macros crunch procedure
-#	(System III 1.17, changed for WEGA: see below)
+#	(System V 1.17; for this build: $RUN runs ntar, the emulator; the run of nroff or troff that writes cmp.* is done
+#	only with $ROFF, the path before "nroff" and "troff"; the install is done by the Makefile)
 #
 # SCCS: @(#)macrunch	1.17
 
@@ -29,22 +30,35 @@ do
     shift
 done
 
-# WEGA: the packages of the WEGA root are the .src files with their lines as they are (mmt, vmca), the nroff package (-n) without its comment
-# lines and without the comments at the end of a line. System III's sed (compaction of blanks, <<name>>, @) and ntar (the NOCOMPACT part,
-# nroff -k) are not used: the files of the WEGA root show nothing of them.
-case ${roff} in
-n)	sed -e "/^''*\\\\\"/d" -e 's/\\".*//' ${name}.src > ${name} ;;
-*)	cat ${name}.src > ${name} ;;
-esac
+rm -f NOCOMPACT${name}
 
-if [ $move = "y" ] 
+sed -e "3,\${
+		/^''*\\\\\"/d
+		s/	*\\\\\".*//
+		s/@//g
+		s/^\(['.]\)[ 	]*/\1/
+		s/^\\([.'][a-z][a-z]\\)  */\\1/
+		s/\\\\{[ 	]*/\\\\{/g
+		s/<<name>>/${name}/g
+	    } " \
+	${name}.src | $RUN ./ntar -h "'''>S>" -t "'''>E>" -g  >  ${name}
+
+if [ -r NOCOMPACT${name} ]
 then
-	cp ${name} ${path}/lib/macros
-	chmod 644 ${path}/lib/macros/${name}
-	if [ "${path}" = "/usr" ]
-	    then chown bin ${path}/lib/macros/${name}
-	         chgrp bin ${path}/lib/macros/${name}
-	    else true
+	if [ -n "${roff}" ]
+	then
+		mv NOCOMPACT${name} ucmp.${roff}.${pname}
+		if [ -n "$ROFF" ]
+		then
+			${ROFF}${roff}roff -kTMP ${name} - <<!
+.co
+!
+			mv d.TMP cmp.${roff}.d.${pname}
+			mv t.TMP cmp.${roff}.t.${pname}
+		fi
+		cat ucmp.${roff}.${pname} >> ${name}
+	else
+		cat NOCOMPACT${name} >> ${name}
+		rm NOCOMPACT${name}
 	fi
-	rm -f ${name}
 fi

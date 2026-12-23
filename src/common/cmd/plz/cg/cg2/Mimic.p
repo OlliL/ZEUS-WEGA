@@ -57,7 +57,7 @@ EXTERNAL
   adrsize BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Mimic.p%T1.1 11/05/81 12:13:58 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Mimic.p%T1.1 11/05/81 12:13:58 - Zilog, Inc.%00'
   opstack ARRAY [21 STK]  ! the trees not used yet: 1 value, 2 with len words behind it, 3 start of a call !
   nopstack WORD
   ! by the operator: the sons it takes (%FF: up to the start of the call), what it puts on the stack !

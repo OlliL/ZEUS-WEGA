@@ -62,7 +62,7 @@ def scan(tree, verbose=False):
                              "scrt0", envseg))
                 continue
             # code without the text: the jr at 0, the text at 2..0x17, code from 0x18
-            if img[0] != 0xE8 or img[1] != 0x0B:
+            if len(img) < 2 or img[0] != 0xE8 or img[1] != 0x0B:
                 other.append(p)
                 why[p] = "no jump over a text at the start"
                 continue

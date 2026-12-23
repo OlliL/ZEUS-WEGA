@@ -1,8 +1,8 @@
 #ifdef NQXQ
 /* the get of 11/18/83 in nq and xq */
-static char sccsid[] = "@[$]acfdigest.c\t2.3  11/18/83 16:20:51 - 87wega3.2";
+static char sccsid[] = "@[$]acfdigest.c\t2.3  11/18/83 16:20:51 - Zilog Inc";
 #else
-static char sccsid[] = "@[$]acfdigest.c\t2.3  09/12/83 22:09:34 - 87wega3.2";
+static char sccsid[] = "@[$]acfdigest.c\t2.3  09/12/83 22:09:34 - Zilog Inc";
 #endif
 
 /*

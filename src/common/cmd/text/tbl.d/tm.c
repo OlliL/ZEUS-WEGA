@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tm.c\t2.4 11/18/83 14:58:30 - 87wega3.2";
+static char sccsid[] = "@[$]tm.c\t2.4 11/18/83 14:58:30 - Zilog Inc";
  /* tm.c: split numerical fields */
 # include "t..c"
 char *maknew(str)

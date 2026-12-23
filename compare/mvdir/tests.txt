@@ -109,13 +109,13 @@ expect: output contains 'Cannot link to nodir/x'
 expect: output contains 'a-stays'
 
 == user
-# src: /etc/mvdir has the mode 700 (root): a user cannot run it
+# src: a user may read /etc/mvdir (704 in ZEUS 3.21, 700 in WEGA 3.1), the shell runs it; /etc/link is for root only
 -- case
 machine: user 100 100
 host: mkdir a && chmod 777 .
 step: /etc/mvdir a b
-expect: exit 1
-expect: output is '-- stderr\n/etc/mvdir: /etc/mvdir: cannot open\n'
+expect: exit 2
+expect: output is 'Cannot link to b\n-- stderr\n/etc/mvdir: /etc/link: cannot execute\n'
 
 == parents-dotdot
 # src: after the move the entry .. of the moved directory is the new parent: a directory below it is found through it

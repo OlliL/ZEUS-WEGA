@@ -25,7 +25,7 @@ EXTERNAL
   objsave POBJ
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.OBJTAB.p%T1.1 11/05/81 10:38:46 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.OBJTAB.p%T1.1 11/05/81 10:38:46 - Zilog, Inc.%00'
 
 GLOBAL
   strlow PB  ! the last name, the names grow down !

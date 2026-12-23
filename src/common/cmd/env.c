@@ -5,7 +5,7 @@
  */
 #include <stdio.h>
 
-static char sccsid[] = "@[$]env.c\t2.1  07/28/82 15:50:51 - 87wega3.2";
+static char sccsid[] = "@[$]env.c\t2.1  07/28/82 15:50:51 - Zilog Inc";
 
 #define NENV	100
 char	*newenv[NENV];

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctcon2.c\t1.2  01/04/83 09:59:16 - 87wega3.2";
+static char sccsid[] = "@[$]acctcon2.c\t1.2  01/04/83 09:59:16 - Zilog Inc";
 /*
  *	acctcon2 <ctmp >ctacct
  *	reads std. input (ctmp.h/ascii format)

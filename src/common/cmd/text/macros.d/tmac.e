@@ -3,7 +3,15 @@
 .\"*									*
 .\"*	******  - M E   N R O F F / T R O F F   M A C R O S  ******	*
 .\"*									*
+.\"*	Produced for your edification and enjoyment by:			*
+.\"*		Eric Allman						*
+.\"*		Electronics Research Laboratory				*
+.\"*		U.C. Berkeley.						*
+.\"*									*
+.\"*	VERSION 1.1	First Release: 11 Sept 1978			*
 .\"*	See file \*(||/revisions for revision history			*
+.\"*									*
+.\"*	Documentation is available.					*
 .\"*									*
 .\"**********************************************************************
 .\" This version has had comments stripped; an unstripped version is available.

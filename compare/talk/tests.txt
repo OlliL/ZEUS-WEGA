@@ -117,6 +117,7 @@ expect: output contains 'alice not logged in.'
 # src: without /etc/utmp: the message, then "not logged in"
 -- case
 machine: console
+host: mkdir -p $Z8K_OVERLAY/etc && : > $Z8K_OVERLAY/etc/.wh.utmp
 step: talk bob
 expect: exit 1
 expect: output contains 'cannot open /etc/utmp'

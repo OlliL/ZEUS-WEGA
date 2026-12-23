@@ -65,7 +65,7 @@ EXTERNAL
   tpointer POBJ
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.GENP6.p%T1.1 11/05/81 10:27:01 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.GENP6.p%T1.1 11/05/81 10:27:01 - Zilog, Inc.%00'
   longq ARRAY [16 PB]  ! the codes of constants planned as LONG !
   lqget PPB := #longq[0]
   lqput PPB := #longq[0]

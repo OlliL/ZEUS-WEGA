@@ -1,5 +1,7 @@
-: "@[$]rmuser	1.3  08/06/82 16:20:02 - 87wega3.2"
+: "@[$]rmuser	1.3  08/06/82 16:20:02 - Zilog Inc"
 : shell proc to remove a user
+: written 2/18/81 EJ McCauley
+: copyright  Zilog, Inc. 1981, all rights reserved.
 pwfile=/etc/passwd
 whoisfile=/etc/whois
 tmp=/tmp/rmu$$

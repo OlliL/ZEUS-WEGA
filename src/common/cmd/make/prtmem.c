@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]prtmem.c\t2.1 11/18/83 13:44:04 - 87wega3.2";
+static char sccsid[] = "@[$]prtmem.c\t2.1 11/18/83 13:44:04 - Zilog Inc";
 #ifdef GETU
 #define udsize u[0]
 #define ussize u[1]

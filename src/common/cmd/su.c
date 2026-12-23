@@ -7,7 +7,7 @@
 #include <pwd.h>
 #include <time.h>
 
-static char sccsid[] = "@[$]su.c\t2.1  02/04/83 12:02:01 - 87wega3.2";
+static char sccsid[] = "@[$]su.c\t2.1  02/04/83 12:02:01 - Zilog Inc";
 #define SULOG	"/usr/adm/sulog"
 long time();
 struct	passwd *pwd, *getpwnam();

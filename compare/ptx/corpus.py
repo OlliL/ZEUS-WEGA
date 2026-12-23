@@ -12,6 +12,8 @@ ORIG = 'usr/bin/ptx'
 PROG = 'ptx'
 CANDIDATES = {'wega': 'src/common/cmd/ptx'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit
 

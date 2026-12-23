@@ -18,6 +18,8 @@ ORIG = 'bin/make'
 PROG = 'make'
 CANDIDATES = {'wega': 'src/common/cmd/make/make'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
 

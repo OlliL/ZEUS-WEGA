@@ -33,7 +33,7 @@ EXTERNAL
   codebuf ARRAY [1000 BYTE]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.GENP5.p%T1.1 11/05/81 10:26:03 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.GENP5.p%T1.1 11/05/81 10:26:03 - Zilog, Inc.%00'
   ghrec BYTE := %0C  ! a record without code (putghost) !
   ghlen BYTE
   ghbyte BYTE

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]macro.c\t2.1  08/06/83 19:36:38 - 87wega3.2";
+static char sccsid[] = "@[$]macro.c\t2.1  08/06/83 19:36:38 - Zilog Inc";
 #
 /*
  * UNIX shell

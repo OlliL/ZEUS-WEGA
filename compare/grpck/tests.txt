@@ -4,8 +4,8 @@
 
 == good
 # man: a correct file: no output
-system::0:wega
-other::1:wega,bin
+system::0:bin
+other::1:bin,uucp
 -- case
 expect: output is ''
 

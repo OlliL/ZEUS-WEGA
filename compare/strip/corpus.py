@@ -15,6 +15,8 @@ ORIG = 'usr/bin/strip'
 PROG = 'strip'
 CANDIDATES = {'wega': 'src/common/cmd/strip', 'host': 'host/binutils/strip'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 ROOT_FILES = ['bin/ar', 'bin/sh']
 
 

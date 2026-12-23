@@ -159,6 +159,11 @@
 /spell/hstop
 /spell/spellin
 /text/macros.d/mmn
+/text/macros.d/ntar
+/text/macros.d/osdd
+/text/macros.d/ptx
+/text/macros.d/ucmp.n.m
+/text/macros.d/ucmp.t.m
 /text/macros.d/mmt
 /text/macros.d/vmca
 /text/roff.d/suftab

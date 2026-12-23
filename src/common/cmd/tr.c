@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tr.c\t2.2  05/03/83 10:09:30 - 87wega3.2";
+static char sccsid[] = "@[$]tr.c\t2.2  05/03/83 10:09:30 - Zilog Inc";
 #include <stdio.h>
 
 /* tr - transliterate data stream */

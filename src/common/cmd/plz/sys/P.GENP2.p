@@ -88,7 +88,7 @@ EXTERNAL
   tnil POBJ
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.GENP2.p%T1.1 11/05/81 10:20:42 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.GENP2.p%T1.1 11/05/81 10:20:42 - Zilog, Inc.%00'
   ldext ARRAY [3 TW] := [['y' 'y'] ['x' 'x'] ['G' 'G']]  ! the codes of a load by size (1, 2, 4 bytes): external !
   ldglob ARRAY [3 TW] := [[%7B 6] [%7A 5] [%48 %12]]  ! data of the module, the second for addresses from %8000 !
   ldloc ARRAY [3 TW] := [[%10 %7D] [0 %7C] ['I' 'I']]  ! frame: short offsets, long ones !

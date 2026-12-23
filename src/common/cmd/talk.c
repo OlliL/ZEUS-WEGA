@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]talk.c\t1.2  07/24/82 03:20:58 - 87wega3.2";
+static char sccsid[] = "@[$]talk.c\t1.2  07/24/82 03:20:58 - Zilog Inc";
 /*
  * write to another user
  */

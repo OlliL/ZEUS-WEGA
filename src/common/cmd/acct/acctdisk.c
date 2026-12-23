@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctdisk.c\t1.2  01/04/83 10:00:04 - 87wega3.2";
+static char sccsid[] = "@[$]acctdisk.c\t1.2  01/04/83 10:00:04 - Zilog Inc";
 /*
  *	acctdisk <dtmp >dtacct
  *	reads std.input & converts to tacct.h format, writes to output

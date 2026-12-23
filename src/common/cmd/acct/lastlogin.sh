@@ -1,4 +1,4 @@
-: '@[$]lastlogin.sh	1.1  01/04/83 09:17:49 - 87wega3.2'
+: '@[$]lastlogin.sh	1.1  05/29/84 13:42:57 - Zilog Inc'
 :	"lastlogin - keep record of date each person last logged in"
 :	"bug - the date shown is usually 1 more than it should be "
 :	"       because lastlogin is run at 4am and checks the last"

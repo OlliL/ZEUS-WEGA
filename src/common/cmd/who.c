@@ -2,7 +2,7 @@
  * who
  */
 
-static char sccsid[] = "@[$]who.c\t2.1  11/18/83 14:53:44 - 87wega3.2";
+static char sccsid[] = "@[$]who.c\t2.1  11/18/83 14:53:44 - Zilog Inc";
 
 #include <stdio.h>
 #include <utmp.h>

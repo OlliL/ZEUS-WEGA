@@ -1,27 +1,13 @@
 /*
  * pnpsplit splits interval into prime & nonprime portions
  * ONLY ROUTINE THAT KNOWS ABOUT HOLIDAYS AND DEFN OF PRIME/NONPRIME
- * MUST BE RECOMPILED AT END OF EACH YEAR (change thisyear and holidays)
+ * WEGA (acctcon1 of 03/83): the year and the holidays are read from /usr/lib/acct/holidays at every call
  */
 #include "acctdef.h"
 #include <stdio.h>
 #include <time.h>
-/*
- * day of year (less 1) for BTL holidays, change elsewhere
- */
-static	thisyear = 1983;	/* recompile warning appears aft. Christmas */
-static	holidays[] = {
-	0,	/* New Year's (Jan 1) */
-	48,	/* Wash. Birthday (Feb 18) */
-	146,	/* Memorial Day (May 26) */
-	185,	/* Indep. Day (Jul 4) */
-	244,	/* Labor Day (Sep 1) */
-	331,	/* Thanksgiving (Nov 27) */
-	332,	/* day after (Nov 28) */
-	359,	/* Christmas (Dec 25) */
-	360,	/* day after christmas (Dec 26) */
-	-1
-};
+static	thisyear = 0;
+static	holidays[50] = {0};
 
 /*
  *	prime(0) and nonprime(1) times during a day
@@ -56,7 +42,22 @@ long start, etime, result[2];
 	long tmp;
 	register sameday;
 	register struct hours *hp;
+	FILE *fp;
+	char buf[100];
+	int i;
 
+	if ((fp = fopen("/usr/lib/acct/holidays", "r")) == NULL) {
+		perror("/usr/lib/acct/holidays");
+		exit(1);
+	}
+	fgets(buf, 100, fp);
+	sscanf(buf, "%d", &thisyear);
+	i = 0;
+	do {
+		fgets(buf, 100, fp);
+		sscanf(buf, "%d", &holidays[i]);
+	} while (holidays[i++] != -1);
+	fclose(fp);
 	if (thisyear)
 		checkhol();
 
@@ -111,7 +112,7 @@ checkhol()
 	tp->tm_year += 1900;
 	if ((tp->tm_year == thisyear && tp->tm_yday > 359) ||
 		tp->tm_year > thisyear)
-		fprintf(stderr, "***RECOMPILE pnpsplit WITH NEW HOLIDAYS***\n");
+		fprintf(stderr, "*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***\n");
 	thisyear = 0;
 }
 

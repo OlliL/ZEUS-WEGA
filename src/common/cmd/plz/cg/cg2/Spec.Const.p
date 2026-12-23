@@ -6,7 +6,7 @@ TYPE
   SPEC RECORD [want BYTE size BYTE min BYTE byter BYTE not0 BYTE reg WORD off WORD len WORD base WORD next WORD]
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Spec.Const.p%T1.1 11/05/81 12:19:29 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Spec.Const.p%T1.1 11/05/81 12:19:29 - Zilog, Inc.%00'
 
 GLOBAL
   sindex SPEC := [0 3 3 0 1 %FFFF %FFFF %FFFF %FFFF 0]  ! an index: a word register, not R0 !

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]clri.c\t1.1  07/23/82 19:58:59 - 87wega3.2";
+static char sccsid[] = "@[$]clri.c\t1.1  07/23/82 19:58:59 - Zilog Inc";
 
 /*
  * clri filsys inumber ...

@@ -1,4 +1,4 @@
-static char Version[] = "@[$]putfile.c\t1.5  11/18/83 14:13:24 - 87wega3.2";
+static char Version[] = "@[$]putfile.c\t1.5  11/18/83 14:13:24 - Zilog Inc";
 /*
 	18sep82 (sws) files that cannot be opened are counted as unsuccessful
 	27aug81 (sws) check for zero-length file before transfer

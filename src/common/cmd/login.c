@@ -25,7 +25,7 @@
 
 #undef	CONSOLE
 
-static char sccsid[] = "@[$]login.c\t2.3  07/26/83 17:28:31 - 87wega3.2";
+static char sccsid[] = "@[$]login.c\t2.3  07/26/83 17:28:31 - Zilog Inc";
 char	maildir[20] =	"/usr/spool/mail/";
 struct	passwd nouser = {"", "nope"};
 struct	termio ttyb;

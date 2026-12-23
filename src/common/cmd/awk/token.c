@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]token.c\t1.2  03/11/83 16:38:30 - 87wega3.2";
+static char sccsid[] = "@[$]token.c\t1.2  03/11/83 16:38:30 - Zilog Inc";
 #include "awk.h"
 struct tok
 {	char *tnm;

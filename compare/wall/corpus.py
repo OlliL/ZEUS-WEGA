@@ -14,6 +14,8 @@ ORIG = 'etc/wall'
 PROG = 'wall'
 CANDIDATES = {'wega': 'src/common/cmd/wall'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 TIMEOUT = 60
 INSTALLED = True	# called as /etc/wall from the shell step (no-terminal)
 

@@ -1,7 +1,7 @@
 %Start A str chc sc reg comment
 
 %{
-static char sccsid[] = "@[$]awk.lx.l\t1.1  03/11/83 16:32:46 - 87wega3.2";
+static char sccsid[] = "@[$]awk.lx.l\t1.1  03/11/83 16:32:46 - Zilog Inc";
 #include	"awk.h"
 #include	"awk.def"
 #undef	input	/* defeat lex */

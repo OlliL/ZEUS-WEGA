@@ -6,7 +6,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 
-static char sccsid[] = "@[$]chmod.c\t2.1  07/23/82 22:24:12 - 87wega3.2";
+static char sccsid[] = "@[$]chmod.c\t2.1  07/23/82 22:24:12 - Zilog Inc";
 
 #define	USER	05700	/* user's bits */
 #define	GROUP	02070	/* group's bits */

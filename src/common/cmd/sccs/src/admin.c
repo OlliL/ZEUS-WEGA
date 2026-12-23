@@ -1,7 +1,7 @@
 # include	"../hdr/defines.h"
 # include	"../hdr/had.h"
 
-static char sccsid[] = "@[$]admin.c	2.1 01/26/83 16:39:31 - 87wega3.2 ";
+static char sccsid[] = "@[$]admin.c	2.1 01/26/83 16:39:31 - Zilog Inc ";
 
 
 /*

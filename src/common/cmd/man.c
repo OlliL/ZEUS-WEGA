@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]man.c\t1.10  09/28/83 10:43:25 - 87wega3.2";
+static char sccsid[] = "@[$]man.c\t1.10  09/28/83 10:43:25 - Zilog Inc";
 
 /*
  * man - print entries of the manual (WEGA)

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]file.c\t1.2  07/24/82 00:15:39 - 87wega3.2";
+static char sccsid[] = "@[$]file.c\t1.2  07/24/82 00:15:39 - Zilog Inc";
 
 /*
  * determine type of file

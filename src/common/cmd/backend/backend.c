@@ -1,14 +1,14 @@
 #ifdef TEXT
 #ifdef NF
-static char sccsid[] = "@[$]backend.c\t2.7  05/31/83 10:52:34 - 87wega3.2";
+static char sccsid[] = "@[$]backend.c\t2.7  05/31/83 10:52:34 - Zilog Inc";
 #else
-static char sccsid[] = "@[$]backend.c\t2.7  03/23/83 09:12:29 - 87wega3.2";
+static char sccsid[] = "@[$]backend.c\t2.7  03/23/83 09:12:29 - Zilog Inc";
 #endif
 #else
 #ifdef NF
-static char sccsid[] = "@[$]backend.c\t2.6  01/24/83 10:40:09 - 87wega3.2";
+static char sccsid[] = "@[$]backend.c\t2.6  01/24/83 10:40:09 - Zilog Inc";
 #else
-static char sccsid[] = "@[$]backend.c\t2.5  11/22/82 10:25:05 - 87wega3.2";
+static char sccsid[] = "@[$]backend.c\t2.5  11/22/82 10:25:05 - Zilog Inc";
 #endif
 #endif
 #ifndef NF

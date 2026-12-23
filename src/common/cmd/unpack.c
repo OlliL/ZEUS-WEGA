@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]unpack.c\t2.1  07/28/82 15:41:51 - 87wega3.2";
+static char sccsid[] = "@[$]unpack.c\t2.1  07/28/82 15:41:51 - Zilog Inc";
 /*
  *	Huffman decompressor (new files replace old)
  *	Adapted April 1979, from a program by T.G. Szymanski, March 1978.

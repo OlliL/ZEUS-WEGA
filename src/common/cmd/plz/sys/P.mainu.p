@@ -66,7 +66,7 @@ EXTERNAL
   datasize WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.mainu.p%T1.1 11/05/81 10:42:40 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.mainu.p%T1.1 11/05/81 10:42:40 - Zilog, Inc.%00'
   listopt BYTE  ! -l !
   verbose BYTE  ! -v !
 

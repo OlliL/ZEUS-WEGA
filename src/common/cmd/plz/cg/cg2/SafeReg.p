@@ -26,7 +26,7 @@ EXTERNAL
   dconst DESC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]SafeReg.p%T1.1 11/05/81 12:19:08 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]SafeReg.p%T1.1 11/05/81 12:19:08 - Zilog, Inc.%00'
 
 GLOBAL
 

@@ -1,4 +1,4 @@
-: @[$]killall	1.3  04/13/83 13:53:53 - 87wega3.2
+: @[$]killall	1.3  04/13/83 13:53:53 - Zilog Inc
 a=`who am i`
 b=`expr "$a" : '.* \(co\)nsole' \| "$a" : '.* tty\(..\)' \| noterm`
 nice --20 ps -ef^sed -e '1d' \

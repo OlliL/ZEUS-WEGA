@@ -34,7 +34,7 @@ EXTERNAL
   regfpo WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]RegNote.p%T1.1 11/05/81 12:18:29 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]RegNote.p%T1.1 11/05/81 12:18:29 - Zilog, Inc.%00'
   rnotes ARRAY [16 RN]  ! what a register holds: a variable by tag and offset !
 
 GLOBAL

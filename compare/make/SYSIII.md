@@ -3,13 +3,13 @@
 `/bin/make` of WEGA against `usr/src/cmd/make` of System III (Plexus `cmd/make` has the same sources; System V and later
 makes are further away: their messages for 5.0 archives, `Cannot touch`, `NOT REMOVED` are not in the binary). Built by the
 compiler of 11/18/83 (`ccvm`, OLD_D1S) with `/lib/libc.a`, separate I and D (`-i`, as `make.mk`); the files in the order of `make.mk`, the rules file
-`wegarules.c`. Measured 2026-11-24.
+`zeusrules.c`. Measured 2026-11-24.
 
 ## WEGA's own
 
-- The SCCS lines `@[$]main.c	2.1 11/18/83 13:33:40 - 87wega3.2` and alike in every file (`wegarules.c 2.2`), the ids of
+- The SCCS lines `@[$]main.c	2.1 11/18/83 13:33:40 - 87wega3.2` and alike in every file (`zeusrules.c 2.2`), the ids of
   System III gone.
-- `wegarules.c` instead of `rules.c` (the 155 strings of the binary): the suffixes `.c+ .y+ .f+ .p+ .s+ .sh+ .h+` of the
+- `zeusrules.c` instead of `rules.c` (the 155 strings of the binary): the suffixes `.c+ .y+ .f+ .p+ .s+ .sh+ .h+` of the
   chkout tree with `$(CHKOUT) $(CHKFLAGS) $<`, `.f` with `FC=f77`, `PLZ`, `PASCAL`, `ASFLAGS=-u`; no lex rules and no
   `markfile` rule.
 - misc.c `get()`: a file of the chkout tree (`file+`, `is_chk`, `trychk`) is checked out first, by `$(CHKOUT) $(CHKFLAGS)`
@@ -34,4 +34,4 @@ compiler of 11/18/83 (`ccvm`, OLD_D1S) with `/lib/libc.a`, separate I and D (`-i
 
 ## Not in the tree
 
-`rules.c`, `pwbrules.c`, `make.mk`, `make.tm` and `markfile` of System III (replaced by `wegarules.c` and the Makefile).
+`rules.c`, `pwbrules.c`, `make.mk`, `make.tm` and `markfile` of System III (replaced by `zeusrules.c` and the Makefile).

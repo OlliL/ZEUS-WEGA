@@ -19,7 +19,7 @@ EXTERNAL
   procno BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]RegMap.p%T1.1 11/05/81 12:17:56 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]RegMap.p%T1.1 11/05/81 12:17:56 - Zilog, Inc.%00'
   taken ARRAY [21 RMAP]  ! the registers in use: a byte for each group of four, a stack of 21 levels !
   level BYTE
   noted RMAP  ! the registers with a note (RegNote.p) !

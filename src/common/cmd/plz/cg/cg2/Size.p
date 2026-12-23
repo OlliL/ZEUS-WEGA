@@ -12,7 +12,7 @@ EXTERNAL
   fatal PROCEDURE (BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Size.p%T1.1 11/05/81 12:19:23 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Size.p%T1.1 11/05/81 12:19:23 - Zilog, Inc.%00'
 
 GLOBAL
 

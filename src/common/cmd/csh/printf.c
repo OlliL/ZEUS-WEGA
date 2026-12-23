@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]printf.c\t2.1  08/10/83 15:38:40 - 87wega3.2";
+static char sccsid[] = "@[$]printf.c\t2.1  08/10/83 15:38:40 - Zilog Inc";
 
 /*
  * printf of csh (WEGA): the printf of ls, through putchar (integers and strings only)

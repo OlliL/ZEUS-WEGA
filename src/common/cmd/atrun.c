@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]atrun.c\t1.3  07/23/82 18:03:40 - 87wega3.2";
+static char sccsid[] = "@[$]atrun.c\t1.3  07/23/82 18:03:40 - Zilog Inc";
 /*
  * Run programs submitted by at.
  */

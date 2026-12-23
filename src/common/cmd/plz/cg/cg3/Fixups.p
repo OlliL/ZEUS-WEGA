@@ -61,7 +61,7 @@ EXTERNAL
   procs PPTAB
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Fixups.p%T1.1 11/05/81 12:41:25 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Fixups.p%T1.1 11/05/81 12:41:25 - Zilog, Inc.%00'
   labels ARRAY [51 LABT]  ! address, number, the long jumps in front of it !
   jumps ARRAY [51 FIXT]  ! the jumps: address, label, 1 when JR reaches, the bytes saved up to here !
   nlabels WORD

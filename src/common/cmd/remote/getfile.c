@@ -1,4 +1,4 @@
-static char Version[] = "@[$]getfile.c\t1.6  11/18/83 13:18:30 - 87wega3.2";
+static char Version[] = "@[$]getfile.c\t1.6  11/18/83 13:18:30 - Zilog Inc";
 /*
 	21sep82 (sws) retain executable mode for getfile
 	21sep82 (sws) local sys files unable to be opened are unsuccessful xfers

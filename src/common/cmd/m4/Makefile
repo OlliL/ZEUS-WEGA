@@ -14,6 +14,8 @@ SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
+# the system (-DWEGA, -DZEUS; ../Makefile) for a source that differs by it: its object depends on vdef (vdef.sh)
+VDEF = -DWEGA
 SHELL = /bin/sh
 
 CC = ccv0
@@ -42,8 +44,8 @@ crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
-m4.o: m4.c
-	$(CC) $(PLZ) $(CFLAGS) -c $(INC) m4.c
+m4.o: m4.c vdef
+	$(CC) $(PLZ) $(CFLAGS) $(VDEF) -c $(INC) m4.c
 
 m4y.c: m4y.y
 	$(YACC) m4y.y ; mv y.tab.c m4y.c
@@ -62,3 +64,8 @@ clean:
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a /lib/slibc.a:
+
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:

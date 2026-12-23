@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]optim.c\t2.1  05/10/83 17:22:10 - 87wega3.2. ";
+static char sccsid[] = "@[$]optim.c\t2.1  05/10/83 17:22:10 - Zilog Inc. ";
 # include "mfile1"
 
 # define SWAP(p,q) {sp=p; p=q; q=sp;}

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sh.wait.c\t2.4  08/10/83 16:18:03 - 87wega3.2";
+static char sccsid[] = "@[$]sh.wait.c\t2.4  08/10/83 16:18:03 - Zilog Inc";
 /* Copyright (c) 1980 Regents of the University of California */
 #include "sh.h"
 #ifdef VMUNIX

@@ -22,7 +22,7 @@
 # include "../hdr/defines.h"
 # include "../hdr/had.h"
 
-static char sccsid[] = "@[$]prs.c	2.1  01/26/83 17:09:10 - 87wega3.2";
+static char sccsid[] = "@[$]prs.c	2.1  01/26/83 17:09:10 - Zilog Inc";
 
 USXALLOC();		/* use of xalloc instead of alloc */
 

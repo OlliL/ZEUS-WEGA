@@ -1,34 +1,51 @@
-# macros.d: the nroff macro packages. /usr/lib/tmac (tmac.an, tmac.e, ...): copied as they are in the WEGA root (System III copies
-# tmac.an, tmac.m and tmac.v from here too; tmac.e, tmac.s and the tmac.s* files have no System III source).
-# /usr/lib/macros (mmn, mmt, vmca): made from NAME.src by macrunch with the calls of System III's macros.mk (-n m mmn, -t m mmt, vmca).
-# The .src files are those of System III with the lines changed that the packages of the WEGA root show differently (the names of the
-# company and of the Tektronix scope taken out: 12, 14 and 6 lines); macrunch is changed as its head says: the packages of the WEGA root
-# are the .src as they are (mmt, vmca) or without comment lines (mmn); nothing of what System III's macrunch does beyond that (sed, ntar,
-# nroff -k) shows in them.
+# macros.d: the nroff macro packages of ZEUS 3.21. /usr/lib/tmac (tmac.an, tmac.e, ...): copied; tmac.m, tmac.v, tmac.org, tmac.osd and
+# tmac.ptx are those of System V too, tmac.an has the name of the system (../../../etc/sys.sh); tmac.e, tmac.s and the tmac.s* files have no
+# System III source.
+# /usr/lib/macros (mmn, mmt, vmca, osdd, ptx, ucmp.n.m, ucmp.t.m): made from NAME.src by macrunch and ntar.c, all of System V, with the calls
+# of its macros.mk (-n m mmn, -t m mmt, NAME). Not made yet: cmp.[nt].[dt].m, what nroff and troff -k write for their option -cm: they
+# belong to the nroff of ZEUS 3.21 (macrunch says how).
 #
-#   make install PREFIX=dir    copy the files to dir/usr/lib/tmac (mode 644) and dir/usr/lib/macros (mode 664)
+#   make                       make the packages
+#   make install PREFIX=dir    copy the files to dir/usr/lib/tmac (mode 644) and dir/usr/lib/macros
+
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
+CC = ccvw
+CFLAGS = -O
 PREFIX = /
 MACROS = mmn mmt vmca
-TMAC = tmac.an tmac.e tmac.m tmac.s tmac.scover tmac.sdisp tmac.skeep tmac.srefs tmac.v
+MACROS4 = osdd ptx ucmp.n.m ucmp.t.m
+TMAC = tmac.e tmac.m tmac.org tmac.osd tmac.ptx tmac.s tmac.scover tmac.sdisp tmac.skeep tmac.srefs tmac.v
 
-all: $(MACROS)
+all: mmn mmt vmca osdd ptx
 
-mmn: mmn.src macrunch
-	sh ./macrunch -n m mmn
-mmt: mmt.src macrunch
-	sh ./macrunch -t m mmt
-vmca: vmca.src macrunch
-	sh ./macrunch vmca
+ntar: ntar.c
+	$(CC) $(CFLAGS) $(INC) -o ntar ntar.c
+
+mmn: mmn.src macrunch ntar
+	RUN="$(RUN)" sh ./macrunch -n m mmn
+mmt: mmt.src macrunch ntar
+	RUN="$(RUN)" sh ./macrunch -t m mmt
+vmca: vmca.src macrunch ntar
+	RUN="$(RUN)" sh ./macrunch vmca
+osdd: osdd.src macrunch ntar
+	RUN="$(RUN)" sh ./macrunch osdd
+ptx: ptx.src macrunch ntar
+	RUN="$(RUN)" sh ./macrunch ptx
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/lib/tmac $(PREFIX)/usr/lib/macros
 	for f in $(TMAC) ; do cp $$f $(PREFIX)/usr/lib/tmac/$$f ; chmod 644 $(PREFIX)/usr/lib/tmac/$$f ; done
+	sh ../../../etc/sys.sh $(VARIANT) < tmac.an > $(PREFIX)/usr/lib/tmac/tmac.an ; chmod 644 $(PREFIX)/usr/lib/tmac/tmac.an
 	for f in $(MACROS) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 664 $(PREFIX)/usr/lib/macros/$$f ; done
+	for f in $(MACROS4) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 644 $(PREFIX)/usr/lib/macros/$$f ; done
 
 clean:
-	rm -f $(MACROS)
+	rm -f $(MACROS) $(MACROS4) ntar ntar.o NOCOMPACT*
 
 .PHONY: all install clean

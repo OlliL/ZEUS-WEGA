@@ -67,7 +67,7 @@ EXTERNAL
   lutrace BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.GENP1.p%T1.1 11/05/81 10:17:02 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.GENP1.p%T1.1 11/05/81 10:17:02 - Zilog, Inc.%00'
   saveopc BYTE  ! the last code of the left side (endleft) !
   saverand WORD
   saveptr PB

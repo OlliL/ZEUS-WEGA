@@ -8,7 +8,7 @@
 #include <errno.h>
 #include <fcntl.h>
 
-static char sccsid[] = "@[$]tee.c\t2.1  01/27/83 11:25:24 - 87wega3.2";
+static char sccsid[] = "@[$]tee.c\t2.1  01/27/83 11:25:24 - Zilog Inc";
 int openf[20] = { 1 };
 int n = 1;
 int t = 0;

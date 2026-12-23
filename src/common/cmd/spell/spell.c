@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]spell.c\t1.1  07/23/82 22:12:50 - 87wega3.2";
+static char sccsid[] = "@[$]spell.c\t1.1  07/23/82 22:12:50 - Zilog Inc";
 
 #include "spell.h"
 #define DLEV 2

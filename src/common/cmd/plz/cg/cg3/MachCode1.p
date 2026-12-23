@@ -40,7 +40,7 @@ EXTERNAL
   putcw PROCEDURE (WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]MachCode1.p%T1.1 11/05/81 12:42:54 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]MachCode1.p%T1.1 11/05/81 12:42:54 - Zilog, Inc.%00'
   tf1 ARRAY [* BYTE] := 'Fmt1:invalid mode%00'
   tf2 ARRAY [* BYTE] := 'Fmt2:invalid mode%00'
   tf3 ARRAY [* BYTE] := 'Fmt3:val>16%00'

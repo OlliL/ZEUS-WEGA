@@ -160,8 +160,8 @@ os.environ['Z8K_ROOTLOG'] = ROOTLOG
 RUNROOT = ROOT		# the tree the original and the WEGA programs of the steps run in (ROOT_ENV of the corpus, else ROOT)
 # the system of the corpus (SYSTEM of corpus.py, increment 207): 'wega' (default) runs on WEGA_ROOT, 'zeus' on ZEUS_ROOT with the TZ
 # of ZEUS's /etc/profile in every step (without TZ the tzset of ZEUS 3.21 indexes its table by the zone of ftime, -60 in the
-# emulator as in the WEGA kernel: /bin/date ends with a memory fault, issue #586; the runs of WEGA set no TZ); env: of a
-# case wins. VERSION of corpus.py: the release the program is at ('3.1' until it is worked on, increment 200)
+# emulator as in the WEGA kernel: /bin/date ends with a memory fault, issue #586; the runs of WEGA set no TZ); ENV of corpus.py
+# ({'TZ': 'EST5EDT'}: the times of its cases are those of that zone; None: not set) and env: of a case win. VERSION of corpus.py: the release the program is at ('3.1' until it is worked on, increment 200)
 SYSTEMS = {'wega': (paths.WEGA_ROOT, {}), 'zeus': (paths.ZEUS_ROOT, {'TZ': 'PST8PDT'})}
 SYSENV = {}
 
@@ -803,6 +803,8 @@ def tree_changed(ov, g):
     """whether the guest path g is changed in the tree after the run, by the layer ov over RUNROOT: a new file or directory, a
     file whose contents or mode differ from the tree's, a name of the tree removed (whiteout). A temporary file that a program
     makes and removes again, or a copy the layer took for a call that then failed, is no change"""
+    if g == '/':
+        return False		# the root of the layer is a directory of the runner, not a copy
     lp, tp = ov + g, RUNROOT + g
     wh = os.path.join(os.path.dirname(lp), '.wh.' + os.path.basename(lp))
     if os.path.lexists(wh):
@@ -1658,6 +1660,8 @@ def main():
         print('%s: SYSTEM %r is not one of %s' % (cfg.NAME, system, ', '.join(SYSTEMS)))
         return 1
     RUNROOT, SYSENV = SYSTEMS[system]
+    if system != 'wega':	# ENV of corpus.py: cases written for the zone of WEGA (EST) set it here
+        SYSENV = {k: v for k, v in dict(SYSENV, **getattr(cfg, 'ENV', {})).items() if v is not None}
     if getattr(cfg, 'ROOT_ENV', None):
         RUNROOT = os.environ.get(cfg.ROOT_ENV)
         if not RUNROOT or not os.path.isdir(RUNROOT):
@@ -1800,6 +1804,7 @@ def main():
         if r1.get('fixed'):
             fixed_cases.append(label)
         res = {}
+        good = not msgs		# the expectations hold; what another candidate does wrong is not this one's
         for c, path in cands.items():
             if c == 'host' and (mline(case, 'user') is not None or	# a native program runs as the host user: user: is the emulator's
                                 any(fnmatch.fnmatchcase(cname, p) for p in getattr(cfg, 'NATIVE_NA', ()))):
@@ -1810,7 +1815,7 @@ def main():
                        *[sha1tree(os.path.join(REPO, d)) for d in sorted(getattr(cfg, 'COMPANIONS', {}).get(c, {}).values())])
             ok = None if nocache else store_read('ok', ckey)
             if isinstance(ok, dict) and deps_ok(RUNROOT, ok.get('deps')):
-                res[c] = not msgs
+                res[c] = good
                 if ok.get('known'):
                     known[label, c] = ok['known']
                 continue
@@ -1828,7 +1833,7 @@ def main():
             r1c = r1.get('fixed') or {'steps': r1['steps'], 'tree': r1['tree']}
             if r1c == {'steps': r2['steps'], 'tree': r2['tree']}:
                 store_write('ok', ckey, {'deps': r2['deps']})
-                res[c] = not msgs
+                res[c] = good
                 if not keep:
                     shutil.rmtree(rd(c), ignore_errors=True)
                 continue
@@ -1838,7 +1843,7 @@ def main():
             if why:
                 store_write('ok', ckey, {'deps': r2['deps'], 'known': why})
                 known[label, c] = why
-                res[c] = not msgs
+                res[c] = good
                 if not keep:
                     shutil.rmtree(rd(c), ignore_errors=True)
             else:

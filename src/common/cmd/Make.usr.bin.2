@@ -143,8 +143,8 @@ prof: crt0-prof.o prof.o $(LIBC_V1)
 
 # timex: System III sa/timex.c with the WEGA sccsid, nlist.h (/wega), disk3, struct iostat of the System III elog.h;
 # ccv1, oldv7, libc-v9 (timex.c 1.2 02/17/83)
-timex.o: timex.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) timex.c
+timex.o: timex.c vdef
+	$(CCV1) $(CFLAGS) $(OLDV7) $(VDEF) -c $(INC) timex.c
 
 timex: crt0-timex.o timex.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-timex.o timex.o $(LIBC_V9)
@@ -186,8 +186,8 @@ strings: crt0-strings.o strings.o
 
 # quot: V7 quot.c with the WEGA sccsid and changes (getopt, the mounted file systems of /etc/mnttab with getnmount of df,
 # a table of 1000 users found by uid); ccvm (quot.c 2.4 11/18/83)
-quot.o: quot.c
-	$(CCVM) $(CFLAGS) -c $(INC) quot.c
+quot.o: quot.c vdef
+	$(CCVM) $(CFLAGS) $(VDEF) -c $(INC) quot.c
 
 quot: crt0-quot.o quot.o
 	$(LD) -e start -o $@ crt0-quot.o quot.o $(LIBC)
@@ -335,3 +335,8 @@ clean:
 	rm -f crt0-objhdr.o crt0-objhdr.s crt0-objdu.o crt0-objdu.s crt0-objsu.o crt0-objsu.s crt0-sprof.o crt0-sprof.s
 
 .PHONY: all install clean
+
+vdef: FORCE
+	sh ../../vdef.sh '$(VDEF)'
+
+FORCE:

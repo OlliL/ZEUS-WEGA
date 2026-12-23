@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]dqueuer.c\t2.6  09/12/83 22:01:02 - 87wega3.2";
+static char sccsid[] = "@[$]dqueuer.c\t2.6  09/12/83 22:01:02 - Zilog Inc";
 
 /*
  * dqueuer.c: the spooler daemon. It reads the configuration file into the active configuration file, keeps the pid

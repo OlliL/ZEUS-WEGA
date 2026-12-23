@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]accton.c\t1.2  01/04/83 10:02:56 - 87wega3.2";
+static char sccsid[] = "@[$]accton.c\t1.2  01/04/83 10:02:56 - Zilog Inc";
 /*
  *	accton - calls syscall with super-user privileges
  */

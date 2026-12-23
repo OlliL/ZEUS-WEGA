@@ -17,6 +17,9 @@ ORIG = 'bin/ls'
 PROG = 'ls'
 CANDIDATES = {'wega': 'src/common/cmd/ls'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
+ENV = {'TZ': 'EST5EDT'}	# the times of the cases
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

@@ -14,6 +14,8 @@ ORIG = 'usr/bin/mkstr'
 PROG = 'mkstr'
 CANDIDATES = {'wega': 'src/common/cmd/mkstr'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 TIMEOUT = 60
 
 

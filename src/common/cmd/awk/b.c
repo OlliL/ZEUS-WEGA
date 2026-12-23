@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]b.c\t1.1  03/11/83 16:36:13 - 87wega3.2";
+static char sccsid[] = "@[$]b.c\t1.1  03/11/83 16:36:13 - Zilog Inc";
 #include "awk.def"
 #include "stdio.h"
 #include "awk.h"

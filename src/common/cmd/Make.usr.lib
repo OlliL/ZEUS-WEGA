@@ -70,7 +70,7 @@ install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/usr/lib
 	cp atrun      $(PREFIX)/usr/lib/atrun     ; $(STRIP) $(PREFIX)/usr/lib/atrun     ; chmod 4751 $(PREFIX)/usr/lib/atrun
 	cp calprog    $(PREFIX)/usr/lib/calprog   ; $(STRIP) $(PREFIX)/usr/lib/calprog   ; chmod  751 $(PREFIX)/usr/lib/calprog
-	cp crontab.sh $(PREFIX)/usr/lib/crontab   ; chmod 644 $(PREFIX)/usr/lib/crontab
+	sh ../etc/sys.sh $(VARIANT) < crontab.sh > $(PREFIX)/usr/lib/crontab   ; chmod 644 $(PREFIX)/usr/lib/crontab
 	cp diff3prog  $(PREFIX)/usr/lib/diff3prog ; $(STRIP) $(PREFIX)/usr/lib/diff3prog ; chmod  751 $(PREFIX)/usr/lib/diff3prog
 	cp diffh      $(PREFIX)/usr/lib/diffh     ; $(STRIP) $(PREFIX)/usr/lib/diffh     ; chmod  751 $(PREFIX)/usr/lib/diffh
 	cp makekey    $(PREFIX)/usr/lib/makekey   ; $(STRIP) $(PREFIX)/usr/lib/makekey   ; chmod  751 $(PREFIX)/usr/lib/makekey

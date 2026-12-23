@@ -7,7 +7,7 @@ TYPE
   PB ^BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.FLAGS.8K.p%T1.1 11/05/81 10:36:51 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.FLAGS.8K.p%T1.1 11/05/81 10:36:51 - Zilog, Inc.%00'
   txtarget ARRAY [* BYTE] := 'U8000NS'
 
 GLOBAL

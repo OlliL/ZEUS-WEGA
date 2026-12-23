@@ -13,7 +13,7 @@
 %left STAR PLUS QUEST
 
 %{
-static char sccsid[] = "@[$]egrep.y\t2.2  11/18/83 15:51:47 - 87wega3.2";
+static char sccsid[] = "@[$]egrep.y\t2.2  11/18/83 15:51:47 - Zilog Inc";
 
 #include <stdio.h>
 

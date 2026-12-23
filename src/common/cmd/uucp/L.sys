@@ -1,4 +1,6 @@
-WEGA_A Any tty7 9600 tty7 "" NL login:-NL-login: uucp ssword: lan
-K1840 Any tty4 9600 tty4 ""  login:--login: uucp
-K1630 Any tty5 2400 tty5 ""  login:--login: uucp
-A7100 Any tty6 2400 tty6 ""  login:--login: uucp
+@WEGA@WEGA_A Any tty7 9600 tty7 "" NL login:-NL-login: uucp ssword: lan
+@WEGA@K1840 Any tty4 9600 tty4 ""  login:--login: uucp
+@WEGA@K1630 Any tty5 2400 tty5 ""  login:--login: uucp
+@WEGA@A7100 Any tty6 2400 tty6 ""  login:--login: uucp
+@ZEUS@pdp11 Any,5 tty3 9600 tty3 login:-EOT-login: -uucp ssword: uucp
+@ZEUS@zeusA Any,5 tty4 1200 tty4 login:-EOT-login: -uucp ssword: uucp

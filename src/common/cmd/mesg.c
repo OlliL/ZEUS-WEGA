@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]mesg.c\t2.1  07/28/82 13:36:32 - 87wega3.2";
+static char sccsid[] = "@[$]mesg.c\t2.1  07/28/82 13:36:32 - Zilog Inc";
 /*
  * mesg -- set current tty to accept or
  *	forbid write permission.

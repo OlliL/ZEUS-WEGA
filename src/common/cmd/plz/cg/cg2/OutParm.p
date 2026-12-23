@@ -49,7 +49,7 @@ EXTERNAL
   newcall BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/OutParm.p%T1.2 02/07/82 11:12:14 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]/plz/cg/cg2/OutParm.p%T1.2 02/07/82 11:12:14 - Zilog, Inc.%00'
   regstaken WORD
   outregs ARRAY [22 PREG] := [[9 %10 %10 1] [%0A %30 %30 2] [%0B %30 %20 1] [%0C %F0 %F0 4] [%0D %70 %40 1] [%0E %F0
       %C0 2] [%0F %F0 %80 1] [%0101 %01F0 %0100 1] [%0102 %03F0 %0300 2] [%0103 %03F0 %0200 1] [%0104 %0FF0 %0F00 4]

@@ -5,7 +5,7 @@
  *	output is ordered list of items consistent with
  *	the partial ordering specified by the graph
 */
-static char sccsid[] = "@[$]tsort.c\t2.1  11/18/83 14:46:01 - 87wega3.2";
+static char sccsid[] = "@[$]tsort.c\t2.1  11/18/83 14:46:01 - Zilog Inc";
 
 #include "stdio.h"
 

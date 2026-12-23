@@ -2,7 +2,7 @@
 **	convert and copy
 */
 
-static char sccsid[] = "@[$]dd.c\t2.3  12/06/82 08:50:27 - 87wega3.2.";
+static char sccsid[] = "@[$]dd.c\t2.3  12/06/82 08:50:27 - Zilog Inc.";
 #include	<stdio.h>
 #include	<sys/types.h>
 #include	<sys/stat.h>

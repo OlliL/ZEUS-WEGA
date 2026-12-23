@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]echo.c\t2.2  08/12/82 13:47:35 - 87wega3.2";
+static char sccsid[] = "@[$]echo.c\t2.2  08/12/82 13:47:35 - Zilog Inc";
 
 /* echo of System III with the -n of the Berkeley echo (no newline at the end); without stdio.h: putchar is the function
    of libc */

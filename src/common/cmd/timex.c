@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]timex.c\t1.2  02/17/83 15:46:31 - 87wega3.2";
+static char sccsid[] = "@[$]timex.c\t1.2  02/17/83 15:46:31 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>
@@ -41,7 +41,11 @@ char **argv;
 		fprintf(stderr, "Can't read /dev/kmem\n");
 		exit(1);
 	}
+#ifdef ZEUS
+	nlist("/zeus", setup);
+#else
 	nlist("/wega", setup);
+#endif
 #ifdef vax
 	setup[0].n_value -= 0x80000000;
 	setup[1].n_value -= 0x80000000;

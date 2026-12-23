@@ -19,7 +19,7 @@ EXTERNAL
   nprocs BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]ProcessPET.p%T1.1 11/05/81 11:58:20 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]ProcessPET.p%T1.1 11/05/81 11:58:20 - Zilog, Inc.%00'
 
 GLOBAL
 

@@ -54,7 +54,7 @@ EXTERNAL
   segment BYTE
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]PeepOptim.p%T1.1 11/05/81 12:44:02 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]PeepOptim.p%T1.1 11/05/81 12:44:02 - Zilog, Inc.%00'
 
 INTERNAL
 

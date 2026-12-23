@@ -5,7 +5,7 @@
 
 #include <stdio.h>
 
-static char sccsid[] = "@[$]getfield.c\t1.1  09/12/83 21:59:46 - 87wega3.2";
+static char sccsid[] = "@[$]getfield.c\t1.1  09/12/83 21:59:46 - Zilog Inc";
 char	*helptab[] = {
 	"d[isaster]\n",
 	"ma[jor]\n",

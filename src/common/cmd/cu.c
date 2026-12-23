@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]cu.c\t3.6  12/21/83 12:18:03 - 87wega3.2";
+static char sccsid[] = "@[$]cu.c\t3.6  12/21/83 12:18:03 - Zilog Inc";
 /***************************************************************
  *	cu [-s speed] [-a acu] [-l line] [ h ] [-o | -e] telno | 'dir'
  *

@@ -56,7 +56,7 @@ EXTERNAL
   dstack DESC
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Augment.p%T1.1 11/05/81 12:05:07 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Augment.p%T1.1 11/05/81 12:05:07 - Zilog, Inc.%00'
   tsave1 ARRAY [* BYTE] := 'SavePair calls DescC%R%00'
   tsave2 ARRAY [* BYTE] := 'SavePair calls DescC%R%00'
   tsave3 ARRAY [* BYTE] := 'SavePair calls DescC%R%00'

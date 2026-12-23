@@ -14,6 +14,8 @@ ORIG = 'usr/bin/news'
 PROG = 'news'
 CANDIDATES = {'wega': 'src/common/cmd/news/news'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 TIMEOUT = 60
 ROOT_WRITES = ['tmp/.news_time']	# the time stamp of news in $HOME (/tmp)
 

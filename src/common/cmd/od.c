@@ -2,7 +2,7 @@
  * od -- octal (also hex, decimal, and character) dump
  */
 
-static char sccsid[] = "@[$]od.c\t2.1  01/14/83 20:27:10 - 87wega3.2";
+static char sccsid[] = "@[$]od.c\t2.1  01/14/83 20:27:10 - Zilog Inc";
 #include <stdio.h>
 
 unsigned short	word[8];

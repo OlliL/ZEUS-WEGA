@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]acctprc1.c\t1.2  01/04/83 10:03:28 - 87wega3.2";
+static char sccsid[] = "@[$]acctprc1.c\t1.2  01/04/83 10:03:28 - Zilog Inc";
 /*
  *	acctprc1 [ctmpfile]
  *	reads std. input (acct.h format), adds login names

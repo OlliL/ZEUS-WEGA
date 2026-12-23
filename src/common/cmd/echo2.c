@@ -2,7 +2,7 @@
  * echo2 - the echo of V7 (-n) on the standard error (WEGA; no source, written from /bin/echo2)
  */
 
-static char sccsid[] = "@[$]echo2.c\t1.1  07/23/82 23:45:58 - 87wega3.2";
+static char sccsid[] = "@[$]echo2.c\t1.1  07/23/82 23:45:58 - Zilog Inc";
 
 #include <stdio.h>
 

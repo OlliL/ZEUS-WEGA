@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]messages.c\t2.1  05/10/83 17:22:07 - 87wega3.2. ";
+static char sccsid[] = "@[$]messages.c\t2.1  05/10/83 17:22:07 - Zilog Inc. ";
 #include	"messages.h"
 
 /* msgtext is an array of pointers to printf format strings used in calls to

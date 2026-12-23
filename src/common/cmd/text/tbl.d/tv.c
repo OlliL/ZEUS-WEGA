@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]tv.c\t2.4 11/18/83 15:02:41 - 87wega3.2";
+static char sccsid[] = "@[$]tv.c\t2.4 11/18/83 15:02:41 - Zilog Inc";
  /* tv.c: draw vertical lines */
 # include "t..c"
 drawvert(start,end, c, lwid)

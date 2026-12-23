@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]t6.c\t2.3 11/18/83 14:50:28 - 87wega3.2";
+static char sccsid[] = "@[$]t6.c\t2.3 11/18/83 14:50:28 - Zilog Inc";
  /* t6.c: compute tab stops */
 # define tx(a) (a>0 && a<128)
 # include "t..c"

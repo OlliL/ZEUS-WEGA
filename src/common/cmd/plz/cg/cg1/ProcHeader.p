@@ -41,7 +41,7 @@ EXTERNAL
   codepos WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]ProcHeader.p%T1.1 11/05/81 11:57:57 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]ProcHeader.p%T1.1 11/05/81 11:57:57 - Zilog, Inc.%00'
   tstack ARRAY [* BYTE] := 'LOCAL_STACK'
 
 INTERNAL

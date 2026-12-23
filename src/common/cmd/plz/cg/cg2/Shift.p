@@ -53,7 +53,7 @@ EXTERNAL
   notes RN
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]Shift.p%T1.1 11/05/81 12:19:17 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]Shift.p%T1.1 11/05/81 12:19:17 - Zilog, Inc.%00'
 
 GLOBAL
 

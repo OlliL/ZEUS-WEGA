@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]kdb.c\t1.1  08/31/83 11:10:37 -          ";
+static char sccsid[] = "@[$]kdb.c\t1.1  08/31/83 11:10:37 - Zilog Inc";
 
 #include <stdio.h>
 #include <nlist.h>
@@ -9,7 +9,11 @@ struct nlist nl[] = {
 	{ "_kdebug" },
 	{ "" }
 };
+#ifdef ZEUS
+char *namelist = "/zeus";
+#else
 char *namelist = "/wega";
+#endif
 char *kmem = "/dev/kmem";
 
 main(argc, argv)

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]ttyconfig.c\t1.7  11/18/83 15:15:43 - 87wega3.2";
+static char sccsid[] = "@[$]ttyconfig.c\t1.7  11/18/83 15:15:43 - Zilog Inc";
 
 #include <stdio.h>
 #include <sys/param.h>

@@ -6,7 +6,7 @@
 #include	<stdio.h>
 #include	<errno.h>
 
-static char sccsid[] = "@[$]kill.c\t2.1  07/24/82 01:03:36 - 87wega3.2";
+static char sccsid[] = "@[$]kill.c\t2.1  07/24/82 01:03:36 - Zilog Inc";
 
 main(argc, argv)
 char **argv;

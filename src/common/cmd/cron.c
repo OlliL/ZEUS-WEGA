@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]cron.c\t2.1  07/23/82 20:01:06 - 87wega3.2";
+static char sccsid[] = "@[$]cron.c\t2.1  07/23/82 20:01:06 - Zilog Inc";
 
 #include <sys/types.h>
 #include <stdio.h>

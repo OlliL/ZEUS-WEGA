@@ -1,7 +1,7 @@
 # include	"../hdr/defines.h"
 # include	"../hdr/had.h"
 
-static char sccsid[] = "@[$]delta.c	2.3  01/26/83 17:02:34 - 87wega3.2";
+static char sccsid[] = "@[$]delta.c	2.3  01/26/83 17:02:34 - Zilog Inc";
 USXALLOC();
 
 char	Diffpgm[]   =   "/usr/bin/bdiff";

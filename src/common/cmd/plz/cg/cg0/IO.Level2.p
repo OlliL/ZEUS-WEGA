@@ -18,7 +18,7 @@ EXTERNAL
   putblock PROCEDURE (BYTE PB WORD)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]IO.Level2.p%T1.1 11/05/81 11:40:47 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]IO.Level2.p%T1.1 11/05/81 11:40:47 - Zilog, Inc.%00'
   objpos WORD  ! the bytes put into the object file !
   zbuf ARRAY [512 BYTE]
   zpos WORD

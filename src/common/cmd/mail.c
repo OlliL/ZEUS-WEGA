@@ -3,7 +3,7 @@
 **	mail -f file
 */
 
-static char sccsid[] = "@[$]mail.c\t2.3  11/16/83 08:53:36 - 87wega3.2";
+static char sccsid[] = "@[$]mail.c\t2.3  11/16/83 08:53:36 - Zilog Inc";
 #include	<stdio.h>
 #include	<pwd.h>
 #include	<utmp.h>

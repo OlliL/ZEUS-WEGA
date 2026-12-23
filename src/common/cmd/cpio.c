@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]cpio.c\t2.4  11/18/83 12:56:19 - 87wega3.2";
+static char sccsid[] = "@[$]cpio.c\t2.4  11/18/83 12:56:19 - Zilog Inc";
 /*	cpio	COMPILE:	cc -O cpio.c -s -i -o cpio 
 	cpio -- copy file collections
 

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]t8.c\t2.3 11/18/83 14:52:24 - 87wega3.2 ";
+static char sccsid[] = "@[$]t8.c\t2.3 11/18/83 14:52:24 - Zilog Inc ";
  /* t8.c: write out one line of output table */
 # include "t..c"
 # define realsplit ((ct=='a'||ct=='n') && table[nl][c].rcol)

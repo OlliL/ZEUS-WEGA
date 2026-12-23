@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]lerror2.c\t2.1  05/10/83 17:24:16 - 87wega3.2.";
+static char sccsid[] = "@[$]lerror2.c\t2.1  05/10/83 17:24:16 - Zilog Inc.";
 # include	<stdio.h>
 # include	"messages.h"
 # include	"lerror.h"

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]expand.c\t1.1  11/01/82 08:19:09 - 87wega3.2";
+static char sccsid[] = "@[$]expand.c\t1.1  11/01/82 08:19:09 - Zilog Inc";
 #include <stdio.h>
 /*
  * expand - expand tabs to equivalent spaces

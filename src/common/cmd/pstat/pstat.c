@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]pstat.c	3.2  11/18/83 16:28:14 - 87wega3.2";
+static char sccsid[] = "@[$]pstat.c	3.2  11/18/83 16:28:14 - Zilog Inc";
 /*
  * Print system stuff
  */

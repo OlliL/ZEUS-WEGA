@@ -1,4 +1,4 @@
-static char Version[] = "@[$]remote.c\t2.8  11/18/83 14:18:50 - 87wega3.2";
+static char Version[] = "@[$]remote.c\t2.8  11/18/83 14:18:50 - Zilog Inc";
 /*
  *	remote
  *

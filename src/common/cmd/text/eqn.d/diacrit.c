@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]diacrit.c\t1.1  07/23/82 19:28:47 - 87wega3.2";
+static char sccsid[] = "@[$]diacrit.c\t1.1  07/23/82 19:28:47 - Zilog Inc";
 # include "e.h"
 # include "e.def"
 

@@ -3,7 +3,7 @@
  * membership or password, the messages to stderr, done() starts the shell of the passwd entry with the name "-name".
  */
 
-static char sccsid[] = "@[$]newgrp.c\t2.1  09/22/83 11:07:33 - 87wega3.2";
+static char sccsid[] = "@[$]newgrp.c\t2.1  09/22/83 11:07:33 - Zilog Inc";
 
 #include <stdio.h>
 #include <signal.h>

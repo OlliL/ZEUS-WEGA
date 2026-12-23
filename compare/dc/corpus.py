@@ -19,6 +19,8 @@ ORIG = 'bin/dc'
 PROG = 'dc'
 CANDIDATES = {'wega': 'src/common/cmd/dc/dc'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30	# two-points loops for ever (a bug of the original): it ends here
 

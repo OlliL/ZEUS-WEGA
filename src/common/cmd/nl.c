@@ -1,7 +1,7 @@
 /*	NLSID
 */
 
-static char sccsid[] = "@[$]nl.c\t2.1  11/18/83 13:44:52 - 87wega3.2";
+static char sccsid[] = "@[$]nl.c\t2.1  11/18/83 13:44:52 - Zilog Inc";
 
 #include <stdio.h>	/* Include Standard Header File */
 

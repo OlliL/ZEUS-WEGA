@@ -100,7 +100,7 @@ EXTERNAL
   datasize WORD
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]P.PARP5.p%T1.1 11/05/81 11:32:33 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]P.PARP5.p%T1.1 11/05/81 11:32:33 - Zilog, Inc.%00'
 
 GLOBAL
 

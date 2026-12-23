@@ -8,7 +8,7 @@
  */
 char	fline[140] = "";	/* the line found so far (the name guessed: line is the buffer of ctags.c) */
 char	name[100] = "";
-static char sccsid[] = "@[$]ftags.lex\t1.1  03/06/83 14:12:20 - 87wega3.2";
+static char sccsid[] = "@[$]ftags.lex\t1.1  03/06/83 14:12:20 - Zilog Inc";
 %}
 W	[ \t]
 F	(FUNCTION|function)

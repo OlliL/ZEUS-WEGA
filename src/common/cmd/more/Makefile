@@ -52,7 +52,7 @@ install: more
 	sh ../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/lib
 	rm -f $(PREFIX)/bin/more $(PREFIX)/bin/page
 	cp more $(PREFIX)/bin/more ; $(STRIP) $(PREFIX)/bin/more ; ln $(PREFIX)/bin/more $(PREFIX)/bin/page
-	rm -f $(PREFIX)/usr/lib/more.help ; cp more.help $(PREFIX)/usr/lib/more.help ; chmod 444 $(PREFIX)/usr/lib/more.help
+	rm -f $(PREFIX)/usr/lib/more.help ; sh ../../etc/sys.sh $(VARIANT) < more.help > $(PREFIX)/usr/lib/more.help ; chmod 444 $(PREFIX)/usr/lib/more.help
 
 clean:
 	rm -f crt0.o more.o regex.o crt0.s more

@@ -124,6 +124,19 @@ static int um_perm(const char *hp, int m, int uid, int gid)	/* fio.c access: m 4
 	return (st.st_mode & mm) ? 0 : EACCES;
 }
 
+/* may the guest execute hp: 0 or the errno. The host decides; but a file of ROOT that belongs to another user of the host (the tree
+   of ZEUS: root's) is judged by its mode: with the user model as that user, without it as its owner (the tree of WEGA belongs to the host's user) */
+int um_execok(const char *hp)
+{
+	struct stat st;
+	int e;
+	if (access(hp, X_OK) == 0) return 0;
+	e = errno;
+	if (e != EACCES || !um_inroot(hp) || access(hp, R_OK) < 0 || stat(hp, &st) < 0 || !S_ISREG(st.st_mode) || !(st.st_mode & 0111)) return e;	/* (without any x bit not even for the super-user) */
+	if (um_on) return um_perm(hp, 1, um_euid, um_egid);
+	return st.st_mode & S_IXUSR ? 0 : EACCES;
+}
+
 int um_writable(const char *hp) { return um_on ? um_perm(hp, 2, um_euid, um_egid) == 0 : access(hp, W_OK) == 0; }
 
 static void um_parent(const char *hp, char *dir, size_t n)

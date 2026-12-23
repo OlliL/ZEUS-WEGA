@@ -18,7 +18,7 @@ EXTERNAL
   fatal PROCEDURE (BYTE)
 
 INTERNAL
-  sccsid ARRAY [* BYTE] := '@[$]ZcodeFilte.p%T1.1 11/05/81 12:35:18 - 87wega3.2c.%00'
+  sccsid ARRAY [* BYTE] := '@[$]ZcodeFilte.p%T1.1 11/05/81 12:35:18 - Zilog, Inc.%00'
 
 GLOBAL
   zleft BYTE  ! the bytes left in the record RNREP !

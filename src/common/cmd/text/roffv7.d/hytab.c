@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]hytab.c\t1.1  09/09/83 13:13:55 - 87wega3.2";
+static char sccsid[] = "@[$]hytab.c\t1.1  09/09/83 13:13:55 - Zilog Inc";
 /*
  * Hyphenation digram tables
  */

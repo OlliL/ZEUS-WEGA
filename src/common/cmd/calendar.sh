@@ -1,4 +1,4 @@
-: "@[$]calendar	2.1  08/19/82 17:18:15 - 87wega3.2"
+: "@[$]calendar	2.1  08/19/82 17:18:15 - Zilog Inc"
 PATH=/bin:/usr/bin
 tmp=/tmp/cal$$
 trap "rm $tmp; exit" 0 1 2 13 15
