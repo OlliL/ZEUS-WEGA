@@ -55,4 +55,5 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   Then chkin and more (page): ccvm; the regex.c of more by ccv1m (acctcom's regex.o is not of it: frames of v1, strings of vm).
   Then ps and pstat (sccvw, -DZEUS for the kernel's name; the corpora stay on WEGA 3.1, whose kernel their dump is of).
   Then str 1.5 (ccvm; dtr is gone).
+  Then sh and rsh (ccvm, <sgtty.h> in defs.h; service.c 2.2: execscr).
   Not yet: the other programs of several files.

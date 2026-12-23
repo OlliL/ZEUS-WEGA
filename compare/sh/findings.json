@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "/bin/ccv1",
+ "compiler": "ccvm",
  "binary": "/bin/sh",
  "functions": {
   "start": {
@@ -579,7 +579,7 @@
    "file": "service.c",
    "orig": "0x2f10",
    "size_orig": 674,
-   "note": "WEGA (guessed name): on ENOEXEC the shell of the first line runs the script (#!/path, #!sh, #!csh; # alone csh, no # sh); a non-ASCII byte or another #! is an error. For #!/path the path is copied through the pointer shell, which is not set on that path (an uninitialised local: a bug of the original, kept).",
+   "note": "Zilog's (guessed name): on ENOEXEC the first line says who runs the script: # alone or #!csh: csh; no # and #!sh: it returns, the shell itself runs it (2.1 started /bin/sh); #!/path: that program; another #! is an error; a byte with bit 7 in the first 80 (one read; 2.1 read bytes up to the newline) as well. For #!/path the path is copied through the pointer shell, which is not set on that path (an uninitialised local: a bug of the original, kept).",
    "symptoms": [
     "S-QUIRK"
    ],
@@ -822,6 +822,10 @@
      "verdict": "wega",
      "reason": "setret of the system in place of setjmp"
     }
+   ],
+   "note": "The frame needs one name more in front of the function (ccvm): <signal.h>, not used; which header it was is a guess.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "execs": {
@@ -835,142 +839,6 @@
    ]
   }
  },
- "libc": "libc-v9 (extended for sh 2026-11-26): the libc part equals the original",
- "coverage": {
-  "measured": "2026-12-21",
-  "reached": 5514,
-  "of": 6110,
-  "functions": {
-   "options": {
-    "reached": "146/148"
-   },
-   "freeargs": {
-    "reached": "11/25"
-   },
-   "useargs": {
-    "reached": "0/15"
-   },
-   "bfailed": {
-    "reached": "16/18"
-   },
-   "makefork": {
-    "reached": "36/38"
-   },
-   "cmd": {
-    "reached": "518/535"
-   },
-   "failed": {
-    "reached": "14/16"
-   },
-   "error": {
-    "reached": "5/7"
-   },
-   "exitsh": {
-    "reached": "15/18"
-   },
-   "done": {
-    "reached": "13/16"
-   },
-   "expand": {
-    "reached": "153/177"
-   },
-   "gmatch": {
-    "reached": "136/169"
-   },
-   "chgquot": {
-    "reached": "25/38"
-   },
-   "fault": {
-    "reached": "32/39"
-   },
-   "ignsig": {
-    "reached": "22/23"
-   },
-   "clrsig": {
-    "reached": "26/28"
-   },
-   "chkpipe": {
-    "reached": "13/15"
-   },
-   "chkopen": {
-    "reached": "16/17"
-   },
-   "create": {
-    "reached": "15/16"
-   },
-   "copy": {
-    "reached": "82/141"
-   },
-   "subst": {
-    "reached": "41/49"
-   },
-   "main": {
-    "reached": "253/283"
-   },
-   "setlist": {
-    "reached": "24/26"
-   },
-   "setname": {
-    "reached": "88/93"
-   },
-   "assign": {
-    "reached": "15/16"
-   },
-   "readvar": {
-    "reached": "140/164"
-   },
-   "lookup": {
-    "reached": "77/78"
-   },
-   "rmnode": {
-    "reached": "63/65"
-   },
-   "prt": {
-    "reached": "0/40"
-   },
-   "stoi": {
-    "reached": "42/43"
-   },
-   "monitor": {
-    "reached": "0/81"
-   },
-   "initio": {
-    "reached": "97/101"
-   },
-   "getpath": {
-    "reached": "28/31"
-   },
-   "execa": {
-    "reached": "25/28"
-   },
-   "execscr": {
-    "reached": "126/208"
-   },
-   "post": {
-    "reached": "18/20"
-   },
-   "await": {
-    "reached": "115/121"
-   },
-   "trim": {
-    "reached": "26/27"
-   },
-   "word": {
-    "reached": "250/252"
-   },
-   "nextc": {
-    "reached": "40/45"
-   },
-   "readc": {
-    "reached": "89/99"
-   },
-   "execute": {
-    "reached": "675/741"
-   },
-   "e3": {
-    "reached": "340/352"
-   }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
- }
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "The source is the one of ZEUS 3.21 (05/27/84): service.c 2.2 has another execscr, the rest differs by the dates; ccvm with the headers of ZEUS (no old/head). The addresses of the functions are those of the binary of WEGA 3.1."
 }

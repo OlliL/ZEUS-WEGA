@@ -145,7 +145,10 @@ Remedy:
      register variable in front of the ints when the offsets show the free word at the bottom (prs read_mod). When a
      search changes the source by a pattern, anchor it at the definition: `name(arg)` also matches a call in front of it.
   13. Two functions want different numbers of entries: a second header (or externs) between them, in front of the later one (more ttyin: <sys/times.h> on top, <math.h> in front of readch).
-Examples (107, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
+  14. Many modules of one program wrong at once (sh, 5 modules, ZEUS 3.21, 2026-12-23): add N names to the header they all include and
+     count the right modules for N = 0..60 (the picture repeats every 37 names). All but one right at one N: that header has a system
+     header more (N is its number of names: 17 = <sgtty.h>), and the module that is wrong at N and right at 0 includes it itself.
+Examples (113, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
   filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkin keyword, chkout putline, codgen allo,
   cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse
   tyreduce, cparse lookup, cpio gethdr, cpio missdir, csh echo, date main, datem date, datem tim, df printit, expr
@@ -155,10 +158,10 @@ Examples (107, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fsee
   main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt,
   libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz suffix, popt findcopy, prs read_mod, ps
   access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse
-  clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut
-  broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main,
-  ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname, whois find,
-  whois setfield, whois setstr, whois update
+  clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, sh
+  exfile, shut broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str
+  getseq, str listing, str append, str mailcopy, str matchsev, time main, ttyconfig main, ttyconfig readdev, uimage
+  putsym, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -216,9 +219,9 @@ Remedy:
      ccv1p, OLD_D53).
   6. ZEUS 3.21 (popt jumpsw, 2026-12-22): a compare of two calls `abs(a) > abs(b)` spills the right one into a frame
      temporary; a variable `d1 = abs(b); if (abs(a) > d1)` adds a frame word of its own (the frame one word larger).
-Examples (23, generated): adb frsize, bcheck chkindex, codgen match, codgen freereg, codgen argsize, codgen member,
+Examples (18, generated): adb frsize, bcheck chkindex, codgen match, codgen freereg, codgen argsize, codgen member,
   cparse clocal, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp regcmp, scodgen argsize, scparse clocal, sld
-  slookup, sld pslookup, spopt toofar, str getseq, str parse, str listing, str append, str mailcopy, str matchsev
+  slookup, sld pslookup, spopt toofar, str parse
 
 ### S-FRAME-ZERO  `@fp` against `0(fp)` (a frame operand at offset 0)
 Keywords: @fp, 0(fp), ~L1, offset 0, frame operand, lda rN,~L1(fp), ld rN,fp, shrink.sh, D18, D18A

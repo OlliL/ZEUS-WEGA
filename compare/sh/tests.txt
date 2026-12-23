@@ -185,7 +185,7 @@ false
 echo never
 
 == script-type
-# service.c execscr (WEGA): a script without #! runs in sh, #!sh in sh, #!csh in csh, # alone in csh
+# service.c execscr: a script without #! runs in sh, #!sh in sh, #!csh in csh, # alone in csh
 -- case
 host: printf 'echo plain\n' > a ; printf '#!sh\necho sh2\n' > b ; printf '#!csh\nset x = csh2\necho $x\n' > c ; printf '#\nset x = csh3\necho $x\n' > d ; chmod 755 a b c d
 step: sh t.in
@@ -197,7 +197,7 @@ expect: output is 'plain\nsh2\ncsh2\ncsh3\n'
 ./d
 
 == script-path
-# service.c execscr (WEGA): #!/bin/sh, the path copied through the pointer shell (not set: a bug of the original)
+# service.c execscr: #!/bin/sh, the path copied through the pointer shell (not set: a bug of the original)
 -- case
 host: printf '#!/bin/sh\necho path\n' > p ; chmod 755 p
 step: sh t.in
@@ -207,7 +207,7 @@ expect: output is 'path\nafter\n'
 echo after
 
 == script-unknown
-# service.c execscr (WEGA): another #!: bad, failed "Cannot determine type of shell to use."; the original prints
+# service.c execscr: another #!: bad, failed "Cannot determine type of shell to use."; the original prints
 # "not found" (measured; why: not traced)
 -- case
 host: printf '#!ksh\necho x\n' > e ; chmod 755 e
@@ -216,6 +216,29 @@ expect: output is 'after\n-- stderr\nt.in: ./e: not found\n'
 -- t.in
 ./e
 echo after
+
+== script-binary
+# service.c execscr (2.2): a byte with bit 7 in the first 80, not only in the first line: badscript; behind them it is no matter
+-- case
+host: printf 'echo one\n\043 \304\n' > a ; printf 'echo two\n\043%080d\304\n' 0 > b ; chmod 755 a b
+step: sh t.in
+-- t.in
+./a
+./b
+echo after $?
+
+== script-args
+# service.c execscr (2.2): a script without # and one with #!sh run in the shell itself: arguments, no variables that were not exported
+-- case
+host: printf 'echo $0 $# $2 $V $W\n' > a ; printf '#!sh\necho $0 $# $2 $V $W\n' > b ; : > c ; chmod 755 a b c
+step: sh t.in
+expect: output contains './a 2 y ex'
+-- t.in
+V=ex; export V; W=no
+./a x y
+./b x y
+./c
+echo after $?
 
 == cflag
 # main.c: -c command with arguments

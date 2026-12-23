@@ -182,7 +182,7 @@
    "callers": [],
    "note": "struct lockblk (sys/lockblk.h) and an unused int behind it (the frame word); fp = freopen(...) and fprintf(fp, ..., ++seq) as two statements",
    "symptoms": [
-    "S-FRAME-TEMP"
+    "S-FRAME-SIZE"
    ]
   },
   "restsig": {
@@ -290,7 +290,7 @@
    ],
    "note": "an unused int in front of status, none behind it (the frame of ccvm)",
    "symptoms": [
-    "S-FRAME-TEMP"
+    "S-FRAME-SIZE"
    ]
   },
   "catch": {
@@ -338,7 +338,7 @@
    ],
    "note": "1.5: the name is guessed; the description behind the report; its frame word needs sys/types.h in front (ccvm).",
    "symptoms": [
-    "S-FRAME-TEMP"
+    "S-FRAME-SIZE"
    ]
   },
   "yes": {
@@ -364,7 +364,7 @@
    ],
    "note": "1.5: the name is guessed; an unused int between status and the login name (the frame).",
    "symptoms": [
-    "S-FRAME-TEMP"
+    "S-FRAME-SIZE"
    ]
   },
   "chktype": {
@@ -400,7 +400,7 @@
    "callers": [],
    "note": "one unused int (the frame of ccvm; the binary of 1.1 needed two)",
    "symptoms": [
-    "S-FRAME-TEMP"
+    "S-FRAME-SIZE"
    ]
   }
  },

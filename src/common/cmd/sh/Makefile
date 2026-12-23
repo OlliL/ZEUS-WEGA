@@ -1,8 +1,7 @@
-# sh: /bin/sh (and its link /bin/rsh) from the Bourne shell of System III (usr/src/cmd/sh) as WEGA changed it (SCCS lines
-# 08/06/83 .. 08/22/83): the builtins unset (a name leaves the tree of names) and ESC B (empty), a script is run by the
-# shell its first line names (#!), a login flag of argv[0], setret/longret for setjmp; profile.c (monitor) of WEGA.
-# ccv1, separate I and D (-i), the files in alphabetical order with test.c last (sh.mk); service.c (08/22/83, padded
-# strings, register slots) by ccvm (CCS). libc-v9 (extended for sh, owner 2026-11-26). Open: compare/sh/findings.json.
+# sh: /bin/sh (and its link /bin/rsh) from the Bourne shell of System III (usr/src/cmd/sh) as ZEUS 3.21 has it (SCCS lines
+# 05/27/84): the builtins unset (a name leaves the tree of names) and ESC B (empty), a script is run by the
+# shell its first line names (#!), a login flag of argv[0], setret/longret for setjmp; profile.c (monitor) of Zilog.
+# ccvm, the libc of the system, separate I and D (-i), the files in alphabetical order with test.c last (sh.mk).
 #
 #   make              build ./sh
 #   make install PREFIX=dir    (bin/sh and its link bin/rsh)
@@ -18,14 +17,13 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
-CCS = ccvm
+CC = ccvm
 CAS = casvw
 LD = ldvw
-CFLAGS = -O -I../../../../old/head/oldv7
+CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v9.a
+LIBC = ../../lib/libc/build/nonseg/libc.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -49,9 +47,6 @@ $(OBJECTS): defs.h mac.h mode.h name.h stak.h brkincr.h ctype.h
 
 .c.o:
 	$(CC) $(CFLAGS) -c $(INC) $<
-
-service.o: service.c
-	$(CCS) $(CFLAGS) -c $(INC) service.c
 
 install: sh
 	sh ../../../mkdirs.sh $(PREFIX)/bin

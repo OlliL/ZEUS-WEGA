@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]service.c\t2.1  08/22/83 09:07:23 - Zilog Inc";
+static char sccsid[] = "@[$]service.c\t2.2  05/27/84 07:40:24 - Zilog Inc";
 #
 /*
  * UNIX shell
@@ -9,7 +9,6 @@ static char sccsid[] = "@[$]service.c\t2.1  08/22/83 09:07:23 - Zilog Inc";
  */
 
 #include	"defs.h"
-#include	<sgtty.h>
 
 PROC VOID	prp();
 PROC VOID	prn();
@@ -154,20 +153,17 @@ execscr(p,t)
 	IF (fd=open(p,0))<0
 	THEN	return;
 	FI
-	FOR i=0; i<80; i++
-	DO	IF (n=read(fd,&buf[i],1))>0
-		THEN	IF buf[i]&0200
-			THEN	failed(p,badscript);
-			FI
-			IF buf[i]==NL
-			THEN	break;
-			FI
+	n=read(fd,buf,80);
+	close(fd);
+	FOR i=0; i<n; i++
+	DO	IF buf[i]&0200
+		THEN	failed(p,badscript);
 		FI
 	OD
-	close(fd);
 	IF buf[0]!='#'
-	THEN	shell="/bin/sh";
-	ELIF buf[1]!='!'
+	THEN	return;
+	FI
+	IF buf[1]!='!'
 	THEN	shell="/bin/csh";
 	ELSE	SWITCH buf[2] IN
 
@@ -181,7 +177,7 @@ execscr(p,t)
 
 		    case 's':
 			IF buf[3]=='h'
-			THEN	shell="/bin/sh";
+			THEN	return;
 			ELSE	bad++;
 			FI
 			break;

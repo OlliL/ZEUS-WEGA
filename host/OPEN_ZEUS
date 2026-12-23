@@ -14,8 +14,6 @@ bin/ed
 bin/edit
 bin/ex
 bin/last
-bin/rsh
-bin/sh
 bin/tar
 bin/uucp
 bin/uulog
