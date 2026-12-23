@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "compiler": "ccvz",
  "binary": "/usr/bin/cu",
  "functions": {
   "start": {
@@ -56,6 +56,11 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "escape = (cx.c == '~'): no extsb behind tcc and the loop turned round with ccvz; ccvm gives both otherwise (the sign that cu.c 3.8 is not of the compiler of 05/84)",
+   "symptoms": [
+    "S-COMP-VERSION",
+    "S-EXPR-BYTE"
    ]
   },
   "flush": {
@@ -98,7 +103,8 @@
    "size_orig": 786,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "note": "3.8: the counts go to fprintf itself, not through display (issue #398); \"after %ld bytes\" still through display"
   },
   "receive": {
    "file": "cu.c",
@@ -273,7 +279,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA: CSTOPB, CS8 and PARODD cleared, no DIALER program, a number starting with K dialled over the line.",
+   "note": "WEGA: CSTOPB, CS8 and PARODD cleared, no DIALER program, a number starting with K dialled over the line. 3.8: the number ends with a carriage return (3.6: <).",
    "deviations": [
     {
      "verdict": "wega",

@@ -13,14 +13,14 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | no source known: every name of flow.c is guessed |
-| getargs | 0x01c8 | only the first argument is read as options: "-c -b" takes -b as a file (ignored with a warning) |
+| getargs | 0x01c8 | only the first argument is read as options: "-c -b" takes -b as a file (ignored with a warning); 2.4: -I (the whole word) goes to addinc, at most 8; the first word is left at the I |
 | readtrace | 0x034c | if/else chain on line[0] (a switch gives other code); an unused register local in front of n (its register r14 is saved) |
 | genresides | 0x06b6 | last[] is compared before it is set (uninitialized auto) |
 | mktrace | 0x09fe | the static tmpl declared behind the register locals: its entry gives first a frame word (ccvm register slots); the if (!first) {..} else first = 0 form |
 | suffix | 0x0c9c | a register copy s of the parameter name (popt renames the registers of this leaf function) |
 | run | 0x0dc2 | the input and output messages are given no file name: fatal("'%s':  Cannot open for input") prints what is left in the argument registers |
 | tmpadd | 0x0e88 | calloc(strlen(name) + 1, 1): the length goes through a temporary of codgen at 0xc(r15) |
-| tmprm | 0x0f2c | uses p->next after free(p) when removing "all"; the frame (no word for p, q, all) needs the headers <sys/types.h>, <sys/stat.h> in front (ccvm register slots) |
+| tmprm | 0x0f2c | uses p->next after free(p) when removing "all"; the frame (no word for p, q, all) needs the header <sys/param.h> in front (2.3: <sys/types.h>, <sys/stat.h>) (ccvm register slots) |
 | lookup | 0x0fbc | a register copy p of the parameter list |
 
 ## Not reached by the corpus

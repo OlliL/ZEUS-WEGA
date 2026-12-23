@@ -23,4 +23,10 @@
 - tilda: `~.` sends `\r\nlogout\r\n` (Plexus five ^D on a direct line only).
 - r_char strips the parity bit (`cx.c &= 0177`).
 - die: HUPCL set, CLOCAL cleared, TCSETAF on the line before its close.
-- Built by the shipped cc (crt0 3.2 12/21/83) with libc-v15.
+- WEGA 3.1 (cu.c 3.6): built by the shipped cc (crt0 3.2 12/21/83) with libc-v15.
+
+## ZEUS 3.21 (cu.c 3.8 06/08/84)
+
+- Built by ccvz with the libc of the system, with ddt as before.
+- `legal` has a `V`; ACULAST is `\r` (`<` in 3.6); the usage says `[ -h ]`.
+- The counts of `~%put` and of a diversion go to fprintf itself (display hands ints on, issue #398).

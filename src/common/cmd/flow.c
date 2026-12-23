@@ -1,20 +1,19 @@
-static char sccsid[] = "@[$]flow.c\t2.3  11/18/83 13:17:58 - Zilog Inc";
+static char sccsid[] = "@[$]flow.c\t2.4  05/27/84 09:25:36 - Zilog Inc";
 
 /*
  * flow - the call graph of C programs (CALLS, CALLEDBY, RESIDES).
  * No source known: written from the binary (/usr/bin/flow of WEGA, a program of Zilog).
- * The names are guessed. <sys/types.h> and <sys/stat.h> are not used: their entries in the
- * symbol table of the compiler of 11/83 place the unused frame words of the register locals
- * (old/OLDCC_REGSLOTS.md), as does the static of mktrace behind its register locals.
+ * The names are guessed. <sys/param.h> is not used: its entries in the symbol table of the compiler place the unused
+ * frame words of the register locals (old/OLDCC_REGSLOTS.md), as does the static of mktrace behind its register locals.
  */
 
 #include <stdio.h>
 #include <signal.h>
-#include <sys/types.h>
-#include <sys/stat.h>
+#include <sys/param.h>
 
 #define MAXF	100
 #define LSIZE	512
+#define MAXI	8
 
 struct tlist {
 	char *name;
@@ -47,6 +46,7 @@ char *csrc[MAXF];
 char *tsrc[MAXF];
 int ncsrc;
 int ntsrc;
+char *incv[MAXI];
 
 char *tmpadd();
 char *newname();
@@ -94,6 +94,17 @@ char **argv;
 	exit(0);
 }
 
+int ninc = 0;
+
+/* an option -I for cpp */
+addinc(p)
+char *p;
+{
+	incv[ninc++] = p;
+	if (ninc > MAXI)
+		fatal(" Too many -I options ");
+}
+
 getargs(argc, argv)
 int argc;
 char **argv;
@@ -105,7 +116,7 @@ char **argv;
 	argc--;
 	argv++;
 	if (**argv == '-') {
-		for (p = *argv + 1; *p; p++)
+		for (p = *argv + 1; *p; p++) {
 			switch (*p) {
 			case 'c':
 				cflag = 1;
@@ -127,11 +138,17 @@ char **argv;
 				prefix = *argv;
 				argc--;
 				break;
+			case 'I':
+				addinc(*argv);
+				break;
 			default:
 				fprintf(stderr, "-%c: Invalid option\n", *p);
 				fatal("Usage: flow [-cbrso ] [ output prefix ] files");
 				break;
 			}
+			if (ninc)
+				break;
+		}
 		argc--;
 		argv++;
 	}
@@ -149,7 +166,9 @@ char **argv;
 			tsrc[ntsrc++] = p;
 			if (ntsrc > MAXF)
 				fatal("Too many trace files.  Limit is %d", MAXF);
-		} else
+		} else if (argv[i][0] == '-' && argv[i][1] == 'I')
+			addinc(argv[i]);
+		else
 			warning("`%s' Not a C or trace file - file ignored", argv[i]);
 	}
 	if (ncsrc == 0 && ntsrc == 0)
@@ -366,13 +385,14 @@ mktrace(src)
 char *src;
 {
 	register int first, n;
+	register int i, j;
 	static char *tmpl = "/tmp/flow.XXXXXX";
 	char line[LSIZE];
 	char cmd[LSIZE];
 	char tmpname[26];
 	char *t1;
 	char *t2;
-	char *av[10];
+	char *av[10 + MAXI];
 	char *ifile;
 	FILE *in;
 	FILE *o1;
@@ -383,7 +403,12 @@ char *src;
 	av[1] = "-P";
 	av[2] = src;
 	av[3] = ifile = newname(src, 'i');
-	av[4] = NULL;
+	if (ninc) {
+		for (i = 4, j = 0; j < ninc; i++, j++)
+			av[i] = incv[j];
+		av[i] = NULL;
+	} else
+		av[4] = NULL;
 	if (run(av, 0, NULL, NULL) == -1)
 		fatal("C preprocessing failure");
 	strcpy(tmpname, tmpl);

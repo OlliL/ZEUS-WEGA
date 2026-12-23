@@ -164,12 +164,12 @@ ct.o: ct.c
 ct: crt0-ct.o ct.o $(LIBC_GETS)
 	$(LD) -e start -o $@ crt0-ct.o ct.o $(LIBC_GETS)
 
-# cu: System III cu.c with the changes of WEGA (cu.c 3.6 12/21/83); the shipped cc, libc-v15
+# cu: System III cu.c with the changes of Zilog (cu.c 3.8 06/08/84); ccvz, the libc of the system
 cu.o: cu.c
-	$(CC) $(CFLAGS) -Dddt -c $(INC) cu.c
+	$(CCVZ) $(CFLAGS) -Dddt -c $(INC) cu.c
 
-cu: crt0-cu.o cu.o $(LIBC_V15)
-	$(LD) -e start -o $@ crt0-cu.o cu.o $(LIBC_V15)
+cu: crt0-cu.o cu.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-cu.o cu.o $(LIBC_SYS)
 
 # deroff: System III deroff.c with the WEGA sccsid; ccv0, oldv7, libc-v1 (deroff.c 1.2 07/23/82)
 deroff.o: deroff.c
@@ -220,13 +220,12 @@ grpck.o: grpck.c
 grpck: crt0-grpck.o grpck.o $(LIBC_V1)
 	$(LD) -e start -o $@ crt0-grpck.o grpck.o $(LIBC_V1)
 
-# flow: a binary of Zilog (flow.c 2.3 11/18/83; ZEUS 3.21 has flow.c 2.4), no source known: written from the binary;
-# ccvm, the shipped libc
+# flow: a binary of Zilog (flow.c 2.4 05/27/84), no source known: written from the binary; ccvm, the libc of the system
 flow.o: flow.c
 	$(CCVM) $(CFLAGS) -c $(INC) flow.c
 
-flow: crt0-flow.o flow.o
-	$(LD) -e start -o $@ crt0-flow.o flow.o $(LIBC)
+flow: crt0-flow.o flow.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-flow.o flow.o $(LIBC_SYS)
 
 # bcheck: the C-ISAM B-tree checker 1.00 (Informix; no SCCS lines, crt0 3.1 03/06/83), no source known: written from the
 # binary; ccv1p (the popt without OLD_D20: the loop of chkdict as a plain for), the shipped libcisam (the code of

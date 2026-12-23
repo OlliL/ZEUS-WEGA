@@ -8,7 +8,7 @@
 # src: no telephone number
 -- case
 step: cu
-expect: output contains 'usage: cu [-s speed] [-a acu] [-l line] [ h ] [-o | -e] telno | "dir"'
+expect: output contains 'usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | "dir"'
 expect: exit 1
 
 == bad-telno
@@ -100,8 +100,8 @@ expect: output contains 'No line known at 300 baud'
 -- case
 step: cu -d -l tty4 dir
 expect: output contains 'call find_dev(, tty4, 300)'
-expect: output contains 'L-devices: DIR tty4 tty4 9600'
-expect: output contains 'call connect(/dev/tty4,/dev/tty4,dir,9600)'
+expect: output contains 'L-devices: DIR tty4 0 1200'
+expect: output contains 'call connect(/dev/tty4,,dir,1200)'
 expect: output contains 'connect ends with er=6, fd=-1'
 expect: output contains 'call die(6)'
 expect: exit 6
@@ -110,7 +110,7 @@ expect: exit 6
 # src (WEGA): -s keeps the speed against the one of L-devices (sflag)
 -- case
 step: cu -d -s 1200 -l tty4 dir
-expect: output contains 'call connect(/dev/tty4,/dev/tty4,dir,1200)'
+expect: output contains 'call connect(/dev/tty4,,dir,1200)'
 
 # ---- with a peer on the line (machine: line; what it got is in peer.log) ----
 
@@ -132,11 +132,11 @@ expect: output contains "Connected"
 expect: output contains "Disconnected"
 
 == dial
-# man: cu TELNO: the number, ended with <. src find_dev: the dialer is the line itself, not the third word of L-devices (quirk)
+# man: cu TELNO: the number, ended with a carriage return (3.6: <). src find_dev: the dialer is the line itself, not the third word of L-devices (quirk)
 -- acu
-expect <
+expect \r
 -- peer
-expect 4711<
+expect 4711\r
 send \r\nlogin:\s
 -- case
 machine: console tty
@@ -146,7 +146,7 @@ machine: line tty3 acu
 host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp; echo 'ACU tty2 tty3 300' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
 step: cu 4711
 operator: at 'login: ' type '~.\r'
-expect: file peer.log contains "4711<"
+expect: file peer.log contains "4711"
 
 == escapes
 # the escapes: one that is none, ~~, a break (~%b, ~%break), ~%nostop, a command that is none, wrong numbers of arguments, a file that is not there;
@@ -440,11 +440,11 @@ expect: output contains 'Connected'
 == dial-modem
 # a number that begins with K: CR, K and the digits with pauses (a modem of its own)
 -- peer
-expect K47<
+expect K47\r
 send \r\nlogin:\s
 
 -- acu
-expect <
+expect \r
 -- case
 machine: console tty
 machine: user 0 0
@@ -453,15 +453,15 @@ machine: line tty3 acu
 host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'ACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
 step: cu K47
 operator: at 'login: ' type '~.\r'
-expect: file peer.log contains "K47<"
+expect: file peer.log contains "K47"
 
 == no-answer
 # the carrier goes after the number: "no answer" after the time of the alarm
 -- peer
-expect <
+expect \r
 hangup
 -- acu
-expect <
+expect \r
 -- case
 machine: console tty
 machine: user 0 0
@@ -475,7 +475,7 @@ expect: output contains 'Connect failed: no answer'
 == dial-interrupt
 # no carrier: cu waits for ever when it opens the dialer, which is the line itself (no alarm yet); an interrupt ends it
 -- acu
-expect <
+expect \r
 -- case
 machine: console tty
 machine: user 0 0
@@ -494,7 +494,7 @@ expect: output contains 'Connect failed: interrupt'
 send \r\nlogin:\s
 
 -- acu
-expect <
+expect \r
 -- case
 machine: console tty
 machine: user 0 0
@@ -520,11 +520,11 @@ expect: output contains 'Device "tty2" not available'
 == acu-of-list
 # -a with an ACU line of the list; -a with a direct line
 -- peer
-expect 12<
+expect 12\r
 send \r\nlogin:\s
 
 -- acu
-expect <
+expect \r
 -- case
 machine: console tty
 machine: user 0 0
@@ -533,7 +533,7 @@ machine: line tty3 acu
 host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp; printf 'DIR tty2 0 9600\nACU tty2 tty3 300\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices
 step: cu -a tty2 -d 12
 operator: at 'login: ' type '~.\r'
-expect: output contains 'dialing 12<'
+expect: output contains 'dialing 12'
 
 == no-list
 # no L-devices

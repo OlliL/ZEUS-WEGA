@@ -48,7 +48,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "only the first argument is read as options: \"-c -b\" takes -b as a file (ignored with a warning)"
+   "note": "only the first argument is read as options: \"-c -b\" takes -b as a file (ignored with a warning); 2.4: -I (the whole word) goes to addinc, at most 8; the first word is left at the I"
   },
   "readtrace": {
    "file": "flow.c",
@@ -232,7 +232,7 @@
     "0x0fec",
     "0x101a"
    ],
-   "note": "uses p->next after free(p) when removing \"all\"; the frame (no word for p, q, all) needs the headers <sys/types.h>, <sys/stat.h> in front (ccvm register slots)",
+   "note": "uses p->next after free(p) when removing \"all\"; the frame (no word for p, q, all) needs the header <sys/param.h> in front (2.3: <sys/types.h>, <sys/stat.h>) (ccvm register slots)",
    "symptoms": [
     "S-FRAME-SIZE"
    ]

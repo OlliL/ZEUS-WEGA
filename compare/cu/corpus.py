@@ -12,7 +12,8 @@ NAME = 'cu'
 ORIG = 'usr/bin/cu'
 PROG = 'cu'
 CANDIDATES = {'wega': 'src/common/cmd/cu'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 TIMEOUT = 90
 ROOT_WRITES = ['usr/lib/uucp/', 'usr/spool/uucp/']
 

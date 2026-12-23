@@ -44,9 +44,9 @@ Remedy:
   next to the source when compiling elsewhere.
   The Zilog programs of 1981 (plz, uimage, the C part of /bin/as): a parameter still in its argument register passed by
   `ld r7,r7`, which every v0 build drops: ccv0z (v0 and OLD_D2Z).
-Examples (21, generated): acctcms ccmp, acctcms kcmp, acctcms print, acctcon2 _inflt, dd match, diff3prog getline,
-  diff3prog duplicate, file english, libcurses makenew, od putn, pcat getdict, plz addobj, plz run, plz newsuf, plz
-  zname, plz addsuf, ps getmmu, regcmp regcmp, sh await, uimage readn, unpack getdict
+Examples (22, generated): acctcms ccmp, acctcms kcmp, acctcms print, acctcon2 _inflt, cu transmit, dd match, diff3prog
+  getline, diff3prog duplicate, file english, libcurses makenew, od putn, pcat getdict, plz addobj, plz run, plz newsuf,
+  plz zname, plz addsuf, ps getmmu, regcmp regcmp, sh await, uimage readn, unpack getdict
 
 ### S-COMP-SWITCH  a difference that no source form gives
 Keywords: switch, OLD_, no source form, compiler rule, codgen, cparse, popt, scparse, scodgen, spopt, cas, trace, KDBG,
@@ -449,7 +449,7 @@ Remedy:
   1. The type: `unsigned` parameter (putbits), `unsigned` char (asmimm), `register unsigned i`.
   2. `code = code - 0x3C` (int) against `code -= 0x3C` (byte) (asmfield); `(unsigned char)5` as argument (opsub).
   3. `c1 &= 0377` on a char loads and stores it back (bcmp); a char compared with 0x80 is a byte compare with -128 (file).
-  4. `tcc; extsb r2` for the value of a compare of a char: every old compiler does it (OLD_D8L), not the shipped cc (there `(char)(a == b)`); `(char)n + '0'` narrows
+  4. `tcc; extsb r2` for the value of a compare of a char: every old compiler up to ccvm does it (OLD_D8L), not ccvz (sign of 06/84 to 11/84: cu.c 3.8 transmit) and the shipped cc (there `(char)(a == b)`); `(char)n + '0'` narrows
      before the add (popt findbyte).
   5. A compare signed in the original where the type is unsigned: an older header: daddr_t is a long in the sys/param.h up to 04/83 (`old/head/oldv7/sys`; df, icheck).
      A `ldb` of the other byte of a word (`4(r15)` for `5(r15)`): `lobyte` of the older sys/param.h names the high byte (`old/head/oldlobyte`; fsdb get, put; issue #610).
@@ -460,9 +460,9 @@ Remedy:
      extension), a plain int `exts` (sld).
   8. PLZ/SYS: a constant times a BYTE variable: `16 * b` gives `ldb rl6,#%10; xorb rh6,rh6; mult rr6,r6`, `b * 16`
      gives `sllb`, `WORD b * WORD (BYTE 16)` gives `ld r6,#%0010`, `BYTE 16 * b` loads the constant first (as oseek).
-Examples (20, generated): adb within, bcmp main, cas ohdrinit, cas asmfield, cas asmimm, cas putbits, codgen efcode,
-  file english, fsdb get, fsdb put, gopt aliasm, more checkf, more readch, od cput, ps within, setlp number, sld
-  setupout, units get, whois oldname, whois gmatch
+Examples (21, generated): adb within, bcmp main, cas ohdrinit, cas asmfield, cas asmimm, cas putbits, codgen efcode, cu
+  transmit, file english, fsdb get, fsdb put, gopt aliasm, more checkf, more readch, od cput, ps within, setlp number,
+  sld setupout, units get, whois oldname, whois gmatch
 
 ### S-EXPR-BIT  `bit` against `and; test`, and other test forms
 Keywords: bit, and, test, tcc, testl, comparison, ld r2,r3, switch, case 0, != 0, == 0, mask, flag test, cp, compare as statement, testb, addl,

@@ -1,6 +1,6 @@
-static char sccsid[] = "@[$]cu.c\t3.6  12/21/83 12:18:03 - Zilog Inc";
+static char sccsid[] = "@[$]cu.c\t3.8  06/08/84 09:01:20 - Zilog Inc";
 /***************************************************************
- *	cu [-s speed] [-a acu] [-l line] [ h ] [-o | -e] telno | 'dir'
+ *	cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | 'dir'
  *
  *	speeds are: 110, 150, 300, 1200, 4800, 9600.
  *		Set default speed by defining the value of BAUD.
@@ -41,7 +41,7 @@ static char sccsid[] = "@[$]cu.c\t3.6  12/21/83 12:18:03 - Zilog Inc";
 #define	LDEVS	"/usr/lib/uucp/L-devices"
 #define	LOCK	"/usr/spool/uucp/LCK.."	/* where to synch with uucp */
 #define	BAUD	"300"		/* default baud rate */
-#define	ACULAST	"<"		/* character which terminates dialing*/
+#define	ACULAST	"\r"		/* character which terminates dialing*/
 #define	RUB	'\177'		/* mnemonic */
 #define	XON	'\21'		/* mnemonic */
 #define	XOFF	'\23'		/* mnemonic */
@@ -76,7 +76,7 @@ char
 	cul[20],		/* line chosen */
 	cua[20],		/* acu's device-name */
 	lock[30+sizeof(LOCK)],	/* directory in which to make lockfile*/
-	legal[]="0123456789 ATDK&%*:#;-e<f=w,/?",	/* the characters of a telno */
+	legal[]="0123456789 ATDVK&%*:#;-e<f=w,/?",	/* the characters of a telno */
 	*strtok(),
 	*strcat(),
 	*strncpy(),
@@ -110,7 +110,7 @@ int
 	strcmp();
 
 char	*msg[]= {
-/*  0*/	"usage: cu [-s speed] [-a acu] [-l line] [ h ] [-o | -e] telno | \"dir\"\n",
+/*  0*/	"usage: cu [-s speed] [-a acu] [-l line] [ -h ] [-o | -e] telno | \"dir\"\n",
 /*  1*/	"interrupt",
 /*  2*/	"dialer hung",
 /*  3*/	"no answer",
@@ -545,7 +545,7 @@ R:
 			w_str("\n");
 			display(msg[18], ++chars);
 		} else
-			display(msg[19], lines, chars);
+			(void) fprintf(stderr, msg[19], lines, chars);
 		w_str("\04");
 		(void) sleep(3);
 		return;
@@ -640,7 +640,7 @@ receive()
 					silent = NO;
 				}
 				display("~>\r\n");
-				display(msg[19], tic, count);
+				(void) fprintf(stderr, msg[19], tic, count);
 				file = -1;
 			}
 		} else {
