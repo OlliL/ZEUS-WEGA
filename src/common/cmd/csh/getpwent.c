@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]getpwent.c\t2.2  08/10/83 15:36:46 - Zilog Inc";
+static char sccsid[] = "@[$]getpwent.c\t2.2  05/27/84 19:26:41 - Zilog Inc";
 /*
  * Modified version of getpwent which doesn't use stdio.
  * This is done to keep it (and hence csh) small at a small

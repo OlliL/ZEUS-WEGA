@@ -48,6 +48,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cpio**: the option `-h` swaps the bytes of the binary headers (an archive of a machine with the other byte order).
 - **flow**: the option `-I` for cpp (at most eight), in front or between the files.
 - **more**, **page**: an unknown option gives the usage message.
+- **csh**: `setenv` refuses more than 4000 bytes of environment ("Would exceed string limit"); control characters are written as they are (WEGA 3.1: `^X`); the values taken over from the environment at the start are quoted, an error there does not end the shell.
 - **sh**: a script without `#` or with `#!sh` runs in the shell itself, not in a new /bin/sh; the first 80 bytes (not the first line) decide whether it is no text.
 - **str**: asks for a copy by mail, for the business name and for the city; the report names the version of the system; the editor gets the description only; `-l` prints with nq (WEGA 3.1: lpr); the documentation report (`dtr`) is gone.
 - **putfile**: a directory is refused with a message.

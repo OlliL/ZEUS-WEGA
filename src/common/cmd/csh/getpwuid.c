@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]getpwuid.c\t2.1  08/10/83 15:38:07 - Zilog Inc";
+static char sccsid[] = "@[$]getpwuid.c\t2.1  05/27/84 19:27:17 - Zilog Inc";
 /*
  * Modified version of getpwuid which doesn't use stdio.
  * This is done to keep it (and hence csh) small at a small

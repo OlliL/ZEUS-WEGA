@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sh.c\t2.4  08/10/83 17:24:22 - Zilog Inc";
+static char sccsid[] = "@[$]sh.c\t2.5  05/27/84 19:28:09 - Zilog Inc";
 /* changed 12/28/82 by PAF to fix .login problem */
 /*
 static char *sccsid[] = "@(#)sh.c	2.1";	/* SCCS id keyword */
@@ -35,6 +35,7 @@ main(c, av)
 	settimes();			/* Immed. estab. timing base */
 	if (environ) {
 		char **ep;
+		char *qp;
 		char *val;
 
 		ep = environ;
@@ -50,6 +51,13 @@ main(c, av)
 					i++;
 				} else
 					i++;
+			/* every character of the value quoted; an error of set: the next variable */
+			for (qp = val; *qp; qp++)
+				*qp |= QUOTE;
+			if (setexit()) {
+				ep++;
+				continue;
+			}
 			set(name, val);
 			ep++;
 			for (i = 0; i < 20; i++)
@@ -552,6 +560,7 @@ process(catch)
 	bool catch;
 {
 	register char *cp;
+	int i;			/* not used; its place and the declaration behind process: the frames */
 	ret_buf osetexit;
 	struct command *t;
 
@@ -685,6 +694,8 @@ process(catch)
 	}
 	resexit(osetexit);
 }
+
+int	gethdir();
 
 dosource(t)
 	register char **t;

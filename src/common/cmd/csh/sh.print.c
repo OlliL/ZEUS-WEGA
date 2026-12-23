@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sh.print.c\t2.2  08/10/83 16:21:08 - Zilog Inc";
+static char sccsid[] = "@[$]sh.print.c\t2.3  05/27/84 19:51:13 - Zilog Inc";
 /* Copyright (c) 1980 Regents of the University of California */
 #include "sh.h"
 
@@ -51,13 +51,6 @@ putchar(c)
 	register int c;
 {
 
-	if ((c & QUOTE) == 0 && (c == 0177 || c < ' ' && c != '\t' && c != '\n')) {
-		putchar('^');
-		if (c == 0177)
-			c = '?';
-		else
-			c |= 'A' - 1;
-	}
 	c &= TRIM;
 	*linp++ = c;
 	if (c == '\n' || linp >= &linbuf[sizeof linbuf - 2])

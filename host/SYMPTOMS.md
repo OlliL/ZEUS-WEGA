@@ -148,20 +148,24 @@ Remedy:
   14. Many modules of one program wrong at once (sh, 5 modules, ZEUS 3.21, 2026-12-23): add N names to the header they all include and
      count the right modules for N = 0..60 (the picture repeats every 37 names). All but one right at one N: that header has a system
      header more (N is its number of names: 17 = <sgtty.h>), and the module that is wrong at N and right at 0 includes it itself.
-Examples (113, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
+     All right at N = 0 but a few modules (csh): the header is right, look at these modules: spares made for the older compiler (an array one longer:
+     take the size of the base source), then one or two forward declarations in front of the first wrong function (N names put in front of each
+     function in turn), last an unused local, whose name and place count too. The place of a new variable shows in the data (a word behind the SCCS line).
+Examples (117, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
   filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkin keyword, chkout putline, codgen allo,
   cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse
-  tyreduce, cparse lookup, cpio gethdr, cpio missdir, csh echo, date main, datem date, datem tim, df printit, expr
-  advance, flow mktrace, flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt
-  rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt
-  confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld
-  main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt,
-  libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz suffix, popt findcopy, prs read_mod, ps
-  access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse
-  clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, sh
-  exfile, shut broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str
-  getseq, str listing, str append, str mailcopy, str matchsev, time main, ttyconfig main, ttyconfig readdev, uimage
-  putsym, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+  tyreduce, cparse lookup, cpio gethdr, cpio missdir, csh process, csh echo, csh setenv, csh glob, csh dobackp, date
+  main, datem date, datem tim, df printit, expr advance, flow mktrace, flow tmprm, get get, gopt eread, gopt talloc,
+  gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt
+  setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld
+  next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu
+  agetent, libacu agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd
+  main, plz suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid, scparse argdebug, scparse
+  buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed
+  fcomp, sed execute, sed dosub, sh await, sh e3, sh exfile, shut broadcast, sld table16_entry, sld index16, sld
+  slookup, sld pslookup, spopt findcopy, spopt regof, str getseq, str listing, str append, str mailcopy, str matchsev,
+  time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname,
+  whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -948,14 +952,14 @@ Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, ori
 Seen: the original does something wrong or useless; the right code would differ.
 Remedy: rebuild the bug and enter it in "Bugs and quirks of the originals" (`KNOWLEDGE.md`); fixed only when the owner
   says so.
-Examples (90, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
+Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
   main, cas yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen
-  uerror2, codgen cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csplit compile, ctags pfnote, ctags
-  yylex, cu main, datem main, datem date, daytime main, error unquote, ex dosub, expr rel, expr compile, file plzcom,
-  file english, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit,
-  gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, libcurses wdelch, libdm _intty, libdm symscan,
-  look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz doload, plz
-  mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen regargs, scparse putsym,
-  script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp, troff ptps,
-  troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois cpfile, whois
-  modify, whois field, whois any, whois update, whois unlock
+  uerror2, codgen cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags
+  pfnote, ctags yylex, cu main, datem main, datem date, daytime main, error unquote, ex dosub, expr rel, expr compile,
+  file plzcom, file english, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees,
+  gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, libcurses wdelch, libdm _intty,
+  libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main,
+  plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen regargs,
+  scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp,
+  troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois
+  cpfile, whois modify, whois field, whois any, whois update, whois unlock

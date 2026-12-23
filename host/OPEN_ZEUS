@@ -9,7 +9,6 @@
 bin/.contents
 bin/acctcom
 bin/adb
-bin/csh
 bin/ed
 bin/edit
 bin/ex

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]sh.glob.c\t2.1  08/10/83 15:56:55 - Zilog Inc";
+static char sccsid[] = "@[$]sh.glob.c\t2.1  05/27/84 19:38:38 - Zilog Inc";
 /* Copyright (c) 1980 Regents of the University of California */
 #include "sh.h"
 
@@ -22,7 +22,7 @@ glob(v)
 	register char **v;
 {
 	char agpath[160];
-	char *agargv[GAVSIZ + 1];
+	char *agargv[GAVSIZ];
 
 	gpath = agpath; gpathp = gpath; *gpathp = 0;
 	lastgpathp = &gpath[sizeof agpath - 2];
@@ -565,7 +565,7 @@ dobackp(cp, literal)
 	register char *lp, *rp;
 	char *ep;
 	char word[BUFSIZ];
-	char *apargv[GAVSIZ + 3];
+	char *apargv[GAVSIZ + 2];
 
 	if (pargv) {
 		abort();

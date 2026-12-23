@@ -1249,3 +1249,83 @@ step: csh t4
 step: csh nofile
 step: csh d
 step: csh -f cshs a
+
+== setenv-limit
+# sh.func.c setenv (2.4 of ZEUS 3.21): the environment may hold 4000 bytes: a new variable, a longer value, a shorter one, unsetenv
+# makes room again
+-- case
+step: csh -f t.in
+expect: output contains 'Would exceed string limit'
+-- t.in
+set a = 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+set b = $a$a$a$a
+setenv A0 $b
+setenv A1 $b
+setenv A2 $b
+setenv A3 $b
+setenv A4 $b
+setenv A5 $b
+setenv A6 $b
+setenv A7 $b
+setenv A8 $a
+unsetenv A1
+setenv A8 $b
+echo $A8
+setenv A2 x
+setenv A2 $b$a
+setenv A0 $b$a
+setenv A8 $b$a
+setenv A3 $b$a
+setenv A4 $b$a
+setenv A5 $b$a
+setenv A6 $b$a
+setenv A7 $b$a
+echo not reached
+
+== setenv-new
+# the same: a new variable that is too long
+-- case
+step: csh -f t.in
+expect: output contains 'Would exceed string limit'
+-- t.in
+set a = 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+set b = $a$a$a$a
+setenv A0 $b
+setenv A1 $b
+setenv A2 $b
+setenv A3 $b
+setenv A4 $b
+setenv A5 $b
+setenv A6 $b
+setenv A7 $b
+setenv A8 $b
+setenv A9 $b
+echo not reached
+
+== control-chars
+# sh.print.c putchar (2.3 of ZEUS 3.21): a control character is written as it is
+-- case
+host: printf 'echo a\001b\177c\n' > t.in
+step: csh -f t.in
+
+== setenv-uncounted
+# sh.func.c (ZEUS 3.21): an unsetenv in front of the first setenv changes the count, which is then never made: the environment the
+# shell started with (E, 400 bytes) does not count (a bug of the original, issue #623)
+-- case
+env: E=eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+step: csh -f t.in
+expect: output contains 'reached'
+-- t.in
+unsetenv HOME
+set a = 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+set b = $a$a$a$a
+setenv A0 $b
+setenv A1 $b
+setenv A2 $b
+setenv A3 $b
+setenv A4 $b
+setenv A5 $b
+setenv A6 $b
+setenv A7 $b
+setenv A8 $b
+echo reached

@@ -1,6 +1,10 @@
-static char sccsid[] = "@[$]sh.func.c\t2.3  08/10/83 17:30:52 - Zilog Inc";
+static char sccsid[] = "@[$]sh.func.c\t2.4  05/27/84 19:34:49 - Zilog Inc";
 /* Copyright (c) 1980 Regents of the University of California */
 #include "sh.h"
+
+/* the size of the environment for exec: a string, its 0 and its pointer each, the 0 of the pointers */
+#define ENVMAX	4000
+int	envsz = 2;
 
 /*
  * C shell
@@ -829,6 +833,7 @@ echo(sep, v)
 }
 
 #ifndef	V6
+int	doumask(), dounsetenv();	/* two names in front of dosetenv (the frames) */
 char	**environ;
 
 dosetenv(v)
@@ -848,12 +853,24 @@ setenv(name, value)
 	register char **ep = environ;
 	register char *cp, *dp;
 	char *blk[2], **oep = ep;
+	int n, len;
+
+	if (envsz == 2)
+		envsize();
 
 	for (; *ep; ep++) {
 		for (cp = name, dp = *ep; *cp && *cp == *dp; cp++, dp++)
 			continue;
 		if (*cp != 0 || *dp != '=')
 			continue;
+		len = strlen(dp + 1);
+		n = strlen(value) - len;
+		if (envsz + n > ENVMAX) {
+			setname("setenv");
+			bferr("Failed.  Would exceed string limit");
+			return;
+		}
+		envsz = envsz + n;
 		cp = strspl("=", value);
 		xfree(*ep);
 		*ep = strspl(name, cp);
@@ -861,6 +878,13 @@ setenv(name, value)
 		scan(ep, trim);
 		return;
 	}
+	len = strlen(value);
+	if (strlen(name) + envsz + len + 4 > ENVMAX) {
+		setname("setenv");
+		bferr("Failed.  Would exceed string limit");
+		return;
+	}
+	envsz += strlen(name) + 4;
 	blk[0] = strspl(name, "="); blk[1] = 0;
 	environ = blkspl(environ, blk);
 	xfree(oep);
@@ -889,6 +913,7 @@ unsetenv(name)
 			continue;
 		if (*cp != 0 || *dp != '=')
 			continue;
+		envsz -= strlen(*ep) + 3;
 		cp = *ep;
 		*ep = 0;
 		environ = blkspl(environ, ep+1);
@@ -897,6 +922,14 @@ unsetenv(name)
 		xfree((char *)oep);
 		return;
 	}
+}
+
+envsize()
+{
+	register char **ep;
+
+	for (ep = environ; *ep; ep++)
+		envsz += strlen(*ep) + 3;
 }
 
 doumask(v)
