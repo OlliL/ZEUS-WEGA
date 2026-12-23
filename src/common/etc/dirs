@@ -52,7 +52,7 @@
 775 usr/spool/queuer/requestdir
 775 usr/spool/queuer/statusdir
 777 usr/spool/uucp
-777 usr/spool/uucp/uucppublic
+@WEGA@777 usr/spool/uucppublic
 775 usr/src
 770 usr/sys
 770 usr/sys/conf

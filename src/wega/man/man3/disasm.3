@@ -30,8 +30,11 @@ Die Befehle
 und
 .BR scc (1)
 verarbeiten die Option
+.B -lz8000
+fuer den Zugriff zur richtigen Bibliothek
+(der bisherige Name
 .B -lu8000
-fuer den Zugriff zur richtigen Bibliothek.
+gilt weiter).
 .SH BESCHREIBUNG
 Diese Funktionen werden benutzt, um Binaerwoerter in die aequivalenten
 U8000-Assemblerbefehle zurueckzuuebersetzen.
@@ -191,6 +194,8 @@ Bei einem Fehler beginnen alle Felder, mit Ausnahme des Opcode-Feldes,
 mit einer Null.
 .SH DATEIEN
 /usr/lib/libz8000.a     /usr/lib/slibz8000.a
+.br
+/usr/lib/libu8000.a     /usr/lib/slibu8000.a
 .SH SIEHE AUCH
 adb(1).
 .SH DIAGNOSTIK

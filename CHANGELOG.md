@@ -27,7 +27,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **m4** defines `unix` (in WEGA `wega` too); **uimage** says "not unix compatible".
 - **fsdb**, **kdb**, **quot**, **timex**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000 (ZEUS only; in WEGA: WEGA, `/wega`, U8000 as before).
 - **bcheck** shows its copyright line.
-- **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: the uucp of System III with the changes of Zilog in place of the BSD one: a job number and a status for every request, the public directory is `/usr/spool/uucppublic`, options `-m` (mail), `-n` (tell the user there), `-r` (queue only); lines with 8 bits, 2400 and 19200 baud, a system called `passive` in L.sys.
+- **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: the uucp of System III with the changes of Zilog in place of the BSD one: a job number and a status for every request, the public directory is `/usr/spool/uucppublic` (in WEGA for `uusend` too; WEGA 3.1: `/usr/spool/uucp/uucppublic`), options `-m` (mail), `-n` (tell the user there), `-r` (queue only); lines with 8 bits, 2400 and 19200 baud, a system called `passive` in L.sys.
 - **uustat** (new): the state of the jobs and of the systems, `-k` takes a job back.
 - **uusub** (new, `/usr/lib/uucp`): the traffic with the systems of a subnetwork.
 - **uuto**, **uupick** (new): files for a user of another system, and fetching them; **uuclear**, **uustart** (new, `/usr/lib/uucp`).
@@ -96,7 +96,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **yacc**: a negative number of the tables in `y.tab.c` is written ` -40`, not `-  40` (the printf of the slibc of ZEUS 3.21; #609).
 - **libPW** `repl`: replaces only the character given; WEGA 3.1 passed the two characters without an end to `trnslat`, so others were replaced too (#560).
 - **libacu**, `/usr/acu/acutype`, `/usr/acu/acucap` (new): the ACUs of `dial`; a program that calls `dial` links with `-lacu`.
-- **libz8000**, `slibz8000.a`: the disassembler of WEGA 3.1's libu8000 under the name of ZEUS 3.21 (link with `-lz8000`), with the names of the ZEUS system calls.
+- **libz8000**, `slibz8000.a`: the disassembler of WEGA 3.1's libu8000 under the name of ZEUS 3.21 (link with `-lz8000`; in WEGA `-lu8000` goes on working, hard links), with the names of the ZEUS system calls.
 - **libdm**, `slibdm.a` (new): the library of the programs on a development module (dm(3)); as in ZEUS 3.21 a program that uses its input or output cannot be linked (#605). Also #606, #607, #608.
 - **libcurses**, `curses.h`: those of ZEUS 3.21, an older state (4.1cBSD) than WEGA 3.1's (4.2BSD): the flags `_ENDLINE` to `_FLUSH` have other values (programs must be compiled again); `printw` takes any number of arguments and no longer cuts them to a byte (#24, #25); `subwin` writes no messages (#26). Not better: `scanw` stores only one item (#602), `mvscanw` cannot be linked (#603), `delch` (#601).
 - **fsdb** (ZEUS only): a byte is read and written with its value; the original of ZEUS 3.21 wrote 0 (#610).

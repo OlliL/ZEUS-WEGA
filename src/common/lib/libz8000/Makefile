@@ -1,6 +1,7 @@
 # libz8000: /usr/lib/libz8000.a and /usr/lib/slibz8000.a (disasm(3): the Z8000 disassembler that adb and cas also carry,
 # nonsegmented and segmented) of ZEUS 3.21, Library.SC 05/20/84. No source is known: disasm.c is written from the member disasm.o.
-# By vw (ccvw, sccvw) without -O. In WEGA 3.1 it was libu8000 (01/83, ../../../../old/lib/oldlibu8000 for adb).
+# By vw (ccvw, sccvw) without -O. In WEGA 3.1 it was libu8000 (01/83, ../../../../old/lib/oldlibu8000 for adb);
+# WEGA has hard links of that name beside it (-lu8000).
 # compare/libz8000/SYSIII.md. Headers: arhdr.s, sarhdr.s, mkar.sh.
 #
 #   make        libz8000.a slibz8000.a
@@ -40,6 +41,7 @@ install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
 	cp build/$(BUILDDIR)nonseg/libz8000.a $(PREFIX)/usr/lib/libz8000.a
 	cp build/$(BUILDDIR)seg/slibz8000.a $(PREFIX)/usr/lib/slibz8000.a
+	if [ $(VARIANT) = wega ]; then cd $(PREFIX)/usr/lib ; rm -f libu8000.a slibu8000.a ; ln libz8000.a libu8000.a ; ln slibz8000.a slibu8000.a ; fi
 
 clean:
 	cd build/nonseg ; rm -f libz8000.a  arhdr.o $(OBJS) Library.SC

@@ -141,11 +141,13 @@ stdin: t.in
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; ln -s uucp/uucppublic "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
 step: uusend t.in ~local
 step: uusend -fother t.in ~local/x
 expect: output contains 'No such user as ~local/x'
 step: sh -c 'cat /tmp/t.in'
+
+# the public directory: that of WEGA 3.1 (the original), under the name of ZEUS 3.21 too (the build)
 
 == no-user
 # src main: no such user: the public directory, with the name of the source, or the end
@@ -153,7 +155,7 @@ step: sh -c 'cat /tmp/t.in'
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; ln -s uucp/uucppublic "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
 step: uusend t.in ~nouser
 expect: output contains 'No such user as ~nouser'
 step: uusend - ~nouser/x
@@ -166,7 +168,7 @@ step: sh -c 'ls /usr/spool/uucp/uucppublic'
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; ln -s uucp/uucppublic "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 777 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
 step: uusend t.in nodir/x
 step: uusend - nodir/y
 stdin: t.in
@@ -180,7 +182,7 @@ step: sh -c 'ls -lR /usr/spool/uucp/uucppublic | cut -c1-37'
 the file
 -- case
 machine: use pub
-host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; chmod 555 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"; ln -s uucp/uucppublic "$Z8K_OVERLAY/usr/spool/uucppublic"; chmod 555 "$Z8K_OVERLAY/usr/spool/uucp/uucppublic"
 step: uusend t.in nodir/x
 expect: exit 5
 step: uusend t.in /usr/spool/uucp/uucppublic/x

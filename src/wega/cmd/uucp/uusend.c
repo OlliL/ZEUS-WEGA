@@ -1,7 +1,7 @@
 /*
  * uusend: the uusend of 2.11BSD (RECOVER, no DEBUG, no RUUSEND) as WEGA changed it: -fname in the usage line,
  * a directory as source is refused ("no such file as"), uux without -gn -z, /usr/lib/uucp and
- * /usr/spool/uucp/uucppublic/, makedir without the mode (chmod in main). No sccs string.
+ * /usr/spool/uucp/uucppublic/ (WEGA 3.1; now /usr/spool/uucppublic/, as the uucp of ZEUS), makedir without the mode (chmod in main). No sccs string.
  */
 
 #include <stdio.h>
@@ -45,7 +45,7 @@ char	*sourcename;	/* argv[1] */
 char	*destname;	/* argv[2] */
 char	*UULIB = "/usr/lib/uucp";	  /* UUCP lib directory */
 
-char	*UUPUB = "/usr/spool/uucp/uucppublic/";  /* public UUCP directory */
+char	*UUPUB = "/usr/spool/uucppublic/";  /* public UUCP directory */
 char	*filename;	/* file name from end of destname */
 char	*getfname();	/* routine to get filename from destname */
 int	fflg;

@@ -92,4 +92,7 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
 - texts by system, help and word lists (more.help, spell words.wega/local.wega, news, units, tmac.an): stay by system (owner).
 - str: ZEUS's 1.5 for both, dtr stays gone (owner): WEGA 3.1 had neither a command dtr nor its directory.
 - local: ZEUS's 1.3 for both (owner); local CMD of WEGA 3.1 was in no manual, whether a PC1715 or A7100 answered it is not known.
-- libu8000: the hard links of the plan (178, 200) were forgotten: WEGA gets libu8000.a and slibu8000.a beside libz8000.a, slibz8000.a; disasm(3) and CHANGELOG follow (owner). To do.
+- libu8000: the hard links of the plan (178, 200) were forgotten: WEGA gets libu8000.a and slibu8000.a beside libz8000.a, slibz8000.a; disasm(3) and CHANGELOG follow (owner). Done.
+- uucp of ZEUS 3.21 for WEGA too (owner).
+- the public directory of uucp: /usr/spool/uucppublic on WEGA, made by the build (777), uusend follows, /usr/spool/uucp/uucppublic goes; the ZEUS build makes neither (owner). Done.
+- the German manual pages follow in 260, chapter "The German pages" (owner).

@@ -29,7 +29,7 @@
 #define LOGDIR		"/usr/spool/uucp"
 #define SQLOCK		"/usr/spool/uucp/LCK.SQ"
 #define SYSLOG		"/usr/spool/uucp/SYSLOG"
-#define PUBDIR		"/usr/spool/uucp/uucppublic"
+#define PUBDIR		"/usr/spool/uucppublic"
 
 #define SEQLOCK		"LCK.SEQL"
 #define CMDPRE		'C'

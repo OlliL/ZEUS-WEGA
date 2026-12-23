@@ -11,7 +11,7 @@ byte-identical with ZEUS's.
 
 ## Done when
 
-- Every page of `usr/man` exact against ZEUS 3.21; WEGA's pages as before (its own pages in `src/wega/man`).
+- Every page of `usr/man` exact against ZEUS 3.21; WEGA's own pages (`src/wega/man`) describe the programs WEGA has now.
 
 ## Read first
 
@@ -21,9 +21,38 @@ byte-identical with ZEUS's.
 
 1. [ ] Where the pages of both systems lie (`src/common/man` for a page both have the same, the others by system).
 2. [ ] The pages, by section.
+3. [ ] The German pages of WEGA follow the programs that are ZEUS's now: see "The German pages".
+
+## The German pages
+
+WEGA has pages of its own, in German (506; ZEUS 548). Since 2026-12-22 most programs of WEGA are those of ZEUS 3.21, so a German page may describe
+a program that is gone. Nothing is translated before the programs are done, so that each page is touched once (owner 2026-12-23).
+
+To do:
+- a German page whose program changed in function is brought up to date;
+- a page only ZEUS has, of a program WEGA has too, is translated; until then WEGA installs the English page of ZEUS;
+- this list is kept while the programs come in: every program that enters `CHANGELOG.md` is looked up here.
+
+Known (2026-12-23; the names from `CHANGELOG.md`, what the page really says is read only where noted):
+- **uucp**: `uucp.1`, `uux.1`, `uulog.1`, `uuname.1`, `uuclean.M`, `uucico.M` are of the BSD uucp that WEGA 3.1 had; no German page: `uustat.1`, `uuto.1`,
+  `uupick.1`, `uusub.M`. `uusend.1` stays, but the public directory is `/usr/spool/uucppublic`. `L-cmds`, `uuclear`, `uustart` have no page in either system.
+- **str.M**: ZEUS's str 1.5 asks for more (a copy by mail, business name, city), prints with nq. **local.1**: "Not login shell" is new.
+- **ctime(3)**: without TZ the zone comes from the kernel (WEGA 3.1: EST); ZEUS has `tzset.3`.
+- To be compared with the program, a German page exists: cc scc cas ld sld ranlib yacc, plzcg, adb, csh sh su code stty, mkfs mount(2) umount(2) setmnt
+  labelit fsck fsdb df quot, getty init datem, file at man whois rm ct cu cpio flow more timex, xq dqueuer nq lpr, putfile getfile remote,
+  admin get prs rmdel cdc, acctcom acctcms; `gets.1C` (in ZEUS `gets.1`).
+- Done: `m4.1` (unix and wega are predefined); `uimage.1` needs nothing for the texts of its messages (a guess, not read).
+- `disasm.3`: names both libz8000 and libu8000.
+- Only in ZEUS (72 pages). Of programs and calls WEGA can get: bcheck checkcw clear echo getNAME greek last learn leave mvt prom reserv time troff vtzset which
+  ~300 ~450, ustat(2), aculib dial dm sys tzset (3), acucap acutype checklist motd types zsc (5), the games (6), dmalias greek hier mv term termlist (7),
+  crash ff frec kdb killall lp model package text volcopy wbz makenewfs mkmt mktape reservrc (M). Of the hardware of the S8000: ct icp mt smd zd (4), icpcntrl
+  icpload (M). Which of them WEGA gets follows from the programs (240).
+- Only in WEGA (30 pages), they stay: INTRO.0 bcmp bd copydisk crypt dfilter dos fc format fsc fse getname gets.1C getud gld pburn plz plzcg plzsys putud
+  uimage uusend verify isrewcurr.3 fd.4 ud.4 qcv.5 dumpdir.M mlf.M uucico.M (uucico.M describes a program that is ZEUS's now).
 
 ## Decisions
 
 ## Log
 
 - 2026-12-22: planned.
+- 2026-12-23: the chapter on the German pages (owner).

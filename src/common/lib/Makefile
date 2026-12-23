@@ -74,7 +74,7 @@ install: objs
 	cd libscreen ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libcisam ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libacu ; $(MAKE) install PREFIX=$(PREFIX)
-	cd libz8000 ; $(MAKE) install PREFIX=$(PREFIX)
+	cd libz8000 ; $(MAKE) install PREFIX=$(PREFIX) VARIANT=$(VARIANT)
 	cd libdm ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libp ; $(MAKE) install PREFIX=$(PREFIX)
 

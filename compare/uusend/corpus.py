@@ -19,5 +19,10 @@ ROOT_WRITES = ['usr/spool/uucp/', 'tmp/']	# ~user, the public directory
 TESTS = os.path.join(HERE, 'tests.txt')
 
 
+def normalize(what, data):
+    """the public directory has the name of ZEUS's uucp in the build (owner, 2026-12-23)"""
+    return data.replace('/usr/spool/uucp/uucppublic', '/usr/spool/uucppublic') if isinstance(data, str) else data
+
+
 def generate(g):
     return casefile.generate(g, TESTS, 'uusend')

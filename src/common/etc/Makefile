@@ -27,8 +27,8 @@ install:
 # the directories of the WEGA root with their modes (the list dirs), the last step of make install (src/Makefile): the other Makefiles make the
 # directories their files need (../../mkdirs.sh, with the mode of the umask), the empty ones (usr/spool/queuer/requestdir, ...) only exist here
 dirs::
-	while read m d ; do case $$m in \#*) ;; *) sh ../../mkdirs.sh $(PREFIX)/$$d ;; esac ; done < dirs
-	while read m d ; do case $$m in \#*) ;; *) chmod $$m $(PREFIX)/$$d ;; esac ; done < dirs
+	sh sys.sh $(VARIANT) < dirs | while read m d ; do case $$m in \#*) ;; *) sh ../../mkdirs.sh $(PREFIX)/$$d ;; esac ; done
+	sh sys.sh $(VARIANT) < dirs | while read m d ; do case $$m in \#*) ;; *) chmod $$m $(PREFIX)/$$d ;; esac ; done
 
 clean:
 

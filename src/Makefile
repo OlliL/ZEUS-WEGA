@@ -76,7 +76,7 @@ install::
 	cd common/head ; $(MAKE) install PREFIX=$(PREFIX)
 	cd $(VARIANT)/head ; $(MAKE) install PREFIX=$(PREFIX)
 	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
-	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX)
+	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX) VARIANT=$(VARIANT)
 
 floppies:
 	sh mkdirs.sh $(PREFIX)$(FLOPPIES)
