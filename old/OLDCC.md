@@ -274,7 +274,7 @@ Which entries the original had is not in the bytes; a form that fits is recorded
 
 ### vz: the cparse of local (02/84)
 
-local 1.5 (02/28/84) is a binary of Zilog as it seems: its SCCS line has the path and the trailer overwritten as in the ZEUS
+local 1.5 (02/28/84; WEGA 3.1 only, its source in git before increment 230) is a binary of Zilog as it seems: its SCCS line has the path and the trailer overwritten as in the ZEUS
 binaries the WEGA developers patched. The whole chain of ZEUS 3.21 (`tmp/zeus321_root`: `/bin/cc`, `/lib/libc.a`) gives the
 binary; of the passes only the cparse makes a difference (the ZEUS cparse with the shipped cpp, codgen, popt gives the object of the ZEUS chain, measured).
 `ccvz` (`-DOLD_VZ` in `src/common/cmd/cc`, `build/nonsegvz`) runs the shipped passes with `/lib/vz/cparse`: the shipped cparse with

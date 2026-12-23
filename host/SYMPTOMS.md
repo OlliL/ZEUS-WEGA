@@ -697,10 +697,10 @@ Remedy:
      agetflag, agetnum, agetchar, agetstr; 126 forms by script).
   14. A search loop with two ends: `while (c1) { if (c2) {...; goto done;} step; } ...` puts the code behind the whole loop first, `for (;;) { if (!c1)
      { ...; break; } if (c2) { ...; break; } step; }` leaves both ends behind it (libacu getconfig; 72 forms).
-Examples (24, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
+Examples (23, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
   cparse optim, dd match, dqueuer main, dqueuer dispatch, gopt chkcalls, libacu getconfig, libacu agetchar, libacu
-  agetflag, libacu agetnum, libacu agetstr, local main, man manual, quot main, scparse optim, str chktype, upkeep
-  change, zmprint phelp
+  agetflag, libacu agetnum, libacu agetstr, man manual, quot main, scparse optim, str chktype, upkeep change, zmprint
+  phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
@@ -726,13 +726,13 @@ Remedy:
      two programs); the table of a switch follows the switch in the data.
   9. A dead `cp r2,#1; jr END` in front of the exit comes from `switch (mode) { case 0: ...; break; case 1: break; }`
      in place of `if (mode == 0) {...}`: the case 1 jump is turned into a plain jump, the compare stays (dqueuer summary).
-Examples (57, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputline, cas putins, cas
+Examples (56, generated): adb frsize, adb exform, adb doprnt, adb runpcs, cas igetaddr, cas iputline, cas putins, cas
   putrow, cas yylex, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas p2tag, cas genlop, cas seekout, cas
   igetexpr, cas sgetnode, chkin apply, chkout apply, clist main, cparse opact, cparse argregs, csh Dword, csh search,
   dqueuer summary, gopt main, gopt operand, gopt map, gopt propnd, gopt writeil, gopt mktree, gopt mkleaf, gopt wrtree,
   gopt treeeq, gopt setposition, gopt almap, gopt initopts, gopt setsym, gopt bitpos, gopt vnumber, gopt chkfamindvar,
-  local argcat, more xprintf, nm main, popt dest, ps main, scparse opact, scparse argregs, sld endload, sld ins_block,
-  spopt dest, spopt movedat, uusend main, uusend makedir, whois gmatch, zmprint main
+  more xprintf, nm main, popt dest, ps main, scparse opact, scparse argregs, sld endload, sld ins_block, spopt dest,
+  spopt movedat, uusend main, uusend makedir, whois gmatch, zmprint main
 
 ### S-IF-LAYOUT  the arms of an if/else stand in another order
 Keywords: if, else, then part, else part, arm, block order, else if, chain, return, nested, condition, negated, D15,
@@ -941,14 +941,14 @@ Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, ori
 Seen: the original does something wrong or useless; the right code would differ.
 Remedy: rebuild the bug and enter it in "Bugs and quirks of the originals" (`KNOWLEDGE.md`); fixed only when the owner
   says so.
-Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
+Examples (90, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
   main, cas yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen
   uerror2, codgen cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csplit compile, ctags pfnote, ctags
   yylex, cu main, datem main, datem date, daytime main, error unquote, ex dosub, expr rel, expr compile, file plzcom,
-  file english, getfile main, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees,
-  gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, libcurses wdelch, libdm _intty,
-  libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main,
-  plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen regargs,
-  scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp,
-  troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois
-  cpfile, whois modify, whois field, whois any, whois update, whois unlock
+  file english, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit,
+  gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, libcurses wdelch, libdm _intty, libdm symscan,
+  look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz doload, plz
+  mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen regargs, scparse putsym,
+  script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp, troff ptps,
+  troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois cpfile, whois
+  modify, whois field, whois any, whois update, whois unlock

@@ -36,16 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "getfile.c 1.7 of ZEUS 3.21 (tmp/zeus321_root/usr/src, Zilog 11/19/84) set back to 1.6: the version line; the scanf of the 1.6 quirk passes c, not &c (twice).",
-   "symptoms": [
-    "S-QUIRK"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "scanf gets the value of c, not its address (corrected by Zilog in 3.21)"
-    }
-   ]
+   "note": "1.7: the two scanf behind a refused file and at the end pass &c (1.6 of WEGA 3.1: c, issue #355)"
   },
   "time_out": {
    "file": "getfile.c",
@@ -79,7 +70,7 @@
    ]
   }
  },
- "note": "The source is getfile.c 1.7 of ZEUS (src/common/cmd/remote/getfile.c), set back to WEGA 1.6; byte-identical with ccvm. The corpus has only cases that end.",
+ "note": "getfile.c 1.7 of ZEUS 3.21 (its /usr/src/getfile.c, only the SCCS line is the one of the binary); ccvm, the libc of the system. The corpus has only cases that end.",
  "coverage": {
   "measured": "2026-12-21",
   "reached": 344,

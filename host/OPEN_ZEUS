@@ -14,15 +14,11 @@ bin/csh
 bin/ed
 bin/edit
 bin/ex
-bin/getfile
 bin/last
-bin/local
 bin/more
 bin/page
 bin/ps
 bin/pstat
-bin/putfile
-bin/remote
 bin/rsh
 bin/sh
 bin/tar

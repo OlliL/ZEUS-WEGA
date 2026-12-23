@@ -1,4 +1,4 @@
-static char Version[] = "@[$]getfile.c\t1.6  11/18/83 13:18:30 - Zilog Inc";
+static char Version[] = "@[$]getfile.c\t1.7  05/27/84 11:01:38 - Zilog Inc";
 /*
 	21sep82 (sws) retain executable mode for getfile
 	21sep82 (sws) local sys files unable to be opened are unsuccessful xfers
@@ -152,7 +152,7 @@ char **argv;
 	    look_for_etx();		/* flush chars coming from local sys */
 	    printf("%c", CAN);		/* send cancel */
             printf ("\n\nunable to open file on remote system\r\n");
-	    scanf("%c", c);		/* wait for CAN from local sys */
+	    scanf("%c", &c);		/* wait for CAN from local sys */
 	  }
 
           else				/* file was opened with no error */
@@ -240,7 +240,7 @@ char **argv;
             break;
           }
         }
-        scanf ("%c", c);		/* wait for local sys to finish up */
+        scanf ("%c", &c);		/* wait for local sys to finish up */
       }
       flags &= ~BINARY;			/* default to ascii type next file */
     }

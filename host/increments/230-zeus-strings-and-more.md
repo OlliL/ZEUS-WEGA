@@ -50,4 +50,6 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   gets (an empty line returns NULL): `old/lib/oldlibc84`, libc-v22.a. The commands of 01/83 keep the comobj of then:
   `old/lib/oldcomobj`, comobj-v1.a (rdmod.c). Issues #619 to #622 new, #446 closed, #449 commented.
   Then flow (ccvm) and cu (ccvz: cu.c 3.8 of 06/08/84). Issue #398 commented (fixed in part).
-  Not yet: the programs of several files.
+  Then remote, getfile, putfile, local: the sources of ZEUS's own /usr/src. local 1.5 of WEGA 3.1 (ccvz, libc-v14.a) is replaced by 1.3;
+  libc-v14.a has no user any more (270: may go). Issues #3, #355 closed.
+  Not yet: the other programs of several files.

@@ -1,4 +1,4 @@
-static char Version[] = "@[$]remote.c\t2.8  11/18/83 14:18:50 - Zilog Inc";
+static char Version[] = "@[$]remote.c\t2.10  05/31/84 16:20:55 - Zilog Inc";
 /*
  *	remote
  *
@@ -148,7 +148,7 @@ struct termio *targp, *savterm;
   targp->c_cflag |= (CS8 | CSTOPB | CLOCAL);
   targp->c_lflag &= ~(ISIG | ICANON | ECHO | ECHOE | ECHOK | ECHONL);
   targp->c_cc[VMIN] = 1;
-  targp->c_cc[VTIME] = 10;
+  targp->c_cc[VTIME] = 0;
   ioctl (term, TCSETA, targp);
 }
 

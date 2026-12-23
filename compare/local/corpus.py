@@ -1,8 +1,7 @@
-"""Corpus of local (host/recon/corpusrun.py): the original /bin/local against the build (src/common/cmd/remote/local.c: local.c of
-ZEUS rewritten to the WEGA version 1.5 of 02/28/84, the shipped cc and libc), on the cases of compare/local/tests.txt
-(host/recon/casefile.py). The local system (the partner) answers on the standard input: the quit request, the logout
-request (-l), a command (the X request: the arguments joined, + and % change the case) with ACK, ENQ and an exit status,
-NAKs up to the retries."""
+"""Corpus of local (host/recon/corpusrun.py): the original /bin/local of ZEUS 3.21 (local.c 1.3) against the build
+(src/common/cmd/remote/local.c), on the cases of compare/local/tests.txt (host/recon/casefile.py). The local system (the partner)
+answers on the standard input: the quit request, the logout request (-l). The version 1.5 of WEGA 3.1 with the X request
+(a command for the local system) is gone with increment 230: no remote of ZEUS or WEGA answers it."""
 import os
 import sys
 
@@ -14,7 +13,8 @@ NAME = 'local'
 ORIG = 'bin/local'
 PROG = 'local'
 CANDIDATES = {'wega': 'src/common/cmd/remote/local'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 TIMEOUT = 30
 
 

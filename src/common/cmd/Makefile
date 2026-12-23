@@ -80,7 +80,7 @@ shipped:
 		backend) X="LIBC_V17=/lib/libc.a" ;; \
 		lex) X="LIBC=/lib/libc.a LIBY=/lib/liby.a" ;; \
 		awk) X="LIBC=/lib/libc.a LIBM=/lib/libm.a" ;; \
-		remote) X="LIBC_V14= LIBC=/lib/libc.a" ;; \
+		remote) X="LIBC=/lib/libc.a" ;; \
 		plz|plz/uimage|plz/sys) X="LIBC=/lib/libc.a" ;; \
 		plz/asm) X="LIBC=/lib/libc.a BSS=0x6f00" ;; \
 		plz/cg) X="LIBC=/lib/libc.a" ;; \

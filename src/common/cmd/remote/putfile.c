@@ -1,5 +1,6 @@
-static char Version[] = "@[$]putfile.c\t1.5  11/18/83 14:13:24 - Zilog Inc";
+static char Version[] = "@[$]putfile.c\t1.8  05/27/84 11:01:48 - Zilog Inc";
 /*
+        15dec83 (sws) check for directory file before transfer
 	18sep82 (sws) files that cannot be opened are counted as unsuccessful
 	27aug81 (sws) check for zero-length file before transfer
 	06aug81 (sws) added "timeout" logic for transfers
@@ -96,6 +97,13 @@ char **argv;
       else
       {
       fstat (fd, &stbuf);
+      if (stbuf.st_mode & S_IFDIR)      /* is the directory file ? */
+      { 
+         printf ("\n%s\n\nunable to transfer directory file from remote system\r\n", *argv);
+	 unsuccess++;
+      }
+      else
+      {
 	if(stbuf.st_mode & S_IEXEC)     /* is the file executable?    */
           flags |= EXEC;		/* if yes, set executable bit */
 
@@ -192,6 +200,7 @@ char **argv;
           scanf ("%c", &acknak);	/* wait for local sys to finish up */
           flags &= ~(BINARY | EXEC);	/* default to ascii type next file */
 	}
+      }
       }
     }
   }

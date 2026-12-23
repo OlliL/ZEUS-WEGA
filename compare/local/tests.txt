@@ -1,56 +1,67 @@
 # The cases of the corpus of local (compare/local/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/remote/local.c.
-# The partner answers on the standard input: \005 ENQ (two bytes of the exit status follow), \006 ACK, \025 NAK.
+# local (1.3) wants the login shell: the name of /etc/utmp for the terminal has to be the one of the user id. The partner answers one
+# character. The terminal is the error output (getlogin looks at 0, 1, 2).
+
+== machine user default
+-- case
+machine: console tty
+machine: user 50 7
 
 == quit
-y
+yz
 -- case
+host: L=$Z8K_OVERLAY/etc; mkdir -p $L; printf 'root::0:0::/:/bin/sh\nhans::50:7::/:/bin/sh\n' > $L/passwd; printf 'console\000hans\000\000\000\000\000\000\000\000' > $L/utmp
 step: local
 stdin: t.in
+expect: output contains 'Q'
+expect: exit 0
 
 == logout
+# src: -l: the request K, the answer comes back
 A
 -- case
+host: L=$Z8K_OVERLAY/etc; mkdir -p $L; printf 'root::0:0::/:/bin/sh\nhans::50:7::/:/bin/sh\n' > $L/passwd; printf 'console\000hans\000\000\000\000\000\000\000\000' > $L/utmp
 step: local -l
 stdin: t.in
+expect: output contains 'KA'
 
-== not-logout
+== logout-joined
+# src: only the first two characters count
 A\006
 -- case
-step: local -lx
+host: L=$Z8K_OVERLAY/etc; mkdir -p $L; printf 'root::0:0::/:/bin/sh\nhans::50:7::/:/bin/sh\n' > $L/passwd; printf 'console\000hans\000\000\000\000\000\000\000\000' > $L/utmp
+step: local -lx more
 stdin: t.in
 
-== command-ack
+== other-argument
 S\006
 -- case
-step: local ls -l /tmp
+host: L=$Z8K_OVERLAY/etc; mkdir -p $L; printf 'root::0:0::/:/bin/sh\nhans::50:7::/:/bin/sh\n' > $L/passwd; printf 'console\000hans\000\000\000\000\000\000\000\000' > $L/utmp
+step: local ls -l
 stdin: t.in
 
-== command-status
-S\005\001\002
+== on-terminal
+# src: raw mode without echo while the answer is awaited, the old mode after it
 -- case
-step: local cat x
-stdin: t.in
+host: L=$Z8K_OVERLAY/etc; mkdir -p $L; printf 'root::0:0::/:/bin/sh\nhans::50:7::/:/bin/sh\n' > $L/passwd; printf 'console\000hans\000\000\000\000\000\000\000\000' > $L/utmp
+step: local
+operator: at 'Q' type 'y'
+expect: output contains 'Q'
+step: stty
 
-== command-naks
-S\025\025\025\025\025\025\025\025\025\025\025\025
+== no-login-shell
+# src: another name in /etc/utmp (after su)
+x
 -- case
-step: local date
+host: L=$Z8K_OVERLAY/etc; mkdir -p $L; printf 'root::0:0::/:/bin/sh\nhans::50:7::/:/bin/sh\n' > $L/passwd; printf 'console\000root\000\000\000\000\000\000\000\000' > $L/utmp
+step: local
 stdin: t.in
+expect: output contains 'Not login shell'
+expect: exit 0
 
-== command-case
-S\006
+== end-of-input
+-- t.in
 -- case
-step: local +ls %ABC def %Ghi
-stdin: t.in
-
-== command-case2
-S\006
--- case
-step: local ls %ABC def
-stdin: t.in
-
-== command-eof
-S
--- case
-step: local who
+host: L=$Z8K_OVERLAY/etc; mkdir -p $L; printf 'root::0:0::/:/bin/sh\nhans::50:7::/:/bin/sh\n' > $L/passwd; printf 'console\000hans\000\000\000\000\000\000\000\000' > $L/utmp
+step: local -l
 stdin: t.in

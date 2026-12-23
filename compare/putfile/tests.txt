@@ -41,3 +41,14 @@ abc
 -- case
 step: putfile t.in t.in
 stdin: in
+
+== directory
+# src (1.8): a directory is refused and counted
+-- in
+\006\006\006\006\006\006
+-- case
+host: mkdir d
+step: putfile d
+stdin: in
+expect: output contains 'unable to transfer directory file from remote system'
+expect: output contains '1 unsuccessful'

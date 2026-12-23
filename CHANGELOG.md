@@ -47,6 +47,9 @@ One entry per release, seen from the release before it. Each program in short fo
 - **ct**: the option `-V` for a Vadic dialer; the line is set with termio.
 - **cpio**: the option `-h` swaps the bytes of the binary headers (an archive of a machine with the other byte order).
 - **flow**: the option `-I` for cpp (at most eight), in front or between the files.
+- **putfile**: a directory is refused with a message.
+- **local**: only from the login shell ("Not login shell"); the commands for the local system (`local CMD`) of WEGA 3.1 are gone, no remote answered them.
+- **remote**: a read of the line does not end after a second without a character (VTIME 0; WEGA 3.1: 10).
 - **cu**: `V` is allowed in a number (`ATDV...`), a number ends with a carriage return (WEGA 3.1: `<`).
 - **admin**: a name given twice with `-a` is entered once, one already in the list is not entered again.
 
@@ -56,6 +59,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change a delta of another user; WEGA 3.1 asked for the owner of both.
 - **admin**, **get**, **prs**, **rmchg**: the messages for included and excluded deltas come again (#449; not yet in comb, delta, unget).
 - **rm** `-i` without a file: the question for a directory names it (#65, #223).
+- **getfile**: after a refused file and at the end of a file the answer of the local system is read into the variable, not to an address made of its value (#355).
 - **cu**: the number of characters after `~%put` and a diversion is right (#398, not yet the one of an interrupted `~%put`).
 - **fsck**: the counts of free blocks and free i-nodes in the super block are checked and set right (#285); a mounted file system is found with `ustat` (#284).
 - **init**: a terminal type of up to eight characters fits into TERM of the environment.
