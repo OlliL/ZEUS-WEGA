@@ -38,6 +38,8 @@ it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findi
   passes; `host/VERSIONS.md` (`host/tools/versions.py`) shows the state of all.
 - What a program of ZEUS changes against WEGA 3.1 in content and function goes into `CHANGELOG.md` (one short line per program,
   "New Features" or "Fixed Bugs" with the issue, which is closed with it).
+  It stands under the system it concerns (common, wega, zeus), there under cmd, lib, uts or etc, new features and fixed bugs apart, in the order
+  of the alphabet; an issue is written `#N`, `host/tools/changelog_links.py` then makes the links (GitHub links no bare number in a file).
 - The tools take the root of WEGA by default (`WEGA_ROOT`, `WEGA`); for ZEUS they get `WEGA=$ZEUS_ROOT` (setup.py, libc.py,
   datemap.py take the root as their argument or from WEGA) until they know the system themselves.
 
