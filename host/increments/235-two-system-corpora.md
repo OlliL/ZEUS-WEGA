@@ -51,3 +51,9 @@ Status: active (owner 2026-12-23), before the next programs of 230.
 - To do together after the full run (each makes the store of the corpora cold): z8k-emu: the system calls 64 and 67 (as the kernel, `sys4.c`);
   `wegafs.py` `free_data`: the blocks of the second level of a double indirect block are not freed when a file of more than 138 blocks is replaced
   (fsck: "1 BLK(S) MISSING", 2026-12-23).
+- The result of the candidate of ZEUS taken over for WEGA (owner 2026-12-23), case by case and without a list by hand: when every path the case looked up
+  below its root (Z8K_ROOTLOG, the missing ones too) is the same in both trees (`deps_ok`: contents, mode, names of a directory, or missing in both), the
+  output is compared with the original of WEGA without a run. Not for cases with a machine: (terminal, processes: the kernels differ); `checkall-nocache` takes nothing over.
+  What a case writes itself does not count: /tmp and /dev are left out, any other file it makes lies in its layer or directory, and the state of the *trees* is compared,
+  where it is missing on both sides. A path with a process number must be missing in both, too. Measured with `cc -o a a.c`: the passes, crt0.o equal; libc.a differs
+  (tzset under `#ifdef WEGA`), so a link runs on both, a compile (-c, -S) need not. Together with the two items above.
