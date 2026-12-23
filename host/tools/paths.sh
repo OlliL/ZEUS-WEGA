@@ -17,7 +17,7 @@
 #   RECON_TMP    scratch of the recon tools
 #   MATRIX_LOG   the build log of the matrix (host/recon/oldcc.sh matrix log)
 #   SYS3SRC, SYS3LIBC   usr/src/cmd and usr/src/lib/libc of the System III tree
-#   UNIX_ARCHIVE the unix-history-archive (all UNIX releases; library sources where System III has none)
+#   UNIX_ARCHIVE the unix-history-archive (all UNIX releases; sources System III and Plexus do not have)
 #   MAME_ROMS8   the ROMs of the P8000 for MAME
 #   MAME_BIN     the MAME with the P8000 machines; CHDMAN its chdman (default: the one beside MAME_BIN, else the PATH's)
 #   DSKCONV      dskconv of libdsk >= 1.5.22 (.cqm, .td0)

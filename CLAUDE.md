@@ -27,7 +27,7 @@ active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) w
   trace; when it is solved, add the remedy, its limits and new keywords to the entry of its symptom (or open a new entry).
 - Byte identity with the original has priority over fixing a bug found in the original: rebuild the bug first, record it as an issue, and fix it only when the owner says so.
 - SYSIII sources (tmp/sys3) can and should be the base for reconstructing the WEGA sources. They are allowed to be copied from. The Plexus sources (tmp/plexus) are the second base, above all for what is specific to the Z8000; they may be copied from too (owner 2026-11-22).
-  For a library without a System III source, the unix-history-archive (see Local directories) may be copied from too (owner 2026-11-18).
+  The unix-history-archive (see Local directories) may be copied from too, for libraries and commands alike (owner 2026-12-23).
 - V7 layout in `src/common/cmd`, except `src/common/cmd/cc`: a tree of the driver, the passes and the units they share (`mip/`, `z8000/`), see its README.md. Makefiles must also work with WEGA's native `make`:
   use `=` not `?=`, `cd dir ; $(MAKE)`.
 
@@ -59,7 +59,7 @@ No script spells a path of a machine or a user; a new script sources `paths.sh`.
 | `tmp/plexus`                | Plexus sources                                       | second base after SYS III; may be copied from       |
 | `tmp/sys3`                  | SYS III sources                                      | use as a starting point for source reconstruction   |
 | `tmp/wega31_disks`          | WEGA 3.1 floppy images and raw conversions           | extract originals                                   |
-| `~/git/unix-history-archive` ($UNIX_ARCHIVE) | all UNIX releases (V7, BSD, ...)                          | library sources where System III has none           |
+| `~/git/unix-history-archive` ($UNIX_ARCHIVE) | all UNIX releases (V7, BSD, ...)                          | third base: sources (libraries, commands) System III and Plexus do not have; may be copied from |
 | `/mnt/share/git/mame/`                           | MAME fork with P8000 machines (`p8000`, `p8000_16`)  | real-system tests, boot WEGA                        |
 | `tmp/tmp`                   | temp directory                                       | intermediate files, build logs                      |
 

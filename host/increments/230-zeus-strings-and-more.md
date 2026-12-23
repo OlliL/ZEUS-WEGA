@@ -64,7 +64,7 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   three times (07/83 ccv1, 05/26/84 and 05/31/84 ccvm: `src/common/cmd/uucp/stands`); WEGA's uusend, uusetty, L-cmds, SQFILE went to
   `src/wega/cmd/uucp`. The corpora of uucp, uux and uulog ran the original for the steps through `sh -c` until now (INSTALLED).
   ed is put aside, a question for the owner: ZEUS's (11/15/84) is the ed of System V (`@(#)ed.nocrypt.c 1.1`: -p, tab stops of fspec); the nearest
-  source is ed.c of Ultrix 3.1 in the unix-history-archive, which so far may be copied from for libraries only.
+  source is ed.c of Ultrix 3.1 in the unix-history-archive (since 2026-12-23 it may be copied from for commands too, owner).
   Not yet: the other programs of several files.
 
 Zone without TZ (owner, 2026-12-23): WEGA has ZEUS's tzset too, `#ifdef ZEUS` in ctime.c only keeps the two faults of the original (#586, #632);
