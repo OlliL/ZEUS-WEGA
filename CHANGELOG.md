@@ -57,7 +57,7 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **lint**: its own name of the standard library is `unix` (WEGA 3.1: `wega`).
 - **local**: only from the login shell ("Not login shell"); the commands for the local system (`local CMD`, in no manual) of WEGA 3.1 are gone; the `remote` of WEGA did not know them.
 - **lp_nf**, **text_nf**: the file goes to the printer byte by byte (they dropped spaces at the end of a line and wrote overstrikes on a line of their own); they count no pages.
-- **m4** defines `unix`.
+- **m4**: the name `unix` is defined, so that a file can test for it with `ifdef` (ZEUS and WEGA; on WEGA in addition to `wega`, which WEGA 3.1 had).
 - **man**: without `/usr/man` the first directory of `/usr/lib/man.paths` that exists is taken.
 - **mkfs**: the interleave without an argument is 9 (WEGA 3.1: 1).
 - **mm**, **mmt**, `/usr/lib/macros/vmca`: the packages of System V (mmn 10.131, mmt 15.130, vmca 1.9), without comments and spare blanks; the strings `*-` and `An` are gone, `Tm` (trademark) is new in vmca; Bell Laboratories is the company name again unless `.AF` sets it.
@@ -132,7 +132,8 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 - **libc** `crypt`: makes the key schedule itself; `setkey` is gone, `encrypt` only encrypts (one argument).
 - **libc** `dial`, `undial` (new): a line to a remote through L-devices, the ACU described by the acucap data base (libacu).
 - **libc** `sys_errlist`: three messages more: "Deadlock imminent", "No such segment", "Profiling failed".
-- **libc** `syscon` (new): the system call 67 of ZEUS 3.21. `mpx`, and `chkseg` of slibc.a, are gone.
+- **libc** `syscon` (new): calls the system call 67 of the kernel of ZEUS 3.21 (on WEGA it fails, see wega/lib).
+- **libc** `mpx`, and `chkseg` of slibc.a, are gone.
 - **libc** `tzset`: without TZ the zone, its names and the daylight flag come from `ftime` (the kernel); WEGA 3.1 took EST, EDT and 5 hours.
 - **libc**, **include** `stdio.h`: stdio takes 40 open files (`_NFILE`); WEGA 3.1 took 20.
 - **libcurses**, `curses.h`: those of ZEUS 3.21, an older state (4.1cBSD) than WEGA 3.1's (4.2BSD): the flags `_ENDLINE` to `_FLUSH` have other values (programs must be compiled again). Not better: `scanw` stores only one item ([#602]), `mvscanw` cannot be linked ([#603]), `delch` ([#601]).
@@ -157,40 +158,47 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 
 #### wega/cmd
 
-##### New Features
-
-- **m4** defines `wega` too, as before.
-
 ##### Fixed Bugs
 
-- **getty**, **UGETTY**, a fault only of builds after WEGA 3.1: they ended when the login name was not typed at once, as the kernel of WEGA returns from a read with VMIN 0 ([#615]; ZEUS as the original).
+- **getty**, **UGETTY**: a login name typed slowly is accepted. This went wrong only in builds between WEGA 3.1 and this release: getty ended at once when no
+  key was waiting ([#615]).
 
 #### wega/lib
 
 ##### New Features
 
-- **libc** `syscon`, `ulimit`: the kernel of WEGA does not have their system calls (67, 64).
-- **libc** `tzset`: a zone outside the table of the names is safe ([#586]) and 10 hours and more do not overflow ([#632]).
-- **libz8000**: `-lu8000` goes on working (libu8000.a, slibu8000.a are hard links).
+- **libz8000**: also installed under the name of WEGA 3.1, libu8000: programs linked with `-lu8000` need no change.
+
+##### Fixed Bugs
+
+- **libc** `tzset` without TZ, two faults of the original of ZEUS 3.21 that WEGA does not take over: a time zone east of Greenwich or outside the table of the
+  names read beside the table ([#586]); with a zone more than 9 hours west of Greenwich the local time was wrong by 65536 seconds ([#632]).
+
+##### Known Limitations
+
+- **libc** `ulimit`, `syscon`: can be called, but always fail on WEGA: they return -1 with `errno` EINVAL. The libraries are those of ZEUS and use its system
+  calls 64 and 67; the kernel of WEGA has nothing behind these numbers ([#637]). WEGA 3.1: `ulimit` did not work either, `syscon` did not exist.
 
 #### wega/uts
 
 ##### New Features
 
-- **kernel**: `DSTFLAG` is 1: summer time also without TZ, as with TZ=MEZ-1MES.
+- **kernel**: tells the programs that the zone has summer time (`DSTFLAG` 1), so the time is right in summer also when TZ is not set; WEGA 3.1 needed TZ=MEZ-1MES for it.
 
 ### zeus: ZEUS only
+
+Where the ZEUS build differs; in the WEGA build these stay as in WEGA 3.1.
 
 #### zeus/cmd
 
 ##### New Features
 
 - **adb**: the version line and the name of the kernel are those of the system (S8000, `/zeus`).
-- **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000 (in WEGA: WEGA, `/wega`, U8000 as before).
-- **more**: the help is in English (WEGA as before).
-- **spell**: the American word lists (WEGA as before).
-- **su**: without a name the user is zeus (in WEGA: wega as before).
-- **units**: the disk zd (WEGA as before).
+- **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000.
+- **more**: the help is in English.
+- **spell**: the American word lists.
+- **su**: without a name the user is zeus.
+- **units**: the disk zd.
 
 ##### Fixed Bugs
 
@@ -200,7 +208,7 @@ The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS line
 
 ##### New Features
 
-- The time zone PST8PDT, `tty3` in `/etc/inittab`, the user zeus, the times of `crontab`, the holidays of 1984, the devices of `L-devices`, the news item `zeus` (WEGA as before).
+- The time zone PST8PDT, `tty3` in `/etc/inittab`, the user zeus, the times of `crontab`, the holidays of 1984, the devices of `L-devices`, the news item `zeus`.
 
 ## WEGA 3.1 (2026-12-22)
 
@@ -255,3 +263,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#632]: https://github.com/OlliL/ZEUS-WEGA/issues/632
 [#633]: https://github.com/OlliL/ZEUS-WEGA/issues/633
 [#636]: https://github.com/OlliL/ZEUS-WEGA/issues/636
+[#637]: https://github.com/OlliL/ZEUS-WEGA/issues/637

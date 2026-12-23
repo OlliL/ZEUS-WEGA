@@ -40,6 +40,8 @@ it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findi
   "New Features" or "Fixed Bugs" with the issue, which is closed with it).
   It stands under the system it concerns (common, wega, zeus), there under cmd, lib, uts or etc, new features and fixed bugs apart, in the order
   of the alphabet; an issue is written `#N`, `host/tools/changelog_links.py` then makes the links (GitHub links no bare number in a file).
+  An entry is written for a user of the system who does not know the source: what he can do now, what goes wrong no more, or what does not work
+  (under Known Limitations, with what happens when he tries it). Under New Features stands only what is new; nothing that is "as before".
 - The tools take the root of WEGA by default (`WEGA_ROOT`, `WEGA`); for ZEUS they get `WEGA=$ZEUS_ROOT` (setup.py, libc.py,
   datemap.py take the root as their argument or from WEGA) until they know the system themselves.
 
