@@ -48,6 +48,8 @@ matrix)
 		exec python3 $REPO/host/recon/matrixrun.py check
 		;;
 	*)
+		# the old compilers of the build that is measured (beside its install tree), not those of tmp/oldroot
+		unset OLDROOT
 		exec python3 $REPO/host/recon/matrixrun.py run --log $MATRIX_LOG "$@"
 		;;
 	esac

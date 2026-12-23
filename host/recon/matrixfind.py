@@ -385,7 +385,7 @@ def find():
 # ---------------------------------------------------------------- the programs and modules of each version
 
 sys.path.insert(0, os.path.join(REPO, 'host', 'tools'))
-LINKERS = {'ld', 'sld', 'gld', 'sldo'}
+LINKERS = {'ld', 'sld', 'gld', 'sldo', 'ldvw', 'sldvw'}
 
 
 def stored(store, h):

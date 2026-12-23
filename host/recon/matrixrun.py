@@ -176,7 +176,7 @@ def units(b, install):
             # a call that takes objects in: a link, ar, a script that makes an archive of its object arguments (mklib.sh:
             # it copies each member under another name first, so the member's own call is known by the script's
             # arguments only)
-            takes = r['tool'] in ('ld', 'sld', 'gld', 'sldo', 'ar') or j in b.links or \
+            takes = r['tool'] in ms.LINKERS or r['tool'] == 'ar' or j in b.links or \
                 (r['tool'] == 'sh' and r['out'] and any(x.endswith('.o') for x in r['in']))   # mklib.sh, mkar.sh (LIB1)
             if q.endswith('.o') and takes:
                 v = version_of(b, *src)
@@ -209,7 +209,7 @@ def units(b, install):
             # patched after the build (local, getud: the scratch name of the original): the one call of a compiler or
             # linker that wrote a file of its name (matrixfind.py: "by name")
             c = {(r['i'], x) for r in b.recs for x in r['out'] if os.path.basename(x) == f and
-                 (ms.COMPILERS.match(r['tool']) or r['tool'] in ('cc', 'scc', 'ld', 'sld', 'gld', 'sldo'))}
+                 (ms.COMPILERS.match(r['tool']) or r['tool'] in ('cc', 'scc') or r['tool'] in ms.LINKERS)}
             if len(c) == 1:
                 walk(*c.pop())
     return out
@@ -220,7 +220,7 @@ def version_of(b, j, p, depth=0):
     r = b.recs[j]
     if j in b.mods:
         return r['tool']
-    if depth > 6 or not (r['tool'] in ('cas', 'as', 'sh') or (ms.COMPILERS.match(r['tool']) and '-c' in r['args'])):
+    if depth > 6 or not (r['tool'] in ('cas', 'casvw', 'as', 'sh') or (ms.COMPILERS.match(r['tool']) and '-c' in r['args'])):
         return None
     for q, hi in r['in'].items():
         src = b.source(q, hi, j)

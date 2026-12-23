@@ -352,11 +352,13 @@ WEGA_ROOT = paths.WEGA_ROOT
 GUEST = {'yacc': '/usr/bin/yacc', 'strip': '/usr/bin/strip'}
 
 
-LINKS = {'ld', 'sld', 'gld', 'sldo', 'ar', 'strip', 'sh', 'cas', 'as'}
+VW = {'casvw', 'ldvw', 'sldvw'}	# the cas, ld, sld of WEGA 3.1 in OLDROOT (increment 205)
+LINKERS = {'ld', 'sld', 'gld', 'sldo', 'ldvw', 'sldvw'}
+LINKS = LINKERS | {'ar', 'strip', 'sh', 'cas', 'casvw', 'as'}
 
 
 def tool_root(tool, oldroot):
-    return oldroot if COMPILERS.match(tool) or tool == 'sldo' else WEGA_ROOT
+    return oldroot if COMPILERS.match(tool) or tool == 'sldo' or tool in VW else WEGA_ROOT
 
 
 def wbin(store, oldroot, made={}):

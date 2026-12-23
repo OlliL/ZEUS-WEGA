@@ -58,7 +58,7 @@ def outputs(name, args, cwd):
     if name == 'yacc':
         return [os.path.join(cwd, 'y.tab.c'), os.path.join(cwd, 'y.tab.h')]
     srcs = [a for a in args if not a.startswith('-') and os.path.splitext(a)[1] in ('.c', '.s', '.y')]
-    if name in ('cas', 'as'):
+    if name in ('cas', 'casvw', 'as'):
         return [os.path.join(cwd, os.path.splitext(os.path.basename(a))[0] + '.o') for a in srcs]
     if '-c' in args or '-S' in args:
         ext = '.s' if '-S' in args else '.o'
