@@ -15,8 +15,6 @@ SRCTOP = ../../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-# the system (-DWEGA, -DZEUS; ../Makefile) for a source that differs by it: its object depends on vdef (vdef.sh)
-VDEF = -DWEGA
 SHELL = /bin/sh
 
 CC = ccv0z
@@ -35,8 +33,8 @@ all: uimage
 uimage: crt0-uimage.o ztoc.1.o $(LIBC)
 	$(LD) -X -e start -o $@ crt0-uimage.o ztoc.1.o $(LIBC)
 
-ztoc.1.o: ztoc.1.c vdef
-	$(CC) $(CFLAGS) $(VDEF) -c $(INC) ztoc.1.c
+ztoc.1.o: ztoc.1.c
+	$(CC) $(CFLAGS) -c $(INC) ztoc.1.c
 
 crt0-uimage.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh uimage > $@
@@ -55,8 +53,3 @@ clean:
 	rm -f uimage ztoc.1.o crt0-uimage.s crt0-uimage.o
 
 .PHONY: all install clean
-
-vdef: FORCE
-	sh ../../../../vdef.sh '$(VDEF)'
-
-FORCE:

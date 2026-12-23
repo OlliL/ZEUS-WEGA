@@ -22,6 +22,7 @@ NATIVE_NA = ['no-temp']		# the guest /tmp without space (machine: space): the ho
 def normalize(what, data):
     """the host candidate is called by its path (the usage and the messages name argv[0])"""
     if isinstance(data, str):
+        data = data.replace('not wega compatible', 'not unix compatible')	# the texts of ZEUS in both systems (owner, 2026-12-23)
         data = re.sub(r'/\S*\.prog/uimage', 'uimage', data)
     return data
 

@@ -137,9 +137,8 @@ char **argv;
 	install("UNIX", eoa);
 #endif
 #ifndef M4
-#ifdef ZEUS
 	install("unix", eoa);
-#else
+#ifdef WEGA
 	install("wega", eoa);
 #endif
 #endif

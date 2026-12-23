@@ -75,3 +75,11 @@ Review of the `#ifdef ZEUS`/`WEGA` with the owner (from 2026-12-23): one after t
 Order: 1 NSIG (adb, ps, pstat); 2 plzcg; 3 uimage; 4 m4; 5 LOAD; 6 adb version; 7 kernel name; 8 user name (su, init); 9 system name in texts
 (fsck, fsdb, str, spooler); 10 fse. Decisions:
 - 1 NSIG: the include of <sys/signal.h> stands for both systems, the three #ifdef go; param.h of WEGA stays (owner; the double definition is silent, measured).
+- 2 plzcg and 5 LOAD: the #ifdef stay, WEGA says U8000 (owner; ZEUS's Z8000 stands in plzcg2d, plzcg3d and LOAD).
+- 3 uimage: ZEUS's texts (unix compatible) for both, the #ifdef goes; the host port and the corpus follow (owner).
+- 4 m4: unix for both; WEGA defines wega too, under an #ifdef of its own (owner). The man page of WEGA should name both; a case for each in the corpus.
+- 6 adb version: the #ifdef stays, S8000/P8000 is the machine (owner).
+- 7 kernel name (adb, kdb, ps, pstat, quot, timex): the #ifdef stay, the file is /zeus or /wega (owner). killall (not yet rebuilt for ZEUS) has the name too.
+- 8 user name (su, init): the #ifdef stay, the user 0 is zeus or wega in passwd (owner).
+- 9 system name in texts (fsck, fsdb, str, summary.c, backend.c): the #ifdef and the texts of WEGA stay as they are (owner).
+- 10 fse: not touched, WEGA/VENIX/XENIX are the switches of its author (owner). All decided and done 2026-12-23 (1, 3, 4 changed something).

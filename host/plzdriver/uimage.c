@@ -412,19 +412,19 @@ void error(int n)
 		printf("nop's not permitted\n");
 		break;
 	case 40:
-		printf("secref is not wega compatible\n");
+		printf("secref is not unix compatible\n");
 		break;
 	case 41:
-		printf("this secaddr is not wega compatible\n");
+		printf("this secaddr is not unix compatible\n");
 		break;
 	case 42:
-		printf("nonaligned zref's are not wega compatible\n");
+		printf("nonaligned zref's are not unix compatible\n");
 		break;
 	case 43:
 		printf("lobyte and hibyte can only modify ldword\n");
 		break;
 	case 44:
-		printf("short, segment and offset are not wega compatible\n");
+		printf("short, segment and offset are not unix compatible\n");
 		break;
 	case 45:
 		printf("rep is only supported for ldbyte, ldword, and ldlong\n");

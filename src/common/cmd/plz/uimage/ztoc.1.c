@@ -6,17 +6,10 @@ char copyright[] = "uimage 3.2,  Copyright Zilog Inc. 81 10 16";
  * Written from the binary /usr/bin/uimage (no source known; the names are guesses), increment 170.
  */
 
-#ifdef ZEUS
 #define M_SECREF	"secref is not unix compatible\n"
 #define M_SECADDR	"this secaddr is not unix compatible\n"
 #define M_ALIGN	"nonaligned zref's are not unix compatible\n"
 #define M_SHORT	"short, segment and offset are not unix compatible\n"
-#else
-#define M_SECREF	"secref is not wega compatible\n"
-#define M_SECADDR	"this secaddr is not wega compatible\n"
-#define M_ALIGN	"nonaligned zref's are not wega compatible\n"
-#define M_SHORT	"short, segment and offset are not wega compatible\n"
-#endif
 
 struct sect {			/* a section of the module while it is read */
 	int	s_size;		/* its size */

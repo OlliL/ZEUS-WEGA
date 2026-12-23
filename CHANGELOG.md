@@ -24,7 +24,8 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cc**, **scc**: one program, scc by its name or by `-Z`; `-g` (cparse, codgen, `-lg`), `-W<pass>,<flags>` (p, 0, 1, 2, a, l), `-Tv<file>` (the libc); flags for popt (`-:o`) arrive; the messages name the pass that failed. `-F` runs `/z/bin/lib/fas` (WEGA 3.1: fpf) and links libfpc.a and libfp.a; `-a` takes the letters p, 0, 1, 2, a, l, and `-B` alone is /lib/n (known: #596, #597).
 - **cas**: the operator `^C` (complement of a constant expression); `^S` and `^O` no longer choose the short address form of an instruction by themselves; `-v` says "Z8000 assembler".
 - The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS lines and the copyright are those of ZEUS (WEGA had put `87wega3.2` or blanks in their place).
-- **m4** defines `unix`, **fsdb**, **kdb**, **quot**, **timex**, **uimage**, **plzcg**, **LOAD** name ZEUS, `/zeus`, unix and Z8000 (ZEUS only; in WEGA: wega, WEGA, `/wega`, U8000 as before).
+- **m4** defines `unix` (in WEGA `wega` too); **uimage** says "not unix compatible".
+- **fsdb**, **kdb**, **quot**, **timex**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000 (ZEUS only; in WEGA: WEGA, `/wega`, U8000 as before).
 - **bcheck** shows its copyright line.
 - **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: the uucp of System III with the changes of Zilog in place of the BSD one: a job number and a status for every request, the public directory is `/usr/spool/uucppublic`, options `-m` (mail), `-n` (tell the user there), `-r` (queue only); lines with 8 bits, 2400 and 19200 baud, a system called `passive` in L.sys.
 - **uustat** (new): the state of the jobs and of the systems, `-k` takes a job back.

@@ -17,9 +17,7 @@ static char sccsid[] = "@[$]ps.c\t3.3  05/22/84 19:28:40 - Zilog Inc";
 #include <sys/dir.h>
 #include <sys/s.out.h>
 #include <sys/mmu.h>
-#ifdef ZEUS
-#include <sys/signal.h>	/* NSIG: in the sys/param.h of WEGA */
-#endif
+#include <sys/signal.h>	/* NSIG (that of WEGA is in sys/param.h too, the same value) */
 #include <sys/user.h>
 #include <core.h>
 
