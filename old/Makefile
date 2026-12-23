@@ -71,6 +71,12 @@ librest::
 	cd lib/oldscreen ; $(MAKE)
 	cd lib/oldlibPW ; $(MAKE)
 	cd lib/oldlibu8000 ; $(MAKE)
+	cd lib/oldcomobj ; $(MAKE)
+	$(MAKE) libc84
+
+# libc84: libc-v22.a, the libc of the system with the gets of 05/84 (behind ../src/common/lib, again when the system changes)
+libc84::
+	cd lib/oldlibc84 ; $(MAKE)
 
 stage2:
 	cd cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
@@ -97,6 +103,8 @@ clean::
 	cd ld ; $(MAKE) clean
 	cd lib/oldlibPW ; $(MAKE) clean
 	cd lib/oldlibu8000 ; $(MAKE) clean
+	cd lib/oldcomobj ; $(MAKE) clean
+	cd lib/oldlibc84 ; $(MAKE) clean
 	cd lib/oldlibc ; $(MAKE) clean
 	cd lib/oldtermlib ; $(MAKE) clean
 	cd lib/oldcurses ; $(MAKE) clean

@@ -1,7 +1,7 @@
-static char sccsid[] = " @[$]ct.c\t2.1 07/27/83 11:27:30 -Zilog Inc";
+static char sccsid[] = " @[$]ct.c\t2.4 05/21/84 12:42:14 -Zilog Inc";
 
 /*
- *	ct [-h] [-v] [-wn] [-s speed] telno
+ *	ct [-h] [-v] [-wn] [-s speed] [-V] telno
  *
  *	dials the given telephone number, waits for the
  *	modem to answer, and initiates a login process.
@@ -34,7 +34,7 @@ static char sccsid[] = " @[$]ct.c\t2.1 07/27/83 11:27:30 -Zilog Inc";
 
 # include <fcntl.h>
 # include <pwd.h>
-# include <sgtty.h>
+# include <termio.h>
 # include <setret.h>
 # include <signal.h>
 # include <stdio.h>
@@ -57,7 +57,7 @@ static char sccsid[] = " @[$]ct.c\t2.1 07/27/83 11:27:30 -Zilog Inc";
 
 char	log[] = "/usr/adm/ctlog",
 	getty[] = "/etc/getty",
-	legal[] = "ATD,&%0123456789-*:#;e<w=f/? ",
+	legal[] = "ATDV,&%0123456789-*:#;e<w=f/? ",
 	acu[sizeof DEV + DIRSIZ - 5] = DEV,
 	tty[sizeof DEV + DIRSIZ - 5] = DEV,
 	lock[sizeof LCK + DIRSIZ - 5] = LCK,
@@ -66,6 +66,7 @@ char	log[] = "/usr/adm/ctlog",
 int	optind;
 char	*optarg;
 FILE	*Ldevices, *Log;
+int	vadic;			/* -V: a dialer of Racal-Vadic */
 
 int	disconnect ();
 char	*strcpy ();
@@ -79,7 +80,7 @@ unsigned	sleep ();
 extern	long	timezone;
 
 struct	tm	*gmtime ();
-struct	sgttyb	arg;
+struct	termio	arg;
 struct	passwd	*getpwuid ();
 
 struct {
@@ -113,7 +114,7 @@ char *argv[]; {
 	}
 
 	dn = 0;
-	while ((c = getopt (argc, argv, "hvw:s:")) != EOF)
+	while ((c = getopt (argc, argv, "hvw:s:V")) != EOF)
 		switch (c) {
 
 		case 'h':
@@ -132,13 +133,17 @@ char *argv[]; {
 			wspeed = optarg;
 			break;
 
+		case 'V':
+			vadic = 1;
+			break;
+
 		case '?':
 			dn++;
 			break;
 		}
 
 	if (dn || optind != argc-1) {
-		IGN fputs ("Usage:  ct [-h] [-v] [-wn] [-s speed] telno\n", stderr);
+		IGN fputs ("Usage:  ct [-h] [-v] [-wn] [-s speed] [-V] telno\n", stderr);
 		exit (1);
 	}
 	num = argv[optind];
@@ -148,6 +153,8 @@ char *argv[]; {
 	}
 	if (check (num) < 0) {
 		IGN fputs ("ct: bad phone number\n", stderr);
+		if (verbose)
+			fprintf (stderr, "    characters allowed: '%s'\n", legal);
 		exit (1);
 	}
 	for (;;) {
@@ -186,7 +193,7 @@ char *argv[]; {
 				if (isatty (fileno (stdout)))
 					verbose = 0;
 				sleep (2);
-				IGN stty (0, &arg);
+				IGN ioctl (0, TCSETA, &arg);
 				sleep (5);
 			}
 			IGN close (2);
@@ -225,10 +232,21 @@ char *argv[]; {
 	}
 	if (verbose)
 		fprintf (stderr, "Dialing %s\n", tbuf);
-	if (write (dn, num, strlen (num)) < 0) {
-		if (!hangup || verbose)
-			fprintf (stderr, "ct: write error on %s\n", acu);
-		error ();
+	if (vadic) {
+		IGN write (dn, "\r\r", 2);
+		sleep (2);
+		IGN write (dn, "<K", 2);
+		IGN write (dn, num, strlen (num));
+		IGN write (dn, ">", 1);
+		sleep (1);
+		IGN write (dn, "\r", 2);
+	} else {
+		IGN strcat (num, "\r");
+		if (write (dn, num, strlen (num)) < 0) {
+			if (!hangup || verbose)
+				fprintf (stderr, "ct: write error on %s\n", acu);
+			error ();
+		}
 	}
 	IGN close (dn);
 	if (verbose)
@@ -238,7 +256,7 @@ char *argv[]; {
 	IGN signal (SIGHUP, disconnect);
 	IGN signal (SIGINT, disconnect);
 	IGN signal (SIGTERM, disconnect);
-	sleep (2);
+	sleep (20);
 	ct.l_on = time ((long *) 0);
 	IGN close (0);
 	if ((pid = fork ()) == 0) {
@@ -266,7 +284,7 @@ disc:
 	IGN signal (SIGTERM, SIG_IGN);
 	ct.l_off = time ((long *) 0);
 	IGN unlink (lock);
-	IGN stty (dl, &arg);
+	IGN ioctl (dl, TCSETA, &arg);
 	IGN close (dl);
 	if (verbose)
 		IGN fputs ("Disconnected\n", stderr);
@@ -346,11 +364,21 @@ register char *wspeed; {
 		IGN strcpy (&lock[21], &tty[5]);
 		if ((lck = open (lock, O_WRONLY | O_CREAT | O_EXCL, 0444)) >= 0
 		    && (dn = open (acu, O_WRONLY)) >= 0) {
+			struct termio tio;
+
 			IGN signal (SIGINT, error);
 			IGN signal (SIGTERM, error);
 			pid = getpid ();
 			IGN write (lck, (char *) &pid, sizeof (pid));
 			IGN close (lck);
+			IGN ioctl (dn, TCGETA, &tio);
+			tio.c_cflag &= ~CBAUD;
+			if (strcmp (wspeed, "1200") == 0)
+				tio.c_cflag |= B1200;
+			else
+				tio.c_cflag |= B300;
+			tio.c_lflag &= ~(ECHO | ECHONL);
+			IGN ioctl (dn, TCSETA, &tio);
 			return (dn);
 		}
 	}

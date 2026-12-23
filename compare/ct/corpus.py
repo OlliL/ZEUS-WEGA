@@ -11,7 +11,9 @@ NAME = 'ct'
 ORIG = 'usr/bin/ct'
 PROG = 'ct'
 CANDIDATES = {'wega': 'src/common/cmd/ct'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
+ENV = {'TZ': 'EST5EDT'}	# both systems the same zone
 TIMEOUT = 120
 ROOT_WRITES = ['etc/utmp', 'usr/adm/', 'usr/spool/uucp/', 'usr/lib/uucp/']
 

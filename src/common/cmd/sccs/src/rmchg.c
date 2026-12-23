@@ -1,7 +1,7 @@
 # include "../hdr/defines.h"
 # include "../hdr/had.h"
 
-static char sccsid[] = "@[$]rmchg.c	2.1  01/26/83 16:58:58 - Zilog Inc";
+static char sccsid[] = "@[$]rmchg.c	2.2  05/29/84 20:18:26 - Zilog Inc";
 
 /*
 	Program to remove a specified delta from an SCCS file,
@@ -238,7 +238,7 @@ char *file;
 	else
 		downer = Statbuf.st_uid;
 	user = getuid();
-	if (user != fowner || user != downer)
+	if (user != fowner && user != downer)
 		if (!equal(Pgmr,logname())) {
 			sprintf(Error,
 				"you are neither owner nor '%s' (rc4)",Pgmr);

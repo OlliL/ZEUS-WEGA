@@ -20,9 +20,11 @@
 */
 
 # include "../hdr/defines.h"
+# include <sys/inode.h>
+# include <termio.h>
 # include "../hdr/had.h"
 
-static char sccsid[] = "@[$]prs.c	2.1  01/26/83 17:09:10 - Zilog Inc";
+static char sccsid[] = "@[$]prs.c	2.2  05/29/84 15:36:04 - Zilog Inc";
 
 USXALLOC();		/* use of xalloc instead of alloc */
 
@@ -468,8 +470,8 @@ struct	stats	*statp;
 				putchar(':');
 				continue;
 			}
-			u.str[0] = *++lp;
 			u.str[1] = *++lp;
+			u.str[0] = *++lp;
 			switch (u.istr) {
 			case 256*'L'+'D':	/* :DL: Delta line statistics */
 				printf("%05d",statp->s_ins);
@@ -893,9 +895,9 @@ read_mod(pkt)
 register struct packet *pkt;
 {
 	register char *p;
+	register struct apply *ap;
 	int ser;
 	int iod;
-	register struct apply *ap;
 
 	if (HAD_BD)
 		BDiop = maket(bdtmp);

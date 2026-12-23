@@ -71,6 +71,19 @@ step: /usr/bin/admin -ebin s.a
 host: cat s.a
 expect: output contains 'root'
 
+== users-twice
+# src (admin.c 2.3): a name given twice is entered once, a name already in the list is not entered again (it moves to the front)
+-- a
+one
+two
+-- case
+step: /usr/bin/admin -n -ia s.a
+host: rm a
+step: /usr/bin/admin -aroot -abin -aroot s.a
+step: /usr/bin/admin -abin -asys s.a
+host: cat s.a
+expect: output contains 'sys'
+
 == comment
 # man: -y the comment of the first delta
 -- a

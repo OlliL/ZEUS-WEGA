@@ -2,10 +2,10 @@
 # WEGA's changes), hdr, help.d (the help files of the command help); this Makefile in place of sccs.mk. WEGA has no vc.
 # WEGA's own source control is not SCCS: src/cmd/zsc.
 #   what (System III src/what.c with the WEGA sccsid; ccv1, libPW, libc-v4.a); sccsdiff (the script, with the WEGA sccsid);
-#   admin, bdiff, comb, delta, help, prs, rmchg (with the links cdc and rmdel), unget (with the link sact), val: the
-#   commands of 01/83 (ccv1, comobj, libPW-v1.a of ../../../../old/lib/oldlibPW, libc-v4.a); get (07/83: ccv1, comobj, the libPW
-#   of WEGA 3.1, libPW-v2.a, libc-v9.a). The WEGA sccsid in place of SCCSID(), setret(Fjmp) for setjmp(Fjmp) (WEGA's fatal.h); the other
-#   changes in compare/<command>/SYSIII.md. All byte-identical but prs (printflags: the layout of popt, open).
+#   bdiff, comb, delta, help, unget (with the link sact): the commands of 01/83 (ccv1, comobj-v1.a of ../../../../old/lib/oldcomobj,
+#   libPW-v1.a, libc-v4.a); admin, prs, rmchg (with the links cdc and rmdel), val of 05/29/84 and get of 06/01/84 (ZEUS 3.21): ccvm,
+#   lib/comobj.a, the libPW of the system and its libc, admin, prs, rmchg with the gets of 05/84 (libc-v22.a). The sccsid in place of
+#   SCCSID(), setret(Fjmp) for setjmp(Fjmp) (fatal.h); the other changes in compare/<command>/SYSIII.md. All byte-identical.
 #
 #   make              build
 #   make install PREFIX=dir
@@ -24,18 +24,21 @@ CC = ccvw
 SHELL = /bin/sh
 
 CCV1 = ccv1
-# prs (01/26/83): the passes of v1 with the popt of v1j
-CCV1P = ccv1p
-CCV1L = ccv1l
+CCVM = ccvm
 CAS = casvw
 LD = ldvw
 CFLAGS = -O -I../../../../old/head/oldv7
+CFLAGS84 = -O
 PREFIX = /
 STRIP = strip
 LIBC_V4 = ../../../../old/lib/libc-v4.a
-LIBC_V9 = ../../../../old/lib/libc-v9.a
+LIBC_SYS = ../../lib/libc/build/nonseg/libc.a
+# the libc of the system with the gets of 05/84
+LIBC_GETS = ../../../../old/lib/libc-v22.a
 LIBPW = ../../../../old/lib/libPW-v2.a
 LIBPW_V1 = ../../../../old/lib/libPW-v1.a
+LIBPW_SYS = ../../lib/libPW/build/nonseg/libPW.a
+COMOBJ_V1 = ../../../../old/lib/comobj-v1.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -54,8 +57,8 @@ crt0-what.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-what.o: crt0-what.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-what.s; fi
 
-admin: crt0-admin.o admin.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-admin.o admin.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+admin: crt0-admin.o admin.o lib/comobj.a $(LIBC_GETS)
+	$(LD) -e start -o $@ crt0-admin.o admin.o lib/comobj.a $(LIBPW_SYS) $(LIBC_GETS)
 
 crt0-admin.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh admin > $@
@@ -64,10 +67,10 @@ crt0-admin.o: crt0-admin.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-admin.s; fi
 
 admin.o: src/admin.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/admin.c
+	$(CCVM) $(CFLAGS84) -c $(INC) src/admin.c
 
-bdiff: crt0-bdiff.o bdiff.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-bdiff.o bdiff.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+bdiff: crt0-bdiff.o bdiff.o $(COMOBJ_V1) $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-bdiff.o bdiff.o $(COMOBJ_V1) $(LIBPW_V1) $(LIBC_V4)
 
 crt0-bdiff.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh bdiff > $@
@@ -78,8 +81,8 @@ crt0-bdiff.o: crt0-bdiff.s
 bdiff.o: src/bdiff.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/bdiff.c
 
-comb: crt0-comb.o comb.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-comb.o comb.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+comb: crt0-comb.o comb.o $(COMOBJ_V1) $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-comb.o comb.o $(COMOBJ_V1) $(LIBPW_V1) $(LIBC_V4)
 
 crt0-comb.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh comb > $@
@@ -90,8 +93,8 @@ crt0-comb.o: crt0-comb.s
 comb.o: src/comb.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/comb.c
 
-delta: crt0-delta.o delta.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-delta.o delta.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+delta: crt0-delta.o delta.o $(COMOBJ_V1) $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-delta.o delta.o $(COMOBJ_V1) $(LIBPW_V1) $(LIBC_V4)
 
 crt0-delta.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh delta > $@
@@ -102,8 +105,8 @@ crt0-delta.o: crt0-delta.s
 delta.o: src/delta.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/delta.c
 
-get: crt0-get.o get.o lib/comobj.a $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-get.o get.o lib/comobj.a $(LIBPW) $(LIBC_V9)
+get: crt0-get.o get.o lib/comobj.a $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-get.o get.o lib/comobj.a $(LIBPW_SYS) $(LIBC_SYS)
 
 crt0-get.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh get > $@
@@ -112,10 +115,10 @@ crt0-get.o: crt0-get.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-get.s; fi
 
 get.o: src/get.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/get.c
+	$(CCVM) $(CFLAGS84) -c $(INC) src/get.c
 
-help: crt0-help.o help.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-help.o help.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+help: crt0-help.o help.o $(COMOBJ_V1) $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-help.o help.o $(COMOBJ_V1) $(LIBPW_V1) $(LIBC_V4)
 
 crt0-help.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh help > $@
@@ -126,8 +129,8 @@ crt0-help.o: crt0-help.s
 help.o: src/help.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/help.c
 
-prs: crt0-prs.o prs.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-prs.o prs.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+prs: crt0-prs.o prs.o lib/comobj.a $(LIBC_GETS)
+	$(LD) -e start -o $@ crt0-prs.o prs.o lib/comobj.a $(LIBPW_SYS) $(LIBC_GETS)
 
 crt0-prs.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh prs > $@
@@ -136,10 +139,10 @@ crt0-prs.o: crt0-prs.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-prs.s; fi
 
 prs.o: src/prs.c hdr/defines.h hdr/had.h
-	$(CCV1P) $(CFLAGS) -I../../head -c $(INC) src/prs.c
+	$(CCVM) $(CFLAGS84) -c $(INC) src/prs.c
 
-rmchg: crt0-rmchg.o rmchg.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-rmchg.o rmchg.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+rmchg: crt0-rmchg.o rmchg.o lib/comobj.a $(LIBC_GETS)
+	$(LD) -e start -o $@ crt0-rmchg.o rmchg.o lib/comobj.a $(LIBPW_SYS) $(LIBC_GETS)
 
 crt0-rmchg.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh rmchg > $@
@@ -148,10 +151,10 @@ crt0-rmchg.o: crt0-rmchg.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-rmchg.s; fi
 
 rmchg.o: src/rmchg.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/rmchg.c
+	$(CCVM) $(CFLAGS84) -c $(INC) src/rmchg.c
 
-unget: crt0-unget.o unget.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-unget.o unget.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+unget: crt0-unget.o unget.o $(COMOBJ_V1) $(LIBC_V4)
+	$(LD) -e start -o $@ crt0-unget.o unget.o $(COMOBJ_V1) $(LIBPW_V1) $(LIBC_V4)
 
 crt0-unget.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh unget > $@
@@ -162,8 +165,8 @@ crt0-unget.o: crt0-unget.s
 unget.o: src/unget.c hdr/defines.h hdr/had.h
 	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/unget.c
 
-val: crt0-val.o val.o lib/comobj.a $(LIBC_V4)
-	$(LD) -e start -o $@ crt0-val.o val.o lib/comobj.a $(LIBPW_V1) $(LIBC_V4)
+val: crt0-val.o val.o lib/comobj.a $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-val.o val.o lib/comobj.a $(LIBPW_SYS) $(LIBC_SYS)
 
 crt0-val.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh val > $@
@@ -172,10 +175,10 @@ crt0-val.o: crt0-val.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-val.s; fi
 
 val.o: src/val.c hdr/defines.h hdr/had.h
-	$(CCV1) $(CFLAGS) -I../../head -c $(INC) src/val.c
+	$(CCVM) $(CFLAGS84) -c $(INC) src/val.c
 
 lib/comobj.a: FORCE
-	cd lib ; $(MAKE) CCV1=$(CCV1) CCV1L=$(CCV1L) comobj.a
+	cd lib ; $(MAKE) VARIANT=$(VARIANT) CC=$(CCVM) comobj.a
 
 FORCE:
 

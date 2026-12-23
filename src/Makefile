@@ -67,6 +67,7 @@ uts::
 
 install::
 	cd common/lib  ; $(MAKE) install PREFIX=$(PREFIX) VDEF=$(VDEF) VARIANT=$(VARIANT)
+	cd ../old ; $(MAKE) MAKEARGS=$(MAKEARGS) libc84
 	cd common/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF) VARIANT=$(VARIANT)
 	cd $(VARIANT)/cmd  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) VDEF=$(VDEF) VARIANT=$(VARIANT)
 	cd common/etc  ; $(MAKE) install PREFIX=$(PREFIX) VARIANT=$(VARIANT)

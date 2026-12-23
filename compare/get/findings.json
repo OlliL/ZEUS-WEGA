@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
+ "compiler": "ccvm",
  "binary": "/usr/bin/get",
  "functions": {
   "start": {
@@ -85,6 +85,10 @@
      "verdict": "wega",
      "reason": "setret; -l"
     }
+   ],
+   "note": "<pwd.h> (a guess, 5 to 14 entries do) for the frame words of get and idsetup",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "newsid": {

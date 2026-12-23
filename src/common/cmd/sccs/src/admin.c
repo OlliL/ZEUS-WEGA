@@ -1,7 +1,7 @@
 # include	"../hdr/defines.h"
 # include	"../hdr/had.h"
 
-static char sccsid[] = "@[$]admin.c	2.1 01/26/83 16:39:31 - Zilog Inc ";
+static char sccsid[] = "@[$]admin.c	2.3 05/29/84 20:20:50 - Zilog Inc.";
 
 
 /*
@@ -258,7 +258,14 @@ char *argv[];
 					fatal("bad a argument (ad8)");
 				if (asub > MAXNAMES)
 					fatal("too many 'a' keyletters (ad9)");
-				anames[asub++] = p;
+				/*
+				the same name only once
+				*/
+				for (i = 0; i < asub; i++)
+					if (equal(anames[i],p))
+						break;
+				if (i >= asub)
+					anames[asub++] = p;
 				break;
 
 			case 'e':	/* user-name to be removed */
@@ -541,12 +548,16 @@ char	*afile;
 		for (k = 0; k < asub; k++) {
 			sprintf(line,"%s\n",anames[k]);
 			putline(&gpkt,line);
+			/*
+			a name already in the list is erased there
+			*/
+			enames[esub++] = anames[k];
 		}
 
 	/*
 	Do not copy those user-names which are to be erased.
 	*/
-	if (HADE && !HADN)
+	if ((HADE && !HADN) || HADA)
 		while ((cp = getline(&gpkt)) &&
 				!(*cp++ == CTLCHAR && *cp == EUSERNAM)) {
 			for (k = 0; k < esub; k++) {
@@ -581,7 +592,7 @@ char	*afile;
 		For old file, copy to x-file until end of
 		user-names section is found.
 		*/
-		if (!HADE)
+		if (!HADE && !HADA)
 			flushto(&gpkt,EUSERNAM,COPY);
 
 	/*

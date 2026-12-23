@@ -156,13 +156,13 @@ cw.o: cw.c
 cw: crt0-cw.o cw.o $(LIBC_V12)
 	$(LD) -e start -o $@ crt0-cw.o cw.o $(LIBC_V12)
 
-# ct: System III ct.c with the WEGA sccsid (a blank in front, none before 87wega3.2); ccv1, oldv7, libc-v9 (ct.c 2.1
-# 07/27/83)
+# ct: System III ct.c in the version 2.4 of 05/21/84 (ZEUS 3.21: termio, Vadic dialer -V); ccvm, the libc of the system with the gets of
+# 05/84 (old/lib/oldlibc84)
 ct.o: ct.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) ct.c
+	$(CCVM) $(CFLAGS) -c $(INC) ct.c
 
-ct: crt0-ct.o ct.o $(LIBC_V9)
-	$(LD) -e start -o $@ crt0-ct.o ct.o $(LIBC_V9)
+ct: crt0-ct.o ct.o $(LIBC_GETS)
+	$(LD) -e start -o $@ crt0-ct.o ct.o $(LIBC_GETS)
 
 # cu: System III cu.c with the changes of WEGA (cu.c 3.6 12/21/83); the shipped cc, libc-v15
 cu.o: cu.c
@@ -246,8 +246,8 @@ logname: crt0-logname.o logname.o $(LIBC_V4)
 cpio.o: cpio.c
 	$(CCVM) $(CFLAGS) -c $(INC) cpio.c
 
-cpio: crt0-cpio.o cpio.o
-	$(LD) -e start -o $@ crt0-cpio.o cpio.o $(LIBC)
+cpio: crt0-cpio.o cpio.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-cpio.o cpio.o $(LIBC_SYS)
 
 crt0-line.s crt0-cut.s crt0-head.s crt0-getopt.s crt0-cal.s crt0-code.s crt0-banner.s crt0-hyphen.s crt0-crypt.s \
 	crt0-checkeq.s crt0-expand.s crt0-col.s crt0-join.s crt0-comm.s crt0-cb.s crt0-checkcw.s crt0-fgrep.s crt0-id.s \

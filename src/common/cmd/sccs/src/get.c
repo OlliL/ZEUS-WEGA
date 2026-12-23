@@ -1,7 +1,8 @@
 # include	"../hdr/defines.h"
+# include	<pwd.h>
 # include	"../hdr/had.h"
 
-static char sccsid[] = "@[$]get.c	2.3  07/22/83 14:08:45 - Zilog Inc";
+static char sccsid[] = "@[$]get.c	2.3  06/01/84 10:25:33 - Zilog Inc";
 USXALLOC();
 
 int	Debug = 0;

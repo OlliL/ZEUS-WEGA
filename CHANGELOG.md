@@ -44,9 +44,15 @@ One entry per release, seen from the release before it. Each program in short fo
 - **acctcom** is in `/bin` (WEGA 3.1: `/usr/bin`).
 - **acctcms**, **acctprc2**: a click of memory has 256 bytes: the K core figures are four times those of WEGA 3.1.
 - **acctprc1**: the holidays come from `/usr/lib/acct/holidays` as those of acctcon1 (WEGA 3.1: the table of 1983 in the program).
+- **ct**: the option `-V` for a Vadic dialer; the line is set with termio.
+- **cpio**: the option `-h` swaps the bytes of the binary headers (an archive of a machine with the other byte order).
+- **admin**: a name given twice with `-a` is entered once, one already in the list is not entered again.
 
 ### Fixed Bugs
 
+- **prs**: the two-letter keywords (`:Dt:`, `:DL:`, `:FL:` ...) and with them the default output are expanded (#446).
+- **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change a delta of another user; WEGA 3.1 asked for the owner of both.
+- **admin**, **get**, **prs**, **rmchg**: the messages for included and excluded deltas come again (#449; not yet in comb, delta, unget).
 - **rm** `-i` without a file: the question for a directory names it (#65, #223).
 - **fsck**: the counts of free blocks and free i-nodes in the super block are checked and set right (#285); a mounted file system is found with `ustat` (#284).
 - **init**: a terminal type of up to eight characters fits into TERM of the environment.

@@ -17,3 +17,7 @@ Measured 2026-11-17; built with the shipped cc and `/lib/libc.a`, byte-identical
 
 - `gmatch`: an unused `int i, j, k;` (the frame of the original is 6 bytes larger); `missdir`: an unused `int i;` (2 bytes).
   Odd forms, the real declarations are not known (`findings.json`).
+
+## ZEUS 3.21
+
+The tree holds the version 2.5 of 06/01/84: `-h` swaps the bytes of the binary header; ccvm, the libc of the system. Byte-identical (2026-12-23).

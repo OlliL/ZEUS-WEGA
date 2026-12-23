@@ -1611,7 +1611,7 @@ Consequence: not a cause of the length, nlist, swap, malloc differences.
 Before ZEUS 3.21 takes `src/common/cmd/cc` and `src/common/lib/libc`, the shipped compiler and libc of WEGA 3.1 are versions of
 `old/` (`old/OLDCC.md`, "vw"): ccvw and sccvw run cpp, cparse, scparse, codgen, scodgen, popt, spopt, cas, ld, sld and libc.a,
 slibc.a of `/lib/vw` (gopt and crt0 of the system: ZEUS changes only the strings of gopt). `old/lib/libc` is the libc of WEGA 3.1
-(libc-v21.a, slibc-v14.a, byte-identical), the base of every libc-vN.a and slibc-vN.a; `old/head/wega31` holds only the stdio.h of WEGA 3.1
+(libc-v21.a, slibc-v14.a, byte-identical; libc-v22.a is the libc of the system with the gets of 05/84, `old/lib/oldlibc84`), the base of every libc-vN.a and slibc-vN.a; `old/head/wega31` holds only the stdio.h of WEGA 3.1
 (_NFILE 20: libc-v21, slibc-v14, oldlibc data 0_1, oldlibPW fdfopen); every compile of src/ and old/ takes the headers of the tree by -I (`INC`,
 increment 210), never /usr/include of the system that builds. `src/common` builds with ccvw, sccvw, casvw, ldvw, sldvw (OLDROOT/bin) and libc-v21, slibc-v14; `src/wega` and make shipped
 with the tools of the system; the other old versions take the parts of the system (one goes to vw when they change its output).

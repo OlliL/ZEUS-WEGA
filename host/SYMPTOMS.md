@@ -138,19 +138,23 @@ Remedy:
   11. A few bytes too many (ZEUS 3.21, cparse clocal, 26 against 24, 2026-12-22): `return( p )` of a pointer reserves a
      temporary of 4 bytes above the locals of the block that is open. Directly behind a block with locals it lies above
      those; in a `{ }` of its own (`else { ...; return( p ); }`) codgen gets the base anew at the brace.
-Examples (100, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
+  12. vm, one function wrong whatever the headers give (cpio missdir, prs read_mod of ZEUS 3.21, 2026-12-23): the declarations directly in
+     front of that function (one unused name there took the word), a local moved into the block that uses it (cpio gethdr), a
+     register variable in front of the ints when the offsets show the free word at the bottom (prs read_mod). When a
+     search changes the source by a pattern, anchor it at the definition: `name(arg)` also matches a call in front of it.
+Examples (104, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
   filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkout putline, codgen allo, cparse defid,
   cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse
-  lookup, csh echo, date main, datem date, datem tim, df printit, expr advance, flow mktrace, flow tmprm, gopt eread,
-  gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt
-  initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist,
-  gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW
-  _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, passwd main, plz
-  suffix, popt findcopy, ps access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch,
-  scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh
-  await, sh e3, shut broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof,
-  time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname,
-  whois find, whois setfield, whois setstr, whois update
+  lookup, cpio gethdr, cpio missdir, csh echo, date main, datem date, datem tim, df printit, expr advance, flow mktrace,
+  flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt
+  pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt
+  indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld
+  middle, libPW _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm
+  symscan, passwd main, plz suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid, scparse
+  argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse
+  lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld table16_entry, sld index16, sld
+  slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois
+  newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,

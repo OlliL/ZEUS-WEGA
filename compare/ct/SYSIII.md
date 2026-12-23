@@ -12,3 +12,7 @@
 - `<setret.h>`, `ret_buf env`, setret and longret for setjmp.h, jmp_buf, setjmp and longjmp (WEGA's names).
 - Built by ccv1 (crt0 3.2 07/27/83), oldv7, libc-v9 (getgrgid, getgrent, getopt, fputc, strchr, setpgrp added; gets in
   front of ungetc).
+
+## ZEUS 3.21
+
+The tree holds the version 2.4 of 05/21/84: termio in place of sgtty, `-V` (Vadic dialer), "characters allowed"; ccvm, the libc of the system with the gets of 05/84 (libc-v22.a). Byte-identical (2026-12-23).

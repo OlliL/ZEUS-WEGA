@@ -15,7 +15,7 @@ step: /usr/bin/get -e s.a
 host: printf 'one\nTWO\nthree\n' > a
 step: /usr/bin/delta -y"second" s.a
 step: /usr/bin/prs s.a
-expect: output contains ':Dt:'
+expect: output contains 'D 1.2 89'
 
 == keywords
 # man: -d with data keywords
@@ -29,7 +29,7 @@ step: /usr/bin/get -e s.a
 host: printf 'one\nTWO\nthree\n' > a
 step: /usr/bin/delta -y"second" s.a
 step: /usr/bin/prs -d":I: :P: :C:" s.a
-expect: output is '1.2 wega second\n\n'
+expect: output is '1.2 zeus second\n\n'
 
 == rsid
 # man: -r a delta
@@ -72,7 +72,7 @@ step: /usr/bin/get -e s.a
 host: printf 'one\nTWO\nthree\n' > a
 step: /usr/bin/delta -y"second" s.a
 step: /usr/bin/prs -a -d":I: :DT:" s.a
-expect: output contains '1.2 :DT:'
+expect: output contains '1.2 D'
 
 == flags
 # src: printflags (:FL:)
@@ -87,7 +87,7 @@ host: printf 'one\nTWO\nthree\n' > a
 step: /usr/bin/delta -y"second" s.a
 step: /usr/bin/admin -fb -fqx -fmm -ftt -fv -fn -fj -fi -fc5 -ff1 -fd1.1 -fl1 s.a
 step: /usr/bin/prs -d":FL:" s.a
-expect: output is ':FL:\n'
+expect: output contains 'locked releases'
 
 == body
 # src: :BD: the body, :GB: the gotten body
@@ -101,8 +101,9 @@ step: /usr/bin/get -e s.a
 host: printf 'one\nTWO\nthree\n' > a
 step: /usr/bin/delta -y"second" s.a
 step: /usr/bin/prs -d":BD:" s.a
-step: /usr/bin/prs -r1.1 -d":GB:" s.a
-expect: output is ':GB:\n'
+step: /bin/sh -c 'PATH=/bin:/usr/bin; export PATH; prs -r1.1 -d:GB: s.a'
+# execvp of the libc gets the index of libPW: PATH is not searched (issue #619)
+expect: output contains "cannot execute 'get'"
 
 == nonexistent
 # src: a SID that does not exist

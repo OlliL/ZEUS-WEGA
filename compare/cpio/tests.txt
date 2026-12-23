@@ -576,6 +576,18 @@ step: cpio -icd6
 stdin: a.cpio
 expect: exit 0
 
+== in_h
+# src (cpio.c 2.5 of ZEUS 3.21): h swaps the bytes of the binary headers alone; without it the archive is out of phase
+-- case
+host: (printf '\307q\001\000\005\000\244\201\000\000\000\000\001\000\000\000\015^\245]\006\000\000\000\014\000a.txt\000hello\nworld\n\307q\001\000\000\000\000\000\000\000\000\000\001\000\000\000\015^\245]\013\000\000\000\000\000TRAILER!!!\000\000'; dd if=/dev/zero bs=1024 count=1 2>/dev/null) > h.cpio
+step: cpio -ihdv
+stdin: h.cpio
+step: cat a.txt
+step: cpio -id
+stdin: h.cpio
+expect: output contains 'world'
+expect: output contains 'Out of phase'
+
 == in_badmagic
 # src: Out of phase--get help
 -- a.cpio

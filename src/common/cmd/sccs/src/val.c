@@ -47,7 +47,7 @@ struct delent {		/* structure for delta table entry */
 	char *pred;
 } del;
 
-static char sccsid[] = "@[$]val.c	2.1  01/26/83 17:13:39 - Zilog Inc";
+static char sccsid[] = "@[$]val.c	2.1  05/29/84 15:29:22 - Zilog Inc";
 
 /* This is the main program that determines whether the command line
  * comes from the standard input or read off the original command

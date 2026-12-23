@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]cpio.c\t2.4  11/18/83 12:56:19 - Zilog Inc";
+static char sccsid[] = "@[$]cpio.c\t2.5  06/01/84 14:57:37 - Zilog Inc";
 /*	cpio	COMPILE:	cc -O cpio.c -s -i -o cpio 
 	cpio -- copy file collections
 
@@ -7,6 +7,7 @@ static char sccsid[] = "@[$]cpio.c\t2.4  11/18/83 12:56:19 - Zilog Inc";
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <signal.h>
+#include <sgtty.h>
 #ifdef RT
 #define S_IFEXT 0120000	/*  allocated by extents  */
 #define S_IF1EXT 0130000	/*  one extent  */
@@ -69,6 +70,7 @@ short	Option,
 	Mod_time,
 	Acc_time,
 	Cflag,
+	Hswap,
 	Swap;
 
 int	Ifile,
@@ -213,6 +215,9 @@ accerr:
 			break;
 		case '6':
 			Filetype = 060000;
+			break;
+		case 'h':		/* the bytes of the header swapped */
+			Hswap++;
 			break;
 		default:
 			usage();
@@ -470,8 +475,18 @@ gethdr()
 		readhdr(Chdr,CHARS);
 		chartobin();
 	}
-	else
+	else {
+		int i;
+		char c;
+
 		bread(&Hdr, HDRSIZE);
+		if(Hswap)
+			for(i = 0; i < HDRSIZE; i = i + 2) {
+				c = ((char *)&Hdr)[i];
+				((char *)&Hdr)[i] = ((char *)&Hdr)[i+1];
+				((char *)&Hdr)[i+1] = c;
+			}
+	}
 
 	if(Hdr.h_magic != MAGIC) {
 		fprintf(stderr, "Out of phase--get help");
@@ -962,6 +977,8 @@ again:
 	}
 	return f;
 }
+char	*strrchr();
+
 missdir(namep)
 register char *namep;
 {
@@ -973,8 +990,10 @@ register char *namep;
 	for(np = namep; *np; ++np)
 		if(*np == '/') {
 			*np = '\0';
-			if(stat(namep, &Xstatb) == -1)
-				makdir(namep), ++ct;
+			if(stat(namep, &Xstatb) == -1) {
+				makdir(namep);
+				++ct;
+			}
 			*np = '/';
 		}
 	return ct;

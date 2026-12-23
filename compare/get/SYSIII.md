@@ -10,3 +10,7 @@
 - With -g: `if (HADL) gen_lfile(&gpkt)` in front of `fclose(gpkt.p_iop)` (System III writes the l-file only in the child that writes the g-file).
 - Linked with the shipped libPW (xalloc with `printf("out of space \n")`) and libc-v9.a: a command of 07/83.
 - comobj: `src/common/cmd/sccs/lib`, WEGA's changes in the head of its Makefile.
+
+## ZEUS 3.21
+
+The tree holds the version 2.3 of 06/01/84: the source as before; ccvm, lib/comobj.a (rdmod.c of System III), libPW and libc of the system. Byte-identical (2026-12-23).

@@ -126,6 +126,10 @@
      "verdict": "wega",
      "reason": "fprintf(stderr, ...) in place of err(...)"
     }
+   ],
+   "note": "i and c in the block of the else, not at the head: a frame word less; <sgtty.h> (a guess) for the counts of the functions behind",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "ckname": {
@@ -272,7 +276,11 @@
    "size_orig": 78,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "callers": [],
+   "note": "one declaration of an unused name directly in front of it takes the extra frame word (vm, the count of entries); which name is a guess",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "pwd": {
    "file": "src/common/cmd/cpio.c",

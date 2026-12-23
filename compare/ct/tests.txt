@@ -8,7 +8,7 @@
 # src: no telephone number
 -- case
 step: ct
-expect: output contains 'Usage:  ct [-h] [-v] [-wn] [-s speed] telno'
+expect: output contains 'Usage:  ct [-h] [-v] [-wn] [-s speed] [-V] telno'
 expect: exit 1
 
 == usage-two
@@ -108,10 +108,10 @@ machine: line tty2 peer modem
 machine: line tty3 acu
 host: mkdir -p $Z8K_OVERLAY/usr/lib/uucp $Z8K_OVERLAY/usr/spool/uucp $Z8K_OVERLAY/usr/adm; printf 'ACU tty2 tty3 1200\n' > $Z8K_OVERLAY/usr/lib/uucp/L-devices; > $Z8K_OVERLAY/usr/adm/ctlog
 step: ct -v -s 1200 4711
-step: /usr/bin/sed 's/(1200.*)  W/(1200)  W/' /usr/adm/ctlog
+step: /usr/bin/sed -e 's/(1200.*)  W/(1200)  W/' -e 's/[0-9][0-9]:06:40/HH:06:40/g' /usr/adm/ctlog
 host: rm -f $Z8K_OVERLAY/usr/adm/ctlog
 host: rm -f peer.log
-expect: output contains 'wega     (1200'
+expect: output contains 'zeus     (1200'
 
 == hang-up
 # at a terminal: "Confirm hang-up?", the terminal is hung up before the dial

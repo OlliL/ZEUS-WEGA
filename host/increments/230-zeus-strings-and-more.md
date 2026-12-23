@@ -46,4 +46,7 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   ugetty.sh is gone.
   Then df (rewritten: ustat or the super block), at, man, whois, labelit (all ccvm with LIBC_SYS): issues #616 to #618 new, #324, #353,
   #562 closed.
-  Not yet: cpio, flow, ct, cu and the programs of several files.
+  Then ct, cpio and the SCCS commands of 1984: admin, get, prs, rmchg (rmdel, cdc), val, all ccvm. ct, admin, prs, rmchg hold another
+  gets (an empty line returns NULL): `old/lib/oldlibc84`, libc-v22.a. The commands of 01/83 keep the comobj of then:
+  `old/lib/oldcomobj`, comobj-v1.a (rdmod.c). Issues #619 to #622 new, #446 closed, #449 commented.
+  Not yet: flow, cu and the programs of several files.
