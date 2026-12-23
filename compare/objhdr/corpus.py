@@ -13,6 +13,7 @@ PROG = 'objhdr'
 CANDIDATES = {'wega': 'src/common/cmd/objhdr'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['bin/sync', 'bin/ld', 'bin/sld']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/objhdr: the candidate lies there in the layer
 

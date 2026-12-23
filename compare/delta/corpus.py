@@ -14,6 +14,7 @@ PROG = 'delta'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/delta'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['usr/bin/bdiff', 'bin/cmp']	# what the cases work on: the original's on both sides
 ROOT_WRITES = ['usr/bin/']	# the case without bdiff
 INSTALLED = True
 TIMEOUT = 120

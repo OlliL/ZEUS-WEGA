@@ -14,6 +14,7 @@ PROG = 'prs'
 CANDIDATES = {'wega': 'src/common/cmd/sccs/prs'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['usr/bin/get']	# what the cases work on: the original's on both sides
 ROOT_WRITES = ['usr/bin/']	# the case without get
 INSTALLED = True
 TIMEOUT = 120

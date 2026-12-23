@@ -50,6 +50,11 @@ SRC = os.path.normpath(os.path.join(HERE, '..', '..', 'src'))
 MODULE_RE = re.compile(rb'^\s*\w+\s+module\b', re.I | re.M)
 
 
+def normalize(name, data):
+    """the overlays a case damages (ovl_*): made from those of the side, no result of the run"""
+    return b'an overlay' if isinstance(data, bytes) and re.search(r'lib/asz?2d?$', name) else data
+
+
 def tree_sources():
     """the PLZ/ASM sources of src/: a .s file with a MODULE line, not in a build directory"""
     out = []

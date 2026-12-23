@@ -294,7 +294,8 @@ shiptree() {	# shiptree SYSTEM ORIGINAL-ROOT: log ship.SYSTEM.log, result line i
 	PATH=$T/bin:$PATH && export PATH && cd $N/WEGA/src &&
 	(cd common/lib && make shipinstall PREFIX=$N.layer VDEF=-D$F MAKEARGS="$J") &&
 	Z8K_OVERLAY=$N.layer make shipinstall VARIANT=$v VDEF=-D$F PREFIX=$N.inst MAKEARGS="$J" &&
-	rm -rf $N.root && cp -a $2/. $N.root && chmod -R u+rw $N.root && cp -a $N.inst/. $N.root && python3 $T/WEGA/host/tools/keepmodes.py $2 $N.root
+	rm -rf $N.root && cp -a $2/. $N.root && chmod -R u+rw $N.root && cp -a $N.inst/. $N.root && python3 $T/WEGA/host/tools/keepmodes.py $2 $N.root &&
+	python3 $T/WEGA/host/tools/keepmodes.py $ZEUS_ROOT $N.root	# WEGA too has the modes of ZEUS (owner 2026-12-23)
 	) > $N.log 2>&1 && echo ok > $N.res || echo fail > $N.res
 }
 rm -f $T/ship.*.res

@@ -9,7 +9,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
+sys.path.insert(0, os.path.join(HERE, '..', 'dqueuer'))
 import casefile  # noqa: E402
+import spoolfiles  # noqa: E402
 
 NAME = 'nq'
 ORIG = 'usr/bin/nq'
@@ -38,7 +40,7 @@ def normalize(name, data):
         for o in range(4, len(b) - REQ + 1, REQ):
             b[o + CWD:o + CWD + 130] = bytes(130)
         return bytes(b)
-    return data
+    return spoolfiles.normalize(name, data)
 
 
 def generate(g):

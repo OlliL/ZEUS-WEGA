@@ -9,7 +9,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
+sys.path.insert(0, os.path.join(HERE, '..', 'dqueuer'))
 import casefile  # noqa: E402
+import spoolfiles  # noqa: E402
 
 NAME = 'xq'
 ORIG = 'usr/bin/xq'
@@ -32,6 +34,7 @@ def normalize(name, data):
     directory of the host, compare/nq) and counts by its length only; the title of the summary names the system"""
     if 'requestdir/' in name and isinstance(data, bytes):
         return bytes(len(data))
+    data = spoolfiles.normalize(name, data)
     if isinstance(data, bytes):
         return data.replace(b'Zeus Printer Spooler', b'Wega Printer Spooler')
     return data.replace('Zeus Printer Spooler', 'Wega Printer Spooler')

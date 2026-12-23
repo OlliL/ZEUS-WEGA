@@ -13,6 +13,7 @@ PROG = 'objsu'
 CANDIDATES = {'wega': 'src/common/cmd/objsu'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['lib/libc.a']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/objsu: the candidate lies there in the layer
 

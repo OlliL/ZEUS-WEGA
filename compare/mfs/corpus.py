@@ -17,6 +17,7 @@ PROG = 'mfs'
 CANDIDATES = {'wega': 'src/common/cmd/mfs.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+RC_UNDEFINED = ('mfs',)	# mfs ends with mount without arguments, whose main ends without exit
 ALIASES = {'umfs': 'etc/umfs'}
 INSTALLED = True
 ROOT_COPY = ['etc/mnttab']

@@ -61,3 +61,10 @@ Status: active (owner 2026-12-23), before the next programs of 230.
   keeps its mode, as with cp over it). mv: `make install` made mv, cp and ln one file; cp would have become setuid root with mv (corrected in Make.bin.1; the 3.1 disks are right).
   Open: ld, sld, prof, sprof, objdu work on files of the tree (libc.a is ours with -DSHIPPED): their input has to be the same on both sides; nq, xq, dqueuer
   (activeconfig, the backend `be`), admin broken, prs no-get, xstr (exit status of od).
+- Done 2026-12-23: system calls 64, 67 in z8k-emu; `wegafs.py` free_data; the take-over (`takes_over` in corpusrun.py). It only proves a case identical: with any difference the case runs. The TZ differs
+  between the systems (PST8PDT, EST5EDT), so no case is taken over that has the text TZ in its files or in a program it looked up. Not for corpora with after_step (cas). The first try:
+  popt 105 of 105 cases of WEGA without a run, cpp and cparse all their identical ones.
+- INPUT_FILES (files of the tree the program only works on: the original's on both sides) and exit statuses of programs whose main ends without exit (RC_UNDEFINED of their own corpus counts in every corpus).
+- The first full run, both systems (9.6 h of single runs): ZEUS 230 of 270 corpora identical, 21834 of 22143 cases. All differences looked at so far were the harness (modes, input files, exit statuses, stack
+  left over) but one: val died in the shipped build (issue #451, corrected there; it was compiled without -DSHIPPED). ld r129 is marked (issue #79). WEGA: 214 of 324 corpora, 18723 of 24785 cases; to be judged.
+- The trees have the modes of the original system, WEGA then those of ZEUS (keepmodes.py twice).

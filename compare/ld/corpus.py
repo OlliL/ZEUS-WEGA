@@ -19,6 +19,7 @@ PROG = 'ld'
 CANDIDATES = {'wega': 'src/common/cmd/ld/ld', 'host': 'host/ld/ld'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['lib/libc.a']	# what the cases work on: the original's on both sides
 ROOT_FILES = ['lib/crt0.o', 'lib/libc.a']
 PREP_FILES = ['bin/cc', 'bin/ar', 'usr/bin/ranlib', 'bin/ld', 'lib/libc.a', 'lib/crt0.o', 'lib/cpp', 'lib/cparse', 'lib/codgen',
               'lib/popt', 'bin/cas', 'usr/include']

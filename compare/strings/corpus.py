@@ -13,6 +13,7 @@ PROG = 'strings'
 CANDIDATES = {'wega': 'src/common/cmd/strings'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['usr/bin/whoami', 'usr/bin/neqn']	# what the cases work on: the original's on both sides
 TIMEOUT = 30
 RC_UNDEFINED = True   # main ends without exit (3BSD)
 

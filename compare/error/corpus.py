@@ -13,6 +13,7 @@ PROG = 'error'
 CANDIDATES = {'wega': 'src/common/cmd/error/error'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['bin/echo']	# what the cases work on: the original's on both sides
 ROOT_WRITES = ['bin/']	# the cases without editors
 INSTALLED = True	# called from a shell
 TIMEOUT = 60

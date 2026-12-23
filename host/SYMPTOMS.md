@@ -972,7 +972,7 @@ Examples (62, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, 
   putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
-Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, unstable, now and then, kernel differs
+Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, memory fault, segmentation violation, null pointer, address 0, copyright, 21f7, unstable, now and then, kernel differs
 Seen: the original does something wrong or useless; the right code would differ.
 Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says so.
   A corpus case where the shipped build differs while the ZEUS build has the bytes: the original may depend by luck on what lies beside its
@@ -980,6 +980,10 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   To find it: make the case independent of the time first (`operator: at 'TEXT'`: TEXT may hold control characters themselves, not \ooo), then
   `z8k-emu -t` of the shipped program, the addresses turned into functions (`nm`), from the signal handler on. The shipped build must
   behave as the original: corrected there under `#ifdef SHIPPED`.
+  "Memory fault" of the shipped program only, where the original ends well: it goes through a null pointer. At address 0 of the original stands the
+  copyright text (`e80b "COPR. ..."`), in the shipped build at once the code of crt0 (`21f7`), another number and so another way (val, an empty queue,
+  issue #451). In the trace the wrong pointer has the value 21f7. The program that dies may be one that the tested one starts (admin -h runs val).
+  A correction under `#ifdef SHIPPED` that changes nothing: look into the log for `-DSHIPPED` in the line of its compiler (a CFLAGS84 of its own without $(SHIP)).
   A fault that does not show on ZEUS can show on WEGA, since the kernels differ: a read with VMIN 0 and VTIME 0 sleeps in the kernel of ZEUS and
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is

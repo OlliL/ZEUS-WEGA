@@ -13,6 +13,7 @@ PROG = 'prof'
 CANDIDATES = {'wega': 'src/common/cmd/prof'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['bin/echo', 'lib/libc.a']	# what the cases work on: the original's on both sides
 TIMEOUT = 60
 
 

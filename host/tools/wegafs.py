@@ -237,7 +237,8 @@ class Disk(Image):
 
     def free_data(self, ino):
         """the blocks of a file back onto the free list (mkfs.c bfree)"""
-        for b in [b for b in self.blocks(ino) if b] + [a for a in ino.addr[10:12] if a]:
+        inner = [be(self.block(ino.addr[11]), 4 * i, 4) for i in range(BSIZE // 4)] if ino.addr[11] else []
+        for b in [b for b in self.blocks(ino) if b] + [a for a in inner + list(ino.addr[10:12]) if a]:
             nfree = be(self.sb, 6, 2)
             if nfree >= 50:
                 self.put(b, self.sb[6:8] + self.sb[8:208])

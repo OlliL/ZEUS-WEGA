@@ -13,6 +13,7 @@ PROG = 'lorder'
 CANDIDATES = {'wega': 'src/common/cmd/lorder.sh'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
+INPUT_FILES = ['lib/libc.a']	# what the cases work on: the original's on both sides
 INSTALLED = True
 TIMEOUT = 120
 
