@@ -66,12 +66,14 @@ expect: output contains 'No 300 baud dialers on this system'
 # ---- with a terminal on the line (machine: line; what it got is in peer.log) ----
 
 == login
-# man: ct dials, starts getty on the line and waits for its end: the login of a user at the terminal
+# man: ct dials, starts getty on the line and waits for its end: the login of a user at the terminal (who waits a moment
+# behind the prompt)
 -- acu
 expect 4711
 -- peer
 timeout 60
 expect login:
+wait 5
 send nobody\r
 timeout 20
 expect ssword:

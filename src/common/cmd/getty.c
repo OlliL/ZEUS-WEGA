@@ -255,7 +255,11 @@ char **argv;
 		tmode.c_cc[VQUIT] = CQUIT;
 		tmode.c_cc[VERASE] = CERASE;
 		tmode.c_cc[VKILL] = CKILL;
+#ifdef SHIPPED
+		tmode.c_cc[VMIN] = 1;	/* as WEGA 3.1: with 0 the read of the name ends at once (issue #615) */
+#else
 		tmode.c_cc[6] = 1;	/* not VMIN (issue #615) */
+#endif
 		tmode.c_cc[VTIME] = 0;
 		ioctl(0, TCSETAF, &tmode);
 		ttype = gettype(line);

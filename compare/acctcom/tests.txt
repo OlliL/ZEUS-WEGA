@@ -8,7 +8,7 @@
 machine: time 410263200
 host: python3 -c "open('p','wb').write(bytes.fromhex('000000000000000018739200003c001e02580028040000086c7300000000000000000064000000001873920002580078025800c8040000086363000000000000010000020000000018743ac0003c001e02580028040000087368000000000000'))"
 step: acctcom p
-expect: output contains 'ls         wega'
+expect: output contains 'ls         zeus'
 expect: output contains 'COMMAND'
 
 == backward
@@ -106,8 +106,8 @@ step: acctcom -u 0 p
 -- case
 machine: time 410263200
 host: python3 -c "open('p','wb').write(bytes.fromhex('000000000000000018739200003c001e02580028040000086c7300000000000000000064000000001873920002580078025800c8040000086363000000000000010000020000000018743ac0003c001e02580028040000087368000000000000'))"
-step: acctcom -u wega p
-expect: output contains 'ls         wega'
+step: acctcom -u zeus p
+expect: output contains 'ls         zeus'
 
 == user-unknown
 # man: -u ? the records without a known user

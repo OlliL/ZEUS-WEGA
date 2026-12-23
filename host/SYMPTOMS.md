@@ -972,7 +972,7 @@ Examples (62, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, 
   putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
-Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index
+Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, unstable, now and then, kernel differs
 Seen: the original does something wrong or useless; the right code would differ.
 Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says so.
   A corpus case where the shipped build differs while the ZEUS build has the bytes: the original may depend by luck on what lies beside its
@@ -980,6 +980,9 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   To find it: make the case independent of the time first (`operator: at 'TEXT'`: TEXT may hold control characters themselves, not \ooo), then
   `z8k-emu -t` of the shipped program, the addresses turned into functions (`nm`), from the signal handler on. The shipped build must
   behave as the original: corrected there under `#ifdef SHIPPED`.
+  A fault that does not show on ZEUS can show on WEGA, since the kernels differ: a read with VMIN 0 and VTIME 0 sleeps in the kernel of ZEUS and
+  returns 0 at once in that of WEGA (getty, issue #615). An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
+  worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
 Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags

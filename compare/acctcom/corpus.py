@@ -9,10 +9,12 @@ sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
 import casefile  # noqa: E402
 
 NAME = 'acctcom'
-ORIG = 'usr/bin/acctcom'
+VERSION = '3.21'
+ORIG = 'bin/acctcom'
 PROG = 'acctcom'
 CANDIDATES = {'wega': 'src/common/cmd/acct/acctcom'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
 TIMEOUT = 30
 
 

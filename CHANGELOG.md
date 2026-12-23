@@ -41,7 +41,7 @@ begins behind `1929601c`.
 - **m4** defines `unix` (in WEGA `wega` too); **uimage** says "not unix compatible".
 - **fsdb**, **kdb**, **quot**, **timex**, **ps**, **pstat**, **fsck**, **init**, **xq**, **plzcg**, **LOAD** name ZEUS, `/zeus` and Z8000 (ZEUS only; in WEGA: WEGA, `/wega`, U8000 as before).
 - ZEUS only (WEGA as before): the time zone PST8PDT, `tty3` in `/etc/inittab`, the user zeus, the times of `crontab`, the holidays of 1984, the devices of `L-devices`, the disk zd in **units**, the help of **more** in English, the news item `zeus`, the American word lists of **spell**.
-- **/etc/passwd**: a new user `guest`, and `local`, both without a password (WEGA 3.1: `local` locked, no `guest`); the home directory of `uucp` is `/usr/lib/uucp`, its password another one.
+- **/etc/passwd**: a new user `guest`, and `local`, both without a password (WEGA 3.1: `local` locked, no `guest`); the home directory of `uucp` is `/usr/lib/uucp`, its password another one. The file is that of ZEUS but for the line of the superuser.
 - **whodo**: takes the columns of `ps -af` (WEGA 3.1: `ps -a`).
 - **adduser**: finds the free user number in one pass over the numbers in use; an empty answer or one of several words is no syntax error any more.
 - **strprint**: waits 5 seconds before it removes the file that lpr prints.
@@ -103,7 +103,8 @@ begins behind `1929601c`.
 - **uucp**, **uux**, **uucico**: a copy into a directory no longer takes the search permission from the directory (#403).
 - **dqueuer**: its functions for the signals SEGV to PIPE are installed (#305).
 - **acctdusg**: a login name of 8 characters has room for its end.
-- **vi** and **leave**, faults only of builds after WEGA 3.1: the interrupt in the command mode of vi was lost (#633); leave went on calling with nobody logged in (#636).
+- **vi**, **leave** and **getty**, faults only of builds after WEGA 3.1: the interrupt in the command mode of vi was lost (#633); leave went on calling with nobody logged in (#636);
+  getty ended when the login name was not typed at once, as the kernel of WEGA returns from a read with VMIN 0 (#615).
 - **prs**: the two-letter keywords (`:Dt:`, `:DL:`, `:FL:` ...) and with them the default output are expanded (#446).
 - **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change a delta of another user; WEGA 3.1 asked for the owner of both.
 - **admin**, **get**, **prs**, **rmchg**: the messages for included and excluded deltas come again (#449; not yet in comb, delta, unget).
