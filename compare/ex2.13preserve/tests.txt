@@ -263,7 +263,7 @@ step: ex a
 operator: type '$a\nadded\n.\npreserve\n'
 operator: at 'reserved' type 'q!\n'
 step: sh -c 'for i in /usr/spool/mail/*; do echo == $i; cat $i; done; ls /usr/preserve /tmp'
-step: ex -r a
-stdin: k1
+step: sh -c 'ex -r a <k1 2>&1 | cat'
 step: cat b
-expect: output contains 'added'
+expect: output contains '"b" [New file] 3 lines, 24 characters'
+expect: file b contains "added"

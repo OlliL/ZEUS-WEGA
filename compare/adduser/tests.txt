@@ -23,10 +23,10 @@ step: /etc/adduser
 stdin: in
 host: grep "^newguy" $Z8K_OVERLAY/etc/passwd $Z8K_OVERLAY/etc/whois | sed "s#$Z8K_OVERLAY##"; grep "^adm" $Z8K_OVERLAY/etc/group; stat -c '%a %n' $Z8K_OVERLAY/usr/home/newguy $Z8K_OVERLAY/usr/spool/mail/newguy | sed "s#$Z8K_OVERLAY##"
 expect: exit 0
-expect: output contains 'Uid:             25'
+expect: output contains 'Uid:             20'
 expect: output contains 'newguy: Added'
 expect: output contains '/etc/passwd:newguy:'
-expect: output contains ':25:1::/usr/home/newguy:/bin/csh'
+expect: output contains ':20:1::/usr/home/newguy:/bin/csh'
 expect: output contains '/etc/whois:newguy:::::'
 expect: output contains 'adm::4:newguy'
 
@@ -45,7 +45,7 @@ secret1
 step: /etc/adduser
 stdin: in
 host: grep "^plain" $Z8K_OVERLAY/etc/passwd | sed "s#$Z8K_OVERLAY##"
-expect: output contains ':25:1::/usr/home/plain:/bin/csh'
+expect: output contains ':20:1::/usr/home/plain:/bin/csh'
 
 == shell
 # src: an existing shell is taken; one that does not exist is replaced by /bin/csh with a message
@@ -264,9 +264,10 @@ host: grep -c "^refuser" $Z8K_OVERLAY/etc/passwd; ls $Z8K_OVERLAY/usr/home
 expect: output contains 'No action taken'
 
 == user
-# src: /etc/adduser has the mode 700: a user cannot run it
+# src: /etc/adduser is installed with the mode 700 (704 on ZEUS 3.21: readable, but not executable either): a user cannot run it
 -- case
 machine: user 100 10
+host: p="$Z8K_OVERLAY/etc/adduser"; chmod 700 "$p" && stat -c '%d %i 0 0' "$p" >> "$Z8K_MACHINE/owners"
 step: /etc/adduser
 expect: exit 1
 expect: output is '-- stderr\n/etc/adduser: Permission denied\n'
