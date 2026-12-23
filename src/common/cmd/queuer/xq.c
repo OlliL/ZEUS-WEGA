@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]xq.c\t2.1  11/18/83 16:17:44 - Zilog Inc";
+static char sccsid[] = "@[$]xq.c\t2.2  05/26/84 15:36:02 - Zilog Inc";
 
 /*
  * xq: the requests, queues and devices of the spooler (xq(1)): without options the summary; -d SEQN-list deletes
@@ -38,8 +38,9 @@ static int su;
 static struct acfhdr *acf;
 static int dfd;
 static long x68;
+static char optc;
 static struct qd *qdlist;
-static int x6e;
+static int x72;
 static struct seq *seqlist;
 static struct qd **qdtail;
 static int x74;
@@ -62,6 +63,7 @@ char **argv;
 	int sig;
 	int pid;
 	int sigq;
+	int bad;
 	struct passwd *pw;
 	struct Dstat ds;
 	struct cstat cs;
@@ -197,6 +199,67 @@ char **argv;
 			fprintf(stderr, "%s: forms not implemented at this time\n", prog);
 			exit(-1);
 
+		case 5:
+			done = 1;
+			qstat();
+			bad = 0;
+			switch (optc) {
+
+			case 'R':
+			case 'r':
+				cs.cs_prio = 0;
+				break;
+
+			case 'N':
+			case 'n':
+				cs.cs_prio = 1;
+				break;
+
+			case 'D':
+			case 'd':
+				cs.cs_prio = 2;
+				break;
+
+			default:
+				fprintf(stderr, "unknown priority, known ones are: R, N, or D\n");
+				bad = 1;
+				break;
+			}
+			if (!bad) {
+				lseek(dfd, (long)OFF(cs, cs_prio), 0);
+				write(dfd, (char *)&cs.cs_prio, 2);
+			}
+			sigq = 1;
+			break;
+
+		case 8:
+			done = 1;
+			qstat();
+			bad = 0;
+			switch (optc) {
+
+			case 'F':
+			case 'f':
+				cs.cs_select = 0;
+				break;
+
+			case 'S':
+			case 's':
+				cs.cs_select = 1;
+				break;
+
+			default:
+				fprintf(stderr, "unknown select option, known ones are: F or S\n");
+				bad = 1;
+				break;
+			}
+			if (!bad) {
+				lseek(dfd, (long)OFF(cs, cs_select), 0);
+				write(dfd, (char *)&cs.cs_select, 2);
+			}
+			sigq = 1;
+			break;
+
 		default:
 			fprintf(stderr, "%s: unknown option: %s\n", prog, *argv);
 			exit(-1);
@@ -269,6 +332,34 @@ struct acfhdr *hp;
 				exit(-1);
 				break;
 			}
+			break;
+
+		case 'c':
+			if (uid && gid) {
+				fprintf(stderr, "%s: unknown option: %s\n", prog, cp);
+				exit(-1);
+			}
+			if (cp[2]) {
+				fprintf(stderr, "%s: unknown option: %s\n", prog, cp);
+				exit(-1);
+			}
+			switch (cp[1]) {
+
+			case 'p':
+				ret = 5;
+				break;
+
+			case 's':
+				ret = 8;
+				break;
+
+			default:
+				fprintf(stderr, "%s: unknown option: %s\n", prog, cp);
+				exit(-1);
+				break;
+			}
+			optc = **av++;
+			--*argcp;
 			break;
 
 		case 'd':

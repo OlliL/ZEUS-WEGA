@@ -48,6 +48,9 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cpio**: the option `-h` swaps the bytes of the binary headers (an archive of a machine with the other byte order).
 - **flow**: the option `-I` for cpp (at most eight), in front or between the files.
 - **more**, **page**: an unknown option gives the usage message.
+- **xq**: `-q QUEUE -cp R|N|D` sets the priority of a queue (rush, normal, deferred), `-cs F|S` its selection (first in first out, size).
+- **dqueuer**: a signal like SEGV or PIPE is written to the log before the daemon ends; `xq -s` removes the copy of the cancelled file.
+- **nq**, **lpr**: the temporary request file has a name of its own.
 - **adb**: `F` shows a double right (WEGA 3.1 converted its first half as a float); the version line and the kernel's name are those of the system (ZEUS: S8000, `/zeus`).
 - **csh**: `setenv` refuses more than 4000 bytes of environment ("Would exceed string limit"); control characters are written as they are (WEGA 3.1: `^X`); the values taken over from the environment at the start are quoted, an error there does not end the shell.
 - **sh**: a script without `#` or with `#!sh` runs in the shell itself, not in a new /bin/sh; the first 80 bytes (not the first line) decide whether it is no text.

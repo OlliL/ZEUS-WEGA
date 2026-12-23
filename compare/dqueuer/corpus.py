@@ -1,5 +1,5 @@
 """Corpus of dqueuer (host/recon/corpusrun.py): the original /etc/dqueuer against the build (src/common/cmd/queuer: written from
-the binary, the shipped cc, libc-v12), on the cases of compare/dqueuer/tests.txt (host/recon/casefile.py): the options, the
+the binary, ccvq), on the cases of compare/dqueuer/tests.txt (host/recon/casefile.py): the options, the
 errors, and -n (the summary of /usr/spool/queuer/config, no daemon). The others run the daemon
 with the original nq and xq and a backend made in the case (be.c): dispatch, the backend and its end, bad files, signals."""
 import os
@@ -14,7 +14,8 @@ NAME = 'dqueuer'
 ORIG = 'etc/dqueuer'
 PROG = 'dqueuer'
 CANDIDATES = {'wega': 'src/common/cmd/queuer/dqueuer'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'tmp/']	# -n makes the status files of the devices and classes
 ROOT_COPY = ['usr/spool/queuer/config']	# the cfg- cases write their own configuration

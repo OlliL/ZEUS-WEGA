@@ -93,7 +93,6 @@ etc/.contents
 etc/UGETTY
 etc/crash
 etc/ddate
-etc/dqueuer
 etc/dump
 etc/dumpdir
 etc/ff
@@ -136,8 +135,6 @@ usr/bin/greek
 usr/bin/isrio
 usr/bin/learn
 usr/bin/leave
-usr/bin/lpr
-usr/bin/nq
 usr/bin/nroff
 usr/bin/nroffv7
 usr/bin/plz
@@ -151,7 +148,6 @@ usr/bin/troff
 usr/bin/troffv7
 usr/bin/vtzset
 usr/bin/which
-usr/bin/xq
 usr/boot
 usr/dict/.contents
 usr/games/adventure

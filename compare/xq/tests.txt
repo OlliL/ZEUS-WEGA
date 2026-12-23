@@ -749,3 +749,60 @@ step: xq -q lpr:1 -Ud
 step: xq -d 1
 step: /bin/cat /usr/spool/queuer/out
 step: /bin/cat /usr/spool/queuer/logfile
+
+== change-priority
+# src: -cp N|R|D (not in the man page) sets the priority of the queue of -q, which the summary shows; the letter in both cases, another one
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: xq -q lpr -cp N
+step: xq
+step: xq -q lpr -cp D
+step: xq
+step: xq -q lpr -cp r
+step: xq
+step: xq -q lpr -cp n
+step: xq -q lpr -cp d
+step: xq
+step: xq -q lpr -cp x
+step: xq
+step: /etc/dqueuer -k
+
+== change-select
+# src: -cs F|S sets the selection of the queue of -q
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: xq -q lpr -cs S
+step: xq
+step: xq -q lpr -cs f
+step: xq
+step: xq -q lpr -cs s
+step: xq -q text -cs F
+step: xq -q text -cs x
+step: xq
+step: /etc/dqueuer -k
+
+== change-errors
+# src: -c without p or s, with another letter, with letters behind, without -q, with a device, a queue that is not there, without a value
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: xq -q lpr -c N
+step: xq -q lpr -cx N
+step: xq -q lpr -cpp N
+step: xq -cp N
+step: xq -cs F
+step: xq -q lpr:1 -cp N
+step: xq -q none -cp N
+step: xq -q lpr -cp
+step: xq -q lpr -cs
+step: xq
+step: /etc/dqueuer -k
+
+== change-user
+# src: -c is for the super-user and group 0
+-- case
+machine: user 4 1
+step: xq -q lpr -cp N
+step: xq -q lpr -cs S

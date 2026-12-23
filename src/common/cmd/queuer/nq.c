@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]nq.c\t2.6  11/18/83 16:17:32 - Zilog Inc";
+static char sccsid[] = "@[$]nq.c\t2.7  05/29/84 21:03:46 - Zilog Inc";
 
 /*
  * nq: puts files (or the standard input) into a queue of the spooler (nq(1)); lpr is the same file. Each file becomes a
@@ -104,7 +104,7 @@ char **argv;
 	r.rq_form[0] = 0;
 	r.rq_x150[0] = 0;
 	r.rq_x14a = 1;
-	strcpy(tname, REQDIR);
+	strcpy(tname, "/usr/spool/queuer/requestdir/rXXXXXX");
 	mktemp(tname);
 	if ((tfd = creat(tname, 0600)) == -1) {
 		sprintf(buf, "%s: cannot create temporary file: %s", prog, tname);

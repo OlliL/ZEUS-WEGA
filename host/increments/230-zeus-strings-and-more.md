@@ -58,4 +58,7 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   Then sh and rsh (ccvm, <sgtty.h> in defs.h; service.c 2.2: execscr).
   Then csh (ccvm).
   Then adb (ccvm, libz8000; the corpus stays on WEGA 3.1).
+  Then the spooler programs dqueuer, nq (lpr) and xq (ccvq; the modules in common, `queuer/xqmod` is gone).
+  ed is put aside, a question for the owner: ZEUS's (11/15/84) is the ed of System V (`@(#)ed.nocrypt.c 1.1`: -p, tab stops of fspec); the nearest
+  source is ed.c of Ultrix 3.1 in the unix-history-archive, which so far may be copied from for libraries only.
   Not yet: the other programs of several files.

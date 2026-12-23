@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
- "compiler": "ccvm",
+ "compiler": "ccvq",
  "binary": "/usr/bin/xq",
  "functions": {
   "f0000": {
@@ -42,8 +42,10 @@
    "callers": [
     "0x0000"
    ],
-   "note": "ends without return or exit: the exit status is what r2 holds (0 after summary, 188 after a -d with a message, 255 after a device action); case 0 of the switch on the action before the others (its break threaded away); case 4 (-f... forms) falls into the default; the inner switch on the signal in the order 7, 1, 6; the check of the owner of a request as two nested ifs (one if with && takes r5 for the sequence number)",
-   "symptoms": []
+   "note": "ends without return or exit: the exit status is what r2 holds (0 after summary, 188 after a -d with a message, 255 after a device action); case 0 of the switch on the action before the others (its break threaded away); case 4 (-f... forms) falls into the default; the inner switch on the signal in the order 7, 1, 6; the check of the owner of a request as two nested ifs (one if with && takes r5 for the sequence number) ZEUS: the actions 5 (-cp) and 8 (-cs) behind 4; `bad` between sigq and pw (the frame); optc is a char in front of qdlist, x72 an unused word (the places of the data).",
+   "symptoms": [
+    "S-DATA-STRINGS"
+   ]
   },
   "parseopt": {
    "file": "xq.c",
@@ -55,8 +57,10 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "-s: kflag, oflag set when uid or gid is 0, else the error; -f falls into -o after exit",
-   "symptoms": []
+   "note": "-s: kflag, oflag set when uid or gid is 0, else the error; -f falls into -o after exit ZEUS: -c in front of -d; the value is its first letter (issue #624).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
   },
   "devstat": {
    "file": "xq.c",
@@ -394,81 +398,6 @@
    "symptoms": []
   }
  },
- "coverage": {
-  "measured": "2026-12-21",
-  "reached": 2328,
-  "of": 2864,
-  "functions": {
-   "main": {
-    "reached": "274/317"
-   },
-   "parseopt": {
-    "reached": "424/436"
-   },
-   "opendest": {
-    "reached": "63/70"
-   },
-   "digest": {
-    "reached": "183/187"
-   },
-   "freeacf": {
-    "reached": "0/43"
-   },
-   "catch": {
-    "reached": "0/10"
-   },
-   "summary": {
-    "reached": "401/525"
-   },
-   "seqno": {
-    "reached": "129/136"
-   },
-   "getlkpid": {
-    "reached": "56/63"
-   },
-   "signalq": {
-    "reached": "36/39"
-   },
-   "setpid": {
-    "reached": "0/47"
-   },
-   "lock": {
-    "reached": "18/21"
-   },
-   "openlog": {
-    "reached": "19/23"
-   },
-   "qlog": {
-    "reached": "102/142"
-   },
-   "getstat": {
-    "reached": "15/17"
-   },
-   "setstat": {
-    "reached": "53/70"
-   },
-   "delreq": {
-    "reached": "98/134"
-   },
-   "addname": {
-    "reached": "0/26"
-   },
-   "rmnames": {
-    "reached": "0/15"
-   },
-   "closeacf": {
-    "reached": "0/6"
-   },
-   "abbrev": {
-    "reached": "0/37"
-   },
-   "scan": {
-    "reached": "130/144"
-   },
-   "qsleep": {
-    "reached": "0/29"
-   }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
- }
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "The source is the one of ZEUS 3.21 (05/84), byte-identical for ZEUS with -DZEUS (the title of the summary): ccvq (the shipped passes with the codgen of OLD_D65: OFF(s, m) of the first member is subtracted at run time), the modules in common for the three programs. The addresses of the functions are those of WEGA 3.1."
 }

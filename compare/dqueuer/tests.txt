@@ -1269,7 +1269,7 @@ step: /bin/cat /usr/spool/queuer/logfile
 expect: output contains 'error while parsing. Cannot continue'
 
 == signals
-# the signals to the daemon: EMT (7) looks for requests, USR1 (10) reads the configuration, TERM (15) ends it, the others end it without a word (the functions for them are never installed)
+# the signals to the daemon: EMT (7) looks for requests, USR1 (10) reads the configuration, TERM (15) ends it, the others are written to the log and end it (issue #305: not in WEGA 3.1)
 -- L/usr/spool/queuer/in/f
 eins
 zwei

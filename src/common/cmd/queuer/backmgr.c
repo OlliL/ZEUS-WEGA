@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]backmgr.c\t2.5  09/12/83 22:21:36 - Zilog Inc";
+static char sccsid[] = "@[$]backmgr.c\t2.6  05/26/84 16:06:52 - Zilog Inc";
 
 /*
  * backmgr.c: what the grandchild of dqueuer does for one request: it takes over the device (the pid in the request
@@ -307,6 +307,7 @@ cancel()
 	setstat(2, 6, -1, 0L);
 	if (delreq(5, boff, breq->rq_next, bname, bdir))
 		qlog(23, "unable to delete request after printing", 1);
+	unlink(breq->rq_x73);
 	exit(0);
 }
 

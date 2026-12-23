@@ -1,9 +1,8 @@
-#ifdef NQXQ
-/* the get of 11/18/83 in nq and xq */
-static char sccsid[] = "@[$]summary.c\t2.2  11/18/83 16:21:54 - Zilog Inc";
-#define	TITLE	"\nwega Printer Spooler: (%s) Number of entries: %d\n"
+static char sccsid[] = "@[$]summary.c\t2.2  05/26/84 15:42:26 - Zilog Inc";
+
+#ifdef ZEUS
+#define	TITLE	"\nZeus Printer Spooler: (%s) Number of entries: %d\n"
 #else
-static char sccsid[] = "@[$]summary.c\t2.2  09/12/83 22:12:09 - Zilog Inc";
 #define	TITLE	"\nWega Printer Spooler: (%s) Number of entries: %d\n"
 #endif
 

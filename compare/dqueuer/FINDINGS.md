@@ -12,52 +12,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | for (c = acf->h_class.p; c; ...) shares the tail of init and step (same offset 0xA); if/else around the kill block merges the error tails; return after exit(-1). |
+| main | 0x0042 | for (c = acf->h_class.p; c; ...) shares the tail of init and step (same offset 0xA); if/else around the kill block merges the error tails; return after exit(-1). ZEUS installs the functions for the signals 4 to 8 and 10 to 13 (issue #305). |
 | sched | 0x051c | sched: the three conditions after the open of a device are an if / else if / else if chain with one skip block each (a single \|\| condition or a goto lays the block out elsewhere). |
 | dispatch | 0x0708 | Odd forms, found by script (tmp combinations, popt trace): the request loop is `while (off)`, the read error `off = 0; continue;` (it jumps into the store of the step); `if (getlkpid(...)) { next: off = req.rq_next; continue; }` puts the step in front of the body (popt merges the step of the loop end into it); the best-selection chain ends with an empty `else ;` (the first `found++` stays, the `prio == best` chain goes behind the body) and the block of the best request with `goto next` (its end jumps to that step: `off = req.rq_next; continue;` there gives a second copy in rr4). The OFF of rq_pid: ccvq, `off + (long)OFF(req, rq_pid)`. Without one of these popt keeps the chain inline or does not turn the loop. |
 | backmgr | 0x1d8c | setpid(bestfd, boff + (long)OFF(req, rq_pid), ...): ccvq (OLD_D68) and the offset on the right; status>>8 and boff + (long)OFF(...) as the other calls. |
+| cancel | 0x28be | ZEUS removes the temporary file of the request (rq_x73). |
 | summary | 0x2978 | switch(mode){case 0: ...; case 1: break;} gives the dead cp of the original. The string order of the data fixes the source: the ?: of getlkpid inside the printf, `if (c->c_sp == 0) printf("UNKNOWN  "); else {...}`, `if (ds.Dpgsdone != -1) ... else ...`. getlkpid(fd, off + (long)OFF(req, rq_pid), off + (long)OFF(req, rq_lock)): ccvq (OLD_D68). |
 | qlog | 0x3874 | the second switch on sev has `default:` with FATAL (exit(-1)): the cpir miss goes to the exit (seen only strictly). |
 | setstat | 0x3a98 | lseek(fd, (long)OFF(ds, Dstatus), 0): the x - x of the frame offsets by ccvq (OLD_D68). |
 | delreq | 0x3b70 | Its calr to seqno sets the module boundary: icom.c starts with seqno, getlkpid, signalq (not acfdigest.c, after catch); they use no data, so the data cannot tell. nq and xq have the same calr with the same distance. |
 | scan | 0x40ba | path[130] (as movebad): the frame 0xa2. |
-
-## Not reached by the corpus
-
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3659 of 5048 instructions of the own code (72 %). Functions of the shared spooler modules it never calls (84 % without them); errors of lkdata, fork and write; the messages of parse in the log (B1f).
-
-| Function | Reached | Reason (the program's when empty) |
-|---|---|---|
-| abbrev | 0/37 |  |
-| addname | 0/26 |  |
-| backmgr | 792/931 |  |
-| catch | 0/10 |  |
-| delreq | 56/134 |  |
-| device | 234/321 |  |
-| digest | 167/187 |  |
-| dispatch | 413/470 |  |
-| finddest | 0/70 |  |
-| findreq | 0/10 |  |
-| freeacf | 36/43 |  |
-| getlkpid | 56/63 |  |
-| getstat | 15/17 |  |
-| lock | 19/21 |  |
-| main | 323/370 |  |
-| movebad | 28/36 |  |
-| openlog | 0/23 |  |
-| parse | 132/152 |  |
-| parsedest | 0/91 |  |
-| qlog | 124/142 |  |
-| qsleep | 25/29 |  |
-| queue | 332/420 |  |
-| reparse | 83/108 |  |
-| reparsesig | 7/52 |  |
-| rmnames | 0/15 |  |
-| scan | 104/144 |  |
-| sched | 126/140 |  |
-| seqno | 129/136 |  |
-| setpid | 27/47 |  |
-| setstat | 68/70 |  |
-| signalq | 34/39 |  |
-| summary | 161/525 |  |
-| term | 6/7 |  |

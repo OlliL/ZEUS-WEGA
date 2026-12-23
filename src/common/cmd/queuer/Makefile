@@ -1,10 +1,8 @@
-# queuer: the files of the spooler queue in /usr/spool/queuer (the files of the WEGA root; no source in System III, Plexus or 4.4BSD):
-# config (the configuration of dqueuer) and logfile (empty), and the program dqueuer (etc/dqueuer: no source known,
-# written from the binary, 2.x 09/12/83; ccvq: the shipped passes with the codgen of OLD_D65, libc-v12; byte-identical) and xq
-# (usr/bin/xq: xq.c 2.1 11/18/83, no source known, written from the binary; ccvq, split I/D, the shipped libc (-lc of the
-# guest); the modules acfdigest, summary, icom, misc as dqueuer's, with the stamps of their get of 11/18/83 (-DNQXQ, objects
-# in xqmod/)) and nq (usr/bin/nq, its hard link usr/bin/lpr: nq.c 2.6 11/18/83, no source known, written from the binary;
-# as xq, without summary).
+# queuer: the files of the spooler queue in /usr/spool/queuer (no source in System III, Plexus or 4.4BSD): config (the
+# configuration of dqueuer) and logfile (empty), and the programs of ZEUS 3.21 (05/84; no source known, written from the
+# binaries): dqueuer (etc/dqueuer), xq (usr/bin/xq) and nq (usr/bin/nq, its hard link usr/bin/lpr), with the modules
+# acfdigest, icom, misc and summary in common. ccvq: the shipped passes with the codgen of OLD_D65; split I/D; the libc of
+# the system.
 #
 #   make                       build ./dqueuer, ./xq and ./nq
 #   make install PREFIX=dir    install dir/etc/dqueuer, dir/usr/bin/xq, dir/usr/bin/nq (4751; lpr a link of nq) and below dir/usr/spool/queuer (config mode 664, logfile mode 640)
@@ -19,17 +17,18 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 CC = ccvw
-# the libc of WEGA 3.1 (libc-v21.a: vw, increment 205)
-LIBC = ../../../../old/lib/libc-v21.a
+# the libc of the system
+LIBC = ../../lib/libc/build/nonseg/libc.a
 SHELL = /bin/sh
 
 CCVQ = ccvq
+# the system (-DWEGA, -DZEUS; ../../../Makefile): the objects depend on vdef (vdef.sh)
+VDEF = -DWEGA
 CAS = casvw
 LD = ldvw
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
-LIBC_V12 = ../../../../old/lib/libc-v12.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
 # ($(RUN): the emulator; empty on WEGA itself)
@@ -38,16 +37,16 @@ CRT0MODE =
 # the modules shared with nq and xq: acfdigest icom misc
 DQOBJ = dqueuer.o qparse.o backmgr.o summary.o acfdigest.o icom.o misc.o
 
-# the modules of xq: the get of 11/18/83
-XQOBJ = xq.o xqmod/acfdigest.o xqmod/summary.o xqmod/icom.o xqmod/misc.o
+# the modules of xq
+XQOBJ = xq.o acfdigest.o summary.o icom.o misc.o
 
 # the modules of nq: the get of 11/18/83
-NQOBJ = nq.o xqmod/acfdigest.o xqmod/icom.o xqmod/misc.o
+NQOBJ = nq.o acfdigest.o icom.o misc.o
 
 all: dqueuer xq nq
 
-dqueuer: crt0.o $(DQOBJ) $(LIBC_V12)
-	$(LD) -i -e start -o $@ crt0.o $(DQOBJ) $(LIBC_V12)
+dqueuer: crt0.o $(DQOBJ) $(LIBC)
+	$(LD) -i -e start -o $@ crt0.o $(DQOBJ) $(LIBC)
 
 crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh dqueuer > $@
@@ -56,9 +55,9 @@ crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
 .c.o:
-	$(CCVQ) $(CFLAGS) -c $(INC) $<
+	$(CCVQ) $(CFLAGS) $(VDEF) -c $(INC) $<
 
-$(DQOBJ) $(XQOBJ) $(NQOBJ): queuer.h
+$(DQOBJ) xq.o nq.o: queuer.h vdef
 
 xq: crt0-xq.o $(XQOBJ)
 	$(LD) -i -e start -o $@ crt0-xq.o $(XQOBJ) $(LIBC)
@@ -78,15 +77,10 @@ crt0-nq.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-nq.o: crt0-nq.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-nq.s; fi
 
-# the modules of nq and xq (-DNQXQ) in xqmod/
-xqmod/acfdigest.o: acfdigest.c
-	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../acfdigest.c
-xqmod/summary.o: summary.c
-	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../summary.c
-xqmod/icom.o: icom.c
-	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../icom.c
-xqmod/misc.o: misc.c
-	cd xqmod ; $(CCVQ) $(CFLAGS) -DNQXQ -c -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head ../misc.c
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:
 
 install: dqueuer xq nq
 	sh ../../../mkdirs.sh $(PREFIX)/etc
@@ -99,10 +93,10 @@ install: dqueuer xq nq
 	sh ../../etc/sys.sh $(VARIANT) < config > $(PREFIX)/usr/spool/queuer/config ; chmod 664 $(PREFIX)/usr/spool/queuer/config
 	cp logfile $(PREFIX)/usr/spool/queuer/logfile ; chmod 640 $(PREFIX)/usr/spool/queuer/logfile
 
-# make shipped: LIBC_V12=/lib/libc.a, the library of the guest
+# make shipped: LIBC=/lib/libc.a, the library of the guest
 /lib/libc.a:
 
 clean:
-	rm -f acfdigest.o backmgr.o crt0-nq.o crt0-xq.o crt0.o dqueuer.o icom.o misc.o nq.o qparse.o summary.o xq.o crt0.s crt0-xq.s crt0-nq.s dqueuer xq nq ; rm -f xqmod/acfdigest.o xqmod/icom.o xqmod/misc.o xqmod/summary.o
+	rm -f acfdigest.o backmgr.o crt0-nq.o crt0-xq.o crt0.o dqueuer.o icom.o misc.o nq.o qparse.o summary.o xq.o crt0.s crt0-xq.s crt0-nq.s dqueuer xq nq vdef
 
 .PHONY: all install clean

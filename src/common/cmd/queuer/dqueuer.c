@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]dqueuer.c\t2.6  09/12/83 22:01:02 - Zilog Inc";
+static char sccsid[] = "@[$]dqueuer.c\t2.6  05/26/84 16:03:17 - Zilog Inc";
 
 /*
  * dqueuer.c: the spooler daemon. It reads the configuration file into the active configuration file, keeps the pid
@@ -32,6 +32,7 @@ static struct acfhdr *acf;
 char *strcpy(), *strcat(), *getlogin(), *mktemp();
 long lseek(), time();
 int (*signal())();
+static catchsegv(), catchtrap(), catchiot(), catchfpe(), catchemt(), catchbus(), catchill(), catchsys(), catchpipe();
 FILE *fopen();
 struct acfhdr *digest(), *reparse();
 int term(), reparsesig(), emt();
@@ -168,6 +169,15 @@ char **argv;
 	signal(1, 1);
 	signal(2, 1);
 	signal(3, 1);
+	signal(4, catchill);
+	signal(5, catchtrap);
+	signal(6, catchiot);
+	signal(7, catchemt);
+	signal(8, catchfpe);
+	signal(10, catchbus);
+	signal(11, catchsegv);
+	signal(12, catchsys);
+	signal(13, catchpipe);
 	signal(14, 1);
 	if (rflag)
 		acf = reparse(acf);
