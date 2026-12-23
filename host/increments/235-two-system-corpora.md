@@ -82,6 +82,6 @@ Status: active (owner 2026-12-23), before the next programs of 230.
 - The emulator let a user start a program without the x bit for them when it was the first one of a case (clri, link, dqueuer, sysgen, kdb ...); now "Permission denied", exit status 126, and the
   runner starts a script of the tree so that the exec is refused. The cases of 20 programs expected the old behaviour and are corrected.
 - Files the cases only work on are the original's on both sides (INPUT_FILES) in adb, gld, LOAD, fc, fsc, news, nroff, troff too; the memory image `core` counts by its size.
-- Open: mandbmgr and whodo run on WEGA only, mkmachine.py cannot make the memory of the kernel of ZEUS.
+- Open: mandbmgr and whodo run on WEGA only, mkmachine.py cannot make the memory of the kernel of ZEUS (collected in 255).
 - The complete checkall of the night 2026-12-24 said FAILED: its judging line took "NAME SYSTEM" for one word (every corpus failed; corrected), and three cases held the time of the day or of the build
   (newinstall yes-small, tar absolute, uux none; corrected). The corpora with marks run again on the next day without the store, to find such cases: the same results.
