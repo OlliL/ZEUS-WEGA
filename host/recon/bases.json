@@ -4023,5 +4023,14 @@
   "none": [
    "makedir"
   ]
+ },
+ "src/common/cmd/300.c": {
+  "base": "sys3 usr/src/cmd/300.c"
+ },
+ "src/common/cmd/300s.c": {
+  "base": "sys3 usr/src/cmd/300s.c"
+ },
+ "src/common/cmd/450.c": {
+  "base": "sys3 usr/src/cmd/450.c"
  }
 }

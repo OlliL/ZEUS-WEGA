@@ -844,6 +844,11 @@ Remedy:
      `static char nullstr[]` declared behind the function that uses it (doprnt).
   6. The shipped scc puts the strings of a function in front of the data that follow, the old one at the end of the
      module (cas parser.c, yacc output).
+  7. Strings made by xstr (ex; keywords: xstr, mkstr, strings file, end of a string): the data equal, but a reference goes to the same text
+     at the end of another, later string: the sources went through xstr again with the file `strings` already full (it finds the newest
+     string with that end first). The reference that goes to a middle string says what the file held at that time. Texts no source uses
+     are debugging code of a former build: the file is never emptied. They are kept in a file of their own that only xstr reads
+     (exdebug.c, exdebug2.c of ex, 2026-12-23).
   7. The same literal several times in one module, each in a function of its own with the same body: the original has
      copies of a function (yacc: "\n fatal error: " four times: error() of System III split by the type of the
      argument, pointer, int, char, two ints, because a pointer is 32 bits in the segmented model); the callers choose
@@ -855,8 +860,8 @@ Remedy:
   WEGA's binaries have `- 87wega3.2` (the WEGA developers rewrote them; malloc 3.3 of the libc of 09/83, old/lib/libc
   malloc.c); the strings of ZEUS's own sources have the form `@(#)NAME\t1.2  8/27/84 - Zilog Inc` (cpp, popt; cparse and
   codgen 8/28/84).
-Examples (12, generated): SEND getch, acctcom (library), chkin main, chkwhat main, cparse getword, dd chkres, dqueuer
-  summary, expr yyparse, gopt setsym, scparse getword, xq main, yacc error
+Examples (13, generated): SEND getch, acctcom (library), chkin main, chkwhat main, cparse getword, dd chkres, dqueuer
+  summary, ex commands, expr yyparse, gopt setsym, scparse getword, xq main, yacc error
 
 ### S-DATA-BSS  the globals lie at other addresses
 Keywords: bss, globals, common, .comm, order of the globals, first mention, link order, declaration order, static,
@@ -874,6 +879,10 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   function or variable that is not in it is static. The table itself: `ld -X` and no strip in the install; the names of the objects are in it
   (link `crt0.o`, not `crt0-NAME.o`); an order of `__callex, _exit, _environ, _main` is kind `old` in crt0.list; a name too early in it
   is a tentative `char x[];` where the original has `extern` (backend.c of ZEUS 3.21, 2026-12-23).
+  The pairs of numbers can also be counted without a listing, from the two binaries word by word; a number that is the same in both by
+  chance gives a wrong vote: the sizes must fill the bss without an overlap or a gap (ex, 280 variables, 2026-12-23).
+  Data short by 2 bytes between two known tables: the members of the libc with data between them in the link (`nm -n`); another version
+  of one has that size (sleep with a jump buffer of 10 words in place of 9: ex of ZEUS 3.21, 2026-12-23).
   Also: Initialised globals (also with 0) are data, uninitialised ones bss: a `= 1` adds a data word and moves the bss
   (tar disks); a forward `extern char buf[];` in front of a pointer initialiser keeps buf last; the order of the `.comm`
   lines of a module matters (cc: `_rc` before `__pfile`; doprnt: `_pfile` declared between `_align` and `_doprnt`).

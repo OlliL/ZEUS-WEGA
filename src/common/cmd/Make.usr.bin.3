@@ -1,0 +1,59 @@
+# Make.usr.bin.3: the commands of /usr/bin that only ZEUS 3.21 has (WEGA gets them too): 300 300s 450 which (greek calls the filters: text/shells.d)
+
+# the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
+# behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
+# directory gets it from its caller)
+VARIANT = wega
+SRCTOP = ../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
+include Make.vars
+
+PROGS = 300 300s 450
+
+all: $(PROGS)
+
+# 300, 300s: the filters of the DASI 300 and 300s, System III with the SCCS lines of Zilog; ccv1, libc-v6, the stdio.h of the time (01/83)
+300.o: 300.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) 300.c
+
+300: crt0-300.o 300.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-300.o 300.o $(LIBC_V6)
+
+300s.o: 300s.c
+	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) 300s.c
+
+300s: crt0-300s.o 300s.o $(LIBC_V6)
+	$(LD) -e start -o $@ crt0-300s.o 300s.o $(LIBC_V6)
+
+# 450: the filter of the DASI 450, System III with the SCCS line of Zilog and 8 bits a character (CS8); ccvm, libc-v12 (12/83)
+450.o: 450.c
+	$(CCVM) $(CFLAGS) -c $(INC) 450.c
+
+450: crt0-450.o 450.o $(LIBC_V12)
+	$(LD) -e start -o $@ crt0-450.o 450.o $(LIBC_V12)
+
+crt0-300.s crt0-300s.s crt0-450.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
+
+crt0-300.o: crt0-300.s
+crt0-300s.o: crt0-300s.s
+crt0-450.o: crt0-450.s
+
+crt0-300.o crt0-300s.o crt0-450.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
+
+/lib/libc.a /lib/slibc.a /lib/scrt0.o:
+
+install: $(PROGS)
+	sh ../../mkdirs.sh $(PREFIX)/usr/bin
+	cp 300       $(PREFIX)/usr/bin/300   ; $(STRIP) $(PREFIX)/usr/bin/300   ; chmod 755 $(PREFIX)/usr/bin/300
+	cp 300s      $(PREFIX)/usr/bin/300s  ; $(STRIP) $(PREFIX)/usr/bin/300s  ; chmod 755 $(PREFIX)/usr/bin/300s
+	cp 450       $(PREFIX)/usr/bin/450   ; $(STRIP) $(PREFIX)/usr/bin/450   ; chmod 755 $(PREFIX)/usr/bin/450
+	cp which.csh $(PREFIX)/usr/bin/which ; chmod 755 $(PREFIX)/usr/bin/which
+
+clean:
+	rm -f $(PROGS) 300.o 300s.o 450.o crt0-300.o crt0-300.s crt0-300s.o crt0-300s.s crt0-450.o crt0-450.s
+
+.PHONY: all install clean

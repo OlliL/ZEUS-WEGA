@@ -96,3 +96,9 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
 - uucp of ZEUS 3.21 for WEGA too (owner).
 - the public directory of uucp: /usr/spool/uucppublic on WEGA, made by the build (777), uusend follows, /usr/spool/uucp/uucppublic goes; the ZEUS build makes neither (owner). Done.
 - the German manual pages follow in 260, chapter "The German pages" (owner).
+- ex, edit, vi, view identical with ZEUS 3.21 (2026-12-23): sleep 0_2 in libc-v23 (the 2 bytes), the order of the commons, xstr twice over the sources (exdebug.c between, exdebug2.c behind).
+  The list of libc-v23 had lost freopen and fopen (a replacement of mine): put back.
+- ed identical with ZEUS 3.21 (2026-12-23): from Ultrix 3.1 and System III, ccvz -DPWB, the libc of the system. ZEUS's is the one without encryption (ed.nocrypt.c): -x and X
+  stay in WEGA, under #ifdef WEGA (owner); their cases: compare/edcrypt, against the ed of WEGA 3.1.
+- 300, 300s, 450, greek, which identical (2026-12-23, of 240): Make.usr.bin.3, for WEGA too, as bcheck.
+- next: clear (4.1 Berkeley, Plexus cmd/plx/clear.c; ccv1 is near, not stripped in ZEUS), tar, last, leave, killall.

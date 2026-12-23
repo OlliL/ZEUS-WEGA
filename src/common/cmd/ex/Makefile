@@ -9,7 +9,7 @@
 # jump forms of /bin/ex need it). The compiler is v0a (ccv0a: v0 with OLD_D3AW, old/OLDCC.md); the libraries
 # linked in is of v0 (ccv0; libc-v23.a), the libtermlib that of the system. Then xstr writes xs.c with the strings (strings.o). mkstr (../mkstr.c) and xstr
 # (../xstr.c) are programs of the WEGA system that make runs itself: RUN is "wrun" under the emulator, empty on WEGA.
-# exdebug.c is not compiled: texts of old debugging code in the strings of ZEUS 3.21, read by xstr last. version.c is the SCCS line.
+# exdebug.c and exdebug2.c are not compiled: texts of old debugging code in the strings of ZEUS 3.21, read by xstr. version.c is the SCCS line.
 # printf.c is WEGA's printf (printf and doprnt of the libc of the time printing by putchar), not pprintf.c of Plexus.
 #
 # ex2.13preserve: expreserve.c of Plexus with the WEGA sccsid; ccv0p without -O (the original has the frames and jumps of
@@ -206,14 +206,19 @@ zprintf.c: printf.c mkstr ex$(VERSION)strings $(HFILES)
 
 # yNAME.c: the source without its strings, what is compiled. One after the other: xstr numbers the strings in the order it sees them. A yNAME.c that
 # comes out as before keeps its time, so only the modules that have changed are compiled again.
+# Twice over all sources, the second time counts: xstr finds the newest string with the same end first, and /bin/ex of ZEUS 3.21 has its strings
+# from a run that began with the strings of all sources and those of exdebug.c ("sh" is the end of a later string, 22 places); exdebug2.c came
+# behind that.
 # (set +e: make of WEGA runs sh -ce, whose -e also ends at the cmp in the if)
-texts: xstr exdebug.c $(ZFILES)
+texts: xstr exdebug.c exdebug2.c $(ZFILES)
 	rm -f strings
+	for f in $(SRCS) ; do $(RUN) ./xstr -c - < z$$f.c || exit 1 ; done
+	$(RUN) ./xstr -c - < exdebug.c
 	set +e ; for f in $(SRCS) ; do \
 		$(RUN) ./xstr -c - < z$$f.c || exit 1 ; \
 		if cmp -s x.c y$$f.c ; then rm -f x.c ; else mv x.c y$$f.c ; fi ; \
 	done
-	$(RUN) ./xstr -c - < exdebug.c ; rm -f x.c
+	$(RUN) ./xstr -c - < exdebug2.c ; rm -f x.c
 	touch texts
 
 # a make of its own: it sees the times of the yNAME.c after the run above. The yNAME.c are through cc -E already: no

@@ -41,6 +41,7 @@ Known (2026-12-23; the names from `CHANGELOG.md`, what the page really says is r
 - To be compared with the program, a German page exists: cc scc cas ld sld ranlib yacc, plzcg, adb, csh sh su code stty, mkfs mount(2) umount(2) setmnt
   labelit fsck fsdb df quot, getty init datem, file at man whois rm ct cu cpio flow more timex, xq dqueuer nq lpr, putfile getfile remote,
   admin get prs rmdel cdc, acctcom acctcms; `gets.1C` (in ZEUS `gets.1`).
+- **ed.1**: `s/x/y/N`, `-p`, tab specifications, the warnings are new; -x and X stay in WEGA. **300**, **300s**, **450**, **greek**, **which** are in WEGA now, no German page.
 - Done: `m4.1` (unix and wega are predefined); `uimage.1` needs nothing for the texts of its messages (a guess, not read).
 - `disasm.3`: names both libz8000 and libu8000.
 - Only in ZEUS (72 pages). Of programs and calls WEGA can get: bcheck checkcw clear echo getNAME greek last learn leave mvt prom reserv time troff vtzset which

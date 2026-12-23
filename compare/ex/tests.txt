@@ -3378,7 +3378,7 @@ machine: console tty
 machine: pids
 machine: user 0 0
 machine: time 605545021
-step: env - TERM=P8 HOME=. /bin/vi t.in
+step: sh -c 'env - TERM=P8 "TERMCAP=$TERMCAP" HOME=. /bin/vi t.in'
 stdin: k
 env: TERM=P8
 

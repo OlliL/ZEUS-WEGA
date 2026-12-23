@@ -1,7 +1,7 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
- "binary": "/bin/ed",
+ "compiler": "ccvz",
+ "binary": "/bin/ed (ZEUS 3.21)",
  "functions": {
   "start": {
    "file": "crt0.s",
@@ -11,689 +11,519 @@
    "kind": "proven",
    "callers": []
   },
-  "f0010": {
-   "file": "crt0.s",
-   "orig": "0x0010",
-   "size_orig": 8,
-   "status": "crt0",
-   "kind": "candidate",
-   "callers": []
-  },
-  "f0018": {
-   "file": "crt0.s",
-   "orig": "0x0018",
-   "size_orig": 42,
-   "status": "crt0",
-   "kind": "candidate",
-   "callers": []
-  },
   "compile": {
-   "file": "ed.c",
+   "file": "regexp.h",
    "orig": "0x0042",
    "size_orig": 1028,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "step": {
-   "file": "ed.c",
+   "file": "regexp.h",
    "orig": "0x0446",
    "size_orig": 106,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "advance": {
-   "file": "ed.c",
+   "file": "regexp.h",
    "orig": "0x04b0",
    "size_orig": 704,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "getrnge": {
-   "file": "ed.c",
+   "file": "regexp.h",
    "orig": "0x0770",
    "size_orig": 58,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "ecmp": {
-   "file": "ed.c",
+   "file": "regexp.h",
    "orig": "0x07aa",
    "size_orig": 54,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "onpipe": {
    "file": "ed.c",
    "orig": "0x07e0",
    "size_orig": 6,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
   "main": {
    "file": "ed.c",
    "orig": "0x07e6",
-   "size_orig": 476,
+   "size_orig": 520,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "setret of the system in place of setjmp"
-    }
-   ]
+   "kind": "proven"
   },
   "commands": {
    "file": "ed.c",
-   "orig": "0x09c2",
-   "size_orig": 1510,
+   "orig": "0x09ee",
+   "size_orig": 1726,
    "status": "exact",
    "kind": "proven",
-   "callers": [
-    "0x07e6"
-   ]
+   "note": "-x and X (the encryption) only in WEGA, #ifdef WEGA; w without an address takes an empty buffer, names equal with the remembered one or not decide whether the \"changed\" flag goes."
   },
   "address": {
    "file": "ed.c",
-   "orig": "0x0fa8",
-   "size_orig": 416,
+   "orig": "0x10ac",
+   "size_orig": 412,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x09c2"
-   ]
+   "kind": "proven"
   },
   "setdot": {
    "file": "ed.c",
-   "orig": "0x1148",
+   "orig": "0x1248",
    "size_orig": 36,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x09c2"
-   ]
+   "kind": "proven"
   },
   "setall": {
    "file": "ed.c",
-   "orig": "0x116c",
+   "orig": "0x126c",
    "size_orig": 46,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "setnoaddr": {
    "file": "ed.c",
-   "orig": "0x119a",
+   "orig": "0x129a",
    "size_orig": 14,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "nonzero": {
    "file": "ed.c",
-   "orig": "0x11a8",
+   "orig": "0x12a8",
    "size_orig": 26,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x09c2"
-   ]
+   "kind": "proven"
   },
   "newline": {
    "file": "ed.c",
-   "orig": "0x11c2",
-   "size_orig": 76,
+   "orig": "0x12c2",
+   "size_orig": 72,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "filename": {
    "file": "ed.c",
-   "orig": "0x120e",
-   "size_orig": 296,
+   "orig": "0x130a",
+   "size_orig": 292,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "exfile": {
    "file": "ed.c",
-   "orig": "0x1336",
-   "size_orig": 32,
+   "orig": "0x142e",
+   "size_orig": 50,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "onintr": {
    "file": "ed.c",
-   "orig": "0x1356",
-   "size_orig": 62,
+   "orig": "0x1460",
+   "size_orig": 66,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
   "onhup": {
    "file": "ed.c",
-   "orig": "0x1394",
-   "size_orig": 80,
+   "orig": "0x14a2",
+   "size_orig": 178,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
   "error": {
    "file": "ed.c",
-   "orig": "0x13e4",
-   "size_orig": 190,
+   "orig": "0x1554",
+   "size_orig": 240,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x09c2",
-    "0x0fa8",
-    "0x1148",
-    "0x11a8",
-    "0x19b6",
-    "0x1ba6",
-    "0x1cc8",
-    "0x2376",
-    "0x26a8"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "longret of the system in place of longjmp"
-    }
-   ]
+   "kind": "proven"
   },
   "getchr": {
    "file": "ed.c",
-   "orig": "0x14a2",
+   "orig": "0x1644",
    "size_orig": 104,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x09c2",
-    "0x0fa8",
-    "0x13e4",
-    "0x25ee"
-   ]
+   "kind": "proven"
   },
   "gettty": {
    "file": "ed.c",
-   "orig": "0x150a",
+   "orig": "0x16ac",
    "size_orig": 140,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
   "getfile": {
    "file": "ed.c",
-   "orig": "0x1596",
-   "size_orig": 268,
+   "orig": "0x1738",
+   "size_orig": 370,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
   "putfile": {
    "file": "ed.c",
-   "orig": "0x16a2",
-   "size_orig": 252,
+   "orig": "0x18aa",
+   "size_orig": 358,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "append": {
    "file": "ed.c",
-   "orig": "0x179e",
-   "size_orig": 144,
+   "orig": "0x1a10",
+   "size_orig": 140,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "unixcom": {
    "file": "ed.c",
-   "orig": "0x182e",
-   "size_orig": 392,
+   "orig": "0x1a9c",
+   "size_orig": 400,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "quit": {
    "file": "ed.c",
-   "orig": "0x19b6",
-   "size_orig": 46,
+   "orig": "0x1c2c",
+   "size_orig": 62,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x07e6"
-   ]
+   "kind": "proven"
   },
   "delete": {
    "file": "ed.c",
-   "orig": "0x19e4",
+   "orig": "0x1c6a",
    "size_orig": 28,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "rdelete": {
    "file": "ed.c",
-   "orig": "0x1a00",
+   "orig": "0x1c86",
    "size_orig": 72,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "gdelete": {
    "file": "ed.c",
-   "orig": "0x1a48",
+   "orig": "0x1cce",
    "size_orig": 100,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "getline": {
    "file": "ed.c",
-   "orig": "0x1aac",
+   "orig": "0x1d32",
    "size_orig": 98,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x09c2"
-   ]
+   "kind": "proven"
   },
   "putline": {
    "file": "ed.c",
-   "orig": "0x1b0e",
+   "orig": "0x1d94",
    "size_orig": 152,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "getblock": {
    "file": "ed.c",
-   "orig": "0x1ba6",
-   "size_orig": 290,
+   "orig": "0x1e2c",
+   "size_orig": 286,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1aac"
-   ]
+   "kind": "proven"
   },
   "blkio": {
    "file": "ed.c",
-   "orig": "0x1cc8",
-   "size_orig": 64,
+   "orig": "0x1f4a",
+   "size_orig": 74,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1ba6"
-   ]
+   "kind": "proven"
   },
   "init": {
    "file": "ed.c",
-   "orig": "0x1d08",
-   "size_orig": 192,
+   "orig": "0x1f94",
+   "size_orig": 178,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x07e6"
-   ]
+   "kind": "proven"
   },
   "global": {
    "file": "ed.c",
-   "orig": "0x1dc8",
-   "size_orig": 288,
+   "orig": "0x2046",
+   "size_orig": 290,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "join": {
    "file": "ed.c",
-   "orig": "0x1ee8",
-   "size_orig": 136,
+   "orig": "0x2168",
+   "size_orig": 132,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "substitute": {
    "file": "ed.c",
-   "orig": "0x1f70",
-   "size_orig": 182,
+   "orig": "0x21ec",
+   "size_orig": 226,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "note": "s///N, the N-th match of a line (1 to 512), new against System III; the error of no match is tested twice (ingsav, inglob, scount)."
   },
   "compsub": {
    "file": "ed.c",
-   "orig": "0x2026",
-   "size_orig": 242,
+   "orig": "0x22ce",
+   "size_orig": 332,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "getsub": {
    "file": "ed.c",
-   "orig": "0x2118",
+   "orig": "0x241a",
    "size_orig": 46,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
   "dosub": {
    "file": "ed.c",
-   "orig": "0x2146",
-   "size_orig": 248,
+   "orig": "0x2448",
+   "size_orig": 286,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "note": "numpass counts the matches of the line; gsubf 0 the first, 999 all."
   },
   "place": {
    "file": "ed.c",
-   "orig": "0x223e",
-   "size_orig": 52,
+   "orig": "0x2566",
+   "size_orig": 54,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "move": {
    "file": "ed.c",
-   "orig": "0x2272",
-   "size_orig": 194,
+   "orig": "0x259c",
+   "size_orig": 198,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "reverse": {
    "file": "ed.c",
-   "orig": "0x2334",
+   "orig": "0x2662",
    "size_orig": 28,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "getcopy": {
    "file": "ed.c",
-   "orig": "0x2350",
+   "orig": "0x267e",
    "size_orig": 38,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
   "error1": {
    "file": "ed.c",
-   "orig": "0x2376",
-   "size_orig": 20,
+   "orig": "0x26a4",
+   "size_orig": 22,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000"
-   ]
+   "kind": "proven"
   },
   "execute": {
    "file": "ed.c",
-   "orig": "0x238a",
-   "size_orig": 144,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "putd": {
-   "file": "ed.c",
-   "orig": "0x241a",
-   "size_orig": 58,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x09c2",
-    "0x241a"
-   ]
-  },
-  "puts": {
-   "file": "ed.c",
-   "orig": "0x2454",
-   "size_orig": 42,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x07e6",
-    "0x09c2",
-    "0x13e4",
-    "0x26a8"
-   ]
-  },
-  "putchr": {
-   "file": "ed.c",
-   "orig": "0x247e",
-   "size_orig": 218,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x09c2",
-    "0x13e4",
-    "0x241a",
-    "0x2454"
-   ]
-  },
-  "crblock": {
-   "file": "ed.c",
-   "orig": "0x2558",
-   "size_orig": 150,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1ba6"
-   ]
-  },
-  "getkey": {
-   "file": "ed.c",
-   "orig": "0x25ee",
-   "size_orig": 186,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x07e6"
-   ]
-  },
-  "crinit": {
-   "file": "ed.c",
-   "orig": "0x26a8",
-   "size_orig": 682,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x07e6",
-    "0x2952"
-   ]
-  },
-  "makekey": {
-   "file": "ed.c",
-   "orig": "0x2952",
-   "size_orig": 122,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1d08"
-   ]
-  },
-  "globaln": {
-   "file": "ed.c",
-   "orig": "0x29cc",
-   "size_orig": 402,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "eopen": {
-   "file": "ed.c",
-   "orig": "0x2b5e",
-   "size_orig": 318,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "no test of the directory of the file"
-    }
-   ]
-  },
-  "eclose": {
-   "file": "ed.c",
-   "orig": "0x2c9c",
-   "size_orig": 30,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x13e4"
-   ]
-  },
-  "mkfunny": {
-   "file": "ed.c",
-   "orig": "0x2cba",
-   "size_orig": 102,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "getime": {
-   "file": "ed.c",
-   "orig": "0x2d20",
-   "size_orig": 32,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "chktime": {
-   "file": "ed.c",
-   "orig": "0x2d40",
-   "size_orig": 32,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "newtime": {
-   "file": "ed.c",
-   "orig": "0x2d60",
-   "size_orig": 22,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "red": {
-   "file": "ed.c",
-   "orig": "0x2d76",
-   "size_orig": 74,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "save": {
-   "file": "ed.c",
-   "orig": "0x2dc0",
-   "size_orig": 64,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "undo": {
-   "file": "ed.c",
-   "orig": "0x2e00",
+   "orig": "0x26ba",
    "size_orig": 120,
    "status": "exact",
    "kind": "proven",
-   "callers": []
+   "note": "The second match goes on in linebuf from loc2, without the copy of genbuf of System III."
+  },
+  "putd": {
+   "file": "ed.c",
+   "orig": "0x2732",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "puts": {
+   "file": "ed.c",
+   "orig": "0x2768",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "putchr": {
+   "file": "ed.c",
+   "orig": "0x2802",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "crblock": {
+   "file": "ed.c",
+   "orig": "0x28dc",
+   "size_orig": 150,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Dead: kflag and xtflag are set nowhere, getkey, crinit and makekey are only in the build of WEGA (ZEUS: ed.nocrypt.c); the calls stay in getfile, putfile, getblock and eopen."
+  },
+  "globaln": {
+   "file": "ed.c",
+   "orig": "0x2972",
+   "size_orig": 402,
+   "status": "exact",
+   "kind": "proven",
+   "note": "pr is not used (System III has it)."
+  },
+  "eopen": {
+   "file": "ed.c",
+   "orig": "0x2b04",
+   "size_orig": 432,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "eclose": {
+   "file": "ed.c",
+   "orig": "0x2cb4",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "mkfunny": {
+   "file": "ed.c",
+   "orig": "0x2cd2",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getime": {
+   "file": "ed.c",
+   "orig": "0x2d38",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "chktime": {
+   "file": "ed.c",
+   "orig": "0x2d58",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "newtime": {
+   "file": "ed.c",
+   "orig": "0x2d78",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "red": {
+   "file": "ed.c",
+   "orig": "0x2d8e",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "fspec": {
+   "file": "ed.c",
+   "orig": "0x2dd8",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Built with PWB; Flim is an unsigned char, as in System III."
+  },
+  "numb": {
+   "file": "ed.c",
+   "orig": "0x2ee4",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "targ": {
+   "file": "ed.c",
+   "orig": "0x2f28",
+   "size_orig": 108,
+   "status": "exact",
+   "kind": "proven",
+   "note": "register int n is not used (System III has it)."
+  },
+  "tincr": {
+   "file": "ed.c",
+   "orig": "0x2f94",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "tstd": {
+   "file": "ed.c",
+   "orig": "0x2fbe",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "tlist": {
+   "file": "ed.c",
+   "orig": "0x300c",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "expnd": {
+   "file": "ed.c",
+   "orig": "0x3066",
+   "size_orig": 204,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "clear": {
+   "file": "ed.c",
+   "orig": "0x3132",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "lenchk": {
+   "file": "ed.c",
+   "orig": "0x3158",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "stdtab": {
+   "file": "ed.c",
+   "orig": "0x31d2",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "strequal": {
+   "file": "ed.c",
+   "orig": "0x3222",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "strcopy": {
+   "file": "ed.c",
+   "orig": "0x3290",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "save": {
+   "file": "ed.c",
+   "orig": "0x32b0",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "undo": {
+   "file": "ed.c",
+   "orig": "0x32f0",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven"
   }
  },
- "note": "Phase A started 2026-11-25 (handoff: host/increments/161-bin-phase-a.md, \"ed: phase A started\"). Source: System III ed.c with the WEGA sccsid, setret/longret for setjmp/longjmp (WEGA has no setjmp.h), -DPWB. libc-v4 extended for ed (fakcu, strncpy 0_2, chown, dup, pipe; mktemp in front of setret). Open: ustat (not among the members of the original: RESEARCH?) and execlp (no libc defines it: execvp or execl in WEGA).",
- "coverage": {
-  "measured": "2026-12-21",
-  "reached": 3760,
-  "of": 3918,
-  "functions": {
-   "compile": {
-    "reached": "296/311"
-   },
-   "onpipe": {
-    "reached": "0/3"
-   },
-   "main": {
-    "reached": "142/151"
-   },
-   "commands": {
-    "reached": "456/472"
-   },
-   "address": {
-    "reached": "143/145"
-   },
-   "filename": {
-    "reached": "97/101"
-   },
-   "onintr": {
-    "reached": "14/18"
-   },
-   "onhup": {
-    "reached": "24/25"
-   },
-   "error": {
-    "reached": "54/57"
-   },
-   "putfile": {
-    "reached": "68/79"
-   },
-   "append": {
-    "reached": "41/44"
-   },
-   "unixcom": {
-    "reached": "122/128"
-   },
-   "quit": {
-    "reached": "15/16"
-   },
-   "getblock": {
-    "reached": "55/91"
-   },
-   "blkio": {
-    "reached": "19/21"
-   },
-   "global": {
-    "reached": "93/99"
-   },
-   "compsub": {
-    "reached": "75/81"
-   },
-   "dosub": {
-    "reached": "83/87"
-   },
-   "place": {
-    "reached": "18/20"
-   },
-   "error1": {
-    "reached": "6/8"
-   },
-   "crblock": {
-    "reached": "49/54"
-   },
-   "crinit": {
-    "reached": "212/216"
-   },
-   "globaln": {
-    "reached": "121/129"
-   },
-   "eopen": {
-    "reached": "95/99"
-   },
-   "mkfunny": {
-    "reached": "42/43"
-   }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
- }
+ "note": "ZEUS 3.21 (ed.nocrypt.c 1.1, 11/15/84): ed.c of System V. Made 2026-12-23 from ed.c of Ultrix 3.1 (System V 1.23; unix-history-archive, allowed by the owner) without the changes of DEC (W, symbolic links, sgtty), with fspec and the calls of the encryption from System III; s///N, the write and the order of the variables from the binary. Byte-identical. The ed of WEGA 3.1 (System III, 01/30/83) stands in the branch wega31.",
+ "libc": "the libc of the system (ZEUS 3.21)"
 }

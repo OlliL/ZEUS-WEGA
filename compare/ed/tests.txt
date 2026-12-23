@@ -600,7 +600,6 @@ p
 P
 P
 1P
-1X
 1H
 1h
 1q
@@ -916,83 +915,12 @@ five
 H
 P
 G/o/
-X
 1p
 \031
 1p
 q
 -- case
 step: sh -c 'cat t.in | ed -y f | od -c'
-
-== crypt
-# src getkey, crinit, crblock, makekey: -x, X, an empty key; files read again with the key, without it
--- f
-one
-two
-three
-four
-five
--- k2
-the key
-r c1
-,p
-$a
-more
-.
-w
-X
-other
-w c2
-q
--- k3
-r c1
-q
--- k4
-
-w c3
-q
--- k5
-wrong
-r c1
-q
--- t.in
-the key
-,p
-w c1
-q
--- case
-machine: time 605545021
-machine: pids
-machine: user 0 0
-step: ed -x f
-stdin: t.in
-step: ed -x
-stdin: k2
-step: ed
-stdin: k3
-step: ed -x f
-stdin: k4
-step: ed -x
-stdin: k5
-host: cmp f c3
-
-== crypt-no-key
-# src crinit: no makekey
--- f
-one
-two
-three
-four
-five
--- t.in
-key
-q
--- case
-machine: pids
-machine: user 0 0
-step: rm /usr/lib/makekey
-step: ed -x f
-stdin: t.in
 
 == big
 # src getblock, blkio, append: a file of 120 KB: the blocks of the temporary file; the limit of 255 blocks
@@ -1090,24 +1018,6 @@ operator: type ',n\n'
 operator: at 'new' type '\177'
 operator: at '?' type 'w\nq\n'
 
-== terminal-crypt
-# src getkey: the key is asked without its echo
--- f
-one
-two
-three
-four
-five
--- case
-machine: console tty
-machine: pids
-machine: time 605545021
-step: ed -x f
-operator: at 'key: ' type 'abc\n'
-operator: at '24' type 'X\n'
-operator: at 'key: ' type 'a key that is long\n'
-operator: type 'q\n'
-
 == hangup
 # src onhup: the buffer goes to ed.hup; without a change nothing; TERM: quit
 -- f
@@ -1132,3 +1042,78 @@ step: ed -q f
 operator: type '1d\n$p\n'
 signal: QUIT after 1
 host: ls
+
+# ---- new in ZEUS 3.21 (against System III and WEGA 3.1) ------------------------------------------------------------
+
+== substitute-nth
+# src compsub, dosub: s///N, the N-th match of each line; a number over 512; no such match
+-- f
+a a a a
+a a
+b
+aaaaaaaaaaaa
+-- t.in
+1s/a/X/3
+p
+1,2s/a/Y/2
+1,2p
+4s/a/Z/12
+p
+3s/b/c/2
+1,2s/ /-/g
+1,2p
+-- t2
+1s/a/X/513
+-- case
+step: ed f
+stdin: t.in
+step: ed f
+stdin: t2
+
+== prompt-option
+# src main: -p STRING, without the string
+-- f
+one
+-- t.in
+p
+q
+-- case
+step: ed -p 'new> ' f
+stdin: t.in
+step: ed -p
+expect: exit 2
+expect: output contains '-p arg missing'
+
+== fspec
+# src fspec, expnd: the tab specification in the first line, the size of a line
+-- f
+<:t5,10,20 s30:>
+a	b	c	d
+	x
+a line that is longer than the thirty characters
+-- g
+<:t-8 d:>
+a	b
+-- t.in
+1,$p
+1,$l
+e g
+1,$p
+q
+-- case
+step: ed f
+stdin: t.in
+
+== write-empty
+# src commands w: an empty buffer is written
+-- f
+one
+two
+-- t.in
+1,$d
+w
+q
+-- case
+step: ed f
+stdin: t.in
+step: sh -c 'ls -l f | cut -c1-10; wc -c f'

@@ -1,7 +1,6 @@
-# ed: /bin/ed from ed.c of System III (the WEGA sccsid, ed.c 1.2 01/30/83), ccv1 -DRESEARCH (no ustat, no oldmask) without PWB
-# (no fspec: in eopen the read of the format line is kept, its test gone), libc-v4 (execlp is its member in front of execvp);
-# DEFS stays in a shipped build. putline: the loop of WEGA in goto form (the return in front of the --nl part).
-# ed.mk and edfun are the System III build files (not used).
+# ed: /bin/ed of ZEUS 3.21 (ed.nocrypt.c 1.1): ed.c of System V without its encryption, made from ed.c of Ultrix 3.1 (System V, 1.23) without
+# what DEC changed, and from System III (fspec, the hooks of the encryption); ccvz -DPWB (fspec), the libc of the system.
+# DEFS stays in a shipped build. ed.mk and edfun are the System III build files (not used).
 #
 #   make              build ./ed
 #   make install PREFIX=dir
@@ -17,14 +16,16 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = ccv1
+CC = ccvz
 CAS = casvw
 LD = ldvw
-CFLAGS = -O -I../../../../old/head/oldv7
-DEFS = -DRESEARCH
+CFLAGS = -O
+DEFS = -DPWB
+# the system (-DWEGA, -DZEUS; ../../../Makefile): -x and X only in WEGA; ed.o depends on vdef (vdef.sh)
+VDEF = -DWEGA
 PREFIX = /
 STRIP = strip
-LIBC = ../../../../old/lib/libc-v4.a
+LIBC = ../../lib/libc/build/nonseg/libc.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)
@@ -41,8 +42,13 @@ crt0.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0.o: crt0.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0.s; fi
 
-ed.o: ed.c
-	$(CC) $(CFLAGS) $(DEFS) -c $(INC) ed.c
+ed.o: ed.c vdef
+	$(CC) $(CFLAGS) $(DEFS) $(VDEF) -c $(INC) ed.c
+
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:
 
 install: ed
 	sh ../../../mkdirs.sh $(PREFIX)/bin
@@ -50,7 +56,7 @@ install: ed
 	$(STRIP) $(PREFIX)/bin/ed
 
 clean:
-	rm -f crt0.o ed.o crt0.s ed
+	rm -f crt0.o ed.o crt0.s vdef ed
 
 .PHONY: all install clean
 

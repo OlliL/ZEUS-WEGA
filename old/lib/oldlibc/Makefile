@@ -155,7 +155,7 @@
 #              doprnt 0_7 (here, in libc-v2, v17, v18) ends with its ret, the shipped ffltioc behind it: the cut of
 #              2026-11-03 had given that ret to a four-stub ffltioc 0_1 (the same bytes for every user that links
 #              both; sprof links doprnt 0_7 without ffltioc; 2026-12-08)
-#   libc-v23.a ex of ZEUS 3.21 (07/26/84): libc-v11 with isatty 0_2, stty 0_3 (ccv0p) and the open of three arguments, each in its
+#   libc-v23.a ex of ZEUS 3.21 (07/26/84): libc-v11 with isatty 0_2, stty 0_3 (ccv0p), sleep 0_2 (ret_buf of 10 words) and the open of three arguments, each in its
 #              place; no other library fits (every one tried by a link, 2026-12-23)
 #   libc-v12.a chkin (09/83): the shipped libc.a with printf and doprnt 0_4 in their places (ar r); newgrp (09/83), mail
 #              (11/83)
@@ -399,8 +399,8 @@ LIBv11 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o
 	sh mklib.sh $@ $(AR) $(LIBv11) || exit 1
 
 # libc-v11 with three newer members
-LIBv23 = getpass/0_2.o putchar/0_1.o fre+/open.o getpwuid/0_2.o getpwent/0_2.o popen/0_2.o fgets/0_2.o fltioc/0_5.o fseek/0_2.o ftell/0_1.o rew/0_1.o rdwr/0_3.o f+/open.o fdopen/0_2.o printf/0_3.o doprnt/0_7.o +/ffltioc.o \
-	 ungetc/0_1.o +/atof.o ecvt/0_1.o pow10/0_1.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o +/__callex.o +/cuexit.o ctime/0_2.o getenv/0_1.o sleep/0_1.o  \
+LIBv23 = getpass/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwent/0_2.o popen/0_2.o fgets/0_2.o fltioc/0_5.o fseek/0_2.o ftell/0_1.o rew/0_1.o rdwr/0_3.o fopen/0_1.o fdopen/0_2.o printf/0_3.o doprnt/0_7.o +/ffltioc.o \
+	 ungetc/0_1.o +/atof.o ecvt/0_1.o pow10/0_1.o filbuf/0_3.o setbuf/0_1.o data/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o +/__callex.o +/cuexit.o ctime/0_2.o getenv/0_1.o sleep/0_2.o  \
 	 perror/0_3.o atoi/0_1.o cnvt/0_2.o +/decimal.o length/0_3.o calloc/0_1.o malloc/0_3.o errlst/0_1.o isatty/0_2.o qsort/0_4.o mktemp/0_2.o +/setret.o stty/0_3.o strncpy/0_1.o \
 	 swab/0_1.o toupper/0_2.o tolower/0_2.o strcat/0_2.o strcmp/0_1.o strcpy/0_2.o strlen/0_2.o +/ctype_.o +/access.o +/alarm.o \
 	 +/brk.o +/chmod.o +/chdir.o +/chown.o +/close.o +/creat.o +/dup.o +/dup2.o +/execl.o +/exit.o +/fork.o \

@@ -1,0 +1,107 @@
+# The encryption of ed (-x, X), which only WEGA has: ../ed has the other cases, against ZEUS 3.21.
+
+== crypt
+# src getkey, crinit, crblock, makekey: -x, X, an empty key; files read again with the key, without it
+-- f
+one
+two
+three
+four
+five
+-- k2
+the key
+r c1
+,p
+$a
+more
+.
+w
+X
+other
+w c2
+q
+-- k3
+r c1
+q
+-- k4
+
+w c3
+q
+-- k5
+wrong
+r c1
+q
+-- t.in
+the key
+,p
+w c1
+q
+-- case
+machine: time 605545021
+machine: pids
+machine: user 0 0
+step: ed -x f
+stdin: t.in
+step: ed -x
+stdin: k2
+step: ed
+stdin: k3
+step: ed -x f
+stdin: k4
+step: ed -x
+stdin: k5
+host: cmp f c3
+
+== crypt-no-key
+# src crinit: no makekey
+-- f
+one
+two
+three
+four
+five
+-- t.in
+key
+q
+-- case
+machine: pids
+machine: user 0 0
+step: rm /usr/lib/makekey
+step: ed -x f
+stdin: t.in
+
+== terminal-crypt
+# src getkey: the key is asked without its echo
+-- f
+one
+two
+three
+four
+five
+-- case
+machine: console tty
+machine: pids
+machine: time 605545021
+step: ed -x f
+operator: at 'key: ' type 'abc\n'
+operator: at '24' type 'X\n'
+operator: at 'key: ' type 'a key that is long\n'
+operator: type 'q\n'
+
+== bad-X
+# src commands: X takes no address; crinit: not with -y
+-- f
+one
+two
+-- t.in
+H
+1X
+q
+-- t2
+H
+X
+q
+-- case
+step: ed f
+stdin: t.in
+step: sh -c 'cat t2 | ed -y f | od -c'

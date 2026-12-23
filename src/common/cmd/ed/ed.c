@@ -1,16 +1,10 @@
-static char sccsid[] = "@[$]ed.c\t1.2  01/30/83 17:17:43 - Zilog Inc";
-
-/*
-** Editor
-*/
-
+static char sccsid[] = "@(#)ed.nocrypt.c	1.1";
 /*
 **	The assembly code for ed.c should be
 **	altered making the .data's for the
 **	following array .text's so that it
 **	can be shared (a la the Shell).
 */
-
 
 char	*msgtab[] =
 {
@@ -75,6 +69,8 @@ char	*msgtab[] =
 	"possible concurrent update",			/* 58 */
 	"that command confuses yed",			/* 59 */
 	"the x command has become X (upper case)",	/* 60 */
+	"Warning: 'w' may destroy input file (due to `illegal char' read earlier)", /* 61 */
+	"Caution: 'q' may lose data in buffer; 'w' may destroy input file", /* 62 */
 	0
 };
 
@@ -92,6 +88,7 @@ char	*msgtab[] =
 
 
 #include "regexp.h"
+#include <stdio.h>
 #include <signal.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -106,7 +103,6 @@ char	*msgtab[] =
 #define	LBSIZE	512
 #define ESIZE	256
 #define	GBSIZE	256
-#define	EOF	-1
 #define	KSIZE	9
 
 #define	READ	0
@@ -122,22 +118,27 @@ char	funny[LBSIZE];
 char	linebuf[LBSIZE];
 char	expbuf[ESIZE];
 char	rhsbuf[LBSIZE];
-struct lin	{int cur;
-		int sav;
-		};
+struct	lin	{
+	int cur;
+	int sav;
+};
 typedef struct lin *LINE;
-LINE zero;
-LINE dot;
-LINE dol;
-LINE endcore;
-LINE fendcore;
-LINE addr1;
-LINE addr2;
-LINE savdol, savdot;
+LINE	zero;
+LINE	dot;
+LINE	dol;
+LINE	endcore;
+LINE	fendcore;
+LINE	addr1;
+LINE	addr2;
+LINE	savdol, savdot;
 int	globflg;
 int	initflg;
 char	genbuf[LBSIZE];
 long	count;
+int	numpass;	/* number of passes in dosub */
+int	gsubf;		/* the substitution: 0 the first, 1-998 that one, 999 all */
+int	ocount;		/* substitutions in this line */
+int	scount;		/* substitutions of the command */
 char	*nextip;
 char	*linebp;
 int	ninbuf;
@@ -147,21 +148,28 @@ int	(*oldhup)();
 int	(*oldquit)(), (*oldpipe)();
 int	vflag = 1;
 int	yflag;
-int	xflag;
+/*
+ * The encryption of System III. ZEUS 3.21 has the ed without it (ed.nocrypt.c): the calls of crblock are there, nothing sets
+ * the flags. WEGA keeps -x and X of its ed 1.2 (owner 2026-12-23).
+ */
 int	xtflag;
 int	kflag;
 int	hflag;
-int	xcode = -1;
 char	key[KSIZE + 1];
 char	crbuf[512];
 char	perm[768];
 char	tperm[768];
+#ifdef WEGA
+int	xflag;
+#endif
+int	xcode = -1;
+
 int	col;
 char	*globp;
 int	tfile = -1;
 int	tline;
 char	*tfname;
-char	*locs;
+extern	char	*locs;
 char	ibuff[512];
 int	iblock = -1;
 char	obuff[512];
@@ -174,7 +182,7 @@ int	subnewa;
 int	fchange;
 int	nline;
 int	fflg, shflg;
-char	prompt = '*';
+char	prompt[16] = "*";
 int	rflg;
 int	readflg;
 int	eflg;
@@ -182,31 +190,36 @@ int	ncflg;
 int	listn;
 int	listf;
 int	pflag;
+int	flag28 = 0; /* Prevents write after a partial read */
+int	save28 = 0; /* Flag whether buffer empty at start of read */
 long 	savtime;
-char *name = "SHELL";
-char *rshell = "/bin/rsh";
-char *val;
+char	*name = "SHELL";
+char	*rshell = "/bin/rsh";
+char	*val;
+char	*home;
 
-char *getenv();
-LINE address();
+char	*getenv();
+char	*calloc();
+LINE	address();
 char	*getline();
 char	*getblock();
 char	*place();
 int	(*signal())();
 char	*mktemp();
 char	*sbrk();
-struct stat	Fl, Tf;
+struct	stat	Fl, Tf;
+
 #ifndef RESEARCH
-struct ustat	U;
+struct	ustat	U;
 int	Short = 0;
 int	oldmask; /* No umask while writing */
 #endif
+
 ret_buf	savej;
 
 #ifdef	NULLS
 int	nulls;	/* Null count */
 #endif
-#ifdef	PWB
 long	ccount;
 
 struct	Fspec	{
@@ -216,10 +229,9 @@ struct	Fspec	{
 	char	Fmov;
 	char	Ffill;
 };
-struct Fspec fss;
-#endif
+struct	Fspec	fss;
 
-int errcnt = 0;
+int	errcnt = 0;
 
 onpipe()
 {
@@ -227,11 +239,11 @@ onpipe()
 }
 
 main(argc, argv)
-char **argv;
+char	**argv;
 {
-	register char *p1, *p2;
-	extern int onintr(), quit(), onhup();
-	int (*oldintr)();
+	register	char *p1, *p2;
+	extern	int onintr(), quit(), onhup();
+	int	(*oldintr)();
 
 	oldquit = signal(SIGQUIT, SIG_IGN);
 	oldhup = signal(SIGHUP, SIG_IGN);
@@ -246,11 +258,12 @@ char **argv;
 			break;
 	*argv = p1 + 1;
 	/* if SHELL set in environment and is /bin/rsh, set rflg */
-	val = getenv(name);
-	if (strcmp(val, rshell) == 0)
-		rflg++;
+	if((val = getenv(name)) != NULL)
+		if (strcmp(val, rshell) == 0)
+			rflg++;
 	if (**argv == 'r')
 		rflg++;
+	home = getenv("HOME");
 	argv++;
 	while (argc > 1 && **argv=='-') {
 		switch((*argv)[1]) {
@@ -259,14 +272,28 @@ char **argv;
 			vflag = 0;
 			break;
 
+		case 'p':
+			argv++;
+			argc--;
+			if(!*argv) {
+				printf("ed: -p arg missing\n");
+				exit(2);
+			}
+			strncpy(prompt, *argv, 16);
+			shflg = 1;
+			break;
+
 		case 'q':
 			signal(SIGQUIT, SIG_DFL);
 			vflag = 1;
 			break;
 
+#ifdef WEGA
 		case 'x':
 			xflag = 1;
 			break;
+
+#endif
 		case 'y':
 			yflag = 03;
 			break;
@@ -274,11 +301,12 @@ char **argv;
 		argv++;
 		argc--;
 	}
-	if(xflag){
+#ifdef WEGA
+	if(xflag) {
 		getkey();
 		kflag = crinit(key, perm);
 	}
-
+#endif
 	if (argc>1) {
 		p1 = *argv;
 		if(strlen(p1) >= FNSIZE) {
@@ -311,7 +339,7 @@ commands()
 	register LINE a1;
 	register c;
 	register char *p1, *p2;
-	int n;
+	int savchg, cmp, n;
 
 	for (;;) {
 	nodelim = 0;
@@ -321,7 +349,7 @@ commands()
 		goto print;
 	}
 	if (shflg && globp==0)
-		write(1,&prompt,1);
+		write(1, prompt, strlen(prompt));
 	addr1 = 0;
 	addr2 = 0;
 	if((c=getchr()) == ',') {
@@ -485,6 +513,7 @@ swch:
 		}
 		while (a1 <= addr2);
 		dot = addr2;
+		pflag = 0;
 		listn = 0;
 		listf = 0;
 		continue;
@@ -500,6 +529,7 @@ swch:
 		filename(c);
 	caseread:
 		readflg = 1;
+		save28 = (dol != fendcore);
 		if ((io = eopen(file, 0)) < 0) {
 			lastc = '\n';
 			/* if first entering editor and file does not exist */
@@ -545,6 +575,7 @@ swch:
 		newline();
 		if (!initflg) undo();
 		else error(5);
+		fchange = 1;
 		continue;
 
 	case 'v':
@@ -555,8 +586,10 @@ swch:
 		continue;
 
 	case 'w':
+		if(flag28){flag28 = 0; fchange = 0; error(61);}
 		setall();
-		nonzero();
+		if((zero != dol) && (addr1 <= zero || addr2 > dol))
+			error(15);
 		filename(c);
 		if(Xqt) {
 			io = eopen(file, 1);
@@ -583,16 +616,18 @@ swch:
 			}
 			Short = 0;
 #endif
+			p1 = savedfile;
+			p2 = file;
+			cmp = strcmp(p1, p2);
 			if (Fl.st_nlink == 1 && (Fl.st_mode & S_IFMT) == S_IFREG) {
-				if (close(open(file,1)) < 0)
+				if (close(open(file, 1)) < 0)
 					error(9);
-				p1 = savedfile;
-				p2 = file;
-				if (!(n=strcmp(p1,p2)))
+				if (!(n = cmp))
 					chktime();
 				mkfunny();
-				if ((io = creat(funny,Fl.st_mode)) >= 0) {
-					chown(funny,Fl.st_uid,Fl.st_gid);
+				if ((io = creat(funny, Fl.st_mode)) >= 0) {
+					chown(funny, Fl.st_uid, Fl.st_gid);
+					chmod(funny, Fl.st_mode);
 					putfile();
 					exfile();
 					unlink(file);
@@ -603,7 +638,10 @@ swch:
 					if (!n)
 						newtime();
 					/* check if entire buffer was written */
-					fchange = (addr1==zero+1 && addr2==dol)?0:fchange;
+					savchg = fchange;
+					fchange = ((addr1==zero || addr1==zero+1) && addr2==dol)? 0: 1;
+					if (fchange == 1 && cmp)
+						fchange = savchg;
 					continue;
 				}
 			}
@@ -614,9 +652,13 @@ swch:
 		putfile();
 		exfile();
 		if (!n) newtime();
-		fchange = (addr1==zero+1 && addr2==dol)?0:fchange;
+		savchg = fchange;
+		fchange = ((addr1==zero || addr1==zero+1) && addr2==dol)? 0: 1;
+		if (fchange == 1 && cmp)
+			fchange = savchg;
 		continue;
 
+#ifdef WEGA
 	case 'X':
 		setnoaddr();
 		newline();
@@ -625,7 +667,7 @@ swch:
 		kflag = crinit(key, perm);
 		continue;
 
-
+#endif
 	case '=':
 		setall();
 		newline();
@@ -899,6 +941,7 @@ onintr()
 	signal(SIGINT, onintr);
 	putchr('\n');
 	lastc = '\n';
+	globflg = 0;
 	if (*funny) unlink(funny); /* remove tmp file */
 	/* if interruped a read, only part of file may be in buffer */
 	if ( readflg ) {
@@ -913,11 +956,22 @@ onhup()
 	signal(SIGINT, SIG_IGN);
 	signal(SIGHUP, SIG_IGN);
 	/* if there are lines in file and file was */
-	/* not written since last update, save in ed.hup */
+	/* not written since last update, save in ed.hup, or $HOME/ed.hup */
 	if (dol > zero && fchange == 1) {
 		addr1 = zero+1;
 		addr2 = dol;
 		io = creat("ed.hup", 0666);
+		if(io < 0 && home) {
+			char	*fn;
+
+			fn = calloc(strlen(home) + 8, sizeof(char));
+			if(fn) {
+				strcpy(fn, home);
+				strcat(fn, "/ed.hup");
+				io = creat(fn, 0666);
+				free(fn);
+			}
+		}
 		if (io > 0)
 			putfile();
 	}
@@ -930,6 +984,7 @@ register code;
 {
 	register c;
 
+	if(code == 28 && save28 == 0){fchange = 0; flag28++;}
 	readflg = 0;
 	++errcnt;
 	listf = listn = 0;
@@ -965,6 +1020,7 @@ register code;
 	xcode = code;
 	if(hflag)
 		PUTM();
+	if(code==4)return(0);	/* Non-fatal error. */
 	longret(savej, 1);
 }
 
@@ -1034,9 +1090,10 @@ getfile()
 			while(fp < &genbuf[ninbuf])
 				if(*fp++ & 0200) crflag = 1;
 			if(crflag){
-				if(kflag){
+				if(kflag)
 					crblock(perm, genbuf, ninbuf+1, count);
-				}else error(28);
+				else
+					error(28);
 			}
 			fp = genbuf;
 			while(fp < &genbuf[ninbuf]){
@@ -1062,7 +1119,6 @@ getfile()
 	} while (c != '\n');
 	*--lp = 0;
 	nextip = fp;
-#ifdef PWB
 	if (fss.Ffill && fss.Flim && lenchk(linebuf,&fss) < 0) {
 		write(1,"line too long: lno = ",21);
 		ccount = count;
@@ -1072,7 +1128,6 @@ getfile()
 		count = ccount;
 		putchr('\n');
 	}
-#endif
 	return(0);
 }
 
@@ -1088,7 +1143,6 @@ putfile()
 	a1 = addr1;
 	do {
 		lp = getline(a1++->cur);
-#ifdef PWB
 		if (fss.Ffill && fss.Flim && lenchk(linebuf,&fss) < 0) {
 			write(1,"line too long: lno = ",21);
 			ccount = count;
@@ -1098,7 +1152,6 @@ putfile()
 			count = ccount;
 			putchr('\n');
 		}
-#endif
 		for (;;) {
 			if (--nib < 0) {
 				n = fp-genbuf;
@@ -1109,6 +1162,7 @@ putfile()
 				nib = 511;
 				fp = genbuf;
 			}
+			if(dol->cur == 0)break; /* Allow write of null file */
 			count++;
 			if ((*fp++ = *lp++) == 0) {
 				fp[-1] = '\n';
@@ -1211,6 +1265,7 @@ unixcom()
 	if ((pid = fork()) == 0) {
 		signal(SIGHUP, oldhup);
 		signal(SIGQUIT, oldquit);
+		close(tfile);
 		execlp("/bin/sh", "sh", "-c", curcmd, (char *) 0);
 		exit(0100);
 	}
@@ -1224,6 +1279,8 @@ quit()
 {
 	if (vflag && fchange) {
 		fchange = 0;
+		if(flag28){flag28 = 0; error(62);} /* For case where user reads
+					in BOTH a good file & a bad file */
 		error(1);
 	}
 	unlink(tfname);
@@ -1381,7 +1438,7 @@ int (*iofcn)();
 {
 	lseek(tfile, (long)b<<9, 0);
 	if ((*iofcn)(tfile, buf, 512) != 512) {
-		error(32);
+		if(dol != zero)error(32); /* Bypass this if writing null file */
 	}
 }
 
@@ -1404,12 +1461,15 @@ init()
 	close(creat(tfname, 0600));
 	umask(omask);
 	tfile = open(tfname, 2);
+#ifdef WEGA
 	if(xflag) {
 		xtflag = 1;
 		makekey(key, tperm);
 	}
+#endif
 	brk((char *)fendcore);
 	dot = zero = dol = savdot = savdol = fendcore;
+	flag28 = save28 = 0;
 	endcore = fendcore - sizeof(struct lin);
 }
 
@@ -1494,15 +1554,20 @@ join()
 
 substitute(inglob)
 {
-	register gsubf, nl;
+	register nl;
 	register LINE a1;
 	int *markp;
 	int getsub();
+	int ingsav;
 
+	ingsav = inglob;
+	scount = 0;
 	gsubf = compsub();
 	for (a1 = addr1; a1 <= addr2; a1++) {
 		if (execute(0, a1)==0)
 			continue;
+		numpass = 0;
+		ocount = 0;
 		inglob |= 01;
 		dosub();
 		if (gsubf) {
@@ -1512,6 +1577,8 @@ substitute(inglob)
 				dosub();
 			}
 		}
+		if (ocount == 0)
+			continue;
 		subnewa = putline();
 		a1->cur &= ~01;
 		if (anymarks) {
@@ -1525,13 +1592,18 @@ substitute(inglob)
 		a1 += nl;
 		addr2 += nl;
 	}
-	if (inglob==0)
-		error(35);
+	if (ingsav==0) {
+		if (inglob==0)
+			error(35);
+		if (scount==0)
+			error(35);
+	}
 }
 
 compsub()
 {
 	register seof, c;
+	int n;
 	register char *p;
 	static char remem[LBSIZE]={-1};
 
@@ -1567,13 +1639,23 @@ compsub()
 		(remem[0]!=-1) ? strcpy(rhsbuf, remem) : error(55);
 	else
 		strcpy(remem, rhsbuf);
+	c = 0;
 	if ((peekc = getchr()) == 'g') {
+		c = 999;
 		peekc = 0;
-		newline();
-		return(1);
+	}
+	if (peekc >= '1' && peekc <= '9') {
+		c = peekc - '0';
+		peekc = 0;
+		while ((n = getchr()) >= '0' && n <= '9') {
+			c = c*10 + n - '0';
+			if (c > LBSIZE)
+				error(20);
+		}
+		peekc = n;
 	}
 	newline();
-	return(0);
+	return(c);
 }
 
 getsub()
@@ -1593,6 +1675,13 @@ dosub()
 	register char *lp, *sp, *rp;
 	int c;
 
+	if (gsubf > 0 && gsubf < 999) {
+		numpass++;
+		if (gsubf != numpass)
+			return;
+	}
+	ocount++;
+	scount++;
 	lp = linebuf;
 	sp = genbuf;
 	rp = rhsbuf;
@@ -1718,9 +1807,6 @@ LINE addr;
 	if (gf) {
 		if (circf)
 			return(0);
-		p1 = linebuf;
-		p2 = genbuf;
-		while (*p1++ = *p2++);
 		locs = p1 = loc2;
 	} else {
 		if (addr==zero)
@@ -1746,7 +1832,6 @@ putd()
 puts(sp)
 register char *sp;
 {
-#ifdef PWB
 	int sz,i;
 	if (fss.Ffill && (listf == 0)) {
 		if ((i = expnd(sp,funny,&sz,&fss)) == -1) {
@@ -1759,7 +1844,6 @@ register char *sp;
 		if (i == -2) write(1,"tab count\n",10);
 		return(0);
 	}
-#endif
 	col = 0;
 	while (*sp)
 		putchr(*sp++);
@@ -1816,6 +1900,7 @@ out:
 	}
 	linp = lp;
 }
+
 crblock(permp, buf, nchar, startn)
 char	*permp;
 char	*buf;
@@ -1844,6 +1929,7 @@ long	startn;
 	}
 }
 
+#ifdef WEGA
 getkey()
 {
 	struct termio b;
@@ -1964,6 +2050,8 @@ char *a, *b;
 
 	i = crinit(temp, b);
 }
+#endif
+
 globaln(k)
 {
 	register char *gp;
@@ -2042,7 +2130,11 @@ char *string;
 	int pf[2];
 	int i;
 	int io;
+	int chcount;	/* # of char read. */
+	int crflag;
+	char *fp;
 
+	crflag = 0;	 /* Is file encrypted flag; 1=yes. */
 	if (rflg) {	/* restricted shell */
 		if (Xqt) {
 			Xqt = 0;
@@ -2052,7 +2144,20 @@ char *string;
 	if(!Xqt) {
 		if((io=open(string, rw)) >= 0) {
 			if (fflg) {
-				read(io,funny,LBSIZE);	/* WEGA: without PWB, the read of the format line is kept without fspec */
+				chcount = read(io,funny,LBSIZE);
+/* Verify that line just read IS an encrypted file. */
+			fp = funny; /* Set fp to start of buffer. */
+			while(fp < &funny[chcount])
+				if(*fp++ & 0200)crflag = 1;
+			if(crflag & kflag)
+				crblock(perm, funny, chcount, (long)0);
+#ifdef PWB
+				if (fspec(funny,&fss,0) < 0) {
+					fss.Ffill = 0;
+					fflg = 0;
+					error(4);
+				}
+#endif
 				lseek(io,0L,0);
 			}
 		}
@@ -2146,10 +2251,9 @@ char *op;
 	}
 }
 
-#ifdef PWB
-
 char *fsp, fsprtn;
 
+#ifdef PWB
 fspec(line,f,up)
 char line[];
 struct Fspec *f;
@@ -2169,8 +2273,8 @@ int up;
 						havespec = 1;
 						clear(f);
 						if(!ioctl(1, TCGETA, &arg) &&
-							((arg.c_oflag&TAB3) == TAB3))
-						  f->Ffill = 1;
+						  ((arg.c_oflag&TAB3) == TAB3))
+							f->Ffill = 1;
 						fsp++;
 						continue;
 					}
@@ -2200,7 +2304,6 @@ int up;
 	return(1);
 }
 
-
 numb()
 {
 	register int n;
@@ -2212,12 +2315,10 @@ numb()
 	return(n);
 }
 
-
 targ(f)
 struct Fspec *f;
 {
 	register int n;
-
 	if(*++fsp == '-') {
 		if(*(fsp+1) >= '0' && *(fsp+1) <= '9') tincr(numb(),f);
 		else tstd(f);
@@ -2253,14 +2354,13 @@ struct Fspec *f;
 
 	std[0] = *++fsp;
 	if (*(fsp+1) >= '0' && *(fsp+1) <= '9')  {
-						std[1] = *++fsp;
-						std[2] = '\0';
+		std[1] = *++fsp;
+		std[2] = '\0';
 	}
 	else std[1] = '\0';
 	fsprtn = stdtab(std,f->Ftabs);
 	return;
 }
-
 
 tlist(f)
 struct Fspec *f;
@@ -2281,7 +2381,7 @@ struct Fspec *f;
 	f->Ftabs[i] = 0;
 	fsp--;
 }
-
+#endif
 
 expnd(line,buf,sz,f)
 char line[], buf[];
@@ -2346,6 +2446,8 @@ struct Fspec *f;
 		return(-1);
 	return(0);
 }
+
+#ifdef PWB
 #define NTABS 21
 
 /*      stdtabs: standard tabs table
@@ -2374,15 +2476,15 @@ char option[], tabvect[NTABS];
 	char *scan;
 	tabvect[0] = 0;
 	scan = stdtabs;
-	while (*scan)
-		{
+	while (*scan) {
 		if (strequal(&scan,option))
 			{strcopy(scan,tabvect);break;}
 		else while(*scan++);    /* skip over tab specs */
-		}
+	}
 /*      later: look up code in /etc/something */
 	return(tabvect[0]?0:-1);
 }
+#endif
 
 /*      strequal: checks strings for equality
 	entry: scan1 points to scan pointer, str points to string
@@ -2410,7 +2512,6 @@ char *source, *dest;
 	while (*dest++ = *source++);
 	return;
 }
-#endif
 
 /* This is called before a buffer modifying command so that the */
 /* current array of line ptrs is saved in sav and dot and dol are saved */
@@ -2440,3 +2541,6 @@ undo() {
 		i->sav = tmp;
 	}
 }
+
+
+

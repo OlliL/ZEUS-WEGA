@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0a (v0a: v0 with OLD_D3AW, OLD_D3AC, OLD_D2NS, OLD_D65, OLD_D66; old/OLDCC.md) for the own code, assembled by the old cas (/lib/old/cas, D17); the libraries (libtermlib-v1.a, libc-v11.a) v0. Byte-identical 2026-11-24 (all 394 functions; install bin/ex with the links edit, vi, view).",
+ "compiler": "ccv0a (v0a: v0 with OLD_D3AW, OLD_D3AC, OLD_D2NS, OLD_D65, OLD_D66; old/OLDCC.md) for the own code, assembled by the old cas (/lib/old/cas, D17); the libraries (libtermlib of the system, libc-v23.a) v0. Byte-identical with ZEUS 3.21 2026-12-23, with WEGA 3.1 2026-11-24 (branch wega31; all 394 functions; install bin/ex with the links edit, vi, view).",
  "binary": "/bin/ex (links: vi, view, edit); E711, text 63488 bytes (code to 0xf7fe)",
  "functions": {
   "start": {
@@ -122,6 +122,10 @@
      "verdict": "wega",
      "reason": "the command cshell (csh in place of sh)"
     }
+   ],
+   "note": "ZEUS 3.21: ten strings are the ends of later strings (xstr read the sources twice, note zeus321).",
+   "symptoms": [
+    "S-DATA-STRINGS"
    ]
   },
   "cmdreg": {
@@ -2184,7 +2188,8 @@
    "file": "ex_vput.c",
    "orig": "0xcb88",
    "size_orig": 218,
-   "status": "exact"
+   "status": "exact",
+   "note": "ZEUS 3.21: destline below 0 becomes 0, above WECHO becomes WECHO; WEGA 3.1 ends with the error \"Internal error: vclreol\" (its text still stands in ex2.13strings)."
   },
   "vclrech": {
    "file": "ex_vput.c",
@@ -2560,7 +2565,8 @@
   "termlib": "old/lib/oldtermlib (libtermlib-v1.a, ccv0 -O -DCM_N -DCM_GT -DCM_B -DCM_D): termcap 6 of 6, tgoto, tputs exact in /bin/ex (termcap e96e, tgoto ee24, tputs eff2). The shipped libtermlib.a (v1, 01/83) has newer forms: tnchktc there 'tbuf + strlen(tbuf) - 2', ex's 'tbuf + (strlen(tbuf) - 2)' (the call first: 'dec r2,#2; add r2,_tbuf'). tgoto of ex reads CM and destline from their frame homes for the initial values of cp and which (ld r2,4(r15); ld 6(r15),r2; ld r12,0(r15)); ccv0 takes the registers, also with the initializers as statements; a label (start:) in front of them gives it (old/OLDCC_PARAMREGS.md, a compiler form). Plexus cmd/plx/termlib has the same code as 2.11BSD (1979 headers, result[16], E_TERMCAP from local/uparm.h).",
   "compiler (measured)": "v0a (ccv0a: v0 with OLD_D3AW, old/OLDCC.md) for the own code; the libraries (libc-v1.a, libtermlib-v1.a) v0. Measured 2026-11-23: 355 of 391 functions exact (v0: 323; tailspec by OLD_D3AC, vreplace and _align by OLD_D3K2 of v0, the additive chains by cparse OLD_D19P, the char compares by cparse OLD_D8L, the register knowledge by OLD_D2NS of v0a). Of the other 36, 24 differ only by call/calr, jp/jr or the masked address of a switch table; the rest is in the clusters of 'phase B'. 2026-11-24: 368 of 394 (OLD_D65 dosub, OLD_D66 setty and gTTY, OLD_D5S getone, shrink.sh listchar, normchar, vgotab); _atoip exact (before: the limit of the measurement cut it); open: crt0 start and the call/calr functions. Then 394 of 394 with the old cas (2026-11-24); the file byte-identical with exbss.c, libc-v11 and the strings path.",
   "bss": "exbss.c (the name is a guess), linked behind crt0: the commons in the order of /bin/ex, which is neither the order of the headers (first mention, the shipped ld) nor any simple hash of the names (tested); how the original got it is not known. The 13 commons no code references (die, firstln, poffset, vmacbuf, tad1, slines, optname, vcntcol, xPC, precbksl, llimit, tabend, tabslack) fill the 182 bytes of holes exactly, their places guessed by their neighbours.",
-  "libc": "libc-v11.a (the library of cat, echo, mkstr of 10/82 .. 11/82), extended by the 23 members ex needs in the places of /bin/ex (2026-11-24): of all libc-vN only libc-v11 has no member of ex in another version; libc-v1 has length 0_2 (cp r3,#%0200), /bin/ex length 0_3 (#%4000), and 17 programs of libc-v1 need 0_2."
+  "libc": "libc-v11.a (the library of cat, echo, mkstr of 10/82 .. 11/82), extended by the 23 members ex needs in the places of /bin/ex (2026-11-24): of all libc-vN only libc-v11 has no member of ex in another version; libc-v1 has length 0_2 (cp r3,#%0200), /bin/ex length 0_3 (#%4000), and 17 programs of libc-v1 need 0_2.",
+  "zeus321": "ZEUS 3.21 (version 1.7, 07/25/84): against WEGA 3.1 one function changed, vclreol (it cuts destline to 0..WECHO, where WEGA 3.1 ends with \"Internal error: vclreol\"), and the ++ of a value reached by a call or an array became += 1. The rest is the build: libc-v23 (isatty, stty, open and sleep in other versions than libc-v11; sleep with the ret_buf of 10 words made the 2 bytes of data), the order of the commons (exbss.c), and the file strings of xstr: it still held texts of old debugging code (exdebug.c, exdebug2.c), and the sources were read twice, the second time between the two (22 references go to the end of a later string)."
  },
  "coverage": {
   "measured": "2026-12-21",
