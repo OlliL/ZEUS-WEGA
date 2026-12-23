@@ -3930,5 +3930,77 @@
  },
  "src/common/lib/libacu/agetstr.c": {
   "base": null
+ },
+ "src/common/lib/libdm/abs.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/close.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/getc.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/getchar.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/goodmagic.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/lseek.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/opencreat.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/printf.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/doprnt.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/atoi.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/cnvt.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/length.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/putc.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/putchar.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/read.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/swab.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/swap.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/symscan.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/readsym.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/write.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/defs.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/drivers.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/proto.c": {
+  "base": null
+ },
+ "src/common/lib/libdm/tabs.c": {
+  "base": null
  }
 }

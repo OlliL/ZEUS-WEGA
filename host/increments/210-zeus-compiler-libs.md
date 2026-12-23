@@ -158,13 +158,14 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    Full checkall c211full (2026-12-22): all but five corpora pass: cparse, scparse (still WEGA's passes), vls (unstable under
    load), awk x-re-bad (issue #591) and error empty (issue #592), both undefined in the original and other in the shipped
    build since it has ZEUS's libc.
-4. [ ] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
+4. [x] The other libraries; the new ones (libacu, libdm). Where a program of `src/common` needs a library of WEGA 3.1 that ZEUS
    changes (libm, libtermlib, libcurses, ...), that library becomes an old version first (205 step 5, moved here).
    Done 2026-12-23: libm, libmp, libp, libcisam, libscreen, libtermlib (both forms, eleven archives): only the SCCS lines differed, and
    in libcisam the copyright (WEGA wrote x over it). libPW: byte-identical by ccvl, sccvl (05/26/84); that of WEGA 3.1 is
    old/lib/libPW-v2.a (get, what, logname). libcurses, slibcurses: byte-identical by ccvl, sccvl (newwin.c: ccvz, sccvz), `curses.h` common. libacu, slibacu with
    /usr/acu (acucap, acutype): written from the binary, byte-identical by ccvl, sccvl. libz8000,
-   slibz8000: byte-identical by ccvw, sccvw without -O; the libu8000 of WEGA 3.1 is old/lib/libu8000-v1.a (adb). Open: the new libdm.
+   slibz8000: byte-identical by ccvw, sccvw without -O; the libu8000 of WEGA 3.1 is old/lib/libu8000-v1.a (adb). libdm, slibdm (03/83, 01/83):
+   written from the binary, byte-identical by ccv1, sccv1; issues #605 to #608.
 5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
    ZEUS); `src/wega` is always on the system's.
 

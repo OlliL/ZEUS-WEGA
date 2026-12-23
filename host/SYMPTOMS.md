@@ -136,22 +136,23 @@ Remedy:
   11. A few bytes too many (ZEUS 3.21, cparse clocal, 26 against 24, 2026-12-22): `return( p )` of a pointer reserves a
      temporary of 4 bytes above the locals of the block that is open. Directly behind a block with locals it lies above
      those; in a `{ }` of its own (`else { ...; return( p ); }`) codgen gets the base anew at the brace.
-Examples (94, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
+Examples (97, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
   cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkout putline, codgen allo, cparse defid, cparse argdebug,
   cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse lookup, csh
   echo, date main, datem date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt talloc, gopt wrtree,
   gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt
   countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld
   index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu
-  agetstr, libcurses makenew, passwd main, plz suffix, popt findcopy, ps access, scparse defid, scparse argdebug,
-  scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup,
-  sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld table16_entry, sld index16, sld slookup, sld
-  pslookup, spopt findcopy, spopt regof, time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser,
-  whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+  agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, passwd main, plz suffix, popt findcopy, ps
+  access, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse
+  tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut broadcast, sld
+  table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main, ttyconfig main,
+  ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield,
+  whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
-  chain, q = last = x, framemap, case block, behind the autos
+  chain, q = last = x, framemap, case block, behind the autos, struct in place of array, argument registers in the frame
 Seen: the same frame size, the locals permuted; a mapping that mirrors when two declarations are swapped.
 Cause: the frame layout (`KNOWLEDGE.md`, "codgen fidelity": arguments area, saved register parameters, locals in declaration
   order, locals of inner blocks, temporaries, saved registers).
@@ -169,11 +170,13 @@ Remedy:
      (lookup), `kk` before `k` (chkstr).
   7. One variable of the function used in two places against a local in each of the two blocks (cparse optim `t1`); the reverse,
      locals of each block (cparse genswitch).
-Examples (33, generated): bcheck check, chkin header, codgen reclaim, cparse dclstruct, cparse chkstr, cparse optim,
+  8. An array of the argument registers against a structure (`struct { char *r0, *r1, *r2; } regs;`): the array stores by a computed
+     address (`lda`, `ldl @rr6`) in a segmented program, the structure directly (libdm _pdpreq).
+Examples (34, generated): bcheck check, chkin header, codgen reclaim, cparse dclstruct, cparse chkstr, cparse optim,
   cparse genswitch, cparse lookup, csh main, date main, daytime main, dfilter main, gopt main, gopt asgop2, gopt
   operand, gopt eread, gopt addblk, gopt clearflags, gopt betainit, gopt orderbl, gopt chkcalls, gopt setedges, gopt
-  savecolors, gopt nodeno, ps przom, scparse dclstruct, scparse chkstr, scparse optim, scparse genswitch, scparse
-  lookup, time main, uimage putentry, whois gmatch
+  savecolors, gopt nodeno, libdm _pdpreq, ps przom, scparse dclstruct, scparse chkstr, scparse optim, scparse genswitch,
+  scparse lookup, time main, uimage putentry, whois gmatch
 
 ### S-FRAME-TEMP  a value goes through a temporary of the frame (or not)
 Keywords: temporary, return temporary, return value, frame temporary, nested call, call value, ld r2 from frame, D1R,
@@ -520,10 +523,10 @@ Remedy:
      line of the shared file optim.2.5 has the one order in cparse and the other in codgen.
   15. ZEUS 3.21 (codgen zzzcode, argplace; 2026-12-22): the address of an lvalue computed twice (`inc r3,#12` thrown
      away, `lda r4,cnt` twice) comes from a postfix increment: `x->tn.lval++` for `+= 1`, `cnt[i]++` for `++cnt[i]`.
-Examples (29, generated): banner banfil, banner banset, banner banprt, cas exprval, chkout setnames, cparse conval,
+Examples (30, generated): banner banfil, banner banset, banner banprt, cas exprval, chkout setnames, cparse conval,
   cparse genswitch, dqueuer backmgr, ex getone, gopt almap, gopt dfs, gopt initlive, gopt killdefs, gopt initreach, gopt
-  clearflags, gopt srchdflist, gopt deltmplpdefs, join output, objdu main, objdu dump, objhdr main, objhdr lookup, objsu
-  objsu, plz doload, scparse conval, scparse genswitch, sprof main, whois setfield, whois prefix
+  clearflags, gopt srchdflist, gopt deltmplpdefs, join output, libdm atoi, objdu main, objdu dump, objhdr main, objhdr
+  lookup, objsu objsu, plz doload, scparse conval, scparse genswitch, sprof main, whois setfield, whois prefix
 
 ### S-EXPR-CALL  a call, its arguments and its value
 Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,
@@ -775,7 +778,7 @@ Examples (4, generated): codgen argsize, codgen regargs, scodgen regargs, scodge
 
 ### S-JUMP-FORM  jp against jr, call against calr
 Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17, module boundary,
-  defined in the same file, jr against jp, scc
+  defined in the same file, jr against jp, scc, jump to the next instruction, return twice, jr eq next
 Seen: `jp` where ours has `jr`, `call` where `calr` would reach.
 Cause: the old cas (`/lib/old/cas`, D17) decides the long forms; `calr` reaches only a function of the same assembly file.
 Remedy: the cas of the version (v0, v0a, v0p, vc: the old one); a backward `call` in reach means another file: split the
@@ -786,8 +789,10 @@ Remedy: the cas of the version (v0, v0a, v0p, vc: the old one); a backward `call
   side of the sccsid of the next module (dqueuer: seqno, getlkpid, signalq belong to icom.c, found by delreq's calr).
   Also: scc: whether a variable is defined in the same file changes a `jr` into a `jp` in some places (sld, `ext.c`);
   the file that defines a variable can be found by this.
-Examples (8, generated): bc xbundle, cparse sputc, dqueuer delreq, gopt itfind, login typeof, popt rmove, scparse sputc,
-  spopt rmove
+  Also: the default arm of a switch ends in a jump to the next instruction and each arm loads the value of the return: a second
+  `return(ret);` behind the first (libdm read, write by v1; ZEUS 3.21, 2026-12-23).
+Examples (10, generated): bc xbundle, cparse sputc, dqueuer delreq, gopt itfind, libdm read, libdm write, login typeof,
+  popt rmove, scparse sputc, spopt rmove
 
 <a id="data"></a>
 ## Data
@@ -902,34 +907,36 @@ Examples (19, generated): acctcms _fltuse, acctdusg fgets, acctmerg _fltuse, acc
 ## The original itself
 
 ### S-ODD-FORM  only an odd form gives the bytes
-Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forced form, guess, not plain
+Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forced form, guess, not plain, inc of a pointer's segment word, struct argument, 0(r15) against @r15
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
   Before that the whole file without the odd form by every neighbour driver (lp: ccv0, not ccv0p, 2026-12-16); for an unused label in an `if (c) { ... }`
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
-Examples (58, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
+  Also (libdm by v1, 2026-12-23): `inc next,#1` on the segment word of a static pointer: `(*(int *)&next)++`; an argument register
+  stored by `ld 0(r15),r7`, not `ld @r15,r7`: the parameter is a structure of two characters (swap).
+Examples (62, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
   cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, dfilter main, eqn
   bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt insrtlive,
   gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld next_entry, ld
-  index16, ld load2, nroff caserr, nroff casenr, passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen
-  argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout,
-  sld ins_block, sld lay_out, strings main, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process,
-  upkeep readc, whois setstr
+  index16, ld load2, libdm _intty, libdm read, libdm write, libdm swap, nroff caserr, nroff casenr, passwd main, popt
+  rmove, popt usesreg, ps prcom, ps access, scodgen argscan, scparse buildtree, scparse optim, script main, sed fcomp,
+  sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, troff getcw, uimage
+  putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour
 Seen: the original does something wrong or useless; the right code would differ.
 Remedy: rebuild the bug and enter it in "Bugs and quirks of the originals" (`KNOWLEDGE.md`); fixed only when the owner
   says so.
-Examples (90, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
+Examples (92, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
   main, cas yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen
   uerror2, codgen cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csplit compile, ctags pfnote, ctags
   yylex, cu main, datem main, datem date, daytime main, df getnmount, error unquote, ex dosub, expr rel, expr compile,
   file plzcom, file english, getfile main, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1,
   gopt cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, libcurses wdelch,
-  look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz doload, plz
-  mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen regargs, scparse putsym,
-  script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp, troff ptps,
-  troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois cpfile, whois
-  modify, whois field, whois any, whois update, whois unlock
+  libdm _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd
+  main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount,
+  scodgen regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk
+  main, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process,
+  uimage args, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock

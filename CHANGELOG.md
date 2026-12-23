@@ -37,6 +37,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **libPW** `repl`: replaces only the character given; WEGA 3.1 passed the two characters without an end to `trnslat`, so others were replaced too (#560).
 - **libacu**, `/usr/acu/acutype`, `/usr/acu/acucap` (new): the ACUs of `dial`; a program that calls `dial` links with `-lacu`.
 - **libz8000**, `slibz8000.a`: the disassembler of WEGA 3.1's libu8000 under the name of ZEUS 3.21 (link with `-lz8000`), with the names of the ZEUS system calls.
+- **libdm**, `slibdm.a` (new): the library of the programs on a development module (dm(3)); as in ZEUS 3.21 a program that uses its input or output cannot be linked (#605). Also #606, #607, #608.
 - **libcurses**, `curses.h`: those of ZEUS 3.21, an older state (4.1cBSD) than WEGA 3.1's (4.2BSD): the flags `_ENDLINE` to `_FLUSH` have other values (programs must be compiled again); `printw` takes any number of arguments and no longer cuts them to a byte (#24, #25); `subwin` writes no messages (#26). Not better: `scanw` stores only one item (#602), `mvscanw` cannot be linked (#603), `delch` (#601).
 - **popt**, **spopt**: a location name of more than 19 characters no longer overwrites the counters of `-d` (#78).
 

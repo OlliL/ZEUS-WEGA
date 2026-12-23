@@ -3722,3 +3722,5 @@ file is in the history before it.
   frame word more for K = 0..60; vw and vz are right). With cas (09/84) the change from vl to vz lies between 05/26/84 and 09/17/84.
 - libz8000 of ZEUS 3.21 (05/20/84) is of vw without -O; with ccvl disasm differs in 66 instructions. libacu (05/26/84): vl; v1, vm, vw, vz give the
   members tried (bld_telno, agetent) too, so it is no witness.
+- libdm of ZEUS 3.21 (03/29/83, slibdm 01/23/83) is of v1 with -O, both forms, 47 C members; v1c differs in opencreat (and symscan), vk and vl in
+  close, lseek, opencreat, drivers, proto (slibdm). No new switch.

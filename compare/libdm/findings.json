@@ -1,0 +1,217 @@
+{
+ "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libdm.a (ccv1 -O) and slibdm.a (sccv1 -O -DSEG).",
+ "compiler": "v1 (ccv1, sccv1) -O: libdm.a 03/28-29/83, slibdm.a 01/23/83 (ZEUS 3.21)",
+ "binary": "/usr/lib/libdm.a, /usr/lib/slibdm.a",
+ "members": {
+  "abs.o": {
+   "file": "abs.c",
+   "status": "exact"
+  },
+  "close.o": {
+   "file": "close.c",
+   "status": "exact"
+  },
+  "getc.o": {
+   "file": "getc.c",
+   "status": "exact"
+  },
+  "getchar.o": {
+   "file": "getchar.c",
+   "status": "exact"
+  },
+  "goodmagic.o": {
+   "file": "goodmagic.c",
+   "status": "exact"
+  },
+  "lseek.o": {
+   "file": "lseek.c",
+   "status": "exact"
+  },
+  "opencreat.o": {
+   "file": "opencreat.c",
+   "status": "exact"
+  },
+  "printf.o": {
+   "file": "printf.c",
+   "status": "exact"
+  },
+  "doprnt.o": {
+   "file": "doprnt.c",
+   "status": "exact",
+   "note": "only in slibdm.a"
+  },
+  "atoi.o": {
+   "file": "atoi.c",
+   "status": "exact"
+  },
+  "cnvt.o": {
+   "file": "cnvt.c",
+   "status": "exact"
+  },
+  "length.o": {
+   "file": "length.c",
+   "status": "exact"
+  },
+  "putc.o": {
+   "file": "putc.c",
+   "status": "exact"
+  },
+  "putchar.o": {
+   "file": "putchar.c",
+   "status": "exact"
+  },
+  "read.o": {
+   "file": "read.c",
+   "status": "exact"
+  },
+  "swab.o": {
+   "file": "swab.c",
+   "status": "exact"
+  },
+  "swap.o": {
+   "file": "swap.c",
+   "status": "exact"
+  },
+  "symscan.o": {
+   "file": "symscan.c",
+   "status": "exact"
+  },
+  "readsym.o": {
+   "file": "readsym.c",
+   "status": "exact"
+  },
+  "write.o": {
+   "file": "write.c",
+   "status": "exact"
+  },
+  "defs.o": {
+   "file": "defs.c",
+   "status": "exact",
+   "note": "errno stands in front of mush (the order of the symbol table)."
+  },
+  "drivers.o": {
+   "file": "drivers.c",
+   "status": "exact"
+  },
+  "proto.o": {
+   "file": "proto.c",
+   "status": "exact",
+   "note": "The message stands in front of the functions (the order of the symbol table)."
+  },
+  "tabs.o": {
+   "file": "tabs.c",
+   "status": "exact"
+  },
+  "startup.o": {
+   "file": "startup.s",
+   "status": "exact",
+   "note": "PLZ/ASM; slibdm.a: sstartup.s (its module name stands in the symbol table)."
+  },
+  "exit.o": {
+   "file": "exit.s",
+   "status": "exact",
+   "note": "PLZ/ASM; slibdm.a: sexit.s (its module name stands in the symbol table). __outcha: issue #605."
+  },
+  "chario.o": {
+   "file": "chario.s",
+   "status": "exact",
+   "note": "PLZ/ASM; slibdm.a: segio.s (its module name stands in the symbol table). __outcha: issue #605."
+  },
+  "io.o": {
+   "file": "io.s",
+   "status": "exact",
+   "note": "PLZ/ASM, only in slibdm.a"
+  },
+  "decimal.o": {
+   "file": "decimal.s",
+   "status": "exact",
+   "note": "PLZ/ASM, only in slibdm.a"
+  }
+ },
+ "functions": {
+  "atoi": {
+   "file": "atoi.c",
+   "status": "exact",
+   "note": "A `?:` in the store: `*ip = neg ? -val : val` (an if/else stores twice).",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "cnvt": {
+   "file": "cnvt.c",
+   "status": "exact",
+   "note": "Two functions, by SEG: the nonsegmented one divides by the base, the segmented one is _cnvt of the libc with decimal. The buffer has 14 bytes (13 to 14 fit).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "_pdpreq": {
+   "file": "proto.c",
+   "status": "exact",
+   "note": "slibdm.a: the three arguments go into a structure that is declared behind the registers, libdm.a: six into an array in front, and an unused int behind.",
+   "symptoms": [
+    "S-FRAME-ORDER",
+    "S-FRAME-SIZE"
+   ]
+  },
+  "_intty": {
+   "file": "drivers.c",
+   "status": "exact",
+   "note": "slibdm.a increments the segment word of the pointer next (issue #606); each character is stored as a word (issue #607).",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-QUIRK"
+   ]
+  },
+  "read": {
+   "file": "read.c",
+   "status": "exact",
+   "note": "A second return(ret) behind the first: only so the default arm keeps its jump to the next instruction (14 forms of the switch tried).",
+   "symptoms": [
+    "S-JUMP-FORM",
+    "S-ODD-FORM"
+   ]
+  },
+  "write": {
+   "file": "write.c",
+   "status": "exact",
+   "note": "As read.",
+   "symptoms": [
+    "S-JUMP-FORM",
+    "S-ODD-FORM"
+   ]
+  },
+  "swap": {
+   "file": "swap.c",
+   "status": "exact",
+   "note": "The argument is a structure of two characters: an int, a union or a char array stores the register by `ld @r15,r7`, the structure by `ld 0(r15),r7`.",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "symscan": {
+   "file": "symscan.c",
+   "status": "exact",
+   "note": "The entry with a name of 136 bytes (guessed from the frame). A long name is compared by its length only (issue #608).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-QUIRK"
+   ]
+  },
+  "mush": {
+   "file": "defs.c",
+   "status": "exact",
+   "note": "Only in libdm.a: a function that sets a local to 0."
+  },
+  "_doprnt": {
+   "file": "doprnt.c",
+   "status": "exact",
+   "note": "Only in slibdm.a; from src/common/cmd/csh/printf.c, with the file descriptor, %l and the signed base -10."
+  },
+  "printf": {
+   "file": "printf.c",
+   "status": "exact",
+   "note": "libdm.a: formats itself, no %l; slibdm.a: printf and fprintf over _doprnt."
+  }
+ }
+}
