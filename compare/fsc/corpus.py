@@ -13,7 +13,7 @@ NAME = 'fsc'
 ORIG = 'bin/fsc'
 PROG = 'fsc'
 CANDIDATES = {'wega': 'src/wega/cmd/fse/fsc'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

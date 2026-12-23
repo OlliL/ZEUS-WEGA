@@ -11,7 +11,7 @@ NAME = 'LOAD'
 ORIG = 'usr/bin/LOAD'
 PROG = 'LOAD'
 CANDIDATES = {'wega': 'src/common/cmd/comm.d/LOAD'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/LOAD: the candidate lies there in the layer
 

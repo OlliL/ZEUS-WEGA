@@ -283,26 +283,31 @@ corpus() {
 # libraries of src/common/lib built the same way (make shipinstall), with -DSHIPPED; a byte-identical binary cannot show anything in
 # a corpus, this build tests the sources.
 # The host programs (compare/NAME/corpus.py, CANDIDATES) are built beside them by the compiler of the host.
-copytree $T/shipped
-stamp '3 copy of the files of git (shipped)'
-C=$T/shipped/WEGA/src/common/cmd
+# A tree per system (increment 235): ZEUS (-DZEUS) and WEGA (-DWEGA), each built in a copy of its own and installed completely (make
+# shipinstall: /etc, texts, headers and all). ship.SYSTEM.root is the root the candidates run in: the original root of the system with
+# the installed tree over it (what is not made yet stays the original's).
 : > $T/shipped.log
-build() {	# build LABEL DIR make-arguments: the program of the shipped build, with its time
-	l=$1; d=$2; shift 2
-	if (PATH=$T/bin:$PATH; export PATH; cd $d && make "$@" MAKEARGS="$J") >> $T/shipped.log 2>&1; then :; else
-		result "shipped build: $l" fail "see $T/shipped.log"
-	fi
-	stamp "3 shipped build: $l"
+shiptree() {	# shiptree SYSTEM ORIGINAL-ROOT: log ship.SYSTEM.log, result line in ship.SYSTEM.res
+	v=$1; F=`echo $v | tr a-z A-Z`; N=$T/ship.$v
+	(
+	copytree $N && rm -rf $N.layer $N.inst && mkdir -p $N.layer/lib $N.layer/usr/lib $N.layer/usr/tmp $N.inst &&
+	PATH=$T/bin:$PATH && export PATH && cd $N/WEGA/src &&
+	(cd common/lib && make shipinstall PREFIX=$N.layer VDEF=-D$F MAKEARGS="$J") &&
+	Z8K_OVERLAY=$N.layer make shipinstall VARIANT=$v VDEF=-D$F PREFIX=$N.inst MAKEARGS="$J" &&
+	rm -rf $N.root && cp -a $2/. $N.root && chmod -R u+w $N.root && cp -a $N.inst/. $N.root
+	) > $N.log 2>&1 && echo ok > $N.res || echo fail > $N.res
 }
-# the libraries of the shipped build: every library of src/common/lib by the shipped cc, scc and ar with -DSHIPPED (the bugs of
-# the original fixed), installed into a layer over the guest's root (Z8K_OVERLAY: /lib and /usr/lib are those; usr/tmp of
-# the layer takes what lint1 leaves there)
-rm -rf $T/shiplayer && mkdir -p $T/shiplayer/lib $T/shiplayer/usr/lib $T/shiplayer/usr/tmp
-build 'lib (make shipinstall)' $T/shipped/WEGA/src/common/lib shipinstall PREFIX=$T/shiplayer
-Z8K_OVERLAY=$T/shiplayer; export Z8K_OVERLAY
-build 'cmd (make shipped)' $C shipped
-build 'wega/cmd (make shipped)' $T/shipped/WEGA/src/wega/cmd shipped
-unset Z8K_OVERLAY
+rm -f $T/ship.*.res
+shiptree wega $WEGA & shiptree zeus $ZEUS_ROOT & wait
+for v in zeus wega; do
+	cat $T/ship.$v.log >> $T/shipped.log
+	if [ "`cat $T/ship.$v.res`" = ok ]; then result "shipped tree $v" ok "`find $T/ship.$v.inst -type f | wc -l | tr -d ' '` files installed"
+	else result "shipped tree $v" fail "see $T/ship.$v.log"
+	fi
+done
+SHIP_ZEUS=$T/ship.zeus.root; SHIP_WEGA=$T/ship.wega.root; export SHIP_ZEUS SHIP_WEGA
+rm -rf $T/shipped; ln -s ship.wega $T/shipped	# the host programs, the runner
+stamp '3 shipped trees (zeus, wega)'
 # the option of the old cas for the PLZ order (-:a-H of ccv0/ccv0p, src/common/cmd/Makefile PLZ) has no place in the shipped build
 if grep -q -e '-:a-H' -e ' -H ' $T/shipped.log; then result 'shipped build: no -H' fail "see $T/shipped.log"; fi
 : > $T/hostbuild.log

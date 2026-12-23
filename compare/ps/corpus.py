@@ -15,7 +15,7 @@ NAME = 'ps'
 ORIG = 'bin/ps'
 PROG = 'ps'
 CANDIDATES = {'wega': 'src/common/cmd/ps/ps'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

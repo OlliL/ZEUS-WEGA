@@ -14,7 +14,7 @@ NAME = 'pstat'
 ORIG = 'bin/pstat'
 PROG = 'pstat'
 CANDIDATES = {'wega': 'src/common/cmd/pstat/pstat'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

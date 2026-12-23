@@ -12,8 +12,7 @@ NAME = 'echo'
 ORIG = 'bin/echo'
 PROG = 'echo'
 CANDIDATES = {'wega': 'src/common/cmd/echo'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
 

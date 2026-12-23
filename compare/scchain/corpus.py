@@ -13,8 +13,7 @@ PASSES = {'cpp': ('host/cc/cpp/cpp', 'lib/cpp'), 'cparse': ('host/cc/cparse/scpa
           'popt': ('host/cc/popt/spopt', 'lib/spopt'), 'cas': ('host/cas/cas', 'bin/cas'), 'ld': ('host/ld/sld', 'bin/sld')}
 CRT0, LIBC = 'lib/scrt0.o', 'lib/slibc.a'
 CANDIDATES = {'host': 'host/cc/scc'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 ZEUS = tuple(PASSES)	# the passes that are ZEUS 3.21's: all (compare/cchain/corpus.py)
 DEPENDS, ROOT_FILES, COMPANIONS = _c.derived(PASSES, CRT0, LIBC, ZEUS, ORIG)

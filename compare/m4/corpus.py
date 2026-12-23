@@ -11,7 +11,7 @@ NAME = 'm4'
 ORIG = 'usr/bin/m4'
 PROG = 'm4'
 CANDIDATES = {'wega': 'src/common/cmd/m4/m4'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TIMEOUT = 60
 SHIPPED_FIXED = ('wega',)
 

@@ -22,8 +22,7 @@ PASSES = {'cpp': ('host/cc/cpp/cpp', 'lib/cpp'), 'cparse': ('host/cc/cparse/cpar
           'popt': ('host/cc/popt/popt', 'lib/popt'), 'cas': ('host/cas/cas', 'bin/cas'), 'ld': ('host/ld/ld', 'bin/ld')}
 CRT0, LIBC = 'lib/crt0.o', 'lib/libc.a'
 CANDIDATES = {'host': 'host/cc/cc'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 
 

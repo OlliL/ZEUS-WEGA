@@ -13,7 +13,7 @@ ORIG = 'bin/getfile'
 PROG = 'getfile'
 INSTALLED = True	# the steps through sh -c must find the candidate
 CANDIDATES = {'wega': 'src/common/cmd/remote/getfile'}
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 90
 

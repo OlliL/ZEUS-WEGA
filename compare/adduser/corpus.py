@@ -8,19 +8,15 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
-sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'tools'))
 import casefile  # noqa: E402
-import paths  # noqa: E402
 
 NAME = 'adduser'
 VERSION = '3.21'
 ORIG = 'etc/adduser'
 PROG = 'adduser'
 CANDIDATES = {'wega': 'src/common/cmd/adduser.sh'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 INSTALLED = True
-COMPANIONS = {'orig': {'etc/adduser': os.path.join(paths.ZEUS_ROOT, 'etc/adduser')}}	# in the layer too: case user sets its mode
 ROOT_COPY = ['etc/passwd', 'etc/group']
 TIMEOUT = 120
 ROOT_WRITES = ['etc/opasswd', 'usr/home/', 'usr/spool/mail/']	# what the program writes into the tree: passwd's copy of the old file, the home directory and the mail file of the new user

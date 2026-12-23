@@ -1,7 +1,15 @@
 # 235: the corpora on two systems, each built and set up for itself
 
-Status: proposed (owner 2026-12-23: who tests corpora for ZEUS and WEGA needs both systems built apart, with their own /etc and the effects of
-the `#ifdef`s). The reference of the WEGA side is open, see "To decide".
+Status: active (owner 2026-12-23), before the next programs of 230.
+
+## Decided (owner 2026-12-23)
+
+- Two complete trees, ZEUS and WEGA, both by the shipped tools (`make shipped`) and by the install target, so with /etc, the texts and all the rest
+  of the system and the effects of its `#ifdef`s.
+- Each is compared with the root of its own original in `tmp/`: ZEUS with `zeus321_root`, WEGA with `wega31_root`.
+- This holds until the increment that puts the expectations into the tree and no longer takes them from the original binaries.
+- WEGA departs from WEGA 3.1 more and more as the programs of ZEUS 3.21 come in. Each such difference is marked in the corpus as allowed
+  and expected for WEGA; one that is not marked fails, and so does a mark whose difference is gone.
 
 ## What is wrong today
 
@@ -17,8 +25,8 @@ the `#ifdef`s). The reference of the WEGA side is open, see "To decide".
 | | ZEUS | WEGA |
 | --- | --- | --- |
 | candidate | `make shipped`, VDEF=-DZEUS | `make shipped`, VDEF=-DWEGA |
-| root | ZEUS 3.21, over it the installed ZEUS build | WEGA 3.1, over it the installed WEGA build (its /etc, termcap, passwd, texts) |
-| reference | the original of ZEUS 3.21 | to decide |
+| root of the candidate | the installed ZEUS tree (shipped) | the installed WEGA tree (shipped) |
+| reference | the original of ZEUS 3.21 on its root | the original of WEGA 3.1 on its root, but for the marked differences |
 
 ## Steps
 
@@ -28,9 +36,15 @@ the `#ifdef`s). The reference of the WEGA side is open, see "To decide".
    store. `system:` of a case picks one.
 3. Every corpus gets its SYSTEMS. First those whose program has an `#ifdef` of the system (getty, init, su, ps, ed, m4, adb, fsck, fsdb, kdb, quot,
    timex, pstat, queuer, backend, comm.d, problems) or reads /etc; the rest follows.
-4. The cases with expectations of one system get `system:` or an expectation per system.
+4. The cases with expectations of one system get `system:` or an expectation per system; the marks of the allowed differences of WEGA, each
+   with its reason (the line of CHANGELOG or the issue).
 
-## To decide
+## State
 
-The reference of the WEGA side: WEGA 3.1 differs from the new programs on purpose. Proposal: the byte-identical build with -DWEGA (the old compilers)
-on the root of WEGA; it shows what the shipped compiler and libraries change, and the `expect:` lines of the case say what is right on WEGA.
+- 2026-12-23: src `make shipinstall` (both systems build and install, about 7 minutes side by side); checkall makes the two trees (not run as a
+  whole yet); corpusrun.py runs both systems, the marks work as in "Decided". The emulator reads with VMIN 0 as the kernel of its root (#615) and judges the right
+  to execute by the modes of the tree.
+- Programs WEGA 3.1 does not have (300, 300s, 450, clear, last, leave, uustat, uusub) run on ZEUS only; so do not whodo and the programs of
+  host/OPEN_ZEUS, which run on WEGA only (whodo: mkmachine.py cannot make the process table of the kernel of ZEUS yet).
+- Open: the first run of all corpora, then every difference of WEGA looked at and marked or repaired; one gopt case (level 5, scc: awk/b.c, cpp.c)
+  was unstable once in the checkall of 2026-12-23 and in none of 24 repetitions: the runner now logs TIMEOUT with the state of the processes.

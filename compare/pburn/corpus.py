@@ -19,7 +19,7 @@ NAME = 'pburn'
 ORIG = 'bin/pburn'
 PROG = 'pburn'
 CANDIDATES = {'wega': 'src/wega/cmd/pburn/2.1/pburn'}	# PBURN_VERSION of src/wega/cmd/pburn/Makefile
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TIMEOUT = 30
 ROOT_FILES = ['bin/sync']	# copied by a host line: an a.out file to program
 

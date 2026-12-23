@@ -58,8 +58,10 @@ SHIPCC = PLZ= OLDV7= OLDLOBYTE= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc C
 	LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a \
 	SCRT0=/lib/scrt0.o LIBPW_SYS=/usr/lib/libPW.a COMOBJ_V1=lib/comobj.a
 
+# SHIPT: what is made in every part and directory; shipinstall: `install` with the same variables, below PREFIX (increment 235)
+SHIPT = all
 shipped:
-	for p in $(PARTS) ; do $(MAKE) $(MAKEARGS) -f Make.$$p all $(SHIPCC) LIBC=/lib/libc.a || exit 1 ; done
+	for p in $(PARTS) ; do $(MAKE) $(MAKEARGS) -f Make.$$p $(SHIPT) $(SHIPCC) LIBC=/lib/libc.a || exit 1 ; done
 	for d in $(SUBDIRS) ; do \
 		case $$d in \
 		sld) X="SCC=scc LDBIN=sld LIBC=/lib/slibc.a" ;; \
@@ -89,8 +91,11 @@ shipped:
 		adb) X="LIBU=/usr/lib/libz8000.a LIBC=/lib/libc.a" ;; \
 		*) X="" ;; \
 		esac ; \
-		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all '$(SHIPCC)' $$X) || exit 1 ; \
+		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPT) '$(SHIPCC)' $$X) || exit 1 ; \
 	done
+
+shipinstall:
+	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) shipped SHIPT=install PREFIX=$(PREFIX) VDEF=$(VDEF)
 
 subdirs:
 	for d in $(SUBDIRS); do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
@@ -103,4 +108,4 @@ clean:
 	for p in $(PARTS) ; do $(MAKE) -f Make.$$p clean ; done
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
 
-.PHONY: all single shipped subdirs clean install
+.PHONY: all single shipped shipinstall subdirs clean install

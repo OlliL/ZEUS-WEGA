@@ -13,7 +13,7 @@ NAME = 'fsck'
 ORIG = 'etc/fsck'
 PROG = 'fsck'
 CANDIDATES = {'wega': 'src/common/cmd/fsck'}
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 60
 

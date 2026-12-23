@@ -13,7 +13,7 @@ NAME = 'dosrmdir'
 ORIG = 'usr/bin/dosrmdir'
 PROG = 'dosrmdir'
 CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/dosrmdir'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TIMEOUT = 60
 
 

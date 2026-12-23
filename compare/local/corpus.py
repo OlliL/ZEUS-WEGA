@@ -13,7 +13,7 @@ NAME = 'local'
 ORIG = 'bin/local'
 PROG = 'local'
 CANDIDATES = {'wega': 'src/common/cmd/remote/local'}
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 30
 

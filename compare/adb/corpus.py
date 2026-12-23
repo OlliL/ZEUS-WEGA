@@ -16,7 +16,7 @@ ORIG = 'bin/adb'
 PROG = 'adb'
 TIMEOUT = 20
 CANDIDATES = {'wega': 'src/common/cmd/adb/adb'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

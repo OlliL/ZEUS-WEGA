@@ -19,8 +19,7 @@ CANDIDATES = {'wega': 'src/common/cmd/yacc/yacc', 'host': 'host/yacc/yacc'}
 def HOST_ENV(root):
     """the host yacc reads its skeleton /usr/lib/yaccpar below WEGA_ROOT"""
     return {'WEGA_ROOT': root}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 210)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 TIMEOUT = 120
 

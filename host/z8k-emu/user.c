@@ -130,6 +130,8 @@ int um_execok(const char *hp)
 {
 	struct stat st;
 	int e;
+	/* with the user model a file of ROOT is judged by its mode and its owner there, whoever owns it on the host */
+	if (um_on && um_inroot(hp) && stat(hp, &st) == 0 && S_ISREG(st.st_mode)) return st.st_mode & 0111 ? um_perm(hp, 1, um_euid, um_egid) : EACCES;
 	if (access(hp, X_OK) == 0) return 0;
 	e = errno;
 	if (e != EACCES || !um_inroot(hp) || access(hp, R_OK) < 0 || stat(hp, &st) < 0 || !S_ISREG(st.st_mode) || !(st.st_mode & 0111)) return e;	/* (without any x bit not even for the super-user) */

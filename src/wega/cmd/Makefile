@@ -53,6 +53,8 @@ SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 C
 	LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a \
 	SCRT0=/lib/scrt0.o
 
+# SHIPT, shipinstall: as in ../../common/cmd/Makefile
+SHIPT = all
 shipped:
 	$(MAKE) $(MAKEARGS) $(PROGS) $(SHIPCC) LIBC=/lib/libc.a
 	for d in $(SUBDIRS) ; do \
@@ -60,11 +62,15 @@ shipped:
 		fse) X="CC=scc" ;; \
 		*) X="" ;; \
 		esac ; \
-		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all '$(SHIPCC)' $$X) || exit 1 ; \
+		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPT) '$(SHIPCC)' $$X) || exit 1 ; \
 	done
 
 subdirs:
 	for d in $(SUBDIRS); do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
+
+shipinstall: shipped
+	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install SUBDIRS= PREFIX=$(PREFIX) $(SHIPCC) LIBC=/lib/libc.a
+	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) shipped SHIPT=install PREFIX=$(PREFIX) VDEF=$(VDEF)
 
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc $(PREFIX)/usr/bin

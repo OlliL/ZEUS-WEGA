@@ -380,6 +380,21 @@ static int key(int l, int ms, uint8_t *ch)	/* 1: a character; 0: the end of the 
 	return con_key(ms, ch);
 }
 
+/* the kernel of the root: canon of ZEUS 3.21 (/zeus, 02007c3c) sleeps with VMIN 0 and VTIME 0 until a key comes, that of WEGA (dev/tty.c)
+   returns at once (issue #615) */
+static int kernel_zeus(void)
+{
+	static int z = -1;
+	char p[1200];
+	if (z < 0) {
+		snprintf(p, sizeof p, "%s/zeus", root ? root : "");
+		z = access(p, F_OK) == 0;
+		snprintf(p, sizeof p, "%s/wega", root ? root : "");
+		if (z && access(p, F_OK) == 0) z = 0;
+	}
+	return z;
+}
+
 int tty_read(int l, uint8_t *buf, int n, int ndelay)	/* ttread: the count or -errno */
 {
 	uint8_t ch;
@@ -404,7 +419,7 @@ int tty_read(int l, uint8_t *buf, int n, int ndelay)	/* ttread: the count or -er
 		}
 		unlock();
 		if (ndelay || (l >= 0 && !t.carr)) return 0;	/* FNDELAY: canon is not called */
-		r = key(l, canonical ? -1 : vmin == 0 ? vtime : have && vtime ? vtime : -1, &ch);
+		r = key(l, canonical || (vmin == 0 && vtime == 0 && kernel_zeus()) ? -1 : vmin == 0 ? vtime : have && vtime ? vtime : -1, &ch);
 		if (r == -1000 || r == 0) {	/* the time is over, or nobody types any more: what there is */
 			lock(l);
 			if (canonical) canon();

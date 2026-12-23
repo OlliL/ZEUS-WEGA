@@ -13,7 +13,7 @@ NAME = 'doscat'
 ORIG = 'usr/bin/doscat'
 PROG = 'doscat'
 CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/doscat'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
 TIMEOUT = 60
 
 

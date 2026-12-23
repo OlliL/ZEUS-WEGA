@@ -11,7 +11,7 @@ NAME = '300s'
 ORIG = 'usr/bin/300s'
 PROG = '300s'
 CANDIDATES = {'wega': 'src/common/cmd/300s'}
-SYSTEM = 'zeus'		# only ZEUS 3.21 has it
+SYSTEMS = ('zeus',)	# WEGA 3.1 has no such program
 INSTALLED = True	# called from a shell
 TIMEOUT = 60
 

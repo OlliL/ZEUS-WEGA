@@ -264,10 +264,9 @@ host: grep -c "^refuser" $Z8K_OVERLAY/etc/passwd; ls $Z8K_OVERLAY/usr/home
 expect: output contains 'No action taken'
 
 == user
-# src: /etc/adduser is installed with the mode 700 (704 on ZEUS 3.21: readable, but not executable either): a user cannot run it
+# src: /etc/adduser has the mode 700 (704 in ZEUS 3.21: readable, not executable either): a user cannot run it
 -- case
 machine: user 100 10
-host: p="$Z8K_OVERLAY/etc/adduser"; chmod 700 "$p" && stat -c '%d %i 0 0' "$p" >> "$Z8K_MACHINE/owners"
-step: /etc/adduser
+step: sh -c /etc/adduser
 expect: exit 1
-expect: output is '-- stderr\n/etc/adduser: Permission denied\n'
+expect: output contains 'cannot execute'

@@ -11,7 +11,7 @@ NAME = 'clear'
 ORIG = 'usr/bin/clear'
 PROG = 'clear'
 CANDIDATES = {'wega': 'src/common/cmd/clear'}
-SYSTEM = 'zeus'		# only ZEUS 3.21 has it
+SYSTEMS = ('zeus',)	# WEGA 3.1 has no such program
 INSTALLED = True	# called from a shell
 TIMEOUT = 60
 

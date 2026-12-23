@@ -22,6 +22,7 @@
 #   make cmds             cmd/
 #   make uts              the kernel (uts/)
 #   make install          the shipped programs and libc.a of cmd/ and lib/, stripped as the originals, and the kernel (uts/), below PREFIX
+#   make shipinstall      the whole system by the shipped tools below PREFIX
 #   make floppies         what the installation floppies and the start disk need besides the install tree (boot0.*, the kernel of the start disk, the text variants), below FLOPPIES (host/floppies)
 #   make clean
 #
@@ -78,6 +79,23 @@ install::
 	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
 	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX) VARIANT=$(VARIANT)
 
+# The whole tree of the system by the shipped tools (cc, scc, cas, ld of the system, -DSHIPPED): what is delivered, and what the corpora test
+# (increment 235). The new libraries must be those of /lib and /usr/lib while the commands
+# are built (under the emulator: Z8K_OVERLAY, a layer with them); a source tree serves one system only.
+shipinstall::
+	cd common/lib ; $(MAKE) shipinstall PREFIX=$(PREFIX) VDEF=$(VDEF) MAKEARGS=$(MAKEARGS)
+	cd common/cmd ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) shipped VDEF=$(VDEF)
+	cd common/cmd ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) shipinstall PREFIX=$(PREFIX) VDEF=$(VDEF)
+	cd $(VARIANT)/cmd ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) shipinstall PREFIX=$(PREFIX) VDEF=$(VDEF)
+	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all
+	cd common/etc  ; $(MAKE) install PREFIX=$(PREFIX) VARIANT=$(VARIANT)
+	cd $(VARIANT)/etc  ; $(MAKE) install PREFIX=$(PREFIX)
+	cd $(VARIANT)/man  ; $(MAKE) install PREFIX=$(PREFIX)
+	cd common/head ; $(MAKE) install PREFIX=$(PREFIX)
+	cd $(VARIANT)/head ; $(MAKE) install PREFIX=$(PREFIX)
+	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
+	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX) VARIANT=$(VARIANT)
+
 floppies:
 	sh mkdirs.sh $(PREFIX)$(FLOPPIES)
 	cd $(VARIANT)/cmd/BOOT0 ; $(MAKE) floppies FLOPPIES=$(PREFIX)$(FLOPPIES)
@@ -91,4 +109,4 @@ clean::
 	cd $(VARIANT)/cmd ; $(MAKE) clean
 	cd $(VARIANT)/uts ; $(MAKE) clean
 
-.PHONY: all check stage1 lib stage2 cmds uts install floppies clean
+.PHONY: all check stage1 lib stage2 cmds uts install shipinstall floppies clean

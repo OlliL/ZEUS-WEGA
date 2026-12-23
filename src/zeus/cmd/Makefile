@@ -6,6 +6,8 @@ all:
 
 shipped:
 
+shipinstall:
+
 install:
 
 clean:

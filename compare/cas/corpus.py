@@ -39,8 +39,7 @@ ORIG = 'bin/cas'
 PROG = 'cas'
 CANDIDATES = {'wega': 'src/common/cmd/cas/build/cas', 'host': 'host/cas/cas'}
 COMPANIONS = {'wega': {'bin/cas': 'src/common/cmd/cas/build/cas'}}	# the steps through sh -c must find the candidate (INSTALLED would put the host program there too)
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
-SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 210)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 BLOCK = 3000
 # a full file system, the order of the messages at a terminal: not of a program of the host; *-segv: the original ends with SIGSEGV behind an error (below)
