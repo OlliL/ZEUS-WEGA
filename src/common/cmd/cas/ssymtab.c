@@ -1,20 +1,16 @@
-static char sccsid[] = "@[$]ssymtab.c\t1.3 05/06/83 13:26:37 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/ssymtab.c\t1.4  07/31/84 11:51:45 Copr. 1981 Zilog Inc.";
 
 /*
  * ssymtab - the symbol tables of the user symbols
  *
  * They live in three segments that grow by ssgbrk: the symbol table (segment 7, the
  * entries of struct sym, addressed by their offset), the information table (8, the
- * values) and the name table (9).  The first 0x30 bytes of each segment are not
- * used, and an index is the offset in the segment less 0x30, so that 0 means
+ * values) and the name table (9).  The first 0x36 bytes of each segment are not
+ * used, and an index is the offset in the segment less 0x36, so that 0 means
  * "no symbol".  hashtab holds the first symbol of the chain of each hash value, blkstack
  * the list of the local symbols of each block level.
  */
 #include "cas.h"
-
-#define STAB	0x87000030L
-#define ITAB	0x88000030L
-#define NTAB	0x89000030L
 
 int blklevel = 1;			/* nesting level of { } */
 unsigned stoff = 2;			/* used part of the segments, and their size */
@@ -24,8 +20,8 @@ unsigned itlim = 0x400;
 unsigned ntoff = 2;
 unsigned nmlim = 0x400;
 
-unsigned blkstack[10];
 unsigned hashtab[1000];
+unsigned blkstack[10];
 
 
 /* room for n bytes in the symbol table */
@@ -38,7 +34,7 @@ int n;
 	char *base;
 
 	if (stoff + n > stlim) {
-		base = (char *)STAB;
+		base = stable;
 		seg = *(char *)&base & 0xF;
 		if (ssgbrk(seg, 0x400) == -1L) {
 			perror("symtab");
@@ -46,7 +42,7 @@ int n;
 		}
 		stlim += 0x400;
 	}
-	p = (struct sym *)TABADDR(STAB, stoff);
+	p = (struct sym *)(stable + stoff);
 	stoff += n;
 	return (p);
 }
@@ -61,7 +57,7 @@ int n;
 	char *base;
 
 	if (itoff + n > itlim) {
-		base = (char *)ITAB;
+		base = itable;
 		seg = *(char *)&base & 0xF;
 		if (ssgbrk(seg, 0x400) == -1L) {
 			perror("infotab");
@@ -69,7 +65,7 @@ int n;
 		}
 		itlim += 0x400;
 	}
-	p = (struct sym *)TABADDR(ITAB, itoff);
+	p = (struct sym *)(itable + itoff);
 	itoff += n;
 	return (p);
 }
@@ -84,7 +80,7 @@ char *s;
 	char *base;
 
 	if (strlen(s) + ntoff + 1 > nmlim) {
-		base = (char *)NTAB;
+		base = ntable;
 		seg = *(char *)&base & 0xF;
 		if (ssgbrk(seg, 0x400) == -1L) {
 			perror("namtab");
@@ -92,7 +88,7 @@ char *s;
 		}
 		nmlim += 0x400;
 	}
-	p = TABADDR(NTAB, ntoff);
+	p = (ntable + ntoff);
 	strcpy(p, s);
 	ntoff += strlen(s) + 1;
 	return (p);
@@ -104,7 +100,7 @@ stabp(idx)
 int idx;
 {
 	if (idx)
-		return ((struct sym *)(TABADDR(STAB, idx)));
+		return ((struct sym *)(stable + (unsigned)idx));
 	return (0);
 }
 
@@ -114,7 +110,7 @@ itabp(idx)
 int idx;
 {
 	if (idx)
-		return ((struct sym *)(TABADDR(ITAB, idx)));
+		return ((struct sym *)(itable + (unsigned)idx));
 	return (0);
 }
 
@@ -135,8 +131,8 @@ unsigned char mode;
 			p->s_type = 0;
 			p->s_7 = 0;
 			p->s_8 = 0;
-			hashtab[h] = ((char *)p - (char *)STAB);
-			return (hashtab[h]);
+			hashtab[h] = ((char *)p - stable);
+			goto ret;
 		}
 	} else {
 		p = stalloc(10);
@@ -144,7 +140,7 @@ unsigned char mode;
 		p->s_type = 0;
 		p->s_7 = 0;
 		p->s_8 = 0;
-		return (((char *)p - (char *)STAB));
+		return (((char *)p - stable));
 	}
 	p2 = stalloc(16);
 	p2->s_2 = (long)namalloc(name);
@@ -156,13 +152,13 @@ unsigned char mode;
 	}
 	if ((mode & 6) == 6) {
 		p2->s_10 = blkstack[blklevel - 1];
-		blkstack[blklevel - 1] = ((char *)p2 - (char *)STAB);
+		blkstack[blklevel - 1] = ((char *)p2 - stable);
 		p2->s_7 = p2->s_7 | 6;
 		p2->s_12 = blklevel;
 	}
-	hashtab[h] = ((char *)p2 - (char *)STAB);
+	hashtab[h] = ((char *)p2 - stable);
+ret:
 	return (hashtab[h]);
-
 }
 
 /* set the type and the kind of a symbol and give it an entry in the information table */
@@ -180,10 +176,10 @@ unsigned char kind;
 	case 1:
 	case 3:
 	case 4:
-		sp->s_8 = (char *)italloc(6) - (char *)ITAB;
+		sp->s_8 = (char *)italloc(6) - itable;
 		break;
 	case 2:
-		sp->s_8 = (char *)italloc(12) - (char *)ITAB;
+		sp->s_8 = (char *)italloc(12) - itable;
 		break;
 	}
 }
@@ -200,9 +196,7 @@ unsigned char mode;
 
 	h = hash(1000, name);
 	i = hashtab[h];
-	for (;;) {
-		if ((p = stabp(i)) == 0)
-			return (0);
+	for (p = stabp(i); p != 0; p = stabp(i)) {
 		if (strcmp(name, p->s_name) == 0)
 			return (i);
 		if ((p->s_7 & 8) == 8) {
@@ -211,6 +205,7 @@ unsigned char mode;
 		} else
 			i = 0;
 	}
+	return (0);
 }
 
 /* { */

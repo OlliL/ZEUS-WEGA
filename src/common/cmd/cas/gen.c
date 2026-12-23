@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]gen.c\t1.3  07/18/83 13:25:03 Copr. 1981 87wega3.2.";
+static char sccsid[] = "@[$]/as/as3/gen.c\t1.5  09/17/84 13:08:08 Copr. 1981 Zilog Inc.";
 
 /*
  * gen - the code of pass 2
@@ -10,7 +10,8 @@ static char sccsid[] = "@[$]gen.c\t1.3  07/18/83 13:25:03 Copr. 1981 87wega3.2."
 
 extern char *outname, *rfname;
 
-int addrflag = 0;			/* an address is being generated (genaddr) */
+static int addrflag;			/* an address is being generated (genaddr) */
+static int segaddr;			/* the long word is a segmented address: genl sets its bit 31 */
 
 /* n bytes c; a is the relocation word */
 genb(c, a, n)
@@ -76,6 +77,10 @@ unsigned n;
 {
 	register unsigned i;
 
+	if (a != 0)
+		l &= 0x7F00FFFFL;
+	if (segaddr != 0)
+		l |= 0x80000000L;
 	for (i = 0; i < n; i++) {
 		genw((int)((unsigned long)l >> 16), (int)((unsigned long)a >> 16), 1);
 		genw((int)l, (int)a, 1);
@@ -92,12 +97,9 @@ int flag;
 	register long r;
 
 	switch (np->n_type) {
-	default:
-		error(2, "Must be number or expression\n");
-		break;
 	case 3:
 		if (segmode != 0 && addrflag != 0)
-			np->n_u.l |= 0x80000000L;
+			segaddr++;
 		genl(np->n_u.l, 0L, 1);
 		break;
 	case 7:
@@ -105,13 +107,13 @@ int flag;
 		r = symreloc(idx);
 		v = symval(idx);
 		if (segmode != 0 && flag != 0)
-			v |= 0x80000000L;
+			segaddr++;
 		genl(v, r, 1);
 		break;
 	case 0x19:
 		v = exprval(np);
 		if (segmode != 0 && flag != 0)
-			v |= 0x80000000L;
+			segaddr++;
 		r = exprreloc(np);
 		if (shortop == 0)
 			genl(v, r, 1);
@@ -119,7 +121,11 @@ int flag;
 			genw((int)v, (int)r, 1);
 		shortop = 0;
 		break;
+	default:
+		error(2, "Must be number or expression\n");
+		break;
 	}
+	segaddr = 0;
 }
 
 /* a word operand */

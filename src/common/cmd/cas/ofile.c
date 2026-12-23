@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]/as/as/ofile.c\t1.2 05/27/83 15:49:59 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/ofile.c\t1.6  07/31/84 11:49:56 Copr. 1981 Zilog Inc";
 
 /*
  * ofile - the object file
@@ -18,17 +18,17 @@ extern char *calloc();
 extern unsigned char sgetb();
 extern int sgetw();
 
-int imoff;				/* size of header and segment table: where the image starts */
-char stabname[128];
-struct s_exec hdr;
 struct seekent *seektab;
+struct s_exec hdr;
+struct segt *segtab;
+int imoff;				/* size of header and segment table: where the image starts */
 struct {
 	long	v;
 	char	t;
 	char	s;
 	char	name[136];
 } nl;
-struct segt *segtab;
+char stabname[128];
 
 /* the header and the segment table from the sizes of the sections */
 ohdrinit()
@@ -218,11 +218,10 @@ unsigned char tag;
 	char sect;
 
 	p = stabname;
-	for (;;) {
-		*p = sgetb();
-		if (*p == 0)
-			break;
+	*p = sgetb();
+	while (*p != 0) {
 		p++;
+		*p = sgetb();
 	}
 	switch (tag) {
 	case 0x2a:
@@ -287,6 +286,7 @@ char *name;
 	register int n;
 	register unsigned len;
 	register unsigned i;
+	register int j;
 
 	nl.v = v;
 	nl.t = t;
@@ -298,7 +298,9 @@ char *name;
 		n = 1;
 		strncpy(nl.name, name, len);
 	} else {
-		n = (len - 7) / 14 + 2;
+		n = 1;
+		for (j = len, j -= 7; j > 0; j -= 14, n++)
+			;
 		nl.name[0] = (len + 1) | 0x80;
 		strncpy(nl.name + 1, name, len);
 	}
@@ -350,7 +352,7 @@ symadjust()
 	int sect, area;
 
 	for (i = 2; i < stoff; ) {
-		sp = (struct sym *)TABADDR(0x87000030L, i);
+		sp = (struct sym *)(stable + i);
 		if (sp->s_type == 1 && (sp->s_7 & 1) == 1) {
 			ip = itabp(sp->s_8);
 			area = ip->s_0 & 0xFF;

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]/as/as/main.c\t1.2 05/27/83 15:48:39 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/main.c\t1.3  07/31/84 11:49:32 Copr. 1981 Zilog Inc.";
 
 /*
  * main - options, the temporary files and the two passes
@@ -37,17 +37,17 @@ int lflag = 0;				/* -l: listing */
 int synerr = 0;				/* errors of pass 1 */
 int semerr = 0;				/* semantic errors */
 
+char *srcname;
+FILE *relf;
+FILE *outf;
 FILE *osymf;
-int (*oldterm)();
-int (*oldquit)();
+FILE *listf;
 FILE *tmpf;
 char errbuf[80];
-FILE *outf;
-FILE *relf;
-FILE *listf;
+char ibuf[14], rbuf[14], sbuf[14], obuf[14], lbuf[14], tbuf[14];
 int (*oldint)();
-char *srcname;
-char ibuf[14], lbuf[14], rbuf[14], sbuf[14], tbuf[14], obuf[14];
+int (*oldquit)();
+int (*oldterm)();
 
 main(argc, argv)
 int argc;
@@ -112,7 +112,7 @@ char **argv;
 		}
 	}
 	if (vflag)
-		printf("U8000 assembler\n");
+		printf("Z8000 assembler\n");
 
 	/* with a listing the source is read twice: from stdin it is copied to a temporary file first */
 	if (lflag && nfiles == 0) {

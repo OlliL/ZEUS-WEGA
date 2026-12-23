@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]assemble.c\t1.1 03/16/83 19:16:17 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/assemble.c\t1.2  07/31/84 11:47:50 Copr. 1981 Zilog Inc.";
 
 /*
  * assemble - assemble an instruction in pass 2
@@ -401,10 +401,10 @@ unsigned char cls;
 		nfreed++;
 		switch (cls) {
 		case 9:
-			ops[i] = mknode1(0x13, ((long)(unsigned)v - pc) >> 1);
+			ops[i] = mknode1(0x13, ((long)(unsigned)v - pc) / 2);
 			break;
 		case 11:
-			ops[i] = mknode1(0x13, (pc - (long)(unsigned)v) >> 1);
+			ops[i] = mknode1(0x13, (pc - (long)(unsigned)v) / 2);
 			break;
 		case 10:
 			ops[i] = mknode1(0x13, (long)(unsigned)v - pc);

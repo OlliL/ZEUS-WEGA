@@ -113,6 +113,9 @@
 #define OLD_D2X
 #endif
 #endif
+#ifdef OLD_VZ		/* segvz */
+#define OLD_D6Z
+#endif
 #ifdef OLD_VQ		/* nonsegvq */
 #define OLD_D65
 #endif

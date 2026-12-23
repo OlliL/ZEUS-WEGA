@@ -1773,6 +1773,11 @@ two passes with an ifile as well, but hand written scanner/parser, other message
 names `ifile`, `ofile`, `expr`, `symbols`, `table1`, `table2` coincide, so a relation is possible.
 Plexus is read only where a place in the binary is unclear.
 
+**ZEUS 3.21** (07/31/84, gen.c 09/17/84; `src/common/cmd/cas` since 2026-12-23, byte-identical; the text below describes the cas of WEGA 3.1, whose
+source is in `old/cas`): same modules and tables; the operator `^C` is token 1, all others one higher, its node 0x2D; the unused head of the
+symbol table segments has 0x36 bytes (0x30); genl clears the reserved bits of a relocated address and sets bit 31 of a segmented one; the
+addresses of the functions are in `compare/cas/findings.json`.
+
 **File.** E611 (segmented, separate I&D), `-e` entry `04000000`, flags STRIP|7FSTK. Segments: 4 code
 (46848 bytes), 5 data (38360) + bss (12328), 7, 8, 9 each 1280 bytes data. Code from `scrt0` (0x0..0x41), the
 modules of cas (`compare/cas/MODULES`), then the libc members (from 0x9694, about 8.3 KB: stdio, `_doprnt`, `sys_errlist`, syscall stubs).
@@ -1896,9 +1901,8 @@ intermediate files: the small functions of `ifile` (0x42-0x1d0) write single byt
 
 ## cas: decompilation (src/common/cmd/cas)
 
-Method and tools: `compare/cas/check.sh` (compile a module with the original `scc` under the oracle, compare
-with the range of `/bin/cas` by `tools/cmpmod.py`), `MODULES` (ranges and state), `ADDRESSES` (names against
-addresses), `DATA` (data ranges), `findings.json`/`FINDINGS.md` (the state per function, `host/recon/findings.py cas`), the corpus
+Method and tools (WEGA 3.1; `compare/cas`): `MODULES` (ranges of the text), `ADDRESSES` (names against
+addresses), `DATA` (data ranges); for ZEUS 3.21 `findings.json`/`FINDINGS.md` (the state per function, `host/recon/findings.py cas`), the corpus
 (`host/tools/corpus.sh cas`: the `cc -S -O` and `scc -S -O` output of every C source, assembled by both). The work goes in link order; the
 aim is the same code and then the same behaviour of the complete program (tested against the original, see "Test of the complete cas"
 below: the code comparison alone is not enough); byte identity is not expected.

@@ -8,6 +8,7 @@
 #include "cas.h"
 
 static int addrflag = 0;		/* an address is being generated (genaddr) */
+static int segaddr = 0;		/* the long word is a segmented address: genl sets its bit 31 */
 
 /* a word to the object file or the relocation file */
 static void
@@ -69,6 +70,10 @@ genl(int32_t l, int32_t a, unsigned n)
 {
 	unsigned i;
 
+	if (a != 0)
+		l &= 0x7F00FFFF;
+	if (segaddr != 0)
+		l = (uint32_t)l | 0x80000000u;
 	n &= 0xFFFF;
 	for (i = 0; i < n; i++) {
 		genw((int)((uint32_t)l >> 16), (int)((uint32_t)a >> 16), 1);
@@ -86,7 +91,7 @@ genlop(NODE *np, int flag)
 	switch (np->n_type) {
 	case 3:
 		if (segmode != 0 && addrflag != 0)
-			np->n_val = (uint32_t)np->n_val | 0x80000000u;
+			segaddr++;
 		genl(np->n_val, 0, 1);
 		break;
 	case 7:
@@ -94,13 +99,13 @@ genlop(NODE *np, int flag)
 		r = symreloc(idx);
 		v = symval(idx);
 		if (segmode != 0 && flag != 0)
-			v = (uint32_t)v | 0x80000000u;
+			segaddr++;
 		genl(v, r, 1);
 		break;
 	case 0x19:
 		v = exprval(np);
 		if (segmode != 0 && flag != 0)
-			v = (uint32_t)v | 0x80000000u;
+			segaddr++;
 		r = exprreloc(np);
 		if (shortop == 0)
 			genl(v, r, 1);
@@ -111,6 +116,7 @@ genlop(NODE *np, int flag)
 	default:
 		error(2, "Must be number or expression\n");
 	}
+	segaddr = 0;
 }
 
 /* a word operand */

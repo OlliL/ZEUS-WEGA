@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]nodes.c\t1.1 03/16/83 19:03:25 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/nodes.c\t1.2  07/31/84 11:49:44 Copr. 1981 Zilog Inc.";
 
 /*
  * nodes - the node pool

@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]table1.c\t1.1 03/16/83 19:08:20 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/table1.c\t1.1 07/31/84 11:52:19 - Zilog Inc";
 
 /*
  * table1 - the forms of the instructions: base opcode, offset of the operand

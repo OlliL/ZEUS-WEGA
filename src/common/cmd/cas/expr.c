@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]expr.c\t1.2 07/18/83 13:22:11 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/expr.c\t1.5  07/31/84 11:48:20 Copr. 1981 Zilog Inc.";
 
 /*
  * expr - expressions
@@ -24,9 +24,6 @@ NODE *np;
 	struct sym *sp;
 
 	switch (np->n_type) {
-	default:
-		error(2, "Cannot determine expression type\n");
-		break;
 	case 3:
 		return (3);
 	case 7:
@@ -40,6 +37,9 @@ NODE *np;
 		return (1);
 	case 0x19:
 		return (np->n_u.cc.c1);
+	default:
+		error(2, "Cannot determine expression type\n");
+		break;
 	}
 }
 
@@ -48,13 +48,13 @@ evalint(np)
 NODE *np;
 {
 	switch (np->n_type) {
-	default:
-		error(2, "Must be simple expression\n");
-		break;
 	case 7:
 		return ((int)symval(np->n_u.pw.w));
 	case 0x19:
 		return ((int)(symval((np->n_u.cp.p1)->n_u.pw.w) + (np->n_u.cp.p2)->n_u.l));
+	default:
+		error(2, "Must be simple expression\n");
+		break;
 	}
 }
 
@@ -76,36 +76,34 @@ NODE *np;
 		case 0x23:
 		case 0x24:
 		case 0x25:
-			break;
-		default:
-			return (0L);
+			if ((np->n_u.cp.p1)->n_type == 0x19)
+				v = exprreloc(np->n_u.cc.l1);
+			else
+				v = symreloc((np->n_u.cp.p1)->n_u.pw.w);
+			shortop++;
+			switch (np->n_u.cc.c2) {
+			case 0x23:
+				if (v & 8)
+					v |= 2;
+				else
+					v |= 0x20;
+				break;
+			case 0x24:
+				if (v & 8)
+					v |= 0;
+				else
+					v |= 0;
+				break;
+			case 0x25:
+				if (v & 8)
+					v |= 1;
+				else
+					v |= 0x10;
+				break;
+			}
+			return (v);
 		}
-		if ((np->n_u.cp.p1)->n_type == 0x19)
-			v = exprreloc(np->n_u.cc.l1);
-		else
-			v = symreloc((np->n_u.cp.p1)->n_u.pw.w);
-		shortop++;
-		switch (np->n_u.cc.c2) {
-		case 0x23:
-			if (v & 8)
-				v |= 2;
-			else
-				v |= 0x20;
-			break;
-		case 0x24:
-			if (v & 8)
-				v |= 0;
-			else
-				v |= 0;
-			break;
-		case 0x25:
-			if (v & 8)
-				v |= 1;
-			else
-				v |= 0x10;
-			break;
-		}
-		return (v);
+		return (0L);
 	default:
 		return (0L);
 	}
@@ -255,13 +253,7 @@ NODE *np;
 	if (t == 6)
 		error(2, "Invalid expression type for ^O operator\n");
 	if (t == 3) {
-#ifdef SHIPPED
-		/* the old cas (of the old compilers) gives the offset; so does the shipped build: /bin/cas gets what rr4
-		   holds, the long argument of the last mknode1, that is the value of the constant (issue #554) */
 		p = mknode1(3, np->n_u.l);
-#else
-		p = mknode1(3, (unsigned char)np->n_u.l);	/* sic: a byte where mknode1 takes a long (quirk) */
-#endif
 		nfreed++;
 		return (p);
 	}
@@ -278,6 +270,30 @@ NODE *np;
 		c1 = t;
 	}
 	return (mknode25(c1, (unsigned char)0x24, (long)np, 0L));
+}
+
+/* ^C: the complement */
+NODE *
+opcom(np)
+NODE *np;
+{
+	unsigned char t;
+	NODE *p;
+
+	t = exprtype(np);
+	if (t == 6)
+		error(2, "Invalid expression type for ^C operator\n");
+	if (t == 3) {
+		p = mknode1(3, ~np->n_u.l);
+		nfreed++;
+		return (p);
+	}
+	if (t == 0)
+		return (mknode25(0, (unsigned char)0x2D, (long)np, 0L));
+	error(2, "Expression in ^C operator must be constant\n");
+	p = mknode1(3, 0L);
+	nfreed++;
+	return (p);
 }
 
 /* ^X */
@@ -303,6 +319,9 @@ NODE *r;
 	if (rt == 0 || lt == 0)
 		return (mknode25(0, (unsigned char)0x22, (long)l, (long)r));
 	error(2, "Both sides of ^X must be constants\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }
 
 /* ^| */
@@ -328,6 +347,9 @@ NODE *r;
 	if (rt == 0 || lt == 0)
 		return (mknode25(0, (unsigned char)0x21, (long)l, (long)r));
 	error(2, "Both sides of ^| must be constants\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }
 
 /* ^& */
@@ -353,6 +375,9 @@ NODE *r;
 	if (rt == 0 || lt == 0)
 		return (mknode25(0, (unsigned char)0x20, (long)l, (long)r));
 	error(2, "Both sides of ^& must be constants\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }
 
 /* ^> */
@@ -378,6 +403,9 @@ NODE *r;
 	if (rt == 0 || lt == 0)
 		return (mknode25(0, (unsigned char)0x1F, (long)l, (long)r));
 	error(2, "Both sides of ^> must be constants\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }
 
 /* ^< */
@@ -403,6 +431,9 @@ NODE *r;
 	if (rt == 0 || lt == 0)
 		return (mknode25(0, (unsigned char)0x1E, (long)l, (long)r));
 	error(2, "Both sides of ^< must be constants\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }
 
 /* * */
@@ -428,6 +459,9 @@ NODE *r;
 	if (rt == 0 || lt == 0)
 		return (mknode25(0, (unsigned char)0x1C, (long)l, (long)r));
 	error(2, "Both sides of * must be constants\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }
 
 /* / */
@@ -453,6 +487,9 @@ NODE *r;
 	if (rt == 0 || lt == 0)
 		return (mknode25(0, (unsigned char)0x1D, (long)l, (long)r));
 	error(2, "Both sides of / must be constants\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }
 
 /* unary minus */
@@ -460,10 +497,7 @@ NODE *
 opneg(np)
 NODE *np;
 {
-	NODE *zero;
-
-	zero = mknode1(3, 0L);
-	return (opsub(zero, np));
+	return (opsub(mknode1(3, 0L), np));
 }
 
 /* subtraction */
@@ -536,6 +570,9 @@ NODE *r;
 		return (mknode1(3, lv - rv));
 	}
 	error(2, "Invalid subtraction expression\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }
 
 /* unary plus */
@@ -543,10 +580,7 @@ NODE *
 opplus(np)
 NODE *np;
 {
-	NODE *zero;
-
-	zero = mknode1(3, 0L);
-	return (opadd(zero, np));
+	return (opadd(mknode1(3, 0L), np));
 }
 
 /* addition */
@@ -610,4 +644,7 @@ NODE *r;
 	if (rt == 7 || lt == 7)
 		return (mknode25(0, (unsigned char)0x1A, (long)l, (long)r));
 	error(2, "Invalid addition expression\n");
+	np = mknode1(3, 0L);
+	nfreed += 2;
+	return (np);
 }

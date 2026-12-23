@@ -27,19 +27,19 @@ putins(struct pst *op, NODE *args)
 		if (opmatch(op->p_rows[i].ir_cls, args) == 0) {
 			putrow(&op->p_rows[i], args);
 			switch (op->p_tok) {
-			case 62:
+			case 63:
 				iputb(1);
 				iputb(0);
 				break;
-			case 63:
+			case 64:
 				iputb(1);
 				iputb(4);
 				break;
-			case 64:
+			case 65:
 				iputb(1);
 				iputb(3);
 				break;
-			case 65:
+			case 66:
 				iputb(1);
 				iputb(1);
 				break;
@@ -62,7 +62,7 @@ opmatch(int a, NODE *p)
 	for (j = 0; p; j++, p = p->n_next) {
 		c = opcls[a + j];
 		if (clstype[c] != p->n_type)
-			if (p->n_type != '4' || c != 0x14)
+			if (p->n_type != '5' || c != 0x14)
 				return (-1);
 	}
 	if (opcls[a + j] == 0x12 || opcls[a + j] == 0x1c)

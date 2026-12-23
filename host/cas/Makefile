@@ -1,4 +1,4 @@
-# cas: the WEGA U8000 assembler built for Linux (a cross tool: it behaves like /bin/cas of WEGA
+# cas: the Z8000 assembler built for Linux (a cross tool: it behaves like /bin/cas of ZEUS 3.21
 # and writes the same object files). Source: derived from src/common/cmd/cas (the decompilation of
 # /bin/cas); table1.c, table2.c, pstab.c and pstdata.h are the generated tables of that directory.
 #

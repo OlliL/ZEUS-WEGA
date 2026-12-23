@@ -28,13 +28,13 @@ jpr(int tok, NODE *list)
 	sym = 0;
 	off = 0;
 	for (p = list; p != 0; p = p->n_next) {
-		if (p->n_type == 0x36) {
-			if (tok == 0x51)
+		if (p->n_type == 0x37) {
+			if (tok == 0x52)
 				error(2, "Invalid operand combination\n");
 			ncc++;
 			continue;
 		}
-		if (p->n_type != 0x56) {
+		if (p->n_type != 0x57) {
 			jpput(tok, list);
 			return;
 		}
@@ -123,13 +123,13 @@ jprange(int tok, int sym, int32_t off)
 		grow = (uint16_t)((n1 - n0) << 2);
 	d2 = d1 - grow;
 	switch (tok) {
-	case 0x50:
+	case 0x51:
 		if (d1 <= 256 && d1 >= -254 && d2 <= 256 && d2 >= -254)
 			return (0);
 		if ((d1 <= 256 && d1 >= -254) || (d2 <= 256 && d2 >= -254))
 			return (2);
 		return (1);
-	case 0x51:
+	case 0x52:
 		if (d1 <= 4098 && d1 >= -4092 && d2 <= 4098 && d2 >= -4092)
 			return (0);
 		if ((d1 <= 4098 && d1 >= -4092) || (d2 <= 4098 && d2 >= -4092))
@@ -146,7 +146,7 @@ jprput(int idx, int tok, int ncc, NODE *list)
 	NODE *p;
 
 	locadv(2);
-	if (tok == 0x50)
+	if (tok == 0x51)
 		iputb(0x26);
 	else
 		iputb(0x27);
@@ -168,10 +168,10 @@ static void
 jpput(int tok, NODE *list)
 {
 	switch (tok) {
-	case 0x50:
+	case 0x51:
 		putins(pstlook("jp"), list);
 		break;
-	case 0x51:
+	case 0x52:
 		putins(pstlook("call"), list);
 		break;
 	}
@@ -182,10 +182,10 @@ static void
 jrput(int tok, NODE *list)
 {
 	switch (tok) {
-	case 0x50:
+	case 0x51:
 		putins(pstlook("jr"), list);
 		break;
-	case 0x51:
+	case 0x52:
 		putins(pstlook("calr"), list);
 		break;
 	}

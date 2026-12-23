@@ -77,6 +77,8 @@ getexpr(const struct reader *rd)
 		return (opoff(getexpr(rd)));
 	case 37:
 		return (opseg(getexpr(rd)));
+	case 45:
+		return (opcom(getexpr(rd)));
 	}
 	return (errnode());
 }

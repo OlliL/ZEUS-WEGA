@@ -234,6 +234,29 @@ opoff(NODE *np)
 	return (mknode25(shorttype(t), 0x24, np, 0));
 }
 
+/* ^C: the complement */
+NODE *
+opcom(NODE *np)
+{
+	int t;
+	NODE *p;
+
+	t = exprtype(np);
+	if (t == 6)
+		error(2, "Invalid expression type for ^C operator\n");
+	if (t == 3) {
+		p = mknode1(3, ~np->n_val);
+		nfreed++;
+		return (p);
+	}
+	if (t == 0)
+		return (mknode25(0, 0x2D, np, 0));
+	error(2, "Expression in ^C operator must be constant\n");
+	p = mknode1(3, 0);
+	nfreed++;
+	return (p);
+}
+
 /*
  * The shift counts are the low byte of the operand as a signed number; a negative count
  * shifts the other way, a left shift of a negative number and every right shift
@@ -300,7 +323,9 @@ binop(NODE *l, NODE *r, int op, const char *what, const char *kind, int32_t (*fo
 		return (mknode25(0, op, l, r));
 	snprintf(msg, sizeof msg, "Both sides of %s must be constants\n", what);
 	error(2, msg);
-	return (errnode());
+	np = mknode1(3, 0);
+	nfreed += 2;
+	return (np);
 }
 
 /* ^X */
@@ -428,7 +453,9 @@ opsub(NODE *l, NODE *r)
 		return (mknode1(3, lv - rv));
 	}
 	error(2, "Invalid subtraction expression\n");
-	return (errnode());
+	np = mknode1(3, 0);
+	nfreed += 2;
+	return (np);
 }
 
 /* unary plus */
@@ -499,5 +526,7 @@ opadd(NODE *l, NODE *r)
 	if (rt == 7 || lt == 7)
 		return (mknode25(0, 0x1A, l, r));
 	error(2, "Invalid addition expression\n");
-	return (errnode());
+	np = mknode1(3, 0);
+	nfreed += 2;
+	return (np);
 }

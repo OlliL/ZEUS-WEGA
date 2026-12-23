@@ -3702,3 +3702,11 @@ A linker of 52752 bytes (the strings of sld 10/27/83, the symbol `_sldpseg`) tha
 name, its symbol and its commit a trial build of sld with `OLD_SLDP`, committed by mistake with 980154b7 (2026-12-09, yacc
 exact; on the branch wega31). The switch went into sldo (`old/sld/Makefile`), which links yacc. Deleted by commit 134432b5; the
 file is in the history before it.
+
+## 2026-12-23: OLD_D6Z, the scodgen of sccvz (cas of ZEUS 3.21)
+
+- cas of ZEUS 3.21 (07/31/84, gen.c 09/17/84): 213 functions, all equal with ZEUS's installed scc, 211 with sccvz and sccvw: genwop and genbop
+  copy the switch value from r0 to r1, the scodgen of WEGA to another register. About 40 source forms, all orders of the arms, the types of error() and
+  every other compiler version had no effect. The reason is one rule of lcl3.c (ZEUS 1.2, 08/28/84). Owner 2026-12-23: a switch of vz,
+  no new version. With it cas is byte-identical; scparse and crypt stay so; cparse, scparse and crypt give the same objects with ZEUS's scc.
+- `OLD_VZ` stands in both parts of oldcc.h: under OLDCC_CPARSE (OLD_D12B) and under OLDCC_CODGEN (OLD_D6Z).

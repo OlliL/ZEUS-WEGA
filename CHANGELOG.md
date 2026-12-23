@@ -20,6 +20,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cparse**, **scparse**: a static variable without a value goes to the `.bss`; WEGA 3.1 wrote zeros into the data.
 - **cparse**, **scparse**: HUP, INT and TERM are not caught any more; a file that cannot be made is a compiler error ("can't access intermediate file").
 - **cc**, **scc**: one program, scc by its name or by `-Z`; `-g` (cparse, codgen, `-lg`), `-W<pass>,<flags>` (p, 0, 1, 2, a, l), `-Tv<file>` (the libc); flags for popt (`-:o`) arrive; the messages name the pass that failed. `-F` runs `/z/bin/lib/fas` (WEGA 3.1: fpf) and links libfpc.a and libfp.a; `-a` takes the letters p, 0, 1, 2, a, l, and `-B` alone is /lib/n (known: #596, #597).
+- **cas**: the operator `^C` (complement of a constant expression); `^S` and `^O` no longer choose the short address form of an instruction by themselves; `-v` says "Z8000 assembler".
 
 ### Fixed Bugs
 
@@ -28,6 +29,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cpp**: the hexadecimal digits a to f (A to F) in `#if` have the values 10 to 15; WEGA 3.1 took 0 to 5.
 - **codgen**, **scodgen**: the exit code of a function gets all its values (#190); no test of an operator class against an operator while a tree is read (#189).
 - **cparse**, **scparse**: `typedef void NAME;` and `->` behind an array of structures are accepted; an octal constant whose digits exceed 16 bits is a long also when its value is cut back to them; the .S file has no members for a structure used but never defined (#154, #178; its tag is undefined now); no right operand is read for `!` (#153).
+- **cas**: r0 as index or base register and rr0 as base or indirect register are errors ("Cannot use r0 as an index register", ...), as r0 behind `@` was; the end of the file inside a comment is an error (WEGA 3.1 read on for ever); an operator with operands of a wrong type gives 0 behind its message (WEGA 3.1: what a register held, up to a crash; #513); `^O` of a constant gives the constant (#554); a long symbol name whose length less 7 is a multiple of 14 takes one entry less.
 - **cparse**, **scparse**: an initialized structure that is never defined (`struct s x = { 1 };`) gives a message; the pass of ZEUS 3.21 died (#154).
 - **sld**: a long symbol name takes one table entry for each 14 bytes behind the first 8, as in the object file (WEGA 3.1 counted 16); its entries no longer keep an old hash slot; the list of the archive members holds 512 entries (256) and its overflow is an error.
 - **ld**: the table entries of a symbol with a long name no longer keep an old hash slot; when an archive member was dropped again, WEGA 3.1 cleared through it.

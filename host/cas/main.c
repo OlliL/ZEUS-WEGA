@@ -157,7 +157,7 @@ main(int argc, char **argv)
 		}
 	}
 	if (vflag)
-		printf("U8000 assembler\n");
+		printf("Z8000 assembler\n");
 
 	/* with a listing the source is read twice: from stdin it is copied to a temporary file first */
 	if (lflag && nfiles == 0) {

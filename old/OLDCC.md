@@ -282,11 +282,13 @@ binary; of the passes only the cparse makes a difference (the ZEUS cparse with t
 lines that make no bytes (`.data` at the head, the order of `sp`, `fp`, an `.even` behind each initialised item): not modelled.
 Measured: local.c and three test files with every kind of static (char, char arrays, structs, pointers, float, double, long,
 short, unsigned, unions, enums, statics of a function) give the object of the ZEUS cparse.
-`sccvz` (`-DOLD_VZ -DSCC`, `build/segvz`; increment 210) runs the shipped segmented passes with `/lib/vz/scparse`: the shipped
+`sccvz` (`-DOLD_VZ -DSCC`, `build/segvz`; increment 210) runs the shipped segmented passes with `/lib/vz/scparse` and `/lib/vz/scodgen`
+(the shipped scodgen with `OLD_D6Z`, D6: the r0 rule of ZEUS's lcl3.c 1.2 of 08/28/84). The scparse is the shipped
 scparse with `OLD_D12B`, whose `.bss` gets the named section in front (`.psec modul_b`, as code1.c writes it for segmented code):
 the segmented cc of ZEUS 3.21 as far as measured. Its witness: crypt of slibc.a of ZEUS (the statics in the .bss of segment 2, the
 initialised tables behind the first `.bss` with them), byte-identical; ZEUS's own `scc -S` writes the same `.psec modul_b` lines.
-Its users: crypt of slibc.a; cparse, scparse, gopt of ZEUS (segmented programs, E611) are built by it (increment 210).
+Its users: crypt of slibc.a; cas, cparse, scparse of ZEUS (segmented programs, E611) are built by it (increment 210). ZEUS's own scc gives the same
+objects for all of them.
 
 ### vq: the codgen of the spooler programs (09/12/83)
 
@@ -678,6 +680,11 @@ bodies in source order. The shipped compiler uses `cpir` from 1 or 3 cases on, v
   `fldsz`; doprnt 0_5: 4 cases over a range of 14 by cpir).
 - v0, v0p `OLD_D6S` (codgen, match): the value of a switch assigned to its register when it is already there prints no `ld r2,r2`
   (falloc; spell vowel: the `?:` as switch value; with the `ld r2,r2` in place the first sweep of popt does not see a jump behind the true arm, and codemove moves the head at the join of the arms instead of the true arm). No source form found (`OLDCC_LOG.md`, 2026-11-08, 2026-12-03).
+
+- vz `OLD_D6Z` (codgen gswitch, segmented): the value of a dense switch in r0 cannot index and goes to another register. The scodgen of ZEUS 3.21
+  (lcl3.c 1.2, 08/28/84) takes r0 from the list first (`getreg(RCWORD, reg, ...)`), the older one does not, so the new register is
+  another one: `ld r1,r0; rl r1,#2; ldl rr2,Lt(r1)`. cas genwop, genbop (two functions of one program; the third evidence is the source
+  of ZEUS's scodgen itself, byte-identical in `src/common/cmd/cc/codgen`; owner 2026-12-23).
 
 ### D7 Loop layout
 

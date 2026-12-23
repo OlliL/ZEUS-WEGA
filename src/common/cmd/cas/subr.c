@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]subr.c\t1.1 03/16/83 19:05:51 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/subr.c\t1.1 07/31/84 11:51:53 - Zilog Inc";
 
 /*
  * subr - the hash of the symbol names (permanent and user symbols)

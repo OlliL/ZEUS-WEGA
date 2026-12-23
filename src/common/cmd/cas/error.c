@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]error.c\t1.1 03/16/83 19:18:10 - 87wega3.2";
+static char sccsid[] = "@[$]/as/as/error.c\t1.2  07/31/84 11:48:08 Copr. 1981 Zilog Inc.";
 
 /*
  * error - the messages of the assembler
@@ -12,10 +12,10 @@ static char sccsid[] = "@[$]error.c\t1.1 03/16/83 19:18:10 - 87wega3.2";
 int lasterr = 0;			/* the line of the last error */
 
 error(n, msg)
-int n;
+unsigned n;
 char *msg;
 {
-	switch ((unsigned)n) {
+	switch (n) {
 	case 1:
 		fprintf(stderr, "Warning: line %d: ", curline);
 		fprintf(stderr, msg);

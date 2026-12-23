@@ -117,7 +117,7 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (SYSTEM 'zeus', VERSION '3.21'). The models of the old compilers and the test bench were deleted on the way (owner
    2026-12-22: the old passes are done; oldcc.sh keeps the matrix only; checkall without its cas model); the matrix tables
    are out of date since the INC change (matrix check: 125) and are measured again after this bundle (oldcc.sh matrix log,
-   matrix). Open: cas.
+   matrix). The programs are done (2026-12-23); open: the loose lib/doprnt.o, lib/sdoprnt.o of ZEUS.
    Full checkall (all corpora, also for the change of corpusrun.py's HOST_ENV) when every pass of cc is ZEUS's: then the shipped C
    compiler is a new one as a whole (owner 2026-12-22); until then checkall -b per bundle.
    codgen and scodgen are ZEUS's, byte-identical (2026-12-22; libc-v15, ccvz, the libc's crt0.o; compare/codgen and compare/scodgen).
@@ -151,6 +151,9 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    ld: byte-identical (2026-12-23), by ccvm (ccvl gives the same), LIBC_SYS, crt0 of 05/26/84; the plain putc of ZEUS's stdio.h,
    swapsegt of the libc, enter of symbols.c 1.9; ld.h without its 36 `int f();`. The frames by the names of the locals (SYMPTOMS
    S-FRAME-SIZE 9). Corpus against ZEUS 172 of 172 (built, host).
+   cas: byte-identical (2026-12-23), by sccvz (its scodgen with OLD_D6Z, new), libc slibc-v15, scrt0 of the system; `^C`, the tokens one higher,
+   the checks of r0 and rr0, names in entries of 14 bytes. The host port follows: corpus against ZEUS 1208 of 1208. The cas of WEGA 3.1
+   stays in old/cas. Issue #600 (.addr with three expressions) found on the way. The corpus of the shipped build: next full checkall.
    Full checkall c211full (2026-12-22): all but five corpora pass: cparse, scparse (still WEGA's passes), vls (unstable under
    load), awk x-re-bad (issue #591) and error empty (issue #592), both undefined in the original and other in the shipped
    build since it has ZEUS's libc.

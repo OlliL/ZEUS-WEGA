@@ -1,4 +1,4 @@
-# cas: the cas assembler (U8000 assembler), reconstructed from the binary /bin/cas.
+# cas: the cas assembler (U8000 assembler), reconstructed from the binary /bin/cas of ZEUS 3.21.
 #
 #   make		 build/cas
 #   make install PREFIX=dir
@@ -20,16 +20,20 @@ CPPFLAGS = $(INC)
 CC = ccvw
 SHELL = /bin/sh
 
-# the compiler nearest to /bin/cas (sccvc, old/OLDCC.md; the old cas of the old compilers is in ../../../../old/cas)
-SCC = sccvc
-SCCFLAGS = -O -I../../../../../old/head/oldv7
+# the scc of ZEUS 3.21 (sccvz, old/OLDCC.md; the cas of the old compilers is in ../../../../old/cas)
+SCC = sccvz
+SCCFLAGS = -O
 # the flags of parser.c and assemble.c, compiled without -O (make shipped: -DSHIPPED)
-NOOPT = -I../../../../../old/head/oldv7
+NOOPT =
 YACC = yacc
 SLD = sldvw
 SLDFLAGS = -i -e start -z -Mt4 -Md5 -Mb5
-SCRT0 = /lib/scrt0.o
-SLIBC = ../../../../../old/lib/slibc-v11.a
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/scrt0.o), copied by the cp of the guest
+# ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
+# the scrt0.o of the libc; empty in make shipped, which does not build the libc in its place
+LIBCRT0 = ../../../lib/libc/build/seg/scrt0.o
+SLIBC = ../../../../../old/lib/slibc-v15.a
 PREFIX = /
 STRIP = strip
 ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbols.o ssymtab.o table1.o table2.o locntr.o expr.o p2loop.o ofile.o gen.o assemble.o getops.o error.o pstab.o jpr.o jpr2.o optim.o listing.o
@@ -46,7 +50,7 @@ install: build/cas
 
 clean:
 	for dir in build ; do\
-		FILES="$$dir/cas $$dir/parser.c $$dir/y.tab.c $$dir/y.tab.h";\
+		FILES="$$dir/cas $$dir/scrt0.o $$dir/parser.c $$dir/y.tab.c $$dir/y.tab.h";\
 		for f in $(ALL_OBJS) stable.o itable.o ntable.o; do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
 	done
@@ -55,12 +59,16 @@ clean:
 # bin targets
 ##################
 
-cas: $(ALL_OBJS) stable.o itable.o ntable.o
-	$(SLD) $(SLDFLAGS) $(SCRT0) $(ALL_OBJS) -Md7 stable.o -Md8 itable.o -Md9 ntable.o -Md5 $(SLIBC) -o cas
+cas: scrt0.o $(ALL_OBJS) stable.o itable.o ntable.o
+	$(SLD) $(SLDFLAGS) scrt0.o $(ALL_OBJS) -Md7 stable.o -Md8 itable.o -Md9 ntable.o -Md5 $(SLIBC) -o cas
 
 ###################
 # obj targets
 ###################
+
+# the scrt0.o of the libc (ZEUS's /lib/scrt0.o)
+scrt0.o: $(LIBCRT0)
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else cp $(LIBCRT0) $@; fi
 
 $(ALL_OBJS) stable.o itable.o ntable.o: ../cas.h
 pst.o: ../pstdata.h

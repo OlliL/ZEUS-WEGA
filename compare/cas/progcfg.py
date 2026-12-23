@@ -1,4 +1,4 @@
-"""Configuration of the recon toolkit (host/recon/progcfg.py) for cas (segmented, built by an older scc we do not have).
+"""Configuration of the recon toolkit (host/recon/progcfg.py) for cas (segmented, built by sccvz).
 
 The corpus: compare/cas/corpus.py.
 """
@@ -7,7 +7,7 @@ import sys as _psys; _psys.path.insert(0, os.path.join(os.path.dirname(os.path.a
 
 NAME = 'cas'
 ORIG = 'bin/cas'
-OWN_LIM = 0x9694    # the own code of /bin/cas ends here (listing.c); the members of slibc follow
+OWN_LIM = 0x9860    # the own code of /bin/cas of ZEUS 3.21 ends here (listing.c); the members of slibc follow
 ORIG_LIM = 0x10000  # the original is stripped
 SEG = True
 CC = '/bin/scc'

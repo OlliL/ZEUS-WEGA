@@ -190,14 +190,14 @@ jdist(struct jent *ip, int i)
 			d2 = v + ip->j_6 - (uint16_t)(k + k) - (uint16_t)ip->j_2;
 	}
 	switch (ip->j_13) {
-	case 0x50:
+	case 0x51:
 		if (d1 > 256 || d1 < -254) {
 			ip->j_12 = 1;
 			d1 = 0x1004;
 		} else if (d2 <= 256 && d2 >= -254)
 			d1 = 0;
 		break;
-	case 0x51:
+	case 0x52:
 		if (d1 > 4098 || d1 < -4092) {
 			ip->j_12 = 1;
 			d1 = 0x1004;
@@ -223,7 +223,7 @@ jiter(void)
 		q = jlist;
 		for (i = 0; i < jn; i++) {
 			if (q->j_12 == 0 || pass == 0) {
-				if (q->j_13 == 0x50) {
+				if (q->j_13 == 0x51) {
 					hi = 0x100;
 					lo = -254;
 				} else {
