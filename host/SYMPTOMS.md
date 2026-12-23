@@ -216,9 +216,9 @@ Remedy:
      ccv1p, OLD_D53).
   6. ZEUS 3.21 (popt jumpsw, 2026-12-22): a compare of two calls `abs(a) > abs(b)` spills the right one into a frame
      temporary; a variable `d1 = abs(b); if (abs(a) > d1)` adds a frame word of its own (the frame one word larger).
-Examples (19, generated): adb frsize, bcheck chkindex, codgen match, codgen freereg, codgen argsize, codgen member,
+Examples (23, generated): adb frsize, bcheck chkindex, codgen match, codgen freereg, codgen argsize, codgen member,
   cparse clocal, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp regcmp, scodgen argsize, scparse clocal, sld
-  slookup, sld pslookup, spopt toofar, str getseq, str parse
+  slookup, sld pslookup, spopt toofar, str getseq, str parse, str listing, str append, str mailcopy, str matchsev
 
 ### S-FRAME-ZERO  `@fp` against `0(fp)` (a frame operand at offset 0)
 Keywords: @fp, 0(fp), ~L1, offset 0, frame operand, lda rN,~L1(fp), ld rN,fp, shrink.sh, D18, D18A

@@ -1,11 +1,11 @@
 /*
  * getfield - the input of one field of a trouble report (str.c); the type of problem.
- * No source known: written from the binary (/usr/bin/str of WEGA 3.1: getfield.c 1.1 09/12/83); the names are guessed.
+ * No source known: written from the binary (/usr/bin/str of ZEUS 3.21: getfield.c 1.2 05/27/84); the names are guessed.
  */
 
 #include <stdio.h>
 
-static char sccsid[] = "@[$]getfield.c\t1.1  09/12/83 21:59:46 - Zilog Inc";
+static char sccsid[] = "@[$]getfield.c\t1.2  05/27/84 10:09:17 - Zilog Inc";
 char	*helptab[] = {
 	"d[isaster]\n",
 	"ma[jor]\n",
@@ -104,8 +104,7 @@ char *s;
 {
 	register char **tp;
 	register int i;
-	int unused1;
-	int unused2;
+	int unused;
 
 	for (tp = sevtab, i = 0; *tp; tp++, i++)
 		if (strncmp(s, *tp, sevlen[i]) == 0)

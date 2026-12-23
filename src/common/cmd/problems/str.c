@@ -1,39 +1,50 @@
 /*
- * str, dtr - the input of a software (str) or documentation (dtr) trouble report (str(M), strfile(5)).
- * No source known: written from the binary (/usr/bin/str of WEGA 3.1: str.c 1.3 09/12/83, getfield.c 1.1 09/12/83);
+ * str - the input of a software trouble report (str(M), strfile(5)).
+ * No source known: written from the binary (/usr/bin/str of ZEUS 3.21: str.c 1.5, getfield.c 1.2 05/27/84);
  * the names are guessed (the binary is stripped).
  */
 
 #include <stdio.h>
+#include <sys/types.h>
 #include <ctype.h>
 #include <signal.h>
 #include <time.h>
 #include <sys/lockblk.h>
+#include <sys/utsname.h>
 
-static char sccsid[] = "@[$]str.c\t1.3  09/12/83 21:57:53 - Zilog Inc";
-char	tmpname[] = "/tmp/t.XXXXXX";
+#ifdef ZEUS
+#define SYSNAME	"ZEUS"
+#define OSVERS	"\nOperating System Version: zeus "
+#else
+#define SYSNAME	"WEGA"
+#define OSVERS	"\nOperating System Version: wega "
+#endif
+
+static char sccsid[] = "@[$]str.c\t1.5  05/27/84 10:07:20 - Zilog Inc";
+char	tmpname[] = "/tmp/t.XXXXXX";		/* the report */
+char	desname[] = "/tmp/t.XXXXXX";		/* the description, what the editor gets */
 char	strdir[] = "/usr/lib/problems/";
-char	dtrdir[] = "/z/sw_trouble_rpt/dtrs/";
 char	scrbdate[] = "/usr/lib/problems/scrb_date";
 char	strseq[] = "/usr/lib/problems/seqno";
-char	dtrseq[] = "/z/sw_trouble_rpt/seqno.dtr";
-char	dtrsum[] = "/z/sw_trouble_rpt/dtrfile";
 char	strsum[] = "/usr/lib/problems/strfile";
 
 int	(*osig[3])();
 int	(*csig[3])();
 char	opendate[6];
-char	*dir;
 char	*seqfile;
+char	*dir;
 char	*sumfile;
 char	*sum[9];
 char	fname[64];
+struct	utsname un;
+char	*osvers;
 char	*delims;
 FILE	*tmpfp;
+FILE	*desfp;
 char	**labels;
 char	**prompts;
-int	dflag;
 int	last;
+int	mflag;
 int	lflag;
 int	cflag;
 int	sflag;
@@ -70,6 +81,7 @@ char *msg;
 {
 	fprintf(stderr, "%s\n", msg);
 	unlink(tmpname);
+	unlink(desname);
 	exit(code);
 }
 
@@ -79,6 +91,7 @@ quit()
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
 	unlink(tmpname);
+	unlink(desname);
 	signal(SIGHUP, csig[0]);
 	signal(SIGINT, csig[1]);
 	signal(SIGQUIT, csig[2]);
@@ -86,23 +99,7 @@ quit()
 }
 
 char	editor[] = "/bin/vi";
-char	sdelim[] = "\n\n\n\n\n\n\n\177\n\n\n";
-char	ddelim[] = "\n\n\n\n\n\n\n\177\n\n\n";
-char	*dlabels[] = {
-	"User Name: ",
-	"Business Address: ",
-	"Business Phone: ",
-	"\n\nTitle: ",
-	"Document(s) Affected: ",
-	"Document Version: ",
-	"\n\nProblem Severity: ",
-	"\nProblem description:\n",
-	"\nblank",
-	"\nResponse: ",
-	"\nAssigned To: ",
-	"\nStatus: ",
-	0
-};
+char	sdelim[] = "\n\n\n\n\n\n\n\n\n\177\n\n\n\n";
 char	*keys[] = {
 	"Title:",
 	"Program(s) Affected:",
@@ -112,34 +109,26 @@ char	*keys[] = {
 };
 char	*slabels[] = {
 	"User Name: ",
+	"Business Name: ",
 	"Business Address: ",
+	"City, State, ZIP: ",
 	"Business Phone: ",
 	"\n\nTitle: ",
 	"Program(s) Affected: ",
 	"Document(s) Requiring Change: ",
 	"\n\nProblem Severity: ",
-	"\nProblem Description:\n",
+	"Problem Description:\n",
 	"\nblank",
 	"\nResponse: ",
 	"\nAssigned To: ",
 	"\nStatus: ",
 	0
 };
-char	*dprompts[] = {
-	"User Name: ",
-	"Business Address: ",
-	"Business Phone: ",
-	"Title: (brief one-line description) ",
-	"Document(s) Affected: (page numbers if known ) ",
-	"Document Version: (current release/future release) ",
-	"Type of problem: (? for help) ",
-	"Problem description: (end with ctrl-d, !e [editor] to edit, VI default )\n",
-	"What now? (s to submit, !e [editor name] to edit, or q to quit) ",
-	0
-};
 char	*sprompts[] = {
 	"User Name: ",
+	"Business Name: ",
 	"Business Address: ",
+	"City, State, ZIP: ",
 	"Business Phone: ",
 	"Title: (brief one-line description) ",
 	"Program Affected: (cr if not known) ",
@@ -167,7 +156,12 @@ char **argv;
 	register int unused;
 
 	init(argv);
-	printf("\t\twega %s Trouble Report.\n", sflag ? "Software" : "Documentation");
+	printf("Would you like a copy of this trouble\nreport sent to you via mail(1)? (y/anything) ");
+	if (yes())
+		mflag = 1;
+	else
+		mflag = 0;
+	printf("\t\t%s %s Trouble Report.\n", SYSNAME, "Software");
 	while (field <= maxfield) {
 		p = malloc(8182);
 		if ((c = getfield(prompts[field], delims[field], p)) && field < maxprompt) {
@@ -184,40 +178,64 @@ char **argv;
 		case 1:
 		case 2:
 		case 3:
+			putfield(tmpfp, labels[field], p);
+			free(p);
+			last = field;
+			field++;
+			break;
 		case 4:
+			putfield(tmpfp, labels[field], p);
+			free(p);
+			last = field;
+			field++;
+			uname(&un);
+			osvers = un.version;
+			putfield(tmpfp, OSVERS, osvers);
+			break;
 		case 5:
-			putfield(tmpfp, labels[field], p);
-			free(p);
-			last = field;
-			field++;
-			break;
 		case 6:
-			while (!chktype(p)) {
-				invalid(p);
-				c = getfield(prompts[field], delims[field], p);
-			}
-			putfield(tmpfp, labels[field], p);
-			free(p);
-			last = field;
-			field++;
-			break;
 		case 7:
-			putfield(tmpfp, labels[field], strlen(p) == 0 ? 0 : p);
-			edit(c);
+			putfield(tmpfp, labels[field], p);
 			free(p);
 			last = field;
 			field++;
 			break;
 		case 8:
+			while (!chktype(p)) {
+				if (*p != '?')
+					invalid(p);
+				c = getfield(prompts[field], delims[field], p);
+			}
+			putfield(tmpfp, labels[field], p);
+			putfield(tmpfp, "\n", 0);
+			free(p);
+			last = field;
+			field++;
+			break;
+		case 9:
+			nextfile();
+			if (strlen(p))
+				putfield(tmpfp, labels[field], p);
+			else
+				putfield(tmpfp, labels[field], 0);
+			putfield(tmpfp, 0, " ");
+			edit(c);
+			free(p);
+			last = field;
+			field++;
+			break;
+		case 10:
 			edit(c);
 			if (c)
 				break;
-			if (*p != 's')
+			if (*p == 'q')
 				quit();
-			last = field;
-			field++;
-			free(p);
-			submit();
+			if (*p == 's') {
+				last = field;
+				field++;
+				free(p);
+				submit();
+			}
 			break;
 		default:
 			fatal("fatal error: unable to complete", -29);
@@ -225,32 +243,34 @@ char **argv;
 	}
 	if (lflag)
 		listing();
+	if (mflag)
+		mailcopy();
 }
 
 init(argv)
 char **argv;
 {
 	register char *p;
+	register char *q;
 
 	options(argv);
 	p = mktemp(tmpname);
 	catch();
 	if ((tmpfp = fopen(p, "a")) == NULL)
 		fatal("creation of temp file failed\n", -7);
+	q = mktemp(desname);
+	if ((desfp = fopen(q, "a")) == NULL)
+		fatal("creation of temp file failed\n", -7);
 	if (sflag) {
+		prompts = sprompts;
+		labels = slabels;
+		maxfield = 13;
+		maxprompt = 9;
+		delims = sdelim;
 		dir = strdir;
 		seqfile = strseq;
 		sumfile = strsum;
-	} else {
-		dir = dtrdir;
-		seqfile = dtrseq;
-		sumfile = dtrsum;
 	}
-	delims = sflag ? sdelim : ddelim;
-	prompts = sflag ? sprompts : dprompts;
-	labels = sflag ? slabels : dlabels;
-	maxfield = sflag ? 8 : 8;
-	maxprompt = sflag ? 7 : 7;
 	last = field - 1;
 	initsum();
 }
@@ -274,9 +294,9 @@ runedit()
 	if ((pid = fork()) == -1)
 		fatal("bad fork", -4);
 	if (pid == 0) {
-		execl(editor, editor, tmpname, 0);
+		execl(editor, editor, desname, 0);
 		fprintf(stderr, "Unknown editor %s: starting the default editor\n", editor[5]);
-		execl("/bin/vi", "vi", tmpname, 0);
+		execl("/bin/vi", "vi", desname, 0);
 		fatal("Unable to start editor \n", -9);
 	}
 	wait(&status);
@@ -294,7 +314,7 @@ char *seq;
 
 	buf = malloc(256);
 	cp = getlogin();
-	fprintf(out, "\t%s# %s\n\tSubmitted By: %s\n", sflag ? "STR" : "DTR", seq, cp);
+	fprintf(out, "\t%s# %s\n\tSubmitted By: %s\n", "STR", seq, cp);
 	time(&t);
 	tm = localtime(&t);
 	cp = fmttime(tm);
@@ -309,6 +329,7 @@ char *seq;
 	fclose(out);
 	fclose(in);
 	chmod(fname, 0666);
+	unlink(desname);
 	unlink(tmpname);
 }
 
@@ -337,10 +358,7 @@ char **argv;
 	lflag = 0;
 	cflag = 0;
 	ap = argv;
-	if ((*argv)[strlen(*argv) - 3] == 'd')
-		dflag++;
-	else
-		sflag++;
+	sflag++;
 	while (*++ap) {
 		switch ((*ap)[1]) {
 		case 'c':
@@ -351,7 +369,7 @@ char **argv;
 			break;
 		default:
 			fprintf(stderr, "Unknown option %c\n", (*ap)[1]);
-			fatal("USAGE: [str | dtr] [-c]\n", -13);
+			fatal("USAGE: [str] [-c]\n", -13);
 			break;
 		}
 	}
@@ -359,6 +377,10 @@ char **argv;
 
 submit()
 {
+	fclose(tmpfp);
+	append();
+	if ((tmpfp = fopen(tmpname, "a")) == NULL)
+		fatal("Unable to read temp file", -32);
 	flush(tmpfp);
 	file();
 }
@@ -556,14 +578,13 @@ char *to, *from;
 listing()
 {
 	register int pid;
-	int unused1;
 	int status;
 	int unused2;
 
 	if ((pid = fork()) == -1)
 		fatal("unable to start process", -31);
 	if (pid == 0) {
-		execl("/bin/lpr", sflag ? "str" : "dtr", fname, 0);
+		execl("/usr/bin/nq", "nq", fname, 0);
 		fatal("failed in attempt to produce listing", -37);
 	} else
 		wait(&status);
@@ -574,6 +595,15 @@ catch()
 	csig[0] = signal(SIGHUP, quit);
 	csig[1] = signal(SIGINT, quit);
 	csig[2] = signal(SIGQUIT, quit);
+}
+
+/*
+ * the description goes into the second temporary file
+ */
+nextfile()
+{
+	fclose(tmpfp);
+	tmpfp = desfp;
 }
 
 invalid(s)
@@ -598,4 +628,60 @@ char *s;
 		}
 	}
 	printf(" is an invalid response.\n");
+}
+
+/*
+ * the description behind the report
+ */
+append()
+{
+	register int n;
+	register char *buf;
+	register int out;
+	register int in;
+
+	if ((out = open(tmpname, 2)) == -1)
+		fatal("Failed in reading temp file", -3);
+	if ((in = open(desname, 0)) == -1)
+		fatal("Failed in reading temp file", -3);
+	lseek(out, 0L, 2);
+	buf = malloc(512);
+	while (n = read(in, buf, 512))
+		write(out, buf, n);
+	close(out);
+	close(in);
+	free(buf);
+}
+
+yes()
+{
+	register char *p;
+
+	p = malloc(256);
+	fgets(p, 256, stdin);
+	if (*p == 'y' || *p == 'Y') {
+		free(p);
+		return (1);
+	} else {
+		free(p);
+		return (0);
+	}
+}
+
+mailcopy()
+{
+	register int pid;
+	int status;
+	int unused;
+	char *cp;
+
+	if ((pid = fork()) == -1)
+		fatal("unable to start process", -31);
+	if (pid == 0) {
+		freopen(fname, "r", stdin);
+		cp = getlogin();
+		execl("/bin/mail", "mail", cp, 0);
+		fatal("failed in attempt to mail ", -37);
+	} else
+		wait(&status);
 }

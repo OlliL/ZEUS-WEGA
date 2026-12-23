@@ -48,6 +48,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cpio**: the option `-h` swaps the bytes of the binary headers (an archive of a machine with the other byte order).
 - **flow**: the option `-I` for cpp (at most eight), in front or between the files.
 - **more**, **page**: an unknown option gives the usage message.
+- **str**: asks for a copy by mail, for the business name and for the city; the report names the version of the system; the editor gets the description only; `-l` prints with nq (WEGA 3.1: lpr); the documentation report (`dtr`) is gone.
 - **putfile**: a directory is refused with a message.
 - **local**: only from the login shell ("Not login shell"); the commands for the local system (`local CMD`) of WEGA 3.1 are gone, no remote answered them.
 - **remote**: a read of the line does not end after a second without a character (VTIME 0; WEGA 3.1: 10).
