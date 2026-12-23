@@ -1,6 +1,7 @@
 """Corpus of uucico (host/recon/corpusrun.py): the original /usr/lib/uucp/uucico of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
 System III with the changes of ZEUS, the shipped cc), on the cases of compare/uucico/tests.txt (host/recon/casefile.py)."""
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,6 +20,14 @@ TIMEOUT = 120
 ROOT_WRITES = ['usr/spool/', 'usr/lib/uucp/', 'usr/work/', 'usr/hans/', 'etc/', 'tmp/']
 
 PRE = ['machine: time 600000000', 'machine: user 0 0', 'machine: pids', 'machine: pace 10 3']
+
+
+def normalize(name, data):
+    """the packets that -x9 prints ( >> ... << with the checksum, >,... <): behind the text of a message the buffer holds what the stack or the heap
+    held, other bytes in every link of the program"""
+    if not isinstance(data, str):
+        return data
+    return re.sub(r'(?m)^ (>>|>,).*<<?\s*$', r' \1 a packet', data)
 
 
 def generate(g):

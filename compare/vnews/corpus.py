@@ -28,4 +28,4 @@ def after_step(argv, rc, out, err, dir):
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'vnews', prefix=('env: TERM=p8000-A',))
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'vnews', prefix=('env: TERM=p8000-A', 'machine: user 0 0'))	# the owner of the files is shown: root's, not that of the tree's copy
