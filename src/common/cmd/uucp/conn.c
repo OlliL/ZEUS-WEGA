@@ -1,29 +1,30 @@
-	/*  conn 2.1  5/23/79  19:07:44  */
+static char Sccsid[] = "@[$]conn.c\t2.6 05/31/84 16:35:29 -Zilog Inc";
+	/*  conn 3.12  1/5/80  13:51:15  */
 #define CONN
 #include "uucp.h"
 #include <signal.h>
-#include <sgtty.h>
 #include <setret.h>
 #include <ctype.h>
 #include <sys/types.h>
+#include <termio.h>
 #include <time.h>
+#include <fcntl.h>
 
 
 #ifdef DATAKIT
 #include <dk.h>
 #endif
 
+#define MAXPH 60
 
 #define F_NAME 0
 #define F_TIME 1
 #define F_LINE 2
-#define F_SPEED 3
+#define F_CLASS 3	/* an optional prefix and the speed */
 #define F_PHONE 4
 #define F_LOGIN 5
 
 ret_buf Sjbuf;
-extern int tspeed;
-extern char tname[];
 int alarmtr();
 #define INVOKE(a, r) ret = a; if (ret<0) return(r);
 /*******
@@ -49,127 +50,37 @@ char *system;
 	int ret, nf;
 	int fn;
 	char *flds[50];
-	DEBUG(4, "gdial %s\n", "called");
-	INVOKE(gdial(), CF_DIAL)
+	FILE *fsys;
+	int fcode = 0;
+
+
+	fsys = fopen(SYSFILE, "r");
+	ASSERT(fsys != NULL, "CAN'T OPEN", SYSFILE, 0);
 	DEBUG(4, "finds %s\n", "called");
-	INVOKE(nf = finds(system, flds), nf)
-	DEBUG(4, "getto %s\n", "called");
-	INVOKE(fn = getto(flds), CF_DIAL)
+	while((nf = finds(fsys, system, flds)) > 0) {
+		DEBUG(4, "getto %s\n", "called");
+		if ((fn = getto(flds)) > 0)
+			break;
+		fcode = CF_DIAL;
+	}
+	fclose(fsys);
+	if (nf < 0)
+		return(fcode ? fcode : nf);
+
 	DEBUG(4, "login %s\n", "called");
 	INVOKE(login(nf, flds, fn), CF_LOGIN)
 	return(fn);
 }
 
-/***
- *	char *
- *	lastc(s)	return pointer to last character
- *	char *s;
- *
- */
 
-char *
-lastc(s)
-char *s;
-{
-	while (*s != '\0') s++;
-	return(s);
-}
-
-#define MAXDEV 10
-#define MAXDCH MAXDEV*20
-#define MAXCODE 30
-#define MAXCCH MAXCODE*20
-	/* This array tells us about possible acu's, etc. */
+	/* This structure tells about a device */
 struct Devices {
-	char *D_type;
-	char *D_line;
-	char *D_calldev;
+	char D_type[10];
+	char D_line[10];
+	char D_calldev[10];
+	char D_class[10];
 	int D_speed;
-	} Devs [MAXDEV];
-
-char Devbuff[MAXDCH];
-
-struct Codes {
-	char *C_locs;
-	char *C_prefix;
-	} Dialcodes [MAXCODE];
-
-char Codebuff[MAXCCH];
-char dcname[20];
-int Dcfull = 0;
-
-
-/***
- *	gdial()		get device and dial info
- *
- *	return codes:  0  |  FAIL
- */
-
-gdial()
-{
-	char *flds[10], *lt;
-	char *lb = Devbuff;
-	char *lc = Codebuff;
-	FILE *fn;
-	int nr;
-	struct Devices *pd;
-	struct Codes *pc;
-	if (Dcfull) return(0);
-
-	fn = fopen(Devfile, "r");
-	ASSERT(fn != NULL, "CAN'T OPEN %s", Devfile);
-	for (pd = Devs; fgets(lb, 200, fn); pd++) {
-		lt = lastc(lb);
-		nr = getargs(lb, flds);
-		ASSERT(nr == 4, "BAD LINE %s", lb);
-		pd->D_type = flds[0];
-		pd->D_line = flds[1];
-		pd->D_calldev = flds[2];
-		pd->D_speed = atoi(flds[3]);
-		lb = lt;
-		ASSERT(lb < Devbuff + MAXDCH, "TOO LONG %s", Devbuff);
-		ASSERT(pd < Devs + MAXDEV, "TOO MANY DEVICES %d", MAXCODE);
-	}
-	pd->D_line = NULL;
-	fclose(fn);
-	ASSERT(pd > Devs, "BAD FILE %s", Devfile);
-	return(0);
-}
-
-
-/***
- *	ckdev(type, speed, ndev)
- *	char *type, *speed;
- *	int ndev;
- *
- *	ckdev  -  return the device number in table Devs for
- *	a device with proper attributes.
- *
- *	return codes: >= 0 (ok)  |  FAIL
- */
-
-ckdev(type, speed, ndev)
-char *type, *speed;
-int ndev;
-{
-	int sp;
-	struct Devices *pd;
-
-	sp = atoi(speed);
-	for (pd = &Devs[ndev]; pd->D_line != NULL; pd++) {
-		if (sp != pd->D_speed)
-			continue;
-		if ((strcmp(pd->D_type, type) == SAME)
-		    && !mlock(pd->D_line))
-			return(ndev = pd - Devs);
-		if ((strcmp(pd->D_line, type) == SAME)
-		    && !mlock(type))
-			return(ndev = pd - Devs);
-	}
-	return(FAIL);
-}
-
-
+	};
 /***
  *	getto(flds)		connect to remote machine
  *	char *flds[];
@@ -182,8 +93,8 @@ int ndev;
 getto(flds)
 char *flds[];
 {
-	DEBUG(F_PHONE, "call: no. %s ", flds[4]);
-	DEBUG(4, "for sys %s ", flds[F_NAME]);
+	DEBUG(4, "call: %s ", flds[F_PHONE]);
+	DEBUG(4, "for system: %s\n", flds[F_NAME]);
 
 	if (prefix("ACU", flds[F_LINE]))
 		return(call(flds));
@@ -196,7 +107,6 @@ char *flds[];
 	else
 		return(direct(flds));
 }
-
 /***
  *	call(flds)		call remote machine
  *	char *flds[];
@@ -213,22 +123,10 @@ char *flds[];
 call(flds)
 char *flds[];
 {
-	char *pno, pref[20], phone[20];
-	char *s1, *s2;
+	char phone[MAXPH+1];
 	int dcr, i;
-	struct Codes *pc;
 
-	pno = flds[F_PHONE];
-	s1 = pref; s2 = pno;
-	while (isalpha(*s2))
-		*s1++ = *s2++;
-	*s1 = '\0';
-	for (pc = Dialcodes; pc->C_locs; pc++)
-		if (strcmp(pc->C_locs, pref) == SAME) {
-			s1 = pc->C_prefix;
-			break;
-		}
-	sprintf(phone, "%s%s", s1, s2);
+	exphone(flds[F_PHONE], phone);
 	for (i = 0; i < TRYCALLS; i++) {
 		DEBUG(4, "Dial %s\n", phone);
 		dcr = dialup(phone, flds);
@@ -238,6 +136,52 @@ char *flds[];
 	}
 	return(dcr);
 
+}
+
+
+/***
+ *	exphone - expand phone number for given prefix and number
+ *
+ *	return code - none
+ */
+
+exphone(in, out)
+char *in, *out;
+{
+	FILE *fn;
+	char pre[MAXPH], npart[MAXPH], tpre[MAXPH], p[MAXPH];
+	char buf[BUFSIZ];
+	char *s1;
+
+	if (!isalpha(*in)) {
+		strcpy(out, in);
+		return;
+	}
+
+	s1=pre;
+	while (isalpha(*in))
+		*s1++ = *in++;
+	*s1 = '\0';
+	s1 = npart;
+	while (*in != '\0')
+		*s1++ = *in++;
+	*s1 = '\0';
+
+	tpre[0] = '\0';
+	fn = fopen(DIALFILE, "r");
+	if (fn != NULL) {
+		while (fgets(buf, BUFSIZ, fn)) {
+			sscanf(buf, "%s%s", p, tpre);
+			if (strcmp(p, pre) == SAME)
+				break;
+			tpre[0] = '\0';
+		}
+		fclose(fn);
+	}
+
+	strcpy(out, tpre);
+	strcat(out, npart);
+	return;
 }
 
 	/*  file descriptor for call unit  */
@@ -259,89 +203,112 @@ char *flds[];
 {
 #ifdef DIALOUT
 	int dcf;
-	if ((dcf = dialout(ph, flds[F_SPEED])) < 0)
+	if ((dcf = dialout(ph, flds[F_CLASS])) < 0)
 		return(FAIL);
 	return(dcf);
 #endif
 
 #ifndef DIALOUT
-	char dcname[20], dnname[20], phone[20];
-	struct Devices *pd;
-	int nw, lt, pid, dcf, ndev, timelim;
-	extern int Error;
+	char dcname[20], dnname[20], phone[MAXPH+2];
+	struct Devices dev;
+	struct termio ttbuf;
+	int status;
+	int nw, lt, pid, dcf;
+	unsigned timelim;
+	FILE *dfp;
 
-	for (ndev = 0;;ndev++) {
-		ndev = ckdev(flds[F_LINE], flds[F_SPEED], ndev);
-		if (ndev < 0) {
-			logent("AVAILABLE DEVICE", "NO");
-			DEBUG(4, "NO AVAILABLE DEVICE %s\n", "");
-			return(FAIL);
-		}
-		pd = &Devs[ndev];
-		sprintf(dnname, "/dev/%s", pd->D_calldev);
-		/*  open call unit  */
-		Dnf = open(dnname, 1);
-		if (Dnf >= 0)
+	dfp = fopen(DEVFILE, "r");
+	ASSERT(dfp != NULL, "CAN'T OPEN", DEVFILE, 0);
+	while ((status = rddev(dfp, &dev)) != FAIL) {
+		if (strcmp(flds[F_CLASS], dev.D_class) != SAME)
+			continue;
+		if (strcmp(flds[F_LINE], dev.D_type) != SAME)
+			continue;
+		if (mlock(dev.D_line) == FAIL)
+			continue;
+		sprintf(dnname, "/dev/%s", dev.D_calldev);
+		sprintf(dcname, "/dev/%s", dev.D_line);
+		if ((Dnf = open(dnname, 1)) > 0)
 			break;
-		delock(pd->D_line);
+		delock(dev.D_line);
 	}
-	sprintf(dcname, "/dev/%s", pd->D_line);
+	fclose(dfp);
+	if (status == FAIL) {
+		logent("DEVICE", "NO");
+		DEBUG(4, "NO DEVICE %s", "");
+		return(FAIL);
+	}
+
 	sprintf(phone, "%s%s", ph, ACULAST);
 	DEBUG(4, "dc - %s, ", dcname);
 	DEBUG(4, "acu - %s\n", dnname);
 	if (setret(Sjbuf)) {
 		DEBUG(1, "DN write %s\n", "timeout");
 		logent("DIALUP DN write", "TIMEOUT");
-		kill(pid, 9);
-		delock(pd->D_line);
+		delock(dev.D_line);
 		close(Dnf);
 		return(FAIL);
 	}
 	signal(SIGALRM, alarmtr);
 	timelim = 5 * strlen(phone);
 	alarm(timelim < 30 ? 30 : timelim);
-	if ((pid = fork()) == 0) {
-		sleep(2);
-		fclose(stdin);
-		fclose(stdout);
-		nw = write(Dnf, phone, lt = strlen(phone));
-		if (nw != lt) {
-			DEBUG(1, "ACU write %s\n", "error");
-			logent("DIALUP ACU write", "FAILED");
-			exit(1);
-		}
-		DEBUG(4, "ACU write ok%s\n", "");
-		exit(0);
+	pid = open(dcname, O_RDWR | O_NDELAY);
+	nw = write(Dnf, phone, lt = strlen(phone));
+	if (nw != lt) {
+		DEBUG(1, "ACU write %s\n", "error");
+		logent("DIALUP ACU write", "FAILED");
+		alarm(0);
+		close(Dnf);
+		close(pid);
+		return(FAIL);
 	}
-	/*  open line - will return on carrier */
+	else DEBUG(4, "ACU write ok%s\n", "");
+
 	dcf = open(dcname, 2);
+	close(pid);
 	DEBUG(4, "dcf is %d\n", dcf);
 	if (dcf < 0) {
 		DEBUG(1, "Line open %s\n", "failed");
 		logent("DIALUP LINE open", "FAILED");
 		alarm(0);
-		kill(pid, 9);
 		close(Dnf);
+		delock(dev.D_line);
 		return(FAIL);
 	}
-	ioctl(dcf, TIOCHPCL, 0);
-	while ((nw = wait(&lt)) != pid && nw != -1)
-		;
 	alarm(0);
 	fflush(stdout);
-	fixline(dcf, pd->D_speed);
-	DEBUG(4, "Forked %d ", pid);
-	DEBUG(4, "Wait got %d ", nw);
-	DEBUG(4, "Status %o\n", lt);
-	if (lt != 0) {
-		close(dcf);
-		close(Dnf);
-		return(FAIL);
-	}
+	fixline(dcf, dev.D_speed);
 	return(dcf);
 #endif
 }
 
+/***
+ *	rddev - read and decode a line from device file
+ *
+ *	return code - FAIL at end-of file; 0 otherwise
+ */
+
+rddev(fp, dev)
+struct Devices *dev;
+FILE *fp;
+{
+	char *fdig();
+	char buf[BUFSIZ];
+	int na;
+
+	for (;;) {
+		if (!fgets(buf, BUFSIZ, fp))
+			return(FAIL);
+
+		na = sscanf(buf, "%s%s%s%s", dev->D_type, dev->D_line,
+		  dev->D_calldev, dev->D_class);
+		if (na >= 4)
+			break;
+		logent("BAD LINE in L-devices", buf);
+	}
+	dev->D_speed = atoi(fdig(dev->D_class));
+	return(0);
+}
 
 /***
  *	clsacu()	close call unit
@@ -372,46 +339,44 @@ clsacu()
 direct(flds)
 char *flds[];
 {
-	int dcr, ndev, ret, i;
-	int tmp;
-
-	ndev = 0;
-	if ((ndev = ckdev(flds[F_LINE], flds[F_SPEED], ndev)) < 0) {
-		logent("DEVICE", "NOT AVAILABLE");
-		return(FAIL);
-	}
-	sprintf(dcname, "/dev/%s", Devs[ndev].D_line);
-	for (i = 0; i < 5; i++) {
-		ret = ulockf("/usr/spool/uucp/LCK.INIT", 200L);
-		if (!ret)
+	int dcr, status;
+	struct Devices dev;
+	char dcname[20];
+	FILE *dfp;
+	dfp = fopen(DEVFILE, "r");
+	ASSERT(dfp != NULL, "CAN'T OPEN", DEVFILE, 0);
+	while ((status = rddev(dfp, &dev)) != FAIL) {
+		if (strcmp(flds[F_CLASS], dev.D_class) != SAME)
+			continue;
+		if (strcmp(flds[F_LINE], dev.D_line) != SAME)
+			continue;
+		if (mlock(dev.D_line) != FAIL)
 			break;
-		sleep(5);
 	}
-	if (ret) {
-		logent("CAN'T LOCK", "/usr/spool/uucp/LCK.INIT");
-		DEBUG(4, "can't lock %s\n", "/usr/spool/uucp/LCK.INIT");
+	fclose(dfp);
+	if (status == FAIL) {
+		logent("DEVICE", "NO");
+		DEBUG(1, "can't get device\n", 0);
 		return(FAIL);
 	}
-	ret = gettty(Devs[ndev].D_line);
-	rmlock("/usr/spool/uucp/LCK.INIT");
-	if (ret) {
-		ret = -2;
-		logent("INIT-timed out", "FAILED");
-		return(FAIL);
-		logent("INIT", "FAILED");
-	}
+
+	sprintf(dcname, "/dev/%s", dev.D_line);
 	signal(SIGALRM, alarmtr);
 	alarm(10);
-	if (setret(Sjbuf))
+	if (setret(Sjbuf)) {
+		delock(dev.D_line);
+		DEBUG(1, "time out-can't open device %s", "dcname");
 		return(FAIL);
+	}
 	dcr = open(dcname, 2); /* read/write */
 	alarm(0);
-	DEBUG(6, "direct:\n dcname -%s\n", dcname);
-	DEBUG(6, "dcr - %o\n", dcr);
-	if (dcr < 0)
+	if (dcr < 0) {
+		delock(dev.D_line);
+		DEBUG(1, "can't open device %s", "dcname");
 		return(FAIL);
+	}
 	fflush(stdout);
-	fixline(dcr, Devs[ndev].D_speed);
+	fixline(dcr, dev.D_speed);
 	return(dcr);
 }
 
@@ -434,7 +399,7 @@ char *flds[];
 	register char *cp;
 	register ret, i;
 
-	if (setjmp(Sjbuf))
+	if (setret(Sjbuf))
 		return(FAIL);
 	signal(SIGALRM, alarmtr);
 	dkphone = 0;
@@ -443,7 +408,7 @@ char *flds[];
 		dkphone = 10 * dkphone + (*cp++ - '0');
 	DEBUG(4, "dkphone (%d) ", dkphone);
 	for (i = 0; i < DKTRIES; i++) {
-		ret = dkdial(D_UU, dkphone, 0);
+		ret = dkdial(D_SH, dkphone, 0);
 		DEBUG(4, "dkdial (%d)\n", ret);
 		if (ret > -1)
 			break;
@@ -455,8 +420,7 @@ char *flds[];
 #define MAXC 300
 
 /***
- *	finds(sysnam, flds)	set system attribute vector
- *	char *sysnam, *flds[];
+ *	finds(fsys, sysnam, flds)	set system attribute vector
  *
  *	return codes:
  *		>0  -  number of arguments in vector - succeeded
@@ -464,28 +428,15 @@ char *flds[];
  *		CF_TIME  -  wrong time to call
  */
 
-finds(sysnam, flds)
+finds(fsys, sysnam, flds)
 char *sysnam, *flds[];
+FILE *fsys;
 {
-	FILE *fsys;
 	static char info[MAXC];
-	char **fnp;
+	char sysn[8];
 	int na;
-	int fnd = 0;
+	int fcode = 0;
 
-	for (fnp = Sysfiles; *fnp != NULL && !fnd; fnp++) {
-		fsys = fopen(*fnp, "r");
-		if (fsys == NULL)
-			continue;
-		while (!fnd && (fgets(info, MAXC, fsys) != NULL)) {
-			na = getargs(info, flds);
-			if (prefix(sysnam, flds[F_NAME]))
-				fnd = 1;
-		}
-		fclose(fsys);
-	}
-	if (fnd == 0)
-		return(CF_SYSTEM);
 	/* format of fields
 	 *	0 name;
 	 *	1 time
@@ -493,14 +444,21 @@ char *sysnam, *flds[];
 	 *	3 speed
 	 *	etc
 	 */
-	if (ifdate(flds[F_TIME]) == 0) {
-		DEBUG(1, "Wrong time to call %s\n", sysnam);
+	while (fgets(info, MAXC, fsys) != NULL) {
+		na = getargs(info, flds);
+		sprintf(sysn, "%.7s", flds[F_NAME]);
+		if (strcmp(sysnam, sysn) != SAME)
+			continue;
+		if (strcmp(flds[F_TIME], "passive") == SAME)
+			return(CF_PASSIVE);
+		if (ifdate(flds[F_TIME]))
+			/*  found a good entry  */
+			return(na);
 		logent(sysnam, "WRONG TIME TO CALL");
-		return(CF_TIME);
+		fcode = CF_TIME;
 	}
-	return(na);
+	return(fcode ? fcode : CF_SYSTEM);
 }
-
 
 /***
  *	login(nf, flds, dcr)		do log conversation
@@ -515,35 +473,33 @@ char *flds[];
 int nf, fn;
 {
 	char *want, *altern;
-	extern char *uucpindex();
+	extern char *index();
 	int k, ok;
 
-	ASSERT(nf > 4, "TOO FEW LOG FIELDS %d", nf);
+	ASSERT(nf > 4, "TOO FEW LOG FIELDS", "", nf);
 	for (k = F_LOGIN; k < nf; k += 2) {
 		want = flds[k];
 		ok = FAIL;
 		while (ok != 0) {
-			altern = uucpindex(want, '-');
+			altern = index(want, '-');
 			if (altern != NULL)
 				*altern++ = '\0';
-			DEBUG(4, "wanted %s ", want);
+			DEBUG(4, "wanted %s\n", want);
 			ok = expect(want, fn);
 			DEBUG(4, "got %s\n", ok ? "?" : "that");
 			if (ok == 0)
 				break;
 			if (altern == NULL) {
-				if (ok == -2)
-					return(-2);
 				logent("LOGIN", "FAILED");
+				close(fn);
 				return(FAIL);
 			}
-			want = uucpindex(altern, '-');
+			want = index(altern, '-');
 			if (want != NULL)
 				*want++ = '\0';
-			DEBUG(4, "send %s\n", altern);
 			sendthem(altern, fn);
 		}
-		DEBUG(4, "send %s\n", flds[k+1]);
+		sleep(2);
 		sendthem(flds[k+1], fn);
 	}
 	return(0);
@@ -552,7 +508,9 @@ int nf, fn;
 
 struct sg_spds {int sp_val, sp_name;} spds[] = {
 	{ 300,  B300},
+	{ 600,  B600},
 	{1200, B1200},
+	{1800, B1800},
 	{2400, B2400},
 	{4800, B4800},
 	{9600, B9600},
@@ -569,7 +527,7 @@ struct sg_spds {int sp_val, sp_name;} spds[] = {
 fixline(tty, spwant)
 int tty, spwant;
 {
-	struct sgttyb ttbuf;
+	struct termio ttbuf;
 	struct sg_spds *ps;
 	int speed = -1;
 	int ret;
@@ -577,24 +535,24 @@ int tty, spwant;
 	for (ps = spds; ps->sp_val; ps++)
 		if (ps->sp_val == spwant)
 			speed = ps->sp_name;
-	ASSERT(speed >= 0, "BAD SPEED %d", speed);
-	ioctl(tty, TIOCGETP, &ttbuf);
-	ttbuf.sg_flags =(ANYP|RAW);
-	ttbuf.sg_ispeed = ttbuf.sg_ospeed = speed;
-	DEBUG(4, "Speed: want %d ", spwant);
-	DEBUG(4, "use %d ", speed);
-	DEBUG(4, "ps %d\n", ps-spds);
-	ret = ioctl(tty, TIOCSETP, &ttbuf);
-	ASSERT(ret >= 0, "RETURN FROM STTY %d", ret);
-	ioctl(tty, TIOCHPCL, 0);
-	ioctl(tty, TIOCEXCL, 0);
+	ASSERT(speed >= 0, "BAD SPEED", "", speed);
+	ioctl(tty, TCGETA, &ttbuf);
+	/* ttbuf.sg_flags =(ANYP|RAW);
+	ttbuf.sg_ispeed = ttbuf.sg_ospeed = speed; */
+	ttbuf.c_iflag = (ushort)0;
+	ttbuf.c_oflag = (ushort)0;
+	ttbuf.c_cflag = (speed|CS8|CSTOPB|HUPCL|CREAD);
+	ttbuf.c_lflag = (ushort)0;
+	ttbuf.c_cc[VMIN] = 1;
+	ttbuf.c_cc[VTIME] = 0;
+	ret = ioctl(tty, TCSETA, &ttbuf);
+	ASSERT(ret >= 0, "RETURN FROM STTY", "", ret);
 	return;
 }
 
 
 #define MR 300
 
-int Error = 0;
 
 /***
  *	expect(str, fn)	look for expected string
@@ -612,37 +570,40 @@ int fn;
 {
 	static char rdvec[MR];
 	char *rp = rdvec;
-	int kr, i, j;
-	char nextch = 0;
-	char c;
+	int kr;
+	char nextch;
 
 	if (strcmp(str, "\"\"") == SAME)
 		return(0);
 	*rp = 0;
 	if (setret(Sjbuf)) {
+		DEBUG(1, "%s: timed out\n", "expect");
 		return(FAIL);
 	}
 	signal(SIGALRM, alarmtr);
+	alarm(MAXMSGTIME);
 	while (notin(str, rdvec)) {
-		alarm(MAXCHARTIME);
 		kr = read(fn, &nextch, 1);
 		if (kr <= 0) {
-			DEBUG(4, "kr - %d\n", kr);
 			alarm(0);
-			DEBUG(4, "lost line kr - %d, ", kr);
-			DEBUG(4, "fn - %d\n", fn);
+			DEBUG(1, "lost line kr - %d\n, ", kr);
 			logent("LOGIN", "LOST LINE");
 			return(FAIL);
 		}
+		{
+		int c;
 		c = nextch & 0177;
-		DEBUG(4, " \n%x   -> ", c);
-		DEBUG(4, "%c", c > 040 ? c : '_');
+		DEBUG(6, "%c", c > 040 ? c : '_');
+		}
 		if ((*rp = nextch & 0177) != '\0')
 			rp++;
-		*rp = '\0';
-		if (rp >= rdvec + MR)
+		if (rp >= rdvec + MR) {
+			alarm(0);
 			return(FAIL);
+		}
+		*rp = '\0';
 	}
+	DEBUG(6, "\n", 0);
 	alarm(0);
 	return(0);
 }
@@ -677,27 +638,23 @@ int fn;
 		if (nulls <= 0 || nulls > 10)
 			nulls = 3;
 		/* send break */
-		DEBUG(5, "%s,", str);
-		DEBUG(5, "%d\n", nulls);
-		genbrk(fn, Bspeed, nulls);
+		genbrk(fn, nulls);
 		return;
 	}
 
-	if (strcmp(str, "CTRL/Z") == SAME) {
-		write(fn, '\032', 1);
-		return;
-	}
 	if (strcmp(str, "EOT") == SAME) {
 		write(fn, EOTMSG, strlen(EOTMSG));
 		return;
 	}
-	if (strcmp(str, "NL") != SAME) {
+	if (strcmp(str, "") != SAME) {
 		nw = write(fn, str, ns = strlen(str));
-		ASSERT(nw == ns, "BAD WRITE $s", str);
+		ASSERT(nw == ns, "BAD WRITE", str, 0);
 	}
 	write(fn, "\n", 1);
 	return;
 }
+
+#define BSPEED B150
 
 /***
  *	genbrk		send a break
@@ -705,24 +662,9 @@ int fn;
  *	return codes;  none
  */
 
-genbrk(fn, bspeed, bnulls)
+genbrk(fn, bnulls)
 {
-	int ret, sospeed;
-	struct sgttyb ttbuf;
-
-	ret = ioctl(fn, TIOCGETP, &ttbuf);
-	DEBUG(5, "ioctl ret %d\n", ret);
-	sospeed = ttbuf.sg_ospeed;
-	ttbuf.sg_ospeed = bspeed;
-	ret = ioctl(fn, TIOCSETP, &ttbuf);
-	DEBUG(5, "ioctl ret %d\n", ret);
-	ret = write(fn, "\0\0\0\0\0\0\0\0\0\0\0\0", bnulls);
-	ASSERT(ret > 0, "BAD WRITE genbrk %d", ret);
-	ttbuf.sg_ospeed = sospeed;
-	ret = ioctl(fn, TIOCSETP, &ttbuf);
-	ret = write(fn, "@", 1);
-	ASSERT(ret > 0, "BAD WRITE genbrk %d", ret);
-	DEBUG(4, "sent BREAK nulls - %d\n", bnulls);
+	ioctl(fn, TCSBRK, 0);
 	return;
 }
 
@@ -756,6 +698,7 @@ char *sh, *lg;
  *	ifdate  -  this routine will check a string (s)
  *	like "MoTu0800-1730" to see if the present
  *	time is within the given limits.
+ *	SIDE EFFECT - Retrytime is set
  *
  *	String alternatives:
  *		Wk - Mo thru Fr
@@ -774,10 +717,29 @@ char *s;
 		"Su", "Mo", "Tu", "We", "Th", "Fr", "Sa", 0
 	};
 	long clock;
-	int i, tl, th, tn, dayok=0;
+	int rtime;
+	int i, tl, th, tn, flag, dayok=0;
 	struct tm *localtime();
 	struct tm *tp;
+	char *index();
+	char *getenv();
+	char *p;
 
+	/*  pick up retry time for failures  */
+	/*  global variable Retrytime is set here  */
+	if ((p = index(s, ',')) == NULL) {
+		Retrytime = RETRYTIME;
+	}
+	else {
+		i = sscanf(p+1, "%d", &rtime);
+		if (i < 1 || rtime < 5)
+			rtime = 5;
+		Retrytime  = rtime * 60;
+	}
+
+#ifdef ZEUS
+	*getenv("TZ") = '\0';
+#endif
 	time(&clock);
 	tp = localtime(&clock);
 	while (isalpha(*s)) {
@@ -801,49 +763,50 @@ char *s;
 	tn = tp->tm_hour * 100 + tp->tm_min;
 	if (i < 2)
 		return(1);
-	if (tn >= tl && tn <= th)
-		return(1);
-	return(0);
+	if (th < tl)
+		flag = 0;  /* set up for crossover 2400 test */
+	else
+		flag = 1;
+	if ((tn >= tl && tn <= th)
+	  || (tn >= th && tn <= tl)) /* test for crossover 2400 */
+		return(flag);
+	else
+		return(!flag);
 }
 
-/*
- *	gettty(tty)	have uusetty take line "tty" from init (status: the speed)
+
+/***
+ *	char *
+ *	lastc(s)	return pointer to last character
+ *	char *s;
  *
- *	return codes:
- *		0  -  ok
- *		-1  -  no speed
- *		-2  -  timed out
  */
 
-int Initflg = 0;
-
-gettty(tty)
-char *tty;
+char *
+lastc(s)
+char *s;
 {
-	char buf[50];
-	int status;
+	while (*s != '\0') s++;
+	return(s);
+}
 
-	sprintf(buf, "/usr/spool/uucp/GET.%s", tty);
-	unlink(buf);
-	if (fork() == 0)
-		execl("/usr/lib/uucp/uusetty", "uusetty", tty, "!", 0);
-	wait(&status);
-	strcpy(tname, tty);
-	tspeed = (status >> 8) & 0177;
-	DEBUG(4, "tname %s", tname);
-	DEBUG(4, "  tspeed %x\n", tspeed);
-	if (tspeed <= 0)
-		return(-1);
-	Initflg = 1;
-	signal(SIGALRM, alarmtr);
-	if (setret(Sjbuf))
-		return(-2);
-	alarm(100);
-	DEBUG(4, "waiting %s", "INIT");
-	while (access(buf, 4))
-		sleep(2);
-	alarm(0);
-	DEBUG(4, " - ready\n", 0);
-	unlink(buf);
-	return(0);
+
+
+/***
+ *	char *
+ *	fdig(cp)	find first digit in string
+ *
+ *	return - pointer to first digit in string or end of string
+ */
+
+char *
+fdig(cp)
+char *cp;
+{
+	char *c;
+
+	for (c = cp; *c; c++)
+		if (*c >= '0' && *c <= '9')
+			break;
+	return(c);
 }

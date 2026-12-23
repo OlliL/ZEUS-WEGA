@@ -1,6 +1,9 @@
+static char Sccsid[] = "@[$]gnamef.c\t2.1 05/26/84 14:11:15 -Zilog Inc";
+	/*  gnamef 3.1  10/26/79  11:28:55  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <sys/dir.h>
+
 
 
 /*******
@@ -23,7 +26,7 @@ char *filename;
 	char *s;
 
 	while (1) {
-		if (fread(&dentry,  sizeof(dentry), 1, p) != 1)
+		if (fread((char *)&dentry,  sizeof(dentry), 1, p) != 1)
 			return(0);
 		if (dentry.d_ino != 0)
 			break;

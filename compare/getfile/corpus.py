@@ -11,6 +11,7 @@ import casefile  # noqa: E402
 NAME = 'getfile'
 ORIG = 'bin/getfile'
 PROG = 'getfile'
+INSTALLED = True	# the steps through sh -c must find the candidate
 CANDIDATES = {'wega': 'src/common/cmd/remote/getfile'}
 SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
 VERSION = '3.21'

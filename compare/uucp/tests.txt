@@ -127,7 +127,7 @@ step: sh -c 'cd /usr/work; uucp -r -c -d -m -gB f g other!~/d/'
 step: sh -c 'cd /usr/work; uucp -r f other!rel'
 step: sh -c 'cd /usr/work; uucp -r ~hans/h third!~hans/'
 step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
-expect: output contains 'S /usr/work/f /tmp/f root - D.other'
+expect: output contains 'S  /usr/hans/h ~hans/ root -dc D.0 644'
 
 == send-many
 # gtcfile: more than 20 files: a second C. file; another system begins a new one
@@ -344,7 +344,7 @@ machine: time 600000000
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp/uucppublic spool/mail lib/uucp/.XQTDIR; chmod 777 work spool/uucp spool/uucp/uucppublic spool/mail lib/uucp lib/uucp/.XQTDIR; chmod 666 lib/uucp/*; true
 step: sh -c 'cd /usr/work; uucp f out'
 step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
-expect: output contains 'CAN NOT FIND UID 77'
+expect: output contains 'CAN NOT FIND UID  (77)'
 
 == start
 # without -r uucico is started (it may not call: Never)
@@ -405,7 +405,7 @@ step: sh -c 'cd /usr/work; uucp f out'
 step: /bin/rm -f /usr/lib/uucp/USERFILE
 step: sh -c 'cd /usr/work; uucp f out'
 step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
-expect: output contains 'INIT USERFILE'
+expect: output contains 'BAD USERFILE  (21)'
 
 == log-locked
 # logent: the log is locked: a file LOG. of its own, closed at the end

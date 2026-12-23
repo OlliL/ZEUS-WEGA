@@ -1,6 +1,5 @@
-"""Corpus of uuname (host/recon/corpusrun.py): the original /bin/uuname against the build (src/common/cmd/uucp: uuname.c of 4BSD,
-uucpname.c, uucp.h of 3BSD with UNAME, the shipped cc), on the cases of compare/uuname/tests.txt (host/recon/casefile.py):
-the list of /usr/lib/uucp/L.sys of the root, -l (the node name of uname), the usage message."""
+"""Corpus of uuname (host/recon/corpusrun.py): the original /bin/uuname of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+System III with the changes of ZEUS, the shipped cc), on the cases of compare/uuname/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
 
@@ -12,7 +11,8 @@ NAME = 'uuname'
 ORIG = 'bin/uuname'
 PROG = 'uuname'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uuname'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 TIMEOUT = 60
 
 

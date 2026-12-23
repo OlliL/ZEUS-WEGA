@@ -1,5 +1,5 @@
 # The cases of the corpus of uusend (compare/uusend/corpus.py); the format: host/recon/casefile.py (the default step is uusend).
-# Where an expectation comes from: src = src/common/cmd/uucp/uusend.c (main).
+# Where an expectation comes from: src = src/wega/cmd/uucp/uusend.c (main).
 
 == usage
 # src main: not two names: the usage line on stderr, exit 1

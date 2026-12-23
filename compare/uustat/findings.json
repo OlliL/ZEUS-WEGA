@@ -1,0 +1,101 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/bin/uustat",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven"
+  },
+  "main": {
+   "file": "uustat.c",
+   "orig": "0x0042",
+   "size_orig": 1934,
+   "status": "exact",
+   "kind": "proven",
+   "note": "ja[5] and ka[5] are set to 0 behind arrays of 5 bytes (issue #628); -c stops at the first old entry and prints every line it reads (issue #629)."
+  },
+  "sout": {
+   "file": "uustat.c",
+   "orig": "0x07d0",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "jout": {
+   "file": "uustat.c",
+   "orig": "0x083a",
+   "size_orig": 266,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "older": {
+   "file": "uustat.c",
+   "orig": "0x0944",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "cleanup": {
+   "file": "uustat.c",
+   "orig": "0x0970",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "gnamef": {
+   "file": "gnamef.c",
+   "orig": "0x0972",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "guinfo": {
+   "file": "getpwinfo.c",
+   "orig": "0x09d8",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "gninfo": {
+   "file": "getpwinfo.c",
+   "orig": "0x0a20",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "us_open": {
+   "file": "us_open.c",
+   "orig": "0x0a66",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "lastpart": {
+   "file": "lastpart.c",
+   "orig": "0x0b62",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xcp": {
+   "file": "cpmv.c",
+   "orig": "0x0b98",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xmv": {
+   "file": "cpmv.c",
+   "orig": "0x0c7e",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven"
+  }
+ },
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
+}

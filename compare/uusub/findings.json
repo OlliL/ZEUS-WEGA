@@ -1,0 +1,80 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/lib/uucp/uusub",
+ "functions": {
+  "start": {
+   "file": "crt0.s",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven"
+  },
+  "main": {
+   "file": "uusub.c",
+   "orig": "0x0042",
+   "size_orig": 1852,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "edit": {
+   "file": "uusub.c",
+   "orig": "0x077e",
+   "size_orig": 412,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "guinfo": {
+   "file": "getpwinfo.c",
+   "orig": "0x091a",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "gninfo": {
+   "file": "getpwinfo.c",
+   "orig": "0x0962",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "us_open": {
+   "file": "us_open.c",
+   "orig": "0x09a8",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xuucico": {
+   "file": "xqt.c",
+   "orig": "0x0aa4",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xuuxqt": {
+   "file": "xqt.c",
+   "orig": "0x0b42",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xuucp": {
+   "file": "xqt.c",
+   "orig": "0x0bb2",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "uidset": {
+   "file": "uidset.c",
+   "orig": "0x0c4e",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "note": "New in ZEUS (not in System III): run by the super-user the program becomes the owner of its file."
+  }
+ },
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
+}

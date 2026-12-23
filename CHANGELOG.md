@@ -25,6 +25,11 @@ One entry per release, seen from the release before it. Each program in short fo
 - The programs, libraries and passes not named here: as in WEGA 3.1; the SCCS lines and the copyright are those of ZEUS (WEGA had put `87wega3.2` or blanks in their place).
 - **m4** defines `unix`, **fsdb**, **kdb**, **quot**, **timex**, **uimage**, **plzcg**, **LOAD** name ZEUS, `/zeus`, unix and Z8000 (ZEUS only; in WEGA: wega, WEGA, `/wega`, U8000 as before).
 - **bcheck** shows its copyright line.
+- **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: the uucp of System III with the changes of Zilog in place of the BSD one: a job number and a status for every request, the public directory is `/usr/spool/uucppublic`, options `-m` (mail), `-n` (tell the user there), `-r` (queue only); lines with 8 bits, 2400 and 19200 baud, a system called `passive` in L.sys.
+- **uustat** (new): the state of the jobs and of the systems, `-k` takes a job back.
+- **uusub** (new, `/usr/lib/uucp`): the traffic with the systems of a subnetwork.
+- **uuto**, **uupick** (new): files for a user of another system, and fetching them; **uuclear**, **uustart** (new, `/usr/lib/uucp`).
+- **uuxqt**: the commands a remote system may run stand in `/usr/lib/uucp/L-cmds` (WEGA 3.1: L-cmd), `Any` allows all; without the file none is allowed (WEGA 3.1: every one).
 - **su**: `su -` puts LOGNAME and SHELL into the environment as well; without a name the user is zeus (in WEGA: wega as before).
 - **code**: the option `-o` shows the codes in octal.
 - **gets**: an empty line gives the argument (the default) instead; WEGA 3.1 never wrote it.

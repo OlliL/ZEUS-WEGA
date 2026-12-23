@@ -1,8 +1,10 @@
+static char Sccsid[] = "@[$]uuxqt.c\t2.3 05/31/84 16:30:46 -Zilog Inc";
+	/*  uuxqt 3.10  1/30/80  21:52:22  */
 #include "uucp.h"
-#include "uucpdefs.h"
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/dir.h>
+
 
 #define APPCMD(d) {\
 char *p;\
@@ -15,26 +17,16 @@ for (p = d; *p != '\0';) *cmdp++ = *p++;\
  *	usually from a remote machine - set by uucp.
  */
 
-char *Cmds[] = {
-	"rmail",
-	"lpr",
-	"opr",
-	"fsend",
-	"fget",
-	NULL
-	};
-#define PATH	"PATH=/bin:/usr/bin:/z/bin;"
-/*  to remove restrictions from uuxqt
- *  define ALLOK 1
- *
- *  to add allowable commands, add to the list under Cmds[]
- */
-
+/*  the commands a remote system may execute  */
+#define CMDFILE	"/usr/lib/uucp/L-cmds"
+#define PATH	"PATH=/bin:/usr/bin;"
 main(argc, argv)
 char *argv[];
 {
-	char xcmd[100];
-	int cmdnok;
+	char xcmd[128];
+	int argnok;
+	int narg;
+	int exitsig, exitcode;
 	char xfile[MAXFULLNAME], user[10], buf[BUFSIZ];
 	char lbuf[30];
 	char cfile[NAMESIZE], dfile[MAXFULLNAME];
@@ -44,12 +36,14 @@ char *argv[];
 	char path[MAXFULLNAME];
 	char cmd[BUFSIZ];
 	char *cmdp, prm[MAXFULLNAME], *ptr;
-	char *getprm();
-	int uid, ret;
+	char *getprm(), *lastpart();
+	int uid, ret, badfiles;
 	int stcico = 0;
-	char rnum[5];
+	char retstat[30];
 
+	strcpy(Progname, "uuxqt");
 	uucpname(Myname);
+	umask(WFMASK);
 	Ofn = 1;
 	Ifn = 0;
 	while (argc>1 && argv[1][0] == '-') {
@@ -72,15 +66,17 @@ char *argv[];
 	uid = getuid();
 	guinfo(uid, User, path);
 	DEBUG(4, "User - %s\n", User);
-	if (ulockf(X_LOCK, X_LOCKTIME) != 0)
+	if (getuid() == 0)
+		uidset("/usr/lib/uucp/uuxqt");
+	if (ulockf(X_LOCK, (time_t)  X_LOCKTIME) != 0)
 		exit(0);
 
-	DEBUG(4, "process %s\n", "");
+	DEBUG(4, "process %s\n", "xfiles");
 	while (gtxfile(xfile) > 0) {
 		DEBUG(4, "xfile - %s\n", xfile);
 
 		xfp = fopen(xfile, "r");
-		ASSERT(xfp != NULL, "CAN'T OPEN %s", xfile);
+		ASSERT(xfp != NULL, "CAN'T OPEN", xfile, 0);
 
 		/*  initialize to default  */
 		strcpy(user, User);
@@ -95,12 +91,20 @@ char *argv[];
 			case X_STDIN:
 				sscanf(&buf[1], "%s", fin);
 				expfile(fin);
+				if (chkpth("", "", fin) || (anyread(fin) != 0)) {
+					DEBUG(4, "BAD FILE %s\n", fin);
+					badfiles = 1;
+				}
 				break;
 			case X_STDOUT:
 				sscanf(&buf[1], "%s%s", fout, sysout);
 				sysout[7] = '\0';
 				if (fout[0] != '~' || prefix(sysout, Myname))
 					expfile(fout);
+				if (chkpth("", "", fout)) {
+					DEBUG(4, "BAD FILE %s\n", fout);
+					badfiles = 1;
+				}
 				break;
 			case X_CMD:
 				strcpy(cmd, &buf[2]);
@@ -131,23 +135,27 @@ char *argv[];
 		cmdp = buf + strlen(buf);
 		ptr = cmd;
 		xcmd[0] = '\0';
-		cmdnok = 0;
+		argnok = 0;
+		narg = 0;
 		while ((ptr = getprm(ptr, prm)) != NULL) {
+			if (narg++ == 0)
+				if ((argnok = argok(xcmd, prm)) != 0)
+					/*  command not valid  */
+					break;
+
 			if (prm[0] == ';' || prm[0] == '^'
+			  || prm[0] == '`' || prm[0] == '&'
 			  || prm[0] == '|') {
-				xcmd[0] = '\0';
 				APPCMD(prm);
+				narg = 0;
 				continue;
 			}
-			if ((cmdnok = cmdok(xcmd, prm)) != 0) 
-				/*  command not valid  */
-				break;
 
 			if (prm[0] == '~')
 				expfile(prm);
 			APPCMD(prm);
 		}
-		if (cmdnok) {
+		if (argnok || badfiles) {
 			sprintf(lbuf, "%s XQT DENIED", user);
 			logent(cmd, lbuf);
 			DEBUG(4, "bad command %s\n", prm);
@@ -158,20 +166,32 @@ char *argv[];
 		logent(buf, lbuf);
 		DEBUG(4, "cmd %s\n", buf);
 
+		sscanf(cmd, "%s", xcmd);
 		mvxfiles(xfile);
 		chdir(XQTDIR);
-		ret = shio(buf, fin, dfile, user);
-		sprintf(rnum, "%d", ret);
-		if (ret != 0 && strcmp(xcmd, "rmail") != SAME
-		  && strcmp(xcmd, "mail") != SAME)
-			notify(user, Rmtname, cmd, rnum);
+		ret = shio(buf, fin, dfile, NULL);
+		exitsig = ret & 0377;
+		exitcode = (ret>>8) & 0377;
+		sprintf(retstat, "signal %d, exit %d", ret & 0377,
+		  (ret>>8) & 0377);
+		if (ret != 0) {
+			if (strcmp(xcmd, "rmail") != SAME
+			  && strcmp(xcmd, "mail") != SAME)
+				notify(user, Rmtname, cmd, retstat);
+			else {
+				/* mail failed - return letter to sender  */
+				retosndr(user, Rmtname, fin);
+				sprintf(buf, "ret (%o) from %s!%s", ret, Rmtname, user);
+				logent("MAIL FAIL", buf);
+			}
+		}
 		DEBUG(4, "exit cmd - %d\n", ret);
 		chdir(Spool);
 		rmxfiles(xfile);
 		if (ret != 0) {
 			/*  exit status not zero */
 			dfp = fopen(dfile, "a");
-			ASSERT(dfp != NULL, "CAN'T OPEN %s", dfile);
+			ASSERT(dfp != NULL, "CAN'T OPEN", dfile, 0);
 			fprintf(dfp, "exit status %d", ret);
 			fclose(dfp);
 		}
@@ -182,30 +202,28 @@ char *argv[];
 			else {
 				gename(CMDPRE, sysout, 'O', cfile);
 				fp = fopen(cfile, "w");
-				ASSERT(fp != NULL, "OPEN %s", cfile);
-				chmod(cfile, 0666);
+				ASSERT(fp != NULL, "OPEN", cfile, 0);
 				fprintf(fp, "S %s %s %s - %s 0666\n",
 				dfile, fout, user, lastpart(dfile));
 				fclose(fp);
-				stcico = 1;
+				stcico++;
 			}
 		}
 	rmfiles:
 		xfp = fopen(xfile, "r");
-		ASSERT(xfp != NULL, "CAN'T OPEN %s", xfile);
+		ASSERT(xfp != NULL, "CAN'T OPEN", xfile, 0);
 		while (fgets(buf, BUFSIZ, xfp) != NULL) {
 			if (buf[0] != X_RQDFILE)
 				continue;
 			sscanf(&buf[1], "%s", file);
 			unlink(file);
 		}
+		fclose(xfp);
 		unlink(xfile);
 	}
 
-	if (stcico) {
-		sleep(5);
+	if (stcico)
 		xuucico("");
-	}
 	cleanup(0);
 }
 
@@ -214,7 +232,7 @@ cleanup(code)
 int code;
 {
 	logcls();
-	rmlock(NULL);
+	rmlock(CNULL);
 	exit(code);
 }
 
@@ -234,7 +252,7 @@ char *file;
 
 	if (pdir == NULL) {
 		pdir = fopen(Spool, "r");
-		ASSERT(pdir != NULL, "GTXFILE CAN'T OPEN %s", Spool);
+		ASSERT(pdir != NULL, "GTXFILE CAN'T OPEN", Spool, 0);
 	}
 
 	pre[0] = XQTPRE;
@@ -345,7 +363,7 @@ char *xfile;
 		sprintf(tfull, "%s/%s", XQTDIR, tfile);
 		unlink(tfull);
 		ret = link(ffile, tfull);
-		ASSERT(ret == 0, "LINK RET-%d", ret);
+		ASSERT(ret == 0, "LINK ERROR", "", ret);
 		unlink(ffile);
 	}
 	fclose(fp);
@@ -354,7 +372,7 @@ char *xfile;
 
 
 /***
- *	cmdok(xc, cmd)		check for valid command
+ *	argok(xc, cmd)		check for valid command/argumanet
  *			*NOTE - side effect is to set xc to the
  *				command to be executed.
  *	char *xc, *cmd;
@@ -362,31 +380,39 @@ char *xfile;
  *	return 0 - ok | 1 nok
  */
 
-cmdok(xc, cmd)
+argok(xc, cmd)
 char *xc, *cmd;
 {
-	char **ptr;	/* of the Cmds[] version: unused */
 	FILE *fp;
-	char buf[512];
-	int i;
+	char buf[128];
 
-	if (xc[0] != '\0')
+	DEBUG(4, "argok - cmd (%s)\n", cmd);
+	xc[0] = '\0';
+	if ((fp = fopen(CMDFILE, "r")) == NULL) {
+		DEBUG(4, "Cannot open %s\n", CMDFILE);
+		return(1);
+	}
+	if (fscanf(fp, "%s", buf) != 1) {
+		DEBUG(4, "Cannot read %s \n", CMDFILE);
+		return(1);
+	}
+	if (strcmp("Any", buf) == SAME) {
+		strcpy(xc, cmd);
 		return(0);
-	if ((fp = fopen("/usr/lib/uucp/L-cmd", "r")) == NULL)
-		return(0);
-	while (fgets(buf, 512, fp) != NULL) {
-		for (i = 0; i < 512; i++)
-			if (buf[i] == '\n') {
-				buf[i] = '\0';
-				break;
-			}
+	}
+	/* don't allow sh command strings `....` */
+	if (strspn(cmd, "`") != 0) {
+		DEBUG(4, "%s: Permission Denied (cmd subst)\n", cmd);
+		return(1);
+	}
+	do {
+		DEBUG(4, " cptr = %s\n", buf);
 		if (strcmp(cmd, buf) == SAME) {
-			fclose(fp);
 			strcpy(xc, cmd);
 			return(0);
 		}
-	}
-	fclose(fp);
+	} while (fscanf(fp, "%s", buf) != EOF);
+	DEBUG(4, "%s: Permission Denied (no match)\n", cmd);
 	return(1);
 }
 
@@ -403,11 +429,34 @@ char *user, *rmt, *cmd, *str;
 	char text[100];
 	char ruser[100];
 
-	sprintf(text, "uuxqt cmd (%s) status (%s)", cmd, str);
+	sprintf(text, "uuxqt cmd (%.50s) status (%s)", cmd, str);
 	if (prefix(rmt, Myname))
 		strcpy(ruser, user);
 	else
 		sprintf(ruser, "%s!%s", rmt, user);
-	mailst(ruser, text);
+	mailst(ruser, text, "");
+	return;
+}
+
+/***
+ *	retosndr - return mail to sender
+ *
+ *	return code - none
+ */
+
+retosndr(user, rmt, file)
+char *user, *rmt, *file;
+{
+	char ruser[100];
+
+	if (strcmp(rmt, Myname) == SAME)
+		strcpy(ruser, user);
+	else
+		sprintf(ruser, "%s!%s", rmt, user);
+
+	if (anyread(file) == 0)
+		mailst(ruser, "Mail failed.  Letter returned to sender.\n", file);
+	else
+		mailst(ruser, "Mail failed.  Letter returned to sender.\n", "");
 	return;
 }

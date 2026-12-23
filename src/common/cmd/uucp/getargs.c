@@ -1,3 +1,6 @@
+static char Sccsid[] = "@[$]getargs.c\t2.1 05/26/84 14:10:54 -Zilog Inc";
+	/*  getargs 3.1  10/26/79  11:26:23  */
+
 #include <stdio.h>
 
 

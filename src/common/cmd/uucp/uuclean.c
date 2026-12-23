@@ -1,10 +1,12 @@
+static char Sccsid[] = "@[$]uuclean.c\t2.1 07/29/83 16:58:04 -Zilog Inc";
+	/*  uuclean 3.5  1/5/80  16:33:14  */
 #include "uucp.h"
-#include "uucpdefs.h"
 #include <signal.h>
 #include <pwd.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/dir.h>
+
 
 /*******
  *
@@ -38,6 +40,7 @@ char *argv[];
 	int mflg=0;
 	extern int onintr();
 
+	strcpy(Progname, "uuclean");
 	nomtime = NOMTIME * 3600L;
 
 	while (argc>1 && argv[1][0] == '-') {
@@ -89,6 +92,8 @@ char *argv[];
 			continue;
 		if ((ptime - stbuf.st_ctime) < nomtime)
 			continue;
+		if (file[0] == CMDPRE)
+			notfyuser(file);
 		DEBUG(4, "unlink file %s\n", file);
 		unlink(file);
 		if (mflg) sdmail(file, stbuf.st_uid);
@@ -136,4 +141,77 @@ char *p;
 	if (Npre < MAXPRE - 2)
 		strcpy(Pre[Npre++], p);
 	return;
+}
+
+/***
+ *	notfyuser(file)	- notfiy requestor of deleted requres
+ *
+ *	return code - none
+ */
+
+notfyuser(file)
+char *file;
+{
+	FILE *fp;
+	int numrq;
+	char frqst[100], lrqst[100];
+	char msg[BUFSIZ];
+	char *args[10];
+
+	if ((fp = fopen(file, "r")) == NULL)
+		return;
+	if (fgets(frqst, 100, fp) == NULL) {
+		fclose(fp);
+		return;
+	}
+	numrq = 1;
+	while (fgets(lrqst, 100, fp))
+		numrq++;
+	fclose(fp);
+	sprintf(msg,
+	  "File %s delete. \nCould not contact remote. \n%d requests deleted.\n", file, numrq);
+	if (numrq == 1) {
+		strcat(msg, "REQUEST: ");
+		strcat(msg, frqst);
+	}
+	else {
+		strcat(msg, "FIRST REQUEST: ");
+		strcat(msg, frqst);
+		strcat(msg, "\nLAST REQUEST: ");
+		strcat(msg, lrqst);
+	}
+	getargs(frqst, args);
+	mailst(args[3], msg, "");
+	return;
+}
+
+
+/***
+ *	sdmail(file, uid)
+ *
+ *	sdmail  -  this routine will determine the owner
+ *	of the file (file), create a message string and
+ *	call "mailst" to send the cleanup message.
+ *	This is only implemented for local system
+ *	mail at this time.
+ */
+
+sdmail(file, uid)
+char *file;
+{
+	static struct passwd *pwd;
+	struct passwd *getpwuid();
+	char mstr[40];
+
+	sprintf(mstr, "uuclean deleted file %s\n", file);
+	if (pwd->pw_uid == uid) {
+		mailst(pwd->pw_name, mstr, "");
+	return(0);
+	}
+
+	setpwent();
+	if ((pwd = getpwuid(uid)) != NULL) {
+		mailst(pwd->pw_name, mstr, "");
+	}
+	return(0);
 }

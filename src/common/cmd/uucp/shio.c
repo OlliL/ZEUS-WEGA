@@ -1,4 +1,8 @@
+static char Sccsid[] = "@[$]shio.c\t2.1 05/26/84 14:22:50 -Zilog Inc";
+	/*  shio 3.4  1/30/80  17:44:43  */
+
 #include "uucp.h"
+#include <signal.h>
 
 
 /*******
@@ -25,16 +29,24 @@ char *cmd, *fi, *fo, *user;
 
 	DEBUG(3, "shio - %s\n", cmd);
 	if ((pid = fork()) == 0) {
+		signal(SIGINT, SIG_IGN);
+		signal(SIGHUP, SIG_IGN);
+		signal(SIGQUIT, SIG_IGN);
+		signal(SIGKILL, SIG_IGN);
 		close(Ifn);
 		close(Ofn);
 		close(0);
+		if (user == NULL
+		|| (gninfo(user, &uid, path) != 0)
+		|| setuid(uid))
+			setuid(getuid());
 		f = open(fi, 0);
-		ASSERT(f == 0, "BAD OPEN fileno %d", f);
+		if (f != 0)
+			exit(f);
 		close(1);
 		f = creat(fo, 0666);
-		ASSERT(f == 1, "BAD OPEN fileno %d", f);
-		if (gninfo(user, &uid, path) == 0)
-			setuid(uid);
+		if (f != 1)
+			exit(f);
 		execl(SHELL, "sh", "-c", cmd, 0);
 		exit(100);
 	}

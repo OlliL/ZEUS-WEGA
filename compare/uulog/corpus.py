@@ -1,7 +1,5 @@
-"""Corpus of uulog (host/recon/corpusrun.py): the original /bin/uulog against the build (src/common/cmd/uucp: uulog.c and its modules of 3BSD,
-uucpname.c, uucp.h of 3BSD with UNAME, the shipped cc), on the cases of compare/uulog/tests.txt (host/recon/casefile.py):
-the files LOG.* gathered, the search by user and
-system, the locks."""
+"""Corpus of uulog (host/recon/corpusrun.py): the original /bin/uulog of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+System III with the changes of ZEUS, the shipped cc), on the cases of compare/uulog/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
 
@@ -13,10 +11,13 @@ NAME = 'uulog'
 ORIG = 'bin/uulog'
 PROG = 'uulog'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uulog'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 ROOT_COPY = ['usr/spool/uucp/remotelines']	# its directory in the layer: the lock and log files of uulog go there, not into the tree
+INSTALLED = True	# the steps through sh -c must find the candidate
+ENV = {'TZ': 'MEZ-1'}	# the original empties TZ and takes the zone of the kernel (-60 in the emulator); the build for WEGA keeps TZ
 TIMEOUT = 60
-ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy
+ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/uucppublic', 'usr/spool/uucppublic/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy
 
 
 def generate(g):

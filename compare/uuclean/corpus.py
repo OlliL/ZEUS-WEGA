@@ -1,7 +1,5 @@
-"""Corpus of uuclean (host/recon/corpusrun.py): the original /usr/lib/uucp/uuclean against the build (src/common/cmd/uucp:
-32V uuclean.c and sdmail.c, the shipped cc), on the cases of compare/uuclean/tests.txt (host/recon/casefile.py): the
-files of the case directory (-d.) whose names begin with a prefix (-p) and whose ctime is older than -n hours are removed;
-the clock of the machine lies after (time 2000000000) or before (time 600000000) the ctime of the files the case makes."""
+"""Corpus of uuclean (host/recon/corpusrun.py): the original /usr/lib/uucp/uuclean of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+System III with the changes of ZEUS, the shipped cc), on the cases of compare/uuclean/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
 
@@ -13,7 +11,8 @@ NAME = 'uuclean'
 ORIG = 'usr/lib/uucp/uuclean'
 PROG = 'uuclean'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uuclean'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 ROOT_WRITES = ['usr/spool/mail/']	# -m
 TIMEOUT = 30
 

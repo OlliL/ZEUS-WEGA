@@ -89,7 +89,7 @@ Examples: (generated) none yet
 
 ### S-FRAME-SIZE  the frame of the original is larger (or smaller)
 Keywords: frame, frame size, dec r15, sub r15, unused local, spare, unused word, frame word, frame bytes, ldm,
-  saved registers, register variable unused, D1, D1S, sfldc, symbol entries, spare words, int unused, int spare, dummy,
+  saved registers, register variable unused, D1, D1S, sfldc, symbol entries, spare words, int unused, int spare, header search, frame list, dummy,
   block local, nested call, segmented member, pointer spare, int u
 Seen: `dec r15,#n` differs; the offsets of the locals are shifted by a constant; the original saves a register it never uses.
 Cause: the original declares a local (or a register variable) that nothing uses; or the compiler gives frame words of its own
@@ -151,7 +151,12 @@ Remedy:
      All right at N = 0 but a few modules (csh): the header is right, look at these modules: spares made for the older compiler (an array one longer:
      take the size of the base source), then one or two forward declarations in front of the first wrong function (N names put in front of each
      function in turn), last an unused local, whose name and place count too. The place of a new variable shows in the data (a word behind the SCCS line).
-Examples (119, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
+  11. vm, a whole module off (uucico pk0.c of ZEUS 3.21, 2026-12-23): write down the list of frame sizes of the original per
+     function, then try sets and orders of the headers it may include against that list (cparse and codgen alone); one header
+     more (`<sgtty.h>`) gave all twelve frames. First make sure of the target list: one wrong entry finds nothing.
+  12. One function with a word more or less although the module is right: a block with its own locals around a part of it
+     (uucp ulockf.c onelock: the message and its length declared in a block around the write).
+Examples (125, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
   printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkin keyword,
   chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse
   clocal, cparse tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, csh process, csh echo, csh setenv,
@@ -164,8 +169,9 @@ Examples (119, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fsee
   scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce,
   scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, sh exfile, shut broadcast, sld table16_entry, sld
   index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str getseq, str listing, str append, str mailcopy,
-  str matchsev, time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower,
-  whois oldname, whois find, whois setfield, whois setstr, whois update
+  str matchsev, time main, ttyconfig main, ttyconfig readdev, uimage putsym, uucico pkopen, uucico onelock, uucp
+  onelock, uulog onelock, uux onelock, uuxqt onelock, whois newuser, whois init, whois lower, whois oldname, whois find,
+  whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,

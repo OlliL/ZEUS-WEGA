@@ -1,485 +1,346 @@
 {
- "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
  "binary": "/bin/uux",
  "functions": {
   "start": {
    "file": "crt0.s",
    "orig": "0x0000",
-   "size_orig": 42,
+   "size_orig": 66,
    "status": "crt0",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "main": {
    "file": "uux.c",
-   "orig": "0x002a",
-   "size_orig": 3002,
+   "orig": "0x0042",
+   "size_orig": 2888,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "by fprintf and fread"
-    }
-   ]
+   "kind": "proven"
   },
   "cleanup": {
-   "file": "uucp (module of cleanup)",
-   "orig": "0x0be4",
-   "size_orig": 46,
+   "file": "uux.c",
+   "orig": "0x0b8a",
+   "size_orig": 112,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a",
-    "0x0f9a",
-    "0x13ce",
-    "0x180a"
-   ]
+   "kind": "proven"
+  },
+  "ufopen": {
+   "file": "uux.c",
+   "orig": "0x0bfa",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven"
   },
   "gwd": {
-   "file": "uucp (module of gwd)",
-   "orig": "0x0c12",
-   "size_orig": 100,
+   "file": "gwd.c",
+   "orig": "0x0c32",
+   "size_orig": 104,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "kind": "proven"
   },
   "anyread": {
-   "file": "uucp (module of anyread)",
-   "orig": "0x0c76",
+   "file": "anyread.c",
+   "orig": "0x0c9a",
    "size_orig": 40,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "kind": "proven"
   },
-  "xcp": {
-   "file": "uucp (module of xcp)",
-   "orig": "0x0c9e",
-   "size_orig": 242,
+  "chkpth": {
+   "file": "chkpth.c",
+   "orig": "0x0cc2",
+   "size_orig": 522,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "kind": "proven"
   },
-  "xmv": {
-   "file": "uucp (module of xmv)",
-   "orig": "0x0d90",
-   "size_orig": 64,
+  "rdpth": {
+   "file": "chkpth.c",
+   "orig": "0x0ecc",
+   "size_orig": 520,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
-  "expfile": {
-   "file": "uucp (module of expfile)",
-   "orig": "0x0dd0",
-   "size_orig": 182,
+  "callback": {
+   "file": "chkpth.c",
+   "orig": "0x10d4",
+   "size_orig": 124,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "kind": "proven"
   },
-  "isdir": {
-   "file": "uucp (module of isdir)",
-   "orig": "0x0e86",
-   "size_orig": 52,
+  "chkperm": {
+   "file": "chkpth.c",
+   "orig": "0x1150",
+   "size_orig": 244,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
-  "mkdirs": {
-   "file": "uucp (module of mkdirs)",
-   "orig": "0x0eba",
-   "size_orig": 152,
+  "getargs": {
+   "file": "getargs.c",
+   "orig": "0x1244",
+   "size_orig": 132,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
-  "gename": {
-   "file": "uucp (module of gename)",
-   "orig": "0x0f52",
-   "size_orig": 72,
+  "getprm": {
+   "file": "getprm.c",
+   "orig": "0x12c8",
+   "size_orig": 338,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "kind": "proven"
   },
-  "getseq": {
-   "file": "uucp (module of getseq)",
-   "orig": "0x0f9a",
-   "size_orig": 304,
+  "split": {
+   "file": "getprm.c",
+   "orig": "0x141a",
+   "size_orig": 190,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0f52"
-   ]
+   "kind": "proven"
   },
-  "guinfo": {
-   "file": "uucp (module of guinfo)",
-   "orig": "0x10ca",
-   "size_orig": 72,
+  "logent": {
+   "file": "logent.c",
+   "orig": "0x14d8",
+   "size_orig": 220,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "kind": "proven"
   },
-  "gninfo": {
-   "file": "uucp (module of gninfo)",
-   "orig": "0x1112",
-   "size_orig": 70,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0dd0"
-   ]
-  },
-  "index": {
-   "file": "uucp (module of index)",
-   "orig": "0x1158",
-   "size_orig": 36,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1976",
-    "0x1cc2",
-    "0x1dc2",
-    "0x1ed2"
-   ]
-  },
-  "lastpart": {
-   "file": "uucp (module of lastpart)",
-   "orig": "0x117c",
-   "size_orig": 54,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a",
-    "0x0c9e",
-    "0x180a"
-   ]
-  },
-  "prefix": {
-   "file": "uucp (module of prefix)",
-   "orig": "0x11b2",
-   "size_orig": 54,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x180a"
-   ]
-  },
-  "shio": {
-   "file": "uucp (module of shio)",
-   "orig": "0x11e8",
-   "size_orig": 330,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "ulockf": {
-   "file": "uucp (module of ulockf)",
-   "orig": "0x1332",
+  "mlogent": {
+   "file": "logent.c",
+   "orig": "0x15b4",
    "size_orig": 156,
    "status": "exact",
    "kind": "proven",
-   "callers": [
-    "0x0f9a"
-   ]
+   "note": "TZ is emptied (`*getenv(\"TZ\") = '\\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625). #ifdef ZEUS: the libc of WEGA would take EST."
   },
-  "stlock": {
-   "file": "uucp (module of stlock)",
-   "orig": "0x13ce",
-   "size_orig": 206,
+  "logcls": {
+   "file": "logent.c",
+   "orig": "0x1650",
+   "size_orig": 28,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1332"
-   ]
+   "kind": "proven"
   },
-  "rmlock": {
-   "file": "uucp (module of rmlock)",
-   "orig": "0x149c",
-   "size_orig": 110,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0be4",
-    "0x0f9a"
-   ]
-  },
-  "isalock": {
-   "file": "uucp (module of isalock)",
-   "orig": "0x150a",
-   "size_orig": 46,
-   "status": "exact",
-   "kind": "proven",
-   "callers": []
-  },
-  "unlock": {
-   "file": "uucp (module of unlock)",
-   "orig": "0x1538",
-   "size_orig": 30,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
-  "onelock": {
-   "file": "uucp (module of onelock)",
-   "orig": "0x1556",
-   "size_orig": 98,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1332"
-   ]
-  },
-  "delock": {
-   "file": "uucp (module of delock)",
-   "orig": "0x15b8",
-   "size_orig": 38,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
-  "mlock": {
-   "file": "uucp (module of mlock)",
-   "orig": "0x15de",
-   "size_orig": 58,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
-  "ultouch": {
-   "file": "uucp (module of ultouch)",
-   "orig": "0x1618",
-   "size_orig": 72,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
-  "xuucico": {
-   "file": "uucp (module of xuucico)",
-   "orig": "0x1660",
+  "syslog": {
+   "file": "logent.c",
+   "orig": "0x166c",
    "size_orig": 158,
    "status": "exact",
    "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
-  },
-  "xuuxqt": {
-   "file": "uucp (module of xuuxqt)",
-   "orig": "0x16fe",
-   "size_orig": 112,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
-  },
-  "xuucp": {
-   "file": "uucp (module of xuucp)",
-   "orig": "0x176e",
-   "size_orig": 156,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
-  "chkpth": {
-   "file": "uucp (module of chkpth)",
-   "orig": "0x180a",
-   "size_orig": 364,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
-  },
-  "rdpth": {
-   "file": "uucp (module of rdpth)",
-   "orig": "0x1976",
-   "size_orig": 394,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x180a"
-   ]
-  },
-  "callback": {
-   "file": "uucp (module of callback)",
-   "orig": "0x1b00",
-   "size_orig": 138,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
-  "chkperm": {
-   "file": "uucp (module of chkperm)",
-   "orig": "0x1b8a",
-   "size_orig": 180,
-   "status": "exact",
-   "kind": "candidate",
-   "callers": []
-  },
-  "getargs": {
-   "file": "uucp (module of getargs)",
-   "orig": "0x1c3e",
-   "size_orig": 132,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x1976"
-   ]
-  },
-  "getprm": {
-   "file": "uucp (module of getprm)",
-   "orig": "0x1cc2",
-   "size_orig": 256,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
-  },
-  "split": {
-   "file": "uucp (module of split)",
-   "orig": "0x1dc2",
-   "size_orig": 190,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "note": "TZ is emptied as in mlogent (issue #625)."
   },
   "uucpname": {
-   "file": "uucp (module of uucpname)",
-   "orig": "0x1e80",
+   "file": "uucpname.c",
+   "orig": "0x170a",
    "size_orig": 82,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "kind": "proven"
   },
   "versys": {
-   "file": "uucp (module of versys)",
-   "orig": "0x1ed2",
-   "size_orig": 182,
+   "file": "versys.c",
+   "orig": "0x175c",
+   "size_orig": 218,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "assert": {
+   "file": "assert.c",
+   "orig": "0x1836",
+   "size_orig": 200,
    "status": "exact",
    "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
+   "note": "TZ is emptied as in mlogent (issue #625)."
+  },
+  "xcp": {
+   "file": "cpmv.c",
+   "orig": "0x18fe",
+   "size_orig": 230,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xmv": {
+   "file": "cpmv.c",
+   "orig": "0x19e4",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "expfile": {
+   "file": "expfile.c",
+   "orig": "0x1a24",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "isdir": {
+   "file": "expfile.c",
+   "orig": "0x1af6",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "mkdirs": {
+   "file": "expfile.c",
+   "orig": "0x1b2a",
+   "size_orig": 168,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "ckexpf": {
+   "file": "expfile.c",
+   "orig": "0x1bd2",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "gename": {
+   "file": "gename.c",
+   "orig": "0x1bfc",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getseq": {
+   "file": "gename.c",
+   "orig": "0x1c44",
+   "size_orig": 280,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "guinfo": {
+   "file": "getpwinfo.c",
+   "orig": "0x1d5c",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "gninfo": {
+   "file": "getpwinfo.c",
+   "orig": "0x1da4",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "lastpart": {
+   "file": "lastpart.c",
+   "orig": "0x1dea",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prefix": {
+   "file": "prefix.c",
+   "orig": "0x1e20",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "shio": {
+   "file": "shio.c",
+   "orig": "0x1e58",
+   "size_orig": 318,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "ulockf": {
+   "file": "ulockf.c",
+   "orig": "0x1f96",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "stlock": {
+   "file": "ulockf.c",
+   "orig": "0x2032",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "rmlock": {
+   "file": "ulockf.c",
+   "orig": "0x20de",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "isalock": {
+   "file": "ulockf.c",
+   "orig": "0x2148",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "unlock": {
+   "file": "ulockf.c",
+   "orig": "0x2176",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "onelock": {
+   "file": "ulockf.c",
+   "orig": "0x2194",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The write of the pid stands in a block with locals of its own (the frame).",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
+  },
+  "lock": {
+   "file": "ulockf.c",
+   "orig": "0x2208",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "delock": {
+   "file": "ulockf.c",
+   "orig": "0x227a",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "mlock": {
+   "file": "ulockf.c",
+   "orig": "0x22a0",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "ultouch": {
+   "file": "ulockf.c",
+   "orig": "0x22da",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xuucico": {
+   "file": "xqt.c",
+   "orig": "0x2322",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xuuxqt": {
+   "file": "xqt.c",
+   "orig": "0x23c0",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xuucp": {
+   "file": "xqt.c",
+   "orig": "0x2430",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "uidset": {
+   "file": "uidset.c",
+   "orig": "0x24cc",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "note": "New in ZEUS (not in System III): run by the super-user the program becomes the owner of its file."
   }
  },
- "note": "3BSD uux with WEGA changes (see src/common/cmd/uucp/Makefile). The corpus covers only what does not run uucico.",
- "coverage": {
-  "measured": "2026-12-21",
-  "reached": 1737,
-  "of": 2364,
-  "functions": {
-   "main": {
-    "reached": "746/824"
-   },
-   "cleanup": {
-    "reached": "12/14"
-   },
-   "gwd": {
-    "reached": "28/32"
-   },
-   "xcp": {
-    "reached": "54/70"
-   },
-   "xmv": {
-    "reached": "0/22"
-   },
-   "expfile": {
-    "reached": "25/55"
-   },
-   "isdir": {
-    "reached": "0/17"
-   },
-   "mkdirs": {
-    "reached": "0/46"
-   },
-   "getseq": {
-    "reached": "72/84"
-   },
-   "gninfo": {
-    "reached": "0/23"
-   },
-   "prefix": {
-    "reached": "18/20"
-   },
-   "shio": {
-    "reached": "0/90"
-   },
-   "stlock": {
-    "reached": "38/59"
-   },
-   "isalock": {
-    "reached": "0/15"
-   },
-   "unlock": {
-    "reached": "0/12"
-   },
-   "delock": {
-    "reached": "0/11"
-   },
-   "mlock": {
-    "reached": "0/17"
-   },
-   "ultouch": {
-    "reached": "0/23"
-   },
-   "xuucico": {
-    "reached": "49/51"
-   },
-   "xuuxqt": {
-    "reached": "35/37"
-   },
-   "xuucp": {
-    "reached": "0/49"
-   },
-   "chkpth": {
-    "reached": "88/113"
-   },
-   "rdpth": {
-    "reached": "102/118"
-   },
-   "callback": {
-    "reached": "0/43"
-   },
-   "chkperm": {
-    "reached": "0/49"
-   }
-  },
-  "reason": "The functions of the shared uucp modules it never calls; failures of fopen, calloc, popen (B1g: 89 % without them)."
- }
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
 }

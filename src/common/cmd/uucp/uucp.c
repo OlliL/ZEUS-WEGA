@@ -1,8 +1,10 @@
-	/*  uucp 2.7  5/24/79  19:40:13  */
+static char Sccsid[] = "@[$]uucp.c\t2.2 05/26/84 15:24:53 -Zilog Inc";
+	/*  uucp 3.12  1/11/80  13:43:08  */
 #include "uucp.h"
-#include "uucpdefs.h"
 #include <sys/types.h>
 #include <sys/stat.h>
+#include "uust.h"
+
 
 /*
  *	uucp
@@ -12,7 +14,8 @@ int Uid;
 char *Ropt = " ";
 char Path[100], Optns[10], Ename[8];
 char Grade = 'n';
-int Copy = 1;
+int Copy = 0;
+char Nuser[9];
 
 #define MAXCOUNT 20	/* maximun number of commands per C. file */
 
@@ -22,19 +25,27 @@ char *argv[];
 	int ret;
 	char *sysfile1, *sysfile2, *cp;
 	char file1[MAXFULLNAME], file2[MAXFULLNAME];
-	extern char *uucpindex();
+	char *index();
 
+	strcpy(Progname, argv[0]);
 	uucpname(Myname);
+	umask(WFMASK);
 	Optns[0] = '-';
-	Ename[0] = Optns[1] = '\0';
+	Optns[1] = 'd';
+	Optns[2] = 'c';
+	Ename[0] = Nuser[0] = Optns[3] = '\0';
 	while(argc>1 && argv[1][0] == '-'){
 		switch(argv[1][1]){
+		case 'C':
+			Copy = 1;
+			Optns[2] = 'C';
+			break;
 		case 'c':
-			Copy = 0;
-			strcat(Optns, "c");
 			break;
 		case 'd':
-			strcat(Optns, "d");
+			break;
+		case 'f':
+			Optns[1] = 'f';
 			break;
 		case 'e':
 			sprintf(Ename, "%.7s", &argv[1][2]);
@@ -44,8 +55,12 @@ char *argv[];
 		case 'm':
 			strcat(Optns, "m");
 			break;
+		case 'n':
+			sprintf(Nuser, "%.8s", &argv[1][2]);
+			break;
 		case 'r':
 			Ropt = argv[1];
+			Startjob = 0;
 			break;
 		case 's':
 			Spool = &argv[1][2]; break;
@@ -60,16 +75,12 @@ char *argv[];
 		--argc;  argv++;
 	}
 	DEBUG(4, "\n\n** %s **\n", "START");
-	ret = gwd(Wrkdir);
-	if (ret != 0) {
-		fprintf(stderr, "can't get working directory; will try to continue\n");
-		strcpy(Wrkdir, "/UNKNOWN");
-	}
+	gwd(Wrkdir);
 	chdir(Spool);
 
 	Uid = getuid();
 	ret = guinfo(Uid, User, Path);
-	ASSERT(ret == 0, "CAN NOT FIND UID %d\n", Uid);
+	ASSERT(ret == 0, "CAN NOT FIND UID", "", Uid);
 	DEBUG(4, "UID %d, ", Uid);
 	DEBUG(4, "User %s,", User);
 	DEBUG(4, "Ename (%s) ", Ename);
@@ -78,17 +89,19 @@ char *argv[];
 		fprintf(stderr, "usage uucp from ... to\n");
 		cleanup(0);
 	}
+	if (getuid() == 0)
+		uidset("/bin/uucp");
 
 
 	/*  set up "to" system and file names  */
-	if ((cp = uucpindex(argv[argc - 1], '!')) != NULL) {
+	if ((cp = index(argv[argc - 1], '!')) != NULL) {
 		sysfile2 = argv[argc - 1];
 		*cp = '\0';
 		if (*sysfile2 == '\0')
 			sysfile2 = Myname;
 		else
 			sprintf(Rmtname, "%.7s", sysfile2);
-		if (Ename[0] == '\0' && versys(sysfile2) != 0) {
+		if (versys(sysfile2) != 0) {
 			fprintf(stderr, "bad system name: %s\n", sysfile2);
 			cleanup(0);
 		}
@@ -104,7 +117,7 @@ char *argv[];
 
 	/*  do each from argument  */
 	while (argc > 2) {
-		if ((cp = uucpindex(argv[1], '!')) != NULL) {
+		if ((cp = index(argv[1], '!')) != NULL) {
 			sysfile1 = argv[1];
 			*cp = '\0';
 			if (strlen(sysfile1) > 7)
@@ -113,7 +126,7 @@ char *argv[];
 				sysfile1 = Myname;
 			else
 				sprintf(Rmtname, "%.7s", sysfile1);
-			if (Ename[0] == '\0' && versys(sysfile1) != 0) {
+			if (versys(sysfile1) != 0) {
 				fprintf(stderr, "bad system name: %s\n", sysfile1);
 				cleanup(0);
 			}
@@ -130,7 +143,7 @@ char *argv[];
 	}
 
 	clscfile();
-	if (*Ropt != '-')
+	if (*Ropt != '-' && Startjob)
 		xuucico("");
 	cleanup(0);
 }
@@ -139,7 +152,9 @@ cleanup(code)
 int code;
 {
 	logcls();
-	rmlock(NULL);
+	rmlock(CNULL);
+	if (code)
+		fprintf(stderr, "uucp failed. code %d\n", code);
 	exit(code);
 }
 
@@ -158,11 +173,12 @@ char *s1, *f1, *s2, *f2;
 	struct stat stbuf, stbuf1;
 	char dfile[NAMESIZE];
 	char file1[MAXFULLNAME], file2[MAXFULLNAME];
-	FILE *cfp;
-	extern char *index();
-	extern FILE *gtcfile();
+	FILE *cfp, *gtcfile();
+	char *index();
+	char opts[100];
 
 	type = 0;
+	opts[0] = '\0';
 	strcpy(file1, f1);
 	strcpy(file2, f2);
 	if (strcmp(s1, Myname) != SAME)
@@ -170,17 +186,19 @@ char *s1, *f1, *s2, *f2;
 	if (strcmp(s2, Myname) != SAME)
 		type += 2;
 	if (type & 01)
-		if ((uucpindex(file1, '*') != NULL
-		  || uucpindex(file1, '?') != NULL
-		  || uucpindex(file1, '[') != NULL))
+		if ((index(file1, '*') != NULL
+		  || index(file1, '?') != NULL
+		  || index(file1, '[') != NULL))
 			type = 4;
 
 	switch (type) {
 	case 0:
 		/* all work here */
 		DEBUG(4, "all work here %d\n", type);
-		expfile(file1);
-		expfile(file2);
+		if (ckexpf(file1))
+			 return(FAIL);
+		if (ckexpf(file2))
+			 return(FAIL);
 		if (stat(file1, &stbuf) != 0) {
 			fprintf(stderr, "can't get file status %s \n copy failed\n",
 			  file1);
@@ -194,6 +212,7 @@ char *s1, *f1, *s2, *f2;
 			return(0);
 		}
 		if (chkpth(User, "", file1) != 0
+		  || chkperm(file2, index(Optns, 'd'))
 		  || chkpth(User, "", file2) != 0) {
 			fprintf(stderr, "permission denied\n");
 			cleanup(1);
@@ -215,15 +234,17 @@ char *s1, *f1, *s2, *f2;
 		/* receive file */
 		DEBUG(4, "receive file - %d\n", type);
 		if (file1[0] != '~')
-			expfile(file1);
-		expfile(file2);
+			if (ckexpf(file1))
+				 return(FAIL);
+		if (ckexpf(file2))
+			 return(FAIL);
 		if (chkpth(User, "", file2) != 0) {
 			fprintf(stderr, "permission denied\n");
 			return(FAIL);
 		}
 		if (Ename[0] != '\0') {
 			/* execute uux - remote uucp */
-			xuux(Ename, s1, file1, s2, file2);
+			xuux(Ename, s1, file1, s2, file2, opts);
 			return(0);
 		}
 
@@ -232,9 +253,11 @@ char *s1, *f1, *s2, *f2;
 		break;
 	case 2:
 		/* send file */
-		expfile(file1);
+		if (ckexpf(file1))
+			 return(FAIL);
 		if (file2[0] != '~')
-			expfile(file2);
+			if (ckexpf(file2))
+				 return(FAIL);
 		DEBUG(4, "send file - %d\n", type);
 
 		if (chkpth(User, "", file1) != 0) {
@@ -255,9 +278,13 @@ char *s1, *f1, *s2, *f2;
 			  file1, stbuf.st_mode);
 			return(FAIL);
 		}
+		if ((Nuser[0] != '\0') && (index(Optns, 'n') == NULL))
+			strcat(Optns, "n");
 		if (Ename[0] != '\0') {
 			/* execute uux - remote uucp */
-			xuux(Ename, s1, file1, s2, file2);
+			if (Nuser[0] != '\0')
+				sprintf(opts, "-n%s", Nuser);
+			xuux(Ename, s1, file1, s2, file2, opts);
 			return(0);
 		}
 		if (Copy) {
@@ -266,7 +293,6 @@ char *s1, *f1, *s2, *f2;
 				fprintf(stderr, "can't copy %s\n", file1);
 				return(FAIL);
 			}
-			chmod(dfile, 0666);
 		}
 		else {
 			/* make a dummy D. name */
@@ -274,15 +300,16 @@ char *s1, *f1, *s2, *f2;
 			strcpy(dfile, "D.0");
 		}
 		cfp = gtcfile(s2);
-		fprintf(cfp, "S %s %s %s %s %s %o\n", file1, file2,
-			User, Optns, dfile, stbuf.st_mode & 0777);
+		fprintf(cfp, "S  %s %s %s %s %s %o %s\n", file1, file2,
+			User, Optns, dfile, stbuf.st_mode & 0777, Nuser);
 		break;
 	case 3:
 	case 4:
 		/*  send uucp command for execution on s1  */
 		DEBUG(4, "send uucp command - %d\n", type);
 		if (strcmp(s2,  Myname) == SAME) {
-			expfile(file2);
+			if (ckexpf(file2))
+				 return(FAIL);
 			if (chkpth(User, "", file2) != 0) {
 				fprintf(stderr, "permission denied\n");
 				return(FAIL);
@@ -290,7 +317,7 @@ char *s1, *f1, *s2, *f2;
 		}
 		if (Ename[0] != '\0') {
 			/* execute uux - remote uucp */
-			xuux(Ename, s1, file1, s2, file2);
+			xuux(Ename, s1, file1, s2, file2, opts);
 			return(0);
 		}
 		cfp = gtcfile(s1);
@@ -301,13 +328,13 @@ char *s1, *f1, *s2, *f2;
 }
 
 /***
- *	xuux(ename, s1, s2, f1, f2)	execute uux for remote uucp
+ *	xuux(ename, s1, s2, f1, f2, opts)	execute uux for remote uucp
  *
  *	return code - none
  */
 
-xuux(ename, s1, f1, s2, f2)
-char *ename, *s1, *s2, *f1, *f2;
+xuux(ename, s1, f1, s2, f2, opts)
+char *ename, *s1, *s2, *f1, *f2, *opts;
 {
 	char cmd[200];
 
@@ -317,8 +344,8 @@ char *ename, *s1, *s2, *f1, *f2;
 	DEBUG(4, "f1(%s) ", f1);
 	DEBUG(4, "s2(%s) ", s2);
 	DEBUG(4, "f2(%s)\n", f2);
-	sprintf(cmd, "uux %s  %s!uucp %s!%s \\(%s!%s\\)",
-	  Ropt, ename, s1, f1, s2, f2);
+	sprintf(cmd, "uux %s %s!uucp %s %s!%s \\(%s!%s\\)",
+	 Ropt, ename, opts,  s1, f1, s2, f2);
 	DEBUG(4, "cmd (%s)\n", cmd);
 	system(cmd);
 	return;
@@ -349,8 +376,8 @@ char *sys;
 		}
 		gename(CMDPRE, sys, Grade, Cfile);
 		Cfp = fopen(Cfile, "w");
-		ASSERT(Cfp != NULL, "CAN'T OPEN %s", Cfile);
-		chmod(0200, Cfile);
+		ASSERT(Cfp != NULL, "CAN'T OPEN", Cfile, 0);
+		chmod(Cfile, 0200);
 		strcpy(presys, sys);
 	}
 	return(Cfp);
@@ -367,8 +394,9 @@ clscfile()
 	if (Cfp == NULL)
 		return;
 	fclose(Cfp);
-	chmod(0666, Cfile);
+	chmod(Cfile, ~WFMASK & 0777);
 	logent(Cfile, "QUE'D");
+	US_CRS(Cfile);
 	Cfp = NULL;
 	return;
 }

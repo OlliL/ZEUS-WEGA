@@ -1,6 +1,9 @@
+static char Sccsid[] = "@[$]cpmv.c\t2.1 05/26/84 14:19:47 -Zilog Inc";
+	/*  cpmv 3.1  10/26/79  11:24:21  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <sys/stat.h>
+
 
 /***
  *	xcp(f1, f2)	copy f1 to f2
@@ -38,7 +41,6 @@ char *f1, *f2;
 		fwrite(buf, sizeof (char), len, fp2);
 	fclose(fp1);
 	fclose(fp2);
-	chmod(f2, 0666);
 	return(0);
 }
 

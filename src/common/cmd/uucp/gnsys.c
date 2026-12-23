@@ -1,3 +1,6 @@
+static char Sccsid[] = "@[$]gnsys.c\t2.1 05/31/84 16:43:43 -Zilog Inc";
+	/*  gnsys 3.2  1/5/80  13:51:51  */
+
 #include "uucp.h"
 
 
@@ -37,7 +40,7 @@ char *sname, *dir, pre;
 		/* get list of systems with work */
 		int i;
 		fp = fopen(dir, "r");
-		ASSERT(fp != NULL, "BAD DIRECTRY %s\n", dir);
+		ASSERT(fp != NULL, "BAD DIRECTRY", dir, 0);
 		for (i = 0; i < LSIZE; i++)
 			list[i] = NULL;
 		while (gnamef(fp, filename) != 0) {

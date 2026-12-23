@@ -1,9 +1,14 @@
+static char Sccsid[] = "@[$]pk0.c\t2.1 05/31/84 16:39:33 -Zilog Inc";
+	/*  pk0 3.1  10/26/79  11:35:15  */
 #define USER	1
 #include <stdio.h>
-#include <sys/pk.p>
+#include "pk.p"
 #include <sys/param.h>
 #include "pk.h"
 #include <sys/buf.h>
+#include "uucp.h"
+#include <sgtty.h>
+
 
 /*
  * packet driver
@@ -15,18 +20,14 @@ char mask[8]	={ 1,2,4,010,020,040,0100,0200 };
 struct pack *pklines[NPLINES];
 
 
-
 /*
  * receive control messages
  */
-int Pkrr = 0;
-
 pkcntl(c, pk)
 register struct pack *pk;
 {
 register cntl, val;
 
-	PKDEBUG(7, "pkcntl %s \n", "");
 	val = c & MOD8;
 	cntl = (c>>3) & MOD8;
 
@@ -84,15 +85,8 @@ register cntl, val;
 	case RR:
 		pk->p_rpr = val;
 		if (pksack(pk)==0) {
-			if (Pkrr) {
-				pk->p_state |= RXMIT;
-				pk->p_msg |= M_RR;
-			} else {
-				Pkrr++;
-				break;
-			}
+			WAKEUP(&pk->p_ps);
 		}
-		Pkrr = 0;
 		break;
 	case SRJ:
 		fprintf(stderr, "srj not implemented\n");
@@ -112,8 +106,6 @@ out:
 
 
 
-int Pkidle = 0;
-
 pkaccept(pk)
 register struct pack *pk;
 {
@@ -122,7 +114,7 @@ char m, cntl, *p, imask, **bp;
 int bad,accept,skip,s,t,h,cc;
 unsigned short sum;
 
-	PKDEBUG(7,"pkaccept:\n%s","");
+
 	bad = accept = skip = 0;
 	/*
 	 * wait for input
@@ -202,7 +194,6 @@ free:
 				goto dup;
 			}
 		} else {
-			PKDEBUG(7,"CHECKSUM ERROR %s \n","");
 			bad++;
 			goto free;
 		}
@@ -243,9 +234,6 @@ free:
 		}
 	}
 
-	PKDEBUG(7,"bad - %o \n",bad);
-	PKDEBUG(7,"skip - %o \n",skip);
-	PKDEBUG(7,"accept - %o \n",accept);
 	if (bad) {
 		pk->p_msg |= M_RJ;
 	}
@@ -255,13 +243,6 @@ free:
 	}
 
 	pk->p_rcount = accept;
-	if (accept)
-		Pkidle = 0;
-	else if (Pkidle) {
-		Pkidle = 0;
-		pkoutput(pk);
-	} else
-		Pkidle++;
 	return(accept);
 }
 
@@ -277,7 +258,6 @@ char *cp, **bp;
 	pk = PADDR;
 	xfr = 0;
 	count = 0;
-	PKDEBUG(7, "pkread%s\n", "");
 	while (pkaccept(pk)==0);
 
 
@@ -341,10 +321,6 @@ int cc, s, fc, count;
 int pktimeout();
 
 	pk = PADDR;
-	PKDEBUG(7, "pkwrite:\n p_state-%o\n ", pk->p_state);
-	PKDEBUG(7, "p_xcount - %o \n", pk->p_xcount);
-	PKDEBUG(7, "p_msg-%o\n  ", pk->p_msg);
-	PKDEBUG(7, "p_rmsg - %o \n", pk->p_rmsg);
 	if (pk->p_state&DOWN || !pk->p_state&LIVE) {
 		SETERROR;
 		return(-1);
@@ -354,14 +330,12 @@ int pktimeout();
 	do {
 		LOCK;
 		while (pk->p_xcount>=pk->p_swindow)  {
-			PKDEBUG(7, "xcount > swindow %s \n", "");
 			pkoutput(pk);
 			PKGETPKT(pk);
 			SLEEP(&pk->p_ps,PKOPRI);
 		}
 		x = next[pk->p_pscopy];
 		while (pk->p_os[x]!=B_NULL)  {
-			PKDEBUG(7, "p_os[x]!=B_NULL - %o \n", pk->p_os[x]);
 			PKGETPKT(pk);
 			SLEEP(&pk->p_ps,PKOPRI);
 		}
@@ -426,8 +400,6 @@ int i;
 SDEF;
 int flag;
 
-	PKDEBUG(7, "pkoutput:\n pk->p_msg-%o\n", pk->p_msg);
-	PKDEBUG(7, "pk->p_state-%o\n", pk->p_state);
 	flag = 0;
 	ISYSTEM;
 	LOCK;
@@ -549,7 +521,6 @@ char *p;
 
 	pk = PADDR;
 	pk->p_state |= DRAINO;
-	PKDEBUG(7, "pkclose %s \n", "");
 
 
 	/*
@@ -587,7 +558,6 @@ char *p;
 			pklines[i] = NULL;
 		}
 	TURNOFF;
-	pkactive--;
 
 
 	/*

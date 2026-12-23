@@ -1,8 +1,5 @@
-"""Corpus of uucico (host/recon/corpusrun.py): the original /usr/lib/uucp/uucico against the build (src/common/cmd/uucp: 3BSD
-cico.c and the uucp modules with the changes of WEGA, shipped cc, /lib/libc.a), at its place in the tree (INSTALLED), on
-the cases of compare/uucico/tests.txt (host/recon/casefile.py). The cases: the flags, the
-status check of a system, calls over a line (machine: line) to the uucico of a second WEGA, in both directions (the program under
-test calls, or is called and stays on the line two seconds longer, so that the other side ends by itself), logins and packets made by hand."""
+"""Corpus of uucico (host/recon/corpusrun.py): the original /usr/lib/uucp/uucico of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+System III with the changes of ZEUS, the shipped cc), on the cases of compare/uucico/tests.txt (host/recon/casefile.py)."""
 import os
 import sys
 
@@ -14,8 +11,10 @@ NAME = 'uucico'
 ORIG = 'usr/lib/uucp/uucico'
 PROG = 'uucico'
 CANDIDATES = {'wega': 'src/common/cmd/uucp/uucico'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 INSTALLED = True
+ENV = {'TZ': 'MEZ-1'}	# the original empties TZ and takes the zone of the kernel (-60 in the emulator); the build for WEGA keeps TZ
 TIMEOUT = 120
 ROOT_WRITES = ['usr/spool/', 'usr/lib/uucp/', 'usr/work/', 'usr/hans/', 'etc/', 'tmp/']
 

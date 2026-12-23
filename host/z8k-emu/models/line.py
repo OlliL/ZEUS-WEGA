@@ -131,6 +131,7 @@ def parts(lines):
 
 
 def main():
+    os.umask(0o022)	# not the umask of the guest program that opened the line (uucico of ZEUS 3.21 sets 0133): the peer is a machine of its own
     script = sys.argv[1]
     work = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.environ.get('Z8K_MACHINE', 'line'))
     logf = script + '.log'

@@ -1,5 +1,5 @@
 # The cases of the corpus of uusetty (compare/uusetty/corpus.py); the format: host/recon/casefile.py. src =
-# src/common/cmd/uucp/setty.c. /etc/utmp: records of 20 bytes (line[8], name[8], time); the tree has no /etc/utmp.
+# src/wega/cmd/uucp/setty.c. /etc/utmp: records of 20 bytes (line[8], name[8], time); the tree has no /etc/utmp.
 
 == no-utmp
 # src: /etc/utmp cannot be opened: exit(0), nothing changed

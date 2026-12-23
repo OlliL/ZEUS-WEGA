@@ -1,5 +1,8 @@
+static char Sccsid[] = "@[$]systat.c\t2.1 05/31/84 16:45:39 -Zilog Inc";
+	/*  systat 3.4  1/5/80  13:52:27  */
 #include "uucp.h"
 #include <sys/types.h>
+
 
 #define STATNAME(f, n) sprintf(f, "%s/%s.%.7s", Spool, "STST", n)
 #define S_SIZE 100
@@ -41,9 +44,9 @@ int type;
 		count++;
 
 	fp = fopen(filename, "w");
-	ASSERT(fp != NULL, "SYSTAT OPEN FAIL %s", "");
+	ASSERT(fp != NULL, "SYSTAT OPEN FAIL", "", 0);
 	chmod(filename, 0666);
-	fprintf(fp, "%d %d %D %s %s\n", type, count, prestime, text, name);
+	fprintf(fp, "%d %d %ld %ld %s %s\n", type, count, prestime, Retrytime, text, name);
 	fclose(fp);
 	return;
 }
@@ -77,8 +80,10 @@ char *name;
 	char filename[MAXFULLNAME], line[S_SIZE];
 	FILE *fp;
 	time_t lasttime, prestime;
+	long retrytime;
 	int count, type;
 
+	DEBUG(4, "CALLOK -- %s\n", name);
 	STATNAME(filename, name);
 	fp = fopen(filename, "r");
 	if (fp == NULL)
@@ -93,23 +98,14 @@ char *name;
 
 	fclose(fp);
 	time(&prestime);
-	sscanf(line, "%d%d%D", &type, &count, &lasttime);
+	sscanf(line, "%d%d%ld%ld", &type, &count, &lasttime, &retrytime);
 
 	switch(type) {
 	case SS_BADSEQ:
 	case SS_CALLBACK:
-		return(SS_OK);
 	case SS_NODEVICE:
+	case SS_INPROGRESS:	/*let LCK take care of it */
 		return(SS_OK);
-
-	case SS_INPROGRESS:
-		if (prestime - lasttime < INPROGTIME) {
-			DEBUG(4, "CALL IN PROGRESS %s\n", "");
-			return(type);
-		}
-		else
-			return(SS_OK);
-
 
 	case SS_FAIL:
 		if (count > MAXRECALLS) {
@@ -118,9 +114,9 @@ char *name;
 			return(type);
 		}
 
-		if (prestime - lasttime < RETRYTIME) {
+		if (prestime - lasttime < retrytime) {
 			logent("RETRY TIME NOT REACHED", "NO CALL");
-			DEBUG(4, "RETRY TIME (%d) NOT REACHED\n", RETRYTIME);
+			DEBUG(4, "RETRY TIME (%d) NOT REACHED\n", (long)  RETRYTIME);
 			return(type);
 		}
 

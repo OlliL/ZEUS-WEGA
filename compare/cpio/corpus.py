@@ -11,6 +11,7 @@ import casefile  # noqa: E402
 NAME = 'cpio'
 ORIG = 'usr/bin/cpio'
 PROG = 'cpio'
+INSTALLED = True	# the steps through sh -c must find the candidate
 CANDIDATES = {'wega': 'src/common/cmd/cpio'}
 SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
 VERSION = '3.21'

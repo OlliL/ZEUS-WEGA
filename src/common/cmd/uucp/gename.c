@@ -1,3 +1,6 @@
+static char Sccsid[] = "@[$]gename.c\t2.1 05/26/84 14:21:04 -Zilog Inc";
+	/*  gename 3.3  1/5/80  13:51:41  */
+
 #include "uucp.h"
 
 
@@ -43,13 +46,13 @@ char *snum;
 		sleep(5);
 	}
 
-	ASSERT(n < SLOCKTRIES, "CAN NOT GET %s", SEQLOCK);
+	ASSERT(n < SLOCKTRIES, "CAN NOT GET", SEQLOCK, 0);
 
 	if ((fp = fopen(SEQFILE, "r")) != NULL) {
 		/* read sequence number file */
 		fscanf(fp, "%4d", &n);
 		fp = freopen(SEQFILE, "w", fp);
-		ASSERT(fp != NULL, "CAN NOT OPEN %s", SEQFILE);
+		ASSERT(fp != NULL, "CAN NOT OPEN", SEQFILE, 0);
 		chmod(SEQFILE, 0666);
 	}
 	else {
@@ -61,7 +64,8 @@ char *snum;
 		n = 0;
 	}
 
-	sprintf(snum, "%04d", ++n);
+	n = (n + 1) % 10000;
+	sprintf(snum, "%04d", n);
 	fprintf(fp, "%s", snum);
 	fclose(fp);
 	rmlock(SEQLOCK);

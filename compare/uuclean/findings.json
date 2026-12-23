@@ -1,120 +1,95 @@
 {
- "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv1",
  "binary": "/usr/lib/uucp/uuclean",
  "functions": {
-  "f0000": {
-   "file": "",
+  "start": {
+   "file": "crt0.s",
    "orig": "0x0000",
-   "size_orig": 42,
+   "size_orig": 66,
    "status": "crt0",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
   "main": {
-   "file": "",
-   "orig": "0x002a",
-   "size_orig": 474,
+   "file": "uuclean.c",
+   "orig": "0x0042",
+   "size_orig": 496,
    "status": "exact",
    "kind": "proven",
-   "callers": [
-    "0x0000"
-   ],
-   "note": "32V uuclean.c (the same in 3BSD, 4BSD, V7M) with sdmail.c of 32V and the uucp modules of the tree (gnamef, prefix, getpwinfo); the shipped cc and /lib/libc.a."
+   "note": "-p tests a pointer (issue #31)."
   },
   "chkpre": {
-   "file": "",
-   "orig": "0x0204",
+   "file": "uuclean.c",
+   "orig": "0x0232",
    "size_orig": 60,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "kind": "proven"
   },
   "stpre": {
-   "file": "",
-   "orig": "0x0240",
+   "file": "uuclean.c",
+   "orig": "0x026e",
    "size_orig": 44,
    "status": "exact",
-   "kind": "proven",
-   "callers": []
+   "kind": "proven"
   },
-  "gnamef": {
-   "file": "",
-   "orig": "0x026c",
-   "size_orig": 102,
+  "notfyuser": {
+   "file": "uuclean.c",
+   "orig": "0x029a",
+   "size_orig": 222,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
-  },
-  "prefix": {
-   "file": "",
-   "orig": "0x02d2",
-   "size_orig": 54,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0204"
-   ]
+   "kind": "proven"
   },
   "sdmail": {
-   "file": "",
-   "orig": "0x0308",
-   "size_orig": 88,
+   "file": "uuclean.c",
+   "orig": "0x0378",
+   "size_orig": 98,
    "status": "exact",
    "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x002a"
-   ]
+   "note": "pwd is NULL before the first file (issue #377)."
+  },
+  "gnamef": {
+   "file": "gnamef.c",
+   "orig": "0x03da",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prefix": {
+   "file": "prefix.c",
+   "orig": "0x0440",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven"
   },
   "mailst": {
-   "file": "",
-   "orig": "0x0360",
-   "size_orig": 70,
+   "file": "mailst.c",
+   "orig": "0x0478",
+   "size_orig": 160,
    "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0308"
-   ]
+   "kind": "proven"
   },
   "guinfo": {
-   "file": "",
-   "orig": "0x03a6",
+   "file": "getpwinfo.c",
+   "orig": "0x0518",
    "size_orig": 72,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
   },
   "gninfo": {
-   "file": "",
-   "orig": "0x03ee",
+   "file": "getpwinfo.c",
+   "orig": "0x0560",
    "size_orig": 70,
    "status": "exact",
-   "kind": "candidate",
-   "callers": []
+   "kind": "proven"
+  },
+  "getargs": {
+   "file": "getargs.c",
+   "orig": "0x05a6",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven"
   }
  },
- "coverage": {
-  "measured": "2026-12-21",
-  "reached": 275,
-  "of": 324,
-  "functions": {
-   "main": {
-    "reached": "138/140"
-   },
-   "guinfo": {
-    "reached": "0/24"
-   },
-   "gninfo": {
-    "reached": "0/23"
-   }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
- }
+ "libc": "libc-v9.a (07/83)",
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
 }

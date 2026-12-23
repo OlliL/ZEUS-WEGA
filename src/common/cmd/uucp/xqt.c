@@ -1,5 +1,8 @@
+static char Sccsid[] = "@[$]xqt.c\t2.1 05/26/84 14:24:22 -Zilog Inc";
+	/*  xqt 3.1  10/26/79  11:48:27  */
 #include "uucp.h"
 #include <signal.h>
+
 
 
 /*******

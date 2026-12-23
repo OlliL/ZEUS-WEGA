@@ -1,0 +1,24 @@
+"""Corpus of uustat (host/recon/corpusrun.py): the original /bin/uustat of ZEUS 3.21 against the build (src/common/cmd/uucp: the sources of
+System III with the changes of ZEUS, the shipped cc), on the cases of compare/uustat/tests.txt (host/recon/casefile.py)."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'host', 'recon'))
+import casefile  # noqa: E402
+
+NAME = 'uustat'
+ORIG = 'bin/uustat'
+PROG = 'uustat'
+CANDIDATES = {'wega': 'src/common/cmd/uucp/uustat'}
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
+ROOT_COPY = ['usr/spool/uucp/remotelines']	# its directory in the layer: the lock and log files of uustat go there, not into the tree
+INSTALLED = True	# the steps through sh -c must find the candidate
+ENV = {'TZ': 'MEZ-1'}	# the original empties TZ and takes the zone of the kernel (-60 in the emulator); the build for WEGA keeps TZ
+TIMEOUT = 60
+ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/uucppublic', 'usr/spool/uucppublic/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy
+
+
+def generate(g):
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'uustat', prefix=['machine: pids'])

@@ -1019,6 +1019,12 @@ def staged(cfg_name, binary, mode):
     return path
 
 
+def origmode(cfg):
+    """the mode of the original for a candidate; always readable for its owner: the host user owns the candidate and the emulator
+    must open it (ZEUS's uucp has 4115; the original in the tree is root's and readable for the others)"""
+    return os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777 | 0o400
+
+
 def run_case(cfg, indir, case, variant, side, binary, rd):
     """one run of the case (its starting files in indir): side 'orig', or a candidate name with its binary; the result as a
     dict of strings"""
@@ -1039,7 +1045,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
         if native:
             mode = stat.S_IMODE(os.stat(binary).st_mode)
             if getattr(cfg, 'INSTALLED', False) or mline(case, 'user') is not None:	# the original's mode (see below)
-                mode = os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777
+                mode = origmode(cfg)
             os.link(staged(cfg.NAME, binary, mode), os.path.join(progdir, cfg.PROG))
         else:
             with SPAWN:
@@ -1060,7 +1066,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             os.link(os.path.join(progdir, a), dest)
         if not native:
-            os.chmod(os.path.join(progdir, cfg.PROG), os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)
+            os.chmod(os.path.join(progdir, cfg.PROG), origmode(cfg))
     for path, src in getattr(cfg, 'COMPANIONS', {}).get(side, {}).items():	# files that belong to the candidate
         dest = os.path.join(overlay, path)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -1099,7 +1105,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     if mline(case, 'user') is not None and side != 'orig':	# the user model: the candidate belongs to root as the original in
         cand = os.path.join(progdir, cfg.PROG)	# the tree does, with the original's mode (its set-user-id bit: mv, rmdir; the
         if not native:
-            os.chmod(cand, os.stat(os.path.join(RUNROOT, cfg.ORIG)).st_mode & 0o7777)	# build does not set it)
+            os.chmod(cand, origmode(cfg))	# build does not set it)
         st = os.stat(cand)
         with open(os.path.join(md, 'owners'), 'a') as f:
             f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))

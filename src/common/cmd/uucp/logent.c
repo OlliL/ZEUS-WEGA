@@ -1,9 +1,9 @@
-	/*  @(#)logent	2.1  5/18/79  13:27:52  */
+static char Sccsid[] = "@[$]logent.c\t2.2 05/26/84 14:13:37 -Zilog Inc";
+	/*  logent 3.4  4/4/80  14:04:45  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <time.h>
 
-char Slogent[] = "@(#)logent	2.1";
 
 
 char Tmplog[MAXFULLNAME] = "";
@@ -48,7 +48,7 @@ char *text, *status;
 	if ((Lp = fopen(Tmplog, "w")) == NULL)
 		return;
 	chmod(Tmplog, 0222);
-	setbuf(Lp, NULL);
+	setbuf(Lp, CNULL);
 	mlogent(Lp, status, text);
 	return;
 }
@@ -65,13 +65,17 @@ FILE *fp;
 	struct tm *tp;
 	extern struct tm *localtime();
 	time_t clock;
+	char *getenv();
 
 	if (!pid)
 		pid = getpid();
+#ifdef ZEUS
+	*getenv("TZ") = '\0';
+#endif
 	time(&clock);
 	tp = localtime(&clock);
 	fprintf(fp, "%s %s ", User, Rmtname);
-	fprintf(fp, "(%d/%d-%d:%d-%d) ", tp->tm_mon + 1,
+	fprintf(fp, "(%d/%d-%d:%02d-%d) ", tp->tm_mon + 1,
 		tp->tm_mday, tp->tm_hour, tp->tm_min, pid);
 	fprintf(fp, "%s (%s)\n", status, text);
 	return;
@@ -107,16 +111,20 @@ char *text;
 	extern struct tm *localtime();
 	time_t clock;
 	FILE *fp;
+	char *getenv();
 
+#ifdef ZEUS
+	*getenv("TZ") = '\0';
+#endif
 	time(&clock);
 	tp = localtime(&clock);
 	fp = fopen(SYSLOG, "a");
 	if (fp == NULL)
 		return;
 	fprintf(fp, "%s %s ", User, Rmtname);
-	fprintf(fp, "(%d/%d-%d:%d) ", tp->tm_mon + 1,
+	fprintf(fp, "(%d/%d-%d:%02d) ", tp->tm_mon + 1,
 		tp->tm_mday, tp->tm_hour, tp->tm_min);
-	fprintf(fp, "%s\n", text);
+	fprintf(fp, "(%ld) %s\n", clock, text);
 	fclose(fp);
 	return;
 }

@@ -1,3 +1,6 @@
+static char Sccsid[] = "@[$]prefix.c\t2.1 05/26/84 14:22:31 -Zilog Inc";
+	/*  prefix 3.1  10/26/79  11:38:12  */
+
 
 
 /*******

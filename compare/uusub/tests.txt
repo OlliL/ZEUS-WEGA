@@ -1,0 +1,216 @@
+# The cases of the corpus of uusub (compare/uusub/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/uucp/uusub.c.
+
+== usage
+-- case
+step: /usr/lib/uucp/uusub
+step: /usr/lib/uucp/uusub -z
+expect: exit 2
+
+== add
+# -a: systems, one twice; -l lists them
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- case
+machine: user 2 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /usr/lib/uucp/uusub -aother
+step: /usr/lib/uucp/uusub -athird
+step: /usr/lib/uucp/uusub -aother
+step: /usr/lib/uucp/uusub -l
+step: sh -c 'od -c /usr/lib/uucp/L_sub; ls /usr/spool/uucp'
+expect: output contains 'other'
+
+== add-root
+# the super-user becomes the owner of the program (uidset)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /usr/lib/uucp/uusub -aother
+step: /usr/lib/uucp/uusub -l
+step: /usr/lib/uucp/uusub -f
+
+== add-user
+# -a, -d, -f are for uucp only
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- case
+machine: user 50 7
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /usr/lib/uucp/uusub -aother
+step: /usr/lib/uucp/uusub -dother
+step: /usr/lib/uucp/uusub -f
+
+== delete
+# -d: one, one that is not there; -f: all
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- case
+machine: user 2 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /usr/lib/uucp/uusub -aother
+step: /usr/lib/uucp/uusub -athird
+step: /usr/lib/uucp/uusub -dother
+step: /usr/lib/uucp/uusub -dnosys
+step: /usr/lib/uucp/uusub -l
+step: /usr/lib/uucp/uusub -f
+step: /usr/lib/uucp/uusub -l
+step: sh -c 'od -c /usr/lib/uucp/L_sub; ls /usr/spool/uucp'
+
+== report
+# -u, -r: the traffic of the last hours from SYSLOG
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/spool/uucp/SYSLOG
+root other (1/5-11:30) (599999000) sent data 1200 bytes 3 secs
+root other (1/5-11:31) (599999100) received data 40000 bytes 60 secs
+root third (1/5-11:32) (599999200) sent data 70 bytes 1 secs
+hans other (1/1-11:32) (599500000) sent data 5 bytes 1 secs
+root nosys (1/5-11:32) (599999200) sent data 70 bytes 1 secs
+-- case
+machine: user 2 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /usr/lib/uucp/uusub -aother
+step: /usr/lib/uucp/uusub -athird
+step: /usr/lib/uucp/uusub -u24
+step: /usr/lib/uucp/uusub -r
+step: /usr/lib/uucp/uusub -u1000 -r
+expect: output contains '40000'
+
+== call
+# -c: one system, all (wrong time to call)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- case
+machine: user 2 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /usr/lib/uucp/uusub -aother
+step: /usr/lib/uucp/uusub -cother
+step: /usr/lib/uucp/uusub -call
+step: /usr/lib/uucp/uusub -l
+step: sh -c 'cat /usr/lib/uucp/L_stat; ls /usr/spool/uucp'
+
+== no-files
+# -l, -r, -u without the files
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- case
+machine: user 2 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /usr/lib/uucp/uusub -l
+step: /usr/lib/uucp/uusub -r
+step: /usr/lib/uucp/uusub -u1
+
+== debug
+# -x
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/lib/uucp/L.sys
+WEGA_A Any tty7 9600 tty7 "" login:
+other Never tty7 9600 tty7 "" login:
+third Never tty7 9600 tty7 "" login:
+-- L/usr/lib/uucp/USERFILE
+, /
+-- L/usr/work/f
+eins
+-- L/usr/spool/uucp/SYSLOG
+root other (1/5-11:30) (599999000) sent data 1200 bytes 3 secs
+root other (1/5-11:31) (599999100) received data 40000 bytes 60 secs
+root third (1/5-11:32) (599999200) sent data 70 bytes 1 secs
+hans other (1/1-11:32) (599500000) sent data 5 bytes 1 secs
+root nosys (1/5-11:32) (599999200) sent data 70 bytes 1 secs
+-- case
+machine: user 2 0
+machine: pids
+machine: time 600000000
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr"; mkdir -p spool/uucp spool/uucppublic spool/mail lib/uucp/.XQTDIR work; chmod 777 work spool/uucp spool/uucppublic spool/mail lib/uucp; chmod 666 lib/uucp/*; true
+step: /usr/lib/uucp/uusub -x9 -aother
+step: /usr/lib/uucp/uusub -x9 -u24 -r
+step: /usr/lib/uucp/uusub -x9 -dother

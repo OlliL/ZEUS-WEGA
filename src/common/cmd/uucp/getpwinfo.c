@@ -1,5 +1,8 @@
+static char Sccsid[] = "@[$]getpwinfo.c\t2.1 05/26/84 14:21:42 -Zilog Inc";
+	/*  getpwinfo 3.1  10/26/79  11:27:43  */
 #include "uucp.h"
 #include <pwd.h>
+
 
 
 /*******

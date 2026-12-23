@@ -12,6 +12,7 @@ import casefile  # noqa: E402
 NAME = 'tail'
 ORIG = 'bin/tail'
 PROG = 'tail'
+INSTALLED = True	# the steps through sh -c must find the candidate
 CANDIDATES = {'wega': 'src/common/cmd/tail'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 220)

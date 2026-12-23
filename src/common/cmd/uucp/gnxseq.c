@@ -1,6 +1,9 @@
+static char Sccsid[] = "@[$]gnxseq.c\t2.3 05/31/84 16:44:13 -Zilog Inc";
+	/*  gnxseq 3.1  10/23/79  15:49:46  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <time.h>
+
 
 
 
@@ -18,11 +21,13 @@ char *rmtname;
 	struct tm *tp;
 	extern struct tm *localtime();
 	time_t clock;
+	char *getenv();
 	FILE *fp0, *fp1;
 	char buf[BUFSIZ], name[NAMESIZE];
 
+	DEBUG(4, "GNXSEQ\n", 0);
 	for (i = 0; i < 5; i++) {
-		if ((ret = ulockf(SQLOCK, SQTIME)) == 0)
+		if ((ret = ulockf(SQLOCK, (time_t)  SQTIME)) == 0)
 			break;
 		sleep(5);
 	}
@@ -53,9 +58,12 @@ char *rmtname;
 
 		/*  found name  */
 		count = ++ct;
+#ifdef ZEUS
+		*getenv("TZ") = '\0';
+#endif
 		time(&clock);
 		tp = localtime(&clock);
-		fprintf(fp1, "%s %d %d/%d-%d:%d\n", name, ct,
+		fprintf(fp1, "%s %d %d/%d-%d:%02d\n", name, ct,
 		  tp->tm_mon + 1, tp->tm_mday, tp->tm_hour,
 		  tp->tm_min);
 		while (fgets(buf, BUFSIZ, fp0) != NULL)
@@ -87,7 +95,6 @@ cmtseq()
 	}
 	unlink(SQFILE);
 	ret = link(SQTMP, SQFILE);
-	chmod(SQFILE, 0440);
 	unlink(SQTMP);
 	rmlock(SQLOCK);
 	return(ret);

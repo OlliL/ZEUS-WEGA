@@ -1,6 +1,8 @@
+static char Sccsid[] = "@[$]uuname.c\t2.1 07/29/83 17:04:49 -Zilog Inc";
+	/*  uuname 3.6  1/5/80  16:57:01  */
+
 #include "uucp.h"
-#include <stdio.h>
-char *Sysfiles[1]; /* for compiler */
+#include <signal.h>
  
  
 /*******
@@ -12,28 +14,54 @@ char *Sysfiles[1]; /* for compiler */
  */
  
 main(argc,argv)
-	char *argv[];
-	int argc;
+char *argv[];
+int argc;
 {
 	int i;
+	int intrEXIT();
 	FILE *np;
-	char s[128];
+	char prev[512];
+	char s[512];
+
+	strcpy(Progname, "uuname");
+	signal(SIGILL, intrEXIT);
+	signal(SIGTRAP, intrEXIT);
+	signal(SIGIOT, intrEXIT);
+	signal(SIGEMT, intrEXIT);
+	signal(SIGFPE, intrEXIT);
+	signal(SIGBUS, intrEXIT);
+	signal(SIGSEGV, intrEXIT);
+	signal(SIGSYS, intrEXIT);
+	signal(SIGINT, intrEXIT);
+	signal(SIGHUP, intrEXIT);
+	signal(SIGQUIT, intrEXIT);
+	signal(SIGTERM, intrEXIT);
+
 	if(argv[1][0] == '-' && argv[1][1] == 'l') {
 		uucpname(s);
 		printf("%s\n",s);
 		exit(0);
 	}
-        if(argc != 1) {printf("Usage: uunames [-l]\n"); exit(1);}
+        if(argc != 1) {printf("Usage: uuname [-l]\n"); exit(1);}
 	if((np = fopen(SYSFILE,"r")) == NULL) {
 		printf("%s (name file) protected\n",SYSFILE);
 		exit(1);
 	}
-	while ( fgets(s,128,np) != NULL ) {
-		for(i=0; s[i]!=' '; i++);
+	while ( fgets(s,512,np) != NULL ) {
+		for(i=0; s[i]!=' '; i++)
+			;
 		s[i]='\0';
-		if(s[0]=='x' && s[1]=='x' && s[2]=='x') continue ;
+		if (strcmp(s, prev) == SAME)
+			continue;
+		if(s[0]=='x' && s[1]=='x' && s[2]=='x')
+			continue;
 		printf("%s\n",s);
+		strcpy(prev, s);
 	}
  
 	exit(0);
+}
+intrEXIT(inter)
+{
+	exit(inter);
 }

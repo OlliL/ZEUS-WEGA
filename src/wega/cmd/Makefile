@@ -1,6 +1,6 @@
 # wega/cmd: the commands only of WEGA (increment 178; the others are in ../../common/cmd), in the V7 layout: a command with a
 # single source file is a file here (its rules below), a command with several files has its own subdirectory with its own
-# Makefile (BOOT0, doscopy, pburn, standalone, verify, copydisk, format, fse).
+# Makefile (BOOT0, doscopy, pburn, standalone, verify, copydisk, format, fse, uucp).
 #
 #   make                       build everything
 #   make install PREFIX=dir    install below dir (default /)
@@ -35,7 +35,7 @@ SHIP =
 
 PROGS = getud putud bcmp bd dump dumpdir restor tar gld dfilter
 
-SUBDIRS=	doscopy BOOT0 pburn standalone verify copydisk format fse
+SUBDIRS=	doscopy BOOT0 pburn standalone verify copydisk format fse uucp
 
 all: $(PROGS) subdirs
 

@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'more'
 ORIG = 'bin/more'
 PROG = 'more'
+INSTALLED = True	# the steps through sh -c must find the candidate
 CANDIDATES = {'wega': 'src/common/cmd/more/more'}
 SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
 VERSION = '3.21'

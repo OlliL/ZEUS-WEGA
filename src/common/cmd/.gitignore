@@ -219,12 +219,14 @@
 /login
 /ps/ps
 /pstat/pstat
-/uucp/uusend
+/uucp/uustat
 /uucp/uucp
 /uucp/uuclean
-/uucp/uusetty
+/uucp/uusub
 /uucp/uuxqt
 /uucp/uucico
+/uucp/s31/
+/uucp/s83/
 /csh/csh
 /sh/sh
 /adb/adb

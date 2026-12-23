@@ -53,7 +53,7 @@ SHIPCC = PLZ= OLDV7= OLDLOBYTE= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc C
 	CCV0=cc CCV0P=cc CCV1=cc \
 	CCV1P=cc CCV1L=cc CCV1J=cc CCV1M=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a \
 	LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a \
-	LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a \
+	LIBC_V11=/lib/libc.a LIBC_V23=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a \
 	LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBC_SYS=/lib/libc.a LIBC_GETS=/lib/libc.a LIBPW=/usr/lib/libPW.a \
 	LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a \
 	SCRT0=/lib/scrt0.o LIBPW_SYS=/usr/lib/libPW.a COMOBJ_V1=lib/comobj.a
@@ -72,7 +72,7 @@ shipped:
 		cas) X="SCC=scc SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
 		yacc) X="SCCV1=scc SLD=sld SLIBC=/lib/slibc.a SCCFLAGS=\"$(SHIPFLAGS)\"" ;; \
 		cc/cparse) X="SCC=scc SLD=sld LIBC=/lib/slibc.a" ;; \
-		cc/cpp|cc/codgen|cc|dc|ed|bc|m4|error|sh|csh|units|sed|ctags|cref|make|news|queuer|backend) X="LIBC=/lib/libc.a" ;; \
+		cc/cpp|cc/codgen|cc|dc|ed|bc|m4|error|sh|csh|units|sed|ctags|cref|make|news|queuer|backend|uucp) X="LIBC=/lib/libc.a" ;; \
 		comm.d) X="LIBC=/lib/libc.a LIBCS=/lib/libc.a" ;; \
 		text) X="LIBC=/lib/libc.a LIBL=/lib/libl.a" ;; \
 		spell) X="LIBC=/lib/libc.a SPLIT=-i" ;; \

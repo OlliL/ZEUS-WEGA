@@ -1,3 +1,6 @@
+static char Sccsid[] = "@[$]imsg.c\t2.1 05/31/84 16:44:46 -Zilog Inc";
+	/*  imsg 3.1  10/26/79  11:31:29  */
+
 #include "uucp.h"
 
 
@@ -20,25 +23,25 @@ char *msg;
 int fn;
 {
 	int ret;
-	DEBUG(7, "imsg %s>", "");
+	DEBUG(7, "imsg\n >", 0);
 	while ((ret = read(fn, msg, 1)) == 1) {
-		*msg = *msg & 0177;
-		DEBUG(7, "%c", (*msg > 037) ? *msg : '-');
+		DEBUG(7, (*msg>037) ? "%c" : "\\%03o ", *msg & 0377);
 		if (*msg == Msync[0])
 			break;
 	}
 	DEBUG(7, "%s\n", "<");
 	if (ret < 1)
 		return(EOF);
+	DEBUG(7, " >> ", 0);
 	while (read(fn, msg, 1) == 1) {
-		*msg = *msg & 0177;
-		DEBUG(7, "%c", (*msg > 037) ? *msg : '-');
+		DEBUG(7, (*msg>037) ? "%c" : "\\%03o ", *msg & 0377);
 		if (*msg == '\n')
 			break;
 		if (*msg == '\0')
 			break;
 		msg++;
 	}
+	DEBUG(7, "<<\n", 0);
 	*msg = '\0';
 	return(0);
 }
@@ -67,6 +70,7 @@ int fn;
 	while (*msg)
 		*c++ = *msg++;
 	*c++ = '\0';
+	DEBUG(7, "omsg -- %s\n", buf);
 	write(fn, buf, strlen(buf) + 1);
 	return(0);
 }

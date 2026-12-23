@@ -1,13 +1,17 @@
+static char Sccsid[] = "@[$]expfile.c\t2.1 05/26/84 14:20:22 -Zilog Inc";
+	/*  expfile 3.6  1/11/80  15:08:17  */
 #include "uucp.h"
 #include <sys/types.h>
 #include <sys/stat.h>
+
 
 
 /*******
  *	expfile(file)	expand file name
  *	char *file;
  *
- *	return codes:  none
+ *	return codes: 0 - ok
+ *		      FAIL - no Wrkdir name available
  */
 
 expfile(file)
@@ -20,7 +24,7 @@ char *file;
 
 	switch(file[0]) {
 	case '/':
-		return;
+		return(0);
 	case '~':
 		for (fpart = file + 1, up = user; *fpart != '\0'
 			&& *fpart != '/'; fpart++)
@@ -32,13 +36,16 @@ char *file;
 	
 		strcat(full, fpart);
 		strcpy(file, full);
-		return;
+		return(0);
 	default:
 		strcpy(full, Wrkdir);
 		strcat(full, "/");
 		strcat(full, file);
 		strcpy(file, full);
-		return;
+		if (Wrkdir[0] == '\0')
+			return(FAIL);
+		else
+			return(0);
 	}
 }
 
@@ -75,20 +82,44 @@ char *name;
 mkdirs(name)
 char *name;
 {
-	int ret;
+	int ret, mask;
 	char cmd[100], dir[100], *p;
+	char *index();
 
 	for (p = dir + 1;; p++) {
 		strcpy(dir, name);
-		if ((p = uucpindex(p, '/')) == NULL)
+		if ((p = index(p, '/')) == NULL)
 			return(0);
 		*p = '\0';
 		if (isdir(dir))
 			continue;
-		sprintf(cmd, "mkdir %s;chmod 0777 %s", dir, dir);
+		sprintf(cmd, "mkdir %s", dir);
 		DEBUG(4, "mkdir - %s\n", dir);
-		ret = shio(cmd, NULL, NULL, User);
+		mask = umask(0);
+		ret = shio(cmd, CNULL, CNULL, User);
+		umask(mask);
 		if (ret != 0)
 			return(FAIL);
 	}
+}
+
+/***
+ *	ckexpf - expfile and check return
+ *		print error if it failed.
+ *
+ *	return code - 0 - ok; FAIL if expfile failed
+ */
+
+ckexpf(file)
+char *file;
+{
+
+	if (expfile(file) == 0)
+		return(0);
+
+	/*  could not expand file name */
+	/* the gwd routine failed */
+
+	fprintf(stderr, "Can't expand filename (%s). Pwd failed.\n", file+1);
+	return(FAIL);
 }

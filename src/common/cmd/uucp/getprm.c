@@ -1,3 +1,6 @@
+static char Sccsid[] = "@[$]getprm.c\t2.1 05/26/84 15:42:01 -Zilog Inc";
+	/*  getprm 3.1  10/26/79  11:26:56  */
+
 #include <stdio.h>
 
 #define LQUOTE	'('
@@ -17,7 +20,7 @@ char *
 getprm(s, prm)
 char *s, *prm;
 {
-	char *c;
+	char *c, *index();
 
 	while (*s == ' ' || *s == '\t' || *s == '\n')
 		s++;
@@ -27,7 +30,7 @@ char *s, *prm;
 		return(NULL);
 
 	if (*s == '>' || *s == '<' || *s == '|'
-	|| *s == ';') {
+	  || *s == ';' || *s == '&') {
 		*prm++ = *s++;
 		*prm = '\0';
 		return(s);
@@ -35,7 +38,18 @@ char *s, *prm;
 
 	/* look for quoted argument */
 	if (*s == LQUOTE) {
-		if ((c = uucpindex(s + 1, RQUOTE)) != NULL) {
+		if ((c = index(s + 1, RQUOTE)) != NULL) {
+			c++;
+			while (c != s)
+				*prm++ = *s++;
+			*prm = '\0';
+			return(s);
+		}
+	}
+
+	/* look for `  ` string */
+	if (*s == '`') {
+		if ((c = index(s + 1, '`')) != NULL) {
 			c++;
 			while (c != s)
 				*prm++ = *s++;
@@ -46,7 +60,7 @@ char *s, *prm;
 
 	while (*s != ' ' && *s != '\t' && *s != '<'
 	&& *s != '>' && *s != '|' && *s != '\0'
-	&& *s != ';' && *s != '\n')
+	&& *s != '&' && *s != ';' && *s != '\n')
 		*prm++ = *s++;
 	*prm = '\0';
 
@@ -56,7 +70,6 @@ char *s, *prm;
 /***
  *	split(name, sys, rest)	split into system and file part
  *	char *name, *sys, *rest;
-
  *
  *	return codes:
  *		NOSYSPART
@@ -66,11 +79,11 @@ char *s, *prm;
 split(name, sys, rest)
 char *name, *sys, *rest;
 {
-	char *c;
+	char *c, *index();
 	int i;
 
 	if (*name == LQUOTE) {
-		if ((c = uucpindex(name + 1, RQUOTE)) != NULL) {
+		if ((c = index(name + 1, RQUOTE)) != NULL) {
 		/* strip off quotes */
 			name++;
 			while (c != name)
@@ -81,7 +94,7 @@ char *name, *sys, *rest;
 		}
 	}
 
-	if ((c = uucpindex(name, '!')) == NULL) {
+	if ((c = index(name, '!')) == NULL) {
 		strcpy(rest, name);
 		*sys = '\0';
 		return(NOSYSPART);

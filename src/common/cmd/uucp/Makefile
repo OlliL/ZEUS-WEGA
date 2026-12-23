@@ -1,18 +1,15 @@
-# uucp: the programs of BSD uucp (WEGA's uucp is BSD's: uuname.c of 4BSD with uucp.h of 3BSD, UNAME defined, UUCP
-# /bin/uucp; uucpname.c alike in both; uulog and its modules of 3BSD: uucpdefs.h with the version string of WEGA and one
-# Sysfiles entry, ulockf.c without lock() and its sccs string, rmlock keeps the result of unlink), built by the
-# shipped cc with /lib/libc.a; and SQFILE (/usr/lib/uucp) and remotelines (/usr/spool/uucp) of the WEGA root, and the
-# files of uucp in /usr/lib/uucp that System III's uucp.mk copies (cp $(UPATH)/L* $(UPATH)/USERFILE $(INSDIR); chmod
-# 400 L.sys USERFILE); the files are those of the WEGA root. Of the programs uuname, uulog, uux, uusend, uucp,
-# uuclean, uusetty and uuxqt are here yet (uusetty: setty.c of WEGA, written from the binary). uuclean: 32V uuclean.c
-# and sdmail.c (the same in 3BSD and 4BSD). uucp: 3BSD uucp.c and logent.c with the modules of uux and the changes of
-# WEGA (no sccs string of uucp.c; versys only without -e; the X line with User and Optns as R and S). uusend: the
-# uusend.c of 2.11BSD (RECOVER) with the changes of WEGA (see the file; makedir: the default case first, a return
-# behind exit). uux: 3BSD uux.c and modules with the changes of WEGA (fread/fwrite
-# of stdin with the count in ret (no variable n), fprintf for the unknown flag, no expfile in the local receive, no sccs strings; gename: sprintf then fprintf; chkpth:
-# DEBUG lines in chkperm, no ANYWRITE test, (char *)u in rdpth); uucp.h: PUBDIR /usr/spool/uucp/uucppublic.
+# uucp: the programs of ZEUS 3.21 (System III's uucp with the changes of Zilog; the sources of System III, the changes written
+# from the binaries), its scripts uupick, uuto, uuclear and uustart and the files of /usr/lib/uucp and /usr/spool/uucp that
+# System III's uucp.mk copies. The programs only WEGA has (uusend, uusetty) and its files L-cmds and SQFILE are in
+# ../../../wega/cmd/uucp.
 #
-#   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
+# ZEUS built the modules three times: on 07/29/83 (uuname, uuclean: ccv1, libc-v9), on 05/26/84 (uulog, uustat, uusub, uucp,
+# uux: ccvm, the libc of the system) and on 05/31/84 (uuxqt, uucico: the same, with a DEBUG macro that flushes stderr,
+# -DDBFLUSH). The sources are the same in all three, only the SCCS stamps differ: the file stands and stand.sh, which makes the
+# objects of the first and the last build in s83 and s31.
+#
+#   make install PREFIX=dir    install below dir/ (the modes of ZEUS 3.21, but 4555 for 4115:
+#                              the owner of a tree must be able to read the programs)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
 # behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
@@ -21,204 +18,193 @@ VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
+# the same from s83 and s31
+INCS = -I.. -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head
 
-PREFIX = /
-CC = ccvw
+SHELL = /bin/sh
+CCV1 = ccv1
+CCVM = ccvm
+CAS = casvw
+LD = ldvw
 CFLAGS = -O
+# the system (../../../Makefile: -DWEGA, -DZEUS): the ZEUS programs empty TZ, their libc then takes the zone of the kernel; the libc of
+# WEGA would take EST, so the build for WEGA leaves TZ as it is
+VDEF = -DWEGA
+PREFIX = /
 STRIP = strip
+# the libc of the system
+LIBC = ../../lib/libc/build/nonseg/libc.a
+LIBC_V9 = ../../../../old/lib/libc-v9.a
+CRT = ../../lib/libc/nonseg/crt
+# make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest
+# ($(RUN): the emulator; empty on WEGA itself)
+CRT0MODE =
 
-all: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
+PROGS = uuname uuclean uulog uustat uusub uucp uux uuxqt uucico
 
-uuname: uuname.o uucpname.o
-	$(CC) -o uuname $(INC) uuname.o uucpname.o
+# vdef: the system of the last build (vdef.sh)
+HDR = uucp.h uust.h uusub.h pk.h pk.p vdef
 
-uulog: uulog.o prefix.o xqt.o ulockf.o gnamef.o
-	$(CC) -o uulog $(INC) uulog.o prefix.o xqt.o ulockf.o gnamef.o
+# the modules in the order of the original programs
+UUNAMEO = s83/uuname.o s83/uucpname.o s83/uucpdefs.o
+UUCLEANO = s83/uucpdefs.o s83/uuclean.o s83/gnamef.o s83/prefix.o s83/mailst.o s83/getpwinfo.o s83/getargs.o
+UULOGO = uucpdefs.o uulog.o prefix.o xqt.o ulockf.o gnamef.o assert.o
+UUSTATO = uucpdefs.o uustat.o gnamef.o getpwinfo.o us_open.o lastpart.o cpmv.o
+UUSUBO = uucpdefs.o uusub.o getpwinfo.o us_open.o xqt.o uidset.o
+UUCPO = uucpdefs.o uucp.o gwd.o chkpth.o getargs.o logent.o uucpname.o versys.o us_crs.o us_open.o assert.o cpmv.o expfile.o \
+	gename.o getpwinfo.o lastpart.o prefix.o shio.o ulockf.o xqt.o uidset.o
+UUXO = uucpdefs.o uux.o gwd.o anyread.o chkpth.o getargs.o getprm.o logent.o uucpname.o versys.o assert.o cpmv.o expfile.o \
+	gename.o getpwinfo.o lastpart.o prefix.o shio.o ulockf.o xqt.o uidset.o
+UUXQTO = s31/uucpdefs.o s31/uuxqt.o s31/mailst.o s31/getprm.o s31/gnamef.o s31/logent.o s31/uucpname.o s31/chkpth.o \
+	s31/getargs.o s31/anyread.o s31/assert.o s31/cpmv.o s31/expfile.o s31/gename.o s31/getpwinfo.o s31/lastpart.o \
+	s31/prefix.o s31/shio.o s31/ulockf.o s31/xqt.o s31/uidset.o
+UUCICOO = s31/uucpdefs.o s31/cico.o s31/conn.o s31/cntrl.o s31/pk0.o s31/pk1.o s31/gio.o s31/anyread.o s31/anlwrk.o \
+	s31/chkpth.o s31/getargs.o s31/gnamef.o s31/gnsys.o s31/gnxseq.o s31/imsg.o s31/logent.o s31/sysacct.o s31/systat.o \
+	s31/versys.o s31/mailst.o s31/uucpname.o s31/us_rrs.o s31/us_sst.o s31/us_open.o s31/ub_sst.o s31/setline.o \
+	s31/assert.o s31/cpmv.o s31/expfile.o s31/gename.o s31/getpwinfo.o s31/lastpart.o s31/prefix.o s31/shio.o \
+	s31/ulockf.o s31/xqt.o s31/uidset.o s31/pkon.o
 
-uulog.o: uulog.c uucp.h uucpdefs.h
-	$(CC) $(CFLAGS) -c $(INC) uulog.c
+M83 = uuname uuclean uucpname uucpdefs gnamef prefix mailst getpwinfo getargs
+M31 = uucpdefs uuxqt cico conn cntrl pk0 pk1 gio anyread anlwrk chkpth getargs getprm gnamef gnsys gnxseq imsg logent \
+	sysacct systat versys mailst uucpname us_rrs us_sst us_open ub_sst setline assert cpmv expfile gename getpwinfo \
+	lastpart prefix shio ulockf xqt uidset pkon
+SRC83 = uuname.c uuclean.c uucpname.c uucpdefs.c gnamef.c prefix.c mailst.c getpwinfo.c getargs.c
+SRC31 = uucpdefs.c uuxqt.c cico.c conn.c cntrl.c pk0.c pk1.c gio.c anyread.c anlwrk.c chkpth.c getargs.c getprm.c gnamef.c \
+	gnsys.c gnxseq.c imsg.c logent.c sysacct.c systat.c versys.c mailst.c uucpname.c us_rrs.c us_sst.c us_open.c \
+	ub_sst.c setline.c assert.c cpmv.c expfile.c gename.c getpwinfo.c lastpart.c prefix.c shio.c ulockf.c xqt.c \
+	uidset.c pkon.c
 
-prefix.o: prefix.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) prefix.c
+all: $(PROGS)
 
-xqt.o: xqt.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) xqt.c
+.c.o:
+	$(CCVM) $(CFLAGS) $(VDEF) -c $(INC) $<
 
-ulockf.o: ulockf.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) ulockf.c
+$(UULOGO) uustat.o lastpart.o cpmv.o us_open.o getpwinfo.o uusub.o uidset.o $(UUCPO) uux.o anyread.o getprm.o: $(HDR)
 
-gnamef.o: gnamef.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) gnamef.c
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
 
-UUXO = uux.o gwd.o anyread.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o chkpth.o getargs.o getprm.o uucpname.o versys.o
+FORCE:
 
-UUCPO = uucp.o gwd.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o chkpth.o getargs.o logent.o uucpname.o versys.o
+s83/done: $(SRC83) $(HDR) stands stand.sh
+	sh stand.sh s83 "$(CCV1)" "$(CFLAGS) $(VDEF)" "$(INCS)" $(M83)
+	echo done > $@
 
-uucp: $(UUCPO)
-	$(CC) -o uucp $(INC) $(UUCPO)
+s31/done: $(SRC31) $(HDR) stands stand.sh
+	sh stand.sh s31 "$(CCVM)" "$(CFLAGS) $(VDEF) -DDBFLUSH" "$(INCS)" $(M31)
+	echo done > $@
 
-uucp.o: uucp.c uucp.h uucpdefs.h
-	$(CC) $(CFLAGS) -c $(INC) uucp.c
+uuname: crt0-uuname.o s83/done $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-uuname.o $(UUNAMEO) $(LIBC_V9)
 
-logent.o: logent.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) logent.c
+uuclean: crt0-uuclean.o s83/done $(LIBC_V9)
+	$(LD) -e start -o $@ crt0-uuclean.o $(UUCLEANO) $(LIBC_V9)
 
-# uuclean: 32V uuclean.c and sdmail.c (the same in 3BSD, 4BSD) with the modules of the others
-UUCLEANO = uuclean.o gnamef.o prefix.o sdmail.o getpwinfo.o
+uulog: crt0-uulog.o $(UULOGO) $(LIBC)
+	$(LD) -e start -o $@ crt0-uulog.o $(UULOGO) $(LIBC)
 
-uuclean: $(UUCLEANO)
-	$(CC) -o uuclean $(INC) $(UUCLEANO)
+uustat: crt0-uustat.o $(UUSTATO) $(LIBC)
+	$(LD) -e start -o $@ crt0-uustat.o $(UUSTATO) $(LIBC)
 
-uuclean.o: uuclean.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) uuclean.c
+uusub: crt0-uusub.o $(UUSUBO) $(LIBC)
+	$(LD) -e start -o $@ crt0-uusub.o $(UUSUBO) $(LIBC)
 
-# uuxqt: 3BSD uuxqt.c with the changes of WEGA (cmdok reads the commands from /usr/lib/uucp/L-cmd, Cmds[] kept unused;
-# PATH with /z/bin; notify only for a status not 0; stcico = 1 behind the S line of a remote output; sleep(5) in front of
-# xuucico; fprintf for the unknown flag) and the modules of the 3BSD makefile, in its order
-UUXQTO = uuxqt.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o sdmail.o getprm.o gnamef.o logent.o uucpname.o
+uucp: crt0-uucp.o $(UUCPO) $(LIBC)
+	$(LD) -i -e start -o $@ crt0-uucp.o $(UUCPO) $(LIBC)
 
-uuxqt: $(UUXQTO)
-	$(CC) -o uuxqt $(INC) $(UUXQTO)
+uux: crt0-uux.o $(UUXO) $(LIBC)
+	$(LD) -e start -o $@ crt0-uux.o $(UUXO) $(LIBC)
 
-uuxqt.o: uuxqt.c uucp.h uucpdefs.h
-	$(CC) $(CFLAGS) -c $(INC) uuxqt.c
+uuxqt: crt0-uuxqt.o s31/done $(LIBC)
+	$(LD) -i -e start -o $@ crt0-uuxqt.o $(UUXQTO) $(LIBC)
 
-# uusetty: setty.c (WEGA, D. Gierth 02/22/89; written from the binary, which is not stripped), shipped cc, /lib/libc.a
-uusetty: setty.o
-	$(CC) -o uusetty $(INC) setty.o
+uucico: crt0-uucico.o s31/done $(LIBC)
+	$(LD) -i -e start -o $@ crt0-uucico.o $(UUCICOO) $(LIBC)
 
-setty.o: setty.c uucp.h uucpdefs.h
-	$(CC) $(CFLAGS) -c $(INC) setty.c
+crt0-uuname.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uuname > $@
 
-sdmail.o: sdmail.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) sdmail.c
+crt0-uuclean.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uuclean > $@
 
-# uucico: the modules of the 3BSD makefile, in its order (setret.h for setjmp.h)
-UUCICOO = cico.o cntrl.o conn.o pk0.o pk1.o gio.o anyread.o sdmail.o pkon.o cpmv.o expfile.o gename.o getpwinfo.o index.o lastpart.o prefix.o shio.o ulockf.o xqt.o \
-	anlwrk.o chkpth.o getargs.o gnamef.o gnsys.o gnxseq.o imsg.o logent.o sysacct.o systat.o uucpname.o
+crt0-uulog.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uulog > $@
 
-uucico: $(UUCICOO)
-	$(CC) -o uucico $(INC) $(UUCICOO)
+crt0-uustat.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uustat > $@
 
-cico.o cntrl.o conn.o pk0.o pk1.o gio.o pkon.o anlwrk.o gnsys.o gnxseq.o imsg.o sysacct.o systat.o: uucp.h uucpdefs.h
+crt0-uusub.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uusub > $@
 
-cico.o: cico.c
-	$(CC) $(CFLAGS) -c $(INC) cico.c
+crt0-uucp.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uucp > $@
 
-cntrl.o: cntrl.c
-	$(CC) $(CFLAGS) -c $(INC) cntrl.c
+crt0-uux.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uux > $@
 
-conn.o: conn.c
-	$(CC) $(CFLAGS) -c $(INC) conn.c
+crt0-uuxqt.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uuxqt > $@
 
-pk0.o: pk0.c pk.h
-	$(CC) $(CFLAGS) -c $(INC) pk0.c
+crt0-uucico.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh uucico > $@
 
-pk1.o: pk1.c pk.h
-	$(CC) $(CFLAGS) -c $(INC) pk1.c
+crt0-uuname.o: crt0-uuname.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uuname.s; fi
 
-gio.o: gio.c pk.h
-	$(CC) $(CFLAGS) -c $(INC) gio.c
+crt0-uuclean.o: crt0-uuclean.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uuclean.s; fi
 
-pkon.o: pkon.c
-	$(CC) $(CFLAGS) -c $(INC) pkon.c
+crt0-uulog.o: crt0-uulog.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uulog.s; fi
 
-anlwrk.o: anlwrk.c
-	$(CC) $(CFLAGS) -c $(INC) anlwrk.c
+crt0-uustat.o: crt0-uustat.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uustat.s; fi
 
-gnsys.o: gnsys.c
-	$(CC) $(CFLAGS) -c $(INC) gnsys.c
+crt0-uusub.o: crt0-uusub.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uusub.s; fi
 
-gnxseq.o: gnxseq.c
-	$(CC) $(CFLAGS) -c $(INC) gnxseq.c
+crt0-uucp.o: crt0-uucp.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uucp.s; fi
 
-imsg.o: imsg.c
-	$(CC) $(CFLAGS) -c $(INC) imsg.c
+crt0-uux.o: crt0-uux.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uux.s; fi
 
-sysacct.o: sysacct.c
-	$(CC) $(CFLAGS) -c $(INC) sysacct.c
+crt0-uuxqt.o: crt0-uuxqt.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uuxqt.s; fi
 
-systat.o: systat.c
-	$(CC) $(CFLAGS) -c $(INC) systat.c
+crt0-uucico.o: crt0-uucico.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-uucico.s; fi
 
-uusend: uusend.o
-	$(CC) -o uusend $(INC) uusend.o
-
-uusend.o: uusend.c
-	$(CC) $(CFLAGS) -c $(INC) uusend.c
-
-uux: $(UUXO)
-	$(CC) -o uux $(INC) $(UUXO)
-
-uux.o: uux.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) uux.c
-
-gwd.o: gwd.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) gwd.c
-
-anyread.o: anyread.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) anyread.c
-
-cpmv.o: cpmv.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) cpmv.c
-
-expfile.o: expfile.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) expfile.c
-
-gename.o: gename.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) gename.c
-
-getpwinfo.o: getpwinfo.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) getpwinfo.c
-
-index.o: index.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) index.c
-
-lastpart.o: lastpart.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) lastpart.c
-
-shio.o: shio.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) shio.c
-
-chkpth.o: chkpth.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) chkpth.c
-
-getargs.o: getargs.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) getargs.c
-
-getprm.o: getprm.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) getprm.c
-
-versys.o: versys.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) versys.c
-
-uuname.o: uuname.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) uuname.c
-
-uucpname.o: uucpname.c uucp.h
-	$(CC) $(CFLAGS) -c $(INC) uucpname.c
-
-install: uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico
-	sh ../../../mkdirs.sh $(PREFIX)/bin
-	cp uucp $(PREFIX)/bin/uucp ; $(STRIP) $(PREFIX)/bin/uucp ; chmod 555 $(PREFIX)/bin/uucp
-	cp uusend $(PREFIX)/bin/uusend ; $(STRIP) $(PREFIX)/bin/uusend ; chmod 555 $(PREFIX)/bin/uusend
-	cp uux $(PREFIX)/bin/uux ; $(STRIP) $(PREFIX)/bin/uux ; chmod 555 $(PREFIX)/bin/uux
-	cp uulog $(PREFIX)/bin/uulog ; $(STRIP) $(PREFIX)/bin/uulog ; chmod 555 $(PREFIX)/bin/uulog
-	cp uuname $(PREFIX)/bin/uuname ; $(STRIP) $(PREFIX)/bin/uuname ; chmod 555 $(PREFIX)/bin/uuname
-	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/uucp
-	cp uuclean $(PREFIX)/usr/lib/uucp/uuclean ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuclean ; chmod 544 $(PREFIX)/usr/lib/uucp/uuclean
-	cp uusetty $(PREFIX)/usr/lib/uucp/uusetty ; chmod 554 $(PREFIX)/usr/lib/uucp/uusetty
-	cp uuxqt $(PREFIX)/usr/lib/uucp/uuxqt ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuxqt ; chmod 555 $(PREFIX)/usr/lib/uucp/uuxqt
-	cp uucico $(PREFIX)/usr/lib/uucp/uucico ; $(STRIP) $(PREFIX)/usr/lib/uucp/uucico ; chmod 555 $(PREFIX)/usr/lib/uucp/uucico
-	rm -f $(PREFIX)/usr/lib/uucp/L-cmd ; cp L-cmd $(PREFIX)/usr/lib/uucp/L-cmd ; chmod 400 $(PREFIX)/usr/lib/uucp/L-cmd
-	rm -f $(PREFIX)/usr/lib/uucp/L-devices ; sh ../../etc/sys.sh $(VARIANT) < L-devices > $(PREFIX)/usr/lib/uucp/L-devices ; chmod 400 $(PREFIX)/usr/lib/uucp/L-devices
-	rm -f $(PREFIX)/usr/lib/uucp/L.sys ; sh ../../etc/sys.sh $(VARIANT) < L.sys > $(PREFIX)/usr/lib/uucp/L.sys ; chmod 400 $(PREFIX)/usr/lib/uucp/L.sys
-	rm -f $(PREFIX)/usr/lib/uucp/USERFILE ; cp USERFILE $(PREFIX)/usr/lib/uucp/USERFILE ; chmod 400 $(PREFIX)/usr/lib/uucp/USERFILE
-	rm -f $(PREFIX)/usr/lib/uucp/SQFILE ; cp SQFILE $(PREFIX)/usr/lib/uucp/SQFILE ; chmod 440 $(PREFIX)/usr/lib/uucp/SQFILE
-	sh ../../../mkdirs.sh $(PREFIX)/usr/spool/uucp
+install: $(PROGS)
+	sh ../../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/lib/uucp $(PREFIX)/usr/spool/uucp
+	for p in uuname uulog uustat uucp uux ; do \
+		rm -f $(PREFIX)/bin/$$p ; cp $$p $(PREFIX)/bin/$$p ; $(STRIP) $(PREFIX)/bin/$$p ; chmod 4555 $(PREFIX)/bin/$$p ; \
+	done
+	for p in uupick uuto ; do \
+		rm -f $(PREFIX)/bin/$$p ; cp $$p.sh $(PREFIX)/bin/$$p ; chmod 555 $(PREFIX)/bin/$$p ; \
+	done
+	for p in uusub uuxqt uucico ; do \
+		rm -f $(PREFIX)/usr/lib/uucp/$$p ; cp $$p $(PREFIX)/usr/lib/uucp/$$p ; $(STRIP) $(PREFIX)/usr/lib/uucp/$$p ; \
+		chmod 4555 $(PREFIX)/usr/lib/uucp/$$p ; \
+	done
+	cp uuclean $(PREFIX)/usr/lib/uucp/uuclean ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuclean ; chmod 704 $(PREFIX)/usr/lib/uucp/uuclean
+	cp uuclear.sh $(PREFIX)/usr/lib/uucp/uuclear ; chmod 704 $(PREFIX)/usr/lib/uucp/uuclear
+	cp uustart.sh $(PREFIX)/usr/lib/uucp/uustart ; chmod 755 $(PREFIX)/usr/lib/uucp/uustart
+	for f in L-devices L.sys ; do \
+		rm -f $(PREFIX)/usr/lib/uucp/$$f ; sh ../../etc/sys.sh $(VARIANT) < $$f > $(PREFIX)/usr/lib/uucp/$$f ; \
+	done
+	for f in L-dialcodes USERFILE ; do \
+		rm -f $(PREFIX)/usr/lib/uucp/$$f ; cp $$f $(PREFIX)/usr/lib/uucp/$$f ; \
+	done
+	cd $(PREFIX)/usr/lib/uucp ; chmod 604 L.sys L-dialcodes USERFILE ; chmod 644 L-devices
 	sh ../../etc/sys.sh $(VARIANT) < remotelines > $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
+	cp /dev/null $(PREFIX)/usr/spool/uucp/LOGFILE ; chmod 666 $(PREFIX)/usr/spool/uucp/LOGFILE
+
+# make shipped: LIBC=/lib/libc.a, the library of the guest
+/lib/libc.a:
 
 clean:
-	rm -f uuname uulog uux uusend uucp uuclean uusetty uuxqt uucico anlwrk.o anyread.o chkpth.o cico.o cntrl.o conn.o cpmv.o expfile.o gename.o getargs.o getprm.o getpwinfo.o gio.o gnamef.o gnsys.o gnxseq.o gwd.o imsg.o index.o lastpart.o logent.o pk0.o pk1.o pkon.o prefix.o sdmail.o setty.o shio.o sysacct.o systat.o ulockf.o uuclean.o uucp.o uucpname.o uulog.o uuname.o uusend.o uux.o uuxqt.o versys.o xqt.o
+	rm -f $(PROGS) *.o crt0-*.s vdef
+	rm -rf s83 s31
 
 .PHONY: all install clean
