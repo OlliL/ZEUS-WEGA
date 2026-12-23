@@ -4035,5 +4035,11 @@
  },
  "src/common/cmd/clear.c": {
   "base": "plexus/cmd/plx/clear.c"
+ },
+ "src/common/cmd/last.c": {
+  "base": "4.1cBSD usr/src/ucb/last.c"
+ },
+ "src/common/cmd/leave.c": {
+  "base": "4.1cBSD usr/src/ucb/leave.c"
  }
 }

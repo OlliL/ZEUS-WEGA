@@ -107,4 +107,6 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
 - clear: Plexus cmd/plx/clear.c with the SCCS line of Berkeley 4.1; ccv1 without -O, the old stdio.h, libc-v4, crt0 3.1 05/09/83 with the old externs. ZEUS has it
   unstripped: identical with its symbols (`ld -X`, the objects under the names crt0.o and cc.7810.o). Its symbols show ctype_ behind stty in libc-v4
   (moved; nice, tee, time, regcmp, chroot, devnm, hyphen, logname, diffh as before).
-- next: tar, last, leave, killall.
+- last, leave: 4.1cBSD (usr/src/ucb) with the SCCS lines of Zilog, ccvq, the libc of the system. leave: the source as it is. last: Zilog's option -f FILE
+  (in no manual), the sentence "FILE begins", <sys/stat.h>; one unused long in the frame. Issues #634 (last -f FILE NAME), #635, #636 (leave).
+- next: tar, killall.

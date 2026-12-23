@@ -17,6 +17,8 @@ One entry per release, seen from the release before it. Each program in short fo
 - **ed**: `s/x/y/N` replaces the N-th match of a line (1 to 512); `-p STRING` sets the prompt; tab specifications (`<:t...:>`, fspec) in the first line of a file; `w` asks again when the file system is nearly full, writes an empty buffer and keeps the mode of the file; a hangup saves to `$HOME/ed.hup` when `ed.hup` cannot be made here; after a file with illegal characters `w` and `q` warn first.
 - **300**, **300s**, **450** (new): filters for the printing terminals DASI 300, 300s and 450; **greek** (new) picks the one of `-T` or `$TERM`.
 - **clear** (new): clears the screen of the terminal (`$TERM`, termcap).
+- **last** (new): the logins and logouts of `/usr/adm/wtmp`, the newest first, of all or of the users and terminals named; `-f FILE` reads another file.
+- **leave** (new): calls when it is time to go (`leave hhmm`): 5 minutes and 1 minute before, at the time, then every minute until the user logs out.
 - **which** (new): the program a command name of csh stands for (aliases, path).
 - **ex**, **edit**, **vi**, **view**: a line to clear outside the screen is taken as its first or last line; WEGA 3.1 gave up with "Internal error: vclreol".
 - **cpp**: names are significant to 64 characters (WEGA 3.1: 8).

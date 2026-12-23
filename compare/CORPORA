@@ -67,6 +67,7 @@ ncheck
 wall
 update
 deroff
+leave
 doscat
 cw
 shut
@@ -343,5 +344,6 @@ acctwtmp
 acctcon2
 acctprc2
 logname
+last
 edcrypt
 clear

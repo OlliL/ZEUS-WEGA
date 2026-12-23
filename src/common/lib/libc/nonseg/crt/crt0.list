@@ -27,6 +27,7 @@ ed	COPR. 1981 ZILOG INC.	3.21	11/15/84 00:05:06	bin/ed
 egrep	COPR. 1981 ZILOG INC.	3.2	11/18/83 00:05:06	bin/egrep
 env	COPR. 1981 ZILOG INC.			bin/env
 ex	COPR. 1981 ZILOG INC.	3.21	07/26/84 00:05:08	bin/ex
+last	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	bin/last
 file	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:07	bin/file
 find	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:07	bin/find
 getfile	COPR. 1981 ZILOG INC.	3.21	05/27/84 00:05:05	bin/getfile
@@ -132,6 +133,7 @@ cb	COPR. 1981 ZILOG INC.			usr/bin/cb
 cdc	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/bin/cdc
 checkcw	COPR. 1981 ZILOG INC.	3.2	08/01/83 00:05:05	usr/bin/checkcw
 checkeq	COPR. 1981 ZILOG INC.	3.1	01/19/83 00:05:05	usr/bin/checkeq
+leave	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	usr/bin/leave
 clear	COPR. 1981 ZILOG INC.	3.1	05/09/83 00:05:05	usr/bin/clear	old
 code	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:07	usr/bin/code
 col	COPR. 1981 ZILOG INC.			usr/bin/col

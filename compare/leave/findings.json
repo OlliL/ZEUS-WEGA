@@ -1,0 +1,44 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvq",
+ "binary": "/usr/bin/leave (ZEUS 3.21)",
+ "libc": "the libc of the system",
+ "functions": {
+  "main": {
+   "file": "leave.c",
+   "orig": "0x0042",
+   "size_orig": 454,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "doalarm": {
+   "file": "leave.c",
+   "orig": "0x0208",
+   "size_orig": 276,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "bother": {
+   "file": "leave.c",
+   "orig": "0x031c",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "delay": {
+   "file": "leave.c",
+   "orig": "0x033c",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getlogin": {
+   "file": "leave.c",
+   "orig": "0x15f6",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven"
+  }
+ },
+ "note": ""
+}

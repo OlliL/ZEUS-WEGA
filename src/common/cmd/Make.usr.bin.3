@@ -1,4 +1,4 @@
-# Make.usr.bin.3: the commands of /usr/bin that only ZEUS 3.21 has (WEGA gets them too): 300 300s 450 clear which (greek calls the filters: text/shells.d)
+# Make.usr.bin.3: the commands of /usr/bin (last: /bin) that only ZEUS 3.21 has (WEGA gets them too): 300 300s 450 clear last leave which (greek calls the filters: text/shells.d)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
 # behind the -I of a rule (old headers); SRCTOP: the way to src from the directory make runs in (a make in a build
@@ -10,7 +10,7 @@ CPPFLAGS = $(INC)
 
 include Make.vars
 
-PROGS = 300 300s 450 clear
+PROGS = 300 300s 450 clear last leave
 
 all: $(PROGS)
 
@@ -44,28 +44,45 @@ clear: crt0-clear.o clear.o $(TERMLIB) $(LIBC_V4)
 	$(LD) -X -e start -o $@ crt0.o cc.7810.o $(TERMLIB) $(LIBC_V4)
 	rm -f crt0.o cc.7810.o
 
-crt0-300.s crt0-300s.s crt0-450.s crt0-clear.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+# last, leave: Berkeley (4.1cBSD ucb) with the SCCS lines of Zilog, last with the option -f of Zilog; ccvq, the libc of the system
+last.o: last.c
+	$(CCVQ) $(CFLAGS) -c $(INC) last.c
+
+last: crt0-last.o last.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-last.o last.o $(LIBC_SYS)
+
+leave.o: leave.c
+	$(CCVQ) $(CFLAGS) -c $(INC) leave.c
+
+leave: crt0-leave.o leave.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-leave.o leave.o $(LIBC_SYS)
+
+crt0-300.s crt0-300s.s crt0-450.s crt0-clear.s crt0-last.s crt0-leave.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
 crt0-300.o: crt0-300.s
 crt0-300s.o: crt0-300s.s
 crt0-450.o: crt0-450.s
 crt0-clear.o: crt0-clear.s
+crt0-last.o: crt0-last.s
+crt0-leave.o: crt0-leave.s
 
-crt0-300.o crt0-300s.o crt0-450.o crt0-clear.o:
+crt0-300.o crt0-300s.o crt0-450.o crt0-clear.o crt0-last.o crt0-leave.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a:
 
 install: $(PROGS)
-	sh ../../mkdirs.sh $(PREFIX)/usr/bin
+	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/usr/bin
 	cp 300       $(PREFIX)/usr/bin/300   ; $(STRIP) $(PREFIX)/usr/bin/300   ; chmod 755 $(PREFIX)/usr/bin/300
 	cp 300s      $(PREFIX)/usr/bin/300s  ; $(STRIP) $(PREFIX)/usr/bin/300s  ; chmod 755 $(PREFIX)/usr/bin/300s
 	cp 450       $(PREFIX)/usr/bin/450   ; $(STRIP) $(PREFIX)/usr/bin/450   ; chmod 755 $(PREFIX)/usr/bin/450
 	cp clear     $(PREFIX)/usr/bin/clear ; chmod 755 $(PREFIX)/usr/bin/clear
+	cp leave     $(PREFIX)/usr/bin/leave ; $(STRIP) $(PREFIX)/usr/bin/leave ; chmod 755 $(PREFIX)/usr/bin/leave
+	cp last      $(PREFIX)/bin/last      ; $(STRIP) $(PREFIX)/bin/last      ; chmod 755 $(PREFIX)/bin/last
 	cp which.csh $(PREFIX)/usr/bin/which ; chmod 755 $(PREFIX)/usr/bin/which
 
 clean:
-	rm -f $(PROGS) 300.o 300s.o 450.o clear.o crt0-clear.o crt0-clear.s crt0-300.o crt0-300.s crt0-300s.o crt0-300s.s crt0-450.o crt0-450.s
+	rm -f $(PROGS) 300.o 300s.o 450.o clear.o last.o leave.o crt0-clear.o crt0-clear.s crt0-last.o crt0-last.s crt0-leave.o crt0-leave.s crt0-300.o crt0-300.s crt0-300s.o crt0-300s.s crt0-450.o crt0-450.s
 
 .PHONY: all install clean

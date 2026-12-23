@@ -8,7 +8,6 @@
 .profile
 bin/.contents
 bin/acctcom
-bin/last
 bin/tar
 dev/.contents
 dev/console
@@ -116,7 +115,6 @@ usr/bin/SYS
 usr/bin/crypt
 usr/bin/isrio
 usr/bin/learn
-usr/bin/leave
 usr/bin/nroff
 usr/bin/nroffv7
 usr/bin/plz
