@@ -107,7 +107,7 @@
    "size_orig": 156,
    "status": "exact",
    "kind": "proven",
-   "note": "TZ is emptied (`*getenv(\"TZ\") = '\\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625). #ifdef ZEUS: the libc of WEGA would take EST."
+   "note": "TZ is emptied (`*getenv(\"TZ\") = '\\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625)."
   },
   "logcls": {
    "file": "logent.c",

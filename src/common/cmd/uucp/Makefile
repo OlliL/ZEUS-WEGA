@@ -42,8 +42,7 @@ CRT0MODE =
 
 PROGS = uuname uuclean uulog uustat uusub uucp uux uuxqt uucico
 
-# vdef: the system of the last build (vdef.sh)
-HDR = uucp.h uust.h uusub.h pk.h pk.p vdef
+HDR = uucp.h uust.h uusub.h pk.h pk.p
 
 # the modules in the order of the original programs
 UUNAMEO = s83/uuname.o s83/uucpname.o s83/uucpdefs.o
@@ -77,21 +76,16 @@ SRC31 = uucpdefs.c uuxqt.c cico.c conn.c cntrl.c pk0.c pk1.c gio.c anyread.c anl
 all: $(PROGS)
 
 .c.o:
-	$(CCVM) $(CFLAGS) $(VDEF) -c $(INC) $<
+	$(CCVM) $(CFLAGS) -c $(INC) $<
 
 $(UULOGO) uustat.o lastpart.o cpmv.o us_open.o getpwinfo.o uusub.o uidset.o $(UUCPO) uux.o anyread.o getprm.o: $(HDR)
 
-vdef: FORCE
-	sh ../../../vdef.sh '$(VDEF)'
-
-FORCE:
-
 s83/done: $(SRC83) $(HDR) stands stand.sh
-	sh stand.sh s83 "$(CCV1)" "$(CFLAGS) $(VDEF)" "$(INCS)" $(M83)
+	sh stand.sh s83 "$(CCV1)" "$(CFLAGS)" "$(INCS)" $(M83)
 	echo done > $@
 
 s31/done: $(SRC31) $(HDR) stands stand.sh
-	sh stand.sh s31 "$(CCVM)" "$(CFLAGS) $(VDEF) -DDBFLUSH" "$(INCS)" $(M31)
+	sh stand.sh s31 "$(CCVM)" "$(CFLAGS) -DDBFLUSH" "$(INCS)" $(M31)
 	echo done > $@
 
 uuname: crt0-uuname.o s83/done $(LIBC_V9)
@@ -204,7 +198,7 @@ install: $(PROGS)
 /lib/libc.a:
 
 clean:
-	rm -f $(PROGS) *.o crt0-*.s vdef
+	rm -f $(PROGS) *.o crt0-*.s
 	rm -rf s83 s31
 
 .PHONY: all install clean

@@ -15,7 +15,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | conn | 0x0e06 | The line of L.sys may say passive. |
 | direct | 0x14ba | The DEBUG texts print the word "dcname" in place of the device (issue #630). |
 | pkopen | 0x3aa2 | pk0.c includes uucp.h and <sgtty.h> behind <sys/buf.h>: found by the number of symbols the frames of the module need (a guess that fits). |
-| mlogent | 0x5788 | TZ is emptied (`*getenv("TZ") = '\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625). #ifdef ZEUS: the libc of WEGA would take EST. |
+| mlogent | 0x5788 | TZ is emptied (`*getenv("TZ") = '\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625). |
 | syslog | 0x5840 | TZ is emptied as in mlogent (issue #625). |
 | assert | 0x624a | TZ is emptied as in mlogent (issue #625). |
 | onelock | 0x6bd0 | The write of the pid stands in a block with locals of its own (the frame). |

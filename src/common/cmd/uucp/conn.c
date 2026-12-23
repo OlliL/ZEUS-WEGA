@@ -737,9 +737,7 @@ char *s;
 		Retrytime  = rtime * 60;
 	}
 
-#ifdef ZEUS
 	*getenv("TZ") = '\0';
-#endif
 	time(&clock);
 	tp = localtime(&clock);
 	while (isalpha(*s)) {

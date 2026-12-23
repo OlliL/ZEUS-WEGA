@@ -6,7 +6,8 @@ One entry per release, seen from the release before it. Each program in short fo
 
 ### New Features
 
-- **libc** `tzset` (ZEUS only): without TZ the zone, its names and the daylight flag come from `ftime` (the kernel); WEGA 3.1 took EST, EDT and 5 hours, and WEGA still does.
+- **libc** `tzset`: without TZ the zone, its names and the daylight flag come from `ftime` (the kernel); WEGA 3.1 took EST, EDT and 5 hours. On WEGA a zone outside the table of the names is safe (#586) and 10 hours and more do not overflow (#632).
+- **kernel** (WEGA): `DSTFLAG` is 1: summer time also without TZ, as with TZ=MEZ-1MES.
 - **libc**, **include** `stdio.h`: stdio takes 40 open files (`_NFILE`); WEGA 3.1 took 20.
 - **include** `termio.h`: `EXTB`; `EXTA` is 016 (on the P8000 both 19200 baud as before).
 - **libc** `dial`, `undial` (new): a line to a remote through L-devices, the ACU described by the acucap data base (libacu).

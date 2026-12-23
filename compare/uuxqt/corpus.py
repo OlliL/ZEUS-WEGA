@@ -14,7 +14,7 @@ CANDIDATES = {'wega': 'src/common/cmd/uucp/uuxqt'}
 SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
 VERSION = '3.21'
 INSTALLED = True
-ENV = {'TZ': 'MEZ-1'}	# the original empties TZ and takes the zone of the kernel (-60 in the emulator); the build for WEGA keeps TZ
+ENV = {'TZ': 'MEZ-1'}	# set, not used: the programs empty TZ and take the zone of the kernel (-60 and summer time in the emulator); without TZ they write to address 0 (issue #625)
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/uucp/', 'usr/spool/uucppublic', 'usr/spool/uucppublic/', 'usr/spool/mail/', 'usr/lib/uucp/', 'usr/work/', 'bin/pwd', 'tmp/']	# the spool, the sequence number, the mail, the files the cases copy
 

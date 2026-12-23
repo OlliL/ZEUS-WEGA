@@ -2298,7 +2298,8 @@ shipped `libc.a` and `slibc.a`. All identical.
   the magic `FF 65` are packed by hand; widths of the Z8000 are kept where visible (uid/gid are
   signed chars, dates 32 bit).
 - `tv` prints with the WEGA `ctime`, not with the host's: `host/tools/lib/wctime.c` is a port of
-  `src/common/lib/libc/common/gen/ctime.c`. Without `TZ` the time zone is EST5EDT with the US rule of that time
+  the `ctime.c` of WEGA 3.1 (`src/common/lib/libc/common/gen/ctime.c`, which without `TZ` asks the kernel since
+  2026-12-23: WEGA -60 minutes with summer time). In `tv`, without `TZ` the time zone is EST5EDT with the US rule of that time
   (last Sunday in April to last Sunday in October, special days in 1974/75); `TZ` has the form
   `ESTn` or `ESTnEDT` (e.g. `MET-1MEST`), the same as on WEGA. Verified with `-e TZ=...` in the oracle.
 - Temporary files: `mkstemp` instead of `mktemp`; the `l` option keeps them in the current directory.

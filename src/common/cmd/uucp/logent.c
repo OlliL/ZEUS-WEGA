@@ -69,9 +69,7 @@ FILE *fp;
 
 	if (!pid)
 		pid = getpid();
-#ifdef ZEUS
 	*getenv("TZ") = '\0';
-#endif
 	time(&clock);
 	tp = localtime(&clock);
 	fprintf(fp, "%s %s ", User, Rmtname);
@@ -113,9 +111,7 @@ char *text;
 	FILE *fp;
 	char *getenv();
 
-#ifdef ZEUS
 	*getenv("TZ") = '\0';
-#endif
 	time(&clock);
 	tp = localtime(&clock);
 	fp = fopen(SYSLOG, "a");

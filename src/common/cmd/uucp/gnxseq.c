@@ -58,9 +58,7 @@ char *rmtname;
 
 		/*  found name  */
 		count = ++ct;
-#ifdef ZEUS
 		*getenv("TZ") = '\0';
-#endif
 		time(&clock);
 		tp = localtime(&clock);
 		fprintf(fp1, "%s %d %d/%d-%d:%02d\n", name, ct,

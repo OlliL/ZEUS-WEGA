@@ -66,3 +66,12 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   ed is put aside, a question for the owner: ZEUS's (11/15/84) is the ed of System V (`@(#)ed.nocrypt.c 1.1`: -p, tab stops of fspec); the nearest
   source is ed.c of Ultrix 3.1 in the unix-history-archive, which so far may be copied from for libraries only.
   Not yet: the other programs of several files.
+
+Zone without TZ (owner, 2026-12-23): WEGA has ZEUS's tzset too, `#ifdef ZEUS` in ctime.c only keeps the two faults of the original (#586, #632);
+DSTFLAG 1 in the WEGA kernel (and in z8k-emu); the eight `#ifdef ZEUS` around the emptied TZ in uucp are gone. Corpora of WEGA run with
+TZ=EST5EDT, what the libc of the originals takes without TZ. WEGA is not byte-identical in any component any more (owner).
+
+Review of the `#ifdef ZEUS`/`WEGA` with the owner (from 2026-12-23): one after the other, decided and noted here, all done together at the end.
+Order: 1 NSIG (adb, ps, pstat); 2 plzcg; 3 uimage; 4 m4; 5 LOAD; 6 adb version; 7 kernel name; 8 user name (su, init); 9 system name in texts
+(fsck, fsdb, str, spooler); 10 fse. Decisions:
+- 1 NSIG: the include of <sys/signal.h> stands for both systems, the three #ifdef go; param.h of WEGA stays (owner; the double definition is silent, measured).

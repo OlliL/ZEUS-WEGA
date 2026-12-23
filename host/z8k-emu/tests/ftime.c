@@ -1,4 +1,4 @@
-/* ftime (sc 35): the time as time() gives it, Timezone -60 and Dstflag 0 of the kernel, the millisecond below 1000 */
+/* ftime (sc 35): the time as time() gives it, Timezone -60 and Dstflag 1 of the kernel, the millisecond below 1000 */
 struct timeb { long time; unsigned short millitm; short timezone; short dstflag; } tb;
 long time();
 

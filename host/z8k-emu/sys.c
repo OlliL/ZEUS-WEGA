@@ -370,7 +370,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		return sc_res(c, r); }
 	case 13: {	/* time; "time SECONDS" of the machine fixes it (reproducible builds: ver.c is made by chkout from $D$) */
 		return sc_long(c, guest_time()); }
-	case 35: {	/* ftime(tp): struct timeb (seconds, milliseconds, Timezone, Dstflag) as the kernel of WEGA: -60, 0 (conf/wpar.c) */
+	case 35: {	/* ftime(tp): struct timeb (seconds, milliseconds, Timezone, Dstflag) as the kernel of WEGA: -60, 1 (h/sysparm.h) */
 		long ft; struct timespec ts; uint8_t b[10] = { 0 };
 		p = a_ptr(&a);
 		clock_gettime(CLOCK_REALTIME, &ts);
@@ -380,6 +380,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		for (j = 0; j < 4; j++) b[j] = (uint8_t)(ts.tv_sec >> (24 - 8 * j));
 		b[4] = (uint8_t)(i >> 8); b[5] = (uint8_t)i;
 		b[6] = (uint8_t)(-60 >> 8); b[7] = (uint8_t)-60;
+		b[9] = 1;
 		gwrite(c, p, b, sizeof b);
 		return sc_ok(c, 0); }
 	case 14:	/* mknod (mkdir uses this for directories); a device: a special file (dev.c), the number j = major << 8 | minor */

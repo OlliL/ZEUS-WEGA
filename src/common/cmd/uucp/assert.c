@@ -27,9 +27,7 @@ char *s1, *s2;
 	if (errlog == NULL)
 		return;
 
-#ifdef ZEUS
 	*getenv("TZ") = '\0';
-#endif
 	pid = getpid();
 	fprintf(errlog, "ASSERT ERROR (%.9s)  ", Progname);
 	fprintf(errlog, "pid: %d  ", pid);

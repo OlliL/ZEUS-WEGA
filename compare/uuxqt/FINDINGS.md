@@ -14,7 +14,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | badfiles is neither initialised nor set back for the next X. file (issue #627); the command is not emptied between two X. files (issue #40). |
 | argok | 0x0ad0 | New in ZEUS: the allowed commands are the words of /usr/lib/uucp/L-cmds, Any allows all; the file is not closed, a command in ` ` is refused only as the first word (issue #626). |
-| mlogent | 0x10be | TZ is emptied (`*getenv("TZ") = '\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625). #ifdef ZEUS: the libc of WEGA would take EST. |
+| mlogent | 0x10be | TZ is emptied (`*getenv("TZ") = '\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625). |
 | syslog | 0x1176 | TZ is emptied as in mlogent (issue #625). |
 | assert | 0x18ec | TZ is emptied as in mlogent (issue #625). |
 | onelock | 0x2272 | The write of the pid stands in a block with locals of its own (the frame). |

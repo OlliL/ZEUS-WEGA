@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| mlogent | 0x11d8 | TZ is emptied (`*getenv("TZ") = '\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625). #ifdef ZEUS: the libc of WEGA would take EST. |
+| mlogent | 0x11d8 | TZ is emptied (`*getenv("TZ") = '\0'`), so that localtime takes the zone of the kernel (ftime); without TZ in the environment this writes to address 0 (issue #625). |
 | syslog | 0x1290 | TZ is emptied as in mlogent (issue #625). |
 | assert | 0x16b6 | TZ is emptied as in mlogent (issue #625). |
 | onelock | 0x2014 | The write of the pid stands in a block with locals of its own (the frame). |

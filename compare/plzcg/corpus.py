@@ -29,13 +29,13 @@ B = 'src/common/cmd/plz/cg/build/'
 # host: the C99 port (host/PLZ/z8000/plzcg), the passes in one program, with fixes the original does not have: compare/plzsys/plzhost.py
 CANDIDATES = {'wega': B + 'plzcg', 'host': 'host/PLZ/z8000/plzcg/plzcgz8000'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
-HOST_ENV = {'SOURCE_DATE_EPOCH': '400003600'}	# the date of the listing is UTC then: the time of TIME in its zone
+HOST_ENV = {'SOURCE_DATE_EPOCH': '400007200'}	# the date of the listing is UTC then: the time of TIME in its zone, summer time
 # the passes come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/plzcg takes DIR/plzcg2 ...
 _BD = os.path.dirname(os.environ['CORPUS_BIN_WEGA']) + '/' if os.environ.get('CORPUS_BIN_WEGA') else B
 COMPANIONS = {'wega': dict(('usr/lib/' + f, _BD + f) for f in ('plzcg2', 'plzcg2d', 'plzcg3', 'plzcg3d'))}
 TIMEOUT = 120
-# ctime of the original (V7) takes the time zone of the kernel (MET), that of the shipped libc the variable TZ
-TIME = 'machine: time 400000000\nenv: TZ=MET-1\n'
+# ctime of the original (V7) takes the time zone of the kernel (MET, summer time), that of the shipped libc the variable TZ
+TIME = 'machine: time 400000000\nenv: TZ=MET-1MES\n'
 
 
 def zcode(work):
@@ -91,4 +91,4 @@ def generate(g):
         yield g.case(p, prepare_file, TIME + ALL, name='cat_' + name, sources=[p])
     for name, p in plzgen.tree():
         yield g.case(p, prepare_file, TIME + STEPS, name='tree_' + name, sources=[p])
-    yield from casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'plzcg t.z', first='t.p', prefix=('machine: time 400000000', 'env: TZ=MET-1'))
+    yield from casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'plzcg t.z', first='t.p', prefix=('machine: time 400000000', 'env: TZ=MET-1MES'))

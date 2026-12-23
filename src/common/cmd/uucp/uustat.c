@@ -263,9 +263,7 @@ struct us_ssf *s;
 	struct tm *tp, *localtime();
 	char *getenv();
  
-#ifdef ZEUS
 	*getenv("TZ") = '\0';
-#endif
 	tp = localtime(&s->sti);
 	printf("%.7s\t%02.2d/%02.2d-%02.2d:%02d\t%s\n",s->sysname,tp->tm_mon+1,
 		tp->tm_mday, tp->tm_hour, tp->tm_min, us_stext[s->sstat]);
@@ -279,9 +277,7 @@ struct us_rsf *u;
 	struct tm *tp, *localtime();
 	char *getenv();
  
-#ifdef ZEUS
 	*getenv("TZ") = '\0';
-#endif
 	tp = localtime(&u->qtime);
 	printf("%.4s\t%.7s\t%.7s",u->jobn,u->user,u->rmt);
 	printf("\t%02.2d/%02.2d-%02.2d:%02d", tp->tm_mon+1, tp->tm_mday,
