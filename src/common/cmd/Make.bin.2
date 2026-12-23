@@ -68,12 +68,12 @@ find.o: find.c
 find: crt0-find.o find.o $(LIBC_SYS)
 	$(LD) -e start -o $@ crt0-find.o find.o $(LIBC_SYS)
 
-# df: System III df.c as WEGA changed it: the mount table of Nmount entries (getnmount: nlist of /wega, /dev/kmem, calloc), free blocks counted from the super-block (no ustat), sync; partial: alloc, calloc
+# df: System III df.c as ZEUS 3.21 has it (1.7 05/29/84: the options in one argument, ustat or the super block, the check for a file system)
 df.o: df.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) df.c
+	$(CCVM) $(CFLAGS) -c $(INC) df.c
 
-df: crt0-df.o df.o $(LIBC_V6)
-	$(LD) -e start -o $@ crt0-df.o df.o $(LIBC_V6)
+df: crt0-df.o df.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-df.o df.o $(LIBC_SYS)
 
 # time: written from /bin/time (WEGA's own output); register p in front of the longs (its frame place, OLD_D1)
 time.o: time.c

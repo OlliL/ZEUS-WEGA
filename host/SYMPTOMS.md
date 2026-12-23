@@ -95,6 +95,8 @@ Cause: the original declares a local (or a register variable) that nothing uses;
 Remedy:
   1. An unused local of the size of the gap, at the place the offsets say (the first declared has the lowest offset); a
      register variable that the original saves but never uses: an unused `register` declaration (Plexus and PCC have them).
+  1a. A second long temporary (`ldl %8(r15),rr6` in front of `ldl %4(r15),rr6`): an assignment inside a condition that also converts
+     (unsigned long product into a long); as a statement of its own in front of the `if` it is gone (df printit, ZEUS 3.21).
   2. v1 (OLD_D1): move the `register` declaration to the free word (date main, time main).
   2a. v1 (OLD_D87): one word more above the autos, the code equal: an && without a call on the left of a || in a
      condition with a call reserves a temporary it does not use (awk cgotofn); no source form.
@@ -136,19 +138,19 @@ Remedy:
   11. A few bytes too many (ZEUS 3.21, cparse clocal, 26 against 24, 2026-12-22): `return( p )` of a pointer reserves a
      temporary of 4 bytes above the locals of the block that is open. Directly behind a block with locals it lies above
      those; in a `{ }` of its own (`else { ...; return( p ); }`) codgen gets the base anew at the brace.
-Examples (98, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, awk
-  cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkout putline, codgen allo, cparse defid, cparse argdebug,
-  cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse lookup, csh
-  echo, date main, datem date, datem tim, expr advance, flow mktrace, flow tmprm, gopt eread, gopt talloc, gopt wrtree,
-  gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt
-  countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld
-  index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu
-  agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, passwd main, plz suffix, popt findcopy, ps
-  access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse
-  clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, shut
-  broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, time main,
-  ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname, whois find,
-  whois setfield, whois setstr, whois update
+Examples (100, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb printregs, at
+  filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkout putline, codgen allo, cparse defid,
+  cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse
+  lookup, csh echo, date main, datem date, datem tim, df printit, expr advance, flow mktrace, flow tmprm, gopt eread,
+  gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt
+  initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist,
+  gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW
+  _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, passwd main, plz
+  suffix, popt findcopy, ps access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch,
+  scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh
+  await, sh e3, shut broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof,
+  time main, ttyconfig main, ttyconfig readdev, uimage putsym, whois newuser, whois init, whois lower, whois oldname,
+  whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -761,8 +763,8 @@ Remedy: the number of jumps behind a statement decides (sucomp); `m->reg = n->re
   Also: `p = l; return (p);` and `p = f(..); return (p);` in the arms cross-jump to the common return (cparse clocal);
   `goto ret` into the last case without a default (codgen rsfreeall); `for (;;)` with a copy in each arm: comjump keeps
   the earlier copy (doscopy dosout).
-Examples (8, generated): adb runpcs, cas stenter, dqueuer dispatch, gopt operand, gopt bsize, gopt settmptable, gopt
-  vnumber, look main
+Examples (9, generated): adb runpcs, cas stenter, dqueuer dispatch, gopt operand, gopt bsize, gopt settmptable, gopt
+  vnumber, look main, man main
 
 ### S-CALL-MERGED  one call in the original, two (or more) in the source
 Keywords: merged call, one call site, two calls, tail merging, comjump, ld r3,r2, ld r2,r3, copy and back, value stored twice, temporary
@@ -935,14 +937,14 @@ Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, ori
 Seen: the original does something wrong or useless; the right code would differ.
 Remedy: rebuild the bug and enter it in "Bugs and quirks of the originals" (`KNOWLEDGE.md`); fixed only when the owner
   says so.
-Examples (92, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
+Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb setsym, adb chgdmap, bc yyinit, bcmp main, bd
   main, cas yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen
   uerror2, codgen cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csplit compile, ctags pfnote, ctags
-  yylex, cu main, datem main, datem date, daytime main, df getnmount, error unquote, ex dosub, expr rel, expr compile,
-  file plzcom, file english, getfile main, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1,
-  gopt cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, libcurses wdelch,
-  libdm _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd
-  main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount,
-  scodgen regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk
-  main, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process,
-  uimage args, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock
+  yylex, cu main, datem main, datem date, daytime main, error unquote, ex dosub, expr rel, expr compile, file plzcom,
+  file english, getfile main, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees,
+  gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, libcurses wdelch, libdm _intty,
+  libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main,
+  plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen regargs,
+  scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp,
+  troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois
+  cpfile, whois modify, whois field, whois any, whois update, whois unlock

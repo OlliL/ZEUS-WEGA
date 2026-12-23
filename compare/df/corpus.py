@@ -1,6 +1,5 @@
-"""Corpus of df (host/recon/corpusrun.py): the original /bin/df against the build (src/common/cmd/df.c: System III df.c as WEGA changed
-it, ccv1, libc-v9.a), on the cases of compare/df/tests.txt (host/recon/casefile.py): the options, an unknown option, the
-start (nlist of /wega, /dev/kmem) as the emulator gives it."""
+"""Corpus of df (host/recon/corpusrun.py): the original /bin/df against the build (src/common/cmd/df.c as ZEUS 3.21 has
+it, 1.7), on the cases of compare/df/tests.txt (host/recon/casefile.py): the options, an unknown option, /etc/mnttab, file systems."""
 import os
 import sys
 
@@ -12,7 +11,8 @@ NAME = 'df'
 ORIG = 'bin/df'
 PROG = 'df'
 CANDIDATES = {'wega': 'src/common/cmd/df'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 TIMEOUT = 60
 
 

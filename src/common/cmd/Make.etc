@@ -73,12 +73,12 @@ mknod.o: mknod.c
 mknod: crt0-mknod.o mknod.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-mknod.o mknod.o $(LIBC_V9)
 
-# labelit: System III labelit.c as WEGA changed it (2.2 02/11/83), ccv1, libc-v16 (with more and init)
+# labelit: System III labelit.c as ZEUS 3.21 has it (3.4 06/12/84)
 labelit.o: labelit.c
-	$(CCV1) $(CFLAGS) $(OLDV7) -c $(INC) labelit.c
+	$(CCVM) $(CFLAGS) -c $(INC) labelit.c
 
-labelit: crt0-labelit.o labelit.o $(LIBC_V16)
-	$(LD) -e start -o $@ crt0-labelit.o labelit.o $(LIBC_V16)
+labelit: crt0-labelit.o labelit.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-labelit.o labelit.o $(LIBC_SYS)
 
 # ncheck: System III ncheck.c with the WEGA sccsid (2.1 11/18/83), the shipped cc (ccvm adds a frame word to pname, lookup, getline) and libc, split I/D
 ncheck.o: ncheck.c

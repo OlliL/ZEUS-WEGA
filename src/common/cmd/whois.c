@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]whois.c\t2.5  11/18/83 14:57:49 - Zilog Inc.";
+static char sccsid[] = "@[$]whois.c\t2.5  02/29/84 17:09:26 - Zilog Inc.";
 
 /*
  * whois - the data base of the users of the system (/etc/whois, whois(5)): login name, actual name, office
@@ -8,7 +8,7 @@ static char sccsid[] = "@[$]whois.c\t2.5  11/18/83 14:57:49 - Zilog Inc.";
  *	whois -a name		the entry by the actual name
  *	whois -m		add or modify the entry of the caller
  *
- * WEGA 3.1 has no source of it: written from the binary (/usr/bin/whois); the names of the functions and
+ * There is no source of it: written from the binary (/usr/bin/whois); the names of the functions and
  * variables are guessed.
  */
 
@@ -21,6 +21,8 @@ static char sccsid[] = "@[$]whois.c\t2.5  11/18/83 14:57:49 - Zilog Inc.";
 #include <pwd.h>
 #include <grp.h>
 #include <sys/dir.h>
+#include <sgtty.h>
+#include <fatal.h>
 
 #define LOGIN	0
 #define ACTUAL	1
@@ -35,6 +37,7 @@ char	*newuser();
 char	*oldname();
 long	ftell();
 int	intr();
+int	timeout();
 
 char	*fields[] = {
 	"Login name",
@@ -120,10 +123,12 @@ char *from, *to;
 		error('S', "%s: cannot open", from);
 	if ((out = fopen(to, "w")) == NULL)
 		error('S', "%s: cannot open", to);
-	for (c = getc(in); !feof(in); c = getc(in)) {
+	for (alarm(2), c = getc(in), alarm(0); !feof(in); alarm(2), c = getc(in), alarm(0)) {
 		if (ferror(in))
 			error('S', "%s: error on input", from);
+		alarm(2);
 		putc(c, out);
+		alarm(0);
 		if (ferror(out))
 			error('S', "%s: error on output", out);
 	}
@@ -178,27 +183,16 @@ modify()
 			if (getline(&line, stdin) == 0)
 				continue;
 			n = which(line, fields);
-#ifdef SHIPPED
-			/* the original prints these without the argument: %s is what r6 holds */
-			if (n == -1)
-				printf("%s: not a valid field\n", line);
-			else if (n == -2)
-				printf("%s: ambiguous field name\n", line);
-#endif
 			cfree(line);
 			switch (n) {
 			case -1:
-#ifndef SHIPPED
-				printf("%s: not a valid field\n");
-#endif
+				printf("%s: not a valid field\n", line);
 				break;
 			case LOGIN:
 				warning('s', "You cannot modify the login name field");
 				break;
 			case -2:
-#ifndef SHIPPED
-				printf("%s: ambiguous field name\n");
-#endif
+				printf("%s: ambiguous field name\n", line);
 				break;
 			default:
 				printf("\n%-20s", fields[n]);
@@ -302,7 +296,9 @@ char c;
 
 	p = buf;
 	for (;;) {
+		alarm(2);
 		*p = getc(fp);
+		alarm(0);
 		if (c == '\\' && *p == '\n') {
 			p--;
 			continue;
@@ -394,8 +390,12 @@ FILE *fp;
 	char c, prev;
 	long pos;
 
-	while ((c = getc(fp)) == ' ' || c == '\t')
-		;
+	do {
+		if (fp != stdin)
+			alarm(2);
+		c = getc(fp);
+		alarm(0);
+	} while (c == ' ' || c == '\t');
 	if (c == '\n' && fp != stdin)
 		error('s', "blank line encountered - not allowed");
 	if (feof(fp))
@@ -413,7 +413,9 @@ FILE *fp;
 	}
 	n = 0;
 	for (;;) {
+		alarm(2);
 		c = getc(fp);
+		alarm(0);
 		if (prev == '\\' && c == '\n')
 			continue;
 		if (c == '\n' || feof(fp))
@@ -486,6 +488,7 @@ char *argv[];
 	register i;
 	int uid;
 
+	signal(SIGALRM, timeout);
 	init();
 	if (argv[1][0] == '-') {
 		switch (argv[1][1]) {
@@ -575,17 +578,16 @@ char *path;
 }
 
 /*
- * Eleven unused externs: the cparse table entries the vm words of setstr and
- * update need (increment 171, compare/whois/findings.json).
+ * Seven unused externs: the cparse table entries the vm words of setstr and
+ * update need (compare/whois/findings.json).
  */
-extern int	w0, w1, w2, w3, w4, w5, w6, w7, w8, w9, w10;
+extern int	w0, w1, w2, w3, w4, w5, w6;
 
 find(flag, name)
 int flag;
 char *name;
 {
 	register char *e;
-	int unused;
 
 	if (fseek(db, 0L, 0) == -1)
 		error('s', "cannot reposition input");
@@ -809,12 +811,13 @@ lock()
 	lk.lkoff = 0L;
 	if ((lfp = fopen(dbfile, "a")) == NULL)
 		error('s', "can't open database");
-	if ((l1 = lkdata(fileno(lfp), LKEXCLUSIVE | LKEXP, &lk)) == -1L)
-		error('s', "database is being modified by another user: please try later");
-	if ((lfp2 = fopen(copyfile, "a")) == NULL)
-		unlock(-1);
-	if ((l2 = lkdata(fileno(lfp2), LKEXCLUSIVE | LKEXP, &lk)) == -1L)
-		unlock(-1);
+	alarm(2);
+	l1 = lkdata(fileno(lfp), LKEXCLUSIVE | LKEXP, &lk);
+	alarm(0);
+	lfp2 = fopen(copyfile, "a");
+	alarm(2);
+	l2 = lkdata(fileno(lfp2), LKEXCLUSIVE | LKEXP, &lk);
+	alarm(0);
 }
 
 unlock(n)
@@ -823,4 +826,9 @@ unlock(n)
 		error('s', "database can't be unlocked");
 	if ((l2 = unlk(fileno(lfp2), LKEXP | LKNOBLOCK, &lk)) == -1L)
 		error('s', "database can't be unlocked");
+}
+
+timeout()
+{
+	error('s', "database is being modified by another user: please try later");
 }

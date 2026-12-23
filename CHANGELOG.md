@@ -33,6 +33,11 @@ One entry per release, seen from the release before it. Each program in short fo
 - **mount**, **umount**, **setmnt**: 64 mounted file systems (WEGA 3.1: 40).
 - **datem**: years from 70 on (WEGA 3.1: 81).
 - **file**: "executable , not stripped , ".
+- **at**: a memo file for the shell sets the variables of the environment with quotes and exports them.
+- **man**: without `/usr/man` the first directory of `/usr/lib/man.paths` that exists is taken.
+- **labelit**: the tape names of streamer and cartridge drives, tapes of `finc`, the i-node number of `ff` (`-n FF_INODE`), the number of i-nodes.
+- **whois**: gives up after 2 seconds when another user holds the data base.
+- **df**: several options in one argument; the free blocks and i-nodes come from `ustat` or the super block, only `-f` walks the free list; "is not a file system" for a device without one; `-t` prints the total blocks and i-nodes; it no longer needs `/dev/kmem` (#324).
 - **fsck**: the free list spacing assumed without one in the super block is 7 102 (WEGA 3.1: 9 72), up to 256 blocks in a cylinder.
 - **getty**: speed 8 (4800 baud); the speeds 0 and 1 are 300 and 1200 baud for the whole login (WEGA 3.1 changed the speed behind the name); VTIME 0 while the name is read.
 - **init**: no message of `perror` for a file or a program that does not open.
@@ -45,6 +50,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **rm** `-i` without a file: the question for a directory names it (#65, #223).
 - **fsck**: the counts of free blocks and free i-nodes in the super block are checked and set right (#285); a mounted file system is found with `ustat` (#284).
 - **init**: a terminal type of up to eight characters fits into TERM of the environment.
+- **whois**: the messages for a wrong field name show the name also in the byte-identical build (#562).
 - **ranlib**: long names in `__.SYMDEF` (#64).
 - **mkfs**: the block of the root directory is subtracted from the count of free blocks (#244).
 - **accton**: no second message "accton error::" behind its own (#32).

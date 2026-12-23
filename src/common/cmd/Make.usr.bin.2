@@ -198,12 +198,12 @@ whatis.o: whatis.c
 whatis: crt0-whatis.o whatis.o $(LIBC_V11)
 	$(LD) -e start -o $@ crt0-whatis.o whatis.o $(LIBC_V11)
 
-# whois: no source in WEGA 3.1 (not the network whois of BSD): written from the binary; whois.c 2.5 11/18/83, ccvm
+# whois: no source known (not the network whois of BSD): written from the binary; whois.c 2.5 02/29/84 of ZEUS 3.21
 whois.o: whois.c
 	$(CCVM) $(CFLAGS) -c $(INC) whois.c
 
-whois: crt0-whois.o whois.o
-	$(LD) -e start -o $@ crt0-whois.o whois.o $(LIBC)
+whois: crt0-whois.o whois.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-whois.o whois.o $(LIBC_SYS)
 
 # objhdr: a binary of Zilog (objhdr.c 1.5 11/18/83; ZEUS 3.21 has a later build of it), no source in WEGA 3.1: written
 # from the binary; ccvm, the shipped libc

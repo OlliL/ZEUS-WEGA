@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1",
+ "compiler": "ccvm",
  "binary": "/etc/labelit",
  "functions": {
   "start": {
@@ -44,7 +44,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "Quirks of the original (issue #278, Bugs and quirks): open(...) < 1 takes descriptor 0 as a failure (System III); WEGA's IFTAPE tests equal(s,\"rmt\",3) twice (the second test is dead), and /dev/rct; with -n the label is written without fsi ever opened (close of an unset local).",
+   "note": "Quirks of the original (issue #278, Bugs and quirks): open(...) < 1 takes descriptor 0 as a failure (System III); WEGA's IFTAPE tests equal(s,\"rmt\",3) twice (the second test is dead), and /dev/rct; with -n the label is written without fsi ever opened (close of an unset local). The names of the tapes of ZEUS, the header \"Finc\", ff inode; the writing in a function of its own; a third argument for a printf with two conversions (3.4 of ZEUS 3.21).",
    "deviations": [
     {
      "verdict": "wega",
@@ -62,6 +62,12 @@
     "0x004e"
    ],
    "note": "if(*s1 == *s2) {; as in System III: the empty statement costs nothing."
+  },
+  "label": {
+   "status": "exact"
+  },
+  "showusage": {
+   "status": "exact"
   }
  },
  "coverage": {

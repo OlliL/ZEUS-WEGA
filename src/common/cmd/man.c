@@ -1,11 +1,12 @@
-static char sccsid[] = "@[$]man.c\t1.10  09/28/83 10:43:25 - Zilog Inc";
+static char sccsid[] = "@[$]man.c\t1.11  05/28/84 21:19:29 - Zilog Inc";
 
 /*
- * man - print entries of the manual (WEGA)
+ * man - print entries of the manual
  *
  *	man [ section ] [ -options ] name ...
  *
- * The entry /usr/man/manS/name.S (or name.SC) is formatted by nroff -man (or
+ * The entry manS/name.S (or name.SC) of /usr/man, or of the first directory of
+ * /usr/lib/man.paths there is, is formatted by nroff -man (or
  * troff -man, behind neqn or eqn with -e) and shown by more -d (cat with -h,
  * view with -v).  The formatted page is kept in /tmp/man/name.S and shown again
  * while it is newer than the entry.  -w prints the path of the entry only.
@@ -38,6 +39,7 @@ int	wflag = 0;
 int	hflag = 0;
 int	vflag = 0;
 
+char	mandir[33];		/* the directory of the manual */
 int	pfd[10][2];
 int	ncmd;
 int	lastcmd;
@@ -56,19 +58,35 @@ main(argc, argv)
 int argc;
 char **argv;
 {
-	int uid;
-
 	argc--;
 	argv++;
-	uid = getuid();
-	setuid(uid);
+	setuid(getuid());
 	umask(0);
 	setsig();
 	setbuf(stdout, NULL);
 	mkcatdir();
-	if (chdir("/usr/man") < 0) {
-		printf("%s", "man: can't chdir /usr/man.\n");
-		exit(1);
+	strcpy(mandir, "/usr/man");
+	if (chdir(mandir) < 0) {
+		FILE *fp;
+		int found;
+
+		if ((fp = fopen("/usr/lib/man.paths", "r")) == NULL) {
+			printf("%s", "man:  can't find manual entries\n");
+			exit(1);
+		} else {
+			found = 0;
+			while (fgets(mandir, 33, fp)) {
+				mandir[strlen(mandir) - 1] = '\0';
+				if (chdir(mandir) >= 0) {
+					found = 1;
+					break;
+				}
+			}
+			if (!found) {
+				printf("man:  can't find manual entries\n");
+				exit(1);
+			}
+		}
 	}
 	for (; argc > 0; argc--, argv++) {
 		switch (**argv) {
@@ -106,6 +124,13 @@ ignsig()
 	signal(SIGINT, SIG_IGN);
 	signal(SIGQUIT, SIG_IGN);
 	signal(SIGTERM, SIG_IGN);
+}
+
+resetsig()
+{
+	signal(SIGINT, cleanup);
+	signal(SIGQUIT, cleanup);
+	signal(SIGTERM, cleanup);
 }
 
 cleanup()
@@ -212,7 +237,7 @@ char *name;
 			break;
 		default:
 			if (wflag) {
-				printf("%s", "/usr/man/");
+				printf("%s", mandir);
 				printf("%s\n", path);
 				break;
 			}
@@ -234,7 +259,7 @@ char *name;
 				continue;
 			default:
 				if (wflag) {
-					printf("%s", "/usr/man/");
+					printf("%s", mandir);
 					printf("%s\n", path);
 					found = 1;
 					break;
@@ -324,7 +349,7 @@ char *file;
 
 	ignsig();
 	if (wflag) {
-		printf("%s", "/usr/man/");
+		printf("%s", mandir);
 		printf("%s\n", path);
 	} else {
 		switch (fork()) {
@@ -349,7 +374,7 @@ char *file;
 			wait(&status);
 		}
 	}
-	setsig();
+	resetsig();
 }
 
 mkcmd(file)

@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "cc",
+ "compiler": "ccvm",
  "binary": "/usr/bin/man",
  "functions": {
   "start": {
@@ -35,6 +35,10 @@
    "kind": "proven",
    "callers": [
     "0x0000"
+   ],
+   "note": "/usr/lib/man.paths when there is no /usr/man; both ends with exit(1) in an if/else, so that popt joins them (1.11 of ZEUS 3.21).",
+   "symptoms": [
+    "S-TAIL"
    ]
   },
   "setsig": {
@@ -97,7 +101,7 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "found = 1 in each case of the switch of the section loop (behind the two printf of -w, behind showcat of the default, behind showcat of case 0), default with if (!nocat) showcat(tmp): with one found = 1 behind the switch codemove moves the block found = 1, increment, jump back to the first break (the -w one) and popt inverts the loop twice, the second time at the break of case 0 (4 bytes). Found 2026-12-08 by running every block order of the raw codgen output through the shipped popt (1050 of 35280 orders exact, all with the default and case 0 in front of the call) and then the source forms by script.",
+   "note": "found = 1 in each case of the switch of the section loop (behind the two printf of -w, behind showcat of the default, behind showcat of case 0), default with if (!nocat) showcat(tmp): with one found = 1 behind the switch codemove moves the block found = 1, increment, jump back to the first break (the -w one) and popt inverts the loop twice, the second time at the break of case 0 (4 bytes). Found 2026-12-08 by running every block order of the raw codgen output through the shipped popt (1050 of 35280 orders exact, all with the default and case 0 in front of the call) and then the source forms by script. The directory from mandir, without the / (issue #617).",
    "symptoms": [
     "S-LOOP-LAYOUT",
     "S-POPT-MOVE"
@@ -156,6 +160,9 @@
     "0x05a2",
     "0x08d6"
    ]
+  },
+  "resetsig": {
+   "status": "exact"
   }
  },
  "coverage": {

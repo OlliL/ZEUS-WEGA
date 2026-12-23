@@ -1,4 +1,4 @@
-static char sccsid[] = "@[$]at.c\t1.3  11/01/82 08:09:08 - Zilog Inc";
+static char sccsid[] = "@[$]at.c\t1.4  05/28/84 12:55:16 - Zilog Inc";
 /*
  * at time mon day
  * at time wday
@@ -9,6 +9,8 @@ static char sccsid[] = "@[$]at.c\t1.3  11/01/82 08:09:08 - Zilog Inc";
 #include <ctype.h>
 #include <time.h>
 #include <signal.h>
+
+extern int	errno;
 
 #define HOUR 100
 #define HALFDAY	(12*HOUR)
@@ -119,17 +121,26 @@ char **argv;
 		char **ep = environ;
 		while(*ep) {
 			i = 0;
-			if (csh) {
+			if (csh)
 				fprintf(file, "setenv ");
+			while ((c = (*ep)[i++]) != '=')
+				putc(c, file);
+			if (csh)
+				putc(' ', file);
+			else
+				putc('=', file);
+			putc('\'', file);
+			while ((c = (*ep)[i++]) != 0)
+				putc(c, file);
+			fprintf(file, "'\n");
+			if (!csh) {
+				fprintf(file, "export ");
+				i = 0;
 				while ((c = (*ep)[i++]) != '=')
 					putc(c, file);
-				fprintf(file, " '");
-				while ((c = (*ep)[i++]) != 0)
-					putc(c, file);
-				fprintf(file, "'\n");
-				ep++;
-			} else
-				fprintf(file, "%s\n", *ep++);
+				putc('\n', file);
+			}
+			ep++;
 		}
 	}
 	while((c = getc(ifile)) != EOF) {

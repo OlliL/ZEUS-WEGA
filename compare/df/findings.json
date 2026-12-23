@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv1 (with OLD_D53 since 2026-11-24, for nlist of libc-v9)",
+ "compiler": "ccvm",
  "binary": "/bin/df",
  "functions": {
   "start": {
@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "as System III, with the table of getnmount (M, Mp, nmount: names guessed) instead of M[NMOUNT] and the division of the read count.",
+   "note": "the options in one argument, the table M of 64 entries (1.7 of ZEUS 3.21).",
    "deviations": [
     {
      "verdict": "wega",
@@ -54,12 +54,15 @@
     "0x0000",
     "0x0042"
    ],
-   "note": "WEGA: no ustat; the free blocks counted with alloc in both branches, sync first.",
+   "note": "daddr_t is unsigned long, i a signed long: i / 64 > 65535L is extsl/divl, (daddr_t)i / 64 srll; the product is a statement of its own (inside the condition it takes a second temporary); the message is an array behind blkno (1.7 of ZEUS 3.21).",
    "deviations": [
     {
      "verdict": "wega",
      "reason": "the free blocks counted by alloc() in place of ustat"
     }
+   ],
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "alloc": {
@@ -81,28 +84,8 @@
    "callers": [
     "0x021e",
     "0x0320"
-   ]
-  },
-  "getnmount": {
-   "file": "df.c",
-   "orig": "0x042e",
-   "size_orig": 222,
-   "status": "exact",
-   "kind": "proven",
-   "callers": [
-    "0x0000",
-    "0x0042"
    ],
-   "note": "name guessed (no symbols); written from the code: nlist(\"/wega\") of _Nmount, read from /dev/kmem, calloc of the table; the test after calloc is mp == 0 (the parameter, not *mp: a bug of the original, kept).",
-   "symptoms": [
-    "S-QUIRK"
-   ],
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "not in the base"
-    }
-   ]
+   "note": "errno behind a printf (issue #616)."
   }
  },
  "note": "libc-v9.a: calloc 0_2 (the System III calloc with size declared int, not unsigned: num *= size takes size from r6, 2026-11-24), nlist 0_1 (ccv1 with OLD_D53: no return temporary in nlist, its frame over 1250 bytes; readby keeps it), stat, sync. The corpus is thin: the emulator has no /dev/kmem (increment 162).",

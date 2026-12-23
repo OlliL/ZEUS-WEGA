@@ -86,7 +86,7 @@
    "callers": [
     "0x021c"
    ],
-   "note": "quirk: the message of an output error passes the FILE pointer for %s",
+   "note": "quirk: the message of an output error passes the FILE pointer for %s. Alarm(2) around every read and write, a function timeout (2.5 of ZEUS 3.21).",
    "symptoms": [
     "S-QUIRK"
    ]
@@ -100,7 +100,7 @@
    "callers": [
     "0x0b42"
    ],
-   "note": "the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: \"%s: not a valid field\" and \"%s: ambiguous field name\" are printed without an argument (the %s prints what r6 holds; fixed under -DSHIPPED: the word typed, KNOWLEDGE.md); a caller without a passwd line only gets \"The password file says you don't exist\" (no newline) and goes on; at the end of the standard input the loop asks \"OK?\" for ever",
+   "note": "the plain else chain (n == 1: quit; n != 0: Huh??; else the field loop) gives the layout of popt; quirks: \"%s: not a valid field\" and \"%s: ambiguous field name\" are printed without an argument (the %s prints what r6 holds; fixed under -DSHIPPED: the word typed, KNOWLEDGE.md); a caller without a passwd line only gets \"The password file says you don't exist\" (no newline) and goes on; at the end of the standard input the loop asks \"OK?\" for ever. ZEUS 3.21: the messages get the word typed (behind its cfree).",
    "symptoms": [
     "S-POPT-MOVE",
     "S-QUIRK"
@@ -365,7 +365,7 @@
    "callers": [
     "0x0434"
    ],
-   "note": "`*pp = calloc(..); if (*pp == 0)` as two statements; vm words (OLDCC.md, \"vm\"): eleven new entries between oldname and setstr give those of setstr and update (11 in front of find, 11 or 12 in front of setstr, 48 in front of oldname); taken as eleven unused `extern int` in front of find (odd form, increment 171). No header of WEGA that a whois would include has that many; of all 85 only <disasm.h> and <sys/text.h> fit. Until 2026-12-16 two lines with 8 and 12 names.",
+   "note": "`*pp = calloc(..); if (*pp == 0)` as two statements; vm words (OLDCC.md, \"vm\"): eleven new entries between oldname and setstr give those of setstr and update (11 in front of find, 11 or 12 in front of setstr, 48 in front of oldname); taken as eleven unused `extern int` in front of find (odd form, increment 171). No header of WEGA that a whois would include has that many; of all 85 only <disasm.h> and <sys/text.h> fit. Until 2026-12-16 two lines with 8 and 12 names. ZEUS 3.21: seven unused externs in front of find and two unused headers (sgtty.h, fatal.h: 23 entries) give all vm words; the unused local of find is gone.",
    "symptoms": [
     "S-FRAME-SIZE",
     "S-ODD-FORM",
@@ -452,7 +452,7 @@
    "callers": [
     "0x021c"
    ],
-   "note": "",
+   "note": "No look at the results of lkdata any more (ZEUS 3.21).",
    "symptoms": []
   },
   "unlock": {
@@ -469,6 +469,9 @@
    "symptoms": [
     "S-QUIRK"
    ]
+  },
+  "timeout": {
+   "status": "exact"
   }
  },
  "coverage": {

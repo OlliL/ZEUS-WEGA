@@ -1,5 +1,5 @@
 """Corpus of whois (host/recon/corpusrun.py): the original /usr/bin/whois against the build (src/common/cmd/whois.c, written from the
-binary: no source of it in WEGA 3.1; ccvm, /lib/libc.a), on the cases of compare/whois/tests.txt (host/recon/casefile.py): the
+binary: no source of it known; 2.5 of ZEUS 3.21), on the cases of compare/whois/tests.txt (host/recon/casefile.py): the
 man pages (whois.1, whois.5) and every message and path of the binary. /etc/whois, /etc/local and /etc/passwd are copies in the
 layer (each case writes its own data base); -m writes /etc/whois anew and keeps the old one as /etc/owhois (whois.copy,
 whois.temp and the lock file /etc/passwd.tmp are removed again). Every case runs as root with fixed process numbers."""
@@ -14,9 +14,10 @@ NAME = 'whois'
 ORIG = 'usr/bin/whois'
 PROG = 'whois'
 CANDIDATES = {'wega': 'src/common/cmd/whois'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 TIMEOUT = 60
-ROOT_COPY = ['etc/whois', 'etc/passwd']
+ROOT_COPY = ['etc/passwd']	# ZEUS 3.21 has no /etc/whois
 ROOT_WRITES = ['etc/whois', 'etc/owhois', 'etc/whois.copy', 'etc/whois.temp', 'etc/passwd.tmp', 'etc/local', 'etc/w2/']
 PRE = ['machine: user 0 0', 'machine: pids']
 

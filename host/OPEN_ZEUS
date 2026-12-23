@@ -11,7 +11,6 @@ bin/acctcom
 bin/adb
 bin/chkin
 bin/csh
-bin/df
 bin/ed
 bin/edit
 bin/ex
@@ -115,7 +114,6 @@ etc/frec
 etc/icpcntrl
 etc/icpload
 etc/killall
-etc/labelit
 etc/makenewfs
 etc/mkmt
 etc/mktape
@@ -146,7 +144,6 @@ usr/bin/300s
 usr/bin/450
 usr/bin/SYS
 usr/bin/admin
-usr/bin/at
 usr/bin/cdc
 usr/bin/clear
 usr/bin/cpio
@@ -160,7 +157,6 @@ usr/bin/isrio
 usr/bin/learn
 usr/bin/leave
 usr/bin/lpr
-usr/bin/man
 usr/bin/nq
 usr/bin/nroff
 usr/bin/nroffv7
@@ -180,7 +176,6 @@ usr/bin/troffv7
 usr/bin/val
 usr/bin/vtzset
 usr/bin/which
-usr/bin/whois
 usr/bin/xq
 usr/boot
 usr/dict/.contents

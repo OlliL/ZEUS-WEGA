@@ -44,4 +44,6 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
   (regex.o: the frames of ccv1, the strings padded in front of the switch table).
   Also login (ccvz), getty, init (ccvm) and fsck (ccvz): issue #615 new, #284, #285 closed; UGETTY (WEGA only) is compiled with -DUGETTY,
   ugetty.sh is gone.
-  Not yet: df, at, man, whois, labelit, cpio, flow, ct, cu and the programs of several files.
+  Then df (rewritten: ustat or the super block), at, man, whois, labelit (all ccvm with LIBC_SYS): issues #616 to #618 new, #324, #353,
+  #562 closed.
+  Not yet: cpio, flow, ct, cu and the programs of several files.

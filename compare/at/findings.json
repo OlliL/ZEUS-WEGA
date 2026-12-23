@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0",
+ "compiler": "ccvm",
  "binary": "/usr/bin/at",
  "functions": {
   "start": {
@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "WEGA: a first line that starts with # is copied and switches the environment to csh (setenv NAME 'VALUE'); chmod(fname, 0440) at the end; int i and int csh declared in front of and behind the V7 locals (the frame offsets)",
+   "note": "WEGA: a first line that starts with # is copied and switches the environment to csh (setenv NAME 'VALUE'); chmod(fname, 0440) at the end; int i and int csh declared in front of and behind the V7 locals (the frame offsets). The environment for sh as NAME='value' and export NAME (1.4 of ZEUS 3.21).",
    "deviations": [
     {
      "verdict": "wega",
@@ -87,6 +87,10 @@
    "callers": [
     "0x0000",
     "0x0042"
+   ],
+   "note": "One symbol entry more in front of it (extern int errno, not used) gives i its vm word.",
+   "symptoms": [
+    "S-FRAME-SIZE"
    ]
   },
   "onintr": {

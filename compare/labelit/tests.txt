@@ -20,7 +20,7 @@ host: python3 $WEGA_HOST/tools/wegafs.py format z.img 300 500000000
 host: printf 'usr1\0\0back01' | dd of=z.img bs=1 seek=940 conv=notrunc 2>/dev/null
 step: labelit z.img
 expect: exit 0
-expect: output contains 'Current fsname: usr1, Current volname: back01, Blocks: 300'
+expect: output contains 'Current fsname: usr1, Current volname: back01, Blocks: 300, Inodes: '
 
 == relabel
 # man: labelit device fsname volume writes the new names into the super block; src: sleep 10 first, the names cut to 6
@@ -28,7 +28,7 @@ expect: output contains 'Current fsname: usr1, Current volname: back01, Blocks: 
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: labelit z.img root longvolume
 expect: exit 0
-expect: output contains 'NEW fsname = root, NEW volname = longvo -- DEL if wrong!!'
+expect: output contains 'NEW fsname = root, NEW volname = longvo, NEW ff inode =  -- DEL if wrong!!'
 
 == relabel-show
 # man: the new names are read back by a second labelit
@@ -42,7 +42,7 @@ expect: output contains 'Current fsname: usr, Current volname: p0042'
 # ---- tapes (src: IFTAPE) -------------------------------------------------------------------------------------------
 
 == tape-show
-# src: a tape: the volcopy header first ("Tape volume: ..., tape N of M tapes", "Written: ..."), then the file system
+# src: a tape: the volcopy header first ("Volcopy tape volume: ..., ff inode: ..., reel N of M reels", "Written: ..."), then the file system
 -- mktape.py
 import struct, sys
 h = sys.argv[1].encode().ljust(8, b'\0')[:8] + sys.argv[2].encode().ljust(6, b'\0')[:6]
@@ -53,7 +53,7 @@ host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 host: python3 mktape.py Volcopy vol1 3 1
 step: labelit rmt0
 expect: exit 0
-expect: output contains 'Tape volume: vol1, tape 1 of 3 tapes'
+expect: output contains 'Volcopy tape volume: vol1, ff inode: , reel 1 of 3 reels'
 
 == tape-later-reel
 # src: the device alone and a reel after the first: exit 0 behind the tape lines, no file system read
@@ -67,7 +67,7 @@ host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 host: python3 mktape.py Volcopy vol1 3 2
 step: labelit rmt0
 expect: exit 0
-expect: output contains 'tape 2 of 3 tapes'
+expect: output contains 'reel 2 of 3 reels'
 
 == tape-relabel
 # src: a tape relabelled: the header with the new volume and the file system behind it are written again
@@ -82,8 +82,18 @@ host: python3 mktape.py Volcopy vol1 1 1
 step: labelit rmt0 tfs tvol
 expect: exit 0
 
+== tape-ff-inode
+# src: -n and a sixth argument: no look at the label, the header gets "ff inode"; read back by a second labelit; the name snrmt0
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
+host: (dd if=/dev/zero bs=512 count=1; cat z.img) > snrmt0 2>/dev/null
+step: labelit snrmt0 tfs tvol -n 1234
+step: labelit snrmt0
+expect: output contains 'Skipping label check!'
+expect: output contains 'Volcopy tape volume: tvol, ff inode: 1234, reel 0 of 0 reels'
+
 == tape-not-labelled
-# src: no "Volcopy" in the header: "labelit: tape not labelled!", exit 2
+# src: no "Volcopy" or "Finc" in the header: "labelit: tape not labelled!", exit 2
 -- mktape.py
 import struct, sys
 h = sys.argv[1].encode().ljust(8, b'\0')[:8] + sys.argv[2].encode().ljust(6, b'\0')[:6]
@@ -112,7 +122,7 @@ expect: output contains 'Skipping label check!'
 -- case
 step: labelit
 expect: exit 2
-expect: output contains 'Usage: labelit /dev/r??? [fsname volume [-n]]'
+expect: output contains 'Usage: labelit /dev/r??? [fsname volume [-n [ff_inode]]]'
 
 == usage-three
 -- case
@@ -145,11 +155,11 @@ expect: exit 2
 expect: output contains 'labelit: cannot open device'
 
 == short-read
-# src: fewer than 5120 bytes: "labelit: cannot read 5120 char block.", exit 2
+# src: fewer than 5120 bytes: "labelit: cannot read superblock", exit 2
 -- small
 abc
 -- case
 step: labelit small
 expect: exit 2
-expect: output contains 'labelit: cannot read 5120 char block.'
+expect: output contains 'labelit: cannot read superblock'
 

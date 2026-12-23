@@ -125,10 +125,10 @@ id: crt0-id.o id.o $(LIBC_V6)
 	$(LD) -e start -o $@ crt0-id.o id.o $(LIBC_V6)
 
 man.o: man.c
-	$(CC) $(CFLAGS) -c $(INC) man.c
+	$(CCVM) $(CFLAGS) -c $(INC) man.c
 
-man: crt0-man.o man.o $(LIBC_V12)
-	$(LD) -e start -o $@ crt0-man.o man.o $(LIBC_V12)
+man: crt0-man.o man.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-man.o man.o $(LIBC_SYS)
 
 # expr: V7 expr.y (System III has a hand parser) with the WEGA sccsid, a %union, operators[], LEQ fixed, the unused
 # ltoa declaration of System III; yacc (the yaccpar of WEGA),
@@ -206,13 +206,13 @@ look.o: look.c
 look: crt0-look.o look.o $(LIBC_V9)
 	$(LD) -e start -o $@ crt0-look.o look.o $(LIBC_V9)
 
-# at: V7 at.c with the WEGA sccsid and changes (a first line # is copied and the environment written as csh setenv,
-# the file made mode 0440 at the end); ccv0, oldv7, crt0 stamp1, libc-v11 (at.c 1.3 11/01/82)
+# at: V7 at.c as ZEUS 3.21 has it (1.4 05/28/84: a first line # is copied and the environment written as csh setenv,
+# the file made mode 0440 at the end)
 at.o: at.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) at.c
+	$(CCVM) $(CFLAGS) -c $(INC) at.c
 
-at: crt0-at.o at.o $(LIBC_V11)
-	$(LD) -e start -o $@ crt0-at.o at.o $(LIBC_V11)
+at: crt0-at.o at.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-at.o at.o $(LIBC_SYS)
 
 grpck.o: grpck.c
 	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) grpck.c

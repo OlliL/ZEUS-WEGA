@@ -1,5 +1,5 @@
 """Corpus of man (host/recon/corpusrun.py): the original /usr/bin/man against the build (src/common/cmd/man), on the cases of
-compare/man/tests.txt (host/recon/casefile.py): the man page (man.1) and every message, option and path of the source (WEGA's own man.c, reconstructed from the binary; the shipped cc, libc-v12)."""
+compare/man/tests.txt (host/recon/casefile.py): the man page (man.1) and every message, option and path of the source (man.c 1.11 of ZEUS 3.21, reconstructed from the binary)."""
 import os
 import sys
 
@@ -11,7 +11,8 @@ NAME = 'man'
 ORIG = 'usr/bin/man'
 PROG = 'man'
 CANDIDATES = {'wega': 'src/common/cmd/man'}
-SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
+SYSTEM = 'zeus'		# the original runs on ZEUS_ROOT (increment 230)
+VERSION = '3.21'
 ROOT_WRITES = ['tmp/']	# the formatted pages in /tmp/man
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit
