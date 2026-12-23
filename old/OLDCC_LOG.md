@@ -3724,3 +3724,7 @@ file is in the history before it.
   members tried (bld_telno, agetent) too, so it is no witness.
 - libdm of ZEUS 3.21 (03/29/83, slibdm 01/23/83) is of v1 with -O, both forms, 47 C members; v1c differs in opencreat (and symscan), vk and vl in
   close, lseek, opencreat, drivers, proto (slibdm). No new switch.
+- Matrix measured again (2026-12-23, 1648 modules, sccvz for the first time: D12B in 57 functions and data areas, D6Z in 2 functions of cas). No witness any
+  more, since the installed program is ZEUS's: ccv0p D12K, D16A, D23, D2A, D2PT, D2QO, D2X, D3KC, D3SL, D5A, D5G, D5T, D6S (the passes
+  of WEGA's cc), sccvc D20S, D2S, D2U, D45, D49, D50, D6S (cas), sccv1 D24, D25, D2CW, D8L (slibPW). The matrix takes only modules of installed
+  files: `old/cc` (62 modules by ccv0p) and `old/cas` (28 by sccvc) are still built with these switches, so 0 there does not mean unused.

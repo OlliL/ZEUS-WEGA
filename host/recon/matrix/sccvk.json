@@ -1,5 +1,5 @@
 {
- "commit": "5f0fc784",
+ "commit": "7983e471",
  "defined_not_used": [],
  "modules": {
   "src/common/cmd/ps/kpa.o": {
@@ -346,7 +346,7 @@
     "old/cc/oldcc.h:72"
    ],
    "same_binary": false,
-   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
   },
   "OLD_D24": {
    "builds": [
@@ -354,10 +354,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:159"
+    "old/cc/oldcc.h:162"
    ],
    "same_binary": false,
-   "sources": "00f13a2a61b8090142c961184a5e59157d890267"
+   "sources": "8d36e524dea523c3d62724172c97c160d2233fba"
   },
   "OLD_D25": {
    "builds": [
@@ -368,7 +368,7 @@
     "old/cc/oldcc.h:71"
    ],
    "same_binary": false,
-   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
   },
   "OLD_D29": {
    "builds": [
@@ -376,10 +376,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:294"
+    "old/cc/oldcc.h:297"
    ],
    "same_binary": false,
-   "sources": "587683fca953b305f626a356710469d304cf0b80"
+   "sources": "007cb920c58d0a957689c5e65860ba49cf7061c1"
   },
   "OLD_D3": {
    "builds": [
@@ -387,10 +387,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:158"
+    "old/cc/oldcc.h:161"
    ],
    "same_binary": false,
-   "sources": "00f13a2a61b8090142c961184a5e59157d890267"
+   "sources": "8d36e524dea523c3d62724172c97c160d2233fba"
   },
   "OLD_D82": {
    "builds": [
@@ -401,7 +401,7 @@
     "old/cc/oldcc.h:73"
    ],
    "same_binary": false,
-   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
   },
   "OLD_D8L": {
    "builds": [
@@ -412,7 +412,7 @@
     "old/cc/oldcc.h:74"
    ],
    "same_binary": false,
-   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
   }
  },
  "version": "sccvk"

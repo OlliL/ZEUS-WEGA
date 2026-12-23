@@ -48,7 +48,7 @@ ZEUS_ONLY = [
     ('usr/games/', 'games'), ('dev/', 'dev'),
     ('usr/lib/uucp/', 'cmd/uucp'), ('usr/spool/uucp', 'cmd/uucp'), ('bin/uu', 'cmd/uucp'),
     ('usr/lib/acct/', 'cmd/acct'), ('bin/acctcom', 'cmd/acct'),
-    ('usr/lib/libz8000.a', 'lib/libu8000'), ('usr/lib/slibz8000.a', 'lib/libu8000'),
+    ('usr/lib/libz8000.a', 'lib/libz8000'), ('usr/lib/slibz8000.a', 'lib/libz8000'),
     ('usr/lib/libacu.a', 'lib/libacu'), ('usr/lib/slibacu.a', 'lib/libacu'), ('usr/acu/', 'lib/libacu'),
     ('usr/lib/libdm.a', 'lib/libdm'), ('usr/lib/slibdm.a', 'lib/libdm'),
     ('usr/lib/vtz/', 'cmd/vtz'), ('usr/bin/vtzset', 'cmd/vtz'),

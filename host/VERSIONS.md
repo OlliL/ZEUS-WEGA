@@ -6,7 +6,8 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 
 | System | Version | Corpora |
 |---|---|---:|
-| wega | 3.1 | 333 |
+| wega | 3.1 | 317 |
+| zeus | 3.21 | 16 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -29,7 +30,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | adduser | `etc/adduser` | common | `src/common/cmd/adduser.sh` | wega | 3.1 |
 | admin | `usr/bin/admin` | common | `src/common/cmd/sccs` | wega | 3.1 |
 | apropos | `usr/bin/apropos` | common | `src/common/cmd/apropos` | wega | 3.1 |
-| ar | `bin/ar` | common | `src/common/cmd/ar` | wega | 3.1 |
+| ar | `bin/ar` | common | `src/common/cmd/ar` | zeus | 3.21 |
 | as | `bin/as` | - | `-` | wega | 3.1 |
 | at | `usr/bin/at` | common | `src/common/cmd/at` | wega | 3.1 |
 | atrun | `usr/lib/atrun` | common | `src/common/cmd/atrun` | wega | 3.1 |
@@ -44,10 +45,10 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | cal | `usr/bin/cal` | common | `src/common/cmd/cal` | wega | 3.1 |
 | calendar | `usr/bin/calendar` | common | `src/common/cmd/calendar.sh` | wega | 3.1 |
 | calprog | `usr/lib/calprog` | common | `src/common/cmd/calprog` | wega | 3.1 |
-| cas | `bin/cas` | common | `src/common/cmd/cas` | wega | 3.1 |
+| cas | `bin/cas` | common | `src/common/cmd/cas` | zeus | 3.21 |
 | cat | `bin/cat` | common | `src/common/cmd/cat` | wega | 3.1 |
 | cb | `usr/bin/cb` | common | `src/common/cmd/cb` | wega | 3.1 |
-| cc | `bin/cc` | common | `src/common/cmd/cc` | wega | 3.1 |
+| cc | `bin/cc` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | cchain | `bin/cc` | - | `-` | wega | 3.1 |
 | checkcw | `usr/bin/checkcw` | common | `src/common/cmd/checkcw` | wega | 3.1 |
 | checkeq | `usr/bin/checkeq` | common | `src/common/cmd/checkeq` | wega | 3.1 |
@@ -64,14 +65,14 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | clri | `etc/clri` | common | `src/common/cmd/clri` | wega | 3.1 |
 | cmp | `bin/cmp` | common | `src/common/cmd/cmp` | wega | 3.1 |
 | code | `usr/bin/code` | common | `src/common/cmd/code` | wega | 3.1 |
-| codgen | `lib/codgen` | common | `src/common/cmd/cc` | wega | 3.1 |
+| codgen | `lib/codgen` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | col | `usr/bin/col` | common | `src/common/cmd/col` | wega | 3.1 |
 | comb | `usr/bin/comb` | common | `src/common/cmd/sccs` | wega | 3.1 |
 | comm | `usr/bin/comm` | common | `src/common/cmd/comm` | wega | 3.1 |
 | copydisk | `bin/copydisk` | wega | `src/wega/cmd/copydisk` | wega | 3.1 |
-| cparse | `lib/cparse` | common | `src/common/cmd/cc` | wega | 3.1 |
+| cparse | `lib/cparse` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | cpio | `usr/bin/cpio` | common | `src/common/cmd/cpio` | wega | 3.1 |
-| cpp | `lib/cpp` | common | `src/common/cmd/cc` | wega | 3.1 |
+| cpp | `lib/cpp` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | cref | `usr/bin/cref` | common | `src/common/cmd/cref` | wega | 3.1 |
 | cron | `etc/cron` | common | `src/common/cmd/cron` | wega | 3.1 |
 | crpost | `usr/lib/cref/crpost` | common | `src/common/cmd/cref` | wega | 3.1 |
@@ -148,7 +149,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | getty | `etc/getty` | common | `src/common/cmd/getty` | wega | 3.1 |
 | getud | `bin/getud` | wega | `src/wega/cmd/getud` | wega | 3.1 |
 | gld | `bin/gld` | wega | `src/wega/cmd/gld` | wega | 3.1 |
-| gopt | `lib/gopt` | common | `src/common/cmd/cc` | wega | 3.1 |
+| gopt | `lib/gopt` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | gpasswd | `bin/gpasswd` | common | `src/common/cmd/gpasswd` | wega | 3.1 |
 | grep | `bin/grep` | common | `src/common/cmd/grep` | wega | 3.1 |
 | grpck | `usr/bin/grpck` | common | `src/common/cmd/grpck` | wega | 3.1 |
@@ -165,8 +166,8 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | kill | `bin/kill` | common | `src/common/cmd/kill` | wega | 3.1 |
 | killall | `etc/killall` | common | `src/common/cmd/killall.sh` | wega | 3.1 |
 | labelit | `etc/labelit` | common | `src/common/cmd/labelit` | wega | 3.1 |
-| ld | `bin/ld` | common | `src/common/cmd/ld` | wega | 3.1 |
-| lex | `usr/bin/lex` | common | `src/common/cmd/lex` | wega | 3.1 |
+| ld | `bin/ld` | common | `src/common/cmd/ld` | zeus | 3.21 |
+| lex | `usr/bin/lex` | common | `src/common/cmd/lex` | zeus | 3.21 |
 | line | `usr/bin/line` | common | `src/common/cmd/line` | wega | 3.1 |
 | link | `etc/link` | common | `src/common/cmd/link` | wega | 3.1 |
 | lint | `usr/bin/lint` | common | `src/common/cmd/lint.sh` | wega | 3.1 |
@@ -227,7 +228,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | plz | `usr/bin/plz` | common | `src/common/cmd/plz` | wega | 3.1 |
 | plzcg | `usr/bin/plzcg` | - | `-` | wega | 3.1 |
 | plzsys | `usr/bin/plzsys` | common | `src/common/cmd/plz` | wega | 3.1 |
-| popt | `lib/popt` | common | `src/common/cmd/cc` | wega | 3.1 |
+| popt | `lib/popt` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | pr | `bin/pr` | common | `src/common/cmd/pr` | wega | 3.1 |
 | printenv | `bin/printenv` | common | `src/common/cmd/printenv` | wega | 3.1 |
 | prof | `usr/bin/prof` | common | `src/common/cmd/prof` | wega | 3.1 |
@@ -249,11 +250,11 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | rmchg | `usr/bin/rmchg` | common | `src/common/cmd/sccs` | wega | 3.1 |
 | rmdir | `bin/rmdir` | common | `src/common/cmd/rmdir` | wega | 3.1 |
 | rmuser | `etc/rmuser` | common | `src/common/cmd/rmuser.sh` | wega | 3.1 |
-| scc | `bin/scc` | common | `src/common/cmd/cc` | wega | 3.1 |
+| scc | `bin/scc` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | scchain | `bin/scc` | - | `-` | wega | 3.1 |
 | sccsdiff | `usr/bin/sccsdiff` | common | `src/common/cmd/sccs` | wega | 3.1 |
-| scodgen | `lib/scodgen` | common | `src/common/cmd/cc` | wega | 3.1 |
-| scparse | `lib/scparse` | common | `src/common/cmd/cc` | wega | 3.1 |
+| scodgen | `lib/scodgen` | common | `src/common/cmd/cc` | zeus | 3.21 |
+| scparse | `lib/scparse` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | script | `usr/bin/script` | common | `src/common/cmd/script` | wega | 3.1 |
 | sdiff | `usr/bin/sdiff` | common | `src/common/cmd/sdiff` | wega | 3.1 |
 | sed | `usr/bin/sed` | common | `src/common/cmd/sed` | wega | 3.1 |
@@ -262,7 +263,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | sh | `bin/sh` | common | `src/common/cmd/sh` | wega | 3.1 |
 | shut | `etc/shut` | common | `src/common/cmd/shut` | wega | 3.1 |
 | size | `bin/size` | common | `src/common/cmd/size` | wega | 3.1 |
-| sld | `bin/sld` | common | `src/common/cmd/sld` | wega | 3.1 |
+| sld | `bin/sld` | common | `src/common/cmd/sld` | zeus | 3.21 |
 | sleep | `bin/sleep` | common | `src/common/cmd/sleep` | wega | 3.1 |
 | sort | `bin/sort` | common | `src/common/cmd/sort` | wega | 3.1 |
 | spell | `usr/bin/spell` | common | `src/common/cmd/spell.sh` | wega | 3.1 |
@@ -270,7 +271,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | spellout | `usr/bin/spellout` | common | `src/common/cmd/spell` | wega | 3.1 |
 | spellprog | `usr/lib/spell` | common | `src/common/cmd/spell` | wega | 3.1 |
 | split | `usr/bin/split` | common | `src/common/cmd/split` | wega | 3.1 |
-| spopt | `lib/spopt` | common | `src/common/cmd/cc` | wega | 3.1 |
+| spopt | `lib/spopt` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | sprof | `usr/bin/sprof` | common | `src/common/cmd/sprof` | wega | 3.1 |
 | str | `usr/bin/str` | common | `src/common/cmd/problems` | wega | 3.1 |
 | strings | `usr/bin/strings` | common | `src/common/cmd/strings` | wega | 3.1 |
@@ -340,6 +341,6 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | xargs | `usr/bin/xargs` | common | `src/common/cmd/xargs` | wega | 3.1 |
 | xq | `usr/bin/xq` | common | `src/common/cmd/queuer` | wega | 3.1 |
 | xstr | `usr/bin/xstr` | common | `src/common/cmd/xstr` | wega | 3.1 |
-| yacc | `usr/bin/yacc` | common | `src/common/cmd/yacc` | wega | 3.1 |
+| yacc | `usr/bin/yacc` | common | `src/common/cmd/yacc` | zeus | 3.21 |
 | zmenu | `usr/bin/zmenu` | common | `src/common/cmd/zmenu` | wega | 3.1 |
 | zmprint | `usr/bin/zmprint` | common | `src/common/cmd/zmenu` | wega | 3.1 |

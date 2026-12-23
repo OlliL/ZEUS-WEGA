@@ -29,6 +29,8 @@ beside it; the tag `v3.21` (both systems under one version number, 178).
    and every old library (`libc-vN`, `slibc-vN`, `libcurses-v1`, ...) and header directory of `old/head` that no Makefile of the
    tree uses any more since the packages went to ZEUS 3.21 is deleted from `old/` (with its switches in `old/OLDCC.md` and the
    generated `old/OLDCC_SWITCHES*.md`; `host/recon/oldcc.sh matrix check`); then checkall.
+   The matrix does not see `old/cc` and `old/cas` (not installed): a switch with 0 there (ccv0p, sccvc) may still be needed by them
+   (`old/OLDCC_LOG.md`, 2026-12-23): build and compare them before a switch or a version is deleted.
 4. [ ] The release, the tag.
 
 ## Decisions

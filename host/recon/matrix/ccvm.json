@@ -1,5 +1,5 @@
 {
- "commit": "5f0fc784",
+ "commit": "7983e471",
  "defined_not_used": [],
  "modules": {
   "src/common/cmd/ar.o": {
@@ -130,6 +130,35 @@
    "OLD_D8L": {}
   },
   "src/common/cmd/kdb.o": {
+   "OLD_D1S": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/cmd/ld/copyname.o": {
+   "OLD_D1S": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/cmd/ld/ld.o": {
+   "OLD_D1S": {
+    "_finishout": 14,
+    "_flush": 4,
+    "_init_entry": 4,
+    "_load2": 15,
+    "_load2arg": 4,
+    "_lookloc": 8,
+    "_middle": 36,
+    "_readhdr": 45
+   },
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/cmd/ld/printname.o": {
+   "OLD_D1S": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/cmd/ld/symbols.o": {
    "OLD_D1S": {},
    "OLD_D82": {},
    "OLD_D8L": {}
@@ -666,7 +695,7 @@
     "old/cc/oldcc.h:44"
    ],
    "same_binary": false,
-   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
   },
   "OLD_D82": {
    "builds": [
@@ -677,7 +706,7 @@
     "old/cc/oldcc.h:45"
    ],
    "same_binary": false,
-   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
   },
   "OLD_D8L": {
    "builds": [
@@ -688,7 +717,7 @@
     "old/cc/oldcc.h:46"
    ],
    "same_binary": false,
-   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
   }
  },
  "version": "ccvm"

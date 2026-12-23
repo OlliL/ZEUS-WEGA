@@ -1,12 +1,166 @@
 {
- "commit": "5f0fc784",
+ "commit": "7983e471",
  "defined_not_used": [],
  "modules": {
+  "src/common/cmd/cc/codgen/build/nonseg/allo3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/comm3.o": {
+   "OLD_D12B": {
+    "(data)": 16,
+    "_allocinit": 3,
+    "_getmem": 8
+   }
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/lcl3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/local3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/match3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/optim3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/order3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/rdr3.o": {
+   "OLD_D12B": {
+    "(data)": 1773,
+    "_readmems": 2
+   }
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/reader3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/regallo3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/regs3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/table3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/tr3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/nonseg/wrt3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/allo3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/comm3.o": {
+   "OLD_D12B": {
+    "(data)": 16,
+    "_allocinit": 3,
+    "_getmem": 8
+   }
+  },
+  "src/common/cmd/cc/codgen/build/seg/lcl3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/local3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/match3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/optim3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/order3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/rdr3.o": {
+   "OLD_D12B": {
+    "(data)": 1773,
+    "_readmems": 2
+   }
+  },
+  "src/common/cmd/cc/codgen/build/seg/reader3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/regallo3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/regs3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/table3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/tr3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/codgen/build/seg/wrt3.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/cpp/cpp.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/cpp/cpy.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/popt/build/nonseg/z20.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/popt/build/nonseg/z21.o": {
+   "OLD_D12B": {
+    "(data)": 159,
+    "_cclook": 5,
+    "_oplook": 8,
+    "_refcount": 5
+   }
+  },
+  "src/common/cmd/cc/popt/build/nonseg/z22.o": {
+   "OLD_D12B": {
+    "(data)": 67,
+    "_repladdr": 9
+   }
+  },
+  "src/common/cmd/cc/popt/build/nonseg/z23.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/popt/build/seg/z20.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/cc/popt/build/seg/z21.o": {
+   "OLD_D12B": {
+    "(data)": 159,
+    "_cclook": 5,
+    "_oplook": 8,
+    "_refcount": 5
+   }
+  },
+  "src/common/cmd/cc/popt/build/seg/z22.o": {
+   "OLD_D12B": {
+    "(data)": 67,
+    "_repladdr": 9
+   }
+  },
+  "src/common/cmd/cc/popt/build/seg/z23.o": {
+   "OLD_D12B": {}
+  },
   "src/common/cmd/remote/local": {
    "OLD_D12B": {
     "(data)": 515,
     "_argcat": 5
    }
+  },
+  "src/common/lib/libc/build/nonseg/crypt.o": {
+   "OLD_D12B": {
+    "(data)": 861,
+    "_crypt": 33,
+    "_encrypt": 27
+   }
+  },
+  "src/common/lib/libcurses/build/nonseg/newwin.o": {
+   "OLD_D12B": {}
   }
  },
  "switches": {
@@ -19,7 +173,7 @@
     "old/cc/oldcc.h:55"
    ],
    "same_binary": false,
-   "sources": "b2991fa880c1e7873f6a5232dcf37d02d7720b94"
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
   }
  },
  "version": "ccvz"

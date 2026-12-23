@@ -668,7 +668,7 @@ tb_HERE = _RECON
 tb_TOP = pl_TOP
 tb_OLDSLIBC = os.path.join(tb_TOP, 'old', 'lib', 'oldslibc')
 tb_SLIBCOBJ = os.path.join(tb_TOP, 'src', 'common', 'lib', 'libc', 'build', 'seg')
-tb_COVERAGE = os.path.join(tb_TOP, 'src', 'COVERAGE.md')
+tb_COVERAGE = os.path.join(tb_TOP, 'host', 'COVERAGE.md')
 # the complete root of WEGA of this host (macOS: with getty, GETTY, init, INIT)
 tb_WROOT = subprocess.check_output(['sh', os.path.join(tb_TOP, 'host', 'tools', 'wegaroot.sh')], universal_newlines=True).strip()
 

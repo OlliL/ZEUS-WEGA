@@ -1,0 +1,327 @@
+{
+ "commit": "7983e471",
+ "defined_not_used": [],
+ "modules": {
+  "src/common/cmd/cas/build/assemble.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/error.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/expr.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/gen.o": {
+   "OLD_D12B": {
+    "(data)": 216,
+    "_genaddr": 4,
+    "_genb": 1,
+    "_genl": 2,
+    "_genlop": 10
+   },
+   "OLD_D6Z": {
+    "_genbop": 4,
+    "_genwop": 4
+   }
+  },
+  "src/common/cmd/cas/build/getops.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/ifile.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/instr.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/itable.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/jpr.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/jpr2.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/listing.o": {
+   "OLD_D12B": {
+    "(data)": 42,
+    "_lstend": 4,
+    "_lstsync": 3
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/locntr.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/main.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/nodes.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/ntable.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/ofile.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/optim.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/p2loop.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/parser.o": {
+   "OLD_D12B": {
+    "(data)": 6916,
+    "_yyerror": 11
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/pst.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/pstab.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/scanner.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/ssymtab.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/stable.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/subr.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/symbols.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/table1.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cas/build/table2.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/cgram1.o": {
+   "OLD_D12B": {
+    "(data)": 2833,
+    "_yyparse": 2
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/code1.o": {
+   "OLD_D12B": {
+    "(data)": 518,
+    "_fltlab": 22
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/comm1.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/local1.o": {
+   "OLD_D12B": {
+    "(data)": 343,
+    "_exname": 5,
+    "_incode": 22,
+    "_vfdzero": 12
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/optim1.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/pftn1.o": {
+   "OLD_D12B": {
+    "(data)": 590,
+    "_defid": 12,
+    "_getpreg": 3,
+    "_initpreg": 2
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/scan1.o": {
+   "OLD_D12B": {
+    "(data)": 1153,
+    "_lxstr": 5,
+    "_savestr": 4
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/sym1.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/sym2.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/trees1.o": {
+   "OLD_D12B": {
+    "(data)": 1151,
+    "_argregs": 16,
+    "_prtree": 12
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/vinit1.o": {
+   "OLD_D12B": {
+    "(data)": 348,
+    "_getword": 5
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/nonseg/xdefs1.o": {
+   "OLD_D12B": {
+    "(data)": 206,
+    "_scnames": 4
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/cgram1.o": {
+   "OLD_D12B": {
+    "(data)": 2833,
+    "_yyparse": 2
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/code1.o": {
+   "OLD_D12B": {
+    "(data)": 540,
+    "_fltlab": 22
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/comm1.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/local1.o": {
+   "OLD_D12B": {
+    "(data)": 343,
+    "_exname": 5,
+    "_incode": 22,
+    "_vfdzero": 12
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/optim1.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/pftn1.o": {
+   "OLD_D12B": {
+    "(data)": 590,
+    "_defid": 12,
+    "_getpreg": 3,
+    "_initpreg": 2
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/scan1.o": {
+   "OLD_D12B": {
+    "(data)": 1153,
+    "_lxstr": 5,
+    "_savestr": 4
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/sym1.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/sym2.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/trees1.o": {
+   "OLD_D12B": {
+    "(data)": 1139,
+    "_argregs": 16,
+    "_prtree": 12
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/vinit1.o": {
+   "OLD_D12B": {
+    "(data)": 367,
+    "_getword": 5
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/cmd/cc/cparse/build/seg/xdefs1.o": {
+   "OLD_D12B": {
+    "(data)": 206,
+    "_scnames": 4
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/lib/libc/build/seg/crypt.o": {
+   "OLD_D12B": {
+    "(data)": 985,
+    "_crypt": 54,
+    "_encrypt": 53
+   },
+   "OLD_D6Z": {}
+  },
+  "src/common/lib/libcurses/build/seg/newwin.o": {
+   "OLD_D12B": {},
+   "OLD_D6Z": {}
+  }
+ },
+ "switches": {
+  "OLD_D12B": {
+   "builds": [
+    "old/cc/cparse/build/segvz"
+   ],
+   "error": null,
+   "from": [
+    "old/cc/oldcc.h:55"
+   ],
+   "same_binary": false,
+   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
+  },
+  "OLD_D6Z": {
+   "builds": [
+    "old/cc/codgen/build/segvz"
+   ],
+   "error": null,
+   "from": [
+    "old/cc/oldcc.h:117"
+   ],
+   "same_binary": false,
+   "sources": "8d36e524dea523c3d62724172c97c160d2233fba"
+  }
+ },
+ "version": "sccvz"
+}
