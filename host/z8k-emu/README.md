@@ -123,7 +123,7 @@ results in r4 (r5), on an error the carry set and the error number in r4. Carrie
 (with the kernel's FCREAT, FTRUNC, FEXCL and the mode as third argument), close, wait, creat, link, unlink, exec,
 exece, chdir, time, ftime, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
 getuid, getgid, setuid, setgid, alarm, pause, utime, access, nice, sync, kill, dup, dup2, pipe, times, signal,
-ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"), mount, umount, lkdata,
+ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"; ustat: a mounted device has 10000 free blocks and 4000 free i-nodes), mount, umount, lkdata,
 unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`). Another call prints `unimplemented system call N` and fails with EINVAL.
 
 ### Users

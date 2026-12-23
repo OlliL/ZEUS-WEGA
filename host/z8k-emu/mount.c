@@ -134,3 +134,16 @@ unsigned mnt_dev(const char *hp)
 			best_of(rp, mnts[i].h, (int)(devent[mnts[i].ent].major << 8 | devent[mnts[i].ent].minor), &bl, &best);
 	return best >= 0 ? (unsigned)best : (unsigned)root;
 }
+
+/* is a file system mounted on the device dev (ustat): the root, the mount table of the machine, what the guest has mounted */
+int mnt_isdev(unsigned dev)
+{
+	const char *mdev, *mdir;
+	int i;
+	if (dev == mnt_dev(NULL)) return 1;
+	for (i = 0; run_mount(i, &mdev, &mdir); i++) if ((unsigned)dev_num(mdev) == dev) return 1;
+	mnt_load();
+	for (i = 0; i < nmnt; i++)
+		if (mnts[i].ent >= 0 && mnts[i].ent < ndevent && (unsigned)(devent[mnts[i].ent].major << 8 | devent[mnts[i].ent].minor) == dev) return 1;
+	return 0;
+}

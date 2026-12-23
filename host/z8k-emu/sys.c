@@ -621,10 +621,17 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		gwrite(c, p, b, 16);
 		return sc_long(c, r); }
 	case 57: {	/* utssys(buf, mv, type): type 0 is uname, the utsname of the WEGA kernel (src/wega/uts/h/ver.h, conf/ver.c+: release 3.2);
-		   ustat (type 2) is not modelled: EINVAL */
+		   type 2 is ustat(dev, buf) (the ed of ZEUS 3.21 asks before it writes): a mounted device has 10000 free blocks and 4000
+		   free i-nodes (not those of the host: a run must not depend on them) and no name; another device EINVAL, type 1 EFAULT */
 		static const char u[36] = "P8000\0\0\0\0" "WEGA\0\0\0\0\0" "3.2\0\0\0\0\0\0" " 3.1 4/5";
 		p = a_ptr(&a); i = a_int(&a); j = a_int(&a);
-		if (j != 0) return sc_err(c, EINVAL);
+		if (j == 2) {
+			static const uint8_t us[18] = { 0, 0, 10000 >> 8, 10000 & 255, 4000 >> 8, 4000 & 255 };
+			if (!mnt_isdev((unsigned)i & 0xFFFF)) return sc_err(c, EINVAL);
+			gwrite(c, p, us, 18);
+			return sc_ok(c, 0);
+		}
+		if (j != 0) return sc_err(c, j == 1 ? EFAULT : EINVAL);
 		gwrite(c, p, (const uint8_t *)u, 36);
 		return sc_ok(c, 0); }
 	case 55: {	/* mkseg(segaddr): create a segment of the given size, returns seg<<8 */
