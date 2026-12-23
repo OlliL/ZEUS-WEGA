@@ -3439,106 +3439,106 @@
   "base": null
  },
  "src/common/lib/libcurses/addch.c": {
-  "base": "2.9BSD usr/src/lib/curses/addch.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/addch.c"
  },
  "src/common/lib/libcurses/addstr.c": {
-  "base": "2.9BSD usr/src/lib/curses/addstr.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/addstr.c"
  },
  "src/common/lib/libcurses/box.c": {
-  "base": "2.9BSD usr/src/lib/curses/box.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/box.c"
  },
  "src/common/lib/libcurses/clear.c": {
-  "base": "2.9BSD usr/src/lib/curses/clear.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/clear.c"
  },
  "src/common/lib/libcurses/clrtobot.c": {
-  "base": "2.9BSD usr/src/lib/curses/clrtobot.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/clrtobot.c"
  },
  "src/common/lib/libcurses/clrtoeol.c": {
-  "base": "2.9BSD usr/src/lib/curses/clrtoeol.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/clrtoeol.c"
  },
  "src/common/lib/libcurses/cr_put.c": {
-  "base": "2.9BSD usr/src/lib/curses/cr_put.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/cr_put.c"
  },
  "src/common/lib/libcurses/cr_tty.c": {
-  "base": "2.9BSD usr/src/lib/curses/cr_tty.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/cr_tty.c"
  },
  "src/common/lib/libcurses/curses.c": {
-  "base": "2.9BSD usr/src/lib/curses/curses.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/curses.c"
  },
  "src/common/lib/libcurses/delch.c": {
-  "base": "2.9BSD usr/src/lib/curses/delch.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/delch.c"
  },
  "src/common/lib/libcurses/deleteln.c": {
-  "base": "2.9BSD usr/src/lib/curses/deleteln.c"
+  "base": "V8 usr/src/lib/libcurses/deleteln.c"
  },
  "src/common/lib/libcurses/delwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/delwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/delwin.c"
  },
  "src/common/lib/libcurses/endwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/endwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/endwin.c"
  },
  "src/common/lib/libcurses/erase.c": {
-  "base": "2.9BSD usr/src/lib/curses/erase.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/erase.c"
  },
  "src/common/lib/libcurses/getch.c": {
-  "base": "2.9BSD usr/src/lib/curses/getch.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/getch.c"
  },
  "src/common/lib/libcurses/getstr.c": {
-  "base": "2.9BSD usr/src/lib/curses/getstr.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/getstr.c"
  },
  "src/common/lib/libcurses/initscr.c": {
-  "base": "2.9BSD usr/src/lib/curses/initscr.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/initscr.c"
  },
  "src/common/lib/libcurses/insch.c": {
-  "base": "2.9BSD usr/src/lib/curses/insch.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/insch.c"
  },
  "src/common/lib/libcurses/insertln.c": {
-  "base": "2.9BSD usr/src/lib/curses/insertln.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/insertln.c"
  },
  "src/common/lib/libcurses/longname.c": {
-  "base": "2.9BSD usr/src/lib/curses/longname.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/longname.c"
  },
  "src/common/lib/libcurses/move.c": {
-  "base": "2.9BSD usr/src/lib/curses/move.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/move.c"
  },
  "src/common/lib/libcurses/mvprintw.c": {
-  "base": "2.9BSD usr/src/lib/curses/mvprintw.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/mvprintw.c"
  },
  "src/common/lib/libcurses/mvscanw.c": {
-  "base": "2.9BSD usr/src/lib/curses/mvscanw.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/mvscanw.c"
  },
  "src/common/lib/libcurses/mvwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/mvwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/mvwin.c"
  },
  "src/common/lib/libcurses/newwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/newwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/newwin.c"
  },
  "src/common/lib/libcurses/overlay.c": {
-  "base": "2.9BSD usr/src/lib/curses/overlay.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/overlay.c"
  },
  "src/common/lib/libcurses/overwrite.c": {
-  "base": "2.9BSD usr/src/lib/curses/overwrite.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/overwrite.c"
  },
  "src/common/lib/libcurses/printw.c": {
-  "base": null
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/printw.c"
  },
  "src/common/lib/libcurses/refresh.c": {
-  "base": "2.9BSD usr/src/lib/curses/refresh.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/refresh.c"
  },
  "src/common/lib/libcurses/scanw.c": {
-  "base": null
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/scanw.c"
  },
  "src/common/lib/libcurses/scroll.c": {
-  "base": "2.9BSD usr/src/lib/curses/scroll.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/scroll.c"
  },
  "src/common/lib/libcurses/standout.c": {
-  "base": "2.9BSD usr/src/lib/curses/standout.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/standout.c"
  },
  "src/common/lib/libcurses/touchwin.c": {
-  "base": "2.9BSD usr/src/lib/curses/touchwin.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/touchwin.c"
  },
  "src/common/lib/libcurses/unctrl.c": {
-  "base": "2.9BSD usr/src/lib/curses/unctrl.c"
+  "base": "4.1cBSD usr/src/usr.lib/libcurses/unctrl.c"
  },
  "src/common/lib/libl/allprint.c": {
   "base": "sys3 usr/src/lib/libl/lib/allprint.c"
@@ -3905,6 +3905,30 @@
   "base": null
  },
  "src/wega/uts/sys/ureg.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/getconfig.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/get_acap.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/bld_telno.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetent.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetchar.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetflag.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetnum.c": {
+  "base": null
+ },
+ "src/common/lib/libacu/agetstr.c": {
   "base": null
  }
 }

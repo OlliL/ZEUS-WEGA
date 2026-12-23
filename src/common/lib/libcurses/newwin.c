@@ -1,9 +1,3 @@
-/*
- * allocate space for and set up defaults for a new window
- *
- * 5/9/83 (Berkeley) @(#)newwin.c	1.6
- */
-
 # include	"curses.ext"
 
 short	*calloc();
@@ -47,7 +41,6 @@ int	num_lines, num_cols, begy, begx;
 		else
 			for (sp = win->_y[i]; sp < win->_y[i] + nc; )
 				*sp++ = ' ';
-	win->_nextp = win;
 	return win;
 }
 
@@ -73,27 +66,19 @@ int		num_lines, num_cols, begy, begx; {
 	fprintf(outf, "SUBWIN(%0.2o, %d, %d, %d, %d)\n", orig, nl, nc, by, bx);
 # endif
 	if (by < orig->_begy || bx < orig->_begx
-	    || by + nl > orig->_maxy + orig->_begy
-	    || bx + nc > orig->_maxx + orig->_begx) {
-		fprintf(stderr, "returning ERR (1)\n");
-		fprintf(stderr, "SUBWIN(begx = %d, begy = %d,maxx = %d, maxy = %d, nl = %d, nc = %d, by = %d, bx = %d)\n", orig->_begx,orig->_begy,orig->_maxx,orig->_maxy, nl, nc, by, bx);
+	    || by + nl > orig->_maxy || bx + nc > orig->_maxx)
 		return ERR;
-	}
 	if (nl == 0)
-		nl = orig->_maxy + orig->_begy - by;
+		nl = orig->_maxy - orig->_begy - by;
 	if (nc == 0)
-		nc = orig->_maxx + orig->_begx - bx;
-	if ((win = makenew(nl, nc, by, bx)) == NULL) {
-		fprintf(stderr, "returning ERR (2)\n");
+		nc = orig->_maxx - orig->_begx - bx;
+	if ((win = makenew(nl, nc, by, bx)) == NULL)
 		return ERR;
-	}
-	j = by - orig->_begy;
-	k = bx - orig->_begx;
+	j = orig->_begy + by;
+	k = orig->_begx + bx;
 	for (i = 0; i < nl; i++)
 		win->_y[i] = &orig->_y[j++][k];
-	win->_nextp = orig->_nextp;
-	orig->_nextp = win;
-	win->_orig = orig;
+	win->_flags = _SUBWIN;
 	return win;
 }
 
@@ -116,25 +101,23 @@ int	num_lines, num_cols, begy, begx; {
 # ifdef	DEBUG
 	fprintf(outf, "MAKENEW(%d, %d, %d, %d)\n", nl, nc, by, bx);
 # endif
-	if ((win = (WINDOW *) calloc(1, sizeof (WINDOW))) == NULL)
+	if ((win = (WINDOW *) malloc(sizeof (WINDOW))) == NULL)
 		return NULL;
 # ifdef DEBUG
 	fprintf(outf, "MAKENEW: nl = %d\n", nl);
 # endif
 	if ((win->_y = (char **) calloc(nl, sizeof (char *))) == NULL) {
 		cfree(win);
-		return NULL;
+		return (WINDOW *) NULL;
 	}
 	if ((win->_firstch = calloc(nl, sizeof (short))) == NULL) {
 		cfree(win);
 		cfree(win->_y);
-		return NULL;
 	}
 	if ((win->_lastch = calloc(nl, sizeof (short))) == NULL) {
 		cfree(win);
 		cfree(win->_y);
 		cfree(win->_firstch);
-		return NULL;
 	}
 # ifdef DEBUG
 	fprintf(outf, "MAKENEW: nc = %d\n", nc);
@@ -145,8 +128,8 @@ int	num_lines, num_cols, begy, begx; {
 	win->_maxx = nc;
 	win->_begy = by;
 	win->_begx = bx;
-	win->_flags = 0;
 	win->_scroll = win->_leave = FALSE;
+	win->_flags = 0;
 	for (i = 0; i < nl; i++)
 		win->_firstch[i] = win->_lastch[i] = _NOCHANGE;
 	if (bx + nc == COLS) {

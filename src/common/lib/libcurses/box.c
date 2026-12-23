@@ -1,10 +1,10 @@
-# include	"curses.ext"
+# include	"curses.h"
 
 /*
  *	This routine draws a box around the given window with "vert"
  * as the vertical delimiting char, and "hor", as the horizontal one.
  *
- * 2/16/82 (Berkeley) @(#)box.c	1.2
+ * 1/26/81 (Berkeley) @(#)box.c	1.1
  */
 box(win, vert, hor)
 reg WINDOW	*win;
@@ -27,4 +27,3 @@ char		vert, hor; {
 		fp[0] = fp[endx] = lp[0] = lp[endx] = ' ';
 	touchwin(win);
 }
-

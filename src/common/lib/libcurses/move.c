@@ -3,7 +3,7 @@
 /*
  *	This routine moves the cursor to the given point
  *
- * @(#)move.c	1.1 (Berkeley) 3/27/83
+ * 1/26/81 (Berkeley) @(#)move.c	1.1
  */
 wmove(win, y, x)
 reg WINDOW	*win;

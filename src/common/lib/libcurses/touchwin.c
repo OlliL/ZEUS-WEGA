@@ -3,26 +3,11 @@
 /*
  * make it look like the whole window has been changed.
  *
- * 5/9/83 (Berkeley) @(#)touchwin.c	1.2
+ * 1/26/81 (Berkeley) @(#)touchwin.c	1.1
  */
 touchwin(win)
 reg WINDOW	*win;
 {
-	reg WINDOW	*wp;
-
-	do_touch(win);
-	for (wp = win->_nextp; wp != win; wp = wp->_nextp)
-		do_touch(wp);
-}
-
-/*
- * do_touch:
- *	Touch the window
- */
-static
-do_touch(win)
-reg WINDOW	*win; {
-
 	reg int		y, maxy, maxx;
 
 	maxy = win->_maxy;

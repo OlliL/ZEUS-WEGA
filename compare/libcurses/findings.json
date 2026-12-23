@@ -1,229 +1,181 @@
 {
- "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libcurses.a (cc) and slibcurses.a (scc), both without -O, curses.h of src/common/head.",
- "compiler": "shipped (cc, scc), members dated 02/18/88 and 02/19/88",
+ "schema": "members: name -> file, status (exact: byte-identical member; open), note. The same for libcurses.a (ccvl -O) and slibcurses.a (sccvl -O -DSEG), newwin.o by ccvz, sccvz; curses.h of src/common/head.",
+ "compiler": "vl (ccvl, sccvl), dated 05/26/84 by Library.SC (ZEUS 3.21); newwin.c 1.3 of 10/01/84: vz (ccvz, sccvz)",
  "binary": "/usr/lib/libcurses.a, /usr/lib/slibcurses.a",
  "members": {
   "box.o": {
    "file": "box.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "clear.o": {
    "file": "clear.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "clrtobot.o": {
    "file": "clrtobot.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "delch.o": {
    "file": "delch.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "temp2 first, temp1 = temp2 - 1; == for = at _lastch (issue #601)."
   },
   "deleteln.o": {
    "file": "deleteln.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "That of V8."
   },
   "endwin.o": {
    "file": "endwin.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "initscr.o": {
    "file": "initscr.c",
    "status": "exact",
-   "note": "4.1cBSD initscr.c (no SIGTSTP, no _FULLLINE)."
+   "note": "4.1cBSD source unchanged."
   },
   "cr_tty.o": {
    "file": "cr_tty.c",
    "status": "exact",
-   "note": "LINES <= 48, COLS <= 1000; SG/UG form of 4.1cBSD with > 0 and <= 0."
+   "note": "The state of zmenu (old/lib/oldcurses), older than 4.1cBSD: no XTABS in gettmode, no sg, ug in zap, no getcap."
   },
   "delwin.o": {
    "file": "delwin.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "insch.o": {
    "file": "insch.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "insertln.o": {
    "file": "insertln.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "longname.o": {
    "file": "longname.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "mvprintw.o": {
    "file": "mvprintw.c",
    "status": "exact",
-   "note": "WEGA form: ten arguments passed to _sprintw."
+   "note": "As printw; nonseg regs[3], regs[2]; seg mvwprintw: a1 is on the stack already, the copy is not used."
   },
   "mvscanw.o": {
    "file": "mvscanw.c",
    "status": "exact",
-   "note": "WEGA form: ten arguments passed to _sscans."
+   "note": "Unchanged: calls _sscanw, which does not exist (issue #603)."
   },
   "mvwin.o": {
    "file": "mvwin.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "newwin.o": {
    "file": "newwin.c",
    "status": "exact",
-   "note": "the subwin messages to stderr outside # ifdef DEBUG."
+   "note": "1.3 of 10/01/84: win->_flags = 0 in makenew; by vz (vl gives makenew a word more, whatever stands in front of it).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
   },
   "overlay.o": {
    "file": "overlay.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "As overwrite.c, with the test for isspace: max right, the corners with _begy, _begx, the end not included."
   },
   "overwrite.o": {
    "file": "overwrite.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "The state of zmenu (old/lib/oldcurses), older than 4.1cBSD: the rectangle common to both windows."
   },
   "printw.o": {
    "file": "printw.c",
    "status": "exact",
-   "note": "WEGA form: ten arguments passed one by one, sprintf into buf[256]; _sprintw has char a2..a10 (KNOWLEDGE.md)."
+   "note": "The arguments in registers as the printf of the libc: regs (nonseg int regs[5], seg a structure), &args and the number to _doprnt."
   },
   "addstr.o": {
    "file": "addstr.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "scanw.o": {
    "file": "scanw.c",
    "status": "exact",
-   "note": "WEGA form: ten arguments passed one by one, wgetstr into buf[100], sscanf, return OK."
+   "note": "Unchanged: &args of a register argument (issue #602)."
   },
   "getstr.o": {
    "file": "getstr.c",
    "status": "exact",
-   "note": "also stops at '\\r'."
+   "note": "4.1cBSD source unchanged."
   },
   "getch.o": {
    "file": "getch.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "The test for the full window compares with _maxx, _maxy, not with one less."
   },
   "addch.o": {
    "file": "addch.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "The state of zmenu (old/lib/oldcurses), older than 4.1cBSD: no wrefresh in front of scroll."
   },
   "clrtoeol.o": {
    "file": "clrtoeol.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "move.o": {
    "file": "move.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "standout.o": {
    "file": "standout.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "unctrl.o": {
    "file": "unctrl.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "refresh.o": {
    "file": "refresh.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "The state of zmenu (old/lib/oldcurses), older than 4.1cBSD: the clear of the screen sets ly, lx, curscr->_curx, _cury one by one; curscr loses _STANDOUT too."
   },
   "cr_put.o": {
    "file": "cr_put.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "The state of zmenu (old/lib/oldcurses), older than 4.1cBSD: plod looks at the character of the window only when outline, outcol are not in front of it; one if with || (oldcurses has two: other registers)."
   },
   "erase.o": {
    "file": "erase.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "scroll.o": {
    "file": "scroll.c",
    "status": "exact",
-   "note": "4.1cBSD scroll.c 1.2 (no touchwin)."
+   "note": "The state of zmenu (old/lib/oldcurses), older than 4.1cBSD: no win->_cury--; a window other than curscr is touched."
   },
   "curses.o": {
    "file": "curses.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   },
   "touchwin.o": {
    "file": "touchwin.c",
    "status": "exact",
-   "note": "4.2BSD source unchanged."
+   "note": "4.1cBSD source unchanged."
   }
  },
- "functions": {
-  "wgetstr": {
-   "file": "getstr.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "a return ends the line too"
-    }
-   ]
-  },
-  "mvprintw": {
-   "file": "mvprintw.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the arguments in registers"
-    }
-   ]
-  },
-  "mvwprintw": {
-   "file": "mvprintw.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the arguments in registers"
-    }
-   ]
-  },
-  "mvscanw": {
-   "file": "mvscanw.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the arguments in registers"
-    }
-   ]
-  },
-  "mvwscanw": {
-   "file": "mvscanw.c",
-   "status": "exact",
-   "deviations": [
-    {
-     "verdict": "wega",
-     "reason": "the arguments in registers"
-    }
-   ]
-  }
- }
+ "functions": {}
 }

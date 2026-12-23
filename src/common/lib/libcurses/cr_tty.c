@@ -1,10 +1,13 @@
 /*
  * Terminal initialization routines.
  *
- * 6/1/83 (Berkeley) @(#)cr_tty.c	1.14
+ * 10/26/81 (Berkeley) @(#)cr_tty.c	1.7
  */
 
+# undef	DEBUG
+
 # include	"curses.ext"
+# include	"cr_ex.h"
 
 static bool	*sflags[]	= {
 			&AM, &BS, &EO, &HZ, &IN, &MI, &MS, &NC, &OS, &UL, &XN
@@ -12,11 +15,10 @@ static bool	*sflags[]	= {
 
 static char	*xPC,
 		**sstrs[]	= {
-			&AL, &BC, &BT, &CD,  &CE, &CL, &CM, &CR, &DC,
-			&DL, &DM, &DO, &ED,  &EI, &HO, &IC, &IM, &IP,
-			&LL, &MA, &ND, &NL, &xPC, &SE, &SF, &SO, &SR,
-			&TA, &TE, &TI, &UC,  &UE, &UP, &US, &VB, &VS,
-			&VE
+			&AL, &BC,  &BT, &CD, &CE, &CL, &CM, &DC, &DL,
+			&DM, &DO,  &ED, &EI, &HO, &IC, &IM, &IP, &LL,
+			&MA, &ND, &xPC, &SE, &SF, &SO, &SR, &TA, &TE,
+			&TI, &UC,  &UE, &UP, &US, &VB, &VS, &VE
 		},
 		*tgoto();
 
@@ -44,8 +46,6 @@ gettmode() {
 	UPPERCASE = (_tty.sg_flags & LCASE) != 0;
 	GT = ((_tty.sg_flags & XTABS) == 0);
 	NONL = ((_tty.sg_flags & CRMOD) == 0);
-	_tty.sg_flags &= ~XTABS;
-	stty(_tty_ch, &_tty);
 # ifdef DEBUG
 	fprintf(outf, "GETTMODE: UPPERCASE = %s\n", UPPERCASE ? "TRUE":"FALSE");
 	fprintf(outf, "GETTMODE: GT = %s\n", GT ? "TRUE" : "FALSE");
@@ -57,8 +57,8 @@ gettmode() {
 setterm(type)
 reg char	*type; {
 
-	reg int		unknown;
-	static char	genbuf[1024];
+	reg int	unknown;
+	char	genbuf[1024];
 
 # ifdef DEBUG
 	fprintf(outf, "SETTERM(\"%s\")\n", type);
@@ -110,7 +110,6 @@ zap() {
 
 	reg bool	**fp;
 	reg char	*namp, ***sp;
-	reg int		SG, UG;
 	extern char	*tgetstr();
 
 	/*
@@ -132,7 +131,7 @@ zap() {
 	/*
 	 * get string values
 	 */
-	namp = "albcbtcdceclcmcrdcdldmdoedeihoicimipllmandnlpcsesfsosrtatetiucueupusvbvsve";
+	namp = "albcbtcdceclcmdcdldmdoedeihoicimipllmandpcsesfsosrtatetiucueupusvbvsve";
 # ifdef FULLDEBUG
 	fprintf(outf, "ZAP: namp = \"%s\"\n", namp);
 # endif
@@ -144,23 +143,9 @@ zap() {
 # endif
 		namp += 2;
 	} while (*namp);
-	SG = tgetnum("sg");
-	UG = tgetnum("ug");
-	if ((SG > 0 || !SO) && (UG <= 0 && US)) {
+	if (!SO && US) {
 		SO = US;
 		SE = UE;
 	}
-}
-
-/*
- * return a capability from termcap
- */
-char *
-getcap(name)
-char *name;
-{
-	char *tgetstr();
-
-	return tgetstr(name, &aoftspace);
 }
 

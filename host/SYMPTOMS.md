@@ -679,6 +679,11 @@ Remedy:
   12. No form of the file turns it: the neighbour compiler for that one file (error errorsubr.c by ccv1l: substitute's
      `while (*cp)` keeps its test at the top, every other function of the file is the same by ccv1 and ccv1l; as auxf
      of the SCCS block by ccv1l).
+  13. A loop inside the arms of an if turns (or not) by which arm it is in: `if (strncmp(...) == 0) { found } skip loop` keeps the test of the
+     skip loop on top, `if (strncmp(...) != 0) { skip loop } else { found }` turns it and carries it in front of the found part (libacu
+     agetflag, agetnum, agetchar, agetstr; 126 forms by script).
+  14. A search loop with two ends: `while (c1) { if (c2) {...; goto done;} step; } ...` puts the code behind the whole loop first, `for (;;) { if (!c1)
+     { ...; break; } if (c2) { ...; break; } step; }` leaves both ends behind it (libacu getconfig; 72 forms).
 Examples (19, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
   cparse optim, dd match, dqueuer main, dqueuer dispatch, gopt chkcalls, local main, man manual, quot main, scparse
   optim, str chktype, upkeep change, zmprint phelp

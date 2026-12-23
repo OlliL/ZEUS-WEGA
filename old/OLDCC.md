@@ -237,7 +237,7 @@ The C members of `/lib/libc.a` and `/lib/slibc.a` (sources 08/83 and 09/83) come
 their compiler was the shipped one a little earlier. `ccvl` and `sccvl` (`-DOLD_VL` in `src/common/cmd/cc`, built in
 `build/nonsegvl`, `build/segvl`) run `/lib/vm/cparse` (the shipped one with `OLD_D1S`), the shipped gopt and popt (spopt), `/lib/vl/scparse` (the shipped one with `OLD_D25` and `OLD_D1S`) and `/lib/vl/codgen`,
 `/lib/vl/scodgen` (`src/common/cmd/cc/codgen/build/nonsegvl`, `build/segvl`; `OLD_VL` in `oldcc.h` = `OLD_D53`, `OLD_D57` and `OLD_D24`).
-ZEUS 3.21's `/usr/lib/libPW.a` and `slibPW.a` (05/26/84) are of vl too. All 206 C members of the two libraries come out exact; the source forms they need are in the sources (doprnt: `_pfile != NULL &&
+ZEUS 3.21's `/usr/lib/libPW.a` and `slibPW.a`, `libcurses.a`, `slibcurses.a`, `libacu.a` and `slibacu.a` (05/26/84; newwin.c of 10/01/84 by vz) are of vl too. All 206 C members of the two libraries come out exact; the source forms they need are in the sources (doprnt: `_pfile != NULL &&
 ferror(_pfile)` and the block `lng:` behind the cases `O X U D l`; segmon: `char *mkseg()`, `sr[0].sr_seg`, `(i = i + 1) <=
 *nsegs`; slibc malloc: `union store *r` in front of `register unsigned onw` in realloc and an unused `int spare` in calloc).
 Both libraries are built by vl

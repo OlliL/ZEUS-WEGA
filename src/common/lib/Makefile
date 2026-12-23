@@ -1,7 +1,7 @@
 # lib: libc/build/nonseg/libc.a, libc/build/seg/slibc.a, libl/libl.a, libl/slibl.a, liby/liby.a, liby/sliby.a,
 # libm/libm.a, libm/slibm.a, libPW/libPW.a, libPW/slibPW.a, libmp/libmp.a, libmp/slibmp.a, libtermlib/libtermlib.a,
 # libtermlib/slibtermlib.a, libcurses/libcurses.a, libcurses/slibcurses.a, libscreen/libscreen.a,
-# libscreen/slibscreen.a, libcisam/libcisam.a, libcisam/slibcisam.a, libu8000/libu8000.a, libu8000/slibu8000.a,
+# libscreen/slibscreen.a, libcisam/libcisam.a, libcisam/slibcisam.a, libacu/libacu.a, libacu/slibacu.a, libu8000/libu8000.a, libu8000/slibu8000.a,
 # libp/libp.a (the shipped libraries, from their sources), build/nonseg and build/seg:
 # the loose objects of /lib. The libraries of the old programs (libc-vN.a, libtermlib-v1.a ...) are in ../../../old/lib.
 #
@@ -10,7 +10,7 @@
 #     smcrt0.o, libc.a, crt0.o, slibc.a, scrt0.o, libl.a, slibl.a, usr/lib/lex/ncform, liby.a, sliby.a, libm.a,
 #     slibm.a, usr/lib/libPW.a, usr/lib/slibPW.a, usr/lib/libmp.a, usr/lib/slibmp.a, usr/lib/libtermlib.a,
 #     usr/lib/slibtermlib.a, usr/lib/libcurses.a, usr/lib/slibcurses.a, usr/lib/libscreen.a, usr/lib/slibscreen.a,
-#     usr/lib/libcisam.a, usr/lib/slibcisam.a, usr/lib/libu8000.a, usr/lib/slibu8000.a, usr/lib/libp.a) below dir
+#     usr/lib/libcisam.a, usr/lib/slibcisam.a, usr/lib/libacu.a, usr/lib/slibacu.a, usr/acu, usr/lib/libu8000.a, usr/lib/slibu8000.a, usr/lib/libp.a) below dir
 #   make clean
 #
 # The loose objects of /lib (build/nonseg, build/seg, from the sources in this directory): cnvt.o, doprnt.o (and scnvt.o,
@@ -50,6 +50,7 @@ all: objs
 	cd libcurses ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libscreen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libcisam ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
+	cd libacu ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libu8000 ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libp ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 
@@ -71,6 +72,7 @@ install: objs
 	cd libcurses ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libscreen ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libcisam ; $(MAKE) install PREFIX=$(PREFIX)
+	cd libacu ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libu8000 ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libp ; $(MAKE) install PREFIX=$(PREFIX)
 
@@ -87,6 +89,7 @@ clean:
 	cd libcurses ; $(MAKE) clean
 	cd libscreen ; $(MAKE) clean
 	cd libcisam ; $(MAKE) clean
+	cd libacu ; $(MAKE) clean
 	cd libu8000 ; $(MAKE) clean
 	cd libp ; $(MAKE) clean
 
@@ -104,7 +107,7 @@ seg: FORCE
 # members change size), in build/shipped-* of each library; `make shipinstall PREFIX=dir` installs them as make install
 # does (checkall puts them over the guest's root for make shipped of ../cmd). The old libraries (oldlibc ...) are not made.
 SHIPVARS = CC=cc SCC=scc CCZN=cc SCCW=scc CCZCN=cc SCCZC=scc CAS=cas BUILDDIR=shipped- SHIP=-DSHIPPED MKAR="sh ../../../shipar.sh" MKARN="sh ../../../shipar.sh" MKARS="sh ../../../shipar.sh" OLDH=
-SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcisam libu8000 libp
+SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcisam libacu libu8000 libp
 
 shipped: FORCE
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) objs

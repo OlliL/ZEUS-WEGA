@@ -1,5 +1,5 @@
 # oldcurses: libcurses-v1.a in .., the screen library of zmenu (WEGA 3.1, no SCCS lines), by v0 (ccv0) with the stdio.h of
-# ../../head/oldv7. WEGA's /usr/lib/libcurses.a is the later 4.2BSD one (../../../old/lib/libcurses).
+# ../../head/oldv7. The /usr/lib/libcurses.a of ZEUS 3.21 (../../../src/common/lib/libcurses) is of the same state.
 #
 # The sources are the curses of 4.1cBSD (usr/src/usr.lib/libcurses of the unix-history-archive: curses.h, curses.ext,
 # cr_ex.h and the members) in an older state, between 4BSD and 4.1cBSD, as zmenu has it (written from the binary):

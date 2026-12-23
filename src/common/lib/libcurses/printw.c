@@ -1,43 +1,69 @@
-/*
- * printw and friends
- *
- * 1/26/81 (Berkeley) @(#)printw.c	1.1
- */
-
 # include	"curses.ext"
 
-/*
- *	This routine implements a printf on the standard screen.
- */
-printw(fmt, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10)
-char	*fmt, *a1, *a2, *a3, *a4, *a5, *a6, *a7, *a8, *a9, *a10; {
-
-	return _sprintw(stdscr, fmt, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
-}
-
-/*
- *	This routine implements a printf on the given window.
- */
-wprintw(win, fmt, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10)
-WINDOW	*win;
-char	*fmt, *a1, *a2, *a3, *a4, *a5, *a6, *a7, *a8, *a9, *a10; {
-
-	return _sprintw(win, fmt, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
-}
-/*
- *	This routine actually executes the printf and adds it to the window
- */
-_sprintw(win, fmt, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10)
-WINDOW	*win;
-#ifdef SHIPPED
-/* the original declares a2 to a10 as char: each is cut to a byte (issue #24) */
-char	*fmt, *a1, *a2, *a3, *a4, *a5, *a6, *a7, *a8, *a9, *a10; {
+#ifndef SEG
+printw(fmt, a1, a2, a3, a4, a5, args)
 #else
-char	*fmt, *a1, a2, a3, a4, a5, a6, a7, a8, a9, a10; {
+printw(fmt, a1, a2, a3, a4, args)
 #endif
+char	*fmt; {
 
-	char	buf[256];
+#ifndef SEG
+	int	regs[5];
 
-	sprintf(buf, fmt, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+	regs[0] = a1;
+	regs[1] = a2;
+	regs[2] = a3;
+	regs[3] = a4;
+	regs[4] = a5;
+	return _sprintw(stdscr, fmt, regs, &args, 0);
+#else
+	struct { int r0, r1, r2, r3; } regs;
+
+	regs.r0 = a1;
+	regs.r1 = a2;
+	regs.r2 = a3;
+	regs.r3 = a4;
+	return _sprintw(stdscr, fmt, &regs, &args, 1);
+#endif
+}
+
+#ifndef SEG
+wprintw(win, fmt, a1, a2, a3, a4, args)
+#else
+wprintw(win, fmt, a1, a2, args)
+#endif
+WINDOW	*win;
+char	*fmt; {
+
+#ifndef SEG
+	int	regs[5];
+
+	regs[0] = a1;
+	regs[1] = a2;
+	regs[2] = a3;
+	regs[3] = a4;
+	return _sprintw(win, fmt, regs, &args, 1);
+#else
+	struct { int r0, r1; } regs;
+
+	regs.r0 = a1;
+	regs.r1 = a2;
+	return _sprintw(win, fmt, &regs, &args, 3);
+#endif
+}
+
+_sprintw(win, fmt, regs, args, n)
+WINDOW	*win;
+char	*fmt;
+int	*regs, *args, n; {
+
+	FILE	junk;
+	char	buf[512];
+
+	junk._flag = _IOWRT + _IOSTRG;
+	junk._ptr = buf;
+	junk._cnt = 32767;
+	_doprnt(fmt, regs, args, n, &junk);
+	putc('\0', &junk);
 	return waddstr(win, buf);
 }

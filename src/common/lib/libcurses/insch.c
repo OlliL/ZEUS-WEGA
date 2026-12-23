@@ -33,4 +33,3 @@ char		c; {
 			return ERR;
 	return OK;
 }
-

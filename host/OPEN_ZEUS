@@ -248,8 +248,6 @@ lib/asz2d
 lost+found/.contents
 usr/.contents
 usr/acu/.contents
-usr/acu/acucap
-usr/acu/acutype
 usr/adm/.contents
 usr/adm/wtmp
 usr/bin/.contents
@@ -1058,8 +1056,6 @@ usr/lib/learn/morefiles/L7.1a
 usr/lib/learn/play/.contents
 usr/lib/learn/tee
 usr/lib/lex/.contents
-usr/lib/libacu.a
-usr/lib/libcurses.a
 usr/lib/libdm.a
 usr/lib/libu8000.a
 usr/lib/libz8000.a
@@ -1107,8 +1103,6 @@ usr/lib/plzcg3d
 usr/lib/problems/.contents
 usr/lib/problems/seqno
 usr/lib/screen/.contents
-usr/lib/slibacu.a
-usr/lib/slibcurses.a
 usr/lib/slibdm.a
 usr/lib/slibu8000.a
 usr/lib/slibz8000.a

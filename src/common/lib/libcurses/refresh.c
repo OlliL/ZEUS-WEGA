@@ -2,7 +2,7 @@
  * make the current screen look like "win" over the area coverd by
  * win.
  *
- * 5/12/83 (Berkeley) @(#)refresh.c	1.8
+ * 3/5/81 (Berkeley) @(#)refresh.c	1.4
  */
 
 # include	"curses.ext"
@@ -49,12 +49,11 @@ reg WINDOW	*win;
 			_puts(CL);
 			ly = 0;
 			lx = 0;
-			if (!curwin) {
-				curscr->_clear = FALSE;
-				curscr->_cury = 0;
-				curscr->_curx = 0;
+			curscr->_curx = 0;
+			curscr->_cury = 0;
+			curscr->_clear = FALSE;
+			if (!curwin)
 				werase(curscr);
-			}
 			touchwin(win);
 		}
 		win->_clear = FALSE;
@@ -79,9 +78,7 @@ reg WINDOW	*win;
 			else
 				win->_firstch[wy] = _NOCHANGE;
 	}
-	if (win == curscr)
-		domvcur(ly, lx, win->_cury, win->_curx);
-	else if (win->_leave) {
+	if (win->_leave) {
 		curscr->_cury = ly;
 		curscr->_curx = lx;
 		ly -= win->_begy;
@@ -94,7 +91,7 @@ reg WINDOW	*win;
 			win->_cury = win->_curx = 0;
 	}
 	else {
-		domvcur(ly, lx, win->_cury+win->_begy, win->_curx+win->_begx);
+		mvcur(ly, lx, win->_cury + win->_begy, win->_curx + win->_begx);
 		curscr->_cury = win->_cury + win->_begy;
 		curscr->_curx = win->_curx + win->_begx;
 	}
@@ -137,7 +134,7 @@ short		wy;
 		ce = NULL;
 	while (wx <= lch) {
 		if (*nsp != *csp) {
-			domvcur(ly, lx, y, wx + win->_begx);
+			mvcur(ly, lx, y, wx + win->_begx);
 # ifdef DEBUG
 			fprintf(outf, "MAKECH: 1: wx = %d, lx = %d\n", wx, lx);
 # endif	
@@ -185,12 +182,11 @@ short		wy;
 				wx++;
 				if (wx >= win->_maxx && wy == win->_maxy - 1)
 					if (win->_scroll) {
-					    if ((curscr->_flags&_STANDOUT) &&
-					        (win->_flags & _ENDLINE))
-						    if (!MS) {
-							_puts(SE);
-							curscr->_flags &= ~_STANDOUT;
-						    }
+					    if ((win->_flags&(_ENDLINE|_STANDOUT)) == (_ENDLINE|_STANDOUT))
+						if (!MS) {
+						    _puts(SE);
+						    win->_flags &= ~_STANDOUT;
+						}
 					    if (!curwin)
 						putchar((*csp = *nsp) & 0177);
 					    else
@@ -237,19 +233,10 @@ short		wy;
 # endif	
 	}
 ret:
-	return OK;
-}
-
-/*
- * perform a mvcur, leaving standout mode if necessary
- */
-static
-domvcur(oy, ox, ny, nx)
-int	oy, ox, ny, nx; {
-
-	if (curscr->_flags & _STANDOUT && !MS) {
+	if ((win->_flags & _STANDOUT) && !MS) {
 		_puts(SE);
+		win->_flags &= ~_STANDOUT;
 		curscr->_flags &= ~_STANDOUT;
 	}
-	mvcur(oy, ox, ny, nx);
+	return OK;
 }

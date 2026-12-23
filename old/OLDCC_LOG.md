@@ -3718,3 +3718,5 @@ file is in the history before it.
   with sys/types.h and sys/stat.h and two plain locals in place of the structure both forms are identical. regex does not
   react to K = 0..419, headers, names or order: unused locals.
 - slibPW of WEGA 3.1 (sccv1: OLD_D24, OLD_D25, OLD_D2CW) is no longer built; its witnesses go with the next measurement of the matrix.
+- libcurses, slibcurses of ZEUS 3.21 (05/26/84) are of vl with -O too: 33 of 34 members; newwin.c 1.3 (10/01/84) is of vz (makenew: vl gives it a
+  frame word more for K = 0..60; vw and vz are right). With cas (09/84) the change from vl to vz lies between 05/26/84 and 09/17/84.
