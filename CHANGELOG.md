@@ -104,7 +104,8 @@ begins behind `1929601c`.
 - **dqueuer**: its functions for the signals SEGV to PIPE are installed (#305).
 - **acctdusg**: a login name of 8 characters has room for its end.
 - **vi**, **leave** and **getty**, faults only of builds after WEGA 3.1: the interrupt in the command mode of vi was lost (#633); leave went on calling with nobody logged in (#636);
-  getty ended when the login name was not typed at once, as the kernel of WEGA returns from a read with VMIN 0 (#615).
+  getty and UGETTY ended when the login name was not typed at once, as the kernel of WEGA returns from a read with VMIN 0 (#615; WEGA only, ZEUS as
+  the original).
 - **prs**: the two-letter keywords (`:Dt:`, `:DL:`, `:FL:` ...) and with them the default output are expanded (#446).
 - **rmchg**, **rmdel**, **cdc**: the owner of the file or of the directory may change a delta of another user; WEGA 3.1 asked for the owner of both.
 - **admin**, **get**, **prs**, **rmchg**: the messages for included and excluded deltas come again (#449; not yet in comb, delta, unget).

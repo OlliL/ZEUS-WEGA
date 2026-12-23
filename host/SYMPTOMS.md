@@ -981,7 +981,8 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   `z8k-emu -t` of the shipped program, the addresses turned into functions (`nm`), from the signal handler on. The shipped build must
   behave as the original: corrected there under `#ifdef SHIPPED`.
   A fault that does not show on ZEUS can show on WEGA, since the kernels differ: a read with VMIN 0 and VTIME 0 sleeps in the kernel of ZEUS and
-  returns 0 at once in that of WEGA (getty, issue #615). An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
+  returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
+  is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
 Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
