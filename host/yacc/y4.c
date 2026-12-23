@@ -125,8 +125,8 @@ void callopt(void)
 
 	if( adb>2 ){ /* print a array */
 		for( p=a; p <= maxa; p += 10){
-			wega_d4( ftable, (int)(p-a) ); fputs( "  ", ftable );	/* host: %4d of WEGA */
-			for( i=0; i<10; ++i ) { wega_d4( ftable, p[i] ); fputs( "  ", ftable ); }
+			fprintf( ftable, "%4d  ", (int)(p-a) );
+			for( i=0; i<10; ++i ) fprintf( ftable, "%4d  ", p[i] );
 			fprintf( ftable, "\n" );
 			}
 		}
@@ -300,7 +300,7 @@ void arout(char *s, int *v, int n)
 	fprintf( ftable, "short %s[]={\n", s );
 	for( i=0; i<n; ){
 		if( i%10 == 0 ) fprintf( ftable, "\n" );
-		wega_d4( ftable, v[i] );	/* host: %4d of the printf of WEGA */
+		fprintf( ftable, "%4d", v[i] );
 		if( ++i == n ) fprintf( ftable, " };\n" );
 		else fprintf( ftable, "," );
 		}
@@ -331,15 +331,4 @@ int gtnm(void)
 	if( pmem > &mem[MEMSIZE] ) error( "out of space" );
 	return( c );
 
-	}
-
-/* host: %4d as the printf of the libc yacc is linked with (slibc-v13): a negative number is the sign in front of the
-   width, "-  40" for -40 (measured with the corpus, 2026-12-21) */
-void wega_d4(FILE *f, int v)
-{
-	if (v < 0) {
-		putc('-', f);
-		v = -v;
-		}
-	fprintf(f, "%4d", v);
 	}

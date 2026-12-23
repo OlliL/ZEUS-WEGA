@@ -385,7 +385,7 @@ void warray(char *s, int *v, int n)
 	fprintf( ftable, "short %s[]={\n", s );
 	for( i=0; i<n; ){
 		if( i%10 == 0 ) fprintf( ftable, "\n" );
-		wega_d4( ftable, v[i] );	/* host: %4d of the printf of WEGA */
+		fprintf( ftable, "%4d", v[i] );
 		if( ++i == n ) fprintf( ftable, " };\n" );
 		else fprintf( ftable, "," );
 		}

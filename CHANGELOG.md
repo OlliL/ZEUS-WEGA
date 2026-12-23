@@ -34,6 +34,7 @@ One entry per release, seen from the release before it. Each program in short fo
 - **cparse**, **scparse**: an initialized structure that is never defined (`struct s x = { 1 };`) gives a message; the pass of ZEUS 3.21 died (#154).
 - **sld**: a long symbol name takes one table entry for each 14 bytes behind the first 8, as in the object file (WEGA 3.1 counted 16); its entries no longer keep an old hash slot; the list of the archive members holds 512 entries (256) and its overflow is an error.
 - **ld**: the table entries of a symbol with a long name no longer keep an old hash slot; when an archive member was dropped again, WEGA 3.1 cleared through it.
+- **yacc**: a negative number of the tables in `y.tab.c` is written ` -40`, not `-  40` (the printf of the slibc of ZEUS 3.21; #609).
 - **libPW** `repl`: replaces only the character given; WEGA 3.1 passed the two characters without an end to `trnslat`, so others were replaced too (#560).
 - **libacu**, `/usr/acu/acutype`, `/usr/acu/acucap` (new): the ACUs of `dial`; a program that calls `dial` links with `-lacu`.
 - **libz8000**, `slibz8000.a`: the disassembler of WEGA 3.1's libu8000 under the name of ZEUS 3.21 (link with `-lz8000`), with the names of the ZEUS system calls.

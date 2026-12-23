@@ -782,23 +782,23 @@ r38 : K26 r39 K54 | K27 r0 K59 | K28 r1 K4 | K29 r2 K9 | K38 ;
 r39 : K33 r0 K57 | K34 r1 K2 | K35 r2 K7 | K36 r3 K12 | K39 ;
 -- case
 step: yacc -vd type.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 1.$f; done
 step: yacc -vd old.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 2.$f; done
 step: yacc -vd rr.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 3.$f; done
 step: yacc -vd sr.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 4.$f; done
 step: yacc -vd prec.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 5.$f; done
 step: yacc -vd unused.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 6.$f; done
 step: yacc -vd error.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 7.$f; done
 step: yacc -vd empty.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 8.$f; done
 step: yacc -vd lalr.y
-host: for f in y.tab.c y.tab.h y.output; do echo "== $f"; cat $f; rm -f $f; done; true
+host: for f in y.tab.c y.tab.h y.output; do test ! -f $f || mv $f 9.$f; done
 
 == x-rnd0
 # a grammar made at random

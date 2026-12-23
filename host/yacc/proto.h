@@ -50,4 +50,3 @@ void osummary(void);
 void aoutput(void);
 void arout(char *s, int *v, int n);
 int gtnm(void);
-void wega_d4(FILE *f, int v);

@@ -166,6 +166,8 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    /usr/acu (acucap, acutype): written from the binary, byte-identical by ccvl, sccvl. libz8000,
    slibz8000: byte-identical by ccvw, sccvw without -O; the libu8000 of WEGA 3.1 is old/lib/libu8000-v1.a (adb). libdm, slibdm (03/83, 01/83):
    written from the binary, byte-identical by ccv1, sccv1; issues #605 to #608.
+   Full checkall c220full (2026-12-23, state 630d164b): 206 files identical with ZEUS 3.21, every corpus but yacc passes; yacc: the
+   padding of negative numbers in the slibc of ZEUS 3.21 (issue #609), corpus and host port follow the shipped build, 18 of 18.
 5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
    ZEUS); `src/wega` is always on the system's.
 
