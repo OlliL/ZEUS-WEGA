@@ -7149,14 +7149,14 @@ step: cas -u -l -o a.o a.s
 step: cas -u -l -o b.o b.s
 
 == stdin
-# main.c: the source from the standard input, the names of the files of the options; options that do not exist, files that cannot be made
+# main.c: the source from the standard input, the names of the files of the options; options that do not exist, files that cannot be made; i.out goes: it holds addresses of the program itself
 -- a.s
 lab:	ld r1,lab
 	.extern x
 	call x
 -- case
 step: sh -c 'cas -u < a.s'
-step: sh -c 'cas -u -l -t -m -r -i < a.s; ls *.out; cat list.out'
+step: sh -c 'cas -u -l -t -m -r -i < a.s; ls *.out; cat list.out; wc -c i.out; rm i.out'
 step: sh -c 'cas -u -v -o x.o < a.s'
 step: cas -^ -u a.s
 step: cas -q a.s
