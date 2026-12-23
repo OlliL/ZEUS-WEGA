@@ -3,9 +3,12 @@ executed: compared are the command lines the driver builds, its messages, its ex
 original against the shipped build and the host build. scc (compare/scc/corpus.py) uses the same lines."""
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(REPO, 'host', 'tools'))
+import paths  # noqa: E402
 
 NAME = 'cc'
 ORIG = 'bin/cc'
@@ -30,9 +33,9 @@ def normalize(what, data):
         h = os.path.realpath(os.path.join(REPO, 'host', 'cc'))
         for rel, name in HOSTPASSES:
             data = data.replace(h + '/' + rel, name)
-        root = os.environ.get('WEGA_ROOT')     # crt0 and libc of the host driver below the tree
-        if root:
-            data = data.replace(root.rstrip('/') + '/lib/', '/lib/').replace(root.rstrip('/') + '/z/', '/z/')
+        for root in (paths.ZEUS_ROOT, os.environ.get('WEGA_ROOT')):     # crt0 and libc of the host driver below the tree it runs on (SYSTEM)
+            if root:
+                data = data.replace(root.rstrip('/') + '/lib/', '/lib/').replace(root.rstrip('/') + '/z/', '/z/')
         return re.sub(r'cc\.-?[0-9]+', 'cc.PID', data)
     return data
 

@@ -25,9 +25,9 @@ CANDIDATES = {'host': 'host/cc/cc'}
 SYSTEMS = ('wega',)	# the systems of the corpus (system: of a case picks among them; zeus with increment 200)
 
 
-# the passes that are ZEUS 3.21's (increment 210): the original driver (ZEUS's too) runs them from ZEUS_ROOT, laid over the tree of WEGA; the
-# others are still WEGA's. A pass that becomes ZEUS's is added here (also in compare/scchain/corpus.py)
-ZEUS = ('cpp', 'cparse', 'codgen', 'popt')
+# the passes that are ZEUS 3.21's (increment 210), all of them with cas and ld: the original driver (ZEUS's too) runs them from ZEUS_ROOT, laid
+# over the tree of WEGA; the start-up file and the library are WEGA's
+ZEUS = tuple(PASSES)
 
 
 def derived(passes, crt0, libc, zeus, driver):
