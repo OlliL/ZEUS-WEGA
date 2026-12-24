@@ -48,7 +48,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 200 | [ZEUS 3.21: the start, and the plan of its increments](200-zeus-321.md) | open (next) |
 | 205 | [The tool chain of WEGA 3.1 as an old version (vw)](205-wega31-toolchain-old.md) | done 2026-12-22 |
 | 207 | [The frame for two systems: WEGA 3.1 and ZEUS 3.21 side by side](207-two-systems-frame.md) | done 2026-12-22 |
-| 210 | [ZEUS 3.21: the compiler and all libraries](210-zeus-compiler-libs.md) | open (active) |
+| 210 | [ZEUS 3.21: the compiler and all libraries](210-zeus-compiler-libs.md) | done 2026-12-24 |
 | 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | done 2026-12-24 |
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | done |
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
@@ -64,10 +64,9 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
-1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); `usr/sys/dev`: of LIB2 bio (physvio) and sio (sioparam, frames) are open, then the drivers ct, md, mt, smd, zd and icp.o
-   ([250](250-zeus-kernel.md)).
-2. 210, step 5: `src/common` is done; getud, putud, bcmp, bd of WEGA too; left are format, copydisk, verify, pburn, doscopy, dfilter (libc of WEGA 3.1), a question for the owner ([210](210-zeus-compiler-libs.md)); then 210 is closed.
-3. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
+1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); `usr/sys/dev`: zd, smd and ct are identical; of LIB2 bio (one frame word) and sio (sioparam, frames) are open, then the drivers md, mt
+   and icp.o ([250](250-zeus-kernel.md)).
+2. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
    written by hand), 260 (manual pages), 270 (release).
 
 Decisions of the owner that are due at the end of the project (270): whether WEGA gets crash, frec and volcopy, and keeps its own tar, dump, dumpdir and restor.

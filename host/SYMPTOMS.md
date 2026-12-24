@@ -358,6 +358,10 @@ Remedy, in this order:
   14. The switch value in r0 copied to r1 (`ld r1,r0; rl r1,#2`) where we copy it to another register: the scodgen of ZEUS 3.21
      (08/28/84), `OLD_D6Z` of sccvz; no source form (cas genwop, genbop; 40 tried, 2026-12-23). Measure with ZEUS's own scc
      (`z8k-emu -r tmp/zeus321_root /bin/scc`) before searching a form.
+  15. A value stored and compared (sccvl, zd and smd of the ZEUS kernel): `if ((next = d ? a : b) == &tab) { d = !d; ...`
+     gives r2 for the `!d` behind it, `next = ...; if (next == &tab)` r4.
+  16. A label between two statements starts the scratch registers again: `if (x) x = 0; else {...}` (no label in front of the
+     store: the next register goes on) against `if (x == 0) {...} x = 0;` (a label: from r2 again) (smdint).
 Examples (64, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getreg, adb findsym, awk relop, awk assign,
   awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas genlop, cas genwop, cas genbop,
   chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen mycanon, codgen szty,
@@ -802,6 +806,8 @@ Remedy:
   6. ZEUS 3.21 (cparse, 2026-12-22): only the target of a jump differs: an inner if without its else (putsym: `if( i >= 0 ){ .. }`,
      the variable stays undefined otherwise); `return( c ? EOF : count )` against if and two returns (doprnt); two ifs that
      exclude each other in the other order (nidcl: STATIC in front of EXTDEF); `if( A ) k = x; else k = y;` for `?:` (newsect).
+  7. A block of a loop far behind it, between the arms of a later if (smdopen of the ZEUS kernel): in the source it stands
+     behind a `return;` there and is reached by goto from the loop; inside the loop popt cannot make this layout.
 Examples (22, generated): adb stfind, adb runpcs, adb findsym, cas defsym, cas rangechk, chmog change, cparse newsect,
   cparse nidcl, cparse putsym, dqueuer sched, gopt map, gopt aliasm, gopt prmat, gopt checkops, gopt initaffect, gopt
   vnumber, gopt buildgraph, scparse newsect, scparse nidcl, scparse putsym, sh assign, sld ins_block

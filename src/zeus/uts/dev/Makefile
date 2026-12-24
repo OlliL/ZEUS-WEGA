@@ -1,6 +1,6 @@
 # zeus/uts/dev: the device drivers of ZEUS 3.21, library LIB2 (usr/sys/dev/LIB2) and the drivers sysgen links beside it (NAME.o
 # the driver, NAME.d.o its dummy); increment 250, in work: only what is byte-identical is built. Still missing: bio and
-# sio of LIB2 and with them LIB2 itself, the drivers ct, md, mt, smd, zd. Start: src/wega/uts/dev.
+# sio of LIB2 and with them LIB2 itself, the drivers md, mt. Start: src/wega/uts/dev.
 #
 #   make                       build the objects
 #   make install PREFIX=dir    install below dir (default /)
@@ -26,7 +26,7 @@ IDIR = $(PREFIX)/usr/sys/dev
 # the members of LIB2, in its order
 OBJ = cio.o mem.o sys.o tty.o tt0.o clist.o partab.o udev1.o udev2.o udev3.o udev4.o udev5.o udev6.o ctdump.o
 # beside it
-DRV = ct.d.o lpr.o lpr.d.o md.d.o mt.d.o smd.d.o zd.d.o
+DRV = ct.o ct.d.o lpr.o lpr.d.o md.d.o mt.d.o smd.o smd.d.o zd.o zd.d.o
 SRCS = lpr.c udev1.c udev2.c udev3.c udev4.c udev5.c udev6.c
 
 HSED = s:"\.\./h/\([a-z.]*\)":<sys/\1>:
