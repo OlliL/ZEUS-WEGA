@@ -337,10 +337,10 @@
    "file": "src/common/cmd/games/adv/subr.c",
    "orig": "0x3414",
    "size_orig": 50,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "open in the tree; the rule of K3 of SWITCH_CANDIDATES.md gives the bytes (measured in a copy, lib/adventure and lib/advheader then byte-identical)",
+   "note": "",
    "symptoms": []
   },
   "liq": {

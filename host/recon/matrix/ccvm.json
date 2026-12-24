@@ -1,5 +1,5 @@
 {
- "commit": "9729e0b7",
+ "commit": "c3feab82",
  "defined_not_used": [],
  "modules": {
   "old/lib/oldlibc84/gets.o": {
@@ -2347,10 +2347,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:44"
+    "old/cc/oldcc.h:49"
    ],
    "same_binary": false,
-   "sources": "54f7a87dc4207c3ab1ba72dd1f9ae5dd23303609"
+   "sources": "c9f26df2da4fb9a9586648338fb742a19b514082"
   },
   "OLD_D72": {
    "builds": [
@@ -2358,10 +2358,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:120"
+    "old/cc/oldcc.h:125"
    ],
    "same_binary": false,
-   "sources": "8966f2229a6ea12d0fb9c5f8a04a376e26847653"
+   "sources": "9f3a058972c7b1bf34fd79dca4849350bb526ab6"
   },
   "OLD_D82": {
    "builds": [
@@ -2369,10 +2369,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:45"
+    "old/cc/oldcc.h:50"
    ],
    "same_binary": false,
-   "sources": "54f7a87dc4207c3ab1ba72dd1f9ae5dd23303609"
+   "sources": "c9f26df2da4fb9a9586648338fb742a19b514082"
   },
   "OLD_D8L": {
    "builds": [
@@ -2380,10 +2380,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:46"
+    "old/cc/oldcc.h:51"
    ],
    "same_binary": false,
-   "sources": "54f7a87dc4207c3ab1ba72dd1f9ae5dd23303609"
+   "sources": "c9f26df2da4fb9a9586648338fb742a19b514082"
   }
  },
  "version": "ccvm"

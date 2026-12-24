@@ -1,5 +1,5 @@
 {
- "commit": "9729e0b7",
+ "commit": "c3feab82",
  "defined_not_used": [],
  "modules": {
   "src/common/cmd/last.o": {
@@ -53,10 +53,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:123"
+    "old/cc/oldcc.h:128"
    ],
    "same_binary": false,
-   "sources": "8966f2229a6ea12d0fb9c5f8a04a376e26847653"
+   "sources": "9f3a058972c7b1bf34fd79dca4849350bb526ab6"
   }
  },
  "version": "ccvq"

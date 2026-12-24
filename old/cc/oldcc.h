@@ -198,6 +198,7 @@
 #define OLD_V0
 #define OLD_D2Z		/* a parameter already in the register it is wanted in is still moved there: ld r7,r7 (match) */
 #define OLD_D2O		/* a long loaded through an odd address register into the pair below it (allocreg; adventure linkdata) */
+#define OLD_D2MW	/* a product stays in the pair of its factor: wanted there, or rr0 lighter than the first free pair (allocreg; adventure liq2) */
 #endif
 
 #ifdef OLD_V0A

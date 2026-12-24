@@ -3810,6 +3810,11 @@ file is in the history before it.
 - The scratch in r1 as a rule of ccv0z: refuted, adventure (init, subr, vocab) and nplz change, which are byte-identical with r0. 228 source forms: none gives r1.
 - `ld rN,X(r2); ld Y(r3),rN` over r1 and the register form of fdiv with a4 stand only in arithmetic in all of ZEUS 3.21.
 
+## 2026-12-24: liq2 of adventure, OLD_D2MW built in v0z (owner: yes, the exception to one witness)
+- Two rules in allocreg, measured in copies on 452 recorded calls of v0, v0a, v0z, v0p. W (wanted in the even register of the factor): changes subr.o of adventure only, in all four versions.
+  O (factor in r1, rr0 lighter than the first free pair): changes text/neqn.d/move.o with v0, so only in v0z. arithmetic (v0y, which takes over v0z): unchanged.
+- The rest of lib/adventure was the source: two unused ints, fd, header and seg in the inner block of main (the place is used again for results of calls), the order of three longs in doseek.
+
 ## 2026-12-24: ccv0y built (arithmetic; owner: yes, a version for this program, the exception to one witness)
 - fdiv: the register form of an EPU instruction is instlen[97] of cas (`55,15,2,10`: the 10 writes a zero); its neighbour 101 (`55,15,2,16`) writes the size operand. With 16 in 97 too: 41a4.
 - The table of the entry before went to compare/arithmetic/COMPILER.md; the switches: OLDCC.md, "v0y".

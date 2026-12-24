@@ -4,8 +4,8 @@
 #   advent                 lib/adventure: a.out has read the text (glorkz) and written itself with its data; the messages stand behind
 #   advheader              the first 40 bytes of such a file: the header of a suspended game. It was cut from another build of the program,
 #                          with 2 more bytes of data (advhdr.c)
-# Compiler: ccv0 (okplay.c), ccv0z without -O (the game), 08/81, with a libc of that time (libc-v25, which holds the start-up). Not yet
-# byte-identical: compare/adventure/SWITCH_CANDIDATES.md.
+# Compiler: ccv0 (okplay.c), ccv0z without -O (the game), 08/81, with a libc of that time (libc-v25, which holds the start-up). All
+# byte-identical with ZEUS 3.21: compare/adventure/COMPILER.md.
 #
 #   make                       build the four files
 #   make install PREFIX=dir    install them in dir/usr/games

@@ -1,5 +1,5 @@
 {
- "commit": "9729e0b7",
+ "commit": "c3feab82",
  "defined_not_used": [],
  "modules": {
   "src/common/cmd/cas/build/assemble.o": {
@@ -306,10 +306,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:55"
+    "old/cc/oldcc.h:60"
    ],
    "same_binary": false,
-   "sources": "54f7a87dc4207c3ab1ba72dd1f9ae5dd23303609"
+   "sources": "c9f26df2da4fb9a9586648338fb742a19b514082"
   },
   "OLD_D6Z": {
    "builds": [
@@ -317,10 +317,10 @@
    ],
    "error": null,
    "from": [
-    "old/cc/oldcc.h:117"
+    "old/cc/oldcc.h:122"
    ],
    "same_binary": false,
-   "sources": "217f8bc901a52200c1497cc927f66cdba40c6813"
+   "sources": "da2d1a2b8320871c38c158f6bd6d123d552c5e7b"
   }
  },
  "version": "sccvz"

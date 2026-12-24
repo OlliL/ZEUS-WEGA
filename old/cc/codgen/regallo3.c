@@ -209,8 +209,8 @@ static int rweight[8] = { 3, 4, 2, 3, 4, 5, 6, 7 };	/* the old codgen v0: r0 is 
 static int rweight[8] = { 8, 1, 2, 3, 4, 5, 6, 7 };
 #endif
 
-#ifdef OLD_D2S
-/* the weight of the register r (OLD_D2S) */
+#if defined(OLD_D2S) || defined(OLD_D2MW)
+/* the weight of the register r (OLD_D2S, OLD_D2MW) */
 int
 rweightof(r)
 	int r;

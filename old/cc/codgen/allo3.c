@@ -302,6 +302,18 @@ d2ofree(r)
 	return 0;
 }
 #endif
+#ifdef OLD_D2MW
+d2wless(r)	/* the pair r weighs less than the first free pair */
+	int r;
+{
+	register struct rs *n;
+
+	for (n = rsfree; n; n = n->next)
+		if (n->cls == RCPAIR)
+			return rweightof(r) < rweightof(n->reg);
+	return 1;
+}
+#endif
 
 #if defined(OLD_D2M) || defined(OLD_D2Q) || defined(OLD_D2S)
 /* the word x given back and the pair y taken for the result (with the name of p); not free: x busy again (for q) */
@@ -420,6 +432,9 @@ allocreg(p, cookie)
 #endif
 #if defined(OLD_D2M) || defined(OLD_D2S)
 	if (r == -1 && cls == RCPAIR && (want == -1
+#ifdef OLD_D2MW
+	    || p->in.op == MUL && want >= 0 && want < R8 && !(want & 1) && p->in.left->in.op == REG && p->in.left->tn.rval == want
+#endif
 #ifdef OLD_D2MO
 	    /* v0: also when an odd word register is wanted (an argument): the product stays in the pair of its factor (upkeep finish: div rr2; mult rr2; ld r5,r3) */
 	    || p->in.op == MUL && want >= 0 && want < R8 && (want & 1) && p->in.left->in.op == REG && p->in.left->tn.rval != want
@@ -440,6 +455,11 @@ allocreg(p, cookie)
 					if (q->cls == RCWORD && q->reg == lr)
 						q->sym = 0;
 		} else
+#ifdef OLD_D2MW
+		if (p->in.op == MUL && ((want == lr && !(lr & 1) && d2qfree(lr)) || (want == -1 && lr == 1 && !(l->in.sname && l->in.sname->sclass == PARAM) && d2wless(0) && d2ofree(1))))
+			r = d2pair(lr, lr & ~1, p, l);
+		else
+#endif
 		if ((p->in.op == MUL || p->in.op == DIV && l->in.sname) && !(lr & 1) && d2qfree(lr))
 			r = d2pair(lr, lr, p, l);
 #ifdef OLD_D2MO

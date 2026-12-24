@@ -207,11 +207,15 @@ v1j (11/82 .. 01/07/83): no temporary for a return, `?:` through a temporary, an
 
 ### v0z (1981, the Zilog programs)
 
-- v0 with `OLD_D2Z` and `OLD_D2O` (the block `OLD_V0Z` of `oldcc.h`; `ccv0z`, `/lib/v0z/codgen`; cparse and popt those of v0). The C
+- v0 with `OLD_D2Z`, `OLD_D2O` and `OLD_D2MW` (the block `OLD_V0Z` of `oldcc.h`; `ccv0z`, `/lib/v0z/codgen`; cparse and popt those of v0). The C
   parts of the Zilog programs without crt0 stamp (SCCS dates 11/81, 12/81): plz (nplz.c), uimage (ztoc.1.c) and the
   overlay loader of /bin/as (dsasov.c). A version of its own, not a switch of v0: the programs of 07/82 take such a
   parameter as it is (v0, `OLD_D2C`). /bin/as is byte-identical with it; plz and uimage differ only in `length` of
   libc-v19 (`i<=256` there, `i<=512` in /bin/as).
+
+- `OLD_D2MW` (allocreg; adventure liq2 `(1-p)*water+(p/2)*(water+oil)`; one witness, the owner's exception 2026-12-24): a product
+  wanted in the even register its factor is in stays in that pair (`mult rr2`, v0 takes the pair the weights name); a product whose factor
+  is in r1 stays in rr0 when rr0 weighs less than the first free pair (v0 copies the factor, see `OLD_D2MO`: neqn needs that).
 
 ### v0y (08/81, arithmetic only)
 

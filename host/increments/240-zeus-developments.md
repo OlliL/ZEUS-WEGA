@@ -38,19 +38,13 @@ for all that is put aside together.
 1. [x] Scripts and data: makenewfs, mkmt, package, reservrc, taperrc, termcap.others, ddate, voldump, voldump.run, tabset (4), term/tab300-12.
 2. [x] The programs: taper and reserv (one file), mktape, model, wbz, prom, slink, isrio, SYS, vtzset (with usr/lib/vtz).
 3. [x] vhm (byte-identical, written from the binary; libcurses-v1 got the five members it needs); adventure (`src/common/cmd/games/adv`, from 4.1cBSD; libc-v25 got 24 modules,
-   owner: yes): /usr/games/adventure and lib/advsaver byte-identical, lib/adventure and lib/advheader put aside.
-4. [ ] What is put aside (table below), with the witnesses of 2 and 3.
+   owner: yes): all four files byte-identical.
+4. [x] What was put aside: all byte-identical.
 5. [ ] The one full run for 230 and 240.
 
 ## Put aside, to be solved before the end of this increment
 
-They differ by the state of the compiler, as far as known not by the source. At the end they are looked at together (also with acctcom and acctdusg, 230): programs of the same time can show the same compiler, which one
-alone does not prove. A new compiler, or a switch in another one than vz, only with the owner.
-
-| Program | What differs | Measured in |
-|---|---|---|
-| `usr/games/lib/adventure` | 1 function (liq2); with ccv0z and the rule K3 (measured, not built: the owner's exception) identical | `compare/adventure/SWITCH_CANDIDATES.md` |
-| `usr/games/lib/advheader` | follows lib/adventure | `compare/adventure/SWITCH_CANDIDATES.md` |
+Nothing any more (2026-12-24). It was: backgammon, hangman, arithmetic, `lib/adventure`, `lib/advheader`; their switches: `compare/NAME/COMPILER.md` and `old/OLDCC.md`.
 
 ## Decisions
 
@@ -87,3 +81,4 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
   isrio 6, vtzset 24, prom 28, slink 20. Issues #699 to #702.
 - 2026-12-24: arithmetic byte-identical with a compiler of its own, ccv0y (old/OLDCC.md, "v0y"; owner: yes). Put aside: liq2 of adventure, advheader.
 - 2026-12-24: adventure: frames of main, rdesc, doseek, glorkz, environ and advheader solved by the source and the Makefile; left is liq2 alone.
+- 2026-12-24: lib/adventure and lib/advheader byte-identical: `OLD_D2MW` in v0z (owner: yes, one witness). `tmac.z` was left over in OPEN_ZEUS and is in now (issue #708: it needs files nobody delivered).

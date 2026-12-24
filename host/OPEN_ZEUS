@@ -97,8 +97,6 @@ usr/bin/plzcg
 usr/bin/plzsys
 usr/boot
 usr/dict/.contents
-usr/games/lib/adventure
-usr/games/lib/advheader
 usr/include/.contents
 usr/include/local/.contents
 usr/include/sys/.contents
@@ -151,7 +149,6 @@ usr/lib/termv7/taba1
 usr/lib/termv7/tablp
 usr/lib/termv7/tabtn300
 usr/lib/tmac/.contents
-usr/lib/tmac/tmac.z
 usr/lib/uucp/.XQTDIR/.contents
 usr/lib/uucp/.contents
 usr/lib/vtz/.contents
