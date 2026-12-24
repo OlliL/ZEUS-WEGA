@@ -1,5 +1,5 @@
-# format: Floppy formatter. Compiled with the WEGA cc, linked through the cc
-# driver (crt0 and libc).
+# format: Floppy formatter. Compiled with the WEGA cc, linked with the crt0.o and libc.a
+# of the build.
 #
 #   make                       build format
 #   make install PREFIX=dir    install below dir (default /)
@@ -14,6 +14,10 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 CC = cc
+# the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
+LD = ld
+LIBC_SYS = ../../../../common/lib/libc/build/nonseg/libc.a
+CRT0_SYS = ../../../../common/lib/libc/build/nonseg/crt0.o
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
@@ -22,8 +26,8 @@ all: format
 
 format.o: format.c
 
-format: format.o
-	$(CC) $(CFLAGS) $(INC) format.o -o $@
+format: format.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) format.o $(LIBC_SYS)
 
 install: format
 	sh ../../../../mkdirs.sh $(PREFIX)/bin
@@ -32,5 +36,7 @@ install: format
 
 clean:
 	rm -f format format.o
+
+/lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o:
 
 .PHONY: all install clean

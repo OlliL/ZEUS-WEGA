@@ -1,5 +1,5 @@
-# pburn: PROM burner. Compiled with the WEGA cc, linked through the cc
-# driver (crt0 and libc).
+# pburn: PROM burner. Compiled with the WEGA cc, linked with the crt0.o and libc.a
+# of the build.
 #
 #   make                       build pburn
 #   make install PREFIX=dir    install below dir (default /)
@@ -14,6 +14,10 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
 CC = cc
+# the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
+LD = ld
+LIBC_SYS = ../../../../common/lib/libc/build/nonseg/libc.a
+CRT0_SYS = ../../../../common/lib/libc/build/nonseg/crt0.o
 PREFIX = /
 
 OBJECTS = pb.o pb.command.o pb.cmdline.o pb.file.o pb.buf.o pb.devud.o
@@ -30,8 +34,8 @@ pb.command.c.o: pb.command.c
 pb.devud.c.o: pb.devud.c
 pb.file.c.o: pb.file.c
 
-pburn: $(OBJECTS)
-	$(CC) $(INC) $(OBJECTS) -o $@
+pburn: $(OBJECTS) $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) $(OBJECTS) $(LIBC_SYS)
 
 install: pburn
 	sh ../../../../mkdirs.sh $(PREFIX)/bin
@@ -39,5 +43,7 @@ install: pburn
 
 clean:
 	rm -f pburn $(OBJECTS)
+
+/lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o:
 
 .PHONY: all install clean

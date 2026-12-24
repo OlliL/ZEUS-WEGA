@@ -30,7 +30,6 @@ SCRT0 = ../../common/lib/libc/build/seg/scrt0.o
 # the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
 LIBC_SYS = ../../common/lib/libc/build/nonseg/libc.a
 CRT0_SYS = ../../common/lib/libc/build/nonseg/crt0.o
-CRT = ../../common/lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest ($(RUN):
 # the emulator; empty on WEGA itself); SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build)
 CRT0MODE =
@@ -54,7 +53,7 @@ SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 C
 	LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a \
 	LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a \
 	LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a \
-	SCRT0=/lib/scrt0.o LIBC_SYS=/lib/libc.a CRT0_SYS=/lib/crt0.o
+	SCRT0=/lib/scrt0.o STERMLIB=/usr/lib/slibtermlib.a LIBC_SYS=/lib/libc.a CRT0_SYS=/lib/crt0.o
 
 # SHIPT, shipinstall: as in ../../common/cmd/Makefile
 SHIPT = all
@@ -100,30 +99,30 @@ install: $(PROGS)
 
 clean:
 	rm -f bcmp bd dfilter dump dumpdir getud gld putud restor tar
-	rm -f bcmp.o bd.o dfilter.o dump.o dumpdir.o getud.o gld.o putud.o restor.o tar.o crt0-dfilter.o crt0-dfilter.s
+	rm -f bcmp.o bd.o dfilter.o dump.o dumpdir.o getud.o gld.o putud.o restor.o tar.o
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
 
 
-# getud, putud, bcmp, bd: WEGA programs (no System III source), not stripped; bcmp with separate I and D (-i)
+# getud, putud, bcmp, bd: WEGA programs (no System III source), not stripped (ld -X as cc calls it: no section names in the symbol table); bcmp with separate I and D (-i)
 getud.o: getud.c
 	$(CC) $(SHIP) -c $(INC) getud.c
 getud: getud.o $(CRT0_SYS) $(LIBC_SYS)
-	$(LD) -e start -o $@ $(CRT0_SYS) getud.o $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) getud.o $(LIBC_SYS)
 
 putud.o: putud.c
 	$(CC) $(SHIP) -c $(INC) putud.c
 putud: putud.o $(CRT0_SYS) $(LIBC_SYS)
-	$(LD) -e start -o $@ $(CRT0_SYS) putud.o $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) putud.o $(LIBC_SYS)
 
 bcmp.o: bcmp.c
 	$(CC) -O $(SHIP) -c $(INC) bcmp.c
 bcmp: bcmp.o $(CRT0_SYS) $(LIBC_SYS)
-	$(LD) -i -e start -o $@ $(CRT0_SYS) bcmp.o $(LIBC_SYS)
+	$(LD) -X -i -e start -o $@ $(CRT0_SYS) bcmp.o $(LIBC_SYS)
 
 bd.o: bd.c
 	$(CC) -O $(SHIP) -c $(INC) bd.c
 bd: bd.o $(CRT0_SYS) $(LIBC_SYS)
-	$(LD) -e start -o $@ $(CRT0_SYS) bd.o $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) bd.o $(LIBC_SYS)
 
 dump.o: dump.c
 	$(CC) $(CFLAGS) -c $(INC) dump.c
@@ -159,30 +158,11 @@ gld.o: gld.c
 
 
 # dfilter: no source in WEGA 3.1 (the printer filter of dfilter.1): written from the binary, the names from its symbol
-# table (not stripped); the shipped cc without -O, linked as cc -o links (ld -X: no section names of PLZ/ASM) with an
-# older /lib/crt0.o (crt0.list: old; as dfilter.t/crt0.o, the name in the symbol table); the PID of the scratch file
-# of the original cc (cc.1315.o) and the stamp of malloc.c of its libc.a ("WEGA2 187") are patched in, not in make shipped
-dfilter: crt0-dfilter.o dfilter.c
-	if [ -d dfilter.t ] ; then : ; else mkdir dfilter.t ; fi ; cp crt0-dfilter.o dfilter.t/crt0.o
-	$(CC) $(SHIP) -TFdfilter.t/crt0.o -o $@ $(INC) dfilter.c
-	rm -rf dfilter.t
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching dfilter with scratchfilename used in original cc (contains PID) and the stamp of malloc.c" ; \
-		dd if=dfilter of=dfilter1 bs=1 count=6952 >/dev/null 2>&1 ; \
-		/bin/echo -n 'WEGA2 187' >>dfilter1 ; \
-		dd if=dfilter of=dfilter2 bs=1 skip=6961 count=44 >/dev/null 2>&1 ; \
-		cat dfilter2 >> dfilter1 ; \
-		/bin/echo -n '1315.' >>dfilter1 ; \
-		dd if=dfilter of=dfilter2 bs=1 skip=7010 >/dev/null 2>&1 ; \
-		cat dfilter2 >> dfilter1 ; \
-		mv dfilter1 dfilter ; \
-		rm dfilter2 ; \
-	fi
-crt0-dfilter.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
-	sh $(CRT)/mkcrt0.sh dfilter > $@
-
-crt0-dfilter.o: crt0-dfilter.s
-	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-dfilter.s; fi
+# table (not stripped); without -O
+dfilter.o: dfilter.c
+	$(CC) $(SHIP) -c $(INC) dfilter.c
+dfilter: dfilter.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -X -e start -o $@ $(CRT0_SYS) dfilter.o $(LIBC_SYS)
 
 /lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
 

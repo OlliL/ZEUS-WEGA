@@ -1,6 +1,6 @@
 # doscopy: DOS file commands (doscat, dosrm, doscp, dosdir, dosls, dosmkdir,
-# dosrmdir, dosformat). Compiled with the WEGA cc, linked through the cc
-# driver (crt0 and libc), stripped by install.
+# dosrmdir, dosformat). Compiled with the WEGA cc, linked with the crt0.o and libc.a
+# of the build, stripped by install.
 #
 #   make                       build the DOS commands
 #   make install PREFIX=dir    install below dir (default /)
@@ -17,6 +17,10 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = cc
+# the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
+LD = ld
+LIBC_SYS = ../../../../common/lib/libc/build/nonseg/libc.a
+CRT0_SYS = ../../../../common/lib/libc/build/nonseg/crt0.o
 CFLAGS = -O
 PREFIX = /
 STRIP = strip
@@ -35,31 +39,31 @@ all: $(PROGS)
 
 $(OBJECTS): dos.h
 
-doscat: doscat.o dosplit.o dosdev.o dosopn.o dosout.o
-	$(CC) $(INC) doscat.o dosplit.o dosdev.o dosopn.o dosout.o -o $@
+doscat: doscat.o dosplit.o dosdev.o dosopn.o dosout.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) doscat.o dosplit.o dosdev.o dosopn.o dosout.o $(LIBC_SYS)
 
-dosrm: dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o
-	$(CC) $(INC) dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
+dosrm: dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosrm.o dosplit.o dosdev.o dosopn.o dosdel.o $(LIBC_SYS)
 
-doscp: doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosfat.o dosin.o dosout.o
-	$(CC) $(INC) doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosfat.o dosin.o \
-	dosout.o -o $@
+doscp: doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosfat.o dosin.o dosout.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) doscp.o dosplit.o dosdev.o dosopn.o dosdel.o dosfat.o dosin.o \
+	dosout.o $(LIBC_SYS)
 
-dosdir: dosdir.o dosplit.o dosdev.o dosopn.o
-	$(CC) $(INC) dosdir.o dosplit.o dosdev.o dosopn.o -o $@
+dosdir: dosdir.o dosplit.o dosdev.o dosopn.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosdir.o dosplit.o dosdev.o dosopn.o $(LIBC_SYS)
 
-dosls: dosls.o dosplit.o dosdev.o dosopn.o
-	$(CC) $(INC) dosls.o dosplit.o dosdev.o dosopn.o -o $@
+dosls: dosls.o dosplit.o dosdev.o dosopn.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosls.o dosplit.o dosdev.o dosopn.o $(LIBC_SYS)
 
-dosmkdir: dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o dosfat.o
-	$(CC) $(INC) dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o \
-	dosfat.o -o $@
+dosmkdir: dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o dosfat.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosmkdir.o dosplit.o dosdev.o dosopn.o dosin.o dosdel.o \
+	dosfat.o $(LIBC_SYS)
 
-dosrmdir: dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o
-	$(CC) $(INC) dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o -o $@
+dosrmdir: dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosrmdir.o dosplit.o dosdev.o dosopn.o dosdel.o $(LIBC_SYS)
 
-dosformat: dosformat.o dosplit.o
-	$(CC) $(INC) dosformat.o dosplit.o -o $@
+dosformat: dosformat.o dosplit.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dosformat.o dosplit.o $(LIBC_SYS)
 
 install: $(PROGS)
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin
@@ -83,5 +87,7 @@ dosls.o:   dosls.c dos.h
 dosmkdir.o: dosmkdir.c dos.h
 dosrmdir.o: dosrmdir.c dos.h
 dosformat.o: dosformat.c dos.h
+
+/lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o:
 
 .PHONY: all install clean

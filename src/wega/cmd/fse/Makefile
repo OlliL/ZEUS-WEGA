@@ -5,8 +5,7 @@
 # (RUN: "wrun" under the emulator, empty on WEGA).
 #
 # fsc and fc: the compile helpers of fse (the same source but the compiler they run: fsc.c /bin/scc, fc.c /bin/cc); both
-# segmented, fsc stripped with separate I and D, fc not stripped: the name of its object in the symbol table is the scratch
-# file of the original scc, cc.341.o (the PID)
+# segmented, fsc stripped with separate I and D, fc not stripped
 #
 #   make                       build fse, fsc and fc
 #   make install PREFIX=dir    install fse, fsc and fc below dir/bin and the documentation below dir/usr/doc (mode 644)
@@ -22,32 +21,34 @@ CPPFLAGS = $(INC)
 SHELL = /bin/sh
 
 CC = scc
+# the libraries and the scrt0.o of the system (3.21), not those of the root the tools run in
+SLD = sld
+SLIBC = ../../../common/lib/libc/build/seg/slibc.a
+SCRT0 = ../../../common/lib/libc/build/seg/scrt0.o
+STERMLIB = ../../../common/lib/libtermlib/build/seg/slibtermlib.a
 CFLAGS = -O
 PREFIX = /
 OBJS = fsetty.o fseglob.o fsedmp.o fsetxt0.o fsetxt1.o fsetxt2.o fsemain.o
 
 all: fse fsc fc
 
-fsc: fsc.c fseerror.h system
-	$(CC) -O $(SHIP) -s -i -o fsc $(INC) fsc.c
+fsc.o: fsc.c fseerror.h system
+	$(CC) -O $(SHIP) -c $(INC) fsc.c
+fsc: fsc.o $(SCRT0) $(SLIBC)
+	$(SLD) -z -s -i -e start -o fsc $(SCRT0) fsc.o $(SLIBC)
 
-fc: fc.c fseerror.h system
-	$(CC) -O $(SHIP) -o fc $(INC) fc.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching fc with scratchfilename used in original scc (contains PID)" ; \
-		dd if=fc of=fc1 bs=1 count=1921 >/dev/null 2>&1 ; \
-		/bin/echo -n '341.o' >>fc1 ; \
-		dd if=fc of=fc2 bs=1 skip=1926 >/dev/null 2>&1 ; \
-		cat fc2 >> fc1 ; \
-		mv fc1 fc ; \
-		rm fc2 ; \
-	fi
+fc.o: fc.c fseerror.h system
+	$(CC) -O $(SHIP) -c $(INC) fc.c
+fc: fc.o $(SCRT0) $(SLIBC)
+	$(SLD) -X -z -e start -o fc $(SCRT0) fc.o $(SLIBC)
 
-fsen: $(OBJS)
-	$(CC) -s -o fsen $(INC) $(OBJS) /usr/lib/slibtermlib.a
+fsen: $(OBJS) $(SCRT0) $(STERMLIB) $(SLIBC)
+	$(SLD) -z -s -e start -o fsen $(SCRT0) $(OBJS) $(STERMLIB) $(SLIBC)
 
-fsepar: fsepar.c fsetab.h
-	$(CC) -O $(SHIP) -s -i -o fsepar $(INC) fsepar.c /usr/lib/slibtermlib.a
+fsepar.o: fsepar.c fsetab.h
+	$(CC) -O $(SHIP) -c $(INC) fsepar.c
+fsepar: fsepar.o $(SCRT0) $(STERMLIB) $(SLIBC)
+	$(SLD) -z -s -i -e start -o fsepar $(SCRT0) fsepar.o $(STERMLIB) $(SLIBC)
 
 fse: fsen fsepar
 	cp fsen fse
@@ -61,6 +62,8 @@ install: fse fsc fc
 	cp fse.doc $(PREFIX)/usr/doc/fse.doc ; chmod 644 $(PREFIX)/usr/doc/fse.doc
 
 clean:
-	rm -f $(OBJS) fsen fsepar fse fsc fc fsc.o fc.o
+	rm -f $(OBJS) fsen fsepar fse fsc fc fsc.o fc.o fsepar.o
+
+/lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o /usr/lib/slibtermlib.a:
 
 .PHONY: all install clean
