@@ -2,7 +2,8 @@
 
 ## Status
 
-open (active). Planned 2026-12-22 (increment 200, stage 1 of the owner).
+done 2026-12-24. Planned 2026-12-22 (increment 200, stage 1 of the owner). Closed without a full run of its own (owner: when the corpora of the programs moved to the libc of 3.21 pass); the last
+full run is that of 230 and 240, after it `checkall.sh -b`.
 
 ## Goal
 
@@ -168,13 +169,14 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    written from the binary, byte-identical by ccv1, sccv1; issues #605 to #608.
    Full checkall c220full (2026-12-23, state 630d164b): 206 files identical with ZEUS 3.21, every corpus but yacc passes; yacc: the
    padding of negative numbers in the slibc of ZEUS 3.21 (issue #609), corpus and host port follow the shipped build, 18 of 18.
-5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
+5. [x] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
    ZEUS); `src/wega` is always on the system's.
    `src/common`: done by 230 and 240 (every program has the compiler and the libc that give ZEUS's bytes). `src/wega/cmd` (2026-12-24): tar, dump, dumpdir, restor link
    the libc.a and crt0.o of the build (LIBC_SYS, CRT0_SYS), no longer those of the root the tools run in (WEGA 3.1); these binaries pass their corpora on WEGA. uucp (uusend, uusetty)
    and learn (lcount) are on ccvw on purpose. getud, putud, bcmp, bd too (2026-12-24, owner; the rules that patched the name
-   of a scratch file are gone; corpora of WEGA 17/17, 21/21, 11/11, 8/8). Left, a question for the owner: format, copydisk, verify, pburn, doscopy (all versions) and dfilter are
-   linked by `cc`, the one of the WEGA 3.1 root, with its libc (the stamp of malloc.c, `87wega3.2`, in the build of 2026-12-24); fse (segmented) is not looked at yet. The shipped build is on the system's compiler and libc everywhere.
+   of a scratch file are gone; corpora of WEGA 17/17, 21/21, 11/11, 8/8). format, copydisk, verify, pburn, doscopy
+   (all versions), dfilter and fse (slibc, slibtermlib) followed (2026-12-24, owner): every corpus of WEGA passes with the new binaries (16 programs), `make shipped` gives the same programs as before but the
+   name of an object in the symbol table. The shipped build is on the system's compiler and libc everywhere.
 
 ## Decisions
 
