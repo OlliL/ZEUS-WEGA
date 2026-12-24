@@ -199,6 +199,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **slink**: a module with a name of more than 8 characters ends it with a memory fault; its exit status is 2 also when all went well, so `make` stops behind it ([#702]).
 - **SYS**: DEL does not end it; bytes above 7f are sent with wrong digits ([#699]).
 - **/usr/lib/tmac/tmac.org** (new): has no effect, the file with its macros is missing ([#638]).
+- **/usr/lib/tmac/tmac.z** (new): `nroff -mz` and `troff -mz`, the macros of Zilog's manuals, stop with "can't open file": the files they load were never delivered ([#708]).
 
 #### common/lib
 
@@ -425,3 +426,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#702]: https://github.com/OlliL/ZEUS-WEGA/issues/702
 [#703]: https://github.com/OlliL/ZEUS-WEGA/issues/703
 [#704]: https://github.com/OlliL/ZEUS-WEGA/issues/704
+[#708]: https://github.com/OlliL/ZEUS-WEGA/issues/708
