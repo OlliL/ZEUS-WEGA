@@ -1,0 +1,118 @@
+# The cases of the corpus of frec (compare/frec/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/frec.c, man =
+# /usr/man/manM/frec.M of ZEUS. The i-numbers: 3 /dir, 4 /dir/sub, 5 /a, 6 /dir/b (7 blocks), 7 /dir/sub/c, 8 /big (12 blocks, 2 of them through
+# the single indirect block).
+
+== one-file
+# man: a file by its i-number, under another name
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 5:junk
+host: cat junk
+
+== several
+# src: several requests, sorted by the i-number; a file with an indirect block
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 8:big 5:a 6:b 7:c
+host: cksum a b c big
+
+== directory
+# src (make): a directory is made, without its files
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 3:d
+
+== path
+# man: p: the prefix of the names that do not begin with / or ./; directories that are missing are made
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+host: mkdir x
+step: frec -p x /dev/rct0 5:p/q/a 7:./c
+step: frec -p nodir /dev/rct0 5:a
+
+== dot-name
+# src (pave): a directory whose name begins with a dot is not made (issue #665)
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 5:.d/a
+
+== request-file
+# man: f: the requests from a file, one in a line
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+host: printf '5:a\n6:b\n' > req
+step: frec -f req /dev/rct0 7:c
+step: frec -f nofile /dev/rct0 7:c
+
+== listing
+# man: l: the listing of ff on the tape, its i-number from the label (volcopy -i)
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 -i 5 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec -l list /dev/rct0
+host: cat list
+
+== existing
+# src (make): a file that is there keeps its end (issue #666)
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+host: printf '0123456789' > a
+step: frec /dev/rct0 5:a
+host: cat a
+
+== hole
+# src (saveblks): a file with a hole: the last block is written whole (issue #663). The first address of the i-node of /dir/b is cleared
+-- case
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 5 * 64 + 12); f.write(bytes(3))"
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 6:b
+host: wc -c b
+
+== device
+# src (make): a device file (/a is made one, c 1 5) gets the number of the owner for its device number (issue #664)
+-- case
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 4 * 64); f.write(bytes([0x21, 0xa4])); f.seek(6, 1); f.write(bytes([0, 0, 0, 0, 0, 1, 5]))"
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 5:dev
+step: ls -l dev
+
+== errors
+# src: a request without a name, of an i-number that is none, twice the same, of a free i-node
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: /etc/volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: frec /dev/rct0 5
+step: frec /dev/rct0 5:
+step: frec /dev/rct0 0:a
+step: frec /dev/rct0 30000:a
+step: frec /dev/rct0 5:a 5:b
+step: frec /dev/rct0 12:a
+
+== no-tape
+# src: the usage; a tape without a label; what is no raw device
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: frec -x
+step: frec /dev/rct0 5:a
+step: frec /dev/nonex 5:a
+step: frec /etc/passwd 5:a

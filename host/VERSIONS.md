@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 59 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 8 |
-| zeus | 3.21 | 277 |
+| zeus | 3.21 | 278 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -145,6 +145,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | find | `bin/find` | common | `src/common/cmd/find` | zeus | 3.21 |
 | flow | `usr/bin/flow` | common | `src/common/cmd/flow` | zeus | 3.21 |
 | format | `bin/format` | wega | `src/wega/cmd/format` | wega | 3.1 |
+| frec | `etc/frec` | zeus | `src/zeus/cmd/frec` | zeus | 3.21 |
 | fsc | `bin/fsc` | wega | `src/wega/cmd/fse` | wega | 3.1 |
 | fsck | `etc/fsck` | common | `src/common/cmd/fsck` | zeus | 3.21 |
 | fsdb | `etc/fsdb` | common | `src/common/cmd/fsdb` | wega | 3.1 |

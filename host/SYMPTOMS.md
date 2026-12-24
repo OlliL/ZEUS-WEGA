@@ -559,11 +559,11 @@ Remedy:
      line of the shared file optim.2.5 has the one order in cparse and the other in codgen.
   15. ZEUS 3.21 (codgen zzzcode, argplace; 2026-12-22): the address of an lvalue computed twice (`inc r3,#12` thrown
      away, `lda r4,cnt` twice) comes from a postfix increment: `x->tn.lval++` for `+= 1`, `cnt[i]++` for `++cnt[i]`.
-Examples (31, generated): banner banfil, banner banset, banner banprt, cas exprval, chkout setnames, cparse conval,
-  cparse genswitch, dqueuer backmgr, dumpzeus main, ex getone, gopt almap, gopt dfs, gopt initlive, gopt killdefs, gopt
-  initreach, gopt clearflags, gopt srchdflist, gopt deltmplpdefs, join output, libdm atoi, objdu main, objdu dump,
-  objhdr main, objhdr lookup, objsu objsu, plz doload, scparse conval, scparse genswitch, sprof main, whois setfield,
-  whois prefix
+Examples (32, generated): banner banfil, banner banset, banner banprt, cas exprval, chkout setnames, cparse conval,
+  cparse genswitch, dqueuer backmgr, dumpzeus main, ex getone, frec getblk, gopt almap, gopt dfs, gopt initlive, gopt
+  killdefs, gopt initreach, gopt clearflags, gopt srchdflist, gopt deltmplpdefs, join output, libdm atoi, objdu main,
+  objdu dump, objhdr main, objhdr lookup, objsu objsu, plz doload, scparse conval, scparse genswitch, sprof main, whois
+  setfield, whois prefix
 
 ### S-EXPR-CALL  a call, its arguments and its value
 Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,
@@ -1011,17 +1011,17 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (108, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (113, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags
   yylex, cu main, datem main, datem date, daytime main, dumpzeus putitime, error unquote, ex dosub, expr rel, expr
-  compile, ff readdirs, ff monikers, ff format, ff error, file plzcom, file english, gopt main, gopt pr, gopt prtbl,
-  gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main,
-  head copyout, kdb main, killall main, libcurses wdelch, libdm _intty, libdm symscan, look main, ls lsprintf, m4
-  doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt
-  dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main, restorzeus checkw, restorzeus setfree,
-  restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat,
-  strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7
-  casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, volcopy main, volcopy copy,
-  volcopy fcopy, volcopy piperr, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock, xq
-  parseopt
+  compile, ff readdirs, ff monikers, ff format, ff error, file plzcom, file english, frec main, frec datablk, frec
+  saveblks, frec make, frec pave, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt
+  cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, libcurses
+  wdelch, libdm _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook,
+  passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot
+  getnmount, restorzeus main, restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen regargs, scparse
+  putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus putfile,
+  tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage
+  setsects, uimage process, uimage args, volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois
+  modify, whois field, whois any, whois update, whois unlock, xq parseopt

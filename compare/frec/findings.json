@@ -1,0 +1,202 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/etc/frec (ZEUS 3.21)",
+ "libc": "the libc of the system",
+ "functions": {
+  "main": {
+   "file": "frec.c",
+   "orig": "0x0042",
+   "size_orig": 530,
+   "status": "exact",
+   "kind": "proven",
+   "note": "filect has no value without -f (issue #667).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "init": {
+   "file": "frec.c",
+   "orig": "0x0254",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "super": {
+   "file": "frec.c",
+   "orig": "0x02c8",
+   "size_orig": 232,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "ilist": {
+   "file": "frec.c",
+   "orig": "0x03b0",
+   "size_orig": 266,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "recover": {
+   "file": "frec.c",
+   "orig": "0x04ba",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "Vrecover": {
+   "file": "frec.c",
+   "orig": "0x053c",
+   "size_orig": 294,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The block is fetched by its number (g_random, g_blkno: names guessed); the loop of System V is gone, the HELP message can never come.",
+   "symptoms": []
+  },
+  "Frecover": {
+   "file": "frec.c",
+   "orig": "0x0662",
+   "size_orig": 166,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "datablk": {
+   "file": "frec.c",
+   "orig": "0x0708",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "note": "A long handed on as int (issue #667).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "ptrblk": {
+   "file": "frec.c",
+   "orig": "0x07cc",
+   "size_orig": 342,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "savereq": {
+   "file": "frec.c",
+   "orig": "0x0922",
+   "size_orig": 338,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "newtp": {
+   "file": "frec.c",
+   "orig": "0x0a74",
+   "size_orig": 382,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "tpopen": {
+   "file": "frec.c",
+   "orig": "0x0bf2",
+   "size_orig": 244,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "index": {
+   "file": "frec.c",
+   "orig": "0x0ce6",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "saveblks": {
+   "file": "frec.c",
+   "orig": "0x0d6e",
+   "size_orig": 598,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The size of a file is a long here. A hole is not counted (issue #663).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "make": {
+   "file": "frec.c",
+   "orig": "0x0fc4",
+   "size_orig": 430,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The device number is that of the owner (issue #664); fp without a value (issue #666).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "pave": {
+   "file": "frec.c",
+   "orig": "0x1172",
+   "size_orig": 136,
+   "status": "exact",
+   "kind": "proven",
+   "note": "`*np+1` for `*(np+1)`, as in System V (issue #665).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "mkdir": {
+   "file": "frec.c",
+   "orig": "0x11fa",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getblk": {
+   "file": "frec.c",
+   "orig": "0x1306",
+   "size_orig": 408,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The part of Zilog in front (names guessed): the record of the block by CTIOSB when it lies behind the tape or more than 5 records before it, else by reading on. `g_bufn*g_bsize` there, `g_bsize*g_bufn` in the part of System V: the order gives the operand of mult.",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "clrbuf": {
+   "file": "frec.c",
+   "orig": "0x149e",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "error": {
+   "file": "frec.c",
+   "orig": "0x14a6",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "errorx": {
+   "file": "frec.c",
+   "orig": "0x150c",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "icomp": {
+   "file": "frec.c",
+   "orig": "0x1542",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prtall": {
+   "file": "frec.c",
+   "orig": "0x1550",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prtnode": {
+   "file": "frec.c",
+   "orig": "0x1588",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

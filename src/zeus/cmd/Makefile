@@ -1,5 +1,5 @@
 # zeus/cmd: the commands only of ZEUS 3.21, and those WEGA developed itself (its own stand in ../../wega/cmd): dump, dumpdir, restor, tar; and those WEGA
-# does not have: ff, volcopy; the others are in
+# does not have: ff, frec, volcopy; the others are in
 # ../../common/cmd. A command with a single source file is a file here, as there; its compiler and libc are those of ../../common/cmd/Make.vars.
 #
 #   make                       build everything
@@ -24,7 +24,7 @@ SCCVZ = sccvz
 AS = as
 CRT = ../../common/lib/libc/nonseg/crt
 
-PROGS = dump ff restor tar volcopy
+PROGS = dump ff frec restor tar volcopy
 
 all: $(PROGS)
 
@@ -74,6 +74,13 @@ crt0-ff.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-ff.o: crt0-ff.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ crt0-ff.s; fi
 
+# frec: frec.c 1.3 of 08/13/84, System V with the cartridge tapes of Zilog and the option -l; ccvm, the libc of the system, ld -i
+frec.o: frec.c
+	$(CCVM) $(CFLAGS) -c $(INC) frec.c
+
+frec: crt0-frec.o frec.o $(LIBC_SYS)
+	$(LD) -i -e start -o $@ crt0-frec.o frec.o $(LIBC_SYS)
+
 # volcopy: volcopy.c 1.9 of 08/22/84, System V with the tapes of Zilog; sccvz, the segmented libc of the system, the start-up file from its
 # PLZ source. Not stripped in ZEUS 3.21: the names of the objects stand in the symbols
 volcopy.o: volcopy.c
@@ -91,14 +98,15 @@ volcopy: scrt0.o volcopy.o sread.o swrite.o $(SLIBC_SYS)
 scrt0.o: scrt0vc.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(AS) -o $@ scrt0vc.s; fi
 
-crt0-dump.s crt0-restor.s crt0-tar.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-dump.s crt0-frec.s crt0-restor.s crt0-tar.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
 crt0-dump.o: crt0-dump.s
 crt0-restor.o: crt0-restor.s
 crt0-tar.o: crt0-tar.s
+crt0-frec.o: crt0-frec.s
 
-crt0-dump.o crt0-restor.o crt0-tar.o:
+crt0-dump.o crt0-frec.o crt0-restor.o crt0-tar.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o:
@@ -110,9 +118,10 @@ install: $(PROGS)
 	cp dump       $(PREFIX)/etc/dump    ; $(STRIP) $(PREFIX)/etc/dump ; chmod 754 $(PREFIX)/etc/dump
 	cp dumpdir.sh $(PREFIX)/etc/dumpdir ; chmod 4755 $(PREFIX)/etc/dumpdir
 	cp ff         $(PREFIX)/etc/ff      ; $(STRIP) $(PREFIX)/etc/ff ; chmod 754 $(PREFIX)/etc/ff
+	cp frec       $(PREFIX)/etc/frec    ; $(STRIP) $(PREFIX)/etc/frec ; chmod 754 $(PREFIX)/etc/frec
 	cp restor     $(PREFIX)/etc/restor  ; $(STRIP) $(PREFIX)/etc/restor ; chmod 754 $(PREFIX)/etc/restor
 
 clean:
-	rm -f $(PROGS) dump.o ff.o restor.o tar.o volcopy.o sread.o swrite.o scrt0.o crt0-dump.o crt0-dump.s crt0-ff.o crt0-ff.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
+	rm -f $(PROGS) dump.o ff.o frec.o restor.o tar.o volcopy.o sread.o swrite.o scrt0.o crt0-dump.o crt0-dump.s crt0-ff.o crt0-ff.s crt0-frec.o crt0-frec.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
 
 .PHONY: all shipped shipinstall install clean
