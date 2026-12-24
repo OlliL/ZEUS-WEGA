@@ -1,6 +1,6 @@
 # zeus/uts/dev: the device drivers of ZEUS 3.21, library LIB2 (usr/sys/dev/LIB2) and the drivers sysgen links beside it (NAME.o
-# the driver, NAME.d.o its dummy); increment 250, in work: only what is byte-identical is built. Still missing: bio and
-# sio of LIB2 and with them LIB2 itself. Start: src/wega/uts/dev.
+# the driver, NAME.d.o its dummy); increment 250, in work: only what is byte-identical is built. Still missing: sio of
+# LIB2 and with it LIB2 itself (bio is identical). Start: src/wega/uts/dev.
 #
 #   make                       build the objects
 #   make install PREFIX=dir    install below dir (default /)

@@ -12,6 +12,7 @@ char siowstr[] = "@[$]sio.c		Rev : 4.18	06/16/84 12:42:33";
 #include <sys/s.out.h>
 #include <sys/signal.h>
 #include <sys/user.h>
+#include <sys/text.h>
 #include <sys/ioctl.h>
 #include <sys/tty.h>
 #include <sys/sysinfo.h>
@@ -707,10 +708,16 @@ register unsigned d;
 	}
 	i = d >> 1;
 	tab[wr2[sccflg]] = (i << 4) + siovec;
-	if ((tp->t_cflag & CLOCAL) && (sioset & (1L<<d)))
-		sioset &= ~(1L<<d);
-	else if (!(tp->t_cflag & CLOCAL) && (sioset & (1L<<d)) == 0)
+	/* odd form: only a loop gives the registers of the original */
+	if (tp->t_cflag & CLOCAL) {
+		while (sioset & (1L<<d)) {
+			sioset &= ~(1L<<d);
+			goto on;
+		}
+	}
+	if (!(tp->t_cflag & CLOCAL) && (sioset & (1L<<d)) == 0)
 		sioset |= 1L<<d;
+on:
 	if ((tp->t_cflag & CLOCAL) && (tp->t_iflag & IGNBRK))
 		tab[wr1[sccflg]] = intl[sccflg];
 	else
@@ -883,6 +890,7 @@ getchar()
 {
 	register addr, s;
 	register struct tty *tp;
+	int x1;			/* not used: only the frame shows it */
 	char c;
 
 	s = dvi();

@@ -13,6 +13,8 @@ char biowstr[] = "@[$]bio.c		Rev : 4.5 	06/14/84 19:06:48";
 #include <sys/s.out.h>
 #include <sys/signal.h>
 #include <sys/user.h>
+#include <sys/filsys.h>
+#include <sys/iobuf.h>
 
 
 extern unsigned Nhbuf;
@@ -129,7 +131,7 @@ register struct buf *bp;
 	register struct buf *dp;
 
 	if (major(bp->b_dev) == 1 || major(bp->b_dev) == 9) {
-		bawrite(bp);
+		bwrite(bp);
 		return;
 	}
 	sysinfo.lwrite++;
@@ -531,6 +533,7 @@ long sbase;
 	fl1 = (btoc(addr.right+1)-1) & 0xff;
 	if (u.u_segmented) {
 		register seg;
+		int x1;		/* not used: only the frame shows it */
 		char cseg;
 
 		seg = STAK;

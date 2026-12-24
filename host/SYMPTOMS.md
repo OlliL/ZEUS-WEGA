@@ -166,6 +166,9 @@ Remedy:
   13. vl (sccvl): one or two functions of a module 2 to 8 bytes too large, slots of register variables (`OLD_D1S`): what the names are called
      does not matter, how many there are does: a name more (`extern int x;`) in the function or in front of it, and the autos before the register
      variables (icp_isdead, icpflush of the ZEUS kernel, 2026-12-25). Measure on the object: the frame of cparse alone does not show all of it.
+  14. vl, bio and sio of the ZEUS kernel (2026-12-25): one or two system headers more gave all frames but one; a frame that stays wrong by the same
+     amount with every set of headers has an unused local of its own. "Symbol table out of space" is the limit for the headers: when frames are
+     measured with cparse alone, a run that stopped there looks like a hit; compare the number of functions.
 Examples (132, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
   adb chkget, adb doprnt, adb printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas
   asmrel, chkin keyword, chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch,
@@ -368,6 +371,8 @@ Remedy, in this order:
   17. sccvl, mtstart: the statement behind `n = min(...)` starts at r3 in the original, at r2 in ours: there was no n, the call stood in
      the argument (`out(addr, min(...))`), its value goes to a temporary of the frame, not to a variable.
   18. sccvl, mdstart: a whole block one register pair higher: `if (x == y) continue;` in front of it was `if (x != y) { ... }` round it.
+  19. sccvl, sioparam: the pair of `1L<<d` one lower behind `if (a && (x & (1L<<d)))`: `if (a) { while (x & (1L<<d)) { ...; goto on; } }`, a loop
+     in place of the `if` starts the scratch registers again without a label of its own (a label costs a name and moves frames).
 Examples (64, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getreg, adb findsym, awk relop, awk assign,
   awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas genlop, cas genwop, cas genbop,
   chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen mycanon, codgen szty,

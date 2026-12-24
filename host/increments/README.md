@@ -64,7 +64,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
-1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); all drivers of `usr/sys/dev` and the ICP driver are identical; of LIB2 bio (one frame word) and sio (sioparam, frames) are open ([250](250-zeus-kernel.md)).
+1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); all drivers of `usr/sys/dev` and the ICP driver are identical; of LIB2 only sio is open (sioparam, 15 instructions: two places with other scratch registers) ([250](250-zeus-kernel.md)).
 2. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
    written by hand), 260 (manual pages), 270 (release).
 
