@@ -137,7 +137,7 @@ must differ in their first 7 characters (delquad and delquads clash). Sizes from
 - **LIB-1** The walk (`libc.py walk`, run by setup.py) proposes; a member is exact only after a byte comparison, and only the link and `cmp` decide.
 - **LIB-2** No gap: that library is LIBC; when several cover it alike (a small program), the one of a program of the same date. `crt0.list` must have the program.
 - **LIB-3** A gap is a module of another version or a program of another library: measured with `libc.py place`, not guessed.
-- **LIB-4** A move of members is derived from `host/LIBC_MEMBERS.md` (the position of every member in every user), not tried: one change, then the build of all users.
+- **LIB-4** A move of members is derived from `host/LIBC_MEMBERS.md` (WEGA) and `host/LIBC_MEMBERS_ZEUS.md` (the position of every member in every user, per system), not tried: one change, then the build of all users.
 - **LIB-5** Which library takes a program with gaps, and every new or extended libc-vN: only with the owner.
 - **LIB-6** What was added or moved for a program, and the users measured unchanged, goes into the comment at the head of `old/lib/oldlibc/Makefile`; a module cut from an original is named in `old/lib/oldlibc/README.md`.
 
@@ -266,6 +266,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
   - `cmp` and its corpus pass, report, commit.
 
   Not identical: in `host/OPEN_ZEUS`, the open functions and clusters in `findings.json`, corpus and Makefile all the same (REC-5).
-- **END-2 A session.** The last `checkall.sh -b` keeps its install tree: `INSTALL=/tmp/wega_check.NAME/install python3 host/tools/coverage.py` (`host/COVERAGE.md`), `host/recon/libc.py table` (`host/LIBC_MEMBERS.md`), one commit; not after each program.
+- **END-2 A session.** The last `checkall.sh -b` runs as `CHECK_KEEP=1 oldcc.sh matrix log` and keeps its trees in `/tmp/wega_check.mx`: `INSTALL=/tmp/wega_check.mx/install python3 host/tools/coverage.py`, the same with
+  `--zeus` and `install.zeus` (`host/COVERAGE.md`, `COVERAGE_ZEUS.md`), `host/recon/libc.py table` (`host/LIBC_MEMBERS.md`, `LIBC_MEMBERS_ZEUS.md`: one table per system), one commit; not after each program.
   The plan names what the next session finds.
 - **END-3 An increment.** The full run (CHECK-4) is green, "Done when" of its file holds, status and table of `increments/README.md` are updated. A program is at version 3.21 only then (`host/VERSIONS.md`).

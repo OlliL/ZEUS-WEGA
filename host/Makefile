@@ -98,10 +98,9 @@ wbin:
 oldroot: wbin
 	$(WPATH) $(MAKE) -C ../src MAKEARGS="-j8" stage1 lib stage2 OLDROOT=$(OLDROOTABS)
 
-# host/LIBC_MEMBERS.md: the old compilers, the objects of the libraries, then the table (recon/libc.py table)
-libmembers: oldroot
-	$(WPATH) $(MAKE) -C ../old/lib/oldlibc
-	$(WPATH) $(MAKE) -C ../old/lib/oldslibc
+# host/LIBC_MEMBERS.md, host/LIBC_MEMBERS_ZEUS.md: checkall.sh -b with its build log, then the tables (recon/libc.py table)
+libmembers:
+	CHECK_KEEP=1 sh recon/oldcc.sh matrix log
 	python3 recon/libc.py table
 
 src: wbin

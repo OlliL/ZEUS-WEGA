@@ -4,8 +4,8 @@
   walk PROG OWNEND [LIBDIR]          which libc-vN a linked program was linked from: the walk, the gaps
   members [-a LIB] [-o OWNEND] PROG  the members and their revisions (-g: variant groups, --catalog)
   place [-u vN=PROG,..] PROG [START] which libc-vN can take a program: members, collisions, the order of the users
-  table [-o FILE]                    host/LIBC_MEMBERS.md, the members of every reconstructed program
-  groups [-n N] [-s] [-u PROG,..]    how few libc-vN the programs need; -u: can these programs share one
+  table [-l LOGDIR] [-o DIR]         host/LIBC_MEMBERS.md (WEGA), LIBC_MEMBERS_ZEUS.md: the members of every program, per system
+  groups [-z] [-n N] [-s] [-u PROG,..] how few libc-vN the programs need; -u: can these programs share one
   cut SPEC PROG OUTDIR OWNOBJ.o      cut members out of a nonsegmented program as assembler (NAME/0_n.s)
   cut -s ...                         the same for a segmented program
   cut -d ...                         the data words of the segmented libc part (sld)
@@ -645,329 +645,285 @@ def pl_main():
 # ==============================================================================================================
 # libc.py table (until 2026-12-05 libcmatrix.py; names with the prefix tb_)
 
-tb_DOC = """libc.py table [-o FILE]: the libc members of every reconstructed program, as two markdown tables (libc, slibc).
+tb_DOC = """libc.py table [-l LOGDIR] [-o DIR]: the libc members of every program, one file per system: host/LIBC_MEMBERS.md (the WEGA
+build) and host/LIBC_MEMBERS_ZEUS.md (the ZEUS build), each with two markdown tables (libc, slibc).
 
-The programs: the rows of host/COVERAGE.md with status exact or partial whose libc column names a libc (libc-vN.a, libc.a,
--lc) or an slibc (slibc-vN.a, slibc.a). Per program the newest SCCS date of its own sources and the date of its crt0
-(old/OLDCC_DATES.md), then a column per libc member with the version the program links:
-  0_n    the module version NAME/0_n.o of old/lib/oldlibc (old/lib/oldslibc for slibc)
-  s      the member of the shipped library (nonsegmented: built from src/common/lib/libc, byte-identical with /lib/libc.a;
-         segmented: src/common/lib/libc/build/seg, or extracted with ar from the shipped /lib/slibc.a: oldslibc/tmp)
-  v12/.. another object of oldslibc (a directory of its own, not a NAME/0_n.o)
-  a/b    the member is in the program but its linked library does not decide (the versions that fit the bytes)
-  N:     in front of the version: the position of the member in the libc part of the program (its link order)
-The member columns follow the archive order of the shipped /lib/libc.a (/lib/slibc.a). Behind each table: the member
-order of every library the build makes (oldlibc and oldslibc Makefiles, the shipped archive).
-The members: the libc part of the original binary walked with every module version (host/recon/libc.py place, walk), from
-OWN_LIM of compare/NAME/progcfg.py when there is one. The linked library: the libc column of COVERAGE (old/lib/oldlibc
-and oldslibc Makefiles: LIBvN; libc-v12, v14, v15: the shipped library with the members their rules copy in).
-make -C old/lib/oldlibc and old/lib/oldslibc first. Output: host/LIBC_MEMBERS.md (or -o FILE)."""
-
-tb_HERE = _RECON
+First `host/recon/oldcc.sh matrix log` (checkall.sh -b with its build log): LOGDIR (default MATRIX_LOG, /tmp/wega_matrix_log)
+holds build.log (every call of a compiler and a linker with the sha1 of its files), store/ (these files) and the link
+`install` to the install tree of WEGA; that of ZEUS lies beside it (install.zeus), the libraries in tree/.
+The programs: every s.out program of the install tree that the log links with a libc or slibc (found by its code; strip and
+codesz change the header only). The library, the compilers of its objects and the place where the libraries begin (behind
+crt0 and the objects) are those of the log, not of the Makefiles. Then the code is walked with the members of that library,
+instruction by instruction, addresses masked; the members stand in the program in the order of the archive (the heaviest
+increasing chain of the hits). Per member the position in the libc part and the version:
+  0_n    the module version NAME/0_n.o of old/lib/oldlibc (oldslibc)
+  s      a member of the libc.a or slibc.a of 3.21 (src/common/lib/libc)
+  v21    a member of the libc of WEGA 3.1 (old/lib/libc: libc-v21.a; segmented slibc-v14.a: v14)
+  vNN    another object: a directory of its own in oldslibc, or made for the library vNN alone
+The dates: the newest SCCS date of the own sources and the crt0 stamp, read from the program (datemap.py).
+Not seen: members without code (data, ctype_, errlst) and very small ones."""
 
 tb_TOP = pl_TOP
-tb_OLDSLIBC = os.path.join(tb_TOP, 'old', 'lib', 'oldslibc')
-tb_SLIBCOBJ = os.path.join(tb_TOP, 'src', 'common', 'lib', 'libc', 'build', 'seg')
-tb_COVERAGE = os.path.join(tb_TOP, 'host', 'COVERAGE.md')
-# the complete root of WEGA of this host (macOS: with getty, GETTY, init, INIT)
-tb_WROOT = subprocess.check_output(['sh', os.path.join(tb_TOP, 'host', 'tools', 'wegaroot.sh')], universal_newlines=True).strip()
 
 
 def tb_norm(t):
+    if t.startswith('sc\t'):	# the number of the system call is the member
+        return t
     t = re.sub(r'<<\s*[0-9A-Fa-f]+\s*>>', 'S', t)
     return re.sub(r'%[0-9A-Fa-f]{1,8}\b', 'A', t)
 
 
-def tb_objs(seg):
-    """[(module, version, code, normalized instructions)] of every member object of the libc (seg: slibc)."""
+def tb_members(arch):
+    """[(member name without .o, its bytes)] of an archive"""
     out = []
-    if seg:
-        for p in sorted(glob.glob(tb_OLDSLIBC + '/*/*.o')):
-            d, b = p.split('/')[-2], os.path.basename(p)[:-2]
-            if d == 'tmp':
-                out.append((b, 's', p))
-            elif re.match(r'0_\d+$', b):
-                out.append((d, b, p))
-            else:
-                out.append((b, d, p))
-        for p in sorted(glob.glob(tb_SLIBCOBJ + '/*.o')):
-            if 'crt0' not in os.path.basename(p):
-                out.append((os.path.basename(p)[:-2], 's', p))
-    else:
-        for mod, ver, p in [(p.split('/')[-2], os.path.basename(p)[:-2], p) for p in sorted(glob.glob(pl_OLDLIBC + '/*/0_*.o'))]:
-            out.append((mod, ver, p))
-        for p in sorted(glob.glob(pl_LIBCOBJ + '/*.o')):
-            if 'crt0' not in os.path.basename(p):
-                out.append((os.path.basename(p)[:-2], 's', p))
-    M = []
-    for mod, ver, p in out:
-        try:
-            code, c = pl_load(p)
-        except Exception:
+    for m in war.members(open(arch, 'rb').read()):
+        n = m['name'].strip()
+        if n.endswith('.o'):
+            out.append((n[:-2], bytes(m['body'])))
+    return out
+
+
+class tb_Libs:
+    """the archives of one build: their members in order, with the version and the normalized instructions"""
+
+    def __init__(self, tree, inst):
+        self.tree, self.cache, self.ver = tree, {}, {}
+        old = os.path.join(tree, 'old', 'lib')
+        for d, w in (('oldlibc', 'libc-v21.a'), ('oldslibc', 'slibc-v14.a')):
+            tag = re.search(r'v\d+', w).group(0)
+            for n, b in tb_members(os.path.join(old, w)):
+                self.ver.setdefault((d, b), tag)
+            for p in sorted(glob.glob(os.path.join(old, d, '*', '*.o'))):
+                dn, bn = p.split('/')[-2], os.path.basename(p)[:-2]
+                if dn != 'tmp':
+                    self.ver.setdefault((d, open(p, 'rb').read()), bn if re.match(r'0_\d+$', bn) else dn)
+        self.sys = {'libc.a': os.path.join(inst, 'lib', 'libc.a'), 'slibc.a': os.path.join(inst, 'lib', 'slibc.a')}
+
+    def path(self, name):
+        return self.sys.get(name) or os.path.join(self.tree, 'old', 'lib', name)
+
+    def get(self, name):
+        """[(member, version, code, normalized instructions)]"""
+        if name not in self.cache:
+            seg, L = name.startswith('s'), []
+            d, M = 'oldslibc' if seg else 'oldlibc', tb_members(self.path(name))
+            sysb = {b for _, b in tb_members(self.sys['slibc.a' if seg else 'libc.a'])}
+            # made from the libc of 3.21 (libc-v22), not from that of WEGA 3.1: it has members only 3.21 has
+            new = name in self.sys or any(b in sysb and (d, b) not in self.ver for _, b in M)
+            for n, b in M:
+                v = 's' if new and b in sysb else self.ver.get((d, b)) or re.search(r'v\d+', name).group(0)
+                try:
+                    o = SOut(b)
+                    c = o.segs[0]['code']
+                    L.append((n, v, bytes(o.image)[:c], [tb_norm(t) for _, t in zcode.insns(bytes(o.image)[:c], 0, c, seg)] if c else []))
+                except Exception:
+                    L.append((n, v, b'', []))
+            self.cache[name] = L
+        return self.cache[name]
+
+
+def tb_code(data):
+    """the code of a program (of all its segments), None: no program"""
+    if len(data) < 24 or data[0] not in (0xE6, 0xE7):
+        return None
+    try:
+        o = SOut(data)
+        return b''.join(bytes(o.image)[a:a + n] for _, k, a, n in o.section_ranges() if k == 'text') or None
+    except Exception:
+        return None
+
+
+tb_LIBARG = re.compile(r'(?:^|/)(s?libc(?:-v\d+)?\.a)$')
+
+
+def tb_links(logdir):
+    """{sha1 of the code: (libraries, compilers, start of the libraries)} of every program the log links"""
+    stored = lambda h: open(os.path.join(logdir, 'store', h[:2], h[2:]), 'rb').read()
+    made, out, sizes = {}, {}, {}
+    for line in open(os.path.join(logdir, 'build.log')):
+        x = json.loads(line)
+        t, a = x['tool'], x['args']
+        if x['rc'] or not x['out']:
             continue
-        if c:
-            M.append((mod, ver, code, [tb_norm(t) for _, t in zcode.insns(code, 0, c, seg)]))
-    return M
+        if re.match(r's?cc', t) and '-c' in a or t in ('as', 'cas') or t.startswith('casv'):
+            for h in x['out'].values():
+                made[h] = t
+        elif re.match(r'(ld|sld|gld|s?cc)', t) and '-r' not in a and '-S' not in a:
+            driver = re.match(r's?cc', t)
+            libs, start, ccs, seen = [], 0, [], False
+            for w in a:
+                m = tb_LIBARG.search(w)
+                if m or w == '-lc':	# /lib/libc.a, -lc: that of the tool, 3.21 or WEGA 3.1: the walk decides
+                    libs.append('?' if w == '-lc' or w.startswith('/lib/') else m.group(1))
+                seen = seen or w.endswith('.a') or w.startswith('-l')
+                p = os.path.normpath(os.path.join(x['cwd'], w))
+                if w.endswith('.o') and p in x['in']:
+                    h = x['in'][p]
+                    c = made.get(h, '')
+                    if not re.match(r's?crt0', os.path.basename(w)) and c and c not in ccs:
+                        ccs.append(c)
+                    if '-Mt4' in a or '-Mt5' in a:	# several code segments (gopt): the libc is not in one piece
+                        seen = True
+                    if not seen:
+                        if h not in sizes:
+                            sizes[h] = len(tb_code(stored(h)) or b'')
+                        start += sizes[h]
+            if driver:
+                ccs = [t] + [c for c in ccs if c != t]
+                libs = libs or ['?']
+            if not libs:
+                continue
+            for h in x['out'].values():
+                code = tb_code(stored(h))
+                if code:
+                    out[hashlib.sha1(code).digest()] = (libs, ccs, start)
+    return out
 
 
-def tb_walk(path, M, seg, start):
-    gc, cg = pl_load(path)
-    A = list(zcode.insns(gc, 0, cg, seg))
-    addr = [a for a, _ in A]
+def tb_walk(code, seg, start, L):
+    """(bytes, [(member, version)]) of the library members L ((name, version, code, instructions), archive order) in the program"""
+    A = list(zcode.insns(code, 0, len(code), seg))
     NA = [tb_norm(t) for _, t in A]
-    i = 0 if start is None else next((k for k, a in enumerate(addr) if a >= start), len(A))
-    rows = []
-    while i < len(A):
-        hits = [((len(code), sum(x == y for x, y in zip(gc[addr[i]:addr[i] + len(code)], code))), mod, ver, len(N))
-                for mod, ver, code, N in M if N and NA[i:i + len(N)] == N]
-        if not hits:
-            rows.append(None)
-            i += 1
-            continue
-        key = max(h[0] for h in hits)
-        top = [h for h in hits if h[0] == key]
-        mods = {}	# every module of the best fit: equal code under two names (index and strchr)
-        for h in hits:
-            if h[0][0] == key[0] and h[1] in {t[1] for t in top}:
-                mods.setdefault(h[1], set()).add(h[2])
-        rows.append((addr[i], mods, None, key[0]))
-        i += top[0][3]
-    if start is None:
-        k0, run = 0, 0
-        for k, r in enumerate(rows):
-            run = run + 1 if r is None else 0
-            if run >= pl_GAPRUN:
-                k0 = k + 1
-        k = next((k for k in range(k0, len(rows)) if rows[k] and rows[k][3] >= 32), len(rows))
-        while k > k0 and rows[k - 1]:
-            k -= 1
-        rows = rows[k:]
-    return [r for r in rows if r and not set(r[1]) & set(pl_SKIP)]
+    first = defaultdict(list)
+    for r, (n, v, c, N) in enumerate(L):
+        if N and n not in pl_SKIP:
+            first[N[0]].append((r, c, N))
+    hits = []
+    for i, (ad, _) in enumerate(A):
+        if ad >= start:
+            for r, c, N in first.get(NA[i], ()):
+                if NA[i:i + len(N)] == N:
+                    # equal but for the addresses: the more equal bytes, the better
+                    hits.append((i, i + len(N), r, len(c) + sum(x == y for x, y in zip(c, code[ad:ad + len(c)])) / (len(c) + 1)))
+    # the heaviest chain: behind each other in the program and in the archive
+    best, prev = [], []
+    for k, (i, e, r, c) in enumerate(hits):
+        b, p = c, None
+        for j in range(k):
+            if hits[j][1] <= i and hits[j][2] < r and best[j] + c > b:
+                b, p = best[j] + c, j
+        best.append(b)
+        prev.append(p)
+    out, k = [], max(range(len(hits)), key=best.__getitem__) if hits else None
+    while k is not None:
+        out.append(L[hits[k][2]][:2])
+        k = prev[k]
+    return max(best, default=0), out[::-1]
 
 
-def tb_libs_nonseg():
-    libs = {k: dict(v) for k, v in pl_libraries().items()}
-    mk = open(os.path.join(pl_OLDLIBC, 'Makefile')).read()
-    for m in re.finditer(r'^\.\./libc-(v\d+)\.a:.*\n((?:\t.*\n)+)', mk, re.M):	# the shipped library with copied members
-        for c in re.finditer(r'cp (\w+)/(0_\d+)\.o v\d+\.d/', m.group(2)):
-            if m.group(1) in libs:
-                libs[m.group(1)][c.group(1)] = c.group(2)
-    for L in libs.values():
-        for k, v in L.items():
-            if v == 'libc' or v.startswith('v') or v == 'libc.a':
-                L[k] = 's' if v in ('libc', 'libc.a') else v
-    libs['libc'] = libs.pop('libc.a')
-    return libs
-
-
-def tb_libs_seg():
-    mk = open(os.path.join(tb_OLDSLIBC, 'Makefile')).read().replace('\\\n', ' ')
-    libs = {}
-    for m in re.finditer(r'^LIBv(\d+)\s*=(.*)$', mk, re.M):
-        L = {}
-        for t in m.group(2).split():
-            if not t.endswith('.o'):
+def tb_programs(inst, other, links, libs, known, memo):
+    """the rows (rel, seg, sources, crt0, status, compilers, libraries, members) of an install tree, and what no link was found for"""
+    import datemap
+    rows, seen, rest = [], {}, []
+    for root, dirs, fs in os.walk(inst):
+        dirs.sort()
+        for f in sorted(fs):
+            p = os.path.join(root, f)
+            if os.path.islink(p) or f.endswith(('.o', '.a')):
                 continue
-            d, b = t.split('/')[-2:] if '/' in t else ('', t)
-            b = b[:-2]
-            if d == 'tmp' or d.startswith('..'):
-                L[b] = 's'
-            elif re.match(r'0_\d+$', b):
-                L[d] = b
-            else:
-                L[b] = d
-        libs['v' + m.group(1)] = L
-    libs['libc'] = {}		# the shipped slibc.a: every member shipped
-    return libs
-
-
-def tb_shipped_order(seg):
-    """the member names of the shipped /lib/libc.a or /lib/slibc.a in archive order"""
-    arch = os.path.join(tb_WROOT, 'lib', 'slibc.a' if seg else 'libc.a')
-    return [m['name'].strip()[:-2] for m in war.members(open(arch, 'rb').read()) if m['name'].strip().endswith('.o')]
-
-
-def tb_lib_orders(seg):
-    """{library: [(member, version)]} in the order of the archive the build makes (the Makefile lists; the shipped one)"""
-    out = {}
-    if seg:
-        mk = open(os.path.join(tb_OLDSLIBC, 'Makefile')).read().replace('\\\n', ' ')
-        for m in re.finditer(r'^LIBv(\d+)\s*=(.*)$', mk, re.M):
-            L = []
-            for t in m.group(2).split():
-                if not t.endswith('.o'):
-                    continue
-                d, b = t.split('/')[-2:] if '/' in t else ('', t)
-                b = b[:-2]
-                L.append((b, 's') if d == 'tmp' or d.startswith('..') else (d, b) if re.match(r'0_\d+$', b) else (b, d))
-            out['slibc-v' + m.group(1)] = L
-        out['slibc (shipped)'] = [(n, 's') for n in tb_shipped_order(True)]
-    else:
-        for k, L in pl_libraries().items():
-            name = 'libc (shipped)' if k == 'libc.a' else 'libc-' + k
-            out[name] = [(n, 's' if v in ('libc', 'libc.a') else v) for n, v in L]
-        mk = open(os.path.join(pl_OLDLIBC, 'Makefile')).read()
-        for m in re.finditer(r'^\.\./libc-(v\d+)\.a:.*\n((?:\t.*\n)+)', mk, re.M):
-            rep = dict(re.findall(r'cp (\w+)/(0_\d+)\.o v\d+\.d/', m.group(2)))
-            name = 'libc-' + m.group(1)
-            if rep and name in out:
-                out[name] = [(n, rep.get(n, v)) for n, v in out[name]]
-    key = lambda k: (0, int(re.search(r'v(\d+)', k).group(1))) if re.search(r'v\d+', k) else (1, 0)
-    return [(k, out[k]) for k in sorted(out, key=key)]
-
-
-def tb_order_table(seg):
-    out = ['| Library | members in archive order (position:member version) |', '|---|---|']
-    for name, L in tb_lib_orders(seg):
-        out.append('| %s | %s |' % (name, ', '.join('%d:%s %s' % (k + 1, n, v) for k, (n, v) in enumerate(L))))
-    return out
-
-
-def tb_linked(col, seg):
-    """the libraries of the COVERAGE libc column, in link order: 'vN' or 'libc' (the shipped one)"""
-    out = []
-    for t in re.split(r'[,\s]+', col):
-        m = re.match(r'(s?)libc-(v\d+)\.a$', t)
-        if m and bool(m.group(1)) == seg:
-            out.append(m.group(2))
-        elif t in (('slibc.a',) if seg else ('libc.a', '-lc', 'libc')):
-            out.append('libc')
-    return out
-
-
-def tb_progcfg(rel):
-    for p in glob.glob(os.path.join(tb_TOP, 'compare', '*', 'progcfg.py')):
-        t = open(p).read()
-        if re.search(r"^ORIG\s*=\s*'%s'" % re.escape(rel), t, re.M):
-            m = re.search(r'^OWN_LIM\s*=\s*(0x[0-9a-fA-F]+|\d+)', t, re.M)
-            if m:
-                return int(m.group(1), 0)
-    return None
-
-
-def tb_dates(rel):
-    for line in open(os.path.join(tb_TOP, 'old', 'OLDCC_DATES.md')):
-        c = [x.strip() for x in line.split('|')]
-        if len(c) > 4 and c[1] == rel:
-            crt0 = re.search(r'\d\d/\d\d/\d\d', c[3])
-            src = re.findall(r'\d\d/\d\d/\d\d', c[4])
-            key = lambda d: (int(d[6:]), int(d[:2]), int(d[3:5]))
-            return (max(src, key=key) if src else '-'), (crt0.group(0) if crt0 else '-')
-    return '?', '?'
-
-
-def tb_programs():
-    out, seen = [], {}
-    for line in open(tb_COVERAGE):
-        c = [x.strip() for x in line.split('|')]
-        if len(c) < 7 or not c[1].startswith('`') or c[4] not in ('exact', 'partial'):
-            continue
-        m = re.match(r'binary (E\w+)', c[2])
-        if not m:
-            continue
-        seg = m.group(1)[1] == '6'
-        rel = c[1].strip('`')
-        ino = os.stat(os.path.join(tb_WROOT, rel)).st_ino
-        if not tb_linked(c[6], seg):
-            continue
-        if ino in seen:		# a hard link of a program already listed (INIT, GETTY): one row, the lower-case name
-            k = seen[ino]
-            if os.path.basename(out[k][0]).isupper() and not os.path.basename(rel).isupper():
-                out[k] = (rel, seg, c[4], c[5], c[6])
-            continue
-        seen[ino] = len(out)
-        out.append((rel, seg, c[4], c[5], c[6]))
-    return out
-
-
-def tb_table(rows, seg, libs, M):
-    res, members = [], []
-    orders = dict(tb_lib_orders(seg))
-    for rel, _, status, cc, col in rows:
-        path = os.path.join(tb_WROOT, rel)
-        L = [libs.get(x, {}) for x in tb_linked(col, seg)]
-        shipped = 'libc' in tb_linked(col, seg)
-        got = {}
-        names = tb_linked(col, seg)
-        first = names[0] if names else 'libc'
-        lname = ('slibc' if seg else 'libc') + ('-' + first if first != 'libc' else ' (shipped)')
-        rank = {m: k for k, (m, _) in enumerate(orders.get(lname, []))}
-        last = -1
-        for _, mods, _, _ in tb_walk(path, M, seg, tb_progcfg(rel)):
-            # equal code under two names (index, strchr): the one of the linked library that lies behind the member
-            # before it in the archive order
-            cand = [m for m in sorted(mods) if m in rank]
-            behind = sorted((rank[m], m) for m in cand if rank[m] > last)
-            if behind:
-                mod = behind[0][1]
-            elif cand:
-                mod = cand[0]
-            else:
-                mod = next((m for l in L for m in sorted(mods) if m in l), None) or \
-                    next((m for m in sorted(mods) if m in tb_shipped_order(seg)), sorted(mods)[0])
-            if mod in rank:
-                last = max(last, rank[mod])
-            vers = mods[mod]
-            if mod in got:
+            data = open(p, 'rb').read()
+            code = tb_code(data)
+            if not code:
                 continue
-            v = next((l[mod] for l in L if mod in l), None)
-            if v is None and shipped:
-                v = 's'
-            if v is None or (v not in vers and not (v == 's' and 's' in vers)):
-                v = '/'.join(sorted(vers))
-            got[mod] = '%d:%s' % (len(got) + 1, v)
-            if mod not in members:
-                members.append(mod)
-        src, crt0 = tb_dates(rel)
-        res.append((rel, src, crt0, status, cc, col, got))
-    rank = {m: k for k, m in enumerate(tb_shipped_order(seg))}
-    members.sort(key=lambda m: (rank.get(m, len(rank)), m))
+            rel, h = os.path.relpath(p, inst), hashlib.sha1(code).digest()
+            if h not in links:
+                rest.append(rel)
+                continue
+            ino = os.stat(p).st_ino
+            if ino in seen:	# a hard link (INIT, GETTY): one row, the lower-case name
+                k = seen[ino]
+                if os.path.basename(rows[k][0]).isupper() and not f.isupper():
+                    rows[k] = (rel,) + rows[k][1:]
+                continue
+            names, ccs, start = links[h]
+            seg = data[0] == 0xE6
+            key = (h, tuple(names))
+            if key not in memo:
+                best = None
+                for sysl in (('slibc.a', 'slibc-v14.a') if seg else ('libc.a', 'libc-v21.a')) if '?' in names else ('',):
+                    N = list(dict.fromkeys(sysl if n == '?' else n for n in names))
+                    got = tb_walk(code, seg, start, [m for n in N for m in libs.get(n)])
+                    if best is None or got[0] > best[0]:
+                        best = got + (N,)
+                memo[key] = best[1:]
+            got, names = memo[key]
+            r = datemap.scan(p, known) or {}
+            dk = lambda d: (int(d[6:]), int(d[:2]), int(d[3:5]))
+            ds = [d for _, _, d in r.get('own', []) if re.match(r'\d\d/\d\d/\d\d$', d)]
+            crt0 = next((d for d in r.get('crt0') or () if re.match(r'\d\d/\d\d/\d\d$', d)), '-')
+            q = os.path.join(other, rel)
+            st = 'only here' if not os.path.exists(q) else 'both' if open(q, 'rb').read() == data else 'own'
+            seen[ino] = len(rows)
+            rows.append((rel, seg, max(ds, key=dk) if ds else '-', crt0, st, ', '.join(ccs) or '-', ', '.join(names), got))
+    return rows, rest
+
+
+def tb_table(rows, libs, shipped):
+    order = {n: k for k, (n, _, _, _) in enumerate(libs.get(shipped))}
+    members = sorted({m for r in rows for m, _ in r[7]}, key=lambda m: (order.get(m, len(order)), m))
     key = lambda d: (int(d[6:]), int(d[:2]), int(d[3:5])) if re.match(r'\d\d/\d\d/\d\d$', d) else (99, 0, 0)
     # no crt0 date but sources date: at the top; neither: at the end; then crt0 date, sources date, compiler, library
-    miss = lambda r: 2 if key(r[2])[0] == 99 and key(r[1])[0] == 99 else (0 if key(r[2])[0] == 99 else 1)
-    res.sort(key=lambda r: (miss(r), key(r[2]), key(r[1]), r[4], r[5], r[0]))
-    head = ['Program', 'sources', 'crt0', 'status', 'cc', 'library'] + members
-    out = ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
-    for rel, src, crt0, status, cc, col, got in res:
-        out.append('| ' + ' | '.join([rel, src, crt0, status, cc, col] + [got.get(m, '') for m in members]) + ' |')
+    miss = lambda r: 2 if key(r[3])[0] == 99 and key(r[2])[0] == 99 else (0 if key(r[3])[0] == 99 else 1)
+    out = ['| ' + ' | '.join(['Program', 'sources', 'crt0', 'build', 'cc', 'library'] + members) + ' |', '|' + '---|' * (6 + len(members))]
+    for r in sorted(rows, key=lambda r: (miss(r), key(r[3]), key(r[2]), r[5], r[6], r[0])):
+        got = {}
+        for m, v in r[7]:
+            got.setdefault(m, '%d:%s' % (len(got) + 1, v))
+        out.append('| ' + ' | '.join([r[0], r[2], r[3], r[4], r[5], r[6]] + [got.get(m, '') for m in members]) + ' |')
+    return out
+
+
+def tb_order_table(libs, seg):
+    pre = 'slibc' if seg else 'libc'
+    names = sorted((os.path.basename(p) for p in glob.glob(os.path.join(libs.tree, 'old', 'lib', pre + '-v*.a'))),
+                   key=lambda n: int(re.search(r'v(\d+)', n).group(1))) + [pre + '.a']
+    out = ['| Library | members in archive order (position:member version) |', '|---|---|']
+    for n in names:
+        out.append('| %s | %s |' % (pre + ' (shipped)' if n == pre + '.a' else n[:-2],
+                                    ', '.join('%d:%s %s' % (k + 1, m, v) for k, (m, v, _, _) in enumerate(libs.get(n)))))
     return out
 
 
 def tb_main():
-    a = sys.argv[1:]
-    dest = os.path.join(tb_TOP, 'host', 'LIBC_MEMBERS.md')
-    if a[:1] == ['-o']:
-        dest = a[1]
-    P = tb_programs()
-    txt = ['# The libc members of the reconstructed programs (generated)', '',
-           'Generated by `host/recon/libc.py table` from `host/COVERAGE.md`, `old/OLDCC_DATES.md`, the original binaries and',
-           'the library Makefiles; do not edit by hand. Per program: the newest SCCS date of its own sources, the crt0 stamp, the',
-           'status, the compiler and the libraries of the build, then per member the version linked: `0_n` the module version',
-           'of old/lib/oldlibc (oldslibc), `s` the member of the shipped library (built from src/common/lib/libc, or extracted from',
-           '/lib/slibc.a with ar), `v12` an object of its own in oldslibc, `a/b` the versions that fit where the linked library',
-           'does not decide; the number in front is the position of the member in the program\'s libc part (its link order).',
-           'The member columns stand in the order of the shipped archive (/lib/libc.a, /lib/slibc.a), members it lacks at the',
-           'end. Programs sorted by: those without a crt0 date but with a sources date first, those with neither last, the rest by',
-           'crt0 date; then in every group by sources date, compiler and library. Behind each table the member order of every',
-           'library the build makes.', '',
-           '## libc (nonsegmented)', '']
-    txt += tb_table([p for p in P if not p[1]], False, tb_libs_nonseg(), tb_objs(False))
-    txt += ['', '### The libraries of the build (libc)', '']
-    txt += tb_order_table(False)
-    txt += ['', '## slibc (segmented)', '']
-    txt += tb_table([p for p in P if p[1]], True, tb_libs_seg(), tb_objs(True))
-    txt += ['', '### The libraries of the build (slibc)', '']
-    txt += tb_order_table(True)
-    open(dest, 'w').write('\n'.join(txt) + '\n')
-    print('%s: %d libc, %d slibc programs' % (dest, sum(not p[1] for p in P), sum(p[1] for p in P)))
+    import datemap
+    a, log, dest = sys.argv[1:], os.environ.get('MATRIX_LOG') or '/tmp/wega_matrix_log', os.path.join(tb_TOP, 'host')
+    while a[:1] in (['-l'], ['-o']) and len(a) > 1:
+        log, dest, a = (a[1], dest, a[2:]) if a[0] == '-l' else (log, a[1], a[2:])
+    wega = os.path.realpath(os.path.join(log, 'install'))
+    zeus, tree = wega + '.zeus', os.path.join(os.path.dirname(wega), 'tree', 'WEGA')
+    if a or not all(os.path.exists(x) for x in (os.path.join(log, 'build.log'), wega, zeus, tree)):
+        print('libc.py table: no build log with its trees in %s (run host/recon/oldcc.sh matrix log first, CHECK_KEEP=1)' % log, file=sys.stderr)
+        return 1
+    links, known, memo = tb_links(log), datemap.libc_names(), {}
+    for name, inst, other, file, oname in (('WEGA', wega, zeus, 'LIBC_MEMBERS.md', 'ZEUS'), ('ZEUS', zeus, wega, 'LIBC_MEMBERS_ZEUS.md', 'WEGA')):
+        libs = tb_Libs(tree, inst)
+        rows, rest = tb_programs(inst, other, links, libs, known, memo)
+        txt = ['# The libc members of the programs of the %s build (generated)' % name, '',
+               'Generated by `host/recon/libc.py table` from the build log and the install trees of `host/recon/oldcc.sh matrix log`; do not',
+               'edit by hand. The other system: `%s`. Per program: the newest SCCS date of its own sources, the crt0 stamp, build' % ('LIBC_MEMBERS_ZEUS.md' if name == 'WEGA' else 'LIBC_MEMBERS.md'),
+               '(both: the same file in the %s build, own: another one there, only here), the compilers of its objects, the libc it is' % oname,
+               'linked with, then per member its position in the libc part and its version: `0_n` the module version of old/lib/oldlibc',
+               '(oldslibc), `s` the libc of 3.21 (src/common/lib/libc), `v21` (segmented `v14`) the libc of WEGA 3.1 (old/lib/libc), another',
+               '`vNN` an object of its own (oldslibc, oldlibc84). Members without code are not seen. The member columns stand in the order of',
+               '/lib/libc.a (/lib/slibc.a), members it lacks at the end. Programs sorted by: those without a crt0 date but with a sources date',
+               'first, those with neither last, the rest by crt0 date; then by sources date, compiler and library. Behind each table the',
+               'member order of every library.', '', '## libc (nonsegmented)', '']
+        txt += tb_table([r for r in rows if not r[1]], libs, 'libc.a')
+        txt += ['', '### The libraries of the build (libc)', ''] + tb_order_table(libs, False)
+        txt += ['', '## slibc (segmented)', ''] + tb_table([r for r in rows if r[1]], libs, 'slibc.a')
+        txt += ['', '### The libraries of the build (slibc)', ''] + tb_order_table(libs, True)
+        txt += ['', '## Programs without a libc of the log', '', 'Linked without a libc, or not by a logged call: ' + ', '.join(rest) + '.']
+        p = os.path.join(dest, file)
+        open(p, 'w').write('\n'.join(txt) + '\n')
+        print('%s: %d libc, %d slibc programs, %d without' % (p, sum(not r[1] for r in rows), sum(r[1] for r in rows), len(rest)))
 
 
 # ==============================================================================================================
 # libc.py groups (until 2026-12-05 libcgroups.py; names with the prefix gr_)
 
-gr_DOC = """libc.py groups [-n TRIES] [-s] [-u PROG,PROG,...]: how few libc-vN variants the reconstructed programs need.
+gr_DOC = """libc.py groups [-z] [-n TRIES] [-s] [-u PROG,PROG,...]: how few libc-vN variants the reconstructed programs need.
 
-Input: host/LIBC_MEMBERS.md (host/recon/libc.py table): per program its crt0 and source dates, the library it links and
+Input: host/LIBC_MEMBERS.md, with -z LIBC_MEMBERS_ZEUS.md (host/recon/libc.py table): per program its crt0 and source dates, the library it links and
 per member its position in the program's libc part and its version. The nonsegmented table (libc) is analysed, -s the
 segmented one (slibc). One row per binary (libc.py table merges hard links).
 
@@ -993,7 +949,7 @@ ties in the order of the first program that has the member)."""
 
 gr_HERE = _RECON
 gr_TOP = os.path.normpath(os.path.join(gr_HERE, '..', '..'))
-gr_SRC = os.path.join(gr_TOP, 'host', 'LIBC_MEMBERS.md')
+gr_SRC = os.path.join(gr_TOP, 'host', 'LIBC_MEMBERS.md')	# -z: LIBC_MEMBERS_ZEUS.md
 
 
 def gr_dkey(d):
@@ -1005,8 +961,8 @@ def gr_fmt(d):
     return '%02d/%02d/%02d' % (d[1], d[2], d[0]) if d else '-'
 
 
-def gr_load(seg):
-    text = open(gr_SRC).read()
+def gr_load(seg, src=gr_SRC):
+    text = open(src).read()
     sec = text.split('## slibc (segmented)')
     part = sec[1] if seg else sec[0]
     gr_main, libs = part.split('### The libraries of the build')
@@ -1117,7 +1073,7 @@ def gr_show(P, groups, title):
 
 def gr_main():
     a = sys.argv[1:]
-    tries, seg, union = 3000, False, None
+    tries, seg, union, src = 3000, False, None, gr_SRC
     while a:
         if a[0] == '-n':
             tries = int(a[1])
@@ -1125,12 +1081,15 @@ def gr_main():
         elif a[0] == '-s':
             seg = True
             a = a[1:]
+        elif a[0] == '-z':
+            src = gr_SRC[:-3] + '_ZEUS.md'
+            a = a[1:]
         elif a[0] == '-u':
             union = a[1].split(',')
             a = a[2:]
         else:
             sys.exit(gr_DOC)
-    P, LIBS = gr_load(seg)
+    P, LIBS = gr_load(seg, src)
     if union:
         G = [next(p for p in P if p['rel'] == u or os.path.basename(p['rel']) == u) for u in union]
         m = gr_merge(G)
