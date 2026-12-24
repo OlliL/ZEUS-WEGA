@@ -122,7 +122,8 @@ int spec_get(const char *hp, const struct stat *st, Spec *s)
 	char b[SPEC_LEN];
 	int fd, n;
 	if (!S_ISREG(st->st_mode) || st->st_size != SPEC_LEN) return 0;
-	if ((fd = open(hp, O_RDONLY)) < 0) return 0;
+	/* a node without the read bit of its owner (chmod 0: reserv) stays a node */
+	if ((fd = UM_RETRY(hp, S_IRUSR, open(hp, O_RDONLY))) < 0) return 0;
 	n = read(fd, b, SPEC_LEN);
 	close(fd);
 	if (n != SPEC_LEN || memcmp(b, SPEC_HEAD, 22) || (b[22] != 'b' && b[22] != 'c') || b[23] != ' ' || b[27] != ' ' ||

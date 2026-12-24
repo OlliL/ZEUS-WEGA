@@ -32,6 +32,7 @@ main()
 		while (!hit) sleep(1);
 		if (getpgrp() != getpid()) kill(c, SIGTERM);
 		wait(&st);
+		sleep(5);	/* the line of the parent first */
 		printf("group: its child ended, status %x\n", st);
 		exit(5);
 	}

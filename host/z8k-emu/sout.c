@@ -272,6 +272,7 @@ int do_exec(Z8K *c, Ad path, Ad argvp, int haveenv, Ad envp)
 	exec_map(c, &x, av, ev);
 	ktab_exec(gp, av);
 	kc_exec(gp);
+	fault_exec(gp);
 	kc_prof_reset(c);
 	sig_exec();
 	tr_exec();

@@ -40,7 +40,6 @@ open (after 250; planned 2026-12-24, owner). **Entries are added all the time**,
 
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
-| a system call made to fail on purpose: fork, pipe, brk (malloc) without memory (e.g. `machine: fail CALL N`, not designed yet) | not counted: the common reason of 221 programs (below) names such calls as most of the rest, without a look at the single functions (a guess until phase 1); named for themselves: the SCCS commands, cc and scc | `findings.json` |
 | the core file of a process that dies by a signal | adb (reads only core files a program writes itself) | 175 "Not built" |
 | read and write errors of a floppy (files have them: `machine: space`, `machine: bad`; whether `bad` on the image is enough is not measured) | dosmkdir (1017 instructions not reached in all), dosrmdir (292), tar readarchiv | `findings.json` |
 | formatting a floppy (the format program of the 8-bit part) | tar writearchiv | 176, `findings.json` |
@@ -48,20 +47,20 @@ open (after 250; planned 2026-12-24, owner). **Entries are added all the time**,
 | the search permission of the directories along a path, for the user of the machine | no witness yet | README, "Users" |
 | the limit of all the memory of a process (umemory); the traps of the MMU for other reasons; EDEADLOCK; ".." above a mounted directory, writing to a mounted file system | no witness yet | README |
 
+Built before the rest (2026-12-24, with the change reserv needed: a node of mode 0 stays a node): `machine: fail PROG CALL N [ERRNO]` (fork, pipe, break or a number fails; its cases for the
+programs whose common reason names such calls are still to be written, phase B; the first in line: the SCCS commands, cc, scc); `step: PROG < FILE`; the runner ends its emulators when it is stopped,
+prints a DIFF that is no text, and waits longer for a daemon under load (`settle`).
+
 ## Runner, models, tools and cases
 
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
 | `mkmachine.py` for the kernel of ZEUS: the memory of the machine (process table and the rest) | whodo, mandbmgr, killall: run on WEGA only; later every program that reads /dev/kmem on ZEUS (ps, pstat, crash: its corpus has only the way of a dump) | 235 |
-| `corpusrun.py`: `<` in a line `step:` is no redirection (the program gets `<` and the name as arguments); refuse it, or do it | about 24 corpora have such lines (300, 450, LOAD, SEND, more, uucico, uux, ...: `grep "^step:.* < " compare/*/tests.txt`): what they test today is a message about the arguments, to be looked through one by one; nroffzeus, troffzeus take the cases of nroff, troff with it | 230 |
 | a tape (streamer, cartridge) in the emulator: rewind (ioctl MTIOSB), the block mode of the streamer (MTIOBLKF), the devices rct0 and frmt0 and the numbers of ZEUS's /dev (rmd is 4 there), the system calls 65 and 66 (sread, swrite: a read or write of which another process is told); end of the tape (EIO with the code 6 of the driver, `deverr`), file marks, ioctl CTIOFF/CTIOFR | volcopy (the streamer, the way back from a tape; compare/volcopy works with `ln /dev/rmd2 /dev/rct0`); dump, restor, tar of ZEUS: the change of the tape, `restor d`, `tar` with several archives have no case | 230 |
 | an answering peer (`machine: line tty2 SCRIPT` could play it; a case, perhaps nothing to build) | talk (timout, ex) | 176, `findings.json` |
 | tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |
-| `settle` (corpusrun.py) takes a daemon for done when its processes sleep twice 0.1 s apart: under load a chain of processes can stand still that long and go on (seen about once in 1000 cases) | dqueuer `reparse`, `request-dispatched` (they wait in a host line now); every case with a daemon | checkall of 2026-12-24 |
 | more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
 | files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
-| `corpusrun.py` ends with a UnicodeEncodeError when it prints a DIFF whose bytes are not text (remedy so far: `PYTHONIOENCODING=utf-8:surrogateescape`) | fortune, backgammon and every program with binary output | games, 2026-12-24 |
-| `corpusrun.py` stopped from outside (`timeout`, TaskStop) leaves its emulators running; a program that never ends then uses a processor for hours | wump, arithmetic, learn | games, 2026-12-24 |
 | learn on WEGA has no corpus: the original of ZEUS speaks English, ours German. The cases of compare/learn with the texts taken out, or the walk over all lessons and the sample programs of the course C as answers (done by hand 2026-12-24) | learn | 240 |
 
 ## Decided against

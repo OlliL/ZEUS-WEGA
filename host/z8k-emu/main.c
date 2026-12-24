@@ -84,6 +84,7 @@ int main(int argc, char **argv)
 	if (!err) err = exec_open(hp, &x);
 	if (err) { fprintf(stderr, "z8k-emu: %s: %s\n", argv[i], strerror(err)); return 126; }
 	kc_exec(argv[i]);
+	fault_exec(argv[i]);
 	kc_prof_reset(c);
 	cover_start(c, argv[i]);	/* the guest path of the program, not its argv[0] (-0) */
 	if (argv0) argv[i] = (char *)argv0;	/* -0: the guest's argv[0] (as a shell would give it), not the path */

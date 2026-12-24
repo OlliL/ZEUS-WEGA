@@ -140,6 +140,10 @@ static int sys_call_impl(Z8K *c, unsigned n)
 
 	ktab_count(KI_SYSCALL, 1);
 	if (n) name_count(c, n);
+	if ((k = fault_call(n))) {
+		if (n == 2) c->pc += 2;	/* fork: the caller is the parent */
+		return sc_err(c, k);
+	}
 	if (fault_space() && (n == 5 || n == 8 || n == 14)) {	/* a new file: an i-node for it */
 		Args f = { c, 0 };
 		p = a_ptr(&f);
@@ -180,7 +184,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		pid = fork();
 		lp_fork(pid == 0 ? 1 : 2, lps);
 		tr_fork(c, pid == 0 ? 1 : 2, pid, trs);
-		if (pid < 0) return sc_err(c, errno);
+		if (pid < 0) { c->pc += 2; return sc_err(c, errno); }	/* sys1.c out: skipped here too */
 		if (pid == 0) {	/* the child: nothing pending (a new process) */
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
 			run_alive_pid();	/* the lock on DIR/alive is inherited: the run waits for this process too */

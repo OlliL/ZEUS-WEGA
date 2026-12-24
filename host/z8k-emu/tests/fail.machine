@@ -1,0 +1,6 @@
+user 0 0
+fail a.out fork 2
+fail a.out pipe 1
+fail a.out break 1
+fail a.out 42 2 24
+fail other fork 1

@@ -46,6 +46,8 @@ static char r_dname[NRDEV][64], r_dback[NRDEV][1200];
 
 static struct { char a[256]; long x, y; } r_space[8], r_bad[32];
 static int r_nspace, r_nbad;
+static struct { char prog[64]; int call, nth, err; } r_fail[8];
+static int r_nfail;
 
 static void run_load(void)
 {
@@ -118,6 +120,21 @@ static void run_load(void)
 			snprintf(r_bad[r_nbad].a, sizeof r_bad[0].a, "%.255s", a);
 			r_bad[r_nbad].x = atol(b);
 			r_bad[r_nbad++].y = !strcmp(w, "write");
+		}
+		else if (!strcmp(k, "fail") && n == 3 && r_nfail < 8) {	/* fail PROG CALL N [ERRNO] */
+			static const struct { const char *s; int call, err; } nm[] = { { "fork", 2, 11 }, { "pipe", 42, 23 }, { "break", 17, 12 } };
+			int nth = 0, er = 0, i, call = atoi(b);
+			sscanf(line, "%*s %*s %*s %d %d", &nth, &er);
+			for (i = 0; i < 3; i++) if (!strcmp(b, nm[i].s)) call = nm[i].call;
+			for (i = 0; i < 3; i++) if (!er && call == nm[i].call) er = nm[i].err;
+			if (call < 2 || call > 127 || nth < 1 || er < 1) {	/* not sysiret, not exit */
+				fprintf(stderr, "z8k: %s: fail PROG CALL N [ERRNO]: %s", f, line);
+				exit(126);
+			}
+			snprintf(r_fail[r_nfail].prog, sizeof r_fail[0].prog, "%.63s", a);
+			r_fail[r_nfail].call = call;
+			r_fail[r_nfail].nth = nth;
+			r_fail[r_nfail++].err = er;
 		}
 		else if (!strcmp(k, "mount") && n == 3 && r_nmount < 8 && a[0] != '/' && b[0] == '/') {
 			snprintf(r_mdev[r_nmount], sizeof r_mdev[0], "%.63s", a);
@@ -229,6 +246,17 @@ int run_bad(int i, const char **file, long *block, int *wr)
 	*file = r_bad[i].a;
 	*block = r_bad[i].x;
 	*wr = (int)r_bad[i].y;
+	return 1;
+}
+
+int run_fail(int i, const char **prog, int *call, int *nth, int *err)
+{
+	run_load();
+	if (i < 0 || i >= r_nfail) return 0;
+	*prog = r_fail[i].prog;
+	*call = r_fail[i].call;
+	*nth = r_fail[i].nth;
+	*err = r_fail[i].err;
 	return 1;
 }
 

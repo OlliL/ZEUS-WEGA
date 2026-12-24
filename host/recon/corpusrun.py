@@ -230,6 +230,7 @@ MACHINE = {
     'pace': (r'[1-9]\d*( [1-9]\d*)?$', ()),	# pace SLEEP [ALARM]
     'mount': (r'\S+ /\S*$', (1,)),			# mount DEV DIR
     'space': (r'\S+ \d+( \d+)?$', (0,)),		# space DIR BLOCKS [INODES]
+    'fail': (r'\S+ (fork|pipe|break|\d+) \d+( \d+)?$', (0, 1, 2)),	# fail PROG CALL N [ERRNO]
     'bad': (r'\S+ \d+( write)?$', (0, 1)),		# bad FILE BLOCK [write]
     'device': (r'\S+ \S+:?.*$', (0,)),		# device NAME BACKEND [excl] [console]
     'line': (r'tty[02-7] \S+( modem)?$', (0,)),	# line NAME SCRIPT [modem]
@@ -251,6 +252,21 @@ MACHINE = {
     'dump': (r'\S+$', (0,)),			# dump FILE
 }
 BUILDER = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 'text', 'tty', 'regs', 'dump')
+
+
+def redirect(v, where):
+    """step: PROG ARGS < FILE: the words before it and FILE (the same as a line stdin: FILE); a quoted < is an argument. Another
+    operator of the shell is refused: there is no shell"""
+    lex = shlex.shlex(v, posix=False, punctuation_chars='<>|')
+    lex.whitespace_split = True
+    lex.commenters = ''
+    ws = list(lex)
+    at = [i for i, w in enumerate(ws) if w and not w.strip('<>|')]
+    if not at:
+        return v, None
+    if at != [len(ws) - 2] or ws[at[0]] != '<':
+        raise CaseError("%s: step: only one '< FILE' at the end (no shell: quote the word, or sh -c)" % where)
+    return ' '.join(ws[:-2]), shlex.split(ws[-1])[0]
 
 
 def machine_key(ws):
@@ -321,10 +337,11 @@ def parse_case(text, where):
         k, v = line.split(':', 1)
         k, v = k.strip(), v.strip()
         if k == 'step':
+            v, fin = redirect(v, '%s:%d' % (where, n))
             argv = shlex.split(v)
             if not argv:
                 raise CaseError('%s:%d: empty step' % (where, n))
-            c['steps'].append({'kind': 'step', 'argv': argv, 'stdin': None, 'env': {}, 'signal': None, 'ops': []})
+            c['steps'].append({'kind': 'step', 'argv': argv, 'stdin': fin, 'env': {}, 'signal': None, 'ops': []})
         elif k == 'host':
             c['steps'].append({'kind': 'host', 'line': v})
         elif k == 'operator':
@@ -429,6 +446,59 @@ class _SpawnPopen(subprocess.Popen):
     def __init__(self, *a, **k):
         with SPAWN:
             super().__init__(*a, **k)
+            if k.get('start_new_session'):
+                STEPS[:] = [p for p in STEPS if p.returncode is None] + [self]
+
+
+STEPS = []	# the running steps, each in a process group of its own
+MACHINES = set()	# the machine directories of the running cases: the file alive names the processes, also those in a group of their own
+
+
+def stopped(sig, frame):
+    """the runner is stopped from outside (timeout, a background task that is ended): its emulators do not live on"""
+    SPAWN.acquire()	# no thread starts another step
+    end = time.time() + 5
+    left = list(MACHINES)
+    while True:
+        for p in list(STEPS):
+            if p.returncode is None:
+                try:
+                    os.killpg(p.pid, signal.SIGKILL)
+                except OSError:
+                    pass
+        for md in list(left):	# until nobody holds the lock on alive: a child just forked is not in the file yet
+            try:
+                with open(os.path.join(md, 'alive')) as fp:
+                    try:
+                        fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        left.remove(md)
+                        continue
+                    except OSError:
+                        pass
+                    pids = {int(w) for w in fp.read().split() if w.isdigit()}
+            except OSError:
+                left.remove(md)
+                continue
+            for pid in pids:
+                if is_emulator(pid):
+                    try:
+                        os.kill(pid, signal.SIGKILL)
+                    except OSError:
+                        pass
+        if not left or time.time() > end:
+            os._exit(128 + sig)
+        time.sleep(0.02)
+
+
+def is_emulator(pid):
+    """the number may have been given to another process since"""
+    try:
+        c = open('/proc/%d/comm' % pid).read()
+    except OSError:
+        if os.path.isdir('/proc'):
+            return False
+        c = subprocess.run(['ps', '-o', 'comm=', '-p', str(pid)], stdout=subprocess.PIPE, text=True).stdout
+    return os.path.basename(c.strip()) == 'z8k-emu'
 
 
 subprocess.Popen = _SpawnPopen
@@ -484,7 +554,7 @@ def wait_run(md, secs=20):
 
 def settle(md, secs=10):
     """between two steps: the processes an earlier step has left running (a daemon: dqueuer) have done what they were told and
-    sleep (twice 0.1 s apart), so that the next step meets them in the same state in every run; secs at most"""
+    sleep (for 0.4 s, no process more or less and none that ran), so that the next step meets them in the same state in every run; secs at most"""
     f = os.path.join(md, 'alive')
     if not os.path.exists(f):
         return
@@ -496,7 +566,9 @@ def settle(md, secs=10):
             pass
     end = time.time() + secs
     calm = 0
-    while calm < 2 and time.time() < end:
+    before = None	# the processes and the time each has used: under load a chain of them may stand still without being done
+    while calm < 4 and time.time() < end:
+        now = []
         pids = {w for w in open(f).read().split() if w.isdigit()}
         st = []
         if os.path.isdir('/proc'):
@@ -508,7 +580,10 @@ def settle(md, secs=10):
                     new = [x for x in open('/proc/%s/task/%s/children' % (d, d)).read().split() if x not in pids]
                 except OSError:
                     continue
-                st.append(t[t.rindex(')') + 2])
+                w = t[t.rindex(')') + 2:].split()
+                st.append(w[0])
+                if w[0] != 'Z':
+                    now.append((d, w[11], w[12]))
                 pids |= set(new)
                 todo += new
         elif pids:
@@ -517,7 +592,9 @@ def settle(md, secs=10):
         st = [x for x in st if x != 'Z']
         if not st:
             return
-        calm = calm + 1 if all(x in 'SIT' for x in st) else 0
+        now.sort()
+        calm = calm + 1 if all(x in 'SIT' for x in st) and now == before else 0
+        before = now
         time.sleep(0.1)
 
 
@@ -1154,6 +1231,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     # the machine of the run (z8k-emu Z8K_MACHINE, host/z8k-emu/run.c): a directory of its own per run, the description in
     # its file machine, the state the processes of the run share (dev, mounts, owners, console, kill.log, pids)
     md = rd + '.machine'
+    MACHINES.add(md)
     if os.path.isdir(md):
         subprocess.run(['chmod', '-R', 'u+rwx', md], stderr=subprocess.DEVNULL)	# the trees a mount unpacked
         shutil.rmtree(md, ignore_errors=True)
@@ -1281,6 +1359,7 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
             res['steps'].append('step %d %s: exit=%d\n%s' % (i, argv[0], rc, text))
         own_mode(rd, mode, res)
     left = wait_run(md)
+    MACHINES.discard(md)
     if left:
         res['steps'].append(left)
     bad, wpos = undeclared_writes(cfg, aliases, rd + '.writelog', wpos, pre)
@@ -1769,7 +1848,10 @@ def main():
     os.umask(0o022)	# the modes of the starting files and of the files of the steps do not depend on the caller (checkall: 002)
     # the steps start as from a terminal: INT and QUIT at their default, whatever the runner inherits (a corpus started
     # with & by a shell script has them ignored, and an ignored signal stays ignored through exec, for the guest too)
-    signal.signal(signal.SIGINT, signal.default_int_handler)
+    signal.signal(signal.SIGINT, stopped)
+    signal.signal(signal.SIGTERM, stopped)
+    for f in (sys.stdout, sys.stderr):	# a DIFF whose bytes are no text
+        f.reconfigure(encoding='utf-8', errors='surrogateescape')
     signal.signal(signal.SIGQUIT, signal.SIG_DFL)
     # HUP: nohup leaves it ignored, and the steps would not die by it (the case signal of cas waited for ever). A handler of
     # the runner that does nothing: the runner lives on when the terminal goes, and exec gives the steps the default

@@ -1,0 +1,6 @@
+fork 1: done 0
+fork 2: failed 11
+fork 3: done 0
+pipe 1: -1 23
+pipe 2: -1 24
+malloc: as it should
