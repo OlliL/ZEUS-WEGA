@@ -26,12 +26,20 @@ byte-identical with ZEUS 3.21.
   queuer 6, tabset 6, backend, problems, remote 4 each; (c) what only ZEUS has: learn (538 files, the lessons), games (46), vtz,
   voldump, taper, reserv, 300/300s/450, crash, which, last, leave, ...
 - From stage 3 (230; owner 2026-12-24): `usr/pub/voldump`, `usr/pub/voldump.run` (package dump).
+- Moved to 250 (owner 2026-12-24): `usr/stand/boot` (package standalone).
 - The sources: System III (`tmp/sys3`) and Plexus (`tmp/plexus`) as for WEGA; for the new packages also 4.1BSD and System V
   (`tmp/sysv`, the unix-history-archive).
 
 ## Steps
 
-1. [ ] The cut into increments (by size and by what depends on what).
+Order (owner 2026-12-24): first everything as far as source changes carry (HOWTO_reconstruct.md, chapter 3), what stays open is put aside; the search in detail (chapters 5 and 6) comes last,
+for all that is put aside together.
+
+1. [x] Scripts and data: makenewfs, mkmt, package, reservrc, taperrc, termcap.others, ddate, voldump, voldump.run, tabset (4), term/tab300-12.
+2. [ ] The programs: taper and reserv (one file), prom, slink, isrio, SYS, vtzset (with usr/lib/vtz), mktape, model, wbz.
+3. [ ] vhm, adventure (with games/lib: adventure, advheader, advsaver).
+4. [ ] What is put aside (table below), with the witnesses of 2 and 3.
+5. [ ] The one full run for 230 and 240.
 
 ## Put aside, to be solved before the end of this increment
 
@@ -66,3 +74,5 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
   and src/wega/cmd/learn (German, with lcount and newpage). VMX is WEGA there. Checked: every one of the 345 lessons started by our learn; the 34 sample programs of the course C given
   as the answer: taken, after corrections of the old texts (typing errors in the samples, `#print` with tabs behind it, 13.1a had no check). `learn COURSE N` begins with the lesson behind N.
   Issue #692 (lcount is missing in ZEUS).
+- 2026-12-24: step 1 done, each file by `cmp`: the scripts for the disks and tapes of the S8000 in src/zeus/cmd (WEGA has no such devices), termcap.others and four files of tabset for both systems;
+  tab300-12 under its right name (WEGA keeps tab-12 beside it). makenewfs is installed with 700 (004 in the root: it locks itself after its run). Issues #694 (mkmt), #695 (voldump).

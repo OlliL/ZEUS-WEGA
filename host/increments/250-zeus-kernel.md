@@ -19,6 +19,7 @@ the WEGA kernel needs no byte identity: it is built from the common `sys` and it
 - `src/common/uts/sys` and the kernel headers in `src/common/head/sys` serve both kernels; `src/wega/head/sys` and `src/zeus/head/sys`
   hold only what really differs by hardware (each with its reason in the Makefile's head comment).
 - The WEGA kernel from the common `sys`: WEGA boots in MAME (p8000, p8000_16), the corpora of WEGA pass.
+- `usr/stand/boot` exact (package standalone, from 240; owner 2026-12-24).
 - ZEUS boots in MAME (the S8000; the Lua scripts of 270), or as far as MAME's S8000 goes.
 
 ## Rules

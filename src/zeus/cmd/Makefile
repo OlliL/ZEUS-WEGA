@@ -1,5 +1,6 @@
 # zeus/cmd: the commands of ZEUS 3.21 that are not for WEGA too: dump, dumpdir, restor, tar (WEGA keeps its own, ../../wega/cmd), crash (the tables of
-# the kernel of ZEUS), frec, volcopy (tapes); all others are in ../../common/cmd, also those WEGA 3.1 did not have (owner 2026-12-24).
+# the kernel of ZEUS), frec, volcopy (tapes), the scripts for the disks and tapes of the S8000 (makenewfs, mkmt, package, reservrc, voldump);
+# all others are in ../../common/cmd, also those WEGA 3.1 did not have (owner 2026-12-24).
 # A command with a single source file is a file here, as there; its compiler and libc are those of ../../common/cmd/Make.vars.
 #
 #   make                       build everything
@@ -102,13 +103,20 @@ crt0-dump.o crt0-frec.o crt0-restor.o crt0-tar.o:
 /lib/libc.a /lib/slibc.a /lib/scrt0.o:
 
 install: $(PROGS)
-	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc
+	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc $(PREFIX)/usr/pub
 	cp tar        $(PREFIX)/bin/tar     ; $(STRIP) $(PREFIX)/bin/tar ; chmod 755 $(PREFIX)/bin/tar
 	cp volcopy    $(PREFIX)/etc/volcopy ; chmod 755 $(PREFIX)/etc/volcopy
 	cp dump       $(PREFIX)/etc/dump    ; $(STRIP) $(PREFIX)/etc/dump ; chmod 754 $(PREFIX)/etc/dump
 	cp dumpdir.sh $(PREFIX)/etc/dumpdir ; chmod 4755 $(PREFIX)/etc/dumpdir
 	cp frec       $(PREFIX)/etc/frec    ; $(STRIP) $(PREFIX)/etc/frec ; chmod 754 $(PREFIX)/etc/frec
 	cp restor     $(PREFIX)/etc/restor  ; $(STRIP) $(PREFIX)/etc/restor ; chmod 754 $(PREFIX)/etc/restor
+	rm -f $(PREFIX)/etc/ddate ; cp /dev/null $(PREFIX)/etc/ddate ; chmod 604 $(PREFIX)/etc/ddate
+	cp makenewfs.sh $(PREFIX)/etc/makenewfs ; chmod 700 $(PREFIX)/etc/makenewfs
+	cp mkmt.sh    $(PREFIX)/etc/mkmt    ; chmod 754 $(PREFIX)/etc/mkmt
+	cp package.sh $(PREFIX)/etc/package ; chmod 704 $(PREFIX)/etc/package
+	cp reservrc.sh $(PREFIX)/etc/reservrc ; chmod 704 $(PREFIX)/etc/reservrc ; rm -f $(PREFIX)/etc/taperrc ; ln $(PREFIX)/etc/reservrc $(PREFIX)/etc/taperrc
+	cp voldump.sh $(PREFIX)/usr/pub/voldump ; chmod 755 $(PREFIX)/usr/pub/voldump
+	cp voldump.run.sh $(PREFIX)/usr/pub/voldump.run ; chmod 755 $(PREFIX)/usr/pub/voldump.run
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)) || exit 1 ; done
 
 clean:

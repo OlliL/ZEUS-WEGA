@@ -22,6 +22,7 @@ install:
 	sh sys.sh $(VARIANT) < passwd > $(PREFIX)/etc/passwd ; chmod 644 $(PREFIX)/etc/passwd
 	sh sys.sh $(VARIANT) < profile > $(PREFIX)/etc/profile ; chmod 644 $(PREFIX)/etc/profile
 	sh sys.sh $(VARIANT) < rc > $(PREFIX)/etc/rc ; chmod 744 $(PREFIX)/etc/rc
+	cp termcap.others $(PREFIX)/etc/termcap.others ; chmod 644 $(PREFIX)/etc/termcap.others
 	cp rc_csh $(PREFIX)/etc/rc_csh ; chmod 744 $(PREFIX)/etc/rc_csh
 
 # the directories of the WEGA root with their modes (the list dirs), the last step of make install (src/Makefile): the other Makefiles make the

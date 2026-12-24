@@ -51,10 +51,12 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **leave** (new): reminds you to go at a given time (`leave hhmm`): 5 minutes and 1 minute before, at the time, then every minute until you log out.
 - **m4**: the name `unix` is defined, so a file can test for it with `ifdef`.
 - **mount**, **umount**, **setmnt**: the table of mounted file systems holds 64 entries (WEGA 3.1: 40).
+- **nroff** `-T300-12`: finds its terminal table (WEGA 3.1 had it as `tab-12` only; `-T-12` still works).
 - **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
   counts in the next relative stop; vertical tabs (013) and other control codes in the text are no longer cut ([#563], [#564]). nroffv7 and troffv7 stay in WEGA.
 - **str**: asks also for a copy by mail, the business name and the city; the report names the version of the system.
 - **su**: `su -` also sets LOGNAME and SHELL in the environment.
+- **/usr/lib/tabset** (four new files): the tab settings of the terminals beehive, diablo, teleray and xerox1720, for the entries of termcap that name them (`if=`).
 - **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
   ([#439]). In WEGA the one of V7 is still there as troffv7.
 - **/usr/lib/macros**, **/usr/lib/tmac** (new): the macros for OSDD documents (`osdd`, `tmac.osd`), for the output of ptx (`ptx`, `tmac.ptx`).
@@ -226,6 +228,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ##### New Features
 
+- **/etc/termcap.others** (new): descriptions of some 170 terminals, to be copied into `/etc/termcap` when needed.
 - **/usr/pub/termlist**: names some twenty terminals more.
 
 ##### Changed Behaviour
@@ -247,10 +250,14 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   floppy disks, stays in WEGA.
 - **frec** (new): takes single files, by their i-numbers, from a tape written by `volcopy`, without copying the whole file system back. `-f` reads the list of the files from a file, `-p` names the
   directory they go to, `-l` takes the listing of `ff` that `volcopy -i` has noted in the label of the tape.
+- **makenewfs**, **mkmt**, **package**, **reservrc**, **taperrc** (new, `/etc`): scripts for the administrator of a System 8000: makenewfs sets up `/z` and `/tmp` on a new disk
+  (it destroys what is on them), mkmt makes the devices of the 9-track tapes, package installs an optional package from the release tape, reservrc (taperrc is the same) prepares
+  the reservation of the tape drives.
 - **restor**: the restor of ZEUS 3.21. New keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
   `q` stops when the named files are found; names that are not in the archive are reported, with exit status 8. The tar of WEGA, for floppy disks, stays in WEGA.
+- **voldump** (new, `/usr/pub`): script that saves the file systems `/z` and `/usr`, or one that is named, to tape with `volcopy`.
 - **volcopy** (new): copies a file system between disk and tape, with labels: name of the file system, name of the volume, number of the reel are checked against those of the source and the target, and
   each copy is recorded in `/etc/log/filesave.log`. `-feet`, `-bpi`, `-reel`, `-buf`, `-a` as in the manual; `-l` makes the label of a new tape without a question. Streaming tapes (`/dev/f...`) are written by two processes.
 
@@ -266,11 +273,13 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **dump**: `d` (density) has no effect ([#648]); `b` takes any number, but only 1 to 20 work ([#649]). A second dump of the same file system and level gets a second line in `/etc/ddate` ([#275]).
 - **frec**: a file with a hole comes back too long ([#663]), a device file with a wrong device number ([#664]); a missing directory whose name begins with a dot is not made ([#665]); a file that
   exists already keeps its end when it was longer ([#666]).
+- **mkmt**: a wrong argument ends it with `No args on labels.` instead of the usage; the arguments behind it are not done ([#694]).
 - **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
   holds files with holes ([#653]).
 - **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).
 - **tar** `r` and `u`: add nothing to an archive that lies in a file: no error, but the new files cannot be read back ([#642]). `x` with `q` stops before all named files are read when they
   are named in the order of the archive ([#643]).
+- **voldump**: ends with exit status 0 also after an error, and does not rewind the tape then ([#695]).
 - **volcopy**: a copy from disk to disk copies nothing, though it ends without an error ([#658]); a copy to or from a streaming tape can lack the last blocks of the file system ([#659]);
   a restart with `-reel` reads from the wrong place ([#660]).
 
@@ -383,3 +392,5 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#688]: https://github.com/OlliL/ZEUS-WEGA/issues/688
 [#691]: https://github.com/OlliL/ZEUS-WEGA/issues/691
 [#692]: https://github.com/OlliL/ZEUS-WEGA/issues/692
+[#694]: https://github.com/OlliL/ZEUS-WEGA/issues/694
+[#695]: https://github.com/OlliL/ZEUS-WEGA/issues/695
