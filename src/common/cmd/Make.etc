@@ -195,8 +195,9 @@ upkeep.o: upkeep.c
 upkeep: crt0-upkeep.o upkeep.o $(LIBC_V7)
 	$(LD) -e start -o $@ crt0-upkeep.o upkeep.o $(LIBC_V7)
 
-# ff: ff.c 1.2 of 05/28/84, System V with the tables of Zilog in pieces of a segment; sccvl, the start-up file with the common _environ
-ff.o: ff.c
+# ff: ff.c 1.2 of 05/28/84, System V with the tables of Zilog in pieces of a segment; sccvl, the start-up file with the common _environ;
+# vdef: the headers of the two systems differ, so it is compiled again for the other one
+ff.o: ff.c vdef
 	$(SCCVL) $(CFLAGS) -c $(INC) ff.c
 
 ff: crt0-ff.o ff.o $(SLIBC_SYS)

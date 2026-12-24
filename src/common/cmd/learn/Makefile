@@ -106,7 +106,7 @@ install: all
 	for f in getline.o getnum.o ; do cp $$f $(PREFIX)/usr/lib/learn/C/$$f ; chmod 644 $(PREFIX)/usr/lib/learn/C/$$f ; done
 	cp learntee $(PREFIX)/usr/lib/learn/tee ; chmod 755 $(PREFIX)/usr/lib/learn/tee
 	for f in count fetch ; do cp $$f $(PREFIX)/usr/lib/learn/ftuser/$$f ; chmod 755 $(PREFIX)/usr/lib/learn/ftuser/$$f ; done
-	chmod 755 $(PREFIX)/usr/lib/learn/play
+	cd $(PREFIX)/usr/lib/learn ; chmod 755 . play $(COURSES)
 
 clean:
 	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o getline.o getnum.o crt0-learn*.o crt0-learn*.s
