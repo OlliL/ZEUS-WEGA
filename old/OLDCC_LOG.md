@@ -3741,3 +3741,10 @@ file is in the history before it.
   - hangman (ccv0p -O): the result of `frand` stays in f0 (`startnew`), the second argument in `pscore` is loaded again as words.
 - ccv0p loses the double result of a function (`frand`: the load of rq4 from f0 behind the division is missing), so OLD_D22 is incomplete there. Not changed; the
   Makefile of the games puts the instruction in with sed.
+
+## 2026-12-24: OLD_D72 in ccvm (acctdusg of ZEUS 3.21; the owner's exception)
+- acctdusg 1.3 (05/29/84) is ccvm but for inblks: the divl of the then arm without the save of rr4. Of ccv0, v0p, v1, v1m, v1j, v1l, v1c, vm, vl, vw, vz, vq only v0, v0p and v1j
+  have no save there; v1j's codgen behind vm's cparse does not fit the rest (16 blocks). The cc of ZEUS 3.21 reloads `bytes` (right code). 12 forms of the expression: none.
+  The source is the same in System III, Plexus and System V.
+- With OLD_D72 in a codgen of vm: identical. Every call of ccvm -c of a whole build (443) made with and without it: only acctdusg.o differs.
+- regex.o of acctcom, taken for a mixed compiler (frames of v1, strings of vm), is ccvm with two unused words, as in libPW.

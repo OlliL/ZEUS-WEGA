@@ -1,7 +1,7 @@
 # acct: the shell scripts of the accounting (/usr/lib/acct, as in System III's acct.mk: cp NAME.sh NAME; install -f /usr/lib/acct NAME; mode 750) and the table of holidays of the accounting (/usr/lib/acct/holidays): acct.mk of Plexus copies it (cp holidays.sh holidays; install); the file is the one of the WEGA root. Programs:
 # the programs are those of ZEUS 3.21 (05/84): System III's sources with the sccsids of ZEUS, ccvm, the libc of the system, lib/a.a of
 # System III's acct/lib (all ccvm; cat and regex, which only acctcom takes, as in libPW); acctcom lies in /bin as in ZEUS (WEGA 3.1:
-# /usr/bin). Open: acctdusg, whose inblks needs OLD_D72 (old/OLDCC.md, D72) in ccvm.
+# /usr/bin).
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 

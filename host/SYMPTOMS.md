@@ -355,15 +355,15 @@ Remedy, in this order:
   14. The switch value in r0 copied to r1 (`ld r1,r0; rl r1,#2`) where we copy it to another register: the scodgen of ZEUS 3.21
      (08/28/84), `OLD_D6Z` of sccvz; no source form (cas genwop, genbop; 40 tried, 2026-12-23). Measure with ZEUS's own scc
      (`z8k-emu -r tmp/zeus321_root /bin/scc`) before searching a form.
-Examples (66, generated): acctdusg makdlst, acctdusg charge, acctdusg inblks, acctprc2 output, adb stfind, adb getreg,
-  adb findsym, awk relop, awk assign, awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc,
-  cas genlop, cas genwop, cas genbop, chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code
-  main, codgen mycanon, codgen szty, codgen tbytes, codgen reclaim, eqn funny, eqn shift2, gopt asgfold, gopt clrmat,
-  gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt
-  solvereach, gopt solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt
-  mkconstopnd, gopt nodeno, gopt prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2 chkcompat, lp_nf
-  setopt, m4 yyparse, paste main, sld lay_out, text setopt, text_nf setopt, vls getwd, vls wsavescrn, vnews wsavescrn,
-  yacc setup, yacc hideprod, zmprint main
+Examples (64, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getreg, adb findsym, awk relop, awk assign,
+  awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas genlop, cas genwop, cas genbop,
+  chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen mycanon, codgen szty,
+  codgen tbytes, codgen reclaim, eqn funny, eqn shift2, gopt asgfold, gopt clrmat, gopt tmpsearch, gopt initallist, gopt
+  addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt solvereach, gopt solvelive, gopt
+  clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt mkconstopnd, gopt nodeno, gopt
+  prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2 chkcompat, lp_nf setopt, m4 yyparse, paste main,
+  sld lay_out, text setopt, text_nf setopt, vls getwd, vls wsavescrn, vnews wsavescrn, yacc setup, yacc hideprod,
+  zmprint main
 
 ### S-REG-ARRAY  another scratch register, because neighbouring globals are one array
 Keywords: scratch register, r3 against r2, r3/r4 against r4/r6, neighbouring globals, consecutive addresses, array, struct, element,
@@ -1015,14 +1015,14 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   stored by `ld 0(r15),r7`, not `ld @r15,r7`: the parameter is a structure of two characters (swap).
   `ldk r4,#0; jr eq` with no instruction that sets the flags between: `x & 0 ? a : b` (a flag that is defined as 0, B_WRITE); popt
   makes the ldk of `and r4,#0` and loses the flags (issue #668; crash prbufhdr, 2026-12-24).
-Examples (62, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
-  cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, crash init, dfilter main,
-  eqn bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt
-  insrtlive, gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld
-  next_entry, ld index16, ld load2, libdm _intty, libdm read, libdm write, libdm swap, passwd main, popt rmove, popt
-  usesreg, ps prcom, ps access, scodgen argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute,
-  sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, tarzeus dorep, uimage putsym, uimage
-  readhdr, uimage setsects, uimage process, upkeep readc, volcopy tapeck, whois setstr
+Examples (61, generated): LOAD cksum, SEND substr, SEND getn, bcheck chkdict, bcheck tstbit, cc main, cc compile, codgen
+  zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, crash init, dfilter main, eqn bshiftb, eqn
+  shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt insrtlive, gopt setsym,
+  gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld next_entry, ld index16, ld load2,
+  libdm _intty, libdm read, libdm write, libdm swap, passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen
+  argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout,
+  sld ins_block, sld lay_out, strings main, tarzeus dorep, uimage putsym, uimage readhdr, uimage setsects, uimage
+  process, upkeep readc, volcopy tapeck, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, memory fault, segmentation violation, null pointer, address 0, copyright, 21f7, unstable, now and then, kernel differs

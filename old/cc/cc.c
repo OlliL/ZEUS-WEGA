@@ -159,10 +159,10 @@ char	*codgen		= "/lib/vq/codgen";
 char	*popt		= "/lib/popt";
 #else
 #ifdef OLD_VM
-/* ccvm (nonsegvm): the shipped passes with the cparse of the programs of 11/18/83 in /lib/vm (OLD_D1S) */
+/* ccvm (nonsegvm): the shipped passes with the cparse of the programs of 11/18/83 (OLD_D1S) and a codgen of its own (OLD_D72) in /lib/vm */
 char	*cparse		= "/lib/vm/cparse";
 char	*gopt		= "/lib/gopt";
-char	*codgen		= "/lib/codgen";
+char	*codgen		= "/lib/vm/codgen";
 char	*popt		= "/lib/popt";
 #else
 #ifdef OLD_VL

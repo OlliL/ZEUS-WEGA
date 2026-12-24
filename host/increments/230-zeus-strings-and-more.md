@@ -32,15 +32,6 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 1. [ ] (single programs of `cmd` and `acct` done, see the log) Per package: what differs (code, data, the libc members, the compiler); the cause.
 2. [ ] The packages, each with its corpus.
 
-## Put aside, to be solved before the end of this increment
-
-They differ by the state of the compiler, as far as known not by the source. At the end they are looked at together (also with the three games put aside in 240): programs of the same time can show the same compiler, which one
-alone does not prove. A new compiler, or a switch in another one than vz, only with the owner.
-
-| Program | What differs | Measured in |
-|---|---|---|
-| `usr/lib/acct/acctdusg` | 4 bytes in inblks: ccvm with OLD_D72 | the log below |
-
 ## Decisions
 
 ## Log
@@ -150,3 +141,5 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
 - 2026-12-24: acctcom identical: no mixed compiler, all of `lib/a.a` by ccvm: `_zregex` with two unused words (as libPW), cat.c with sys/types.h and sys/stat.h in front.
   acctdusg: ZEUS's 1.3 has NAMESZ 9 (a login name of 8 characters). inblks: 12 compilers, 12 source forms, no other text in any acctdusg.c (Plexus, System V): only OLD_D72 in ccvm.
   Measured with it: acctdusg identical; of the 443 calls of ccvm in a whole build only acctdusg.o changes. Without it our acctdusg counts wrong (511 bytes: 517 blocks). Issue #693.
+- 2026-12-24: acctdusg identical: OLD_D72 in ccvm (owner: yes, one witness). Build check (`checkall.sh -b` part): 1197 files identical. Corpora of acctcom and acctdusg alone: green on both systems.
+  Nothing is put aside any more; open for "done": the full run at the end of the increment.

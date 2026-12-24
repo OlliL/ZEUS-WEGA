@@ -128,7 +128,6 @@ usr/include/sys/.contents
 usr/include/sys/icp/.contents
 usr/lib/.contents
 usr/lib/acct/.contents
-usr/lib/acct/acctdusg
 usr/lib/cref/.contents
 usr/lib/cronlog
 usr/lib/font/.contents

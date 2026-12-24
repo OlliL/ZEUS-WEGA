@@ -303,7 +303,12 @@ long
 inblks(bytes)
 long bytes;
 {
+#ifdef SHIPPED
+	/* reason (b): the cc of WEGA makes wrong code of the ?:, for small files too (issue #693) */
+	return((bytes + 511L)/512L);
+#else
 	return(bytes % 512L ? (bytes/512L) + 1L : bytes/512L );
+#endif
 }
 
 #ifdef DEBUG

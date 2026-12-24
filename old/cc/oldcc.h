@@ -116,6 +116,9 @@
 #ifdef OLD_VZ		/* segvz */
 #define OLD_D6Z
 #endif
+#ifdef OLD_VM		/* nonsegvm */
+#define OLD_D72		/* no save of rr4 for its own left operand (acctdusg inblks) */
+#endif
 #ifdef OLD_VQ		/* nonsegvq */
 #define OLD_D65
 #endif

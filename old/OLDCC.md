@@ -246,11 +246,11 @@ checkall measures every rule of vl on all their members. vl itself is compiled b
 the shipped /lib/libc.a and the old printf (stage 1), as every old pass but the scparse of vk (`libc-v5.a`, stage 2: the malloc counts,
 src/common/cmd/cc/cparse/Makefile). No member of the two libraries is left in `oldcc/`.
 
-### vm: the cparse of the programs of 11/18/83
+### vm: the cparse of the programs of 11/18/83, and the codgen of acctdusg
 
 The programs with the SCCS lines of 11/16/83 .. 11/18/83 (`87wega3.2`) give some register locals an unused frame word
-(D1, register slots). `ccvm` (`-DOLD_VM` in `src/common/cmd/cc`, `build/nonsegvm`) runs the shipped passes with `/lib/vm/cparse`:
-the shipped cparse with `OLD_D1S` (`lookup` in sym1.c does not clear `sfldc` of a new symbol entry; the entry is
+(D1, register slots). `ccvm` (`-DOLD_VM` in `src/common/cmd/cc`, `build/nonsegvm`) runs the shipped cpp and popt with `/lib/vm/codgen` (the shipped codgen
+with `OLD_D72`, for acctdusg of 05/29/84) and `/lib/vm/cparse`: the shipped cparse with `OLD_D1S` (`lookup` in sym1.c does not clear `sfldc` of a new symbol entry; the entry is
 malloc'd and can be a freed one whose `sfldc` still holds the 1 of a register parameter, and `oalloc` then gives the
 register local a frame word). Built by cc with the libc of stage 1 as the other old passes (the malloc decides which entries are stale: those of
 `libc-v7.a`, linked into the shipped cparse, and of `/lib/libc.a` give the same words, measured on the test set). Which local gets a word depends on every symbol entry made before it in the file (`OLDCC_REGSLOTS.md`).
@@ -1081,7 +1081,9 @@ to the free list before the statement (acctdusg makdlst).
 ### D72 No save of rr4 for its own left operand
 
 v1j `OLD_D72` (regs3.c nxwork case 34, the long divide): rr4 is not moved away when the left operand itself is in rr4
-(acctdusg inblks: `bytes % 512L ? bytes/512L + 1L : ...`, the then arm divides without `ldl rr2,rr4` / `ldl rr4,rr2`).
+(acctdusg inblks: `bytes % 512L ? bytes/512L + 1L : ...`, the then arm divides without `ldl rr2,rr4` / `ldl rr4,rr2`). Also in vm
+(acctdusg of ZEUS 3.21, 05/29/84): the owner's exception (2026-12-24), this one function is its only witness there; no other module of vm changes with it.
+The code is wrong with and without it (issue #693).
 
 ### D73 The temporaries lie behind the stack part of the arguments
 

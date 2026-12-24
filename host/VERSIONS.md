@@ -6,10 +6,10 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 
 | System | Version | Corpora |
 |---|---|---:|
-| wega | 3.1 | 57 |
+| wega | 3.1 | 56 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 288 |
+| zeus | 3.21 | 289 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -25,7 +25,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | acctcon1 | `usr/lib/acct/acctcon1` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctcon2 | `usr/lib/acct/acctcon2` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctdisk | `usr/lib/acct/acctdisk` | common | `src/common/cmd/acct` | zeus | 3.21 |
-| acctdusg | `usr/lib/acct/acctdusg` | common | `src/common/cmd/acct` | wega | 3.1 |
+| acctdusg | `usr/lib/acct/acctdusg` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctmerg | `usr/lib/acct/acctmerg` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | accton | `usr/lib/acct/accton` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctprc1 | `usr/lib/acct/acctprc1` | common | `src/common/cmd/acct` | zeus | 3.21 |
