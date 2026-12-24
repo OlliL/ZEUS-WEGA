@@ -258,11 +258,14 @@ BUILDER = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 't
 def redirect(v, where):
     """step: PROG ARGS < FILE: the words before it and FILE (the same as a line stdin: FILE); a quoted < is an argument. Another
     operator of the shell is refused: there is no shell"""
-    lex = shlex.shlex(v, posix=False, punctuation_chars='<>|')
+    lex = shlex.shlex(v, posix=False)
     lex.whitespace_split = True
     lex.commenters = ''
-    ws = list(lex)
-    at = [i for i, w in enumerate(ws) if w and not w.strip('<>|')]
+    ws = []
+    for w in lex:	# an operator starts a word; inside of one (cw -l< -r>) it is a character of the argument
+        m = re.match(r'\d?([<>|]+)(.*)$', w)
+        ws += [w] if not m else [m[1] if w[0] in '<>|' else w] + ([m[2]] if m[2] else [])
+    at = [i for i, w in enumerate(ws) if re.match(r'\d?[<>|]', w)]
     if not at:
         return v, None
     if at != [len(ws) - 2] or ws[at[0]] != '<':
