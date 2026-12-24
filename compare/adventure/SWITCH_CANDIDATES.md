@@ -10,7 +10,7 @@ Measured 2026-12-24 against the linked program: code and data have the length of
 | | Behaviour | Mechanism, pass | Witnesses | Status |
 |---|---|---|---|---|
 | K1 | `if (tab[i].l != 0)`, l a long: `ldl rr2,_tab(r3)` into the pair of the index; ccv0z takes rr0 | codgen: `OLD_D2O` (v0p has it) added to v0z | linkdata 0x460, 0x546, 0x8fc | measured in a copy 2026-12-24: all three gone, nothing else in the linked program moves; nplz, ztoc.1, dsasov, scgov (all other users of ccv0z) unchanged. Built (owner: yes) |
-| K2 | `hints[i][2]` of `int hints[20][5]`: `ld r2,_hints+4(r3)`, no `add r3,#_hints`; every version has the add; `*(*(hints+i)+2)` gives the bytes in ccv0z | cparse or optim: the constant index | score 0x166, checkhints (4) | candidate |
+| K2 | `hints[i][2]` of `int hints[20][5]`: `ld r2,_hints+4(r3)`, no `add r3,#_hints` | codgen, fixfld: the rule of `OLD_D5G` for a constant second index, until now of vc only | score 0x166, checkhints (4); backgammon moverecord (ccv0) | built 2026-12-24 (owner: yes) |
 | K3 | `(1-p)*water+(p/2)*(water+oil)`: the first product in rr2, ours in rr0 | codgen, getreg; three other orders of the terms do not give it | liq2 0x3414 | candidate |
 
 arithmetic (08/81, the same libc) has open places of the same time: compare/arithmetic/SWITCH_CANDIDATES.md.

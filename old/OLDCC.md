@@ -646,8 +646,9 @@ All in codgen, fixfld, mapregs, rallo.
 - v0, v0a, v0p `OLD_D5G`: an element of a global array of arrays is `(column + row) + address`, the address added last
   (newsect, popt memreg); behind a pointer (`p->a[i][j]`) `pointer + (row + column)`, the sum first, a constant column too
   (banner banfil, banset, banprt: `ld r3,i; mult rr2,#85; add r3,j; ld r2,p; add r2,r3`). Segmented (vc): the address
-  first, the index behind it (`_a(r3)`); a constant second index is folded into the address (`lctab[i][1]` as
-  `_lctab+4(r3)`; cas ohdrinit, symadjust, also `buf[1]` of a local array as a frame operand: escape).
+  first, the index behind it (`_a(r3)`). Not segmented and segmented: a constant second index is folded into the address
+  (`lctab[i][1]` as `_lctab+4(r3)`; vc: cas ohdrinit, symadjust; v0: backgammon moverecord `moves[i].mov[3]`; v0z: adventure
+  score, checkhints `hints[i][2]`); segmented also `buf[1]` of a local array as a frame operand (escape).
 - v0, v0a `OLD_D5GR`: OLD_D5G with the row first, `(row + column) + address` (cb: `ld r3,row; mult rr2,#20; add
   r3,r2; ld _spflg(r3)`; join output). Not in v0p: popt memreg then computes `&regs[TL + i][len] + 1` in r7 where the
   original has r2 and a copy (`regs[TL + i] + len + 1`, `[len + 1]` tried, 2026-12-05).

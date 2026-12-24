@@ -302,8 +302,8 @@ fixfld(p)
 		return;
 	}
 #endif
-#if defined(OLD_D5G) && defined(SEG)
-	/* vc: a constant second index of a global array of arrays is folded into the address (_lctab+4(r3)) */
+#ifdef OLD_D5G
+	/* a constant second index of a global array of arrays, or of structures, is folded into the address (_lctab+4(r3)) */
 	if (subsr && a->in.op == PLUS && p->in.right->in.op == ICON && !p->in.right->in.sname &&
 	    ((a->in.left->in.op == ICON && a->in.left->in.sname) ||
 	     (a->in.left->in.op == UNARY AND && a->in.left->in.left->in.op == NAME))) {

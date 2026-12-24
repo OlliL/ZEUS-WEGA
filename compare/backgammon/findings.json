@@ -40,7 +40,7 @@
    "size_orig": 128,
    "status": "open",
    "kind": "candidate",
-   "note": "As in moverecord: `moves+8` with the index is one operand of the original.",
+   "note": "The address of the argument `moves[k].mov[n]` is computed in r2 in the original, in r5 (the register of the argument) with ccv0.",
    "symptoms": []
   },
   "update": {
@@ -75,9 +75,9 @@
    "file": "backgammon.c",
    "orig": "0x0bc8",
    "size_orig": 376,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
-   "note": "The address of a member with a constant index is one operand in the original (`ld moves+6(r2),r3`), ccv0 adds the address first; no source form and no compiler of old/ gives it.",
+   "note": "",
    "symptoms": []
   },
   "strategy": {

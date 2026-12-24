@@ -7,10 +7,10 @@
    "file": "src/common/cmd/games/adv/done.c",
    "orig": "0x0000",
    "size_orig": 392,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K2 of SWITCH_CANDIDATES.md: hints[i][2], the constant index folded into the address",
+   "note": "",
    "symptoms": []
   },
   "done": {
@@ -477,10 +477,10 @@
    "file": "src/common/cmd/games/adv/subr.c",
    "orig": "0x4166",
    "size_orig": 462,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K2 of SWITCH_CANDIDATES.md (4 places)",
+   "note": "",
    "symptoms": []
   },
   "trsay": {

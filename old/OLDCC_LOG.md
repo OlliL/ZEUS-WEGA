@@ -3757,3 +3757,9 @@ file is in the history before it.
 - Measured in copies: every switch of the codgen of v0 taken out of v0z alone, every one of v0p added alone. OLD_D2O gives the three places of linkdata; none gives the others. Without D2P the pair of
   the quotient in liq2 is used again, but rdesc and linkdata lose places. The set of arithmetic (v0p without D16A, D3AW, D3KC) leaves more functions open than v0z.
 - nplz, ztoc.1, dsasov, scgov (all other users of ccv0z): unchanged with OLD_D2O.
+
+## 2026-12-24: the constant second index of OLD_D5G not segmented too (backgammon, lib/adventure of ZEUS 3.21; owner: yes)
+- The rule of vc (cas) without its `defined(SEG)`: backgammon moverecord (6 places, ccv0), adventure score and checkhints (5 places, ccv0z) exact.
+- Every call of ccv0, ccv0a, ccv0z, ccv0p of a whole build (453) made again with it: only backgammon.o and done.o, subr.o of adventure differ (the unstripped xstr differs by 2 bytes from run to
+  run, with the old pass too).
+- Left: adventure liq2; backgammon prtmov (the address of the argument `moves[k].mov[n]` computed in r2, ours in r5) and eval (`newtry+25-first`: one constant 58).
