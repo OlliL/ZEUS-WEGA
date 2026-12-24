@@ -406,6 +406,15 @@
 /games/codesz
 /games/*.o
 /games/crt0-*.s
+/games/adv/adventure
+/games/adv/advsaver
+/games/adv/advent
+/games/adv/advheader
+/games/adv/a.out
+/games/adv/codesz
+/games/adv/tmp.foo.baz
+/games/adv/machine/
+/games/adv/*.o
 /SYS
 /isrio
 /prom

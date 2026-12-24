@@ -1,0 +1,98 @@
+# adventure of ZEUS 3.21 (/usr/games/adventure and /usr/games/lib): the game of 4.1cBSD as ZEUS changed it.
+#   adventure (okplay.c)   the program in /usr/games: executes lib/adventure
+#   advsaver (advsaver.c)  the start of every suspended game: executes lib/adventure with it
+#   advent                 lib/adventure: a.out has read the text (glorkz) and written itself with its data; the messages stand behind
+#   advheader              the first 40 bytes of advent: the header of a suspended game
+# Compiler: ccv0 (okplay.c), ccv0z without -O (the game), 08/81, with a libc of that time (libc-v25, which holds the start-up). Not yet
+# byte-identical: compare/adventure/SWITCH_CANDIDATES.md.
+#
+#   make                       build the four files
+#   make install PREFIX=dir    install them in dir/usr/games
+#   make clean
+
+# the headers of src, never those of the system that builds (increment 210)
+VARIANT = wega
+SRCTOP = ../../../..
+INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+# the stdio.h of the time
+OLDV7 = -I../../../../../old/head/oldv7
+
+SHELL = /bin/sh
+
+CC = ccvw
+CCV0 = ccv0
+CCV0Z = ccv0z
+LD = ldvw
+STRIP = strip
+CFLAGS = -O
+# the symbol order of the PLZ assembler (the old cas)
+PLZ = -:a-H
+SHIP =
+OPT =
+PREFIX = /
+LIBC_V25 = ../../../../../old/lib/libc-v25.a
+# make shipped: CRT0MODE=1, CRTLIB=crt0.o, the start-up file of the system (/lib/crt0.o); empty: in the library
+CRT0MODE =
+CRTLIB =
+ADV = done.o init.o io.o main.o save.o subr.o vocab.o wizard.o savegame.o
+
+all: adventure advsaver advent advheader
+
+adventure: okplay.o crt0.o codesz $(LIBC_V25)
+	$(LD) -e start -o $@ $(CRTLIB) okplay.o $(LIBC_V25)
+	$(STRIP) $@
+	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz $@ 739 ; fi
+
+advsaver: advsaver.o crt0.o codesz $(LIBC_V25)
+	$(LD) -e start -o $@ $(CRTLIB) advsaver.o $(LIBC_V25)
+	$(STRIP) $@
+	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz $@ 731 ; fi
+
+a.out: $(ADV) crt0.o $(LIBC_V25)
+	$(LD) -i -e start -o $@ $(CRTLIB) $(ADV) $(LIBC_V25)
+	$(STRIP) $@
+
+# the program saves the state of its stdio too: it runs on a terminal (the emulator: machine/machine)
+advent: a.out glorkz
+	rm -rf advent tmp.foo.baz machine
+	mkdir machine
+	echo console > machine/machine
+	echo y | Z8K_MACHINE=`pwd`/machine $(RUN) ./a.out
+	rm -rf tmp.foo.baz machine
+
+advheader: advent
+	dd if=advent of=$@ bs=40 count=1
+
+okplay.o: okplay.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) okplay.c
+
+advsaver.o: advsaver.c
+	$(CCV0) $(PLZ) $(SHIP) $(OLDV7) -c $(INC) advsaver.c
+
+# without the optimizer save() works only below 32 KiB of code: make shipped has OPT=-O
+$(ADV): hdr.h
+
+.c.o:
+	$(CCV0Z) $(PLZ) $(OPT) $(SHIP) $(OLDV7) -c $(INC) $*.c
+
+codesz: ../codesz.c
+	$(CC) -O -o $@ $(INC) ../codesz.c
+
+crt0.o:
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else touch $@; fi
+
+/lib/libc.a:
+
+install: all
+	sh ../../../../mkdirs.sh $(PREFIX)/usr/games/lib
+	chmod 755 $(PREFIX)/usr/games $(PREFIX)/usr/games/lib
+	rm -f $(PREFIX)/usr/games/adventure $(PREFIX)/usr/games/lib/adventure
+	cp adventure $(PREFIX)/usr/games/adventure ; chmod 4755 $(PREFIX)/usr/games/adventure
+	cp advent $(PREFIX)/usr/games/lib/adventure ; chmod 704 $(PREFIX)/usr/games/lib/adventure
+	cp advheader $(PREFIX)/usr/games/lib/advheader ; chmod 644 $(PREFIX)/usr/games/lib/advheader
+	cp advsaver $(PREFIX)/usr/games/lib/advsaver ; chmod 644 $(PREFIX)/usr/games/lib/advsaver
+
+clean:
+	rm -rf adventure advsaver advent advheader a.out tmp.foo.baz machine codesz *.o
+
+.PHONY: all install clean

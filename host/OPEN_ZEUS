@@ -97,13 +97,11 @@ usr/bin/plzcg
 usr/bin/plzsys
 usr/boot
 usr/dict/.contents
-usr/games/adventure
 usr/games/arithmetic
 usr/games/backgammon
 usr/games/hangman
 usr/games/lib/adventure
 usr/games/lib/advheader
-usr/games/lib/advsaver
 usr/include/.contents
 usr/include/local/.contents
 usr/include/sys/.contents

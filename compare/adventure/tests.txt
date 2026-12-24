@@ -1,0 +1,547 @@
+# The cases of the corpus of adventure (compare/adventure/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/adv.
+# The commands of the player are the standard input (in), one on a line. At the end of its input the game asks for ever (getchar gives EOF), so
+# every case ends with quit and yes. A saved game holds the data of the program and depends on its layout: the last step removes it.
+
+== help
+# src: the first question with yes: the introduction; help, info
+-- in
+yes
+help
+info
+quit
+yes
+-- case
+machine: time 600000000
+step: adventure
+stdin: in
+
+== words
+# src: unknown words (one of three answers), too long a word, two words, hours, say, nothing
+-- in
+no
+xyzzyx
+frobnicate
+foo bar
+abcdefghijklmnopqrstuvwxyz
+say hello
+say
+nothing
+hours
+look
+brief
+inven
+score
+no
+north
+west
+west
+west
+quit
+yes
+-- case
+machine: time 600000001
+step: adventure
+stdin: in
+
+== answers
+# src: yes() asks again until the answer starts with y or n
+-- in
+maybe
+no
+quit
+what
+no
+quit
+yes
+-- case
+machine: time 600000002
+step: adventure
+stdin: in
+
+== building
+# src: take, drop, eat, drink, fill, pour, on, off, in the well house
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+inventory
+on
+off
+on
+drop lamp
+take
+eat
+drink
+fill bottle
+pour water
+drink
+fill
+rub lamp
+rub keys
+wave keys
+throw keys
+find lamp
+find keys
+break bottle
+feed lamp
+read
+calm lamp
+wake lamp
+kill
+open
+lock
+blast
+walk
+get house
+quit
+yes
+-- case
+machine: time 600000003
+step: adventure
+stdin: in
+
+== grate
+# src: the locked grate without the keys
+-- in
+no
+down
+down
+down
+down
+open grate
+north
+quit
+yes
+-- case
+machine: time 600000004
+step: adventure
+stdin: in
+
+== cave
+# src: through the grate to the hall of mists, the bird, the rod, the bridge over the fissure
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+out
+down
+down
+down
+unlock grate
+down
+west
+get cage
+west
+on
+get rod
+xyzzy
+xyzzy
+pit
+east
+west
+drop rod
+get bird
+get rod
+west
+down
+west
+wave rod
+west
+east
+east
+down
+free bird
+south
+get
+west
+quit
+yes
+-- case
+machine: time 600000005
+step: adventure
+stdin: in
+
+== dark
+# src: walking in the dark: the pit, the question for another life
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+out
+down
+down
+down
+unlock grate
+down
+west
+west
+west
+west
+west
+west
+yes
+in
+in
+out
+north
+south
+north
+south
+quit
+yes
+-- case
+machine: time 600000006
+step: adventure
+stdin: in
+
+== dead
+# src: into the dark until no life is left
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+plugh
+south
+north
+east
+west
+down
+yes
+in
+plugh
+south
+north
+east
+west
+down
+yes
+plugh
+in
+plugh
+south
+north
+west
+down
+no
+quit
+yes
+-- case
+machine: time 600000007
+step: adventure
+stdin: in
+
+== magic
+# src: plugh, xyzzy, plover, fee fie foe foo
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+xyzzy
+on
+xyzzy
+plugh
+on
+plover
+plugh
+fee
+fie
+foe
+foo
+fee
+foo
+fum
+quit
+yes
+-- case
+machine: time 600000008
+step: adventure
+stdin: in
+
+== treasure
+# src: the nugget and the silver to the building: points
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+out
+down
+down
+down
+unlock grate
+down
+west
+get cage
+west
+on
+west
+get bird
+east
+get rod
+west
+west
+down
+drop food
+south
+get nugget
+out
+down
+free bird
+drop cage
+drop rod
+north
+get silver
+north
+plugh
+drop silver
+drop nugget
+score
+no
+plugh
+south
+quit
+yes
+-- case
+machine: time 600000009
+step: adventure
+stdin: in
+
+== dwarfs
+# src: a long way through the cave: the dwarfs and the axe, the pirate
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+out
+down
+down
+down
+unlock grate
+down
+west
+west
+on
+west
+west
+west
+down
+down
+north
+south
+west
+east
+south
+north
+west
+get axe
+throw axe
+get axe
+kill dwarf
+yes
+west
+west
+south
+north
+down
+up
+east
+west
+north
+down
+throw axe
+east
+get axe
+west
+south
+west
+north
+down
+up
+east
+quit
+yes
+yes
+yes
+-- case
+machine: time 600000010
+step: adventure
+stdin: in
+
+== hints
+# src: at the grate until a hint is offered
+-- in
+no
+down
+down
+down
+look
+look
+look
+look
+look
+look
+yes
+yes
+look
+look
+no
+quit
+yes
+yes
+yes
+-- case
+machine: time 600000011
+step: adventure
+stdin: in
+
+== suspend
+# src: suspend: not an existing file (savegame.c); then a new one, the messages behind it
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+suspend
+no
+suspend
+yes
+there
+out
+suspend
+yes
+sv
+-- there
+old
+-- case
+machine: time 600000100
+step: adventure
+stdin: in
+host: rm -f sv
+
+== other
+# src: the saved game executes lib/adventure itself, without the set-user-id of adventure: mode 704, not for user 5 (exit status: that of write)
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+suspend
+yes
+sv
+-- case
+machine: time 600000200
+step: adventure
+stdin: in
+step: sh -c ./sv
+host: rm -f sv
+
+== early
+# src: wizard.c start(): resumed at once by root: "a mere 0 minutes ago", refused
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+suspend
+yes
+sv
+-- case
+machine: user 0 0
+machine: time 600000200
+step: adventure
+stdin: in
+step: sh -c ./sv
+host: rm -f sv
+
+== wizard
+# src: 30 minutes later: only a wizard may go on (the word dwarf); date takes the time zone of the host: here one hour east
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+suspend
+yes
+sv
+-- again
+yes
+dwarf
+inven
+quit
+yes
+-- case
+machine: user 0 0
+env: TZ=GMT0
+machine: time 600000200
+step: adventure
+stdin: in
+step: date 0105121889
+step: sh -c ./sv
+stdin: again
+host: rm -f sv
+
+== resume
+# src: resumed after two days (date): the game goes on where it was
+-- in
+no
+in
+get lamp
+get keys
+get food
+get bottle
+suspend
+yes
+sv
+-- again
+inven
+out
+quit
+yes
+-- case
+machine: user 0 0
+env: TZ=GMT0
+machine: time 600000200
+step: adventure
+stdin: in
+step: date 0107024389
+step: sh -c ./sv
+stdin: again
+host: rm -f sv
+
+== interrupt
+# src: DEL while the game waits: with the next <CR> the game takes it as quit (trapdel, delhit)
+-- case
+machine: time 600000300
+step: adventure
+operator: at 'instructions' type 'n\n'
+signal: INT at 'down a gully.'
+operator: type '\n'
+operator: at 'quit now' type 'y\n'

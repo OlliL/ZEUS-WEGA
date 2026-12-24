@@ -20,6 +20,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### New Features
 
 - **300**, **300s**, **450** (new): filters that prepare output of nroff for the printing terminals DASI 300, 300s and 450.
+- **adventure** (new): the treasure hunt in the Colossal Cave, in /usr/games, played with commands of one or two words (`help`, `info`); `suspend` keeps a game in a file.
 - **arithmetic**, **backgammon**, **craps**, **fortune**, **hangman**, **quiz**, **wump** (new): games in /usr/games. arithmetic asks sums, backgammon and craps are played against
   the computer, hangman lets a word of /usr/dict/words be guessed, wump is the hunt in the caves, quiz asks from the lists of /usr/games/quiz.k (capitals, presidents,
   Latin ...; without an argument it shows them), fortune prints a saying.
@@ -173,6 +174,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **whois**: the message about a wrong field name shows the name ([#562]).
 
 ##### Known Limitations
+- **adventure**: a game kept with `suspend` can be resumed only by root and the owner of /usr/games/lib/adventure, every other user gets "No adventure just now!"; it does not
+  end with ^D, leave it with `quit` or DEL ([#704]).
 - **arithmetic**, **wump**, **backgammon**: do not end with ^D: they run on for ever or end with a memory fault; leave them with DEL ([#685], [#686], [#688]).
 - **backgammon**: the dice fall the same way in every game ([#687]).
 - **vhm**: does not end when its input ends (it guesses on for ever); a letter in a number it asks for counts as a number; a word with an apostrophe cannot be won ([#703]).
@@ -421,3 +424,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#701]: https://github.com/OlliL/ZEUS-WEGA/issues/701
 [#702]: https://github.com/OlliL/ZEUS-WEGA/issues/702
 [#703]: https://github.com/OlliL/ZEUS-WEGA/issues/703
+[#704]: https://github.com/OlliL/ZEUS-WEGA/issues/704

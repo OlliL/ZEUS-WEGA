@@ -37,7 +37,8 @@ for all that is put aside together.
 
 1. [x] Scripts and data: makenewfs, mkmt, package, reservrc, taperrc, termcap.others, ddate, voldump, voldump.run, tabset (4), term/tab300-12.
 2. [x] The programs: taper and reserv (one file), mktape, model, wbz, prom, slink, isrio, SYS, vtzset (with usr/lib/vtz).
-3. [ ] vhm done (byte-identical, written from the binary; libcurses-v1 got the five members it needs); open: adventure (with games/lib: adventure, advheader, advsaver).
+3. [x] vhm (byte-identical, written from the binary; libcurses-v1 got the five members it needs); adventure (`src/common/cmd/games/adv`, from 4.1cBSD; libc-v25 got 24 modules,
+   owner: yes): /usr/games/adventure and lib/advsaver byte-identical, lib/adventure and lib/advheader put aside.
 4. [ ] What is put aside (table below), with the witnesses of 2 and 3.
 5. [ ] The one full run for 230 and 240.
 
@@ -50,6 +51,8 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
 |---|---|---|
 | `usr/games/arithmetic` | 3 places in main and skrand; between ccv0 and ccv0p | `compare/arithmetic/findings.json` |
 | `usr/games/backgammon` | 3 functions (moverecord, prtmov, eval): constant offsets taken together, ccv0 does not | `compare/backgammon/findings.json` |
+| `usr/games/lib/adventure` | 4 functions (linkdata, score, checkhints, liq2), the order of 4 variables of the bss; between ccv0p and ccv0z, like arithmetic | `compare/adventure/SWITCH_CANDIDATES.md` |
+| `usr/games/lib/advheader` | 5 bytes: the header of another build (data 2 bytes longer than in lib/adventure) | `compare/adventure/SWITCH_CANDIDATES.md` |
 | `usr/games/hangman` | 2 functions (startnew, pscore): a float kept in its register, ccv0p does not; the incomplete OLD_D22 of ccv0p | `compare/hangman/findings.json` |
 
 ## Decisions

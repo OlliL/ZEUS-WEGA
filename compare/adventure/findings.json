@@ -1,0 +1,777 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0z without -O (lib/adventure); ccv0 -O (adventure, okplay.c); ccv0 without -O (lib/advsaver)",
+ "binary": "/usr/games/lib/adventure (ZEUS 3.21); /usr/games/adventure and lib/advsaver are byte-identical",
+ "functions": {
+  "score": {
+   "file": "src/common/cmd/games/adv/done.c",
+   "orig": "0x0000",
+   "size_orig": 392,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "K2 of SWITCH_CANDIDATES.md: hints[i][2], the constant index folded into the address",
+   "symptoms": []
+  },
+  "done": {
+   "file": "src/common/cmd/games/adv/done.c",
+   "orig": "0x0188",
+   "size_orig": 254,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "die": {
+   "file": "src/common/cmd/games/adv/done.c",
+   "orig": "0x0286",
+   "size_orig": 258,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "init": {
+   "file": "src/common/cmd/games/adv/init.c",
+   "orig": "0x0388",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "linkdata": {
+   "file": "src/common/cmd/games/adv/init.c",
+   "orig": "0x044e",
+   "size_orig": 1296,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "K1 of SWITCH_CANDIDATES.md: ltext[i].seekadr!=0 takes rr2 in the original, rr0 in ours (3 places)",
+   "symptoms": []
+  },
+  "trapdel": {
+   "file": "src/common/cmd/games/adv/init.c",
+   "orig": "0x095e",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "startup": {
+   "file": "src/common/cmd/games/adv/init.c",
+   "orig": "0x0972",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getin": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x09ca",
+   "size_orig": 322,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "tests a leading blank by the characters (*s==wd1buf[0]), 4.1cBSD by the pointers; the effect is the same",
+   "symptoms": []
+  },
+  "confirm": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x0b0c",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "yes": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x0b92",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "yesm": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x0c5a",
+   "size_orig": 200,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "next": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x0d22",
+   "size_orig": 188,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rdata": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x0dde",
+   "size_orig": 504,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rnum": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x0fd6",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rdesc": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x1030",
+   "size_orig": 598,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rtrav": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x1286",
+   "size_orig": 298,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "twrite": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x13b0",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rvoc": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x1452",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rlocs": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x14c6",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rdflt": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x150e",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rliq": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x1532",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rhints": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x1576",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rspeak": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x15c8",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "mspeak": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x15ea",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "doseek": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x160c",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "speak": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x1654",
+   "size_orig": 390,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "pspeak": {
+   "file": "src/common/cmd/games/adv/io.c",
+   "orig": "0x17da",
+   "size_orig": 484,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "src/common/cmd/games/adv/main.c",
+   "orig": "0x19be",
+   "size_orig": 5738,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "save": {
+   "file": "src/common/cmd/games/adv/save.c",
+   "orig": "0x3028",
+   "size_orig": 440,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the code size is an int: above 32 KiB of code the loop does not copy it",
+   "symptoms": []
+  },
+  "getcmd": {
+   "file": "src/common/cmd/games/adv/save.c",
+   "orig": "0x31e0",
+   "size_orig": 434,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "toting": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3392",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "here": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x33b2",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "at": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x33e2",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "liq2": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3414",
+   "size_orig": 50,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "K3 of SWITCH_CANDIDATES.md: the registers of the products",
+   "symptoms": []
+  },
+  "liq": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3446",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "liqloc": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3486",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "bitset": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x34ec",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "forced": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3514",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "dark": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3534",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "pct": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x357e",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "fdwarf": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x35a2",
+   "size_orig": 1494,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "march": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3b78",
+   "size_orig": 598,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "mback": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3dce",
+   "size_orig": 250,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "specials": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3ec8",
+   "size_orig": 132,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "trbridge": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x3f4c",
+   "size_orig": 324,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "badmove": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x4090",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "bug": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x4146",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "checkhints": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x4166",
+   "size_orig": 462,
+   "status": "open",
+   "kind": "proven",
+   "callers": [],
+   "note": "K2 of SWITCH_CANDIDATES.md (4 places)",
+   "symptoms": []
+  },
+  "trsay": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x4334",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "trtake": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x43a4",
+   "size_orig": 556,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "dropper": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x45d0",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "trdrop": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x465e",
+   "size_orig": 584,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "tropen": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x48a6",
+   "size_orig": 750,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "trkill": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x4b94",
+   "size_orig": 952,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "trtoss": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x4f4c",
+   "size_orig": 572,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "trfeed": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x5188",
+   "size_orig": 382,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "trfill": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x5306",
+   "size_orig": 334,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "closing": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x5454",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "caveclose": {
+   "file": "src/common/cmd/games/adv/subr.c",
+   "orig": "0x554c",
+   "size_orig": 428,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "dstroy": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x56f8",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "juggle": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x570c",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "move": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x574c",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "put": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x579e",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "carry": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x57be",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "drop": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x5858",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "vocab": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x58ba",
+   "size_orig": 518,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "copystr": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x5ac0",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "weq": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x5af0",
+   "size_orig": 82,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "length": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x5b42",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "prht": {
+   "file": "src/common/cmd/games/adv/vocab.c",
+   "orig": "0x5b74",
+   "size_orig": 356,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "datime": {
+   "file": "src/common/cmd/games/adv/wizard.c",
+   "orig": "0x5cd8",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "poof": {
+   "file": "src/common/cmd/games/adv/wizard.c",
+   "orig": "0x5d34",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "start": {
+   "file": "src/common/cmd/games/adv/wizard.c",
+   "orig": "0x5d46",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "wizard": {
+   "file": "src/common/cmd/games/adv/wizard.c",
+   "orig": "0x5de2",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "ciao": {
+   "file": "src/common/cmd/games/adv/wizard.c",
+   "orig": "0x5e48",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "ran": {
+   "file": "src/common/cmd/games/adv/wizard.c",
+   "orig": "0x5f2a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "savegame": {
+   "file": "src/common/cmd/games/adv/savegame.c",
+   "orig": "0x5f64",
+   "size_orig": 412,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

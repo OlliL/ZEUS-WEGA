@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 56 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 299 |
+| zeus | 3.21 | 300 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -35,6 +35,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | adb | `bin/adb` | common | `src/common/cmd/adb` | wega | 3.1 |
 | adduser | `etc/adduser` | common | `src/common/cmd/adduser.sh` | zeus | 3.21 |
 | admin | `usr/bin/admin` | common | `src/common/cmd/sccs` | zeus | 3.21 |
+| adventure | `usr/games/adventure` | common | `src/common/cmd/games` | zeus | 3.21 |
 | apropos | `usr/bin/apropos` | common | `src/common/cmd/apropos` | zeus | 3.21 |
 | ar | `bin/ar` | common | `src/common/cmd/ar` | zeus | 3.21 |
 | arithmetic | `usr/games/arithmetic` | common | `src/common/cmd/games` | zeus | 3.21 |

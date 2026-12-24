@@ -2674,7 +2674,7 @@ Language Zilog) is a family: PLZ/ASM (the assembler `as`) and PLZ/SYS (`plzsys`,
 - **The C parts and the libc of the Zilog programs** (2026-12-13): the moves `ld r7,r7` come from the compiler of
   Zilog, rebuilt as ccv0z (v0 and OLD_D2Z, old/OLDCC.md). plz and uimage (1981) link libc-v19.a (length `i<=256`),
   /bin/as (05/82) libc-v20.a (length `i<=512`, execve). All three are byte-identical.
-- The libc of the games of ZEUS 3.21 (/usr/games, 2026-12-24): wump and arithmetic (08/81) libc-v25.a (the start-up is a member), fortune (02/82) and quiz
+- The libc of the games of ZEUS 3.21 (/usr/games, 2026-12-24): wump and arithmetic (08/81) and adventure (no date) libc-v25.a (the start-up is a member), fortune (02/82) and quiz
   (05/82) libc-v24.a (no __callex, brk behind read), craps, backgammon, hangman (07/82) libc-v1.a. vhm (07/82) fits libc-v1.a too.
 - **u8as of the cross package** (tmp/wega_cross: w30crs13, /z/bin/u8as and /z/u8asm/u8as2, u8as2d, u8asz2, u8asz2d):
   the U881 assembler, built from the sources of /bin/as (the same scheme: resident part, overlay of pass 1, pass 2 as

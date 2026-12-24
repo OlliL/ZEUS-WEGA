@@ -17,7 +17,7 @@ CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
 
-objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o 0_6.o
+objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o 0_6.o 0_7.o
 
 0_1.o: 0_5.c
 	-@mkdir 0_1.d 2>/dev/null
@@ -40,3 +40,7 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_5.o 0_6.o
 	cd 0_6.d ; $(CCV1J) -O -I../../../../head/oldv7 -c -I../$(SRCTOP)/wega/head -I../$(SRCTOP)/common/head ../0_3.c ; mv 0_3.o ../0_6.o
 
 .PHONY: objs
+
+# 0_3.c before the modes "rw" and "wr" (adventure, 08/81)
+0_7.o: 0_7.c
+	$(CCV0P) -O -c $(INC) 0_7.c

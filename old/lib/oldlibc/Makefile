@@ -204,6 +204,9 @@
 #   libc-v25.a the libc of the games wump and arithmetic of ZEUS (08/81): the start-up is a member (crt0 0_1), fltioc 0_6, doprnt 0_11 and
 #              ecvt 0_3 (cut from wump), malloc 0_8 and getchar 0_1 of V7, ctype_ 0_1 (129 bytes); atof 0_1 and pow10 0_2:
 #              the EPU operations as the assembler of 1981 wrote them.
+#              Extended for adventure of ZEUS (no date; the same modules; owner 2026-12-24) by 24 modules: getpw rew fopen ffltioc endopen findiop
+#              perror atoi ctime errlst strlen fakcu creat dup execl execv fork ftime getuid lseek open setuid stat wait;
+#              new is endopen 0_7 (0_3 before the modes "rw" and "wr"). wump and arithmetic measured unchanged.
 #   make        (needs ../../../old/lib/libc made, and ccv1, ccv0, ccv0p)
 #   make clean
 
@@ -530,10 +533,11 @@ LIBv24 = fgets/0_2.o fseek/0_2.o fputs/0_1.o rew/0_1.o fopen/0_1.o printf/0_3.o 
 ../libc-v24.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv24) || exit 1
 
-LIBv25 = getchar/0_1.o fltioc/0_6.o printf/0_3.o doprnt/0_11.o ungetc/0_1.o atof/0_1.o ecvt/0_3.o pow10/0_2.o filbuf/0_3.o flsbuf/0_2.o \
-	 +/data.o crt0/0_1.o +/cuexit.o sleep/0_1.o cnvt/0_2.o +/decimal.o length/0_5.o malloc/0_8.o isatty/0_1.o qsort/0_4.o rand/0_1.o \
-	 +/setret.o stty/0_1.o ctype_/0_1.o strcpy/0_2.o \
-	 +/alarm.o +/close.o +/ioctl.o +/pause.o +/read.o +/brk.o +/signal.o +/time.o +/write.o +/cerror.o
+LIBv25 = getchar/0_1.o getpw/0_1.o rew/0_1.o fltioc/0_6.o fopen/0_1.o printf/0_3.o doprnt/0_11.o +/ffltioc.o ungetc/0_1.o atof/0_1.o ecvt/0_3.o \
+	 pow10/0_2.o filbuf/0_3.o flsbuf/0_2.o endopen/0_7.o findiop/0_2.o +/data.o crt0/0_1.o +/cuexit.o perror/0_3.o sleep/0_1.o atoi/0_1.o \
+	 cnvt/0_2.o +/decimal.o length/0_5.o ctime/0_5.o malloc/0_8.o errlst/0_2.o isatty/0_1.o qsort/0_4.o rand/0_1.o +/setret.o stty/0_1.o \
+	 ctype_/0_1.o strcpy/0_2.o strlen/0_2.o +/fakcu.o +/alarm.o +/close.o +/creat.o +/dup.o +/execl.o +/execv.o +/fork.o +/ftime.o \
+	 +/getuid.o +/ioctl.o +/lseek.o open/0_1.o +/pause.o +/read.o +/brk.o +/setuid.o +/signal.o +/stat.o +/time.o +/wait.o +/write.o +/cerror.o
 ../libc-v25.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv25) || exit 1
 
