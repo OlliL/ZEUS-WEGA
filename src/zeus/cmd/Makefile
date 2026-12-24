@@ -34,7 +34,7 @@ all: $(PROGS)
 
 SHIPFLAGS = -O -DSHIPPED
 # as in ../../common/cmd/Makefile
-SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 LIBC=/lib/libc.a LIBC1=/lib/libc.a CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCV0=cc CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVL=scc SCCVZ=scc SCCVW=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
+SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 PLZ= LIBC=/lib/libc.a LIBC1=/lib/libc.a CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCV0=cc CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVL=scc SCCVZ=scc SCCVW=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
 
 shipped:
 	$(MAKE) $(MAKEARGS) $(PROGS) $(SHIPCC)
