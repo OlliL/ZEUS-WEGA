@@ -189,7 +189,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 1. The change measured alone: the witness identical, and every other user of the version unchanged. 2 or 3 switch changes per checkall, each measured alone first.
 2. `checkall.sh -b` on it (CHECK-1); as a variant: `R=$(git stash create); make -C host checkall ... NAME=x PATCH=$R`.
 3. The tables: `host/recon/oldcc.sh matrix log`, `matrix VERSION` (every version whose pass builds the switch is in), `matrix check`, and do what it says. The same when a program or module of a version is new.
-   The `crt0.o` of cparse, codgen and popt must be there (`make crt0.o` in each; `make clean` removes them), or the pass is silently missing.
+   The `crt0.o` of cparse and codgen must be there (`make crt0.o` in each; `make clean` removes them), or the pass is silently missing; popt has none of its own.
 4. `old/OLDCC.md`, section 3, describes the switch; `old/OLDCC_LOG.md` gets the attempts.
 5. The vc scodgen: its text stays below 64 KiB (**[script]**; measure after each change); `MATRIX_VER=vc oldcc.sh matrix OLD_X`.
 

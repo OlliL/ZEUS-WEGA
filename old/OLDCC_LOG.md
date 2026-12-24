@@ -3748,3 +3748,5 @@ file is in the history before it.
   The source is the same in System III, Plexus and System V.
 - With OLD_D72 in a codgen of vm: identical. Every call of ccvm -c of a whole build (443) made with and without it: only acctdusg.o differs.
 - regex.o of acctcom, taken for a mixed compiler (frames of v1, strings of vm), is ccvm with two unused words, as in libPW.
+- The switch matrix measured again for all 20 versions (2026-12-24, the build of 2e9d51a7): OLD_D72 in ccvm has one witness, inblks of acctdusg (4 lines). Many counts fell, as the programs of ZEUS 3.21
+  are built by newer compilers than those of WEGA 3.1; the old witnesses are in the tag `v3.1-wega`.

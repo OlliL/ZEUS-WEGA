@@ -1,7 +1,76 @@
 {
- "commit": "7983e471",
+ "commit": "9729e0b7",
  "defined_not_used": [],
  "modules": {
+  "src/common/cmd/backend/chrtab.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/backend/lp.o": {
+   "OLD_D12B": {
+    "(data)": 214,
+    "_backsp": 9,
+    "_banner": 20,
+    "_bsopt": 16,
+    "_main": 7,
+    "_pr1": 3,
+    "_pr2": 6,
+    "_quit": 4,
+    "_restart": 8,
+    "_sitefile": 8
+   }
+  },
+  "src/common/cmd/backend/lp_ban.o": {
+   "OLD_D12B": {
+    "(data)": 311,
+    "_backsp": 9,
+    "_banner": 78,
+    "_bsopt": 16,
+    "_main": 7,
+    "_pr1": 3,
+    "_pr2": 6,
+    "_quit": 4,
+    "_restart": 8,
+    "_sitefile": 8
+   }
+  },
+  "src/common/cmd/backend/lp_nf.o": {
+   "OLD_D12B": {
+    "(data)": 208,
+    "_backsp": 9,
+    "_banner": 20,
+    "_bsopt": 12,
+    "_main": 7,
+    "_quit": 4,
+    "_restart": 8,
+    "_sitefile": 8
+   }
+  },
+  "src/common/cmd/backend/text.o": {
+   "OLD_D12B": {
+    "(data)": 319,
+    "_backsp": 9,
+    "_banner": 64,
+    "_bsopt": 16,
+    "_main": 7,
+    "_pr1": 3,
+    "_pr2": 6,
+    "_quit": 4,
+    "_restart": 8,
+    "_sitefile": 8
+   }
+  },
+  "src/common/cmd/backend/text_nf.o": {
+   "OLD_D12B": {
+    "(data)": 313,
+    "_backsp": 9,
+    "_banner": 64,
+    "_bsopt": 12,
+    "_main": 7,
+    "_quit": 4,
+    "_restart": 8,
+    "_sitefile": 8
+   }
+  },
   "src/common/cmd/cc/codgen/build/nonseg/allo3.o": {
    "OLD_D12B": {}
   },
@@ -146,11 +215,38 @@
   "src/common/cmd/cc/popt/build/seg/z23.o": {
    "OLD_D12B": {}
   },
-  "src/common/cmd/remote/local": {
+  "src/common/cmd/cu.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/ed/ed.o": {
    "OLD_D12B": {
-    "(data)": 515,
-    "_argcat": 5
+    "(data)": 395,
+    "_unixcom": 3
    }
+  },
+  "src/common/cmd/fsck.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/login.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/newgrp.o": {
+   "OLD_D12B": {
+    "(data)": 12,
+    "_done": 1
+   }
+  },
+  "src/common/cmd/su.o": {
+   "OLD_D12B": {}
+  },
+  "src/common/cmd/ttytype.o": {
+   "OLD_D12B": {
+    "(data)": 28,
+    "_typeof": 4
+   }
+  },
+  "src/common/cmd/xargs.o": {
+   "OLD_D12B": {}
   },
   "src/common/lib/libc/build/nonseg/crypt.o": {
    "OLD_D12B": {
@@ -173,7 +269,7 @@
     "old/cc/oldcc.h:55"
    ],
    "same_binary": false,
-   "sources": "80ff4833ed1c9de6b5375920f92c87ed36711fdb"
+   "sources": "54f7a87dc4207c3ab1ba72dd1f9ae5dd23303609"
   }
  },
  "version": "ccvz"
