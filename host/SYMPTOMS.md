@@ -105,7 +105,8 @@ Remedy:
   2a. v1 (OLD_D87): one word more above the autos, the code equal: an && without a call on the left of a || in a
      condition with a call reserves a temporary it does not use (awk cgotofn); no source form.
   3. vm (ccvm, crt0 11/16/83 or 11/18/83): the count of symbol entries in front of the function, not a spare
-     (`OLDCC.md`, vm; `OLDCC_REGSLOTS.md`). A word in the wrong function (one gains it, another loses it): K extra
+     (`OLDCC.md`, vm; `OLDCC_REGSLOTS.md`). When no number of declarations fits: rename one local
+     of a function in front (kernel iget, sig, slp of ZEUS). A word in the wrong function (one gains it, another loses it): K extra
      `extern int` lines at the top (0 .. 40, real builds) give the count; then a declaration of a name the file does not
      use otherwise (a name used later makes its entry anyway and does not count), e.g. expr `char *ltoa();` of System III.
      Headers the file does not use count too (flow: `<sys/types.h>`, `<sys/stat.h>`; a declaration of calloc, mktemp,
