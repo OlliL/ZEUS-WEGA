@@ -952,6 +952,10 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   of the definitions: with this order the names need not be known (crash, 2026-12-24).
   The commons lie 14 bytes too low: a buffer of setret as `int x[3]` (the jmp_buf of System III) against `ret_buf` (10 words; nroff
   n1.c of ZEUS 3.21, 2026-12-24).
+  A data file that a program writes from its own memory (nroff, troff `-k`: cmp.n.d.m, cmp.t.d.m) holds addresses of its functions and the date: made by our
+  byte-identical program with the clock of the original (`Z8K_MACHINE`, `time`; the year, month and day stand in the file) it is identical; when addresses
+  still differ, the original file is of another build of the program. A shipped build must write its own file: with that of the original it ends with a
+  memory fault or never (mm, 2026-12-24).
 Examples (23, generated): adb printtrace, atrun main, chkin header, clist main, crash prcallout, crash init, dcheck
   main, file type, gopt readmems, lp main, lp_ban main, lp_nf main, more initterm, newgrp done, pcat getdict, ranlib
   main, script main, split main, sum main, talk main, text main, text_nf main, unpack getdict

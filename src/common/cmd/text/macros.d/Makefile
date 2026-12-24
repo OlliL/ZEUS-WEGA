@@ -2,8 +2,8 @@
 # tmac.ptx are those of System V too, tmac.an has the name of the system (../../../etc/sys.sh); tmac.e, tmac.s and the tmac.s* files have no
 # System III source.
 # /usr/lib/macros (mmn, mmt, vmca, osdd, ptx, ucmp.n.m, ucmp.t.m): made from NAME.src by macrunch and ntar.c, all of System V, with the calls
-# of its macros.mk (-n m mmn, -t m mmt, NAME). Not made yet: cmp.[nt].[dt].m, what nroff and troff -k write for their option -cm: they
-# belong to the nroff of ZEUS 3.21 (macrunch says how).
+# of its macros.mk (-n m mmn, -t m mmt, NAME). cmp.[nt].[dt].m, what nroff and troff -k write for their option -cm, are made by
+# ../../../../zeus/cmd/roff: they belong to the nroff and troff of ZEUS 3.21.
 #
 #   make                       make the packages
 #   make install PREFIX=dir    copy the files to dir/usr/lib/tmac (mode 644) and dir/usr/lib/macros

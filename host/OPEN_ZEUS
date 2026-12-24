@@ -183,10 +183,6 @@ usr/lib/learn/morefiles/.contents
 usr/lib/learn/play/.contents
 usr/lib/lex/.contents
 usr/lib/macros/.contents
-usr/lib/macros/cmp.n.d.m
-usr/lib/macros/cmp.n.t.m
-usr/lib/macros/cmp.t.d.m
-usr/lib/macros/cmp.t.t.m
 usr/lib/me/acm.me
 usr/lib/me/chars.me
 usr/lib/me/deltext.me

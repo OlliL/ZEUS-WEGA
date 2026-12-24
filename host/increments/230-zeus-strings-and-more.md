@@ -125,3 +125,5 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
   `sld -i -z`); all by the libc of the system. ff is that of System V Release 2 with its tables in pieces of a segment (mkseg). Issues #642 to #657.
 - next, when checkall is green (order 2026-12-24): tar, killall, dump, restor, dumpdir, volcopy, ff, frec, crash, nroff and troff (all done). What does not become identical is put aside with its
   measurements (no new compiler; a new switch only in vz); acctcom stays put aside.
+- 2026-12-24: checkall with the corpora over nroff and troff: only mm failed, the shipped nroff read the compacted macros of the original (`-cm`), which hold
+  addresses of its program. Now src/zeus/cmd/roff makes cmp.[nt].[dt].m itself; identical but cmp.t.d.m, which is of another troff in ZEUS too (issue #682).

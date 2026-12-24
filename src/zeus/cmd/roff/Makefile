@@ -36,7 +36,13 @@ TOBJS = tobj/n1.o tobj/n2.o tobj/n3.o tobj/n4.o tobj/n5.o tobj/t6.o tobj/n7.o to
 HDRS = tdef.hd strs.hd tw.hd uns.hd
 FONTS = fonts/ftR.c fonts/ftI.c fonts/ftB.c fonts/ftS.c
 
-all: nroff troff
+# the macros mm in the compacted form (-cm): what nroff and troff -k write from mmn and mmt (macrunch); they hold addresses of the program, so each
+# build makes its own. the file machine: the time for the emulator, the registers of the date are in the file (ZEUS: 08/13/84)
+MACROS = ../../../common/cmd/text/macros.d
+CMP = cmp.n.d.m cmp.n.t.m cmp.t.d.m cmp.t.t.m
+SHIP =
+
+all: nroff troff cmp.n.d.m cmp.t.d.m
 
 nroff: crt0-nroff.o $(NOBJS) $(LIBC_SYS)
 	$(LD) -i -e start -o $@ crt0-nroff.o $(NOBJS) $(LIBC_SYS)
@@ -183,14 +189,34 @@ rqtab.dt: bldtab $(ROFF)/def.rq.names
 bldtab: $(ROFF)/bldtab.c $(ROFF)/tdef.hd
 	$(CC) $(CFLAGS) $(VDEF) -o bldtab $(INC) $(ROFF)/bldtab.c
 
+ntar: $(MACROS)/ntar.c
+	$(CC) $(CFLAGS) -o ntar $(INC) $(MACROS)/ntar.c
+
+cmp.n.d.m: nroff ntar $(MACROS)/mmn.src $(MACROS)/macrunch
+	rm -rf mac.n ; mkdir mac.n ; echo "time 461264400" > mac.n/machine
+	cp $(MACROS)/mmn.src $(MACROS)/macrunch nroff ntar mac.n
+	cd mac.n ; Z8K_MACHINE=. ROFF="$(RUN) ./" RUN="$(RUN)" sh ./macrunch -n m mmn
+	cp mac.n/cmp.n.t.m cmp.n.t.m ; cp mac.n/cmp.n.d.m $@
+	rm -rf mac.n
+
+# the data file of ZEUS 3.21 is that of another troff (issue #682): kept as it is, the shipped build makes its own
+cmp.t.d.m: troff ntar $(MACROS)/mmt.src $(MACROS)/macrunch
+	rm -rf mac.t ; mkdir mac.t ; echo "time 461264400" > mac.t/machine
+	cp $(MACROS)/mmt.src $(MACROS)/macrunch troff ntar mac.t
+	cd mac.t ; Z8K_MACHINE=. ROFF="$(RUN) ./" RUN="$(RUN)" sh ./macrunch -t m mmt
+	cp mac.t/cmp.t.t.m cmp.t.t.m
+	if [ -n "$(SHIP)" ]; then cp mac.t/cmp.t.d.m $@ ; else cp orig/cmp.t.d.m $@ ; fi
+	rm -rf mac.t
+
 install: all
-	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
+	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/macros
+	for f in $(CMP) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 644 $(PREFIX)/usr/lib/macros/$$f ; done
 	cp nroff $(PREFIX)/usr/bin/nroff ; $(STRIP) $(PREFIX)/usr/bin/nroff ; chmod 755 $(PREFIX)/usr/bin/nroff
 	cp troff $(PREFIX)/usr/bin/troff ; $(STRIP) $(PREFIX)/usr/bin/troff ; chmod 755 $(PREFIX)/usr/bin/troff
 
 clean:
-	rm -rf nobj tobj
-	rm -f nroff troff bldtab nrtab.dt rqtab.dt crt0-nroff.o crt0-nroff.s crt0-troff.o crt0-troff.s
+	rm -rf nobj tobj mac.n mac.t
+	rm -f $(CMP) ntar nroff troff bldtab nrtab.dt rqtab.dt crt0-nroff.o crt0-nroff.s crt0-troff.o crt0-troff.s
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a:

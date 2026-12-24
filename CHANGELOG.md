@@ -138,6 +138,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **ld**: loading an archive member and dropping it again no longer damages the search for symbols with long names.
 - **lp_nf**, **text_nf**: spaces at the end of a line are printed, and overstrikes stay on their line.
 - **mkfs**: the count of free blocks no longer includes the block of the root directory ([#244]).
+- **mm**, **mmt** and the macros `-me` and `-ms`: the current date has the year 19126 instead of 2026 (`-mv`: 126); in mm `.ND` sets the date by hand ([#683]).
 - **more**, **page**: run without a terminal behind the standard error (WEGA 3.1: "Can't reopen stderr for reading").
 - **nq**, **lpr**: each request gets a temporary file with a name of its own.
 - **popt**, **spopt**: a shift by 8 in front of a jump is left as it is; a register that only a call through it uses counts as used; a name of more than 19 characters no longer
@@ -241,6 +242,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### Changed Behaviour
 
 - **dumpdir**: only says that `/etc/restor -l` has taken its place.
+- **troff**, **mmt**: `troff -cm` never ends, and `mmt` calls it so; use `mmt -y` or `troff -mm` ([#682]).
 
 ##### Known Limitations
 
@@ -359,3 +361,5 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
 [#680]: https://github.com/OlliL/ZEUS-WEGA/issues/680
 [#681]: https://github.com/OlliL/ZEUS-WEGA/issues/681
+[#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
+[#683]: https://github.com/OlliL/ZEUS-WEGA/issues/683
