@@ -53,11 +53,12 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | active |
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | active (learn and the games are in) |
-| 250 | [ZEUS 3.21: the kernel, one source for both systems](250-zeus-kernel.md) | open |
+| 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | open |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 250; entries are added all the time) |
 | 260 | [ZEUS 3.21: the manual pages](260-zeus-man.md) | open |
 | 270 | [ZEUS 3.21: the frame and the release v3.21](270-zeus-release.md) | open (last of 3.21) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 270) |
+| 290 | [One source of `sys` for the kernels of ZEUS and WEGA](290-one-kernel.md) | open (at the very end, after 280) |
 
 ## For the next session (written 2026-12-24; take out what is done)
 
