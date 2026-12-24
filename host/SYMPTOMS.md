@@ -381,6 +381,8 @@ Remedy:
      statements behind the store has r3; 2026-12-22).
   2. The value must be known in its register first: `symtab = getmem(n); symtab0 = symtab;` (two statements), not the chain
      `symtab0 = symtab = getmem(n)` (mkhash).
+  2a. Small tables of constants side by side in the data too: `static unsigned char x[10][2]` with `#define wr1 x[0]` in place of ten
+     arrays (kernel of ZEUS, sio sioparam: 47 to 23 differing instructions; part of them in one array is worse; 2026-12-24).
   3. The way to it: the register lists of getreg and rsreturn printed (a copy of the host codgen, which gives the output of the
      original), and the question which state gives the register of the original.
 Examples (4, generated): codgen mkhash, codgen acon, scodgen mkhash, scodgen acon
