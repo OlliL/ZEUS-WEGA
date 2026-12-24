@@ -362,6 +362,9 @@ Remedy, in this order:
      gives r2 for the `!d` behind it, `next = ...; if (next == &tab)` r4.
   16. A label between two statements starts the scratch registers again: `if (x) x = 0; else {...}` (no label in front of the
      store: the next register goes on) against `if (x == 0) {...} x = 0;` (a label: from r2 again) (smdint).
+  17. sccvl, mtstart: the statement behind `n = min(...)` starts at r3 in the original, at r2 in ours: there was no n, the call stood in
+     the argument (`out(addr, min(...))`), its value goes to a temporary of the frame, not to a variable.
+  18. sccvl, mdstart: a whole block one register pair higher: `if (x == y) continue;` in front of it was `if (x != y) { ... }` round it.
 Examples (64, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getreg, adb findsym, awk relop, awk assign,
   awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas genlop, cas genwop, cas genbop,
   chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen mycanon, codgen szty,

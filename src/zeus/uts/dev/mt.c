@@ -187,6 +187,7 @@ dev_t dev;
 {
 	register struct mt_info *ip;
 	register unsigned m;
+	register x;		/* not used */
 
 	m = minor(dev);
 	ip = &mt_info[DRV(m)][CTL(m)];
@@ -243,15 +244,19 @@ register mode;
 		break;
 	case ('c'<<8)|4:
 		mtcommand(dev, 0x17, 0);
+		u.u_r.r_val1 = 0;
 		break;
 	case ('c'<<8)|6:
 		mtcommand(dev, REWIND, 0);
+		u.u_r.r_val1 = 0;
 		break;
 	case ('c'<<8)|7:
 		mtcommand(dev, 0x80, arg);
+		u.u_r.r_val1 = 0;
 		break;
 	case ('c'<<8)|8:
 		mtcommand(dev, RESET, 0);
+		u.u_r.r_val1 = 0;
 		break;
 	case ('c'<<8)|10:
 		ip->m_size = arg;
@@ -369,7 +374,6 @@ struct buf *qp;
 	register unsigned m;
 	register err;
 	struct buf *bp;
-	int n;
 
 	if ((bp = qp->av_forw) == NULL)
 		return;
@@ -497,8 +501,7 @@ struct buf *qp;
 			case 0x14:
 			case WRITE|HIDENS:
 			case 0x54:
-				n = min(bp->b_resid, B_SIZE(bp));
-				out(mt_prt_addr[CTL(m)]+MTCNT, n);
+				out(mt_prt_addr[CTL(m)]+MTCNT, min(bp->b_resid, B_SIZE(bp)));
 				break;
 			default:
 				out(mt_prt_addr[CTL(m)]+MTCNT, bp->b_resid);
@@ -519,7 +522,8 @@ struct state *sp;
 	register struct buf *qp;
 	register struct buf *bp;
 	register struct mt_info *ip;
-	int ctl, unit, x, m, id, st;
+	int ctl, unit, x1, m, id, st;	/* x1, x2: not used */
+	int x2;
 
 	mt_flag--;
 	last_int_serv = MTINT;
@@ -544,7 +548,11 @@ struct state *sp;
 		goto done;
 	}
 	RELEASE(m);
-	if ((st & 0x400) == 0 || (id & 0x4100)) {
+	if ((st & 0x400) == 0) {
+		ip->m_err = E_FATAL;
+		goto done;
+	}
+	if (id & 0x4100) {
 		ip->m_err = E_FATAL;
 		goto done;
 	}
@@ -574,29 +582,27 @@ struct state *sp;
 			ip->m_err |= E_RETRY;
 			B_REP(bp) = 1;
 			bp->b_error = SBB;
-			goto more;
-		}
-		if (st & S_EOF) {
+		} else if (st & S_EOF) {
 			ip->m_blk--;
 			ip->m_flag |= ATEOF;
 			ip->m_err |= E_RETRY;
 			B_REP(bp) = 1;
 			bp->b_error = SBF;
-			goto more;
-		}
-		if (st & S_EOT) {
+		} else if (st & S_EOT) {
 			ip->m_flag |= ATEOT;
 			goto done;
-		}
-		if (B_SIZE(bp)) {
+		} else if (B_SIZE(bp)) {
 			bp->b_resid -= B_SIZE(bp) - ~in(mt_prt_addr[CTL(m)]+MTCNT);
 			if (bp->b_resid < B_SIZE(bp))
 				goto done;
 			bp->b_paddr += B_SIZE(bp);
-			goto more;
+		} else {
+			bp->b_resid = ~in(mt_prt_addr[CTL(m)]+MTCNT);
+			goto done;
 		}
-		bp->b_resid = ~in(mt_prt_addr[CTL(m)]+MTCNT);
-		goto done;
+more:
+		out(mt_prt_addr[ctl]+MTIACK, 0xffff);
+		goto start;
 	case WRITE:
 	case 0x14:
 	case WRITE|HIDENS:
@@ -811,9 +817,7 @@ struct state *sp;
 			bp->b_error = ENXIO;
 			bp->b_error = DENS(m) ? WEOF|HIDENS : WEOF;
 		}
-more:
-		out(mt_prt_addr[ctl]+MTIACK, 0xffff);
-		goto start;
+		goto more;
 	case REWIND:
 		goto done;
 	}
