@@ -371,8 +371,9 @@ Remedy, in this order:
   17. sccvl, mtstart: the statement behind `n = min(...)` starts at r3 in the original, at r2 in ours: there was no n, the call stood in
      the argument (`out(addr, min(...))`), its value goes to a temporary of the frame, not to a variable.
   18. sccvl, mdstart: a whole block one register pair higher: `if (x == y) continue;` in front of it was `if (x != y) { ... }` round it.
-  19. sccvl, sioparam: the pair of `1L<<d` one lower behind `if (a && (x & (1L<<d)))`: `if (a) { while (x & (1L<<d)) { ...; goto on; } }`, a loop
-     in place of the `if` starts the scratch registers again without a label of its own (a label costs a name and moves frames).
+  19. sccvl, sioparam of the ZEUS kernel (2026-12-25): the scratch registers of a few statements that index tables (`tab[wr4[k]]`) are others:
+     getreg takes a register again that still holds the same symbol, so the grouping of the tables counts (ten arrays or one table with ten rows),
+     and an index with an operator (`tab[wr4[k] | 0]`) holds no symbol: its register is free again. `+ 0`, casts and `* 1` change nothing.
 Examples (64, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getreg, adb findsym, awk relop, awk assign,
   awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas genlop, cas genwop, cas genbop,
   chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen mycanon, codgen szty,

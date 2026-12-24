@@ -740,7 +740,6 @@ usr/sys/conf/mch.o
 usr/sys/conf/ver.c+
 usr/sys/conf/z.c
 usr/sys/dev/.contents
-usr/sys/dev/LIB2
 usr/sys/fpe/.contents
 usr/sys/fpe/fpe.o
 usr/sys/h/.contents

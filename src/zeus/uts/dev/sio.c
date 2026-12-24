@@ -12,7 +12,6 @@ char siowstr[] = "@[$]sio.c		Rev : 4.18	06/16/84 12:42:33";
 #include <sys/s.out.h>
 #include <sys/signal.h>
 #include <sys/user.h>
-#include <sys/text.h>
 #include <sys/ioctl.h>
 #include <sys/tty.h>
 #include <sys/sysinfo.h>
@@ -90,28 +89,18 @@ static unsigned char scctab[24] = {
 	0, 0, SPR2, 0x20, SPR3, RX8BITS|RXEN, SPR4, X16CLK|ONESB, SPR5, DTRON|TX8BITS|TXEN|RTSON,
 	SPR11, 0x56, SPR12, 0, SPR13, 0, SPR14, 1, SPR1, 0, SPR9, SCCMIE|SCCVIS, RSTEXT, RSTEXT,
 };
-#define	wr1	scctl[0]
-#define	wr2	scctl[1]
-#define	wr3	scctl[2]
-#define	wr4	scctl[3]
-#define	wr5	scctl[4]
-#define	intl	scctl[5]
-#define	intm	scctl[6]
-#define	into	scctl[7]
-#define	rsta	scctl[8]
-#define	rstb	scctl[9]
-static unsigned char scctl[10][2] = {
-	{ 9, 19 },
-	{ 7, 3 },
-	{ 3, 5 },
-	{ 1, 7 },
-	{ 5, 9 },
-	{ INTS|PARSPL, INTS },
-	{ INTS|PARSPL|EXTIE, INTS|EXTIE },
-	{ PARSPL, 0 },
-	{ 0x18, RSTCHA },
-	{ 0x18, RSTCHB },
-};
+/* the places of the write registers 1 .. 5 in siotab and scctab, and their values, for a SIO [0] and the SCC [1].
+   odd form: the index is "wr1[sccflg] | 0" everywhere, only that gives the registers of the original (what was or-ed there is not known) */
+static unsigned char wr1[2] = { 9, 19 };
+static unsigned char wr2[2] = { 7, 3 };
+static unsigned char wr3[2] = { 3, 5 };
+static unsigned char wr4[2] = { 1, 7 };
+static unsigned char wr5[2] = { 5, 9 };
+static unsigned char intl[2] = { INTS|PARSPL, INTS };
+static unsigned char intm[2] = { INTS|PARSPL|EXTIE, INTS|EXTIE };
+static unsigned char into[2] = { PARSPL, 0 };
+static unsigned char rsta[2] = { 0x18, RSTCHA };
+static unsigned char rstb[2] = { 0x18, RSTCHB };
 static int sio_cnt[32] = { 0 };
 char *panicstr;
 long siohor;
@@ -669,59 +658,53 @@ register unsigned d;
 	else
 		bcopy(siotab, tab, 24);
 	if (tp->t_cflag & PARENB)
-		tab[wr4[sccflg]] |= PAREN;
+		tab[wr4[sccflg] | 0] |= PAREN;
 	else
-		tab[wr4[sccflg]] &= ~PAREN;
+		tab[wr4[sccflg] | 0] &= ~PAREN;
 	if (!(tp->t_cflag & PARODD))
-		tab[wr4[sccflg]] |= PEVEN;
+		tab[wr4[sccflg] | 0] |= PEVEN;
 	else
-		tab[wr4[sccflg]] &= ~PEVEN;
+		tab[wr4[sccflg] | 0] &= ~PEVEN;
 	if (tp->t_cflag & CSTOPB)
-		tab[wr4[sccflg]] = (tab[wr4[sccflg]] & ~TWOSB) | TWOSB;
+		tab[wr4[sccflg] | 0] = (tab[wr4[sccflg] | 0] & ~TWOSB) | TWOSB;
 	else
-		tab[wr4[sccflg]] = (tab[wr4[sccflg]] & ~TWOSB) | ONESB;
+		tab[wr4[sccflg] | 0] = (tab[wr4[sccflg] | 0] & ~TWOSB) | ONESB;
 	if (tp->t_cflag & CREAD)
-		tab[wr3[sccflg]] |= RXEN;
+		tab[wr3[sccflg] | 0] |= RXEN;
 	else
-		tab[wr3[sccflg]] &= ~RXEN;
+		tab[wr3[sccflg] | 0] &= ~RXEN;
 	if (tp->t_cflag & CSIZE) {
-		tab[wr3[sccflg]] &= ~RX8BITS;
-		tab[wr5[sccflg]] &= ~TX8BITS;
+		tab[wr3[sccflg] | 0] &= ~RX8BITS;
+		tab[wr5[sccflg] | 0] &= ~TX8BITS;
 	}
 	switch (tp->t_cflag & CSIZE) {
 	case CS5:
-		tab[wr3[sccflg]] |= RX5BITS;
-		tab[wr5[sccflg]] |= TX5BITS;
+		tab[wr3[sccflg] | 0] |= RX5BITS;
+		tab[wr5[sccflg] | 0] |= TX5BITS;
 		break;
 	case CS6:
-		tab[wr3[sccflg]] |= RX6BITS;
-		tab[wr5[sccflg]] |= TX6BITS;
+		tab[wr3[sccflg] | 0] |= RX6BITS;
+		tab[wr5[sccflg] | 0] |= TX6BITS;
 		break;
 	case CS7:
-		tab[wr3[sccflg]] |= RX7BITS;
-		tab[wr5[sccflg]] |= TX7BITS;
+		tab[wr3[sccflg] | 0] |= RX7BITS;
+		tab[wr5[sccflg] | 0] |= TX7BITS;
 		break;
 	case CS8:
-		tab[wr3[sccflg]] |= RX8BITS;
-		tab[wr5[sccflg]] |= TX8BITS;
+		tab[wr3[sccflg] | 0] |= RX8BITS;
+		tab[wr5[sccflg] | 0] |= TX8BITS;
 		break;
 	}
 	i = d >> 1;
-	tab[wr2[sccflg]] = (i << 4) + siovec;
-	/* odd form: only a loop gives the registers of the original */
-	if (tp->t_cflag & CLOCAL) {
-		while (sioset & (1L<<d)) {
-			sioset &= ~(1L<<d);
-			goto on;
-		}
-	}
-	if (!(tp->t_cflag & CLOCAL) && (sioset & (1L<<d)) == 0)
+	tab[wr2[sccflg] | 0] = (i << 4) + siovec;
+	if ((tp->t_cflag & CLOCAL) && (sioset & (1L<<d)))
+		sioset &= ~(1L<<d);
+	else if (!(tp->t_cflag & CLOCAL) && (sioset & (1L<<d)) == 0)
 		sioset |= 1L<<d;
-on:
 	if ((tp->t_cflag & CLOCAL) && (tp->t_iflag & IGNBRK))
-		tab[wr1[sccflg]] = intl[sccflg];
+		tab[wr1[sccflg] | 0] = intl[sccflg];
 	else
-		tab[wr1[sccflg]] = intm[sccflg];
+		tab[wr1[sccflg] | 0] = intm[sccflg];
 	if (sccflg) {
 		tab[13] = speed[tp->t_cflag&CBAUD][sccflg] & 0xff;
 		tab[15] = (speed[tp->t_cflag&CBAUD][sccflg] >> 8) & 0xff;
@@ -736,8 +719,8 @@ on:
 	if ((d & 1) == 0) {
 		tp++;
 		if (!(tp->t_state & (ISOPEN|WOPEN))) {
-			tab[wr1[sccflg]] = into[sccflg];
-			tab[wr5[sccflg]] &= ~(DTRON|RTSON);
+			tab[wr1[sccflg] | 0] = into[sccflg];
+			tab[wr5[sccflg] | 0] &= ~(DTRON|RTSON);
 			ps = dvi();
 			outb(addr|CTL|CHB, rstb[sccflg]);
 			otirb(addr|CTL|CHB, tab, 24);

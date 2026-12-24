@@ -1,10 +1,9 @@
 # zeus/uts/dev: the device drivers of ZEUS 3.21, library LIB2 (usr/sys/dev/LIB2) and the drivers sysgen links beside it (NAME.o
-# the driver, NAME.d.o its dummy); increment 250, in work: only what is byte-identical is built. Still missing: sio of
-# LIB2 and with it LIB2 itself (bio is identical). Start: src/wega/uts/dev.
+# the driver, NAME.d.o its dummy); increment 250. Start: src/wega/uts/dev.
 #
-#   make                       build the objects
+#   make                       build LIB2 (the member headers of the original: arhdr.s, ../mkar.sh) and the drivers
 #   make install PREFIX=dir    install below dir (default /)
-#   make clean                 remove the objects
+#   make clean                 remove the objects and LIB2
 #
 # sccvl as sys; tty by sccvk (the compiler of WEGA's tty: OLD_D29, the switch of TCXONC). inline.sed as in ../sys.
 # udev?.c and lpr.c are shipped sources and unchanged: they name the headers "../h/..." (here <sys/...>), and the shipped
@@ -24,14 +23,18 @@ PREFIX = /
 IDIR = $(PREFIX)/usr/sys/dev
 
 # the members of LIB2, in its order
-OBJ = cio.o mem.o sys.o tty.o tt0.o clist.o partab.o udev1.o udev2.o udev3.o udev4.o udev5.o udev6.o ctdump.o
+OBJ = bio.o sio.o cio.o mem.o sys.o tty.o tt0.o clist.o partab.o udev1.o udev2.o udev3.o udev4.o udev5.o udev6.o ctdump.o
 # beside it
 DRV = ct.o ct.d.o lpr.o lpr.d.o md.o md.d.o mt.o mt.d.o smd.o smd.d.o zd.o zd.d.o
 SRCS = lpr.c udev1.c udev2.c udev3.c udev4.c udev5.c udev6.c
 
 HSED = s:"\.\./h/\([a-z.]*\)":<sys/\1>:
 
-all: $(OBJ) $(DRV)
+all: LIB2 $(DRV)
+
+LIB2: $(OBJ) arhdr.s ../mkar.sh
+	$(CAS) -u -o arhdr.o arhdr.s
+	sh ../mkar.sh LIB2 arhdr.o $(OBJ)
 
 .c.o:
 	$(SCCVL) $(CFLAGS) -S $(INC) $<
@@ -101,9 +104,10 @@ udev6.o: udev6.c
 
 install: all
 	sh ../../../mkdirs.sh $(IDIR)
+	cp LIB2 $(IDIR)/LIB2
 	for f in $(DRV) $(SRCS); do cp $$f $(IDIR)/$$f || exit 1; done
 
 clean:
-	rm -f $(OBJ) $(DRV) *.t.c *.t.s
+	rm -f $(OBJ) $(DRV) arhdr.o LIB2 *.t.c *.t.s
 
 .PHONY: all install clean

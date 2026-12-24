@@ -113,8 +113,7 @@ Only the headers are common (`src/common/head/sys`).
   icp_isdead and icpflush (the stale entries of the symbol table of cparse, `OLD_D1S`).
 - 2026-12-25: bio of LIB2 byte-identical: two headers more (filsys.h, iobuf.h; block0.h with stat.h gives the same bytes, so which two is a guess), an unused local in physxfer, and bdwrite calls bwrite,
   not bawrite (the comparison by instructions had masked the target of the `calr`: only `cmp` counts).
-- 2026-12-25: sio of LIB2: all frames right (text.h more, a guess; an unused local in getchar), 15 of 2463 instructions differ, all in sioparam, two places where only the scratch registers are others:
-  the store of `tab[wr4[sccflg]]` behind the CSTOPB test (ZEUS r3, r4, rr6; ours r4, r3, rr4) and `tab[wr5[sccflg]] &= ~(DTRON|RTSON)` (ZEUS r4, rr6; ours r3, rr4). Tried, six rounds: `?:`, `|=`, `^`, `+`,
-  casts, the test turned round, one statement or two, `*(tab + i)`, labels, loops, goto, blocks, the types of the tables, the order of the declarations. sccvk is worse (111).
-  The third place (sioset) came right by a `while` left with a goto.
+- 2026-12-25: sio byte-identical and with it LIB2 (16 members). The last places in sioparam were remembered symbols of codgen (getreg takes a register again that still holds the same symbol): the
+  tables of the write registers are ten arrays of their own, not one table, and their value is or-ed with 0 where it is an index (`tab[wr1[sccflg] | 0]`; what stood there is not known), which
+  makes the index register free again.
 - 2026-12-24: md written, byte-identical (sccvl). In mdstrategy `bp->b_flags != B_ERROR;` (|= is meant): issue #714. mt (Rev 4.10) written, byte-identical; its two slips: issue #715.
