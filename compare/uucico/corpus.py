@@ -27,6 +27,7 @@ def normalize(name, data):
     held, other bytes in every link of the program"""
     if not isinstance(data, str):
         return data
+    data = re.sub(r'(?m)^ >-(.*<\s*)$', r' >,\1', data)		# the character behind > changes too
     return re.sub(r'(?m)^ (>>|>,).*<<?\s*$', r' \1 a packet', data)
 
 
