@@ -11,7 +11,7 @@ Measured 2026-12-24 against the linked program: code and data have the length of
 |---|---|---|---|---|
 | K1 | `if (tab[i].l != 0)`, l a long: `ldl rr2,_tab(r3)` into the pair of the index; ccv0z takes rr0 | codgen: `OLD_D2O` (v0p has it) added to v0z | linkdata 0x460, 0x546, 0x8fc | measured in a copy 2026-12-24: all three gone, nothing else in the linked program moves; nplz, ztoc.1, dsasov, scgov (all other users of ccv0z) unchanged. Built (owner: yes) |
 | K2 | `hints[i][2]` of `int hints[20][5]`: `ld r2,_hints+4(r3)`, no `add r3,#_hints` | codgen, fixfld: the rule of `OLD_D5G` for a constant second index, until now of vc only | score 0x166, checkhints (4); backgammon moverecord (ccv0) | built 2026-12-24 (owner: yes) |
-| K3 | `(1-p)*water+(p/2)*(water+oil)`: the first product in rr2, ours in rr0 | codgen, getreg; three other orders of the terms do not give it | liq2 0x3414 | candidate |
+| K3 | `(1-p)*water+(p/2)*(water+oil)`: products in rr2 and rr0, ours in rr0 and rr4 | codgen, allocreg, two rules. W: a product wanted in the even register its first factor is in stays in that pair (rr2). O: a product whose factor is in r1 stays in rr0 when rr0 weighs less than the first free pair | liq2 0x3414 (one function: both need the owner's exception) | measured in a copy 2026-12-24: identical; W in v0, v0a, v0z, v0p changes no other of 452 recorded calls; O changes neqn `move.o` with v0, so only for v0z; arithmetic (v0y) unchanged. Not built |
 
 arithmetic (08/81, the same libc) is byte-identical with a compiler of its own, ccv0y (compare/arithmetic/COMPILER.md).
 
@@ -23,8 +23,13 @@ The switches of arithmetic (v0p without D16A, D3AW, D3KC) leave more functions o
 
 libc-v25 has all members since 2026-12-24 (owner: yes); new is `endopen` 0_7, the version without the modes "rw" and "wr" (exact with ccv0, ccv0p, ccv0z).
 
-advheader is the first 40 bytes of another build of lib/adventure: its data are 2 bytes longer (0x6350, lib/adventure 0x634e). The other bytes (entry, word 20) are those of lib/adventure;
-the linker of today writes others.
+advheader is the first 40 bytes of another build of lib/adventure: its data are 2 bytes longer (0x6350, lib/adventure 0x634e). `advhdr.c`, one int more, gives it (what the two bytes were is
+not known). Word 20 is that of codesz (731).
+
+## The saved data (solved 2026-12-24)
+
+lib/adventure holds its data as they were when it wrote itself. `environ` is 0xffa6: the environment of that run was 48 bytes longer than the one of the emulator (`ENVIRON` in the Makefile; the
+names are a guess). The rest of the last block of glorkz in the stdio buffer shows that glorkz ended with the line `0`, without the SCCS line of 4.1cBSD.
 
 ## The order of the bss (solved)
 

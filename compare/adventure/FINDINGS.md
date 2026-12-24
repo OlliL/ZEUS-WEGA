@@ -10,7 +10,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 
 | Function | Address | Lines | Note |
 |---|---|---|---|
-| liq2 | 0x3414 |  | K3 of SWITCH_CANDIDATES.md: the registers of the products |
+| liq2 | 0x3414 |  | open in the tree; the rule of K3 of SWITCH_CANDIDATES.md gives the bytes (measured in a copy, lib/adventure and lib/advheader then byte-identical) |
 
 ## Exact, with a note
 
@@ -19,4 +19,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | getin | 0x09ca | tests a leading blank by the characters (*s==wd1buf[0]), 4.1cBSD by the pointers; the effect is the same |
+| rdesc | 0x1030 | an unused int behind adrstart (adrend, the name is a guess) |
+| doseek | 0x160c | the order of the three longs as in the frame |
+| main | 0x19be | a guess: the name of the unused int behind rval (fa) and of the one behind fd (fb); fd, header and seg are declared in the block of the saved game (the compiler uses their place again for results of calls) |
 | save | 0x3028 | the code size is an int: above 32 KiB of code the loop does not copy it |

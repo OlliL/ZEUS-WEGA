@@ -150,7 +150,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "",
+   "note": "an unused int behind adrstart (adrend, the name is a guess)",
    "symptoms": []
   },
   "rtrav": {
@@ -250,7 +250,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "",
+   "note": "the order of the three longs as in the frame",
    "symptoms": []
   },
   "speak": {
@@ -280,7 +280,7 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "",
+   "note": "a guess: the name of the unused int behind rval (fa) and of the one behind fd (fb); fd, header and seg are declared in the block of the saved game (the compiler uses their place again for results of calls)",
    "symptoms": []
   },
   "save": {
@@ -340,7 +340,7 @@
    "status": "open",
    "kind": "proven",
    "callers": [],
-   "note": "K3 of SWITCH_CANDIDATES.md: the registers of the products",
+   "note": "open in the tree; the rule of K3 of SWITCH_CANDIDATES.md gives the bytes (measured in a copy, lib/adventure and lib/advheader then byte-identical)",
    "symptoms": []
   },
   "liq": {

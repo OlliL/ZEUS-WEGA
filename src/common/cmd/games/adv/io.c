@@ -211,7 +211,7 @@ int sect;
 {       register char *s,*t;
 	register int locc;
 	long seekstart, maystart;
-	int adrstart;
+	int adrstart,adrend;
 	char *entry;
 	outsw=1;                        /* these msgs go into tmp file  */
 	if (sect==1) putc('X',outbuf);  /* so seekadr > 0               */
@@ -416,7 +416,7 @@ int msg;
 
 doseek(offset)  /* seek to the right place in the file                  */
 long offset;
-{       long blockadr,chadr,adr;
+{       long adr,blockadr,chadr;
 	register int i,j;
 	chadr=0;
 	blockadr=0;

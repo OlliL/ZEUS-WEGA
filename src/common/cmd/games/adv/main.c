@@ -9,11 +9,9 @@ main(argc,argv)
 int argc;
 char **argv;
 {       register int i;
-	int rval,ll;
+	int rval,fa;
 	struct text *kk;
-	int fa,fd,fb;
-	struct s_exec header;
-	struct segt seg;
+	int ll;
 	extern trapdel();
 	static reenter = 0;
 #ifdef SHIPPED
@@ -26,12 +24,14 @@ char **argv;
 		exit(1);
 	}
 	reenter++;
-	fd=getuid();
-	setuid(fd);
+	setuid(getuid());
 	if (setup==0) init(argv[0]);    /* set up initial variables     */
 	if (argc==1) startup();         /* prepare for a user           */
 	else                            /* restarting a saved game      */
-	{       fd=open(argv[1],0);
+	{       int fd,fb;
+		struct s_exec header;
+		struct segt seg;
+		fd=open(argv[1],0);
 		if (fd<0)
 		{       perror(argv[1]);
 			exit(1);
@@ -103,9 +103,9 @@ char **argv;
 					if (tally==tally2 && tally != 0)
 						if (limit>35) limit=35;
 				}
-				kk=(struct text *) prop[obj];	/* 2006		*/
-				if (obj==steps && loc==fixed[steps])kk=(struct text *)1;
-				pspeak(obj,kk);
+				ll=prop[obj];           /* 2006         */
+				if (obj==steps && loc==fixed[steps]) ll=1;
+				pspeak(obj,ll);
 			}                                       /* 2008 */
 			goto l2012;
 	l2009:          k=54;                   /* 2009                 */

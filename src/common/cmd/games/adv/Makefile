@@ -2,7 +2,8 @@
 #   adventure (okplay.c)   the program in /usr/games: executes lib/adventure
 #   advsaver (advsaver.c)  the start of every suspended game: executes lib/adventure with it
 #   advent                 lib/adventure: a.out has read the text (glorkz) and written itself with its data; the messages stand behind
-#   advheader              the first 40 bytes of advent: the header of a suspended game
+#   advheader              the first 40 bytes of such a file: the header of a suspended game. It was cut from another build of the program,
+#                          with 2 more bytes of data (advhdr.c)
 # Compiler: ccv0 (okplay.c), ccv0z without -O (the game), 08/81, with a libc of that time (libc-v25, which holds the start-up). Not yet
 # byte-identical: compare/adventure/SWITCH_CANDIDATES.md.
 #
@@ -37,6 +38,10 @@ CRTLIB =
 # advbss.o: the order of the commons, first
 ADV = advbss.o done.o init.o io.o main.o save.o subr.o vocab.o wizard.o savegame.o
 
+# the environment of the run that writes advent (options of the emulator): environ, a stack address, is saved with the data. Only the
+# length is known (48 bytes more than the emulator gives); the names are a guess
+ENVIRON = -e SHELL=/bin/csh -e MAIL=/usr/spool/mail/daemon
+
 all: adventure advsaver advent advheader
 
 adventure: okplay.o crt0.o codesz $(LIBC_V25)
@@ -49,20 +54,29 @@ advsaver: advsaver.o crt0.o codesz $(LIBC_V25)
 	$(STRIP) $@
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz $@ 731 ; fi
 
-a.out: $(ADV) crt0.o $(LIBC_V25)
+a.out: $(ADV) crt0.o codesz $(LIBC_V25)
 	$(LD) -i -e start -o $@ $(CRTLIB) $(ADV) $(LIBC_V25)
 	$(STRIP) $@
+	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz $@ 731 ; fi
 
 # the program saves the state of its stdio too: it runs on a terminal (the emulator: machine/machine)
 advent: a.out glorkz
 	rm -rf advent tmp.foo.baz machine
 	mkdir machine
 	echo console > machine/machine
-	echo y | Z8K_MACHINE=`pwd`/machine $(RUN) ./a.out
+	if [ -n "$(RUN)" ]; then E="$(ENVIRON)"; fi; echo y | Z8K_MACHINE=`pwd`/machine $(RUN) $$E ./a.out
 	rm -rf tmp.foo.baz machine
 
-advheader: advent
+advheader: advent advhdr.o
+	mv advent advent.sav ; mv a.out a.sav
+	$(LD) -i -e start -o a.out $(CRTLIB) $(ADV) advhdr.o $(LIBC_V25)
+	$(STRIP) a.out
+	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz a.out 731 ; fi
+	mkdir machine ; echo console > machine/machine
+	echo y | Z8K_MACHINE=`pwd`/machine $(RUN) ./a.out
 	dd if=advent of=$@ bs=40 count=1
+	rm -rf advent tmp.foo.baz machine
+	mv advent.sav advent ; mv a.sav a.out
 
 okplay.o: okplay.c
 	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) okplay.c
@@ -97,6 +111,6 @@ install: all
 	cp advsaver $(PREFIX)/usr/games/lib/advsaver ; chmod 644 $(PREFIX)/usr/games/lib/advsaver
 
 clean:
-	rm -rf adventure advsaver advent advheader a.out tmp.foo.baz machine codesz *.o
+	rm -rf adventure advsaver advent advheader advent.sav a.sav a.out tmp.foo.baz machine codesz *.o
 
 .PHONY: all install clean
