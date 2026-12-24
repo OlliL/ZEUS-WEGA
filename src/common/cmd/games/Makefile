@@ -1,7 +1,8 @@
 # games: /usr/games of ZEUS 3.21: craps, quiz, fortune, wump (byte-identical), arithmetic, backgammon, hangman (a few instructions of an
-# older compiler differ, see compare/*/findings.json), the data of quiz and fortune. Not here: adventure, vhm (no source).
+# older compiler differ, see compare/*/findings.json), vhm (byte-identical), the data of quiz and fortune. Not here: adventure.
 # quiz (05/82), fortune (02/82): libc-v24, the start-up that calls _exit; craps, backgammon, hangman (07/82): libc-v1; wump, arithmetic
-# (08/81): libc-v25, which holds the start-up as a member.
+# (08/81): libc-v25, which holds the start-up as a member. vhm (07/82; vhm.c vhm.init.c vhm.strings.c vhm.h, written from the binary):
+# ccv0, libcurses-v1, libtermlib-v1, libc-v1.
 #
 #   make                       build the games
 #   make install PREFIX=dir    install them in dir/usr/games
@@ -28,13 +29,17 @@ PLZ = -:a-H
 SHIP =
 PREFIX = /
 LIBC_V1 = ../../../../old/lib/libc-v1.a
+# the curses of vhm
+OLDCURSES = -I../../../../old/lib/oldcurses
+LIBCURSES = ../../../../old/lib/libcurses-v1.a
+TERMLIB = ../../../../old/lib/libtermlib-v1.a
 LIBC_V24 = ../../../../old/lib/libc-v24.a
 LIBC_V25 = ../../../../old/lib/libc-v25.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file of the system (/lib/crt0.o); CRTLIB: that of wump and arithmetic (empty: in the library)
 CRT0MODE =
 CRTLIB =
-GAMES = arithmetic backgammon craps fortune hangman quiz wump
+GAMES = arithmetic backgammon craps fortune hangman quiz vhm wump
 
 all: $(GAMES)
 
@@ -52,6 +57,11 @@ fortune: crt0-fortune.o fortune.o $(LIBC_V24)
 
 quiz: crt0-quiz.o quiz.o $(LIBC_V24)
 	$(LD) -i -e start -o $@ crt0-quiz.o quiz.o $(LIBC_V24)
+
+VHM = vhm.o vhm.init.o vhm.strings.o
+
+vhm: crt0-vhm.o $(VHM) $(LIBCURSES) $(TERMLIB) $(LIBC_V1)
+	$(LD) -e start -o $@ crt0-vhm.o $(VHM) $(LIBCURSES) $(TERMLIB) $(LIBC_V1)
 
 wump: wump.o crt0-craps.o codesz $(LIBC_V25)
 	$(LD) -e start -o $@ $(CRTLIB) wump.o $(LIBC_V25)
@@ -90,10 +100,19 @@ wump.o: wump.c
 	sed -e 's/fmul	f0,f1/.word	%8E04,%41B4/' -e 's/fldtl	rr2,f0/.word	%8F00,%8221/' wump.s > wump.t ; mv wump.t wump.s ; \
 	$(CCV0P) $(PLZ) -c $(INC) wump.s ; rm -f wump.s ; fi
 
+vhm.o: vhm.c vhm.h
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) $(OLDCURSES) -c $(INC) vhm.c
+
+vhm.init.o: vhm.init.c vhm.h
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) $(OLDCURSES) -c $(INC) vhm.init.c
+
+vhm.strings.o: vhm.strings.c
+	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) vhm.strings.c
+
 codesz: codesz.c
 	$(CC) -O -o $@ $(INC) codesz.c
 
-crt0-craps.s crt0-backgammon.s crt0-hangman.s crt0-fortune.s crt0-quiz.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-craps.s crt0-backgammon.s crt0-hangman.s crt0-fortune.s crt0-quiz.s crt0-vhm.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
 crt0-craps.o: crt0-craps.s
@@ -101,11 +120,12 @@ crt0-backgammon.o: crt0-backgammon.s
 crt0-hangman.o: crt0-hangman.s
 crt0-fortune.o: crt0-fortune.s
 crt0-quiz.o: crt0-quiz.s
+crt0-vhm.o: crt0-vhm.s
 
-crt0-craps.o crt0-backgammon.o crt0-hangman.o crt0-fortune.o crt0-quiz.o:
+crt0-craps.o crt0-backgammon.o crt0-hangman.o crt0-fortune.o crt0-quiz.o crt0-vhm.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
-/lib/libc.a:
+/lib/libc.a /usr/lib/libcurses.a /usr/lib/libtermlib.a:
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/games/quiz.k $(PREFIX)/usr/games/lib

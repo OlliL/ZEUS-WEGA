@@ -37,7 +37,7 @@ for all that is put aside together.
 
 1. [x] Scripts and data: makenewfs, mkmt, package, reservrc, taperrc, termcap.others, ddate, voldump, voldump.run, tabset (4), term/tab300-12.
 2. [x] The programs: taper and reserv (one file), mktape, model, wbz, prom, slink, isrio, SYS, vtzset (with usr/lib/vtz).
-3. [ ] vhm, adventure (with games/lib: adventure, advheader, advsaver).
+3. [ ] vhm done (byte-identical, written from the binary; libcurses-v1 got the five members it needs); open: adventure (with games/lib: adventure, advheader, advsaver).
 4. [ ] What is put aside (table below), with the witnesses of 2 and 3.
 5. [ ] The one full run for 230 and 240.
 

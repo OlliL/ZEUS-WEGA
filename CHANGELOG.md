@@ -71,6 +71,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **uustat** (new): shows the state of the uucp jobs and of the other systems; `-k` cancels a job.
 - **uusub** (new, `/usr/lib/uucp`): watches the traffic with the systems of a subnetwork.
 - **uuto**, **uupick** (new): send files to a user of another system, and fetch files that came this way.
+- **vhm** (new): the game hangman on the whole screen, in /usr/games: the man is drawn part by part; the length of the word and the number of wrong guesses can be chosen.
 - **vtzset** (new): loads the function keys of a VTZ terminal from a file; two such files, for a number pad and for vi, are in /usr/lib/vtz.
 - **which** (new): shows which program a command name of csh stands for (aliases and path).
 - **xq**: `-q QUEUE -cp R|N|D` sets the priority of a queue (rush, normal, deferred), `-cs F|S` the order of its jobs (first in first out, or by size).
@@ -174,6 +175,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### Known Limitations
 - **arithmetic**, **wump**, **backgammon**: do not end with ^D: they run on for ever or end with a memory fault; leave them with DEL ([#685], [#686], [#688]).
 - **backgammon**: the dice fall the same way in every game ([#687]).
+- **vhm**: does not end when its input ends (it guesses on for ever); a letter in a number it asks for counts as a number; a word with an apostrophe cannot be won ([#703]).
 - **wump**: about one time in 40 a room number is one too high: the game can begin in room 21, which does not exist ([#684]).
 
 - **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation, as in ZEUS 3.21 ([#640]; WEGA 3.1 could do it). Make the file first, then `admin -aNAME s.FILE`.
@@ -418,3 +420,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#700]: https://github.com/OlliL/ZEUS-WEGA/issues/700
 [#701]: https://github.com/OlliL/ZEUS-WEGA/issues/701
 [#702]: https://github.com/OlliL/ZEUS-WEGA/issues/702
+[#703]: https://github.com/OlliL/ZEUS-WEGA/issues/703

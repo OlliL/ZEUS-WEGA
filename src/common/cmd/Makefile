@@ -89,7 +89,7 @@ shipped:
 		screen) X="LIBC=/lib/libc.a LIBSCREEN=/usr/lib/libscreen.a LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \
 		ex) X="CCV0A=cc TERMLIB=/usr/lib/libtermlib.a LIBC_V18=/lib/libc.a" ;; \
 		adb) X="LIBU=/usr/lib/libz8000.a LIBC=/lib/libc.a" ;; \
-		games) X="CRTLIB=crt0-craps.o" ;; \
+		games) X="CRTLIB=crt0-craps.o OLDCURSES= LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \
 		*) X="" ;; \
 		esac ; \
 		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPT) '$(SHIPCC)' $$X) || exit 1 ; \

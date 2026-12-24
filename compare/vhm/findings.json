@@ -1,0 +1,369 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0 -O",
+ "binary": "/usr/games/vhm (ZEUS 3.21)",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x0042",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "The program has no known source: all names of functions and variables are guesses. The names of the globals are chosen so that the order of the PLZ assembler (the hash of the name) gives the order of the bss. 4 bytes of the bss nothing uses: unused of vhm.init.c.",
+   "symptoms": []
+  },
+  "quit": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x015c",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x0b06"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "more": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x01a2",
+   "size_orig": 226,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "Bug of the original: strlen(moretext), the array, not moretext[0] (issue #703).",
+   "symptoms": []
+  },
+  "play": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x0284",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "newword": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x02f8",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "hang": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x038a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0284",
+    "0x04bc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "draw": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x03c4",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x038a",
+    "0x0428",
+    "0x04bc"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lose": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x0428",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0284"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "win": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x04bc",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0284"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "guess": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x0536",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0284"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "used": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x05b8",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0536"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "dumb": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x0628",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0536"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "check": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x068e",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0284"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "showword": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x06bc",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0284"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "showwrong": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x0706",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0284"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "telword": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x073c",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0284"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getreply": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x0786",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01a2",
+    "0x0536",
+    "0x099a",
+    "0x0c44",
+    "0x0d34"
+   ],
+   "note": "Bug of the original: EOF is not looked at, the game runs for ever at the end of its input (issue #703).",
+   "symptoms": []
+  },
+  "rdchar": {
+   "file": "src/common/cmd/games/vhm.c",
+   "orig": "0x084a",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x02f8",
+    "0x0b32"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "border": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x0870",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "frame": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x08c6",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0870"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "instruct": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x099a",
+   "size_orig": 112,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "help": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x0a0a",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "init": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x0aa8",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "register long t for the time: any form that hands the long over at once keeps a local more.",
+   "symptoms": []
+  },
+  "fail": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x0b06",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0aa8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "search": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x0b32",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0aa8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "newgame": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x0bac",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "params": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x0c44",
+   "size_orig": 240,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getparams": {
+   "file": "src/common/cmd/games/vhm.init.c",
+   "orig": "0x0d34",
+   "size_orig": 342,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0c44"
+   ],
+   "note": "Bug of the original: the characters of the answer are not tested for digits (issue #703).",
+   "symptoms": []
+  }
+ }
+}

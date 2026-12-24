@@ -1,0 +1,155 @@
+# The cases of the corpus of vhm (compare/vhm/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/vhm.c, vhm.init.c.
+# The keys are the standard input (in), all on one line: vhm reads with CRMOD off, so \015 is <CR>. Every answer ends with <CR> (or is full
+# with 5 characters). The first two answers: instructions? change the parameters? At the end of its input vhm guesses for ever (wgetch gives
+# EOF), so every case ends at the question for another game: a letter other than c, C, y, Y ends vhm (exit status 0).
+
+== lose
+# src: 8 letters, 8 wrong guesses: the man hangs, the word is shown
+-- in
+n\015n\015x\015z\015j\015q\015k\015v\015w\015b\015f\015g\015h\015n\015n\015n\015
+-- case
+machine: time 600000000
+step: vhm
+stdin: in
+
+== all
+# src: letters by their frequency until the word is found or the man hangs
+-- in
+n\015n\015e\015a\015r\015i\015o\015t\015n\015s\015l\015u\015d\015p\015m\015h\015g\015b\015f\015w\015k\015v\015x\015z\015j\015q\015
+-- case
+machine: time 600000001
+step: vhm
+stdin: in
+
+== win
+# src: 3 letters, 11 wrong guesses
+-- in
+n\015y\0153\01511\015e\015a\015r\015i\015o\015t\015n\015s\015l\015u\015d\015p\015m\015h\015g\015b\015f\015w\015k\015v\015x\015z\015j\015q\015n\015n\015
+-- case
+machine: time 600000002
+step: vhm
+stdin: in
+
+== help
+# help text: the instructions, ended by <CR>
+-- in
+y\015xx\015n\015x\015z\015j\015q\015k\015v\015w\015b\015f\015g\015h\015n\015n\015n\015
+-- case
+machine: time 600000003
+step: vhm
+stdin: in
+
+== size
+# src: only 3 to 15 letters, 1 to 11 wrong guesses; the question comes again
+-- in
+n\015y\0152\01516\0150\0155\0150\01512\0151\015q\015x\015n\015n\015n\015
+-- case
+machine: time 600000004
+step: vhm
+stdin: in
+
+== empty
+# src: an empty answer keeps the parameter
+-- in
+n\015y\015\015\015x\015z\015j\015q\015k\015v\015w\015b\015f\015g\015h\015n\015n\015n\015
+-- case
+machine: time 600000005
+step: vhm
+stdin: in
+
+== digits
+# src: a character that is no digit counts by its code
+-- in
+n\015y\0150x\0154\0151\015q\015x\015z\015n\015n\015n\015
+-- case
+machine: time 600000006
+step: vhm
+stdin: in
+
+== again
+# src: the second game with the same parameters, the third with others
+-- in
+n\015y\0154\0151\015q\015y\015q\015c\0155\0152\015q\015x\015n\015
+-- case
+machine: time 600000007
+step: vhm
+stdin: in
+
+== used
+# src: a letter guessed before, and something that is no letter, do not count
+-- in
+n\015y\0154\0152\015x\015x\0151\015X\015.\015q\015z\015j\015n\015n\015n\015
+-- case
+machine: time 600000008
+step: vhm
+stdin: in
+
+== capital
+# src: a capital letter is a small one; the last character of the answer counts
+-- in
+n\015y\0154\0152\015X\015abcq\015Z\015J\015n\015n\015n\015
+-- case
+machine: time 600000009
+step: vhm
+stdin: in
+
+== erase
+# src: backspace takes the last character back
+-- in
+n\015y\0154\0152\015a\010x\015\010z\015q\015j\015n\015n\015n\015
+-- case
+machine: time 600000010
+step: vhm
+stdin: in
+
+== five
+# src: an answer of 5 characters ends without <CR>
+-- in
+n\015y\0154\0152\015aaaaxz\015q\015j\015n\015n\015n\015
+-- case
+machine: time 600000011
+step: vhm
+stdin: in
+
+== nl
+# src: newline ends an answer as <CR>
+-- in
+N\012y\0124\0121\012x\012z\012q\012n\012n\012
+-- case
+machine: time 600000012
+step: vhm
+stdin: in
+
+== long
+# src: 15 letters
+-- in
+n\015y\01515\01511\015e\015a\015r\015i\015o\015t\015n\015s\015l\015u\015d\015p\015m\015h\015g\015b\015f\015w\015k\015v\015x\015z\015j\015q\015n\015n\015
+-- case
+machine: time 600000013
+step: vhm
+stdin: in
+
+== noterm
+# libcurses: without TERM the terminal of the name in the data (Def_term: unknown)
+-- in
+n\015y\0154\0151\015x\015z\015q\015n\015n\015
+-- case
+machine: time 600000014
+env: TERM=nosuch
+step: vhm
+stdin: in
+
+== interrupt
+# src: the interrupt (while the instructions stand there; the operator keeps the input open) ends the game: the screen is cleared, exit status 0
+-- case
+machine: time 600000015
+step: vhm
+operator: at 'Instructions' type 'y\r'
+signal: INT at 'to continue.'
+
+== nodict
+# src: no list of words: the message, exit status 0 (the open of /usr/dict/words fails: the second one, after /etc/termcap)
+-- case
+machine: time 600000016
+machine: fail vhm 5 2 2
+step: vhm

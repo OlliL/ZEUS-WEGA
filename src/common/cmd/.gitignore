@@ -401,6 +401,7 @@
 /games/fortune
 /games/hangman
 /games/quiz
+/games/vhm
 /games/wump
 /games/codesz
 /games/*.o

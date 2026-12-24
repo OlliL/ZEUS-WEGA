@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 56 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 298 |
+| zeus | 3.21 | 299 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -356,6 +356,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | uuxqt | `usr/lib/uucp/uuxqt` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | val | `usr/bin/val` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | verify | `bin/verify` | wega | `src/wega/cmd/verify` | wega | 3.1 |
+| vhm | `usr/games/vhm` | common | `src/common/cmd/games` | zeus | 3.21 |
 | vls | `usr/bin/vls` | common | `src/common/cmd/screen` | zeus | 3.21 |
 | vnews | `usr/bin/vnews` | common | `src/common/cmd/screen` | zeus | 3.21 |
 | volcopy | `etc/volcopy` | zeus | `src/zeus/cmd/volcopy` | zeus | 3.21 |
