@@ -221,6 +221,7 @@ int um_execok(const char *hp);
 /* fault.c: space, bad */
 int run_space(int i, const char **dir, long *blocks, long *inodes);
 int run_bad(int i, const char **file, long *block, int *wr);
+int run_board(int i);
 int run_fail(int i, const char **prog, int *call, int *nth, int *err);
 void fault_start(void);
 void fault_exec(const char *prog);

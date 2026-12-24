@@ -672,6 +672,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		int fd = a_int(&a); unsigned cmd = (uint16_t)a_int(&a);
 		p = a_ptr(&a);
 		k = devioctl(c, fd, cmd, p);
+		if (k == -ENOTTY && cmd == ('d' << 8) && run_board(2)) return sc_ok(c, run_board(2));	/* the type of the drive (model, ZEUS 3.21) */
 		return k < 0 ? sc_err(c, -k) : sc_ok(c, 0); }
 	case 49: case 50: {	/* lkdata, unlk: the start of the region (a long) */
 		uint32_t at = 0;
@@ -691,10 +692,10 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		return sc_ok(c, 0); }
 	case 67:	/* getsw(struct sysconf *), syscon of libc: the values of the WEGA kernel on a P8000 with 1 MB (measured in MAME) */
 		p = a_ptr(&a);
-		gputw(c, p, 0); p.off += 2;		/* c_switch */
+		gputw(c, p, run_board(0)); p.off += 2;	/* c_switch */
 		gputl(c, p, 172288); p.off += 4;	/* c_kernel */
 		gputl(c, p, 876288); p.off += 4;	/* c_memory */
-		gputw(c, p, 8 << 8); p.off += 2;	/* c_numterm, c_flags */
+		gputw(c, p, 8 << 8 | (run_board(1) & 255)); p.off += 2;	/* c_numterm, c_flags */
 		gputl(c, p, 0);				/* c_spare */
 		return sc_ok(c, 0);
 	default:

@@ -230,6 +230,7 @@ MACHINE = {
     'pace': (r'[1-9]\d*( [1-9]\d*)?$', ()),	# pace SLEEP [ALARM]
     'mount': (r'\S+ /\S*$', (1,)),			# mount DEV DIR
     'space': (r'\S+ \d+( \d+)?$', (0,)),		# space DIR BLOCKS [INODES]
+    'board': (r'\w+( \w+( \w+)?)?$', ()),	# board SWITCH [FLAGS [DRIVE]]
     'fail': (r'\S+ (fork|pipe|break|\d+) \d+( \d+)?$', (0, 1, 2)),	# fail PROG CALL N [ERRNO]
     'bad': (r'\S+ \d+( write)?$', (0, 1)),		# bad FILE BLOCK [write]
     'device': (r'\S+ \S+:?.*$', (0,)),		# device NAME BACKEND [excl] [console]

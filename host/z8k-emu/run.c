@@ -48,6 +48,7 @@ static struct { char a[256]; long x, y; } r_space[8], r_bad[32];
 static int r_nspace, r_nbad;
 static struct { char prog[64]; int call, nth, err; } r_fail[8];
 static int r_nfail;
+static int r_board[3];
 
 static void run_load(void)
 {
@@ -121,6 +122,8 @@ static void run_load(void)
 			r_bad[r_nbad].x = atol(b);
 			r_bad[r_nbad++].y = !strcmp(w, "write");
 		}
+		else if (!strcmp(k, "board") && n >= 2)	/* board SWITCH [FLAGS [DRIVE]] */
+			sscanf(line, "%*s %i %i %i", &r_board[0], &r_board[1], &r_board[2]);
 		else if (!strcmp(k, "fail") && n == 3 && r_nfail < 8) {	/* fail PROG CALL N [ERRNO] */
 			static const struct { const char *s; int call, err; } nm[] = { { "fork", 2, 11 }, { "pipe", 42, 23 }, { "break", 17, 12 } };
 			int nth = 0, er = 0, i, call = atoi(b);
@@ -248,6 +251,8 @@ int run_bad(int i, const char **file, long *block, int *wr)
 	*wr = (int)r_bad[i].y;
 	return 1;
 }
+
+int run_board(int i) { run_load(); return r_board[i]; }	/* the CPU board: 0 its switch, 1 its flags; 2 the type of the disk drives */
 
 int run_fail(int i, const char **prog, int *call, int *nth, int *err)
 {
