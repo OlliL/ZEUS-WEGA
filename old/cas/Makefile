@@ -4,7 +4,7 @@
 #   make install PREFIX=dir
 #   make clean
 #   make oldcas	  old/cas: the cas of the old compilers v0, v0p and sccvc, -DOLD_CAS (the early jump optimization) and -DOLD_D13 (segmented code only)
-#   make oldinstall PREFIX=dir  dir/lib/old/cas
+#   make oldinstall PREFIX=dir  dir/lib/old/cas, dir/lib/v0y/cas
 #
 # The modules are linked in the order of MODULES. As in /bin/cas, text goes to segment 4, data
 # and bss to segment 5 and the three tables of the symbol table (stable, itable, ntable) to
@@ -35,13 +35,17 @@ ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbol
 
 all: build/cas
 
-oldcas: old/cas
+oldcas: old/cas oldy/cas
 
 build/cas: FORCE
 	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile cas
 
 old/cas: FORCE
 	cd old ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7 -DOLD_CAS" ASMDEFS=-DOLD_D13 cas
+
+# the cas of ccv0y (arithmetic, 08/81)
+oldy/cas: FORCE
+	cd oldy ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7 -DOLD_CAS -DOLD_CASY" ASMDEFS=-DOLD_D13 cas
 
 install: build/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/bin
@@ -53,12 +57,14 @@ vwinstall: build/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/lib/vw
 	cp build/cas $(PREFIX)/lib/vw/cas
 
-oldinstall: old/cas
+oldinstall: old/cas oldy/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/lib/old
 	cp old/cas $(PREFIX)/lib/old/cas
+	[ -d $(PREFIX)/lib/v0y ] || mkdir $(PREFIX)/lib/v0y
+	cp oldy/cas $(PREFIX)/lib/v0y/cas
 
 clean:
-	for dir in build old ; do\
+	for dir in build old oldy ; do\
 		FILES="$$dir/cas $$dir/parser.c $$dir/y.tab.c $$dir/y.tab.h";\
 		for f in $(ALL_OBJS) stable.o itable.o ntable.o; do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\

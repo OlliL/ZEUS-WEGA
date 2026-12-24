@@ -526,6 +526,19 @@ allocreg(p, cookie)
 #endif
 	}
 #endif
+#ifdef OLD_D2A1
+	/* v0y (arithmetic main: left[range] = left[i]): the scratch word of an assignment memory to memory, when only the
+	   pair rr0 is free, is its odd half; not a byte (types[dif] = argv[1][dif]: rl0) */
+	if (r == -1 && cls == RCWORD && want == -1 && p->in.op == ASSIGN && p->in.type != CHAR && p->in.type != UCHAR) {
+		register struct rs *q;
+
+		for (q = rsfree; q; q = q->next)
+			if (q->cls == RCWORD || q->cls == RCPAIR)
+				break;
+		if (q && q->cls == RCPAIR && q->reg == R0)
+			want = R1;
+	}
+#endif
 	if (r == -1)
 		r = getreg(cls, want, RJAM, p->in.sname);
 #else

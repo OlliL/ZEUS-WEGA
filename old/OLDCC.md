@@ -66,6 +66,7 @@ The compiler of each exact program (`host/COVERAGE.md`, `LIBC_MEMBERS.md`), by i
 
 | Time (build stamp) | D12 of the data | Programs (examples) | Compiler |
 |---|---|---|---|
+| no crt0 stamp, the start-up a member of the libc (libc-v25), 08/81 | - | arithmetic | v0y |
 | no crt0 stamp (Zilog), sources 11/81, 12/81 | packed | plz, uimage, as (dsasov.c) | v0z |
 | no crt0 stamp, sources 07/82 | packed | chmod, dc, file, kill, mkdir, cron, bc, ranlib, makekey, whereis (30 programs) | v0 (D1 tight) |
 | 10/28/82 .. 11/01/82 (crt0 3.1) | packed | edit (ex), cat, mkstr | edit: v0a; cat, mkstr: v0 |
@@ -211,6 +212,18 @@ v1j (11/82 .. 01/07/83): no temporary for a return, `?:` through a temporary, an
   overlay loader of /bin/as (dsasov.c). A version of its own, not a switch of v0: the programs of 07/82 take such a
   parameter as it is (v0, `OLD_D2C`). /bin/as is byte-identical with it; plz and uimage differ only in `length` of
   libc-v19 (`i<=256` there, `i<=512` in /bin/as).
+
+### v0y (08/81, arithmetic only)
+
+- v0z with `OLD_D22`, `OLD_D12M` and `OLD_D2A1` (the block `OLD_V0Y` of `oldcc.h`; `ccv0y`, `/lib/v0y`: cparse, codgen and cas; popt that of v0) and `OLD_CASY` in cas. One
+  program, /usr/games/arithmetic of ZEUS 3.21: byte-identical. Fitted: the last three have one witness each (the owner's exception, 2026-12-24).
+- A version of its own, not switches of v0z: adventure and nplz, byte-identical with ccv0z, have r0 where `OLD_D2A1` gives r1.
+- `OLD_D12M` (cparse, fltlab): equal double constants are not merged, each has a label (the 0. of `rights + 0.` and of `rights + wrongs == 0.`).
+- `OLD_D2A1` (codgen, allocreg): the scratch word of an assignment memory to memory (template 011, not for a byte) is r1 when only the pair rr0 is free (main `left[range] = left[i]`,
+  `right[range++] = right[j]`). A name loaded in the same state goes into r0. 228 source forms do not give it. No other program of ZEUS 3.21 has such a pair of instructions over r1.
+- `OLD_CASY` (cas, instlen[97] in table2.c): an EPU instruction with two float registers ends with the size field as the form with a memory operand, not with 0: `fdiv f0,f1` is
+  8e04 41a4 (hangman, prof of 07/82: 41a0). That fadd, fsub, fmul, fcp, fld are concerned too is a guess: no witness.
+- `OLDCC_SWITCHES_ccv0y.md` shows 0 modules: the matrix does not reach the games (as with adventure).
 
 ### v0p (the compiler of the passes)
 

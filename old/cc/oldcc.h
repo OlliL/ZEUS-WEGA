@@ -8,6 +8,11 @@
  */
 
 #ifdef OLDCC_CPARSE
+#ifdef OLD_V0Y		/* nonsegv0y: v0 with these (arithmetic, 08/81) */
+#define OLD_V0
+#define OLD_D22
+#define OLD_D12M	/* equal double constants are not merged, each has a label of its own (fltlab) */
+#endif
 #ifdef OLD_V0		/* nonsegv0 */
 #define OLD_D12
 #define OLD_D4R
@@ -179,6 +184,13 @@
 #define OLD_DNR		/* the register records of gopt (F R S T: -O3, -O5) are not read, their code is left out (room: the text is near 64 KiB) */
 #define OLD_D14T	/* the temporaries of the arguments of a call are free again behind them (local3.c gencall; gopt initopts) */
 #define OLD_D2TC	/* rbusy takes a free word register instead of stopping (reclaim of gopt operand: p->in.sname - symtab) */
+#endif
+
+#ifdef OLD_V0Y
+/* v0y, the compiler of arithmetic (08/81; one program: the owner's exception 2026-12-24): v0z and */
+#define OLD_V0Z
+#define OLD_D22		/* a double argument, parameter and result in rq4 */
+#define OLD_D2A1	/* the scratch word of an assignment memory to memory from the pair rr0: r1 (allocreg) */
 #endif
 
 #ifdef OLD_V0Z

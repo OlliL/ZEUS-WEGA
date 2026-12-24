@@ -147,7 +147,11 @@ struct ilen instlen[] = {
 	{ 4, { 64, 15, 68, 7, 255 } },
 	{ 0, { 72, 16, 2, 10, 0 } },
 	{ 4, { 64, 14, 68, 7, 255 } },
+#ifdef OLD_CASY
+	{ 0, { 55, 15, 2, 16, 0 } },	/* cas of v0y (08/81): two float registers with the size of the instruction (fdiv f0,f1: 41a4), not 0 (a guess) */
+#else
 	{ 0, { 55, 15, 2, 10, 0 } },
+#endif
 	{ 4, { 65, 15, 69, 7, 255 } },
 	{ 0, { 72, 16, 2, 17, 0 } },
 	{ 4, { 65, 14, 69, 7, 255 } },

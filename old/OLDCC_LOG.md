@@ -3809,3 +3809,7 @@ file is in the history before it.
   gives the original (in copies; the fdiv only by the comparison: the one byte left). Table: compare/arithmetic/SWITCH_CANDIDATES.md.
 - The scratch in r1 as a rule of ccv0z: refuted, adventure (init, subr, vocab) and nplz change, which are byte-identical with r0. 228 source forms: none gives r1.
 - `ld rN,X(r2); ld Y(r3),rN` over r1 and the register form of fdiv with a4 stand only in arithmetic in all of ZEUS 3.21.
+
+## 2026-12-24: ccv0y built (arithmetic; owner: yes, a version for this program, the exception to one witness)
+- fdiv: the register form of an EPU instruction is instlen[97] of cas (`55,15,2,10`: the 10 writes a zero); its neighbour 101 (`55,15,2,16`) writes the size operand. With 16 in 97 too: 41a4.
+- The table of the entry before went to compare/arithmetic/COMPILER.md; the switches: OLDCC.md, "v0y".

@@ -50,7 +50,7 @@ SHIPFLAGS = -O -DSHIPPED
 # SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build; a variable of the command
 # line, so every sub-make has it)
 SHIPCC = PLZ= OLDV7= OLDLOBYTE= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 LIBCRT0= CC=cc SCC=scc SCCVL=scc CAS=cas LD=ld SLD=sld OVCC=cc \
-	CCV0=cc CCV0P=cc CCV1=cc \
+	CCV0=cc CCV0P=cc CCV0Y=cc CCV1=cc \
 	CCV1P=cc CCV1L=cc CCV1J=cc CCV1M=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a GETCHAR_V1= FPUTC_V1= \
 	LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a \
 	LIBC_V11=/lib/libc.a LIBC_V23=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a \

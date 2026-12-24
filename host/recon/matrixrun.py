@@ -68,7 +68,7 @@ def tree_of(log_build):
 
 
 def pass_of(b):
-    """the pass of a build directory: old/cc/PASS/build/VARIANT -> PASS, old/cas/old -> cas (old/ of increment 178)"""
+    """the pass of a build directory: old/cc/PASS/build/VARIANT -> PASS, old/cas/old, old/cas/oldy -> cas (old/ of increment 178)"""
     p = b.split('/')
     return p[2] if len(p) > 2 and p[1] == 'cc' and p[2] != 'build' else 'cc' if p[1:2] == ['cc'] else p[1] if len(p) > 1 else b
 

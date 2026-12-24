@@ -1,6 +1,6 @@
 {
  "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
- "compiler": "ccv0p -O",
+ "compiler": "ccv0y -O",
  "binary": "/usr/games/arithmetic (ZEUS 3.21)",
  "libc": "libc-v25.a",
  "functions": {
@@ -8,9 +8,9 @@
    "file": "arithmetic.c",
    "orig": "0x0000",
    "size_orig": 724,
-   "status": "open",
-   "kind": "candidate",
-   "note": "arithmetic.c of V7. `left[range] = left[i]` goes over r1 in the original, over r0 with ccv0p (K3); `++k%20`: `inc k` in memory, as ccv0p without D16A (K1). One double constant 0.0 more in the data of the original (K4). SWITCH_CANDIDATES.md.",
+   "status": "exact",
+   "kind": "proven",
+   "note": "arithmetic.c of V7.",
    "symptoms": []
   },
   "getline": {
@@ -40,10 +40,8 @@
    "file": "arithmetic.c",
    "orig": "0x03a2",
    "size_orig": 62,
-   "status": "open",
-   "kind": "candidate",
-   "note": "A load of the parameter less in the original (r7 still holds it), as ccv0p without D3AW and D3KC (K2).",
-   "symptoms": []
+   "status": "exact",
+   "kind": "proven"
   },
   "score": {
    "file": "arithmetic.c",

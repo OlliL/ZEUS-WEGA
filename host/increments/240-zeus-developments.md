@@ -49,8 +49,7 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
 
 | Program | What differs | Measured in |
 |---|---|---|
-| `usr/games/arithmetic` | 3 places in main and skrand; between ccv0 and ccv0p | `compare/arithmetic/findings.json` |
-| `usr/games/lib/adventure` | 1 function (liq2); between ccv0p and ccv0z, like arithmetic | `compare/adventure/SWITCH_CANDIDATES.md` |
+| `usr/games/lib/adventure` | 1 function (liq2); with ccv0z | `compare/adventure/SWITCH_CANDIDATES.md` |
 | `usr/games/lib/advheader` | 5 bytes: the header of another build (data 2 bytes longer than in lib/adventure) | `compare/adventure/SWITCH_CANDIDATES.md` |
 
 ## Decisions
@@ -86,3 +85,4 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
   the files of /usr/lib/vtz. SYS, isrio, vtzset, prom: ccv0 (ccv0z gives the same), libc-v1; getchar (SYS), which libc-v1 does not have, and fputc (vtzset), which it has further behind, are linked in front of
   it as objects (GETCHAR_V1, FPUTC_V1), the library is unchanged. slink: ccv1 (ccv1p gives the same), libc-v9. The second half of prom is LOAD (comm.d/LOAD.c) without its answers. Corpora SYS 9 cases,
   isrio 6, vtzset 24, prom 28, slink 20. Issues #699 to #702.
+- 2026-12-24: arithmetic byte-identical with a compiler of its own, ccv0y (old/OLDCC.md, "v0y"; owner: yes). Put aside: liq2 of adventure, advheader.

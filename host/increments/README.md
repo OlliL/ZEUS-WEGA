@@ -64,7 +64,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 220 is done. The order from here, nothing is begun without the word of the owner:
 
 1. **230**: all programs are identical (acctcom, acctdusg 2026-12-24); it is closed together with 240, by one full run at the end of both (owner 2026-12-24).
-2. **240, now**: all programs are in; what is left is "Put aside" there: `arithmetic`, `lib/adventure`, `lib/advheader`
+2. **240, now**: all programs are in; what is left is "Put aside" there: `lib/adventure`, `lib/advheader`
    ([240](240-zeus-developments.md)): the search in detail, then the full run.
 3. 210, step 5 (which packages ZEUS built with its new compiler and libc): the libraries are identical, the step follows from 230 and 240; close it with them.
 4. The tables of the switches (`old/OLDCC_SWITCHES*.md`) were measured again for all versions on 2026-12-24; `oldcc.sh matrix check`: they are those of the sources. A program that is new with an old compiler

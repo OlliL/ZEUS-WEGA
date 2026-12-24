@@ -13,7 +13,7 @@ Measured 2026-12-24 against the linked program: code and data have the length of
 | K2 | `hints[i][2]` of `int hints[20][5]`: `ld r2,_hints+4(r3)`, no `add r3,#_hints` | codgen, fixfld: the rule of `OLD_D5G` for a constant second index, until now of vc only | score 0x166, checkhints (4); backgammon moverecord (ccv0) | built 2026-12-24 (owner: yes) |
 | K3 | `(1-p)*water+(p/2)*(water+oil)`: the first product in rr2, ours in rr0 | codgen, getreg; three other orders of the terms do not give it | liq2 0x3414 | candidate |
 
-arithmetic (08/81, the same libc) has open places of the same time: compare/arithmetic/SWITCH_CANDIDATES.md.
+arithmetic (08/81, the same libc) is byte-identical with a compiler of its own, ccv0y (compare/arithmetic/COMPILER.md).
 
 Measured 2026-12-24 (copies of the pass, no source changed): every switch of the codgen of v0 taken out of v0z alone, every one of v0p added alone (v0z without D2QF, D2V, D3J, D3K, D3K2, D3KR
 does not build). K1: only D2O gives all three places. K2: none. K3: none gives it; without D2P the pair of the quotient is used again (`mult rr4,r2`), but rdesc and linkdata lose places.

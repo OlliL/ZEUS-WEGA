@@ -30,7 +30,7 @@ CRT0MODE =
 NONSEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 SEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 ALL_TARGETS = build/nonseg/codgen build/seg/scodgen
-OLD_TARGETS = build/nonsegv0/codgen build/nonsegv0a/codgen build/nonsegv0z/codgen build/nonsegv0p/codgen build/nonsegv1/codgen build/nonsegv1l/codgen build/nonsegv1j/codgen build/segv1/scodgen build/nonsegv1c/codgen build/segv1c/scodgen build/segvk/scodgen build/segvc/scodgen build/nonsegvl/codgen build/segvl/scodgen build/segvz/scodgen build/nonsegvm/codgen build/nonsegvq/codgen
+OLD_TARGETS = build/nonsegv0/codgen build/nonsegv0a/codgen build/nonsegv0z/codgen build/nonsegv0y/codgen build/nonsegv0p/codgen build/nonsegv1/codgen build/nonsegv1l/codgen build/nonsegv1j/codgen build/segv1/scodgen build/nonsegv1c/codgen build/segv1c/scodgen build/segvk/scodgen build/segvc/scodgen build/nonsegvl/codgen build/segvl/scodgen build/segvz/scodgen build/nonsegvm/codgen build/nonsegvq/codgen
 
 all: $(ALL_TARGETS)
 
@@ -44,6 +44,8 @@ build/nonsegv0a/codgen: crt0.o FORCE
 	cd build/nonsegv0a ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0A"
 build/nonsegv0z/codgen: crt0.o FORCE
 	cd build/nonsegv0z ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0Z"
+build/nonsegv0y/codgen: crt0.o FORCE
+	cd build/nonsegv0y ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0Y"
 build/nonsegv0p/codgen: crt0.o FORCE
 	cd build/nonsegv0p ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DOLD_V0P"
 build/nonsegv1/codgen: crt0.o FORCE
@@ -108,7 +110,7 @@ vwinstall: $(ALL_TARGETS)
 
 oldinstall: $(OLD_TARGETS)
 	sh ../../../src/mkdirs.sh $(PREFIX)/lib/v1
-	for v in v0 v0a v0z v0p v1 v1l v1j; do \
+	for v in v0 v0a v0z v0y v0p v1 v1l v1j; do \
 		[ -d $(PREFIX)/lib/$$v ] || mkdir $(PREFIX)/lib/$$v ; \
 		cp build/nonseg$$v/codgen $(PREFIX)/lib/$$v/codgen ; \
 	done

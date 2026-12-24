@@ -1,5 +1,5 @@
-# games: /usr/games of ZEUS 3.21: craps, quiz, fortune, wump, backgammon, hangman (byte-identical), arithmetic (a few instructions of an
-# older compiler differ, see compare/*/findings.json), vhm (byte-identical), the data of quiz and fortune. adventure: adv/
+# games: /usr/games of ZEUS 3.21: craps, quiz, fortune, wump, backgammon, hangman, arithmetic, vhm (byte-identical),
+# the data of quiz and fortune. adventure: adv/. arithmetic: ccv0y, a compiler of its own (old/OLDCC.md)
 # quiz (05/82), fortune (02/82): libc-v24, the start-up that calls _exit; craps, backgammon, hangman (07/82): libc-v1; wump, arithmetic
 # (08/81): libc-v25, which holds the start-up as a member. vhm (07/82; vhm.c vhm.init.c vhm.strings.c vhm.h, written from the binary):
 # ccv0, libcurses-v1, libtermlib-v1, libc-v1.
@@ -20,6 +20,7 @@ SHELL = /bin/sh
 CC = ccvw
 CCV0 = ccv0
 CCV0P = ccv0p
+CCV0Y = ccv0y
 CAS = casvw
 LD = ldvw
 STRIP = strip
@@ -81,7 +82,7 @@ fortune.o: fortune.c
 	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) fortune.c
 
 arithmetic.o: arithmetic.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) arithmetic.c
+	$(CCV0Y) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) arithmetic.c
 
 backgammon.o: backgammon.c
 	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) backgammon.c

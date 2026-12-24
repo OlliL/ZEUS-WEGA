@@ -8,6 +8,8 @@ scrt0.s
 !/lib/libc/seg/csu/scrt0.s
 /cas/old/*
 !/cas/old/.keep
+/cas/oldy/*
+!/cas/oldy/.keep
 /sld/sldo
 /lib/*.a
 /lib/*.d/

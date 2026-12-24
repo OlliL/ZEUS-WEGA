@@ -56,6 +56,13 @@ char	*cpp		= "/lib/vw/cpp";	/* vw: the cpp of WEGA 3.1 (ZEUS 3.21 has another) *
 #else
 char	*cpp		= "/lib/cpp";
 #endif
+#ifdef OLD_V0Y
+/* ccv0y: the compiler of arithmetic (08/81), v0z with passes and a cas of its own in /lib/v0y */
+char	*cparse		= "/lib/v0y/cparse";
+char	*gopt		= "/lib/gopt";
+char	*codgen		= "/lib/v0y/codgen";
+char	*popt		= "/lib/v0/popt";
+#else
 #ifdef OLD_V0Z
 /* ccv0z (v0z/Makefile): v0 with the code generator of the Zilog programs (1981) in /lib/v0z */
 char	*cparse		= "/lib/v0/cparse";
@@ -204,7 +211,11 @@ char	*popt		= SEG("/lib/popt", "/lib/spopt");
 #endif
 #endif
 #endif
+#endif
 char	*clist		= "/lib/clist";
+#ifdef OLD_V0Y
+char	*cas		= "/lib/v0y/cas";
+#else
 #if defined(OLD_V0) || defined(OLD_V0P) || defined(OLD_VC)
 /* v0, v0p and sccvc: the assembler with the early jump optimization (../cas/old) */
 char	*cas		= "/lib/old/cas";
@@ -213,6 +224,7 @@ char	*cas		= "/lib/old/cas";
 char	*cas		= "/lib/vw/cas";
 #else
 char	*cas		= "/bin/cas";
+#endif
 #endif
 #endif
 #ifdef OLD_VW
