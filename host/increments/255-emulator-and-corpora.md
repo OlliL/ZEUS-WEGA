@@ -60,6 +60,9 @@ open (after 250; planned 2026-12-24, owner). **Entries are added all the time**,
 | `settle` (corpusrun.py) takes a daemon for done when its processes sleep twice 0.1 s apart: under load a chain of processes can stand still that long and go on (seen about once in 1000 cases) | dqueuer `reparse`, `request-dispatched` (they wait in a host line now); every case with a daemon | checkall of 2026-12-24 |
 | more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
 | files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
+| `corpusrun.py` ends with a UnicodeEncodeError when it prints a DIFF whose bytes are not text (remedy so far: `PYTHONIOENCODING=utf-8:surrogateescape`) | fortune, backgammon and every program with binary output | games, 2026-12-24 |
+| `corpusrun.py` stopped from outside (`timeout`, TaskStop) leaves its emulators running; a program that never ends then uses a processor for hours | wump, arithmetic, learn | games, 2026-12-24 |
+| learn on WEGA has no corpus: the original of ZEUS speaks English, ours German. The cases of compare/learn with the texts taken out, or the walk over all lessons and the sample programs of the course C as answers (done by hand 2026-12-24) | learn | 240 |
 
 ## Decided against
 

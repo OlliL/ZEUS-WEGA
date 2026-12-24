@@ -43,6 +43,8 @@ Known (2026-12-23; the names from `CHANGELOG.md`, what the page really says is r
   admin get prs rmdel cdc, acctcom acctcms; `gets.1C` (in ZEUS `gets.1`).
 - **ed.1**: `s/x/y/N`, `-p`, tab specifications, the warnings are new; -x and X stay in WEGA. **300**, **300s**, **450**, **greek**, **which** are in WEGA now, no German page.
 - Done: `m4.1` (unix and wega are predefined); `uimage.1` needs nothing for the texts of its messages (a guess, not read).
+- **learn.1**: WEGA's learn speaks German (messages, four courses, `lcount`, `newpage`: `src/wega/cmd/learn`); a German page came with the German learn of 1988/89 (`learndoc/learn.1` in the archive
+  of the owner), to be compared with the program. No German page for the games (6).
 - `disasm.3`: names both libz8000 and libu8000.
 - Only in ZEUS (72 pages). Of programs and calls WEGA can get: bcheck checkcw clear echo getNAME greek last learn leave mvt prom reserv time troff vtzset which
   ~300 ~450, ustat(2), aculib dial dm sys tzset (3), acucap acutype checklist motd types zsc (5), the games (6), dmalias greek hier mv term termlist (7),
