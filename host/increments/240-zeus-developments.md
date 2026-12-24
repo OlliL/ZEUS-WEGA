@@ -25,6 +25,7 @@ byte-identical with ZEUS 3.21.
   ps, getty, init, login, ...); (b) the large packages: text 70 files (nroff, troff, the macros), acct 29, sccs 27, uucp 19, ex 7,
   queuer 6, tabset 6, backend, problems, remote 4 each; (c) what only ZEUS has: learn (538 files, the lessons), games (46), vtz,
   voldump, taper, reserv, 300/300s/450, crash, which, last, leave, ...
+- From stage 3 (230; owner 2026-12-24): `usr/pub/voldump`, `usr/pub/voldump.run` (package dump).
 - The sources: System III (`tmp/sys3`) and Plexus (`tmp/plexus`) as for WEGA; for the new packages also 4.1BSD and System V
   (`tmp/sysv`, the unix-history-archive).
 

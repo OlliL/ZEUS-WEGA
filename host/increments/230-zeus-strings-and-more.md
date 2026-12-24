@@ -24,6 +24,7 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 
 - Stage 3 (2026-12-22): plz 11, spell 9, lint 8, pub 5, comm.d, mmt, units, whatis 2 each; adduser, atrun, bcheck, bd, crontab,
   cxref, dump, dumpdir, fsdb, kdb, killall, m4, make, makekey, makewhatis, mvt, quot, ranlib, restor, rmuser, sysgen, tar, timex 1 each.
+- Of stage 3 but done elsewhere (owner 2026-12-24): `etc/sysgen` in 250, `usr/lib/whatis` in 260, `usr/pub/voldump` and `voldump.run` in 240.
 - "Other content" can be a newer compiler or libc (210) rather than a change of the source: that is measured first (`datemap.py`).
 
 ## Steps

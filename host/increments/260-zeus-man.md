@@ -16,6 +16,7 @@ byte-identical with ZEUS's.
 ## Read first
 
 - `200-zeus-321.md`; `host/ZEUSPKG.md` (the package man).
+- `usr/lib/whatis` belongs here too (from 230; owner 2026-12-24): the table of whatis, a line per page.
 
 ## Steps
 

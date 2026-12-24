@@ -38,6 +38,8 @@ the WEGA kernel needs no byte identity: it is built from the common `sys` and it
 - ZEUS ships the kernel as objects and libraries (`usr/sys/sys/LIB1`, `usr/sys/dev/LIB2` and driver objects, `usr/sys/conf/*.o` in
   icp and nicp variants, `mch.o`, `fpe/fpe.o`, `ver.c`, `z.c`, `h/sysparm.h`) with a few sources (`dev/udev1.c` ... `udev6.c`,
   `lpr.c`), as WEGA does for sysgen; the ICP drivers in `usr/sys/icp/zpd` (acu, apt, bs3, bsc, ilp, itty, oly, sna, icp.o, ...).
+- `etc/sysgen` (from 230; owner 2026-12-24): in ZEUS a C program (sysgen.c 4.16, 08/20/84, no source found in tmp/sys3, tmp/plexus, tmp/sysv), in WEGA a script
+  (`src/wega/cmd/sysgen.sh`); it links the objects of the kernel and of the ICP.
 - WEGA's kernel (`src/wega/uts`): `sys` (LIB1, 29 files), `dev` (LIB2 and drivers), `conf`, `h`.
 - The kernel headers of both systems (`src/wega/head/sys`, `src/zeus/head/sys`, increment 210): buf.h, conf.h, file.h, ioctl.h,
   mmu.h, param.h, proc.h, state.h, sysparm.h, systm.h, tty.h, user.h differ in content; `sgtty.h` (SHOWFD of WEGA's floppy driver) belongs to the kernel interface too (termio.h is common, 210).
