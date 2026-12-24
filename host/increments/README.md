@@ -66,7 +66,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); `usr/sys/dev`: of LIB2 bio (physvio) and sio (sioparam, frames) are open, then the drivers ct, md, mt, smd, zd and icp.o
    ([250](250-zeus-kernel.md)).
-2. 210, step 5: `src/common` is done; left are getud, putud, bcmp, bd of WEGA, a question for the owner ([210](210-zeus-compiler-libs.md)); then 210 is closed.
+2. 210, step 5: `src/common` is done; getud, putud, bcmp, bd of WEGA too; left are format, copydisk, verify, pburn, doscopy, dfilter (libc of WEGA 3.1), a question for the owner ([210](210-zeus-compiler-libs.md)); then 210 is closed.
 3. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
    written by hand), 260 (manual pages), 270 (release).
 

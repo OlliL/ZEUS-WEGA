@@ -172,8 +172,9 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    ZEUS); `src/wega` is always on the system's.
    `src/common`: done by 230 and 240 (every program has the compiler and the libc that give ZEUS's bytes). `src/wega/cmd` (2026-12-24): tar, dump, dumpdir, restor link
    the libc.a and crt0.o of the build (LIBC_SYS, CRT0_SYS), no longer those of the root the tools run in (WEGA 3.1); these binaries pass their corpora on WEGA. uucp (uusend, uusetty)
-   and learn (lcount) are on ccvw on purpose. Left, a question for the owner: getud, putud, bcmp, bd are linked by `cc`, the one of the WEGA 3.1 root, with its libc
-   (their rules patch the name of a scratch file at a fixed offset of the bytes of WEGA 3.1). The shipped build is on the system's compiler and libc everywhere.
+   and learn (lcount) are on ccvw on purpose. getud, putud, bcmp, bd too (2026-12-24, owner; the rules that patched the name
+   of a scratch file are gone; corpora of WEGA 17/17, 21/21, 11/11, 8/8). Left, a question for the owner: format, copydisk, verify, pburn, doscopy (all versions) and dfilter are
+   linked by `cc`, the one of the WEGA 3.1 root, with its libc (the stamp of malloc.c, `87wega3.2`, in the build of 2026-12-24); fse (segmented) is not looked at yet. The shipped build is on the system's compiler and libc everywhere.
 
 ## Decisions
 

@@ -100,64 +100,30 @@ install: $(PROGS)
 
 clean:
 	rm -f bcmp bd dfilter dump dumpdir getud gld putud restor tar
-	rm -f dfilter.o dump.o dumpdir.o gld.o restor.o tar.o crt0-dfilter.o crt0-dfilter.s
+	rm -f bcmp.o bd.o dfilter.o dump.o dumpdir.o getud.o gld.o putud.o restor.o tar.o crt0-dfilter.o crt0-dfilter.s
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
 
 
-# getud, putud, bcmp, bd (and local in remote/, fc in fse/): the name of the scratch file of the original cc is patched in at
-# a fixed offset of the byte-identical build; make shipped ($(SHIP) set) has another layout, there the offset is other data
-# (in bd, getud, putud the statics of malloc: the first malloc looped)
-getud: getud.c
-	$(CC) $(SHIP) -o $@ $(INC) getud.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching getud with scratchfilename used in original cc (contains PID)" ; \
-		dd if=getud of=getud1 bs=1 count=6975 >/dev/null 2>&1 ; \
-		/bin/echo -n '524.o' >>getud1 ; \
-		dd if=getud of=getud2 bs=1 skip=6980 >/dev/null 2>&1 ; \
-		cat getud2 >> getud1 ; \
-		mv getud1 getud ; \
-		rm getud2 ; \
-	fi
+# getud, putud, bcmp, bd: WEGA programs (no System III source), not stripped; bcmp with separate I and D (-i)
+getud.o: getud.c
+	$(CC) $(SHIP) -c $(INC) getud.c
+getud: getud.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) getud.o $(LIBC_SYS)
 
-putud: putud.c
-	$(CC) $(SHIP) -o $@ $(INC) putud.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching putud with scratchfilename used in original cc (contains PID)" ; \
-		dd if=putud of=putud1 bs=1 count=6885 >/dev/null 2>&1 ; \
-		/bin/echo -n '330.o' >>putud1 ; \
-		dd if=putud of=putud2 bs=1 skip=6890 >/dev/null 2>&1 ; \
-		cat putud2 >> putud1 ; \
-		mv putud1 putud ; \
-		rm putud2 ; \
-	fi
+putud.o: putud.c
+	$(CC) $(SHIP) -c $(INC) putud.c
+putud: putud.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) putud.o $(LIBC_SYS)
 
-# bcmp: a WEGA program (no System III source), separate I and D (-i), not stripped: the name of its object in the symbol table
-# is the scratch file of the original cc, cc.211.o (the PID)
-bcmp: bcmp.c
-	$(CC) -i -O $(SHIP) -o $@ $(INC) bcmp.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching bcmp with scratchfilename used in original cc (contains PID)" ; \
-		dd if=bcmp of=bcmp1 bs=1 count=6965 >/dev/null 2>&1 ; \
-		/bin/echo -n '211.o' >>bcmp1 ; \
-		dd if=bcmp of=bcmp2 bs=1 skip=6970 >/dev/null 2>&1 ; \
-		cat bcmp2 >> bcmp1 ; \
-		mv bcmp1 bcmp ; \
-		rm bcmp2 ; \
-	fi
+bcmp.o: bcmp.c
+	$(CC) -O $(SHIP) -c $(INC) bcmp.c
+bcmp: bcmp.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -i -e start -o $@ $(CRT0_SYS) bcmp.o $(LIBC_SYS)
 
-# bd: a WEGA program (no System III source), not stripped: the name of its object in the symbol table is the scratch file of
-# the original cc, cc.818.o (the PID)
-bd: bd.c
-	$(CC) -O $(SHIP) -o $@ $(INC) bd.c
-	@if [ -z "$(SHIP)" ]; then \
-		echo "Patching bd with scratchfilename used in original cc (contains PID)" ; \
-		dd if=bd of=bd1 bs=1 count=6539 >/dev/null 2>&1 ; \
-		/bin/echo -n '818.o' >>bd1 ; \
-		dd if=bd of=bd2 bs=1 skip=6544 >/dev/null 2>&1 ; \
-		cat bd2 >> bd1 ; \
-		mv bd1 bd ; \
-		rm bd2 ; \
-	fi
+bd.o: bd.c
+	$(CC) -O $(SHIP) -c $(INC) bd.c
+bd: bd.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) bd.o $(LIBC_SYS)
 
 dump.o: dump.c
 	$(CC) $(CFLAGS) -c $(INC) dump.c
