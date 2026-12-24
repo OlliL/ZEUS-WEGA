@@ -1,30 +1,3 @@
-/******************************************************************************
-*******************************************************************************
- 
-	W E G A - Quelle	(C) ZFT/KEAW Abt. Basissoftware - 1985
- 
-	KERN 3.2	Modul:	machdep.c
- 
- 
-	Bearbeiter:	P. Hoge
-	Datum:		29.9.88
-	Version:	1.2
- 
-*******************************************************************************
- 
-	Dieser Modul ist fuer alle U8000 Wega Implementationen gleich.
- 
-	Einbinden in LIB1:
-	chkout machdep.c
-	scc -O -c machdep.c
-	ar r LIB1 machdep.o
-	(cp LIB1 /usr/sys/sys/LIB1)
- 
-*******************************************************************************
-******************************************************************************/
- 
-
- 
 char machdwstr[] = "@[$]machdep.c	Rev: 4.11 	08/22/84 12:05:16";
 
 #include <sys/param.h>

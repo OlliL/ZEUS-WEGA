@@ -62,6 +62,7 @@ Economy (what costs context is the output of the tools, not the thinking):
   3. WEGA has its own in `src/wega` (tar, dump, dumpdir, restor): that stays, the one of ZEUS goes to `src/zeus`.
   4. `src/zeus` otherwise only for what WEGA cannot use, the reason in the Makefile (crash: the tables of ZEUS's kernel; volcopy, frec: tapes, open until the end).
 - **SRC-4** One package is never split between the places. What moves between them later is decided at the end of the project.
+- **SRC-14** A source of `src/zeus` copied from WEGA does not take WEGA's header comment along ("W E G A - Quelle", author, date, copyright; owner 2026-12-24).
 
 **The systems in one source**
 

@@ -1,16 +1,3 @@
-//*************************************************************************
-//*************************************************************************
-// 
-//	W E G A - Quelle
-//	KERN 3.2	Modul : clist.s
-// 
-//	Bearbeiter	: O. Lehmann
-//	Datum		: 02.05.08
-//	Version		: 1.0
-//
-//*************************************************************************
-//*************************************************************************
-
 // The character lists of the tty driver: assembler versions of the functions of System III clist.c.
 // Every function runs with interrupts off and restores the status it found.
 // Arguments: first in rr6, second in rr4 (r7 for a char); result in r2 or rr2.
