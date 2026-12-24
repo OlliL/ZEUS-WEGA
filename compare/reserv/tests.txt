@@ -1,0 +1,136 @@
+# The cases of the corpus of reserv (compare/reserv/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/reserv.c, man =
+# /usr/man/man1/reserv.1 of ZEUS. Mode 0 is a free drive (reservrc sets it). No case for -f on a drive never reserved: it kills -1 (issue #696).
+# A drive that is reserved has a process that watches it (it holds the output: a file, redirected by a subshell, else sh leaves it a copy of the old one); every case ends with -f.
+
+== query-free
+# man: "Tape drive x is free", exit status 0
+-- case
+step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: reserv -q
+
+== query-free-1
+# man: another drive by its number
+-- case
+step: /bin/chmod 0 /dev/rct1
+step: reserv -q1
+
+== query-busy
+# man: "y is using tape drive x", exit status 1
+-- case
+step: /bin/chown guest /dev/rct0 /dev/nrct0
+step: /bin/chmod 600 /dev/rct0 /dev/nrct0
+step: reserv -q
+
+== busy
+# man: a busy drive without -r: the name of its user, exit status 1
+-- case
+step: /bin/chown guest /dev/rct0 /dev/nrct0
+step: /bin/chmod 600 /dev/rct0 /dev/nrct0
+step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+
+== busy-number
+# src: the number of the drive in the message
+-- case
+step: /bin/chown guest /dev/rct1
+step: /bin/chmod 600 /dev/rct1
+step: reserv 1
+
+== reserve
+# man: the drive is reserved, all its nodes belong to the user, mode 600; the other drives not; -f frees it
+-- case
+step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+step: reserv -q
+step: reserv -f
+step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== interval-0
+# man: given back after the interval (0: at once)
+-- case
+machine: time 2000000000
+step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c '(reserv i 0; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+step: /bin/sleep 3
+step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== interval-none
+# src: i without a value: the message, 5 minutes
+-- case
+step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c '(reserv i; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+step: reserv -f
+
+== mag
+# man: m: the magnetic tape
+-- case
+step: /bin/chmod 0 /dev/rmt0 /dev/mt0
+step: sh -c '(reserv m0; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+step: reserv -mq
+step: reserv -mf
+step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+
+== resdev
+# man: the drive linked to /dev/resdev; a 9-track drive there switches to m
+-- case
+step: /bin/ln /dev/rmt0 /dev/resdev
+step: /bin/chmod 0 /dev/rmt0 /dev/mt0
+step: reserv -q
+
+== resdev-ct
+# src: a cartridge drive there changes nothing
+-- case
+step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: /bin/ln /dev/ct0 /dev/resdev
+step: reserv -q
+
+== queue
+# man: r: put on the queue; it gets the drive when the first one frees it
+-- case
+step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+step: sh -c '(reserv -r; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+step: /bin/sleep 1
+step: reserv -f
+step: /bin/sleep 2
+step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+step: reserv -f
+
+== two-drives
+# src: two numbers: the message, the last one counts
+-- case
+step: /bin/chmod 0 /dev/rct1
+step: reserv -q01
+
+== no-drive
+# src: a drive without its node
+-- case
+step: reserv -q7
+
+== bad-key
+# src: Bad key character, and it goes on
+-- case
+step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: reserv -xq
+
+== f-and-q
+# src: only one of r, f, q; status 1
+-- case
+step: reserv -fq
+
+== r-and-f
+# src: the same
+-- case
+step: reserv -rf
+
+== q-and-r
+# src: the same
+-- case
+step: reserv -qr
+
+== no-spool
+# src: /usr/spool/reserv is missing: status 1
+-- case
+host: rmdir $Z8K_OVERLAY/usr/spool/reserv
+step: reserv -q

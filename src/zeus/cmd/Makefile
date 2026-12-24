@@ -1,5 +1,5 @@
 # zeus/cmd: the commands of ZEUS 3.21 that are not for WEGA too: dump, dumpdir, restor, tar (WEGA keeps its own, ../../wega/cmd), crash (the tables of
-# the kernel of ZEUS), frec, volcopy (tapes), the scripts for the disks and tapes of the S8000 (makenewfs, mkmt, package, reservrc, voldump);
+# the kernel of ZEUS), frec, volcopy (tapes), the scripts for the disks and tapes of the S8000 (makenewfs, mkmt, package, reservrc, voldump), reserv (its tape drives);
 # all others are in ../../common/cmd, also those WEGA 3.1 did not have (owner 2026-12-24).
 # A command with a single source file is a file here, as there; its compiler and libc are those of ../../common/cmd/Make.vars.
 #
@@ -24,7 +24,7 @@ SCCVZ = sccvz
 AS = as
 CRT = ../../common/lib/libc/nonseg/crt
 
-PROGS = dump frec restor tar volcopy
+PROGS = dump frec reserv restor tar volcopy
 SUBDIRS = crash learn
 
 all: $(PROGS)
@@ -34,7 +34,7 @@ all: $(PROGS)
 
 SHIPFLAGS = -O -DSHIPPED
 # as in ../../common/cmd/Makefile
-SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCV0=cc CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVZ=scc SCCVW=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
+SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCV0=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVZ=scc SCCVW=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
 
 shipped:
 	$(MAKE) $(MAKEARGS) $(PROGS) $(SHIPCC)
@@ -72,6 +72,13 @@ frec.o: frec.c
 frec: crt0-frec.o frec.o $(LIBC_SYS)
 	$(LD) -i -e start -o $@ crt0-frec.o frec.o $(LIBC_SYS)
 
+# reserv (taper is a link): no source known, written from the binary (1.12 05/27/84); ccvq, the compiler of the spooler, the libc of the system
+reserv.o: reserv.c
+	$(CCVQ) $(CFLAGS) -c $(INC) reserv.c
+
+reserv: crt0-reserv.o reserv.o $(LIBC_SYS)
+	$(LD) -e start -o $@ crt0-reserv.o reserv.o $(LIBC_SYS)
+
 # volcopy: volcopy.c 1.9 of 08/22/84, System V with the tapes of Zilog; sccvz, the segmented libc of the system, the start-up file from its
 # PLZ source. Not stripped in ZEUS 3.21: the names of the objects stand in the symbols
 volcopy.o: volcopy.c
@@ -89,27 +96,29 @@ volcopy: scrt0.o volcopy.o sread.o swrite.o $(SLIBC_SYS)
 scrt0.o: scrt0vc.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(AS) -o $@ scrt0vc.s; fi
 
-crt0-dump.s crt0-frec.s crt0-restor.s crt0-tar.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+crt0-dump.s crt0-frec.s crt0-reserv.s crt0-restor.s crt0-tar.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
 crt0-dump.o: crt0-dump.s
 crt0-restor.o: crt0-restor.s
 crt0-tar.o: crt0-tar.s
 crt0-frec.o: crt0-frec.s
+crt0-reserv.o: crt0-reserv.s
 
-crt0-dump.o crt0-frec.o crt0-restor.o crt0-tar.o:
+crt0-dump.o crt0-frec.o crt0-reserv.o crt0-restor.o crt0-tar.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o:
 
 install: $(PROGS)
-	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc $(PREFIX)/usr/pub
+	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc $(PREFIX)/usr/bin $(PREFIX)/usr/pub
 	cp tar        $(PREFIX)/bin/tar     ; $(STRIP) $(PREFIX)/bin/tar ; chmod 755 $(PREFIX)/bin/tar
 	cp volcopy    $(PREFIX)/etc/volcopy ; chmod 755 $(PREFIX)/etc/volcopy
 	cp dump       $(PREFIX)/etc/dump    ; $(STRIP) $(PREFIX)/etc/dump ; chmod 754 $(PREFIX)/etc/dump
 	cp dumpdir.sh $(PREFIX)/etc/dumpdir ; chmod 4755 $(PREFIX)/etc/dumpdir
 	cp frec       $(PREFIX)/etc/frec    ; $(STRIP) $(PREFIX)/etc/frec ; chmod 754 $(PREFIX)/etc/frec
 	cp restor     $(PREFIX)/etc/restor  ; $(STRIP) $(PREFIX)/etc/restor ; chmod 754 $(PREFIX)/etc/restor
+	cp reserv     $(PREFIX)/usr/bin/reserv ; $(STRIP) $(PREFIX)/usr/bin/reserv ; chmod 4755 $(PREFIX)/usr/bin/reserv ; rm -f $(PREFIX)/usr/bin/taper ; ln $(PREFIX)/usr/bin/reserv $(PREFIX)/usr/bin/taper
 	rm -f $(PREFIX)/etc/ddate ; cp /dev/null $(PREFIX)/etc/ddate ; chmod 604 $(PREFIX)/etc/ddate
 	cp makenewfs.sh $(PREFIX)/etc/makenewfs ; chmod 700 $(PREFIX)/etc/makenewfs
 	cp mkmt.sh    $(PREFIX)/etc/mkmt    ; chmod 754 $(PREFIX)/etc/mkmt
@@ -120,7 +129,7 @@ install: $(PROGS)
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)) || exit 1 ; done
 
 clean:
-	rm -f $(PROGS) dump.o  frec.o restor.o tar.o volcopy.o sread.o swrite.o scrt0.o crt0-dump.o crt0-dump.s crt0-frec.o crt0-frec.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
+	rm -f $(PROGS) dump.o  frec.o reserv.o restor.o tar.o volcopy.o sread.o swrite.o scrt0.o crt0-dump.o crt0-dump.s crt0-frec.o crt0-frec.s crt0-reserv.o crt0-reserv.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
 
 .PHONY: all shipped shipinstall install clean

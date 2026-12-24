@@ -253,6 +253,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **makenewfs**, **mkmt**, **package**, **reservrc**, **taperrc** (new, `/etc`): scripts for the administrator of a System 8000: makenewfs sets up `/z` and `/tmp` on a new disk
   (it destroys what is on them), mkmt makes the devices of the 9-track tapes, package installs an optional package from the release tape, reservrc (taperrc is the same) prepares
   the reservation of the tape drives.
+- **reserv**, **taper** (new, one program): reserves a tape drive for a user: its devices belong to him until he frees it (`-f`) or has not used it for 5 minutes (`i N`: N minutes);
+  `-q` tells who has it, `-r` waits in a queue. The administrator turns it on with `/etc/reservrc -i`.
 - **restor**: the restor of ZEUS 3.21. New keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
@@ -274,6 +276,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **frec**: a file with a hole comes back too long ([#663]), a device file with a wrong device number ([#664]); a missing directory whose name begins with a dot is not made ([#665]); a file that
   exists already keeps its end when it was longer ([#666]).
 - **mkmt**: a wrong argument ends it with `No args on labels.` instead of the usage; the arguments behind it are not done ([#694]).
+- **reserv** `-f`: do not use it for a drive that was never reserved before: it ends all processes of the system ([#696]). On a free drive its exit status is 0, not 1 ([#697]).
 - **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
   holds files with holes ([#653]).
 - **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).
@@ -394,3 +397,5 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#692]: https://github.com/OlliL/ZEUS-WEGA/issues/692
 [#694]: https://github.com/OlliL/ZEUS-WEGA/issues/694
 [#695]: https://github.com/OlliL/ZEUS-WEGA/issues/695
+[#696]: https://github.com/OlliL/ZEUS-WEGA/issues/696
+[#697]: https://github.com/OlliL/ZEUS-WEGA/issues/697

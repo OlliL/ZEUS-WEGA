@@ -466,8 +466,8 @@ Remedy:
   9. The addresses of a few words of a table differ, all by the same amount, and the code is equal: an index folded in signed instead of
      unsigned arithmetic (nroff and troff of ZEUS 3.21, `vlist[abs(HASH(..))]`: -37 for 65499 % 300 = 99). `& 0177777` around the
      unsigned difference folds it right and gives no code where it is computed at run time; the casts to unsigned do not (2026-12-24).
-Examples (13, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, dqueuer backmgr, dqueuer summary,
-  dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, nroff findr, ps prcom, troff findr
+Examples (14, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, dqueuer backmgr, dqueuer summary,
+  dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, nroff findr, ps prcom, reserv lockpid, troff findr
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
 Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,

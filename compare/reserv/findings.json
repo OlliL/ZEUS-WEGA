@@ -1,0 +1,351 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvq -O",
+ "binary": "/usr/bin/reserv, /usr/bin/taper (ZEUS 3.21)",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "reserv.c",
+   "orig": "0x0042",
+   "size_orig": 402,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "usage": {
+   "file": "reserv.c",
+   "orig": "0x01d4",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "doit": {
+   "file": "reserv.c",
+   "orig": "0x01e8",
+   "size_orig": 992,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "wait(status) gets the value of a local that was never set (issue #697); -f kills the process of the queue file unseen, -1 in a new one (issue #696).",
+   "symptoms": []
+  },
+  "intr": {
+   "file": "reserv.c",
+   "orig": "0x05c8",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "quit": {
+   "file": "reserv.c",
+   "orig": "0x05d2",
+   "size_orig": 10,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "term": {
+   "file": "reserv.c",
+   "orig": "0x05dc",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "hup": {
+   "file": "reserv.c",
+   "orig": "0x05ee",
+   "size_orig": 170,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "tape": {
+   "file": "reserv.c",
+   "orig": "0x0698",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "query": {
+   "file": "reserv.c",
+   "orig": "0x070c",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "give": {
+   "file": "reserv.c",
+   "orig": "0x074e",
+   "size_orig": 126,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e8",
+    "0x0a2c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "reserve": {
+   "file": "reserv.c",
+   "orig": "0x07cc",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e8"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "enqueue": {
+   "file": "reserv.c",
+   "orig": "0x0858",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07cc"
+   ],
+   "note": "place = 0 in front of the loop: its body is dead code; the waiting is done by the read of a locked byte.",
+   "symptoms": []
+  },
+  "next": {
+   "file": "reserv.c",
+   "orig": "0x0910",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0858"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "take": {
+   "file": "reserv.c",
+   "orig": "0x0960",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07cc",
+    "0x0910"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "who": {
+   "file": "reserv.c",
+   "orig": "0x0a16",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e8",
+    "0x070c",
+    "0x074e",
+    "0x0960"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "watch": {
+   "file": "reserv.c",
+   "orig": "0x0a2c",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0960"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lockpid": {
+   "file": "reserv.c",
+   "orig": "0x0b00",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e8",
+    "0x07cc",
+    "0x0910",
+    "0x0a2c"
+   ],
+   "note": "&q.q_pid - &q is computed (sub r2,r2): only ccvq does that.",
+   "symptoms": [
+    "S-EXPR-FOLD"
+   ]
+  },
+  "nblock": {
+   "file": "reserv.c",
+   "orig": "0x0b34",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07cc",
+    "0x0910"
+   ],
+   "note": "The name is a guess, as all names here.",
+   "symptoms": []
+  },
+  "ulpid": {
+   "file": "reserv.c",
+   "orig": "0x0b6a",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0858",
+    "0x0960"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lkplace": {
+   "file": "reserv.c",
+   "orig": "0x0b9e",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0858"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lkcount": {
+   "file": "reserv.c",
+   "orig": "0x0bd6",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0910"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ulplace": {
+   "file": "reserv.c",
+   "orig": "0x0c0c",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0858",
+    "0x0910"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ulcount": {
+   "file": "reserv.c",
+   "orig": "0x0c44",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0910"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "waitplace": {
+   "file": "reserv.c",
+   "orig": "0x0c7a",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0858"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "ulfirst": {
+   "file": "reserv.c",
+   "orig": "0x0cb2",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x01e8",
+    "0x0a2c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "get": {
+   "file": "reserv.c",
+   "orig": "0x0ce8",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x07cc",
+    "0x0858",
+    "0x0910"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "put": {
+   "file": "reserv.c",
+   "orig": "0x0d10",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0858",
+    "0x0910",
+    "0x0960"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ },
+ "libc": "libc.a of ZEUS 3.21"
+}

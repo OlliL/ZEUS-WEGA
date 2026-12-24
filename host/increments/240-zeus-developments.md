@@ -36,7 +36,7 @@ Order (owner 2026-12-24): first everything as far as source changes carry (HOWTO
 for all that is put aside together.
 
 1. [x] Scripts and data: makenewfs, mkmt, package, reservrc, taperrc, termcap.others, ddate, voldump, voldump.run, tabset (4), term/tab300-12.
-2. [ ] The programs: taper and reserv (one file), prom, slink, isrio, SYS, vtzset (with usr/lib/vtz), mktape, model, wbz.
+2. [ ] The programs: taper and reserv (one file; done), prom, slink, isrio, SYS, vtzset (with usr/lib/vtz), mktape, model, wbz.
 3. [ ] vhm, adventure (with games/lib: adventure, advheader, advsaver).
 4. [ ] What is put aside (table below), with the witnesses of 2 and 3.
 5. [ ] The one full run for 230 and 240.
@@ -76,3 +76,5 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
   Issue #692 (lcount is missing in ZEUS).
 - 2026-12-24: step 1 done, each file by `cmp`: the scripts for the disks and tapes of the S8000 in src/zeus/cmd (WEGA has no such devices), termcap.others and four files of tabset for both systems;
   tab300-12 under its right name (WEGA keeps tab-12 beside it). makenewfs is installed with 700 (004 in the root: it locks itself after its run). Issues #694 (mkmt), #695 (voldump).
+- 2026-12-24: reserv (taper is a link), byte-identical: no source found, written from the binary; ccvq, src/zeus/cmd. Corpus reserv: 19 cases, with reserving, freeing and the queue. For it the
+  emulator keeps a node of mode 0 a node; as this makes the store of the corpora cold, the easy entries of increment 255 were built with it (owner). Issues #696, #697.

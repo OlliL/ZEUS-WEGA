@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 56 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 289 |
+| zeus | 3.21 | 290 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -264,6 +264,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | ranlib | `usr/bin/ranlib` | common | `src/common/cmd/ranlib` | zeus | 3.21 |
 | regcmp | `bin/regcmp` | common | `src/common/cmd/regcmp` | zeus | 3.21 |
 | remote | `bin/remote` | common | `src/common/cmd/remote` | zeus | 3.21 |
+| reserv | `usr/bin/reserv` | zeus | `src/zeus/cmd/reserv` | zeus | 3.21 |
 | reset | `usr/bin/reset` | common | `src/common/cmd/reset` | zeus | 3.21 |
 | restor | `etc/restor` | wega | `src/wega/cmd/restor` | wega | 3.1 |
 | restorzeus | `etc/restor` | zeus | `src/zeus/cmd/restor` | zeus | 3.21 |

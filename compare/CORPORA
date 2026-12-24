@@ -48,6 +48,7 @@ make
 strip
 nm
 more
+reserv
 UGETTY
 getty
 adduser
