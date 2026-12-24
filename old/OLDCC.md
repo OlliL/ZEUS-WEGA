@@ -637,7 +637,9 @@ All in codgen, fixfld, mapregs, rallo.
 
 - Old scc: `a[3]` of a local array addressed directly (`ldb S5(r15),rl2`), the shipped scc computes the address. cas.
 - v0 `OLD_D5S`: an element of a local array with a variable index is (index + offset) + fp, the frame pointer added last (`add
-  r2,#%0006; add r2,r15; ld r2,@r2`); not for a constant index.
+  r2,#%0006; add r2,r15; ld r2,@r2`); not for a constant index. The address `array + constant - x`: the constant
+  joins the offset, `(offset + constant - x) + fp` (`ld r3,#58; sub r3,r2; add r3,r15`; backgammon eval `newtry+25-first`: one
+  witness, the owner's exception 2026-12-24).
 - v0 (with `OLD_D5S`, not v0p): an element of a member array is base + (index + offset) (`s->name[i]`: `ld r2,i; inc r2,#6; ld r3,s; add r3,r2`); of a global array of structures (index*size + member + index) + address (`tab[t].n[i]`). ranlib.
 - v0, v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register (also a register preference passed down
   through an operator: troff setov `makem(-((w[k]+w[k+1])/2))`, the addresses in r2 and r3, the sum in r7; 2026-12-12) gets no register preference: it is computed in

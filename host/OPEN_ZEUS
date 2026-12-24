@@ -98,7 +98,6 @@ usr/bin/plzsys
 usr/boot
 usr/dict/.contents
 usr/games/arithmetic
-usr/games/backgammon
 usr/games/hangman
 usr/games/lib/adventure
 usr/games/lib/advheader

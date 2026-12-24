@@ -467,6 +467,8 @@ Remedy:
   9. The addresses of a few words of a table differ, all by the same amount, and the code is equal: an index folded in signed instead of
      unsigned arithmetic (nroff and troff of ZEUS 3.21, `vlist[abs(HASH(..))]`: -37 for 65499 % 300 = 99). `& 0177777` around the
      unsigned difference folds it right and gives no code where it is computed at run time; the casts to unsigned do not (2026-12-24).
+  10. Two constants added one after the other to the address of a local array (`neg r3; add r3,#50; add r3,#8; add r3,r15`) where the original
+     has one (`ld r3,#58; sub r3,r2; add r3,r15`): `newtry+25-first`; 286 forms, none; v0 `OLD_D5S` (backgammon eval, 2026-12-24).
 Examples (14, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, dqueuer backmgr, dqueuer summary,
   dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, nroff findr, ps prcom, reserv lockpid, troff findr
 

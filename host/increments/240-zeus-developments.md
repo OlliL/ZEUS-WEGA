@@ -50,7 +50,6 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
 | Program | What differs | Measured in |
 |---|---|---|
 | `usr/games/arithmetic` | 3 places in main and skrand; between ccv0 and ccv0p | `compare/arithmetic/findings.json` |
-| `usr/games/backgammon` | 1 function (eval) | `compare/backgammon/findings.json` |
 | `usr/games/lib/adventure` | 1 function (liq2); between ccv0p and ccv0z, like arithmetic | `compare/adventure/SWITCH_CANDIDATES.md` |
 | `usr/games/lib/advheader` | 5 bytes: the header of another build (data 2 bytes longer than in lib/adventure) | `compare/adventure/SWITCH_CANDIDATES.md` |
 | `usr/games/hangman` | 2 functions (startnew, pscore): a float kept in its register, ccv0p does not; the incomplete OLD_D22 of ccv0p | `compare/hangman/findings.json` |
@@ -67,7 +66,7 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
   So the games need a new old libc (a libc-v0, `libc.py cut`), no new compiler: to be decided. fortune is not that of V7, craps, backgammon and hangman are
   not measured; adventure and vhm have no source found.
 - 2026-12-24: the games (`src/common/cmd/games`, both systems): craps (Plexus), quiz, wump (V7), fortune (own source, not that of 3BSD) byte-identical, with quiz.k and
-  fortunes; new libc-v24 and libc-v25 (owner: yes), libc-v1 with rand. Open in OPEN_ZEUS: arithmetic (3 places), hangman (2 functions), backgammon (3 functions): places
+  fortunes; new libc-v24 and libc-v25 (owner: yes), libc-v1 with rand. Open in OPEN_ZEUS: arithmetic (3 places), hangman (2 functions), backgammon (3 functions; identical since 2026-12-24): places
   where the compiler was another one than ccv0 and ccv0p; no source form gives them, no new switch made (owner: only in vz). Not begun: vhm, adventure (no
   source found). Corpora arithmetic, backgammon, craps, fortune, hangman, quiz, wump; issues #684 to #690. The owner: no further program for now.
 - 2026-12-24: a German learn for the WEGA/VMX exists (owner's archive, 1988/89, two states). The newer tree `unixlear` fits our lessons: same lesson numbers and mostly the

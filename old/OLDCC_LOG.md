@@ -3787,3 +3787,10 @@ file is in the history before it.
 - A second witness was looked for in the nonsegmented programs of ZEUS (`add rX,rY; ld r4..r7,TABLE(rX)` behind an sla or mult and in front of a call): join (ccv0, the same with and without the rule), adb
   (ccvm), tbl and codgen (other code at the places looked at), scodgen (not looked at). The address in the argument register itself: none.
 - Left in backgammon: eval.
+
+## 2026-12-24: OLD_D5S: the constant of `array + constant - x` joins the frame offset (backgammon eval; owner: yes, the exception to one witness)
+- `r = newtry+25-first` is fp + offset + (50 - 2*first) in mapregs; ccv0 gave `ld r3,r2; neg r3; add r3,#50; add r3,#8; add r3,r15`, the original has `ld r3,#58; sub r3,r2; add r3,r15`.
+- The offset added to the 50: one constant, but still `neg; add` (template 093, which wants a constant without a name). The 50 added to the offset, whose node carries the name of the frame symbol
+  (fpsym1): template 093 does not match and `ld #; sub` comes by itself. backgammon identical (cmp).
+- Of the 453 calls of ccv0, ccv0a, ccv0p, ccv0z of a whole build only backgammon.o changes, also when `x + constant` is treated alike; that wider form has no witness and is not taken. In the
+  nonsegmented programs of ZEUS (bin, etc, lib, usr/bin, usr/games, usr/lib) `ld rX,#K; sub rX,rY; add rX,fp` stands only here.

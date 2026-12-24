@@ -91,9 +91,9 @@
    "file": "backgammon.c",
    "orig": "0x0e6e",
    "size_orig": 904,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
-   "note": "`newtry+25-first`: the original takes the constants together (`58 - 2*first` plus the frame), ccv0 adds them one after the other.",
+   "note": "",
    "symptoms": []
   },
   "instructions": {

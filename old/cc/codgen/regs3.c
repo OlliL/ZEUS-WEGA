@@ -446,6 +446,19 @@ mapregs(p)
 		m = p->in.left;
 		if (m->in.op == PLUS && m->in.left->in.op == REG && m->in.left->tn.rval == FP && m->in.right->in.op == ICON &&
 		    p->in.right->in.op != ICON) {
+			n = p->in.right;
+			if (n->in.op == MINUS && n->in.left->in.op == ICON && !n->in.left->in.sname) {
+				/* the variable part is constant - x: its constant goes to the offset, (offset + constant - x) + fp (backgammon
+				   eval newtry+25-first) */
+				m->in.right->tn.lval += n->in.left->tn.lval;
+				n->in.left->in.op = FREE;
+				n->in.left = m->in.right;
+				r = m->in.left;
+				m->in.op = FREE;
+				p->in.left = n;
+				p->in.right = r;
+				break;
+			}
 			r = m->in.left;
 			m->in.left = p->in.right;
 			m->in.type = p->in.right->in.type;
