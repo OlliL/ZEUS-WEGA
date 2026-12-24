@@ -1,6 +1,6 @@
-"""Corpus of nroff (host/recon/corpusrun.py): the original /usr/bin/nroff against the build (src/common/cmd/text/roff.d: System III nroff 1.115
-with the WEGA sccsids 2.1 07/08/83; ccvm), on the cases of compare/nroff/tests.txt (host/recon/casefile.py): the requests of the
-manual (NROFF/TROFF User's Manual), the options and the messages of the source."""
+"""Corpus of nroff (host/recon/corpusrun.py): the original /usr/bin/nroff against the shipped build of src/zeus/cmd/roff, on the cases of
+compare/nroff/tests.txt (the requests of the manual, the options, what version 1.123 has more). WEGA has it too since 2026-12-24;
+the original of WEGA is an older one, its differences are in differs.wega.json."""
 import os
 import sys
 
@@ -11,8 +11,8 @@ import casefile  # noqa: E402
 NAME = 'nroff'
 ORIG = 'usr/bin/nroff'
 PROG = 'nroff'
-CANDIDATES = {'wega': 'src/common/cmd/text/roff.d/nroff'}
-SYSTEMS = ('wega',)	# the one of ZEUS is another program: compare/nroffzeus
+CANDIDATES = {'wega': 'src/zeus/cmd/roff/nroff'}
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 INPUT_FILES = ['usr/lib/tmac/tmac.an']	# -man works on the original's macros
 TIMEOUT = 60
 

@@ -212,7 +212,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   password is another one.
 - (ZEUS only) The time zone is PST8PDT; `/etc/inittab` has `tty3`; there is a user zeus; the times in `crontab`, the holidays (of 1984), `L-devices` and the news item `zeus` are those of ZEUS.
 
-### zeus: src/zeus, the sources only ZEUS has
+### zeus: src/zeus, the sources only ZEUS has (nroff and troff: WEGA too)
 
 #### zeus/cmd
 
@@ -230,8 +230,9 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **learn** (new): lessons at the terminal: `learn` asks for the course (files, morefiles, editor, macros, eqn, C, and ftuser for first-time users), explains, lets the user try and checks the result; a course can be
   continued at a lesson number. Of UNIX V7, with a course and messages of Zilog.
 - **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
-  counts in the next relative stop. The nroff of WEGA, and nroffv7 and troffv7, stay in WEGA.
-- **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA is the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`). The troff of WEGA stays in WEGA.
+  counts in the next relative stop; vertical tabs (013) and other control codes in the text are no longer cut ([#563], [#564]). WEGA has it too; nroffv7 and troffv7 stay in WEGA.
+- **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
+  ([#439]). WEGA has it too; the one of V7 is still there as troffv7.
 - **restor**: the restor of ZEUS 3.21. New keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
@@ -242,7 +243,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### Changed Behaviour
 
 - **dumpdir**: only says that `/etc/restor -l` has taken its place.
-- **troff**, **mmt**: `troff -cm` never ends, and `mmt` calls it so; use `mmt -y` or `troff -mm` ([#682]).
+- **troff**, **mmt** (only ZEUS): `troff -cm` never ends, and `mmt` calls it so; use `mmt -y` or `troff -mm` ([#682]).
 
 ##### Known Limitations
 
@@ -310,12 +311,15 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
 [#398]: https://github.com/OlliL/ZEUS-WEGA/issues/398
 [#403]: https://github.com/OlliL/ZEUS-WEGA/issues/403
+[#439]: https://github.com/OlliL/ZEUS-WEGA/issues/439
 [#446]: https://github.com/OlliL/ZEUS-WEGA/issues/446
 [#449]: https://github.com/OlliL/ZEUS-WEGA/issues/449
 [#513]: https://github.com/OlliL/ZEUS-WEGA/issues/513
 [#554]: https://github.com/OlliL/ZEUS-WEGA/issues/554
 [#560]: https://github.com/OlliL/ZEUS-WEGA/issues/560
 [#562]: https://github.com/OlliL/ZEUS-WEGA/issues/562
+[#563]: https://github.com/OlliL/ZEUS-WEGA/issues/563
+[#564]: https://github.com/OlliL/ZEUS-WEGA/issues/564
 [#586]: https://github.com/OlliL/ZEUS-WEGA/issues/586
 [#596]: https://github.com/OlliL/ZEUS-WEGA/issues/596
 [#597]: https://github.com/OlliL/ZEUS-WEGA/issues/597

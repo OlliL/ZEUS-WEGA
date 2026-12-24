@@ -6,10 +6,10 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 
 | System | Version | Corpora |
 |---|---|---:|
-| wega | 3.1 | 59 |
+| wega | 3.1 | 57 |
 | wega | 3.21 | 3 |
-| zeus | 3.1 | 8 |
-| zeus | 3.21 | 282 |
+| zeus | 3.1 | 9 |
+| zeus | 3.21 | 281 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -228,9 +228,8 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | nm | `bin/nm` | common | `src/common/cmd/nm` | zeus | 3.21 |
 | nohup | `bin/nohup` | common | `src/common/cmd/nohup` | zeus | 3.21 |
 | nq | `usr/bin/nq` | common | `src/common/cmd/queuer` | zeus | 3.21 |
-| nroff | `usr/bin/nroff` | common | `src/common/cmd/text` | wega | 3.1 |
+| nroff | `usr/bin/nroff` | zeus | `src/zeus/cmd/roff` | zeus | 3.1 |
 | nroffv7 | `usr/bin/nroffv7` | common | `src/common/cmd/text` | wega | 3.1 |
-| nroffzeus | `usr/bin/nroff` | zeus | `src/zeus/cmd/roff` | zeus | 3.21 |
 | objdu | `usr/bin/objdu` | common | `src/common/cmd/objdu` | zeus | 3.21 |
 | objhdr | `usr/bin/objhdr` | common | `src/common/cmd/objhdr` | zeus | 3.21 |
 | objsu | `usr/bin/objsu` | common | `src/common/cmd/objsu` | zeus | 3.21 |
@@ -312,9 +311,8 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | timex | `usr/bin/timex` | common | `src/common/cmd/timex` | wega | 3.1 |
 | touch | `bin/touch` | common | `src/common/cmd/touch` | zeus | 3.21 |
 | tr | `bin/tr` | common | `src/common/cmd/tr` | zeus | 3.21 |
-| troff | `usr/bin/troff` | common | `src/common/cmd/text` | wega | 3.1 |
+| troff | `usr/bin/troff` | zeus | `src/zeus/cmd/roff` | zeus | 3.21 |
 | troffv7 | `usr/bin/troffv7` | common | `src/common/cmd/text` | wega | 3.1 |
-| troffzeus | `usr/bin/troff` | zeus | `src/zeus/cmd/roff` | zeus | 3.21 |
 | true | `usr/bin/true` | common | `src/common/cmd/true.sh` | zeus | 3.21 |
 | tsort | `usr/bin/tsort` | common | `src/common/cmd/tsort` | zeus | 3.21 |
 | tty | `usr/bin/tty` | common | `src/common/cmd/tty` | zeus | 3.21 |

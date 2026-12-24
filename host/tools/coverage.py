@@ -170,7 +170,7 @@ def find_source(rel):
     if p:
         return p
     p = _find_source(rel)
-    return newp(p) if p else None
+    return newp(p) if p else zeus_source(rel)	# WEGA too has a few from there (nroff, troff)
 
 
 def zeus_source(rel):

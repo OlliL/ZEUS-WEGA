@@ -3728,3 +3728,6 @@ file is in the history before it.
   more, since the installed program is ZEUS's: ccv0p D12K, D16A, D23, D2A, D2PT, D2QO, D2X, D3KC, D3SL, D5A, D5G, D5T, D6S (the passes
   of WEGA's cc), sccvc D20S, D2S, D2U, D45, D49, D50, D6S (cas), sccv1 D24, D25, D2CW, D8L (slibPW). The matrix takes only modules of installed
   files: `old/cc` (62 modules by ccv0p) and `old/cas` (28 by sccvc) are still built with these switches, so 0 there does not mean unused.
+
+- 2026-12-24: WEGA takes the nroff and troff of ZEUS (ccvw); the old sources of nroff (System III, ccv1m) and troff (V7, ccv0) are no longer in the tree. They were
+  witnesses of ccv1m and ccv0 (troff roman0, findr, setov, quant, storeline ...): the sources and findings are in the tag `v3.1-wega`. The switches stay.

@@ -1,0 +1,84 @@
+{
+ "brace-esc": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "filename": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "files": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "name-long": {
+  "diff": [
+   "-l 0",
+   "-u 0",
+   "-back 0",
+   "-a 0",
+   "-u 0",
+   "-b 0",
+   "+l ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "+u u",
+   "+back ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+   "+a t.in",
+   "+u u",
+   "+b t.in"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24), the original is an older version"
+ },
+ "nx-args": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "nx-missing": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "nx-tabs": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "shift": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "so-deep": {
+  "diff": [
+   "-s0 0",
+   "-s1 0",
+   "+s0 t.in",
+   "+s1 s1",
+   "-s4 0",
+   "+s4 s4",
+   "-back 0",
+   "-back 0",
+   "-back 0",
+   "-",
+   "-",
+   "+back s4",
+   "+s6 s6",
+   "+back s3",
+   "+back s2",
+   "+back s1"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24), the original is an older version"
+ },
+ "x-fields": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "x-next": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "x-unix": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "x-vt": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}

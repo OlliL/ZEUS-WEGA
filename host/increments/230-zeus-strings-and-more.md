@@ -127,3 +127,6 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
   measurements (no new compiler; a new switch only in vz); acctcom stays put aside.
 - 2026-12-24: checkall with the corpora over nroff and troff: only mm failed, the shipped nroff read the compacted macros of the original (`-cm`), which hold
   addresses of its program. Now src/zeus/cmd/roff makes cmp.[nt].[dt].m itself; identical but cmp.t.d.m, which is of another troff in ZEUS too (issue #682).
+- 2026-12-24: owner: WEGA gets the nroff and troff of ZEUS too. src/common/cmd/text/Makefile makes src/zeus/cmd/roff with VARIANT=wega; the old sources (roff.d
+  n1.c ..., troff.d) are gone (tag `v3.1-wega`), roffv7.d stays. The corpora nroffzeus and troffzeus are now nroff and troff. Issues #439, #563, #564 closed, #612 is #682.
+  The old troff (ccv0) and nroff (ccv1m) were witnesses of switches of the old compilers: for them the tag.

@@ -267,11 +267,11 @@ Remedy:
      prologue stores all parameters by ldm and procopt renames p (cas opmatch).
   7. In a leaf function with `register y; y = yr;` (procopt: y in r4) the original uses r7 in a few places: there the
      source names the parameter, not its copy (cal jan1: `if(yr > 1800) d -= (yr-1701)/100;`, `cp r7,#%0708`).
-Examples (38, generated): LOAD rdword, LOAD cksum, LOAD dsum, cal jan1, cas putrow, cas pstlook, cas ohdrinit, cas
+Examples (37, generated): LOAD rdword, LOAD cksum, LOAD dsum, cal jan1, cas putrow, cas pstlook, cas ohdrinit, cas
   nlwrite, codgen efcode, codgen adrput, codgen gencall, codgen sucomp, codgen match, codgen rbusy, codgen allo, codgen
   rclass, codgen allocreg, codgen freereg, codgen rwprint, codgen regjam, codgen tabclear, codgen nxwork, codgen fcmd,
   codgen gswitch, codgen rfind, codgen regrestore, codgen regsave, gopt initopts, gopt prgraph, nroffv7 main, objhdr
-  basename, plz suffix, popt regof, ps kvtop, spopt regof, troff main, troffv7 main, whois hasmeta
+  basename, plz suffix, popt regof, ps kvtop, spopt regof, troffv7 main, whois hasmeta
 
 ### S-REG-ARGS  the arguments are in other registers or spill slots
 Keywords: argument, parameter, extra argument, one argument too many, useless load, rr6, rr4, r5, r3, r7, spill, spilled offsets, parameter order, type, long, int, callee
@@ -352,16 +352,15 @@ Remedy, in this order:
   14. The switch value in r0 copied to r1 (`ld r1,r0; rl r1,#2`) where we copy it to another register: the scodgen of ZEUS 3.21
      (08/28/84), `OLD_D6Z` of sccvz; no source form (cas genwop, genbop; 40 tried, 2026-12-23). Measure with ZEUS's own scc
      (`z8k-emu -r tmp/zeus321_root /bin/scc`) before searching a form.
-Examples (75, generated): acctdusg makdlst, acctdusg charge, acctdusg inblks, acctprc2 output, adb stfind, adb getreg,
+Examples (66, generated): acctdusg makdlst, acctdusg charge, acctdusg inblks, acctprc2 output, adb stfind, adb getreg,
   adb findsym, awk relop, awk assign, awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc,
   cas genlop, cas genwop, cas genbop, chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code
   main, codgen mycanon, codgen szty, codgen tbytes, codgen reclaim, eqn funny, eqn shift2, gopt asgfold, gopt clrmat,
   gopt tmpsearch, gopt initallist, gopt addallist, gopt pralvars, gopt setlbit, gopt clrlbit, gopt linkreachdefs, gopt
   solvereach, gopt solvelive, gopt clearblocks, gopt marklpblocks, gopt liveonexit, gopt orderbl, gopt ceval, gopt
   mkconstopnd, gopt nodeno, gopt prcgraph, join output, ld chk_ranlib, lint1 opact, lint1 lprt, lint2 chkcompat, lp_nf
-  setopt, m4 yyparse, nroff ptout1, paste main, sld lay_out, text setopt, text_nf setopt, troff mesg, troff caseso,
-  troff casedi, troff atoi1, troff quant, troff donum, troff chkpn, troff setov, vls getwd, vls wsavescrn, vnews
-  wsavescrn, yacc setup, yacc hideprod, zmprint main
+  setopt, m4 yyparse, paste main, sld lay_out, text setopt, text_nf setopt, vls getwd, vls wsavescrn, vnews wsavescrn,
+  yacc setup, yacc hideprod, zmprint main
 
 ### S-REG-ARRAY  another scratch register, because neighbouring globals are one array
 Keywords: scratch register, r3 against r2, r3/r4 against r4/r6, neighbouring globals, consecutive addresses, array, struct, element,
@@ -416,14 +415,13 @@ Remedy:
      readtab, mapsym `if (p->tn.rval == 0) return;`); the label behind the return makes codgen forget the argument register.
      A condition of several calls with ||: `if (a) goto bad; if (b(p) || c(p)) { bad: return(0); }` loads p again for b, one if with || keeps it
      (restor ishead; 16 forms by script).
-Examples (55, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
+Examples (51, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, bcheck chkdict, codgen readsyms, codgen readtab, codgen readnums, codgen mapsym,
   eqn move, eqn paren, eqn shift2, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt mkhash,
   gopt testbit, gopt checkops, gopt initallist, gopt addallist, gopt deledge, gopt mkdomtree, gopt domspace, gopt
   islive, gopt vnumber, gopt canopt, gopt clropt, gopt fillindvar, gopt chklpdefs, gopt setedges, gopt canshare, ld
   chk_ranlib, neqn integral, restorzeus longt, restorzeus ishead, sh assign, sld chk_ranlib, spellprog an, spellprog
-  ize, spellprog y_to_e, spellprog bility, spellprog skipv, troff roman0, troff quant, troff getcw, troff setfont, whois
-  getline, whois setstr
+  ize, spellprog y_to_e, spellprog bility, spellprog skipv, whois getline, whois setstr
 
 <a id="expressions"></a>
 ## Expressions
@@ -466,7 +464,7 @@ Remedy:
      unsigned arithmetic (nroff and troff of ZEUS 3.21, `vlist[abs(HASH(..))]`: -37 for 65499 % 300 = 99). `& 0177777` around the
      unsigned difference folds it right and gives no code where it is computed at run time; the casts to unsigned do not (2026-12-24).
 Examples (13, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, dqueuer backmgr, dqueuer summary,
-  dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, nroffzeus findr, ps prcom, troffzeus findr
+  dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, nroff findr, ps prcom, troff findr
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
 Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,
@@ -510,8 +508,7 @@ Remedy: `if ((p[4] & 0x80) != 0)` gives `and; test`, `if (p[4] & 0x80)` gives `b
   compilers and in place (OLD_D2X); with the shipped cc the comparison `!= 0` does it.
   Also: `extsb r3; and r3,#7; ld r2,r3; test r3; jr eq`: a `switch` on the masked value with an empty `case 0` and a `default` (ranlib of
   ZEUS 3.21: `switch (sym.sn_type & N_TYPE) { case N_UNDF: break; default: stash(&sym); }`); no form of `if` gives the copy.
-Examples (7, generated): chkin copyfile, chkout wfprintf, gopt sameopnd, ranlib main, ranlib nextel, troff ptps, upkeep
-  modify
+Examples (6, generated): chkin copyfile, chkout wfprintf, gopt sameopnd, ranlib main, ranlib nextel, upkeep modify
 
 ### S-EXPR-ORDER  the operands, the address arithmetic or the stores in another order
 Keywords: operand order, order of evaluation, commutative, address arithmetic, index, base, (char *)TAB + offset,
@@ -1010,15 +1007,14 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   stored by `ld 0(r15),r7`, not `ld @r15,r7`: the parameter is a structure of two characters (swap).
   `ldk r4,#0; jr eq` with no instruction that sets the flags between: `x & 0 ? a : b` (a flag that is defined as 0, B_WRITE); popt
   makes the ldk of `and r4,#0` and loses the flags (issue #668; crash prbufhdr, 2026-12-24).
-Examples (65, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
+Examples (62, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
   cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, crash init, dfilter main,
   eqn bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt
   insrtlive, gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld
-  next_entry, ld index16, ld load2, libdm _intty, libdm read, libdm write, libdm swap, nroff caserr, nroff casenr,
-  passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen argscan, scparse buildtree, scparse optim, script
-  main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, tarzeus
-  dorep, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, volcopy tapeck,
-  whois setstr
+  next_entry, ld index16, ld load2, libdm _intty, libdm read, libdm write, libdm swap, passwd main, popt rmove, popt
+  usesreg, ps prcom, ps access, scodgen argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute,
+  sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, tarzeus dorep, uimage putsym, uimage
+  readhdr, uimage setsects, uimage process, upkeep readc, volcopy tapeck, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, memory fault, segmentation violation, null pointer, address 0, copyright, 21f7, unstable, now and then, kernel differs
@@ -1037,7 +1033,7 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (126, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (124, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, crash prbufhdr, crash prcallout, crash prinode, crash hextol,
   crash search, crash pseek, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags yylex, cu main, datem main,
@@ -1045,11 +1041,10 @@ Examples (126, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap
   monikers, ff format, ff error, file plzcom, file english, frec main, frec datablk, frec saveblks, frec make, frec
   pave, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt
   setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, learn dounit, libcurses wdelch, libdm
-  _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, nroffzeus
-  nextfile, nroffzeus casenx, nroffzeus caseso, passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt
-  dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main, restorzeus checkw, restorzeus setfree,
-  restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat,
-  strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7
-  casefp, troffv7 dilook, troffzeus nextfile, troffzeus casenx, troffzeus caseso, uimage readhdr, uimage setsects,
-  uimage process, uimage args, volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois modify,
-  whois field, whois any, whois update, whois unlock, xq parseopt
+  _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroff nextfile, nroff casenx,
+  nroff caseso, nroffv7 dilook, passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps
+  kvseek, quot main, quot getnmount, restorzeus main, restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen
+  regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main,
+  tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff nextfile, troff casenx, troff caseso, troffv7 casefp,
+  troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, volcopy main, volcopy copy, volcopy
+  fcopy, volcopy piperr, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock, xq parseopt

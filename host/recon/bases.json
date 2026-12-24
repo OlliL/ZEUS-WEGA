@@ -2361,48 +2361,6 @@
  "src/common/cmd/text/roff.d/fonts.d/ftXM.c": {
   "base": "V7 usr/src/cmd/troff/font/ftXM.c"
  },
- "src/common/cmd/text/roff.d/hytab.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/hytab.c"
- },
- "src/common/cmd/text/roff.d/n1.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n1.c"
- },
- "src/common/cmd/text/roff.d/n10.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n10.c"
- },
- "src/common/cmd/text/roff.d/n2.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n2.c"
- },
- "src/common/cmd/text/roff.d/n3.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n3.c"
- },
- "src/common/cmd/text/roff.d/n4.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n4.c"
- },
- "src/common/cmd/text/roff.d/n5.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n5.c"
- },
- "src/common/cmd/text/roff.d/n6.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n6.c"
- },
- "src/common/cmd/text/roff.d/n7.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n7.c"
- },
- "src/common/cmd/text/roff.d/n8.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n8.c"
- },
- "src/common/cmd/text/roff.d/n9.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/n9.c"
- },
- "src/common/cmd/text/roff.d/ni.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/ni.c"
- },
- "src/common/cmd/text/roff.d/nii.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/nii.c"
- },
- "src/common/cmd/text/roff.d/ntab.c": {
-  "base": "sys3 usr/src/cmd/text/roff.d/ntab.c"
- },
  "src/common/cmd/text/roff.d/suftab.c": {
   "base": "sys3 usr/src/cmd/text/roff.d/suftab.c"
  },
@@ -2621,51 +2579,6 @@
  },
  "src/common/cmd/text/tbl.d/tv.c": {
   "base": "sys3 usr/src/cmd/text/tbl.d/tv.c"
- },
- "src/common/cmd/text/troff.d/hytab.c": {
-  "base": "V7 usr/src/cmd/troff/hytab.c"
- },
- "src/common/cmd/text/troff.d/n1.c": {
-  "base": "V7 usr/src/cmd/troff/n1.c"
- },
- "src/common/cmd/text/troff.d/n2.c": {
-  "base": "V7 usr/src/cmd/troff/n2.c"
- },
- "src/common/cmd/text/troff.d/n3.c": {
-  "base": "V7 usr/src/cmd/troff/n3.c"
- },
- "src/common/cmd/text/troff.d/n4.c": {
-  "base": "V7 usr/src/cmd/troff/n4.c"
- },
- "src/common/cmd/text/troff.d/n5.c": {
-  "base": "V7 usr/src/cmd/troff/n5.c"
- },
- "src/common/cmd/text/troff.d/n7.c": {
-  "base": "V7 usr/src/cmd/troff/n7.c"
- },
- "src/common/cmd/text/troff.d/n8.c": {
-  "base": "V7 usr/src/cmd/troff/n8.c"
- },
- "src/common/cmd/text/troff.d/n9.c": {
-  "base": "V7 usr/src/cmd/troff/n9.c"
- },
- "src/common/cmd/text/troff.d/ni.c": {
-  "base": "V7 usr/src/cmd/troff/ni.c"
- },
- "src/common/cmd/text/troff.d/nii.c": {
-  "base": "V7 usr/src/cmd/troff/nii.c"
- },
- "src/common/cmd/text/troff.d/suftab.c": {
-  "base": "V7 usr/src/cmd/troff/suftab.c"
- },
- "src/common/cmd/text/troff.d/t10.c": {
-  "base": "V7 usr/src/cmd/troff/t10.c"
- },
- "src/common/cmd/text/troff.d/t6.c": {
-  "base": "V7 usr/src/cmd/troff/t6.c"
- },
- "src/common/cmd/text/troff.d/tab3.c": {
-  "base": "V7 usr/src/cmd/troff/tab3.c"
  },
  "src/common/cmd/time.c": {
   "base": "V7 usr/src/cmd/time.c",
@@ -4041,5 +3954,47 @@
  },
  "src/common/cmd/leave.c": {
   "base": "4.1cBSD usr/src/ucb/leave.c"
+ },
+ "src/zeus/cmd/roff/hytab.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/hytab.c"
+ },
+ "src/zeus/cmd/roff/n1.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n1.c"
+ },
+ "src/zeus/cmd/roff/n10.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n10.c"
+ },
+ "src/zeus/cmd/roff/n2.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n2.c"
+ },
+ "src/zeus/cmd/roff/n3.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n3.c"
+ },
+ "src/zeus/cmd/roff/n4.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n4.c"
+ },
+ "src/zeus/cmd/roff/n5.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n5.c"
+ },
+ "src/zeus/cmd/roff/n6.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n6.c"
+ },
+ "src/zeus/cmd/roff/n7.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n7.c"
+ },
+ "src/zeus/cmd/roff/n8.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n8.c"
+ },
+ "src/zeus/cmd/roff/n9.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/n9.c"
+ },
+ "src/zeus/cmd/roff/ni.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/ni.c"
+ },
+ "src/zeus/cmd/roff/nii.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/nii.c"
+ },
+ "src/zeus/cmd/roff/ntab.c": {
+  "base": "sys3 usr/src/cmd/text/roff.d/ntab.c"
  }
 }

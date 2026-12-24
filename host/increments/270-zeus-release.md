@@ -44,3 +44,5 @@ beside it; the tag `v3.21` (both systems under one version number, 178).
   (751/755, 4751/4755); nothing gets writable for all. The uucp programs must have ZEUS's 4115 (they are ZEUS's now, WEGA had 555). setuid new: kdb, dumpdir.
   No exception for WEGA, also not for L.sys and USERFILE (604; owner 2026-12-23; CHANGELOG.md). `make install` gives the uucp programs 4555 so far, ZEUS has 4115.
   With the list, one line for the changelog: programs can be read by all users (755 for 751), kdb and dumpdir are setuid.
+- 2026-12-24: for the decision at the end what moves from `src/zeus` to `src/common` (owner): `src/zeus/cmd/roff` is built for both systems
+  (WEGA from `src/common/cmd/text/Makefile`). `src/common/cmd/killall.c` (ZEUS's, for both) is in common already.

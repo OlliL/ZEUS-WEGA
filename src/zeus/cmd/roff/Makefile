@@ -1,6 +1,6 @@
 # roff: nroff and troff of ZEUS 3.21, from one source: roff.src 1.123 of 02/26/81 (System V) with the start-up and the sccsids 2.2 of Zilog
 # (05/30/84); base the System III version of ../../../common/cmd/text/roff.d (nroff of WEGA) and the 1.123 of Ultrix 3.1. The other files of the text
-# subsystem (tables of the terminals and fonts, suftab, macros) are those of ../../../common/cmd/text. See compare/nroffzeus/findings.json.
+# subsystem (tables of the terminals and fonts, suftab, macros) are those of ../../../common/cmd/text. See compare/nroff/findings.json.
 #
 #   make                       build ./nroff and ./troff
 #   make install PREFIX=dir    install dir/usr/bin/nroff and dir/usr/bin/troff (755, stripped)
@@ -199,13 +199,13 @@ cmp.n.d.m: nroff ntar $(MACROS)/mmn.src $(MACROS)/macrunch
 	cp mac.n/cmp.n.t.m cmp.n.t.m ; cp mac.n/cmp.n.d.m $@
 	rm -rf mac.n
 
-# the data file of ZEUS 3.21 is that of another troff (issue #682): kept as it is, the shipped build makes its own
+# the data file of ZEUS 3.21 is that of another troff (issue #682): kept as it is; the shipped build makes its own, and WEGA, whose mmt works
 cmp.t.d.m: troff ntar $(MACROS)/mmt.src $(MACROS)/macrunch
 	rm -rf mac.t ; mkdir mac.t ; echo "time 461264400" > mac.t/machine
 	cp $(MACROS)/mmt.src $(MACROS)/macrunch troff ntar mac.t
 	cd mac.t ; Z8K_MACHINE=. ROFF="$(RUN) ./" RUN="$(RUN)" sh ./macrunch -t m mmt
 	cp mac.t/cmp.t.t.m cmp.t.t.m
-	if [ -n "$(SHIP)" ]; then cp mac.t/cmp.t.d.m $@ ; else cp orig/cmp.t.d.m $@ ; fi
+	if [ -n "$(SHIP)" ] || [ $(VARIANT) = wega ]; then cp mac.t/cmp.t.d.m $@ ; else cp orig/cmp.t.d.m $@ ; fi
 	rm -rf mac.t
 
 install: all
