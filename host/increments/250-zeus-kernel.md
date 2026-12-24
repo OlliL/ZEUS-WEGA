@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 240). Planned 2026-12-22 (increment 200). Changed 2026-12-24 (owner): the kernels of ZEUS and WEGA stay apart; bringing `sys` of both together is
+active for step 1 (after 240). Planned 2026-12-22 (increment 200). Changed 2026-12-24 (owner): the kernels of ZEUS and WEGA stay apart; bringing `sys` of both together is
 [290](290-one-kernel.md), at the very end.
 
 ## Goal
@@ -22,7 +22,9 @@ Only the headers are common (`src/common/head/sys`).
 ## Rules
 
 - Nothing moves from `src/wega/uts` to another place, there is no `src/common/uts`; the source of WEGA is the start for that of ZEUS (SRC-1), copied to `src/zeus/uts`.
-- WEGA's kernel is changed only for what does not work otherwise (as `getsw` was), each addition with its reason.
+- The sources of ZEUS are kept so that their diff against `src/wega/uts` is as small as possible (owner 2026-12-24): the file of WEGA with its comments and forms, changed only where the
+  bytes of ZEUS ask for it; byte identity with ZEUS goes first. Of two forms that give the bytes, the one nearer to WEGA.
+- WEGA's kernel is not changed (owner 2026-12-24), unless it must be: e.g. for a system call that a new program needs (as `getsw` was); each addition with its reason.
 
 ## Read first
 
@@ -50,6 +52,17 @@ Only the headers are common (`src/common/head/sys`).
 - `ulimit` (64): the function of both kernels is the same; neither sets the 5000 blocks of ulimit(2) at the start nor checks a write (#637).
 - WEGA's LIB1, LIB2 and BOOTLIB are made by `ar` (no fixed member headers since 2026-12-23).
 
+### Measured on LIB1 (2026-12-24)
+
+- 27 modules (WEGA: 27; `timer.o` is gone, `srdwr.o` is new: sread, swrite, the system calls 65 and 66). The dates of the members: 06/15/84 (most, in one run) to 10/16/84 (sig).
+- Compiler: `sccvl` (scparse and scodgen of vl, the shipped spopt); sccvz differs in the code of nami, iget, sys3, fio; sccvk fits fewer.
+- The functions dvi, evi, rvi, in, inb, out, outb are put in line on the assembler text (`src/zeus/uts/sys/inline.sed`): dvi `ldctl r2,fcw; di vi`, evi `ldctl r2,fcw; ei vi`, rvi `ldctl fcw,r7`.
+- NSIG is in `<sys/signal.h>`, which each module that needs `<sys/user.h>` includes itself. The undefined symbols of a module name the headers with externals it includes, in their order.
+- Unused words of a frame are those of OLD_D1S (`old/OLDCC_REGSLOTS.md`): they depend on the headers without externals too (ureg: `<sys/stat.h>` gives the 6 bytes of ldsdr), not on spare locals.
+- The run queue: `run_q`, an array of `struct rq` (`<sys/sched.h>`), one entry per process group (sleep, setrq, runable, swtch of slp.c, setpgrp of sys4.c), in place of `runq` of WEGA.
+- Candidate for the owner (DIF-5): OLD_D24 leaves out the mask of the frame address in a structure copy (`local3.c`, case 'L'), found on vc; srdwr (sread, swrite) of vl has the mask. The rule
+  would hold for vc only.
+
 ## Steps
 
 1. [ ] `sys` (LIB1) in `src/zeus/uts/sys`, from WEGA's `sys` and the binary, byte-identical with ZEUS's LIB1.
@@ -67,3 +80,4 @@ Only the headers are common (`src/common/head/sys`).
 
 - 2026-12-22: planned; rewritten to one kernel source for both systems.
 - 2026-12-24: changed to a kernel per system (owner); the common `sys` moved to 290.
+- 2026-12-24: step 1 begun: 12 of 27 modules of LIB1 byte-identical (`src/zeus/uts/sys`), 7 more differ in frames or one instruction.

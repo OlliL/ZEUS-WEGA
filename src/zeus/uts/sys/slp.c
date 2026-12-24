@@ -1,0 +1,503 @@
+/******************************************************************************
+*******************************************************************************
+
+	W E G A - Quelle	(C) ZFT/KEAW Abt. Basissoftware - 1988
+
+	KERN 3.2	Modul: slp.c
+
+
+	Bearbeiter:
+	Datum:		$D$
+	Version:	$R$
+
+*******************************************************************************
+******************************************************************************/
+
+char slpwstr[] = "@[$]slp.c		Rev : 4.6	06/14/84 20:11:21";
+
+#include <sys/param.h>
+#include <sys/signal.h>
+#include <sys/sysinfo.h>
+#include <sys/systm.h>
+#include <sys/dir.h>
+#include <sys/state.h>
+#include <sys/proc.h>
+#include <sys/mmu.h>
+#include <sys/s.out.h>
+#include <sys/text.h>
+#include <sys/map.h>
+#include <sys/inode.h>
+#include <sys/file.h>
+#include <sys/buf.h>
+#include <sys/user.h>
+#include <sys/filsys.h>
+#include <sys/ino.h>
+#include <sys/sched.h>
+extern struct rq run_q[];
+
+#define SQSIZE 0100
+struct proc *slpque[SQSIZE+1];
+
+#define HASH(x)	(( (int) x >> 5) & (SQSIZE-1))
+
+extern unsigned Nproc;
+
+sleep(chan, pri)
+caddr_t chan;
+int pri;
+{
+	register struct proc *rp;
+	register s, h;
+	register sig;
+
+	rp = u.u_procp;
+	s = dvi();
+	if (chan==0)
+		panic("zero wchan");
+	rp->p_stat = SSLEEP;
+	rp->p_wchan = chan;
+/*	if (chan==0)
+		panic("Sleeping on wchan 0");
+	rp->p_pri = pri;
+	h = HASH(chan);
+*/
+	rp->p_pri = pri;
+	if (chan == &runout)
+		h = 0x40;
+	else
+		h = HASH(chan);
+	rp->p_link = slpque[h];
+	slpque[h] = rp;
+	if(pri > PZERO) {
+		if(rp->p_sig != 0 && (sig=issig()) != 0)
+	           if((sig & ~(SIGHUP|SIGILL)) || !(rp->p_flag&STRC)) {
+			rp->p_wchan = 0;
+			rp->p_stat = SRUN;
+			slpque[h] = rp->p_link;
+			rp->p_link = 0;
+			evi();
+			goto psig;
+		}
+		evi();
+		if(runin != 0) {
+			runin = 0;
+			wakeup((caddr_t)&runin);
+		}
+		swtch();
+		if(rp->p_sig  !=0 && (sig=issig()) != 0)
+		   if((sig & ~(SIGHUP|SIGILL)) || !(rp->p_flag & STRC))
+			goto psig;
+	} else {
+		evi();
+		swtch();
+	}
+	rvi(s);
+	return;
+
+psig:
+	resume(u.u_procp->p_addr, u.u_qsav);
+}
+
+wakeup(chan)
+register caddr_t chan;
+{
+	register struct proc *p, *q;
+ 	register i;
+	register int s;
+	struct proc *sp;
+
+	s = dvi();
+	if (chan == &runout)
+		i = 0x40;
+	else
+		i = HASH(chan);
+	p = slpque[i];
+	q = NULL;
+	while(p != NULL) {
+		if(p->p_wchan==chan && p->p_stat!=SZOMB) {
+			if (q == NULL)
+				sp = slpque[i] = p->p_link;
+			else
+				sp = q->p_link = p->p_link;
+			p->p_wchan = 0;
+			setrun(p);
+			p = sp;
+			continue;
+		}
+		q = p;
+		p = p->p_link;
+	}
+	rvi(s);
+}
+
+setrq(p)
+register struct proc *p;
+{
+	register struct proc *q;
+	register struct rq *rq;
+	register s;
+
+	rq = run_q;
+	s=dvi();
+	if (p->p_pri < PUSER) {
+		if (p->p_link = rq->rq_link)
+			rq->rq_link->p_rlink = p;
+	} else {
+		rq = p->p_rqh;
+		if (p->p_link = rq->rq_link)
+			rq->rq_link->p_rlink = p;
+	}
+	rq->rq_link = p;
+	p->p_rlink = NULL;
+	rvi(s);
+}
+
+/*
+ * is there a process in core and ready to run in the list
+ */
+runable(p)
+register struct proc *p;
+{
+	for (; p!=NULL; p=p->p_link)
+		if (p->p_stat==SRUN && (p->p_flag&SLOAD))
+			return(1);
+	return(0);
+}
+
+setrun(p)
+register struct proc *p;
+{
+	register caddr_t w;
+
+	if (p->p_stat==0 || p->p_stat==SZOMB) {
+		printf("Running a dead proc");
+		panic("Running a dead proc");
+	}
+	if (w = p->p_wchan) {
+		wakeup(w);
+		return;
+	}
+	p->p_stat = SRUN;
+	setrq(p);
+	if(p->p_pri < curpri || (curpri < PUSER && p->p_pri == curpri))
+		runrun++;
+	if(runout != 0 && (p->p_flag&SLOAD) == 0) {
+		runout = 0;
+		wakeup((caddr_t)&runout);
+	}
+}
+
+setpri(pp)
+register struct proc *pp;
+{
+	register p;
+
+	p = (pp->p_cpu & 0377)/16;
+	p += PUSER + pp->p_nice - NZERO;
+	if(p > 127)
+		p = 127;
+	if(p < curpri)
+		runrun++;
+	pp->p_pri = p;
+	return(p);
+}
+
+sched()
+{
+	register struct proc *rp, *p;
+	register outage, inage;
+	register maxsize;
+	int size;
+
+
+loop:
+	dvi();
+	outage = -20000;
+	for (rp = &proc[0]; rp < &proc[Nproc]; rp++)
+	if (rp->p_stat==SRUN && (rp->p_flag&SLOAD)==0 &&
+	    rp->p_time - (rp->p_nice-NZERO)*8 > outage) {
+		p = rp;
+		outage = rp->p_time - (rp->p_nice-NZERO)*8;
+	}
+	if (outage == -20000) {
+		runout++;
+		sleep((caddr_t)&runout, PSWP);
+		goto loop;
+	}
+	evi();
+
+	if (swapin(p))
+		goto loop;
+
+
+	dvi();
+	p = NULL;
+	maxsize = -1;
+	inage = -1;
+	for (rp = &proc[0]; rp < &proc[Nproc]; rp++) {
+		if (rp->p_stat==SZOMB
+		 || (rp->p_flag&(SSYS|SLOCK|SULOCK|SLOAD))!=SLOAD)
+			continue;
+		if (rp->p_textp && rp->p_textp->x_flag&XLOCK)
+			continue;
+		if (rp->p_stat==SSLEEP&&rp->p_pri>=PZERO || rp->p_stat==SSTOP) {
+			if ((size = mcf(coremap, rp->p_addr, rp->p_size)) > maxsize) {
+				p = rp;
+				maxsize = size;
+			}
+		} else if (maxsize<0 && (rp->p_stat==SRUN||rp->p_stat==SSLEEP)) {
+			if (rp->p_time+rp->p_nice-NZERO > inage) {
+				p = rp;
+				inage = rp->p_time+rp->p_nice-NZERO;
+			}
+		}
+	}
+	evi();
+	if (maxsize>=0 || (outage>=3 && inage>=2)) {
+		p->p_flag &= ~SLOAD;
+		xswap(p, 1, 0);
+		goto loop;
+	}
+	dvi();
+	runin++;
+	sleep((caddr_t)&runin, PSWP);
+	goto loop;
+}
+
+swapin(p)
+register struct proc *p;
+{
+	register struct text *xp;
+	register int a;
+	register int x;
+
+	if ((a = malloc(coremap, p->p_size)) == NULL)
+		return(0);
+	if (xp = p->p_textp) {
+		xlock(xp);
+		if (xp->x_ccount==0) {
+			if ((x = malloc(coremap, xp->x_size)) == NULL) {
+				xunlock(xp);
+				mfree(coremap, p->p_size, a);
+				return(0);
+			}
+			xp->x_caddr = x;
+			if ((xp->x_flag&XLOAD)==0)
+				swap(swapdev,xp->x_daddr,x,xp->x_size,B_READ);
+		}
+		xp->x_ccount++;
+		xunlock(xp);
+	}
+	swap(swapdev, p->p_addr, a, p->p_size, B_READ);
+	mfree(swapmap, ctod(p->p_size), p->p_addr);
+	p->p_addr = a;
+	p->p_flag |= SLOAD;
+	p->p_time = 0;
+	return(1);
+}
+
+qswtch()
+{
+
+	sysinfo.qswitch++;
+	setrq(u.u_procp);
+	swtch();
+}
+
+swtch()
+{
+	register n;
+	register struct proc *p, *q;
+	struct proc  *pp, *pq;
+	struct rq *rq, *rqp;
+
+	if (u.u_procp != &proc[0]) {
+		if (save(u.u_rsav)) {
+			sysinfo.pswitch++;
+			setscr();
+			if(u.u_segmented) {
+				invsdrs();
+				segureg();
+				return;
+			}
+			sureg();
+			return;
+		}
+		resume(proc[0].p_addr, u.u_qsav);
+	}
+	if (save(u.u_qsav)==0 && save(u.u_rsav)) {
+		setscr();
+		return;
+	}
+loop:
+	dvi();
+	runrun = 0;
+	pp = NULL;
+	n = 32000;
+	rqp = NULL;
+	rq = run_q;
+	if (p = rq->rq_link)
+		rqp = rq;
+	for(; p!=NULL; p=p->p_link) {
+		if((p->p_stat==SRUN) && (p->p_flag&SLOAD)) {
+			if(p->p_pri <= n) {
+				pp = p;
+				n = p->p_pri;
+			}
+		}
+	}
+	if (pp == NULL) {
+		for (rq++; rq!=NULL; rq=rq->rq_nxt)
+			if (runable(rq->rq_link) && n >= rq->rq_cpu) {
+				rqp = rq;
+				n = rq->rq_cpu;
+				p = rq->rq_link;
+			}
+		n = 32000;
+		for(; p!=NULL; p=p->p_link) {
+			if((p->p_stat==SRUN) && (p->p_flag&SLOAD)) {
+				if(p->p_pri <= n) {
+					pp = p;
+					n = p->p_pri;
+				}
+			}
+		}
+	}
+	p = pp;
+	if(p == NULL) {
+		sysinfo.idle++;
+		idle();
+		goto loop;
+	}
+	if(p->p_rlink == NULL) {
+		if (rqp->rq_link = p->p_link)
+			rqp->rq_link->p_rlink = NULL;
+	} else {
+		if (p->p_rlink->p_link = p->p_link)
+			p->p_link->p_rlink = p->p_rlink;
+	}
+	curpri = n;
+	evi();
+	n = p->p_flag&SSWAP;
+	p->p_flag &= ~SSWAP;
+	resume(p->p_addr, n? u.u_ssav: u.u_rsav);
+}
+
+newproc()
+{
+	register a1, a2;
+	register struct proc *p, *up;
+	struct proc *rpp, *rip;
+	int n;
+
+	p = NULL;
+retry:
+	mpid++;
+	if(mpid >= 30000) {
+		mpid = 0;
+		goto retry;
+	}
+	for(rpp = &proc[0]; rpp < &proc[Nproc]; rpp++) {
+		if(rpp->p_stat == NULL && p==NULL)
+			p = rpp;
+		if (rpp->p_pid==mpid || rpp->p_pgrp==mpid)
+			goto retry;
+	}
+	if ((rpp = p)==NULL)
+		panic("no procs");
+
+	rip = u.u_procp;
+	up =rip;
+	rpp->p_stat = SRUN;
+	rpp->p_clktim = 0;
+	rpp->p_flag = SLOAD;
+	rpp->p_uid = rip->p_uid;
+	rpp->p_pgrp = rip->p_pgrp;
+	rpp->p_rqh = rip->p_rqh;
+	rpp->p_nice = rip->p_nice;
+	rpp->p_textp = rip->p_textp;
+	rpp->p_pid = mpid;
+	rpp->p_ppid = rip->p_pid;
+	rpp->p_time = 0;
+	rpp->p_cpu = 0;
+
+
+	for(n=0; n<NOFILE; n++)
+		if(u.u_ofile[n] != NULL)
+			u.u_ofile[n]->f_count++;
+	if(up->p_textp != NULL) {
+		up->p_textp->x_count++;
+		up->p_textp->x_ccount++;
+	}
+	u.u_cdir->i_count++;
+	if (u.u_rdir)
+		u.u_rdir->i_count++;
+	rpp = p;
+	u.u_procp = rpp;
+	rip = up;
+	n = rip->p_size;
+	a1 = rip->p_addr;
+	rpp->p_size = n;
+	if (save(u.u_ssav)) {
+		setscr();
+		if(u.u_segmented) {
+			invsdrs();
+			segureg();
+		} else
+			sureg();
+		return(1);
+	}
+	a2 = malloc(coremap, n);
+	if(a2 == NULL) {
+		rip->p_stat = SIDL;
+		rpp->p_addr = a1;
+		xswap(rpp, 0, 0);
+		rip->p_stat = SRUN;
+	} else {
+		rpp->p_addr = a2;
+		while(n--)
+			copyseg(a1++, a2++);
+	}
+	u.u_procp = rip;
+	setrq(rpp);
+	rpp->p_flag |= SSWAP;
+	return(0);
+}
+
+expand(newsize)
+{
+	register i, n;
+	register struct proc *p;
+	register a1, a2;
+
+	p = u.u_procp;
+	n = p->p_size;
+	p->p_size = newsize;
+	a1 = p->p_addr;
+	if(n >= newsize) {
+		mfree(coremap, n-newsize, a1+newsize);
+		return;
+	}
+	if (save(u.u_ssav)) {
+		setscr();
+		if(u.u_segmented) {
+			invsdrs();
+			segureg();
+			return;
+		}
+		sureg();
+		return;
+	}
+	a2 = malloc(coremap, newsize);
+	if(a2 == NULL) {
+		xswap(p, 1, n);
+		p->p_flag |= SSWAP;
+		qswtch();
+		/* no return */
+	}
+	p->p_addr = a2;
+	for(i=0; i<n; i++)
+		copyseg(a1+i, a2+i);
+	mfree(coremap, n, a1);
+	resume(a2, u.u_ssav);
+}
