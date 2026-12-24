@@ -78,7 +78,6 @@ etc/.contents
 etc/UGETTY
 etc/crash
 etc/ddate
-etc/dump
 etc/ff
 etc/frec
 etc/icpcntrl
@@ -91,7 +90,6 @@ etc/model
 etc/motd
 etc/package
 etc/reservrc
-etc/restor
 etc/sysgen
 etc/taperrc
 etc/termcap

@@ -1,0 +1,98 @@
+# The cases of the corpus of the dump of ZEUS 3.21 (compare/dumpzeus/corpus.py); the format: host/recon/casefile.py. The prefix:
+# host/recon/dumppre.py (the file system /dev/rz of 400 blocks with /a, /dir/b, /dir/sub/c, /big, all of the time 500000000; the
+# floppies; /etc/ddate, empty; the clock at 600000000). ZEUS dumps to a tape; the cases dump into a file of the case (arch), whose
+# bytes are compared. src = src/zeus/cmd/dump.c, man = /usr/man/manM/dump.M of ZEUS.
+
+== full
+# man: level 0 to the archive of f: the passes, the estimate, the count of the blocks
+-- case
+step: dump 0f arch /dev/rz
+expect: exit 0
+expect: output contains 'dumping /dev/rz to arch'
+expect: output contains 'dump date = the epoch'
+expect: output contains 'DONE'
+
+== ddate-entry
+# man: u enters the date of the dump into /etc/ddate, for the file system and the level
+-- case
+step: dump 0uf arch /dev/rz
+expect: output contains 'level 0 dump on'
+
+== ddate-twice
+# src (issue #275): the entry of the same file system and level is not replaced, a second one follows it
+-- case
+step: dump 0uf arch /dev/rz
+step: dump 0uf arch /dev/rz
+host: wc -c < $Z8K_OVERLAY/etc/ddate
+expect: output contains '44'
+
+== incremental
+# man: level 9 behind a level 0: only the file changed since then
+-- case
+step: dump 0uf arch0 /dev/rz
+host: python3 -c "open('n','w').write('new\n')" && python3 $WEGA_HOST/tools/wegafs.py put z.img /newfile n 644 3 3 600000100
+step: dump 9uf arch /dev/rz
+expect: output contains 'level 9 dump on'
+
+== label
+# man: n and h: the name of the file system and the comment, which restor t prints
+-- case
+step: dump 0fnh arch rootfs 'the weekly one' /dev/rz
+step: /etc/restor tf arch
+expect: output contains 'File system: rootfs'
+expect: output contains 'Comments:    the weekly one'
+
+== blocking
+# man: b: the number of blocks of a record
+-- case
+step: dump 0bf 4 arch /dev/rz
+step: dump 0bf 20 arch20 /dev/rz
+expect: exit 0
+
+== keys-behind
+# src: keys may stand behind the file system too, with a minus
+-- case
+step: dump 0 /dev/rz -f arch
+expect: output contains 'dumping /dev/rz to arch'
+
+== size-density
+# man: s and d: the length and the density of the tape. src: the density is not used (issue #648)
+-- case
+step: dump 0sdf 100 1600 arch /dev/rz
+step: dump 0sdf 100 800 arch /dev/rz
+expect: exit 0
+
+== abort
+# man: a: ends when the dump does not fit on one tape; the length is that of a tape, so it takes one
+-- case
+host: python3 -c "open('h','wb').write(b'x'*90000)" && python3 $WEGA_HOST/tools/wegafs.py put z.img /more h 644 3 3 500000000
+step: dump 0asf 1 arch /dev/rz
+expect: exit 1
+expect: output contains 'More than one tape needed, dump aborts.'
+
+== hole
+# src (indblk): a file with a hole in front of its indirect blocks: the missing blocks are left out
+-- case
+host: python3 -c "open('h','wb').write(bytes(80000)+b'end')" && python3 $WEGA_HOST/tools/wegafs.py put z.img /hole h 644 3 3 500000000
+step: dump 0f arch /dev/rz
+expect: exit 0
+
+== no-file-system
+# src: the file system cannot be opened
+-- case
+step: dump 0f arch /dev/nonex
+expect: exit 1
+expect: output contains 'dump: cannot open /dev/nonex.'
+
+== no-archive
+# src: the archive cannot be made
+-- case
+step: dump 0f nodir/arch /dev/rz
+expect: exit 1
+
+== bad-key
+# src: an unknown key
+-- case
+step: dump z
+expect: exit 1
+expect: output contains "bad key 'z"

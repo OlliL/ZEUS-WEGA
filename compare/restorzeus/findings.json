@@ -1,0 +1,430 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvz",
+ "binary": "/etc/restor (ZEUS 3.21)",
+ "libc": "the libc of the system",
+ "functions": {
+  "main": {
+   "file": "restor.c",
+   "orig": "0x0042",
+   "size_orig": 426,
+   "status": "exact",
+   "kind": "proven",
+   "note": "r, R and t set the flag of l (issue #652).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "doit": {
+   "file": "restor.c",
+   "orig": "0x01ec",
+   "size_orig": 2406,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The rest of the loop body in `if (!found) { ... }`: the loops keep their tests on top; n and buf are locals of their blocks.",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-FRAME-TEMP"
+   ]
+  },
+  "skipdump": {
+   "file": "restor.c",
+   "orig": "0x0b52",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "isblk": {
+   "file": "restor.c",
+   "orig": "0x0b92",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "longt": {
+   "file": "restor.c",
+   "orig": "0x0bc6",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "note": "`if (di_nlink == 0) return;`: sp is loaded again behind it.",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "pmode": {
+   "file": "restor.c",
+   "orig": "0x0c38",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "select": {
+   "file": "restor.c",
+   "orig": "0x0c64",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "pass1": {
+   "file": "restor.c",
+   "orig": "0x0ca2",
+   "size_orig": 236,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getfile": {
+   "file": "restor.c",
+   "orig": "0x0d8e",
+   "size_orig": 276,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "readtape": {
+   "file": "restor.c",
+   "orig": "0x0ea2",
+   "size_orig": 416,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "flsht": {
+   "file": "restor.c",
+   "orig": "0x1042",
+   "size_orig": 12,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "copy": {
+   "file": "restor.c",
+   "orig": "0x104e",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "clearbuf": {
+   "file": "restor.c",
+   "orig": "0x1066",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getent": {
+   "file": "restor.c",
+   "orig": "0x1078",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "mseek": {
+   "file": "restor.c",
+   "orig": "0x10b2",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "dtell": {
+   "file": "restor.c",
+   "orig": "0x10de",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "readc": {
+   "file": "restor.c",
+   "orig": "0x10ee",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "putent": {
+   "file": "restor.c",
+   "orig": "0x1136",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "writec": {
+   "file": "restor.c",
+   "orig": "0x1182",
+   "size_orig": 80,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "flsh": {
+   "file": "restor.c",
+   "orig": "0x11d2",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "search": {
+   "file": "restor.c",
+   "orig": "0x11e6",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "psearch": {
+   "file": "restor.c",
+   "orig": "0x124a",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "direq": {
+   "file": "restor.c",
+   "orig": "0x12be",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "dwrite": {
+   "file": "restor.c",
+   "orig": "0x12ee",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "dread": {
+   "file": "restor.c",
+   "orig": "0x138e",
+   "size_orig": 270,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "clri": {
+   "file": "restor.c",
+   "orig": "0x149c",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "itrunc": {
+   "file": "restor.c",
+   "orig": "0x14c2",
+   "size_orig": 164,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "tloop": {
+   "file": "restor.c",
+   "orig": "0x1566",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "bfree": {
+   "file": "restor.c",
+   "orig": "0x15c8",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "balloc": {
+   "file": "restor.c",
+   "orig": "0x1630",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "bmap": {
+   "file": "restor.c",
+   "orig": "0x16be",
+   "size_orig": 316,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "gethead": {
+   "file": "restor.c",
+   "orig": "0x17fa",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "ishead": {
+   "file": "restor.c",
+   "orig": "0x1834",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "note": "`goto bad` into the block of the second if: buf is loaded again.",
+   "symptoms": [
+    "S-REG-RELOAD"
+   ]
+  },
+  "checktype": {
+   "file": "restor.c",
+   "orig": "0x1860",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "goodtype": {
+   "file": "restor.c",
+   "orig": "0x1872",
+   "size_orig": 30,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "checksum": {
+   "file": "restor.c",
+   "orig": "0x1890",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "checkvol": {
+   "file": "restor.c",
+   "orig": "0x18cc",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "readhdr": {
+   "file": "restor.c",
+   "orig": "0x18e2",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "xtrfile": {
+   "file": "restor.c",
+   "orig": "0x1904",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "null": {
+   "file": "restor.c",
+   "orig": "0x191a",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "skip": {
+   "file": "restor.c",
+   "orig": "0x191c",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "rstrfile": {
+   "file": "restor.c",
+   "orig": "0x192e",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "rstrskip": {
+   "file": "restor.c",
+   "orig": "0x195c",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "putdir": {
+   "file": "restor.c",
+   "orig": "0x1974",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getdino": {
+   "file": "restor.c",
+   "orig": "0x19a0",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "putdino": {
+   "file": "restor.c",
+   "orig": "0x19f4",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "readbits": {
+   "file": "restor.c",
+   "orig": "0x1a4a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "done": {
+   "file": "restor.c",
+   "orig": "0x1a84",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "printem": {
+   "file": "restor.c",
+   "orig": "0x1a94",
+   "size_orig": 262,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "isdir": {
+   "file": "restor.c",
+   "orig": "0x1b9a",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "checkdir": {
+   "file": "restor.c",
+   "orig": "0x1bfc",
+   "size_orig": 140,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "checkw": {
+   "file": "restor.c",
+   "orig": "0x1c88",
+   "size_orig": 416,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Loops at the end of the input (issue #651).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "openerr": {
+   "file": "restor.c",
+   "orig": "0x1e28",
+   "size_orig": 68,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "setfree": {
+   "file": "restor.c",
+   "orig": "0x1e6c",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The blocks are counted from the sizes of the files (issue #653).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "indblks": {
+   "file": "restor.c",
+   "orig": "0x1f78",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The second l3tol has a fourth argument (used), which it does not take.",
+   "symptoms": [
+    "S-REG-ARGS",
+    "S-QUIRK"
+   ]
+  },
+  "indcnt": {
+   "file": "restor.c",
+   "orig": "0x2006",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

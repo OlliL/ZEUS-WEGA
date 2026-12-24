@@ -110,6 +110,8 @@ Remedy:
      strcpy, strcat at the top does not, they are used later). A word that one K gives and another K takes from a
      function before it: move a declaration in that function (flow mktrace: the `static` behind the register locals
      gives first its word, no spare); search K and that move together.
+     Many functions with words the original does not have, for every K: not vm at all. Programs of 06/84 and 08/84 (dump, restor) are of
+     ccvz, whose frames are tight; the bss tells it (S-DATA-BSS: a static without a value). Measure the drivers first, then K.
   4. A frame smaller than ours: one local too many, or one variable used for two purposes in the original; a nested call in place of a
      local (`opsub(mknode1(3, 0L), np)`: cas opneg, opplus of ZEUS 3.21: the same code, the temporary at another offset).
   5. Frame words that are no variables: a block local shares the word of a temporary outside its block (codgen cbranch
@@ -156,14 +158,14 @@ Remedy:
      more (`<sgtty.h>`) gave all twelve frames. First make sure of the target list: one wrong entry finds nothing.
   12. One function with a word more or less although the module is right: a block with its own locals around a part of it
      (uucp ulockf.c onelock: the message and its length declared in a block around the write).
-Examples (127, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
+Examples (128, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
   printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkin keyword,
   chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse
   clocal, cparse tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, csh process, csh echo, csh setenv,
-  csh glob, csh dobackp, date main, datem date, datem tim, df printit, expr advance, flow mktrace, flow tmprm, get get,
-  gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop,
-  gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd
-  catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW
+  csh glob, csh dobackp, date main, datem date, datem tim, df printit, dumpzeus flusht, expr advance, flow mktrace, flow
+  tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk,
+  gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate,
+  gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW
   _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, more
   xprintf, more ttyin, passwd main, plz suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid,
   scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce,
@@ -229,9 +231,9 @@ Remedy:
      ccv1p, OLD_D53).
   6. ZEUS 3.21 (popt jumpsw, 2026-12-22): a compare of two calls `abs(a) > abs(b)` spills the right one into a frame
      temporary; a variable `d1 = abs(b); if (abs(a) > d1)` adds a frame word of its own (the frame one word larger).
-Examples (18, generated): adb frsize, bcheck chkindex, codgen match, codgen freereg, codgen argsize, codgen member,
-  cparse clocal, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp regcmp, scodgen argsize, scparse clocal, sld
-  slookup, sld pslookup, spopt toofar, str parse
+Examples (19, generated): adb frsize, bcheck chkindex, codgen match, codgen freereg, codgen argsize, codgen member,
+  cparse clocal, gopt initopts, ld slookup, popt toofar, ps kpseek, regcmp regcmp, restorzeus doit, scodgen argsize,
+  scparse clocal, sld slookup, sld pslookup, spopt toofar, str parse
 
 ### S-FRAME-ZERO  `@fp` against `0(fp)` (a frame operand at offset 0)
 Keywords: @fp, 0(fp), ~L1, offset 0, frame operand, lda rN,~L1(fp), ld rN,fp, shrink.sh, D18, D18A
@@ -270,12 +272,14 @@ Examples (38, generated): LOAD rdword, LOAD cksum, LOAD dsum, cal jan1, cas putr
   basename, plz suffix, popt regof, ps kvtop, spopt regof, troff main, troffv7 main, whois hasmeta
 
 ### S-REG-ARGS  the arguments are in other registers or spill slots
-Keywords: argument, parameter, rr6, rr4, r5, r3, r7, spill, spilled offsets, parameter order, type, long, int, callee
+Keywords: argument, parameter, extra argument, one argument too many, useless load, rr6, rr4, r5, r3, r7, spill, spilled offsets, parameter order, type, long, int, callee
 Seen: the spill of the arguments at other offsets; the caller loads other registers.
 Cause: the first argument in rr6 (r7), the second in rr4 (r5), a word after them in r5 or r3: a wrong parameter order or type.
 Remedy: the order and the types from the callers (mput(stream, data, n)); `long` against `int`; a struct for a mixed record.
-Examples (10, generated): gopt tprint, gopt addaffect, gopt checkalias, objdu main, plz addobj, plz run, plz newsuf, plz
-  zname, plz addsuf, uimage readn
+  A register loaded in front of a call that takes fewer arguments (`ld r4,2(r15)` in front of l3tol with three): the original
+  passes an argument too many (restor indblks: `l3tol(&bn, cp, 1, used)`, 2026-12-24).
+Examples (11, generated): gopt tprint, gopt addaffect, gopt checkalias, objdu main, plz addobj, plz run, plz newsuf, plz
+  zname, plz addsuf, restorzeus indblks, uimage readn
 
 ### S-REG-SCRATCH  the same code with another scratch register (r2 against r3, rr2 against rr4)
 Keywords: scratch register, r0, r1, r2, r3, rr0, rr2, rr4, rl2, rl3, register choice, pair, getreg, allocreg, idle,
@@ -408,13 +412,16 @@ Remedy:
   ZEUS 3.21 (codgen rdr, 2026-12-22): a parameter loaded again from the frame (`ld r3,6(r15)` where ours keeps r7)
      behind the test of the parameter: `if (n <= 0) return;` in place of `if (n > 0) { ... }` (readsyms, readnums,
      readtab, mapsym `if (p->tn.rval == 0) return;`); the label behind the return makes codgen forget the argument register.
-Examples (53, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
+     A condition of several calls with ||: `if (a) goto bad; if (b(p) || c(p)) { bad: return(0); }` loads p again for b, one if with || keeps it
+     (restor ishead; 16 forms by script).
+Examples (55, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, bcheck chkdict, codgen readsyms, codgen readtab, codgen readnums, codgen mapsym,
   eqn move, eqn paren, eqn shift2, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt mkhash,
   gopt testbit, gopt checkops, gopt initallist, gopt addallist, gopt deledge, gopt mkdomtree, gopt domspace, gopt
   islive, gopt vnumber, gopt canopt, gopt clropt, gopt fillindvar, gopt chklpdefs, gopt setedges, gopt canshare, ld
-  chk_ranlib, neqn integral, sh assign, sld chk_ranlib, spellprog an, spellprog ize, spellprog y_to_e, spellprog bility,
-  spellprog skipv, troff roman0, troff quant, troff getcw, troff setfont, whois getline, whois setstr
+  chk_ranlib, neqn integral, restorzeus longt, restorzeus ishead, sh assign, sld chk_ranlib, spellprog an, spellprog
+  ize, spellprog y_to_e, spellprog bility, spellprog skipv, troff roman0, troff quant, troff getcw, troff setfont, whois
+  getline, whois setstr
 
 <a id="expressions"></a>
 ## Expressions
@@ -550,10 +557,11 @@ Remedy:
      line of the shared file optim.2.5 has the one order in cparse and the other in codgen.
   15. ZEUS 3.21 (codgen zzzcode, argplace; 2026-12-22): the address of an lvalue computed twice (`inc r3,#12` thrown
      away, `lda r4,cnt` twice) comes from a postfix increment: `x->tn.lval++` for `+= 1`, `cnt[i]++` for `++cnt[i]`.
-Examples (30, generated): banner banfil, banner banset, banner banprt, cas exprval, chkout setnames, cparse conval,
-  cparse genswitch, dqueuer backmgr, ex getone, gopt almap, gopt dfs, gopt initlive, gopt killdefs, gopt initreach, gopt
-  clearflags, gopt srchdflist, gopt deltmplpdefs, join output, libdm atoi, objdu main, objdu dump, objhdr main, objhdr
-  lookup, objsu objsu, plz doload, scparse conval, scparse genswitch, sprof main, whois setfield, whois prefix
+Examples (31, generated): banner banfil, banner banset, banner banprt, cas exprval, chkout setnames, cparse conval,
+  cparse genswitch, dqueuer backmgr, dumpzeus main, ex getone, gopt almap, gopt dfs, gopt initlive, gopt killdefs, gopt
+  initreach, gopt clearflags, gopt srchdflist, gopt deltmplpdefs, join output, libdm atoi, objdu main, objdu dump,
+  objhdr main, objhdr lookup, objsu objsu, plz doload, scparse conval, scparse genswitch, sprof main, whois setfield,
+  whois prefix
 
 ### S-EXPR-CALL  a call, its arguments and its value
 Keywords: call, argument, call as argument, variable, temporary, ?: argument, one call, return value, r2, no return,
@@ -717,10 +725,12 @@ Remedy:
   15. Reading characters (`getchar` in line, so a block of its own): `ch = getchar(); while (c(ch)) ch = getchar();`, `while (c(ch = getchar())) ;`, `do ch = getchar(); while
      (c(ch));` and the comma form give four orders of the blocks; the end of a counted read loop as a `break` in the body (`for (i = 1; i < N; i++) { if ((ch = getchar()) == '\n')
      break; ... }`) against the test in the for; the `return(1)` of the arms left to the one behind the if (tar checkw of ZEUS 3.21; 72 forms by script, a score of the masked instructions).
-Examples (24, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
+  16. A loop with `continue` in the middle: `if (found) continue; rest` lets popt turn the loops around it, `if (!found) { rest }` leaves the
+     test of the outer and of the inner loop on top and the step behind the body (restor doit; 108 forms by script).
+Examples (25, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
   cparse optim, dd match, dqueuer main, dqueuer dispatch, gopt chkcalls, libacu getconfig, libacu agetchar, libacu
-  agetflag, libacu agetnum, libacu agetstr, man manual, quot main, scparse optim, str chktype, tarzeus checkw, upkeep
-  change, zmprint phelp
+  agetflag, libacu agetnum, libacu agetstr, man manual, quot main, restorzeus doit, scparse optim, str chktype, tarzeus
+  checkw, upkeep change, zmprint phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
@@ -991,15 +1001,16 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (95, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (100, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags
-  yylex, cu main, datem main, datem date, daytime main, error unquote, ex dosub, expr rel, expr compile, file plzcom,
-  file english, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit,
-  gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, libcurses wdelch, libdm _intty,
-  libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main,
-  plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen regargs,
-  scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus
-  putfile, tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr,
-  uimage setsects, uimage process, uimage args, whois cpfile, whois modify, whois field, whois any, whois update, whois
-  unlock, xq parseopt
+  yylex, cu main, datem main, datem date, daytime main, dumpzeus putitime, error unquote, ex dosub, expr rel, expr
+  compile, file plzcom, file english, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt
+  cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, libcurses
+  wdelch, libdm _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook,
+  passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot
+  getnmount, restorzeus main, restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen regargs, scparse
+  putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus putfile,
+  tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage
+  setsects, uimage process, uimage args, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock,
+  xq parseopt

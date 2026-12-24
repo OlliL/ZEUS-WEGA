@@ -1,4 +1,4 @@
-# zeus/cmd: the commands only of ZEUS 3.21, and those WEGA developed itself (its own stand in ../../wega/cmd): tar, dumpdir; the others are in
+# zeus/cmd: the commands only of ZEUS 3.21, and those WEGA developed itself (its own stand in ../../wega/cmd): dump, dumpdir, restor, tar; the others are in
 # ../../common/cmd. A command with a single source file is a file here, as there; its compiler and libc are those of ../../common/cmd/Make.vars.
 #
 #   make                       build everything
@@ -19,7 +19,7 @@ VDEF = -DZEUS
 LIBC_SYS = ../../common/lib/libc/build/nonseg/libc.a
 CRT = ../../common/lib/libc/nonseg/crt
 
-PROGS = tar
+PROGS = dump restor tar
 
 all: $(PROGS)
 
@@ -42,12 +42,28 @@ tar.o: tar.c
 tar: crt0-tar.o tar.o $(LIBC_SYS)
 	$(LD) -e start -o $@ crt0-tar.o tar.o $(LIBC_SYS)
 
-crt0-tar.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+# dump: dump.c 2.11 of 06/16/84; restor: restor.c 2.9 of 08/23/84: System III (Plexus) with the changes of Zilog; ccvz (a static without a
+# value lies in the bss), separate instruction and data space
+dump.o: dump.c
+	$(CCVZ) $(CFLAGS) -c $(INC) dump.c
+
+dump: crt0-dump.o dump.o $(LIBC_SYS)
+	$(LD) -i -e start -o $@ crt0-dump.o dump.o $(LIBC_SYS)
+
+restor.o: restor.c
+	$(CCVZ) $(CFLAGS) -c $(INC) restor.c
+
+restor: crt0-restor.o restor.o $(LIBC_SYS)
+	$(LD) -i -e start -o $@ crt0-restor.o restor.o $(LIBC_SYS)
+
+crt0-dump.s crt0-restor.s crt0-tar.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
+crt0-dump.o: crt0-dump.s
+crt0-restor.o: crt0-restor.s
 crt0-tar.o: crt0-tar.s
 
-crt0-tar.o:
+crt0-dump.o crt0-restor.o crt0-tar.o:
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `echo $@ | sed -e 's/\.o$$/.s/'`; fi
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o:
@@ -55,9 +71,11 @@ crt0-tar.o:
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc
 	cp tar        $(PREFIX)/bin/tar     ; $(STRIP) $(PREFIX)/bin/tar ; chmod 755 $(PREFIX)/bin/tar
+	cp dump       $(PREFIX)/etc/dump    ; $(STRIP) $(PREFIX)/etc/dump ; chmod 754 $(PREFIX)/etc/dump
 	cp dumpdir.sh $(PREFIX)/etc/dumpdir ; chmod 4755 $(PREFIX)/etc/dumpdir
+	cp restor     $(PREFIX)/etc/restor  ; $(STRIP) $(PREFIX)/etc/restor ; chmod 754 $(PREFIX)/etc/restor
 
 clean:
-	rm -f $(PROGS) tar.o crt0-tar.o crt0-tar.s
+	rm -f $(PROGS) dump.o restor.o tar.o crt0-dump.o crt0-dump.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
 
 .PHONY: all shipped shipinstall install clean

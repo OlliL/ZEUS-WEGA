@@ -52,7 +52,8 @@ open (after 250; planned 2026-12-24, owner). **Entries are added all the time**,
 
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
-| `mkmachine.py` for the kernel of ZEUS: the memory of the machine (process table and the rest) | whodo, mandbmgr: run on WEGA only; later every program that reads /dev/kmem on ZEUS (ps, pstat) | 235 |
+| `mkmachine.py` for the kernel of ZEUS: the memory of the machine (process table and the rest) | whodo, mandbmgr, killall: run on WEGA only; later every program that reads /dev/kmem on ZEUS (ps, pstat) | 235 |
+| a tape (streamer, cartridge) in the emulator: end of the tape (EIO with the code 6 of the driver, `deverr`), file marks, ioctl CTIOFF/CTIOFR | dump, restor, tar of ZEUS: the change of the tape, `restor d`, `tar` with several archives have no case | 230 |
 | an answering peer (`machine: line tty2 SCRIPT` could play it; a case, perhaps nothing to build) | talk (timout, ex) | 176, `findings.json` |
 | tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |
 | `settle` (corpusrun.py) takes a daemon for done when its processes sleep twice 0.1 s apart: under load a chain of processes can stand still that long and go on (seen about once in 1000 cases) | dqueuer `reparse`, `request-dispatched` (they wait in a host line now); every case with a daemon | checkall of 2026-12-24 |

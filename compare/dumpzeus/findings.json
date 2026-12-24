@@ -1,0 +1,209 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvz",
+ "binary": "/etc/dump (ZEUS 3.21)",
+ "libc": "the libc of the system",
+ "functions": {
+  "main": {
+   "file": "dump.c",
+   "orig": "0x0042",
+   "size_orig": 1296,
+   "status": "exact",
+   "kind": "proven",
+   "note": "nrec and ntapes: (esize + (ntrec-1)) / ntrec, the variable in front (5 forms by script).",
+   "symptoms": [
+    "S-EXPR-ORDER"
+   ]
+  },
+  "pass": {
+   "file": "dump.c",
+   "orig": "0x0552",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "icat": {
+   "file": "dump.c",
+   "orig": "0x0626",
+   "size_orig": 254,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "indir": {
+   "file": "dump.c",
+   "orig": "0x0724",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "indblk": {
+   "file": "dump.c",
+   "orig": "0x074e",
+   "size_orig": 246,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "mark": {
+   "file": "dump.c",
+   "orig": "0x0844",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "add": {
+   "file": "dump.c",
+   "orig": "0x08fa",
+   "size_orig": 194,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "dump": {
+   "file": "dump.c",
+   "orig": "0x09bc",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "dmpspc": {
+   "file": "dump.c",
+   "orig": "0x0a4c",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "bitmap": {
+   "file": "dump.c",
+   "orig": "0x0a8e",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "spclrec": {
+   "file": "dump.c",
+   "orig": "0x0b0a",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "dsrch": {
+   "file": "dump.c",
+   "orig": "0x0b50",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "nullf": {
+   "file": "dump.c",
+   "orig": "0x0c08",
+   "size_orig": 2,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "bread": {
+   "file": "dump.c",
+   "orig": "0x0c0a",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "CLR": {
+   "file": "dump.c",
+   "orig": "0x0c94",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "taprec": {
+   "file": "dump.c",
+   "orig": "0x0ca6",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "tapsrec": {
+   "file": "dump.c",
+   "orig": "0x0d1a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "flusht": {
+   "file": "dump.c",
+   "orig": "0x0d54",
+   "size_orig": 340,
+   "status": "exact",
+   "kind": "proven",
+   "note": "An unused int behind place (a word of the frame nothing uses).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "chtape": {
+   "file": "dump.c",
+   "orig": "0x0ea8",
+   "size_orig": 250,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "otape": {
+   "file": "dump.c",
+   "orig": "0x0fa2",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prdate": {
+   "file": "dump.c",
+   "orig": "0x0ffe",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getitime": {
+   "file": "dump.c",
+   "orig": "0x1024",
+   "size_orig": 210,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "putitime": {
+   "file": "dump.c",
+   "orig": "0x10f6",
+   "size_orig": 312,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The entry found is counted before the compare: a second entry in /etc/ddate (issue #275); the bytes behind the name (issue #550).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "est": {
+   "file": "dump.c",
+   "orig": "0x122e",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "bmapest": {
+   "file": "dump.c",
+   "orig": "0x129c",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "clrlabel": {
+   "file": "dump.c",
+   "orig": "0x12f6",
+   "size_orig": 54,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "openerr": {
+   "file": "dump.c",
+   "orig": "0x132c",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

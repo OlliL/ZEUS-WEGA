@@ -1,0 +1,130 @@
+# The cases of the corpus of the restor of ZEUS 3.21 (compare/restorzeus/corpus.py); the format: host/recon/casefile.py. The prefix:
+# host/recon/dumppre.py, and a level 0 dump of the file system /dev/rz into the file arch by the original /etc/dump. src =
+# src/zeus/cmd/restor.c, man = /usr/man/manM/restor.M of ZEUS.
+
+== t
+# man: t: the label and the dates of the dump
+-- case
+step: restor tf arch
+expect: exit 0
+expect: output contains 'Dumped from: Wed Dec 31'
+
+== l
+# man: l: the names of the files of the dump
+-- case
+step: restor lf arch
+expect: output contains 'dir/sub/c'
+
+== l-v
+# man: l with v: the modes, owners, sizes and dates too
+-- case
+step: restor lvf arch
+expect: exit 0
+
+== v-alone
+# src (issue #652): v without l: the message comes only with x; r, R and t set the flag of l
+-- one
+1
+-- case
+step: restor tvf arch
+step: restor xvf arch nonex
+stdin: one
+expect: output contains '-l key not specified, verbose option ignored.'
+
+== x
+# man: x: files by their names; restor asks for the volume
+-- case
+step: restor xf arch /a dir/b
+operator: at 'ready to continue: ' type '\n'
+host: cat a; wc -c < dir/b
+expect: output contains 'Extracting file dir/b'
+expect: output contains 'alpha'
+
+== x-big
+# src: a file with an indirect block, the volume by its number
+-- one
+1
+-- case
+step: restor xf arch big
+stdin: one
+host: wc -c < big
+expect: output contains '6000'
+
+== x-missing
+# src: a name that is not in the dump; no other one: status 1 without a question
+-- case
+step: restor xf arch nonex
+expect: exit 1
+expect: output contains 'nonex: not on this dump'
+
+== x-twice
+# src: the same file twice: a link
+-- case
+step: restor xf arch a a
+operator: at 'ready to continue: ' type '\n'
+expect: output contains 'a is just a link to a'
+
+== x-w
+# man: w asks before each file: y with a new name, n. (The answers are typed at the console: the read of the volume number would take
+# them all from a file, and at the end of the input the question loops for ever, issue #651)
+-- case
+step: restor xwf arch a big
+operator: at 'ready to continue: ' type '\n'
+operator: at 'x a: ' type 'y other\n'
+operator: at 'x big: ' type 'n\n'
+host: ls; cat other
+expect: output contains 'alpha'
+
+== r
+# man: r: the dump into an empty file system
+-- go
+go
+-- case
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000
+step: restor rf arch /dev/rz
+stdin: go
+host: python3 $WEGA_HOST/tools/wegafs.py scrub z.img; python3 $WEGA_HOST/tools/wegafs.py ls z.img /; python3 $WEGA_HOST/tools/wegafs.py ls z.img /dir; python3 $WEGA_HOST/tools/wegafs.py cat z.img /big | wc -c
+expect: exit 0
+expect: output contains 'End of tape'
+expect: output contains '6000'
+
+== r-R
+# man: R asks for the first volume; a wrong one: status 1
+-- two
+2
+go
+-- case
+step: restor Rf arch /dev/rz
+stdin: two
+expect: exit 1
+expect: output contains 'Tape is not volume 2'
+
+== not-a-dump
+# src: a file without a header
+-- case
+host: python3 -c "open('bad','wb').write(bytes(20480))"
+step: restor tf bad
+expect: exit 1
+expect: output contains 'Tape is not a dump tape'
+
+== d
+# man: d: the number of the dump on the tape; 0 is refused, a file has no second one
+-- case
+step: restor tdf 0 arch
+step: restor tdf 2 arch
+expect: output contains "Can't restor from #0 filesystem on the tape!"
+
+== no-archive
+# src: the archive cannot be opened
+-- case
+step: restor tf nonex
+expect: exit 1
+expect: output contains 'nonex: cannot open tape'
+
+== usage
+# src: no argument, an unknown key
+-- case
+step: restor
+step: restor z
+expect: exit 1
+expect: output contains 'Usage: restor x file file..., restor r filesys, or restor t'

@@ -216,6 +216,11 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ##### New Features
 
+- **dump**: the dump of ZEUS 3.21, for tapes (`/dev/dumpdev`, else `/dev/rct0`; reels of 1/2 inch and cartridges are told apart). New keys: `b` blocks of a record (20), `n` and `h` a name and a comment
+  for the label of the tape, `a` ends when one tape is not enough, `w` waits until the tape is rewound. At the end of a tape it goes on with the next one or with another device. The dump of WEGA, for
+  floppy disks, stays in WEGA.
+- **restor**: the restor of ZEUS 3.21. New keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
+  under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
   `q` stops when the named files are found; names that are not in the archive are reported, with exit status 8. The tar of WEGA, for floppy disks, stays in WEGA.
 
@@ -225,6 +230,10 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ##### Known Limitations
 
+- **dump**: `d` (density) has no effect ([#648]); `b` takes any number, but only 1 to 20 work ([#649]). A second dump of the same file system and level gets a second line in `/etc/ddate` ([#275]).
+- **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
+  holds files with holes ([#653]).
+- **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).
 - **tar** `r` and `u`: add nothing to an archive that lies in a file: no error, but the new files cannot be read back ([#642]). `x` with `q` stops before all named files are read when they
   are named in the order of the archive ([#643]).
 
@@ -264,6 +273,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#203]: https://github.com/OlliL/ZEUS-WEGA/issues/203
 [#223]: https://github.com/OlliL/ZEUS-WEGA/issues/223
 [#244]: https://github.com/OlliL/ZEUS-WEGA/issues/244
+[#275]: https://github.com/OlliL/ZEUS-WEGA/issues/275
 [#284]: https://github.com/OlliL/ZEUS-WEGA/issues/284
 [#285]: https://github.com/OlliL/ZEUS-WEGA/issues/285
 [#305]: https://github.com/OlliL/ZEUS-WEGA/issues/305
@@ -296,3 +306,9 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#640]: https://github.com/OlliL/ZEUS-WEGA/issues/640
 [#642]: https://github.com/OlliL/ZEUS-WEGA/issues/642
 [#643]: https://github.com/OlliL/ZEUS-WEGA/issues/643
+[#648]: https://github.com/OlliL/ZEUS-WEGA/issues/648
+[#649]: https://github.com/OlliL/ZEUS-WEGA/issues/649
+[#650]: https://github.com/OlliL/ZEUS-WEGA/issues/650
+[#651]: https://github.com/OlliL/ZEUS-WEGA/issues/651
+[#652]: https://github.com/OlliL/ZEUS-WEGA/issues/652
+[#653]: https://github.com/OlliL/ZEUS-WEGA/issues/653
