@@ -100,7 +100,7 @@ Only the headers are common (`src/common/head/sys`).
   `../mkar.sh` (no Library.SC in LIB1), `make install` of src/zeus/uts gives usr/sys/sys/LIB1 byte-identical; out of OPEN_ZEUS after the running checkall (CHECK-9).
 - 2026-12-24, step 2 begun (`src/zeus/uts/dev`, `icp`): 14 of the 16 members of LIB2 byte-identical (cio, mem, sys, tty, tt0, clist, partab, udev1 .. udev6, ctdump), lpr and all 16 dummies `*.d.o`.
   sccvl; tty by sccvk (TCXONC, OLD_D29); the objects of icp without inline.sed (evi is called). tt0 has a short way in ttin for the usual modes of a terminal, which WEGA does not have. cio and ctdump
-  are written from the listing. Open: bio (only physvio: the layout and 2 bytes of the frame; the other functions fit at 33 declarations more: headers to be found), sio, the drivers ct, md, mt, smd, zd, icp.o.
+  are written from the listing. Open: bio (written; every instruction equal but the frame of physxfer: in ZEUS the register `seg` has an unused word in front of `cseg`, ours has two in front of `addr` instead, or none with `<sys/block0.h>` and `<sys/tty.h>`; names, headers and the order of the declarations tried), sio, the drivers ct, md, mt, smd, zd, icp.o.
 - Frames: the variables of an inner block (a `char` in physxfer) free their place only at the next `{`: braces around a single statement can decide where a temporary lies.
 - 2026-12-24: sio written from the listing (Rev 4.18; the frame of WEGA's `siok.c`, the idioms `unit` and `sccflg` of `prf.c`): `src/zeus/uts/dev/sio.c`, 23 of 2463 instructions differ, the data and symbols are equal;
   not in the Makefile yet. sccvl (vw, vz 2 worse, v1, v1c, vk, vc much worse). What solved most: the ten tables of the register numbers and values are one array (S-REG-ARRAY); `!(x & C)` against

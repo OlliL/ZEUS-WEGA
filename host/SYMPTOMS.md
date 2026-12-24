@@ -234,7 +234,8 @@ Remedy:
      acctcom, shut, error, units, not built yet (units getflt alone with ccv1l -S has the form of the original: a hint).
   10. The return temporary lies behind the autos of the block of the return: a local that only an inner block without
      a return uses goes into that block, the frame ends at the autos (bcheck chkindex `{ long n; n = countbits(..); }`,
-     ccv1p, OLD_D53).
+     ccv1p, OLD_D53). physvio of the ZEUS kernel (sccvl): `char segno` in the inner block, its exits by `goto bad` to a
+     `return(1)` behind it. The frame of cparse alone does not show the temporary: measure the frame in the object.
   6. ZEUS 3.21 (popt jumpsw, 2026-12-22): a compare of two calls `abs(a) > abs(b)` spills the right one into a frame
      temporary; a variable `d1 = abs(b); if (abs(a) > d1)` adds a frame word of its own (the frame one word larger).
 Examples (19, generated): adb frsize, bcheck chkindex, codgen match, codgen freereg, codgen argsize, codgen member,
