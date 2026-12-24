@@ -166,9 +166,11 @@ Remedy:
   13. vl (sccvl): one or two functions of a module 2 to 8 bytes too large, slots of register variables (`OLD_D1S`): what the names are called
      does not matter, how many there are does: a name more (`extern int x;`) in the function or in front of it, and the autos before the register
      variables (icp_isdead, icpflush of the ZEUS kernel, 2026-12-25). Measure on the object: the frame of cparse alone does not show all of it.
-  14. vl, bio and sio of the ZEUS kernel (2026-12-25): one or two system headers more gave all frames but one; a frame that stays wrong by the same
-     amount with every set of headers has an unused local of its own. "Symbol table out of space" is the limit for the headers: when frames are
-     measured with cparse alone, a run that stopped there looks like a hit; compare the number of functions.
+  14. vl, bio and sio of the ZEUS kernel (2026-12-25): two system headers more gave all frames of bio but one; a frame that stays wrong by the
+     same amount with every set of headers has an unused local of its own (physxfer, getchar). The number of globals counts like a header: in sio
+     one table in place of ten arrays put three frames wrong, and a header more (text.h) hid it. So first the globals, then the headers.
+     "Symbol table out of space" is the limit for the headers: when frames are measured with cparse alone, a run that stopped there looks like a
+     hit; compare the number of functions.
 Examples (132, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
   adb chkget, adb doprnt, adb printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas
   asmrel, chkin keyword, chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch,
@@ -371,9 +373,7 @@ Remedy, in this order:
   17. sccvl, mtstart: the statement behind `n = min(...)` starts at r3 in the original, at r2 in ours: there was no n, the call stood in
      the argument (`out(addr, min(...))`), its value goes to a temporary of the frame, not to a variable.
   18. sccvl, mdstart: a whole block one register pair higher: `if (x == y) continue;` in front of it was `if (x != y) { ... }` round it.
-  19. sccvl, sioparam of the ZEUS kernel (2026-12-25): the scratch registers of a few statements that index tables (`tab[wr4[k]]`) are others:
-     getreg takes a register again that still holds the same symbol, so the grouping of the tables counts (ten arrays or one table with ten rows),
-     and an index with an operator (`tab[wr4[k] | 0]`) holds no symbol: its register is free again. `+ 0`, casts and `* 1` change nothing.
+  19. Statements that index tables, or globals side by side: which objects share a symbol decides, S-REG-ARRAY.
 Examples (64, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getreg, adb findsym, awk relop, awk assign,
   awk instat, cas iputline, cas symreloc, cas exprtype, cas evalint, cas exprreloc, cas genlop, cas genwop, cas genbop,
   chkin readchk, chkin apply, chkout wfprintf, chkout readchk, chkout getat, code main, codgen mycanon, codgen szty,
@@ -386,7 +386,7 @@ Examples (64, generated): acctdusg inblks, acctprc2 output, adb stfind, adb getr
 
 ### S-REG-ARRAY  another scratch register, because neighbouring globals are one array
 Keywords: scratch register, r3 against r2, r3/r4 against r4/r6, neighbouring globals, consecutive addresses, array, struct, element,
-  same symbol, #define, first statement only, known register, symdrop, fpsym1, symtab0, ZEUS 3.21
+  same symbol, table of constants, table as index, index with | 0, grouping of tables, #define, first statement only, known register, symdrop, fpsym1, symtab0, ZEUS 3.21
 Seen: single instructions take another scratch register (S-REG-SCRATCH), always around two or three globals that lie side by side
   in the bss: a load of the second one takes the register of the first one again, or only the statement in front of a store to one
   of them has the other register.
@@ -398,8 +398,14 @@ Remedy:
      statements behind the store has r3; 2026-12-22).
   2. The value must be known in its register first: `symtab = getmem(n); symtab0 = symtab;` (two statements), not the chain
      `symtab0 = symtab = getmem(n)` (mkhash).
-  2a. Small tables of constants side by side in the data too: `static unsigned char x[10][2]` with `#define wr1 x[0]` in place of ten
-     arrays (kernel of ZEUS, sio sioparam: 47 to 23 differing instructions; part of them in one array is worse; 2026-12-24).
+  2a. The other way round, tables of constants side by side in the data that are arrays of their own (kernel of ZEUS, sio sioparam, 2026-12-25). Used as an
+     index (`tab[wr4[k]]`) they gave 49 differing instructions as ten arrays and 21 as one table `x[10][2]`: the table looked right and was not.
+     The index had an operator, `tab[wr4[k] | 0]`: its value holds no symbol, the index register is free again; with it the ten arrays are
+     identical (the one table with it: 7). `+ 0`, casts and `* 1` change nothing. So the fewer differences do not decide the grouping: try it
+     together with the forms of the index.
+     How to find it: split the table in two at each place, see which statements change, and ask at each whether the original takes the register again
+     (same symbol) or another one (another symbol, or none held). An odd form that mends one place of several (a `while` for an `if`) was a
+     false trail: the right cause mended all at once.
   3. The way to it: the register lists of getreg and rsreturn printed (a copy of the host codgen, which gives the output of the
      original), and the question which state gives the register of the original.
 Examples (4, generated): codgen mkhash, codgen acon, scodgen mkhash, scodgen acon
@@ -862,7 +868,7 @@ Remedy:
 Examples (5, generated): codgen argsize, codgen regargs, crash main, scodgen regargs, scodgen argsize
 
 ### S-JUMP-FORM  jp against jr, call against calr
-Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17, module boundary,
+Keywords: jp, jr, call, calr, calr target, wrong function called, masked, long jump, short jump, old cas, module, file, another file, reach, D17, module boundary,
   defined in the same file, jr against jp, scc, jump to the next instruction, return twice, jr eq next
 Seen: `jp` where ours has `jr`, `call` where `calr` would reach.
 Cause: the old cas (`/lib/old/cas`, D17) decides the long forms; `calr` reaches only a function of the same assembly file.
@@ -876,6 +882,8 @@ Remedy: the cas of the version (v0, v0a, v0p, vc: the old one); a backward `call
   the file that defines a variable can be found by this.
   Also: the default arm of a switch ends in a jump to the next instruction and each arm loads the value of the return: a second
   `return(ret);` behind the first (libdm read, write by v1; ZEUS 3.21, 2026-12-23).
+  Also: the target of a `calr` is a number, not a symbol: a comparison that masks jump targets calls two objects equal although one calls another
+  function (bio bdwrite of the ZEUS kernel: bwrite, not bawrite, 2026-12-25). `cmp` shows it: a byte or two behind a `df`/`d0`.
 Examples (10, generated): bc xbundle, cparse sputc, dqueuer delreq, gopt itfind, libdm read, libdm write, login typeof,
   popt rmove, scparse sputc, spopt rmove
 
