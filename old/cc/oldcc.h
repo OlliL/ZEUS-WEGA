@@ -182,9 +182,10 @@
 #endif
 
 #ifdef OLD_V0Z
-/* v0z, the compiler of Zilog (1981: uimage, plz, the overlay loader of /bin/as): v0 and */
+/* v0z, the compiler of Zilog (1981: uimage, plz, the overlay loader of /bin/as, adventure): v0 and */
 #define OLD_V0
 #define OLD_D2Z		/* a parameter already in the register it is wanted in is still moved there: ld r7,r7 (match) */
+#define OLD_D2O		/* a long loaded through an odd address register into the pair below it (allocreg; adventure linkdata) */
 #endif
 
 #ifdef OLD_V0A

@@ -47,10 +47,10 @@
    "file": "src/common/cmd/games/adv/init.c",
    "orig": "0x044e",
    "size_orig": 1296,
-   "status": "open",
+   "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "K1 of SWITCH_CANDIDATES.md: ltext[i].seekadr!=0 takes rr2 in the original, rr0 in ours (3 places)",
+   "note": "",
    "symptoms": []
   },
   "trapdel": {

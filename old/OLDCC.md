@@ -206,7 +206,7 @@ v1j (11/82 .. 01/07/83): no temporary for a return, `?:` through a temporary, an
 
 ### v0z (1981, the Zilog programs)
 
-- v0 with `OLD_D2Z` (the block `OLD_V0Z` of `oldcc.h`; `ccv0z`, `/lib/v0z/codgen`; cparse and popt those of v0). The C
+- v0 with `OLD_D2Z` and `OLD_D2O` (the block `OLD_V0Z` of `oldcc.h`; `ccv0z`, `/lib/v0z/codgen`; cparse and popt those of v0). The C
   parts of the Zilog programs without crt0 stamp (SCCS dates 11/81, 12/81): plz (nplz.c), uimage (ztoc.1.c) and the
   overlay loader of /bin/as (dsasov.c). A version of its own, not a switch of v0: the programs of 07/82 take such a
   parameter as it is (v0, `OLD_D2C`). /bin/as is byte-identical with it; plz and uimage differ only in `length` of
@@ -463,7 +463,7 @@ Where a value goes:
   is free, also when that pair is the wanted one (cparse; chkout readchk). v0 `OLD_D2QI` (not v0p): also when the odd half is idle (a
   parameter no longer used), it is given back as with `OLD_D2O` (chkout getat `ldl rr4,4(r4)`, libc ctime 0_2 localtime). `OLD_D2QO`: also when an odd word register is wanted for the value
   (getstr). `OLD_D2O`: a long loaded through an odd address register goes into the pair below it when the even half is
-  free or idle; segmented (vc) also when an odd word register is wanted (cas iputloc), as `OLD_D2QO`. Segmented (vc): through base and index (`ldl rr2,rr4(r2)`) into the pair of an even index, also when another
+  free or idle (v0p; v0z: adventure linkdata, the only witness there, the owner's exception 2026-12-24; the matrix shows 0: it does not reach the modules of lib/adventure, a file the program writes itself); segmented (vc) also when an odd word register is wanted (cas iputloc), as `OLD_D2QO`. Segmented (vc): through base and index (`ldl rr2,rr4(r2)`) into the pair of an even index, also when another
   pair is wanted (a copy follows; cas seekout); of an odd index (`ldl rr2,rr6(r3)`) into the pair below it when the even half is free or idle
   or the index is the low half of a product in that pair (gopt prcgraph).
 - v0, v0a, v0z, v0p, v1, v1c, v1j, v1l, not segmented, and vc, `OLD_D2X` (allocreg): a long result of a binary operator goes into the pair of its left operand

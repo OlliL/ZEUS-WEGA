@@ -3750,3 +3750,10 @@ file is in the history before it.
 - regex.o of acctcom, taken for a mixed compiler (frames of v1, strings of vm), is ccvm with two unused words, as in libPW.
 - The switch matrix measured again for all 20 versions (2026-12-24, the build of 2e9d51a7): OLD_D72 in ccvm has one witness, inblks of acctdusg (4 lines). Many counts fell, as the programs of ZEUS 3.21
   are built by newer compilers than those of WEGA 3.1; the old witnesses are in the tag `v3.1-wega`.
+
+## 2026-12-24: OLD_D2O in ccv0z (lib/adventure of ZEUS 3.21; the owner's exception)
+- lib/adventure (no date, the libc of 08/81) is ccv0z without -O but for linkdata (`if (ltext[i].seekadr != 0)`: `ldl rr2,_ltext(r3)`, 3 places), score and checkhints (`hints[i][2]`, the constant
+  index folded into the address, 5 places) and liq2 (the pairs of two products).
+- Measured in copies: every switch of the codgen of v0 taken out of v0z alone, every one of v0p added alone. OLD_D2O gives the three places of linkdata; none gives the others. Without D2P the pair of
+  the quotient in liq2 is used again, but rdesc and linkdata lose places. The set of arithmetic (v0p without D16A, D3AW, D3KC) leaves more functions open than v0z.
+- nplz, ztoc.1, dsasov, scgov (all other users of ccv0z): unchanged with OLD_D2O.
