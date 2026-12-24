@@ -1,5 +1,5 @@
 # zeus/cmd: the commands only of ZEUS 3.21, and those WEGA developed itself (its own stand in ../../wega/cmd): dump, dumpdir, restor, tar; and those WEGA
-# does not have: crash and roff (nroff, troff; directories), ff, frec, volcopy; the others are in
+# does not have: crash, learn and roff (nroff, troff; directories), ff, frec, volcopy; the others are in
 # ../../common/cmd. A command with a single source file is a file here, as there; its compiler and libc are those of ../../common/cmd/Make.vars.
 #
 #   make                       build everything
@@ -25,7 +25,7 @@ AS = as
 CRT = ../../common/lib/libc/nonseg/crt
 
 PROGS = dump ff frec restor tar volcopy
-SUBDIRS = crash roff
+SUBDIRS = crash learn roff
 
 all: $(PROGS)
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
@@ -34,7 +34,7 @@ all: $(PROGS)
 
 SHIPFLAGS = -O -DSHIPPED
 # as in ../../common/cmd/Makefile
-SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVL=scc SCCVZ=scc SCCVW=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
+SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 LIBC=/lib/libc.a LIBC1=/lib/libc.a CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCV0=cc CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVL=scc SCCVZ=scc SCCVW=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
 
 shipped:
 	$(MAKE) $(MAKEARGS) $(PROGS) $(SHIPCC)

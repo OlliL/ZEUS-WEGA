@@ -1,0 +1,628 @@
+# The cases of the corpus of learn (compare/learn/corpus.py); the format: host/recon/casefile.py. \043 is #. Each case has a course "sub" of its own.
+
+== course
+# a course from the beginning to the end
+
+cp one two
+ready
+answer 4
+yes
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- case
+host: mkdir play
+step: learn -. sub
+stdin: t.in
+step: ls play sub
+
+== answers
+# right and wrong answers, again, no, bye
+
+cp one three
+ready
+y
+cp one two
+ready
+answer 5
+maybe
+n
+ready
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- case
+host: mkdir play
+step: learn -. sub
+stdin: t.in
+step: ls play sub
+
+== match
+# #copyin, #match, #bad with what the user types
+answer 4
+ready
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/Lz2a
+\043next
+2a 10
+-- case
+host: mkdir play
+step: learn -. sub z2a
+stdin: t.in
+step: ls play sub
+
+== lesson
+# a lesson by its number; where, cd, learn, again; bye
+x
+where
+cd /
+learn
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/Lz3a
+\043next
+3a 10
+-- case
+host: mkdir play
+step: learn -. sub z3a
+stdin: t.in
+step: ls play sub
+
+== nolesson
+# a lesson that is not there, a name that is too long
+x
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- case
+host: mkdir play
+step: learn -. sub 9z
+stdin: t.in
+step: learn -. sub
+stdin: t.in
+step: learn -. none
+stdin: t.in
+step: learn -none sub
+stdin: t.in
+step: ls play sub
+
+== ask
+# the question for the subject; Linfo, Xinfo
+
+sub
+3a
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- Linfo
+sub: a small course
+-- Xinfo
+more about the courses
+-- case
+host: mkdir play
+step: learn -.
+stdin: t.in
+step: ls play sub
+
+== ask-info
+# the question for the subject, answered by return at once
+
+sub
+
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- Linfo
+sub: a small course
+-- Xinfo
+more about the courses
+-- case
+host: mkdir play
+step: learn -.
+stdin: t.in
+step: ls play sub
+
+== ok
+# the answer ok (new in ZEUS) in a lesson that looks at it
+ok
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/L4a
+\043print
+Type ok.
+\043copyin
+\043user
+\043uncopyin
+\043match ok
+\043next
+-- sub/Lz4a
+\043next
+4a 10
+-- case
+host: mkdir play
+step: learn -. sub z4a
+stdin: t.in
+step: ls play sub
+
+== nocleanup
+# #nocleanup and #cleanup: the files of a lesson stay for the next
+ls
+ready
+ls
+ready
+ls
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/L5a
+\043print
+Five.
+\043nocleanup
+\043create keep
+kept
+\043user
+\043succeed
+\043next
+5b 10
+-- sub/L5b
+\043print
+Five b.
+\043user
+\043cleanup
+\043succeed
+\043next
+5c 10
+-- sub/L5c
+\043print
+Five c.
+\043user
+\043succeed
+\043next
+-- sub/Lz5a
+\043next
+5a 10
+-- case
+host: mkdir play
+step: learn -. sub z5a
+stdin: t.in
+step: ls play sub
+
+== once-mv
+# #once, #mv
+echo hello
+ready
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/L6a
+\043print
+Six.
+\043once echo once
+\043create want
+hello
+\043user
+\043mv want
+\043succeed
+\043next
+-- sub/Lz6a
+\043next
+6a 10
+-- case
+host: mkdir play
+step: learn -. sub z6a
+stdin: t.in
+step: ls play sub
+
+== init
+# a course with a program Init that fails, one that does not
+
+bye
+bye
+bye
+bye
+-- sub/L0
+\043print
+Welcome.
+\043next
+1a 10
+-- sub/L1a
+\043print
+Copy one to two.
+\043create one
+first
+second
+\043user
+\043cmp one two
+\043log
+\043next
+2a 10
+-- sub/L2a
+\043print
+What is two and two?
+\043copyin
+\043user
+\043uncopyin
+\043match 4
+Right.
+\043bad 5
+No, not five.
+\043next
+3a 10
+-- sub/L3a
+\043print
+The last one.
+\043user
+\043succeed
+Well done.
+\043next
+-- sub/Init
+echo init $1
+exit 1
+-- case
+host: mkdir play; chmod 755 sub/Init
+step: learn -. sub
+stdin: t.in
+step: ls play sub
+

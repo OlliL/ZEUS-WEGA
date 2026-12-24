@@ -1,0 +1,191 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/usr/bin/learn (ZEUS 3.21)",
+ "libc": "libc-v12.a",
+ "functions": {
+  "copy": {
+   "file": "copy.c",
+   "orig": "0x0042",
+   "size_orig": 964,
+   "status": "exact",
+   "kind": "proven",
+   "note": "New against V7: #nocleanup and #cleanup set and clear leavefiles (28 and 29 in lrnref; the names of the numbers are ours).",
+   "symptoms": []
+  },
+  "pgets": {
+   "file": "copy.c",
+   "orig": "0x0406",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "trim": {
+   "file": "copy.c",
+   "orig": "0x0446",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "scopy": {
+   "file": "copy.c",
+   "orig": "0x046c",
+   "size_orig": 214,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "cmp": {
+   "file": "copy.c",
+   "orig": "0x0542",
+   "size_orig": 254,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "wordb": {
+   "file": "copy.c",
+   "orig": "0x0640",
+   "size_orig": 96,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "dounit": {
+   "file": "dounit.c",
+   "orig": "0x06a0",
+   "size_orig": 324,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The question has no end when the input ends (issue #680).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "main": {
+   "file": "learn.c",
+   "orig": "0x07e4",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "hangup": {
+   "file": "learn.c",
+   "orig": "0x084e",
+   "size_orig": 8,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "intrpt": {
+   "file": "learn.c",
+   "orig": "0x0856",
+   "size_orig": 116,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "list": {
+   "file": "list.c",
+   "orig": "0x08ca",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "stop": {
+   "file": "list.c",
+   "orig": "0x0938",
+   "size_orig": 6,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "maktee": {
+   "file": "maktee.c",
+   "orig": "0x09b4",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "untee": {
+   "file": "maktee.c",
+   "orig": "0x0a7a",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "action": {
+   "file": "mem.c",
+   "orig": "0x0aa6",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "setdid": {
+   "file": "mem.c",
+   "orig": "0x0ae0",
+   "size_orig": 190,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "already": {
+   "file": "mem.c",
+   "orig": "0x0b9e",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "mysys": {
+   "file": "mysys.c",
+   "orig": "0x0bde",
+   "size_orig": 334,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "system": {
+   "file": "mysys.c",
+   "orig": "0x0d2c",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getargs": {
+   "file": "mysys.c",
+   "orig": "0x0dc8",
+   "size_orig": 102,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "selsub": {
+   "file": "selsub.c",
+   "orig": "0x0e2e",
+   "size_orig": 654,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "chknam": {
+   "file": "selsub.c",
+   "orig": "0x10bc",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "start": {
+   "file": "start.c",
+   "orig": "0x13a0",
+   "size_orig": 282,
+   "status": "exact",
+   "kind": "proven",
+   "note": "leavefiles keeps the files of the lesson before.",
+   "symptoms": []
+  },
+  "fcopy": {
+   "file": "start.c",
+   "orig": "0x14ba",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "wrapup": {
+   "file": "wrapup.c",
+   "orig": "0x15a0",
+   "size_orig": 130,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

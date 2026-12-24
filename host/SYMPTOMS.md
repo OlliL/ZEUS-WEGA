@@ -985,6 +985,8 @@ Remedy: `host/recon/libc.py walk`, `host/recon/libc.py place PROG`; the printf/_
   must stand in front of the members that reference the dummy (units: fltioc 0_4 first in libc-v3).
   No difference in the instructions, but one word of a call differs: another entry of the same member (crash: `csystem`, 16 bytes behind
   `system`); compare the bytes when the listing says 0 differences (2026-12-24).
+  An unstripped program of 1982 (learn's tee, count, fetch; zmenu): `ld -X`, crt0 kind `old`, the names cut to 8 letters by `symcut`
+  (src/common/cmd/zmenu), the globals in the order of `-:a-H` (2026-12-24).
 Examples (19, generated): acctcms _fltuse, acctdusg fgets, acctmerg _fltuse, acctprc1 _fltuse, acctprc2 _fltuse, adb
   printf, adb doprnt, adb acnvt, ex printf, ex _align, fwtmp fgets, gopt f4_0000, gopt nullfn, makekey main, mkstr
   f0000, mkstr f0010, mkstr f0018, sh e3, wtmpfix ftell
@@ -1031,19 +1033,19 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (125, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (126, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, crash prbufhdr, crash prcallout, crash prinode, crash hextol,
   crash search, crash pseek, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags yylex, cu main, datem main,
   datem date, daytime main, dumpzeus putitime, error unquote, ex dosub, expr rel, expr compile, ff readdirs, ff
   monikers, ff format, ff error, file plzcom, file english, frec main, frec datablk, frec saveblks, frec make, frec
   pave, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt
-  setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, libcurses wdelch, libdm _intty, libdm
-  symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, nroffzeus nextfile, nroffzeus
-  casenx, nroffzeus caseso, passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps
-  kvseek, quot main, quot getnmount, restorzeus main, restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen
-  regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main,
-  tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook,
-  troffzeus nextfile, troffzeus casenx, troffzeus caseso, uimage readhdr, uimage setsects, uimage process, uimage args,
-  volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois modify, whois field, whois any, whois
-  update, whois unlock, xq parseopt
+  setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, learn dounit, libcurses wdelch, libdm
+  _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, nroffzeus
+  nextfile, nroffzeus casenx, nroffzeus caseso, passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt
+  dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main, restorzeus checkw, restorzeus setfree,
+  restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat,
+  strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7
+  casefp, troffv7 dilook, troffzeus nextfile, troffzeus casenx, troffzeus caseso, uimage readhdr, uimage setsects,
+  uimage process, uimage args, volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois modify,
+  whois field, whois any, whois update, whois unlock, xq parseopt

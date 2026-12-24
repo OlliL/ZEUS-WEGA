@@ -172,6 +172,10 @@ help	COPR. 1981 ZILOG INC.	3.1	01/26/83 00:05:05	usr/bin/help
 hyphen	COPR. 1981 ZILOG INC.	3.1	01/24/83 00:05:06	usr/bin/hyphen
 id	COPR. 1981 ZILOG INC.	3.1	05/05/83 00:05:05	usr/bin/id
 join	COPR. 1981 ZILOG INC.			usr/bin/join
+learn	COPR. 1981 ZILOG INC.	3.2	09/13/83 00:05:15	usr/bin/learn	old
+learntee	COPR. 1981 ZILOG INC.			usr/lib/learn/tee	old
+learncount	COPR. 1981 ZILOG INC.			usr/lib/learn/ftuser/count	old
+learnfetch	COPR. 1981 ZILOG INC.			usr/lib/learn/ftuser/fetch	old
 lex	COPR. 1981 ZILOG INC.	3.1	01/14/83 00:05:14	usr/bin/lex
 line	COPR. 1981 ZILOG INC.			usr/bin/line
 logname	COPR. 1981 ZILOG INC.	3.1	01/24/83 00:05:06	usr/bin/logname

@@ -226,6 +226,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   size (`s`), owner (`u`) and further names (`l`).
 - **frec** (new): takes single files, by their i-numbers, from a tape written by `volcopy`, without copying the whole file system back. `-f` reads the list of the files from a file, `-p` names the
   directory they go to, `-l` takes the listing of `ff` that `volcopy -i` has noted in the label of the tape.
+- **learn** (new): lessons at the terminal: `learn` asks for the course (files, morefiles, editor, macros, eqn, C, and ftuser for first-time users), explains, lets the user try and checks the result; a course can be
+  continued at a lesson number. Of UNIX V7, with a course and messages of Zilog.
 - **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
   counts in the next relative stop. The nroff of WEGA, and nroffv7 and troffv7, stay in WEGA.
 - **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA is the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`). The troff of WEGA stays in WEGA.
@@ -249,6 +251,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
 - **frec**: a file with a hole comes back too long ([#663]), a device file with a wrong device number ([#664]); a missing directory whose name begins with a dot is not made ([#665]); a file that
   exists already keeps its end when it was longer ([#666]).
+- **learn**: never ends when its input ends (^D) at a question ([#680]); ten lessons of the course C hand out object files that the linker cannot read ([#681]).
 - **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault, and file names of more than 63 letters
   can do so too ([#679]).
 - **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
@@ -354,3 +357,5 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#677]: https://github.com/OlliL/ZEUS-WEGA/issues/677
 [#678]: https://github.com/OlliL/ZEUS-WEGA/issues/678
 [#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
+[#680]: https://github.com/OlliL/ZEUS-WEGA/issues/680
+[#681]: https://github.com/OlliL/ZEUS-WEGA/issues/681

@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 59 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 8 |
-| zeus | 3.21 | 281 |
+| zeus | 3.21 | 282 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -179,6 +179,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | labelit | `etc/labelit` | common | `src/common/cmd/labelit` | zeus | 3.21 |
 | last | `bin/last` | common | `src/common/cmd/last` | zeus | 3.1 |
 | ld | `bin/ld` | common | `src/common/cmd/ld` | zeus | 3.21 |
+| learn | `usr/bin/learn` | zeus | `src/zeus/cmd/learn` | zeus | 3.21 |
 | leave | `usr/bin/leave` | common | `src/common/cmd/leave` | zeus | 3.1 |
 | lex | `usr/bin/lex` | common | `src/common/cmd/lex` | zeus | 3.21 |
 | line | `usr/bin/line` | common | `src/common/cmd/line` | zeus | 3.21 |

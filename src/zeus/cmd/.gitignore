@@ -16,3 +16,8 @@
 /roff/*.dt
 /roff/nobj/
 /roff/tobj/
+/learn/learn
+/learn/learntee
+/learn/count
+/learn/fetch
+/learn/symcut

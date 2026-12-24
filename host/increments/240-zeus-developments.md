@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 230). Planned 2026-12-22 (increment 200, stage 4 of the owner). Cut into increments of its own when it is begun.
+begun (2026-12-24, learn; see the log). Planned 2026-12-22 (increment 200, stage 4 of the owner). Cut into increments of its own when it is begun.
 
 ## Goal
 
@@ -36,3 +36,9 @@ byte-identical with ZEUS 3.21.
 ## Log
 
 - 2026-12-22: planned.
+- 2026-12-24: begun with what has its source in the unix-history-archive (own decision in the night, after the list of 230 was through):
+  learn, byte-identical with all 538 files (V7, ccvm, libc-v12; tee, ftuser/count, ftuser/fetch ccv0 without -O, libc-v1). Issues #680, #681.
+  Measured for the games (own code against V7, by driver): wump 100 % ccv0p, arithmetic 98 % and quiz 96 % ccv0; they are of 08/81 to 07/82, their libc
+  is older than libc-v1 (crt0 is a member inside it: the program begins with main; 13 or so other members: filbuf, flsbuf, setbuf, cnvt, strlen ...).
+  So the games need a new old libc (a libc-v0, `libc.py cut`), no new compiler: to be decided. fortune is not that of V7, craps, backgammon and hangman are
+  not measured; adventure and vhm have no source found.
