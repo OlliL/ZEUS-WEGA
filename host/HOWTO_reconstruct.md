@@ -250,6 +250,8 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 - **DOC-5** Which switch acts on which function is not kept by hand: the generated `old/OLDCC_SWITCHES*.md` hold it.
 - **DOC-6** `host/increments/` holds only the plan, one file per increment, kept current while working. Facts go to `host/KNOWLEDGE.md`, kept current; say which files changed.
 - **DOC-7** What was changed against System III: `compare/NAME/SYSIII.md`.
+- **DOC-9** One program, two systems: `compare/NAME/` is the program of `src/common`, built for both (its findings.json describes 3.21, SRC-5). Where WEGA and ZEUS have programs of their own under one name
+  (SRC-3, 3.), `compare/NAME/` is the one of WEGA, `compare/NAMEzeus/` the one of ZEUS (tarzeus, dumpzeus, restorzeus; the kernel: uts, utszeus), each with its findings.json and corpus. A program only ZEUS has is `compare/NAME/`.
 - **DOC-8** A rule goes only into this file, short and with a number; other places name the number.
 
 ## 11 Commits (GIT)
