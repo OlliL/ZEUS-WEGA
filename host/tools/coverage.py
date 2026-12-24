@@ -62,7 +62,7 @@ SOURCE = {'bin/cc': 'cmd/cc', 'bin/scc': 'cmd/cc', 'bin/cas': 'cmd/cas', 'bin/ld
           'etc/makelost+found': 'cmd/mlf.sh',
           'usr/lib/spell': 'cmd/spell'}
 # links made by an install rule (ln): the file whose rule gives compiler and libc
-LINKOF = {'lib/ex2.13strings': 'ex$(VERSION)strings', 'usr/lib/ex2.13preserve': 'ex$(VERSION)preserve',
+LINKOF = {'usr/lib/learn/tee': 'learntee', 'lib/ex2.13strings': 'ex$(VERSION)strings', 'usr/lib/ex2.13preserve': 'ex$(VERSION)preserve',
           'usr/lib/ex2.13recover': 'ex$(VERSION)recover', 'usr/lib/spell': 'spellprog', 'bin/edit': 'ex', 'bin/vi': 'ex', 'bin/view': 'ex', 'etc/chog': 'chmog'}
 
 # Makefile variable -> name of the compiler
@@ -166,8 +166,29 @@ def installed_by(rel):
 
 def find_source(rel):
     """the path below src/ of the source of a root file, or None"""
+    p = zeus_source(rel) if ZEUS else None
+    if p:
+        return p
     p = _find_source(rel)
     return newp(p) if p else None
+
+
+def zeus_source(rel):
+    """a command of ZEUS with a source of its own in src/zeus/cmd goes before the one of WEGA with the same name"""
+    if rel.startswith('usr/lib/learn/') and os.path.exists(os.path.join(INSTALL, rel)):
+        return 'zeus/cmd/learn'
+    if not re.match(r'^(bin|etc|usr/bin)/[^/]+$', rel):
+        return None
+    name = os.path.basename(rel)
+    for p in ('zeus/cmd/%s.c' % name, 'zeus/cmd/%s.sh' % name):
+        if os.path.exists(os.path.join(SRC, p)):
+            return p
+    for d in sorted(os.listdir(os.path.join(SRC, 'zeus', 'cmd'))):	# a directory: its Makefile makes the name in all (roff: nroff, troff)
+        mk = os.path.join(SRC, 'zeus', 'cmd', d, 'Makefile')
+        m = re.search(r'^all:(.*)$', read_make(mk), re.M) if os.path.exists(mk) else None
+        if m and name in m.group(1).split():
+            return 'zeus/cmd/' + d
+    return None
 
 
 def _find_source(rel):
@@ -208,7 +229,9 @@ def read_make(path):
     (src/common/cmd: too much for the make of WEGA in one file)"""
     d = os.path.dirname(path)
     parts = sorted(f for f in os.listdir(d) if re.match(r'Make\.[\w.]+$', f)) if os.path.isdir(d) else []
-    return '\n'.join(open(p, errors='replace').read() for p in [path] + [os.path.join(d, f) for f in parts])
+    top = open(path, errors='replace').read()
+    inc = [os.path.join(d, f) for f in re.findall(r'^include\s+(\S*/\S+)$', top, re.M)]	# src/zeus/cmd: ../../common/cmd/Make.vars
+    return '\n'.join([top] + [open(p, errors='replace').read() for p in [os.path.join(d, f) for f in parts] + inc if os.path.exists(p)])
 
 
 def makefile_vars(path):
@@ -270,8 +293,8 @@ def tools(rel, src):
     if src.startswith('cmd/') and src.count('/') == 1 and src.endswith(('.c', '.y')):
         base = os.path.basename(src)[:-2]
         m = re.search(r'^%s\.o:.*\n\t\$\((\w+)\)' % re.escape(base), text, re.M)
-        cc = CCNAME.get(m.group(1), m.group(1)) if m else CCNAME['CC']
-        m = re.search(r'^%s:.*\$\((LIBC\w*)\)' % re.escape(base), text, re.M)
+        cc = CCNAME.get(m.group(1)) or os.path.basename(tv.get(m.group(1), m.group(1))) if m else CCNAME['CC']
+        m = re.search(r'^%s:.*\$\((S?LIBC\w*)\)' % re.escape(base), text, re.M)
         lib = os.path.basename(tv.get(m.group(1), '')) if m else ''
         if not lib:
             lib = os.path.basename(tv.get('LIBC', 'libc.a'))

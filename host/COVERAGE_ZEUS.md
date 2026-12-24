@@ -15,16 +15,16 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | Directory | files | exact | partial | source | sys3 | todo |
 |---|---|---|---|---|---|---|
 | [root](#root) | 8 | 0 | 0 | 0 | 1 | 7 |
-| [bin](#bin) | 103 | 90 | 10 | 1 | 0 | 2 |
-| [etc](#etc) | 78 | 51 | 1 | 8 | 1 | 17 |
+| [bin](#bin) | 103 | 101 | 1 | 0 | 0 | 1 |
+| [etc](#etc) | 78 | 59 | 0 | 5 | 0 | 14 |
 | [lib](#lib) | 31 | 30 | 0 | 0 | 0 | 1 |
-| [usr/bin](#usr-bin) | 145 | 127 | 2 | 0 | 5 | 11 |
-| [usr/lib](#usr-lib) | 758 | 178 | 4 | 5 | 7 | 564 |
+| [usr/bin](#usr-bin) | 145 | 137 | 0 | 0 | 1 | 7 |
+| [usr/lib](#usr-lib) | 758 | 722 | 1 | 4 | 1 | 30 |
 | [usr/sys](#usr-sys) | 59 | 0 | 0 | 0 | 2 | 57 |
 | [usr/other](#usr-other) | 90 | 16 | 0 | 2 | 40 | 32 |
 | [usr/include](#usr-include) | 96 | 92 | 0 | 0 | 0 | 4 |
 | [usr/man](#usr-man) | 557 | 0 | 0 | 476 | 16 | 65 |
-| **all** | 1925 | 584 | 17 | 492 | 72 | 760 |
+| **all** | 1925 | 1157 | 2 | 487 | 61 | 218 |
 
 <a id="root"></a>
 ## root
@@ -73,11 +73,11 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/du` | binary E707 | `src/common/cmd/du.c` | exact | ccvm | libc-v21.a |
 | `bin/echo` | binary E707 | `src/common/cmd/echo.c` | exact | ccv0 | libc-v1.a |
 | `bin/echo2` | binary E707 | `src/common/cmd/echo2.c` | exact | ccv0 | libc-v1.a |
-| `bin/ed` | binary E707 | `src/common/cmd/ed` | partial | ccv1 | libc-v4.a |
-| `bin/edit` | binary E711 | `src/common/cmd/ex` | partial | ccvw | - |
+| `bin/ed` | binary E707 | `src/common/cmd/ed` | exact | ccvz | libc.a |
+| `bin/edit` | binary E711 | `src/common/cmd/ex` | exact | ccv0a | libtermlib.a, libc-v23.a |
 | `bin/egrep` | binary E707 | `src/common/cmd/egrep.y` | exact | ccvm | libc-v21.a |
 | `bin/env` | binary E707 | `src/common/cmd/env.c` | exact | ccv0 | libc-v1.a |
-| `bin/ex` | binary E711 | `src/common/cmd/ex` | partial | ccvw | - |
+| `bin/ex` | binary E711 | `src/common/cmd/ex` | exact | ccv0a | libtermlib.a, libc-v23.a |
 | `bin/file` | binary E707 | `src/common/cmd/file.c` | exact | ccvm | libc.a |
 | `bin/find` | binary E707 | `src/common/cmd/find.c` | exact | ccvm | libc.a |
 | `bin/getfile` | binary E707 | `src/common/cmd/remote` | exact | ccvm | libc.a |
@@ -86,18 +86,18 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/grep` | binary E707 | `src/common/cmd/grep.c` | exact | ccvm | libc-v21.a |
 | `bin/hd` | binary E707 | `src/common/cmd/od.c` | exact | ccv1l | libc-v3.a |
 | `bin/kill` | binary E707 | `src/common/cmd/kill.c` | exact | ccv0 | libc-v1.a |
-| `bin/last` | binary E707 | - | todo | - | - |
+| `bin/last` | binary E707 | `src/common/cmd/last.c` | exact | ccvq | libc.a |
 | `bin/ld` | binary E711 | `src/common/cmd/ld` | exact | ccvm | libc.a |
 | `bin/ln` | binary E707 | `src/common/cmd/mv.c` | exact | ccv1 | libc-v6.a |
 | `bin/local` | binary E707 | `src/common/cmd/remote` | exact | ccvm | libc.a |
-| `bin/login` | binary E707 | `src/common/cmd/login.c` | exact | CCVZ | libc.a |
+| `bin/login` | binary E707 | `src/common/cmd/login.c` | exact | ccvz | libc.a |
 | `bin/ls` | binary E707 | `src/common/cmd/ls.c` | exact | ccv1 | libc-v6.a |
 | `bin/mail` | binary E707 | `src/common/cmd/mail.c` | exact | ccvm | libc.a |
 | `bin/make` | binary E711 | `src/common/cmd/make` | exact | ccvm | libc-v21.a |
 | `bin/mkdir` | binary E707 | `src/common/cmd/mkdir.c` | exact | ccv0 | libc-v1.a |
 | `bin/more` | binary E707 | `src/common/cmd/more` | exact | ccvm, ccv1m | libc.a |
 | `bin/mv` | binary E707 | `src/common/cmd/mv.c` | exact | ccv1 | libc-v6.a |
-| `bin/newgrp` | binary E707 | `src/common/cmd/newgrp.c` | exact | CCVZ | libc.a |
+| `bin/newgrp` | binary E707 | `src/common/cmd/newgrp.c` | exact | ccvz | libc.a |
 | `bin/nice` | binary E707 | `src/common/cmd/nice.c` | exact | ccv1 | libc-v4.a |
 | `bin/nl` | binary E707 | `src/common/cmd/nl.c` | exact | ccvm | libc-v21.a |
 | `bin/nm` | binary E707 | `src/common/cmd/nm.c` | exact | ccvm | libc-v21.a |
@@ -124,26 +124,26 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `bin/sleep` | binary E707 | `src/common/cmd/sleep.c` | exact | ccv0 | libc-v1.a |
 | `bin/sort` | binary E707 | `src/common/cmd/sort.c` | exact | ccv1 | libc-v6.a |
 | `bin/stty` | binary E707 | `src/common/cmd/stty.c` | exact | ccvm | libc.a |
-| `bin/su` | binary E707 | `src/common/cmd/su.c` | exact | CCVZ | libc.a |
+| `bin/su` | binary E707 | `src/common/cmd/su.c` | exact | ccvz | libc.a |
 | `bin/sum` | binary E707 | `src/common/cmd/sum.c` | exact | ccv0 | libc-v1.a |
 | `bin/sync` | binary E707 | `src/common/cmd/sync.c` | exact | ccv0 | libc-v1.a |
 | `bin/tail` | binary E707 | `src/common/cmd/tail.c` | exact | ccv0 | libc-v1.a |
-| `bin/tar` | binary E707 | `src/wega/cmd/tar.c` | source | cc | libc.a |
+| `bin/tar` | binary E707 | `src/zeus/cmd/tar.c` | exact | ccvm | libc.a |
 | `bin/tee` | binary E707 | `src/common/cmd/tee.c` | exact | ccv1 | libc-v4.a |
 | `bin/test` | binary E707 | `src/common/cmd/test.c` | exact | ccv1 | libc-v6.a |
 | `bin/time` | binary E707 | `src/common/cmd/time.c` | exact | ccv1 | libc-v4.a |
 | `bin/touch` | binary E707 | `src/common/cmd/touch.c` | exact | ccvm | libc.a |
 | `bin/tr` | binary E707 | `src/common/cmd/tr.c` | exact | ccv1 | libc-v6.a |
 | `bin/uname` | binary E707 | `src/common/cmd/uname.c` | exact | ccv1 | libc-v6.a |
-| `bin/uucp` | binary E711 | `src/common/cmd/uucp` | partial | - | libc.a |
-| `bin/uulog` | binary E707 | `src/?` | partial | - | - |
+| `bin/uucp` | binary E711 | `src/common/cmd/uucp` | exact | ccvm | libc.a |
+| `bin/uulog` | binary E707 | `src/?` | exact | - | - |
 | `bin/uuname` | binary E707 | `src/?` | exact | - | - |
 | `bin/uupick` | text | `src/?` | exact | - | - |
-| `bin/uustat` | binary E707 | `src/?` | partial | - | - |
+| `bin/uustat` | binary E707 | `src/?` | exact | - | - |
 | `bin/uuto` | text | `src/?` | exact | - | - |
-| `bin/uux` | binary E707 | `src/?` | partial | - | - |
-| `bin/vi` | binary E711 | `src/common/cmd/ex` | partial | ccvw | - |
-| `bin/view` | binary E711 | `src/common/cmd/ex` | partial | ccvw | - |
+| `bin/uux` | binary E707 | `src/?` | exact | - | - |
+| `bin/vi` | binary E711 | `src/common/cmd/ex` | exact | ccv0a | libtermlib.a, libc-v23.a |
+| `bin/view` | binary E711 | `src/common/cmd/ex` | exact | ccv0a | libtermlib.a, libc-v23.a |
 | `bin/whereis` | binary E707 | `src/common/cmd/whereis.c` | exact | ccv0 | libc-v1.a |
 | `bin/who` | binary E707 | `src/common/cmd/who.c` | exact | ccvm | libc-v21.a |
 | `bin/whodo` | text | `src/common/cmd/whodo.sh` | exact | - | - |
@@ -163,7 +163,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/chog` | binary E707 | `src/common/cmd` | exact | ccv1 | libc-v6.a |
 | `etc/chroot` | binary E707 | `src/common/cmd/chroot.c` | exact | ccv1 | libc-v4.a |
 | `etc/clri` | binary E707 | `src/common/cmd/clri.c` | exact | ccv0 | libc-v1.a |
-| `etc/crash` | binary E607 | - | todo | - | - |
+| `etc/crash` | binary E607 | `src/zeus/cmd/crash` | exact | ccvw | slibc.a |
 | `etc/cron` | binary E707 | `src/common/cmd/cron.c` | exact | ccv0 | libc-v1.a |
 | `etc/cshprofile` | text | `src/common/etc/cshprofile` | exact | - | - |
 | `etc/datem` | binary E707 | `src/common/cmd/datem.c` | exact | ccvm | libc.a |
@@ -172,11 +172,11 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/devnm` | binary E707 | `src/common/cmd/devnm.c` | exact | ccv1 | libc-v4.a |
 | `etc/down` | text | `src/common/cmd/down.sh` | exact | - | - |
 | `etc/dqueuer` | binary E711 | `src/common/cmd/queuer` | exact | ccvw | libc.a |
-| `etc/dump` | binary E711 | `src/wega/cmd/dump.c` | source | cc | libc.a |
-| `etc/dumpdir` | text | `src/wega/cmd/dumpdir.c` | source | cc | libc.a |
-| `etc/ff` | binary E611 | - | todo | - | - |
-| `etc/frec` | binary E711 | - | todo | - | - |
-| `etc/fsck` | binary E707 | `src/common/cmd/fsck.c` | exact | CCVZ | libc.a |
+| `etc/dump` | binary E711 | `src/zeus/cmd/dump.c` | exact | ccvz | libc.a |
+| `etc/dumpdir` | text | `src/zeus/cmd/dumpdir.sh` | exact | - | - |
+| `etc/ff` | binary E611 | `src/zeus/cmd/ff.c` | exact | sccvl | slibc.a |
+| `etc/frec` | binary E711 | `src/zeus/cmd/frec.c` | exact | ccvm | libc.a |
+| `etc/fsck` | binary E707 | `src/common/cmd/fsck.c` | exact | ccvz | libc.a |
 | `etc/fsdb` | binary E707 | `src/common/cmd/fsdb.c` | exact | ccvm | libc-v8.a |
 | `etc/getty` | binary E711 | `src/common/cmd/getty.c` | exact | ccvm | libc.a |
 | `etc/group` | text | `src/common/etc/group` | exact | - | - |
@@ -188,10 +188,10 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/inittab` | text | `src/common/etc/inittab` | exact | - | - |
 | `etc/install` | text | `src/common/cmd/install.sh` | exact | - | - |
 | `etc/kdb` | binary E707 | `src/common/cmd/kdb.c` | exact | ccvm | libc-v8.a |
-| `etc/killall` | binary E607 | `src/common/cmd/killall.sh` | partial | - | - |
+| `etc/killall` | binary E607 | `src/common/cmd/killall.c` | exact | scc | slibc.a |
 | `etc/labelit` | binary E707 | `src/common/cmd/labelit.c` | exact | ccvm | libc.a |
 | `etc/link` | binary E707 | `src/common/cmd/link.c` | exact | ccv0 | libc-v1.a |
-| `etc/login` | binary E707 | `src/common/cmd/login.c` | exact | CCVZ | libc.a |
+| `etc/login` | binary E707 | `src/common/cmd/login.c` | exact | ccvz | libc.a |
 | `etc/makenewfs` | text | - | todo | - | - |
 | `etc/makewhatis` | text | `src/common/cmd/makewhatis.sh` | exact | - | - |
 | `etc/man.dbmgr` | text | `src/common/cmd/man.dbmgr.sh` | exact | - | - |
@@ -212,7 +212,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/rc` | text | `src/common/etc/rc` | exact | - | - |
 | `etc/rc_csh` | text | `src/common/etc/rc_csh` | exact | - | - |
 | `etc/reservrc` | text | - | todo | - | - |
-| `etc/restor` | binary E711 | `src/wega/cmd/restor.c` | source | cc | libc.a |
+| `etc/restor` | binary E711 | `src/zeus/cmd/restor.c` | exact | ccvz | libc.a |
 | `etc/rmuser` | text | `src/common/cmd/rmuser.sh` | exact | - | - |
 | `etc/setlp` | binary E707 | `src/common/cmd/setlp.c` | exact | cc | libc-v12.a |
 | `etc/setmnt` | binary E707 | `src/common/cmd/setmnt.c` | exact | ccvm | libc.a |
@@ -229,7 +229,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/update` | binary E707 | `src/common/cmd/update.c` | exact | ccv1 | libc-v9.a |
 | `etc/upkeep` | binary E707 | `src/common/cmd/upkeep.c` | exact | ccv0p | libc-v7.a |
 | `etc/utmp` | data | - | todo | - | - |
-| `etc/volcopy` | binary E611 | `tmp/sys3/usr/src/cmd/volcopy.c` | sys3 | - | - |
+| `etc/volcopy` | binary E611 | `src/zeus/cmd/volcopy.c` | exact | sccvz | slibc.a |
 | `etc/wall` | binary E707 | `src/common/cmd/wall.c` | exact | ccv0 | libc-v1.a |
 | `etc/wbz` | binary E707 | - | todo | - | - |
 
@@ -276,9 +276,9 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
 | `usr/bin/.contents` | data | - | todo | - | - |
-| `usr/bin/300` | binary E707 | `tmp/sys3/usr/src/cmd/300.c` | sys3 | - | - |
-| `usr/bin/300s` | binary E707 | `tmp/sys3/usr/src/cmd/300s.c` | sys3 | - | - |
-| `usr/bin/450` | binary E707 | `tmp/sys3/usr/src/cmd/450.c` | sys3 | - | - |
+| `usr/bin/300` | binary E707 | `src/common/cmd/300.c` | exact | ccv1 | libc-v6.a |
+| `usr/bin/300s` | binary E707 | `src/common/cmd/300s.c` | exact | ccv1 | libc-v6.a |
+| `usr/bin/450` | binary E707 | `src/common/cmd/450.c` | exact | ccvm | libc-v12.a |
 | `usr/bin/LOAD` | binary E707 | `src/common/cmd/comm.d` | exact | ccvm | libc-v21.a |
 | `usr/bin/SEND` | binary E707 | `src/common/cmd/comm.d` | exact | ccv0 | libc-v1.a |
 | `usr/bin/SYS` | binary E707 | `tmp/sys3/usr/src/lib/lib2/SYS.c` | sys3 | - | - |
@@ -296,7 +296,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/cdc` | binary E707 | `src/common/cmd/sccs` | exact | ccvw | libc.a |
 | `usr/bin/checkcw` | binary E707 | `src/common/cmd/checkcw.c` | exact | ccv1 | libc-v9.a |
 | `usr/bin/checkeq` | binary E707 | `src/common/cmd/checkeq.c` | exact | ccv1 | libc-v3.a |
-| `usr/bin/clear` | binary E707 | - | todo | - | - |
+| `usr/bin/clear` | binary E707 | `src/common/cmd/clear.c` | exact | ccv1 | libc-v4.a |
 | `usr/bin/code` | binary E707 | `src/common/cmd/code.c` | exact | ccvm | libc.a |
 | `usr/bin/col` | binary E707 | `src/common/cmd/col.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/comb` | binary E707 | `src/common/cmd/sccs` | exact | ccv1 | comobj-v1.a, libc-v4.a, libPW-v1.a |
@@ -306,7 +306,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/csplit` | binary E707 | `src/common/cmd/csplit.c` | exact | ccvm | libc-v21.a |
 | `usr/bin/ct` | binary E707 | `src/common/cmd/ct.c` | exact | ccvm | libc-v22.a |
 | `usr/bin/ctags` | binary E707 | `src/common/cmd/ctags` | exact | ccv1 | libc-v9.a |
-| `usr/bin/cu` | binary E707 | `src/common/cmd/cu.c` | exact | CCVZ | libc.a |
+| `usr/bin/cu` | binary E707 | `src/common/cmd/cu.c` | exact | ccvz | libc.a |
 | `usr/bin/cut` | binary E707 | `src/common/cmd/cut.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/cw` | binary E707 | `src/common/cmd/cw.c` | exact | cc | libc-v12.a |
 | `usr/bin/cxref` | text | `src/common/cmd/cxref.sh` | exact | - | - |
@@ -327,7 +327,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/get` | binary E707 | `src/common/cmd/sccs` | exact | ccvm | comobj.a, libc.a, libPW.a |
 | `usr/bin/getNAME` | binary E707 | `src/common/cmd/getNAME.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/getopt` | binary E707 | `src/common/cmd/getopt.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/greek` | text | `tmp/sys3/usr/bin/greek` | sys3 | - | - |
+| `usr/bin/greek` | text | `src/common/cmd/text/shells.d` | exact | - | - |
 | `usr/bin/grpck` | binary E707 | `src/common/cmd/grpck.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/head` | binary E707 | `src/common/cmd/head.c` | exact | ccvm | libc-v21.a |
 | `usr/bin/help` | binary E707 | `src/common/cmd/sccs` | exact | ccv1 | comobj-v1.a, libc-v4.a, libPW-v1.a |
@@ -335,8 +335,8 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/id` | binary E707 | `src/common/cmd/id.c` | exact | ccv1 | libc-v6.a |
 | `usr/bin/isrio` | binary E707 | - | todo | - | - |
 | `usr/bin/join` | binary E707 | `src/common/cmd/join.c` | exact | ccv0 | libc-v1.a |
-| `usr/bin/learn` | binary E711 | - | todo | - | - |
-| `usr/bin/leave` | binary E707 | - | todo | - | - |
+| `usr/bin/learn` | binary E711 | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/bin/leave` | binary E707 | `src/common/cmd/leave.c` | exact | ccvq | libc.a |
 | `usr/bin/lex` | binary E711 | `src/common/cmd/lex` | exact | ccv1l | libc-v3.a |
 | `usr/bin/line` | binary E707 | `src/common/cmd/line.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/lint` | text | `src/common/cmd/lint.sh` | exact | - | - |
@@ -356,7 +356,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/neqn` | binary E711 | `src/common/cmd/text/neqn.d` | exact | ccv0 | libc-v1.a |
 | `usr/bin/news` | binary E707 | `src/common/cmd/news` | exact | ccvw | libc-v21.a |
 | `usr/bin/nq` | binary E711 | `src/common/cmd/queuer` | exact | ccvw | libc.a |
-| `usr/bin/nroff` | binary E711 | `src/common/cmd/text/roff.d` | partial | ccv1m | libc-v9.a |
+| `usr/bin/nroff` | binary E711 | `src/zeus/cmd/roff` | exact | ccvw | libc.a |
 | `usr/bin/objdu` | binary E707 | `src/common/cmd/objdu.c` | exact | ccvm | libc-v21.a |
 | `usr/bin/objhdr` | binary E707 | `src/common/cmd/objhdr.c` | exact | ccvm | libc.a |
 | `usr/bin/objsu` | binary E707 | `src/common/cmd/objsu.c` | exact | ccv1p | libc-v9.a |
@@ -394,7 +394,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/taper` | binary E707 | - | todo | - | - |
 | `usr/bin/tbl` | binary E711 | `src/common/cmd/text/tbl.d` | exact | ccvm | libc-v21.a |
 | `usr/bin/timex` | binary E707 | `src/common/cmd/timex.c` | exact | ccv1 | libc-v9.a |
-| `usr/bin/troff` | binary E711 | `src/common/cmd/text/troff.d` | partial | ccv0 | libc-v1.a |
+| `usr/bin/troff` | binary E711 | `src/zeus/cmd/roff` | exact | ccvw | libc.a |
 | `usr/bin/true` | text | `src/common/cmd/true.sh` | exact | - | - |
 | `usr/bin/tsort` | binary E707 | `src/common/cmd/tsort.c` | exact | ccvm | libc-v21.a |
 | `usr/bin/tty` | binary E707 | `src/common/cmd/tty.c` | exact | ccv0 | libc-v1.a |
@@ -411,10 +411,10 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/wc` | binary E707 | `src/common/cmd/wc.c` | exact | ccv0 | libc-v1.a |
 | `usr/bin/what` | binary E707 | `src/common/cmd/sccs` | exact | ccv1 | libc-v4.a, libPW-v2.a |
 | `usr/bin/whatis` | binary E707 | `src/common/cmd/whatis.c` | exact | ccv0p | libc-v11.a |
-| `usr/bin/which` | text | - | todo | - | - |
+| `usr/bin/which` | text | `src/common/cmd` | exact | ccvw | libc-v21.a |
 | `usr/bin/whoami` | binary E707 | `src/common/cmd/whoami.c` | exact | ccvm | libc-v21.a |
 | `usr/bin/whois` | binary E707 | `src/common/cmd/whois.c` | exact | ccvm | libc.a |
-| `usr/bin/xargs` | binary E707 | `src/common/cmd/xargs.c` | exact | CCVZ | libc.a |
+| `usr/bin/xargs` | binary E707 | `src/common/cmd/xargs.c` | exact | ccvz | libc.a |
 | `usr/bin/xq` | binary E711 | `src/common/cmd/queuer` | exact | ccvw | libc.a |
 | `usr/bin/xstr` | binary E707 | `src/common/cmd/xstr.c` | exact | ccv0p | libc-v11.a |
 | `usr/bin/yacc` | binary E611 | `src/common/cmd/yacc` | exact | ccvw | slibc-v13.a |
@@ -518,550 +518,550 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/help/ut` | text | `src/common/cmd/sccs/help.d` | exact | - | - |
 | `usr/lib/learn/.contents` | data | - | todo | - | - |
 | `usr/lib/learn/C/.contents` | data | - | todo | - | - |
-| `usr/lib/learn/C/L0` | text | - | todo | - | - |
-| `usr/lib/learn/C/L0.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L1.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L1.1b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L1.1c` | text | - | todo | - | - |
-| `usr/lib/learn/C/L1.1d` | text | - | todo | - | - |
-| `usr/lib/learn/C/L1.1e` | text | - | todo | - | - |
-| `usr/lib/learn/C/L1.1f` | text | - | todo | - | - |
-| `usr/lib/learn/C/L10` | text | - | todo | - | - |
-| `usr/lib/learn/C/L11.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L11.2a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L12.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L12.1b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L13.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L14.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L14.2a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L14.2b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L15.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L15.1b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L16.2a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L16.2b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L16.2c` | text | - | todo | - | - |
-| `usr/lib/learn/C/L17.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L17.1c` | text | - | todo | - | - |
-| `usr/lib/learn/C/L18.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L19.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L2.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L2.1b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L2.1c` | text | - | todo | - | - |
-| `usr/lib/learn/C/L2.1d` | text | - | todo | - | - |
-| `usr/lib/learn/C/L2.1e` | text | - | todo | - | - |
-| `usr/lib/learn/C/L20.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L3.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L3.1b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L30.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L31.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L32.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L33.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L35.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L37.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L4.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L40.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L41.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L42.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L43.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L43.1b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.1b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.1c` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.1d` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.1e` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.1f` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.1g` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.2a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.2b` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.2e` | text | - | todo | - | - |
-| `usr/lib/learn/C/L5.3e` | text | - | todo | - | - |
-| `usr/lib/learn/C/L50.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/L9.1a` | text | - | todo | - | - |
-| `usr/lib/learn/C/getline.c` | text | `tmp/sys3/usr/src/cmd/sccs/lib/getline.c` | sys3 | - | - |
-| `usr/lib/learn/C/getline.o` | data | - | todo | - | - |
-| `usr/lib/learn/C/getnum.c` | text | - | todo | - | - |
-| `usr/lib/learn/C/getnum.o` | data | - | todo | - | - |
-| `usr/lib/learn/Linfo` | text | - | todo | - | - |
-| `usr/lib/learn/Xinfo` | text | - | todo | - | - |
+| `usr/lib/learn/C/L0` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L0.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L1.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L1.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L1.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L1.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L1.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L1.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L10` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L11.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L11.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L12.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L12.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L13.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L14.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L14.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L14.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L15.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L15.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L16.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L16.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L16.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L17.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L17.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L18.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L19.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L2.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L2.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L2.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L2.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L2.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L20.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L3.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L3.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L30.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L31.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L32.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L33.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L35.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L37.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L4.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L40.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L41.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L42.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L43.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L43.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L5.3e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L50.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/L9.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/getline.c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/getline.o` | data | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/getnum.c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/C/getnum.o` | data | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/Linfo` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/Xinfo` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
 | `usr/lib/learn/editor/.contents` | data | - | todo | - | - |
-| `usr/lib/learn/editor/L0` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L1.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.3a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.3b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.3c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.3d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.3e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L10.3f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L11.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L11.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L11.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L11.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L12.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L12.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L12.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L12.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L12.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L13.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L13.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L13.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L14.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L14.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L14.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.3b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.3d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.3e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L15.3f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L16.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L16.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L16.1c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L16.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L16.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L17.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L17.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L17.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L17.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L18.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L18.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L18.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L18.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L18.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L18.3a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L18.3b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L19.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L19.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L19.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L19.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L19.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L19.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L19.2f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L19.3b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L2.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L2.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L20.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L20.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L20.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L20.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L21.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L21.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L21.1c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L21.1d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L21.1e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L3.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L3.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.2f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.2g` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L30.2h` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L31.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L31.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L31.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.1c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.2f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L32.2g` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L33.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L33.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L33.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L33.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L33.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L34.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L34.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L34.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L34.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L34.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L34.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L34.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L34.2f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L35.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L35.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L35.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L35.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L35.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L35.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L36.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L36.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L36.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L36.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L36.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L37.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L37.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L37.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L37.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L37.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L37.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L37.2f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L38.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L38.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L38.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L39.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L4.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L4.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L4.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L4.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L40.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L40.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L40.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L40.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L40.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L41.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L41.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L42.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L42.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L42.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L42.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L43.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L43.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L43.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L43.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L43.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1g` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1h` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L44.1i` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L45.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L45.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L5.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L50.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L50.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L50.1c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L50.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L50.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L50.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L50.2f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L50.2g` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L51.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L51.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L51.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L51.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L52.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L52.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L52.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L52.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L52.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L53.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L53.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L54.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L54.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L55.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L56.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L57.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L6.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L6.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L6.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L60.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L60.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L60.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L60.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L60.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L60.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L61.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L62.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L62.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L62.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L62.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L63.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L63.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L63.1c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L63.1d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L63.1e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L64.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L64.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L65.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L66.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L7.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L7.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L7.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L70.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L70.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L70.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L70.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L70.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L70.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L70.2f` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L70.2g` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L71.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L72.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L72.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L72.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L72.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L72.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L73.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L74.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L8.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L8.1b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L8.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L8.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L8.2c` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L9.1a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L9.2a` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L9.2b` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L9.2d` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L9.2e` | text | - | todo | - | - |
-| `usr/lib/learn/editor/L9.3c` | text | - | todo | - | - |
+| `usr/lib/learn/editor/L0` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L1.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.3a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.3c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.3d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.3e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L10.3f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L11.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L11.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L11.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L11.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L12.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L12.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L12.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L12.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L12.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L13.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L13.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L13.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L14.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L14.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L14.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.3d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.3e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L15.3f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L16.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L16.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L16.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L16.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L16.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L17.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L17.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L17.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L17.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L18.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L18.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L18.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L18.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L18.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L18.3a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L18.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L19.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L19.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L19.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L19.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L19.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L19.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L19.2f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L19.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L2.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L2.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L20.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L20.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L20.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L20.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L21.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L21.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L21.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L21.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L21.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L3.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L3.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.2f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.2g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L30.2h` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L31.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L31.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L31.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.2f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L32.2g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L33.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L33.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L33.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L33.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L33.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L34.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L34.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L34.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L34.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L34.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L34.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L34.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L34.2f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L35.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L35.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L35.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L35.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L35.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L35.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L36.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L36.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L36.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L36.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L36.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L37.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L37.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L37.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L37.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L37.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L37.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L37.2f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L38.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L38.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L38.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L39.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L4.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L4.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L4.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L4.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L40.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L40.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L40.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L40.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L40.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L41.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L41.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L42.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L42.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L42.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L42.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L43.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L43.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L43.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L43.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L43.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1h` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L44.1i` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L45.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L45.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L5.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L50.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L50.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L50.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L50.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L50.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L50.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L50.2f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L50.2g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L51.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L51.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L51.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L51.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L52.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L52.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L52.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L52.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L52.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L53.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L53.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L54.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L54.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L55.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L56.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L57.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L6.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L6.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L6.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L60.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L60.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L60.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L60.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L60.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L60.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L61.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L62.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L62.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L62.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L62.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L63.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L63.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L63.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L63.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L63.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L64.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L64.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L65.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L66.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L7.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L7.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L7.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L70.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L70.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L70.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L70.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L70.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L70.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L70.2f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L70.2g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L71.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L72.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L72.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L72.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L72.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L72.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L73.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L74.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L8.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L8.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L8.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L8.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L8.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L9.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L9.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L9.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L9.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L9.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/editor/L9.3c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
 | `usr/lib/learn/eqn/.contents` | data | - | todo | - | - |
-| `usr/lib/learn/eqn/Init` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L0` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L0.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L1.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L1.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L1.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L1.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L1.1e` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L1.1f` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L10.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L10.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L10.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L10.2c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L11.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L11.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L11.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L11.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L11.1e` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L11.1f` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L11.1g` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L12.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L12.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L12.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L12.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L12.1e` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.1e` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.1f` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.2a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.2b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L2.2e` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L3.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L3.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L3.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L3.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L3.1e` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L3.2a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L3.2c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L3.2d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L4.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L4.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L4.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L4.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L4.2a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L4.2c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.1e` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.1f` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.1g` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.1h` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.2b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.2d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L5.2g` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L6.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L6.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L6.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L6.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L7.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L7.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L7.1c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L7.1d` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L7.2b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L7.2c` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L8.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L8.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L8.2b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L9.1a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L9.1b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L9.2a` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L9.2b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/L9.3b` | text | - | todo | - | - |
-| `usr/lib/learn/eqn/tinyms` | text | - | todo | - | - |
+| `usr/lib/learn/eqn/Init` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L0` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L0.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L1.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L1.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L1.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L1.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L1.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L1.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L10.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L10.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L10.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L10.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L11.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L11.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L11.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L11.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L11.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L11.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L11.1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L12.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L12.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L12.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L12.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L12.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L2.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L3.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L3.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L3.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L3.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L3.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L3.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L3.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L3.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L4.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L4.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L4.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L4.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L4.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L4.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.1h` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.2d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L5.2g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L6.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L6.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L6.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L6.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L7.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L7.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L7.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L7.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L7.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L7.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L8.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L8.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L8.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L9.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L9.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L9.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L9.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/L9.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/eqn/tinyms` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
 | `usr/lib/learn/files/.contents` | data | - | todo | - | - |
-| `usr/lib/learn/files/L0` | text | - | todo | - | - |
-| `usr/lib/learn/files/L0.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L0.1b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L0.1c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L0.1d` | text | - | todo | - | - |
-| `usr/lib/learn/files/L1.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L1.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L1.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L10.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L10.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L10.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L10.3a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L10.3b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L10.3c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L10.3d` | text | - | todo | - | - |
-| `usr/lib/learn/files/L11.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L11.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L11.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L11.3a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L11.3b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L11.3c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L12.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L12.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L12.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L12.2c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L12.3a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L12.3b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L12.3c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L13.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L13.1b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L13.1c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L13.1d` | text | - | todo | - | - |
-| `usr/lib/learn/files/L13.1e` | text | - | todo | - | - |
-| `usr/lib/learn/files/L13.1f` | text | - | todo | - | - |
-| `usr/lib/learn/files/L13.1g` | text | - | todo | - | - |
-| `usr/lib/learn/files/L2.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L2.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L2.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L3.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L3.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L3.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L3.3a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L3.3b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L4.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L4.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L4.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L4.3a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L4.3b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L4.3c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L5.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L5.1b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L5.1c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L5.1d` | text | - | todo | - | - |
-| `usr/lib/learn/files/L5.1e` | text | - | todo | - | - |
-| `usr/lib/learn/files/L6.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L6.1b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L6.1c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L6.1d` | text | - | todo | - | - |
-| `usr/lib/learn/files/L6.1e` | text | - | todo | - | - |
-| `usr/lib/learn/files/L6.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L6.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L7.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L7.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L7.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L7.3a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L7.3b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L7.3c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L8.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L8.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L8.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L8.2c` | text | - | todo | - | - |
-| `usr/lib/learn/files/L9.1a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L9.2a` | text | - | todo | - | - |
-| `usr/lib/learn/files/L9.2b` | text | - | todo | - | - |
-| `usr/lib/learn/files/L9.2c` | text | - | todo | - | - |
+| `usr/lib/learn/files/L0` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L0.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L0.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L0.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L0.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L1.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L1.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L1.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L10.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L10.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L10.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L10.3a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L10.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L10.3c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L10.3d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L11.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L11.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L11.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L11.3a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L11.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L11.3c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L12.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L12.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L12.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L12.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L12.3a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L12.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L12.3c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L13.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L13.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L13.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L13.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L13.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L13.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L13.1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L2.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L2.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L2.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L3.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L3.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L3.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L3.3a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L3.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L4.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L4.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L4.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L4.3a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L4.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L4.3c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L5.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L5.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L5.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L5.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L5.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L6.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L6.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L6.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L6.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L6.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L6.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L6.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L7.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L7.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L7.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L7.3a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L7.3b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L7.3c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L8.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L8.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L8.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L8.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L9.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L9.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L9.2b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/files/L9.2c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
 | `usr/lib/learn/ftuser/.contents` | data | - | todo | - | - |
-| `usr/lib/learn/ftuser/L0` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1a` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1b` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1c` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1d` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1e` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1f` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1g` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1h` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L1i` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L2` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/L2a` | text | - | todo | - | - |
-| `usr/lib/learn/ftuser/count` | binary E707 | - | todo | - | - |
-| `usr/lib/learn/ftuser/fetch` | binary E707 | `tmp/sys3/usr/src/cmd/vpm/hdlc/fetch.s` | sys3 | - | - |
+| `usr/lib/learn/ftuser/L0` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1h` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L1i` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L2` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/L2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/ftuser/count` | binary E707 | `src/zeus/cmd/learn` | exact | ccv0 | libc-v1.a |
+| `usr/lib/learn/ftuser/fetch` | binary E707 | `src/zeus/cmd/learn` | exact | ccv0 | libc-v1.a |
 | `usr/lib/learn/macros/.contents` | data | - | todo | - | - |
-| `usr/lib/learn/macros/L0` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L1.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L10.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L11.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L12.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L13.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L14.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L15.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L2.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L3.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L4.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L5.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L6.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L7.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L8.1a` | text | - | todo | - | - |
-| `usr/lib/learn/macros/L9.1a` | text | - | todo | - | - |
+| `usr/lib/learn/macros/L0` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L1.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L10.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L11.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L12.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L13.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L14.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L15.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L2.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L3.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L4.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L5.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L6.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L7.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L8.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/macros/L9.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
 | `usr/lib/learn/morefiles/.contents` | data | - | todo | - | - |
-| `usr/lib/learn/morefiles/L0` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L0.1a` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L0.1b` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L0.1c` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L0.1d` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L0.1e` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L0.1f` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L0.1g` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L1.1a` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L1.1b` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L1.1c` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L1.1d` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L2.1a` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L2.1b` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L2.1c` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L2.1d` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L2.1e` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L2.1f` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L3.1a` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L3.1b` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L3.1c` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L3.1d` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L3.1e` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L3.1f` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L3.1g` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L4.1a` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L4.1b` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L4.1c` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L4.1d` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L4.1e` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L4.1f` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L4.1g` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L4.2a` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L5.1a` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L5.1b` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L5.1c` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L5.1d` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L5.1e` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L6.1a` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L6.1b` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L6.1c` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L6.1d` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L6.1e` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L6.2e` | text | - | todo | - | - |
-| `usr/lib/learn/morefiles/L7.1a` | text | - | todo | - | - |
+| `usr/lib/learn/morefiles/L0` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L0.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L0.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L0.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L0.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L0.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L0.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L0.1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L1.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L1.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L1.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L1.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L2.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L2.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L2.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L2.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L2.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L2.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L3.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L3.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L3.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L3.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L3.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L3.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L3.1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L4.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L4.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L4.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L4.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L4.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L4.1f` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L4.1g` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L4.2a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L5.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L5.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L5.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L5.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L5.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L6.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L6.1b` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L6.1c` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L6.1d` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L6.1e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L6.2e` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
+| `usr/lib/learn/morefiles/L7.1a` | text | `src/zeus/cmd/learn` | exact | ccvm | libc-v12.a |
 | `usr/lib/learn/play/.contents` | data | - | todo | - | - |
-| `usr/lib/learn/tee` | binary E707 | `src/common/cmd/tee.c` | source | ccv1 | libc-v4.a |
+| `usr/lib/learn/tee` | binary E707 | `src/zeus/cmd/learn` | exact | ccv0 | libc-v1.a |
 | `usr/lib/lex/.contents` | data | - | todo | - | - |
 | `usr/lib/lex/ncform` | text | `src/common/lib/libl` | exact | ccv1 | - |
 | `usr/lib/lib.b` | text | `src/common/cmd/bc` | exact | ccv0 | libc-v1.a |
@@ -1086,10 +1086,10 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/lp_ban` | binary E711 | `src/common/cmd/backend` | exact | ccvz | libc.a |
 | `usr/lib/lp_nf` | binary E711 | `src/common/cmd/backend` | exact | ccvz | libc.a |
 | `usr/lib/macros/.contents` | data | - | todo | - | - |
-| `usr/lib/macros/cmp.n.d.m` | data | `tmp/sys3/usr/lib/macros/cmp.n.d.m` | sys3 | - | - |
-| `usr/lib/macros/cmp.n.t.m` | data | `tmp/sys3/usr/lib/macros/cmp.n.t.m` | sys3 | - | - |
-| `usr/lib/macros/cmp.t.d.m` | data | `tmp/sys3/usr/lib/macros/cmp.t.d.m` | sys3 | - | - |
-| `usr/lib/macros/cmp.t.t.m` | data | `tmp/sys3/usr/lib/macros/cmp.t.t.m` | sys3 | - | - |
+| `usr/lib/macros/cmp.n.d.m` | data | `src/zeus/cmd/roff` | exact | ccvw | - |
+| `usr/lib/macros/cmp.n.t.m` | data | `src/zeus/cmd/roff` | exact | ccvw | - |
+| `usr/lib/macros/cmp.t.d.m` | data | `src/zeus/cmd/roff` | exact | ccvw | - |
+| `usr/lib/macros/cmp.t.t.m` | data | `src/zeus/cmd/roff` | exact | ccvw | - |
 | `usr/lib/macros/mmn` | text | `src/common/cmd/text/macros.d` | exact | ccvw | - |
 | `usr/lib/macros/mmt` | text | `src/common/cmd/mmt.sh` | exact | - | - |
 | `usr/lib/macros/osdd` | text | `src/common/cmd/text/macros.d` | exact | ccvw | - |
@@ -1173,12 +1173,12 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/uucp/L-dialcodes` | data | `src/?` | exact | - | - |
 | `usr/lib/uucp/L.sys` | text | `src/?` | exact | - | - |
 | `usr/lib/uucp/USERFILE` | text | `src/?` | exact | - | - |
-| `usr/lib/uucp/uucico` | binary E711 | `src/?` | partial | - | - |
+| `usr/lib/uucp/uucico` | binary E711 | `src/?` | exact | - | - |
 | `usr/lib/uucp/uuclean` | binary E707 | `src/common/cmd/uucp` | exact | - | libc.a |
 | `usr/lib/uucp/uuclear` | text | `src/wega/cmd/uuclear.sh` | exact | - | - |
 | `usr/lib/uucp/uustart` | text | `src/common/cmd/uucp` | exact | - | libc.a |
-| `usr/lib/uucp/uusub` | binary E707 | `src/?` | partial | - | - |
-| `usr/lib/uucp/uuxqt` | binary E711 | `src/?` | partial | - | - |
+| `usr/lib/uucp/uusub` | binary E707 | `src/?` | exact | - | - |
+| `usr/lib/uucp/uuxqt` | binary E711 | `src/?` | exact | - | - |
 | `usr/lib/vtz/.contents` | data | - | todo | - | - |
 | `usr/lib/vtz/numpad` | text | - | todo | - | - |
 | `usr/lib/vtz/vipad` | text | - | todo | - | - |
@@ -1288,7 +1288,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/games/quiz.k/bard` | text | `tmp/sys3/usr/games/lib/quiz/bard` | sys3 | - | - |
 | `usr/games/quiz.k/chinese` | text | `tmp/sys3/usr/games/lib/quiz/chinese` | sys3 | - | - |
 | `usr/games/quiz.k/collectives` | text | `tmp/sys3/usr/games/lib/quiz/collectives` | sys3 | - | - |
-| `usr/games/quiz.k/ed` | text | `src/common/cmd/ed` | source | ccv1 | libc-v4.a |
+| `usr/games/quiz.k/ed` | text | `src/common/cmd/ed` | source | ccvz | libc.a |
 | `usr/games/quiz.k/elements` | text | `tmp/sys3/usr/games/lib/quiz/elements` | sys3 | - | - |
 | `usr/games/quiz.k/europe` | text | `tmp/sys3/usr/games/lib/quiz/europe` | sys3 | - | - |
 | `usr/games/quiz.k/greek` | text | `tmp/sys3/usr/bin/greek` | sys3 | - | - |
