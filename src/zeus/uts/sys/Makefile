@@ -18,10 +18,9 @@ SCCVL = sccvl
 CFLAGS = -O
 
 # the order of the members is the order of the shipped LIB1. Not yet identical, their sources are here: trap (a scratch
-# register in the profile block, twice), subr slp sys1 sys2 sys4 sig iget lock (unused words of the frames; slp: a scratch
-# register in swtch too); srdwr (waits for the narrowed OLD_D24)
-OBJ = main.o prf.o rdwri.o fio.o malloc.o alloc.o machdep.o nami.o pipe.o sysent.o sys3.o acct.o text.o ureg.o break.o \
-	mkseg.o debug.o
+# register in the profile block, twice), slp sys1 sig iget (unused words of the frames; slp: a scratch register in swtch too); srdwr (waits for the narrowed OLD_D24)
+OBJ = main.o prf.o subr.o rdwri.o fio.o malloc.o alloc.o machdep.o nami.o pipe.o sysent.o sys3.o sys4.o sys2.o \
+	acct.o text.o ureg.o lock.o break.o mkseg.o debug.o
 
 all: $(OBJ)
 

@@ -63,7 +63,13 @@ Only the headers are common (`src/common/head/sys`).
 - otirb and sotirb are in line too (clkstart of machdep, the port commands of debug); sinir, sinirb and sotir are called.
 - trap: open are two spots of the same block (the profile count in clokint and evntret): the scratch register behind the comparison with `u_pr_segno` (ZEUS r3, ours r4). Tried without effect:
   the comparison turned round, `!`/`!=`, the two assignments exchanged or with a comma; an assignment inside the condition, `continue`, casts and `^` change other code.
-- sys1: open is the frame of exit (4 bytes of OLD_D1S).
+- The frame words were found by scparse alone (0.4 s a run: `scparse -E q < q.p` writes `q.I`, the number behind `[` is the frame in bits) over K dummy declarations behind the headers; K names the
+  number of entries that are missing (period about 37), then the header set with that sum. The entries a header makes: param 21, systm 67, user 86, proc 36, sysinfo 31, buf 26, inode 25, filsys 18, acct 17,
+  ttold 13, stat 12, ino 10, text 8, file 8, termio 7, state 6, mount 6, callo 5, map 5, times 5, timeb 5, sched 5, mmu 4, fblk 3.
+  sys4: without file.h; lock: times.h for callo.h, without ino.h; sys2: ino.h and stat.h more; subr: in getsw the structure is declared before the register pointer. More than one set fits (sys2: text.h
+  and filsys.h; lock: timeb.h): which one ZEUS had is not known.
+- Open frames (ZEUS against ours): exit of sys1 +4, issig of sig +2 (ptrace right with one entry more), tloop of iget -2, slp setpri, sched, swapin, swtch, expand. Tried without a hit: K 0 .. 74, one header
+  more or less, sets of up to three (sys1, iget), the orders of the locals of the function itself and of the functions in front of it. In tloop and itrunc other orders give the frame, but change the registers.
 - What ZEUS's kernel does wrong: issues #709 (backup), #710 (fppeint), #711 (proc_disp).
 - srdwr needed OLD_D24 narrowed to vc (owner 2026-12-24; `old/OLDCC_LOG.md`): the mask of the frame address in a structure copy.
 
@@ -86,3 +92,4 @@ Only the headers are common (`src/common/head/sys`).
 - 2026-12-24: changed to a kernel per system (owner); the common `sys` moved to 290.
 - 2026-12-24: step 1 begun: 12 of 27 modules of LIB1 byte-identical (`src/zeus/uts/sys`), 7 more differ in frames or one instruction.
 - 2026-12-24: machdep, debug, prf, main and rdwri byte-identical (18 of 27 with srdwr, which waits for the narrowed OLD_D24); trap and sys1 written: every module has its source now.
+- 2026-12-24: subr, sys2, sys4 and lock byte-identical (22 of 27 with srdwr); open: trap, slp, sys1, sig, iget.

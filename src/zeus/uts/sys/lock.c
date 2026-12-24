@@ -29,7 +29,7 @@ char lockwstr[] = "@[$]lock.c		Rev : 4.3 	10/02/84 16:43:31";
 #include <sys/lockblk.h>
 #include <sys/inode.h>
 #include <sys/file.h>
-#include <sys/ino.h>
+#include <sys/times.h>
 #include <sys/stat.h>
 
 extern int Nflock;

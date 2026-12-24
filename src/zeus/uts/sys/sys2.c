@@ -27,6 +27,8 @@ char sys2wstr[] = "@[$]sys2.c		Rev : 4.4 	06/14/84 20:42:34";
 #include <sys/proc.h>
 #include <sys/s.out.h>
 #include <sys/user.h>
+#include <sys/ino.h>
+#include <sys/stat.h>
 
 /*
  * read system call
@@ -289,7 +291,6 @@ link()
 		char	*target;
 		char	*linkname;
 	} *uap;
-	long i;
 
 	uap = (struct a *)u.u_ap;
 	ip = namei(uchar, 0);

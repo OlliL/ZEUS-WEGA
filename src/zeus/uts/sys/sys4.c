@@ -20,7 +20,6 @@ char sys4wstr[] = "@[$]sys4.c		Rev : 4.4 	06/14/84 20:39:13";
 #include <sys/sysinfo.h>
 #include <sys/sysparm.h>
 #include <sys/systm.h>
-#include <sys/file.h>
 #include <sys/inode.h>
 #include <sys/dir.h>
 #include <sys/mmu.h>

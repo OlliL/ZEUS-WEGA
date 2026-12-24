@@ -358,9 +358,6 @@ struct vd_size *layout;
  */
 getsw()
 {
-	register struct a {
-		caddr_t	cp;
-	} *uap;
 	struct {
 		int	c_switch;	/* switches of the CPU board          */
 		long	c_kernel;	/* size of the kernel (bytes)         */
@@ -371,7 +368,10 @@ getsw()
 		unsigned c_eccmem : 1;	/* ECC memory                         */
 		unsigned c_fpp : 1;	/* floating point processor           */
 		int	c_spare1, c_spare2;
-	} c;
+	} c;	register struct a {
+		caddr_t	cp;
+	} *uap;
+
 	extern int kclicks;
 	extern int numterms, eccmem, fpp;
 	extern unsigned char hpcpu, cache;
