@@ -7,7 +7,6 @@
 .logout
 .profile
 bin/.contents
-bin/acctcom
 dev/.contents
 dev/console
 dev/ct0

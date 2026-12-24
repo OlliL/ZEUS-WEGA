@@ -44,3 +44,30 @@ adm::4:4::/usr/adm:
 step: acctdusg -u nc -p pw
 stdin: n
 expect: exit 0
+
+== name8
+# src makdlst: a login name of 8 characters (ZEUS 3.21: NAMESZ 9): the user id behind it is read; WEGA 3.1 gives 0
+-- pw
+abcdefgh:xy:77:1:x:h/u:
+short:xy:78:1:x:h/s:
+-- n
+h/u/f
+h/s/f
+-- case
+host: mkdir -p h/u h/s && head -c 1000 /dev/zero > h/u/f && head -c 512 /dev/zero > h/s/f
+step: acctdusg -p pw
+stdin: n
+expect: exit 0
+
+== bigfile
+# src inblks: a file larger than 256 KB is counted modulo 256 KB (issue #693, the old compiler)
+-- pw
+short:xy:78:1:x:h/s:
+-- n
+h/s/f
+-- case
+host: mkdir -p h/s && head -c 300000 /dev/zero > h/s/f
+step: acctdusg -p pw
+stdin: n
+expect: exit 0
+fixed: output '	     75' '	    592'

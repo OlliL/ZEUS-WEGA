@@ -1,5 +1,5 @@
 """Corpus of acctcom (host/recon/corpusrun.py): the original /usr/lib/acct/acctcom against the build (src/common/cmd/acct/acctcom.c:
-System III's with the WEGA sccsid and getgrnam, ccv1, lib/a1.a, libc-v4), on the cases of compare/acctcom/tests.txt
+System III's with the sccsid of ZEUS and getgrnam, ccvm, lib/a.a, the libc of the system), on the cases of compare/acctcom/tests.txt
 (host/recon/casefile.py): the man page (acctcom.1) and every option and message of the source."""
 import os
 import sys

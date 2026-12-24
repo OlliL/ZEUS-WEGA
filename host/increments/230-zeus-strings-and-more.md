@@ -39,7 +39,6 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
 
 | Program | What differs | Measured in |
 |---|---|---|
-| `bin/acctcom` | 146 bytes, the data of regex.o: frames of v1, strings of vm | the log below |
 | `usr/lib/acct/acctdusg` | 4 bytes in inblks: ccvm with OLD_D72 | the log below |
 
 ## Decisions
@@ -148,3 +147,6 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
   (the status of learn's count, the compacted macros of nroff); the issues #654 to #681 without the label.
 - 2026-12-24: checkall of a8618bbc: flow of WEGA differed (tables a column narrower by the new nroff: marked); cas, scchain, dqueuer only failed by a lack of
   processes on the host (a trial of mine at the same time).
+- 2026-12-24: acctcom identical: no mixed compiler, all of `lib/a.a` by ccvm: `_zregex` with two unused words (as libPW), cat.c with sys/types.h and sys/stat.h in front.
+  acctdusg: ZEUS's 1.3 has NAMESZ 9 (a login name of 8 characters). inblks: 12 compilers, 12 source forms, no other text in any acctdusg.c (Plexus, System V): only OLD_D72 in ccvm.
+  Measured with it: acctdusg identical; of the 443 calls of ccvm in a whole build only acctdusg.o changes. Without it our acctdusg counts wrong (511 bytes: 517 blocks). Issue #693.

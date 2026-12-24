@@ -255,8 +255,9 @@
    "status": "exact",
    "kind": "proven",
    "callers": [],
-   "note": "WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop.",
+   "note": "WEGA's regex.c of 01/83: PINT cur declared in front of int in; two debug printf (start for --p1, val) in the copy loop. ZEUS 3.21: two unused words (spare), as in libPW; an odd form: 0 to 96 entries in front, headers and the order of the declarations do not give them (2026-12-24).",
    "symptoms": [
+    "S-FRAME-SIZE",
     "S-QUIRK"
    ],
    "deviations": [
@@ -408,10 +409,10 @@
    "callers": []
   },
   "(library)": {
-   "status": "open",
-   "note": "cat and regex are older objects (ccv1); regex.o has each of its strings on an even address in front of the switch table (cparse of v1 without OLD_D12): no compiler of old/ gives both, 146 bytes of data open.",
+   "status": "exact",
+   "note": "cat.c and regex.c by ccvm as the rest: cat.c with sys/types.h and sys/stat.h in front (the symbol entries of OLD_D1S), as in libPW.",
    "symptoms": [
-    "S-DATA-STRINGS"
+    "S-FRAME-SIZE"
    ]
   }
  },

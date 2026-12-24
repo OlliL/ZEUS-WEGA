@@ -114,6 +114,8 @@ Remedy:
      gives first its word, no spare); search K and that move together.
      Many functions with words the original does not have, for every K: not vm at all. Programs of 06/84 and 08/84 (dump, restor) are of
      ccvz, whose frames are tight; the bss tells it (S-DATA-BSS: a static without a value). Measure the drivers first, then K.
+  3a. The frames of v1 (a word for every register variable) with the strings of vm (padded, in front of the switch table) are no mixed compiler: vm, with an unused
+     local or two headers in front (acctcom _zregex and _cat of ZEUS 3.21; the same modules in libPW gave the form; 2026-12-24).
   4. A frame smaller than ours: one local too many, or one variable used for two purposes in the original; a nested call in place of a
      local (`opsub(mknode1(3, 0L), np)`: cas opneg, opplus of ZEUS 3.21: the same code, the temporary at another offset).
   5. Frame words that are no variables: a block local shares the word of a temporary outside its block (codgen cbranch
@@ -160,22 +162,23 @@ Remedy:
      more (`<sgtty.h>`) gave all twelve frames. First make sure of the target list: one wrong entry finds nothing.
   12. One function with a word more or less although the module is right: a block with its own locals around a part of it
      (uucp ulockf.c onelock: the message and its length declared in a block around the write).
-Examples (130, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
-  printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkin keyword,
-  chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse
-  clocal, cparse tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, crash rduarea, crash prod, csh
-  process, csh echo, csh setenv, csh glob, csh dobackp, date main, datem date, datem tim, df printit, dumpzeus flusht,
-  expr advance, flow mktrace, flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow,
-  gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach,
-  gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld
-  main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt,
-  libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz suffix, popt findcopy, prs read_mod, ps
-  access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse
-  clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, sh
-  exfile, shut broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str
-  getseq, str listing, str append, str mailcopy, str matchsev, tarzeus main, tarzeus putfile, time main, ttyconfig main,
-  ttyconfig readdev, uimage putsym, uucico pkopen, uucico onelock, uucp onelock, uulog onelock, uux onelock, uuxqt
-  onelock, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+Examples (132, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
+  adb chkget, adb doprnt, adb printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas
+  asmrel, chkin keyword, chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch,
+  cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, crash rduarea,
+  crash prod, csh process, csh echo, csh setenv, csh glob, csh dobackp, date main, datem date, datem tim, df printit,
+  dumpzeus flusht, expr advance, flow mktrace, flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt
+  setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt
+  countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld
+  index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu
+  agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz
+  suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid, scparse argdebug, scparse buildtree,
+  scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed
+  execute, sed dosub, sh await, sh e3, sh exfile, shut broadcast, sld table16_entry, sld index16, sld slookup, sld
+  pslookup, spopt findcopy, spopt regof, str getseq, str listing, str append, str mailcopy, str matchsev, tarzeus main,
+  tarzeus putfile, time main, ttyconfig main, ttyconfig readdev, uimage putsym, uucico pkopen, uucico onelock, uucp
+  onelock, uulog onelock, uux onelock, uuxqt onelock, whois newuser, whois init, whois lower, whois oldname, whois find,
+  whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -886,8 +889,8 @@ Remedy:
   WEGA's binaries have `- 87wega3.2` (the WEGA developers rewrote them; malloc 3.3 of the libc of 09/83, old/lib/libc
   malloc.c); the strings of ZEUS's own sources have the form `@(#)NAME\t1.2  8/27/84 - Zilog Inc` (cpp, popt; cparse and
   codgen 8/28/84).
-Examples (13, generated): SEND getch, acctcom (library), chkin main, chkwhat main, cparse getword, dd chkres, dqueuer
-  summary, ex commands, expr yyparse, gopt setsym, scparse getword, xq main, yacc error
+Examples (12, generated): SEND getch, chkin main, chkwhat main, cparse getword, dd chkres, dqueuer summary, ex commands,
+  expr yyparse, gopt setsym, scparse getword, xq main, yacc error
 
 ### S-DATA-BSS  the globals lie at other addresses
 Keywords: bss, globals, common, .comm, order of the globals, first mention, link order, declaration order, static,

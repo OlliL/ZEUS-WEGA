@@ -124,7 +124,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ##### Fixed Bugs
 
-- **acctdusg**: a login name of 8 characters no longer overwrites the memory behind it.
+- **acctdusg**: the disk usage of a user with a login name of 8 characters is charged to his user id (WEGA 3.1: to 0).
 - **accton**: an error gives one message, not a second one "accton error::" behind it ([#32]).
 - **adb**: `F` shows a double number right.
 - **adduser**: an empty answer, or one of several words, no longer ends in a syntax error.

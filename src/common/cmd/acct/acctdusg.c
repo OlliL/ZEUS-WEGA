@@ -10,10 +10,10 @@ static char sccsid[] = "@[$]acctdusg.c\t1.3  05/29/84 13:02:37 - Zilog Inc";
 #include <sys/types.h>
 #include <sys/stat.h>
 
-#define NAMESZ 8
+#define NAMESZ 9
  
 struct	disk{
-	char	dsk_name[NAMESZ+1];	/* login name */
+	char	dsk_name[NAMESZ];	/* login name */
 	unsigned dsk_uid;		/* user id of login name */
 	int	dsk_dirsz;	/* # letters in pathname of login directory */
 	char	*dsk_logdir;	/* ptr to path name of login directory */
