@@ -67,7 +67,10 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 2. **240 rests until then.** There: `arithmetic`, `backgammon`, `hangman` ([240](240-zeus-developments.md), "Put aside"); not begun: `vhm` (libc-v1 fits), `adventure` (no source
    found), the rest of the programs in `host/OPEN_ZEUS` (usr/bin/prom, reserv, slink, taper, vtzset, isrio; etc/mktape, wbz, model ...).
 3. 210, step 5 (which packages ZEUS built with its new compiler and libc): the libraries are identical, the step follows from 230 and 240; close it with them.
-4. Then 250 (kernel), 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
+4. The tables of the switches (`old/OLDCC_SWITCHES*.md`) are behind the tree: `oldcc.sh matrix check` of 2026-12-24 names 493 modules (new: acct, the uucp of ZEUS, learn, games ...; gone: the troff and
+   nroff of WEGA 3.1 ...), no switch new, gone or changed. To be measured again (`oldcc.sh matrix log`, then `oldcc.sh matrix` for all versions but the sccv ones without a difference), best before
+   the programs put aside are looked at: the table shows which switch has which witness. The check needs a fresh `matrix log`; with an old one it names every module.
+5. Then 250 (kernel), 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
    written by hand), 260 (manual pages), 270 (release).
 
 Decisions of the owner that are due at the end of the project (270): whether WEGA gets crash, frec and volcopy, and keeps its own tar, dump, dumpdir and restor.
