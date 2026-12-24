@@ -36,12 +36,7 @@ retry:
 			wrong > 1 ? "still " : "");
 		fflush(stdout);
 		for(;;) {
-#ifdef SHIPPED
-			if (gets(tbuff) == NULL)	/* no end without it (issue #680) */
-				wrapup(1);
-#else
 			gets(tbuff);
-#endif
 			if (tbuff[0] == 'y') {
 				printf("--Try again...\n");
 				fflush(stdout);

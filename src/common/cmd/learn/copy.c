@@ -18,9 +18,6 @@ FILE *fin;
 	extern int intrpt(), *action();
 	extern char *wordb();
 	int nmatch = 0;
-#ifdef SHIPPED
-	int neof = 0;
-#endif
 
 	if (subdir[0]==0)
 		sprintf(subdir, "../../%s", sname);
@@ -29,16 +26,9 @@ FILE *fin;
 			if (fin == stdin) {
 				/* fprintf(stderr, "Don't type control-D\n"); */
 				/* this didn't work out very well */
-#ifdef SHIPPED
-				if (++neof >= 10)	/* not one ^D: the end (issue #680) */
-					wrapup(1);
-#endif
 				continue;
 			} else
 				break;
-#ifdef SHIPPED
-		neof = 0;
-#endif
 		trim(s);
 		/* change the sequence %s to lesson directory */
 		/* if needed */

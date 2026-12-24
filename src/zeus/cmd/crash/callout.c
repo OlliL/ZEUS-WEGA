@@ -27,18 +27,13 @@ prcallout()
 			sp = search((long)callout[i].c_func, 042, 042);
 			if(sp == NULL)
 				printf("no match\n");
-#ifdef SHIPPED
-			else
-				printf("%-8.8s %08lx %5u\n", symname(sp),
-					callout[i].c_arg, callout[i].c_time);
-#else	/* a name without _ loses its first letter (issue #673) */
+/* a name without _ loses its first letter (issue #673) */
 			else if(sp->sn_name[0] == '_')
 				printf("%-7.7s  %08lx %5u\n", &sp->sn_name[1],
 					callout[i].c_arg, callout[i].c_time);
 			else
 				printf("%-8.8s %08lx %5u\n", &sp->sn_name[1],
 					callout[i].c_arg, callout[i].c_time);
-#endif
 		}
 	}
 }

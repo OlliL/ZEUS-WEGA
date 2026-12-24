@@ -1,4 +1,4 @@
-"""Corpus of troff (host/recon/corpusrun.py): the original /usr/bin/troff against the shipped build of src/zeus/cmd/roff, on the cases of
+"""Corpus of troff (host/recon/corpusrun.py): the original /usr/bin/troff against the shipped build of src/common/cmd/text/roff.d, on the cases of
 compare/troff/tests.txt (the requests of the manual, the options, what version 1.123 has more). WEGA has it too since 2026-12-24, its
 original is the troff of V7, which writes other codes for the typesetter in every case: only ZEUS is compared."""
 import os
@@ -11,7 +11,7 @@ import casefile  # noqa: E402
 NAME = 'troff'
 ORIG = 'usr/bin/troff'
 PROG = 'troff'
-CANDIDATES = {'wega': 'src/zeus/cmd/roff/troff'}
+CANDIDATES = {'wega': 'src/common/cmd/text/roff.d/troff'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
 INPUT_FILES = ['usr/lib/tmac/tmac.an']	# -man works on the original's macros

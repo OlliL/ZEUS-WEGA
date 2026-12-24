@@ -11,7 +11,7 @@ CPPFLAGS = $(INC)
 include Make.vars
 
 PROGS = unlink link chroot devnm dcheck clri setmnt update cron umount wall mknod labelit ncheck mount getty mkfs init \
-	fsdb fsck icheck setlp kdb ttyconfig chmog datem UGETTY shut upkeep killall
+	fsdb fsck icheck setlp kdb ttyconfig chmog datem UGETTY shut upkeep killall ff
 
 all: $(PROGS)
 
@@ -195,6 +195,19 @@ upkeep.o: upkeep.c
 upkeep: crt0-upkeep.o upkeep.o $(LIBC_V7)
 	$(LD) -e start -o $@ crt0-upkeep.o upkeep.o $(LIBC_V7)
 
+# ff: ff.c 1.2 of 05/28/84, System V with the tables of Zilog in pieces of a segment; sccvl, the start-up file with the common _environ
+ff.o: ff.c
+	$(SCCVL) $(CFLAGS) -c $(INC) ff.c
+
+ff: crt0-ff.o ff.o $(SLIBC_SYS)
+	$(SLD) -i -z -e start -o $@ crt0-ff.o ff.o $(SLIBC_SYS)
+
+crt0-ff.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` | sed -e 's/^	ldl	<<[0-9]>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@
+
+crt0-ff.o: crt0-ff.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ crt0-ff.s; fi
+
 # killall: System V as ZEUS 3.21 has it (3.1 05/28/84): segmented code in one segment (sld -z) for the addresses of /dev/kmem, scc, the slibc of the
 # system; its start-up as that of ps and pstat (_environ a common)
 killall.o: killall.c vdef
@@ -308,6 +321,7 @@ install: $(PROGS)
 	cp halt.sh        $(PREFIX)/etc/halt           ; chmod 700 $(PREFIX)/etc/halt
 	cp install.sh     $(PREFIX)/etc/install        ; chmod 750 $(PREFIX)/etc/install
 	cp killall        $(PREFIX)/etc/killall        ; $(STRIP) $(PREFIX)/etc/killall ; chmod 704 $(PREFIX)/etc/killall
+	cp ff             $(PREFIX)/etc/ff             ; $(STRIP) $(PREFIX)/etc/ff ; chmod 754 $(PREFIX)/etc/ff
 	cp makewhatis.sh  $(PREFIX)/etc/makewhatis     ; chmod 700 $(PREFIX)/etc/makewhatis
 	cp man.dbmgr.sh   $(PREFIX)/etc/man.dbmgr      ; chmod 700 $(PREFIX)/etc/man.dbmgr
 	cp mfs.sh         $(PREFIX)/etc/mfs            ; chmod 750 $(PREFIX)/etc/mfs ; rm -f $(PREFIX)/etc/umfs ; ln $(PREFIX)/etc/mfs $(PREFIX)/etc/umfs
@@ -318,7 +332,7 @@ clean:
 	rm -f $(PROGS)
 	rm -f unlink.o link.o chroot.o devnm.o dcheck.o clri.o setmnt.o update.o cron.o umount.o
 	rm -f wall.o mknod.o labelit.o ncheck.o mount.o getty.o mkfs.o init.o fsdb.o fsck.o
-	rm -f icheck.o setlp.o kdb.o ttyconfig.o chmog.o datem.o UGETTY.o shut.o upkeep.o killall.o crt0-killall.o crt0-killall.s
+	rm -f icheck.o setlp.o kdb.o ttyconfig.o chmog.o datem.o UGETTY.o shut.o upkeep.o killall.o crt0-killall.o crt0-killall.s ff.o crt0-ff.o crt0-ff.s
 	rm -f crt0-unlink.o crt0-unlink.s crt0-link.o crt0-link.s crt0-chroot.o crt0-chroot.s crt0-devnm.o crt0-devnm.s crt0-dcheck.o crt0-dcheck.s crt0-clri.o crt0-clri.s crt0-setmnt.o crt0-setmnt.s crt0-update.o crt0-update.s crt0-cron.o crt0-cron.s crt0-umount.o crt0-umount.s
 	rm -f crt0-wall.o crt0-wall.s crt0-mknod.o crt0-mknod.s crt0-labelit.o crt0-labelit.s crt0-ncheck.o crt0-ncheck.s crt0-mount.o crt0-mount.s crt0-getty.o crt0-getty.s crt0-mkfs.o crt0-mkfs.s crt0-init.o crt0-init.s crt0-fsdb.o crt0-fsdb.s crt0-fsck.o crt0-fsck.s
 	rm -f crt0-icheck.o crt0-icheck.s crt0-setlp.o crt0-setlp.s crt0-kdb.o crt0-kdb.s crt0-ttycfg.o crt0-ttycfg.s crt0-chmog.o crt0-chmog.s crt0-datem.o crt0-datem.s crt0-shut.o crt0-shut.s crt0-upkeep.o crt0-upkeep.s

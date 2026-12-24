@@ -1,42 +1,123 @@
 {
  "all": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-f 644 1831 c67a8494 1 flow.RESIDES",
+   "+f 644 1829 43a2fd9b 1 flow.RESIDES"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "include": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-step 0 flow: exit=1",
+   "--I: Invalid option",
+   "-flow: Usage: flow [-cbrso ] [ output prefix ] files",
+   "+step 0 flow: exit=0",
+   "+flow: creating trace files",
+   "+flow: creating trace files",
+   "+      processing trace files",
+   "+      generating CALLS file",
+   "+      generating CALLED file",
+   "+      generating RESIDES file",
+   "+f 644 864 29e7c993 1 flow.CALLEDBY",
+   "+f 644 838 b856237c 1 flow.CALLS",
+   "+f 644 1671 b20fa9c8 1 flow.RESIDES"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "include-behind": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-step 0 flow: exit=1",
+   "+step 0 flow: exit=0",
+   "-Warning: `-Iinc' Not a C or trace file - file ignored",
+   "-a.c: 2: Can't find include file a.h",
+   "-flow: C preprocessing failure",
+   "+flow: creating trace files",
+   "+      processing trace files",
+   "+      generating CALLS file",
+   "-f 644 28 f4ae7bb1 1 a.i",
+   "+f 644 838 b856237c 1 flow.CALLS"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "include-joined": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "+flow: creating trace files",
+   "--I: Invalid option",
+   "-flow: Usage: flow [-cbrso ] [ output prefix ] files",
+   "+a.c: 0: unknown flag -cIinc",
+   "+a.c: 2: Can't find include file a.h",
+   "+flow: C preprocessing failure",
+   "+f 644 28 f4ae7bb1 1 a.i"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "include-many": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-step 0 flow: exit=0",
+   "-flow: creating trace files",
+   "-flow: creating trace files",
+   "-      processing trace files",
+   "-      generating CALLS file",
+   "-      generating CALLED file",
+   "-      generating RESIDES file",
+   "+step 0 flow: exit=1",
+   "-Warning: `-I1' Not a C or trace file - file ignored",
+   "-Warning: `-I2' Not a C or trace file - file ignored",
+   "-Warning: `-I3' Not a C or trace file - file ignored",
+   "-Warning: `-I4' Not a C or trace file - file ignored",
+   "-Warning: `-I5' Not a C or trace file - file ignored",
+   "-Warning: `-I6' Not a C or trace file - file ignored",
+   "-Warning: `-I7' Not a C or trace file - file ignored",
+   "-Warning: `-I8' Not a C or trace file - file ignored",
+   "-Warning: `-I9' Not a C or trace file - file ignored",
+   "+flow:  Too many -I options ",
+   "-f 644 759 0d6ce8bb 1 flow.CALLEDBY",
+   "-f 644 794 0c2386bd 1 flow.CALLS",
+   "-f 644 1629 e0ed50cf 1 flow.RESIDES"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "notc": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-f 644 1629 e0ed50cf 1 flow.RESIDES",
+   "+f 644 1595 d299e95e 1 flow.RESIDES"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "prefixlong": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-f 644 1629 e0ed50cf 1 langername.RESIDES",
+   "+f 644 1595 d299e95e 1 langername.RESIDES"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "resides": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-f 644 1759 17ef9609 1 flow.RESIDES",
+   "+f 644 1759 5507eec4 1 flow.RESIDES"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "save": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-+/tmp/flow.PID",
+   "++a.c",
+   "-f 644 38 a11c4057 1 a.t",
+   "+f 644 28 22ce2cc5 1 a.t",
+   "-f 644 1752 59fac17a 1 flow.RESIDES",
+   "+f 644 1714 c7718595 1 flow.RESIDES"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  },
  "syntax": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": [
+   "-:0: syntax error",
+   "-:0: warning: old-fashioned initialization",
+   "-:1: warning: old-fashioned initialization",
+   "+a.c:0: syntax error",
+   "+a.c:0: warning: old-fashioned initialization",
+   "+a.c:1: warning: old-fashioned initialization"
+  ],
+  "why": "WEGA has the nroff of ZEUS 3.21 (owner 2026-12-24): the tables are a column narrower"
  }
 }

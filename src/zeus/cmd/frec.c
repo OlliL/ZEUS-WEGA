@@ -148,7 +148,7 @@ char **argv;
 	g_cmd = argv[0];
 	g_path = "";
 	ifile = NULL;
-#ifdef SHIPPED
+#ifdef SHIPPED	/* not set: what the stack holds, another value than in the original (corpus frec) */
 	filect = 0;
 #endif
 	while ((c=getopt(argc,argv,"f:p:l:")) != EOF)
@@ -339,13 +339,8 @@ int recover()
 			if (Bp == g_Bhead)
 				Bp = Bp->rlink;
 			else {
-#ifdef SHIPPED
-				error("recovery failed for file %s, inode %u, a[%u]:%u\n",
-				Bp->pip->fp, Bp->pip->inum, (int)Bp->bindex, (int)Bp->blkno);
-#else
 				error("recovery failed for file %s, inode %d, a[%d]:%d\n",
 				Bp->pip->fp, Bp->inum, Bp->bindex, Bp->blkno);
-#endif
 				Bp = delnode(Bp);
 			}
 			break;
@@ -449,13 +444,8 @@ char	*bp;
 		close(fp);
 
 	if (*errmsg) 
-#ifdef SHIPPED
-		error("%s failed(%d), can not recover block %u of %s\n",
-		errmsg, errno, (int)Bp->bindex, Bp->pip->fp);
-#else
 		error("%s failed(%d), can not recover block %d of %s\n",
 		errmsg, errno, Bp->bindex, Bp->pip->fp);
-#endif
 
 	return;
 
@@ -727,15 +717,8 @@ struct	Ireq	*pi;
 
 
 	for (i=0; i<NADDR-3 && size>0; i++) {
-#ifdef SHIPPED
-		if (l[i] == 0) {		/* a hole */
-			size -= g_bsize;
-			continue;
-		}
-#else
 		if (l[i] == 0)
 			continue;
-#endif
 		Bp = addnod(l[i]);
 		Bp->inum = pi->inum;
 		Bp->pip = pi;
@@ -782,15 +765,12 @@ struct	Ireq	*pi;
 {
 
 	register int fp, exist;
-#ifdef SHIPPED
-	daddr_t	dev[1];
-#endif
 	struct	utimbuf	{
 		time_t	actime;
 		time_t	modtime;
 		} ft;
 
-#ifdef SHIPPED
+#ifdef SHIPPED	/* the same */
 	fp = 0;
 #endif
 	exist = (stat(pi->fp,&statb) != -1);
@@ -805,12 +785,6 @@ struct	Ireq	*pi;
 				fp=0;
 			}
 		}
-#ifdef SHIPPED
-		else if ((fp=creat(pi->fp, (int)dip->di_mode)) != -1) {	/* nothing of the old file stays */
-			close(fp);
-			fp=0;
-		}
-#endif
 		break;
 	case IFDIR:
 		if (!exist) {
@@ -821,12 +795,7 @@ struct	Ireq	*pi;
 	default:
 		if (!exist) {
 			pave(dip,pi);
-#ifdef SHIPPED
-			l3tol(dev, dip->di_addr, 1);
-			fp=mknod(pi->fp, (int)dip->di_mode, (int)dev[0]);
-#else
 			fp=mknod(pi->fp, (int)dip->di_mode, (int)dip->di_uid);
-#endif
 			break;
 		}
 	}
@@ -865,11 +834,7 @@ struct	Ireq	*pi;
 	register mstat=0;
 
 	np = pi->fp;
-#ifdef SHIPPED
-	np = (*np=='.'&&np[1]=='/')?np+2:np;
-#else
 	np = (*np=='.'&&*np+1=='/')?np+2:np;
-#endif
 	np = (*np=='/')?np+1:np;
 	for (; *np && mstat != -1 ; ++np)
 		if(*np == '/') {

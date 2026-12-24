@@ -140,7 +140,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | expr | `usr/bin/expr` | common | `src/common/cmd/expr` | zeus | 3.21 |
 | false | `usr/bin/false` | common | `src/common/cmd/false.sh` | zeus | 3.21 |
 | fc | `bin/fc` | wega | `src/wega/cmd/fse` | wega | 3.1 |
-| ff | `etc/ff` | zeus | `src/zeus/cmd/ff` | zeus | 3.21 |
+| ff | `etc/ff` | common | `src/common/cmd/ff` | zeus | 3.21 |
 | fgrep | `usr/bin/fgrep` | common | `src/common/cmd/fgrep` | zeus | 3.21 |
 | file | `bin/file` | common | `src/common/cmd/file` | zeus | 3.21 |
 | find | `bin/find` | common | `src/common/cmd/find` | zeus | 3.21 |
@@ -179,7 +179,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | labelit | `etc/labelit` | common | `src/common/cmd/labelit` | zeus | 3.21 |
 | last | `bin/last` | common | `src/common/cmd/last` | zeus | 3.1 |
 | ld | `bin/ld` | common | `src/common/cmd/ld` | zeus | 3.21 |
-| learn | `usr/bin/learn` | zeus | `src/zeus/cmd/learn` | zeus | 3.21 |
+| learn | `usr/bin/learn` | common | `src/common/cmd/learn` | zeus | 3.21 |
 | leave | `usr/bin/leave` | common | `src/common/cmd/leave` | zeus | 3.1 |
 | lex | `usr/bin/lex` | common | `src/common/cmd/lex` | zeus | 3.21 |
 | line | `usr/bin/line` | common | `src/common/cmd/line` | zeus | 3.21 |
@@ -228,7 +228,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | nm | `bin/nm` | common | `src/common/cmd/nm` | zeus | 3.21 |
 | nohup | `bin/nohup` | common | `src/common/cmd/nohup` | zeus | 3.21 |
 | nq | `usr/bin/nq` | common | `src/common/cmd/queuer` | zeus | 3.21 |
-| nroff | `usr/bin/nroff` | zeus | `src/zeus/cmd/roff` | zeus | 3.1 |
+| nroff | `usr/bin/nroff` | common | `src/common/cmd/text` | zeus | 3.1 |
 | nroffv7 | `usr/bin/nroffv7` | common | `src/common/cmd/text` | wega | 3.1 |
 | objdu | `usr/bin/objdu` | common | `src/common/cmd/objdu` | zeus | 3.21 |
 | objhdr | `usr/bin/objhdr` | common | `src/common/cmd/objhdr` | zeus | 3.21 |
@@ -311,7 +311,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | timex | `usr/bin/timex` | common | `src/common/cmd/timex` | wega | 3.1 |
 | touch | `bin/touch` | common | `src/common/cmd/touch` | zeus | 3.21 |
 | tr | `bin/tr` | common | `src/common/cmd/tr` | zeus | 3.21 |
-| troff | `usr/bin/troff` | zeus | `src/zeus/cmd/roff` | zeus | 3.21 |
+| troff | `usr/bin/troff` | common | `src/common/cmd/text` | zeus | 3.21 |
 | troffv7 | `usr/bin/troffv7` | common | `src/common/cmd/text` | wega | 3.1 |
 | true | `usr/bin/true` | common | `src/common/cmd/true.sh` | zeus | 3.21 |
 | tsort | `usr/bin/tsort` | common | `src/common/cmd/tsort` | zeus | 3.21 |

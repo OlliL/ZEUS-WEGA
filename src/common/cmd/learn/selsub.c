@@ -40,12 +40,7 @@ char *argv[];
 			do {
 				printf("\n--Which subject?  ");
 				fflush(stdout);
-#ifdef SHIPPED
-				if (gets(sname=subname) == NULL)	/* no end without it (issue #680) */
-					exit(1);
-#else
 				gets(sname=subname);
-#endif
 			} while (sname[0] == '\0');
 		}
 	}

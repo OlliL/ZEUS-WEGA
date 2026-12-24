@@ -164,11 +164,8 @@ extern int raw;
 extern struct	{
 	char buf[NS];
 		}  nextf[NSN];
-#ifdef SHIPPED
-char cfname[NSO+1][NS] = "<standard input";	/* file name stack */
-#else	/* the name of the fifth .so goes behind the end, over nnextf (issue #679) */
+/* the name of the fifth .so goes behind the end, over nnextf (issue #679) */
 char cfname[NSO][NS] = "<standard input";	/* file name stack */
-#endif
 extern char newf[];
 extern int nfi;
 #ifdef NROFF
@@ -1074,11 +1071,8 @@ n1:
 #ifdef tso
 		if ((ifile=fopen(fname(p),"r")) != NULL)
 #endif
-#ifdef SHIPPED
-			for (i=0; i < NS-1 && (cfname[ifi][i] = p[i]); i++) ;
-#else	/* a name of more than NS-1 letters runs on (issue #679) */
+/* a name of more than NS-1 letters runs on (issue #679) */
 			for (i=0; cfname[ifi][i] = p[i]; i++) ;
-#endif
 				else	{
 		if ((nnextf <= mflg) && !nxtog)	{
 			prstr("Non-existent macro file (");
@@ -1177,20 +1171,12 @@ getname(){
 	skip();
 	getname();
 	nx++;
-#ifdef SHIPPED
-	if (newf[0] == 0)		/* no name: the next file (issue #678) */
-		nextfile(0);
-	    else {
-#endif
 	nnextf--;
 	for (i=0; (nextf[nnextf].buf[i] = newf[i]); i++) ;
 	i = mflg;
 	if (mflg <= nnextf)  mflg = nnextf + 1;
 	nextfile(1);
 	mflg = i;
-#ifdef SHIPPED
-	}
-#endif
 	nlflg++;
 	cstkl = pendt = ip.b = 0;
 	cstk[CH0] = cstk[AP] = (int *)0;

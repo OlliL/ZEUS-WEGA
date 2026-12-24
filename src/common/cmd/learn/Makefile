@@ -8,7 +8,7 @@
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210)
-VARIANT = zeus
+VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 
@@ -23,10 +23,10 @@ CFLAGS = -O
 PLZ = -:a-H
 SHIP =
 PREFIX = /
-LIBC = ../../../../old/lib/libc-v12.a
-LIBC1 = ../../../../old/lib/libc-v1.a
-CRT = ../../../common/lib/libc/nonseg/crt
-ZMENU = ../../../common/cmd/zmenu
+LIBC_V12 = ../../../../old/lib/libc-v12.a
+LIBC_V1 = ../../../../old/lib/libc-v1.a
+CRT = ../../lib/libc/nonseg/crt
+ZMENU = ../zmenu
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o)
 CRT0MODE =
 OBJS = copy.o dounit.o learn.o list.o makpipe.o maktee.o mem.o mysys.o selsub.o selunit.o start.o whatnow.o wrapup.o
@@ -35,9 +35,9 @@ COURSES = C editor eqn files ftuser macros morefiles
 all: learn learntee count fetch getline.o getnum.o
 
 # linked as cc links (-X), with the start-up file as crt0.o (its name is in the symbol table)
-learn: crt0-learn.o $(OBJS) $(LIBC)
+learn: crt0-learn.o $(OBJS) $(LIBC_V12)
 	[ -d learn.t ] || mkdir learn.t ; cp crt0-learn.o learn.t/crt0.o
-	$(LD) -X -i -e start -o $@ learn.t/crt0.o $(OBJS) $(LIBC)
+	$(LD) -X -i -e start -o $@ learn.t/crt0.o $(OBJS) $(LIBC_V12)
 	rm -rf learn.t
 
 $(OBJS): lrnref
@@ -47,21 +47,21 @@ learn.o: lrndef
 .c.o:
 	$(CC) $(CFLAGS) -c $(INC) $<
 
-learntee: crt0-learntee.o tee.o symcut $(LIBC1)
+learntee: crt0-learntee.o tee.o symcut $(LIBC_V1)
 	[ -d tee.t ] || mkdir tee.t ; cp crt0-learntee.o tee.t/crt0.o
-	$(LD) -X -e start -o $@ tee.t/crt0.o tee.o $(LIBC1)
+	$(LD) -X -e start -o $@ tee.t/crt0.o tee.o $(LIBC_V1)
 	rm -rf tee.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
 
-count: crt0-learncount.o count.o symcut $(LIBC1)
+count: crt0-learncount.o count.o symcut $(LIBC_V1)
 	[ -d count.t ] || mkdir count.t ; cp crt0-learncount.o count.t/crt0.o
-	$(LD) -X -e start -o $@ count.t/crt0.o count.o $(LIBC1)
+	$(LD) -X -e start -o $@ count.t/crt0.o count.o $(LIBC_V1)
 	rm -rf count.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
 
-fetch: crt0-learnfetch.o fetch.o symcut $(LIBC1)
+fetch: crt0-learnfetch.o fetch.o symcut $(LIBC_V1)
 	[ -d fetch.t ] || mkdir fetch.t ; cp crt0-learnfetch.o fetch.t/crt0.o
-	$(LD) -X -e start -o $@ fetch.t/crt0.o fetch.o $(LIBC1)
+	$(LD) -X -e start -o $@ fetch.t/crt0.o fetch.o $(LIBC_V1)
 	rm -rf fetch.t
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./symcut $@ ; fi
 
@@ -77,12 +77,12 @@ fetch.o: fetch.c
 symcut: $(ZMENU)/symcut.c
 	$(CC) -O -o $@ $(INC) $(ZMENU)/symcut.c
 
-# the objects of the course C are those of a PDP-11 in ZEUS 3.21 (issue #681); the shipped build compiles them
-getline.o: lessons/C/getline.c
-	if [ -n "$(SHIP)" ]; then $(CC) -O -c $(INC) lessons/C/getline.c ; else cp pdp11/getline $@ ; fi
+# the objects of the course C are those of a PDP-11 in ZEUS 3.21 (issue #681)
+getline.o: pdp11/getline
+	cp pdp11/getline $@
 
-getnum.o: lessons/C/getnum.c
-	if [ -n "$(SHIP)" ]; then $(CC) -O -c $(INC) lessons/C/getnum.c ; else cp pdp11/getnum $@ ; fi
+getnum.o: pdp11/getnum
+	cp pdp11/getnum $@
 
 crt0-learn.s crt0-learntee.s crt0-learncount.s crt0-learnfetch.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@

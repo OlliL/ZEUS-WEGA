@@ -1,4 +1,4 @@
-# The cases of the corpus of ff (compare/ff/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/ff.c, man =
+# The cases of the corpus of ff (compare/ff/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/ff.c, man =
 # /usr/man/manM/ff.M of ZEUS. The clock stands at 600000000, the files of the prefix have the time 500000000 (1157 days before).
 
 == all

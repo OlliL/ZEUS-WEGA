@@ -30,11 +30,7 @@ static char Zid[] = "@[$]volcopy.c	1.9  08/22/84 13:06:39 - Zilog Inc";
 #define	PIECE(n)	(bufsiz/BLKSIZ < (n) ? bufsiz : ((n)/Nblocks)*Nblocks*BLKSIZ)
 
 /* the bytes of the last transfers of fcopy; the original takes the number of the blocks for the number of the bytes */
-#ifdef SHIPPED
-#define	REST	(Nblocks*BLKSIZ)
-#else
 #define	REST	Nblocks
-#endif
 
 struct Tphdr {
 	char	t_magic[8];
@@ -404,11 +400,7 @@ COPY:
 	}
 	if(reel > 1) {
 		Fs = (reel -1) * Reelblks + Nblocks;
-#ifdef SHIPPED
-		lseek(Totape ? fsi : fso,Fs * BLKSIZ,0);
-#else
 		lseek(Totape ? fsi : fso,(unsigned)(Fs * BLKSIZ),0);
-#endif
 		Sptr = Totape? &Superi: &Supero;
 		Fs = (Sptr->s_fsize * Fstype) - Fs;
 	}
@@ -431,11 +423,7 @@ COPY:
 				chgreel(Totape ? fso : fsi, dev,vol);
 	}
 	else
-#ifdef SHIPPED
-		copy(fsi,fso);
-#else
 		printf("Not tape dev!!!!\n");
-#endif
 	printf("  END: %ld blocks.\n", Block);
 
 	fslog(argv);
@@ -557,14 +545,6 @@ int fd, to;
 		printf(", %d BPI\n",Bpi);
 	}
 tapein:
-#ifdef SHIPPED
-	/* the number and the length of the reels are those of the label */
-	if(Fromtape && Tape_hdr.t_reel != 0 && Tape_hdr.t_length > 0 && Tape_hdr.t_length <= 2400) {
-		Reels = Tape_hdr.t_reels;
-		Reelsize = Tape_hdr.t_length;
-	}
-	else
-#endif
 	if(Reelsize == 0) {
 		if(IFCART(dev))
 			Reelsize = 1800;
@@ -731,11 +711,7 @@ int fsi,fso;
 				printf("Read error: End of Tape\n");
 			else
 				printf("Read error %d block %ld...\n", sts, Block);
-#ifdef SHIPPED
-			for(i=0; i != Nblocks * BLKSIZ; ++i) Buf[i] = 0;
-#else
 			for(i=0; i != Nblocks * (BLKSIZ/2); ++i) Buf[i] = 0;
-#endif
 			if(!Fromtape)
 				lseek(fsi,(long)((Block+Nblocks) * BLKSIZ), 0);
 		}
@@ -843,11 +819,7 @@ int fsi,fso;
 	struct filsys *sp;
 
 	if(pipe(p1) || pipe(p2) || pipe(p3) || pipe(p4) || pipe(p5)) {
-#ifdef SHIPPED
-		fprintf(stderr, "Pipe open error\n");
-#else
 		printf(stderr, "Pipe open error\n");
-#endif
 		exit(1);
 	}
 	tok = 1;
@@ -1053,11 +1025,7 @@ char pbuff[];
 		printf("\nvolcopy: pipe error = %d",errno);
 
 	printf(" pipe buffer: %.10s\n",pbuff);
-#ifdef SHIPPED
-	printf(" reel %d, %ld blocks\n",reel, Block);
-#else
 	printf(" reel %d, %d blocks\n",reel, Block);
-#endif
 	kilchld();
 /*	if(pbuff[0] == 'A') */
 		abort();

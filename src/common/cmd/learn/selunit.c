@@ -17,12 +17,7 @@ selunit()
 	while (ask) {
 		printf("--What lesson?  ");
 		fflush(stdout);
-#ifdef SHIPPED
-		if (gets(dobuff) == NULL)	/* no end without it (issue #680) */
-			wrapup(1);
-#else
 		gets(dobuff);
-#endif
 		if (strcmp(dobuff, "bye") == 0)
 			wrapup(0);
 		level = todo = dobuff;

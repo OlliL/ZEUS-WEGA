@@ -130,3 +130,9 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
 - 2026-12-24: owner: WEGA gets the nroff and troff of ZEUS too. src/common/cmd/text/Makefile makes src/zeus/cmd/roff with VARIANT=wega; the old sources (roff.d
   n1.c ..., troff.d) are gone (tag `v3.1-wega`), roffv7.d stays. The corpora nroffzeus and troffzeus are now nroff and troff. Issues #439, #563, #564 closed, #612 is #682.
   The old troff (ccv0) and nroff (ccv1m) were witnesses of switches of the old compilers: for them the tag.
+- 2026-12-24: owner: what WEGA can use never belonged into src/zeus. nroff and troff (`src/common/cmd/text/roff.d`), learn (`src/common/cmd/learn`) and ff
+  (`src/common/cmd/ff.c`) are moved, WEGA gets learn and ff too (both tried there: as in ZEUS). The rule: HOWTO_reconstruct.md, "The place of a program".
+  The fixes under -DSHIPPED of the night are taken back but where a corpus fails without them (tar, dump, two variables of frec) or the shipped compilers bring the fault
+  (the status of learn's count, the compacted macros of nroff); the issues #654 to #681 without the label.
+- 2026-12-24: checkall of a8618bbc: flow of WEGA differed (tables a column narrower by the new nroff: marked); cas, scchain, dqueuer only failed by a lack of
+  processes on the host (a trial of mine at the same time).

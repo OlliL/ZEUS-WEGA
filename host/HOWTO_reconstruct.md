@@ -25,9 +25,12 @@ it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findi
   terminals of the P8000, ...) and function (`#ifdef WEGA`, `#ifdef ZEUS`: VDEF of `src/Makefile`). The first source of
   `src/common` with such an `#ifdef` needs a build of each system in checkall (today the ZEUS build installs the objects of the
   WEGA build, increment 207).
-- The place of a package (178): `src/common` what both systems have (one package, never split; WEGA's own changes under
-  `#ifdef WEGA`), `src/zeus` what only ZEUS has, `src/wega` what only WEGA has. A package of ZEUS that WEGA developed itself:
-  ZEUS's copy in `src/zeus`, WEGA's in `src/wega` (`diff` shows WEGA's change).
+- **The place of a program (owner 2026-12-24): `src/common` is the rule.** Decided before the first file is made:
+  1. The version of WEGA stands in `src/common`: it is brought to 3.21 there, for both systems (uucp, nroff), also when ZEUS has another program under the name.
+  2. Only ZEUS has it: `src/common` too, and WEGA gets it (300, last, which, learn, ff), tested on both systems.
+  3. WEGA has its own in `src/wega` (tar, dump, dumpdir, restor): that stays, the one of ZEUS goes to `src/zeus`.
+  4. `src/zeus` otherwise only for what WEGA cannot use, with the reason in the Makefile (crash: the tables of ZEUS's kernel; volcopy, frec: tapes, open until the end).
+  What moves between them after that is decided at the end of the project. One package is never split; what differs per system stands under `#ifdef WEGA`, `#ifdef ZEUS`.
 - The compilers: `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1 as an
   old version, increment 205) or with an older version of `old/`; a package goes to the compiler of the system (ZEUS's, from 210)
   where its ZEUS binary was built by it (measured: `host/recon/datemap.py $ZEUS_ROOT`, the crt0 stamps, the libc of 09/83, D12, D1).
@@ -43,13 +46,17 @@ it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findi
   `fixed-in-shipped`, and no line in the changelog.
   The releases (owner 2026-12-23): **3.21** is delivered without -DSHIPPED: ZEUS byte-identical, WEGA with the same faults as ZEUS 3.21. In WEGA 3.21 only that is
   repaired what the step to 3.21 itself breaks there (as the VMIN of getty with WEGA's kernel, `#ifdef WEGA`), not what was wrong in 3.1 already or is wrong in
-  ZEUS 3.21 too. **3.3** (WEGA and ZEUS) delivers the shipped build, and all bugs still open are to be fixed for it. Until then a fix goes under -DSHIPPED only when the
-  fault shows in the shipped build alone or hinders the corpora. The corpora test the shipped build for this reason; a byte-identical program needs no corpus. One that is fixed for one system or in some programs only stays open too.
+  ZEUS 3.21 too. **3.3** (WEGA and ZEUS) delivers the shipped build, and all bugs still open are to be fixed for it. One that is fixed for one system or in some programs only stays open too.
   It stands under the place of its source (src/common, src/wega, src/zeus; what an `#ifdef` makes for one system only: "(ZEUS only)" or
   "(WEGA only)" in front of it), there under cmd, lib, uts or etc, new features and fixed bugs apart, in the order
   of the alphabet; an issue is written `#N`, `host/tools/changelog_links.py` then makes the links (GitHub links no bare number in a file).
   An entry is written for a user of the system who does not know the source: what he can do now, what goes wrong no more, or what does not work
   (under Known Limitations, with what happens when he tries it). Under New Features stands only what is new; nothing that is "as before".
+- **Fixes under -DSHIPPED (owner 2026-12-23, again 2026-12-24): a bug of the original is NOT fixed there, it gets its issue and is rebuilt.** Until 3.3 there are two
+  reasons for an `#ifdef SHIPPED`, and the comment beside it names which one: (a) it hinders the corpora (values of the stack in a file, no stable output); (b) the fault
+  comes only with the shipped compilers (a variable not set, another layout). Tried first: the corpus without the fix; when it passes, or a mark in `differs.SYSTEM.json`
+  explains the case, there is no fix. The label `fixed-in-shipped` and the words in the issue go with the fix, when it is taken back they are taken back.
+  The corpora test the shipped build so that its own faults do not pile up until 3.3; a byte-identical program needs no corpus.
 - The tools take the root of WEGA by default (`WEGA_ROOT`, `WEGA`); for ZEUS they get `WEGA=$ZEUS_ROOT` (setup.py, libc.py,
   datemap.py take the root as their argument or from WEGA) until they know the system themselves.
 

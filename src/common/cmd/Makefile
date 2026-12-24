@@ -25,7 +25,7 @@ include Make.vars
 PARTS = bin.1 bin.2 usr.bin.1 usr.bin.2 usr.bin.3 etc lib usr.lib
 
 # single-file commands, each with its own compiler and its own libc (byte-identical with the original)
-SUBDIRS=	remote ps pstat csh sh adb cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub plz plz/cg plz/uimage plz/asm plz/sys units news queuer backend problems screen lex sed ctags awk comm.d zmenu
+SUBDIRS=	remote ps pstat csh sh adb cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub plz plz/cg plz/uimage plz/asm plz/sys units news queuer backend problems screen lex sed ctags awk comm.d zmenu learn
 
 all: single subdirs
 
@@ -49,7 +49,7 @@ SHIPFLAGS = -O -DSHIPPED
 # LINTINC: the lint libraries from the headers of /usr/include.
 # SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build; a variable of the command
 # line, so every sub-make has it)
-SHIPCC = PLZ= OLDV7= OLDLOBYTE= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 LIBCRT0= CC=cc SCC=scc CAS=cas LD=ld SLD=sld OVCC=cc \
+SHIPCC = PLZ= OLDV7= OLDLOBYTE= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 LIBCRT0= CC=cc SCC=scc SCCVL=scc CAS=cas LD=ld SLD=sld OVCC=cc \
 	CCV0=cc CCV0P=cc CCV1=cc \
 	CCV1P=cc CCV1L=cc CCV1J=cc CCV1M=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a \
 	LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a \

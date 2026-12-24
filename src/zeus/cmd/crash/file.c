@@ -28,9 +28,6 @@ prfile(c, all)
 	printf("%s%s%s%s\n", fbuf.f_flag & FREAD ? " read" : "",
 		fbuf.f_flag & FWRITE ? " write" : "",
 		fbuf.f_flag & FAPPEND ? " append" : "",
-#ifdef SHIPPED
-		fbuf.f_flag & FNDELAY ? " ndelay" : "");
-#else	/* the flag of a pipe in System III (issue #673) */
+/* the flag of a pipe in System III (issue #673) */
 		fbuf.f_flag & FNDELAY ? " pipe" : "");
-#endif
 }

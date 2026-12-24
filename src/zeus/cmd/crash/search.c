@@ -25,27 +25,6 @@ search(addr, m1, m2)
 	return(save);
 }
 
-#ifdef SHIPPED
-/* the name of a symbol as text, without the _ in front (issue #673) */
-char	*
-symname(sp)
-	register  struct  s_nlist  *sp;
-{
-	static	char	name[LONGNAME + 1];
-	register  char  *cp;
-
-	if(sp->sn_name[0] & ~0177)
-		strncpy(name, &sp->sn_name[1], sp->sn_name[0] & 0177);
-	else {
-		strncpy(name, sp->sn_name, SHORTNAME);
-		name[SHORTNAME] = '\0';
-	}
-	cp = name;
-	if(*cp == '_')
-		cp++;
-	return(cp);
-}
-#endif
 
 struct	s_nlist	*
 symsrch(s)
@@ -120,11 +99,7 @@ prnm(s)
 }
 
 /* the addresses before the lines of long values run too slowly (issue #671) */
-#ifdef SHIPPED
-#define	LSTEP	sizeof (long)
-#else
 #define	LSTEP	sizeof (int)
-#endif
 
 prod(addr, units, style, phys)
 	long	addr;

@@ -26,12 +26,9 @@ prbufhdr(c)
 		bbuf.b_blkno);
 	b_flags = bbuf.b_flags;
 	printf("%s%s%s%s%s%s%s%s%s%s%s\n",
-#ifdef SHIPPED
-		b_flags & B_READ ? " read" : " write", "",
-#else	/* B_WRITE is 0: the compiler takes the flags of the bit tested before, B_DELWRI (issues #668, #676) */
+/* B_WRITE is 0: the compiler takes the flags of the bit tested before, B_DELWRI (issues #668, #676) */
 		b_flags & B_WRITE ? " write" : "",
 		b_flags & B_READ ? " read" : "",
-#endif
 		b_flags & B_DONE ? " done" : "",
 		b_flags & B_ERROR ? " error" : "",
 		b_flags & B_BUSY ? " busy" : "",

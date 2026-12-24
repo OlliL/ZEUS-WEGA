@@ -190,15 +190,12 @@ main(argc, argv)
 				if(sp == 0)
 					printf("\tno match\n");
 				else {
-#ifdef SHIPPED
-					cp = symname(sp);
-#else	/* a name of 8 letters has no end, the byte behind it is printed (issue #673) */
+/* a name of 8 letters has no end, the byte behind it is printed (issue #673) */
 					cp = sp->sn_name;
 					if(*cp & ~0177)
 						cp++;
 					if(*cp == '_')
 						cp++;
-#endif
 					printf("\t%.8s\n", cp);
 				}
 			}
@@ -211,15 +208,12 @@ main(argc, argv)
 				if(sp == 0)
 					printf("\tno match\n");
 				else {
-#ifdef SHIPPED
-					cp = symname(sp);
-#else	/* a name of 8 letters has no end, the byte behind it is printed (issue #673) */
+/* a name of 8 letters has no end, the byte behind it is printed (issue #673) */
 					cp = sp->sn_name;
 					if(*cp & ~0177)
 						cp++;
 					if(*cp == '_')
 						cp++;
-#endif
 					printf("\t%.8s", cp);
 					if(sp)
 						printf(" + %lu.\n", addr - sp->sn_value);
@@ -409,11 +403,6 @@ token()
 			tok++;
 			cp = p;
 			while(*p!=' ' && *p!='\t' && *p!='\n')
-#ifdef SHIPPED	/* the last line without a newline (issue #675) */
-				if(*p == '\0')
-					return(cp);
-				else
-#endif
 				p++;
 			*p++ = '\0';
 			return(cp);

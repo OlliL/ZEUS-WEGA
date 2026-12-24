@@ -35,17 +35,25 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **ed**: `s/x/y/N` replaces only the N-th match in a line (1 to 512); `-p STRING` sets a prompt; tab stops given in the first line of a file (`<:t...:>`) are followed; `w` asks
   again when the disk is nearly full, writes an empty buffer too and keeps the permissions of the file; on a hangup the text is saved in `$HOME/ed.hup` when
   the current directory cannot be written; `w` and `q` warn first when the file held illegal characters.
+- **ff** (new): lists the names and i-numbers of the files of a file system, fast, read from the raw device. Keys choose the files by age (`a`, `m`, `c`), by i-number (`i`) or newer than a file (`n`), and show
+  size (`s`), owner (`u`) and further names (`l`).
 - **flow**: the option `-I` names directories for include files (at most eight).
 - **getty**: speed 8 stands for 4800 baud.
 - **greek** (new): filters output for the printing terminal given by `-T` or `$TERM`, by calling 300, 300s or 450.
 - **labelit**: knows the names of streamer and cartridge tape drives and the tapes of `finc`; `-n FF_INODE` writes the i-node number for `ff` on a tape; shows the number of i-nodes.
 - **last** (new): lists who logged in and out, the newest first; for all, or for the users and terminals named; `-f FILE` reads another file than `/usr/adm/wtmp`.
+- **learn** (new): lessons at the terminal: `learn` asks for the course (files, morefiles, editor, macros, eqn, C, and ftuser for first-time users), explains, lets the user try and checks the result; a course can be
+  continued at a lesson number. Of UNIX V7, with a course and messages of Zilog.
 - **leave** (new): reminds you to go at a given time (`leave hhmm`): 5 minutes and 1 minute before, at the time, then every minute until you log out.
 - **m4**: the name `unix` is defined, so a file can test for it with `ifdef`.
-- **/usr/lib/macros**, **/usr/lib/tmac** (new): the macros for OSDD documents (`osdd`, `tmac.osd`), for the output of ptx (`ptx`, `tmac.ptx`).
 - **mount**, **umount**, **setmnt**: the table of mounted file systems holds 64 entries (WEGA 3.1: 40).
+- **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
+  counts in the next relative stop; vertical tabs (013) and other control codes in the text are no longer cut ([#563], [#564]). nroffv7 and troffv7 stay in WEGA.
 - **str**: asks also for a copy by mail, the business name and the city; the report names the version of the system.
 - **su**: `su -` also sets LOGNAME and SHELL in the environment.
+- **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
+  ([#439]). In WEGA the one of V7 is still there as troffv7.
+- **/usr/lib/macros**, **/usr/lib/tmac** (new): the macros for OSDD documents (`osdd`, `tmac.osd`), for the output of ptx (`ptx`, `tmac.ptx`).
 - **uuclear**, **uustart** (new, `/usr/lib/uucp`): scripts for the administrator: uuclear empties the logs and removes what was left behind, uustart starts the waiting jobs.
 - **uucp**, **uux** and the programs around them: every request has a job number and a status; options `-m` (mail when it is done), `-n` (tell the user on the other system) and `-r`
   (queue it only); lines with 8 bits, with 2400 and with 19200 baud; a system can be marked `passive` in L.sys. See also Changed Behaviour.
@@ -154,11 +162,16 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### Known Limitations
 
 - **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation, as in ZEUS 3.21 ([#640]; WEGA 3.1 could do it). Make the file first, then `admin -aNAME s.FILE`.
-- **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]); `-W` for another pass than ld ends with "ld: : cannot open" unless `-c` is given ([#597]).
 - **cc -O**, **scc -O**: a condition that is always 0 because of a constant (`x & 0 ? a : b`) can be taken as true; without `-O` it is right ([#668]).
+- **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]); `-W` for another pass than ld ends with "ld: : cannot open" unless `-c` is given ([#597]).
 - **comb**, **delta**, **unget**: still give no message about included and excluded deltas ([#449]).
 - **cu**: the number of characters reported for an interrupted `~%put` is wrong ([#398]).
+- **ff**: ends with a memory fault when more than 8000 files are selected ([#654]); the usage message does not name the options and the message about a full table does not name the table ([#655]);
+  sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
 - **greek**: the terminals hp, 2621, 2640, 2645, 4014 and tek do not work, the programs for them are missing ([#639]).
+- **learn**: never ends when its input ends (^D) at a question ([#680]); ten lessons of the course C hand out object files that the linker cannot read ([#681]).
+- **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault, and file names of more than 63 letters
+  can do so too ([#679]).
 - **/usr/lib/tmac/tmac.org** (new): has no effect, the file with its macros is missing ([#638]).
 
 #### common/lib
@@ -212,7 +225,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   password is another one.
 - (ZEUS only) The time zone is PST8PDT; `/etc/inittab` has `tty3`; there is a user zeus; the times in `crontab`, the holidays (of 1984), `L-devices` and the news item `zeus` are those of ZEUS.
 
-### zeus: src/zeus, the sources only ZEUS has (nroff and troff: WEGA too)
+### zeus: src/zeus, the sources only ZEUS has
 
 #### zeus/cmd
 
@@ -223,16 +236,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **dump**: the dump of ZEUS 3.21, for tapes (`/dev/dumpdev`, else `/dev/rct0`; reels of 1/2 inch and cartridges are told apart). New keys: `b` blocks of a record (20), `n` and `h` a name and a comment
   for the label of the tape, `a` ends when one tape is not enough, `w` waits until the tape is rewound. At the end of a tape it goes on with the next one or with another device. The dump of WEGA, for
   floppy disks, stays in WEGA.
-- **ff** (new): lists the names and i-numbers of the files of a file system, fast, read from the raw device. Keys choose the files by age (`a`, `m`, `c`), by i-number (`i`) or newer than a file (`n`), and show
-  size (`s`), owner (`u`) and further names (`l`).
 - **frec** (new): takes single files, by their i-numbers, from a tape written by `volcopy`, without copying the whole file system back. `-f` reads the list of the files from a file, `-p` names the
   directory they go to, `-l` takes the listing of `ff` that `volcopy -i` has noted in the label of the tape.
-- **learn** (new): lessons at the terminal: `learn` asks for the course (files, morefiles, editor, macros, eqn, C, and ftuser for first-time users), explains, lets the user try and checks the result; a course can be
-  continued at a lesson number. Of UNIX V7, with a course and messages of Zilog.
-- **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
-  counts in the next relative stop; vertical tabs (013) and other control codes in the text are no longer cut ([#563], [#564]). WEGA has it too; nroffv7 and troffv7 stay in WEGA.
-- **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
-  ([#439]). WEGA has it too; the one of V7 is still there as troffv7.
 - **restor**: the restor of ZEUS 3.21. New keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
@@ -250,13 +255,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **crash**: `od` and `pd` with a long format print wrong addresses from the second line on ([#671]); `proc`, `inode`, `u` and `stack` accept the number behind the last slot ([#670]); `buf` shows `write` for the
   wrong buffers ([#676]); `callout` cuts the first letter of some names ([#673]); the last command needs a newline ([#675]); a wrong hexadecimal number gives no message ([#677]).
 - **dump**: `d` (density) has no effect ([#648]); `b` takes any number, but only 1 to 20 work ([#649]). A second dump of the same file system and level gets a second line in `/etc/ddate` ([#275]).
-- **ff**: ends with a memory fault when more than 8000 files are selected ([#654]); the usage message does not name the options and the message about a full table does not name the table ([#655]);
-  sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
 - **frec**: a file with a hole comes back too long ([#663]), a device file with a wrong device number ([#664]); a missing directory whose name begins with a dot is not made ([#665]); a file that
   exists already keeps its end when it was longer ([#666]).
-- **learn**: never ends when its input ends (^D) at a question ([#680]); ten lessons of the course C hand out object files that the linker cannot read ([#681]).
-- **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault, and file names of more than 63 letters
-  can do so too ([#679]).
 - **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
   holds files with holes ([#653]).
 - **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).

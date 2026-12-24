@@ -47,31 +47,15 @@ extern	struct	state	state;
  * The next symbol: a long name goes on in the entries behind its own. The division rounds down, one entry too few:
  * the tail of the name is taken for a symbol (issue #669).
  */
-#ifdef SHIPPED
-#define	NEXTSYM(sp)	((sp->sn_name[0] & ~0177) ? \
-	(sp += ((sp->sn_name[0] & 0177) + 6 + sizeof (struct s_nlist) - 1) / sizeof (struct s_nlist)) : sp++)
-#else
 #define	NEXTSYM(sp)	((sp->sn_name[0] & ~0177) ? \
 	(sp += ((sp->sn_name[0] & 0177) + 6) / sizeof (struct s_nlist)) : sp++)
-#endif
 
 /* a slot behind the end of a table; the table has n slots, slot n is let through (issue #670) */
-#ifdef SHIPPED
-#define	BEHIND(c, n)	((c) >= (n))
-#else
 #define	BEHIND(c, n)	((c) > (n))
-#endif
 
 long	lseek(), kseek();
-#ifdef SHIPPED
-long	pseek();	/* undeclared: its value is cut to an int, and an address can be taken for an error (issue #674) */
-#endif
 char	*ctime(), *strcpy(), *strcat();
 struct	s_nlist	*search(), *symsrch(), *nmsrch();
-#ifdef SHIPPED
-char	*symname(), *strncpy();
-#endif
-
 #define	STACK	1
 #define	UAREA	2
 #define	FILES	3

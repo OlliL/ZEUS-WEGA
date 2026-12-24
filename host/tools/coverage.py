@@ -175,8 +175,6 @@ def find_source(rel):
 
 def zeus_source(rel):
     """a command of ZEUS with a source of its own in src/zeus/cmd goes before the one of WEGA with the same name"""
-    if rel.startswith('usr/lib/learn/') and os.path.exists(os.path.join(INSTALL, rel)):
-        return 'zeus/cmd/learn'
     if not re.match(r'^(bin|etc|usr/bin)/[^/]+$', rel):
         return None
     name = os.path.basename(rel)

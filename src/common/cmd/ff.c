@@ -280,17 +280,10 @@ char **argv;
 		error("NOTE! %d pathnames only partially resolved\n", badnames);
 
 	if (runopt&F_DEBUG) {
-#ifdef SHIPPED
-		error("nLink=%ld	nIreq=%ld	nDb=%ld	nIb=%ld\n",
-		maxL, maxIreq, maxDb, maxIb);
-		error("nLink=%ld	nIreq=%ld	nDb=%ld		nIb=%ld\n",
-		nLink, nIreq, nDb, nIb);
-#else
 		error("nLink=%d	nIreq=%d	nDb=%d	nIb=%d\n",
 		maxL, maxIreq, maxDb, maxIb);
 		error("nLink=%d	nIreq=%d	nDb=%d		nIb=%d\n",
 		nLink, nIreq, nDb, nIb);
-#endif
 	}
 
 	exit(0);
@@ -326,18 +319,7 @@ char *dev;
 	if (nIb > 0)
 		indir();
 
-#ifdef SHIPPED
-	{
-		/* each piece for itself: the original sorts all entries as if they stood in the first piece */
-		long	l;
-		int	k;
-
-		for (k=0, l=nDb; l>0; k++, l-=DBSEG)
-			qsort((char *)Dblist[k], (int)(l<DBSEG ? l : DBSEG), sizeof(struct Db), bcomp);
-	}
-#else
 	qsort((char *)Dblist[0], (int) nDb, sizeof(struct Db), bcomp);
-#endif
 	readdirs();
 
 	error("%d files selected\n", nIreq);
@@ -641,21 +623,14 @@ readdirs()
 	k = 0;
 	pDb = Dblist[k];
 	for (i=0; i<nDb; i++, pDb++) {
-#ifdef SHIPPED
-		/* the next piece before its first entry is read */
-		if (i % DBSEG == 0)
-			pDb = Dblist[k++];
-#endif
 		seer(pDb->blkno, g_buf);
 		dirp = (struct direct *)g_buf;
 		for (j=0; j<pDb->size/DIRENT; j++, dirp++)
 			xdname(dirp,pDb->inum);
-#ifndef SHIPPED
 		if (i % DBSEG == 0) {
 			pDb = Dblist[k];
 			k++;
 		}
-#endif
 	}
 
 	return;
@@ -698,19 +673,12 @@ monikers()
 	pIreq = Ireqlist[0];
 
 	for (i=0; i<nIreq; i++, pIreq++) {
-#ifdef SHIPPED
-		/* the next piece before its first entry is read */
-		if (i % IREQSEG == 0)
-			pIreq = Ireqlist[k++];
-#endif
 		name(pIreq->inum, Pathname, 0);
 		format(Pathname, pIreq->inum, pIreq);
-#ifndef SHIPPED
 		if (i % IREQSEG == 0) {
 			pIreq = Ireqlist[k];
 			k++;
 		}
-#endif
 	}
 
 	if (runopt&F_LINKSTOO)
@@ -731,22 +699,14 @@ register	struct Ireq *pi;
 {
 	char	*uidtonam(), *nam;
 
-#ifdef SHIPPED
-	printf("%s", Path);
-#else
 	printf(Path);
-#endif
 	if (!prtopt)
 		printf("\n");
 	else {
 		if (prtopt&F_INODE)
 			printf("\t%d",inum);
 		if (prtopt&F_SIZE)
-#ifdef SHIPPED
-			printf("\t%ld",pi->size);
-#else
 			printf("\t%d",pi->size);
-#endif
 		if (prtopt&F_UID) {
 			if (*(nam=uidtonam(pi->uid)) == '?')
 				printf("\t%d",pi->uid);
@@ -778,11 +738,7 @@ char	*link;
 
 	for (; curi > 2; curi=Ddlist[curi/DDSEG][curi%DDSEG].pinum) { 
 		if (n > 50)
-#ifdef SHIPPED
-			exceed(50L,"path components");
-#else
 			exceed(50,"path components");
-#endif
 		if (Ddlist[curi/DDSEG][curi%DDSEG].inum == 0) {
 			strcpy(P[n++].p, "??unresolved??");
 			badnames++;
@@ -993,11 +949,7 @@ char *args;
 		else {
 			*pN++ = n;
 			if (nN++ > MAXNLIST)
-#ifdef SHIPPED
-				exceed((long)MAXNLIST,"-i inumber list");
-#else
 				exceed(MAXNLIST,"-i inumber list");
-#endif
 		}
 	}
 
@@ -1022,11 +974,7 @@ long	max;
 char	*s;
 {
 
-#ifdef SHIPPED
-	errorx("program limit of %ld exceeded for %s\n",max,s);
-#else
 	errorx("program limit of %d exceeded for %s\n",max,s);
-#endif
 
 }
 
@@ -1035,28 +983,6 @@ char	*s;
 	The third argument behind the format is always a long or a pointer: handed on as two int, its halves come out
 	exchanged in the original.
 */
-#ifdef SHIPPED
-error(s,v1,v2,l,v5,v6,v7,v8,v9)
-char	*s;
-long	l;
-{
-
-	fprintf(stderr,"%s: %s: ", g_cmd, g_dev);
-
-	fprintf(stderr, s,v1,v2,l,v5,v6,v7,v8,v9);
-	
-}
-
-errorx(s,v1,v2,l,v5,v6,v7,v8,v9)
-char	*s;
-long	l;
-{
-
-	error(s,v1,v2,l,v5,v6,v7,v8,v9);
-	exit(1);
-
-}
-#else
 error(s,v1,v2,v3,v4,v5,v6,v7,v8,v9)
 {
 
@@ -1073,7 +999,6 @@ errorx(s,v1,v2,v3,v4,v5,v6,v7,v8,v9)
 	exit(1);
 
 }
-#endif
 
 
 int bcomp(a,b)

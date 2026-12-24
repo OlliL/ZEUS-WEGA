@@ -53,11 +53,8 @@ xlate(addr)
 			return(-1);
 	} else {
 		limit = ctob((hdr.kmmu[seg].sg_limit & 0377) + 1L);
-#ifdef SHIPPED
-		if(off >= limit)
-#else	/* one byte too many (issue #674) */
+/* one byte too many (issue #674) */
 		if(off > limit)
-#endif
 			return(-1);
 	}
 	return(base + sizeof hdr + off);
@@ -70,11 +67,8 @@ kseek(fd, addr)
 {
 	register  long	pa;
 
-#ifdef SHIPPED
-	if(!inited && rdhdr(fd) == 0)
-#else	/* never -1, but xlate() looks at inited again */
+/* never -1, but xlate() looks at inited again */
 	if(!inited && rdhdr(fd) == -1)
-#endif
 		return(-1);
 	if((pa = xlate(addr)) == -1)
 		return(pa);

@@ -83,11 +83,8 @@ init()
 		abuf.s_magic != S_MAGIC4)
 		fatal("namelist not in (segmented) s.out format");
 	symloc = abuf.s_segt + abuf.s_imsize;
-#ifdef SHIPPED
-	if(!(abuf.s_flag & SF_STRIP))
-#else	/* the ! binds first: right only when s_flag is 0 or has the bit 1 (issue #672) */
+/* the ! binds first: right only when s_flag is 0 or has the bit 1 (issue #672) */
 	if(!abuf.s_flag & SF_STRIP)
-#endif
 		symloc += abuf.s_imsize;
 	symcnt = abuf.s_syms / sizeof (struct s_nlist);
 	if((stbl = (struct s_nlist *)mkseg(0, abuf.s_syms)) == (struct s_nlist *)-1)

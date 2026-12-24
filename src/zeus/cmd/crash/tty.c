@@ -77,15 +77,12 @@ prtty(c, md, all)
 	if(sp == 0)
 		printf("%06ld,", tbuf.t_proc);
 	else {
-#ifdef SHIPPED
-		cp = symname(sp);
-#else	/* a name of 8 letters has no end (issue #673) */
+/* a name of 8 letters has no end (issue #673) */
 		cp = sp->sn_name;
 		if(*cp & ~0177)
 			cp++;
 		if(*cp == '_')
 			cp++;
-#endif
 		printf("%-8s,", cp);
 	}
 
