@@ -13,7 +13,6 @@ stamps and copyright, for both systems (owner 2026-12-22: no distinction between
 ## Done when
 
 - Every file of stage 2 exact against ZEUS 3.21 (checkall); the corpora of WEGA as before.
-- The programs put aside (below) are solved: each byte-identical, or the owner has decided about it (owner 2026-12-24).
 - `VERSION` of their corpora `'3.21'`; the changelog has their entry (no change of function: one line for all of them).
 
 ## Read first
@@ -32,21 +31,6 @@ stamps and copyright, for both systems (owner 2026-12-22: no distinction between
 2. [x] The programs that miss only a few bytes behind that; what differs by system (`#ifdef ZEUS`, `src/vdef.sh`).
 3. [x] The text files: ZEUS's; the lines of a system by `src/common/etc/sys.sh`; the word lists of spell; the macro packages of System V.
 4. [ ] The corpora of the identical programs on ZEUS (`SYSTEM = 'zeus'`, `VERSION = '3.21'`); a full checkall.
-5. [ ] The programs put aside, gone through for the last time when the other programs of 230 and 240 are done.
-
-## Put aside, to be solved before the end of this increment (owner 2026-12-24)
-
-They come from 230 and 240; the list is kept here only. What was measured stands in the log named. All of them differ by the state of the compiler, not by the source as far as known.
-At the end all of them are looked at together: programs of the same time can show the same compiler, which one alone does not prove. A new compiler, or a switch in
-another one than vz, only with the owner.
-
-| Program | What differs | Measured in |
-|---|---|---|
-| `bin/acctcom` | 146 bytes, the data of regex.o: frames of v1, strings of vm | 230 |
-| `usr/lib/acct/acctdusg` | 4 bytes in inblks: ccvm with OLD_D72 | 230 |
-| `usr/games/arithmetic` | 3 places in main and skrand; between ccv0 and ccv0p | 240, `compare/arithmetic/findings.json` |
-| `usr/games/backgammon` | 3 functions (moverecord, prtmov, eval): constant offsets taken together, ccv0 does not | 240, `compare/backgammon/findings.json` |
-| `usr/games/hangman` | 2 functions (startnew, pscore): a float kept in its register, ccv0p does not; the incomplete OLD_D22 of ccv0p | 240, `compare/hangman/findings.json` |
 
 ## Decisions
 

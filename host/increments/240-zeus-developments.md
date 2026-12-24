@@ -2,7 +2,7 @@
 
 ## Status
 
-begun (2026-12-24, learn; see the log). Planned 2026-12-22 (increment 200, stage 4 of the owner). Cut into increments of its own when it is begun.
+rests until 230 is done (owner 2026-12-24); begun too early on 2026-12-24 with learn and the games (see the log). Planned 2026-12-22 (increment 200, stage 4 of the owner). Cut into increments of its own when it is begun.
 
 ## Goal
 
@@ -13,7 +13,7 @@ byte-identical with ZEUS 3.21.
 
 - Every file of stage 4 exact against ZEUS 3.21; WEGA's own changes of a package kept (`src/wega` beside `src/zeus`, 178).
 - The changelog names what each package changes in content and function; the issues of the bugs it fixes are closed.
-- A program put aside goes into the list of 220 ("Put aside"); it is solved there before the end.
+- The programs put aside (list below) are solved: each byte-identical, or the owner has decided about it (owner 2026-12-24).
 
 ## Read first
 
@@ -31,6 +31,17 @@ byte-identical with ZEUS 3.21.
 ## Steps
 
 1. [ ] The cut into increments (by size and by what depends on what).
+
+## Put aside, to be solved before the end of this increment
+
+They differ by the state of the compiler, as far as known not by the source. At the end they are looked at together (also with acctcom and acctdusg, 230): programs of the same time can show the same compiler, which one
+alone does not prove. A new compiler, or a switch in another one than vz, only with the owner.
+
+| Program | What differs | Measured in |
+|---|---|---|
+| `usr/games/arithmetic` | 3 places in main and skrand; between ccv0 and ccv0p | `compare/arithmetic/findings.json` |
+| `usr/games/backgammon` | 3 functions (moverecord, prtmov, eval): constant offsets taken together, ccv0 does not | `compare/backgammon/findings.json` |
+| `usr/games/hangman` | 2 functions (startnew, pscore): a float kept in its register, ccv0p does not; the incomplete OLD_D22 of ccv0p | `compare/hangman/findings.json` |
 
 ## Decisions
 

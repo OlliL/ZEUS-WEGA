@@ -52,7 +52,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | active |
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | active |
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
-| 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | open (after 230; cut when begun) |
+| 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | rests until 230 is done (learn and the games are in) |
 | 250 | [ZEUS 3.21: the kernel, one source for both systems](250-zeus-kernel.md) | open |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 250; entries are added all the time) |
 | 260 | [ZEUS 3.21: the manual pages](260-zeus-man.md) | open |

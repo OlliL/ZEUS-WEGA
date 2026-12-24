@@ -16,7 +16,7 @@ beside it; the tag `v3.21` (both systems under one version number, 178).
   `.login`, `.logout`, `usr/src` (5 files ZEUS ships as sources).
 - ZEUS boots in MAME (the S8000, Lua scripts in `host/mame/`) and installs from the tapes.
 - The changelog for `v3.21` complete; the tag; the release on GitHub with the artifacts.
-- 220 is done, with the programs put aside there (owner 2026-12-24); no program is left in `host/OPEN_ZEUS` without a decision of the owner.
+- 230 and 240 are done, with the programs put aside there (owner 2026-12-24); no program is left in `host/OPEN_ZEUS` without a decision of the owner.
 
 ## Read first
 

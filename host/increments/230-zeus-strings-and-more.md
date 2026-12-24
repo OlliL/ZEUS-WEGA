@@ -14,7 +14,7 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 - Every file of stage 3 exact against ZEUS 3.21; the WEGA build of the same packages as before (or the difference of WEGA kept where
   WEGA changed the program itself: `src/wega` beside `src/zeus`, 178).
 - The changelog names what each package changes in function; a bug that ZEUS fixes closes its issue.
-- A program put aside goes into the list of 220 ("Put aside"); it is solved there before the end.
+- The programs put aside (list below) are solved: each byte-identical, or the owner has decided about it (owner 2026-12-24).
 
 ## Read first
 
@@ -30,6 +30,16 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 
 1. [ ] (single programs of `cmd` and `acct` done, see the log) Per package: what differs (code, data, the libc members, the compiler); the cause.
 2. [ ] The packages, each with its corpus.
+
+## Put aside, to be solved before the end of this increment
+
+They differ by the state of the compiler, as far as known not by the source. At the end they are looked at together (also with the three games put aside in 240): programs of the same time can show the same compiler, which one
+alone does not prove. A new compiler, or a switch in another one than vz, only with the owner.
+
+| Program | What differs | Measured in |
+|---|---|---|
+| `bin/acctcom` | 146 bytes, the data of regex.o: frames of v1, strings of vm | the log below |
+| `usr/lib/acct/acctdusg` | 4 bytes in inblks: ccvm with OLD_D72 | the log below |
 
 ## Decisions
 
