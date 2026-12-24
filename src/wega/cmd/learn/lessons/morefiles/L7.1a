@@ -1,0 +1,10 @@
+%s/../newpage
+#print
+Glauben Sie, dass Sie bei der Arbeit mit den Lektionen
+der Kurse FILES und MOREFILES etwas gelernt haben.
+Antworten Sie mit 'yes' oder 'no'.
+#copyin
+#user
+#uncopyin
+#match yes
+#log

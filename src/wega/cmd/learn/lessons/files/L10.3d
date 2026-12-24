@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Sie koennen auch im 'rm'-Kommando die Zeichen '*' und
+'?' verwenden. Dabei muessen Sie aber sehr vorsichtig
+sein, da z. B.  'rm *'  alle Files innerhalb
+eines Verzeichnisses loescht.
+
+In Ihrem Verzeichnis gibt es die Files 'teil1',
+'teil2', 'teil3' und 'teil4'.
+Loeschen Sie diese und geben Sie dann 'ready' ein.
+#create X1
+#
+ls >X2
+#create teil1
+#create teil2
+#create teil3
+#create teil4
+#user
+ls >X1
+#cmp X1 X2
+#log
+#next
+11.1a 10
+11.2a 5
+11.3a 2

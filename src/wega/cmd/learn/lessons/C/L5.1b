@@ -1,0 +1,27 @@
+#print
+
+
+
+
+Lektion 5.1b (- entsprechend Kap. 1.5)
+  In Kapitel 1.5 lernen Sie die Befehle
+  'getchar()' (=fuer Eingabe eines Zeichens)  und
+  'putchar()' (=fuer Ausgabe eines Zeichens)  kennen.
+Erstellen Sie ein Programm, das das erste Eingabezeichen oktal konvertiert
+auf das Terminal ausgibt.
+Probieren Sie es aus und geben Sie 'ready' ein.
+#create Ref
++
+#user
+a.out <Ref >test
+grep 53 test >/dev/null
+#succeed
+Zur Kontrolle biete ich Ihnen folgende Loesung an:
+
+main()
+{
+      printf("%o\n", getchar());
+}
+#log
+#next
+5.1c 10

@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Es existiert noch ein analoges Kommando zu "g":
+das "v" Kommando wendet das zweite Kommando auf
+Zeilen an, die von "v" gerade NICHT adressiert werden.
+ v/cd$/p
+zeigt Ihnen alle Zeilen an, die KEIN "cd" am Ende
+der Zeile haben.
+ v/abc/s/e/g/p
+ersetzt in allen Zeilen, die "abc" NICHT enthalten
+das erste vorkommende "e" durch ein "g".
+Die folgende Aufgabe ist auch mit dem Shell-Kommando
+"grep" moeglich. Fuehren Sie sie bitte mit dem
+Editor aus.
+Enthaelt das File "spiel" eine Zeile, die kein "i"
+enthaelt?
+Antworten Sie mit "answer ja" oder "answer nein".
+#create spiel
+In der Fussbaloberliga spielen einige Mannschaften.
+Es gibt Aufsteiger und Absteiger, darunter auch
+einige Mannschaften, die oefter die Spielklasse
+wechseln. Darunter auch den 1.FC Union und
+einige andere Mannschaften.
+Das sind Schlaege des Schicksals auch fuer die
+Anhaenger solcher Teams.
+Einige Fans glauben zwar, dass der oeftere Klassen-
+wechsel das Spielgeschen erst interessant macht. Es ist
+jedoch zweifelhaft, ob dies fuer eine kontinuierliche
+Entwicklung einer Mannschaft zutraeglich ist.
+#copyin
+#user
+#uncopyin
+#match ja
+#log
+#next
+73.1a 10

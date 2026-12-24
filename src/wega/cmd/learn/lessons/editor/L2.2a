@@ -1,0 +1,13 @@
+%s/../newpage
+#print
+Noch ein einfacher Schreibtest:
+Nach Erscheinen des Symbols "$" geben Sie das Wort : Fetttroepfchen :
+exakt ein (mit den Doppelpunkten).
+Anschliessend geben Sie bitte "ready" ein.
+#copyin
+#user
+#uncopyin
+#match : Fetttroepfchen :
+#log
+#next
+3.1a 10

@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Es ist immer moeglich einen Fehler durch Neueingabe der
+fehlerhaften Zeile ("c" Kommando) zu korrigieren.
+Es ist aber bedeutend einfacher und schneller, kleine Aenderungen
+direkt in der fehlerhaften Zeile auszufuehren.
+Das "s" (substitute) Kommando ermoeglicht Ihnen das.
+Zum Beispiel ersetzt
+   .s/abc/def/   oder    s/abc/def/
+(der Punkt als Adresse der aktuellen Zeile kann auch weggelassen werden)
+die ERSTE Zeichenfolge "abc" in der aktuellen Zeile durch "def".
+Eine Zeile
+   xxx abc xxx abc
+hat danach den Inhalt
+   xxx def xxx abc
+Im Verzeichnis existiert ein File mit dem Namen "auto".
+Aendern Sie "Trabbi" in "Lada" und schreiben Sie das
+File zurueck.
+Beenden Sie mit "ready".
+#create Ref
+Ich fahre gern mit dem Lada auf der Autobahn.
+#create auto
+Ich fahre gern mit dem Trabbi auf der Autobahn.
+#user
+#cmp Ref auto
+#log
+#next
+30.1b 10

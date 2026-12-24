@@ -1,0 +1,44 @@
+%s/../newpage
+#print
+Auch wenn Sie beim 'p'-Kommando zwei Adressen angeben, koennen
+Sie dabei den Punkt zur Adressierung der aktuellen Zeile
+verwenden. Zum Beispiel koennten Sie mit dem Kommando
+   1,.p
+die Zeilen von der ersten bis zur aktuellen Zeile ausgeben.
+Probieren Sie das jetzt aus. Anschliessend geben Sie wie ueblich
+   w
+   q
+   ready
+ein.
+#create Ref
+78
+Brokkoli
+Champignons
+Blumenkohl
+Erbsen
+Karotten
+Paprika
+Bohnen
+Gurken
+Rettich
+78
+#create file
+Brokkoli
+Champignons
+Blumenkohl
+Erbsen
+Karotten
+Paprika
+Bohnen
+Gurken
+Rettich
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+#cmp .ocopy Ref
+#log
+#next
+9.2d 5

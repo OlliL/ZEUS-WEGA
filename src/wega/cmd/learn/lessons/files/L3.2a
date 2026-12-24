@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Das Kommando 'cat' gibt den Inhalt von Files aus. Geben
+Sie z. B.
+    cat text
+ein, wird das File mit dem Namen 'text' ausgegeben.
+
+Ihr Verzeichnis enthaelt ein File mit dem Namen 'sam'
+und eines mit dem Namen 'steve'. Welches dieser beiden
+Files ist laenger? Finden Sie dieses File und geben Sie
+den Namen des laengeren Files in folgender Weise ein;
+'answer sam' oder 'answer steve'.
+#create sam
+Das ist das File sam.  Es enthaelt
+nur zwei Textzeilen.
+#create steve
+Das ist das File steve.  Es ist
+ein File, das nur
+fuenf
+Textzeilen
+enthaelt.
+#copyin
+#user
+#uncopyin
+#match steve
+#log
+#next
+3.2b 5

@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Dieses Verzeichnis enthaelt ein File, dessen Name mit 'z'
+beginnt. Fuehren Sie das aus, was darin beschrieben ist
+und geben sie dann 'ready' ein.
+#create X1
+#create X2
+#create zip
+Bennen sie das File "mary" in "joe" um.
+#create joe
+Das ist das File joe
+#
+rm -f mary
+ls >X1
+mv joe mary
+#user
+ls >X2
+#cmp X1 X2
+#log
+#next
+13.1c 5

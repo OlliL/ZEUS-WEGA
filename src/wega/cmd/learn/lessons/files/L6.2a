@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Da das Zeichen '?' nur fuer einen einzelnen Buchstaben
+steht, ist es fuer solche Fragen wie "Wieviele
+Filenamen beginnen mit 'g'?" nicht anwendbar.
+Dafuer existiert ein anderes Zeichen:
+   *   .
+Dieses Zeichen kann in Mustern fuer Filenamen benutzt
+werden und es steht fuer eine beliebige Anzahl unter-
+schiedlicher Zeichen.
+So entspricht
+   g*
+dem Muster fuer alle Filenamen, die mit 'g' beginnen und
+   *x
+dem Muster fuer alles, was auf 'x' endet.
+
+Versuchen Sie das Kommando  'ls *x'  .
+Wieviele Files existieren fuer dieses Muster?
+Vergleichen Sie Ihr Ergebnis mit dem eines einfachen
+'ls-Kommandos'. Geben Sie 'answer N' ein, wobei 'N' die
+Anzahl der gefundenen Filenamen ist, die auf 'x' enden.
+#create abcx
+#create abcxdef
+#create memox
+#create memoy
+#create memoz
+#create x
+#create x53x
+#copyin
+#user
+#uncopyin
+#match 4
+#log
+#next
+6.2b 8
+6.1a 1

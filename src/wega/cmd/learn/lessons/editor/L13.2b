@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Wieviele Zeilen hat das File "henry"? Wenn Sie das herausgefunden
+haben, beenden Sie die Editor-Arbeit und geben "answer N" ein,
+wobei N die Anzahl der Zeilen im File "henry" ist.
+#create henry
+eins
+drei
+fuenf
+sieben
+neun
+elf
+dreizehn
+#copyin
+#pipe
+#user
+#unpipe
+#uncopyin
+#match 7
+#log
+#next
+14.1a  10
+14.2a 5

@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Das 'cat'-Kommando gibt den Inhalt eines oder mehrerer
+Files aus. Der Name 'cat' ist eine Abkuerzung fuer
+'concatenate'. Um die Files 'hund' und 'katze' nacheinan-
+der auszugeben, gibt man
+   cat hund
+   cat katze
+ein.
+Wollen Sie beide Files mit einem Kommando ausgeben, so
+lautet dieses:
+   cat hund katze.
+Der Inhalt dieser Files wird fortlaufend nacheinander aus-
+gegeben.
+
+Wieviele Zeilen enthalten die Files, deren Namen mit 'b'
+beginnen. Finden Sie es heraus und geben Sie 'answer N'
+ein, wobei N die Gesamtzahl der Zeilen ist.
+#create ben
+Das File ben hat
+insgesamt drei
+kurze Zeilen.
+#create bernie
+Dieses File hat
+zwei Zeilen.
+#create bruce
+Hier gibt es nur eine Zeile
+#copyin
+#user
+#uncopyin
+#match 6
+#log
+#next
+4.1a  10
+4.2a    5
+4.3a    2

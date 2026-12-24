@@ -1,0 +1,29 @@
+#print
+
+
+
+
+Lektion 33.1a
+Schreiben Sie ein Programm, das die Zahl der Argumente zaehlt, die mit
+dem Buchstaben "b" beginnen. Drucken Sie das Ergebnis in Dezimal.
+Uebersetzen, testen --> ready.
+#user
+a.out abc bcd efg rpq b bbvd >xxx
+grep 3 xxx >/dev/null
+#succeed
+Moeglich waere z.B.:
+
+main(argc, argv)
+char *argv[];
+{
+  int i, k;
+  for(i=k=0; i<argc; i++)
+    if(argv[i][0] == 'b')
+       k++;
+  printf("%d\n", k);
+}
+#fail
+Das naechste Mal klappt es aber!
+#log
+#next
+35.1a 10

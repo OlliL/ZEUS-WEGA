@@ -1,0 +1,17 @@
+%s/../newpage
+#print
+Gilt das Muster
+   'a*d'
+fuer den Filenamen 'abcd'?
+Wenn Sie sich nicht sicher sind, koennen Sie es im
+aktuellen Verzeichnis mit dem Kommando 'ls' und
+'ls a*d' ausprobieren.
+Geben Sie als Antwort 'yes' oder 'no' ein.
+#create abcd
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+6.1c

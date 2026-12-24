@@ -1,0 +1,33 @@
+%s/../newpage
+#print
+Jetzt enthaelt Ihr Verzeichnis ein File 'sport', in dem in der
+vorletzten Zeile 'ck' statt 'k' steht. Korrigieren Sie das
+und schreiben Sie dann das File zurueck. Anschliessend geben
+Sie 'ready' ein.
+#create Ref
+Kegeln
+Schach
+Aerobic
+Tanzen
+Schwimmen
+Tennis
+Fussball
+Eislauf
+Leichtathletik
+Rudern
+#create sport
+Kegeln
+Schach
+Aerobic
+Tanzen
+Schwimmen
+Tennis
+Fussball
+Eislauf
+Leichtathletick
+Rudern
+#user
+#cmp sport Ref
+#log
+#next
+30.2g 5

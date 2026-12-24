@@ -1,0 +1,35 @@
+%s/../newpage
+#print
+Um ueberfluessige Zeilen zu beseitigen, benoetigen Sie nun
+ein Kommando zum Loeschen von Zeilen. Das 'd'-Kommando (delete)
+loescht die adressierten Zeilen. Da alle geloeschten Zeilen
+unwiderruflich verloren sind, muss man mit diesem Kommando sehr
+sorgfaeltig arbeiten. Im Zweifelsfall ist ein ganz sicheres Mittel,
+nur eine Zeile auf einmal zu loeschen. Zum Beispiel loescht
+5d
+die fuenfte Zeile des aktuellen Files. Probieren Sie die folgenden
+Kommandos aus. Beachten Sie dabei, dass ich 'cat' zur Kontrolle
+benutzt habe.
+
+cat artists ed artists 5d w q cat artists ready
+#create Ref
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Jane Fonda
+Kirk Douglas
+#create artists
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Pittiplatsch
+Jane Fonda
+Kirk Douglas
+#user
+#cmp artists Ref
+#log
+#next
+19.3b 3
+19.2c 8

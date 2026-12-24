@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Nehmen wir an, Ihr Muster soll alle Buchstaben und Satzzeichen
+erkennen. Sie koennten es mit
+   [^ ]
+versuchen, was bedeutet "alle Zeichen ausser Leerzeichen".
+Probieren Sie die folgenden Kommandos aus:
+
+ed cut   1p   1s/p[^ ]/xxx/p   w   q   ready
+#create Ref
+stop this comxxxter
+#create cut
+stop this computer
+#user
+#cmp cut Ref
+#log
+#next
+34.2f 5

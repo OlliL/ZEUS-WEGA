@@ -1,0 +1,40 @@
+%s/../newpage
+#print
+Wenn das "g" Kommando eine Zeile ausgewaehlt hat,
+so wird die aktuelle Zeile (der ".") auf diese
+Zeile gestellt, so dass Sie sich in Adressen des
+zweiten Kommandos auf die aktuelle Zeile beziehen
+koennen.
+Z.B. ersetzt
+  /ab/g.-2s/cd/ef/
+jeweils zwei Zeilen vor einer Zeile, die "ab" enthaelt,
+"cd" durch "ef".
+  /ab/g$t.+1
+fuegt die letzte Zeile als jeweils zweite Zeile hinter
+jeder Zeile, die "ab" enthaelt, ein.
+Im aktuellen Verzeichnis gibt es ein File "defi", in diesem File
+ist jede Zeile, die einen ":" enthaelt mit den beiden
+Folgezeilen zu verknuepfen. Dabei ist immer ein Leerzeichen
+zwischen die Zeilenstuecke einzufuegen.
+Versuchen Sie es bitte mit dem "g"-Kommando (Ich war
+so fair das File klein genug zu machen. Sie koennen
+dann immer noch kontrollieren.)
+#create defi
+EC1040:
+Rechner der Reihe
+ESER 1
+EC1057:
+Rechner der Reihe
+ESER 2
+A6402:
+Kommerzieller Basisrechner auf Basis
+K1630
+#create Ref
+EC1040: Rechner der Reihe ESER 1
+EC1057: Rechner der Reihe ESER 2
+A6402: Kommerzieller Basisrechner auf Basis K1630
+#user
+#cmp defi Ref
+#log
+#next
+72.1a 10

@@ -1,0 +1,56 @@
+#print
+
+
+
+
+Lektion 17.1c
+Drucken Sie 20 Stueck von den Fibonacci - Zahlen, beginnend mit der 2.
+(Die Zahlenfolge ist 2,3,5,8,13...wobei jede Ziffer die Summe aus den beiden
+vorhergehenden Ziffern ist. Sie beginnt eigentlich mit 1,1,2...).
+ Drucken Sie jede Zahl auf eine extra Zeile als eine 5-stellige Zahl
+(erinnern Sie sich an %3d in printf?  %5d gibt es auch).
+Uebersetzen und testen und tippen Sie wie gewoehnlich 'ready'.
+#once #create Ref
+    2
+    3
+    5
+    8
+   13
+   21
+   34
+   55
+   89
+  144
+  233
+  377
+  610
+  987
+ 1597
+ 2584
+ 4181
+ 6765
+10946
+17711
+#user
+a.out >xxx
+#cmp xxx Ref
+#succeed
+/*      ein Weg als Beispiel :     */
+main()
+{
+     int f1, f2, t, zaehler;
+
+     f1 = 1;
+     f2 = 1;
+     for (zaehler = 0; zaehler < 20; zaehler++) {
+         t = f1+f2;
+         f1 = f2;
+         f2 = t;
+         printf("%5d\n", t);
+     }
+}
+#fail
+Nur Mut , nicht gleich aufgeben!
+#log
+#next
+18.1a 10

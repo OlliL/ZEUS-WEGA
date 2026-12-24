@@ -1,0 +1,21 @@
+#print
+
+
+
+
+Lektion 0.1a
+Dieses Programm arbeitet in Anlehnung an das Material des 'The C Programming
+Language' von Brian Kermingham und Dennis Ritchie (Prentice-Hall,1978).
+Es wird sich im Verlaufe dieses Kurses als guenstig erweisen, wenn sie diese
+Materialien zur Hand haben.
+Wenn Sie sie haben, geben Sie bitte 'yes' ein, andernfalls 'no'!
+#copyin
+#user
+#uncopyin
+#match yes
+Wunderbar.
+#match no
+Es wuerde Ihnen die Arbeit erleichtern, aber sie werden es auch so schaffen.
+#log
+#next
+1.1a 10

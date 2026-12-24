@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Finden Sie das Kommando, das entweder das Wort "that" oder das
+Wort "than" in "this" umwandelt und die veraenderte Zeile ausgibt.
+(Solch ein KOMMANDO hat die Form
+   s/.../.../p
+wobei Sie ... durch die entsprechenden Zeichen ersetzen muessen.)
+Geben Sie "answer KOMMANDO" auf einer Zeile ein, wobei KOMMANDO
+das entsprechende Kommando ist.
+Im Zweifelsfall koennen Sie mit dem Editor probieren - geben Sie eine
+Zeile ein, die "that" und "than" enthaelt und probieren Sie Ihr
+Kommando aus - bis Sie das richtige gefunden haben.
+#copyin
+#user
+#uncopyin
+#match s/tha[nt]/this/p
+#match s/a[nt]/is/p
+#match s/tha[tn]/this/p
+#match s/a[tn]/is/p
+#match s/tha[nt]/this/gp
+#match s/a[nt]/is/gp
+#match s/tha[tn]/this/gp
+#match s/a[tn]/is/gp
+#log
+#next
+34.1a 10
+34.2a 5

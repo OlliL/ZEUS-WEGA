@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Man kann uebrigens 'grep' auch dazu benutzen, alle
+Zeilen eines Files,   a u s s e r   denen, die das
+angegebenen Muster enthalten, auszugeben:
+   grep -v 'pat' files
+gibt alle Zeilen von 'files' aus, die das Muster 'pat'
+nicht enthalten.
+
+Wieviele Zeilen von 'word*' enthalten das Muster
+'therm' nicht? Geben Sie 'answer N' ein, wobei 'N'
+die Anzahl der Zeilen ist.
+#create word1
+thermal
+thermisch
+thermochemie
+thermodynamik
+thermoelektrisch
+thermoelement
+#create word2
+thermopylen
+thermosflasche
+thermosphaere
+thermostat
+thermotherapie
+thesaurus
+these
+thesis
+#copyin
+#user
+#uncopyin
+#match 3
+#log
+#next
+7.1a 10
+6.2e 5

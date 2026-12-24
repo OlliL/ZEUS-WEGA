@@ -1,0 +1,15 @@
+%s/../newpage
+#print
+Stellen Sie sich vor, Sie wollen alle Zeilen von der aktuellen
+bis zum Ende des Files ausgeben. Wie wuerde das Kommando dazu
+aussehen?
+Geben Sie wiederum "answer COMMAND" ein, wobei Sie anstelle von
+COMMAND das entsprechend "p"-Kommando angeben.
+#copyin
+#user
+#uncopyin
+#match .,$p
+#log
+#next
+10.3e 5
+10.1b 10

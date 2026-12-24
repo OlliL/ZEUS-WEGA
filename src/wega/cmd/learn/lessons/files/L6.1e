@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Im aktuellen Verzeichnis existiert genau ein Filename,
+worauf sowohl das Muster 'ab*' als auch 'a?d' passt.
+Welcher ist es? Geben Sie 'answer name' ein, wobei
+'name' der gefundene Filename ist.
+#create abc
+#create abd
+#create add
+#copyin
+#user
+#uncopyin
+#match abd
+#log
+#next
+7.1a 10
+7.2a 5
+7.3a 2

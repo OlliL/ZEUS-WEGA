@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Bei den meisten Kommandos kann das Zeichen '>' benutzt
+werden, um die Ausgabe des Kommandos in ein File
+umzulenken. Das Kommando
+   cat henry >james
+erzeugt z. B. eine Kopie von 'henry' im File 'james'.
+Das ist im wesentlichen identisch mit
+   cp henry james
+'cat' ist jedoch noch etwas flexibler als 'cp'.
+Immerhin koennen Sie verschiedene Files in ein
+Ausgabefile ketten. Erinnern Sie sich, dass das
+Kommando
+   cat tom dick harry
+alle drei Files nacheinander auf den Bildschirm
+ausgibt?
+
+In Ihrem Verzeichnis existiert ein File mit dem Namen
+'john'. Erzeugen Sie ein File 'mary', das zwei Kopien
+des Files 'john' enthaelt. Anschliessend geben Sie
+'ready' ein.
+#create john
+Da steh' ich nun, ich armer Tor,
+und bin so klug als wie zuvor.
+#create X1
+Da steh' ich nun, ich armer Tor,
+und bin so klug als wie zuvor.
+Da steh' ich nun, ich armer Tor,
+und bin so klug als wie zuvor.
+#user
+#cmp X1 mary
+#log
+#next
+3.1c 10

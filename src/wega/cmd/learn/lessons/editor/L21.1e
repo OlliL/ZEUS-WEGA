@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Dieses Verzeichnis enthaelt ein File "schlich", das
+eine Zeile doppelt enthaelt. Streichen Sie eine der doppelten
+Zeilen, schreiben Sie das File zurueck und geben Sie "ready" ein.
+Ich war so fair, das File nicht zu lang zu machen.
+#create Ref
+Schlich, der auch herbeigekommen,
+Hat dies alles wahr genommen.
+Fremdes Glueck ist ihm zu schwer.
+"Recht erfreulich!" murmelt er.
+"Aber leider nicht fuer mich!"
+#create schlich
+Schlich, der auch herbeigekommen,
+Hat dies alles wahr genommen.
+Fremdes Glueck ist ihm zu schwer.
+Fremdes Glueck ist ihm zu schwer.
+"Recht erfreulich!" murmelt er.
+"Aber leider nicht fuer mich!"
+#user
+#cmp schlich Ref
+#log
+#next
+30.1a 10
+30.2a 5

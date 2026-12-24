@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Sie koennen sich im Muster auch auf "alle Zeichen ausser den
+angegeben" beziehen, indem Sie einen Ausdruck der Form
+   [^ab]
+verwenden, was bedeutet, an dieser Stelle kann "ein beliebiges
+Zeichen, ausser den Buchstaben 'a' oder 'b'" stehen. Das ist analog
+der Muster bei der Filenamengenerierung.
+Findet man mit dem Muster
+   D[^abc]
+das Wort 'Da'? Antworten Sie mit "answer ja" oder "answer nein".
+#copyin
+#user
+#uncopyin
+#match nein
+#log
+#next
+34.2b 5

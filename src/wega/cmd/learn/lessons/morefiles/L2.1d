@@ -1,0 +1,16 @@
+%s/../newpage
+#print
+Angenommen, Sie haben das Kommando
+   ls >list
+eingegeben.
+Erscheint dann im Ausgabefile 'list' auch der Filename
+'list' mit?
+Probieren Sie es aus und geben Sie dann 'yes' oder 'no'
+ein.
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+2.1e 10

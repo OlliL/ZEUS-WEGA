@@ -1,0 +1,22 @@
+#print
+
+
+
+
+Lektion 1.1e (- zu Kap. 1.1)
+Was wird gedruckt, wenn Sie folgenden Befehl geben:
+
+         printf("\"#@\"");
+
+Schreiben Sie 'answer XXX', wobei XXX die Zeichenfolge darstellt, die nach
+Ihrer Meinung gedruckt wird.
+#copyin
+#user
+#uncopyin
+#match "#@"
+#fail
+Ich gebe Ihnen einen Tip: es ist nur ein Sonderzeichen vorhanden, das sich
+nicht ohne weiteres in jeder printf-Anweisung ausdrucken laesst.
+#log
+#next
+1.1f 10

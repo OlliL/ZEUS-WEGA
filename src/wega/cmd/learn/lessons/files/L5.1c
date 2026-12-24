@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Das Zeichen '?' kann an beliebiger Stelle in einem File-
+namen erscheinen. Sie koennen z.B.
+   a?bc
+eingeben und erhalten dann die entsprechende Liste mit
+den Namen
+   axbc, aybc, a3bc
+usw.
+Aber die Anzahl der Buchstaben muss immer uebereinstimmen.
+
+Wieviele der folgenden Filenamen passen auf das Muster
+'x?xx':
+   x1xx, y1xx, x1xxa, xxx
+Geben Sie 'answer N' ein, wobei N die Anzahl der auf das
+Muster passenden Namen ist.
+Bevor Sie die Antwort eingeben, koennen Sie diese in Ihrem
+aktuellem Verzeichnis kontrollieren.
+#create x1xx
+#create x1xxa
+#create y1xx
+#create xxx
+#copyin
+#user
+#uncopyin
+#match 1
+#log
+#next
+5.1d 0
+5.1e 5

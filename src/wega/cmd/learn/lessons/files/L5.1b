@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Wird bei einem ls-Kommando der Name
+   xyz
+durch das Muster
+   x?
+ausgewaehlt?
+Geben Sie 'yes' oder 'no' ein.
+
+Wenn Sie Schwierigkeiten haben, diese Frage zu beantworten,
+koennen Sie die Loesung durch einen Versuch finden:
+Geben Sie z.B. ein einfaches 'ls' ein; versuchen Sie dann
+'ls x?' und vergleichen Sie die Ergebnisse.
+#create xyz
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+5.1c 0

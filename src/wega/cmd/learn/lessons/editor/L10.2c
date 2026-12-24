@@ -1,0 +1,16 @@
+%s/../newpage
+#print
+Sie koennen natuerlich auch noch andere Adressierungsmoeglichkeiten
+mit dem Zeichen "$" verbinden. Zum Beispiel koennten Sie auch
+den "." bzw. Kombinationen mit "." als Adressen verwenden.
+Wie wuerde das "p"-Kommando aussehen, das die Zeilen von der
+aktuellen Zeile bis zur letzten Zeile dieses Files ausgibt?
+Geben Sie "answer COMMAND" ein, wobei "COMMAND" dieses Kommando ist.
+#copyin
+#user
+#uncopyin
+#match .,$p
+#log
+#next
+10.1b 3
+10.3a 0

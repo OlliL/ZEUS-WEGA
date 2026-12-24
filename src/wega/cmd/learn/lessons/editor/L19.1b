@@ -1,0 +1,44 @@
+%s/../newpage
+#print
+Genau wie Sie sich durch Angabe eines Adressbereichs mit dem
+'p'-Kommando mehrere Zeilen auf einmal anzeigen lassen konnten,
+koennen Sie auch durch Angabe von zwei Adressen mehrere Zeilen
+auf einmal loeschen. Zum Beispiel loescht
+   2,5d
+die Zeilen 2, 3, 4 und 5 des aktuellen Files. Das Kommando
+   1,.-1d
+loescht alle Zeilen von der ersten bis zur aktuellen Zeile
+(die aktuelle Zeile selbst wird nicht mit geloescht).
+Und
+   1,$d
+loescht JEDE Zeile!
+
+In Ihrem Verzeichnis gibt es ein File 'sport'. Loeschen Sie die
+ersten vier Zeilen dieses Files, schreiben Sie es zurueck und geben
+Sie zum Schluss 'ready' ein.
+#create Ref
+Schwimmen
+Tennis
+Fussball
+Eislauf
+Leichtathletik
+Rudern
+#create sport
+Kegeln
+Schach
+Aerobic
+Tanzen
+Schwimmen
+Tennis
+Fussball
+Eislauf
+Leichtathletik
+Rudern
+#pipe
+#user
+#unpipe
+#cmp sport Ref
+#log
+#next
+20.1a 10
+20.2a 5

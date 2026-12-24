@@ -1,0 +1,19 @@
+%s/../newpage
+#print
+Betrachten Sie jetzt die Zeile
+   Hier ist es aber schoen!
+und das Kommando
+   s/i../war/
+Welches Wort wird veraendert? Geben Sie wieder "answer  WORT" ein;
+denken Sie aber daran, dass ein "." fuer ein beliebiges Zeichen
+steht und das erste passende Muster ersetzt wird.
+#copyin
+#user
+#uncopyin
+#match hier
+Ich glaube, im Satz stand hier mit "H".
+#match Hier
+#log
+#next
+33.1a  10
+33.2a 5

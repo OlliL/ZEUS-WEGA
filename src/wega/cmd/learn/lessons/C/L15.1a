@@ -1,0 +1,32 @@
+#print
+
+
+
+
+Lektion 15.1a
+Es soll ein Programm entstehen, welches jeweils eine Zeile liest und
+diese Zeile wieder ausgibt, wenn sie eine ungerade Zeichenanzahl (ein-
+sschliesslich des newline) enthaelt.
+Sie koennen die Funktion getline benutzen.
+#create Ref1
+Diese Zeile enthaelt eine gerade Buchstabenanzahl.
+#create Ref2
+Diese Zeile enthaelt eine gerade Buchstabenanzahl.
+#
+cp %s/getline.o .
+#user
+a.out <Ref1 >x1
+#cmp x1 Ref2
+#succeed
+ #include <stdio.h>
+main()
+{
+      char line[500];
+      int n;
+      while ((n = getline(line,500)) > 0)
+             if (n % 2 == 1)
+                 printf("%s", line);
+}
+#log
+#next
+15.1b 10

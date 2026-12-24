@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]selsub.c\t1.1  09/13/83 15:41:49 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 #include "lrnref"
 
 selsub(argc,argv)
@@ -17,7 +18,7 @@ char *argv[];
 	}
 	chknam(direct);
 	if (chdir(direct) != 0) {
-		fprintf(stderr, "Can't cd to %s\n", direct);
+		fprintf(stderr, M_NODIR, direct);
 		exit(1);
 	}
 	sname = argc > 1 ? argv[1] : 0;
@@ -28,17 +29,17 @@ char *argv[];
 	if (argc > 3 )
 		speed = atoi(argv[3]);
 	if (!sname) {
-		printf("--The available courses are:\n");
+		printf(M_COURSES);
 		list("Linfo");
-		printf("--If you want more information about the courses,\n");
-		printf("--press the (RETURN) key. Otherwise type the name\n");
-		printf("--of the course you want, followed by (RETURN).\n");
+		printf(M_INFO1);
+		printf(M_INFO2);
+		printf(M_INFO3);
 		fflush(stdout);
 		gets(sname=subname);
 		if (sname[0] == '\0') {
 			list("Xinfo");
 			do {
-				printf("\n--Which subject?  ");
+				printf(M_WHICH);
 				fflush(stdout);
 				gets(sname=subname);
 			} while (sname[0] == '\0');
@@ -46,10 +47,10 @@ char *argv[];
 	}
 	chknam(sname);
 	if (!level) {
-		printf("--To start at the beginning, simply press the\n");
-		printf("--(RETURN) key. To continue a course, type the\n");
-		printf("--appropriate lesson number, or the last lesson\n");
-		printf("--number you saw, followed by (RETURN).\n");
+		printf(M_START1);
+		printf(M_START2);
+		printf(M_START3);
+		printf(M_START4);
 		fflush(stdout);
 		gets(ans2);
 		if (ans2[0]==0)
@@ -62,21 +63,21 @@ char *argv[];
 
 	/* make new directory for user to play in */
 	if (chdir("play") != 0) {
-		fprintf(stderr, "Can't cd to playpen\n");
+		fprintf(stderr, M_NOPLAY);
 		exit(1);
 	}
 	sprintf(dir=dirname, "pl%da", getpid());
 	sprintf(ans1, "mkdir %s", dir);
 	system(ans1);
 	if (chdir(dir) < 0) {
-		fprintf(stderr, "Couldn't create working directory\n");
+		fprintf(stderr, M_NOWORK);
 		exit(1);
 	}
 	/* after this point, we have a working directory. */
 	/* have to call wrapup to clean up */
 	if (access(sprintf(ans1, "%s/%s/Init", direct, sname), 04)==0)
 		if (system(sprintf(ans1, "%s/%s/Init %s", direct,sname, level)) != 0) {
-			printf("Leaving learn.\n");
+			printf(M_LEAVE1);
 			wrapup(1);
 		}
 	if (level[0] == '-')	/* no lesson names start with - */
@@ -88,7 +89,7 @@ chknam(name)
 char *name;
 {
 	if (access(name, 05) < 0) {
-		printf("--Sorry, there is no course named %s. Bye.\n", name);
+		printf(M_NOCOURSE, name);
 		exit(1);
 	}
 }

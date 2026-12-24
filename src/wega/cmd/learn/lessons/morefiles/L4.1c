@@ -1,0 +1,52 @@
+%s/../newpage
+#print
+In Ihrem Verzeichnis existieren zwei Files mit den Namen
+'story1' und 'story2'. Speichern Sie die Ausgaben von
+   grep 'die' story[12]
+und
+   cat story[12] >temp
+   grep 'die' <temp
+in den beiden Files 'die1' und 'die2'.
+Dann stellen Sie mit 'diff' fest, ob es zwischen beiden
+Ergebnissen Unterschiede gibt und speichern diese im File
+'differenz' ab. Geben sie 'ready' ein, wenn Sie das alles
+geschafft haben
+#create story1
+In einer Kleinstadt kommt waehrend einer Unterrichtsstunde
+der Schulrat zur Ueberpruefung der Deutschkenntnisse in
+eine Klasse und fragt den Schueler Reiner, was er ueber
+Kleists 'Zerbrochenen Krug' wisse. Verlegen stottert der
+Zwoelfjaehrige: 'Herr Schulrat, ich - ich hab' ihn nicht
+kaputtgemacht.' Konsterniert ueber die Unkenntnis wendet
+der Schulrat sich an den dabeistehenden Lehrer. Dieser
+jedoch bestaetigt mit voller Ueberzeugung, dass er den
+Reiner und dessen Familie gut kenne und man daher Reiner
+wohl glauben koenne. Kopfschuettelnd eilt der Schulrat zum
+Direktor, um ihm den Fall vorzutragen. Der Direktor, ein
+alter Herr, gibt dem Schulrat fuenf Mark und den guten Rat,
+dafuer einen neuen Krug zu kaufen und die Sache auf sich
+beruhen zu lassen. Total verwirrt nimmt der Schulrat die
+fuenf Mark und geht nach Hause. Zufaellig trifft er
+unterwegs den Kulturbeauftragten der Stadt. Diesem berich-
+tet er empoert ueber den erschuetternden Fall und erhaelt
+die niederschmetternde Antwort: 'Wenn der Direktor Ihnen
+das Geld gab, wird er es wohl gewesen sein, der den Krug
+zerbrochen hat.'
+#create story2
+Seinem leiblichen Umfang entsprechend benoetigte Leo
+Slezack auch im Zugabteil einen entsprechenden Lebens-
+raum. Als er nach Absolvierung seines Gastspiels in Wien
+zu Filmaufnahmen nach Babelsberg reisen musste, liess er
+sich vom Theaterdiener gleich zwei Plaetze im Berliner
+D-Zug reservieren. Freudestrahlen brachte ihm der Diener
+die beiden Karten: 'A Glueck haben's, Herr von Slezack,
+zwei Fensterplaetz' hab' ich fuer Sie erwischt.'
+#user
+cat story[12] >X1
+grep die <X1 >X2
+grep die story[12] >X1
+diff X1 X2 >X3
+#cmp X3 differenz
+#log
+#next
+4.1d 10

@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Wenn Sie eine Arbeit beendet haben, moechten Sie sicher
+wissen, wie Sie ein vorhandenes File wieder loeschen
+koennen.
+Das Kommando dafuer heisst  'rm' (remove).   Mit
+   rm dummy
+wird z.B. das File 'dummy' geloescht,
+   rm file1 file2 file3 ...
+loescht alle angegebenen Files auf einmal.
+Haben Sie ein File einmal geloescht, ist es wirklich
+verschwunden und es gibt keine Moeglichkeit mehr, das
+Kommando rueckgaengig zu machen. Deshalb sollten Sie die-
+ses Kommando mit Vorsicht benutzen.
+
+In diesem Verzeichnis gibt es ein File, das nach einem
+Fussballspieler benannt ist. Loeschen Sie das File und
+geben Sie dann 'ready' ein.
+#create Oertel
+#create Ducke
+#user
+test ! -r Ducke  && test -r Oertel
+#log
+#next
+11.1a 10
+11.2a 5
+11.3a 2

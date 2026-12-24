@@ -1,0 +1,32 @@
+%s/../newpage
+#print
+Bisher wurde die Suche nach der naechsten Zeile, die das
+in der Adresse angegebene Muster enthaelt,
+immer "vorwaerts" (in Richtung Fileende) durchgefuehrt.
+Dies wurde durch die // indiziert.
+Sie koennen aber auch "rueckwaerts" (in Richtung Fileanfang)
+suchen, wenn Sie z. B. wissen, dass die gesuchte Zeile
+kurz vor der aktuellen Zeile sein muss.
+Das wird dem Editor durch Begrenzung des Musters
+mit ?? mitgeteilt.
+  ?abc?p
+zeigt Ihnen die naechste Zeile VOR der aktuellen Zeile,
+die "abc" enthaelt, an.
+Geben Sie ein Kommando an, welches die naechste vorhergehende
+Zeile, die auf "a." endet anzeigt. ("answer KOMMANDO")
+#copyin
+#user
+#uncopyin
+#match ?a\.$?p
+#match ?a\.$?
+#bad ?a.$?
+Den "." werden Sie wohl fluechten muessen, denn sonst finden Sie
+die vorhergehende Zeile, die auf "a", gefolgt von einem beliebigen
+Zeichen, endet.
+#bad ?a.$?p
+Den "." werden Sie wohl fluechten muessen, denn sonst finden Sie
+die vorhergehende Zeile, die auf "a", gefolgt von einem beliebigen
+Zeichen, endet.
+#log
+#next
+60.1a 10

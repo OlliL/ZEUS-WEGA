@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Wieviele Bytes belegt das File, dessen Name mit 'r'
+beginnt? Geben Sie 'answer N' ein, wobei 'N' die von Ihnen
+ermittelte Byteanzahl ist.
+#create ref
+hello world
+#create Ref
+hello
+#copyin
+#user
+#uncopyin
+#match 12
+#bad 6
+"R" ist nicht das gleiche wie "r".  Probieren Sie es nochmal.
+#log
+#next
+0.1d 10

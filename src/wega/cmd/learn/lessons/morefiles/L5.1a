@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Wenn Sie an einige der bisher durchgefuehrten Uebungen in
+diesem Kurs zurueckdenken, dann koennen Sie feststellen,
+dass dabei die in ein File abgespeicherte Ausgabe des
+einen Kommandos (z. B. von 'cat', 'grep' oder 'ls') dem
+naechsten Kommando (z. B. 'pr', 'wc' oder 'grep') als
+Eingabe diente.
+Z. B. koennten Sie das 'ls'- und das 'wc'-Kommando dazu
+benutzen, um die Files in einem Verzeichnis zu zaehlen.
+
+Erledigen Sie das jetzt mit Ihrem aktuellen Verzeichnis
+und geben Sie dann 'answer N' ein, wobei 'N' die Anzahl
+der Files ist.
+(Verwenden Sie als Zwischenspeicher das File 'X1'.)
+#create X2
+#create X1
+#create this
+#create stuff
+#create foo
+#copyin
+#user
+#uncopyin
+ls | %s/../lcount >X1
+tail -1 .copy >X2
+#cmp X1 X2
+#log
+#next
+5.1b 10

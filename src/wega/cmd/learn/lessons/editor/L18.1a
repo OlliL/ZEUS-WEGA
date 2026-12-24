@@ -1,0 +1,41 @@
+%s/../newpage
+#print
+Manchmal ist es notwendig, eine Zeile vor einer bekannten
+Zeile einzufuegen. Fuer diesen Zweck existiert das Editor-Kommando
+"i" (insert), das die neuen Zeilen vor der adressierten Zeile
+einfuegt. Ansonsten hat 'i' die gleiche Wirkung wie 'a', so dass
+  3i
+das gleiche ist wie
+  2a
+Erinnern Sie sich an die Adresse der letzten Zeile?
+Fuegen Sie vor der letzten Zeile des Files "airlines"
+die Zeile
+
+Interflug
+
+ein, schreiben Sie das File zurueck und beenden Sie mit
+"ready".
+#create Ref
+American
+Scandinavien
+Continental
+Eastern
+LOT
+CSA
+PAN AM
+Interflug
+Aeroflot
+#create airlines
+American
+Scandinavien
+Continental
+Eastern
+LOT
+CSA
+PAN AM
+Aeroflot
+#user
+#cmp airlines Ref
+#log
+#next
+19.1a 10

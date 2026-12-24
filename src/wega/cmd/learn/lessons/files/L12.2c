@@ -1,0 +1,26 @@
+%s/../newpage
+#print
+Es existieren in Ihrem Verzeichnis die beiden Files 'old'
+und 'new'.
+Welches Wort ist nur in einem der beiden Files enthalten?
+Finden Sie es heraus und antworten Sie mit 'answer WORT',
+wobei 'WORT' das gefundene Wort ist.
+#create new
+''Da steh' ich nun,
+  ich armer Tor,
+  und bin so klug
+  als wie zuvor.''
+      Goethe, Faust I
+#create old
+''Da steh' ich nun,
+  ich armer Tor,
+  und bin so klug
+  wie zuvor.''
+      Goethe, Faust I
+#copyin
+#user
+#uncopyin
+#match als
+#log
+#next
+13.1a

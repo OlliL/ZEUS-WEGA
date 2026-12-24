@@ -1,0 +1,24 @@
+%s/../newpage
+#print
+In Ihrem Verzeichnis existiert ein nach einem erfolglosen
+Koenig benanntes File. Lesen Sie es und fuehren Sie die
+darin enthaltene Aufgabe aus.
+#create elizabeth1
+1. Sie war kein Koenig.
+2. Sie war meistens erfolgreich.
+#create george3
+Ist im File 'king' die Ziffer fuenf enthalten?
+Finden Sie das mit 'grep' heraus und geben Sie dann
+'answer yes' ein, wenn das der Fall ist.
+#create king
+Ist im File 'king' die Ziffer fuenf enthalten?
+Vielleicht sogar in der Zeile 5?
+Finden Sie das mit 'grep' heraus und geben Sie dann
+'answer yes' ein, wenn das der Fall ist.
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+1.1d 10

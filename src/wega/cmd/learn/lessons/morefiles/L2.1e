@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Was geschieht mit dem File 'geheim', wenn Ihnen ein
+Fehler unterlaeuft und Sie
+   xxxxx  >geheim
+eingeben, wobei 'xxxxx' kein existierendes WEGA-Kommando
+aber 'geheim' ein bereits existierendes File ist?
+
+Ueberpruefen Sie Ihre Schlussfolgerungen an den Files
+Ihres Verzeichnisses. Geben Sie 'answer harmless' ein,
+wenn mit den Files nichts geschieht, andernfalls 'answer
+disaster'.
+#create geheim
+for eyes only.
+#create geheim1
+ich bin sehr wichtig.
+#create geheim2
+ich auch.
+#copyin
+#user
+#uncopyin
+#match disaster
+#log
+#next
+2.1f 10

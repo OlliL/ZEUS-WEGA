@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Der Editor versteht Zeichenklassen (analog der Filenamengenerierung).
+Sie werden in [ ] angegeben.
+(Uebrigens werden Muster im Editor auch "regulaere Ausdruecke" genannt.)
+So bedeutet
+   [abc]
+dass an dieser Stelle entweder das Zeichen 'a' ODER 'b' ODER 'c'
+stehen kann. Welches Wort der Zeile
+   Der Tapir ist ein seltsames Tier.
+wird durch das Kommando
+   s/T[ei]/Ba/
+veraendert? Antworten Sie mit "answer WORT, wobei WORT das Wort
+ist, was veraendert wird.
+Sollten Sie Probleme haben, testen Sie mit dem Editor.
+#copyin
+#user
+#uncopyin
+#match Tier
+#log
+#next
+33.1b 10

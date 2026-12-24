@@ -1,0 +1,39 @@
+#print
+
+
+
+
+
+Lektion 1.1d (- zu Kap. 1.1)
+Schreiben Sie ein Programm, welches die folgenden Zeilen genauso schreibt,
+wie sie hier zu sehen sind:
+
+ein tab ist \t
+ein backspace ist  \b
+ein quote ist \"
+ein backslash ist \\
+
+Lassen Sie es uebersetzen und testen, dann geben Sie 'ready' ein!
+#create Ref
+ein tab ist \t
+ein backspace ist \b
+ein quote ist \"
+ein backslash ist \\
+#user
+a.out >x
+#cmp x Ref
+#succeed
+Eine Variante:
+main()
+{
+        printf("ein tab ist \\t\n");
+        printf("ein backspace ist \\b\n");
+        printf("ein quote ist \\\"\n");
+        printf("ein backslash ist \\\\\n");
+}
+#fail
+Nicht jedes programmierte backslash wird gedruckt. Beachten Sie genau
+die Zeile:"ein backslash ist \\".
+#log
+#next
+1.1e 10

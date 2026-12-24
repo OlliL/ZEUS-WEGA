@@ -1,0 +1,35 @@
+%s/../newpage
+#print
+Durch Angabe eines Adressbereichs vor dem 'd'-Kommando koennen
+Sie aber auch mehrere Zeilen auf einmal loeschen. Die
+Kommandofolge
+  ed obst
+  2,5d
+  w angebot
+  q
+loescht z. B. die Zeilen 2 bis 5 des Files 'obst' und speichert
+den kuerzeren Fileinhalt in das File 'angebot'. Probieren Sie das.
+Geben Sie dann
+  cat obst
+  cat angebot
+ein, um den Unterschied festzustellen. Danach geben Sie 'ready' ein.
+#create Ref
+Aepfel
+Birnen
+Pampelmusen
+Rharbarber
+#create obst
+Aepfel
+Bananen
+Nektarinen
+Orangen
+Erdbeeren
+Birnen
+Pampelmusen
+Rharbarber
+#user
+#cmp angebot Ref
+#log
+#next
+19.2e 5
+20.1a 10

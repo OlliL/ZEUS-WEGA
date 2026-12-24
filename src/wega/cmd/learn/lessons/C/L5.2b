@@ -1,0 +1,32 @@
+#print
+
+
+
+
+Lektion 5.2b (- zu Kap. 1.5)
+Analog zur vorherigen Aufgabe hat das nun zu erstellende Programm die Funktion
+festzustellen, ob der Wert des eingegebenen Zeichens groesser als 100 ist.
+Ist dies der Fall, werden zwei weitere Zeichen gelesen, wobei dieses zweite
+Zeichen ins Oktale umgewandelt werden soll. 
+Uebersetzen, testen, --> ready.
+#create Ref1
+u V ganz schoen
+#create Ref2
+. V Ich gehe gleich nach Hause
+#user
+a.out <Ref1 >test1
+a.out <Ref2 >test2
+grep 126 test1 >/dev/null && cmp -s test2 /dev/null
+#succeed
+Hier wieder Ihr Vergleichsservice:
+
+main()
+{
+      if (getchar() > 100) {
+          getchar();
+          printf("%o\n", getchar());
+      }
+}
+#log
+#next
+5.2c 10

@@ -1,0 +1,37 @@
+%s/../newpage
+#print
+Sie koennen zur Bildung von Adressen auch das Zeichen "-"
+verwenden. Zum Beispiel koennten Sie die Zeile vor der
+aktuellen Zeile mit dem Kommando
+   .-1p
+ausgeben. Ich werde Sie wieder in die Editor-Umgebung versetzen.
+Lassen Sie sich zuerst die fuenfte Zeile des Files und dann,
+unter Verwendung des beschriebenen Kommandos, die vierte Zeile
+anzeigen. Beenden Sie dann die Lektion in der ueblichen Weise
+mit w, q und ready.
+#create Ref
+Karotten
+Erbsen
+78
+#create file
+Brokkoli
+Champignons
+Blumenkohl
+Erbsen
+Karotten
+Paprika
+Bohnen
+Gurken
+Rettich
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -3 .ocopy >X1
+#cmp Ref X1
+#log
+#next
+9.1a 10
+9.2a 5

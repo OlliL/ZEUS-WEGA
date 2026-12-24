@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]mem.c\t1.1  09/13/83 15:40:35 - Zilog Inc";
 # include "stdio.h"
+#include "messages.h"
 # include "lrnref"
 # define SAME 0
 
@@ -82,7 +83,7 @@ char *lesson;
 	pw->w_less = whcp;
 	while (*whcp++ = *lesson++);
 	if (whcp >= whbuff + NWCH) {
-		fprintf(stderr, "Lesson name too long\n");
+		fprintf(stderr, M_LONGNAME);
 		wrapup(1);
 	}
 }

@@ -1,0 +1,45 @@
+#print
+
+
+
+
+Lektion 14.1a
+Benutzen Sie das Unterprogramm 'getnum.o' fuer ein Programmm,
+welches eine Zahl pro Zeile einliest und entscheidet, ob es eine Primzahl
+ist. Falls es eine Primzahl ist, soll auf dem Terminal folgende Zeile
+erscheinen:
+Die Zahl x ist eine Primzahl.
+andernfalls:
+Die Zahl x ist keine Primzahl.
+Fuer x muessen Sie natuerlich die jeweilige Zahl einsetzen.
+#create Ref
+10039
+17947
+#create Ref1
+Die Zahl 10039 ist eine Primzahl.
+Die Zahl 17947 ist keine Primzahl.
+#
+cp  %s/getnum.o .
+#user
+a.out <Ref >test
+#cmp test Ref1
+#succeed
+Wie immer, Sie wissen ja schon was kommt.
+main() {
+      int p, i, comp;
+      while ((p = getnum()) >= 0) {
+         comp = 0;
+         for (i = 2; i*i <= p; i++)
+             if (p%i == 0) {
+                 comp = 1;
+                 break;
+             }
+         if (comp)
+             printf("Die Zahl %d ist keine Primzahl.\n", p);
+         else
+             printf("Die Zahl %d ist eine Primzahl.\n", p);
+         }       
+}
+#log
+#next
+15.1a 10

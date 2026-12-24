@@ -1,0 +1,26 @@
+%s/../newpage
+#print
+Wollen Sie das Fluchtsymbol selbst in einem Muster
+angeben, so muss es nur doppelt geschrieben werden.
+Mit
+   /\\/
+adressieren Sie also die naechste Zeile,
+die ein Fluchtsymbol enthaelt.
+
+Aendern Sie im File "text" alle auftretenden "\" in c.
+Wenn es Ihnen gelungen ist, beenden Sie mit "ready".
+#create text
+Die Arbeit mit Sonderzeichen ist manchmal schwer
+besonders, wenn Ausnahmen wie der "\" auftreten.
+Besonders problematisch erscheint "\\" oder
+das Auftreten in Zeichenketten:
+ printf ("\f eine Zeile mit \\ und dann \n noch eine Zeile \n");
+Sie sind Spezialisten und haben das Problem geloest.
+#copyin
+#user
+#uncopyin
+grep '\\' text >X1
+test ! -s X1
+#log
+#next
+44.1i 10

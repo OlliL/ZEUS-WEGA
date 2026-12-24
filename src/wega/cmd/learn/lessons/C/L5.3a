@@ -1,0 +1,30 @@
+#print
+
+
+
+
+Lektion 5.3a (- zu Kap. 1.5)
+Das naechste ist fast zu leicht fuer Sie.
+Sie sollen naemlich ein Programm schreiben, welches alles was Sie ein-
+geben wieder ausgibt.
+Uebersetzen, testen, --> ready.
+#create Ref
+das darf nicht wahr sein
+hoffentlich laeuft das irgendwann mal
+#user
+a.out <Ref >test
+#cmp Ref test
+#succeed
+Eigentlich koennte ich das folgende weglassen, aber trotzdem zum Vergleich:
+
+ #include <stdio.h>
+main() {
+         int c;
+         while ((c = getchar()) != EOF)
+                 putchar(c);
+}
+#fail
+Ich tippe auf einen Fluechtigkeitsfehler.
+#log
+#next
+5.3b 10

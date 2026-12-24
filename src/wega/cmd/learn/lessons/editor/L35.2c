@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Sie koennen den '*' auch in Verbindung mit Zeichenklassen verwenden.
+Nehmen wir z. B. an, Sie wollen eine lange Zeichenkette, bestehend
+aus Nullen oder Einsen, gefolgt von 'B', ersetzen. Dann koennten
+wir das Kommando
+
+   s/[01]*B/.../
+
+verwenden. Ihr Verzeichnis enthaelt ein File "tabelle". Es besteht
+nur aus einer Zeile. In dieser Zeile sollen alle Ziffern vor einem
+Komma durch die Zeichenfolge "ueberlauf" ersetzt werden. Z. B. soll
+aus "143,001" die Folge "ueberlauf,001" werden. Schreiben Sie
+danach das File zurueck und geben Sie "ready" ein.
+#create Ref
+Magnesium ueberlauf,537
+#create tabelle
+Magnesium 17073,537
+#user
+#cmp tabelle Ref
+#log
+#next
+35.2d 5

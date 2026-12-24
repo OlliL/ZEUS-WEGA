@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Sie koennen auch Arithmetik in Bezug auf ein Adressen-
+muster anwenden. So fuegt 
+  /JOB/+1a
+  neue Zeile
+  .
+nach der naechsten Zeile, die "JOB" enthaelt die "neue Zeile" ein.
+Geben Sie ein Kommando an, welches die Zeile anzeigt, die vor
+der naechsten Zeile, die mit "a" oder "b" beginnt, steht.
+Antworten sie mit "answer KOMMANDO".
+#copyin
+#user
+#uncopyin
+#match /^[ab]/-1p
+#match /^[ab]/-1
+#match /^[ab]/-
+#match /^[ab]/-p
+#succeed
+Die Angabe der Kommandobezeichnung "p" ist nicht unbedingt notwendig.
+#log
+#next
+53.1a 10

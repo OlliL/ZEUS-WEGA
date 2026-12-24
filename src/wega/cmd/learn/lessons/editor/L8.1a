@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Zur Adressierung koennen Sie aber auch eine einfache Arithmetik
+anwenden. So wirkt zum Beispiel das Kommando
+  3+1p
+genauso wie
+  4p
+Dieses Beispiel ist natuerlich nicht sehr sinnvoll, wenn Sie aber
+von der aktuellen Zeile ausgehen, ist die Eingabe von
+  .+1p
+zur Anzeige der Folgezeile recht guenstig.
+Lassen Sie sich die Zeile 3 des Files mit "3p" anzeigen und danach
+die naechste Zeile mit ".+1p".
+Beenden Sie danach die Editorarbeit und anschliessend geben
+Sie "ready" ein.
+#create Ref
+John Updike
+Wilhelm Busch
+96
+#create file
+Johann-Wolfgang Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Lewis Carroll
+Stanislaw Lem
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -3 .ocopy >X1
+#cmp Ref X1
+#log
+#next
+9.1a 10
+8.1b 7

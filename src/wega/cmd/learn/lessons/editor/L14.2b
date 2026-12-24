@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+In Verbindung mit "=" koennen natuerlich auch alle anderen
+Adresstypen angegeben werden, so dass z. B.
+   $=
+die Zeilennummer der letzten Zeile liefert.
+In Ihrem Verzeichnis existiert ein File "Merle". Finden Sie die
+Zeilennummer der vorletzten Zeile dieses Files heraus. Beenden Sie
+dann wie ueblich den Editor und geben Sie danach "answer N" ein,
+wobei N die gesuchte Zeilennummer ist.
+#create Merle
+  Der Tod ist mein Beruf
+  Hinter Glas
+  Die geschuetzten Maenner
+  Ein vernunftbegabtes Tier
+  Die Insel
+  Maleville
+#copyin
+#user
+#uncopyin
+#match 5
+#log
+#next
+15.1a 10
+15.2a 5

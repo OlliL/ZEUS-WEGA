@@ -1,0 +1,33 @@
+%s/../newpage
+#print
+Bis jetzt haben Sie immer in ein leeres File Zeilen eingefuegt,
+so dass es kein Problem war, wo die Zeilen im File eingefuegt
+wurden. Wenn Sie aber in ein bereits existierendes File einfuegen
+wollen, koennen Sie durch Angabe einer Zeilenadresse vor 'a'
+dem Editor mitteilen, wo Sie den neuen Text einfuegen wollen.
+Sie koennen das kontrollieren, indem Sie sich anschliessend
+das File anzeigen lassen. Probieren Sie die folgenden Kommandos
+aus und ueberpruefen Sie, was mit den Zeilen, die mit "3a"
+eingefuegt werden, passiert.
+
+ed fluesse 1,$p 3a Elbe Nil Hudson . 1,$p w q ready
+#create Ref
+Rhein
+Ebro
+Amazonas
+Elbe
+Nil
+Hudson
+Seine
+Donau
+#create fluesse
+Rhein
+Ebro
+Amazonas
+Seine
+Donau
+#user
+#cmp fluesse Ref
+#log
+#next
+16.2c 5

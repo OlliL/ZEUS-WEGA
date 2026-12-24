@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Ein weiteres wichtiges Editor-Kommando ist "w" (write).
+Es schreibt Text in ein File zurueck.
+Dabei werden alle Aenderungen und Eingaben, die Sie waehrend Ihrer
+Arbeit mit dem Editor ausgefuehrt haben, mitgeschrieben  -
+der Inhalt Ihres Files wird dadurch aktualisiert.
+Haben Sie waehrend der Editor-Arbeit Ihren Text veraendert und
+versuchen dann ein "q" einzugeben,
+ohne vorher ein "w" Kommando eingegeben zu haben, antwortet
+der Editor mit "?" und einer Fehlermeldung.
+(Mit einem weiteren "q" Kommando kann die Arbeit auch ohne
+Rueckschreiben beendet werden.)
+Allgemein wird der Editor mit folgender Kommandofolge beendet:
+  w
+  q
+
+Ich versetze Sie jetzt in den Editor. Verlassen Sie ihn mit
+Rueckschreiben. Anschliessend geben Sie "ready" ein.
+#create bpres
+Ich bin der Editor
+#create pres
+Ich bin der Editor
+#pipe
+ed pres
+#user
+#unpipe
+#cmp pres bpres
+#succeed
+Der Editor hat Ihnen die Zahl 19 ausgegeben. Das ist die Anzahl der
+Zeichen, die ins File geschrieben werden. Diese Meldung
+sagt Ihnen, dass das Schreiben erfolgreich war.
+Die Anzahl der gelesenen Zeichen wird auch angezeigt.
+Sie werden die 19 vor Ihrer Antwort gesehen haben.
+#log
+#next
+4.1a 10
+4.2a 5

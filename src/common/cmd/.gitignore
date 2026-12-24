@@ -391,6 +391,7 @@
 /learn/count
 /learn/fetch
 /learn/symcut
+/learn/vdef
 /text/roff.d/ntar
 /text/roff.d/cmp.*.m
 /text/roff.d/mac.?/

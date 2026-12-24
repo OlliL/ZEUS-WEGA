@@ -1,0 +1,14 @@
+%s/../newpage
+#print
+Erzeugen Sie mit dem Editor ein File 'genie', das nur die eine Zeile
+
+Johann Wolfgang von Goethe
+
+enthaelt und geben Sie dann "ready" ein.
+#create Ref
+Johann Wolfgang von Goethe
+#user
+#cmp genie Ref
+#log
+#next
+15.3e 5

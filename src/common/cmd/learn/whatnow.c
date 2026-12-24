@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]whatnow.c\t1.1  09/13/83 13:41:50 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 #include "lrnref"
 
 whatnow()
@@ -23,7 +24,7 @@ whatnow()
 		if (speed <0 ) speed = 0;
 	}
 	if (didok && more) {
-		printf("\n--Lesson %s done.\n\n",level);
+		printf(M_DONE,level);
 		fflush(stdout);
 	}
 }

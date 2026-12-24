@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Sie koennen auch mit Bezug auf die Tatsache, dass "$" die letzte
+Zeile des Files adressiert, den gesamten Fileinhalt ausgeben.
+Das Kommando
+   1,$p
+gibt alle Zeilen von der ersten bis zur letzten, d. h. das gesamte
+File, aus. Versuchen Sie selbst, mit diesem Kommando das gesamte
+File auszugeben, und geben Sie anschliessend w, q und ready ein.
+Ihre Kommandos sollten folgendermassen aussehen:
+   1,$p
+   w
+   q
+   ready
+#create Ref
+1,$p
+w
+q
+#create file
+Karikaturisten der DDR
+Theo Immisch
+Lothar Otto
+Henry Buettner
+Karl Schrader
+Henryk Berg
+#copyin
+#pipe
+ed file
+#user
+#unpipe
+#uncopyin
+tail -3 .copy >X1
+#cmp X1 Ref
+#log
+#next
+10.2b 10

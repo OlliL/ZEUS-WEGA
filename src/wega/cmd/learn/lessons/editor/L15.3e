@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Erinnern Sie sich, dass Sie nach dem '.', der das Einfuegen von
+Zeilen beendet, wieder "normale" Editorkommandos eingeben koennen.
+Rufen Sie jetzt den Editor auf, geben Sie die Zeile
+
+Karl-Marx-Stadt
+
+ein und lassen Sie sich danach diese mit dem 'p'-Kommando zur
+Kontrolle anzeigen. Dann schreiben Sie den Pufferinhalt in das File
+'city', verlassen den Editor und geben danach "ready" ein.
+#create Ref
+Karl-Marx-Stadt
+#user
+#cmp city Ref
+#log
+#next
+15.3f 5

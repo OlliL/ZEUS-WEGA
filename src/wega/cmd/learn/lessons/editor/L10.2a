@@ -1,0 +1,39 @@
+%s/../newpage
+#print
+Oft ist es notwendig, sich auf die letzte Zeile eines Files
+zu beziehen, ohne zu wissen, wie lang es wirklich ist.
+Es gibt dazu ein Adressierungssymbol:
+  $
+adressiert die letzte Zeile eines Files. Das Kommando
+  1,$p
+gibt also alle Zeilen eines Files aus.
+Zeigen Sie sich jetzt das gesamte Beispielfile an und geben Sie
+anschliessend "w", "q" und "ready" ein.
+Sie sollten also Folgendes eingeben:
+  1,$p
+  w
+  q
+  ready
+#create Ref
+1,$p
+w
+q
+#create file
+Karikaturisten der DDR
+Theo Immisch
+Lothar Otto
+Henry Buettner
+Karl Schrader
+Henryk Berg
+#copyin
+#pipe
+ed file
+#user
+#unpipe
+#uncopyin
+tail -3 .copy >X1
+#cmp X1 Ref
+#log
+#next
+10.1b 10
+10.2b 5

@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Als Beispiel fuer die Sonderzeichen '[]' geben Sie alle
+Files in Ihrem Verzeichnis aus, deren Namen entweder mit
+'a' oder mit 'c' beginnen. Der Inhalt dieser Files ist
+eine Mitteilung an Sie.
+
+#create a1
+Geben Sie bitte
+#create a2
+y
+#create b
+n
+o
+#create cxx
+e
+#create cz23
+s
+auf einer Zeile ein.
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+10.1a 10
+10.2a 5
+10.3a 2

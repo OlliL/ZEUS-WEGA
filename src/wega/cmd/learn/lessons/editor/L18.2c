@@ -1,0 +1,16 @@
+%s/../newpage
+#print
+Wenn Sie bedenken, dass "5i" das gleiche ist wie "4a", welches
+Kommando bewirkt dann in der Editor-Umgebung das gleiche wie
+   .-1a
+Antworten Sie mit "answer XX", wobei Sie fuer XX das entsprechende
+Kommando angeben.
+#copyin
+#user
+#uncopyin
+#match i
+#match .i
+#log
+#next
+18.2d 2
+18.2e 6

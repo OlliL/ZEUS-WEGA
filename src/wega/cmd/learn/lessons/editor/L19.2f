@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+In Ihrem Verzeichnis gibt es ein File 'staedte'. Loeschen Sie die
+ersten fuenf Zeilen dieses Files. Danach geben Sie 'ready' ein.
+#create Ref
+Schwerin
+Gera
+Suhl
+Karl-Marx-Stadt
+Neubrandenburg
+#create staedte
+Berlin
+Dresden
+Leipzig
+Magdeburg
+Rostock
+Schwerin
+Gera
+Suhl
+Karl-Marx-Stadt
+Neubrandenburg
+#user
+#cmp staedte  Ref
+#log
+#next
+20.1a 10
+20.2a 5

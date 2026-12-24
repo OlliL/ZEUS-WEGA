@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Bedenken Sie, dass 'i' eine Zeile vor der adressierten Zeile
+einfuegt und 'a' danach, so dass nach
+   3a
+die erste eingefuegte Zeile die Zeilennummer 4 hat, wobei nach
+   3i
+die erste eingefuegte Zeile die Zeilennummer 3 hat. Welches
+'i'-Kommando bewirkt dann das gleiche wie
+   5a
+Antworten Sie mit "answer XX", wobei XX dieses Kommando ist.
+#copyin
+#user
+#uncopyin
+#match 6i
+#log
+#next
+18.2c 5

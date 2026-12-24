@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Sie koennen mit dem 'ls' Kommando auch ermitteln, ob ein
+bestimmtes Files existiert, ohne dass Sie sich das gesamte
+Verzeichnis anzeigen lassen.
+Durch das Kommando
+   ls george
+wird z. B. 'george' ausgegeben, wenn das File existiert,
+andernfalls erhalten Sie die Nachricht, dass das File
+nicht gefunden wurde.
+
+Dieses Verzeichnis enthaelt ein File mit dem Namen
+'arthur', jedoch keines mit dem Namen 'alan'. Das koennen
+Sie mit dem allgemeinen 'ls' Kommando nachpruefen. An-
+schliessend geben Sie 'ls arthur' ein und Sie werden
+sehen, was passiert. Fuehren Sie weiterhin das Kommando
+'ls alan' aus und achten Sie auf die Reaktion, dann geben
+Sie 'ready' ein.
+#create arthur
+xxx
+#copyin
+#user
+#uncopyin
+grep 'ls arthur' .copy >/dev/null && grep 'ls alan' .copy >/dev/null
+#log
+#next
+4.3b 0

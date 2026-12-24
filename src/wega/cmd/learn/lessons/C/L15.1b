@@ -1,0 +1,43 @@
+#print
+
+
+
+
+Lektion 15.1b
+Schreiben Sie ein Programm, welches zeilenweise einliest und sie in
+umgekehrter Reihenfolge ausgibt. Das newline sollte allerdings am Zeilen-
+ende sein.
+Die Zeile:
+keine Zeit
+wuerde danach also
+tieZ eniek
+heissen.
+#create Ref
+du bist dumm
+du auch
+#create Ref1
+mmud tsib ud
+hcua ud
+#
+cp %s/getline.o .
+#user
+a.out <Ref >x1
+#cmp Ref1 x1
+#succeed
+Ich biete Ihnen folgende Variante an:
+
+ #include <stdio.h>
+main()
+{
+       char line[500];
+       int n;
+       while ((n = getline(line,500)) > 0) {
+            for (n -= 2; n >= 0; n--)
+                 putchar(line[n]);
+            putchar('\n');
+       }
+}
+#log
+#next
+17.1a 10
+16.2a 5

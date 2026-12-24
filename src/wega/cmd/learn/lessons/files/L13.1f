@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Nehmen wir an, dass Sie zwei Files mit den Namen 'dick'
+und 'jane' haben und Sie moechten diese miteinander ver-
+tauschen, so dass der urspruengliche Inhalt von 'jane' in
+'dick' steht und der urspruengliche Inhalt von 'dick' in
+'jane'.
+Erfuellt die Kommandofolge
+   mv dick jane
+   mv jane dick
+diese Aufgabe?
+
+Dieses Verzeichnis enthaelt die Files 'john' und 'mary',
+mit denen Sie probieren koennen.
+Wenn Sie sich entschieden haben, geben Sie bitte 'yes'
+oder 'no' ein.
+#create john
+Das ist das urspruengliche File 'john'.
+#create mary
+Das ist das urspruengliche File 'mary'.
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+13.1g

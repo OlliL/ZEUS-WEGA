@@ -1,0 +1,124 @@
+%s/../newpage
+#print
+In dieser Aufgabe muessen Sie einige der bisher erworbenen
+Kenntnisse miteinander kombinieren:
+Ihr aktuelles Verzeichnis enthaelt ein File mit einer
+Liste von Woertern. Suchen Sie darin alle die Woerter,
+die 'ly' enthalten, und speichern Sie diese im File mit
+dem Namen 'lywords' ab. (Welches Kommando muessen Sie
+benutzen?)
+Anschliessend erzeugen Sie mit 'pr' das File 'neatly',
+das diese Wortliste in einer Spalte enthaelt.
+'ready' geben Sie ein, nachdem Sie beide Files erzeugt
+haben.
+#create words
+ampersand
+amphetamine
+amphiarthrosis
+amphibia
+amphibian
+amphibiotic
+amphibious
+amphibiously
+amphibiousness
+amphibole
+amphibolite
+amphibolitic
+amphibology
+amphibrach
+amphibrachic
+amphictyonic
+amphictyony
+amphidiploid
+amphidiploidy
+amphimacer
+amphimictic
+amphimictically
+amphimixis
+amphion
+amphioxus
+amphiploid
+amphiploidy
+amphipod
+amphiprostyle
+amphiprostyle
+amphisbaena
+amphisbaenic
+amphistylar
+amphitheater
+amphitheatric
+amphitheatrical
+amphitheatrically
+amphitrite
+amphitropous
+amphitryon
+amphora
+amphorae
+amphoras
+amphoteric
+ample
+ampleness
+amplexicaul
+amplidyne
+amplification
+amplifier
+amplify
+amplitude
+amply
+ampoule
+ampul
+ampulla
+ampullae
+ampullar
+amputate
+amputation
+amputator
+amputee
+amtrac
+amtrack
+amuck
+amulet
+amuse
+amusement
+amuser
+amusing
+amusingly
+amusive
+amy
+amygdalin
+amygdaloid
+amygdaloidal
+amyl
+amylaceous
+amylase
+amyloid
+amyloidal
+amylolysis
+amylolytic
+anachronistically
+anachronous
+anachronously
+anaclitic
+anacolutha
+anacoluthic
+anacoluthically
+anaerobically
+anaglyph
+anaglyphic
+anagoge
+anagogic
+anagogical
+anagogically
+anagogy
+anagram
+anagrammatic
+anagrammatical
+anagrammatically
+#user
+grep ly words >X1
+pr lywords  | tail -50 >X2
+tail -50 neatly >X3
+cmp -s X1 lywords && cmp -s X2 X3
+#log
+#next
+4.1a 10

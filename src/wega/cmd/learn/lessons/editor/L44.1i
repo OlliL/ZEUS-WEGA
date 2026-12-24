@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Noch ein kleiner Leckerbissen fuer Spezialisten:
+Fuegen Sie am Ende der ersten Zeile im File "tmp",
+separiert durch ein Leerzeichen, die Zeichenkette
+
+/* &"\n" ist nicht &'\n' */
+
+an. Es waere schade, wenn Sie es mit dem "c"-Kommando
+durchfuehren, versuchen Sie es bitte mit "s".
+Schreiben Sie das File zurueck und geben Sie 
+"ready" ein.
+#create Ref
+p = &"\n"; /* &"\n" ist nicht &'\n' */
+#create tmp
+p = &"\n";
+#user
+#cmp tmp Ref
+#log
+#next
+45.1b 10

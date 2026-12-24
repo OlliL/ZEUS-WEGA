@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Mit dem Kommando 'mv' kann man Filenamen aendern. Das File
+'bob' wird zum Beispiel durch das Kommando 'mv bob bill'
+umbenannt und erhaelt den Namen 'bill'. Falls bereits ein
+File namens 'bill' existiert hat, wurde dieses zerstoert.
+
+Im aktuellen Verzeichnis existiert ein File, dessen Name
+mit dem Buchstaben 'g' beginnt, wie z. b.: 'garage' oder
+'grand'.
+Finden Sie das richtige File. Aendern  Sie diesen Filena-
+men, so dass das File den Namen 'john' erhaelt und geben
+Sie dann 'ready' ein.
+#create george
+Ich moechte john heissen!
+#user
+test -r john
+#log
+#next
+3.1a 10
+3.2a 5
+3.3a 2

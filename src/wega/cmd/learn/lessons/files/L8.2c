@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Betrachten Sie sich das Beispiel
+   ?[a-c]*
+Es ist noch etwas komplizierter als die vorherigen.
+Wofuer gilt es? Nun, das erste Zeichen kann irgendein
+beliebiges Zeichen sein, das zweite Zeichen muss einer der
+Buchstaben a, b oder c sein und die folgenden Zeichen sind
+beliebig (d.h. es kann auch kein Zeichen folgen).
+Es gilt z. B. fuer
+   aaa
+   abc
+   xa
+   3c25
+aber nicht fuer
+   a
+   ghi
+   usw.
+Gilt es auch fuer
+   6ab2   ?
+Probieren Sie und geben Sie dann 'yes' oder 'no' ein.
+#create 6ab2
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+9.1a 10
+9.2a 4

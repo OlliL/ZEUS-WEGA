@@ -1,0 +1,36 @@
+#print
+
+
+
+
+Lektion 13.1a
+Schreiben Sie ein Programm, dass die Anzahl der eingegebenen Zeichen 
+und die Anzahl der blanks und newlines feststellt.
+Ausserdem bildet es die Summe aller  Zeichen.    
+#create Ref
+Was soll ich denn jetzt hinschreiben. Mir faellt gar nichts ein.
+Kein Wunder schliesslich ist heute Freitag und ich bin von dem ganzen
+Stress kaputt. Hoffentlich kriege ich nicht die EDV-Krankheit.
+#user
+a.out <Ref >z1
+a.out <Ref >z2
+grep 198 z1 >/dev/null && grep 31 z2 >/dev/null
+#succeed
+Wie Sie das nur immer schaffen.
+
+  #include <stdio.h>
+main() {
+       int zei, blank;
+       char c;
+       zei = blank = 0;
+       while ((c = getchar()) != EOF) {
+             zei++;
+             if (c == ' ' || c ==  '\n')
+             blank++;
+       }
+       printf("blanks und newlines = %d, Zeichen = %d\n", blank,zei);
+}
+#log
+#next
+14.1a 10
+14.2a 5

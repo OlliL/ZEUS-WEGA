@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Dieses Verzeichnis enthaelt zwei Files mit den Namen "harry" und "norman"
+Vergleichen Sie die Files mit "cat" oder "ed" (durch Anzeigen).
+Benutzen Sie dann "diff", um sich eventuelle Unterschiede vom
+Rechner anzeigen zu lassen.
+Sie sehen dann, was Sie tun sollen.
+Gibt "diff" keine Meldung aus, koennen Sie sicher sein, dass die
+Files gleich sind.
+#create harry
+Stoffel hackte mit dem Beile.
+Dabei tat er sich sehr wehe,
+Denn er traf in aller Eile
+Ganz genau die grosse Zehe.
+
+Ohne jedes Schmerzgewimmer,
+Nur mit Ruh, mit einer festen,
+Sprach er:"Ja,ich sag es immer,
+Nebenzu trifft man am besten."
+#create norman
+Stoffel hackte mit dem Beile.
+Dabei tat er sich sehr wehe,
+Denn er traf in aller Eile
+Ganz genau die grosse Zehe.
+
+Ohne jedes Schmerzgewimmer,
+Nur mit Ruh, mit einer festen,
+Sprach er:"Ja,ich sag es immer,
+Nebenzu trifft man am besten."
+Geben Sie "ready" ein, wenn Sie fertig sind.
+#copyin
+#user
+#uncopyin
+grep diff .copy >/dev/null
+#log
+#next
+13.1a 10
+13.2a 5

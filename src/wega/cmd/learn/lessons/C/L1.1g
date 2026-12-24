@@ -1,0 +1,21 @@
+#print
+
+
+
+
+Lektion 1.1g (- zu Kap. 1.2)
+Schreiben Sie ein Programm, um den oktalen Wert des Zeichens 'X' auszudruecken.
+Compilieren und testen Sie es. Anschliessend geben Sie 'ready' ein.
+#user
+a.out >test
+grep 130 test >/dev/null
+#succeed
+Hier ist eine moegliche Loesung:
+
+main()
+{
+      printf("%o\n", 'X');
+}
+#log
+#next
+2.1a  10

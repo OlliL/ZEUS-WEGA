@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Verwenden Sie 'ls' und 'pr' in einer 'pipe', um eine nach
+der Zeit der letzten Modifikation sortierte Liste der
+Files Ihres Verzeichnisses, deren Namen mit a, b, ... m
+beginnen, auszugeben.
+Benutzen Sie bitte kein temporaeres File und geben Sie,
+wenn Sie fertig sind, 'ready' ein.
+#create x1
+adfasdfasdfaf
+
+#create junk
+qerqer
+#create foo
+fofofofofo
+#copyin
+#user
+#uncopyin
+grep 'ls  *-l*t.*| *pr' <.copy >/dev/null
+#log
+#next
+6.1a 10

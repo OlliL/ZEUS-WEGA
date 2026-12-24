@@ -1,0 +1,26 @@
+%s/../newpage
+#print
+Ihr Verzeichnis enthaelt ein File 'artists', in dem in der zweiten
+Zeile 'got' steht, wo eigentlich 'lene' stehen muesste.
+Editieren Sie das File, aendern Sie die entsprechenden Zeichen und
+schreiben Sie danach das File zurueck. Anschliessend geben Sie
+'ready' ein.
+#create Ref
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Jane Fonda
+Kirk Douglas
+#create artists
+Marylin Monroe
+Margot Dietrich
+Goetz George
+Hans Albers
+Jane Fonda
+Kirk Douglas
+#user
+#cmp artists Ref
+#log
+#next
+30.2e 5

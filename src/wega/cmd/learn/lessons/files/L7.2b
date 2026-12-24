@@ -1,0 +1,39 @@
+%s/../newpage
+#print
+Sie koennen zwischen den Klammern '[', ']' eine beliebige
+Anzahl von Zeichen angeben, z. B. gilt
+   [abcdef]
+fuer irgendeinen der sechs Buchstaben zwischen 'a'
+und 'f'.
+Ausserdem koennen Sie eine derartige Konstruktion an
+jeder beliebigen Stelle des Filenamenmusters angeben.
+Das Kommando
+   ls [abcd]x
+gilt z. B. fuer
+   ax, bx, cx, dx.
+Sie koennen diese Moeglichkeit auch mit anderen Sonder-
+zeichen kombinieren, so z. B. mit '*' oder '?'.
+Das Kommando
+   ls [ab]?
+z.B. waehlt alle zweibuchstabigen Filenamen aus, die mit
+a oder b beginnen.
+
+Wie wuerden Sie das Muster fuer alle Filenamen beliebiger
+Laenge, endend auf 1, 2 oder 3, angeben?
+Sie koennen in Ihrem Verzeichnis probieren.
+Geben Sie bitte das entsprechende ls-Kommando und
+anschliessend 'ready' ein.
+#create a1
+#create a12
+#create a1a
+#create a2
+#create a23
+#create aa1
+#create abc1
+#copyin
+#user
+#uncopyin
+#match ls *[123]
+#log
+#next
+8.1a 10

@@ -1,0 +1,59 @@
+#print
+
+
+
+
+Lektion 42.1a
+Schreiben Sie nun eine Funktion
+               inprod(a,b,n)
+welche das innere Produkt von zwei integer Vektoren a und b (a und b
+sind n Zeichen lang) bildet.
+Das file soll 'inprod.c' heissen.
+Aufgabenstellung lautet wie gewoehnlich uebersetzen,testen und ready
+eingeben.
+#create tzaqc.c
+main()
+{
+int x[100], y[100];
+int k;
+for (k = 0; k < 100; k++)
+    {
+         x[k] = k%10;
+     y[k] = (k*k)%3;
+    }
+if (inprod(x,y,100) != xprod(x,y,100)) return(1);
+return(0);
+}
+xprod(x,y,n)
+  int *x, *y;
+{
+int k,sum;
+for (sum = k = 0; k < n; k++)
+     sum =+ *x++ * *y++;
+return(sum);
+}
+#user
+cc tzaqc.c inprod.o
+a.out
+#succeed
+Wie Sie das nur immer machen. Bewundernswert.
+
+inprod *a, *b;
+   int a*, b*;
+int *a, *b;
+{
+      int s;
+      s = 0;
+      while (n--)
+                s += *a++ * *b++;
+/* Zwar sind die blanks zwischen den Operatoren nicht notwendig,
+doch verliert man sonst leicht die Uebersicht.
+Besser verstaendlich als die letzte Zeile ist folgende Loesung:
+     for (i = 0; i < n; i++)
+          s += a[i]*b[i];
+*/
+       return(s);
+}
+#log
+#next
+43.1a 10

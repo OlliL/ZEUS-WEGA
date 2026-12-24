@@ -1,0 +1,43 @@
+%s/../newpage
+#print
+Mit dem "r"-Kommando (read) koennen Sie andere Files in ihr
+aktuell editiertes File einfuegen.
+  r schnuffi
+liest Ihnen das File "schnuffi" an das Ende des aktuellen
+Files. 
+  .r schnuffi
+liest das File "schnuffi" hinter die aktuelle Zeile.
+
+(!! Bei "r" ist die Standardzeilenadresse nicht "." son-
+    dern "$")
+
+In Ihrem Verzeichnis gibt es zwei Files "otto" und "elsa".
+Fuegen Sie "otto" nach der ersten Zeile, die mit einem
+Kleinbuchstaben beginnt, in "elsa" ein.
+Schreiben Sie "elsa" zurueck und beenden Sie mit "ready"
+#create elsa
+Das ist das File "elsa".
+Dieses File ist noch unvollstaendig.
+Ihm fehlt noch "otto",
+der nach dieser Zeile eingefuegt werden sollte.
+und wenn es geht nicht nach dieser
+und auch nicht nach der letzten Zeile.
+#create otto
+"otto" beginnt hier ++++
+ist sehr kurz
+und endet hier ++++
+#create Ref
+Das ist das File "elsa".
+Dieses File ist noch unvollstaendig.
+Ihm fehlt noch "otto",
+der nach dieser Zeile eingefuegt werden sollte.
+"otto" beginnt hier ++++
+ist sehr kurz
+und endet hier ++++
+und wenn es geht nicht nach dieser
+und auch nicht nach der letzten Zeile.
+#user
+#cmp Ref elsa
+#log
+#next
+62.1a 10

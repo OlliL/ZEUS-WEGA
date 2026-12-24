@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Mit dem 'cat'-Kommando koennen Sie sich am Terminal
+den Inhalt eines Files anzeigen lassen.
+Allgemein gilt
+   cat file,
+wobei 'file' ein Filename ist.
+
+Es gibt z. B. in Ihrem Verzeichnis ein File mit dem
+Namen 'food'. Listen Sie es mit 'cat food' aus und
+geben Sie dann 'ready' ein.
+#create food
+Das ist das File
+mit dem Namen food.
+Es soll spaeter eine Uebersicht
+ueber die wichtigsten
+Grundnahrungsmittel
+und deren Kaloriengehalt enthalten.
+#copyin
+#user
+#uncopyin
+grep 'cat  *food' .copy >/dev/null
+#log
+#next
+3.3b  2

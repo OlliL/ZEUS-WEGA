@@ -1,0 +1,58 @@
+%s/../newpage
+#print
+Ein hauefig auftretendes Problem bei der Textverarbeitung
+bzw. Programmerstellung ist die Mustersuche in Files.
+Natuerlich ist eine derartige Aufgabe mit Hilfe des
+Editors loesbar. Diese Arbeitsweise ist aber beson-
+ders dann sehr aufwendig, wenn mehrere Files nach
+einem Muster durchsucht werden sollen. Dafuer ist es bes-
+ser, das Muster-Suchprogramm 'grep' zu verwenden, das
+alle im Kommando angegebenen Eingabefiles nach dem ent-
+sprechenden Muster durchsucht. Um z. B. aus den Files
+'ref', 'prog' und 'memo' alle Zeilen, die das Wort 'error'
+enthalten, herauszufinden, brauchen Sie nur
+   grep 'error' ref prog memo
+einzugeben.
+Das in Apostrophe eingeschlossene Wort ist das Muster,
+nach dem gesucht werden soll; die restlichen Argumente
+sind die Namen der Files, die nacheinander zu durchsuchen
+sind. Das Muster muss in diesem Fall nicht unbedingt
+in Apostrophe eingeschlossen werden, aber es ist besser,
+sich generell an diese Schreibweise zu gewoehnen, da sie
+in spaeteren Beispielen unbedingt notwendig ist.
+
+Ihr aktuelles Verzeichnis enthaelt die Files lit1, lit2
+und lit3. Finden Sie heraus, in welchem der Files Litera-
+turangaben zum Thema 'unix' enthalten sind. Geben Sie
+'answer NAME' ein, wobei 'NAME' der Name des gesuchten
+Files ist.
+#create lit1
+anderson,b.,type syntax in the language c: an object lesson in syntactic innovation,sigplan notices 5,3(mar 1980),21-27
+barach,d.r.,taenzer,d.h.,wells,r.e.,a technique for finding storage allocation errors in c-language program,acm sigpl. notices 17,7(1982),32-38,**mc**pk**
+boyd,s.,abstract exceptions in modular c,azrex r/d technical report,forthcoming
+boyd,s.,free and bound generics: two techniques for abstract data types in modular c,acm sigpl. notices 19,3(1984),12-20,**mc**pk**
+boyd,s.,modular c,acm sigpl. not. 18,4(1983),45-54,**mc**mf**
+#create lit2
+french,d.d.,terse c language constructs simplify system design,electronic design 31,may 26. 1983,165-170,**mc**pk**
+gibson,t.a.,guthery,s.b.,structured programming,c and tiny c,dr. dobb's journal of computer calisthenics & orthodontia,nr.45,(1980),30-33,**ee**pk**
+hancode,l.,krieger,m.,the c primer,mcgraw hill,n.y.,1982
+hendrix,j.e.,small-c expression analyzer,dr. dobb's journal,nr.62,dec.1981,40-43,*ee**pk**
+johnson,s.c.,a portable compiler: theory and practice,in fifth annual acm symp. principles of programming languages,acm new york,1978,97-104
+#create lit3
+aho,a.v.,kernighan,b.w.,weinberger,p.j.,awk - a pattern scanning and processing language,unix 7.programmer's manual vol.2,1979,**mc**pr**
+aho,a.,pattern matching in strings,proceedings of the symposium on format language theory,santa barbara,1979
+andersen,b.,type syntax in the language c,acm sigpl. notices 15,3(1980)
+angermann,k.,sedello,m.,software entwicklung fuer mikroprozessoren bei der nixdorf computer ag,in:goos:werkzeuge der programmiertechnik,berlin-heidelberg-new york,springer 1981,214-227
+antonelli,c.j.,hamilton,l.s.,lu,p.m.,wallace,j.j.,yueh,k.,sds/net - an interactive distributed operating system,proceedings of distributed computing - compcon 80,21st ieee computer society international conference,1980
+backus,j.,can programming be liberated from the von neumann style?a functional style and its algebra of programs,cacm 21,8(1978),613-641,**s3**or**
+baggenstos,t.,intersystemkommunikation,unix-vertiefungsseminar,inst. f. informatik d. uni zuerich,5. juni 1984,vortrag 2,**pm**or**
+baggenstos,t.,pircher,p.a.,hilfsmittel zur softwareentwicklung,unix als basis fuer softwareentwicklungen,inst. f. informatik d. uni zuerich,sem. 7.maerz 1984,**pm**or**
+baggenstos,t.,schnorf,p.,systemnahe programmierung in c,unix-vertiefungsseminar,inst. f. informatik d. uni zuerich,5. juni 1984,vortrag 4,**pm**or**
+baker,f.t.,structured programming in the production programming environment,proceedings international conference reliable software,ieee publications,1975
+#copyin
+#user
+#uncopyin
+#match lit3
+#log
+#next
+1.1c 10

@@ -1,0 +1,15 @@
+%s/../newpage
+#print
+Welches Kommando muessen Sie eingeben, um von der Kommandoumgebung
+der Shell aus den Editor aufzurufen? Geben Sie wieder "answer X" ein,
+wobei X der Kommandoname ist.
+#copyin
+#user
+#uncopyin
+#match e
+#match ed
+#fail
+Sie sollten nur den Namen des Kommandos eingeben!
+#log
+#next
+17.2d 5

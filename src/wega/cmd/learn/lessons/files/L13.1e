@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Loesen Sie noch eine Aufgabe dieser Art:
+Das aktuelle Verzeichnis enthaelt einige Files, deren Na-
+men mit 'hard' beginnen.
+Loeschen Sie diese und geben Sie dann 'ready' ein.
+#create X1
+#create X2
+#
+ls >X2
+cp X1 "hard1"
+cp X1 "harder"
+#user
+ls >X1
+#cmp X1 X2
+#log
+#next
+13.1f

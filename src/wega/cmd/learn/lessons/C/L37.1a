@@ -1,0 +1,53 @@
+#print
+
+
+
+
+Lektion 37.1a
+Lassen Sie uns eine Rueckkehr-Funktion versuchen.
+Schreiben Sie ein Unterprogramm  kraft(x, n)
+das x zu der Kraft n zaehlt, nach dem folgenden Algorithmus:
+ 1.  wenn n null ist --> return 1.
+ 2.  wenn n ungerade ist --> return x*kraft(x,n-1).
+ 3.  wenn n gerade ist --> return das Quadrat von  kraft(x,n/2).
+Sie koennen voraussetzen, dass x und n integers sind , n>=0.
+Wenn n negativ ist, return 0 als Antwort.
+Stellen Sie dann das Unterprogramm auf das file "kraft.c"!
+Dann uebersetzen und testen und --> ready.
+#create schuft.c
+main()
+{
+ if (kraft(-1,-1) != 0) return(1);
+ if (kraft(-3,2) != 9) return(1);
+ if (kraft(2,12) != 4096) return(1);
+ if (kraft(3,5) != 243) return(1);
+ if (kraft(-5,5) != -3125) return(1);
+ if (kraft(7,3) != 343) return(1);
+ if (kraft(7,4) != 2401) return(1);
+ if (kraft(3,7) != 2187) return(1);
+ if (kraft(2,10) != 1024) return(1);
+ return(0);
+}
+#user
+cc schuft.c kraft.o
+a.out
+#succeed
+Nachdem Sie es geschafft haben, kann ich Ihnen meine Loesung
+verraten:
+kraft(x,n)
+{
+  int k;
+  if(n < 0)
+      return(0);
+  if(n == 0)
+      return(1);
+  if(n%2 == 1)
+      return(x * kraft(x, n-1));
+  k = kraft(x, n/2);
+  return(k*k);
+}
+#fail
+Ein Fehler kann in den besten Familien vorkommen.
+#log
+#next
+40.1a 10

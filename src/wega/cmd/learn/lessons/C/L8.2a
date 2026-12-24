@@ -1,0 +1,55 @@
+#print
+
+
+
+
+Lektion 8.2a
+Die folgende Aufgabe besteht darin,
+ein Programm zu schreiben, um die 
+Anzahl der Leerzeichen, Tabulatoren
+und Newlines in der eben genannten
+Reihenfolge ueber das Terminal
+mitzuteilen.Jede der 3 Zahlen soll
+auf einer einzelnen Zeile stehen.
+Bitte geben Sie nur die Zahl an!
+#create Ref
+Dieses File dient dem Test des
+Programmes, welches
+	Leerzeichen,
+	Tabulatoren
+und     Newlines
+zaehlt.
+#user
+a.out <Ref >test			
+					
+					
+grep 11 test >/dev/null			
+grep  2 test >/dev/null			
+grep  6 test >/dev/null			
+
+#succeed
+Hier finden Sie ein 			
+moegliches Programm: 			
+ #include <stdio.h>			
+main()
+{
+  int c, l, t, n;
+  n = l = t = 0;
+  while ((c = getchar()) != EOF) {
+	if (c == ' ')
+	    l++;
+	  else if (c == '\t') 
+	    t++;
+	   else if (c == '\n') 
+	    n++;
+  }
+  printf("%d\n", l);
+  printf("%d\n", t);
+  printf("%d\n", n);
+}
+#fail
+Haben Sie auf die richtige Reihen-	
+folge geachtet?				
+#log
+#next
+8.3a

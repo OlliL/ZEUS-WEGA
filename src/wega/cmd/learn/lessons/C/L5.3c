@@ -1,0 +1,42 @@
+#print
+
+
+
+Lektion 5.3c (- zu Kap. 1.5)
+Nun soll ein Programm entstehen, durch welches ein eingegebenes file
+wieder ausgegeben werden soll. Dabei ist jede Kette von blanks durch
+ein einzelnes zu ersetzen.
+Uebersetzen und testen Sie, beenden Sie mit 'ready'.
+#create Ref
+Viele   ehrbare Personen bringen      in ihrer Wohnung innen eine
+ Eisenstange   an, welche   die Tuer der   Breite nach  versperrt.
+Diese Methode   ist gut, aber man soll   die Dinge niemals    nur
+halb tun;   deshalb muss man auch   die Fenster vergittern   oder
+die   Fensterlaeden  verstaerken.
+#once #create Answer
+Viele ehrbare Personen bringen in ihrer Wohnung innen eine
+ Eisenstange an, welche die Tuer der Breite nach versperrt.
+Diese Methode ist gut, aber man soll die Dinge niemals nur
+halb tun; deshalb muss man auch die Fenster vergittern oder
+die Fensterlaeden verstaerken.
+#user
+a.out <Ref >test
+#cmp test Answer
+#succeed
+Nun der Vergleichsservice:
+ #include <stdio.h>
+main()
+{
+      int c;
+      for (c = getchar(); c !=EOF; ) {
+          putchar (c);
+          if (c == ' ')
+                while ((c = getchar()) == ' ')
+                  ;
+          else
+                c = getchar();
+          }
+}
+#log
+#next
+9.1a 10

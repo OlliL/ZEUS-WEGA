@@ -1,0 +1,85 @@
+%s/../newpage
+#print
+Ihr Verzeichnis enthaelt jetzt ein File "list" mit einer langen
+Liste von Woertern. Welches Wort steht auf der letzten Zeile des
+Files? Da die Liste ziemlich lang ist, empfehle ich Ihnen aber nicht,
+sich das gesamte File anzeigen zu lassen. Geben Sie
+"answer  WORD" ein, wobei  WORD  das Wort auf der letzten Zeile des
+Files ist.
+#create list
+aardvark
+adapt
+addition
+alert
+allege
+alphabet
+announce
+answer
+apple
+architect
+arrange
+avoid
+this
+is
+going
+to
+be
+very
+boring
+if
+you
+keep
+trying
+to
+print
+the
+whole
+file
+you
+should
+have
+said
+$p
+and
+I
+would
+suggest
+you
+hit
+delete
+now
+and
+try
+that
+instead
+i
+am
+very
+patient
+and
+you
+are
+not
+going
+to
+like
+waiting
+for
+all
+of
+this
+to
+go
+on
+for
+ver
+year
+youth
+zebra
+#copyin
+#user
+#uncopyin
+#match zebra
+#log
+#next
+21.1d 5

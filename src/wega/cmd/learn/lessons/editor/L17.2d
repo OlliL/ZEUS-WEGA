@@ -1,0 +1,14 @@
+%s/../newpage
+#print
+Und wie lautet schliesslich das letzte Kommando, das Sie eingeben
+muessen, um aus dem Editor wieder in die Shell-Umgebung zu
+gelangen? Antworten Sie wieder mit "answer X", wobei X das
+entsprechende Kommando ist.
+#copyin
+#user
+#uncopyin
+#match q
+#log
+#next
+18.1a 10
+18.2a 5

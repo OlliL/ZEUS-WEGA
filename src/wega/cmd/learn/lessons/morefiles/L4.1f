@@ -1,0 +1,44 @@
+%s/../newpage
+#print
+Ein weiteres nuetzliches Kommando ist 'tail'.
+Es gibt Ihnen die letzten 10 Zeilen eines Files aus.
+Das ist sehr nuetzlich, wenn Sie wissen wollen, wie
+weit Sie vor einer Unterbrechung gekommen sind bzw. was
+als letztes in einem File steht. Um 'tail' anzuwenden,
+genuegt es, wenn Sie
+   tail file
+eingeben.
+
+Wie heisst das erste Wort der vorletzten Zeile des Files
+'Ref' in Ihrem Verzeichnis? Geben Sie 'answer WORT' ein,
+wobei 'WORT' das gefundene Wort ist.
+#create Ref
+tail(1)                       June 29, 1986                        tail(1)
+
+NAME
+     tail - liefere den letzten Teil eines Files
+
+SYNOPSIS
+     tail +number[lbc] [file]
+
+DESCRIPTION
+     Tail  kopiert  das  angegebene  File  file  in  die  Standardausgabe,
+     beginnend an der bezeichnetenStelle.  Ist file nicht angegeben,  wird
+     die Standardeingabe verwendet.
+
+     Das Kopieren beginnt  bei einer Verschiebung  +number vom  Fileanfang
+     oder -number  vom Fileende.  Dabei bezeichnet number  die Anzahl  der
+     Zeilen, Bloecke bzw. Zeichen entsprechend der verwendeten Option   l,
+     b, bzw. c.  Wurde keine Option angegeben, wird in Zeilen gezaehlt.
+
+BUGS
+     Der letzte Teil eines Files wird in einem Puffer beschraenkter Laenge
+     gespeichert. Fehlverhalten ist  bei zeichenorientierten  Spezialfiles
+     moeglich.
+#copyin
+#user
+#uncopyin
+#match gespeichert
+#log
+#next
+4.1g 10

@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+Nehmen wir jetzt an, dass wir die Inhalte der Files "dick" und
+"jane" tatsaechlich vertauschen wollen. Eine Moeglichkeit dazu
+ist die: wir speichern den Inhalt von "dick" in einem temporaeren
+File ab, kopieren dann "jane" nach "dick" (dabei wird der alte
+Inhalt von "dick" natuerlich zerstoert  -  wir haben ihn aber
+zwischengespeichert), schliesslich speichern wir noch die
+temporaere Kopie von "dick" in "jane" ab.
+Es gibt in Ihrem Verzeichnis zwei Files "dick" und "jane".
+Vertauschen Sie deren Inhalt und geben Sie dann "ready" ein.
+#create Ref
+Das ist das kurze File dick
+#create dick
+Das ist das kurze File dick
+#create jane
+Das ist das andere kurze File jane
+#create Ref1
+Das ist das andere kurze File jane
+#user
+cmp -s jane Ref && cmp -s dick Ref1
+#log

@@ -1,0 +1,40 @@
+%s/../newpage
+#print
+Bei den meisten WEGA-Kommandos , wie z.B. 'ls' und 'cat,
+kann man nach dem Kommandonamen eine gewisse Anzahl von
+Filenamen nacheinander angeben. Um dieses Verfahren zu
+vereinfachen, gibt es mehrere Moeglichkeiten zur Abkuerzung
+von Filenamen. Das geht in der Regel schneller und ist
+genauer, als die gesamte Liste einzugeben.
+Wird z.B. das Zeichen '?' in einem Filenamen benutzt, so
+kann an dieser Stelle des Filenamens ein beliebiges Zeichen
+stehen, das in einem Filenamen vorkommen kann. So ist z.B.
+der Name 'a?' eine Abkuerzung fuer die Files 'a1', 'a2',
+'aa' usw.
+Man kann
+    ls a?
+eingeben und wenn im aktuellen Verzeichnis Filenamen
+existieren, die mit 'a' beginnen und genau zwei Zeichen
+lang sind, werden deren Namen auf den Bildschirm ausgegeben.
+
+Versuchen Sie das jetzt.
+Lassen Sie sich zuerst mit 'ls' alle Filenamen Ihres Ver-
+zeichnisses ausgeben. Dann geben Sie
+    ls a?
+ein, um alle die Filenamen ausgeben zu lassen, die zwei
+Buchstaben lang sind und mit 'a' beginnen. Dann geben Sie
+bitte 'ready' ein.
+#create a1
+#create a12
+#create abcdef
+#create ax
+#create aa
+#copyin
+#user
+#uncopyin
+grep '^ls a?$' .copy >/dev/null
+#log
+#next
+5.1b 0
+5.1c 5
+5.1e 10

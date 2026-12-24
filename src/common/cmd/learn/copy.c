@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]copy.c\t1.2  09/13/83 13:38:40 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 #include "signal.h"
 #include "lrnref"
 
@@ -148,18 +149,18 @@ FILE *fin;
 			}
 			return;
 		case WHERE:
-			printf("--you're in lesson %s\n", todo);
+			printf(M_LESSON, todo);
 			fflush(stdout);
 			break;
 		case BYE:
 			more=0;
 			return;
 		case CHDIR:
-			printf("--cd not allowed\n");
+			printf(M_NOCD);
 			fflush(stdout);
 			break;
 		case LEARN:
-			printf("--you're already in learn\n");
+			printf(M_INLEARN);
 			fflush(stdout);
 			break;
 		case NOCLEAN:

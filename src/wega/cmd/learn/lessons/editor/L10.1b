@@ -1,0 +1,41 @@
+%s/../newpage
+#print
+Sie koennen, falls Sie es benoetigen, beliebige
+Kombinationen von Zeilenadressen benutzen.
+Nehmen wir an, die letzte Zeile ist die Zeile 6, dann
+adressiert $ auch Zeile 6 und $-1 adressiert Zeile 5.
+Somit zeigt
+  1,$-1p
+alle Zeilen eines Files ausser der letzten an.
+Ich rufe fuer Sie den Editor auf, zeigen Sie sich die letzten 3 Zeilen
+des Files an und beenden Sie mit "w", "q" und "ready".
+#create Ref
+Henry Buettner
+Karl Schrader
+Henryk Berg
+89
+#create file
+Karikaturisten der DDR
+Theo Immisch
+Lothar Otto
+Henry Buettner
+Karl Schrader
+Henryk Berg
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -4 .ocopy >X1
+#cmp X1 Ref
+#fail
+Ich hoffe, dass Sie erkannt haben, dass die Adressen zur Ausgabe
+der letzten drei Zeilen
+  $-2,$p
+sein muessen.
+#cmp X1 Ref
+#log
+#next
+11.1a 10
+11.2a 5

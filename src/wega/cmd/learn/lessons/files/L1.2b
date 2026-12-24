@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Sie koennen mit dem 'ls'-Kommando auch herausfinden,
+wieviele Files Ihr Verzeichnis enthaelt.
+
+Wieviele Files befinden sich im aktuellen Verzeichnis?
+Lassen Sie sich Ihr Verzeichnis noch einmal anzeigen.
+Die vorhergehende Liste der Files ist nicht mehr aktuell,
+da noch einige Files in das Verzeichnis aufgenommen wurden.
+
+Finden Sie heraus, wieviele Files das Verzeichnis enthaelt.
+Geben Sie 'answer n' ein ,wobei n die Anzahl der Files ist.
+#create a1
+file a1
+#create a2
+file a2
+#create X1
+file a1
+#copyin
+#user
+#uncopyin
+ls | %s/../lcount >X1
+tail -1 .copy >X2
+#cmp X1 X2
+#log
+#next
+2.1a 10
+2.2a 5

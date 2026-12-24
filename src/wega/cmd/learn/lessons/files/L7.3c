@@ -1,0 +1,26 @@
+%s/../newpage
+#print
+Zwischen den Klammern '[]' koennen beliebig viele
+Zeichen stehen.
+Z. B. gilt
+   ab[123456789]
+fuer maximal 9 Namen der folgenden Form:
+   ab1, ab2, ab3, ab4,....
+
+Wieviele der folgenden Namen existieren in Ihrem
+Verzeichnis?
+   p1end, p2end, p3end, p4end, p5end
+Ueberpruefen Sie Ihr Ergebnis mit einem einfachen 'ls'
+und geben Sie dann 'answer n' ein.
+#once #create p1end
+#once #create p3endx
+#once #create p4end
+#once #create p6end
+#copyin
+#user
+#uncopyin
+#match 2
+#log
+#next
+8.1a 10
+8.2a 5

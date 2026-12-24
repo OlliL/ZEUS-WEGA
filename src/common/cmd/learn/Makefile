@@ -1,6 +1,7 @@
 # learn: computer aided instruction, that of UNIX V7 (usr/src/cmd/learn) with the messages of Zilog, the action "ok" and the script commands
-# #nocleanup and #cleanup; learn.c ... 1.1 of 09/13/83: ccvm, libc-v12, ld -i -X, not stripped in ZEUS 3.21. lessons: the courses (C, editor,
-# eqn, files, ftuser, macros, morefiles) as in the root of ZEUS 3.21. Their programs: tee (V7), ftuser/count and ftuser/fetch (07/26/82, their
+# #nocleanup and #cleanup; learn.c ... 1.1 of 09/13/83: ccvm, libc-v12, ld -i -X, not stripped in ZEUS 3.21. The messages stand in messages.h of
+# the system: ../../../zeus/cmd/learn (English), ../../../wega/cmd/learn (German); the courses C, editor, files and morefiles are there too.
+# lessons: the courses for both systems (eqn, ftuser, macros), as in ZEUS 3.21. Their programs: tee (V7), ftuser/count and ftuser/fetch (07/26/82, their
 # text from the binaries): ccv0 without -O, libc-v1, the symbols cut to 8 letters (symcut). See compare/learn/findings.json.
 #
 #   make                       build learn, learntee, count and fetch
@@ -11,6 +12,9 @@
 VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
+
+# the messages of the system (messages.h)
+MSG = -I$(SRCTOP)/$(VARIANT)/cmd/learn
 
 SHELL = /bin/sh
 
@@ -30,9 +34,9 @@ ZMENU = ../zmenu
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o)
 CRT0MODE =
 OBJS = copy.o dounit.o learn.o list.o makpipe.o maktee.o mem.o mysys.o selsub.o selunit.o start.o whatnow.o wrapup.o
-COURSES = C editor eqn files ftuser macros morefiles
+COURSES = eqn ftuser macros
 
-all: learn learntee count fetch getline.o getnum.o
+all: learn learntee count fetch
 
 # linked as cc links (-X), with the start-up file as crt0.o (its name is in the symbol table)
 learn: crt0-learn.o $(OBJS) $(LIBC_V12)
@@ -40,12 +44,12 @@ learn: crt0-learn.o $(OBJS) $(LIBC_V12)
 	$(LD) -X -i -e start -o $@ learn.t/crt0.o $(OBJS) $(LIBC_V12)
 	rm -rf learn.t
 
-$(OBJS): lrnref
+$(OBJS): lrnref $(SRCTOP)/$(VARIANT)/cmd/learn/messages.h vdef
 
 learn.o: lrndef
 
 .c.o:
-	$(CC) $(CFLAGS) -c $(INC) $<
+	$(CC) $(CFLAGS) -c $(MSG) $(INC) $<
 
 learntee: crt0-learntee.o tee.o symcut $(LIBC_V1)
 	[ -d tee.t ] || mkdir tee.t ; cp crt0-learntee.o tee.t/crt0.o
@@ -77,13 +81,6 @@ fetch.o: fetch.c
 symcut: $(ZMENU)/symcut.c
 	$(CC) -O -o $@ $(INC) $(ZMENU)/symcut.c
 
-# the objects of the course C are those of a PDP-11 in ZEUS 3.21 (issue #681)
-getline.o: pdp11/getline
-	cp pdp11/getline $@
-
-getnum.o: pdp11/getnum
-	cp pdp11/getnum $@
-
 crt0-learn.s crt0-learntee.s crt0-learncount.s crt0-learnfetch.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
@@ -102,14 +99,18 @@ install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/learn/play
 	cp learn $(PREFIX)/usr/bin/learn ; chmod 755 $(PREFIX)/usr/bin/learn
 	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(PREFIX)/usr/lib/learn/$$d ; cp lessons/$$d/* $(PREFIX)/usr/lib/learn/$$d ; chmod 644 $(PREFIX)/usr/lib/learn/$$d/* ; done
-	for f in Linfo Xinfo ; do cp lessons/$$f $(PREFIX)/usr/lib/learn/$$f ; chmod 644 $(PREFIX)/usr/lib/learn/$$f ; done
-	for f in getline.o getnum.o ; do cp $$f $(PREFIX)/usr/lib/learn/C/$$f ; chmod 644 $(PREFIX)/usr/lib/learn/C/$$f ; done
 	cp learntee $(PREFIX)/usr/lib/learn/tee ; chmod 755 $(PREFIX)/usr/lib/learn/tee
 	for f in count fetch ; do cp $$f $(PREFIX)/usr/lib/learn/ftuser/$$f ; chmod 755 $(PREFIX)/usr/lib/learn/ftuser/$$f ; done
 	cd $(PREFIX)/usr/lib/learn ; chmod 755 . play $(COURSES)
 
 clean:
-	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o getline.o getnum.o crt0-learn*.o crt0-learn*.s
+	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o vdef crt0-learn*.o crt0-learn*.s
 	rm -rf learn.t tee.t count.t fetch.t
 
-.PHONY: all install clean
+# vdef is made new when the system changes: learn is compiled again with the messages of the other one
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:
+
+.PHONY: all install clean FORCE

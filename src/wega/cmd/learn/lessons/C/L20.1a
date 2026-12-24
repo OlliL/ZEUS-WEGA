@@ -1,0 +1,104 @@
+#print
+
+
+
+
+Lektion 20.1a
+Schreiben Sie ein Programm , das eine Liste positiver Zahlen liest
+und das dieselben in aufsteigender Folge sortiert.
+Drucken Sie die Zahlen 5-stellig (in printf %5d) und jede auf einer neuen
+Zeile. Beenden Sie das Lesen, wenn getnum die null erreicht.
+Uebersetzen und testen Sie und beenden Sie mit "ready".
+  Druecken Sie die HOLD-Taste, noch vor ready!
+#once #create Ref
+    1
+    3
+    4
+    9
+   11
+   12
+   13
+   14
+   15
+   16
+   17
+   20
+   34
+   71
+  200
+  225
+  250
+  275
+  300
+ 4095
+ 7111
+16384
+#once cp %s/getnum.o .
+#once #create zahlen
+4 20 3 200 16384 4095 71 11 12 13 14
+15 16 17 34 9 7111 300 275 250 225 1
+#user
+a.out <zahlen >xxx
+#cmp xxx Ref
+#succeed
+/*  es geht z.B. so: */
+main()
+{
+     einglist();
+     sortlist();
+     drucklist();
+}
+int n;
+int list[1000];
+ 
+einglist()
+{
+   while ((list[n]=getnum()) >= 0)
+     n++;
+}
+sortlist()
+{
+   scheinsort(list,n);
+}
+/* dies ist ein Scheinsortieren, nur fuer das Verarbeiten einer Liste
+   mit integers. Obwohl Sie es wahrscheinlich nicht aus dem Stegreif
+schreiben koennten, sollten Sie doch wissen, wo es zu finden ist -
+   es ist nur eine Winzigkeit mehr codiert, als ein 'bubble sort'
+   (jede Zahl wird einzeln sortiert) aber viel schneller 
+   (n**1.5 bis n**2)  .  */
+scheinsort(v, n)  /* sortieren v[0]...v[n-1] in aufsteig. Folge */
+int v[], n;
+{
+   int loch, i, j, temp;
+   for (loch = n/2; loch >0; loch /= 2)
+    for (i = loch; i < n; i++)
+       for (j=i-loch; j>=0 && v[j]>v[j+loch]; j-=loch) {
+         temp = v[j];
+         v[j] = v[j+loch];
+         v[j+loch] = temp;
+      }
+}
+
+drucklist()
+{
+  int i;
+  for(i=0; i<n; i++)
+     printf("%5d\n",list[i]);
+}
+/* dies ist ein groesserer 'bubble sort' der perfekt genug fuer dieses Problem
+   waere, aber der nicht fuer groessere jobs zu empfehlen waere . 
+sortlist()
+{
+  int i, j, k;
+  for(i=0; i<n; i++)
+      for(j=n-1; j>0; j--)
+         if (list[j-1] > list[j]) {
+            k=list[j];
+            list[j] = list[j-1];
+            list[j-1] = k;
+            }
+}
+ ****/
+#log
+#next
+30.1a 10

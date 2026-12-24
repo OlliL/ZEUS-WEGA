@@ -1,0 +1,14 @@
+%s/../newpage
+#print
+Ist das Kommando
+  cat <file
+identisch mit
+  cat file
+Antworten Sie mit 'yes' oder 'no'.
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+4.1b 10

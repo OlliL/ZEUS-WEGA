@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]selunit.c\t1.1  09/13/83 15:42:42 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 #include "lrnref"
 
 int	nsave	= 0;
@@ -15,7 +16,7 @@ selunit()
 	static char saved[20];
 
 	while (ask) {
-		printf("--What lesson?  ");
+		printf(M_WHATLES);
 		fflush(stdout);
 		gets(dobuff);
 		if (strcmp(dobuff, "bye") == 0)
@@ -24,7 +25,7 @@ selunit()
 		sprintf(s, "../../%s/L%s", sname, dobuff);
 		if (access(s, 04) == 0)
 			return;
-		printf("--Sorry. No such lesson.\n");
+		printf(M_NOLES);
 	}
 	alts = 0;
 retry:
@@ -33,7 +34,7 @@ retry:
 		sprintf(fnam, "../../%s/L%s", sname, level);
 		f = fopen(fnam, "r");
 		if (f==NULL) {
-			fprintf(stderr, "No script for lesson %s.\n", level);
+			fprintf(stderr, M_NOSCRL, level);
 			wrapup(1);
 		}
 		while (fgets(zb, 200, f)) {
@@ -43,7 +44,7 @@ retry:
 		}
 	}
 	if (feof(f)) {
-		printf("--Congratulations for finishing the course.\n");
+		printf(M_CONGR);
 		fflush(stdout);
 		todo = 0;
 		return;
@@ -72,8 +73,8 @@ retry:
 	}
 	if (best <0) {
 		/* lessons exhausted or missing */
-		printf("--Sorry, there are no alternative lessons here.\n");
-		printf("--See someone for help.\n");
+		printf(M_NOALT);
+		printf(M_HELP);
 		fflush(stdout);
 		todo = 0;
 		return;

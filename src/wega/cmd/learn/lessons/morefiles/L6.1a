@@ -1,0 +1,47 @@
+%s/../newpage
+#print
+Es ist natuerlich trotzdem moeglich, mit Hilfe von '<'
+und '>' an einem Ende der Pipeline von einem File zu
+lesen und am anderen Ende der Pipeline auf ein File
+auszugeben.
+
+In Ihrem Verzeichnis gibt es zwei Files, deren Namen mit
+'lit' beginnen. Speichern Sie die letzten 15 Zeilen
+dieser beiden Files (zusammen) im File 'last' ab.
+Anschliessend geben Sie 'ready' ein.
+#create lit1
+In einer Kleinstadt kommt waehrend einer Unterrichtsstunde
+der Schulrat zur Ueberpruefung der Deutschkenntnisse in
+eine Klasse und fragt den Schueler Reiner, was er ueber
+Kleists 'Zerbrochenen Krug' wisse. Verlegen stottert der
+Zwoelfjaehrige: 'Herr Schulrat, ich - ich hab' ihn nicht
+kaputtgemacht.' Konsterniert ueber die Unkenntnis wendet
+der Schulrat sich an den dabeistehenden Lehrer. Dieser
+jedoch bestaetigt mit voller Ueberzeugung, dass er den
+Reiner und dessen Familie gut kenne und man daher Reiner
+wohl glauben koenne. Kopfschuettelnd eilt der Schulrat zum
+Direktor, um ihm den Fall vorzutragen. Der Direktor, ein
+alter Herr, gibt dem Schulrat fuenf Mark und den guten Rat,
+dafuer einen neuen Krug zu kaufen und die Sache auf sich
+beruhen zu lassen. Total verwirrt nimmt der Schulrat die
+fuenf Mark und geht nach Hause. Zufaellig trifft er
+unterwegs den Kulturbeauftragten der Stadt. Diesem berich-
+tet er empoert ueber den erschuetternden Fall und erhaelt
+die niederschmetternde Antwort: 'Wenn der Direktor Ihnen
+das Geld gab, wird er es wohl gewesen sein, der den Krug
+zerbrochen hat.'
+#create lit2
+Seinem leiblichen Umfang entsprechend benoetigte Leo
+Slezack auch im Zugabteil einen entsprechenden Lebens-
+raum. Als er nach Absolvierung seines Gastspiels in Wien
+zu Filmaufnahmen nach Babelsberg reisen musste, liess er
+sich vom Theaterdiener gleich zwei Plaetze im Berliner
+D-Zug reservieren. Freudestrahlend brachte ihm der Diener
+die beiden Karten: 'A Glueck haben's, Herr von Slezack,
+zwei Fensterplaetz' hab' ich fuer Sie erwischt.'
+#user
+cat lit* | tail -15 >X1
+#cmp X1 last
+#log
+#next
+6.1b 10

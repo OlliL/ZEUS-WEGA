@@ -1,0 +1,24 @@
+%s/../newpage
+#print
+Der Editor ed verarbeitet ein Kommando pro Zeile, genau wie
+andere WEGA-Programme. Diese Editor-Subkommandos sind spezielle
+Kommandos, die nur in der Editor-Umgebung wirksam sind.
+Darunter gibt es ein Kommando, das in jeder Editor-Sitzung
+als letztes Kommando eingegeben wird - das Kommando 'q', wodurch
+die Editorarbeit beendet und zur normalen Arbeit des Kommando-
+interpreters (Shell) uebergegangen wird.
+Ich rufe jetzt fuer Sie den Editor auf und Sie geben 'q' ein,
+um die Editorarbeit wieder zu beenden. Hat dann der Kommando-
+interpreter das Symbol '$' ausgegeben, geben Sie bitte noch
+"ready" ein.
+#create junk
+Sie befinden sich jetzt in der Editor-Umgebung.
+#pipe
+ed - junk
+1p
+#user
+#unpipe
+#cmp junk junk
+#log
+#next
+3.1b 5

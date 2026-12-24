@@ -1,0 +1,17 @@
+%s/../newpage
+#print
+Der Editor und die Shell (der normale Kommandointerpreter)
+akzeptieren unterschiedliche Kommandos:
+Die "shell" (die Sie durch "$" zu einer Eingabe auffordert)
+versteht "ls", "mv", "cp", "date" usw., der Editor "w", "q" usw.
+
+Wer versteht "diff"?
+Geben Sie "answer shell" oder "answer editor" ein.
+#copyin
+#user
+#uncopyin
+#match shell
+#log
+#next
+4.2b 5
+4.1b 10

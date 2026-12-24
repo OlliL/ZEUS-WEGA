@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Probieren Sie das gleich nochmal, aber geben Sie diesmal die
+fuenfte Zeile des Files aus.
+Dann geben Sie wieder "w", "q" und "ready" ein.
+#create Ref
+Lewis Carroll
+96
+#create file
+Johann-Wolfgang Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Lewis Carroll
+Stanislaw Lem
+#print file
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -2 .ocopy >X2
+#cmp Ref X2
+#log
+#next
+7.1a 10

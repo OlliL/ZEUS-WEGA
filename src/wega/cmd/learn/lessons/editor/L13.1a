@@ -1,0 +1,36 @@
+%s/../newpage
+#print
+Erinnern Sie sich, dass wir gesagt hatten, dass Sie die Zeilennummer
+der letzten Zeile nicht wissen muessen, da Sie sich mit "$" immer
+darauf beziehen koennen. Nehmen wir aber an, Sie wollen wissen,
+wie lang Ihr File ist, d. h. welche Nummer die letzte Zeile hat.
+Das Kommando
+  $=
+gibt Ihnen die Zeilennummer der letzten Zeile des Files
+und somit die Anzahl der Zeilen aus.
+Wieviele Zeilen hat das File "henry"? Sie koennen das Ergebnis
+sowohl mit dem Editor, "$=", aber auch mit dem "cat"-Kommando erhalten.
+Verlassen Sie gegebenenfalls den Editor mit "w", "q" und antworten
+Sie mit "answer N", wobei N die Anzahl der Zeilen ist.
+#create henry
+eins
+drei
+fuenf
+sieben
+neun
+elf
+dreizehn
+#copyin
+#pipe
+#user
+#unpipe
+#uncopyin
+#succeed
+Ihre Antwort ist richtig. Aber natuerlich gibt es in WEGA auch noch
+eine elegantere Loesung: das Kommando "wc henry"
+(wc = wordcount - Wortzaehlung) zaehlt automatisch
+auch die Zeilen eines Files. (s. Kurs morefiles).
+#match 7
+#log
+#next
+14.1a  10

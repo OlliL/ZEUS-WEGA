@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]maktee.c\t1.1  09/13/83 15:24:28 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 #include "signal.h"
 #include "lrnref"
 
@@ -22,7 +23,7 @@ maktee()
 		dup(in);
 		close(in);
 		execl (tee, "lrntee", 0);
-		fprintf(stderr, "Tee exec failed\n");
+		fprintf(stderr, M_NOTEE);
 		exit(1);
 	}
 	close(in);
@@ -30,7 +31,7 @@ maktee()
 	oldout = dup(1);
 	close(1);
 	if (dup(out) != 1)
-		fprintf(stderr, "Error making tee for copyout\n");
+		fprintf(stderr, M_TEEPIPE);
 	close(out);
 	return(1);
 }

@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Ihr Verzeichnis enthaelt nur eines der folgenden Files:
+'richard', 'robert', 'ralph', 'roger'.
+Finden Sie heraus, welches File existiert. Geben Sie
+den Inhalt des gefundenen Files auf ihren Bildschirm aus.
+(Erinnern Sie sich an das 'cat'-Kommando?)
+Geben Sie anschliessend 'ready' ein.
+#create robert
+Das ist der Inhalt des Files 'robert',
+den sie ueber Bildschirm ausgeben sollten.
+#copyin
+#user
+#uncopyin
+grep 'cat rob' .copy >/dev/null
+#log
+#next
+5.1a  10

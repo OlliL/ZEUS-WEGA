@@ -1,0 +1,56 @@
+#print
+
+
+
+
+Lektion 31.1a
+Schreiben Sie eine Funktion namens "umk(s)",
+die die Folge "s" an Ort
+und Stelle umkehrt. Das file das diese Funktion enthaelt, soll
+"umk.c" heissen.
+Wenn Sie dann alles erledigt haben, ----> "ready".
+#once #create Ref
+cbax0987654321
+#create quell.c
+main() {
+  char *s1, *s2, *s3, *s4;
+  s1 = "abc";
+  s2 = "x";
+  s3 = "";
+  s4 = "1234567890";
+  umk(s1);
+  umk(s2);
+  umk(s3);
+  umk(s4);
+  printf(s1);
+  printf(s2);
+  printf(s3);
+  printf(s4);
+  printf("\n");
+}
+#user
+cc quell.c umk.o
+a.out >dumm
+#cmp dumm Ref
+#succeed
+Jawohl, so geht es.
+Aber so geht es auch:
+
+umk(s)
+char *s;
+{
+  char *p;
+  int t;
+  for (p=s; *p; p++)
+   ;
+  for (p--; p>s; p--, s++) {
+      t = *p;
+      *p = *s;
+      *s = t;
+   }
+}
+#fail
+Jetzt nehmen Sie Ihr Gehirnschmalz mal etwas mehr zusammen und schon geht es.
+#log
+#next
+32.1a 10

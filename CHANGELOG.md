@@ -46,7 +46,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **labelit**: knows the names of streamer and cartridge tape drives and the tapes of `finc`; `-n FF_INODE` writes the i-node number for `ff` on a tape; shows the number of i-nodes.
 - **last** (new): lists who logged in and out, the newest first; for all, or for the users and terminals named; `-f FILE` reads another file than `/usr/adm/wtmp`.
 - **learn** (new): lessons at the terminal: `learn` asks for the course (files, morefiles, editor, macros, eqn, C, and ftuser for first-time users), explains, lets the user try and checks the result; a course can be
-  continued at a lesson number. Of UNIX V7, with a course and messages of Zilog.
+  continued at a lesson number. Of UNIX V7, with a course and messages of Zilog. WEGA speaks German: the messages and the courses files, morefiles, editor (shorter than the
+  English one) and C; ftuser, macros and eqn are English.
 - **leave** (new): reminds you to go at a given time (`leave hhmm`): 5 minutes and 1 minute before, at the time, then every minute until you log out.
 - **m4**: the name `unix` is defined, so a file can test for it with `ifdef`.
 - **mount**, **umount**, **setmnt**: the table of mounted file systems holds 64 entries (WEGA 3.1: 40).
@@ -176,7 +177,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
 - **greek**: the terminals hp, 2621, 2640, 2645, 4014 and tek do not work, the programs for them are missing ([#639]).
 - **learn**: only root can take a lesson, until the administrator lets everybody write in /usr/lib/learn/play (`chmod 777`) ([#691]).
-- **learn**: never ends when its input ends (^D) at a question ([#680]); ten lessons of the course C hand out object files that the linker cannot read ([#681]).
+- **learn**: never ends when its input ends (^D) at a question ([#680]). Only ZEUS: ten lessons of the course C hand out object files that the linker cannot read ([#681]); four
+  lessons of files and morefiles never take the right answer, because the program `lcount` is missing ([#692]).
 - **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault, and file names of more than 63 letters
   can do so too ([#679]).
 - **/usr/lib/tmac/tmac.org** (new): has no effect, the file with its macros is missing ([#638]).
@@ -380,3 +382,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#687]: https://github.com/OlliL/ZEUS-WEGA/issues/687
 [#688]: https://github.com/OlliL/ZEUS-WEGA/issues/688
 [#691]: https://github.com/OlliL/ZEUS-WEGA/issues/691
+[#692]: https://github.com/OlliL/ZEUS-WEGA/issues/692

@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Sie haben bisher nur in leere Files etwas eingefuegt. Auch
+in existierende Files koennen Sie an beliebigen Stellen
+Text einfuegen.
+Geben Sie eine Zeilenadresse vor "a" an, wird der Editor
+den Text nach der adressierten Zeile einfuegen:
+  3a
+  Unterschrift
+  .
+fuegt nach Zeile 3 die Zeile "Unterschrift" ein. Welche Nummer
+wird die eingefuegte Zeile erhalten? Geben Sie "answer N" ein.
+#pipe
+#copyin
+#user
+#uncopyin
+#unpipe
+#match 4
+#log
+#next
+16.1c 10

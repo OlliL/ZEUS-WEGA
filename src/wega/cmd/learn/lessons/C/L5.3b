@@ -1,0 +1,35 @@
+#print
+
+
+
+
+Lektion 5.3b (- zu Kap. 1.5)
+Die naechste Aufgabe soll darin bestehen, dass ein Programm zu schreiben ist,
+welches die Anzahl aller Vokale eines Eingabefiles bekanntgibt.
+Denken Sie an die EOF-Bedingung!
+Und vergessen Sie nicht "ready", wenn Sie fertig sind.
+#create Ref
+Wenn sie in ein Lesekabinett oder in ein Cafe gehen, so schuetzen Sie
+eine Erkaeltung vor, husten Sie haeufig; dann koennen Sie ihren neuen
+Hut auf dem Kopf behalten. Noch nuetzlicher ist es in Gasthaeusern.
+#user
+a.out <Ref >test
+grep 74 test >/dev/null
+#succeed
+Dies ist eine Moeglichkeit:
+ #include <stdio.h>
+main()
+{
+     int zv, c;
+     zv = 0;
+     while ((c = getchar()) != EOF)
+          if (c=='a' || c=='e' || c=='i' || c=='o' || c=='u'
+           || c=='A' || c=='E' || c=='I' || c=='O' || c=='U')
+          zv++;
+     printf("%d\n", zv);
+}
+#fail
+Haben Sie auch an die Grossbuchstaben gedacht?
+#log
+#next
+5.3c 10

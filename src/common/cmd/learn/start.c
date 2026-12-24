@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]start.c\t1.1  09/13/83 13:41:32 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 #include "lrnref"
 #define	ND	64
 
@@ -18,7 +19,7 @@ char *lesson;
 	n = read(f, dv, ND*sizeof(*dp));
 	n /= sizeof(*dp);
 	if (n==ND)
-		fprintf(stderr, "Lesson too long\n");
+		fprintf(stderr, M_LONG);
 	dm = dv+n;
 	for(dp=dv; dp<dm; dp++)
 		if (dp->inode && !leavefiles) {
@@ -35,7 +36,7 @@ char *lesson;
 	sprintf(where, "../../%s/L%s", sname, lesson);
 	if (access(where, 04)==0)	/* there is a file */
 		return;
-	fprintf(stderr, "No lesson %s\n",lesson);
+	fprintf(stderr, M_NOLES2,lesson);
 	wrapup(1);
 }
 

@@ -1,0 +1,49 @@
+#print
+
+
+
+Lektion 12.1b
+Das Unterprogramm getnum() gibt bei Erkennen des Dateiendes den Wert -1
+an das Programm zurueck.
+Nutzen Sie dies, um eingegebene numerische Werte folgendermassen auszu-
+werten:
+
+wenn die Zahl > 0 und <= 100   "klein"
+wenn die Zahl >100 und <= 1000   "gross"
+wenn die Zahl >1000   "riesig"
+Die Begriffe klein, gross und riesig sollen also auf dem Terminal erscheinen.
+#
+cp %s/getnum.o .
+cp %s/getnum.c .
+#create Ref
+1004
+30
+478
+2
+#create Ref1
+riesig
+klein
+gross
+klein
+#user
+a.out <Ref >test
+#cmp Ref1 test
+#succeed
+Selfcontrol:
+
+main()
+{
+    int n;
+    while ((n = getnum()) >= 0)
+          if (n > 0 && n <= 100)
+              printf("klein\n");
+          else if (n > 100 && n <= 1000)
+              printf("gross\n");
+          else if (n > 1000)
+              printf("riesig\n");
+}
+Das letzte if kann nicht einfach weggelassen werden, da negative Zahlen
+unberuecksichtigt bleiben.
+#log
+#next
+13.1a  10

@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Hier folgt ein abschliessendes Beispiel:
+Ihr Verzeichnis enthaelt nur ein File.
+Finden Sie den Namen dieses Files heraus und rufen
+Sie dann fuer dieses File den Editor auf.
+Lassen Sie sich den gesamten Fileinhalt anzeigen.
+Danach fuegen Sie bitte folgende Zeilen an das Fileende an:
+Meier,     Margit     Dipl.-Math.           432
+Mueller,   Joachim    Prof. Dr. rer. nat.   ---
+Loeschen Sie danach die Zeile, die mit "G" beginnt.
+Bringen Sie die am Ende angefuegten Zeilen an die richtige
+Position im File. Abschliessend fuegen Sie am Ende der Zeilen,
+die keinen "*" enthalten, die Zeichenkette "   TUK" an.
+Schreiben Sie das File zurueck und geben Sie "ready" ein.
+(Sie koennen jederzeit Zwischenkontrollen ausfuehren.
+Vielleicht ist es aber hier sinnvoll, sich wichtige Punkte
+der Aufgabenstellung zu notieren!)
+#create beispiel
+Anton,     Guenter    Dipl.-Ing.            538
+Graf,      Kurt       ***                   258
+Fischer,   Karla      Dr.-oec.              466
+Schmidt,   Rolf       Prof. Dr. rer. nat.   233
+Wagner,    Ingrid     ***                   367
+#create Ref
+Anton,     Guenter    Dipl.-Ing.            538   TUK
+Fischer,   Karla      Dr.-oec.              466   TUK
+Meier,     Margit     Dipl.-Math.           432   TUK
+Mueller,   Joachim    Prof. Dr. rer. nat.   ---   TUK
+Schmidt,   Rolf       Prof. Dr. rer. nat.   233   TUK
+Wagner,    Ingrid     ***                   367
+#user
+cmp beispiel Ref
+#log

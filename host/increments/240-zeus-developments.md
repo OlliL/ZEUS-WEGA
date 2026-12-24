@@ -49,4 +49,7 @@ byte-identical with ZEUS 3.21.
 - 2026-12-24: a German learn for the WEGA/VMX exists (owner's archive, 1988/89, two states). The newer tree `unixlear` fits our lessons: same lesson numbers and mostly the
   same steps: files 75 of 75, morefiles 45 of 45, editor 164 of 242 (complete in itself, ends earlier), C 51 of 59 with 10 of its own; no eqn, macros, ftuser. Tried with our
   learn on WEGA: files, C, editor run on from lesson to lesson. It needs /usr/lib/learn/newpage (a script with `true`); 14 lessons speak of VMX. The messages of learn are translated there too.
-  Proposed for WEGA, the owner decides: the German lessons in src/wega, the English ones for ZEUS.
+  Done (owner: yes): the program with eqn, ftuser, macros stays in src/common/cmd/learn; messages.h and the courses files, morefiles, editor, C are in src/zeus/cmd/learn (English)
+  and src/wega/cmd/learn (German, with lcount and newpage). VMX is WEGA there. Checked: every one of the 345 lessons started by our learn; the 34 sample programs of the course C given
+  as the answer: taken, after corrections of the old texts (typing errors in the samples, `#print` with tabs behind it, 13.1a had no check). `learn COURSE N` begins with the lesson behind N.
+  Issue #692 (lcount is missing in ZEUS).

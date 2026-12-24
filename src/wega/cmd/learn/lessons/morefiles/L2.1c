@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Fertigen Sie jetzt eine Liste der Files an, deren Namen
+mit 'memo' beginnen, die aber gleichzeitig nach dem Datum
+der letzten Modifikation sortiert sein soll. Durch das
+Kommando   'ls -t'   erscheint das zuletzt modifizierte
+File in der Ausgabeliste an erster Stelle.
+Speichern Sie diese Liste in das File 'gorp' ab und geben
+Sie dann 'ready' ein.
+#create memo1
+erste zeile
+#create memo3
+dritte zeile
+#create memo2
+zweite zeile
+#user
+ls -t memo* >X1
+#cmp X1 gorp
+#log
+#next
+2.1d 10

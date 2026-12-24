@@ -1,0 +1,23 @@
+%s/../newpage
+#print
+Wieviele Zeilen insgesamt enthalten die zwei Files mit
+den Namen 'lita' und 'litb' in Ihrem Verzeichnis?
+Verwenden sie 'wc'.
+Geben Sie 'answer N' ein, wobei 'N' die Gesamtanzahl der
+Zeilen ist.
+#create lita
+boehm,b.w.,software engineering economics,englewood cliffs:prentice hall 1981
+bonanni,l.e.,salemi,c.a.,source code control system,user's guide,in:programmer's manual for unix system iii,vol.2b,murray hill:bell telephone laboratories 1981
+bourne,s.r.,an introduction to the unix shell,unix 7.programmer's manual vol.2,1979,**mc**pr**
+bourne,s.r.,the unix shell, bstj 57,6(1978),1971-1990,**mc**pk**
+bourne,s.r.,the unix system,addison wesley,publ.comp. ,1983
+#create litb
+branstad,m.a.,adrion,w.r.,nbs workshop report on programming environments,software engineering notes 6(1981),1-76
+brooksby,c.,two iapx 286-based computers feature unix system v,electronics,18(sep.8 1983),110-111,**ee**pk**
+#copyin
+#user
+#uncopyin
+#match 7
+#log
+#next
+4.1f 10

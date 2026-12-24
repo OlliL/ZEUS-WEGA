@@ -1,0 +1,40 @@
+%s/../newpage
+#print
+Wie waehlt nun der  ed  eine auszugebende Zeile aus? Er merkt sich
+immer eine sogenannte "aktuelle Zeile", das ist bei Beginn der
+Arbeit z. B. immer die letzte Zeile. Sie koennen sich aber auch
+jede beliebige Zeile anzeigen lassen. Zum Beispiel gibt das
+Kommando
+
+3p
+
+die dritte Zeile des Files aus und
+
+1p
+
+gibt die erste Zeile des Files aus. Ich rufe jetzt fuer Sie den
+Editor auf. Sie lassen sich die erste Zeile des Files ausgeben,
+anschliessend geben Sie erst 'w', dann 'q' und dann wie ueblich
+'ready' ein.
+#create Ref
+Johann-Wolfgang Goethe
+96
+#create file
+Johann-Wolfgang Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Lewis Carroll
+Stanislaw Lem
+#print file
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -2 .ocopy >X2
+#cmp Ref X2
+#log
+#next
+6.2b 5

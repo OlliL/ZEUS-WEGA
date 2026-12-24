@@ -1,0 +1,13 @@
+%s/../newpage
+#print
+Passt der Name 'axx' auf das Muster '?xx' ?
+Probieren Sie, bevor Sie 'yes' oder 'no' eingeben.
+#create bxx
+#create axx
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+5.1e 0

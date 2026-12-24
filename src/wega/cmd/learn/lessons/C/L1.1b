@@ -1,0 +1,34 @@
+#print
+
+
+
+
+Lektion 1.1b (- zu Kapitel 1.1)
+Schreiben Sie ein Programm, welches zwei Zeilen druckt.
+In der ersten Zeile soll 'Gruess Dich' stehen und in der zweiten 'Mach's gut'.
+Vergessen Sie nicht das Newline-Zeichen!
+Wenn Sie es uebersetzt und getestet haben, geben Sie bitte 'ready' ein.
+#create Ref
+Gruess Dich
+Mach's gut
+#user
+a.out >test
+#cmp test Ref
+#succeed
+Hier finden Sie eine moegliche Loesung zum Vergleich:
+
+      
+main()
+{
+       printf("Gruess Dich\n");
+       printf("Mach's gut\n");
+}
+
+Sie koennen auch beide Zeilen durch einen Befehl drucken:
+
+      printf  ("Gruess Dich\nMach's gut\n");
+
+Nur ist dies unuebersichtlicher.
+#log
+#next
+1.1c 10

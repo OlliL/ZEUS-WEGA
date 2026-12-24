@@ -1,0 +1,26 @@
+%s/../newpage
+#print
+Im Normalfall aendert das "s"-Kommando nur das
+erste Auftreten einer Zeichenkette in der Zeile.
+Wenn Sie nach dem "s"-Kommando ein "g" angeben,
+wie bei
+  s/Ei/Kueken/g
+wird in der aktuellen Zeile aus JEDEM "Ei" ein "Kueken".
+Aendern Sie jedes "rot" des Files "probe" in "gruen".
+Schreiben Sie das File zurueck und beenden Sie
+mit "ready".
+#create Ref
+gruenlicht, gruenkopf
+erdbeergruen, gruener Stift, gruene Hose
+gruenes Buch, blutgruen, gruene Tinte
+himbeergruen, Morgengruen, Abendgruen
+#create probe
+rotlicht, rotkopf
+erdbeerrot, roter Stift, rote Hose
+rotes Buch, blutrot, rote Tinte
+himbeerrot, Morgenrot, Abendrot
+#user
+#cmp probe Ref
+#log
+#next
+43.1a 10

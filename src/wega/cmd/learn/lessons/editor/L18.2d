@@ -1,0 +1,13 @@
+%s/../newpage
+#print
+Welches Kommando muessen Sie eingeben, um vor der drittletzten
+Zeile eines Files Text einzufuegen? Geben Sie "answer XXX",
+wobei XXX das gesuchte Kommando ist.
+#copyin
+#user
+#uncopyin
+#match $-2i
+#match $-3a
+#log
+#next
+18.2e 5

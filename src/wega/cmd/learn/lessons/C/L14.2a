@@ -1,0 +1,30 @@
+#print
+
+
+
+
+Lektion 14.2a
+Mit Hilfe der 'getnum' Routine in 'getnum.o' ist ein Programm zu erstellen,
+welches die Summe aus positiven Zahlen bildet.
+Wenn eine negative Zahl oder eine 0 auftaucht,soll die Eingabe beendet sein.
+#create Ref
+3 345 76 92 6 7465 0 3
+#       
+cp %s/getnum.o .
+#user
+a.out <Ref >xxx
+grep 7987 xxx >/dev/null
+#succeed
+main() {
+      int s, n;
+      s = 0;
+      while ((n = getnum()) > 0)
+              s += n;
+      printf("Die Summe betraegt %d .\n", s);
+}
+#fail
+Bleiben Sie ganz ruhig und versuchen Sie es noch mal.
+#log
+#next
+14.2b 5
+15.1a 10

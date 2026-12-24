@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Mit dem Kommando 'ls' koennen Sie sich die Namen der in
+Ihrem Verzeichnis enthaltenen Files anzeigen lassen.
+Gibt es in Ihrem Verzeichnis ein File mit dem Namen
+'dummy'?
+Finden Sie das heraus und geben Sie anschliessend
+'answer yes' oder 'answer no' ein.
+#create testfile1
+#create testfile2
+#copyin
+#user
+#uncopyin
+#match no
+#log
+#next
+2.1a 10
+2.2a 5

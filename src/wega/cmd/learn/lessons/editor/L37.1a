@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Wie bei vielen anderen Kommandos koennen Sie auch
+bei dem "s"-Kommando einen Adressbereich angeben.
+Zum Beispiel aendert
+ 1,5s/Hase/&n/
+in den ersten fuenf Zeilen des Files "Hase" in "Hasen"
+Und zwar in jeder Zeile genau die erste Zeichenkette "Hase",
+die erkannt wird (wenn vorhanden).
+Ersetzen Sie in jeder Zeile des Files "text" "katze" durch "kaninchen".
+Schreiben Sie das File zurueck und geben Sie "ready" ein.
+#create Ref
+Hauskaninchen
+Feldkaninchen
+Angorakaninchen
+Wildkaninchen
+Zwergkaninchen
+#create text
+Hauskatze
+Feldkatze
+Angorakatze
+Wildkatze
+Zwergkatze
+#user
+#cmp text Ref
+#log
+#next
+38.1a 10

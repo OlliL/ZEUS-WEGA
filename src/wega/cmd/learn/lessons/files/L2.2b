@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Und nun enthaelt Ihr Verzeichnis ein File, dessen Name
+mit 'a' beginnt (wie z. b.: 'adam','arthur', usw.).
+
+Finden Sie diesen Namen und aendern Sie ihn um in
+'martin', dann geben Sie 'ready' ein. Uebrigens, falls be-
+reits ein File mit dem Name 'martin' vorhanden ist, so
+wird der alte Inhalt mit dem neuen Inhalt ueberschrieben!
+#create andrew
+nonsense
+#user
+test -r martin
+#fail
+Erinnern Sie sich, dass das Kommando 'ls' Ihnen alle File-
+namen innerhalb Ihres Verzeichnisses auslistet? Benutzen
+Sie es jetzt, um sich darueber zu informieren, welche
+Files in ihrem Verzeichnis enthalten sind. Anschliessend
+nutzen Sie das Kommando 'mv', um das File, dessen Name
+mit 'a' beginnt, umzubenennen in 'martin'.
+#log
+#next
+3.1a 10
+3.2a 5
+3.3a 2

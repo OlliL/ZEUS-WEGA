@@ -1,0 +1,132 @@
+%s/../newpage
+#print
+Mit dem Kommando 'pr' kann man ein File jedoch nicht nur
+einfach ausgeben, sondern auch von den weiteren Service-
+moeglichkeiten, die 'pr' bietet, Gebrauch machen.
+Sehr haeufig wird dabei die mehrspaltige Ausgabe benutzt.
+Gesteuert wird das durch Angabe eines Flags (wahlfreies
+Argument):
+   pr -3 filenamen
+gibt den Inhalt der angegebenen Files in 3 Spalten aus,
+und
+   pr -5 filenamen
+gibt in 5 Spalten aus.
+Sie koennen anstelle von 3 und 5 auch andere Werte
+benutzen; die Zahl sollte aber geeignet gewaehlt sein,
+damit die Spalten nicht zu schmal werden.
+Beachten Sie, dass das wahlfreie Argument stets vor
+den Filenamen steht.
+
+Ihr Verzeichnis enthaelt ein File mit einer Wortliste.
+Finden Sie diese Liste, geben Sie sie in 2 Spalten aus
+und finden Sie heraus, welches Wort am Anfang der
+zweiten Spalte steht. Geben Sie 'answer WORD' ein,
+wobei 'WORD' das gesuchte Wort ist.
+#create wordlist
+a
+aardvark
+aardwolf
+aaron
+aaronic
+ab
+aba
+abaca
+abaci
+aback
+abacus
+abacuses
+abaft
+abalone
+abandon
+abandoned
+abandoner
+abandonment
+abase
+abasement
+abash
+abashment
+abate
+abatement
+abater
+abatis
+abatises
+abattoir
+abaxial
+abbacy
+abbasid
+abbatial
+abbe'
+abbess
+abbevillian
+abbey
+abbot
+abbreviate
+abbreviation
+abbreviator
+abby
+abc
+abcs
+abc's
+abdicable
+abdicate
+abdication
+abdicator
+abdomen
+abdominal
+abdominally
+abdominous
+abduce
+abducent
+abduct
+abduction
+abductor
+abeam
+abecedarian
+abed
+abel
+abele
+abelmosk
+aberrance
+aberrancy
+aberrant
+aberrantly
+aberration
+aberrational
+abet
+abetment
+abetted
+abetter
+abetting
+abettor
+abeyance
+abeyant
+abhominable
+abhor
+abhorred
+abhorrence
+abhorrent
+abhorrently
+abhorrer
+abhorring
+abib
+abidance
+abide
+abided
+abider
+abiding
+abigail
+abigail
+ability
+abiogeneses
+abiogenesis
+abiogenetic
+abiogenetical
+abiogenetically
+abiogenist
+#copyin
+#user
+#uncopyin
+#match abib
+#log
+#next
+3.1e 10

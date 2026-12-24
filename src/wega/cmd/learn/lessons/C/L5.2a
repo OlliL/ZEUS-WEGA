@@ -1,0 +1,32 @@
+#print
+
+
+
+
+Lektion 5.2a (- zu Kap. 1.5)
+Als naechstes soll ein Programm entstehen, welches  die Eingabewerte
+folgendermassen auswertet: ist der Wert des Zeichens groesser als 100,
+wird dies durch die Ausschrift 'gross' bekanntgegeben.       
+Ist der Wert kleiner oder gleich 100, dann soll 'klein' stehen.
+Beschliessen Sie Ihre Ausfuehrungen mit 'ready'.
+#create Ref
+u ist gross
+#create Ref1
+B ist klein
+#user
+a.out <Ref >test1
+a.out <Ref1 >test2
+grep gross test1 >/dev/null && grep klein test2 >/dev/null
+#succeed
+Nachdem Sie es geschafft haben, kann ich Ihnen auch die Loesung verraten.
+
+main()
+{
+     if (getchar() > 100)
+          printf("gross\n");
+     else
+          printf("klein\n");
+}
+#log
+#next
+5.2b 10

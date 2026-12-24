@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Der Computer bewahrt die Informationen in Files auf. Ein
+File koennte z.B. einen Brief an einen Freund ent-
+halten oder ein Literaturverzeichnis (oder Teile davon)
+oder irgendwelche andere Informationen, die Sie
+eingegeben haben.
+Mit dem Kommando 'ls' koennen Sie sich die Namen Ihrer
+Files anzeigen lassen.
+Versuchen Sie jetzt das Kommando 'ls' (ohne Anfuehrungsstriche!);
+dann geben Sie 'ready' ein.
+Beachten Sie bitte, dass jedes Kommando auf einer neuen
+Zeile beginnen muss und jede Zeile mit 'ENTER'
+beendet wird.
+#create brief
+Werter Herr x:
+ 
+Es tut mir sehr leid...
+#create lit
+das ist ein Literaturverzeichnis.
+#create lit1
+ein weiteres Literaturverzeichnis.
+#copyin
+#user
+#uncopyin
+grep '^ls' .copy >/dev/null
+#log
+#next
+0.1d 10

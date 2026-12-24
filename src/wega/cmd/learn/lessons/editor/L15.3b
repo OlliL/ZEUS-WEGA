@@ -1,0 +1,29 @@
+%s/../newpage
+#print
+Sie koennen zwischen 'a' und dem '.' auch mehrere Zeilen auf
+einmal eingeben, wie in diesem Beispiel, das ein File 'oper'
+erzeugt.
+   ed oper
+   a
+   Entfuehrung aus dem Serail - Mozart
+   Aida - Verdi
+   Der Freischuetz - Weber
+   Der fliegende Hollaender - Wagner
+   .
+   w
+   q
+Probieren Sie dieses Beispiel aus. Anschliessend geben Sie
+"ready" ein. (Beachten Sie beim Aufruf des Editors die Warnung,
+dass 'oper' noch nicht existiert.)
+#create Ref
+Entfuehrung aus dem Serail - Mozart
+Aida - Verdi
+Der Freischuetz - Weber
+Der fliegende Hollaender - Wagner
+#user
+#cmp oper Ref
+#fail
+Haben Sie wirklich korrekt eingegeben?
+#log
+#next
+15.2c 5

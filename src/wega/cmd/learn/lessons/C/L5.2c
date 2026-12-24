@@ -1,0 +1,35 @@
+#print
+
+
+
+
+Lektion 5.2c (- zu Kap. 1.5)
+Schreiben Sie ein Programm, welches jedes eingegebene Zeichen zweimal
+wieder ausgibt.
+Dass Sie das Programm uebersetzen, testen und anschliessend 'ready'
+angeben muessen, wissen Sie ja laengst.
+Geben Sie am Anfang wieder "#include <stdio.h>" an.
+#create Ref
+mit mir koennses ja machen
+#create Answer
+mmiitt  mmiirr  kkooeennnnsseess  jjaa  mmaacchheenn
+
+#user
+a.out <Ref >test1
+#cmp Answer test1
+#succeed
+Ein moegliches Programm:
+
+ #include <stdio.h>
+main()
+{
+    int c;
+    while ((c = getchar()) != EOF)  {
+            putchar(c);
+            putchar(c);
+    }
+}
+#log
+#next
+5.3a 2
+5.3b 7

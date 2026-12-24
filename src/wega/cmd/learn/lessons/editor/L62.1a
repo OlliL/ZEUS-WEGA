@@ -1,0 +1,71 @@
+%s/../newpage
+#print
+Waehrend der Pflege von Quelltexten, Dokumentationen
+und anderen maschinell gespeicherten Unterlagen kommt
+es haeufig vor, dass man Texte in der Reihenfolge
+umstellen muss.
+ 8,12m16
+waehlt die Zeilen 8 bis 12 aus und verschiebt sie hinter
+die Zeile 16 (d.h. die Zeilen sind an der alten Position
+nicht mehr vorhanden).
+Statt absoluter Zeilenadressen kann man auch Adressmuster
+wie
+/ab/,/cd/m/xx/
+verwenden. D. h. ab der naechste Zeile, die "ab" enthaelt,
+bis zur naechsten Zeile, die "cd" enthaelt, wird der Text hinter
+die naechste Zeile, die "xx" enthaelt, transportiert.
+Gesucht wird immer ab der aktuellen Zeile.
+Im File "worte" sind einige Worte nicht mehr alphabetisch
+sortiert, bringen sie dies in Ordnung und geben Sie
+"ready" ein.
+#create Ref
+affe
+anstalt
+auge
+base
+busch
+chemie
+dummkopf
+eiche
+ekel
+element
+erasmus
+fisch
+fohlen
+gruppe
+hilfe
+hopfen
+keller
+kneipe
+lehrgang
+ofen
+opfergabe
+unterstand
+#create worte
+affe
+anstalt
+auge
+base
+busch
+chemie
+lehrgang
+ofen
+opfergabe
+unterstand
+dummkopf
+eiche
+ekel
+element
+erasmus
+fisch
+fohlen
+gruppe
+hilfe
+hopfen
+keller
+kneipe
+#user
+#cmp worte Ref
+#log
+#next
+63.1b 10

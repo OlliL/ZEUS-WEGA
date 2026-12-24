@@ -1,0 +1,35 @@
+%s/../newpage
+#print
+Jetzt wissen wir, wie Zeilen zu Files hinzugefuegt werden koennen.
+Sie wollen aber sicher auch wissen, wie man Zeilen wieder
+loeschen kann.
+Das Kommando
+   5d
+loescht die Zeile 5 eines Files. Das Kommando
+   .d
+loescht die aktuelle Zeile.
+Im File "artists" ist eine der Zeilen 4 oder 5 falsch.
+Loeschen Sie diese und schreiben Sie das File zurueck.
+Geben Sie danach "ready" ein.
+#create Ref
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Jane Fonda
+Kirk Douglas
+#create artists
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Pittiplatsch
+Jane Fonda
+Kirk Douglas
+#pipe
+#user
+#unpipe
+#cmp artists Ref
+#log
+#next
+19.1b 10

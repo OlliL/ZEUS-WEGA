@@ -1,0 +1,20 @@
+%s/../newpage
+#print
+Das Kommando 'mv' aendert Filenamen. Das File 'thomas'
+wird z. B. durch das Kommando 'mv thomas james' umbenannt
+und erhaelt den Namen 'james'.
+
+In diesem Verzeichnis existiert ein File mit dem Namen
+'thomas'. Benennen Sie dieses File um in 'james' und geben
+Sie dann 'ready' ein.
+(Uebrigens liefert das 'mv' Kommando, aehnlich wie bei
+vielen WEGA-Kommandos, keinerlei Nachrichten, falls kein
+Fehler auftritt.)
+
+#create thomas
+Das ist das File thomas!
+#user
+test -r james
+#log
+#next
+2.2b 5

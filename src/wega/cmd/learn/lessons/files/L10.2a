@@ -1,0 +1,17 @@
+%s/../newpage
+#print
+Das 'rm' (remove) - Kommando  bietet Ihnen die Moeglich-
+keit, ein nicht mehr benoetigtes File wieder zu loeschen.
+z.B. wird mit dem Kommando
+          rm dummy
+das File 'dummy' geloescht.
+
+In Ihrem Verzeichnis existiert ein File 'harry'.
+Loeschen Sie es und geben Sie dann 'ready' ein.
+#create harry
+#user
+test ! -r harry
+#log
+#next
+10.2b 5
+10.3a 2

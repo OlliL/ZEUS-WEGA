@@ -1,0 +1,31 @@
+%s/../newpage
+#print
+Ausserdem sollten Ihnen einige einfache Kommandos bekannt sein.
+Ein $-Zeichen auf dem Bildschirm  fordert Sie zu einer Eingabe
+auf! Geben Sie dann z.B. das Kommando 'date' ein, gibt Ihnen der
+Computer das aktuelle Datum und die Uhrzeit aus.
+Erscheint das $-Zeichen und Sie geben 'who' ein, erfahren Sie,
+wieviele WEGA-Nutzer z. Zt. aktiv sind.
+
+Am Ende jeder Kommandozeile muessen Sie die Eingabetaste <ENTER>
+druecken; damit schicken Sie das Kommando dem Computer zur
+Verarbeitung.
+Probieren Sie jetzt das Kommando "date" aus! Nachdem Ihnen der Computer
+geantwortet hat, geben Sie bitte "ready" ein. Und vergessen Sie
+nicht die <ENTER>-Taste.
+#copyin
+#user
+#uncopyin
+grep date .copy >/dev/null
+#bad day
+Sie sollten doch "date" eingeben (ohne Apostrophe)!
+Der Computer ist bei Tippfehlern sehr intolerant!
+Probieren Sie es noch einmal.
+#bad "date"
+Sie duerfen die Apostrophe nicht mit eingeben! Versuchen Sie es nochmal.
+#bad time
+Das Kommando time gibt Ihnen nicht die Uhrzeit aus.
+Benutzen Sie das naechste Mal date.
+#log
+#next
+0.1c 5

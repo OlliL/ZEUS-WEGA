@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]dounit.c\t1.1  09/13/83 13:39:24 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 #include "lrnref"
 
 dounit()
@@ -14,7 +15,7 @@ retry:
 	sprintf(tbuff, "../../%s/L%s", sname, todo);	/* script = lesson */
 	scrin = fopen(tbuff, "r");
 	if (scrin == NULL) {
-		fprintf(stderr, "No script.\n");
+		fprintf(stderr, M_NOSCR);
 		wrapup(1);
 	}
 
@@ -32,24 +33,24 @@ retry:
 	didok = (status == 0);
 	if (!didok) {
 		wrong++;
-		printf("--Sorry, that's %snot right. Want to try again?  ",
-			wrong > 1 ? "still " : "");
+		printf(M_WRONG,
+			wrong > 1 ? M_STILL : "");
 		fflush(stdout);
 		for(;;) {
 			gets(tbuff);
 			if (tbuff[0] == 'y') {
-				printf("--Try again...\n");
+				printf(M_AGAIN);
 				fflush(stdout);
 				goto retry;
 			} else if (strcmp(tbuff, "bye") == 0) {
 				wrapup(1);
 			} else if (tbuff[0] == 'n') {
 				wrong = 0;
-				printf("\n--Lesson %s skipped.\n\n", todo);
+				printf(M_SKIP, todo);
 				fflush(stdout);
 				break;
 			} else {
-				printf("--Please type yes, no or bye:  ");
+				printf(M_YESNO);
 				fflush(stdout);
 			}
 		}

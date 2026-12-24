@@ -1,0 +1,61 @@
+%s/../newpage
+#print
+Wieviele Zeilen der Files man1* und man2* enthalten das
+muster 'Funktion'? Geben Sie 'answer N' ein, wobei 'N' die
+gesuchte Zeilenzahl ist.
+#create man2pause
+.NA pause 2sys
+pause - stop until signal
+.SY
+.fo @_
+@pause(\|\&)@
+.DE
+_Pause_ gives up control while waiting for a signal
+from _kill_(2) or _alarm_(2).
+It never returns normally.
+.SE
+kill(1), kill(2), alarm(2), signal(2), setjmp(2)
+.MI ASSEMBLER
+(s\_pause = 29)
+.br
+@svc s\_pause@
+#create man2any
+.NA any 2
+any - search a string for a character
+.SY
+.fo @_
+.nf
+@any(c, string)@
+@char c, *string;@
+.fi
+.DE
+_Any_ returns 1 if _string_ contains the character _c_,
+otherwise it returns 0.
+#create man1sleep
+.NA sleep 1
+sleep - Verzoegern der Ausfuehrung um ein Zeitintervall
+.SY
+.fo @_
+@sleep@ time
+.DE
+_Sleep_ verzoegert die Ausfuehrung um time Sekunden.
+Das Kommando _sleep_ kann benutzt werden, um ein Kommando erst nach
+einer bestimmten Zeit auszufuehren, wie z.B. in
+.ep (sleep 105; command)&
+oder um die Ausfuehrung eines Kommandos in bestimmten Zeitintervallen
+zu wiederholen, wie z.B. in
+.ep begin
+        while true; do
+                command
+                sleep 37
+        done
+.ep end
+.SE
+alarm(2), sleep(2)
+#copyin
+#user
+#uncopyin
+#match 0
+#log
+#next
+6.1e

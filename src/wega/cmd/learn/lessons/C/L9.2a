@@ -1,0 +1,61 @@
+#print
+
+
+
+Lektion 9.2a
+Ich habe Ihnen auf "buchst.c" ein Programm mit der Funktion "lower(d)" bereit-
+gestellt, das alle Kleinbuchstaben als Grossbuchstaben ausgibt, und die restli-
+chen Zeichen unveraendert laesst.
+Aendern Sie es so um, dass alle Grossbuchstaben als Kleinbuchstaben ausgegeben
+werden (und die restlichen Zeichen unveraendert bleiben).
+Fuegen Sie bitte noch den "#include <stdio.h>"-Befehl vorn an.
+Sie wissen: uebersetzen, testen --> ready.
+#create buchst.c
+main()
+{
+ int c;
+ while((c = getchar()) != EOF) {
+    if(c >= 'a' && c <= 'z')
+       c = lower(c);
+    putchar(c);
+ }
+}
+lower(d)        /* Konvertierung Klein- zu Grossbuchstaben */
+int d;
+{
+ d = d + 'A' - 'a';
+ return(d);
+}
+#create winter
+  Schneefloeckchen, Weissroeckchen,
+  wann kommst Du geschneit ?
+  Komm setz' Dich an's Fenster,
+  denn bald ist Weihnachtszeit.
+#create vergl
+  schneefloeckchen, weissroeckchen,
+  wann kommst du geschneit ?
+  komm setz' dich an's fenster,
+  denn bald ist weihnachtszeit.
+#user
+a.out <winter >som
+#cmp som vergl
+#succeed
+    Ihre Loesung haette z.B. so ausschauen koennen:
+
+ #include <stdio.h>
+main() {
+ int c;
+ while((c = getchar()) != EOF) {
+    if(c >= 'A' && c <= 'Z')
+       c = lower(c);
+    putchar(c);
+ }
+}
+lower(d)
+int d;
+{
+ return(d + 'a' - 'A');
+}
+#log
+#next
+11.1a 10

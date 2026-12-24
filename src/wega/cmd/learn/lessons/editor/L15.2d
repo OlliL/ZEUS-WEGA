@@ -1,0 +1,21 @@
+%s/../newpage
+#print
+Wie wir bereits erwaehnt haben, koennen Sie mehrere Zeilen
+auf einmal eingeben. Es folgen einige Zeilen, die Sie in einem
+File mit dem Namen "obst" eingeben sollen. Wenn Sie damit fertig
+sind, geben Sie bitte "ready" ein.
+Eingabezeilen:
+#create Ref
+Apfel
+Pfirsich
+Kirsche
+Banane
+Nektarine
+Orange
+#print Ref
+#user
+#cmp Ref obst
+#log
+#next
+16.1a 10
+15.3e 5

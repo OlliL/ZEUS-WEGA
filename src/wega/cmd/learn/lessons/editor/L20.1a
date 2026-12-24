@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Mit den bisher behandelten Kommandos koennten Sie eine Zeile
+austauschen, indem Sie die Zeile loeschen ('d') und eine neue
+Zeile dafuer einfuegen ('a' oder 'i'). Das ist aber nicht sehr
+komfortabel, so dass es ein Kommando 'c' (change) gibt, das
+diese beiden Operationen in sich vereinigt.
+   5c
+   neuen Text
+   hier einfuegen
+   .
+loescht die Zeile 5 und ersetzt sie durch die Zeilen.
+   neuen Text
+   hier einfuegen
+Beachten Sie, dass der Eingabetext nach 'c', genau wie der Text
+nach 'i' und 'a', mit einer Zeile abgeschlossen werden muss, die
+nur einen Punkt enthaelt.
+Das aktuelle Verzeichnis enthaelt ein File 'knopp'. Tauschen Sie
+die letzte Zeile dieses Files gegen folgende aus:
+   wir laufen nicht mit.
+Schreiben Sie das File zurueck und geben Sie dann 'ready' ein.
+#create Ref
+Eins, zwei, drei im Sauseschritt
+wir laufen nicht mit.
+#create knopp
+Eins, zwei, drei im Sauseschritt
+eilt die Zeit, wir eilen mit.
+#pipe
+#user
+#unpipe
+#cmp Ref knopp
+#log
+#next
+21.1a 10

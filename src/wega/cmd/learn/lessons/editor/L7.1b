@@ -1,0 +1,42 @@
+%s/../newpage
+#print
+Wie bereits erwaehnt, ist "." die letzte Zeile, die durch ein
+Editor-Subkommando "verarbeitet" wurde. Geben Sie z. B.
+  3p
+ein, wird die Zeile 3 zur aktuellen Zeile ("."). Geben Sie dann
+  .p
+ein, wird wiederum die Zeile 3 angezeigt.
+Probieren Sie das mittels der Kommandofolge
+   3p
+   .p
+   w
+   q
+   ready
+Das File ist immer noch das gleiche.
+#create Ref
+3p
+.p
+w
+q
+#create file
+Johann Wolfgang Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Lewis Carroll
+Stanislaw Lem
+#pipe
+#copyin
+ed file
+#user
+#uncopyin
+#unpipe
+tail -4  .copy >X1
+#cmp X1 Ref
+#fail
+Sie sollten genau die vorgegebene Kommandofolge ausprobieren!
+#log
+#next
+8.1a 10
+8.2a 6
+7.2c 2

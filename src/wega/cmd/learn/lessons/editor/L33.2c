@@ -1,0 +1,20 @@
+%s/../newpage
+#print
+Nehmen wir an, die aktuelle Zeile ist
+
+  Da steh' ich nun, ich armer Tor, und bin so klug als wie zuvor.
+
+und Sie geben das Kommando
+
+  s/u[ghi]/ar/
+
+ein. Welches Wort wird veraendert?
+Geben Sie "answer WORD" ein, wobei WORD das gsuchte Wort ist.
+#copyin
+#user
+#uncopyin
+#match klug
+#log
+#next
+34.1a 10
+33.1b 5

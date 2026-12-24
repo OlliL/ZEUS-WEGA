@@ -1,0 +1,12 @@
+%s/../newpage
+#print
+Ist das Kommando 'ls -tl' identisch mit dem Kommando
+'ls -lt'? Versuchen Sie es und geben Sie dann 'yes'
+oder 'no' ein.
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+1.1b 10

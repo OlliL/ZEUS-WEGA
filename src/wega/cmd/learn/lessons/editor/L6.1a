@@ -1,0 +1,41 @@
+%s/../newpage
+#print
+Sie werden sich fragen, woher der Editor weiss, welche Zeile
+auszugeben ist. Der Editor merkt sich die "aktuelle Zeile",
+das ist im allgemeinen die letzte Zeile, mit der sie in irgendeiner Form
+gearbeitet haben. Zu Beginn der Editierung ist es z. B. die letzte Zeile.
+Wollen Sie aber irgendeine andere Zeile ausgeben lassen, so ist dies
+durch Angabe der Zeilennummer moeglich.
+Zum Beispiel zeigt Ihnen
+
+3p
+
+die dritte Zeile an. Die erste Zeile wird durch
+
+1p
+
+angezeigt.
+Hier ist ein File - zeigen Sie sich die vierte Zeile an.
+Geben Sie dann "w","q" und danach "ready" ein.
+#create Ref
+Wilhelm Busch
+96
+#create file
+Johann-Wolfgang Goethe
+Friedrich Schiller
+John Updike
+Wilhelm Busch
+Lewis Carroll
+Stanislaw Lem
+#print file
+#copyout
+#pipe
+ed file
+#user
+#unpipe
+#uncopyout
+tail -2 .ocopy >X2
+#cmp Ref X2
+#log
+#next
+7.1a 10

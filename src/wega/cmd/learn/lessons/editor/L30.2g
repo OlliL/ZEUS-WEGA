@@ -1,0 +1,25 @@
+%s/../newpage
+#print
+Ihr Verzeichnis enthaelt ein File 'artists' in dessen letzter Zeile
+ein 'g' anstelle eines 'k' steht. Schreiben Sie die korrigierte
+Version in ein neues File mit dem Namen 'stars'.
+Anschliessend geben Sie 'ready' ein.
+#create Ref
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Jane Fonda
+Kirk Douglas
+#create artists
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Jane Fonda
+Kirg Douglas
+#user
+#cmp stars Ref
+#log
+#next
+30.2h 5

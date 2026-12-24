@@ -1,0 +1,31 @@
+%s/../newpage
+#print
+Bisher haben Sie gelernt, mittels der Zeilennummer,
+Adressenarithmetik oder den Sonderzeichen "$" und "."
+bzw. Kombinationen davon, Zeilen zu adressieren.
+Sie koennen Zeilen jedoch auch mit Mustern adressieren.
+Diese Muster koennen regulaere Ausdruecke sein,
+wie die Muster im "s"-Kommando.
+So gibt zum Beispiel
+ /xx/p
+die naechste Zeile aus, die "xx" enthaelt.
+Zeigen Sie sich im File "text" die Zeile an, die die
+Zeichenkette "olivenoel" enthaelt.
+Verlassen Sie den Editor und geben Sie "ready"
+ein.
+#create text
+essig ist sauer
+zucker ist suess
+olivenoel ist ein feines oel
+warmes leinoel macht die verdauung schnell
+versalzen sie sich nicht das leben
+pfeffer ist scharf -
+pepperoni ist schaerfer -
+nichts geht ueber chili-pfeffer
+#copyout
+#user
+#uncopyout
+grep  "feines oel" .ocopy >/dev/null
+#log
+#next
+50.1b 10

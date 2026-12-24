@@ -1,0 +1,18 @@
+%s/../newpage
+#print
+Wie "0" eine legitime Adresse z.B. fuer das
+Kommando a ist (einfuegen vor der ersten Zeile),
+so ist "0" auch fuer "m" guenstig, um vor die
+erste Zeile Text zu verschieben.
+Mit welchem Kommando koennen Sie die aktuelle
+Zeile zur ersten Zeile des Files machen?
+Antworten Sie mit "answer KOMMANDO".
+#copyin
+#user
+#uncopyin
+#match m0
+#match .m0
+"m0" ist schneller (bei "m" ist der "." Standard)
+#log
+#next
+64.1a 10

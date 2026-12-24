@@ -1,0 +1,17 @@
+%s/../newpage
+#print
+Ihr Verzeichnis enthaelt ein File 'auto', in dessen erster Zeile
+'Trabbi' durch 'Lada' ersetzt werden soll.
+Sie sollten sich vor und nach der Aenderung diese Zeile
+zur Kontrolle mit dem 'p'-Kommando ausgeben lassen.
+Schreiben Sie danach das File zurueck und geben Sie dann 'ready' ein.
+#create Ref
+Ich fahre gern mit dem Lada auf der Autobahn.
+#create auto
+Ich fahre gern mit dem Trabbi auf der Autobahn.
+#user
+#cmp auto Ref
+#log
+#next
+30.1b 10
+30.2c 5

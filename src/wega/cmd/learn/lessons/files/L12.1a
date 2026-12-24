@@ -1,0 +1,43 @@
+%s/../newpage
+#print
+Ein anderes, sehr nuetzliches Kommando, das zwei Files mit-
+einander vergleicht, ist das Kommando
+   diff x y.
+Als Ergebnis werden nur die sich unterscheidenden Zeilen aus-
+gegeben. Sind die Files gleich, wird nichts ausgegeben.
+Die Zeilen des ersten Files (x), die sich vom Vergleichs-
+file unterscheiden, sind mit dem fuehrenden Zeichen '<'
+gekennzeichnet und die Zeilen des zweiten Files (y) mit
+'>'.
+
+Man koennte fragen, weshalb nicht beide Files angeschaut werden,
+anstatt sie mit 'diff' zu vergleichen.
+Nehmen wir an, die Files haben Hunderte von
+Zeilen und enthalten nur einen einzigen Unterschied   ---
+sehen Sie, wie nuetzlich 'diff' sein kann?
+In diesem Verzeichnis existieren zwei Files namens 'old'
+und 'new'.
+Unterscheiden sich diese beiden Files?
+Geben Sie als Beweis dafuer, dass Sie eine der beiden Loe-
+sungsmoeglichkeiten angewandt haben, 'answer WORT' ein,
+wobei 'WORT' fuer das Wort steht, das die beiden Files
+'new' und 'old' unterscheidet.
+#create new
+"Da steh' ich nun,
+ich armer Tor,
+und bin so klug
+als wie zuvor."
+     Goethe, Faust I
+#create old
+"Da steh' ich nun,
+ich armer Tor,
+und bin so klug
+wie zuvor."
+     Goethe, Faust I
+#copyin
+#user
+#uncopyin
+#match als
+#log
+#next
+13.1a

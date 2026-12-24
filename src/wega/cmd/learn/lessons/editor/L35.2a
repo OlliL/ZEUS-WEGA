@@ -1,0 +1,30 @@
+%s/../newpage
+#print
+Zur Musterbildung im Editor koenen Sie auch das Zeichen '*'
+verwenden, aber in einer etwas anderen Bedeutung als bei
+der Filenamengenerierung. Im Editor bedeutet es "eine
+beliebige Anzahl des vorhergehenden Zeichens". Folglich
+wuerde
+   a*
+auf "a" oder "aa" oder "aaa" oder "aaaa" usw. passen, aber auch
+auf "keinmal a", denn "eine beliebige Anzahl" heisst hier
+"NULL- oder ein- oder zweimal usw. diese Zeichen"
+Vielleicht wird das deutlicher, wenn Sie das folgende Beispiel
+ausprobiert haben. Beachten Sie genau, was mit den beiden Zeilen
+passiert.
+#
+%s/../newpage
+#print
+Geben Sie folgendes ein:
+ed file   1,2p   1s/xa*/xy/   2s/xa*/xy/   1,2p   w   q   ready
+#create Ref
+abxy
+abxycd
+#create file
+abxaaa
+abxcd
+#user
+#cmp file Ref
+#log
+#next
+35.2b 5

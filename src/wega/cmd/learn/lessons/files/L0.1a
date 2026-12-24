@@ -1,0 +1,22 @@
+%s/../newpage
+#print
+In diesem Kurs lernen Sie die grundlegenden Kommandos zur Arbeit
+mit Files kennen. Wir setzen voraus, dass Ihnen die Bedienung des
+Terminals, einschliesslich der Korrektur von Tippfehlern bei noch
+nicht abgeschickten Zeilen, erlaeutert wurde.
+
+In jeder Lektion wird Ihnen ein Problem erlaeutert (meist an
+Beispielen)  und anschliessend dazu eine Aufgabe gestellt, die Sie
+in der angegebenen Weise beantworten sollen. Wird keine konkrete
+Antwort, wie z.B. 'yes' oder 'no', gefordert, koennen Sie nach
+Ausfuehrung der gestellten Aufgabe mit 'ready' zur naechsten Lektion
+uebergehen.
+
+Geben Sie jetzt 'ready' (ohne die Apostrophe) ein!
+
+#copyin
+#user
+#uncopyin
+#log
+#next
+0.1b 5

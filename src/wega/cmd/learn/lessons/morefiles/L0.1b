@@ -1,0 +1,46 @@
+%s/../newpage
+#print
+Die Angabe 'total N' in der ersten Zeile gibt die Menge
+an Speicherplatz an (in Bloecken), der von den Files des
+aktuellen Verzeichnisses belegt wird.
+Ein weiterer Teil der Liste, der Angaben ueber die Lese-
+und Schreiberlaubnis fuer die entsprechenden Files ent-
+haelt, wird in der Form '-rw-rw-r--' ausgegeben.
+Das zweite Feld einer Anzeigezeile entspricht der Anzahl
+der 'links' fuer dieses File.
+Diese beiden Angaben werden wir jetzt erst einmal ausser
+Acht lassen.
+Das Nutzerkennzeichen des Eigentuemers eines Files steht
+im dritten Anzeigefeld. Das vierte Feld entspricht der
+Anzahl der durch das File belegten Bytes; diese Angabe ist
+oft sehr interessant. Der Rest einer Anzeigezeile enthaelt
+das Datum und die Zeit der letzten Aenderung dieses Files
+und dessen Name.
+
+Welches ist das groesste File im aktuellen Verzeichnis?
+(Benutzen Sie nicht die vorhergehende Liste - sie wurde
+veraendert.) Geben Sie 'answer NAME' ein, wobei 'NAME'
+der Name des groessten Files ist.
+#create big
+nichts
+#create biggest
+das ist nicht das groesste File
+#create X1
+noch weniger
+#create m
+moremore moremore moremore moremore moremore moremore moremore moremore moremore
+moremore moremore moremore moremore moremore moremore moremore moremore moremore
+moremore moremore moremore moremore moremore moremore moremore moremore moremore
+moremore moremore moremore moremore moremore moremore moremore moremore moremore
+moremore moremore moremore moremore moremore moremore moremore moremore moremore
+#copyin
+#user
+#uncopyin
+#match m
+#bad biggest
+Sie haben nicht auf die Groesse geachtet, stimmt's?
+#bad big
+Sie haben nicht auf die Groesse geachtet, stimmt's?
+#log
+#next
+0.1c 10

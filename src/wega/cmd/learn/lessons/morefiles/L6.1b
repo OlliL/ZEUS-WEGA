@@ -1,0 +1,133 @@
+%s/../newpage
+#print
+Einige der bisher erlaeuterten Kommandos, wie z. B. 'grep'
+und 'wc', haben die Eigenschaft, dass am Anfang jeder
+Ausgabezeile ein Filename steht, wenn das Kommando mit
+mehreren Filenamen aufgerufen wurde.
+Z. B. wird vom Kommando
+   grep 'muster' file1 file2 file3
+jede Zeile der angegebenen Files, die das Muster enthaelt,
+in der Form
+   file1:  textzeile    o. ae.
+ausgegeben.
+Wenn es aber uninteressant ist, welches der angegebenen
+Files die gesuchten Zeilen enthaelt, ist diese Angabe
+unerwuenscht.
+Dieses Problem laesst sich einfach loesen, indem man die
+zu untersuchenden Files mit 'cat' verkettet und ueber eine
+'pipe' dem 'grep' als Eingabe uebergibt. In diesem Fall
+gibt 'grep' die Filenamen nicht mit aus, da keine mehr vorhanden sind.
+In Ihrem Verzeichnis gibt es mehrere Files, deren Namen
+auf '.x' enden.
+Verwenden sie eine Pipeline von 'cat' und 'grep', um alle
+die Zeilen, ohne fuehrende Filenamen, auszugeben, die die
+Buchstabenfolge 'ion' enthalten.
+Anschliessend geben Sie 'ready' ein.
+#create 0x
+ion, das ist aber das falsche File (falscher Name!).
+#create 1.x
+o
+o'
+oaf
+oafish
+oafishly
+oafishness
+oak
+oaken
+oaks
+oakum
+oar
+oared
+oarfish
+oarlock
+oarsman
+oases
+oasis
+oat
+oatcake
+oaten
+oath
+oaths
+oatmeal
+obbligati
+obbligato
+obbligatos
+obconic
+obcordate
+obduracy
+obdurate
+#create 2.x
+obdurately
+obdurateness
+obeah
+obedience
+obedient
+obediently
+obeisance
+obeisant
+obeli
+obelisk
+obelize
+obelus
+obese
+obesity
+obey
+obeyer
+obfuscate
+obfuscation
+obfuscatory
+obi
+obit
+obituary
+object
+objectification
+objectify
+objection
+objectionable
+objectionableness
+objectionably
+objective
+#create 3.x
+objectively
+objectiveness
+objectivism
+objectivist
+objectivistic
+objectivity
+objectless
+objector
+objurgate
+objurgation
+objurgatory
+oblanceolate
+oblast
+oblate
+oblate
+oblateness
+oblation
+obligate
+obligately
+obligation
+obligatorily
+obligatory
+oblige
+obligee
+obliger
+obliging
+obligingly
+obligingness
+obligor
+oblique
+obliquely
+obliqueness
+obliquity
+obliterate
+#copyout
+#user
+#uncopyout
+grep ion <.ocopy >X1
+cat *.x | grep ion >X2
+#cmp X1 X2
+#log
+#next
+6.1c

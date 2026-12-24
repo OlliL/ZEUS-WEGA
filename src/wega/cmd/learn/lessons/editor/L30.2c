@@ -1,0 +1,38 @@
+%s/../newpage
+#print
+Genau wie bei anderen Editor-Kommandos koennen Sie vor dem
+'s'-Kommando eine Adresse angeben. Folglich ersetzt
+   3s/x/a/
+das erste 'x' in Zeile 3 durch ein 'a'.
+Ihr Verzeichnis enthaelt ein File 'staedte', das in der fuenften
+Zeile ein 'd' enthaelt, wo eigentlich ein 't' stehen sollte.
+Probieren Sie die folgenden Kommandos selbst aus:
+
+ed staedte 5s/d/t/ p w q ready
+#create Ref
+Berlin
+Dresden
+Leipzig
+Magdeburg
+Rostock
+Schwerin
+Gera
+Suhl
+Karl-Marx-Stadt
+Neubrandenburg
+#create staedte
+Berlin
+Dresden
+Leipzig
+Magdeburg
+Rosdock
+Schwerin
+Gera
+Suhl
+Karl-Marx-Stadt
+Neubrandenburg
+#user
+#cmp staedte Ref
+#log
+#next
+30.2d 5

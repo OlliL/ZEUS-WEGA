@@ -1,0 +1,166 @@
+#print
+
+
+
+
+Lektion 50.1a
+(Dies ist noch einmal eine Gesamtuebung.)
+Schreiben Sie ein Programm, das ein Eingabefile liest und das das 
+am haeufigsten vorkommende Wort herausfindet und ausgibt.
+Obwohl Sie es nicht wissen muessen, erzaehle ich Ihnen, dass nicht mehr als
+500 verschiedene Worte  in dem file existieren.
+Uebersetzen und testen Sie.
+#once #create Ref
+Xawa war ein sehr arbeitsamer Kaefer. Xawa hatte viele Abenteuer erlebt,
+Xawa hat 25 Baende seiner Memoiren hinterlassen. Hier nun ein Teil aus
+dem Leben von Xawa :
+Xawa war einmal sehr muede und legte sich auf's Ohr.
+An diesem Tag kam die Frau von Xawa unverhofft zu Besuch. Man muss wissen,
+dass seine Frau ihren Xawa nur einmal in 3 Jahren besuchen kam.
+Das lag nur an einem Zauberfluch , dass Xawa von gar niemandem besucht
+werden durfte , hoechstens einzig und allein von seiner Frau in Abstaenden
+von 3 Jahren. Die Ursache von diesem Zauberfluch lag schon
+lange lange Urzeiten zurueck . Da gab es eine Zauberin , die hiess Hexamaria.
+Diese hatte frueher als Kind mit Xawa immer Mensch-aergere-dich-nicht gespielt.
+Einmal hatte sie aber sehr schlechte Laune gehabt, und dazu hat auch noch Xawa
+den Sieg davongetragen - da erfasste die Hexamaria ein fuerchterlicher Zorn.
+Sie schrie und fauchte Xawa an, dass die Berge und Taeler wackelten.
+Xawa , Xawa , Xawa , Xawa , Xawa , Xawa , Xawa , Xawa , Xawa , Xawa , Xawa .
+Sie beschwor einen Wirbelsturm herauf, der Xawa erfasste und weit weit mit sich
+trug . Xawa hat sich natuerlich dagegen gewehrt und seine Fluegel so
+klein wie moeglich gemacht, damit Xawa nicht noch an das Ende der Welt kommen
+wuerde. Als die Zauberin ihre Tat nach ein paar Jahren bereute ( weil sie
+niemanden mehr hatte, der so ehrlich wie Xawa spielte und den sie so gut
+uebers Ohr hauen konnte ), holte sie Xawa aus dieser Verbannung zurueck.
+Milde gestimmt fragte sie Xawa : bist du gewillt, fortan wieder friedlich
+mit mir zu spielen und mich immer gewinnen zu lassen? Ja - oder Ja ?
+Da aber Xawa nach eigenen Gesetzen lebte und es bei ihm im Sprachschatz 
+auch das Wort nein gab , hatte er in einer Anwandlung von Trotz gegen das
+ihm widerfahrene Unrecht einfach nein geantwortet. Daraufhin war die
+Zauberin Hexamaria dermassen in Wut geraten , dass sie sich eine ganz grosse 
+Strafe ausdachte : sie wollte Xawa verheiraten ! Die Braut dazu hatte sie
+auch schnell gefunden - eine Nilpferdin Namens Unke . Diese war nun eine
+geborene 'Fischblut von der Essigtunke' und ihren Vornamen hatte sie nach
+den letzten 4 Buchstaben ihres Familiennamens erhalten. Sie war ein sehr zank-
+und streitsuechtiges Weib, mit der Hexamaria auch schon jahrzehntelang in
+Streit lag. Gegen das Machtwort - besser gesagt - gegen den Machtfluch der Zau-
+berin konnte man nichts machen - und schon waren die beiden verheiratet. Das
+kam fuer die beiden so : Unke kam auf die Wiese , wo Xawa sein Lager hatte
+und nach ein paar Sekunden bloeden Anstarrens wussten Sie - aha, das ist
+fortan mein Ehepartner. Leider hatte sich Hexi ein wenig bei ihrem Racheakt
+verrechnet , denn nach zweijaehrigem gegenseitigen Bearbeitens hatten sich
+Xawa und Unke so aneinander gewoehnt , dass sie sich sogar liebgewonnen 
+hatten. Und Kinderchen waren auch schon da : der Nilkaefer Sassa und
+das Kaeferpferd Huschi . Sassa war in seiner Groesse nach der Mutter
+geraten , und Huschi nach dem Vater Xawa . Huschi war so klein , dass
+die Mutter und auch der Vater Xawa jeden Abend mit einer mikroskopartigen
+Lupe auf die Suche gehen mussten . Also die Hexi hatte dann nach einiger 
+Zeit mitgekriegt , was hier Sache war . Und da hatte sie sich die dritte
+Strafe ausgedacht : Xawa musste fortan voellig allein leben - ohne irgend-
+ein Nilpferd oder einen Kaefer um sich herum . Das war natuerlich sehr
+hart fuer Xawa . Unke hatte getan , was sie konnte , damit sie ihn wenigstens
+besuchen kann. Aber erst das Opfer , dass sie ihre schoenen blonden Locken
+abschneiden und Hexi ueberreichen musste , konnte Hexi wenigstens so
+weit umstimmen , dass Unki ihren Xawa aller 3 Jahre besuchen durfte .
+Und so kam es , dass im regelmaessigen Rhythmus von 3 Jahren ein neues
+Baby von Xawa auf die Welt kam . Und damit sind wir wieder am Anfang unserer
+Geschichte . Eines Tages besuchte Unki ihren Xawa wieder . Sie kam an ,
+legte die linke Vorderpfote auf Xawa's Koepfchen und hub zu sprechen an .
+Xawa hoerte : Aufstehen , Xawa , aufstehen , der Kaeferkaffee dampft
+schon auf dem Waldbodentisch ! Wie lange willst Du denn noch schlafen ?
+Und so wurde Xawa jaeh aus seinem Traum herausgerissen und er sah , dass da
+gar nicht Unki war , sondern seine Kaefermama. Xawa fragte sie , wo seine
+Frau bleibe , aber seine Mama sah ihn nur mit grossen erstaunten Augen
+an und fragte , was er denn heute wieder fuer einen Mist getraeumt haette.
+So begann wieder die altbekannte Laufbahn des stinknormalen Alltags fuer Xawa
+und die Episode aus Xawa's Leben endet hier an dieser Stelle --> .
+#user
+a.out <Ref >xxx
+grep Xawa xxx >/dev/null
+#succeed
+Sie sind ja ganz stark heute, das haette ich Ihnen gar nicht zugetraut !
+Alle Achtung, ich setze glatt meinen Hut vor Ihnen ab!
+Hier nun meine ureigenste (5-seitige) Version :
+
+ #include <stdio.h>
+ #define GROESSE 499
+ #define ZGROE 3000
+struct wort {char *einzel; int vorkom;} wortv[GROESSE];
+char zzeich[ZGROE];
+char *zspeich = zzeich;
+main()
+{
+char nwort[25], *cp, *wd;
+int k, max;
+struct wort *p;
+while (einwort(nwort) != EOF)
+   {
+   p = wortv+ suche(nwort);
+   if (p->vorkom != 0)
+      p->vorkom++;
+   else
+   {
+    p->einzel = zspeich;
+    p->vorkom = 1;
+    cp = nwort;
+    while (*zspeich++ = *cp++);
+    }
+  }
+max=0;
+wd = "";
+for(p = wortv; p<wortv + GROESSE; p++)
+   if (p->vorkom > max)
+   {
+     max = p->vorkom;
+     wd = p->einzel;
+    }
+printf("Das Wort '%s' kommt %d mal vor.\n", wd, max);
+}
+einwort(s)
+  char *s;
+{
+  int c;
+  while ((c = getchar()) == ' ' || c == '\n');
+  if (c==EOF) return(EOF);
+  *s++ = c;
+  while ((c = getchar()) != '\n' && c != ' ')
+     if (c == EOF)
+        return(EOF);
+     else *s++ = c;
+  *s = 0;
+  return(1);
+}
+suche(s)
+  char *s;
+{
+  int k, k2, i;
+  char *p;
+  p = s;
+  k = 0;
+  while (*s)
+    k = (*s++ + k + k<<5) & 077777;
+  k = k%GROESSE;
+  k2 = (k >> 3) %GROESSE;
+  if (k2 == 0) k2 = 17;
+  for (i=0; i<GROESSE; i++)
+   {
+   if (wortv[k].vorkom == 0)
+     return(k);
+   if (comp(wortv[k].einzel,p) == '=')
+     return(k);
+   k = (k + k2) % GROESSE;
+  }
+  printf("Tabelle ist voll!\n");
+  exit();
+}
+comp(s,t)
+  char *s, *t;
+{
+int c,d;
+while ((c = *s++) == (d = *t++))
+   if (c == 0)
+      return('=');
+return(c > d? '>' : '<');
+}
+#log
+#next

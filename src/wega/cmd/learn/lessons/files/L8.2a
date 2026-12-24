@@ -1,0 +1,16 @@
+%s/../newpage
+#print
+Gilt das Kommando
+   ls georg[a-f]
+fuer den Namen 'george' ?
+Geben Sie 'yes' oder 'no' ein.
+Sie koennen das Kommando auch erst probieren.
+#create george
+#copyin
+#user
+#uncopyin
+#match yes
+#log
+#next
+8.2b 5
+9.1a 10

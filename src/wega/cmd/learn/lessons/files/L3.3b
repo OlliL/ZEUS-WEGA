@@ -1,0 +1,27 @@
+%s/../newpage
+#print
+Sie koennen mit 'cat' natuerlich jedes beliebige File
+ausgeben.
+Im allgemeinen ist es aber ueblich, zuerst das 'ls' Kom-
+mando zu benutzen, um ein bestimmtes File zu finden und
+dieses dann mit 'cat' auszugeben.
+Beachten Sie den Unterschied zwischen 'ls', das Ihnen die
+Filenamen auflistet und 'cat', das Ihnen den Inhalt der
+Files ausgibt.
+
+Ein File Ihres Verzeichnisses ist nach einer bekannten
+Persoenlichkeit benannt. Lassen Sie sich dieses File
+anzeigen und geben Sie dann 'ready' ein.
+#create klemke
+Dieses File heisst
+'klemke' und enthaelt
+drei Textzeilen.
+#copyout
+#user
+#uncopyout
+cp .ocopy X2
+tail -3 .ocopy >X1
+#cmp X1 klemke
+#log
+#next
+3.2b 2

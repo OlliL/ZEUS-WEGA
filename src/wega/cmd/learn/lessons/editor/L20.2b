@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Das geht aber viel einfacher, wenn man das 'c'-Kommando
+(change) anwendet, das die adressierte Zeile loescht und
+den danach eingegebenen Text dort einfuegt.
+   5c
+   Text der neuen Version
+   .
+Beachten Sie, dass der Eingabetext nach 'c' mit einem '.'
+abgeschlossen werden muss, genau wie der Text nach 'a' oder 'i'.
+Ihr Verzeichnis enthaelt ein File 'artists'. Aendern Sie die
+vierte Zeile in "Charlie Chaplin". Sehen Sie sich das File vor
+und nach der Aenderung an.
+#create Ref
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Charlie Chaplin
+Hans Albers
+Jane Fonda
+Kirk Douglas
+#create artists
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Pittiplatsch
+Hans Albers
+Jane Fonda
+Kirk Douglas
+#user
+#cmp artists Ref
+#log
+#next
+20.2c 5

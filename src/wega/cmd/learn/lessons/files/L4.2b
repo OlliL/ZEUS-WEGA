@@ -1,0 +1,24 @@
+%s/../newpage
+#print
+Sie koennen sich mit Hilfe des 'ls' Kommandos ueber
+mehrere Files geichzeitig informieren. Geben Sie z. B.
+   ls fee fi fo fum
+ein, so wird Ihnen mitgeteilt, welche dieser vier Files
+existieren.
+
+In Ihrem Verzeichnis existiert nur eines von den nachfol-
+gend genannten Files: 'grover', 'gerald', 'george'.
+Finden Sie das eine heraus, benennen Sie es in 'grant' um
+und geben Sie dann 'ready' ein.
+#create gerald
+Das ist das File gerald.
+#create garbage
+Das ist das File garbage
+#user
+#create X1
+Das ist das File gerald.
+#
+cmp -s X1 grant && test ! -r gerald
+#log
+#next
+5.1a  10

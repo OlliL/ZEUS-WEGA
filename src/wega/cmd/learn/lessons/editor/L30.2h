@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Die beiden Files aus der letzten Lektion sind noch vorhanden.
+Verwenden Sie 'diff', um die Unterschiede zwischen beiden
+festzustellen, und kontrollieren Sie, ob die Korrektur richtig
+ausgefuehrt wurde.Geben Sie dann 'ready' ein.
+#create artists
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Jane Fonda
+Kirg Douglas
+#create stars
+Marylin Monroe
+Marlene Dietrich
+Goetz George
+Hans Albers
+Jane Fonda
+Kirk Douglas
+#copyin
+#user
+#uncopyin
+#match diff artists stars
+#match diff stars artists
+#log
+#next
+31.1a 10

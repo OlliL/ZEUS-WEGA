@@ -1,0 +1,43 @@
+%s/../newpage
+#print
+Sie werden sich sicher gefragt haben, wie Sie immer in
+die Editor-Umgebung versetzt wurden.
+Der Kommandointerpreter (die "shell") erkennt
+  ed
+als den Namen des Editors.
+Sie koennen beim Aufruf den Namen des zu editierenden Files als
+Argument uebergeben. Geben Sie also nach dem Prompt-Zeichen "$"
+das Kommando
+  ed NAME
+ein, rufen Sie den Editor fuer das durch NAME spezifizierte File auf.
+Sie koennten sich also den Inhalt eines Files auch mit der Kommandofolge
+  ed file
+  1,$p
+  w
+  q
+anzeigen lassen. Im aktuellen Verzeichnis existiert ein File mit dem
+Namen von Voegeln. Geben Sie dessen Inhalt mit "cat" und mit
+dem Editor aus.
+Beenden Sie mit "ready".
+#create Ref
+375g gesiebtes Mehl
+2 Eier
+1 Teeloeffel Salz
+1/4l Wasser
+1 Essloeffel Oel
+74
+#create spatzen
+375g gesiebtes Mehl
+2 Eier
+1 Teeloeffel Salz
+1/4l Wasser
+1 Essloeffel Oel
+#copyout
+#user
+#uncopyout
+tail -6 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+12.1a 10
+12.2a 5

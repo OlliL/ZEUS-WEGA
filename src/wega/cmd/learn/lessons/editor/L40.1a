@@ -1,0 +1,34 @@
+%s/../newpage
+#print
+Es existiert auch ein Mustersymbol fuer das Zeilenende.
+Es ist das Zeichen '$'.
+Somit ersetzt
+   s/ab$/xy/
+"ab" genau dann durch "xy", wenn "ab" am Ende der aktuellen
+Zeile steht.
+Das File "text" enthaelt Zeilen, die auf "meile" enden.
+Tauschen Sie "meile" am Ende jeder Zeile gegen
+"meter" aus. Beenden Sie mit "ready".
+#create Ref
+1 Zentimeter = 10 Millimeter
+1 Lichtjahr = 9,4605 mal 10 hoch 6 Kilometer
+1 Seemeile = 1852 Meter
+1 Landmeile = 1,6093 Kilometer
+1 Parsec = 3,2617 Lichjahre
+1 Yard = 91,44 Zentimeter
+2,54 Zentimeter = 1 Zoll
+1 Inch = 25,4 Millimeter = 1 Zoll
+#create text
+1 Zentimeter = 10 Millimeile
+1 Lichtjahr = 9,4605 mal 10 hoch 6 Kilomeile
+1 Seemeile = 1852 Meter
+1 Landmeile = 1,6093 Kilomeile
+1 Parsec = 3,2617 Lichjahre
+1 Yard = 91,44 Zentimeile
+2,54 Zentimeter = 1 Zoll
+1 Inch = 25,4 Millimeter = 1 Zoll
+#user
+#cmp text Ref
+#log
+#next
+40.2b 10

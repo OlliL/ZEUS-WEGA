@@ -1,0 +1,62 @@
+#print
+
+
+
+Lektion 2.1a (- zu Kap. 1.2)
+Das file Ref.c enthaelt eine Kopie des Programms , das Fahrenheit in 
+Celsius umrechnet. Aendern Sie es so um, dass als Kopf folgende Ueber-
+schrift erscheint:  
+Fahrenheit-Celsius Umrechnung
+  F:     C:
+(Zaehlen Sie die Positionen fuer das F und das C genau aus.)
+
+Da Sie hier mit Gleitkommazahlen arbeiten, muessen Sie eine Besonderheit
+beachten: das Uebersetzen geschieht mit Hilfe des Flags "-f" --->
+    also durch "cc -f Ref.c"!
+Wenn Sie von ihrem Ergebnis ueberzeugt sind, geben Sie "ready" ein.
+#once #create Ref
+Fahrenheit-Celsius Umrechnung
+  F:     C:
+   0  -17.8
+  20   -6.7
+  40    4.4
+  60   15.6
+  80   26.7
+ 100   37.8
+ 120   48.9
+ 140   60.0
+ 160   71.1
+ 180   82.2
+ 200   93.3
+ 220  104.4
+ 240  115.6
+ 260  126.7
+ 280  137.8
+ 300  148.9
+#once #create Ref.c
+/*  Ausdruck Fahrenheit-Celsius-Tabelle fuer  f = 0, 20, 40, ..., 300  */
+main()
+{
+   int unt, ob, schw;
+   float fahr, celsius;
+   unt = 0;      /* untere Grenze */
+   ob = 300;     /* obere  Grenze */
+   schw = 20;    /* Schrittweite  */
+
+   fahr = unt;
+   while (fahr <= ob) {
+       celsius = (5.0/9.0) * (fahr-32.0);
+       printf("%4.0f %6.1f\n", fahr, celsius);
+       fahr = fahr + schw;
+   }                       /* nicht vergessen: "cc -f Ref.c"! */
+}
+#user
+a.out >x
+#cmp Ref x
+#succeed
+Das haben Sie ja wieder ganz toll hingekriegt!
+#fail
+Ich bin ganz sicher - Sie packen das noch!
+#log
+#next
+2.1b 10

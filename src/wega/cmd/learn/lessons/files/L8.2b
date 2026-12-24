@@ -1,0 +1,24 @@
+%s/../newpage
+#print
+Das Kommando
+   ls [aeiou]*.c
+gilt fuer einen der folgenden Namen nicht:
+   e.c
+   alpha.c
+   edward
+   u23.c
+Welcher Name ist es? Geben Sie 'answer NAME' ein, wobei
+'NAME' der nicht zutreffende Filename ist. Sie koennen
+es, wie ueblich, auch erst probieren.
+#create alpha.c
+#create e.c
+#create edward
+#create u23.c
+#copyin
+#user
+#uncopyin
+#match edward
+#log
+#next
+8.2c 5
+9.1a 10

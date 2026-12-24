@@ -1,0 +1,24 @@
+%s/../newpage
+#print
+Sie koennen das Sonderzeichen '*' auch benutzen, wenn Sie
+z. B. den Inhalt aller Files eines Verzeichnisses, deren
+Namen mit dem Buchstaben 'p' beginnen, ausgeben wollen.
+
+Geben Sie das entsprechende cat-Kommando und anschliessend
+'ready' ein.
+#create p1
+Es existieren nur zwei solche Files.
+Das ist das erste und es besteht aus zwei Zeilen.
+#create ppx
+
+Das ist das zweite File. Die erste Zeile
+sind Leerzeichen und dann folgen drei Textzeilen,
+wobei diese die letzte ist.
+#copyin
+#user
+#uncopyin
+grep 'cat p*' .copy >/dev/null
+#log
+#next
+10.1a 10
+9.2c 5

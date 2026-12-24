@@ -1,0 +1,26 @@
+%s/../newpage
+#print
+Ihr Verzeichnis enthaelt ein File "tiere", das einen Schreibfehler
+enthaelt. Lassen Sie sich das File ausgeben, finden Sie die falsche
+Zeile, korrigieren Sie den Fehler mit dem 's'-Kommando, schreiben
+Sie das File zurueck und geben Sie danach "ready" ein.
+#create Ref
+Katze
+Hund
+Waschbaer
+Erdferkel
+Maus
+Maulwurf
+#create tiere
+Katze
+Hund
+Wachsbaer
+Erdferkel
+Maus
+Maulwurf
+#user
+#cmp tiere Ref
+#log
+#next
+32.1a 10
+31.2c 5

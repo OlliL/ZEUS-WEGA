@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]makpipe.c\t1.1  09/13/83 13:40:15 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 
 makpipe()
 {
@@ -13,7 +14,7 @@ makpipe()
 		close(f[0]);
 		execl ("/bin/sh", "sh", "-i", 0);
 		execl ("/usr/bin/sh", "sh", "-i", 0);
-		write(2,"Exec error\n",11);
+		write(2,M_NOEXEC,L_NOEXEC);
 	}
 	close(f[0]);
 	sleep(2);	/* so shell won't eat up too much input */

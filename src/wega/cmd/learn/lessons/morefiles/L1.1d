@@ -1,0 +1,142 @@
+%s/../newpage
+#print
+Geben Sie alle Zeilen des Files 'memo' aus, in denen
+ein Fragezeichen enthalten ist.
+Da ja das Fragezeichen bekanntlich Sonderbedeutung haben
+kann (wie bei 'ls ?'), muessen Sie darauf achten, dass
+das Fragezeichen nicht von der Shell interpretiert, sondern als
+Zeichenkette an das Kommando 'grep' weitergegeben wird.
+Dazu wird das Fragezeichen in Apostrophe eingeschlossen.
+   grep '?' files ...
+
+Lassen Sie sich nun alle Zeilen ausgeben, in
+denen Fragezeichen enthalten sind. Anschliessend geben
+Sie 'ready' ein.
+#create memo
+grep(1)                        July 8, 1986                        grep(1)
+
+NAME
+     grep, egrep, fgrep - Mustersuche
+
+SYNOPSIS
+     grep  [-vclnbshy]  [-e] muster              [file ...]
+     fgrep [-vclnbshxy] [[-e] muster] [-f pfile] [file ...]
+     egrep [-vclnbsh]   [[-e] muster] [-f pfile] [file ...]
+
+DESCRIPTION
+     Die Kommandos der grep-Familie durchsuchen die files (Standardeingabe
+     wenn keine  angegeben)  nach  Zeilen, welche  ein  bestimmtes  muster
+     enthalten und geben diese Zeilen ueber die Standardausgabe aus.  Wenn
+     mehr als ein File  durchsucht wird, wird  jeder ausgegeben Zeile  der
+     Name des Files, in dem sie  sich befindet, vorangestellt, mit dem  -h
+     Flag kann dies unterdrueckt werden.
+
+     Grep verarbeitet begrenzte  regulaere Ausdruecke im  Stil von  ed(1).
+     Verzeichnissnamen  koennen  anstelle  von  file  namen   spezifiziert
+     werden, alle Files  und Unterverzeichnisse in  ihnen werden  rekursiv
+     durchsucht.
+     Die Muster von fgrep sind auf feste Zeichenketten beschraenkt.  Fgrep
+     sucht nach Zeilen, welche eines der durch new-line-Zeichen getrennten
+     Muster enthaelt.
+
+     Egrep verarbeitet erweiterte regulaere Ausdruecke.
+
+     Die folgenden Optionen sind moeglich:
+
+     -v      Alle  Zeilen,  welche  das  Muster  nicht  enthalten,  werden
+             ausgegeben.
+
+     -c      Nur die Anzahl der gefundenen Zeilen wird ausgegeben.
+
+     -l      Ausgabe der Filenamen, die das Muster enthalten.
+
+     -n      Jede ausgegebene  Zeile  beginnt mit  ihrer  Zeilennummer  im
+             File.
+
+     -b      Jede ausgegebene Zeile beginnt mit ihrer Blocknummer.
+
+     -s      nur Anzeige des Status
+
+     -h      keine Ausgabe des Filenamens
+
+     -x      Es werden  nur  die  Zeilen ausgegeben,  die  exakt  aus  der
+             angegebenen Zeichenkette bestehen (nur fgrep).
+
+     -y      Kleinbuchstaben  werden   im   Muster   wie   Grossbuchstaben
+             betrachtet (nur bei grep und fgrep erlaubt).
+
+     -e Muster
+             wirkt analog  wie einfaches  Muster-Argument,  ist  notwendig
+             wenn das erste Zeichen des Musters ein - ist.
+
+     -f pfile
+             Die zu suchenden Muster werden dem File pfile entnommen  (nur
+             fgrep und egrep).
+
+     Vorsicht ist bei Verwendung der Zeichen $ * [ ^ | ? ' " ( ) und \  in
+     einem Muster noetig, da sie  auch fuer die shell spezielle  Bedeutung
+     besitzen.   Es  ist  am   sichersten,  das  gesamte   Muster  in   ''
+     einzuschliessen.
+
+     Es folgt  eine Zusammenstellung  der  Regeln zur  Bildung  regulaerer
+     Ausdruecke (in abfallender Vorrangfolge).
+
+     c       Jedes Zeichen c ohne Sonderbedeutung steht fuer sich selbst.
+
+     \c      Die Sonderbedeutung von c wird aufgehoben.
+
+     ^       Begin der Zeile
+
+     $       Ende der Zeile
+
+     .       entspricht einem beliebigen Zeichen
+
+     [c...]  Irgendein's der  Zeichen c;  Abkuerzungen der  Form [0-9]  um
+             eine Dezimalziffer zu spezifizieren sind erlaubt.  Ein ] darf
+             nur als erstes Zeichen auftreten.
+
+     [^c...] beliebige Zeichen ausser dem Zeichen c
+
+     \n      der n-te markierte regulaere Ausdruck R der Form \(R\)
+
+     R*      null oder mehrfaches Auftreten von R
+
+     R+      einmaliges oder mehrfaches Auftreten von R (nur egrep)
+
+     R?      null oder einmaliges Auftreten von R (nur egrep)
+
+     R1R2    R2 folgt unmittelbar R1
+
+     R1|R2   R1 oder R2 (nur egrep)
+
+     \(R\)   markierter regulaerer  Ausdruck (nur  grep) der  gaschachtelt
+             sein kann
+
+     (R)     regulaerer Ausdruck R  (nur egrep),  kann geschachtelt  sein;
+             kein regulaerer Ausdruck entspricht dem Newline-Zeichen
+
+SEE ALSO
+     ed(1), sed(1), sh(1)
+
+DIAGNOSTICS
+     Exit-Status ist gleich 0, wenn  Suche nach muster erfolgreich war,  1
+     wenn nichts  gefunden  wurde,  2  bei Syntaxfehlern  oder  wenn  kein
+     Filezugriff moeglich
+
+BUGS
+     Die Zeilenlaenge  ist auf  512 Zeichen  beschraenkt; laengere  Zeilen
+     werden verkuerzt.
+
+#create Ref
+     Vorsicht ist bei Verwendung der Zeichen $ * [ ^ | ? ' " ( ) und \  in
+     R?      null oder einmaliges Auftreten von R (nur egrep)
+#create 1
+#create X1
+#copyout
+#user
+#uncopyout
+tail -2 .ocopy >X1
+#cmp X1 Ref
+#log
+#next
+2.1a 10

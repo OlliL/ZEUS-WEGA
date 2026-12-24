@@ -1,0 +1,22 @@
+#print
+
+
+
+
+Lektion 1.1c (- zu Kap. 1.1)
+Das Programm in Ref.c ist fehlerhaft.
+Finden Sie den Fehler heraus und korrigieren Sie ihn!
+Quittieren Sie mit 'ready'!
+#create Ref.c
+main()
+{
+       printf("Na wo steckt denn der Fehler?\");
+}
+#create Ref
+Na wo steckt denn der Fehler?
+#user
+a.out >x
+#cmp x Ref
+#log
+#next
+1.1d 10

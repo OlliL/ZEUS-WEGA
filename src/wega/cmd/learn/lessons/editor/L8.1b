@@ -1,0 +1,19 @@
+%s/../newpage
+#print
+In analoger Form kann auch "-" bei der Adressbildung benutzt
+werden. Die Zeile vor der aktuellen Zeile hat z. B. die Adresse
+".-1" und kann mit ".-1p" bzw. sogar nur mit ".-1" ausgegeben
+werden. Wie koennten Sie die Zeile zwei Zeilen vor der aktuellen
+Zeile ausgeben? Geben Sie "answer COMMAND" ein, wobei COMMAND fuer
+das gesuchte Kommando steht.
+#copyin
+#user
+#uncopyin
+#match .-2p
+#match .-2
+#match -2
+#match --
+#log
+#next
+9.1a 10
+9.2a 5

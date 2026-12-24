@@ -1,0 +1,28 @@
+%s/../newpage
+#print
+Sie koennen sich mit dem Editor natuerlich auch das gesamte
+File anschauen:
+   e filename
+   1,$p
+   w
+   q
+zeigt Ihnen das File in der gleichen Form an wie mit "cat filename".
+Zeigen Sie sich mit Hilfe des Editors den Inhalt des Files "stuff"
+an. Anschliessend geben Sie "ready" ein.
+#create Ref
+Dieses File ist wirklich ein sehr
+kurzes File und schnell ausgegeben.
+70
+#create stuff
+Dieses File ist wirklich ein sehr
+kurzes File und schnell ausgegeben.
+#copyout
+#pipe
+#user
+#unpipe
+#uncopyout
+tail -3 .ocopy >X2
+#cmp X2 Ref
+#log
+#next
+11.2c 10

@@ -1,0 +1,55 @@
+#print
+
+
+
+
+Lektion 35.1a
+Schreiben Sie ein Programm, das die Anzahl der Vokale aus der Eingabe zaehlt.
+('a', 'e', 'i', 'o' und 'u').
+Uebersetzen, testen, --> ready.
+#once #create Ref
+                     aaaaaaaaa
+                    aaaaaaaaaaa
+                   aaaaeeeeeaaaa
+                  aaaaeeeeeeeaaaa
+               aaaaaaeeeeeeeeeaaaaaa
+              aaaaaaeeeiiiiieeeaaaaaa
+             aaaaaeeeeiiiiiiieeeeaaaaa
+             aaaaaeeeiiiiiiiiieeeaaaaa
+             aaaaaaaaiiiiuiiiiaaaaaaaa
+            aaaaaaaaiiiiuuuiiiiaaaaaaaa
+           aaaaaaaaiiiiuuuuuiiiiaaaaaaaa
+        aaaaaaaaaiiiiiuuuuuuuiiiiiaaaaaaaaa
+     aaaaaaaaaaiiiiiiuuuuuuuuuiiiiiiaaaaaaaaaa
+ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+Das ist das Voelkerschlachtdenkmal / Leipzig in Computerformat.
+Wollen Sie es einmal besuchen?
+Sie brauchen nur hereinzukommen, der Eingang ist genau in der Mitte.
+#user
+a.out <Ref >xxx
+grep 400  xxx >/dev/null
+#succeed
+Sie haetten es z.B. so versuchen koennen:
+
+  #include <stdio.h>
+main()
+{
+   int k, c;
+   k=0;
+   while((c = getchar()) != EOF)
+      switch (c) {
+      case 'a': case 'e': case 'i': case 'o': case 'u':
+         k++;
+         break;
+      }
+   printf("%d\n", k);
+}
+#fail
+Sie koennten ja eventuell versuchen, die Vokale selbst zu zaehlen, sie 
+sind im file Ref versteckt. 
+#log
+#next
+37.1a 10

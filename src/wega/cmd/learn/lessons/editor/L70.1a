@@ -1,0 +1,84 @@
+%s/../newpage
+#print
+Das komplexeste Kommando innerhalb des Editors ist das
+'g'-Kommando (global). Es erfordert ein zweites Kommando
+in der Kommandozeile. "g" bestimmt den Adressbereich,
+fuer den das zweite Kommando auszufuehren ist.
+(Dieses zweite Kommando kann ausserdem noch Adressen, meist
+in Form von Mustern, enthalten).
+So bedeutet z.B.
+  1,$g/abc/s/def/ghi/p
+waehle im gesamten File (Adressbereich von "g") die Zeilen aus,
+die die Zeichenkette "abc" enthalten, und ersetze in diesen
+Zeilen das erste Auftreten von "def" durch "ghi".
+Das "g"-Kommando kann mit jedem Kommando des Editors (mit Ausnahme
+von "q") angewendet werden.
+Aendern Sie das File "sprachen" derart, dass an jede Zeile, die
+mit einem "-" beginnt, ans Ende " (Betriebssystem)" angefuegt wird.
+#create sprachen
+- OS/MVT OS/SVS
+  ASSEMBLER
+  PL1
+  COBOL
+  FORTRAN
+  FORTRAN 77
+  PASCAL
+- OS mit PSU
+  ASSEMBLER
+  PL1
+  COBOL
+  FORTRAN
+  BPS
+  C
+  PASCAL
+- MUTOS
+  C
+  ASSEMBLER
+  BASIC
+  PASCAL (ohne float)
+  FORTRAN (ohne float)
+- MOOS
+  MAC (ASSEMBLER)
+  FORTRAN
+  PASCAL
+  COBOL
+  C
+- CPM
+  C
+  PASCAL
+#create Ref
+- OS/MVT OS/SVS (Betriebssystem)
+  ASSEMBLER
+  PL1
+  COBOL
+  FORTRAN
+  FORTRAN 77
+  PASCAL
+- OS mit PSU (Betriebssystem)
+  ASSEMBLER
+  PL1
+  COBOL
+  FORTRAN
+  BPS
+  C
+  PASCAL
+- MUTOS (Betriebssystem)
+  C
+  ASSEMBLER
+  BASIC
+  PASCAL (ohne float)
+  FORTRAN (ohne float)
+- MOOS (Betriebssystem)
+  MAC (ASSEMBLER)
+  FORTRAN
+  PASCAL
+  COBOL
+  C
+- CPM (Betriebssystem)
+  C
+  PASCAL
+#user
+#cmp sprachen Ref
+#log
+#next
+71.1a

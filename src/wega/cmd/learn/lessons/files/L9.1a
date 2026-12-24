@@ -1,0 +1,40 @@
+%s/../newpage
+#print
+Die Musterbildung zur Auswahl von Filenamen kann, wie
+bereits erwaehnt wurde, auch bei anderen Kommandos benutzt
+werden, nicht nur bei 'ls'. Sie koennen diese z. B. auch
+beim cat-Kommando verwenden, um den Inhalt von Files
+auszugeben.
+Es ist z. B. ueblich, ein Literaturverzeichnis o. ae.
+in mehreren Files abzuspeichern, etwa mit den Filenamen
+'part1', 'part2' usw.
+Das Kommando, das dann alles insgesamt ausgibt, lautet:
+   cat part*
+
+In Ihrem aktuellen Verzeichnis existieren verschiedene
+kurze Files mit den Namen 'sec0', 'sec1', 'sec3' usw.
+In diesen Files sind die verschiedensten Tiernamen
+enthalten. Finden Sie das groesste Tier heraus und
+geben Sie 'answer NAME' ein, wobei 'NAME' der Name des
+gefundenen Tieres ist.
+#create sec0
+Hund Maus Katze
+#create sec1
+Kaninchen  Wiesel
+Schwein  Hamster
+#create sec2
+Dieses File enthaelt leider
+keinerlei Tiernamen.
+#create sec3
+Fuchs Elefant  Schaf
+Ente  Ratte
+#create sec4
+Haengebauchschwein  Wildkatze
+Maulwurf  Biber
+#copyin
+#user
+#uncopyin
+#match Elefant
+#log
+#next
+10.1a 10

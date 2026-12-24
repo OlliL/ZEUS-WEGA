@@ -1,5 +1,6 @@
 static char sccsid[] = "@[$]mysys.c\t1.1  09/13/83 13:40:49 - Zilog Inc";
 #include "stdio.h"
+#include "messages.h"
 #include "signal.h"
 
 #define	EASY	1
@@ -59,7 +60,7 @@ char *s;
 				strcat(b, t);
 				np[nv] = 0;
 				execv(b, np);
-				fprintf(stderr, "Execv failed\n");
+				fprintf(stderr, M_EXECV);
 				exit(1);
 			}
 			wait(&stat);

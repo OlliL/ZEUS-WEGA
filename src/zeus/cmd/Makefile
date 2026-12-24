@@ -24,7 +24,7 @@ AS = as
 CRT = ../../common/lib/libc/nonseg/crt
 
 PROGS = dump frec restor tar volcopy
-SUBDIRS = crash
+SUBDIRS = crash learn
 
 all: $(PROGS)
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
