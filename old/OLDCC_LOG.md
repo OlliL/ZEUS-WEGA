@@ -3794,3 +3794,12 @@ file is in the history before it.
   (fpsym1): template 093 does not match and `ld #; sub` comes by itself. backgammon identical (cmp).
 - Of the 453 calls of ccv0, ccv0a, ccv0p, ccv0z of a whole build only backgammon.o changes, also when `x + constant` is treated alike; that wider form has no witness and is not taken. In the
   nonsegmented programs of ZEUS (bin, etc, lib, usr/bin, usr/games, usr/lib) `ld rX,#K; sub rX,rY; add rX,fp` stands only here.
+
+## 2026-12-24: OLD_D22 completed for v0p (hangman startnew, pscore; owner: yes)
+- Source forms: 1710 for startnew (declarations of frand, dictlen, pos, a variable between), 606 for pscore: none.
+- startnew `frand()*dictlen`: the result of the call went through the frame because sucomp gives the product a float need of 5. The rule of OLD_D77 (v1l) keeps it in f0, but breaks wump rnum and
+  hangman frand (`rand()/32768.`, an int call, goes through the frame in the original): refuted. Taken: a call with a double result has the float need 1 (it comes back in rq4). `the min formula when
+  the right side needs a float register` gives the same bytes; not taken, it does not follow from anything known.
+- pscore: no float register serves for a name (regforsym): the load comes again, but into f1, as f1 still counts as taken. The name not entered at all (rnassign): f0, as the original. The forgetting behind a
+  float compare (prof, sprof) is then not needed any more in v0p: both stay exact without it. It stays for vc, which was not touched.
+- Of the 138 calls of ccv0p of a whole build only hangman changes. The rest of hangman was the place of gets in libc-v1 (in front of ungetc): of the 77 links with libc-v1 no other changes.

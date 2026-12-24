@@ -880,11 +880,14 @@ write these operands in the order that gives the bytes (`argregs`, `rmconv`, `cl
 
 ### D22 Doubles in rq4
 
-v0p, vc `OLD_D22` (cparse getpreg, argregs; codgen argscan, argplace, regargs, gencall, match): a double argument goes by its size, into rq4 (r4..r7)
+v0p, vc `OLD_D22` (codgen sucomp, rnassign; cparse getpreg, argregs; codgen argscan, argplace, regargs, gencall, match): a double argument goes by its size, into rq4 (r4..r7)
 when it is the first one; the next word argument then takes r3. A double parameter arrives in rq4 and is stored with the word parameters; a
 double result comes back in rq4. The shipped compiler uses the EPU registers (f3 down). A floating compare with memory has no rounding `fld dbl`
-of the left operand; its register forgets the name it holds all the same, as the rounding fld would have changed it (match3.c, 2026-12-09:
-prof and sprof `if (ftime > maxtime) maxtime = ftime;` load ftime again). The shipped atof of /lib/cparse returns in rq4 as well.
+of the left operand. Not segmented (v0p) a float register keeps no name at all behind a load or a store (rnassign, as OLD_D2NW for words): prof and
+sprof `if (ftime > maxtime) maxtime = ftime;` load ftime again, hangman pscore `printf(.., errors/words, words)` loads words again, into f0. Segmented
+(vc) only the register of such a compare forgets its name (match3.c). Not segmented a call with a double result has the float need 1, not ffregs:
+`frand()*dictlen` keeps the result in f0 (hangman startnew; the owner's exception to one witness, 2026-12-24), a call with an int result has ffregs
+as before (`rand()/32768.` goes through the frame: hangman frand, wump rnum). The shipped atof of /lib/cparse returns in rq4 as well.
 
 ### D23 Zero addend
 

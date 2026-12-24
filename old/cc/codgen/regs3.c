@@ -622,6 +622,13 @@ rnassign(p1, p2)
 #endif
 		a->sym = p2->in.sname;
 		a->off = p2->tn.lval;
+#if defined(OLD_D22) && !defined(SEG)
+		/* v0p: a float register keeps no name after a load or a store (hangman pscore; prof, sprof) */
+		if (a->cls == RCFLOAT) {
+			a->sym = 0;
+			a->off = 0;
+		}
+#endif
 #ifdef OLD_D2NW
 		/* v0: a word register keeps no name after an assignment (eqn shift2, bshiftb) */
 		if (a->cls == RCWORD) {

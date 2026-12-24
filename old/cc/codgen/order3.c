@@ -116,7 +116,11 @@ sucomp(p)
 	}
 	if callop(o) {			/* a call takes all registers */
 		p->in.su = fregs;
+#if defined(OLD_D22) && !defined(SEG)
+		p->in.fsu = nf ? nf : ffregs;	/* v0p: a double result comes back in rq4, one float register takes it (hangman startnew) */
+#else
 		p->in.fsu = ffregs;
+#endif
 		return;
 	}
 	switch (ty) {

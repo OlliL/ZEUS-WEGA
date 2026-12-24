@@ -33,9 +33,9 @@
    "file": "hangman.c",
    "orig": "0x0126",
    "size_orig": 114,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
-   "note": "The original keeps the result of frand in f0 and loads dictlen into f1; ccv0p stores it in the frame first.",
+   "note": "",
    "symptoms": []
   },
   "stateout": {
@@ -84,9 +84,9 @@
    "file": "hangman.c",
    "orig": "0x0478",
    "size_orig": 64,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
-   "note": "The original loads words again for the second argument, ccv0p takes it from f1.",
+   "note": "",
    "symptoms": []
   }
  }

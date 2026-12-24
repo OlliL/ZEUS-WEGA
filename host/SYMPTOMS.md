@@ -419,6 +419,8 @@ Remedy:
      readtab, mapsym `if (p->tn.rval == 0) return;`); the label behind the return makes codgen forget the argument register.
      A condition of several calls with ||: `if (a) goto bad; if (b(p) || c(p)) { bad: return(0); }` loads p again for b, one if with || keeps it
      (restor ishead; 16 forms by script).
+  11. v0p, float: a value just computed with is loaded again (`fdiv f0,f1; ...; flds f0,_words`), or the double result of a call goes through the
+     frame (`fldd 134(fp),f0`): about 2300 forms, none; `OLD_D22` not segmented (hangman pscore, startnew; 2026-12-24).
 Examples (51, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance, acctcom __getrnge, acctdusg inblks,
   adb stfind, adb exform, adb findsym, bcheck chkdict, codgen readsyms, codgen readtab, codgen readnums, codgen mapsym,
   eqn move, eqn paren, eqn shift2, getopt getopt, gopt cmwalk, gopt denorm, gopt prquad, gopt readmems, gopt mkhash,

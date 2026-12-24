@@ -1,4 +1,4 @@
-# games: /usr/games of ZEUS 3.21: craps, quiz, fortune, wump, backgammon (byte-identical), arithmetic, hangman (a few instructions of an
+# games: /usr/games of ZEUS 3.21: craps, quiz, fortune, wump, backgammon, hangman (byte-identical), arithmetic (a few instructions of an
 # older compiler differ, see compare/*/findings.json), vhm (byte-identical), the data of quiz and fortune. adventure: adv/
 # quiz (05/82), fortune (02/82): libc-v24, the start-up that calls _exit; craps, backgammon, hangman (07/82): libc-v1; wump, arithmetic
 # (08/81): libc-v25, which holds the start-up as a member. vhm (07/82; vhm.c vhm.init.c vhm.strings.c vhm.h, written from the binary):

@@ -428,6 +428,7 @@ match(p, cookie)
 		/* v0p: a floating compare with memory without the rounding fld of the left operand */
 		if (q->op == OPLOG && q->lshape == (SBREG|STBREG) && q->rshape == (SNAME|SCON|SOREG)) {
 			expand(p, cookie, "\tfcpZfZ>\tAL,AR\n\tfldctlb\tcmpflg\nZI");
+#ifdef SEG	/* not segmented a float register keeps no name at all (rnassign) */
 			/* the left register forgets its name, as with the rounding fld of the table (prof, sprof: if (ftime > maxtime)
 			   maxtime = ftime; loads ftime again) */
 			if (p->in.left->in.op == REG) {
@@ -439,6 +440,7 @@ match(p, cookie)
 						d22n->off = 0;
 					}
 			}
+#endif
 		} else
 #endif
 		expand(p, cookie, q->cstring);
