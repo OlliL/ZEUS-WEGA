@@ -620,6 +620,7 @@ exit(rv)
 	register struct proc *p, *q;
 	struct file *fp;
 	struct rq *rq;
+	struct rq *rqp;	/* unused */
 
 	p = u.u_procp;
 	p->p_flag &= ~(SULOCK | STRC);

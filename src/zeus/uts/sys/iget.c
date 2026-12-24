@@ -247,13 +247,13 @@ itrunc(ip)
 register struct inode *ip;
 {
 	register i;
-	register dev_t dev;
+	register dev_t d;
 	register daddr_t bn;
 
 	i = ip->i_mode & IFMT;
 	if (i!=IFREG && i!=IFDIR)
 		return;
-	dev = ip->i_dev;
+	d = ip->i_dev;
 	for(i=NADDR-1; i>=0; i--) {
 		bn = ip->i_addr[i];
 		if(bn == (daddr_t)0)
@@ -262,19 +262,19 @@ register struct inode *ip;
 		switch(i) {
 
 		default:
-			free(dev, bn);
+			free(d, bn);
 			break;
 
 		case NADDR-3:
-			tloop(dev, bn, 0, 0);
+			tloop(d, bn, 0, 0);
 			break;
 
 		case NADDR-2:
-			tloop(dev, bn, 1, 0);
+			tloop(d, bn, 1, 0);
 			break;
 
 		case NADDR-1:
-			tloop(dev, bn, 1, 1);
+			tloop(d, bn, 1, 1);
 		}
 	}
 	ip->i_size = 0;

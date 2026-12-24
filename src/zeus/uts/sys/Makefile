@@ -1,5 +1,5 @@
-# zeus/uts/sys: the kernel proper of ZEUS 3.21, library LIB1 (usr/sys/sys/LIB1); increment 250, in work: OBJ holds the
-# modules that are byte-identical, the others are still missing. Start: src/wega/uts/sys (the diff against it is kept small).
+# zeus/uts/sys: the kernel proper of ZEUS 3.21, library LIB1 (usr/sys/sys/LIB1); increment 250. Start: src/wega/uts/sys (the
+# diff against it is kept small). 26 of 27 modules are byte-identical, srdwr waits for the narrowed OLD_D24.
 #
 #   make            the modules
 #   make clean      remove the objects
@@ -17,10 +17,9 @@ SHELL = /bin/sh
 SCCVL = sccvl
 CFLAGS = -O
 
-# the order of the members is the order of the shipped LIB1. Not yet identical, their sources are here: trap (a scratch
-# register in the profile block, twice), slp sys1 sig iget (unused words of the frames; slp: a scratch register in swtch too); srdwr (waits for the narrowed OLD_D24)
-OBJ = main.o prf.o subr.o rdwri.o fio.o malloc.o alloc.o machdep.o nami.o pipe.o sysent.o sys3.o sys4.o sys2.o \
-	acct.o text.o ureg.o lock.o break.o mkseg.o debug.o
+# the order of the members is the order of the shipped LIB1
+OBJ = main.o trap.o sig.o iget.o prf.o slp.o subr.o rdwri.o fio.o malloc.o alloc.o machdep.o nami.o pipe.o sysent.o sys3.o \
+	sys1.o sys4.o sys2.o acct.o text.o ureg.o lock.o break.o mkseg.o debug.o
 
 all: $(OBJ)
 

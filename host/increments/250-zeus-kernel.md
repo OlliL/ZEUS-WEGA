@@ -61,15 +61,18 @@ Only the headers are common (`src/common/head/sys`).
 - Unused words of a frame are those of OLD_D1S (`old/OLDCC_REGSLOTS.md`): they depend on the headers without externals too (ureg: `<sys/stat.h>` gives the 6 bytes of ldsdr), not on spare locals.
 - The run queue: `run_q`, an array of `struct rq` (`<sys/sched.h>`), one entry per process group (sleep, setrq, runable, swtch of slp.c, setpgrp of sys4.c), in place of `runq` of WEGA.
 - otirb and sotirb are in line too (clkstart of machdep, the port commands of debug); sinir, sinirb and sotir are called.
-- trap: open are two spots of the same block (the profile count in clokint and evntret): the scratch register behind the comparison with `u_pr_segno` (ZEUS r3, ours r4). Tried without effect:
-  the comparison turned round, `!`/`!=`, the two assignments exchanged or with a comma; an assignment inside the condition, `continue`, casts and `^` change other code.
+- trap, the profile count in clokint and evntret: `((unsigned char)u.u_pr_segno[i] | 0) == seg` gives the scratch register of ZEUS (r3); an odd form, some 50 plainer ones do not. slp, swtch: `rq` as
+  the condition of the loop, not `rq != NULL` (rr2 is free behind it).
 - The frame words were found by scparse alone (0.4 s a run: `scparse -E q < q.p` writes `q.I`, the number behind `[` is the frame in bits) over K dummy declarations behind the headers; K names the
   number of entries that are missing (period about 37), then the header set with that sum. The entries a header makes: param 21, systm 67, user 86, proc 36, sysinfo 31, buf 26, inode 25, filsys 18, acct 17,
   ttold 13, stat 12, ino 10, text 8, file 8, termio 7, state 6, mount 6, callo 5, map 5, times 5, timeb 5, sched 5, mmu 4, fblk 3.
   sys4: without file.h; lock: times.h for callo.h, without ino.h; sys2: ino.h and stat.h more; subr: in getsw the structure is declared before the register pointer. More than one set fits (sys2: text.h
   and filsys.h; lock: timeb.h): which one ZEUS had is not known.
-- Open frames (ZEUS against ours): exit of sys1 +4, issig of sig +2 (ptrace right with one entry more), tloop of iget -2, slp setpri, sched, swapin, swtch, expand. Tried without a hit: K 0 .. 74, one header
-  more or less, sets of up to three (sys1, iget), the orders of the locals of the function itself and of the functions in front of it. In tloop and itrunc other orders give the frame, but change the registers.
+- The names of locals and parameters count too: a freed entry goes back along the hash chains, so a name in a function in front decides which entry gets a used block. iget: `d` for `dev` in itrunc (the
+  headers stay as in WEGA). sig: `i` for `s` in psignal, `s` for `i` in grow. slp: `x` for `i` in wakeup, `a` for `size` in sched, with stat.h, lockblk.h, acct.h more. Many other names fit as well: which
+  ones ZEUS had is not known.
+- sys1, exit: an unused `struct rq *rqp` (a guess); no name, header or order gives its 4 bytes. More than about 21 declarations overflow the symbol table of scparse in sys1: check that every function is
+  still there when frames are compared.
 - What ZEUS's kernel does wrong: issues #709 (backup), #710 (fppeint), #711 (proc_disp).
 - srdwr needed OLD_D24 narrowed to vc (owner 2026-12-24; `old/OLDCC_LOG.md`): the mask of the frame address in a structure copy.
 
@@ -93,3 +96,4 @@ Only the headers are common (`src/common/head/sys`).
 - 2026-12-24: step 1 begun: 12 of 27 modules of LIB1 byte-identical (`src/zeus/uts/sys`), 7 more differ in frames or one instruction.
 - 2026-12-24: machdep, debug, prf, main and rdwri byte-identical (18 of 27 with srdwr, which waits for the narrowed OLD_D24); trap and sys1 written: every module has its source now.
 - 2026-12-24: subr, sys2, sys4 and lock byte-identical (22 of 27 with srdwr); open: trap, slp, sys1, sig, iget.
+- 2026-12-24: these five too: all 27 modules of LIB1 byte-identical (srdwr with the narrowed OLD_D24). Left of step 1: the archive itself.

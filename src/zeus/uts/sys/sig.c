@@ -81,19 +81,19 @@ psignal(p, sig)
 register struct proc *p;
 register sig;
 {
-	register int s;
+	register int i;
 
 	sig--;
 	if (sig < 0 || sig >= NSIG)
 		return;
 	p->p_sig |= 1L<<sig;
-	s = dvi();
+	i = dvi();
 	if(p->p_stat == SSLEEP && p->p_pri > PZERO) {
 		if(p->p_pri > PUSER)
 			p->p_pri = PUSER;
 		setrun(p);
 	}
-	rvi(s);
+	rvi(i);
 }
 
 /*
@@ -292,7 +292,7 @@ core()
 grow(sp)
 unsigned sp;
 {
-	register j, si, i;
+	register j, si, s;
 	register struct proc *p;
 	register a;
 
@@ -320,11 +320,11 @@ unsigned sp;
 		p = u.u_procp;
 		expand(p->p_size+si);
 		a=p->p_addr+p->p_size;
-		for(i=u.u_ssize; i; i--) {
+		for(s=u.u_ssize; s; s--) {
 			a--;
 			copyseg(a-si, a);
 		}
-		for(i=si; i; i--)
+		for(s=si; s; s--)
 			clearseg(--a);
 		u.u_ssize += si;
 		return(1);

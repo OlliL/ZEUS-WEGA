@@ -578,7 +578,7 @@ out:
 			if (u.u_segmented) {
 				for (i = 0; i < u.u_nprof; i++) {
 					seg = (pcseg & MASKSEG) >> 8;
-					if ((unsigned char)u.u_pr_segno[i] == seg) {
+					if (((unsigned char)u.u_pr_segno[i] | 0) == seg) {	/* | 0: odd form, for the register */
 						upc.left = pcseg;
 						upc.right = pc;
 						addupc (upc.l, &u.u_prof[i], 1);
@@ -757,7 +757,7 @@ register struct state *state;
 			if (u.u_segmented) {
 				for (i = 0; i < u.u_nprof; i++) {
 					seg = (pcseg & MASKSEG) >> 8;
-					if ((unsigned char)u.u_pr_segno[i] == seg) {
+					if (((unsigned char)u.u_pr_segno[i] | 0) == seg) {	/* | 0: odd form, for the register */
 						upc.left = pcseg;
 						upc.right = pc;
 						addupc (upc.l, &u.u_prof[i], (int)(u.u_stime-u.u_syst));

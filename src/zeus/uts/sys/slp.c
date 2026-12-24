@@ -33,6 +33,9 @@ char slpwstr[] = "@[$]slp.c		Rev : 4.6	06/14/84 20:11:21";
 #include <sys/filsys.h>
 #include <sys/ino.h>
 #include <sys/sched.h>
+#include <sys/stat.h>
+#include <sys/lockblk.h>
+#include <sys/acct.h>
 extern struct rq run_q[];
 
 #define SQSIZE 0100
@@ -102,21 +105,21 @@ wakeup(chan)
 register caddr_t chan;
 {
 	register struct proc *p, *q;
- 	register i;
+ 	register x;
 	register int s;
 	struct proc *sp;
 
 	s = dvi();
 	if (chan == &runout)
-		i = 0x40;
+		x = 0x40;
 	else
-		i = HASH(chan);
-	p = slpque[i];
+		x = HASH(chan);
+	p = slpque[x];
 	q = NULL;
 	while(p != NULL) {
 		if(p->p_wchan==chan && p->p_stat!=SZOMB) {
 			if (q == NULL)
-				sp = slpque[i] = p->p_link;
+				sp = slpque[x] = p->p_link;
 			else
 				sp = q->p_link = p->p_link;
 			p->p_wchan = 0;
@@ -207,7 +210,7 @@ sched()
 	register struct proc *rp, *p;
 	register outage, inage;
 	register maxsize;
-	int size;
+	int a;
 
 
 loop:
@@ -241,9 +244,9 @@ loop:
 		if (rp->p_textp && rp->p_textp->x_flag&XLOCK)
 			continue;
 		if (rp->p_stat==SSLEEP&&rp->p_pri>=PZERO || rp->p_stat==SSTOP) {
-			if ((size = mcf(coremap, rp->p_addr, rp->p_size)) > maxsize) {
+			if ((a = mcf(coremap, rp->p_addr, rp->p_size)) > maxsize) {
 				p = rp;
-				maxsize = size;
+				maxsize = a;
 			}
 		} else if (maxsize<0 && (rp->p_stat==SRUN||rp->p_stat==SSLEEP)) {
 			if (rp->p_time+rp->p_nice-NZERO > inage) {
@@ -347,7 +350,7 @@ loop:
 		}
 	}
 	if (pp == NULL) {
-		for (rq++; rq!=NULL; rq=rq->rq_nxt)
+		for (rq++; rq; rq=rq->rq_nxt)
 			if (runable(rq->rq_link) && n >= rq->rq_cpu) {
 				rqp = rq;
 				n = rq->rq_cpu;
