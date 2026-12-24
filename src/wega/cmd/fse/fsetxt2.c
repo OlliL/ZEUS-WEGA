@@ -537,7 +537,7 @@ byte b;
            if (ask_opt  ||  disp_opt)
            { if (fcb.oldlncnt != fcb.linecnt)
              { fcb.oldlncnt= fcb.linecnt;
-               gotoXY(TTYCOLUM-6,fcb.minY-1);
+               gotoXY(TTYCOLUMN-6,fcb.minY-1);
                decout(fcb.linecnt);
              }
              if (ff==TRUE) display();

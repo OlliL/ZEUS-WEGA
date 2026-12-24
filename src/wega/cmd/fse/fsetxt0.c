@@ -20,7 +20,7 @@ register byte far *curr_pos;
            byte far *p;
 
   col= column= 0;
-  lastcol= fcb.offset+ (TTYCOLUM-2);
+  lastcol= fcb.offset+ (TTYCOLUMN-2);
   firstch= ((*curr_pos & fcb.bytemask) == '\f')? '>' : ' ';
   while (1)
   { if (++curr_pos == fcb.fpos) curr_pos= fcb.bpos;

@@ -286,7 +286,7 @@ register struct buf *bp;
 		if (mdunit[i] == DSK_UNIT(bp->b_dev))
 			break;
 	if (i == nmd) {
-		bp->b_flags != B_ERROR;		/* sic: |= is meant */
+		bp->b_flags != B_ERROR;		/* sic: |= is meant, issue 714 */
 		bp->b_error = ENODEV;
 		iodone(bp);
 		return;

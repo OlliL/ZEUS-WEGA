@@ -332,9 +332,9 @@ void buildscr()
     else newscr();
   }
   longx= getCol();
-  if (longx < fcb.offset  ||  longx>=fcb.offset+(TTYCOLUM-1))
+  if (longx < fcb.offset  ||  longx>=fcb.offset+(TTYCOLUMN-1))
   { display();
-    if ((fcb.offset= longx -(TTYCOLUM-16))<0) fcb.offset=0;
+    if ((fcb.offset= longx -(TTYCOLUMN-16))<0) fcb.offset=0;
   }
   X= (short) (longx-fcb.offset);
   Y= fcb.y;
