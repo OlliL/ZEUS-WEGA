@@ -2,46 +2,14 @@
 
 Project: rebuild the WEGA (Z8000/P8000) tool chain and system sources, output-identical to the
 originals. Branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
-Before any work read `host/HOWTO_reconstruct.md` in full, not cut: the rules of the work stand there and nowhere else.
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
 ## Rules
 
-- Conversation in German, short messages. Git content (files, commits) in English.
-- Commits are allowed, but pushes are not. Only allowed branch to work on is `zeus321`; `wega31` and `master` are not changed.
-- `host/increments/` holds only the plan (one file per increment, kept current while working); keep `host/KNOWLEDGE.md` current and say which files changed.
-- Facts only from documents or measurements; mark guesses as guesses.
-- Every bug, oddity or dead code found in an original program becomes an issue of github.com/OlliL/ZEUS-WEGA while working
-  (the title `ORIGIN/PROGRAM: ...`; labels: the origin `common`/`wega`/`zeus`, `area:lib|toolchain|kernel|cmd`, `prog:NAME`,
-  `fixed-in-shipped` when the shipped build fixes it; the body: what the original does, how the rebuild and the shipped build
-  handle it, the evidence); what is learned later about a known quirk goes into its issue. A source, a corpus or a finding
-  names it as "issue #N". The issues were the tables of `host/KNOWLEDGE.md` until 2026-12-21 (#1 to #567). Which switch acts on which function is not
-  kept by hand: the generated `old/OLDCC_SWITCHES*.md` hold it.
-- When working on the compiler: New or changed switch of an old compiler, or a new program or module of one: run `host/recon/oldcc.sh matrix check`
-  and follow what it says; a new switch gets its description in `old/OLDCC.md`, section 3; `old/OLDCC_SWITCHES_<VERSION>.md` (one per compiler version) are generated, see `host/HOWTO_reconstruct.md`, "Evidence rules".
-- The old compilers: `old/OLDCC.md` holds only what is currently fact (rewritten, not appended to; no removed switches, refuted ideas or
-  counts on the way); running notes, measurements, attempts and what went away go as dated entries to `old/OLDCC_LOG.md`. Other documents do not repeat this knowledge.
-- Notes on findings only in the program's `findings.json`; a note names the entries of `host/SYMPTOMS.md` it is an example of
-  (`"symptoms": [...]`, then `host/tools/symptoms.py write`).
-- A difference to the original: search `host/SYMPTOMS.md` first (`grep -i`, `host/tools/symptoms.py find WORD ...`) before a
-  trace; when it is solved, add the remedy, its limits and new keywords to the entry of its symptom (or open a new entry).
-- Byte identity with the original has priority over fixing a bug found in the original: rebuild the bug first, record it as an issue, and fix it only when the owner says so.
-- SYSIII sources (tmp/sys3) can and should be the base for reconstructing the WEGA sources. They are allowed to be copied from. The Plexus sources (tmp/plexus) are the second base, above all for what is specific to the Z8000; they may be copied from too (owner 2026-11-22).
-  The unix-history-archive (see Local directories) may be copied from too, for libraries and commands alike (owner 2026-12-23).
-- V7 layout in `src/common/cmd`, except `src/common/cmd/cc`: a tree of the driver, the passes and the units they share (`mip/`, `z8000/`), see its README.md. Makefiles must also work with WEGA's native `make`:
-  use `=` not `?=`, `cd dir ; $(MAKE)`.
+All rules stand in `host/HOWTO_reconstruct.md` and only there (numbered, e.g. CHECK-2). It is loaded with this file by the next line; if it is not in your context, read it first, in full:
 
-## Working economically (tokens)
-
-- Answers short: result, changed files, open points; no recap of what the owner already knows, no repeated tables or file
-  contents, no lists of options that will not be taken.
-- Read only what is needed: `grep`, `head`, `sed -n`, line ranges; never whole large files or logs (`tail`, `grep` on them).
-  Do not read a file again after editing it.
-- Tool output small: filter with `grep`/`tail`, `| head`, `-q`; long runs (checkall, corpora) in the background with the
-  result line only, no polling.
-- Independent calls in one step; no subagents unless the owner asks.
-- Ask only when a decision is really the owner's; otherwise decide, say it in one line and go on.
+@host/HOWTO_reconstruct.md
 
 ## Local directories
 
@@ -73,7 +41,7 @@ macOS: `host/tools/checkall.sh` makes and mounts a case-sensitive, noatime APFS 
 image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mounted after a failed one).
 
     make -C host/z8k-emu            # builds z8k-emu
-    make -C host checkall WEGA=<WEGA_ROOT>   # checkall.sh -b: 1 and 2 of the full run, no corpora (which check when: host/HOWTO_reconstruct.md, "Which check")
+    make -C host checkall WEGA=<WEGA_ROOT>   # checkall.sh -b: 1 and 2 of the full run, no corpora (which check when: HOWTO_reconstruct.md, CHECK-1 to CHECK-4)
     make -C host checkall-full WHY='REASON' WEGA=<WEGA_ROOT>   # the full run: on a copy of the git files: make in src, make install into an empty root,
                                                   # every file there against WEGA; the corpora; check (about 20 min; in /tmp/wega_check)
     make -C host checkall WEGA=<WEGA_ROOT> NAME=x                        # the same in /tmp/wega_check.x: runs with other
@@ -139,6 +107,6 @@ signal handlers run (`host/z8k-emu/README.md`, "Signals"); no core file is writt
 - CPU instruction tables, segmented addressing: `tmp/cpu_docs`.
 - Man pages of the tools: `tmp/wega31_root/usr/man` (via `pcat`).
 - System behaviour, kernel interfaces: `tmp/wega31_kernel`, `src/wega/uts`, `src/common/head/sys`.
-- Sources to start from: `tmp/sys3` (System III); for what is specific to the Z8000: `tmp/plexus` (see Rules). Original binaries: `tmp/wega31_root`;
+- Sources to start from: `tmp/sys3` (System III); for what is specific to the Z8000: `tmp/plexus` (HOWTO_reconstruct.md, SRC-1). Original binaries: `tmp/wega31_root`;
   floppies: `tmp/wega31_disks`.
 - Real machine behaviour: `/mnt/share/git/mame/`, `mame/LOG.md` of the repository P8000 (github.com/OlliL/P8000, where this tree comes from).

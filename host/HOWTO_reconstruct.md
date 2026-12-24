@@ -1,270 +1,271 @@
-# HOWTO: reconstructing a binary of ZEUS 3.21 (and WEGA)
+# HOWTO: the rules of the project
 
-(For ZEUS 3.21, increment 207 step 5, 2026-12-22; accepted by the owner 2026-12-22. The parts from the time of WEGA 3.1 are
-kept where they hold for both systems.)
+All rules stand here and only here (owner 2026-12-24). Every rule has a number (`CHECK-2`): name it when you apply it, when one is broken, and when another
+document or a script needs it; never copy its text.
 
-Goal: `make install` of the ZEUS build gives the original of ZEUS 3.21 (`ZEUS_ROOT`), `cmp` is the only proof (`checkall`: the
-ZEUS build against ZEUS_ROOT, the files not yet byte-identical in `host/OPEN_ZEUS`). WEGA is built from the same tree
-(`src/common` and `src/wega`) and checked by its corpora, no longer byte by byte (owner 2026-12-22; WEGA 3.1 byte-identical is the
-tag `v3.1-wega`). Bugs of the original are rebuilt and recorded as issues of github.com/OlliL/ZEUS-WEGA (`../CLAUDE.md`, Rules;
-the origin `zeus` for a bug only ZEUS has). Rules of the project: `../CLAUDE.md`. The plan: `increments/README.md` (ZEUS 3.21:
-increments 205 to 280; the work list `host/ZEUSPKG.md`, the stages of the owner).
+**How to use it:** read chapter 1 always. Then find your task in the table and read that chapter in full before the first step. `grep -n 'CHECK-' host/HOWTO_reconstruct.md` lists the rules of a chapter.
 
-Phase A of a program is done in the running session, step by step, from `setup.py` to the commit. Phase B (an open
-block that needs the compiler) follows when phase A is through, for the open blocks of one or several programs with
-the same mechanism.
-Phase B is the final phase: it ends only with the program byte-identical. Leaving it in `host/OPEN_ZEUS` is never a
-result of phase B; when only a fitted mechanism (a switch, a compiler version of its own, a tool option) gives the bytes,
-it is taken and marked as fitted, with its one witness, in `OLDCC.md` and `findings.json` (owner 2026-12-12).
+| I am about to ... | Read |
+|---|---|
+| do anything | [1 General](#1-general-gen) |
+| put a new or changed source somewhere, use `#ifdef WEGA`, `ZEUS`, `SHIPPED` | [2 Source and systems](#2-source-and-systems-src) |
+| reconstruct a program | [3 A program](#3-a-program-rec), then 5, 7 |
+| reconstruct a library, or choose the libc of a program | [4 Libraries](#4-libraries-lib) |
+| understand a difference to the original | [5 A difference](#5-a-difference-to-the-original-dif) |
+| add or change a switch or a version of an old compiler | [6 The old compilers](#6-the-old-compilers-cc) |
+| write or run a corpus | [7 Corpus](#7-corpus-corp) |
+| run checkall, or any check | [8 Checks](#8-checks-check) |
+| report a bug of the original, close an issue, write the changelog | [9 Issues and changelog](#9-issues-and-changelog-iss) |
+| write a note, a finding, a document | [10 Documents](#10-documents-doc) |
+| commit | [11 Commits](#11-commits-git) |
+| finish a program, a session, an increment | [12 Finishing](#12-finishing-end) |
 
-## Rules for every reconstruction
+Marks: **[script]** a script enforces it; **[could]** a script could, none does yet. The names of the chapters before 2026-12-24, as older documents use them: "Evidence rules" = 6, "Phase A" = 3,
+"Phase B" = 5 and 6, "Which check" = 8, "The place of a program" = SRC-3, "No source" = REC-7, "Which compiler" = CC-4.
 
-- ZEUS 3.21 leads (owner 2026-12-22): what the user does not see, the SCCS lines, the crt0 stamps and the copyright strings, is
-  ZEUS's in every source, for both systems; there is no distinction between WEGA and ZEUS in them, no variable and no `#ifdef`.
-  An `#ifdef` of the system only where the content differs: what a user sees (the name zeus or wega in an output, the
-  terminals of the P8000, ...) and function (`#ifdef WEGA`, `#ifdef ZEUS`: VDEF of `src/Makefile`). The first source of
-  `src/common` with such an `#ifdef` needs a build of each system in checkall (today the ZEUS build installs the objects of the
-  WEGA build, increment 207).
-- **The place of a program (owner 2026-12-24): `src/common` is the rule.** Decided before the first file is made:
+## 1 General (GEN)
+
+- **GEN-1** The goal: `make install` of the ZEUS build gives the original of ZEUS 3.21 (`ZEUS_ROOT`); `cmp` is the only proof. Files not yet identical stand in
+  `host/OPEN_ZEUS`; the plan: `host/increments/README.md`, the work list: `host/ZEUSPKG.md`.
+- **GEN-2** WEGA is built from the same tree (`src/common`, `src/wega`) and checked by its corpora, not byte by byte (WEGA 3.1 byte-identical is the tag `v3.1-wega`).
+- **GEN-3** Byte identity comes before repairing: a bug of the original is rebuilt first, becomes an issue (ISS-1), and is fixed only when the owner says so (SRC-7).
+- **GEN-4** Facts only from documents or measurements; a guess is marked as a guess.
+- **GEN-5** Talk with the owner in German, short. Everything in git (files, commits) in English.
+- **GEN-6** Ask only when the decision is really the owner's; otherwise decide, say it in one line and go on. Always the owner's: a push, a new compiler version, any change of a pass
+  or a switch (CC-1), a new or extended libc-vN (LIB-5), fixing a bug of the original, a full checkall out of turn (CHECK-4).
+- **GEN-7** Two rules that contradict each other: tell the owner and correct this file, do not choose one silently.
+
+Economy (what costs context is the output of the tools, not the thinking):
+
+- **GEN-8** Answers short: result, changed files, open points. No recap, no repeated tables or file contents, no lists of options that will not be taken.
+- **GEN-9** Read only what is needed (`grep`, `head`, `sed -n`, line ranges), never whole large files or logs; do not read a file again after editing it. Exception: a chapter of this
+  file is read in full and uncut.
+- **GEN-10** Tool output small (`grep`, `tail`, `| head`, `-q`). Never a whole disassembly or diff: a diff in parts, a listing only for the function in hand.
+- **GEN-11** Long runs in the background with the result line only, no polling. Independent calls in one step. No subagents unless the owner asks.
+- **GEN-12** Every `z8k-emu` run gets `timeout N`. After a run, and after stopping one, look for leftovers (`pgrep -x z8k-emu`); never `pkill -f` with a pattern that matches the own shell.
+- **GEN-13** No script spells a path of a machine or a user: it sources `host/tools/paths.sh` (`paths.py`). The tools take the root of WEGA by default; for ZEUS `WEGA=$ZEUS_ROOT`
+  (setup.py, libc.py, datemap.py: as argument or from WEGA).
+
+## 2 Source and systems (SRC)
+
+**Where it comes from**
+
+- **SRC-1** The start of a program of ZEUS: the source of WEGA in this tree (its history in git), also when ZEUS has a newer SCCS revision; else System III (`tmp/sys3`); then Plexus (`tmp/plexus`, above all for
+  what is specific to the Z8000); then System V (`tmp/sysv`) and the unix-history-archive. All may be copied from, for libraries and commands.
+- **SRC-2** V7 layout in `src/common/cmd`; exception `src/common/cmd/cc` (a tree of the driver, the passes and their shared units `mip/`, `z8000/`: its README.md).
+
+**Where it goes**
+
+- **SRC-3** `src/common` is the rule. Decided before the first file is made (owner 2026-12-24):
   1. The version of WEGA stands in `src/common`: it is brought to 3.21 there, for both systems (uucp, nroff), also when ZEUS has another program under the name.
   2. Only ZEUS has it: `src/common` too, and WEGA gets it (300, last, which, learn, ff), tested on both systems.
   3. WEGA has its own in `src/wega` (tar, dump, dumpdir, restor): that stays, the one of ZEUS goes to `src/zeus`.
-  4. `src/zeus` otherwise only for what WEGA cannot use, with the reason in the Makefile (crash: the tables of ZEUS's kernel; volcopy, frec: tapes, open until the end).
-  What moves between them after that is decided at the end of the project. One package is never split; what differs per system stands under `#ifdef WEGA`, `#ifdef ZEUS`.
-- The compilers: `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1 as an
-  old version, increment 205) or with an older version of `old/`; a package goes to the compiler of the system (ZEUS's, from 210)
-  where its ZEUS binary was built by it (measured: `host/recon/datemap.py $ZEUS_ROOT`, the crt0 stamps, the libc of 09/83, D12, D1).
-  `src/wega` builds with the compiler of the system, always. `make shipped` takes the shipped tools of the system.
-- The start of a program of ZEUS: the source of WEGA (a newer SCCS revision in ZEUS: WEGA's source is the starting point, its
-  history in git), else System III (`tmp/sys3`), Plexus (`tmp/plexus`), System V (`tmp/sysv`), the unix-history-archive.
-- A program is at version 3.21 when its corpus runs on ZEUS (`SYSTEMS = ('zeus', 'wega')`, `VERSION = '3.21'` in its corpus.py) and checkall
-  passes; `host/VERSIONS.md` (`host/tools/versions.py`) shows the state of all.
-- What a program of ZEUS changes against WEGA 3.1 in content and function goes into `CHANGELOG.md` (one short line per program,
-  "New Features", "Changed Behaviour", "Fixed Bugs" with the issue, which is closed with it, or "Known Limitations").
-  An issue is closed when the source without -DSHIPPED no longer has the fault, on both systems, in every program it names, and its line stands in
-  `CHANGELOG.md`. A fix under -DSHIPPED only does not count for 3.21: the issue stays open, with the label
-  `fixed-in-shipped`, and no line in the changelog.
-  The releases (owner 2026-12-23): **3.21** is delivered without -DSHIPPED: ZEUS byte-identical, WEGA with the same faults as ZEUS 3.21. In WEGA 3.21 only that is
-  repaired what the step to 3.21 itself breaks there (as the VMIN of getty with WEGA's kernel, `#ifdef WEGA`), not what was wrong in 3.1 already or is wrong in
-  ZEUS 3.21 too. **3.3** (WEGA and ZEUS) delivers the shipped build, and all bugs still open are to be fixed for it. One that is fixed for one system or in some programs only stays open too.
-  It stands under the place of its source (src/common, src/wega, src/zeus; what an `#ifdef` makes for one system only: "(ZEUS only)" or
-  "(WEGA only)" in front of it), there under cmd, lib, uts or etc, new features and fixed bugs apart, in the order
-  of the alphabet; an issue is written `#N`, `host/tools/changelog_links.py` then makes the links (GitHub links no bare number in a file).
-  An entry is written for a user of the system who does not know the source: what he can do now, what goes wrong no more, or what does not work
-  (under Known Limitations, with what happens when he tries it). Under New Features stands only what is new; nothing that is "as before".
-- **Fixes under -DSHIPPED (owner 2026-12-23, again 2026-12-24): a bug of the original is NOT fixed there, it gets its issue and is rebuilt.** Until 3.3 there are two
-  reasons for an `#ifdef SHIPPED`, and the comment beside it names which one: (a) it hinders the corpora (values of the stack in a file, no stable output); (b) the fault
-  comes only with the shipped compilers (a variable not set, another layout). Tried first: the corpus without the fix; when it passes, or a mark in `differs.SYSTEM.json`
-  explains the case, there is no fix. The label `fixed-in-shipped` and the words in the issue go with the fix, when it is taken back they are taken back.
-  The corpora test the shipped build so that its own faults do not pile up until 3.3; a byte-identical program needs no corpus.
-- The tools take the root of WEGA by default (`WEGA_ROOT`, `WEGA`); for ZEUS they get `WEGA=$ZEUS_ROOT` (setup.py, libc.py,
-  datemap.py take the root as their argument or from WEGA) until they know the system themselves.
+  4. `src/zeus` otherwise only for what WEGA cannot use, the reason in the Makefile (crash: the tables of ZEUS's kernel; volcopy, frec: tapes, open until the end).
+- **SRC-4** One package is never split between the places. What moves between them later is decided at the end of the project.
 
-## Working rules (context economy)
+**The systems in one source**
 
-What costs context is the output of the tools, not the thinking. Rules:
+- **SRC-5** ZEUS 3.21 leads (owner 2026-12-22): the SCCS lines, crt0 stamps and copyright strings are ZEUS's in every source, for both systems: no variable, no `#ifdef` for them.
+- **SRC-6** `#ifdef WEGA`, `#ifdef ZEUS` (VDEF of `src/Makefile`) only where the content differs: what a user sees (the name zeus or wega in an output, the terminals of the P8000) and function.
+- **SRC-7** `#ifdef SHIPPED` never fixes a bug of the original before 3.3 (owner 2026-12-23, 2026-12-24). Two reasons only, and the comment beside it names which one:
+  (a) it hinders the corpora (values of the stack in a file, no stable output); (b) the fault comes only with the shipped compilers (a variable not set, another layout).
+- **SRC-8** Before an `#ifdef SHIPPED`: run the corpus without it. When it passes, or a mark in `differs.SYSTEM.json` explains the case, there is no fix.
 
-- The state is in `compare/NAME/findings.json` (name, file, status, note of every function, kept up to date after every function),
-  not in the conversation.
-- Never print a whole disassembly or diff into the conversation. Segmented: `odisc.py -s FUNC` (calls, strings, size), `odisc.py -o FUNC`
-  (listing to a file, then `sed -n a,bp`); nonsegmented: `odis.py FUNC` (the listing of one function, `odis.py LO HI` a range), `fnc.py FILE.c FUNC ...` (one line per function, the diff in `tmp/tmp/fnc/FUNC.diff`), `fnc.py -a FILE.c`
-  (only the names that are not OK). A diff is read in parts (`sed -n`), a listing only for the function in hand.
-- Write the draft of a function from the outline and the listing, compile and compare it at once; at most 6 attempts per block, then note
-  it in `findings.json` and go on. A recurring cause is written once, as a cluster of `findings.json` (phase A, below), not in every note again.
-- After each function: `findings.json` (name, file, status, note; `rename.py [-m]` for names), `make part`; a commit per module step.
-  A case block or tail of the original that belongs to a function gets `part_of: FUNC` (fnc.py takes it into the range), no note.
-  A note says only what is odd in the source (dead code, an unused local, a goto form, a guessed name, a bug of the original),
-  not what was tried: attempts go to `OLDCC_LOG.md` when they concern the compiler, else nowhere.
-- When fnc.py has every function masked-equal, the program is not done: link it and compare strictly (Phase B, framemap.py);
-  the masked compare hides frame layout, constants, globals and members (gopt: about 50 functions).
-- A program with a host port (`host/cc/*`, `host/cas`, ld, ar, ...): a change of its source in `src` goes into the host copy
-  in the same commit; the host build without warnings with gcc and clang (`make -B`, `make -B HOSTCC=clang`), then its
-  corpus `[host]` (`host/tools/corpus.sh --host NAME`).
-- Before trying anything on an open problem: `grep` its topic in `OLDCC_LOG.md` and the program's `findings.json`; what was
-  tried stands there (the HANDOFF is only a summary).
-- Which check when: "Which check", below. Each change is first proven alone and fast (`cmp` of the object or program against the original, in the scratchpad
-  or the tree); a change that is ready while a checkall runs waits, and the next one takes all the changes made meanwhile together (one commit per change after it passed). When a
-  bundle fails, the failing change is found from the log, or by variants of the bundle (`CHECK_NAME=x CHECK_PATCH=$(git stash
-  create)`) in parallel.
-- Every `z8k-emu` run gets `timeout N`; after a run, and after stopping one, look for leftovers (`pgrep -x z8k-emu`; never
-  `pkill -f` with a pattern that matches the own shell): experimental builds can loop.
+**How it is built**
 
-## Which check (owner 2026-12-24; this rule stands only here)
+- **SRC-9** `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1) or an older version of `old/`; with the compiler of the system where
+  the ZEUS binary was built by it (measured: `host/recon/datemap.py $ZEUS_ROOT`, the crt0 stamps, the libc of 09/83, D12, D1). `src/wega` always builds with the compiler of the system;
+  `make shipped` takes the shipped tools of the system.
+- **SRC-10** Makefiles must also work with WEGA's native `make`: `=` not `?=`, `cd dir ; $(MAKE)`. A rule that does not take `CFLAGS` carries `$(SHIP)` (`-DSHIPPED` in `make shipped`). **[could]**
+- **SRC-11** A program with a host port (`host/cc/*`, `host/cas`, ld, ar, ...): a change of its source goes into the host copy in the same commit; the host build without warnings with gcc and clang
+  (`make -B`, `make -B HOSTCC=clang`), then `host/tools/corpus.sh --host NAME`.
 
-| What changed | Check |
-|---|---|
-| an old compiler (`old/`: a switch, a version; not the shipped one) | `checkall.sh -b`, nothing more: the corpora run with the shipped compilers, an old one cannot change them |
-| programs | each alone with `cmp` against the original; collected; after several of them ONE `checkall.sh -b` for all |
-| the corpus of a changed program | that corpus alone, `host/tools/corpus.sh NAME`, against the program made by the shipped compilers |
-| the end of an increment or of a session, or the owner says so | the full run: `CHECK_FULL='REASON' checkall.sh` |
+**The releases (owner 2026-12-23)**
 
-A full run at any other time is a mistake, also "to be sure" or as a variant (`PATCH`); `checkall.sh` without `-b` and without a reason refuses to run.
-Before a check is started, one line to the owner: which row of this table it is.
+- **SRC-12** 3.21 is delivered without -DSHIPPED: ZEUS byte-identical, WEGA with the same faults as ZEUS 3.21. In WEGA 3.21 only that is repaired what the step to 3.21 itself breaks there
+  (the VMIN of getty with WEGA's kernel, `#ifdef WEGA`), not what was wrong in 3.1 already or is wrong in ZEUS 3.21 too.
+- **SRC-13** 3.3 (WEGA and ZEUS) delivers the shipped build; all bugs still open are fixed for it. The corpora test the shipped build so that its own faults do not pile up until then.
 
-## Phase A
+## 3 A program (REC)
 
-Never in phase A: change a compiler pass or a switch, change cas, edit a shipped header, write odd forms to force bytes, spend more than 6 attempts on one function. When stuck: note it and go on. A function left open is a normal result.
-Phase A looks for changes of the source only (forms, options, headers of the build, WEGA's own edits). Differences that no
-source change removes are kept for phase B in `findings.json`: grouped into clusters where several functions show the same
-kind of difference (probably one cause), each with its functions, what was tried and the findings or guesses so far. A trace
-of a pass (KDBG) is phase B (owner 2026-11-23).
-Every program leaves phase A with three things, whether it is byte-identical or not (owner 2026-11-30): its corpus
-(step 4, with its line in `compare/CORPORA`: checkall runs only the corpora listed there), its Makefile target and its install (step 2: `make install` builds and installs it). One that is not
-byte-identical yet stays in `host/OPEN_ZEUS` (reported, not counted; kept by hand: a file comes out when it is identical, checkall
-says so), so that checkall builds it and its corpus runs.
+**When:** a program is rebuilt for the first time or brought to 3.21. Steps 1 to 5 look for changes of the source only (forms, options, headers); what no source change removes goes on in chapters 5 and 6.
 
-1. **Setup: `python3 host/recon/setup.py NAME [ORIG]`** (ORIG below the WEGA root, default `bin/NAME`; nonsegmented programs, E707 or E711; the library part includes a termlib linked before the libc).
-   It does the mechanical start and prints a report (RESULT, SCCS, SOURCE, DATE, COMPILER, OWN_LIM, LIBC, FILES); an existing
-   source, `progcfg.py` or `findings.json` is kept. What it does, and what is decided from it:
-   1. **SCCS lines.** The `@[$]` strings of the binary name the own source files, their order and dates; several lines mean
-      several files, a date other than System III's means WEGA changed it.
-   2. **Source from System III** (`tmp/sys3/usr/src`, the path of `host/COVERAGE.md`, else `cmd/NAME.c` or `cmd/NAME/`), copied
-      unchanged to the same place in the V7 layout: a single file to `src/common/cmd/NAME.c` (its rules in `src/common/cmd/Makefile`: SIMPLE,
-      `ranlib`, `size` are the pattern), a directory to `src/common/cmd/NAME/` with its own Makefile (`dc/Makefile` is the pattern).
-      A source not below `cmd` is only named. What WEGA changed against System III goes later to `compare/NAME/SYSIII.md`.
-      For what is specific to the Z8000 the Plexus sources (`tmp/plexus`) are the second base; they may be copied from too (owner 2026-11-22). Without a source: step 3.
-   3. **Dating.** The line of `OLDCC_DATES.md`, and the compiler of that time (`OLDCC.md`, section 2): D1 tight = v0 (1982),
-      slots = v1 (01/83 .. 07/83, neighbours v1j, v1l), loose with the libc of 09/83 = the shipped cc (scc). The script names the
-      candidate; the decision measures the neighbours too ("Evidence rules"). No candidate (`candidate ?`: a program too
-      small for D1 and D12, etc/update): the date of its SCCS line names the version, the neighbours are measured.
-   4. **compare/NAME/.** `progcfg.py` (NAME, ORIG, OWN_LIM, ORIG_LIM when stripped, CC; for a segmented program SEG and CC by
-      hand, `compare/sld` is the pattern), the inventory (`inventory.py`, kept in `tmp/tmp/NAME/inv.json`) and the first
-      `findings.json` (`own_table.py`: every function start `f<entry>` with orig, size_orig, status open, and the two fields written by hand, empty: `"note": ""` and `"symptoms": []`, the entries of `SYMPTOMS.md` the note belongs to, an odd form that fits with `S-ODD-FORM` beside its cause). Names later with `rename.py`.
-   5. **Library and OWN_LIM.** The work with the libc and its tool `host/recon/libc.py` (walk, place, cut, fit, table,
-      groups) are described in `host/recon/README.md`, chapter "Work with the libc"; the rules here. The walk of `host/recon/libc.py walk` over every `src/common/lib/libc-vN.a` and the shipped `/lib/libc.a`: the libc
-      starts at the first member of at least 32 bytes (with the members right before it); the best library covers the most
-      bytes from there (its fit masks every constant, frames too: a member is exact only after a byte comparison, KNOWLEDGE.md "oldlibc"). No gap: that library is LIBC; when several cover it alike (a small program), the one of a program of the same date.
-      OWN_LIM of the report can lie behind small members (`__callex`, `exit`, `_cleanup` of etc/update): `nm -n` of the
-      build shows the first member, progcfg.py gets it. A gap is a module of another version, or a program of another library: the
-      decision is made by measuring. `ld` takes from an archive what is referenced, in its order. `crt0.list` must have the program.
-      When the walk leaves gaps (no libc-vN fits as it is), the manual assignment: `python3 host/recon/libc.py place PROG [START]`
-      (nonsegmented; `make -C old/lib/oldlibc` first). It names the members the program needs with every version that fits,
-      then per libc-vN the members it has in another version (a collision) and those it lacks; for the libraries without
-      collision it walks the original binaries of their users (the programs of `src/common/cmd` that link them; `-u vN=a,b` sets
-      them) and tests the order the program needs against the order the users force, transitively (a forced pair is a
-      collision; a pair only the Makefile list has the other way round is free); last the SCCS stamps of the users and of
-      the program (crt0 and sources, from `old/OLDCC_DATES.md`). The owner decides which library takes the program (a new
-      or extended libc-vN only with the owner). What was added or moved for the program, and the users measured unchanged,
-      goes into the comment at the head of `old/lib/oldlibc/Makefile` (the line of its library); `host/LIBC_MEMBERS.md` is
-      generated. A move of members is derived, not tried: `host/LIBC_MEMBERS.md` gives the position of every member in every
-      user (the number in front), so the order that keeps them all and fits the new program is read off there (programs newer
-      than the table: the Makefile comment, libc.py place); one change, then the build of all users.
-      The names `libc.py place` gives are those of the fit: members that are equal with their constants masked (getpwuid and
-      getgrgid 0_1, index and strchr) can stand for each other; the reference of the program decides which one it links,
-      so an order conflict that `place` or the table shows for such a member is checked with `nm` of a trial build first.
-      In `host/LIBC_MEMBERS.md` the library column can name several libraries (`libtermlib-v1.a, libc-v11.a`; ex is there
-      as bin/edit). An old version of a
-      libPW member goes to `old/lib/oldlibPW` (libPW-vN.a, the order of libPW), as the libc ones to oldlibc: an object in
-      front of `$(LIBPW)` lands in front of all libPW members. A module directory that holds only what is built is not in
-      git and not in the copy of checkall: its rule makes it (`mkdir -p`).
-      A member that no source or compiler gives (a frame no compiler makes, a size no version has) is cut from the original
-      as assembler (nonsegmented): `WEGA=tmp/wega31_root python3 host/recon/libc.py cut SPEC PROG OUTDIR OWNOBJ.o`. Run it on
-      a scratch copy of the module directories of `old/lib/oldlibc` (OUTDIR); OWNOBJ.o may be a dummy crt0.o with `noown`.
-      SPEC, one line per module in link order: `NAME old START END DATASIZE [dstart=HEX] [text:SYM=HEX ...] [SYM=HEX ...]
-      [comm:SYM=HEX:SIZE ...]` (addresses of the original, hex), plus `noown` and `tsym SYM=HEX` for the text names the module
-      calls (e.g. `tsym _getenv=2664`); the docstring of `libc.py cut` has the full format. It writes `NAME/0_<n>.s` (cas syntax).
-      Pointer words in the data stay raw bytes: make them `.addr` (`host/tools/datafix.py MODULE.s DSTART WORD=data|SYM ...`,
-      or by hand with a `D<offset>` label, ctime/0_3: `_tzname`). Check: `cas -u` the module and compare its bytes with the
-      original at the same address (`host/tools/sout.py`, `SOut`): only relocation words may differ. Then the module gets a
-      rule `0_<n>.o: 0_<n>.s ; $(CAS) -u -o 0_<n>.o 0_<n>.s` in its Makefile and its place in the `LIBvN` list; the
-      `old/lib/oldlibc/README.md` names where it was cut from.
-2. **Build and compare**. The own code with the stdio.h of the time for ccv0 and ccv1 (`old/head/oldv7`), the
-   start-up file from `crt0.list`, linked with LIBC (`E="z8k-emu -r $OLDROOT"; $E /bin/ccv1 -O -I../head/oldv7 -c x.c`; the old
-   compilers need `make -C host oldroot` once; the emulator sees only paths below its root and the working directory). Then
-   `host/tools/bincmp.py ORIG NEW -v` (NEW stripped when ORIG is), in this order; each one moves the rest:
-   - Data size, then data bytes (`SYMPTOMS.md`, S-DATA-STRINGS).
-   - Bss (S-DATA-BSS; `-v` shows new -> original). A program of ccv0 or ccv0p: first whether its bss is the PLZ order
-     (`host/recon/asorder.py`, `OLDCC.md` D17; a try with `-H` needs the old cas of the sources in OLDROOT: "invalid option
-     -H" means an OLDROOT older than it, `make oldinstall PREFIX=$OLDROOT` in `src/common/cmd/cas`); then the declarations in the order of its historical source and `$(PLZ)` in
-     its rule (never in `make shipped`: SHIPCC sets `PLZ=` empty, checkall fails on `-H`). Otherwise the declarations in the
-     order of the original; a program of several modules has the list of its globals in a header that the first module
-     linked includes (cparse `mfile1`, codgen `mfile3`, popt `z2.h`, gopt `gdata.h`), no `bss*.c`.
-   - Code: the blocks of `bincmp.py`, per block at most 6 attempts with the forms of `SYMPTOMS.md` (below). Then record it in `findings.json` (per function a `note`, only for an open difference, an odd form, a guessed name, dead code) and go on. `odis.py NAME` shows the original of a function of findings.json, `odis.py LO HI` any range.
-   The Makefile rules: an `install` target that strips when the original is stripped and sets the mode of the original (`ls -l` of the WEGA root: setmnt 700, clri 4750); `make install` of `src/common/cmd` must reach it (a directory: SUBDIRS, `shipped`). One file of `src/common/cmd` (the pattern: `dcheck`, `setmnt`) takes seven places of `src/common/cmd/Makefile`: SIMPLE, its rules (`NAME.o`, `NAME` with `crt0-NAME.o` and its LIBC), the two lists of the crt0 rules (`crt0-NAME.s`, `crt0-NAME.o`), the install line, the three `rm -f` lines of clean (`NAME.o`, `crt0-NAME.o`, `crt0-NAME.s`). The product goes into `src/common/cmd/.gitignore`, the one file for all of `src/common/cmd` (`/NAME`; a program of a subdirectory `/DIR/NAME`; no `.gitignore` of its own in a subdirectory; `*.o` and `crt0-*.s` are there already). A hard link or a 1:1 copy of another file (the same inode, or `cmp` equal) is no program of its own: `ln` (or `cp`) in the install target of the original. A rule that does not take `CFLAGS` carries `$(SHIP)` (`-DSHIPPED` in `make shipped`).
-3. **No source.** One C file per module, K&R, a draft per function from `odis.py`, compared by `fncheck.py DRAFT LO HI` (compiled with progcfg CC under `WEGA_ROOT`; for an old compiler: `CC = '/bin/ccv1'` and `WEGA_ROOT=$OLDROOT`). Names from messages, system calls, strings. The source carries no status; findings go to `findings.json` only.
-4. **Corpus**. The bytes do not prove a draft while it is open. The original and ours run under the emulator on the same cases; outputs, messages, exit codes and the files left behind are compared: `compare/NAME/corpus.py` and `compare/NAME/cases/` or the blocks of `compare/NAME/tests.txt` (`host/recon/casefile.py`; dc, rm, mv, tar, sum are patterns: every case with an expectation from the man page or the source) (the case format: head comment of `host/recon/corpusrun.py`; `--show` runs the original alone; the C sources as inputs: `host/recon/corpusc.py`; design: `host/increments/110-corpus-architecture.md`), run by `host/tools/corpus.sh NAME` (`CORPUS_BIN_WEGA=FILE`: a build outside the tree); a line in `compare/CORPORA`, placed by the TIME line of its run (the list is sorted by time), lets checkall run it. The case format, its special cases (files a program writes into the tree, daemons) and the troubleshooting: `compare/README.md`. Run it after each batch, and at the end of the program against the byte-identical build: `cmp` and the local corpus run are the proof of a program; `checkall` runs the corpus again on `make shipped` (the shipped cc, `-DSHIPPED`), so what it can still find is a defect of the shipped build (step 5). A quirk of the original that makes a case fail there (mostly a read of what the original leaves undefined: a null pointer, the frame, a buffer) is fixed in the source under `#ifdef SHIPPED`, recorded as an issue with the label `fixed-in-shipped`, and the case gets a `fixed:` line (or `fixed()` in corpus.py; the head comment of corpusrun.py); the cause first, per corpus.
-5. **Handoff or done.** (ZEUS: the file out of `host/OPEN_ZEUS`, `VERSION = '3.21'` and `SYSTEMS = ('zeus', 'wega')` in its corpus.py; the meant differences from WEGA 3.1 are marked: `differs.wega.json`, increment 235,
-   `host/tools/versions.py`, its line in `CHANGELOG.md`.) `IDENTICAL`: the install target lets `checkall` compare it; no `make clean` before it: checkall copies the working tree with `git ls-files -co --exclude-standard`, so what `.gitignore` names (programs, `*.o`, `crt0-*.s`) stays out; only a file neither tracked nor ignored goes along (`git status` shows it); `make clean` in `src/common/cmd` also removes the `crt0.o` of the passes that the matrix needs. When `cmp` is equal: the functions of `findings.json` get their names (`f<entry>` -> the name: `nm -n` of the unstripped build, or `rename.py` where the sources must change too; the start-up code has status `crt0`) and status `exact`; `findings.py NAME` writes `FINDINGS.md`, which lists only the open and masked functions and the exact ones with a note (odd forms, guessed names, dead code, a kept bug); `findings.json` keeps every function. `host/COVERAGE.md` comes once at the end of the session (below): `WEGA=<WEGA_ROOT> CHECK_NAME=cov sh host/tools/checkall.sh -b` (build and install only, the install tree stays in /tmp/wega_check.cov/install), `INSTALL=/tmp/wega_check.cov/install python3 host/tools/coverage.py`. Not identical: the program in `host/OPEN_ZEUS`, the open functions and their clusters in `findings.json` (the compiler, what was tried), COVERAGE shows it `partial`. Either way: `cmp` and the local corpus run (`host/tools/corpus.sh NAME`) pass, report, commit. **checkall** (owner 2026-11-30, 2026-12-06, 2026-12-07): `checkall -b` (build, install, `cmp` of every file) only after every 3 or 4 programs and after a change of an existing libc, not after each program; the corpus of each new or changed program is run by hand against its byte-identical build and against its shipped build (`make shipped` of its directory with the shiplayer, `CORPUS_BIN_WEGA=`; compare/README.md, troubleshooting). That is all a full run adds for these programs, so a full checkall (hours) runs only after agreement with the owner, also after a change of a compiler, a library, the emulator, the corpus runner or a shared tool. A program that changes no compiler, library, emulator or runner can only show a defect of its shipped build there (a quirk fixed under `#ifdef SHIPPED`, step 4). `host/COVERAGE.md` (coverage.py) and `host/LIBC_MEMBERS.md` (`libc.py table`) are made once at the end of the session, not after each program (owner 2026-12-07): the last `checkall.sh -b` of the session keeps its install tree for coverage.py, then one commit. After a change of a compiler the generated tables of the compiler come before the commit, made by
-      whoever made the change: `checkall.sh -b` (it is enough for that test), then `oldcc.sh matrix log`, `oldcc.sh matrix
-      VERSION` and `matrix check` (compiler, Evidence rules); LIBC_MEMBERS.md and COVERAGE.md at the end of the session. `host/tools/checkall.sh` is not edited while a run goes (bash reads the script piece by piece: a later
-      line runs garbled); `host/OPEN_ZEUS` changes before the start or after the end.
+**Rules**
 
-### Forms that often decide
+- **REC-1** In the running session, step by step, from `setup.py` to the commit. The state is in `compare/NAME/findings.json`, not in the conversation.
+- **REC-2** At most 6 attempts per block or function; then note it and go on. A function left open is a normal result here (not of chapter 6: CC-3).
+- **REC-3** Not allowed in these steps: changing a compiler pass or a switch, changing cas, editing a shipped header, odd forms to force bytes, a trace of a pass (KDBG).
+- **REC-4** What no source change removes is kept in `findings.json`, grouped into clusters where several functions show the same kind of difference: the functions, what was tried, the findings and guesses.
+- **REC-5** Every program ends with three things, identical or not (owner 2026-11-30): its corpus with its line in `compare/CORPORA`, its Makefile target, its install.
+- **REC-6** `fnc.py` "masked-equal" is not done: it hides frame layout, constants, globals and members. Link and compare strictly (`host/tools/bincmp.py`; segmented `host/recon/framemap.py`).
+- **REC-7** Without any source: one C file per module, K&R, a draft per function from `odis.py`, compared at once by `fncheck.py DRAFT LO HI` (progcfg CC under `WEGA_ROOT`; an old compiler: `CC = '/bin/ccv1'`
+  and `WEGA_ROOT=$OLDROOT`). Names from messages, system calls, strings. The source carries no status.
 
-Every difference: first `host/SYMPTOMS.md` (`grep -i WORD`, `python3 host/tools/symptoms.py find WORD ...`): what is
-seen, why, and the forms that fixed it before, with the functions where they did; the order in which to try the entries
-when no symptom fits is at its head. A solved difference adds to its entry and its findings.json note names it
-(`"symptoms": ["S-..."]`, then `symptoms.py write`). Symptoms and forms are described there only. The rule here: plain
-forms first; `goto`, unused labels and spare locals only when nothing plain fits, marked in `findings.json` as odd forms
-(S-ODD-FORM).
+**Steps**
 
-## Libraries (increment 150)
+1. **Setup:** `python3 host/recon/setup.py NAME [ORIG]` (ORIG below the root, default `bin/NAME`; nonsegmented programs, E707 or E711). It keeps an existing source, `progcfg.py`, `findings.json`, and reports:
+   - *SCCS lines* (`@[$]`): the own source files, their order and dates; several lines are several files; a date other than System III's: changed.
+   - *Source* from System III (`tmp/sys3/usr/src`), copied unchanged to the same place: a file to `src/common/cmd/NAME.c`, a directory to `src/common/cmd/NAME/` with its own Makefile (pattern `dc/Makefile`).
+   - *Date and compiler* (`old/OLDCC_DATES.md`, `old/OLDCC.md` section 2): a candidate only; the decision measures the neighbours too (CC-4). `candidate ?` (too small for D1 and D12): the date of the SCCS line.
+   - *`compare/NAME/`*: `progcfg.py` (NAME, ORIG, OWN_LIM, ORIG_LIM when stripped, CC; segmented: SEG and CC by hand, pattern `compare/sld`), the inventory (`tmp/tmp/NAME/inv.json`), the first `findings.json`.
+   - *The libc and OWN_LIM*: chapter 4.
+2. **Build:** the own code with the stdio.h of the time for ccv0 and ccv1 (`old/head/oldv7`), the start-up file from `crt0.list`, linked with its LIBC. The old compilers need `make -C host oldroot` once;
+   the emulator sees only paths below its root and the working directory. `E="z8k-emu -r $OLDROOT"; $E /bin/ccv1 -O -I../head/oldv7 -c x.c`
+3. **Compare:** `host/tools/bincmp.py ORIG NEW -v` (NEW stripped when ORIG is), in this order, as each one moves the rest:
+   1. Data size, then data bytes (`SYMPTOMS.md`, S-DATA-STRINGS).
+   2. Bss (S-DATA-BSS; `-v` shows new -> original): the declarations in the order of the original. Several modules: the globals in a header the first module linked includes (cparse `mfile1`, codgen `mfile3`,
+      popt `z2.h`, gopt `gdata.h`), no `bss*.c`. ccv0, ccv0p: first the PLZ order (`host/recon/asorder.py`, `OLDCC.md` D17): the order of the historical source and `$(PLZ)` in the rule (never in `make shipped` **[script]**).
+      "invalid option -H": the OLDROOT is older than the old cas (`make oldinstall PREFIX=$OLDROOT` in `old/cas`).
+   3. Code: the blocks of `bincmp.py`, each by chapter 5.
+4. **Makefile:** pattern `dcheck`, `setmnt`; one file of `src/common/cmd` takes seven places of its Makefile: SIMPLE, its rules (`NAME.o`, `NAME` with `crt0-NAME.o` and its LIBC), the two lists of the crt0 rules
+   (`crt0-NAME.s`, `crt0-NAME.o`), the install line, the `rm -f` lines of clean.
+   - `install` strips when the original is stripped and sets the mode of the original (`ls -l` of the root: setmnt 700, clri 4750); `make install` of `src/common/cmd` must reach it (a directory: SUBDIRS, `shipped`).
+   - The product goes into `src/common/cmd/.gitignore` (`/NAME`, `/DIR/NAME`), the one file for all; no `.gitignore` in a subdirectory.
+   - A hard link or a 1:1 copy of another file is no program of its own: `ln` or `cp` in the install target of the original.
+5. **Corpus** (chapter 7), then **finish** (END-1).
 
-A library of `/lib` or `/usr/lib` (`libX.a` and its segmented `slibX.a`) the same way; the
-pattern is `src/common/lib/libl` (Makefile with build/nonseg and build/seg, `mkar.sh`, `arhdr_*.s`, `Library.SC`).
+**Tools:** `odis.py FUNC` or `LO HI` (nonsegmented listing), `odisc.py -s FUNC` (segmented: calls, strings, size), `odisc.py -o FUNC` (to a file), `fnc.py FILE.c FUNC ...` (a line per function, the diff in
+`tmp/tmp/fnc/FUNC.diff`), `fnc.py -a FILE.c` (only what is not OK), `strictcmp.py` (`RECON_PROG=NAME`; `-c` call forms, `STRICT_CTX=12 ... -v FUNC` context).
 
-1. **Setup: `python3 host/recon/libsetup.py libX`.** For every member of `libX.a` and `slibX.a` the source, from System III
-   (`tmp/sys3/usr/src/lib/libX`), else the unix-history-archive (`UNIX_ARCHIVE`, every release with a `libX`), in each tree by name,
-   else by its object (a file WEGA renamed; liby: `libmai.c` is `main.c`); an odd last member: its padding byte in `arhdr_*.s`. It copies the sources to `src/common/lib/libX/` under WEGA's names (`Library.SC`
-   names them), writes `mkar.sh`, `arhdr_libX.s`, `arhdr_slibX.s` (the member headers of the originals) and `Library.SC`, and
-   reports per member the best compiler (every compiler of its kind, with and without -O, with the headers of the guest,
-   `old/head/oldv7`, `old/head/oldcptr`): EXACT or the bytes that differ. A library without any source directory is skipped.
-2. **Makefile** after `src/common/lib/libl/Makefile`: the compiler of the time (`Library.SC` dates the sources; `OLDCC.md`, section
-   2), the members in the order of the archive; `install` to `lib` or `usr/lib`; `src/common/lib/Makefile` must reach it.
-3. **Members:** each member to EXACT as in phase A, step 2 (source forms, at most 6 attempts per member, a member that stays
-   open: `findings.json` of `compare/libX`, the archive in `host/OPEN_ZEUS`). A member without a source: note it.
-4. **Done:** the archive byte-identical (`cmp`), the two tables, `COVERAGE.md`, commit. A library has no corpus of its own:
-   the programs that link it are its test.
+**Names, when the bytes stand:** `rename.py OLD NEW [-n] [-m]` changes sources, tables, findings.json, the .md of the program and KNOWLEDGE.md (`-m`: OLD is a placeholder for a function that exists as NEW). External names
+must differ in their first 7 characters (delquad and delquads clash). Sizes from address distances; names from debug strings, then System III, then Plexus. The exact count must not drop.
 
-## Phase B
+## 4 Libraries (LIB)
 
-For what is left: finding the source form of a hard function, and changing the compiler.
+**The libc of a program** (the tool `host/recon/libc.py` and all details: `host/recon/README.md`, "Work with the libc")
 
-- The order (owner 2026-11-21): source forms, exhausted and written down; then an existing switch changed; a new switch only
-  when changing an existing one changes other users; a new compiler only with the owner. A compiler change is never the
-  first reaction to a difference: a trace (below) first. Forms tried go to `OLDCC_LOG.md`.
-- When no source form fits, the difference is not fixed at once but collected: `compare/NAME/SWITCH_CANDIDATES.md`, one
-  row per kind of behaviour (an id K1, K2, ...; the guessed mechanism and pass; the open witnesses with their differing
-  lines; the status: candidate, built, refuted). A new difference of the same kind joins its row as a witness; the
-  search for source forms of the other functions goes on. Only when the source phase is through are the candidates
-  worked one by one, the one with the most witnesses first: trace, then an existing switch changed or a new one built,
-  each with all its witnesses at once (gopt: K5, K7/K8 were each one mechanism behind several functions). A witness that
-  becomes exact leaves its row; a row without witnesses leaves the file. When the program is done the file is deleted:
-  the switches it led to go to `compare/NAME/COMPILER.md` (switch, pass, mechanism, witnesses), the rest to `OLDCC_LOG.md`.
-- How popt treats a function: popt built with `-DTRACE`. Which copy of a tail stays depends on the order iterate, comjump, rmove (`OLDCC.md`, D20). When the mechanism is clear but the form is not, try the combinations by script instead of by hand.
-- Before a compiler change, understand the mechanism by a trace: a temporary `printf("KDBG ...")` in the pass (codgen: rsuse
-  in getreg and rsreturn, rbusy, a tree dump in order), the module compiled with `-S` by a compiler in a copy of OLDROOT
-  (fnc.py: `FNC_ROOT`), never committed. The trace often shows the source form (a variable used for two purposes, a
-  statement order) instead of a switch.
-- The masked compare (fnc.py) hides frame offsets, constants, globals and members: when the masked count is complete, link
-  and compare strictly (`host/tools/bincmp.py`; segmented: `recon/framemap.py`, the frame offsets new -> orig per function).
-- The checks of each compiler change, before its commit: "Evidence rules", the last item; `checkall.sh -b` on the change as a variant (`R=$(git stash create); make -C host
-  checkall ... NAME=x PATCH=$R`), no corpora. The shipped codgen, scodgen, popt stay byte-identical: change them only inside `#ifdef OLD_*`; a cosmetic change of the
-  passes (names, macros) is compared against a fixed good commit, every variant and `/lib` (a baseline rebuilt on the way
-  hid one wrong instruction, 2026-11-22). 2-3 switch changes per checkall, each measured alone first.
-- The vc build of a pass: `cd src/common/cmd/cc/codgen; rm build/segvc/*.o; PATH=<wbin>:$PATH make build/segvc/scodgen` (spopt:
-  `src/common/cmd/cc/popt`, `build/segvc/spopt`), then into OLDROOT/lib/vc; experiments in a copy of OLDROOT (`FNC_ROOT`). The
-  text of the vc scodgen is near 64 KiB: measure its size after each change.
-- Compiler changes are in `src/common/cmd/{cparse,codgen,popt,cas}` behind a switch, set in the version (`codgen/oldcc.h`, the `build/nonsegVER` rules of the pass Makefile). The normal build stays identical.
-- Function-level check of the linked program: `RECON_PROG=NAME python3 host/recon/strictcmp.py` (`-c` also compares call forms, `STRICT_CTX=12 ... -v FUNC` shows context).
-- Structs and names when the bytes stand: `rename.py OLD NEW [-n] [-m]` (sources, tables, findings.json, the .md of the program, KNOWLEDGE.md; `-m`: OLD is a placeholder for a function that exists under the name NEW, e.g. `fn1d22` in a module whose neighbour is written later: gopt; the external names must differ in their first 7 characters: delquad and delquads clash); `findings.py PROG` then writes FINDINGS.md; sizes from address distances, names from debug strings, then System III, then Plexus for Z8000 parts (the WEGA changes: `compare/NAME/SYSIII.md`). The exact count must not drop.
+- **LIB-1** The walk (`libc.py walk`, run by setup.py) proposes; a member is exact only after a byte comparison, and only the link and `cmp` decide.
+- **LIB-2** No gap: that library is LIBC; when several cover it alike (a small program), the one of a program of the same date. `crt0.list` must have the program.
+- **LIB-3** A gap is a module of another version or a program of another library: measured with `libc.py place`, not guessed.
+- **LIB-4** A move of members is derived from `host/LIBC_MEMBERS.md` (the position of every member in every user), not tried: one change, then the build of all users.
+- **LIB-5** Which library takes a program with gaps, and every new or extended libc-vN: only with the owner.
+- **LIB-6** What was added or moved for a program, and the users measured unchanged, goes into the comment at the head of `old/lib/oldlibc/Makefile`; a module cut from an original is named in `old/lib/oldlibc/README.md`.
 
-## Evidence rules for the old compilers
+**A library of `/lib` or `/usr/lib`** (`libX.a` and its segmented `slibX.a`; pattern `src/common/lib/libl`)
 
-- The order of the remedies (owner, 2026-11-15/21/23): 1. source forms (written down, each one tried); 2. extend an existing
-  switch whose rule the finding refines (grep `codgen/oldcc.h` and `OLDCC.md` for it first: the address form of an element rule goes
-  into that rule, a parameter case at a label into the label rule); 3. a new switch name only when no existing switch covers the
-  mechanism. Ask the owner before touching a pass.
-- Which compiler (owner 2026-11-05): 1. the date of the program (`OLDCC_DATES.md`) names the candidate, the version whose time it lies in (`OLDCC.md`, section 2). 2. Always measure the neighbouring versions too. 3. A new rule goes into the existing version first; `checkall` shows whether its programs stay identical. 4. A new version only when two programs or modules provably contradict each other; it must fit the time line and differ from its neighbour by as few switches as possible. 5. Time and witnesses of each version stand in `OLDCC.md`. 6. No run-time option of a pass to choose a rule per Makefile (like `ccv0 -:2-z`): a rule that would break the existing users of a version goes into a new compiler version (owner 2026-12-13).
-- A switch needs two independent functions, preferably in different programs. A function and its segmented copy are one. A function that fits only through a switch nothing else needs is a suspect source form. Exceptions only by the owner; they are noted at the switch in `OLDCC.md`, section 3.
-- No regression: every exact function stays exact in every program of the same compiler version. A program of another time is no counter-witness.
-- The odder a form, the less likely it was written, even when the bytes fit. An odd form that fits is recorded in `findings.json`; a plainer form or a switch stays possible.
-- A switch name has at most 8 characters: the cpp of the old compilers reads no more (`OLD_D2POV` was `OLD_D2PO`; the matrix then shows no witness for either).
-- The old passes are done (owner 2026-12-22): the models and the test bench of the compiler work (oldcc.sh model, bench, build,
-  d12model, witness, oldvar, poptrace) are gone; a switch is changed only for a new version between WEGA 3.1 and ZEUS 3.21.
-- After a switch (new or changed), before its commit: `oldcc.sh matrix log` and
-  `oldcc.sh matrix VERSION` (every version whose pass builds the switch is in) and `oldcc.sh matrix check`; (matrixfind finds the pass builds by `make -n -B install` in the
-  working tree: the `crt0.o` of cparse, codgen and popt must be there, `make clean` in `src/common/cmd` removes them and the
-  pass is silently missing from the tables: `make crt0.o` in each first); the whole program at work (fnc.py -a, no regression);
-  `checkall.sh -b` (no corpora: they do not use the old compilers); `OLDCC.md` updated. A vc switch also: the text of the vc
-  scodgen stays below 64 KiB (`OLDCC.md`, vc), and `MATRIX_VER=vc oldcc.sh matrix OLD_X` (its baseline builds cas with sccvc). `OLDCC_SWITCHES_<VERSION>.md` are generated (`host/recon/matrixrun.py`, increment 165): one per compiler version, every switch of its pass builds taken out alone and every module of the version (programs and library members, as the build log of `oldcc.sh matrix log` shows them) compared with the build function by function; the data of a module are a row of their own. Rerun them (`oldcc.sh matrix VERSION`) after every change of a pass or a switch and when a program or module of a version is added; `oldcc.sh matrix check` reports what is out of date.
+1. **Setup:** `python3 host/recon/libsetup.py libX`: the source of every member from System III, else the unix-history-archive (by name, else by its object: `libmai.c` is `main.c`) to `src/common/lib/libX/`;
+   `mkar.sh`, `arhdr_libX.s`, `arhdr_slibX.s` (the member headers; an odd last member: its padding byte), `Library.SC`; per member the best compiler, with the headers of the guest, `old/head/oldv7` and `old/head/oldcptr` (EXACT or the bytes that differ).
+   A library without any source directory is skipped.
+2. **Makefile** after `src/common/lib/libl/Makefile` (build/nonseg, build/seg): the compiler of the time (`Library.SC` dates the sources), the members in the order of the archive, `install` to `lib` or `usr/lib`;
+   `src/common/lib/Makefile` must reach it.
+3. **Members:** each to EXACT as in chapter 3 (REC-2 holds); one that stays open: `findings.json` of `compare/libX`, the archive in `host/OPEN_ZEUS`. A member without a source: note it.
+4. **Done:** the archive byte-identical (`cmp`), the tables of END-2, commit. A library has no corpus: the programs that link it are its test.
+
+## 5 A difference to the original (DIF)
+
+- **DIF-1** First `host/SYMPTOMS.md` (`grep -i WORD`, `python3 host/tools/symptoms.py find WORD ...`), before any trace; the order in which to try the entries when none fits is at its head.
+- **DIF-2** Before trying anything on an open problem: `grep` it in `old/OLDCC_LOG.md` and the program's `findings.json`; what was tried stands there.
+- **DIF-3** Plain forms first. `goto`, unused labels and spare locals only when nothing plain fits, marked as an odd form (S-ODD-FORM). The odder a form, the less likely it was written, even when the bytes fit;
+  a plainer form or a switch stays possible.
+- **DIF-4** Solved: the remedy, its limits and new keywords go into the entry of the symptom (or a new entry), and the note names it (DOC-3). Symptoms and forms are described there only.
+- **DIF-5** Not solved by any source form: not fixed at once but collected in `compare/NAME/SWITCH_CANDIDATES.md`, a row per kind of behaviour (K1, K2, ...): the guessed mechanism and pass, the open witnesses with
+  their differing lines, the status (candidate, built, refuted). A new difference of the kind joins its row; a witness that becomes exact leaves it; an empty row goes.
+- **DIF-6** Only when the source phase of all functions is through are the candidates worked, the one with the most witnesses first, each with all its witnesses at once: chapter 6.
+- **DIF-7** When the program is done the file is deleted: the switches it led to go to `compare/NAME/COMPILER.md` (switch, pass, mechanism, witnesses), the rest to `old/OLDCC_LOG.md`.
+
+## 6 The old compilers (CC)
+
+**When:** no source form gives the bytes (chapter 5 is through), or a program needs an old version. **The sources:** `old/cc/{cparse,codgen,popt}`, `old/cas`; the switches of a version: `old/cc/oldcc.h` and the `build/nonsegVER` rules of the
+pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
+
+**Rules**
+
+- **CC-1** The order of the remedies: 1. source forms, each one tried and written down; 2. a trace; 3. an existing switch extended, whose rule the finding refines (grep `old/cc/oldcc.h` and `OLDCC.md` first);
+  4. a new switch, only when none covers the mechanism or extending one changes other users; 5. a new version. Ask the owner before touching a pass (3 to 5).
+- **CC-2** A trace before any change: a temporary `printf("KDBG ...")` in the pass (codgen: rsuse in getreg and rsreturn, rbusy, a tree dump in order), run in a copy of OLDROOT (`FNC_ROOT`), never committed.
+  It often shows the source form (a variable used for two purposes, a statement order) instead of a switch.
+- **CC-3** This phase ends only with the program byte-identical, never with it in `host/OPEN_ZEUS` (owner 2026-12-12). When only a fitted mechanism gives the bytes, it is taken with the owner's exception (CC-6) and marked as fitted.
+- **CC-4** Which version: the date (`old/OLDCC_DATES.md`) names the candidate, the version whose time it lies in; always measure the neighbours too. A new rule goes into the existing version first.
+- **CC-5** A new version only when two programs or modules provably contradict each other, or when a rule would break the users of a version. It fits the time line and differs from its neighbour by as few switches as possible;
+  time and witnesses stand in `OLDCC.md`. No run-time option of a pass to choose a rule per Makefile (like `ccv0 -:2-z`; owner 2026-12-13).
+- **CC-6** A switch needs two independent functions, preferably in different programs; a function and its segmented copy are one. One witness is a suspect source form: an exception only by the owner, noted at the switch in `OLDCC.md`, section 3.
+- **CC-7** No regression: every exact function stays exact in every program of the same version. A program of another time is no counter-witness.
+- **CC-8** The old passes are done (owner 2026-12-22): a switch is changed only for what lies between WEGA 3.1 and ZEUS 3.21.
+- **CC-9** The shipped passes stay byte-identical: changes only inside `#ifdef OLD_*`. A cosmetic change (names, macros) is compared against a fixed good commit, every variant and `/lib`.
+- **CC-10** A switch name has at most 8 characters: the cpp of the old compilers reads no more (`OLD_D2POV` was `OLD_D2PO`). **[could]**
+
+**Steps, before the commit of a switch**
+
+1. The change measured alone: the witness identical, and every other user of the version unchanged. 2 or 3 switch changes per checkall, each measured alone first.
+2. `checkall.sh -b` on it (CHECK-1); as a variant: `R=$(git stash create); make -C host checkall ... NAME=x PATCH=$R`.
+3. The tables: `host/recon/oldcc.sh matrix log`, `matrix VERSION` (every version whose pass builds the switch is in), `matrix check`, and do what it says. The same when a program or module of a version is new.
+   The `crt0.o` of cparse, codgen and popt must be there (`make crt0.o` in each; `make clean` removes them), or the pass is silently missing.
+4. `old/OLDCC.md`, section 3, describes the switch; `old/OLDCC_LOG.md` gets the attempts.
+5. The vc scodgen: its text stays below 64 KiB (**[script]**; measure after each change); `MATRIX_VER=vc oldcc.sh matrix OLD_X`.
+
+**Tools:** popt with `-DTRACE` shows how it treats a function (which copy of a tail stays: the order iterate, comjump, rmove; `OLDCC.md`, D20); mechanism clear but not the form: try the combinations by script. A vc pass alone:
+`cd old/cc/codgen; rm build/segvc/*.o; PATH=<wbin>:$PATH make build/segvc/scodgen` (spopt: `old/cc/popt`, `build/segvc/spopt`), then into OLDROOT/lib/vc of a copy. `OLDCC_SWITCHES_<VERSION>.md` are generated
+(`host/recon/matrixrun.py`): every switch of a version taken out alone, every module compared function by function.
+
+## 7 Corpus (CORP)
+
+**How to write and run one, the case format, troubleshooting:** `compare/README.md`; the head comment of `host/recon/corpusrun.py`.
+
+- **CORP-1** The original and ours run on the same cases; outputs, messages, exit codes and the files left behind are compared. The candidate is the program made by the shipped compilers (`make shipped`).
+- **CORP-2** `compare/NAME/corpus.py` with `compare/NAME/cases/` or the blocks of `tests.txt` (`host/recon/casefile.py`; patterns: dc, rm, mv, tar, sum). Every case has an expectation from the man page or the source.
+- **CORP-3** A line in `compare/CORPORA`, placed by the TIME line of its run (the list is sorted by time); only those listed run in a full checkall.
+- **CORP-4** A program of 3.21: `SYSTEMS = ('zeus', 'wega')`, `VERSION = '3.21'` in its corpus.py. Differences from WEGA 3.1 that are meant are marked with their reason (`corpusrun.py -s wega --mark 'REASON' [-f CASE]`: `differs.wega.json`).
+- **CORP-5** A case fails on the shipped build: the cause first, per corpus. A fix only by SRC-7 and SRC-8; then a `fixed:` line (or `fixed()` in corpus.py) and the issue (ISS-1).
+- **CORP-6** Run alone with `host/tools/corpus.sh NAME`; a program outside the tree: `CORPUS_BIN_WEGA=FILE`.
+
+## 8 Checks (CHECK)
+
+| | What changed | Check |
+|---|---|---|
+| **CHECK-1** | an old compiler (`old/`: a switch, a version; not the shipped one) | `checkall.sh -b`, nothing more: the corpora run with the shipped compilers, an old one cannot change them |
+| **CHECK-2** | programs, an existing libc | each alone with `cmp` against the original; collected; after several of them ONE `checkall.sh -b` for all |
+| **CHECK-3** | the corpus of a changed program | that corpus alone (CORP-6), against the program made by the shipped compilers |
+| **CHECK-4** | the end of an increment or of a session, or the owner says so | the full run: `CHECK_FULL='REASON' checkall.sh` |
+
+- **CHECK-5** A full run at any other time is a mistake, also "to be sure" or as a variant; `checkall.sh` without `-b` and without a reason refuses to run. **[script]**
+- **CHECK-6** Before a check is started, one line to the owner: which of CHECK-1 to CHECK-4 it is.
+- **CHECK-7** What is ready while a checkall runs waits; the next one takes all changes made meanwhile together. No checkall per single change.
+- **CHECK-8** A bundle fails: the failing change is found from the log, or by variants (`CHECK_NAME=x CHECK_PATCH=$(git stash create)`) with `-b` in parallel.
+- **CHECK-9** While a run goes, `host/tools/checkall.sh` is not edited (the shell reads it piece by piece) and `host/OPEN_ZEUS` not changed.
+- **CHECK-10** checkall copies the tree with `git ls-files -co --exclude-standard`: what `.gitignore` names stays out, a file neither tracked nor ignored goes along (`git status` shows it); no `make clean` before it.
+
+`make -C host checkall` is `-b`, `make -C host checkall-full WHY='REASON'` the full run.
+
+## 9 Issues and changelog (ISS)
+
+- **ISS-1** Every bug, oddity or dead code found in an original program becomes an issue of github.com/OlliL/ZEUS-WEGA while working. Title `ORIGIN/PROGRAM: ...`; labels: the origin `common`, `wega` or `zeus` (only ZEUS has it),
+  `area:lib|toolchain|kernel|cmd`, `prog:NAME`, `fixed-in-shipped` when the shipped build fixes it. Body: what the original does, how the rebuild and the shipped build handle it, the evidence.
+- **ISS-2** What is learned later goes into the issue. A source, a corpus or a finding names it as "issue #N".
+- **ISS-3** Closed only when the source without -DSHIPPED no longer has the fault, on both systems, in every program it names, and its line stands in `CHANGELOG.md`. Fixed for one system or some programs only: it stays open.
+- **ISS-4** Fixed under -DSHIPPED only: it stays open with the label `fixed-in-shipped`, no line in the changelog. When the fix is taken back, the label and the words go too.
+- **ISS-5** What a program of ZEUS changes against WEGA 3.1 in content and function: one short line in `CHANGELOG.md` under "New Features", "Changed Behaviour", "Fixed Bugs" (with its issue) or "Known Limitations".
+- **ISS-6** Its place: src/common, src/wega or src/zeus as its source ("(ZEUS only)", "(WEGA only)" in front for what an `#ifdef` makes); there cmd, lib, uts or etc; in the order of the alphabet. Issues as `#N`,
+  then `host/tools/changelog_links.py`.
+- **ISS-7** Written for a user who does not know the source: what he can do now, what goes wrong no more, what does not work and what happens when he tries it. Under New Features only what is new, nothing "as before".
+
+## 10 Documents (DOC)
+
+- **DOC-1** `compare/NAME/findings.json` is the only place for notes on findings, kept up to date after every function: name, file, status, note (`FINDINGS.md` is generated from it by `findings.py NAME`).
+- **DOC-2** A note says only what is odd in the source: dead code, an unused local, a goto form, a guessed name, a bug of the original; for an open function the difference. Attempts that concern the compiler go to `OLDCC_LOG.md`, others
+  nowhere. A cause that recurs is written once, as a cluster. A case block or tail that belongs to a function gets `part_of: FUNC`, no note.
+- **DOC-3** A note names the entries of `host/SYMPTOMS.md` it is an example of (`"symptoms": ["S-..."]`), then `host/tools/symptoms.py write`.
+- **DOC-4** `old/OLDCC.md` holds only what is fact now: rewritten, not appended to; no removed switches, refuted ideas or counts on the way. Measurements, attempts and what went away: dated entries in `old/OLDCC_LOG.md`.
+  Other documents do not repeat this knowledge.
+- **DOC-5** Which switch acts on which function is not kept by hand: the generated `old/OLDCC_SWITCHES*.md` hold it.
+- **DOC-6** `host/increments/` holds only the plan, one file per increment, kept current while working. Facts go to `host/KNOWLEDGE.md`, kept current; say which files changed.
+- **DOC-7** What was changed against System III: `compare/NAME/SYSIII.md`.
+- **DOC-8** A rule goes only into this file, short and with a number; other places name the number.
+
+## 11 Commits (GIT)
+
+- **GIT-1** Commits are allowed, pushes are not.
+- **GIT-2** Work only on the branch `zeus321`; `wega31` and `master` are not changed. **[could]**
+- **GIT-3** One commit per change (a module step, a program, a switch), after its own proof: `cmp` and, for a program, its corpus alone (CHECK-2, CHECK-3). A switch: after the steps of chapter 6.
+- **GIT-4** What is built does not go into git (REC step 4).
+
+## 12 Finishing (END)
+
+- **END-1 A program.** Identical:
+  - out of `host/OPEN_ZEUS` (kept by hand; checkall says so **[script]**); its corpus as CORP-4; `host/tools/versions.py`; its line in `CHANGELOG.md` (ISS-5);
+  - `findings.json`: the names of the functions (`nm -n` of the unstripped build, or `rename.py`), status `exact` (start-up code `crt0`); `findings.py NAME`;
+  - `cmp` and its corpus pass, report, commit.
+
+  Not identical: in `host/OPEN_ZEUS`, the open functions and clusters in `findings.json`, corpus and Makefile all the same (REC-5).
+- **END-2 A session.** The last `checkall.sh -b` keeps its install tree: `INSTALL=/tmp/wega_check.NAME/install python3 host/tools/coverage.py` (`host/COVERAGE.md`), `host/recon/libc.py table` (`host/LIBC_MEMBERS.md`), one commit; not after each program.
+  The plan names what the next session finds.
+- **END-3 An increment.** The full run (CHECK-4) is green, "Done when" of its file holds, status and table of `increments/README.md` are updated. A program is at version 3.21 only then (`host/VERSIONS.md`).

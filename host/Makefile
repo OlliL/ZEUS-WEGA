@@ -77,7 +77,7 @@ release-test:
 	python3 release/boottest.py ../build/wega/images/disk2/disk2.chd ../build/wega/boottest2
 	python3 release/installtest.py ../build/wega/images ../build/wega/installtest
 
-# checkall: the build check (-b), the normal case; checkall-full WHY='...': with all corpora (which one when: HOWTO_reconstruct.md, "Which check")
+# checkall: the build check (-b), the normal case; checkall-full WHY='...': with all corpora (which one when: HOWTO_reconstruct.md, chapter 8)
 checkall:
 	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh -b
 

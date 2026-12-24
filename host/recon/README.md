@@ -45,7 +45,7 @@ Popt trace: build popt v0p (`src/common/cmd/cc/popt/build/nonsegv0p`) with `-DTR
 ## Work with the libc
 
 Every old program was linked from a libc of its time. The rebuild links it from a library of the same members in the
-same versions and order: the libraries `src/common/lib/libc-vN.a` (`old/lib/oldlibc`, segmented `old/lib/oldslibc`), whose
+same versions and order: the libraries `old/lib/libc-vN.a` (`old/lib/oldlibc`, segmented `old/lib/oldslibc`), whose
 modules `NAME/0_n` are built from C with the compiler of their rule or, where no source and compiler give them, cut
 from an original as assembler. One tool does the work: `host/recon/libc.py COMMAND ...` (until 2026-12-05 eleven
 tools: whichlibc, libcver, libcplace, libcmatrix, libcgroups, unlink, unlink_seg, libc_data_seg, libcfit, libctable,
@@ -65,7 +65,7 @@ others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) a
 4. **A member no library has.** `fit SOURCE.c MODULE` (or `fit -a` for all sources) finds the C source and the compiler
    that make it; when none does, `cut` cuts it from the original as `NAME/0_n.s` (`cut -s` for a segmented program,
    `cut -d` adds the data of the segmented libc part).
-5. The link and `cmp` decide; then `table` again (the generated tables, HOWTO_reconstruct.md step 5).
+5. The link and `cmp` decide; then `table` again (at the end of the session: HOWTO_reconstruct.md, END-2). The rules (who decides, what is written where): HOWTO_reconstruct.md, chapter 4.
 
 ### Pitfalls
 
@@ -80,6 +80,14 @@ others is in `host/tools/z8k.py` (`decode_range`, `decode_image`, `norm_text`) a
   linking and `cmp`.
 - **A module directory that holds only what is built** is not in git and not in the copy of checkall: its rule makes it
   (`mkdir -p`).
+- **Where the libc starts**: at the first member of at least 32 bytes (with the members right before it); a termlib linked before the libc counts to the library part. OWN_LIM of the report of setup.py can lie behind
+  small members (`__callex`, `exit`, `_cleanup` of etc/update): `nm -n` of the build shows the first member, progcfg.py gets it. `ld` takes from an archive what is referenced, in its order.
+- **The order `place` tests**: a pair the users force is a collision, transitively; a pair only the Makefile list has the other way round is free.
+- **An old version of a libPW member** goes to `old/lib/oldlibPW` (libPW-vN.a, the order of libPW), as the libc ones to oldlibc: an object in front of `$(LIBPW)` lands in front of all libPW members.
+- **Cutting a member** (`cut`): on a scratch copy of the module directories of `old/lib/oldlibc` (OUTDIR), with `WEGA=` the root of the program; OWNOBJ.o may be a dummy crt0.o with `noown`; addresses in hex, `tsym _getenv=2664` for a text
+  name the module calls. Pointer words in the data stay raw bytes: make them `.addr` (`host/tools/datafix.py MODULE.s DSTART WORD=data|SYM ...`, or by hand with a `D<offset>` label, ctime/0_3: `_tzname`).
+  Check: `cas -u` the module and compare its bytes with the original at the same address (`host/tools/sout.py`, `SOut`): only relocation words may differ. Then its rule `0_<n>.o: 0_<n>.s ; $(CAS) -u -o 0_<n>.o 0_<n>.s`
+  in its Makefile and its place in the `LIBvN` list.
 
 ### The commands
 
