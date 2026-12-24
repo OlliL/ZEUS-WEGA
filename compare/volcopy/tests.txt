@@ -1,0 +1,92 @@
+# The cases of the corpus of volcopy (compare/volcopy/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/volcopy.c, man =
+# /usr/man/manM/volcopy.M of ZEUS.
+
+== usage
+# src: the six arguments; an unknown option
+-- case
+step: volcopy
+step: volcopy root /dev/rmd4
+step: volcopy -x root /dev/rmd4 - /dev/rct0 -
+
+== cannot-open
+# src: a device that is not there, a file that is no device
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: volcopy root /dev/nonex - /dev/rct0 -
+step: volcopy root /etc/passwd - /dev/rct0 -
+step: volcopy root /dev/rmd4 - /dev/nonex -
+
+== disk-to-disk
+# src: a copy without a tape writes nothing: "Not tape dev!!!!" (issue #DISK)
+-- case
+step: volcopy -a root /dev/rmd4 - /dev/rmd3 -
+  operator: at 'override:' type 'y\n'
+  operator: at '(y or n)' type 'y\n'
+host: cmp -s z.img y.img; echo $?
+
+== stop
+# man: a: the question before the copy; no ends it
+-- case
+step: volcopy -a root /dev/rmd4 - /dev/rmd3 -
+  operator: at 'override:' type 'y\n'
+  operator: at '(y or n)' type 'n\n'
+
+== no-label
+# src (tapeck): a tape without a label; no y ends it
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: volcopy root /dev/rmd4 - /dev/rct0 tape1
+  operator: at 'override:' type 'n\n'
+
+== copy-from-empty
+# src: the source is a tape without a label
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: volcopy root /dev/rct0 - /dev/rmd3 -
+  operator: at 'override:' type 'y\n'
+
+== two-tapes
+# src: tape to tape is for dd
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: volcopy -l root /dev/rct0 - /dev/rct0 -
+  operator: at 'override:' type 'y\n'
+
+== write-label
+# man: l: the label is made without a question. The tape of the emulator is an image: the label stands at its start
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+host: python3 -c "d = open('t.img', 'rb').read(); print(d.count(b'Volcopy'), d.count(b'tape1'), len(d))"
+
+== round-trip
+# man: a file system to the tape and back to another disk. The tape of the emulator is not rewound by the ioctl MTIOSB (host/increments/255):
+# the second copy starts behind the blocks read for the check, so its data is shifted, the same way in both
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: volcopy -l -a -feet 450 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+step: volcopy -a root /dev/rct0 tape1 /dev/rmd3 -
+  operator: at '(y or n)' type 'y\n'
+
+== small-reel
+# man: feet: the size of the reel; src: 0 and more than 2400 are refused (a cartridge counts four times)
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: volcopy -l -feet 700 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at 'override:' type 'n\n'
+
+== question-default
+# man: without -a the copy starts after 10 seconds
+-- case
+step: volcopy root /dev/rmd4 - /dev/rmd3 -
+  operator: at 'override:' type 'y\n'
+  operator: at 'override:' type 'y\n'
+
+== restart
+# man: reel: a copy that starts with another reel; src: the first reel must have been written
+-- case
+step: ln /dev/rmd2 /dev/rct0
+step: volcopy -l -a -feet 450 -reel 2 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'n\n'

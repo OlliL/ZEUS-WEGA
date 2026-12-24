@@ -730,10 +730,14 @@ Remedy:
      break; ... }`) against the test in the for; the `return(1)` of the arms left to the one behind the if (tar checkw of ZEUS 3.21; 72 forms by script, a score of the masked instructions).
   16. A loop with `continue` in the middle: `if (found) continue; rest` lets popt turn the loops around it, `if (!found) { rest }` leaves the
      test of the outer and of the inner loop on top and the step behind the body (restor doit; 108 forms by script).
-Examples (25, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
+  17. The code behind a loop stands directly behind its test, in front of the body, and the `break`s of the body jump back to it: it is written
+     inside the loop, `for (;;) { if (end) { done: ...; break; } ...; if (bad) goto done; ... }`. No while, for, do or else form gives it, nor the
+     same block at the end of the body behind a `continue` (volcopy fcopy). How it was found: the blocks of the raw code permuted at the input of
+     popt until the layout of the original came out; that showed which jump popt must not fold.
+Examples (26, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
   cparse optim, dd match, dqueuer main, dqueuer dispatch, gopt chkcalls, libacu getconfig, libacu agetchar, libacu
   agetflag, libacu agetnum, libacu agetstr, man manual, quot main, restorzeus doit, scparse optim, str chktype, tarzeus
-  checkw, upkeep change, zmprint phelp
+  checkw, upkeep change, volcopy fcopy, zmprint phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
@@ -885,6 +889,8 @@ Keywords: bss, globals, common, .comm, order of the globals, first mention, link
   PLZ order, hash order, slot, -H, PLZ variable, old cas, v0, v0p, increasing runs
 Seen: the variables of the bss in another order; an array size off.
 Cause: commons are allocated in the order of first mention in link order (`KNOWLEDGE.md`, sld layout).
+First look whether the original has its symbols (`file`, or `nm`: a program of ZEUS that was not stripped): names, order and the module names
+  are then given; the whole file is compared, the symbol table too (volcopy: scrt0.o from its PLZ source, one global declared between two functions).
 Remedy: the declarations in the order of the bss of the original (dcheck, sum, mkstr); array sizes are address distances;
   a static with an initialiser goes to the data, not the bss (chkin header, more initterm).
   A static without a value: in the data (zeros) by ccvw, ccvl and WEGA's cc, in the bss by ccvz and ZEUS's cc: the size of data and
@@ -972,20 +978,21 @@ Examples (19, generated): acctcms _fltuse, acctdusg fgets, acctmerg _fltuse, acc
 ### S-ODD-FORM  only an odd form gives the bytes
 Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forced form, guess, not plain, inc of a pointer's segment word, struct argument, 0(r15) against @r15
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
+Seen also: texts in the data that no code uses, at the place of a function: `while (0) { printf(...); }` leaves the strings and no code (volcopy tapeck).
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
   plainer form or a switch later). See S-REG-RELOAD, S-POPT-MOVE, S-LOOP-LAYOUT for the forms that recur.
   Before that the whole file without the odd form by every neighbour driver (lp: ccv0, not ccv0p, 2026-12-16); for an unused label in an `if (c) { ... }`
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
   Also (libdm by v1, 2026-12-23): `inc next,#1` on the segment word of a static pointer: `(*(int *)&next)++`; an argument register
   stored by `ld 0(r15),r7`, not `ld @r15,r7`: the parameter is a structure of two characters (swap).
-Examples (63, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
+Examples (64, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
   cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, dfilter main, eqn
   bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt insrtlive,
   gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld next_entry, ld
   index16, ld load2, libdm _intty, libdm read, libdm write, libdm swap, nroff caserr, nroff casenr, passwd main, popt
   rmove, popt usesreg, ps prcom, ps access, scodgen argscan, scparse buildtree, scparse optim, script main, sed fcomp,
   sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, tarzeus dorep, troff
-  getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
+  getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, volcopy tapeck, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, memory fault, segmentation violation, null pointer, address 0, copyright, 21f7, unstable, now and then, kernel differs
@@ -1004,7 +1011,7 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (104, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (108, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags
   yylex, cu main, datem main, datem date, daytime main, dumpzeus putitime, error unquote, ex dosub, expr rel, expr
@@ -1015,5 +1022,6 @@ Examples (104, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap
   dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main, restorzeus checkw, restorzeus setfree,
   restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat,
   strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7
-  casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois cpfile, whois modify,
-  whois field, whois any, whois update, whois unlock, xq parseopt
+  casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, volcopy main, volcopy copy,
+  volcopy fcopy, volcopy piperr, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock, xq
+  parseopt

@@ -1,0 +1,155 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "sccvz",
+ "binary": "/etc/volcopy (ZEUS 3.21)",
+ "libc": "the libc of the system (segmented)",
+ "functions": {
+  "sigalrm": {
+   "file": "volcopy.c",
+   "orig": "0x0056",
+   "size_orig": 16,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "sigint": {
+   "file": "volcopy.c",
+   "orig": "0x0066",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "kilchld": {
+   "file": "volcopy.c",
+   "orig": "0x00c4",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "main": {
+   "file": "volcopy.c",
+   "orig": "0x00ec",
+   "size_orig": 3566,
+   "status": "exact",
+   "kind": "proven",
+   "note": "System V 4.9 of the PDP-11 is the base. Disk to disk copies nothing (issue #658); the offset of lseek for -reel (issue #660).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "err": {
+   "file": "volcopy.c",
+   "orig": "0x0eda",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "EQ": {
+   "file": "volcopy.c",
+   "orig": "0x0f08",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "ask": {
+   "file": "volcopy.c",
+   "orig": "0x0f52",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "asks": {
+   "file": "volcopy.c",
+   "orig": "0x0fb4",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getbpi": {
+   "file": "volcopy.c",
+   "orig": "0x1056",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "tapeck": {
+   "file": "volcopy.c",
+   "orig": "0x1068",
+   "size_orig": 1138,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The texts that are never printed: a `while(0) { ... }` leaves the strings and no code (a guess at the form; S-DATA-STRINGS). The jump of the first arm to tapein is a goto.",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "hdrck": {
+   "file": "volcopy.c",
+   "orig": "0x14da",
+   "size_orig": 256,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "makelab": {
+   "file": "volcopy.c",
+   "orig": "0x15da",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "rprt": {
+   "file": "volcopy.c",
+   "orig": "0x1612",
+   "size_orig": 86,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "fslog": {
+   "file": "volcopy.c",
+   "orig": "0x1668",
+   "size_orig": 198,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "copy": {
+   "file": "volcopy.c",
+   "orig": "0x172e",
+   "size_orig": 1764,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The buffer is cleared only by half after a read error (issue #661).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "fcopy": {
+   "file": "volcopy.c",
+   "orig": "0x1e12",
+   "size_orig": 2094,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The end of the parent's loop stands inside it: `for (;;) { if (left < Nblocks) { done: wait(...); ...; break; } ... goto done; }`. The rest is copied in bytes (issue #659).",
+   "symptoms": [
+    "S-LOOP-LAYOUT",
+    "S-QUIRK"
+   ]
+  },
+  "chgreel": {
+   "file": "volcopy.c",
+   "orig": "0x2640",
+   "size_orig": 1226,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "piperr": {
+   "file": "volcopy.c",
+   "orig": "0x2b0a",
+   "size_orig": 122,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Block, a long, by %d (issue #662).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  }
+ }
+}

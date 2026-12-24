@@ -95,7 +95,6 @@ etc/termcap
 etc/termcap.others
 etc/ttytype
 etc/utmp
-etc/volcopy
 etc/wbz
 fpp.u.code
 lib/.contents

@@ -225,6 +225,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
   `q` stops when the named files are found; names that are not in the archive are reported, with exit status 8. The tar of WEGA, for floppy disks, stays in WEGA.
+- **volcopy** (new): copies a file system between disk and tape, with labels: name of the file system, name of the volume, number of the reel are checked against those of the source and the target, and
+  each copy is recorded in `/etc/log/filesave.log`. `-feet`, `-bpi`, `-reel`, `-buf`, `-a` as in the manual; `-l` makes the label of a new tape without a question. Streaming tapes (`/dev/f...`) are written by two processes.
 
 ##### Changed Behaviour
 
@@ -240,6 +242,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).
 - **tar** `r` and `u`: add nothing to an archive that lies in a file: no error, but the new files cannot be read back ([#642]). `x` with `q` stops before all named files are read when they
   are named in the order of the archive ([#643]).
+- **volcopy**: a copy from disk to disk copies nothing, though it ends without an error ([#658]); a copy to or from a streaming tape can lack the last blocks of the file system ([#659]);
+  a restart with `-reel` reads from the wrong place ([#660]).
 
 ### wega: src/wega, the sources only WEGA has
 
@@ -320,3 +324,6 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#655]: https://github.com/OlliL/ZEUS-WEGA/issues/655
 [#656]: https://github.com/OlliL/ZEUS-WEGA/issues/656
 [#657]: https://github.com/OlliL/ZEUS-WEGA/issues/657
+[#658]: https://github.com/OlliL/ZEUS-WEGA/issues/658
+[#659]: https://github.com/OlliL/ZEUS-WEGA/issues/659
+[#660]: https://github.com/OlliL/ZEUS-WEGA/issues/660

@@ -295,6 +295,5 @@ uucp	COPR. 1981 ZILOG INC.	3.21	05/26/84 00:05:06	bin/uucp
 uux	COPR. 1981 ZILOG INC.	3.21	05/26/84 00:05:06	bin/uux
 uuxqt	COPR. 1981 ZILOG INC.	3.21	05/31/84 00:05:08	usr/lib/uucp/uuxqt
 uucico	COPR. 1981 ZILOG INC.	3.21	05/31/84 00:05:08	usr/lib/uucp/uucico
-volcopy	COPR. 1981 ZILOG INC.	3.21	08/22/84 00:05:18	etc/volcopy	scrt0	1
 ff	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	etc/ff	scrt0	1
 crash	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	etc/crash	scrt0	0
