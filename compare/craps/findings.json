@@ -1,0 +1,52 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p -O",
+ "binary": "/usr/games/craps (ZEUS 3.21)",
+ "libc": "libc-v1.a",
+ "functions": {
+  "main": {
+   "file": "craps.c",
+   "orig": "0x0042",
+   "size_orig": 842,
+   "status": "exact",
+   "kind": "proven",
+   "note": "craps.c of Plexus (version 1.5) with the SCCS line of Zilog. The old stdio.h (old/head/oldv7).",
+   "symptoms": []
+  },
+  "getdie": {
+   "file": "craps.c",
+   "orig": "0x038c",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "finish": {
+   "file": "craps.c",
+   "orig": "0x03ce",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "broke": {
+   "file": "craps.c",
+   "orig": "0x042a",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "a_number": {
+   "file": "craps.c",
+   "orig": "0x0468",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "how_many": {
+   "file": "craps.c",
+   "orig": "0x04b4",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

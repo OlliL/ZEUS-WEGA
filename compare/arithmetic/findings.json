@@ -1,0 +1,63 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p -O",
+ "binary": "/usr/games/arithmetic (ZEUS 3.21)",
+ "libc": "libc-v25.a",
+ "functions": {
+  "main": {
+   "file": "arithmetic.c",
+   "orig": "0x0000",
+   "size_orig": 724,
+   "status": "open",
+   "kind": "candidate",
+   "note": "arithmetic.c of V7. `left[range] = left[i]` goes over r1 in the original, over r0 with ccv0p; `++k%20`: `inc k` in memory (as ccv0), not ld, inc, ld: a compiler between ccv0 and ccv0p. No source form tried gave it.",
+   "symptoms": []
+  },
+  "getline": {
+   "file": "arithmetic.c",
+   "orig": "0x02d4",
+   "size_orig": 110,
+   "status": "exact",
+   "kind": "proven",
+   "note": "No end at the end of the input: issue #686.",
+   "symptoms": []
+  },
+  "getnum": {
+   "file": "arithmetic.c",
+   "orig": "0x0342",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "random": {
+   "file": "arithmetic.c",
+   "orig": "0x038a",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "skrand": {
+   "file": "arithmetic.c",
+   "orig": "0x03a2",
+   "size_orig": 62,
+   "status": "open",
+   "kind": "candidate",
+   "note": "A load of the parameter less in the original (r7 still holds it).",
+   "symptoms": []
+  },
+  "score": {
+   "file": "arithmetic.c",
+   "orig": "0x03e0",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "delete": {
+   "file": "arithmetic.c",
+   "orig": "0x046e",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

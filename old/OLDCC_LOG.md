@@ -3731,3 +3731,13 @@ file is in the history before it.
 
 - 2026-12-24: WEGA takes the nroff and troff of ZEUS (ccvw); the old sources of nroff (System III, ccv1m) and troff (V7, ccv0) are no longer in the tree. They were
   witnesses of ccv1m and ccv0 (troff roman0, findr, setov, quant, storeline ...): the sources and findings are in the tag `v3.1-wega`. The switches stay.
+
+## 2026-12-24: the games of ZEUS 3.21
+
+- craps, quiz, fortune, wump byte-identical with ccv0p -O. Three games stay open; no switch was made for them (a new one goes only into vz):
+  - backgammon (ccv0 -O): `moverecord`, `prtmov`: the original has the address of a member behind a constant index in one operand (`ld moves+6(r2),r3`), ccv0 adds
+    it first; `eval`: it takes the constants of `newtry+25-first` together.
+  - arithmetic (ccv0p -O): `left[range] = left[i]` over r1, not r0; `++k%20` with `inc` in memory (as ccv0); one load of a parameter less in `skrand`.
+  - hangman (ccv0p -O): the result of `frand` stays in f0 (`startnew`), the second argument in `pscore` is loaded again as words.
+- ccv0p loses the double result of a function (`frand`: the load of rq4 from f0 behind the division is missing), so OLD_D22 is incomplete there. Not changed; the
+  Makefile of the games puts the instruction in with sed.

@@ -97,7 +97,7 @@ crt0-learn.o crt0-learntee.o crt0-learncount.o crt0-learnfetch.o:
 
 /lib/libc.a:
 
-# play: learn makes its working directory there, so everybody may write (README of V7)
+# play: learn makes its working directory there; the mode is that of ZEUS 3.21, so only root can take a lesson (issue #691)
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/learn/play
 	cp learn $(PREFIX)/usr/bin/learn ; chmod 755 $(PREFIX)/usr/bin/learn
@@ -106,7 +106,7 @@ install: all
 	for f in getline.o getnum.o ; do cp $$f $(PREFIX)/usr/lib/learn/C/$$f ; chmod 644 $(PREFIX)/usr/lib/learn/C/$$f ; done
 	cp learntee $(PREFIX)/usr/lib/learn/tee ; chmod 755 $(PREFIX)/usr/lib/learn/tee
 	for f in count fetch ; do cp $$f $(PREFIX)/usr/lib/learn/ftuser/$$f ; chmod 755 $(PREFIX)/usr/lib/learn/ftuser/$$f ; done
-	chmod 777 $(PREFIX)/usr/lib/learn/play
+	chmod 755 $(PREFIX)/usr/lib/learn/play
 
 clean:
 	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o getline.o getnum.o crt0-learn*.o crt0-learn*.s

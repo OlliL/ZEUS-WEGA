@@ -15,7 +15,7 @@ A program finds its library with `host/recon/libc.py walk`. `host/recon/libc.py 
 
 ## State
 
-130 of 143 modules from C. Which program uses which library: `host/KNOWLEDGE.md`, "The libraries of the old programs".
+Most modules are from C. Which program uses which library: `host/KNOWLEDGE.md`, "The libraries of the old programs".
 
 ## Open
 

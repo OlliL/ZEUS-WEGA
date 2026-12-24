@@ -962,7 +962,7 @@ Examples (23, generated): adb printtrace, atrun main, chkin header, clist main, 
 
 ### S-LIB-MEMBER  a libc function differs, or the library code is at other addresses
 Keywords: libc, library, member, libc-vN, oldlibc, libc.py, walk, place, printf, doprnt, _doprnt, link order, gap,
-  common pulls member, crt0, call target, C name, fegcvt, archive order, member sizes, not stripped, symbol table, nm, cc.PID, csystem, entry of a member
+  common pulls member, crt0, call target, C name, fegcvt, archive order, entry in the middle, s_codesz, EPU encoding, 41B0, 41B4, 8221, 8241, no __callex, 1981, 1982, games, member sizes, not stripped, symbol table, nm, cc.PID, csystem, entry of a member
 Seen: the own code exact, the library part not; a member missing or one too many.
 Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `old/lib/oldlibc`); ld takes a member for an undefined name,
   not for a common (`KNOWLEDGE.md`, ld).
@@ -988,6 +988,11 @@ Remedy: `host/recon/libc.py walk`, `host/recon/libc.py place PROG`; the printf/_
   `system`); compare the bytes when the listing says 0 differences (2026-12-24).
   An unstripped program of 1982 (learn's tee, count, fetch; zmenu): `ld -X`, crt0 kind `old`, the names cut to 8 letters by `symcut`
   (src/common/cmd/zmenu), the globals in the order of `-:a-H` (2026-12-24).
+  The gaps of `libc.py walk` in a program without a date in its start-up: look at the members of ../libc too (`+/NAME.o` in the lists; the walk of a program of
+  ZEUS found only the cut ones): craps of 07/82 had no gap in the end, libc-v1 took it as it is. 05/82 and before: no __callex (crt0 kind `zilog`), brk behind
+  read (libc-v24). 08/81 (wump, arithmetic): the entry in the header lies in the middle, the start-up is a member of the library (libc-v25, crt0 0_1);
+  the word s_codesz of the header is 739; EPU operations between registers end in 4 (`%8E04,%41B4`, not `%41B0`), the conversion to
+  a long is `%8F00,%8221`, which rounds, not `%8241` (another assembler; a sed on the .s file, src/common/cmd/games/Makefile) (2026-12-24).
 Examples (19, generated): acctcms _fltuse, acctdusg fgets, acctmerg _fltuse, acctprc1 _fltuse, acctprc2 _fltuse, adb
   printf, adb doprnt, adb acnvt, ex printf, ex _align, fwtmp fgets, gopt f4_0000, gopt nullfn, makekey main, mkstr
   f0000, mkstr f0010, mkstr f0018, sh e3, wtmpfix ftell

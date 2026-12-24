@@ -47,6 +47,7 @@
 #              user links ttyname or fakcu with atoi), strncat 0_2 (ccv0) behind strcat (no user links it), ctype_ moved behind stty
 #              (no member between references __ctype, only goodmagic has data and its user ranlib links no ctype_: the
 #              image of every user stays; zmenu's symbol table has it there); owner 2026-12-07
+#              craps, backgammon, hangman of ZEUS (07/82, /usr/games): rand 0_1 behind qsort (no other v1 user links it; 2026-12-24)
 #   libc-v2.a  cpp (12/82), clist
 #   libc-v3.a  size (01/83; the members of od added, od not started); lex (01/83: atoi 0_3 (ccv1l) behind cuexit, calloc
 #              0_2 behind length); units (01/83, open): fltioc 0_4 in front (cut from units: units.o references
@@ -197,6 +198,12 @@
 #              11/81): ctime 0_5, ftime and time for plzcg3 (owner 2026-12-15).
 #              No other library takes them: brk moved in libc-v1.a breaks 66 of its users (checkall -b), every other
 #              libc-vN collides (host/recon/libc.py place; owner 2026-12-12)
+#   libc-v24.a the libc of the games quiz and fortune of ZEUS (05/82, 02/82; /usr/games): the modules of libc-v1.a without __callex
+#              (the start-up calls _exit itself, crt0.list "zilog"), brk behind read as in libc-v19.a, rand 0_1 (V7, ccv0) behind isatty.
+#              The games of 07/82 (craps) take libc-v1.a as it is (owner 2026-12-23: a libc of 1981/82 for the games).
+#   libc-v25.a the libc of the games wump and arithmetic of ZEUS (08/81): the start-up is a member (crt0 0_1), fltioc 0_6, doprnt 0_11 and
+#              ecvt 0_3 (cut from wump), malloc 0_8 and getchar 0_1 of V7, ctype_ 0_1 (129 bytes); atof 0_1 and pow10 0_2:
+#              the EPU operations as the assembler of 1981 wrote them.
 #   make        (needs ../../../old/lib/libc made, and ccv1, ccv0, ccv0p)
 #   make clean
 
@@ -224,7 +231,7 @@ PLZ = -:a-H
 CASH = $(CCV0) $(PLZ) -c
 AR = ar
 
-LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-v6.a ../libc-v7.a ../libc-v8.a ../libc-v9.a ../libc-v10.a ../libc-v11.a ../libc-v12.a ../libc-v13.a ../libc-v14.a ../libc-v15.a ../libc-v16.a ../libc-v17.a ../libc-v18.a ../libc-v19.a ../libc-v20.a ../libc-v23.a
+LIBS = ../libc-v1.a ../libc-v2.a ../libc-v3.a ../libc-v4.a ../libc-v5.a ../libc-v6.a ../libc-v7.a ../libc-v8.a ../libc-v9.a ../libc-v10.a ../libc-v11.a ../libc-v12.a ../libc-v13.a ../libc-v14.a ../libc-v15.a ../libc-v16.a ../libc-v17.a ../libc-v18.a ../libc-v19.a ../libc-v20.a ../libc-v23.a ../libc-v24.a ../libc-v25.a
 
 all: $(LIBS)
 
@@ -233,7 +240,7 @@ all: $(LIBS)
 LIBv1 = fltioc/0_5.o popen/0_2.o putchar/0_1.o freopen/0_1.o getpwuid/0_2.o getpwnam/0_2.o getpwent/0_2.o fgets/0_2.o fseek/0_2.o ftell/0_1.o getpw/0_1.o rew/0_1.o readsym/0_1.o getopt/0_2.o fputc/0_2.o fputs/0_1.o rdwr/0_3.o system/0_1.o fgetc/0_1.o fopen/0_1.o fdopen/0_2.o scanf/0_3.o doscan/0_5.o printf/0_3.o doprnt/0_3.o \
 	 +/ffltioc.o puts/0_1.o ungetc/0_1.o +/atof.o ecvt/0_1.o pow10/0_1.o gets/0_2.o filbuf/0_3.o setbuf/0_1.o flsbuf/0_2.o endopen/0_3.o findiop/0_2.o \
 	 +/data.o +/__callex.o +/cuexit.o crypt/0_2.o +/abort.o execlp/0_1.o execvp/0_1.o ctime/0_2.o \
-	 abs/0_1.o getenv/0_1.o getlogin/0_2.o sleep/0_1.o ttyslot/0_2.o ttyname/0_3.o +/fakcu.o atoi/0_1.o atol/0_2.o cnvt/0_2.o +/decimal.o length/0_2.o calloc/0_1.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o qsort/0_4.o \
+	 abs/0_1.o getenv/0_1.o getlogin/0_2.o sleep/0_1.o ttyslot/0_2.o ttyname/0_3.o +/fakcu.o atoi/0_1.o atol/0_2.o cnvt/0_2.o +/decimal.o length/0_2.o calloc/0_1.o malloc/0_3.o errlst/0_2.o isatty/0_1.o mktemp/0_2.o qsort/0_4.o rand/0_1.o \
 	 l3/0_1.o  +/setret.o stty/0_1.o +/ctype_.o swab/0_1.o tolower/0_2.o index/0_1.o rindex/0_2.o strcat/0_2.o strncat/0_2.o strcmp/0_1.o strncmp/0_1.o strcpy/0_2.o strncpy/0_1.o strlen/0_2.o strchr/0_1.o \
 	 goodmagic/0_2.o swap/0_2.o +/access.o +/alarm.o \
 	 +/brk.o +/chdir.o +/chmod.o +/chown.o \
@@ -516,10 +523,24 @@ LIBv20 = putchar/0_1.o printf/0_3.o doprnt/0_3.o +/ffltioc.o flsbuf/0_2.o \
 ../libc-v20.a: objs
 	sh mklib.sh $@ $(AR) $(LIBv20) || exit 1
 
+LIBv24 = fgets/0_2.o fseek/0_2.o fputs/0_1.o rew/0_1.o fopen/0_1.o printf/0_3.o doprnt/0_3.o +/ffltioc.o filbuf/0_3.o flsbuf/0_2.o \
+	 endopen/0_3.o findiop/0_2.o +/data.o +/cuexit.o +/abort.o cnvt/0_2.o +/decimal.o length/0_2.o malloc/0_3.o \
+	 isatty/0_1.o rand/0_1.o stty/0_1.o \
+	 +/close.o +/creat.o +/getpid.o +/ioctl.o +/lseek.o open/0_1.o +/read.o +/brk.o +/signal.o +/time.o +/write.o +/cerror.o
+../libc-v24.a: objs
+	sh mklib.sh $@ $(AR) $(LIBv24) || exit 1
+
+LIBv25 = getchar/0_1.o fltioc/0_6.o printf/0_3.o doprnt/0_11.o ungetc/0_1.o atof/0_1.o ecvt/0_3.o pow10/0_2.o filbuf/0_3.o flsbuf/0_2.o \
+	 +/data.o crt0/0_1.o +/cuexit.o sleep/0_1.o cnvt/0_2.o +/decimal.o length/0_5.o malloc/0_8.o isatty/0_1.o qsort/0_4.o rand/0_1.o \
+	 +/setret.o stty/0_1.o ctype_/0_1.o strcpy/0_2.o \
+	 +/alarm.o +/close.o +/ioctl.o +/pause.o +/read.o +/brk.o +/signal.o +/time.o +/write.o +/cerror.o
+../libc-v25.a: objs
+	sh mklib.sh $@ $(AR) $(LIBv25) || exit 1
+
 # the modules: each directory makes its objects with its own Makefile
 objs:
 	for d in toupper puts popen ttyslot putpwent l64a getpwuid getpass getlogin cuserid crypt a64l abs qsort \
-		strncat getgrgid atoi calloc cnvt ctime data doprnt doscan ecvt pow10 endopen errlst times nlist \
+		strncat getgrgid atoi calloc cnvt ctime data rand getchar crt0 ctype_ atof doprnt doscan ecvt pow10 endopen errlst times nlist \
 		execvp fdopen filbuf findiop flsbuf fltioc fputc fputs fopen freopen fseek ftell fgetc fgets getenv \
 		gets getw getgrent getgrnam getpwent getpwnam getopt goodmagic index isatty length malloc atol l3 \
 		mktemp open perror printf rdwr readsym putchar rew rindex getpw execlp setbuf sleep strcat strchr \
@@ -554,7 +575,7 @@ CLEAN_OBJECTS_3 = malloc/0_1.o malloc/0_2.o malloc/0_3.o malloc/0_4.o malloc/0_6
 	setbuf/0_1.o sleep/0_1.o sleep/0_2.o sleep/0_3.o strcat/0_1.o strcat/0_2.o strcat/0_3.o strchr/0_1.o \
 	strcmp/0_1.o strcmp/0_2.o strcpy/0_1.o strcpy/0_2.o strcpy/0_3.o strlen/0_1.o strlen/0_2.o strlen/0_3.o \
 	strncat/0_1.o strncat/0_2.o strncmp/0_1.o
-CLEAN_OBJECTS_4 = strncmp/0_2.o strncpy/0_1.o strncpy/0_2.o strncpy/0_3.o strrchr/0_1.o strrchr/0_2.o strrchr/0_3.o stty/0_1.o stty/0_3.o stty/0_4.o swab/0_1.o swap/0_1.o swap/0_2.o system/0_1.o system/0_2.o system/0_3.o times/0_1.o tolower/0_1.o tolower/0_2.o toupper/0_1.o toupper/0_2.o ttyname/0_1.o ttyname/0_2.o ttyname/0_3.o ttyslot/0_1.o ttyslot/0_2.o ungetc/0_1.o ungetc/0_2.o
+CLEAN_OBJECTS_4 = rand/0_1.o atof/0_1.o pow10/0_2.o ctype_/0_1.o getchar/0_1.o crt0/0_1.o fltioc/0_6.o doprnt/0_11.o ecvt/0_3.o malloc/0_8.o strncmp/0_2.o strncpy/0_1.o strncpy/0_2.o strncpy/0_3.o strrchr/0_1.o strrchr/0_2.o strrchr/0_3.o stty/0_1.o stty/0_3.o stty/0_4.o swab/0_1.o swap/0_1.o swap/0_2.o system/0_1.o system/0_2.o system/0_3.o times/0_1.o tolower/0_1.o tolower/0_2.o toupper/0_1.o toupper/0_2.o ttyname/0_1.o ttyname/0_2.o ttyname/0_3.o ttyslot/0_1.o ttyslot/0_2.o ungetc/0_1.o ungetc/0_2.o
 CLEAN_DEPS_1 = calloc/0_3.d data/0_2.d doscan/0_4.d endopen/0_1.d endopen/0_6.d filbuf/0_5.d getlogin/0_2.d malloc/0_1.d malloc/0_6.d printf/0_1.d printf/0_3.d printf/0_6.d printf/0_7.d strncat/0_2.d system/0_3.d
 
 clean:

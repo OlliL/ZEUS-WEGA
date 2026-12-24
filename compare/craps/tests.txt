@@ -1,0 +1,195 @@
+# The cases of the corpus of craps (compare/craps/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/craps.c, man = /usr/man/man6/craps.6.
+
+== play
+# bets until the input ends; the comment
+y
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+100
+50
+2000
+1
+999
+300
+-- case
+step: craps
+stdin: t.in
+
+== nocomment
+# n: no comment; bets that are not allowed (too much, 0, a word)
+n
+5000
+0
+abc
+-5
+2000
+2000
+2000
+y
+2000
+2000
+y
+2000
+n
+-- case
+machine: time 500000777
+step: craps
+stdin: t.in
+
+== markers
+# all is bet each time, the markers of the house
+n
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+2000
+y
+-- case
+machine: time 500000123
+step: craps
+stdin: t.in
+
+== eof
+# the input ends at once
+-- case
+step: craps
+stdin: t.in

@@ -394,3 +394,13 @@
 /text/roff.d/ntar
 /text/roff.d/cmp.*.m
 /text/roff.d/mac.?/
+/games/arithmetic
+/games/backgammon
+/games/craps
+/games/fortune
+/games/hangman
+/games/quiz
+/games/wump
+/games/codesz
+/games/*.o
+/games/crt0-*.s

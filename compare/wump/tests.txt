@@ -1,0 +1,96 @@
+# The cases of the corpus of wump (compare/wump/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/wump.c, man = /usr/man/man6/wump.6.
+
+== play
+# a game: moves, shots, a wrong answer
+n
+m
+3
+m
+5
+s
+1
+2
+0
+m
+7
+m
+8
+m
+9
+m
+1
+m
+2
+m
+4
+n
+m
+m
+\000
+-- case
+step: wump
+stdin: t.in
+
+== intro
+# the instructions
+y
+m
+1
+m
+\000
+-- case
+machine: time 500000099
+step: wump
+stdin: t.in
+
+== shoot
+# all arrows
+n
+s
+1
+2
+3
+0
+s
+1
+2
+3
+0
+s
+1
+2
+3
+0
+s
+1
+2
+3
+0
+s
+1
+2
+3
+0
+s
+1
+2
+3
+0
+s
+1
+2
+3
+0
+s
+1
+2
+3
+0
+n
+m
+m
+\000
+-- case
+machine: time 500001234
+step: wump
+stdin: t.in

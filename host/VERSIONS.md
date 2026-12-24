@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 57 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 281 |
+| zeus | 3.21 | 288 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -36,10 +36,12 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | admin | `usr/bin/admin` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | apropos | `usr/bin/apropos` | common | `src/common/cmd/apropos` | zeus | 3.21 |
 | ar | `bin/ar` | common | `src/common/cmd/ar` | zeus | 3.21 |
+| arithmetic | `usr/games/arithmetic` | common | `src/common/cmd/games` | zeus | 3.21 |
 | as | `bin/as` | - | `-` | zeus | 3.21 |
 | at | `usr/bin/at` | common | `src/common/cmd/at` | zeus | 3.21 |
 | atrun | `usr/lib/atrun` | common | `src/common/cmd/atrun` | zeus | 3.21 |
 | awk | `usr/bin/awk` | common | `src/common/cmd/awk` | zeus | 3.21 |
+| backgammon | `usr/games/backgammon` | common | `src/common/cmd/games` | zeus | 3.21 |
 | banner | `usr/bin/banner` | common | `src/common/cmd/banner` | zeus | 3.21 |
 | basename | `usr/bin/basename` | common | `src/common/cmd/basename.sh` | zeus | 3.21 |
 | bc | `bin/bc` | common | `src/common/cmd/bc` | zeus | 3.21 |
@@ -79,6 +81,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | cparse | `lib/cparse` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | cpio | `usr/bin/cpio` | common | `src/common/cmd/cpio` | zeus | 3.21 |
 | cpp | `lib/cpp` | common | `src/common/cmd/cc` | zeus | 3.21 |
+| craps | `usr/games/craps` | common | `src/common/cmd/games` | zeus | 3.21 |
 | crash | `etc/crash` | zeus | `src/zeus/cmd/crash` | zeus | 3.21 |
 | cref | `usr/bin/cref` | common | `src/common/cmd/cref` | zeus | 3.21 |
 | cron | `etc/cron` | common | `src/common/cmd/cron` | zeus | 3.21 |
@@ -146,6 +149,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | find | `bin/find` | common | `src/common/cmd/find` | zeus | 3.21 |
 | flow | `usr/bin/flow` | common | `src/common/cmd/flow` | zeus | 3.21 |
 | format | `bin/format` | wega | `src/wega/cmd/format` | wega | 3.1 |
+| fortune | `usr/games/fortune` | common | `src/common/cmd/games` | zeus | 3.21 |
 | frec | `etc/frec` | zeus | `src/zeus/cmd/frec` | zeus | 3.21 |
 | fsc | `bin/fsc` | wega | `src/wega/cmd/fse` | wega | 3.1 |
 | fsck | `etc/fsck` | common | `src/common/cmd/fsck` | zeus | 3.21 |
@@ -165,6 +169,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | grep | `bin/grep` | common | `src/common/cmd/grep` | zeus | 3.21 |
 | grpck | `usr/bin/grpck` | common | `src/common/cmd/grpck` | zeus | 3.21 |
 | halt | `etc/halt` | common | `src/common/cmd/halt.sh` | zeus | 3.21 |
+| hangman | `usr/games/hangman` | common | `src/common/cmd/games` | zeus | 3.21 |
 | head | `usr/bin/head` | common | `src/common/cmd/head` | zeus | 3.21 |
 | help | `usr/bin/help` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | hyphen | `usr/bin/hyphen` | common | `src/common/cmd/hyphen` | zeus | 3.21 |
@@ -254,6 +259,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | putud | `bin/putud` | wega | `src/wega/cmd/putud` | wega | 3.1 |
 | pwck | `usr/bin/pwck` | common | `src/common/cmd/pwck` | zeus | 3.21 |
 | pwd | `bin/pwd` | common | `src/common/cmd/pwd` | zeus | 3.21 |
+| quiz | `usr/games/quiz` | common | `src/common/cmd/games` | zeus | 3.21 |
 | quot | `usr/bin/quot` | common | `src/common/cmd/quot` | wega | 3.1 |
 | ranlib | `usr/bin/ranlib` | common | `src/common/cmd/ranlib` | zeus | 3.21 |
 | regcmp | `bin/regcmp` | common | `src/common/cmd/regcmp` | zeus | 3.21 |
@@ -357,6 +363,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | whois | `usr/bin/whois` | common | `src/common/cmd/whois` | zeus | 3.21 |
 | write | `bin/write` | common | `src/common/cmd/write` | zeus | 3.21 |
 | wtmpfix | `usr/lib/acct/wtmpfix` | common | `src/common/cmd/acct` | zeus | 3.21 |
+| wump | `usr/games/wump` | common | `src/common/cmd/games` | zeus | 3.21 |
 | xargs | `usr/bin/xargs` | common | `src/common/cmd/xargs` | zeus | 3.21 |
 | xq | `usr/bin/xq` | common | `src/common/cmd/queuer` | zeus | 3.21 |
 | xstr | `usr/bin/xstr` | common | `src/common/cmd/xstr` | zeus | 3.21 |

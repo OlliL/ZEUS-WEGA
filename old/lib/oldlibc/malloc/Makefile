@@ -17,7 +17,7 @@ CCV0 = ccv0
 CCV0P = ccv0p
 CAS = cas
 
-objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_6.o 0_7.o
+objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_6.o 0_7.o 0_8.o
 
 0_1.o: malloc.c
 	-@mkdir 0_1.d 2>/dev/null
@@ -38,5 +38,8 @@ objs: 0_1.o 0_2.o 0_3.o 0_4.o 0_6.o 0_7.o
 
 0_7.o: 0_7.c
 	$(CC) -O -c $(INC) 0_7.c
+
+0_8.o: 0_8.c
+	$(CCV0) -O -c $(INC) 0_8.c
 
 .PHONY: objs

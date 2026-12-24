@@ -1,0 +1,120 @@
+# The cases of the corpus of hangman (compare/hangman/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/hangman.c, man = /usr/man/man6/hangman.6.
+
+== play
+# some words; a letter twice, no small letter
+e
+e
+A
+1
+a
+i
+o
+u
+s
+t
+r
+n
+l
+e
+a
+i
+o
+u
+s
+t
+r
+n
+l
+c
+d
+m
+p
+e
+a
+i
+o
+u
+s
+t
+r
+n
+l
+c
+d
+m
+p
+-- words
+aardvark
+backgammon
+calendar
+dictionary
+elephant
+filesystem
+grandfather
+handwriting
+-- case
+step: hangman words
+stdin: t.in
+
+== dict
+# the word list of the system
+e
+a
+i
+o
+u
+s
+t
+r
+n
+l
+c
+d
+m
+p
+e
+a
+i
+o
+u
+s
+t
+r
+n
+l
+c
+d
+m
+p
+e
+a
+i
+o
+u
+s
+t
+r
+n
+l
+c
+d
+m
+p
+-- case
+machine: time 500000321
+step: hangman
+stdin: t.in
+
+== nofile
+# no word list
+
+-- case
+step: hangman nofile
+stdin: t.in
+
+== crp
+# man: - the list /crp/dict/web2, which does not exist
+
+-- case
+step: hangman -
+stdin: t.in

@@ -1,0 +1,151 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0 -O",
+ "binary": "/usr/games/backgammon (ZEUS 3.21)",
+ "libc": "libc-v1.a",
+ "functions": {
+  "main": {
+   "file": "backgammon.c",
+   "orig": "0x0042",
+   "size_orig": 544,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getstr": {
+   "file": "backgammon.c",
+   "orig": "0x0262",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "note": "No end at the end of the input: issue #688.",
+   "symptoms": []
+  },
+  "play": {
+   "file": "backgammon.c",
+   "orig": "0x02aa",
+   "size_orig": 576,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "nextmove": {
+   "file": "backgammon.c",
+   "orig": "0x04ea",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prtmov": {
+   "file": "backgammon.c",
+   "orig": "0x0560",
+   "size_orig": 128,
+   "status": "open",
+   "kind": "candidate",
+   "note": "As in moverecord: `moves+8` with the index is one operand of the original.",
+   "symptoms": []
+  },
+  "update": {
+   "file": "backgammon.c",
+   "orig": "0x05e0",
+   "size_orig": 314,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "piececount": {
+   "file": "backgammon.c",
+   "orig": "0x071a",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "roll": {
+   "file": "backgammon.c",
+   "orig": "0x0754",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "movegen": {
+   "file": "backgammon.c",
+   "orig": "0x0782",
+   "size_orig": 1094,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "moverecord": {
+   "file": "backgammon.c",
+   "orig": "0x0bc8",
+   "size_orig": 376,
+   "status": "open",
+   "kind": "candidate",
+   "note": "The address of a member with a constant index is one operand in the original (`ld moves+6(r2),r3`), ccv0 adds the address first; no source form and no compiler of old/ gives it.",
+   "symptoms": []
+  },
+  "strategy": {
+   "file": "backgammon.c",
+   "orig": "0x0d40",
+   "size_orig": 302,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "eval": {
+   "file": "backgammon.c",
+   "orig": "0x0e6e",
+   "size_orig": 904,
+   "status": "open",
+   "kind": "candidate",
+   "note": "`newtry+25-first`: the original takes the constants together (`58 - 2*first` plus the frame), ccv0 adds them one after the other.",
+   "symptoms": []
+  },
+  "instructions": {
+   "file": "backgammon.c",
+   "orig": "0x11f6",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getprob": {
+   "file": "backgammon.c",
+   "orig": "0x12c0",
+   "size_orig": 124,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prtbrd": {
+   "file": "backgammon.c",
+   "orig": "0x133c",
+   "size_orig": 870,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "numline": {
+   "file": "backgammon.c",
+   "orig": "0x16a2",
+   "size_orig": 98,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "colorline": {
+   "file": "backgammon.c",
+   "orig": "0x1704",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "srand": {
+   "file": "backgammon.c",
+   "orig": "0x176c",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The seed comes from address 0 of the program: issue #687.",
+   "symptoms": []
+  },
+  "rand": {
+   "file": "backgammon.c",
+   "orig": "0x1786",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

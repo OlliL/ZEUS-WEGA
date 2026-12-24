@@ -1,0 +1,93 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p -O",
+ "binary": "/usr/games/hangman (ZEUS 3.21)",
+ "libc": "libc-v1.a",
+ "functions": {
+  "main": {
+   "file": "hangman.c",
+   "orig": "0x0042",
+   "size_orig": 100,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "setup": {
+   "file": "hangman.c",
+   "orig": "0x00a6",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "note": "tvec[2] is behind the array: issue #689.",
+   "symptoms": []
+  },
+  "frand": {
+   "file": "hangman.c",
+   "orig": "0x00fe",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "note": "ccv0p loses the double result; the instruction that hands it on in rq4 is put in by sed (Makefile).",
+   "symptoms": []
+  },
+  "startnew": {
+   "file": "hangman.c",
+   "orig": "0x0126",
+   "size_orig": 114,
+   "status": "open",
+   "kind": "candidate",
+   "note": "The original keeps the result of frand in f0 and loads dictlen into f1; ccv0p stores it in the frame first.",
+   "symptoms": []
+  },
+  "stateout": {
+   "file": "hangman.c",
+   "orig": "0x0198",
+   "size_orig": 118,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getguess": {
+   "file": "hangman.c",
+   "orig": "0x020e",
+   "size_orig": 286,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "wordout": {
+   "file": "hangman.c",
+   "orig": "0x032c",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "youwon": {
+   "file": "hangman.c",
+   "orig": "0x034c",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "fatal": {
+   "file": "hangman.c",
+   "orig": "0x035a",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getword": {
+   "file": "hangman.c",
+   "orig": "0x037a",
+   "size_orig": 254,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "pscore": {
+   "file": "hangman.c",
+   "orig": "0x0478",
+   "size_orig": 64,
+   "status": "open",
+   "kind": "candidate",
+   "note": "The original loads words again for the second argument, ccv0p takes it from f1.",
+   "symptoms": []
+  }
+ }
+}

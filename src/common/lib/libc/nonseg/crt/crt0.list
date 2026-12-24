@@ -301,3 +301,8 @@ uuxqt	COPR. 1981 ZILOG INC.	3.21	05/31/84 00:05:08	usr/lib/uucp/uuxqt
 uucico	COPR. 1981 ZILOG INC.	3.21	05/31/84 00:05:08	usr/lib/uucp/uucico
 ff	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	etc/ff	scrt0	1
 crash	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	etc/crash	scrt0	0
+backgammon	COPR. 1981 ZILOG INC.			usr/games/backgammon
+craps	COPR. 1981 ZILOG INC.			usr/games/craps
+hangman	COPR. 1981 ZILOG INC.			usr/games/hangman
+fortune	-			usr/games/fortune	zilog
+quiz	-			usr/games/quiz	zilog

@@ -1,0 +1,17 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p -O",
+ "binary": "/usr/games/fortune (ZEUS 3.21)",
+ "libc": "libc-v24.a",
+ "functions": {
+  "main": {
+   "file": "fortune.c",
+   "orig": "0x002a",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Not the program of 3BSD: it counts the lines, takes one by rand() and reads the file again up to it. The names are ours. The old stdio.h (old/head/oldv7).",
+   "symptoms": []
+  }
+ }
+}

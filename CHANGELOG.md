@@ -20,6 +20,9 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### New Features
 
 - **300**, **300s**, **450** (new): filters that prepare output of nroff for the printing terminals DASI 300, 300s and 450.
+- **arithmetic**, **backgammon**, **craps**, **fortune**, **hangman**, **quiz**, **wump** (new): games in /usr/games. arithmetic asks sums, backgammon and craps are played against
+  the computer, hangman lets a word of /usr/dict/words be guessed, wump is the hunt in the caves, quiz asks from the lists of /usr/games/quiz.k (capitals, presidents,
+  Latin ...; without an argument it shows them), fortune prints a saying.
 - **cas**: the operator `^C` gives the complement of a constant expression.
 - **cc**, **scc**: `-g` adds what a debugger needs and links `-lg`; `-W<pass>,<options>` hands options to one pass (p, 0, 1, 2, a, l); `-Tv<file>` takes another C library.
 - **clear** (new): clears the screen of the terminal.
@@ -160,6 +163,9 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **whois**: the message about a wrong field name shows the name ([#562]).
 
 ##### Known Limitations
+- **arithmetic**, **wump**, **backgammon**: do not end with ^D: they run on for ever or end with a memory fault; leave them with DEL ([#685], [#686], [#688]).
+- **backgammon**: the dice fall the same way in every game ([#687]).
+- **wump**: about one time in 40 a room number is one too high: the game can begin in room 21, which does not exist ([#684]).
 
 - **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation, as in ZEUS 3.21 ([#640]; WEGA 3.1 could do it). Make the file first, then `admin -aNAME s.FILE`.
 - **cc -O**, **scc -O**: a condition that is always 0 because of a constant (`x & 0 ? a : b`) can be taken as true; without `-O` it is right ([#668]).
@@ -169,6 +175,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **ff**: ends with a memory fault when more than 8000 files are selected ([#654]); the usage message does not name the options and the message about a full table does not name the table ([#655]);
   sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
 - **greek**: the terminals hp, 2621, 2640, 2645, 4014 and tek do not work, the programs for them are missing ([#639]).
+- **learn**: only root can take a lesson, until the administrator lets everybody write in /usr/lib/learn/play (`chmod 777`) ([#691]).
 - **learn**: never ends when its input ends (^D) at a question ([#680]); ten lessons of the course C hand out object files that the linker cannot read ([#681]).
 - **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault, and file names of more than 63 letters
   can do so too ([#679]).
@@ -367,3 +374,9 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#681]: https://github.com/OlliL/ZEUS-WEGA/issues/681
 [#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
 [#683]: https://github.com/OlliL/ZEUS-WEGA/issues/683
+[#684]: https://github.com/OlliL/ZEUS-WEGA/issues/684
+[#685]: https://github.com/OlliL/ZEUS-WEGA/issues/685
+[#686]: https://github.com/OlliL/ZEUS-WEGA/issues/686
+[#687]: https://github.com/OlliL/ZEUS-WEGA/issues/687
+[#688]: https://github.com/OlliL/ZEUS-WEGA/issues/688
+[#691]: https://github.com/OlliL/ZEUS-WEGA/issues/691

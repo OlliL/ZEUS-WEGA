@@ -1,0 +1,63 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccv0p -O",
+ "binary": "/usr/games/wump (ZEUS 3.21)",
+ "libc": "libc-v25.a",
+ "functions": {
+  "main": {
+   "file": "wump.c",
+   "orig": "0x0000",
+   "size_orig": 978,
+   "status": "exact",
+   "kind": "proven",
+   "note": "wump.c of V7. The old stdio.h (old/head/oldv7).",
+   "symptoms": []
+  },
+  "tunnel": {
+   "file": "wump.c",
+   "orig": "0x03d2",
+   "size_orig": 106,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "rline": {
+   "file": "wump.c",
+   "orig": "0x043c",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "note": "No end at the end of the input, exit() without an argument: issue #685.",
+   "symptoms": []
+  },
+  "rnum": {
+   "file": "wump.c",
+   "orig": "0x0488",
+   "size_orig": 92,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The two EPU operations of the function as the assembler of 1981 wrote them (sed in the Makefile): the result is rounded, issue #684.",
+   "symptoms": []
+  },
+  "rin": {
+   "file": "wump.c",
+   "orig": "0x04e4",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "near": {
+   "file": "wump.c",
+   "orig": "0x0542",
+   "size_orig": 50,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "icomp": {
+   "file": "wump.c",
+   "orig": "0x0574",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

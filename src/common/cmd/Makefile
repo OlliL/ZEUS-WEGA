@@ -25,7 +25,7 @@ include Make.vars
 PARTS = bin.1 bin.2 usr.bin.1 usr.bin.2 usr.bin.3 etc lib usr.lib
 
 # single-file commands, each with its own compiler and its own libc (byte-identical with the original)
-SUBDIRS=	remote ps pstat csh sh adb cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub plz plz/cg plz/uimage plz/asm plz/sys units news queuer backend problems screen lex sed ctags awk comm.d zmenu learn
+SUBDIRS=	remote ps pstat csh sh adb cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub plz plz/cg plz/uimage plz/asm plz/sys units news queuer backend problems screen lex sed ctags awk comm.d zmenu learn games
 
 all: single subdirs
 
@@ -54,7 +54,7 @@ SHIPCC = PLZ= OLDV7= OLDLOBYTE= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc C
 	CCV1P=cc CCV1L=cc CCV1J=cc CCV1M=cc CCVM=cc CCVQ=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_V1=/lib/libc.a \
 	LIBC_V2=/lib/libc.a LIBC_V3=/lib/libc.a LIBC_V4=/lib/libc.a LIBC_V6=/lib/libc.a LIBC_V10=/lib/libc.a \
 	LIBC_V11=/lib/libc.a LIBC_V23=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a \
-	LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a LIBC_GETS=/lib/libc.a LIBPW=/usr/lib/libPW.a \
+	LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBC_V24=/lib/libc.a LIBC_V25=/lib/libc.a LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a LIBC_GETS=/lib/libc.a LIBPW=/usr/lib/libPW.a \
 	LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a \
 	SCRT0=/lib/scrt0.o LIBPW_SYS=/usr/lib/libPW.a COMOBJ_V1=lib/comobj.a
 
@@ -89,6 +89,7 @@ shipped:
 		screen) X="LIBC=/lib/libc.a LIBSCREEN=/usr/lib/libscreen.a LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \
 		ex) X="CCV0A=cc TERMLIB=/usr/lib/libtermlib.a LIBC_V18=/lib/libc.a" ;; \
 		adb) X="LIBU=/usr/lib/libz8000.a LIBC=/lib/libc.a" ;; \
+		games) X="CRTLIB=crt0-craps.o" ;; \
 		*) X="" ;; \
 		esac ; \
 		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPT) '$(SHIPCC)' $$X) || exit 1 ; \

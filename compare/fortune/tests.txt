@@ -1,0 +1,43 @@
+# The cases of the corpus of fortune (compare/fortune/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/fortune.c, man = /usr/man/man6/fortune.6.
+
+== saying0
+# a saying of /usr/games/lib/fortunes, by the time
+
+-- case
+machine: pids
+machine: time 500000000
+
+== saying1
+# a saying of /usr/games/lib/fortunes, by the time
+
+-- case
+machine: pids
+machine: time 500007919
+
+== saying2
+# a saying of /usr/games/lib/fortunes, by the time
+
+-- case
+machine: pids
+machine: time 500015838
+
+== saying3
+# a saying of /usr/games/lib/fortunes, by the time
+
+-- case
+machine: pids
+machine: time 500023757
+
+== saying4
+# a saying of /usr/games/lib/fortunes, by the time
+
+-- case
+machine: pids
+machine: time 500031676
+
+== saying5
+# a saying of /usr/games/lib/fortunes, by the time
+
+-- case
+machine: pids
+machine: time 500039595

@@ -1,0 +1,115 @@
+# The cases of the corpus of arithmetic (compare/arithmetic/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/games/arithmetic.c, man = /usr/man/man6/arithmetic.6.
+
+== add
+# the default: + and -
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+\000
+-- case
+step: arithmetic
+stdin: t.in
+
+== all
+# all operators, the range 20
+0
+1
+2
+3
+4
+5
+6
+7
+8
+0
+1
+2
+3
+4
+5
+6
+7
+8
+0
+1
+2
+3
+4
+5
+6
+7
+8
+0
+1
+2
+3
+4
+5
+6
+7
+8
+0
+1
+2
+3
+4
+5
+6
+7
+8
+0
+1
+2
+3
+4
+5
+6
+7
+8
+0
+1
+2
+3
+4
+5
+\000
+-- case
+step: arithmetic +-x/ 20
+stdin: t.in
+
+== range
+# the range too large
+
+-- case
+step: arithmetic 200
+stdin: t.in
+
+== mul
+# x only; empty lines, blanks, a word
+3
+
+  4
+abc
+12
+7
+\000
+-- case
+step: arithmetic x 5
+stdin: t.in
