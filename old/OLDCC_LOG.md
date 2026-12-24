@@ -3803,3 +3803,9 @@ file is in the history before it.
 - pscore: no float register serves for a name (regforsym): the load comes again, but into f1, as f1 still counts as taken. The name not entered at all (rnassign): f0, as the original. The forgetting behind a
   float compare (prof, sprof) is then not needed any more in v0p: both stay exact without it. It stays for vc, which was not touched.
 - Of the 138 calls of ccv0p of a whole build only hangman changes. The rest of hangman was the place of gets in libc-v1 (in front of ungetc): of the 77 links with libc-v1 no other changes.
+
+## 2026-12-24: arithmetic (08/81), every difference known, no compiler built yet
+- ccv0z (not v0p without switches) with `OLD_D22`, no merging of equal double constants, the scratch of an assignment memory to memory in r1, and `fdiv f0,f1` as 8e04 41a4 in cas
+  gives the original (in copies; the fdiv only by the comparison: the one byte left). Table: compare/arithmetic/SWITCH_CANDIDATES.md.
+- The scratch in r1 as a rule of ccv0z: refuted, adventure (init, subr, vocab) and nplz change, which are byte-identical with r0. 228 source forms: none gives r1.
+- `ld rN,X(r2); ld Y(r3),rN` over r1 and the register form of fdiv with a4 stand only in arithmetic in all of ZEUS 3.21.
