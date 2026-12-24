@@ -116,4 +116,6 @@ Only the headers are common (`src/common/head/sys`).
 - 2026-12-25: sio byte-identical and with it LIB2 (16 members). The last places in sioparam were remembered symbols of codgen (getreg takes a register again that still holds the same symbol): the
   tables of the write registers are ten arrays of their own, not one table, and their value is or-ed with 0 where it is an index (`tab[wr1[sccflg] | 0]`; what stood there is not known), which
   makes the index register free again.
+- 2026-12-25: `checkall -b` over dev, icp, LIB2 and the change of fse: ALL OK. `src/zeus/uts/conf`: conf1.o, conf2.icp.o, conf2.nicp.o (sccvl; -DICP: 16 SIO channels, else 24), event.icp.o, event.nicp.o
+  (cas, one source; with an ICP the vectors A0 to DF are its interrupts), z.c, ver.c+ and h/sysparm.h identical; issue #718. Open: mch.o, fpe.o (WEGA's sources are for `as`; fpe.o is several modules linked).
 - 2026-12-24: md written, byte-identical (sccvl). In mdstrategy `bp->b_flags != B_ERROR;` (|= is meant): issue #714. mt (Rev 4.10) written, byte-identical; its two slips: issue #715.
