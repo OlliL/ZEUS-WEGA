@@ -731,7 +731,6 @@ usr/stand/.contents
 usr/stand/boot
 usr/sys/.contents
 usr/sys/conf/.contents
-usr/sys/conf/mch.o
 usr/sys/dev/.contents
 usr/sys/fpe/.contents
 usr/sys/fpe/fpe.o

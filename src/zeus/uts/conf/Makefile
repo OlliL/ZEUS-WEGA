@@ -1,4 +1,4 @@
-# zeus/uts/conf: the configuration directory of ZEUS 3.21 (usr/sys/conf) and usr/sys/h; increment 250. mch.o is missing.
+# zeus/uts/conf: the configuration directory of ZEUS 3.21 (usr/sys/conf) and usr/sys/h; increment 250.
 #
 #   make                       build the objects
 #   make install PREFIX=dir    install below dir (default /)
@@ -20,7 +20,7 @@ PREFIX = /
 IDIR = $(PREFIX)/usr/sys/conf
 HDIR = $(PREFIX)/usr/sys/h
 
-OBJ = conf1.o conf2.icp.o conf2.nicp.o event.icp.o event.nicp.o
+OBJ = conf1.o conf2.icp.o conf2.nicp.o event.icp.o event.nicp.o mch.o
 SRCS = z.c ver.c+
 
 all: $(OBJ)
@@ -49,6 +49,9 @@ event.nicp.o: event.s
 	sed 's/ICPSIO\([A-Z]INT\)/SIO\1/g' event.s > event.n.s
 	$(CAS) -u -o event.nicp.o event.n.s
 	rm -f event.n.s
+
+mch.o: mch.s
+	$(CAS) -u -o mch.o mch.s
 
 install: all
 	sh ../../../mkdirs.sh $(IDIR) $(HDIR)
