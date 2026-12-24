@@ -28,7 +28,7 @@ cioinit()
 	inb(CIO);
 	outb(CIO, 0);
 	outb(CIO, 1);			/* reset */
-	i = 1000;			/* 232: i is a byte */
+	i = 1000;			/* 232: i is a byte, issue #713 */
 	do
 		i--;
 	while (i);

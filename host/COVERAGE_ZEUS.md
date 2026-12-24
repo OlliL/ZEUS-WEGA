@@ -20,11 +20,11 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | [lib](#lib) | 31 | 30 | 0 | 0 | 0 | 1 |
 | [usr/bin](#usr-bin) | 145 | 144 | 0 | 0 | 0 | 1 |
 | [usr/lib](#usr-lib) | 758 | 731 | 0 | 3 | 1 | 23 |
-| [usr/sys](#usr-sys) | 59 | 0 | 0 | 0 | 2 | 57 |
+| [usr/sys](#usr-sys) | 59 | 25 | 0 | 0 | 1 | 33 |
 | [usr/other](#usr-other) | 90 | 64 | 0 | 0 | 3 | 23 |
 | [usr/include](#usr-include) | 96 | 92 | 0 | 0 | 0 | 4 |
 | [usr/man](#usr-man) | 557 | 0 | 0 | 476 | 16 | 65 |
-| **all** | 1925 | 1232 | 0 | 484 | 23 | 186 |
+| **all** | 1925 | 1257 | 0 | 484 | 22 | 162 |
 
 <a id="root"></a>
 ## root
@@ -1202,24 +1202,24 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/sys/conf/z.c` | text | `tmp/sys3/usr/src/cmd/sdb/z.c` | sys3 | - | - |
 | `usr/sys/dev/.contents` | data | - | todo | - | - |
 | `usr/sys/dev/LIB2` | archive | - | todo | - | - |
-| `usr/sys/dev/ct.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/ct.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/ct.o` | binary E607 | - | todo | - | - |
-| `usr/sys/dev/lpr.c` | text | `tmp/sys3/usr/src/cmd/lpr/lpr.c` | sys3 | - | - |
-| `usr/sys/dev/lpr.d.o` | binary E607 | - | todo | - | - |
-| `usr/sys/dev/lpr.o` | binary E607 | - | todo | - | - |
-| `usr/sys/dev/md.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/lpr.c` | text | `src/?` | exact | - | - |
+| `usr/sys/dev/lpr.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
+| `usr/sys/dev/lpr.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
+| `usr/sys/dev/md.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/md.o` | binary E607 | - | todo | - | - |
-| `usr/sys/dev/mt.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/mt.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/mt.o` | binary E607 | - | todo | - | - |
-| `usr/sys/dev/smd.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/smd.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/smd.o` | binary E607 | - | todo | - | - |
-| `usr/sys/dev/udev1.c` | text | - | todo | - | - |
-| `usr/sys/dev/udev2.c` | text | - | todo | - | - |
-| `usr/sys/dev/udev3.c` | text | - | todo | - | - |
-| `usr/sys/dev/udev4.c` | text | - | todo | - | - |
-| `usr/sys/dev/udev5.c` | text | - | todo | - | - |
-| `usr/sys/dev/udev6.c` | text | - | todo | - | - |
-| `usr/sys/dev/zd.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/udev1.c` | text | `src/?` | exact | - | - |
+| `usr/sys/dev/udev2.c` | text | `src/?` | exact | - | - |
+| `usr/sys/dev/udev3.c` | text | `src/?` | exact | - | - |
+| `usr/sys/dev/udev4.c` | text | `src/?` | exact | - | - |
+| `usr/sys/dev/udev5.c` | text | `src/?` | exact | - | - |
+| `usr/sys/dev/udev6.c` | text | `src/?` | exact | - | - |
+| `usr/sys/dev/zd.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/zd.o` | binary E607 | - | todo | - | - |
 | `usr/sys/fpe/.contents` | data | - | todo | - | - |
 | `usr/sys/fpe/fpe.o` | binary E607 | - | todo | - | - |
@@ -1228,27 +1228,27 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/sys/icp/.contents` | data | - | todo | - | - |
 | `usr/sys/icp/zpd/.contents` | data | - | todo | - | - |
 | `usr/sys/icp/zpd/acu/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/acu/acu.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/acu/acu.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/apt/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/apt/apt.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/apt/apt.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/bs3/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/bs3/bs3.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/bs3/bs3.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/bsc/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/bsc/bsc.d.o` | binary E607 | - | todo | - | - |
-| `usr/sys/icp/zpd/icp.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/bsc/bsc.d.o` | binary E607 | `src/?` | exact | - | - |
+| `usr/sys/icp/zpd/icp.d.o` | binary E607 | `src/zeus/uts/icp` | exact | sccvl | n/a (object) |
 | `usr/sys/icp/zpd/icp.o` | binary E607 | - | todo | - | - |
 | `usr/sys/icp/zpd/ilp/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/ilp/ilp.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/ilp/ilp.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/itty/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/itty/itty.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/itty/itty.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/oly/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/oly/oly.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/oly/oly.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/sna/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/sna/sna.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/sna/sna.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/x25/.contents` | data | - | todo | - | - |
-| `usr/sys/icp/zpd/x25/x25.d.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/x25/x25.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/sys/.contents` | data | - | todo | - | - |
-| `usr/sys/sys/LIB1` | archive | - | todo | - | - |
+| `usr/sys/sys/LIB1` | archive | `src/zeus/uts/sys` | exact | sccvl | n/a (archive) |
 
 <a id="usr-other"></a>
 ## usr/other

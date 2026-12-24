@@ -64,10 +64,10 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
-1. **250, now**: `usr/sys/dev` (LIB2: bio, sio; the drivers) and icp ([250](250-zeus-kernel.md)); LIB1 is identical, it goes in with the narrowed OLD_D24 (`checkall.sh -b`).
-2. 210, step 5 (which packages ZEUS built with its new compiler and libc): it follows from 230 and 240, which are done; to be closed.
-3. The tables of the switches (`old/OLDCC_SWITCHES*.md`): measured with the narrowed OLD_D24 for vk, vl, v1, v1c, vc; the new program with an old compiler (reserv: ccvq) with it.
-4. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
+1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); `usr/sys/dev`: of LIB2 bio (physvio) and sio (sioparam, frames) are open, then the drivers ct, md, mt, smd, zd and icp.o
+   ([250](250-zeus-kernel.md)).
+2. 210, step 5: `src/common` is done; left are getud, putud, bcmp, bd of WEGA, a question for the owner ([210](210-zeus-compiler-libs.md)); then 210 is closed.
+3. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
    written by hand), 260 (manual pages), 270 (release).
 
 Decisions of the owner that are due at the end of the project (270): whether WEGA gets crash, frec and volcopy, and keeps its own tar, dump, dumpdir and restor.

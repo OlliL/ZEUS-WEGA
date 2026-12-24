@@ -96,4 +96,14 @@ Only the headers are common (`src/common/head/sys`).
 - 2026-12-24: step 1 begun: 12 of 27 modules of LIB1 byte-identical (`src/zeus/uts/sys`), 7 more differ in frames or one instruction.
 - 2026-12-24: machdep, debug, prf, main and rdwri byte-identical (18 of 27 with srdwr, which waits for the narrowed OLD_D24); trap and sys1 written: every module has its source now.
 - 2026-12-24: subr, sys2, sys4 and lock byte-identical (22 of 27 with srdwr); open: trap, slp, sys1, sig, iget.
-- 2026-12-24: these five too: all 27 modules of LIB1 byte-identical (srdwr with the narrowed OLD_D24). Left of step 1: the archive itself.
+- 2026-12-24: these five too: all 27 modules of LIB1 byte-identical (srdwr with the narrowed OLD_D24). The archive too: `arhdr.s` and
+  `../mkar.sh` (no Library.SC in LIB1), `make install` of src/zeus/uts gives usr/sys/sys/LIB1 byte-identical; out of OPEN_ZEUS after the running checkall (CHECK-9).
+- 2026-12-24, step 2 begun (`src/zeus/uts/dev`, `icp`): 14 of the 16 members of LIB2 byte-identical (cio, mem, sys, tty, tt0, clist, partab, udev1 .. udev6, ctdump), lpr and all 16 dummies `*.d.o`.
+  sccvl; tty by sccvk (TCXONC, OLD_D29); the objects of icp without inline.sed (evi is called). tt0 has a short way in ttin for the usual modes of a terminal, which WEGA does not have. cio and ctdump
+  are written from the listing. Open: bio (only physvio: the layout and 2 bytes of the frame; the other functions fit at 33 declarations more: headers to be found), sio, the drivers ct, md, mt, smd, zd, icp.o.
+- Frames: the variables of an inner block (a `char` in physxfer) free their place only at the next `{`: braces around a single statement can decide where a temporary lies.
+- 2026-12-24: sio written from the listing (Rev 4.18; the frame of WEGA's `siok.c`, the idioms `unit` and `sccflg` of `prf.c`): `src/zeus/uts/dev/sio.c`, 23 of 2463 instructions differ, the data and symbols are equal;
+  not in the Makefile yet. sccvl (vw, vz 2 worse, v1, v1c, vk, vc much worse). What solved most: the ten tables of the register numbers and values are one array (S-REG-ARRAY); `!(x & C)` against
+  `(x & C) == 0`; the order of the register variables. Open: (a) sioparam, scratch registers at three places: the stop bits (ZEUS sccflg in r3, ours r4), the second test of sioset (rr2, ours rr4), the last
+  `tab[wr5] &=` (r4, ours r3); 13 forms tried (ternary, nested, `!= 0`, order, constant); (b) an unused frame word in sioctcinit, putchar and mdmchk: it hangs on the names of the locals in front
+  (names searched: 1 of 9 functions left at best), to be done after (a). The names of the locals are guessed.
