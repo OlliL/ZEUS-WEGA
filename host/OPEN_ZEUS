@@ -741,7 +741,6 @@ usr/sys/conf/ver.c+
 usr/sys/conf/z.c
 usr/sys/dev/.contents
 usr/sys/dev/LIB2
-usr/sys/dev/md.o
 usr/sys/dev/mt.o
 usr/sys/fpe/.contents
 usr/sys/fpe/fpe.o

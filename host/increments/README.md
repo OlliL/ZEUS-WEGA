@@ -64,8 +64,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
-1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); `usr/sys/dev`: zd, smd and ct are identical; of LIB2 bio (one frame word) and sio (sioparam, frames) are open, then the drivers md, mt
-   and icp.o ([250](250-zeus-kernel.md)).
+1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); `usr/sys/dev`: zd, smd, ct and md are identical; of LIB2 bio (one frame word) and sio (sioparam, frames) are open, then the driver mt
+   (written, 86 of 1880 instructions differ) and icp.o ([250](250-zeus-kernel.md)).
 2. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
    written by hand), 260 (manual pages), 270 (release).
 
