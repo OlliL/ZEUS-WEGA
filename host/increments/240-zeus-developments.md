@@ -46,3 +46,7 @@ byte-identical with ZEUS 3.21.
   fortunes; new libc-v24 and libc-v25 (owner: yes), libc-v1 with rand. Open in OPEN_ZEUS: arithmetic (3 places), hangman (2 functions), backgammon (3 functions): places
   where the compiler was another one than ccv0 and ccv0p; no source form gives them, no new switch made (owner: only in vz). Not begun: vhm, adventure (no
   source found). Corpora arithmetic, backgammon, craps, fortune, hangman, quiz, wump; issues #684 to #690. The owner: no further program for now.
+- 2026-12-24: a German learn for the WEGA/VMX exists (owner's archive, 1988/89, two states). The newer tree `unixlear` fits our lessons: same lesson numbers and mostly the
+  same steps: files 75 of 75, morefiles 45 of 45, editor 164 of 242 (complete in itself, ends earlier), C 51 of 59 with 10 of its own; no eqn, macros, ftuser. Tried with our
+  learn on WEGA: files, C, editor run on from lesson to lesson. It needs /usr/lib/learn/newpage (a script with `true`); 14 lessons speak of VMX. The messages of learn are translated there too.
+  Proposed for WEGA, the owner decides: the German lessons in src/wega, the English ones for ZEUS.

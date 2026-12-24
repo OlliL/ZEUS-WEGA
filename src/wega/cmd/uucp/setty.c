@@ -1,7 +1,4 @@
-#include "uucpbsd.h"
-#define Version version	/* the symbol of the original is _version: the uucpdefs.h of setty.c spelled it in lower case */
-#include "uucpdefs.h"
-#undef Version
+#include <stdio.h>
 #include <utmp.h>
 
 /*
