@@ -24,6 +24,7 @@ plzcg
 putud
 fsck
 halt
+isrio
 cpp
 plzsys
 xq
@@ -347,6 +348,7 @@ acctdisk
 acctwtmp
 acctcon2
 acctprc2
+slink
 logname
 last
 edcrypt
@@ -356,6 +358,9 @@ frec
 ff
 crash
 learn
+prom
+vtzset
+SYS
 wbz
 mktape
 model

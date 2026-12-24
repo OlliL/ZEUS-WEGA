@@ -1,0 +1,130 @@
+# The cases of the corpus of slink (compare/slink/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/slink.c, man = slink.1 of ZEUS.
+# ld makes a.out; the status of slink is always 2 (issue #702).
+
+== usage
+-- case
+step: slink
+expect: exit 2
+
+== one
+# man: a module at 0
+-- case
+step: slink -o a.out abs.o
+step: /bin/size a.out
+step: /bin/nm a.out
+
+== address
+# man: -S address, hexadecimal: a gap in front
+-- case
+step: slink -S 0x100 abs.o strlen.o
+step: /bin/size a.out
+step: /bin/nm a.out
+
+== octal
+# man: -S address, octal
+-- case
+step: slink -S 0400 abs.o
+step: /bin/size a.out
+step: /bin/nm a.out
+
+== decimal
+# man: -S address, decimal
+-- case
+step: slink -S 256 abs.o
+step: /bin/size a.out
+step: /bin/nm a.out
+
+== two
+# man: two addresses
+-- case
+step: slink -S 0x100 abs.o -S 0x200 strlen.o strcpy.o
+step: /bin/size a.out
+step: /bin/nm a.out
+
+== zero
+# src: address 0 at the start
+-- case
+step: slink -S 0 abs.o
+step: /bin/size a.out
+step: /bin/nm a.out
+
+== data
+# src: the data becomes code
+-- case
+step: slink -S 0x100 ctype_.o abs.o
+step: /bin/size a.out
+step: /bin/nm a.out
+
+== verbose
+# man: -v prints the command
+-- case
+step: slink -v -S 0x100 abs.o
+expect: exit 2
+
+== preserve
+# man: -P keeps the files in /tmp
+-- case
+step: slink -P -S 0x100 abs.o
+expect: exit 2
+
+== big-gap
+# src: a gap longer than a block
+-- case
+step: slink -S 0x1234 abs.o
+step: /bin/size a.out
+step: /bin/nm a.out
+
+== ld-options
+# man: the options for ld
+-- case
+step: slink -s -x -w -X -e _abs -o prog abs.o
+step: /bin/size prog
+
+== odd
+# src: an odd address
+-- case
+step: slink -S 0x101 abs.o
+expect: exit 2
+
+== backwards
+# src: an address below the end
+-- case
+step: slink -S 0x200 abs.o -S 0x100 strlen.o
+expect: exit 2
+
+== bad-option
+# src: an unknown option
+-- case
+step: slink -q abs.o
+expect: exit 2
+
+== z8-option
+# man: -i is for modules of the Z8
+-- case
+step: slink -i abs.o
+expect: exit 2
+
+== missing
+# src: no such file
+-- case
+step: slink nofile.o
+expect: exit 2
+
+== text
+# src: no module
+-- case
+step: slink /etc/passwd
+expect: exit 2
+
+== segmented
+# src: a segmented module
+-- case
+step: slink /lib/scrt0.o
+expect: exit 2
+
+== stripped
+# src: a stripped program
+-- case
+step: slink /bin/sync
+expect: exit 2
+

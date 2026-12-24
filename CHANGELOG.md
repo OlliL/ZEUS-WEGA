@@ -43,6 +43,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **flow**: the option `-I` names directories for include files (at most eight).
 - **getty**: speed 8 stands for 4800 baud.
 - **greek** (new): filters output for the printing terminal given by `-T` or `$TERM`, by calling 300, 300s or 450.
+- **isrio** (new): asks the terminal whether it is a RIO system (MCZ) and prints y or n; for shell scripts.
 - **labelit**: knows the names of streamer and cartridge tape drives and the tapes of `finc`; `-n FF_INODE` writes the i-node number for `ff` on a tape; shows the number of i-nodes.
 - **last** (new): lists who logged in and out, the newest first; for all, or for the users and terminals named; `-f FILE` reads another file than `/usr/adm/wtmp`.
 - **learn** (new): lessons at the terminal: `learn` asks for the course (files, morefiles, editor, macros, eqn, C, and ftuser for first-time users), explains, lets the user try and checks the result; a course can be
@@ -54,9 +55,13 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **nroff** `-T300-12`: finds its terminal table (WEGA 3.1 had it as `tab-12` only; `-T-12` still works).
 - **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
   counts in the next relative stop; vertical tabs (013) and other control codes in the text are no longer cut ([#563], [#564]). nroffv7 and troffv7 stay in WEGA.
+- **prom** (new): sends an executable file to a PROM programmer, in the Tektronix format: part by part of the size of the PROM (`-l`), each after a question; `-b` splits it into low and high bytes, `-s` and
+  `-o` choose segment and beginning, `-d` the device.
+- **slink** (new): links modules to fixed addresses for downloading to other hardware (`-S ADDRESS FILE ...`); a gap in front of a module is filled.
 - **str**: asks also for a copy by mail, the business name and the city; the report names the version of the system.
 - **su**: `su -` also sets LOGNAME and SHELL in the environment.
 - **/usr/lib/tabset** (four new files): the tab settings of the terminals beehive, diablo, teleray and xerox1720, for the entries of termcap that name them (`if=`).
+- **SYS** (new): does system calls (open, creat, read, write, lseek, close) for a machine at the other end of the terminal line.
 - **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
   ([#439]). In WEGA the one of V7 is still there as troffv7.
 - **/usr/lib/macros**, **/usr/lib/tmac** (new): the macros for OSDD documents (`osdd`, `tmac.osd`), for the output of ptx (`ptx`, `tmac.ptx`).
@@ -66,6 +71,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **uustat** (new): shows the state of the uucp jobs and of the other systems; `-k` cancels a job.
 - **uusub** (new, `/usr/lib/uucp`): watches the traffic with the systems of a subnetwork.
 - **uuto**, **uupick** (new): send files to a user of another system, and fetch files that came this way.
+- **vtzset** (new): loads the function keys of a VTZ terminal from a file; two such files, for a number pad and for vi, are in /usr/lib/vtz.
 - **which** (new): shows which program a command name of csh stands for (aliases and path).
 - **xq**: `-q QUEUE -cp R|N|D` sets the priority of a queue (rush, normal, deferred), `-cs F|S` the order of its jobs (first in first out, or by size).
 
@@ -181,8 +187,12 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **learn**: only root can take a lesson, until the administrator lets everybody write in /usr/lib/learn/play (`chmod 777`) ([#691]).
 - **learn**: never ends when its input ends (^D) at a question ([#680]). Only ZEUS: ten lessons of the course C hand out object files that the linker cannot read ([#681]); four
   lessons of files and morefiles never take the right answer, because the program `lcount` is missing ([#692]).
+- **isrio**: prints n when the terminal gives no answer in 3 seconds; the manual says y ([#700]).
 - **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault, and file names of more than 63 letters
   can do so too ([#679]).
+- **prom**: the last answer must be `q`: at the end of its input it reads for ever; when the device of `-d` cannot be opened it ends with a memory fault without a message ([#701]).
+- **slink**: a module with a name of more than 8 characters ends it with a memory fault; its exit status is 2 also when all went well, so `make` stops behind it ([#702]).
+- **SYS**: DEL does not end it; bytes above 7f are sent with wrong digits ([#699]).
 - **/usr/lib/tmac/tmac.org** (new): has no effect, the file with its macros is missing ([#638]).
 
 #### common/lib
@@ -404,3 +414,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#696]: https://github.com/OlliL/ZEUS-WEGA/issues/696
 [#697]: https://github.com/OlliL/ZEUS-WEGA/issues/697
 [#698]: https://github.com/OlliL/ZEUS-WEGA/issues/698
+[#699]: https://github.com/OlliL/ZEUS-WEGA/issues/699
+[#700]: https://github.com/OlliL/ZEUS-WEGA/issues/700
+[#701]: https://github.com/OlliL/ZEUS-WEGA/issues/701
+[#702]: https://github.com/OlliL/ZEUS-WEGA/issues/702

@@ -36,7 +36,7 @@ Order (owner 2026-12-24): first everything as far as source changes carry (HOWTO
 for all that is put aside together.
 
 1. [x] Scripts and data: makenewfs, mkmt, package, reservrc, taperrc, termcap.others, ddate, voldump, voldump.run, tabset (4), term/tab300-12.
-2. [ ] The programs: taper and reserv (one file), mktape, model, wbz: done; prom, slink, isrio, SYS, vtzset (with usr/lib/vtz).
+2. [x] The programs: taper and reserv (one file), mktape, model, wbz, prom, slink, isrio, SYS, vtzset (with usr/lib/vtz).
 3. [ ] vhm, adventure (with games/lib: adventure, advheader, advsaver).
 4. [ ] What is put aside (table below), with the witnesses of 2 and 3.
 5. [ ] The one full run for 230 and 240.
@@ -81,3 +81,7 @@ alone does not prove. A new compiler, or a switch in another one than vz, only w
 - 2026-12-24: mktape, model, wbz, byte-identical: written from the binaries; the libc of the system; ccvq (model with every compiler from ccvz to cc, mktape and wbz with ccvm to cc). In src/zeus/cmd: the
   tape units, the CPU board and block 0 of the S8000. Corpora model (14 cases), mktape (7), wbz (13); for them the emulator has `machine: board` (the switch and the flags of syscon, the type of
   the disk drives). Issue #698.
+- 2026-12-24: SYS, isrio, vtzset, prom (07/82), slink (05/83), byte-identical: no source known, written from the binaries. They need nothing of the S8000: src/common/cmd, for WEGA too (Make.usr.bin.3), with
+  the files of /usr/lib/vtz. SYS, isrio, vtzset, prom: ccv0 (ccv0z gives the same), libc-v1; getchar (SYS), which libc-v1 does not have, and fputc (vtzset), which it has further behind, are linked in front of
+  it as objects (GETCHAR_V1, FPUTC_V1), the library is unchanged. slink: ccv1 (ccv1p gives the same), libc-v9. The second half of prom is LOAD (comm.d/LOAD.c) without its answers. Corpora SYS 9 cases,
+  isrio 6, vtzset 24, prom 28, slink 20. Issues #699 to #702.

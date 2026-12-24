@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 56 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 293 |
+| zeus | 3.21 | 298 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -18,6 +18,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | 450 | `usr/bin/450` | common | `src/common/cmd/450` | zeus | 3.1 |
 | LOAD | `usr/bin/LOAD` | common | `src/common/cmd/comm.d` | wega | 3.1 |
 | SEND | `usr/bin/SEND` | common | `src/common/cmd/comm.d` | zeus | 3.21 |
+| SYS | `usr/bin/SYS` | common | `src/common/cmd/SYS` | zeus | 3.21 |
 | UGETT1 | `etc/UGETT1` | wega | `src/wega/cmd/UGETT1.sh` | wega | 3.1 |
 | UGETTY | `etc/UGETTY` | common | `src/common/cmd/UGETTY` | wega | 3.1 |
 | acctcms | `usr/lib/acct/acctcms` | common | `src/common/cmd/acct` | zeus | 3.21 |
@@ -177,6 +178,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | id | `usr/bin/id` | common | `src/common/cmd/id` | zeus | 3.21 |
 | init | `etc/init` | common | `src/common/cmd/init` | zeus | 3.21 |
 | install | `etc/install` | common | `src/common/cmd/install.sh` | zeus | 3.21 |
+| isrio | `usr/bin/isrio` | common | `src/common/cmd/isrio` | zeus | 3.21 |
 | join | `usr/bin/join` | common | `src/common/cmd/join` | zeus | 3.21 |
 | kdb | `etc/kdb` | common | `src/common/cmd/kdb` | wega | 3.1 |
 | kill | `bin/kill` | common | `src/common/cmd/kill` | zeus | 3.21 |
@@ -253,6 +255,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | pr | `bin/pr` | common | `src/common/cmd/pr` | zeus | 3.21 |
 | printenv | `bin/printenv` | common | `src/common/cmd/printenv` | zeus | 3.21 |
 | prof | `usr/bin/prof` | common | `src/common/cmd/prof` | zeus | 3.21 |
+| prom | `usr/bin/prom` | common | `src/common/cmd/prom` | zeus | 3.21 |
 | prs | `usr/bin/prs` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | ps | `bin/ps` | common | `src/common/cmd/ps` | wega | 3.1 |
 | pstat | `bin/pstat` | common | `src/common/cmd/pstat` | wega | 3.1 |
@@ -289,6 +292,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | size | `bin/size` | common | `src/common/cmd/size` | zeus | 3.21 |
 | sld | `bin/sld` | common | `src/common/cmd/sld` | zeus | 3.21 |
 | sleep | `bin/sleep` | common | `src/common/cmd/sleep` | zeus | 3.21 |
+| slink | `usr/bin/slink` | common | `src/common/cmd/slink` | zeus | 3.21 |
 | sort | `bin/sort` | common | `src/common/cmd/sort` | zeus | 3.21 |
 | spell | `usr/bin/spell` | common | `src/common/cmd/spell.sh` | zeus | 3.21 |
 | spellin | `usr/bin/spellin` | common | `src/common/cmd/spell` | zeus | 3.21 |
@@ -355,6 +359,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | vls | `usr/bin/vls` | common | `src/common/cmd/screen` | zeus | 3.21 |
 | vnews | `usr/bin/vnews` | common | `src/common/cmd/screen` | zeus | 3.21 |
 | volcopy | `etc/volcopy` | zeus | `src/zeus/cmd/volcopy` | zeus | 3.21 |
+| vtzset | `usr/bin/vtzset` | common | `src/common/cmd/vtzset` | zeus | 3.21 |
 | wall | `etc/wall` | common | `src/common/cmd/wall` | zeus | 3.21 |
 | wbz | `etc/wbz` | zeus | `src/zeus/cmd/wbz` | zeus | 3.21 |
 | wc | `usr/bin/wc` | common | `src/common/cmd/wc` | zeus | 3.21 |

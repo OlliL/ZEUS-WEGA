@@ -1,0 +1,257 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0 -O",
+ "binary": "/usr/bin/prom (ZEUS 3.21)",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0042",
+   "size_orig": 1248,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "next": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0522",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "skip": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0560",
+   "size_orig": 142,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "copy": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x05ee",
+   "size_orig": 288,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "fill": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x070e",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "move": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0734",
+   "size_orig": 216,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "send": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x080c",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "options": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x083a",
+   "size_orig": 452,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "basename": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x09fe",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x083a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "magicno": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0a22",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "puthex": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0a5a",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "rdword": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0ab8",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "candidate",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "error": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0ad4",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "cksum": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0b00",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "dsum": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0b48",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "gettype": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0b88",
+   "size_orig": 174,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "putrec": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0c36",
+   "size_orig": 184,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "sendrec": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0cee",
+   "size_orig": 20,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getsegs": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0d02",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "check": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0dfe",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getblk": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0e3a",
+   "size_orig": 146,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "clrbuf": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0ecc",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "load": {
+   "file": "src/common/cmd/prom.c",
+   "orig": "0x0ee8",
+   "size_orig": 196,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

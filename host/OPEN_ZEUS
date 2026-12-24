@@ -91,15 +91,10 @@ usr/acu/.contents
 usr/adm/.contents
 usr/adm/wtmp
 usr/bin/.contents
-usr/bin/SYS
 usr/bin/crypt
-usr/bin/isrio
 usr/bin/plz
 usr/bin/plzcg
 usr/bin/plzsys
-usr/bin/prom
-usr/bin/slink
-usr/bin/vtzset
 usr/boot
 usr/dict/.contents
 usr/games/adventure
@@ -166,8 +161,6 @@ usr/lib/tmac/tmac.z
 usr/lib/uucp/.XQTDIR/.contents
 usr/lib/uucp/.contents
 usr/lib/vtz/.contents
-usr/lib/vtz/numpad
-usr/lib/vtz/vipad
 usr/lib/whatis
 usr/lost+found/.contents
 usr/man/.contents

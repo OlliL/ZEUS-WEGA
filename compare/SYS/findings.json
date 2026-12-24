@@ -1,0 +1,141 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv0 -O",
+ "binary": "/usr/bin/SYS (ZEUS 3.21)",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "ltoa": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x0042",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getch": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x0088",
+   "size_orig": 40,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x016c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "digit": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x00b0",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x016c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "answer": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x00c8",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getnum": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x0106",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getname": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x0146",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "request": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x016c",
+   "size_orig": 114,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x026a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "setraw": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x01de",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x026a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "bad": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x020c",
+   "size_orig": 42,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0088",
+    "0x00b0",
+    "0x016c"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "puthex": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x0236",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "src/common/cmd/SYS.c",
+   "orig": "0x026a",
+   "size_orig": 272,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

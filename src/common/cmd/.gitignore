@@ -405,3 +405,8 @@
 /games/codesz
 /games/*.o
 /games/crt0-*.s
+/SYS
+/isrio
+/prom
+/slink
+/vtzset

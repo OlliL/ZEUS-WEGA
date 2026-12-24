@@ -1,0 +1,205 @@
+# The cases of the corpus of prom (compare/prom/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/prom.c, man = prom.1 of ZEUS.
+# prom reads for ever at the end of its input (issue #701): the last answer is q.
+# The answers to the prompt are the standard input, the records go to the file out (-d).
+
+== usage
+-- case
+step: prom
+expect: exit 97
+
+== no-file
+-- case
+step: prom nofile
+expect: exit 99
+
+== only-options
+-- case
+step: prom -b
+expect: exit 99
+
+== two-files
+-- case
+step: prom /bin/sync /etc/link
+expect: exit 98
+
+== bad-options
+# src: a value without a hexadecimal digit is 0 for the sscanf of the libc: refused only by -l
+-- q
+q
+-- case
+step: prom -d out $V /bin/sync
+stdin: q
+variant: -x
+variant: -s zz
+variant: -s 1z
+variant: -s 81
+variant: -o zz
+variant: -l zz
+variant: -l 0
+
+== not-executable
+-- text
+a text file of more than twenty-four characters
+-- case
+step: prom text
+expect: exit 1
+
+== no-segment
+-- case
+step: prom -s 5 /bin/sync
+expect: exit 96
+
+== whole
+# man: the default length 0x800, then the end of the file
+-- answers
+y
+y
+q
+-- case
+step: prom -d out /bin/sync
+stdin: answers
+
+== short
+# man: -l, y until the end
+-- answers
+y
+y
+y
+q
+-- case
+step: prom -d out -l 40 /bin/sync
+stdin: answers
+
+== repeat
+# man: r sends the part again
+-- answers
+r
+r
+y
+q
+-- case
+step: prom -d out -l 40 /bin/sync
+stdin: answers
+
+== skip
+# man: s
+-- answers
+s
+y
+q
+-- case
+step: prom -d out -l 40 /bin/sync
+stdin: answers
+
+== quit
+# man: q
+-- answers
+q
+-- case
+step: prom -d out /bin/sync
+stdin: answers
+
+== wrong-answer
+# src: another answer, an empty line
+-- answers
+x
+
+yes
+q
+-- case
+step: prom -d out -l 40 /bin/sync
+stdin: answers
+
+== bytes
+# man: -b: low byte, then high byte
+-- answers
+y
+y
+y
+y
+q
+-- case
+step: prom -d out -b -l 20 /bin/sync
+stdin: answers
+
+== offset
+# man: -o
+-- answers
+y
+y
+q
+-- case
+step: prom -d out -o 20 -l 10 /bin/sync
+stdin: answers
+
+== offset-behind
+# src: the start behind the end of the file
+-- answers
+y
+q
+-- case
+step: prom -d out -o 1000 -l 10 /bin/sync
+stdin: answers
+
+== data
+# a program with data
+-- answers
+y
+y
+y
+q
+-- case
+step: prom -d out -l 100 /etc/link
+stdin: answers
+
+== sepid
+# man: separate I and D: the code
+-- answers
+y
+y
+y
+q
+-- case
+step: prom -d out -l 80 /usr/lib/font/ftB
+stdin: answers
+
+== sepid-data
+# man: -D: the data
+-- answers
+y
+y
+y
+q
+-- case
+step: prom -d out -D -l 80 /usr/lib/font/ftB
+stdin: answers
+
+== segmented
+# a segmented module
+-- answers
+y
+y
+q
+-- case
+step: prom -d out -l 80 /lib/scrt0.o
+stdin: answers
+
+== end-of-memory
+# src: the end is not above ffff
+-- answers
+y
+q
+-- case
+step: prom -d out -o ff00 -l 100 /bin/sync
+stdin: answers
+
+== swapped
+# src: the bytes of the file the other way round
+-- answers
+y
+q
+-- case
+host: dd conv=swab if=$WEGA_ROOT/bin/sync of=sync 2>/dev/null
+step: prom -d out -l 40 sync
+stdin: answers
+
