@@ -82,13 +82,24 @@ What costs context is the output of the tools, not the thinking. Rules:
   corpus `[host]` (`host/tools/corpus.sh --host NAME`).
 - Before trying anything on an open problem: `grep` its topic in `OLDCC_LOG.md` and the program's `findings.json`; what was
   tried stands there (the HANDOFF is only a summary).
-- checkall is bundled (owner 2026-12-22): each change is first proven alone and fast (`cmp` of the object or program against
-  the original, in the scratchpad or the tree); a change that is ready while a checkall runs waits, and the next checkall takes
-  all the changes made meanwhile together (one commit per change after it passed); no checkall per single change. When a
+- Which check when: "Which check", below. Each change is first proven alone and fast (`cmp` of the object or program against the original, in the scratchpad
+  or the tree); a change that is ready while a checkall runs waits, and the next one takes all the changes made meanwhile together (one commit per change after it passed). When a
   bundle fails, the failing change is found from the log, or by variants of the bundle (`CHECK_NAME=x CHECK_PATCH=$(git stash
   create)`) in parallel.
 - Every `z8k-emu` run gets `timeout N`; after a run, and after stopping one, look for leftovers (`pgrep -x z8k-emu`; never
   `pkill -f` with a pattern that matches the own shell): experimental builds can loop.
+
+## Which check (owner 2026-12-24; this rule stands only here)
+
+| What changed | Check |
+|---|---|
+| an old compiler (`old/`: a switch, a version; not the shipped one) | `checkall.sh -b`, nothing more: the corpora run with the shipped compilers, an old one cannot change them |
+| programs | each alone with `cmp` against the original; collected; after several of them ONE `checkall.sh -b` for all |
+| the corpus of a changed program | that corpus alone, `host/tools/corpus.sh NAME`, against the program made by the shipped compilers |
+| the end of an increment or of a session, or the owner says so | the full run: `CHECK_FULL='REASON' checkall.sh` |
+
+A full run at any other time is a mistake, also "to be sure" or as a variant (`PATCH`); `checkall.sh` without `-b` and without a reason refuses to run.
+Before a check is started, one line to the owner: which row of this table it is.
 
 ## Phase A
 
@@ -227,8 +238,8 @@ For what is left: finding the source form of a hard function, and changing the c
   statement order) instead of a switch.
 - The masked compare (fnc.py) hides frame offsets, constants, globals and members: when the masked count is complete, link
   and compare strictly (`host/tools/bincmp.py`; segmented: `recon/framemap.py`, the frame offsets new -> orig per function).
-- The checks of each compiler change, before its commit: "Evidence rules", the last item; checkall on the change as a variant (`R=$(git stash create); make -C host
-  checkall ... NAME=x PATCH=$R`). The shipped codgen, scodgen, popt stay byte-identical: change them only inside `#ifdef OLD_*`; a cosmetic change of the
+- The checks of each compiler change, before its commit: "Evidence rules", the last item; `checkall.sh -b` on the change as a variant (`R=$(git stash create); make -C host
+  checkall ... NAME=x PATCH=$R`), no corpora. The shipped codgen, scodgen, popt stay byte-identical: change them only inside `#ifdef OLD_*`; a cosmetic change of the
   passes (names, macros) is compared against a fixed good commit, every variant and `/lib` (a baseline rebuilt on the way
   hid one wrong instruction, 2026-11-22). 2-3 switch changes per checkall, each measured alone first.
 - The vc build of a pass: `cd src/common/cmd/cc/codgen; rm build/segvc/*.o; PATH=<wbin>:$PATH make build/segvc/scodgen` (spopt:
@@ -255,5 +266,5 @@ For what is left: finding the source form of a hard function, and changing the c
   `oldcc.sh matrix VERSION` (every version whose pass builds the switch is in) and `oldcc.sh matrix check`; (matrixfind finds the pass builds by `make -n -B install` in the
   working tree: the `crt0.o` of cparse, codgen and popt must be there, `make clean` in `src/common/cmd` removes them and the
   pass is silently missing from the tables: `make crt0.o` in each first); the whole program at work (fnc.py -a, no regression);
-  `make -C host checkall` (umask 002: the emulator tests expect it); `OLDCC.md` updated. A vc switch also: the text of the vc
+  `checkall.sh -b` (no corpora: they do not use the old compilers); `OLDCC.md` updated. A vc switch also: the text of the vc
   scodgen stays below 64 KiB (`OLDCC.md`, vc), and `MATRIX_VER=vc oldcc.sh matrix OLD_X` (its baseline builds cas with sccvc). `OLDCC_SWITCHES_<VERSION>.md` are generated (`host/recon/matrixrun.py`, increment 165): one per compiler version, every switch of its pass builds taken out alone and every module of the version (programs and library members, as the build log of `oldcc.sh matrix log` shows them) compared with the build function by function; the data of a module are a row of their own. Rerun them (`oldcc.sh matrix VERSION`) after every change of a pass or a switch and when a program or module of a version is added; `oldcc.sh matrix check` reports what is out of date.

@@ -77,11 +77,15 @@ release-test:
 	python3 release/boottest.py ../build/wega/images/disk2/disk2.chd ../build/wega/boottest2
 	python3 release/installtest.py ../build/wega/images ../build/wega/installtest
 
+# checkall: the build check (-b), the normal case; checkall-full WHY='...': with all corpora (which one when: HOWTO_reconstruct.md, "Which check")
 checkall:
-	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh
+	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" sh tools/checkall.sh -b
+
+checkall-full:
+	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" CHECK_FULL="$(WHY)" sh tools/checkall.sh
 
 checkall-nocache:
-	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" CORPUS_NOCACHE=1 sh tools/checkall.sh
+	WEGA=$(WEGAABS) CHECK_NAME="$(NAME)" CHECK_PATCH="$(PATCH)" CORPUS_NOCACHE=1 CHECK_FULL="$(WHY)" sh tools/checkall.sh
 
 # the host builds with the sanitizers of clang on their corpora (tools/sanitize.sh; PROGS=...: only these corpora)
 sanitize:
@@ -115,4 +119,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: release plz plzdriver yacc lex chkout lint1 gen release-test libmembers all checkall checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: release plz plzdriver yacc lex chkout lint1 gen release-test libmembers all checkall checkall-full checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

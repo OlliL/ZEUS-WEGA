@@ -2,6 +2,7 @@
 
 Project: rebuild the WEGA (Z8000/P8000) tool chain and system sources, output-identical to the
 originals. Branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squashed WEGA 3.1 `v3.1-wega`; the whole history up to it, with that of github.com/OlliL/P8000, is the branch `wega31`). The tree: `src/`, `host/`, `compare/`, `contrib/` (`compare/NAME/` holds what belongs to a program besides its source: corpus (`corpus.py`, `cases/`), `findings.json`, `SYSIII.md`).
+Before any work read `host/HOWTO_reconstruct.md` in full, not cut: the rules of the work stand there and nowhere else.
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
@@ -72,7 +73,8 @@ macOS: `host/tools/checkall.sh` makes and mounts a case-sensitive, noatime APFS 
 image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mounted after a failed one).
 
     make -C host/z8k-emu            # builds z8k-emu
-    make -C host checkall WEGA=<WEGA_ROOT>   # on a copy of the git files: make in src, make install into an empty root,
+    make -C host checkall WEGA=<WEGA_ROOT>   # checkall.sh -b: 1 and 2 of the full run, no corpora (which check when: host/HOWTO_reconstruct.md, "Which check")
+    make -C host checkall-full WHY='REASON' WEGA=<WEGA_ROOT>   # the full run: on a copy of the git files: make in src, make install into an empty root,
                                                   # every file there against WEGA; the corpora; check (about 20 min; in /tmp/wega_check)
     make -C host checkall WEGA=<WEGA_ROOT> NAME=x                        # the same in /tmp/wega_check.x: runs with other
                                                   # names (and with the unnamed run) at the same time; same as CHECK_NAME=x
@@ -85,7 +87,7 @@ image of its own (`macvol.sh scratch`), deleted after a run that passed (kept mo
                                                   # logs (CHECK_KEEP=1 keeps it always; -b keeps the install tree for coverage.py)
                                                   # A run that passed prunes the corpus store .corpus: what its
                                                   # corpora did not use goes (host/tools/corpus_prune.py)
-    make -C host checkall-nocache WEGA=<WEGA_ROOT>   # the same, the corpora without their store (.corpus)
+    make -C host checkall-nocache WHY='REASON' WEGA=<WEGA_ROOT>   # the same, the corpora without their store (.corpus)
                                                   # ZEUS 3.21 (increment 207): checkall also installs the ZEUS build (VARIANT=zeus) and
                                                   # compares it with ZEUS_ROOT; what is not identical yet stands in host/OPEN_ZEUS
                                                   # (kept by hand: take a file out when it is identical, checkall says so)

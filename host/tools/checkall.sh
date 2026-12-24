@@ -1,5 +1,6 @@
 #!/bin/sh
-# checkall.sh [-b]: one check for everything that is byte-identical.
+# checkall.sh -b: the build check; CHECK_FULL='REASON' checkall.sh: with all corpora (one check for everything that is byte-identical).
+# Which one when: host/HOWTO_reconstruct.md, "Which check". Without -b and without a reason nothing runs (exit status 2).
 #
 # Works on copies of the files known to git (also changed and new ones, not the built ones) below CHECK_TMP, so that it
 # proves the repository alone is enough and leaves the working tree alone:
@@ -29,6 +30,11 @@
 HERE=`cd \`dirname $0\` && pwd`
 REPO=`cd $HERE/../.. && pwd`
 . $REPO/host/tools/paths.sh
+# the full run is the exception (owner 2026-12-24): it needs its reason
+if [ "$1" != -b ] && [ -z "$CHECK_FULL" ]; then
+	echo "checkall: nothing run. checkall.sh -b, or CHECK_FULL='REASON' checkall.sh for all corpora: host/HOWTO_reconstruct.md, \"Which check\"" >&2
+	exit 2
+fi
 WEGA=${WEGA:-$WEGA_ROOT}
 WEGA=`cd $WEGA && pwd`
 # the umask of the owner's shell: z8k-emu tests/openflags.out expects a created file with mode 664
