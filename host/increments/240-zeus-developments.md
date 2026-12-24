@@ -2,7 +2,7 @@
 
 ## Status
 
-rests until 230 is done (owner 2026-12-24); begun too early on 2026-12-24 with learn and the games (see the log). Planned 2026-12-22 (increment 200, stage 4 of the owner). Cut into increments of its own when it is begun.
+active; closed together with 230 by one full run at the end of both (owner 2026-12-24); begun on 2026-12-24 with learn and the games (see the log). Planned 2026-12-22 (increment 200, stage 4 of the owner). Cut into increments of its own when it is begun.
 
 ## Goal
 

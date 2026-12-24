@@ -142,4 +142,4 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
   acctdusg: ZEUS's 1.3 has NAMESZ 9 (a login name of 8 characters). inblks: 12 compilers, 12 source forms, no other text in any acctdusg.c (Plexus, System V): only OLD_D72 in ccvm.
   Measured with it: acctdusg identical; of the 443 calls of ccvm in a whole build only acctdusg.o changes. Without it our acctdusg counts wrong (511 bytes: 517 blocks). Issue #693.
 - 2026-12-24: acctdusg identical: OLD_D72 in ccvm (owner: yes, one witness). Build check (`checkall.sh -b` part): 1197 files identical. Corpora of acctcom and acctdusg alone: green on both systems.
-  Nothing is put aside any more; open for "done": the full run at the end of the increment.
+  Nothing is put aside any more; open for "done": the one full run at the end of 230 and 240 together (owner).

@@ -52,7 +52,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | done 2026-12-24 |
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | active |
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
-| 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | rests until 230 is done (learn and the games are in) |
+| 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | active (learn and the games are in) |
 | 250 | [ZEUS 3.21: the kernel, one source for both systems](250-zeus-kernel.md) | open |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 250; entries are added all the time) |
 | 260 | [ZEUS 3.21: the manual pages](260-zeus-man.md) | open |
@@ -63,8 +63,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 220 is done. The order from here, nothing is begun without the word of the owner:
 
-1. **230**: all programs are identical (acctcom, acctdusg 2026-12-24); it is done with the full run at the end of the increment.
-2. **240 rests until then.** There: `arithmetic`, `backgammon`, `hangman` ([240](240-zeus-developments.md), "Put aside"); not begun: `vhm` (libc-v1 fits), `adventure` (no source
+1. **230**: all programs are identical (acctcom, acctdusg 2026-12-24); it is closed together with 240, by one full run at the end of both (owner 2026-12-24).
+2. **240, now**: `arithmetic`, `backgammon`, `hangman` ([240](240-zeus-developments.md), "Put aside"); not begun: `vhm` (libc-v1 fits), `adventure` (no source
    found), the rest of the programs in `host/OPEN_ZEUS` (usr/bin/prom, reserv, slink, taper, vtzset, isrio; etc/mktape, wbz, model ...).
 3. 210, step 5 (which packages ZEUS built with its new compiler and libc): the libraries are identical, the step follows from 230 and 240; close it with them.
 4. The tables of the switches (`old/OLDCC_SWITCHES*.md`) are behind the tree: `oldcc.sh matrix check` of 2026-12-24 names 493 modules (new: acct, the uucp of ZEUS, learn, games ...; gone: the troff and
