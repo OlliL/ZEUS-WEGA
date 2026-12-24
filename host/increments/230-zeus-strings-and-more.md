@@ -14,6 +14,7 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 - Every file of stage 3 exact against ZEUS 3.21; the WEGA build of the same packages as before (or the difference of WEGA kept where
   WEGA changed the program itself: `src/wega` beside `src/zeus`, 178).
 - The changelog names what each package changes in function; a bug that ZEUS fixes closes its issue.
+- A program put aside goes into the list of 220 ("Put aside"); it is solved there before the end.
 
 ## Read first
 

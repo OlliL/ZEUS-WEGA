@@ -13,6 +13,7 @@ byte-identical with ZEUS 3.21.
 
 - Every file of stage 4 exact against ZEUS 3.21; WEGA's own changes of a package kept (`src/wega` beside `src/zeus`, 178).
 - The changelog names what each package changes in content and function; the issues of the bugs it fixes are closed.
+- A program put aside goes into the list of 220 ("Put aside"); it is solved there before the end.
 
 ## Read first
 

@@ -72,7 +72,7 @@ open (after 250; planned 2026-12-24, owner). **Entries are added all the time**,
 - Every corpus has the cases its man page and source call for, or a recorded reason why not, measured on ZEUS 3.21.
 - Every entry is built with its cases, or stands under "Decided against" with the reason; no case is left out for a limit that no longer exists; checkall is green.
 
-## The marks of WEGA proved by the machine (proposed 2026-12-24)
+## The marks of WEGA proved by the machine (owner 2026-12-24: yes)
 
 Of the 1258 marked cases of WEGA (`compare/*/differs.wega.json`), 839 are proved in every run: the result must be that of the original of ZEUS 3.21. 419 carry a reason
 written by hand; nearly all of them say "as ZEUS 3.21 but for the files, the system name or the time zone of WEGA". To prove these too: a third run of the case, the ORIGINAL
