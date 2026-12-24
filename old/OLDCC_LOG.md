@@ -3771,3 +3771,12 @@ file is in the history before it.
   address first. The original: (58 - 2*first) + fp.
 - liq2 (ccv0z): the terms and factors in four orders, `p/2` without its parentheses: rr0 first. `int r; r = ...; return(r);`: the first product and the quotient in the pairs of the original (rr2, rr0),
   the second product not (rr4, the original again rr0), and a frame the original has not.
+
+## 2026-12-24: more source forms for liq2, eval, prtmov (by script, compared by the instructions of the place; none fits)
+- liq2: 394 forms (casts, factor and term orders, types of p, one or two locals), then 833 (seven declarations of p x seven of a local x 19 statements), the 833 also with water and oil as elements of
+  `prop[]`, as extern, with -O, and with ccv0, ccv0a, ccv0p, ccv1. The nearest: the value through a local (`r = ...; return(r);`, `(r = ..., r)`): the first product in rr2 and the quotient in rr0 as the
+  original, but the quotient is copied for the second product (`ld r5,r1; mult rr4,r2`), where the original multiplies in place (`mult rr0,r2`).
+- eval: 286 forms (46 expressions, five declarations of first and r, as a statement and in the `for`; ten in two statements): `ld r3,#58` never comes. Mind `r=&x`: the old cparse reads `=&`; write `r= &x`.
+- prtmov: 140 forms (48 expressions of the argument, types of k and n), 8 for each of six other declarations of the structure, 288 with a way round by a variable, a pointer, `?:`, a comma; the 288 also with
+  ccv0 without -O, ccv0a, ccv0p, ccv0z. The address is computed in r2 as in the original when the value does not go straight to the argument register (`!!moves[k].mov[n]`, `(t = moves[k].mov[n], t)`), but
+  then the value is not loaded into r5 in one instruction. So the original treats the argument as such a value: the picture of S-REG-SCRATCH 10 (`OLD_D5A`), for a global array of structures.
