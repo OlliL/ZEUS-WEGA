@@ -5,7 +5,8 @@
 #   make clean      remove the objects
 #
 # sccvl, the compiler of the libraries of 08/83 (old/OLDCC.md). ZEUS puts the interrupt and port functions of mch.s in line
-# (inline.sed on the assembler text): dvi, evi, rvi, in, inb, out, outb.
+# (inline.sed on the assembler text): dvi, evi, rvi, in, inb, out, outb,
+# otirb, sotirb.
 
 VARIANT = zeus
 SRCTOP = ../../..
@@ -16,9 +17,11 @@ SHELL = /bin/sh
 SCCVL = sccvl
 CFLAGS = -O
 
-# the order of the members is the order of the shipped LIB1. Not yet identical, their sources are here: slp sys2 sys4 sig iget lock
-# (unused words of the frames; slp: a scratch register in swtch too), srdwr (one instruction, twice); still missing: main trap prf subr rdwri machdep sys1 debug
-OBJ = fio.o malloc.o alloc.o nami.o pipe.o sysent.o sys3.o acct.o text.o ureg.o break.o mkseg.o
+# the order of the members is the order of the shipped LIB1. Not yet identical, their sources are here: trap (a scratch
+# register in the profile block, twice), subr slp sys1 sys2 sys4 sig iget lock (unused words of the frames; slp: a scratch
+# register in swtch too); srdwr (waits for the narrowed OLD_D24)
+OBJ = main.o prf.o rdwri.o fio.o malloc.o alloc.o machdep.o nami.o pipe.o sysent.o sys3.o acct.o text.o ureg.o break.o \
+	mkseg.o debug.o
 
 all: $(OBJ)
 

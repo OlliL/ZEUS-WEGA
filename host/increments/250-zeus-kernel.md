@@ -60,8 +60,12 @@ Only the headers are common (`src/common/head/sys`).
 - NSIG is in `<sys/signal.h>`, which each module that needs `<sys/user.h>` includes itself. The undefined symbols of a module name the headers with externals it includes, in their order.
 - Unused words of a frame are those of OLD_D1S (`old/OLDCC_REGSLOTS.md`): they depend on the headers without externals too (ureg: `<sys/stat.h>` gives the 6 bytes of ldsdr), not on spare locals.
 - The run queue: `run_q`, an array of `struct rq` (`<sys/sched.h>`), one entry per process group (sleep, setrq, runable, swtch of slp.c, setpgrp of sys4.c), in place of `runq` of WEGA.
-- Candidate for the owner (DIF-5): OLD_D24 leaves out the mask of the frame address in a structure copy (`local3.c`, case 'L'), found on vc; srdwr (sread, swrite) of vl has the mask. The rule
-  would hold for vc only.
+- otirb and sotirb are in line too (clkstart of machdep, the port commands of debug); sinir, sinirb and sotir are called.
+- trap: open are two spots of the same block (the profile count in clokint and evntret): the scratch register behind the comparison with `u_pr_segno` (ZEUS r3, ours r4). Tried without effect:
+  the comparison turned round, `!`/`!=`, the two assignments exchanged or with a comma; an assignment inside the condition, `continue`, casts and `^` change other code.
+- sys1: open is the frame of exit (4 bytes of OLD_D1S).
+- What ZEUS's kernel does wrong: issues #709 (backup), #710 (fppeint), #711 (proc_disp).
+- srdwr needed OLD_D24 narrowed to vc (owner 2026-12-24; `old/OLDCC_LOG.md`): the mask of the frame address in a structure copy.
 
 ## Steps
 
@@ -81,3 +85,4 @@ Only the headers are common (`src/common/head/sys`).
 - 2026-12-22: planned; rewritten to one kernel source for both systems.
 - 2026-12-24: changed to a kernel per system (owner); the common `sys` moved to 290.
 - 2026-12-24: step 1 begun: 12 of 27 modules of LIB1 byte-identical (`src/zeus/uts/sys`), 7 more differ in frames or one instruction.
+- 2026-12-24: machdep, debug, prf, main and rdwri byte-identical (18 of 27 with srdwr, which waits for the narrowed OLD_D24); trap and sys1 written: every module has its source now.
