@@ -751,7 +751,6 @@ usr/sys/icp/zpd/acu/.contents
 usr/sys/icp/zpd/apt/.contents
 usr/sys/icp/zpd/bs3/.contents
 usr/sys/icp/zpd/bsc/.contents
-usr/sys/icp/zpd/icp.o
 usr/sys/icp/zpd/ilp/.contents
 usr/sys/icp/zpd/itty/.contents
 usr/sys/icp/zpd/oly/.contents

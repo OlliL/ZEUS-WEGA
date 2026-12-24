@@ -163,6 +163,9 @@ Remedy:
      more (`<sgtty.h>`) gave all twelve frames. First make sure of the target list: one wrong entry finds nothing.
   12. One function with a word more or less although the module is right: a block with its own locals around a part of it
      (uucp ulockf.c onelock: the message and its length declared in a block around the write).
+  13. vl (sccvl): one or two functions of a module 2 to 8 bytes too large, slots of register variables (`OLD_D1S`): what the names are called
+     does not matter, how many there are does: a name more (`extern int x;`) in the function or in front of it, and the autos before the register
+     variables (icp_isdead, icpflush of the ZEUS kernel, 2026-12-25). Measure on the object: the frame of cparse alone does not show all of it.
 Examples (132, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
   adb chkget, adb doprnt, adb printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas
   asmrel, chkin keyword, chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch,
@@ -811,6 +814,8 @@ Remedy:
      exclude each other in the other order (nidcl: STATIC in front of EXTDEF); `if( A ) k = x; else k = y;` for `?:` (newsect).
   7. A block of a loop far behind it, between the arms of a later if (smdopen of the ZEUS kernel): in the source it stands
      behind a `return;` there and is reached by goto from the loop; inside the loop popt cannot make this layout.
+  8. `jp` to a common tail stands where a body should be, with other blocks moved in behind it (icpcmd of the ZEUS kernel): the source had the
+     tail written out each time (`icpnq(...); rvi(s); return(2);` three times), popt joined them; a goto in the source does not give this.
 Examples (22, generated): adb stfind, adb runpcs, adb findsym, cas defsym, cas rangechk, chmog change, cparse newsect,
   cparse nidcl, cparse putsym, dqueuer sched, gopt map, gopt aliasm, gopt prmat, gopt checkops, gopt initaffect, gopt
   vnumber, gopt buildgraph, scparse newsect, scparse nidcl, scparse putsym, sh assign, sld ins_block
