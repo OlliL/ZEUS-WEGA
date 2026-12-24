@@ -133,6 +133,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **getfile**: the answer of the local system is stored where it belongs, after a refused file and at the end of a file ([#355]).
 - **gets**: an empty line gives the default from the argument (WEGA 3.1 never wrote it).
 - **init**: a terminal type of up to eight characters fits into TERM.
+- **killall**: ends all processes but the first two (swapper and init) and those of its own group, whatever they are called. The script of WEGA 3.1 mostly ended only cron,
+  update and dqueuer, and with a signal as argument often nothing ([#326]).
 - **ld**: loading an archive member and dropping it again no longer damages the search for symbols with long names.
 - **lp_nf**, **text_nf**: spaces at the end of a line are printed, and overstrikes stay on their line.
 - **mkfs**: the count of free blocks no longer includes the block of the root directory ([#244]).
@@ -266,6 +268,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#285]: https://github.com/OlliL/ZEUS-WEGA/issues/285
 [#305]: https://github.com/OlliL/ZEUS-WEGA/issues/305
 [#324]: https://github.com/OlliL/ZEUS-WEGA/issues/324
+[#326]: https://github.com/OlliL/ZEUS-WEGA/issues/326
 [#353]: https://github.com/OlliL/ZEUS-WEGA/issues/353
 [#355]: https://github.com/OlliL/ZEUS-WEGA/issues/355
 [#398]: https://github.com/OlliL/ZEUS-WEGA/issues/398

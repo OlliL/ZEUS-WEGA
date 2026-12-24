@@ -258,6 +258,7 @@
 /icheck
 /setlp
 /kdb
+/killall
 /ttyconfig
 /chmog
 /datem

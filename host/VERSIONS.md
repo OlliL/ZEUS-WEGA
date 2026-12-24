@@ -6,8 +6,8 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 
 | System | Version | Corpora |
 |---|---|---:|
-| wega | 3.1 | 60 |
-| wega | 3.21 | 2 |
+| wega | 3.1 | 59 |
+| wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
 | zeus | 3.21 | 272 |
 
@@ -171,7 +171,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | join | `usr/bin/join` | common | `src/common/cmd/join` | zeus | 3.21 |
 | kdb | `etc/kdb` | common | `src/common/cmd/kdb` | wega | 3.1 |
 | kill | `bin/kill` | common | `src/common/cmd/kill` | zeus | 3.21 |
-| killall | `etc/killall` | common | `src/common/cmd/killall.sh` | wega | 3.1 |
+| killall | `etc/killall` | common | `src/common/cmd/killall` | wega | 3.21 |
 | labelit | `etc/labelit` | common | `src/common/cmd/labelit` | zeus | 3.21 |
 | last | `bin/last` | common | `src/common/cmd/last` | zeus | 3.1 |
 | ld | `bin/ld` | common | `src/common/cmd/ld` | zeus | 3.21 |

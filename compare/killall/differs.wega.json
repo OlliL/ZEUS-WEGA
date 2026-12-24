@@ -1,0 +1,54 @@
+{
+ "first-group": {
+  "diff": [
+   "-20 9 131 9 150 9 ",
+   "+20 9 101 9 131 9 150 9 "
+  ],
+  "why": "the program of ZEUS 3.21 in place of the script (CHANGELOG, killall)"
+ },
+ "first-group-args": {
+  "diff": [
+   "-131 9 132 9 150 9 ",
+   "+131 9 132 9 150 9 160 9 "
+  ],
+  "why": "the program of ZEUS 3.21 in place of the script (CHANGELOG, killall)"
+ },
+ "init-second": {
+  "diff": [
+   "-no-log",
+   "+logged"
+  ],
+  "why": "the program of ZEUS 3.21 in place of the script (CHANGELOG, killall)"
+ },
+ "second-group": {
+  "diff": [
+   "-20 9 22 9 25 9 ",
+   "+22 9 25 9 101 9 130 9 131 9 "
+  ],
+  "why": "the program of ZEUS 3.21 in place of the script (CHANGELOG, killall)"
+ },
+ "second-group-signal": {
+  "diff": [
+   "-20 15 22 15 ",
+   "+22 15 "
+  ],
+  "why": "the program of ZEUS 3.21 in place of the script (CHANGELOG, killall)"
+ },
+ "signal": {
+  "diff": [
+   "-no-log",
+   "+logged"
+  ],
+  "why": "the program of ZEUS 3.21 in place of the script (CHANGELOG, killall)"
+ },
+ "user": {
+  "diff": [
+   "-step 1 /etc/killall: exit=1",
+   "-/etc/killall: /etc/killall: cannot execute",
+   "+step 1 /etc/killall: exit=126",
+   "+-- stderr",
+   "+z8k-emu: /etc/killall: Permission denied"
+  ],
+  "why": "the program of ZEUS 3.21 in place of the script (CHANGELOG, killall)"
+ }
+}

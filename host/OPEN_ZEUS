@@ -83,7 +83,6 @@ etc/ff
 etc/frec
 etc/icpcntrl
 etc/icpload
-etc/killall
 etc/makenewfs
 etc/mkmt
 etc/mktape
