@@ -9,11 +9,15 @@ Measured 2026-12-24 against the linked program: code and data have the length of
 
 | | Behaviour | Mechanism, pass | Witnesses | Status |
 |---|---|---|---|---|
-| K1 | `if (tab[i].l != 0)`, l a long: `ldl rr2,_tab(r3)` into the pair of the index; ours takes rr0 | codgen; ccv0p does it so, ccv0z not | linkdata 0x460, 0x546, 0x8fc | candidate |
+| K1 | `if (tab[i].l != 0)`, l a long: `ldl rr2,_tab(r3)` into the pair of the index; ccv0z takes rr0 | codgen: `OLD_D2O` (v0p has it) added to v0z | linkdata 0x460, 0x546, 0x8fc | measured in a copy 2026-12-24: all three gone, nothing else in the linked program moves; nplz, ztoc.1, dsasov, scgov (all other users of ccv0z) unchanged. Not built: owner |
 | K2 | `hints[i][2]` of `int hints[20][5]`: `ld r2,_hints+4(r3)`, no `add r3,#_hints`; every version has the add; `*(*(hints+i)+2)` gives the bytes in ccv0z | cparse or optim: the constant index | score 0x166, checkhints (4) | candidate |
 | K3 | `(1-p)*water+(p/2)*(water+oil)`: the first product in rr2, ours in rr0 | codgen, getreg; three other orders of the terms do not give it | liq2 0x3414 | candidate |
 
 arithmetic (08/81, the same libc) has open places of the same time: compare/arithmetic/SWITCH_CANDIDATES.md.
+
+Measured 2026-12-24 (copies of the pass, no source changed): every switch of the codgen of v0 taken out of v0z alone, every one of v0p added alone (v0z without D2QF, D2V, D3J, D3K, D3K2, D3KR
+does not build). K1: only D2O gives all three places. K2: none. K3: none gives it; without D2P the pair of the quotient is used again (`mult rr4,r2`), but rdesc and linkdata lose places.
+The switches of arithmetic (v0p without D16A, D3AW, D3KC) leave more functions of adventure open than v0z.
 
 ## The library and advheader
 
