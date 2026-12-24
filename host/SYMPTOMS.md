@@ -336,7 +336,8 @@ Remedy, in this order:
      same member, the same offset, is forgotten; acctprc2 output).
   10. An argument loaded from an element of a local array (`f(a[i])`, also `_filbuf` of `getc(a[i])`): the original
      computes the address in r2 and loads into r7 (`add r2,r15; ld r7,@r2`), v0 the address in r7 (`ld r7,@r7`): no source
-     form; `OLD_D5A` (v0, v0a, v0p; paste main, cparse dclargs).
+     form; `OLD_D5A` (v0, v0a, v0p; paste main, cparse dclargs);
+     the same for `f(tab[k].m[n])` of a global array of structures: about 480 forms, none (backgammon prtmov, 2026-12-24).
   11. rr4 against rr6 for a word that splits a pair (v0): a word request with r0 .. r3 busy and rr4, rr6 free takes r4 or
      r5 here, r6 or r7 in the original (libscreen-v1 wsavescrn `ld r6,%0012(r6)`). About 144 source forms, loops,
      parameter orders and file orders without change; v0 `OLD_D2WS` (getreg, d2vfirst; not in the dispatch of a switch, gswitch: that one keeps rr4).

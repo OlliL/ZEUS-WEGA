@@ -3780,3 +3780,10 @@ file is in the history before it.
 - prtmov: 140 forms (48 expressions of the argument, types of k and n), 8 for each of six other declarations of the structure, 288 with a way round by a variable, a pointer, `?:`, a comma; the 288 also with
   ccv0 without -O, ccv0a, ccv0p, ccv0z. The address is computed in r2 as in the original when the value does not go straight to the argument register (`!!moves[k].mov[n]`, `(t = moves[k].mov[n], t)`), but
   then the value is not loaded into r5 in one instruction. So the original treats the argument as such a value: the picture of S-REG-SCRATCH 10 (`OLD_D5A`), for a global array of structures.
+
+## 2026-12-24: OLD_D5A for `moves[k].mov[n]` of a global array of structures too (backgammon prtmov; owner: yes, the exception to one witness)
+- Three conditions measured in copies: A an index that is a sum (`a[i][j]` too), B every element of a global array, C a sum with a member offset in it. Each gives prtmov; of the 453 calls of ccv0, ccv0a,
+  ccv0p, ccv0z of a whole build only backgammon.o changes with any of them. C, the narrowest, is taken.
+- A second witness was looked for in the nonsegmented programs of ZEUS (`add rX,rY; ld r4..r7,TABLE(rX)` behind an sla or mult and in front of a call): join (ccv0, the same with and without the rule), adb
+  (ccvm), tbl and codgen (other code at the places looked at), scodgen (not looked at). The address in the argument register itself: none.
+- Left in backgammon: eval.

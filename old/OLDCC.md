@@ -642,7 +642,9 @@ All in codgen, fixfld, mapregs, rallo.
 - v0, v0a, v0p `OLD_D5A`: the address of such an element whose value goes to a given register (also a register preference passed down
   through an operator: troff setov `makem(-((w[k]+w[k+1])/2))`, the addresses in r2 and r3, the sum in r7; 2026-12-12) gets no register preference: it is computed in
   a scratch register and the load goes to the wanted one (dclargs; v0: paste main, `_filbuf(inptr[i])` of getc: `add r2,r15; ld r7,@r2`,
-  without the switch `ld r7,@r7`). No source form gives it (the same in every small test of v0).
+  without the switch `ld r7,@r7`). No source form gives it (the same in every small test of v0). The same for an element of an
+  array in a structure of a global array (backgammon prtmov, `printf(.., moves[k].mov[n])`: `add r2,r3; ld r5,_moves(r2)`, without it
+  `ld r5,_moves(r5)`): one witness, the owner's exception (2026-12-24); not claimed for `a[i][j]`, where no program shows either form.
 - v0, v0a, v0p `OLD_D5G`: an element of a global array of arrays is `(column + row) + address`, the address added last
   (newsect, popt memreg); behind a pointer (`p->a[i][j]`) `pointer + (row + column)`, the sum first, a constant column too
   (banner banfil, banset, banprt: `ld r3,i; mult rr2,#85; add r3,j; ld r2,p; add r2,r3`). Segmented (vc): the address

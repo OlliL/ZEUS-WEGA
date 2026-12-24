@@ -259,7 +259,7 @@
 #ifndef OLD_V0P
 #define OLD_D2QI	/* OLD_D2Q also when the odd partner is idle (given back; chkout getat) */
 #endif
-#define OLD_D5A		/* the address of a local array element whose value goes to a given register: no preference (rallo) */
+#define OLD_D5A		/* the address of a local array element, or of a[i].m[j] of a global a, whose value goes to a given register: no preference (rallo) */
 #define OLD_D5G		/* an element of a global array of arrays: (column + row) + address, the address last; behind a pointer: pointer + (row + column) (fixfld) */
 #endif
 

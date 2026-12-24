@@ -38,9 +38,9 @@
    "file": "backgammon.c",
    "orig": "0x0560",
    "size_orig": 128,
-   "status": "open",
+   "status": "exact",
    "kind": "candidate",
-   "note": "The address of the argument `moves[k].mov[n]` is computed in r2 in the original, in r5 (the register of the argument) with ccv0.",
+   "note": "",
    "symptoms": []
   },
   "update": {
