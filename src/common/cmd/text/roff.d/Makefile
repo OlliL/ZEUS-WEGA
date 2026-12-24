@@ -34,8 +34,13 @@ SUBDIRS = terms.d termv7.d fonts.d
 NOBJS = n1.o n2.o n3.o n4.o n5.o n6.o n7.o n8.o n9.o n10.o ni.o nii.o ntab.o hytab.o suftab.o
 HDRS = tdef.hd strs.hd tw.hd uns.hd
 
-all: nroff suftab
+all: all-$(VARIANT) suftab
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done
+
+# nroff here is WEGA's; ZEUS's: ../../../../zeus/cmd/roff
+all-wega: nroff
+
+all-zeus:
 
 suftab: suftabmake.c suftab.c
 	$(CCS) $(SHIP) -o suftabmake $(INC) suftabmake.c
@@ -70,7 +75,7 @@ bldtab: bldtab.c tdef.hd
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
-	cp nroff $(PREFIX)/usr/bin/nroff ; $(STRIP) $(PREFIX)/usr/bin/nroff ; chmod 751 $(PREFIX)/usr/bin/nroff
+	if [ $(VARIANT) = wega ]; then cp nroff $(PREFIX)/usr/bin/nroff ; $(STRIP) $(PREFIX)/usr/bin/nroff ; chmod 751 $(PREFIX)/usr/bin/nroff ; fi
 	cp suftab $(PREFIX)/usr/lib/suftab ; chmod 644 $(PREFIX)/usr/lib/suftab
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) install PREFIX=$(PREFIX) ; cd .. ; done
 
@@ -78,7 +83,7 @@ clean:
 	rm -f suftabmake suftab a.out nroff bldtab nrtab.dt rqtab.dt $(NOBJS) crt0-nroff.o crt0-nroff.s
 	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) clean ; cd .. ; done
 
-.PHONY: all install clean
+.PHONY: all all-wega all-zeus install clean
 
 # the library of /lib is not made here (make shipped)
 /lib/libc.a:

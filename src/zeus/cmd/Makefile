@@ -1,5 +1,5 @@
 # zeus/cmd: the commands only of ZEUS 3.21, and those WEGA developed itself (its own stand in ../../wega/cmd): dump, dumpdir, restor, tar; and those WEGA
-# does not have: crash (a directory), ff, frec, volcopy; the others are in
+# does not have: crash and roff (nroff, troff; directories), ff, frec, volcopy; the others are in
 # ../../common/cmd. A command with a single source file is a file here, as there; its compiler and libc are those of ../../common/cmd/Make.vars.
 #
 #   make                       build everything
@@ -25,7 +25,7 @@ AS = as
 CRT = ../../common/lib/libc/nonseg/crt
 
 PROGS = dump ff frec restor tar volcopy
-SUBDIRS = crash
+SUBDIRS = crash roff
 
 all: $(PROGS)
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done

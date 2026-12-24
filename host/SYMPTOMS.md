@@ -430,7 +430,7 @@ Examples (55, generated): LOAD puthex, SEND substr, SEND getn, acctcom __advance
 
 ### S-EXPR-FOLD  a constant folded by us and computed by the original (or the other way round)
 Keywords: fold, folded, OFFSET, offsetof, ldk r5,#0, sub r2,r2, constant, sizeof, x - x, zero, + 0, add r2,#0, negate, subl, cast, pointer cast, (char *), ldk,
-  constant switch, optim, D23, D65, D82, ?:, then arm, ldk r2,#0, && value, long mask, high word, & 7, ~0xfff8
+  constant switch, optim, D23, D65, D82, ?:, then arm, ldk r2,#0, && value, long mask, high word, & 7, ~0xfff8, unsigned constant, index of a table, HASH, & 0177777
 Seen: the original computes at run time what ours has as a constant (`subl rr4,rr4; subl rr4,#20`), or keeps `add r2,#0`.
 Cause: cparse folds a cast of an integer constant to a pointer only in optim (`OLDCC.md`, v1, folding); codgen optim
   drops x - x and a zero addend (or not: OLD_D23, OLD_D65).
@@ -462,8 +462,11 @@ Remedy:
      `return (c);` of a condition `ldk r2,#0`.
   8. A test and its call that nothing reaches behind an unconditional `jr` (without popt): the front part of an `&&` is constant,
      `if (sizeof(char *) != sizeof(int) && n < 5) f();`: the nonsegmented object keeps the code, the segmented one runs it (the loose doprnt.o).
-Examples (11, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, dqueuer backmgr, dqueuer summary,
-  dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, ps prcom
+  9. The addresses of a few words of a table differ, all by the same amount, and the code is equal: an index folded in signed instead of
+     unsigned arithmetic (nroff and troff of ZEUS 3.21, `vlist[abs(HASH(..))]`: -37 for 65499 % 300 = 99). `& 0177777` around the
+     unsigned difference folds it right and gives no code where it is computed at run time; the casts to unsigned do not (2026-12-24).
+Examples (13, generated): bcheck tstbit, cas igetaddr, cas putrow, cas ohdrinit, dqueuer backmgr, dqueuer summary,
+  dqueuer setstat, eqn bshiftb, ex dosub, gopt vnumber, nroffzeus findr, ps prcom, troffzeus findr
 
 ### S-EXPR-BYTE  byte against word, signed against unsigned
 Keywords: byte, word, char, unsigned, signed, extsb, sign extension, logical shift, sra, srl, compare without sign, rl2,
@@ -892,7 +895,7 @@ Examples (13, generated): SEND getch, acctcom (library), chkin main, chkwhat mai
 ### S-DATA-BSS  the globals lie at other addresses
 Keywords: bss, globals, common, .comm, order of the globals, first mention, link order, declaration order, static,
   address distance, array size, initialised, = 0 is data, forward extern, last segment, 8 characters, symbol order,
-  PLZ order, hash order, slot, -H, PLZ variable, old cas, v0, v0p, increasing runs, hole, callout, coremap, header common
+  PLZ order, hash order, slot, -H, PLZ variable, old cas, v0, v0p, increasing runs, hole, callout, coremap, header common, setret, ret_buf, sjbuf
 Seen: the variables of the bss in another order; an array size off.
 Cause: commons are allocated in the order of first mention in link order (`KNOWLEDGE.md`, sld layout).
 First look whether the original has its symbols (`file`, or `nm`: a program of ZEUS that was not stripped): names, order and the module names
@@ -947,6 +950,8 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   `utsname.h`), unused by the program; its size tells the constant of the header of that day (crash: 600 bytes = NCALL 20, 2 maps of 50;
   the header of 3.21 has 100). The order of the commons is that of their first mention in the objects, for those of one module the order
   of the definitions: with this order the names need not be known (crash, 2026-12-24).
+  The commons lie 14 bytes too low: a buffer of setret as `int x[3]` (the jmp_buf of System III) against `ret_buf` (10 words; nroff
+  n1.c of ZEUS 3.21, 2026-12-24).
 Examples (23, generated): adb printtrace, atrun main, chkin header, clist main, crash prcallout, crash init, dcheck
   main, file type, gopt readmems, lp main, lp_ban main, lp_nf main, more initterm, newgrp done, pcat getdict, ranlib
   main, script main, split main, sum main, talk main, text main, text_nf main, unpack getdict
@@ -1026,7 +1031,7 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (119, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (125, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, crash prbufhdr, crash prcallout, crash prinode, crash hextol,
   crash search, crash pseek, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags yylex, cu main, datem main,
@@ -1034,10 +1039,11 @@ Examples (119, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap
   monikers, ff format, ff error, file plzcom, file english, frec main, frec datablk, frec saveblks, frec make, frec
   pave, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt
   setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, libcurses wdelch, libdm _intty, libdm
-  symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz
-  doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main,
-  restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode,
-  sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape,
-  troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage
-  args, volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois modify, whois field, whois any,
-  whois update, whois unlock, xq parseopt
+  symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, nroffzeus nextfile, nroffzeus
+  casenx, nroffzeus caseso, passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps
+  kvseek, quot main, quot getnmount, restorzeus main, restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen
+  regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main,
+  tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook,
+  troffzeus nextfile, troffzeus casenx, troffzeus caseso, uimage readhdr, uimage setsects, uimage process, uimage args,
+  volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois modify, whois field, whois any, whois
+  update, whois unlock, xq parseopt

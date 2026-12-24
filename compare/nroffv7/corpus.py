@@ -12,7 +12,7 @@ NAME = 'nroffv7'
 ORIG = 'usr/bin/nroffv7'
 PROG = 'nroffv7'
 CANDIDATES = {'wega': 'src/common/cmd/text/roffv7.d/nroffv7'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 INPUT_FILES = ['usr/lib/tmac/tmac.an']	# -man works on the original's macros
 TIMEOUT = 60
 

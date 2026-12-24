@@ -226,6 +226,9 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   size (`s`), owner (`u`) and further names (`l`).
 - **frec** (new): takes single files, by their i-numbers, from a tape written by `volcopy`, without copying the whole file system back. `-f` reads the list of the files from a file, `-p` names the
   directory they go to, `-l` takes the listing of `ff` that `volcopy -i` has noted in the label of the tape.
+- **nroff**: the nroff of ZEUS 3.21. The register `.F` (`\n(.F`) gives the name of the input file; the codes SO and SI (016, 017) in the text go to the output; a type behind a tab stop (`.ta 1iR +1i`) no longer
+  counts in the next relative stop. The nroff of WEGA, and nroffv7 and troffv7, stay in WEGA.
+- **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA is the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`). The troff of WEGA stays in WEGA.
 - **restor**: the restor of ZEUS 3.21. New keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
@@ -246,6 +249,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
 - **frec**: a file with a hole comes back too long ([#663]), a device file with a wrong device number ([#664]); a missing directory whose name begins with a dot is not made ([#665]); a file that
   exists already keeps its end when it was longer ([#666]).
+- **nroff**, **troff**: `.nx` without a file name prints the current directory instead of the next file ([#678]); `.nx` after five nested `.so` ends with a memory fault, and file names of more than 63 letters
+  can do so too ([#679]).
 - **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
   holds files with holes ([#653]).
 - **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).
@@ -347,3 +352,5 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#675]: https://github.com/OlliL/ZEUS-WEGA/issues/675
 [#676]: https://github.com/OlliL/ZEUS-WEGA/issues/676
 [#677]: https://github.com/OlliL/ZEUS-WEGA/issues/677
+[#678]: https://github.com/OlliL/ZEUS-WEGA/issues/678
+[#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679

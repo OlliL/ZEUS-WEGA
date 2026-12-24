@@ -10,3 +10,9 @@
 /frec
 /crash/crash
 /crash/scrt0.s
+/roff/nroff
+/roff/troff
+/roff/bldtab
+/roff/*.dt
+/roff/nobj/
+/roff/tobj/
