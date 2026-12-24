@@ -34,7 +34,8 @@ LIBC_V25 = ../../../../../old/lib/libc-v25.a
 # make shipped: CRT0MODE=1, CRTLIB=crt0.o, the start-up file of the system (/lib/crt0.o); empty: in the library
 CRT0MODE =
 CRTLIB =
-ADV = done.o init.o io.o main.o save.o subr.o vocab.o wizard.o savegame.o
+# advbss.o: the order of the commons, first
+ADV = advbss.o done.o init.o io.o main.o save.o subr.o vocab.o wizard.o savegame.o
 
 all: adventure advsaver advent advheader
 
@@ -74,6 +75,9 @@ $(ADV): hdr.h
 
 .c.o:
 	$(CCV0Z) $(PLZ) $(OPT) $(SHIP) $(OLDV7) -c $(INC) $*.c
+
+advbss.o: advbss.c
+	$(CCV0Z) $(OPT) $(SHIP) $(OLDV7) -c $(INC) advbss.c
 
 codesz: ../codesz.c
 	$(CC) -O -o $@ $(INC) ../codesz.c

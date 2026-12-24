@@ -12,7 +12,6 @@ Measured 2026-12-24 against the linked program: code and data have the length of
 | K1 | `if (tab[i].l != 0)`, l a long: `ldl rr2,_tab(r3)` into the pair of the index; ours takes rr0 | codgen; ccv0p does it so, ccv0z not | linkdata 0x460, 0x546, 0x8fc | candidate |
 | K2 | `hints[i][2]` of `int hints[20][5]`: `ld r2,_hints+4(r3)`, no `add r3,#_hints`; every version has the add; `*(*(hints+i)+2)` gives the bytes in ccv0z | cparse or optim: the constant index | score 0x166, checkhints (4) | candidate |
 | K3 | `(1-p)*water+(p/2)*(water+oil)`: the first product in rr2, ours in rr0 | codgen, getreg; three other orders of the terms do not give it | liq2 0x3414 | candidate |
-| K4 | the order of the bss: holdng, saved, knfloc, gaveup (and axe) do not lie where `-H` puts them | the old cas with `-H` is in use. Measured with the model (asorder.py): with the slots 65, 370, 676, 1956 taken before the first name of done.c all commons stand as in the original. Guess: four more permanent names in the PLZ assembler of 1981, as the unknown name in slot 1861 (OLDCC.md, D17); which names is not known, the /bin/as of WEGA and of ZEUS 3.21 have the same table without them | bss | candidate |
 
 arithmetic (08/81, the same libc) has open places of the same time: compare/arithmetic/SWITCH_CANDIDATES.md.
 
@@ -22,3 +21,8 @@ libc-v25 has all members since 2026-12-24 (owner: yes); new is `endopen` 0_7, th
 
 advheader is the first 40 bytes of another build of lib/adventure: its data are 2 bytes longer (0x6350, lib/adventure 0x634e). The other bytes (entry, word 20) are those of lib/adventure;
 the linker of today writes others.
+
+## The order of the bss (solved)
+
+`advbss.c`, linked first, sets it (owner 2026-12-24; as `exbss.c` of ex): every address of the bss is that of the original. With `-H` alone 133 of 137 commons stand right; holdng, saved, knfloc and
+gaveup do not: as if the slots 65, 370, 676, 1956 of the table of the assembler were taken before the first name (model, asorder.py). The names are not guessed.

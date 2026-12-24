@@ -817,7 +817,7 @@ The programs of v0 and v0p (measured 2026-11-29, OLDCC_LOG.md):
 | not decidable | cat, echo, echo2, env, gets, kill, link, mkdir, nohup, printenv, sleep, unlink | fewer than two commons of their own |
 | PLZ for the most part, the rest not explained | ex (v0a: without exbss.c 12 of 282 commons off, table without the EPU names), ex2.13recover (v0p: without exrecbss.c `_nb` off, table without the name in slot 1861) | increment 172 |
 
-ex and ex2.13recover keep the data modules exbss.c and exrecbss.c, which set the order (owner 2026-12-19); no version of ex has such a module.
+adventure (ccv0z) keeps `advbss.c` (owner 2026-12-24): 4 of 137 commons off with `-H` alone. ex and ex2.13recover keep the data modules exbss.c and exrecbss.c, which set the order (owner 2026-12-19); no version of ex has such a module.
 
 A `call` also comes from a callee in another module, because `calr` cannot leave a module. So sputc and aobeg of cparse are a module of
 their own (sym2.c, the name is a guess), and hash, upoff, oalloc belong to sym1.c.
