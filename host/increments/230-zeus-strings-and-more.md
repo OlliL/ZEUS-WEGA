@@ -109,4 +109,7 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
   (moved; nice, tee, time, regcmp, chroot, devnm, hyphen, logname, diffh as before).
 - last, leave: 4.1cBSD (usr/src/ucb) with the SCCS lines of Zilog, ccvq, the libc of the system. leave: the source as it is. last: Zilog's option -f FILE
   (in no manual), the sentence "FILE begins", <sys/stat.h>; one unused long in the frame. Issues #634 (last -f FILE NAME), #635, #636 (leave).
-- next: tar, killall.
+- Place of the sources (owner 2026-12-24): what is in `src/wega` now stays there; when ZEUS has the same command, ZEUS's always goes to `src/zeus` beside it. Whether anything
+  moves to `src/common` is decided only at the very end of the whole project.
+- next, when checkall is green (order 2026-12-24): tar, killall, dump, restor, dumpdir, volcopy, ff, frec, crash, then nroff and troff. What does not become identical is put aside with its
+  measurements (no new compiler; a new switch only in vz); acctcom stays put aside.
