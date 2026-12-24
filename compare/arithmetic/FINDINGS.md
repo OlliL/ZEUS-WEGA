@@ -10,8 +10,8 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 
 | Function | Address | Lines | Note |
 |---|---|---|---|
-| main | 0x0000 |  | arithmetic.c of V7. `left[range] = left[i]` goes over r1 in the original, over r0 with ccv0p; `++k%20`: `inc k` in memory (as ccv0), not ld, inc, ld: a compiler between ccv0 and ccv0p. No source form tried gave it. |
-| skrand | 0x03a2 |  | A load of the parameter less in the original (r7 still holds it). |
+| main | 0x0000 |  | arithmetic.c of V7. `left[range] = left[i]` goes over r1 in the original, over r0 with ccv0p (K3); `++k%20`: `inc k` in memory, as ccv0p without D16A (K1). One double constant 0.0 more in the data of the original (K4). SWITCH_CANDIDATES.md. |
+| skrand | 0x03a2 |  | A load of the parameter less in the original (r7 still holds it), as ccv0p without D3AW and D3KC (K2). |
 
 ## Exact, with a note
 
