@@ -3,6 +3,22 @@
   "diff": "the result of the original of ZEUS 3.21",
   "why": "as ZEUS 3.21"
  },
+ "compare/cparse/cases/constaddr.c.O0": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "compare/cparse/cases/constaddr.c.O1": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "compare/cparse/cases/constaddr.c.O3": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
+ "compare/cparse/cases/constaddr.c.O5": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
  "compare/cparse/cases/g_decl.c.O0": {
   "diff": "the result of the original of ZEUS 3.21",
   "why": "as ZEUS 3.21"

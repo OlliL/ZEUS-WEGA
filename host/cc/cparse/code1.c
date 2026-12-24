@@ -14,7 +14,7 @@ FILE *Ffile;	/* the file of -F */
 long ftnpos;	/* position of the function head in the .I file (rewritten by ftnend) */
 FILE *outfile, *sfile, *strfile;	/* the .I and the .S file, the file of the strings */
 FILE *dfile;	/* the .D file */
-char ifname[50], dfname[50], sfname[50], tfname[50];	/* the names of the output files */
+char ifname[NAMSZ], dfname[NAMSZ], sfname[NAMSZ], tfname[NAMSZ];	/* the names of the output files */
 char *ipath, *dpath, *spath, *tpath;
 #define BUFSZ 512	/* BUFSIZ of the stdio.h of the WEGA (setbuf) */
 char ibuf[BUFSZ], dbuf[BUFSZ], sbuf[BUFSZ], tbuf[BUFSZ];
@@ -76,6 +76,7 @@ void openfiles(int argc, char *argv[])
 	for( i=1; i<argc; ++i ){
 		if( *(cp = argv[i]) == '-' && *++cp == 'E' ){
 			++i;
+			if( strlen( argv[i] ) > NAMSZ-3 ) cerror( tmperr );
 			ipath = (char *) strcpy( ifname, argv[i] );
 			ipath = (char *) strcat( ipath, ".I" );
 			if( (fd = creat( ipath, 0660 )) < 0 ) cerror( tmperr );

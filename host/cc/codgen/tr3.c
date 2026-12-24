@@ -31,7 +31,7 @@ foldadd(NODE *p)
 {
 	register NODE *l, *r, *q;
 	register int lo;
-	int x;
+	short x;	/* the int of the Z8000: ((struct s *)0x8000)->b is -32766 */
 
 	l = p->in.left;
 	r = p->in.right;

@@ -344,7 +344,7 @@ void cprint(NODE *p)
 		switch( o ){
 
 		case ICON:
-			fprintf( dfile, "%d", p->tn.lval );
+			fprintf( dfile, "%d", (short) p->tn.lval );	/* an int of the Z8000: 16 bits */
 			break;
 
 		case NAME:

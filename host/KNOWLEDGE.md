@@ -2532,7 +2532,8 @@ What differs from the original source besides the K&R to ANSI conversion (each i
 - The symbol file (`x.S`) is decoded field by field, big endian (`rd16`, `rd32`, `symdecode`; the host `struct sym` has another size); the nodes are separate fields, `bn.label` is `long`.
 - `setbuf(dfile, malloc(0x200))`: glibc writes `BUFSIZ` bytes into it; `setvbuf(..., 0x200)`. A bump allocator on one arena replaces the break (`allocinit`, `alloc`, `inarena`: words of `sname` that hold numbers are not read as symbols).
 - `opclass[]`, `dope[]`, `opptr[]` have 129 entries (`setrew` runs to `op 128`); `rweight[16]` (the original has 8 entries and reads past them for the registers 8..15; defined values here, the value is used only for the classes 2 and 3).
-- Reads through a null `sname` (the original reads address 0, a zero word): `fixname` returns for a `NAME` without symbol (a label); `zzzcode` tests `op == NAME` before `sname->sclass`; `mkoreg` (SEG) and `oreg2` test the symbol of an `ICON` before `nameoff` and `sclass`; `mapnm(NULL)`.
+- Reads through a null `sname` (the original reads address 0, a zero word): `fixname` returns for a `NAME` without symbol (a label); `zzzcode` tests `op == NAME` before `sname->sclass`; `mkoreg` (SEG) and `oreg2` test the symbol of an `ICON` before `nameoff` and `sclass`; `mapnm(NULL)`; `oregfix` returns for a `NAME` at a constant address (`((int *)0x8000)[1] ^= 1`, issue #149).
+- `foldadd` adds in 16 bits (`short x`, the int of the original): `((struct s *)0x8000)->b` is `-32766`. The name of `-E` may have 1021 characters (47 in the original).
 - `prolog()` is called with three arguments by the original (`w`, `tot` are stack leftovers); the STREF/UAND rewrite in `mapregs` (`lcl3.c`) copies `left` and `right` as well (the original's `lval`/`rval` overlay them).
 - `oregput` (SEG): the bar test is `(lval & 0xFFFF) <= 0xFF` for `symtab0`, `((lval + maxoff) & 0xFFFF) <= 0xFF` for `fpsym1` (`maxoff`, not `frame0`; found with a memory dump of the emulator).
 - `clocal` returns `p` where the original has `return;` without value; `cerror` and `dexit` are `noreturn`; the format strings of `printf(cnames[i])` and the like go through `fputs`; the old `printf` ignores the precision of an integer (`%0.2x`), so the messages use `%x`.
@@ -2545,6 +2546,7 @@ Since increment 210 (2026-12-22) it follows ZEUS 3.21's cparse, a segmented prog
 one place as in the original: `rval` is the high word of the pointer there, 0 when there is no symbol; the host aligns `rval` to 8 so
 that it lies on `rsym` and `right`. Corpora against ZEUS: 1136 of 1136 for both; of these 20 where the original dies and the host gives
 a message (issue #154, and no `-E`). The tag number of a structure that is never defined is undefined in the original and not compared.
+- `cprint` writes an address constant in 16 bits (`.addr -32768+6`); `prtree` writes 2 for a `NAME` without symbol (`*(int *)0x4002`, issue #705: the messages of ZEUS 3.21 follow); the name of `-E` may have 1021 characters (47 in the original).
 
 
 - The release without the originals (2026-12-22, `host/release/release.sh`): every tool is a C99 tool of `host/` but the old

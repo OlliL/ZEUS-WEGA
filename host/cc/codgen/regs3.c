@@ -643,6 +643,8 @@ fixname(NODE *p)
 void
 oregfix(NODE *p)
 {
+	if (p->in.sname == 0)	/* a NAME at a constant address (((int *)0x8000)[1] ^= 1): the original reads memory at address 0 here and leaves it (issue #149) */
+		return;
 	if ((SFISGLOBAL(p->in.sname->sflags)) == 1)
 		return;
 	if (p->in.op == NAME && p->in.sname->sclass == STATIC)

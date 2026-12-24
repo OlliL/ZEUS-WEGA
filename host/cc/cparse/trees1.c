@@ -1343,7 +1343,8 @@ void prtree(NODE *p)
 		}
 	if( ty != BITYPE ) {
 		if( p->in.op == ICON ) fprintf( outfile, "0\t" );
-		else if( p->in.op == NAME ) fprintf( outfile, "%d\t", STP(p->sn.rsym)->symno );
+		else if( p->in.op == NAME ) fprintf( outfile, "%d\t",	/* no symbol (*(int *)0x4002): the original reads the word 2 near address 0, codgen reports the tag (issue #705) */
+			p->sn.rsym ? STP(p->sn.rsym)->symno : 2 );
 		else fprintf( outfile, "%d\t", p->tn.rval );
 		}
 	if( p->in.op == TEMP ) fprintf( outfile, "%d\t", p->fn.csiz );

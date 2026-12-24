@@ -57,7 +57,7 @@ p2init(int argc, char **argv)
 {
 	register int i;
 	register char *cp;
-	char buf[50];
+	char buf[1024];	/* 50 in the original */
 	char *x;
 	extern char *strcpy(), *strcat();
 
@@ -83,7 +83,9 @@ p2init(int argc, char **argv)
 					break;
 				case 'E':
 					setbuf(stdin, ibuf);
-					x = strcpy(buf, argv[++i]);
+					if (strlen(argv[++i]) > sizeof buf - 3)
+						cerror("file name too long");
+					x = strcpy(buf, argv[i]);
 					x = strcat(x, ".S");
 					stfile = fopen(x, "r");
 					if (!stfile)

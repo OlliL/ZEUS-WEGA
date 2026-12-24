@@ -1,4 +1,8 @@
 {
+ "compare/cparse/cases/constaddr.c": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ },
  "compare/cparse/cases/g_decl.c": {
   "diff": "the result of the original of ZEUS 3.21",
   "why": "as ZEUS 3.21"
