@@ -77,15 +77,12 @@ etc/.contents
 etc/UGETTY
 etc/icpcntrl
 etc/icpload
-etc/mktape
 etc/mnttab
-etc/model
 etc/motd
 etc/sysgen
 etc/termcap
 etc/ttytype
 etc/utmp
-etc/wbz
 fpp.u.code
 lib/.contents
 lost+found/.contents

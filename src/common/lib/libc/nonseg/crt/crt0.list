@@ -307,3 +307,6 @@ hangman	COPR. 1981 ZILOG INC.			usr/games/hangman
 fortune	-			usr/games/fortune	zilog
 quiz	-			usr/games/quiz	zilog
 reserv	COPR. 1981 ZILOG INC.	3.21	05/27/84 00:05:05	usr/bin/reserv
+mktape	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:07	etc/mktape
+model	COPR. 1981 ZILOG INC.	3.21	08/21/84 00:05:07	etc/model
+wbz	COPR. 1981 ZILOG INC.	3.21	08/21/84 00:05:07	etc/wbz

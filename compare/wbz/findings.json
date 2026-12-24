@@ -1,0 +1,238 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvq -O",
+ "binary": "/etc/wbz (ZEUS 3.21) (ZEUS 3.21)",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "wbz.c",
+   "orig": "0x0042",
+   "size_orig": 590,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000"
+   ],
+   "note": "strcmp of two numbers (curdrive, newdrive): issue #698.",
+   "symptoms": []
+  },
+  "more": {
+   "file": "wbz.c",
+   "orig": "0x0290",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "gettype": {
+   "file": "wbz.c",
+   "orig": "0x02dc",
+   "size_orig": 244,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x040a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getdrive": {
+   "file": "wbz.c",
+   "orig": "0x03d0",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x040a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "config": {
+   "file": "wbz.c",
+   "orig": "0x040a",
+   "size_orig": 376,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getmajor": {
+   "file": "wbz.c",
+   "orig": "0x0582",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x040a"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "getminor": {
+   "file": "wbz.c",
+   "orig": "0x05b0",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x040a"
+   ],
+   "note": "The first two calls give no argument, only the one for the pipes does ('pipe'); the parameter is not used.",
+   "symptoms": []
+  },
+  "getvd": {
+   "file": "wbz.c",
+   "orig": "0x05ec",
+   "size_orig": 334,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "voffset": {
+   "file": "wbz.c",
+   "orig": "0x073a",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x05ec"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "showhead": {
+   "file": "wbz.c",
+   "orig": "0x0778",
+   "size_orig": 170,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "showvd": {
+   "file": "wbz.c",
+   "orig": "0x0822",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042",
+    "0x05ec"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "opendrive": {
+   "file": "wbz.c",
+   "orig": "0x08be",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "rdblock": {
+   "file": "wbz.c",
+   "orig": "0x0906",
+   "size_orig": 60,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "wrblock": {
+   "file": "wbz.c",
+   "orig": "0x0942",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "clearvd": {
+   "file": "wbz.c",
+   "orig": "0x0990",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x0000",
+    "0x0042"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "lnum": {
+   "file": "wbz.c",
+   "orig": "0x09e8",
+   "size_orig": 162,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x040a",
+    "0x05ec"
+   ],
+   "note": "",
+   "symptoms": []
+  },
+  "num": {
+   "file": "wbz.c",
+   "orig": "0x0a8a",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [
+    "0x03d0",
+    "0x05b0",
+    "0x05ec"
+   ],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

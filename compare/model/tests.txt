@@ -1,0 +1,89 @@
+# The cases of the corpus of model (compare/model/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/model.c, man = model.M of ZEUS.
+
+== 11
+# src: type 14
+-- case
+machine: board 0x80 0 14
+step: model
+
+== 11-15
+# src: type 15
+-- case
+machine: board 0x80 0 15
+step: model
+
+== 11P
+# src: type 26
+-- case
+machine: board 0x80 0 26
+step: model
+
+== 21P
+# src: type 41
+-- case
+machine: board 0x80 0 41
+step: model
+
+== 22
+# src: type 41 and the fast CPU
+-- case
+machine: board 0x80 0x80 41
+step: model
+
+== md-other
+# src: another md drive
+-- case
+machine: board 0x80 0 7
+step: model
+
+== 21
+# src: a zd drive; it is not asked
+-- case
+machine: board 0xc0 0 0
+step: model
+
+== 31
+# src: type 64
+-- case
+machine: board 0x40 0 64
+step: /bin/ln /dev/rmd0 /dev/rsmd0
+step: model
+
+== 31P
+# src: type 128
+-- case
+machine: board 0x40 0 128
+step: /bin/ln /dev/rmd0 /dev/rsmd0
+step: model
+
+== 32
+# src: type 128 and the fast CPU
+-- case
+machine: board 0x40 0x80 128
+step: /bin/ln /dev/rmd0 /dev/rsmd0
+step: model
+
+== smd-other
+# src: another smd drive
+-- case
+machine: board 0x40 0 9
+step: /bin/ln /dev/rmd0 /dev/rsmd0
+step: model
+
+== no-node
+# src: smd without its device
+-- case
+machine: board 0x40 0 64
+step: model
+
+== no-switch
+# src: no boot device in the switch
+-- case
+machine: board 0 0 0
+step: model
+
+== other-bits
+# src: the other bits of the switch do not count
+-- case
+machine: board 0xff3f 0 0
+step: model

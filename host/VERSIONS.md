@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 56 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 290 |
+| zeus | 3.21 | 293 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -216,9 +216,11 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | mkmenu | `usr/bin/mkmenu` | common | `src/common/cmd/zmenu` | zeus | 3.21 |
 | mknod | `etc/mknod` | common | `src/common/cmd/mknod` | zeus | 3.21 |
 | mkstr | `usr/bin/mkstr` | common | `src/common/cmd/mkstr` | zeus | 3.21 |
+| mktape | `etc/mktape` | zeus | `src/zeus/cmd/mktape` | zeus | 3.21 |
 | mm | `usr/bin/mm` | common | `src/common/cmd/mm.sh` | zeus | 3.21 |
 | mmchek | `usr/bin/mmchek` | common | `src/common/cmd/text` | zeus | 3.21 |
 | mmt | `usr/bin/mmt` | common | `src/common/cmd/mmt.sh` | wega | 3.1 |
+| model | `etc/model` | zeus | `src/zeus/cmd/model` | zeus | 3.21 |
 | more | `bin/more` | common | `src/common/cmd/more` | zeus | 3.21 |
 | mount | `etc/mount` | common | `src/common/cmd/mount` | zeus | 3.21 |
 | mv | `bin/mv` | common | `src/common/cmd/mv` | zeus | 3.21 |
@@ -354,6 +356,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | vnews | `usr/bin/vnews` | common | `src/common/cmd/screen` | zeus | 3.21 |
 | volcopy | `etc/volcopy` | zeus | `src/zeus/cmd/volcopy` | zeus | 3.21 |
 | wall | `etc/wall` | common | `src/common/cmd/wall` | zeus | 3.21 |
+| wbz | `etc/wbz` | zeus | `src/zeus/cmd/wbz` | zeus | 3.21 |
 | wc | `usr/bin/wc` | common | `src/common/cmd/wc` | zeus | 3.21 |
 | what | `usr/bin/what` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | whatis | `usr/bin/whatis` | common | `src/common/cmd/whatis` | zeus | 3.21 |

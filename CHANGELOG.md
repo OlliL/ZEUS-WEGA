@@ -253,6 +253,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **makenewfs**, **mkmt**, **package**, **reservrc**, **taperrc** (new, `/etc`): scripts for the administrator of a System 8000: makenewfs sets up `/z` and `/tmp` on a new disk
   (it destroys what is on them), mkmt makes the devices of the 9-track tapes, package installs an optional package from the release tape, reservrc (taperrc is the same) prepares
   the reservation of the tape drives.
+- **mktape** (new, `/etc`): makes the devices of the cartridge tape units (`mktape 0 1`; without a number unit 0): `ct`, `rct`, `nct` and `nrct`, for all tracks and for each of the four.
+- **model** (new, `/etc`): prints the model of the System 8000 (11, 11P, 21, 21P, 22, 31, 31P, 32), found by the switches of the CPU board and the type of the disk drive.
 - **reserv**, **taper** (new, one program): reserves a tape drive for a user: its devices belong to him until he frees it (`-f`) or has not used it for 5 minutes (`i N`: N minutes);
   `-q` tells who has it, `-r` waits in a queue. The administrator turns it on with `/etc/reservrc -i`.
 - **restor**: the restor of ZEUS 3.21. New keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
@@ -267,6 +269,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 - **dumpdir**: only says that `/etc/restor -l` has taken its place.
 - **troff**, **mmt** (only ZEUS): `troff -cm` never ends, and `mmt` calls it so; use `mmt -y` or `troff -mm` ([#682]).
+- **wbz** (new, `/etc`): asks for the layout of a disk drive and writes it to its block 0: where root, swap, pipes and the bootstrapper lie, and the virtual disks with offset, size and name.
 
 ##### Known Limitations
 
@@ -285,6 +288,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **voldump**: ends with exit status 0 also after an error, and does not rewind the tape then ([#695]).
 - **volcopy**: a copy from disk to disk copies nothing, though it ends without an error ([#658]); a copy to or from a streaming tape can lack the last blocks of the file system ([#659]);
   a restart with `-reel` reads from the wrong place ([#660]).
+- **wbz**: a name of a virtual disk must have at most 8 characters: one that is much longer ends the program before it has written anything ([#698]).
 
 ### wega: src/wega, the sources only WEGA has
 
@@ -399,3 +403,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#695]: https://github.com/OlliL/ZEUS-WEGA/issues/695
 [#696]: https://github.com/OlliL/ZEUS-WEGA/issues/696
 [#697]: https://github.com/OlliL/ZEUS-WEGA/issues/697
+[#698]: https://github.com/OlliL/ZEUS-WEGA/issues/698
