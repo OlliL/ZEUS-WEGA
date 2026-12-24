@@ -8,7 +8,6 @@
 .profile
 bin/.contents
 bin/acctcom
-bin/tar
 dev/.contents
 dev/console
 dev/ct0
@@ -80,7 +79,6 @@ etc/UGETTY
 etc/crash
 etc/ddate
 etc/dump
-etc/dumpdir
 etc/ff
 etc/frec
 etc/icpcntrl

@@ -1,6 +1,6 @@
 # 235: the corpora on two systems, each built and set up for itself
 
-Status: active (owner 2026-12-23), before the next programs of 230.
+Status: done (2026-12-24). What is left (mandbmgr and whodo on ZEUS) is in 255.
 
 ## Decided (owner 2026-12-23)
 
@@ -85,3 +85,5 @@ Status: active (owner 2026-12-23), before the next programs of 230.
 - Open: mandbmgr and whodo run on WEGA only, mkmachine.py cannot make the memory of the kernel of ZEUS (collected in 255).
 - The complete checkall of the night 2026-12-24 said FAILED: its judging line took "NAME SYSTEM" for one word (every corpus failed; corrected), and three cases held the time of the day or of the build
   (newinstall yes-small, tar absolute, uux none; corrected). The corpora with marks run again on the next day without the store, to find such cases: the same results.
+- 2026-12-24: two spooler cases held a race of the original (issue #641; corrected), then the complete checkall passed, both systems. Everything marked "Open" or "To do" above
+  is done but mandbmgr and whodo on ZEUS (255).

@@ -156,7 +156,7 @@ Remedy:
      more (`<sgtty.h>`) gave all twelve frames. First make sure of the target list: one wrong entry finds nothing.
   12. One function with a word more or less although the module is right: a block with its own locals around a part of it
      (uucp ulockf.c onelock: the message and its length declared in a block around the write).
-Examples (125, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
+Examples (127, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
   printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkin keyword,
   chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse
   clocal, cparse tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, csh process, csh echo, csh setenv,
@@ -169,9 +169,9 @@ Examples (125, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fsee
   scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce,
   scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, sh exfile, shut broadcast, sld table16_entry, sld
   index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str getseq, str listing, str append, str mailcopy,
-  str matchsev, time main, ttyconfig main, ttyconfig readdev, uimage putsym, uucico pkopen, uucico onelock, uucp
-  onelock, uulog onelock, uux onelock, uuxqt onelock, whois newuser, whois init, whois lower, whois oldname, whois find,
-  whois setfield, whois setstr, whois update
+  str matchsev, tarzeus main, tarzeus putfile, time main, ttyconfig main, ttyconfig readdev, uimage putsym, uucico
+  pkopen, uucico onelock, uucp onelock, uulog onelock, uux onelock, uuxqt onelock, whois newuser, whois init, whois
+  lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -714,10 +714,13 @@ Remedy:
      agetflag, agetnum, agetchar, agetstr; 126 forms by script).
   14. A search loop with two ends: `while (c1) { if (c2) {...; goto done;} step; } ...` puts the code behind the whole loop first, `for (;;) { if (!c1)
      { ...; break; } if (c2) { ...; break; } step; }` leaves both ends behind it (libacu getconfig; 72 forms).
-Examples (23, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
+  15. Reading characters (`getchar` in line, so a block of its own): `ch = getchar(); while (c(ch)) ch = getchar();`, `while (c(ch = getchar())) ;`, `do ch = getchar(); while
+     (c(ch));` and the comma form give four orders of the blocks; the end of a counted read loop as a `break` in the body (`for (i = 1; i < N; i++) { if ((ch = getchar()) == '\n')
+     break; ... }`) against the test in the for; the `return(1)` of the arms left to the one behind the if (tar checkw of ZEUS 3.21; 72 forms by script, a score of the masked instructions).
+Examples (24, generated): cas putrow, cas pstcmp, cas stlook, cas stabout, cas nlwrite, chkout keyword, codgen mainp2,
   cparse optim, dd match, dqueuer main, dqueuer dispatch, gopt chkcalls, libacu getconfig, libacu agetchar, libacu
-  agetflag, libacu agetnum, libacu agetstr, man manual, quot main, scparse optim, str chktype, upkeep change, zmprint
-  phelp
+  agetflag, libacu agetnum, libacu agetstr, man manual, quot main, scparse optim, str chktype, tarzeus checkw, upkeep
+  change, zmprint phelp
 
 ### S-SWITCH  the switch is dispatched or laid out otherwise
 Keywords: switch, case, default, jump table, table, cpir, compares, dispatch, case order, case values, empty case,
@@ -962,14 +965,14 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
   Also (libdm by v1, 2026-12-23): `inc next,#1` on the segment word of a static pointer: `(*(int *)&next)++`; an argument register
   stored by `ld 0(r15),r7`, not `ld @r15,r7`: the parameter is a structure of two characters (swap).
-Examples (62, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
+Examples (63, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
   cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, dfilter main, eqn
   bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt insrtlive,
   gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld next_entry, ld
   index16, ld load2, libdm _intty, libdm read, libdm write, libdm swap, nroff caserr, nroff casenr, passwd main, popt
   rmove, popt usesreg, ps prcom, ps access, scodgen argscan, scparse buildtree, scparse optim, script main, sed fcomp,
-  sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, troff getcw, uimage
-  putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
+  sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, tarzeus dorep, troff
+  getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, memory fault, segmentation violation, null pointer, address 0, copyright, 21f7, unstable, now and then, kernel differs
@@ -988,7 +991,7 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (94, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags
   yylex, cu main, datem main, datem date, daytime main, error unquote, ex dosub, expr rel, expr compile, file plzcom,
@@ -996,6 +999,7 @@ Examples (91, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap,
   gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, libcurses wdelch, libdm _intty, libdm symscan,
   look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz doload, plz
   mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, scodgen regargs, scparse putsym,
-  script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, troff casefp, troff ptps,
-  troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois cpfile, whois
-  modify, whois field, whois any, whois update, whois unlock, xq parseopt
+  script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus putfile, tarzeus
+  doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects,
+  uimage process, uimage args, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock, xq
+  parseopt

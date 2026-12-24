@@ -208,6 +208,24 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   password is another one.
 - (ZEUS only) The time zone is PST8PDT; `/etc/inittab` has `tty3`; there is a user zeus; the times in `crontab`, the holidays (of 1984), `L-devices` and the news item `zeus` are those of ZEUS.
 
+### zeus: src/zeus, the sources only ZEUS has
+
+#### zeus/cmd
+
+##### New Features
+
+- **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
+  `q` stops when the named files are found; names that are not in the archive are reported, with exit status 8. The tar of WEGA, for floppy disks, stays in WEGA.
+
+##### Changed Behaviour
+
+- **dumpdir**: only says that `/etc/restor -l` has taken its place.
+
+##### Known Limitations
+
+- **tar** `r` and `u`: add nothing to an archive that lies in a file: no error, but the new files cannot be read back ([#642]). `x` with `q` stops before all named files are read when they
+  are named in the order of the archive ([#643]).
+
 ### wega: src/wega, the sources only WEGA has
 
 #### wega/uts
@@ -273,3 +291,5 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#638]: https://github.com/OlliL/ZEUS-WEGA/issues/638
 [#639]: https://github.com/OlliL/ZEUS-WEGA/issues/639
 [#640]: https://github.com/OlliL/ZEUS-WEGA/issues/640
+[#642]: https://github.com/OlliL/ZEUS-WEGA/issues/642
+[#643]: https://github.com/OlliL/ZEUS-WEGA/issues/643

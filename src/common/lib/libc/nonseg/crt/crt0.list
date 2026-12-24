@@ -73,6 +73,7 @@ su	COPR. 1981 ZILOG INC.	3.21	11/19/84 00:05:07	bin/su
 sum	COPR. 1981 ZILOG INC.			bin/sum
 sync	COPR. 1981 ZILOG INC.			bin/sync
 tail	COPR. 1981 ZILOG INC.			bin/tail
+tar	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:07	bin/tar
 tee	COPR. 1981 ZILOG INC.	3.1	01/27/83 00:05:05	bin/tee
 test	COPR. 1981 ZILOG INC.	3.1	01/20/83 00:05:05	bin/test
 time	COPR. 1981 ZILOG INC.	3.1	01/22/83 00:05:06	bin/time
@@ -94,18 +95,22 @@ datem	COPR. 1981 ZILOG INC.	3.21	05/31/84 00:05:08	etc/datem
 dcheck	COPR. 1981 ZILOG INC.			etc/dcheck
 devnm	COPR. 1981 ZILOG INC.	3.1	01/24/83 00:05:06	etc/devnm
 dqueuer	COPR. 1981 ZILOG INC.	3.21	05/26/84 00:05:06	etc/dqueuer
+dump	COPR. 1981 ZILOG INC.	3.21	06/15/84 00:05:06	etc/dump
+frec	COPR. 1981 ZILOG INC.	3.21	08/13/84 00:05:06	etc/frec
 fsck	COPR. 1981 ZILOG INC.	3.21	07/27/84 00:05:07	etc/fsck
 fsdb	COPR. 1981 ZILOG INC.	3.2	09/01/83 00:05:03	etc/fsdb
 getty	COPR. 1981 ZILOG INC.	3.21	05/26/84 00:05:06	etc/getty
 icheck	COPR. 1981 ZILOG INC.	3.1	03/11/83 00:05:05	etc/icheck
 init	COPR. 1981 ZILOG INC.	3.21	08/20/84 00:05:06	etc/init
 kdb	COPR. 1981 ZILOG INC.	3.2	08/31/83 00:05:32	etc/kdb
+killall	COPR. 1981 ZILOG INC.	3.21	05/28/84 00:05:19	etc/killall	scrt0	0
 labelit	COPR. 1981 ZILOG INC.	3.21	06/12/84 00:05:06	etc/labelit
 link	COPR. 1981 ZILOG INC.			etc/link
 mkfs	COPR. 1981 ZILOG INC.	3.21	07/27/84 00:05:07	etc/mkfs
 mknod	COPR. 1981 ZILOG INC.	3.1	02/24/83 00:05:05	etc/mknod
 mount	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	etc/mount
 ncheck	COPR. 1981 ZILOG INC.	3.2	11/18/83 00:05:06	etc/ncheck
+restor	COPR. 1981 ZILOG INC.	3.21	08/24/84 00:05:07	etc/restor
 setlp	COPR. 1981 ZILOG INC.	3.2	10/25/83 00:05:05	etc/setlp
 setmnt	COPR. 1981 ZILOG INC.	3.21	05/29/84 00:05:07	etc/setmnt
 shut	COPR. 1981 ZILOG INC.	3.1	11/24/82 00:05:05	etc/shut

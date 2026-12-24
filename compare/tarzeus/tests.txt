@@ -1,0 +1,525 @@
+# The cases of the corpus of the tar of ZEUS 3.21 (compare/tarzeus/corpus.py); the format: host/recon/casefile.py. Every case starts with
+# all its files at the time 1988-03-04 05:06:07 UTC (the archive holds the time of change). The case directory is the
+# guest's /tmp/NAME (corpus.py, IN_TMP): tar finds it by /bin/pwd. Where an expectation comes from: man =
+# /usr/man/man1/tar.1, src = src/zeus/cmd/tar.c. The tape and the block devices have no case (the emulator has neither).
+
+# ---- the public interface (man page) ----------------------------------------------------------------------------
+
+== c-files
+# man: c writes a new archive, f the archive file (made when it does not exist), t lists the names
+-- f1
+one
+-- f2
+two
+-- case
+step: tar cf a.tar f1 f2
+step: tar tf a.tar
+expect: output is 'f1\nf2\n'
+
+== c-verbose
+# man: v prints every name with the function letter; src: "a NAME N blocks" on the standard error
+-- f1
+one
+-- case
+host: head -c 1300 /dev/zero | tr '\0' 'b' > big && touch -d '1988-03-04 05:06:07 UTC' big
+step: tar cvf a.tar f1 big
+expect: output contains 'a f1 1 blocks'
+expect: output contains 'a big 3 blocks'
+
+== c-dir
+# man: a directory is archived with everything below it
+-- d/f
+x
+-- d/sub/g
+y
+-- d/sub/deep/h
+z
+-- case
+step: tar cf a.tar d
+step: tar tf a.tar
+expect: output contains 'd/sub/deep/h'
+
+== t-verbose
+# man: t with v prints more of every file (the time in the zone of ZEUS; src longt: mode, uid/gid, size, the time of change)
+-- f1
+one
+-- case
+host: chmod 4751 f1
+step: tar cf a.tar f1
+step: tar tvf a.tar
+expect: output contains 'rwsr-x--x'
+expect: output contains 'Mar  3 21:06'
+expect: output contains '1988'
+
+== t-names
+# man: t with names lists only those
+-- f1
+-- f2
+-- f3
+-- case
+step: tar cf a.tar f1 f2 f3
+step: tar tf a.tar f2
+expect: output is 'f2\n'
+
+== x-all
+# man: x reads every file of the archive, with its mode and its time of change (src: utime)
+-- f1
+one
+-- d/f2
+two
+-- case
+host: chmod 640 f1
+step: tar cf a.tar f1 d
+host: rm -rf f1 d
+step: tar xf a.tar
+host: stat -c '%Y %a %n' f1 d/f2
+expect: output contains '573455167 640 f1'
+
+== x-named
+# man: x with names reads only those; src: a name not in the archive: "NAME is not on this tape.", exit status 8
+-- f1
+one
+-- f2
+two
+-- case
+step: tar cf a.tar f1 f2
+host: rm f1 f2
+step: tar xf a.tar f2 nosuch
+expect: output contains 'nosuch is not on this tape.'
+expect: exit 8
+expect: missing f1
+expect: file f2 contains two
+
+== x-mkdir
+# man: directories are read recursively; src (checkdir): missing directories are made by /bin/mkdir
+-- d/sub/f
+deep
+-- case
+step: tar cf a.tar d
+host: rm -rf d
+step: tar xvf a.tar
+expect: file d/sub/f contains deep
+expect: output contains 'x d/sub/f, 5 bytes, 1 tape blocks'
+
+== x-modtime
+# man: m sets the time of reading as the time of change (only the contents are compared here)
+-- f1
+one
+-- case
+step: tar cf a.tar f1
+host: rm f1
+step: tar xmf a.tar
+expect: file f1 contains one
+
+== x-last-wins
+# man: a name that is in the archive more than once: the last one is read last (c with the name twice: r adds nothing, r-append)
+-- f1
+first
+-- case
+step: tar cf a.tar f1 f1
+host: rm f1
+step: tar xvf a.tar
+step: tar tf a.tar
+expect: output is 'f1\nf1\n'
+
+== r-append
+# man: r writes the files at the end of the archive. On an archive in a file it does not: src (backtape) steps back over the end by the ioctl
+# of the tape (only a block device is moved by lseek), so f2 lands behind the end and no tar finds it (issue #642)
+-- f1
+-- f2
+-- case
+step: tar cf a.tar f1
+step: tar rf a.tar f2
+step: tar tf a.tar
+expect: output is 'f1\n'
+
+== u-update
+# man: u adds a file that is not in the archive or is newer than its copy there; src: the list of the archive in
+# /tmp/tarXXXXXX, sorted by sort and awk (/bin/sh, sort, awk of the tree); the added files are lost as in r-append
+-- f1
+-- f2
+-- case
+step: tar cf a.tar f1 f2
+host: echo new > f2 && touch -d '1988-04-01 00:00:00 UTC' f2 && echo f3 > f3 && touch -d '1988-04-01 00:00:00 UTC' f3
+step: tar uvf a.tar f1 f2 f3
+step: tar tf a.tar
+host: rm a.tar
+expect: output is 'f1\nf2\n'
+
+== links
+# src: a file with more than one link is archived once, the other names as links ("linked to"); x makes the link again
+-- f
+data
+-- case
+host: ln f g
+step: tar cvf a.tar f g
+step: tar tf a.tar
+host: rm f g
+step: tar xvf a.tar
+expect: output contains 'g linked to f'
+expect: file g contains data
+
+== links-missing
+# man: l reports when not every link of a file was archived
+-- f
+-- case
+host: ln f g
+step: tar clf a.tar f
+expect: output contains 'Missing links to f'
+
+== stdout-stdin
+# man: f - is the standard output (c) or input (x, t): tar as a filter
+-- f1
+one
+-- case
+step: tar cf - f1
+step: tar cf a.tar f1
+step: tar tf -
+stdin: a.tar
+expect: output is 'f1\n'
+
+== blocked
+# man: b sets the blocking factor (1 to 20); f and b take their arguments in their order
+-- f1
+one
+-- case
+step: tar cbf 20 a.tar f1
+step: tar cfb b.tar 20 f1
+step: tar tf a.tar
+step: tar tvbf 20 b.tar
+expect: file a.tar same-as b.tar
+
+== interactive
+# man: w asks before every file ("y" does it); with x a new name can follow the y
+-- f1
+one
+-- f2
+two
+-- answers
+y
+n
+-- answers2
+y renamed
+-- case
+step: tar cwf a.tar f1 f2
+stdin: answers
+step: tar tf a.tar
+host: rm f1 f2
+step: tar xwf a.tar
+stdin: answers2
+expect: file renamed contains one
+expect: missing f1
+
+== path-names
+# man: a name with a directory part; src: tar goes into the directory and back to the working directory (wdir of
+# /bin/pwd) after every name
+-- d/sub/f
+x
+-- e/g
+y
+-- case
+step: tar cvf a.tar d/sub e/g
+step: tar tf a.tar
+expect: output contains 'd/sub/f'
+expect: output contains 'e/g'
+
+== absolute
+# man: a full path name is kept in the archive (only listed here: x would write into the tree)
+-- case
+machine: user 0 0
+step: tar cf a.tar /etc/group
+step: tar tf a.tar
+expect: output is '/etc/group\n'
+
+# ---- what the source has besides (src) ---------------------------------------------------------------------------
+
+== usage
+# src: no argument, or an unknown option: the usage, exit status 1
+-- case
+step: tar
+step: tar zf a.tar
+expect: output contains 'tar: z: unknown option'
+expect: exit 1
+
+== no-names
+# src: c without a name: an archive with its end only
+-- case
+step: tar cf a.tar
+step: tar tf a.tar
+expect: exit 8
+
+== cannot-open-file
+# src: a name that cannot be opened
+-- f1
+-- case
+step: tar cf a.tar nosuch f1
+step: tar tf a.tar
+expect: output contains 'tar: cannot stat nosuch. No such file or directory'
+
+== cannot-open-archive
+# src: an archive that does not exist (t, x, r); the message comes twice: src openerr asks again (stat)
+-- case
+step: tar tf nosuch
+step: tar xf nosuch
+step: tar rf nosuch f
+expect: output contains 'tar: Cannot open nosuch. No such file or directory'
+expect: exit 1
+
+== stdout-only-create
+# src: r, u to the standard output
+-- f1
+-- case
+step: tar rf - f1
+expect: output contains 'Can only create standard output archives'
+expect: exit 1
+
+== blocked-update
+# src: b out of range; r with b on a new archive makes none
+-- f1
+-- case
+step: tar rbf 20 a.tar f1
+step: tar cbf 21 a.tar f1
+step: tar cuf a.tar f1
+expect: output contains 'tar: Cannot open a.tar. No such file or directory'
+expect: output contains 'Invalid blocksize. (Max 20)'
+
+== wrong-blocksize
+# src (readtape): b with another number of blocks than the archive has: the warning
+-- f1
+one
+-- case
+step: tar cf a.tar f1
+step: tar tbf 10 a.tar
+step: tar tbf 2 a.tar
+expect: output contains 'Tar warning: actual tape blocksize = 8, you entered 10'
+
+== checksum-error
+# src (getdir): a header whose checksum does not match: the message, exit status 2
+-- f1
+one
+-- case
+step: tar cf a.tar f1
+host: printf X | dd of=a.tar bs=1 seek=0 conv=notrunc 2>/dev/null
+step: tar tf a.tar
+expect: output contains 'directory checksum error'
+expect: exit 2
+
+== quick
+# src: q (in the usage, not in the manual) stops x when every name was found once: the second f2 is not read; q without names: the usage.
+# The names in the order of the archive: it stops behind the first already (issue #643)
+-- f1
+one
+-- f2
+two
+-- case
+step: tar cf a.tar f1 f2 f2
+host: rm f1 f2
+step: tar xqvf a.tar f2 f1
+host: rm -f f1 f2
+step: tar xqvf a.tar f1 f2
+step: tar xqf a.tar
+expect: missing f2
+expect: output contains 'tar: usage'
+expect: exit 1
+
+== quick-missing
+# src: a name that is not there: q does not report it when the names in front of it were found; a second copy of a name is passed without its
+# data, which are then taken for a header (issue #643)
+-- f1
+one
+-- case
+step: tar cf a.tar f1 f1
+host: rm f1
+step: tar xqvf a.tar f1 nosuch
+step: tar xqvf a.tar nosuch f1
+expect: output contains 'directory checksum error'
+expect: exit 2
+
+== t-missing
+# src (dotable): t with a name that is not in the archive prints nothing, exit status 8
+-- f1
+-- case
+step: tar cf a.tar f1
+step: tar tf a.tar nosuch
+expect: exit 8
+
+== named-pipe
+# src (putfile): a FIFO is not opened: "named pipe 'p' ignored."
+-- f1
+one
+-- case
+host: mkfifo p
+step: tar cf a.tar p f1
+step: tar tf a.tar
+expect: output is 'f1\n'
+expect: output contains "tar: named pipe 'p' ignored."
+
+== no-directory
+# src (dorep): the directory part of a name is not there: the message, the next name goes on
+-- f1
+one
+-- case
+step: tar cf a.tar nodir/f f1
+step: tar tf a.tar
+expect: output contains 'tar: cannot change into nodir. No such file or directory'
+expect: output is 'f1\n'
+
+== write-protected
+# src (main): r on an archive the user may not write
+-- f1
+one
+-- case
+machine: user 100 10
+step: tar cf a.tar f1
+host: chmod 444 a.tar
+step: tar rf a.tar f1
+host: chmod 000 a.tar
+step: tar tf a.tar
+host: chmod 644 a.tar
+expect: output contains 'tar: a.tar is write protected'
+
+== interactive-usage
+# src (checkw): something else than a name behind the y: the usage and the question again; a second name behind blanks
+-- f1
+one
+-- answers
+yes, please
+YES
+-- answers2
+y    other
+-- case
+step: tar cwvf a.tar f1
+stdin: answers
+step: tar xwvf a.tar
+stdin: answers2
+expect: output contains "usage: 'n' or 'y' [filename]"
+expect: file other contains one
+
+== name-too-long
+# src: a name of 100 characters or more is not archived (here 7 directories of 14 characters below each other)
+-- abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/abcdefghijklmn/f
+-- short
+-- case
+step: tar cf a.tar abcdefghijklmn short
+step: tar tf a.tar
+expect: output contains 'file name too long'
+
+== x-cannot-create
+# src: a file that cannot be made: "tar: NAME - cannot create"
+-- d/f
+one
+-- case
+step: tar cf a.tar d
+host: rm d/f && chmod 555 d
+step: tar xf a.tar
+host: chmod 755 d
+expect: output contains 'tar: d/f - cannot create'
+
+== x-cannot-link
+# src: a link whose target is not there
+-- f
+-- case
+host: ln f g
+step: tar cf a.tar f g
+host: rm f g
+step: tar xf a.tar g
+expect: output contains 'g: cannot link'
+
+== x-overwrite
+# man: x writes over existing files
+-- f1
+archived
+-- case
+step: tar cf a.tar f1
+host: echo changed > f1
+step: tar xf a.tar
+expect: file f1 contains archived
+
+== empty-file
+# src: an empty file (no data block) and a file of exactly one block
+-- e
+-- case
+host: head -c 512 /dev/zero | tr '\0' 'z' > one && touch -d '1988-03-04 05:06:07 UTC' one
+step: tar cvf a.tar e one
+step: tar tvf a.tar
+expect: output contains 'a e 0 blocks'
+
+# ---- the signals (src: main, onintr, onhup, onquit, putfile) ----------------------------------------------------------
+# For c, r, u tar catches INT, HUP and QUIT (unless ignored): the loop over the names stops after the current one, the archive is
+# ended as always, the exit status is 1. The tar of ZEUS opens no FIFO it is to archive, so nothing holds it there long enough for a signal.
+
+== signal-x
+# src: x and t do not catch signals: INT kills tar while it reads the archive from a FIFO
+-- case
+host: mkfifo p
+step: tar xf p
+signal: INT after 2
+expect: exit -2
+
+# ---- the users (src: putfile, gethead, doxtract; the kernel's rules: z8k-emu, user:) --------------------------------
+# A case with `machine: user UID GID` runs as that user of WEGA (0 is root); its files belong to it. ls -n is not in WEGA's ls:
+# the owners are shown by tar tv (uid/gid) and ls -l (the name from /etc/passwd, or the number).
+
+== user-ids
+# src (putfile): the archive holds the owner of every file; tv prints uid/gid
+-- f1
+one
+-- case
+machine: user 100 10
+step: tar cf a.tar f1
+step: tar tvf a.tar
+expect: output contains '100/10'
+
+== user-root-extract
+# src (doxtract): the owner of the archive is given back by chown; root may (fio.c owner): f1 belongs to 100 again
+-- f1
+one
+-- case
+machine: user 0 0
+step: chown 100 f1
+step: chgrp 10 f1
+step: tar cf a.tar f1
+step: rm f1
+step: tar xf a.tar
+step: ls -l f1
+step: tar tvf a.tar
+expect: output contains '100/10'
+expect: output contains ' 100 '
+
+== user-extract
+# src (doxtract): a user who is not root keeps the files (chown only for root: geteuid)
+-- f1
+one
+-- case
+machine: user 200 20
+step: tar cf a.tar f1
+step: rm f1
+step: tar xf a.tar
+step: tar tvf a.tar
+step: sh -c "ls -l f1 > l"
+host: cut -c1-30 l && rm l
+expect: output contains '200/20'
+
+== user-read-only
+# src (doxtract): creat of a file the user may not write: "f1 - cannot create"; root may write it (fio.c access)
+-- f1
+one
+-- case
+machine: user 100 10
+host: chmod 444 f1
+step: tar cf a.tar f1
+step: tar xf a.tar
+expect: output contains 'tar: f1 - cannot create'
+
+== user-root-read-only
+# src (doxtract): root overwrites a file of mode 444
+-- f1
+one
+-- case
+machine: user 0 0
+host: chmod 444 f1
+step: tar cf a.tar f1
+host: chmod 644 f1 && echo changed > f1 && chmod 444 f1
+step: tar xf a.tar
+host: cat f1
+expect: output contains 'one'

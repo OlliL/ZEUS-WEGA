@@ -1,0 +1,278 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "ccvm",
+ "binary": "/bin/tar (ZEUS 3.21)",
+ "libc": "the libc of the system",
+ "functions": {
+  "main": {
+   "file": "tar.c",
+   "orig": "0x0042",
+   "size_orig": 966,
+   "status": "exact",
+   "kind": "proven",
+   "note": "<sys/times.h> is a guess: the frames of select, checkdir, checkw need 5, 7, 8 or 13 more names in front of them (mod 37); it, <grp.h>, <ustat.h> or <sys/tty.h> give them.",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "blkcheck": {
+   "file": "tar.c",
+   "orig": "0x0408",
+   "size_orig": 32,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "usage": {
+   "file": "tar.c",
+   "orig": "0x0428",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "dorep": {
+   "file": "tar.c",
+   "orig": "0x043a",
+   "size_orig": 406,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The first endtape() stands alone, its value is not used (so the end of an empty archive is passed twice).",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "endtape": {
+   "file": "tar.c",
+   "orig": "0x05d0",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getdir": {
+   "file": "tar.c",
+   "orig": "0x05e6",
+   "size_orig": 202,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "passtape": {
+   "file": "tar.c",
+   "orig": "0x06b0",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "putfile": {
+   "file": "tar.c",
+   "orig": "0x0704",
+   "size_orig": 1078,
+   "status": "exact",
+   "kind": "proven",
+   "note": "sbuf is not used (30 bytes of the frame, the size of a struct stat). *cp2 = '/' through a pointer without a value (issue #646). The return values are not used (issue #645).",
+   "symptoms": [
+    "S-FRAME-SIZE",
+    "S-QUIRK"
+   ]
+  },
+  "doxtract": {
+   "file": "tar.c",
+   "orig": "0x0b3a",
+   "size_orig": 774,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The names of the table, of the label and of the variables are guesses. q: issue #643.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "dotable": {
+   "file": "tar.c",
+   "orig": "0x0e40",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "putempty": {
+   "file": "tar.c",
+   "orig": "0x0f14",
+   "size_orig": 46,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "longt": {
+   "file": "tar.c",
+   "orig": "0x0f42",
+   "size_orig": 76,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "pmode": {
+   "file": "tar.c",
+   "orig": "0x0f8e",
+   "size_orig": 44,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "select": {
+   "file": "tar.c",
+   "orig": "0x0fba",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "checkdir": {
+   "file": "tar.c",
+   "orig": "0x0ffc",
+   "size_orig": 152,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "onintr": {
+   "file": "tar.c",
+   "orig": "0x1094",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "onquit": {
+   "file": "tar.c",
+   "orig": "0x10a2",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "onhup": {
+   "file": "tar.c",
+   "orig": "0x10b0",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "onterm": {
+   "file": "tar.c",
+   "orig": "0x10be",
+   "size_orig": 14,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "tomodes": {
+   "file": "tar.c",
+   "orig": "0x10cc",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "checksum": {
+   "file": "tar.c",
+   "orig": "0x1144",
+   "size_orig": 48,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "checkw": {
+   "file": "tar.c",
+   "orig": "0x1174",
+   "size_orig": 452,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The rest of the answer: a getchar in front of the loop and one in it; the name with a break in the for: the only forms of 40 tried that give the order of the blocks.",
+   "symptoms": [
+    "S-LOOP-LAYOUT"
+   ]
+  },
+  "checkupdate": {
+   "file": "tar.c",
+   "orig": "0x1338",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "done": {
+   "file": "tar.c",
+   "orig": "0x1390",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prefix": {
+   "file": "tar.c",
+   "orig": "0x13a8",
+   "size_orig": 52,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getwdir": {
+   "file": "tar.c",
+   "orig": "0x13dc",
+   "size_orig": 158,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "lookup": {
+   "file": "tar.c",
+   "orig": "0x147a",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "bsrch": {
+   "file": "tar.c",
+   "orig": "0x14ba",
+   "size_orig": 272,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "cmp": {
+   "file": "tar.c",
+   "orig": "0x15ca",
+   "size_orig": 120,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "readtape": {
+   "file": "tar.c",
+   "orig": "0x1642",
+   "size_orig": 298,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "writetape": {
+   "file": "tar.c",
+   "orig": "0x176c",
+   "size_orig": 182,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "backtape": {
+   "file": "tar.c",
+   "orig": "0x1822",
+   "size_orig": 160,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The ioctl of the tape also on a regular file: issue #642.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "flushtape": {
+   "file": "tar.c",
+   "orig": "0x18c2",
+   "size_orig": 22,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "copy": {
+   "file": "tar.c",
+   "orig": "0x18d8",
+   "size_orig": 24,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "openerr": {
+   "file": "tar.c",
+   "orig": "0x18f0",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}
