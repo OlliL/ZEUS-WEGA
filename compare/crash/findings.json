@@ -1,0 +1,329 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "sccvw",
+ "binary": "/etc/crash (ZEUS 3.21)",
+ "libc": "the libc of the system (segmented)",
+ "functions": {
+  "prbufhdr": {
+   "file": "buf.c",
+   "orig": "0x0056",
+   "size_orig": 472,
+   "status": "exact",
+   "kind": "proven",
+   "note": "`B_WRITE ? \" write\" : \"\"` stands before B_READ: B_WRITE is 0, popt makes `ldk r4,#0` of the and, and the jump takes the flags of the test before (issues #668, #676).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "prbuffer": {
+   "file": "buf.c",
+   "orig": "0x022e",
+   "size_orig": 1880,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "itoa": {
+   "file": "buf.c",
+   "orig": "0x0986",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "putch": {
+   "file": "buf.c",
+   "orig": "0x09c6",
+   "size_orig": 322,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "_3to4": {
+   "file": "buf.c",
+   "orig": "0x0b08",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prhbuf": {
+   "file": "buf.c",
+   "orig": "0x0b4e",
+   "size_orig": 556,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Not in System III; the name is ours.",
+   "symptoms": []
+  },
+  "prcallout": {
+   "file": "callout.c",
+   "orig": "0x0d7a",
+   "size_orig": 334,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Both arms print &n_name[1] (issue #673). NCALL of sys/callo.h was 20 on 05/27/84: seen in the size of the unused common callout[].",
+   "symptoms": [
+    "S-DATA-BSS",
+    "S-QUIRK"
+   ]
+  },
+  "prmap": {
+   "file": "callout.c",
+   "orig": "0x0ec8",
+   "size_orig": 306,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prfile": {
+   "file": "file.c",
+   "orig": "0x0ffa",
+   "size_orig": 352,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prinode": {
+   "file": "inode.c",
+   "orig": "0x115a",
+   "size_orig": 1218,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The third comparison of the mode is IFBLK again, not IFIFO.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "prlock": {
+   "file": "inode.c",
+   "orig": "0x161c",
+   "size_orig": 302,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Not in System III; the name is ours.",
+   "symptoms": []
+  },
+  "main": {
+   "file": "main.c",
+   "orig": "0x174a",
+   "size_orig": 2950,
+   "status": "exact",
+   "kind": "proven",
+   "note": "`if(sp)` stands inside the else (the jump behind \"no match\" goes to the last printf of the loop). The shell is csystem, not system.",
+   "symptoms": [
+    "S-CALL-MERGED"
+   ]
+  },
+  "sigint": {
+   "file": "main.c",
+   "orig": "0x22d0",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "token": {
+   "file": "main.c",
+   "orig": "0x231a",
+   "size_orig": 250,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "strcpy8": {
+   "file": "misc.c",
+   "orig": "0x2414",
+   "size_orig": 70,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "fatal": {
+   "file": "misc.c",
+   "orig": "0x245a",
+   "size_orig": 34,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "error": {
+   "file": "misc.c",
+   "orig": "0x247c",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "atoi": {
+   "file": "misc.c",
+   "orig": "0x2496",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "init": {
+   "file": "misc.c",
+   "orig": "0x24f0",
+   "size_orig": 2190,
+   "status": "exact",
+   "kind": "proven",
+   "note": "`!abuf.s_flag & SF_STRIP`: the ! binds first (issue #672). The names of the globals are ours, their order is that of the commons.",
+   "symptoms": [
+    "S-ODD-FORM",
+    "S-DATA-BSS"
+   ]
+  },
+  "rduarea": {
+   "file": "misc.c",
+   "orig": "0x2d7e",
+   "size_orig": 338,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The name is ours. An unused int behind pbuf (frame).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "hextol": {
+   "file": "misc.c",
+   "orig": "0x2ed0",
+   "size_orig": 286,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Nothing calls it; sum is never set, the factor is squared (issue #677). The name is ours.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "prmount": {
+   "file": "mount.c",
+   "orig": "0x2fee",
+   "size_orig": 592,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prproc": {
+   "file": "proc.c",
+   "orig": "0x323e",
+   "size_orig": 906,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "search": {
+   "file": "search.c",
+   "orig": "0x35c8",
+   "size_orig": 176,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The step over a long name rounds down (issue #669); it is an expression with ?: in the head of the loop.",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "symsrch": {
+   "file": "search.c",
+   "orig": "0x3678",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "nmsrch": {
+   "file": "search.c",
+   "orig": "0x3724",
+   "size_orig": 104,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prnm": {
+   "file": "search.c",
+   "orig": "0x378c",
+   "size_orig": 188,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prod": {
+   "file": "search.c",
+   "orig": "0x3848",
+   "size_orig": 1428,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Six bytes of unused locals in front of word (cp and n are guesses).",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "prstat": {
+   "file": "stat.c",
+   "orig": "0x3ddc",
+   "size_orig": 974,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prvar": {
+   "file": "stat.c",
+   "orig": "0x41aa",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prtext": {
+   "file": "text.c",
+   "orig": "0x422a",
+   "size_orig": 380,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prtty": {
+   "file": "tty.c",
+   "orig": "0x43a6",
+   "size_orig": 3374,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "pruarea": {
+   "file": "u.c",
+   "orig": "0x50d4",
+   "size_orig": 778,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "prstack": {
+   "file": "u.c",
+   "orig": "0x53de",
+   "size_orig": 248,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "rdhdr": {
+   "file": "seek.c",
+   "orig": "0x54d6",
+   "size_orig": 94,
+   "status": "exact",
+   "kind": "proven",
+   "note": "seek.c has no version string: the name of the file, of its functions and variables are ours.",
+   "symptoms": []
+  },
+  "xlate": {
+   "file": "seek.c",
+   "orig": "0x5534",
+   "size_orig": 224,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "kseek": {
+   "file": "seek.c",
+   "orig": "0x5614",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "pxlate": {
+   "file": "seek.c",
+   "orig": "0x5668",
+   "size_orig": 18,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "pseek": {
+   "file": "seek.c",
+   "orig": "0x567a",
+   "size_orig": 36,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Returns a long, undeclared in the callers, which take an int (issue #674).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  }
+ }
+}

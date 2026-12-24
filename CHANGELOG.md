@@ -154,6 +154,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 - **admin**: `-a` together with `-n` (a user named while the file is made) ends with a segmentation violation, as in ZEUS 3.21 ([#640]; WEGA 3.1 could do it). Make the file first, then `admin -aNAME s.FILE`.
 - **cc**, **scc**: `-B` without `-a` always ends with "Bad option '-tO'" ([#596]); `-W` for another pass than ld ends with "ld: : cannot open" unless `-c` is given ([#597]).
+- **cc -O**, **scc -O**: a condition that is always 0 because of a constant (`x & 0 ? a : b`) can be taken as true; without `-O` it is right ([#668]).
 - **comb**, **delta**, **unget**: still give no message about included and excluded deltas ([#449]).
 - **cu**: the number of characters reported for an interrupted `~%put` is wrong ([#398]).
 - **greek**: the terminals hp, 2621, 2640, 2645, 4014 and tek do not work, the programs for them are missing ([#639]).
@@ -216,6 +217,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ##### New Features
 
+- **crash** (new): looks at the tables of the running system or of a crash dump (`crash dump namelist`): processes, open files, i-nodes, buffers, terminals, mounted file systems, record locks, the stack and
+  the registers of a process, any address in many formats. `?` lists the commands.
 - **dump**: the dump of ZEUS 3.21, for tapes (`/dev/dumpdev`, else `/dev/rct0`; reels of 1/2 inch and cartridges are told apart). New keys: `b` blocks of a record (20), `n` and `h` a name and a comment
   for the label of the tape, `a` ends when one tape is not enough, `w` waits until the tape is rewound. At the end of a tape it goes on with the next one or with another device. The dump of WEGA, for
   floppy disks, stays in WEGA.
@@ -236,6 +239,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ##### Known Limitations
 
+- **crash**: `od` and `pd` with a long format print wrong addresses from the second line on ([#671]); `proc`, `inode`, `u` and `stack` accept the number behind the last slot ([#670]); `buf` shows `write` for the
+  wrong buffers ([#676]); `callout` cuts the first letter of some names ([#673]); the last command needs a newline ([#675]); a wrong hexadecimal number gives no message ([#677]).
 - **dump**: `d` (density) has no effect ([#648]); `b` takes any number, but only 1 to 20 work ([#649]). A second dump of the same file system and level gets a second line in `/etc/ddate` ([#275]).
 - **ff**: ends with a memory fault when more than 8000 files are selected ([#654]); the usage message does not name the options and the message about a full table does not name the table ([#655]);
   sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
@@ -335,3 +340,10 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#664]: https://github.com/OlliL/ZEUS-WEGA/issues/664
 [#665]: https://github.com/OlliL/ZEUS-WEGA/issues/665
 [#666]: https://github.com/OlliL/ZEUS-WEGA/issues/666
+[#668]: https://github.com/OlliL/ZEUS-WEGA/issues/668
+[#670]: https://github.com/OlliL/ZEUS-WEGA/issues/670
+[#671]: https://github.com/OlliL/ZEUS-WEGA/issues/671
+[#673]: https://github.com/OlliL/ZEUS-WEGA/issues/673
+[#675]: https://github.com/OlliL/ZEUS-WEGA/issues/675
+[#676]: https://github.com/OlliL/ZEUS-WEGA/issues/676
+[#677]: https://github.com/OlliL/ZEUS-WEGA/issues/677

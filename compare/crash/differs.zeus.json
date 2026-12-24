@@ -1,0 +1,111 @@
+{
+ "buf": {
+  "diff": [
+   "-  1   0  04       2 done",
+   "+  1   0  04       2 write done",
+   "-  3   1  05       7 error want async",
+   "+  3   1  05       7 write error want async"
+  ],
+  "why": "issue #676: the shipped build prints write when the buffer is not read"
+ },
+ "buf-slots": {
+  "diff": [
+   "-  1   0  04       2 done",
+   "-  3   1  05       7 error want async",
+   "+  1   0  04       2 write done",
+   "+  3   1  05       7 write error want async"
+  ],
+  "why": "issue #676: the shipped build prints write when the buffer is not read"
+ },
+ "callout": {
+  "diff": [
+   "-ounder   00000007     0",
+   "+nounder  00000007     0"
+  ],
+  "why": "issue #673: the shipped build prints the names of functions right"
+ },
+ "file": {
+  "diff": [
+   "-   2    1   -    write append pipe",
+   "+   2    1   -    write append ndelay"
+  ],
+  "why": "issue #673: the shipped build prints ndelay"
+ },
+ "flags": {
+  "diff": [
+   "-> proc       no match",
+   "+> proc       02001000  bss"
+  ],
+  "why": "issue #672: the shipped build skips the relocation"
+ },
+ "inode-behind": {
+  "diff": [
+   "-   6   0   00     0   0    0    -    -   0    0      0 ----000    -    -",
+   "+   6 out of range"
+  ],
+  "why": "issue #670: the slot behind the table is out of range in the shipped build"
+ },
+ "last-line": {
+  "diff": [
+   "-\u0002",
+   "-symbol not found",
+   "-",
+   "-\u0010",
+   "-symbol not found",
+   "-",
+   "-\u0010\u000b\u0010\f\u0010\r\u0010\u000e\u0010\u000f",
+   "-symbol not found",
+   "-"
+  ],
+  "why": "issue #675: the shipped build ends the word at the end of the input"
+ },
+ "names": {
+  "diff": [
+   "-\tsioproc\u0001",
+   "+\tsioproc"
+  ],
+  "why": "issue #673: the shipped build prints the names of functions right"
+ },
+ "names-tail": {
+  "diff": [
+   "-> \tffer",
+   "-> ffer       616d655f  text",
+   "+> \tetext",
+   "+> ffer       no match"
+  ],
+  "why": "issue #673: the shipped build prints the names of functions right"
+ },
+ "od-long": {
+  "diff": [
+   "-2001008:         256     1966592     1048576           0",
+   "-2001010:           0           0",
+   "+2001010:         256     1966592     1048576           0",
+   "+2001020:           0           0",
+   "-2001008:          400      7401000      4000000            0",
+   "-2001010:            0            0",
+   "+2001010:          400      7401000      4000000            0",
+   "+2001020:            0            0",
+   "-  10008:         0         0         1     20003",
+   "-  10010:         0         0",
+   "+  10010:         0         0         1     20003",
+   "+  10020:         0         0"
+  ],
+  "why": "issue #671: the shipped build prints the right address before each line"
+ },
+ "proc-behind": {
+  "diff": [
+   "-  6       0     0     0     0   0   0 00000000         ",
+   "+  6  out of range"
+  ],
+  "why": "issue #670: the slot behind the table is out of range in the shipped build"
+ },
+ "tty": {
+  "diff": [
+   "-     (^H,^X) out rtn: sioproc\u0001, brkint ignpar istrip icrnl ixon opost onlcr nl0 cr0 tab0 bs0 vt0 ff0 b9600 cs8 cread hupcl isig icanon echo echoe echok",
+   "+     (^H,^X) out rtn: sioproc , brkint ignpar istrip icrnl ixon opost onlcr nl0 cr0 tab0 bs0 vt0 ff0 b9600 cs8 cread hupcl isig icanon echo echoe echok",
+   "-     (^H,^X) out rtn: sioproc\u0001, brkint ignpar istrip icrnl ixon opost onlcr nl0 cr0 tab0 bs0 vt0 ff0 b9600 cs8 cread hupcl isig icanon echo echoe echok",
+   "+     (^H,^X) out rtn: sioproc , brkint ignpar istrip icrnl ixon opost onlcr nl0 cr0 tab0 bs0 vt0 ff0 b9600 cs8 cread hupcl isig icanon echo echoe echok"
+  ],
+  "why": "issue #673: the shipped build prints the names of functions right"
+ }
+}

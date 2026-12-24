@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 59 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 8 |
-| zeus | 3.21 | 278 |
+| zeus | 3.21 | 279 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -79,6 +79,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | cparse | `lib/cparse` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | cpio | `usr/bin/cpio` | common | `src/common/cmd/cpio` | zeus | 3.21 |
 | cpp | `lib/cpp` | common | `src/common/cmd/cc` | zeus | 3.21 |
+| crash | `etc/crash` | zeus | `src/zeus/cmd/crash` | zeus | 3.21 |
 | cref | `usr/bin/cref` | common | `src/common/cmd/cref` | zeus | 3.21 |
 | cron | `etc/cron` | common | `src/common/cmd/cron` | zeus | 3.21 |
 | crpost | `usr/lib/cref/crpost` | common | `src/common/cmd/cref` | zeus | 3.21 |

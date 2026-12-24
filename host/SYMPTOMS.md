@@ -160,22 +160,22 @@ Remedy:
      more (`<sgtty.h>`) gave all twelve frames. First make sure of the target list: one wrong entry finds nothing.
   12. One function with a word more or less although the module is right: a block with its own locals around a part of it
      (uucp ulockf.c onelock: the message and its length declared in a block around the write).
-Examples (128, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
+Examples (130, generated): LOAD cksum, LOAD dsum, acctcon2 _inflt, acctwtmp fseek, adb chkget, adb doprnt, adb
   printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas asmrel, chkin keyword,
   chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse
-  clocal, cparse tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, csh process, csh echo, csh setenv,
-  csh glob, csh dobackp, date main, datem date, datem tim, df printit, dumpzeus flusht, expr advance, flow mktrace, flow
-  tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks, gopt pushblk,
-  gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence, gopt indupdate,
-  gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW
-  _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, more
-  xprintf, more ttyin, passwd main, plz suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid,
-  scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce,
-  scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, sh exfile, shut broadcast, sld table16_entry, sld
-  index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str getseq, str listing, str append, str mailcopy,
-  str matchsev, tarzeus main, tarzeus putfile, time main, ttyconfig main, ttyconfig readdev, uimage putsym, uucico
-  pkopen, uucico onelock, uucp onelock, uulog onelock, uux onelock, uuxqt onelock, whois newuser, whois init, whois
-  lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+  clocal, cparse tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, crash rduarea, crash prod, csh
+  process, csh echo, csh setenv, csh glob, csh dobackp, date main, datem date, datem tim, df printit, dumpzeus flusht,
+  expr advance, flow mktrace, flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow,
+  gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach,
+  gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld
+  main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt,
+  libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz suffix, popt findcopy, prs read_mod, ps
+  access, rm interact, scparse defid, scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse
+  clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, sh
+  exfile, shut broadcast, sld table16_entry, sld index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str
+  getseq, str listing, str append, str mailcopy, str matchsev, tarzeus main, tarzeus putfile, time main, ttyconfig main,
+  ttyconfig readdev, uimage putsym, uucico pkopen, uucico onelock, uucp onelock, uulog onelock, uux onelock, uuxqt
+  onelock, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,
@@ -796,7 +796,7 @@ Examples (22, generated): adb stfind, adb runpcs, adb findsym, cas defsym, cas r
 
 ### S-TAIL  a common tail is shared (or kept twice)
 Keywords: tail merging, common tail, shared tail, merged, copy, which copy stays, comjump, xjump, rmove, D11,
-  return (p), goto ret, cross-jump
+  return (p), goto ret, cross-jump, return (-1)
 Seen: one copy of a tail where ours has two, or the other copy stays.
 Cause: tail merging of popt: which copy stays depends on iterate, comjump, rmove (`OLDCC.md`, D11, D20).
 Remedy: the number of jumps behind a statement decides (sucomp); `m->reg = n->reg = x` merges behind the first load
@@ -804,12 +804,14 @@ Remedy: the number of jumps behind a statement decides (sucomp); `m->reg = n->re
   Also: `p = l; return (p);` and `p = f(..); return (p);` in the arms cross-jump to the common return (cparse clocal);
   `goto ret` into the last case without a default (codgen rsfreeall); `for (;;)` with a copy in each arm: comjump keeps
   the earlier copy (doscopy dosout).
+  An arm that jumps to the end without loading the value (`cpl rr2,#-1; jr eq,END`): `if ((p = f()) == -1) return (p);`, not
+  `return (-1);`, which jumps to the load of another -1 (crash kseek, 2026-12-24).
 Examples (9, generated): adb runpcs, cas stenter, dqueuer dispatch, gopt operand, gopt bsize, gopt settmptable, gopt
   vnumber, look main, man main
 
 ### S-CALL-MERGED  one call in the original, two (or more) in the source
 Keywords: merged call, one call site, two calls, tail merging, comjump, ld r3,r2, ld r2,r3, copy and back, value stored twice, temporary
-  of ?:, conditional expression, argument in two arms, frame word, block far in front of its test, loop inversion, ZEUS 3.21
+  of ?:, conditional expression, argument in two arms, frame word, block far in front of its test, loop inversion, ZEUS 3.21, jump over an if, no match
 Seen: one call whose argument register is loaded in two arms (`ldk r7,#7; jr; ld r7,4(r14); call`), and something odd around it: the
   value goes into a frame temporary and a variable with a copy in between (`ld 4(r15),r2; ld r3,r2; ld 2(r15),r2; ld r2,r3`), or a
   small block (`ld k,#1; jr`) stands far in front of its test.
@@ -821,7 +823,11 @@ Remedy:
   2. Nested ifs with the call in every arm against one call with `?:` in the argument (codgen regargs, three calls of rclass).
   3. The way to it: many small forms compiled by the compiler of the original in one file and searched for the instructions
      (random bodies, 24000 in 76 s: argsize), then the shortest hit read.
-Examples (4, generated): codgen argsize, codgen regargs, scodgen regargs, scodgen argsize
+  4. An arm that jumps to the call of a LATER statement than expected (crash `ds`: "no match" jumps to the second printf, over its `if`):
+     the later statement stands inside the else, not behind the if (crash main, 2026-12-24).
+  5. `ld 2E(r15),r2; ld r3,r2; ld 1A(r15),r2; ld r7,r3` with no jump between store and call: `v = c ? f(a) : -1; g(v);`; with
+     `g(v = c ? f(a) : -1)` one copy is missing (crash main).
+Examples (5, generated): codgen argsize, codgen regargs, crash main, scodgen regargs, scodgen argsize
 
 ### S-JUMP-FORM  jp against jr, call against calr
 Keywords: jp, jr, call, calr, long jump, short jump, old cas, module, file, another file, reach, D17, module boundary,
@@ -886,7 +892,7 @@ Examples (13, generated): SEND getch, acctcom (library), chkin main, chkwhat mai
 ### S-DATA-BSS  the globals lie at other addresses
 Keywords: bss, globals, common, .comm, order of the globals, first mention, link order, declaration order, static,
   address distance, array size, initialised, = 0 is data, forward extern, last segment, 8 characters, symbol order,
-  PLZ order, hash order, slot, -H, PLZ variable, old cas, v0, v0p, increasing runs
+  PLZ order, hash order, slot, -H, PLZ variable, old cas, v0, v0p, increasing runs, hole, callout, coremap, header common
 Seen: the variables of the bss in another order; an array size off.
 Cause: commons are allocated in the order of first mention in link order (`KNOWLEDGE.md`, sld layout).
 First look whether the original has its symbols (`file`, or `nm`: a program of ZEUS that was not stripped): names, order and the module names
@@ -937,16 +943,20 @@ Remedy: the declarations in the order of the bss of the original (dcheck, sum, m
   number then stands in the code too (`(p2-p1)>8`, `buffer+8`), which bincmp masks: read the small constant pairs of
   `addresses` (`0008 -> 0040`). yacc's own order yylval, yyval, yyv (WEGA's Makefile of cpp had moved yylval behind yyv by
   sed; ZEUS keeps yacc's order).
-Examples (21, generated): adb printtrace, atrun main, chkin header, clist main, dcheck main, file type, gopt readmems,
-  lp main, lp_ban main, lp_nf main, more initterm, newgrp done, pcat getdict, ranlib main, script main, split main, sum
-  main, talk main, text main, text_nf main, unpack getdict
+  A hole in the commons where no variable of the program lies: a header that defines a table (`struct callo callout[NCALL];`, `map.h`,
+  `utsname.h`), unused by the program; its size tells the constant of the header of that day (crash: 600 bytes = NCALL 20, 2 maps of 50;
+  the header of 3.21 has 100). The order of the commons is that of their first mention in the objects, for those of one module the order
+  of the definitions: with this order the names need not be known (crash, 2026-12-24).
+Examples (23, generated): adb printtrace, atrun main, chkin header, clist main, crash prcallout, crash init, dcheck
+  main, file type, gopt readmems, lp main, lp_ban main, lp_nf main, more initterm, newgrp done, pcat getdict, ranlib
+  main, script main, split main, sum main, talk main, text main, text_nf main, unpack getdict
 
 <a id="library-and-link"></a>
 ## Library and link
 
 ### S-LIB-MEMBER  a libc function differs, or the library code is at other addresses
 Keywords: libc, library, member, libc-vN, oldlibc, libc.py, walk, place, printf, doprnt, _doprnt, link order, gap,
-  common pulls member, crt0, call target, C name, fegcvt, archive order, member sizes, not stripped, symbol table, nm, cc.PID
+  common pulls member, crt0, call target, C name, fegcvt, archive order, member sizes, not stripped, symbol table, nm, cc.PID, csystem, entry of a member
 Seen: the own code exact, the library part not; a member missing or one too many.
 Cause: the libc of the time (`HOWTO_reconstruct.md`, step 5; `old/lib/oldlibc`); ld takes a member for an undefined name,
   not for a common (`KNOWLEDGE.md`, ld).
@@ -968,6 +978,8 @@ Remedy: `host/recon/libc.py walk`, `host/recon/libc.py place PROG`; the printf/_
   old library (clear of ZEUS 3.21: ctype_ in libc-v4; only an unstripped program shows a member without code).
   Also: the floating point output: codgen writes `.extern __fltuse` for a module that uses floats, so the real fltioc
   must stand in front of the members that reference the dummy (units: fltioc 0_4 first in libc-v3).
+  No difference in the instructions, but one word of a call differs: another entry of the same member (crash: `csystem`, 16 bytes behind
+  `system`); compare the bytes when the listing says 0 differences (2026-12-24).
 Examples (19, generated): acctcms _fltuse, acctdusg fgets, acctmerg _fltuse, acctprc1 _fltuse, acctprc2 _fltuse, adb
   printf, adb doprnt, adb acnvt, ex printf, ex _align, fwtmp fgets, gopt f4_0000, gopt nullfn, makekey main, mkstr
   f0000, mkstr f0010, mkstr f0018, sh e3, wtmpfix ftell
@@ -976,7 +988,7 @@ Examples (19, generated): acctcms _fltuse, acctdusg fgets, acctmerg _fltuse, acc
 ## The original itself
 
 ### S-ODD-FORM  only an odd form gives the bytes
-Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forced form, guess, not plain, inc of a pointer's segment word, struct argument, 0(r15) against @r15
+Keywords: odd form, goto, dead code, if (0), unused label, unused variable, forced form, guess, not plain, inc of a pointer's segment word, struct argument, 0(r15) against @r15, ldk r4,#0 jr eq, & 0, flag 0, B_WRITE
 Seen: no plain form fits; the bytes need a goto, a dead statement, an unused label or variable.
 Seen also: texts in the data that no code uses, at the place of a function: `while (0) { printf(...); }` leaves the strings and no code (volcopy tapeck).
 Remedy: plain forms first; an odd form that fits is recorded as such in findings.json (and stays possible to replace by a
@@ -985,14 +997,17 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   the early return (`if (c == 0) return;`, LOAD puthex); for a goto into a loop `for (;;)` with the test and the return inside (upkeep change).
   Also (libdm by v1, 2026-12-23): `inc next,#1` on the segment word of a static pointer: `(*(int *)&next)++`; an argument register
   stored by `ld 0(r15),r7`, not `ld @r15,r7`: the parameter is a structure of two characters (swap).
-Examples (64, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
-  cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, dfilter main, eqn
-  bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt insrtlive,
-  gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld next_entry, ld
-  index16, ld load2, libdm _intty, libdm read, libdm write, libdm swap, nroff caserr, nroff casenr, passwd main, popt
-  rmove, popt usesreg, ps prcom, ps access, scodgen argscan, scparse buildtree, scparse optim, script main, sed fcomp,
-  sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, tarzeus dorep, troff
-  getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, volcopy tapeck, whois setstr
+  `ldk r4,#0; jr eq` with no instruction that sets the flags between: `x & 0 ? a : b` (a flag that is defined as 0, B_WRITE); popt
+  makes the ldk of `and r4,#0` and loses the flags (issue #668; crash prbufhdr, 2026-12-24).
+Examples (65, generated): LOAD cksum, SEND substr, SEND getn, acctdusg makdlst, bcheck chkdict, bcheck tstbit, cc main,
+  cc compile, codgen zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, crash init, dfilter main,
+  eqn bshiftb, eqn shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt
+  insrtlive, gopt setsym, gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld
+  next_entry, ld index16, ld load2, libdm _intty, libdm read, libdm write, libdm swap, nroff caserr, nroff casenr,
+  passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen argscan, scparse buildtree, scparse optim, script
+  main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout, sld ins_block, sld lay_out, strings main, tarzeus
+  dorep, troff getcw, uimage putsym, uimage readhdr, uimage setsects, uimage process, upkeep readc, volcopy tapeck,
+  whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, memory fault, segmentation violation, null pointer, address 0, copyright, 21f7, unstable, now and then, kernel differs
@@ -1011,17 +1026,18 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (113, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (119, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
-  cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags
-  yylex, cu main, datem main, datem date, daytime main, dumpzeus putitime, error unquote, ex dosub, expr rel, expr
-  compile, ff readdirs, ff monikers, ff format, ff error, file plzcom, file english, frec main, frec datablk, frec
-  saveblks, frec make, frec pave, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt
-  cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, libcurses
-  wdelch, libdm _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook,
-  passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot
-  getnmount, restorzeus main, restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen regargs, scparse
-  putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus putfile,
-  tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage
-  setsects, uimage process, uimage args, volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois
-  modify, whois field, whois any, whois update, whois unlock, xq parseopt
+  cerror2, codgen werror2, cparse putsym, cpio chartobin, crash prbufhdr, crash prcallout, crash prinode, crash hextol,
+  crash search, crash pseek, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags yylex, cu main, datem main,
+  datem date, daytime main, dumpzeus putitime, error unquote, ex dosub, expr rel, expr compile, ff readdirs, ff
+  monikers, ff format, ff error, file plzcom, file english, frec main, frec datablk, frec saveblks, frec make, frec
+  pave, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt
+  setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, libcurses wdelch, libdm _intty, libdm
+  symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz
+  doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main,
+  restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode,
+  sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape,
+  troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage
+  args, volcopy main, volcopy copy, volcopy fcopy, volcopy piperr, whois cpfile, whois modify, whois field, whois any,
+  whois update, whois unlock, xq parseopt

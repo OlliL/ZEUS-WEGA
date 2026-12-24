@@ -1,5 +1,5 @@
 # zeus/cmd: the commands only of ZEUS 3.21, and those WEGA developed itself (its own stand in ../../wega/cmd): dump, dumpdir, restor, tar; and those WEGA
-# does not have: ff, frec, volcopy; the others are in
+# does not have: crash (a directory), ff, frec, volcopy; the others are in
 # ../../common/cmd. A command with a single source file is a file here, as there; its compiler and libc are those of ../../common/cmd/Make.vars.
 #
 #   make                       build everything
@@ -25,20 +25,24 @@ AS = as
 CRT = ../../common/lib/libc/nonseg/crt
 
 PROGS = dump ff frec restor tar volcopy
+SUBDIRS = crash
 
 all: $(PROGS)
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
 
 .SUFFIXES:
 
 SHIPFLAGS = -O -DSHIPPED
 # as in ../../common/cmd/Makefile
-SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVL=scc SCCVZ=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
+SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVL=scc SCCVZ=scc SCCVW=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
 
 shipped:
 	$(MAKE) $(MAKEARGS) $(PROGS) $(SHIPCC)
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all $(SHIPCC)) || exit 1 ; done
 
 shipinstall: shipped
-	$(MAKE) $(MAKEARGS) install PREFIX=$(PREFIX) $(SHIPCC)
+	$(MAKE) $(MAKEARGS) install SUBDIRS= PREFIX=$(PREFIX) $(SHIPCC)
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) $(SHIPCC)) || exit 1 ; done
 
 # tar: tar.c 2.9 of 05/28/84, System III with the changes of Zilog; ccvm, the libc of the system
 tar.o: tar.c
@@ -120,8 +124,10 @@ install: $(PROGS)
 	cp ff         $(PREFIX)/etc/ff      ; $(STRIP) $(PREFIX)/etc/ff ; chmod 754 $(PREFIX)/etc/ff
 	cp frec       $(PREFIX)/etc/frec    ; $(STRIP) $(PREFIX)/etc/frec ; chmod 754 $(PREFIX)/etc/frec
 	cp restor     $(PREFIX)/etc/restor  ; $(STRIP) $(PREFIX)/etc/restor ; chmod 754 $(PREFIX)/etc/restor
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)) || exit 1 ; done
 
 clean:
 	rm -f $(PROGS) dump.o ff.o frec.o restor.o tar.o volcopy.o sread.o swrite.o scrt0.o crt0-dump.o crt0-dump.s crt0-ff.o crt0-ff.s crt0-frec.o crt0-frec.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
 
 .PHONY: all shipped shipinstall install clean

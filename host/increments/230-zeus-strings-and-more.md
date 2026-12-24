@@ -111,11 +111,14 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
   (in no manual), the sentence "FILE begins", <sys/stat.h>; one unused long in the frame. Issues #634 (last -f FILE NAME), #635, #636 (leave).
 - Place of the sources (owner 2026-12-24): what is in `src/wega` now stays there; when ZEUS has the same command, ZEUS's always goes to `src/zeus` beside it. Whether anything
   moves to `src/common` is decided only at the very end of the whole project.
+- crash is done (2026-12-24): 14 modules in `src/zeus/cmd/crash`, base the crash of the Plexus (System III); sccvw, `sld -z`, the libc of the system. New in ZEUS: the
+  tables of the segmented kernel, flock, hbuf, pd, the hexadecimal formats, the translation of virtual addresses of a dump by the image of the MMU (seek.c, no version
+  string). The corpus reads a small dump made by `compare/crash/mkdump.py`. Issues #668 (popt) to #677.
 - frec is done (2026-12-24): System V Release 2 with the seek of the cartridge tape and `-l`; ccvm (ccvw, ccvl the same), `ld -i`. Issues #663 to #667. It reads the tapes
   of `finc` too, which is not on the disks of ZEUS 3.21.
 - volcopy is done (2026-12-24): System V 4.9 (PDP-11) with the tapes of Zilog, sccvz, `sld -i -z`; not stripped, so the names are the real ones; scrt0.o from its
   PLZ source with the copyright of 3.21 (scrt0vc.s), sread and swrite (system calls 65, 66) in files of their own. Issues #658 to #662.
 - tar, dumpdir, killall, dump, restor, ff are done (2026-12-24): tar ccvm; dump, restor ccvz with `ld -i`; killall and ff segmented (killall sccvw, `sld -z`; ff sccvl,
   `sld -i -z`); all by the libc of the system. ff is that of System V Release 2 with its tables in pieces of a segment (mkseg). Issues #642 to #657.
-- next, when checkall is green (order 2026-12-24): tar, killall, dump, restor, dumpdir, volcopy, ff, frec, crash, then nroff and troff. What does not become identical is put aside with its
+- next, when checkall is green (order 2026-12-24): tar, killall, dump, restor, dumpdir, volcopy, ff, frec, crash (all done), then nroff and troff. What does not become identical is put aside with its
   measurements (no new compiler; a new switch only in vz); acctcom stays put aside.
