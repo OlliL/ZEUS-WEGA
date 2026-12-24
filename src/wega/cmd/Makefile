@@ -27,6 +27,9 @@ CFLAGS = -O
 PREFIX = /
 SLIBC = ../../common/lib/libc/build/seg/slibc.a
 SCRT0 = ../../common/lib/libc/build/seg/scrt0.o
+# the libc.a and the plain crt0.o of the system (3.21), not those of the root the tools run in
+LIBC_SYS = ../../common/lib/libc/build/nonseg/libc.a
+CRT0_SYS = ../../common/lib/libc/build/nonseg/crt0.o
 CRT = ../../common/lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o), copied by the cp of the guest ($(RUN):
 # the emulator; empty on WEGA itself); SHIP: -DSHIPPED for the rules that do not take CFLAGS (empty in the byte-identical build)
@@ -51,7 +54,7 @@ SHIPCC = PLZ= OLDV7= NOOPT=-DSHIPPED SHIP=-DSHIPPED LINTINC= CCS=cc CRT0MODE=1 C
 	LIBC_V11=/lib/libc.a LIBC_V7=/lib/libc.a LIBC_V8=/lib/libc.a LIBC_V9=/lib/libc.a LIBC_V12=/lib/libc.a \
 	LIBC_V13=/lib/libc.a LIBC_V15=/lib/libc.a LIBC_V16=/lib/libc.a LIBPW=/usr/lib/libPW.a \
 	LIBPW_V1=/usr/lib/libPW.a TERMLIB=/usr/lib/libtermlib.a LIBCISAM=/usr/lib/libcisam.a SLIBC=/lib/slibc.a \
-	SCRT0=/lib/scrt0.o
+	SCRT0=/lib/scrt0.o LIBC_SYS=/lib/libc.a CRT0_SYS=/lib/crt0.o
 
 # SHIPT, shipinstall: as in ../../common/cmd/Makefile
 SHIPT = all
@@ -158,23 +161,23 @@ bd: bd.c
 
 dump.o: dump.c
 	$(CC) $(CFLAGS) -c $(INC) dump.c
-dump: dump.o
-	$(LD) -e start -o $@ /lib/crt0.o dump.o -lc
+dump: dump.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dump.o $(LIBC_SYS)
 
 dumpdir.o: dumpdir.c
 	$(CC) $(CFLAGS) -c $(INC) $@ dumpdir.c
-dumpdir: dumpdir.o
-	$(LD) -e start -o $@ /lib/crt0.o dumpdir.o -lc
+dumpdir: dumpdir.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) dumpdir.o $(LIBC_SYS)
 
 restor.o: restor.c
 	$(CC) $(CFLAGS) -c $(INC) $@ restor.c
-restor: restor.o
-	$(LD) -e start -o $@ /lib/crt0.o restor.o -lc
+restor: restor.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) restor.o $(LIBC_SYS)
 
 tar.o: tar.c
 	$(CC) $(CFLAGS) -c $(INC) $@ tar.c
-tar: tar.o
-	$(LD) -e start -o $@ /lib/crt0.o tar.o -lc
+tar: tar.o $(CRT0_SYS) $(LIBC_SYS)
+	$(LD) -e start -o $@ $(CRT0_SYS) tar.o $(LIBC_SYS)
 
 # gld: /bin/gld (segmented), the loader of the segmented programs, "wega 6/22/88 09:30 gld.c V1.0 (C) ZFT-KEAW" (its
 # identification string; no SCCS stamp, no crt0 stamp). WEGA's own development; the source is the lld of the Akademie
@@ -215,6 +218,6 @@ crt0-dfilter.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 crt0-dfilter.o: crt0-dfilter.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ crt0-dfilter.s; fi
 
-/lib/libc.a /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
+/lib/libc.a /lib/crt0.o /lib/slibc.a /lib/scrt0.o /usr/lib/libtermlib.a /usr/lib/libPW.a /usr/lib/libcisam.a:
 
 .PHONY: all shipped subdirs clean install

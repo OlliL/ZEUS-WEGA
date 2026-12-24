@@ -60,7 +60,7 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    (_NFILE 20: oldlibc data 0_1, libc-v21, slibc-v14, and fdfopen of libPW-v1, which oldlibPW now makes itself from the source
    of src instead of taking the object of src/common/lib/libPW); the other 18 are gone (14 were the same as src/wega/head). Every
    product of old/ is then as before but for the dates in the headers of the archive members; ZEUS: 182 identical as before.
-2. [ ] libc and slibc of ZEUS: the members by their SCCS lines against WEGA's; new members; the order of the archives.
+2. [x] libc and slibc of ZEUS: the members by their SCCS lines against WEGA's; new members; the order of the archives.
    2026-12-22, measured: libc.a of ZEUS 181 members (165 as WEGA's, 14 other: getgrent doscan printf doprnt filbuf endopen data
    ctime crypt malloc errlst qsort ulimit Library.SC; new dial, syscon; mpx gone), slibc.a 185 (172 as WEGA's; other printf doprnt
    filbuf data ctime crypt malloc errlst ulimit sprofil Library.SC; new dial, syscon; mpx, chkseg gone); the order of the others kept.
@@ -107,7 +107,7 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    8/28/84, scan1.c 1.4 9/5/84; corrected 2026-12-22: not gone, only in another form). cpp (2026-12-22): WEGA's source with ZEUS's
    SCCS strings, by ccvz (ccvw the same), ZEUS's headers, libc-v15 (libc.py walk: no gap) and ZEUS's crt0.o: byte-identical; the
    growth of the passes is largely the libc of 1984.
-3. [ ] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
+3. [x] The compiler: cpp, cparse, codgen, popt (both systems), the drivers cc and scc; then cas, ld, sld, ar; yacc and lex.
    Done 2026-12-22: cpp, popt, spopt byte-identical with ZEUS (cmp in the tree): WEGA's sources with ZEUS's changes, built by
    ccvz (ZEUS's own cc gives the same objects), linked with the crt0.o of the libc and libc-v15 (libc.py walk; malloc 3.3 of
    old/lib/libc with Zilog's SCCS string, the ZEUS form). cpp: 64 significant characters (buffer, the name compare), the
@@ -170,6 +170,10 @@ The compiler, the assembler, the loaders and every library of ZEUS 3.21 byte-ide
    padding of negative numbers in the slibc of ZEUS 3.21 (issue #609), corpus and host port follow the shipped build, 18 of 18.
 5. [ ] `src/common` is on vw (205 step 6): a package goes to the system's compiler and libc where ZEUS built it anew (measured against
    ZEUS); `src/wega` is always on the system's.
+   `src/common`: done by 230 and 240 (every program has the compiler and the libc that give ZEUS's bytes). `src/wega/cmd` (2026-12-24): tar, dump, dumpdir, restor link
+   the libc.a and crt0.o of the build (LIBC_SYS, CRT0_SYS), no longer those of the root the tools run in (WEGA 3.1); these binaries pass their corpora on WEGA. uucp (uusend, uusetty)
+   and learn (lcount) are on ccvw on purpose. Left, a question for the owner: getud, putud, bcmp, bd are linked by `cc`, the one of the WEGA 3.1 root, with its libc
+   (their rules patch the name of a scratch file at a fixed offset of the bytes of WEGA 3.1). The shipped build is on the system's compiler and libc everywhere.
 
 ## Decisions
 

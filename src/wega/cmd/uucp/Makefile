@@ -1,7 +1,7 @@
 # uucp: what only WEGA has beside the uucp of ZEUS 3.21 (../../../common/cmd/uucp): uusend (the uusend.c of 2.11BSD, RECOVER, with
 # the changes of WEGA, see the file), uusetty (setty.c, D. Gierth
 # 02/22/89; written from the binary, which is not stripped) and the files L-cmds (the commands uuxqt may run: the list of WEGA's
-# L-cmd under the name ZEUS's uuxqt reads) and SQFILE; built by the shipped cc with /lib/libc.a
+# L-cmd under the name ZEUS's uuxqt reads) and SQFILE; built by ccvw
 #
 #   make install PREFIX=dir    install below dir/ (the modes of the WEGA root)
 
