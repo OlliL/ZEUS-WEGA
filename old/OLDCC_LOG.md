@@ -3763,3 +3763,11 @@ file is in the history before it.
 - Every call of ccv0, ccv0a, ccv0z, ccv0p of a whole build (453) made again with it: only backgammon.o and done.o, subr.o of adventure differ (the unstripped xstr differs by 2 bytes from run to
   run, with the old pass too).
 - Left: adventure liq2; backgammon prtmov (the address of the argument `moves[k].mov[n]` computed in r2, ours in r5) and eval (`newtry+25-first`: one constant 58).
+
+## 2026-12-24: source forms for the last places of backgammon and adventure (6 each, none fits)
+- prtmov (ccv0): `moves[k].mov[n]`, `+0`, `(moves+k)->mov[n]`: the address in r5; `*(moves[k].mov+n)`, `*(n+moves[k].mov)`: in a scratch register, but the factors in the other order and the address
+  added (`add r3,r2; ld r5,@r3`); `.pos[n+4]`: no. The original: (index + member) + 2*n in r2, `ld r5,_moves(r2)`. As OLD_D5A does for an element of a local array.
+- eval (ccv0): `newtry+25-first`: -2*first + 50 + 8 + fp; `newtry+(25-first)`, `&newtry[25-first]`, `(25-first)+newtry`: 2*(25-first) + 8 + fp; `&newtry[25]-first`, `newtry-first+25`: the
+  address first. The original: (58 - 2*first) + fp.
+- liq2 (ccv0z): the terms and factors in four orders, `p/2` without its parentheses: rr0 first. `int r; r = ...; return(r);`: the first product and the quotient in the pairs of the original (rr2, rr0),
+  the second product not (rr4, the original again rr0), and a frame the original has not.
