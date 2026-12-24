@@ -352,7 +352,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/neqn` | binary E711 | `src/common/cmd/text/neqn.d` | partial | ccv0 | libc-v1.a |
 | `usr/bin/news` | binary E707 | `src/common/cmd/news` | partial | ccvw | libc-v21.a |
 | `usr/bin/nq` | binary E711 | `src/common/cmd/queuer` | partial | ccvw | libc.a |
-| `usr/bin/nroff` | binary E711 | `src/common/cmd/text/roff.d` | partial | ccv1m | libc-v9.a |
+| `usr/bin/nroff` | binary E711 | `src/common/cmd/text/roff.d` | partial | ccvw | - |
 | `usr/bin/nroffv7` | binary E711 | `src/common/cmd/text/roffv7.d` | partial | ccvm | libc-v21.a |
 | `usr/bin/objdu` | binary E707 | `src/common/cmd/objdu.c` | partial | ccvm | libc-v21.a |
 | `usr/bin/objhdr` | binary E707 | `src/common/cmd/objhdr.c` | partial | ccvm | libc.a |
@@ -390,7 +390,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/bin/talk` | binary E707 | `src/common/cmd/talk.c` | partial | ccv0 | libc-v1.a |
 | `usr/bin/tbl` | binary E711 | `src/common/cmd/text/tbl.d` | partial | ccvm | libc-v21.a |
 | `usr/bin/timex` | binary E707 | `src/common/cmd/timex.c` | partial | ccv1 | libc-v9.a |
-| `usr/bin/troff` | binary E711 | `src/common/cmd/text/troff.d` | partial | ccv0 | libc-v1.a |
+| `usr/bin/troff` | binary E711 | `src/common/cmd/text/roff.d` | partial | ccvw | - |
 | `usr/bin/troffv7` | binary E711 | `src/common/cmd/text/roffv7.d` | partial | ccvm | libc-v9.a |
 | `usr/bin/true` | text | `src/common/cmd/true.sh` | partial | - | - |
 | `usr/bin/tsort` | binary E707 | `src/common/cmd/tsort.c` | partial | ccvm | libc-v21.a |
@@ -563,7 +563,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/slibtermlib.a` | archive | `src/common/lib/libtermlib` | partial | sccv1 | n/a (archive) |
 | `usr/lib/slibu8000.a` | archive | `src/?` | partial | - | - |
 | `usr/lib/spell` | binary E707 | `src/common/cmd/spell` | partial | ccv0 | libc-v1.a |
-| `usr/lib/suftab` | data | `src/common/cmd/text/roff.d` | exact | ccv1m | libc-v9.a |
+| `usr/lib/suftab` | data | `src/common/cmd/text/roff.d` | exact | ccvw | - |
 | `usr/lib/tabset/std` | data | `src/common/cmd/tabset` | exact | - | - |
 | `usr/lib/tabset/vt100` | data | `src/common/cmd/tabset` | exact | - | - |
 | `usr/lib/term/tab-12` | data | `src/common/cmd/text/roff.d/terms.d` | exact | ccvw | - |

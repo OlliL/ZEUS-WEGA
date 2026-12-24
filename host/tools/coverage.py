@@ -146,6 +146,8 @@ def installed_by(rel):
     name = os.path.basename(rel)
     d = os.path.dirname(rel)
     for src, text in _INSTALLS:
+        if src.startswith('wega/' if ZEUS else 'zeus/'):	# the other system installs nothing here
+            continue
         if re.search(r'\$\(PREFIX\)/+%s(\s|$)' % re.escape(rel), text):
             return src
         if d and re.search(r'^\s*-?cp\b[^\n]*\b%s\b[^\n]*\$\(PREFIX\)/+%s/?\s*$' % (re.escape(name), re.escape(d)), text, re.M):
@@ -166,11 +168,21 @@ def installed_by(rel):
 
 def find_source(rel):
     """the path below src/ of the source of a root file, or None"""
-    p = zeus_source(rel) if ZEUS else None
+    p = (zeus_source(rel) if ZEUS else None) or data_source(rel)
     if p:
         return p
     p = _find_source(rel)
     return newp(p) if p else zeus_source(rel)	# WEGA too has a few from there (nroff, troff)
+
+
+def data_source(rel):
+    """data that a loop of the Makefile installs by whole directories: the lessons of learn (some by system), the lists of quiz"""
+    for pre, dirs in (('usr/lib/learn/', ('zeus/cmd/learn/lessons/' if ZEUS else 'wega/cmd/learn/lessons/', 'common/cmd/learn/lessons/')),
+                      ('usr/games/', ('common/cmd/games/',))):
+        for d in dirs if rel.startswith(pre) else ():
+            if '/' in rel[len(pre):] and os.path.isfile(os.path.join(SRC, d + rel[len(pre):])):
+                return d + rel[len(pre):]
+    return None
 
 
 def zeus_source(rel):

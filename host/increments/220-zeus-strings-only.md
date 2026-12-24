@@ -2,7 +2,7 @@
 
 ## Status
 
-active (2026-12-23). Planned 2026-12-22 (increment 200, stage 2 of the owner).
+done (2026-12-24). Planned 2026-12-22 (increment 200, stage 2 of the owner).
 
 ## Goal
 
@@ -30,7 +30,7 @@ stamps and copyright, for both systems (owner 2026-12-22: no distinction between
 1. [x] The strings of ZEUS into the sources (the SCCS lines, the crt0 list).
 2. [x] The programs that miss only a few bytes behind that; what differs by system (`#ifdef ZEUS`, `src/vdef.sh`).
 3. [x] The text files: ZEUS's; the lines of a system by `src/common/etc/sys.sh`; the word lists of spell; the macro packages of System V.
-4. [ ] The corpora of the identical programs on ZEUS (`SYSTEM = 'zeus'`, `VERSION = '3.21'`); a full checkall.
+4. [x] The corpora of the identical programs on ZEUS (`SYSTEM = 'zeus'`, `VERSION = '3.21'`); a full checkall.
 
 ## Decisions
 
@@ -54,3 +54,6 @@ stamps and copyright, for both systems (owner 2026-12-22: no distinction between
 - 2026-12-23: checkall -b (s220b): all of ZEUS's files as listed but `llib-lc.ln`: the text of ZEUS has the comment and /*LINTLIBRARY*/ in two
   lines, the sed of the Makefile is gone (identical). The 177 corpora on ZEUS_ROOT: the expectations that named WEGA's tree adapted (utmp hidden by
   `.wh.utmp`, whoami, whatis, sact, the mode of mvdir); `ENV` of corpus.py takes None (as: TZ moves the stack its nest cases overflow).
+- 2026-12-24: the full checkall (n243, commit 9f3e5953): 1195 files identical with ZEUS 3.21, all 647 corpus lines green but uuxqt on ZEUS (case run-remote-tilde): a race of the case, two uucico run at the end, and the one
+  writes LOCKED while the other holds the system. The case has no such system any more; operators had one too (`echo a & date` in the original of WEGA). uuxqt then
+  green in every one of three complete runs per system and in 20 to 40 runs of each of the two cases. Increment done.

@@ -128,15 +128,14 @@ expect: output contains '/usr/work/result hans - D.otherO'
 expect: output contains '/usr/spool/uucp/out hans - D.thirdO'
 
 == run-remote-tilde
-# the output of a command to another system in ~/: the name is checked as it is and refused (badfiles stays set for the X. files read after it)
+# the output of a command to another system in ~/: the name is checked as it is and refused (badfiles stays set for the X. files read after it).
+# other and third are not in L.sys: two uucico run at the end (of uux and of uuxqt), with a system to call one of them now and then found it LOCKED by the other
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
 hans::50:7::/usr/hans:/bin/sh
 -- L/usr/lib/uucp/L.sys
 WEGA_A Any tty7 9600 tty7 "" login:
-other Never tty7 9600 tty7 "" login:
-third Never tty7 9600 tty7 "" login:
 -- L/usr/lib/uucp/USERFILE
 , /
 -- L/usr/lib/uucp/L-cmds
@@ -656,7 +655,8 @@ step: sh -c 'cat /usr/work/out?'
 step: sh -c 'cd /usr/spool/uucp; ls; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
 
 == operators
-# the commands behind ; | ^ & are looked up too, each; one in ` ` is not, unless it is the first word
+# the commands behind ; | ^ & are looked up too, each; one in ` ` is not, unless it is the first word (& with true, which prints nothing:
+# the two run at the same time)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
@@ -685,7 +685,7 @@ C echo a ^ cat
 -- L/usr/spool/uucp/X.WEGAX0004
 U hans WEGA
 O /usr/work/out3 WEGA
-C echo a & date
+C echo a & true
 -- L/usr/spool/uucp/X.WEGAX0005
 U hans WEGA
 O /usr/work/out4 WEGA

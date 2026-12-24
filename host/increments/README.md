@@ -49,7 +49,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 205 | [The tool chain of WEGA 3.1 as an old version (vw)](205-wega31-toolchain-old.md) | done 2026-12-22 |
 | 207 | [The frame for two systems: WEGA 3.1 and ZEUS 3.21 side by side](207-two-systems-frame.md) | done 2026-12-22 |
 | 210 | [ZEUS 3.21: the compiler and all libraries](210-zeus-compiler-libs.md) | open (active) |
-| 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | active |
+| 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | done 2026-12-24 |
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | active |
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | rests until 230 is done (learn and the games are in) |
@@ -61,7 +61,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 ## For the next session (written 2026-12-24; take out what is done)
 
-220 is closed as soon as the full checkall of 2026-12-24 (n243) is green (then COVERAGE.md, COVERAGE_ZEUS.md and `oldcc.sh matrix check` in its tree). The order from here, nothing is begun without the word of the owner:
+220 is done. The order from here, nothing is begun without the word of the owner:
 
 1. **230, first**: `acctcom` and `acctdusg` ([230](230-zeus-strings-and-more.md), "Put aside"): byte-identical, or a decision of the owner. Then 230 is done.
 2. **240 rests until then.** There: `arithmetic`, `backgammon`, `hangman` ([240](240-zeus-developments.md), "Put aside"); not begun: `vhm` (libc-v1 fits), `adventure` (no source
