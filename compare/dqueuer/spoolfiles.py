@@ -1,7 +1,12 @@
 """The files of the spooler that hold more than what the program set, for the corpora of dqueuer, nq and xq: their structures are locals written whole
 (issues #494, #304), so behind the end of each string and in the members not set stands what the stack held, another value with another libc or
 compiler; and the backend a case makes with cc: its bytes are those of the libc.a of the tree."""
+import re
 import struct
+
+# a request that was printed while the daemon read the directory (issue #641): only a file that is gone gives the three together, now and then under load
+GONE = (r'[^\n]* 131 error linking out a bad file \(Warning\)\n[^\n]* 132 error unlinking a bad file \(Warning\)\n'
+        r'[^\n]* 033 error while trying to open a req file \(Warning\)\n')
 
 
 def active(d):
@@ -24,7 +29,9 @@ def normalize(name, data):
     """a status of 30 bytes is that of a device that has printed nothing: Dstatus and the empty Dform (device() of qparse.c sets nothing else; retrys only
     the daemon). acf and de: the copies the cases bad-files make"""
     if not isinstance(data, bytes):
-        return data
+        return re.sub(GONE, '', data) if isinstance(data, str) else data
+    if name.endswith('spool/queuer/logfile'):
+        return re.sub(GONE.encode(), b'', data)
     if name.endswith(('spool/queuer/activeconfig', 'spool/queuer/acf')) and len(data) >= 18:
         return active(data)
     if ('spool/queuer/statusdir/' in name and ':' in name or name.endswith('spool/queuer/de')) and len(data) == 30:

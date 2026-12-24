@@ -1090,6 +1090,7 @@ step: /usr/bin/nq /usr/spool/queuer/in/g
 host: cd "$Z8K_OVERLAY/usr/spool/queuer/requestdir"; set R*; printf '\000\005\043\303\106\144' | dd of=$1 bs=1 seek=314 conv=notrunc 2>/dev/null; printf '\000\005' | dd of=$2 bs=1 seek=314 conv=notrunc 2>/dev/null
 step: /usr/bin/xq
 step: /usr/bin/xq -q lpr:1 -Ud
+host: i=0; while [ `ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -c "^R"` -gt 1 ] && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until the first is printed
 step: /usr/bin/xq
 step: dqueuer -k
 step: /bin/cat /usr/spool/queuer/out
@@ -1252,7 +1253,9 @@ host: printf 'Qlpr,R,N,S\nD1,R,/usr/spool/queuer/out,/usr/lib/be -neu\nQzwei,R,N
 step: dqueuer -r
 host: printf '\000\000' | dd of="$Z8K_OVERLAY/usr/spool/queuer/statusdir/zwei:1" bs=1 seek=18 conv=notrunc 2>/dev/null
 step: /usr/bin/xq -q lpr:1 -Ud
+host: i=0; while ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -q "^R" && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed
 step: /usr/bin/nq -q zwei /usr/spool/queuer/in/f
+host: i=0; while ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -q "^R" && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed
 step: /usr/bin/xq
 host: echo unsinn > "$Z8K_OVERLAY/usr/spool/queuer/config"
 step: dqueuer -r

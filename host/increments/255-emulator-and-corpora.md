@@ -55,6 +55,7 @@ open (after 250; planned 2026-12-24, owner). **Entries are added all the time**,
 | `mkmachine.py` for the kernel of ZEUS: the memory of the machine (process table and the rest) | whodo, mandbmgr: run on WEGA only; later every program that reads /dev/kmem on ZEUS (ps, pstat) | 235 |
 | an answering peer (`machine: line tty2 SCRIPT` could play it; a case, perhaps nothing to build) | talk (timout, ex) | 176, `findings.json` |
 | tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |
+| `settle` (corpusrun.py) takes a daemon for done when its processes sleep twice 0.1 s apart: under load a chain of processes can stand still that long and go on (seen about once in 1000 cases) | dqueuer `reparse`, `request-dispatched` (they wait in a host line now); every case with a daemon | checkall of 2026-12-24 |
 | more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
 | files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
 
