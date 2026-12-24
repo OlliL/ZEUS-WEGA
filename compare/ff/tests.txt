@@ -1,0 +1,98 @@
+# The cases of the corpus of ff (compare/ff/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/ff.c, man =
+# /usr/man/manM/ff.M of ZEUS. The clock stands at 600000000, the files of the prefix have the time 500000000 (1157 days before).
+
+== all
+# man: the names and i-numbers of all files of the file system
+-- case
+step: ff /dev/rz
+expect: exit 0
+
+== no-inode
+# man: I: without the i-numbers
+-- case
+step: ff -I /dev/rz
+
+== size-owner
+# man: s, u: the size and the name of the owner too
+-- case
+step: ff -su /dev/rz
+
+== prefix
+# man: p: a prefix for the names
+-- case
+step: ff -p /mnt /dev/rz
+
+== links
+# man: l: the further names of files with several links. src (format): with s and u the size and the owner of a further name are what stands at
+# address 0. Here the entry /dir/a2 is written over that of /dir/b (block and place found by the name)
+-- case
+host: python3 -c "d = bytearray(open('z.img', 'rb').read()); i = d.index(b'\0\6b' + bytes(13)); d[i:i + 16] = b'\0\5a2' + bytes(12); n = 1024 + 64 * 4; d[n + 2:n + 4] = b'\0\2'; open('z.img', 'wb').write(d)"
+step: ff -l /dev/rz
+step: ff /dev/rz
+
+== inodes
+# man: i: only the files with these i-numbers. src: a number that is not positive is ignored with a message
+-- case
+step: ff -i 5,6 /dev/rz
+step: ff -i 7,0,x /dev/rz
+
+== days
+# man: a, m, c: the days since the access, the change of the file, of the i-node: more, less, exactly
+-- case
+step: ff -m +1000 /dev/rz
+step: ff -m -1000 /dev/rz
+step: ff -m 1157 /dev/rz
+step: ff -a -1200 -c +1000 /dev/rz
+
+== newer
+# man: n: newer than the file
+-- case
+host: : > new && touch -d '1970-01-02 UTC' new && : > late
+step: ff -n new /dev/rz
+step: ff -n late /dev/rz
+
+== bad-values
+# src: a value of 0 is refused
+-- case
+step: ff -a 0 /dev/rz
+step: ff -m x /dev/rz
+step: ff -c 0 /dev/rz
+step: ff -n nonex /dev/rz
+
+== many
+# src (monikers, xdname): more files than one block of i-nodes
+-- case
+host: for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do python3 $WEGA_HOST/tools/wegafs.py put z.img /dir/f$i fn 644 $i 3 $((590000000 + i * 86400)) 2>/dev/null || { echo $i > fn; python3 $WEGA_HOST/tools/wegafs.py put z.img /dir/f$i fn 644 $i 3 $((590000000 + i * 86400)); }; done
+step: ff -su /dev/rz
+step: ff -m -100 /dev/rz
+
+== debug
+# src: d: the numbers of the tables, every block read
+-- case
+step: ff -d /dev/rz
+
+== errors
+# src: no such file, not a special file, an unknown key
+-- case
+step: ff /dev/nonex
+step: ff /etc/passwd
+step: ff -z /dev/rz
+
+== pieces
+# src (monikers, saveinod): the list of the selected files is in pieces of 8000; behind the last file of the first one the original reads
+# behind its segment: it dies
+-- case
+host: python3 $WEGA_HOST/../compare/ff/bigfs.py z.img 8100 3000
+step: ff /dev/rz
+
+== limit
+# src (super, exceed): the list of the directory blocks holds 10 % of the blocks of the file system; more is an error
+-- case
+host: python3 $WEGA_HOST/../compare/ff/bigfs.py z.img 1000 20
+step: ff /dev/rz
+
+== large-size
+# src (format): the size is printed as an int; the name of a file is the format of a printf
+-- case
+host: python3 -c "print('h' * 39999)" > fh && for n in long p%d%d q%%; do python3 $WEGA_HOST/tools/wegafs.py put z.img /$n fh 644 3 3 500000000; done
+step: ff -s /dev/rz

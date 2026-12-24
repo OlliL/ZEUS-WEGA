@@ -1,4 +1,5 @@
-# zeus/cmd: the commands only of ZEUS 3.21, and those WEGA developed itself (its own stand in ../../wega/cmd): dump, dumpdir, restor, tar; the others are in
+# zeus/cmd: the commands only of ZEUS 3.21, and those WEGA developed itself (its own stand in ../../wega/cmd): dump, dumpdir, restor, tar; and those WEGA
+# does not have: ff; the others are in
 # ../../common/cmd. A command with a single source file is a file here, as there; its compiler and libc are those of ../../common/cmd/Make.vars.
 #
 #   make                       build everything
@@ -17,9 +18,11 @@ INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 VDEF = -DZEUS
 # the libc of the system and the start-up files, seen from here
 LIBC_SYS = ../../common/lib/libc/build/nonseg/libc.a
+SLIBC_SYS = ../../common/lib/libc/build/seg/slibc.a
+SCCVL = sccvl
 CRT = ../../common/lib/libc/nonseg/crt
 
-PROGS = dump restor tar
+PROGS = dump ff restor tar
 
 all: $(PROGS)
 
@@ -27,7 +30,7 @@ all: $(PROGS)
 
 SHIPFLAGS = -O -DSHIPPED
 # as in ../../common/cmd/Makefile
-SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" LIBC_SYS=/lib/libc.a
+SHIPCC = SHIP=-DSHIPPED CRT0MODE=1 CC=cc SCC=scc CAS=cas LD=ld SLD=sld CCVM=cc CCVZ=cc CFLAGS="$(SHIPFLAGS)" SCCVL=scc LIBC_SYS=/lib/libc.a SLIBC_SYS=/lib/slibc.a
 
 shipped:
 	$(MAKE) $(MAKEARGS) $(PROGS) $(SHIPCC)
@@ -56,6 +59,19 @@ restor.o: restor.c
 restor: crt0-restor.o restor.o $(LIBC_SYS)
 	$(LD) -i -e start -o $@ crt0-restor.o restor.o $(LIBC_SYS)
 
+# ff: ff.c 1.2 of 05/28/84, System V with the tables of Zilog in pieces of a segment; sccvl, the start-up file with the common _environ
+ff.o: ff.c
+	$(SCCVL) $(CFLAGS) -c $(INC) ff.c
+
+ff: crt0-ff.o ff.o $(SLIBC_SYS)
+	$(SLD) -i -z -e start -o $@ crt0-ff.o ff.o $(SLIBC_SYS)
+
+crt0-ff.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
+	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` | sed -e 's/^	ldl	<<[0-9]>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@
+
+crt0-ff.o: crt0-ff.s
+	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/scrt0.o $@; else $(CAS) -u -o $@ crt0-ff.s; fi
+
 crt0-dump.s crt0-restor.s crt0-tar.s: $(CRT)/crt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` > $@
 
@@ -73,9 +89,10 @@ install: $(PROGS)
 	cp tar        $(PREFIX)/bin/tar     ; $(STRIP) $(PREFIX)/bin/tar ; chmod 755 $(PREFIX)/bin/tar
 	cp dump       $(PREFIX)/etc/dump    ; $(STRIP) $(PREFIX)/etc/dump ; chmod 754 $(PREFIX)/etc/dump
 	cp dumpdir.sh $(PREFIX)/etc/dumpdir ; chmod 4755 $(PREFIX)/etc/dumpdir
+	cp ff         $(PREFIX)/etc/ff      ; $(STRIP) $(PREFIX)/etc/ff ; chmod 754 $(PREFIX)/etc/ff
 	cp restor     $(PREFIX)/etc/restor  ; $(STRIP) $(PREFIX)/etc/restor ; chmod 754 $(PREFIX)/etc/restor
 
 clean:
-	rm -f $(PROGS) dump.o restor.o tar.o crt0-dump.o crt0-dump.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
+	rm -f $(PROGS) dump.o ff.o restor.o tar.o crt0-dump.o crt0-dump.s crt0-ff.o crt0-ff.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
 
 .PHONY: all shipped shipinstall install clean

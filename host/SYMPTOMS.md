@@ -40,6 +40,8 @@ Remedy:
   3. A program of the shipped compiler with an old libc: the libc first (S-LIB-MEMBER).
   4. One program can hold objects of two compilers: more of 05/84 has more.o of ccvm and regex.o of ccv1m. Measure each source with every version on its own (a loop over
      the drivers with the other object fixed), also when the SCCS dates are of one day.
+  5. A segmented program of ZEUS 3.21 (05/84): measure sccvw, sccvz, sccvk and sccvl; the fewest blocks decide (ff: sccvl 0, sccvk 5, sccvw 10,
+     sccvz 59). Magic E611 is `sld -i -z` (code in segment 0, data in 1, no segment entry for the stack), E607 `sld -z`.
   Also: segmented (yacc 06/83): sccv1 gives the packed strings and the code length; the getc/putc functions (setup,
   gettok, cpyact, cpycode, cpyunion, skipcom) became equal only with the old stdio.h (`-I old/head/oldv7`). Under the
   emulator an absolute host path in -I is not seen (only ROOT and the working directory): copy the header directory
@@ -579,11 +581,12 @@ Remedy:
   5. A function that returns a long or a pointer and is not declared: the result is cut to an int (cas.h: symreloc,
      italloc, stalloc, namalloc, mkseg); an argument must have the type of the parameter (K&R: `(long)(unsigned)` for a
      long; cas asmins); the segmented member shows `index()` not declared `char *` and `execl(..., (char *)0)` (libc
-     execvp, popen, system).
+     execvp, popen, system). The sign in a listing: `ld r5,r2; exts rr4` behind the call and rr4 stored, where the original stores rr2 (ff
+     seer: `long lseek();`).
   6. A `?:` as the argument of a call can give the call in both arms (tail merge brings one back): `if`/`else` with two
      calls (sld); the stdio macro as an expression statement, `--p->cnt < 0 ? f(c, p) : (int)(*p->ptr++ = c)`, not an
      `if`/`else` (sld printf core).
-Examples (6, generated): adb frsize, chkout setnames, gopt dotree, gopt domloops, gopt markall, more printf
+Examples (7, generated): adb frsize, chkout setnames, ff seer, gopt dotree, gopt domloops, gopt markall, more printf
 
 <a id="control-flow"></a>
 ## Control flow
@@ -1001,16 +1004,16 @@ Remedy: rebuild the bug and enter it as an issue; fixed only when the owner says
   returns 0 at once in that of WEGA (getty, issue #615). The correction is then `#ifdef WEGA`, not SHIPPED: that one
   is set by `make shipped` only, not by the usual WEGA build. An EXPECT that fails on the original only now and then, or an UNSTABLE original, is
   worth the same look: let the peer of the case wait before it types; when it then fails always, it is the program and not the machine.
-Examples (100, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
+Examples (104, generated): acctcom _zregex, adb readsym, adb frsize, adb chgdmap, bc yyinit, bcmp main, bd main, cas
   yyparse, cas sgetnode, chkin doit, chkin newfile, chkwhat main, chkwhat dowhat, codgen regargs, codgen uerror2, codgen
   cerror2, codgen werror2, cparse putsym, cpio chartobin, csh texec, csh unsetenv, csplit compile, ctags pfnote, ctags
   yylex, cu main, datem main, datem date, daytime main, dumpzeus putitime, error unquote, ex dosub, expr rel, expr
-  compile, file plzcom, file english, gopt main, gopt pr, gopt prtbl, gopt delquad, gopt readsyms, gopt tfree1, gopt
-  cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main, head copyout, kdb main, killall main, libcurses
-  wdelch, libdm _intty, libdm symscan, look main, ls lsprintf, m4 doshift, more checkf, nm datasize, nroffv7 dilook,
-  passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt dest, ps within, ps kvseek, quot main, quot
-  getnmount, restorzeus main, restorzeus checkw, restorzeus setfree, restorzeus indblks, scodgen regargs, scparse
-  putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat, strings main, talk main, tarzeus putfile,
-  tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7 casefp, troffv7 dilook, uimage readhdr, uimage
-  setsects, uimage process, uimage args, whois cpfile, whois modify, whois field, whois any, whois update, whois unlock,
-  xq parseopt
+  compile, ff readdirs, ff monikers, ff format, ff error, file plzcom, file english, gopt main, gopt pr, gopt prtbl,
+  gopt delquad, gopt readsyms, gopt tfree1, gopt cleartrees, gopt clrbit, gopt setsymtable, gopt bitpos, gpasswd main,
+  head copyout, kdb main, killall main, libcurses wdelch, libdm _intty, libdm symscan, look main, ls lsprintf, m4
+  doshift, more checkf, nm datasize, nroffv7 dilook, passwd main, plz main, plz doload, plz mv, plz rm, plz salloc, popt
+  dest, ps within, ps kvseek, quot main, quot getnmount, restorzeus main, restorzeus checkw, restorzeus setfree,
+  restorzeus indblks, scodgen regargs, scparse putsym, script main, sh rplnode, sh execscr, spopt dest, spopt movedat,
+  strings main, talk main, tarzeus putfile, tarzeus doxtract, tarzeus backtape, troff casefp, troff ptps, troffv7
+  casefp, troffv7 dilook, uimage readhdr, uimage setsects, uimage process, uimage args, whois cpfile, whois modify,
+  whois field, whois any, whois update, whois unlock, xq parseopt

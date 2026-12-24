@@ -14,6 +14,7 @@ ORIG = 'etc/dump'
 PROG = 'dump'
 CANDIDATES = {'wega': 'src/zeus/cmd/dump'}
 SYSTEMS = ('zeus',)	# the dump of WEGA is another program: compare/dump
+VERSION = '3.21'
 TIMEOUT = 120
 RECORD = 22	# struct idates of /etc/ddate: id_name[16], id_incno, a pad byte, id_ddate
 

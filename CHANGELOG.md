@@ -219,6 +219,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **dump**: the dump of ZEUS 3.21, for tapes (`/dev/dumpdev`, else `/dev/rct0`; reels of 1/2 inch and cartridges are told apart). New keys: `b` blocks of a record (20), `n` and `h` a name and a comment
   for the label of the tape, `a` ends when one tape is not enough, `w` waits until the tape is rewound. At the end of a tape it goes on with the next one or with another device. The dump of WEGA, for
   floppy disks, stays in WEGA.
+- **ff** (new): lists the names and i-numbers of the files of a file system, fast, read from the raw device. Keys choose the files by age (`a`, `m`, `c`), by i-number (`i`) or newer than a file (`n`), and show
+  size (`s`), owner (`u`) and further names (`l`).
 - **restor**: the restor of ZEUS 3.21. New keys: `l` lists the names of the files of a dump (with `v` like `ls -l`), `w` asks before each file, `d` takes one of several dumps of a tape. `x` makes the files
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
@@ -231,6 +233,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### Known Limitations
 
 - **dump**: `d` (density) has no effect ([#648]); `b` takes any number, but only 1 to 20 work ([#649]). A second dump of the same file system and level gets a second line in `/etc/ddate` ([#275]).
+- **ff**: ends with a memory fault when more than 8000 files are selected ([#654]); the usage message does not name the options and the message about a full table does not name the table ([#655]);
+  sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
 - **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
   holds files with holes ([#653]).
 - **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).
@@ -312,3 +316,7 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#651]: https://github.com/OlliL/ZEUS-WEGA/issues/651
 [#652]: https://github.com/OlliL/ZEUS-WEGA/issues/652
 [#653]: https://github.com/OlliL/ZEUS-WEGA/issues/653
+[#654]: https://github.com/OlliL/ZEUS-WEGA/issues/654
+[#655]: https://github.com/OlliL/ZEUS-WEGA/issues/655
+[#656]: https://github.com/OlliL/ZEUS-WEGA/issues/656
+[#657]: https://github.com/OlliL/ZEUS-WEGA/issues/657

@@ -14,6 +14,7 @@ ORIG = 'bin/tar'
 PROG = 'tar'
 CANDIDATES = {'wega': 'src/zeus/cmd/tar'}
 SYSTEMS = ('zeus',)	# the tar of WEGA is another program: compare/tar
+VERSION = '3.21'
 INPUT_FILES = ['etc/group']	# what the case absolute archives: the original's on both sides
 TIMEOUT = 60
 IN_TMP = True

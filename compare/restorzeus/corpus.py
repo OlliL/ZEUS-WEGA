@@ -15,6 +15,7 @@ ORIG = 'etc/restor'
 PROG = 'restor'
 CANDIDATES = {'wega': 'src/zeus/cmd/restor'}
 SYSTEMS = ('zeus',)	# the restor of WEGA is another program: compare/restor
+VERSION = '3.21'
 TIMEOUT = 120
 
 

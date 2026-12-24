@@ -1,0 +1,237 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, note (by hand: an odd source form, a guessed name, dead code).",
+ "compiler": "sccvl",
+ "binary": "/etc/ff (ZEUS 3.21)",
+ "libc": "the libc of the system (segmented)",
+ "functions": {
+  "main": {
+   "file": "ff.c",
+   "orig": "0x0056",
+   "size_orig": 664,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "process": {
+   "file": "ff.c",
+   "orig": "0x02ee",
+   "size_orig": 308,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "super": {
+   "file": "ff.c",
+   "orig": "0x0422",
+   "size_orig": 480,
+   "status": "exact",
+   "kind": "proven",
+   "note": "lstblk is a long local, retry stays unused.",
+   "symptoms": []
+  },
+  "tables": {
+   "file": "ff.c",
+   "orig": "0x0602",
+   "size_orig": 500,
+   "status": "exact",
+   "kind": "proven",
+   "note": "Name guessed. The tables in pieces of a segment by mkseg() (3500, 3500, 8000, 6400 entries).",
+   "symptoms": []
+  },
+  "ilist": {
+   "file": "ff.c",
+   "orig": "0x07f6",
+   "size_orig": 192,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "saveinod": {
+   "file": "ff.c",
+   "orig": "0x08b6",
+   "size_orig": 154,
+   "status": "exact",
+   "kind": "proven",
+   "note": "A piece that is full is changed before the entry is stored; the number of the piece is a global (name guessed).",
+   "symptoms": []
+  },
+  "savedir": {
+   "file": "ff.c",
+   "orig": "0x0950",
+   "size_orig": 302,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "adddirb": {
+   "file": "ff.c",
+   "orig": "0x0a7e",
+   "size_orig": 138,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "addindb": {
+   "file": "ff.c",
+   "orig": "0x0b08",
+   "size_orig": 128,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "addlink": {
+   "file": "ff.c",
+   "orig": "0x0b88",
+   "size_orig": 274,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "select": {
+   "file": "ff.c",
+   "orig": "0x0c9a",
+   "size_orig": 302,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "scomp": {
+   "file": "ff.c",
+   "orig": "0x0dc8",
+   "size_orig": 78,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "readdirs": {
+   "file": "ff.c",
+   "orig": "0x0e16",
+   "size_orig": 186,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The next piece is taken only after the entry was used (issue #654).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "xdname": {
+   "file": "ff.c",
+   "orig": "0x0ed0",
+   "size_orig": 264,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "monikers": {
+   "file": "ff.c",
+   "orig": "0x0fd8",
+   "size_orig": 310,
+   "status": "exact",
+   "kind": "proven",
+   "note": "The next piece is taken only after the entry was used: more than 8000 files end the program (issue #654); a further name is printed without its entry (issue #657).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "format": {
+   "file": "ff.c",
+   "orig": "0x110e",
+   "size_orig": 176,
+   "status": "exact",
+   "kind": "proven",
+   "note": "%d for a long, the path as the format (issue #656).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "name": {
+   "file": "ff.c",
+   "orig": "0x11be",
+   "size_orig": 412,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "uidtonam": {
+   "file": "ff.c",
+   "orig": "0x135a",
+   "size_orig": 148,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "indir": {
+   "file": "ff.c",
+   "orig": "0x13ee",
+   "size_orig": 278,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "ptrblk": {
+   "file": "ff.c",
+   "orig": "0x1504",
+   "size_orig": 228,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "getbuf": {
+   "file": "ff.c",
+   "orig": "0x15e8",
+   "size_orig": 72,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "seer": {
+   "file": "ff.c",
+   "orig": "0x1630",
+   "size_orig": 172,
+   "status": "exact",
+   "kind": "proven",
+   "note": "lseek() is declared long; without it the result is widened from an int.",
+   "symptoms": [
+    "S-EXPR-CALL"
+   ]
+  },
+  "getblk": {
+   "file": "ff.c",
+   "orig": "0x16dc",
+   "size_orig": 90,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "inodes": {
+   "file": "ff.c",
+   "orig": "0x1736",
+   "size_orig": 178,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "ncheck": {
+   "file": "ff.c",
+   "orig": "0x17e8",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "exceed": {
+   "file": "ff.c",
+   "orig": "0x1826",
+   "size_orig": 28,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "error": {
+   "file": "ff.c",
+   "orig": "0x1842",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "note": "All arguments int: the halves of the third long are exchanged (issue #655).",
+   "symptoms": [
+    "S-QUIRK"
+   ]
+  },
+  "errorx": {
+   "file": "ff.c",
+   "orig": "0x18c8",
+   "size_orig": 66,
+   "status": "exact",
+   "kind": "proven"
+  },
+  "bcomp": {
+   "file": "ff.c",
+   "orig": "0x190a",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven"
+  }
+ }
+}

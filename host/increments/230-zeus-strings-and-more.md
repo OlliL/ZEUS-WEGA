@@ -111,5 +111,7 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
   (in no manual), the sentence "FILE begins", <sys/stat.h>; one unused long in the frame. Issues #634 (last -f FILE NAME), #635, #636 (leave).
 - Place of the sources (owner 2026-12-24): what is in `src/wega` now stays there; when ZEUS has the same command, ZEUS's always goes to `src/zeus` beside it. Whether anything
   moves to `src/common` is decided only at the very end of the whole project.
+- tar, dumpdir, killall, dump, restor, ff are done (2026-12-24): tar ccvm; dump, restor ccvz with `ld -i`; killall and ff segmented (killall sccvw, `sld -z`; ff sccvl,
+  `sld -i -z`); all by the libc of the system. ff is that of System V Release 2 with its tables in pieces of a segment (mkseg). Issues #642 to #657.
 - next, when checkall is green (order 2026-12-24): tar, killall, dump, restor, dumpdir, volcopy, ff, frec, crash, then nroff and troff. What does not become identical is put aside with its
   measurements (no new compiler; a new switch only in vz); acctcom stays put aside.
