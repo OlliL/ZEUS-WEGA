@@ -3818,3 +3818,8 @@ file is in the history before it.
 ## 2026-12-24: ccv0y built (arithmetic; owner: yes, a version for this program, the exception to one witness)
 - fdiv: the register form of an EPU instruction is instlen[97] of cas (`55,15,2,10`: the 10 writes a zero); its neighbour 101 (`55,15,2,16`) writes the size operand. With 16 in 97 too: 41a4.
 - The table of the entry before went to compare/arithmetic/COMPILER.md; the switches: OLDCC.md, "v0y".
+
+## 2026-12-24: OLD_D24, the frame address of a structure copy: only vc leaves the mask out (owner: yes, when no user loses)
+- srdwr.o of the ZEUS kernel (sread, swrite: `args = *uap`, sccvl) has `lda rr6,0(r15); and r6,#%7F00`; the exception of local3.c, case 'L', was found on vc (gopt) and vk, vl and the segmented v1 had
+  it by inheritance. Seven source forms of the copy did not give the mask. Now `defined(OLD_D24) && defined(OLD_VC)`.
+- Measured: the 401 recorded calls of sccvl (292), sccv1 (65), sccvk (30) and sccv1c (14) of the builds of both systems give the same objects; srdwr.o byte-identical.
