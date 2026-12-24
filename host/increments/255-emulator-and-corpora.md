@@ -1,50 +1,70 @@
-# 255 Extensions of the emulator and of the corpora, collected
+# 255 Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21
 
 ## Status
 
-open (after 250; planned 2026-12-24, owner). **Entries are added all the time**, by every increment that meets one; the work is done here in one go.
+open (after 250; planned 2026-12-24, owner). **Entries are added all the time**, by every increment that meets one; the work is done here in one go. It is for ZEUS 3.21 what
+`175-corpora-completeness.md` (method, phases A and B) and `176-missing-devices.md` (devices) were for WEGA 3.1.
 
 ## Goal
 
-One list of what a corpus cannot test today because the emulator (`host/z8k-emu`), the runner (`host/recon/corpusrun.py`), a model or a tool lacks a function. They are built together: every change
-of the emulator or the runner makes the store `.corpus` cold (all corpora run again, about 2 hours), so not one by one between other work.
+- One list of what a corpus cannot test today because the emulator (`host/z8k-emu`), the runner (`host/recon/corpusrun.py`), a model or a tool lacks a function; it is built together.
+- The coverage of the corpora measured again, on the programs of ZEUS 3.21: the branches that are new with 3.21, and the corpora without a measurement.
 
 ## Rules
 
-- An entry names: what is missing, the program and the branch of its source (or the case) that waits for it, and how it was found. No entry without a witness; a guess is marked as one.
-- The reason why a branch of a program is not reached stays in the program's `findings.json`; it names "increment 255" when it waits for an entry here.
+- An entry names: what is missing, the program and the branch of its source (or the case) that waits for it, and how it was found. A guess is marked as one.
+- The reason why code is not reached stays in the program's `findings.json` (`coverage`, `covnotes.py -r`); it names "increment 255" when it waits for an entry here.
 - What stops the current work, or makes a result wrong (not only missing), is not collected but repaired at once.
-- A decision against an entry (as for the devices in 176) stays here with its reason.
+- A decision against an entry stays here with its reason.
+
+## How it is measured (175)
+
+- `host/tools/corpuscov.py BUILD OUT [NAME ...]`: every corpus on the original alone with `Z8K_COVER`; counted are the instructions of the program's own modules, `OUT/NAME.funcs` lists for each function
+  what is not reached. BUILD is the tree of `checkall.sh -b` with `CHECK_KEEP=1`. All corpora took 35 min for WEGA.
+- `host/tools/covnotes.py OUT [NAME ...]` takes it into `compare/NAME/findings.json`; `-r NAME 'REASON' [FUNC ...]` sets a reason, `-l` lists what has none.
+- Limits: a process ended by SIGKILL leaves no record; code of the shipped build only (`#ifdef SHIPPED`) is not counted.
+- State: 72 % at the start of 175, 87.5 % at its end (WEGA 3.1). In `findings.json` today: 273 programs, 49889 instructions not reached, each program with a reason (measured 2026-12-21 and before,
+  on the programs of WEGA 3.1). But 221 of them (39540 instructions) have one common reason: above the aim of 80 to 90 % of a program (owner
+  2026-12-20), the rest not looked at function by function. Whether that aim holds for ZEUS too is the owner's decision in phase 1.
+
+## Phases (175: the emulator first, because every change of it or of the runner makes the store `.corpus` cold, about 2 hours)
+
+0. The tool: corpuscov.py knows WEGA only (`ROOT = WEGA_ROOT`, `--show` without a system): it needs the system (ZEUS), its build and COVERAGE_ZEUS.md. Then the measurement on ZEUS, all corpora.
+1. The list: go through the reasons in `findings.json` and what the measurement shows as new; complete the tables below, sorted by the instructions an entry opens. The owner decides what is built.
+2. Phase A: all changes of the emulator, the models and the runner, each with a test of the emulator (`host/z8k-emu/tests`), tried with the corpora concerned; one cold checkall closes the phase.
+3. Phase B: the cases, the corpora with the lowest coverage first. Each function not reached gets a case or a recorded reason; one commit per package. The emulator and the runner are not touched;
+   what is missing is collected for one more change at the end (as B5, B6 of 175).
+4. Measure again, `covnotes.py`, checkall.
 
 ## Emulator (`host/z8k-emu`)
 
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
-| the core file of a process that dies by a signal | not named yet: to collect from the findings (adb works on a core made for the case) | README "Not modelled", 120 |
+| a system call made to fail on purpose: fork, pipe, brk (malloc) without memory (e.g. `machine: fail CALL N`, not designed yet) | not counted: the common reason of 221 programs (below) names such calls as most of the rest, without a look at the single functions (a guess until phase 1); named for themselves: the SCCS commands, cc and scc | `findings.json` |
+| the core file of a process that dies by a signal | adb (reads only core files a program writes itself) | 175 "Not built" |
+| read and write errors of a floppy (files have them: `machine: space`, `machine: bad`; whether `bad` on the image is enough is not measured) | dosmkdir (1017 instructions not reached in all), dosrmdir (292), tar readarchiv | `findings.json` |
+| formatting a floppy (the format program of the 8-bit part) | tar writearchiv | 176, `findings.json` |
+| a record of coverage for a process ended by SIGKILL | update (all its code runs in one), timeouts | 175, `findings.json` |
 | the search permission of the directories along a path, for the user of the machine | no witness yet | README, "Users" |
-| the limit of all the memory of a process (umemory); the traps of the MMU for other reasons | no witness yet | README |
-| EDEADLOCK: two processes that wait for each other's locks do so for ever | no witness yet | README |
-| ".." above a mounted directory; writing to a mounted file system | no witness yet | README |
-| formatting a floppy (the format program of the 8-bit part) | tar: its format of a disk | 176 |
+| the limit of all the memory of a process (umemory); the traps of the MMU for other reasons; EDEADLOCK; ".." above a mounted directory, writing to a mounted file system | no witness yet | README |
 
-## Runner, models and tools
+## Runner, models, tools and cases
 
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
 | `mkmachine.py` for the kernel of ZEUS: the memory of the machine (process table and the rest) | whodo, mandbmgr: run on WEGA only; later every program that reads /dev/kmem on ZEUS (ps, pstat) | 235 |
-| an answering peer for talk (`machine: line ttyN SCRIPT` could play it) | talk | 176 |
-| going back over the start of a disk ("insert previous disk") | tar: backarchiv | 176; whether a case or the floppy model is missing is not measured |
+| an answering peer (`machine: line tty2 SCRIPT` could play it; a case, perhaps nothing to build) | talk (timout, ex) | 176, `findings.json` |
+| tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |
+| more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
+| files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
 
 ## Decided against
 
-- The devices mt, rd, cpu2 and usr1..6: no program has code of its own for them (owner 2026-12-21, table in `176-missing-devices.md`).
-
-## Steps
-
-1. Go through the reasons of the unreached branches in `compare/*/findings.json` (`coverage`) and complete the tables; sort by the number of branches an entry opens.
-2. The owner decides what is built.
-3. Build all of the emulator and the runner first, then write the cases, then one cold run of all corpora.
+- The devices mt, rd, cpu2 and usr1..6: no program has code of its own for them (owner 2026-12-21, 176).
+- stty, gtty (31, 32), bpt (40), syslock (53): no program of the tree is known to use them (175; to look at again for the programs only ZEUS has).
+- A machine without /dev (devnm) or without /dev/kmem (timex): not worth it (175).
 
 ## Done when
 
-- Every entry is built with its cases, or stands under "Decided against" with the reason; checkall is green.
+- Every corpus has the cases its man page and source call for, or a recorded reason why not, measured on ZEUS 3.21.
+- Every entry is built with its cases, or stands under "Decided against" with the reason; no case is left out for a limit that no longer exists; checkall is green.

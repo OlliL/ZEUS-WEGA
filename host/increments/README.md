@@ -54,7 +54,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | active (before the rest of 230) |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | open (after 230; cut when begun) |
 | 250 | [ZEUS 3.21: the kernel, one source for both systems](250-zeus-kernel.md) | open |
-| 255 | [Extensions of the emulator and of the corpora, collected](255-emulator-and-corpora.md) | open (after 250; entries are added all the time) |
+| 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 250; entries are added all the time) |
 | 260 | [ZEUS 3.21: the manual pages](260-zeus-man.md) | open |
 | 270 | [ZEUS 3.21: the frame and the release v3.21](270-zeus-release.md) | open (last of 3.21) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 270) |
