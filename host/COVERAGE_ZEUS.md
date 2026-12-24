@@ -19,12 +19,12 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | [etc](#etc) | 78 | 69 | 0 | 5 | 0 | 4 |
 | [lib](#lib) | 31 | 30 | 0 | 0 | 0 | 1 |
 | [usr/bin](#usr-bin) | 145 | 144 | 0 | 0 | 0 | 1 |
-| [usr/lib](#usr-lib) | 758 | 730 | 0 | 3 | 1 | 24 |
+| [usr/lib](#usr-lib) | 758 | 731 | 0 | 3 | 1 | 23 |
 | [usr/sys](#usr-sys) | 59 | 0 | 0 | 0 | 2 | 57 |
 | [usr/other](#usr-other) | 90 | 64 | 0 | 0 | 3 | 23 |
 | [usr/include](#usr-include) | 96 | 92 | 0 | 0 | 0 | 4 |
 | [usr/man](#usr-man) | 557 | 0 | 0 | 476 | 16 | 65 |
-| **all** | 1925 | 1231 | 0 | 484 | 23 | 187 |
+| **all** | 1925 | 1232 | 0 | 484 | 23 | 186 |
 
 <a id="root"></a>
 ## root
@@ -1165,7 +1165,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/tmac/tmac.skeep` | text | `src/common/cmd/text/macros.d` | exact | ccvw | - |
 | `usr/lib/tmac/tmac.srefs` | text | `src/common/cmd/text/macros.d` | exact | ccvw | - |
 | `usr/lib/tmac/tmac.v` | text | `src/common/cmd/text/macros.d` | exact | ccvw | - |
-| `usr/lib/tmac/tmac.z` | text | - | todo | - | - |
+| `usr/lib/tmac/tmac.z` | text | `src/common/cmd/text/macros.d` | exact | ccvw | - |
 | `usr/lib/units` | text | `src/common/cmd/units` | exact | ccv1l | libc-v3.a |
 | `usr/lib/uucp/.XQTDIR/.contents` | data | - | todo | - | - |
 | `usr/lib/uucp/.contents` | data | - | todo | - | - |

@@ -2,7 +2,7 @@
 
 ## Status
 
-active; closed together with 230 by one full run at the end of both (owner 2026-12-24); begun on 2026-12-24 with learn and the games (see the log). Planned 2026-12-22 (increment 200, stage 4 of the owner). Cut into increments of its own when it is begun.
+done 2026-12-24, together with 230 by one full run for both (owner); begun on 2026-12-24 with learn and the games (see the log). Planned 2026-12-22 (increment 200, stage 4 of the owner). Cut into increments of its own when it is begun.
 
 ## Goal
 
@@ -40,7 +40,7 @@ for all that is put aside together.
 3. [x] vhm (byte-identical, written from the binary; libcurses-v1 got the five members it needs); adventure (`src/common/cmd/games/adv`, from 4.1cBSD; libc-v25 got 24 modules,
    owner: yes): all four files byte-identical.
 4. [x] What was put aside: all byte-identical.
-5. [ ] The one full run for 230 and 240.
+5. [x] The one full run for 230 and 240.
 
 ## Put aside, to be solved before the end of this increment
 
@@ -82,3 +82,6 @@ Nothing any more (2026-12-24). It was: backgammon, hangman, arithmetic, `lib/adv
 - 2026-12-24: arithmetic byte-identical with a compiler of its own, ccv0y (old/OLDCC.md, "v0y"; owner: yes). Put aside: liq2 of adventure, advheader.
 - 2026-12-24: adventure: frames of main, rdesc, doseek, glorkz, environ and advheader solved by the source and the Makefile; left is liq2 alone.
 - 2026-12-24: lib/adventure and lib/advheader byte-identical: `OLD_D2MW` in v0z (owner: yes, one witness). `tmac.z` was left over in OPEN_ZEUS and is in now (issue #708: it needs files nobody delivered).
+- 2026-12-24: the one full run for 230 and 240 (1232 files identical with ZEUS 3.21, 0 failed). Four corpora failed, none by a program: cw and checkcw (the step
+  parser of corpusrun took the `<` of `-l<` for an operator), nroff on WEGA (tab300-12 is new there: marked, as ZEUS 3.21), uucico `debug` (stack bytes behind a packet). Repaired (b67b175f and the commit of uucico) and each run
+  again alone, whole and green on both systems; closed without a second full run (owner 2026-12-24).

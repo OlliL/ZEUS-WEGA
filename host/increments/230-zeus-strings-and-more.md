@@ -2,7 +2,7 @@
 
 ## Status
 
-active (2026-12-23). Planned 2026-12-22 (increment 200, stage 3 of the owner).
+done 2026-12-24 (begun 2026-12-23), together with 240. Planned 2026-12-22 (increment 200, stage 3 of the owner).
 
 ## Goal
 
@@ -29,8 +29,8 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 
 ## Steps
 
-1. [ ] (single programs of `cmd` and `acct` done, see the log) Per package: what differs (code, data, the libc members, the compiler); the cause.
-2. [ ] The packages, each with its corpus.
+1. [x] Per package: what differs (code, data, the libc members, the compiler); the cause.
+2. [x] The packages, each with its corpus.
 
 ## Decisions
 
@@ -143,3 +143,6 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
   Measured with it: acctdusg identical; of the 443 calls of ccvm in a whole build only acctdusg.o changes. Without it our acctdusg counts wrong (511 bytes: 517 blocks). Issue #693.
 - 2026-12-24: acctdusg identical: OLD_D72 in ccvm (owner: yes, one witness). Build check (`checkall.sh -b` part): 1197 files identical. Corpora of acctcom and acctdusg alone: green on both systems.
   Nothing is put aside any more; open for "done": the one full run at the end of 230 and 240 together (owner).
+- 2026-12-24: the one full run for 230 and 240 (1232 files identical with ZEUS 3.21, 0 failed). Four corpora failed, none by a program: cw and checkcw (the step
+  parser of corpusrun took the `<` of `-l<` for an operator), nroff on WEGA (tab300-12 is new there: marked, as ZEUS 3.21), uucico `debug` (stack bytes behind a packet). Repaired (b67b175f and the commit of uucico) and each run
+  again alone, whole and green on both systems; closed without a second full run (owner 2026-12-24).

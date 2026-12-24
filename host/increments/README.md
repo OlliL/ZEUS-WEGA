@@ -50,10 +50,10 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 207 | [The frame for two systems: WEGA 3.1 and ZEUS 3.21 side by side](207-two-systems-frame.md) | done 2026-12-22 |
 | 210 | [ZEUS 3.21: the compiler and all libraries](210-zeus-compiler-libs.md) | open (active) |
 | 220 | [ZEUS 3.21: the packages that differ only in the copyright and crt0 strings](220-zeus-strings-only.md) | done 2026-12-24 |
-| 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | active |
+| 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | done |
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
-| 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | active (learn and the games are in) |
-| 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | open |
+| 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | done |
+| 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | active (step 1, LIB1; step 2 begun) |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 250; entries are added all the time) |
 | 260 | [ZEUS 3.21: the manual pages](260-zeus-man.md) | open |
 | 270 | [ZEUS 3.21: the frame and the release v3.21](270-zeus-release.md) | open (last of 3.21) |
@@ -62,15 +62,12 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 ## For the next session (written 2026-12-24; take out what is done)
 
-220 is done. The order from here, nothing is begun without the word of the owner:
+220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
-1. **230**: all programs are identical (acctcom, acctdusg 2026-12-24); it is closed together with 240, by one full run at the end of both (owner 2026-12-24).
-2. **240, now**: all programs are in; what is left is "Put aside" there: `lib/adventure`, `lib/advheader`
-   ([240](240-zeus-developments.md)): the search in detail, then the full run.
-3. 210, step 5 (which packages ZEUS built with its new compiler and libc): the libraries are identical, the step follows from 230 and 240; close it with them.
-4. The tables of the switches (`old/OLDCC_SWITCHES*.md`) were measured again for all versions on 2026-12-24; `oldcc.sh matrix check`: they are those of the sources. A program that is new with an old compiler
-   (reserv: ccvq) goes in with the next measurement, best at the end of 240 (build and measurement: about 45 min).
-5. Then 250 (kernel), 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
+1. **250, now**: `usr/sys/dev` (LIB2: bio, sio; the drivers) and icp ([250](250-zeus-kernel.md)); LIB1 is identical, it goes in with the narrowed OLD_D24 (`checkall.sh -b`).
+2. 210, step 5 (which packages ZEUS built with its new compiler and libc): it follows from 230 and 240, which are done; to be closed.
+3. The tables of the switches (`old/OLDCC_SWITCHES*.md`): measured with the narrowed OLD_D24 for vk, vl, v1, v1c, vc; the new program with an old compiler (reserv: ccvq) with it.
+4. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
    written by hand), 260 (manual pages), 270 (release).
 
 Decisions of the owner that are due at the end of the project (270): whether WEGA gets crash, frec and volcopy, and keeps its own tar, dump, dumpdir and restor.
