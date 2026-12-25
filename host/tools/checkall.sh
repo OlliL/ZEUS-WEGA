@@ -13,6 +13,7 @@
 #   3. the corpora of compare/CORPORA (host/tools/corpus.sh, side by side; host/recon/corpusrun.py: the prepared inputs and the
 #      results are kept in the store .corpus of the working tree, by keys of their contents), every candidate: the WEGA program
 #      built by make shipped (the shipped cc, scc and libc; the byte-identical builds are proven by 2) and the host build;
+# When 1 or 2 fails the run ends there, without 3.
 # -b: only 1 and 2. Prints one line per check, the logs stay in CHECK_TMP; exit status 0 when all pass.
 # A program joins by its install target (src/common/cmd/Makefile).
 #
@@ -276,6 +277,7 @@ stamp '2 cmp of the ZEUS build with ZEUS 3.21'
 
 
 [ $BUILDONLY = 1 ] && finish
+[ $FAIL = 0 ] || { echo 'corpora                      not run: 1 or 2 failed'; finish; }	# hours for a build that has to be made again anyway
 
 # 3. the corpora; NAME LOG: one line per system and candidate ("NAME zeus [wega]: 288 of 288 inputs identical", [host] likewise; a [host]
 # whose cases are all not for a native program, or run on ZEUS, has 0 of 0 and gets no line)
