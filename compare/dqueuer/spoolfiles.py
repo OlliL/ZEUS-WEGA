@@ -39,3 +39,11 @@ def normalize(name, data):
     if name.endswith('usr/lib/be') and data[:2] in (b'\xe7\x07', b'\xe7\x11', b'\xe7\x10'):
         return b'the backend, a program'
     return data
+
+
+def dqueuer_for_all():
+    """only root may start dqueuer (the boot does it): the original's in the layer, root's, set-user-id, for everybody, so that a case of another user
+    has one. A host: line has the root of WEGA only: the system stands in the name of the layer. The directories are root's too"""
+    return ('host: o() { stat -c "%d %i 0 0" "$@" >> "$Z8K_MACHINE/owners"; }; q=$Z8K_OVERLAY/usr/spool/queuer; case "$Z8K_OVERLAY" in *.zeus/*) r=$ZEUS_ROOT;; '
+            '*) r=$WEGA_ROOT;; esac; mkdir -p "$Z8K_OVERLAY/etc" "$q" && cp "$r/etc/dqueuer" "$Z8K_OVERLAY/etc/dqueuer" && '
+            'chmod 4755 "$Z8K_OVERLAY/etc/dqueuer" && o "$Z8K_OVERLAY/etc" "$Z8K_OVERLAY/etc/dqueuer" "$Z8K_OVERLAY/usr" "$Z8K_OVERLAY/usr/spool" "$q" "$q"/*')

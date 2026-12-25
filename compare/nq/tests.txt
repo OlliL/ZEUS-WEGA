@@ -777,3 +777,115 @@ step: /usr/bin/xq
 step: /etc/dqueuer -k
 step: /bin/cat /usr/spool/queuer/out
 step: /bin/cat /usr/spool/queuer/logfile
+
+== after-one-options
+# src: an error behind a file that has its number already: nothing is queued, the count of the requests goes back (seqno)
+-- f
+eins
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: nq f -x f
+step: nq f -bx f
+step: nq f -nbx f
+step: nq f -nn f
+step: nq f -e f
+step: nq f -f f
+step: nq f -p fast f
+step: nq f -t x f
+step: nq f -q bogus f
+step: nq f -q text:9 f
+step: nq f -q lpr:1:2 f
+step: nq f -q :1 f
+step: nq f -z f
+step: /usr/bin/xq
+step: nq f
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+host: ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | wc -l
+expect: output contains 'special forms not supported at this time'
+
+== after-one-files
+# src: the same for a second file that cannot be queued
+-- f
+eins
+-- leer
+-- u
+geheim
+-- d/x
+x
+-- case
+machine: user 4 1
+step: /etc/dqueuer
+step: /bin/chmod 0 u
+step: nq f nichtda
+step: nq f d
+step: nq f /dev/null
+step: nq f u
+step: nq f leer
+step: nq f aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggg
+step: nq f -r /etc/passwd
+step: /bin/chmod 555 d
+step: nq f -r d/x
+step: /bin/chmod 755 d
+step: /bin/chmod 644 u
+step: /usr/bin/xq
+step: nq f u -r d/x
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+expect: output contains 'cannot delete file: directory /etc'
+expect: output contains 'cannot delete file: directory d'
+
+== after-one-copy
+# mkcopy, copy: the same for a second file whose copy cannot be made: a block that cannot be read, /tmp/queuer with a wrong mode, group and
+# owner, a file in its place
+-- f
+eins
+-- big
+zwei
+-- case
+machine: user 0 0
+machine: bad big 0
+step: /etc/dqueuer
+step: nq f -c f
+step: nq f -c big
+step: /bin/chmod 755 /tmp/queuer
+step: nq f -c f
+step: /bin/chmod 750 /tmp/queuer
+step: /bin/chgrp 4 /tmp/queuer
+step: nq f -c f
+step: /bin/chgrp 0 /tmp/queuer
+step: /bin/chown 5 /tmp/queuer
+step: nq f -c f
+step: /bin/rm -r /tmp/queuer
+step: /bin/cp f /tmp/queuer
+step: nq f -c f
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+
+== blanks
+# src (parseopt): blanks, tabs and newlines before an option are skipped
+-- f
+eins
+-- case
+machine: user 5 0
+step: /etc/dqueuer
+step: nq ' -p' rush '	-t' 2 f
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+
+== recount
+# src (seqno, scan, movebad): the count of the requests falls to zero: they are counted anew; request files that are empty, too short or
+# name a request that is not there are put aside as BR..., and counted all the same (issue #743)
+-- f
+eins
+-- case
+machine: user 0 0
+step: /etc/dqueuer
+host: mkdir -p "$Z8K_OVERLAY/usr/spool/queuer/requestdir" && cd "$Z8K_OVERLAY/usr/spool/queuer/requestdir" && : > Rleer && printf '\0\0\0\004kurz' > Rkurz && printf '\0\0\0\0' > Rnull && chmod 600 R*
+step: nq f nichtda
+step: /bin/ls /usr/spool/queuer/requestdir
+step: nq f
+step: /usr/bin/xq
+step: /etc/dqueuer -k
+step: /bin/cat /usr/spool/queuer/logfile

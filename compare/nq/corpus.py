@@ -26,7 +26,8 @@ ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'bin/pwd', 
 # the requests stay in their queues; a case that prints takes a device up (xq -Ud) or brings its own configuration.
 PRE = ('machine: pids', 'machine: time 600000000', 'machine: device lp host:/dev/null', 'machine: device tty6 host:/dev/null',
        'host: mkdir -p "$Z8K_OVERLAY/usr/spool/queuer" && sed "s/^D1,R/D1,D/" "$WEGA_ROOT/usr/spool/queuer/config" '
-       '> "$Z8K_OVERLAY/usr/spool/queuer/config"')
+       '> "$Z8K_OVERLAY/usr/spool/queuer/config"',
+       spoolfiles.dqueuer_for_all())
 
 REQ = 470	# the size of a request (struct request of src/common/cmd/queuer/queuer.h)
 CWD = 0xb4	# its rq_xb4: the working directory (/bin/pwd), 130 bytes

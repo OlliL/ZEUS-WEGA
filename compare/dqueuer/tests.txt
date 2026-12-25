@@ -1352,3 +1352,138 @@ step: /bin/rm -f /usr/spool/queuer/logfile
 step: dqueuer
 step: dqueuer -k
 step: /bin/cat /usr/spool/queuer/out
+
+== several-in-a-file
+# delreq: the requests of one request file are printed by their size: the link of the one before (or the start of the file) is set, the last one
+# takes the file away
+-- L/usr/spool/queuer/in/c
+ccccccccccc
+-- L/usr/spool/queuer/in/a
+a
+-- L/usr/spool/queuer/in/d
+ddddddddddddddddd
+-- L/usr/spool/queuer/in/b
+bbbbb
+-- L/usr/spool/queuer/config
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+-- be.c
+int hit;
+h(s) int s; { signal(s, h); hit = s; }
+main(argc, argv) char **argv; {
+	int i, n, w, k, e; char b[512]; long lseek();
+	w = k = e = 0;
+	lseek(1, 0L, 2);
+	for (i = 0; i < argc; i++) {
+		if (strcmp(argv[i], "-S") == 0) w = 1;
+		if (strcmp(argv[i], "-K") == 0) k = 1;
+		if (strcmp(argv[i], "-E") == 0) e = 1;
+		sprintf(b, "[%s]", argv[i]); write(1, b, strlen(b));
+	}
+	sprintf(b, " uid %d gid %d\n", getuid(), getgid()); write(1, b, strlen(b));
+	while ((n = read(3, b, 512)) > 0) write(1, b, n);
+	if (k) kill(getpid(), 9);
+	if (w) {
+		n = 42; lseek(2, 24L, 0); write(2, &n, 2); n = 50; lseek(2, 28L, 0); write(2, &n, 2);
+		signal(5, h); signal(8, h); signal(15, h);
+		while (hit != 15) { if (hit == 0) pause(); if (hit) { sprintf(b, "signal %d\n", hit); write(1, b, strlen(b)); if (hit != 15) hit = 0; } }
+	}
+	exit(e ? 3 : 0);
+}
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: /bin/cc -o be be.c
+step: cp be /usr/lib/be
+host: rm -f be be.o
+step: dqueuer
+step: /usr/bin/nq -nb /usr/spool/queuer/in/c /usr/spool/queuer/in/a /usr/spool/queuer/in/d /usr/spool/queuer/in/b
+step: /usr/bin/xq
+step: /usr/bin/xq -q lpr:1 -Ud
+step: /usr/bin/xq
+step: /bin/ls /usr/spool/queuer/requestdir
+step: dqueuer -k
+step: /bin/cat /usr/spool/queuer/out
+step: /bin/cat /usr/spool/queuer/logfile
+
+== status-no-inode
+# queue, device (qparse.c): no i-node for the status file of a queue: a message in the log (when there is room for it), the daemon ends
+-- L/usr/spool/queuer/config
+# zwei
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qtext,R,N,S
+D1,D,/dev/tty6,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer/statusdir 99 0
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/ls /usr/spool/queuer/statusdir
+step: /bin/cat /usr/spool/queuer/logfile
+
+== status-no-inode-device
+# queue, device (qparse.c): no i-node for the status file of a device: a message in the log (when there is room for it), the daemon ends
+-- L/usr/spool/queuer/config
+# zwei
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qtext,R,N,S
+D1,D,/dev/tty6,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer/statusdir 99 1
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/ls /usr/spool/queuer/statusdir
+step: /bin/cat /usr/spool/queuer/logfile
+
+== status-no-room
+# queue, device (qparse.c): no room for the status file of a queue: a message in the log (when there is room for it), the daemon ends
+-- L/usr/spool/queuer/config
+# zwei
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qtext,R,N,S
+D1,D,/dev/tty6,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer/statusdir 0 9
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/ls /usr/spool/queuer/statusdir
+step: /bin/cat /usr/spool/queuer/logfile
+
+== acf-no-room
+# queue, device (qparse.c): no room for the active configuration file: a message in the log (when there is room for it), the daemon ends
+-- L/usr/spool/queuer/config
+# zwei
+Qlpr,R,N,S
+D1,D,/usr/spool/queuer/out,/usr/lib/be
+Qtext,R,N,S
+D1,D,/dev/tty6,/usr/lib/be
+-- case
+machine: user 0 0
+machine: pids
+machine: time 600000000
+machine: space /usr/spool/queuer 0 99
+host: cp -r L/. "$Z8K_OVERLAY"; rm -rf L; cd "$Z8K_OVERLAY/usr/spool/queuer"; mkdir -p ../mail requestdir statusdir; chmod 777 . ../mail; > out; chmod 666 out; true
+step: dqueuer
+step: /usr/bin/xq
+step: dqueuer -k
+step: /bin/ls /usr/spool/queuer/statusdir
+step: /bin/cat /usr/spool/queuer/logfile

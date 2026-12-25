@@ -26,7 +26,7 @@ ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'bin/pwd', 
 # the requests stay in their queues; a case that prints takes a device up (xq -Ud) or brings its own configuration.
 PRE = ('machine: pids', 'machine: time 600000000', 'machine: device lp host:/dev/null', 'machine: device tty6 host:/dev/null',
        'host: mkdir -p "$Z8K_OVERLAY/usr/spool/queuer" && sed "s/^D1,R/D1,D/" "$WEGA_ROOT/usr/spool/queuer/config" '
-       '> "$Z8K_OVERLAY/usr/spool/queuer/config"')
+       '> "$Z8K_OVERLAY/usr/spool/queuer/config"', spoolfiles.dqueuer_for_all())
 
 
 def normalize(name, data):
