@@ -9,7 +9,8 @@ One table per directory of the WEGA root. Status of a file:
   sys3     no source yet, a file of the same name is in the System III tree (tmp/sys3): a start
   todo     no source, nothing to start from
 The built files are taken from an install tree (INSTALL, default CHECK_TMP/install of checkall.sh: run `checkall.sh -b` first).
-Compiler and libc of a built file are read from the Makefiles; for a file without source the dating of OLDCC_DATES.md
+Compiler and libraries of a built file come from the commands of make (buildcmds.py, on the built tree beside INSTALL); one not
+found is an error; for a file without source the dating of OLDCC_DATES.md
 (D12: data layout of the compiler, D1: frame layout) is shown. Environment: WEGA (the WEGA root), SYS3, INSTALL.
 """
 import filecmp
@@ -21,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(REPO, 'src')
 sys.path.insert(0, HERE)
+import buildcmds  # noqa: E402  (the commands of make: compiler and libraries of a file)
 import placement  # noqa: E402  (the tree of increment 178: src/common, src/wega)
 
 
@@ -61,12 +63,6 @@ SOURCE = {'bin/cc': 'cmd/cc', 'bin/scc': 'cmd/cc', 'bin/cas': 'cmd/cas', 'bin/ld
           'etc/restor': 'cmd/restor.c', 'etc/umfs': 'cmd/mfs.sh', 'etc/mlf': 'cmd/mlf.sh',
           'etc/makelost+found': 'cmd/mlf.sh',
           'usr/lib/spell': 'cmd/spell'}
-# links made by an install rule (ln): the file whose rule gives compiler and libc
-LINKOF = {'zeus2_3.21': 'zeus', 'usr/lib/learn/tee': 'learntee', 'lib/ex2.13strings': 'ex$(VERSION)strings', 'usr/lib/ex2.13preserve': 'ex$(VERSION)preserve',
-          'usr/lib/ex2.13recover': 'ex$(VERSION)recover', 'usr/lib/spell': 'spellprog', 'bin/edit': 'ex', 'bin/vi': 'ex', 'bin/view': 'ex', 'etc/chog': 'chmog'}
-
-# Makefile variable -> name of the compiler
-CCNAME = {'CC': 'cc', 'SCC': 'scc', 'CCV0': 'ccv0', 'CCV0A': 'ccv0a', 'CCV0Z': 'ccv0z', 'CCV0Y': 'ccv0y', 'CCV1': 'ccv1', 'CCV1J': 'ccv1j', 'CCV1L': 'ccv1l', 'CCV1P': 'ccv1p', 'CCV0P': 'ccv0p', 'CCVM': 'ccvm', 'CCVQ': 'ccvq'}
 
 
 def files(root):
@@ -244,232 +240,6 @@ def read_make(path):
     return '\n'.join([top] + [open(p, errors='replace').read() for p in [os.path.join(d, f) for f in parts] + inc if os.path.exists(p)])
 
 
-def makefile_vars(path):
-    v = {}
-    try:
-        for l in read_make(path).replace('\\\n', ' ').split('\n'):	# continuation lines joined
-            m = re.match(r'^([A-Z0-9_]+)\s*=\s*(.*?)\s*$', l)
-            if m and m.group(1) not in v:
-                v[m.group(1)] = m.group(2)
-    except OSError:
-        pass
-    return v
-
-
-def rule_of(text, target):
-    """(prerequisites, commands) of the rule of target in a Makefile text (target alone or among several), or None"""
-    m = re.search(r'^(?!#)(?:[^:=\n]*\s)?%s(?:\s[^:=\n]*)?\s*:([^=\n]*)\n((?:\t.*\n?)*)' % re.escape(target), text, re.M)
-    return (m.group(1).split(), m.group(2)) if m else None
-
-
-def rule_tools(mk, name, v):
-    """(compiler, libc) from the commands of the rule `name:` of the Makefile mk: the first $(CC...) or $(SCC...) and the first
-    $(LIBC...) or $(SLIBC...) that is one archive, other than the defaults CC, SCC, LIBC, SLIBC; a compiler not in the rule
-    from the rules of its objects (remote: remote.o by $(CCVM)); None where the rules name none"""
-    try:
-        text = read_make(mk).replace('\\\n', ' ')
-    except OSError:
-        return None, None
-    r = rule_of(text, name)
-    if not r:
-        return None, None
-    deps, cmds = r
-    cc = lib = None
-    for var in re.findall(r'\$\((\w+)\)', cmds):
-        if cc is None and re.match(r'^S?CCV\w+$', var) and var in v:
-            cc = v[var]
-        if lib is None and re.match(r'^S?LIBC\w+$', var) and var in v and v[var].endswith('.a'):
-            lib = v[var]
-    for d in deps:
-        if cc is not None:
-            break
-        if d.endswith('.o') and (rd := rule_of(text, d)):
-            for var in re.findall(r'\$\((\w+)\)', rd[1]):
-                if re.match(r'^S?CCV\w+$', var) and var in v:
-                    cc = v[var]
-                    break
-    return cc, lib
-
-
-def tools(rel, src):
-    """(compiler, libc) of a built file, from the Makefiles"""
-    if not src:
-        return '-', '-'
-    name = LINKOF.get(rel, os.path.basename(rel))
-    top = os.path.join(SRC, side(src), 'cmd', 'Makefile')
-    src, new = oldp(src), src
-    text = read_make(top)
-    tv = makefile_vars(top)
-    if src.startswith('cmd/') and src.count('/') == 1 and src.endswith(('.c', '.y')):
-        base = os.path.basename(src)[:-2]
-        m = re.search(r'^%s\.o:.*\n\t\$\((\w+)\)' % re.escape(base), text, re.M)
-        cc = CCNAME.get(m.group(1)) or os.path.basename(tv.get(m.group(1), m.group(1))) if m else CCNAME['CC']
-        m = re.search(r'^%s:.*\$\((S?LIBC\w*)\)' % re.escape(base), text, re.M)
-        lib = os.path.basename(tv.get(m.group(1), '')) if m else ''
-        if not lib:
-            lib = os.path.basename(tv.get('LIBC', 'libc.a'))
-        return cc, lib
-    d = os.path.join(SRC, new)
-    mk = os.path.join(d, 'Makefile')
-    if src.startswith('lib/') and name.endswith('.o') and src.endswith('/csu'):
-        return 'as', 'n/a (object)'		# crt0.o, scrt0.o: $(AS) in src/common/lib/libc/Makefile
-    if src.startswith('lib/') and name.endswith('.a') and os.path.exists(mk):
-        # a library: the compiler variables of its Makefile (CC, CCV1, CCV1C ...; the segmented one: SCC, SCCV1 ...);
-        # an archive is not linked, so it has no libc
-        v = makefile_vars(mk)
-        ccs = [k for k in v if re.match(r'^CC(V\w*)?$', k)]
-        sccs = [k for k in v if re.match(r'^SCC(V\w*)?$', k)]
-        pick = sccs if name.startswith('slib') else ccs
-        return (os.path.basename(v[pick[0]]) if len(pick) == 1 else '-'), 'n/a (archive)'
-    if os.path.isdir(d) and os.path.exists(mk):
-        v = makefile_vars(mk)
-        if 'CC' not in v and 'SCC' not in v:
-            for sub in sorted(os.listdir(d)):
-                smk = os.path.join(d, sub, 'Makefile')
-                if os.path.exists(smk):
-                    v = makefile_vars(smk)
-                    break
-        seg = name.startswith('s') and 'SCC' in v and name != 'size'
-        cc = v.get('SCC' if seg or ('CC' not in v and 'SCC' in v) else 'CC', '-')
-        if name in ('scc', 'scparse', 'scodgen', 'spopt', 'sld') and 'SCC' in v:
-            cc = v['SCC']
-        lib = v.get('LIBC', v.get('SLIBC', '-'))
-        if name.startswith('s') and 'SLIBC' in v:
-            lib = v['SLIBC']
-        # the rule of the file itself, where it names a compiler or a library of its own (remote: local by $(CCVZ) and $(LIBC_V14))
-        # (only where both are known here: otherwise complete() reads them from the objects)
-        if cc != '-' and lib != '-':
-            rcc, rlib = rule_tools(mk, name, v)
-            cc, lib = rcc or cc, rlib or lib
-        return os.path.basename(cc), os.path.basename(lib) if lib != '-' else '-'
-    if src.startswith('lib/'):
-        return '-', '-'
-    return '-', '-'
-
-
-TOOLVARS = re.compile(r'^(CC|SCC|CCV\w*|SCCV\w*|AS|CAS)$')
-
-
-def mkrule(text, t):
-    m = re.search(r'^%s\s*:([^\n]*)\n((?:\t[^\n]*\n)*)' % re.escape(t), text, re.M)
-    return (m.group(1), m.group(2)) if m else None
-
-
-def find_rule(d, name):
-    """(text, vars, rule) of the Makefile below d that makes name (a versioned subdirectory first, then any)"""
-    mks = []
-    top = os.path.join(d, 'Makefile')
-    v = makefile_vars(top)
-    for key, val in v.items():		# COPYDISK_VERSION = 1.5
-        if key.endswith('_VERSION') and os.path.exists(os.path.join(d, val, 'Makefile')):
-            mks.append(os.path.join(d, val, 'Makefile'))
-    mks.append(top)
-    for root, dirs, fs in sorted(os.walk(d)):
-        if 'Makefile' in fs and root.count(os.sep) - d.count(os.sep) <= 2:
-            mks.append(os.path.join(root, 'Makefile'))
-    first = None
-    for mk in mks:
-        try:
-            text = read_make(mk)
-        except OSError:
-            continue
-        v = makefile_vars(mk)
-        if first is None:
-            first = (text, v, None, mk)
-        names = [name] + ['$(%s)' % k for k, val in v.items() if val == name]
-        for n in names:
-            r = mkrule(text, n)
-            if r:
-                return text, v, r, mk
-    return first if first else ('', {}, None, top)
-
-
-def complete(rel, k, src, cc, lib):
-    """compiler and libc of an exact binary or archive from the rules of its Makefile (the rule of the file, the rules of
-    its objects, the .c.o rule, the link line): an archive or an object is not linked; a program linked by cc or scc gets
-    their libc"""
-    d = os.path.join(SRC, src)
-    if not os.path.isdir(d):
-        return cc, lib
-    name = LINKOF.get(rel, os.path.basename(rel))
-    text, v, r, mkpath = find_rule(d, name)
-
-    def tools_of(cmds):
-        t = []
-        for x in re.findall(r'\$\((\w+)\)', cmds):
-            if TOOLVARS.match(x) and x in v and os.path.basename(v[x].split()[0]) not in t:
-                t.append(os.path.basename(v[x].split()[0]))
-        return t
-    suffix = mkrule(text, '.c.o')
-
-    def obj_tools(o):
-        orule = mkrule(text, o)
-        t = tools_of(orule[1]) if orule else []
-        if not t and suffix:
-            t = tools_of(suffix[1])
-        if not t and 'CC' in v and os.path.exists(os.path.join(os.path.dirname(mkpath), o[:-2] + '.c')):
-            t = [os.path.basename(v['CC'].split()[0])]	# make's default rule: $(CC)
-        if not t and 'AS' in v and os.path.exists(os.path.join(os.path.dirname(mkpath), o[:-2] + '.s')):
-            t = [os.path.basename(v['AS'].split()[0])]
-        return t
-
-    def join(ts):
-        u = []
-        for t in ts:
-            for x in t:
-                if x not in u:
-                    u.append(x)
-        return ', '.join(u) if u else '-'
-    if name.endswith('.o'):
-        t = obj_tools(name)
-        if name.startswith('s') and not mkrule(text, name) and mkrule(text, name[1:]) and 'SCC' in v:
-            # a segmented object made in build/seg under the name without s, by $(SCC) (src/common/lib: scnvt.o, sdoprnt.o)
-            t = [os.path.basename(v['SCC'].split()[0]) if x == os.path.basename(v.get('CC', '').split()[0] if v.get('CC') else '') else x
-                 for x in obj_tools(name[1:])]
-        return join([t]), 'n/a (object)'
-    if k == 'archive':
-        if cc == '-' or oldp(src).startswith('uts/'):
-            objs = re.findall(r'^([\w./]+\.o)\s*:', text, re.M)
-            cc = join([obj_tools(o) for o in objs] + ([tools_of(suffix[1])] if suffix else []))
-        return cc, 'n/a (archive)'
-    if r:
-        words = (r[0] + ' ' + r[1]).split()
-        if re.search(r'\$\((LD|SLD|GLD)\)', r[1]):	# linked by ld: the tools of its objects
-            deps = []
-            for w in words:
-                m = re.match(r'^\$\((\w+)\)$', w)
-                for x in (v.get(m.group(1), '').split() if m else [w]):
-                    if x.endswith('.o') and '/' not in x and not x.startswith('crt0'):	# the start-up file (cas) is no compiler of the program
-                        deps.append(x)
-            if deps:
-                cc = join([obj_tools(o) for o in deps])
-            else:	# objects of other directories (the kernel of ZEUS): the rules there
-                sub = [x for w in words for x in v.get(w[2:-1], '').split() if w.startswith('$(') and re.match(r'^\w+/[\w.]+\.o$', x)]
-                if sub:
-                    ts = [complete(x, 'object', src + '/' + os.path.dirname(x), '-', '-')[0] for x in sub]
-                    ts = [re.findall(r'\w+', t) for t in ts if t and t != '-']
-                    cc = join(ts) if ts else cc
-        if lib == '-':
-            libs = []
-            for w in words:
-                m = re.match(r'^\$\((\w+)\)$', w)
-                for x in (v.get(m.group(1), '').split() if m else [w]):
-                    b = os.path.basename(x)
-                    if (b.endswith('.a') or re.match(r'^(LIB\w*|BOOTLIB)$', b)) and b not in libs:
-                        libs.append(b)
-            if libs:
-                lib = ', '.join(libs)
-            else:
-                drv = [x for x in re.findall(r'\$\((\w+)\)', r[1]) if x in ('CC', 'SCC')]
-                if drv:
-                    lib = 'slibc.a' if os.path.basename(v[drv[0]]).startswith('s') else 'libc.a'
-                elif re.search(r'\$\((LD|SLD|GLD)\)', r[1]):
-                    lib = 'none'
-    elif lib == '-' and 'CC' in v:
-        lib = 'libc.a'	# a program made by the default rule of cc
-    return cc, lib
-
-
 def dating():
     """OLDCC_DATES.md: path -> 'D12 old, D1 tight'"""
     d = {}
@@ -503,6 +273,10 @@ def main():
         return 1
     idx = sys3_index()
     dates = {} if ZEUS else dating()	# OLDCC_DATES.md dates the binaries of WEGA
+    tree = os.path.join(os.path.dirname(os.path.abspath(INSTALL)), 'tree', 'WEGA')	# beside the install tree (checkall.sh -b)
+    if not os.path.isdir(tree):
+        sys.exit('coverage.py: no built tree %s (run checkall.sh -b first)' % tree)
+    made, lost = buildcmds.read('zeus' if ZEUS else 'wega', tree), []
     rows = {s[0]: [] for s in SECTIONS}
     for rel in files(WEGA):
         if rel.startswith(SKIP) or rel in SKIP:
@@ -533,11 +307,22 @@ def main():
                 status, cand = 'sys3', 'tmp/sys3/' + c
             else:
                 status = 'todo'
-        cc, lib = tools(rel, src if status in ('exact', 'partial', 'source') else None)
-        if status == 'exact' and (k.startswith('binary') or k == 'archive') and (cc == '-' or lib == '-') and src:
-            cc, lib = complete(rel, k, src, cc, lib)
+        cc = lib = '-'
+        if status in ('exact', 'partial') and (k.startswith(('binary', 'object')) or k == 'archive'):
+            m = made.get(rel)
+            if not m or m.lost or not m.tools:	# never a guess, never '-': the reader of the commands has to learn the case
+                lost.append('%s: %s' % (rel, 'no command makes it' if not m else 'no compiler for ' + (' '.join(m.lost) or 'it')))
+            else:
+                cc = ', '.join(m.tools)
+                lib = 'n/a (archive)' if k == 'archive' else 'n/a (object)' if m.kind == 'object' else ', '.join(m.libs) or 'none'
+        if src == '?':
+            m = made.get(rel)
+            if m and m.where.startswith('src/'):
+                src = re.sub(r'/build(/.*)?$', '', m.where[4:])
+            else:
+                lost.append('%s: no source' % rel)
         if status in ('sys3', 'todo') and k.startswith('binary'):
-            cc, lib = dating().get(rel, '-') if False else dates.get(rel, '-'), '-'
+            cc = dates.get(rel, '-')
         rows[sec].append((rel, k, ('src/' + src) if src and status in ('exact', 'partial', 'source') else (cand or '-'), status, cc, lib))
     order = [s[0] for s in SECTIONS if s[0] not in LAST] + LAST
     anchor = lambda s: s.replace('/', '-')
@@ -570,6 +355,8 @@ def main():
             for rel, k, src, st, cc, lib in r:
                 L.append('| `%s` | %s | %s | %s | %s | %s |' % (rel, k, '`%s`' % src if src != '-' else '-', st, cc, lib))
         L.append('')
+    if lost:	# the table is not written
+        sys.exit('coverage.py: compiler or source not found (host/tools/buildcmds.py):\n  ' + '\n  '.join(lost))
     open(out, 'w').write('\n'.join(L))
     print('%s: %d files, exact %d, partial %d, source %d, sys3 %d, todo %d' % ((out,) + tuple(tot)))
     return 0
