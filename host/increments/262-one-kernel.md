@@ -121,7 +121,11 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
 | - | five lines: offset and size of `/usr`, swap, `/`, `/tmp`, `/z` |
 | `System:%s` without a space behind the colon, also Node, Release, Version | with a space |
 
-Decided (owner 2026-12-25): NOFILE is 40 for WEGA too.
+**Decisions** (owner; every difference is laid before him one by one, from 2026-12-25)
+
+- NOFILE is 40 for WEGA too (2026-12-25).
+- The start messages: WEGA keeps its own (the file systems) and gets none of ZEUS's lines; only the line System, Node, Release, Version becomes the same: that of ZEUS, without a space behind the colon, as ZEUS stays byte-identical (2026-12-25).
+- No question, as the program does the same: alloc.c, break.c, pipe.c, sys3.c, text.c, iget.c, lock.c, ureg.c and `becopy` in nami.c are taken from ZEUS (WEGA's `mch.s` gets `becopy`).
 
 ## Log
 
