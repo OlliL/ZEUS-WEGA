@@ -13,8 +13,7 @@
 #      build/wega/boot, make stage2 cmds uts, make install PREFIX=build/wega/root. RELEASE_WBIN=1: instead the tools of WEGA_ROOT
 #      (the originals, tmp/wega31_root) under the emulator, make all as checkall does.
 #   4. the install tree against host/release/expected-wega31.csv (mkexpected.py check): stops on a difference
-#   5. the 14 installation floppies and the start disk (host/floppies, legacy/followup*.py: the layout of the originals), raw,
-#      .cqm, .td0; the raw images against host/release/images-wega31.sha256 (the checksums of the originals): stops on a difference
+#   5. the 14 installation floppies and the start disk (host/floppies: mkfloppies.py, mkstart.py), raw, .cqm, .td0; stops when a file is missing or does not fit
 #   6. the two hard disks (mkdisk.py): disk1 (ROB K5504.50, the kernel and the tree as released, /z empty), disk2 (1024/16/18,
 #      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src and old on /z), raw and .chd (chdman createhd)
 #   7. build/out/wega: a ZIP per kind (wega31-floppies-raw.zip, -cqm, -td0; wega31-start-raw.zip, -cqm, -td0;
@@ -170,21 +169,10 @@ if (cd $B/tree/src && PATH=$P:$PATH make floppies PREFIX=$B FLOPPIES=/floppies &
 	echo "release: make floppies failed, see $B/floppies.log" >&2
 	exit 1
 fi
-python3 $F/legacy/followup.py --tree $B/root --floppies $B/floppies --pack $B/tree/host/pack/pack --out $B/images/floppies \
+python3 $F/mkfloppies.py --tree $B/root --floppies $B/floppies --pack $B/tree/host/pack/pack --out $B/images/floppies \
 	--convert cqm,td0 --dskconv "$DSKCONV" >> $B/floppies.log 2>&1 || { echo "release: the floppies, see $B/floppies.log" >&2; exit 1; }
-python3 $F/legacy/followup_start.py --tree $B/root --floppies $B/floppies --out $B/images/start \
+python3 $F/mkstart.py --tree $B/root --floppies $B/floppies --out $B/images/start \
 	--convert cqm,td0 --dskconv "$DSKCONV" >> $B/floppies.log 2>&1 || { echo "release: the start disk, see $B/floppies.log" >&2; exit 1; }
-python3 - $HERE/images-wega31.sha256 $B/images/floppies $B/images/start <<'EOF' || exit 1
-import hashlib, os, sys
-want = dict(l.split()[::-1] for l in open(sys.argv[1]) if l.strip())
-bad = []
-for n, h in sorted(want.items()):
-    p = [os.path.join(d, n) for d in sys.argv[2:] if os.path.exists(os.path.join(d, n))]
-    if not p or hashlib.sha256(open(p[0], 'rb').read()).hexdigest() != h:
-        bad.append(n)
-print('release: %d of %d images as the originals' % (len(want) - len(bad), len(want)) + (': not ' + ' '.join(bad) if bad else ''))
-sys.exit(1 if bad else 0)
-EOF
 
 # 6. the hard disks
 if (cd $B/tree/src/wega/uts/conf && PATH=$P:$PATH make disk2/wega) > $B/disks.log 2>&1; then :; else

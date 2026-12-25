@@ -41,9 +41,7 @@ def le2(v):
     return bytes([v & 0xFF, v >> 8])
 
 
-def run(args, planner=None):
-    """planner (optional): place(name) -> (descriptor, pointer sectors, records) or None; pad(name) -> the bytes behind the data
-    of the file in its last record or None; free() -> [(address, 256 bytes)]"""
+def run(args):
     rows = list(csv.DictReader(open(os.path.join(HERE, "start.csv"))))
     files = args.files or os.path.join(HERE, "start", "files")
     convs = [e for e in (args.convert or "").split(",") if e]
@@ -96,29 +94,11 @@ def run(args, planner=None):
         desc_set = dict(dates)
         desc_set[0x11] = le2(int(r["blen"], 16))
         desc_set[0x14] = le2(int(r["entry"], 16))
-        place = planner.place(r["name"]) if planner else None
         try:
             d.write_file(r["name"], int(r["type"], 16), rl, data, int(r["count"]), "000000", props=int(r["props"], 16),
-                         desc_tail=bytes.fromhex(r["tail"]), secret=bool(int(r["secret"])), place=place, desc_set=desc_set)
-        except OSError as e:
-            if not place:
-                errors.append("%s: %s" % (r["name"], e))
-                continue
-            d.write_file(r["name"], int(r["type"], 16), rl, data, int(r["count"]), "000000", props=int(r["props"], 16),
                          desc_tail=bytes.fromhex(r["tail"]), secret=bool(int(r["secret"])), desc_set=desc_set)
-    if planner:
-        for r in rows:
-            pad = planner.pad(r["name"])
-            if pad and d.find(r["name"]):
-                x = d.sector(d.find(r["name"]))
-                rl, (s0, t0) = U.le(x, 0x0F), d.records(x)[-1]
-                run = max(1, rl // U.SECT)
-                span = bytearray(b"".join(d.sector(((s0 + k) % U.NSECT, t0 + (s0 + k) // U.NSECT)) for k in range(run)))
-                span[U.le(x, 0x16) or rl:] = pad
-                for k in range(run):
-                    d.put(((s0 + k) % U.NSECT, t0 + (s0 + k) // U.NSECT), span[k * U.SECT:(k + 1) * U.SECT])
-        for a, b in planner.free():
-            d.put(a, b)
+        except OSError as e:
+            errors.append("%s: %s" % (r["name"], e))
     d.save()
     for e in convs:
         err = M.convert(args.dskconv, out, e, "p8000udos")

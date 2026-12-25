@@ -249,11 +249,10 @@ class Disk(Image):
         raise OSError(0xD3, 'disk full (directory)')
 
     def write_file(self, name, ftype, rl, data, count, date, filler=b'\x00\xff', props=0, desc_tail=None,
-                   secret=False, place=None, desc_set=None):
+                   secret=False, desc_set=None):
         """a new file (or the old one cleared, as OPEN for OUTPUT does): data are whole records (the caller pads the last
         one), count the bytes of the last record as the descriptor holds them; desc_tail: descriptor bytes 28H..7FH;
-        secret: the entry is secret; place: (descriptor, pointer sectors, records) to use instead of allocating (a new
-        file only); desc_set: {offset: bytes} set in the descriptor last"""
+        secret: the entry is secret; desc_set: {offset: bytes} set in the descriptor last"""
         old = self.find(name)
         nrec = len(data) // rl
         run = max(1, rl // SECT)
@@ -263,8 +262,6 @@ class Disk(Image):
             keep = [old, (od[0x80], od[0x81])]
             used -= set(self.file_sectors(old)) - set(keep)
             da, ptrs = keep[0], [keep[1]]
-        elif place:
-            da, ptrs = place[0], list(place[1])
         else:
             hdr = self.alloc(2, 1, used)
             if not hdr:
@@ -272,17 +269,13 @@ class Disk(Image):
             da, ptrs = hdr[0], [hdr[1]]
         used |= {da, ptrs[0]}
         need_ptr = max(1, (nrec + 1 + 124) // 125)
-        if place:
-            if len(ptrs) != need_ptr or len(place[2]) != nrec:
-                raise OSError(0xD3, 'place does not fit the file')
-            used |= set(ptrs)
-        elif need_ptr > 1:
+        if need_ptr > 1:
             more = self.alloc(need_ptr - 1, 1, used)
             if not more:
                 raise OSError(0xD3, 'disk full')
             ptrs += more
             used |= set(more)
-        recs = list(place[2]) if place else self.alloc(nrec, run, used)
+        recs = self.alloc(nrec, run, used)
         if nrec and not recs:
             raise OSError(0xD3, 'disk full')
         for i, a in enumerate(recs):

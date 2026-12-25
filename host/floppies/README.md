@@ -1,6 +1,6 @@
 # Installation floppies (increment 180)
 
-Builds the WEGA 3.1 installation floppies **root1..root5** and **usr1..usr9** as RAW images (720 KB = 1440 blocks of
+Builds the WEGA installation floppies **root1..root5** and **usr1..usr9** as RAW images (720 KB = 1440 blocks of
 512 bytes, 80 cylinders, 2 heads, 9 sectors) from the install tree, without the emulator. doc1 and doc2 (manuals) are not
 part of it.
 
@@ -13,12 +13,9 @@ part of it.
 make -C src floppies FLOPPIES=/path/to/floppies
 make -C host/pack
 
-# 3a. generic writer (after the first release)
-python3 mkfloppies.py --tree PREFIX --floppies /path/to/floppies --pack ../pack/pack --out OUT --times times.csv
-
-# 3b. first release: byte for byte the original images
-python3 legacy/followup.py --tree PREFIX --floppies /path/to/floppies --pack ../pack/pack --out OUT \
-        [--compare IMAGES_DIR]
+# 3. the floppies and the start disk
+python3 mkfloppies.py --tree PREFIX --floppies /path/to/floppies --pack ../pack/pack --out OUT
+python3 mkstart.py --tree PREFIX --floppies /path/to/floppies --out OUT
 ```
 
 On macOS the file system is case-insensitive by default (`etc/INIT` and `etc/init` both exist in the tree): the tree and the
@@ -29,10 +26,9 @@ output must be on a case-sensitive volume (`sh host/tools/macvol.sh`). The write
 | File | Purpose |
 |---|---|
 | `manifest.csv` | What lies on which floppy. **Maintained by hand.** Columns: `floppy,dir,mode,uid,gid,major,minor,name,diskname`. |
-| `mkfloppies.py` | The generic writer (stays). |
+| `mkfloppies.py` | The writer. |
 | `check_manifest.py PREFIX` | Lists the manifest files an install tree lacks (exit 1 if any). Also provides `source()` for the writer. |
-| `extract_originals.py` | One-time reader of the original images (`tmp/wega31_disks`). Wrote `manifest.csv` and `legacy/`. Never used at build time. |
-| `legacy/` | Everything needed for byte identity with the original release. **Deleted together with `followup.py` after the first new release.** |
+| `start.csv`, `start/`, `mkstart.py` | The start disk, see below. |
 
 ### manifest.csv
 
@@ -46,15 +42,14 @@ it is listed at the end and the exit status is 1 (the images are written anyway)
 
 ### Image layout (as the originals, `mkfs`-style)
 
-Block 0 boot block (root1: `boot0.fd`, else 0xE5), block 1 super block, blocks 2..58 i-list, root directory from block 59,
+Block 0 boot block (root1: `boot0.fd`, else 0xE5), block 1 super block, blocks 2..58 i-list (i-node 1: mode 0x8000, the one for bad blocks, as `mkfs`), root directory from block 59,
 then CONTENTS and the files in manifest order. An indirect block follows the first ten data blocks of a file, a double
 indirect block the next 128. The free list is built the way `mkfs` does it (highest block first, chain blocks of 50
 entries); free blocks are 0xE5.
 
 ### Times
 
-`--times CSV` (`floppy,name,atime,mtime,ctime`, name `/` is the root directory; the follow-up uses `legacy/times.csv`).
-A name without an entry gets `$SOURCE_DATE_EPOCH` (else the time now) and is a **warning** at the end (exit status stays 0).
+Everything has the time `$SOURCE_DATE_EPOCH`, default 600000000 (01/05/89), as on the disks (`host/release/mkdisk.py`): two runs give the same image.
 
 ## Options of mkfloppies.py
 
@@ -64,7 +59,6 @@ A name without an entry gets `$SOURCE_DATE_EPOCH` (else the time now) and is a *
 | `--floppies DIR` | directory of `make -C src floppies` (`boot0.fd`) |
 | `--pack PACK` | host `pack` (`host/pack/pack`) |
 | `--out DIR` | images are written to `DIR/<floppy>.raw` |
-| `--times CSV` | see above |
 | `--only a,b` | only these floppies |
 | `--convert cqm,td0` | also write CopyQM (`.cqm`) and/or TeleDisk (`.td0`) beside the RAW images |
 | `--dskconv PATH` | the `dskconv` of libdsk; **1.5.22 or newer** is required (checked, else an error). Homebrew has only 1.4.2 without `dskconv`: build libdsk from seasip.info. |
@@ -77,21 +71,10 @@ output is reproducible.
 Exit status 1 and a message at the end for: missing files, a file that does not fit (`does not fit: NAME`), a missing
 `boot0.fd`, differing sources for one floppy file, a failed pack or conversion.
 
-## legacy/ (first release only)
+## Byte identity with WEGA 3.1
 
-`followup.py` runs `mkfloppies.py` with a *plan*: the layout of the original images, so that the result is byte for byte the
-originals. `--compare IMAGES_DIR` compares with the originals and names the differing blocks (files that are not yet
-byte-identical in the tree, or have another size, have no place in the plan; the blocks then come from the pool).
-
-| Table | Content |
-|---|---|
-| `inodes.csv` | i-node number, name, data and indirect blocks (runs), mode (octal), uid, gid; deleted i-nodes as hex |
-| `dirents.csv` | root directory entries in order (deleted ones: i-node 0) |
-| `freelist.csv` | free list: the super block list and the chain blocks, in order |
-| `super.csv` | super block values and the stale tails of its two lists |
-| `times.csv` | atime, mtime, ctime of every entry |
-| `blocks/IMAGE.NNNN` | content of free blocks that are not 0xE5 (left-overs, zero blocks) and chain blocks with a non-zero tail |
-| `extra/IMAGE.NAME` | files on a floppy that its CONTENTS does not name (usr6 `nrd`, usr9 `term`, `text`) |
+Not here any more (owner 2026-12-25): the originals had left-overs of deleted files in 643 free blocks, i-nodes and directory entries, and a layout of their own; the tables that brought
+them back (`legacy/`) are deleted. The 14 floppies and the start disk of 3.1, byte for byte the originals, are made by the tag `v3.1-wega`.
 
 ## The start disk (increment 180)
 
@@ -101,13 +84,10 @@ order of the directory, descriptor attributes, dates); the files the build makes
 `make floppies` (`boot0.*`, the kernel `wega` of `src/wega/uts/conf`, the text variants `mfs`, `rc_csh`, `checklist`, `INSTALL` of
 `src/wega/etc/start`, LF there, CR on the disk); `start/files/` holds the data of the others 1:1 (UDOS programs, firmware, `DO`, `DAY`,
 `README`, `OS.INIT`, the coupling software `WEGA` as `WEGA.koppel`: binaries, owner 2026-12-20), `start/system.bin` with `system.csv` the 38 sectors of the UDOS system that belong to no file. A missing file is
-listed at the end (exit 1). `legacy/followup_start.py [--compare w31start.cqm]` makes the first release byte-identical with the
-original (`legacy/start/`: `layout.csv` the places of the sectors, `sectors/` left-overs, `pad/` bytes behind the data of two
-files); `extract_start.py` is the one-time reader of the original. The file system is `host/tools/udosfs.py`.
+listed at the end (exit 1). The file system is `host/tools/udosfs.py`.
 
 ## Known / open
 
-- From the install tree of `make release` (2026-12-21) the 14 floppies and the start disk are byte for byte the originals (raw).
 - The `.cqm` of `dskconv` holds the time of its writing: two runs differ there (the `.td0` does not).
 - The installation with `sa.install` from the start disk and the 14 floppies in MAME: `host/release/installtest.py` (2026-12-21: the
   disk holds the expected list).

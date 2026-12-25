@@ -439,3 +439,5 @@ Coupling software, firmware, `DO` and `DAY` stay binaries (decision of 2026-12-2
 - 2026-12-20: 180, 190, 191 merged; the decisions of the owner about the release.
 - 2026-12-22: step 4 done on Linux; macOS hardened without a Mac (release.sh and the volume, clang without warnings, ASan and UBSan over every
   corpus with a host candidate: issues #576 to #584), the run on macOS is issue #585; 180 closed.
+- 2026-12-25 (owner): `host/floppies/legacy/`, `extract_originals.py`, `extract_start.py` and `images-wega31.sha256` deleted, as planned here: the byte-identical floppies of 3.1 come from the tag `v3.1-wega`.
+  Found by it: i-node 1 (0x8000), which `mkfs` makes on every file system, stood only in those tables; `mkfloppies.py` makes it now.
