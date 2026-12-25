@@ -735,10 +735,43 @@ ready
 bye
 bye
 -- case
+system: zeus
 machine: pids
 machine: time 605545021
 host: mkdir -p sub play $Z8K_OVERLAY/usr/lib/learn/kurs $Z8K_OVERLAY/usr/lib/learn/play; cp L0 L1a sub; cp L0 L1a $Z8K_OVERLAY/usr/lib/learn/kurs
 step: learn -/usr/lib/learn kurs 0
+stdin: t.in
+step: learn -. sub 0
+stdin: t.in
+
+== tee-wega
+# as tee, with the directory of learn of WEGA: what a command prints also goes to the file .ocopy, by the program tee of the directory of learn; without the program
+-- L0
+\043next
+1a 1
+-- L1a
+\043print
+Schreibe hallo.
+\043copyout
+\043user
+\043uncopyout
+\043pipe
+cat .ocopy
+\043unpipe
+\043succeed
+gut
+\043next
+-- t.in
+echo hallo
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+host: mkdir -p sub play $Z8K_OVERLAY/z/learn/kurs $Z8K_OVERLAY/z/learn/play; cp L0 L1a sub; cp L0 L1a $Z8K_OVERLAY/z/learn/kurs
+step: learn -/z/learn kurs 0
 stdin: t.in
 step: learn -. sub 0
 stdin: t.in
@@ -837,6 +870,8 @@ machine: time 605545021
 host: mkdir play
 step: sh
 env: HOME=.
+env: PATH=/bin:/usr/bin:/z/bin
+expect: output contains 'Leaving learn.'
 operator: at '# ' type 'learn -. sub 0\n'
 operator: at '$ ' type 'cat -u f -\n'
 operator: at 'laeuft' type '\177'
@@ -845,3 +880,157 @@ operator: at '?' type 'y\n'
 operator: at '$ ' type '\177'
 operator: at '?' type 'n\n'
 operator: at '# ' type 'exit\n'
+
+== wega-courses
+# the courses installed on WEGA (the case copies the one it takes: learn works in play below them): the list, the information, a name that is none; then the first lesson of files
+-- t.in
+
+files
+
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play files; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/files/* files'
+step: learn -.
+stdin: t.in
+step: rm -rf files newpage lcount tee Linfo Xinfo
+
+== wega-editor
+# the German course editor: the first lesson, wrong, then right
+-- t.in
+ready
+yes
+mv Berlin Leipzig
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play editor; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/editor/* editor'
+step: learn -. editor 0
+stdin: t.in
+step: rm -rf editor newpage lcount tee Linfo Xinfo
+
+== wega-C
+# the German course C: the first question, then the first program with cc
+-- hello.c
+main()
+{
+	printf("hello\n");
+}
+-- t.in
+no
+cp ../../hello.c .
+cc hello.c
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play C; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/C/* C'
+step: learn -. C 0
+stdin: t.in
+env: PATH=:/bin:/usr/bin
+expect: output contains '--Lesson 1.1a done.'
+step: rm -rf C newpage lcount tee Linfo Xinfo
+
+== wega-C-object
+# a lesson of the course C that hands out an object file (getline.o: on ZEUS the linker cannot read it, issue #681)
+-- odd.c
+\043include <stdio.h>
+main()
+{
+	char line[500];
+	int n;
+	while ((n = getline(line, 500)) > 0)
+		if (n % 2 == 1)
+			printf("%s", line);
+}
+-- t.in
+cp ../../odd.c .
+cc odd.c getline.o
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play C; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/C/* C'
+step: learn -. C 14.2b
+stdin: t.in
+env: PATH=:/bin:/usr/bin
+expect: output contains '--Lesson 15.1a done.'
+step: rm -rf C newpage lcount tee Linfo Xinfo
+
+== wega-morefiles
+# the German course morefiles: ls -l
+-- t.in
+ls -l
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play morefiles; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/morefiles/* morefiles'
+step: learn -. morefiles 0
+stdin: t.in
+step: rm -rf morefiles newpage lcount tee Linfo Xinfo
+
+== wega-ftuser
+# the English course for first-time users (/z/learn in its lessons)
+-- t.in
+ok
+date
+ok
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play ftuser; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/ftuser/* ftuser'
+step: learn -. ftuser 0
+stdin: t.in
+step: rm -rf ftuser newpage lcount tee Linfo Xinfo
+
+== wega-macros
+# the English course macros
+-- t.in
+cp Ref decl
+ready
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play macros; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/macros/* macros'
+step: learn -. macros 0
+stdin: t.in
+step: rm -rf macros newpage lcount tee Linfo Xinfo
+
+== wega-eqn
+# the English course eqn: neqn and nroff of WEGA
+-- t.in
+yes
+bye
+bye
+-- case
+system: wega
+machine: pids
+machine: time 605545021
+step: sh -c 'mkdir play eqn; cp /z/learn/Linfo /z/learn/Xinfo /z/learn/newpage /z/learn/lcount /z/learn/tee .; cp /z/learn/eqn/* eqn'
+step: learn -. eqn 0
+stdin: t.in
+step: rm -rf eqn newpage lcount tee Linfo Xinfo

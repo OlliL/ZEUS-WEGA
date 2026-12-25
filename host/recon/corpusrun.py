@@ -10,7 +10,8 @@ candidate in the complete tree of its system (SHIP_ZEUS, SHIP_WEGA: src `make sh
 system. Differences of WEGA from WEGA 3.1 that are meant stand in compare/NAME/differs.wega.json, written by `-s wega --mark 'REASON' [-f CASE]`:
 exactly these pass, another one fails, and so does a mark without its difference; the expect: lines must then hold on the candidate),
 VERSION (the release the program is at, '3.1' until it is worked on), INPUT_FILES (files of the tree the program only works on, as the libc.a ld links: a candidate gets the original's), RC_UNDEFINED (True or the names of cases or programs: the exit status is not compared:
-main of the original ends without exit), ROOT_FILES, ROOT_ENV, ALIASES, DEPENDS, HOST_ENV, TIMEOUT (seconds per step, default 600), ROOT_COPY (files of the tree a case may change: each case gets a copy in its layer, e.g.
+main of the original ends without exit), NEW_IN_WEGA (WEGA 3.1 had no such program: its path in WEGA 3.21; on wega the original of ZEUS
+runs there, in the tree of WEGA made here), ROOT_FILES, ROOT_ENV, ALIASES, DEPENDS, HOST_ENV, TIMEOUT (seconds per step, default 600), ROOT_COPY (files of the tree a case may change: each case gets a copy in its layer, e.g.
 etc/mnttab), ROOT_WRITES (paths of the tree, a directory with a trailing /, that the program may write without a copy:
 every other write into the tree that the case did not put into the layer itself and that is a change at the end fails the
 case; z8k-emu Z8K_WRITELOG), COMPANIONS ({candidate: {path in the tree: path in the repository}}: files that belong to the
@@ -175,6 +176,7 @@ SYSNAME = 'wega'		# the system of the run
 # SHIP_ZEUS, SHIP_WEGA; it lies there under its own name, with the /etc, the tools and the libraries of that tree
 SHIPROOT = {'wega': os.environ.get('SHIP_WEGA'), 'zeus': os.environ.get('SHIP_ZEUS')}
 CANDROOT = None
+ORIGBIN = None		# NEW_IN_WEGA on WEGA: the original of ZEUS, which takes the place of ours in the tree of WEGA
 
 
 def side_root(side):
@@ -1310,7 +1312,9 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
     shutil.rmtree(overlay, ignore_errors=True)
     os.makedirs(overlay)
     placed = []
-    if side == 'zeus':	# the original of ZEUS in the tree of WEGA (AS_ZEUS_HERE), under every name
+    if side == 'orig' and ORIGBIN:
+        binary = ORIGBIN
+    if side == 'zeus' or side == 'orig' and ORIGBIN:	# the original of ZEUS in the tree of WEGA (AS_ZEUS_HERE, NEW_IN_WEGA), under every name
         for path in aliases.values():
             dest = os.path.join(overlay, path)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -2025,7 +2029,7 @@ def main():
             print('%s: %s (%s) not built' % (cfg.NAME, path, c))
             return 1
         cands[c] = path
-    global RUNROOT, SYSENV, CANDROOT, SYSNAME
+    global RUNROOT, SYSENV, CANDROOT, SYSNAME, ORIGBIN
     if only is None and not show:	# a run of its own for every system of the corpus
         return max(subprocess.call([sys.executable, os.path.abspath(__file__), '-s', x] + sys.argv[1:]) for x in systems(cfg))
     system = only or systems(cfg)[0]
@@ -2040,6 +2044,10 @@ def main():
     RUNROOT, SYSENV = SYSTEMS[system]
     SYSNAME = system
     CANDROOT = SHIPROOT[system]
+    if system == 'wega' and getattr(cfg, 'NEW_IN_WEGA', None):
+        ORIGBIN = os.path.join(SYSTEMS['zeus'][0], cfg.ORIG)
+        cfg.ORIG = cfg.CANDPATH = cfg.NEW_IN_WEGA
+        RUNROOT = CANDROOT
     if 'wega' in cands:
         path = os.path.join(CANDROOT or '', cfg.CANDPATH)
         if not CANDROOT or not os.path.exists(path):
@@ -2055,7 +2063,7 @@ def main():
             print('%s: the tree of the original (%s) is not set' % (cfg.NAME, cfg.ROOT_ENV))
             return 1
     # corpus.py too: its normalize() and after_step() shape the stored result (a change of them made stored results stale)
-    base = [fstate(os.path.join(RUNROOT, cfg.ORIG)), sha1file(EMU), runner_key(), corpus_key(os.path.abspath(cfg.__file__))]
+    base = [fstate(ORIGBIN or os.path.join(RUNROOT, cfg.ORIG)), sha1file(EMU), runner_key(), corpus_key(os.path.abspath(cfg.__file__))]
     base += sorted(code_key(m.__file__) for m in list(sys.modules.values())	# what the corpus imports beside it (its normalize())
                    if (getattr(m, '__file__', None) or '').startswith(os.path.join(REPO, 'compare') + os.sep) and m is not cfg
                    and os.path.abspath(m.__file__) != os.path.abspath(cfg.__file__))
