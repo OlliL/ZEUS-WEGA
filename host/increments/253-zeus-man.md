@@ -31,7 +31,7 @@ a program that is gone. Nothing is translated before the programs are done, so t
 
 To do:
 - a German page whose program changed in function is brought up to date;
-- a page only ZEUS has, of a program WEGA has too, is translated; until then WEGA installs the English page of ZEUS;
+- a page only ZEUS has, of a program WEGA has too, is translated; WEGA gets no English page: what has no German page has none (owner 2026-12-25);
 - this list is kept while the programs come in: every program that enters `CHANGELOG.md` is looked up here.
 
 Known (2026-12-23; the names from `CHANGELOG.md`, what the page really says is read only where noted):
@@ -55,6 +55,8 @@ Known (2026-12-23; the names from `CHANGELOG.md`, what the page really says is r
   uimage uusend verify isrewcurr.3 fd.4 ud.4 qcv.5 dumpdir.M mlf.M uucico.M (uucico.M describes a program that is ZEUS's now).
 
 ## Decisions
+
+- 2026-12-25 (owner): WEGA installs German pages only. A missing one is translated from the page of ZEUS, an existing one brought up to the program as it is now.
 
 ## Log
 
