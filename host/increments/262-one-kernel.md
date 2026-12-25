@@ -148,6 +148,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   (the swap map after the disk is open) and the open of the swap and pipe device are ZEUS's for both. A fault of ZEUS found: `b0rd` hangs after a read error (issue #734) (2026-12-25).
 - 12, timer.c: moves unchanged from `sys` (LIB1) to WEGA's `dev`. Its faults (unreadable digits taken as valid, a wait without end at second 59, midnight between date and time) stay until 3.3 (issue #735). In MAME: the start with the
   clock module (U130) (2026-12-25).
+- 13, `backup()` of machdep.c: ZEUS leads (the program counter of the data MMU, the segment, the warning of the data MMU, USWARN; the faults of WEGA: issue #737). One `#ifdef WEGA`: the instruction in system mode is read as whole
+  words (ZEUS's fault, issue #709; 3.3 takes WEGA's reading for both). `mch.s` of WEGA gets `Cbupcseg`, `Dbupcseg`, `Sbupcseg`, `pwwarn2`. In MAME: a growing stack, segmented and not (2026-12-25).
 
 ## Log
 
