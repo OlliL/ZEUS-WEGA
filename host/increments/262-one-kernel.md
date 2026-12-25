@@ -142,6 +142,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   changelog for drivers of one's own. In MAME: disk, floppy and terminals as raw devices (2026-12-25).
 - 9, debug.c: ZEUS leads, the commands `m p` and `m s` (New Features) and the right low byte of `m m` (issue #732), with the macro `lobyte` of ZEUS's `param.h`, which also puts fsdb right on WEGA (issue #610). WEGA's `mch.s`
   gets `sinir`, `sinirb`, `sotir`, `sotirb` of ZEUS. In MAME: `m m` and `m p` (2026-12-25).
+- 10, main.c: `binit` with the five loops of ZEUS, no `#ifdef`; the version of WEGA (`binit1`) comes back for both systems with 3.3 (issue #733, with its source). The time of day in `iinit`: WEGA asks the clock module first
+  (`gettime()`) under `#ifdef WEGA`, else the super block as ZEUS (2026-12-25).
 
 ## Log
 
