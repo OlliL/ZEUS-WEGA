@@ -1,0 +1,3539 @@
+{
+ "schema": "functions: name -> file (below src/zeus/uts), status, note (by hand: an odd source form, a guessed name, dead code, an issue), symptoms (the entries of host/SYMPTOMS.md). The whole kernel is byte-identical (/zeus, cmp). The names of the statics and locals of the drivers and of icp are guessed.",
+ "compiler": "sccvl -O with inline.sed (tty: sccvk; icp and conf without inline.sed); event, mch, clist: cas; fpe: as",
+ "binary": "/zeus (ZEUS 3.21), LIB1, LIB2, the objects of usr/sys",
+ "functions": {
+  "psa": {
+   "file": "conf/event.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "psap_i": {
+   "file": "conf/event.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "serial": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "hpcpu": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "cache": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "numterms": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "manboot": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "kclicks": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fpp": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nofault": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fpstate": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mmut": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mmud": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mmus": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "loadsd": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getsd": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "invsdrs": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "addupc": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nsseg": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mapustk": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "physaddr": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "resmmu": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "Cbupc": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "Cbupcseg": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "Dbupc": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "Dbupcseg": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "Sbupc": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "Sbupcseg": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "pwwarn1": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "pwwarn2": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "pwwarn3": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getdbcs": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getsbcs": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fpbyte": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fkbyte": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "spbyte": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "skbyte": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fubyte": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fuibyte": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fuword": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fuiword": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "subyte": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "suibyte": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "suword": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "suiword": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "copyin": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "copyiin": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "copyout": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "copyiout": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bcopy": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "becopy": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bzero": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "idle": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "waitloc": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "save": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "resume": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fsetregs": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ffppsyscon": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sfppsyscon": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "evi": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "eviloc": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "dvi": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "rvi": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "copyseg": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "clearseg": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "reti0": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "reti1": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "otirb": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "outb": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "inb": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "out": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "in": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sinir": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sinirb": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sotir": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sotirb": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ltol3": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "l3tol": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "printf": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prsp": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "handler": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sc": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "dskparm": {
+   "file": "conf/mch.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bread": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "breada": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bwrite": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bdwrite": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bawrite": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "brelse": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "incore": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getblk": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "geteblk": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "iowait": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "iodone": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "clrbuf": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "swap": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bflush": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "physio": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "physvio": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "physxfer": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "int x1: not used: only the frame shows it",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "binval": {
+   "file": "dev/bio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "cioinit": {
+   "file": "dev/cio.c",
+   "status": "exact",
+   "note": "issue #713",
+   "symptoms": []
+  },
+  "clkstop": {
+   "file": "dev/cio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "putcf": {
+   "file": "dev/clist.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getcf": {
+   "file": "dev/clist.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getcb": {
+   "file": "dev/clist.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "putcb": {
+   "file": "dev/clist.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getc": {
+   "file": "dev/clist.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "putc": {
+   "file": "dev/clist.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctopen": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctclose": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctioctl": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctcommand": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctstrategy": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctstart": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "long x1: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "ctint": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctread": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctwrite": {
+   "file": "dev/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctopen (dev/ct.d.c)": {
+   "file": "dev/ct.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctclose (dev/ct.d.c)": {
+   "file": "dev/ct.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctioctl (dev/ct.d.c)": {
+   "file": "dev/ct.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctstrategy (dev/ct.d.c)": {
+   "file": "dev/ct.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctint (dev/ct.d.c)": {
+   "file": "dev/ct.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctread (dev/ct.d.c)": {
+   "file": "dev/ct.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctwrite (dev/ct.d.c)": {
+   "file": "dev/ct.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "dump": {
+   "file": "dev/ctdump.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctdsetup": {
+   "file": "dev/ctdump.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctdctl": {
+   "file": "dev/ctdump.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctdwall": {
+   "file": "dev/ctdump.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctdwrite": {
+   "file": "dev/ctdump.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctdwait": {
+   "file": "dev/ctdump.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctdrewind": {
+   "file": "dev/ctdump.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctdeof": {
+   "file": "dev/ctdump.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lpr_init": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_open": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_close": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_write": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_output": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "printc": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lpr_int": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_sgtty": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "int\t\tdev: not used by this proc; int\t\tflag: not used by this proc",
+   "symptoms": []
+  },
+  "lpdelay": {
+   "file": "dev/lpr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_open (dev/lpr.d.c)": {
+   "file": "dev/lpr.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_close (dev/lpr.d.c)": {
+   "file": "dev/lpr.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_write (dev/lpr.d.c)": {
+   "file": "dev/lpr.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lpr_int (dev/lpr.d.c)": {
+   "file": "dev/lpr.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lp_sgtty (dev/lpr.d.c)": {
+   "file": "dev/lpr.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdopen": {
+   "file": "dev/md.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdclose": {
+   "file": "dev/md.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdioctl": {
+   "file": "dev/md.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdstrategy": {
+   "file": "dev/md.c",
+   "status": "exact",
+   "note": "issue #714: b_flags != B_ERROR stands where |= is meant",
+   "symptoms": []
+  },
+  "mdstart": {
+   "file": "dev/md.c",
+   "status": "exact",
+   "note": "int x1: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "mdint": {
+   "file": "dev/md.c",
+   "status": "exact",
+   "note": "int x1, x2, x3, x4: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "mdread": {
+   "file": "dev/md.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdwrite": {
+   "file": "dev/md.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdopen (dev/md.d.c)": {
+   "file": "dev/md.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdclose (dev/md.d.c)": {
+   "file": "dev/md.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdioctl (dev/md.d.c)": {
+   "file": "dev/md.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdstrategy (dev/md.d.c)": {
+   "file": "dev/md.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdint (dev/md.d.c)": {
+   "file": "dev/md.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdread (dev/md.d.c)": {
+   "file": "dev/md.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdwrite (dev/md.d.c)": {
+   "file": "dev/md.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mmread": {
+   "file": "dev/mem.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mmwrite": {
+   "file": "dev/mem.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtopen": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtclose": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "register x: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "mtioctl": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtcommand": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtstrategy": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtstart": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtint": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "chkstat": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtread": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtwrite": {
+   "file": "dev/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtopen (dev/mt.d.c)": {
+   "file": "dev/mt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtclose (dev/mt.d.c)": {
+   "file": "dev/mt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtioctl (dev/mt.d.c)": {
+   "file": "dev/mt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtstrategy (dev/mt.d.c)": {
+   "file": "dev/mt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtint (dev/mt.d.c)": {
+   "file": "dev/mt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtread (dev/mt.d.c)": {
+   "file": "dev/mt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtwrite (dev/mt.d.c)": {
+   "file": "dev/mt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioopen": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioclose": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioread": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "siowrite": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioioctl": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "siorint": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioxint": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "siosint": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioeint": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioproc": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioparam": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioctcinit": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "siomset": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "putchar": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "issue #712",
+   "symptoms": []
+  },
+  "getchar": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "issue #712; int x1: not used: only the frame shows it",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "mdmchk": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sio_procin": {
+   "file": "dev/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdopen": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "int x1, x2: not used; long x3, x4: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "smdclose": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdioctl": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdstrategy": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "register x: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "smdstart": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "long x1, x2: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "smdint": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdchk": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdread": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdwrite": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prpack": {
+   "file": "dev/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdopen (dev/smd.d.c)": {
+   "file": "dev/smd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdclose (dev/smd.d.c)": {
+   "file": "dev/smd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdioctl (dev/smd.d.c)": {
+   "file": "dev/smd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdstrategy (dev/smd.d.c)": {
+   "file": "dev/smd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdint (dev/smd.d.c)": {
+   "file": "dev/smd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdread (dev/smd.d.c)": {
+   "file": "dev/smd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdwrite (dev/smd.d.c)": {
+   "file": "dev/smd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "syopen": {
+   "file": "dev/sys.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "syread": {
+   "file": "dev/sys.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sywrite": {
+   "file": "dev/sys.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sysioctl": {
+   "file": "dev/sys.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttout": {
+   "file": "dev/tt0.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "tttimeo": {
+   "file": "dev/tt0.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttioctl": {
+   "file": "dev/tt0.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttopen": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttclose": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttiocom": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttinit": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttywait": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttyflush": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "canon": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttrstrt": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttread": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttwrite": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttchkopen": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttchkclose": {
+   "file": "dev/tty.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr1int": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr1open": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr1close": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr1strategy": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u1open": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u1close": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u1read": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u1write": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u1ioctl": {
+   "file": "dev/udev1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr2int": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr2open": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr2close": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr2strategy": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u2open": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u2close": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u2read": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u2write": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u2ioctl": {
+   "file": "dev/udev2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr3int": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr3open": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr3close": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr3strategy": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u3open": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u3close": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u3read": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u3write": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u3ioctl": {
+   "file": "dev/udev3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr4int": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr4open": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr4close": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr4strategy": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u4open": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u4close": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u4read": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u4write": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u4ioctl": {
+   "file": "dev/udev4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr5int": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr5open": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr5close": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr5strategy": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u5open": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u5close": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u5read": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u5write": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u5ioctl": {
+   "file": "dev/udev5.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr6int": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr6open": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr6close": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "usr6strategy": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u6open": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u6close": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u6read": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u6write": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "u6ioctl": {
+   "file": "dev/udev6.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdopen": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdclose": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdstrategy": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdstart": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "int x1, x2, x3: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "zdint": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdread": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdwrite": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "read_status": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "polled_command": {
+   "file": "dev/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdopen (dev/zd.d.c)": {
+   "file": "dev/zd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdclose (dev/zd.d.c)": {
+   "file": "dev/zd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdstrategy (dev/zd.d.c)": {
+   "file": "dev/zd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdint (dev/zd.d.c)": {
+   "file": "dev/zd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdread (dev/zd.d.c)": {
+   "file": "dev/zd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdwrite (dev/zd.d.c)": {
+   "file": "dev/zd.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "acuopen": {
+   "file": "icp/acu.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "acuclose": {
+   "file": "icp/acu.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "acuioctl": {
+   "file": "icp/acu.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "acuread": {
+   "file": "icp/acu.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "acuwrite": {
+   "file": "icp/acu.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "aptopen": {
+   "file": "icp/apt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "aptclose": {
+   "file": "icp/apt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "aptioctl": {
+   "file": "icp/apt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "aptread": {
+   "file": "icp/apt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "aptwrite": {
+   "file": "icp/apt.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bs3open": {
+   "file": "icp/bs3.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bs3close": {
+   "file": "icp/bs3.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bs3ioctl": {
+   "file": "icp/bs3.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bs3read": {
+   "file": "icp/bs3.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bs3write": {
+   "file": "icp/bs3.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bscopen": {
+   "file": "icp/bsc.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bscclose": {
+   "file": "icp/bsc.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bscioctl": {
+   "file": "icp/bsc.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bscread": {
+   "file": "icp/bsc.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bscwrite": {
+   "file": "icp/bsc.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpopen": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "register int x1: not used",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "icpclose": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpread": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpwrite": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpint": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icperr": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpioctl": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icp_nostart": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icp_isdead": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "issue #716",
+   "symptoms": []
+  },
+  "icpcmd": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "issue #717",
+   "symptoms": []
+  },
+  "icpnq": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpdq": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpset": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpflush": {
+   "file": "icp/icp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpopen (icp/icp.d.c)": {
+   "file": "icp/icp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpclose (icp/icp.d.c)": {
+   "file": "icp/icp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpioctl (icp/icp.d.c)": {
+   "file": "icp/icp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpint (icp/icp.d.c)": {
+   "file": "icp/icp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpread (icp/icp.d.c)": {
+   "file": "icp/icp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "icpwrite (icp/icp.d.c)": {
+   "file": "icp/icp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ilpopen": {
+   "file": "icp/ilp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ilpclose": {
+   "file": "icp/ilp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ilp_sgtty": {
+   "file": "icp/ilp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ilpwrite": {
+   "file": "icp/ilp.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttzopen": {
+   "file": "icp/itty.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttzclose": {
+   "file": "icp/itty.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttzioctl": {
+   "file": "icp/itty.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttzread": {
+   "file": "icp/itty.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ttzwrite": {
+   "file": "icp/itty.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "olyopen": {
+   "file": "icp/oly.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "olyclose": {
+   "file": "icp/oly.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "olyioctl": {
+   "file": "icp/oly.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "olyread": {
+   "file": "icp/oly.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "olywrite": {
+   "file": "icp/oly.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "snaopen": {
+   "file": "icp/sna.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "snaclose": {
+   "file": "icp/sna.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "snaioctl": {
+   "file": "icp/sna.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "snaread": {
+   "file": "icp/sna.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "snawrite": {
+   "file": "icp/sna.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "x25open": {
+   "file": "icp/x25.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "x25close": {
+   "file": "icp/x25.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "x25ioctl": {
+   "file": "icp/x25.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "x25read": {
+   "file": "icp/x25.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "x25write": {
+   "file": "icp/x25.d.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sysacct": {
+   "file": "sys/acct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "acct": {
+   "file": "sys/acct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "compress": {
+   "file": "sys/acct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "syslock": {
+   "file": "sys/acct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "alloc": {
+   "file": "sys/alloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "free": {
+   "file": "sys/alloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "badblock": {
+   "file": "sys/alloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ialloc": {
+   "file": "sys/alloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ifree": {
+   "file": "sys/alloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getfs": {
+   "file": "sys/alloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "update": {
+   "file": "sys/alloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sbreak": {
+   "file": "sys/break.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ssgbrk": {
+   "file": "sys/break.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "break_handler": {
+   "file": "sys/break.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "shufflecore": {
+   "file": "sys/break.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "gethex": {
+   "file": "sys/debug.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zpr": {
+   "file": "sys/debug.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "debug": {
+   "file": "sys/debug.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getf": {
+   "file": "sys/fio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "closef": {
+   "file": "sys/fio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "openi": {
+   "file": "sys/fio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "access": {
+   "file": "sys/fio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "owner": {
+   "file": "sys/fio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "suser": {
+   "file": "sys/fio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ufalloc": {
+   "file": "sys/fio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "falloc": {
+   "file": "sys/fio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ihinit": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ifind": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "iget": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "iexpand": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "iput": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "iupdat": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "itrunc": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "tloop": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "maknode": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "wdir": {
+   "file": "sys/iget.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lkdata": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "unlk": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "locked": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "deadlock": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "unlock": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lockalloc": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lockfree": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lockadd": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lkfront": {
+   "file": "sys/lock.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "clkstart": {
+   "file": "sys/machdep.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setscr": {
+   "file": "sys/machdep.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sendsig": {
+   "file": "sys/machdep.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sysiret": {
+   "file": "sys/machdep.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "scfunc": {
+   "file": "sys/machdep.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "backup": {
+   "file": "sys/machdep.c",
+   "status": "exact",
+   "note": "issue #709",
+   "symptoms": []
+  },
+  "eccinit": {
+   "file": "sys/machdep.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "chkecc": {
+   "file": "sys/machdep.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "sys/main.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "iinit": {
+   "file": "sys/main.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "binit": {
+   "file": "sys/main.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "cinit": {
+   "file": "sys/main.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "schedinit": {
+   "file": "sys/main.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppinit": {
+   "file": "sys/main.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "malloc": {
+   "file": "sys/malloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mfree": {
+   "file": "sys/malloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mcf": {
+   "file": "sys/malloc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mkseg": {
+   "file": "sys/mkseg.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sgstat": {
+   "file": "sys/mkseg.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "namei": {
+   "file": "sys/nami.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "schar": {
+   "file": "sys/nami.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "uchar": {
+   "file": "sys/nami.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "pipe": {
+   "file": "sys/pipe.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "openp": {
+   "file": "sys/pipe.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "closep": {
+   "file": "sys/pipe.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "plock": {
+   "file": "sys/pipe.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prele": {
+   "file": "sys/pipe.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lswap": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "printfv": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "printn": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "panic": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prdev": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "deverror": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prsave": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prstate": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "proc_disp": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "issue #711",
+   "symptoms": []
+  },
+  "pr_seg": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prstack": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prpsa": {
+   "file": "sys/prf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "readi": {
+   "file": "sys/rdwri.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "writei": {
+   "file": "sys/rdwri.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "min": {
+   "file": "sys/rdwri.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "max": {
+   "file": "sys/rdwri.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "iomove": {
+   "file": "sys/rdwri.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "signal": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "psignal": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "issig": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "stop": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "psig": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fsig": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "core": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "grow": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ptrace": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "procxmt": {
+   "file": "sys/sig.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sleep": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "wakeup": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setrq": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "runable": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setrun": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setpri": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sched": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "swapin": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "qswtch": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "swtch": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "newproc": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "expand": {
+   "file": "sys/slp.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sread": {
+   "file": "sys/srdwr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "swrite": {
+   "file": "sys/srdwr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bmap": {
+   "file": "sys/subr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "passc": {
+   "file": "sys/subr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "cpass": {
+   "file": "sys/subr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nodev": {
+   "file": "sys/subr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nulldev": {
+   "file": "sys/subr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "timeout": {
+   "file": "sys/subr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "b0rd": {
+   "file": "sys/subr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getsw": {
+   "file": "sys/subr.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "exec": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "exece": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getxfile": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setregs": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "rexit": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "exit": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "struct rq *rqp: unused",
+   "symptoms": []
+  },
+  "wait": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "freeproc": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fork": {
+   "file": "sys/sys1.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "read": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "write": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "rdwr": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "open": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "creat": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "copen": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "close": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "seek": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "link": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mknod": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "saccess": {
+   "file": "sys/sys2.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fstat": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "stat": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "stat1": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "dup": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fcntl": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smount": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sumount": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getmdev": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ioctl": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "stty": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "gtty": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mdmctl": {
+   "file": "sys/sys3.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "gtime": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ftime": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "stime": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setuid": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getuid": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setgid": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getgid": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getpid": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "setpgrp": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sync": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nice": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "unlink": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "chdir": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "chroot": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "chdirec": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "chmod": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "chown": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ssig": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "kill": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "times": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "profil": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sprofil": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "alarm": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "pause": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "umask": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "utime": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nosys": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nullsys": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bpt": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "utssys": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ulimit": {
+   "file": "sys/sys4.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xswap": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xfree": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xalloc": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xexpand": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xlock": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xunlock": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xccdec": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xumount": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xrele": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "xuntext": {
+   "file": "sys/text.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "evntent": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "unimins": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppeint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "issue #710",
+   "symptoms": []
+  },
+  "privins": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "syscall": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "segvio": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nmint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nvint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "unexint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "spurint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "stepint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "profint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "resctc": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "clokint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ct1int": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ct3int": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "cerrint": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "evntret": {
+   "file": "sys/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sureg": {
+   "file": "sys/ureg.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "estabur": {
+   "file": "sys/ureg.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sestabur": {
+   "file": "sys/ureg.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "segureg": {
+   "file": "sys/ureg.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ldsdr": {
+   "file": "sys/ureg.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "prmmu": {
+   "file": "sys/ureg.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  }
+ }
+}
