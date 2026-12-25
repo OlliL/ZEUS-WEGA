@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 3 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 4 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -53,8 +53,7 @@ Expected, to be proved in the concept:
 1. [x] **Segments and memory.** Done 2026-12-25: "Segments and memory" below. 1 MB is enough.
 2. [x] **The size of the code.** Done 2026-12-26: "The size of the code" below. About 65000 bytes of text with ARP and Ethernet; it compiles with the shipped `scc`.
 3. [x] **What is taken.** Done 2026-12-26: "What is taken" and "Near to 2.11BSD" below.
-4. [ ] **The system calls.** Beside those of the sockets, for the servers: the signals of BSD (`sigvec`, `sigblock`, `sigsetmask`, `sigpause`: ours are only those of System III; `kern_sig2.c`), `wait3`, `setsid`,
-   `initgroups`, `gethostname`, `gettimeofday`; for each: in the kernel, in the library, or changed in the program. The command of a BSD `ioctl` is a `long` (it holds the size of the argument), ours an `int`. An entry of the table per call, or one entry for all with a number (the free entries are few); the numbers must not clash with 280 and 310. The library: in libc or a `libnet` of its own.
+4. [x] **The system calls.** Done 2026-12-26: "The system calls" below.
 5. [ ] **Files that are no inodes.** How read, write, close, ioctl, fstat, dup and fork reach a socket through `struct file`; every place that uses `f_inode`. What programs that read the table (crash, pstat) see.
 6. [ ] **select.** For terminals, ptys, pipes and sockets; the time limit; the collision of two waiting processes. It touches the most existing code.
 7. [ ] **Pseudo terminals.** For `telnetd` also the packet mode (`TIOCPKT`), `TIOCNOTTY` and `login -h`, which our `login` does not have. `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
@@ -199,8 +198,9 @@ Programs: `inetd`, `telnetd`, `ftpd`, `telnet`, `ftp`, `ping`, `ifconfig`, `rout
 **What the servers change.** Nothing in the stack: `listen`, `accept` and the server side of TCP are in the files above. But:
 
 - `select` is needed from the start (`inetd`, `telnetd`), and `FD_SETSIZE` must be larger than the 32 of BSD: a process has 40 files here (`NOFILE`).
-- `inetd` lives on the signals of BSD; step 4. Without them it would have to be rewritten.
-- `syslog` of BSD writes to a UNIX domain socket (`/dev/log`), which we do not have. Proposal: `syslog` in our library sends to the UDP port of `syslogd` on the own machine, or writes to the console.
+- `inetd` lives on the signals of BSD: they come into the kernel (step 4).
+- No `syslogd` and no log files: the disks are small, and slow on the P8000. The programs call `syslog()` all the same (`inetd` 24 times, nearly all errors; `ftpd` 16, `telnetd` 5), so the library gets a small one of our own:
+  errors (`LOG_ERR` and worse) go to the console, everything else is dropped; nothing is written to a file. The sources of the programs do not change. `wtmp`, as for every login, is only written when the file is there.
 - Every waiting service costs three mbufs (socket, `inpcb`, `tcpcb`; UDP two), each connection the same and its data. The 170 mbufs of BSD may be too few for several users: the number becomes a constant of `sysparm.h`,
   measured with servers running.
 - `inetd` keeps this small: one waiting process for all services.
@@ -218,8 +218,49 @@ So the rules, as a proposal:
 3. What fits our kernel to the network stands in files of our own: the macros of `net_mac.h`, and one header of `#define`s for the names that clash in 7 characters.
 4. The programs the same way; what they miss goes into the library rather than into the program.
 
-**The price: a larger `cpp`.** With the headers of BSD as they are, only 4 of 29 files pass the `cpp` of ZEUS (`SBSIZE` 16000). With `SBSIZE` 28000 all 29 pass and give the same objects as with the cpp of Linux
-(tried; the first 24000 were too few). It then has 53958 bytes in all, below its limit of 64 KB. The other way, headers cut down by us, would be a change to every BSD header and to every later version of it.
+**A larger `cpp`, for now of our own.** With the headers of BSD as they are, only 4 of 29 files pass the `cpp` of ZEUS (`SBSIZE` 16000). With `SBSIZE` 28000 all 29 pass and give the same objects as with the cpp of Linux
+(tried; the first 24000 were too few). It then has 53958 bytes in all, below its limit of 64 KB. Headers cut down by us would be a change to every BSD header and to every later version of it.
+The tools themselves are not touched now, as `zeus321` works on them at the same time (owner). So the Makefile of the network builds a `cpp` for itself out of `src/common/cmd/cc/cpp`, with the size changed by `sed`, and runs it
+before `scc` (tried in this way by hand); `uipc_syscalls.c` is compiled in two halves. When 3.3 is merged, both go into the tools (`SBSIZE`; `DIMTABSZ`) and the help goes.
+
+## The system calls
+
+Step 4, 2026-12-26. Read in the sources, nothing tried.
+
+**What is there.** The instruction `sc #n` has 8 bits for the number. `MAXSCID` is 67: the free entries 68 to 79 are not even reached. For each call `scfunc()` (`machdep.c`) knows where its pointers are: it clears the segment word for a
+segmented process and makes a segment for a nonsegmented one. `u_arg` holds 6 words; `select`, `sendto` and `recvfrom` need 8 or 9. (`sread` and `swrite` with their 8 write over `u_tsize` and `u_dsize` today: issue #753.)
+
+**The calls of the network: a table of their own, from 128 on.** `sysent[]` stays as it is, so nothing meets what 280 or 310 may add. A call from 128 on has one argument, the address of its argument list in the memory
+of the user; the kernel copies the list. The table says for each word whether it is a value or a pointer, and for a nonsegmented process the kernel widens the pointers. The result is laid out exactly as the `struct a` of the BSD
+functions, so `uipc_syscalls.c` keeps its `uap = (struct a *)u.u_ap`. The stubs in the library are one line each.
+
+| Calls | Why |
+|---|---|
+| `socket`, `bind`, `listen`, `accept`, `connect`, `shutdown`, `send`, `sendto`, `recv`, `recvfrom`, `setsockopt`, `getsockopt`, `getsockname`, `getpeername`, `sendmsg`, `recvmsg` | `uipc_syscalls.c` |
+| `select` | step 6 |
+| `sigaction`, `sigprocmask`, `sigpending`, `sigsuspend` | below |
+| `ioctl` with a `long` command | the commands of BSD hold the size and the direction of the argument in the upper word; ours has an `int`. The old `ioctl` (54) stays; the header of the network turns the calls of BSD programs to the new one |
+| `wait3` | `inetd` must not block |
+| `seteuid`, `setegid` | `ftpd` changes to the user and back to root (port 20) |
+
+Not in the kernel: `gettimeofday` (from `ftime`), `gethostname` (from `uname`), `dup2`, `setsid` (from `setpgrp`), `readv` and `writev` as loops, `initgroups` (we have one group, does nothing), `socketpair` (needs UNIX domain).
+
+Structures with pointers inside (`msghdr`, `ifconf`) differ between segmented and nonsegmented programs. The kernel takes them from segmented ones only: `sendmsg` and `recvmsg` are not used by any of our programs, and `ifconfig`,
+`route`, `netstat`, `arp` are compiled with `scc`. `inetd`, `telnetd`, `ftpd`, `telnet`, `ftp`, `ping` need none of it.
+
+**The signals.** The kernel of 2.11BSD itself has only `sigaction`, `sigprocmask`, `sigpending`, `sigsuspend` (`kern_sig2.c`); `sigvec`, `sigblock`, `sigsetmask`, `sigpause` are functions of the library over them
+(`compat-43/sigcompat.c`, 85 lines, taken as they are). We do the same:
+
+- `signal()` of System III (48) keeps its meaning: the handler is taken out when the signal comes. Programs of today notice nothing. A handler set by `sigaction` stays, and its signal is blocked while it runs.
+- `NSIG` 20 becomes 32. Numbers 1 to 19 stay; new from 20 on: `SIGURG` (urgent data of telnet and ftp), `SIGIO`, `SIGTSTP`, `SIGCONT`, `SIGTTIN`, `SIGTTOU`, `SIGWINCH`. The numbers differ from BSD (there `SIGURG` is 16, here that is `SIGUSR1`),
+  the sources use the names. `SIGCHLD` is our `SIGCLD` (18). There is no job control: `SIGTSTP` and the others exist as names and are ignored.
+- A system call interrupted by a signal ends with `EINTR`, as today; BSD would start some again. The programs are to be looked at for it.
+- `struct proc` gets a word pair for the mask, `struct user` the masks of the handlers and 12 more signals, at the end of both, so that ps, pstat, crash and adb keep their offsets; `z.c` has the size of `struct proc` by hand.
+
+**This costs kernel stack.** About 200 bytes more in `struct user` leave about 1370 for the stack, less than the 1390 counted in step 2. So with the network a process needs a larger `USIZE` or the network a stack of its own; step 8
+decides which, not whether.
+
+**Error numbers.** 35 to 38 are taken here by others than in BSD. The errors of the network (`EWOULDBLOCK`, `EADDRINUSE`, `ECONNREFUSED` ...) get numbers from 40 on, `perror` their texts.
 
 ## Decisions
 
@@ -227,8 +268,9 @@ So the rules, as a proposal:
 
 - 2026-12-26 (owner): no UNIX domain sockets for now. The system is a server too: `inetd`, `telnetd`, `ftpd`.
 - 2026-12-26 (owner): as near to 2.11BSD as possible, to make later backports easy.
-- Open (owner): `SBSIZE` of `cpp` from 16000 to 28000 for 4.0 (`src/common/cmd/cc/cpp`; GEN-6). Claude's proposal: yes.
-- Open (owner): the signals of BSD in the kernel (`sigvec` and its family), so that `inetd` stays as it is. Claude's proposal: yes; worked out in step 4.
+- 2026-12-26 (owner): the compilers and `cpp` are made fit for the larger sources later, after 3.3; until then only local help on this branch, no change to them (merge conflicts).
+- 2026-12-26 (owner): the signals of BSD come into the kernel.
+- 2026-12-26 (owner): log files that grow are a problem (small, slow disks). Claude's proposal, to be confirmed: no `syslogd`, errors to the console, the rest dropped.
 - 2026-12-26 (owner): the aim is an NE2000 compatible network card of his own some day; ARP and Ethernet are not left out.
 - 2026-12-25 (owner): first ZEUS only (`src/zeus/uts`); WEGA after 262 has come in by a merge.
 - 2026-12-25 (owner): 1 MB of memory is the default machine and should work with the network (his own has 4 MB).
@@ -241,6 +283,7 @@ So the rules, as a proposal:
 
 ## Log
 
+- 2026-12-26: step 4 done: the calls of the network from 128 on in a table of their own, the signals as in the kernel of 2.11BSD.
 - 2026-12-26: step 3 done: what is taken, file by file; near to 2.11BSD, about 20 lines of 12077 to change.
 - 2026-12-26: ARP and Ethernet taken in (owner): 3238 bytes of text more.
 - 2026-12-26: step 2 done: 61676 bytes of text, compiled with the shipped `scc`; what cpp, the compiler and the segmented addresses ask for.
