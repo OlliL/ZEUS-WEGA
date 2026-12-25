@@ -1,86 +1,22 @@
 {
  "eqn": {
-  "diff": [
-   "+--  --",
-   "+",
-   "+ - 1 -",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+--  --"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "WEGA has the troff of ZEUS 3.21 (owner 2026-12-24), the original was the one of V7"
  },
  "macros-mm": {
-  "diff": [
-   "- - 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001 -",
-   "+ - 1 -"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "WEGA has the troff of ZEUS 3.21 (owner 2026-12-24), the original was the one of V7"
  },
  "standard-input": {
-  "diff": [
-   "+--  --",
-   "+",
-   "+",
-   "+ - 1 -",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+--  --",
-   "+"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "WEGA has the troff of ZEUS 3.21 (owner 2026-12-24), the original was the one of V7"
  },
  "tbl": {
-  "diff": [
-   "+--  --",
-   "+",
-   "+",
-   "+ - 1 -",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+--  --",
-   "+"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "WEGA has the troff of ZEUS 3.21 (owner 2026-12-24), the original was the one of V7"
  },
  "terminal": {
-  "diff": [
-   "-Hello world. Second paragraph.",
-   "+--  --",
-   "+",
-   "+ - 1 -",
-   "+",
-   "+",
-   "+Hello world.",
-   "+",
-   "+Second paragraph.",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+",
-   "+--  --"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "WEGA has the troff of ZEUS 3.21 (owner 2026-12-24), the original was the one of V7"
  }
 }

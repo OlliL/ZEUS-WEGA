@@ -1,11 +1,6 @@
 {
  "o032": {
-  "diff": [
-   "-f 644 398 7678f621 1 t2",
-   "+f 644 398 d97fde27 1 t2",
-   "-f 644 332 ebb65555 1 t5",
-   "+f 644 332 64a8783d 1 t5"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "t2 and t5 are those of the original of ZEUS 3.21 (0x10 in the type of two relocation entries); t0 and t1 hold the libc of WEGA"
  },
  "o033": {

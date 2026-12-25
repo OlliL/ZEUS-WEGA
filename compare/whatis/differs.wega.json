@@ -1,9 +1,6 @@
 {
  "two": {
-  "diff": [
-   "+alias (1C)              - ersetzt ein Wort durch ein Kommado oder eine Kommandokette",
-   "-alias (1C)              - ersetzt ein Wort durch ein Kommado oder eine Kommandokette"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "whatis of WEGA is sorted now, as that of ZEUS 3.21 (253)"
  }
 }

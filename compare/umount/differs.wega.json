@@ -4,31 +4,19 @@
   "why": "as ZEUS 3.21"
  },
  "not-mounted": {
-  "diff": [
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "two-arguments": {
-  "diff": [
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "unmount": {
-  "diff": [
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "usage": {
-  "diff": [
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  }
 }

@@ -1,38 +1,10 @@
 {
  "new-options": {
-  "diff": [
-   "-= 0",
-   "+SIGNAL: Segmentation violation (ut12)",
-   "+= 1",
-   "-\u0001h09571",
-   "-\u0001s 00001/00000/00000",
-   "-\u0001d D 1.1 89/01/05 05:40:00 wega 1 0",
-   "-\u0001c date and time created 89/01/05 05:40:00 by wega",
-   "-\u0001e",
-   "-\u0001u",
-   "-user",
-   "-\u0001U",
-   "-\u0001f i ",
-   "-\u0001f l a",
-   "-\u0001f m m",
-   "-\u0001t",
-   "-\u0001T",
-   "-\u0001I 1",
-   "-%I% line",
-   "-\u0001E 1",
-   "-f 444 175 036956dd 1 s.9"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; admin -n -a ends with a segmentation violation as in ZEUS (issue #640)"
  },
  "users-twice": {
-  "diff": [
-   "-\u0001h10062",
-   "+\u0001h09277",
-   "-root",
-   "-bin",
-   "-f 444 171 fc4ce923 1 s.a",
-   "+f 444 162 5b9f7d8c 1 s.a"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA; admin -n -a ends with a segmentation violation as in ZEUS (issue #640)"
  }
 }

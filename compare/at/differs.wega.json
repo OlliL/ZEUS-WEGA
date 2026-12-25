@@ -1,80 +1,38 @@
 {
  "ampm": {
-  "diff": [
-   "-f 440 50 de354db6 1 /usr/spool/at/89.004.1200.00",
-   "-f 440 50 de354db6 1 /usr/spool/at/89.004.2000.00",
-   "-f 440 50 de354db6 1 /usr/spool/at/89.005.0000.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.004.1200.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.004.2000.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.005.0000.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "colon": {
-  "diff": [
-   "-f 440 50 de354db6 1 /usr/spool/at/89.004.1030.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.004.1030.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "illegal-day": {
-  "diff": [
-   "-f 440 50 de354db6 1 /usr/spool/at/89.039.1000.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.039.1000.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "mode": {
-  "diff": [
-   "-f 440 50 de354db6 1 /usr/spool/at/89.004.2300.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.004.2300.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "month": {
-  "diff": [
-   "-f 440 50 de354db6 1 /usr/spool/at/89.033.2300.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.033.2300.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "sh-script": {
-  "diff": [
-   "-PATH=/bin:/usr/bin",
-   "-HOME=/",
-   "-TZ=EST5EDT",
-   "+PATH='/bin:/usr/bin'",
-   "+export PATH",
-   "+HOME='/'",
-   "+export HOME",
-   "+TZ='EST5EDT'",
-   "+export TZ",
-   "-f 440 59 532512ed 1 /usr/spool/at/89.004.2300.00",
-   "+f 440 99 921d6ec1 1 /usr/spool/at/89.004.2300.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "stdin": {
-  "diff": [
-   "-f 440 53 cf6612f4 1 /usr/spool/at/89.004.1000.00",
-   "+f 440 93 0f4906da 1 /usr/spool/at/89.004.1000.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "tomorrow": {
-  "diff": [
-   "-f 440 50 de354db6 1 /usr/spool/at/89.005.0100.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.005.0100.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "weekday": {
-  "diff": [
-   "-f 440 50 de354db6 1 /usr/spool/at/89.005.2300.00",
-   "-f 440 50 de354db6 1 /usr/spool/at/89.015.2300.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.005.2300.00",
-   "+f 440 90 c06031cd 1 /usr/spool/at/89.015.2300.00"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  }
 }

@@ -1,28 +1,10 @@
 {
  "banner": {
-  "diff": [
-   "-\fhello   world   and     tabs",
-   "-      a b\rbold: a b",
-   "-       __\runder: xy",
-   "+\fhello\tworld\tand\ttabs",
-   "+bold: a\ba b\bb",
-   "+under: _\bx_\by",
-   "-f 644 30 caba4493 1 st",
-   "+f 644 30 8c54f1cd 1 st"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "banner-from": {
-  "diff": [
-   "-\fhello   world   and     tabs",
-   "-      a b\rbold: a b",
-   "-       __\runder: xy",
-   "+\fhello\tworld\tand\ttabs",
-   "+bold: a\ba b\bb",
-   "+under: _\bx_\by",
-   "-f 644 30 caba4493 1 st",
-   "+f 644 30 8c54f1cd 1 st"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "copies": {
@@ -38,16 +20,7 @@
   "why": "as ZEUS 3.21"
  },
  "sitefile": {
-  "diff": [
-   "-\fhello   world   and     tabs",
-   "-      a b\rbold: a b",
-   "-       __\runder: xy",
-   "+\fhello\tworld\tand\ttabs",
-   "+bold: a\ba b\bb",
-   "+under: _\bx_\by",
-   "-f 644 30 caba4493 1 st",
-   "+f 644 30 8c54f1cd 1 st"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "wide": {

@@ -4,25 +4,7 @@
   "why": "as ZEUS 3.21"
  },
  "bang": {
-  "diff": [
-   "-step 1 str: exit=12",
-   "-\t\twega Software Trouble Report.",
-   "-User Name: Business Address: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Titel ! is an invalid response.",
-   "-Type of problem: (? for help) prog is an invalid response.",
-   "-Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )",
-   "+step 1 str: exit=14",
-   "+Would you like a copy of this trouble",
-   "+report sent to you via mail(1)? (y/anything) \t\tZEUS Software Trouble Report.",
-   "+User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )",
-   "-\t\tIt has been assigned sequence number 3",
-   "+\t\tIt has been assigned sequence number 2",
-   "-f 666 309 51bd7b71 1 /usr/lib/problems/3.prob",
-   "-f 666 7 2fa46ee1 1 /usr/lib/problems/seqno",
-   "-f 666 59 b2d3690d 1 /usr/lib/problems/strfile",
-   "+f 666 400 5e975310 1 /usr/lib/problems/2.prob",
-   "+f 666 7 89d36555 1 /usr/lib/problems/seqno",
-   "+f 666 66 a9645880 1 /usr/lib/problems/strfile"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "editor": {
@@ -30,53 +12,11 @@
   "why": "as ZEUS 3.21"
  },
  "empty": {
-  "diff": [
-   "-step 1 str: exit=12",
-   "-\t\twega Software Trouble Report.",
-   "-User Name: Business Address: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Absturz beim Start is an invalid response.",
-   "-Type of problem: (? for help) cc is an invalid response.",
-   "-Type of problem: (? for help) cc(1) is an invalid response.",
-   "-Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )",
-   "+step 1 str: exit=14",
-   "+Would you like a copy of this trouble",
-   "+report sent to you via mail(1)? (y/anything) \t\tZEUS Software Trouble Report.",
-   "+User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )",
-   "-\t\tIt has been assigned sequence number 3",
-   "+\t\tIt has been assigned sequence number 2",
-   "-f 666 326 ca0ca029 1 /usr/lib/problems/3.prob",
-   "-f 666 7 2fa46ee1 1 /usr/lib/problems/seqno",
-   "-f 666 70 257e41b8 1 /usr/lib/problems/strfile",
-   "+f 666 428 0e207499 1 /usr/lib/problems/2.prob",
-   "+f 666 7 89d36555 1 /usr/lib/problems/seqno",
-   "+f 666 75 b8f23d59 1 /usr/lib/problems/strfile"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "list": {
-  "diff": [
-   "-\t\twega Software Trouble Report.",
-   "-User Name: Business Address: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Absturz beim Start is an invalid response.",
-   "-Type of problem: (? for help) cc is an invalid response.",
-   "-Type of problem: (? for help) cc(1) is an invalid response.",
-   "-Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )",
-   "+Would you like a copy of this trouble",
-   "+report sent to you via mail(1)? (y/anything) \t\tZEUS Software Trouble Report.",
-   "+User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )",
-   "-\t\tIt has been assigned sequence number 3",
-   "- name] to edit, or q to quit) ",
-   "-\t\tThank you for your submission.",
-   "-\t\tIt has been assigned sequence number 3",
-   "+\t\tIt has been assigned sequence number 2",
-   "-failed in attempt to produce listing",
-   "+nq: system configuration file status unknown",
-   "-f 666 331 532ad8f8 1 /usr/lib/problems/3.prob",
-   "-f 666 7 2fa46ee1 1 /usr/lib/problems/seqno",
-   "-f 666 70 257e41b8 1 /usr/lib/problems/strfile",
-   "+f 666 433 6166a5d8 1 /usr/lib/problems/2.prob",
-   "+f 666 7 89d36555 1 /usr/lib/problems/seqno",
-   "+f 666 75 b8f23d59 1 /usr/lib/problems/strfile",
-   "+f 644 78 3b670bc0 1 /usr/spool/queuer/logfile"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "mail": {
@@ -92,26 +32,7 @@
   "why": "as ZEUS 3.21"
  },
  "submit": {
-  "diff": [
-   "-step 1 str: exit=12",
-   "-\t\twega Software Trouble Report.",
-   "-User Name: Business Address: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Absturz beim Start is an invalid response.",
-   "-Type of problem: (? for help) cc is an invalid response.",
-   "-Type of problem: (? for help) cc(1) is an invalid response.",
-   "-Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )",
-   "+step 1 str: exit=14",
-   "+Would you like a copy of this trouble",
-   "+report sent to you via mail(1)? (y/anything) \t\tZEUS Software Trouble Report.",
-   "+User Name: Business Name: Business Address: City, State, ZIP: Business Phone: Title: (brief one-line description) Program Affected: (cr if not known) Documents Affected By STR Solution: Type of problem: (? for help) Problem description: (end with ctrl-d, !e [editor] to edit, VI default )",
-   "-\t\tIt has been assigned sequence number 3",
-   "+\t\tIt has been assigned sequence number 2",
-   "-f 666 347 9bebdf68 1 /usr/lib/problems/3.prob",
-   "-f 666 7 2fa46ee1 1 /usr/lib/problems/seqno",
-   "-f 666 65 2317c36c 1 /usr/lib/problems/strfile",
-   "+f 666 449 052e8dcd 1 /usr/lib/problems/2.prob",
-   "+f 666 7 89d36555 1 /usr/lib/problems/seqno",
-   "+f 666 70 ba739617 1 /usr/lib/problems/strfile"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "type": {

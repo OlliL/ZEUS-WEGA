@@ -1,50 +1,26 @@
 {
  "files": {
-  "diff": [
-   "-f 644 333 1db9a978 1 /etc/opasswd",
-   "-f 644 345 981fcf8f 1 /etc/passwd",
-   "+f 644 350 b5289bc5 1 /etc/opasswd",
-   "+f 644 362 734da67b 1 /etc/passwd"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
  },
  "no-argument": {
-  "diff": [
-   "-f 644 333 1db9a978 1 /etc/passwd",
-   "+f 644 350 b5289bc5 1 /etc/passwd"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
  },
  "passwd-mismatch": {
-  "diff": [
-   "-f 644 333 1db9a978 1 /etc/opasswd",
-   "-f 644 345 98562476 1 /etc/passwd",
-   "+f 644 350 b5289bc5 1 /etc/opasswd",
-   "+f 644 362 73044d82 1 /etc/passwd"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
  },
  "prefix-name": {
-  "diff": [
-   "-f 644 333 1db9a978 1 /etc/passwd",
-   "+f 644 350 b5289bc5 1 /etc/passwd"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
  },
  "remove": {
-  "diff": [
-   "-f 644 333 1db9a978 1 /etc/opasswd",
-   "-f 644 345 981fcf8f 1 /etc/passwd",
-   "+f 644 350 b5289bc5 1 /etc/opasswd",
-   "+f 644 362 734da67b 1 /etc/passwd"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
  },
  "unknown": {
-  "diff": [
-   "-f 644 333 1db9a978 1 /etc/passwd",
-   "+f 644 350 b5289bc5 1 /etc/passwd"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd, with the user guest)"
  },
  "user": {

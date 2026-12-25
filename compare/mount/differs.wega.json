@@ -1,94 +1,50 @@
 {
  "cannot-open": {
-  "diff": [
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "device-slashes": {
-  "diff": [
-   "-step 3 mount: exit=186",
-   "+step 3 mount: exit=0",
-   "-f 666 420 d4485a03 1 /etc/mnttab",
-   "+f 644 420 d4485a03 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "list": {
-  "diff": [
-   "-step 1 mount: exit=186",
-   "+step 1 mount: exit=0",
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "mount": {
-  "diff": [
-   "-f 666 420 d4485a03 1 /etc/mnttab",
-   "+f 644 420 d4485a03 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "mount-fails": {
-  "diff": [
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "mount-list": {
-  "diff": [
-   "-step 3 mount: exit=186",
-   "+step 3 mount: exit=0",
-   "-f 666 420 d4485a03 1 /etc/mnttab",
-   "+f 644 420 d4485a03 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "name-differs": {
-  "diff": [
-   "-f 666 420 d4485a03 1 /etc/mnttab",
-   "+f 644 420 d4485a03 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "name-fits": {
-  "diff": [
-   "-f 666 420 d4485a03 1 /etc/mnttab",
-   "+f 644 420 d4485a03 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "name-slash": {
-  "diff": [
-   "-f 666 420 d4485a03 1 /etc/mnttab",
-   "+f 644 420 d4485a03 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "no-slash": {
-  "diff": [
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "read-only": {
-  "diff": [
-   "-step 3 mount: exit=186",
-   "+step 3 mount: exit=0",
-   "-f 666 420 e92873b3 1 /etc/mnttab",
-   "+f 644 420 e92873b3 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  },
  "usage": {
-  "diff": [
-   "-f 666 350 e5b4d54b 1 /etc/mnttab",
-   "+f 644 350 e5b4d54b 1 /etc/mnttab"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (mnttab)"
  }
 }

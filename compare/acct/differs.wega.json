@@ -1,26 +1,6 @@
 {
  "day": {
-  "diff": [
-   "-***RECOMPILE pnpsplit WITH NEW HOLIDAYS***",
-   "-TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        4099           0",
-   "+TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        4141           0",
-   "-sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1934           0",
-   "+sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1976           0",
-   "-TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        4099           0",
-   "+TOTALS        30        0.00       0.00         0.00   0.00    0.03     1.00        4141           0",
-   "-sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1934           0",
-   "+sh             5        0.00       0.00         0.00   0.00    0.20     1.00        1976           0",
-   "-f 644 1516 8b0b10e8 1 /usr/adm/acct/nite/cms",
-   "+f 644 1516 a32c524a 1 /usr/adm/acct/nite/cms",
-   "-f 644 1516 8b0b10e8 1 /usr/adm/acct/nite/daycms",
-   "+f 644 1516 a32c524a 1 /usr/adm/acct/nite/daycms",
-   "-f 664 384 69ebd739 1 /usr/adm/acct/sum/cms",
-   "+f 664 384 7b6d4c3e 1 /usr/adm/acct/sum/cms",
-   "-f 664 384 69ebd739 1 /usr/adm/acct/sum/daycms",
-   "+f 664 384 7b6d4c3e 1 /usr/adm/acct/sum/daycms",
-   "-f 644 4317 61922101 1 /usr/adm/acct/sum/rprt0105",
-   "+f 644 4317 3c9a1bc2 1 /usr/adm/acct/sum/rprt0105"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "3.21: acctcon1 reads the holidays from /usr/lib/acct/holidays (no RECOMPILE), the scripts and the message of the shell differ, so do the characters counted for sh"
  },
  "day-twice": {
@@ -44,35 +24,7 @@
   "why": "as ZEUS 3.21"
  },
  "restart": {
-  "diff": [
-   "-***RECOMPILE pnpsplit WITH NEW HOLIDAYS***",
-   "-/usr/lib/acct/lastlogin: nite/ctacct.0105: cannot open",
-   "+lastlogin: nite/ctacct.0105: cannot open",
-   "-TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3937           0",
-   "+TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3979           0",
-   "-sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1934           0",
-   "+sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1976           0",
-   "-TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3937           0",
-   "+TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3979           0",
-   "-sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1934           0",
-   "+sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1976           0",
-   "-TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3937           0",
-   "+TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3979           0",
-   "-sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1934           0",
-   "+sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1976           0",
-   "-TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3937           0",
-   "+TOTALS        28        0.00       0.00         0.00   0.00    0.04     1.00        3979           0",
-   "-sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1934           0",
-   "+sh             4        0.00       0.00         0.00   0.00    0.25     1.00        1976           0",
-   "-f 644 1415 6fec5cbc 1 /usr/adm/acct/nite/cms",
-   "+f 644 1415 4f527300 1 /usr/adm/acct/nite/cms",
-   "-f 664 352 47dcde8b 1 /usr/adm/acct/sum/cms",
-   "-f 664 352 47dcde8b 1 /usr/adm/acct/sum/cmsprev",
-   "+f 664 352 555a458c 1 /usr/adm/acct/sum/cms",
-   "+f 664 352 555a458c 1 /usr/adm/acct/sum/cmsprev",
-   "-f 644 9905 cffe25d4 1 /usr/adm/acct/sum/rprt0105",
-   "+f 644 9905 5386aa73 1 /usr/adm/acct/sum/rprt0105"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "3.21: acctcon1 reads the holidays from /usr/lib/acct/holidays (no RECOMPILE), the scripts and the message of the shell differ, so do the characters counted for sh"
  }
 }

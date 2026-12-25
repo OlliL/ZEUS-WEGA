@@ -1,34 +1,10 @@
 {
  "no-library": {
-  "diff": [
-   "-    fgets   \ta.c?(52)",
-   "-    freopen   \ta.c?(49)",
-   "-    fopen   \ta.c?(47)",
-   "-    ftell   \ta.c?(51)",
-   "-    popen   \ta.c?(50)",
-   "-    fdopen   \ta.c?(48)",
-   "-    gets   \ta.c?(53)",
-   "+    fgets   \ta.c?(51)",
-   "+    freopen   \ta.c?(48)",
-   "+    fopen   \ta.c?(46)",
-   "+    ftell   \ta.c?(50)",
-   "+    popen   \ta.c?(49)",
-   "+    fdopen   \ta.c?(47)",
-   "+    gets   \ta.c?(52)",
-   "-    _iob   \ta.c?(17)",
-   "+    _iob   \ta.c?(16)"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "the description of the library unix, of ZEUS 3.21 (CHANGELOG)"
  },
  "portable": {
-  "diff": [
-   "-    ftell   \ta.c?(51)",
-   "-    popen   \ta.c?(50)",
-   "-    gets   \ta.c?(53)",
-   "+    ftell   \ta.c?(50)",
-   "+    popen   \ta.c?(49)",
-   "+    gets   \ta.c?(52)"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "the description of the library unix, of ZEUS 3.21 (CHANGELOG)"
  }
 }

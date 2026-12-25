@@ -1,21 +1,6 @@
 {
  "binaries": {
-  "diff": [
-   "-/bin/ar:\texecutable non-segmented",
-   "-/bin/adb:\tseparate executable non-segmented",
-   "-/bin/cas:\tseparate executablesegmented",
-   "-/bin/fc:\texecutable,not stripped segmented",
-   "-/lib/as2:\toverlay executable non-segmented",
-   "-/lib/crt0.o:\tseparate executable,not stripped  non-segmented",
-   "-/lib/scrt0.o:\texecutable,not stripped segmented",
-   "+/bin/ar:\texecutable  non-segmented",
-   "+/bin/adb:\tseparate executable  non-segmented",
-   "+/bin/cas:\tseparate executable segmented",
-   "+/bin/fc:\texecutable , not stripped , segmented",
-   "+/lib/as2:\toverlay executable  non-segmented",
-   "+/lib/crt0.o:\tseparate executable , not stripped ,  non-segmented",
-   "+/lib/scrt0.o:\texecutable , not stripped , segmented"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "the texts of ZEUS 3.21; the case shows programs only WEGA has (/bin/fc)"
  },
  "list": {

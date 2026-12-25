@@ -1,8 +1,6 @@
 {
  "f-delim": {
-  "diff": [
-   "+guest:11"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the files of WEGA the case shows (passwd)"
  }
 }

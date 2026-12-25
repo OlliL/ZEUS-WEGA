@@ -1,9 +1,6 @@
 {
  "edit": {
-  "diff": [
-   "-f 751 1938 391915d7 1 /bin/vi",
-   "+f 755 1938 391915d7 1 /bin/vi"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "vi has the mode of ZEUS 3.21"
  }
 }

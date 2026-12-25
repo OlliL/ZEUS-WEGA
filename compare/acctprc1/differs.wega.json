@@ -1,36 +1,18 @@
 {
  "ctmp": {
-  "diff": [
-   "-***RECOMPILE pnpsplit WITH NEW HOLIDAYS***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA (the hours count as prime or non-prime by the zone)"
  },
  "noctmp": {
-  "diff": [
-   "-***RECOMPILE pnpsplit WITH NEW HOLIDAYS***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA (the hours count as prime or non-prime by the zone)"
  },
  "nouser": {
-  "diff": [
-   "-***RECOMPILE pnpsplit WITH NEW HOLIDAYS***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA (the hours count as prime or non-prime by the zone)"
  },
  "records": {
-  "diff": [
-   "-***RECOMPILE pnpsplit WITH NEW HOLIDAYS***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***",
-   "+*** EDIT /usr/lib/acct/holidays WITH NEW HOLIDAYS ***"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA (the hours count as prime or non-prime by the zone)"
  }
 }

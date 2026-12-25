@@ -1,8 +1,6 @@
 {
  "names": {
-  "diff": [
-   "+w /etc/utmp"
-  ],
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
   "why": "WEGA 3.1 has no /etc/utmp, 3.21 installs it empty, as ZEUS (increment 272): the case takes it out of the tree"
  }
 }
