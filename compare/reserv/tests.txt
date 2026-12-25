@@ -134,3 +134,28 @@ step: reserv -qr
 -- case
 host: rmdir $Z8K_OVERLAY/usr/spool/reserv
 step: reserv -q
+
+# ---- reservrc (src/zeus/cmd/reservrc.sh, man = reservrc(M)) ----------------------------------------------------------------------
+
+== rc-start
+# src: -i: the directory /usr/spool/reserv is made if it is not there, the lines for /etc/rc_csh; the tapes get mode 0
+-- case
+host: rmdir $Z8K_OVERLAY/usr/spool/reserv
+step: /etc/reservrc -i
+step: sh -c 'ls -l /dev/rct0 /dev/rmt0 | sed "s/ [A-Z][a-z][a-z] .* / /"'
+step: /etc/reservrc -i
+expect: exit 0
+
+== rc-remove
+# src: -r: the directory goes, the tapes get mode 666
+-- case
+step: /etc/reservrc -i
+step: /etc/reservrc -r
+step: sh -c 'ls -l /dev/rct0 /dev/rmt0 | sed "s/ [A-Z][a-z][a-z] .* / /"'
+host: ls $Z8K_OVERLAY/usr/spool
+
+== rc-usage
+-- case
+step: /etc/reservrc
+step: /etc/reservrc -x
+expect: output contains 'usage: reservrc -i or reservrc -r'

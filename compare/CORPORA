@@ -69,6 +69,7 @@ write
 ld
 UGETTY
 reserv
+acct
 uuxqt
 flow
 login
@@ -89,6 +90,7 @@ dump
 stty
 getfile
 killall
+package
 deroff
 doscp
 adduser
@@ -112,6 +114,9 @@ admin
 split
 dosmkdir
 dumpdir
+uuto
+voldump
+mkmt
 quot
 dcheck
 makelostfound
@@ -220,6 +225,8 @@ uusub
 cmp
 cat
 whodo
+which
+uustart
 spellin
 datem
 bcheck
@@ -268,6 +275,7 @@ uuclean
 str
 link
 fwtmp
+learntee
 acctprc1
 objhdr
 edcrypt
@@ -303,6 +311,8 @@ LOAD
 kdb
 checkcw
 uuclear
+uuclearzeus
+greek
 touch
 what
 uniq
@@ -342,6 +352,7 @@ whoami
 code
 acctdusg
 300
+dumpdirzeus
 300s
 slink
 last

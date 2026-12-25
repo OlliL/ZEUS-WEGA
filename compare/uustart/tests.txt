@@ -1,0 +1,24 @@
+# The cases of the corpus of uustart (compare/uustart/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/uucp/uustart.sh.
+
+== nothing
+# src: no work: uucico looks through the spool and ends
+-- case
+step: /usr/lib/uucp/uustart
+step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== work
+# src: work for a system that may never be called
+-- f
+one
+-- case
+host: cp f $Z8K_OVERLAY/usr/work
+step: sh -c 'cd /usr/work; uucp -r f other!~/f'
+step: /usr/lib/uucp/uustart
+step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'
+
+== logs
+# src: uulog collects the LOG. files into LOGFILE
+-- case
+host: echo 'hans other (1/5-11:40) one' > $Z8K_OVERLAY/usr/spool/uucp/LOG.123; echo 'hans other (1/5-11:41) two' > $Z8K_OVERLAY/usr/spool/uucp/LOG.124
+step: /usr/lib/uucp/uustart
+step: sh -c 'cd /usr/spool/uucp; for i in [A-Z]*; do echo "== $i"; cat $i; done 2>&1'

@@ -2,7 +2,7 @@
 (src/common/cmd/killall.c), on the cases of compare/killall/tests.txt. The two differ by intent: the marks (differs.wega.json). The script takes the
 processes from the original /bin/ps -ef and its own terminal from who am i (utmp in the layer); the program reads the process table and spares its process
 group and the first two entries. Both read the process table of the case (machine: proc lines, host/tools/mkmachine.py: the memory of
-the machine, read through /dev/kmem and /dev/mem; it cannot make the one of the kernel of ZEUS: increment 255, so the corpus runs on WEGA only). The processes
+the machine, read through /dev/kmem and /dev/mem). The processes
 of the model are no host processes: a kill of their numbers is written to $Z8K_KILLLOG (z8k-emu) and granted, the case reads it with cat."""
 import os
 import sys

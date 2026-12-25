@@ -6,21 +6,21 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 
 | System | Version | Corpora |
 |---|---|---:|
-| wega | 3.1 | 56 |
-| wega | 3.21 | 3 |
+| wega | 3.1 | 40 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 303 |
+| zeus | 3.21 | 333 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
 | 300 | `usr/bin/300` | common | `src/common/cmd/300` | zeus | 3.1 |
 | 300s | `usr/bin/300s` | common | `src/common/cmd/300s` | zeus | 3.1 |
 | 450 | `usr/bin/450` | common | `src/common/cmd/450` | zeus | 3.1 |
-| LOAD | `usr/bin/LOAD` | common | `src/common/cmd/comm.d` | wega | 3.1 |
+| LOAD | `usr/bin/LOAD` | common | `src/common/cmd/comm.d` | zeus | 3.21 |
 | SEND | `usr/bin/SEND` | common | `src/common/cmd/comm.d` | zeus | 3.21 |
 | SYS | `usr/bin/SYS` | common | `src/common/cmd/SYS` | zeus | 3.21 |
 | UGETT1 | `etc/UGETT1` | wega | `src/wega/cmd/UGETT1.sh` | wega | 3.1 |
 | UGETTY | `etc/UGETTY` | common | `src/common/cmd/UGETTY` | wega | 3.1 |
+| acct | `usr/lib/acct/runacct` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctcms | `usr/lib/acct/acctcms` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctcom | `-` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctcon1 | `usr/lib/acct/acctcon1` | common | `src/common/cmd/acct` | zeus | 3.21 |
@@ -32,7 +32,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | acctprc1 | `usr/lib/acct/acctprc1` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctprc2 | `usr/lib/acct/acctprc2` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | acctwtmp | `usr/lib/acct/acctwtmp` | common | `src/common/cmd/acct` | zeus | 3.21 |
-| adb | `bin/adb` | common | `src/common/cmd/adb` | wega | 3.1 |
+| adb | `bin/adb` | common | `src/common/cmd/adb` | zeus | 3.21 |
 | adduser | `etc/adduser` | common | `src/common/cmd/adduser.sh` | zeus | 3.21 |
 | admin | `usr/bin/admin` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | adventure | `usr/games/adventure` | common | `src/common/cmd/games` | zeus | 3.21 |
@@ -96,7 +96,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | cu | `usr/bin/cu` | common | `src/common/cmd/cu` | zeus | 3.21 |
 | cut | `usr/bin/cut` | common | `src/common/cmd/cut` | zeus | 3.21 |
 | cw | `usr/bin/cw` | common | `src/common/cmd/cw` | zeus | 3.21 |
-| cxref | `usr/bin/cxref` | common | `src/common/cmd/cxref.sh` | wega | 3.1 |
+| cxref | `usr/bin/cxref` | common | `src/common/cmd/cxref.sh` | zeus | 3.21 |
 | date | `bin/date` | common | `src/common/cmd/date` | zeus | 3.21 |
 | datem | `etc/datem` | common | `src/common/cmd/datem` | zeus | 3.21 |
 | daytime | `usr/bin/daytime` | common | `src/common/cmd/daytime` | zeus | 3.21 |
@@ -129,6 +129,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | du | `bin/du` | common | `src/common/cmd/du` | zeus | 3.21 |
 | dump | `etc/dump` | wega | `src/wega/cmd/dump` | wega | 3.1 |
 | dumpdir | `etc/dumpdir` | wega | `src/wega/cmd/dumpdir` | wega | 3.1 |
+| dumpdirzeus | `etc/dumpdir` | zeus | `src/zeus/cmd/dumpdir.sh` | zeus | 3.21 |
 | dumpzeus | `etc/dump` | zeus | `src/zeus/cmd/dump` | zeus | 3.21 |
 | echo | `bin/echo` | common | `src/common/cmd/echo` | zeus | 3.21 |
 | echo2 | `bin/echo2` | common | `src/common/cmd/echo2` | zeus | 3.21 |
@@ -155,7 +156,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | frec | `etc/frec` | zeus | `src/zeus/cmd/frec` | zeus | 3.21 |
 | fsc | `bin/fsc` | wega | `src/wega/cmd/fse` | wega | 3.1 |
 | fsck | `etc/fsck` | common | `src/common/cmd/fsck` | zeus | 3.21 |
-| fsdb | `etc/fsdb` | common | `src/common/cmd/fsdb` | wega | 3.1 |
+| fsdb | `etc/fsdb` | common | `src/common/cmd/fsdb` | zeus | 3.21 |
 | fse | `bin/fse` | wega | `src/wega/cmd/fse` | wega | 3.1 |
 | fwtmp | `usr/lib/acct/fwtmp` | common | `src/common/cmd/acct` | zeus | 3.21 |
 | get | `usr/bin/get` | common | `src/common/cmd/sccs` | zeus | 3.21 |
@@ -168,6 +169,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | gld | `bin/gld` | wega | `src/wega/cmd/gld` | wega | 3.1 |
 | gopt | `lib/gopt` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | gpasswd | `bin/gpasswd` | common | `src/common/cmd/gpasswd` | zeus | 3.21 |
+| greek | `usr/bin/greek` | common | `src/common/cmd/text` | zeus | 3.21 |
 | grep | `bin/grep` | common | `src/common/cmd/grep` | zeus | 3.21 |
 | grpck | `usr/bin/grpck` | common | `src/common/cmd/grpck` | zeus | 3.21 |
 | halt | `etc/halt` | common | `src/common/cmd/halt.sh` | zeus | 3.21 |
@@ -183,18 +185,19 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | install | `etc/install` | common | `src/common/cmd/install.sh` | zeus | 3.21 |
 | isrio | `usr/bin/isrio` | common | `src/common/cmd/isrio` | zeus | 3.21 |
 | join | `usr/bin/join` | common | `src/common/cmd/join` | zeus | 3.21 |
-| kdb | `etc/kdb` | common | `src/common/cmd/kdb` | wega | 3.1 |
+| kdb | `etc/kdb` | common | `src/common/cmd/kdb` | zeus | 3.21 |
 | kill | `bin/kill` | common | `src/common/cmd/kill` | zeus | 3.21 |
-| killall | `etc/killall` | common | `src/common/cmd/killall` | wega | 3.21 |
+| killall | `etc/killall` | common | `src/common/cmd/killall` | zeus | 3.21 |
 | labelit | `etc/labelit` | common | `src/common/cmd/labelit` | zeus | 3.21 |
 | last | `bin/last` | common | `src/common/cmd/last` | zeus | 3.1 |
 | ld | `bin/ld` | common | `src/common/cmd/ld` | zeus | 3.21 |
 | learn | `usr/bin/learn` | common | `src/common/cmd/learn` | zeus | 3.21 |
+| learntee | `usr/lib/learn/tee` | common | `src/common/cmd/learn` | zeus | 3.21 |
 | leave | `usr/bin/leave` | common | `src/common/cmd/leave` | zeus | 3.1 |
 | lex | `usr/bin/lex` | common | `src/common/cmd/lex` | zeus | 3.21 |
 | line | `usr/bin/line` | common | `src/common/cmd/line` | zeus | 3.21 |
 | link | `etc/link` | common | `src/common/cmd/link` | zeus | 3.21 |
-| lint | `usr/bin/lint` | common | `src/common/cmd/lint.sh` | wega | 3.1 |
+| lint | `usr/bin/lint` | common | `src/common/cmd/lint.sh` | zeus | 3.21 |
 | lint1 | `usr/lib/lint1` | common | `src/common/cmd/lint` | zeus | 3.21 |
 | lint2 | `usr/lib/lint2` | common | `src/common/cmd/lint` | zeus | 3.21 |
 | local | `bin/local` | common | `src/common/cmd/remote` | zeus | 3.21 |
@@ -206,25 +209,26 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | lp_ban | `usr/lib/lp_ban` | common | `src/common/cmd/backend` | zeus | 3.21 |
 | lp_nf | `usr/lib/lp_nf` | common | `src/common/cmd/backend` | zeus | 3.21 |
 | ls | `bin/ls` | common | `src/common/cmd/ls` | zeus | 3.21 |
-| m4 | `usr/bin/m4` | common | `src/common/cmd/m4` | wega | 3.1 |
+| m4 | `usr/bin/m4` | common | `src/common/cmd/m4` | zeus | 3.21 |
 | mail | `bin/mail` | common | `src/common/cmd/mail` | zeus | 3.21 |
 | make | `bin/make` | common | `src/common/cmd/make` | zeus | 3.21 |
 | makekey | `usr/lib/makekey` | common | `src/common/cmd/makekey` | zeus | 3.21 |
 | makelostfound | `etc/makelost+found` | wega | `src/wega/cmd/mlf.sh` | wega | 3.1 |
-| makewhatis | `etc/makewhatis` | common | `src/common/cmd/makewhatis.sh` | wega | 3.1 |
+| makewhatis | `etc/makewhatis` | common | `src/common/cmd/makewhatis.sh` | zeus | 3.21 |
 | man | `usr/bin/man` | common | `src/common/cmd/man` | zeus | 3.21 |
-| mandbmgr | `etc/man.dbmgr` | common | `src/common/cmd/man.dbmgr.sh` | wega | 3.21 |
+| mandbmgr | `etc/man.dbmgr` | common | `src/common/cmd/man.dbmgr.sh` | zeus | 3.21 |
 | mesg | `usr/bin/mesg` | common | `src/common/cmd/mesg` | zeus | 3.21 |
 | mfs | `etc/mfs` | common | `src/common/cmd/mfs.sh` | zeus | 3.21 |
 | mkdir | `bin/mkdir` | common | `src/common/cmd/mkdir` | zeus | 3.21 |
 | mkfs | `etc/mkfs` | common | `src/common/cmd/mkfs` | zeus | 3.21 |
 | mkmenu | `usr/bin/mkmenu` | common | `src/common/cmd/zmenu` | zeus | 3.21 |
+| mkmt | `etc/mkmt` | zeus | `src/zeus/cmd/mkmt.sh` | zeus | 3.21 |
 | mknod | `etc/mknod` | common | `src/common/cmd/mknod` | zeus | 3.21 |
 | mkstr | `usr/bin/mkstr` | common | `src/common/cmd/mkstr` | zeus | 3.21 |
 | mktape | `etc/mktape` | zeus | `src/zeus/cmd/mktape` | zeus | 3.21 |
 | mm | `usr/bin/mm` | common | `src/common/cmd/mm.sh` | zeus | 3.21 |
 | mmchek | `usr/bin/mmchek` | common | `src/common/cmd/text` | zeus | 3.21 |
-| mmt | `usr/bin/mmt` | common | `src/common/cmd/mmt.sh` | wega | 3.1 |
+| mmt | `usr/bin/mmt` | common | `src/common/cmd/mmt.sh` | zeus | 3.21 |
 | model | `etc/model` | zeus | `src/zeus/cmd/model` | zeus | 3.21 |
 | more | `bin/more` | common | `src/common/cmd/more` | zeus | 3.21 |
 | mount | `etc/mount` | common | `src/common/cmd/mount` | zeus | 3.21 |
@@ -247,6 +251,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | objsu | `usr/bin/objsu` | common | `src/common/cmd/objsu` | zeus | 3.21 |
 | od | `bin/od` | common | `src/common/cmd/od` | zeus | 3.21 |
 | pack | `usr/bin/pack` | common | `src/common/cmd/pack` | zeus | 3.21 |
+| package | `etc/package` | zeus | `src/zeus/cmd/package.sh` | zeus | 3.21 |
 | passwd | `bin/passwd` | common | `src/common/cmd/passwd` | zeus | 3.21 |
 | paste | `usr/bin/paste` | common | `src/common/cmd/paste` | zeus | 3.21 |
 | pburn | `bin/pburn` | wega | `src/wega/cmd/pburn` | wega | 3.1 |
@@ -260,15 +265,15 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | prof | `usr/bin/prof` | common | `src/common/cmd/prof` | zeus | 3.21 |
 | prom | `usr/bin/prom` | common | `src/common/cmd/prom` | zeus | 3.21 |
 | prs | `usr/bin/prs` | common | `src/common/cmd/sccs` | zeus | 3.21 |
-| ps | `bin/ps` | common | `src/common/cmd/ps` | wega | 3.1 |
-| pstat | `bin/pstat` | common | `src/common/cmd/pstat` | wega | 3.1 |
+| ps | `bin/ps` | common | `src/common/cmd/ps` | zeus | 3.21 |
+| pstat | `bin/pstat` | common | `src/common/cmd/pstat` | zeus | 3.21 |
 | ptx | `usr/bin/ptx` | common | `src/common/cmd/ptx` | zeus | 3.21 |
 | putfile | `bin/putfile` | common | `src/common/cmd/remote` | zeus | 3.21 |
 | putud | `bin/putud` | wega | `src/wega/cmd/putud` | wega | 3.1 |
 | pwck | `usr/bin/pwck` | common | `src/common/cmd/pwck` | zeus | 3.21 |
 | pwd | `bin/pwd` | common | `src/common/cmd/pwd` | zeus | 3.21 |
 | quiz | `usr/games/quiz` | common | `src/common/cmd/games` | zeus | 3.21 |
-| quot | `usr/bin/quot` | common | `src/common/cmd/quot` | wega | 3.1 |
+| quot | `usr/bin/quot` | common | `src/common/cmd/quot` | zeus | 3.21 |
 | ranlib | `usr/bin/ranlib` | common | `src/common/cmd/ranlib` | zeus | 3.21 |
 | regcmp | `bin/regcmp` | common | `src/common/cmd/regcmp` | zeus | 3.21 |
 | remote | `bin/remote` | common | `src/common/cmd/remote` | zeus | 3.21 |
@@ -279,7 +284,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | rm | `bin/rm` | common | `src/common/cmd/rm` | zeus | 3.21 |
 | rmchg | `usr/bin/rmchg` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | rmdir | `bin/rmdir` | common | `src/common/cmd/rmdir` | zeus | 3.21 |
-| rmuser | `etc/rmuser` | common | `src/common/cmd/rmuser.sh` | wega | 3.1 |
+| rmuser | `etc/rmuser` | common | `src/common/cmd/rmuser.sh` | zeus | 3.21 |
 | scc | `bin/scc` | common | `src/common/cmd/cc` | zeus | 3.21 |
 | scchain | `bin/scc` | - | `-` | zeus | 3.21 |
 | sccsdiff | `usr/bin/sccsdiff` | common | `src/common/cmd/sccs` | zeus | 3.21 |
@@ -307,7 +312,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | str | `usr/bin/str` | common | `src/common/cmd/problems` | zeus | 3.21 |
 | strings | `usr/bin/strings` | common | `src/common/cmd/strings` | zeus | 3.21 |
 | strip | `usr/bin/strip` | common | `src/common/cmd/strip` | zeus | 3.21 |
-| strprint | `usr/bin/strprint` | common | `src/common/cmd/strprint.sh` | wega | 3.1 |
+| strprint | `usr/bin/strprint` | common | `src/common/cmd/strprint.sh` | zeus | 3.21 |
 | stty | `bin/stty` | common | `src/common/cmd/stty` | zeus | 3.21 |
 | su | `bin/su` | common | `src/common/cmd/su` | zeus | 3.21 |
 | sum | `bin/sum` | common | `src/common/cmd/sum` | zeus | 3.21 |
@@ -325,7 +330,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | text | `usr/lib/text` | common | `src/common/cmd/backend` | zeus | 3.21 |
 | text_nf | `usr/lib/text_nf` | common | `src/common/cmd/backend` | zeus | 3.21 |
 | time | `bin/time` | common | `src/common/cmd/time` | zeus | 3.21 |
-| timex | `usr/bin/timex` | common | `src/common/cmd/timex` | wega | 3.1 |
+| timex | `usr/bin/timex` | common | `src/common/cmd/timex` | zeus | 3.21 |
 | touch | `bin/touch` | common | `src/common/cmd/touch` | zeus | 3.21 |
 | tr | `bin/tr` | common | `src/common/cmd/tr` | zeus | 3.21 |
 | troff | `usr/bin/troff` | common | `src/common/cmd/text` | zeus | 3.21 |
@@ -334,7 +339,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | tsort | `usr/bin/tsort` | common | `src/common/cmd/tsort` | zeus | 3.21 |
 | tty | `usr/bin/tty` | common | `src/common/cmd/tty` | zeus | 3.21 |
 | ttyconfig | `etc/ttyconfig` | common | `src/common/cmd/ttyconfig` | zeus | 3.21 |
-| uimage | `usr/bin/uimage` | common | `src/common/cmd/plz` | wega | 3.1 |
+| uimage | `usr/bin/uimage` | common | `src/common/cmd/plz` | zeus | 3.21 |
 | umount | `etc/umount` | common | `src/common/cmd/umount` | zeus | 3.21 |
 | uname | `bin/uname` | common | `src/common/cmd/uname` | zeus | 3.21 |
 | unget | `usr/bin/unget` | common | `src/common/cmd/sccs` | zeus | 3.21 |
@@ -349,13 +354,16 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | uucico | `usr/lib/uucp/uucico` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uuclean | `usr/lib/uucp/uuclean` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uuclear | `bin/uuclear` | wega | `src/wega/cmd/uuclear.sh` | wega | 3.1 |
+| uuclearzeus | `usr/lib/uucp/uuclear` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uucp | `bin/uucp` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uulog | `bin/uulog` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uuname | `bin/uuname` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uusend | `bin/uusend` | wega | `src/wega/cmd/uucp` | wega | 3.1 |
 | uusetty | `usr/lib/uucp/uusetty` | wega | `src/wega/cmd/uucp` | wega | 3.1 |
+| uustart | `usr/lib/uucp/uustart` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uustat | `bin/uustat` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uusub | `usr/lib/uucp/uusub` | common | `src/common/cmd/uucp` | zeus | 3.21 |
+| uuto | `bin/uuto` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uux | `bin/uux` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | uuxqt | `usr/lib/uucp/uuxqt` | common | `src/common/cmd/uucp` | zeus | 3.21 |
 | val | `usr/bin/val` | common | `src/common/cmd/sccs` | zeus | 3.21 |
@@ -364,6 +372,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | vls | `usr/bin/vls` | common | `src/common/cmd/screen` | zeus | 3.21 |
 | vnews | `usr/bin/vnews` | common | `src/common/cmd/screen` | zeus | 3.21 |
 | volcopy | `etc/volcopy` | zeus | `src/zeus/cmd/volcopy` | zeus | 3.21 |
+| voldump | `usr/pub/voldump` | zeus | `src/zeus/cmd/voldump.sh` | zeus | 3.21 |
 | vtzset | `usr/bin/vtzset` | common | `src/common/cmd/vtzset` | zeus | 3.21 |
 | wall | `etc/wall` | common | `src/common/cmd/wall` | zeus | 3.21 |
 | wbz | `etc/wbz` | zeus | `src/zeus/cmd/wbz` | zeus | 3.21 |
@@ -371,9 +380,10 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | what | `usr/bin/what` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | whatis | `usr/bin/whatis` | common | `src/common/cmd/whatis` | zeus | 3.21 |
 | whereis | `bin/whereis` | common | `src/common/cmd/whereis` | zeus | 3.21 |
+| which | `usr/bin/which` | common | `src/common/cmd/which.csh` | zeus | 3.21 |
 | who | `bin/who` | common | `src/common/cmd/who` | zeus | 3.21 |
 | whoami | `usr/bin/whoami` | common | `src/common/cmd/whoami` | zeus | 3.21 |
-| whodo | `bin/whodo` | common | `src/common/cmd/whodo.sh` | wega | 3.21 |
+| whodo | `bin/whodo` | common | `src/common/cmd/whodo.sh` | zeus | 3.21 |
 | whois | `usr/bin/whois` | common | `src/common/cmd/whois` | zeus | 3.21 |
 | write | `bin/write` | common | `src/common/cmd/write` | zeus | 3.21 |
 | wtmpfix | `usr/lib/acct/wtmpfix` | common | `src/common/cmd/acct` | zeus | 3.21 |

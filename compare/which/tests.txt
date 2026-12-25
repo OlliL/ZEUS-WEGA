@@ -1,0 +1,54 @@
+# The cases of the corpus of which (compare/which/corpus.py); the format: host/recon/casefile.py. src = src/common/cmd/which.csh, man = which(1).
+
+== found
+# src: the first directory of the path that has the program
+-- case
+step: which cat ls who
+expect: output contains '/bin/cat'
+
+== path
+# src: another path; the program in the current directory, a directory of that name is left out, a file that cannot be run too
+-- d1/tool
+x
+-- d2/tool
+x
+-- d3/tool/x
+x
+-- case
+env: PATH=d3:d1:d2:/bin:/usr/bin
+env: HOME=/usr
+host: chmod 755 d2/tool
+step: which tool
+step: which cat tool cat
+
+== missing
+# src: "no NAME in PATH", the next argument goes on
+-- case
+step: which nosuch cat
+expect: output contains 'no nosuch in'
+
+== with-directory
+# src: a name with a / : the file itself, whether it can be run or not
+-- f
+x
+-- case
+step: which ./f /bin/cat ./g /etc
+
+== alias
+# src: .cshrc of the user: an alias of several words is shown, one of one word is looked up
+-- home/.cshrc
+alias l ls -l
+alias c cat
+-- case
+env: HOME=home
+step: which l c
+
+== none
+-- case
+step: which
+expect: output is ''
+
+== pattern
+# src: set noglob: a pattern is not expanded
+-- case
+step: which 'c*'

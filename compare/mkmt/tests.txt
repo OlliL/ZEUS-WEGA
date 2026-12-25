@@ -1,0 +1,29 @@
+# The cases of the corpus of mkmt (compare/mkmt/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/mkmt.sh, man = mkmt(M).
+
+== all
+# man: the sixteen devices of each of the four drives, mode 666
+-- case
+step: /etc/mkmt mt0 mt1 mt2 mt3
+step: sh -c 'ls -l /dev/*mt* | sed "s/ [A-Z][a-z][a-z] .* / /"'
+expect: output contains '/dev/fsnrmt3'
+
+== again
+# src: the devices are there already
+-- case
+step: /etc/mkmt mt1
+step: /etc/mkmt mt1
+
+== invalid
+# src: another word: "invalid argument"; then the line "usage: mkmt [mt0 mt1 . . .]" is run as a command: "usage:: Command not found"
+-- case
+step: /etc/mkmt mt4
+expect: output contains 'mt4: invalid argument'
+
+== none
+-- case
+step: /etc/mkmt
+
+== not-root
+-- case
+machine: user 100 10
+step: /etc/mkmt mt0

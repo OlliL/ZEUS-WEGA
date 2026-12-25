@@ -1,0 +1,9 @@
+# The cases of the corpus of dumpdirzeus (compare/dumpdirzeus/corpus.py); the format: host/recon/casefile.py. src = src/zeus/cmd/dumpdir.sh.
+
+== message
+# src: the message goes to the standard error, status 0
+-- case
+step: /etc/dumpdir
+step: /etc/dumpdir f /dev/rct0
+expect: exit 0
+expect: output contains 'Dumpdir is obsolete, use /etc/restor -l[f filename]'

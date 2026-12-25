@@ -63,20 +63,25 @@ open (after 253; planned 2026-12-24, owner). **Entries are added all the time**,
 | 4 | an ICP board (its device, ioctl and load): icpload 1089 (6 %), icpcntrl 382 (15 %) | 1470 | emulator; the board has been seen by no one |
 | 5 | csh 1557 (87 %): `time`, the times of a process, printf, modifiers; learn 417, reserv 331, slink 312 | 2600 | cases only |
 | 6 | a record of coverage for a process ended by SIGKILL: init (64 % measured, 91 % in WEGA's measurement of 2026-12-21: with the same cases the first instructions of `readttys` count as not reached, those behind them as reached, so the record of the first process is missing), update | 400 | emulator, small |
-| 7 | the memory of the kernel of ZEUS in `mkmachine.py`: whodo, killall, man.dbmgr, ps, pstat run on WEGA only | 5 corpora | model |
-| 8 | **corpora that run on WEGA only although the program of ZEUS is identical by now** (their `SYSTEMS` still says "not ZEUS's yet"): adb, fsdb, kdb, quot, timex, cxref, m4, lint, mmt, strprint, uimage, LOAD, rmuser, makewhatis; dumpdir (ZEUS has its own) | 15 corpora | `SYSTEMS`, the marks of WEGA |
+| 7 | done 2026-12-25: `mkmachine.py` makes the memory of the kernel of ZEUS: whodo, killall, man.dbmgr, ps, pstat run on both systems | - | done |
+| 8 | done 2026-12-25: adb, fsdb, kdb, quot, timex, cxref, m4, lint, mmt, strprint, uimage, LOAD, rmuser, makewhatis run on both systems; ZEUS's own dumpdir: `compare/dumpdirzeus` | - | done |
 | 9 | the passes: codgen 2923, scodgen 2823, gopt 2681, scparse 1333, cparse 1282, cas 1225, as 1158, sld 1015, lint1 971 | 15400 | inputs written for them; much of it is the debugging output and code for types C does not make |
 | 10 | failures of calls (`machine: fail`, built): SCCS (delta 795, prs 764, rmchg 357, unget 352), cc, scc, the rest | not known | cases only |
 
 cchain and scchain (1993) are the host drivers, measured as cc and scc.
 
-Proposal: 8 first (nothing to build, whole corpora), then 6, 7 and 2 as the one change of the emulator and the models, then the cases of 1, 5 and 3. Not 4 (no hardware to compare with), 9 only where a program is below 80 %.
+11: the programs of ZEUS that had no corpus at all, done 2026-12-25: `acct` (the fifteen scripts of /usr/lib/acct, both systems), `uuto` (with uupick), `uustart`, `uuclearzeus`, `which`, `greek`, `mkmt`, `package`,
+`voldump` (with voldump.run), `learntee` (with count and fetch of the lesson), reservrc in `reserv`. Without one are left: taper (item 2: needs the tape), /etc/rc and /etc/rc_csh (they run only in a boot: 270).
+The measurement above is from before 7, 8 and 11.
+
+Proposal (7 and 8 are done): 6 and 2 as the one change of the emulator and the models, then the cases of 1, 5 and 3. Not 4 (no hardware to compare with), 9 only where a program is below 80 %.
 
 ## Emulator (`host/z8k-emu`)
 
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
 | the core file of a process that dies by a signal | adb (reads only core files a program writes itself) | 175 "Not built" |
+| the user block of ZEUS for ptrace (struct state, the offsets of `kernel_layout.zeus.json`): the emulator makes that of WEGA, so adb of ZEUS sees every register as %ffff and stops at no breakpoint in the right place | adb (cases breakpoints, breakpoints-segmented: their expectations hold on WEGA only) | 255, 2026-12-25 |
 | read and write errors of a floppy (files have them: `machine: space`, `machine: bad`; whether `bad` on the image is enough is not measured) | dosmkdir (1017 instructions not reached in all), dosrmdir (292), tar readarchiv | `findings.json` |
 | formatting a floppy (the format program of the 8-bit part) | tar writearchiv | 176, `findings.json` |
 | a record of coverage for a process ended by SIGKILL | update (all its code runs in one), timeouts | 175, `findings.json` |
@@ -91,7 +96,6 @@ prints a DIFF that is no text, and waits longer for a daemon under load (`settle
 
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
-| `mkmachine.py` for the kernel of ZEUS: the memory of the machine (process table and the rest) | whodo, mandbmgr, killall: run on WEGA only; later every program that reads /dev/kmem on ZEUS (ps, pstat, crash: its corpus has only the way of a dump) | 235 |
 | a tape (streamer, cartridge) in the emulator: rewind (ioctl MTIOSB), the block mode of the streamer (MTIOBLKF), the devices rct0 and frmt0 and the numbers of ZEUS's /dev (rmd is 4 there), the system calls 65 and 66 (sread, swrite: a read or write of which another process is told); end of the tape (EIO with the code 6 of the driver, `deverr`), file marks, ioctl CTIOFF/CTIOFR | volcopy (the streamer, the way back from a tape; compare/volcopy works with `ln /dev/rmd2 /dev/rct0`); dump, restor, tar of ZEUS: the change of the tape, `restor d`, `tar` with several archives have no case | 230 |
 | an answering peer (`machine: line tty2 SCRIPT` could play it; a case, perhaps nothing to build) | talk (timout, ex) | 176, `findings.json` |
 | tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |

@@ -45,7 +45,7 @@ Status: done (2026-12-24). What is left (mandbmgr and whodo on ZEUS) is in 255.
   whole yet); corpusrun.py runs both systems, the marks work as in "Decided". The emulator reads with VMIN 0 as the kernel of its root (#615) and judges the right
   to execute by the modes of the tree.
 - Programs WEGA 3.1 does not have (300, 300s, 450, clear, last, leave, uustat, uusub) run on ZEUS only; so do not whodo and the programs of
-  host/OPEN_ZEUS, which run on WEGA only (whodo: mkmachine.py cannot make the process table of the kernel of ZEUS yet).
+  host/OPEN_ZEUS, which run on WEGA only (whodo: mkmachine.py cannot make the process table of the kernel of ZEUS yet; done in 255).
 - Open: the first run of all corpora, then every difference of WEGA looked at and marked or repaired; one gopt case (level 5, scc: awk/b.c, cpp.c)
   was unstable once in the checkall of 2026-12-23 and in none of 24 repetitions: the runner now logs TIMEOUT with the state of the processes.
 - To do together after the full run (each makes the store of the corpora cold): z8k-emu: the system calls 64 and 67 (as the kernel, `sys4.c`);
@@ -82,7 +82,7 @@ Status: done (2026-12-24). What is left (mandbmgr and whodo on ZEUS) is in 255.
 - The emulator let a user start a program without the x bit for them when it was the first one of a case (clri, link, dqueuer, sysgen, kdb ...); now "Permission denied", exit status 126, and the
   runner starts a script of the tree so that the exec is refused. The cases of 20 programs expected the old behaviour and are corrected.
 - Files the cases only work on are the original's on both sides (INPUT_FILES) in adb, gld, LOAD, fc, fsc, news, nroff, troff too; the memory image `core` counts by its size.
-- Open: mandbmgr and whodo run on WEGA only, mkmachine.py cannot make the memory of the kernel of ZEUS (collected in 255).
+- Open: mandbmgr and whodo run on WEGA only, mkmachine.py cannot make the memory of the kernel of ZEUS (collected in 255; done there 2026-12-25).
 - The complete checkall of the night 2026-12-24 said FAILED: its judging line took "NAME SYSTEM" for one word (every corpus failed; corrected), and three cases held the time of the day or of the build
   (newinstall yes-small, tar absolute, uux none; corrected). The corpora with marks run again on the next day without the store, to find such cases: the same results.
 - 2026-12-24: two spooler cases held a race of the original (issue #641; corrected), then the complete checkall passed, both systems. Everything marked "Open" or "To do" above
