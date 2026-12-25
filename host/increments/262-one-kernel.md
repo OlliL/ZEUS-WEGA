@@ -157,6 +157,9 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   card: one byte of its RAM (0x700000) written, read and put back, once at the start. MAME has the clock module, not the card: that one needs a real machine (2026-12-25).
 - 16, `clokint` and `segvint` of trap.c: ZEUS leads, no `#ifdef` in `clokint` (WEGA counts idle and kernel time the wrong way round: issue #739, Fixed Bugs); WEGA's event.s gets `reti0` (its `reti`) and an empty `reti1`, `cpu2clk` stays
   there behind `clokint`. `segvint`: the way of ZEUS, WEGA keeps its output (state and MMU, "User seg. violation" on the console) under `#ifdef WEGA`. In MAME: `timex` before and after (2026-12-25).
+- 17, the hardware in trap.c and main.c: `fppeint`, `fppinit`, the check for FPP or emulator, `ct1int`, `ct3int`, `cerrint` under `#ifdef ZEUS`. `resctc` is common: the same CTC, channel and values, only the address differs, a constant
+  of each `sys/param.h` (STEPCTC: ZEUS 0xffa7, WEGA 0xffaf; 0xffa7 is the control port of the disk's PIO on the P8000); `resstep` of WEGA's event.s goes. `nmint`: WEGA keeps its own under `#ifdef WEGA` (a memory error in user mode ends
+  only the program, the second CPU) and gets the line "INTERRUPTED IN ..." of ZEUS for the NMI key. The names of ZEUS (`evntent`, `unimins`, `privins`: the same 7 characters, event.s stays). In MAME: the NMI key, single step with adb (2026-12-25).
 
 ## Log
 
