@@ -236,6 +236,224 @@
    "status": "exact",
    "note": "an unused local",
    "symptoms": []
+  },
+  "sarestor main": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "five unused locals; one loop as a goto form (a for loop has its test at another place); the lengths of the answers: issue #742",
+   "symptoms": [
+    "S-ODD-FORM"
+   ]
+  },
+  "sarestor get_type": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "no return after exit",
+   "symptoms": []
+  },
+  "sarestor get_answer": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor doit": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "an unused local",
+   "symptoms": []
+  },
+  "sarestor getfile": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor read_blk": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor readtape": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "an unused local; the blocking factor after a read error: issue #742",
+   "symptoms": []
+  },
+  "sarestor flsht": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor copy": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor clearbuf": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor dwrite": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor dread": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor clri": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor itrunc": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor tloop": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor bfree": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor balloc": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor bmap": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor gethead": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor ishead": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor checktype": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor checksum": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor checkvol": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor readhdr": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor rstrfile": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor rstrskip": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor getdino": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor putdino": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor readbits": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor custom": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "gets into the 8 bytes of mbuf: issue #742",
+   "symptoms": []
+  },
+  "sarestor find_usroff": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor get_major": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "no value for an unknown type: issue #742",
+   "symptoms": []
+  },
+  "sarestor write_blk0": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "three unused locals (guess: the frame has 6 bytes more than used)",
+   "symptoms": []
+  },
+  "sarestor upkeep": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor calc": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sarestor indirect": {
+   "file": "sarestor.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
   }
  }
 }

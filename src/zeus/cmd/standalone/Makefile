@@ -22,7 +22,7 @@ LD = ld
 CFLAGS = -O
 TAPE = .
 
-PROGS = sawbz samkfs
+PROGS = sawbz samkfs sarestor
 IO = sio.o zd.o ct.o smd.o mt.o md.o
 
 all: $(PROGS)
@@ -33,10 +33,15 @@ sawbz: srt0.o sawbz.o SYS.o cvt.o conf.o misc.o str.o $(IO)
 samkfs: srt0.o samkfs.o SYS.o conf.o misc.o $(IO)
 	$(LD) -o samkfs srt0.o samkfs.o SYS.o conf.o misc.o $(IO)
 
+sarestor: srt0.o sarestor.o SYS.o cvt.o conf.o misc.o str.o $(IO)
+	$(LD) -o sarestor srt0.o sarestor.o SYS.o cvt.o conf.o misc.o str.o $(IO)
+
 srt0.o: srt0.s
 	$(CAS) -u -o srt0.o srt0.s
 sawbz.o: sawbz.c
 	$(CCVQ) $(CFLAGS) -c $(INC) sawbz.c
+sarestor.o: sarestor.c
+	$(CCVQ) $(CFLAGS) -c $(INC) sarestor.c
 samkfs.o: samkfs.c $(BOOT)/saio.h
 	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) samkfs.c
 

@@ -1055,14 +1055,14 @@ Remedy: plain forms first; an odd form that fits is recorded as such in findings
   stored by `ld 0(r15),r7`, not `ld @r15,r7`: the parameter is a structure of two characters (swap).
   `ldk r4,#0; jr eq` with no instruction that sets the flags between: `x & 0 ? a : b` (a flag that is defined as 0, B_WRITE); popt
   makes the ldk of `and r4,#0` and loses the flags (issue #668; crash prbufhdr, 2026-12-24).
-Examples (61, generated): LOAD cksum, SEND substr, SEND getn, bcheck chkdict, bcheck tstbit, cc main, cc compile, codgen
+Examples (62, generated): LOAD cksum, SEND substr, SEND getn, bcheck chkdict, bcheck tstbit, cc main, cc compile, codgen
   zzzcode, codgen argscan, codgen argplace, cparse buildtree, cparse optim, crash init, dfilter main, eqn bshiftb, eqn
   shift2, gopt genquads, gopt mktree, gopt ind, gopt checkops, gopt almap, gopt deledge, gopt insrtlive, gopt setsym,
   gopt tstlbit, gopt clropt, gopt updatelooplist, gopt fillindvar, gopt chklpdefs, ld next_entry, ld index16, ld load2,
   libdm _intty, libdm read, libdm write, libdm swap, passwd main, popt rmove, popt usesreg, ps prcom, ps access, scodgen
   argscan, scparse buildtree, scparse optim, script main, sed fcomp, sed execute, sed dosub, sld endload, sld setupout,
-  sld ins_block, sld lay_out, strings main, tarzeus dorep, uimage putsym, uimage readhdr, uimage setsects, uimage
-  process, upkeep readc, volcopy tapeck, whois setstr
+  sld ins_block, sld lay_out, standalone sarestor main, strings main, tarzeus dorep, uimage putsym, uimage readhdr,
+  uimage setsects, uimage process, upkeep readc, volcopy tapeck, whois setstr
 
 ### S-QUIRK  the original has a bug
 Keywords: bug, quirk, kept, sic, typo, uninitialized, dead code, never true, original behaviour, shipped build differs, corpus, interrupt, isdigit, ctype, negative index, VMIN, VTIME, getty, login, memory fault, segmentation violation, null pointer, address 0, copyright, 21f7, unstable, now and then, kernel differs

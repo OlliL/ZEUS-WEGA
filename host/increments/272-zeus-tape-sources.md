@@ -27,7 +27,7 @@ Bytes: the code of the module, for the others the file. Compiler: ccvq is the ca
 | 2, done | `srt0.o`: start-up of the three programs (start, _ret, otirb, outb, inb, out, in, printf, get_sys) | 208 | `src/zeus/cmd/standalone/srt0.s` | `src/zeus/uts/boot/M.s` |
 | 3, done | `samkfs.o` 4.6 (07/27/84) with its older line 4.2 (file 3) | 3510 | `src/zeus/cmd/standalone/samkfs.c` | `src/common/cmd/mkfs.c`, `src/wega/cmd/standalone/sa.mkfs.c` |
 | 4, done | `sawbz.o` 1.8 (07/05/84) (file 2) | 3744 | `src/zeus/cmd/standalone/sawbz.c` | `src/zeus/cmd/wbz.c` |
-| 5 | `sarestor.o` 4.12 (07/27/84) (file 4) | 6256 | `src/zeus/cmd/standalone/sarestor.c` | `src/zeus/cmd/restor.c` |
+| 5, done | `sarestor.o` 4.12 (07/27/84) (file 4) | 6256 | `src/zeus/cmd/standalone/sarestor.c` | `src/zeus/cmd/restor.c` |
 | 6 | `usr/src/local.c`, `remote.c`, `getfile.c`, `putfile.c`: only line 1 (SCCS) differs from ours | 47739 | no new file: `src/common/cmd/remote/*.c`, line 1 changed by its install | there already |
 | 6 | `usr/src/Makefile` | 2271 | `src/zeus/etc/usr.src.Makefile` | the original (text) |
 | 7 | `.cshrc`, `etc/motd`, `etc/termcap`, `etc/ttytype` | 12127 | `src/zeus/etc/`: `dot.cshrc`, `motd`, `termcap`, `ttytype`, as `src/wega/etc` | the original (text; WEGA's differ in content) |
@@ -62,3 +62,4 @@ After each: `cmp` with the file in `host/tapes/missing`, delete it there, `make 
 - 2026-12-25: 3: `samkfs` byte-identical with its symbols (issue #736). The symbols of the tape programs gave the names of the modules of `uts/boot`: 25 guessed ones replaced, `physbase` in `saio.h` in place of
   `segflag` and of an unused variable that had been put into `boot.c` for 2 bytes; `boot` stays identical.
 - 2026-12-25: 4: `sawbz` byte-identical with its symbols (issue #740). Two forms gave the last bytes: `(!strcmp(a, b) != 0)` in the question of the drive type, and `?:` in the arguments of printf.
+- 2026-12-25: 5: `sarestor` byte-identical with its symbols (issue #742): from getfile on it is `restor.c`. One loop of main stands as a goto form (S-ODD-FORM).
