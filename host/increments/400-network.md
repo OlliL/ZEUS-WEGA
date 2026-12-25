@@ -62,9 +62,12 @@ Expected, to be proved in the concept:
 9. [ ] **The interfaces.** The driver interface (`struct ifnet`) is laid out for SLIP and Ethernet. Ethernet: what an NE2000 compatible card (DP8390) asks of the kernel: its interrupt, its ports, the copy between its
    memory and the mbufs, packets of 1514 bytes in clusters of 1 KB; the card itself and its driver get an increment of their own. SLIP: Where it hooks into the tty driver (ZEUS has a table of line disciplines, `linesw` in `conf1.c`, with one entry; `sio.c` calls it for every character received, `c_line` of
    termio chooses the entry: SLIP could be the second); which serial line; the speed it reaches.
-10. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
-11. [ ] **Where it stands in the tree.** Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
-12. [ ] **The increments of the implementation.** Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
+10. [ ] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with UML
+   diagrams in Mermaid (text in the Markdown, GitHub draws it): components, segments, structures (process, file, socket, protocol, mbuf), sequences (connect, `read` and `write`, a packet by interrupt, `select`, a login by telnet), the states
+   of TCP. Written in one go when the technical steps 1 to 9 are done; steps 11 and 12 come in as short chapters; each increment of the implementation then keeps it true. This file stays the record of measurements and decisions.
+11. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
+12. [ ] **Where it stands in the tree.** Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
+13. [ ] **The increments of the implementation.** Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
 
 ## Segments and memory
 
@@ -377,6 +380,7 @@ About 250 lines, of them about 150 from BSD (estimated).
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
+- 2026-12-26 (owner): the concept becomes a document of its own with UML diagrams, in `concepts/`, written as step 10; the former steps 10 to 12 are 11 to 13.
 - 2026-12-26 (owner): the base is 2.11BSD at patch level 500, not 431.
 - 2026-12-26 (owner): no UNIX domain sockets for now. The system is a server too: `inetd`, `telnetd`, `ftpd`.
 - 2026-12-26 (owner): as near to 2.11BSD as possible, to make later backports easy.
