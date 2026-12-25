@@ -1,0 +1,24 @@
+.TH ISRIO 1 WEGA
+.ad
+.fi
+.SH NAME
+isrio \- Pruefen, ob das Terminal ein RIO-System ist
+.SH SYNTAX
+.B isrio
+.SH BESCHREIBUNG
+.B Isrio
+gibt eine Zeichenfolge (Control-A, ESC, ?) an das Terminal aus, auf die ein
+RIO-System mit den Zeichen "qq" antwortet.
+Trifft diese Antwort ein, wird "y" ausgegeben, sonst "n".
+Kommt innerhalb von 3 Sekunden keine Antwort, wird "n" ausgegeben.
+.PP
+Das Programm ist fuer Dateien wie .login gedacht:
+.sp
+.RS
+if (`isrio` == "y") setenv TERM mcz
+.RE
+.SH SIEHE AUCH
+getfile(1), local(1), putfile(1).
+.SH EINSCHRAENKUNGEN
+Terminals, die die Zeichenfolge "ESC ?" kennen, fuehren zuerst
+die zugehoerige Funktion aus.

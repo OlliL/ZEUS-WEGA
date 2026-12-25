@@ -1,0 +1,50 @@
+.TH LAST 1 WEGA
+.ad
+.fi
+.SH NAME
+last \- Ausgabe der letzten Logins von Nutzern und Terminals
+.SH SYNTAX
+.B last
+[
+.B \-f
+\fIfile\fR ] [ \fIname\fR ... ] [ \fItty\fR ... ]
+.SH BESCHREIBUNG
+.B Last
+durchsucht die Datei /usr/adm/wtmp, in der alle An- und Abmeldungen
+aufgezeichnet werden, nach Angaben ueber Nutzer und Terminals.
+Als Argumente werden die Namen der Nutzer oder Terminals angegeben.
+Der Name eines Terminals kann abgekuerzt werden, 'last 0' ist gleich
+\&'last tty0'. Sind mehrere Argumente angegeben, werden alle Eintraege
+ausgegeben, die auf eines der Argumente zutreffen;
+\&'last wega console' gibt alle Sitzungen des Nutzers wega und alle
+Sitzungen am Terminal console aus.
+.PP
+Die letzte Sitzung wird zuerst ausgegeben. Fuer jede Sitzung werden
+der Nutzer, das Terminal, Anfang und Ende und die Dauer angegeben.
+Anstelle des Endes steht
+"still logged in",
+wenn die Sitzung noch laeuft, "down",
+wenn sie durch das Anhalten des Systems, und "crash", wenn sie
+durch einen Systemabsturz beendet wurde.
+.PP
+Ohne Argumente werden alle An- und Abmeldungen ausgegeben.
+Der Name
+.B ~
+steht fuer die Starts des Systems.
+.PP
+Bei einem Interrupt gibt
+.B last
+aus, bis zu welchem Datum die Datei durchsucht wurde.
+.SH OPTIONEN
+.TP
+.BI \-f " file"
+Anstelle von /usr/adm/wtmp wird die Datei
+.I file
+durchsucht.
+.SH DATEIEN
+/usr/adm/wtmp	Aufzeichnung der An- und Abmeldungen
+.SH SIEHE AUCH
+who(1), utmp(5).
+.SH EINSCHRAENKUNGEN
+Ein Nutzername mit hoechstens zwei Zeichen, der nicht in /etc/passwd
+steht, wird als Abkuerzung eines Terminalnamens betrachtet.

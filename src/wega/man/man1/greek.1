@@ -1,0 +1,45 @@
+.TH GREEK 1 WEGA
+.ad
+.fi
+.SH NAME
+greek \- Auswahl eines Terminalfilters
+.SH SYNTAX
+.B greek
+[
+.BI \-T terminal
+]
+.SH BESCHREIBUNG
+.B Greek
+ist ein Filter, der den erweiterten Zeichensatz sowie die halben und
+rueckwaertigen Zeilenschritte des Terminals TELETYPE Modell 37
+(Standardterminal von
+.BR nroff (1))
+fuer andere Terminals umsetzt.
+Sonderzeichen werden durch Uebereinanderdrucken nachgebildet.
+Fehlt das Argument, wird die Umgebungsvariable
+.B TERM
+benutzt. Folgende Terminals sind moeglich:
+.RS
+.PP
+.PD 0
+.TP 20
+300, 300-12
+DASI 300 (mit 10 und 12 Zeichen pro Zoll)
+.TP 20
+300s, 300s-12
+DASI 300s
+.TP 20
+450, 450-12
+DASI 450
+.TP 20
+1620, 1620-12
+Diablo 1620 (wie DASI 450)
+.PD
+.RE
+.SH DATEIEN
+/usr/bin/300, /usr/bin/300s, /usr/bin/450
+.SH SIEHE AUCH
+300(1), 450(1), eqn(1), nroff(1), greek(7), environ(5).
+.SH EINSCHRAENKUNGEN
+Die Namen hp, 2621, 2640, 2645, tek und 4014 werden erkannt, die Filter
+dafuer (hp, 4014) gehoeren aber nicht zum Lieferumfang.

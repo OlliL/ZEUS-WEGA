@@ -1,0 +1,64 @@
+.TH VTZSET 1 WEGA
+.ad
+.fi
+.SH NAME
+vtzset \- Belegung der Funktionstasten eines VTZ-Terminals
+.SH SYNTAX
+.B vtzset
+.I file
+.SH BESCHREIBUNG
+.B Vtzset
+programmiert die Funktionstasten eines VTZ-Terminals.
+Die Umgebungsvariable
+.B TERM
+muss den Wert vz, vtz, vtz-2/10 oder mcz-2/60 haben.
+Die Datei
+.I file
+enthaelt die Belegung einer oder mehrerer der 34 Tasten,
+je Zeile eine Taste in der Form
+.sp
+.RS
+\fIkey sequence\fR
+.RE
+.PP
+.I Key
+ist eine der folgenden Angaben:
+.PP
+.RS
+.nf
+.ta 20
+pf1 pf2 pf3 pf4	Tasten PF1 bis PF4
+0 ... 9	Ziffern
+\-  ,  .	Minus, Komma und Punkt
+enter	Taste ENTER
+u  d  l  r	Pfeiltasten auf, ab, links, rechts
+^u ^d ^l ^r	Pfeiltasten mit CTRL
+U  D  L  R	Pfeiltasten mit SHIFT
+^U ^D ^L ^R	Pfeiltasten mit CTRL und SHIFT
+.fi
+.RE
+.PP
+.I Sequence
+ist eine Folge von 0 bis 6 Zeichen. Sonderzeichen werden so angegeben:
+.PP
+.RS
+.nf
+.ta 20
+\en	Newline
+\er	Carriage Return
+\e	Leerzeichen (Backslash und Leerzeichen)
+\ee	Escape
+\et	Tabulator
+\e\e	Backslash
+^char	CTRL-Zeichen
+.fi
+.RE
+.SH DATEIEN
+/usr/lib/vtz/numpad	Belegung als Ziffernblock
+.br
+/usr/lib/vtz/vipad	Belegung mit Kommandos von vi(1)
+.SH EINSCHRAENKUNGEN
+Das Terminal wird im RAW-Mode betrieben. Das Programm kann deshalb nicht
+benutzt werden, wenn das Terminal ueber
+.BR remote (1)
+mit einem anderen System verbunden ist.

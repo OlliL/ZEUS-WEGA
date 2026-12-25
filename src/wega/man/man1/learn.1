@@ -1,0 +1,56 @@
+.TH LEARN 1 WEGA
+.ad
+.fi
+.SH NAME
+learn \- rechnergestuetzter Unterricht
+.SH SYNTAX
+.B learn
+[
+.BI \- directory
+] [ \fIsubject\fR [ \fIlesson\fR [ \fIspeed\fR ] ] ]
+.SH BESCHREIBUNG
+.B Learn
+vermittelt in mehreren Kursen den Umgang mit WEGA.
+Gelernt wird durch Ausprobieren am System und nicht durch Lesen.
+Zum Beginn genuegt die Eingabe von "learn", das Programm gibt
+dann die weiteren Anweisungen.
+.PP
+Um direkt zu einem Kurs oder einer Lektion zu gelangen, wird der
+Name des Kurses
+.I subject
+oder zusaetzlich die Nummer der Lektion
+.I lesson
+angegeben. Folgende Kurse sind vorhanden:
+.PP
+.RS
+.nf
+.ta 14
+files	Arbeit mit Files
+morefiles	weitere Moeglichkeiten zur Filearbeit
+editor	der zeilenorientierte Editor ed
+C	die Programmiersprache C
+ftuser	erste Schritte (englisch)
+macros	die Makros -ms fuer nroff und troff (englisch)
+eqn	Formeln setzen mit eqn und neqn (englisch)
+.fi
+.RE
+.PP
+Weitere Kurse koennen als Directorys mit Lektionen hinzugefuegt werden.
+.PP
+Das Kommando
+.B bye
+beendet
+.B learn
+vorzeitig.
+.PP
+Zum Testen von Lektionen wird als Nummer der Lektion ein Minuszeichen
+angegeben;
+.B learn
+fragt dann nach jeder Lektion.
+Mit
+.BI \- directory
+werden die Kurse in einem anderen Directory als /usr/lib/learn gesucht.
+.SH DATEIEN
+/usr/lib/learn	Directorys der Kurse
+.br
+/usr/lib/learn/play	Arbeitsdirectorys der einzelnen Sitzungen
