@@ -545,6 +545,7 @@ machine: console tty
 step: chkin a
 operator: at '> ' type '\177'
 host: ls
+expect: output contains 'COMMENTS:'
 
 == long-line
 # src newfile: a line of 511 characters and more is cut into lines

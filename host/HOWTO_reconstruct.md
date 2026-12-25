@@ -210,6 +210,8 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 - **CORP-4** A program of 3.21: `SYSTEMS = ('zeus', 'wega')`, `VERSION = '3.21'` in its corpus.py. Differences from WEGA 3.1 that are meant are marked with their reason (`corpusrun.py -s wega --mark 'REASON' [-f CASE]`: `differs.wega.json`).
 - **CORP-5** A case fails on the shipped build: the cause first, per corpus. A fix only by SRC-7 and SRC-8; then a `fixed:` line (or `fixed()` in corpus.py) and the issue (ISS-1).
 - **CORP-6** Run alone with `host/tools/corpus.sh NAME`; a program outside the tree: `CORPUS_BIN_WEGA=FILE`.
+- **CORP-7** A case that waits for a text of the terminal (`operator: at 'TEXT'`) has an expectation that holds only at the end of its dialogue: when the text never comes, the rest is not typed, on both sides alike.
+  `host/tools/casecheck.py` finds a case without one. **[script]**
 
 ## 8 Checks (CHECK)
 

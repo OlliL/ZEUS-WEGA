@@ -366,6 +366,7 @@ operator: at 'fd=0' type '~l\r'
 operator: at 'fd=3' type '~!true\r'
 operator: at 'call shell' type '~%b\r'
 operator: at 'bye ' type '~.\r'
+expect: output contains 'Disconnected'
 
 == speed-110
 # the speeds of the list

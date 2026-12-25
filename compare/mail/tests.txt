@@ -1261,6 +1261,7 @@ step: mail
 operator: at '? ' type 'd\n'
 signal: TERM after 1
 step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains 'error signal 15'
 
 == signal-hangup
 # the signal HUP at the prompt: mail ends, the box stays
@@ -1292,6 +1293,7 @@ step: mail
 operator: at '? ' type 'd\n'
 signal: HUP after 1
 step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains '? d'
 
 == signal-quit
 # the signal QUIT at the prompt
@@ -1323,6 +1325,7 @@ step: mail
 operator: at '? ' type 'd\n'
 signal: QUIT after 1
 step: sh -c 'for i in /usr/spool/mail/*; do echo "== $i"; cat $i; done'
+expect: output contains '? d'
 
 == locked
 # the lock file cannot be made (a directory has its name; mail runs as root, so a file without permissions is no hindrance): ten tries,

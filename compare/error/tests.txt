@@ -472,6 +472,7 @@ operator: type 'x.c:1: another\n\004'
 step: error -s
 signal: INT after 1
 operator: at 'continue?' type 'n\n'
+expect: output contains 'continue?n'
 
 == suffixes
 # src oktotouch: lists of suffixes, *, a name without a suffix, -t without a list

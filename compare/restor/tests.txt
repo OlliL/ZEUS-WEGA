@@ -226,3 +226,5 @@ operator: at 'insert disk 2 : ' insert drive1 e type '\n'
 operator: at 'insert disk 2 : ' insert drive1 d1 type '\n'
 operator: at 'insert disk 2 : ' insert drive1 d2 type '\n'
 host: python3 $WEGA_HOST/tools/wegafs.py cat z.img /big2 | cmp - big2 && echo same; rm -f rst*
+expect: output contains 'End of archiv'
+expect: output contains 'same'

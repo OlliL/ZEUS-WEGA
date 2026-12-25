@@ -146,6 +146,7 @@ machine: time 600000015
 step: vhm
 operator: at 'Instructions' type 'y\r'
 signal: INT at 'to continue.'
+expect: output contains 'to continue.'
 
 == nodict
 # src: no list of words: the message, exit status 0 (the open of /usr/dict/words fails: the second one, after /etc/termcap)

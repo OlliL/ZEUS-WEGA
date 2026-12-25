@@ -396,6 +396,7 @@ operator: at '<>' type 'history 2\n'
 operator: at '<>' type 'unset history\n'
 operator: at '<>' type 'history\n'
 operator: at '<>' type 'exit\n'
+expect: output contains '<>exit'
 
 == tty-errors
 # src sh.err.c, sh.parse.c, sh.lex.c: errors at the terminal: each message, csh goes on
@@ -467,7 +468,7 @@ operator: at '<>' type 'endif\n'
 operator: at '<>' type 'else\012endif\n'
 operator: at '<>' type 'if (0) then\012echo no\012else\012echo else\012endif\n'
 operator: at '<>' type 'endsw\n'
-operator: at '<>' type 'breaksw\n'
+operator: at '<>' type 'breaksw\012endsw\n'
 operator: at '<>' type 'break\n'
 operator: at '<>' type 'continue\n'
 operator: at '<>' type 'foreach\n'
@@ -541,6 +542,7 @@ operator: at '<>' type 'echo ~nosuch\n'
 operator: at '<>' type 'echo ~/x ~root/x\n'
 operator: at '<>' type 'echo "$a[2]" '"'"'$a'"'"' \\$a\n'
 operator: at '<>' type 'exit 3\n'
+expect: output contains '<>exit 3'
 
 == tty-jobs
 # src sh.wait.c, sh.print.c: & and wait, the numbers and ends of the processes, time, signals
@@ -585,6 +587,7 @@ operator: at '<>' type 'set verbose\n'
 operator: at '<>' type 'echo v\n'
 operator: at '<>' type 'unset verbose\n'
 operator: at '<>' type 'exit\n'
+expect: output contains '<>exit'
 
 == tty-mail
 # src mailchk, the prompt: mail in one and in several files, the time between the looks, ! in the prompt, ignoreeof
@@ -614,6 +617,7 @@ operator: at '<>' type '\004'
 operator: at '<>' type '\004echo behind\n'
 operator: at '<>' type 'unset ignoreeof\n'
 operator: at '<>' type '\004'
+expect: output contains '<>unset ignoreeof'
 
 == tty-long
 # src sh.lex.c, sh.c: lines that go on, loops typed, here documents, comments, a word and a line that are too long
@@ -809,7 +813,7 @@ operator: at '<>' type '@ i *= 2 ; echo $i\n'
 operator: at '<>' type '@ i /= 3 ; echo $i\n'
 operator: at '<>' type '@ i %= 3 ; echo $i\n'
 operator: at '<>' type '@ i ^= 7 ; echo $i\n'
-operator: at '<>' type '@ i <<= 2 ; echo $i\n'
+operator: at '<>' type '@ i <<= 2 ; echo $i\012=\n'
 operator: at '<>' type '@ i++ ; echo $i\n'
 operator: at '<>' type '@ i-- ; echo $i\n'
 operator: at '<>' type '@ i ?= 2\n'
@@ -819,6 +823,7 @@ operator: at '<>' type '@ a[2\n'
 operator: at '<>' type '@\n'
 operator: at '<>' type 'set\n'
 operator: at '<>' type 'exit\n'
+expect: output contains '<>exit'
 
 == glob-2
 # src sh.glob.c: braces, classes, ~, several directories, names with dots, quotes, backquotes, noglob, nonomatch
@@ -880,6 +885,7 @@ operator: at '<>' type 'echo x > d/*\n'
 operator: at '<>' type 'echo $<\012typed line\n'
 operator: at '<>' type 'set w = $< ; echo $w\012another line\n'
 operator: at '<>' type 'exit\n'
+expect: output contains '<>exit'
 
 == option-e
 # src main: the option -e
@@ -1567,3 +1573,4 @@ operator: at '<>' type '!e:gh\n'
 operator: at '<>' type '!e:gz\n'
 operator: at '<>' type '!e:s/b\n'
 operator: at '<>' type 'exit\n'
+expect: output contains '<>exit'

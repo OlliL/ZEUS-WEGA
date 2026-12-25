@@ -531,3 +531,4 @@ host: mkfifo "$Z8K_OVERLAY/etc/motd"
 step: login hans
 operator: at 'Password:' type 'secret1\n'
 signal: INT after 2
+expect: output contains '$ '
