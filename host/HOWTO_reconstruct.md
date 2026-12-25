@@ -236,10 +236,13 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 - **ISS-2** What is learned later goes into the issue. A source, a corpus or a finding names it as "issue #N".
 - **ISS-3** Closed only when the source without -DSHIPPED no longer has the fault, on both systems, in every program it names, and its line stands in `CHANGELOG.md`. Fixed for one system or some programs only: it stays open.
 - **ISS-4** Fixed under -DSHIPPED only: it stays open with the label `fixed-in-shipped`, no line in the changelog. When the fix is taken back, the label and the words go too.
-- **ISS-5** What a program of ZEUS changes against WEGA 3.1 in content and function: one short line in `CHANGELOG.md` under "New Features", "Changed Behaviour", "Fixed Bugs" (with its issue) or "Known Limitations".
+- **ISS-5** What a program of ZEUS changes against WEGA 3.1 in content and function: one short line in `CHANGELOG.md` under "New Features", "Changed Behaviour", "Fixed Bugs" (with its issue) or "Known Limitations" (ISS-8).
 - **ISS-6** Its place: src/common, src/wega or src/zeus as its source ("(ZEUS only)", "(WEGA only)" in front for what an `#ifdef` makes); there cmd, lib, uts or etc; in the order of the alphabet. Issues as `#N`,
   then `host/tools/changelog_links.py`.
 - **ISS-7** Written for a user who does not know the source: what he can do now, what goes wrong no more, what does not work and what happens when he tries it. Under New Features only what is new, nothing "as before".
+- **ISS-8** The changelog holds changes against 3.1 only (owner 2026-12-25). Known Limitations: only what worked in 3.1 and fails in 3.21, measured on the build without -DSHIPPED. Not there: a fault 3.1 had too, a fault of a
+  program 3.1 did not have, all of `src/zeus` (its tar, dump, restor, sysgen are new; those of WEGA are its own). Those are issues only.
+- **ISS-9** The head of `CHANGELOG.md` names date and commit of the last check in detail; a check goes over all since then (commits, installed files and modes, the marks of `differs.wega.json`, the issues) and moves both on.
 
 ## 10 Documents (DOC)
 
