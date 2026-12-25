@@ -129,6 +129,9 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
 - 1, acct.c and the fork in sys1.c: ZEUS leads, `u.u_ticks = lifetime`, `lifetime - u.u_ticks`. WEGA 3.1 records an elapsed time below one second always (issue #727); a line in the changelog when it is built (2026-12-25).
 - 2, fio.c: ZEUS leads, the last close of the root, pipe or swap device does not call the driver. No effect on WEGA: its `md` has no close routine (2026-12-25).
 - 3, mkseg.c: ZEUS leads, `sestabur` gets the segment number. WEGA 3.1 gives the index in the table: the 64th segment of a program of the old format is taken for the stack (a line in the changelog). The gap both have, the number of the stack is not refused: issue #728 (2026-12-25).
+- 4, the scheduler (slp.c, `mcf()` in malloc.c, the parts of sys1.c, sys4.c `setpgrp`, trap.c, main.c `schedinit`; `sched.h`, `p_rlink` and `p_rqh` in `proc.h`): ZEUS leads, the run queue per process group and the
+  choice of what is swapped out. With it the programs that read `struct proc` as ZEUS has them (ps, pstat, killall; `struct proc` 36 -> 44 bytes, `mklayout.py`), delivered together with the kernel.
+  For the changelog: the CPU is shared between the groups (terminals), `nice` acts mostly within a group. To be shown in MAME under load and with swapping (2026-12-25).
 
 ## Log
 
