@@ -6,9 +6,8 @@
 #include <sys/inode.h>
 #include <sys/filsys.h>
 #include <sys/dir.h>
-#include "saio.h"
-
 char	SYSwstr[] = "@[$]SYS.c		Rev : 4.1	06/28/84 17:39:50";
+#include "saio.h"
 
 static
 openi(n,io)

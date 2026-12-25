@@ -146,6 +146,96 @@
    "status": "exact",
    "note": "",
    "symptoms": []
+  },
+  "sawbz main": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "numbers compared with strcmp: issue #740; two unused locals; an argument too much for the printf of the drive type",
+   "symptoms": []
+  },
+  "sawbz get_bootdrv_info": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz use_defaults": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz change_disk_config": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "16 refused: issue #740",
+   "symptoms": []
+  },
+  "sawbz calc_off": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz get_unit": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "gets to a pointer never set: issue #740",
+   "symptoms": []
+  },
+  "sawbz get_minor": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "gets to a pointer never set: issue #740",
+   "symptoms": []
+  },
+  "sawbz do_write": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz clear_vfs": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz size_drive": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz get_major": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz strncpy": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz strlen": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sawbz print_layout": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "vname[9]: issue #740; casts to unsigned long: vd_size of conf.h has long, the original was compiled with unsigned long there or has casts",
+   "symptoms": []
+  },
+  "sawbz print_blkhead": {
+   "file": "sawbz.c",
+   "status": "exact",
+   "note": "an unused local",
+   "symptoms": []
   }
  }
 }

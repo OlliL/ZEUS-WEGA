@@ -22,21 +22,30 @@ LD = ld
 CFLAGS = -O
 TAPE = .
 
-PROGS = samkfs
+PROGS = sawbz samkfs
 IO = sio.o zd.o ct.o smd.o mt.o md.o
 
 all: $(PROGS)
+
+sawbz: srt0.o sawbz.o SYS.o cvt.o conf.o misc.o str.o $(IO)
+	$(LD) -o sawbz srt0.o sawbz.o SYS.o cvt.o conf.o misc.o str.o $(IO)
 
 samkfs: srt0.o samkfs.o SYS.o conf.o misc.o $(IO)
 	$(LD) -o samkfs srt0.o samkfs.o SYS.o conf.o misc.o $(IO)
 
 srt0.o: srt0.s
 	$(CAS) -u -o srt0.o srt0.s
+sawbz.o: sawbz.c
+	$(CCVQ) $(CFLAGS) -c $(INC) sawbz.c
 samkfs.o: samkfs.c $(BOOT)/saio.h
 	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) samkfs.c
 
 SYS.o: $(BOOT)/SYS.c $(BOOT)/saio.h
 	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/SYS.c
+cvt.o: $(BOOT)/cvt.c
+	$(CCVQ) $(CFLAGS) -c $(INC) $(BOOT)/cvt.c
+str.o: $(BOOT)/str.c
+	$(CCVQ) $(CFLAGS) -c $(INC) $(BOOT)/str.c
 conf.o: $(BOOT)/conf.c $(BOOT)/saio.h
 	$(CCVQ) $(CFLAGS) -c -I$(BOOT) $(INC) $(BOOT)/conf.c
 misc.o: $(BOOT)/misc.c
