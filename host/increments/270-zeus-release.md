@@ -2,12 +2,12 @@
 
 ## Status
 
-active (2026-12-25): the tape and the disk are made; the installation in MAME is being tested. Planned 2026-12-22 (increment 200).
+tested (2026-12-25): the tape, the disk, the installation and the boot in MAME; the full run (END-3) is still to come. Planned 2026-12-22 (increment 200).
 
 ## Goal
 
 The installation tape and the hard disk of ZEUS 3.21, as the floppies and disks of WEGA 3.1 in 180, from the install tree of the ZEUS build. What has no source yet is
-taken from a directory, `host/tapes/missing/` (24 files), 1:1 from the original, as `host/floppies/start/files` for the start disk of WEGA (owner 2026-12-25). Its sources: 272.
+taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the original, as `host/floppies/start/files` for the start disk of WEGA (owner 2026-12-25). Its sources: 272.
 
 ## Done when
 
@@ -23,7 +23,7 @@ taken from a directory, `host/tapes/missing/` (24 files), 1:1 from the original,
 
 1. [x] `host/tapes/extract_tape.py` (one time: the tables `install/`, the files `missing/`), `mktape.py`: the tape, `cmp` with the original.
 2. [x] `host/release/mkzeusdisk.py`: the disk, from the tape; `zeusdiskcmp.py` checks it.
-3. [ ] MAME with the tape controller, `~/git/mame`; the installation (`host/mame/zeus_install.py`), the comparison, the boot.
+3. [x] MAME with the tape controller, `~/git/mame`; the installation (`host/mame/zeus_install.py`), the comparison, the boot.
 
 ## Known: the installation tape (measured 2026-12-25)
 
@@ -47,7 +47,7 @@ taken from a directory, `host/tapes/missing/` (24 files), 1:1 from the original,
   removes all that. So `.tap` keeps what the software can see: the length of each record, file marks, bad records, and the tracks with the private markers 0x70000000 + track (SADIE).
   Not in it: gaps, preamble, CRC, and where the installation tape goes from one track to the next (the capture does not name the track).
 - MAME: `mame s8000 -slot_tape tcc -tape1 X.tap`, only in the branch `s8000-development` of the fork (commit d9cf926ff0b of Mattis Lind; not in MAME upstream 2026-12-25). It reads and writes `.tap` only, at the level of
-  records. According to `docs/research/s8000-tcc.md` there, ZEUS was installed from the original `.tap` (`Z T`) onto an MWDC disk; not repeated by us, and not known for the SMD disk.
+  records. According to `docs/research/s8000-tcc.md` there, ZEUS was installed from the original `.tap` (`Z T`) onto an MWDC disk; by us from our tape onto an SMD disk (log).
 
 ## Decisions
 
@@ -55,3 +55,6 @@ taken from a directory, `host/tapes/missing/` (24 files), 1:1 from the original,
 
 - 2026-12-22: planned.
 - 2026-12-25: divided (owner): the release and the tag are 275, the old compilers 300. The lists `.contents` are not kept but made (owner): `mktape.py`, all 94 as in the original.
+- 2026-12-25: installed from our tape in MAME onto an empty SMD disk (`zeus_install.py`, 5 minutes). Against our disk: 1396 paths and block 0 the same (found by it: the type of the root drive in block 0 is 1);
+  what differs is what the running system writes: times of used devices, mnttab, utmp, wtmp, and the label of the root (labelit writes it to the mounted disk, the next sync writes the super block of the
+  kernel over it; ours has it). Our disk boots: fsck without errors, login, the 4 file systems mounted, `/etc/halt`.

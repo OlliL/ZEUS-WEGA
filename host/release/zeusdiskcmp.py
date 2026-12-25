@@ -84,14 +84,16 @@ def compare(a, b, name):
                 d.append('device')
         n += 1
         if d:
-            live = k in LIVE[name]
+            live = k in LIVE[name] or k in ta and ta[k].kind() in (W.IFCHR, W.IFBLK) and len(d) == 1 and d[0].startswith('mtime')	# a device was used
             bad += not live
             print('zeusdiskcmp: %s %s: %s%s' % (name, k, ', '.join(d), ' (written by the running system)' if live else ''))
     sa, sb = a.superblock(), b.superblock()
     for f in ('isize', 'fsize', 'm', 'n', 'fname', 'fpack'):
         if sa[f] != sb[f]:
-            bad += 1
-            print('zeusdiskcmp: %s: %s of the super block %r/%r' % (name, f, sa[f], sb[f]))
+            # labelit of makenewfs writes the label of the mounted root; the next sync writes the super block of the kernel over it
+            live = name == 'root' and f in ('fname', 'fpack') and not sb[f].strip('\0')
+            bad += not live
+            print('zeusdiskcmp: %s: %s of the super block %r/%r%s' % (name, f, sa[f], sb[f], ' (written by the running system)' if live else ''))
     return bad, n
 
 

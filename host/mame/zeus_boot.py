@@ -37,8 +37,9 @@ end)
 
 
 class Zeus:
-    def __init__(self, work, disk):
-        self.work = work
+    def __init__(self, work, disk, mame=paths.MAME_BIN, roms=os.path.join(paths.MAME_S8000, 'roms'), options=(), seconds=3000):
+        """options: more of the command line of MAME (zeus_install.py: the tape)"""
+        self.work, self.quiet = work, QUIET
         os.makedirs(os.path.join(work, 'cfg'), exist_ok=True)
         shutil.copyfile(disk, os.path.join(work, 'disk.chd'))
         shutil.copyfile(os.path.join(paths.MAME_S8000, 's8000.cfg'), os.path.join(work, 'cfg', 's8000.cfg'))
@@ -48,9 +49,9 @@ class Zeus:
         srv.bind(('127.0.0.1', 0))
         srv.listen(1)
         srv.settimeout(60)
-        args = [paths.MAME_BIN, 's8000', '-rompath', os.path.join(paths.MAME_S8000, 'roms'), '-hard1', 'disk.chd', '-cfg_directory', 'cfg',
-                '-nvram_directory', 'nvram', '-diff_directory', 'diff', '-video', 'none', '-sound', 'none', '-nothrottle', '-seconds_to_run', '3000',
-                '-slot_cpu:cpu_a:sio0:chb:console', 'null_modem', '-bitb', 'socket.127.0.0.1:%d' % srv.getsockname()[1], '-autoboot_script', 'ctl.lua']
+        args = [mame, 's8000', '-rompath', roms, '-hard1', 'disk.chd', '-cfg_directory', 'cfg',
+                '-nvram_directory', 'nvram', '-diff_directory', 'diff', '-video', 'none', '-sound', 'none', '-nothrottle', '-seconds_to_run', str(seconds),
+                '-slot_cpu:cpu_a:sio0:chb:console', 'null_modem', '-bitb', 'socket.127.0.0.1:%d' % srv.getsockname()[1], '-autoboot_script', 'ctl.lua', *options]
         with open(os.path.join(work, 'mame.out'), 'wb') as out:
             self.proc = subprocess.Popen(args, cwd=work, stdout=out, stderr=subprocess.STDOUT,
                                          env=dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy'))
@@ -80,7 +81,7 @@ class Zeus:
         """wait until text has come since the last send; returns what came with it"""
         self.last = time.time()
         while text not in self.buf:
-            if self.proc.poll() is not None or time.time() - self.last > QUIET:
+            if self.proc.poll() is not None or time.time() - self.last > self.quiet:
                 raise TimeoutError('not seen: %r; the last output: %r' % (text, self.buf[-300:]))
             self.pump()
         end = time.time() + 0.7
@@ -88,10 +89,11 @@ class Zeus:
             self.pump()
         return self.buf
 
-    def send(self, text):
+    def send(self, text, parity=True):
+        """parity: 7 bits, even (getty and after it); the monitor, the boot program and the single-user shell: 8 bits"""
         self.buf = ''
         for ch in text.encode('ascii'):
-            self.conn.send(bytes([ch | 0x80 if bin(ch).count('1') % 2 else ch]))
+            self.conn.send(bytes([ch | 0x80 if parity and bin(ch).count('1') % 2 else ch]))
             time.sleep(0.03)
             self.pump()
 

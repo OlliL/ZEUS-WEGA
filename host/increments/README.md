@@ -57,8 +57,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | steps 1 to 3 done; the owner reads the doubtful places |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 253; entries are added all the time) |
 | 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open (after 255); step 1 (the analysis) done |
-| 270 | [ZEUS 3.21: the installation tape and the disk](270-zeus-release.md) | active (beside 255 and 262, owner 2026-12-25) |
-| 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | open (after 270) |
+| 270 | [ZEUS 3.21: the installation tape and the disk](270-zeus-release.md) | tested, the full run is to come |
+| 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | active (beside 255 and 262) |
 | 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open (after 255, 262, 272) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 275) |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | open (after 280) |

@@ -32,6 +32,7 @@ def block0():
     root = PARTS[2]
     b = bytearray(W.BSIZE)
     struct.pack_into('>II', b, 0, 0xDEADBABE, 1)
+    struct.pack_into('>I', b, 0x0E, 1)		# the root is on an smd too
     struct.pack_into('>IHHHI', b, 0x14, root[1], MAJOR << 8 | 2, MAJOR << 8 | 1, MAJOR << 8 | 2, PARTS[1][2])	# root, swap, pipe
     for i, (name, off, size) in enumerate(PARTS):
         struct.pack_into('>II8s', b, 0x22 + 16 * i, off, size, name.encode())
