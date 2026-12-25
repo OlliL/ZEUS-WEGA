@@ -649,6 +649,7 @@ host: rm -f ar
 nodir/x
 ../v2
 -- case
+system: wega
 machine: console tty
 machine: pids
 machine: time 600000000
@@ -659,12 +660,30 @@ step: find d -cpio /dev/rfd048ds16
 stdin: in
 host: ls -s v2; rm v1 v2
 
+== cpio-volume-tape
+# src chgreel: the end of a device: the name of the next one is asked for on the terminal
+-- v2
+-- in
+nodir/x
+../v2
+-- case
+system: zeus
+machine: console tty
+machine: pids
+machine: time 600000000
+machine: tape ct0 v1 size=1500
+host: mkdir d; seq -f 'line %g' 0 3499 > d/big; : > v1
+step: find d -cpio /dev/rct0
+stdin: in
+host: ls -s v2; rm v1 v2
+
 == cpio-volume-end
 # src chgreel: an empty answer: the end
 -- in
 
 x
 -- case
+system: wega
 machine: console tty
 machine: pids
 machine: time 600000000
@@ -672,6 +691,23 @@ machine: device rfd048ds16 image:v1
 machine: bad v1 10 write
 host: mkdir d; i=0; while [ $i -lt 1500 ]; do echo "line $i"; i=`expr $i + 1`; done > d/big; dd if=/dev/zero of=v1 bs=512 count=20 2>/dev/null
 step: find d -ncpio /dev/rfd048ds16
+stdin: in
+expect: exit 1
+host: rm v1
+
+== cpio-volume-end-tape
+# src chgreel: an empty answer: the end
+-- in
+
+x
+-- case
+system: zeus
+machine: console tty
+machine: pids
+machine: time 600000000
+machine: tape ct0 v1 size=1500
+host: mkdir d; seq -f 'line %g' 0 3499 > d/big; : > v1
+step: find d -ncpio /dev/rct0
 stdin: in
 expect: exit 1
 host: rm v1

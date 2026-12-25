@@ -1,5 +1,5 @@
 """Corpus of package (host/recon/corpusrun.py): the csh script /etc/package of ZEUS 3.21 (src/zeus/cmd/package.sh: takes an optional package from the
-release tape) on the cases of compare/package/tests.txt: the questions and the free blocks. There is no tape in the emulator: tar ends with its message."""
+release tape) on the cases of compare/package/tests.txt: the questions and the free blocks. No tape is in the drive: tar ends with its message."""
 import os
 import sys
 

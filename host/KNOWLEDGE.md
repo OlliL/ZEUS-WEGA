@@ -2369,6 +2369,16 @@ compares output, exit code and every file afterwards: all identical.
 - `dumpblock()` (debug dump of the header block, `dflag >= 2`) prints each byte as `%02x`, then
   `"%c"` for printable characters or three blanks, and at the end `Checksummme: gelesen = %o berechnet = %o`.
 
+## The tape controller of the System 8000 (firmware 34-0607-01a, 34-0608-01a; disassembled 2026-12-25)
+
+The ROMs of the cartridge controller (TCC, a Z80); the addresses are those of the firmware. What the emulator takes from it stands in `host/z8k-emu/drv_tape.c`.
+
+- LOAD with a tape already loaded (093a..0944) is refused and does not move the tape; the driver (`ct.c`, ctint) ignores the refusal: so `/dev/nrct0` keeps its place from one
+  open to the next. The model of MAME (`s8k_tcc.cpp`) rewinds at every LOAD and loses the place.
+- A search over a blank tape ends with BLKTAP (072c), not with the logical end of the tape.
+- BFILE does not look at the first block it passes; the start of the tape, reached after at least one block, counts as a file mark (06d4..06e6). restor
+  lives by it: CTIOFR 1 in the first file goes to its start.
+
 ## popt (C optimizer, /lib/popt)
 
 Source: `src/common/cmd/cc/popt/` (K&R, modules z20.c, z21.c, z22.c, z23.c, as in the original; z20 tables, z21 input/output and jump

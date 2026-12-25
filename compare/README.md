@@ -184,6 +184,18 @@ changed comment leave the stored results of the originals valid (increment 178).
 The runner (`corpusrun.py`) and the Python tools of the `host:` lines go into every key the same way, as code: their syntax
 tree without docstrings (`code_key`), so that a comment or the documentation of a field does not make the store stale.
 
+### The marks of WEGA
+
+WEGA has the programs of ZEUS 3.21, its original is WEGA 3.1: a case whose result differs on purpose carries a mark in `compare/NAME/differs.wega.json`
+(`{case: {"why": the reason, "diff": ...}}`), written with `python3 host/recon/corpusrun.py -s wega --mark 'REASON' [-f CASE] NAME`. The runner finds out itself which of three kinds it is:
+
+1. **Proved by ZEUS** (`the result of the original of ZEUS 3.21`): our result on WEGA is that of the original of ZEUS on ZEUS. It is taken from the store: the case must have run with `-s zeus` first.
+2. **Proved by ZEUS in the tree of WEGA** (`... in the tree of WEGA`): the same case is run a third time, with the original program of ZEUS in the place of ours (root's, with the mode of
+   the program of WEGA): the files, the system name and the time zone are those of WEGA. Equal to ours: the new version does it so.
+3. **Judged**: the lines of the difference themselves. Somebody has looked at them, `why` says why they are right (programs only WEGA has, addresses of its kernel, texts).
+
+A mark fails when the difference is another one than the marked, and when it is gone.
+
 ## 5. Running a corpus
 
 ### The normal way
@@ -470,7 +482,8 @@ One field per line; a line starting with `#` is a comment.
 | (corpus.py) `ROOT_WRITES = ['usr/spool/at/']` | Paths of the tree (a directory with a trailing `/`) that the program may write without a copy of the case. Every other write into the tree (z8k-emu `Z8K_WRITELOG`) that the case did not put into the layer itself before the step (`ROOT_COPY`, `INSTALLED`, a `host:` line writing to `"$PWD.overlay"`) and that is changed at the end of the case fails it: "writes into the tree not declared". Changed means a new file or directory, other contents or another mode than the tree's, or a name of the tree removed; a temporary file the program makes and removes again (`/usr/tmp/clintNNN` of lint) is no change. A name of the tree the case must not find: an empty `"$PWD.overlay/DIR/.wh.NAME"` (a whiteout); `rm` in the layer does not hide the tree's file. A whiteout hides only the tree's file, not a file of the layer with the same name: a file of `ROOT_COPY` (its copy lies in the layer) must also be removed, `rm "$PWD.overlay/DIR/NAME"` (`compare/cron`, no-table). |
 | (corpus.py) `INSTALLED = True` | The candidate lies at its place in the tree (`ORIG` and the paths of `ALIASES`) in a layer over ROOT that every case has (z8k-emu `Z8K_OVERLAY`); the steps call it by that path (`step: /etc/mfs`). A shell script is run as `execvp()` of the libc does it (`whichshell`): by `/bin/csh` when its first byte is `#`, else by `/bin/sh`, with `$0` that path. What a case writes into a directory of the layer stays in the layer (the tree is not changed). |
 | `machine: drive N FILE [ro]` | Floppy drive N (0..3) is the image FILE of the case directory (`ro`: write protected for the 8-bit part): every `/dev/fd*`, `/dev/rfd*` of that drive reads and writes it. A UDOS disk is made by `host: python3 $WEGA_HOST/tools/udosfs.py format FILE` (and filled with `udosfs.py put`). |
-| `operator: [at 'TEXT'] [insert driveN FILE] [type 'TEXT']` | (after a `step:`, any number, in order) What the operator does when TEXT has appeared in the step's output (after the text of the action before; without `at`: when the step starts): puts the disk FILE of the case into drive N (it stays there for the next steps), types TEXT on the standard input (`\n` a newline). The step's stdin stays open until the last action. Example: `compare/tar/tests.txt`, the disks cases (an archive over two disks). |
+| `machine: tape ctN\|mtN FILE [size=BYTES]` | (zeus) The tape FILE of the case directory is in the drive: ct0 is `/dev/ct0`, `rct0`, `nrct0`, `tardev`, `dumpdev`; the names of mt a case makes with `step: /etc/mknod /dev/rmt0 c 3 192` (the numbers: `/etc/mkmt`). FILE is a SIMH `.tap`: `host: : > t.tap` a blank tape, `chmod 444` a write protected one, no file no tape. size: the bytes per track (the cartridge has four, a record is always written whole), for the end of the tape. `host: python3 $WEGA_HOST/tools/tapfiles.py t.tap` takes the tape apart into its files (`t.tap.0`, ...), `... t.tap make FILE[:RECORD] ...` makes one. Examples: `compare/dumpzeus`, `compare/volcopy`. |
+| `operator: [at 'TEXT'] [insert driveN\|ctN\|mtN FILE] [type 'TEXT']` | (after a `step:`, any number, in order) What the operator does when TEXT has appeared in the step's output (after the text of the action before; without `at`: when the step starts): puts the disk FILE of the case into drive N (it stays there for the next steps), types TEXT on the standard input (`\n` a newline). The step's stdin stays open until the last action. Example: `compare/tar/tests.txt`, the disks cases (an archive over two disks). |
 | `machine: ud` | `/dev/ud` is the 8-bit part of the P8000 (`host/z8k-emu/models/ud8.py`) with the drives of the case; what it prints on its own console appears at the end of the record as `8-bit console:`. Needs `machine: console` (as on WEGA). |
 | `machine: line NAME SCRIPT [modem]` | The serial line NAME (`tty0`, `tty2` ... `tty7`) with a peer at its other end: SCRIPT is a file of the case, a command per line (`expect TEXT`, `send TEXT`, `hangup`, `system DIR PROGRAM`: a second WEGA with the line as its terminal, ...: the text of `host/z8k-emu/models/line.py`); `none`: nobody is there. What the programs sent is afterwards in `SCRIPT.log`. `modem`: the peer is the carrier (examples: `compare/{cu,ct,remote,uucico}/tests.txt`). |
 | `machine: eprom FILE TYPE [board=N] [short] [busy=S]` | The EPROM programmer behind `/dev/ud` (needs `machine: ud`): the EPROM of TYPE (`e2708` ... `e27512`) in its socket is FILE (made erased, all FFH, when it is missing); `board=1` the old card, `board=2` the new one (default); `short`: the card reports a short circuit; `busy=S`: the card works S seconds on every request, so that a `signal:` reaches the program while it waits (example: `compare/pburn/tests.txt`, the signal cases). |
@@ -502,7 +515,7 @@ Expectations are checked on the **original**. They prove that a case really test
 | `generate(g)` | | yields generated cases (section 7c, or `casefile.generate` for `tests.txt`) |
 | `normalize(what, data)` | | makes undefined parts equal before comparing: `what` is `'output'` (a step's output, a string) or a file name (its bytes). dc uses it for addresses its debug command prints. |
 | `after_step(argv, rc, out, err, dir)` | | runs after every step, may cut output or remove files the original leaves undefined; returns `(out, err)`. cas uses it: after an error the original leaves garbage files. |
-| `TIMEOUT` | | seconds per step (default 600); a step that runs longer ends with exit status `-999`. When its processes only slept, the case runs once more (`RUN AGAIN` in the log), unless it expects `exit -999`. |
+| `TIMEOUT` | | seconds per step (default 600); a step that runs longer ends with exit status `-999`. When its processes only slept, the case runs once more (`RUN AGAIN` in the log), unless it expects `exit -999`. The limit is meant for an idle machine: a step that wants to compute and does not get the processor goes on, up to five times the limit. An original that ends by the limit is no result (`TIMEOUT of the original`), also when the candidate does the same. |
 | `IN_TMP` | | `True`: the case directory is the guest's `/tmp/CASE` (needed when a program asks `/bin/pwd` where it is, like tar). |
 | `ROOT_FILES` | | files of the WEGA tree read *outside* the emulator (e.g. copied by a `host:` line); they go into the key. Reads through the emulator are measured anyway. |
 | `ROOT_ENV` | | the original lives in another tree, named by this environment variable (casold: `OLDROOT`). |
@@ -652,6 +665,7 @@ changes between runs makes a case unstable or a false difference:
 
 | Danger | Remedy |
 |---|---|
+| **The other end of a line** (`machine: line`). How much it has read when the line closes depends on the load. | The model reads all that was sent before the line closed; behind `hangup` its log ends at the last `expect`. |
 | **Times.** A file made by a `host:` line has the current time; programs that store times (tar) then differ. | Set times: `host: touch -d '1988-03-04 05:06:07 UTC' FILE`. The tar corpus does it for every file of every case. |
 | **The order of directory entries** depends on the file system. | Both sides run on the same file system with the same names, so the order is equal; just do not write expectations that assume an order. |
 | **Process ids** (temporary file names). | Do not let them into the output; use `normalize()` if a program prints them. |

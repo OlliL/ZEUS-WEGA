@@ -884,6 +884,7 @@ expect: exit 2
 # opened: "That didn't work" and it asks again; the operator puts the second disk in and types the name of the device (the
 # disks hold the device and i-node numbers of the host's file: they are removed at the end)
 -- case
+system: wega
 machine: console tty
 machine: drive 1 d1
 host: python3 -c "open('big','wb').write(bytes(i % 251 for i in range(250000)))" && : > d1 && : > d2 && touch -d '1988-03-04 05:06:07 UTC' big
@@ -899,13 +900,48 @@ expect: output contains "That didn't work"
 expect: output contains "Can't read input"
 expect: output contains 'same'
 
+== reel-write-tape
+# src (chgreel): the output is the tape (/dev/rct0, shorter than the archive) and fills it: the write behind its end fails (EIO),
+# cpio prints errno and "Can't write output" and asks on /dev/tty for the device or file to go on with; a name that cannot be
+# opened: "That didn't work" and it asks again; the operator puts the second tape in and types the name of the device (the
+# tapes hold the device and i-node numbers of the host's file: they are removed at the end)
+-- case
+system: zeus
+machine: console tty
+machine: tape ct0 d1 size=36000
+host: python3 -c "open('big','wb').write(bytes(i % 251 for i in range(250000)))" && : > d1 && : > d2 && touch -d '1988-03-04 05:06:07 UTC' big
+step: sh -c 'echo big | cpio -o > /dev/rct0'
+operator: at 'when ready' type '/nodir/x\n'
+operator: at 'That didn' insert ct0 d2 type '/dev/rct0\n'
+host: wc -c < d1; wc -c < d2; mv big big.orig
+step: sh -c 'cpio -i < /dev/rct0'
+operator: insert ct0 d1
+operator: at 'when ready' insert ct0 d2 type '/dev/rct0\n'
+host: cmp big big.orig && echo same; rm d1 d2
+expect: output contains "That didn't work"
+expect: output contains "Can't read input"
+expect: output contains 'same'
+
 == reel-end
 # src (chgreel): an empty name typed on /dev/tty ends cpio (status 2)
 -- case
+system: wega
 machine: console tty
 machine: drive 1 d1
 host: python3 -c "open('big','wb').write(bytes(i % 251 for i in range(250000)))" && : > d1
 step: sh -c 'echo big | cpio -o > /dev/rfd148ss9'
+operator: at 'when ready' type '\n'
+host: rm d1
+expect: exit 2
+
+== reel-end-tape
+# src (chgreel): an empty name typed on /dev/tty ends cpio (status 2)
+-- case
+system: zeus
+machine: console tty
+machine: tape ct0 d1 size=36000
+host: python3 -c "open('big','wb').write(bytes(i % 251 for i in range(250000)))" && : > d1
+step: sh -c 'echo big | cpio -o > /dev/rct0'
 operator: at 'when ready' type '\n'
 host: rm d1
 expect: exit 2

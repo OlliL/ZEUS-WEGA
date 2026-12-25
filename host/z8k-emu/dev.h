@@ -32,7 +32,9 @@ typedef struct Driver {
 
 extern const Driver *const bdevsw[16];
 extern const Driver *const cdevsw[16];
-extern const Driver drv_md, drv_fd, drv_ud, drv_mm, drv_sy, drv_sio, drv_lp;
+#define NZDEV 33
+extern const Driver *const zbdevsw[NZDEV], *const zcdevsw[NZDEV];	/* ZEUS 3.21 */
+extern const Driver drv_md, drv_fd, drv_tape, drv_ud, drv_mm, drv_sy, drv_sio, drv_lp;
 
 int drv_noioctl(Z8K *c, int e, int fd, unsigned cmd, Ad p);	/* ENOTTY */
 int backend_open(int e, int mode);				/* the model of the device: image, host, proc, console */

@@ -1,7 +1,6 @@
 """Corpus of the restor of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/restor against the shipped build of src/zeus/cmd/restor.c,
 on the cases of compare/restorzeus/tests.txt (host/recon/casefile.py). WEGA has a restor of its own (compare/restor,
-src/wega/cmd/restor.c). The archive arch is made by the original /etc/dump, in the prefix of every case. The change of the tape has
-no case: the emulator has no tape."""
+src/wega/cmd/restor.c). The archive arch is made by the original /etc/dump, in the prefix of every case."""
 import os
 import sys
 

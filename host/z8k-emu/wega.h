@@ -318,7 +318,9 @@ int kc_chrooted(void);
 const char *kc_path(const char *g, char *out, size_t n, int *host);
 int ktab_view(off_t *p0, int *size, int *count, uint8_t *hide, int max);
 int run_device(int i, const char **name, const char **back);
-extern const char devtab_wega[];
+extern const char devtab_wega[], devtab_zeus[];
+const char *run_tape(const char *drive, long *size);	/* the image in the drive ct0, mt0 (the line tape), NULL */
+extern int u_deverr;			/* drv_tape.c: u.u_deverr, r5 of a failed call */
 
 #include "dev.h"
 

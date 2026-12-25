@@ -20,7 +20,8 @@ one()	# one NAME EXT: the test on the root ROOT, against NAME.EXT
 	[ -f "$HERE/$n.machine" ] && envs="$envs Z8K_MACHINE=$W/machine"
 	for cc in cc scc; do
 		( cd "$W" && rm -rf machine ov && mkdir ov && rm -f a.out && "$EMU" -r "$ROOT" /bin/$cc -o a.out "$n.c" > cc.log 2>&1 &&
-		  { [ ! -f "$HERE/$n.machine" ] || { mkdir -p machine/pids && cp "$HERE/$n.machine" machine/machine; }; } &&
+		  { [ ! -f "$HERE/$n.machine" ] || { mkdir -p machine/pids && cp "$HERE/$n.machine" machine/machine &&
+		    for f in $(sed -n "s/^tape [a-z0-9]* \([^ ]*\).*/\1/p" machine/machine); do : > machine/$f; done; }; } &&	# (the tapes: blank ones)
 		  timeout 60 env $envs "$EMU" -r "$ROOT" $args ./a.out < "$in" > "$n.$cc" 2>&1 )
 		if cmp -s "$W/$n.$cc" "$want"; then echo "ok   $n ($cc${ZTAG})"; else echo "FAIL $n ($cc${ZTAG})"; diff "$want" "$W/$n.$cc"; head -5 "$W/cc.log"; fail=1; fi
 	done
@@ -35,7 +36,7 @@ start()	# start NAME EXT
 }
 
 ROOT=$WROOT ZTAG=
-for t in "$HERE"/*.c; do start "$(basename "$t" .c)" out; done
+for t in "$HERE"/*.c; do [ -f "${t%.c}.out" ] && start "$(basename "$t" .c)" out; done	# (without a NAME.out: a test for ZEUS only)
 wait
 if [ -n "$ZROOT" ]; then
 	ROOT=$ZROOT ZTAG=", ZEUS"

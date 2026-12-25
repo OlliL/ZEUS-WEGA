@@ -90,6 +90,7 @@ runner writes it from the `machine:` lines of a case (`compare/README.md`).
 | `board SWITCH [FLAGS [DRIVE]]` | the CPU board of a System 8000: c_switch and the low byte of c_flags of syscon (0), and the type of the disk drives (ioctl 'd'<<8; without it ENOTTY); model and wbz of ZEUS |
 | `fail PROG CALL N [ERRNO]` | the Nth system call CALL (`fork`, `pipe`, `break` or a number) of the program PROG (the last component of its path) does nothing and gives ERRNO (default: EAGAIN, ENFILE, ENOMEM; for a number it must stand there); counted from the exec, a child counts on from its parent's number. Test: `tests/fail.c` |
 | `memory FILE` | the memory of the machine: FILE in the format of a WEGA crash dump (see Memory) |
+| `tape ctN\|mtN FILE [size=BYTES]` | ZEUS: the tape FILE (a SIMH `.tap`, relative to DIR) is in drive N of the cartridge (ct) or of the streaming tape (mt); an empty file: a blank tape, no write permission: write protected, no file: no tape. size: the bytes per track (ct has four), for a short tape (`drv_tape.c`) |
 | `device NAME BACKEND [excl] [console]` | the device of NAME gets the backend: `image:FILE` (relative to DIR), `host:PATH`, `proc:CMD` (a model program: a byte stream on its stdin and stdout), `console`, `line:CMD` [modem] (a serial line with a peer, see Lines; `line:none`: nobody there); `excl`: one open at a time, `console`: only with the console |
 
 The other files of DIR are the state of the run, made by the emulator: `devfs/` the guest's /dev, `mounts` (and
@@ -126,7 +127,7 @@ results in r4 (r5), on an error the carry set and the error number in r4. Carrie
 exece, chdir, time, ftime, mknod, chmod, chown, break, ssgbrk, stat, fstat, fcntl, lseek, getpid (r5 the parent's number),
 getuid, getgid, setuid, setgid, alarm, pause, utime, access, nice, sync, kill, dup, dup2, pipe, times, signal,
 ioctl (the terminal's and the floppy's), umask, utssys (uname: P8000 WEGA 3.2 " 3.1 4/5"; ustat: a mounted device has 10000 free blocks and 4000 free i-nodes), mount, umount, lkdata,
-unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`), ulimit (a value only, no write is checked: as both kernels, issue #637), getsw (syscon: the values of a P8000 with 1 MB). Another call prints `unimplemented system call N` and fails with EINVAL.
+unlk (`reclock.c`), ptrace, sptrace (Tracing), stime, setpgrp, profil, sprofil, sgstat, acct, chroot, mdmctl (`kcall.c`), ulimit (a value only, no write is checked: as both kernels, issue #637), getsw (syscon: the values of a P8000 with 1 MB). On ZEUS also 65 and 66 (sread, swrite: a read or write that tells another process by a pipe; volcopy). Another call prints `unimplemented system call N` and fails with EINVAL.
 
 ### Users
 
@@ -178,7 +179,8 @@ cache, no block I/O), names searched with an i-node and a directory block for ea
 
 ### Devices
 
-- /dev is WEGA's (`devtab.wega`: the names, modes, owners and numbers of the installation): the directory `devfs` of
+- /dev is that of the system of the root: `devtab.wega`, on ZEUS `devtab.zeus` with the numbers and the switch of its kernel (md is 10, raw 4; the names root, usr, tmp, z, swap
+  and their raw ones are links to md). WEGA's (`devtab.wega`: the names, modes, owners and numbers of the installation): the directory `devfs` of
   the run, listed in the order of the table. A special file is a host file of 32 bytes (`#z8k-emu special file c 006
   001`); mknod makes one anywhere, and every open of one goes through the kernel's switch by (type, major, minor).
 - md (0): the partitions of WEGA's table (md0 13000, md1 3000 (swap), md2 7000, md3 4000, md4 60732 blocks; md5 ..
@@ -187,6 +189,11 @@ cache, no block I/O), names searched with an i-node and a directory block for ea
 - fd (1): the image of the drive; ioctl SHOWFD gives the blocks of the format in the minor. An image without write permission
   is a write protected disk (it opens, a write ends with EIO: C3 of the 8-bit part); a disk put into the drive while the device
   is open (operator insert) is read and written from then on, at the same offset.
+- ct (block 1, raw 1) and mt (block 9, raw 3) of ZEUS: the tapes (`drv_tape.c`, test `tests/tape.c`): the drivers `ct.c` and `mt.c` of the kernel on an image, with the four
+  tracks, the devices that do not rewind, the file marks, the ioctls CTIO*, MTIO*; what the controller of the cartridge answers is taken from its firmware. The
+  position is the state of the run (`tape.ct0`): the next process goes on where the last one stopped. The code of the driver (u_deverr) is in r5 of a call that
+  failed (dump, restor and volcopy know the end of the tape by it). Not modelled: times, gaps, the buffer cache. What the streaming tape answers has no document: a guess.
+- smd, zd of ZEUS: only with a backend, else ENXIO.
 - ud (2): the 8-bit part of the P8000, a model program (`models/ud8.py`).
 - mm (6): mem (physical addresses) and kmem (kernel addresses, segment << 24 | offset, through the kernel's MMU table
   by the rules of the U8010) read and write the memory of the machine byte by byte, ENXIO at the first byte that

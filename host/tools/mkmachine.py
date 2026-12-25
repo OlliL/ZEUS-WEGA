@@ -75,10 +75,11 @@ def cnum(v):
     return int(v, 0)
 
 
-def devnums():
-    """the numbers of the names of WEGA's /dev (devtab.wega): name -> major << 8 | minor"""
+def devnums(root):
+    """the numbers of the names of the /dev of the root's system (devtab.wega, devtab.zeus): name -> major << 8 | minor"""
     out, last = {}, None
-    for l in open(DEVTAB).read().split('\n'):
+    zeus = os.path.exists(root + '/zeus') and not os.path.exists(root + '/wega')	# as kernel_zeus() of z8k-emu
+    for l in open(DEVTAB[:-4] + 'zeus' if zeus else DEVTAB).read().split('\n'):
         w = l.split()
         if len(w) == 6 and w[0][0] in 'bc':
             last = int(w[3]) << 8 | int(w[4])
@@ -110,7 +111,7 @@ class Machine:
         self.lines = lines
         self.root = root
         self.clock = clock
-        self.dev = devnums()
+        self.dev = devnums(root)
         kern = [l for l in lines if l[0] == 'kernel' and l[1] != 'default']
         # default: the kernel of the root (/wega, or /zeus on the root of ZEUS 3.21, increment 207)
         self.kernel = kern[-1][1] if kern else ('/zeus' if os.path.exists(root + '/zeus') and not os.path.exists(root + '/wega') else '/wega')

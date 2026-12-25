@@ -1,7 +1,7 @@
 """Corpus of volcopy of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/volcopy against the shipped build of src/zeus/cmd/volcopy.c, on
 the cases of compare/volcopy/tests.txt (host/recon/casefile.py). WEGA has no volcopy. The prefix is that of dump
-(host/recon/dumppre.py): the file system /dev/rmd4. The emulator has no tape (host/increments/255): the tape is a special file rct0
-of the directory (volcopy knows a tape by its name) with the numbers of the disk rmd2 (mknod), it does not rewind, so the cases go as far as the labels and the questions."""
+(host/recon/dumppre.py): the file system /dev/rmd4. The tape is /dev/rct0 of the
+emulator (host/z8k-emu/drv_tape.c), the streaming tape a special file made by mknod with the numbers of /etc/mkmt."""
 import os
 import sys
 
@@ -20,7 +20,7 @@ TIMEOUT = 15
 
 
 def generate(g):
-    pre = dumppre.pre() + ['machine: device rmd3 image:y.img', 'machine: device rmd2 image:t.img', 
-                           "host: cp z.img y.img && printf 'other' | dd of=y.img bs=512 seek=300 conv=notrunc status=none && python3 -c \"open('t.img', 'wb').write(bytes(400 * 512))\" && mkdir -p $Z8K_OVERLAY/etc/log && "
+    pre = dumppre.pre() + ['machine: device rmd3 image:y.img', 'machine: tape ct0 t.tap',
+                           "host: cp z.img y.img && printf 'other' | dd of=y.img bs=512 seek=300 conv=notrunc status=none && : > t.tap && mkdir -p $Z8K_OVERLAY/etc/log && "
                            ": > $Z8K_OVERLAY/etc/log/filesave.log"]
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'volcopy', prefix=pre)

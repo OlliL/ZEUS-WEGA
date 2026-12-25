@@ -17,7 +17,9 @@
  *   device NAME BACKEND [excl] [console]
  *                    the device of the name NAME of /dev gets the backend (backend.c: image:FILE, host:PATH, proc:CMD,
  *                    console; FILE relative to DIR); excl: one open at a time; console: only with the console
- * The /dev of the machine is WEGA's (devtab.wega, built in: devtab_gen.c); a device without a backend: ENXIO, except
+ *   tape DRIVE FILE [size=BYTES]
+ *                    a tape in a drive of ZEUS (ct0 .. ct3, mt0 .. mt7; drv_tape.c): a SIMH .tap; size: the bytes of a track
+ * The /dev of the machine is that of the system of the root (devtab.wega, devtab.zeus, built in: devtab_gen.c); a device without a backend: ENXIO, except
  * null (always there), the console and /dev/tty (with "console": the minimal terminal) and the disks (drv_md.c).
  * The other files of DIR are the state of the run:
  *   devfs/           the machine's /dev as the guest sees it (dev.c: made by the first process)
@@ -49,6 +51,8 @@ static int r_nspace, r_nbad;
 static struct { char prog[64]; int call, nth, err; } r_fail[8];
 static int r_nfail;
 static int r_board[3];
+static struct { char drive[8], file[1200]; long size; } r_tape[12];
+static int r_ntape;
 
 static void run_load(void)
 {
@@ -121,6 +125,14 @@ static void run_load(void)
 			snprintf(r_bad[r_nbad].a, sizeof r_bad[0].a, "%.255s", a);
 			r_bad[r_nbad].x = atol(b);
 			r_bad[r_nbad++].y = !strcmp(w, "write");
+		}
+		else if (!strcmp(k, "tape") && n == 3 && r_ntape < 12) {	/* tape ctN|mtN FILE [size=BYTES] */
+			char w[32] = "";
+			sscanf(line, "%*s %*s %*s %31s", w);
+			snprintf(r_tape[r_ntape].drive, sizeof r_tape[0].drive, "%.7s", a);
+			if (b[0] == '/') snprintf(r_tape[r_ntape].file, sizeof r_tape[0].file, "%.1099s", b);
+			else snprintf(r_tape[r_ntape].file, sizeof r_tape[0].file, "%.1000s/%.190s", rdir, b);
+			r_tape[r_ntape++].size = strncmp(w, "size=", 5) ? 0 : atol(w + 5);
 		}
 		else if (!strcmp(k, "board") && n >= 2)	/* board SWITCH [FLAGS [DRIVE]] */
 			sscanf(line, "%*s %i %i %i", &r_board[0], &r_board[1], &r_board[2]);
@@ -196,6 +208,16 @@ const char *run_file(const char *name, char *buf, size_t n)
 	if (!have) return NULL;
 	snprintf(buf, n, "%s/%s", rdir, name);
 	return buf;
+}
+
+const char *run_tape(const char *drive, long *size)
+{
+	int i;
+	run_load();
+	*size = 0;
+	for (i = 0; i < r_ntape; i++)
+		if (!strcmp(r_tape[i].drive, drive)) { *size = r_tape[i].size; return r_tape[i].file; }
+	return NULL;
 }
 
 int run_user(int *uid, int *gid)

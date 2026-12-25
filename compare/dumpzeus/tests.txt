@@ -96,3 +96,55 @@ expect: exit 1
 step: dump z
 expect: exit 1
 expect: output contains "bad key 'z"
+
+== tape
+# man: without f the tape /dev/dumpdev (devnames.4: the cartridge); two dumps on one tape with the device that does not rewind
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: dump 0 /dev/rz
+step: dump 0f /dev/nrct0 /dev/rz
+step: dump 0f /dev/rct0 /dev/rz
+step: /etc/restor tdf 2 /dev/rct0
+host: python3 $WEGA_HOST/tools/tapfiles.py t.tap
+expect: output contains 'dumping /dev/rz to /dev/dumpdev'
+expect: output contains 'file 1:'
+
+== tapes
+# src (flusht, chtape): the end of the tape: the next one, a new label; then the dump goes on
+-- case
+machine: tape ct0 t.tap size=6000
+machine: console tty
+host: : > t.tap; : > t2.tap
+step: dump 0 /dev/rz
+  operator: at 'continue dumping of' insert ct0 t2.tap type '\n'
+host: python3 $WEGA_HOST/tools/tapfiles.py t.tap; python3 $WEGA_HOST/tools/tapfiles.py t2.tap
+expect: output contains 'volume 2, continues on'
+expect: output contains 'on 2 tape(s)'
+
+== tape-abort
+# src (flusht): the end of the tape and no terminal: status 1; a terminal that gives no answer: status 1 too
+-- case
+machine: tape ct0 t.tap size=6000
+host: : > t.tap; : > empty
+step: sh -c '/etc/dump 0 /dev/rz < empty'
+expect: exit 1
+expect: output contains 'Dump aborts.'
+step: dump 0 /dev/rz
+expect: exit 1
+expect: output contains 'input error, dump aborted.'
+
+== tape-protected
+# src (otape): a write protected tape
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap; chmod 444 t.tap
+step: dump 0 /dev/rz
+expect: exit 1
+
+== no-tape
+# src: no tape in the drive
+-- case
+machine: tape ct0 none.tap
+step: dump 0 /dev/rz
+expect: exit 1

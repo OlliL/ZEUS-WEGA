@@ -1,7 +1,7 @@
 # The cases of the corpus of the tar of ZEUS 3.21 (compare/tarzeus/corpus.py); the format: host/recon/casefile.py. Every case starts with
 # all its files at the time 1988-03-04 05:06:07 UTC (the archive holds the time of change). The case directory is the
 # guest's /tmp/NAME (corpus.py, IN_TMP): tar finds it by /bin/pwd. Where an expectation comes from: man =
-# /usr/man/man1/tar.1, src = src/zeus/cmd/tar.c. The tape and the block devices have no case (the emulator has neither).
+# /usr/man/man1/tar.1, src = src/zeus/cmd/tar.c.
 
 # ---- the public interface (man page) ----------------------------------------------------------------------------
 
@@ -523,3 +523,86 @@ host: chmod 644 f1 && echo changed > f1 && chmod 444 f1
 step: tar xf a.tar
 host: cat f1
 expect: output contains 'one'
+
+# ---- the tape ---------------------------------------------------------------------------------------------------
+
+== tape
+# man: without f the tape /dev/tardev; c, t, x, records of 20 blocks
+-- f1
+one
+-- f2
+two
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: tar c f1 f2
+step: tar tv
+host: rm f1 f2
+step: tar x
+host: cat f1 f2; python3 $WEGA_HOST/tools/tapfiles.py t.tap
+expect: output contains 'one'
+
+== tape-append
+# man: r, u at the end of the archive: src (backtape): the tape goes back a record (ioctl CTIOBR)
+-- f1
+one
+-- f2
+two
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: tar c f1
+step: tar r f2
+step: tar u f1 f2
+step: tar t
+host: python3 $WEGA_HOST/tools/tapfiles.py t.tap
+
+== tape-files
+# man: two archives on a tape, with the device that does not rewind
+-- f1
+one
+-- f2
+two
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: tar cf /dev/nrct0 f1
+step: tar cf /dev/nrct0 f2
+step: tar tf /dev/rct0
+step: tar tf /dev/nrct0
+step: tar tf /dev/nrct0
+step: tar tf /dev/rct0
+
+== tape-full
+# src (writetape): the end of the tape: "Tar: tape write error"
+-- case
+machine: tape ct0 t.tap size=9000
+host: : > t.tap; head -c 60000 /dev/zero | tr '\0' 'b' > big && touch -d '1988-03-04 05:06:07 UTC' big
+step: tar c big
+expect: output contains 'tape write error'
+
+== tape-protected
+# man: a write protected tape cannot be written; it can be read
+-- f1
+one
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: tar c f1
+host: chmod 444 t.tap
+step: tar c f1
+step: tar t
+host: python3 $WEGA_HOST/tools/tapfiles.py t.tap
+
+== block-device
+# src: a block device (blkdev): lseek in place of ioctl
+-- f1
+one
+-- f2
+two
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: tar cf /dev/ct0 f1
+step: tar tf /dev/ct0
+host: python3 $WEGA_HOST/tools/tapfiles.py t.tap

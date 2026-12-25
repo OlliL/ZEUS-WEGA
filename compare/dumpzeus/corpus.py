@@ -1,6 +1,5 @@
 """Corpus of the dump of ZEUS 3.21 (host/recon/corpusrun.py): the original /etc/dump against the shipped build of src/zeus/cmd/dump.c, on
-the cases of compare/dumpzeus/tests.txt (host/recon/casefile.py). WEGA has a dump of its own (compare/dump, src/wega/cmd/dump.c). The
-change of the tape (EIO with the code 6 of the driver) has no case: the emulator has no tape."""
+the cases of compare/dumpzeus/tests.txt (host/recon/casefile.py). WEGA has a dump of its own (compare/dump, src/wega/cmd/dump.c)."""
 import os
 import sys
 

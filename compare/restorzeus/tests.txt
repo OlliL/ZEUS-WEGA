@@ -128,3 +128,64 @@ step: restor
 step: restor z
 expect: exit 1
 expect: output contains 'Usage: restor x file file..., restor r filesys, or restor t'
+
+== tape
+# man: the tape: the names of the dump, a file from it (pass1 goes back to the start of the file: ioctl CTIOFR)
+-- one
+1
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: /etc/dump 0 /dev/rz
+step: restor l
+step: restor x /big /a
+stdin: one
+host: wc -c < big; cat a
+expect: output contains 'dir/sub/c'
+expect: output contains '6000'
+
+== tape-d
+# man: d: the second dump of the tape; there is no fifth (src, skipdump: only no file mark at all is an error there)
+-- one
+1
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: /etc/dump 0f /dev/nrct0 /dev/rz
+step: /etc/dump 0f /dev/rct0 /dev/rz
+step: restor ld 2
+step: restor xd 2 a
+stdin: one
+host: cat a
+step: restor td 5
+expect: exit 1
+expect: output contains 'Tape is not a dump tape'
+
+== tape-r
+# man: r: from the tape into an empty file system
+-- go
+go
+-- case
+machine: tape ct0 t.tap
+host: : > t.tap
+step: /etc/dump 0 /dev/rz
+host: python3 $WEGA_HOST/tools/wegafs.py format z.img 400 500000000
+step: restor r /dev/rz
+stdin: go
+host: python3 $WEGA_HOST/tools/wegafs.py scrub z.img; python3 $WEGA_HOST/tools/wegafs.py ls z.img /
+expect: output contains 'End of tape'
+
+== volumes
+# src (readtape): a dump on two tapes: the second one is asked for
+-- case
+machine: tape ct0 t.tap size=6000
+machine: console tty
+host: : > t.tap; : > t2.tap
+step: /etc/dump 0 /dev/rz
+  operator: at 'continue dumping of' insert ct0 t2.tap type '\n'
+step: restor x a dir/b big
+  operator: insert ct0 t.tap
+  operator: at 'ready to continue: ' type '1\n'
+  operator: at 'continue restor' insert ct0 t2.tap type '\n'
+host: wc -c < big; wc -c < dir/b
+expect: output contains '6000'

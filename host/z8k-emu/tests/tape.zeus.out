@@ -1,0 +1,38 @@
+write: 512
+write: 1024
+odd: -1 errno 5 deverr 0
+open twice: -1 errno 6 deverr 3
+second file: 512
+read 512: -1 - errno 5 deverr 7
+read 512: 512 a
+read 512: 512 b
+read 512: 0 -
+read 512: 512 c
+back a file: 1
+read 512: 512 c
+block 1 of: 1
+read 1024: 0 -
+read 512: -1 - errno 5 deverr 7
+forward: 0
+read 512: -1 - errno 5 deverr 7
+read 100: 100 a
+read 512: 512 a
+records 8 errno 5 deverr 6
+again 8
+the parent: 512
+read 512: 512 f
+read 512: 512 g
+read 512: 0 -
+no tape: -1 errno 6 deverr 5
+mt write: 1024
+mt write: 1024
+read 512: 512 a
+records of 512: 0
+read 1024: 512 b
+read 1024: 0 -
+read 1024: 0 -
+rewind: 0
+rewind: 0
+mt records 7 errno 5 deverr 6
+mt again: -1 errno 5 deverr 6
+no drive: -1 errno 2 deverr 0

@@ -165,8 +165,19 @@ expect: output is 'clearing 3\n'
 == no-partition
 # src: md5 has no blocks (md_sizes of conf/wpar.c): the read of the i-node's block fails (mdstrat: EIO)
 -- case
+system: wega
 machine: user 0 0
 step: /etc/mknod m5 c 0 5
+step: clri m5 3
+expect: exit 1
+expect: output is '3: read error\n'
+
+== no-partition-zeus
+# src: md5 has no blocks (md_sizes of conf/wpar.c): the read of the i-node's block fails (mdstrat: EIO)
+-- case
+system: zeus
+machine: user 0 0
+step: /etc/mknod m5 c 4 5
 step: clri m5 3
 expect: exit 1
 expect: output is '3: read error\n'

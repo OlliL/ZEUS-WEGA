@@ -45,7 +45,7 @@ the caller: the modes of the files are not in the keys of the store.
                       has exit=-N with the WEGA number N
                       (every step starts with INT and QUIT at their default and no signal blocked, as from a
                       terminal)
-  operator: [at 'TEXT'] [insert driveN FILE] [type 'TEXT']
+  operator: [at 'TEXT'] [insert driveN|ctN|mtN FILE] [type 'TEXT']
                       (after a step, any number, in order) what the operator does when TEXT has appeared in the
                       output of the step (after the text of the action before; without at: when the step starts):
                       puts the disk FILE into drive N (the disk stays in it for the next steps),
@@ -237,6 +237,7 @@ MACHINE = {
     'bad': (r'\S+ \d+( write)?$', (0, 1)),		# bad FILE BLOCK [write]
     'device': (r'\S+ \S+:?.*$', (0,)),		# device NAME BACKEND [excl] [console]
     'line': (r'tty[02-7] \S+( modem)?$', (0,)),	# line NAME SCRIPT [modem]
+    'tape': (r'(ct[0-3]|mt[0-7]) \S+( size=\d+)?$', (0,)),	# tape DRIVE FILE [size=BYTES]
     'drive': (r'[0-3] \S+( ro)?$', (0,)),		# drive N FILE [ro]
     'ud': (r'$', ()),				# ud
     'eprom': (r'\S+ \S+( \S+)*$', ()),		# eprom FILE TYPE [board=N] [short] [busy=S]
@@ -356,8 +357,8 @@ def parse_case(text, where):
             ok = len(ws) >= 2
             i = 2 if ws and ws[0] == 'at' else 0
             while ok and i < len(ws):
-                if ws[i] == 'insert' and i + 2 < len(ws) + 0 and re.match(r'drive[0-3]$', ws[i + 1]):
-                    op['insert'] = (int(ws[i + 1][5:]), ws[i + 2])
+                if ws[i] == 'insert' and i + 2 < len(ws) + 0 and re.match(r'(drive|ct)[0-3]$|mt[0-7]$', ws[i + 1]):
+                    op['insert'] = (ws[i + 1], ws[i + 2])
                     i += 3
                 elif ws[i] == 'type' and i + 1 < len(ws):
                     op['type'] = ws[i + 1].encode('latin-1').decode('unicode_escape').encode('latin-1')
@@ -365,7 +366,7 @@ def parse_case(text, where):
                 else:
                     ok = False
             if not ok or not c['steps'] or c['steps'][-1]['kind'] != 'step':
-                raise CaseError("%s:%d: operator: [at 'TEXT'] [insert driveN FILE] [type 'TEXT'] (after a step)" % (where, n))
+                raise CaseError("%s:%d: operator: [at 'TEXT'] [insert driveN|ctN|mtN FILE] [type 'TEXT'] (after a step)" % (where, n))
             op['at'] = ws[1] if ws[0] == 'at' else None
             if c['steps'][-1]['signal']:	# a signal in front of an action: in the order of the lines
                 c['steps'][-1]['ops'].append({'signal': c['steps'][-1]['signal']})
@@ -600,9 +601,14 @@ def settle(md, secs=10):
             st = [x.strip()[0] for x in out.splitlines() if x.strip()]
         st = [x for x in st if x != 'Z']
         if not st:
-            return
+            with open(f, 'a') as fp:	# nobody is known: done only when nobody holds the lock either. A process just forked whose
+                try:	# parent has ended (uucico started by uuxqt) has the lock already but not yet its line in the file
+                    fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    return
+                except OSError:
+                    pass
         now.sort()
-        calm = calm + 1 if all(x in 'SIT' for x in st) and now == before else 0
+        calm = calm + 1 if st and all(x in 'SIT' for x in st) and now == before else 0
         before = now
         time.sleep(0.1)
 
@@ -654,7 +660,7 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
         op = ops.pop(0)		# the program opens it)
         if op['insert']:
             n, f = op['insert']
-            link = cwd + '.drive%d' % n
+            link = '%s.%s' % (cwd, n)
             os.symlink(os.path.join(cwd, f), link + '.new')
             os.replace(link + '.new', link)
         pre += op['type'] or b''
@@ -683,7 +689,8 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
         p.stdin.flush()
     except BrokenPipeError:
         pass
-    end = time.time() + timeout
+    start = time.time()
+    end = start + timeout
     pos = {f: 0 for f in bufs}
     for op in ops:
         osig = op.get('signal')
@@ -698,8 +705,11 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
                         pos[f] = i + len(t)
                         return True
                 return p.poll() is not None
-            if op['at']:
-                cond.wait_for(seen, max(end - time.time(), 0))
+            while op['at'] and not cond.wait_for(seen, max(end - time.time(), 0)):
+                add = more_time(p.pid, start, timeout)
+                if not add:
+                    break
+                end = time.time() + add
             if osig and osig[1] is not None:
                 cond.wait_for(lambda: p.poll() is not None, osig[1])
         if osig and p.poll() is None and time.time() < end:
@@ -719,7 +729,7 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
             break
         if op['insert']:	# the disk changed: the drive's link points to the new one
             n, f = op['insert']
-            link = cwd + '.drive%d' % n
+            link = '%s.%s' % (cwd, n)
             os.symlink(os.path.join(cwd, f), link + '.new')
             os.replace(link + '.new', link)
         if op['type']:
@@ -760,19 +770,67 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
         p.stdin.close()
     except BrokenPipeError:
         pass
-    try:
-        p.wait(max(end - time.time(), 1))
-    except subprocess.TimeoutExpired:
-        group_state(p.pid, args, timeout)
-        os.killpg(p.pid, signal.SIGKILL)
-        p.wait()
-        return -999, b'timeout\n', b''
+    while True:
+        try:
+            p.wait(max(end - time.time(), 1))
+            break
+        except subprocess.TimeoutExpired:
+            add = more_time(p.pid, start, timeout)
+            if add:
+                end = time.time() + add
+                continue
+            group_state(p.pid, args, timeout)
+            os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+            return -999, b'timeout\n', b''
     for t in ts:
         t.join(10)
     return p.returncode, bytes(bufs[p.stdout]), bytes(bufs[p.stderr])
 
 
-IDLE = threading.local()	# .hung: a step of this thread's case ended by its time limit while its processes slept
+def starved(pgid):
+    """the processes of the step want to compute and do not get the processor (the machine is loaded): one of them is runnable in most of 20 looks
+    within 2 s. One that sleeps, or wakes only to look (a poll), is not"""
+    if not os.path.isdir('/proc'):
+        return False
+    n = 0
+    for _ in range(20):
+        for d in os.listdir('/proc'):
+            if d.isdigit():
+                try:
+                    f = open('/proc/%s/stat' % d).read()
+                except OSError:
+                    continue
+                w = f[f.rindex(')') + 2:].split()
+                if int(w[2]) == pgid and w[0] in 'RD':
+                    n += 1
+                    break
+        time.sleep(0.1)
+    return n > 10
+
+
+def cpu_used(pgid):
+    """the processor time of the step in seconds: its processes and their children that have ended"""
+    t = 0
+    for d in glob.glob('/proc/[0-9]*/stat'):
+        try:
+            w = open(d).read().rsplit(')', 1)[1].split()
+        except (OSError, IndexError):
+            continue
+        if int(w[2]) == pgid:
+            t += sum(int(x) for x in w[11:15])
+    return t / os.sysconf('SC_CLK_TCK')
+
+
+def more_time(pgid, start, timeout):
+    """the time limit of a step is meant for an idle machine: a step that is starved and has not computed that long goes on, up to five times the
+    limit. Seconds to add, 0: its time is over"""
+    if IDLE.__dict__.get('expected') or time.time() - start >= 5 * timeout or cpu_used(pgid) >= timeout or not starved(pgid):
+        return 0
+    return max(timeout / 2, 5)
+
+
+IDLE = threading.local()	# .expected: the case expects the end by the time limit; .hung: a step of this thread's case ended by its time limit while its processes slept
 
 
 def group_state(pgid, args, timeout):
@@ -800,16 +858,22 @@ def spawn(args, cwd, env, stdin=None, timeout=600, sig=None, ops=()):
     with SPAWN:
         p = subprocess.Popen(args, cwd=cwd, env=env, stdin=stdin or subprocess.DEVNULL, stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, start_new_session=True)
-    try:
-        out, err = p.communicate(timeout=timeout)
-    except subprocess.TimeoutExpired:	# the step with its children: one of them may hold the pipes (a pass of cc that loops)
-        group_state(p.pid, args, timeout)
+    start, left = time.time(), timeout
+    while True:
         try:
-            os.killpg(p.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        p.communicate()
-        return -999, b'timeout\n', b''
+            out, err = p.communicate(timeout=left)
+            break
+        except subprocess.TimeoutExpired:	# the step with its children: one of them may hold the pipes (a pass of cc that loops)
+            left = more_time(p.pid, start, timeout)
+            if left:
+                continue
+            group_state(p.pid, args, timeout)
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            p.communicate()
+            return -999, b'timeout\n', b''
     return p.returncode, out, err
 
 
@@ -1014,6 +1078,8 @@ def machine_text(cfg, case, rd, md, root):
                         link beside the case directory: operator insert changes it); ro: the disk is write protected for
                         the 8-bit part (FORMAT, COPYDISK, W: error C3); for the kernel's fd driver an image without write
                         permission (host: chmod a-w) is write protected (z8k-emu drv_fd.c)
+    tape ctN|mtN FILE [size=BYTES]   ZEUS: the tape FILE (a SIMH .tap, an empty file is a blank tape; host/tapes/zeustape.py) in the drive N of the
+                        cartridge (ct) or the streaming tape (mt; its devices: /etc/mkmt), size: the bytes of a track; operator insert changes the tape
     ud                  /dev/ud is the 8-bit part (models/ud8.py) with the drives of the case; what the 8-bit part prints
                         on its console is recorded as part of the result
     eprom FILE TYPE [board=N] [short] [busy=S]   the EPROM programmer of the 8-bit part: the EPROM of TYPE (e2708 ..
@@ -1050,6 +1116,12 @@ def machine_text(cfg, case, rd, md, root):
             if ws[3:] == ['ro']:
                 ro.append(n)
             out += ['device %s image:%s' % (name, img) for name in _fd_names()[n]]
+        elif k == 'tape':
+            img = '%s.%s' % (rd, ws[1])
+            if os.path.lexists(img):
+                os.remove(img)
+            os.symlink(os.path.join(rd, ws[2]), img)
+            out.append(' '.join(['tape', ws[1], img] + ws[3:]))
         elif k == 'eprom':
             eprom = ['--eprom', os.path.join(rd, ws[1]), '--eprom-type', ws[2]]
             for w in ws[3:]:
@@ -1191,8 +1263,9 @@ def run_case(cfg, indir, case, variant, side, binary, rd):
     """run_once; once more when a step ended by its time limit although its processes slept without having computed (a start lost under
     load, increment 255), unless the case expects that end. The log says so; the second result counts, whatever it is"""
     IDLE.hung = False
+    IDLE.expected = any('-999' in str(x) for x in case.get('expect', ()))
     res = run_once(cfg, indir, case, variant, side, binary, rd)
-    if IDLE.hung and not any('-999' in str(x) for x in case.get('expect', ())):
+    if IDLE.hung and not IDLE.expected:
         print('RUN AGAIN: %s %s: its processes slept until the time limit' % (cfg.NAME, os.path.basename(rd)), file=sys.stderr, flush=True)
         IDLE.hung = False
         res = run_once(cfg, indir, case, variant, side, binary, rd)
@@ -1236,6 +1309,16 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
     overlay = rd + '.overlay'
     shutil.rmtree(overlay, ignore_errors=True)
     os.makedirs(overlay)
+    placed = []
+    if side == 'zeus':	# the original of ZEUS in the tree of WEGA (AS_ZEUS_HERE), under every name
+        for path in aliases.values():
+            dest = os.path.join(overlay, path)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copy2(binary, dest)
+            ours = os.path.join(CANDROOT, path)	# the mode of our program: INSTALLED it has that of the original, else it runs from our tree
+            mode = origmode(cfg) if getattr(cfg, 'INSTALLED', False) or not os.path.exists(ours) else os.stat(ours).st_mode & 0o7777
+            os.chmod(dest, mode | 0o400)	# the emulator reads it
+            placed.append(dest)
     if getattr(cfg, 'INSTALLED', False) and native:
         for a, path in aliases.items():
             dest = os.path.join(overlay, path)
@@ -1290,6 +1373,16 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
         st = os.stat(cand)
         with open(os.path.join(md, 'owners'), 'a') as f:
             f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
+    if placed and mline(case, 'user') is not None:	# root's, as the candidate and the directories of the tree
+        dirs = set()
+        for p in placed:
+            while os.path.dirname(p) != overlay:
+                p = os.path.dirname(p)
+                dirs.add(p)
+        with open(os.path.join(md, 'owners'), 'a') as f:
+            for p in placed + sorted(dirs):
+                st = os.stat(p)
+                f.write('%d %d 0 0\n' % (st.st_dev, st.st_ino))
     with open(os.path.join(md, 'machine'), 'w') as f:	# every case on a machine: WEGA's /dev, never the host's
         f.write(machine_text(cfg, case, rd, md, root))
     if getattr(cfg, 'IN_TMP', False):	# the case directory is /tmp/NAME of the guest (pwd works: z8k-emu, Z8K_TMPDIR)
@@ -1397,6 +1490,9 @@ def run_once(cfg, indir, case, variant, side, binary, rd):
         os.remove(rd + '.udcon')
     used = collect_rootlog(rd, rd + '.rootlog')
     res['tree'] = listing(rd, getattr(cfg, 'normalize', None), dir_links(md))
+    for p in placed:	# not a file of the case, unless a step has changed it
+        if os.path.isfile(p) and filecmp.cmp(p, binary, shallow=False):
+            os.remove(p)
     lay = layer_listing(overlay, ({'/' + a for a in aliases.values()} if getattr(cfg, 'INSTALLED', False) and native else set())
                         | {'/' + p for p, src in ({} if guest else getattr(cfg, 'COMPANIONS', {}).get(side, {})).items()	# a companion only
                            if os.path.isfile(os.path.join(overlay, p))	# as copied: removed or replaced, it shows as
@@ -1536,6 +1632,7 @@ def full_diff(r1, r2):
 
 
 AS_ZEUS = 'the result of the original of ZEUS 3.21'	# of a mark, in place of the difference
+AS_ZEUS_HERE = 'the result of the original of ZEUS 3.21 in the tree of WEGA'	# the same, the case run with that program (side zeus): the files, the name, the zone are WEGA's
 
 
 def marks_file(cfg, system):
@@ -1546,7 +1643,8 @@ def marks(cfg, system):
     """the allowed and expected differences of the system from its original (increment 235; compare/NAME/differs.wega.json: {case: {"why": the
     reason, "diff": the lines}}): WEGA has the programs of ZEUS 3.21, WEGA 3.1 had older ones. The difference must be exactly the marked one:
     another one fails, and so does a mark whose difference is gone. AS_ZEUS in place of the lines: the result must be that of the original of ZEUS
-    for the same case (the run on ZEUS stores it), so that such a mark holds nothing that changes. --mark 'REASON' writes those of the cases that ran (-f)"""
+    for the same case (the run on ZEUS stores it), so that such a mark holds nothing that changes. AS_ZEUS_HERE: the result must be that of the original
+    program of ZEUS run in our tree of WEGA in place of ours (increment 255, A4). --mark 'REASON' writes those of the cases that ran (-f)"""
     try:
         with open(marks_file(cfg, system), encoding='utf-8') as f:
             return json.load(f)
@@ -1812,7 +1910,7 @@ class Gen:
         return Generated(self.cfg, name or self.name(src), src, sources, prep, text, prep_files)
 
 
-HOST_TOOLS = ('dcpimg.py', 'udosfs.py', 'wegafs.py', 'mkmachine.py', 'kernel_layout.json', 'kernel_layout.zeus.json', 'sout.py')	# what the host: lines of the cases run (WEGA_HOST/tools)
+HOST_TOOLS = ('dcpimg.py', 'tapfiles.py', 'udosfs.py', 'wegafs.py', 'mkmachine.py', 'kernel_layout.json', 'kernel_layout.zeus.json', 'sout.py')	# what the host: lines of the cases run (WEGA_HOST/tools)
 
 
 @functools.lru_cache(maxsize=None)
@@ -1827,6 +1925,11 @@ def runner_key():
     not of a comment or a docstring)"""
     tools = [code_key(os.path.join(REPO, 'host', 'tools', t)) for t in HOST_TOOLS if os.path.exists(os.path.join(REPO, 'host', 'tools', t))]
     return mix(code_key(os.path.abspath(__file__)), *tools)
+
+
+def timed_out(case, r):
+    """a step ended by its time limit though the case does not expect it: no result, also when both sides end so"""
+    return any('exit=-999' in s.split('\n', 1)[0] for s in r['steps']) and not any('-999' in str(x) for x in case.get('expect', ()))
 
 
 def model_key(case):
@@ -2070,6 +2173,16 @@ def main():
         def cached():
             r = None if nocache else store_read('orig', okey)
             return r if r is not None and deps_ok(RUNROOT, r.get('deps')) else None
+        def zeus_here(indir):
+            """the result of the original program of ZEUS in the tree of WEGA (its quirks fixed as ours), None without it"""
+            zp = os.path.join(SYSTEMS['zeus'][0] or '', cfg.CANDPATH)
+            if system != 'wega' or 'zeus' not in systems(cfg) or not os.path.isfile(zp):
+                return None
+            rz = run_case(cfg, indir, case, var, 'zeus', zp, rd('zeus'))
+            rz = fixed_result(cfg, case, rz, rd('zeus'))[0] or rz
+            if not keep:
+                shutil.rmtree(rd('zeus'), ignore_errors=True)
+            return {'steps': rz['steps'], 'tree': rz['tree']}
         def original(indir):
             """runs the original twice and keeps its result; a text when it is unstable"""
             ra = run_case(cfg, indir, case, var, 'orig', None, rd('orig'))
@@ -2078,6 +2191,8 @@ def main():
                 return 'UNSTABLE original: ' + explain(ra, rb)[0]
             shutil.rmtree(rd('orig2'), ignore_errors=True)
             r1 = ra
+            if timed_out(case, ra) and label not in marked and mark is None:
+                return 'TIMEOUT of the original: no result to compare with (a longer TIMEOUT of corpus.py, a mark, or "expect: exit -999" when it is meant)'
             r1['expect'] = check_expect(case, ra, rd('orig'))
             fx, stale = fixed_result(cfg, case, ra, rd('orig'))
             if fx:
@@ -2122,6 +2237,8 @@ def main():
                        *[sha1tree(os.path.join(REPO, d)) for d in sorted(getattr(cfg, 'COMPANIONS', {}).get(c, {}).values())])
             if c == 'wega' and label in marked and marked[label]['diff'] == AS_ZEUS:
                 ckey = mix(ckey, json.dumps(store_read('zeus', zkey), sort_keys=True))
+            if c == 'wega' and label in marked and marked[label]['diff'] == AS_ZEUS_HERE:
+                ckey = mix(ckey, sha1file(os.path.join(SYSTEMS['zeus'][0], cfg.CANDPATH)))
             if c == 'wega' and getattr(cfg, 'INPUT_FILES', ()):
                 ckey = mix(ckey, *given_files(cfg))
             ok = None if nocache else store_read('ok', ckey)
@@ -2163,10 +2280,16 @@ def main():
             if system == 'wega' and diff and c == 'wega' and (marked[label]['diff'] == AS_ZEUS if mark is None else store_read('zeus', zkey) == r2c):
                 if store_read('zeus', zkey) == r2c:	# a mark without the difference: the result is that of the original of ZEUS
                     diff = AS_ZEUS
+            if system == 'wega' and diff and diff != AS_ZEUS and c == 'wega' and (mark is not None or marked[label]['diff'] == AS_ZEUS_HERE):
+                rz = zeus_here(indir)
+                if rz == r2c:
+                    diff = AS_ZEUS_HERE
+                elif mark is None:
+                    diff = explain(rz, r2c)[0] if rz else 'no original of ZEUS'
             if mark is not None and c == 'wega' and diff:
                 new_marks[label] = {'why': 'as ZEUS 3.21' if diff == AS_ZEUS else mark, 'diff': diff}
             if diff and (mark is not None or diff == marked[label]['diff']):	# an allowed difference; what the case expects must then hold on the candidate
-                late = check_expect(case, r2, rd(c)) if r1.get('expect') and diff != AS_ZEUS else []
+                late = check_expect(case, r2, rd(c)) if r1.get('expect') and diff not in (AS_ZEUS, AS_ZEUS_HERE) else []
                 if late:
                     res[c] = False
                     msgs.append('[%s] marked, but EXPECT fails on the candidate too: %s' % (c, '; '.join(late)))
