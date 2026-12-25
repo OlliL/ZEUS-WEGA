@@ -2,7 +2,8 @@
 
 ## Status
 
-open (after 253; planned 2026-12-24, owner). **Entries are added all the time**, by every increment that meets one; the work is done here in one go. It is for ZEUS 3.21 what
+the chosen work (phases A and B) is done, the full run of 2026-12-25 (22:24, `beb799b08`): make, install, directories, ZEUS 1847 identical, 95 open, 0 failed; 53 emulator tests; all corpora green. Open: what still stands in the two tables below, the owner decides what of it is built (then they go to
+"Decided against" or to a later increment). Planned 2026-12-24 (owner). **Entries are added all the time**, by every increment that meets one; the work is done here in one go. It is for ZEUS 3.21 what
 `175-corpora-completeness.md` (method, phases A and B) and `176-missing-devices.md` (devices) were for WEGA 3.1.
 
 ## Goal
@@ -102,11 +103,8 @@ Proposal (7 and 8 are done): 6 and 2 as the one change of the emulator and the m
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
 | the core file of a process that dies by a signal | adb (reads only core files a program writes itself) | 175 "Not built" |
-| the user block of ZEUS for ptrace (struct state, the offsets of `kernel_layout.zeus.json`): the emulator makes that of WEGA, so adb of ZEUS sees every register as %ffff and stops at no breakpoint in the right place | adb (cases breakpoints, breakpoints-segmented: their expectations hold on WEGA only) | 255, 2026-12-25 |
-| the floating point registers of a new program: 1.0 as the kernel of WEGA 3.1 (`epu.c`), ZEUS gives 0, and so will WEGA with 262 | no witness yet | 262, 2026-12-25 |
 | read and write errors of a floppy (files have them: `machine: space`, `machine: bad`; whether `bad` on the image is enough is not measured) | dosmkdir (1017 instructions not reached in all), dosrmdir (292), tar readarchiv | `findings.json` |
 | formatting a floppy (the format program of the 8-bit part) | tar writearchiv | 176, `findings.json` |
-| a record of coverage for a process ended by SIGKILL | update (all its code runs in one), timeouts | 175, `findings.json` |
 | the search permission of the directories along a path, for the user of the machine | no witness yet | README, "Users" |
 | the limit of all the memory of a process (umemory); the traps of the MMU for other reasons; EDEADLOCK; ".." above a mounted directory, writing to a mounted file system | no witness yet | README |
 
@@ -118,12 +116,10 @@ prints a DIFF that is no text, and waits longer for a daemon under load (`settle
 
 | What is missing | Who waits for it | Source of the entry |
 |---|---|---|
-| a tape (streamer, cartridge) in the emulator: rewind (ioctl MTIOSB), the block mode of the streamer (MTIOBLKF), the devices rct0 and frmt0 and the numbers of ZEUS's /dev (rmd is 4 there), the system calls 65 and 66 (sread, swrite: a read or write of which another process is told); end of the tape (EIO with the code 6 of the driver, `deverr`), file marks, ioctl CTIOFF/CTIOFR | volcopy (the streamer, the way back from a tape; compare/volcopy works with `ln /dev/rmd2 /dev/rct0`); dump, restor, tar of ZEUS: the change of the tape, `restor d`, `tar` with several archives have no case | 230 |
 | an answering peer (`machine: line tty2 SCRIPT` could play it; a case, perhaps nothing to build) | talk (timout, ex) | 176, `findings.json` |
 | tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |
 | more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
 | files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
-| a case that ends by its time limit although its processes used no time (0.0 s, state D or S): run it once more before it counts. Seen in the full run of 2026-12-25 (the original itself, both pass alone): the disk stood still for 20 to 40 s | crash shell, csh exec-types | 250 |
 | learn on WEGA has no corpus (still open; an `ORIG` of ZEUS in the tree of WEGA, side `zeus` of A4, would now give one): the original of ZEUS speaks English, ours German. The cases of compare/learn with the texts taken out, or the walk over all lessons and the sample programs of the course C as answers (done by hand 2026-12-24) | learn | 240 |
 
 ## Decided against
@@ -144,3 +140,9 @@ written by hand; nearly all of them say "as ZEUS 3.21 but for the files, the sys
 program of ZEUS in the environment of WEGA (its passwd, L.sys, mnttab, whois, system name, zone). Equal to ours: the new version does it so, no fault of WEGA. Not equal: a finding to be looked at.
 What is left then (programs only WEGA has, addresses of the kernel, texts) is judged one by one, with the difference explained in plain words for the owner.
 Each mark then has one of three kinds: proved by ZEUS, proved by ZEUS in the environment of WEGA, judged.
+
+## Log
+
+- 2026-12-25: the first full runs after A6 were red by cases that had never tested anything or depended on the load, all repaired: a case that stood still until the time limit on both sides had counted as
+  "identical" (dc, mkmenu, vnews; nroffv7 `.pm`: a bug of the original, issue #752); pburn: a word at an odd address (issue #238 corrected); writing to a terminal line whose other end is gone gave SIGPIPE (uucico);
+  a call hung up before a character has gone left a log or not (ct); csh ends, learn interrupt. adventure: the files of a `make -j` were saved with the game.

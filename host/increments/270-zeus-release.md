@@ -2,7 +2,7 @@
 
 ## Status
 
-tested (2026-12-25): the tape, the disk, the installation and the boot in MAME; the full run (END-3) is still to come. Planned 2026-12-22 (increment 200).
+done (2026-12-25): the tape (byte-identical, made from the tree of the full run too), the disk, the installation and the boot in MAME; the full run is green. Planned 2026-12-22 (increment 200).
 
 ## Goal
 
@@ -59,3 +59,4 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 - 2026-12-25: installed from our tape in MAME onto an empty SMD disk (`zeus_install.py`, 5 minutes). Against our disk: 1396 paths and block 0 the same (found by it: the type of the root drive in block 0 is 1);
   what differs is what the running system writes: times of used devices, mnttab, utmp, wtmp, and the label of the root (labelit writes it to the mounted disk, the next sync writes the super block of the
   kernel over it; ours has it). Our disk boots: fsck without errors, login, the 4 file systems mounted, `/etc/halt`.
+- 2026-12-25: the full run of 2026-12-25 (22:24, `beb799b08`): make, install, directories, ZEUS 1847 identical, 95 open, 0 failed; 53 emulator tests; all corpora green; `zeus-images` from its tree: the tape identical with the original.

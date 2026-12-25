@@ -9,7 +9,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 
 | Directory | files | exact | partial | source | sys3 | todo |
 |---|---|---|---|---|---|---|
-| [root](#root) | 12 | 11 | 1 | 0 | 0 | 0 |
+| [root](#root) | 12 | 10 | 2 | 0 | 0 | 0 |
 | [bin](#bin) | 111 | 2 | 109 | 0 | 0 | 0 |
 | [etc](#etc) | 67 | 13 | 54 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 8 | 22 | 0 | 0 | 0 |
@@ -18,15 +18,15 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | [usr/sys](#usr-sys) | 28 | 22 | 6 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 12 | 3 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 16 | 70 | 0 | 0 | 0 |
-| [usr/man](#usr-man) | 506 | 469 | 37 | 0 | 0 | 0 |
-| **all** | 1197 | 655 | 540 | 0 | 1 | 1 |
+| [usr/man](#usr-man) | 506 | 467 | 39 | 0 | 0 | 0 |
+| **all** | 1197 | 652 | 543 | 0 | 1 | 1 |
 
 <a id="root"></a>
 ## root
 
 | File | Kind | Source | Status | Compiler | libc |
 |---|---|---|---|---|---|
-| `.cshrc` | text | `src/wega/etc` | exact | - | - |
+| `.cshrc` | text | `src/common/etc` | partial | - | - |
 | `boot` | binary E707 | `src/wega/uts/conf` | exact | cc | BOOTLIB |
 | `pb.image` | data | `src/wega/cmd/BOOT0` | exact | - | - |
 | `sa.cat` | binary E707 | `src/wega/cmd/standalone` | exact | cc | libb.a |
@@ -910,7 +910,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/nm.1` | `src/wega/man/man1/nm.1` | exact |
 | `usr/man/man1/nohup.1C` | `src/wega/man/man1/nohup.1C` | exact |
 | `usr/man/man1/nq.1` | `src/wega/man/man1/nq.1` | exact |
-| `usr/man/man1/nroff.1` | `src/wega/man/man1/nroff.1` | exact |
+| `usr/man/man1/nroff.1` | `src/wega/man/man1/nroff.1` | partial |
 | `usr/man/man1/objdu.1` | `src/wega/man/man1/objdu.1` | exact |
 | `usr/man/man1/objhdr.1` | `src/wega/man/man1/objhdr.1` | exact |
 | `usr/man/man1/objsu.1` | `src/wega/man/man1/objsu.1` | exact |
@@ -1209,7 +1209,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man7/fcntl.7` | `src/wega/man/man7/fcntl.7` | exact |
 | `usr/man/man7/man.7` | `src/wega/man/man7/man.7` | exact |
 | `usr/man/man7/me.7` | `src/wega/man/man7/me.7` | exact |
-| `usr/man/man7/mm.7` | `src/wega/man/man7/mm.7` | exact |
+| `usr/man/man7/mm.7` | `src/wega/man/man7/mm.7` | partial |
 | `usr/man/man7/ms.7` | `src/wega/man/man7/ms.7` | exact |
 | `usr/man/man7/regexp.7` | `src/wega/man/man7/regexp.7` | exact |
 | `usr/man/man7/stat.7` | `src/wega/man/man7/stat.7` | exact |
