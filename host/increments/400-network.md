@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 6 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 7 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -56,7 +56,7 @@ Expected, to be proved in the concept:
 4. [x] **The system calls.** Done 2026-12-26: "The system calls" below.
 5. [x] **Files that are no inodes.** Done 2026-12-26: "Files that are no inodes" below.
 6. [x] **select.** Done 2026-12-26: "select" below.
-7. [ ] **Pseudo terminals.** For `telnetd` also the packet mode (`TIOCPKT`), the size of the window (`TIOCSWINSZ`), `TIOCNOTTY` and `login -h`, which our `login` does not have. `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
+7. [x] **Pseudo terminals.** Done 2026-12-26: "Pseudo terminals" below.
 8. [ ] **Interrupts and time.** What replaces `splnet`, `splimp` and the software interrupt of the PDP-11; the slow and fast timers of the protocols on `timeout`.
    With it the kernel stack: about 1570 bytes per process (see "Segments and memory").
 9. [ ] **The interfaces.** The driver interface (`struct ifnet`) is laid out for SLIP and Ethernet. Ethernet: what an NE2000 compatible card (DP8390) asks of the kernel: its interrupt, its ports, the copy between its
@@ -376,6 +376,64 @@ PDP-11 too: a small change of ours.
 
 About 250 lines, of them about 150 from BSD (estimated).
 
+## Pseudo terminals
+
+Step 7, 2026-12-26. Read in the sources of ZEUS and 2.11BSD, nothing tried.
+
+A pseudo terminal is a pair of devices: `telnetd` holds the master, the shell of the user the slave, which behaves as a terminal. Between them stands the terminal code we have (`tty.c`, `tt0.c`).
+
+**The driver** has the names and the logic of `sys/tty_pty.c`, but it is written on our terminal code: `struct uio`, `t_oproc`, the names of the states and the arguments of `linesw` differ in nearly every function. It is a file of its own,
+`tty_pty.c`, and a later patch of BSD must be carried over by hand here.
+
+| Point | How |
+|---|---|
+| Entries | two new lines in `cdevsw`, master (`ptc`) and slave (`pts`) as in BSD. The major numbers are fixed when WEGA's table comes in |
+| Names | `/dev/ptyp0` and `/dev/ttyp0` on, as in BSD: `telnetd` looks for them by itself. They fit into the 8 characters of utmp |
+| Number | constant `NPTY` in `sysparm.h`; proposal 8 (BSD 16) |
+| Memory | `struct tty` 64 bytes (measured with `scc`), 80 with the fields of `select` and the window; with the state of the pty about 100 for each, in segment 12 |
+| Output of the slave | `t_proc` is `ptsproc`: where a serial line sends a character, it wakes the reader of the master |
+| Input of the slave | what is written to the master goes through `ttin`, as characters of a line do: echo, erase, `^C` as usual |
+| Limit of users | `ttchkopen` is not called: `numterms` counts serial lines, the ptys have their own number |
+
+**What differs from BSD in our terminal code**, and so in the driver:
+
+- Delays in the output stand in the queue as a pair (0200 and the time). `ptcread` must take them out, and turn a doubled 0200 back into the character.
+- `ttywait` waits for an empty queue without a look at the carrier. When the master is gone, nobody empties it: `ptcclose` and `ptsproc` without a master throw the output away, otherwise a process hangs for ever.
+- `TIOCSETP`, `TCSETAW`, `TCSETAF` on the master would wait for its own reading: `ptyioctl` empties the queue first, as BSD does.
+- A finished line stays in `t_rawq` here, with a count in `t_delct` (BSD: in `t_canq`). The test whether the master may write goes by `t_delct`.
+- Packet mode (`TIOCPKT`): `ptsproc` turns `T_SUSPEND`, `T_RESUME`, `T_WFLUSH`, `T_RFLUSH` into the bytes `TIOCPKT_STOP`, `START`, `FLUSHWRITE`, `FLUSHREAD`. So `^C` clears what `telnetd` still holds.
+- `TIOCREMOTE` and `TIOCUCNTL` are left out: `telnetd` does not use them.
+- When the master is closed, the group of the slave gets `SIGHUP`, as when a line loses its carrier (`mdmchk`).
+
+**Not blocking** (from step 6). `FIONBIO` gets a flag of its own in `f_flag`, `FNBIO` 020, beside `FNDELAY`. With it `ttread`, `ttwrite` and the master answer `EWOULDBLOCK` or a part of the count; `FNDELAY` stays as it is today.
+
+**Buffers.** All terminals share 100 blocks of 24 characters (`NCLIST`). At the speed `telnetd` sets (`EXTB`) `tthiwat` allows a terminal 100 characters of output, about 5 blocks, and up to 256 of input, 11 blocks: 8 ptys beside the
+serial lines can use up all of them, and then `ttwrite` returns too early and output is lost. `NCLIST` becomes 200 with the network (3000 bytes more); the right number comes from a measurement. The 100 characters of output are also
+the most `telnetd` can fetch at once: whether a pty should get more (9600 baud has 240) is measured too.
+
+**The size of the window.** `TIOCSWINSZ` and `TIOCGWINSZ` with `struct winsize` (8 bytes) in `struct tty`, as in BSD, for all terminals; a change sends `SIGWINCH`, which does nothing by default. `vi` and others do not ask for it yet: later.
+
+**The controlling terminal** works here as in System III: a process gets it when it leads its group, has none yet, and opens a terminal that belongs to nobody (`ttopen`). `TIOCNOTTY` and `vhangup` do not exist. So in `telnetd`,
+under `#ifdef Z8000`:
+
+- The parent opens the slave to set the modes. It leads no group (`inetd` made it with `fork`), so it does not get the terminal.
+- The child calls `setpgrp()` and opens the slave once more: now it leads a group and the terminal is its own, as after `getty`.
+- `vhangup` is left out. What remains running of the user before has got `SIGHUP`; the modes of the device are set back by `telnetd`. A process that ignores `SIGHUP` and kept the file open could still read: the same is true for the serial
+  lines today.
+
+**The modes.** The old calls `TIOCSETP`, `TIOCGETP`, `TIOCSETC`, `TIOCGETC` exist in our kernel, with the same bits as in BSD (`ttold.h`). The calls for local modes and further characters (`TIOCLSET`, `TIOCSLTC`, `TIOCSETD`) do not:
+they fail, and `telnetd` does not look at it. One place reads what it did not get (`TIOCGLTC` at "abort output"): a change of ours. The binary mode switches to `RAW`, which passes 8 bits here.
+
+**`login`** (`src/common/cmd/login.c`) needs, whatever the system:
+
+- `-h HOST`, for root only, and `-p`: `TERM` from `telnetd` stays; today `login` overwrites it from `/etc/ttytype`, where a pty has no line (`un`).
+- An entry in `/etc/utmp`: `login` ends with "No entry in utmp" when its terminal has none, and only the terminals of the inittab have one. With `-h` it adds one at the end.
+- `struct utmp` stays (20 bytes): it has no place for the host, and a longer one would change `who`, `init`, `acct` and all old files. The host is not kept; the two lines with `ut_host` in `telnetd` go under `#ifdef`.
+
+At the end `telnetd` gets `SIGCLD`, clears the entry in utmp and gives the device back, as in BSD.
+
+About 400 lines for the driver, 40 in the terminal code, 40 in `login`, 20 changed in `telnetd` (estimated).
+
 ## Decisions
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
@@ -399,6 +457,7 @@ About 250 lines, of them about 150 from BSD (estimated).
 
 ## Log
 
+- 2026-12-26: step 7 done: the pty driver of BSD on our terminal code; what `login` and `telnetd` need.
 - 2026-12-26: step 6 done: `select` of BSD; new for it `untimeout`, `selwakeup`, a column in `cdevsw`.
 - 2026-12-26: the base changed from patch level 431 to 500 (owner): all units compile, 612 bytes of text less; steps 2 and 3 brought up to date.
 - 2026-12-26: step 5 done: sockets in `struct file`, eight places in `sys2.c`, `sys3.c`, `fio.c`, `lock.c`.
