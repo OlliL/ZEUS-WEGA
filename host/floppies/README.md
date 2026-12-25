@@ -16,6 +16,7 @@ make -C host/pack
 # 3. the floppies and the start disk
 python3 mkfloppies.py --tree PREFIX --floppies /path/to/floppies --pack ../pack/pack --out OUT
 python3 mkstart.py --tree PREFIX --floppies /path/to/floppies --out OUT
+python3 mkpkg.py --tree PREFIX --out OUT
 ```
 
 On macOS the file system is case-insensitive by default (`etc/INIT` and `etc/init` both exist in the tree): the tree and the
@@ -28,6 +29,7 @@ output must be on a case-sensitive volume (`sh host/tools/macvol.sh`). The write
 | `manifest.csv` | What lies on which floppy. **Maintained by hand.** Columns: `floppy,dir,mode,uid,gid,major,minor,name,diskname`. |
 | `mkfloppies.py` | The writer. |
 | `check_manifest.py PREFIX` | Lists the manifest files an install tree lacks (exit 1 if any). Also provides `source()` for the writer. |
+| `packages.csv`, `mkpkg.py` | The floppies of the packages for /z: learn1, learn2, games, see below. |
 | `start.csv`, `start/`, `mkstart.py` | The start disk, see below. |
 
 ### manifest.csv
@@ -75,6 +77,12 @@ Exit status 1 and a message at the end for: missing files, a file that does not 
 
 Not here any more (owner 2026-12-25): the originals had left-overs of deleted files in 643 free blocks, i-nodes and directory entries, and a layout of their own; the tables that brought
 them back (`legacy/`) are deleted. The 14 floppies and the start disk of 3.1, byte for byte the originals, are made by the tag `v3.1-wega`.
+
+## The packages for /z (owner 2026-12-25)
+
+What does not belong to the system comes as the software for WEGA always did (the pattern: WEGA-EMSCP): a tar written straight onto a floppy, with README and INSTALL (`src/wega/pkg/FLOPPY/`, German).
+`learn1`: the program and the German courses; `learn2`: the courses there are only in English; `games`. `make install` puts the files into `PREFIX/z` (ZEUS: /usr/games, /usr/lib/learn), the manual pages into
+/usr/man; `packages.csv` says what lies on which floppy, `mkpkg.py` writes them and the sizes into INSTALL. On WEGA, the floppy in drive 1, as the super-user: `cd /tmp ; tar -xv README INSTALL ; csh INSTALL`.
 
 ## The start disk (increment 180)
 

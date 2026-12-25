@@ -20,9 +20,9 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### New Features
 
 - **300**, **300s**, **450** (new): filters that prepare output of nroff for the printing terminals DASI 300, 300s and 450.
-- **adventure** (new): the treasure hunt in the Colossal Cave, in /usr/games, played with commands of one or two words (`help`, `info`); `suspend` keeps a game in a file.
-- **arithmetic**, **backgammon**, **craps**, **fortune**, **hangman**, **quiz**, **wump** (new): games in /usr/games. arithmetic asks sums, backgammon and craps are played against
-  the computer, hangman lets a word of /usr/dict/words be guessed, wump is the hunt in the caves, quiz asks from the lists of /usr/games/quiz.k (capitals, presidents,
+- **adventure** (new): the treasure hunt in the Colossal Cave, in /usr/games (WEGA: /z/games, on the floppy `games`), played with commands of one or two words (`help`, `info`); `suspend` keeps a game in a file.
+- **arithmetic**, **backgammon**, **craps**, **fortune**, **hangman**, **quiz**, **wump** (new): games in /usr/games (WEGA: /z/games, on the floppy `games`). arithmetic asks sums, backgammon and craps are played against
+  the computer, hangman lets a word of /usr/dict/words be guessed, wump is the hunt in the caves, quiz asks from the lists of its directory quiz.k (capitals, presidents,
   Latin ...; without an argument it shows them), fortune prints a saying.
 - **cas**: the operator `^C` gives the complement of a constant expression.
 - **cc**, **scc**: `-g` adds what a debugger needs and links `-lg`; `-W<pass>,<options>` hands options to one pass (p, 0, 1, 2, a, l); `-Tv<file>` takes another C library.
@@ -49,7 +49,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **last** (new): lists who logged in and out, the newest first; for all, or for the users and terminals named; `-f FILE` reads another file than `/usr/adm/wtmp`.
 - **learn** (new): lessons at the terminal: `learn` asks for the course (files, morefiles, editor, macros, eqn, C, and ftuser for first-time users), explains, lets the user try and checks the result; a course can be
   continued at a lesson number. Of UNIX V7, with a course and messages of Zilog. WEGA speaks German: the messages and the courses files, morefiles, editor (shorter than the
-  English one) and C; ftuser, macros and eqn are English.
+  English one) and C; ftuser, macros and eqn are English. In WEGA learn is not part of the system: it comes on two floppies of its own, `learn1` (the program and the German courses) and `learn2`
+  (the English ones), each with README and INSTALL, and goes to /z/bin and /z/learn.
 - **leave** (new): reminds you to go at a given time (`leave hhmm`): 5 minutes and 1 minute before, at the time, then every minute until you log out.
 - **m4**: the name `unix` is defined, so a file can test for it with `ifdef`.
 - **mount**, **umount**, **setmnt**: the table of mounted file systems holds 64 entries (WEGA 3.1: 40).
@@ -72,7 +73,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **uustat** (new): shows the state of the uucp jobs and of the other systems; `-k` cancels a job.
 - **uusub** (new, `/usr/lib/uucp`): watches the traffic with the systems of a subnetwork.
 - **uuto**, **uupick** (new): send files to a user of another system, and fetch files that came this way.
-- **vhm** (new): the game hangman on the whole screen, in /usr/games: the man is drawn part by part; the length of the word and the number of wrong guesses can be chosen.
+- **vhm** (new): the game hangman on the whole screen, in /usr/games (WEGA: /z/games): the man is drawn part by part; the length of the word and the number of wrong guesses can be chosen.
 - **vtzset** (new): loads the function keys of a VTZ terminal from a file; two such files, for a number pad and for vi, are in /usr/lib/vtz.
 - **which** (new): shows which program a command name of csh stands for (aliases and path).
 - **xq**: `-q QUEUE -cp R|N|D` sets the priority of a queue (rush, normal, deferred), `-cs F|S` the order of its jobs (first in first out, or by size).
@@ -174,7 +175,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **whois**: the message about a wrong field name shows the name ([#562]).
 
 ##### Known Limitations
-- **adventure**: a game kept with `suspend` can be resumed only by root and the owner of /usr/games/lib/adventure, every other user gets "No adventure just now!"; it does not
+- **adventure**: a game kept with `suspend` can be resumed only by root and the owner of lib/adventure, every other user gets "No adventure just now!"; it does not
   end with ^D, leave it with `quit` or DEL ([#704]).
 - **arithmetic**, **wump**, **backgammon**: do not end with ^D: they run on for ever or end with a memory fault; leave them with DEL ([#685], [#686], [#688]).
 - **backgammon**: the dice fall the same way in every game ([#687]).
@@ -189,7 +190,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **ff**: ends with a memory fault when more than 8000 files are selected ([#654]); the usage message does not name the options and the message about a full table does not name the table ([#655]);
   sizes above 32767 are shown negative ([#656]); with `l`, the size and owner of a further name are wrong ([#657]).
 - **greek**: the terminals hp, 2621, 2640, 2645, 4014 and tek do not work, the programs for them are missing ([#639]).
-- **learn**: only root can take a lesson, until the administrator lets everybody write in /usr/lib/learn/play (`chmod 777`) ([#691]).
+- **learn**: only root can take a lesson, until the administrator lets everybody write in /usr/lib/learn/play (`chmod 777`); in WEGA INSTALL of the floppy does it ([#691]).
 - **learn**: never ends when its input ends (^D) at a question ([#680]). Only ZEUS: ten lessons of the course C hand out object files that the linker cannot read ([#681]); four
   lessons of files and morefiles never take the right answer, because the program `lcount` is missing ([#692]).
 - **isrio**: prints n when the terminal gives no answer in 3 seconds; the manual says y ([#700]).

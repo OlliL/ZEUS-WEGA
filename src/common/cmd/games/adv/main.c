@@ -19,7 +19,11 @@ char **argv;
 	extern char **environ;
 	char **env;
 #endif
+#ifdef WEGA
+	if ((datfd = open(reenter? "/z/games/lib/adventure": "a.out", 0)) < 0) {
+#else
 	if ((datfd = open(reenter? "/usr/games/lib/adventure": "a.out", 0)) < 0) {
+#endif
 		write(2, "No adventure just now\n", 22);
 		exit(1);
 	}

@@ -1,0 +1,26 @@
+WEGA 3.21 - Zusatzpaket Learn-System, Teil 2 von 2
+
+Diese Diskette enthaelt die Kurse des Learn-Systems, die es nur in
+englischer Sprache gibt:
+
+	ftuser		erste Schritte
+	macros		die Makros -ms fuer nroff und troff
+	eqn		Formeln setzen mit eqn und neqn
+
+Der Teil 1 mit dem Programm muss schon installiert sein.
+
+Installation
+------------
+
+Die Diskette ist eine tar-Diskette (720 KByte, 9 Sektoren). Sie wird in das
+Laufwerk 1 eingelegt, das ist das zweite Laufwerk. Als Superuser:
+
+	cd /tmp
+	tar -xv README INSTALL
+	csh INSTALL
+	rm README INSTALL
+
+INSTALL zeigt den benoetigten und den freien Platz und fragt, bevor es
+etwas auf die Platte schreibt.
+
+Die Kurse stehen danach in /z/learn/ftuser, /z/learn/macros und /z/learn/eqn.

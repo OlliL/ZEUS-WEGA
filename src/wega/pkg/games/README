@@ -1,0 +1,45 @@
+WEGA 3.21 - Zusatzpaket Spiele
+
+Die Spiele (in englischer Sprache):
+
+	adventure	Schatzsuche in einer Hoehle
+	arithmetic	Rechenaufgaben
+	backgammon	Backgammon gegen den Rechner
+	craps		Wuerfelspiel
+	fortune		gibt einen Spruch aus
+	hangman		Woerter raten
+	quiz		Fragen aus verschiedenen Gebieten
+	vhm		Woerter raten, auf dem ganzen Bildschirm
+	wump		Jagd auf das Wumpus
+
+Installation
+------------
+
+Die Diskette ist eine tar-Diskette (720 KByte, 9 Sektoren). Sie wird in das
+Laufwerk 1 eingelegt, das ist das zweite Laufwerk. Als Superuser:
+
+	cd /tmp
+	tar -xv README INSTALL
+	csh INSTALL
+	rm README INSTALL
+
+INSTALL zeigt den benoetigten und den freien Platz und fragt, bevor es
+etwas auf die Platte schreibt.
+
+Verzeichnisse
+-------------
+
+	/z/games		die Spiele
+	/z/games/lib		Dateien von adventure und fortune
+	/z/games/quiz.k		die Fragen von quiz
+	/usr/man/man6		die Handbuchseiten
+
+Aufruf
+------
+
+	/z/games/adventure
+
+Soll der Name genuegen, ist /z/games in den Suchpfad aufzunehmen, fuer die
+csh in der Datei .cshrc:
+
+	set path=($path /z/games)

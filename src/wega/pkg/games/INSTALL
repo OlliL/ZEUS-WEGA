@@ -1,0 +1,41 @@
+#
+# INSTALL - Installation von Spiele fuer WEGA 3.21, von der tar-Diskette im Laufwerk 1
+echo Installation: Spiele
+echo Die Diskette muss im Laufwerk 1 eingelegt sein.
+echo
+if (`whoami` != "wega") then
+	echo Die Installation wird abgebrochen, Sie sind nicht als Superuser
+	echo im System angemeldet.
+	exit 1
+endif
+echo In /z werden @Z@ Bloecke benoetigt. Freie Bloecke:
+df -f /z
+echo
+set a = 'a'
+while ($a != 'j' && $a != 'n')
+	echo -n 'Moechten Sie die Dateien in /z installieren? (j/n): '
+	set a = `gets`
+end
+if ($a == 'j') then
+	cd /z
+	tar -Xv games
+	chmod 755 /z/games /z/games/lib /z/games/quiz.k
+	# adventure liest sein Spiel aus einer Datei, die nur der Superuser lesen darf
+	chmod 4755 /z/games/adventure
+endif
+echo
+echo Fuer die Handbuchseiten werden in /usr @USR@ Bloecke benoetigt. Freie Bloecke:
+df -f /usr
+echo
+set b = 'b'
+while ($b != 'j' && $b != 'n')
+	echo -n 'Moechten Sie die Handbuchseiten in /usr/man installieren? (j/n): '
+	set b = `gets`
+end
+if ($b == 'j') then
+	cd /usr
+	tar -Xv man
+endif
+echo
+echo Die Spiele stehen in /z/games. Fuer den Aufruf nur mit dem Namen muss dieses
+echo Directory im Suchpfad stehen, siehe README.

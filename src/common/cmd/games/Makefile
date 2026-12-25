@@ -5,7 +5,7 @@
 # ccv0, libcurses-v1, libtermlib-v1, libc-v1.
 #
 #   make                       build the games
-#   make install PREFIX=dir    install them in dir/usr/games
+#   make install PREFIX=dir    install them in dir/usr/games (WEGA: dir/z/games)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210)
@@ -29,6 +29,8 @@ CFLAGS = -O
 PLZ = -:a-H
 SHIP =
 PREFIX = /
+# where they go: ZEUS /usr/games, WEGA /z/games, a package of its own (owner 2026-12-25; src/wega/pkg)
+GDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr; fi`/games
 LIBC_V1 = ../../../../old/lib/libc-v1.a
 # the curses of vhm
 OLDCURSES = -I../../../../old/lib/oldcurses
@@ -75,11 +77,11 @@ arithmetic: arithmetic.o crt0-craps.o codesz $(LIBC_V25)
 craps.o: craps.c
 	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) craps.c
 
-quiz.o: quiz.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) quiz.c
+quiz.o: quiz.c vdef
+	$(CCV0P) $(PLZ) $(CFLAGS) $(VDEF) $(OLDV7) -c $(INC) quiz.c
 
-fortune.o: fortune.c
-	$(CCV0P) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) fortune.c
+fortune.o: fortune.c vdef
+	$(CCV0P) $(PLZ) $(CFLAGS) $(VDEF) $(OLDV7) -c $(INC) fortune.c
 
 arithmetic.o: arithmetic.c
 	$(CCV0Y) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) arithmetic.c
@@ -129,13 +131,19 @@ crt0-craps.o crt0-backgammon.o crt0-hangman.o crt0-fortune.o crt0-quiz.o crt0-vh
 /lib/libc.a /usr/lib/libcurses.a /usr/lib/libtermlib.a:
 
 install: all
-	sh ../../../mkdirs.sh $(PREFIX)/usr/games/quiz.k $(PREFIX)/usr/games/lib
-	chmod 755 $(PREFIX)/usr/games $(PREFIX)/usr/games/quiz.k $(PREFIX)/usr/games/lib
-	for g in $(GAMES) ; do rm -f $(PREFIX)/usr/games/$$g ; cp $$g $(PREFIX)/usr/games/$$g ; $(STRIP) $(PREFIX)/usr/games/$$g ; chmod 755 $(PREFIX)/usr/games/$$g ; done
-	cp quiz.k/* $(PREFIX)/usr/games/quiz.k ; chmod 644 $(PREFIX)/usr/games/quiz.k/*
-	cp lib/fortunes $(PREFIX)/usr/games/lib/fortunes ; chmod 664 $(PREFIX)/usr/games/lib/fortunes
+	sh ../../../mkdirs.sh $(GDIR)/quiz.k $(GDIR)/lib
+	chmod 755 $(GDIR) $(GDIR)/quiz.k $(GDIR)/lib
+	for g in $(GAMES) ; do rm -f $(GDIR)/$$g ; cp $$g $(GDIR)/$$g ; $(STRIP) $(GDIR)/$$g ; chmod 755 $(GDIR)/$$g ; done
+	cp quiz.k/* $(GDIR)/quiz.k ; if [ $(VARIANT) = wega ]; then sed 's;/usr/games;/z/games;' quiz.k/index > $(GDIR)/quiz.k/index ; fi ; chmod 644 $(GDIR)/quiz.k/*
+	cp lib/fortunes $(GDIR)/lib/fortunes ; chmod 664 $(GDIR)/lib/fortunes
 
 clean:
-	rm -f $(GAMES) codesz *.o crt0-*.s wump.s wump.t hangman.s hangman.t
+	rm -f $(GAMES) vdef codesz *.o crt0-*.s wump.s wump.t hangman.s hangman.t
 
-.PHONY: all install clean
+# vdef is made new when the system changes: the paths differ (/usr/games, WEGA: /z/games)
+vdef: FORCE
+	sh ../../../vdef.sh '$(VDEF)'
+
+FORCE:
+
+.PHONY: all install clean FORCE

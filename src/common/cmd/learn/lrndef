@@ -1,5 +1,9 @@
 #include	<stdio.h>
+#ifdef WEGA
+char	*direct	= "/z/learn";	/* CHANGE THIS ON YOUR SYSTEM */
+#else
 char	*direct	= "/usr/lib/learn";	/* CHANGE THIS ON YOUR SYSTEM */
+#endif
 int	more;
 char	*level;
 int	speed;

@@ -1,0 +1,46 @@
+WEGA 3.21 - Zusatzpaket Learn-System, Teil 1 von 2
+
+Learn ist ein Programm zum Lernen am Bildschirm: es erklaert, laesst den
+Nutzer probieren und prueft das Ergebnis. Diese Diskette enthaelt das
+Programm und die Kurse in deutscher Sprache:
+
+	files		Arbeit mit Files
+	morefiles	weitere Moeglichkeiten zur Filearbeit
+	editor		der zeilenorientierte Editor ed
+	C		die Programmiersprache C
+
+Der Teil 2 enthaelt die Kurse in englischer Sprache (ftuser, macros, eqn).
+
+Installation
+------------
+
+Die Diskette ist eine tar-Diskette (720 KByte, 9 Sektoren). Sie wird in das
+Laufwerk 1 eingelegt, das ist das zweite Laufwerk. Als Superuser:
+
+	cd /tmp
+	tar -xv README INSTALL
+	csh INSTALL
+	rm README INSTALL
+
+INSTALL zeigt den benoetigten und den freien Platz und fragt, bevor es
+etwas auf die Platte schreibt.
+
+Verzeichnisse
+-------------
+
+	/z/bin/learn		das Programm
+	/z/learn		die Kurse und die Hilfsprogramme
+	/z/learn/play		Arbeitsverzeichnisse der Nutzer. Hier duerfen alle
+				schreiben; nach Fehlern bleiben manchmal Reste
+				liegen, die der Superuser loeschen kann.
+	/usr/man/man1/learn.1	die Handbuchseite
+
+Aufruf
+------
+
+	/z/bin/learn
+
+Soll "learn" genuegen, ist /z/bin in den Suchpfad aufzunehmen, fuer die csh
+in der Datei .cshrc:
+
+	set path=($path /z/bin)

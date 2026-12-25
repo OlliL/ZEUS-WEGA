@@ -24,11 +24,10 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 1. [ ] The list of modes and owners for both systems (Known), `release.sh` for two systems.
 2. [ ] The decisions of the owner (below).
 3. [ ] The installation floppies of WEGA 3.21 (`host/floppies/manifest.csv`). Done 2026-12-25: `cparse` (167 blocks) from root4 to root1, `acctcom` from usr8 to root1 (it is in `/bin` now), `L-cmds` for `L-cmd`: every
-   file of 3.1 has its place. Open: 616 files new in 3.21 are on no floppy (about 2850 blocks): learn (463 files in `/usr/lib/learn`, 1026 blocks, with its program and manual) and the games (504) go to floppies of
-   their own (owner 2026-12-25), the rest (commands, libraries, manuals; about 860) into the free space or on another one; a floppy holds 456 i-nodes at most, its CONTENTS 15 blocks.
-   Learn and the games are packages below /z (owner 2026-12-25), as the software for WEGA was delivered (pattern `tmp/emscp`): a tar written straight onto a floppy, with README and INSTALL (csh: asks, shows `df`, unpacks);
-   not in new.install. Sizes as tar: the German courses C, editor, files, morefiles 1071 blocks, the English ones eqn, ftuser, macros 395 (together more than a floppy), the games 577. Fixed paths to move for WEGA: `/usr/lib/learn`
-   (`lrndef`), `/usr/games` (adventure, lib/adventure, advsaver, fortune, quiz).
+   file of 3.1 has its place. Open: the other files new in 3.21 (commands, libraries, manuals; about 860 blocks) are on no floppy yet: into the free space; a floppy holds 456 i-nodes at most, its CONTENTS 15 blocks.
+   Done 2026-12-25 (owner): learn and the games are packages below /z, each a tar written straight onto a floppy with README and INSTALL (`host/floppies/README.md`, "The packages for /z"): learn1 1157 blocks, learn2
+   (eqn, ftuser, macros: only in English) 403, games 587. WEGA has the paths /z/learn, /z/bin, /z/games, ZEUS its own (identical). INSTALL and the programs tried in the emulator, also as a normal user; not in MAME yet.
+   To do when no checkall runs (CHECK-9): the directories below `z` into `dirs.known` of `host/tools/checkall.sh`, else "install directories" fails (z/bin, z/games, z/learn are neither in WEGA 3.1 nor in ZEUS).
    /usr stays at 13000 blocks, all partitions as in 3.1 (owner 2026-12-25: the printed manuals name them). 12478 blocks are for files; free (measured, hard links once): 3.1 1200, 3.21 without learn and games 344,
    also without the four `/usr/lib/macros/cmp.*` (nroff/troff -cm) 782; a new kernel takes 191. Done 2026-12-25 (owner): WEGA does
    not install `cmp.*` and `ucmp.*`; without them `-cm` takes mmn and mmt by itself (same output, measured; mm and mmt call it so; 3.1 had none either). In reserve: packed manual pages (300, step 10).

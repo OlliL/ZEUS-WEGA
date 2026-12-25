@@ -5,7 +5,7 @@
 # text from the binaries): ccv0 without -O, libc-v1, the symbols cut to 8 letters (symcut). See compare/learn/findings.json.
 #
 #   make                       build learn, learntee, count and fetch
-#   make install PREFIX=dir    install dir/usr/bin/learn and below dir/usr/lib/learn
+#   make install PREFIX=dir    install dir/usr/bin/learn and below dir/usr/lib/learn (WEGA: dir/z/bin, dir/z/learn)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210)
@@ -27,6 +27,9 @@ CFLAGS = -O
 PLZ = -:a-H
 SHIP =
 PREFIX = /
+# where it goes: ZEUS /usr/lib/learn and /usr/bin, WEGA /z/learn and /z/bin, packages of their own (owner 2026-12-25; src/wega/pkg)
+LDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr/lib; fi`/learn
+BDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr; fi`/bin
 LIBC_V12 = ../../../../old/lib/libc-v12.a
 LIBC_V1 = ../../../../old/lib/libc-v1.a
 CRT = ../../lib/libc/nonseg/crt
@@ -49,7 +52,7 @@ $(OBJS): lrnref $(SRCTOP)/$(VARIANT)/cmd/learn/messages.h vdef
 learn.o: lrndef
 
 .c.o:
-	$(CC) $(CFLAGS) -c $(MSG) $(INC) $<
+	$(CC) $(CFLAGS) $(VDEF) -c $(MSG) $(INC) $<
 
 learntee: crt0-learntee.o tee.o symcut $(LIBC_V1)
 	[ -d tee.t ] || mkdir tee.t ; cp crt0-learntee.o tee.t/crt0.o
@@ -96,12 +99,13 @@ crt0-learn.o crt0-learntee.o crt0-learncount.o crt0-learnfetch.o:
 
 # play: learn makes its working directory there; the mode is that of ZEUS 3.21, so only root can take a lesson (issue #691)
 install: all
-	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/learn/play
-	cp learn $(PREFIX)/usr/bin/learn ; chmod 755 $(PREFIX)/usr/bin/learn
-	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(PREFIX)/usr/lib/learn/$$d ; cp lessons/$$d/* $(PREFIX)/usr/lib/learn/$$d ; chmod 644 $(PREFIX)/usr/lib/learn/$$d/* ; done
-	cp learntee $(PREFIX)/usr/lib/learn/tee ; chmod 755 $(PREFIX)/usr/lib/learn/tee
-	for f in count fetch ; do cp $$f $(PREFIX)/usr/lib/learn/ftuser/$$f ; chmod 755 $(PREFIX)/usr/lib/learn/ftuser/$$f ; done
-	cd $(PREFIX)/usr/lib/learn ; chmod 755 . play $(COURSES)
+	sh ../../../mkdirs.sh $(BDIR) $(LDIR)/play
+	cp learn $(BDIR)/learn ; chmod 755 $(BDIR)/learn
+	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(LDIR)/$$d ; cp lessons/$$d/* $(LDIR)/$$d ; chmod 644 $(LDIR)/$$d/* ; done
+	if [ $(VARIANT) = wega ]; then for f in L1b L2 ; do sed 's;/usr/lib/learn;/z/learn;' lessons/ftuser/$$f > $(LDIR)/ftuser/$$f ; done ; fi
+	cp learntee $(LDIR)/tee ; chmod 755 $(LDIR)/tee
+	for f in count fetch ; do cp $$f $(LDIR)/ftuser/$$f ; chmod 755 $(LDIR)/ftuser/$$f ; done
+	cd $(LDIR) ; chmod 755 . play $(COURSES)
 
 clean:
 	rm -f learn learntee count fetch symcut $(OBJS) tee.o count.o fetch.o vdef crt0-learn*.o crt0-learn*.s

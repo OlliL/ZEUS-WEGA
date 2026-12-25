@@ -8,7 +8,7 @@
 # byte-identical with ZEUS 3.21: compare/adventure/COMPILER.md.
 #
 #   make                       build the four files
-#   make install PREFIX=dir    install them in dir/usr/games
+#   make install PREFIX=dir    install them in dir/usr/games (WEGA: dir/z/games)
 #   make clean
 
 # the headers of src, never those of the system that builds (increment 210)
@@ -31,6 +31,8 @@ PLZ = -:a-H
 SHIP =
 OPT =
 PREFIX = /
+# where they go: ZEUS /usr/games, WEGA /z/games, a package of its own (owner 2026-12-25; src/wega/pkg)
+GDIR = $(PREFIX)/`if [ $(VARIANT) = wega ]; then echo z; else echo usr; fi`/games
 LIBC_V25 = ../../../../../old/lib/libc-v25.a
 # make shipped: CRT0MODE=1, CRTLIB=crt0.o, the start-up file of the system (/lib/crt0.o); empty: in the library
 CRT0MODE =
@@ -78,17 +80,17 @@ advheader: advent advhdr.o
 	rm -rf advent tmp.foo.baz machine
 	mv advent.sav advent ; mv a.sav a.out
 
-okplay.o: okplay.c
-	$(CCV0) $(PLZ) $(CFLAGS) $(OLDV7) -c $(INC) okplay.c
+okplay.o: okplay.c vdef
+	$(CCV0) $(PLZ) $(CFLAGS) $(VDEF) $(OLDV7) -c $(INC) okplay.c
 
-advsaver.o: advsaver.c
-	$(CCV0) $(PLZ) $(SHIP) $(OLDV7) -c $(INC) advsaver.c
+advsaver.o: advsaver.c vdef
+	$(CCV0) $(PLZ) $(VDEF) $(SHIP) $(OLDV7) -c $(INC) advsaver.c
 
 # without the optimizer save() works only below 32 KiB of code: make shipped has OPT=-O
-$(ADV): hdr.h
+$(ADV): hdr.h vdef
 
 .c.o:
-	$(CCV0Z) $(PLZ) $(OPT) $(SHIP) $(OLDV7) -c $(INC) $*.c
+	$(CCV0Z) $(PLZ) $(OPT) $(VDEF) $(SHIP) $(OLDV7) -c $(INC) $*.c
 
 advbss.o: advbss.c
 	$(CCV0Z) $(OPT) $(SHIP) $(OLDV7) -c $(INC) advbss.c
@@ -102,15 +104,21 @@ crt0.o:
 /lib/libc.a:
 
 install: all
-	sh ../../../../mkdirs.sh $(PREFIX)/usr/games/lib
-	chmod 755 $(PREFIX)/usr/games $(PREFIX)/usr/games/lib
-	rm -f $(PREFIX)/usr/games/adventure $(PREFIX)/usr/games/lib/adventure
-	cp adventure $(PREFIX)/usr/games/adventure ; chmod 4755 $(PREFIX)/usr/games/adventure
-	cp advent $(PREFIX)/usr/games/lib/adventure ; chmod 704 $(PREFIX)/usr/games/lib/adventure
-	cp advheader $(PREFIX)/usr/games/lib/advheader ; chmod 644 $(PREFIX)/usr/games/lib/advheader
-	cp advsaver $(PREFIX)/usr/games/lib/advsaver ; chmod 644 $(PREFIX)/usr/games/lib/advsaver
+	sh ../../../../mkdirs.sh $(GDIR)/lib
+	chmod 755 $(GDIR) $(GDIR)/lib
+	rm -f $(GDIR)/adventure $(GDIR)/lib/adventure
+	cp adventure $(GDIR)/adventure ; chmod 4755 $(GDIR)/adventure
+	cp advent $(GDIR)/lib/adventure ; chmod 704 $(GDIR)/lib/adventure
+	cp advheader $(GDIR)/lib/advheader ; chmod 644 $(GDIR)/lib/advheader
+	cp advsaver $(GDIR)/lib/advsaver ; chmod 644 $(GDIR)/lib/advsaver
 
 clean:
 	rm -rf adventure advsaver advent advheader advent.sav a.sav a.out tmp.foo.baz machine codesz *.o
 
-.PHONY: all install clean
+# vdef is made new when the system changes: the paths differ (/usr/games, WEGA: /z/games)
+vdef: FORCE
+	sh ../../../../vdef.sh '$(VDEF)'
+
+FORCE:
+
+.PHONY: all install clean FORCE

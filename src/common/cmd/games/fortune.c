@@ -13,7 +13,11 @@ main()
 	long t;
 	int seed;
 
+#ifdef WEGA
+	f = fopen("/z/games/lib/fortunes", "r");
+#else
 	f = fopen("/usr/games/lib/fortunes", "r");
+#endif
 	if (f == NULL) {
 		printf("Memory fault -- core dumped\n");
 		exit(1);

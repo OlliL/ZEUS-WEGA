@@ -16,7 +16,11 @@ char *cmdfile,*outfile;
 	struct s_exec header;
 	struct segt seg;
 	int fs;
+#ifdef WEGA
+	fdaout=open("/z/games/lib/advheader",0);
+#else
 	fdaout=open("/usr/games/lib/advheader",0);
+#endif
 	if (fdaout<0) return(-1);
 	if ((fd=open(outfile,0))>0)
 	{       printf("Can't use an existing file\n");
@@ -47,9 +51,17 @@ char *cmdfile,*outfile;
 		exit(3);
 	}
 	if (seg.sg_data==0) return(-1);
+#ifdef WEGA
+	fs=open("/z/games/lib/advsaver",0);
+#else
 	fs=open("/usr/games/lib/advsaver",0);
+#endif
 	if (fs<0)
+#ifdef WEGA
+	{       perror("/z/games/lib/advsaver");
+#else
 	{       perror("/usr/games/lib/advsaver");
+#endif
 		close(fd);
 		return(-1);
 	}

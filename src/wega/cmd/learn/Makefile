@@ -3,7 +3,7 @@
 # numbers of the English ones; "VMX" there is "WEGA" here. They need two more programs: lcount (counts lines) and newpage (called
 # before each text: does nothing, a place for a command that clears the screen).
 #
-#   make install PREFIX=dir    install below dir/usr/lib/learn
+#   make install PREFIX=dir    install below dir/z/learn
 
 # the headers of src, never those of the system that builds (increment 210)
 VARIANT = wega
@@ -32,13 +32,13 @@ getnum.o: lessons/C/getnum.c
 	$(CC) -c $(INC) lessons/C/getnum.c
 
 install: all
-	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/learn
-	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(PREFIX)/usr/lib/learn/$$d ; cp lessons/$$d/* $(PREFIX)/usr/lib/learn/$$d ; chmod 644 $(PREFIX)/usr/lib/learn/$$d/* ; done
-	for f in Linfo Xinfo ; do cp lessons/$$f $(PREFIX)/usr/lib/learn/$$f ; chmod 644 $(PREFIX)/usr/lib/learn/$$f ; done
-	for f in getline.o getnum.o ; do cp $$f $(PREFIX)/usr/lib/learn/C/$$f ; chmod 644 $(PREFIX)/usr/lib/learn/C/$$f ; done
-	cp lcount $(PREFIX)/usr/lib/learn/lcount ; $(STRIP) $(PREFIX)/usr/lib/learn/lcount ; chmod 755 $(PREFIX)/usr/lib/learn/lcount
-	cp newpage $(PREFIX)/usr/lib/learn/newpage ; chmod 755 $(PREFIX)/usr/lib/learn/newpage
-	cd $(PREFIX)/usr/lib/learn ; chmod 755 . $(COURSES)
+	sh ../../../mkdirs.sh $(PREFIX)/z/learn
+	for d in $(COURSES) ; do sh ../../../mkdirs.sh $(PREFIX)/z/learn/$$d ; cp lessons/$$d/* $(PREFIX)/z/learn/$$d ; chmod 644 $(PREFIX)/z/learn/$$d/* ; done
+	for f in Linfo Xinfo ; do cp lessons/$$f $(PREFIX)/z/learn/$$f ; chmod 644 $(PREFIX)/z/learn/$$f ; done
+	for f in getline.o getnum.o ; do cp $$f $(PREFIX)/z/learn/C/$$f ; chmod 644 $(PREFIX)/z/learn/C/$$f ; done
+	cp lcount $(PREFIX)/z/learn/lcount ; $(STRIP) $(PREFIX)/z/learn/lcount ; chmod 755 $(PREFIX)/z/learn/lcount
+	cp newpage $(PREFIX)/z/learn/newpage ; chmod 755 $(PREFIX)/z/learn/newpage
+	cd $(PREFIX)/z/learn ; chmod 755 . $(COURSES)
 
 clean:
 	rm -f lcount lcount.o getline.o getnum.o

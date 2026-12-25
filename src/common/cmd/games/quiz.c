@@ -306,7 +306,11 @@ char *argv[];
 	long tm;
 	extern done();
 	int count;
+#ifdef WEGA
+	info = "/z/games/quiz.k/index";
+#else
 	info = "/usr/games/quiz.k/index";
+#endif
 	time(&tm);
 	inc = (int)tm&077774|01;
 loop:

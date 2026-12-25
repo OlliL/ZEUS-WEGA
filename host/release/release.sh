@@ -13,7 +13,7 @@
 #      build/wega/boot, make stage2 cmds uts, make install PREFIX=build/wega/root. RELEASE_WBIN=1: instead the tools of WEGA_ROOT
 #      (the originals, tmp/wega31_root) under the emulator, make all as checkall does.
 #   4. the install tree against host/release/expected-wega31.csv (mkexpected.py check): stops on a difference
-#   5. the 14 installation floppies and the start disk (host/floppies: mkfloppies.py, mkstart.py), raw, .cqm, .td0; stops when a file is missing or does not fit
+#   5. the 14 installation floppies and the start disk (host/floppies: mkfloppies.py, mkstart.py) and those of the packages for /z (mkpkg.py), raw, .cqm, .td0; stops when a file is missing or does not fit
 #   6. the two hard disks (mkdisk.py): disk1 (ROB K5504.50, the kernel and the tree as released, /z empty), disk2 (1024/16/18,
 #      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src and old on /z), raw and .chd (chdman createhd)
 #   7. build/out/wega: a ZIP per kind (wega31-floppies-raw.zip, -cqm, -td0; wega31-start-raw.zip, -cqm, -td0;
@@ -173,6 +173,8 @@ python3 $F/mkfloppies.py --tree $B/root --floppies $B/floppies --pack $B/tree/ho
 	--convert cqm,td0 --dskconv "$DSKCONV" >> $B/floppies.log 2>&1 || { echo "release: the floppies, see $B/floppies.log" >&2; exit 1; }
 python3 $F/mkstart.py --tree $B/root --floppies $B/floppies --out $B/images/start \
 	--convert cqm,td0 --dskconv "$DSKCONV" >> $B/floppies.log 2>&1 || { echo "release: the start disk, see $B/floppies.log" >&2; exit 1; }
+python3 $F/mkpkg.py --tree $B/root --out $B/images/packages \
+	--convert cqm,td0 --dskconv "$DSKCONV" >> $B/floppies.log 2>&1 || { echo "release: the floppies of the packages, see $B/floppies.log" >&2; exit 1; }
 
 # 6. the hard disks
 if (cd $B/tree/src/wega/uts/conf && PATH=$P:$PATH make disk2/wega) > $B/disks.log 2>&1; then :; else
@@ -194,7 +196,7 @@ O=$REPO/build/out/wega
 rm -rf $O
 mkdir -p $O
 T=`python3 -c "import time; print(time.strftime('%Y%m%d%H%M.%S', time.gmtime(${SOURCE_DATE_EPOCH:-600000000})))"`
-for k in floppies:raw floppies:cqm floppies:td0 start:raw start:cqm start:td0 disk1:raw disk1:chd disk2:raw disk2:chd; do
+for k in floppies:raw floppies:cqm floppies:td0 packages:raw packages:cqm packages:td0 start:raw start:cqm start:td0 disk1:raw disk1:chd disk2:raw disk2:chd; do
 	e=${k#*:} k=${k%%:*}
 	(cd $B/images/$k && TZ=UTC touch -t $T *.$e && TZ=UTC zip -q -X $O/wega31-$k-$e.zip `ls *.$e | LC_ALL=C sort`) || exit 1	# C: the same order on every host
 done
