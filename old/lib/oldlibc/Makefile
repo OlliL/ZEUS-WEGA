@@ -130,6 +130,7 @@
 #              behind unlink added (no other v9 user links them; owner 2026-12-07: an extension without losers)
 #              init /etc/init (07/83; owner 2026-12-08): unchanged (init.c calls strchr, as System III)
 #              uuname, uuclean (07/29/83, ZEUS 3.21): popen 0_3 between freopen and fgets added (no other v9 user links it; 2026-12-23)
+#              icpcntrl /etc/icpcntrl (07/29/83, ZEUS 3.21): strtok, strpbrk, strspn 0_1 (ccv1) behind strrchr added (no other v9 user links them; owner 2026-12-25)
 #   libc-v10.a write, rmdir (01/05/83); acctdisk, accton (01/04/83): scanf 0_1, doscan 0_3 behind fopen, ungetc 0_2
 #              behind ffltioc, ctype_ behind isatty, tolower 0_1 behind stty, strncpy 0_3 in front of strrchr, acct
 #              behind access, getuid behind fstat, setuid behind read added; write, rmdir stay byte-identical (owner
@@ -363,7 +364,7 @@ LIBv9 = getpass/0_1.o getpwnam/0_1.o getpwuid/0_1.o getgrgid/0_1.o getgrent/0_1.
 	 +/execlp.o execvp/0_2.o getenv/0_2.o perror/0_2.o +/sleep.o +/abort.o ttyname/0_2.o +/abs.o atoi/0_2.o atol/0_1.o +/fakcu.o cnvt/0_1.o \
 	 +/decimal.o length/0_1.o crypt/0_1.o calloc/0_2.o malloc/0_2.o errlst/0_2.o +/isatty.o nlist/0_1.o mktemp/0_1.o +/setret.o +/ctype_.o \
 	 +/stty.o +/index.o +/swab.o rindex/0_1.o +/tolower.o strcat/0_1.o strncat/0_1.o \
-	 +/strcmp.o +/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o +/strchr.o strrchr/0_2.o a64l/0_1.o goodmagic/0_1.o swap/0_1.o +/access.o \
+	 +/strcmp.o +/strncmp.o strcpy/0_1.o strncpy/0_2.o strlen/0_1.o +/strchr.o strrchr/0_2.o strtok/0_1.o strpbrk/0_1.o strspn/0_1.o a64l/0_1.o goodmagic/0_1.o swap/0_1.o +/access.o \
 	 +/alarm.o +/brk.o +/chdir.o +/chroot.o +/chmod.o +/chown.o +/close.o +/creat.o +/dup.o +/dup2.o +/execl.o +/execv.o +/execve.o +/fcntl.o +/exit.o +/fork.o +/fstat.o +/getgid.o +/getpid.o +/geteuid.o +/getuid.o \
 	 +/ioctl.o +/kill.o +/lkdata.o +/link.o +/lseek.o +/mknod.o +/nice.o +/open.o +/pause.o +/pipe.o +/profil.o +/read.o +/setgid.o +/setpgrp.o +/setuid.o \
 	 +/signal.o +/stat.o +/sync.o +/time.o +/times.o +/umask.o +/umount.o +/uname.o +/unlink.o +/unlk.o +/wait.o +/write.o +/cerror.o
@@ -550,7 +551,7 @@ objs:
 		gets getw getgrent getgrnam getpwent getpwnam getopt goodmagic index isatty length malloc atol l3 \
 		mktemp open perror printf rdwr readsym putchar rew rindex getpw execlp setbuf sleep strcat strchr \
 		strcmp strcpy strlen strncmp strncpy strrchr stty swab swap system ungetc scanf tolower clrerr \
-		ttyname ; do (cd $$d ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1J='$(CCV1J)' \
+		strtok strpbrk strspn ttyname ; do (cd $$d ; $(MAKE) CC='$(CC)' CCV1='$(CCV1)' CCV1L='$(CCV1L)' CCV1J='$(CCV1J)' \
 		CCV0='$(CCV0) $(PLZ)' CCV0P='$(CCV0P) $(PLZ)' CAS='$(CASH)' objs) || exit 1 ; done
 
 CLEAN_OBJECTS_1 = a64l/0_1.o abs/0_1.o atoi/0_1.o atoi/0_2.o atoi/0_3.o atoi/0_4.o atol/0_1.o atol/0_2.o \
@@ -579,7 +580,7 @@ CLEAN_OBJECTS_3 = malloc/0_1.o malloc/0_2.o malloc/0_3.o malloc/0_4.o malloc/0_6
 	rdwr/0_4.o readsym/0_1.o rew/0_1.o rindex/0_1.o rindex/0_2.o scanf/0_1.o scanf/0_2.o scanf/0_3.o \
 	setbuf/0_1.o sleep/0_1.o sleep/0_2.o sleep/0_3.o strcat/0_1.o strcat/0_2.o strcat/0_3.o strchr/0_1.o \
 	strcmp/0_1.o strcmp/0_2.o strcpy/0_1.o strcpy/0_2.o strcpy/0_3.o strlen/0_1.o strlen/0_2.o strlen/0_3.o \
-	strncat/0_1.o strncat/0_2.o strncmp/0_1.o
+	strncat/0_1.o strncat/0_2.o strncmp/0_1.o strtok/0_1.o strpbrk/0_1.o strspn/0_1.o
 CLEAN_OBJECTS_4 = rand/0_1.o atof/0_1.o pow10/0_2.o ctype_/0_1.o getchar/0_1.o crt0/0_1.o fltioc/0_6.o doprnt/0_11.o ecvt/0_3.o malloc/0_8.o strncmp/0_2.o strncpy/0_1.o strncpy/0_2.o strncpy/0_3.o strrchr/0_1.o strrchr/0_2.o strrchr/0_3.o stty/0_1.o stty/0_3.o stty/0_4.o swab/0_1.o swap/0_1.o swap/0_2.o system/0_1.o system/0_2.o system/0_3.o times/0_1.o tolower/0_1.o tolower/0_2.o toupper/0_1.o toupper/0_2.o ttyname/0_1.o ttyname/0_2.o ttyname/0_3.o ttyslot/0_1.o ttyslot/0_2.o ungetc/0_1.o ungetc/0_2.o
 CLEAN_DEPS_1 = calloc/0_3.d data/0_2.d doscan/0_4.d endopen/0_1.d endopen/0_6.d filbuf/0_5.d getlogin/0_2.d malloc/0_1.d malloc/0_6.d printf/0_1.d printf/0_3.d printf/0_6.d printf/0_7.d strncat/0_2.d system/0_3.d
 

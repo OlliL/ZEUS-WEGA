@@ -119,8 +119,12 @@ Only the headers are common (`src/common/head/sys`).
 - 2026-12-25: `checkall -b` over dev, icp, LIB2 and the change of fse: ALL OK. `src/zeus/uts/conf`: conf1.o, conf2.icp.o, conf2.nicp.o (sccvl; -DICP: 16 SIO channels, else 24), event.icp.o, event.nicp.o
   (cas, one source; with an ICP the vectors A0 to DF are its interrupts), z.c, ver.c+ and h/sysparm.h identical; issue #718. mch.o too (cas, from the listing). `src/zeus/uts/fpe`: fpe.o too (two modules of `as`, linked with sld -r).
   With that every object the sysgen of ZEUS links is there. **/zeus (and its link zeus2_3.21) byte-identical** from our objects: `src/zeus/uts/Makefile`, the link command and order of sysgen;
-  ver.c with the time of the original. Next: etc/sysgen, etc/icpcntrl, etc/icpload, the boot programs, the `.contents` files, `compare/utszeus/findings.json`.
+  ver.c with the time of the original. Next: etc/sysgen, etc/icpcntrl, etc/icpload, the boot programs, `compare/utszeus/findings.json`.
 - 2026-12-24: md written, byte-identical (sccvl). In mdstrategy `bp->b_flags != B_ERROR;` (|= is meant): issue #714. mt (Rev 4.10) written, byte-identical; its two slips: issue #715.
 - 2026-12-25: `checkall -b` over conf, fpe and /zeus: ALL OK. etc/sysgen (`src/zeus/cmd/sysgen.c`, ccvq) and etc/icpload (`src/zeus/cmd/icp`, ccvq) written from the binaries, byte-identical; corpora sysgenzeus,
-  icpload; issues #719, #720. etc/icpcntrl (ccv1, 07/83) is written and byte-identical when libc-v9 also has strtok, strpbrk, strspn (the sources of libc, ccv1) behind strrchr: waits for the owner (LIB-5).
-  Next: the boot program (usr/boot = usr/stand/boot: M.s, event.s, boot.c, trap.c and the drivers, 08/84), the `.contents` files, `compare/utszeus/findings.json`.
+  icpload; issues #719, #720. etc/icpcntrl (ccv1, 07/83) is written and byte-identical when libc-v9 also has strtok, strpbrk, strspn (the sources of libc, ccv1) behind strrchr: the owner agreed on 2026-12-25: libc-v9 has them, icpcntrl is out of OPEN_ZEUS.
+  Next: the boot program (usr/boot = usr/stand/boot: M.s, event.s, boot.c, trap.c and the drivers, 08/84), `compare/utszeus/findings.json`. The lists `.contents` (also those of usr/sys) are of 270.
+- 2026-12-25: `compare/utszeus/findings.json` (from the sources). The boot program (E707, 0x386e bytes of code, no symbols), the modules in the order of the link, from the version strings and what the functions refer to:
+  M.s and event.s (0000), boot.c (01dc), trap.c (0c32), fppboot.c (0d1a), fpp.s (about 0f80), SYS.c (about 1254), cvt.c (1bcc), conf.c (1d9a), misc.c (1e58), str.c, sio.c (2224), zd.c, ct.c (26fa), smd.c (29b6), mt.c (2e86),
+  md.c (306e). M, event, boot, trap, fppboot, fpp are of 08/22/84 and 08/23/84, the others of 06/28/84. Bases: `src/wega/uts/conf/bsys.c` and `bstart.c` (WEGA's boot), System III `lib2/SYS.c` (Plexus), our kernel drivers
+  `src/zeus/uts/dev`. The bounds marked "about" are not measured.

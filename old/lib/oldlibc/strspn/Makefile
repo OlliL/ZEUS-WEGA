@@ -1,0 +1,23 @@
+# oldlibc/strspn: the modules of the libraries, made by ../Makefile (target objs)
+
+# the headers of src, never those of the system that builds (increment 210): those of WEGA (the old versions are of its time),
+# then the common ones, behind the -I of a rule (old/head only where the bytes need them); SRCTOP: the way to src from the
+# directory make runs in (a make in a build directory gets it from its caller)
+SRCTOP = ../../../../src
+INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
+CPPFLAGS = $(INC)
+
+CC = cc
+CCV1 = ccv1
+CCV1L = ccv1l
+CCV0 = ccv0
+CCV0P = ccv0p
+CAS = cas
+
+objs: 0_1.o
+
+# 0_1 (icpcntrl 07/83): the strspn.c of libc, ccv1
+0_1.o: ../../../../old/lib/libc/common/gen/strspn.c
+	$(CCV1) -O -c $(INC) ../../../../old/lib/libc/common/gen/strspn.c ; mv strspn.o 0_1.o
+
+.PHONY: objs

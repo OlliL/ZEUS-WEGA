@@ -266,6 +266,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   floppy disks, stays in WEGA.
 - **frec** (new): takes single files, by their i-numbers, from a tape written by `volcopy`, without copying the whole file system back. `-f` reads the list of the files from a file, `-p` names the
   directory they go to, `-l` takes the listing of `ff` that `volcopy -i` has noted in the label of the tape.
+- **icpcntrl** (new, `/etc`): starts (`-start`) and stops (`-stop`) protocols on ports of an intelligent serial processor ICP 8/02; with the number alone it shows what runs on each port.
 - **icpload** (new, `/etc`): loads an intelligent serial processor ICP 8/02: `-k` its kernel, `-c 0,2-5:type` the use of its ports, then the protocols; with the number
   alone it shows what is loaded.
 - **makenewfs**, **mkmt**, **package**, **reservrc**, **taperrc** (new, `/etc`): scripts for the administrator of a System 8000: makenewfs sets up `/z` and `/tmp` on a new disk

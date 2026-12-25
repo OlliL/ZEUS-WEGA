@@ -19,8 +19,7 @@ LIBC_SYS = $(SRCTOP)/common/lib/libc/build/nonseg/libc.a
 LIBC_V9 = $(SRCTOP)/../old/lib/libc-v9.a
 CRT = $(SRCTOP)/common/lib/libc/nonseg/crt
 
-# icpcntrl is not made yet: libc-v9 has no strtok, strpbrk, strspn (LIB-5; with them it is byte-identical)
-PROGS = icpload
+PROGS = icpcntrl icpload
 
 all: $(PROGS)
 
@@ -60,6 +59,7 @@ crt0-icpcntrl.o crt0-icpload.o:
 
 install: $(PROGS)
 	sh ../../../mkdirs.sh $(PREFIX)/etc
+	cp icpcntrl $(PREFIX)/etc/icpcntrl ; $(STRIP) $(PREFIX)/etc/icpcntrl ; chmod 504 $(PREFIX)/etc/icpcntrl
 	cp icpload $(PREFIX)/etc/icpload ; $(STRIP) $(PREFIX)/etc/icpload ; chmod 504 $(PREFIX)/etc/icpload
 
 clean:

@@ -75,7 +75,6 @@ dev/zd3
 dev/zd4
 etc/.contents
 etc/UGETTY
-etc/icpcntrl
 etc/mnttab
 etc/motd
 etc/termcap
