@@ -62,11 +62,12 @@ a.out: $(ADV) crt0.o codesz $(LIBC_V25)
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz $@ 731 ; fi
 
 # the program saves the state of its stdio too: it runs on a terminal (the emulator: machine/machine)
+# and its files are 3, 4, 5: what a make -j has open for its own makes (3 and 4) is closed before
 advent: a.out glorkz
 	rm -rf advent tmp.foo.baz machine
 	mkdir machine
 	echo console > machine/machine
-	if [ -n "$(RUN)" ]; then E="$(ENVIRON)"; fi; echo y | Z8K_MACHINE=`pwd`/machine $(RUN) $$E ./a.out
+	exec 3<&- 4<&- 5<&- 6<&-; if [ -n "$(RUN)" ]; then E="$(ENVIRON)"; fi; echo y | Z8K_MACHINE=`pwd`/machine $(RUN) $$E ./a.out
 	rm -rf tmp.foo.baz machine
 
 advheader: advent advhdr.o
@@ -75,7 +76,7 @@ advheader: advent advhdr.o
 	$(STRIP) a.out
 	@if [ -z "$(SHIP)" ]; then $(RUN) ./codesz a.out 731 ; fi
 	mkdir machine ; echo console > machine/machine
-	echo y | Z8K_MACHINE=`pwd`/machine $(RUN) ./a.out
+	exec 3<&- 4<&- 5<&- 6<&-; echo y | Z8K_MACHINE=`pwd`/machine $(RUN) ./a.out
 	dd if=advent of=$@ bs=40 count=1
 	rm -rf advent tmp.foo.baz machine
 	mv advent.sav advent ; mv a.sav a.out
