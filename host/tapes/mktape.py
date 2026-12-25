@@ -25,8 +25,16 @@ HEADER = 40			# the header of a nonsegmented s.out file with one segment
 
 
 class Files:
-    def __init__(self, tree):
-        self.tree, self.bad, self.used = tree, [], set()
+    def __init__(self, tree, built):
+        self.tree, self.built, self.bad, self.used = tree, built, [], set()
+
+    def top(self, name):
+        """a file of the tape itself: what "make tape" built, else the one in missing/"""
+        p = os.path.join(self.built or '', name)
+        if self.built and os.path.isfile(p):
+            with open(p, 'rb') as f:
+                return f.read()
+        return self.get(name, name)
 
     def get(self, path, source):
         p = os.path.join(self.tree, path)
@@ -140,10 +148,11 @@ def compare(new, orig):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--tree', required=True)
+    ap.add_argument('--built', help='the directory of "make tape" (src/zeus/cmd): the programs that are only on the tape')
     ap.add_argument('--out', required=True)
     ap.add_argument('--compare')
     a = ap.parse_args()
-    files, out, known = Files(a.tree), [], {'root': {}, 'usr': {}}
+    files, out, known = Files(a.tree, a.built), [], {'root': {}, 'usr': {}}
     for t in table('tape'):
         kind, name, rec = t['kind'], t['name'], int(t['record'])
         if kind == 'dump':
@@ -153,7 +162,7 @@ def main():
         elif kind == 'image':
             d = files.get(name, '')[HEADER:]
         else:
-            d = files.get(name, name)
+            d = files.top(name)
         out.append((d + b'\0' * (-len(d) % rec), rec))
     if files.bad:
         sys.exit('mktape: missing in %s:\n  %s' % (a.tree, '\n  '.join(files.bad)))

@@ -26,7 +26,7 @@ AS = as
 CRT = ../../common/lib/libc/nonseg/crt
 
 PROGS = dump frec mktape model reserv restor sysgen tar volcopy wbz
-SUBDIRS = crash icp learn
+SUBDIRS = BOOT0 crash icp learn
 
 all: $(PROGS)
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
@@ -141,6 +141,10 @@ crt0-dump.o crt0-frec.o crt0-mktape.o crt0-model.o crt0-reserv.o crt0-restor.o c
 
 /lib/libc.a /lib/slibc.a /lib/scrt0.o:
 
+# what is on the installation tape only (host/release/zeus-images.sh)
+tape:
+	cd BOOT0 ; $(MAKE) tape TAPE=$(TAPE)
+
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc $(PREFIX)/usr/bin $(PREFIX)/usr/pub
 	cp tar        $(PREFIX)/bin/tar     ; $(STRIP) $(PREFIX)/bin/tar ; chmod 755 $(PREFIX)/bin/tar
@@ -167,4 +171,4 @@ clean:
 	rm -f $(PROGS) sysgen.o crt0-sysgen.o crt0-sysgen.s dump.o frec.o mktape.o crt0-mktape.o crt0-mktape.s model.o crt0-model.o crt0-model.s wbz.o crt0-wbz.o crt0-wbz.s reserv.o restor.o tar.o volcopy.o sread.o swrite.o scrt0.o crt0-dump.o crt0-dump.s crt0-frec.o crt0-frec.s crt0-reserv.o crt0-reserv.s crt0-restor.o crt0-restor.s crt0-tar.o crt0-tar.s
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean) ; done
 
-.PHONY: all shipped shipinstall install clean
+.PHONY: all shipped shipinstall tape install clean

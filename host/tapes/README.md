@@ -18,10 +18,11 @@
 
 The lists `.contents` (94, binary: mode, uid, gid, name of 16 bytes per entry) are made, not stored: every entry of the directory in its order, as `upkeep -i`; in a package its members in the order of the tar file.
 
-`missing/` holds 24 files:
+`missing/` holds 23 files:
 
-- `boot0` (the primary boot program), `sawbz`, `samkfs`, `sarestor`: the programs of the tape that are on no disk.
+- `sawbz`, `samkfs`, `sarestor`: the programs of the tape that are on no disk.
 - `root0/`, `root1/`, `usr0/`, `usr1/` (the dumps): the frame files (`.profile`, `etc/termcap`, `usr/src/*.c` ...) and the versions of `crontab`, `tmac.m` and `tmac.v`
   that only the level 0 dump has (level 1 replaces them).
 
-Increment 272 empties it: when the tree has a file, `mktape.py` says so; then empty its column `source` and delete it. A program of the tape gets the kind `file` with its path in the tree.
+Increment 272 empties it: when the tree has a file, `mktape.py` says so; then empty its column `source` and delete it. A program that is only on the tape is built by
+`make tape TAPE=DIR` in `src/zeus/cmd`; `mktape.py --built DIR` takes it from there before it looks in `missing/` (now: `boot0`).
