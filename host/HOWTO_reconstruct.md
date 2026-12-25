@@ -27,6 +27,8 @@ Marks: **[script]** a script enforces it; **[could]** a script could, none does 
 
 - **GEN-1** The goal: `make install` of the ZEUS build gives the original of ZEUS 3.21 (`ZEUS_ROOT`); `cmp` is the only proof. Files not yet identical stand in
   `host/OPEN_ZEUS`; the plan: `host/increments/README.md`, the work list: `host/ZEUSPKG.md`.
+- **GEN-14** Of the media only the official ones are byte-identical with their original (ZEUS 3.21: the installation tape). A disk has no original: comparing disks is a means to find faults in our
+  parts, never a goal or a condition of an increment (owner 2026-12-25).
 - **GEN-2** WEGA is built from the same tree (`src/common`, `src/wega`) and checked by its corpora, not byte by byte (WEGA 3.1 byte-identical is the tag `v3.1-wega`).
 - **GEN-3** Byte identity comes before repairing: a bug of the original is rebuilt first, becomes an issue (ISS-1), and is fixed only when the owner says so (SRC-7).
 - **GEN-4** Facts only from documents or measurements; a guess is marked as a guess.

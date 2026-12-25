@@ -75,10 +75,12 @@ release:
 zeus-images:
 	sh release/zeus-images.sh "$(TREE)"
 
-# the installation of ZEUS from that tape in MAME (host/mame/README.md; MAME_ZEUS), and the disk of zeus-images booted
+# the installation of ZEUS from that tape in MAME (host/mame/README.md; MAME_ZEUS), and the disk of zeus-images checked and booted; the comparison of the
+# two disks is only a report (GEN-14)
 zeus-images-test:
 	python3 mame/zeus_install.py -w ../build/zeus/installtest ../build/out/zeus/zeus-3.21-install.tap
-	python3 release/zeusdiskcmp.py ../build/out/zeus/zeus-3.21.img ../build/zeus/installtest/disk.chd
+	python3 release/zeusdiskcmp.py ../build/out/zeus/zeus-3.21.img
+	-python3 release/zeusdiskcmp.py ../build/out/zeus/zeus-3.21.img ../build/zeus/installtest/disk.chd
 	python3 mame/zeus_boot.py -d ../build/out/zeus/zeus-3.21.chd -w ../build/zeus/boottest 'uname -a' 'df' 'sum /zeus'
 
 # the two disks of the release booted in MAME (multi-user, login, commands), the installation from the start disk and the

@@ -13,7 +13,8 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 
 - `make -C host zeus-images TREE=INSTALL.zeus` makes `build/out/zeus/`: the installation tape as SIMH `.tap`, byte-identical with `tapes/images/zeus-3.21-install.tap` of github.com/tpaxia/Zilog_S8000
   (`$MAME_S8000`), and the disk, raw and `.chd`.
-- `make -C host zeus-images-test`: ZEUS installs from that tape in MAME (tape controller of Mattis Lind, `MAME_ZEUS`); the installed disk and ours hold the same; ours boots to the login.
+- `make -C host zeus-images-test`: ZEUS installs from that tape in MAME (tape controller of Mattis Lind, `MAME_ZEUS`); ours boots to the login. The comparison of the installed disk with ours only helps to find
+  faults in our parts: no disk of ZEUS was ever delivered, there is no original, and the same bytes are no goal (GEN-14).
 
 ## Read first
 
