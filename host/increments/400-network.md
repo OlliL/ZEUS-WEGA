@@ -54,7 +54,7 @@ Expected, to be proved in the concept:
 2. [ ] **The size of the code.** Compile a few large files of 2.11BSD (`tcp_input.c`, `ip_input.c`, `uipc_socket.c`) with the shipped `scc` as a trial, not committed: the real size, and what the compiler does not take.
 3. [ ] **What is taken.** File by file: taken, changed, left out. Proposal: without UNIX domain sockets, `netns`, `netimp`, ARP and Ethernet; raw sockets stay for ping.
 4. [ ] **The system calls.** An entry of the table per call, or one entry for all with a number (the free entries are few); the numbers must not clash with 280 and 310. The library: in libc or a `libnet` of its own.
-5. [ ] **Files that are no inodes.** How read, write, close, ioctl, fstat, dup and fork reach a socket through `struct file`; every place that uses `f_inode`. What programs that read the table (crash, pstat, fuser) see.
+5. [ ] **Files that are no inodes.** How read, write, close, ioctl, fstat, dup and fork reach a socket through `struct file`; every place that uses `f_inode`. What programs that read the table (crash, pstat) see.
 6. [ ] **select.** For terminals, ptys, pipes and sockets; the time limit; the collision of two waiting processes. It touches the most existing code.
 7. [ ] **Pseudo terminals.** `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
 8. [ ] **Interrupts and time.** What replaces `splnet`, `splimp` and the software interrupt of the PDP-11; the slow and fast timers of the protocols on `timeout`.
