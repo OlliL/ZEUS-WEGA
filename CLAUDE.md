@@ -5,6 +5,12 @@ originals. Branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squa
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
+**On the branch `zeus40`** (ZEUS/WEGA 4.0: 3.3 plus the network of 2.11BSD; the worktree `ZEUS-WEGA-40`) the active increment is `host/increments/400-network.md`, whatever the plan says for `zeus321`:
+the increments below 400 are worked on by another session on `zeus321` and come in by a merge (GIT-2).
+
+- Work only in this worktree, never in that of `zeus321`. checkall always with a `NAME=` of its own (such as `NAME=z40`), as the other session uses the unnamed directory.
+- `tmp/` here holds links to the originals of the other worktree: read only. `tmp/tmp` and `tmp/oldroot` are its own; `tmp/wbin` is made by `host/tools/wbin.sh`.
+
 ## Rules
 
 All rules stand in `host/HOWTO_reconstruct.md` and only there (numbered, e.g. CHECK-2). It is loaded with this file by the next line; if it is not in your context, read it first, in full:
