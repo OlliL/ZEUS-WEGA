@@ -123,7 +123,7 @@ void limit_trap(Z8K *c)	/* behind an instruction that has met a limit: backup, t
 	}
 	if (sig_kernel[11] & 1) return;	/* ignored: the instruction again, without an end as on the machine */
 	tmplog("segmentation violation");
-	kc_exit(11); ktab_exit(); line_exit(); cover_flush(c);
+	kc_exit(11); ktab_exit(); line_exit(); cover_flush(c, 1);
 	fflush(NULL);
 	signal(SIGSEGV, SIG_DFL);
 	kill(getpid(), SIGSEGV);

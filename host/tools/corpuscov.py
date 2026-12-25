@@ -18,6 +18,7 @@ code is counted (with the libraries). A process ended by SIGKILL (the timeout of
 """
 import ast
 import concurrent.futures
+import glob
 import hashlib
 import os
 import re
@@ -149,6 +150,13 @@ def run(name, out, jobs):
     with open(os.path.join(out, name + '.out'), 'w') as f:
         r = subprocess.run([sys.executable, os.path.join(REPO, 'host', 'recon', 'corpusrun.py'), '-s', SYSTEM, '--show', name],
                            stdout=f, stderr=subprocess.STDOUT, env=env)
+    with open(cov, 'a') as f:	# the maps of the processes ended by SIGKILL (z8k-emu cover.c): their records
+        for live in sorted(glob.glob(glob.escape(cov) + '.live.*')):
+            with open(live, 'rb') as g:
+                b = g.read()
+            at = [i * 8 + k for i, x in enumerate(b[1024:]) if x for k in range(8) if x >> k & 1]
+            f.write(' '.join([b[:1024].split(b'\0')[0].decode('latin-1')] + ['%x' % x for x in at]) + '\n')
+            os.unlink(live)
     return name, r.returncode, time.time() - t
 
 

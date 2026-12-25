@@ -65,7 +65,7 @@ kernel does.
 | `Z8K_WEGAFS=PATH` | the path of `host/tools/wegafs.py` (mount unpacks a file system image with it) |
 | `Z8K_SC_TRACE=FILE` | every system call (host pid, number, r0-r3, result) and the host path of each open appended to FILE (the processes of a run share it; corpora: `CORPUS_SC_TRACE=NAME,...`, the file `CASE.sctrace` beside the case directory) |
 | `Z8K_EXEC_TRACE=1` | every exec (path and arguments) on stderr |
-| `Z8K_COVER=FILE` | the addresses of the instructions each program image executed, a line per image (at the exec of the next one and at the end of the process) appended to FILE: the guest path, then the addresses in hex (segment << 16 \| offset); `host/tools/execcov.py` merges them per procedure (the coverage of a corpus) |
+| `Z8K_COVER=FILE` | the addresses of the instructions each program image executed, a line per image (at the exec of the next one and at the end of the process) appended to FILE: the guest path, then the addresses in hex (segment << 16 \| offset); `host/tools/execcov.py` merges them per procedure (the coverage of a corpus). Of a process ended by SIGKILL the file FILE.live.PID.N stays (its path in 1024 bytes, then a bit per address); `host/tools/corpuscov.py` reads it |
 | `Z8K_SEGV_TRACE=FILE` | a line for every access outside the memory of a program, appended to FILE: the program, the instruction and its address, the address of the access, the size of the segment, where the stack begins ("Limits of the segments") |
 | `Z8K_TMPLOG=FILE` | the process numbers, programs and what they do below /tmp, one line each (clashes of temporary names) |
 
@@ -150,7 +150,7 @@ modelled); the host core limit is 1.
 
 ptrace and sptrace (`trace.c`, test `tests/trace.c`): adb runs a program (:r), with breakpoints, single steps, signals, the registers and the memory
 read and written. A traced process stops at every signal, at an exec, at a privileged instruction (halt, adb's breakpoint) and after a step. Of the
-user block the registers, the floating point state, the ids, sizes and handlers are there, the rest is 0. Not modelled: the core file, the
+user block the registers, the floating point state, the ids, sizes and handlers are there, the rest is 0; its layout is that of the kernel of the root (WEGA, ZEUS 3.21; test `tests/ublock.c`). Not modelled: the core file, the
 text that another process uses. halt outside of adb goes to the program's SIGILL handler; without one it ends the emulator as before.
 
 ### Processes
@@ -277,7 +277,7 @@ A machine of one's own:
 
 ## Tests
 
-    tests/run.sh EMU ROOT        # the emulator's own tests (tests/*.c with cc and scc, against tests/*.out); in checkall
+    tests/run.sh EMU ROOT [ZEUS_ROOT]   # (TESTS="NAME ...": only these) the emulator's own tests (tests/*.c with cc and scc, against tests/*.out); in checkall
     selftest.sh WEGA_ROOT UTS_DIR KERNEL_OBJ_DIR   # kernel objects rebuilt with the original compilers, compared
 
 ## Calls of the kernel kept in kcall.c

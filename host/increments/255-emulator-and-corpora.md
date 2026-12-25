@@ -22,7 +22,7 @@ open (after 253; planned 2026-12-24, owner). **Entries are added all the time**,
 - `host/tools/corpuscov.py [-s zeus|wega] BUILD OUT [NAME ...]` (zeus is the default): every corpus on the original alone with `Z8K_COVER`; counted are the instructions of the program's own modules, `OUT/NAME.funcs` lists for each function
   what is not reached. BUILD is the tree of `checkall.sh -b` with `CHECK_KEEP=1`. All corpora took 35 min for WEGA.
 - `host/tools/covnotes.py OUT [NAME ...]` takes it into `compare/NAME/findings.json`; `-r NAME 'REASON' [FUNC ...]` sets a reason, `-l` lists what has none.
-- Limits: a process ended by SIGKILL leaves no record; code of the shipped build only (`#ifdef SHIPPED`) is not counted.
+- Limits: code of the shipped build only (`#ifdef SHIPPED`) is not counted.
 - State: 72 % at the start of 175, 87.5 % at its end (WEGA 3.1). In `findings.json` today: 273 programs, 49889 instructions not reached, each program with a reason (measured 2026-12-21 and before,
   on the programs of WEGA 3.1). But 221 of them (39540 instructions) have one common reason: above the aim of 80 to 90 % of a program (owner
   2026-12-20), the rest not looked at function by function. Whether that aim holds for ZEUS too is the owner's decision in phase 1.
@@ -35,6 +35,18 @@ open (after 253; planned 2026-12-24, owner). **Entries are added all the time**,
 3. Phase B: the cases, the corpora with the lowest coverage first. Each function not reached gets a case or a recorded reason; one commit per package. The emulator and the runner are not touched;
    what is missing is collected for one more change at the end (as B5, B6 of 175).
 4. Measure again, `covnotes.py`, checkall.
+
+## Chosen by the owner (2026-12-25)
+
+Phase A, all in one go, before the next checkall:
+
+- [x] A2 ptrace: the user block of the kernel of the root (`trace.c`, test `ublock`); the two breakpoint cases of adb hold on both systems.
+- [x] A3 the runner: a case whose step ended by its time limit while its processes slept (below 1 s of processor time, none running) runs once more; `RUN AGAIN` in the log.
+- [x] A5 the coverage of a process ended by SIGKILL (`cover.c`: the map lies in a file); the floating point registers of a new program: 0 on ZEUS, 1.0 on WEGA.
+- [ ] A1 the tape of ZEUS (item 2): for ZEUS what the floppies are for WEGA.
+- [ ] A4 the marks of WEGA proved by the original of ZEUS in the environment of WEGA.
+
+Then phase B, the cases. Proposed and not contradicted: left out are the ICP board (item 4), the core file, formatting floppies, and the passes (item 9) except those below 80 %.
 
 ## Measured on ZEUS 3.21 (2026-12-25)
 

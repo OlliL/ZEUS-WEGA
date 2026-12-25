@@ -380,9 +380,9 @@ static int key(int l, int ms, uint8_t *ch)	/* 1: a character; 0: the end of the 
 	return con_key(ms, ch);
 }
 
-/* the kernel of the root: canon of ZEUS 3.21 (/zeus, 02007c3c) sleeps with VMIN 0 and VTIME 0 until a key comes, that of WEGA (dev/tty.c)
+/* the kernel of the root (ZEUS: /zeus and no /wega). canon of ZEUS 3.21 (/zeus, 02007c3c) sleeps with VMIN 0 and VTIME 0 until a key comes, that of WEGA (dev/tty.c)
    returns at once (issue #615) */
-static int kernel_zeus(void)
+int kernel_zeus(void)
 {
 	static int z = -1;
 	char p[1200];

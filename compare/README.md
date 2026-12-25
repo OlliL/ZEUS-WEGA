@@ -502,7 +502,7 @@ Expectations are checked on the **original**. They prove that a case really test
 | `generate(g)` | | yields generated cases (section 7c, or `casefile.generate` for `tests.txt`) |
 | `normalize(what, data)` | | makes undefined parts equal before comparing: `what` is `'output'` (a step's output, a string) or a file name (its bytes). dc uses it for addresses its debug command prints. |
 | `after_step(argv, rc, out, err, dir)` | | runs after every step, may cut output or remove files the original leaves undefined; returns `(out, err)`. cas uses it: after an error the original leaves garbage files. |
-| `TIMEOUT` | | seconds per step (default 600); a step that runs longer ends with exit status `-999`. |
+| `TIMEOUT` | | seconds per step (default 600); a step that runs longer ends with exit status `-999`. When its processes only slept, the case runs once more (`RUN AGAIN` in the log), unless it expects `exit -999`. |
 | `IN_TMP` | | `True`: the case directory is the guest's `/tmp/CASE` (needed when a program asks `/bin/pwd` where it is, like tar). |
 | `ROOT_FILES` | | files of the WEGA tree read *outside* the emulator (e.g. copied by a `host:` line); they go into the key. Reads through the emulator are measured anyway. |
 | `ROOT_ENV` | | the original lives in another tree, named by this environment variable (casold: `OLDROOT`). |

@@ -7,13 +7,15 @@
  * when its parent ends, it ends with the signal it stopped for, as in the kernel.
  *
  * The user block (requests 3, 6) is made for each request: the registers (struct state, u_state points to it), the floating
- * point state, the ids, the sizes, the handlers; the rest is 0. The offsets are those of host/tools/kernel_layout.json. The high byte of the
+ * point state, the ids, the sizes, the handlers; the rest is 0. The offsets are those of host/tools/kernel_layout.json,
+ * on ZEUS 3.21 those of kernel_layout.zeus.json (NOFILE is 40 there: what stands behind u_ofile lies 100 bytes higher; USIZE 12, UBASE 0x3E00F400). The high byte of the
  * FCW is that of a user program with the interrupts on (a guess), bit 1 (TRPBIT) is set behind a trap.
  * Not as in the kernel: no limit of a text that another process uses, no core file (status 0200), SIGKILL does not stop. */
 #include "wega.h"
 
-#define U_SIZE 2560			/* USIZE clicks */
-#define U_AREA 0x3E00F600UL		/* its place in the kernel */
+#define U_MAX 3072
+#define U_SIZE (kernel_zeus() ? 3072 : 2560)	/* USIZE clicks */
+#define U_AREA (kernel_zeus() ? 0x3E00F400UL : 0x3E00F600UL)	/* its place in the kernel */
 #define U_REGS (U_SIZE - 40)		/* struct state: at the top of the kernel stack */
 
 enum { M_STOP = 1, M_REQ, M_ANS };
@@ -99,22 +101,22 @@ static void p2(uint8_t *p, unsigned v) { p[0] = v >> 8; p[1] = v; }
 
 static void user_block(Z8K *c, uint8_t *u)
 {
-	uint8_t *r = u + U_REGS;
+	uint8_t *r = u + U_REGS, *v = u + (kernel_zeus() ? 100 : 0);
 	unsigned top = brkend && !c->segmode ? brkend : segsz[0];
 	int i;
 	memset(u, 0, U_SIZE);
 	p2(u + 24, um_on ? um_euid : geteuid()); p2(u + 26, um_on ? um_egid : getegid());
 	p2(u + 28, um_on ? um_ruid : getuid()); p2(u + 30, um_on ? um_rgid : getgid());
 	if (!c->segmode) {		/* u_tsize, u_dsize, u_ssize: clicks of 256 bytes */
-		p2(u + 216, (segcode[0] + 255) >> 8);
-		p2(u + 218, ((top + 255) >> 8) - (c->sepid ? 0 : (segcode[0] + 255) >> 8));
-		p2(u + 220, 256 - (c->r[15] >> 8));
+		p2(v + 216, (segcode[0] + 255) >> 8);
+		p2(v + 218, ((top + 255) >> 8) - (c->sepid ? 0 : (segcode[0] + 255) >> 8));
+		p2(v + 220, 256 - (c->r[15] >> 8));
 	}
-	for (i = 1; i < 20; i++) { p2(u + 262 + 4 * (i - 1), sig_kernel[i] >> 16); p2(u + 264 + 4 * (i - 1), sig_kernel[i]); }
-	p2(u + 362, U_AREA >> 16); p2(u + 364, (U_AREA & 0xFFFF) + U_REGS);	/* u_state */
-	u[484] = c->sepid != 0;
-	u[544] = c->segmode != 0;
-	memcpy(u + 1246, c->fps, sizeof c->fps);
+	for (i = 1; i < 20; i++) { p2(v + 262 + 4 * (i - 1), sig_kernel[i] >> 16); p2(v + 264 + 4 * (i - 1), sig_kernel[i]); }
+	p2(v + 362, U_AREA >> 16); p2(v + 364, (U_AREA & 0xFFFF) + U_REGS);	/* u_state */
+	v[484] = c->sepid != 0;
+	v[544] = c->segmode != 0;
+	memcpy(v + 1246, c->fps, sizeof c->fps);
 	for (i = 0; i < 16; i++) p2(r + 2 * i, c->r[i]);
 	p2(r + 34, (c->segmode ? 0x8000 : 0) | 0x1800 | c->fl | (trapped ? 2 : 0));
 	p2(r + 36, c->segmode ? c->pcseg << 8 : 0);
@@ -133,7 +135,7 @@ static uint8_t *place(Z8K *c, int isp, uint32_t a)	/* the word at a of the proce
 
 static int request(Z8K *c, Msg *m)	/* 1: it runs on */
 {
-	uint8_t u[U_SIZE], *p;
+	uint8_t u[U_MAX], *p;
 	unsigned a = m->addr & 0xFFFF, i;
 	m->err = 0;
 	switch (m->req) {

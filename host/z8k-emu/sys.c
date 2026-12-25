@@ -187,6 +187,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		if (pid < 0) { c->pc += 2; return sc_err(c, errno); }	/* sys1.c out: skipped here too */
 		if (pid == 0) {	/* the child: nothing pending (a new process) */
 			if (ng) { my_g = ng; fork_k = 0; pid_set(getpid(), ng); }
+			cover_fork(c);
 			run_alive_pid();	/* the lock on DIR/alive is inherited: the run waits for this process too */
 			kc_fork();
 			if (kc_pgrp()) pid_setgroup(0, kc_pgrp());

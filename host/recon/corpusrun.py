@@ -763,6 +763,7 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
     try:
         p.wait(max(end - time.time(), 1))
     except subprocess.TimeoutExpired:
+        group_state(p.pid, args, timeout)
         os.killpg(p.pid, signal.SIGKILL)
         p.wait()
         return -999, b'timeout\n', b''
@@ -771,11 +772,14 @@ def spawn_signal(args, cwd, env, stdin, timeout, sig, ops=()):
     return p.returncode, bytes(bufs[p.stdout]), bytes(bufs[p.stderr])
 
 
+IDLE = threading.local()	# .hung: a step of this thread's case ended by its time limit while its processes slept
+
+
 def group_state(pgid, args, timeout):
     """on stderr (the log of the corpus): what the processes of a step did when its time was over: the state and the processor time (one
-    that computed was slow or loops, one that slept hangs)"""
+    that computed was slow or loops, one that slept hangs: IDLE.hung, run_case runs the case once more)"""
     hz = os.sysconf('SC_CLK_TCK')
-    out = []
+    out, used, runs = [], 0.0, False
     for d in glob.glob('/proc/[0-9]*/stat'):
         try:
             w = open(d).read().rsplit(')', 1)[1].split()
@@ -783,6 +787,9 @@ def group_state(pgid, args, timeout):
             continue
         if int(w[2]) == pgid:
             out.append('%s %s %.1f s' % (d.split('/')[2], w[0], (int(w[11]) + int(w[12])) / hz))
+            used += (int(w[11]) + int(w[12])) / hz
+            runs |= w[0] == 'R'
+    IDLE.hung = bool(out) and not runs and used < 1
     print('TIMEOUT %d s: %s: %s; load %s' % (timeout, ' '.join(args[-6:]), ', '.join(out) or 'no process left', ' '.join('%.1f' % x for x in os.getloadavg())),
           file=sys.stderr, flush=True)
 
@@ -1181,6 +1188,18 @@ def input_files(cfg):
 
 
 def run_case(cfg, indir, case, variant, side, binary, rd):
+    """run_once; once more when a step ended by its time limit although its processes slept without having computed (a start lost under
+    load, increment 255), unless the case expects that end. The log says so; the second result counts, whatever it is"""
+    IDLE.hung = False
+    res = run_once(cfg, indir, case, variant, side, binary, rd)
+    if IDLE.hung and not any('-999' in str(x) for x in case.get('expect', ())):
+        print('RUN AGAIN: %s %s: its processes slept until the time limit' % (cfg.NAME, os.path.basename(rd)), file=sys.stderr, flush=True)
+        IDLE.hung = False
+        res = run_once(cfg, indir, case, variant, side, binary, rd)
+    return res
+
+
+def run_once(cfg, indir, case, variant, side, binary, rd):
     """one run of the case (its starting files in indir): side 'orig', or a candidate name with its binary; the result as a
     dict of strings"""
     shutil.rmtree(rd, ignore_errors=True)

@@ -332,7 +332,7 @@ for p in cpp ar binutils cc popt codgen gopt cparse cas ld pack plz yacc lex plz
 	stamp "3 host build: $p"
 done
 # the own tests of the emulator (host/z8k-emu/tests: the signal model)
-if TMPDIR=$T sh $T/shipped/WEGA/host/z8k-emu/tests/run.sh $EMU $WEGA > $T/emutest.log 2>&1; then
+if TMPDIR=$T sh $T/shipped/WEGA/host/z8k-emu/tests/run.sh $EMU $WEGA $ZEUS_ROOT > $T/emutest.log 2>&1; then
 	result "z8k-emu tests" ok "`grep -c '^ok' $T/emutest.log` hold"
 else
 	result "z8k-emu tests" fail "see $T/emutest.log"

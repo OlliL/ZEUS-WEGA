@@ -53,7 +53,8 @@ struct Z8K {
 uint8_t *z8k_block(Z8K *c, int space, unsigned seg); /* space 0 = I, 1 = D */
 int  z8k_limit(Z8K *c, unsigned seg, unsigned off);	/* outside the memory: the stack may grow (1), else the trap (limit.c) */
 void cover_start(Z8K *c, const char *path);	/* cover.c */
-void cover_flush(Z8K *c);
+void cover_flush(Z8K *c, int ending);
+void cover_fork(Z8K *c);
 int  z8k_run(Z8K *c);		/* run until halt (0), error (>0 / <0), -2 = stack fault */
 void z8k_dump(Z8K *c, FILE *f);
 int  z8k_epu(Z8K *c, uint16_t w0);	/* EPU instruction (epu.c) */

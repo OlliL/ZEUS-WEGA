@@ -248,6 +248,7 @@ unsigned pace_alarm(unsigned n);
 void pace_pause(void);
 void dirclose(int fd);
 
+int kernel_zeus(void);			/* tty.c: the root is that of ZEUS 3.21 */
 /* trace.c: ptrace */
 extern int tr_on;
 void tr_fork(Z8K *c, int when, pid_t pid, int *sv);
