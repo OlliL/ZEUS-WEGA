@@ -23,8 +23,9 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 
 1. [ ] The list of modes and owners for both systems (Known), `release.sh` for two systems.
 2. [ ] The decisions of the owner (below).
-3. [ ] The installation floppies of WEGA 3.21 (`host/floppies/manifest.csv`, still that of 3.1; tried 2026-12-25 with the install tree of 3.21, `mkfloppies.py`): `cparse` (167 blocks) does not fit on root4 any more;
-   `usr/bin/acctcom` is `bin/acctcom` now, `usr/lib/uucp/L-cmd` is `L-cmds`; 616 files of the tree are on no floppy (about 2850 blocks, two floppies: learn 1026, games 504, macros 442, commands, libraries, manuals).
+3. [ ] The installation floppies of WEGA 3.21 (`host/floppies/manifest.csv`). Done 2026-12-25: `cparse` (167 blocks) from root4 to root1, `acctcom` from usr8 to root1 (it is in `/bin` now), `L-cmds` for `L-cmd`: every
+   file of 3.1 has its place. Open: 616 files new in 3.21 are on no floppy (about 2850 blocks): learn (463 files in `/usr/lib/learn`, 1026 blocks, with its program and manual) and the games (504) go to floppies of
+   their own (owner 2026-12-25), the rest (macros 442, commands, libraries, manuals; about 1300) into the free space or on another one; a floppy holds 456 i-nodes at most, its CONTENTS 15 blocks.
    Then the installation from them in MAME (`host/release/installtest.py`): the floppies without the tables of 3.1 are not tested yet.
 4. [ ] The changelog, the full run, the tag, the release.
 
