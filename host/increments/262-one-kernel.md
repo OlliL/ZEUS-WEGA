@@ -89,7 +89,7 @@ timer.c is W: the clock module of the P8000 (`gettime`), it belongs to WEGA's `d
 | only WEGA | koppel.h, sio.h, sioconst.h, z.out.h |
 
 **What `sys` calls in `mch.s`, `event.s` and WEGA's do not have:** `becopy`, `Cbupcseg`, `Dbupcseg`, `Sbupcseg`, `pwwarn2`, `reti0`, `reti1`, `ffppsyscon`, `sfppsyscon`, `sinir`, `sinirb`, `sotir`, `sotirb` (debug.c); the variables `hpcpu`, `cache`, `fpp`, `numterms`, and `fpe`
-(main.c panics when `fpp` and `fpe` are both 0: WEGA has the emulator, so `fpe` is 1 there; `hpcpu`, `cache`, `fpp` are 0 on the P8000: the code of the HPCPU, the FPP and the ECC memory is then only dead weight, no `#ifdef` needed). `suword`, `fuword`, `fuiword` take another form of the address: WEGA's `mch.s` changes, not `sys`.
+(main.c panics when `fpp` and `fpe` are both 0: WEGA has the emulator, so `fpe` is 1 there; `hpcpu`, `cache`, `fpp` are 0 on the P8000: the code of the HPCPU, the FPP and the ECC memory is then only dead weight, no `#ifdef` needed). `suword`, `fuword`: WEGA's machdep.c passes offset and segment, ZEUS one long: the same registers, WEGA's `mch.s` stays as it is.
 
 **What follows (a proposal for step 2, nothing decided)**
 
@@ -150,6 +150,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   clock module (U130) (2026-12-25).
 - 13, `backup()` of machdep.c: ZEUS leads (the program counter of the data MMU, the segment, the warning of the data MMU, USWARN; the faults of WEGA: issue #737). One `#ifdef WEGA`: the instruction in system mode is read as whole
   words (ZEUS's fault, issue #709; 3.3 takes WEGA's reading for both). `mch.s` of WEGA gets `Cbupcseg`, `Dbupcseg`, `Sbupcseg`, `pwwarn2`. In MAME: a growing stack, segmented and not (2026-12-25).
+- 14, the rest of machdep.c: `clkstart`, `setscr`, `eccinit` and `chkecc` of ZEUS under `#ifdef ZEUS`; WEGA keeps its clock (event.s, vector 8) and the byte written to the SCR, and never touches the I/O addresses 0 and 1.
+  `sendsig`, `sysiret` and `icode` as ZEUS, no `#ifdef`, no change of `mch.s`. In MAME: the start, a program with a signal routine (2026-12-25).
 
 ## Log
 
