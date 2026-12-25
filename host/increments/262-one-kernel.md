@@ -152,6 +152,9 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   words (ZEUS's fault, issue #709; 3.3 takes WEGA's reading for both). `mch.s` of WEGA gets `Cbupcseg`, `Dbupcseg`, `Sbupcseg`, `pwwarn2`. In MAME: a growing stack, segmented and not (2026-12-25).
 - 14, the rest of machdep.c: `clkstart`, `setscr`, `eccinit` and `chkecc` of ZEUS under `#ifdef ZEUS`; WEGA keeps its clock (event.s, vector 8) and the byte written to the SCR, and never touches the I/O addresses 0 and 1.
   `sendsig`, `sysiret` and `icode` as ZEUS, no `#ifdef`, no change of `mch.s`. In MAME: the start, a program with a signal routine (2026-12-25).
+- 15, subr.c: `timeout()` as ZEUS with NCALL 100 (WEGA writes behind the full table: issue #738, Fixed Bugs). `getsw` of ZEUS takes the place of the stand-in in sys4.c, `c_switch` stays 0 under `#ifdef WEGA`. New for WEGA (owner):
+  `getsw` tells whether the clock module and the card of the second CPU are there, as bits of `c_spare1` (0x01, 0x02; ZEUS sets the field to 0, the free bits beside `c_fpp` it leaves unset). Clock module: `inb(0xfef1) == 0xbf`;
+  card: one byte of its RAM (0x700000) written, read and put back, once at the start. MAME has the clock module, not the card: that one needs a real machine (2026-12-25).
 
 ## Log
 
