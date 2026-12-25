@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 5 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 6 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -55,7 +55,7 @@ Expected, to be proved in the concept:
 3. [x] **What is taken.** Done 2026-12-26: "What is taken" and "Near to 2.11BSD" below.
 4. [x] **The system calls.** Done 2026-12-26: "The system calls" below.
 5. [x] **Files that are no inodes.** Done 2026-12-26: "Files that are no inodes" below.
-6. [ ] **select.** For terminals, ptys, pipes and sockets; the time limit; the collision of two waiting processes. It touches the most existing code.
+6. [x] **select.** Done 2026-12-26: "select" below.
 7. [ ] **Pseudo terminals.** For `telnetd` also the packet mode (`TIOCPKT`), the size of the window (`TIOCSWINSZ`), `TIOCNOTTY` and `login -h`, which our `login` does not have. `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
 8. [ ] **Interrupts and time.** What replaces `splnet`, `splimp` and the software interrupt of the PDP-11; the slow and fast timers of the protocols on `timeout`.
    With it the kernel stack: about 1570 bytes per process (see "Segments and memory").
@@ -263,7 +263,7 @@ functions, so `uipc_syscalls.c` keeps its `uap = (struct a *)u.u_ap`. The stubs 
 | Calls | Why |
 |---|---|
 | `socket`, `bind`, `listen`, `accept`, `connect`, `shutdown`, `send`, `sendto`, `recv`, `recvfrom`, `setsockopt`, `getsockopt`, `getsockname`, `getpeername`, `sendmsg`, `recvmsg` | `uipc_syscalls.c` |
-| `select` | step 6 |
+| `select` | step 6; without `pselect` |
 | `sigaction`, `sigprocmask`, `sigpending`, `sigsuspend` | below |
 | `ioctl` with a `long` command | the commands of BSD hold the size and the direction of the argument in the upper word; ours has an `int`. The old `ioctl` (54) stays; the header of the network turns the calls of BSD programs to the new one |
 | `wait3` | `inetd` must not block |
@@ -323,6 +323,56 @@ file in both is a small extension for later.
 
 About 60 lines in four files of the kernel (estimated).
 
+## select
+
+Step 6, 2026-12-26. Read in the sources of ZEUS and 2.11BSD, nothing tried.
+
+**What is taken.** `select()`, `select1()`, `selscan()`, `seltrue()` of `sys/sys_generic.c`, with their names and their logic: scan all files; when none is ready, sleep on `selwait`; after waking scan again. A process that is woken
+while it still scans loses its flag `P_SELECT` and scans once more, so nothing is missed. The flag is the last free bit of `p_flag` (0200). `pselect` is left out: no program we take uses it.
+
+**What our kernel lacks:**
+
+| Missing | Remedy |
+|---|---|
+| a `sleep` with a time limit (`tsleep`) | `timeout()` wakes the process; when the process wakes earlier, the entry must go, or the table of 100 fills up and the kernel panics ("Timeout table overflow"). For that a new `untimeout()` in `subr.c`, as BSD has it |
+| the time in microseconds (`time` is a `long` in seconds) | the end is counted in ticks on `lifetime`, which runs since the start: setting the date does not disturb a waiting process. `timeout()` takes at most 32767 ticks (9 minutes at 60 Hz), a longer wait goes in several rounds |
+| waking one process only: `setrun()` wakes all that sleep on the same address | `selwakeup()` is written anew: it takes this one process out of the sleep queue. Otherwise each key pressed by one user would wake every `telnetd` and `inetd`, and on 1 MB fetch them from the disk |
+
+A signal ends `select` with `EINTR`. Our `sleep` then jumps to `u_qsav`, so `select` sets it itself first (as in step 5) and takes flag and `untimeout` back before it returns.
+
+**When a file is ready:**
+
+| File | to read | to write | exception |
+|---|---|---|---|
+| terminal | a finished line or, raw, what `VMIN` and `VTIME` ask for (`t_canq` not empty or `t_delct`); no carrier | output queue not above `tthiwat`, where `ttwrite` would wait; no carrier | never |
+| pipe, FIFO | something in it, or no writer left | room for a block of 512 bytes, or no reader left | never |
+| socket | `soo_select` of BSD, unchanged | the same | urgent data |
+| pty | step 7 | step 7 | packet mode, step 7 |
+| `/dev/tty` | asks the terminal behind it | | |
+| file, directory, block device, any other driver | always | always | always, as in BSD |
+
+"Ready" means: the next `read` or `write` does not wait. A `write` of more than fits can still wait; `telnetd` and `telnet` set their files to not blocking for that (`FIONBIO`). On a
+terminal that is only half there in our kernel: with `FNDELAY` `ttread` returns 0 when nothing has come (BSD: `EWOULDBLOCK`), and `ttwrite` waits all the same. `FIONBIO` must set `FNDELAY` for terminals too, and both functions must
+answer as in BSD for a file set by `FIONBIO`; programs of today that set `FNDELAY` by `fcntl` keep the 0. Step 7 works it out with the pty.
+
+**Where it goes in the kernel**, all under `#ifdef INET`:
+
+- `conf.h`, `conf1.c`: `cdevsw` gets a column `d_select` at the end, as in BSD. Terminals have `ttselect`, `/dev/tty` `syselect`, all others `seltrue`. The column needs one new entry in each line of the table.
+- `tty.h`: `struct tty` gets `t_rsel` and `t_wsel` at its end (8 bytes for each of the 24 lines) and two bits in `t_state` for two processes waiting on one terminal, with the names of BSD.
+- `tty.c`, `tt0.c`, `sio.c`: `ttselect` sets `IASLP` or `OASLP`, the flags a waiting `read` or `write` sets too. So the way of a character does not change; only where the driver wakes such a process (`tt0.c` 3 places, `tty.c` 2,
+  `sio.c` 1) a line with `selwakeup` is added.
+- `pipe.c`, `rdwri.c`: the same with `IFIR` and `IFIW` at their 4 places. The inode gets no new fields (200 inodes): two bits in `i_fflag`, and then all processes in `select` are woken and scan again. None of our servers uses it on a pipe.
+- `slp.c`: `selwakeup`; `subr.c`: `untimeout`; the rest in a file of its own.
+
+**Not possible:** terminals on an ICP card. Their driver is not in the tree nor on the tape: `itty.d.o` is only the dummy that answers `ENODEV`.
+
+**`FD_SETSIZE`** is 64 here (32 in BSD, but `NOFILE` is 40): `fds_bits` has two `long`. The kernel copies only as many `long` as the first argument asks for, so programs with a smaller set work.
+
+**The programs:** `inetd`, `telnetd`, `telnet`, `ftp` and `rcmd` use `fd_set` and its macros, nothing to do. `ping -f` hands over an `int` as a set (`ping.c:347`), which is wrong here, and by the order of the halves of a `long` on the
+PDP-11 too: a small change of ours.
+
+About 250 lines, of them about 150 from BSD (estimated).
+
 ## Decisions
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
@@ -345,6 +395,7 @@ About 60 lines in four files of the kernel (estimated).
 
 ## Log
 
+- 2026-12-26: step 6 done: `select` of BSD; new for it `untimeout`, `selwakeup`, a column in `cdevsw`.
 - 2026-12-26: the base changed from patch level 431 to 500 (owner): all units compile, 612 bytes of text less; steps 2 and 3 brought up to date.
 - 2026-12-26: step 5 done: sockets in `struct file`, eight places in `sys2.c`, `sys3.c`, `fio.c`, `lock.c`.
 - 2026-12-26: step 4 done: the calls of the network from 128 on in a table of their own, the signals as in the kernel of 2.11BSD.
