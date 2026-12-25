@@ -28,11 +28,82 @@ ZEUS leads and stays byte-identical; the kernel of WEGA needs no byte identity.
 
 ## Steps
 
-1. [ ] The differences of `src/zeus/uts/sys` and `src/wega/uts/sys`, file by file: newer in ZEUS, hardware, WEGA's own.
+1. [x] The differences of `src/zeus/uts/sys` and `src/wega/uts/sys`, file by file: newer in ZEUS, hardware, WEGA's own ("The differences" below; read from the sources, nothing built or tried).
 2. [ ] One `sys` at its common place, ZEUS byte-identical.
 3. [ ] WEGA's `dev` and `conf` on it; MAME, the corpora.
+
+## The differences (step 1)
+
+Read with `diff -bB`, the head comments left out. The kernel of WEGA is ZEUS of 08/83 to 10/83 (Rev 4.1, 4.2), the one of ZEUS 3.21 is of 06/84 to 10/84. **N** newer in ZEUS (WEGA can take it),
+**H** hardware, **W** WEGA's own. Every file of ZEUS also includes `<sys/signal.h>` itself (NSIG no longer in `param.h`) and has its own SCCS line: not repeated below.
+
+**Nothing but N, small** (17 files; none of them needs an `#ifdef`)
+
+| File | What ZEUS changed |
+|---|---|
+| alloc.c, break.c, pipe.c, sys3.c, text.c | nothing but the include and the SCCS line |
+| acct.c | the elapsed time from `lifetime`, not from `lbolt` (which goes back every second); with `u.u_ticks = lifetime` in sys1.c (fork) |
+| fio.c | the last close of the root, pipe or swap device does not call the driver's close |
+| iget.c | a local renamed (`dev` to `d`) |
+| lock.c | other includes |
+| malloc.c | new `mcf()`: the largest free block there would be if a piece were freed; used by `sched` (slp.c) |
+| mkseg.c | `sestabur(size, segno, j, 0)`, WEGA has `j` twice |
+| nami.c | `becopy` for `bcopy` (copy of an even address, `mch.s`) |
+| sig.c | `psignal` locked against interrupts; ptrace single step remembers `TBIT` in `u.u_trace` |
+| sys2.c, sysent.c, srdwr.c (new) | system calls 65 `sread` and 66 `swrite` with the count `f_smcnt` in `struct file` and `u.u_lastfp` |
+| sys4.c | `setpgrp` gives the group a run queue of its own; `getsw` stands in subr.c (WEGA's here is ours, a stand-in of 3.21) |
+| ureg.c | parentheses, an include |
+
+**N, large**
+
+| File | What ZEUS changed |
+|---|---|
+| slp.c, sys1.c | the scheduler: a run queue per process group (`run_q`, `<sys/sched.h>`, `p_rqh`, `p_rlink`), its share of the CPU in `rq_cpu`; `sched` swaps out what frees the largest block. sys1.c also: segment number of a text above 0x3f gives ETSN2BIG, the bss of a segmented program rounded, the floating point registers of a new program are 0 (WEGA: a NaN), `u_trace` cleared at the exit |
+| rdwri.c | the same function, the FIFO taken out of the loop of the files; the read and write of a character device get `minor(dev)`, not `dev`: WEGA's drivers must be read for it (step 3) |
+| debug.c | new command `p` (port: read and write an I/O address); otherwise details |
+
+**N and H mixed** (the only files where a separation is work)
+
+| File | N | H (ZEUS) | W |
+|---|---|---|---|
+| main.c | the run queues (`schedinit`), `binit` with five loops, the time of day from the super block | SCR switches name the boot device, `fppinit`, `eccinit`, HPCPU and cache in the start messages; root, swap and pipe device come from block 0 of the disk (`b0rd`) | the list of the file systems at the start (`md_sizes`), `gettime()` of the clock module |
+| machdep.c | `backup()` also for the data MMU, warnings kept in `u_trace` | `clkstart` for CTC or CIO (HPCPU), `setscr` with the cache bit, `eccinit`, `chkecc` (they read and write the I/O addresses 0 and 1: on the P8000 not to be called, or proved harmless) | `clkstart` in event.s; `sendsig`, `sysiret`, `suword`, `fuword` with offset and segment as two arguments (ZEUS: one long) |
+| subr.c | the overflow of `timeout` is seen before the table is written | `b0rd` (block 0: `<sys/block0.h>`), `getsw` | |
+| trap.c | `clokint` in one piece with a guard against itself (`inclock`), run queues aged, `segvint` with `u_trace` | FPP interrupt, CIO interrupts (`ct1int`, `ct3int`, `cerrint`), single step by NMI (HPCPU), ECC error | NMI of the second CPU (`cpu2_pproc`), a parity error in user mode kills only the process (ZEUS: panic), `prtmmu`, other names of the entries (`evntentry`, `uniminstr`, `privinstr`) |
+| prf.c | other texts of a panic | SCC and CIO of the HPCPU, zd, smd, ct in the list | fd, ud, koppel, cpu2 in the list, `prtmmu`; `prseg` for `pr_seg` |
+
+timer.c is W: the clock module of the P8000 (`gettime`), it belongs to WEGA's `dev`.
+
+**The headers** (`src/zeus/head/sys` against `src/wega/head/sys`)
+
+| Header | Difference |
+|---|---|
+| file.h, proc.h, user.h | N, and the layout changes: `f_smcnt`; `p_rlink`, `p_rqh`; `u_trace`, `u_lastfp`, ETSN2BIG. ps, pstat and killall (`src/common/cmd`) read these: they are built per system today and must be built with the new header of WEGA together with the kernel |
+| buf.h, conf.h, ioctl.h | N: `b_pblkno`, B_SEQ; `struct vd_size` (WEGA: with the unit, ZEUS: with a name); the MT, SMD and MD calls. W: SHOWFD |
+| param.h | N: NOFILE 40 (WEGA 20), NCALL 100 (WEGA 20). NOFILE makes `struct user` larger and is used by pr, pstat, csh and lint |
+| sysparm.h | values of the configuration (buffers, mounts, time zone, names): per system, stays |
+| systm.h | N: `boot`; `icode` an int. H/W: the numbers of the interrupts (ZDINT, CTINT, SMDINT against FDINT, UDINT, KPINT) |
+| tty.h | N: CHERROR. W: OVERRUN, FRERROR, the LP flag, T_XOUTPUT |
+| mmu.h, state.h | H: WEGA's segments of the disk drivers; the bits of the FPP |
+| only ZEUS | block0.h, cio.h, scc.h, sched.h, kcore.h, icp/ (sched.h is needed by the common `sys`) |
+| only WEGA | koppel.h, sio.h, sioconst.h, z.out.h |
+
+**What `sys` calls in `mch.s`, `event.s` and WEGA's do not have:** `becopy`, `Cbupcseg`, `Dbupcseg`, `Sbupcseg`, `pwwarn2`, `reti0`, `reti1`, `ffppsyscon`, `sfppsyscon`; the variables `hpcpu`, `cache`, `fpp`, `numterms`, and `fpe`
+(main.c panics when `fpp` and `fpe` are both 0: WEGA has the emulator, so `fpe` is 1 there; `hpcpu`, `cache`, `fpp` are 0 on the P8000: the code of the HPCPU, the FPP and the ECC memory is then only dead weight, no `#ifdef` needed). `suword`, `fuword`, `fuiword` take another form of the address: WEGA's `mch.s` changes, not `sys`.
+
+**What follows (a proposal for step 2, nothing decided)**
+
+- 17 files go over as they are. slp.c, sys1.c, rdwri.c and debug.c too, with the headers file.h, proc.h, user.h, sched.h.
+- machdep.c and trap.c can serve both when WEGA's `mch.s` and `event.s` get ZEUS's interface; the variables above are defined in WEGA's `conf`. Two spots remain for an `#ifdef`: the NMI of the second CPU, and the parity error.
+- main.c: the boot device. `b0rd` needs a block 0 with the layout on the disk; WEGA has the table `md_sizes` in the kernel. An `#ifdef` here, or WEGA's `md` opened with a table that looks like block 0: the owner's choice.
+- The start messages of WEGA (the file systems) and `gettime()`: `#ifdef WEGA`, or a function of `dev` called from there.
+- The size: WEGA's kernel must keep its place (segment 0 text, the data below `u`); to be measured in step 2.
+- What WEGA's drivers have to follow: `d_read` and `d_write` get the minor number; `struct vd_size`.
+
+Open questions for the owner: (1) block 0 or `md_sizes` for WEGA; (2) a parity error in user mode: kill the process (WEGA) or panic (ZEUS); (3) NOFILE 40 for WEGA too; (4) the text of the start messages: ZEUS's with WEGA's list, or as in 3.1.
 
 ## Log
 
 - 2026-12-24: planned.
 - 2026-12-25: moved from 290 (the very end) to 262, before the release 270 (owner).
+- 2026-12-25: step 1, the differences file by file.

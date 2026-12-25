@@ -19,7 +19,7 @@ open (after 253; planned 2026-12-24, owner). **Entries are added all the time**,
 
 ## How it is measured (175)
 
-- `host/tools/corpuscov.py BUILD OUT [NAME ...]`: every corpus on the original alone with `Z8K_COVER`; counted are the instructions of the program's own modules, `OUT/NAME.funcs` lists for each function
+- `host/tools/corpuscov.py [-s zeus|wega] BUILD OUT [NAME ...]` (zeus is the default): every corpus on the original alone with `Z8K_COVER`; counted are the instructions of the program's own modules, `OUT/NAME.funcs` lists for each function
   what is not reached. BUILD is the tree of `checkall.sh -b` with `CHECK_KEEP=1`. All corpora took 35 min for WEGA.
 - `host/tools/covnotes.py OUT [NAME ...]` takes it into `compare/NAME/findings.json`; `-r NAME 'REASON' [FUNC ...]` sets a reason, `-l` lists what has none.
 - Limits: a process ended by SIGKILL leaves no record; code of the shipped build only (`#ifdef SHIPPED`) is not counted.
@@ -29,7 +29,7 @@ open (after 253; planned 2026-12-24, owner). **Entries are added all the time**,
 
 ## Phases (175: the emulator first, because every change of it or of the runner makes the store `.corpus` cold, about 2 hours)
 
-0. The tool: corpuscov.py knows WEGA only (`ROOT = WEGA_ROOT`, `--show` without a system): it needs the system (ZEUS), its build and COVERAGE_ZEUS.md. Then the measurement on ZEUS, all corpora.
+0. [x] The tool: corpuscov.py measures the system asked for (`-s`; its root, COVERAGE_ZEUS.md, `corpusrun.py -s`). [ ] The measurement on ZEUS, all corpora.
 1. The list: go through the reasons in `findings.json` and what the measurement shows as new; complete the tables below, sorted by the instructions an entry opens. The owner decides what is built.
 2. Phase A: all changes of the emulator, the models and the runner, each with a test of the emulator (`host/z8k-emu/tests`), tried with the corpora concerned; one cold checkall closes the phase.
 3. Phase B: the cases, the corpora with the lowest coverage first. Each function not reached gets a case or a recorded reason; one commit per package. The emulator and the runner are not touched;
