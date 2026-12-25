@@ -1,0 +1,87 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvq -O",
+ "binary": "/etc/sysgen (ZEUS 3.21)",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "sysgen.c",
+   "orig": "0x0042",
+   "size_orig": 604,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "one text for the usage, reached by goto (the only copy of the string in the data); issue #720",
+   "symptoms": []
+  },
+  "disks": {
+   "file": "sysgen.c",
+   "orig": "0x029e",
+   "size_orig": 452,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "issue #720: endless at the end of the input",
+   "symptoms": []
+  },
+  "configure": {
+   "file": "sysgen.c",
+   "orig": "0x0462",
+   "size_orig": 1368,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "case y falls into case n; strcat of an empty string at the end of the driver names; issue #720",
+   "symptoms": []
+  },
+  "build": {
+   "file": "sysgen.c",
+   "orig": "0x09ba",
+   "size_orig": 326,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "issue #720: 38 bytes for the commands; a changed sysparm.h removes z.o at the end",
+   "symptoms": []
+  },
+  "protocol": {
+   "file": "sysgen.c",
+   "orig": "0x0b00",
+   "size_orig": 212,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "noicp": {
+   "file": "sysgen.c",
+   "orig": "0x0bd4",
+   "size_orig": 134,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "clean": {
+   "file": "sysgen.c",
+   "orig": "0x0c5a",
+   "size_orig": 38,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "also the handler of the signals HUP, INT, QUIT",
+   "symptoms": []
+  }
+ }
+}

@@ -76,10 +76,8 @@ dev/zd4
 etc/.contents
 etc/UGETTY
 etc/icpcntrl
-etc/icpload
 etc/mnttab
 etc/motd
-etc/sysgen
 etc/termcap
 etc/ttytype
 etc/utmp

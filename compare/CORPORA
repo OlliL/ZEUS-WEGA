@@ -360,6 +360,7 @@ logname
 clear
 vtzset
 SYS
+sysgenzeus
 wbz
 model
 quiz
@@ -375,3 +376,4 @@ acctdisk
 acctwtmp
 acctcon2
 acctprc2
+icpload

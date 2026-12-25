@@ -121,3 +121,6 @@ Only the headers are common (`src/common/head/sys`).
   With that every object the sysgen of ZEUS links is there. **/zeus (and its link zeus2_3.21) byte-identical** from our objects: `src/zeus/uts/Makefile`, the link command and order of sysgen;
   ver.c with the time of the original. Next: etc/sysgen, etc/icpcntrl, etc/icpload, the boot programs, the `.contents` files, `compare/utszeus/findings.json`.
 - 2026-12-24: md written, byte-identical (sccvl). In mdstrategy `bp->b_flags != B_ERROR;` (|= is meant): issue #714. mt (Rev 4.10) written, byte-identical; its two slips: issue #715.
+- 2026-12-25: `checkall -b` over conf, fpe and /zeus: ALL OK. etc/sysgen (`src/zeus/cmd/sysgen.c`, ccvq) and etc/icpload (`src/zeus/cmd/icp`, ccvq) written from the binaries, byte-identical; corpora sysgenzeus,
+  icpload; issues #719, #720. etc/icpcntrl (ccv1, 07/83) is written and byte-identical when libc-v9 also has strtok, strpbrk, strspn (the sources of libc, ccv1) behind strrchr: waits for the owner (LIB-5).
+  Next: the boot program (usr/boot = usr/stand/boot: M.s, event.s, boot.c, trap.c and the drivers, 08/84), the `.contents` files, `compare/utszeus/findings.json`.

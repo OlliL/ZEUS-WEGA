@@ -1,0 +1,89 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccv1 -O",
+ "binary": "/etc/icpcntrl (ZEUS 3.21)",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "icpcntrl.c",
+   "orig": "0x0042",
+   "size_orig": 252,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "issue #719: the number 3 is accepted; only the first digit of the number names the device",
+   "symptoms": []
+  },
+  "doargs": {
+   "file": "icpcntrl.c",
+   "orig": "0x013e",
+   "size_orig": 314,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "setproto": {
+   "file": "icpcntrl.c",
+   "orig": "0x0278",
+   "size_orig": 280,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getports": {
+   "file": "icpcntrl.c",
+   "orig": "0x0390",
+   "size_orig": 300,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the length is a nested call, no variable: the frame shows it (a local would add no word, the nested value takes one)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "fatal": {
+   "file": "icpcntrl.c",
+   "orig": "0x04bc",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the parameters behind the format are passed on as five words",
+   "symptoms": []
+  },
+  "status": {
+   "file": "icpcntrl.c",
+   "orig": "0x04f4",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "protoid": {
+   "file": "icpcntrl.c",
+   "orig": "0x054c",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

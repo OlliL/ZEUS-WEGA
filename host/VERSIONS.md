@@ -9,7 +9,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | wega | 3.1 | 56 |
 | wega | 3.21 | 3 |
 | zeus | 3.1 | 9 |
-| zeus | 3.21 | 300 |
+| zeus | 3.21 | 303 |
 
 | Corpus | Original | Package | Source | System | Version |
 |---|---|---|---|---|---|
@@ -176,6 +176,8 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | help | `usr/bin/help` | common | `src/common/cmd/sccs` | zeus | 3.21 |
 | hyphen | `usr/bin/hyphen` | common | `src/common/cmd/hyphen` | zeus | 3.21 |
 | icheck | `etc/icheck` | common | `src/common/cmd/icheck` | zeus | 3.21 |
+| icpcntrl | `etc/icpcntrl` | zeus | `src/zeus/cmd/icp` | zeus | 3.21 |
+| icpload | `etc/icpload` | zeus | `src/zeus/cmd/icp` | zeus | 3.21 |
 | id | `usr/bin/id` | common | `src/common/cmd/id` | zeus | 3.21 |
 | init | `etc/init` | common | `src/common/cmd/init` | zeus | 3.21 |
 | install | `etc/install` | common | `src/common/cmd/install.sh` | zeus | 3.21 |
@@ -311,6 +313,7 @@ release its corpus runs on and checkall passes with, `3.1` until it is worked on
 | sum | `bin/sum` | common | `src/common/cmd/sum` | zeus | 3.21 |
 | sync | `bin/sync` | common | `src/common/cmd/sync` | zeus | 3.21 |
 | sysgen | `etc/sysgen` | wega | `src/wega/cmd/sysgen.sh` | wega | 3.1 |
+| sysgenzeus | `etc/sysgen` | zeus | `src/zeus/cmd/sysgen` | zeus | 3.21 |
 | tabs | `usr/bin/tabs` | common | `src/common/cmd/tabs` | zeus | 3.21 |
 | tail | `bin/tail` | common | `src/common/cmd/tail` | zeus | 3.21 |
 | talk | `usr/bin/talk` | common | `src/common/cmd/talk` | zeus | 3.21 |

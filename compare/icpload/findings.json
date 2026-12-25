@@ -1,0 +1,191 @@
+{
+ "schema": "functions: name -> file, orig, size_orig, status (open, exact), kind, callers, note (by hand: an odd source form, a guessed name, dead code; an open difference: what the original has, what was tried), symptoms (by hand: the entries of host/SYMPTOMS.md the note belongs to, [\"S-EXPR-FOLD\", \"S-ODD-FORM\"]; host/tools/symptoms.py).",
+ "compiler": "ccvq -O",
+ "binary": "/etc/icpload (ZEUS 3.21)",
+ "functions": {
+  "start": {
+   "file": "",
+   "orig": "0x0000",
+   "size_orig": 66,
+   "status": "crt0",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "icpload.c",
+   "orig": "0x0042",
+   "size_orig": 268,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "two unused locals and two unused register variables (the frame and the saved registers of the original); issue #719: as main of icpcntrl",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "getglob": {
+   "file": "icpload.c",
+   "orig": "0x014e",
+   "size_orig": 58,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getmmtab": {
+   "file": "icpload.c",
+   "orig": "0x0188",
+   "size_orig": 62,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "doargs": {
+   "file": "icpload.c",
+   "orig": "0x01c6",
+   "size_orig": 84,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "getports": {
+   "file": "icpload.c",
+   "orig": "0x021a",
+   "size_orig": 312,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "issue #719: returns a pointer into the buffer it has freed; without a colon strlen(0)",
+   "symptoms": []
+  },
+  "load": {
+   "file": "icpload.c",
+   "orig": "0x0352",
+   "size_orig": 1026,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "the attribute 0x77 falls into 7 and 0x17",
+   "symptoms": []
+  },
+  "copy": {
+   "file": "icpload.c",
+   "orig": "0x0754",
+   "size_orig": 382,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "conftype": {
+   "file": "icpload.c",
+   "orig": "0x08d2",
+   "size_orig": 156,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "fatal": {
+   "file": "icpload.c",
+   "orig": "0x096e",
+   "size_orig": 56,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "as in icpcntrl",
+   "symptoms": []
+  },
+  "getslot": {
+   "file": "icpload.c",
+   "orig": "0x09a6",
+   "size_orig": 270,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "an unused local; issue #719: the test of the system data structures is never true (== binds stronger than &), nor the one of the segment boundary",
+   "symptoms": []
+  },
+  "status": {
+   "file": "icpload.c",
+   "orig": "0x0ab4",
+   "size_orig": 288,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "two unused locals; the second heading is printed with an argument it does not use",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "protoid": {
+   "file": "icpload.c",
+   "orig": "0x0bd4",
+   "size_orig": 74,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "putglob": {
+   "file": "icpload.c",
+   "orig": "0x0c1e",
+   "size_orig": 144,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "mmcmp": {
+   "file": "icpload.c",
+   "orig": "0x0cae",
+   "size_orig": 88,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "clear": {
+   "file": "icpload.c",
+   "orig": "0x0d06",
+   "size_orig": 26,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "kernel": {
+   "file": "icpload.c",
+   "orig": "0x0d20",
+   "size_orig": 64,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "",
+   "symptoms": []
+  },
+  "configure": {
+   "file": "icpload.c",
+   "orig": "0x0d60",
+   "size_orig": 290,
+   "status": "exact",
+   "kind": "proven",
+   "callers": [],
+   "note": "issue #719: the last message has two conversions and one argument",
+   "symptoms": []
+  }
+ }
+}

@@ -266,6 +266,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   floppy disks, stays in WEGA.
 - **frec** (new): takes single files, by their i-numbers, from a tape written by `volcopy`, without copying the whole file system back. `-f` reads the list of the files from a file, `-p` names the
   directory they go to, `-l` takes the listing of `ff` that `volcopy -i` has noted in the label of the tape.
+- **icpload** (new, `/etc`): loads an intelligent serial processor ICP 8/02: `-k` its kernel, `-c 0,2-5:type` the use of its ports, then the protocols; with the number
+  alone it shows what is loaded.
 - **makenewfs**, **mkmt**, **package**, **reservrc**, **taperrc** (new, `/etc`): scripts for the administrator of a System 8000: makenewfs sets up `/z` and `/tmp` on a new disk
   (it destroys what is on them), mkmt makes the devices of the 9-track tapes, package installs an optional package from the release tape, reservrc (taperrc is the same) prepares
   the reservation of the tape drives.
@@ -277,6 +279,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
   `q` stops when the named files are found; names that are not in the archive are reported, with exit status 8. The tar of WEGA, for floppy disks, stays in WEGA.
+- **sysgen**: the program of ZEUS 3.21 in place of the script: asks for the drives, tapes, printers and ICP protocols and for own drivers, then links the kernel;
+  `-d TYPE` (11, 11P, 21, 21P, 22, 31, 31P, 32) takes the usual set without a question, `-f NAME` names the kernel. The script stays in WEGA.
 - **voldump** (new, `/usr/pub`): script that saves the file systems `/z` and `/usr`, or one that is named, to tape with `volcopy`.
 - **volcopy** (new): copies a file system between disk and tape, with labels: name of the file system, name of the volume, number of the reel are checked against those of the source and the target, and
   each copy is recorded in `/etc/log/filesave.log`. `-feet`, `-bpi`, `-reel`, `-buf`, `-a` as in the manual; `-l` makes the label of a new tape without a question. Streaming tapes (`/dev/f...`) are written by two processes.
@@ -294,11 +298,15 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **dump**: `d` (density) has no effect ([#648]); `b` takes any number, but only 1 to 20 work ([#649]). A second dump of the same file system and level gets a second line in `/etc/ddate` ([#275]).
 - **frec**: a file with a hole comes back too long ([#663]), a device file with a wrong device number ([#664]); a missing directory whose name begins with a dot is not made ([#665]); a file that
   exists already keeps its end when it was longer ([#666]).
+- **icpload**: does not notice a protocol that lies over the data of the ICP or over the end of a segment; the message about two neighbouring ports of different types
+  names the wrong ones ([#719]).
 - **mkmt**: a wrong argument ends it with `No args on labels.` instead of the usage; the arguments behind it are not done ([#694]).
 - **reserv** `-f`: do not use it for a drive that was never reserved before: it ends all processes of the system ([#696]). On a free drive its exit status is 0, not 1 ([#697]).
 - **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
   holds files with holes ([#653]).
 - **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).
+- **sysgen**: never ends when its input ends before the last answer; after an empty answer the next line is lost; a name of the kernel must have at most 27 characters,
+  the one of an own driver at most 9 ([#720]).
 - **tar** `r` and `u`: add nothing to an archive that lies in a file: no error, but the new files cannot be read back ([#642]). `x` with `q` stops before all named files are read when they
   are named in the order of the archive ([#643]).
 - **voldump**: ends with exit status 0 also after an error, and does not rewind the tape then ([#695]).
@@ -427,3 +435,5 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#703]: https://github.com/OlliL/ZEUS-WEGA/issues/703
 [#704]: https://github.com/OlliL/ZEUS-WEGA/issues/704
 [#708]: https://github.com/OlliL/ZEUS-WEGA/issues/708
+[#719]: https://github.com/OlliL/ZEUS-WEGA/issues/719
+[#720]: https://github.com/OlliL/ZEUS-WEGA/issues/720

@@ -316,3 +316,6 @@ isrio	COPR. 1981 ZILOG INC.			usr/bin/isrio
 vtzset	COPR. 1981 ZILOG INC.			usr/bin/vtzset
 prom	COPR. 1981 ZILOG INC.			usr/bin/prom
 slink	COPR. 1981 ZILOG INC.	3.1	05/09/83 00:05:05	usr/bin/slink
+icpcntrl	COPR. 1981 ZILOG INC.	3.2	07/29/83 00:05:10	etc/icpcntrl
+icpload	COPR. 1981 ZILOG INC.	3.21	05/27/84 00:05:05	etc/icpload
+sysgen	COPR. 1981 ZILOG INC.	3.21	08/20/84 00:05:06	etc/sysgen
