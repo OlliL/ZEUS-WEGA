@@ -54,19 +54,19 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | done |
 | 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | active (step 1, LIB1; step 2 begun) |
-| 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 250; entries are added all the time) |
-| 260 | [ZEUS 3.21: the manual pages](260-zeus-man.md) | open |
+| 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | open (after 250) |
+| 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 253; entries are added all the time) |
+| 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open (after 255) |
 | 270 | [ZEUS 3.21: the frame and the release v3.21](270-zeus-release.md) | open (last of 3.21) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 270) |
-| 290 | [One source of `sys` for the kernels of ZEUS and WEGA](290-one-kernel.md) | open (at the very end, after 280) |
 
 ## For the next session (written 2026-12-24; take out what is done)
 
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
 1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); all drivers of `usr/sys/dev` and the ICP driver are identical; LIB2 is identical ([250](250-zeus-kernel.md)).
-2. Then 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
-   written by hand), 260 (manual pages), 270 (release).
+2. Then 253 (manual pages), 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
+   written by hand), 262 (one `sys` for both kernels), 270 (release).
 
 Decisions of the owner that are due at the end of the project (270): whether WEGA gets crash, frec and volcopy, and keeps its own tar, dump, dumpdir and restor.
 The changelog is checked against the commits up to `3840b242` (its head); the commits behind that are to be checked before the release.

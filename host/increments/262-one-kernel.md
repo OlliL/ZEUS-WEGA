@@ -1,8 +1,8 @@
-# 290 One source of `sys` for the kernels of ZEUS and WEGA
+# 262 One source of `sys` for the kernels of ZEUS and WEGA
 
 ## Status
 
-open (at the very end, after 280). Planned 2026-12-24 (owner); taken out of 250.
+open (after 255, before the release 270). Planned 2026-12-24 (owner) as 290, taken out of 250; 262 since 2026-12-25 (owner).
 
 ## Goal
 
@@ -35,3 +35,4 @@ ZEUS leads and stays byte-identical; the kernel of WEGA needs no byte identity.
 ## Log
 
 - 2026-12-24: planned.
+- 2026-12-25: moved from 290 (the very end) to 262, before the release 270 (owner).

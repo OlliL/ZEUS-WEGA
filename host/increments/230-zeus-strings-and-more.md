@@ -24,7 +24,7 @@ ZEUS 3.21: what changed besides the strings is found and rebuilt.
 
 - Stage 3 (2026-12-22): plz 11, spell 9, lint 8, pub 5, comm.d, mmt, units, whatis 2 each; adduser, atrun, bcheck, bd, crontab,
   cxref, dump, dumpdir, fsdb, kdb, killall, m4, make, makekey, makewhatis, mvt, quot, ranlib, restor, rmuser, sysgen, tar, timex 1 each.
-- Of stage 3 but done elsewhere (owner 2026-12-24): `etc/sysgen` in 250, `usr/lib/whatis` in 260, `usr/pub/voldump` and `voldump.run` in 240.
+- Of stage 3 but done elsewhere (owner 2026-12-24): `etc/sysgen` in 250, `usr/lib/whatis` in 253, `usr/pub/voldump` and `voldump.run` in 240.
 - "Other content" can be a newer compiler or libc (210) rather than a change of the source: that is measured first (`datemap.py`).
 
 ## Steps
@@ -97,7 +97,7 @@ My own decisions of the night, gone through with the owner (from 2026-12-23), on
 - libu8000: the hard links of the plan (178, 200) were forgotten: WEGA gets libu8000.a and slibu8000.a beside libz8000.a, slibz8000.a; disasm(3) and CHANGELOG follow (owner). Done.
 - uucp of ZEUS 3.21 for WEGA too (owner).
 - the public directory of uucp: /usr/spool/uucppublic on WEGA, made by the build (777), uusend follows, /usr/spool/uucp/uucppublic goes; the ZEUS build makes neither (owner). Done.
-- the German manual pages follow in 260, chapter "The German pages" (owner).
+- the German manual pages follow in 253, chapter "The German pages" (owner).
 - ex, edit, vi, view identical with ZEUS 3.21 (2026-12-23): sleep 0_2 in libc-v23 (the 2 bytes), the order of the commons, xstr twice over the sources (exdebug.c between, exdebug2.c behind).
   The list of libc-v23 had lost freopen and fopen (a replacement of mine): put back.
 - ed identical with ZEUS 3.21 (2026-12-23): from Ultrix 3.1 and System III, ccvz -DPWB, the libc of the system. ZEUS's is the one without encryption (ed.nocrypt.c): -x and X

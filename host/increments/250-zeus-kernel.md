@@ -3,7 +3,7 @@
 ## Status
 
 active for step 1 (after 240). Planned 2026-12-22 (increment 200). Changed 2026-12-24 (owner): the kernels of ZEUS and WEGA stay apart; bringing `sys` of both together is
-[290](290-one-kernel.md), at the very end.
+[262](262-one-kernel.md), before the release.
 
 ## Goal
 
@@ -87,12 +87,12 @@ Only the headers are common (`src/common/head/sys`).
 ## Decisions
 
 - 2026-12-24 (owner), in place of the decision of 2026-12-22 (one kernel source, `sys` common): the kernels stay apart in this increment, only the headers are common, WEGA gets additions
-  only where something does not work otherwise. Bringing `sys` together: 290, at the very end.
+  only where something does not work otherwise. Bringing `sys` together: 262.
 
 ## Log
 
 - 2026-12-22: planned; rewritten to one kernel source for both systems.
-- 2026-12-24: changed to a kernel per system (owner); the common `sys` moved to 290.
+- 2026-12-24: changed to a kernel per system (owner); the common `sys` moved to 262.
 - 2026-12-24: step 1 begun: 12 of 27 modules of LIB1 byte-identical (`src/zeus/uts/sys`), 7 more differ in frames or one instruction.
 - 2026-12-24: machdep, debug, prf, main and rdwri byte-identical (18 of 27 with srdwr, which waits for the narrowed OLD_D24); trap and sys1 written: every module has its source now.
 - 2026-12-24: subr, sys2, sys4 and lock byte-identical (22 of 27 with srdwr); open: trap, slp, sys1, sig, iget.

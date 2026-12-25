@@ -1,8 +1,8 @@
-# 260 ZEUS 3.21: the manual pages
+# 253 ZEUS 3.21: the manual pages
 
 ## Status
 
-open (with or after the packages they describe). Planned 2026-12-22 (increment 200).
+open (after 250). Planned 2026-12-22 (increment 200) as 260; 253 since 2026-12-25 (owner).
 
 ## Goal
 
@@ -60,3 +60,4 @@ Known (2026-12-23; the names from `CHANGELOG.md`, what the page really says is r
 
 - 2026-12-22: planned.
 - 2026-12-23: the chapter on the German pages (owner).
+- 2026-12-25: moved from 260 to 253, before 255 (owner).
