@@ -95,7 +95,7 @@ stdin: in
 
 == page
 # src: an item longer than the screen: "Type ^f for next page", ^f the next page, <CR> after the last; another key
-# than ^f ends the item
+# than ^f ends the item. The item is the first of the list on both systems (ZEUS has .contents there)
 -- long
 line 1
 line 2
@@ -150,7 +150,7 @@ line 50
 -- in
 l\006\006\015lx:q\015
 -- case
-host: mkdir -p $Z8K_OVERLAY/usr/lib/news && cp long $Z8K_OVERLAY/usr/lib/news/a1
+host: mkdir -p $Z8K_OVERLAY/usr/lib/news && cp long $Z8K_OVERLAY/usr/lib/news/.a1
 step: vnews
 stdin: in
 
@@ -179,10 +179,12 @@ step: vnews
 stdin: in
 
 == unreadable
-# src: an item that cannot be opened: "Cannot open %s"
+# src: an item that cannot be opened: "Cannot open %s" (the user is not root, who may read it)
 -- in
 l:q\015
 -- case
-host: mkdir -p $Z8K_OVERLAY/usr/lib/news && echo secret > $Z8K_OVERLAY/usr/lib/news/a1 && chmod 0 $Z8K_OVERLAY/usr/lib/news/a1
+machine: user 100 10
+host: mkdir -p $Z8K_OVERLAY/usr/lib/news && echo secret > $Z8K_OVERLAY/usr/lib/news/.a1 && chmod 0 $Z8K_OVERLAY/usr/lib/news/.a1
 step: vnews
 stdin: in
+expect: output contains 'Cannot open .a1'

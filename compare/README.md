@@ -750,6 +750,9 @@ of the host (mask it in `after_step`).
 
 **A step ends with `exit=-999` and `timeout`** – it ran longer than `TIMEOUT`. A loop in the case? (In dc, `[lyx]sy lyx`
 loops for ever: a tail call does not nest.)
+The name of a case longer than 12 characters? Its directory is `NAME.0`, and UNIX keeps 14 characters of a name: `pwd` in the guest gives a path that does not
+exist (mkmenu `overwrite-yes`). A list that has other files on ZEUS than on WEGA (vnews: `.contents`)? A runner that says `TIMEOUT of the original` has compared
+nothing: the case is repaired, or the loop is a bug of the original and the case says `expect: exit -999`.
 
 **`processes left running after the last step`** – the case left a process behind (a daemon); the runner kills it after
 20 s, and the case is wrong. Stop it inside the case (`machine: pids`, section 8). Never `kill` a number the run does not

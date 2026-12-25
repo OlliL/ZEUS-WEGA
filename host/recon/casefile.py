@@ -115,7 +115,8 @@ def generate(g, path, default_step, first='t.in', prefix=()):
         if name in names:	# its directory has the name: two would take it from each other
             raise ValueError('%s: two cases %s' % (path, name))
         names.add(name)
-        lines = list(prefix) + lines
+        own = any(l.startswith('machine: user ') for l in lines)	# the user of the case takes the place of the one for all
+        lines = [l for l in prefix if not (own and l.startswith('machine: user '))] + lines
         if not any(l.startswith('step:') for l in lines):
             lines = lines + ['step: ' + default_step]
         text = '\n'.join(lines) + '\n'
