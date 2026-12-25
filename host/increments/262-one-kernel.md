@@ -127,6 +127,7 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
 - The start messages: WEGA keeps its own (the file systems) and gets none of ZEUS's lines; only the line System, Node, Release, Version becomes the same: that of ZEUS, without a space behind the colon, as ZEUS stays byte-identical (2026-12-25).
 - No question, as the program does the same: alloc.c, break.c, pipe.c, sys3.c, text.c, iget.c, lock.c, ureg.c and `becopy` in nami.c are taken from ZEUS (WEGA's `mch.s` gets `becopy`).
 - 1, acct.c and the fork in sys1.c: ZEUS leads, `u.u_ticks = lifetime`, `lifetime - u.u_ticks`. WEGA 3.1 records an elapsed time below one second always (issue #727); a line in the changelog when it is built (2026-12-25).
+- 2, fio.c: ZEUS leads, the last close of the root, pipe or swap device does not call the driver. No effect on WEGA: its `md` has no close routine (2026-12-25).
 
 ## Log
 
