@@ -2,8 +2,8 @@
 
 ## Status
 
-the chosen work (phases A and B) is done, the full run of 2026-12-25 (22:24, `beb799b08`): make, install, directories, ZEUS 1847 identical, 95 open, 0 failed; 53 emulator tests; all corpora green. Open: what still stands in the two tables below, the owner decides what of it is built (then they go to
-"Decided against" or to a later increment). Planned 2026-12-24 (owner). **Entries are added all the time**, by every increment that meets one; the work is done here in one go. It is for ZEUS 3.21 what
+done (2026-12-25): phases A and B, learn on WEGA; the full run of 2026-12-25 (22:24, `beb799b08`) green; what was left stands under "Decided against" (owner).
+Planned 2026-12-24 (owner). It is for ZEUS 3.21 what
 `175-corpora-completeness.md` (method, phases A and B) and `176-missing-devices.md` (devices) were for WEGA 3.1.
 
 ## Goal
@@ -98,35 +98,30 @@ The measurement above is from before 7, 8 and 11.
 
 Proposal (7 and 8 are done): 6 and 2 as the one change of the emulator and the models, then the cases of 1, 5 and 3. Not 4 (no hardware to compare with), 9 only where a program is below 80 %.
 
-## Emulator (`host/z8k-emu`)
-
-| What is missing | Who waits for it | Source of the entry |
-|---|---|---|
-| the core file of a process that dies by a signal | adb (reads only core files a program writes itself) | 175 "Not built" |
-| read and write errors of a floppy (files have them: `machine: space`, `machine: bad`; whether `bad` on the image is enough is not measured) | dosmkdir (1017 instructions not reached in all), dosrmdir (292), tar readarchiv | `findings.json` |
-| formatting a floppy (the format program of the 8-bit part) | tar writearchiv | 176, `findings.json` |
-| the search permission of the directories along a path, for the user of the machine | no witness yet | README, "Users" |
-| the limit of all the memory of a process (umemory); the traps of the MMU for other reasons; EDEADLOCK; ".." above a mounted directory, writing to a mounted file system | no witness yet | README |
+## Built in between
 
 Built before the rest (2026-12-24, with the change reserv needed: a node of mode 0 stays a node): `machine: fail PROG CALL N [ERRNO]` (fork, pipe, break or a number fails; its cases for the
 programs whose common reason names such calls are still to be written, phase B; the first in line: the SCCS commands, cc, scc); `step: PROG < FILE`; the runner ends its emulators when it is stopped,
 prints a DIFF that is no text, and waits longer for a daemon under load (`settle`).
-
-## Runner, models, tools and cases
-
-| What is missing | Who waits for it | Source of the entry |
-|---|---|---|
-| an answering peer (`machine: line tty2 SCRIPT` could play it; a case, perhaps nothing to build) | talk (timout, ex) | 176, `findings.json` |
-| tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |
-| more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
-| files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
-| learn on WEGA has no corpus (still open; an `ORIG` of ZEUS in the tree of WEGA, side `zeus` of A4, would now give one): the original of ZEUS speaks English, ours German. The cases of compare/learn with the texts taken out, or the walk over all lessons and the sample programs of the course C as answers (done by hand 2026-12-24) | learn | 240 |
 
 ## Decided against
 
 - The devices mt, rd, cpu2 and usr1..6: no program has code of its own for them (owner 2026-12-21, 176).
 - stty, gtty (31, 32), bpt (40), syslock (53): no program of the tree is known to use them (175; to look at again for the programs only ZEUS has).
 - A machine without /dev (devnm) or without /dev/kmem (timex): not worth it (175).
+- The ICP board, and what was still open in the lists of the emulator and of the cases (owner 2026-12-25):
+
+  | What | Who would use it | Source of the entry |
+  |---|---|---|
+  | the core file of a process that dies by a signal | adb (reads only core files a program writes itself) | 175 "Not built" |
+  | read and write errors of a floppy (files have them: `machine: space`, `machine: bad`; whether `bad` on the image is enough is not measured) | dosmkdir (1017 instructions not reached in all), dosrmdir (292), tar readarchiv | `findings.json` |
+  | formatting a floppy (the format program of the 8-bit part) | tar writearchiv | 176, `findings.json` |
+  | the search permission of the directories along a path, for the user of the machine | no witness yet | README, "Users" |
+  | the limit of all the memory of a process (umemory); the traps of the MMU for other reasons; EDEADLOCK; ".." above a mounted directory, writing to a mounted file system | no witness yet | README |
+  | an answering peer (`machine: line tty2 SCRIPT` could play it; a case, perhaps nothing to build) | talk (timout, ex) | 176, `findings.json` |
+  | tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |
+  | more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
+  | files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
 
 ## Done when
 
@@ -146,3 +141,6 @@ Each mark then has one of three kinds: proved by ZEUS, proved by ZEUS in the env
 - 2026-12-25: the first full runs after A6 were red by cases that had never tested anything or depended on the load, all repaired: a case that stood still until the time limit on both sides had counted as
   "identical" (dc, mkmenu, vnews; nroffv7 `.pm`: a bug of the original, issue #752); pburn: a word at an odd address (issue #238 corrected); writing to a terminal line whose other end is gone gave SIGPIPE (uucico);
   a call hung up before a character has gone left a log or not (ct); csh ends, learn interrupt. adventure: the files of a `make -j` were saved with the game.
+- 2026-12-25: learn on WEGA: `NEW_IN_WEGA` of `corpusrun.py`: a program WEGA 3.1 did not have runs on WEGA against the original of ZEUS, both in the tree of WEGA; `compare/learn/corpus.py` puts each German
+  message back into the English one of the same name. The 16 cases of ZEUS, `tee-wega` and 8 on the installed courses (C with its object file, #681): 25 identical. ff, 300, which, last and the games could use it too.
+  The runner has changed, so the store `.corpus` is cold for the next full run.

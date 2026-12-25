@@ -55,11 +55,11 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | done |
 | 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | done |
 | 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | done 2026-12-25 |
-| 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | the chosen work done, full run green; the owner decides on the rest of its tables |
-| 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open (after 255); step 1 (the analysis) done |
+| 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | done |
+| 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open, next; step 1 (the analysis) done |
 | 270 | [ZEUS 3.21: the installation tape and the disk](270-zeus-release.md) | done |
 | 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | done |
-| 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open (after 255, 262) |
+| 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open (after 262) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 275) |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | open (after 280) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 300) |
@@ -69,7 +69,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
 1. 250 is done. **253**: the doubtful places of the German pages are to be read by the owner (list in its file).
-2. **255**: what was chosen is done, the full run is green (2026-12-25); the owner decides on the entries still in its tables. 270 and 272 are done. Then 262 (one `sys` for both kernels; four questions to
+2. 255, 270 and 272 are done (2026-12-25). Then 262 (one `sys` for both kernels; four questions to
    the owner at the end of "The differences"), 275 (release).
 
 Decisions of the owner that are due at the end of 3.21 (275): whether WEGA gets crash, frec and volcopy, and keeps its own tar, dump, dumpdir and restor.
