@@ -1999,3 +1999,59 @@ exit 0
 -- case
 machine: pids
 step: sh s
+
+== directory
+# src do_file: every s-file of a directory; the names from the standard input, which then needs -y; a directory that cannot be read
+-- mk
+for i in a b; do admin -n -i$i d/s.$i; done; echo x > d/kein
+-- a
+one
+-- b
+two
+-- names
+d/s.a
+d/kein
+d/s.b
+-- case
+host: mkdir d leer
+step: /bin/sh mk
+step: /usr/bin/cdc -r1.1 -yalle d
+step: /usr/bin/cdc -r1.1 -yliste -
+stdin: names
+step: /usr/bin/cdc -r1.1 -
+stdin: names
+expect: output contains '(de16)'
+step: /usr/bin/cdc -r1.1 -yleer leer
+step: /bin/cat d/s.a
+
+== locked
+# src permiss, ck_lock, finduser: the lock, the lowest release and the list of users hold for rmdel and cdc too
+-- a
+one
+-- case
+step: /usr/bin/admin -n -ia -fl1 s.a
+step: /usr/bin/cdc -r1.1 -yx s.a
+step: /usr/bin/rmdel -r1.1 s.a
+step: /usr/bin/admin -dl1 -ff2 s.a
+step: /usr/bin/cdc -r1.1 -yx s.a
+step: /usr/bin/admin -df -fla s.a
+step: /usr/bin/cdc -r1.1 -yx s.a
+step: /usr/bin/admin -dla s.a
+step: /usr/bin/admin -abin s.a
+step: /usr/bin/cdc -r1.1 -yx s.a
+step: /usr/bin/rmdel -r1.1 s.a
+
+== long-answer
+# src getresp: comments over several lines with \, a line that is too long, an answer that is too long
+-- a
+one
+-- case
+host: printf 'erste \\\nzweite\n' > k1; head -c 600 /dev/zero | tr '\0' x > k2; echo >> k2; (for i in 1 2 3 4; do head -c 200 /dev/zero | tr '\0' y; echo '\'; done; echo) > k3
+step: /usr/bin/admin -n -ia s.a
+step: /usr/bin/cdc -r1.1 s.a
+stdin: k1
+step: /usr/bin/cdc -r1.1 s.a
+stdin: k2
+step: /usr/bin/cdc -r1.1 s.a
+stdin: k3
+step: /usr/bin/prs -d:C: s.a

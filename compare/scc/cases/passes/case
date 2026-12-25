@@ -1,0 +1,18 @@
+# src await, callsys, doexec, load, fatal: a pass ended by a signal (with and without core), one that ends with an error,
+# one that is not there (one that writes nothing: cas never ends on an empty file, issue #62); a loader that fails or is not there; -c, -S, -O (the passes: scripts without a #! line)
+system: zeus
+host: chmod 755 p*
+step: scc -T1./pkill -c a.c
+step: scc -T1./pill -c a.c
+step: scc -T1./pexit -c a.c b.c
+step: scc -Tp./fehlt -c a.c
+step: scc -T1./fehlt -c a.c
+step: scc -Ta./pexit -c a.c
+step: scc -Ta./fehlt -c a.c
+step: scc -O -To./pexit -c a.c
+step: scc -Tl./fehlt -o prog a.c
+step: scc -Tl./pexit -o prog a.c
+step: scc -Tl./pexit a.c b.c
+step: scc -c a.c nichtda.c
+step: scc -S a.c
+step: scc -c a.xyz

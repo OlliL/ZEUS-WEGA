@@ -36,6 +36,8 @@ def normalize(what, data):
         for root in (paths.ZEUS_ROOT, os.environ.get('WEGA_ROOT')):     # crt0 and libc of the host driver below the tree it runs on (SYSTEM)
             if root:
                 data = data.replace(root.rstrip('/') + '/lib/', '/lib/').replace(root.rstrip('/') + '/z/', '/z/')
+        data = re.sub(r'(Termination code : )20?(?=\d+ )', r'\1', data)	# the host writes a core, the emulator does not
+        data = re.sub(r'(?m)^(/bin/)?mv: .*/tmp/cc\.-?[0-9]+\.o.*$', 'mv: no /tmp/cc.PID.o', data)	# the words of the host's mv
         return re.sub(r'cc\.-?[0-9]+', 'cc.PID', data)
     return data
 

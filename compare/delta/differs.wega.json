@@ -1,17 +1,14 @@
 {
  "lists": {
-  "diff": [
-   "+Inex conflict begins at line 4 (co12)",
-   "+Inex conflict ends at line 5 (co13)"
-  ],
-  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA (the user in the p-file)"
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
+ },
+ "ranges": {
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "terminal": {
-  "diff": [
-   "-2.3 :MR: the comment\r",
-   "+2.3 mr1\r",
-   "+ the comment\r"
-  ],
-  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA (the user in the p-file)"
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  }
 }
