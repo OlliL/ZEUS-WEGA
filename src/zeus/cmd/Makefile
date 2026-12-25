@@ -26,7 +26,7 @@ AS = as
 CRT = ../../common/lib/libc/nonseg/crt
 
 PROGS = dump frec mktape model reserv restor sysgen tar volcopy wbz
-SUBDIRS = BOOT0 crash icp learn
+SUBDIRS = BOOT0 crash icp learn standalone
 
 all: $(PROGS)
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all) || exit 1 ; done
@@ -144,6 +144,7 @@ crt0-dump.o crt0-frec.o crt0-mktape.o crt0-model.o crt0-reserv.o crt0-restor.o c
 # what is on the installation tape only (host/release/zeus-images.sh)
 tape:
 	cd BOOT0 ; $(MAKE) tape TAPE=$(TAPE)
+	cd standalone ; $(MAKE) tape TAPE=$(TAPE)
 
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc $(PREFIX)/usr/bin $(PREFIX)/usr/pub

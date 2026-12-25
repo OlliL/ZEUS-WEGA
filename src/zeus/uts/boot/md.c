@@ -5,6 +5,8 @@
 #include <sys/inode.h>
 #include "saio.h"
 
+extern long bsbase;		/* the physical address of this program: M.s, srt0.s */
+
 char	mdwstr[] = "@[$]md.c		Rev : 4.7	06/28/84 17:50:22";
 
 /* the controller, as in ../dev/md.c */
@@ -19,7 +21,6 @@ char	mdwstr[] = "@[$]md.c		Rev : 4.7	06/28/84 17:50:22";
 #define	NMD	4
 #define	TIMEOUT	0xffff
 
-extern long physbase;
 
 struct opkt {			/* packet of firmware 1.xx	*/
 	int	p_cmd;
@@ -43,7 +44,7 @@ struct {
 		struct opkt o[NMD];
 		struct npkt n[NMD];
 	} p;
-} mdpkt;
+} pack_buf;
 
 struct oparam {
 	unsigned	o_x;
@@ -64,7 +65,7 @@ union {
 	struct nparam n[NMD];
 } param_buf;
 
-int	newpkt = 1;		/* 0: firmware 1.xx, short packets */
+static int	newpkt = 1;		/* 0: firmware 1.xx, short packets */
 
 mdopen(io)
 register struct iob *io;
@@ -76,18 +77,18 @@ register struct iob *io;
 
 	if (first == 0) {
 		mask = 3 << io->i_unit * 2;
-		while (mdpkt.p_go & mask)
+		while (pack_buf.p_go & mask)
 			;
-		pa = (unsigned)&mdpkt + physbase;
+		pa = (unsigned)&pack_buf + bsbase;
 		for (i = 0; i < NMD; i++) {
-			mdpkt.p.n[i].p_cmd = -1;
-			mdpkt.p.n[i].p_blk = -1;
-			mdpkt.p.n[i].p_cnt = -1;
-			mdpkt.p.n[i].p_adrl = -1;
-			mdpkt.p.n[i].p_adrh = -1;
-			mdpkt.p.n[i].p_stat = -1;
+			pack_buf.p.n[i].p_cmd = -1;
+			pack_buf.p.n[i].p_blk = -1;
+			pack_buf.p.n[i].p_cnt = -1;
+			pack_buf.p.n[i].p_adrl = -1;
+			pack_buf.p.n[i].p_adrh = -1;
+			pack_buf.p.n[i].p_stat = -1;
 		}
-		mdpkt.p_go = -1;
+		pack_buf.p_go = -1;
 		do {
 			out(MDGO, RESET);
 			i = 0;
@@ -100,12 +101,12 @@ register struct iob *io;
 			out(MDGO, (int)pa);
 			tries = 0;
 			err = 0;
-			while (mdpkt.p_go) {
+			while (pack_buf.p_go) {
 				i = 0;
 				while (++i < TIMEOUT)
 					;
 				if (++tries >= 180) {
-					printf("md reset time out 0x%x\n", mdpkt.p_go);
+					printf("md reset time out 0x%x\n", pack_buf.p_go);
 					err++;
 					break;
 				}
@@ -118,17 +119,17 @@ register struct iob *io;
 		i = 0;
 		while (++i < TIMEOUT)
 			;
-		if ((mdpkt.p_go & 0xff00) == 0x100)
+		if ((pack_buf.p_go & 0xff00) == 0x100)
 			newpkt = 0;
 		else
 			newpkt = 1;
-		mdpkt.p_go = 0;
+		pack_buf.p_go = 0;
 		if (newpkt == 0) {
-			stat = mdpkt.p.o[io->i_unit].p_stat;
-			cmd = mdpkt.p.o[io->i_unit].p_cmd;
+			stat = pack_buf.p.o[io->i_unit].p_stat;
+			cmd = pack_buf.p.o[io->i_unit].p_cmd;
 		} else {
-			stat = mdpkt.p.n[io->i_unit].p_stat;
-			cmd = mdpkt.p.n[io->i_unit].p_cmd;
+			stat = pack_buf.p.n[io->i_unit].p_stat;
+			cmd = pack_buf.p.n[io->i_unit].p_cmd;
 		}
 		if (stat & ERRS && (cmd & DONE) == 0) {
 			printf("md reset error 0x%x\n", stat);
@@ -137,33 +138,33 @@ register struct iob *io;
 		mask = 0;
 		for (i = 0; i < NMD; i++) {
 			mask |= 3 << i * 2;
-			mdpkt.p_go |= 1 << i * 2;
+			pack_buf.p_go |= 1 << i * 2;
 			if (newpkt == 0) {
-				mdpkt.p.o[i].p_cmd = 0;
-				mdpkt.p.o[i].p_blk = 0;
-				mdpkt.p.o[i].p_cnt = 0;
-				mdpkt.p.o[i].p_adrl = 0;
-				mdpkt.p.o[i].p_adrh = 0;
-				mdpkt.p.o[i].p_stat = 0;
+				pack_buf.p.o[i].p_cmd = 0;
+				pack_buf.p.o[i].p_blk = 0;
+				pack_buf.p.o[i].p_cnt = 0;
+				pack_buf.p.o[i].p_adrl = 0;
+				pack_buf.p.o[i].p_adrh = 0;
+				pack_buf.p.o[i].p_stat = 0;
 			} else {
-				mdpkt.p.n[i].p_cmd = 0;
-				mdpkt.p.n[i].p_blk = 0;
-				mdpkt.p.n[i].p_cnt = 0;
-				mdpkt.p.n[i].p_adrl = 0;
-				mdpkt.p.n[i].p_adrh = 0;
-				mdpkt.p.n[i].p_stat = 0;
+				pack_buf.p.n[i].p_cmd = 0;
+				pack_buf.p.n[i].p_blk = 0;
+				pack_buf.p.n[i].p_cnt = 0;
+				pack_buf.p.n[i].p_adrl = 0;
+				pack_buf.p.n[i].p_adrh = 0;
+				pack_buf.p.n[i].p_stat = 0;
 			}
 		}
 		out(MDGO, 0);
-		while (mdpkt.p_go & mask)
+		while (pack_buf.p_go & mask)
 			;
 		for (i = 0; i < NMD; i++) {
 			if (newpkt == 0) {
-				stat = mdpkt.p.o[i].p_stat;
-				cmd = mdpkt.p.o[i].p_cmd;
+				stat = pack_buf.p.o[i].p_stat;
+				cmd = pack_buf.p.o[i].p_cmd;
 			} else {
-				stat = mdpkt.p.n[i].p_stat;
-				cmd = mdpkt.p.n[i].p_cmd;
+				stat = pack_buf.p.n[i].p_stat;
+				cmd = pack_buf.p.n[i].p_cmd;
 			}
 			if ((stat & ERRS) == 0 || cmd & DONE)
 				ok = 1;
@@ -175,41 +176,41 @@ register struct iob *io;
 				param_buf.n[i].n_ok = ok;
 		}
 		mask = 0;
-		mdpkt.p_go = 0;
+		pack_buf.p_go = 0;
 		for (i = 0; i < NMD; i++) {
 			if (newpkt == 0 && param_buf.o[i].o_ok == 1 || newpkt == 1 && param_buf.n[i].n_ok == 1) {
 				mask |= 3 << i * 2;
-				mdpkt.p_go |= 1 << i * 2;
+				pack_buf.p_go |= 1 << i * 2;
 				if (newpkt == 0) {
-					mdpkt.p.o[i].p_cmd = SIZE;
-					mdpkt.p.o[i].p_blk = 0;
-					mdpkt.p.o[i].p_cnt = 0;
-					pp = (unsigned)&param_buf.o[i] + physbase;
-					mdpkt.p.o[i].p_adrl = (int)pp;
-					mdpkt.p.o[i].p_adrh = (int)(pp >> 16) & 0xff;
-					mdpkt.p.o[i].p_stat = 0;
+					pack_buf.p.o[i].p_cmd = SIZE;
+					pack_buf.p.o[i].p_blk = 0;
+					pack_buf.p.o[i].p_cnt = 0;
+					pp = (unsigned)&param_buf.o[i] + bsbase;
+					pack_buf.p.o[i].p_adrl = (int)pp;
+					pack_buf.p.o[i].p_adrh = (int)(pp >> 16) & 0xff;
+					pack_buf.p.o[i].p_stat = 0;
 				} else {
-					mdpkt.p.n[i].p_cmd = SIZE;
-					mdpkt.p.n[i].p_blk = 0;
-					mdpkt.p.n[i].p_cnt = 0;
-					pp = (unsigned)&param_buf.n[i] + physbase;
-					mdpkt.p.n[i].p_adrl = (int)pp;
-					mdpkt.p.n[i].p_adrh = pp >> 16 & 0xff;
-					mdpkt.p.n[i].p_stat = 0;
+					pack_buf.p.n[i].p_cmd = SIZE;
+					pack_buf.p.n[i].p_blk = 0;
+					pack_buf.p.n[i].p_cnt = 0;
+					pp = (unsigned)&param_buf.n[i] + bsbase;
+					pack_buf.p.n[i].p_adrl = (int)pp;
+					pack_buf.p.n[i].p_adrh = pp >> 16 & 0xff;
+					pack_buf.p.n[i].p_stat = 0;
 				}
 			}
 		}
 		out(MDGO, 0);
-		while (mdpkt.p_go & mask)
+		while (pack_buf.p_go & mask)
 			;
 		for (i = 0; i < NMD; i++) {
 			if (newpkt == 0 && param_buf.o[i].o_ok == 1 || newpkt == 1 && param_buf.n[i].n_ok == 1) {
 				if (newpkt == 0) {
-					stat = mdpkt.p.o[i].p_stat;
-					cmd = mdpkt.p.o[i].p_cmd;
+					stat = pack_buf.p.o[i].p_stat;
+					cmd = pack_buf.p.o[i].p_cmd;
 				} else {
-					stat = mdpkt.p.n[i].p_stat;
-					cmd = mdpkt.p.n[i].p_cmd;
+					stat = pack_buf.p.n[i].p_stat;
+					cmd = pack_buf.p.n[i].p_cmd;
 				}
 				if ((stat & ERRS) == 0 || cmd & DONE)
 					ok = 1;
@@ -242,34 +243,34 @@ register struct iob *io;
 	mask = 3 << io->i_unit * 2;
 	bn = io->i_bn;
 	count = io->i_cc;
-	addr = (unsigned)io->i_ma + physbase;
+	addr = (unsigned)io->i_ma + bsbase;
 	while (count) {
 		n = count < 512 ? count : 512;
 		if (newpkt == 0) {
-			mdpkt.p.o[io->i_unit].p_cmd = func == WRITE ? MDWRITE : MDREAD;
-			mdpkt.p.o[io->i_unit].p_blk = (int)bn;
-			mdpkt.p.o[io->i_unit].p_cnt = n + 511 >> 9 & 0x7f;
-			mdpkt.p.o[io->i_unit].p_adrl = (int)addr;
-			mdpkt.p.o[io->i_unit].p_adrh = (int)(addr >> 16) & 0xff;
-			mdpkt.p.o[io->i_unit].p_stat = 0;
+			pack_buf.p.o[io->i_unit].p_cmd = func == WRITE ? MDWRITE : MDREAD;
+			pack_buf.p.o[io->i_unit].p_blk = (int)bn;
+			pack_buf.p.o[io->i_unit].p_cnt = n + 511 >> 9 & 0x7f;
+			pack_buf.p.o[io->i_unit].p_adrl = (int)addr;
+			pack_buf.p.o[io->i_unit].p_adrh = (int)(addr >> 16) & 0xff;
+			pack_buf.p.o[io->i_unit].p_stat = 0;
 		} else {
-			mdpkt.p.n[io->i_unit].p_cmd = func == WRITE ? MDWRITE : MDREAD;
-			mdpkt.p.n[io->i_unit].p_blk = bn;
-			mdpkt.p.n[io->i_unit].p_cnt = n + 511 >> 9 & 0x7fL;
-			mdpkt.p.n[io->i_unit].p_adrl = (int)addr;
-			mdpkt.p.n[io->i_unit].p_adrh = addr >> 16 & 0xff;
-			mdpkt.p.n[io->i_unit].p_stat = 0;
+			pack_buf.p.n[io->i_unit].p_cmd = func == WRITE ? MDWRITE : MDREAD;
+			pack_buf.p.n[io->i_unit].p_blk = bn;
+			pack_buf.p.n[io->i_unit].p_cnt = n + 511 >> 9 & 0x7fL;
+			pack_buf.p.n[io->i_unit].p_adrl = (int)addr;
+			pack_buf.p.n[io->i_unit].p_adrh = addr >> 16 & 0xff;
+			pack_buf.p.n[io->i_unit].p_stat = 0;
 		}
-		mdpkt.p_go |= 1 << io->i_unit * 2;
+		pack_buf.p_go |= 1 << io->i_unit * 2;
 		out(MDGO, 0);
-		while (mdpkt.p_go & mask)
+		while (pack_buf.p_go & mask)
 			;
 		if (newpkt == 0) {
-			stat = mdpkt.p.o[io->i_unit].p_stat;
-			cmd = mdpkt.p.o[io->i_unit].p_cmd;
+			stat = pack_buf.p.o[io->i_unit].p_stat;
+			cmd = pack_buf.p.o[io->i_unit].p_cmd;
 		} else {
-			stat = mdpkt.p.n[io->i_unit].p_stat;
-			cmd = mdpkt.p.n[io->i_unit].p_cmd;
+			stat = pack_buf.p.n[io->i_unit].p_stat;
+			cmd = pack_buf.p.n[io->i_unit].p_cmd;
 		}
 		if ((stat & ERRS) == 0 || cmd & DONE) {
 			count -= n;
@@ -287,7 +288,7 @@ register struct iob *io;
 	return(io->i_cc);
 }
 
-mdioctl(io, cmd)
+mdcommand(io, cmd)
 register struct iob *io;
 register cmd;
 {

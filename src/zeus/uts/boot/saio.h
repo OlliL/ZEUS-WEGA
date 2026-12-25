@@ -1,5 +1,5 @@
 /*
- * saio.h of the boot program (ZEUS 3.21): as <saio.h>, with an ioctl in the device switch and 8 files. Not shipped.
+ * saio.h of the boot program and the stand-alone programs (ZEUS 3.21): as <saio.h>, with physbase for segflag, an ioctl in the device switch and 8 files. Not shipped.
  */
 /*
  * header file for standalone package
@@ -63,7 +63,7 @@ daddr_t	blknos[NBUFS];
 struct	iob iob[NFILES];
 
 /*
- * Set to which 32Kw segment the code is physically running in.
+ * The physical address the program runs at.
  * Must be set by the users main (or there abouts).
  */
-int	segflag;
+long	physbase;

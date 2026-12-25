@@ -5,7 +5,9 @@
 #include <sys/inode.h>
 #include "saio.h"
 
-char	zdwstr[] = "@[$]zd.c		Rev : 4.1	06/28/84 17:45:55";
+extern long bsbase;		/* the physical address of this program: M.s, srt0.s */
+
+char	zdbasfwstr[] = "@[$]zd.c		Rev : 4.1	06/28/84 17:45:55";
 
 /* registers of the controller, as in ../dev/zd.c */
 #define	ZDCMD	0
@@ -30,8 +32,7 @@ struct drive {
 	int	d_flag;
 } drive[NZD];
 
-extern unsigned zdbase;
-extern long physbase;
+extern unsigned zdioaddr;
 
 zdstrategy(io, func)
 register struct iob *io;
@@ -45,11 +46,11 @@ register struct iob *io;
 		drive[i].d_head = 3;
 		drive[i].d_sec = 24;
 	}
-	addr = (unsigned)drive + physbase;
-	outb(zdbase + ZDADRL, (int)(addr & 0xff));
-	outb(zdbase + ZDADRM, (int)(addr >> 8 & 0xff));
-	outb(zdbase + ZDADRH, (int)(addr >> 16 & 0xff));
-	zdcommand(0x16);
+	addr = (unsigned)drive + bsbase;
+	outb(zdioaddr + ZDADRL, (int)(addr & 0xff));
+	outb(zdioaddr + ZDADRM, (int)(addr >> 8 & 0xff));
+	outb(zdioaddr + ZDADRH, (int)(addr >> 16 & 0xff));
+	polled_command(0x16);
 	unit = io->i_unit;
 	secs = drive[unit].d_sec;
 	heads = drive[unit].d_head;
@@ -57,38 +58,38 @@ register struct iob *io;
 	retry = 0;
 	bn = io->i_bn;
 	count = io->i_cc;
-	addr = (unsigned)io->i_ma + physbase;
+	addr = (unsigned)io->i_ma + bsbase;
 	while (count) {
 		n = count < 512 ? count : 512;
-		out(zdbase + ZDUNIT, unit);
-		out(zdbase + ZDHEAD, bn / secs % heads);
-		out(zdbase + ZDCYLL, (cyl = bn / spc) & 0xff);
-		out(zdbase + ZDCYLH, cyl >> 8 & 0xff);
-		out(zdbase + ZDSEC, bn % secs);
-		out(zdbase + ZDCNTL, n >> 1 & 0xff);
-		out(zdbase + ZDCNTH, n >> 1 >> 8 & 0xff);
-		out(zdbase + ZDADRL, (int)(addr & 0xfe));
-		out(zdbase + ZDADRM, (int)(addr >> 8 & 0xff));
-		out(zdbase + ZDADRH, (int)(addr >> 16 & 0xff));
-		out(zdbase, func == WRITE ? 2 : 1);
-		while ((in(zdbase + ZDSTAT) & 0x80) == 0)
+		out(zdioaddr + ZDUNIT, unit);
+		out(zdioaddr + ZDHEAD, bn / secs % heads);
+		out(zdioaddr + ZDCYLL, (cyl = bn / spc) & 0xff);
+		out(zdioaddr + ZDCYLH, cyl >> 8 & 0xff);
+		out(zdioaddr + ZDSEC, bn % secs);
+		out(zdioaddr + ZDCNTL, n >> 1 & 0xff);
+		out(zdioaddr + ZDCNTH, n >> 1 >> 8 & 0xff);
+		out(zdioaddr + ZDADRL, (int)(addr & 0xfe));
+		out(zdioaddr + ZDADRM, (int)(addr >> 8 & 0xff));
+		out(zdioaddr + ZDADRH, (int)(addr >> 16 & 0xff));
+		out(zdioaddr, func == WRITE ? 2 : 1);
+		while ((in(zdioaddr + ZDSTAT) & 0x80) == 0)
 			;
-		if ((in(zdbase + ZDSTAT) & 1) == 0) {
+		if ((in(zdioaddr + ZDSTAT) & 1) == 0) {
 			printf("zd: command rejected\n");
 			return(-1);
 		}
-		while ((in(zdbase + ZDSTAT) & 8) == 0)
+		while ((in(zdioaddr + ZDSTAT) & 8) == 0)
 			;
-		if (in(zdbase + ZDSTAT) & 4) {
-			out(zdbase + ZDUNIT, io->i_unit);
-			out(zdbase, 4);
-			while ((in(zdbase + ZDSTAT) & 0x80) == 0)
+		if (in(zdioaddr + ZDSTAT) & 4) {
+			out(zdioaddr + ZDUNIT, io->i_unit);
+			out(zdioaddr, 4);
+			while ((in(zdioaddr + ZDSTAT) & 0x80) == 0)
 				;
-			if ((in(zdbase + ZDSTAT) & 1) == 0) {
+			if ((in(zdioaddr + ZDSTAT) & 1) == 0) {
 				printf("zd: command rejected\n");
 				return(-1);
 			}
-			while ((in(zdbase + ZDSTAT) & 8) == 0)
+			while ((in(zdioaddr + ZDSTAT) & 8) == 0)
 				;
 			if (retry)
 				printf("zd: io error\n");
@@ -105,20 +106,20 @@ register struct iob *io;
 	return(io->i_cc);
 }
 
-zdcommand(cmd)
+polled_command(cmd)
 char cmd;
 {
 	char status;
 
-	outb(zdbase, cmd);
-	while ((inb(zdbase + ZDSTAT) & 0x80) == 0)
+	outb(zdioaddr, cmd);
+	while ((inb(zdioaddr + ZDSTAT) & 0x80) == 0)
 		;
-	status = inb(zdbase + ZDSTAT);
+	status = inb(zdioaddr + ZDSTAT);
 	if (status & 2) {
 		printf("zd: command rejected : %x\n", (unsigned char)cmd);
 		return(-1);
 	}
-	while ((inb(zdbase + ZDSTAT) & 8) == 0)
+	while ((inb(zdioaddr + ZDSTAT) & 8) == 0)
 		;
 	return(0);
 }

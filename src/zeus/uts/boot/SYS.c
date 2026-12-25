@@ -8,7 +8,7 @@
 #include <sys/dir.h>
 #include "saio.h"
 
-char	syswstr[] = "@[$]SYS.c		Rev : 4.1	06/28/84 17:39:50";
+char	SYSwstr[] = "@[$]SYS.c		Rev : 4.1	06/28/84 17:39:50";
 
 static
 openi(n,io)

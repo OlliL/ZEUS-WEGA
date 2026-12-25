@@ -35,7 +35,7 @@ _currclk::
 	.word	0
 swreg:
 	.word	0
-_cputype::				// 1: an HPCPU
+_hpcpu::				// 1: an HPCPU
 	.byte	0
 hpcpu2:
 	.byte	0
@@ -45,7 +45,7 @@ _manboot::				// 1: ask for the program
 	.word	0
 _fppon::
 	.word	0
-_physbase::
+_bsbase::
 	.long	0
 _isseg::
 	.word	0
@@ -69,7 +69,7 @@ start:
 	ld	swreg,r7
 	bit	r7,#0
 	jr	eq,nohpcpu
-	incb	_cputype,#1
+	incb	_hpcpu,#1
 	bit	r7,#1
 	jr	eq,nohpcpu
 	ld	r0,#%1000
@@ -104,7 +104,7 @@ nohpcpu:
 	inc	r0,#1
 	soutb	STACK_MMU,rl0
 	ld	r0,#%000B
-	testb	_cputype
+	testb	_hpcpu
 	jr	eq,setscr
 	testb	hpcpu2
 	jr	eq,setscr
@@ -138,7 +138,7 @@ size:					// find the end of the memory: write and read a word at every 256 byte
 	ldk	r0,#0
 	ld	r1,r10
 	slll	rr0,#8
-	ldl	_physbase,rr0
+	ldl	_bsbase,rr0
 	ld	@r15,r10
 	ld	r7,#MYSEG
 	ld	r6,r15

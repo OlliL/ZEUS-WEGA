@@ -42,28 +42,28 @@ nullsys()
 }
 
 int	zdstrategy();
-int	ctstrategy(), ctopen(), ctclose(), ctioctl();
-int	smdstrategy(), smdopen(), smdioctl();
-int	mdstrategy(), mdopen(), mdioctl();
-int	mtstrategy(), mtopen(), mtclose(), mtioctl();
+int	ctstrategy(), ctopen(), ctclose(), ctcommand();
+int	smdstrategy(), smdopen(), smdcommand();
+int	mdstrategy(), mdopen(), mdcommand();
+int	mtstrategy(), mtopen(), mtclose(), mtcommand();
 
 struct devsw devsw[] = {
 	"zd",	zdstrategy,	nullsys,	nullsys,	nullsys,
-	"ct",	ctstrategy,	ctopen,		ctclose,	ctioctl,
-	"smd",	smdstrategy,	smdopen,	nullsys,	smdioctl,
-	"md",	mdstrategy,	mdopen,		nullsys,	mdioctl,
-	"mt",	mtstrategy,	mtopen,		mtclose,	mtioctl,
+	"ct",	ctstrategy,	ctopen,		ctclose,	ctcommand,
+	"smd",	smdstrategy,	smdopen,	nullsys,	smdcommand,
+	"md",	mdstrategy,	mdopen,		nullsys,	mdcommand,
+	"mt",	mtstrategy,	mtopen,		mtclose,	mtcommand,
 	0,	0,		0,		0,		0
 };
 
 /* the serial ports of the console, the addresses of the controllers */
 struct {
 	int	s_port, s_x;		/* s_x: not used */
-} sioport[2] = {
+} ttyaddrs[2] = {
 	0xff81, 0xffa1,
 	0xff83, 0xffa3
 };
-int	sioauto = 0;			/* not used; its name is guessed */
+int	pdisk = 0;			/* not used */
 int	console = 1;
-int	ctbase = 0x40;			/* not used: ct has the number itself */
-unsigned zdbase = 0x8000;
+int	ctioaddr = 0x40;			/* not used: ct has the number itself */
+unsigned zdioaddr = 0x8000;

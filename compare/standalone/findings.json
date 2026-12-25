@@ -1,0 +1,151 @@
+{
+ "schema": "functions: name (with its program in front) -> file (below src/zeus/cmd/standalone), status, note (by hand), symptoms. The programs have their symbols: all names are those of the original, the static ones and the locals are guessed. The modules of ../../uts/boot are in compare/bootzeus. No corpus: they run without a system.",
+ "compiler": "ccvq -O; srt0: cas",
+ "binary": "the files 2 to 4 of the installation tape of ZEUS 3.21: sawbz, samkfs, sarestor (not installed)",
+ "functions": {
+  "start": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "_ret": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "otirb": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "outb": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "inb": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "out": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "in": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "printf": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "get_sys": {
+   "file": "srt0.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs main": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "the interleave is copied into string without a zero: issue #736. The tail of mkfs (argc >= 5) is dead: argc is 0",
+   "symptoms": []
+  },
+  "samkfs cfile": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs gmode": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs getnum": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs getstr": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs rdfs": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs wtfs": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs alloc": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs bfree": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs entry": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs newblk": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs getch": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs bflist": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "samkfs iput": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "utime is 0: issue #736",
+   "symptoms": []
+  },
+  "samkfs badblk": {
+   "file": "samkfs.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

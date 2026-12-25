@@ -173,7 +173,7 @@ Remedy:
      hit; compare the number of functions.
 Examples (150, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
   adb chkget, adb doprnt, adb printregs, adb endpcs, at filename, awk cgotofn, bcheck check, bootzeus getb0, bootzeus
-  sioinit, bootzeus mtioctl, bootzeus mdstrategy, cas opneg, cas opplus, cas asmrel, chkin keyword, chkout putline,
+  ttyinit, bootzeus mtcommand, bootzeus mdstrategy, cas opneg, cas opplus, cas asmrel, chkin keyword, chkout putline,
   codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse
   tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, crash rduarea, crash prod, csh process, csh echo,
   csh setenv, csh glob, csh dobackp, date main, datem date, datem tim, df printit, dumpzeus flusht, expr advance, flow

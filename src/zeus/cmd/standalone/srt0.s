@@ -116,8 +116,8 @@ _printf::
 	inc	r15,#12
 	jp	@r2
 
-// get_sysconf(): the switches into syscon
-_get_sysconf::
+// get_sys(): the switches into syscon
+_get_sys::
 	in	r7,SWITCH
 	ld	_syscon,r7
 	ret

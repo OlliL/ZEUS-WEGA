@@ -5,6 +5,8 @@
 #include <sys/inode.h>
 #include "saio.h"
 
+extern long bsbase;		/* the physical address of this program: M.s, srt0.s */
+
 char	ctwstr[] = "@[$]ct.c		Rev : 4.3	06/28/84 17:46:56";
 
 /* registers of the controller */
@@ -17,9 +19,8 @@ char	ctwstr[] = "@[$]ct.c		Rev : 4.3	06/28/84 17:46:56";
 #define	CTSTAT1	0x4c
 #define	CTRESET	0x4e
 
-extern long physbase;
 
-int	ctreset = 0;
+static int	ctreset = 0;
 
 ctopen(io)
 register struct iob *io;
@@ -28,20 +29,20 @@ register struct iob *io;
 		out(CTRESET, 0);
 		ctreset++;
 	}
-	if (ctioctl(io, 11) == -1)
+	if (ctcommand(io, 11) == -1)
 		return(-1);
-	ctioctl(io, 9);
-	ctioctl(io, 3);
-	ctioctl(io, 0x40c);
-	ctioctl(io, 15);
-	ctioctl(io, (int)io->i_boff << 8 | 6);
+	ctcommand(io, 9);
+	ctcommand(io, 3);
+	ctcommand(io, 0x40c);
+	ctcommand(io, 15);
+	ctcommand(io, (int)io->i_boff << 8 | 6);
 	return(0);
 }
 
 ctclose(io)
 register struct iob *io;
 {
-	ctioctl(io, 10);
+	ctcommand(io, 10);
 	return(0);
 }
 
@@ -49,10 +50,10 @@ ctstrategy(io, func)
 register struct iob *io;
 register func;
 {
-	return(ctioctl(io, func == READ ? 1 : 2));
+	return(ctcommand(io, func == READ ? 1 : 2));
 }
 
-ctioctl(io, cmd)
+ctcommand(io, cmd)
 register struct iob *io;
 register cmd;
 {
@@ -66,7 +67,7 @@ again:
 	switch (cmd & 0xff) {
 	case 1:
 	case 2:
-		addr = (unsigned)io->i_ma + physbase;
+		addr = (unsigned)io->i_ma + bsbase;
 		out(CTADRL, (int)addr);
 		out(CTADRH, (int)(addr >> 8) & 0xff00);
 		out(CTCNT, io->i_cc);
@@ -87,25 +88,25 @@ again:
 			if (iv & 0x400 && stat & 0x400)
 				return(0);
 			printf("ct: read error on unit #%d\n", io->i_unit);
-			ctstatus();
+			cterr();
 			if (++retry > 10) {
 				printf("ct: fatal error\n");
 				return(-1);
 			}
-			ctioctl(io, 0x105);
+			ctcommand(io, 0x105);
 			goto again;
 		} else
 			return(in(CTCNT));
 	case 2:
 		if (iv & 0xff00) {
 			printf("ct: write error on unit #%d", io->i_unit);
-			ctstatus();
+			cterr();
 			if (++retry > 10) {
 				printf("ct: fatal error\n");
 				return(-1);
 			}
 			for (i = retry; i; i--)
-				ctioctl(io, 13);
+				ctcommand(io, 13);
 			goto again;
 		} else
 			return(in(CTCNT));
@@ -116,7 +117,7 @@ again:
 			if (stat & 0x80)
 				printf(" - at end of data");
 			printf(" on unit #%d\n", io->i_unit);
-			ctstatus();
+			cterr();
 			return(-1);
 		}
 		break;
@@ -127,14 +128,14 @@ again:
 			if (stat & 0x200)
 				printf(" - at beginning of tape");
 			printf(" on unit #%d\n", io->i_unit);
-			ctstatus();
+			cterr();
 			return(-1);
 		}
 		break;
 	case 11:
 		if (iv & 0x100) {
 			printf("ct: unit #%d not available\n", io->i_unit);
-			ctstatus();
+			cterr();
 			out(CTCMD, cmd);
 			i = 300;
 			do
@@ -148,7 +149,7 @@ again:
 	}
 }
 
-ctstatus()
+cterr()
 {
 	register iv, stat0, stat1;
 

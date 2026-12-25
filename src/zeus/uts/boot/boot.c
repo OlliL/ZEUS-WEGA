@@ -24,9 +24,9 @@ extern unsigned myseg, srcseg, hisseg;
 extern unsigned currclk;
 extern unsigned manboot;
 extern unsigned fppon;
-extern unsigned char cputype;
+extern unsigned char hpcpu;
+extern unsigned long bsbase;
 extern int isseg;
-extern unsigned long physbase;
 extern union {
 	long	e_long;
 	unsigned e_int[2];
@@ -44,7 +44,6 @@ char	b0name[50] = 0;
 union block0 *b0p = 0;
 char	b0buf[BSIZE] = 0;
 
-int	x3;				/* not used; its name is guessed */
 int	sepid;
 char	zeusname[50];
 char	fppname[50];
@@ -60,7 +59,7 @@ main()
 	register char *name, *fpp;
 
 	if (first++ == 0) {
-		if (cputype)
+		if (hpcpu)
 			printf("HPCPU ");
 		else
 			printf("CPU-A ");
@@ -272,7 +271,7 @@ register unsigned clk, size;
 			*p++ = getc(bootfd);
 		if (n < CLICK)
 			zero(&buffer[n], CLICK - n);
-		if ((long)((off >> 8) + clk) << 8 >= physbase)
+		if ((long)((off >> 8) + clk) << 8 >= bsbase)
 			printf("\nNot enough memory to boot");
 		scopy(srcseg, off, myseg, buffer, CLICK);
 		off += CLICK;

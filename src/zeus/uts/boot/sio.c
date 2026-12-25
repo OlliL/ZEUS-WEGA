@@ -5,16 +5,16 @@ char	siowstr[] = "@[$]sio.c		Rev : 4.4	06/28/84 17:45:09";
 
 extern struct {
 	int	s_port, s_x;
-} sioport[];
+} ttyaddrs[];
 extern int console;
-extern unsigned char cputype;		/* M.s: which CPU board */
+extern unsigned char hpcpu;		/* M.s: which CPU board */
 
-char	echo = 1;
-char	crlf = 1;
-int	parity = 0177;
+char	echoon = 1;
+char	crlfon = 1;
+int	mask = 0177;
 
 /* the time constants of the baud rates: of the CPU board, of the HPCPU */
-unsigned baudtab[][2] = {
+static unsigned baudtab[][2] = {
 	0x0000,	0x0000,
 	0x0000,	0x05fe,
 	0x0000,	0x03fe,
@@ -32,23 +32,23 @@ unsigned baudtab[][2] = {
 	0x0001,	0x0002,
 	0x0001,	0x0002
 };
-unsigned char swbaud[] = { 0x0e, 0x0d, 0x09, 0x07 };	/* the switches of the board */
-char	sioinit0[] = { 0x18, 0x02, 0x00, 0x14, 0xcc, 0x03, 0xc1, 0x05, 0xea, 0x11, 0x04 };
-char	sioinit1[] = { 0x18, 0x14, 0xcc, 0x03, 0xc1, 0x05, 0xea, 0x11, 0x00 };
-char	sioinit2[] = { 0x00, 0x00, 0x02, 0x20, 0x03, 0xc1, 0x04, 0x44, 0x05, 0xea, 0x0b, 0x56, 0x0c, 0x00, 0x0d, 0x00, 0x0e, 0x01, 0x10, 0x10 };
-int	siodone = 0;
+static unsigned char swbaud[] = { 0x0e, 0x0d, 0x09, 0x07 };	/* the switches of the board */
+static char	sioinit0[] = { 0x18, 0x02, 0x00, 0x14, 0xcc, 0x03, 0xc1, 0x05, 0xea, 0x11, 0x04 };
+static char	sioinit1[] = { 0x18, 0x14, 0xcc, 0x03, 0xc1, 0x05, 0xea, 0x11, 0x00 };
+static char	sioinit2[] = { 0x00, 0x00, 0x02, 0x20, 0x03, 0xc1, 0x04, 0x44, 0x05, 0xea, 0x0b, 0x56, 0x0c, 0x00, 0x0d, 0x00, 0x0e, 0x01, 0x10, 0x10 };
+static int	siodone = 0;
 
-sioinit()
+ttyinit()
 {
 	int spare[26];			/* not used */
 	register port, baud;
 
 	if (siodone == 0) {
-		port = sioport[console].s_port;
-		if (cputype) {
+		port = ttyaddrs[console].s_port;
+		if (hpcpu) {
 			baud = in(0xffc1) >> 4 & 3;
-			sioinit2[13] = baudtab[swbaud[baud]][cputype] & 0xff;
-			sioinit2[15] = baudtab[swbaud[baud]][cputype] >> 8 & 0xff;
+			sioinit2[13] = baudtab[swbaud[baud]][hpcpu] & 0xff;
+			sioinit2[15] = baudtab[swbaud[baud]][hpcpu] >> 8 & 0xff;
 			outb(port | 6, 9);
 			outb(port | 6, 0xc0);
 			otirb(port | 6, sioinit2, 20);
@@ -66,9 +66,9 @@ register c;
 {
 	register port;
 
-	sioinit();
-	port = sioport[console].s_port;
-	if (crlf && c == '\n')
+	ttyinit();
+	port = ttyaddrs[console].s_port;
+	if (crlfon && c == '\n')
 		putchar('\r');
 	while ((inb(port | 4) & 4) == 0)
 		;
@@ -81,14 +81,14 @@ getchar()
 	register c;
 	register port;
 
-	sioinit();
-	port = sioport[console].s_port;
+	ttyinit();
+	port = ttyaddrs[console].s_port;
 	while ((inb(port | 4) & 1) == 0)
 		;
-	c = inb(port & ~4) & parity;
-	if (crlf && c == '\r')
+	c = inb(port & ~4) & mask;
+	if (crlfon && c == '\r')
 		c = '\n';
-	if (echo)
+	if (echoon)
 		putchar(c);
 	return(c);
 }

@@ -5,6 +5,8 @@
 #include <sys/inode.h>
 #include "saio.h"
 
+extern long bsbase;		/* the physical address of this program: M.s, srt0.s */
+
 char	mtwstr[] = "@[$]mt.c		Rev : 4.2	06/28/84 17:49:29";
 
 /* registers of the controller, as in ../dev/mt.c */
@@ -30,7 +32,6 @@ char	mtwstr[] = "@[$]mt.c		Rev : 4.2	06/28/84 17:49:29";
 #define	S_BAD	0x83e0
 #define	E_BAD	0x7b00
 
-extern long physbase;
 
 mtopen(io)
 register struct iob *io;
@@ -42,13 +43,13 @@ register struct iob *io;
 		out(MTENAB, 0);
 		first++;
 	}
-	mtioctl(io, REWIND);
+	mtcommand(io, REWIND);
 	do
 		stat = in(MTSTAT);
 	while (stat & REWBUSY);
 	io->i_cc = 0;
 	for (i = 0; i < io->i_boff; i++)
-		mtioctl(io, SFF);
+		mtcommand(io, SFF);
 	return(0);
 }
 
@@ -57,7 +58,7 @@ register struct iob *io;
 {
 	int stat;
 
-	mtioctl(io, REWIND);
+	mtcommand(io, REWIND);
 	do
 		stat = in(MTSTAT);
 	while (stat & REWBUSY);
@@ -68,10 +69,10 @@ mtstrategy(io, func)
 register struct iob *io;
 register func;
 {
-	return(mtioctl(io, func == WRITE ? MTWRITE : MTREAD));
+	return(mtcommand(io, func == WRITE ? MTWRITE : MTREAD));
 }
 
-mtioctl(io, cmd)
+mtcommand(io, cmd)
 register struct iob *io;
 register cmd;
 {
@@ -86,7 +87,7 @@ again:
 	switch (cmd) {
 	case MTREAD:
 	case MTWRITE:
-		addr = (unsigned)io->i_ma + physbase;
+		addr = (unsigned)io->i_ma + bsbase;
 		out(MTADRL, (int)addr);
 		out(MTADRH, (int)(addr >> 16) & 0xff);
 		out(MTCNT, io->i_cc);
@@ -107,7 +108,7 @@ again:
 				printf("fatal\n");
 				return(-1);
 			}
-			mtioctl(io, SBB);
+			mtcommand(io, SBB);
 			goto again;
 		}
 		if (stat & 0x1000)

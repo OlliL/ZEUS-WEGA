@@ -1,5 +1,5 @@
 {
- "schema": "functions: name -> file (below src/zeus/uts), status, note (by hand: an odd source form, a guessed name, dead code, an issue), symptoms (the entries of host/SYMPTOMS.md). The program has no symbols: the names are those of WEGA's boot, of System III and of the kernel drivers where the function is the same, else guessed. No corpus: it runs without a system, the emulator cannot run it (like the kernel, utszeus).",
+ "schema": "functions: name -> file (below src/zeus/uts), status, note (by hand: an odd source form, a guessed name, dead code, an issue), symptoms (the entries of host/SYMPTOMS.md). The program has no symbols. The names of the modules SYS to md are those of the original: the stand-alone programs of the installation tape (sawbz, samkfs, sarestor) are linked with the same modules and have their symbols; those of M, event, boot, trap, fppboot and fpp are of WEGA's boot, of System III and of the kernel, else guessed. No corpus: it runs without a system, the emulator cannot run it (like the kernel, utszeus).",
  "compiler": "ccvq -O; M, event, fpp: cas",
  "binary": "/usr/boot and /usr/stand/boot (ZEUS 3.21), one file",
  "functions": {
@@ -503,7 +503,7 @@
    "note": "",
    "symptoms": []
   },
-  "sioinit": {
+  "ttyinit": {
    "file": "boot/sio.c",
    "status": "exact",
    "note": "52 bytes of the frame are not used (`spare`)",
@@ -529,7 +529,7 @@
    "note": "",
    "symptoms": []
   },
-  "zdcommand": {
+  "polled_command": {
    "file": "boot/zd.c",
    "status": "exact",
    "note": "",
@@ -553,13 +553,13 @@
    "note": "",
    "symptoms": []
   },
-  "ctioctl": {
+  "ctcommand": {
    "file": "boot/ct.c",
    "status": "exact",
    "note": "",
    "symptoms": []
   },
-  "ctstatus": {
+  "cterr": {
    "file": "boot/ct.c",
    "status": "exact",
    "note": "",
@@ -571,13 +571,13 @@
    "note": "int against 0x3ffff: no time limit: issue #721",
    "symptoms": []
   },
-  "smdsize": {
+  "sizing": {
    "file": "boot/smd.c",
    "status": "exact",
    "note": "",
    "symptoms": []
   },
-  "smdcmd": {
+  "sendit": {
    "file": "boot/smd.c",
    "status": "exact",
    "note": "an unused local; int against 0x3ffff: issue #721",
@@ -589,7 +589,7 @@
    "note": "the restore is never started: issue #721",
    "symptoms": []
   },
-  "smdioctl": {
+  "smdcommand": {
    "file": "boot/smd.c",
    "status": "exact",
    "note": "",
@@ -613,7 +613,7 @@
    "note": "",
    "symptoms": []
   },
-  "mtioctl": {
+  "mtcommand": {
    "file": "boot/mt.c",
    "status": "exact",
    "note": "`retry` is never set: issue #721; an unused register variable (the saved registers)",
@@ -635,7 +635,7 @@
     "S-FRAME-SIZE"
    ]
   },
-  "mdioctl": {
+  "mdcommand": {
    "file": "boot/md.c",
    "status": "exact",
    "note": "",
