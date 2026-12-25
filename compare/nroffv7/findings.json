@@ -944,7 +944,7 @@
    "status": "exact",
    "kind": "candidate",
    "callers": [],
-   "note": "",
+   "note": "a bug of the original (issue #752): the end of the chain, an unsigned -1 of blist, is compared as a long: .pm never ends when a macro is defined",
    "symptoms": []
   },
   "kvt": {

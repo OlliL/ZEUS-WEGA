@@ -708,7 +708,7 @@ step: nroffv7 t.in
 stdin: answer
 
 == x-pm
-# pm: the names and sizes of the macros; pc, ht, fl
+# pm without a macro; pc, ht, fl
 -- t.in
 .nf
 .pm
@@ -718,8 +718,6 @@ macro \\$1
 ..
 .ds st a string
 .ds s2 long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long 
-.pm
-.pm x
 .fl
 .pc #
 .tl 'left'#'right'
@@ -2241,3 +2239,15 @@ step: nroffv7 hw.in
 step: nroffv7 fc.in
 step: nroffv7 di.in
 
+
+== pm-loop
+# pm with a macro defined, a bug of the original: casepm (n3.c) compares the end of the chain of blocks, an unsigned -1, with a long
+# of -1: it never ends (issue #752; the step ends by the TIMEOUT of the corpus)
+-- t.in
+.de XX
+m
+..
+.pm
+-- case
+step: nroffv7 t.in
+expect: exit -999
