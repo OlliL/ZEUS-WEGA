@@ -815,11 +815,14 @@ step: learn -. sub 0
 stdin: t.in
 
 == interrupt
-# src intrpt, stop, hangup: the interrupt key in a command, in a long text and at the prompt: no goes on, y ends it; the line is lost
+# src intrpt, stop, hangup: the interrupt key in a command, in a long text and at the prompt: no goes on, y ends it; the line is lost.
+# The key comes when the command runs: cat has written the file and reads the terminal
 -- sub/L0
 \043next
 1a 1
 -- sub/L1a
+\043create f
+laeuft
 \043print
 Ein Text.
 \043user
@@ -835,8 +838,8 @@ host: mkdir play
 step: sh
 env: HOME=.
 operator: at '# ' type 'learn -. sub 0\n'
-operator: at '$ ' type 'sleep 30\n'
-operator: at 'sleep 30' type '\177'
+operator: at '$ ' type 'cat -u f -\n'
+operator: at 'laeuft' type '\177'
 operator: at '$ ' type '\177'
 operator: at '?' type 'y\n'
 operator: at '$ ' type '\177'

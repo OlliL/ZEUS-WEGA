@@ -1494,12 +1494,13 @@ step: csh t4
 step: csh t5
 
 == ends
-# src pwait, execute: commands ended by signals, in a pipe, in the background; -e; login, newgrp, nohup, onintr in a script
+# src pwait, execute: commands ended by signals, in a pipe, in the background; -e; login, newgrp, nohup, onintr in a script.
+# csh waits for the last one of a pipe only and tells the end of the others when they are found before it: the last one ends later
 -- t.in
 sh -c 'kill -9 $$'
 echo $status
 -- t2
-sh -c 'kill -9 $$' | cat
+sh -c 'kill -9 $$' | sh -c 'cat; sleep 1'
 echo $status
 -- t3
 sh -c 'exit 3' ; echo $status
