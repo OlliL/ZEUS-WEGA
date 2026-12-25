@@ -980,6 +980,7 @@ host: printf '\043\303\106\144\000\002' | dd of="$Z8K_OVERLAY/usr/spool/queuer/s
 step: /usr/bin/nq /usr/spool/queuer/in/f
 step: /usr/bin/xq
 step: /usr/bin/xq -q lpr:1 -Ud
+host: i=0; while ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -q "^R" && [ $i -lt 100 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed
 step: /usr/bin/xq
 step: dqueuer -k
 step: /bin/cat /usr/spool/queuer/out

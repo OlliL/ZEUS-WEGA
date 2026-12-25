@@ -61,6 +61,7 @@ prints a DIFF that is no text, and waits longer for a daemon under load (`settle
 | tar "insert previous disk" (r and u over the start of a disk): a case or the floppy model, not measured | tar backarchiv, diskend | 176, `findings.json` |
 | more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
 | files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
+| a case that ends by its time limit although its processes used no time (0.0 s, state D or S): run it once more before it counts. Seen in the full run of 2026-12-25 (the original itself, both pass alone): the disk stood still for 20 to 40 s | crash shell, csh exec-types | 250 |
 | learn on WEGA has no corpus: the original of ZEUS speaks English, ours German. The cases of compare/learn with the texts taken out, or the walk over all lessons and the sample programs of the course C as answers (done by hand 2026-12-24) | learn | 240 |
 
 ## Decided against

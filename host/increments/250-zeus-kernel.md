@@ -2,7 +2,7 @@
 
 ## Status
 
-active for step 1 (after 240). Planned 2026-12-22 (increment 200). Changed 2026-12-24 (owner): the kernels of ZEUS and WEGA stay apart; bringing `sys` of both together is
+every step is done; it closes with the next green full run (see the log, 2026-12-25). Planned 2026-12-22 (increment 200). Changed 2026-12-24 (owner): the kernels of ZEUS and WEGA stay apart; bringing `sys` of both together is
 [262](262-one-kernel.md), before the release.
 
 ## Goal
@@ -78,11 +78,11 @@ Only the headers are common (`src/common/head/sys`).
 
 ## Steps
 
-1. [ ] `sys` (LIB1) in `src/zeus/uts/sys`, from WEGA's `sys` and the binary, byte-identical with ZEUS's LIB1.
-2. [ ] The kernel headers of ZEUS: common where they are the same, else per system with the reason.
-3. [ ] `dev`, `conf`, `fpe`, `icp` in `src/zeus/uts`; `/zeus` and `usr/sys` byte-identical; uname; `etc/icpcntrl`, `etc/icpload`, `etc/sysgen`, `usr/stand/boot`.
-4. [ ] WEGA: what does not work without it is added to its kernel (the full `getsw`); then MAME and the corpora of WEGA.
-5. [ ] The emulator: the system calls and ftime of ZEUS (as `sys` shows them); ZEUS in MAME as far as it goes.
+1. [x] `sys` (LIB1) in `src/zeus/uts/sys`, from WEGA's `sys` and the binary, byte-identical with ZEUS's LIB1.
+2. [x] The kernel headers of ZEUS: common where they are the same, else per system with the reason.
+3. [x] `dev`, `conf`, `fpe`, `icp` in `src/zeus/uts`; `/zeus` and `usr/sys` byte-identical; uname; `etc/icpcntrl`, `etc/icpload`, `etc/sysgen`, `usr/stand/boot`.
+4. [x] WEGA: what does not work without it is added to its kernel (the full `getsw`); then MAME and the corpora of WEGA.
+5. [x] The emulator: the system calls and ftime of ZEUS (as `sys` shows them); ZEUS in MAME as far as it goes.
 
 ## Decisions
 
@@ -129,3 +129,6 @@ Only the headers are common (`src/common/head/sys`).
 - 2026-12-25: `checkall -b` over the boot program, libc-v9 and icpcntrl: ALL OK (1281 identical with ZEUS 3.21, 741 open). ZEUS 3.21 boots on the S8000 of MAME to the login and halts
   (`host/mame/zeus_boot.py`, `host/mame/README.md`), with a kernel made by sysgen (model 31 Plus) and the boot program whose sum is ours; our /zeus and /usr/boot are byte-identical with the originals, a boot of them
   would prove nothing more. The headers and the kernel of WEGA are unchanged since their test in MAME (2026-12-23). Tables renewed (END-2). Next: the full run (END-3).
+- 2026-12-25: the full run (`fbd496bd`): 1281 identical with ZEUS 3.21, 0 failed; the corpora ALL but three cases, none of them a fault of the programs: crash `shell` and csh `exec-types` (the original itself
+  stood still for its time limit, 0.0 s of time used), dqueuer `timed-out` on WEGA (asked for the state before the daemon had printed; the case waits for it now). Repeated alone all three pass. The next
+  full run has to confirm it.

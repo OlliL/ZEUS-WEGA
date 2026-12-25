@@ -53,10 +53,10 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | done |
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | done |
-| 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | active (step 1, LIB1; step 2 begun) |
-| 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | open (after 250) |
+| 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | steps done; closes with the next green full run |
+| 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | steps 1 to 3 done; the owner reads the doubtful places |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 253; entries are added all the time) |
-| 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open (after 255) |
+| 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open (after 255); step 1 (the analysis) done |
 | 270 | [ZEUS 3.21: the frame and the release v3.21](270-zeus-release.md) | open (last of 3.21) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 270) |
 
@@ -64,9 +64,9 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
-1. **250, now**: LIB1 is identical and built (`src/zeus/uts`); all drivers of `usr/sys/dev` and the ICP driver are identical; LIB2 is identical ([250](250-zeus-kernel.md)).
-2. Then 253 (manual pages), 255 (emulator and corpora; **decided**: the marks of WEGA proved by the original of ZEUS in the environment of WEGA; 419 marks still rest on a reason
-   written by hand), 262 (one `sys` for both kernels), 270 (release).
+1. **250**: every step is done, it waits for a green full run. **253**: the doubtful places of the German pages are to be read by the owner (list in its file).
+2. **255, now**: the coverage of all corpora on ZEUS is measured, the owner chooses from the list what is built (**decided** already: the marks of WEGA proved by the original of ZEUS in the
+   environment of WEGA; 419 marks still rest on a reason written by hand). Then 262 (one `sys` for both kernels; four questions to the owner at the end of "The differences"), 270 (release).
 
 Decisions of the owner that are due at the end of the project (270): whether WEGA gets crash, frec and volcopy, and keeps its own tar, dump, dumpdir and restor.
 The changelog is checked against the commits up to `3840b242` (its head); the commits behind that are to be checked before the release.
