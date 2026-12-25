@@ -13,3 +13,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x002a | no <stdio.h>: getchar and putchar are the functions of libc |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 63 of 63 instructions of the own code (100 %). 

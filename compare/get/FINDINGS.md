@@ -66,12 +66,11 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3617 of 3994 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 3638 of 3969 instructions of the own code (92 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| addq | 59/62 |  |
-| chkix | 42/73 |  |
+| chkix | 65/67 |  |
 | date_ab | 135/136 |  |
 | del_ab | 96/101 |  |
 | dodelt | 128/160 |  |
@@ -83,19 +82,19 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3617 of 3994 inst
 | flushline | 0/85 |  |
 | flushto | 28/30 |  |
 | fmterr | 11/14 |  |
-| gen_lfile | 271/294 |  |
+| gen_lfile | 265/290 |  |
 | get | 330/336 |  |
 | getadel | 14/16 |  |
 | getline | 49/60 |  |
 | getser | 126/127 |  |
 | idsubst | 165/177 |  |
-| main | 162/167 |  |
+| main | 167/171 |  |
 | malloc | 9/10 |  |
 | newsid | 87/89 |  |
 | pf_ab | 66/102 |  |
 | putline | 9/60 |  |
-| readmod | 94/109 |  |
-| remq | 32/35 |  |
+| readmod | 108/109 |  |
+| remq | 28/30 |  |
 | sinit | 77/83 |  |
 | stats_ab | 40/43 |  |
 | xrm | 0/10 |  |

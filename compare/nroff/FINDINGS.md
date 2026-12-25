@@ -45,3 +45,102 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/text/roff.d/n7.c` | `sys3 usr/src/cmd/text/roff.d/n7.c` |  |
 | `src/common/cmd/text/roff.d/n8.c` | `sys3 usr/src/cmd/text/roff.d/n8.c` |  |
 | `src/common/cmd/text/roff.d/n9.c` | `sys3 usr/src/cmd/text/roff.d/n9.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 9251 of 10074 instructions of the own code (92 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| Mcp | 18/22 |  |
+| alloc | 21/23 |  |
+| atoi0 | 153/156 |  |
+| atoi1 | 149/155 |  |
+| callex | 0/2 |  |
+| callsp | 10/13 |  |
+| caseab | 4/5 |  |
+| casead | 20/29 |  |
+| caseaf | 58/60 |  |
+| casebd | 48/50 |  |
+| casebp | 30/31 |  |
+| caseco | 56/64 |  |
+| casede | 52/56 |  |
+| casedi | 73/80 |  |
+| caseev | 66/70 |  |
+| casehw | 44/54 |  |
+| caseie | 6/11 |  |
+| casemk | 25/28 |  |
+| casene | 22/23 |  |
+| casepi | 43/51 |  |
+| casepl | 20/25 |  |
+| casepm | 76/77 |  |
+| caserd | 10/28 |  |
+| casern | 45/51 |  |
+| casert | 28/31 |  |
+| casesp | 43/51 |  |
+| casesv | 17/18 |  |
+| casetl | 136/149 |  |
+| casetm | 32/38 |  |
+| caseul | 34/40 |  |
+| caseunix | 81/86 |  |
+| casewh | 39/42 |  |
+| catch | 0/3 |  |
+| chget | 21/22 |  |
+| ckph | 11/13 |  |
+| cmpstr | 135/146 |  |
+| collect | 95/102 |  |
+| dilook | 33/41 |  |
+| done | 55/64 |  |
+| done1 | 14/27 |  |
+| done2 | 7/10 |  |
+| done3 | 26/28 |  |
+| dostop | 12/14 |  |
+| edone | 9/11 |  |
+| errbsa | 0/5 |  |
+| errcos | 0/5 |  |
+| ertoomp | 0/5 |  |
+| exword | 57/78 |  |
+| ferrex | 4/5 |  |
+| ffree | 13/19 |  |
+| findr | 23/35 |  |
+| finds | 120/140 |  |
+| flushi | 21/31 |  |
+| flusho | 55/71 |  |
+| fpecatch | 0/6 |  |
+| getblk | 51/54 |  |
+| getch | 263/283 |  |
+| gettch | 42/50 |  |
+| getword | 105/123 |  |
+| hseg | 63/70 |  |
+| init1 | 43/50 |  |
+| init2 | 67/81 |  |
+| kcatch | 0/6 |  |
+| kvt | 20/37 |  |
+| main | 273/394 |  |
+| move | 173/176 |  |
+| newline | 190/219 |  |
+| nofill | 62/65 |  |
+| plot | 61/63 |  |
+| popf | 64/66 |  |
+| popi | 39/41 |  |
+| ptout1 | 193/229 |  |
+| quant | 36/37 |  |
+| rbf | 35/36 |  |
+| roman | 18/24 |  |
+| setaf | 45/46 |  |
+| setbrk | 16/21 |  |
+| setfield | 290/296 |  |
+| setline | 80/119 |  |
+| setn | 156/173 |  |
+| setov | 123/168 |  |
+| setsignals | 21/30 |  |
+| setvline | 92/98 |  |
+| setwd | 101/117 |  |
+| storeline | 39/50 |  |
+| suffix | 104/112 |  |
+| tbreak | 227/239 |  |
+| text | 119/120 |  |
+| vowel | 21/25 |  |
+| wbf | 41/45 |  |
+| width | 50/51 |  |
+| wrc | 11/13 |  |

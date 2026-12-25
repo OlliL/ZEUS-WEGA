@@ -19,3 +19,34 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | checkw | 0x1c88 | Loops at the end of the input (issue #651). |
 | setfree | 0x1e6c | The blocks are counted from the sizes of the files (issue #653). |
 | indblks | 0x1f78 | The second l3tol has a fourth argument (used), which it does not take. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2195 of 2586 instructions of the own code (85 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| balloc | 20/43 |  |
+| bfree | 13/31 |  |
+| bmap | 86/93 |  |
+| checkdir | 36/46 |  |
+| checksum | 15/20 |  |
+| checkw | 90/126 |  |
+| doit | 602/717 |  |
+| done | 0/5 |  |
+| dread | 73/78 |  |
+| dwrite | 43/49 |  |
+| getfile | 74/82 |  |
+| goodtype | 10/12 |  |
+| indblks | 35/45 |  |
+| indcnt | 20/42 |  |
+| itrunc | 41/57 |  |
+| main | 113/130 |  |
+| null | 0/1 |  |
+| openerr | 11/21 |  |
+| pass1 | 70/77 |  |
+| printem | 80/84 |  |
+| readtape | 110/126 |  |
+| skip | 0/5 |  |
+| tloop | 0/33 |  |
+| writec | 12/22 |  |

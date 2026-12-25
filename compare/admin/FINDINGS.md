@@ -43,14 +43,14 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2454 of 2723 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2455 of 2750 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | adjust | 95/105 |  |
-| admin | 692/713 |  |
+| admin | 703/724 |  |
 | auxf | 35/41 |  |
-| chkid | 40/44 |  |
+| chkid | 14/44 |  |
 | chksid | 20/24 |  |
 | clean_up | 24/26 |  |
 | dohist | 0/86 |  |
@@ -59,7 +59,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2454 of 2723 inst
 | fmterr | 11/14 |  |
 | getline | 49/60 |  |
 | getresp | 0/79 |  |
-| main | 404/407 |  |
+| main | 420/423 |  |
 | malloc | 9/10 |  |
 | sid_ab | 27/29 |  |
 | sid_ba | 20/30 |  |

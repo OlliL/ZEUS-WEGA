@@ -274,5 +274,78 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1683,
+  "of": 1930,
+  "functions": {
+   "main": {
+    "reached": "263/295"
+   },
+   "blkcheck": {
+    "reached": "8/9"
+   },
+   "usage": {
+    "reached": "5/6"
+   },
+   "dorep": {
+    "reached": "125/127"
+   },
+   "putfile": {
+    "reached": "286/313"
+   },
+   "doxtract": {
+    "reached": "197/220"
+   },
+   "dotable": {
+    "reached": "59/63"
+   },
+   "checkdir": {
+    "reached": "36/50"
+   },
+   "onintr": {
+    "reached": "0/5"
+   },
+   "onquit": {
+    "reached": "0/5"
+   },
+   "onhup": {
+    "reached": "0/5"
+   },
+   "onterm": {
+    "reached": "0/5"
+   },
+   "checkw": {
+    "reached": "122/136"
+   },
+   "done": {
+    "reached": "6/8"
+   },
+   "prefix": {
+    "reached": "20/25"
+   },
+   "getwdir": {
+    "reached": "36/47"
+   },
+   "bsrch": {
+    "reached": "75/78"
+   },
+   "cmp": {
+    "reached": "41/44"
+   },
+   "readtape": {
+    "reached": "68/89"
+   },
+   "writetape": {
+    "reached": "29/52"
+   },
+   "backtape": {
+    "reached": "13/47"
+   },
+   "openerr": {
+    "reached": "14/21"
+   }
+  }
  }
 }

@@ -13,3 +13,15 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x0042 | craps.c of Plexus (version 1.5) with the SCCS line of Zilog. The old stdio.h (old/head/oldv7). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 367 of 467 instructions of the own code (79 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| broke | 0/16 |  |
+| finish | 25/29 |  |
+| how_many | 38/70 |  |
+| main | 194/240 |  |
+| patol | 25/27 |  |

@@ -30,8 +30,8 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 56 of 76 instructions of the own code (74 %). The failures of acct(2) other than the permission (the file system full, a busy accounting).
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 52 of 69 instructions of the own code (75 %). The failures of acct(2) other than the permission (the file system full, a busy accounting).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| main | 56/76 |  |
+| main | 52/69 |  |

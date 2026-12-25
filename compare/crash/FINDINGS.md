@@ -35,3 +35,38 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/awk/proc.c` | `V7 usr/src/cmd/awk/proc.c` |  |
 | `src/common/cmd/mount.c` | `sys3 usr/src/cmd/mount.c` |  |
 | `src/common/cmd/tty.c` | `sys3 usr/src/cmd/tty.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 4722 of 5479 instructions of the own code (86 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| fatal | 7/9 |  |
+| hextol | 0/80 |  |
+| init | 389/469 |  |
+| itoa | 19/22 |  |
+| kseek | 21/23 |  |
+| main | 779/802 |  |
+| mount | 0/8 |  |
+| nmsrch | 27/29 |  |
+| prbuffer | 416/452 |  |
+| prbufhdr | 105/119 |  |
+| prcallout | 82/91 |  |
+| prfile | 83/93 |  |
+| prhbuf | 116/135 |  |
+| prinode | 276/303 |  |
+| prlock | 65/76 |  |
+| prmap | 74/80 |  |
+| prmount | 108/139 |  |
+| prnm | 47/50 |  |
+| prod | 252/364 |  |
+| prproc | 214/233 |  |
+| prstack | 61/64 |  |
+| prstat | 181/212 |  |
+| prtext | 92/102 |  |
+| prtty | 659/806 |  |
+| pruarea | 166/170 |  |
+| rduarea | 61/85 |  |
+| sigint | 0/16 |  |
+| strcpy8 | 0/25 |  |

@@ -6,18 +6,18 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1450 of 1816 instructions of the own code (80 %). The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1581 of 1915 instructions of the own code (83 %). The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | alloc | 12/14 |  |
 | any | 0/16 |  |
-| asspass | 114/130 |  |
+| asspass | 115/131 |  |
 | await | 0/36 |  |
 | callsys | 79/117 |  |
 | cantopen | 0/7 |  |
 | closeout | 0/26 |  |
-| compile | 92/102 |  |
+| compile | 99/116 |  |
 | dexit | 18/20 |  |
 | doexec | 0/22 |  |
 | error | 9/16 |  |
@@ -27,10 +27,10 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1450 of 1816 inst
 | fatal1 | 0/10 |  |
 | fatal2 | 0/10 |  |
 | fatal3 | 0/11 |  |
-| gopass | 84/93 |  |
+| gopass | 92/101 |  |
 | idexit | 14/15 |  |
-| load | 39/73 |  |
-| main | 715/786 |  |
+| load | 42/76 |  |
+| main | 805/837 |  |
 | nodup | 17/19 |  |
 | nonempty | 0/15 |  |
 | testfile | 18/19 |  |

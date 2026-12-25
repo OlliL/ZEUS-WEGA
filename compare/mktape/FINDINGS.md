@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | mknames | 0x010e | maj is 1 for the block and for the character devices: a condition with two equal values. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 145 of 153 instructions of the own code (95 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| mkdev | 26/34 |  |

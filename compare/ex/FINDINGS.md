@@ -84,7 +84,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 17914 of 19581 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 18139 of 20016 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
@@ -114,6 +114,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 17914 of 19581 in
 | eend | 41/44 |  |
 | eol | 5/7 |  |
 | error | 10/13 |  |
+| error0 | 45/46 |  |
 | error1 | 50/54 |  |
 | execute | 77/83 |  |
 | exit | 4/6 |  |
@@ -135,7 +136,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 17914 of 19581 in
 | getn | 0/25 |  |
 | getone | 29/31 |  |
 | gettty | 135/155 |  |
-| glob | 122/144 |  |
+| glob | 118/140 |  |
 | global | 119/123 |  |
 | godm | 10/17 |  |
 | ignnEOF | 13/14 |  |
@@ -167,7 +168,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 17914 of 19581 in
 | ovbeg | 12/16 |  |
 | pargs | 42/45 |  |
 | place | 20/22 |  |
-| plod | 233/312 |  |
+| plod | 229/312 |  |
 | preserve | 23/28 |  |
 | putS | 0/15 |  |
 | putfile | 65/67 |  |
@@ -185,7 +186,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 17914 of 19581 in
 | sethard | 14/22 |  |
 | setin | 13/15 |  |
 | setnoaddr | 3/5 |  |
-| setterm | 122/124 |  |
+| setterm | 114/124 |  |
 | setwind | 49/51 |  |
 | shift | 71/73 |  |
 | shread | 8/10 |  |
@@ -199,14 +200,20 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 17914 of 19581 in
 | tailprim | 58/64 |  |
 | takeout | 26/28 |  |
 | termchar | 23/24 |  |
+| tgetent | 34/99 |  |
+| tgetflag | 33/35 |  |
+| tgetnum | 54/55 |  |
+| tgetstr | 92/115 |  |
+| tnamatch | 16/57 |  |
+| tnchktc | 22/83 |  |
 | ttcharoff | 6/8 |  |
 | undo | 158/162 |  |
 | unix0 | 139/167 |  |
 | unixex | 91/111 |  |
 | vappend | 301/322 |  |
 | vchange | 221/236 |  |
-| vclrech | 51/57 |  |
-| vclreol | 72/74 |  |
+| vclrech | 50/57 |  |
+| vclreol | 72/75 |  |
 | vclrlin | 27/28 |  |
 | vcontin | 37/42 |  |
 | vcookit | 0/19 |  |
@@ -220,7 +227,8 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 17914 of 19581 in
 | vgoto | 117/126 |  |
 | vigotoCL | 14/16 |  |
 | viin | 241/243 |  |
-| vinschar | 228/229 |  |
+| vinschar | 225/226 |  |
+| vinslin | 105/107 |  |
 | vintr | 9/10 |  |
 | vishft | 113/134 |  |
 | vmain | 678/734 |  |
@@ -228,7 +236,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 17914 of 19581 in
 | vmaxrep | 36/49 |  |
 | vmove | 82/83 |  |
 | vmoveitup | 46/48 |  |
-| vnpins | 52/62 |  |
+| vnpins | 49/59 |  |
 | vok | 71/82 |  |
 | vop | 67/86 |  |
 | vopen | 106/108 |  |

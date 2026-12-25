@@ -14,3 +14,11 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/common/cmd/leave.c` | `4.1cBSD usr/src/ucb/leave.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 239 of 246 instructions of the own code (97 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 121/128 |  |

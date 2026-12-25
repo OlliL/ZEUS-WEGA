@@ -45,3 +45,49 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/uucp/uucpname.c` | `sys3 usr/src/cmd/uucp/uucpname.c` |  |
 | `src/common/cmd/uucp/uuxqt.c` | `sys3 usr/src/cmd/uucp/uuxqt.c` |  |
 | `src/common/cmd/uucp/xqt.c` | `sys3 usr/src/cmd/uucp/xqt.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1972 of 2848 instructions of the own code (69 %). Never called: functions of the shared objects of uucp that this program does not use (ulockf.o, xqt.o, chkpth.o, logent.o); the rest: errors of system calls.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| anyread | 12/14 |  |
+| argok | 82/86 |  |
+| assert | 54/56 |  |
+| callback | 0/39 |  |
+| chkperm | 0/77 |  |
+| chkpth | 118/166 |  |
+| ckexpf | 0/16 |  |
+| cleanup | 7/9 |  |
+| delock | 0/11 |  |
+| expfile | 58/63 |  |
+| getargs | 43/45 |  |
+| getseq | 62/81 |  |
+| gninfo | 19/23 |  |
+| gtxfile | 41/47 |  |
+| guinfo | 20/24 |  |
+| isalock | 0/15 |  |
+| isdir | 0/17 |  |
+| lock | 0/40 |  |
+| logcls | 3/8 |  |
+| logent | 26/65 |  |
+| mailst | 26/48 |  |
+| main | 521/572 |  |
+| mkdirs | 0/52 |  |
+| mlock | 0/17 |  |
+| mvxfiles | 49/50 |  |
+| rdpth | 111/155 |  |
+| retosndr | 0/30 |  |
+| rmxfiles | 33/34 |  |
+| shio | 78/98 |  |
+| split | 0/61 |  |
+| stlock | 39/51 |  |
+| syslog | 0/46 |  |
+| ultouch | 0/23 |  |
+| unlock | 0/12 |  |
+| xcp | 37/69 |  |
+| xmv | 20/22 |  |
+| xuucico | 44/51 |  |
+| xuucp | 0/49 |  |
+| xuuxqt | 0/37 |  |

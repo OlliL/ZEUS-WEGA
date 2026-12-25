@@ -89,5 +89,30 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 282,
+  "of": 298,
+  "functions": {
+   "main": {
+    "reached": "26/28"
+   },
+   "setup": {
+    "reached": "23/25"
+   },
+   "getguess": {
+    "reached": "72/77"
+   },
+   "youwon": {
+    "reached": "0/4"
+   },
+   "fatal": {
+    "reached": "8/10"
+   },
+   "getword": {
+    "reached": "76/77"
+   }
+  }
  }
 }

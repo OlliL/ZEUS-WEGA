@@ -6,3 +6,11 @@ Against /usr/bin/isrio (ZEUS 3.21), built with ccv0 -O. 2 functions: 2 exact, 0 
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 67 of 73 instructions of the own code (92 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 62/68 |  |

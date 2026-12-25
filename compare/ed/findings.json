@@ -525,5 +525,114 @@
   }
  },
  "note": "ZEUS 3.21 (ed.nocrypt.c 1.1, 11/15/84): ed.c of System V. Made 2026-12-23 from ed.c of Ultrix 3.1 (System V 1.23; unix-history-archive, allowed by the owner) without the changes of DEC (W, symbolic links, sgtty), with fspec and the calls of the encryption from System III; s///N, the write and the order of the variables from the binary. Byte-identical. The ed of WEGA 3.1 (System III, 01/30/83) stands in the branch wega31.",
- "libc": "the libc of the system (ZEUS 3.21)"
+ "libc": "the libc of the system (ZEUS 3.21)",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 3740,
+  "of": 4357,
+  "functions": {
+   "compile": {
+    "reached": "296/311"
+   },
+   "onpipe": {
+    "reached": "0/3"
+   },
+   "main": {
+    "reached": "156/165"
+   },
+   "commands": {
+    "reached": "510/536"
+   },
+   "address": {
+    "reached": "143/145"
+   },
+   "onintr": {
+    "reached": "15/19"
+   },
+   "onhup": {
+    "reached": "28/54"
+   },
+   "error": {
+    "reached": "65/72"
+   },
+   "getfile": {
+    "reached": "82/118"
+   },
+   "putfile": {
+    "reached": "64/111"
+   },
+   "append": {
+    "reached": "41/44"
+   },
+   "unixcom": {
+    "reached": "124/130"
+   },
+   "quit": {
+    "reached": "17/21"
+   },
+   "getblock": {
+    "reached": "55/91"
+   },
+   "blkio": {
+    "reached": "19/24"
+   },
+   "global": {
+    "reached": "93/99"
+   },
+   "compsub": {
+    "reached": "100/106"
+   },
+   "dosub": {
+    "reached": "93/97"
+   },
+   "place": {
+    "reached": "18/20"
+   },
+   "error1": {
+    "reached": "6/8"
+   },
+   "puts": {
+    "reached": "20/55"
+   },
+   "crblock": {
+    "reached": "0/54"
+   },
+   "globaln": {
+    "reached": "121/129"
+   },
+   "eopen": {
+    "reached": "118/132"
+   },
+   "mkfunny": {
+    "reached": "42/43"
+   },
+   "fspec": {
+    "reached": "76/91"
+   },
+   "targ": {
+    "reached": "30/35"
+   },
+   "tstd": {
+    "reached": "0/24"
+   },
+   "tlist": {
+    "reached": "29/31"
+   },
+   "expnd": {
+    "reached": "0/80"
+   },
+   "lenchk": {
+    "reached": "0/50"
+   },
+   "stdtab": {
+    "reached": "0/29"
+   },
+   "strequal": {
+    "reached": "0/39"
+   },
+   "strcopy": {
+    "reached": "0/12"
+   }
+  }
+ }
 }

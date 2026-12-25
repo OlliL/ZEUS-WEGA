@@ -233,5 +233,66 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1535,
+  "of": 1677,
+  "functions": {
+   "main": {
+    "reached": "139/144"
+   },
+   "process": {
+    "reached": "72/75"
+   },
+   "super": {
+    "reached": "94/98"
+   },
+   "tables": {
+    "reached": "118/128"
+   },
+   "saveinod": {
+    "reached": "38/41"
+   },
+   "addindb": {
+    "reached": "31/34"
+   },
+   "addlink": {
+    "reached": "64/67"
+   },
+   "select": {
+    "reached": "92/94"
+   },
+   "xdname": {
+    "reached": "84/87"
+   },
+   "name": {
+    "reached": "106/109"
+   },
+   "indir": {
+    "reached": "51/83"
+   },
+   "ptrblk": {
+    "reached": "43/71"
+   },
+   "getbuf": {
+    "reached": "20/22"
+   },
+   "seer": {
+    "reached": "34/42"
+   },
+   "getblk": {
+    "reached": "0/22"
+   },
+   "inodes": {
+    "reached": "43/50"
+   },
+   "exceed": {
+    "reached": "6/8"
+   },
+   "errorx": {
+    "reached": "13/15"
+   }
+  }
  }
 }

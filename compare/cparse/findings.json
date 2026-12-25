@@ -2165,156 +2165,157 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 11202,
-  "of": 12363,
+  "measured": "2026-12-25",
+  "reached": 12683,
+  "of": 13965,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "bdty": {
-    "reached": "29/32"
+    "reached": "37/40"
    },
    "dstash": {
-    "reached": "11/13"
+    "reached": "13/15"
    },
    "savebc": {
-    "reached": "20/22"
+    "reached": "21/23"
    },
    "addcase": {
-    "reached": "30/32"
+    "reached": "32/34"
    },
    "adddef": {
-    "reached": "24/25"
+    "reached": "28/29"
    },
    "swstart": {
-    "reached": "6/8"
+    "reached": "8/10"
    },
    "yyparse": {
-    "reached": "1156/1239"
+    "reached": "1235/1322"
    },
    "scnames": {
-    "reached": "0/22"
+    "reached": "0/23"
+   },
+   "sfinit": {
+    "reached": "13/15"
    },
    "lxtitle": {
-    "reached": "98/105"
+    "reached": "99/107"
    },
    "lxmore": {
     "reached": "40/42"
    },
-   "savestr": {
-    "reached": "55/61"
-   },
    "lxstr": {
-    "reached": "176/183"
+    "reached": "181/188"
    },
    "lxcom": {
-    "reached": "41/47"
+    "reached": "42/48"
    },
    "yylex": {
-    "reached": "573/597"
+    "reached": "597/628"
    },
    "defid": {
-    "reached": "484/522"
+    "reached": "567/607"
    },
    "psave": {
-    "reached": "11/13"
-   },
-   "psavel": {
-    "reached": "14/16"
+    "reached": "13/15"
    },
    "ftnend": {
-    "reached": "88/94"
+    "reached": "91/97"
    },
    "argalloc": {
-    "reached": "113/115"
+    "reached": "112/114"
    },
    "dclargs": {
-    "reached": "176/183"
+    "reached": "235/242"
    },
-   "getpreg": {
-    "reached": "56/60"
+   "rstruct": {
+    "reached": "72/83"
    },
    "dclstruct": {
-    "reached": "193/199"
+    "reached": "211/218"
    },
    "talign": {
-    "reached": "40/57"
+    "reached": "45/62"
    },
    "inforce": {
-    "reached": "53/55"
+    "reached": "52/54"
    },
    "buildtree": {
-    "reached": "630/685"
+    "reached": "835/897"
    },
    "chkstr": {
-    "reached": "41/46"
+    "reached": "43/48"
    },
    "chkpun": {
-    "reached": "116/141"
+    "reached": "124/151"
    },
    "stref": {
-    "reached": "75/104"
+    "reached": "95/129"
    },
    "psize": {
     "reached": "19/23"
    },
    "econvert": {
-    "reached": "37/49"
+    "reached": "45/57"
    },
    "oconvert": {
-    "reached": "59/62"
+    "reached": "74/77"
    },
    "ptmatch": {
-    "reached": "88/91"
+    "reached": "108/111"
    },
    "tymatch": {
-    "reached": "154/156"
+    "reached": "187/189"
    },
    "icons": {
-    "reached": "21/23"
+    "reached": "23/25"
    },
    "opact": {
-    "reached": "203/204"
+    "reached": "206/207"
    },
    "prtdcon": {
-    "reached": "46/48"
+    "reached": "54/56"
    },
    "argregs": {
-    "reached": "61/65"
+    "reached": "65/68"
    },
    "tempnode": {
-    "reached": "18/26"
+    "reached": "21/30"
    },
    "fortarg": {
-    "reached": "0/28"
+    "reached": "0/32"
    },
    "optim": {
-    "reached": "355/470"
+    "reached": "402/556"
    },
    "conval": {
-    "reached": "170/191"
+    "reached": "212/234"
    },
    "rmconv": {
-    "reached": "0/86"
+    "reached": "0/98"
    },
    "notflt": {
     "reached": "0/13"
    },
+   "main": {
+    "reached": "63/71"
+   },
    "openfiles": {
-    "reached": "105/115"
+    "reached": "135/151"
    },
    "fnfile": {
-    "reached": "21/31"
+    "reached": "22/30"
    },
    "fltlab": {
-    "reached": "49/57"
+    "reached": "56/64"
    },
    "newsect": {
-    "reached": "0/75"
+    "reached": "0/80"
    },
    "sectfull": {
-    "reached": "11/13"
+    "reached": "12/14"
    },
    "sectadd": {
-    "reached": "14/17"
+    "reached": "16/19"
    },
    "defalign": {
     "reached": "29/32"
@@ -2322,89 +2323,95 @@
    "locctr": {
     "reached": "15/28"
    },
+   "bsscode": {
+    "reached": "76/88"
+   },
    "efcode": {
-    "reached": "48/51"
+    "reached": "50/53"
    },
    "bfcode": {
-    "reached": "113/136"
+    "reached": "154/160"
    },
    "genswitch": {
-    "reached": "358/362"
+    "reached": "403/407"
    },
    "clocal": {
-    "reached": "298/324"
-   },
-   "cinit": {
-    "reached": "75/78"
+    "reached": "388/421"
    },
    "cprint": {
-    "reached": "90/105"
+    "reached": "117/127"
    },
    "exname": {
-    "reached": "43/47"
+    "reached": "47/51"
    },
    "ecode": {
-    "reached": "39/44"
-   },
-   "syserr": {
-    "reached": "9/11"
+    "reached": "42/46"
    },
    "uerror": {
     "reached": "16/18"
    },
+   "uerror2": {
+    "reached": "16/18"
+   },
    "cerror": {
-    "reached": "29/37"
+    "reached": "31/38"
+   },
+   "cerror2": {
+    "reached": "0/39"
    },
    "talloc": {
-    "reached": "25/27"
+    "reached": "26/28"
    },
    "tcheck": {
-    "reached": "14/19"
+    "reached": "16/21"
    },
    "tfree1": {
     "reached": "8/11"
    },
    "fwalk": {
-    "reached": "0/37"
+    "reached": "0/45"
    },
    "bsize": {
     "reached": "21/28"
    },
    "dexit": {
-    "reached": "6/8"
+    "reached": "4/5"
    },
    "tcopy": {
-    "reached": "0/30"
-   },
-   "getmem": {
-    "reached": "0/38"
-   },
-   "resetmem": {
-    "reached": "0/10"
+    "reached": "0/36"
    },
    "beginit": {
-    "reached": "67/74"
+    "reached": "70/80"
+   },
+   "instk": {
+    "reached": "135/137"
+   },
+   "getword": {
+    "reached": "24/28"
+   },
+   "putstrs": {
+    "reached": "91/97"
    },
    "endinit": {
-    "reached": "103/110"
+    "reached": "105/112"
    },
    "doinit": {
-    "reached": "134/136"
+    "reached": "145/147"
    },
    "ilbrace": {
-    "reached": "30/32"
+    "reached": "34/36"
    },
    "falloc": {
-    "reached": "114/145"
+    "reached": "119/150"
    },
    "nidcl": {
-    "reached": "76/81"
+    "reached": "73/83"
    },
    "types": {
-    "reached": "79/81"
+    "reached": "86/88"
    },
    "tymerge": {
-    "reached": "67/69"
+    "reached": "74/76"
    },
    "fixclass": {
     "reached": "78/96"
@@ -2413,30 +2420,26 @@
     "reached": "20/23"
    },
    "lookup": {
-    "reached": "141/159"
+    "reached": "167/185"
    },
    "copysym": {
-    "reached": "96/112"
+    "reached": "113/129"
    },
    "hide": {
-    "reached": "67/76"
+    "reached": "85/94"
    },
    "unhide": {
-    "reached": "37/39"
+    "reached": "45/47"
    },
    "refid": {
-    "reached": "85/87"
+    "reached": "93/95"
    },
    "clearst": {
-    "reached": "79/83"
+    "reached": "82/86"
    },
    "putsym": {
-    "reached": "111/115"
-   },
-   "aobeg": {
-    "reached": "0/1"
+    "reached": "152/158"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

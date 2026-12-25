@@ -347,5 +347,58 @@
    "symptoms": []
   }
  },
- "libc": "libc.a of ZEUS 3.21"
+ "libc": "libc.a of ZEUS 3.21",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 884,
+  "of": 1012,
+  "functions": {
+   "main": {
+    "reached": "122/126"
+   },
+   "usage": {
+    "reached": "5/6"
+   },
+   "doit": {
+    "reached": "259/288"
+   },
+   "intr": {
+    "reached": "0/4"
+   },
+   "quit": {
+    "reached": "0/4"
+   },
+   "term": {
+    "reached": "5/6"
+   },
+   "hup": {
+    "reached": "40/55"
+   },
+   "query": {
+    "reached": "19/21"
+   },
+   "give": {
+    "reached": "33/41"
+   },
+   "reserve": {
+    "reached": "28/44"
+   },
+   "enqueue": {
+    "reached": "45/56"
+   },
+   "next": {
+    "reached": "29/30"
+   },
+   "take": {
+    "reached": "45/55"
+   },
+   "watch": {
+    "reached": "60/65"
+   },
+   "waitplace": {
+    "reached": "0/17"
+   }
+  },
+  "reason": "The signals 2 and 3 (intr, quit) and waitplace have no case."
+ }
 }

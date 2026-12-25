@@ -25,31 +25,30 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1447 of 1813 instructions of the own code (80 %). The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1728 of 1915 instructions of the own code (90 %). The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | alloc | 12/14 |  |
 | any | 0/16 |  |
-| asspass | 114/130 |  |
-| await | 0/36 |  |
-| callsys | 79/117 |  |
+| asspass | 121/131 |  |
+| await | 26/36 |  |
+| callsys | 110/117 |  |
 | cantopen | 0/7 |  |
 | closeout | 0/26 |  |
-| compile | 92/102 |  |
+| compile | 106/116 |  |
 | dexit | 18/20 |  |
-| doexec | 0/22 |  |
+| doexec | 17/22 |  |
 | error | 9/16 |  |
 | error1 | 8/10 |  |
 | error2 | 8/10 |  |
-| fatal | 0/16 |  |
-| fatal1 | 0/10 |  |
-| fatal2 | 0/10 |  |
-| fatal3 | 0/11 |  |
-| gopass | 84/93 |  |
+| fatal | 9/16 |  |
+| fatal1 | 8/10 |  |
+| fatal2 | 8/10 |  |
+| fatal3 | 9/11 |  |
+| gopass | 92/101 |  |
 | idexit | 14/15 |  |
-| load | 39/73 |  |
-| main | 712/783 |  |
+| main | 797/837 |  |
 | nodup | 17/19 |  |
 | nonempty | 0/15 |  |
 | testfile | 18/19 |  |

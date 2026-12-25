@@ -198,5 +198,73 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1311,
+  "of": 1704,
+  "functions": {
+   "main": {
+    "reached": "152/158"
+   },
+   "init": {
+    "reached": "33/35"
+   },
+   "super": {
+    "reached": "64/66"
+   },
+   "ilist": {
+    "reached": "56/82"
+   },
+   "recover": {
+    "reached": "27/42"
+   },
+   "Vrecover": {
+    "reached": "79/96"
+   },
+   "Frecover": {
+    "reached": "0/59"
+   },
+   "datablk": {
+    "reached": "42/58"
+   },
+   "ptrblk": {
+    "reached": "64/103"
+   },
+   "newtp": {
+    "reached": "104/120"
+   },
+   "tpopen": {
+    "reached": "61/75"
+   },
+   "index": {
+    "reached": "0/41"
+   },
+   "saveblks": {
+    "reached": "151/182"
+   },
+   "make": {
+    "reached": "115/139"
+   },
+   "mkdir": {
+    "reached": "28/32"
+   },
+   "addnod": {
+    "reached": "36/38"
+   },
+   "getblk": {
+    "reached": "85/119"
+   },
+   "errorx": {
+    "reached": "13/15"
+   },
+   "prtall": {
+    "reached": "0/18"
+   },
+   "prtnode": {
+    "reached": "0/25"
+   }
+  },
+  "reason": "Not reached: the incremental tapes (Frecover, index): their program finc is not delivered with ZEUS; prtall and prtnode are for debugging only."
  }
 }

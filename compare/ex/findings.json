@@ -2569,9 +2569,10 @@
   "zeus321": "ZEUS 3.21 (version 1.7, 07/25/84): against WEGA 3.1 one function changed, vclreol (it cuts destline to 0..WECHO, where WEGA 3.1 ends with \"Internal error: vclreol\"), and the ++ of a value reached by a call or an array became += 1. The rest is the build: libc-v23 (isatty, stty, open and sleep in other versions than libc-v11; sleep with the ret_buf of 10 words made the 2 bytes of data), the order of the commons (exbss.c), and the file strings of xstr: it still held texts of old debugging code (exdebug.c, exdebug2.c), and the sources were read twice, the second time between the two (22 references go to the end of a later string)."
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 17914,
-  "of": 19581,
+  "measured": "2026-12-25",
+  "reached": 18139,
+  "of": 20016,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
     "reached": "266/296"
@@ -2605,6 +2606,9 @@
    },
    "error": {
     "reached": "10/13"
+   },
+   "error0": {
+    "reached": "45/46"
    },
    "error1": {
     "reached": "50/54"
@@ -2685,7 +2689,7 @@
     "reached": "56/101"
    },
    "glob": {
-    "reached": "122/144"
+    "reached": "118/140"
    },
    "getone": {
     "reached": "29/31"
@@ -2736,7 +2740,7 @@
     "reached": "115/153"
    },
    "plod": {
-    "reached": "233/312"
+    "reached": "229/312"
    },
    "putS": {
     "reached": "0/15"
@@ -2844,7 +2848,7 @@
     "reached": "0/10"
    },
    "setterm": {
-    "reached": "122/124"
+    "reached": "114/124"
    },
    "longname": {
     "reached": "28/29"
@@ -2890,6 +2894,9 @@
    },
    "vreopen": {
     "reached": "78/80"
+   },
+   "vinslin": {
+    "reached": "105/107"
    },
    "vrollup": {
     "reached": "30/31"
@@ -3003,10 +3010,10 @@
     "reached": "27/28"
    },
    "vclreol": {
-    "reached": "72/74"
+    "reached": "72/75"
    },
    "vclrech": {
-    "reached": "51/57"
+    "reached": "50/57"
    },
    "vcursbef": {
     "reached": "15/18"
@@ -3021,10 +3028,10 @@
     "reached": "52/54"
    },
    "vinschar": {
-    "reached": "228/229"
+    "reached": "225/226"
    },
    "vnpins": {
-    "reached": "52/62"
+    "reached": "49/59"
    },
    "vishft": {
     "reached": "113/134"
@@ -3070,8 +3077,25 @@
    },
    "atoip": {
     "reached": "38/44"
+   },
+   "tgetent": {
+    "reached": "34/99"
+   },
+   "tnchktc": {
+    "reached": "22/83"
+   },
+   "tnamatch": {
+    "reached": "16/57"
+   },
+   "tgetnum": {
+    "reached": "54/55"
+   },
+   "tgetflag": {
+    "reached": "33/35"
+   },
+   "tgetstr": {
+    "reached": "92/115"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

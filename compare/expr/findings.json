@@ -205,9 +205,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 1167,
   "of": 1369,
+  "reason": "step: regexp.h code that expr never calls (it matches anchored); the branches of yyparse for syntax errors.",
   "functions": {
    "main": {
     "reached": "6/8"
@@ -236,7 +237,6 @@
    "yyparse": {
     "reached": "188/277"
    }
-  },
-  "reason": "step: regexp.h code that expr never calls (it matches anchored); the branches of yyparse for syntax errors."
+  }
  }
 }

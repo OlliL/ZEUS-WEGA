@@ -39,7 +39,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 9375 of 10361 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 9390 of 10361 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
@@ -49,7 +49,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 9375 of 10361 ins
 | bdty | 29/32 |  |
 | beginit | 49/50 |  |
 | bfcode | 75/78 |  |
-| bufhdr | 104/120 |  |
+| bufhdr | 108/120 |  |
 | bufsource | 71/85 |  |
 | buildtree | 607/671 |  |
 | cerror | 26/28 |  |
@@ -57,7 +57,6 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 9375 of 10361 ins
 | chkstr | 29/66 |  |
 | clearst | 74/77 |  |
 | clocal | 157/166 |  |
-| commdec | 13/15 |  |
 | conval | 157/180 |  |
 | dclstruct | 191/204 |  |
 | defid | 400/446 |  |
@@ -101,9 +100,8 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 9375 of 10361 ins
 | ptmatch | 101/106 |  |
 | putbyte | 0/16 |  |
 | relook | 22/29 |  |
-| rstruct | 56/63 |  |
+| rstruct | 59/63 |  |
 | savebc | 20/22 |  |
-| strip | 27/33 |  |
 | swstart | 12/14 |  |
 | talign | 56/72 |  |
 | talloc | 26/30 |  |

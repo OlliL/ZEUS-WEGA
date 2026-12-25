@@ -18,3 +18,32 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | doxtract | 0x0b3a | The names of the table, of the label and of the variables are guesses. q: issue #643. |
 | checkw | 0x1174 | The rest of the answer: a getchar in front of the loop and one in it; the name with a break in the for: the only forms of 40 tried that give the order of the blocks. |
 | backtape | 0x1822 | The ioctl of the tape also on a regular file: issue #642. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1683 of 1930 instructions of the own code (87 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| backtape | 13/47 |  |
+| blkcheck | 8/9 |  |
+| bsrch | 75/78 |  |
+| checkdir | 36/50 |  |
+| checkw | 122/136 |  |
+| cmp | 41/44 |  |
+| done | 6/8 |  |
+| dorep | 125/127 |  |
+| dotable | 59/63 |  |
+| doxtract | 197/220 |  |
+| getwdir | 36/47 |  |
+| main | 263/295 |  |
+| onhup | 0/5 |  |
+| onintr | 0/5 |  |
+| onquit | 0/5 |  |
+| onterm | 0/5 |  |
+| openerr | 14/21 |  |
+| prefix | 20/25 |  |
+| putfile | 286/313 |  |
+| readtape | 68/89 |  |
+| usage | 5/6 |  |
+| writetape | 29/52 |  |

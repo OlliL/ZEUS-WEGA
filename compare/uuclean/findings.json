@@ -91,5 +91,34 @@
   }
  },
  "libc": "libc-v9.a (07/83)",
- "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands.",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 314,
+  "of": 467,
+  "functions": {
+   "main": {
+    "reached": "132/146"
+   },
+   "notfyuser": {
+    "reached": "46/61"
+   },
+   "sdmail": {
+    "reached": "0/31"
+   },
+   "mailst": {
+    "reached": "7/48"
+   },
+   "guinfo": {
+    "reached": "0/24"
+   },
+   "gninfo": {
+    "reached": "0/23"
+   },
+   "getargs": {
+    "reached": "40/45"
+   }
+  },
+  "reason": "Never called: the message to the owner of a deleted file (sdmail and what it calls)."
+ }
 }

@@ -386,5 +386,130 @@
   }
  },
  "libc": "the libc of the system (ZEUS 3.21)",
- "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands.",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1972,
+  "of": 2848,
+  "functions": {
+   "main": {
+    "reached": "521/572"
+   },
+   "cleanup": {
+    "reached": "7/9"
+   },
+   "gtxfile": {
+    "reached": "41/47"
+   },
+   "rmxfiles": {
+    "reached": "33/34"
+   },
+   "mvxfiles": {
+    "reached": "49/50"
+   },
+   "argok": {
+    "reached": "82/86"
+   },
+   "retosndr": {
+    "reached": "0/30"
+   },
+   "mailst": {
+    "reached": "26/48"
+   },
+   "split": {
+    "reached": "0/61"
+   },
+   "logent": {
+    "reached": "26/65"
+   },
+   "logcls": {
+    "reached": "3/8"
+   },
+   "syslog": {
+    "reached": "0/46"
+   },
+   "chkpth": {
+    "reached": "118/166"
+   },
+   "rdpth": {
+    "reached": "111/155"
+   },
+   "callback": {
+    "reached": "0/39"
+   },
+   "chkperm": {
+    "reached": "0/77"
+   },
+   "getargs": {
+    "reached": "43/45"
+   },
+   "anyread": {
+    "reached": "12/14"
+   },
+   "assert": {
+    "reached": "54/56"
+   },
+   "xcp": {
+    "reached": "37/69"
+   },
+   "xmv": {
+    "reached": "20/22"
+   },
+   "expfile": {
+    "reached": "58/63"
+   },
+   "isdir": {
+    "reached": "0/17"
+   },
+   "mkdirs": {
+    "reached": "0/52"
+   },
+   "ckexpf": {
+    "reached": "0/16"
+   },
+   "getseq": {
+    "reached": "62/81"
+   },
+   "guinfo": {
+    "reached": "20/24"
+   },
+   "gninfo": {
+    "reached": "19/23"
+   },
+   "shio": {
+    "reached": "78/98"
+   },
+   "stlock": {
+    "reached": "39/51"
+   },
+   "isalock": {
+    "reached": "0/15"
+   },
+   "unlock": {
+    "reached": "0/12"
+   },
+   "lock": {
+    "reached": "0/40"
+   },
+   "delock": {
+    "reached": "0/11"
+   },
+   "mlock": {
+    "reached": "0/17"
+   },
+   "ultouch": {
+    "reached": "0/23"
+   },
+   "xuucico": {
+    "reached": "44/51"
+   },
+   "xuuxqt": {
+    "reached": "0/37"
+   },
+   "xuucp": {
+    "reached": "0/49"
+   }
+  },
+  "reason": "Never called: functions of the shared objects of uucp that this program does not use (ulockf.o, xqt.o, chkpth.o, logent.o); the rest: errors of system calls."
+ }
 }

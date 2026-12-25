@@ -111,9 +111,10 @@
  },
  "note": "main is the System III regcmp.c (char %s[] = {), ccv1; the regcmp of libPW in it (functions from 0x061e, up to OWN_LIM 0x0b24) is the libPW source built by ccv1l (src/common/cmd/Makefile regcmppw.o). Byte-identical.",
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 770,
   "of": 913,
+  "reason": "The errors of fopen and of writing the output file; the escapes of strings that regcmp(3) of the libc rejects first.",
   "functions": {
    "main": {
     "reached": "366/406"
@@ -130,7 +131,6 @@
    "rpush": {
     "reached": "12/14"
    }
-  },
-  "reason": "The errors of fopen and of writing the output file; the escapes of strings that regcmp(3) of the libc rejects first."
+  }
  }
 }

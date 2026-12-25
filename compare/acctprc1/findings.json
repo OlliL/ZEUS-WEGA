@@ -271,24 +271,25 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 433,
-  "of": 551,
+  "measured": "2026-12-25",
+  "reached": 454,
+  "of": 571,
+  "reason": "tmsecs and the branches of readctmp and pnpsplit for sessions over holidays and prime time across midnight.",
   "functions": {
    "main": {
-    "reached": "90/100"
+    "reached": "90/99"
    },
    "readctmp": {
-    "reached": "70/94"
+    "reached": "64/86"
    },
    "getnamc": {
     "reached": "37/49"
    },
    "pnpsplit": {
-    "reached": "82/115"
+    "reached": "115/152"
    },
    "checkhol": {
-    "reached": "29/33"
+    "reached": "23/25"
    },
    "expand": {
     "reached": "21/22"
@@ -302,7 +303,6 @@
    "uidtonam": {
     "reached": "35/37"
    }
-  },
-  "reason": "tmsecs and the branches of readctmp and pnpsplit for sessions over holidays and prime time across midnight."
+  }
  }
 }

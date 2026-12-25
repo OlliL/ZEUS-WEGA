@@ -42,11 +42,20 @@ Phase A, all in one go, before the next checkall:
 
 - [x] A2 ptrace: the user block of the kernel of the root (`trace.c`, test `ublock`); the two breakpoint cases of adb hold on both systems.
 - [x] A3 the runner: a case whose step ended by its time limit while its processes slept (below 1 s of processor time, none running) runs once more; `RUN AGAIN` in the log.
+- [x] A6 cases that depend on the load (owner 2026-12-25): the log of the line model (`models/line.py`: cu, uucico); the time limit counts for a step that gets the processor; an original that ends by its limit is no result.
 - [x] A5 the coverage of a process ended by SIGKILL (`cover.c`: the map lies in a file); the floating point registers of a new program: 0 on ZEUS, 1.0 on WEGA.
-- [ ] A1 the tape of ZEUS (item 2): for ZEUS what the floppies are for WEGA.
-- [ ] A4 the marks of WEGA proved by the original of ZEUS in the environment of WEGA.
+- [x] A1 the tape of ZEUS (item 2): for ZEUS what the floppies are for WEGA: `drv_tape.c`, `devtab.zeus`, `machine: tape`, `operator: insert ct0`; cases of volcopy (streaming, reels, buffered), frec, dump, restor, tar, cpio, find. The lowest bit of a word address is dropped, as the CPU does (volcopy, issue #662).
+- [ ] A4 the marks of WEGA proved by the original of ZEUS in the environment of WEGA. Open: uucico (its marks run anew), then `import.py` for uux; whole runs of both on ZEUS, then WEGA.
 
-Then phase B, the cases. Proposed and not contradicted: left out are the ICP board (item 4), the core file, formatting floppies, and the passes (item 9) except those below 80 %.
+Phase B (begun 2026-12-25; cases only):
+
+- [x] the spooler: nq, xq (an ordinary user may not start the daemon of the case: the original of the system goes into its layer, `dqueuer_for_all`), dqueuer. Issue #743.
+- [x] csh (time, the first line of a script, long here documents, braces, cdpath, ends, substitutions), reserv (the queue, the signal 1, another user), slink, learn (pipe, tee, alternatives, interrupt).
+- [x] SCCS: delta (ranges, locks, users, MR program), prs (every keyword), rmchg (directory, locks, answers); cc, scc (passes that fail). Issue #744.
+- [x] uucico: L-dialcodes, a directory in the way. What else is open in uucp is shared code the one program does not use.
+- [x] measured again (step 4), the coverage in `findings.json`; lint2, the one pass below 80 %: 95 % (issue #745); volcopy 79 %, frec 77 % (issue #746). Open: programs without a reason (`covnotes.py -l | grep "NO REASON"`).
+
+Proposed and not contradicted: left out are the ICP board (item 4), the core file, formatting floppies, and the passes (item 9) except those below 80 %.
 
 ## Measured on ZEUS 3.21 (2026-12-25)
 
@@ -115,7 +124,7 @@ prints a DIFF that is no text, and waits longer for a daemon under load (`settle
 | more terminals than the console in a broadcast (the lines exist since 175 A5: perhaps only a case) | shut | `findings.json` |
 | files larger than ten blocks on an image (a case) | icheck pass1 | `findings.json` |
 | a case that ends by its time limit although its processes used no time (0.0 s, state D or S): run it once more before it counts. Seen in the full run of 2026-12-25 (the original itself, both pass alone): the disk stood still for 20 to 40 s | crash shell, csh exec-types | 250 |
-| learn on WEGA has no corpus: the original of ZEUS speaks English, ours German. The cases of compare/learn with the texts taken out, or the walk over all lessons and the sample programs of the course C as answers (done by hand 2026-12-24) | learn | 240 |
+| learn on WEGA has no corpus (still open; an `ORIG` of ZEUS in the tree of WEGA, side `zeus` of A4, would now give one): the original of ZEUS speaks English, ours German. The cases of compare/learn with the texts taken out, or the walk over all lessons and the sample programs of the course C as answers (done by hand 2026-12-24) | learn | 240 |
 
 ## Decided against
 

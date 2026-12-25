@@ -731,9 +731,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 2310,
+  "measured": "2026-12-25",
+  "reached": 2442,
   "of": 2665,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
     "reached": "136/141"
@@ -742,7 +743,7 @@
     "reached": "9/10"
    },
    "rmchg": {
-    "reached": "220/242"
+    "reached": "218/242"
    },
    "chksid": {
     "reached": "20/24"
@@ -759,14 +760,11 @@
    "del_ab": {
     "reached": "96/101"
    },
-   "do_file": {
-    "reached": "47/105"
-   },
    "dohist": {
     "reached": "81/86"
    },
    "getresp": {
-    "reached": "66/79"
+    "reached": "75/79"
    },
    "valmrs": {
     "reached": "36/45"
@@ -781,13 +779,13 @@
     "reached": "28/30"
    },
    "finduser": {
-    "reached": "32/53"
+    "reached": "52/53"
    },
    "permiss": {
-    "reached": "17/46"
+    "reached": "34/46"
    },
    "ck_lock": {
-    "reached": "0/33"
+    "reached": "30/33"
    },
    "pf_ab": {
     "reached": "67/102"
@@ -819,7 +817,6 @@
    "auxf": {
     "reached": "35/41"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

@@ -325,5 +325,96 @@
     "S-QUIRK"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 4722,
+  "of": 5479,
+  "functions": {
+   "prbufhdr": {
+    "reached": "105/119"
+   },
+   "prbuffer": {
+    "reached": "416/452"
+   },
+   "itoa": {
+    "reached": "19/22"
+   },
+   "prhbuf": {
+    "reached": "116/135"
+   },
+   "prcallout": {
+    "reached": "82/91"
+   },
+   "prmap": {
+    "reached": "74/80"
+   },
+   "prfile": {
+    "reached": "83/93"
+   },
+   "prinode": {
+    "reached": "276/303"
+   },
+   "prlock": {
+    "reached": "65/76"
+   },
+   "main": {
+    "reached": "779/802"
+   },
+   "sigint": {
+    "reached": "0/16"
+   },
+   "strcpy8": {
+    "reached": "0/25"
+   },
+   "fatal": {
+    "reached": "7/9"
+   },
+   "init": {
+    "reached": "389/469"
+   },
+   "rduarea": {
+    "reached": "61/85"
+   },
+   "hextol": {
+    "reached": "0/80"
+   },
+   "prmount": {
+    "reached": "108/139"
+   },
+   "prproc": {
+    "reached": "214/233"
+   },
+   "nmsrch": {
+    "reached": "27/29"
+   },
+   "prnm": {
+    "reached": "47/50"
+   },
+   "prod": {
+    "reached": "252/364"
+   },
+   "prstat": {
+    "reached": "181/212"
+   },
+   "prtext": {
+    "reached": "92/102"
+   },
+   "prtty": {
+    "reached": "659/806"
+   },
+   "pruarea": {
+    "reached": "166/170"
+   },
+   "prstack": {
+    "reached": "61/64"
+   },
+   "kseek": {
+    "reached": "21/23"
+   },
+   "mount": {
+    "reached": "0/8"
+   }
+  }
  }
 }

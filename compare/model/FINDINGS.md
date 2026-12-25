@@ -6,3 +6,11 @@ Against /etc/model (ZEUS 3.21) (ZEUS 3.21), built with ccvq -O. 1 functions: 1 e
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 99 of 100 instructions of the own code (99 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 99/100 |  |

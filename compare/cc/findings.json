@@ -320,30 +320,28 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 1447,
-  "of": 1813,
+  "measured": "2026-12-25",
+  "reached": 1728,
+  "of": 1915,
+  "reason": "The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail.",
   "functions": {
    "main": {
-    "reached": "712/783"
+    "reached": "797/837"
    },
    "compile": {
-    "reached": "92/102"
+    "reached": "106/116"
    },
    "gopass": {
-    "reached": "84/93"
+    "reached": "92/101"
    },
    "asspass": {
-    "reached": "114/130"
-   },
-   "load": {
-    "reached": "39/73"
+    "reached": "121/131"
    },
    "callsys": {
-    "reached": "79/117"
+    "reached": "110/117"
    },
    "doexec": {
-    "reached": "0/22"
+    "reached": "17/22"
    },
    "dexit": {
     "reached": "18/20"
@@ -352,7 +350,7 @@
     "reached": "14/15"
    },
    "await": {
-    "reached": "0/36"
+    "reached": "26/36"
    },
    "testfile": {
     "reached": "18/19"
@@ -385,18 +383,17 @@
     "reached": "8/10"
    },
    "fatal": {
-    "reached": "0/16"
+    "reached": "9/16"
    },
    "fatal1": {
-    "reached": "0/10"
+    "reached": "8/10"
    },
    "fatal2": {
-    "reached": "0/10"
+    "reached": "8/10"
    },
    "fatal3": {
-    "reached": "0/11"
+    "reached": "9/11"
    }
-  },
-  "reason": "The shipped driver: the failures of fork, exec and wait (doexec, await, fatal*), closeout and nonempty of the profiling and of -S paths that need a pass to fail."
+  }
  }
 }

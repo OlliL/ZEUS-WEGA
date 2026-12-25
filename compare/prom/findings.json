@@ -253,5 +253,57 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1046,
+  "of": 1213,
+  "functions": {
+   "main": {
+    "reached": "320/365"
+   },
+   "next": {
+    "reached": "16/18"
+   },
+   "skip": {
+    "reached": "17/45"
+   },
+   "copy": {
+    "reached": "80/90"
+   },
+   "move": {
+    "reached": "60/65"
+   },
+   "send": {
+    "reached": "11/13"
+   },
+   "options": {
+    "reached": "126/127"
+   },
+   "basename": {
+    "reached": "14/17"
+   },
+   "rdword": {
+    "reached": "0/9"
+   },
+   "error": {
+    "reached": "11/14"
+   },
+   "gettype": {
+    "reached": "32/52"
+   },
+   "getsegs": {
+    "reached": "57/75"
+   },
+   "check": {
+    "reached": "8/19"
+   },
+   "getblk": {
+    "reached": "45/49"
+   },
+   "load": {
+    "reached": "60/66"
+   }
+  }
  }
 }

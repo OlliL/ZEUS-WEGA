@@ -6,7 +6,7 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 167 of 268 instructions of the own code (62 %). The skips (otoi) are dead code: main wants exactly two file names, so argc > 3 never holds (B2a).
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 167 of 268 instructions of the own code (62 %). The skips (otoi) are dead code: main wants exactly two file names, so argc > 3 never holds (B2a).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

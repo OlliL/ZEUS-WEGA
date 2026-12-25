@@ -146,5 +146,57 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 745,
+  "of": 840,
+  "functions": {
+   "readline": {
+    "reached": "57/83"
+   },
+   "disj": {
+    "reached": "54/55"
+   },
+   "string": {
+    "reached": "48/57"
+   },
+   "eat": {
+    "reached": "24/26"
+   },
+   "pub1": {
+    "reached": "39/43"
+   },
+   "segment": {
+    "reached": "52/65"
+   },
+   "perm": {
+    "reached": "41/42"
+   },
+   "readindex": {
+    "reached": "13/18"
+   },
+   "main": {
+    "reached": "204/211"
+   },
+   "query": {
+    "reached": "29/38"
+   },
+   "next": {
+    "reached": "18/27"
+   },
+   "done": {
+    "reached": "21/22"
+   },
+   "instruct": {
+    "reached": "72/75"
+   },
+   "badinfo": {
+    "reached": "0/4"
+   },
+   "dunno": {
+    "reached": "4/5"
+   }
+  }
  }
 }

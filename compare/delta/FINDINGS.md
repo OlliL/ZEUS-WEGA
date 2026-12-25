@@ -64,45 +64,49 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 3752 of 4152 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 3646 of 4152 instructions of the own code (88 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| addq | 52/62 |  |
+| addq | 50/62 |  |
 | auxf | 35/41 |  |
 | chkid | 43/44 |  |
 | chkix | 0/73 |  |
 | chksid | 20/24 |  |
 | ck_lock | 30/33 |  |
-| date_ab | 127/136 |  |
-| del_ab | 96/101 |  |
-| delta | 379/390 |  |
-| dodelt | 123/160 |  |
-| dodiff | 51/59 |  |
+| date_ab | 125/136 |  |
+| del_ab | 90/101 |  |
+| delta | 321/390 |  |
+| dodelt | 119/160 |  |
+| dodiff | 53/59 |  |
 | doie | 32/41 |  |
 | doixg | 70/72 |  |
-| dolist | 30/112 |  |
 | enter | 50/63 |  |
 | eqsid | 0/20 |  |
 | escdodelt | 0/1 |  |
-| finduser | 52/53 |  |
+| finduser | 51/53 |  |
 | flushto | 28/30 |  |
 | fmterr | 11/14 |  |
 | g2 | 31/34 |  |
 | getadel | 14/16 |  |
-| getasid | 22/34 |  |
-| getdiff | 63/77 |  |
+| getasid | 29/34 |  |
+| getdiff | 73/77 |  |
+| getline | 58/60 |  |
 | getresp | 75/79 |  |
 | logname | 14/16 |  |
 | main | 120/125 |  |
 | malloc | 9/10 |  |
-| mkdelt | 215/225 |  |
+| mkdelt | 142/225 |  |
 | mkixg | 33/40 |  |
 | mosize | 15/17 |  |
 | mrfixup | 71/74 |  |
-| readmod | 94/109 |  |
+| permiss | 34/46 |  |
+| rdpfile | 107/133 |  |
+| readmod | 87/109 |  |
 | remq | 32/35 |  |
+| savecmt | 40/50 |  |
+| setup | 77/83 |  |
 | sinit | 77/83 |  |
 | stalloc | 16/18 |  |
 | stats_ab | 40/43 |  |
-| valmrs | 39/45 |  |
+| valmrs | 41/45 |  |

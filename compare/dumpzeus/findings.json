@@ -205,5 +205,42 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1404,
+  "of": 1507,
+  "functions": {
+   "main": {
+    "reached": "341/371"
+   },
+   "icat": {
+    "reached": "76/82"
+   },
+   "indblk": {
+    "reached": "69/76"
+   },
+   "dump": {
+    "reached": "43/45"
+   },
+   "bread": {
+    "reached": "21/41"
+   },
+   "flusht": {
+    "reached": "88/103"
+   },
+   "chtape": {
+    "reached": "62/69"
+   },
+   "getitime": {
+    "reached": "62/69"
+   },
+   "putitime": {
+    "reached": "96/103"
+   },
+   "openerr": {
+    "reached": "18/20"
+   }
+  }
  }
 }

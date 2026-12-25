@@ -35,30 +35,31 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1489 of 1668 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1525 of 1695 instructions of the own code (90 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | any | 0/16 |  |
-| cpfile | 66/82 |  |
+| cpfile | 76/92 |  |
 | dirname | 37/40 |  |
 | error | 19/29 |  |
 | field | 48/51 |  |
 | find | 48/51 |  |
-| getline | 128/146 |  |
+| getline | 138/156 |  |
 | init | 87/91 |  |
 | intr | 0/22 |  |
-| lock | 38/48 |  |
+| lock | 40/43 |  |
 | lookup | 55/58 |  |
 | lower | 35/38 |  |
-| main | 96/107 |  |
-| modify | 150/160 |  |
+| main | 105/110 |  |
+| modify | 151/161 |  |
 | mv | 15/21 |  |
 | newuser | 48/51 |  |
 | oldname | 42/45 |  |
-| rdline | 55/61 |  |
+| rdline | 59/65 |  |
 | setfield | 70/73 |  |
 | setstr | 40/43 |  |
+| timeout | 0/4 |  |
 | unlock | 24/30 |  |
 | update | 107/121 |  |
 | warning | 25/27 |  |

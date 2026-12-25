@@ -187,5 +187,70 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1481,
+  "of": 1658,
+  "functions": {
+   "copy": {
+    "reached": "228/267"
+   },
+   "scopy": {
+    "reached": "62/68"
+   },
+   "cmp": {
+    "reached": "78/79"
+   },
+   "wordb": {
+    "reached": "31/32"
+   },
+   "dounit": {
+    "reached": "82/91"
+   },
+   "main": {
+    "reached": "29/31"
+   },
+   "hangup": {
+    "reached": "0/3"
+   },
+   "list": {
+    "reached": "32/33"
+   },
+   "stop": {
+    "reached": "0/2"
+   },
+   "makpipe": {
+    "reached": "26/35"
+   },
+   "maktee": {
+    "reached": "54/57"
+   },
+   "setdid": {
+    "reached": "42/56"
+   },
+   "mysys": {
+    "reached": "99/104"
+   },
+   "system": {
+    "reached": "46/49"
+   },
+   "selsub": {
+    "reached": "153/182"
+   },
+   "selunit": {
+    "reached": "149/182"
+   },
+   "start": {
+    "reached": "84/87"
+   },
+   "fcopy": {
+    "reached": "31/32"
+   },
+   "wrapup": {
+    "reached": "26/39"
+   }
+  },
+  "reason": "hangup and stop (signals) have no case; the rest: errors of files."
  }
 }

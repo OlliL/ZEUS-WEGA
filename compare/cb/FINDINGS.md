@@ -25,7 +25,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 549 of 711 instructions of the own code (77 %). mygets, getnl and puts for lines over the buffer, comments that span the end of the input.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 549 of 711 instructions of the own code (77 %). mygets, getnl and puts for lines over the buffer, comments that span the end of the input.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

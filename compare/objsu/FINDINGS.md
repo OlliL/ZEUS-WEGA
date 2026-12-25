@@ -21,7 +21,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 484 of 645 instructions of the own code (75 %). longsym and the branches for long symbol tables and relocation kinds of object kinds no tool of WEGA writes.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 484 of 645 instructions of the own code (75 %). longsym and the branches for long symbol tables and relocation kinds of object kinds no tool of WEGA writes.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

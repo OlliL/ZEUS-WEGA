@@ -85,5 +85,34 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 68,
+  "of": 450,
+  "functions": {
+   "main": {
+    "reached": "54/80"
+   },
+   "doargs": {
+    "reached": "0/110"
+   },
+   "setproto": {
+    "reached": "0/99"
+   },
+   "getports": {
+    "reached": "0/91"
+   },
+   "fatal": {
+    "reached": "14/16"
+   },
+   "status": {
+    "reached": "0/28"
+   },
+   "protoid": {
+    "reached": "0/26"
+   }
+  },
+  "reason": "The program needs the ICP board: the emulator has none; only the arguments and the missing board are tested."
  }
 }

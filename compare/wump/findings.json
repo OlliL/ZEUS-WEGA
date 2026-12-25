@@ -59,5 +59,21 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 453,
+  "of": 474,
+  "functions": {
+   "main": {
+    "reached": "319/335"
+   },
+   "rline": {
+    "reached": "22/23"
+   },
+   "rin": {
+    "reached": "29/33"
+   }
+  }
  }
 }

@@ -6,3 +6,13 @@ Against /usr/bin/SYS (ZEUS 3.21), built with ccv0 -O. 11 functions: 11 exact, 0 
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 266 of 269 instructions of the own code (99 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| bad | 11/12 |  |
+| getch | 13/14 |  |
+| request | 40/41 |  |

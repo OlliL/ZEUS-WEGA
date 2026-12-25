@@ -48,5 +48,27 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 367,
+  "of": 467,
+  "functions": {
+   "main": {
+    "reached": "194/240"
+   },
+   "finish": {
+    "reached": "25/29"
+   },
+   "broke": {
+    "reached": "0/16"
+   },
+   "how_many": {
+    "reached": "38/70"
+   },
+   "patol": {
+    "reached": "25/27"
+   }
+  }
  }
 }

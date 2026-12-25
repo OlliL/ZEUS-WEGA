@@ -365,5 +365,30 @@
    "note": "Bug of the original: the characters of the answer are not tested for digits (issue #703).",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1177,
+  "of": 1188,
+  "functions": {
+   "main": {
+    "reached": "77/81"
+   },
+   "quit": {
+    "reached": "21/22"
+   },
+   "newword": {
+    "reached": "48/51"
+   },
+   "rdchar": {
+    "reached": "11/12"
+   },
+   "init": {
+    "reached": "29/30"
+   },
+   "fail": {
+    "reached": "11/12"
+   }
+  }
  }
 }

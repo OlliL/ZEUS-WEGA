@@ -40,5 +40,15 @@
    "kind": "proven"
   }
  },
- "note": ""
+ "note": "",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 239,
+  "of": 246,
+  "functions": {
+   "main": {
+    "reached": "121/128"
+   }
+  }
+ }
 }

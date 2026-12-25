@@ -840,5 +840,141 @@
   }
  },
  "libc": "the libc of the system (ZEUS 3.21)",
- "note": "The source is the one of ZEUS 3.21 (05/27/84): service.c 2.2 has another execscr, the rest differs by the dates; ccvm with the headers of ZEUS (no old/head). The addresses of the functions are those of the binary of WEGA 3.1."
+ "note": "The source is the one of ZEUS 3.21 (05/27/84): service.c 2.2 has another execscr, the rest differs by the dates; ccvm with the headers of ZEUS (no old/head). The addresses of the functions are those of the binary of WEGA 3.1.",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 5531,
+  "of": 6099,
+  "functions": {
+   "options": {
+    "reached": "146/148"
+   },
+   "freeargs": {
+    "reached": "11/25"
+   },
+   "useargs": {
+    "reached": "0/15"
+   },
+   "bfailed": {
+    "reached": "16/18"
+   },
+   "makefork": {
+    "reached": "36/38"
+   },
+   "cmd": {
+    "reached": "518/535"
+   },
+   "failed": {
+    "reached": "14/16"
+   },
+   "error": {
+    "reached": "5/7"
+   },
+   "exitsh": {
+    "reached": "15/18"
+   },
+   "done": {
+    "reached": "13/16"
+   },
+   "expand": {
+    "reached": "153/177"
+   },
+   "gmatch": {
+    "reached": "136/169"
+   },
+   "chgquot": {
+    "reached": "25/38"
+   },
+   "fault": {
+    "reached": "32/39"
+   },
+   "ignsig": {
+    "reached": "22/23"
+   },
+   "clrsig": {
+    "reached": "26/28"
+   },
+   "chkpipe": {
+    "reached": "13/15"
+   },
+   "chkopen": {
+    "reached": "16/17"
+   },
+   "create": {
+    "reached": "15/16"
+   },
+   "copy": {
+    "reached": "82/141"
+   },
+   "subst": {
+    "reached": "41/49"
+   },
+   "main": {
+    "reached": "255/282"
+   },
+   "setlist": {
+    "reached": "24/26"
+   },
+   "setname": {
+    "reached": "88/93"
+   },
+   "assign": {
+    "reached": "15/16"
+   },
+   "readvar": {
+    "reached": "140/164"
+   },
+   "lookup": {
+    "reached": "77/78"
+   },
+   "rmnode": {
+    "reached": "63/65"
+   },
+   "prt": {
+    "reached": "0/40"
+   },
+   "stoi": {
+    "reached": "42/43"
+   },
+   "monitor": {
+    "reached": "0/81"
+   },
+   "initio": {
+    "reached": "97/101"
+   },
+   "getpath": {
+    "reached": "28/31"
+   },
+   "execa": {
+    "reached": "25/28"
+   },
+   "execscr": {
+    "reached": "142/199"
+   },
+   "post": {
+    "reached": "18/20"
+   },
+   "await": {
+    "reached": "115/121"
+   },
+   "trim": {
+    "reached": "26/27"
+   },
+   "word": {
+    "reached": "250/252"
+   },
+   "nextc": {
+    "reached": "39/44"
+   },
+   "readc": {
+    "reached": "89/99"
+   },
+   "execute": {
+    "reached": "675/741"
+   },
+   "e3": {
+    "reached": "340/352"
+   }
+  }
+ }
 }

@@ -399,5 +399,82 @@
   }
  },
  "libc": "the libc of the system (ZEUS 3.21)",
- "note": "The source is the one of ZEUS 3.21 (05/84), byte-identical for ZEUS with -DZEUS (the title of the summary): ccvq (the shipped passes with the codgen of OLD_D65: OFF(s, m) of the first member is subtracted at run time), the modules in common for the three programs. The addresses of the functions are those of WEGA 3.1."
+ "note": "The source is the one of ZEUS 3.21 (05/84), byte-identical for ZEUS with -DZEUS (the title of the summary): ccvq (the shipped passes with the codgen of OLD_D65: OFF(s, m) of the first member is subtracted at run time), the modules in common for the three programs. The addresses of the functions are those of WEGA 3.1.",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 2437,
+  "of": 2980,
+  "functions": {
+   "main": {
+    "reached": "342/385"
+   },
+   "parseopt": {
+    "reached": "465/484"
+   },
+   "opendest": {
+    "reached": "63/70"
+   },
+   "digest": {
+    "reached": "183/187"
+   },
+   "freeacf": {
+    "reached": "0/43"
+   },
+   "catch": {
+    "reached": "0/10"
+   },
+   "summary": {
+    "reached": "401/525"
+   },
+   "seqno": {
+    "reached": "129/136"
+   },
+   "getlkpid": {
+    "reached": "56/63"
+   },
+   "signalq": {
+    "reached": "36/39"
+   },
+   "setpid": {
+    "reached": "0/47"
+   },
+   "lock": {
+    "reached": "18/21"
+   },
+   "openlog": {
+    "reached": "19/23"
+   },
+   "qlog": {
+    "reached": "102/142"
+   },
+   "getstat": {
+    "reached": "15/17"
+   },
+   "setstat": {
+    "reached": "53/70"
+   },
+   "delreq": {
+    "reached": "98/134"
+   },
+   "addname": {
+    "reached": "0/26"
+   },
+   "rmnames": {
+    "reached": "0/15"
+   },
+   "closeacf": {
+    "reached": "0/6"
+   },
+   "abbrev": {
+    "reached": "0/37"
+   },
+   "scan": {
+    "reached": "130/144"
+   },
+   "qsleep": {
+    "reached": "0/29"
+   }
+  },
+  "reason": "Never called: functions of the shared objects of the spooler (icom.o, misc.o, acfdiges.o) that this program does not use; the rest: errors of system calls and of the files of the spooler."
+ }
 }

@@ -103,5 +103,24 @@
    "kind": "proven"
   }
  },
- "note": "System III 300.c with the SCCS line of Zilog in place of its own; byte-identical at once (increment 230, 2026-12-23)."
+ "note": "System III 300.c with the SCCS line of Zilog in place of its own; byte-identical at once (increment 230, 2026-12-23).",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 556,
+  "of": 580,
+  "functions": {
+   "main": {
+    "reached": "180/199"
+   },
+   "flusher": {
+    "reached": "8/9"
+   },
+   "restore": {
+    "reached": "27/28"
+   },
+   "special": {
+    "reached": "36/39"
+   }
+  }
+ }
 }

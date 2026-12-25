@@ -426,5 +426,84 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 2195,
+  "of": 2586,
+  "functions": {
+   "main": {
+    "reached": "113/130"
+   },
+   "doit": {
+    "reached": "602/717"
+   },
+   "pass1": {
+    "reached": "70/77"
+   },
+   "getfile": {
+    "reached": "74/82"
+   },
+   "readtape": {
+    "reached": "110/126"
+   },
+   "writec": {
+    "reached": "12/22"
+   },
+   "dwrite": {
+    "reached": "43/49"
+   },
+   "dread": {
+    "reached": "73/78"
+   },
+   "itrunc": {
+    "reached": "41/57"
+   },
+   "tloop": {
+    "reached": "0/33"
+   },
+   "bfree": {
+    "reached": "13/31"
+   },
+   "balloc": {
+    "reached": "20/43"
+   },
+   "bmap": {
+    "reached": "86/93"
+   },
+   "goodtype": {
+    "reached": "10/12"
+   },
+   "checksum": {
+    "reached": "15/20"
+   },
+   "null": {
+    "reached": "0/1"
+   },
+   "skip": {
+    "reached": "0/5"
+   },
+   "done": {
+    "reached": "0/5"
+   },
+   "printem": {
+    "reached": "80/84"
+   },
+   "checkdir": {
+    "reached": "36/46"
+   },
+   "checkw": {
+    "reached": "90/126"
+   },
+   "openerr": {
+    "reached": "11/21"
+   },
+   "indblks": {
+    "reached": "35/45"
+   },
+   "indcnt": {
+    "reached": "20/42"
+   }
+  }
  }
 }

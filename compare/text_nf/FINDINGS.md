@@ -19,3 +19,13 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | pr2 | 0x06e2 | Only in WEGA 3.1. |
 | dostty | 0x0e3a | ZEUS: `if (*p == 0) break;` (WEGA 3.1 needed `if (*p) { ... } else break;`). |
 | sitefile | 0x0f78 | #ifdef TEXT: 58 columns (120 in lp_ban). buf has an initialiser (256 bytes of data). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 965 of 1173 instructions of the own code (82 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| banner | 652/852 |  |
+| bsopt | 78/83 |  |
+| main | 235/238 |  |

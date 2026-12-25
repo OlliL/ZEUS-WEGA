@@ -17,3 +17,15 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | configure | 0x0462 | case y falls into case n; strcat of an empty string at the end of the driver names; issue #720 |
 | build | 0x09ba | issue #720: 38 bytes for the commands; a changed sysparm.h removes z.o at the end |
 | clean | 0x0c5a | also the handler of the signals HUP, INT, QUIT |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 812 of 912 instructions of the own code (89 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| build | 89/91 |  |
+| configure | 353/392 |  |
+| disks | 109/136 |  |
+| main | 158/184 |  |
+| protocol | 58/64 |  |

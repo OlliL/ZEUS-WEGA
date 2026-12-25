@@ -27,3 +27,17 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/uucp/mailst.c` | `sys3 usr/src/cmd/uucp/mailst.c` |  |
 | `src/common/cmd/uucp/prefix.c` | `sys3 usr/src/cmd/uucp/prefix.c` |  |
 | `src/common/cmd/uucp/uuclean.c` | `sys3 usr/src/cmd/uucp/uuclean.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 314 of 467 instructions of the own code (67 %). Never called: the message to the owner of a deleted file (sdmail and what it calls).
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| getargs | 40/45 |  |
+| gninfo | 0/23 |  |
+| guinfo | 0/24 |  |
+| mailst | 7/48 |  |
+| main | 132/146 |  |
+| notfyuser | 46/61 |  |
+| sdmail | 0/31 |  |

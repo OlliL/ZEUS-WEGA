@@ -34,7 +34,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1167 of 1369 instructions of the own code (85 %). step: regexp.h code that expr never calls (it matches anchored); the branches of yyparse for syntax errors.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1167 of 1369 instructions of the own code (85 %). step: regexp.h code that expr never calls (it matches anchored); the branches of yyparse for syntax errors.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

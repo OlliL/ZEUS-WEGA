@@ -15,3 +15,12 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 |---|---|---|
 | `src/common/cmd/uucp/uucpname.c` | `sys3 usr/src/cmd/uucp/uucpname.c` |  |
 | `src/common/cmd/uucp/uuname.c` | `sys3 usr/src/cmd/uucp/uuname.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 164 of 182 instructions of the own code (90 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| intrEXIT | 0/6 |  |
+| main | 99/111 |  |

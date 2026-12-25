@@ -137,5 +137,21 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 266,
+  "of": 269,
+  "functions": {
+   "getch": {
+    "reached": "13/14"
+   },
+   "request": {
+    "reached": "40/41"
+   },
+   "bad": {
+    "reached": "11/12"
+   }
+  }
  }
 }

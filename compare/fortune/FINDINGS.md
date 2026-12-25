@@ -13,3 +13,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | main | 0x002a | Not the program of 3BSD: it counts the lines, takes one by rand() and reads the file again up to it. The names are ours. The old stdio.h (old/head/oldv7). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 58 of 62 instructions of the own code (94 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 58/62 |  |

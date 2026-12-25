@@ -25,3 +25,30 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | mailcopy | 0x0e3c | 1.5: the name is guessed; an unused int between status and the login name (the frame). |
 | chktype | 0x0ea0 | the help loop as goto skeleton (goto test; loop: ...; test: if (*p) goto loop;) |
 | matchsev | 0x0fe2 | one unused int (the frame of ccvm; the binary of 1.1 needed two) |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1104 of 1304 instructions of the own code (85 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| append | 42/48 |  |
+| copyline | 0/19 |  |
+| edit | 17/20 |  |
+| fatal | 12/14 |  |
+| file | 42/48 |  |
+| fmttime | 54/67 |  |
+| getdate | 19/22 |  |
+| getfield | 74/79 |  |
+| getseq | 60/69 |  |
+| init | 41/47 |  |
+| invalid | 48/56 |  |
+| isopen | 0/32 |  |
+| listing | 18/25 |  |
+| mailcopy | 0/31 |  |
+| main | 183/209 |  |
+| options | 35/36 |  |
+| quit | 24/25 |  |
+| runedit | 18/34 |  |
+| submit | 13/16 |  |
+| summary | 33/36 |  |

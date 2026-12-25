@@ -46,14 +46,14 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 56,
-  "of": 76,
+  "measured": "2026-12-25",
+  "reached": 52,
+  "of": 69,
+  "reason": "The failures of acct(2) other than the permission (the file system full, a busy accounting).",
   "functions": {
    "main": {
-    "reached": "56/76"
+    "reached": "52/69"
    }
-  },
-  "reason": "The failures of acct(2) other than the permission (the file system full, a busy accounting)."
+  }
  }
 }

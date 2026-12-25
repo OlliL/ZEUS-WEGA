@@ -6,3 +6,11 @@ Against /usr/bin/vtzset (ZEUS 3.21), built with ccv0 -O. 5 functions: 5 exact, 0
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 463 of 471 instructions of the own code (98 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 165/173 |  |

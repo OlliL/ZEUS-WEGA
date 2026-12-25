@@ -134,5 +134,36 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 986,
+  "of": 1147,
+  "functions": {
+   "main": {
+    "reached": "81/98"
+   },
+   "options": {
+    "reached": "171/172"
+   },
+   "module": {
+    "reached": "227/258"
+   },
+   "gap": {
+    "reached": "150/195"
+   },
+   "text": {
+    "reached": "101/127"
+   },
+   "relocation": {
+    "reached": "66/78"
+   },
+   "symbols": {
+    "reached": "110/135"
+   },
+   "clean": {
+    "reached": "27/31"
+   }
+  }
  }
 }

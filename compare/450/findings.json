@@ -110,5 +110,36 @@
    "kind": "proven"
   }
  },
- "note": "System III 450.c with the SCCS line of Zilog in place of its own; byte-identical at once (increment 230, 2026-12-23). One change of Zilog: -f sets 8 bits a character (CS8, System III CS7)."
+ "note": "System III 450.c with the SCCS line of Zilog in place of its own; byte-identical at once (increment 230, 2026-12-23). One change of Zilog: -f sets 8 bits a character (CS8, System III CS7).",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 375,
+  "of": 455,
+  "functions": {
+   "main": {
+    "reached": "117/143"
+   },
+   "fixtty": {
+    "reached": "28/55"
+   },
+   "flusher": {
+    "reached": "6/7"
+   },
+   "restore": {
+    "reached": "24/26"
+   },
+   "special": {
+    "reached": "35/38"
+   },
+   "output": {
+    "reached": "22/38"
+   },
+   "problem": {
+    "reached": "0/3"
+   },
+   "getack": {
+    "reached": "13/15"
+   }
+  }
+ }
 }

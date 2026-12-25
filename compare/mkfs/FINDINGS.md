@@ -36,7 +36,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 973 of 1070 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 976 of 1073 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
@@ -45,7 +45,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 973 of 1070 instr
 | entry | 40/45 |  |
 | getstr | 31/38 |  |
 | iput | 113/143 |  |
-| main | 219/230 |  |
+| main | 222/233 |  |
 | newblk | 31/36 |  |
 | rdfs | 16/21 |  |
 | wtfs | 16/21 |  |

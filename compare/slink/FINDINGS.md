@@ -6,3 +6,18 @@ Against /usr/bin/slink (ZEUS 3.21), built with ccv1 -O. 10 functions: 10 exact, 
 
 exact: the program is byte-identical with the original (`host/tools/checkall.sh`).
 
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 986 of 1147 instructions of the own code (86 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| clean | 27/31 |  |
+| gap | 150/195 |  |
+| main | 81/98 |  |
+| module | 227/258 |  |
+| options | 171/172 |  |
+| relocation | 66/78 |  |
+| symbols | 110/135 |  |
+| text | 101/127 |  |

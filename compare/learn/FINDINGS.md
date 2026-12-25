@@ -15,3 +15,29 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | copy | 0x0042 | New against V7: #nocleanup and #cleanup set and clear leavefiles (28 and 29 in lrnref; the names of the numbers are ours). |
 | dounit | 0x06a0 | The question has no end when the input ends (issue #680). |
 | start | 0x13a0 | leavefiles keeps the files of the lesson before. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1481 of 1658 instructions of the own code (89 %). hangup and stop (signals) have no case; the rest: errors of files.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cmp | 78/79 |  |
+| copy | 228/267 |  |
+| dounit | 82/91 |  |
+| fcopy | 31/32 |  |
+| hangup | 0/3 |  |
+| list | 32/33 |  |
+| main | 29/31 |  |
+| makpipe | 26/35 |  |
+| maktee | 54/57 |  |
+| mysys | 99/104 |  |
+| scopy | 62/68 |  |
+| selsub | 153/182 |  |
+| selunit | 149/182 |  |
+| setdid | 42/56 |  |
+| start | 84/87 |  |
+| stop | 0/2 |  |
+| system | 46/49 |  |
+| wordb | 31/32 |  |
+| wrapup | 26/39 |  |

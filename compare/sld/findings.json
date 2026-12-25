@@ -803,9 +803,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 6828,
-  "of": 7867,
+  "measured": "2026-12-25",
+  "reached": 6877,
+  "of": 7892,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "unpack_run": {
     "reached": "45/47"
@@ -852,8 +853,11 @@
    "endload": {
     "reached": "109/112"
    },
+   "load1arg": {
+    "reached": "77/80"
+   },
    "load_header": {
-    "reached": "44/47"
+    "reached": "48/57"
    },
    "ranlib_scan": {
     "reached": "68/73"
@@ -876,8 +880,11 @@
    "tcreat": {
     "reached": "42/44"
    },
+   "load2arg": {
+    "reached": "49/52"
+   },
    "load2": {
-    "reached": "97/103"
+    "reached": "100/103"
    },
    "load2seg": {
     "reached": "114/117"
@@ -952,10 +959,10 @@
     "reached": "0/39"
    },
    "read_entry_hdr": {
-    "reached": "78/95"
+    "reached": "79/87"
    },
    "cvt_fsym": {
-    "reached": "0/36"
+    "reached": "24/36"
    },
    "pack_entry": {
     "reached": "0/21"
@@ -967,7 +974,7 @@
     "reached": "81/82"
    },
    "enter": {
-    "reached": "47/50"
+    "reached": "57/60"
    },
    "put_sym": {
     "reached": "64/67"
@@ -979,7 +986,7 @@
     "reached": "11/14"
    },
    "next_entry": {
-    "reached": "32/35"
+    "reached": "31/34"
    },
    "index16": {
     "reached": "17/20"
@@ -1002,7 +1009,6 @@
    "swapsegt": {
     "reached": "0/39"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

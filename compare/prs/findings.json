@@ -723,9 +723,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 2374,
-  "of": 3017,
+  "measured": "2026-12-25",
+  "reached": 2352,
+  "of": 2990,
+  "reason": "Never called: functions of the shared objects of SCCS that prs does not use (permiss.o, rdmod.o, flushline).",
   "functions": {
    "malloc": {
     "reached": "9/10"
@@ -737,7 +738,7 @@
     "reached": "111/117"
    },
    "scanspec": {
-    "reached": "531/595"
+    "reached": "526/593"
    },
    "deltblchk": {
     "reached": "77/81"
@@ -749,7 +750,7 @@
     "reached": "81/86"
    },
    "getbody": {
-    "reached": "38/41"
+    "reached": "40/41"
    },
    "putmr": {
     "reached": "14/19"
@@ -785,16 +786,16 @@
     "reached": "0/109"
    },
    "addq": {
-    "reached": "52/62"
+    "reached": "39/49"
    },
    "remq": {
-    "reached": "32/35"
+    "reached": "27/30"
    },
    "setkeep": {
-    "reached": "17/30"
+    "reached": "16/29"
    },
    "chkix": {
-    "reached": "0/73"
+    "reached": "0/67"
    },
    "sinit": {
     "reached": "77/83"
@@ -814,7 +815,6 @@
    "auxf": {
     "reached": "26/41"
    }
-  },
-  "reason": "Functions of the shared SCCS modules (comobj.a) it never calls; fork that fails (B2b)."
+  }
  }
 }

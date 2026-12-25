@@ -33,5 +33,18 @@
   }
  },
  "libc": "libc-v9.a (07/83)",
- "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands.",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 164,
+  "of": 182,
+  "functions": {
+   "main": {
+    "reached": "99/111"
+   },
+   "intrEXIT": {
+    "reached": "0/6"
+   }
+  }
+ }
 }

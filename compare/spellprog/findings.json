@@ -290,9 +290,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 852,
+  "measured": "2026-12-25",
+  "reached": 859,
   "of": 975,
+  "reason": "Rules whose stems the hlist of the tree does not hold; the -b (British) forms.",
   "functions": {
    "main": {
     "reached": "175/180"
@@ -310,7 +311,7 @@
     "reached": "0/20"
    },
    "tion": {
-    "reached": "14/25"
+    "reached": "21/25"
    },
    "CCe": {
     "reached": "37/67"
@@ -330,7 +331,6 @@
    "vowel": {
     "reached": "20/21"
    }
-  },
-  "reason": "Rules whose stems the hlist of the tree does not hold; the -b (British) forms."
+  }
  }
 }

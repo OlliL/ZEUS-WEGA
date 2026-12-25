@@ -19,14 +19,14 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 427 of 458 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 421 of 452 instructions of the own code (93 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| ccmp | 11/13 |  |
+| ccmp | 10/12 |  |
 | dofile | 41/56 |  |
 | enter | 68/75 |  |
 | expand | 21/22 |  |
-| kcmp | 11/13 |  |
-| main | 62/64 |  |
-| ncmp | 15/17 |  |
+| kcmp | 10/12 |  |
+| main | 59/61 |  |
+| ncmp | 14/16 |  |

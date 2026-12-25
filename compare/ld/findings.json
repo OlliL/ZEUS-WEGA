@@ -634,15 +634,16 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 2951,
-  "of": 3592,
+  "measured": "2026-12-25",
+  "reached": 2962,
+  "of": 3598,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "delexit": {
     "reached": "25/28"
    },
    "main": {
-    "reached": "188/246"
+    "reached": "187/246"
    },
    "endload": {
     "reached": "59/65"
@@ -669,7 +670,7 @@
     "reached": "159/198"
    },
    "middle": {
-    "reached": "172/177"
+    "reached": "171/177"
    },
    "place_sec": {
     "reached": "227/242"
@@ -684,7 +685,7 @@
     "reached": "82/86"
    },
    "load2": {
-    "reached": "171/219"
+    "reached": "173/219"
    },
    "load2td": {
     "reached": "118/176"
@@ -723,19 +724,19 @@
     "reached": "22/47"
    },
    "put_name": {
-    "reached": "52/65"
+    "reached": "52/64"
    },
    "read_entry_hdr": {
     "reached": "32/34"
    },
    "ldrsym": {
-    "reached": "38/50"
+    "reached": "40/50"
    },
    "lookup_name": {
     "reached": "77/78"
    },
    "enter": {
-    "reached": "37/40"
+    "reached": "44/47"
    },
    "symreloc": {
     "reached": "28/29"
@@ -744,7 +745,7 @@
     "reached": "37/39"
    },
    "warn_sym_redef": {
-    "reached": "63/79"
+    "reached": "65/79"
    },
    "table16_entry": {
     "reached": "11/65"
@@ -767,7 +768,6 @@
    "grow_heap": {
     "reached": "13/15"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

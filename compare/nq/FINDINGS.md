@@ -15,3 +15,36 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | the request file is written behind a 4-byte offset; rq_next is set to 0 only after the write of a request (the next one points to it by the offset write at prev), so the first request has the stack word there; the special-file check tests S_IFCHR twice; the loop for -r starts at rq_x32[64] and steps back while the byte is not 0 (the name is not searched for its end); the cut of the working directory as two ifs (one \|\| takes r3); the file case as the then part, the option case (argv += n) as else; ends without return or exit: the exit status is what r2 holds The temporary file is requestdir/rXXXXXX (WEGA 3.1 gave mktemp the name of the directory alone). |
 | parseopt | 0x0af0 | the option case as the then part of if (*arg == '-'), the file name behind it; -n as continue of while (more); the default last, its if/else if/else: -n alone resets -m (the -nm of the man page) |
 | mkcopy | 0x1086 | if (pid = fork()) with the execl in the else (the child goes on to chmod, chown and the rest after mkdir fails); qlog code 682 for the fork; status >>= 4 |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2247 of 3049 instructions of the own code (74 %). Never called: functions of the shared objects of the spooler (icom.o, misc.o, acfdiges.o) that this program does not use; the rest: errors of system calls and of the files of the spooler.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| addname | 24/26 |  |
+| catch | 0/10 |  |
+| closeacf | 0/6 |  |
+| delreq | 0/134 |  |
+| digest | 183/187 |  |
+| findreq | 0/10 |  |
+| freeacf | 0/43 |  |
+| getlkpid | 56/63 |  |
+| getstat | 0/17 |  |
+| lock | 0/21 |  |
+| main | 591/767 |  |
+| mkcopy | 129/165 |  |
+| movebad | 28/36 |  |
+| onintr | 3/4 |  |
+| openlog | 19/23 |  |
+| parsedest | 84/91 |  |
+| parseopt | 378/392 |  |
+| qlog | 102/142 |  |
+| qsleep | 0/29 |  |
+| scan | 110/144 |  |
+| seqno | 131/136 |  |
+| setpid | 0/47 |  |
+| setstat | 0/70 |  |
+| signalq | 36/39 |  |
+| stdinreq | 189/252 |  |
+| unlock | 0/11 |  |

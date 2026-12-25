@@ -63,3 +63,96 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/uucp/uucpname.c` | `sys3 usr/src/cmd/uucp/uucpname.c` |  |
 | `src/common/cmd/uucp/versys.c` | `sys3 usr/src/cmd/uucp/versys.c` |  |
 | `src/common/cmd/uucp/xqt.c` | `sys3 usr/src/cmd/uucp/xqt.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 6916 of 8395 instructions of the own code (82 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| alarmtr | 3/4 |  |
+| anlwrk | 57/60 |  |
+| arrived | 6/16 |  |
+| bldflst | 34/35 |  |
+| callback | 33/39 |  |
+| cgalarm | 3/4 |  |
+| chkperm | 68/77 |  |
+| chkpth | 136/166 |  |
+| ckexpf | 0/16 |  |
+| cleanup | 58/66 |  |
+| cntrl | 809/969 |  |
+| conn | 69/75 |  |
+| dialup | 157/211 |  |
+| direct | 65/100 |  |
+| entflst | 15/40 |  |
+| expect | 93/100 |  |
+| expfile | 44/63 |  |
+| exphone | 15/80 |  |
+| fdig | 15/16 |  |
+| finds | 51/53 |  |
+| fixline | 44/50 |  |
+| fixmode | 26/32 |  |
+| gename | 0/23 |  |
+| getseq | 0/81 |  |
+| gninfo | 19/23 |  |
+| gnsys | 101/107 |  |
+| gnxseq | 109/134 |  |
+| grdblk | 28/36 |  |
+| grddata | 53/55 |  |
+| grdmsg | 24/31 |  |
+| gturnoff | 12/17 |  |
+| gturnon | 22/44 |  |
+| gwrblk | 11/16 |  |
+| gwrdata | 61/63 |  |
+| gwrmsg | 51/54 |  |
+| ifdate | 102/122 |  |
+| intrEXIT | 0/14 |  |
+| isalock | 0/15 |  |
+| lastc | 0/9 |  |
+| lock | 0/40 |  |
+| logcls | 3/8 |  |
+| logent | 26/65 |  |
+| login | 88/94 |  |
+| mailst | 26/48 |  |
+| main | 731/843 |  |
+| mkdirs | 44/52 |  |
+| notify | 36/37 |  |
+| onintr | 13/15 |  |
+| pkaccept | 227/250 |  |
+| pkcget | 49/58 |  |
+| pkclose | 87/111 |  |
+| pkcntl | 93/104 |  |
+| pkdata | 47/62 |  |
+| pkfail | 3/4 |  |
+| pkgetpack | 187/219 |  |
+| pkline | 0/16 |  |
+| pkoff | 0/1 |  |
+| pkon | 0/1 |  |
+| pkopen | 92/95 |  |
+| pkoutput | 120/121 |  |
+| pkread | 113/123 |  |
+| pkrstart | 0/4 |  |
+| pkwrite | 101/116 |  |
+| pkxstart | 135/141 |  |
+| putinpub | 0/31 |  |
+| rdpth | 111/155 |  |
+| rmesg | 36/71 |  |
+| sendthem | 53/61 |  |
+| setline | 43/47 |  |
+| shio | 74/98 |  |
+| startup | 68/70 |  |
+| stlock | 39/51 |  |
+| stptcl | 48/57 |  |
+| systat | 61/67 |  |
+| timeout | 20/21 |  |
+| ub_sst | 46/90 |  |
+| ulockf | 35/45 |  |
+| unlock | 0/12 |  |
+| us_open | 60/77 |  |
+| us_rrs | 74/87 |  |
+| us_sst | 80/82 |  |
+| versys | 63/64 |  |
+| xcp | 49/69 |  |
+| xuucico | 0/51 |  |
+| xuucp | 47/49 |  |
+| xuuxqt | 35/37 |  |

@@ -229,12 +229,13 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 427,
-  "of": 458,
+  "measured": "2026-12-25",
+  "reached": 421,
+  "of": 452,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
-    "reached": "62/64"
+    "reached": "59/61"
    },
    "dofile": {
     "reached": "41/56"
@@ -243,18 +244,17 @@
     "reached": "68/75"
    },
    "ccmp": {
-    "reached": "11/13"
+    "reached": "10/12"
    },
    "kcmp": {
-    "reached": "11/13"
+    "reached": "10/12"
    },
    "ncmp": {
-    "reached": "15/17"
+    "reached": "14/16"
    },
    "expand": {
     "reached": "21/22"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

@@ -14,3 +14,18 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | getstr | 0x0262 | No end at the end of the input: issue #688. |
 | srand | 0x176c | The seed comes from address 0 of the program: issue #687. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1661 of 1793 instructions of the own code (93 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| eval | 233/267 |  |
+| main | 140/153 |  |
+| movegen | 330/331 |  |
+| nextmove | 30/36 |  |
+| play | 144/186 |  |
+| prtbrd | 220/251 |  |
+| prtmov | 35/38 |  |
+| strategy | 85/87 |  |

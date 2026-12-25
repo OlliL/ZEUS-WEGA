@@ -88,12 +88,13 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 177,
+  "measured": "2026-12-25",
+  "reached": 179,
   "of": 231,
+  "reason": "A job that fails to run (fork, exec), updatetime on a file that cannot be written.",
   "functions": {
    "main": {
-    "reached": "82/109"
+    "reached": "84/109"
    },
    "updatetime": {
     "reached": "14/19"
@@ -101,7 +102,6 @@
    "run": {
     "reached": "63/85"
    }
-  },
-  "reason": "A job that fails to run (fork, exec), updatetime on a file that cannot be written."
+  }
  }
 }

@@ -15,3 +15,17 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | main | 0x0042 | issue #719: the number 3 is accepted; only the first digit of the number names the device |
 | getports | 0x0390 | the length is a nested call, no variable: the frame shows it (a local would add no word, the nested value takes one) |
 | fatal | 0x04bc | the parameters behind the format are passed on as five words |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 68 of 450 instructions of the own code (15 %). The program needs the ICP board: the emulator has none; only the arguments and the missing board are tested.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| doargs | 0/110 |  |
+| fatal | 14/16 |  |
+| getports | 0/91 |  |
+| main | 54/80 |  |
+| protoid | 0/26 |  |
+| setproto | 0/99 |  |
+| status | 0/28 |  |

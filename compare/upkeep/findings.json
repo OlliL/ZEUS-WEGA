@@ -295,9 +295,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 1378,
   "of": 1776,
+  "reason": "onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input.",
   "functions": {
    "main": {
     "reached": "162/168"
@@ -368,7 +369,6 @@
    "onintr": {
     "reached": "0/11"
    }
-  },
-  "reason": "onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input."
+  }
  }
 }

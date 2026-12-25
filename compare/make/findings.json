@@ -1074,9 +1074,10 @@
  },
  "note": "System III make (usr/src/cmd/make) with the changes of WEGA (SYSIII.md), ccvm (the cparse of 11/18/83, OLD_D1S), /lib/libc.a, separate I and D. Byte-identical with /bin/make. defs includes pwd.h, ar.h, s.out.h and nlist.h (the headers of files.c): their 63 symbol entries give the frame words of the register locals by OLD_D1S (old/OLDCC_REGSLOTS.md); files.c eqstr keeps an int unused.",
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 4430,
   "of": 5086,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
     "reached": "270/284"
@@ -1237,7 +1238,6 @@
    "prtmem": {
     "reached": "0/1"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

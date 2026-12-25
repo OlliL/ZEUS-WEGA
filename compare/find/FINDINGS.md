@@ -23,17 +23,17 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1798 of 1876 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1814 of 1893 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| chgreel | 60/62 |  |
-| cpio | 188/200 |  |
-| descend | 178/208 |  |
+| chgreel | 61/63 |  |
+| cpio | 187/200 |  |
+| descend | 179/209 |  |
 | doex | 62/64 |  |
 | e2 | 25/29 |  |
 | getunum | 106/112 |  |
-| main | 139/150 |  |
+| main | 141/152 |  |
 | mklong | 14/20 |  |
-| ok | 60/64 |  |
+| ok | 64/68 |  |
 | writehdr | 37/38 |  |

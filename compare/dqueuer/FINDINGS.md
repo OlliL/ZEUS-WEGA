@@ -22,3 +22,43 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | setstat | 0x3a98 | lseek(fd, (long)OFF(ds, Dstatus), 0): the x - x of the frame offsets by ccvq (OLD_D68). |
 | delreq | 0x3b70 | Its calr to seqno sets the module boundary: icom.c starts with seqno, getlkpid, signalq (not acfdigest.c, after catch); they use no data, so the data cannot tell. nq and xq have the same calr with the same distance. |
 | scan | 0x40ba | path[130] (as movebad): the frame 0xa2. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 3815 of 5078 instructions of the own code (75 %). Never called: functions of the shared objects of the spooler (icom.o, misc.o, acfdiges.o) that this program does not use; the rest: errors of system calls and of the files of the spooler.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| abbrev | 0/37 |  |
+| addname | 0/26 |  |
+| backmgr | 795/934 |  |
+| catch | 0/10 |  |
+| delreq | 98/134 |  |
+| device | 249/321 |  |
+| digest | 167/187 |  |
+| dispatch | 412/470 |  |
+| finddest | 0/70 |  |
+| findreq | 0/10 |  |
+| freeacf | 36/43 |  |
+| getlkpid | 56/63 |  |
+| getstat | 15/17 |  |
+| lock | 19/21 |  |
+| main | 350/397 |  |
+| movebad | 28/36 |  |
+| openlog | 0/23 |  |
+| parse | 143/152 |  |
+| parsedest | 0/91 |  |
+| qlog | 124/142 |  |
+| qsleep | 25/29 |  |
+| queue | 359/420 |  |
+| reparse | 83/108 |  |
+| reparsesig | 39/52 |  |
+| rmnames | 0/15 |  |
+| scan | 104/144 |  |
+| sched | 126/140 |  |
+| seqno | 129/136 |  |
+| setpid | 27/47 |  |
+| setstat | 68/70 |  |
+| signalq | 34/39 |  |
+| summary | 161/525 |  |
+| term | 6/7 |  |

@@ -31,20 +31,21 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2673 of 2926 instructions of the own code (91 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2721 of 2970 instructions of the own code (92 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| cotoken | 401/487 |  |
-| dodef | 317/328 |  |
-| doincl | 160/168 |  |
+| cotoken | 406/488 |  |
+| dodef | 323/331 |  |
+| doincl | 162/170 |  |
 | lookup | 72/73 |  |
-| main | 371/391 |  |
+| main | 387/409 |  |
 | refill | 106/149 |  |
-| strdex | 12/15 |  |
-| subst | 200/210 |  |
-| tobinary | 50/53 |  |
+| slookup | 44/47 |  |
+| strdex | 13/16 |  |
+| subst | 211/217 |  |
+| tobinary | 51/54 |  |
 | unfill | 80/101 |  |
-| yylex | 166/175 |  |
-| yyparse | 260/296 |  |
-| yywrap | 0/2 |  |
+| yylex | 172/181 |  |
+| yyparse | 262/298 |  |
+| yywrap | 0/4 |  |

@@ -26,3 +26,18 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/uucp/lastpart.c` | `sys3 usr/src/cmd/uucp/lastpart.c` |  |
 | `src/common/cmd/uucp/us_open.c` | `sys3 usr/src/cmd/uucp/us_open.c` |  |
 | `src/common/cmd/uucp/uustat.c` | `sys3 usr/src/cmd/uucp/uustat.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 817 of 937 instructions of the own code (87 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| cleanup | 0/1 |  |
+| gninfo | 0/23 |  |
+| guinfo | 20/24 |  |
+| lastpart | 0/17 |  |
+| main | 514/551 |  |
+| us_open | 50/71 |  |
+| xcp | 53/67 |  |
+| xmv | 19/22 |  |

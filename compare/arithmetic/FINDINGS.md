@@ -14,3 +14,14 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0000 | arithmetic.c of V7. |
 | getline | 0x02d4 | No end at the end of the input: issue #686. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 242 of 351 instructions of the own code (69 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| delete | 0/13 |  |
+| getline | 29/40 |  |
+| main | 162/212 |  |
+| score | 0/35 |  |

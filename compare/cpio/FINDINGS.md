@@ -42,17 +42,17 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1440 of 1812 instructions of the own code (79 %). postml (the links of -l across file systems), gmatch of character classes in patterns; chgreel is reached on a floppy (case reel-write).
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1459 of 1831 instructions of the own code (80 %). postml (the links of -l across file systems), gmatch of character classes in patterns; chgreel is reached on a floppy (case reel-write).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | cd | 80/93 |  |
 | chartobin | 44/56 |  |
 | ckname | 22/54 |  |
-| gethdr | 62/64 |  |
+| gethdr | 79/81 |  |
 | getname | 97/115 |  |
 | gmatch | 43/75 |  |
-| main | 487/558 |  |
+| main | 489/560 |  |
 | makdir | 28/32 |  |
 | mklong | 14/20 |  |
 | nmatch | 29/37 |  |

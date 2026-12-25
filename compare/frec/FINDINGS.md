@@ -19,3 +19,30 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | make | 0x0fc4 | The device number is that of the owner (issue #664); fp without a value (issue #666). |
 | pave | 0x1172 | `*np+1` for `*(np+1)`, as in System V (issue #665). |
 | getblk | 0x1306 | The part of Zilog in front (names guessed): the record of the block by CTIOSB when it lies behind the tape or more than 5 records before it, else by reading on. `g_bufn*g_bsize` there, `g_bsize*g_bufn` in the part of System V: the order gives the operand of mult. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1311 of 1704 instructions of the own code (77 %). Not reached: the incremental tapes (Frecover, index): their program finc is not delivered with ZEUS; prtall and prtnode are for debugging only.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| Frecover | 0/59 |  |
+| Vrecover | 79/96 |  |
+| addnod | 36/38 |  |
+| datablk | 42/58 |  |
+| errorx | 13/15 |  |
+| getblk | 85/119 |  |
+| ilist | 56/82 |  |
+| index | 0/41 |  |
+| init | 33/35 |  |
+| main | 152/158 |  |
+| make | 115/139 |  |
+| mkdir | 28/32 |  |
+| newtp | 104/120 |  |
+| prtall | 0/18 |  |
+| prtnode | 0/25 |  |
+| ptrblk | 64/103 |  |
+| recover | 27/42 |  |
+| saveblks | 151/182 |  |
+| super | 64/66 |  |
+| tpopen | 61/75 |  |

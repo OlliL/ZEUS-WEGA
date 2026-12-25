@@ -22,7 +22,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1378 of 1776 instructions of the own code (78 %). onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1378 of 1776 instructions of the own code (78 %). onintr (an interrupt during an update), cmp and warn of a damaged contents file, the editing of change and update by typed input.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

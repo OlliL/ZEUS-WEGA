@@ -13,5 +13,15 @@
    "note": "Not the program of 3BSD: it counts the lines, takes one by rand() and reads the file again up to it. The names are ours. The old stdio.h (old/head/oldv7).",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 58,
+  "of": 62,
+  "functions": {
+   "main": {
+    "reached": "58/62"
+   }
+  }
  }
 }

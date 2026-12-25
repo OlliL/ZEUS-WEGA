@@ -27,3 +27,27 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/common/cmd/uucp/ulockf.c` | `sys3 usr/src/cmd/uucp/ulockf.c` |  |
 | `src/common/cmd/uucp/uulog.c` | `sys3 usr/src/cmd/uucp/uulog.c` |  |
 | `src/common/cmd/uucp/xqt.c` | `sys3 usr/src/cmd/uucp/xqt.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 428 of 812 instructions of the own code (53 %). Never called: functions of the shared objects of uucp that this program does not use (ulockf.o, xqt.o, chkpth.o, logent.o); the rest: errors of system calls. The signal functions (onintr, intr1, cleanup) have no case.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| appendf | 23/25 |  |
+| assert | 0/56 |  |
+| cleanup | 0/6 |  |
+| delock | 0/11 |  |
+| intr1 | 0/11 |  |
+| isalock | 0/15 |  |
+| lock | 0/40 |  |
+| main | 212/237 |  |
+| mlock | 0/17 |  |
+| onintr | 0/5 |  |
+| rmlock | 27/34 |  |
+| stlock | 34/51 |  |
+| ultouch | 0/23 |  |
+| unlock | 0/12 |  |
+| xuucico | 0/51 |  |
+| xuucp | 0/49 |  |
+| xuuxqt | 0/37 |  |

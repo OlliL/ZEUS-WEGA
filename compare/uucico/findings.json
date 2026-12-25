@@ -950,5 +950,270 @@
   }
  },
  "libc": "the libc of the system (ZEUS 3.21)",
- "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands.",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 6916,
+  "of": 8395,
+  "functions": {
+   "main": {
+    "reached": "731/843"
+   },
+   "cleanup": {
+    "reached": "58/66"
+   },
+   "onintr": {
+    "reached": "13/15"
+   },
+   "intrEXIT": {
+    "reached": "0/14"
+   },
+   "fixmode": {
+    "reached": "26/32"
+   },
+   "timeout": {
+    "reached": "20/21"
+   },
+   "conn": {
+    "reached": "69/75"
+   },
+   "exphone": {
+    "reached": "15/80"
+   },
+   "dialup": {
+    "reached": "157/211"
+   },
+   "direct": {
+    "reached": "65/100"
+   },
+   "finds": {
+    "reached": "51/53"
+   },
+   "login": {
+    "reached": "88/94"
+   },
+   "fixline": {
+    "reached": "44/50"
+   },
+   "expect": {
+    "reached": "93/100"
+   },
+   "alarmtr": {
+    "reached": "3/4"
+   },
+   "sendthem": {
+    "reached": "53/61"
+   },
+   "ifdate": {
+    "reached": "102/122"
+   },
+   "lastc": {
+    "reached": "0/9"
+   },
+   "fdig": {
+    "reached": "15/16"
+   },
+   "cntrl": {
+    "reached": "809/969"
+   },
+   "rmesg": {
+    "reached": "36/71"
+   },
+   "notify": {
+    "reached": "36/37"
+   },
+   "startup": {
+    "reached": "68/70"
+   },
+   "stptcl": {
+    "reached": "48/57"
+   },
+   "putinpub": {
+    "reached": "0/31"
+   },
+   "arrived": {
+    "reached": "6/16"
+   },
+   "pkcntl": {
+    "reached": "93/104"
+   },
+   "pkaccept": {
+    "reached": "227/250"
+   },
+   "pkread": {
+    "reached": "113/123"
+   },
+   "pkwrite": {
+    "reached": "101/116"
+   },
+   "pkoutput": {
+    "reached": "120/121"
+   },
+   "pkclose": {
+    "reached": "87/111"
+   },
+   "pkline": {
+    "reached": "0/16"
+   },
+   "pkopen": {
+    "reached": "92/95"
+   },
+   "pkgetpack": {
+    "reached": "187/219"
+   },
+   "pkdata": {
+    "reached": "47/62"
+   },
+   "pkrstart": {
+    "reached": "0/4"
+   },
+   "pkxstart": {
+    "reached": "135/141"
+   },
+   "cgalarm": {
+    "reached": "3/4"
+   },
+   "pkcget": {
+    "reached": "49/58"
+   },
+   "pkfail": {
+    "reached": "3/4"
+   },
+   "gturnon": {
+    "reached": "22/44"
+   },
+   "gturnoff": {
+    "reached": "12/17"
+   },
+   "gwrmsg": {
+    "reached": "51/54"
+   },
+   "grdmsg": {
+    "reached": "24/31"
+   },
+   "gwrdata": {
+    "reached": "61/63"
+   },
+   "grddata": {
+    "reached": "53/55"
+   },
+   "grdblk": {
+    "reached": "28/36"
+   },
+   "gwrblk": {
+    "reached": "11/16"
+   },
+   "anlwrk": {
+    "reached": "57/60"
+   },
+   "bldflst": {
+    "reached": "34/35"
+   },
+   "entflst": {
+    "reached": "15/40"
+   },
+   "chkpth": {
+    "reached": "136/166"
+   },
+   "rdpth": {
+    "reached": "111/155"
+   },
+   "callback": {
+    "reached": "33/39"
+   },
+   "chkperm": {
+    "reached": "68/77"
+   },
+   "gnsys": {
+    "reached": "101/107"
+   },
+   "gnxseq": {
+    "reached": "109/134"
+   },
+   "logent": {
+    "reached": "26/65"
+   },
+   "logcls": {
+    "reached": "3/8"
+   },
+   "systat": {
+    "reached": "61/67"
+   },
+   "versys": {
+    "reached": "63/64"
+   },
+   "mailst": {
+    "reached": "26/48"
+   },
+   "us_rrs": {
+    "reached": "74/87"
+   },
+   "us_sst": {
+    "reached": "80/82"
+   },
+   "us_open": {
+    "reached": "60/77"
+   },
+   "ub_sst": {
+    "reached": "46/90"
+   },
+   "setline": {
+    "reached": "43/47"
+   },
+   "xcp": {
+    "reached": "49/69"
+   },
+   "expfile": {
+    "reached": "44/63"
+   },
+   "mkdirs": {
+    "reached": "44/52"
+   },
+   "ckexpf": {
+    "reached": "0/16"
+   },
+   "gename": {
+    "reached": "0/23"
+   },
+   "getseq": {
+    "reached": "0/81"
+   },
+   "gninfo": {
+    "reached": "19/23"
+   },
+   "shio": {
+    "reached": "74/98"
+   },
+   "ulockf": {
+    "reached": "35/45"
+   },
+   "stlock": {
+    "reached": "39/51"
+   },
+   "isalock": {
+    "reached": "0/15"
+   },
+   "unlock": {
+    "reached": "0/12"
+   },
+   "lock": {
+    "reached": "0/40"
+   },
+   "xuucico": {
+    "reached": "0/51"
+   },
+   "xuuxqt": {
+    "reached": "35/37"
+   },
+   "xuucp": {
+    "reached": "47/49"
+   },
+   "pkon": {
+    "reached": "0/1"
+   },
+   "pkoff": {
+    "reached": "0/1"
+   }
+  }
+ }
 }

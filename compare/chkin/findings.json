@@ -332,9 +332,10 @@
  },
  "note": "a program of Zilog (qcv(5)) without a System III source, written from the disassembly (chkin.c; common.c and chkout.h with chkout); byte-identical with ccvm and the libc of the system.",
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 999,
   "of": 1069,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
     "reached": "112/116"
@@ -363,7 +364,6 @@
    "getvers": {
     "reached": "67/68"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

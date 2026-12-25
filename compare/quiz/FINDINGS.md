@@ -13,3 +13,25 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | readline | 0x002a | quiz.c of V7 with line[200] (V7: 150). The last line without a newline: issue #690. The old stdio.h (old/head/oldv7). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 745 of 840 instructions of the own code (89 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| badinfo | 0/4 |  |
+| disj | 54/55 |  |
+| done | 21/22 |  |
+| dunno | 4/5 |  |
+| eat | 24/26 |  |
+| instruct | 72/75 |  |
+| main | 204/211 |  |
+| next | 18/27 |  |
+| perm | 41/42 |  |
+| pub1 | 39/43 |  |
+| query | 29/38 |  |
+| readindex | 13/18 |  |
+| readline | 57/83 |  |
+| segment | 52/65 |  |
+| string | 48/57 |  |

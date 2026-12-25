@@ -151,5 +151,58 @@
     "S-QUIRK"
    ]
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 2179,
+  "of": 2756,
+  "functions": {
+   "sigalrm": {
+    "reached": "0/4"
+   },
+   "sigint": {
+    "reached": "17/24"
+   },
+   "kilchld": {
+    "reached": "0/8"
+   },
+   "main": {
+    "reached": "714/918"
+   },
+   "err": {
+    "reached": "9/11"
+   },
+   "ask": {
+    "reached": "26/27"
+   },
+   "asks": {
+    "reached": "32/42"
+   },
+   "getbpi": {
+    "reached": "0/6"
+   },
+   "tapeck": {
+    "reached": "272/307"
+   },
+   "hdrck": {
+    "reached": "59/68"
+   },
+   "fslog": {
+    "reached": "36/43"
+   },
+   "copy": {
+    "reached": "314/410"
+   },
+   "fcopy": {
+    "reached": "391/519"
+   },
+   "chgreel": {
+    "reached": "249/281"
+   },
+   "piperr": {
+    "reached": "0/28"
+   }
+  },
+  "reason": "Not reached: the errors of the pipes between the two processes (piperr, kilchld), errors of the drive, the densities of other drives."
  }
 }

@@ -55,13 +55,13 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2374 of 3017 instructions of the own code (79 %). Functions of the shared SCCS modules (comobj.a) it never calls; fork that fails (B2b).
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2352 of 2990 instructions of the own code (79 %). Never called: functions of the shared objects of SCCS that prs does not use (permiss.o, rdmod.o, flushline).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| addq | 52/62 |  |
+| addq | 39/49 |  |
 | auxf | 26/41 |  |
-| chkix | 0/73 |  |
+| chkix | 0/67 |  |
 | ck_lock | 0/33 |  |
 | date_ab | 127/136 |  |
 | del_ab | 96/101 |  |
@@ -72,7 +72,7 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2374 of 3017 inst
 | fmterr | 11/14 |  |
 | g2 | 31/34 |  |
 | getadel | 18/20 |  |
-| getbody | 38/41 |  |
+| getbody | 40/41 |  |
 | logname | 0/16 |  |
 | main | 113/117 |  |
 | malloc | 9/10 |  |
@@ -83,8 +83,8 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2374 of 3017 inst
 | putmr | 14/19 |  |
 | read_mod | 81/86 |  |
 | readmod | 0/109 |  |
-| remq | 32/35 |  |
-| scanspec | 531/595 |  |
-| setkeep | 17/30 |  |
+| remq | 27/30 |  |
+| scanspec | 526/593 |  |
+| setkeep | 16/29 |  |
 | sinit | 77/83 |  |
 | xrm | 8/10 |  |

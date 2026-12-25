@@ -14,3 +14,16 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | setup | 0x00a6 | tvec[2] is behind the array: issue #689. |
 | frand | 0x00fe | ccv0p loses the double result; the instruction that hands it on in rq4 is put in by sed (Makefile). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 282 of 298 instructions of the own code (95 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| fatal | 8/10 |  |
+| getguess | 72/77 |  |
+| getword | 76/77 |  |
+| main | 26/28 |  |
+| setup | 23/25 |  |
+| youwon | 0/4 |  |

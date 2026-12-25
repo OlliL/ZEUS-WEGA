@@ -31,10 +31,10 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 177 of 231 instructions of the own code (77 %). A job that fails to run (fork, exec), updatetime on a file that cannot be written.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 179 of 231 instructions of the own code (77 %). A job that fails to run (fork, exec), updatetime on a file that cannot be written.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| main | 82/109 |  |
+| main | 84/109 |  |
 | run | 63/85 |  |
 | updatetime | 14/19 |  |

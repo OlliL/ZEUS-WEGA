@@ -187,5 +187,64 @@
    "note": "issue #719: the last message has two conversions and one argument",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 68,
+  "of": 1157,
+  "functions": {
+   "main": {
+    "reached": "54/85"
+   },
+   "getglob": {
+    "reached": "0/18"
+   },
+   "getmmtab": {
+    "reached": "0/18"
+   },
+   "doargs": {
+    "reached": "0/35"
+   },
+   "getports": {
+    "reached": "0/96"
+   },
+   "load": {
+    "reached": "0/304"
+   },
+   "copy": {
+    "reached": "0/123"
+   },
+   "conftype": {
+    "reached": "0/51"
+   },
+   "fatal": {
+    "reached": "14/16"
+   },
+   "getslot": {
+    "reached": "0/88"
+   },
+   "status": {
+    "reached": "0/86"
+   },
+   "protoid": {
+    "reached": "0/26"
+   },
+   "putglob": {
+    "reached": "0/46"
+   },
+   "mmcmp": {
+    "reached": "0/33"
+   },
+   "clear": {
+    "reached": "0/12"
+   },
+   "kernel": {
+    "reached": "0/22"
+   },
+   "configure": {
+    "reached": "0/98"
+   }
+  },
+  "reason": "The program needs the ICP board: the emulator has none; only the arguments and the missing board are tested."
  }
 }

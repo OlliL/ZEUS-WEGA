@@ -6,20 +6,20 @@ This file holds only the coverage of the corpus.
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 861 of 1813 instructions of the own code (47 %). The host driver of the C compiler only; the shipped driver is measured as cc (B1).
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 901 of 1915 instructions of the own code (47 %). The host driver of the C compiler only; the shipped driver is measured as cc (B1).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | alloc | 12/14 |  |
 | any | 0/16 |  |
-| asspass | 50/130 |  |
-| await | 18/36 |  |
+| asspass | 51/131 |  |
+| await | 26/36 |  |
 | basename | 12/14 |  |
 | callsys | 101/117 |  |
 | cantopen | 0/7 |  |
 | cat | 0/22 |  |
 | closeout | 0/26 |  |
-| compile | 87/102 |  |
+| compile | 92/116 |  |
 | dbg | 6/10 |  |
 | dexit | 12/20 |  |
 | doexec | 5/22 |  |
@@ -29,12 +29,13 @@ Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 861 of 1813 instr
 | fatal | 9/16 |  |
 | fatal1 | 0/10 |  |
 | fatal2 | 0/10 |  |
-| fatal3 | 0/11 |  |
-| gopass | 36/93 |  |
+| fatal3 | 9/11 |  |
+| gopass | 40/101 |  |
 | idexit | 0/15 |  |
-| load | 43/73 |  |
-| main | 254/783 |  |
+| load | 46/76 |  |
+| main | 264/837 |  |
 | nameit | 12/14 |  |
 | nodup | 17/19 |  |
 | nonempty | 0/15 |  |
+| seg | 0/22 |  |
 | testfile | 15/19 |  |

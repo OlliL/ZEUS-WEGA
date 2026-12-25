@@ -23,16 +23,16 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 433 of 551 instructions of the own code (79 %). tmsecs and the branches of readctmp and pnpsplit for sessions over holidays and prime time across midnight.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 454 of 571 instructions of the own code (80 %). tmsecs and the branches of readctmp and pnpsplit for sessions over holidays and prime time across midnight.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| checkhol | 29/33 |  |
+| checkhol | 23/25 |  |
 | expand | 21/22 |  |
 | getnamc | 37/49 |  |
-| main | 90/100 |  |
-| pnpsplit | 82/115 |  |
-| readctmp | 70/94 |  |
+| main | 90/99 |  |
+| pnpsplit | 115/152 |  |
+| readctmp | 64/86 |  |
 | tmless | 13/21 |  |
 | tmsecs | 0/24 |  |
 | uidtonam | 35/37 |  |

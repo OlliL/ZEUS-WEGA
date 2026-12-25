@@ -234,5 +234,27 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 806,
+  "of": 831,
+  "functions": {
+   "main": {
+    "reached": "161/163"
+   },
+   "rdblock": {
+    "reached": "15/19"
+   },
+   "wrblock": {
+    "reached": "19/24"
+   },
+   "lnum": {
+    "reached": "47/57"
+   },
+   "num": {
+    "reached": "49/53"
+   }
+  }
  }
 }

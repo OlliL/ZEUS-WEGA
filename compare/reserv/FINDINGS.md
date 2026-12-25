@@ -16,3 +16,25 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | enqueue | 0x0858 | place = 0 in front of the loop: its body is dead code; the waiting is done by the read of a locked byte. |
 | lockpid | 0x0b00 | &q.q_pid - &q is computed (sub r2,r2): only ccvq does that. |
 | nblock | 0x0b34 | The name is a guess, as all names here. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 884 of 1012 instructions of the own code (87 %). The signals 2 and 3 (intr, quit) and waitplace have no case.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| doit | 259/288 |  |
+| enqueue | 45/56 |  |
+| give | 33/41 |  |
+| hup | 40/55 |  |
+| intr | 0/4 |  |
+| main | 122/126 |  |
+| next | 29/30 |  |
+| query | 19/21 |  |
+| quit | 0/4 |  |
+| reserve | 28/44 |  |
+| take | 45/55 |  |
+| term | 5/6 |  |
+| usage | 5/6 |  |
+| waitplace | 0/17 |  |
+| watch | 60/65 |  |

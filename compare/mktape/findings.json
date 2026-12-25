@@ -62,5 +62,15 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 145,
+  "of": 153,
+  "functions": {
+   "mkdev": {
+    "reached": "26/34"
+   }
+  }
  }
 }

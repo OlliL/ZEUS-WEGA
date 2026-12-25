@@ -25,5 +25,15 @@
    "note": "",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 99,
+  "of": 100,
+  "functions": {
+   "main": {
+    "reached": "99/100"
+   }
+  }
  }
 }

@@ -404,5 +404,72 @@
    ]
   }
  },
- "note": "The source is the one of ZEUS 3.21 (str.c 1.5, getfield.c 1.2), written from its binary and from the source of 1.3; byte-identical for ZEUS with -DZEUS (the name of the system)."
+ "note": "The source is the one of ZEUS 3.21 (str.c 1.5, getfield.c 1.2), written from its binary and from the source of 1.3; byte-identical for ZEUS with -DZEUS (the name of the system).",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1104,
+  "of": 1304,
+  "functions": {
+   "isopen": {
+    "reached": "0/32"
+   },
+   "fatal": {
+    "reached": "12/14"
+   },
+   "quit": {
+    "reached": "24/25"
+   },
+   "main": {
+    "reached": "183/209"
+   },
+   "init": {
+    "reached": "41/47"
+   },
+   "runedit": {
+    "reached": "18/34"
+   },
+   "options": {
+    "reached": "35/36"
+   },
+   "submit": {
+    "reached": "13/16"
+   },
+   "file": {
+    "reached": "42/48"
+   },
+   "getseq": {
+    "reached": "60/69"
+   },
+   "summary": {
+    "reached": "33/36"
+   },
+   "fmttime": {
+    "reached": "54/67"
+   },
+   "edit": {
+    "reached": "17/20"
+   },
+   "getdate": {
+    "reached": "19/22"
+   },
+   "copyline": {
+    "reached": "0/19"
+   },
+   "listing": {
+    "reached": "18/25"
+   },
+   "invalid": {
+    "reached": "48/56"
+   },
+   "append": {
+    "reached": "42/48"
+   },
+   "mailcopy": {
+    "reached": "0/31"
+   },
+   "getfield": {
+    "reached": "74/79"
+   }
+  }
+ }
 }

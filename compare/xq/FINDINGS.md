@@ -14,3 +14,33 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | ends without return or exit: the exit status is what r2 holds (0 after summary, 188 after a -d with a message, 255 after a device action); case 0 of the switch on the action before the others (its break threaded away); case 4 (-f... forms) falls into the default; the inner switch on the signal in the order 7, 1, 6; the check of the owner of a request as two nested ifs (one if with && takes r5 for the sequence number) ZEUS: the actions 5 (-cp) and 8 (-cs) behind 4; `bad` between sigq and pw (the frame); optc is a char in front of qdlist, x72 an unused word (the places of the data). |
 | parseopt | 0x0466 | -s: kflag, oflag set when uid or gid is 0, else the error; -f falls into -o after exit ZEUS: -c in front of -d; the value is its first letter (issue #624). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2437 of 2980 instructions of the own code (82 %). Never called: functions of the shared objects of the spooler (icom.o, misc.o, acfdiges.o) that this program does not use; the rest: errors of system calls and of the files of the spooler.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| abbrev | 0/37 |  |
+| addname | 0/26 |  |
+| catch | 0/10 |  |
+| closeacf | 0/6 |  |
+| delreq | 98/134 |  |
+| digest | 183/187 |  |
+| freeacf | 0/43 |  |
+| getlkpid | 56/63 |  |
+| getstat | 15/17 |  |
+| lock | 18/21 |  |
+| main | 342/385 |  |
+| opendest | 63/70 |  |
+| openlog | 19/23 |  |
+| parseopt | 465/484 |  |
+| qlog | 102/142 |  |
+| qsleep | 0/29 |  |
+| rmnames | 0/15 |  |
+| scan | 130/144 |  |
+| seqno | 129/136 |  |
+| setpid | 0/47 |  |
+| setstat | 53/70 |  |
+| signalq | 36/39 |  |
+| summary | 401/525 |  |

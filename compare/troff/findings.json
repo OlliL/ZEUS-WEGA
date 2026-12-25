@@ -1637,5 +1637,315 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 9700,
+  "of": 10711,
+  "functions": {
+   "main": {
+    "reached": "291/423"
+   },
+   "setsignals": {
+    "reached": "21/30"
+   },
+   "catch": {
+    "reached": "0/3"
+   },
+   "fpecatch": {
+    "reached": "0/6"
+   },
+   "kcatch": {
+    "reached": "0/6"
+   },
+   "init1": {
+    "reached": "44/51"
+   },
+   "init2": {
+    "reached": "67/81"
+   },
+   "getch": {
+    "reached": "273/295"
+   },
+   "getch0": {
+    "reached": "125/135"
+   },
+   "popf": {
+    "reached": "64/66"
+   },
+   "flushi": {
+    "reached": "21/31"
+   },
+   "Mcp": {
+    "reached": "0/22"
+   },
+   "caseco": {
+    "reached": "7/64"
+   },
+   "ertoomp": {
+    "reached": "0/5"
+   },
+   "errcos": {
+    "reached": "0/5"
+   },
+   "ferrex": {
+    "reached": "4/5"
+   },
+   "caseunix": {
+    "reached": "81/86"
+   },
+   "pchar1": {
+    "reached": "59/85"
+   },
+   "flusho": {
+    "reached": "22/35"
+   },
+   "done": {
+    "reached": "55/64"
+   },
+   "done1": {
+    "reached": "22/31"
+   },
+   "done2": {
+    "reached": "25/30"
+   },
+   "done3": {
+    "reached": "26/28"
+   },
+   "edone": {
+    "reached": "9/11"
+   },
+   "report": {
+    "reached": "5/19"
+   },
+   "casern": {
+    "reached": "45/51"
+   },
+   "casede": {
+    "reached": "52/56"
+   },
+   "finds": {
+    "reached": "120/140"
+   },
+   "alloc": {
+    "reached": "21/23"
+   },
+   "ffree": {
+    "reached": "13/19"
+   },
+   "wbf": {
+    "reached": "41/45"
+   },
+   "rbf": {
+    "reached": "35/36"
+   },
+   "getblk": {
+    "reached": "51/54"
+   },
+   "errbsa": {
+    "reached": "0/5"
+   },
+   "popi": {
+    "reached": "39/41"
+   },
+   "setbrk": {
+    "reached": "16/21"
+   },
+   "collect": {
+    "reached": "95/102"
+   },
+   "casedi": {
+    "reached": "73/80"
+   },
+   "casetl": {
+    "reached": "125/138"
+   },
+   "hseg": {
+    "reached": "63/70"
+   },
+   "casepm": {
+    "reached": "76/77"
+   },
+   "kvt": {
+    "reached": "20/37"
+   },
+   "setn": {
+    "reached": "156/173"
+   },
+   "findr": {
+    "reached": "23/35"
+   },
+   "roman": {
+    "reached": "18/24"
+   },
+   "wrc": {
+    "reached": "11/13"
+   },
+   "atoi0": {
+    "reached": "153/156"
+   },
+   "ckph": {
+    "reached": "11/13"
+   },
+   "atoi1": {
+    "reached": "160/166"
+   },
+   "caseaf": {
+    "reached": "58/60"
+   },
+   "setaf": {
+    "reached": "45/46"
+   },
+   "quant": {
+    "reached": "36/37"
+   },
+   "casead": {
+    "reached": "20/29"
+   },
+   "chget": {
+    "reached": "21/22"
+   },
+   "casepl": {
+    "reached": "20/25"
+   },
+   "casewh": {
+    "reached": "39/42"
+   },
+   "casebp": {
+    "reached": "30/31"
+   },
+   "casetm": {
+    "reached": "32/38"
+   },
+   "casesp": {
+    "reached": "43/51"
+   },
+   "casert": {
+    "reached": "28/31"
+   },
+   "caseev": {
+    "reached": "66/70"
+   },
+   "caseie": {
+    "reached": "6/11"
+   },
+   "cmpstr": {
+    "reached": "135/146"
+   },
+   "caserd": {
+    "reached": "10/28"
+   },
+   "casene": {
+    "reached": "22/23"
+   },
+   "caseul": {
+    "reached": "33/40"
+   },
+   "casemk": {
+    "reached": "25/28"
+   },
+   "casesv": {
+    "reached": "17/18"
+   },
+   "caseab": {
+    "reached": "4/5"
+   },
+   "width": {
+    "reached": "71/72"
+   },
+   "getcw": {
+    "reached": "108/112"
+   },
+   "casps1": {
+    "reached": "21/25"
+   },
+   "findps": {
+    "reached": "19/23"
+   },
+   "mchbits": {
+    "reached": "33/70"
+   },
+   "getfz": {
+    "reached": "0/32"
+   },
+   "setfont": {
+    "reached": "40/49"
+   },
+   "setwd": {
+    "reached": "117/133"
+   },
+   "casefp": {
+    "reached": "69/86"
+   },
+   "getfont": {
+    "reached": "33/35"
+   },
+   "tbreak": {
+    "reached": "197/214"
+   },
+   "text": {
+    "reached": "114/115"
+   },
+   "nofill": {
+    "reached": "62/65"
+   },
+   "callsp": {
+    "reached": "10/13"
+   },
+   "storeline": {
+    "reached": "39/50"
+   },
+   "newline": {
+    "reached": "196/225"
+   },
+   "getword": {
+    "reached": "105/123"
+   },
+   "casehw": {
+    "reached": "44/54"
+   },
+   "exword": {
+    "reached": "57/78"
+   },
+   "suffix": {
+    "reached": "104/112"
+   },
+   "vowel": {
+    "reached": "21/25"
+   },
+   "digram": {
+    "reached": "75/79"
+   },
+   "dilook": {
+    "reached": "33/41"
+   },
+   "setline": {
+    "reached": "101/122"
+   },
+   "setvline": {
+    "reached": "97/100"
+   },
+   "setfield": {
+    "reached": "273/284"
+   },
+   "ptout": {
+    "reached": "174/178"
+   },
+   "ptout0": {
+    "reached": "165/208"
+   },
+   "ptps": {
+    "reached": "55/59"
+   },
+   "ptlead": {
+    "reached": "57/68"
+   },
+   "dostop": {
+    "reached": "66/70"
+   },
+   "callex": {
+    "reached": "0/2"
+   }
+  }
  }
 }

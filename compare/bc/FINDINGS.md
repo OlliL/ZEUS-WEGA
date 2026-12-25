@@ -33,7 +33,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 1105 of 1412 instructions of the own code (78 %). yyparse states of the grammar that only syntax errors in rare places reach.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1105 of 1412 instructions of the own code (78 %). yyparse states of the grammar that only syntax errors in rare places reach.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

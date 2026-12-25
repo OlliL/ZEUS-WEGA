@@ -124,5 +124,11 @@
   }
  },
  "libc": "the libc of the system (ZEUS 3.21)",
- "note": "The source is backend.c 2.10 10/02/84 of ZEUS 3.21, one for lp, lp_ban, lp_nf, text and text_nf; byte-identical for ZEUS (-DZEUS: the name of the system on the title page) with the symbol table: ccvz, ld -X, not stripped; crt0 with the externs in the order of ZEUS's /lib/crt0.o (kind old of crt0.list). The addresses of the functions are those of WEGA 3.1."
+ "note": "The source is backend.c 2.10 10/02/84 of ZEUS 3.21, one for lp, lp_ban, lp_nf, text and text_nf; byte-identical for ZEUS (-DZEUS: the name of the system on the title page) with the symbol table: ccvz, ld -X, not stripped; crt0 with the externs in the order of ZEUS's /lib/crt0.o (kind old of crt0.list). The addresses of the functions are those of WEGA 3.1.",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 0,
+  "of": 0,
+  "functions": {}
+ }
 }

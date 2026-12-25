@@ -143,9 +143,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 632,
   "of": 818,
+  "reason": "pass1 for indirect blocks (files larger than ten blocks on the image) and the errors of bread and bwrite on a device.",
   "functions": {
    "check": {
     "reached": "194/202"
@@ -165,7 +166,6 @@
    "makefree": {
     "reached": "121/127"
    }
-  },
-  "reason": "pass1 for indirect blocks (files larger than ten blocks on the image) and the errors of bread and bwrite on a device."
+  }
  }
 }

@@ -56,25 +56,27 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 2859 of 2962 instructions of the own code (97 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2847 of 2966 instructions of the own code (96 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| checkf | 95/101 |  |
-| colon | 93/99 |  |
-| command | 280/289 |  |
-| doclear | 19/22 |  |
+| checkf | 95/100 |  |
+| colon | 91/99 |  |
+| command | 276/288 |  |
+| doclear | 18/22 |  |
 | end_it | 13/14 |  |
-| erase | 56/66 |  |
+| erase | 54/66 |  |
 | error | 30/32 |  |
 | execute | 53/55 |  |
-| kill_line | 16/19 |  |
-| main | 310/320 |  |
-| onquit | 40/44 |  |
-| printd | 29/36 |  |
+| kill_line | 15/19 |  |
+| main | 306/315 |  |
+| onquit | 39/44 |  |
+| printd | 28/36 |  |
 | readch | 15/16 |  |
-| screen | 107/110 |  |
+| reopen | 25/29 |  |
+| screen | 105/109 |  |
 | search | 105/111 |  |
 | show | 27/31 |  |
-| ttyin | 172/192 |  |
-| xprintf | 69/75 |  |
+| ttyin | 171/192 |  |
+| usage | 14/16 |  |
+| xprintf | 69/74 |  |

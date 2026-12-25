@@ -262,12 +262,13 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 716,
-  "of": 860,
+  "measured": "2026-12-25",
+  "reached": 725,
+  "of": 853,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
-    "reached": "95/102"
+    "reached": "96/103"
    },
    "valid": {
     "reached": "44/46"
@@ -294,21 +295,14 @@
     "reached": "148/152"
    },
    "checkhol": {
-    "reached": "29/33"
-   },
-   "ssh": {
-    "reached": "17/23"
+    "reached": "23/25"
    },
    "lintodev": {
     "reached": "19/20"
    },
    "namtouid": {
     "reached": "35/44"
-   },
-   "tmless": {
-    "reached": "13/21"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

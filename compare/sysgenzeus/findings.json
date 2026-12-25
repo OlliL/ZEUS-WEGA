@@ -83,5 +83,27 @@
    "note": "also the handler of the signals HUP, INT, QUIT",
    "symptoms": []
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 812,
+  "of": 912,
+  "functions": {
+   "main": {
+    "reached": "158/184"
+   },
+   "disks": {
+    "reached": "109/136"
+   },
+   "configure": {
+    "reached": "353/392"
+   },
+   "build": {
+    "reached": "89/91"
+   },
+   "protocol": {
+    "reached": "58/64"
+   }
+  }
  }
 }

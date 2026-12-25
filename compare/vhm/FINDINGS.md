@@ -17,3 +17,16 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | getreply | 0x0786 | Bug of the original: EOF is not looked at, the game runs for ever at the end of its input (issue #703). |
 | init | 0x0aa8 | register long t for the time: any form that hands the long over at once keeps a local more. |
 | getparams | 0x0d34 | Bug of the original: the characters of the answer are not tested for digits (issue #703). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1177 of 1188 instructions of the own code (99 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| fail | 11/12 |  |
+| init | 29/30 |  |
+| main | 77/81 |  |
+| newword | 48/51 |  |
+| quit | 21/22 |  |
+| rdchar | 11/12 |  |

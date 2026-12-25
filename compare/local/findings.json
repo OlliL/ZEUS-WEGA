@@ -23,5 +23,11 @@
    "note": "no <stdio.h>: getchar and putchar are the functions of libc"
   }
  },
- "note": "local.c 1.3 of ZEUS 3.21 (its /usr/src/local.c, only the SCCS line is the one of the binary); ccvm, the libc of the system. The version 1.5 of WEGA 3.1 (02/28/84, the X request, argcat) is gone with increment 230 (git; issue #3)."
+ "note": "local.c 1.3 of ZEUS 3.21 (its /usr/src/local.c, only the SCCS line is the one of the binary); ccvm, the libc of the system. The version 1.5 of WEGA 3.1 (02/28/84, the X request, argcat) is gone with increment 230 (git; issue #3).",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 63,
+  "of": 63,
+  "functions": {}
+ }
 }

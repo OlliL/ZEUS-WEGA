@@ -14,3 +14,15 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 |---|---|---|
 | main | 0x0042 | strcmp of two numbers (curdrive, newdrive): issue #698. |
 | getminor | 0x05b0 | The first two calls give no argument, only the one for the pipes does ('pipe'); the parameter is not used. |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 806 of 831 instructions of the own code (97 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| lnum | 47/57 |  |
+| main | 161/163 |  |
+| num | 49/53 |  |
+| rdblock | 15/19 |  |
+| wrblock | 19/24 |  |

@@ -20,3 +20,28 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | format | 0x110e | %d for a long, the path as the format (issue #656). |
 | seer | 0x1630 | lseek() is declared long; without it the result is widened from an int. |
 | error | 0x1842 | All arguments int: the halves of the third long are exchanged (issue #655). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1535 of 1677 instructions of the own code (92 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| addindb | 31/34 |  |
+| addlink | 64/67 |  |
+| errorx | 13/15 |  |
+| exceed | 6/8 |  |
+| getblk | 0/22 |  |
+| getbuf | 20/22 |  |
+| indir | 51/83 |  |
+| inodes | 43/50 |  |
+| main | 139/144 |  |
+| name | 106/109 |  |
+| process | 72/75 |  |
+| ptrblk | 43/71 |  |
+| saveinod | 38/41 |  |
+| seer | 34/42 |  |
+| select | 92/94 |  |
+| super | 94/98 |  |
+| tables | 118/128 |  |
+| xdname | 84/87 |  |

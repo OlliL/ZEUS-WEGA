@@ -127,9 +127,10 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 315,
-  "of": 335,
+  "measured": "2026-12-25",
+  "reached": 313,
+  "of": 333,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "intr": {
     "reached": "7/8"
@@ -146,7 +147,6 @@
    "setdtab": {
     "reached": "26/30"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

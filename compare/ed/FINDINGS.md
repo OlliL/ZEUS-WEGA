@@ -28,3 +28,44 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/common/cmd/ed/ed.c` | `sys3 usr/src/cmd/ed/ed.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 3740 of 4357 instructions of the own code (86 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| address | 143/145 |  |
+| append | 41/44 |  |
+| blkio | 19/24 |  |
+| commands | 510/536 |  |
+| compile | 296/311 |  |
+| compsub | 100/106 |  |
+| crblock | 0/54 |  |
+| dosub | 93/97 |  |
+| eopen | 118/132 |  |
+| error | 65/72 |  |
+| error1 | 6/8 |  |
+| expnd | 0/80 |  |
+| fspec | 76/91 |  |
+| getblock | 55/91 |  |
+| getfile | 82/118 |  |
+| global | 93/99 |  |
+| globaln | 121/129 |  |
+| lenchk | 0/50 |  |
+| main | 156/165 |  |
+| mkfunny | 42/43 |  |
+| onhup | 28/54 |  |
+| onintr | 15/19 |  |
+| onpipe | 0/3 |  |
+| place | 18/20 |  |
+| putfile | 64/111 |  |
+| puts | 20/55 |  |
+| quit | 17/21 |  |
+| stdtab | 0/29 |  |
+| strcopy | 0/12 |  |
+| strequal | 0/39 |  |
+| targ | 30/35 |  |
+| tlist | 29/31 |  |
+| tstd | 0/24 |  |
+| unixcom | 124/130 |  |

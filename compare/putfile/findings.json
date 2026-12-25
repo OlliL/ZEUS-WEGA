@@ -49,17 +49,17 @@
  },
  "note": "putfile.c 1.8 of ZEUS 3.21 (its /usr/src/putfile.c, only the SCCS line is the one of the binary); ccvm, the libc of the system. The corpus has only cases that end.",
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 270,
-  "of": 282,
+  "measured": "2026-12-25",
+  "reached": 277,
+  "of": 289,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
-    "reached": "270/277"
+    "reached": "277/284"
    },
    "time_out": {
     "reached": "0/5"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

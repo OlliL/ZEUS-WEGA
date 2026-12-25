@@ -120,30 +120,30 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 5196 of 5830 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 5248 of 5887 instructions of the own code (89 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
 | alloc | 24/29 |  |
-| clearreg | 629/637 |  |
+| clearreg | 634/645 |  |
 | codemove | 141/143 |  |
 | dumperr | 0/15 |  |
-| equop | 39/42 |  |
+| equop | 41/44 |  |
 | equstr | 51/63 |  |
-| getnum | 243/265 |  |
-| ilen | 130/143 |  |
+| getnum | 246/268 |  |
+| ilen | 132/145 |  |
 | ishigh | 0/13 |  |
-| isreg | 211/213 |  |
-| isused | 755/1042 |  |
-| iterate | 148/150 |  |
-| main | 415/448 |  |
+| isreg | 210/212 |  |
+| isused | 760/1046 |  |
+| iterate | 151/153 |  |
+| main | 422/457 |  |
 | movedat | 350/356 |  |
-| nwords | 84/94 |  |
-| opsetup | 101/102 |  |
+| nwords | 86/97 |  |
+| opsetup | 102/103 |  |
 | outerr | 0/17 |  |
-| procopt | 226/234 |  |
+| procopt | 220/228 |  |
 | refcount | 127/128 |  |
 | regof | 126/140 |  |
-| rmove | 800/958 |  |
+| rmove | 811/969 |  |
 | shortjump | 88/89 |  |
 | xjump | 42/43 |  |

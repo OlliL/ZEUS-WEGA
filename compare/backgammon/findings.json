@@ -147,5 +147,36 @@
    "status": "exact",
    "kind": "proven"
   }
+ },
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 1661,
+  "of": 1793,
+  "functions": {
+   "main": {
+    "reached": "140/153"
+   },
+   "play": {
+    "reached": "144/186"
+   },
+   "nextmove": {
+    "reached": "30/36"
+   },
+   "prtmov": {
+    "reached": "35/38"
+   },
+   "movegen": {
+    "reached": "330/331"
+   },
+   "strategy": {
+    "reached": "85/87"
+   },
+   "eval": {
+    "reached": "233/267"
+   },
+   "prtbrd": {
+    "reached": "220/251"
+   }
+  }
  }
 }

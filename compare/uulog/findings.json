@@ -164,5 +164,64 @@
   }
  },
  "libc": "the libc of the system (ZEUS 3.21)",
- "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands."
+ "note": "uucp of ZEUS 3.21: the sources of System III with the changes of Zilog, written from the binary; byte-identical (increment 230). The stamps of the modules: src/common/cmd/uucp/stands.",
+ "coverage": {
+  "measured": "2026-12-25",
+  "reached": 428,
+  "of": 812,
+  "functions": {
+   "main": {
+    "reached": "212/237"
+   },
+   "onintr": {
+    "reached": "0/5"
+   },
+   "intr1": {
+    "reached": "0/11"
+   },
+   "cleanup": {
+    "reached": "0/6"
+   },
+   "appendf": {
+    "reached": "23/25"
+   },
+   "xuucico": {
+    "reached": "0/51"
+   },
+   "xuuxqt": {
+    "reached": "0/37"
+   },
+   "xuucp": {
+    "reached": "0/49"
+   },
+   "stlock": {
+    "reached": "34/51"
+   },
+   "rmlock": {
+    "reached": "27/34"
+   },
+   "isalock": {
+    "reached": "0/15"
+   },
+   "unlock": {
+    "reached": "0/12"
+   },
+   "lock": {
+    "reached": "0/40"
+   },
+   "delock": {
+    "reached": "0/11"
+   },
+   "mlock": {
+    "reached": "0/17"
+   },
+   "ultouch": {
+    "reached": "0/23"
+   },
+   "assert": {
+    "reached": "0/56"
+   }
+  },
+  "reason": "Never called: functions of the shared objects of uucp that this program does not use (ulockf.o, xqt.o, chkpth.o, logent.o); the rest: errors of system calls. The signal functions (onintr, intr1, cleanup) have no case."
+ }
 }

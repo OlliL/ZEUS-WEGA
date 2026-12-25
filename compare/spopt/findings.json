@@ -955,15 +955,16 @@
   }
  },
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 5196,
-  "of": 5830,
+  "measured": "2026-12-25",
+  "reached": 5248,
+  "of": 5887,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
-    "reached": "415/448"
+    "reached": "422/457"
    },
    "getnum": {
-    "reached": "243/265"
+    "reached": "246/268"
    },
    "dumperr": {
     "reached": "0/15"
@@ -972,13 +973,13 @@
     "reached": "0/17"
    },
    "opsetup": {
-    "reached": "101/102"
+    "reached": "102/103"
    },
    "refcount": {
     "reached": "127/128"
    },
    "iterate": {
-    "reached": "148/150"
+    "reached": "151/153"
    },
    "xjump": {
     "reached": "42/43"
@@ -987,25 +988,25 @@
     "reached": "141/143"
    },
    "rmove": {
-    "reached": "800/958"
+    "reached": "811/969"
    },
    "shortjump": {
     "reached": "88/89"
    },
    "ilen": {
-    "reached": "130/143"
+    "reached": "132/145"
    },
    "equop": {
-    "reached": "39/42"
+    "reached": "41/44"
    },
    "alloc": {
     "reached": "24/29"
    },
    "clearreg": {
-    "reached": "629/637"
+    "reached": "634/645"
    },
    "isreg": {
-    "reached": "211/213"
+    "reached": "210/212"
    },
    "movedat": {
     "reached": "350/356"
@@ -1014,21 +1015,20 @@
     "reached": "51/63"
    },
    "procopt": {
-    "reached": "226/234"
+    "reached": "220/228"
    },
    "regof": {
     "reached": "126/140"
    },
    "isused": {
-    "reached": "755/1042"
+    "reached": "760/1046"
    },
    "ishigh": {
     "reached": "0/13"
    },
    "nwords": {
-    "reached": "84/94"
+    "reached": "86/97"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

@@ -19,3 +19,27 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | getslot | 0x09a6 | an unused local; issue #719: the test of the system data structures is never true (== binds stronger than &), nor the one of the segment boundary |
 | status | 0x0ab4 | two unused locals; the second heading is printed with an argument it does not use |
 | configure | 0x0d60 | issue #719: the last message has two conversions and one argument |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 68 of 1157 instructions of the own code (6 %). The program needs the ICP board: the emulator has none; only the arguments and the missing board are tested.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| clear | 0/12 |  |
+| configure | 0/98 |  |
+| conftype | 0/51 |  |
+| copy | 0/123 |  |
+| doargs | 0/35 |  |
+| fatal | 14/16 |  |
+| getglob | 0/18 |  |
+| getmmtab | 0/18 |  |
+| getports | 0/96 |  |
+| getslot | 0/88 |  |
+| kernel | 0/22 |  |
+| load | 0/304 |  |
+| main | 54/85 |  |
+| mmcmp | 0/33 |  |
+| protoid | 0/26 |  |
+| putglob | 0/46 |  |
+| status | 0/86 |  |

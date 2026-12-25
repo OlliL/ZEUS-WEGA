@@ -14,3 +14,11 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/common/cmd/clear.c` | `plexus/cmd/plx/clear.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 54 of 56 instructions of the own code (96 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| main | 54/56 |  |

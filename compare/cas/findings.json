@@ -926,9 +926,10 @@
  },
  "note": "byte-identical with ZEUS 3.21 since 2026-12-23. The cas of WEGA 3.1 (sccvc) is in old/cas; its notes are in the history of this file. The coverage is that of WEGA's cas.",
  "coverage": {
-  "measured": "2026-12-21",
-  "reached": 9410,
-  "of": 10627,
+  "measured": "2026-12-25",
+  "reached": 9483,
+  "of": 10708,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "start": {
     "reached": "17/20"
@@ -945,23 +946,26 @@
    "igetb": {
     "reached": "12/16"
    },
+   "igetaddr": {
+    "reached": "11/16"
+   },
    "sputnode": {
-    "reached": "17/22"
+    "reached": "16/24"
    },
    "sputexpr": {
-    "reached": "38/72"
+    "reached": "39/77"
    },
    "putins": {
-    "reached": "72/75"
+    "reached": "69/72"
    },
    "yylex": {
-    "reached": "724/790"
+    "reached": "724/788"
    },
    "ungetch": {
-    "reached": "10/14"
+    "reached": "11/15"
    },
    "main": {
-    "reached": "435/484"
+    "reached": "415/464"
    },
    "sigdone": {
     "reached": "2/3"
@@ -976,70 +980,76 @@
     "reached": "24/27"
    },
    "mknode2": {
-    "reached": "29/89"
+    "reached": "29/93"
    },
    "mkstring": {
-    "reached": "64/77"
+    "reached": "63/76"
+   },
+   "mknode25": {
+    "reached": "36/39"
    },
    "yyerror": {
-    "reached": "44/45"
+    "reached": "45/46"
    },
    "yyparse": {
-    "reached": "1488/1593"
+    "reached": "1536/1641"
    },
    "casechk": {
     "reached": "0/58"
    },
    "defsym": {
-    "reached": "211/217"
+    "reached": "204/210"
    },
    "symreloc": {
-    "reached": "89/95"
+    "reached": "90/97"
    },
    "stalloc": {
-    "reached": "33/37"
+    "reached": "32/36"
    },
    "italloc": {
-    "reached": "33/37"
+    "reached": "32/36"
    },
    "namalloc": {
     "reached": "40/44"
    },
    "setsym": {
-    "reached": "38/39"
+    "reached": "37/38"
    },
    "setsec": {
-    "reached": "7/11"
+    "reached": "8/12"
    },
    "exprtype": {
-    "reached": "43/45"
+    "reached": "48/50"
    },
    "evalint": {
-    "reached": "28/32"
+    "reached": "25/29"
    },
    "exprreloc": {
-    "reached": "83/85"
+    "reached": "88/89"
    },
    "exprval": {
-    "reached": "144/162"
+    "reached": "122/141"
    },
    "opshort": {
-    "reached": "53/59"
+    "reached": "49/55"
    },
    "opseg": {
-    "reached": "45/51"
+    "reached": "44/50"
    },
    "opoff": {
     "reached": "41/47"
    },
+   "opcom": {
+    "reached": "36/39"
+   },
    "opxor": {
-    "reached": "40/53"
+    "reached": "41/54"
    },
    "opor": {
-    "reached": "40/53"
+    "reached": "41/54"
    },
    "opand": {
-    "reached": "40/53"
+    "reached": "41/54"
    },
    "opshr": {
     "reached": "40/53"
@@ -1048,97 +1058,91 @@
     "reached": "39/52"
    },
    "opmul": {
-    "reached": "38/51"
+    "reached": "40/53"
    },
    "opdiv": {
-    "reached": "39/52"
+    "reached": "41/54"
    },
    "opsub": {
-    "reached": "94/192"
+    "reached": "95/181"
    },
    "opadd": {
-    "reached": "114/171"
+    "reached": "113/168"
    },
    "p2rep": {
-    "reached": "84/87"
+    "reached": "87/90"
    },
    "ohdrinit": {
-    "reached": "187/195"
+    "reached": "189/197"
    },
    "ohdrput": {
     "reached": "21/33"
    },
-   "symtype": {
-    "reached": "53/55"
-   },
    "osymout": {
-    "reached": "133/137"
+    "reached": "132/136"
    },
    "stabout": {
-    "reached": "94/107"
+    "reached": "99/110"
    },
    "nlwrite": {
-    "reached": "45/49"
+    "reached": "46/50"
    },
    "ofinish": {
     "reached": "53/71"
    },
    "genb": {
-    "reached": "57/61"
+    "reached": "58/62"
    },
    "genw": {
     "reached": "46/50"
    },
    "genlop": {
-    "reached": "70/74"
+    "reached": "72/75"
    },
    "genwop": {
-    "reached": "60/63"
+    "reached": "56/62"
    },
    "seekout": {
-    "reached": "88/101"
+    "reached": "89/102"
    },
    "asmins": {
-    "reached": "113/131"
+    "reached": "111/127"
    },
    "asmword": {
-    "reached": "92/104"
+    "reached": "94/106"
    },
    "asmfield": {
     "reached": "97/141"
    },
    "asmimm": {
-    "reached": "150/199"
+    "reached": "150/201"
    },
    "asmfix": {
-    "reached": "38/62"
+    "reached": "37/61"
    },
    "asmfix2": {
     "reached": "47/51"
    },
    "asmrel": {
-    "reached": "83/88"
+    "reached": "92/96"
    },
    "putbits": {
-    "reached": "28/31"
+    "reached": "27/30"
    },
    "igetexpr": {
-    "reached": "62/118"
+    "reached": "68/124"
    },
    "sgetexpr": {
-    "reached": "0/118"
+    "reached": "0/124"
    },
    "getop": {
-    "reached": "47/54"
+    "reached": "48/55"
    },
    "sgetnode": {
-    "reached": "33/48"
-   },
-   "jpr": {
-    "reached": "100/101"
+    "reached": "34/49"
    },
    "newrec": {
-    "reached": "29/33"
+    "reached": "28/32"
    },
    "jdist": {
     "reached": "127/128"
@@ -1147,9 +1151,8 @@
     "reached": "29/37"
    },
    "lstrest": {
-    "reached": "12/23"
+    "reached": "13/23"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

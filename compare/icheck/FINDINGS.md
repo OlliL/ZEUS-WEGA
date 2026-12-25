@@ -30,7 +30,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-21 (`host/tools/corpuscov.py`, the original): 632 of 818 instructions of the own code (77 %). pass1 for indirect blocks (files larger than ten blocks on the image) and the errors of bread and bwrite on a device.
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 632 of 818 instructions of the own code (77 %). pass1 for indirect blocks (files larger than ten blocks on the image) and the errors of bread and bwrite on a device.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

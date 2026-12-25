@@ -662,9 +662,10 @@
  },
  "note": "System III lex (tmp/sys3/usr/src/cmd/lex; main.c as lmain.c, as the SCCS lines name it), byte-identical with ccv1l, the compiler of lex (old/OLDCC.md, v1l: v1q with OLD_D14L, OLD_D3O, OLD_D67, OLD_D67S and the popt of v1r), the stdio.h of the time (head/oldv7), liby, libc-v3 (with atoi 0_3 of ccv1q and calloc 0_2), linked with -i as lex.mk says. The edits of WEGA: the SCCS lines; the option -f (optim = FALSE, between -v and -n); myalloc without the branch for -1 and with the message \"OOPS - calloc returns NULL\"; the tables written as \"={\" (yyvstop, yycrank, yysvec, yymatch, yyextra, yyin).",
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 3970,
   "of": 4618,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
     "reached": "192/199"
@@ -750,7 +751,6 @@
    "chd1": {
     "reached": "89/92"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

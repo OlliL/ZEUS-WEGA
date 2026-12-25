@@ -14,3 +14,15 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | File | Base | Functions from elsewhere |
 |---|---|---|
 | `src/common/cmd/300s.c` | `sys3 usr/src/cmd/300s.c` |  |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 577 of 606 instructions of the own code (95 %). 
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| flusher | 8/9 |  |
+| main | 179/199 |  |
+| putx | 46/50 |  |
+| restore | 39/40 |  |
+| special | 36/39 |  |

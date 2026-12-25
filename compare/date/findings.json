@@ -88,9 +88,10 @@
  },
  "note": "long ntime: a 4-byte common of the original between cbp and uflag (bss), unused; its name is a guess. dmsize is static in date.c (ctime 0_1 of libc-v6 has its own). z8k-emu has no ftime (system call 35, \"unimplemented\"): the corpus runs without the zone of timeb.",
  "coverage": {
-  "measured": "2026-12-21",
+  "measured": "2026-12-25",
   "reached": 483,
   "of": 528,
+  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.",
   "functions": {
    "main": {
     "reached": "316/345"
@@ -98,7 +99,6 @@
    "gtime": {
     "reached": "89/105"
    }
-  },
-  "reason": "Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call."
+  }
  }
 }

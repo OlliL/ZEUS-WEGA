@@ -17,3 +17,25 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | copy | 0x172e | The buffer is cleared only by half after a read error (issue #661). |
 | fcopy | 0x1e12 | The end of the parent's loop stands inside it: `for (;;) { if (left < Nblocks) { done: wait(...); ...; break; } ... goto done; }`. The rest is copied in bytes (issue #659). |
 | piperr | 0x2b0a | Block, a long, by %d (issue #662). |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2179 of 2756 instructions of the own code (79 %). Not reached: the errors of the pipes between the two processes (piperr, kilchld), errors of the drive, the densities of other drives.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| ask | 26/27 |  |
+| asks | 32/42 |  |
+| chgreel | 249/281 |  |
+| copy | 314/410 |  |
+| err | 9/11 |  |
+| fcopy | 391/519 |  |
+| fslog | 36/43 |  |
+| getbpi | 0/6 |  |
+| hdrck | 59/68 |  |
+| kilchld | 0/8 |  |
+| main | 714/918 |  |
+| piperr | 0/28 |  |
+| sigalrm | 0/4 |  |
+| sigint | 17/24 |  |
+| tapeck | 272/307 |  |
