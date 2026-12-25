@@ -244,6 +244,49 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   password is another one.
 - (ZEUS only) The time zone is PST8PDT; `/etc/inittab` has `tty3`; there is a user zeus; the times in `crontab`, the holidays (of 1984), `L-devices` and the news item `zeus` are those of ZEUS.
 
+#### common/uts
+
+The kernel of WEGA is built from the sources of ZEUS 3.21 now; the devices of the P8000 (src/wega/uts) are as before.
+
+##### New Features
+
+- **kernel**: a process can have 40 files open (WEGA 3.1: 20).
+- **kernel**: the system calls 65 and 66, `sread` and `swrite`: two processes copy from one file to another in turns, for fast copies to a tape.
+- **kernel**: the computing time is shared between the process groups, which means between the terminals: a user who starts many programs no longer takes the time of the others. `nice` works mostly among the
+  programs of one terminal.
+- **kernel**: 100 timers of drivers can run at the same time (WEGA 3.1: 20).
+- **kernel debugger**: `m p` and `m s` read and write an I/O address and a special I/O address.
+- **kernel**: the system call 64, `ulimit`: a program can ask for its limit of the file size, set it (the kernel keeps the value, it does not refuse a longer file), and ask for the highest break. WEGA 3.1 had no such call.
+- **kernel**: the system call 67, `syscon` of libc: gives the size of the kernel, the memory for programs and the number of terminals. Bit 0 of the field `c_spare1` says that the clock module is there, bit 1 the
+  card of the second CPU. The fields for switches of the CPU board, FPP, cache and ECC memory are 0 (not on the P8000).
+
+##### Changed Behaviour
+
+- **kernel**: when a panic stops the system, the texts are those of ZEUS: "Kernel segmentation violation" (WEGA 3.1: "Kernel seg. violation"), "EPU instruction" ("EPU inst."), "Privileged instruction" ("Privileged
+  inst."), "Kernel system call" ("Kernel syscall"), "Nonvectored interrupt" ("NVI"), "Unexpected interrupt" ("Unexpected VI"). The WEGA-Systemhandbuch, 6.2, names the old ones.
+- **kernel**: the NMI key also tells whether a program or the kernel was interrupted.
+- **kernel**: the line with the system name at the start has no space behind `System:`.
+- **kernel**: a segmented program with code in a segment above 63 is not started: error 38 (WEGA 3.1 started it).
+- **kernel**: the floating point registers of a new program hold 0 (WEGA 3.1: 1.0).
+- **kernel**: when memory is short, the program is swapped out whose place gives the largest free block.
+- **kernel**: the data of a process and of an open file have more fields. A program of your own that reads them from the memory of the kernel must be compiled again; ps, pstat, killall and adb are.
+- **kernel**: a driver of your own gets the minor number of the device in its read and write routines (WEGA 3.1: major and minor number), and must be compiled again.
+
+##### Fixed Bugs
+
+- **kernel**: the accounting (`acctcom`) shows how long a command ran; in WEGA 3.1 it was always less than one second ([#727]).
+- **kernel**: idle time and the time of the kernel are no longer exchanged in the figures of `timex` ("cpu idle", "cpu sys") ([#739]).
+- **kernel**: a segmented program with several data segments gets all the memory it needs ([#730]).
+- **kernel**: a signal can no longer stop the system with "proc on q" ([#729]).
+- **kernel**: a full table of timers stops the system with a message; WEGA 3.1 could write behind it ([#738]).
+- **kernel**: a program whose stack grows by an access through a data segment goes on at the right place ([#737]).
+- **kernel**: in a program of the old format with 64 segments, the last one is no longer taken for the stack.
+- **kernel debugger**: `m m` writes the word as it was typed; WEGA 3.1 wrote its high byte twice ([#732]).
+
+##### Known Limitations
+
+- **include** `sys/param.h`, `sys/user.h`: a program that includes them without `sys/state.h` can stop the C compiler with "state undefined" ([#754]); with `#include <sys/state.h>` in front of `sys/user.h` it compiles.
+
 ### zeus: src/zeus, the sources only ZEUS has
 
 All programs here are new. tar, dump, restor and sysgen of WEGA are programs of their own and stay in WEGA as they were in 3.1.
@@ -307,9 +350,6 @@ All programs here are new. tar, dump, restor and sysgen of WEGA are programs of 
 ##### New Features
 
 - **kernel**: tells the programs that the zone has summer time (`DSTFLAG` 1), so the time is right in summer also when TZ is not set; WEGA 3.1 needed TZ=MEZ-1MES for it.
-- **kernel**: the system call 64, `ulimit`: a program can ask for its limit of the file size, set it (the kernel keeps the value, it does not refuse a longer file), and ask for the highest break. WEGA 3.1 had no such call.
-- **kernel**: the system call 67, `syscon` of libc: gives the size of the kernel, the memory for programs and the number of terminals. The fields for switches of
-  the CPU board, FPP, cache and ECC memory are 0 (not on the P8000).
 
 ## WEGA 3.1 (2026-12-22)
 
@@ -363,4 +403,12 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#678]: https://github.com/OlliL/ZEUS-WEGA/issues/678
 [#679]: https://github.com/OlliL/ZEUS-WEGA/issues/679
 [#682]: https://github.com/OlliL/ZEUS-WEGA/issues/682
+[#727]: https://github.com/OlliL/ZEUS-WEGA/issues/727
+[#729]: https://github.com/OlliL/ZEUS-WEGA/issues/729
+[#730]: https://github.com/OlliL/ZEUS-WEGA/issues/730
+[#732]: https://github.com/OlliL/ZEUS-WEGA/issues/732
+[#737]: https://github.com/OlliL/ZEUS-WEGA/issues/737
+[#738]: https://github.com/OlliL/ZEUS-WEGA/issues/738
+[#739]: https://github.com/OlliL/ZEUS-WEGA/issues/739
 [#747]: https://github.com/OlliL/ZEUS-WEGA/issues/747
+[#754]: https://github.com/OlliL/ZEUS-WEGA/issues/754

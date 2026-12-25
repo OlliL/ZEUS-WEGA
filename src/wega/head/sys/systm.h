@@ -30,6 +30,7 @@ int		nblkdev;
 int		nchrdev;
 
 int		mpid;			/* generic for unique process id's    */
+int		boot;			/* bootime flag			      */
 char		runin;			/* scheduling flag 		      */
 char		runout;			/* scheduling flag 		      */
 char		runrun;			/* scheduling flag 		      */
@@ -49,7 +50,7 @@ int		numterm;		/* max number of allowable terminals  */
 int		manboot;		/* manual/auto boot flag 	      */
 int		blkacty;		/* III: active block devices	      */
 int		cputype;		/* III: 0: U8001,                     */
-extern char	icode[];		/* user init code 		      */
+extern int	icode[];		/* user init code 		      */
 extern int	szicode;		/* its size 			      */
 extern int	bfoff;			/* offset to mode flag (single/multi) */
 struct sysinfo	sysinfo;		/* III:what kernel is doing 	      */

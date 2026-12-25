@@ -12,7 +12,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 | Function | Address | Note |
 |---|---|---|
-| main | 0x0042 | The vm slots of readdev and lookup need 21 symbol entries more in front of the functions: <sgtty.h> and <utmp.h> give them (a guess among equivalent forms: <termio.h>, <pwd.h>, <utmp.h> fit too). |
+| main | 0x0042 | The vm slots of readdev and lookup depend on the number of symbol entries in front of the functions: with the sys/param.h of ZEUS 3.21 (with ulong) <pwd.h> and <time.h> give the right one (a guess among equivalent forms). |
 | readdev | 0x0502 | `register fd, i` declared between st and name: the vm register slots lie there (OLDCC.md, vm). |
 | lookup | 0x05ca | `goto found` out of the double loop (the found block behind return (1)). |
 

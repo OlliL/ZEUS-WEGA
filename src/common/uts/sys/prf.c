@@ -23,6 +23,7 @@ char *panicstr;
 
 extern unsigned char hpcpu;
 extern cerrcnt;
+#ifdef ZEUS
 static int sccmask[] = { 0x0002, 0x003f };
 static char *msg[] = {
 	"no-interupts yet",
@@ -47,6 +48,7 @@ static char *msg[] = {
 	"user-written device driver #5.",
 	"user-written device driver #6.",
 };
+#endif
 
 
 /*---------------------------------------------------------------------------*/
@@ -159,7 +161,11 @@ char *s;
 {
 	panicstr = s;
 	update();
+#ifdef ZEUS
 	printf("panic: %s\n", s);
+#else
+	printf("\007panic: %s\n", s);
+#endif
 	sc(1);
 	for(;;)
 		idle();
@@ -198,7 +204,11 @@ deverror(bp, o1, o2)
 register struct buf *bp;
 {
 
+#ifdef ZEUS
 	prdev("err", bp->b_dev);
+#else
+	prdev("\007err", bp->b_dev);
+#endif
 	printf("bn=%D er=%x, %x\n", bp->b_blkno, o1, o2);
 }
 
@@ -258,6 +268,7 @@ register struct state *state;
  */
 /*---------------------------------------------------------------------------*/
 
+#ifdef ZEUS
 proc_disp()
 {
 	extern last_int_serv, numterms;
@@ -338,6 +349,117 @@ proc_disp()
 	}
 	putchar('\n');
 }
+#else
+proc_disp()
+{
+	static char *msg[] = {
+		"not ints yet",
+		"clock",
+		"step",
+		"profiling",
+		"unexpected",
+		"SIO transmit",
+		"SIO external/status",
+		"SIO receive",
+		"SIO special receive",
+		"lp",
+		"fd",
+		"md",
+		"ud",
+		"koppel",
+		"mt",
+		"u1",
+		"u2",
+		"u3",
+		"u4",
+		"u5",
+		"u6",
+		"cpu2",
+	};
+
+	extern last_int_serv;
+	extern sioaddrs[];
+	extern md_flag, fd_flag, ud_flag, mt_flag, cpu2_flag;
+
+	register i;
+
+	printf("Last VI serviced: %s", msg[last_int_serv]);
+
+	printf("\nPending VIs: ");
+	if (inb(sioaddrs[4*2] | 0x0004) & 0x0002)
+		printf("SIO-tty4/5 ");
+	if (inb(sioaddrs[6*2] | 0x0004) & 0x0002)
+		printf("SIO-tty6/7 ");
+	if (md_flag)
+		printf("md ");
+	if (fd_flag)
+		printf("fd ");
+	if (ud_flag)
+		printf("ud ");
+	if (mt_flag)
+		printf("mt ");
+	if (cpu2_flag)
+		printf("cpu2 ");
+
+	printf("\nScheduler- st: %x fl: %x wchan: %x\n",
+			proc[0].p_stat, proc[0].p_flag, proc[0].p_wchan);
+
+	if (u.u_procp == &proc[0]) {
+		printf("Scheduling or idle\n");
+		return;
+	}
+	if (*u.u_comm)
+		printf("Command: %s, ", u.u_comm);
+	if (u.u_segmented == 0)
+		printf("Non-");
+	printf("Segmented programm, Real user id= %d\n", u.u_ruid);
+
+	printf("Proc ptr: %X  Break addr: %x  tsize: %x  dsize: %x",
+		u.u_procp, u.u_break, u.u_tsize, u.u_dsize); 
+	if (u.u_segmented) {
+		printf("\nSegs: ");
+		for (i = 0; i <= 8 && i < u.u_nsegs; i++) {
+			pr_seg(i);
+			if (i & 1)
+				printf("\n      ");
+			else
+				printf(" | ");
+		}
+	}
+	else {
+		printf("\nCode seg  ");
+		pr_seg(TEXT);
+		printf("\nData seg  ");
+		pr_seg(DATA);
+		printf("\nStack seg ");
+		pr_seg(STAK);
+	}
+	putchar('\n');
+}
+
+
+/*---------------------------------------------------------------------------*/
+/*
+ *prtmmu
+ * Print MMU, die Trap ausloeste mit Status-Register
+ */
+/*---------------------------------------------------------------------------*/
+prtmmu(state)
+register struct state *state;
+{
+	long Cvaddr(), Dvaddr(), Svaddr();
+
+	if (eventid & 0x0200)
+		printf("Trap Code-MMU PC: %X, Vaddr: %X, Vtyp/BCS: %x\n",
+			((long)Cbupcseg() << 16) | (unsigned)Cbupc(), Cvaddr(), getcbcs());
+	if (eventid & 0x0400)
+		printf("Trap Data-MMU PC: %X, Vaddr: %X, Vtyp/BCS: %x\n",
+			((long)Dbupcseg() << 16) | (unsigned)Dbupc(), Dvaddr(), getdbcs());
+	if (eventid & 0x0800)
+		printf("Trap Stack-MMU PC: %X, Vaddr: %X, Vtyp/BCS: %x\n",
+			((long)Sbupcseg() << 16) | (unsigned)Sbupc(), Svaddr(), getsbcs());
+}
+#endif
 
 
 /*---------------------------------------------------------------------------*/

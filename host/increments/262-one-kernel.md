@@ -174,3 +174,14 @@ All differences of `sys` are decided (2026-12-25); what is built from them is st
 - 2026-12-24: planned.
 - 2026-12-25: moved from 290 (the very end) to 262, before the release 270 (owner).
 - 2026-12-25: step 1, the differences file by file.
+- 2026-12-26: `sys` stands in `src/common/uts/sys` (made with VARIANT=zeus or wega, LIB1), with `mkar.sh` in `src/common/uts`; `src/wega/uts/sys` and `src/zeus/uts/sys` are gone. `timer.c` and the new `hwprobe.c`
+  (the clock module and the card of the second CPU) in WEGA's `dev`. Common headers now: `file.h`, `proc.h`, `sched.h`, `state.h`, `user.h`.
+  - Other than decision 17: STEPCTC is a macro in trap.c, not in `sys/param.h`, whose ZEUS version is a byte-identical original.
+  - `conf/wpar30` (the `wpar.o` of WEGA 3.1, for byte identity only) is gone; the `wpar.o` installed is that of `conf`. It has the sizes of the structures of 3.21 and `run_q`.
+  - The layouts for the emulator's machine (`mkmachine.py`): `kernel_layout.json` is WEGA 3.1; the kernel with `run_q` (WEGA 3.21) has the layout of ZEUS for every structure.
+  - The kernel did not come past the check of `/usr` at first (raw disk I/O slept for ever): objects of `dev` were left from the old headers. Made from a clean tree it runs. After a change of a header: `make clean` in `src/wega/uts`.
+  - `dev/sys.c` includes `sys/state.h`: without it cparse says "state undefined" (issue #754).
+  - `checkall.sh -b`: LIB1 and `/zeus` identical; only `etc/ttyconfig` differed: its frames depend on the number of names in the headers, one more with `ulong`; <pwd.h> and <time.h> instead of <sgtty.h> and <utmp.h>: identical.
+  - MAME (p8000_16), the kernel of that run: multi-user start with the clock module, deep stack and signals (cc, scc), 40 files, floating point, core file, breakpoint and single step with adb, NMI key, `m m` and `m p` of the kernel
+    debugger, timex, ps and pstat, raw disk, terminal. Swapping: 24 processes of 40000 bytes end with right data; 88 s, the kernel of WEGA 3.1 547 s (one run each), up to 21 processes both the same.
+    Not tested: raw floppy, the card of the second CPU (needs a real machine).

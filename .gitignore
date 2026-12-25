@@ -18,8 +18,7 @@
 /src/wega/uts/conf/wega
 /src/wega/uts/dev/LIB2
 /src/wega/uts/dev/wega/LIB2W
-/src/wega/uts/sys/LIB1
-/src/zeus/uts/sys/LIB1
+/src/common/uts/sys/LIB1
 /src/zeus/uts/dev/LIB2
 /src/zeus/uts/zeus
 /src/zeus/uts/boot/boot

@@ -1,5 +1,5 @@
 {
- "schema": "functions: name -> file (below src/zeus/uts), status, note (by hand: an odd source form, a guessed name, dead code, an issue), symptoms (the entries of host/SYMPTOMS.md). The whole kernel is byte-identical (/zeus, cmp). The names of the statics and locals of the drivers and of icp are guessed.",
+ "schema": "functions: name -> file (below src/zeus/uts; sys: src/common/uts/sys, one source with WEGA), status, note (by hand: an odd source form, a guessed name, dead code, an issue), symptoms (the entries of host/SYMPTOMS.md). The whole kernel is byte-identical (/zeus, cmp). The names of the statics and locals of the drivers and of icp are guessed.",
  "compiler": "sccvl -O with inline.sed (tty: sccvk; icp and conf without inline.sed); event, mch, clist: cas; fpe: as",
  "binary": "/zeus (ZEUS 3.21), LIB1, LIB2, the objects of usr/sys",
  "functions": {

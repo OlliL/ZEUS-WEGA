@@ -6,10 +6,10 @@
 
 # define SSIZE		5		/* initial stack size (clicks) 	      */
 # define SINCR		5		/* increment of stack (clicks) 	      */
-# define NOFILE		20		/* max open files per process 	      */
+# define NOFILE		40		/* max open files per process 	      */
 # define CMAPSIZ	50		/* size of core allocation area       */
 # define SMAPSIZ	50		/* size of swap allocation area       */
-# define NCALL		20		/* max simultaneous time callouts     */
+# define NCALL		100		/* max simultaneous time callouts     */
 # define HZ		60		/* clock tics/second 		      */
 # define MSGBUFS	128		/* Characters saved from error mesgs  */
 # define NCARGS		5120		/* # characters in exec arglist       */
@@ -31,34 +31,7 @@
 # define PSLEP		40
 # define PUSER		50
 
-/*
- * signals: dont change
- */
-
-# define NSIG		20
-
-/*
- * No more than 32 signals (1-32) because they are stored in bits in a long.
- */
-# define SIGHUP		1	/* hangup 				*/
-# define SIGINT		2	/* interrupt (rubout) 			*/
-# define SIGQUIT	3	/* quit (FS) 				*/
-# define SIGILL		4	/* illegal instruction 			*/
-# define SIGTRAP	5	/* trace or breakpoint 			*/
-# define SIGIOT		6	/* iot 					*/
-# define SIGEMT		7	/* emt 					*/
-# define SIGFPE		8	/* floating exception 			*/
-# define SIGKILL	9	/* kill, uncatchable termination 	*/
-# define SIGBUS		10	/* bus error 				*/
-# define SIGSEG		11	/* segmentation violation 		*/
-# define SIGSYS		12	/* bad system call 			*/
-# define SIGPIPE	13	/* end of pipe 				*/
-# define SIGALRM	14	/* alarm clock 				*/
-# define SIGTRM		15	/* catchable termination 		*/
-# define SIGUSR1	16	/* user defined signal 1 		*/
-# define SIGUSR2	17	/* user defined signal 2 		*/
-# define SIGCLD		18	/* child death 				*/
-# define SIGPWR		19	/* power fail 				*/
+# include <sys/signal.h>	/* the signals (ZEUS: each source includes it) */
 
 /*
  * system call constants
@@ -76,12 +49,12 @@
 # define FCNTL		38
 # define FTIME		35 	
 # define FSTAT		28	
+# define GETSW		67
 # define GTTY		32	
 # define IOCTL		54	
 # define LINK 	 	9 	
 # define LKDATA		49	
 # define MDMCTL		62	
-# define GETSW		67	
 # define MKNOD		14 	
 # define MOUNT		21 	
 # define OPENS    	5 	
@@ -92,7 +65,9 @@
 # define SIGNAL		48	
 # define SPTRACE	58	
 # define STATS		18	
+# define SREAD		65
 # define STTY		31	
+# define SWRITE		66
 # define SYSACCT 	51	
 # define TIMES		43	
 # define ULIMIT		64
@@ -119,8 +94,8 @@
 # define NMASK		0177		/* NINDIR-1 			      */
 # define NSHIFT		7		/* LOG2(NINDIR) 		      */
 
-# define USIZE		10		/* size of PPDA (user struct)(clicks) */
-# define UBASE		0x3E00F600	/* kernel virtual addr of user struct */
+# define USIZE		12		/* size of PPDA (user struct)(clicks) */
+# define UBASE		0x3E00F400	/* kernel virtual addr of user struct */
 
 # define CMASK		0		/* default file creation mask 	      */
 # define NODEV		(dev_t)(-1)
@@ -186,6 +161,7 @@ typedef	struct
 	int r[1]; 
 } 			*physadr;
 typedef	unsigned short	ushort;
+typedef	unsigned long	ulong;
 typedef	char		cnt_t;
 typedef	unsigned long	daddr_t;
 typedef char 		*caddr_t;	/* pointer to kernel things */
@@ -207,7 +183,7 @@ typedef	int		dev_t;
 typedef	long		off_t;
 
 # define lobyte(X)	(((unsigned char *)&X)[sizeof(X) - \
-			(sizeof(unsigned char)+1)])
+			(sizeof(unsigned char))])
 # define hibyte(X)	(((unsigned char *)&X)[0])
 # define loword(X)	(((unsigned short *)&X)[sizeof(X) - \
 			(sizeof(unsigned short)+1)])

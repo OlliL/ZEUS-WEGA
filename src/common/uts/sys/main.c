@@ -45,6 +45,9 @@ extern int	numterms;
 extern unsigned char	hpcpu, cache;
 extern int	eccmem;
 extern struct fpstate	*fpstate;
+#ifdef WEGA
+extern struct vd_size	md_sizes[];
+#endif
  
 /* Konstanten */
 #define SEGM_3C		0x3C
@@ -72,7 +75,9 @@ static int	RST_FLAG	=0;
 	register long		pa;
 	char 			bt;
 	struct   segd		sdr;
+#ifdef ZEUS
 	dev_t			dev;
+#endif
 	
 	if (RST_FLAG++ != 0)
 		panic("restart");
@@ -95,15 +100,19 @@ static int	RST_FLAG	=0;
 		&utsname.sysname[0], &utsname.nodename[0],
 		&utsname.release[0], &utsname.version[0]);
 	
+#ifdef ZEUS
 	if (fpp == 0 && fpe == 0)
 		panic ("no floating point processor or emulator");
 
+#endif
 	printf ("number of users         = %d\n", numterms);
+#ifdef ZEUS
 	printf ("fpp                     = %x\n", fpp);
 	if (hpcpu) {
 		printf ("hpcpu                   = %d\n", hpcpu);
 		printf ("cache                   = %d\n", cache);
 	}
+#endif
 	printf ("size of user struct     = (%d/0x%x) bytes\n", 
 						sizeof (u), sizeof (u));
 	printf ("address of user struct  = 0x%X\n", &u);
@@ -127,10 +136,13 @@ static int	RST_FLAG	=0;
 		j++;
 		mfree (coremap, 1, i);
 	}
+#ifdef ZEUS
 	eccinit();
+#endif
 
 	printf ("user memory size        = (%D/0x%X) bytes\n",
 					 ctob ((long)j), ctob ((long)j));
+#ifdef ZEUS
 	printf ("type of memory          = %s\n", eccmem ? "ecc" : "parity");
 	printf ("default boot device     = ");
 	switch ((in(SCR) >> 6) & 3) {
@@ -147,6 +159,18 @@ static int	RST_FLAG	=0;
 		printf ("BAD CONFIGURATION SWITCH SETTING\n");
 		for (;;);
 	}
+#else
+	printf ("file system /usr        = offset %D, %D blocks\n",
+		md_sizes[0].vd_blkoff, md_sizes[0].vd_nblocks);
+	printf ("swap space              = offset %D, %D blocks\n",
+		md_sizes[1].vd_blkoff, md_sizes[1].vd_nblocks);
+	printf ("file system /           = offset %D, %D blocks\n",
+		md_sizes[2].vd_blkoff, md_sizes[2].vd_nblocks);
+	printf ("file system /tmp        = offset %D, %D blocks\n",
+		md_sizes[3].vd_blkoff, md_sizes[3].vd_nblocks);
+	printf ("file system /z          = offset %D, %D blocks\n",
+		md_sizes[4].vd_blkoff, md_sizes[4].vd_nblocks);
+#endif
 	printf ("--------------------------------------------------\
 -----------------------------\n\n");
 
@@ -165,13 +189,16 @@ static int	RST_FLAG	=0;
 	u.u_procp = &proc[0];
 	u.u_cmask = CMASK;
 	u.u_segmented =0;
+#ifdef ZEUS
 	fpstate = &u.u_fpstate;
+#endif
 
 	clkstart();
 	ihinit();
 	cinit();
 	binit();
 
+#ifdef ZEUS
 	switch ((in(SCR) >> 6) & 3) {
 	case 2:
 		dev = makedev(10, 0);
@@ -204,12 +231,18 @@ static int	RST_FLAG	=0;
 		printf ("driver not included\n");
 		for (;;);
 	}
+#endif
 	(*bdevsw[major(swapdev)].d_open)(swapdev, 2);
 	(*bdevsw[major(pipedev)].d_open)(pipedev, 2);
 	schedinit();
 	iinit();
+#ifdef ZEUS
 	if (fpp)
 		fppinit();
+#endif
+#ifdef WEGA
+	hwprobe();
+#endif
 
 	mfree (swapmap, nswap, 1);
 	swplo--;
@@ -243,6 +276,9 @@ iinit ()
 {
 	register struct buf	*cp, *bp;
 	register struct filsys 	*fp;
+#ifdef WEGA
+	extern long gettime();
+#endif
 
 	(*bdevsw[major(rootdev)].d_open)(rootdev,1);
 	bp = bread(rootdev, SUPERB);
@@ -262,6 +298,9 @@ iinit ()
 	fp->s_flock = 0;
 	fp->s_ilock = 0;
 	fp->s_ronly = 0;
+#ifdef WEGA
+	if ((time = gettime()) == 0)	/* the clock module */
+#endif
 	time = fp->s_time;
 }
 
@@ -402,6 +441,7 @@ schedinit ()
 }
 
 
+#ifdef ZEUS
 /*---------------------------------------------------------------------------*/
 /*
  * fppinit
@@ -415,3 +455,4 @@ fppinit ()
 	syscon = ((long)ffppsyscon() & 0xffffe100L) | 0x80fcL;
 	sfppsyscon (syscon);
 }
+#endif

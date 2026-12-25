@@ -1,5 +1,5 @@
 /*
- * signal.c - a test of the signal model of z8k-emu (wega.c: sig_deliver, sysiret; src/wega/uts/sys/sig.c psig): built by
+ * signal.c - a test of the signal model of z8k-emu (wega.c: sig_deliver, sysiret; src/common/uts/sys/sig.c psig): built by
  * tests/run.sh with cc and with scc under the emulator, its output compared with tests/signal.out. What it shows:
  * the handler runs and gets the number; the handler goes back to the default after it ran (signal() still returns
  * the function: libc's own table, signal.s); ignore; pause and read end with EINTR; sleep (alarm and pause); the wait

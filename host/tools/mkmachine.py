@@ -8,7 +8,7 @@ The image is a WEGA crash dump (kva.c, kpa.c of ps): the kernel's MMU table in t
 descriptors at 256, 4 bytes each: base in clicks of 256 bytes, limit, attributes; a segment not mapped has CPUI, not for
 the CPU: /dev/kmem gives ENXIO there), the physical memory from byte 1024. Every number big endian (Z8000).
 
-What it holds, made of the lines (the layouts of the structures from kernel_layout.json, ZEUS kernel_layout.zeus.json, measured by mklayout.py with
+What it holds, made of the lines (the layouts of the structures from kernel_layout.json, for a kernel of 3.21 kernel_layout.zeus.json, measured by mklayout.py with
 the kernel's compiler; the addresses of the symbols from the name list):
   kernel FILE         the name list (a guest path; `default`: /wega, /zeus on the root of ZEUS; without the line the same): the symbols, and the initialized data of the kernel
                       (the data of its segment 1: _Nproc 70, _Ninode 200, _Nmount 20, _swplo 1, ... as /wega has them)
@@ -52,8 +52,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sout  # noqa: E402
 
-# the layouts per kernel: WEGA's, and ZEUS's (longer proc, user and file; one more segment of bss)
-LAYOUTS = {k: json.load(open(os.path.join(HERE, f))) for k, f in (('wega', 'kernel_layout.json'), ('zeus', 'kernel_layout.zeus.json'))}
+# the layouts per kernel: that of WEGA 3.1, and that of 3.21, ZEUS and WEGA (longer proc, user and file)
+LAYOUTS = {k: json.load(open(os.path.join(HERE, f))) for k, f in (('3.1', 'kernel_layout.json'), ('3.21', 'kernel_layout.zeus.json'))}
 DEVTAB = os.path.join(HERE, '..', 'z8k-emu', 'devtab.wega')
 KINDS = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 'text', 'tty', 'regs', 'dump')
 CPUI = 0o4
@@ -117,8 +117,8 @@ class Machine:
         self.kernel = kern[-1][1] if kern else ('/zeus' if os.path.exists(root + '/zeus') and not os.path.exists(root + '/wega') else '/wega')
         k = kernel_of(root + self.kernel, self.kernel)
         self.sym = k.sym
-        zeus = '_run_q' in self.sym	# the kernel of ZEUS 3.21: its run queues
-        self.layout = LAYOUTS['zeus' if zeus else 'wega']
+        zeus = self.sym.get('_proc', 0) >> 24 == 4	# the kernel of ZEUS has one more segment of bss
+        self.layout = LAYOUTS['3.21' if '_run_q' in self.sym else '3.1']	# the run queues: a kernel of 3.21
         self.ubase = 0x300 if zeus else UBASE
         self.mmu = bytearray(1024)
         self.segs = {}

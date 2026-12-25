@@ -31,6 +31,17 @@ extern int eccmem;
 extern int fpp;
 extern unsigned char hpcpu;
 extern struct rq run_q[];
+#ifdef WEGA
+extern int console;
+extern struct proc *cpu2_pproc;
+#endif
+
+/* channel 3 of the CTC of the single step (not in <sys/param.h>: that of ZEUS is the original) */
+#ifdef ZEUS
+#define STEPCTC	0xffa7
+#else
+#define STEPCTC	0xffaf
+#endif
 
 int cerrcnt = 0;
 
@@ -97,6 +108,7 @@ register struct state *state;
 	u.u_fpflag = 0;
 }
  
+#ifdef ZEUS
 /*---------------------------------------------------------------------------*/
 /*
  *fppeint
@@ -123,6 +135,7 @@ register struct state *state;
 		break;
 	}
 }
+#endif
  
 /*---------------------------------------------------------------------------*/
 /*
@@ -226,6 +239,10 @@ register struct state *state;
 		if ((u.u_state->s_ps & EPUBIT))
 			;
 		else {
+#ifdef WEGA
+			if (nofault == 0)
+				prtmmu(state);
+#endif
 			resmmu();
 			if (nofault == 0) {
 				prstate(state);
@@ -261,10 +278,22 @@ register struct state *state;
 		}
 	}
 	if (SYSMODE(ps) == 0) {
+#ifdef WEGA
+		if (u.u_ttyd == console) {
+			putchar('\n');
+			prstate(state);
+			prtmmu(state);
+			printf("User seg. violation\n");
+		}
+#endif
 		resmmu();
 		evi();
 		psignal(u.u_procp, SIGSEG);
 	} else {
+#ifdef WEGA
+		if (nofault == 0)
+			prtmmu(state);
+#endif
 		resmmu();
 		if (nofault == 0) {
 			prstate(state);
@@ -299,6 +328,7 @@ register struct state *state;
  * Platte kann inkonsistent werden !
  */
 /*---------------------------------------------------------------------------*/
+#ifdef ZEUS
 nmint(state)
 register struct state *state;
 {
@@ -349,6 +379,56 @@ register struct state *state;
 	}
 	evi();
 }
+#else
+nmint(state)
+register struct state *state;
+{
+	register unsigned scr;
+ 
+	printf ("NMI ");
+	switch (eventid & 0x0007) {
+ 
+		case 0x0001:
+			printf ("(manual)");
+			dvi();
+			printf ("  ****  INTERRUPTED IN ");
+			if (SYSMODE(ps))
+				printf ("SYSTEM MODE  ****\n");
+			else
+				printf ("USER MODE  ****\n");
+			prstate (state);
+			debug(state);
+			break;
+ 
+		case 0x0002:
+			printf ("(power fail)\n");
+			in(0xffe9);	/* Soft-Reset */
+			break;
+ 
+		case 0x0004:
+			printf ("(memory)\n");
+			if (SYSMODE(ps))
+				panic ("parity");
+			else {
+				psignal (u.u_procp, SIGBUS);
+				scr = inb(SCR);
+				outb(SCR, scr&0xf7);
+				outb(SCR, scr);
+			}
+			break;
+		default:	/* 7 */
+			out(0xff1f, 0xfeff); /* cpu2 reset */
+			printf ("(memory cpu2)\n");
+			if (cpu2_pproc != NULL)
+				psignal (cpu2_pproc, SIGINT);
+			scr = inb(SCR);
+			outb(SCR, scr&0xf7);
+			outb(SCR, scr);
+			break;
+	}
+	evi();
+}
+#endif
  
 /*---------------------------------------------------------------------------*/
 /*
@@ -393,6 +473,9 @@ spurint(state)
 register struct state *state;
 {
 	evi();
+#ifdef WEGA
+	printf("WARNING: spurious int\n");
+#endif
 }
 
 /*---------------------------------------------------------------------------*/
@@ -449,7 +532,7 @@ register struct state *state;
 resctc()
 {
 	if (hpcpu == 0)
-		outb(0xffa7, 3);
+		outb(STEPCTC, 3);
 	reti0();
 }
 
@@ -655,6 +738,7 @@ out:
 	}
 }
  
+#ifdef ZEUS
 /*---------------------------------------------------------------------------*/
 /*
  *ct1int, ct3int
@@ -685,6 +769,7 @@ register struct state *state;
 	cerrcnt++;
 	CIORETI;
 }
+#endif
  
 /*---------------------------------------------------------------------------*/
 /*

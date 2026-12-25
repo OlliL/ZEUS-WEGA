@@ -1,4 +1,4 @@
-/* reclock.c - the record locks of the kernel: lkdata, unlk and what they mean for read, write and creat (src/wega/uts/sys/lock.c, sys2.c;
+/* reclock.c - the record locks of the kernel: lkdata, unlk and what they mean for read, write and creat (src/common/uts/sys/lock.c, sys2.c;
  * increment 175, A3). The processes of the guest are processes of the host, so the host keeps the locks: open file description locks on a
  * descriptor of our own for every file locked (above the guest's numbers). They belong to the process: a child does not have them (it closes
  * its copies), they go with the process, with unlk and with the last close of the file by the process.

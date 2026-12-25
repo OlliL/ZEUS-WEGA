@@ -1,31 +1,7 @@
-/******************************************************************************
-*******************************************************************************
- 
-	W E G A - Quelle	(C) ZFT/KEAW Abt. Basissoftware - 1985
- 
-	KERN 3.2	Modul:	machdep.c
- 
- 
-	Bearbeiter:	P. Hoge
-	Datum:		29.9.88
-	Version:	1.2
- 
-*******************************************************************************
- 
-	Dieser Modul ist fuer alle U8000 Wega Implementationen gleich.
- 
-	Einbinden in LIB1:
-	chkout machdep.c
-	scc -O -c machdep.c
-	ar r LIB1 machdep.o
-	(cp LIB1 /usr/sys/sys/LIB1)
- 
-*******************************************************************************
-******************************************************************************/
- 
+char machdwstr[] = "@[$]machdep.c	Rev: 4.11 	08/22/84 12:05:16";
 
- 
 #include <sys/param.h>
+#include <sys/signal.h>
 #include <sys/state.h>
 #include <sys/sysinfo.h>
 #include <sys/systm.h>
@@ -38,6 +14,8 @@
 #include <sys/proc.h>
 #include <sys/map.h>
 #include <sys/buf.h>
+
+extern unsigned char hpcpu, cache;
  
 #define sreg state->s_reg
 #define stp state->s_sp
@@ -62,25 +40,46 @@
  */
 /*---------------------------------------------------------------------------*/
  
-char	icode[] =
+int	icode[] =
 {
-	0x76, 0x00,	/* lda r0, %0016 ; Filename Pointer */
-	0x00, 0x16,
-	0x76, 0x01,	/* lda r1, %0010 ; Pointer zu Argument Pointern */
-	0x00, 0x10,
-	0x76, 0x02,	/* lda r2, %0014  */
-	0x00, 0x14,
-	0x7f, 0x3b,	/* sc %3b ; exec syscall */
-	0xe8, 0xff,	/* loop: jr loop ; while (1) */
-	0x00, 0x20,	/* Pointer zu 1. Argument ab Adresse %0020 */
-	0x00, 0x00,
-	0x00, 0x00,	/* Adresse %0014 */
-	'/','e','t','c','/','I','N','I','T',0,
-	'i','n','i','t',' ',' ',' ',' ',0, 0,
+	0x7600,		/* lda r0, %0016 ; Filename Pointer */
+	0x0016,
+	0x7601,		/* lda r1, %0010 ; Pointer zu Argument Pointern */
+	0x0010,
+	0x7602,		/* lda r2, %0014  */
+	0x0014,
+	0x7f3b,		/* sc %3b ; exec syscall */
+	0xe8ff,		/* loop: jr loop ; while (1) */
+	0x0020,		/* Pointer zu 1. Argument ab Adresse %0020 */
+	0x0000,
+	0x0000,		/* Adresse %0014 */
+	0x2f65, 0x7463, 0x2f49, 0x4e49, 0x5400,	/* "/etc/INIT" */
+	0x696e, 0x6974, 0x2020, 0x2020, 0x0000,	/* "init    " */
 };
 int	bfoff = 32; /* Adresse in icode */
 int	szicode = sizeof(icode);
+#ifdef ZEUS
+char	ctc22[] = { 0x03, 0x47, 0x00 };
+char	ctc23[] = { 0x03, 0xc7, 0x50 };
 
+/*---------------------------------------------------------------------------*/
+/*
+ *clkstart
+ * start the clock: the CIO of the HPCPU, else the CTCs
+ */
+/*---------------------------------------------------------------------------*/
+clkstart()
+{
+	if (hpcpu)
+		cioinit();
+	else {
+		outb(0xffb1, 0x10);
+		otirb(0xffb7, ctc23, 3);
+		otirb(0xffb5, ctc22, 3);
+	}
+}
+
+#endif
 /*---------------------------------------------------------------------------*/
 /*
  *setscr
@@ -90,10 +89,25 @@ int	szicode = sizeof(icode);
 /*---------------------------------------------------------------------------*/
 setscr()
 {
+#ifdef ZEUS
+	register segon, segoff;
+
+	segon = SUSRON;
+	segoff = SUSROFF;
+	if (hpcpu && cache) {
+		segon |= CASHON;
+		segoff |= CASHON;
+	}
+	if (u.u_segmented == 0)
+		out(SCR, segoff);
+	else
+		out(SCR, segon);
+#else
 	if (u.u_segmented)
 		outb(SCR, SUSRON);
 	else
 		outb(SCR, SUSROFF);
+#endif
 }
 
 /*---------------------------------------------------------------------------*/
@@ -106,31 +120,27 @@ setscr()
  * gesetzt
  */
 /*---------------------------------------------------------------------------*/
-sendsig(p)
-register long p;
+sendsig(p, n)
+saddr_t p;
 {
-	register struct state *u_state;
-	register unsigned stseg;
+	saddr_t a;
 	register unsigned stoff;
 
-	u_state = u.u_state;
-	stoff = u_state->s_sp - 6;
+	stoff = u.u_state->s_sp - 6;
 	grow(stoff);
 	if (u.u_segmented)
-		stseg = u.u_stakseg <<8;
+		a.left = u.u_stakseg <<8;
 	else
-		stseg = nsseg(u_state->s_sp);
+		a.left = nsseg(u.u_state->s_sp);
+	a.right = stoff;
 
-	if (suword(stoff+4, stseg, u_state->s_ps) == 0)
-	   if (suword(stoff+2, stseg, u_state->s_pc) == 0)
-	      if (suword(stoff, stseg, u_state->s_pcseg) == 0)
-			goto noerror;
-	u.u_error = EFAULT;
-noerror:
-
-	u_state->s_sp = stoff;
-	u_state->s_pcseg = (int)(p>>16);
-	u_state->s_pc = (int)p;
+	if (suword(a.l+4, u.u_state->s_ps)
+	 || suword(a.l+2, u.u_state->s_pc)
+	 || suword(a.l, u.u_state->s_pcseg))
+		u.u_error = EFAULT;
+	u.u_state->s_sp = stoff;
+	u.u_state->s_pcseg = p.left;
+	u.u_state->s_pc = p.right;
 }
  
 /*---------------------------------------------------------------------------*/
@@ -144,27 +154,21 @@ noerror:
 /*---------------------------------------------------------------------------*/
 sysiret()
 {
+	saddr_t a;
 	unsigned fcw;
-	register struct state *u_state;
-	register unsigned stseg;
-	register unsigned stoff;
 
-	u_state = u.u_state;
 	if (u.u_segmented)
-		stseg = u.u_stakseg <<8;
+		a.left = u.u_stakseg <<8;
 	else
-		stseg = nsseg(u_state->s_sp);
+		a.left = nsseg(u.u_state->s_sp);
+	a.right = u.u_state->s_sp;
 
-	stoff = u_state->s_sp;
-
-	if (fuword(stoff, stseg, &u_state->s_pcseg) == 0)
-	   if (fuword(stoff+2, stseg, &u_state->s_pc) == 0)
-	      if (fuword(stoff+4, stseg, &fcw) == 0)
-			goto noerror;
-	u.u_error = EFAULT;
-noerror:
-	u_state->s_ps = (u_state->s_ps & 0xff00) | (fcw & 0x00ff);
-	u_state->s_sp += 6;
+	if (fuword(a.l, &u.u_state->s_pcseg)
+	 || fuword(a.l+2, &u.u_state->s_pc)
+	 || fuword(a.l+4, &fcw))
+		u.u_error = EFAULT;
+	u.u_state->s_ps = (u.u_state->s_ps & 0xff00) | (fcw & 0x00ff);
+	u.u_state->s_sp += 6;
 }
  
 /*---------------------------------------------------------------------------*/
@@ -222,6 +226,11 @@ register struct state *state;
 		case SIGNAL:
 		case MDMCTL:
 			u.u_arg[1] &= 0x7f00;
+			break;
+		case SREAD:
+		case SWRITE:
+			u.u_arg[1] &= 0x7f00;
+			u.u_arg[5] &= 0x7f00;
 			break;
 		case LINK:
 		case EXEC:
@@ -320,7 +329,7 @@ register struct state *state;
 			break;
 		case SIGNAL:
 			u.u_arg[0] = sreg[0];
-			if ((u.u_arg[2] = sreg[1]) == 0 || sreg[1] & 0x0001)
+			if ((u.u_arg[2] = sreg[1]) == 0 || u.u_arg[2] & 0x0001)
 				u.u_arg[1] = 0;
 			else
 				u.u_arg[1] = 0x3f00;
@@ -351,132 +360,183 @@ backup(state)
 register struct state *state;
 {
 	register i;
-	register unsigned roff;
-	register instr;
+	register id;
+	register bits;
 	unsigned instr1;
 	unsigned instr2;
-	unsigned *addr;
-	long Cbupc();
-	long Dbupc();
-	long Sbupc();
+	int roff;
+	saddr_t a;
+	char *addr;
  
-	i = eventid;
-	if (SYSMODE(ps)) {
-		if ((i & 0x0e00) == 0x0200) { /* trap von text mmu ? */
-			if (pwwarn1())
-				return(0);
-		}
-	}
-	else {
-		if ((i & 0x0e00) == 0x0800) { /* trap von stack mmu ? */
-			if (pwwarn3())
-				return(0);
-		}
+	id = eventid;
+	i = SYSMODE(ps) == 0
+	 && ((id & 0x0e00) == 0x0800 && pwwarn3()	/* trap von stack mmu ? */
+	  || (id & 0x0e00) == 0x0400 && pwwarn2());	/* data mmu */
+	if (i || SYSMODE(ps) && (id & 0x0e00) == 0x0200 && pwwarn1()) {
+		if (i)
+			u.u_trace |= USWARN;
+		else
+			u.u_trace &= ~USWARN;
+		return(0);
 	}
 	if (u.u_segmented == 0) {
-		if ((i & 0x0e00) == 0x0200) { /* text mmu */
+		if ((id & 0x0e00) == 0x0200) { /* text mmu */
 			pc = Cbupc();
 			if (SYSMODE(ps) == 0) {
 				stp += 1;
 				return(0);
 			}
 		}
+		else if ((id & 0x0e00) == 0x0400) /* data mmu */
+			pc = Dbupc();
 		else
 			pc = Sbupc();
 	}
 	else {
-		if ((i & 0x0e00) == 0x0200) { /* text mmu */
-			i = 0;
+		if ((id & 0x0e00) == 0x0200) { /* text mmu */
+			bits = 0;
+			pcseg = Cbupcseg();
 			pc = Cbupc();
 		}
 		else {
-		if ((i & 0x0e00) == 0x0400) { /* data mmu */
-			i = getdbcs() & 0x000f;
+		if ((id & 0x0e00) == 0x0400) { /* data mmu */
+			bits = getdbcs() & 0x000f;
+			pcseg = Dbupcseg();
 			pc = Dbupc();
 		}
 		else {
-		if ((i & 0x0e00) == 0x0800) { /* stack mmu */
-			i = getsbcs() & 0x000f;
+		if ((id & 0x0e00) == 0x0800) { /* stack mmu */
+			bits = getsbcs() & 0x000f;
+			pcseg = Sbupcseg();
 			pc = Sbupc();
 		}
 		}}
-		if (i == 0x000c || i == 0x000d) {
+		if (bits == 0x000c || bits == 0x000d) {
 			stp += 1;
 			return(0);
 		}
 	}
 
-	if (ps & SEGFCW) /* segmentierter Mode ? */
-		roff = 1;
-	else
-		roff = 0;
+	roff = (ps & SEGFCW) ? 1 : 0; /* segmentierter Mode ? */
 
 	if (SYSMODE(ps)) {
-		addr = (unsigned *)((((long)pcseg<<16) + (long)pc) & 0x7f00ffff);
-		instr1 = *addr;
-		instr2 = *(addr+1);
+		addr = (char *)((((long)pcseg<<16) + (long)pc) & 0x7f00ffff);
+#ifdef ZEUS
+		instr1 = (*addr << 8) | *addr;	/* twice the same byte: issue #709 */
+		addr++;
+		addr++;
+		instr2 = (*addr << 8) | *addr;
+		addr++;
+		addr++;
+#else
+		instr1 = *(unsigned *)addr;
+		instr2 = *(unsigned *)(addr+2);
+#endif
 	}
 	else {
+		a.left = pcseg;
+		a.right = pc;
 		if (u.u_segmented) {
-			if (fuword(pc, pcseg, &instr1) == 0)
-			   if (fuword(pc+2, pcseg, &instr2) == 0)
-				goto noerror;
+			if (fuword(a.l, &instr1) || fuword(a.l+2, &instr2))
+				u.u_error = EFAULT;
 		}
 		else {
-			if (fuiword(pc, &instr1) == 0)
-			   if (fuiword(pc+2, &instr2) == 0)
-				goto noerror;
+			if (fuiword(a.right, &instr1) || fuiword(a.right+2, &instr2))
+				u.u_error = EFAULT;
 		}
-		u.u_error = EFAULT;
-noerror:	;
 	}
-
-	instr = instr1;
 
 /* Test violation bei call oder calr */
  
-	if (((instr & 0xbf0f) == 0x1f00) || ((instr & 0xF000) == 0xd000)) {
-		stp += 2;
+	if (((instr1 & 0xbf0f) == 0x1f00) || ((instr1 & 0xF000) == 0xd000)) {
 		if (u.u_segmented || SYSMODE(ps))
+			stp += 4;
+		else
 			stp += 2;
 		return(0);
 	}
  
 /* Test violation bei push immidate */
  
-	if ((instr & 0xff0f) == 0x0d09) {
-		sreg[((instr >> 4) & 0x000f) + roff] += 2;
+	if ((instr1 & 0xff0f) == 0x0d09) {
+		sreg[((instr1 >> 4) & 0x000f) + roff] += 2;
 		return(0);
 	}
  
-/* Test violation bei sonstigem push oder pop */
+/* Test violation bei sonstigem push oder pop: word oder long, pop ? */
  
-	if ((instr & 0x3900) == 0x1100) {
-		i = 4;			/* long */
-		if (instr & 0x0200)	/* word push pop */
-			i = 2;		/* word */
-		if (instr & 0x400)	/* pop ? */
-			i = -i;
-		sreg[((instr >> 4) & 0x000f) + roff] += i;
+	if ((instr1 & 0x3900) == 0x1100) {
+		i = ((instr1 & 0x0200) ? 2 : 4) * ((instr1 & 0x0400) ? -1 : 1);
+		sreg[((instr1 >> 4) & 0x000f) + roff] += i;
 		return(0);
 	}
  
-/* Test violation bei Translate oder Compare */
+/* Test violation bei Translate oder Compare: word oder byte, auto decrement ? */
  
-	if ((instr & 0xfc00) == 0xb800) {
-		i = -2;			/* byte Zugriff */
-		if (instr & 0x0100)
-			i = -4;		/* word Zugriff */
-		if (instr & 0x0008)	/* auto decrement ? */
-			i = -i;
+	if ((instr1 & 0xfc00) == 0xb800) {
+		i = ((instr1 & 0x0100) ? 2 : 1) * ((instr1 & 0x0008) ? 2 : -2);
  
-		sreg[((instr >> 4) & 0x000f) + roff] += i;
+		sreg[((instr1 >> 4) & 0x000f) + roff] += i;
 		sreg[((instr2 >> 8) & 0x000f)] += 2;
  
 /* Test Compare mit Register */
  
-		if ((instr & 0x0203) > 0x0200)
+		if ((instr1 & 0x0203) > 0x0200)
 			sreg[((instr2 >> 4) & 0x000f) + roff] += i;
 	}
 	return(0);
 }
+
+int	eccmem = 0;
+
+#ifdef ZEUS
+/*---------------------------------------------------------------------------*/
+/*
+ *eccinit
+ * is there an ECC memory controller: switch it on, watch its errors
+ */
+/*---------------------------------------------------------------------------*/
+eccinit()
+{
+	register status;
+
+	out(0, 1);
+	out(0, 0x1b);
+	status = in(0);
+	if (status != 0x1a)
+		eccmem = 0;
+	else {
+		out(0, 0x61);
+		out(1, 0);
+		eccmem = 1;
+		chkecc(10L);
+	}
+}
+
+/*---------------------------------------------------------------------------*/
+/*
+ *chkecc
+ * every hour: the soft errors the ECC controller has counted
+ */
+/*---------------------------------------------------------------------------*/
+chkecc(n)
+register long n;
+{
+	register unsigned status;
+	register unsigned count;
+
+	if ((int)n)
+		timeout(chkecc, n-1, 360*60);
+	else {
+		status = in(1);
+		count = status & 0xff;
+		out(1, 0);
+		if (count >= 0x80) {
+			printf("Warning: ECC error count high\n");
+			printf("Soft errors encountered in last hour = %d\n", count);
+			printf("Memory bank error bit map = 0x%x\n\n", (status>>8) & 0xff);
+		}
+		timeout(chkecc, 9L, 360*60);
+	}
+}
+#endif

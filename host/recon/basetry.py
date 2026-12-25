@@ -302,7 +302,7 @@ def locked(f):
 
 
 # the sources the WEGA developers handed over (increments/171-odd-forms.md): they are the originals, nothing is put back there
-GENUINE = re.compile(r'src/(uts/conf/|uts/dev/(bio|blockdev|chardev|cpu2|dump|fd|lp|md|mt|siok|ttydev|ud)\.c|uts/sys/(machdep|main|prf|rdwri|timer|trap)\.c|'
+GENUINE = re.compile(r'src/(uts/conf/|uts/dev/(bio|blockdev|chardev|cpu2|dump|fd|lp|md|mt|siok|ttydev|ud)\.c|'
                      r'cmd/(dump|dumpdir|getud|putud|restor|tar)\.c|cmd/(BOOT0|copydisk|format|verify|doscopy|pburn|standalone|fse)/)')
 LOCK = None
 NOMERGE = False

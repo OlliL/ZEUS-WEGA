@@ -81,7 +81,7 @@ void exec_map(Z8K *c, Exec *x, char **argv, char **envp)
 	for (i = 0; i < x->nseg; i++) segcode[x->sg[i].no & 127] += x->sg[i].code;
 	memset(c->r, 0, sizeof c->r);
 	z8k_epu_reset(c);
-	if (kernel_zeus()) memset(c->fps, 0, 80);	/* setregs of ZEUS 3.21: the registers 0, that of WEGA: 1.0 */
+	if (kernel_321()) memset(c->fps, 0, 80);	/* setregs of 3.21: the registers 0, that of WEGA 3.1: 1.0 */
 	c->fl = 0;
 	c->segmode = x->segmented;
 	c->sepid = x->sep && !x->segmented;

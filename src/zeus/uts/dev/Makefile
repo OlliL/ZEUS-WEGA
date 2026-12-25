@@ -1,11 +1,11 @@
 # zeus/uts/dev: the device drivers of ZEUS 3.21, library LIB2 (usr/sys/dev/LIB2) and the drivers sysgen links beside it (NAME.o
 # the driver, NAME.d.o its dummy); increment 250. Start: src/wega/uts/dev.
 #
-#   make                       build LIB2 (the member headers of the original: arhdr.s, ../mkar.sh) and the drivers
+#   make                       build LIB2 (the member headers of the original: arhdr.s, ../../../common/uts/mkar.sh) and the drivers
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and LIB2
 #
-# sccvl as sys; tty by sccvk (the compiler of WEGA's tty: OLD_D29, the switch of TCXONC). inline.sed as in ../sys.
+# sccvl as sys; tty by sccvk (the compiler of WEGA's tty: OLD_D29, the switch of TCXONC). inline.sed as in ../../../common/uts/sys.
 # udev?.c and lpr.c are shipped sources and unchanged: they name the headers "../h/..." (here <sys/...>), and the shipped
 # objects of udev?.c carry a later SCCS date than the sources.
 
@@ -32,9 +32,9 @@ HSED = s:"\.\./h/\([a-z.]*\)":<sys/\1>:
 
 all: LIB2 $(DRV)
 
-LIB2: $(OBJ) arhdr.s ../mkar.sh
+LIB2: $(OBJ) arhdr.s ../../../common/uts/mkar.sh
 	$(CAS) -u -o arhdr.o arhdr.s
-	sh ../mkar.sh LIB2 arhdr.o $(OBJ)
+	sh ../../../common/uts/mkar.sh LIB2 arhdr.o $(OBJ)
 
 .c.o:
 	$(SCCVL) $(CFLAGS) -S $(INC) $<

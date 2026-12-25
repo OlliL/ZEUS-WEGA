@@ -1,4 +1,4 @@
-/* trace.c - ptrace, sptrace (sc 26, 58; increment 175, A7) as src/wega/uts/sys/sig.c has them: a process that has said ptrace(0) stops at every
+/* trace.c - ptrace, sptrace (sc 26, 58; increment 175, A7) as src/common/uts/sys/sig.c has them: a process that has said ptrace(0) stops at every
  * signal, at an exec (SIGTRAP), at a privileged instruction (adb's breakpoint 0x7A00: SIGILL) and after a single step (SIGTRAP); its
  * parent gets it from wait (the signal << 8 | 0177), reads and writes it and lets it go on. Test: tests/trace.c.
  *
@@ -8,14 +8,14 @@
  *
  * The user block (requests 3, 6) is made for each request: the registers (struct state, u_state points to it), the floating
  * point state, the ids, the sizes, the handlers; the rest is 0. The offsets are those of host/tools/kernel_layout.json,
- * on ZEUS 3.21 those of kernel_layout.zeus.json (NOFILE is 40 there: what stands behind u_ofile lies 100 bytes higher; USIZE 12, UBASE 0x3E00F400). The high byte of the
+ * with the kernel of 3.21 (ZEUS, WEGA) those of kernel_layout.zeus.json (NOFILE is 40 there: what stands behind u_ofile lies 100 bytes higher; USIZE 12, UBASE 0x3E00F400). The high byte of the
  * FCW is that of a user program with the interrupts on (a guess), bit 1 (TRPBIT) is set behind a trap.
  * Not as in the kernel: no limit of a text that another process uses, no core file (status 0200), SIGKILL does not stop. */
 #include "wega.h"
 
 #define U_MAX 3072
-#define U_SIZE (kernel_zeus() ? 3072 : 2560)	/* USIZE clicks */
-#define U_AREA (kernel_zeus() ? 0x3E00F400UL : 0x3E00F600UL)	/* its place in the kernel */
+#define U_SIZE (kernel_321() ? 3072 : 2560)	/* USIZE clicks */
+#define U_AREA (kernel_321() ? 0x3E00F400UL : 0x3E00F600UL)	/* its place in the kernel */
 #define U_REGS (U_SIZE - 40)		/* struct state: at the top of the kernel stack */
 
 enum { M_STOP = 1, M_REQ, M_ANS };
@@ -101,7 +101,7 @@ static void p2(uint8_t *p, unsigned v) { p[0] = v >> 8; p[1] = v; }
 
 static void user_block(Z8K *c, uint8_t *u)
 {
-	uint8_t *r = u + U_REGS, *v = u + (kernel_zeus() ? 100 : 0);
+	uint8_t *r = u + U_REGS, *v = u + (kernel_321() ? 100 : 0);
 	unsigned top = brkend && !c->segmode ? brkend : segsz[0];
 	int i;
 	memset(u, 0, U_SIZE);

@@ -768,7 +768,7 @@ directory renames it (mv dir1 dir2); the guest /tmp of `Z8K_TMPDIR` is a mount
 whose `..` is ROOT, so that /bin/pwd finds /tmp/NAME (without it pwd walks the
 host tree with 14-character names and 16-bit inodes and prints a wrong path).
 
-Results (all byte-identical to the objects shipped with WEGA, see
+Results (measured with WEGA 3.1; all byte-identical to the objects shipped with it, see
 `z8k-emu/selftest.sh`, `make check-oracle`):
 
 - `scc -O -c` reproduces kernel LIB2 members lp, bio, mem, partab, sys, md, ud,

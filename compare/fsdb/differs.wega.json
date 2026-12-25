@@ -1,0 +1,41 @@
+{
+ "put": {
+  "diff": [
+   "-  2001.B:      0 (0)",
+   "+  2001.B:    377 (255)",
+   "-f 644 26112 78c766db 1 z.img",
+   "+f 644 26112 088c43a2 1 z.img"
+  ],
+  "why": "a byte is written and read right with the sys/param.h of ZEUS 3.21 (issue #610)"
+ },
+ "range": {
+  "diff": [
+   "-  2116.B:   3000 (1536)",
+   "+  2116.B:      6 (6)"
+  ],
+  "why": "a byte is written and read right with the sys/param.h of ZEUS 3.21 (issue #610)"
+ },
+ "special": {
+  "diff": [
+   "-  2215.B:      0 (0)",
+   "-  2216.B:      0 (0)",
+   "+  2215.B:      5 (5)",
+   "+  2216.B:      6 (6)",
+   "-maj:  0  min:  0  at: Wed Dec 31 19:00:00 1969",
+   "+maj:  5  min:  6  at: Wed Dec 31 19:00:00 1969",
+   "-  2215.B:      0 (0)",
+   "-  2216.B:      0 (0)",
+   "+  2215.B:      5 (5)",
+   "+  2216.B:      6 (6)",
+   "-  2315.B:      0 (0)",
+   "-  2316.B:      0 (0)",
+   "+  2315.B:      1 (1)",
+   "+  2316.B:      2 (2)",
+   "-maj:  0  min:  0  at: Wed Dec 31 19:00:00 1969",
+   "+maj:  1  min:  2  at: Wed Dec 31 19:00:00 1969",
+   "-f 644 26112 598fe306 1 z.img",
+   "+f 644 26112 e063861c 1 z.img"
+  ],
+  "why": "a byte is written and read right with the sys/param.h of ZEUS 3.21 (issue #610)"
+ }
+}

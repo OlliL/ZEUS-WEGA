@@ -1,22 +1,8 @@
-/******************************************************************************
-*******************************************************************************
-
-	W E G A - Quelle
-
-	KERN 3.2	Modul: sysent.c
-
-
-	Bearbeiter:	O. Lehmann
-	Datum:		09.05.08
-	Version:	1.0
-
-*******************************************************************************
-******************************************************************************/
-
-char subrwstr[] = "@[$]subr.c		Rev : 4.1 	08/27/83 11:58:09";
+char subrwstr[] = "@[$]subr.c		Rev : 4.12 	10/02/84 15:36:14";
 
 
 #include <sys/param.h>
+#include <sys/signal.h>
 #include <sys/sysinfo.h>
 #include <sys/systm.h>
 #include <sys/inode.h>
@@ -28,6 +14,10 @@ char subrwstr[] = "@[$]subr.c		Rev : 4.1 	08/27/83 11:58:09";
 #include <sys/callo.h>
 #include <sys/filsys.h>
 #include <sys/text.h>
+#include <sys/conf.h>
+#ifdef ZEUS
+#include <sys/block0.h>
+#endif
 
 /*
  * Bmap defines the structure of file system storage
@@ -253,12 +243,12 @@ caddr_t arg;
 		t -= p1->c_time;
 		p1++;
 	}
-	if (p1 >= &callout[NCALL-1])
-		panic("Timeout table overflow");
 	p1->c_time -= t;
 	p2 = p1;
 	while(p2->c_func != 0)
 		p2++;
+	if (p2+1 >= &callout[NCALL-1])
+		panic("Timeout table overflow");
 	while(p2 >= p1) {
 		(p2+1)->c_time = p2->c_time;
 		(p2+1)->c_func = p2->c_func;
@@ -269,4 +259,134 @@ caddr_t arg;
 	p1->c_func = fun;
 	p1->c_arg = arg;
 	rvi(s);
+}
+
+#ifdef ZEUS
+/*---------------------------------------------------------------------------*/
+/*
+ * b0rd
+ * read block 0 of a disk: the layout of its virtual disks (at boot time the
+ * root, swap and pipe device too)
+ */
+/*---------------------------------------------------------------------------*/
+static int b0busy = 0;
+
+b0rd(dev, tbl, strat, layout)
+dev_t dev;
+struct opn_tbl *tbl;
+int (*strat)();
+struct vd_size *layout;
+{
+	register struct buf *bp;
+	register struct b0_info *bi;
+	int maj, min;
+
+	dvi();
+	if (b0busy++) {
+		sleep((caddr_t)&b0busy, PRIBIO+1);
+		if (VD_ACTIVE(tbl, dev)) {
+			if (--b0busy)
+				wakeup((caddr_t)&b0busy);
+			evi();
+			return(0);
+		}
+	}
+	evi();
+	maj = major(dev);
+	min = minor(dev);
+	bp = geteblk();
+	bp->b_flags |= B_READ;
+	bp->b_bcount = BSIZE;
+	bp->b_blkno = 0;
+	bp->b_dev = dev;
+	(*strat)(bp);
+	iowait(bp);
+	if (u.u_error) {
+		if (boot) {
+			printf("Add = %X\n", &u.u_error);
+			printf("Error = %d\n", u.u_error);
+			panic("Can not read BLK0 of boot device");
+		} else {
+			printf("Can not read BLK0 (configuration) ");
+			printf("on device (%d/%d)\n", maj, min);
+			brelse(bp);
+			return(-1);
+		}
+	} else {
+		bi = (struct b0_info *)bp->b_un.b_addr;
+		if (bi->b0_MAGIC != BLK0MAGIC) {
+			if (boot)
+				panic("Bad BLK0 on boot device");
+			else {
+				printf("Bad BLK0 on ");
+				printf("device (%d/%d)\n", maj, min);
+				brelse(bp);
+			}
+		} else {
+			if (boot) {
+				rootdev = bi->b0_rdev;
+				swapdev = bi->b0_sdev;
+				pipedev = bi->b0_pdev;
+				nswap = bi->b0_ssz-1;
+			}
+			bcopy((caddr_t)bi->b0_vfs, (caddr_t)layout, sizeof(bi->b0_vfs));
+			brelse(bp);
+			tbl[DSK_UNIT(dev)].vd_ptr = layout;
+		}
+	}
+	dvi();
+	if (--b0busy)
+		wakeup((caddr_t)&b0busy);
+	evi();
+	return(0);
+}
+#endif
+
+/*
+ * What the machine has (system call 67, syscon of libc).
+ */
+getsw()
+{
+	struct {
+		int	c_switch;	/* switches of the CPU board          */
+		long	c_kernel;	/* size of the kernel (bytes)         */
+		long	c_memory;	/* memory for the user (bytes)        */
+		char	c_numterm;	/* max number of allowable terminals  */
+		unsigned c_hpcpu : 1;	/* HPCPU board                        */
+		unsigned c_cache : 1;	/* cache memory                       */
+		unsigned c_eccmem : 1;	/* ECC memory                         */
+		unsigned c_fpp : 1;	/* floating point processor           */
+		int	c_spare1, c_spare2;
+	} c;	register struct a {
+		caddr_t	cp;
+	} *uap;
+
+	extern int kclicks;
+	extern int numterms, eccmem, fpp;
+	extern unsigned char hpcpu, cache;
+#ifdef WEGA
+	extern int hwopt;
+#endif
+
+	uap = (struct a *)u.u_ap;
+#ifdef ZEUS
+	c.c_switch = in(0xffc1);
+#else
+	c.c_switch = 0;
+#endif
+	c.c_kernel = ctob((long)kclicks);
+	c.c_memory = ctob((long)umemory);
+	c.c_numterm = numterms;
+	c.c_hpcpu = hpcpu;
+	c.c_cache = cache;
+	c.c_eccmem = eccmem;
+	c.c_fpp = fpp;
+#ifdef ZEUS
+	c.c_spare1 = 0;
+#else
+	c.c_spare1 = hwopt;	/* 1: clock module, 2: card of the second CPU */
+#endif
+	c.c_spare2 = 0;
+	if (copyout((caddr_t)&c, uap->cp, sizeof(c)) < 0)
+		u.u_error = EFAULT;
 }

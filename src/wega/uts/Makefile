@@ -1,4 +1,4 @@
-# uts: the WEGA kernel: conf (wega, boot, BOOTLIB, the start-up objects), sys (LIB1), dev (LIB2), h (the headers).
+# uts: the WEGA kernel: conf (wega, boot, BOOTLIB, the start-up objects), ../../common/uts/sys (LIB1, one source with ZEUS), dev (LIB2), h (the headers).
 # Compiled with the WEGA scc (the kernel is segmented; the boot loader in conf with cc), assembled with as/cas, archived with ar,
 # linked with sld (wega) and ld (boot). ver.c is made from ver.c+ by chkout (the rule .c+.c of make).
 #
@@ -11,15 +11,22 @@
 SHELL = /bin/sh
 
 PREFIX = /
-SUBDIRS = sys dev conf h
+SUBDIRS = dev conf h
+
+# the common part
+SYS = ../../common/uts/sys
+SYSV = VARIANT=wega VDEF=-DWEGA
 
 all:
+	cd $(SYS) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all $(SYSV)
 	for d in $(SUBDIRS); do cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all || exit 1 ; cd .. ; done
 
 install:
+	cd $(SYS) ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) $(SYSV)
 	for d in $(SUBDIRS); do cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX) || exit 1 ; cd .. ; done
 
 clean:
+	cd $(SYS) ; $(MAKE) clean
 	for d in $(SUBDIRS); do cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) clean ; cd .. ; done
 
 .PHONY: all install clean

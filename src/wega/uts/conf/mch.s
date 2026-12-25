@@ -34,6 +34,9 @@ _udos		word := %0	!00-kein 8-Bit-Teil!
 				!02-UDOS verfuegbar!
 _manboot	word := %0	!Merker:manuelles Boot (0-nein)!
 _kclicks	word := %0	!Merker: Groesse des Kerns (in Clicks)!
+_hpcpu		byte := %0	!ZEUS: Karte HPCPU, Cache, Floating Point!
+_cache		byte := %0	!Prozessor; auf dem P8000 immer 0!
+_fpp		word := %0
 _nofault	long := %0	!Rueckkehradresse!
 
 _seg3b		byte := -1
@@ -88,13 +91,13 @@ start procedure
 	ldb	rh1, #%3e	!Segmentnummer des Stacks!
 	soutb	CODE_MMU+%0100, rh1 !Write SAR mit Segmentnr. %3E!
 
-	add	r3, #%000a	!Groesse der User-Struktur in Clicks (USIZE)
+	add	r3, #%000c	!Groesse der User-Struktur in Clicks (USIZE)
 				 addieren!
 	ld	_kclicks, r3	!Gesamtgroesse des Kerns in Clicks!
 	ld	r0, r3
 	sub	r0, #%0100	!Wert fuer Basisadressen-Feld des SDR %3E!
-	ldb	rh1, #%f5	!Wert fuer Limit-Feld des SDR %3E
-				 (%F5 Bloecke a 256 Byte)!
+	ldb	rh1, #%f3	!Wert fuer Limit-Feld des SDR %3E
+				 (%F3 Bloecke a 256 Byte)!
 	ldb	rl1, #%22	!Wert fuer Attribut-Feld des SDR %3E
 				 (DIRW - Segment wird in fallender Adress-
 				 richtung beschrieben; SYS - Zugriff auf das
@@ -112,7 +115,7 @@ start procedure
 				 (ID=3; MST; TRNS; MSEN)!
 
 	lda	rr2, _u		!User-Struktur + Stackbereich loeschen
-				 	 <%3E> %F600 ... <%3E> %FFFF!
+				 	 <%3E> %F400 ... <%3E> %FFFF!
 L_0438:
 	clr	@rr2
 	inc	r3, #2
@@ -315,18 +318,23 @@ _resmmu procedure
 end _resmmu
 
 !------------------------------------------------------------------------------
-long	Cbupc ()
-Ermittlung des PC-Standes (Seg/Offset) beim Trap der CODE-MMU
-Output:	rr2 - PC-Stand, bei dem Trap der CODE-MMU auftrat
+int	Cbupc (), Cbupcseg ()
+Ermittlung des PC-Standes (Cbupc: Offset, Cbupcseg: Segment) beim Trap der CODE-MMU
+Output:	r2 - Offset bzw. Segment (0-63, im High-Byte)
 ------------------------------------------------------------------------------!
 _Cbupc procedure
     entry
-	sinb	rh3, CODE_MMU+%0700	!PC-Offset High-Byte!
-	inb	rl3, TRAP_PC_LOW	!PC-Offset Low-Byte!
+	sinb	rh2, CODE_MMU+%0700	!PC-Offset High-Byte!
+	inb	rl2, TRAP_PC_LOW	!PC-Offset Low-Byte!
+	ret	
+end _Cbupc
+
+_Cbupcseg procedure
+    entry
 	sinb	rh2, CODE_MMU+%0600	!PC-Seg!
 	and	r2, #%3f00		!Segment 0-63!
 	ret	
-end _Cbupc
+end _Cbupcseg
 
 !------------------------------------------------------------------------------
 long	Cvaddr ()
@@ -343,18 +351,23 @@ _Cvaddr procedure
 end _Cvaddr
 
 !------------------------------------------------------------------------------
-long	Dbupc ()
-Ermittlung des PC-Standes (Seg/Offset) beim Trap der DATA-MMU
-Output:	rr2 - PC-Stand, bei dem Trap der DATA-MMU auftrat
+int	Dbupc (), Dbupcseg ()
+Ermittlung des PC-Standes (Dbupc: Offset, Dbupcseg: Segment) beim Trap der DATA-MMU
+Output:	r2 - Offset bzw. Segment (0-63, im High-Byte)
 ------------------------------------------------------------------------------!
 _Dbupc procedure
     entry
-	sinb	rh3, DATA_MMU+%0700	!PC-Offset High-Byte!
-	inb	rl3, TRAP_PC_LOW	!PC-Offset Low-Byte!
+	sinb	rh2, DATA_MMU+%0700	!PC-Offset High-Byte!
+	inb	rl2, TRAP_PC_LOW	!PC-Offset Low-Byte!
+	ret	
+end _Dbupc
+
+_Dbupcseg procedure
+    entry
 	sinb	rh2, DATA_MMU+%0600	!PC-Seg!
 	and	r2, #%3f00		!Segment 0-63!
 	ret	
-end _Dbupc
+end _Dbupcseg
 
 !------------------------------------------------------------------------------
 long	Dvaddr ()
@@ -371,19 +384,23 @@ _Dvaddr procedure
 end _Dvaddr
 
 !------------------------------------------------------------------------------
-long	Sbupc ()
-Ermittlung des PC-Standes (Seg/Offset) beim Trap der STACK-MMU
-Output:	rr2 - PC-Stand, bei dem Trap der STACK-MMU auftrat
+int	Sbupc (), Sbupcseg ()
+Ermittlung des PC-Standes (Sbupc: Offset, Sbupcseg: Segment) beim Trap der STACK-MMU
+Output:	r2 - Offset bzw. Segment (0-63, im High-Byte)
 ------------------------------------------------------------------------------!
 _Sbupc procedure
     entry
-	sinb	rh3, STACK_MMU+%0700	!PC-Offset High-Byte!
-	inb	rl3, TRAP_PC_LOW	!PC-Offset Low-Byte!
-	sinb	rh2, STACK_MMU+%0600	!PC-Seg!
-	orb	rh2, #%40
-	and	r2, #%7f00		!Segment 64-127!
+	sinb	rh2, STACK_MMU+%0700	!PC-Offset High-Byte!
+	inb	rl2, TRAP_PC_LOW	!PC-Offset Low-Byte!
 	ret	
 end _Sbupc
+
+_Sbupcseg procedure
+    entry
+	sinb	rh2, STACK_MMU+%0600	!PC-Seg!
+	and	r2, #%3f00		!Segment 0-63!
+	ret	
+end _Sbupcseg
 
 !------------------------------------------------------------------------------
 long	Svaddr ()
@@ -411,6 +428,17 @@ _pwwarn1 procedure
 	sinb	rl0, CODE_MMU+%0200	!Violation Type Register lesen!
 	jr	L_0600
 end _pwwarn1
+
+!------------------------------------------------------------------------------
+int	pwwarn2 ()
+Test, ob Vorwarnungs-Trap der DATA-MMU vorliegt 
+Output:	r2 - Kennzeichnung, ob Vorwarnung (0-nein/1-ja)
+------------------------------------------------------------------------------!
+_pwwarn2 procedure
+    entry
+	sinb	rl0, DATA_MMU+%0200	!Violation Type Register lesen!
+	jr	L_0600
+end _pwwarn2
 
 !------------------------------------------------------------------------------
 int	pwwarn3 () 
@@ -963,6 +991,18 @@ bc2:	ldirb	@rr4, @rr6, r3	!Speicherbereich kopieren (byteweise)!
 end _bcopy
 
 !------------------------------------------------------------------------------
+	becopy ((long)srcaddr, (long)dstaddr, count)
+Wie bcopy, nur gerade Adressen und gerade Byteanzahl
+------------------------------------------------------------------------------!
+_becopy procedure
+    entry
+	resflg	c
+	rrc	r3		!Wordanzahl:=Byteanzahl/2!
+	ldir	@rr4, @rr6, r3
+	ret	
+end _becopy
+
+!------------------------------------------------------------------------------
 	bzero ((long)addr, count)
 Speicherbereich loeschen (Kernel-Data/Stack-Bereich)
 Input:	rr6 - Speicheranfangsadresse
@@ -1089,7 +1129,7 @@ Output: r2 := 1
 _resume procedure
     entry
 	ldctl	r6, fcw
-	add	r7, #-%00F6
+	add	r7, #-%00F4
 	di	vi,nvi
 	ldb	rh0, #%3e
 	soutb	CODE_MMU+%0100, rh0	!Write SAR mit Segment-Nr. %3E!
@@ -1248,6 +1288,38 @@ _in procedure
 	in	r2, @r7
 	ret	
 end _in
+
+!------------------------------------------------------------------------------
+	sinir, sinirb (ioaddr, (long)memaddr, count)
+	sotir, sotirb (ioaddr, (long)memaddr, count)
+Die Block-Befehle der Special-I/O als Funktionen in C
+Input:	r7  - Portadresse
+	rr4 - Speicheranfangsadresse
+	r3  - Anzahl (Worte bzw. Bytes)
+------------------------------------------------------------------------------!
+_sinir procedure
+    entry
+	sinir	@rr4, @r7, r3
+	ret	
+end _sinir
+
+_sinirb procedure
+    entry
+	sinirb	@rr4, @r7, r3
+	ret	
+end _sinirb
+
+_sotir procedure
+    entry
+	sotir	@r7, @rr4, r3
+	ret	
+end _sotir
+
+_sotirb procedure
+    entry
+	sotirb	@r7, @rr4, r3
+	ret	
+end _sotirb
 
 !------------------------------------------------------------------------------
 	ltol3 ((long)dstaddr, (long)srcaddr, count)
