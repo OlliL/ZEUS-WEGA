@@ -45,7 +45,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 178 | [The final structure: every source placed, the tree moved to ZEUS-WEGA](178-final-structure.md) | done 2026-12-21 |
 | 180 | [Release: WEGA 3.1 from the sources, disk images, floppies, boot in MAME](180-release.md) | done 2026-12-22 (macOS: issue #585) |
 | 195 | [WEGA 3.1 complete: the squashed merge, the tag `v3.1-wega`, the quirks as issues](195-wega31-tag.md) | done 2026-12-22 |
-| 200 | [ZEUS 3.21: the start, and the plan of its increments](200-zeus-321.md) | open (next) |
+| 200 | [ZEUS 3.21: the start, and the plan of its increments](200-zeus-321.md) | done 2026-12-25 |
 | 205 | [The tool chain of WEGA 3.1 as an old version (vw)](205-wega31-toolchain-old.md) | done 2026-12-22 |
 | 207 | [The frame for two systems: WEGA 3.1 and ZEUS 3.21 side by side](207-two-systems-frame.md) | done 2026-12-22 |
 | 210 | [ZEUS 3.21: the compiler and all libraries](210-zeus-compiler-libs.md) | done 2026-12-24 |
@@ -54,7 +54,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | done |
 | 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | done |
-| 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | steps 1 to 3 done; the owner reads the doubtful places |
+| 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | done 2026-12-25 |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 253; entries are added all the time) |
 | 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open (after 255); step 1 (the analysis) done |
 | 270 | [ZEUS 3.21: the installation tape and the disk](270-zeus-release.md) | tested, the full run is to come |

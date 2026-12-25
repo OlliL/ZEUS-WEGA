@@ -53,9 +53,11 @@ char	*libp		= "/lib/libp/libc.a";
 char	*gopt		= "/lib/gopt";
 char	*f77		= "/z/bin/f77";
 char	*basicc		= "/z/bin/basic";
+#ifndef WEGA				/* no floating point processor on the P8000: no -F */
 char	*fas		= "/z/bin/lib/fas";
 char	*libfpc		= "/z/bin/lib/libfpc.a";
 char	*libfp		= "/z/bin/lib/libfp.a";
+#endif
 char	*fname		= "basic";
 char	*clist		= "/lib/clist";
 char	*m4		= "/usr/bin/m4";
@@ -106,7 +108,9 @@ static int	Pflag;
 static int	Eflag;
 static int	vflag;
 static int	unused2, unused3;
+#ifndef WEGA
 static int	Fflag;
+#endif
 
 int	pid;
 char	cmd[200];
@@ -163,11 +167,13 @@ char	**argv;
 				if (*Bdir == 0)
 					Bdir = "/lib/n";
 				goto next;
+#ifndef WEGA
 			case 'F':
 				Fflag = 1;
 				libs[0] = libfpc;
 				libs[1] = libfp;
 				break;
+#endif
 			case 'T':
 				t++;
 				switch (*t) {
@@ -201,9 +207,11 @@ char	**argv;
 				case 'F':
 					crt0 = t + 1;
 					goto next;
+#ifndef WEGA
 				case 'P':
 					fas = t + 1;
 					goto next;
+#endif
 				case 'v':
 					libs[0] = t + 1;
 					goto next;
@@ -543,9 +551,11 @@ seg()
 	gopt = "/lib/gopt";
 	f77 = "/z/bin/sf77";
 	basicc = "/z/bin/sbasic";
+#ifndef WEGA
 	fas = "/z/bin/lib/fas";
 	libfpc = "/z/bin/lib/slibfpc.a";
 	libfp = "/z/bin/lib/slibfp.a";
+#endif
 	gbuf = "-Z";
 }
 
@@ -648,6 +658,7 @@ asspass()
 {
 	char	buf[26];
 
+#ifndef WEGA
 	if (Fflag) {
 		dbg("FAS.");
 		sprintf(cmd, "%s %s >%s", fas, t_s, t_z);
@@ -662,6 +673,7 @@ asspass()
 				fatal(" Cannot move files");
 		}
 	}
+#endif
 	if (oflag) {
 		dbg("POPT.");
 		sprintf(cmd, "%s %s <%s >%s", popt, poptflags, t_s, t_z);

@@ -2,7 +2,7 @@
 
 ## Status
 
-active (since 2026-12-25). Planned 2026-12-22 (increment 200) as 260; 253 since 2026-12-25 (owner).
+done 2026-12-25 (owner: the pages are taken as they are, without his reading them all). Planned 2026-12-22 (increment 200) as 260; 253 since 2026-12-25 (owner).
 
 ## Goal
 
@@ -23,7 +23,7 @@ byte-identical with ZEUS's.
 1. [x] Where the pages lie: `src/zeus/man` (English) and `src/wega/man` (German), nothing in `src/common` (no page is the same in both; owner 2026-12-25).
 2. [x] The pages of ZEUS (548) and `usr/lib/whatis`: `src/zeus/man`, copied from the root and installed, identical. The `.contents` files are not of this increment (270).
 3. [x] The German pages of WEGA follow the programs that are ZEUS's now: see "The German pages".
-4. [ ] The owner reads the doubtful places listed there.
+4. [x] The owner takes the pages as they are (2026-12-25); the list below stays as a note.
 
 ## The German pages
 
@@ -55,12 +55,12 @@ What the English page says and the program does not (the German page follows the
 - greek: hp and 4014 are named, but the filters are not delivered (neither system). length of dm(3): 257, not 256.
 - dial: `=` works with an ACU of a parallel interface only. uucp: the delivered USERFILE allows everything.
 
-To be read by the owner (doubtful places):
+Doubtful places (taken as they are, owner 2026-12-25):
 
 - Words chosen without an example in the old pages: Waehlgeraet (ACU), Amtsziffer (dial-out digit), Nebenstellenanlage (PBX), Alias-Vereinbarung, Ausgabe/Stufe
   (release/level in zsc.5), Wuerfelnder and Bank (craps), Lernmodus (quiz -t).
 - `~300.1` and `~450.1` keep the names of ZEUS: man takes a leading digit as the section, so the pages are shown with `man '~300'`; the page says so.
-- cc(1), scc(1): `-g` and `-W` are described from the source; `-F` needs libraries that are not delivered (libfpc, libfp).
+- cc(1), scc(1): `-g` and `-W` are described from the source; `-F` is gone from WEGA (owner 2026-12-25: no floating point processor; `#ifndef WEGA` in cc.c).
 - hier(7) is written anew for the directories of WEGA, not translated.
 - learn(1): written from the program and the list of the courses; the German page of 1988/89 (`learndoc/learn.1` of the owner) was not at hand.
 - kdb(M): "on" and "off" are compared without a length in the program (issue #287), the page names them all the same.

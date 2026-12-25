@@ -89,7 +89,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **bcheck**: prints its copyright line.
 - **cas**: `^S` and `^O` alone no longer make an instruction use the short form of an address; `-v` prints "Z8000 assembler".
 - **cc**, **scc**: are one program now, which works as scc when called by that name or with `-Z`; messages name the pass that failed; options for popt (`-:o`) reach it;
-  `-F` runs `/z/bin/lib/fas` (WEGA 3.1: fpf) and links libfpc.a and libfp.a; `-a` takes the letters p, 0, 1, 2, a and l.
+  `-a` takes the letters p, 0, 1, 2, a and l.
+- (WEGA only) **cc**, **scc**: the option `-F` is gone, the P8000 has no floating point processor. (ZEUS: it runs `/z/bin/lib/fas` and links libfpc.a and libfp.a.)
 - **ckpacct**: starts a new `/usr/adm/pacct` when the file has 1000 blocks (WEGA 3.1: 800).
 - **codgen**, **scodgen**: a file name as argument is an error; after a fatal error the exit status is 3 (WEGA 3.1: 64).
 - **cparse**, **scparse**: a static variable without an initial value takes no room in the object file any more (it goes to `.bss`); the table for

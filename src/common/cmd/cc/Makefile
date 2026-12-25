@@ -12,6 +12,8 @@ VARIANT = wega
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
+# the system: WEGA has no -F (no floating point processor); the object depends on vdef (vdef.sh)
+VDEF = -DWEGA
 
 SHELL = /bin/sh
 
@@ -29,12 +31,12 @@ ALL_TARGETS = build/nonseg/cc
 all: $(ALL_TARGETS)
 
 build/nonseg/cc: FORCE
-	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc
+	cd build/nonseg    ; $(MAKE) SRCTOP=../../$(SRCTOP) VDEF=$(VDEF) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cc
 
 clean:
 	for d in $(ALL_TARGETS) ; do\
 		dir=`expr $$d : '\(.*\)/[^/]*'`;\
-		FILES="$$dir/cc";\
+		FILES="$$dir/cc $$dir/vdef";\
 		for f in $(NONSEG_OBJS); do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\
 	done
@@ -56,8 +58,11 @@ cc: $(NONSEG_OBJS)
 # obj targets
 ###################
 
-cc.o: ../../cc.c
-	$(CC) $(CFLAGS) -c $(INC) ../../cc.c
+cc.o: ../../cc.c vdef
+	$(CC) $(CFLAGS) $(VDEF) -c $(INC) ../../cc.c
+
+vdef: FORCE
+	sh $(SRCTOP)/vdef.sh '$(VDEF)'
 
 FORCE:
 

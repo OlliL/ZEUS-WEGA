@@ -17,7 +17,8 @@ CANDIDATES = {'wega': 'src/common/cmd/cc/build/nonseg/cc', 'host': 'host/cc/cc'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 # pass paths that exist in both worlds, so that the access() tests agree
-PASSES = '-TO/bin/sh -TP/bin/sh'    # /bin/ld does not exist on macOS
+PASSES = '-TO/bin/sh'    # /bin/ld does not exist on macOS
+FPASSES = PASSES + ' -TP/bin/sh'    # with -F
 
 
 # the passes of the host driver (next to it, host/cc) and their names on WEGA
@@ -51,15 +52,22 @@ def make_host_setup(prog, candidate):
 host_setup = make_host_setup(PROG, CANDIDATES['host'])
 
 
-def lines_case(prog):
-    """one case: the starting files, then for every line of cmdlines.txt the driver, then the files"""
-    t = ["host: echo 'main(){}' > a.c; echo 'f(){}' > b.c; : > x.s; : > y.o; : > z.f"]
-    for args in open(os.path.join(HERE, 'cmdlines.txt')).read().split('\n'):
+def lines_case(prog, file='cmdlines.txt', passes=PASSES, system=None):
+    """one case: the starting files, then for every line of FILE the driver, then the files"""
+    t = ['system: ' + system] if system else []
+    t += ["host: echo 'main(){}' > a.c; echo 'f(){}' > b.c; : > x.s; : > y.o; : > z.f"]
+    for args in open(os.path.join(HERE, file)).read().split('\n'):
         if args.strip():
-            t += ['host: rm -f *.o', 'step: %s -:n -:z %s %s' % (prog, PASSES, args), 'host: ls']
+            t += ['host: rm -f *.o', 'step: %s -:n -:z %s %s' % (prog, passes, args), 'host: ls']
     t += ['expect: output contains /lib/cpp']
     return '\n'.join(t) + '\n'
 
 
+def fpp_case(prog):
+    """-F, -TP (floating point processor): ZEUS only, WEGA is built without them (#ifndef WEGA in cc.c)"""
+    return lines_case(prog, 'cmdlines-fpp.txt', FPASSES, 'zeus')
+
+
 def generate(g):
     yield g.case(None, None, lines_case(PROG), name='cmdlines')
+    yield g.case(None, None, fpp_case(PROG), name='cmdlines-fpp')

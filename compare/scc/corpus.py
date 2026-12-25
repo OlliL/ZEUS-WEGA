@@ -18,3 +18,4 @@ host_setup = _c.make_host_setup(PROG, CANDIDATES['host'])
 
 def generate(g):
     yield g.case(None, None, _c.lines_case(PROG), name='cmdlines')
+    yield g.case(None, None, _c.fpp_case(PROG), name='cmdlines-fpp')

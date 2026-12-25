@@ -10,8 +10,6 @@ a.c
 -O2p a.c
 -p a.c
 -p -O a.c
--F a.c
--F -O2 a.c
 -E a.c
 -P a.c
 -C -E a.c
@@ -44,7 +42,6 @@ a.c -lm -lx
 -Ta/bin/as a.c
 -Tl/bin/ldx a.c
 -TF/lib/c0.o a.c
--TP/bin/q -F a.c
 z.f
 -c z.f
 -p z.f
@@ -67,18 +64,14 @@ x.s nonexist.s
 -Op a.c
 -O2 -S a.c
 -O2 -Sl a.c
--Sl -F a.c
 -cS a.c
 -Sc a.c
 -E -c a.c
 -P -S a.c
 -g a.c
 -g -O3 -p a.c
--F -g a.c
 -Z -c a.c
--Z -O2 -F a.c
 -Z -p a.c
--F -Z a.c
 -Tv/lib/x.a a.c
 -Tq a.c
 -:z:x a.c
