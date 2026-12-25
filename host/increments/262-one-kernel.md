@@ -136,6 +136,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   `u.u_trace` (acts only with trap.c and machdep.c, 13 and 16). `u_trace` makes `struct user` larger: adb and the readers of `user.h` are built again with it (2026-12-25).
 - 6, `sread` (65) and `swrite` (66), srdwr.c, sys2.c, sysent.c, `f_smcnt` in `struct file`, `u_lastfp` in `struct user`: ZEUS leads, WEGA gets them (New Features). bio.c of WEGA's `dev` stays as it is for now: without the
   early release by B_SEQ the calls work, the processes overlap less (2026-12-25).
+- 7, the rest of sys1.c: ZEUS leads. The memory of a segmented program rounded per segment (issue #730, a line in the changelog); code above segment 63 refused with ETSN2BIG (Changed Behaviour; its text is
+  missing in the libc, issue #731, not fixed for now); the floating point registers of a new program 0 instead of 1.0 (the emulator starts with 1.0: 255) (2026-12-25).
 
 ## Log
 

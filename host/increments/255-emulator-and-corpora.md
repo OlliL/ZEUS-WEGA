@@ -82,6 +82,7 @@ Proposal (7 and 8 are done): 6 and 2 as the one change of the emulator and the m
 |---|---|---|
 | the core file of a process that dies by a signal | adb (reads only core files a program writes itself) | 175 "Not built" |
 | the user block of ZEUS for ptrace (struct state, the offsets of `kernel_layout.zeus.json`): the emulator makes that of WEGA, so adb of ZEUS sees every register as %ffff and stops at no breakpoint in the right place | adb (cases breakpoints, breakpoints-segmented: their expectations hold on WEGA only) | 255, 2026-12-25 |
+| the floating point registers of a new program: 1.0 as the kernel of WEGA 3.1 (`epu.c`), ZEUS gives 0, and so will WEGA with 262 | no witness yet | 262, 2026-12-25 |
 | read and write errors of a floppy (files have them: `machine: space`, `machine: bad`; whether `bad` on the image is enough is not measured) | dosmkdir (1017 instructions not reached in all), dosrmdir (292), tar readarchiv | `findings.json` |
 | formatting a floppy (the format program of the 8-bit part) | tar writearchiv | 176, `findings.json` |
 | a record of coverage for a process ended by SIGKILL | update (all its code runs in one), timeouts | 175, `findings.json` |
