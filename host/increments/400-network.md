@@ -270,7 +270,7 @@ decides which, not whether.
 - 2026-12-26 (owner): as near to 2.11BSD as possible, to make later backports easy.
 - 2026-12-26 (owner): the compilers and `cpp` are made fit for the larger sources later, after 3.3; until then only local help on this branch, no change to them (merge conflicts).
 - 2026-12-26 (owner): the signals of BSD come into the kernel.
-- 2026-12-26 (owner): log files that grow are a problem (small, slow disks). Claude's proposal, to be confirmed: no `syslogd`, errors to the console, the rest dropped.
+- 2026-12-26 (owner): log files that grow are a problem (small, slow disks). So no `syslogd`: errors to the console, the rest dropped.
 - 2026-12-26 (owner): the aim is an NE2000 compatible network card of his own some day; ARP and Ethernet are not left out.
 - 2026-12-25 (owner): first ZEUS only (`src/zeus/uts`); WEGA after 262 has come in by a merge.
 - 2026-12-25 (owner): 1 MB of memory is the default machine and should work with the network (his own has 4 MB).
