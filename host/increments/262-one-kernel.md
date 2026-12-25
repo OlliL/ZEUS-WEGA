@@ -134,6 +134,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   For the changelog: the CPU is shared between the groups (terminals), `nice` acts mostly within a group. To be shown in MAME under load and with swapping (2026-12-25).
 - 5, sig.c: ZEUS leads. `psignal` locked against interrupts (needed by 4, whose queues do not look for a double entry; the panic "proc on q" of WEGA 3.1: issue #729, a line in the changelog); the single step kept in
   `u.u_trace` (acts only with trap.c and machdep.c, 13 and 16). `u_trace` makes `struct user` larger: adb and the readers of `user.h` are built again with it (2026-12-25).
+- 6, `sread` (65) and `swrite` (66), srdwr.c, sys2.c, sysent.c, `f_smcnt` in `struct file`, `u_lastfp` in `struct user`: ZEUS leads, WEGA gets them (New Features). bio.c of WEGA's `dev` stays as it is for now: without the
+  early release by B_SEQ the calls work, the processes overlap less (2026-12-25).
 
 ## Log
 
