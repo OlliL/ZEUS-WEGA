@@ -1329,3 +1329,240 @@ setenv A6 $b
 setenv A7 $b
 setenv A8 $b
 echo reached
+
+== time
+# man: time COMMAND, time alone, the variable time; src dotime, ptimes: -v writes the names of the numbers
+-- t.in
+time /bin/echo a
+time echo built in
+time -v /bin/echo b
+time -v echo built in
+time -v
+time
+set time = 0
+/bin/echo e
+set time = 100
+/bin/echo f
+-- t2
+time (echo c ; echo d)
+-- case
+step: csh t.in
+step: csh t2
+expect: output contains 'user-sec.'
+
+== first-line
+# src texec: the shell of a script by its first line: a path, sh, csh, another word; the variable shell, the alias shell; a byte with bit 7
+-- s1
+#!/bin/sh
+echo $0 $1 ${2-none}
+-- s2
+#!sh
+echo sh ${1-none}
+-- s3
+#!csh
+echo csh $#argv
+-- s4
+#!foo
+echo foo
+-- s5
+#!sx
+echo sx
+-- s6
+#!cx
+echo cx
+-- s7
+echo plain ${1-none}
+-- t.in
+./s1 a
+./s2 b
+./s3 c d
+./s7 e
+(./s4)
+echo $status
+(./s5)
+(./s6)
+(./s8)
+set shell = /bin/sh
+./s7 f
+alias shell /bin/echo shell of
+./s7 g h
+./s4
+-- case
+host: printf 'echo \303\244\n' > s8; chmod 755 s?
+step: csh t.in
+
+== heredoc-long
+# src heredoc: more than a block, with a quoted end, with variables, from a command; a line that is too long; no end
+-- mk
+i=0
+echo 'cat << "E"'
+while [ $i -lt 40 ]; do echo "zeile $i $v ohne Ersatz"; i=`expr $i + 1`; done
+echo '"E"'
+echo 'set v = wert'
+echo 'cat << E'
+while [ $i -lt 90 ]; do echo "zeile $i "'$v mit \$v und `echo x`'; i=`expr $i + 1`; done
+echo '`cat lang`'
+echo E
+-- case
+host: sh mk > t.in; seq 1 300 > lang
+host: (echo 'cat << E'; head -c 600 /dev/zero | tr '\0' y; echo; echo E) > t2; (echo "cat << 'E'"; head -c 600 /dev/zero | tr '\0' y; echo; echo "'E'") > t3
+host: (echo 'set v = 12345678901234567890'; echo 'cat << E'; i=0; while [ $i -lt 40 ]; do printf '$v'; i=`expr $i + 1`; done; echo; echo E) > t4; printf 'cat << E\nkein Ende\n' > t5
+step: csh t.in
+step: csh t2
+step: csh t3
+step: csh t4
+step: csh t5
+host: rm lang
+
+== braces
+# src execbrc, amatch, Gmatch: braces in braces, classes in braces, braces behind a pattern; the messages of what is missing
+-- t.in
+echo {a{b,c},e}x
+echo f{1,2,9} f{3,1x}
+echo *{1,3}
+echo f{[12],1[a-z]}
+echo f?{,x}
+switch (f2)
+case x[a-c]:
+echo x
+breaksw
+case f[1-3]:
+echo treffer
+breaksw
+endsw
+-- t2
+echo {a,b
+-- t3
+echo {a,[b}
+-- t4
+echo f[12
+-- t5
+switch (f2)
+case f[12:
+echo x
+endsw
+-- t6
+echo f*{a,b
+-- case
+host: : > f1; : > f2; : > f3; : > f1x
+step: csh t.in
+step: csh t2
+step: csh t3
+step: csh t4
+step: csh t5
+step: csh t6
+
+== cd
+# man: cd NAME: the directory, below those of cdpath, the value of the variable NAME; src chngd: without home, more than one match
+-- p/q/r/x
+x
+-- p/q2/y
+y
+-- t.in
+cd p/q ; echo *
+cd ../.. ; echo *
+set cdpath = (nichtda p)
+cd q2 ; echo *
+cd ../..
+set ziel = /usr/lib/tabset
+cd ziel ; echo s*
+cd /
+cd usr/lib/tab* ; pwd
+cd ; echo $status ; pwd
+cd usr/lib/t* ; echo nie
+-- t2
+cd nichtda
+echo nie
+-- t3
+unset home
+cd
+echo nie
+-- t4
+set home = ''
+cd
+echo nie
+-- t5
+set wert = kein/pfad
+cd wert
+echo nie
+-- case
+step: csh t.in
+env: HOME=/bin
+step: csh t2
+step: csh t3
+step: csh t4
+step: csh t5
+
+== ends
+# src pwait, execute: commands ended by signals, in a pipe, in the background; -e; login, newgrp, nohup, onintr in a script
+-- t.in
+sh -c 'kill -9 $$'
+echo $status
+-- t2
+sh -c 'kill -9 $$' | cat
+echo $status
+-- t3
+sh -c 'exit 3' ; echo $status
+(sh -c 'kill -15 $$') ; echo $status
+-- t4
+login
+echo nie
+-- t5
+newgrp x
+echo nie
+-- t6
+nohup
+nohup /bin/echo a
+nohup echo b
+onintr -
+onintr
+echo c
+-- t7
+sh -c 'exit 3'
+echo nie
+-- t8
+sh -c 'kill -4 $$'
+-- t9
+nice -5
+nice +5
+nice
+nice -+3 echo a
+nice -x echo b
+echo c
+-- case
+machine: pids
+step: csh t.in
+step: csh t2
+step: csh t3
+step: csh t4
+step: csh t5
+step: csh t6
+step: csh -e t7
+step: csh t8
+step: csh t9
+
+== substitute
+# src getsub, subword: \& and & in the new text, the separator quoted, no text before, a result that is too long, a wrong separator
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+step: csh
+env: HOME=.
+operator: at '# ' type 'set prompt = '"'"'<'"'"''"'"'>'"'"'\n'
+operator: at '<>' type 'set history = 30\n'
+operator: at '<>' type 'echo "abc/def" "abc"\n'
+operator: at '<>' type '!!:s/abc/[&]/\n'
+operator: at '<>' type '!3:s/abc/\\&-x/\n'
+operator: at '<>' type '!2:s,c\\,d,x,\n'
+operator: at '<>' type 'echo abc/def abc\n'
+operator: at '<>' type '!!:s,c/d,\\,,\n'
+operator: at '<>' type '!!:sabc\n'
+operator: at '<>' type '!!:s abc x \n'
+operator: at '<>' type '!!:gs/a/b\n'
+operator: at '<>' type '!e:g&\n'
+operator: at '<>' type '!e:gh\n'
+operator: at '<>' type '!e:gz\n'
+operator: at '<>' type '!e:s/b\n'
+operator: at '<>' type 'exit\n'

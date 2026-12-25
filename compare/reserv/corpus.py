@@ -14,7 +14,7 @@ PROG = 'reserv'
 CANDIDATES = {'wega': 'src/zeus/cmd/reserv'}
 SYSTEMS = ('zeus',)
 VERSION = '3.21'
-ROOT_WRITES = ['usr/spool/reserv/']
+ROOT_WRITES = ['usr/spool/reserv/', 'usr/adm/sulog']
 TIMEOUT = 12
 INSTALLED = True	# the steps of sh -c find the candidate at its place
 
@@ -22,7 +22,6 @@ INSTALLED = True	# the steps of sh -c find the candidate at its place
 def generate(g):
     pre = ['machine: user 0 0', 'machine: pids', 'machine: time 500000000',	# pids: the number in the queue file, which -f kills
            'host: mkdir -p $Z8K_OVERLAY/usr/spool/reserv',
-           'step: /etc/mknod /dev/rct0 c 40 4', 'step: /etc/mknod /dev/nrct0 c 40 0', 'step: /etc/mknod /dev/ct0 b 40 4',
-           'step: /etc/mknod /dev/rct1 c 40 12', 'step: /etc/mknod /dev/rmt0 c 3 192', 'step: /etc/mknod /dev/mt0 b 9 192',
+           'step: /etc/mknod /dev/rct1 c 1 12', 'step: /etc/mknod /dev/rmt0 c 3 192', 'step: /etc/mknod /dev/mt0 b 9 192',
            'step: /bin/chmod 666 /dev/rct0 /dev/nrct0 /dev/rct1 /dev/rmt0 /dev/mt0']
     return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'reserv', prefix=pre)

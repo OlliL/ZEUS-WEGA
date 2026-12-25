@@ -626,3 +626,219 @@ step: learn -. sub
 stdin: t.in
 step: ls play sub
 
+== alternatives
+# src selunit: several lessons to go on with: the one nearest to the speed, back to the last choice when nothing is left; done; speed as an argument
+-- sub/L0
+\043next
+1a 1
+1b 5
+1c 9
+-- sub/L1a
+\043print
+Eins a.
+\043user
+\043succeed
+\043next
+1b 5
+-- sub/L1b
+\043print
+Eins b.
+\043user
+\043fail
+Falsch.
+\043next
+1a 1
+-- sub/L1c
+\043print
+Eins c.
+\043user
+\043succeed
+\043next
+1c 9
+-- t.in
+true
+ready
+false
+ready
+n
+true
+ready
+y
+true
+ready
+bye
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+host: mkdir play
+step: learn -. sub 0 5
+stdin: t.in
+step: learn -. sub 0 9
+stdin: t.in
+step: learn -. sub 0
+stdin: t.in
+
+== pipe
+# src makpipe: the commands of the script between #pipe and #unpipe go to one shell; %s the directory of the course; #print FILE
+-- sub/L0
+\043next
+1a 1
+-- sub/text
+der Text der Datei
+-- sub/L1a
+\043print %s/text
+\043pipe
+a=wert
+echo $a
+cd ..
+\043unpipe
+\043where
+\043chdir
+\043learn
+\043user
+\043succeed
+gut
+\043next
+-- t.in
+ready
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+host: mkdir play
+step: learn -. sub 0
+stdin: t.in
+
+== tee
+# src maktee: what a command prints also goes to the file .ocopy, by the program tee of the directory of learn; without the program
+-- L0
+\043next
+1a 1
+-- L1a
+\043print
+Schreibe hallo.
+\043copyout
+\043user
+\043uncopyout
+\043pipe
+cat .ocopy
+\043unpipe
+\043succeed
+gut
+\043next
+-- t.in
+echo hallo
+ready
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+host: mkdir -p sub play $Z8K_OVERLAY/usr/lib/learn/kurs $Z8K_OVERLAY/usr/lib/learn/play; cp L0 L1a sub; cp L0 L1a $Z8K_OVERLAY/usr/lib/learn/kurs
+step: learn -/usr/lib/learn kurs 0
+stdin: t.in
+step: learn -. sub 0
+stdin: t.in
+
+== mv-log
+# src fcopy, copy: #mv keeps a file of the user in the directory of the course, #log with a name and without, #match after a match, #next of a script
+-- sub/L0
+\043next
+1a 1
+-- sub/L1a
+\043print
+Mache die Datei neu.
+\043copyin
+\043user
+\043uncopyin
+\043match echo eins
+erste Antwort
+\043match echo eins
+nie
+\043mv neu
+\043pipe
+cat neu
+\043unpipe
+\043log
+\043log ../../eigenes
+\043next
+-- sub/L1a.neu
+aus dem Kurs
+-- t.in
+echo x > neu
+echo eins
+ready
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+host: mkdir play log
+step: learn -. sub 0
+stdin: t.in
+
+== no-play
+# src selsub, start: no directory play; no lesson; a lesson without #next; many files in the directory of the user
+-- sub/L0
+\043next
+1a 1
+-- sub/L1a
+\043print
+nur dies
+\043create a1
+x
+\043user
+i=0; while test $i -lt 70; do : > g$i; i=`expr $i + 1`; done
+\043succeed
+\043next
+1b 1
+-- sub/L1b
+\043user
+\043succeed
+\043next
+9z 1
+-- t.in
+ready
+ready
+bye
+bye
+-- case
+machine: pids
+machine: time 605545021
+step: learn -. sub 0
+expect: exit 1
+host: mkdir play
+step: learn -. sub 0
+stdin: t.in
+
+== interrupt
+# src intrpt, stop, hangup: the interrupt key in a command, in a long text and at the prompt: no goes on, y ends it; the line is lost
+-- sub/L0
+\043next
+1a 1
+-- sub/L1a
+\043print
+Ein Text.
+\043user
+\043succeed
+gut
+\043next
+-- case
+machine: console tty
+machine: pids
+machine: user 0 0
+machine: time 605545021
+host: mkdir play
+step: sh
+env: HOME=.
+operator: at '# ' type 'learn -. sub 0\n'
+operator: at '$ ' type 'sleep 30\n'
+operator: at 'sleep 30' type '\177'
+operator: at '$ ' type '\177'
+operator: at '?' type 'y\n'
+operator: at '$ ' type '\177'
+operator: at '?' type 'n\n'
+operator: at '# ' type 'exit\n'

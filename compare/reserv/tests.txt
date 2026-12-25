@@ -5,7 +5,7 @@
 == query-free
 # man: "Tape drive x is free", exit status 0
 -- case
-step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
 step: reserv -q
 
 == query-free-1
@@ -38,8 +38,9 @@ step: reserv 1
 == reserve
 # man: the drive is reserved, all its nodes belong to the user, mode 600; the other drives not; -f frees it
 -- case
-step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
 step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+expect: output contains 'status 0'
 step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
 step: reserv -q
 step: reserv -f
@@ -49,7 +50,7 @@ step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | 
 # man: given back after the interval (0: at once)
 -- case
 machine: time 2000000000
-step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
 step: sh -c '(reserv i 0; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
 step: /bin/sleep 3
 step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
@@ -57,7 +58,7 @@ step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 /dev/rct1 /dev/rmt0 /dev/mt0 | 
 == interval-none
 # src: i without a value: the message, 5 minutes
 -- case
-step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
 step: sh -c '(reserv i; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
 step: reserv -f
 
@@ -81,14 +82,14 @@ step: reserv -q
 == resdev-ct
 # src: a cartridge drive there changes nothing
 -- case
-step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
 step: /bin/ln /dev/ct0 /dev/resdev
 step: reserv -q
 
 == queue
 # man: r: put on the queue; it gets the drive when the first one frees it
 -- case
-step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
 step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
 step: sh -c '(reserv -r; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
 step: /bin/sleep 1
@@ -111,7 +112,7 @@ step: reserv -q7
 == bad-key
 # src: Bad key character, and it goes on
 -- case
-step: /bin/chmod 0 /dev/rct0 /dev/nrct0 /dev/ct0
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
 step: reserv -xq
 
 == f-and-q
@@ -159,3 +160,31 @@ host: ls $Z8K_OVERLAY/usr/spool
 step: /etc/reservrc
 step: /etc/reservrc -x
 expect: output contains 'usage: reservrc -i or reservrc -r'
+
+== hangup
+# src hup: the process that has the drive gives it back at the signal 1 (its number: the first two bytes of the queue file, those behind are locked)
+-- case
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
+step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+expect: output contains 'status 0'
+step: sh -c 'kill -1 `dd if=/usr/spool/reserv/qct0 bs=2 count=1 2>/dev/null | od -d | sed -n "1s/^[0-9]* *\([0-9]*\).*/\1/p"`; sleep 1'
+step: sh -c 'ls -l /dev/rct0 /dev/nrct0 /dev/ct0 | sed "s/ [A-Z][a-z][a-z] [ 0-9][0-9] [ 0-9:]* / /"'
+expect: output contains 'c---------'
+
+== other-user
+# src give, main: another user can neither free the drive nor take it
+-- case
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
+step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st'
+expect: output contains 'status 0'
+step: su adm -c 'reserv -f; echo $?; reserv; echo $?; reserv -q'
+expect: output contains "Can't free tape drive 0"
+step: reserv -f
+
+== queue-full
+# src enqueue: ten wait already
+-- case
+step: sh -c 'chmod 0 /dev/ct0* /dev/nct0* /dev/rct0* /dev/nrct0*'
+host: printf '\000\144\000\012\000\000\000\000\000\000\000\000\000\000' > $Z8K_OVERLAY/usr/spool/reserv/qct0
+step: sh -c '(reserv -r; echo " status $?" > st) > out 2>&1 < /dev/null; cat st out'
+step: sh -c '(reserv; echo " status $?" > st) > out 2>&1 < /dev/null; cat st out'

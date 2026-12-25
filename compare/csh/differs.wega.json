@@ -1,10 +1,10 @@
 {
  "setenv-limit": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  },
  "setenv-new": {
-  "diff": "the result of the original of ZEUS 3.21",
-  "why": "as ZEUS 3.21"
+  "diff": "the result of the original of ZEUS 3.21 in the tree of WEGA",
+  "why": "as ZEUS 3.21 but for the system name and the time zone of WEGA"
  }
 }

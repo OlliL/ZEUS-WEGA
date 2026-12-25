@@ -128,3 +128,95 @@ expect: exit 2
 step: slink /bin/sync
 expect: exit 2
 
+== z8
+# src: modules marked as Z8: -i goes to ld, only the code counts (an odd address is refused before the gap: its odd sizes are dead code)
+-- case
+host: for i in abs strlen; do printf '\345\007' | dd of=$i.o bs=1 conv=notrunc 2>/dev/null; printf '\000\004' | dd of=$i.o bs=1 seek=18 conv=notrunc 2>/dev/null; done
+step: slink -v -P -i -o z8.out abs.o -S 0x102 strlen.o
+step: slink -v -o z8.out abs.o -S 0x200 strlen.o
+
+== mixed
+# src: a module of the Z8000 after one of the Z8, one of the Z80 after one of the Z8
+-- case
+host: for i in abs strlen; do printf '\345\007' | dd of=$i.o bs=1 conv=notrunc 2>/dev/null; done; printf '\000\004' | dd of=abs.o bs=1 seek=18 conv=notrunc 2>/dev/null; printf '\000\010' | dd of=strlen.o bs=1 seek=18 conv=notrunc 2>/dev/null
+step: slink abs.o strcpy.o
+expect: exit 2
+step: slink abs.o strlen.o
+expect: exit 2
+
+== magics
+# src: a separate I and D module (its data and bss move behind the code), an overlay, a segmented one of each kind
+-- d.c
+int d = 5; int *p = &d; int b; static char s[600];
+lies() { extern int fremd; b = d + s[2]; return *p + fremd; }
+-- e.c
+int fremd = 3; main() { return lies(); }
+-- case
+step: /bin/cc -c d.c
+step: /bin/cc -c e.c
+step: slink -o eins e.o d.o
+step: /bin/size eins
+step: /bin/nm -n eins
+host: printf '\347\021' | dd of=d.o bs=1 conv=notrunc 2>/dev/null
+step: slink -o zwei -X e.o d.o
+step: /bin/size zwei
+step: /bin/nm -n zwei
+host: printf '\347\005' | dd of=d.o bs=1 conv=notrunc 2>/dev/null
+step: slink d.o
+expect: exit 2
+host: printf '\346\021' | dd of=d.o bs=1 conv=notrunc 2>/dev/null
+step: slink d.o
+expect: exit 2
+host: printf '\346\005' | dd of=d.o bs=1 conv=notrunc 2>/dev/null
+step: slink d.o
+expect: exit 2
+
+== short
+# src: a module cut off in the header, the segment table, the code, the relocation and the symbols
+-- case
+host: for n in 0 10 30 44 60 100; do head -c $n abs.o > k$n.o; done; s=`wc -c < abs.o`; head -c `expr $s - 6` abs.o > sym.o
+step: slink k0.o
+expect: exit 2
+step: slink k10.o
+step: slink k30.o
+step: slink k44.o
+step: slink k60.o
+step: slink k100.o
+step: slink sym.o
+
+== more-options
+# man: -e, -s, -w, -x go to ld; several addresses; an address with letters in small and capital, one that is no number
+-- case
+step: slink -v -P -e _abs -s -w -x -o a.out -S 0xaE abs.o -S 0x1F0 strlen.o strcpy.o
+step: slink -S 3 abs.o
+expect: exit 2
+step: slink -S 0x100 abs.o -S 0x100 strlen.o
+expect: exit 2
+step: slink -q abs.o
+expect: exit 2
+
+== big-bss
+# src text, relocation: more bss than a block
+-- g.c
+char feld[3000]; int nach; main() { nach = feld[2999]; }
+-- case
+step: /bin/cc -c g.c
+step: slink -o a.out g.o
+step: /bin/size a.out
+step: /bin/nm -n a.out
+
+== no-tmp
+# src: no room for the copy, no process
+-- case
+machine: fail slink fork 1
+step: slink abs.o
+expect: exit 2
+
+== long-name
+# src symbols: a name of more than 8 characters ends slink by a signal (issue #702)
+-- l.c
+ein_langer_name() { return 1; }
+-- case
+step: /bin/cc -c l.c
+step: slink l.o
+expect: exit -11

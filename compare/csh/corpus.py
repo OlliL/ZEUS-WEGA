@@ -29,5 +29,6 @@ def generate(g):
 
 
 def after_step(argv, rc, out, err, rd):
-    """the line of `time`: its numbers are those of the host"""
-    return tuple(re.sub(r'\d+\.\du \d+\.\ds \d+:\d+ \d+%', '0.0u 0.0s 0:00 0%', t) for t in (out, err))
+    """the line of `time` (and of `time -v`): its numbers are those of the host"""
+    return tuple(re.sub(r'\d+\.\d user-sec\., \d+\.\d system-sec\., \d+:\d+ real-time, \d+% of', '0.0 user-sec., 0.0 system-sec., 0:00 real-time, 0% of',
+                        re.sub(r'\d+\.\du \d+\.\ds \d+:\d+ \d+%', '0.0u 0.0s 0:00 0%', t)) for t in (out, err))
