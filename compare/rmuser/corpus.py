@@ -13,13 +13,14 @@ NAME = 'rmuser'
 ORIG = 'etc/rmuser'
 PROG = 'rmuser'
 CANDIDATES = {'wega': 'src/common/cmd/rmuser.sh'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 INSTALLED = True
-ROOT_COPY = ['etc/passwd', 'etc/group', 'etc/whois']
+ROOT_COPY = ['etc/passwd', 'etc/group']
 TIMEOUT = 300
 ROOT_WRITES = ['etc/opasswd']	# what the program writes into the tree: passwd's copy of the old file
 PRE = ['machine: user 0 0', 'machine: pids', 'machine: time 600000000', 'machine: console',
-       'host: mkdir -p $Z8K_OVERLAY/tmp $Z8K_OVERLAY/usr/spool/mail && cd $Z8K_OVERLAY/etc && echo "zed:x:50:1::/usr/zed:/bin/csh" >> passwd '
+       'host: mkdir -p $Z8K_OVERLAY/tmp $Z8K_OVERLAY/usr/spool/mail && cd $Z8K_OVERLAY/etc && { test -f whois || echo "root:::::" > whois; chmod 666 whois; } && echo "zed:x:50:1::/usr/zed:/bin/csh" >> passwd '
        '&& echo "zed:::::" >> whois && sed "s/^adm::4:/adm::4:zed,bin/;s/^other::1:/other::1:bin,zed,adm/;s/^system::0:/system::0:zed/" group > group.new && cat group.new > group && rm group.new '
        '&& echo "mail for zed" > $Z8K_OVERLAY/usr/spool/mail/zed']
 

@@ -3,12 +3,13 @@
 # the -k cases read it as the crash dump core; the clock stands at 425000000 (STIME, the prefix of corpus.py).
 == machine dump default
 # the machine of the cases (host/tools/mkmachine.py): kernel
-# segment 3 at click 0x200; the proc table of seven slots, six used; the user blocks of 8 KB from click 0x400, each with
+# segment 3 at click 0x200, segment 4 (the proc table of ZEUS) at 0x300; the proc table of seven slots, six used; the user blocks of 8 KB from click 0x400, each with
 # 4 clicks of text, data and stack; init's arguments as the words it left on its stack (a -1 word, then /etc/init), sh
 # and cat with a pointer to them in the last word (where ps -f follows it); the zombie 40; uucico swapped out (its user
 # block in the swap partition, ps -k shows it empty). The same memory is the crash dump core of the case.
 -- case
 machine: segment 3 base=0x200
+machine: segment 4 base=0x300
 machine: set _Nproc 7
 machine: set _Nmount 8
 machine: set _swplo 0x100 4
@@ -130,9 +131,9 @@ expect: output contains 'init'
 
 
 == user
-# src uopt: -u by number (2: uucp) and by name (wega: uid 0); a name that does not exist is dropped
+# src uopt: -u by number (2: uucp) and by name (wega, zeus: uid 0); a name that does not exist is dropped
 -- case
-step: ps -k core -u 2,wega,nobodyhere
+step: ps -k core -u 2,wega,zeus,nobodyhere
 expect: exit 0
 expect: output contains 'swapper'
 
@@ -169,9 +170,18 @@ expect: exit 0
 expect: output contains 'init'
 
 
+== namelist-zeus
+# as namelist, the kernel of ZEUS
+-- case
+system: zeus
+step: ps -n /zeus -k core -l
+expect: exit 1
+expect: output contains 'WCHAN'
+
 == namelist
 # src main: -n /wega given explicitly; no -e: the terminal of stderr (ttyname(2)), here none: nothing matches, exit 1
 -- case
+system: wega
 step: ps -n /wega -k core -l
 expect: exit 1
 expect: output contains 'WCHAN'
@@ -210,6 +220,7 @@ expect: exit 0
 # fkbyte), "ps: error on read", exit 1; ps -k on the same dump: kvseek finds no place, "ps: error on kvseek"
 -- case
 machine: segment 3 base=0x200 limit=0x10
+machine: segment 4 base=0x300 limit=0x10
 step: ps -e
 step: ps -k core -e
 expect: exit 1

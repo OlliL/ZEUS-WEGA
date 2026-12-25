@@ -8,13 +8,13 @@ The image is a WEGA crash dump (kva.c, kpa.c of ps): the kernel's MMU table in t
 descriptors at 256, 4 bytes each: base in clicks of 256 bytes, limit, attributes; a segment not mapped has CPUI, not for
 the CPU: /dev/kmem gives ENXIO there), the physical memory from byte 1024. Every number big endian (Z8000).
 
-What it holds, made of the lines (the layouts of the structures from kernel_layout.json, measured by mklayout.py with
+What it holds, made of the lines (the layouts of the structures from kernel_layout.json, ZEUS kernel_layout.zeus.json, measured by mklayout.py with
 the kernel's compiler; the addresses of the symbols from the name list):
-  kernel FILE         the name list (a guest path, default /wega; /zeus on the root of ZEUS): the symbols, and the initialized data of the kernel
+  kernel FILE         the name list (a guest path; `default`: /wega, /zeus on the root of ZEUS; without the line the same): the symbols, and the initialized data of the kernel
                       (the data of its segment 1: _Nproc 70, _Ninode 200, _Nmount 20, _swplo 1, ... as /wega has them)
                       at the place of that segment: a quiet system's values, not invented
   segment N [base=CLICK] [limit=L] [attr=A]   the descriptor of kernel segment N; default: segment 1 at click 0,
-                      segment 3 at click 0x100, both limit 0xff (64 KB), attributes 0; the others CPUI
+                      segment 3 at click 0x100 (ZEUS: also segment 4 at 0x200), limit 0xff (64 KB), attributes 0; the others CPUI
   ram BYTES           the installed memory (default 0x100000): the image is that long at least
   set SYMBOL VALUE [SIZE]   VALUE (a number) in SIZE bytes (1, 2, 4; default 2) at the symbol
   raw ADDR HEX        bytes at ADDR: SYMBOL[+OFF], phys:PA, or proc:PID+OFF (an offset in the process image at p_addr)
@@ -22,7 +22,7 @@ the kernel's compiler; the addresses of the symbols from the name list):
       ppid=N uid=N pgrp=N   (pgrp default: its own for a login shell, cmd -..., or a child of 0; else its parent's)
       state=S|R|Z|T|I|W     (default S); Z: the entry is a struct xproc (xp_xstat, xp_utime, xp_stime)
       flag=N                (default SLOAD, 1; swapped: 0)  pri=N cpu=N nice=N (default 0, 0, 20: NZERO)
-      addr=CLICK size=CLICKS (default: the next free clicks from 0x200, 0x20 clicks)  wchan=ADDR
+      addr=CLICK size=CLICKS (default: the next free clicks from 0x200, ZEUS 0x300; 0x20 clicks)  wchan=ADDR
       cmd=NAME              u_comm (u_procp: the entry of the process)   tty=NAME (a terminal of /dev: u_ttyd its number, u_ttyp its struct tty in _sio)
       start=S utime=N stime=N   u_start (default: the time line of the machine), u_utime, u_stime
       args=A,B,...          the command line ps -f finds: a zero word, the words, a NUL and E= at the end of the last
@@ -52,7 +52,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import sout  # noqa: E402
 
-LAYOUT = json.load(open(os.path.join(HERE, 'kernel_layout.json')))
+# the layouts per kernel: WEGA's, and ZEUS's (longer proc, user and file; one more segment of bss)
+LAYOUTS = {k: json.load(open(os.path.join(HERE, f))) for k, f in (('wega', 'kernel_layout.json'), ('zeus', 'kernel_layout.zeus.json'))}
 DEVTAB = os.path.join(HERE, '..', 'z8k-emu', 'devtab.wega')
 KINDS = ('kernel', 'segment', 'ram', 'set', 'raw', 'proc', 'inode', 'file', 'text', 'tty', 'regs', 'dump')
 CPUI = 0o4
@@ -110,17 +111,19 @@ class Machine:
         self.root = root
         self.clock = clock
         self.dev = devnums()
-        kern = [l for l in lines if l[0] == 'kernel']
-        # default: the kernel of the root (/wega, or /zeus on the root of ZEUS 3.21, increment 207; the layouts of the
-        # structures, kernel_layout.json, are those measured on WEGA's kernel)
+        kern = [l for l in lines if l[0] == 'kernel' and l[1] != 'default']
+        # default: the kernel of the root (/wega, or /zeus on the root of ZEUS 3.21, increment 207)
         self.kernel = kern[-1][1] if kern else ('/zeus' if os.path.exists(root + '/zeus') and not os.path.exists(root + '/wega') else '/wega')
         k = kernel_of(root + self.kernel, self.kernel)
         self.sym = k.sym
+        zeus = '_run_q' in self.sym	# the kernel of ZEUS 3.21: its run queues
+        self.layout = LAYOUTS['zeus' if zeus else 'wega']
+        self.ubase = 0x300 if zeus else UBASE
         self.mmu = bytearray(1024)
         self.segs = {}
         for n in range(64):
             struct.pack_into('>HBB', self.mmu, 256 + 4 * n, 0, 0, CPUI)
-        for n, base in ((1, 0x000), (3, 0x100)):
+        for n, base in ((1, 0x000), (3, 0x100)) + (((4, 0x200),) if zeus else ()):
             self.segment(n, base, 0xff, 0)
         for l in lines:
             if l[0] == 'segment':
@@ -183,7 +186,7 @@ class Machine:
         return self.symbol(base) + (cnum(off) if off else 0)
 
     def field(self, buf, struc, name, v):
-        m = LAYOUT[struc]['members'].get(name)
+        m = self.layout[struc]['members'].get(name)
         if not m:
             raise Error('struct %s has no member %s' % (struc, name))
         off, size, el = m
@@ -206,7 +209,7 @@ class Machine:
         inodes = [l for l in L if l[0] == 'inode']
         files = [l for l in L if l[0] == 'file']
         texts = [l for l in L if l[0] == 'text']
-        isz, fsz, tsz, psz = (LAYOUT[s]['size'] for s in ('inode', 'file', 'text', 'proc'))
+        isz, fsz, tsz, psz = (self.layout[s]['size'] for s in ('inode', 'file', 'text', 'proc'))
         ino_at = {'%s:%s' % (l[1], l[2]): self.symbol('_inode') + isz * i for i, l in enumerate(inodes)}
         pid_at = {l[1]: self.symbol('_proc') + psz * i for i, l in enumerate(procs)}
 
@@ -232,14 +235,14 @@ class Machine:
             self.field(b, 'inode', 'i_number', cnum(l[2]))
             self.field(b, 'inode', 'i_count', kv.pop('count', 1))
             if 'rdev' in kv:	# i_rdev: i_blks.i_p.i_a[0], a long
-                off = LAYOUT['inode']['members']['i_blks'][0]
+                off = self.layout['inode']['members']['i_blks'][0]
                 b[off:off + 4] = self.num(kv.pop('rdev')).to_bytes(4, 'big')
             self.fields(b, 'inode', 'i_', kv)
             self.pput(self.phys(ino_at['%s:%s' % (l[1], l[2])]), bytes(b))
         for tab, struc, pre, lines in (('_file', 'file', 'f_', files), ('_text', 'text', 'x_', texts)):
             for i, l in enumerate(lines):
                 kv = self.kv(l[1:])
-                b = bytearray(LAYOUT[struc]['size'])
+                b = bytearray(self.layout[struc]['size'])
                 if 'inode' in kv:
                     self.field(b, struc, 'f_inode' if struc == 'file' else 'x_iptr', ino(kv.pop('inode')))
                 if struc == 'file':
@@ -247,17 +250,17 @@ class Machine:
                     if 'flag' in kv:
                         self.field(b, 'file', 'f_flag', kv.pop('flag'))
                 self.fields(b, struc, pre, kv)
-                self.pput(self.phys(self.symbol(tab) + LAYOUT[struc]['size'] * i), bytes(b))
+                self.pput(self.phys(self.symbol(tab) + self.layout[struc]['size'] * i), bytes(b))
         for l in L:
             if l[0] == 'tty':
-                b = bytearray(LAYOUT['tty']['size'])
+                b = bytearray(self.layout['tty']['size'])
                 kv = self.kv(l[2:])
                 for q in ('rawq', 'canq', 'outq'):	# the count of characters of a queue (struct clist c_cc)
                     if q in kv:
-                        off = LAYOUT['tty']['members']['t_' + q][0] + LAYOUT['clist']['members']['c_cc'][0]
+                        off = self.layout['tty']['members']['t_' + q][0] + self.layout['clist']['members']['c_cc'][0]
                         b[off:off + 2] = self.num(kv.pop(q)).to_bytes(2, 'big')
                 self.fields(b, 'tty', 't_', kv)
-                self.pput(self.phys(self.symbol('_sio') + LAYOUT['tty']['size'] * cnum(l[1])), bytes(b))
+                self.pput(self.phys(self.symbol('_sio') + self.layout['tty']['size'] * cnum(l[1])), bytes(b))
         self.procs(procs)
         for l in L:
             if l[0] == 'raw':
@@ -283,9 +286,9 @@ class Machine:
             p, pp = int(l[1]), int(kv.get('ppid', 0))
             pgrp[p] = int(kv['pgrp']) if 'pgrp' in kv else (
                 p if str(kv.get('cmd', '')).startswith('-') or pp == 0 else pgrp.get(pp, pp))
-        nxt = UBASE
+        nxt = self.ubase
         self.paddr = {}
-        self.live = UBASE
+        self.live = self.ubase
         for i, (l, kv) in enumerate(zip(procs, kvs)):
             p = int(l[1])
             st = kv.get('state', 'S')
@@ -300,7 +303,7 @@ class Machine:
             zomb = st == 'Z'
             s = 'xproc' if zomb else 'proc'
             pre = 'xp_' if zomb else 'p_'
-            b = bytearray(LAYOUT['proc']['size'])
+            b = bytearray(self.layout['proc']['size'])
             f = lambda n, v: self.field(b, s, pre + n, v)	# noqa: E731
             f('stat', STATE[st])
             f('flag', kv.get('flag', 0 if swapped or zomb else SLOAD))
@@ -320,17 +323,17 @@ class Machine:
                 if 'wchan' in kv:
                     f('wchan', kv['wchan'])
             self.fields(b, s, pre, {k: v for k, v in kv.items() if k.startswith(pre)})
-            self.pput(self.phys(self.symbol('_proc') + LAYOUT['proc']['size'] * i), bytes(b))
+            self.pput(self.phys(self.symbol('_proc') + self.layout['proc']['size'] * i), bytes(b))
             if zomb:
                 continue
-            u = bytearray(LAYOUT['user']['size'])
+            u = bytearray(self.layout['user']['size'])
             if 'cmd' in kv:
                 self.field(u, 'user', 'u_comm', kv['cmd'])
             if 'tty' in kv and kv['tty'] != '?':
                 d = self.num(kv['tty'])
                 self.field(u, 'user', 'u_ttyd', d)
-                self.field(u, 'user', 'u_ttyp', self.symbol('_sio') + LAYOUT['tty']['size'] * (d & 0xff))
-            self.field(u, 'user', 'u_procp', self.symbol('_proc') + LAYOUT['proc']['size'] * i)	# its proc entry
+                self.field(u, 'user', 'u_ttyp', self.symbol('_sio') + self.layout['tty']['size'] * (d & 0xff))
+            self.field(u, 'user', 'u_procp', self.symbol('_proc') + self.layout['proc']['size'] * i)	# its proc entry
             self.field(u, 'user', 'u_start', kv.get('start', self.clock))
             self.field(u, 'user', 'u_utime', kv.get('utime', 0))
             self.field(u, 'user', 'u_stime', kv.get('stime', 0))
@@ -375,8 +378,8 @@ class Machine:
                                    'p_wchan')),
                          ('user', ('u_comm', 'u_ttyd', 'u_ttyp', 'u_start', 'u_utime', 'u_procp', 'u_uid', 'u_gid', 'u_ruid', 'u_rgid')),
                          ('tty', ())):
-            out.append('struct %s %d' % (s, LAYOUT[s]['size']))
-            out += ['member %s %d %d' % (n, LAYOUT[s]['members'][n][0], LAYOUT[s]['members'][n][1]) for n in names]
+            out.append('struct %s %d' % (s, self.layout[s]['size']))
+            out += ['member %s %d %d' % (n, self.layout[s]['members'][n][0], self.layout[s]['members'][n][1]) for n in names]
         out.append('live 0x%x 0x%x' % (self.live, USIZE))
         return ''.join(l + '\n' for l in out)
 

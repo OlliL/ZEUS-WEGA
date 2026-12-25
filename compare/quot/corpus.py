@@ -12,7 +12,8 @@ NAME = 'quot'
 ORIG = 'usr/bin/quot'
 PROG = 'quot'
 CANDIDATES = {'wega': 'src/common/cmd/quot'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 60
 
 

@@ -14,7 +14,8 @@ NAME = 'uimage'
 ORIG = 'usr/bin/uimage'
 PROG = 'uimage'
 CANDIDATES = {'wega': 'src/common/cmd/plz/uimage/uimage', 'host': 'host/plzdriver/uimage'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 60
 NATIVE_NA = ['no-temp']		# the guest /tmp without space (machine: space): the host candidate takes the host's /tmp
 

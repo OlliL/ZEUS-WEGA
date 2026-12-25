@@ -11,7 +11,8 @@ NAME = 'kdb'
 ORIG = 'etc/kdb'
 PROG = 'kdb'
 CANDIDATES = {'wega': 'src/common/cmd/kdb'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TIMEOUT = 30
 
 

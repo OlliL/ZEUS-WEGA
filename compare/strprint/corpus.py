@@ -11,7 +11,8 @@ NAME = 'strprint'
 ORIG = 'usr/bin/strprint'
 PROG = 'strprint'
 CANDIDATES = {'wega': 'src/common/cmd/strprint.sh'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 INSTALLED = True
 TIMEOUT = 120
 

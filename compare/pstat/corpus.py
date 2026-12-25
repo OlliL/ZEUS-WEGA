@@ -14,7 +14,8 @@ NAME = 'pstat'
 ORIG = 'bin/pstat'
 PROG = 'pstat'
 CANDIDATES = {'wega': 'src/common/cmd/pstat/pstat'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 TESTS = os.path.join(HERE, 'tests.txt')
 
 

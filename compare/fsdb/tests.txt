@@ -24,7 +24,8 @@ q
 host: python3 $WEGA_HOST/tools/wegafs.py format z.img 100 500000000
 step: fsdb z.img
 stdin: t.in
-expect: output contains 'WEGA T/S assembly'
+expect-wega: output contains 'WEGA T/S assembly'
+expect-zeus: output contains 'ZEUS T/S assembly'
 
 == inode
 # man: N i prints the i-node N (i#, md, ln, uid, gid, sz, the addresses, the times)

@@ -5,12 +5,13 @@
 
 == machine dump default
 # the machine of compare/ps/tests.txt (the same lines; host/tools/mkmachine.py): kernel
-# segment 3 at click 0x200; the proc table of seven slots, six used; the user blocks of 8 KB from click 0x400, each with
+# segment 3 at click 0x200, segment 4 (the proc table of ZEUS) at 0x300; the proc table of seven slots, six used; the user blocks of 8 KB from click 0x400, each with
 # 4 clicks of text, data and stack; init's arguments as the words it left on its stack (a -1 word, then /etc/init), sh
 # and cat with a pointer to them in the last word (where ps -f follows it); the zombie 40; uucico swapped out (its user
 # block in the swap partition, ps -k shows it empty). The same memory is the crash dump core of the case.
 -- case
 machine: segment 3 base=0x200
+machine: segment 4 base=0x300
 machine: set _Nproc 7
 machine: set _Nmount 8
 machine: set _swplo 0x100 4
@@ -86,6 +87,7 @@ expect: output contains '6 processes'
 # src: the proc table behind the limit of kernel segment 3: the read of /dev/kmem fails (ENXIO)
 -- case
 machine: segment 3 base=0x200 limit=0x10
+machine: segment 4 base=0x300 limit=0x10
 step: pstat -p
 expect: exit 0
 expect: output contains '0 processes'
@@ -121,7 +123,8 @@ expect: output contains '3 open files'
 -- case
 step: pstat -t
 step: pstat -t core
-expect: output contains '8 sio lines'
+expect-wega: output contains '8 sio lines'
+expect-zeus: output contains '24 sio lines'
 
 == user
 # src dousr: -u ADDR (clicks, hex: oatoi reads hex digits whatever its name): the user block at ADDR << 8 of /dev/mem:

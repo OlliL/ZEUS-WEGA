@@ -5,6 +5,8 @@
 # killed. The script's own shell has the number 100 (machine: pids). Where an expectation comes from: src = the script of WEGA 3.1
 # (a sh script): the first group of the processes of ps -ef without the header line, init, the ones on the own terminal, the script
 # itself, /etc/rc, ps and sed; the second group: cron, update and dqueuer.
+# ZEUS has a program in its place (src/common/cmd/killall.c, also in WEGA now: differs.wega.json): it kills every entry of the process table from the
+# third on but those of its own process group (expect-zeus).
 
 == init-second
 # src (a quirk, KNOWLEDGE.md): the header of the kill command is made of line 2 of the ps list (2s/.*/kill -9 \\/), but line 2 of the
@@ -23,7 +25,8 @@ machine: proc 150 ppid=1 uid=3 tty=tty4 state=S cmd=-sh
 step: /etc/killall
 host: test -e $Z8K_KILLLOG && echo logged || echo no-log
 expect: exit 0
-expect: output contains 'no-log'
+expect-wega: output contains 'no-log'
+expect-zeus: output contains 'logged'
 
 == first-group
 # src: when line 2 is a process of its own (init later in the list), it becomes the header "kill -9" and the following processes are
@@ -38,7 +41,8 @@ machine: proc 131 ppid=130 uid=3 tty=tty3 state=S cmd=vi
 machine: proc 150 ppid=1 uid=3 tty=tty4 state=S cmd=-sh
 step: /etc/killall
 host: sort -n $Z8K_KILLLOG | tr '\n' ' '
-expect: output contains '20 9 131 9 150 9'
+expect-wega: output contains '20 9 131 9 150 9'
+expect-zeus: output contains '20 9 101 9 131 9 150 9'
 
 == signal
 # src (observed): with an argument (killall 15) nothing is killed when the processes have no command line: the same on both sides (kill -15 itself works)
@@ -49,7 +53,8 @@ machine: proc 20 ppid=1 uid=0 state=S cmd=cron
 machine: proc 131 ppid=130 uid=3 tty=tty3 state=S cmd=vi
 step: /etc/killall 15
 host: test -e $Z8K_KILLLOG && echo logged || echo no-log
-expect: output contains 'no-log'
+expect-wega: output contains 'no-log'
+expect-zeus: output contains 'logged'
 
 == own-terminal
 # src: who am i gives the own terminal (co): its processes are not killed, bob's are; without an entry of the console in utmp the name
@@ -82,7 +87,8 @@ machine: proc 1 ppid=0 uid=0 state=R cmd=INIT
 machine: proc 20 ppid=1 uid=0 state=S cmd=cron
 step: /etc/killall
 host: test -e $Z8K_KILLLOG && echo logged || echo no-log
-expect: exit 1
+expect-wega: exit 1
+expect-zeus: output contains 'exit=126'
 
 == second-group
 # src: the second group is found by fgrep on the names /etc/cron, /etc/update and /etc/dqueuer in the lines of ps -ef (the arguments of
@@ -97,7 +103,8 @@ machine: proc 131 ppid=130 uid=3 tty=tty3 state=S cmd=vi start=599990000 args=vi
 machine: proc 130 ppid=1 uid=3 tty=tty3 state=S cmd=-csh start=599990000 args=-csh
 step: /etc/killall
 host: sort -n $Z8K_KILLLOG | tr '\n' ' '
-expect: output contains '20 9 22 9 25 9'
+expect-wega: output contains '20 9 22 9 25 9'
+expect-zeus: output contains '22 9 25 9 101 9 130 9 131 9'
 
 == second-group-signal
 # src: the signal of the argument is used in the second group too (killall 15)
@@ -107,7 +114,8 @@ machine: proc 20 ppid=1 uid=0 state=S cmd=cron start=599990000 args=/etc/cron
 machine: proc 22 ppid=1 uid=0 state=S cmd=update start=599990000 args=/etc/update
 step: /etc/killall 15
 host: sort -n $Z8K_KILLLOG | tr '\n' ' '
-expect: output contains '20 15 22 15'
+expect-wega: output contains '20 15 22 15'
+expect-zeus: output contains '22 15'
 
 == first-group-args
 # src: with arguments in ps -ef the lines of the script itself (killall), of /etc/rc, of ps and sed are taken out of the first group; the

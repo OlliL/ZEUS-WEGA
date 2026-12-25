@@ -1,0 +1,61 @@
+{
+ "changed-page": {
+  "diff": [
+   "-f 664 33533 1b8b6af4 1 /usr/lib/whatis",
+   "+f 664 36538 2d1b2c98 1 /usr/lib/whatis"
+  ],
+  "why": "the pages of WEGA with the new and changed ones of 3.21 (253)"
+ },
+ "empty-section": {
+  "diff": [
+   "-495",
+   "+539",
+   "-f 664 32890 e390f2dc 1 /usr/lib/whatis",
+   "+f 664 35895 d3efd4e4 1 /usr/lib/whatis"
+  ],
+  "why": "the pages of WEGA with the new and changed ones of 3.21 (253)"
+ },
+ "removed-page": {
+  "diff": [
+   "-504",
+   "+548",
+   "-f 664 33492 376e4537 1 /usr/lib/whatis",
+   "+f 664 36497 09a72b9a 1 /usr/lib/whatis"
+  ],
+  "why": "the pages of WEGA with the new and changed ones of 3.21 (253)"
+ },
+ "section-letter": {
+  "diff": [
+   "-63",
+   "-216",
+   "+68",
+   "+232",
+   "-f 664 33553 4265a236 1 /usr/lib/whatis",
+   "+f 664 36558 12e12cd7 1 /usr/lib/whatis"
+  ],
+  "why": "the pages of WEGA with the new and changed ones of 3.21 (253)"
+ },
+ "temporary-files": {
+  "diff": [
+   "-f 664 33553 4265a236 1 /usr/lib/whatis",
+   "+f 664 36558 12e12cd7 1 /usr/lib/whatis"
+  ],
+  "why": "the pages of WEGA with the new and changed ones of 3.21 (253)"
+ },
+ "user": {
+  "diff": [
+   "-f 644 32923 3a207530 1 /usr/lib/whatis",
+   "+f 644 36375 f9fab1e2 1 /usr/lib/whatis"
+  ],
+  "why": "the pages of WEGA with the new and changed ones of 3.21 (253)"
+ },
+ "whatis": {
+  "diff": [
+   "-505",
+   "+549",
+   "-f 664 33553 4265a236 1 /usr/lib/whatis",
+   "+f 664 36558 12e12cd7 1 /usr/lib/whatis"
+  ],
+  "why": "the pages of WEGA with the new and changed ones of 3.21 (253)"
+ }
+}

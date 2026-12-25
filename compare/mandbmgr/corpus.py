@@ -13,7 +13,7 @@ NAME = 'mandbmgr'
 ORIG = 'etc/man.dbmgr'
 PROG = 'man.dbmgr'
 CANDIDATES = {'wega': 'src/common/cmd/man.dbmgr.sh'}
-SYSTEMS = ('wega',)	# mkmachine.py cannot make the memory of the kernel of ZEUS yet (increment 235)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 INSTALLED = True
 TIMEOUT = 300
@@ -21,7 +21,7 @@ FS = 'python3 $WEGA_HOST/tools/wegafs.py format tmp.img %d 500000000'
 
 
 def prefix(blocks=1200):
-    return ['machine: user 0 0', 'machine: time 600000000', 'machine: device tmp image:tmp.img', 'machine: kernel /wega',
+    return ['machine: user 0 0', 'machine: time 600000000', 'machine: device tmp image:tmp.img', 'machine: kernel default',
             'host: ' + FS % blocks + '; mkdir -p $Z8K_OVERLAY/tmp']
 
 

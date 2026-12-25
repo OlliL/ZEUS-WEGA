@@ -91,6 +91,7 @@ the caller: the modes of the files are not in the keys of the store.
   variant: N=V ...    the case runs once per variant line with that environment (default: once, none)
   system: NAME ...    the systems the case runs on (wega, zeus; default: every system of SYSTEMS in corpus.py); a name
                       that corpus.py does not declare is an error. The system is part of the case and of its key
+  expect-wega: ..., expect-zeus: ...    an expect: that holds on this system only; fixed-wega:, fixed-zeus: too
   expect: exit N | output contains TEXT | output is TEXT (the whole output of the last step, \n a newline) | file PATH contains TEXT (escapes as there) | file PATH same-as in/FILE|PATH | missing PATH
                       checked on the original's run
   fixed: output 'OLD' 'NEW' | file PATH 'OLD' 'NEW' | file PATH zero FROM TO
@@ -169,6 +170,7 @@ RUNROOT = ROOT		# the tree the original and the WEGA programs of the steps run i
 # ({'TZ': 'EST5EDT'}: the times of its cases are those of that zone; None: not set) and env: of a case win. VERSION of corpus.py: the release the program is at ('3.1' until it is worked on, increment 200)
 SYSTEMS = {'wega': (paths.WEGA_ROOT, {'TZ': 'EST5EDT'}), 'zeus': (paths.ZEUS_ROOT, {'TZ': 'PST8PDT'})}
 SYSENV = {}
+SYSNAME = 'wega'		# the system of the run
 # the candidate runs in a complete tree of its system (increment 235: src `make shipinstall`, over the original root for what is not made yet):
 # SHIP_ZEUS, SHIP_WEGA; it lies there under its own name, with the /etc, the tools and the libraries of that tree
 SHIPROOT = {'wega': os.environ.get('SHIP_WEGA'), 'zeus': os.environ.get('SHIP_ZEUS')}
@@ -331,7 +333,7 @@ def wega_signal(h):
 
 def parse_case(text, where):
     """{'env': {..}, 'steps': [{'kind': 'step'|'host', 'argv'|'line', 'stdin', 'env'}], 'variants': [{..}], 'expect': [..]}"""
-    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': [], 'fixed': [], 'system': []}
+    c = {'env': {}, 'steps': [], 'variants': [], 'expect': [], 'machine': [], 'fixed': [], 'system': [], 'expect_on': {}}
     for n, line in enumerate(text.split('\n'), 1):
         line = line.rstrip()
         if not line.strip() or line.lstrip().startswith('#'):
@@ -401,14 +403,17 @@ def parse_case(text, where):
             if not ws or bad:
                 raise CaseError('%s:%d: system: wega | zeus (%s)' % (where, n, v))
             c['system'] += ws
-        elif k == 'expect':
+        elif k in ('expect', 'expect-wega', 'expect-zeus'):	# expect-SYSTEM: holds on that system only
             c['expect'].append(shlex.split(v))
-        elif k == 'fixed':
+            if k != 'expect':
+                c['expect_on'][len(c['expect']) - 1] = k[7:]
+        elif k in ('fixed', 'fixed-wega', 'fixed-zeus'):
             ws = shlex.split(v)
             if not (ws[:1] == ['output'] and len(ws) == 3 or ws[:1] == ['file'] and len(ws) == 4 and ws[2] != 'zero' or
                     ws[:1] == ['file'] and len(ws) == 5 and ws[2] == 'zero' and ws[3].isdigit() and ws[4].isdigit()):
                 raise CaseError("%s:%d: fixed: output 'OLD' 'NEW' | file PATH 'OLD' 'NEW' | file PATH zero FROM TO" % (where, n))
-            c['fixed'].append(ws)
+            if k in ('fixed', 'fixed-' + SYSNAME):
+                c['fixed'].append(ws)
         elif k == 'machine':
             ws = shlex.split(v)
             err = machine_check(ws)
@@ -1398,7 +1403,9 @@ def check_expect(case, res, rd):
         bad.append('writes into the tree not declared (ROOT_WRITES of corpus.py, or a file the case puts there): %s'
                    % ' '.join(res['undeclared']))
     last = [s for s in res['steps'] if s.startswith('step ')]
-    for e in case['expect']:
+    for i, e in enumerate(case['expect']):
+        if case['expect_on'].get(i, SYSNAME) != SYSNAME:
+            continue
         if e[0] == 'exit':
             if not last or not last[-1].split('\n', 1)[0].endswith('exit=%s' % e[1]):
                 bad.append('exit %s' % e[1])
@@ -1786,7 +1793,7 @@ class Gen:
         return Generated(self.cfg, name or self.name(src), src, sources, prep, text, prep_files)
 
 
-HOST_TOOLS = ('dcpimg.py', 'udosfs.py', 'wegafs.py', 'mkmachine.py', 'kernel_layout.json', 'sout.py')	# what the host: lines of the cases run (WEGA_HOST/tools)
+HOST_TOOLS = ('dcpimg.py', 'udosfs.py', 'wegafs.py', 'mkmachine.py', 'kernel_layout.json', 'kernel_layout.zeus.json', 'sout.py')	# what the host: lines of the cases run (WEGA_HOST/tools)
 
 
 @functools.lru_cache(maxsize=None)
@@ -1896,7 +1903,7 @@ def main():
             print('%s: %s (%s) not built' % (cfg.NAME, path, c))
             return 1
         cands[c] = path
-    global RUNROOT, SYSENV, CANDROOT
+    global RUNROOT, SYSENV, CANDROOT, SYSNAME
     if only is None and not show:	# a run of its own for every system of the corpus
         return max(subprocess.call([sys.executable, os.path.abspath(__file__), '-s', x] + sys.argv[1:]) for x in systems(cfg))
     system = only or systems(cfg)[0]
@@ -1909,6 +1916,7 @@ def main():
     else:
         cfg.CANDPATH = cfg.ORIG
     RUNROOT, SYSENV = SYSTEMS[system]
+    SYSNAME = system
     CANDROOT = SHIPROOT[system]
     if 'wega' in cands:
         path = os.path.join(CANDROOT or '', cfg.CANDPATH)

@@ -100,7 +100,28 @@ timer.c is W: the clock module of the P8000 (`gettime`), it belongs to WEGA's `d
 - The size: WEGA's kernel must keep its place (segment 0 text, the data below `u`); to be measured in step 2.
 - What WEGA's drivers have to follow: `d_read` and `d_write` get the minor number; `struct vd_size`.
 
-Open questions for the owner: (1) block 0 or `md_sizes` for WEGA; (2) a parity error in user mode: kill the process (WEGA) or panic (ZEUS); (3) NOFILE 40 for WEGA too; (4) the text of the start messages: ZEUS's with WEGA's list, or as in 3.1.
+**Block 0** (looked up 2026-12-25 in the firmware sources of the repositories P8000 and S8000). It cannot be taken over as it is:
+
+- P8000: MON16 3.1 (`p.boot.s`, DSK_BOOT) reads block 0 of drive 0, 512 bytes, to %8000 and jumps there: block 0 is the program `boot0.md`. Ours (`pb.image`) has 464 bytes, 48 are free;
+  the layout of ZEUS (`struct b0_info`) needs 290 (34 and 16 entries of 16 bytes). Block 1 is the super block of the first file system (/usr, offset 0).
+- S8000: the monitor (1.2 and 2.2, `p.disk.s`) looks up the file `boot` in the first file system itself (inode, directory, blocks) and does not use block 0; so ZEUS has it free for the layout.
+- The WDC keeps the parameters of the drive and the table of bad tracks in the sector 0/0/1, outside the numbered blocks (block 0 is cylinder 1): not concerned.
+- So WEGA keeps `md_sizes` in the kernel, written by its sysgen; `b0rd` and what main.c does with the boot device are ZEUS's only.
+
+**The parity error** is one of the main memory: the memory board gives a nonmaskable interrupt when a word is read with a wrong parity; it has nothing to do with the disk. Its handler is in trap.c
+because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It is hardware: each system keeps what it does (the P8000 kills the process with SIGBUS, and clears the error by a bit of the SCR).
+
+**The start messages** differ in:
+
+| ZEUS 3.21 | WEGA |
+|---|---|
+| `fpp = ` always; `hpcpu = `, `cache = ` with an HPCPU | - |
+| `type of memory = ecc` or `parity` | - |
+| `default boot device = smd`, `md` or `zd` | - |
+| - | five lines: offset and size of `/usr`, swap, `/`, `/tmp`, `/z` |
+| `System:%s` without a space behind the colon, also Node, Release, Version | with a space |
+
+Decided (owner 2026-12-25): NOFILE is 40 for WEGA too.
 
 ## Log
 

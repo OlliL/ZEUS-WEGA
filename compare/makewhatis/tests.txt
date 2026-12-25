@@ -10,11 +10,15 @@
 step: /etc/makewhatis
 host: cd $Z8K_OVERLAY; grep "^cat \|^dc \|^dump " usr/lib/whatis; sort -c usr/lib/whatis && echo sorted; grep -c . usr/lib/whatis; ls -l usr/lib/whatis | cut -c1-10
 expect: exit 0
-expect: output contains 'cat (1)                 - Verketten und Ausgeben von Dateien'
-expect: output contains 'dc (1)                  - Tischrechner'
-expect: output contains 'dump (M)                - inkrementaler Dateisystemabzug'
+expect-wega: output contains 'cat (1)                 - Verketten und Ausgeben von Dateien'
+expect-zeus: output contains 'cat (1)                 - '
+expect-wega: output contains 'dc (1)                  - Tischrechner'
+expect-zeus: output contains 'dc (1)                  - '
+expect-wega: output contains 'dump (M)                - inkrementaler Dateisystemabzug'
+expect-zeus: output contains 'dump (M)                - '
 expect: output contains 'sorted'
-expect: output contains '505'
+expect-wega: output contains '505'
+expect-zeus: output contains '573'
 expect: output contains '-rw-rw-r--'
 
 == changed-page
@@ -31,7 +35,8 @@ expect: output contains 'cat (1)                 - a changed text'
 host: cd $Z8K_OVERLAY/usr/man/man1; rm cat.1; : > .wh.cat.1
 step: /etc/makewhatis
 host: grep -c "^cat " $Z8K_OVERLAY/usr/lib/whatis; grep -c . $Z8K_OVERLAY/usr/lib/whatis
-expect: output contains '504'
+expect-wega: output contains '504'
+expect-zeus: output contains '572'
 
 == section-letter
 # src: the section of a page (the number or M) is in the parentheses; a page of the section M gets (M)
@@ -55,7 +60,8 @@ host: cd $Z8K_OVERLAY/usr/man/man7; for f in *; do rm $f; : > .wh.$f; done
 step: /etc/makewhatis
 host: grep -c . $Z8K_OVERLAY/usr/lib/whatis
 expect: exit 0
-expect: output contains '495'
+expect-wega: output contains '495'
+expect-zeus: output contains '563'
 
 == user
 # src: /etc/makewhatis has the mode 700: a user cannot run it

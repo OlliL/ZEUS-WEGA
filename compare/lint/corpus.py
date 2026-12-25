@@ -11,7 +11,8 @@ NAME = 'lint'
 ORIG = 'usr/bin/lint'
 PROG = 'lint'
 CANDIDATES = {'wega': 'src/common/cmd/lint.sh'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
+VERSION = '3.21'
 INSTALLED = True
 TIMEOUT = 120
 

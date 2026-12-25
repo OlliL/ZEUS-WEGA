@@ -2,6 +2,8 @@
 # A case makes its zobj file with the original tools (plzsys and plzcg for PLZ/SYS, as -z for PLZ/ASM) and runs
 # uimage on it; the a.out it writes is compared with the other files of the case directory.
 
+# plzsys and plzcg are only in WEGA: their cases run there alone (system: wega).
+
 == sys-frame1
 # the test module frame1 of host/recon/plzcat.d (PLZ/SYS), -v
 -- m.p
@@ -27,6 +29,7 @@ GLOBAL
   END f
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
@@ -77,6 +80,7 @@ GLOBAL
   END pb
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
@@ -145,6 +149,7 @@ GLOBAL
   END cv
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
@@ -198,6 +203,7 @@ GLOBAL
   END f
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
@@ -254,6 +260,7 @@ GLOBAL
   END s
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
@@ -293,6 +300,7 @@ GLOBAL
   END d
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
@@ -332,6 +340,7 @@ GLOBAL
   END d
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys m.p
 step: /usr/bin/plzcg m.z
 step: uimage t.out
@@ -362,6 +371,7 @@ GLOBAL
   END f
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys -t u8000s m.p
 step: /usr/bin/plzcg -s m.z
 step: uimage -v t.out
@@ -402,6 +412,7 @@ GLOBAL
   END d
 END m
 -- case
+system: wega
 step: /usr/bin/plzsys -t u8000s m.p
 step: /usr/bin/plzcg m.z
 step: uimage -v t.out
