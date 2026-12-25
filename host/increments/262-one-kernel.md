@@ -58,7 +58,7 @@ Read with `diff -bB`, the head comments left out. The kernel of WEGA is ZEUS of 
 
 | File | What ZEUS changed |
 |---|---|
-| slp.c, sys1.c | the scheduler: a run queue per process group (`run_q`, `<sys/sched.h>`, `p_rqh`, `p_rlink`), its share of the CPU in `rq_cpu`; `sched` swaps out what frees the largest block. sys1.c also: segment number of a text above 0x3f gives ETSN2BIG, the bss of a segmented program rounded, the floating point registers of a new program are 0 (WEGA: a NaN), `u_trace` cleared at the exit |
+| slp.c, sys1.c | the scheduler: a run queue per process group (`run_q`, `<sys/sched.h>`, `p_rqh`, `p_rlink`), its share of the CPU in `rq_cpu`; `sched` swaps out what frees the largest block. sys1.c also: segment number of a text above 0x3f gives ETSN2BIG, the bss of a segmented program rounded, the floating point registers of a new program are 0 (WEGA: 1.0), `u_trace` cleared at the exit |
 | rdwri.c | the same function, the FIFO taken out of the loop of the files; the read and write of a character device get `minor(dev)`, not `dev`: WEGA's drivers must be read for it (step 3) |
 | debug.c | new command `p` (port: read and write an I/O address); otherwise details |
 
