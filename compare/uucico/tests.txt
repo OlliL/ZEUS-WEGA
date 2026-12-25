@@ -1795,6 +1795,7 @@ expect: output contains 'XUUCP DENIED'
 
 == turn
 # the called one has work too: the roles change, in both directions
+# (the work of the caller is denied: after a file received VMIN stays 64 and the short packets are waited for, issue #747)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
@@ -2076,17 +2077,8 @@ S /usr/spool/uucp/uucppublic/f1 /usr/spool/uucp/uucppublic/ro/f hans -m D.0 666
 S /usr/spool/uucp/uucppublic/none /usr/spool/uucp/uucppublic/t2 hans -m D.0 666
 S /etc/passwd /usr/spool/uucp/uucppublic/t3 hans -m D.0 666
 S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans -m D.0 666
--- L/usr/spool/uucp/C.WEGAB0002
-R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/r1 hans -m
-R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/ hans -
-R /usr/spool/uucp/uucppublic/glong /usr/spool/uucp/uucppublic/new/dir/r2 hans -dm
-R /usr/spool/uucp/uucppublic/g1 /usr/spool/uucp/uucppublic/no/dir/r3 hans -m
-R /etc/x /usr/spool/uucp/uucppublic/r4 hans -m
-R /usr/spool/uucp/uucppublic/gnone /usr/spool/uucp/uucppublic/r5 hans -m
-R /usr/spool/uucp/uucppublic/g1 /etc/r6 hans -m
-R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -
 -- two/root/usr/spool/uucp/C.otherA0001
-R /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/y hans -
+S /usr/spool/uucp/uucppublic/x /etc/y hans - D.0 666
 -- case
 machine: line tty2 peer
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
@@ -2591,7 +2583,7 @@ host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,dire
 host: rm -f peer.log
 
 == called-callback
-# USERFILE: the user is called back: RCB, a C. file, uucico is started (twice; the log is locked, so that each has a file of its own, which has the number of its process: not compared)
+# USERFILE: the system is called back (the name behind the comma: 3.21 looks for that of the system, not of the user): RCB, a C. file, uucico is started (twice; the log is locked, so that each has a file of its own, which has the number of its process: not compared)
 -- L/etc/passwd
 root::0:0::/:/bin/sh
 uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
@@ -2605,7 +2597,7 @@ expect CB
 -- L/usr/spool/uucp/LCK.LOG
 x
 -- L/usr/lib/uucp/USERFILE
-root, c /usr
+,other c /usr
 , /
 -- L/usr/lib/uucp/L.sys
 other Never ACU 300 1 x x
@@ -3633,3 +3625,130 @@ host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do 
 step: /usr/lib/uucp/uucico -r1 -sother
 step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
 host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-codes
+# exphone: the letters in front of the number are looked up in L-dialcodes
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect <
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 fern4711 login: uucp
+-- L/usr/lib/uucp/L-dialcodes
+nah 0-
+fern 0=30-
+-- case
+machine: line tty2 none modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== dial-codes-unknown
+# exphone: letters L-dialcodes does not have fall away
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect <
+-- peer
+wait 1
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 weit4711 login: uucp
+-- L/usr/lib/uucp/L-dialcodes
+nah 0-
+leer
+-- case
+machine: line tty2 none modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; rm -rf two
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+
+== receive-directory
+# cntrl, xmv: a directory stands where the file should go: the file lands in it under the name of the working file, the directory gets the mode 666 (issue #403)
+-- L/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- L/usr/spool/uucp/uucppublic/x
+x
+-- two/machine
+user 0 0
+time 600000000
+-- two/root/etc/passwd
+root::0:0::/:/bin/sh
+uucp::2:0::/usr/spool/uucp/uucppublic:/bin/sh
+hans::50:7::/usr/hans:/bin/sh
+-- two/root/usr/spool/uucp/uucppublic/x
+x
+-- acu
+expect -<
+-- peer
+send login:\s
+expect uucp\n
+system two /usr/lib/uucp/uucico
+-- L/usr/lib/uucp/L-devices
+ACU tty2 tty3 300
+-- L/usr/lib/uucp/L.sys
+other Any ACU 300 4711 login: uucp
+-- L/usr/work/ziel/g1/x
+im Weg
+-- L/usr/spool/uucp/C.otherA0001
+R /usr/spool/uucp/uucppublic/g1 /usr/work/ziel hans -m
+S /usr/spool/uucp/uucppublic/f1 /usr/hans/ziel hans -m D.0 666
+-- L/usr/spool/uucp/uucppublic/f1
+file one
+-- L/usr/spool/uucp/uucppublic/empty
+
+-- L/usr/spool/uucp/uucppublic/long
+line 0108 of a longer file
+-- L/usr/spool/uucp/D.otherA0009
+the copy in the spool
+-- L/usr/work/d
+the file itself
+-- L/usr/spool/uucp/uucppublic/secret
+secret
+-- L/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/lib/uucp/USERFILE
+uucp, /usr
+hans, /usr
+,other /usr
+,WEGA /usr
+root, /usr /etc
+-- two/root/usr/spool/uucp/uucppublic/g1
+from the other
+-- two/root/usr/spool/uucp/uucppublic/glong
+line 0108 of a longer file
+-- two/root/usr/spool/uucp/uucppublic/ro/x
+x
+-- two/root/usr/hans/ziel/f1/x
+x
+-- case
+machine: line tty2 peer modem
+machine: line tty3 acu
+host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
+step: /usr/lib/uucp/uucico -r1 -sother
+step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*; ls -R /usr/spool/uucppublic'
+host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
+host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*; LC_ALL=C ls -R ../uucppublic
