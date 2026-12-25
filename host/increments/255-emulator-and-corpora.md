@@ -45,7 +45,7 @@ Phase A, all in one go, before the next checkall:
 - [x] A6 cases that depend on the load (owner 2026-12-25): the log of the line model (`models/line.py`: cu, uucico); the time limit counts for a step that gets the processor; an original that ends by its limit is no result.
 - [x] A5 the coverage of a process ended by SIGKILL (`cover.c`: the map lies in a file); the floating point registers of a new program: 0 on ZEUS, 1.0 on WEGA.
 - [x] A1 the tape of ZEUS (item 2): for ZEUS what the floppies are for WEGA: `drv_tape.c`, `devtab.zeus`, `machine: tape`, `operator: insert ct0`; cases of volcopy (streaming, reels, buffered), frec, dump, restor, tar, cpio, find. The lowest bit of a word address is dropped, as the CPU does (volcopy, issue #662).
-- [ ] A4 the marks of WEGA proved by the original of ZEUS in the environment of WEGA. Open: uucico (its marks run anew), then `import.py` for uux; whole runs of both on ZEUS, then WEGA.
+- [x] A4 the marks of WEGA proved by the original of ZEUS in the environment of WEGA. Of 1339 marks 860 are the result of the original of ZEUS, 426 that of the same program in the tree of WEGA, 53 are judged (names, addresses of the kernel, programs only WEGA has).
 
 Phase B (begun 2026-12-25; cases only):
 
