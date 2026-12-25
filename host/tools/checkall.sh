@@ -242,7 +242,8 @@ fi
 (cd $I && dirmodes -mindepth 1 -type d | sort -k2) > $T/dirs.install
 # a directory WEGA does not have must be one of ZEUS 3.21, with its mode (usr/acu, increment 210)
 ZR=`sh $HERE/wegaroot.sh zeus` || ZR=
-{ cat $T/dirs.wega; [ -n "$ZR" ] && (cd $ZR && dirmodes -mindepth 1 -type d ! -path './tmp/*'); } > $T/dirs.known
+{ cat $T/dirs.wega; [ -n "$ZR" ] && (cd $ZR && dirmodes -mindepth 1 -type d ! -path './tmp/*' && dirmodes -mindepth 2 -type d \( -path './usr/games*' -o -path './usr/lib/learn*' \) | sed -e 's# usr/lib/learn# z/learn#' -e 's# usr/games# z/games#')
+	echo '775 z/bin'; } > $T/dirs.known	# the packages of WEGA for /z (src/wega/pkg): the directories of ZEUS's learn and games
 # the public directory of uucp has the name ZEUS's programs use, neither root has it (owner 2026-12-23)
 { grep -vxF -f $T/dirs.install $T/dirs.wega | sed 's/^/missing: /'; grep -vxF -f $T/dirs.known $T/dirs.install | sed 's/^/not in WEGA or ZEUS: /'; } |
 	grep -vE '^missing: 777 [./]*usr/spool/uucp/uucppublic$|^not in WEGA or ZEUS: 777 [./]*usr/spool/uucppublic$' > $T/dirs.diff
