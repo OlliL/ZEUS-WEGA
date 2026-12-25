@@ -130,6 +130,9 @@ carries its revision string (e.g. `_breakwstr`).
 
 The kernel assembler sources (mch.s, event.s, fpe.s, ...) are PLZ/ASM
 (`as`), not cas syntax. They are still a ground truth for encodings.
+Those of ZEUS are cas, but for fpe.o. `as` writes the symbols in the order of its hash table (`src/common/cmd/plz/asm/symtab.p`: 2039
+places, the next one 47 further; the permanent names first, then every name in the order it is first met, labels and constants too): the
+order of an original tells which name came before which, and how many names are missing (`src/zeus/uts/fpe/zall.s`).
 
 ## Compiler pipeline (cc(1), scc(1))
 

@@ -733,7 +733,6 @@ usr/sys/.contents
 usr/sys/conf/.contents
 usr/sys/dev/.contents
 usr/sys/fpe/.contents
-usr/sys/fpe/fpe.o
 usr/sys/h/.contents
 usr/sys/icp/.contents
 usr/sys/icp/zpd/.contents

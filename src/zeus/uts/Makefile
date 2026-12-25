@@ -1,4 +1,4 @@
-# uts: the kernel of ZEUS 3.21 (increment 250, in work): sys (LIB1), dev (drivers, LIB2), icp, conf.
+# uts: the kernel of ZEUS 3.21 (increment 250, in work): sys (LIB1), dev (drivers, LIB2), icp, conf, fpe.
 #
 #   make                       build the libraries
 #   make install PREFIX=dir    install below dir (default /)
@@ -7,7 +7,7 @@
 SHELL = /bin/sh
 
 PREFIX = /
-SUBDIRS = sys dev icp conf
+SUBDIRS = sys dev icp conf fpe
 
 all:
 	for d in $(SUBDIRS); do cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) all || exit 1 ; cd .. ; done

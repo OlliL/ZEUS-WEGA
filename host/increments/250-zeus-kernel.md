@@ -117,5 +117,6 @@ Only the headers are common (`src/common/head/sys`).
   tables of the write registers are ten arrays of their own, not one table, and their value is or-ed with 0 where it is an index (`tab[wr1[sccflg] | 0]`; what stood there is not known), which
   makes the index register free again.
 - 2026-12-25: `checkall -b` over dev, icp, LIB2 and the change of fse: ALL OK. `src/zeus/uts/conf`: conf1.o, conf2.icp.o, conf2.nicp.o (sccvl; -DICP: 16 SIO channels, else 24), event.icp.o, event.nicp.o
-  (cas, one source; with an ICP the vectors A0 to DF are its interrupts), z.c, ver.c+ and h/sysparm.h identical; issue #718. mch.o too (cas, from the listing). Open: fpe.o (two modules of `as`, zsysdep and zall, linked with -r).
+  (cas, one source; with an ICP the vectors A0 to DF are its interrupts), z.c, ver.c+ and h/sysparm.h identical; issue #718. mch.o too (cas, from the listing). `src/zeus/uts/fpe`: fpe.o too (two modules of `as`, linked with sld -r).
+  With that every object the sysgen of ZEUS links is there. Next: link /zeus.
 - 2026-12-24: md written, byte-identical (sccvl). In mdstrategy `bp->b_flags != B_ERROR;` (|= is meant): issue #714. mt (Rev 4.10) written, byte-identical; its two slips: issue #715.
