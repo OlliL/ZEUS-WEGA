@@ -19,6 +19,7 @@
 #   SYS3SRC, SYS3LIBC   usr/src/cmd and usr/src/lib/libc of the System III tree
 #   UNIX_ARCHIVE the unix-history-archive (all UNIX releases; sources System III and Plexus do not have)
 #   MAME_ROMS8   the ROMs of the P8000 for MAME
+#   MAME_S8000   the S8000 for MAME: roms/, s8000.cfg (the jumper for segmented programs), build/*.chd (disks with ZEUS 3.21); github.com/tpaxia/Zilog_S8000
 #   MAME_BIN     the MAME with the P8000 machines; CHDMAN its chdman (default: the one beside MAME_BIN, else the PATH's)
 #   DSKCONV      dskconv of libdsk >= 1.5.22 (.cqm, .td0)
 if [ -z "$REPO" ]; then
@@ -50,17 +51,18 @@ fi
 [ -n "$SYS3LIBC" ] || SYS3LIBC=$REPO/tmp/sys3/usr/src/lib/libc
 [ -n "$UNIX_ARCHIVE" ] || UNIX_ARCHIVE=$HOME/git/unix-history-archive
 [ -n "$MAME_ROMS8" ] || MAME_ROMS8=$HOME/Downloads/P8000/mame/roms
+[ -n "$MAME_S8000" ] || MAME_S8000=/mnt/share/git/Zilog_S8000
 [ -n "$MAME_BIN" ] || MAME_BIN=/mnt/share/git/mame/mame
 if [ -z "$CHDMAN" ]; then
 	CHDMAN=`dirname "$MAME_BIN"`/chdman
 	[ -x "$CHDMAN" ] || CHDMAN=chdman
 fi
 [ -n "$DSKCONV" ] || DSKCONV=dskconv
-export REPO WEGA_ROOT ZEUS_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV
+export REPO WEGA_ROOT ZEUS_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN CHDMAN DSKCONV
 unset _pu _pm
 case "${PATHS_MODE-}" in
 print)
-	for _n in REPO WEGA_ROOT ZEUS_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_BIN CHDMAN DSKCONV; do
+	for _n in REPO WEGA_ROOT ZEUS_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN CHDMAN DSKCONV; do
 		eval "echo $_n=\$$_n"
 	done ;;
 esac

@@ -62,7 +62,7 @@ SOURCE = {'bin/cc': 'cmd/cc', 'bin/scc': 'cmd/cc', 'bin/cas': 'cmd/cas', 'bin/ld
           'etc/makelost+found': 'cmd/mlf.sh',
           'usr/lib/spell': 'cmd/spell'}
 # links made by an install rule (ln): the file whose rule gives compiler and libc
-LINKOF = {'usr/lib/learn/tee': 'learntee', 'lib/ex2.13strings': 'ex$(VERSION)strings', 'usr/lib/ex2.13preserve': 'ex$(VERSION)preserve',
+LINKOF = {'zeus2_3.21': 'zeus', 'usr/lib/learn/tee': 'learntee', 'lib/ex2.13strings': 'ex$(VERSION)strings', 'usr/lib/ex2.13preserve': 'ex$(VERSION)preserve',
           'usr/lib/ex2.13recover': 'ex$(VERSION)recover', 'usr/lib/spell': 'spellprog', 'bin/edit': 'ex', 'bin/vi': 'ex', 'bin/view': 'ex', 'etc/chog': 'chmog'}
 
 # Makefile variable -> name of the compiler
@@ -443,6 +443,12 @@ def complete(rel, k, src, cc, lib):
                         deps.append(x)
             if deps:
                 cc = join([obj_tools(o) for o in deps])
+            else:	# objects of other directories (the kernel of ZEUS): the rules there
+                sub = [x for w in words for x in v.get(w[2:-1], '').split() if w.startswith('$(') and re.match(r'^\w+/[\w.]+\.o$', x)]
+                if sub:
+                    ts = [complete(x, 'object', src + '/' + os.path.dirname(x), '-', '-')[0] for x in sub]
+                    ts = [re.findall(r'\w+', t) for t in ts if t and t != '-']
+                    cc = join(ts) if ts else cc
         if lib == '-':
             libs = []
             for w in words:

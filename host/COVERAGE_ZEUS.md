@@ -14,17 +14,17 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 
 | Directory | files | exact | partial | source | sys3 | todo |
 |---|---|---|---|---|---|---|
-| [root](#root) | 8 | 0 | 0 | 0 | 1 | 7 |
+| [root](#root) | 8 | 2 | 0 | 0 | 1 | 5 |
 | [bin](#bin) | 103 | 102 | 0 | 0 | 0 | 1 |
-| [etc](#etc) | 78 | 69 | 0 | 5 | 0 | 4 |
+| [etc](#etc) | 78 | 72 | 0 | 4 | 0 | 2 |
 | [lib](#lib) | 31 | 30 | 0 | 0 | 0 | 1 |
 | [usr/bin](#usr-bin) | 145 | 144 | 0 | 0 | 0 | 1 |
 | [usr/lib](#usr-lib) | 758 | 731 | 0 | 3 | 1 | 23 |
-| [usr/sys](#usr-sys) | 59 | 25 | 0 | 0 | 1 | 33 |
-| [usr/other](#usr-other) | 90 | 64 | 0 | 0 | 3 | 23 |
+| [usr/sys](#usr-sys) | 59 | 42 | 0 | 0 | 0 | 17 |
+| [usr/other](#usr-other) | 90 | 66 | 0 | 0 | 3 | 21 |
 | [usr/include](#usr-include) | 96 | 92 | 0 | 0 | 0 | 4 |
 | [usr/man](#usr-man) | 557 | 0 | 0 | 476 | 16 | 65 |
-| **all** | 1925 | 1257 | 0 | 484 | 22 | 162 |
+| **all** | 1925 | 1281 | 0 | 483 | 21 | 140 |
 
 <a id="root"></a>
 ## root
@@ -37,8 +37,8 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `.logout` | data | - | todo | - | - |
 | `.profile` | data | `tmp/sys3/usr/games/.profile` | sys3 | - | - |
 | `fpp.u.code` | data | - | todo | - | - |
-| `zeus` | binary E611 | - | todo | - | - |
-| `zeus2_3.21` | binary E611 | - | todo | - | - |
+| `zeus` | binary E611 | `src/zeus/uts` | exact | cas, sccvl | LIB1, LIB2 |
+| `zeus2_3.21` | binary E611 | `src/zeus/uts` | exact | cas, sccvl | LIB1, LIB2 |
 
 <a id="bin"></a>
 ## bin
@@ -182,8 +182,8 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/group` | text | `src/common/etc/group` | exact | - | - |
 | `etc/halt` | text | `src/common/cmd/halt.sh` | exact | - | - |
 | `etc/icheck` | binary E707 | `src/common/cmd/icheck.c` | exact | ccv1 | libc-v6.a |
-| `etc/icpcntrl` | binary E707 | - | todo | - | - |
-| `etc/icpload` | binary E707 | - | todo | - | - |
+| `etc/icpcntrl` | binary E707 | `src/zeus/cmd/icp` | exact | ccv1 | libc-v9.a |
+| `etc/icpload` | binary E707 | `src/zeus/cmd/icp` | exact | ccvq | libc.a |
 | `etc/init` | binary E707 | `src/common/cmd/init.c` | exact | ccvm | libc.a |
 | `etc/inittab` | text | `src/common/etc/inittab` | exact | - | - |
 | `etc/install` | text | `src/common/cmd/install.sh` | exact | - | - |
@@ -217,7 +217,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `etc/setlp` | binary E707 | `src/common/cmd/setlp.c` | exact | cc | libc-v12.a |
 | `etc/setmnt` | binary E707 | `src/common/cmd/setmnt.c` | exact | ccvm | libc.a |
 | `etc/shut` | binary E707 | `src/common/cmd/shut.c` | exact | ccv1 | libc-v13.a |
-| `etc/sysgen` | binary E707 | `src/wega/cmd/sysgen.sh` | source | - | - |
+| `etc/sysgen` | binary E707 | `src/zeus/cmd/sysgen.c` | exact | ccvq | libc.a |
 | `etc/taperrc` | text | `src/zeus/cmd` | exact | ccvw | libc-v21.a |
 | `etc/termcap` | text | `src/wega/etc/termcap` | source | - | - |
 | `etc/termcap.others` | text | `src/common/etc/termcap.others` | exact | - | - |
@@ -1192,27 +1192,27 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 |---|---|---|---|---|---|
 | `usr/sys/.contents` | data | - | todo | - | - |
 | `usr/sys/conf/.contents` | data | - | todo | - | - |
-| `usr/sys/conf/conf1.o` | binary E607 | - | todo | - | - |
-| `usr/sys/conf/conf2.icp.o` | binary E607 | - | todo | - | - |
-| `usr/sys/conf/conf2.nicp.o` | binary E607 | - | todo | - | - |
-| `usr/sys/conf/event.icp.o` | binary E607 | - | todo | - | - |
-| `usr/sys/conf/event.nicp.o` | binary E607 | - | todo | - | - |
-| `usr/sys/conf/mch.o` | binary E607 | - | todo | - | - |
-| `usr/sys/conf/ver.c+` | text | - | todo | - | - |
-| `usr/sys/conf/z.c` | text | `tmp/sys3/usr/src/cmd/sdb/z.c` | sys3 | - | - |
+| `usr/sys/conf/conf1.o` | binary E607 | `src/zeus/uts/conf` | exact | sccvl | n/a (object) |
+| `usr/sys/conf/conf2.icp.o` | binary E607 | `src/zeus/uts/conf` | exact | sccvl | n/a (object) |
+| `usr/sys/conf/conf2.nicp.o` | binary E607 | `src/zeus/uts/conf` | exact | sccvl | n/a (object) |
+| `usr/sys/conf/event.icp.o` | binary E607 | `src/zeus/uts/conf` | exact | cas | n/a (object) |
+| `usr/sys/conf/event.nicp.o` | binary E607 | `src/zeus/uts/conf` | exact | cas | n/a (object) |
+| `usr/sys/conf/mch.o` | binary E607 | `src/zeus/uts/conf` | exact | cas | n/a (object) |
+| `usr/sys/conf/ver.c+` | text | `src/?` | exact | - | - |
+| `usr/sys/conf/z.c` | text | `src/?` | exact | - | - |
 | `usr/sys/dev/.contents` | data | - | todo | - | - |
-| `usr/sys/dev/LIB2` | archive | - | todo | - | - |
+| `usr/sys/dev/LIB2` | archive | `src/zeus/uts/dev` | exact | sccvl, sccvk, cas | n/a (archive) |
 | `usr/sys/dev/ct.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
-| `usr/sys/dev/ct.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/ct.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/lpr.c` | text | `src/?` | exact | - | - |
 | `usr/sys/dev/lpr.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/lpr.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/md.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
-| `usr/sys/dev/md.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/md.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/mt.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
-| `usr/sys/dev/mt.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/mt.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/smd.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
-| `usr/sys/dev/smd.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/smd.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/dev/udev1.c` | text | `src/?` | exact | - | - |
 | `usr/sys/dev/udev2.c` | text | `src/?` | exact | - | - |
 | `usr/sys/dev/udev3.c` | text | `src/?` | exact | - | - |
@@ -1220,11 +1220,11 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/sys/dev/udev5.c` | text | `src/?` | exact | - | - |
 | `usr/sys/dev/udev6.c` | text | `src/?` | exact | - | - |
 | `usr/sys/dev/zd.d.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
-| `usr/sys/dev/zd.o` | binary E607 | - | todo | - | - |
+| `usr/sys/dev/zd.o` | binary E607 | `src/zeus/uts/dev` | exact | sccvl | n/a (object) |
 | `usr/sys/fpe/.contents` | data | - | todo | - | - |
-| `usr/sys/fpe/fpe.o` | binary E607 | - | todo | - | - |
+| `usr/sys/fpe/fpe.o` | binary E607 | `src/zeus/uts/fpe` | exact | - | n/a (object) |
 | `usr/sys/h/.contents` | data | - | todo | - | - |
-| `usr/sys/h/sysparm.h` | text | - | todo | - | - |
+| `usr/sys/h/sysparm.h` | text | `src/zeus/uts/conf` | exact | - | - |
 | `usr/sys/icp/.contents` | data | - | todo | - | - |
 | `usr/sys/icp/zpd/.contents` | data | - | todo | - | - |
 | `usr/sys/icp/zpd/acu/.contents` | data | - | todo | - | - |
@@ -1236,7 +1236,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/sys/icp/zpd/bsc/.contents` | data | - | todo | - | - |
 | `usr/sys/icp/zpd/bsc/bsc.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/icp.d.o` | binary E607 | `src/zeus/uts/icp` | exact | sccvl | n/a (object) |
-| `usr/sys/icp/zpd/icp.o` | binary E607 | - | todo | - | - |
+| `usr/sys/icp/zpd/icp.o` | binary E607 | `src/zeus/uts/icp` | exact | sccvl | n/a (object) |
 | `usr/sys/icp/zpd/ilp/.contents` | data | - | todo | - | - |
 | `usr/sys/icp/zpd/ilp/ilp.d.o` | binary E607 | `src/?` | exact | - | - |
 | `usr/sys/icp/zpd/itty/.contents` | data | - | todo | - | - |
@@ -1261,7 +1261,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/acu/acutype` | text | `src/common/lib/libacu` | exact | ccvl | - |
 | `usr/adm/.contents` | data | - | todo | - | - |
 | `usr/adm/wtmp` | data | - | todo | - | - |
-| `usr/boot` | binary E707 | - | todo | - | - |
+| `usr/boot` | binary E707 | `src/zeus/uts/boot` | exact | cas, ccvq | none |
 | `usr/dict/.contents` | data | - | todo | - | - |
 | `usr/dict/hlista` | data | `src/common/cmd/spell` | exact | ccvw | libc-v1.a |
 | `usr/dict/hlistb` | data | `src/common/cmd/spell` | exact | ccvw | libc-v1.a |
@@ -1343,7 +1343,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/src/putfile.c` | text | - | todo | - | - |
 | `usr/src/remote.c` | text | - | todo | - | - |
 | `usr/stand/.contents` | data | - | todo | - | - |
-| `usr/stand/boot` | binary E707 | - | todo | - | - |
+| `usr/stand/boot` | binary E707 | `src/zeus/uts/boot` | exact | cas, ccvq | none |
 | `usr/tmp/.contents` | data | - | todo | - | - |
 
 <a id="usr-include"></a>

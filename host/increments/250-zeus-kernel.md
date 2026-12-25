@@ -126,4 +126,6 @@ Only the headers are common (`src/common/head/sys`).
   Next: the boot program (usr/boot = usr/stand/boot: M.s, event.s, boot.c, trap.c and the drivers, 08/84), `compare/utszeus/findings.json`. The lists `.contents` (also those of usr/sys) are of 270.
 - 2026-12-25: `compare/utszeus/findings.json` (from the sources). The boot program (usr/boot = usr/stand/boot, one file; E707, ccvq,
   no symbols, no library) is byte-identical: `src/zeus/uts/boot`, 17 modules (M.s, event.s, fpp.s with cas); issue #721; `compare/bootzeus` (no corpus: it runs without a system).
-  Next: a `checkall -b` over the boot program, ZEUS in MAME, the end of the increment (END-3).
+- 2026-12-25: `checkall -b` over the boot program, libc-v9 and icpcntrl: ALL OK (1281 identical with ZEUS 3.21, 741 open). ZEUS 3.21 boots on the S8000 of MAME to the login and halts
+  (`host/mame/zeus_boot.py`, `host/mame/README.md`), with a kernel made by sysgen (model 31 Plus) and the boot program whose sum is ours; our /zeus and /usr/boot are byte-identical with the originals, a boot of them
+  would prove nothing more. The headers and the kernel of WEGA are unchanged since their test in MAME (2026-12-23). Tables renewed (END-2). Next: the full run (END-3).

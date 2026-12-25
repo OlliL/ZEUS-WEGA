@@ -16,3 +16,21 @@ script types through the natural keyboard of MAME and reads the screen of the te
 
 The tests of the release drive MAME from Python instead (`host/tools/mamerun.py`, `host/release/boottest.py`,
 `host/release/installtest.py`: the console on a socket, without picture).
+
+## ZEUS 3.21 on the System 8000
+
+The machine `s8000` of MAME (CPU-A, monitor 3.0, SMD controller; its other disk controllers and the cartridge tape are only in the branch `s8000-development`). ROMs, the setting of the
+jumper "Support Segmented OS" (`s8000.cfg`; without it the segmented kernel does not run) and disks with ZEUS: `MAME_S8000` of `host/tools/paths.sh`, the repository github.com/tpaxia/Zilog_S8000.
+
+| Script | What it does |
+|---|---|
+| `zeus_boot.py` | boots ZEUS on a copy of the disk without picture, the console on a socket; logs in, types the commands given, halts the system. |
+
+    python3 host/mame/zeus_boot.py 'uname -a' 'sum /zeus'          # -d DISK.chd: another disk; -w DIR: the work directory
+
+By hand, in a window (MAME writes into the disk: take a copy):
+
+    mame s8000 -window -rompath $MAME_S8000/roms -cfg_directory $MAME_S8000 -hard1 COPY.chd
+
+The way: "Press START to Load System": the button START (`+` of the number pad); the monitor tests the hardware and loads `stand/boot`, that `smd(0,15200)zeus`; fsck; the date (RETURN takes the last one), the
+time (HH:MM, must be given), `login:` zeus, password jupiter. The boot program of the disk has the sum of ours; its kernel was made with sysgen for the model 31 Plus and is not `/zeus` of the release.
