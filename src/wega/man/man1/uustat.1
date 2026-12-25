@@ -1,0 +1,184 @@
+.TH UUSTAT 1 WEGA
+.ad
+.fi
+.SH NAME
+uustat \- Status von uucp-Auftraegen ausgeben und Auftraege loeschen
+.SH SYNTAX
+.B uustat
+[
+.BI \-j job
+|
+.BI \-k job
+|
+.BI \-m sys
+|
+.BI \-c hour
+] [
+.B \-v
+]
+.br
+.B uustat
+[
+.BI \-u user
+] [
+.BI \-s sys
+] [
+.BI \-o hour
+] [
+.BI \-y hour
+] [
+.B \-v
+]
+.SH BESCHREIBUNG
+.B Uustat
+gibt den Status von Auftraegen aus, die mit
+.BR uucp (1)
+erteilt wurden, loescht solche Auftraege oder gibt den Status der
+Verbindungen zu anderen Systemen aus.
+.PP
+Ohne Optionen wird der Status aller Auftraege des aufrufenden
+Nutzers ausgegeben.
+.SH OPTIONEN
+Von den Optionen
+.BR \-c ,
+.BR \-j ,
+.B \-k
+und
+.B \-m
+kann nur eine angegeben werden; sie koennen auch nicht mit
+.BR \-o ,
+.BR \-s ,
+.B \-u
+und
+.B \-y
+kombiniert werden.
+Werden mehrere der letztgenannten Optionen angegeben, muss ein
+Auftrag alle Bedingungen erfuellen.
+.TP 10
+.BI \-c hour
+Loescht die Statuseintragungen, die aelter als
+.I hour
+Stunden sind.
+Diese Option ist dem Nutzer
+.B uucp
+und dem Superuser vorbehalten.
+.TP
+.BI \-j job
+Status des Auftrages mit der Nummer
+.IR job ;
+bei
+.B all
+Status aller Auftraege.
+.TP
+.BI \-k job
+Loescht den Auftrag mit der Nummer
+.IR job .
+Der Auftrag muss dem aufrufenden Nutzer gehoeren, oder der
+Aufruf muss durch den Superuser erfolgen.
+.TP
+.BI \-m sys
+Status der Verbindung zum System
+.IR sys ;
+bei
+.B all
+Status aller Systeme, zu denen eine Eintragung vorliegt.
+.TP
+.BI \-o hour
+Status aller Auftraege, die aelter als
+.I hour
+Stunden sind.
+.TP
+.BI \-s sys
+Status aller Auftraege, die das entfernte System
+.I sys
+betreffen.
+.TP
+.BI \-u user
+Status aller Auftraege des Nutzers
+.IR user .
+.TP
+.B \-v
+Der Status der Auftraege wird als Text ausgegeben.
+Ohne diese Option wird eine Oktalzahl ausgegeben.
+.TP
+.BI \-y hour
+Status aller Auftraege, die juenger als
+.I hour
+Stunden sind.
+.SH AUSGABE
+Eine Zeile zum Status eines Auftrages enthaelt
+.IP
+Auftragsnummer  Nutzer  System  Auftragszeit  Statuszeit  Status
+.PP
+Die Oktalzahl
+.I Status
+ist die Summe aus folgenden Werten:
+.sp
+.PD 0
+.TP 10
+00001
+Kopieren fehlgeschlagen, Ursache nicht feststellbar
+.TP
+00002
+Zugriff auf die lokale Datei nicht erlaubt
+.TP
+00004
+Zugriff auf die entfernte Datei nicht erlaubt
+.TP
+00010
+fehlerhaftes
+.BR uucp \-Kommando
+erzeugt
+.TP
+00020
+entferntes System kann keine temporaere Datei anlegen
+.TP
+00040
+Kopieren in das entfernte Directory nicht moeglich
+.TP
+00100
+Kopieren in das lokale Directory nicht moeglich; die Datei liegt
+in /usr/spool/uucppublic
+.TP
+00200
+lokales System kann keine temporaere Datei anlegen
+.TP
+00400
+.B uucp
+kann nicht ausgefuehrt werden
+.TP
+01000
+Kopieren (teilweise) erfolgreich
+.TP
+02000
+Kopieren beendet, Auftrag geloescht
+.TP
+04000
+Auftrag steht in der Warteschlange
+.PD
+.PP
+Eine Zeile zum Status eines Systems enthaelt
+.IP
+System  Zeit  Status
+.PP
+Dabei ist
+.I Zeit
+der Zeitpunkt der letzten Aenderung und
+.I Status
+ein Text.
+.SH BEISPIELE
+.IP
+uustat \-uhans \-ssys2 \-y72 \-v
+.PP
+gibt den Status aller Auftraege des Nutzers hans, die in den letzten
+72 Stunden fuer das System sys2 erteilt wurden, als Text aus.
+.SH DATEIEN
+/usr/spool/uucp           Spool-Directory
+.br
+/usr/lib/uucp/L_stat      Status der Systeme
+.br
+/usr/lib/uucp/R_stat      Status der Auftraege
+.SH SIEHE AUCH
+uucp(1),
+uulog(1),
+uusub(M).

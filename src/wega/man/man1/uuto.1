@@ -1,0 +1,137 @@
+.TH UUTO 1 WEGA
+.ad
+.fi
+.SH NAME
+uuto, uupick \- Dateien an einen Nutzer eines anderen WEGA-Systems senden und abholen
+.SH SYNTAX
+.B uuto
+[
+.B \-m
+] [
+.B \-p
+]
+.I source-file
+\&.\|.\|.
+.I destination
+.br
+.B uupick
+[
+.B \-s
+.I sys
+]
+.SH BESCHREIBUNG
+.B Uuto
+sendet die mit
+.I source-file
+angegebenen Dateien an den mit
+.I destination
+angegebenen Empfaenger. Zur Uebertragung wird
+.BR uucp (1)
+benutzt.
+Ist
+.I source-file
+ein Directory, wird es mit allen Unterverzeichnissen gesendet.
+Der Empfaenger wird in der Form
+.PP
+.RS .5i
+\fISystemname\fB!\fIuser\fR
+.RE
+.PP
+angegeben. Dabei muss
+.I Systemname
+dem lokalen System bekannt sein (siehe
+.BR uuname (1));
+.I user
+ist der Login-Name des Empfaengers auf diesem System.
+.PP
+Die Dateien werden auf dem Zielsystem in das Directory
+.PP
+.RS .5i
+/usr/spool/uucppublic/receive/\fIuser\fR/\fIAbsendersystem\fR
+.RE
+.PP
+kopiert. Der Empfaenger wird ueber
+.BR mail (1)
+vom Eintreffen der Dateien benachrichtigt.
+.PP
+.B Uupick
+durchsucht dieses Directory nach Dateien, die fuer den
+aufrufenden Nutzer eingetroffen sind.
+Fuer jede Datei und jedes Directory wird eine der Zeilen
+.PP
+.RS .5i
+from system \fISystemname\fR: file \fIDateiname\fR
+.br
+from system \fISystemname\fR: directory \fIDirectoryname\fR
+.RE
+.PP
+und danach ein Fragezeichen ausgegeben.
+.B Uupick
+liest dann ein Kommando von der Standardeingabe:
+.TP 12
+RETURN
+Weiter mit der naechsten Eintragung.
+.TP
+.B d
+Loescht die Eintragung.
+.TP
+.BI "m " dir
+Bringt die Eintragung in das Directory
+.I dir
+(Standard: aktuelles Directory).
+.TP
+.BI "a " dir
+Wie
+.BR m ,
+jedoch fuer alle Dateien, die von diesem System eingetroffen sind.
+.TP
+.B p
+Ausgabe des Inhalts der Datei (siehe EINSCHRAENKUNGEN).
+.TP
+.B q
+Beendet
+.BR uupick .
+.TP
+CTRL-d
+Wie
+.BR q .
+.TP
+.BI ! command
+Ausfuehrung des Shell-Kommandos
+.IR command .
+.TP
+.B *
+Ausgabe einer Uebersicht der Kommandos.
+.SH OPTIONEN
+.TP 12
+.B \-m
+(uuto) Nach beendetem Transfer wird an den Absender eine Nachricht
+ueber
+.BR mail (1)
+gesendet.
+.TP
+.B \-p
+(uuto) Die Dateien werden vor der Uebertragung in das Spool-Directory
+kopiert.
+.TP
+.BI "\-s " sys
+(uupick) Es werden nur Dateien angeboten, die vom System
+.I sys
+eingetroffen sind.
+.SH DATEIEN
+/usr/spool/uucppublic     oeffentliches Directory
+.SH SIEHE AUCH
+mail(1),
+uucp(1),
+uuname(1),
+uustat(1).
+.SH EINSCHRAENKUNGEN
+Das Kommando
+.B p
+von
+.B uupick
+gibt fuer eine Datei nicht ihren Inhalt, sondern die Namen aller
+Dateien aus, die von diesem System eingetroffen sind.
+Den Inhalt zeigt
+.BI "! cat" " file"
+mit dem vollstaendigen Pfadnamen.
