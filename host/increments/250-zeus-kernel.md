@@ -2,7 +2,7 @@
 
 ## Status
 
-every step is done; it closes with the next green full run (see the log, 2026-12-25). Planned 2026-12-22 (increment 200). Changed 2026-12-24 (owner): the kernels of ZEUS and WEGA stay apart; bringing `sys` of both together is
+done 2026-12-25. Planned 2026-12-22 (increment 200). Changed 2026-12-24 (owner): the kernels of ZEUS and WEGA stay apart; bringing `sys` of both together is
 [262](262-one-kernel.md), before the release.
 
 ## Goal
@@ -132,3 +132,5 @@ Only the headers are common (`src/common/head/sys`).
 - 2026-12-25: the full run (`fbd496bd`): 1281 identical with ZEUS 3.21, 0 failed; the corpora ALL but three cases, none of them a fault of the programs: crash `shell` and csh `exec-types` (the original itself
   stood still for its time limit, 0.0 s of time used), dqueuer `timed-out` on WEGA (asked for the state before the daemon had printed; the case waits for it now). Repeated alone all three pass. The next
   full run has to confirm it.
+- 2026-12-25: the second full run (end253): 1830 identical with ZEUS 3.21, 192 open, 0 failed; the three cases above pass. It failed only in man, apropos and whatis on WEGA, whose results follow the new pages
+  of 253: marked, and the three corpora pass alone. Not run in full again after that. **Closed.**

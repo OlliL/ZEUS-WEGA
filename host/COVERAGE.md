@@ -14,12 +14,12 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | [etc](#etc) | 67 | 13 | 54 | 0 | 0 | 0 |
 | [lib](#lib) | 30 | 8 | 22 | 0 | 0 | 0 |
 | [usr/bin](#usr-bin) | 145 | 3 | 141 | 0 | 1 | 0 |
-| [usr/lib](#usr-lib) | 197 | 100 | 96 | 0 | 0 | 1 |
+| [usr/lib](#usr-lib) | 197 | 99 | 97 | 0 | 0 | 1 |
 | [usr/sys](#usr-sys) | 28 | 22 | 6 | 0 | 0 | 0 |
 | [usr/other](#usr-other) | 15 | 12 | 3 | 0 | 0 | 0 |
 | [usr/include](#usr-include) | 86 | 16 | 70 | 0 | 0 | 0 |
-| [usr/man](#usr-man) | 506 | 504 | 2 | 0 | 0 | 0 |
-| **all** | 1197 | 691 | 504 | 0 | 1 | 1 |
+| [usr/man](#usr-man) | 506 | 469 | 37 | 0 | 0 | 0 |
+| **all** | 1197 | 655 | 540 | 0 | 1 | 1 |
 
 <a id="root"></a>
 ## root
@@ -616,7 +616,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/lib/uucp/uuclean` | binary E707 | `src/common/cmd/uucp` | partial | ccv1 | libc-v9.a |
 | `usr/lib/uucp/uusetty` | binary E707 | `src/wega/cmd/uucp` | partial | ccvw | libc.a |
 | `usr/lib/uucp/uuxqt` | binary E707 | `src/common/cmd/uucp` | partial | ccvm | libc.a |
-| `usr/lib/whatis` | text | `src/common/cmd/whatis.c` | exact | - | - |
+| `usr/lib/whatis` | text | `src/common/cmd/whatis.c` | partial | - | - |
 | `usr/lib/yaccpar` | text | `src/common/cmd/yacc` | partial | - | - |
 
 <a id="usr-sys"></a>
@@ -794,30 +794,30 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/cas.1` | `src/wega/man/man1/cas.1` | exact |
 | `usr/man/man1/cat.1` | `src/wega/man/man1/cat.1` | exact |
 | `usr/man/man1/cb.1` | `src/wega/man/man1/cb.1` | exact |
-| `usr/man/man1/cc.1` | `src/wega/man/man1/cc.1` | exact |
+| `usr/man/man1/cc.1` | `src/wega/man/man1/cc.1` | partial |
 | `usr/man/man1/cd.1C` | `src/wega/man/man1/cd.1C` | exact |
 | `usr/man/man1/cdc.1` | `src/wega/man/man1/cdc.1` | exact |
 | `usr/man/man1/chgrp.1` | `src/wega/man/man1/chgrp.1` | exact |
 | `usr/man/man1/chkdiff.1` | `src/wega/man/man1/chkdiff.1` | exact |
-| `usr/man/man1/chkin.1` | `src/wega/man/man1/chkin.1` | exact |
+| `usr/man/man1/chkin.1` | `src/wega/man/man1/chkin.1` | partial |
 | `usr/man/man1/chkout.1` | `src/wega/man/man1/chkout.1` | exact |
 | `usr/man/man1/chkwhat.1` | `src/wega/man/man1/chkwhat.1` | exact |
 | `usr/man/man1/chmod.1` | `src/wega/man/man1/chmod.1` | exact |
 | `usr/man/man1/chown.1` | `src/wega/man/man1/chown.1` | exact |
 | `usr/man/man1/cmp.1` | `src/wega/man/man1/cmp.1` | exact |
-| `usr/man/man1/code.1` | `src/wega/man/man1/code.1` | exact |
+| `usr/man/man1/code.1` | `src/wega/man/man1/code.1` | partial |
 | `usr/man/man1/col.1` | `src/wega/man/man1/col.1` | exact |
 | `usr/man/man1/comb.1` | `src/wega/man/man1/comb.1` | exact |
 | `usr/man/man1/comm.1` | `src/wega/man/man1/comm.1` | exact |
 | `usr/man/man1/continue.1C` | `src/wega/man/man1/continue.1C` | exact |
 | `usr/man/man1/copydisk.1` | `src/wega/man/man1/copydisk.1` | exact |
 | `usr/man/man1/cp.1` | `src/wega/man/man1/cp.1` | exact |
-| `usr/man/man1/cpio.1` | `src/wega/man/man1/cpio.1` | exact |
+| `usr/man/man1/cpio.1` | `src/wega/man/man1/cpio.1` | partial |
 | `usr/man/man1/cref.1` | `src/wega/man/man1/cref.1` | exact |
 | `usr/man/man1/crypt.1` | `src/wega/man/man1/crypt.1` | exact |
 | `usr/man/man1/csh.1` | `src/wega/man/man1/csh.1` | exact |
 | `usr/man/man1/csplit.1` | `src/wega/man/man1/csplit.1` | exact |
-| `usr/man/man1/ct.1` | `src/wega/man/man1/ct.1` | exact |
+| `usr/man/man1/ct.1` | `src/wega/man/man1/ct.1` | partial |
 | `usr/man/man1/ctags.1` | `src/wega/man/man1/ctags.1` | exact |
 | `usr/man/man1/cu.1` | `src/wega/man/man1/cu.1` | exact |
 | `usr/man/man1/cut.1` | `src/wega/man/man1/cut.1` | exact |
@@ -839,7 +839,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/du.1` | `src/wega/man/man1/du.1` | exact |
 | `usr/man/man1/echo.1C` | `src/wega/man/man1/echo.1C` | exact |
 | `usr/man/man1/echo2.1` | `src/wega/man/man1/echo2.1` | exact |
-| `usr/man/man1/ed.1` | `src/wega/man/man1/ed.1` | exact |
+| `usr/man/man1/ed.1` | `src/wega/man/man1/ed.1` | partial |
 | `usr/man/man1/edit.1` | `src/wega/man/man1/edit.1` | exact |
 | `usr/man/man1/env.1` | `src/wega/man/man1/env.1` | exact |
 | `usr/man/man1/eqn.1` | `src/wega/man/man1/eqn.1` | exact |
@@ -851,7 +851,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/fc.1` | `src/wega/man/man1/fc.1` | exact |
 | `usr/man/man1/file.1` | `src/wega/man/man1/file.1` | exact |
 | `usr/man/man1/find.1` | `src/wega/man/man1/find.1` | exact |
-| `usr/man/man1/flow.1` | `src/wega/man/man1/flow.1` | exact |
+| `usr/man/man1/flow.1` | `src/wega/man/man1/flow.1` | partial |
 | `usr/man/man1/foreach.1C` | `src/wega/man/man1/foreach.1C` | exact |
 | `usr/man/man1/format.1` | `src/wega/man/man1/format.1` | exact |
 | `usr/man/man1/fsc.1` | `src/wega/man/man1/fsc.1` | exact |
@@ -860,7 +860,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/getfile.1` | `src/wega/man/man1/getfile.1` | exact |
 | `usr/man/man1/getname.1` | `src/wega/man/man1/getname.1` | exact |
 | `usr/man/man1/getopt.1` | `src/wega/man/man1/getopt.1` | exact |
-| `usr/man/man1/gets.1C` | `src/wega/man/man1/gets.1C` | exact |
+| `usr/man/man1/gets.1C` | `src/wega/man/man1/gets.1C` | partial |
 | `usr/man/man1/getud.1` | `src/wega/man/man1/getud.1` | exact |
 | `usr/man/man1/gld.1` | `src/wega/man/man1/gld.1` | exact |
 | `usr/man/man1/glob.1C` | `src/wega/man/man1/glob.1C` | exact |
@@ -880,7 +880,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/lint.1` | `src/wega/man/man1/lint.1` | exact |
 | `usr/man/man1/ln.1` | `src/wega/man/man1/ln.1` | exact |
 | `usr/man/man1/load.1` | `src/wega/man/man1/load.1` | exact |
-| `usr/man/man1/local.1` | `src/wega/man/man1/local.1` | exact |
+| `usr/man/man1/local.1` | `src/wega/man/man1/local.1` | partial |
 | `usr/man/man1/login.1` | `src/wega/man/man1/login.1` | exact |
 | `usr/man/man1/logname.1` | `src/wega/man/man1/logname.1` | exact |
 | `usr/man/man1/logout.1C` | `src/wega/man/man1/logout.1C` | exact |
@@ -890,8 +890,8 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/ls.1` | `src/wega/man/man1/ls.1` | exact |
 | `usr/man/man1/m4.1` | `src/wega/man/man1/m4.1` | partial |
 | `usr/man/man1/mail.1` | `src/wega/man/man1/mail.1` | exact |
-| `usr/man/man1/make.1` | `src/wega/man/man1/make.1` | exact |
-| `usr/man/man1/man.1` | `src/wega/man/man1/man.1` | exact |
+| `usr/man/man1/make.1` | `src/wega/man/man1/make.1` | partial |
+| `usr/man/man1/man.1` | `src/wega/man/man1/man.1` | partial |
 | `usr/man/man1/mesg.1` | `src/wega/man/man1/mesg.1` | exact |
 | `usr/man/man1/mkdir.1` | `src/wega/man/man1/mkdir.1` | exact |
 | `usr/man/man1/mkmenu.1` | `src/wega/man/man1/mkmenu.1` | exact |
@@ -900,7 +900,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/mm.1` | `src/wega/man/man1/mm.1` | exact |
 | `usr/man/man1/mmchek.1` | `src/wega/man/man1/mmchek.1` | exact |
 | `usr/man/man1/mmt.1` | `src/wega/man/man1/mmt.1` | exact |
-| `usr/man/man1/more.1` | `src/wega/man/man1/more.1` | exact |
+| `usr/man/man1/more.1` | `src/wega/man/man1/more.1` | partial |
 | `usr/man/man1/mv.1` | `src/wega/man/man1/mv.1` | exact |
 | `usr/man/man1/newgrp.1` | `src/wega/man/man1/newgrp.1` | exact |
 | `usr/man/man1/news.1` | `src/wega/man/man1/news.1` | exact |
@@ -929,7 +929,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/prs.1` | `src/wega/man/man1/prs.1` | exact |
 | `usr/man/man1/ps.1` | `src/wega/man/man1/ps.1` | exact |
 | `usr/man/man1/ptx.1` | `src/wega/man/man1/ptx.1` | exact |
-| `usr/man/man1/putfile.1` | `src/wega/man/man1/putfile.1` | exact |
+| `usr/man/man1/putfile.1` | `src/wega/man/man1/putfile.1` | partial |
 | `usr/man/man1/putud.1` | `src/wega/man/man1/putud.1` | exact |
 | `usr/man/man1/pwck.1` | `src/wega/man/man1/pwck.1` | exact |
 | `usr/man/man1/pwd.1` | `src/wega/man/man1/pwd.1` | exact |
@@ -943,7 +943,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/rmdel.1` | `src/wega/man/man1/rmdel.1` | exact |
 | `usr/man/man1/rsh.1` | `src/wega/man/man1/rsh.1` | exact |
 | `usr/man/man1/sact.1` | `src/wega/man/man1/sact.1` | exact |
-| `usr/man/man1/scc.1` | `src/wega/man/man1/scc.1` | exact |
+| `usr/man/man1/scc.1` | `src/wega/man/man1/scc.1` | partial |
 | `usr/man/man1/sccsdiff.1` | `src/wega/man/man1/sccsdiff.1` | exact |
 | `usr/man/man1/script.1` | `src/wega/man/man1/script.1` | exact |
 | `usr/man/man1/sdiff.1` | `src/wega/man/man1/sdiff.1` | exact |
@@ -951,7 +951,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/send.1` | `src/wega/man/man1/send.1` | exact |
 | `usr/man/man1/set.1C` | `src/wega/man/man1/set.1C` | exact |
 | `usr/man/man1/setenv.1C` | `src/wega/man/man1/setenv.1C` | exact |
-| `usr/man/man1/sh.1` | `src/wega/man/man1/sh.1` | exact |
+| `usr/man/man1/sh.1` | `src/wega/man/man1/sh.1` | partial |
 | `usr/man/man1/size.1` | `src/wega/man/man1/size.1` | exact |
 | `usr/man/man1/sld.1` | `src/wega/man/man1/sld.1` | exact |
 | `usr/man/man1/sleep.1` | `src/wega/man/man1/sleep.1` | exact |
@@ -964,7 +964,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/strings.1` | `src/wega/man/man1/strings.1` | exact |
 | `usr/man/man1/strip.1` | `src/wega/man/man1/strip.1` | exact |
 | `usr/man/man1/stty.1` | `src/wega/man/man1/stty.1` | exact |
-| `usr/man/man1/su.1` | `src/wega/man/man1/su.1` | exact |
+| `usr/man/man1/su.1` | `src/wega/man/man1/su.1` | partial |
 | `usr/man/man1/sum.1` | `src/wega/man/man1/sum.1` | exact |
 | `usr/man/man1/switch.1C` | `src/wega/man/man1/switch.1C` | exact |
 | `usr/man/man1/tabs.1` | `src/wega/man/man1/tabs.1` | exact |
@@ -989,11 +989,11 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/units.1` | `src/wega/man/man1/units.1` | exact |
 | `usr/man/man1/unsetenv.1C` | `src/wega/man/man1/unsetenv.1C` | exact |
 | `usr/man/man1/users.1` | `src/wega/man/man1/users.1` | exact |
-| `usr/man/man1/uucp.1` | `src/wega/man/man1/uucp.1` | exact |
-| `usr/man/man1/uulog.1` | `src/wega/man/man1/uulog.1` | exact |
-| `usr/man/man1/uuname.1` | `src/wega/man/man1/uuname.1` | exact |
-| `usr/man/man1/uusend.1` | `src/wega/man/man1/uusend.1` | exact |
-| `usr/man/man1/uux.1` | `src/wega/man/man1/uux.1` | exact |
+| `usr/man/man1/uucp.1` | `src/wega/man/man1/uucp.1` | partial |
+| `usr/man/man1/uulog.1` | `src/wega/man/man1/uulog.1` | partial |
+| `usr/man/man1/uuname.1` | `src/wega/man/man1/uuname.1` | partial |
+| `usr/man/man1/uusend.1` | `src/wega/man/man1/uusend.1` | partial |
+| `usr/man/man1/uux.1` | `src/wega/man/man1/uux.1` | partial |
 | `usr/man/man1/val.1` | `src/wega/man/man1/val.1` | exact |
 | `usr/man/man1/verify.1` | `src/wega/man/man1/verify.1` | exact |
 | `usr/man/man1/vi.1` | `src/wega/man/man1/vi.1` | exact |
@@ -1007,8 +1007,8 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man1/while.1C` | `src/wega/man/man1/while.1C` | exact |
 | `usr/man/man1/who.1` | `src/wega/man/man1/who.1` | exact |
 | `usr/man/man1/whoami.1` | `src/wega/man/man1/whoami.1` | exact |
-| `usr/man/man1/whodo.1` | `src/wega/man/man1/whodo.1` | exact |
-| `usr/man/man1/whois.1` | `src/wega/man/man1/whois.1` | exact |
+| `usr/man/man1/whodo.1` | `src/wega/man/man1/whodo.1` | partial |
+| `usr/man/man1/whois.1` | `src/wega/man/man1/whois.1` | partial |
 | `usr/man/man1/write.1` | `src/wega/man/man1/write.1` | exact |
 | `usr/man/man1/xargs.1` | `src/wega/man/man1/xargs.1` | exact |
 | `usr/man/man1/xq.1` | `src/wega/man/man1/xq.1` | exact |
@@ -1061,7 +1061,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man2/sync.2` | `src/wega/man/man2/sync.2` | exact |
 | `usr/man/man2/time.2` | `src/wega/man/man2/time.2` | exact |
 | `usr/man/man2/times.2` | `src/wega/man/man2/times.2` | exact |
-| `usr/man/man2/ulimit.2` | `src/wega/man/man2/ulimit.2` | exact |
+| `usr/man/man2/ulimit.2` | `src/wega/man/man2/ulimit.2` | partial |
 | `usr/man/man2/umask.2` | `src/wega/man/man2/umask.2` | exact |
 | `usr/man/man2/umount.2` | `src/wega/man/man2/umount.2` | exact |
 | `usr/man/man2/uname.2` | `src/wega/man/man2/uname.2` | exact |
@@ -1077,9 +1077,9 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/man3/atof.3` | `src/wega/man/man3/atof.3` | exact |
 | `usr/man/man3/bsearch.3` | `src/wega/man/man3/bsearch.3` | exact |
 | `usr/man/man3/conv.3` | `src/wega/man/man3/conv.3` | exact |
-| `usr/man/man3/crypt.3` | `src/wega/man/man3/crypt.3` | exact |
+| `usr/man/man3/crypt.3` | `src/wega/man/man3/crypt.3` | partial |
 | `usr/man/man3/ctermid.3` | `src/wega/man/man3/ctermid.3` | exact |
-| `usr/man/man3/ctime.3` | `src/wega/man/man3/ctime.3` | exact |
+| `usr/man/man3/ctime.3` | `src/wega/man/man3/ctime.3` | partial |
 | `usr/man/man3/ctype.3` | `src/wega/man/man3/ctype.3` | exact |
 | `usr/man/man3/curses.3` | `src/wega/man/man3/curses.3` | exact |
 | `usr/man/man3/cuserid.3` | `src/wega/man/man3/cuserid.3` | exact |
@@ -1230,28 +1230,28 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/manM/clri.M` | `src/wega/man/manM/clri.M` | exact |
 | `usr/man/manM/cron.M` | `src/wega/man/manM/cron.M` | exact |
 | `usr/man/manM/date.M` | `src/wega/man/manM/date.M` | exact |
-| `usr/man/manM/datem.M` | `src/wega/man/manM/datem.M` | exact |
+| `usr/man/manM/datem.M` | `src/wega/man/manM/datem.M` | partial |
 | `usr/man/manM/dcheck.M` | `src/wega/man/manM/dcheck.M` | exact |
 | `usr/man/manM/devnm.M` | `src/wega/man/manM/devnm.M` | exact |
-| `usr/man/manM/df.M` | `src/wega/man/manM/df.M` | exact |
+| `usr/man/manM/df.M` | `src/wega/man/manM/df.M` | partial |
 | `usr/man/manM/down.M` | `src/wega/man/manM/down.M` | exact |
 | `usr/man/manM/dqueuer.M` | `src/wega/man/manM/dqueuer.M` | exact |
 | `usr/man/manM/dump.M` | `src/wega/man/manM/dump.M` | exact |
 | `usr/man/manM/dumpdir.M` | `src/wega/man/manM/dumpdir.M` | exact |
-| `usr/man/manM/fsck.M` | `src/wega/man/manM/fsck.M` | exact |
+| `usr/man/manM/fsck.M` | `src/wega/man/manM/fsck.M` | partial |
 | `usr/man/manM/fsdb.M` | `src/wega/man/manM/fsdb.M` | exact |
 | `usr/man/manM/fwtmp.M` | `src/wega/man/manM/fwtmp.M` | exact |
-| `usr/man/manM/getty.M` | `src/wega/man/manM/getty.M` | exact |
+| `usr/man/manM/getty.M` | `src/wega/man/manM/getty.M` | partial |
 | `usr/man/manM/halt.M` | `src/wega/man/manM/halt.M` | exact |
 | `usr/man/manM/icheck.M` | `src/wega/man/manM/icheck.M` | exact |
 | `usr/man/manM/init.M` | `src/wega/man/manM/init.M` | exact |
 | `usr/man/manM/install.M` | `src/wega/man/manM/install.M` | exact |
-| `usr/man/manM/labelit.M` | `src/wega/man/manM/labelit.M` | exact |
+| `usr/man/manM/labelit.M` | `src/wega/man/manM/labelit.M` | partial |
 | `usr/man/manM/link.M` | `src/wega/man/manM/link.M` | exact |
 | `usr/man/manM/makekey.M` | `src/wega/man/manM/makekey.M` | exact |
 | `usr/man/manM/makewhatis.M` | `src/wega/man/manM/makewhatis.M` | exact |
 | `usr/man/manM/mfs.M` | `src/wega/man/manM/mfs.M` | exact |
-| `usr/man/manM/mkfs.M` | `src/wega/man/manM/mkfs.M` | exact |
+| `usr/man/manM/mkfs.M` | `src/wega/man/manM/mkfs.M` | partial |
 | `usr/man/manM/mknod.M` | `src/wega/man/manM/mknod.M` | exact |
 | `usr/man/manM/mlf.M` | `src/wega/man/manM/mlf.M` | exact |
 | `usr/man/manM/mount.M` | `src/wega/man/manM/mount.M` | exact |
@@ -1266,7 +1266,7 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/manM/setlp.M` | `src/wega/man/manM/setlp.M` | exact |
 | `usr/man/manM/setmnt.M` | `src/wega/man/manM/setmnt.M` | exact |
 | `usr/man/manM/shut.M` | `src/wega/man/manM/shut.M` | exact |
-| `usr/man/manM/str.M` | `src/wega/man/manM/str.M` | exact |
+| `usr/man/manM/str.M` | `src/wega/man/manM/str.M` | partial |
 | `usr/man/manM/strprint.M` | `src/wega/man/manM/strprint.M` | exact |
 | `usr/man/manM/sync.M` | `src/wega/man/manM/sync.M` | exact |
 | `usr/man/manM/sysgen.M` | `src/wega/man/manM/sysgen.M` | exact |
@@ -1274,6 +1274,6 @@ of `old/OLDCC_DATES.md` (D12: data layout, D1: frame layout); an archive or an o
 | `usr/man/manM/update.M` | `src/wega/man/manM/update.M` | exact |
 | `usr/man/manM/upkeep.M` | `src/wega/man/manM/upkeep.M` | exact |
 | `usr/man/manM/uucico.M` | `src/wega/man/manM/uucico.M` | exact |
-| `usr/man/manM/uuclean.M` | `src/wega/man/manM/uuclean.M` | exact |
+| `usr/man/manM/uuclean.M` | `src/wega/man/manM/uuclean.M` | partial |
 | `usr/man/manM/wall.M` | `src/wega/man/manM/wall.M` | exact |
-| `usr/man/manM/xq.M` | `src/wega/man/manM/xq.M` | exact |
+| `usr/man/manM/xq.M` | `src/wega/man/manM/xq.M` | partial |

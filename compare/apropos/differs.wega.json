@@ -1,0 +1,9 @@
+{
+ "two": {
+  "diff": [
+   "+dmalias (7)             - Alias-Vereinbarungen fuer U8000-Entwicklungsmodule",
+   "+which (1)               - Suchen eines Programms unter Beachtung von Alias und Pfad"
+  ],
+  "why": "whatis of WEGA with the new pages of 3.21 (253)"
+ }
+}

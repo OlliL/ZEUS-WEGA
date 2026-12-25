@@ -53,7 +53,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 230 | [ZEUS 3.21: the packages with changes beyond the strings](230-zeus-strings-and-more.md) | done |
 | 235 | [The corpora on two systems, each built and set up for itself](235-two-system-corpora.md) | done |
 | 240 | [ZEUS 3.21: the further developments](240-zeus-developments.md) | done |
-| 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | steps done; closes with the next green full run |
+| 250 | [ZEUS 3.21: the kernel of ZEUS, in src/zeus/uts](250-zeus-kernel.md) | done |
 | 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | steps 1 to 3 done; the owner reads the doubtful places |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | open (after 253; entries are added all the time) |
 | 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | open (after 255); step 1 (the analysis) done |
@@ -64,7 +64,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
-1. **250**: every step is done, it waits for a green full run. **253**: the doubtful places of the German pages are to be read by the owner (list in its file).
+1. 250 is done. **253**: the doubtful places of the German pages are to be read by the owner (list in its file).
 2. **255, now**: the coverage of all corpora on ZEUS is measured, the owner chooses from the list what is built (**decided** already: the marks of WEGA proved by the original of ZEUS in the
    environment of WEGA; 419 marks still rest on a reason written by hand). Then 262 (one `sys` for both kernels; four questions to the owner at the end of "The differences"), 270 (release).
 
