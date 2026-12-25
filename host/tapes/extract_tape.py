@@ -51,6 +51,8 @@ class Source:
 
     def find(self, part, path, data):
         """'' when the install tree has the file, else its name in missing/"""
+        if os.path.basename(path) == '.contents':	# mktape.py makes them
+            return ''
         p = os.path.join(self.tree, path)
         if os.path.isfile(p):
             with open(p, 'rb') as f:
@@ -65,29 +67,8 @@ def slack(size, whole):
 
 
 def dump(src, name, prefix, d):
-    n, i, order, maps, ino = len(d) // Z.TBLOCK, 0, [], {}, {}
-    par = {}
-    while i < n:
-        h = d[i * Z.TBLOCK:(i + 1) * Z.TBLOCK]
-        typ, date, ddate, vol, tapea, num, magic = struct.unpack_from('>hiihiHH', h)
-        count, = struct.unpack_from('>h', h, 86)
-        if magic != Z.MAGIC or tapea != i:
-            sys.exit('extract_tape: %s: no header in block %d' % (name, i))
-        i += 1
-        if typ == Z.TS_TAPE:
-            par['date'], par['ddate'] = date, ddate
-            par['label'] = h[Z.LABEL:].split(b'\0')[0].decode()
-        elif typ in (Z.TS_CLRI, Z.TS_BITS):
-            maps[typ] = Z.map_inodes(d[i * Z.TBLOCK:(i + count) * Z.TBLOCK])
-            par['clri' if typ == Z.TS_CLRI else 'bits'] = num
-            i += count
-        elif typ in (Z.TS_INODE, Z.TS_ADDR):
-            if typ == Z.TS_INODE:
-                order.append(num)
-                ino[num] = [h[22:86], b'']
-            k = sum(h[88:88 + count])
-            ino[num][1] += d[i * Z.TBLOCK:(i + k) * Z.TBLOCK]
-            i += k
+    par, maps, inodes = Z.dump_read(d)
+    order, ino = [x[0] for x in inodes], {x[0]: x[1:] for x in inodes}
     names, ents, todo, seen = {2: ''}, [], [2], set()
     for k in order:
         if struct.unpack_from('>H', ino[k][0])[0] & Z.IFMT != Z.IFDIR:

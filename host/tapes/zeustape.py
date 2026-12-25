@@ -81,6 +81,36 @@ def from_ranges(s):
     return {i for w in s.split() for a, _, b in (w.partition('-'),) for i in range(int(a), int(b or a) + 1)}
 
 
+def dump_read(d):
+    """the output of dump: ({date, ddate, label, clri, bits}, {type of the map: inodes}, [(inode, dinode of 64 bytes, blocks)])"""
+    n, i, par, maps, inodes = len(d) // TBLOCK, 0, {}, {}, []
+    while i < n:
+        h = d[i * TBLOCK:(i + 1) * TBLOCK]
+        typ, date, ddate, vol, tapea, num, magic = struct.unpack_from('>hiihiHH', h)
+        count, = struct.unpack_from('>h', h, 86)
+        if magic != MAGIC or tapea != i or sum(struct.unpack('>256H', h)) & 0xffff != CHECKSUM & 0xffff:
+            raise ValueError('no header of dump in block %d' % i)
+        i += 1
+        if typ == TS_TAPE:
+            par.update(date=date, ddate=ddate, label=h[LABEL:].split(b'\0')[0].decode())
+        elif typ in (TS_CLRI, TS_BITS):
+            maps[typ] = map_inodes(d[i * TBLOCK:(i + count) * TBLOCK])
+            par['clri' if typ == TS_CLRI else 'bits'] = num
+            i += count
+        elif typ in (TS_INODE, TS_ADDR):
+            if typ == TS_INODE:
+                inodes.append([num, h[22:86], b''])
+            k = sum(h[88:88 + count])
+            inodes[-1][2] += d[i * TBLOCK:(i + k) * TBLOCK]
+            i += k
+    return par, maps, inodes
+
+
+def contents(entries):
+    """a list .contents as upkeep -i writes it (src/common/cmd/upkeep.c): name, mode, uid, gid of every entry of a directory"""
+    return b''.join(struct.pack('>HHH16s', mode & 0o7777, uid, gid, name.encode()) for name, mode, uid, gid in entries)
+
+
 def blocks(data, slack=b''):
     """data filled up to whole blocks: slack is what stands behind it in the last one (zeros when empty)"""
     n = -len(data) % TBLOCK

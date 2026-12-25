@@ -1,42 +1,29 @@
-# 270 ZEUS 3.21: the frame and the release v3.21
+# 270 ZEUS 3.21: the installation tape and the disk
 
 ## Status
 
-open (last of 3.21). Planned 2026-12-22 (increment 200).
+active (2026-12-25): the tape and the disk are made; the installation in MAME is being tested. Planned 2026-12-22 (increment 200).
 
 ## Goal
 
-The release of ZEUS 3.21 as of WEGA 3.1 in 180: the install tree against a list, the tape images, the boot in MAME; WEGA built
-beside it; the tag `v3.21` (both systems under one version number, 178). What it makes (owner 2026-12-25): the disk images of ZEUS and the installation tape.
+The installation tape and the hard disk of ZEUS 3.21, as the floppies and disks of WEGA 3.1 in 180, from the install tree of the ZEUS build. What has no source yet is
+taken from a directory, `host/tapes/missing/` (24 files), 1:1 from the original, as `host/floppies/start/files` for the start disk of WEGA (owner 2026-12-25). Its sources: 272.
 
 ## Done when
 
-- `make release` builds ZEUS 3.21 (the install tree against a list made from `tmp/zeus321_root`) and WEGA (its own list).
-- The installation tape of ZEUS as SIMH `.tap`, byte-identical with `tapes/images/zeus-3.21-install.tap` of github.com/tpaxia/Zilog_S8000 (`$MAME_S8000`); a disk image raw and `.chd`.
-- The device nodes (`dev`: 65), the lists `.contents` (80), the data files, `.profile`,
-  `.login`, `.logout`, `usr/src` (5 files ZEUS ships as sources).
-- ZEUS boots in MAME (the S8000, Lua scripts in `host/mame/`) and installs from the tapes.
-- The changelog for `v3.21` complete; the tag; the release on GitHub with the artifacts.
-- 230 and 240 are done, with the programs put aside there (owner 2026-12-24); no program is left in `host/OPEN_ZEUS` without a decision of the owner.
+- `make -C host zeus-images TREE=INSTALL.zeus` makes `build/out/zeus/`: the installation tape as SIMH `.tap`, byte-identical with `tapes/images/zeus-3.21-install.tap` of github.com/tpaxia/Zilog_S8000
+  (`$MAME_S8000`), and the disk, raw and `.chd`.
+- `make -C host zeus-images-test`: ZEUS installs from that tape in MAME (tape controller of Mattis Lind, `MAME_ZEUS`); the installed disk and ours hold the same; ours boots to the login.
 
 ## Read first
 
-- `180-release.md` (how WEGA 3.1 was released); `200-zeus-321.md`.
+- `host/tapes/README.md`; `180-release.md` (how WEGA 3.1 was released); `host/mame/README.md`.
 
 ## Steps
 
-1. [ ] The list of ZEUS, the frame files.
-   - [ ] The programs of the tape that are on no disk: file 0 (`boot0`, 148 bytes), `sawbz`, `samkfs`, `sarestor` (files 2 to 4) with the devices of `src/zeus/uts/boot`.
-   - [ ] The table of the tape (inodes, times, block addresses, directories) and its writer, then `cmp`.
-   - [ ] The disk image (as `host/release/mkdisk.py`, the layout of `sawbz`).
-2. [ ] MAME: the S8000, the boot and installation tests. Needs a MAME with the tape controller (branch `s8000-development`).
-3. [ ] The old versions without users (owner 2026-12-22): every old compiler (`ccvN`, `sccvN`, vw, their passes and switches)
-   and every old library (`libc-vN`, `slibc-vN`, `libcurses-v1`, ...) and header directory of `old/head` that no Makefile of the
-   tree uses any more since the packages went to ZEUS 3.21 is deleted from `old/` (with its switches in `old/OLDCC.md` and the
-   generated `old/OLDCC_SWITCHES*.md`; `host/recon/oldcc.sh matrix check`); then checkall.
-   The matrix does not see `old/cc` and `old/cas` (not installed): a switch with 0 there (ccv0p, sccvc) may still be needed by them
-   (`old/OLDCC_LOG.md`, 2026-12-23): build and compare them before a switch or a version is deleted.
-4. [ ] The release, the tag.
+1. [x] `host/tapes/extract_tape.py` (one time: the tables `install/`, the files `missing/`), `mktape.py`: the tape, `cmp` with the original.
+2. [x] `host/release/mkzeusdisk.py`: the disk, from the tape; `zeusdiskcmp.py` checks it.
+3. [ ] MAME with the tape controller, `~/git/mame`; the installation (`host/mame/zeus_install.py`), the comparison, the boot.
 
 ## Known: the installation tape (measured 2026-12-25)
 
@@ -67,11 +54,4 @@ beside it; the tag `v3.21` (both systems under one version number, 178). What it
 ## Log
 
 - 2026-12-22: planned.
-- Found by the corpora (2026-12-23): the modes and owners of a release come from a list (`host/release/expected-wega31.csv` for 3.1), not from `make install`, which
-  leaves them to cp and the umask. ZEUS has modes of its own (755, 754, 4755 where WEGA has 751, 750, 4751): one list for both systems, ZEUS's (owner
-  2026-12-23), with entries of its own for the 158 paths only WEGA has. Compared on the 1119 common paths: 332 modes differ, nearly all by the read bit for others
-  (751/755, 4751/4755); nothing gets writable for all. The uucp programs must have ZEUS's 4115 (they are ZEUS's now, WEGA had 555). setuid new: kdb, dumpdir.
-  No exception for WEGA, also not for L.sys and USERFILE (604; owner 2026-12-23; CHANGELOG.md). `make install` gives the uucp programs 4555 so far, ZEUS has 4115.
-  With the list, one line for the changelog: programs can be read by all users (755 for 751), kdb and dumpdir are setuid.
-- 2026-12-24: for the decision at the end (owner): `src/zeus/cmd` holds dump, dumpdir, restor, tar (WEGA has its own) and crash, frec, volcopy
-  (does WEGA get them?).
+- 2026-12-25: divided (owner): the release and the tag are 275, the old compilers 300. The lists `.contents` are not kept but made (owner): `mktape.py`, all 94 as in the original.

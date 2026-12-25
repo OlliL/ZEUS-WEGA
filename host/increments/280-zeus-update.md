@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 270). Planned 2026-12-22 (increment 200).
+open (after 275). Planned 2026-12-22 (increment 200).
 
 ## Goal
 

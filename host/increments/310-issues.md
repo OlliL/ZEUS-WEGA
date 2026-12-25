@@ -1,0 +1,23 @@
+# 310 ZEUS/WEGA 3.3: the issues on GitHub
+
+## Status
+
+open (after 300). Planned 2026-12-25 (owner).
+
+## Goal
+
+As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed for 3.3, in both systems (SRC-13). 2026-12-25: 694 open, 58 of them with `fixed-in-shipped` (most of these close with 290).
+
+## Done when
+
+- Every open issue is fixed and closed (ISS-3: on both systems, with its line in `CHANGELOG.md`) or has a word of the owner why it stays.
+
+## Steps
+
+1. [ ] The issues sorted: by area (`area:lib`, `kernel`, `toolchain`, `cmd`) and by weight (data lost, crash, wrong result, message, dead code); what is an oddity only and stays.
+2. [ ] The libraries and the kernel first (one fix there mends many programs), then the tool chain, then the commands, package by package.
+3. [ ] For each fix: the case in the corpus that shows it, the difference to the original marked with its issue (CORP-4), the changelog.
+
+## Log
+
+- 2026-12-25: planned.

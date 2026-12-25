@@ -7,6 +7,10 @@ Usage: mktape.py --tree INSTALL.zeus --out TAP [--compare TAP]
 --compare: the original tape; the first difference of every file of the tape is named. Exit status 1: a file is missing in
 the tree, or the tapes differ. A file of missing/ that the tree has too, byte for byte, is named: empty its column "source"
 and delete it.
+
+The lists .contents of upkeep(M), one in each directory, are not taken from anywhere: they are made from the tables, for a dump every entry of
+the directory in its order, for a package its members of the directory in the order of the tar file; what differs from that
+stands in contents.csv (name *: sorted; a mode: a directory, which tar does not have).
 """
 import argparse
 import csv
@@ -48,16 +52,25 @@ def table(name):
         return list(csv.DictReader(f))
 
 
-def dump(files, t):
-    dirs = {}
+def owner(r):
+    return int(r['mode'], 8), int(r['uid']), int(r['gid'])
+
+
+def dump(files, t, known):
+    """known: mode, uid, gid of the inodes of the file system, from its level 0 dump"""
+    dirs, entries, prefix = {}, {}, 'usr' if t['name'].startswith('usr') else ''
     with open(os.path.join(HERE, 'install', t['name'] + '.dir')) as f:
         for line in f:
             w = line.rstrip('\n').split(' ')
             if w[0] == 'dir':
                 cur = dirs.setdefault(int(w[1]), bytearray())
+                names = entries.setdefault(prefix if w[2] == '.' else os.path.join(prefix, w[2]), [])
             else:
                 cur += struct.pack('>H14s', int(w[0]), w[1].encode())
+                if w[0] != '0' and w[1] not in ('.', '..'):
+                    names.append((int(w[0]), w[1]))
     rows = table(t['name'])
+    known.update({int(r['ino']): owner(r) for r in rows})
     d = Z.Dump(int(t['date']), int(t['ddate']), t['label'])
     inos = {int(r['ino']) for r in rows}
     d.maps(inos | Z.from_ranges(t['rest']), inos, int(t['clri']), int(t['bits']))
@@ -65,6 +78,8 @@ def dump(files, t):
         ino, mode, size, data = int(r['ino']), int(r['mode'], 8), int(r['size']), b''
         if mode & Z.IFMT == Z.IFDIR:
             data = bytes(dirs[ino])
+        elif os.path.basename(r['path']) == '.contents' and not r['source']:
+            data = Z.contents([(n,) + known[i] for i, n in entries[os.path.dirname(r['path'])]])
         elif mode & Z.IFMT == Z.IFREG and r['path']:
             data = files.get(r['path'], r['source'])
         if mode & Z.IFMT in (Z.IFDIR, Z.IFREG) and len(data) != size and not files.bad:
@@ -75,10 +90,28 @@ def dump(files, t):
     return d.end()
 
 
+def tar_contents(rows, package, d):
+    have = {os.path.basename(r['path']): owner(r) for r in rows if os.path.dirname(r['path']) == d}
+    with open(os.path.join(HERE, 'contents.csv'), newline='') as f:
+        odd = [r for r in csv.DictReader(f) if (r['package'], r['dir']) == (package, d)]
+    if not odd:
+        names = list(have)
+    elif odd[0]['name'] == '*':
+        names = sorted(have)
+    else:
+        names = [r['name'] for r in odd]
+        have.update({r['name']: owner(r) for r in odd if r['mode']})
+    return Z.contents([(n,) + have[n] for n in names])
+
+
 def tar(files, t):
-    a = Z.Tar()
-    for r in table(t['name']):
-        data = b'' if r['link'] else files.get(r['path'], r['source'])
+    a, rows = Z.Tar(), table(t['name'])
+    for r in rows:
+        d, name = os.path.split(r['path'])
+        if name == '.contents' and not r['source']:
+            data = tar_contents(rows, t['name'], d)
+        else:
+            data = b'' if r['link'] else files.get(r['path'], r['source'])
         a.file(r['path'], int(r['mode'], 8), int(r['uid']), int(r['gid']), int(r['mtime']), r['link'], data, bytes.fromhex(r['slack']))
     return a.end()
 
@@ -110,11 +143,11 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--compare')
     a = ap.parse_args()
-    files, out = Files(a.tree), []
+    files, out, known = Files(a.tree), [], {'root': {}, 'usr': {}}
     for t in table('tape'):
         kind, name, rec = t['kind'], t['name'], int(t['record'])
         if kind == 'dump':
-            d = dump(files, t)
+            d = dump(files, t, known[name[:-1]])
         elif kind == 'tar':
             d = tar(files, t)
         elif kind == 'image':

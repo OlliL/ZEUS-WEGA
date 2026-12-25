@@ -12,13 +12,16 @@
 | `install/tape.csv` | The 18 files of the tape in their order, the size of their records, the dates and labels of the dumps. |
 | `install/NAME.csv` | A dump: a line per inode (mode, owner, times, block addresses, path). A package: a line per member of the tar file. |
 | `install/NAME.dir` | A dump: the entries of its directories, deleted ones with inode 0. |
+| `contents.csv` | The lists `.contents` of upkeep(M) that do not follow the rule (below): three of learn. |
 | `missing/` | **What we have no source for yet**: the data of the original, 1:1. The column `source` names the file; empty: the file `path` of the install tree. |
 | `extract_tape.py` | One-time reader of the original; wrote `install/` and `missing/`. Never used at build time. |
 
-`missing/` holds 118 files:
+The lists `.contents` (94, binary: mode, uid, gid, name of 16 bytes per entry) are made, not stored: every entry of the directory in its order, as `upkeep -i`; in a package its members in the order of the tar file.
+
+`missing/` holds 24 files:
 
 - `boot0` (the primary boot program), `sawbz`, `samkfs`, `sarestor`: the programs of the tape that are on no disk.
-- `root0/`, `root1/`, `usr0/`, `usr1/` (the dumps) and a directory per package: the lists `.contents`, the frame files (`.profile`, `etc/termcap`, `usr/src/*.c` ...) and the versions of `crontab`, `tmac.m` and `tmac.v`
+- `root0/`, `root1/`, `usr0/`, `usr1/` (the dumps): the frame files (`.profile`, `etc/termcap`, `usr/src/*.c` ...) and the versions of `crontab`, `tmac.m` and `tmac.v`
   that only the level 0 dump has (level 1 replaces them).
 
 Increment 272 empties it: when the tree has a file, `mktape.py` says so; then empty its column `source` and delete it. A program of the tape gets the kind `file` with its path in the tree.

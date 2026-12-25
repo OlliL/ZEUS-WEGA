@@ -70,6 +70,17 @@ plzdriver:
 release:
 	sh release/release.sh
 
+# the installation tape and the disk of ZEUS 3.21 (increment 270) from an install tree of the ZEUS build (install.zeus of checkall.sh -b):
+# make -C host zeus-images TREE=/abs/install.zeus; build/out/zeus: .tap, .img (raw), .chd
+zeus-images:
+	sh release/zeus-images.sh "$(TREE)"
+
+# the installation of ZEUS from that tape in MAME (host/mame/README.md; MAME_ZEUS), and the disk of zeus-images booted
+zeus-images-test:
+	python3 mame/zeus_install.py -w ../build/zeus/installtest ../build/out/zeus/zeus-3.21-install.tap
+	python3 release/zeusdiskcmp.py ../build/out/zeus/zeus-3.21.img ../build/zeus/installtest/disk.chd
+	python3 mame/zeus_boot.py -d ../build/out/zeus/zeus-3.21.chd -w ../build/zeus/boottest 'uname -a' 'df' 'sum /zeus'
+
 # the two disks of the release booted in MAME (multi-user, login, commands), the installation from the start disk and the
 # 14 floppies onto an empty disk (about 20 minutes); after make release
 release-test:
@@ -118,4 +129,4 @@ clean:
 	$(MAKE) -C cas clean
 	$(MAKE) -C cc/cpp clean
 
-.PHONY: release plz plzdriver yacc lex chkout lint1 gen release-test libmembers all checkall checkall-full checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack
+.PHONY: release zeus-images zeus-images-test plz plzdriver yacc lex chkout lint1 gen release-test libmembers all checkall checkall-full checkall-nocache sanitize wbin oldroot src clean cc popt codgen gopt cparse ar binutils cas ld cpp pack

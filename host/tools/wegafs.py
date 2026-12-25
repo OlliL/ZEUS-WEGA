@@ -287,16 +287,17 @@ class Disk(Image):
         return num
 
 
-def format_fs(path, nblocks, t):
-    """an empty file system as WEGA's /etc/mkfs PATH NBLOCKS makes it (System III mkfs.c with WEGA's sizes)"""
+def format_fs(path, nblocks, t, m=1, n=72):
+    """an empty file system as WEGA's /etc/mkfs PATH NBLOCKS makes it (System III mkfs.c with WEGA's sizes); m, n: the interleave
+    and the blocks of a cylinder (the default: WEGA's)"""
     img = {}
     sb = bytearray(BSIZE)
-    isize = nblocks // 25 + 2
+    isize = min(nblocks // 25 + 2, 65535 // INOPB)
     put_be(sb, 0, 2, isize)
     put_be(sb, 2, 4, nblocks)
-    put_be(sb, SB_M, 2, 1)
-    put_be(sb, SB_N, 2, 72)
-    fm, fn = 1, 72
+    put_be(sb, SB_M, 2, m)
+    put_be(sb, SB_N, 2, n)
+    fm, fn = m, n
     for n in range(2, isize):
         img[n] = bytes(BSIZE)
     put_be(sb, SB_TINODE, 2, (isize - 2) * INOPB)
