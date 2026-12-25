@@ -104,3 +104,21 @@ step: frec -x
 step: frec /dev/rct0 5:a
 step: frec /dev/nonex 5:a
 step: frec /etc/passwd 5:a
+
+== second-reel
+# src (newtp): a file whose blocks lie on the second tape (feet 4: 232 blocks on one): /a gets the block 300, with a text; the
+# first tape again, a name that is no device, then the second
+-- case
+host: : > t2.tap
+host: python3 -c "f = open('z.img', 'r+b'); f.seek(1024 + 4 * 64 + 12); f.write(bytes([0, 1, 44])); f.seek(300 * 512); f.write(b'second reel\n')"
+step: /etc/volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+  operator: at 'for yes): ' type '\n'
+  operator: at 'use first ID):' insert ct0 t2.tap type '\n'
+step: frec /dev/rct0 5:a
+  operator: at 'swapped drives -' insert ct0 t.tap type '\n'
+  operator: at 'swapped drives -' type '/etc/passwd\n'
+  operator: at 'swapped drives -' insert ct0 t2.tap type '\n'
+step: frec /dev/rct0 5:b
+  operator: at 'swapped drives -' insert ct0 t.tap type '\n'
+  operator: at 'swapped drives -' insert ct0 t2.tap type '\n'

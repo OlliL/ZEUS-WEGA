@@ -160,3 +160,47 @@ host: chmod 444 t.tap
 step: volcopy -l -a root /dev/rmd4 - /dev/rct0 tape1
 expect: exit 9
 expect: output contains 'cannot open'
+
+== reel-questions
+# src (chgreel, hdrck): the change of a tape: a name that is no tape, another drive by name, a volume of another name (not taken, then taken)
+-- case
+host: : > t2.tap
+step: volcopy -l -a root /dev/rmd4 - /dev/rct0 other
+  operator: at '(y or n)' type 'y\n'
+host: cp t.tap t2.tap; : > t.tap
+step: volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+  operator: at 'for yes): ' type '/etc/passwd\n'
+  operator: at 'enter device name' type '/dev/rct0\n'
+  operator: at 'use first ID):' insert ct0 t2.tap type 'tape2\n'
+  operator: at 'override?' type 'n\n'
+  operator: at 'for yes): ' type '/dev/rct0\n'
+  operator: at 'use first ID):' type 'tape2\n'
+  operator: at 'override?' type 'y\n'
+expect: output contains 'Writing REEL 2 of 2, VOL = tape2'
+
+== drive-forgotten
+# src (chgreel): the drive named at the change of the tape is lost when RETURN is given at the next question (issue #746): ^C ends it
+-- case
+machine: console tty
+host: : > t2.tap
+step: volcopy -l -a root /dev/rmd4 - /dev/rct0 other
+  operator: at '(y or n)' type 'y\n'
+host: cp t.tap t2.tap; : > t.tap
+step: volcopy -l -a -feet 4 root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type 'y\n'
+  operator: at 'for yes): ' type '/dev/rct0\n'
+  operator: at 'use first ID):' insert ct0 t2.tap type 'tape2\n'
+  operator: at 'override?' type 'n\n'
+  operator: at 'for yes): ' type '\n'
+  operator: at 'use first ID):' type 'tape2\n'
+  operator: at 'Try again!' type '\177'
+  operator: at 'Want Shell?' type 'n\n'
+  operator: at 'Want to quit?' type 'y\n'
+
+== interrupt
+# src: ^C at the question before the copy ends the program: the handler (sigint) is set later
+-- case
+machine: console tty
+step: volcopy -l -a root /dev/rmd4 - /dev/rct0 tape1
+  operator: at '(y or n)' type '\177'
