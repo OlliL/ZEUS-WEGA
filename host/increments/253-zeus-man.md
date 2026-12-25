@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 250). Planned 2026-12-22 (increment 200) as 260; 253 since 2026-12-25 (owner).
+active (since 2026-12-25). Planned 2026-12-22 (increment 200) as 260; 253 since 2026-12-25 (owner).
 
 ## Goal
 
@@ -20,8 +20,8 @@ byte-identical with ZEUS's.
 
 ## Steps
 
-1. [ ] Where the pages of both systems lie (`src/common/man` for a page both have the same, the others by system).
-2. [ ] The pages, by section.
+1. [x] Where the pages lie: `src/zeus/man` (English) and `src/wega/man` (German), nothing in `src/common` (no page is the same in both; owner 2026-12-25).
+2. [x] The pages of ZEUS (548) and `usr/lib/whatis`: `src/zeus/man`, copied from the root and installed, identical. The `.contents` files are not of this increment (270).
 3. [ ] The German pages of WEGA follow the programs that are ZEUS's now: see "The German pages".
 
 ## The German pages
@@ -56,6 +56,7 @@ Known (2026-12-23; the names from `CHANGELOG.md`, what the page really says is r
 
 ## Decisions
 
+- 2026-12-25 (owner): the pages of WEGA are not compared with WEGA 3.1; new translations and changes of old pages are committed apart, a list keeps the doubtful places.
 - 2026-12-25 (owner): WEGA installs German pages only. A missing one is translated from the page of ZEUS, an existing one brought up to the program as it is now.
 
 ## Log
@@ -63,3 +64,4 @@ Known (2026-12-23; the names from `CHANGELOG.md`, what the page really says is r
 - 2026-12-22: planned.
 - 2026-12-23: the chapter on the German pages (owner).
 - 2026-12-25: moved from 260 to 253, before 255 (owner).
+- 2026-12-25: the pages of ZEUS and whatis; makewhatis over the pages gives another file (71 lines), so whatis is a copy as in WEGA.
