@@ -29,12 +29,48 @@ open (after 253; planned 2026-12-24, owner). **Entries are added all the time**,
 
 ## Phases (175: the emulator first, because every change of it or of the runner makes the store `.corpus` cold, about 2 hours)
 
-0. [x] The tool: corpuscov.py measures the system asked for (`-s`; its root, COVERAGE_ZEUS.md, `corpusrun.py -s`). [ ] The measurement on ZEUS, all corpora.
+0. [x] The tool: corpuscov.py measures the system asked for (`-s`; its root, COVERAGE_ZEUS.md, `corpusrun.py -s`). [x] The measurement on ZEUS, all corpora (2026-12-25, below).
 1. The list: go through the reasons in `findings.json` and what the measurement shows as new; complete the tables below, sorted by the instructions an entry opens. The owner decides what is built.
 2. Phase A: all changes of the emulator, the models and the runner, each with a test of the emulator (`host/z8k-emu/tests`), tried with the corpora concerned; one cold checkall closes the phase.
 3. Phase B: the cases, the corpora with the lowest coverage first. Each function not reached gets a case or a recorded reason; one commit per package. The emulator and the runner are not touched;
    what is missing is collected for one more change at the end (as B5, B6 of 175).
 4. Measure again, `covnotes.py`, checkall.
+
+## Measured on ZEUS 3.21 (2026-12-25)
+
+`corpuscov.py -s zeus`, all corpora that run on ZEUS; the copy of the `.funcs` and `table.tsv`: `tmp/tmp/cov255`. Not yet taken into `findings.json` (covnotes.py: step 4).
+**86.2 %**: 390341 of 452980 instructions of the programs' own code in 286 programs (62639 not reached); besides, 18 scripts, and 6 programs whose own code the tool cannot tell (no symbols: vnews, vls, adventure; no own module: lp, lp_ban, lp_nf).
+
+| Reached | Programs | Instructions not reached |
+|---|---|---|
+| below 50 % | 6 | 5136 |
+| 50 to 70 % | 10 | 4197 |
+| 70 to 80 % | 27 | 8307 |
+| 80 to 90 % | 94 | 31356 |
+| 90 to 100 % | 138 | 13643 |
+| all | 11 | 0 |
+
+15703 of them lie in functions never called; about half of these (7711) in modules several programs share (uucp, the spooler, SCCS, cc): much of it is code the one program does not use.
+
+**The list for the owner's choice**, sorted by what it opens. The numbers are the instructions not reached of the programs named, an upper bound: what of it a new case really reaches is not measured.
+"Emulator" makes the store `.corpus` cold once for all of them together.
+
+| # | What | Opens at most | Needs |
+|---|---|---|---|
+| 1 | cases for the spooler: nq 1245 (59 %), dqueuer 1359, xq 797 (the summary with several queues and forms, the options of nq, delreq, setstat) | 3400 | cases only |
+| 2 | a tape in the emulator: volcopy 1638 (41 %; `fcopy`, `chgreel`, `hdrck`), frec 513, the change of the tape in dump, restor and tar of ZEUS about 300; taper has no corpus at all | 2450 | emulator |
+| 3 | uucp: uucico 1479, uuxqt 876, uux 769, uucp 601, uulog 384; a good part is shared code they never call, the rest dialling (exphone, dialup) and refused paths | 4100, really about half | cases, perhaps a peer on the line |
+| 4 | an ICP board (its device, ioctl and load): icpload 1089 (6 %), icpcntrl 382 (15 %) | 1470 | emulator; the board has been seen by no one |
+| 5 | csh 1557 (87 %): `time`, the times of a process, printf, modifiers; learn 417, reserv 331, slink 312 | 2600 | cases only |
+| 6 | a record of coverage for a process ended by SIGKILL: init (64 % measured, 91 % in WEGA's measurement of 2026-12-21: with the same cases the first instructions of `readttys` count as not reached, those behind them as reached, so the record of the first process is missing), update | 400 | emulator, small |
+| 7 | the memory of the kernel of ZEUS in `mkmachine.py`: whodo, killall, man.dbmgr, ps, pstat run on WEGA only | 5 corpora | model |
+| 8 | **corpora that run on WEGA only although the program of ZEUS is identical by now** (their `SYSTEMS` still says "not ZEUS's yet"): adb, fsdb, kdb, quot, timex, cxref, m4, lint, mmt, strprint, uimage, LOAD, rmuser, makewhatis; dumpdir (ZEUS has its own) | 15 corpora | `SYSTEMS`, the marks of WEGA |
+| 9 | the passes: codgen 2923, scodgen 2823, gopt 2681, scparse 1333, cparse 1282, cas 1225, as 1158, sld 1015, lint1 971 | 15400 | inputs written for them; much of it is the debugging output and code for types C does not make |
+| 10 | failures of calls (`machine: fail`, built): SCCS (delta 795, prs 764, rmchg 357, unget 352), cc, scc, the rest | not known | cases only |
+
+cchain and scchain (1993) are the host drivers, measured as cc and scc.
+
+Proposal: 8 first (nothing to build, whole corpora), then 6, 7 and 2 as the one change of the emulator and the models, then the cases of 1, 5 and 3. Not 4 (no hardware to compare with), 9 only where a program is below 80 %.
 
 ## Emulator (`host/z8k-emu`)
 
