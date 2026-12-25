@@ -144,6 +144,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   gets `sinir`, `sinirb`, `sotir`, `sotirb` of ZEUS. In MAME: `m m` and `m p` (2026-12-25).
 - 10, main.c: `binit` with the five loops of ZEUS, no `#ifdef`; the version of WEGA (`binit1`) comes back for both systems with 3.3 (issue #733, with its source). The time of day in `iinit`: WEGA asks the clock module first
   (`gettime()`) under `#ifdef WEGA`, else the super block as ZEUS (2026-12-25).
+- 11, the boot device and the layout of the disk (main.c, subr.c): WEGA keeps `md_sizes` and its fixed root, swap and pipe device (block 0 is its boot program). The switches of the SCR and `b0rd` stand under `#ifdef ZEUS`; the order
+  (the swap map after the disk is open) and the open of the swap and pipe device are ZEUS's for both. A fault of ZEUS found: `b0rd` hangs after a read error (issue #734) (2026-12-25).
 
 ## Log
 
