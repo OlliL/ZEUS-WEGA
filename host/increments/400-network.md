@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, step 1 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 and 2 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -50,7 +50,7 @@ Expected, to be proved in the concept:
 ## Steps
 
 1. [x] **Segments and memory.** Done 2026-12-25: "Segments and memory" below. 1 MB is enough.
-2. [ ] **The size of the code.** Compile a few large files of 2.11BSD (`tcp_input.c`, `ip_input.c`, `uipc_socket.c`) with the shipped `scc` as a trial, not committed: the real size, and what the compiler does not take.
+2. [x] **The size of the code.** Done 2026-12-26: "The size of the code" below. About 62 KB of text; it compiles with the shipped `scc`.
 3. [ ] **What is taken.** File by file: taken, changed, left out. Proposal: without UNIX domain sockets, `netns`, `netimp`, ARP and Ethernet; raw sockets stay for ping.
 4. [ ] **The system calls.** An entry of the table per call, or one entry for all with a number (the free entries are few); the numbers must not clash with 280 and 310. The library: in libc or a `libnet` of its own.
 5. [ ] **Files that are no inodes.** How read, write, close, ioctl, fstat, dup and fork reach a socket through `struct file`; every place that uses `f_inode`. What programs that read the table (crash, pstat) see.
@@ -99,8 +99,10 @@ One limit: `-Mb` places only `static` arrays; a global one without a value (a co
 | left for processes today | 795392 |
 | the network at most: text 2 x 64 KB, data and bss 32 KB, mbufs 64 KB | 229376 |
 | left for processes then | 566016 |
+| the network as step 2 expects it: text 68 KB, data and bss 6 KB, mbufs 36 KB | 112640 |
+| left for processes then | 682752 |
 
-One process may have 512 clicks = 131072 bytes (`MAXMEM`), so four of the largest still fit without swapping. The upper limit is assumed, step 2 measures the text. With 4 MB nothing is tight; with 512 KB only
+One process may have 512 clicks = 131072 bytes (`MAXMEM`), so four of the largest still fit without swapping. The upper limit is assumed. With 4 MB nothing is tight; with 512 KB only
 about 41 KB would be left: a kernel with the network needs 1 MB.
 WEGA on the P8000 with 1 MB: about 877000 bytes left today (from the 4022784 with 4 MB, `mame/LOG.md` of P8000), more than ZEUS.
 
@@ -108,15 +110,67 @@ WEGA on the P8000 with 1 MB: about 877000 bytes left today (from the 4022784 wit
 
 | Segment | Content | Size |
 |---|---|---|
-| 10, 11 | text of the network | as measured in step 2, 11 only when 10 is full |
-| 12 | data and bss of the network | at most 32 KB (assumed) |
+| 10, 11 | text of the network | 61676 bytes measured, a few KB to come: 10 is about full, a small rest in 11 |
+| 12 | data and bss of the network | about 4 KB (step 2), without tables still to come |
 | 13 | mbufs and clusters, nothing else, so `dtom()` keeps the segment and rounds the offset | 2.11BSD: 170 mbufs of 128 bytes and 12 clusters of 1 KB, about 34 KB; a constant of `sysparm.h`, at most 64 KB |
 
 5 to F stay for the growth of the kernel, 14 to 1F for the network.
 
 **Found on the way: the kernel stack is small.** `struct user` has 1500 bytes (compiled with the `scc` of ZEUS), `USIZE` 12 clicks: about 1570 bytes are left for the stack of a process, and an interrupt runs on
-the same one (`event.s`, 32 bytes for the registers alone). A way from `write` through the socket, TCP and IP down to SLIP with an interrupt on top may not fit. Step 2 measures the frames, step 8 decides:
+the same one (`event.s`, 32 bytes for the registers alone). A way from `write` through the socket, TCP and IP down to SLIP with an interrupt on top may not fit. Step 2 measured the frames (below): it fits, but only just. Step 8 decides:
 a stack of its own for the network, or a larger `USIZE` (costs memory per process and touches ps, pstat, crash, adb).
+
+## The size of the code
+
+Step 2, 2026-12-26. 26 files of 2.11BSD (`net`, `netinet`, `sys/uipc_*.c`, `sys_socket.c`; without `uipc_usrreq.c`, `tcp_debug.c`, `if_ether.c`) compiled with the `scc -O` of ZEUS 3.21, on a copy with changed
+headers, nothing committed. Compiled only, not linked and not run.
+
+| Part | text | data |
+|---|---|---|
+| sockets (`sys/uipc_*`, `sys_socket.c`) | 19610 | 536 |
+| TCP | 14368 | 402 |
+| IP, ICMP, `in*.c`, raw IP | 16352 | 894 |
+| UDP | 2268 | 132 |
+| `net` without SLIP | 5900 | 304 |
+| SLIP | 3178 | 72 |
+| all | 61676 | 2340 |
+
+Beside it 1715 bytes of global variables without a value and 168 of bss, and 35772 bytes for the mbufs and clusters of 2.11BSD. Still missing: `in_cksum` (assembler on the PDP-11, to be written for the Z8000), the calls
+between network and kernel (`sys_net.c`), `select`.
+
+**What the tools do not take as it is:**
+
+- `/lib/cpp` stops ("too much defining", "no space"): its table of names and values has 16000 bytes (`SBSIZE`), the macros of a file need 8.8 to 21 KB. For the trial the cpp of Linux was used. Remedy: headers of our
+  own without what belongs to the PDP-11 (`net_mac.h`, `machparam.h`, `errno.h` and `signal.h` alone have 4.8 KB); that this is enough is expected, not tried. A larger `cpp` would be the other way.
+- `uipc_syscalls.c`: "dimension table overflow" in the compiler (`DIMTABSZ` 950); cut into two files it compiles.
+- `splx` as a store to a fixed address: "mapn: tag 2 not found" (issue #705). We need a function `splx` anyway.
+
+**What must be changed for segmented addresses:**
+
+- `mbuf.h`: `dtom`, `mtod`, `mtocl`, `cltom`, `MTOCL`, `MCLGET` go through an `int`. Rewritten over `long` and `caddr_t` they compile.
+- `struct mbuf` would have 132 bytes instead of 128, as its pointers are longer, and `dtom` would fail. With `MMINOFF` 10 and `MTAIL` 4 it has 128 again and 114 bytes of data (118 there). All control blocks still
+  fit into one: `tcpcb` 106 (the largest), `socket` 86, `rawcb` 78, `in_ifaddr` 66, `inpcb` 56, `rtentry` 46.
+- More casts of pointers to `int`: `uipc_mbuf.c` (3 places), `tcp_subr.c`, `if_sl.c`, and pointers handed over as `int` in `tcp_usrreq.c`, `udp_usrreq.c`, `raw_usrreq.c` (there also values handed over as
+  pointers).
+- `ih_pad` and its uses go: `struct ipovly` has 20 bytes as `struct ip`, as expected.
+- `ENDIAN BIG` gives the right order of the bit fields (`ip_v` is the high half of the byte, looked at in the code) and makes `ntohs` and the others empty.
+- `SB_MAX` must be 8192, as for the PDP-11: 64 KB do not fit into an `int`.
+
+**Names.** The kernel is linked with `-Ns`, 8 characters with the underscore. 12 groups clash, more than the rough search found: in_pcbd, sbappen, getsock, ifa_ifw, soisdis, soiscon, soconne, tcp_ctl, tcp_usr, tcp_ini,
+tcp_out, ipforwa. With `mfree` (a list of the mbufs there, a function here) one clashes with our kernel, and `time` is a `struct timeval` there, a `long` here. Remedy: `#define` with short names in one header.
+
+**The kernel stack** has about 1570 bytes. The frames of the network are small: `slstart` 158, `tcp_input` 80, `ip_output` 76, `sosend` 62. Added up along the calls (by script over the code of network and kernel;
+calls through tables only where entered by hand, so the drivers of the disks are missing):
+
+| Way | bytes |
+|---|---|
+| deepest system call today (`open`, with the entry) | about 400 |
+| the network's input as an interrupt on top (`ipintr` down to `slstart`) | about 630 |
+| an interrupt of the terminals on top | about 200 |
+| one more device | about 150 |
+| together | about 1390 |
+
+It fits by estimate, with less than 200 bytes to spare. 2.11BSD gave the network a stack of its own of 1024 bytes and the kernel 2048 (`machparam.h`).
 
 ## Decisions
 
@@ -133,5 +187,6 @@ a stack of its own for the network, or a larger `USIZE` (costs memory per proces
 
 ## Log
 
+- 2026-12-26: step 2 done: 61676 bytes of text, compiled with the shipped `scc`; what cpp, the compiler and the segmented addresses ask for.
 - 2026-12-25: step 1 done: segments 10 to 13 for the network, 1 MB is enough; the kernel stack is a question for steps 2 and 8.
 - 2026-12-25: planned; the branch and the worktree made (8dcc31e68).
