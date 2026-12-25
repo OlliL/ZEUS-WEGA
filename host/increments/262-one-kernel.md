@@ -155,6 +155,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
 - 15, subr.c: `timeout()` as ZEUS with NCALL 100 (WEGA writes behind the full table: issue #738, Fixed Bugs). `getsw` of ZEUS takes the place of the stand-in in sys4.c, `c_switch` stays 0 under `#ifdef WEGA`. New for WEGA (owner):
   `getsw` tells whether the clock module and the card of the second CPU are there, as bits of `c_spare1` (0x01, 0x02; ZEUS sets the field to 0, the free bits beside `c_fpp` it leaves unset). Clock module: `inb(0xfef1) == 0xbf`;
   card: one byte of its RAM (0x700000) written, read and put back, once at the start. MAME has the clock module, not the card: that one needs a real machine (2026-12-25).
+- 16, `clokint` and `segvint` of trap.c: ZEUS leads, no `#ifdef` in `clokint` (WEGA counts idle and kernel time the wrong way round: issue #739, Fixed Bugs); WEGA's event.s gets `reti0` (its `reti`) and an empty `reti1`, `cpu2clk` stays
+  there behind `clokint`. `segvint`: the way of ZEUS, WEGA keeps its output (state and MMU, "User seg. violation" on the console) under `#ifdef WEGA`. In MAME: `timex` before and after (2026-12-25).
 
 ## Log
 
