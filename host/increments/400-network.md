@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 7 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 8 done, in step 8 one decision open. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -57,8 +57,7 @@ Expected, to be proved in the concept:
 5. [x] **Files that are no inodes.** Done 2026-12-26: "Files that are no inodes" below.
 6. [x] **select.** Done 2026-12-26: "select" below.
 7. [x] **Pseudo terminals.** Done 2026-12-26: "Pseudo terminals" below.
-8. [ ] **Interrupts and time.** What replaces `splnet`, `splimp` and the software interrupt of the PDP-11; the slow and fast timers of the protocols on `timeout`.
-   With it the kernel stack: about 1570 bytes per process (see "Segments and memory").
+8. [x] **Interrupts and time.** Done 2026-12-26: "Interrupts, time and the kernel stack" below; the owner decides on the size of the stack.
 9. [ ] **The interfaces.** The driver interface (`struct ifnet`) is laid out for SLIP and Ethernet. Ethernet: what an NE2000 compatible card (DP8390) asks of the kernel: its interrupt, its ports, the copy between its
    memory and the mbufs, packets of 1514 bytes in clusters of 1 KB; the card itself and its driver get an increment of their own. SLIP: Where it hooks into the tty driver (ZEUS has a table of line disciplines, `linesw` in `conf1.c`, with one entry; `sio.c` calls it for every character received, `c_line` of
    termio chooses the entry: SLIP could be the second); which serial line; the speed it reaches.
@@ -177,7 +176,7 @@ calls through tables only where entered by hand, so the drivers of the disks are
 | one more device | about 150 |
 | together | about 1390 |
 
-It fits by estimate, with less than 200 bytes to spare. 2.11BSD gave the network a stack of its own of 1024 bytes and the kernel 2048 (`machparam.h`).
+It fits by estimate, with less than 200 bytes to spare. (Too low: the input on top of a sending call was not counted. Step 8 has the right sum.) 2.11BSD gave the network a stack of its own of 1024 bytes and the kernel 2048 (`machparam.h`).
 
 ## The state of 2.11BSD
 
@@ -389,7 +388,7 @@ A pseudo terminal is a pair of devices: `telnetd` holds the master, the shell of
 |---|---|
 | Entries | two new lines in `cdevsw`, master (`ptc`) and slave (`pts`) as in BSD. The major numbers are fixed when WEGA's table comes in |
 | Names | `/dev/ptyp0` and `/dev/ttyp0` on, as in BSD: `telnetd` looks for them by itself. They fit into the 8 characters of utmp |
-| Number | constant `NPTY` in `sysparm.h`; proposal 8 (BSD 16) |
+| Number | constant `NPTY` in `sysparm.h`: 8 (owner; BSD 16) |
 | Memory | `struct tty` 64 bytes (measured with `scc`), 80 with the fields of `select` and the window; with the state of the pty about 100 for each, in segment 12 |
 | Output of the slave | `t_proc` is `ptsproc`: where a serial line sends a character, it wakes the reader of the master |
 | Input of the slave | what is written to the master goes through `ttin`, as characters of a line do: echo, erase, `^C` as usual |
@@ -434,10 +433,66 @@ At the end `telnetd` gets `SIGCLD`, clears the entry in utmp and gives the devic
 
 About 400 lines for the driver, 40 in the terminal code, 40 in `login`, 20 changed in `telnetd` (estimated).
 
+## Interrupts, time and the kernel stack
+
+Step 8, 2026-12-26. Read in the sources; the frames of the stack taken from compiled code by script, nothing run.
+
+**How BSD does it.** The driver puts a received packet into a queue and asks for a software interrupt of the PDP-11 (`schednetisr`). `netintr` then handles the queue, above the processes and below the devices. `splnet` holds it off, `splimp`
+holds off the devices too. It has a stack of its own.
+
+**What we have.** One level only: vectored interrupts allowed or not (`evi`, `dvi`, `rvi`). There is no software interrupt.
+
+**A stack of its own is not possible.** The C compiler reads local variables and arguments through the fixed segment of the stack (`_stkseg`, 3E), only the offset comes from `r15`. A stack in another segment gives wrong values in every C
+function, also in the interrupts that come meanwhile. And 3E always shows the memory of the running process, with `_u` in it.
+
+**So the input of the network is a process of the kernel**, `netproc`, like process 0 (`sched`) without a program:
+
+- `main()` makes it with a second `newproc()` after `init` (so `init` stays process 1). It is never swapped (`SSYS`) and sleeps with a priority at which signals do not count.
+- `schednetisr` of BSD stays; only `setsoftnet` in `netisr.h` becomes a `wakeup`. `netproc` runs the loop of `net_trap.s`: `ipintr`, `rawintr`, until `netisr` is empty.
+- Its priority is above that of every program. When a packet comes while a program runs, the end of the interrupt switches to it at once (`runrun`); when the kernel works for a process, at the end of the call or when that sleeps.
+- Our kernel never takes the processor from a process inside the kernel. So `netproc` and a system call never meet in the data of the network, except where BSD sleeps too.
+
+| BSD | here |
+|---|---|
+| `splnet()` | changes nothing, returns the state |
+| `splimp()`, `splhigh()` | `dvi()` |
+| `splx(s)` | `rvi(s)` |
+
+The BSD files stay as they are here; interrupts are only off for the short stretches under `splimp` (queues and mbufs), so no character of a serial line gets lost.
+
+**Time.** The four periodic functions (`pfslowtimo` 2 times, `pffasttimo` 5 times a second, `if_slowtimo` each second, `arptimer` each minute) hang on `timeout()`. That calls them inside the clock interrupt with interrupts off, and
+`tcp_slowtimo` may send a packet from there: too long for the serial lines. The macro `TIMEOUT` of `net_mac.h` puts a small function in between that only notes the call and wakes `netproc`. The time as `struct timeval` (`nettime`) is
+made from `time` and `lbolt`.
+
+**The kernel stack.** The deepest ways with the network, in bytes (estimated; indirect calls entered by hand):
+
+| Part | bytes |
+|---|---|
+| system call `sendto` or `send` down to `slstart` (`sendit` alone has a frame of 314), with the entry | about 980 |
+| clock, terminal and one more device on top of each other, with their entries | about 560 |
+| together, with `netproc` | about 1540 |
+| the same without `netproc`, with the input as an interrupt on top | about 2170 |
+| free today; with the signals of step 4 | 1570; 1370 |
+
+So the stack must grow in any case:
+
+| | `USIZE` | free | to spare | cost |
+|---|---|---|---|---|
+| **with `netproc` (proposal)** | 14 clicks | about 1880 | about 340 | 512 bytes for each process, once 3584 for `netproc` |
+| without, input as an interrupt | 16 clicks | about 2390 | about 220 | 1024 bytes for each process |
+
+With 20 processes the proposal costs about 14 KB of the 1 MB. `_u` moves from F400 to F200: `USIZE` and `UBASE` in `param.h`, four constants in `mch.s`. `adb`, `pstat`, `ps`, `crash` are compiled anew (they are anyway, for
+`struct user`); old core files do not fit the new `adb`.
+
+As these are estimates, a test kernel fills the stack of each process with a pattern at its start and reports how much was used. If the space is not enough, `sendit` can take its two mbufs from the pool instead of the stack.
+
+About 150 lines of our own (estimated).
+
 ## Decisions
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
+- 2026-12-26 (owner): 8 pseudo terminals.
 - 2026-12-26 (owner): the concept becomes a document of its own with UML diagrams, in `concepts/`, written as step 10; the former steps 10 to 12 are 11 to 13.
 - 2026-12-26 (owner): the base is 2.11BSD at patch level 500, not 431.
 - 2026-12-26 (owner): no UNIX domain sockets for now. The system is a server too: `inetd`, `telnetd`, `ftpd`.
@@ -457,6 +512,7 @@ About 400 lines for the driver, 40 in the terminal code, 40 in `login`, 20 chang
 
 ## Log
 
+- 2026-12-26: step 8 done: the input of the network as a kernel process, as a stack of its own is not possible; the stack grows from 12 to 14 clicks (proposal).
 - 2026-12-26: step 7 done: the pty driver of BSD on our terminal code; what `login` and `telnetd` need.
 - 2026-12-26: step 6 done: `select` of BSD; new for it `untimeout`, `selwakeup`, a column in `cdevsw`.
 - 2026-12-26: the base changed from patch level 431 to 500 (owner): all units compile, 612 bytes of text less; steps 2 and 3 brought up to date.
