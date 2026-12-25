@@ -60,7 +60,7 @@
  },
  "coverage": {
   "measured": "2026-12-25",
-  "reached": 242,
+  "reached": 273,
   "of": 351,
   "functions": {
    "main": {
@@ -70,11 +70,12 @@
     "reached": "29/40"
    },
    "score": {
-    "reached": "0/35"
+    "reached": "19/35"
    },
    "delete": {
-    "reached": "0/13"
+    "reached": "12/13"
    }
-  }
+  },
+  "reason": "The score with a right answer: with the clock standing it prints 0.0 seconds and never ends (issue #748)."
  }
 }

@@ -193,3 +193,55 @@ stdin: t.in
 -- case
 step: craps
 stdin: t.in
+
+== bank
+# how_many, broke: markers are paid back (more than there are, more than the money, one), the bank is broken; the house takes
+# its markers back (the dice of this clock are known: a bet with - wins when the dice lose)
+-- t1.in
+n
+2000
+y
+-2000
+y
+-1000
+y
+x
+5
+2
+1
+1000
+n
+-2000
+y
+2000
+-4000
+8000
+-16000
+32000
+64000
+n
+-- t2.in
+n
+2000
+y
+-2000
+y
+-2000
+y
+2
+1
+2000
+n
+-4000
+n
+8000
+n
+-16000
+n
+32000
+-- case
+step: craps
+stdin: t1.in
+step: craps
+stdin: t2.in
+expect: output contains 'automatically reclaimed'

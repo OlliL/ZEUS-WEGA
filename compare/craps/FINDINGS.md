@@ -16,12 +16,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 367 of 467 instructions of the own code (79 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 449 of 467 instructions of the own code (96 %). The rest: branches that need other dice, the end of the input at single questions.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| broke | 0/16 |  |
-| finish | 25/29 |  |
-| how_many | 38/70 |  |
-| main | 194/240 |  |
+| broke | 14/16 |  |
+| finish | 27/29 |  |
+| main | 228/240 |  |
 | patol | 25/27 |  |

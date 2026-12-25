@@ -17,11 +17,11 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 242 of 351 instructions of the own code (69 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 273 of 351 instructions of the own code (78 %). The score with a right answer: with the clock standing it prints 0.0 seconds and never ends (issue #748).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
-| delete | 0/13 |  |
+| delete | 12/13 |  |
 | getline | 29/40 |  |
 | main | 162/212 |  |
-| score | 0/35 |  |
+| score | 19/35 |  |

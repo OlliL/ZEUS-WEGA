@@ -51,24 +51,22 @@
  },
  "coverage": {
   "measured": "2026-12-25",
-  "reached": 367,
+  "reached": 449,
   "of": 467,
   "functions": {
    "main": {
-    "reached": "194/240"
+    "reached": "228/240"
    },
    "finish": {
-    "reached": "25/29"
+    "reached": "27/29"
    },
    "broke": {
-    "reached": "0/16"
-   },
-   "how_many": {
-    "reached": "38/70"
+    "reached": "14/16"
    },
    "patol": {
     "reached": "25/27"
    }
-  }
+  },
+  "reason": "The rest: branches that need other dice, the end of the input at single questions."
  }
 }

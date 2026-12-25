@@ -27,7 +27,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 751 of 907 instructions of the own code (83 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 751 of 907 instructions of the own code (83 %). Never called: functions of the shared objects of uucp that this program does not use; the rest: errors of the lock and log files.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

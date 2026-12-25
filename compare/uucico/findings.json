@@ -1214,6 +1214,7 @@
    "pkoff": {
     "reached": "0/1"
    }
-  }
+  },
+  "reason": "Never called: functions of the shared objects of uucp that this program does not use, the packet driver of the kernel (pkon, pkoff); the rest: errors of system calls and of the line."
  }
 }

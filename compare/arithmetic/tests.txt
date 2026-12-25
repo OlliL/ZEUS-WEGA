@@ -113,3 +113,23 @@ abc
 -- case
 step: arithmetic x 5
 stdin: t.in
+
+== interrupt
+# delete: ^C at the first question, then after an answer (the score; none is right)
+-- case
+machine: console tty
+step: arithmetic 5
+  operator: at '=' type '\177'
+step: arithmetic 5
+  operator: at '=' type '99\n'
+  operator: at 'What?' type '\177'
+
+== large
+# main: a range that is too large; no operator that is known: +
+-- t.in
+0
+\000
+-- case
+step: arithmetic 200
+step: arithmetic x/
+stdin: t.in

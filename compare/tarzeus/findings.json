@@ -346,6 +346,7 @@
    "openerr": {
     "reached": "14/21"
    }
-  }
+  },
+  "reason": "Never called: the signals (onintr, onquit, onhup, onterm); the rest: errors of the tape (readtape, writetape, backtape)."
  }
 }
