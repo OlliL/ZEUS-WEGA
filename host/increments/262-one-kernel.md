@@ -160,6 +160,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
 - 17, the hardware in trap.c and main.c: `fppeint`, `fppinit`, the check for FPP or emulator, `ct1int`, `ct3int`, `cerrint` under `#ifdef ZEUS`. `resctc` is common: the same CTC, channel and values, only the address differs, a constant
   of each `sys/param.h` (STEPCTC: ZEUS 0xffa7, WEGA 0xffaf; 0xffa7 is the control port of the disk's PIO on the P8000); `resstep` of WEGA's event.s goes. `nmint`: WEGA keeps its own under `#ifdef WEGA` (a memory error in user mode ends
   only the program, the second CPU) and gets the line "INTERRUPTED IN ..." of ZEUS for the NMI key. The names of ZEUS (`evntent`, `unimins`, `privins`: the same 7 characters, event.s stays). In MAME: the NMI key, single step with adb (2026-12-25).
+- 18, prf.c and the texts of trap.c: ZEUS leads, also the texts of a panic (Changed Behaviour: the WEGA-Systemhandbuch 6.2 names the old ones); `pr_seg` with the right size. Under `#ifdef WEGA`: the bell (`\007`) of `panic` and
+  `deverror`, the warning of `spurint`, `proc_disp` with its device names, `prtmmu`. A fault of ZEUS found: `proc_disp` leaves out the first segment (issue #741). In MAME: the NMI key (2026-12-25).
 
 ## Log
 
