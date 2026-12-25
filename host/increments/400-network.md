@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 4 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 5 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -54,7 +54,7 @@ Expected, to be proved in the concept:
 2. [x] **The size of the code.** Done 2026-12-26: "The size of the code" below. About 65000 bytes of text with ARP and Ethernet; it compiles with the shipped `scc`.
 3. [x] **What is taken.** Done 2026-12-26: "What is taken" and "Near to 2.11BSD" below.
 4. [x] **The system calls.** Done 2026-12-26: "The system calls" below.
-5. [ ] **Files that are no inodes.** How read, write, close, ioctl, fstat, dup and fork reach a socket through `struct file`; every place that uses `f_inode`. What programs that read the table (crash, pstat) see.
+5. [x] **Files that are no inodes.** Done 2026-12-26: "Files that are no inodes" below.
 6. [ ] **select.** For terminals, ptys, pipes and sockets; the time limit; the collision of two waiting processes. It touches the most existing code.
 7. [ ] **Pseudo terminals.** For `telnetd` also the packet mode (`TIOCPKT`), `TIOCNOTTY` and `login -h`, which our `login` does not have. `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
 8. [ ] **Interrupts and time.** What replaces `splnet`, `splimp` and the software interrupt of the PDP-11; the slow and fast timers of the protocols on `timeout`.
@@ -262,6 +262,41 @@ decides which, not whether.
 
 **Error numbers.** 35 to 38 are taken here by others than in BSD. The errors of the network (`EWOULDBLOCK`, `EADDRINUSE`, `ECONNREFUSED` ...) get numbers from 40 on, `perror` their texts.
 
+## Files that are no inodes
+
+Step 5, 2026-12-26. Read in the sources of ZEUS and 2.11BSD, nothing tried.
+
+**`struct file`** gets a field `f_type` at its end (12 bytes become 14, 350 bytes for the 175 files). 0 is a file with an inode as today, `DTYPE_SOCKET` a socket; `falloc()` sets it to 0. The pointer to the socket shares its place with
+the position (`f_un`), which a socket does not have; `f_inode` is 0 for a socket. With `f_socket` and `f_data` as macros the names are those of BSD, so `uipc_syscalls.c` needs no change here.
+The table of functions of BSD (`Fops`) is not taken: with two kinds, a test for the socket is smaller and leaves the way of the files as it is.
+
+**Every place that uses a file**, each with a test for the socket in front, under `#ifdef INET`:
+
+| Place | A socket there |
+|---|---|
+| `sys2.c` `rdwr` (`read`, `write`; `sread` and `swrite` come here too) | `soreceive`, `sosend` with a `struct uio` made here. When a signal ends the waiting after a part of the data, the call returns that part, as in `rwuio` of BSD |
+| `sys2.c` `seek` | `ESPIPE`, as for a pipe |
+| `fio.c` `closef` | first of all, before `unlock(f_inode)`: the last close calls `soclose`; before it the count goes down as usual |
+| `fio.c` `closef`, the search for others with the same device | sockets are skipped, they have no inode to look at |
+| `sys3.c` `fstat` | a structure of its own: type socket (`0140000`), size 0 |
+| `sys3.c` `ioctl` | `soo_ioctl`; also from the new call with the `long` command, which copies the argument in and out by the size in the command |
+| `sys3.c` `fcntl`, setting the flags | `FNDELAY` also sets `SS_NBIO` in the socket |
+| `lock.c` `lkfront` (`lkdata`, `unlk`) | `EINVAL`; today it would print "PANIC ip null in lkfront" |
+
+Nothing to do: `getf`, `ufalloc`, `dup`, the copying in `fork` (count of the file), closing in `exec` and `exit` (`closef`), `lock.c:267` (compares the inode only). That a signal cannot end `soclose` in the middle of an `exit`
+follows from `exit` itself, which ignores all signals first.
+
+**What the BSD files expect of the kernel** goes into the header of our own (step 3, rule 3):
+
+- `copyin` and `copyout` have the same arguments, but give -1 after a fault, BSD an error number: a macro makes `EFAULT` of it.
+- `setjmp(&u.u_qsave)` is our `save(u.u_qsav)`. Our `sleep` ends a waiting process in the same way as the old one of BSD, by a jump to `u_qsav`, so the three places in `uipc_syscalls.c` work as they are.
+- `struct stat` of BSD has a field more (`st_blksize`), which TCP writes. The network keeps the structure of BSD for itself, `fstat` fills ours.
+
+**Programs that read the table:** `pstat` and `crash` are compiled anew for the longer structure; both already print a file without an inode without following the pointer. `z.c` holds the size by hand (`boop[12]`). Showing the kind of the
+file in both is a small extension for later.
+
+About 60 lines in four files of the kernel (estimated).
+
 ## Decisions
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
@@ -283,6 +318,7 @@ decides which, not whether.
 
 ## Log
 
+- 2026-12-26: step 5 done: sockets in `struct file`, eight places in `sys2.c`, `sys3.c`, `fio.c`, `lock.c`.
 - 2026-12-26: step 4 done: the calls of the network from 128 on in a table of their own, the signals as in the kernel of 2.11BSD.
 - 2026-12-26: step 3 done: what is taken, file by file; near to 2.11BSD, about 20 lines of 12077 to change.
 - 2026-12-26: ARP and Ethernet taken in (owner): 3238 bytes of text more.
