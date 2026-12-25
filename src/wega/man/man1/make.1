@@ -7,7 +7,7 @@ make \- Wartung und Aktualisierung von Programmen
 .SH SYNTAX
 .B make
 [
-.B -bdeikmnpqrst
+.B -bBdegikmnpqrsSt
 ] [ \-f 
 .I makefile
 ] [
@@ -154,6 +154,16 @@ abhaengt.
 .B \-b
 Kompatibilitaetsmodus fuer alte Make-Dateien.
 .TP
+.B \-B
+Hebt die Option
+.B \-b
+auf.
+.TP
+.B \-B
+Hebt die Option
+.B \-b
+auf.
+.TP
 .B \-d
 Debug-Modus.
 Ausgabe detailierter Informationen ueber Dateien und Zeiten,
@@ -174,6 +184,12 @@ kennzeichnet die Standardeingabe.
 Der Inhalt von
 .I makefile
 setzt sich ueber die eingebauten Regeln hinweg.
+.TP
+.B \-g
+Nicht vorhandene Dateien werden mit $(GET) aus den SCCS-Dateien geholt.
+.TP
+.B \-g
+Nicht vorhandene Dateien werden mit $(GET) aus den SCCS-Dateien geholt.
 .TP
 .B \-i
 Der Fehlercode, der von aufgerufenen Kommandos 
@@ -212,6 +228,16 @@ Es erfolgt kein Ausgabe der Kommandozeile vor der Abarbeitung.
 Dieser Modus wird auch eingetragen, wenn der Zielname
 .B \&.SILENT:
 in der Beschreibungsdatei erscheint.
+.TP
+.B \-S
+Hebt die Option
+.B \-k
+auf.
+.TP
+.B \-S
+Hebt die Option
+.B \-k
+auf.
 .TP
 .B \-t
 Das Datum der Zieldateien wird mittels

@@ -5,7 +5,7 @@
 .SH NAME
 chkin \- Aufnahme einer Datei in die QCV-Steuerdatei
 .SH SYNTAX
-\fBchkin \fR[\fB-r\fR] [\fB-b\fR] [\fB-c \fIcomment\fR] [\fB-d \fIdir\fR] \fIfile\fR ...
+\fBchkin \fR[\fB-r\fR] [\fB-b\fR] [\fB-v \fIrel.lev\fR] [\fB-c \fIcomment\fR] [\fB-d \fIdir\fR] \fIfile\fR ...
 .SH BESCHREIBUNG
 \fBChkin\fR uebernimmt eine Quelldatei in die zugehoerige
 QCV-Steuerdatei (Steuerdatei des einfachen Quellcodeverwaltungssystems, siehe
@@ -70,6 +70,9 @@ Holt die Quelldatei vom angegebenen Directory.
 .TP
 .B \-r
 Die Quelldatei wird geloescht und nicht durch eine Readonly-Datei ersetzt.
+.TP
+\fB\-v \fIrel.lev\fR
+Die Datei wird mit der angegebenen Versionsnummer aufgenommen.
 .SH DATEIEN
 .nr I 20n
 .in +\nIu

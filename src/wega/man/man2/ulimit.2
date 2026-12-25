@@ -26,8 +26,7 @@ Das Limit der Dateigroesse des Prozesses wird zurueckgegeben.
 Das Limit wird in Einheiten von 512-Byte-Bloecken angegeben.
 Der Child-Prozess erbt dieses Limit.
 Dateien beliebiger Groesse koennen gelesen werden.
-Das Standard-Limit fuer die Groesse
-beschreibbarer Dateien betraegt 5000 Bloecke.
+Bevor ein Limit gesetzt wurde, ist der Wert 0.
 .TP 3
 .B 2
 Das Limit fuer die Dateigroesse des Prozesses wird auf den Wert
@@ -53,6 +52,9 @@ Nach erfolgreicher Ausfuehrung wird ein nichtnegativer Wert zurueckgegeben.
 Sonst wird der Wert \-1 zurueckgegeben und
 .B errno
 wird zur Anzeige des Fehlers gesetzt.
+.SH EINSCHRAENKUNGEN
+Das Limit wird gespeichert und vererbt, ein Schreiben ueber das Limit hinaus
+wird aber nicht verhindert.
 .SH SIEHE AUCH
 brk(2), write(2).
 .SH ASSEMBLER

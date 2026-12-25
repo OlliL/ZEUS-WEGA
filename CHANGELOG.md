@@ -329,6 +329,17 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ### wega: src/wega, the sources only WEGA has
 
+#### wega/man
+
+##### New Features
+
+- German manual pages for the programs that are new in WEGA (clear, last, leave, learn, which, uustat, uuto, the games in section 6, ff, killall ...) and for some that never had one
+  (echo, time, greek, dial, checklist, hier ...); `whatis` and `apropos` find them. 300 and 450 are shown with `man '~300'` and `man '~450'`.
+
+##### Changed Behaviour
+
+- The German pages of the programs that changed (uucp, cc, ed, cpio, df, xq, crypt(3) ...) describe them as they are now.
+
 #### wega/uts
 
 ##### New Features

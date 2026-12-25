@@ -1,20 +1,16 @@
-menu (5)                - Format der Menue-Spezifikationsdatei
-alias (1C)              - ersetzt ein Wort durch ein Kommado oder eine Kommandokette
-zmprint (1)             - Menuedokumentation
-getpid (2)              - Erhalten der Process-ID 
-getpgrp (2)             - Erhalten der Gruppen-Prozess-ID 
-getppid                 - Erhalten der Parent-Prozess-ID
-ulimit (2)              - Erhalten und Setzen von Nutzerlimits
+300, 300s (1)           - Behandlung der Sonderfunktionen der DASI-Terminals 300 und 300s
+450 (1)                 - Behandlung der Sonderfunktionen des DASI-Terminals 450
 GETTY (M)               - Setzen des Terminal-Modus
 INIT (M)                - Initialisierung der Prozesssteuerung
 INTRO (1)               - Beschreibung der Kommandos (Sektion 1)
 LOAD (1)                - Datenuebertragung in den P8000-In-Circuit-Emulator
 SEND (1)                - Auslagern aus dem P8000-Emulator
-sld (1)                 - Segmentierter U8001-Lader
+SYS (3)                 - Ausfuehrung der Systemrufe eines Entwicklungsmoduls
 a.out (5)               - Ausgabedatei des P8000-Laders
 a64l, l64a (3)          - Konvertierung zwischen long und ASCII-Darstellung
 abort (3)               - Erzeugen eines Fehlers durch IOT-Trap
 abs (3)                 - Absoluter Betrag ganzer Zahlen
+abs, atoi, close, creat, exit, getc, getchar, goodmagic, length, longswap, lseek, open, printf, putc, putchar, read, swab, swap, write (3) - Bibliothek fuer U8000-Entwicklungsmodule 
 access (2)              - Bestimmung der Zugriffsrechte und Verfuegbarkeit
 acct (2)                - Ein- bzw. Ausschalten der Abrechnung
 acct (5)                - Dateiformat fuer Prozessabrechnung
@@ -25,22 +21,31 @@ acctcon (M)             - Login-Zeitabrechnung
 acctmerg (M)            - Kombinieren oder Addieren von Gesamtabrechnungsdatensaetzen
 acctprc (M)             - Prozessabrechnung
 acctsh (M)              - Shell-Prozeduren fuer die Abrechnung
+acucap (5)              - Eigenschaften der automatischen Waehlgeraete
+acutype (5)             - Konfiguration der automatischen Waehlgeraete
 adb (1)                 - debugger
 adduser (M)             - Benutzer im System einrichten
 admin (1)               - Erzeugen und Verwalten von SCCS-Dateien
+adventure (6)           - Abenteuerspiel
+agetent, agetnum, agetflag, agetchar, agetstr, getconfig, get_acap, bld_telno (3)   - Routinen fuer automatische Waehlgeraete
 alarm (2)               - Eintragen des Signals nach einer angegebenen Zeit
+alias (1C)              - ersetzt ein Wort durch ein Kommado oder eine Kommandokette
 any, anystr, balbrk, cat, clean_up, curdir, dname, fatal, fdfopen, giveup, imatch, index, lockit, move, patoi , patol, rename, repeat, satoi, setsig1, setsig, sname, strend, substr, trnslat, unlockit , userdir, userexit, username, verify, xalloc, xcreat, xfree, xfreeall, xlink,  xmsg, xopen, xpipe, xunlink, xwrite, zero, zeropad (3)          - Funktionen der pwb-Bibliothek
 apropos (1)             - sucht Kommando-Beschreibungen mittels Schluesselwort
 ar (1)                  - Archiv- und Bibliotheksverwalter
 ar (5)                  - Dateiformat fuer Bibliotheken
+arithmetic (6)          - Kopfrechnen ueben
 as (1)                  - PLZ/ASM Assembler
+ascii (7)               - Tabelle des ASCII Zeichensatzes
 assert (3)              - Programmverifikation
 at (1)                  - Kommandoausfuehrung zu einem angegebenen Zeitpunkt
 atof, atofs, atofd, _atof, atoi, atol (3)   - Konvertierung ASCII in Zahlen
 awk (1)                 - Sprache zur Suche und Verarbeitung von Zeichenketten
+backgammon (6)          - das Spiel Backgammon
 banner (1)              - Herstellung von Deckblaettern
 basename, dirname (1)   - Abtrennen von Teilen von Dateinamen
 bc (1)                  - Arithmetiksprache mit waehlbarer Genauigkeit
+bcheck (1)              - Pruefen der Indexdateien von C-ISAM
 bcmp (1)                - Vergleich zweier Dateien
 bd (1)                  - hexadezimaler Byte-Dump
 bdiff (1)               - diff-Programm fuer sehr grosse Dateien
@@ -58,6 +63,7 @@ cc (1)                  - C-Compiler
 cd (1C)                 - Wechsel des Arbeitsdirectorys
 cdc (1)                 - Aendern des Delta-Kommentars eines SCCS-Deltas
 chdir (2)               - Aenderung des Standarddirectory
+checklist (5)           - Liste der Dateisysteme fuer fsck(M)
 chgrp (1)               - Aendern der Gruppenzugehoerigkeit
 chkdiff (1)             - Ausgabe der Unterschiede zwischen Versionen einer Quelldatei
 chkin (1)               - Aufnahme einer Datei in die QCV-Steuerdatei
@@ -71,6 +77,7 @@ chown (2)               - Veraendern des Eigentuemers und der Gruppe einer Datei
 chown, chgrp (M)        - Eigner / Gruppe einer Datei aendern
 chroot (2)              - Veraendern des Root-Directory
 chroot (M)              - Wechseln des root-Directorys fuer ein Kommando
+clear (1)               - Loeschen des Bildschirms
 close  (2)              - Schliessen einer Datei
 clri (M)                - Loeschen eines Inodes
 cmp (1)                 - Vergleich zweier Dateien
@@ -80,15 +87,17 @@ col (1)                 - Filter fuer die Druckerausgabe nach Bearbeitung mit nr
 comb (1)                - Reorganisation von SCCS-Dateien
 comm (1)                - Vergleich zweier sortierter Dateien
 continue (1C)           - C-SHELL Steueranweisung 
+copydisk (1)            - Disketten kopieren
 core (5)                - Format der Speicherabbilddatei
 cp (1)                  - Kopieren einer Datei in eine andere oder in ein Directory
 cpio (1)                - Schreiben/Lesen von Dateien in/aus Dateiarchiven
 cpio (5)                - Format des cpio-Archivs
+craps (6)               - das Wuerfelspiel Craps
 creat  (2)              - Erzeugen einer neuen Datei
 cref (1)                - Erstellung einer Quellverweisliste
 cron (M)                - Uhr-Daemon
 crypt (1)               - Codieren/Decodieren
-crypt, setkey, encrypt (3)  - Verschluesseln und Entschluesseln
+crypt, encrypt (3)      - Verschluesseln und Entschluesseln
 csh, (1)                - Kommandointerpreter mit C-aehnlicher Syntax
 cshrc, cshprofile, login (5)    - Errichtung einer Nutzerumgebung
 csplit (1)              - zerteilt eine Datei entsprechend den angegebenen Argumenten
@@ -113,13 +122,17 @@ delta (1)               - Erstellen eines Deltas fuer eine SCCS-Datei
 deroff (1)              - streicht nroff/troff, tbl, und eqn Anweisungen
 devnm (M)               - Geraetenamen ermitteln
 df (M)                  - Anzahl der freien Diskbloecke ermitteln
+dfilter (1)             - Filter fuer die Druckerausgabe nach Bearbeitung mit nroff
+dial, undial (3)        - Herstellen einer Verbindung ueber eine Terminalleitung
 diff (1)                - vergleicht zwei Textdateien auf Unterschiede
 diff3 (1)               - 3-Wege Vergleich unterschiedlicher Dateien
 diffmk (1)              - Kennzeichnung von Differenzen zwischen Dateien
 dir (5)                 - Directory-Format
 dircmp (1)              - Directoryvergleich
 disasm, disinit (3)     - Rueckuebersetzen von U8000-Assemblerbefehlen 
+dmalias (7)             - Alias-Vereinbarungen fuer U8000-Entwicklungsmodule
 dog (1)                 - gesteuertes Ausgabefilter fuer das Terminal
+dos (1)                 - Zugriff auf DCP-Dateien
 down (M)                - Abfahren des Systems
 dqueuer (M)             - Ausfuehren der Warteschlangenauftraege von nq
 du (1)                  - Uebersicht ueber die Plattenbelegung
@@ -127,6 +140,7 @@ dump (M)                - inkrementaler Dateisystemabzug
 dump, ddate (5)         - Inkrementelles Dump-Format
 dumpdir (M)             - Anzeige des Inhaltes eines Dump-Abzugs 
 dup, dup2 (2)           - Duplizieren eines offenen Dateidescriptors
+echo (1)                - Ausgabe der Argumente auf die Standardausgabe
 echo (1C)               - Ausgabe der Argumente an die Standardausgabe (Terminal)
 echo2 (1)               - Ausgabe der Argumente an die Standardfehlerausgabe
 ecvt, _ecvt, fcvt, _fcvt, gcvt, _gcvt (3)   - Ausgabekonvertierung 
@@ -150,6 +164,7 @@ fcntl (2)               - Dateikontrolle
 fcntl (7)               - Dateiueberwachungsoptionen
 fd (4)                  - 5.25" Floppy-Disk-Treiber
 ferror, feof, clearerr, fileno (3)  - Stream-Statusabfragen
+ff (M)                  - Dateinamen und Angaben zu den Dateien eines Dateisystems
 file (1)                - Bestimmen des Dateityps
 filsys, flblk, ino (5)  - Format eines Dateisystems
 find (1)                - Finden von Dateien
@@ -159,6 +174,7 @@ fopen, freopen, fdopen (3)  - Eroeffnen eines Stream
 foreach (1C)            - Schleifensteueranweisung fuer C-Shell Anweisungen
 fork  (2)               - Erzeugen eines neuen Prozesses
 format (1)              - Formatieren einer Diskette im angegebenen Format
+fortune (6)             - Ausgabe eines Spruchs
 fread, fwrite (3)       - gepufferte binaere Ein-/Ausgabe
 frexp, ldexp, modf (3)  - Aufspalten in Mantisse und Exponent 
 fsck (M)                - Konsistenzpruefung und Reparatur von Dateisystemen
@@ -169,31 +185,39 @@ gamma (3)               - Gamma-Funktion
 get (1)                 - Rekonstruieren einer Version aus einer SCCS-Datei
 getNAME (1)             - Ausgabe der Abschnitte NAME des Online-Manuals fuer whatis/apropos Datenbanken
 getc, getchar, fgetc, getw (3)  - Zeichen oder Wort aus einem Stream holen
+getegid (2)             - Erhalten der effektiven Gruppenidentifikation
 getenv (3)              - Wert fuer Namen von Umgebungsvariablen
+geteuid (2)             - Erhalten der effektiven Nutzeridentifikation 
 getfile (1)             - Dateiuebertragung von einem lokalen zu einem Remote-System
+getgid (2)              - Erhalten der Gruppenidentifikation 
 getgrent, getgrgid, getgrnam, setgrent, endgrent (3)    - Informationen aus der Gruppendatei 
 getkey, gonormal, goraw, wbackspace, wbackword, wcolon, wforspace, wforword, wgetword, whelp, whighlight, wleft, wmesg, wmvcursor, wpageback, wpagefor, wresscrn, wright, wsavescrn, wscrolb, wscrolf (3) - Screen-Interface-Bibliothek
 getlogin (3)            - Ermitteln des Login-Namens
 getopt (1C)             - Ueberpruefen von Kommandooptionen
 getopt (3)              - Ermitteln von Optionsbuchstaben aus argv
 getpass (3)             - Lesen eines Passwortes
+getpgrp (2)             - Erhalten der Gruppen-Prozess-ID 
+getpid (2)              - Erhalten der Process-ID 
+getppid                 - Erhalten der Parent-Prozess-ID
 getpw (3)               - Ermittlung des Namens zu einem Nutzer-ID
 getpwent, getpwuid, getpwnam, setpwent, endpwent (3)    - Bereitstellen eines Eintrags aus der Passwort-Datei
 gets (1C)               - Uebernahme einer Zeichenkette von der Standardeingabe
 gets, fgets (3)         - Einlesen einer Zeichenkette aus einem Stream
 getud (1)               - Einlesen von Dateien im P8000-UDOS-Format von den Floppy-Disk-Laufwerken des Grundgeraetes
 getuid (2)              - Erhalten der Nutzeridentifikation 
-getgid (2)              - Erhalten der Gruppenidentifikation 
-geteuid (2)             - Erhalten der effektiven Nutzeridentifikation 
-getegid (2)             - Erhalten der effektiven Gruppenidentifikation
+gld (1)                 - Segmentierter U8001-Lader fuer sehr grosse Programme
 glob (1C)               - Ausgabe von Zeichenketten auf dem Terminal ohne Leerzeichen
 goodmagic (3)           - Bestimmung der Gueltigkeit der Magic-Nummer
 gpasswd (1)             - Veraenderung des Gruppenpassworts
+greek (1)               - Auswahl eines Terminalfilters
+greek (7)               - griechische Buchstaben und Sonderzeichen des Terminals TTY 37
 grep, egrep, fgrep (1)  - Durchmustern einer Datei nach einem Zeichenmuster
 group (5)               - Datei fuer Gruppeneintraege
 halt (M)                - schnelles Abfahren des Systems
+hangman, vhm (6)        - Woerter raten
 head (1)                - Ausgabe der ersten Zeilen eines Datenstromes
 help (1)                - Hilfeanforderung
+hier (7)                - Aufbau des Dateisystems
 history (1C)            - Ausgabe der Liste vorher benutzter Kommandos
 hyphen (1)              - Finden von Worten mit Bindestrichen
 hypot, cabs (3M)        - Euklidischer Abstand
@@ -221,6 +245,7 @@ isrelease (3)           - Entriegeln von Datensaetzen einer C-ISAM-Datei
 isrename (3)            - Umbenennen einer C-ISAM-Datei
 isrewcurr (3)           - Ueberschreiben des aktuellen Datensatzes einer C-ISAM-Datei
 isrewrite (3)           - Ueberschreiben eines Records in einer C-ISAM-Datei
+isrio (1)               - Pruefen, ob das Terminal ein RIO-System ist
 isstart (3)             - Selektieren eines Index
 isuniqueid (3)          - Ermittlung einer eindeutigen ID fuer eine C-ISAM-Datei
 isunlock (3)            - Aufheben der Verriegelung einer C-ISAM-Datei
@@ -228,12 +253,17 @@ iswrite (3)             - Schreiben eines Datensatzes in eine C-ISAM-Datei
 itom, madd, msub, mult, mdiv, min, mout, pow, gcd, rpow (3) - Integer-Arithmetik waehlbarer Genauigkeit
 j0, j1, jn, y0, y1, yn (3M) - Bessel-Funktionen
 join (1)                - Verbindung zweier sortierter Dateien nach gleichen Schluesseln
-kill (2)                - Senden eines Signals an einen Prozess
+kdb (M)                 - Ein- und Ausschalten des Kerndebuggers
 kill (1)                - Senden eines Signals an einen Prozess
+kill (2)                - Senden eines Signals an einen Prozess
+killall (M)             - Beenden aller aktiven Prozesse
 l3tol, ltol3 (3)        - Konvertieren zwischen 3-Byte-Integer und long Integer
 labelit (M)             - Dateisystem mit Namen versehen
+last (1)                - Ausgabe der letzten Logins von Nutzern und Terminals
 ld (1)                  - nichtsegmentierter U8000 und 8-bit Lader
 lddbl, ldfloat, ldint, ldlong (3)   - C-ISAM - Laderoutinen
+learn (1)               - rechnergestuetzter Unterricht
+leave (1)               - Erinnerung an einen Zeitpunkt
 lex (1)                 - Generierung einfacher lexikalischer Analysatoren
 line (1)                - Einlesen einer Zeile vom Terminal
 link (2)                - Link (Verbindung) zu einer Datei
@@ -250,7 +280,7 @@ logout (1C)             - Beenden der Login-Sitzung
 look (1)                - Suchen von Zeilen in einer sortierten Datei
 lorder (1)              - Bestimmt Ordnungsrelationen in Objektbibliotheken
 lp (4)                  - Zeilendruckertreiber
-lp, text (M)            - Ausgabeprogramme fuer den Spooler 
+lp, lp_nf, text, text_nf (M)    - Ausgabeprogramme fuer den Spooler 
 lpr  (1)                - Drucker-Spooler
 ls  (1)                 - Ausgabe des Inhaltes eines Directory
 lsearch (3)             - Lineares Suchen und Aktualisieren
@@ -267,6 +297,7 @@ md (4)                  - 5.25" Winchester-Treiber
 mdmctl (2)              - Konfigurieren eines Datenkanals fuer Modem- oder Terminalleitungen
 me (7)                  - Makropaket zur Textformatierung mit nroff/troff
 mem, kmem  (4)          - Speicher
+menu (5)                - Format der Menue-Spezifikationsdatei
 menupath (5)            - Pfadname fuer Menue-Directory
 mesg (1)                - Ermoeglicht oder verbietet Mitteilungen
 mfs, umfs  (M)          - mount-Verbindung  aller Dateisysteme herstellen / loesen
@@ -288,10 +319,12 @@ mnttab (5)              - Tabelle der ueber mount eingebundenen Dateisysteme
 mon.out (5)             - Informationen ueber das Laufzeitprofil
 monitor (3)             - Vorbereitung des Laufzeitprofils
 more, page (1)          - Filter zur Ausgabe von Dateien auf dem Terminal
+motd (5)                - Nachricht des Tages
 mount, umount (2)       - Eingliedern oder Entfernen eines Dateisystems
 mount, umount (M)       - Einbinden und Loesen eines Dateisystems
 ms (7)                  - Makropaket zur Textformatierung mit nroff/troff
 mv  (1)                 - Umlagern oder Umbenennen von Dateien und Directorys
+mv (7)                  - Makropaket fuer Folien und Dias
 mvdir (M)               - Directory umbenennen bzw. verschieben
 ncheck  (M)             - Dateinamen aus Inode-Nummer ermitteln
 newgrp (1)              - Aenderung der Gruppenzugehoerigkeit
@@ -331,6 +364,7 @@ printf, fprintf, sprintf (3X)   - Ausgabeformatierung
 prof (1)                - Anzeige der Profildaten
 profil (2)              - Profil der Ausfuehrungszeit
 profile (5)             - Setzen der Nutzerumgebung bei Login
+prom (1)                - Ausgabe einer Datei an ein PROM-Programmiergeraet
 prs (1)                 - Ausgabe einer SCCS-Datei
 ps (1)                  - Anzeigen des Prozess-Status
 pstat (M)               - Ausgabe von Systemfakten
@@ -345,6 +379,7 @@ pwck, grpck (1)         - Passwort-/Gruppendateikontrolle
 pwd (1)                 - Ausgabe des Namens des aktuellen Directorys
 qcv (5)                 - Quellcodeverwaltungssystem
 qsort (3)               - Schnelles Sortieren
+quiz (6)                - Wissenstest
 quot (M)                - Summieren der Dateisystembelegung durch die Benutzer
 rand, srand (3)         - Zufallszahlengenerator
 ranlib (1)              - Sortierung von Bibliotheken
@@ -391,6 +426,7 @@ signal (2)              - Behandeln oder Ignorieren von Signalen
 sin, cos, tan, asin, acos, atan, atan2 (3)  - trigonometrische Funktionen 
 sinh, cosh, tanh (3)    - hyperbolische Funktionen
 size (1)                - Groesse einer Objektdatei ausgeben
+sld (1)                 - Segmentierter U8001-Lader
 sleep (1)               - Aussetzen der Programmausfuehrung fuer ein Zeitintervall 
 sleep (3)               - Unterbrechung der Abarbeitung
 slink (1)               - Verbinder fuer auslagerbare Objektmodule
@@ -430,9 +466,12 @@ tar  (1)                - Dateiarchivierung
 tar (5)                 - tar-Archivformat
 tbl (1)                 - Formatieren von Tabellen fuer nroff oder troff
 tee (1)                 - Vervielfaetigen der Standardeingabedatei
+term (7)                - Namen von Terminals und Druckern
 termcap (5)             - Datenbasis fuer Terminalfunktionen
+termlist (7)            - Namen und Bezeichnungen der Terminals
 test (1)                - Auswertung von Bedingungen
 tgetent, tgetnum, tgetflag, tgetstr, tgoto, tputs (3)   - Terminalunabhaengige Funktionen
+time (1)                - Zeitmessung fuer ein Kommando
 time (1C)               - Ermittlung der Dauer einer Kommandoausfuehrung
 time, ftime (2)         - Erhalten von Datum und Zeit
 times (2)               - Erhalten der Prozesszeiten
@@ -452,6 +491,7 @@ ttytype (5)             - Terminal-Typentabelle
 types (7)               - Grundlegende Datentypen des WEGA-Betriebssystems
 ud (4)                  - Treiber zur 8-Bit-Koppelsoftware
 uimage (1)              - Umsetzung von Zobj- in a.out-Format
+ulimit (2)              - Erhalten und Setzen von Nutzerlimits
 umask (1C)              - Setzen der Modus-Maske zur Dateierzeugung 
 umask (2)               - Setzen einer Modusmaske fuer Dateierzeugung
 umount (2)              - Ausgliedern eines Dateisystems
@@ -466,6 +506,7 @@ unsetenv (1C)           - Loeschen einer Umgebungsvariablen
 update (M)              - periodisches Rueckschreiben der Puffer
 upkeep (M)              - Verwaltung der Directorys
 users (1)               - Ausgabe der Liste aller aktiven Nutzer
+ustat (2)               - Angaben ueber ein Dateisystem
 utime (2)               - Setzen der Dateizeiten
 utmp, wtmp (5)          - Login-Datensaetze
 uucico (M)              - uucp-Auftraege ausfuehren
@@ -473,11 +514,17 @@ uuclean (M)             - uucp-Spooler-Directory saeubern
 uucp (1)                - Kopieren unter WEGA-Systemen
 uulog (1)               - Verwaltung der Transaktionen auf einem UUCP-Netz
 uuname (1)              - Ausgabe aller Systemnamen in einem UUCP-Netz
+uusend (1)              - Uebertragung einer Datei ueber mehrere Rechner
+uustat (1)              - Status von uucp-Auftraegen ausgeben und Auftraege loeschen
+uusub (M)               - Ueberwachung eines uucp-Netzes
+uuto, uupick (1)        - Dateien an einen Nutzer eines anderen WEGA-Systems senden und abholen
 uux (1)                 - Kommandoausfuehrung zwischen WEGA-Systemen ueber uucp
 val (1)                 - Konsistenzspruefung fuer SCCS-Dateien
+verify (1)              - Verifizieren einer Diskette
 vi (1)                  - Bildschirmorientierter (visueller) Editor
 vls (1)                 - "visuelle" Auflistung von Dateien und Directories
 vnews (1)               - "visuelle" Anzeige von News-Eintraegen
+vtzset (1)              - Belegung der Funktionstasten eines VTZ-Terminals
 wait (1C)               - Warten auf Beendigung von Prozessen
 wait (2)                - Warten auf Beendigung eines Prozesses
 wall  (M)               - Schreiben an alle Benutzer
@@ -485,6 +532,7 @@ wc (1)                  - Wortzaehlung
 what (1)                - Identifizieren von SCCS-Dateien
 whatis (1)              - Kurzbeschreibung eines Kommandos
 whereis (1)             - Sucht Quelle, Binaerdatei und Handbucheintrag eines Programms
+which (1)               - Suchen eines Programms unter Beachtung von Alias und Pfad
 while (1C)              - C-Shell Steueranweisung fuer Schleifen
 who  (1)                - Ausgabe der Login-Namen der aktuell angemeldeten Nutzer
 whoami (1)              - Ausgabe des effektiven Nutzer-ID
@@ -493,9 +541,12 @@ whois (1)               - Zugriff auf Nutzerdaten
 whois (5)               - Datenbasis fuer whois
 write  (1)              - Schreiben an einen anderen Nutzer
 write (2)               - Schreiben in eine Datei
+wump (6)                - Jagd auf den Wumpus
 xargs (1)               - Aufbauen von Argumentlisten und Ausfuehren von Kommandos
 xq  (1)                 - Verwaltung von Anforderungen an den Drucker-Spooler
 xq  (M)                 - Ausfuehren und Loeschen von Auftraegen des Druckerspoolers
 xstr (1)                - Entfernt Zeichenketten aus C-Programmen fuer gemeinsame Nutzung
 yacc (1)                - Compiler-Compiler
 zmenu (1)               -  Menuetreiber
+zmprint (1)             - Menuedokumentation
+zsc (5)                 - Aufbau der Steuerdateien der Quelltextverwaltung

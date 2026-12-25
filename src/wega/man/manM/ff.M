@@ -2,7 +2,7 @@
 .ad
 .fi
 .SH NAME
-f\&f \- Dateinamen und Angaben zu den Dateien eines Dateisystems
+ff \- Dateinamen und Angaben zu den Dateien eines Dateisystems
 .SH SYNTAX
 .B /etc/f\&f
 [ \fIoptions\fR ] \fIspecial\fR
@@ -86,19 +86,19 @@ getrennt).
 Namen aller Dateien eines Dateisystems:
 .sp
 .RS
-f\&f \-I /dev/root
+ff \-I /dev/root
 .RE
 .sp
 Verzeichnis der Dateien, die in den letzten 24 Stunden geaendert wurden:
 .sp
 .RS
-f\&f \-m \-1 /dev/usr > /tmp/liste
+ff \-m \-1 /dev/usr > /tmp/liste
 .RE
 .sp
 Pfadnamen der Inodes 451 und 76:
 .sp
 .RS
-f\&f \-i 451,76 /dev/md1
+ff \-i 451,76 /dev/md1
 .RE
 .SH SIEHE AUCH
 find(1), ncheck(M).
