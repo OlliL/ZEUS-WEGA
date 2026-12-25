@@ -61,8 +61,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | open (after 270) |
 | 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open (after 255, 262, 272) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 275) |
-| 290 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers](290-shipped-toolchain.md) | open (after 280) |
-| 300 | [ZEUS/WEGA 3.3: the old compilers go](300-remove-old-compilers.md) | open (after 290) |
+| 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | open (after 280) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 300) |
 
 ## For the next session (written 2026-12-24; take out what is done)

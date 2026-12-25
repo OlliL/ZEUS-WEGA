@@ -6,7 +6,7 @@ open (after 300). Planned 2026-12-25 (owner).
 
 ## Goal
 
-As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed for 3.3, in both systems (SRC-13). 2026-12-25: 694 open, 58 of them with `fixed-in-shipped` (most of these close with 290).
+As many as possible of the open issues of github.com/OlliL/ZEUS-WEGA are fixed for 3.3, in both systems (SRC-13). 2026-12-25: 694 open, 58 of them with `fixed-in-shipped` (most of these close with 300).
 
 ## Done when
 
