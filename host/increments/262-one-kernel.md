@@ -138,6 +138,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   early release by B_SEQ the calls work, the processes overlap less (2026-12-25).
 - 7, the rest of sys1.c: ZEUS leads. The memory of a segmented program rounded per segment (issue #730, a line in the changelog); code above segment 63 refused with ETSN2BIG (Changed Behaviour; its text is
   missing in the libc, issue #731, not fixed for now); the floating point registers of a new program 0 instead of 1.0 (the emulator starts with 1.0: 255) (2026-12-25).
+- 8, rdwri.c: ZEUS leads, the driver gets `minor(dev)` in d_read and d_write. All drivers of WEGA read for it: none needs a change (md, mt, cpu2, mem, sio, usr1..6 take the minor, fd_disk and lp the low bits). A sentence in the
+  changelog for drivers of one's own. In MAME: disk, floppy and terminals as raw devices (2026-12-25).
 
 ## Log
 
