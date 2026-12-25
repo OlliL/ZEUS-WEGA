@@ -91,7 +91,7 @@ timer.c is W: the clock module of the P8000 (`gettime`), it belongs to WEGA's `d
 **What `sys` calls in `mch.s`, `event.s` and WEGA's do not have:** `becopy`, `Cbupcseg`, `Dbupcseg`, `Sbupcseg`, `pwwarn2`, `reti0`, `reti1`, `ffppsyscon`, `sfppsyscon`, `sinir`, `sinirb`, `sotir`, `sotirb` (debug.c); the variables `hpcpu`, `cache`, `fpp`, `numterms`, and `fpe`
 (main.c panics when `fpp` and `fpe` are both 0: WEGA has the emulator, so `fpe` is 1 there; `hpcpu`, `cache`, `fpp` are 0 on the P8000: the code of the HPCPU, the FPP and the ECC memory is then only dead weight, no `#ifdef` needed). `suword`, `fuword`: WEGA's machdep.c passes offset and segment, ZEUS one long: the same registers, WEGA's `mch.s` stays as it is.
 
-**What follows (a proposal for step 2, nothing decided)**
+**What follows (the proposal before the decisions; where they differ, the decisions below hold)**
 
 - 17 files go over as they are. slp.c, sys1.c, rdwri.c and debug.c too, with the headers file.h, proc.h, user.h, sched.h.
 - machdep.c and trap.c can serve both when WEGA's `mch.s` and `event.s` get ZEUS's interface; the variables above are defined in WEGA's `conf`. Two spots remain for an `#ifdef`: the NMI of the second CPU, and the parity error.
@@ -162,6 +162,12 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   only the program, the second CPU) and gets the line "INTERRUPTED IN ..." of ZEUS for the NMI key. The names of ZEUS (`evntent`, `unimins`, `privins`: the same 7 characters, event.s stays). In MAME: the NMI key, single step with adb (2026-12-25).
 - 18, prf.c and the texts of trap.c: ZEUS leads, also the texts of a panic (Changed Behaviour: the WEGA-Systemhandbuch 6.2 names the old ones); `pr_seg` with the right size. Under `#ifdef WEGA`: the bell (`\007`) of `panic` and
   `deverror`, the warning of `spurint`, `proc_disp` with its device names, `prtmmu`. A fault of ZEUS found: `proc_disp` leaves out the first segment (issue #741). In MAME: the NMI key (2026-12-25).
+- 19, the headers: USIZE 12 and UBASE 0x3E00F400 for WEGA too (measured: `struct user` 1394 -> 1500 bytes, which would leave 1060 of 1166 bytes for the kernel stack; now 1572). WEGA's `mch.s` (USIZE, limit and comment of the
+  segment 0x3E) and `u.s` (BASE, size) follow; adb, ps, pstat are built with it. The new fields and names `sys` needs as ZEUS (`f_smcnt`, `u_trace`, `u_lastfp`, ETSN2BIG, `sched.h`, `boot`, `icode`, SREAD, SWRITE, `ulong`). WEGA's
+  `sys/param.h` includes `sys/signal.h` in place of its list (the same numbers; tried with cc and scc of WEGA). Per system: buffers, mounts, time zone, names, `struct vd_size`, the bits of the terminals, the ioctls of floppy, tape and
+  disk, the interrupt numbers, `b_pblkno` and B_SEQ. In MAME: start, swapping, a core file read by adb (2026-12-25).
+
+All differences of `sys` are decided (2026-12-25); what is built from them is step 2.
 
 ## Log
 
