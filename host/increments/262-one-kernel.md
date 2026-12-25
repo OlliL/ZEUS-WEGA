@@ -146,6 +146,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   (`gettime()`) under `#ifdef WEGA`, else the super block as ZEUS (2026-12-25).
 - 11, the boot device and the layout of the disk (main.c, subr.c): WEGA keeps `md_sizes` and its fixed root, swap and pipe device (block 0 is its boot program). The switches of the SCR and `b0rd` stand under `#ifdef ZEUS`; the order
   (the swap map after the disk is open) and the open of the swap and pipe device are ZEUS's for both. A fault of ZEUS found: `b0rd` hangs after a read error (issue #734) (2026-12-25).
+- 12, timer.c: moves unchanged from `sys` (LIB1) to WEGA's `dev`. Its faults (unreadable digits taken as valid, a wait without end at second 59, midnight between date and time) stay until 3.3 (issue #735). In MAME: the start with the
+  clock module (U130) (2026-12-25).
 
 ## Log
 
