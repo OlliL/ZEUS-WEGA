@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, step 1 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -49,8 +49,7 @@ Expected, to be proved in the concept:
 
 ## Steps
 
-1. [ ] **Segments and memory.** Which segment numbers the kernel uses and which are free (link options, `mkseg.c`, `mch.s`, the MMU), on ZEUS and on the P8000; the physical memory of both machines, and what is left for processes with
-   the network in. From it a plan: segments for text, data and mbufs, their sizes. It comes first: it decides how much of the stack fits.
+1. [x] **Segments and memory.** Done 2026-12-25: "Segments and memory" below. 1 MB is enough.
 2. [ ] **The size of the code.** Compile a few large files of 2.11BSD (`tcp_input.c`, `ip_input.c`, `uipc_socket.c`) with the shipped `scc` as a trial, not committed: the real size, and what the compiler does not take.
 3. [ ] **What is taken.** File by file: taken, changed, left out. Proposal: without UNIX domain sockets, `netns`, `netimp`, ARP and Ethernet; raw sockets stay for ping.
 4. [ ] **The system calls.** An entry of the table per call, or one entry for all with a number (the free entries are few); the numbers must not clash with 280 and 310. The library: in libc or a `libnet` of its own.
@@ -58,19 +57,74 @@ Expected, to be proved in the concept:
 6. [ ] **select.** For terminals, ptys, pipes and sockets; the time limit; the collision of two waiting processes. It touches the most existing code.
 7. [ ] **Pseudo terminals.** `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
 8. [ ] **Interrupts and time.** What replaces `splnet`, `splimp` and the software interrupt of the PDP-11; the slow and fast timers of the protocols on `timeout`.
-9. [ ] **SLIP.** Where it hooks into the tty driver (ZEUS has no line disciplines as BSD does: to be checked); which serial line; the speed it reaches.
+   With it the kernel stack: about 1570 bytes per process (see "Segments and memory").
+9. [ ] **SLIP.** Where it hooks into the tty driver (ZEUS has a table of line disciplines, `linesw` in `conf1.c`, with one entry; `sio.c` calls it for every character received, `c_line` of
+   termio chooses the entry: SLIP could be the second); which serial line; the speed it reaches.
 10. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
 11. [ ] **Where it stands in the tree.** Proposal: new files in a directory of their own beside `sys`; the hooks in existing files small and under `#ifdef INET`.
 12. [ ] **The increments of the implementation.** Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs.
+
+## Segments and memory
+
+Step 1, 2026-12-25. A click is 256 bytes.
+
+**Segments of the kernel of ZEUS.** In system mode the code MMU serves everything (segmented operating system: `s8k_cpu.cpp` of MAME, `select_data_mmu`), so the kernel has 64 segments, 0 to 3F, and
+those of the user (data and stack MMU) take none away.
+
+| Segment | Use | Source |
+|---|---|---|
+| 0, 2 | text: 65534 and 38400 bytes | segment table of `/zeus` 3.21 |
+| 1 | data: 16640 | the same |
+| 3, 4 | bss: 65024 (`buffer1`) and 64512 | the same |
+| 20 to 2F | memory of the ICPs, two each, at physical 700000 and up; loaded when an ICP is opened | `icp.c` |
+| 3B | window to the memory of the user | `mch.s`, `mapustk`, `fubyte` ... |
+| 3C, 3D | windows to physical memory (`copyseg`, `clearseg`, `fpbyte`) | `mch.s`, `main.c` |
+| 3E | `_u` at F400 and the kernel stack (`-Ms62`) | `mch.s`, `sysgen.c` |
+| 3F | code of a nonsegmented process | `ureg.c` |
+
+Free: 5 to 1F and 30 to 3A. The kernel of WEGA 3.1 has 0 to 3 and 3E in its segment table, its drivers 35 to 39 (`cpu2.c`, `rd.c`, `mt.c`, `fd.c`) and 3A (`DISKSEG`): there 5 to 1F are free too.
+The boot program loads every segment of the table one after the other (`boot.c`, `loadit`), text into the code MMU, data and bss into the code and the data MMU; it uses 3E and 3F itself. It needs no change (read, not
+tried); its only limit is the last 64 KB of the memory, where it stands itself.
+
+**The linker.** Tried with the original `/bin/sld` and the modules of `usr/sys`: a kernel with a module `net.o` linked by
+`-Mt16 + net.o + -Md18 + net.o + -Mb19 + net.o +` before the other modules has its text in 10, its data in 12, its bss in 13; the rest stays as it was; calls and data go both ways by name.
+One limit: `-Mb` places only `static` arrays; a global one without a value (a common) goes behind the bss of the kernel with all the others. So the mbufs must be `static` (or have a value), reached by a pointer.
+`sysgen` has to give these options.
+
+**Memory.** ZEUS counts it at the start, click by click, from the end of the kernel (`main.c`).
+
+| 1 MB = 1048576 bytes | bytes |
+|---|---|
+| kernel 3.21 in full clicks (977) and `_u` with the stack of process 0 (12) | 253184 |
+| left for processes today | 795392 |
+| the network at most: text 2 x 64 KB, data and bss 32 KB, mbufs 64 KB | 229376 |
+| left for processes then | 566016 |
+
+One process may have 512 clicks = 131072 bytes (`MAXMEM`), so four of the largest still fit without swapping. The upper limit is assumed, step 2 measures the text. With 4 MB nothing is tight; with 512 KB only
+about 41 KB would be left: a kernel with the network needs 1 MB.
+WEGA on the P8000 with 1 MB: about 877000 bytes left today (from the 4022784 with 4 MB, `mame/LOG.md` of P8000), more than ZEUS.
+
+**The plan.**
+
+| Segment | Content | Size |
+|---|---|---|
+| 10, 11 | text of the network | as measured in step 2, 11 only when 10 is full |
+| 12 | data and bss of the network | at most 32 KB (assumed) |
+| 13 | mbufs and clusters, nothing else, so `dtom()` keeps the segment and rounds the offset | 2.11BSD: 170 mbufs of 128 bytes and 12 clusters of 1 KB, about 34 KB; a constant of `sysparm.h`, at most 64 KB |
+
+5 to F stay for the growth of the kernel, 14 to 1F for the network.
+
+**Found on the way: the kernel stack is small.** `struct user` has 1500 bytes (compiled with the `scc` of ZEUS), `USIZE` 12 clicks: about 1570 bytes are left for the stack of a process, and an interrupt runs on
+the same one (`event.s`, 32 bytes for the registers alone). A way from `write` through the socket, TCP and IP down to SLIP with an interrupt on top may not fit. Step 2 measures the frames, step 8 decides:
+a stack of its own for the network, or a larger `USIZE` (costs memory per process and touches ps, pstat, crash, adb).
 
 ## Decisions
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. Only SLIP at first. A detailed concept comes before any code.
 
-Proposed by Claude, for the owner to confirm:
-
-- First ZEUS only (`src/zeus/uts`), WEGA after 262 has come in by a merge: 262 joins the `sys` of both kernels, large changes there would clash.
-- Without `INET` the kernel stays byte-identical with ZEUS 3.21 as long as 3.21 is the base: the proof that the hooks break nothing.
+- 2026-12-25 (owner): first ZEUS only (`src/zeus/uts`); WEGA after 262 has come in by a merge.
+- 2026-12-25 (owner): 1 MB of memory is the default machine and should work with the network (his own has 4 MB).
+- 2026-12-25 (owner): the kernel need not stay byte-identical (3.3 gives that up anyway), but what the network changes in shared parts of the kernel stands under `#ifdef` (`INET`).
 
 ## Not part of it
 
@@ -79,4 +133,5 @@ Proposed by Claude, for the owner to confirm:
 
 ## Log
 
+- 2026-12-25: step 1 done: segments 10 to 13 for the network, 1 MB is enough; the kernel stack is a question for steps 2 and 8.
 - 2026-12-25: planned; the branch and the worktree made (8dcc31e68).
