@@ -132,6 +132,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
 - 4, the scheduler (slp.c, `mcf()` in malloc.c, the parts of sys1.c, sys4.c `setpgrp`, trap.c, main.c `schedinit`; `sched.h`, `p_rlink` and `p_rqh` in `proc.h`): ZEUS leads, the run queue per process group and the
   choice of what is swapped out. With it the programs that read `struct proc` as ZEUS has them (ps, pstat, killall; `struct proc` 36 -> 44 bytes, `mklayout.py`), delivered together with the kernel.
   For the changelog: the CPU is shared between the groups (terminals), `nice` acts mostly within a group. To be shown in MAME under load and with swapping (2026-12-25).
+- 5, sig.c: ZEUS leads. `psignal` locked against interrupts (needed by 4, whose queues do not look for a double entry; the panic "proc on q" of WEGA 3.1: issue #729, a line in the changelog); the single step kept in
+  `u.u_trace` (acts only with trap.c and machdep.c, 13 and 16). `u_trace` makes `struct user` larger: adb and the readers of `user.h` are built again with it (2026-12-25).
 
 ## Log
 
