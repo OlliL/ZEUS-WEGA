@@ -1,0 +1,645 @@
+{
+ "schema": "functions: name -> file (below src/zeus/uts), status, note (by hand: an odd source form, a guessed name, dead code, an issue), symptoms (the entries of host/SYMPTOMS.md). The program has no symbols: the names are those of WEGA's boot, of System III and of the kernel drivers where the function is the same, else guessed. No corpus: it runs without a system, the emulator cannot run it (like the kernel, utszeus).",
+ "compiler": "ccvq -O; M, event, fpp: cas",
+ "binary": "/usr/boot and /usr/stand/boot (ZEUS 3.21), one file",
+ "functions": {
+  "start": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "_ret": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "loadsd": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "scopy": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "otirb": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "outb": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "inb": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "out": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "in": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "printf": {
+   "file": "boot/M.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "psa": {
+   "file": "boot/event.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "main": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "loadit": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "the condition of the entry segment is the wrong way round: issue #721; the switch without a branch for N_MAGIC1",
+   "symptoms": []
+  },
+  "gethdr": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getsegs": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "loadseg": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "loadmem": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "\"Not enough memory to boot\" does not stop it: issue #721",
+   "symptoms": []
+  },
+  "setmmu": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "clrmem": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zero": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "min": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nospace": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getb0": {
+   "file": "boot/boot.c",
+   "status": "exact",
+   "note": "an unused local; `dp` in an inner block, not at the top: its place in the frame",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "unimins": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "privins": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "syscall": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "segvio": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nmint": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nvint": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "unexint": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "dump": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "panic": {
+   "file": "boot/trap.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "bozo1": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "dead code: nobody calls it; its name is guessed from its text",
+   "symptoms": []
+  },
+  "bozo2": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "dead code: nobody calls it; its name is guessed from its text",
+   "symptoms": []
+  },
+  "bozo3": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "dead code: nobody calls it; its name is guessed from its text",
+   "symptoms": []
+  },
+  "bozo4": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "dead code: nobody calls it; its name is guessed from its text",
+   "symptoms": []
+  },
+  "bozo5": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "dead code: nobody calls it; its name is guessed from its text",
+   "symptoms": []
+  },
+  "fppthere": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppload": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppcode": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppcopy": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fpptest": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppldst": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppregs": {
+   "file": "boot/fppboot.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppops": {
+   "file": "boot/fpp.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppinit": {
+   "file": "boot/fpp.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppwait": {
+   "file": "boot/fpp.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "fppexec": {
+   "file": "boot/fpp.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "epaon": {
+   "file": "boot/fpp.s",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "openi": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "find": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sbmap": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "dlook": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "match": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lseek": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getc": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getw": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "read": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "write": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "open": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "a failed devopen leaves the slot in use: issue #721",
+   "symptoms": []
+  },
+  "close": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ioctl": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "exit": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "_stop": {
+   "file": "boot/SYS.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "itoa": {
+   "file": "boot/cvt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ltoa": {
+   "file": "boot/cvt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "devread": {
+   "file": "boot/conf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "devwrite": {
+   "file": "boot/conf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "devioctl": {
+   "file": "boot/conf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "devopen": {
+   "file": "boot/conf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "devclose": {
+   "file": "boot/conf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "nullsys": {
+   "file": "boot/conf.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "atol": {
+   "file": "boot/misc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "atoi": {
+   "file": "boot/misc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ltol3": {
+   "file": "boot/misc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "l3tol": {
+   "file": "boot/misc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "lswap": {
+   "file": "boot/misc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "printfv": {
+   "file": "boot/misc.c",
+   "status": "exact",
+   "note": "the search for an even argument as a while with continue: the copy of the test at the top",
+   "symptoms": []
+  },
+  "printn": {
+   "file": "boot/misc.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "gets": {
+   "file": "boot/misc.c",
+   "status": "exact",
+   "note": "no limit: issue #721",
+   "symptoms": []
+  },
+  "strcpy": {
+   "file": "boot/str.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "strcat": {
+   "file": "boot/str.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "strcmp": {
+   "file": "boot/str.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "sioinit": {
+   "file": "boot/sio.c",
+   "status": "exact",
+   "note": "52 bytes of the frame are not used (`spare`)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "putchar": {
+   "file": "boot/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "getchar": {
+   "file": "boot/sio.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdstrategy": {
+   "file": "boot/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "zdcommand": {
+   "file": "boot/zd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctopen": {
+   "file": "boot/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctclose": {
+   "file": "boot/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctstrategy": {
+   "file": "boot/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctioctl": {
+   "file": "boot/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "ctstatus": {
+   "file": "boot/ct.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdopen": {
+   "file": "boot/smd.c",
+   "status": "exact",
+   "note": "int against 0x3ffff: no time limit: issue #721",
+   "symptoms": []
+  },
+  "smdsize": {
+   "file": "boot/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "smdcmd": {
+   "file": "boot/smd.c",
+   "status": "exact",
+   "note": "an unused local; int against 0x3ffff: issue #721",
+   "symptoms": []
+  },
+  "smdstrategy": {
+   "file": "boot/smd.c",
+   "status": "exact",
+   "note": "the restore is never started: issue #721",
+   "symptoms": []
+  },
+  "smdioctl": {
+   "file": "boot/smd.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtopen": {
+   "file": "boot/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtclose": {
+   "file": "boot/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtstrategy": {
+   "file": "boot/mt.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  },
+  "mtioctl": {
+   "file": "boot/mt.c",
+   "status": "exact",
+   "note": "`retry` is never set: issue #721; an unused register variable (the saved registers)",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "mdopen": {
+   "file": "boot/md.c",
+   "status": "exact",
+   "note": "returns no value at its end",
+   "symptoms": []
+  },
+  "mdstrategy": {
+   "file": "boot/md.c",
+   "status": "exact",
+   "note": "an argument is missing in the message of the fatal error: issue #721; an unused local",
+   "symptoms": [
+    "S-FRAME-SIZE"
+   ]
+  },
+  "mdioctl": {
+   "file": "boot/md.c",
+   "status": "exact",
+   "note": "",
+   "symptoms": []
+  }
+ }
+}

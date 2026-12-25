@@ -1,5 +1,5 @@
 # uts: the kernel of ZEUS 3.21 (increment 250, in work): sys (LIB1), dev (drivers, LIB2), icp, conf, fpe,
-# and from them the kernel zeus, as sysgen links it: no ICP, all disks, mag tape, printer, cartridge tape.
+# and from them the kernel zeus, as sysgen links it: no ICP, all disks, mag tape, printer, cartridge tape; boot: the boot program.
 #
 #   make                       build the objects, the libraries and zeus
 #   make install PREFIX=dir    install below dir (default /)
@@ -8,7 +8,7 @@
 SHELL = /bin/sh
 
 PREFIX = /
-SUBDIRS = sys dev icp conf fpe
+SUBDIRS = sys dev icp conf fpe boot
 SLD = sld
 
 # the order of sysgen

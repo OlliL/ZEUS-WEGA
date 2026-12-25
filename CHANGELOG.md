@@ -315,6 +315,18 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   a restart with `-reel` reads from the wrong place ([#660]).
 - **wbz**: a name of a virtual disk must have at most 8 characters: one that is much longer ends the program before it has written anything ([#698]).
 
+#### zeus/uts
+
+##### New Features
+
+- **boot** (`/usr/boot`, `/usr/stand/boot`): the boot program of ZEUS 3.21. An empty line starts `zeus` from the disk that the switches of the CPU board name (SMD, MD or ZD) and that its block 0 (`wbz`)
+  describes; it loads the microcode of a floating point board (`fpp.u.code`) and tries the board. `NAME|FILE` names the program and another microcode. It reads from cartridge and magnetic tapes too (`ct`, `mt`).
+
+##### Known Limitations
+
+- **boot**: after 8 devices that could not be opened it stops with "No more file slots"; when an SMD controller does not answer it waits for ever; a program too large for the memory is announced, but loaded
+  all the same ([#721](https://github.com/OlliL/ZEUS-WEGA/issues/721)).
+
 ### wega: src/wega, the sources only WEGA has
 
 #### wega/uts
@@ -438,3 +450,4 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#708]: https://github.com/OlliL/ZEUS-WEGA/issues/708
 [#719]: https://github.com/OlliL/ZEUS-WEGA/issues/719
 [#720]: https://github.com/OlliL/ZEUS-WEGA/issues/720
+[#721]: https://github.com/OlliL/ZEUS-WEGA/issues/721

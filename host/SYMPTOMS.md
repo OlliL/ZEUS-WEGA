@@ -171,23 +171,26 @@ Remedy:
      one table in place of ten arrays put three frames wrong, and a header more (text.h) hid it. So first the globals, then the headers.
      "Symbol table out of space" is the limit for the headers: when frames are measured with cparse alone, a run that stopped there looks like a
      hit; compare the number of functions.
-Examples (135, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
-  adb chkget, adb doprnt, adb printregs, adb endpcs, at filename, awk cgotofn, bcheck check, cas opneg, cas opplus, cas
-  asmrel, chkin keyword, chkout putline, codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch,
-  cparse efcode, cparse clocal, cparse tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, crash rduarea,
-  crash prod, csh process, csh echo, csh setenv, csh glob, csh dobackp, date main, datem date, datem tim, df printit,
-  dumpzeus flusht, expr advance, flow mktrace, flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt
-  setposition, gopt optflow, gopt rm_deadblks, gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt
-  countreachdefs, gopt initreach, gopt confluence, gopt indupdate, gpasswd catlist, gpasswd main, icpcntrl getports,
-  icpload main, icpload status, ld next_entry, ld index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW
-  _zregex, libPW _cat, libacu agetent, libacu agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, more
-  xprintf, more ttyin, passwd main, plz suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid,
-  scparse argdebug, scparse buildtree, scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce,
-  scparse lookup, sed fcomp, sed execute, sed dosub, sh await, sh e3, sh exfile, shut broadcast, sld table16_entry, sld
-  index16, sld slookup, sld pslookup, spopt findcopy, spopt regof, str getseq, str listing, str append, str mailcopy,
-  str matchsev, tarzeus main, tarzeus putfile, time main, ttyconfig main, ttyconfig readdev, uimage putsym, uucico
-  pkopen, uucico onelock, uucp onelock, uulog onelock, uux onelock, uuxqt onelock, whois newuser, whois init, whois
-  lower, whois oldname, whois find, whois setfield, whois setstr, whois update
+Examples (150, generated): LOAD cksum, LOAD dsum, acctcom _zregex, acctcom (library), acctcon2 _inflt, acctwtmp fseek,
+  adb chkget, adb doprnt, adb printregs, adb endpcs, at filename, awk cgotofn, bcheck check, bootzeus getb0, bootzeus
+  sioinit, bootzeus mtioctl, bootzeus mdstrategy, cas opneg, cas opplus, cas asmrel, chkin keyword, chkout putline,
+  codgen allo, cparse defid, cparse argdebug, cparse buildtree, cparse tymatch, cparse efcode, cparse clocal, cparse
+  tcopy, cparse tyreduce, cparse lookup, cpio gethdr, cpio missdir, crash rduarea, crash prod, csh process, csh echo,
+  csh setenv, csh glob, csh dobackp, date main, datem date, datem tim, df printit, dumpzeus flusht, expr advance, flow
+  mktrace, flow tmprm, get get, gopt eread, gopt talloc, gopt wrtree, gopt setposition, gopt optflow, gopt rm_deadblks,
+  gopt pushblk, gopt checkloop, gopt initopts, gopt setsymtable, gopt countreachdefs, gopt initreach, gopt confluence,
+  gopt indupdate, gpasswd catlist, gpasswd main, icpcntrl getports, icpload main, icpload status, ld next_entry, ld
+  index16, ld chk_ranlib, ld load2, ld main, ld load1, ld middle, libPW _zregex, libPW _cat, libacu agetent, libacu
+  agetstr, libcurses makenew, libdm cnvt, libdm _pdpreq, libdm symscan, more xprintf, more ttyin, passwd main, plz
+  suffix, popt findcopy, prs read_mod, ps access, rm interact, scparse defid, scparse argdebug, scparse buildtree,
+  scparse tymatch, scparse efcode, scparse clocal, scparse tcopy, scparse tyreduce, scparse lookup, sed fcomp, sed
+  execute, sed dosub, sh await, sh e3, sh exfile, shut broadcast, sld table16_entry, sld index16, sld slookup, sld
+  pslookup, spopt findcopy, spopt regof, str getseq, str listing, str append, str mailcopy, str matchsev, tarzeus main,
+  tarzeus putfile, time main, ttyconfig main, ttyconfig readdev, uimage putsym, utszeus physxfer, utszeus ctstart,
+  utszeus mdstart, utszeus mdint, utszeus mtclose, utszeus getchar, utszeus smdopen, utszeus smdstrategy, utszeus
+  smdstart, utszeus zdstart, utszeus icpopen, uucico pkopen, uucico onelock, uucp onelock, uulog onelock, uux onelock,
+  uuxqt onelock, whois newuser, whois init, whois lower, whois oldname, whois find, whois setfield, whois setstr, whois
+  update
 
 ### S-FRAME-ORDER  the locals lie at other offsets
 Keywords: frame order, offsets, declaration order, mirrored, swapped, inner block, block local, temporary, paroff, ~L1,

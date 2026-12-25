@@ -22,6 +22,7 @@
 /src/zeus/uts/sys/LIB1
 /src/zeus/uts/dev/LIB2
 /src/zeus/uts/zeus
+/src/zeus/uts/boot/boot
 __pycache__/
 /build
 vdef
