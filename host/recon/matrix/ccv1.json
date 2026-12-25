@@ -1,5 +1,5 @@
 {
- "commit": "47ce3513",
+ "commit": "159486917",
  "defined_not_used": [],
  "modules": {
   "old/lib/oldcomobj/chkid.o": {
@@ -2541,9 +2541,69 @@
    "OLD_D87": {},
    "OLD_D8L": {}
   },
+  "old/lib/oldlibc/strpbrk/0_1.o": {
+   "OLD_D1": {
+    "_strpbrk": 2
+   },
+   "OLD_D12": {},
+   "OLD_D20": {},
+   "OLD_D2X": {},
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D65": {},
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D87": {},
+   "OLD_D8L": {}
+  },
   "old/lib/oldlibc/strrchr/0_2.o": {
    "OLD_D1": {
     "_strrchr": 2
+   },
+   "OLD_D12": {},
+   "OLD_D20": {},
+   "OLD_D2X": {},
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D65": {},
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D87": {},
+   "OLD_D8L": {}
+  },
+  "old/lib/oldlibc/strspn/0_1.o": {
+   "OLD_D1": {
+    "_strspn": 2
+   },
+   "OLD_D12": {},
+   "OLD_D20": {},
+   "OLD_D2X": {},
+   "OLD_D3": {},
+   "OLD_D3B": {},
+   "OLD_D3N": {},
+   "OLD_D52": {},
+   "OLD_D53": {},
+   "OLD_D61": {},
+   "OLD_D62": {},
+   "OLD_D65": {},
+   "OLD_D80": {},
+   "OLD_D82": {},
+   "OLD_D87": {},
+   "OLD_D8L": {}
+  },
+  "old/lib/oldlibc/strtok/0_1.o": {
+   "OLD_D1": {
+    "_strtok": 13
    },
    "OLD_D12": {},
    "OLD_D20": {},

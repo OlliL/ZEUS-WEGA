@@ -1,5 +1,5 @@
 {
- "commit": "47ce3513",
+ "commit": "159486917",
  "defined_not_used": [],
  "modules": {
   "src/common/cmd/last.o": {
@@ -44,6 +44,9 @@
    "OLD_D65": {
     "_main": 45
    }
+  },
+  "src/zeus/cmd/sysgen.o": {
+   "OLD_D65": {}
   }
  },
  "switches": {

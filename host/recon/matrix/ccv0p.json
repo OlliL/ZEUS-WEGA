@@ -1,5 +1,5 @@
 {
- "commit": "47ce3513",
+ "commit": "159486917",
  "defined_not_used": [],
  "modules": {
   "old/lib/oldlibc/atoi/0_1.o": {
@@ -507,85 +507,6 @@
    "OLD_D88": {},
    "OLD_D8L": {
     "__endopen": 16
-   }
-  },
-  "old/lib/oldlibc/endopen/0_7.o": {
-   "OLD_CAS": {},
-   "OLD_D10": {},
-   "OLD_D12": {},
-   "OLD_D12K": {},
-   "OLD_D13": {},
-   "OLD_D16A": {},
-   "OLD_D18": {
-    "__endopen": 19,
-    "_create": 3
-   },
-   "OLD_D19P": {},
-   "OLD_D1R": {
-    "__endopen": 4,
-    "_create": 4
-   },
-   "OLD_D22": {},
-   "OLD_D23": {},
-   "OLD_D2A": {},
-   "OLD_D2C": {
-    "__endopen": 10
-   },
-   "OLD_D2F": {},
-   "OLD_D2G": {},
-   "OLD_D2L": {
-    "__endopen": 21
-   },
-   "OLD_D2LP": {},
-   "OLD_D2M": {},
-   "OLD_D2MO": {},
-   "OLD_D2N": {},
-   "OLD_D2O": {},
-   "OLD_D2P": {},
-   "OLD_D2PO": {},
-   "OLD_D2PT": {},
-   "OLD_D2Q": {},
-   "OLD_D2QO": {},
-   "OLD_D2R": {
-    "__endopen": 10
-   },
-   "OLD_D2T": {
-    "__endopen": 21
-   },
-   "OLD_D2U": {},
-   "OLD_D2V": {},
-   "OLD_D2W": {},
-   "OLD_D2W6": {},
-   "OLD_D2X": {},
-   "OLD_D3AW": {},
-   "OLD_D3KC": {},
-   "OLD_D3P": {},
-   "OLD_D3SL": {},
-   "OLD_D4O": {},
-   "OLD_D4R": {
-    "__endopen": 10,
-    "_create": 4
-   },
-   "OLD_D5A": {},
-   "OLD_D5G": {},
-   "OLD_D5S": {},
-   "OLD_D5T": {},
-   "OLD_D63": {},
-   "OLD_D65": {},
-   "OLD_D6C": {
-    "(data)": 6,
-    "__endopen": 31
-   },
-   "OLD_D6D": {},
-   "OLD_D6R": {},
-   "OLD_D6S": {},
-   "OLD_D6T": {},
-   "OLD_D78": {},
-   "OLD_D79": {},
-   "OLD_D82": {},
-   "OLD_D88": {},
-   "OLD_D8L": {
-    "__endopen": 15
    }
   },
   "old/lib/oldlibc/errlst/0_1.o": {
@@ -3918,7 +3839,7 @@
    "OLD_CAS": {},
    "OLD_D10": {},
    "OLD_D12": {
-    "(data)": 245,
+    "(data)": 244,
     "_segment": 15
    },
    "OLD_D12K": {},
