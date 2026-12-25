@@ -18,28 +18,37 @@ oder
 Kommandos entstehen,
 in einem LOGFILE und listet vorhandene Eintragungen von
 einem System oder Nutzer auf.
+Ohne die Optionen
+.B \-s
+und
+.B \-u
+werden die Dateien nur zusammengefasst.
 .SH OPTIONEN
 .TP 8
 .BI \-s sys
-Ausgabe der Eintragungen von entfernten Systemen.
+Ausgabe der Eintragungen des entfernten Systems
+.IR sys .
 .TP
 .BI \-u user
 Ausgabe der Eintragungen des angegebenen Nutzers.
 .TP
-.BI \-u sec
-Loeschen der LOG. ...-Dateien; Austausch der Standardzeit
-(3600 sec) gegen den angegebenen Wert.
+.BI \-n sec
+Eine Sperrdatei LCK.LOG, die aelter als
+.I sec
+Sekunden ist, wird nicht beachtet.
 .TP
 .BI \-x num
 Angabe der gewuenschten Debugging-Ebene.
 .SH DATEIEN
-/usr/spool/uucp     Spool-Directory
+/usr/spool/uucp/LOGFILE     Protokolldatei
+.br
+/usr/spool/uucp/LOG.\(**     noch nicht zusammengefasste Protokolle
 .br
 /usr/lib/uucp/\(**     Andere Daten- und Programmdateien
 .SH SIEHE AUCH
 uucp(1),
-uulog(1),
 uuname(1),
+uustat(1),
 uuclean(M),
 uucico(M),
 uux(1).

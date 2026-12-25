@@ -40,8 +40,8 @@ beginnender Pfadname. Dabei ist das Argument
 .I user\^
 ein Login-Name auf dem spezifizierten System.
 Bei der Ausfuehrung wird
-.I user\^
-durch dessen Login-Directory ersetzt wird.
+.BI ~ user\^
+durch dessen Login-Directory ersetzt.
 Diese Ausdehnung erfolgt an dem System,
 in dem die entsprechende Datei gespeichert ist.
 .TP
@@ -54,7 +54,7 @@ eingeschlossen werden
 (gilt fuer die gesamte Kommandokette oder fuer die speziellen Argumente).
 .SH OPTIONEN
 .TP 8
-.B \-
+.BR \- ", " \-p
 Die Standardeingabe fuer das
 .B uux
 Kommando ist die Standardeingabe fuer die Kommandozeichenkette
@@ -86,6 +86,8 @@ ist zu beachten.
 .SH DATEIEN
 /usr/spool/uucp   Spool-Directory
 .br
+/usr/lib/uucp/L-cmds   erlaubte Kommandos
+.br
 /usr/lib/uucp/*   andere Daten und Programme
 .SH SIEHE AUCH
 uucp(1),
@@ -96,3 +98,11 @@ die Liste der Kommandos beschraenken, die auf
 Anforderung von
 .B uux
 ausgefuehrt werden duerfen.
+Die erlaubten Kommandos stehen in der Datei
+/usr/lib/uucp/L-cmds des ausfuehrenden Systems.
+.SH EINSCHRAENKUNGEN
+Nur das erste Kommando einer Pipeline kann einen Systemnamen
+enthalten. Alle weiteren Kommandos werden auf dem System des
+ersten Kommandos ausgefuehrt.
+.sp
+Die Shell-Symbole << und >> sind nicht implementiert.
