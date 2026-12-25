@@ -207,7 +207,7 @@ Programs: `inetd`, `telnetd`, `ftpd`, `telnet`, `ftp`, `ping`, `ifconfig`, `rout
 
 ## Near to 2.11BSD
 
-Measured 2026-12-26 on the 28 files compiled (12077 lines of C, without `uipc_usrreq.c`): they need about 20 changed lines: 5 for `ih_pad`, about 12 casts between pointer and `int`, 4 to
+Measured 2026-12-26 on the 27 files compiled (12077 lines of C, without `uipc_usrreq.c`): they need about 20 changed lines: 5 for `ih_pad`, about 12 casts between pointer and `int`, 4 to
 compile `uipc_syscalls.c` in two halves. That is what the compiler shows and what was read; the run will ask for more. All else sits in headers, in `mbuf.h` 16 lines.
 
 So the rules, as a proposal:
