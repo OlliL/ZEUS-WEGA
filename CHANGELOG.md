@@ -280,6 +280,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
   under their names, with the directories, owners and modes; `t` prints the label too. The restor of WEGA stays in WEGA.
 - **tar**: the tar of ZEUS 3.21, for streamer and cartridge tapes (`/dev/tardev`, else `/dev/rct0`; blocks of 8 are the default). With `x`, a new name for the file can stand behind the `y` that answers `w`, and
   `q` stops when the named files are found; names that are not in the archive are reported, with exit status 8. The tar of WEGA, for floppy disks, stays in WEGA.
+- **samkfs**, **sarestor**, **sawbz** (new, on the installation tape only): the programs that set up an empty disk of a System 8000 from the tape, without a running system: sawbz writes the layout of the
+  disk to its block 0, samkfs makes the file systems, sarestor fills the root and `/usr` from the tape.
 - **sysgen**: the program of ZEUS 3.21 in place of the script: asks for the drives, tapes, printers and ICP protocols and for own drivers, then links the kernel;
   `-d TYPE` (11, 11P, 21, 21P, 22, 31, 31P, 32) takes the usual set without a question, `-f NAME` names the kernel. The script stays in WEGA.
 - **voldump** (new, `/usr/pub`): script that saves the file systems `/z` and `/usr`, or one that is named, to tape with `volcopy`.
@@ -306,6 +308,9 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **restor**: the questions of `r` and of `w` never end when the input ends ([#651]); `v` without `l` is ignored ([#652]). After `r` the number of free blocks in the super block is too small when the dump
   holds files with holes ([#653]).
 - **dump**, **restor**: a name typed at the change of the tape must not be longer than the one before ([#650]).
+- **samkfs**: of the two interleaving factors the second must have at least as many digits as the first, else it is read wrong (`16 9` as 16 and 96) ([#736]).
+- **sarestor**: the name of a tape that is not from Zilog must not be longer than about 16 characters, the types and offsets of the disks not longer than the given ones ([#742]).
+- **sawbz**: only the standard configuration is safe: in an own one the answers for unit and minor number go to a wrong place in the memory; 16 virtual disks are refused, 15 are the most ([#740]).
 - **sysgen**: never ends when its input ends before the last answer; after an empty answer the next line is lost; a name of the kernel must have at most 27 characters,
   the one of an own driver at most 9 ([#720]).
 - **tar** `r` and `u`: add nothing to an archive that lies in a file: no error, but the new files cannot be read back ([#642]). `x` with `q` stops before all named files are read when they
@@ -462,3 +467,6 @@ WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
 [#719]: https://github.com/OlliL/ZEUS-WEGA/issues/719
 [#720]: https://github.com/OlliL/ZEUS-WEGA/issues/720
 [#721]: https://github.com/OlliL/ZEUS-WEGA/issues/721
+[#736]: https://github.com/OlliL/ZEUS-WEGA/issues/736
+[#740]: https://github.com/OlliL/ZEUS-WEGA/issues/740
+[#742]: https://github.com/OlliL/ZEUS-WEGA/issues/742
