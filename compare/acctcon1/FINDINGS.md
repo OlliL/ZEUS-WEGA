@@ -13,4 +13,46 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 | Function | Address | Note |
 |---|---|---|
 | valid | 0x0198 | WEGA (acctcon1.c 1.4): ' ' and '.' count as characters of a name, only '\0' ends it (System III: ' ' ends it too). |
-| pnpsplit | 0x0778 | WEGA pnpsplit of 03/83 (src/common/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form. |
+| pnpsplit | 0x0778 | WEGA pnpsplit of 03/83 (src/common/cmd/acct/lib/pnpsplit.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form. |
+
+## Differences from the base
+
+Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the trees).
+
+| File | Base | Functions from elsewhere |
+|---|---|---|
+| `src/common/cmd/acct/acctcon1.c` | `sys3 usr/src/cmd/acct/acctcon1.c` |  |
+| `src/common/cmd/acct/lib/copyn.c` | `sys3 usr/src/cmd/acct/lib/copyn.c` |  |
+| `src/common/cmd/acct/lib/lintodev.c` | `sys3 usr/src/cmd/acct/lib/lintodev.c` |  |
+| `src/common/cmd/acct/lib/namtouid.c` | `sys3 usr/src/cmd/acct/lib/namtouid.c` |  |
+| `src/common/cmd/acct/lib/pnpsplit.c` | `sys3 usr/src/cmd/acct/lib/pnpsplit.c` |  |
+| `src/common/cmd/acct/lib/tmless.c` | `sys3 usr/src/cmd/acct/lib/tmless.c` |  |
+| `src/common/cmd/acct/lib/tmsecs.c` | `sys3 usr/src/cmd/acct/lib/tmsecs.c` |  |
+
+### Changed by WEGA (or by ZEUS before it)
+
+| Function | What |
+|---|---|
+| valid | a blank and a point are valid in the name of a line |
+| prctmp | the format of the name |
+| pnpsplit | the holidays are read from /usr/lib/acct/holidays |
+| checkhol | another message |
+
+## Not reached by the corpus
+
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 725 of 853 instructions of the own code (85 %). Above the aim of increment 175 (80 to 90 % of a program, owner 2026-12-20): the rest is not looked at function by function. What remains is mostly the failure of a call that nothing in a case brings about (malloc, fork, pipe, open, write), dead code, and parts of shared modules the program does not call.
+
+| Function | Reached | Reason (the program's when empty) |
+|---|---|---|
+| bootshut | 0/37 |  |
+| checkhol | 23/25 |  |
+| fixup | 0/32 |  |
+| iline | 37/42 |  |
+| lintodev | 19/20 |  |
+| loop | 49/51 |  |
+| main | 96/103 |  |
+| namtouid | 35/44 |  |
+| pnpsplit | 148/152 |  |
+| printrep | 30/41 |  |
+| update | 63/79 |  |
+| valid | 44/46 |  |

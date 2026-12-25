@@ -168,7 +168,7 @@
    ]
   },
   "pnpsplit": {
-   "file": "lib/pnpsplit2.c",
+   "file": "lib/pnpsplit.c",
    "orig": "0x0778",
    "size_orig": 522,
    "status": "exact",
@@ -176,7 +176,7 @@
    "callers": [
     "0x044e"
    ],
-   "note": "WEGA pnpsplit of 03/83 (src/common/cmd/acct/lib/pnpsplit2.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form.",
+   "note": "WEGA pnpsplit of 03/83 (src/common/cmd/acct/lib/pnpsplit.c, ccv1q): reads /usr/lib/acct/holidays (the year, then the days up to -1) at every call; no source in System III, Plexus, SunOS or OpenSolaris has this form.",
    "deviations": [
     {
      "verdict": "wega",
@@ -185,7 +185,7 @@
    ]
   },
   "checkhol": {
-   "file": "lib/pnpsplit2.c",
+   "file": "lib/pnpsplit.c",
    "orig": "0x0982",
    "size_orig": 104,
    "status": "exact",
@@ -201,7 +201,7 @@
    ]
   },
   "ssh": {
-   "file": "lib/pnpsplit2.c",
+   "file": "lib/pnpsplit.c",
    "orig": "0x09ea",
    "size_orig": 60,
    "status": "exact",
