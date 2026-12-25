@@ -67,6 +67,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
   ([#439]). In WEGA the one of V7 is still there as troffv7, and the compacted form of mm is not delivered: `-cm` takes the normal one, as in WEGA 3.1.
 - **/usr/lib/macros**, **/usr/lib/tmac** (new): the macros for OSDD documents (`osdd`, `tmac.osd`), for the output of ptx (`ptx`, `tmac.ptx`).
+- **/usr/src** (new): the sources of local, remote, getfile and putfile with a Makefile, as ZEUS delivers them, to build the programs on another UNIX system.
 - **uuclear**, **uustart** (new, `/usr/lib/uucp`): scripts for the administrator: uuclear empties the logs and removes what was left behind, uustart starts the waiting jobs.
 - **uucp**, **uux** and the programs around them: every request has a job number and a status; options `-m` (mail when it is done), `-n` (tell the user on the other system) and `-r`
   (queue it only); lines with 8 bits, with 2400 and with 19200 baud; a system can be marked `passive` in L.sys. See also Changed Behaviour.
@@ -247,10 +248,12 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 ##### New Features
 
 - **/etc/termcap.others** (new): descriptions of some 170 terminals, to be copied into `/etc/termcap` when needed.
+- **/usr/adm/wtmp**, **/etc/utmp**, **/usr/lib/cronlog** (new, empty): from now on every login is recorded in `wtmp`, which `last` and the accounting read; it grows until somebody empties it.
 - **/usr/pub/termlist**: names some twenty terminals more.
 
 ##### Changed Behaviour
 
+- **/.cshrc**: the one of ZEUS 3.21, with WEGA's alias `ll`; the alias `gb` no longer prints the directory it goes to.
 - **/etc/passwd**: there is a user `guest`, and neither `guest` nor `local` has a password (WEGA 3.1: `local` was locked); the home directory of `uucp` is `/usr/lib/uucp`, and its
   password is another one.
 - (ZEUS only) The time zone is PST8PDT; `/etc/inittab` has `tty3`; there is a user zeus; the times in `crontab`, the holidays (of 1984), `L-devices` and the news item `zeus` are those of ZEUS.

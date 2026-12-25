@@ -59,9 +59,12 @@ crt0-remote.s crt0-putfile.s crt0-getfile.s crt0-local.s: $(CRT)/crt0.s.in $(CRT
 crt0-remote.o crt0-putfile.o crt0-getfile.o crt0-local.o: crt0-remote.s crt0-putfile.s crt0-getfile.s crt0-local.s
 	if [ -n "$(CRT0MODE)" ]; then $(RUN) /bin/cp /lib/crt0.o $@; else $(CAS) -u -o $@ `expr $@ : '\(.*\)\.o'`.s; fi
 
+# usr.src: the files of /usr/src as ZEUS 3.21 delivers them, only copied; the programs are built from the sources here
 install: $(PROGS)
 	sh ../../../mkdirs.sh $(PREFIX)/bin
 	for f in $(PROGS) ; do cp $$f $(PREFIX)/bin/$$f ; $(STRIP) $(PREFIX)/bin/$$f ; done
+	sh ../../../mkdirs.sh $(PREFIX)/usr/src
+	for f in Makefile local.c remote.c getfile.c putfile.c ; do cp usr.src/$$f $(PREFIX)/usr/src/$$f ; chmod 664 $(PREFIX)/usr/src/$$f ; done
 
 clean:
 	rm -f crt0-getfile.o crt0-local.o local.o crt0-putfile.o crt0-remote.o getfile.o putfile.o remote.o crt0-getfile.s crt0-local.s crt0-putfile.s crt0-remote.s $(PROGS)

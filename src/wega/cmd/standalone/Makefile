@@ -1,7 +1,7 @@
 # standalone: the stand-alone programs sa.* with their library libb.a.
 # Compiled with the WEGA cc and cas, archived with ar, linked with ld
 # (no crt0, no libc: these run without the operating system).
-# sa.diags is a separate build (sa.diags/Makefile) and not part of "all".
+# sa.diags has its own Makefile (sa.diags/Makefile), "all" and "install" call it.
 #
 #   make                       build the sa.* programs
 #   make install PREFIX=dir    install below dir (default /)

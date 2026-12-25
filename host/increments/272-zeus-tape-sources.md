@@ -55,16 +55,17 @@ After each: `cmp` with the file in `host/tapes/missing`, delete it there, `make 
 
 ## TODO (2026-12-25)
 
-All parts of the list are made; 1 to 5 are committed. 6, 7 and 9 are in the working tree, not committed: they have to go in together with `host/OPEN_ZEUS`.
+All parts of the list are made and committed.
 
 - [ ] 270: its full run (dd94d97ef) was stopped by the owner on 2026-12-25; one new full run takes 270 and 272 together. Through and green by then: make, install (1811 files, 1195 expected, 0 missing), directories,
       ZEUS (1830 identical, 192 open, 0 failed), both shipped trees, the emulator tests, the corpora popt, spopt, mkmenu, and cas on ZEUS. Not green, by reasons of the run: `as` [host] (a variant has no submodule
       `host/PLZ`), 3 of 64 cases of `uucico` on ZEUS (the original at the time limit, load 20). cas on WEGA, gopt, cchain, scchain were running, no other corpus had begun.
-- [ ] `host/tools/zeuscmp.py` leaves out `.contents` (with the reason in its head comment); out of `host/OPEN_ZEUS`: the 80 `.contents` and the 17 files of 6, 7, 9 (`.cshrc`, `.login`, `.logout`, `.profile`, `fpp.u.code`,
+- [x] `host/tools/zeuscmp.py` leaves out `.contents` (with the reason in its head comment); out of `host/OPEN_ZEUS`: the 80 `.contents` and the 17 files of 6, 7, 9 (`.cshrc`, `.login`, `.logout`, `.profile`, `fpp.u.code`,
       `etc/{mnttab,motd,termcap,ttytype,utmp}`, `usr/adm/wtmp`, `usr/lib/cronlog`, the 5 of `usr/src`). Tried on a copy: 1847 identical, 95 open, 0 failed.
-- [ ] The corpora that read `utmp`, `wtmp`, `cronlog`, alone (CHECK-3), above all on WEGA, which did not have these files: who, whodo, login, last, cron, getty, uusetty, wall, write, mail, acct, acctcon1, acctwtmp, fwtmp, wtmpfix ...
+- [x] The corpora that read `utmp`, `wtmp`, `cronlog`, alone (CHECK-3), above all on WEGA, which did not have these files: who, whodo, login, last, cron, getty, uusetty, wall, write, mail, acct, acctcon1, acctwtmp, fwtmp, wtmpfix ...
+      Done 2026-12-25: 32 corpora on both systems; 10 differ on WEGA only by the empty files 3.1 did not have (cron, ct, getty, mail, UGETT1, UGETTY, users, uusetty, who, whodo): marked with the reason.
 - [ ] `checkall.sh -b` (CHECK-2), then `make -C host zeus-images TREE=INSTALL.zeus` from its tree: the tape identical.
-- [ ] Commit 6, 7, 9 (`src/common/etc`, `src/common/cmd/remote`, `src/zeus/etc`, `src/wega/etc`, `src/zeus/uts/boot`, `host/tapes`, `host/tools/{placement,zeuscmp}.py`, `CHANGELOG.md`).
+- [x] Commit 6, 7, 9 (`src/common/etc`, `src/common/cmd/remote`, `src/zeus/etc`, `src/wega/etc`, `src/zeus/uts/boot`, `host/tapes`, `host/tools/{placement,zeuscmp}.py`, `CHANGELOG.md`).
 - [ ] The tables of END-2 (`COVERAGE_ZEUS.md` ...).
 - [ ] The full run of 272 (END-3), without `PATCH=`, so that `host/PLZ` is there.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """mktape.py: the installation tape of ZEUS 3.21 as a SIMH .tap (increment 270) from the install tree of the ZEUS build, the tables
-in install/ and, for what has no source yet, the files in missing/ (README.md).
+in install/ and, for the old versions only the tape has, the files in missing/ (README.md).
 
 Usage: mktape.py --tree INSTALL.zeus --out TAP [--compare TAP]
 

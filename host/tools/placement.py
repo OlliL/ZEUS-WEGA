@@ -37,7 +37,7 @@ WEGA_CMD = {
     'sysgen.sh': 'a shell script only of WEGA',
 }
 WEGA_HEAD = {'sys/koppel.h', 'sys/sio.h', 'sys/sioconst.h', 'sys/z.out.h'}
-WEGA_ETC = {'default/dos', 'whois', 'mnttab', 'motd', 'ttytype', 'termcap', 'dot.cshrc'}
+WEGA_ETC = {'default/dos', 'whois', 'mnttab', 'motd', 'ttytype', 'termcap'}
 DIR_MAKEFILES = ('Makefile', 'Make.vars', 'Make.1', 'Make.2', 'Make.3', 'Make.4', 'Make.5', '.gitignore')
 
 

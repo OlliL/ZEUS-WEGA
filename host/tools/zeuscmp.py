@@ -6,6 +6,9 @@ Usage: zeuscmp.py INSTALL ROOT [OPEN]       (OPEN default host/OPEN_ZEUS)
        zeuscmp.py --write INSTALL ROOT [OPEN] writes OPEN once: every file that is not byte-identical (in both and other, in
                                               one of them only), sorted; afterwards it is kept by hand and only shrinks
 
+The lists .contents of upkeep(M) (mode, owner and name of each file of a directory) are left out: make install does not make them, mktape.py
+makes them for the tape, where they are compared (increment 272).
+
 Every file below INSTALL and below ROOT (not ROOT/tmp, no symbolic links) is either byte-identical or in OPEN. A file in OPEN
 that is byte-identical now fails ("identical now: take it out of OPEN"), as one that is not identical and not in OPEN.
 Prints one line per failure and a last line with the counts; exit status 0 when nothing failed.
@@ -25,7 +28,7 @@ def files(root, skip_tmp):
             dirs[:] = [x for x in dirs if x != 'tmp']
         for n in names:
             p = os.path.join(d, n)
-            if not os.path.islink(p):
+            if n != '.contents' and not os.path.islink(p):
                 out.add(os.path.relpath(p, root))
     return out
 

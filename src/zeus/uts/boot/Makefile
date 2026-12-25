@@ -4,6 +4,8 @@
 #   make install PREFIX=dir    install below dir (default /)
 #   make clean                 remove the objects and the program
 #
+# fpp.u.code: the microcode of the floating point processor, which boot loads from the root: data, no source of it is known (owner 2026-12-25).
+#
 # Nonsegmented, stripped, without a library. It has a header <saio.h> of its own: 8 files and an ioctl of the devices.
 
 VARIANT = zeus
@@ -70,6 +72,9 @@ install: all
 	$(STRIP) $(PREFIX)/usr/boot
 	chmod 444 $(PREFIX)/usr/boot
 	ln $(PREFIX)/usr/boot $(PREFIX)/usr/stand/boot
+	rm -f $(PREFIX)/fpp.u.code
+	cp fpp.u.code $(PREFIX)/fpp.u.code
+	chmod 400 $(PREFIX)/fpp.u.code
 
 clean:
 	rm -f boot $(OBJ)

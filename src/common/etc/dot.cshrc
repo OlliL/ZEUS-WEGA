@@ -1,5 +1,5 @@
 # .cshrc
-#  Csh startup command file for wega super user .....
+#  Csh startup command file for zeus super user .....
 #	features:
 #	-	sets path to find most admin type commands (/etc esp.)
 #	-	sets history list for easy command correction
@@ -15,15 +15,14 @@ setenv PATH ":/bin:/usr/bin:/etc:"
 
 # Set want shell variables
 set prompt = "#\! "
-set mail=/usr/spool/mail/wega
+@WEGA@set mail=/usr/spool/mail/wega
+@ZEUS@set mail=/usr/spool/mail/zeus
 set history = 18
 
-# Setup the aliases for cd(1C) equivalences goto and go back
+# Setup the aliases
 alias gt 'set gt=`/bin/pwd`;cd \!^'
-alias gb 'set gb=`/bin/pwd`;cd $gt;set gt=$gb;/bin/pwd'
-
-# Other alias's
+alias gb 'set gb=`/bin/pwd`;cd $gt;set gt=$gb'
 alias H history
-alias ll ls -lisa
-
+@WEGA@alias ll ls -lisa
 sync
+

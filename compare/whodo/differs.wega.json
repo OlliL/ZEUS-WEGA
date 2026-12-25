@@ -40,13 +40,8 @@
   "why": "the columns of ps -af, as ZEUS 3.21 (CHANGELOG)"
  },
  "no-utmp": {
-  "diff": [
-   "-  co    117   0:00 ps",
-   "-  co  24051   0:00 ps",
-   "+  co   117      0:00 [ ps ]",
-   "+  co 24051      0:00 ps -af"
-  ],
-  "why": "the columns of ps -af, as ZEUS 3.21 (CHANGELOG)"
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
  },
  "not-logged-in": {
   "diff": [

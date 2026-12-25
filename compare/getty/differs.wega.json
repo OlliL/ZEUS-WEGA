@@ -1,0 +1,104 @@
+{
+ "blank": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "ctrl-d": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "eof": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "erase": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "erase-at-start": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "kill": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "long-name": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "name": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "name-with-delay": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "name-with-type": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "nul": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "return": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "unknown-type": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "upper-case": {
+  "diff": [
+   "-f 4 20 bb3d2183 1 /usr/adm/wtmp",
+   "+f 664 20 bb3d2183 1 /usr/adm/wtmp"
+  ],
+  "why": "WEGA 3.1 has no /usr/adm/wtmp, the original makes it with a mode of 4 (issue #281); 3.21 installs it empty, as ZEUS (increment 272)"
+ },
+ "xonly": {
+  "diff": "the result of the original of ZEUS 3.21",
+  "why": "as ZEUS 3.21"
+ }
+}
