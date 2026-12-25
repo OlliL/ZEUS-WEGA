@@ -1,0 +1,125 @@
+.TH DIAL 3 WEGA
+.ad
+.fi
+.SH NAME
+dial, undial \- Herstellen einer Verbindung ueber eine Terminalleitung
+.SH SYNTAX
+.nf
+.B #include <dial.h>
+.PP
+.B int dial (call)
+.B CALL *call;
+.PP
+.B void undial (fd)
+.B int fd;
+.fi
+.SH BESCHREIBUNG
+.B Dial
+stellt eine Verbindung her und liefert den Dateideskriptor einer
+Terminalleitung, die zum Lesen und Schreiben geoeffnet ist.
+Das Argument ist eine Struktur vom Typ CALL, die in <dial.h>
+vereinbart ist:
+.PP
+.nf
+typedef struct {
+    struct termio *attr;  /* Attribute der Leitung */
+    int   baud;           /* Uebertragungsrate */
+    int   speed;          /* Modem 212A: 300 oder 1200 */
+    char  *line;          /* Name der Leitung */
+    char  *acu;           /* Name des Waehlgeraets */
+    char  *telno;         /* Telefonnummer */
+    int   modem;          /* Modemsteuerung bei direkter Leitung */
+} CALL;
+.fi
+.PP
+Nach der Benutzung muss
+.B undial
+aufgerufen werden, um die Sperre der Leitung aufzuheben.
+.PP
+Fuer eine direkte Leitung wird ihr Geraetename in
+.I line
+angegeben. Die moeglichen Namen und die Uebertragungsrate stehen in der
+Datei /usr/lib/uucp/L-devices,
+.I baud
+muss nicht angegeben werden.
+.PP
+Fuer eine Waehlverbindung kann in
+.I acu
+der Geraetename des Waehlgeraets angegeben werden.
+.I Speed
+(300 oder 1200) ist nur dafuer von Bedeutung.
+Die Verbindung zwischen Leitung und Waehlgeraet wird anhand der Datei
+/usr/acu/acutype geprueft.
+.PP
+.I Telno
+zeigt auf die Telefonnummer. Sie besteht aus folgenden Zeichen:
+.PP
+.RS
+.PD 0
+.TP 10
+0-9
+Ziffern
+.TP
+-
+zur besseren Lesbarkeit, wird nicht uebertragen
+.TP
+P
+Pause, deren Dauer das Waehlgeraet bestimmt
+.TP
+T
+Warten auf den naechsten Waehlton (bei Waehlgeraeten mit paralleler
+Schnittstelle das Zeichen =)
+.PD
+.RE
+.PP
+Ist
+.I modem
+ungleich 0, wird fuer eine direkte Leitung die Modemsteuerung
+eingeschaltet.
+.I Attr
+zeigt auf eine Struktur
+.B termio
+(siehe <termio.h>), deren Werte vor dem Aufbau der Verbindung
+eingestellt werden, oder ist NULL.
+.SH DATEIEN
+/usr/lib/uucp/L-devices
+.br
+/usr/spool/uucp/LCK..\fIline\fR	Sperrdatei
+.br
+/usr/acu/acucap
+.br
+/usr/acu/acutype
+.SH SIEHE AUCH
+cu(1), uucp(1), alarm(2), read(2), write(2), aculib(3), acucap(5),
+acutype(5).
+.SH DIAGNOSTIK
+Bei einem Fehler wird einer der folgenden negativen Werte
+zurueckgegeben (Namen in <dial.h>):
+.PP
+.nf
+INTRPT    -1   Interrupt
+D_HUNG    -2   Waehlgeraet antwortet nicht auf write
+NO_ANS    -3   keine Antwort innerhalb von 10 Sekunden
+ILL_BD    -4   unzulaessige Uebertragungsrate
+A_PROB    -5   Waehlgeraet kann nicht geoeffnet werden
+L_PROB    -6   Leitung kann nicht geoeffnet werden
+NO_Ldv    -7   L-devices kann nicht geoeffnet werden
+DV_NT_A   -8   Geraet ist nicht verfuegbar
+DV_NT_K   -9   Geraet ist nicht bekannt
+NO_BD_A  -10   kein Geraet mit dieser Rate verfuegbar
+NO_BD_K  -11   kein Geraet mit dieser Rate bekannt
+Err_Atyp -12   /usr/acu/acutype kann nicht geoeffnet werden
+Err_Acap -13   /usr/acu/acucap kann nicht geoeffnet werden
+.fi
+.SH EINSCHRAENKUNGEN
+Die Routine benutzt
+.BR alarm (2)
+mit 3600 Sekunden, um das Datum der Sperrdatei zu erneuern, da sie sonst von
+.BR uucp (1)
+geloescht werden kann. Ein laufendes
+.BR read (2)
+oder
+.BR write (2)
+kann dadurch mit dem Fehler EINTR enden und ist dann zu wiederholen.
+.PP
+Die Routine benutzt <stdio.h>, das Programm wird dadurch groesser.

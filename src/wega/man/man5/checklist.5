@@ -1,0 +1,26 @@
+.TH CHECKLIST 5 WEGA
+.ad
+.fi
+.SH NAME
+checklist \- Liste der Dateisysteme fuer fsck(M)
+.SH BESCHREIBUNG
+Die Datei
+.B /etc/checklist
+enthaelt die Dateisysteme, die
+.BR fsck (M)
+prueft, wenn beim Aufruf keine angegeben sind.
+Jede Zeile enthaelt den Namen eines Geraets. Es werden die raw-Geraete
+angegeben, nur fuer das root-Dateisystem das blockorientierte Geraet:
+.sp
+.RS
+.nf
+/dev/root
+/dev/rusr
+/dev/rtmp
+/dev/rz
+.fi
+.RE
+.SH DATEIEN
+/etc/checklist
+.SH SIEHE AUCH
+fsck(M).

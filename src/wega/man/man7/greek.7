@@ -1,0 +1,44 @@
+.TH GREEK 7 WEGA
+.ad
+.fi
+.SH NAME
+greek \- griechische Buchstaben und Sonderzeichen des Terminals TTY 37
+.SH SYNTAX
+.B cat /usr/pub/greek
+[ |
+.BI "greek \-T" terminal
+]
+.SH BESCHREIBUNG
+Die Datei
+.B /usr/pub/greek
+zeigt die Zuordnung der ASCII-Zeichen zu den Zeichen, die das Terminal
+TELETYPE Modell 37 mit erweitertem Zeichensatz zwischen den
+Steuerzeichen SO und SI druckt.
+.BR Nroff (1)
+gibt griechische Buchstaben in dieser Form aus. Die Filter
+von
+.BR greek (1)
+setzen sie fuer andere Terminals um.
+Die Datei enthaelt:
+.PP
+.RS 3
+.nf
+.if n .ta 10 +3 +6 +10 +3 +6 +10 +3
+.if t .ta 6m +2m +4m +5m +2m +4m +5m +2m
+alpha	\(*a	A	beta	\(*b	B	gamma	\(*g	\e
+GAMMA	\(*G	G	delta	\(*d	D	DELTA	\(*D	W
+epsilon	\(*e	S	zeta	\(*z	Q	eta	\(*y	N
+THETA	\(*H	T	theta	\(*h	O	lambda	\(*l	L
+LAMBDA	\(*L	E	mu	\(*m	M	nu	\(*n	@
+xi	\(*c	X	pi	\(*p	J	PI	\(*P	P
+rho	\(*r	K	sigma	\(*s	Y	SIGMA	\(*S	R
+tau	\(*t	I	phi	\(*f	U	PHI	\(*F	F
+psi	\(*q	V	PSI	\(*Q	H	omega	\(*w	C
+OMEGA	\(*W	Z	nabla	\(gr	[	not	\(no	_
+partial	\(pd	]	integral	\(is	^
+.fi
+.RE
+.SH DATEIEN
+/usr/pub/greek
+.SH SIEHE AUCH
+300(1), 450(1), eqn(1), greek(1), nroff(1).

@@ -1,0 +1,123 @@
+.TH DM 3 WEGA
+.ad
+.fi
+.SH NAME
+abs, atoi, close, creat, exit, getc, getchar, goodmagic, length,
+longswap, lseek, open, printf, putc, putchar, read, swab, swap, write \- Bibliothek fuer U8000-Entwicklungsmodule 
+.SH SYNTAX
+.nf
+\fBabs\fR(\fIi\fR)
+\fBint \fIi;
+.sp
+\fBatoi\fR(\fIs, len, result\fR)
+\fBchar *\fIs;
+\fBint \fIlen;
+\fBint *\fIresult; 
+.sp
+\fBclose\fR(\fIfd\fR)
+\fBint \fIfd;
+.sp
+\fBcreat\fR(\fIname, mode\fR)
+\fBchar *\fIname;
+\fBint \fImode;
+.sp
+\fBgetc \fR(\fIfd\fR)
+\fBint \fIfd;
+.sp
+\fBgetchar\fR(\fI\fR)
+.sp
+\fBgoodmagic\fR(\fImagic\fR)
+\fBint \fImagic;
+.sp
+\fBlength\fR(\fIs\fR)
+\fBchar *\fIs;
+.sp
+\fBlongswap\fR(\fIlptr\fR)
+\fBlong *\fIlptr;
+.sp
+\fBlseek\fR(\fIfd, offset, whence\fR)
+\fBint \fIfd;
+\fBlong \fIoffset;
+\fBint \fIwhence;
+.sp
+\fBopen\fR(\fIname, mode\fR)
+\fBchar *\fIname;
+\fBint \fImode;
+.sp
+\fBprintf\fR(\fIfrmt [ , arg ... ] \fR)
+\fBchar *\fIfrmt;
+.sp
+\fBputc\fR(\fIch, fd\fR)
+\fBchar \fIch;
+\fBint \fIfd;
+.sp
+\fBputchar\fR(\fIc\fR)
+\fBchar \fIc;
+.sp
+\fBread\fR(\fIfd, addr, cnt\fR)
+\fBint \fIfd, cnt;
+\fBchar *\fIaddr;
+.sp
+\fBswab\fR(\fIfrom, to, len\fR)
+\fBint *\fIfrom, *to;
+\fBint \fIlen;
+.sp
+\fBswap\fR(\fIi\fR)
+\fBint \fIi;
+.sp
+\fBint write \fR(\fIfd, addr, cnt\fR)
+\fBint \fIfd, cnt;
+\fBchar *\fIaddr;\fR
+.fi
+.sp 2
+.SH BESCHREIBUNG
+Diese Routinen gestatten es einem Programm auf einem Entwicklungsmodul,
+Dateien des angeschlossenen WEGA-Systems zu oeffnen, anzulegen, zu lesen, zu
+schreiben und zu schliessen. Waehrend das Programm laeuft, fuehrt das Programm
+.BR SYS (3)
+auf dem WEGA-System die Ein- und Ausgaben aus (siehe
+.BR load (1)).
+.PP
+.B Open, creat, close, read, write
+und
+.B lseek
+haben dieselben Argumente wie die Systemrufe von WEGA,
+.B getc, getchar, putc, putchar
+und
+.B printf
+arbeiten wie die Standardein- und -ausgabe, als Argument
+wird aber ein Dateideskriptor angegeben.
+.PP
+.B Abs
+liefert den Absolutwert des Arguments.
+.PP
+.B Atoi
+wandelt ASCII-Zeichen in eine ganze Zahl um, die an der mit dem
+dritten Argument angegebenen Adresse abgelegt wird.
+.PP
+.B Goodmagic
+prueft, ob der Wert die Kennzahl eines Objektmoduls ist (siehe
+.BR goodmagic (3)).
+.PP
+.B Length
+liefert die Anzahl der Zeichen vor dem abschliessenden Null-Zeichen oder
+257, wenn die ersten 257 Zeichen kein Null-Zeichen enthalten.
+.PP
+.B Longswap, swab
+und
+.B swap
+vertauschen Bytes (siehe
+.BR swab (3),
+.BR swap (3)).
+.PP
+Die Bibliotheken werden mit der Option
+.B \-ldm
+des Linkers benutzt. Als Eintrittspunkt eines segmentierten Programms ist
+.B \-e start
+anzugeben.
+.SH DATEIEN
+/usr/lib/libdm.a	nichtsegmentierte Bibliothek
+.br
+/usr/lib/slibdm.a	segmentierte Bibliothek
+.SH SIEHE AUCH
+ld(1), load(1), sld(1), SYS(3), goodmagic(3), swab(3), swap(3).

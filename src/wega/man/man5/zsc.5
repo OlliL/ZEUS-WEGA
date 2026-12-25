@@ -1,0 +1,91 @@
+.TH ZSC 5 WEGA
+.ad
+.fi
+.SH NAME
+zsc \- Aufbau der Steuerdateien der Quelltextverwaltung
+.SH BESCHREIBUNG
+Eine Steuerdatei enthaelt alle Angaben, um jede Version der
+zugehoerigen Quelldatei wiederherzustellen. Zeilen, die in mehreren
+Versionen vorkommen, sind nur einmal enthalten.
+Die Steuerdatei der Quelldatei
+.I file
+hat den Namen
+.IR file+ .
+.PP
+Die Steuerdatei ist eine Textdatei. Sie enthaelt fuer jede
+Ausgabe (release) einen Eintrag, der aus den Eintraegen der einzelnen
+Stufen (level) besteht. Eine Version wird mit
+.IR rel . lev
+bezeichnet.
+.PP
+Der Eintrag einer Ausgabe beginnt mit der Zeile
+.sp
+.RS
+&R
+.RE
+.sp
+Jede Stufe beginnt mit einer Zeile, die Nutzer und Datum
+enthaelt:
+.sp
+.RS
+&H isaac at Tue Sep 15 10:17:34 1981
+.RE
+.sp
+Danach koennen Kommentarzeilen folgen:
+.sp
+.RS
+&C terminal-independent functions added
+.RE
+.sp
+Darauf folgen die Unterschiede zur vorhergehenden Version in der Form,
+die
+.BR diff (1)
+mit der Option
+.B \-f
+ausgibt (fuer die Version 1.1 die Unterschiede zu einer leeren Datei), und
+die Zeile
+.sp
+.RS
+&D
+.RE
+.SS Kommandos
+.TP 12
+chkin(1)
+nimmt eine neue Version in die Steuerdatei auf. Die Quelldatei wird
+danach durch eine Readonly-Datei ersetzt, mit der Option
+.B \-r
+geloescht.
+.TP
+chkout(1)
+holt eine Version aus der Steuerdatei, im Standardfall als
+Readonly-Datei, mit der Option
+.B \-e
+zum Editieren. Dabei wird eine Sperrdatei angelegt, ohne die eine
+geaenderte Quelldatei nicht wieder aufgenommen werden kann.
+.TP
+chkdiff(1)
+zeigt die Unterschiede zwischen der Quelldatei und einer Version oder
+zwischen zwei Versionen.
+.SS Schluesselworte
+Folgende Schluesselworte werden in Readonly-Dateien ersetzt:
+.PP
+.nf
+.ta 8
+$\&W$	Zeichenkette fuer what(1): Name der Datei und Version
+$\&Z$	die Zeichen @\&(#), mit denen diese Zeichenketten beginnen
+$\&R$	Nummer der Version
+$\&D$	Datum und Zeit des Ausgebens (MM/DD/YY HH:MM:SS)
+.fi
+.PP
+Steht in einer C-Quelle
+.sp
+.RS
+extern char Version[] = "$\&W$";
+.RE
+.sp
+dann erscheint die Zeichenkette auch in der Objektdatei.
+.SH SIEHE AUCH
+chkin(1), chkout(1), chkdiff(1), chkwhat(1), diff(1), what(1).
+.SH EINSCHRAENKUNGEN
+Eine Readonly-Datei ist nur durch die fehlende Schreiberlaubnis
+geschuetzt.
