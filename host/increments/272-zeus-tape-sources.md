@@ -17,18 +17,41 @@ open (after 270). Planned 2026-12-25 (owner).
 
 - `host/tapes/README.md`; `src/zeus/uts/boot/Makefile` (the boot program: the same devices); chapter 3 of `host/HOWTO_reconstruct.md`.
 
+## The list (2026-12-25): what is missing, the order, the place in the tree
+
+Bytes: the code of the module, for the others the file. Compiler: ccvq is the candidate (the boot program of 06/84 to 08/84 is built with it), to be measured (CC-4).
+
+| Step | What | Bytes | Place | Starts from |
+|---|---|---|---|---|
+| 1 | `boot0.ct`: the primary boot program (file 0) | 148 | `src/zeus/cmd/BOOT0/boot0.ct.s` | `src/wega/cmd/BOOT0/boot0.*.s`; disassembly |
+| 2 | `srt0.o`: start-up of the three programs (start, _ret, otirb, outb, inb, out, in, printf, get_sys) | 208 | `src/zeus/cmd/standalone/srt0.s` | `src/zeus/uts/boot/M.s` |
+| 3 | `samkfs.o` 4.6 (07/27/84) with its older line 4.2 (file 3) | 3510 | `src/zeus/cmd/standalone/samkfs.c` | `src/common/cmd/mkfs.c`, `src/wega/cmd/standalone/sa.mkfs.c` |
+| 4 | `sawbz.o` 1.8 (07/05/84) (file 2) | 3744 | `src/zeus/cmd/standalone/sawbz.c` | `src/zeus/cmd/wbz.c` |
+| 5 | `sarestor.o` 4.12 (07/27/84) (file 4) | 6256 | `src/zeus/cmd/standalone/sarestor.c` | `src/zeus/cmd/restor.c` |
+| 6 | `usr/src/local.c`, `remote.c`, `getfile.c`, `putfile.c`: only line 1 (SCCS) differs from ours | 47739 | no new file: `src/common/cmd/remote/*.c`, line 1 changed by its install | there already |
+| 6 | `usr/src/Makefile` | 2271 | `src/zeus/etc/usr.src.Makefile` | the original (text) |
+| 7 | `.cshrc`, `etc/motd`, `etc/termcap`, `etc/ttytype` | 12127 | `src/zeus/etc/`: `dot.cshrc`, `motd`, `termcap`, `ttytype`, as `src/wega/etc` | the original (text; WEGA's differ in content) |
+| 7 | `.login`, `.logout`, `.profile`, `etc/mnttab`, `etc/utmp`, `usr/adm/wtmp`, `usr/lib/cronlog` | 0 | no file: the install of `src/zeus/etc/Makefile` makes them empty | |
+| 8 | the lists `.contents` (80) in the install tree | | no file: made (`Z.contents` of `host/tapes`) | done for the tape |
+| 9 | `fpp.u.code`: the microcode of the floating point processor, which `boot` loads | 24398 | `src/zeus/uts/boot/fpp.u.code` | binary; a source is not known (owner: keep as data?) |
+| 10 | `usr/lib/crontab`, `usr/lib/tmac/tmac.m`, `tmac.v` as in the level 0 dump: older than 3.21, on no installed disk | 235 | stay in `host/tapes` (owner) | |
+
+Not missing: SYS, cvt, conf, misc, str, sio, zd, ct, smd, mt, md. Their code in the three programs has the size of those of `src/zeus/uts/boot`, module by module; the few bytes that differ look like the addresses of
+the link (proved only when the programs are). So `standalone` compiles them from `../../uts/boot`, as WEGA's takes `../../uts/conf/bmisc.c`; no copy. samkfs links without cvt and str.
+
+How WEGA has it, the pattern:
+
+| | WEGA | ZEUS |
+|---|---|---|
+| primary boot programs | `src/wega/cmd/BOOT0`: `boot0.md` (disk, `/pb.image`), `.fd` (WEGA floppy), `.ud` (UDOS floppy), `.rm` (serial line) | `src/zeus/cmd/BOOT0`: `boot0.ct` (tape); none for the disk: the monitor finds `boot` in the file system |
+| secondary boot program | `src/wega/uts/conf/boot.c`, `make.boot` | `src/zeus/uts/boot`, done (250); one program for disk and tape |
+| stand-alone programs | `src/wega/cmd/standalone`: `sa.*`; an own loader in `sa.diags/p8000*/boot.s` | `src/zeus/cmd/standalone`: sawbz, samkfs, sarestor |
+| what goes on the medium only | `make floppies FLOPPIES=DIR`, read by `mkfloppies.py` | the same way: `make tape TAPE=DIR`, read by `mktape.py` (they are on no disk of ZEUS) |
+
 ## Steps
 
-1. [ ] The programs of the tape:
-   - [ ] `boot0`: 148 bytes of assembler, loads file 1 of the tape.
-   - [ ] `sawbz` 1.8 (07/05/84), `samkfs` 4.6 (07/27/84), `sarestor` 4.12 (07/27/84): E707, nonsegmented, with their symbols (so the names are the real ones). They name the revisions of SYS.c, conf.c, misc.c,
-     sio.c, zd.c, ct.c, smd.c, mt.c, md.c that `src/zeus/uts/boot` has; `sawbz` and `sarestor` also cvt.c and str.c. Missing are their own main sources, perhaps a start-up file. To start from: `src/zeus/cmd/wbz.c`,
-     `src/common/cmd/mkfs.c`, `src/zeus/cmd/restor.c`, `src/wega/cmd/standalone/sa.mkfs.c`.
-   - [ ] Where they are installed, for `mktape.py` (kind `file`, a path of the tree) but not on the disk.
-2. [ ] The frame files: `.cshrc`, `.login`, `.logout`, `.profile`, `etc/motd`, `etc/termcap`, `etc/ttytype`, `etc/mnttab`, `etc/utmp`, `usr/adm/wtmp`, `usr/lib/cronlog`, `fpp.u.code`, `usr/src/*` (5).
-3. [ ] The lists `.contents` (80) in the install tree and out of `host/OPEN_ZEUS`: not as files but made (owner 2026-12-25). `mktape.py` makes those of the tape already (`Z.contents`: every entry of a directory in
-   its order with mode, uid, gid, as `upkeep -i`; `host/tapes/contents.csv` has the 3 of learn that differ). The tree has no modes and no order: from the tables of `host/tapes/install`, by the same function.
-4. [ ] The older versions only the level 0 dump has (`usr/lib/crontab`, `usr/lib/tmac/tmac.m`, `tmac.v`): they are no files of 3.21. The owner decides whether they stay as data of the tape.
+As the numbers of the list. Between 1 to 5 and the rest there is no order; 3 before 4 and 5, because it proves `srt0.s` and the link with the modules of `uts/boot` at the source nearest to ours.
+After each: `cmp` with the file in `host/tapes/missing`, delete it there, `make -C host zeus-images` (the tape identical), findings (END-1), commit. The programs run in MAME (270): no corpus (owner?).
 
 ## Decisions
 
