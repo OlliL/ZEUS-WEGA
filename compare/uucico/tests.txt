@@ -1208,7 +1208,7 @@ S /usr/spool/uucp/uucppublic/secret /usr/spool/uucp/uucppublic/t4 hans -m D.0 66
 -- case
 machine: line tty2 peer
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
-step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; n=0; while test ! -f peer.log -a $n -lt 60; do sleep 1; n=`expr $n + 1`; done; exit $r'
 step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
 host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
 host: rm -f two/root/usr/spool/uucp/LCK..*
@@ -1500,7 +1500,7 @@ R /usr/spool/uucp/uucppublic/ /usr/spool/uucp/uucppublic/g1 hans -
 -- case
 machine: line tty2 peer
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
-step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; n=0; while test ! -f peer.log -a $n -lt 60; do sleep 1; n=`expr $n + 1`; done; exit $r'
 step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
 host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
 host: rm -f two/root/usr/spool/uucp/LCK..*
@@ -1786,7 +1786,7 @@ X /etc/passwd other!x hans -
 -- case
 machine: line tty2 peer
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
-step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; n=0; while test ! -f peer.log -a $n -lt 60; do sleep 1; n=`expr $n + 1`; done; exit $r'
 step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
 host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
 host: rm -f two/root/usr/spool/uucp/LCK..*
@@ -2082,7 +2082,7 @@ S /usr/spool/uucp/uucppublic/x /etc/y hans - D.0 666
 -- case
 machine: line tty2 peer
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
-step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; n=0; while test ! -f peer.log -a $n -lt 60; do sleep 1; n=`expr $n + 1`; done; exit $r'
 step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
 host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
 host: rm -f two/root/usr/spool/uucp/LCK..*
@@ -2116,7 +2116,7 @@ S /usr/spool/uucp/uucppublic/x /usr/spool/uucp/uucppublic/z hans - D.0 666
 -- case
 machine: line tty2 peer
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
-step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; n=0; while test ! -f peer.log -a $n -lt 60; do sleep 1; n=`expr $n + 1`; done; exit $r'
 step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
 host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
 host: rm -f two/root/usr/spool/uucp/LCK..*
@@ -2325,7 +2325,7 @@ other 9
 -- case
 machine: line tty2 peer
 host: cp -rf L/. "$Z8K_OVERLAY"; rm -rf L; for d in "$Z8K_OVERLAY" two/root; do mkdir -p $d/usr/spool/uucp/uucppublic $d/usr/spool/mail $d/usr/lib/uucp/.XQTDIR 2>/dev/null; chmod 777 $d/usr/spool/uucp $d/usr/spool/uucp/uucppublic/ $d/usr/spool/mail $d/usr/lib/uucp; done; true
-step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; sleep 3; exit $r'
+step: sh -c 'exec 3< /dev/tty2; /usr/lib/uucp/uucico < /dev/tty2 > /dev/tty2; r=$?; n=0; while test ! -f peer.log -a $n -lt 60; do sleep 1; n=`expr $n + 1`; done; exit $r'
 step: sh -c 'cd /usr/spool/uucp; ls . uucppublic uucppublic/*; cat LOGFILE SYSLOG; cat /usr/spool/mail/*'
 host: find "$Z8K_OVERLAY" two -type d -perm 666 2>/dev/null | sed "s,.*/usr,directory with mode 666: /usr,"; find "$Z8K_OVERLAY" two -type d -perm 666 -exec chmod 777 {} + 2>/dev/null; true
 host: cd two/root/usr/spool/uucp; LC_ALL=C ls -R .; cat LOGFILE SYSLOG; cat ../mail/*

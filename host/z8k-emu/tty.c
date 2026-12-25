@@ -109,6 +109,23 @@ static void lock(int l)
 	if (pread(lockfd, &t, sizeof t, 0) != sizeof t || t.magic != 0x747479) ttinit();
 }
 
+/* the other end of the terminal line may be gone (models/line.py: the first WEGA has closed the line): what is written is lost then, there
+   is no SIGPIPE as on a pipe */
+static ssize_t con_write(const uint8_t *b, size_t n)
+{
+	struct sigaction ig, old;
+	ssize_t k;
+	int e;
+	memset(&ig, 0, sizeof ig);
+	ig.sa_handler = SIG_IGN;
+	sigaction(SIGPIPE, &ig, &old);
+	k = write(con_fd(1), b, n);
+	e = errno;
+	sigaction(SIGPIPE, &old, NULL);
+	errno = e;
+	return k;
+}
+
 static void unlock(void)	/* the echo out, the state back */
 {
 	int k = 0, n;
@@ -123,7 +140,7 @@ static void unlock(void)	/* the echo out, the state back */
 		if (n) line_send(cur, out, n);
 		return;
 	}
-	while (k < nout && ((n = write(con_fd(1), out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
+	while (k < nout && ((n = con_write(out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
 	nout = 0;
 	if (lockfd < 0) return;
 	if (pwrite(lockfd, &t, sizeof t, 0) < 0) { /* nothing */ }
@@ -135,7 +152,7 @@ static void oput(int c)
 {
 	if (nout == sizeof out && cur < 0) {
 		int k = 0, n;
-		while (k < nout && ((n = write(con_fd(1), out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
+		while (k < nout && ((n = con_write(out + k, nout - k)) > 0 || errno == EINTR)) if (n > 0) k += n;
 		nout = 0;
 	}
 	out[nout++] = c;

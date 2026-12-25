@@ -19,6 +19,7 @@ Behind the script: until the guest has closed the line. When it closes, everythi
 it, what is sent then goes nowhere (so the log does not depend on how fast this program is).
 
 SCRIPT.log: what came from the guest (with hangup: up to the end of the last expect, what comes behind it depends on the time), an entry per call ("call N", then the text in lines, escaped; an expect that did not come is named).
+A call that is hung up (speed 0) before a character has gone either way leaves no entry.
 WORKDIR: where the run directory of a second WEGA is made (default beside Z8K_MACHINE)."""
 import os
 import re
@@ -53,11 +54,13 @@ class Line:
         self.low = b''		# without bit 7
         self.pos = 0
         self.eof = False
+        self.hung = self.sent = False
         self.gone, self.wake = os.pipe()	# readable: the guest has closed the line (SIGHUP)
         os.set_blocking(self.wake, False)
         self.sending = False
 
     def hup(self, *_):
+        self.hung = True
         try:
             os.write(self.wake, b'x')
         except BlockingIOError:
@@ -101,6 +104,7 @@ class Line:
             self.sending = True
             while b and not self.closed():
                 b = b[os.write(1, b):]
+                self.sent = True
         except (Gone, BrokenPipeError):
             pass
         finally:
@@ -200,6 +204,8 @@ def main():
     except (Gone, BrokenPipeError):
         if k == 'expect' and not note and text(a) not in line.low:
             note = 'not seen: %s\n' % a
+    if line.hung and not line.got and not line.sent:	# opened and hung up at once (the getty of ct for utmp): mostly the signal comes before this
+        return						# program can take it, then there is no log either
     with open(logf, 'a') as f:
         f.write('== call %d\n%s%s' % (call, show(line.got), note))
 
