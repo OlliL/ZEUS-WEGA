@@ -39,7 +39,7 @@ open (after 253; planned 2026-12-24, owner). **Entries are added all the time**,
 ## Measured on ZEUS 3.21 (2026-12-25)
 
 `corpuscov.py -s zeus`, all corpora that run on ZEUS; the copy of the `.funcs` and `table.tsv`: `tmp/tmp/cov255`. Not yet taken into `findings.json` (covnotes.py: step 4).
-**86.2 %**: 390341 of 452980 instructions of the programs' own code in 286 programs (62639 not reached); besides, 18 scripts, and 6 programs whose own code the tool cannot tell (no symbols: vnews, vls, adventure; no own module: lp, lp_ban, lp_nf).
+**86.2 %**: 390341 of 452980 instructions of the programs' own code in 286 programs (62639 not reached); besides, 20 scripts, and 6 programs whose own code the tool cannot tell (no symbols: vnews, vls, adventure; no own module: lp, lp_ban, lp_nf).
 
 | Reached | Programs | Instructions not reached |
 |---|---|---|
