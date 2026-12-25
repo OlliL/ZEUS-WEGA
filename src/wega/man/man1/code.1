@@ -5,16 +5,22 @@
 .SH NAME
 code \- Ausgabe der Zeichen und ihres hexadezimalen Aequivalents
 .SH SYNTAX
-\fBcode\fR [ \fI < file\fR ]
+\fBcode\fR [ \fB\-o\fR ] [ \fI < file\fR ]
 .SH BESCHREIBUNG
 .B Code
 liest von der Standardeingabe oder aus der mit file angegebenen 
 Datei ("kleiner als" ist das Umrichtungssymbol) und gibt jedes
 Zeichen und sein hexadezimales Aequivalent an die Standardausgabe aus.
+Nicht druckbare Zeichen werden mit ihrer Kurzbezeichnung in spitzen
+Klammern und der zugehoerigen CTRL-Taste in runden Klammern dargestellt.
 .PP
 .B Code
 arbeitet im RAW-Mode
 und wird mit dem Zeichen DEL (hex 7F) abgebrochen.
+.SH OPTIONEN
+.TP
+.B \-o
+Die Aequivalente werden oktal ausgegeben.
 .SH BEISPIELE
 .RS
 Ohne Argument:            Eingabe aus \fIfile\fR:

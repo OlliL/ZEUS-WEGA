@@ -113,6 +113,17 @@ als 1 definiert.
 Es wird nur der Makro-Preprozessor abgearbeitet und das Resultat
 auf die Standardausgabe geleitet.
 .TP
+.B \-F
+Das Programm wird mit den Gleitkomma-Bibliotheken fuer schnelle
+Gleitkommaarithmetik verbunden. Diese Bibliotheken gehoeren nicht zum
+Lieferumfang.
+.TP
+.B \-g
+Fuer ein Testhilfeprogramm werden zusaetzliche Angaben erzeugt; das
+Programm wird mit der Bibliothek
+.B -lg
+verbunden.
+.TP
 .BI \-I dir
 Das angegebene Directory enthaelt Dateien, die ueber #include in
 die Uebersetzung einbezogen werden koennen.
@@ -161,20 +172,27 @@ Wird
 spezifiziert, werden die Originalzeilen der C-Quelle als Kommentare
 in die Assemblerquelle eingefuegt.
 .TP
+.BI \-Tv file
+Anstelle von /lib/slibc.a wird die Bibliothek
+.I file
+benutzt.
+.TP
 .BI \-U name
 Loeschen aller urspruenglichen Definitionen von 
 .IR name .
+.TP
+.BI \-W pass,options
+Die Optionen
+.I options
+werden an einen Lauf uebergeben, siehe
+.BR cc (1).
 .PP
 Alle anderen Optionen eines
 .B scc 
 Aufrufs werden an den Linker
 .BR sld 
 uebergeben.
-Vom
-.B scc
-Aufruf werden keine Optionen an 
-.B cas
-uebergeben. Jeder interne Aufruf an den Assembler spezifiziert
+Jeder interne Aufruf an den Assembler spezifiziert
 den Namen der Objektdatei ueber die Option
 .B \-o
 (Originalnamen mit Endung
@@ -237,5 +255,5 @@ Es koennen bis zu 6 Registervariable
 Der erzeugte Objektcode steht in Uebereinstimmung
 zu den U8000-Aufrufvereinbarungen.
 .IP -
-Der Name 'u8000' ist im C-Preprozessor 
+Die Namen 'z8000' und 'unix' sind im C-Preprozessor
 als Konstante 1 vordefiniert.

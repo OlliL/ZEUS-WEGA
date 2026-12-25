@@ -16,7 +16,8 @@ kann benutzt werden, um Namen fuer Dateisysteme, die nicht mit
 eingebunden sind,
 zu vergeben. Ohne optionale Argumente gibt
 .B labelit
-diese Namen aus.
+diese Namen, die Anzahl der Bloecke und Inodes und das Datum der
+letzten Aenderung aus.
 Die Option
 .B \-n
 kennzeichnet ein Magnetbandgeraet (im P8000 nicht benutzt).

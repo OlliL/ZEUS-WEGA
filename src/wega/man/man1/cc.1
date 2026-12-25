@@ -86,9 +86,21 @@ Beim
 Aufruf angegebene Optionen gelten nur fuer
 .B cc
 oder fuer
-.BR ld (1),
-nicht fuer
-.BR cas (1).
+.BR ld (1);
+an den Assembler
+.BR cas (1)
+und die einzelnen Laeufe des Compilers gelangen sie nur mit der Option
+.BR -W .
+.PP
+.B Cc
+und
+.BR scc (1)
+sind ein Programm; mit der Option
+.B -Z
+arbeitet
+.B cc
+wie
+.BR scc .
 .SH OPTIONEN
 .TP 8
 .B \-c
@@ -112,6 +124,16 @@ mit 1 definiert.
 .B \-E
 Es wird nur der Makro-Preprozessor abgearbeitet, das
 Ergebnis gelangt auf die Standardausgabe.
+.TP
+.B \-F
+Das Programm wird mit den Gleitkomma-Bibliotheken libfpc.a und libfp.a
+verbunden. Diese Bibliotheken gehoeren nicht zum Lieferumfang.
+.TP
+.B \-g
+Fuer ein Testhilfeprogramm werden zusaetzliche Angaben erzeugt; das
+Programm wird mit der Bibliothek
+.B -lg
+verbunden.
 .TP
 .BI -I dir
 Einbringen eines Directorys von #include-Dateien.
@@ -158,20 +180,44 @@ Bei Angabe der
 Option (Buchstabe l) erscheinen die C-Quellzeilen
 in der Assemblerquelle als Kommentare.
 .TP
+.BI -Tv file
+Anstelle von /lib/libc.a wird die Bibliothek
+.I file
+benutzt.
+.TP
 .BI -U name
 Entfernt die Anfangsdefinition von
 .IR name .
+.TP
+.BI -W pass,options
+Die Optionen
+.I options
+werden an einen Lauf uebergeben. Fuer
+.I pass
+ist einer der folgenden Buchstaben anzugeben:
+.B p
+(Preprozessor),
+.B 0
+(Compiler Lauf 1),
+.B 1
+(Compiler Lauf 3),
+.B 2
+(Einfacher Optimierer),
+.B a
+(Assembler) oder
+.B l
+(Linker).
+.TP
+.B -Z
+Erzeugung von segmentiertem Code, siehe
+.BR scc (1).
 .PP
 Alle anderen beim
 .B cc 
 Aufruf angegebene Optionen werden an den Linker
 .BR ld (1)
 weitergereicht.
-Mit einem
-.B cc
-Aufruf koennen keine Optionen an den Assembler
-.B cas
-uebergeben werden. Jeder interne Aufruf des Assemblers
+Jeder interne Aufruf des Assemblers
 nutzt die
 .B -u
 und
@@ -213,11 +259,25 @@ a.out           Lademodul
 /lib/crt0.o     nichtsegmentierte C-Startroutine
 .SH SIEHE AUCH
 .nf
-cas(1), ld(1).
+cas(1), ld(1), scc(1).
 .fi
 .SH DIAGNOSTIK
 Die vom Compiler, Assembler oder Linker erzeugten
 Fehlermeldungen sind selbsterklaerend.
+Bricht ein Lauf ab, wird er in der Meldung genannt.
+.SH EINSCHRAENKUNGEN
+Mit
+.B -O
+kann eine Bedingung, die wegen einer Konstanten immer 0 ist
+(x & 0 ? a : b), als erfuellt gelten; ohne
+.B -O
+ist das Ergebnis richtig.
+.sp
+Die Option
+.B -W
+fuer einen anderen Lauf als den Linker ist nur zusammen mit
+.B -c
+benutzbar.
 .SH IMPLEMENTATION
 .PP
 Der
@@ -234,6 +294,7 @@ Der
 Compiler erzeugt einen Objektcode, der sich an die U8000-Aufrufvereinbarungen
 haelt.
 .IP \+
-Der Name 'u8000' ist mit der Konstante 1 im Preprozessor vordefiniert.
+Die Namen 'z8000' und 'unix' sind mit der Konstante 1 im Preprozessor
+vordefiniert.
 .RE
 .DT
