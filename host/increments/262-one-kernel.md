@@ -60,7 +60,7 @@ Read with `diff -bB`, the head comments left out. The kernel of WEGA is ZEUS of 
 |---|---|
 | slp.c, sys1.c | the scheduler: a run queue per process group (`run_q`, `<sys/sched.h>`, `p_rqh`, `p_rlink`), its share of the CPU in `rq_cpu`; `sched` swaps out what frees the largest block. sys1.c also: segment number of a text above 0x3f gives ETSN2BIG, the bss of a segmented program rounded, the floating point registers of a new program are 0 (WEGA: 1.0), `u_trace` cleared at the exit |
 | rdwri.c | the same function, the FIFO taken out of the loop of the files; the read and write of a character device get `minor(dev)`, not `dev`: WEGA's drivers must be read for it (step 3) |
-| debug.c | new command `p` (port: read and write an I/O address); otherwise details |
+| debug.c | new commands `m p` and `m s` (modify port, modify special I/O port: read and write an I/O address); `m m` writes the low byte with `lobyte` (WEGA: the high byte twice) |
 
 **N and H mixed** (the only files where a separation is work)
 
@@ -88,7 +88,7 @@ timer.c is W: the clock module of the P8000 (`gettime`), it belongs to WEGA's `d
 | only ZEUS | block0.h, cio.h, scc.h, sched.h, kcore.h, icp/ (sched.h is needed by the common `sys`) |
 | only WEGA | koppel.h, sio.h, sioconst.h, z.out.h |
 
-**What `sys` calls in `mch.s`, `event.s` and WEGA's do not have:** `becopy`, `Cbupcseg`, `Dbupcseg`, `Sbupcseg`, `pwwarn2`, `reti0`, `reti1`, `ffppsyscon`, `sfppsyscon`; the variables `hpcpu`, `cache`, `fpp`, `numterms`, and `fpe`
+**What `sys` calls in `mch.s`, `event.s` and WEGA's do not have:** `becopy`, `Cbupcseg`, `Dbupcseg`, `Sbupcseg`, `pwwarn2`, `reti0`, `reti1`, `ffppsyscon`, `sfppsyscon`, `sinir`, `sinirb`, `sotir`, `sotirb` (debug.c); the variables `hpcpu`, `cache`, `fpp`, `numterms`, and `fpe`
 (main.c panics when `fpp` and `fpe` are both 0: WEGA has the emulator, so `fpe` is 1 there; `hpcpu`, `cache`, `fpp` are 0 on the P8000: the code of the HPCPU, the FPP and the ECC memory is then only dead weight, no `#ifdef` needed). `suword`, `fuword`, `fuiword` take another form of the address: WEGA's `mch.s` changes, not `sys`.
 
 **What follows (a proposal for step 2, nothing decided)**
@@ -140,6 +140,8 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
   missing in the libc, issue #731, not fixed for now); the floating point registers of a new program 0 instead of 1.0 (the emulator starts with 1.0: 255) (2026-12-25).
 - 8, rdwri.c: ZEUS leads, the driver gets `minor(dev)` in d_read and d_write. All drivers of WEGA read for it: none needs a change (md, mt, cpu2, mem, sio, usr1..6 take the minor, fd_disk and lp the low bits). A sentence in the
   changelog for drivers of one's own. In MAME: disk, floppy and terminals as raw devices (2026-12-25).
+- 9, debug.c: ZEUS leads, the commands `m p` and `m s` (New Features) and the right low byte of `m m` (issue #732), with the macro `lobyte` of ZEUS's `param.h`, which also puts fsdb right on WEGA (issue #610). WEGA's `mch.s`
+  gets `sinir`, `sinirb`, `sotir`, `sotirb` of ZEUS. In MAME: `m m` and `m p` (2026-12-25).
 
 ## Log
 
