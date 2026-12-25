@@ -18,7 +18,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 164 of 182 instructions of the own code (90 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 164 of 182 instructions of the own code (90 %). The signal (intrEXIT), a name file that cannot be read.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

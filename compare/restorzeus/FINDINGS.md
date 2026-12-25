@@ -22,7 +22,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2195 of 2586 instructions of the own code (85 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 2195 of 2586 instructions of the own code (85 %). tloop, indcnt: files with double indirect blocks; done: a signal; balloc: a file system without free blocks; checkw: a new name behind the y; the rest: errors of the tape and of the disk.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

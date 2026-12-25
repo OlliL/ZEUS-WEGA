@@ -843,17 +843,12 @@
  "note": "The source is the one of ZEUS 3.21 (05/27/84): service.c 2.2 has another execscr, the rest differs by the dates; ccvm with the headers of ZEUS (no old/head). The addresses of the functions are those of the binary of WEGA 3.1.",
  "coverage": {
   "measured": "2026-12-25",
-  "reached": 5531,
+  "reached": 5610,
   "of": 6099,
+  "reason": "Dead: monitor (nothing calls it). The rest: the login shell (/etc/profile, .profile), a script run without a new process (execscr), errors of the syntax and of system calls.",
   "functions": {
    "options": {
     "reached": "146/148"
-   },
-   "freeargs": {
-    "reached": "11/25"
-   },
-   "useargs": {
-    "reached": "0/15"
    },
    "bfailed": {
     "reached": "16/18"
@@ -931,7 +926,7 @@
     "reached": "63/65"
    },
    "prt": {
-    "reached": "0/40"
+    "reached": "37/40"
    },
    "stoi": {
     "reached": "42/43"
@@ -970,7 +965,7 @@
     "reached": "89/99"
    },
    "execute": {
-    "reached": "675/741"
+    "reached": "688/741"
    },
    "e3": {
     "reached": "340/352"

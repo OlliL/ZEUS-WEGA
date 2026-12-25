@@ -197,6 +197,7 @@
    "dunno": {
     "reached": "4/5"
    }
-  }
+  },
+  "reason": "Lines and facts beyond the limits (readline, segment), a file of questions with errors (badinfo, string, query)."
  }
 }

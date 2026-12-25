@@ -45,6 +45,7 @@
    "onintr": {
     "reached": "0/21"
    }
-  }
+  },
+  "reason": "The signal (onintr); an error of wtmp."
  }
 }

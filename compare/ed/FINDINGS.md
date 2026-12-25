@@ -31,7 +31,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 3740 of 4357 instructions of the own code (86 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 3740 of 4357 instructions of the own code (86 %). Dead: the encryption (crblock, kflag: nothing sets the key in ZEUS 3.21). No case: a format line <:t: s:> in the file (fspec, expnd, lenchk, stdtab, tstd, strequal, strcopy), onpipe, a hang up without a writable directory (onhup); the rest: errors of the files.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

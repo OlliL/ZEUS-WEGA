@@ -389,6 +389,7 @@
    "fail": {
     "reached": "11/12"
    }
-  }
+  },
+  "reason": "Eleven instructions of single branches; no case."
  }
 }

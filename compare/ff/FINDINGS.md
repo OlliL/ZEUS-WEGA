@@ -23,7 +23,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1535 of 1677 instructions of the own code (92 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1535 of 1677 instructions of the own code (92 %). Files with more than one indirect block (indir, ptrblk), errors of the file system (getblk, seer).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

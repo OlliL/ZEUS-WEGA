@@ -16,4 +16,4 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 63 of 63 instructions of the own code (100 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 63 of 63 instructions of the own code (100 %). Complete.

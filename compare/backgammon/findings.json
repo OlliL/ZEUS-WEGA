@@ -177,6 +177,7 @@
    "prtbrd": {
     "reached": "220/251"
    }
-  }
+  },
+  "reason": "Positions that need other dice (play, nextmove, eval, prtbrd): the clock stands, the dice are the same in every run."
  }
 }

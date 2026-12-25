@@ -16,7 +16,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 58 of 62 instructions of the own code (94 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 58 of 62 instructions of the own code (94 %). Four instructions; no case.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

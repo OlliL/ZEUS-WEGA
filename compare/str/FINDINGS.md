@@ -28,7 +28,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1104 of 1304 instructions of the own code (85 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1104 of 1304 instructions of the own code (85 %). Dead: isopen, copyline (nothing calls them). No case: the mail to the owner (mailcopy starts /bin/mail), an unknown editor (runedit); the rest: errors of the temporary file, of the fork and of the sequence number.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

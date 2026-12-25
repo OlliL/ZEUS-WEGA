@@ -504,6 +504,7 @@
    "indcnt": {
     "reached": "20/42"
    }
-  }
+  },
+  "reason": "tloop, indcnt: files with double indirect blocks; done: a signal; balloc: a file system without free blocks; checkw: a new name behind the y; the rest: errors of the tape and of the disk."
  }
 }

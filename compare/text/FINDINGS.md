@@ -20,7 +20,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1173 of 1399 instructions of the own code (84 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1173 of 1399 instructions of the own code (84 %). The branch of putc for a full buffer (the macro of stdio): banner has it at every line it writes.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

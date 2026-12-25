@@ -9,7 +9,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1046 of 1213 instructions of the own code (86 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1046 of 1213 instructions of the own code (86 %). rdword is dead (nothing calls it). No case: an object file without code in the range of the EPROM (skip), swapped and Z8 object files (gettype), segment attributes (getsegs); the rest: errors of the files.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

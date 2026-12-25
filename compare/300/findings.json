@@ -121,6 +121,7 @@
    "special": {
     "reached": "36/39"
    }
-  }
+  },
+  "reason": "The branch of putc and getc for a full or an empty buffer (the macros of stdio, at every place of their use)."
  }
 }

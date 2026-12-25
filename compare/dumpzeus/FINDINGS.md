@@ -18,7 +18,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1404 of 1507 instructions of the own code (93 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1404 of 1507 instructions of the own code (93 %). Errors of the disk and of the tape (bread, flusht), the messages for them, dates out of range (getitime, putitime).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

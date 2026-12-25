@@ -152,6 +152,7 @@
    "bad": {
     "reached": "11/12"
    }
-  }
+  },
+  "reason": "Three instructions; no case."
  }
 }

@@ -45,7 +45,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 9700 of 10711 instructions of the own code (91 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 9700 of 10711 instructions of the own code (91 %). Errors of the temporary files, the typesetter that is busy or missing (flusho), the end by a signal (done1), names and tables that are full; the compacted start (.co: caseco, Mcp, main), the sizes per font (getfz).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

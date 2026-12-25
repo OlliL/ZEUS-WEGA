@@ -83,6 +83,7 @@
    "main": {
     "reached": "165/173"
    }
-  }
+  },
+  "reason": "Eight instructions of single branches; no case."
  }
 }

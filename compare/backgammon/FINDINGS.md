@@ -17,7 +17,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1661 of 1793 instructions of the own code (93 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 1661 of 1793 instructions of the own code (93 %). Positions that need other dice (play, nextmove, eval, prtbrd): the clock stands, the dice are the same in every run.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

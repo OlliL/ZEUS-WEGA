@@ -38,7 +38,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 4722 of 5479 instructions of the own code (86 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 4722 of 5479 instructions of the own code (86 %). Dead: hextol, strcpy8 (nothing calls them). No case: sigint (a signal); the rest: flags and states of the tables that the small dump of the corpus (mkdump.py) does not hold, errors of the dump.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

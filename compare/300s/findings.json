@@ -124,6 +124,7 @@
    "putx": {
     "reached": "46/50"
    }
-  }
+  },
+  "reason": "The branch of putc and getc for a full or an empty buffer (the macros of stdio, at every place of their use)."
  }
 }

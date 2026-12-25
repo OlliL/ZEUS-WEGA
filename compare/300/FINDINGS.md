@@ -17,7 +17,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 556 of 580 instructions of the own code (96 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 556 of 580 instructions of the own code (96 %). The branch of putc and getc for a full or an empty buffer (the macros of stdio, at every place of their use).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

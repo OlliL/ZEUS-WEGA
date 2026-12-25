@@ -17,7 +17,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 282 of 298 instructions of the own code (95 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 282 of 298 instructions of the own code (95 %). youwon: a word guessed; the rest: the end of the input at single questions.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

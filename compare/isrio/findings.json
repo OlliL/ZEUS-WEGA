@@ -44,6 +44,7 @@
    "main": {
     "reached": "62/68"
    }
-  }
+  },
+  "reason": "Six instructions; no case."
  }
 }

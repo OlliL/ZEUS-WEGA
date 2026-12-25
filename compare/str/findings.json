@@ -470,6 +470,7 @@
    "getfield": {
     "reached": "74/79"
    }
-  }
+  },
+  "reason": "Dead: isopen, copyline (nothing calls them). No case: the mail to the owner (mailcopy starts /bin/mail), an unknown editor (runedit); the rest: errors of the temporary file, of the fork and of the sequence number."
  }
 }

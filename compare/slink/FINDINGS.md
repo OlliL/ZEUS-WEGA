@@ -9,7 +9,7 @@ exact: the program is byte-identical with the original (`host/tools/checkall.sh`
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 986 of 1147 instructions of the own code (86 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 986 of 1147 instructions of the own code (86 %). Errors of reading, writing, seeking and closing the files.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

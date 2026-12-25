@@ -2155,6 +2155,7 @@
    "cleft": {
     "reached": "0/14"
    }
-  }
+  },
+  "reason": "A login shell (goodbye with .logout, dologin, donewgrp: they start other programs), waiting for mail (mailchk), formats of printf no message uses (doprnt, align), cleft (children left at the end); the rest: errors of the syntax and of system calls."
  }
 }

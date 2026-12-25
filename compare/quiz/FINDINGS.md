@@ -16,7 +16,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 745 of 840 instructions of the own code (89 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 745 of 840 instructions of the own code (89 %). Lines and facts beyond the limits (readline, segment), a file of questions with errors (badinfo, string, query).
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

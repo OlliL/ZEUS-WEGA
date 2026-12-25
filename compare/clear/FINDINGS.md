@@ -17,7 +17,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 54 of 56 instructions of the own code (96 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 54 of 56 instructions of the own code (96 %). Two instructions; no case.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

@@ -21,6 +21,7 @@
    "main": {
     "reached": "54/56"
    }
-  }
+  },
+  "reason": "Two instructions; no case."
  }
 }

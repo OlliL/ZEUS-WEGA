@@ -255,6 +255,7 @@
    "num": {
     "reached": "49/53"
    }
-  }
+  },
+  "reason": "Read and write errors of the disk, numbers with errors (lnum, num)."
  }
 }

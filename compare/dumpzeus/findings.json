@@ -241,6 +241,7 @@
    "openerr": {
     "reached": "18/20"
    }
-  }
+  },
+  "reason": "Errors of the disk and of the tape (bread, flusht), the messages for them, dates out of range (getitime, putitime)."
  }
 }

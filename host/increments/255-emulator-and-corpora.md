@@ -53,7 +53,7 @@ Phase B (begun 2026-12-25; cases only):
 - [x] csh (time, the first line of a script, long here documents, braces, cdpath, ends, substitutions), reserv (the queue, the signal 1, another user), slink, learn (pipe, tee, alternatives, interrupt).
 - [x] SCCS: delta (ranges, locks, users, MR program), prs (every keyword), rmchg (directory, locks, answers); cc, scc (passes that fail). Issue #744.
 - [x] uucico: L-dialcodes, a directory in the way. What else is open in uucp is shared code the one program does not use.
-- [x] measured again (step 4), the coverage in `findings.json`; lint2, the one pass below 80 %: 95 % (issue #745); volcopy 79 %, frec 77 % (issue #746). Open: programs without a reason (`covnotes.py -l | grep "NO REASON"`).
+- [x] measured again (step 4), the coverage in `findings.json`; lint2, the one pass below 80 %: 95 % (issue #745); volcopy 79 %, frec 77 % (issue #746). Every program has the reason of its rest (`covnotes.py -l`).
 
 Proposed and not contradicted: left out are the ICP board (item 4), the core file, formatting floppies, and the passes (item 9) except those below 80 %.
 

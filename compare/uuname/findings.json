@@ -45,6 +45,7 @@
    "intrEXIT": {
     "reached": "0/6"
    }
-  }
+  },
+  "reason": "The signal (intrEXIT), a name file that cannot be read."
  }
 }

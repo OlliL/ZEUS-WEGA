@@ -87,7 +87,7 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 11088 of 12216 instructions of the own code (91 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 11088 of 12216 instructions of the own code (91 %). A login shell (goodbye with .logout, dologin, donewgrp: they start other programs), waiting for mail (mailchk), formats of printf no message uses (doprnt, align), cleft (children left at the end); the rest: errors of the syntax and of system calls.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|

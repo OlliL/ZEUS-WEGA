@@ -304,6 +304,7 @@
    "load": {
     "reached": "60/66"
    }
-  }
+  },
+  "reason": "rdword is dead (nothing calls it). No case: an object file without code in the range of the EPROM (skip), swapped and Z8 object files (gettype), segment attributes (getsegs); the rest: errors of the files."
  }
 }

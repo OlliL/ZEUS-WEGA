@@ -113,6 +113,7 @@
    "getword": {
     "reached": "76/77"
    }
-  }
+  },
+  "reason": "youwon: a word guessed; the rest: the end of the input at single questions."
  }
 }

@@ -156,6 +156,7 @@
    "banner": {
     "reached": "652/852"
    }
-  }
+  },
+  "reason": "The branch of putc for a full buffer (the macro of stdio): banner has it at every line it writes."
  }
 }

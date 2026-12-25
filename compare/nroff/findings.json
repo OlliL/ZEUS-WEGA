@@ -1870,6 +1870,7 @@
    "callex": {
     "reached": "0/2"
    }
-  }
+  },
+  "reason": "Errors of the temporary files, the typesetter that is busy or missing (flusho), the end by a signal (done1), names and tables that are full; the compacted start (.co and the files it writes: main) is only partly run."
  }
 }

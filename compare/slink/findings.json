@@ -164,6 +164,7 @@
    "clean": {
     "reached": "27/31"
    }
-  }
+  },
+  "reason": "Errors of reading, writing, seeking and closing the files."
  }
 }

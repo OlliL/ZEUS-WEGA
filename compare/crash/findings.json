@@ -415,6 +415,7 @@
    "mount": {
     "reached": "0/8"
    }
-  }
+  },
+  "reason": "Dead: hextol, strcpy8 (nothing calls them). No case: sigint (a signal); the rest: flags and states of the tables that the small dump of the corpus (mkdump.py) does not hold, errors of the dump."
  }
 }

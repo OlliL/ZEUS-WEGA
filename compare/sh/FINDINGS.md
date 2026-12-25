@@ -76,7 +76,7 @@ A form our compiler needs for the bytes; the groups: `host/ODD_FORMS.md`.
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 5531 of 6099 instructions of the own code (91 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 5610 of 6099 instructions of the own code (92 %). Dead: monitor (nothing calls it). The rest: the login shell (/etc/profile, .profile), a script run without a new process (execscr), errors of the syntax and of system calls.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
@@ -95,12 +95,11 @@ Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 5531 of 6099 inst
 | error | 5/7 |  |
 | execa | 25/28 |  |
 | execscr | 142/199 |  |
-| execute | 675/741 |  |
+| execute | 688/741 |  |
 | exitsh | 15/18 |  |
 | expand | 153/177 |  |
 | failed | 14/16 |  |
 | fault | 32/39 |  |
-| freeargs | 11/25 |  |
 | getpath | 28/31 |  |
 | gmatch | 136/169 |  |
 | ignsig | 22/23 |  |
@@ -112,7 +111,7 @@ Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 5531 of 6099 inst
 | nextc | 39/44 |  |
 | options | 146/148 |  |
 | post | 18/20 |  |
-| prt | 0/40 |  |
+| prt | 37/40 |  |
 | readc | 89/99 |  |
 | readvar | 140/164 |  |
 | rmnode | 63/65 |  |
@@ -121,5 +120,4 @@ Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 5531 of 6099 inst
 | stoi | 42/43 |  |
 | subst | 41/49 |  |
 | trim | 26/27 |  |
-| useargs | 0/15 |  |
 | word | 250/252 |  |

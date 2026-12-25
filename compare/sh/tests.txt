@@ -1073,3 +1073,16 @@ unset i j; echo done
 host: mkdir d; for i in $(seq 1 400); do : > d/file$i; done; seq 1 400 > big
 step: sh t.in
 host: rm -rf d big
+
+== for-arguments
+# src args.c useargs, freeargs: for without in: the arguments, also when set changes them in the loop, nested, with break; times (print.c prt)
+-- t.in
+for i do echo "$i"; done
+for i do set x y; echo "$i $#"; for j do echo "$i$j"; break; done; done
+echo $*
+for i in a b; do for j do set $j$i; done; done
+echo $*
+times
+-- case
+step: sh t.in one 'two words' three
+step: sh t.in

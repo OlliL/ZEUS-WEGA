@@ -20,7 +20,7 @@ Odd source forms, guessed names, dead code: the bytes fit, what was really writt
 
 ## Not reached by the corpus
 
-Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 812 of 912 instructions of the own code (89 %). 
+Measured 2026-12-25 (`host/tools/corpuscov.py`, the original): 812 of 912 instructions of the own code (89 %). The end of the input at single questions, the start of vi on sysparm.h.
 
 | Function | Reached | Reason (the program's when empty) |
 |---|---|---|
