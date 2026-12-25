@@ -26,13 +26,12 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 3. [ ] The installation floppies of WEGA 3.21 (`host/floppies/manifest.csv`). Done 2026-12-25: `cparse` (167 blocks) from root4 to root1, `acctcom` from usr8 to root1 (it is in `/bin` now), `L-cmds` for `L-cmd`: every
    file of 3.1 has its place. Open: 616 files new in 3.21 are on no floppy (about 2850 blocks): learn (463 files in `/usr/lib/learn`, 1026 blocks, with its program and manual) and the games (504) go to floppies of
    their own (owner 2026-12-25), the rest (macros 442, commands, libraries, manuals; about 1300) into the free space or on another one; a floppy holds 456 i-nodes at most, its CONTENTS 15 blocks.
-   /usr is too small for all of it (measured 2026-12-25): of its 13000 blocks on the K5504 12478 are free for files (i-list 522); 3.21 needs 12477 without learn and games, 12039 also without the four
-   `/usr/lib/macros/cmp.*` (the precompiled mm macros); learn needs 1105 more, the games 540 (3.1: 11474).
    Learn and the games are packages below /z (owner 2026-12-25), as the software for WEGA was delivered (pattern `tmp/emscp`): a tar written straight onto a floppy, with README and INSTALL (csh: asks, shows `df`, unpacks);
    not in new.install. Sizes as tar: the German courses C, editor, files, morefiles 1071 blocks, the English ones eqn, ftuser, macros 395 (together more than a floppy), the games 577. Fixed paths to move for WEGA: `/usr/lib/learn`
    (`lrndef`), `/usr/games` (adventure, lib/adventure, advsaver, fortune, quiz).
-   Open (owner): a larger /usr. 3.1 left 1004 blocks free, 3.21 without both packages 1, without the cmp macros 439; a new kernel alone has 191. Proposed: USR 16000, Z 57732 (`src/wega/uts/h/mdsize.h`; the sum
-   stays, root moves to 19000): `bstart.c`, `new.install.sh`, `restor.M`, `installtest.py` hold the numbers too. Such a kernel must not run on a disk with the partitions of 3.1.
+   /usr stays at 13000 blocks, all partitions as in 3.1 (owner 2026-12-25: the printed manuals name them). 12478 blocks are for files; free (measured, hard links once): 3.1 1200, 3.21 without learn and games 344,
+   also without the four `/usr/lib/macros/cmp.*` (nroff/troff -cm) 782; a new kernel takes 191. Proposed (owner): the cmp macros as a third package. In reserve: the manual pages stay packed (1060 blocks), `man` of WEGA
+   must read `.z` then and new.install does not unpack them.
    Then the installation from them in MAME (`host/release/installtest.py`): the floppies without the tables of 3.1 are not tested yet.
 4. [ ] The changelog, the full run, the tag, the release.
 
