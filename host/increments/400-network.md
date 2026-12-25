@@ -7,7 +7,7 @@ active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps
 ## Goal
 
 ZEUS/WEGA 4.0 is 3.3 plus network support: the TCP/IP stack of 2.11BSD in the kernel, pseudo terminals, `select`, and the programs for it (telnet, ftp and their servers first).
-The only interface at first is SLIP on a serial line.
+The first interface is SLIP on a serial line. Later comes Ethernet, on an NE2000 compatible card of the owner's own: ARP and the Ethernet layer are in the concept and in the stack from the beginning.
 
 This increment is the concept only. The work itself gets increments of its own (410, 420, ...), cut at its end.
 
@@ -50,19 +50,21 @@ Expected, to be proved in the concept:
 ## Steps
 
 1. [x] **Segments and memory.** Done 2026-12-25: "Segments and memory" below. 1 MB is enough.
-2. [x] **The size of the code.** Done 2026-12-26: "The size of the code" below. About 62 KB of text; it compiles with the shipped `scc`.
-3. [ ] **What is taken.** File by file: taken, changed, left out. Proposal: without UNIX domain sockets, `netns`, `netimp`, ARP and Ethernet; raw sockets stay for ping.
+2. [x] **The size of the code.** Done 2026-12-26: "The size of the code" below. About 65000 bytes of text with ARP and Ethernet; it compiles with the shipped `scc`.
+3. [ ] **What is taken.** File by file: taken, changed, left out. ARP and Ethernet are taken (`netinet/if_ether.c`; owner 2026-12-26), raw sockets for ping too.
+   Proposal: without `netns` (XNS of Xerox), `netimp` (ARPANET IMP) and the drivers of the PDP-11 (`pdpif`); UNIX domain sockets (`uipc_usrreq.c`, 3638 bytes of text) later.
 4. [ ] **The system calls.** An entry of the table per call, or one entry for all with a number (the free entries are few); the numbers must not clash with 280 and 310. The library: in libc or a `libnet` of its own.
 5. [ ] **Files that are no inodes.** How read, write, close, ioctl, fstat, dup and fork reach a socket through `struct file`; every place that uses `f_inode`. What programs that read the table (crash, pstat) see.
 6. [ ] **select.** For terminals, ptys, pipes and sockets; the time limit; the collision of two waiting processes. It touches the most existing code.
 7. [ ] **Pseudo terminals.** `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
 8. [ ] **Interrupts and time.** What replaces `splnet`, `splimp` and the software interrupt of the PDP-11; the slow and fast timers of the protocols on `timeout`.
    With it the kernel stack: about 1570 bytes per process (see "Segments and memory").
-9. [ ] **SLIP.** Where it hooks into the tty driver (ZEUS has a table of line disciplines, `linesw` in `conf1.c`, with one entry; `sio.c` calls it for every character received, `c_line` of
+9. [ ] **The interfaces.** The driver interface (`struct ifnet`) is laid out for SLIP and Ethernet. Ethernet: what an NE2000 compatible card (DP8390) asks of the kernel: its interrupt, its ports, the copy between its
+   memory and the mbufs, packets of 1514 bytes in clusters of 1 KB; the card itself and its driver get an increment of their own. SLIP: Where it hooks into the tty driver (ZEUS has a table of line disciplines, `linesw` in `conf1.c`, with one entry; `sio.c` calls it for every character received, `c_line` of
    termio chooses the entry: SLIP could be the second); which serial line; the speed it reaches.
 10. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
 11. [ ] **Where it stands in the tree.** Proposal: new files in a directory of their own beside `sys`; the hooks in existing files small and under `#ifdef INET`.
-12. [ ] **The increments of the implementation.** Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs.
+12. [ ] **The increments of the implementation.** Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
 
 ## Segments and memory
 
@@ -110,7 +112,7 @@ WEGA on the P8000 with 1 MB: about 877000 bytes left today (from the 4022784 wit
 
 | Segment | Content | Size |
 |---|---|---|
-| 10, 11 | text of the network | 61676 bytes measured, a few KB to come: 10 is about full, a small rest in 11 |
+| 10, 11 | text of the network | 64914 bytes measured with ARP and Ethernet, a few KB to come: 10 is full, a small rest in 11, where the Ethernet driver has room too |
 | 12 | data and bss of the network | about 4 KB (step 2), without tables still to come |
 | 13 | mbufs and clusters, nothing else, so `dtom()` keeps the segment and rounds the offset | 2.11BSD: 170 mbufs of 128 bytes and 12 clusters of 1 KB, about 34 KB; a constant of `sysparm.h`, at most 64 KB |
 
@@ -122,7 +124,7 @@ a stack of its own for the network, or a larger `USIZE` (costs memory per proces
 
 ## The size of the code
 
-Step 2, 2026-12-26. 26 files of 2.11BSD (`net`, `netinet`, `sys/uipc_*.c`, `sys_socket.c`; without `uipc_usrreq.c`, `tcp_debug.c`, `if_ether.c`) compiled with the `scc -O` of ZEUS 3.21, on a copy with changed
+Step 2, 2026-12-26. 27 files of 2.11BSD (`net`, `netinet`, `sys/uipc_*.c`, `sys_socket.c`; without `uipc_usrreq.c`, `tcp_debug.c`) compiled with the `scc -O` of ZEUS 3.21, on a copy with changed
 headers, nothing committed. Compiled only, not linked and not run.
 
 | Part | text | data |
@@ -133,9 +135,10 @@ headers, nothing committed. Compiled only, not linked and not run.
 | UDP | 2268 | 132 |
 | `net` without SLIP | 5900 | 304 |
 | SLIP | 3178 | 72 |
-| all | 61676 | 2340 |
+| ARP and Ethernet (`if_ether.c`, and what `NETHER` adds to `if.c`) | 3238 | 242 |
+| all | 64914 | 2582 |
 
-Beside it 1715 bytes of global variables without a value and 168 of bss, and 35772 bytes for the mbufs and clusters of 2.11BSD. Still missing: `in_cksum` (assembler on the PDP-11, to be written for the Z8000), the calls
+Beside it 1715 bytes of global variables without a value (without those of ARP) and 186 of bss, and 35772 bytes for the mbufs and clusters of 2.11BSD. Still missing: `in_cksum` (assembler on the PDP-11, to be written for the Z8000), the calls
 between network and kernel (`sys_net.c`), `select`.
 
 **What the tools do not take as it is:**
@@ -174,19 +177,21 @@ It fits by estimate, with less than 200 bytes to spare. 2.11BSD gave the network
 
 ## Decisions
 
-- 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. Only SLIP at first. A detailed concept comes before any code.
+- 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
+- 2026-12-26 (owner): the aim is an NE2000 compatible network card of his own some day; ARP and Ethernet are not left out.
 - 2026-12-25 (owner): first ZEUS only (`src/zeus/uts`); WEGA after 262 has come in by a merge.
 - 2026-12-25 (owner): 1 MB of memory is the default machine and should work with the network (his own has 4 MB).
 - 2026-12-25 (owner): the kernel need not stay byte-identical (3.3 gives that up anyway), but what the network changes in shared parts of the kernel stands under `#ifdef` (`INET`).
 
 ## Not part of it
 
-- Ethernet, NFS, the r-commands, mail over TCP, a name server.
+- The hardware of the network card and its driver (later, an increment of its own), NFS, the r-commands, mail over TCP, a name server.
 - Everything of 3.21 and 3.3 (`zeus321`): the bugs, the shipped compilers, one `sys`.
 
 ## Log
 
+- 2026-12-26: ARP and Ethernet taken in (owner): 3238 bytes of text more.
 - 2026-12-26: step 2 done: 61676 bytes of text, compiled with the shipped `scc`; what cpp, the compiler and the segmented addresses ask for.
 - 2026-12-25: step 1 done: segments 10 to 13 for the network, 1 MB is enough; the kernel stack is a question for steps 2 and 8.
 - 2026-12-25: planned; the branch and the worktree made (8dcc31e68).
