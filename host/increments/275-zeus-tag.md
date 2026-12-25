@@ -25,13 +25,13 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 2. [ ] The decisions of the owner (below).
 3. [ ] The installation floppies of WEGA 3.21 (`host/floppies/manifest.csv`). Done 2026-12-25: `cparse` (167 blocks) from root4 to root1, `acctcom` from usr8 to root1 (it is in `/bin` now), `L-cmds` for `L-cmd`: every
    file of 3.1 has its place. Open: 616 files new in 3.21 are on no floppy (about 2850 blocks): learn (463 files in `/usr/lib/learn`, 1026 blocks, with its program and manual) and the games (504) go to floppies of
-   their own (owner 2026-12-25), the rest (macros 442, commands, libraries, manuals; about 1300) into the free space or on another one; a floppy holds 456 i-nodes at most, its CONTENTS 15 blocks.
+   their own (owner 2026-12-25), the rest (commands, libraries, manuals; about 860) into the free space or on another one; a floppy holds 456 i-nodes at most, its CONTENTS 15 blocks.
    Learn and the games are packages below /z (owner 2026-12-25), as the software for WEGA was delivered (pattern `tmp/emscp`): a tar written straight onto a floppy, with README and INSTALL (csh: asks, shows `df`, unpacks);
    not in new.install. Sizes as tar: the German courses C, editor, files, morefiles 1071 blocks, the English ones eqn, ftuser, macros 395 (together more than a floppy), the games 577. Fixed paths to move for WEGA: `/usr/lib/learn`
    (`lrndef`), `/usr/games` (adventure, lib/adventure, advsaver, fortune, quiz).
    /usr stays at 13000 blocks, all partitions as in 3.1 (owner 2026-12-25: the printed manuals name them). 12478 blocks are for files; free (measured, hard links once): 3.1 1200, 3.21 without learn and games 344,
-   also without the four `/usr/lib/macros/cmp.*` (nroff/troff -cm) 782; a new kernel takes 191. Proposed (owner): the cmp macros as a third package. In reserve: the manual pages stay packed (1060 blocks), `man` of WEGA
-   must read `.z` then and new.install does not unpack them.
+   also without the four `/usr/lib/macros/cmp.*` (nroff/troff -cm) 782; a new kernel takes 191. Done 2026-12-25 (owner): WEGA does
+   not install `cmp.*` and `ucmp.*`; without them `-cm` takes mmn and mmt by itself (same output, measured; mm and mmt call it so; 3.1 had none either). In reserve: packed manual pages (300, step 10).
    Then the installation from them in MAME (`host/release/installtest.py`): the floppies without the tables of 3.1 are not tested yet.
 4. [ ] The changelog, the full run, the tag, the release.
 

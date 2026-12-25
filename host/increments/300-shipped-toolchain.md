@@ -43,6 +43,12 @@ The end, only when 1 to 6 are done:
 8. [ ] The deletion: `old/`, the tools that serve only it, `make oldroot`, the targets of checkall.
 9. [ ] The documents: `old/OLDCC.md` and its log go with it (they stay in the history, tag `v3.21`); chapter 6 of HOWTO_reconstruct.md, `CLAUDE.md`, `host/KNOWLEDGE.md`.
 
+Beside it, at any time:
+
+10. [ ] The manual pages stay packed on the disk (owner 2026-12-25): `new.install` unpacks them no more, `man` unpacks a page itself before it formats it (`.z`, as `pcat` does). It saves about 1060 blocks in /usr
+    (measured with 3.21; the partitions stay as they are). Measure how much longer the first call of a page takes (short, middle, long page; on the P8000 in MAME, not only in the emulator); later calls take the formatted page in
+    `/tmp/man`. See who else reads `/usr/man`: makewhatis, whereis, the script `text`. ZEUS delivers its pages unpacked: the same `man` must read both.
+
 ## Log
 
 - 2026-12-22 (owner, from 270): old versions without users are deleted. 2026-12-25 (owner): all of `old/`, as the end of this increment, which begins with the change to the shipped tools (planned as 290 and

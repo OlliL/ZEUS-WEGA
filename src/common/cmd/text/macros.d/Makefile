@@ -3,7 +3,7 @@
 # System III source; tmac.z (Zilog Systems Publications, on top of tmac.e) is only in ZEUS.
 # /usr/lib/macros (mmn, mmt, vmca, osdd, ptx, ucmp.n.m, ucmp.t.m): made from NAME.src by macrunch and ntar.c, all of System V, with the calls
 # of its macros.mk (-n m mmn, -t m mmt, NAME). cmp.[nt].[dt].m, what nroff and troff -k write for their option -cm, are made by
-# ../roff.d: they belong to the nroff and troff of ZEUS 3.21.
+# ../roff.d: they belong to the nroff and troff of ZEUS 3.21. WEGA does not install them and ucmp.* (../roff.d/Makefile).
 #
 #   make                       make the packages
 #   make install PREFIX=dir    copy the files to dir/usr/lib/tmac (mode 644) and dir/usr/lib/macros
@@ -19,7 +19,8 @@ CC = ccvw
 CFLAGS = -O
 PREFIX = /
 MACROS = mmn mmt vmca
-MACROS4 = osdd ptx ucmp.n.m ucmp.t.m
+MACROS4 = osdd ptx
+UCMP = ucmp.n.m ucmp.t.m
 TMAC = tmac.e tmac.m tmac.org tmac.osd tmac.ptx tmac.s tmac.scover tmac.sdisp tmac.skeep tmac.srefs tmac.v tmac.z
 
 all: mmn mmt vmca osdd ptx
@@ -44,8 +45,9 @@ install: all
 	sh ../../../etc/sys.sh $(VARIANT) < tmac.an > $(PREFIX)/usr/lib/tmac/tmac.an ; chmod 644 $(PREFIX)/usr/lib/tmac/tmac.an
 	for f in $(MACROS) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 664 $(PREFIX)/usr/lib/macros/$$f ; done
 	for f in $(MACROS4) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 644 $(PREFIX)/usr/lib/macros/$$f ; done
+	if [ $(VARIANT) != wega ]; then for f in $(UCMP) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 644 $(PREFIX)/usr/lib/macros/$$f ; done ; fi
 
 clean:
-	rm -f $(MACROS) $(MACROS4) ntar ntar.o NOCOMPACT*
+	rm -f $(MACROS) $(MACROS4) $(UCMP) ntar ntar.o NOCOMPACT*
 
 .PHONY: all install clean

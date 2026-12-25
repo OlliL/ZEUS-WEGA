@@ -218,7 +218,8 @@ cmp.t.d.m: troff ntar $(MACROS)/mmt.src $(MACROS)/macrunch
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib/macros
-	for f in $(CMP) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 644 $(PREFIX)/usr/lib/macros/$$f ; done
+# WEGA goes without cmp.* and ucmp.* (owner 2026-12-25: /usr is full): -cm takes mmn and mmt then, as in WEGA 3.1
+	if [ $(VARIANT) != wega ]; then for f in $(CMP) ; do cp $$f $(PREFIX)/usr/lib/macros/$$f ; chmod 644 $(PREFIX)/usr/lib/macros/$$f ; done ; fi
 	cp nroff $(PREFIX)/usr/bin/nroff ; $(STRIP) $(PREFIX)/usr/bin/nroff ; chmod 755 $(PREFIX)/usr/bin/nroff
 	cp troff $(PREFIX)/usr/bin/troff ; $(STRIP) $(PREFIX)/usr/bin/troff ; chmod 755 $(PREFIX)/usr/bin/troff
 	cp suftab $(PREFIX)/usr/lib/suftab ; chmod 644 $(PREFIX)/usr/lib/suftab

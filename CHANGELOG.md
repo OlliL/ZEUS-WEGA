@@ -64,7 +64,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - **/usr/lib/tabset** (four new files): the tab settings of the terminals beehive, diablo, teleray and xerox1720, for the entries of termcap that name them (`if=`).
 - **SYS** (new): does system calls (open, creat, read, write, lseek, close) for a machine at the other end of the terminal line.
 - **troff**: the troff of ZEUS 3.21, made from the same source as its nroff (that of WEGA 3.1 was the one of UNIX V7): the register `.F`, compacted macro packages (`-c`, `-k`, `.co`), right codes for the half point sizes
-  ([#439]). In WEGA the one of V7 is still there as troffv7.
+  ([#439]). In WEGA the one of V7 is still there as troffv7, and the compacted form of mm is not delivered: `-cm` takes the normal one, as in WEGA 3.1.
 - **/usr/lib/macros**, **/usr/lib/tmac** (new): the macros for OSDD documents (`osdd`, `tmac.osd`), for the output of ptx (`ptx`, `tmac.ptx`).
 - **uuclear**, **uustart** (new, `/usr/lib/uucp`): scripts for the administrator: uuclear empties the logs and removes what was left behind, uustart starts the waiting jobs.
 - **uucp**, **uux** and the programs around them: every request has a job number and a status; options `-m` (mail when it is done), `-n` (tell the user on the other system) and `-r`
