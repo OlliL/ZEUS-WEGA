@@ -128,6 +128,7 @@ because all interrupts of the CPU itself come in there, in ZEUS as in WEGA. It i
 - No question, as the program does the same: alloc.c, break.c, pipe.c, sys3.c, text.c, iget.c, lock.c, ureg.c and `becopy` in nami.c are taken from ZEUS (WEGA's `mch.s` gets `becopy`).
 - 1, acct.c and the fork in sys1.c: ZEUS leads, `u.u_ticks = lifetime`, `lifetime - u.u_ticks`. WEGA 3.1 records an elapsed time below one second always (issue #727); a line in the changelog when it is built (2026-12-25).
 - 2, fio.c: ZEUS leads, the last close of the root, pipe or swap device does not call the driver. No effect on WEGA: its `md` has no close routine (2026-12-25).
+- 3, mkseg.c: ZEUS leads, `sestabur` gets the segment number. WEGA 3.1 gives the index in the table: the 64th segment of a program of the old format is taken for the stack (a line in the changelog). The gap both have, the number of the stack is not refused: issue #728 (2026-12-25).
 
 ## Log
 
