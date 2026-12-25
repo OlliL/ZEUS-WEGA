@@ -23,7 +23,10 @@ HDIR = $(PREFIX)/usr/sys/h
 OBJ = conf1.o conf2.icp.o conf2.nicp.o event.icp.o event.nicp.o mch.o
 SRCS = z.c ver.c+
 
-all: $(OBJ)
+# what sysgen makes itself: for ../zeus
+KOBJ = z.o ver.o
+
+all: $(OBJ) $(KOBJ)
 
 conf1.o: conf1.c
 	$(SCCVL) $(CFLAGS) -c $(INC) conf1.c
@@ -53,12 +56,21 @@ event.nicp.o: event.s
 mch.o: mch.s
 	$(CAS) -u -o mch.o mch.s
 
+z.o: z.c
+	sed 's;"../h/sysparm.h";<sys/sysparm.h>;' z.c > zk.c
+	$(SCCVL) -c $(INC) zk.c
+	mv zk.o z.o
+	rm -f zk.c
+
+ver.o: ver.c
+	$(SCCVL) -c ver.c
+
 install: all
 	sh ../../../mkdirs.sh $(IDIR) $(HDIR)
 	for f in $(OBJ) $(SRCS); do cp $$f $(IDIR)/$$f || exit 1; done
 	cp $(SRCTOP)/$(VARIANT)/head/sys/sysparm.h $(HDIR)/sysparm.h
 
 clean:
-	rm -f $(OBJ) conf2i.* conf2n.* event.i.s event.n.s
+	rm -f $(OBJ) $(KOBJ) zk.* conf2i.* conf2n.* event.i.s event.n.s
 
 .PHONY: all install clean

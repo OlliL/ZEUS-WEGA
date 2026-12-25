@@ -21,6 +21,7 @@
 /src/wega/uts/sys/LIB1
 /src/zeus/uts/sys/LIB1
 /src/zeus/uts/dev/LIB2
+/src/zeus/uts/zeus
 __pycache__/
 /build
 vdef
