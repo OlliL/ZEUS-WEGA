@@ -139,10 +139,11 @@ Wenn
 .I c:s 
 nicht angegeben ist, werden die Werte verwendet, die beim Anlegen
 des Dateisystems benutzt wurden. Fehlen diese Angaben, wird
-.IR c =72,
-.IR s =9
-gesetzt. Beim P8000 betraegt s=1 und c=72, d.h. es wird kein
-Versatz verwendet.
+.IR c =102,
+.IR s =7
+gesetzt. Der groesste Wert fuer
+.I c
+ist 256.
 .TP
 .B  \-S
 Abhaengige Neuerstellung der Freiblockliste. Diese Option entspricht
