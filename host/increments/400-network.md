@@ -2,11 +2,12 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 and 2 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 3 done. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
-ZEUS/WEGA 4.0 is 3.3 plus network support: the TCP/IP stack of 2.11BSD in the kernel, pseudo terminals, `select`, and the programs for it (telnet, ftp and their servers first).
+ZEUS/WEGA 4.0 is 3.3 plus network support: the TCP/IP stack of 2.11BSD in the kernel, pseudo terminals, `select`, and the programs for it (telnet, ftp and their servers first). The machine is a server too: `inetd` runs on it and starts `telnetd` and `ftpd`.
+The sources stay as near to 2.11BSD as possible, so that later changes there can be taken over.
 The first interface is SLIP on a serial line. Later comes Ethernet, on an NE2000 compatible card of the owner's own: ARP and the Ethernet layer are in the concept and in the stack from the beginning.
 
 This increment is the concept only. The work itself gets increments of its own (410, 420, ...), cut at its end.
@@ -51,19 +52,19 @@ Expected, to be proved in the concept:
 
 1. [x] **Segments and memory.** Done 2026-12-25: "Segments and memory" below. 1 MB is enough.
 2. [x] **The size of the code.** Done 2026-12-26: "The size of the code" below. About 65000 bytes of text with ARP and Ethernet; it compiles with the shipped `scc`.
-3. [ ] **What is taken.** File by file: taken, changed, left out. ARP and Ethernet are taken (`netinet/if_ether.c`; owner 2026-12-26), raw sockets for ping too.
-   Proposal: without `netns` (XNS of Xerox), `netimp` (ARPANET IMP) and the drivers of the PDP-11 (`pdpif`); UNIX domain sockets (`uipc_usrreq.c`, 3638 bytes of text) later.
-4. [ ] **The system calls.** An entry of the table per call, or one entry for all with a number (the free entries are few); the numbers must not clash with 280 and 310. The library: in libc or a `libnet` of its own.
+3. [x] **What is taken.** Done 2026-12-26: "What is taken" and "Near to 2.11BSD" below.
+4. [ ] **The system calls.** Beside those of the sockets, for the servers: the signals of BSD (`sigvec`, `sigblock`, `sigsetmask`, `sigpause`: ours are only those of System III; `kern_sig2.c`), `wait3`, `setsid`,
+   `initgroups`, `gethostname`, `gettimeofday`; for each: in the kernel, in the library, or changed in the program. The command of a BSD `ioctl` is a `long` (it holds the size of the argument), ours an `int`. An entry of the table per call, or one entry for all with a number (the free entries are few); the numbers must not clash with 280 and 310. The library: in libc or a `libnet` of its own.
 5. [ ] **Files that are no inodes.** How read, write, close, ioctl, fstat, dup and fork reach a socket through `struct file`; every place that uses `f_inode`. What programs that read the table (crash, pstat) see.
 6. [ ] **select.** For terminals, ptys, pipes and sockets; the time limit; the collision of two waiting processes. It touches the most existing code.
-7. [ ] **Pseudo terminals.** `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
+7. [ ] **Pseudo terminals.** For `telnetd` also the packet mode (`TIOCPKT`), `TIOCNOTTY` and `login -h`, which our `login` does not have. `tty_pty.c` on the tty driver of ZEUS (`dev/tty.c`, `clist.s`); the names in `/dev`, the major number, login, utmp.
 8. [ ] **Interrupts and time.** What replaces `splnet`, `splimp` and the software interrupt of the PDP-11; the slow and fast timers of the protocols on `timeout`.
    With it the kernel stack: about 1570 bytes per process (see "Segments and memory").
 9. [ ] **The interfaces.** The driver interface (`struct ifnet`) is laid out for SLIP and Ethernet. Ethernet: what an NE2000 compatible card (DP8390) asks of the kernel: its interrupt, its ports, the copy between its
    memory and the mbufs, packets of 1514 bytes in clusters of 1 KB; the card itself and its driver get an increment of their own. SLIP: Where it hooks into the tty driver (ZEUS has a table of line disciplines, `linesw` in `conf1.c`, with one entry; `sio.c` calls it for every character received, `c_line` of
    termio chooses the entry: SLIP could be the second); which serial line; the speed it reaches.
 10. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
-11. [ ] **Where it stands in the tree.** Proposal: new files in a directory of their own beside `sys`; the hooks in existing files small and under `#ifdef INET`.
+11. [ ] **Where it stands in the tree.** Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
 12. [ ] **The increments of the implementation.** Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
 
 ## Segments and memory
@@ -144,7 +145,8 @@ between network and kernel (`sys_net.c`), `select`.
 **What the tools do not take as it is:**
 
 - `/lib/cpp` stops ("too much defining", "no space"): its table of names and values has 16000 bytes (`SBSIZE`), the macros of a file need 8.8 to 21 KB. For the trial the cpp of Linux was used. Remedy: headers of our
-  own without what belongs to the PDP-11 (`net_mac.h`, `machparam.h`, `errno.h` and `signal.h` alone have 4.8 KB); that this is enough is expected, not tried. A larger `cpp` would be the other way.
+  own without what belongs to the PDP-11 (`net_mac.h`, `machparam.h`, `errno.h` and `signal.h` alone have 4.8 KB); that this is enough is expected, not tried. The other way, a larger `cpp`, was tried and
+  works: "Near to 2.11BSD".
 - `uipc_syscalls.c`: "dimension table overflow" in the compiler (`DIMTABSZ` 950); cut into two files it compiles.
 - `splx` as a store to a fixed address: "mapn: tag 2 not found" (issue #705). We need a function `splx` anyway.
 
@@ -175,10 +177,58 @@ calls through tables only where entered by hand, so the drivers of the disks are
 
 It fits by estimate, with less than 200 bytes to spare. 2.11BSD gave the network a stack of its own of 1024 bytes and the kernel 2048 (`machparam.h`).
 
+## What is taken
+
+Step 3, 2026-12-26. Sizes: text with `scc -O`.
+
+| Files of `2.11BSD/sys` | What becomes of them |
+|---|---|
+| `net/`: `if.c`, `route.c`, `raw_cb.c`, `raw_usrreq.c`, `af.c`, `if_loop.c`, `if_sl.c` | taken; `if_sl.c` changed where it meets the tty driver (step 9) |
+| `netinet/`: `in.c`, `in_pcb.c`, `in_proto.c`, `ip_input.c`, `ip_output.c`, `ip_icmp.c`, `raw_ip.c`, `tcp_input.c`, `tcp_output.c`, `tcp_subr.c`, `tcp_timer.c`, `tcp_usrreq.c`, `udp_usrreq.c`, `if_ether.c` | taken |
+| `netinet/tcp_debug.c` | taken, empty without `TCPDEBUG` |
+| `sys/`: `uipc_socket.c`, `uipc_socket2.c`, `uipc_domain.c`, `uipc_syscalls.c`, `sys_socket.c` | taken |
+| `sys/uipc_mbuf.c`, `h/mbuf.h` | taken, changed for segmented addresses |
+| `sys/sys_net.c`, `pdp/net_mac.h` | written anew: on the PDP-11 the way between two address spaces, here direct calls. The names of the macros (`WAKEUP`, `SLEEP`, `FPFETCH` ...) stay, so the files that use them do not change |
+| `pdp/machparam.h`, `pdp/in_cksum.c`, `pdp/net_*.s` | written anew for the Z8000, as far as needed (`in_cksum`, `splnet`, `splimp`) |
+| `sys/sys_generic.c` (`select`), `sys/tty_pty.c`, `sys/kern_sig2.c` | the pattern; they meet our kernel, steps 4, 6, 7 |
+| `sys/uipc_usrreq.c`, `uipc_proto.c` | not now (UNIX domain; owner) |
+| `netns`, `netimp`, `pdpif` | not taken |
+
+Programs: `inetd`, `telnetd`, `ftpd`, `telnet`, `ftp`, `ping`, `ifconfig`, `route`, `netstat`, `slattach`, `arp`; of the library `lib/libc/net` (without the name server) and `inet`.
+
+**What the servers change.** Nothing in the stack: `listen`, `accept` and the server side of TCP are in the files above. But:
+
+- `select` is needed from the start (`inetd`, `telnetd`), and `FD_SETSIZE` must be larger than the 32 of BSD: a process has 40 files here (`NOFILE`).
+- `inetd` lives on the signals of BSD; step 4. Without them it would have to be rewritten.
+- `syslog` of BSD writes to a UNIX domain socket (`/dev/log`), which we do not have. Proposal: `syslog` in our library sends to the UDP port of `syslogd` on the own machine, or writes to the console.
+- Every waiting service costs three mbufs (socket, `inpcb`, `tcpcb`; UDP two), each connection the same and its data. The 170 mbufs of BSD may be too few for several users: the number becomes a constant of `sysparm.h`,
+  measured with servers running.
+- `inetd` keeps this small: one waiting process for all services.
+
+## Near to 2.11BSD
+
+Measured 2026-12-26 on the 28 files compiled (12077 lines of C, without `uipc_usrreq.c`): they need about 20 changed lines: 5 for `ih_pad`, about 12 casts between pointer and `int`, 4 to
+compile `uipc_syscalls.c` in two halves. That is what the compiler shows and what was read; the run will ask for more. All else sits in headers, in `mbuf.h` 16 lines.
+
+So the rules, as a proposal:
+
+1. First commit: the files of 2.11BSD as they are, without any change, with their paths; the state of BSD is named (the unix-history-archive has it). Then our changes, in commits of their own. `git diff` against the first commit shows at any time what is ours; a
+   later change of BSD goes in as a patch or by a merge of three versions.
+2. A BSD file is changed only where it does not work otherwise, under `#ifdef Z8000`; no reformatting, no other names.
+3. What fits our kernel to the network stands in files of our own: the macros of `net_mac.h`, and one header of `#define`s for the names that clash in 7 characters.
+4. The programs the same way; what they miss goes into the library rather than into the program.
+
+**The price: a larger `cpp`.** With the headers of BSD as they are, only 4 of 29 files pass the `cpp` of ZEUS (`SBSIZE` 16000). With `SBSIZE` 28000 all 29 pass and give the same objects as with the cpp of Linux
+(tried; the first 24000 were too few). It then has 53958 bytes in all, below its limit of 64 KB. The other way, headers cut down by us, would be a change to every BSD header and to every later version of it.
+
 ## Decisions
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
+- 2026-12-26 (owner): no UNIX domain sockets for now. The system is a server too: `inetd`, `telnetd`, `ftpd`.
+- 2026-12-26 (owner): as near to 2.11BSD as possible, to make later backports easy.
+- Open (owner): `SBSIZE` of `cpp` from 16000 to 28000 for 4.0 (`src/common/cmd/cc/cpp`; GEN-6). Claude's proposal: yes.
+- Open (owner): the signals of BSD in the kernel (`sigvec` and its family), so that `inetd` stays as it is. Claude's proposal: yes; worked out in step 4.
 - 2026-12-26 (owner): the aim is an NE2000 compatible network card of his own some day; ARP and Ethernet are not left out.
 - 2026-12-25 (owner): first ZEUS only (`src/zeus/uts`); WEGA after 262 has come in by a merge.
 - 2026-12-25 (owner): 1 MB of memory is the default machine and should work with the network (his own has 4 MB).
@@ -191,6 +241,7 @@ It fits by estimate, with less than 200 bytes to spare. 2.11BSD gave the network
 
 ## Log
 
+- 2026-12-26: step 3 done: what is taken, file by file; near to 2.11BSD, about 20 lines of 12077 to change.
 - 2026-12-26: ARP and Ethernet taken in (owner): 3238 bytes of text more.
 - 2026-12-26: step 2 done: 61676 bytes of text, compiled with the shipped `scc`; what cpp, the compiler and the segmented addresses ask for.
 - 2026-12-25: step 1 done: segments 10 to 13 for the network, 1 MB is enough; the kernel stack is a question for steps 2 and 8.
