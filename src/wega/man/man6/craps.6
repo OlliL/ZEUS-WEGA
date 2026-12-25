@@ -1,0 +1,65 @@
+.TH CRAPS 6 WEGA
+.ad
+.fi
+.SH NAME
+craps \- das Wuerfelspiel Craps
+.SH SYNTAX
+.B /usr/games/craps
+.SH BESCHREIBUNG
+.B Craps
+ist das Wuerfelspiel, das in Las Vegas gespielt wird.
+Das Programm wuerfelt (roller), der Nutzer setzt Geld
+und kann bei jedem Wurf mit dem Wuerfelnden oder mit der Bank (House)
+setzen. Ein negativer Betrag gilt fuer die Bank, jeder andere fuer den
+Wuerfelnden.
+.PP
+Der Spieler beginnt mit 2000 Dollar. Auf die Frage
+.sp
+.RS
+bet?
+.RE
+.sp
+wird der Einsatz eingegeben. Ist er groesser als das vorhandene
+Geld, wird die Frage wiederholt.
+.PP
+Danach wird gewuerfelt. Fuer den ersten Wurf nach dem Einsatz gilt:
+.sp
+.RS
+.nf
+.ta 20
+7 oder 11	der Wuerfelnde gewinnt
+2, 3 oder 12	die Bank gewinnt
+andere Zahl	Punktzahl (point), es wird weiter gewuerfelt
+.fi
+.RE
+.sp
+Fuer die weiteren Wuerfe gilt:
+.sp
+.RS
+.nf
+.ta 20
+Punktzahl	der Wuerfelnde gewinnt
+7	die Bank gewinnt
+andere Zahl	es wird weiter gewuerfelt
+.fi
+.RE
+.PP
+Ist das Geld des Spielers verbraucht, bietet die Bank mit der Frage
+"marker?" einen Kredit von 2000 Dollar an.
+Bei der Antwort "yes" oder "y" wird er gewaehrt, jede andere
+Antwort beendet das Spiel. Vor jedem Einsatz wird an die offenen
+Kredite erinnert.
+.PP
+Hat ein Spieler mit offenen Krediten mehr als 2000 Dollar,
+wird er mit "Repay marker?" gefragt, ob er zurueckzahlen moechte.
+Sind mehrere Kredite offen, wird mit "How many?" nach der Anzahl gefragt.
+Nach 10 Krediten endet das Spiel. Ab 50000 Dollar werden alle
+Kredite selbstaendig zurueckgezahlt.
+.PP
+Mit 100000 Dollar ist die Bank gesprengt, und es wird mit "New game?"
+gefragt, ob ein neues Spiel begonnen werden soll.
+.PP
+Das Spiel wird mit einem Interrupt (DEL) oder CTRL-d beendet. Es wird
+ausgegeben, ob der Spieler gewonnen oder verloren hat.
+.SH DATEIEN
+/usr/games/craps	dieses Programm

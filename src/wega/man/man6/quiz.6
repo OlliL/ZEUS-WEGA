@@ -1,0 +1,65 @@
+.TH QUIZ 6 WEGA
+.ad
+.fi
+.SH NAME
+quiz \- Wissenstest
+.SH SYNTAX
+.B /usr/games/quiz
+[
+.BI \-i " file"
+] [
+.B \-t
+] [
+.I category1 category2
+]
+.SH BESCHREIBUNG
+.B Quiz
+prueft das Wissen in verschiedenen Gebieten. Es wird nach Begriffen aus
+.I category1
+gefragt, die Antworten stammen aus
+.IR category2 .
+Ohne Angabe von Gebieten wird eine Anleitung
+mit der Liste der vorhandenen Gebiete ausgegeben.
+.PP
+Wird nur Return eingegeben, teilt
+.B quiz
+die richtige Antwort mit. Am Ende der Eingabe, bei einem Interrupt oder
+wenn es keine Fragen mehr gibt, wird das Ergebnis ausgegeben und das
+Programm beendet.
+.SH OPTIONEN
+.TP
+.B \-t
+Lernmodus: falsch beantwortete Fragen werden spaeter wiederholt, neuer
+Stoff kommt nach und nach hinzu.
+.TP
+.BI \-i " file"
+Anstelle der Standard-Indexdatei wird
+.I file
+benutzt.
+.SH AUFBAU DER DATEIEN
+Die Zeilen der Indexdatei haben die Form
+.PP
+.nf
+.ta 14
+line	= category newline | category ':' line
+category	= alternate | category '|' alternate
+alternate	= leer | alternate primary
+primary	= Zeichen | '[' category ']' | option
+option	= '{' category '}'
+.fi
+.PP
+Das erste Gebiet jeder Zeile der Indexdatei ist der Name einer
+Informationsdatei. Die anderen legen Reihenfolge und Inhalt
+der Angaben in den Zeilen dieser Datei fest. Informationsdateien haben
+denselben Aufbau. Mit einem Backslash wird wie in
+.BR sh (1)
+die besondere Bedeutung von Zeichen aufgehoben oder eine Zeile
+fortgesetzt.
+Ist eine Frage oder ihre Antwort leer, wird sie nicht gestellt.
+.SH DATEIEN
+/usr/games/quiz.k/*
+.SH EINSCHRAENKUNGEN
+Die Form 'a|ab' ist in einer Informationsdatei nicht moeglich, dafuer
+ist 'a{b}' zu schreiben.
+.PP
+Die Gebiete sind englisch und auf dem Stand von etwa 1980.

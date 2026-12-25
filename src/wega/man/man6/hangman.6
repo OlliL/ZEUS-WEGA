@@ -1,0 +1,34 @@
+.TH HANGMAN 6 WEGA
+.ad
+.fi
+.SH NAME
+hangman, vhm \- Woerter raten
+.SH SYNTAX
+.B /usr/games/hangman
+[ \fIdict\fR ]
+.br
+.B /usr/games/vhm
+.SH BESCHREIBUNG
+.B Hangman
+waehlt aus einer Wortliste ein Wort mit mindestens sieben Buchstaben aus.
+Der Nutzer raet einen Buchstaben nach dem anderen. Nach sieben Fehlern
+ist das Spiel verloren.
+.PP
+Mit dem Argument
+.I dict
+kann eine andere Wortliste angegeben werden.
+Nach jedem Spiel werden die durchschnittliche Anzahl der Fehler und die
+Anzahl der Spiele ausgegeben.
+.PP
+.B Vhm
+ist die Bildschirmversion des Spiels.
+.SH DATEIEN
+/usr/games/hangman	dieses Programm
+.br
+/usr/games/vhm	Bildschirmversion
+.br
+/usr/dict/words	Wortliste
+.SH EINSCHRAENKUNGEN
+Die Wortliste ist englisch. Die grosse Wortliste, die mit dem Argument
+.B \-a
+benutzt wird (/crp/dict/web2), gehoert nicht zum Lieferumfang.

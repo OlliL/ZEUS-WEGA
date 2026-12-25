@@ -1,0 +1,43 @@
+.TH ARITHMETIC 6 WEGA
+.ad
+.fi
+.SH NAME
+arithmetic \- Kopfrechnen ueben
+.SH SYNTAX
+.B /usr/games/arithmetic
+[
+.B " + \- x /"
+] [
+.I range
+]
+.SH BESCHREIBUNG
+.B Arithmetic
+stellt einfache Rechenaufgaben und wartet auf die Antwort.
+Ist sie richtig, wird "Right!" und die naechste Aufgabe
+ausgegeben; ist sie falsch, wird "What?" ausgegeben und eine
+neue Antwort erwartet. Nach jeweils zwanzig Aufgaben
+wird mitgeteilt, wie viele Antworten richtig waren und wie viel Zeit
+benoetigt wurde.
+.PP
+Das Programm wird mit einem Interrupt (DEL) beendet.
+.PP
+Das erste Argument bestimmt die Art der Aufgaben: Addition,
+Subtraktion, Multiplikation und Division
+.RB ( " + \- x / " ).
+Mehrere Zeichen koennen zusammen angegeben werden, die Aufgaben werden
+dann gemischt. Standard ist
+.BR " +\- " .
+.PP
+.I Range
+ist eine Dezimalzahl. Summanden, Subtrahenden, Differenzen, Faktoren,
+Divisoren und Quotienten sind nicht groesser als
+.IR range ,
+Standard ist 10.
+.PP
+Am Anfang sind alle Zahlen gleich wahrscheinlich. Die Zahlen einer falsch
+geloesten Aufgabe erscheinen spaeter haeufiger.
+.PP
+Die richtige Antwort wird nicht mitgeteilt, da das Programm die Uebung und
+nicht das Erlernen des Rechnens unterstuetzen soll.
+.SH DATEIEN
+/usr/games/arithmetic	dieses Programm
