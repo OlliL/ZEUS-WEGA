@@ -17,7 +17,7 @@ SHELL = /bin/sh
 
 AS = as
 # the segmented compiler of 3.21, as in the common part
-SCC = sccvz
+SCC = `sh $(NET)/scc.sh`
 SCCVK = sccvk
 AR = ar
 SLD = sld
@@ -64,7 +64,7 @@ wpar.o:
 	sed 's:"\.\./h/:"../../h/:' ../conf/wpar.c > wparn.c
 	mkdir tmp.wpar
 	mv wparn.c tmp.wpar/wpar.c
-	cd tmp.wpar ; $(SCC) $(CFLAGS) -c -DINET -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head wpar.c
+	c=$(SCC) ; cd tmp.wpar ; $$c $(CFLAGS) -c -DINET -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head wpar.c
 	mv tmp.wpar/wpar.o wpar.o
 	rm -rf tmp.wpar
 

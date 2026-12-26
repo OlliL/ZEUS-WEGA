@@ -35,8 +35,8 @@ SHELL = /bin/sh
 RUN = wrun
 CC = cc
 YACC = yacc
-# the segmented compiler of 3.21: the tables of the one of WEGA 3.1 are too small
-SCC = sccvz
+# the segmented compiler of 3.21 (scc.sh)
+SCC = `sh $(NET)/scc.sh`
 SCCVL = sccvl
 CAS = cas
 AR = ar

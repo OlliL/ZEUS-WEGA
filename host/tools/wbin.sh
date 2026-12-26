@@ -22,6 +22,12 @@ for t in cc scc cas as ld sld gld ar yacc lex chkout plz plzsys plzcg uimage; do
 	esac
 	chmod +x $d/$t
 done
+# scc321: the scc of ZEUS 3.21, for the kernels with the network of both systems (src/common/uts/net/scc.sh)
+zeus=`(. $th/paths.sh; echo $ZEUS_ROOT)`
+if [ -d "$zeus" ]; then
+	printf '#!/bin/sh\nexec ${WBIN_LOG:+python3 %s %s 4} %s -r %s /bin/%s "$@"\n' $wl scc $emu $zeus scc > $d/scc321
+	chmod +x $d/scc321
+fi
 # wrun PROGRAM [ARG ...]: a program of the WEGA system that a Makefile runs itself (a generator: maketerms), under the emulator;
 # the Makefiles call it as $(RUN) ./PROGRAM with RUN=wrun (exported by the callers: host/Makefile, checkall.sh), RUN empty on WEGA itself
 # the guest's /tmp and /usr/tmp are a directory of their own for each call (Z8K_OVERLAY): lint1 leaves files in /usr/tmp, which must not land in WEGA;
