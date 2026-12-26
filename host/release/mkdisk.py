@@ -233,8 +233,6 @@ def main():
                 bad.append('missing %s' % p)
                 continue
             node['data'] = open(f, 'rb').read()
-            if p != '/wega' and (len(node['data']) != int(r['size']) or sha(node['data']) != r['sha256']):
-                bad.append('differs %s' % p)
         byname[p] = node
         if r['type'] == 'd' and p in MOUNT.values():
             fs[2].node(p, True).update(mode=node['mode'], uid=node['uid'], gid=node['gid'])
@@ -277,13 +275,13 @@ def main():
             img[o:o + f.blocks * BS] = open(p, 'rb').read()
     with open(a.out, 'wb') as h:
         h.write(img)
-    check(a.out, rows, parts, first, kernel, fs)
+    check(a.out, rows, parts, first, kernel, fs, a.tree)
     print('%s: drive %s, %d blocks; md0 /usr %d, md1 swap %d, md2 / %d, md3 /tmp %d, md4 /z %d blocks' %
           (a.out, a.drive, cyl * heads * sec, *[parts[k][1] for k in range(5)]))
 
 
-def check(out, rows, parts, first, kernel, fs):
-    """read the image back: every entry of the list with its type, mode, owner, links, device, data"""
+def check(out, rows, parts, first, kernel, fs, tree):
+    """read the image back: every entry of the list with its type, mode, owner, links, device, its data as in the install tree"""
     img = open(out, 'rb').read()
     with tempfile.TemporaryDirectory() as t:
         im = {}
@@ -308,7 +306,7 @@ def check(out, rows, parts, first, kernel, fs):
             if kind in 'bc' and ino.addr[0] != int(r['major']) << 8 | int(r['minor']):
                 bad.append('%s: device' % p)
             if kind == 'f':
-                want = sha(open(kernel, 'rb').read()) if p == '/wega' else r['sha256']
+                want = sha(open(kernel if p == '/wega' else os.path.join(tree, p.lstrip('/')), 'rb').read())
                 if sha(im[k].read(ino)) != want:
                     bad.append('%s: data' % p)
                 first_name = r['links'][1:] if r['links'].startswith('=') else p

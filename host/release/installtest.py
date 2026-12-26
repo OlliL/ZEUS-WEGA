@@ -161,7 +161,7 @@ def main():
     kernel = os.path.join(tree, 'wega')
     parts = mkdisk.md_sizes(kernel)
     try:
-        mkdisk.check(back, [r for r in rows if r['path'] not in RUNTIME], parts, GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0})
+        mkdisk.check(back, [r for r in rows if r['path'] not in RUNTIME], parts, GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0}, tree)
     except SystemExit as e:
         print(e)
         return 1
