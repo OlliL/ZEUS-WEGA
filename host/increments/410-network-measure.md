@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (owner, 2026-12-26).
+done 2026-12-26 on the branch `zeus40`, all in MAME; the word of the owner is still to come. The values stand in `concepts/network.md` (4.3, 6.3, 6.9, 6.10, 8.4, 9.4).
 
 ## Goal
 
@@ -26,13 +26,19 @@ The numbers of the network that are estimated or simply those of BSD are measure
 
 ## Steps
 
-1. [ ] **The depth of the stack.** A test kernel, not delivered, fills the stack of each process with a pattern when it is made and reports how much was used; load on it: telnet, ftp, `ping`, disk and terminal at the same time.
-2. [ ] **Mbufs, characters, queue.** The counters of the network (`netstat -m`, `-s`, `-i`) and the free blocks for characters, idle and under load.
-3. [ ] **8 users at once** by telnet, output on all of them; a ninth is refused as it should be.
-4. [ ] **A flood of packets:** do the programs still run (`NETQUOTA`)?
-5. [ ] **Forwarding** between two SLIP lines.
-6. [ ] **19200 baud**, SLIP and CSLIP.
-7. [ ] The concept brought up to date.
+1. [x] **The depth of the stack.** A test kernel, not delivered, fills the stack of each process with a pattern when it is made and reports how much was used; load on it: telnet, ftp, `ping`, disk and terminal at the same time. Done: at most 1034 of 1878 bytes by a system call, 376 by interrupts alone; `USIZE` 14 stays.
+2. [x] **Mbufs, characters, queue.** The counters of the network (`netstat -m`, `-s`, `-i`) and the free blocks for characters, idle and under load. Done: at most 51 of 170 mbufs, 57 of 200 blocks for characters; no request denied, none lost. The numbers stay.
+3. [x] **8 users at once** by telnet, output on all of them; a ninth is refused as it should be. Done: it failed at first (7 of 8 logins on ZEUS, 2 of 8 on WEGA got no prompt): `telnetd` corrected. Now 8 of 8 on both; a ninth gets "All network ports in use" (tried on ZEUS).
+4. [x] **A flood of packets:** do the programs still run (`NETQUOTA`)? Done: the programs still run, `NETQUOTA` stays 16. `ping -f` corrected.
+5. [x] **Forwarding** between two SLIP lines. Done on ZEUS with two lines of 9600 baud, data equal.
+6. [x] **19200 baud**, SLIP and CSLIP. Done on ZEUS: no loss on one line, but 3 to 8 % of the CPU left for programs; together with a second line characters are lost.
+7. [x] The concept brought up to date. Done.
+
+## The test kernel
+
+Not in the tree. It fills the free part of the kernel stack with a pattern (`main`, before the first `newproc`: every process inherits it) and looks at the end of each system call, in `exit` and in `netproc` how much of it is left; a new depth is printed with
+the addresses found on the stack. A program that only calculates shows the interrupts alone. Two things learned: it must not hold off interrupts for long (counting the free blocks for characters lost characters of the line), and it slows `netproc`: loads of the CPU are measured with the
+normal kernel only.
 
 ## Decisions
 
@@ -43,3 +49,6 @@ The numbers of the network that are estimated or simply those of BSD are measure
 Speed on the real machine (430), corpora (420), Ethernet (450).
 
 ## Log
+
+- 2026-12-26: all steps done. Found and corrected: `telnetd` threw away the prompt of `login` when `login` was faster than the process that calls it (BSD has the same race); `ping -f` never saw an answer (mask for `select` in an `int`), and its numbers came twice when printing took long.
+- 2026-12-26: not tried: a ninth login, forwarding and 19200 baud on WEGA.

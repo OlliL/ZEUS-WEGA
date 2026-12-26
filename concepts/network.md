@@ -14,7 +14,7 @@ level 500. Compared with the sources 2026-12-26. Measurements and the way to eac
 | [5 Sequences](#5-sequences) | What happens, in which order? | accepted 2026-12-26 |
 | [6 White box](#6-white-box) | What does each block look like inside? | accepted 2026-12-26 |
 | [7 Decisions](#7-decisions) | Why this way, and what was rejected? | accepted 2026-12-26 |
-| [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | accepted 2026-12-26; 8.4 has first results, the real machine is to be measured |
+| [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | accepted 2026-12-26; 8.4 has the values from MAME, the real machine is to be measured |
 | [9 Source tree, test, state](#9-source-tree-test-state) | Where does it stand, how is it built and tested, what is still open? | accepted 2026-12-26 |
 
 Accepted by the owner as a whole, after the comparison with the sources. What is changed in the network later is changed here too.
@@ -121,15 +121,15 @@ Segmented and nonsegmented programs can use them. Only `sendmsg`, `recvmsg` and 
 |---|---|
 | Memory of the machine | 1 MB; with 512 KB there would hardly be room for programs |
 | Logins from outside at the same time | 8 |
-| Speed of a line with SLIP | 19200 baud at most, about 1900 characters a second; 9600 is the safe start |
+| Speed of a line with SLIP | 9600 baud; 19200 works without loss, but while it is busy the programs nearly stand still (8.4) |
 | Size of a packet with SLIP | 296 bytes sent, up to 1006 received |
 | Files and sockets of one process | 40, as today |
 | Lines with SLIP | 2 |
 | Free places on the disk | ZEUS 20 blocks of `/`, 590 of `/usr`, 1450 of `/z`; to this the new kernel, about 400 blocks of `/` |
 | Lines on an ICP card | Not in a kernel with the network for now. SLIP and `select` would not work there anyway, as the source of their driver is missing |
 
-At 9600 baud ZEUS moved about 800 bytes a second by SLIP and 1000 by CSLIP; a `ping` of 84 bytes took 145 to 200 ms, nearly all of it on the line. This is measured in MAME. How much of the CPU a line takes, and what the memory leaves for connections, is still to
-be measured on a real machine.
+At 9600 baud ZEUS moved about 800 bytes a second by SLIP and 1000 by CSLIP; a `ping` of 84 bytes took 145 to 200 ms, nearly all of it on the line. This is measured in MAME. How much of the CPU a line takes: 8.4. All of it is still
+to be measured on a real machine.
 
 ## 3 BSD and ours
 
@@ -312,7 +312,16 @@ All three use the kernel stack of the process that runs. It lies behind `struct 
 - The deepest system call needs more than twice as much stack, as `sendto` goes through all blocks down to the line.
 - Interrupts need as much as today: the handling of packets is not on top of them, it is in `netproc`.
 
-Without the 512 bytes more, about 170 bytes would be missing. All this is estimated from the frames of the compiled code; how deep the stack really goes has not been measured yet.
+How deep it really goes was measured with a test kernel in MAME, under load: 8 logins, two ftp with 5 logins, disk, floods of packets, and on ZEUS forwarding:
+
+| | ZEUS | WEGA |
+|---|---|---|
+| Room for the stack behind `struct user` | 1878 bytes | 1878 bytes |
+| Deepest use by a system call, with the interrupts that came just then | 1020 | 1034 |
+| Interrupts alone, over a program that only calculates | 326 | 376 |
+| Left, if both met at their deepest | 532 | 468 |
+
+Without the 512 bytes more there would be nothing left in the worst case. So the size stays.
 
 ### 4.4 How the blocks talk to each other
 
@@ -525,7 +534,9 @@ Longer data are chained. For large pieces there are clusters of 1024 bytes:
 | 8 logins by telnet, without data | 32 |
 | A full receive buffer of 4096 bytes, from packets of 256 bytes | about 48 |
 
-So three programs that do not read can take most of what is free. BSD lives with the same number; we have kept it (`NMBUFS`, `NMBCLUSTERS` in `mbuf.h`), and segment 13 has room for more. Whether it is right must show in use.
+So three programs that do not read can take most of what is free. BSD lives with the same number; we have kept it (`NMBUFS`, `NMBCLUSTERS` in `mbuf.h`), and segment 13 has room for more.
+
+Measured in MAME: 41 of 170 mbufs in use with 6 logins that all write, 51 in a flood of packets, never a request denied, and none lost afterwards. Of the 200 blocks for the characters of the terminals 57 were in use at most with 8 logins. Both numbers are enough.
 
 **When there are none left:**
 
@@ -594,6 +605,7 @@ So three programs that do not read can take most of what is free. BSD lives with
 **ICMP** answers `ping`, and tells a connection that its packets do not arrive. **Raw IP** gives a program whole packets; only `ping` needs it, and only the super-user may use it.
 
 **Passing on.** BSD passes on packets for others, for example from one SLIP line to another. We keep that. In BSD the administrator can switch it and similar values at run time (`sysctl`); our kernel has no such call, so they are fixed when the kernel is built.
+Tried in MAME with two lines of 9600 baud: 8000 bytes in one direction came through whole, at 560 bytes a second. With data in both directions at once characters are lost now and then; TCP sends them again, and the data were right.
 
 **Different from BSD:** `ipintr` stops after a number of packets that `netproc` gives it (6.10); `raw_init` is called at the start of the network, as in BSD it hangs on the UNIX domain; the functions for `sysctl` are left out; the checksum is ours, in assembler. The Z8001 stores numbers in the order of the network, so the many places that turn bytes cost nothing.
 
@@ -702,7 +714,7 @@ ARP is in the kernel from the start and is compiled with it, but without a card 
 - **Notes.** Whoever has work for it sets a mark and wakes it (`netsched`). As the marks are looked at again before it sleeps, none gets lost.
 - **Timers.** The clock only notes that the time of one has come; there is room for 8 at once, the network needs 4.
 - **The limit.** After 16 packets it sleeps for a tick of the clock (1/60 second), so that programs can run also in a flood. What comes meanwhile waits in the input queue; when that is full, it is dropped. The number
-  (`NETQUOTA`) is a guess, still to be measured.
+  (`NETQUOTA`) is a guess that has held: in a flood over `lo0` a program still got a tenth (WEGA) to a third (ZEUS) of the CPU, with the test kernel of 4.3, which makes `netproc` slower. On a serial line it hardly matters, as there the characters take the time, not the packets.
 
 **Different from BSD:** all of it, see 3.7. The functions it calls are those of BSD. The limit needs one change in `ipintr`, which otherwise empties the queue without a stop.
 
@@ -939,8 +951,19 @@ Done are the checksum in assembler and CSLIP. All other ideas of 8.3 are open: t
 | Bytes a second at 9600 baud, ZEUS | about 800 | about 1000 | MAME |
 | `ping` with 84 bytes, there and back | 145 to 200 ms | the same: not compressed | MAME |
 
-The line sets the pace, as expected: 960 characters a second is the most at 9600 baud. That CSLIP comes out above it is a mark of MAME, which does not keep exactly to the real time; so its speeds are only a first hint. Not measured are the load of the CPU, a key in a telnet session, speeds above 9600
-baud, and all of it on a real machine.
+The line sets the pace, as expected: 960 characters a second is the most at 9600 baud. That CSLIP comes out above it is a mark of MAME, which does not keep exactly to the real time; so its speeds are only a first hint. Not measured is a key in a telnet session, and all of it on a real machine.
+
+**How much of the CPU a line takes.** A program that only counts was run for 10 seconds, first alone, then while the line was full. What was left for it, in MAME, with the normal kernel:
+
+| The line | ZEUS | WEGA |
+|---|---|---|
+| 9600 baud, receiving a file by ftp | 46 % | 56 % |
+| 9600 baud, sending a file by ftp | not measured | 45 % |
+| 19200 baud, receiving | 3 % | not measured |
+| 19200 baud, sending | 8 % | not measured |
+
+So 9600 baud takes about half of the machine, close to what was counted (8.1), and 19200 all of it. Nothing was lost at 19200 on one line. In a flood of small packets the input queue is full before `netproc` gets the CPU, and the rest is dropped, as intended.
+This speaks for the first idea of 8.3, the short way for the characters of a SLIP line. The real machine decides.
 
 ## 9 Source tree, test, state
 
@@ -1021,6 +1044,9 @@ What has run, 2026-12-26:
 | telnet to Linux | yes | not tried |
 | ftp from Linux, files equal there and back | SLIP, CSLIP | SLIP, CSLIP |
 | ftp to Linux | yes | not tried |
+| 8 logins at once, a ninth is refused | yes | 8 yes, a ninth not tried |
+| Passing on between two lines of 9600 baud | yes | not tried |
+| 19200 baud | yes | not tried |
 | CSLIP with one of 4001 characters wrong: files equal | yes | yes |
 | The two joined by CSLIP: `ping`, ftp, telnet to the prompt | yes | yes |
 
@@ -1029,12 +1055,11 @@ What has run, 2026-12-26:
 | | Open | Waits for |
 |---|---|---|
 | 1 | A real machine: does it run, how much of the CPU does a line take, how fast is a key | The machine |
-| 2 | How deep the kernel stack goes, the right number of mbufs, the limit of `netproc`: all three are estimated or taken from BSD | 1, or a test kernel that measures them |
-| 3 | Not tried: 8 users at once, passing packets on between two lines, more than 9600 baud, disks other than SMD on ZEUS | Tests in MAME |
-| 4 | The programs have no corpus yet, so no check runs by itself after a change | Work on the tests |
-| 5 | `adb` on a kernel with the network (issue #758) | A later step of 4.0 |
-| 6 | The scripts that make a release do not make 4.0 yet | 3.21 and 3.3, which still change them |
-| 7 | The local help of 9.2 goes | The better compiler after 3.3 |
-| 8 | The ideas of 8.3 | The values of 1 |
-| 9 | The driver of the Ethernet card, and with it the first real use of ARP | The card, or one in MAME |
-| 10 | Later, if wanted: sockets of the UNIX domain, a name server, terminals on an ICP card | A decision |
+| 2 | Not tried: disks other than SMD on ZEUS | Tests in MAME |
+| 3 | The programs have no corpus yet, so no check runs by itself after a change | Work on the tests |
+| 4 | `adb` on a kernel with the network (issue #758) | A later step of 4.0 |
+| 5 | The scripts that make a release do not make 4.0 yet | 3.21 and 3.3, which still change them |
+| 6 | The local help of 9.2 goes | The better compiler after 3.3 |
+| 7 | The ideas of 8.3 | The values of 1 |
+| 8 | The driver of the Ethernet card, and with it the first real use of ARP | The card, or one in MAME |
+| 9 | Later, if wanted: sockets of the UNIX domain, a name server, terminals on an ICP card | A decision |
