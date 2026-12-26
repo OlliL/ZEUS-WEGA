@@ -2,7 +2,7 @@
 
 ## Status
 
-open, active (2026-12-26, owner), before 270: found by the first `make release` of 3.21.
+done 2026-12-26 (owner: before 270): found by the first `make release` of 3.21.
 
 ## Goal
 
@@ -39,7 +39,7 @@ open, active (2026-12-26, owner), before 270: found by the first `make release` 
    made again are those of the build, the tables stay as they were).
 6. [x] What the full run of 7c7e53808 found, 10 of 382 corpora: a time of the run in the output (flow, getfile, last: fixed clock), garbage of the stack (dqueuer, #299: masked), the cparse of 3.21 that puts a word at an odd
    address (make, xq, adb: #755, a filler under SHIPPED), and faults of the old compilers that the one of 3.21 does not make (xargs #362, nroffv7 and troffv7 #441, make #518 and #756: marked with their reason).
-7. [ ] The full run again.
+7. [x] The full run again: ALL OK (`be6a0ef2a`).
 
 ## Decisions
 
@@ -53,3 +53,4 @@ open, active (2026-12-26, owner), before 270: found by the first `make release` 
 - 2026-12-26: steps 1 to 3; from an empty directory, no original tool: ZEUS 1847 identical, WEGA 1817 of 1817 files there, the parts of vw the same as before.
 - 2026-12-26: steps 4 and 5. The matrix first gave 0 witnesses for OLD_D65 in ccvq: a pass is compiled by the cc of the system, now a C99 tool, and its calls were not made again without the switch.
 - 2026-12-26: `checkall.sh -b` twice: ALL OK, the list written from the first, the second 1817 of 1817 as expected. Against the list of before the increment 10 files changed: gld, restor, sa.mkfs, wega (compiler of 3.21), clear (stripped), the five archives (fixed member headers).
+- 2026-12-26: a full run at a load of 84 (another program on the machine) failed in one case each of gopt (time limit) and dqueuer (xq asked before the second try was over), both made safe against load; the next one (`be6a0ef2a`): ALL OK, ZEUS 1847 identical, all corpora green.

@@ -57,8 +57,8 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 253 | [ZEUS 3.21: the manual pages](253-zeus-man.md) | done 2026-12-25 |
 | 255 | [Extensions of the emulator and of the corpora, collected; the coverage on ZEUS 3.21](255-emulator-and-corpora.md) | done |
 | 262 | [One source of `sys` for the kernels of ZEUS and WEGA](262-one-kernel.md) | done 2026-12-26 |
-| 265 | [The build without the originals: checkall and the release by one way](265-build-without-originals.md) | open, active |
-| 270 | [ZEUS and WEGA 3.21: `make release` (the tape, the disks, the expected lists)](270-zeus-release.md) | open (after 265); steps 1 to 6 done |
+| 265 | [The build without the originals: checkall and the release by one way](265-build-without-originals.md) | done 2026-12-26 |
+| 270 | [ZEUS and WEGA 3.21: `make release` (the tape, the disks, the expected lists)](270-zeus-release.md) | open, active; steps 1 to 6 done |
 | 272 | [ZEUS 3.21: the sources of what the tape still takes from the original](272-zeus-tape-sources.md) | done |
 | 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open (after 270) |
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 275) |
@@ -70,7 +70,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 220, 230 and 240 are done. The order from here, nothing is begun without the word of the owner:
 
 1. 250 is done. **253**: the doubtful places of the German pages are to be read by the owner (list in its file).
-2. 255, 272 and 262 are done (2026-12-26). Then 265 (no original tool in a build), 270 (`make release`, open again), 275 (the tag).
+2. 255, 272, 262 and 265 are done (2026-12-26). Then 270 (`make release`, open again), 275 (the tag).
 
 The changelog is checked against the commits up to `3840b242` (its head); the commits behind that are to be checked before the release.
 Not pushed: the commits of `zeus321` behind `origin/zeus321` (the owner pushes).
