@@ -507,7 +507,7 @@ Step 9, 2026-12-26. Read in the sources, nothing tried.
 **The line.** Any serial line without a `getty`; `slattach` in the start file, then `ifconfig` and a route. The driver takes at most 19200 baud (`EXTA` and `EXTB` have the same divisor for the SIOs). That is 1920 characters a second,
 each with an interrupt: how much of the CPU that takes is not known and must be measured; 9600 is the safe start.
 
-**The size of a packet.** BSD sends up to 1006 bytes: at 9600 baud a second, in which a key pressed in telnet waits. Proposal: `if_mtu` 296, usual for slow lines (a third of a second; 40 of 296 bytes are heads), while up to
+**The size of a packet.** BSD sends up to 1006 bytes: at 9600 baud a second, in which a key pressed in telnet waits. So `if_mtu` is 296 (owner), usual for slow lines (a third of a second; 40 of 296 bytes are heads), while up to
 1006 are still received. TCP tells the other side, so it sends small packets too. It also needs fewer blocks of the terminals: about 1100 characters at most, 46 of 200 blocks.
 
 **SLIP has no checksum, no login and no address of its own:** the other side is a machine one trusts; errors on the line are found by the checksums of IP and TCP.
@@ -544,6 +544,7 @@ What the machine does when a port is read where no card is, is open: the driver 
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
+- 2026-12-26 (owner): SLIP sends packets of at most 296 bytes.
 - 2026-12-26 (owner): the input of the network runs in a process of the kernel (`netproc`), limited so that programs still run; the kernel stack of each process grows by 512 bytes (`USIZE` 14).
 - 2026-12-26 (owner): 8 pseudo terminals.
 - 2026-12-26 (owner): the concept becomes a document of its own with UML diagrams, in `concepts/`, written as step 10; the former steps 10 to 12 are 11 to 13.
