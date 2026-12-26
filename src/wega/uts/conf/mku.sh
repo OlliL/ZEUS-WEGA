@@ -1,6 +1,6 @@
 # mku.sh IN OUT: u.o from IN, the object that "as -u" makes from u.s.
 #
-# The user structure lies at segment 62 (%3E), offset %F600 (UBASE in sys/param.h). The shipped u.o (98 bytes) holds only the symbol
+# The user structure lies at segment 62 (%3E), offset %F400 (UBASE in sys/param.h; %F600 in WEGA 3.1). The shipped u.o (98 bytes) holds only the symbol
 # _u with this address. as makes every byte of it from u.s except two, the segment of _u: the high byte of its value (offset 84) and
 # its segment byte (offset 89), %01 instead of %3E. This script sets them. %3E is the character >. dd and echo also exist on WEGA.
 #

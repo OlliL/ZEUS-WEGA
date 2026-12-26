@@ -14,6 +14,8 @@
 SHELL = /bin/sh
 
 PREFIX = /
+# only WEGA has these macros: ZEUS installs nothing
+VARIANT = wega
 SRCS = acm.me chars.me deltext.me eqn.me float.me footnote.me index.me local.me null.me sh.me tbl.me thesis.me
 
 all: stripped
@@ -25,9 +27,9 @@ stripped: strip.sh $(SRCS)
 	touch stripped
 
 install: all
-	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/me
-	for i in $(SRCS) ; do cp strip/$$i $(PREFIX)/usr/lib/me/$$i ; chmod 664 $(PREFIX)/usr/lib/me/$$i ; done
-	cp revisions $(PREFIX)/usr/lib/me/revisions ; chmod 664 $(PREFIX)/usr/lib/me/revisions
+	if [ $(VARIANT) = wega ]; then sh ../../../mkdirs.sh $(PREFIX)/usr/lib/me ; fi
+	if [ $(VARIANT) = wega ]; then for i in $(SRCS) ; do cp strip/$$i $(PREFIX)/usr/lib/me/$$i ; chmod 664 $(PREFIX)/usr/lib/me/$$i ; done ; fi
+	if [ $(VARIANT) = wega ]; then cp revisions $(PREFIX)/usr/lib/me/revisions ; chmod 664 $(PREFIX)/usr/lib/me/revisions ; fi
 
 clean:
 	rm -rf strip stripped

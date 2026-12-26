@@ -58,6 +58,7 @@ int	icode[] =
 };
 int	bfoff = 32; /* Adresse in icode */
 int	szicode = sizeof(icode);
+#ifdef ZEUS
 char	ctc22[] = { 0x03, 0x47, 0x00 };
 char	ctc23[] = { 0x03, 0xc7, 0x50 };
 
@@ -78,6 +79,7 @@ clkstart()
 	}
 }
 
+#endif
 /*---------------------------------------------------------------------------*/
 /*
  *setscr
@@ -87,6 +89,7 @@ clkstart()
 /*---------------------------------------------------------------------------*/
 setscr()
 {
+#ifdef ZEUS
 	register segon, segoff;
 
 	segon = SUSRON;
@@ -99,6 +102,12 @@ setscr()
 		out(SCR, segoff);
 	else
 		out(SCR, segon);
+#else
+	if (u.u_segmented)
+		outb(SCR, SUSRON);
+	else
+		outb(SCR, SUSROFF);
+#endif
 }
 
 /*---------------------------------------------------------------------------*/
@@ -444,12 +453,17 @@ register struct state *state;
 
 	if (SYSMODE(ps)) {
 		addr = (char *)((((long)pcseg<<16) + (long)pc) & 0x7f00ffff);
+#ifdef ZEUS
 		instr1 = (*addr << 8) | *addr;	/* twice the same byte: issue #709 */
 		addr++;
 		addr++;
 		instr2 = (*addr << 8) | *addr;
 		addr++;
 		addr++;
+#else
+		instr1 = *(unsigned *)addr;
+		instr2 = *(unsigned *)(addr+2);
+#endif
 	}
 	else {
 		a.left = pcseg;
@@ -505,14 +519,15 @@ register struct state *state;
 	return(0);
 }
 
+int	eccmem = 0;
+
+#ifdef ZEUS
 /*---------------------------------------------------------------------------*/
 /*
  *eccinit
  * is there an ECC memory controller: switch it on, watch its errors
  */
 /*---------------------------------------------------------------------------*/
-int	eccmem = 0;
-
 eccinit()
 {
 	register status;
@@ -556,3 +571,4 @@ register long n;
 		timeout(chkecc, 9L, 360*60);
 	}
 }
+#endif

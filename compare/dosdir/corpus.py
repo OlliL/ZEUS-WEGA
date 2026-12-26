@@ -13,7 +13,7 @@ NAME = 'dosdir'
 ORIG = 'usr/bin/dosdir'
 PROG = 'dosdir'
 CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/dosdir'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

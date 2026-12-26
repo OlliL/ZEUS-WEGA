@@ -4,8 +4,8 @@ static char sccsid[] = "@[$]ttyconfig.c\t1.7  11/18/83 15:15:43 - Zilog Inc";
 #include <sys/param.h>
 #include <sys/dir.h>
 #include <sys/stat.h>
-#include <sgtty.h>
-#include <utmp.h>
+#include <pwd.h>
+#include <time.h>
 
 #define NDEV	2		/* the serial boards */
 #define NLINE	32		/* lines per board */

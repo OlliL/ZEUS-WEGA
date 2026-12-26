@@ -13,7 +13,7 @@ NAME = 'verify'
 ORIG = 'bin/verify'
 PROG = 'verify'
 CANDIDATES = {'wega': 'src/wega/cmd/verify/1.5/verify'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

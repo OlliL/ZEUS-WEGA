@@ -44,7 +44,7 @@ scrt0.o: scrt0.s
 
 install: crash
 	sh ../../../mkdirs.sh $(PREFIX)/etc
-	cp crash $(PREFIX)/etc/crash ; $(STRIP) $(PREFIX)/etc/crash ; chmod 704 $(PREFIX)/etc/crash
+	cp crash $(PREFIX)/etc/crash ; $(STRIP) $(PREFIX)/etc/crash ; chmod 700 $(PREFIX)/etc/crash
 
 clean:
 	rm -f crash $(OBJS) scrt0.o scrt0.s

@@ -12,7 +12,7 @@ NAME = 'getud'
 ORIG = 'bin/getud'
 PROG = 'getud'
 CANDIDATES = {'wega': 'src/wega/cmd/getud'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 20	# unable-to-create waits for ever (a bug of getud)
 
 

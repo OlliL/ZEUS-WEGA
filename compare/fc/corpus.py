@@ -13,7 +13,7 @@ NAME = 'fc'
 ORIG = 'bin/fc'
 PROG = 'fc'
 CANDIDATES = {'wega': 'src/wega/cmd/fse/fc'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 INPUT_FILES = ['bin/' + f for f in ('cc', 'scc', 'cas', 'ld', 'sld')] + ['lib/' + f for f in (	# what makes the programs of the cases: the original's on both sides
     'cpp', 'cparse', 'codgen', 'popt', 'crt0.o', 'libc.a', 'scparse', 'scodgen', 'spopt', 'scrt0.o', 'slibc.a')]
 ROOT_WRITES = ['bin/fse', 'bin/cc']	# the cases without an editor or a compiler

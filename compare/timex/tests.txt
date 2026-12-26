@@ -49,8 +49,8 @@ expect: output contains 'nosuchcmd: No such file or directory'
 expect: exit 1
 
 == abnormal
-# src: a command ended by a signal
+# src: a command ended by a signal (exec: it ends itself; a kill beside the shell runs on or not when timex reads the counts)
 -- case
-step: timex /bin/sh -c 'kill -9 $$'
+step: timex /bin/sh -c 'exec /bin/kill -9 $$'
 expect: output contains 'Command terminated abnormally.'
 

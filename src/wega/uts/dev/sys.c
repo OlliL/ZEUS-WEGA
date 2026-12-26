@@ -17,6 +17,7 @@
 #include <sys/dir.h>
 #include <sys/mmu.h>
 #include <sys/s.out.h>
+#include <sys/state.h>
 #include <sys/user.h>
 
 char syswstr[] = "@[$]sys.c		Rev : 4.1 	08/27/83 13:42:32";

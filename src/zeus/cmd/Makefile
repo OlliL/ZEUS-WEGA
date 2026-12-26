@@ -150,20 +150,20 @@ install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/bin $(PREFIX)/etc $(PREFIX)/usr/bin $(PREFIX)/usr/pub
 	cp tar        $(PREFIX)/bin/tar     ; $(STRIP) $(PREFIX)/bin/tar ; chmod 755 $(PREFIX)/bin/tar
 	cp volcopy    $(PREFIX)/etc/volcopy ; chmod 755 $(PREFIX)/etc/volcopy
-	cp dump       $(PREFIX)/etc/dump    ; $(STRIP) $(PREFIX)/etc/dump ; chmod 754 $(PREFIX)/etc/dump
-	cp dumpdir.sh $(PREFIX)/etc/dumpdir ; chmod 4755 $(PREFIX)/etc/dumpdir
-	cp frec       $(PREFIX)/etc/frec    ; $(STRIP) $(PREFIX)/etc/frec ; chmod 754 $(PREFIX)/etc/frec
-	cp restor     $(PREFIX)/etc/restor  ; $(STRIP) $(PREFIX)/etc/restor ; chmod 754 $(PREFIX)/etc/restor
-	cp reserv     $(PREFIX)/usr/bin/reserv ; $(STRIP) $(PREFIX)/usr/bin/reserv ; chmod 4755 $(PREFIX)/usr/bin/reserv ; rm -f $(PREFIX)/usr/bin/taper ; ln $(PREFIX)/usr/bin/reserv $(PREFIX)/usr/bin/taper
-	cp mktape     $(PREFIX)/etc/mktape ; $(STRIP) $(PREFIX)/etc/mktape ; chmod 704 $(PREFIX)/etc/mktape
-	cp model      $(PREFIX)/etc/model ; $(STRIP) $(PREFIX)/etc/model ; chmod 704 $(PREFIX)/etc/model
-	cp sysgen     $(PREFIX)/etc/sysgen ; $(STRIP) $(PREFIX)/etc/sysgen ; chmod 754 $(PREFIX)/etc/sysgen
-	cp wbz        $(PREFIX)/etc/wbz ; $(STRIP) $(PREFIX)/etc/wbz ; chmod 704 $(PREFIX)/etc/wbz
-	rm -f $(PREFIX)/etc/ddate ; cp /dev/null $(PREFIX)/etc/ddate ; chmod 604 $(PREFIX)/etc/ddate
+	cp dump       $(PREFIX)/etc/dump    ; $(STRIP) $(PREFIX)/etc/dump ; chmod 750 $(PREFIX)/etc/dump
+	cp dumpdir.sh $(PREFIX)/etc/dumpdir ; chmod 4751 $(PREFIX)/etc/dumpdir
+	cp frec       $(PREFIX)/etc/frec    ; $(STRIP) $(PREFIX)/etc/frec ; chmod 750 $(PREFIX)/etc/frec
+	cp restor     $(PREFIX)/etc/restor  ; $(STRIP) $(PREFIX)/etc/restor ; chmod 750 $(PREFIX)/etc/restor
+	cp reserv     $(PREFIX)/usr/bin/reserv ; $(STRIP) $(PREFIX)/usr/bin/reserv ; chmod 4751 $(PREFIX)/usr/bin/reserv ; rm -f $(PREFIX)/usr/bin/taper ; ln $(PREFIX)/usr/bin/reserv $(PREFIX)/usr/bin/taper
+	cp mktape     $(PREFIX)/etc/mktape ; $(STRIP) $(PREFIX)/etc/mktape ; chmod 700 $(PREFIX)/etc/mktape
+	cp model      $(PREFIX)/etc/model ; $(STRIP) $(PREFIX)/etc/model ; chmod 700 $(PREFIX)/etc/model
+	cp sysgen     $(PREFIX)/etc/sysgen ; $(STRIP) $(PREFIX)/etc/sysgen ; chmod 750 $(PREFIX)/etc/sysgen
+	cp wbz        $(PREFIX)/etc/wbz ; $(STRIP) $(PREFIX)/etc/wbz ; chmod 700 $(PREFIX)/etc/wbz
+	rm -f $(PREFIX)/etc/ddate ; cp /dev/null $(PREFIX)/etc/ddate ; chmod 600 $(PREFIX)/etc/ddate
 	cp makenewfs.sh $(PREFIX)/etc/makenewfs ; chmod 700 $(PREFIX)/etc/makenewfs
-	cp mkmt.sh    $(PREFIX)/etc/mkmt    ; chmod 754 $(PREFIX)/etc/mkmt
-	cp package.sh $(PREFIX)/etc/package ; chmod 704 $(PREFIX)/etc/package
-	cp reservrc.sh $(PREFIX)/etc/reservrc ; chmod 704 $(PREFIX)/etc/reservrc ; rm -f $(PREFIX)/etc/taperrc ; ln $(PREFIX)/etc/reservrc $(PREFIX)/etc/taperrc
+	cp mkmt.sh    $(PREFIX)/etc/mkmt    ; chmod 750 $(PREFIX)/etc/mkmt
+	cp package.sh $(PREFIX)/etc/package ; chmod 700 $(PREFIX)/etc/package
+	cp reservrc.sh $(PREFIX)/etc/reservrc ; chmod 700 $(PREFIX)/etc/reservrc ; rm -f $(PREFIX)/etc/taperrc ; ln $(PREFIX)/etc/reservrc $(PREFIX)/etc/taperrc
 	cp voldump.sh $(PREFIX)/usr/pub/voldump ; chmod 755 $(PREFIX)/usr/pub/voldump
 	cp voldump.run.sh $(PREFIX)/usr/pub/voldump.run ; chmod 755 $(PREFIX)/usr/pub/voldump.run
 	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)) || exit 1 ; done

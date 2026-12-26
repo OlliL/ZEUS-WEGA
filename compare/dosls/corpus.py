@@ -13,7 +13,7 @@ NAME = 'dosls'
 ORIG = 'usr/bin/dosls'
 PROG = 'dosls'
 CANDIDATES = {'wega': 'src/wega/cmd/doscopy/1.1/dosls'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

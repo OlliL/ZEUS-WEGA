@@ -53,20 +53,3 @@ Bases: `host/recon/bases.json` (tree and path; `host/recon/basecmp.py` finds the
 | `src/wega/uts/dev/sys.c` | `V7 usr/sys/dev/sys.c` |  |
 | `src/wega/uts/dev/tt0.c` | `sys3 usr/src/uts/pdp11/io/tt0.c` |  |
 | `src/wega/uts/dev/tty.c` | `sys3 usr/src/uts/pdp11/io/tty.c` |  |
-| `src/wega/uts/sys/acct.c` | `sys3 usr/src/uts/vax/os/acct.c` | syslock (`V7 usr/sys/sys/acct.c`) |
-| `src/wega/uts/sys/alloc.c` | `V7 usr/sys/sys/alloc.c` |  |
-| `src/wega/uts/sys/fio.c` | `sys3 usr/src/uts/pdp11/os/fio.c` |  |
-| `src/wega/uts/sys/iget.c` | `V7 usr/sys/sys/iget.c` | ihinit (`2.9BSD usr/net/sys/sys/iget.c`), ifind (`2.9BSD usr/net/sys/sys/iget.c`) |
-| `src/wega/uts/sys/main.c` | `V7 usr/sys/sys/main.c` | cinit (`sys3 usr/src/uts/pdp11/os/main.c`) |
-| `src/wega/uts/sys/malloc.c` | `V7 usr/sys/sys/malloc.c` |  |
-| `src/wega/uts/sys/nami.c` | `32V usr/src/slowsys/sys/nami.c` |  |
-| `src/wega/uts/sys/pipe.c` | `sys3 usr/src/uts/pdp11/os/pipe.c` |  |
-| `src/wega/uts/sys/rdwri.c` | `sys3 usr/src/uts/vax/os/rdwri.c` | max (`V7 usr/src/cmd/prof.c`), min (`V7 usr/src/cmd/prof.c`) |
-| `src/wega/uts/sys/sig.c` | `plexus uts/z8000/os/sig.c` |  |
-| `src/wega/uts/sys/slp.c` | `V7 usr/sys/sys/slp.c` |  |
-| `src/wega/uts/sys/subr.c` | `V7 usr/sys/sys/subr.c` |  |
-| `src/wega/uts/sys/sys1.c` | `sys3 usr/src/uts/pdp11/os/sys1.c` |  |
-| `src/wega/uts/sys/sys2.c` | `sys3 usr/src/uts/vax/os/sys2.c` | link (`V7 usr/sys/sys/sys2.c`) |
-| `src/wega/uts/sys/sys3.c` | `V7 usr/sys/sys/sys3.c` | fcntl (`sys3 usr/src/uts/pdp11/os/sys3.c`), ioctl (`sys3 usr/src/uts/pdp11/os/sys3.c`) |
-| `src/wega/uts/sys/sys4.c` | `sys3 usr/src/uts/vax/os/sys4.c` | ftime (`V7 usr/sys/sys/sys4.c`), stime (`V7 usr/sys/sys/sys4.c`), chmod (`V7 usr/sys/sys/sys4.c`), nosys (`V7 usr/sys/sys/trap.c`), nullsys (`sys3 usr/src/uts/pdp11/os/trap.c`), utssys (`sys3 usr/src/uts/vax/os/utssys.c`) |
-| `src/wega/uts/sys/text.c` | `V7 usr/sys/sys/text.c` |  |

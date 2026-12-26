@@ -288,7 +288,7 @@ crt0-unlink.o crt0-link.o crt0-chroot.o crt0-devnm.o crt0-dcheck.o crt0-clri.o c
 
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/etc
-	cp UGETTY    $(PREFIX)/etc/UGETTY    ; $(STRIP) $(PREFIX)/etc/UGETTY    ; chmod  700 $(PREFIX)/etc/UGETTY
+	if [ $(VARIANT) = wega ]; then cp UGETTY $(PREFIX)/etc/UGETTY ; $(STRIP) $(PREFIX)/etc/UGETTY ; chmod 700 $(PREFIX)/etc/UGETTY ; fi	# ZEUS does not have it
 	cp chmog     $(PREFIX)/etc/chmog     ; $(STRIP) $(PREFIX)/etc/chmog     ; chmod 4750 $(PREFIX)/etc/chmog ; rm -f $(PREFIX)/etc/chog  ; ln $(PREFIX)/etc/chmog $(PREFIX)/etc/chog
 	cp chroot    $(PREFIX)/etc/chroot    ; $(STRIP) $(PREFIX)/etc/chroot    ; chmod  700 $(PREFIX)/etc/chroot
 	cp clri      $(PREFIX)/etc/clri      ; $(STRIP) $(PREFIX)/etc/clri      ; chmod 4750 $(PREFIX)/etc/clri
@@ -321,8 +321,8 @@ install: $(PROGS)
 	cp down.sh        $(PREFIX)/etc/down           ; chmod 700 $(PREFIX)/etc/down
 	cp halt.sh        $(PREFIX)/etc/halt           ; chmod 700 $(PREFIX)/etc/halt
 	cp install.sh     $(PREFIX)/etc/install        ; chmod 750 $(PREFIX)/etc/install
-	cp killall        $(PREFIX)/etc/killall        ; $(STRIP) $(PREFIX)/etc/killall ; chmod 704 $(PREFIX)/etc/killall
-	cp ff             $(PREFIX)/etc/ff             ; $(STRIP) $(PREFIX)/etc/ff ; chmod 754 $(PREFIX)/etc/ff
+	cp killall        $(PREFIX)/etc/killall        ; $(STRIP) $(PREFIX)/etc/killall ; chmod 700 $(PREFIX)/etc/killall
+	cp ff             $(PREFIX)/etc/ff             ; $(STRIP) $(PREFIX)/etc/ff ; chmod 750 $(PREFIX)/etc/ff
 	cp makewhatis.sh  $(PREFIX)/etc/makewhatis     ; chmod 700 $(PREFIX)/etc/makewhatis
 	cp man.dbmgr.sh   $(PREFIX)/etc/man.dbmgr      ; chmod 700 $(PREFIX)/etc/man.dbmgr
 	cp mfs.sh         $(PREFIX)/etc/mfs            ; chmod 750 $(PREFIX)/etc/mfs ; rm -f $(PREFIX)/etc/umfs ; ln $(PREFIX)/etc/mfs $(PREFIX)/etc/umfs

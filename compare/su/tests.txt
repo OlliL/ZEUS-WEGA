@@ -74,8 +74,9 @@ machine: user 100 100
 machine: time 600000000
 machine: console
 host: mkdir -p $Z8K_OVERLAY/usr/adm
-step: su wega -c 'echo x'
+step: su uucp -c 'echo x'
 operator: at 'Password:' type 'wrong\r'
+expect: output contains 'Sorry'
 
 == user-nopass
 # src: an entry with x as password
@@ -86,6 +87,7 @@ machine: console
 host: mkdir -p $Z8K_OVERLAY/usr/adm
 step: su bin -c 'echo x'
 operator: at 'Password:' type 'x\r'
+expect: output contains 'Sorry'
 
 == log
 # src: the log line of /usr/adm/sulog (the directory is in the layer; the clock fixed)

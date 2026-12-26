@@ -13,7 +13,7 @@ NAME = 'format'
 ORIG = 'bin/format'
 PROG = 'format'
 CANDIDATES = {'wega': 'src/wega/cmd/format/1.5/format'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

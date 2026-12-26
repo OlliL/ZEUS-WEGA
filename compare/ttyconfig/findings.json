@@ -36,7 +36,7 @@
    "callers": [
     "0x0000"
    ],
-   "note": "The vm slots of readdev and lookup need 21 symbol entries more in front of the functions: <sgtty.h> and <utmp.h> give them (a guess among equivalent forms: <termio.h>, <pwd.h>, <utmp.h> fit too).",
+   "note": "The vm slots of readdev and lookup depend on the number of symbol entries in front of the functions: with the sys/param.h of ZEUS 3.21 (with ulong) <pwd.h> and <time.h> give the right one (a guess among equivalent forms).",
    "symptoms": [
     "S-FRAME-SIZE"
    ]

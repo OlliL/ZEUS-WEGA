@@ -108,8 +108,8 @@ install: all
 	sh ../../../../mkdirs.sh $(GDIR)/lib
 	chmod 755 $(GDIR) $(GDIR)/lib
 	rm -f $(GDIR)/adventure $(GDIR)/lib/adventure
-	cp adventure $(GDIR)/adventure ; chmod 4755 $(GDIR)/adventure
-	cp advent $(GDIR)/lib/adventure ; chmod 704 $(GDIR)/lib/adventure
+	cp adventure $(GDIR)/adventure ; chmod 4751 $(GDIR)/adventure
+	cp advent $(GDIR)/lib/adventure ; chmod 700 $(GDIR)/lib/adventure
 	cp advheader $(GDIR)/lib/advheader ; chmod 644 $(GDIR)/lib/advheader
 	cp advsaver $(GDIR)/lib/advsaver ; chmod 644 $(GDIR)/lib/advsaver
 

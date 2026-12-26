@@ -29,7 +29,7 @@ ORIG = 'usr/bin/plzsys'
 PROG = 'plzsys'
 # host: the C99 port (host/PLZ/sys), which has fixes the original does not: plzhost.py says which differences are theirs
 CANDIDATES = {'wega': 'src/common/cmd/plz/sys/build/plzsys', 'host': 'host/PLZ/sys/plzsys'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 # -t u80 with LONG (error 60): the original goes on behind the message and ends with SIGSEGV; the host program stops (KNOWLEDGE.md)
 NATIVE_NA = ['target-u80', 'cat_arith_u80']
 TIMEOUT = 120

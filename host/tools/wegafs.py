@@ -204,7 +204,8 @@ class Disk(Image):
 
     def ialloc(self):
         for num in range(1, (self.isize - 2) * INOPB + 1):
-            if self.inode(num).mode == 0:
+            o = (2 + (num - 1) // INOPB) * BSIZE + (num - 1) % INOPB * ISIZE
+            if self.data[o:o + 2] in (b'\0\0', b''):	# the mode alone: Inode() for each took most of the time of a big disk
                 put_be(self.sb, SB_TINODE, 2, be(self.sb, SB_TINODE, 2) - 1)
                 return num
         raise ValueError('out of i-nodes')

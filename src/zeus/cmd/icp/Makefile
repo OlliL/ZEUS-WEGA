@@ -59,8 +59,8 @@ crt0-icpcntrl.o crt0-icpload.o:
 
 install: $(PROGS)
 	sh ../../../mkdirs.sh $(PREFIX)/etc
-	cp icpcntrl $(PREFIX)/etc/icpcntrl ; $(STRIP) $(PREFIX)/etc/icpcntrl ; chmod 504 $(PREFIX)/etc/icpcntrl
-	cp icpload $(PREFIX)/etc/icpload ; $(STRIP) $(PREFIX)/etc/icpload ; chmod 504 $(PREFIX)/etc/icpload
+	cp icpcntrl $(PREFIX)/etc/icpcntrl ; $(STRIP) $(PREFIX)/etc/icpcntrl ; chmod 500 $(PREFIX)/etc/icpcntrl
+	cp icpload $(PREFIX)/etc/icpload ; $(STRIP) $(PREFIX)/etc/icpload ; chmod 500 $(PREFIX)/etc/icpload
 
 clean:
 	rm -f $(PROGS) icpcntrl.o icpload.o icptab.o icptab1.o icptab1.c crt0-icpcntrl.o crt0-icpcntrl.s crt0-icpload.o crt0-icpload.s

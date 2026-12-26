@@ -341,14 +341,14 @@ end event
 
 !*---------------------------------------------------------------------------*!
 !*
- *clkreti
- * reti fuer Clock Kanal
+ *reti0, reti1
+ * reti an die U880-Schaltkreise; reti1: ein zweiter Bus wie bei ZEUS fehlt
  *!
 !*---------------------------------------------------------------------------*!
  
     global _reti label
  
-    _clkreti procedure
+    _reti0 procedure
       entry
 _reti:
 	ld	r7, #RETI
@@ -356,22 +356,12 @@ _reti:
 	outb	@r7, rh6
 	outb	@r7, rl6
 	ret
-    end _clkreti
+    end _reti0
  
-!*---------------------------------------------------------------------------*!
-!*
- *resstep
- * Reset Step Kanal
- *!
-!*---------------------------------------------------------------------------*!
- 
-    _resstep procedure
+    _reti1 procedure
       entry
-	ldb	rl6, #%03
-	outb	CTC0+6, rl6
-	calr	_reti
 	ret
-    end _resstep
+    end _reti1
  
 !----------------------------------------------------------------------------*!
 !*

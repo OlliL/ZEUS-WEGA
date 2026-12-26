@@ -21,7 +21,7 @@ if ($a == 'j') then
 	tar -Xv games
 	chmod 755 /z/games /z/games/lib /z/games/quiz.k
 	# adventure liest sein Spiel aus einer Datei, die nur der Superuser lesen darf
-	chmod 4755 /z/games/adventure
+	chmod 4751 /z/games/adventure
 endif
 echo
 echo Fuer die Handbuchseiten werden in /usr @USR@ Bloecke benoetigt. Freie Bloecke:

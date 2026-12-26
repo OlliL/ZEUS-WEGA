@@ -327,7 +327,7 @@ install: $(PROGS)
 	cp col      $(PREFIX)/usr/bin/col     ; $(STRIP) $(PREFIX)/usr/bin/col     ; chmod  751 $(PREFIX)/usr/bin/col
 	cp comm     $(PREFIX)/usr/bin/comm    ; $(STRIP) $(PREFIX)/usr/bin/comm    ; chmod  751 $(PREFIX)/usr/bin/comm
 	cp cpio     $(PREFIX)/usr/bin/cpio    ; $(STRIP) $(PREFIX)/usr/bin/cpio
-	cp crypt    $(PREFIX)/usr/bin/crypt   ; $(STRIP) $(PREFIX)/usr/bin/crypt   ; chmod  751 $(PREFIX)/usr/bin/crypt
+	if [ $(VARIANT) = wega ]; then cp crypt $(PREFIX)/usr/bin/crypt ; $(STRIP) $(PREFIX)/usr/bin/crypt ; chmod 751 $(PREFIX)/usr/bin/crypt ; fi	# ZEUS does not have it
 	cp csplit   $(PREFIX)/usr/bin/csplit  ; $(STRIP) $(PREFIX)/usr/bin/csplit  ; chmod  751 $(PREFIX)/usr/bin/csplit
 	cp ct       $(PREFIX)/usr/bin/ct      ; $(STRIP) $(PREFIX)/usr/bin/ct      ; chmod 4751 $(PREFIX)/usr/bin/ct
 	cp cu       $(PREFIX)/usr/bin/cu      ; $(STRIP) $(PREFIX)/usr/bin/cu      ; chmod  751 $(PREFIX)/usr/bin/cu

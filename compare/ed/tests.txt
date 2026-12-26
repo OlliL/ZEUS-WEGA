@@ -1015,8 +1015,10 @@ operator: at '24' type '1,$p\n'
 operator: at 'five' type 'a\nnew\177'
 operator: at '?' type 'H\n'
 operator: type ',n\n'
-operator: at 'new' type '\177'
+operator: at '5       five' type '\177'
 operator: at '?' type 'w\nq\n'
+expect: exit 2
+expect: output contains 'q'
 
 == hangup
 # src onhup: the buffer goes to ed.hup; without a change nothing; TERM: quit

@@ -178,7 +178,7 @@ static int sc_write(Z8K *c, int i, Ad p, int j)
 	return sc_res(c, k);
 }
 
-/* sread, swrite (ZEUS 3.21, src/zeus/uts/sys/srdwr.c): the write of (wfd, wbuf, wcount), then the read or write of the second file; two processes
+/* sread, swrite (ZEUS 3.21, src/common/uts/sys/srdwr.c): the write of (wfd, wbuf, wcount), then the read or write of the second file; two processes
    that do so with one file follow each other: the second one waits before its write until the first one has moved its data */
 static int sc_srdwr(Z8K *c, int wr, Args *a)
 {
@@ -281,7 +281,7 @@ static int sys_call_impl(Z8K *c, unsigned n)
 		i = a_int(&a); p = a_ptr(&a); j = a_int(&a);
 		return sc_write(c, i, p, j);
 	case 65: case 66:
-		if (!kernel_zeus()) break;
+		if (!kernel_321()) break;
 		return sc_srdwr(c, n == 66, &a);
 	case 5:		/* open */
 		p = a_ptr(&a); i = a_int(&a);

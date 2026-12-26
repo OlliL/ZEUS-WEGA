@@ -28,7 +28,7 @@ PROG = 'plzcg'
 B = 'src/common/cmd/plz/cg/build/'
 # host: the C99 port (host/PLZ/z8000/plzcg), the passes in one program, with fixes the original does not have: compare/plzsys/plzhost.py
 CANDIDATES = {'wega': B + 'plzcg', 'host': 'host/PLZ/z8000/plzcg/plzcgz8000'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 HOST_ENV = {'SOURCE_DATE_EPOCH': '400007200'}	# the date of the listing is UTC then: the time of TIME in its zone, summer time
 # the passes come from the directory of the candidate: CORPUS_BIN_WEGA=DIR/plzcg takes DIR/plzcg2 ...
 _BD = os.path.dirname(os.environ['CORPUS_BIN_WEGA']) + '/' if os.environ.get('CORPUS_BIN_WEGA') else B

@@ -238,6 +238,12 @@ if python3 $HERE/covcheck.py $T/tree/WEGA/host/COVERAGE.md $I > $T/covcheck.txt;
 else
 	result 'expected files' fail "`grep '^missing' $T/covcheck.txt | head -5 | tr '\n' ' '`(all: $T/covcheck.txt)"
 fi
+# the cases of the corpora that wait for a text of the terminal have an expectation (CORP-7)
+if python3 $T/tree/WEGA/host/tools/casecheck.py > $T/casecheck.txt; then
+	result 'terminal cases' ok "`tail -1 $T/casecheck.txt | sed 's/^casecheck: //'`"
+else
+	result 'terminal cases' fail "`grep '^no expect' $T/casecheck.txt | head -5 | tr '\n' ' '`(all: $T/casecheck.txt)"
+fi
 # the directories: the same names with the same modes (the guest's /tmp below tmp is not part of it)
 (cd $WEGA && dirmodes -mindepth 1 -type d ! -path './tmp/*' | sort -k2) > $T/dirs.wega
 (cd $I && dirmodes -mindepth 1 -type d | sort -k2) > $T/dirs.install

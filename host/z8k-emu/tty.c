@@ -412,6 +412,18 @@ int kernel_zeus(void)
 	return z;
 }
 
+/* the kernel proper of 3.21: the root is ZEUS, or a WEGA with the header of the run queues, which WEGA 3.1 does not have */
+int kernel_321(void)
+{
+	static int z = -1;
+	char p[1200];
+	if (z < 0) {
+		snprintf(p, sizeof p, "%s/usr/include/sys/sched.h", root ? root : "");
+		z = kernel_zeus() || access(p, F_OK) == 0;
+	}
+	return z;
+}
+
 int tty_read(int l, uint8_t *buf, int n, int ndelay)	/* ttread: the count or -errno */
 {
 	uint8_t ch;

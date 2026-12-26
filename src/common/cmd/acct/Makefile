@@ -206,7 +206,7 @@ install: all
 	rm -f $(PREFIX)/usr/lib/acct/acctprc2 ; cp acctprc2 $(PREFIX)/usr/lib/acct/acctprc2 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctprc2 ; chmod 750 $(PREFIX)/usr/lib/acct/acctprc2
 	rm -f $(PREFIX)/usr/lib/acct/acctmerg ; cp acctmerg $(PREFIX)/usr/lib/acct/acctmerg ; $(STRIP) $(PREFIX)/usr/lib/acct/acctmerg ; chmod 750 $(PREFIX)/usr/lib/acct/acctmerg
 	rm -f $(PREFIX)/usr/lib/acct/acctprc1 ; cp acctprc1 $(PREFIX)/usr/lib/acct/acctprc1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctprc1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctprc1
-	rm -f $(PREFIX)/bin/acctcom ; cp acctcom $(PREFIX)/bin/acctcom ; $(STRIP) $(PREFIX)/bin/acctcom ; chmod 754 $(PREFIX)/bin/acctcom
+	rm -f $(PREFIX)/bin/acctcom ; cp acctcom $(PREFIX)/bin/acctcom ; $(STRIP) $(PREFIX)/bin/acctcom ; chmod 750 $(PREFIX)/bin/acctcom
 	rm -f $(PREFIX)/usr/lib/acct/acctcon1 ; cp acctcon1 $(PREFIX)/usr/lib/acct/acctcon1 ; $(STRIP) $(PREFIX)/usr/lib/acct/acctcon1 ; chmod 750 $(PREFIX)/usr/lib/acct/acctcon1
 	for f in chargefee ckpacct dodisk lastlogin monacct nulladm prctmp prdaily prtacct remove sdisk shutacct startup turnacct ; do rm -f $(PREFIX)/usr/lib/acct/$$f ; cp $$f.sh $(PREFIX)/usr/lib/acct/$$f ; chmod 750 $(PREFIX)/usr/lib/acct/$$f ; done
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib/acct

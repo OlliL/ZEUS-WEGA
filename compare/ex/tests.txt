@@ -2618,6 +2618,7 @@ operator: at 'G0' type 'open x\012'
 operator: at 'G0' type 'vi nofile x\012'
 operator: at 'G0' type '99vi\012'
 operator: at 'G0' type 'q!\012'
+expect: output contains ':q!'
 
 == ex-errors
 # src commands, address, error0: errors at the terminal: each message, what is typed ahead is thrown away
@@ -2708,6 +2709,7 @@ operator: at 'G0' type '>\012>x\012'
 operator: at 'G0' type '~\012|\012"x\012@\012'
 operator: at 'G0' type '\005\012'
 operator: at 'G0' type 'q!\012'
+expect: output contains ':q!'
 
 == ex-modes
 # src gettty, plod, zop, comment: without errors: the prompt, autoindent in a and i and c, numbers, list, z, lines
@@ -2745,6 +2747,7 @@ step: ex t.in
 env: TERM=P8
 env: EXINIT=set directory=. autoindent
 operator: at 'characters' type '1\012\012\0125\0121z\012z-\0125z+5\0125z=\0129z^3\0129z.7\0125z5#\012+3\012--\0121,3\0121;+1p\012/PP/;/PP/p\0121a\012\011x\012\004y\012\011ab\0120\004z\012\011q\012^\004r\012s\012\\.\012.\0121i!\012no\012\011no\012.\0121,2c\012\011new\012.\012set number\0121,3p\0121a\012numbered\012.\012set list\0121,3p\012set nolist nonumber\0121,2l\0121,2nu\0121,2#\012"a comment\012!echo a\012!!b\012!cat %\012w\012sh\012echo $$ > /dev/null\012exit\012version\012args\012set\012set all\012set noprompt\0121p\012set prompt\0121,$p\0121\012\004\004u\012u\0121,3>\0121,3<\0121,2>>\0121,3j\0121j!\0121,2co$\0121,2m$\0121t.|s/T/t/|p\0121g/e/s//E/g|p\012g/PP/d|1p\012v/e/p\0121,5g/e/ma a\\\012=\012'"'"'a=\012=\012.=\012w! out\012wq! out2\012q!\012'
+expect: output contains ':wq! out2'
 
 == ex-confirm
 # src confirmed, ugo: s///c at the terminal and in vi
@@ -2782,6 +2785,7 @@ step: ex t.in
 env: TERM=P8
 env: EXINIT=set directory=.
 operator: at 'characters' type '1,$s/the/THE/gc\012y\012n\012yes\0121,3s/e/E/gc\012y\012y\012n\012n\012y\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\012\0121p\012w! out\012q!\012'
+expect: output contains ':q!'
 
 == confirm-vi
 # src confirmed: s///c in vi
@@ -2956,7 +2960,7 @@ machine: user 0 0
 machine: time 605545021
 env: TERM=P8
 step: vi t.in
-operator: at 'end' type 'dd'
+operator: at 'return a;' type 'dd'
 signal: HUP after 2
 step: ex t.in
 operator: at 'lines' type '1d\n'
@@ -2965,6 +2969,7 @@ step: ls /usr/preserve
 step: ex -r t.in
 stdin: r1
 host: rm -f "$Z8K_OVERLAY"/usr/preserve/*
+expect: output contains 'newest of 2 saved'
 -- r1
 1,2p
 q!
@@ -3017,6 +3022,7 @@ operator: at '/zz' type '\177'
 operator: at '' type ':w! out\r'
 operator: at 'characters' type ':q!\r'
 env: TERM=P8
+expect: output contains '"out" [New'
 
 == interrupt-ex
 # src onintr: in ex: at the prompt, in an append
@@ -3055,6 +3061,7 @@ env: TERM=P8
 env: EXINIT=set directory=.
 operator: at 'characters' type '1a\012xyz\012ab\177'
 operator: at 'nterrupt' type '1,3p\012q!\012'
+expect: output contains ':q!'
 
 == options
 # src set, main: the command line: -v, -, -l, -wN, -R, +, +N, +/pat, -x, several files; the options that change something

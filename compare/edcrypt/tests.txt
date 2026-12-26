@@ -87,6 +87,7 @@ operator: at 'key: ' type 'abc\n'
 operator: at '24' type 'X\n'
 operator: at 'key: ' type 'a key that is long\n'
 operator: type 'q\n'
+expect: output contains 'X'
 
 == bad-X
 # src commands: X takes no address; crinit: not with -y

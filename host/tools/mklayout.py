@@ -3,7 +3,8 @@
 the members of each structure of STRUCTS are read from its header of src/common/head/sys (src/wega/head/sys first), a program that prints the offset and
 the size of every member is compiled with sccvk (the old compilers' tree OLDROOT) and run under z8k-emu; the result is
 OUT (default host/tools/kernel_layout.json; with -s zeus, the kernel of ZEUS 3.21: the headers of src/zeus/head/sys, kernel_layout.zeus.json): {struct: {'size': N, 'members': {name: [offset, size, element size]}}}.
-The offsets are never written by hand: run this after a change of a header. Environment: OLDROOT (default
+The offsets are never written by hand: run this after a change of a header. kernel_layout.json is that of WEGA 3.1 (its headers: the tag v3.1-wega) and
+stays: WEGA 3.21 has the structures of ZEUS (increment 262; `-s wega` without OUT would overwrite it and is refused). Environment: OLDROOT (default
 tmp/oldroot of the repository), EMU (default host/z8k-emu/z8k-emu)."""
 import json
 import os
@@ -82,6 +83,8 @@ def main(args):
         if args[1] == 'zeus':
             WHEAD, name = os.path.join(REPO, 'src', 'zeus', 'head'), 'kernel_layout.zeus.json'
         args = args[2:]
+    if not args and name == 'kernel_layout.json':
+        raise SystemExit('mklayout: kernel_layout.json is the layout of WEGA 3.1; name the output, or -s zeus')
     out = args[0] if args else os.path.join(HERE, name)
     old = os.environ.get('OLDROOT') or os.path.normpath(os.path.join(REPO, 'tmp', 'oldroot'))
     emu = os.environ.get('EMU') or os.path.join(REPO, 'host', 'z8k-emu', 'z8k-emu')

@@ -12,7 +12,7 @@ NAME = 'makelostfound'
 ORIG = 'etc/makelost+found'
 PROG = 'makelost+found'
 CANDIDATES = {'wega': 'src/wega/cmd/mlf.sh'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 INSTALLED = True
 TIMEOUT = 600
 

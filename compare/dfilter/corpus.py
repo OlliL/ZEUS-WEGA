@@ -11,7 +11,7 @@ NAME = 'dfilter'
 ORIG = 'usr/bin/dfilter'
 PROG = 'dfilter'
 CANDIDATES = {'wega': 'src/wega/cmd/dfilter'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/dfilter: the candidate lies there in the layer
 
