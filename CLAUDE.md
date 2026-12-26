@@ -5,10 +5,10 @@ originals. Branch `zeus321` of github.com/OlliL/ZEUS-WEGA (from master, the squa
 Read `host/HANDOFF_wega_disasm.md` (inventory, decisions), then `host/increments/README.md` (the plan: the increments, which is
 active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) where that file points.
 
-**On the branch `zeus40`** (ZEUS/WEGA 4.0: 3.3 plus the network of 2.11BSD; the worktree `ZEUS-WEGA-40`) the active increment is `host/increments/410-network-measure.md` (after it 420 to 450; what came before: `400-network.md`), whatever the plan says for `zeus321`:
-the increments below 400 are worked on by another session on `zeus321` and come in by a merge (GIT-2).
+**On the branch `zeus40`** (ZEUS/WEGA 4.0: 3.3 plus the network of 2.11BSD; the worktree `ZEUS-WEGA-40`) the active increment is `host/increments/410-network-measure.md` (after it 420 to 450; what came before: `400-network.md`), whatever the plan says for the other branches:
+the increments below 400 are worked on by other sessions on `zeus321` and `zeus321update` and come in by a merge of `zeus321update` (GIT-2).
 
-- Work only in this worktree, never in that of `zeus321`. checkall always with a `NAME=` of its own (such as `NAME=z40`), as the other session uses the unnamed directory.
+- Work only in this worktree, never in those of `zeus321` and `zeus321update`. checkall always with a `NAME=` of its own (such as `NAME=z40`), as the other sessions use other directories.
 - `tmp/` here holds links to the originals of the other worktree: read only. `tmp/tmp` and `tmp/oldroot` are its own; `tmp/wbin` is made by `host/tools/wbin.sh`.
 
 ## Rules
@@ -89,7 +89,7 @@ Examples (run in the directory of the source, `E="z8k-emu -r <WEGA_ROOT>"`):
     $E /usr/bin/strip foo
     $E /usr/bin/pcat /usr/man/man1/gld.1    # read a man page
 
-Whole tree: `make -C host src`: `make` in `src/` with the tools under the emulator in the PATH (`host/tools/wbin.sh`); the Makefiles
+checkall and the release build without any original (`host/tools/selfbuild.sh`, SRC-15). Whole tree: `make -C host src`: `make` in `src/` with the tools of `tmp/self/hbin` in the PATH (`make -C host wbin`); the Makefiles
 use the plain names. Make itself runs on the host, not in the emulator. The old compilers go to `OLDROOT` (`make -C host oldroot`,
 then `z8k-emu -r <OLDROOT> /bin/ccv1 ...`); `make install PREFIX=DIR` in `src/` installs the shipped programs and libraries, stripped as the originals.
 

@@ -27,6 +27,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import time
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -286,6 +287,21 @@ def check_dskconv(path):
     return None
 
 
+def fixtime(path):
+    """the time of the conversion in the head of a CopyQM image (107: time, 109: date as DOS has them; 132: the checksum, the sum of the
+    133 bytes is 0) becomes SOURCE_DATE_EPOCH, so that two runs give the same file; -> error text or None"""
+    t = time.gmtime(int(os.environ.get("SOURCE_DATE_EPOCH", 600000000)))
+    with open(path, "r+b") as f:
+        h = bytearray(f.read(133))
+        if h[:2] != b"CQ" or sum(h) & 0xFF:
+            return "%s: not the head of a CopyQM image" % os.path.basename(path)
+        h[107:111] = struct.pack("<HH", t.tm_hour << 11 | t.tm_min << 5 | t.tm_sec // 2, t.tm_year - 1980 << 9 | t.tm_mon << 5 | t.tm_mday)
+        h[132] = -sum(h[:132]) & 0xFF
+        f.seek(0)
+        f.write(h)
+    return None
+
+
 def convert(dskconv, raw, ext, fmt="ibm720"):
     """RAW -> .cqm or .td0 beside it; fmt is a libdsk format name: ibm720 (720 KB floppies) or p8000udos (libdskrc in this
     directory: 80x2x16x256, the start disk); -> error text or None."""
@@ -298,7 +314,7 @@ def convert(dskconv, raw, ext, fmt="ibm720"):
                            env=dict(os.environ, HOME=home))
     if r.returncode or not os.path.isfile(out):
         return "%s: dskconv failed: %s" % (os.path.basename(out), (r.stdout + r.stderr).strip())
-    return None
+    return fixtime(out) if ext == "cqm" else None
 
 
 def run(args):

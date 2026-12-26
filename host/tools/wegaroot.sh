@@ -8,11 +8,13 @@
 # root; this script stops when they are missing). A copy on the case-sensitive work volume (host/tools/macvol.sh; copied with
 # ditto, which keeps the hard links, the set-user-id bits are set again) gets GETTY and INIT as hard links of getty and init.
 # It is made once and made again when the root of the checkout is newer.
-# wegaroot.sh zeus: the same for the root of ZEUS 3.21 (ZEUS_ROOT, tmp/zeus321_root; the same four names, increment 207).
+# wegaroot.sh zeus: the same for the root of ZEUS 3.21 with its update (ZEUS_ROOT, tmp/zeus321update_root, made by zeusupdate.py; the same four
+# names, increments 207, 280).
 HERE=`cd "\`dirname "$0"\`" && pwd`
 if [ "$1" = zeus ]; then
-	W=${ZEUS_ROOT:-$HERE/../../tmp/zeus321_root}
-	N=zeus321_root
+	W=${ZEUS_ROOT:-$HERE/../../tmp/zeus321update_root}
+	N=`basename $W`
+	[ -d $W ] || { echo "wegaroot: no $W: python3 host/tools/zeusupdate.py makes tmp/zeus321update_root" >&2; exit 1; }
 else
 	W=${WEGA_ROOT:-${WEGA:-$HERE/../../tmp/wega31_root}}
 	N=wega31_root

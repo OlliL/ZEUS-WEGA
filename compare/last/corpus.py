@@ -18,4 +18,4 @@ ROOT_WRITES = ('usr/adm/wtmp',)
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'last')
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'last', prefix=('machine: time 600000000',))	# an empty file: "begins" with the time of now

@@ -88,27 +88,27 @@ char **argv;
 	fprintf(stderr, "\n");
 	fprintf(stderr, "cpu idle\t%2.0f%%\n", (double)(sia.cpu[CPU_IDLE] - sib.cpu[CPU_IDLE]) /
 		(double)((sia.cpu[CPU_IDLE] - sib.cpu[CPU_IDLE]) +
-		(sia.cpu[CPU_KERNEL] - sib.cpu[CPU_KERNEL]) +
+		(sia.cpu[CPU_KERNAL] - sib.cpu[CPU_KERNAL]) +
 		(sia.cpu[CPU_USER] - sib.cpu[CPU_USER])) * 100.);
 	fprintf(stderr, "wait bio\t%2.0f%%\n", (double)(sia.wait[W_IO] - sib.wait[W_IO]) /
 		(double)((sia.cpu[CPU_IDLE] - sib.cpu[CPU_IDLE]) +
-		(sia.cpu[CPU_KERNEL] - sib.cpu[CPU_KERNEL]) +
+		(sia.cpu[CPU_KERNAL] - sib.cpu[CPU_KERNAL]) +
 		(sia.cpu[CPU_USER] - sib.cpu[CPU_USER])) * 100.);
 	fprintf(stderr, "wait swap\t%2.0f%%\n", (double)(sia.wait[W_SWAP] - sib.wait[W_SWAP]) /
 		(double)((sia.cpu[CPU_IDLE] - sib.cpu[CPU_IDLE]) +
-		(sia.cpu[CPU_KERNEL] - sib.cpu[CPU_KERNEL]) +
+		(sia.cpu[CPU_KERNAL] - sib.cpu[CPU_KERNAL]) +
 		(sia.cpu[CPU_USER] - sib.cpu[CPU_USER])) * 100.);
 	fprintf(stderr, "wait pio\t%2.0f%%\n", (double)(sia.wait[W_PIO] - sib.wait[W_PIO]) /
 		(double)((sia.cpu[CPU_IDLE] - sib.cpu[CPU_IDLE]) +
-		(sia.cpu[CPU_KERNEL] - sib.cpu[CPU_KERNEL]) +
+		(sia.cpu[CPU_KERNAL] - sib.cpu[CPU_KERNAL]) +
 		(sia.cpu[CPU_USER] - sib.cpu[CPU_USER])) * 100.);
 	fprintf(stderr, "cpu user\t%2.0f%%\n", (double)(sia.cpu[CPU_USER] - sib.cpu[CPU_USER]) /
 		(double)((sia.cpu[CPU_IDLE] - sib.cpu[CPU_IDLE]) +
-		(sia.cpu[CPU_KERNEL] - sib.cpu[CPU_KERNEL]) +
+		(sia.cpu[CPU_KERNAL] - sib.cpu[CPU_KERNAL]) +
 		(sia.cpu[CPU_USER] - sib.cpu[CPU_USER])) * 100.);
-	fprintf(stderr, "cpu sys\t\t%2.0f%%\n", (double)(sia.cpu[CPU_KERNEL] - sib.cpu[CPU_KERNEL]) /
+	fprintf(stderr, "cpu sys\t\t%2.0f%%\n", (double)(sia.cpu[CPU_KERNAL] - sib.cpu[CPU_KERNAL]) /
 		(double)((sia.cpu[CPU_IDLE] - sib.cpu[CPU_IDLE]) +
-		(sia.cpu[CPU_KERNEL] - sib.cpu[CPU_KERNEL]) +
+		(sia.cpu[CPU_KERNAL] - sib.cpu[CPU_KERNAL]) +
 		(sia.cpu[CPU_USER] - sib.cpu[CPU_USER])) * 100.);
 	fprintf(stderr, "swap in\t\t%ld\n", sia.swapin - sib.swapin);
 	fprintf(stderr, "swap out\t%ld\n", sia.swapout - sib.swapout);

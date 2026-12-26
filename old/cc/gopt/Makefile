@@ -71,6 +71,11 @@ install: gopt
 	cp gopt $(PREFIX)/lib/gopt
 	$(STRIP) $(PREFIX)/lib/gopt
 
+# vw: the gopt of WEGA 3.1, the old version vw (increment 265), dir/lib/vw; in stage2 (it needs sldo and the old slibc)
+vwinstall: gopt
+	sh ../../../src/mkdirs.sh $(PREFIX)/lib/vw
+	cp gopt $(PREFIX)/lib/vw/gopt
+
 reader2.o: reader2.c $(HEADERS)
 	$(SCC) $(CFLAGS) -c $(INC) reader2.c
 quads2.o: quads2.c $(HEADERS)

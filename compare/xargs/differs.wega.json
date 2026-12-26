@@ -1,0 +1,130 @@
+{
+ "command": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "echo-default": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: /bin/echo <frame>"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "empty-input": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "eof-string": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "-step 1 xargs: exit=1",
+   "+step 1 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "-step 2 xargs: exit=1",
+   "+step 2 xargs: exit=0",
+   "-xargs: echo <frame>"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "exit-status": {
+  "diff": [
+   "-step 2 xargs: exit=1",
+   "-xargs: true <frame>",
+   "+step 2 xargs: exit=0"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "insert": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "+[two] two",
+   "-step 1 xargs: exit=1",
+   "+step 1 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "+[two]"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "l-lines": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "+c",
+   "+d e f",
+   "+g",
+   "-step 1 xargs: exit=1",
+   "+step 1 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "+d e f g"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "n-args": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "+4 5 6",
+   "+7",
+   "-step 1 xargs: exit=1",
+   "+step 1 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "+2",
+   "+3",
+   "+4",
+   "+5",
+   "+6",
+   "+7"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "no-arguments": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: /bin/echo <frame>"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "quotes": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "+c d",
+   "+e f"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "size": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>",
+   "+dddd eeee ffff"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ },
+ "trace": {
+  "diff": [
+   "-step 0 xargs: exit=1",
+   "+step 0 xargs: exit=0",
+   "-xargs: echo <frame>"
+  ],
+  "why": "the original is miscompiled by ccv1 (issue #362: every command counts as failed); the compiler of 3.21 builds the test of the status rightly"
+ }
+}

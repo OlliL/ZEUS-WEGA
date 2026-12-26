@@ -5,7 +5,7 @@ the size of every member is compiled with sccvk (the old compilers' tree OLDROOT
 OUT (default host/tools/kernel_layout.json; with -s zeus, the kernel of ZEUS 3.21: the headers of src/zeus/head/sys, kernel_layout.zeus.json): {struct: {'size': N, 'members': {name: [offset, size, element size]}}}.
 The offsets are never written by hand: run this after a change of a header. kernel_layout.json is that of WEGA 3.1 (its headers: the tag v3.1-wega) and
 stays: WEGA 3.21 has the structures of ZEUS (increment 262; `-s wega` without OUT would overwrite it and is refused). Environment: OLDROOT (default
-tmp/oldroot of the repository), EMU (default host/z8k-emu/z8k-emu)."""
+tmp/self/oldroot of the repository), EMU (default host/z8k-emu/z8k-emu)."""
 import json
 import os
 import re

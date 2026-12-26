@@ -13,7 +13,11 @@ register int uid;
 {
 	char pw[200];
 	static int ouid;
+#ifdef SHIPPED
+	static char lnam[10], *lptr;	/* issue #755: the cparse of 3.21 loses the alignment behind a static char of odd size; this one sets it right (only with the shipped compilers: SRC-7 b) */
+#else
 	static char lnam[9], *lptr;
+#endif
 	register int i;
 
 	if (ouid!=uid || ouid==0) {

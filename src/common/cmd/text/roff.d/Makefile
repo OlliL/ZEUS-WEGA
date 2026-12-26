@@ -45,7 +45,7 @@ CMP = cmp.n.d.m cmp.n.t.m cmp.t.d.m cmp.t.t.m
 SHIP =
 
 all: nroff troff cmp.n.d.m cmp.t.d.m suftab
-	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) all ; cd .. ; done
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) all) || exit 1 ; done
 
 suftab: suftabmake.c suftab.c
 	$(CCS) $(SHIP) -o suftabmake $(INC) suftabmake.c
@@ -223,7 +223,7 @@ install: all
 	cp nroff $(PREFIX)/usr/bin/nroff ; $(STRIP) $(PREFIX)/usr/bin/nroff ; chmod 755 $(PREFIX)/usr/bin/nroff
 	cp troff $(PREFIX)/usr/bin/troff ; $(STRIP) $(PREFIX)/usr/bin/troff ; chmod 755 $(PREFIX)/usr/bin/troff
 	cp suftab $(PREFIX)/usr/lib/suftab ; chmod 644 $(PREFIX)/usr/lib/suftab
-	for d in $(SUBDIRS) ; do cd $$d ; $(MAKE) install PREFIX=$(PREFIX) ; cd .. ; done
+	for d in $(SUBDIRS) ; do (cd $$d ; $(MAKE) install PREFIX=$(PREFIX)) || exit 1 ; done
 
 clean:
 	rm -rf nobj tobj mac.n mac.t

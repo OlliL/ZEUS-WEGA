@@ -9,10 +9,10 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = cc
+CC = ccvw
 CCV1 = ccv1
 CCV0 = ccv0
-CAS = cas
+CAS = casvw
 
 objs: 0_1.o 0_2.o
 

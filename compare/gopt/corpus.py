@@ -17,7 +17,7 @@ SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
 # the longest corpus (942 inputs, 5 levels each): 6 jobs instead of the 2 that checkall gives (owner 2026-11-22)
 JOBS = 6
-TIMEOUT = 60
+TIMEOUT = 300	# 6 s of processor time in the largest case: 60 were over at a load of 84 on 8 cores
 PASSES = {'cc': ('/bin/cc', ['bin/cc', 'lib/cpp', 'lib/cparse', 'usr/include'], ''),
           'scc': ('/bin/scc', ['bin/scc', 'lib/cpp', 'lib/scparse', 'usr/include'], '-Z ')}
 

@@ -311,17 +311,20 @@ objects for all of them.
 
 dqueuer (09/12/83, crt0 3.2, padded, D1 loose: the shipped generation) subtracts the frame offsets of `OFFSET` of a first
 member at run time, as v0 and v1 do (D65), the shipped codgen not. `ccvq` (`-DOLD_VQ` in `src/common/cmd/cc`, `build/nonsegvq`) runs
-the shipped cpp, cparse and popt with `/lib/vq/codgen`: the shipped codgen with `OLD_D65`, built by the shipped cc as every old pass. Its
+the cpp, cparse and popt of vw with `/lib/vq/codgen`: the shipped codgen with `OLD_D65`, built by the shipped cc as every old pass. Its
 users: dqueuer (nq, xq and lpr have the same idiom in setstat of icom.c).
 
 ### vw: the shipped compiler of WEGA 3.1 as an old version
 
 ZEUS 3.21 has another compiler (cpp, cparse, codgen, popt, the drivers), another cas, ld and sld (increment 205). `ccvw` and `sccvw`
 (`-DOLD_VW`, `build/nonsegvw`, `build/segvw`) run `/lib/vw/cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`, `spopt`, `cas`, `ld`,
-`sld`, `/lib/vw/libc.a` and `slibc.a` (libc-v21.a, slibc-v14.a; relative to the driver, as the passes of the other versions) and the
-system's gopt (ZEUS changes only its strings). The other old versions take cpp, cas, ld, libc (and vm, vz, vq, vl the shipped passes) of
-the system. The parts are the default builds of `old/cc`, `old/cas`, `old/ld`, `old/sld` without any switch, built once by `make vw` in
-`old/` (in make lib, after the old libc: they are built by old compilers with old libraries); `../src/common` calls them as ccvw,
+`sld`, `gopt`, `/lib/vw/libc.a` and `slibc.a` (libc-v21.a, slibc-v14.a), all relative to the driver. Every other old version takes from
+`/lib/vw` what it has not of its own (cpp, cas, ld, gopt, libc; vm, vz, vq, vl also shipped passes), never from the system that builds:
+the passes of 3.21 there gave 31 files of ZEUS other bytes (measured 2026-12-26, increment 265). Of the system come only `crt0.o`, `mcrt0.o`
+(the same in 3.1 and 3.21) and `/bin/mv`. The parts are the default builds of `old/cc`, `old/cas`, `old/ld`, `old/sld` without any switch, made
+twice: a first set (cpp, the passes, cas) in stage1 by the tools of the system, as every old pass, because the old drivers need it for the
+old libraries; the final one by `make vw` in `old/` (in make lib, after the old libc: built by old compilers with old libraries) over
+it; gopt in stage2 (it needs sldo). `../src/common` and `lib/` call them as ccvw,
 sccvw, casvw, ldvw, sldvw. Measured 2026-12-22: the ten parts, stripped, byte-identical with those of WEGA 3.1; cat, ls, sort,
 stty, sum built with ccvw and sccvw, stripped, the bytes of cc and scc (unstripped only the name of the temporary object differs).
 

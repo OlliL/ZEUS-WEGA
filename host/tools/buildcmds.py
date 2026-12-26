@@ -41,6 +41,8 @@ class Made:
 def commands(line, here):
     """(operator before it, simple command) of a line of sh; for loops unrolled, also nested ones and with file names (here/*); of an
     if with the constant test -n "" the branch that runs"""
+    line = re.sub(r'`if \[ (\w+) = (\w+) \] ?; *then echo (\S+?) *; *else echo (\S+?) *; *fi`',	# GDIR, LDIR: another place by system
+                  lambda m: m.group(3 if m.group(1) == m.group(2) else 4), line)
     line = re.sub(r'if \[ -n "" \] ?; *then .*?; *(?:else (.*?); *)?fi\b', lambda m: m.group(1) or ':', line)
     lex = shlex.shlex(line, posix=True, punctuation_chars=';&|<>()')
     lex.whitespace_split = True

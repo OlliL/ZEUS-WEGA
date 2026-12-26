@@ -35,7 +35,7 @@ ALL_OBJS = ifile.o instr.o scanner.o main.o nodes.o parser.o pst.o subr.o symbol
 
 all: build/cas
 
-oldcas: old/cas oldy/cas
+oldcas: old/cas oldy/cas oldvw/cas
 
 build/cas: FORCE
 	cd build ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile cas
@@ -47,6 +47,11 @@ old/cas: FORCE
 oldy/cas: FORCE
 	cd oldy ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7 -DOLD_CAS -DOLD_CASY" ASMDEFS=-DOLD_D13 cas
 
+# vw, the first one: built by the tools of the system as the other old versions, as the old drivers need it for the old libraries; make vw (vwinstall)
+# puts the final one over it, built by old compilers with old libraries (increment 265)
+oldvw/cas: FORCE
+	cd oldvw ; $(MAKE) SRCTOP=../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../Makefile SCC=scc SLIBC=/lib/slibc.a SCCFLAGS="-O -I../../head/oldv7" cas
+
 install: build/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/bin
 	cp build/cas $(PREFIX)/bin/cas
@@ -57,14 +62,18 @@ vwinstall: build/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/lib/vw
 	cp build/cas $(PREFIX)/lib/vw/cas
 
-oldinstall: old/cas oldy/cas
+oldinstall: old/cas oldy/cas oldvw/cas
 	sh ../../src/mkdirs.sh $(PREFIX)/lib/old
 	cp old/cas $(PREFIX)/lib/old/cas
 	[ -d $(PREFIX)/lib/v0y ] || mkdir $(PREFIX)/lib/v0y
 	cp oldy/cas $(PREFIX)/lib/v0y/cas
+	[ -d $(PREFIX)/lib/vw ] || mkdir $(PREFIX)/lib/vw
+	cp oldvw/cas $(PREFIX)/lib/vw/cas
+	sh ../../src/mkdirs.sh $(PREFIX)/bin
+	cp oldvw/cas $(PREFIX)/bin/casvw
 
 clean:
-	for dir in build old oldy ; do\
+	for dir in build old oldy oldvw ; do\
 		FILES="$$dir/cas $$dir/parser.c $$dir/y.tab.c $$dir/y.tab.h";\
 		for f in $(ALL_OBJS) stable.o itable.o ntable.o; do FILES="$$FILES $$dir/$$f"; done;\
 		rm -f $$FILES;\

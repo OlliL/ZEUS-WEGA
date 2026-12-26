@@ -37,7 +37,7 @@ import mkdisk  # noqa: E402
 
 GEO = (1024, 5, 18)
 DATE = '01/05/89'
-RUNTIME = ('/etc/mnttab',)      # written by mount (/etc/mfs of new.install)
+RUNTIME = ('/etc/mnttab', '/etc/utmp')	# written by mount (/etc/mfs of new.install) and by init (3.21 delivers an empty utmp)
 
 
 def wait_any(m, texts, timeout):
@@ -161,7 +161,7 @@ def main():
     kernel = os.path.join(tree, 'wega')
     parts = mkdisk.md_sizes(kernel)
     try:
-        mkdisk.check(back, [r for r in rows if r['path'] not in RUNTIME], parts, GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0})
+        mkdisk.check(back, [r for r in rows if r['path'] not in RUNTIME], parts, GEO[1] * GEO[2], kernel, {0: 0, 2: 0, 3: 0, 4: 0}, tree)
     except SystemExit as e:
         print(e)
         return 1

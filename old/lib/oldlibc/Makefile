@@ -221,13 +221,13 @@ CPPFLAGS = $(INC)
 
 SHELL = /bin/sh
 
-CC = cc
+CC = ccvw
 CCV1 = ccv1
 CCV1L = ccv1l
 CCV1J = ccv1j
 CCV0 = ccv0
 CCV0P = ccv0p
-CAS = cas
+CAS = casvw
 # the symbol order of the PLZ assembler (-H of the old cas, OLDCC.md D17) for the members by v0 and v0p and the assembler
 # sources: their objects list their symbols as those of the original (zmenu, zmprint keep their symbol tables;
 # 2026-12-09). The .s by the old cas through ccv0 (it writes NAME.o of NAME.s, the -o of the rules is the same name);

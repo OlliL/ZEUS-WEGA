@@ -7,13 +7,13 @@ SRCTOP = ../../../../src
 INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-CC = cc
+CC = ccvw
 CCV1 = ccv1
 CCV1L = ccv1l
 CCV1J = ccv1j
 CCV0 = ccv0
 CCV0P = ccv0p
-CAS = cas
+CAS = casvw
 
 objs: 0_1.o 0_3.o 0_4.o
 

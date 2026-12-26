@@ -25,11 +25,11 @@ Marks: **[script]** a script enforces it; **[could]** a script could, none does 
 
 ## 1 General (GEN)
 
-- **GEN-1** The goal: `make install` of the ZEUS build gives the original of ZEUS 3.21 (`ZEUS_ROOT`); `cmp` is the only proof. Files not yet identical stand in
+- **GEN-1** The goal: `make install` of the ZEUS build gives the original of ZEUS 3.21, on `zeus321update` with its update installed (`ZEUS_ROOT`, made by `host/tools/zeusupdate.py`; 280); `cmp` is the only proof. Files not yet identical stand in
   `host/OPEN_ZEUS`; the plan: `host/increments/README.md`, the work list: `host/ZEUSPKG.md`.
 - **GEN-14** Of the media only the official ones are byte-identical with their original (ZEUS 3.21: the installation tape). A disk has no original: comparing disks is a means to find faults in our
   parts, never a goal or a condition of an increment (owner 2026-12-25).
-- **GEN-2** WEGA is built from the same tree (`src/common`, `src/wega`) and checked by its corpora, not byte by byte (WEGA 3.1 byte-identical is the tag `v3.1-wega`).
+- **GEN-2** WEGA is built from the same tree (`src/common`, `src/wega`) and checked by its corpora, not byte by byte (WEGA 3.1 byte-identical is the tag `v3.1-wega`). `host/release/expected-wega321.csv` holds the size and checksum of every file of WEGA as it is built now, so that a change nobody meant is seen (owner 2026-12-26): a difference is no fault by itself; one that is meant is written into the list (`mkexpected.py write TREE`) in the commit that makes it.
 - **GEN-3** Byte identity comes before repairing: a bug of the original is rebuilt first, becomes an issue (ISS-1), and is fixed only when the owner says so (SRC-7).
 - **GEN-4** Facts only from documents or measurements; a guess is marked as a guess.
 - **GEN-5** Talk with the owner in German, short. Everything in git (files, commits) in English.
@@ -79,6 +79,9 @@ Economy (what costs context is the output of the tools, not the thinking):
 - **SRC-9** `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1) or an older version of `old/`; with the compiler of the system where
   the ZEUS binary was built by it (measured: `host/recon/datemap.py $ZEUS_ROOT`, the crt0 stamps, the libc of 09/83, D12, D1). `src/wega` always builds with the compiler of the system;
   `make shipped` takes the shipped tools of the system.
+- **SRC-15** WEGA 3.1 is dead (owner 2026-12-26): no build takes a tool, a library or a file of `tmp/wega31_root` or `tmp/zeus321_root`, they are only compared with. The system that builds is 3.21: the C99
+  tools of `host/`, or natively those of ZEUS or WEGA 3.21. What needs a part of 3.1 takes it from `old/`: every old compiler its passes, cpp, gopt, cas, ld and libc from `/lib/vN` or `/lib/vw`, never from the
+  system; `old/lib` builds with ccvw and casvw. checkall and `make release` build by the same script, `host/tools/selfbuild.sh`. A `cc`, `cas`, `ld` in a Makefile of `src/common` or `old/lib` means the system: right only where its output is the same.
 - **SRC-10** Makefiles must also work with WEGA's native `make`: `=` not `?=`, `cd dir ; $(MAKE)`. A rule that does not take `CFLAGS` carries `$(SHIP)` (`-DSHIPPED` in `make shipped`). **[could]**
 - **SRC-11** A program with a host port (`host/cc/*`, `host/cas`, ld, ar, ...): a change of its source goes into the host copy in the same commit; the host build without warnings with gcc and clang
   (`make -B`, `make -B HOSTCC=clang`), then `host/tools/corpus.sh --host NAME`.
@@ -86,7 +89,7 @@ Economy (what costs context is the output of the tools, not the thinking):
 **The releases (owner 2026-12-23)**
 
 - **SRC-12** 3.21 is delivered without -DSHIPPED: ZEUS byte-identical, WEGA with the same faults as ZEUS 3.21. In WEGA 3.21 only that is repaired what the step to 3.21 itself breaks there
-  (the VMIN of getty with WEGA's kernel, `#ifdef WEGA`), not what was wrong in 3.1 already or is wrong in ZEUS 3.21 too.
+  (the VMIN of getty with WEGA's kernel, `#ifdef WEGA`), not what was wrong in 3.1 already or is wrong in ZEUS 3.21 too. Exception (owner 2026-12-26): sa.mkfs, issue #757.
 - **SRC-13** 3.3 (WEGA and ZEUS) delivers the shipped build; all bugs still open are fixed for it. The corpora test the shipped build so that its own faults do not pile up until then.
 
 ## 3 A program (REC)
@@ -264,7 +267,7 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 ## 11 Commits (GIT)
 
 - **GIT-1** Commits are allowed, pushes are not.
-- **GIT-2** Work only on the branch `zeus321`, for ZEUS 4.0 (3.3 plus the network of 2.11BSD) on `zeus40` in a worktree of its own (owner 2026-12-25): `zeus321` is merged into `zeus40`, not the other way before 3.3 is out; `wega31` and `master` are not changed; the one exception: the squashed merge of `zeus321` into `master` for the release (owner 2026-12-26; 275). **[could]**
+- **GIT-2** Work only on the branch `zeus321`; increment 280 (ZEUS 3.21 UPDATE) on `zeus321update`, which takes the corrections of `zeus321` by merge (owner 2026-12-26); ZEUS 4.0 (3.3 plus the network of 2.11BSD) on `zeus40` in a worktree of its own, which takes `zeus321update` by merge, and `zeus321` only through it (owner 2026-12-27), not the other way before 3.3 is out. `wega31` and `master` are not changed; the one exception: the squashed merge of `zeus321` into `master` for the release (owner 2026-12-26; 275). **[could]**
 - **GIT-3** One commit per change (a module step, a program, a switch), after its own proof: `cmp` and, for a program, its corpus alone (CHECK-2, CHECK-3). A switch: after the steps of chapter 6.
 - **GIT-4** What is built does not go into git (REC step 4).
 

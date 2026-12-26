@@ -1,6 +1,6 @@
 # oldlibc/pow10: the modules of the libraries, made by ../Makefile (target objs)
 
-CAS = cas
+CAS = casvw
 
 objs: 0_1.o 0_2.o
 

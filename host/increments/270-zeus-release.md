@@ -2,7 +2,7 @@
 
 ## Status
 
-open again (2026-12-26, owner), after 262: the release is made here, 275 holds the tag. Done 2026-12-25: the tape (byte-identical), the disk, the installation and the boot in MAME (steps 1 to 3). Planned 2026-12-22 (increment 200).
+done 2026-12-26 (opened again that day by the owner: the release is made here, 275 holds the tag). Done 2026-12-25: the tape (byte-identical), the disk, the installation and the boot in MAME (steps 1 to 3). Planned 2026-12-22 (increment 200).
 
 ## Goal
 
@@ -39,9 +39,9 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 6. [x] Two disks of ZEUS, as for WEGA (180): `zeus-3.21` without and `zeus-3.21-src` with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`; both smd (128 MB) with the package plzasm. Made
    2026-12-26 (`mkzeusdisk.py --src`): `src` and `old` on /z without `src/wega` but for its `head` (`old/` and lint read it); `zeusdiskcmp.py`: 0 errors. Room (blocks): the sources 23383 and 7645, both after a whole
    build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit of `zd` only (65536 blocks), `smd` counts in long. Boots in MAME, the sources are there. The native build on it: 275 (owner 2026-12-26).
-7. [ ] `release.sh` for both systems, written 2026-12-26: after the images of WEGA `make install VARIANT=zeus` in the same tree with the same tools (as checkall), `zeus-images.sh` on it, then a ZIP per kind and one `SHA256SUMS` for all in
-   `build/out/release` (`wega321-*.zip`, `zeus321-*.zip`). Left: the run (after the full run of 262), and a second one that gives the same ZIPs.
-8. [ ] The test: `make release` on Linux, the images of both systems boot in MAME, ZEUS installs from the tape.
+7. [x] `release.sh` for both systems, written 2026-12-26: after the images of WEGA `make install VARIANT=zeus` in the same tree with the same tools (as checkall), `zeus-images.sh` on it, then a ZIP per kind and one `SHA256SUMS` for all in
+   `build/out/release` (`wega321-*.zip`, `zeus321-*.zip`). Run 2026-12-26: 18 ZIPs, WEGA 1817 of 1817 files, ZEUS 1847 of 1847, the tape with the checksum of the original; a second run gives the same ZIPs.
+8. [x] The test: `make release` on Linux, the images of both systems boot in MAME, ZEUS installs from the tape. Done 2026-12-26: WEGA disk 1 and 2 (10 of 10 commands each), ZEUS from the tape (`zeusdiskcmp.py`: 0 errors), its two disks.
 
 ## Known: the installation tape (measured 2026-12-25)
 
@@ -92,3 +92,8 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 - 2026-12-25: the full run of 2026-12-25 (22:24, `beb799b08`): make, install, directories, ZEUS 1847 identical, 95 open, 0 failed; 53 emulator tests; all corpora green; `zeus-images` from its tree: the tape identical with the original.
 - 2026-12-26 (owner): `make release` with all that belongs to it moved here from 275; steps 4 to 8.
 - 2026-12-26: found by the disk with the sources: `inline.wega.sed` and `inline.zeus.sed` of 262 had 15 characters, more than a name can have on both systems: now `inl.wega.sed`, `inl.zeus.sed` (LIB1 of ZEUS identical, LIB1 of WEGA the same members).
+- 2026-12-26: found by `make release` and its test, repaired: `mkstart.py` took the lengths of built files from `start.csv` (the kernel of 262 did not fit its entry); the CopyQM images had the time of the conversion in
+  their head (`mkfloppies.py`, `fixtime()`); `zeus_boot.py` ran a new disk with the old `diff/disk.dif` of MAME.
+- 2026-12-26: `sa.mkfs` of WEGA counted the 0 at the end of the free list as a free block, so the first start after an installation stopped at fsck: repaired (owner, #757). Then installed from the floppies in MAME
+  (1431 of 1431 entries, the first start without a repair) and the three packages (533 of 533; learn and the games start).
+- 2026-12-26: the closing check `checkall.sh -b` on `0495851a8`: ALL OK. 270 done.

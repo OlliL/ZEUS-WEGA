@@ -749,9 +749,11 @@ step: cp be /usr/lib/be
 host: rm -f be be.o
 step: dqueuer
 step: /usr/bin/nq /usr/spool/queuer/in/f
+host: i=0; while ! grep -q "device offline" "$Z8K_OVERLAY/usr/spool/queuer/logfile" 2>/dev/null && [ $i -lt 600 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until the second try is over, also under load
 step: /usr/bin/xq
 host: mkdir "$Z8K_OVERLAY/usr/spool/queuer/no"; > "$Z8K_OVERLAY/usr/spool/queuer/no/out"
 step: /usr/bin/nq /usr/spool/queuer/in/g
+host: i=0; while ls "$Z8K_OVERLAY/usr/spool/queuer/requestdir" | grep -q "^R" && [ $i -lt 600 ]; do sleep 0.1; i=$((i+1)); done; sleep 0.3	# until all is printed
 step: /usr/bin/xq
 step: /bin/cat /usr/spool/queuer/no/out
 step: dqueuer -k

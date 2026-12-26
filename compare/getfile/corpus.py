@@ -19,4 +19,4 @@ TIMEOUT = 90
 
 
 def generate(g):
-    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'getfile', prefix=['machine: pace 10 10'])
+    return casefile.generate(g, os.path.join(HERE, 'tests.txt'), 'getfile', prefix=['machine: pace 10 10', 'machine: time 600000000'])	# ls -l shows the times of the files

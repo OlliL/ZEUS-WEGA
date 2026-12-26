@@ -3,6 +3,7 @@ the binary, ccvq), on the cases of compare/dqueuer/tests.txt (host/recon/casefil
 errors, and -n (the summary of /usr/spool/queuer/config, no daemon). The others run the daemon
 with the original nq and xq and a backend made in the case (be.c): dispatch, the backend and its end, bad files, signals."""
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +21,13 @@ VERSION = '3.21'
 TIMEOUT = 60
 ROOT_WRITES = ['usr/spool/queuer/', 'usr/spool/mail/', 'usr/lib/be', 'tmp/']	# -n makes the status files of the devices and classes
 ROOT_COPY = ['usr/spool/queuer/config']	# the cfg- cases write their own configuration
+
+
+def after_step(argv, rc, out, err, rd):
+    """issue #299: the message is given prog and lineno only, its %d prints what the stack holds: an address that moves with every build"""
+    def mask(t):
+        return re.sub(r'(extra characters on line for queue .* on line )-?\d+', r'\1<stack>', t)
+    return (out if isinstance(out, bytes) else mask(out)), (err if isinstance(err, bytes) else mask(err))
 
 
 def normalize(name, data):

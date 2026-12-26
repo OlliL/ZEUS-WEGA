@@ -24,6 +24,9 @@ static char	*opp;
 static char	*opp2;
 static char	bad;
 static char	fpbad;
+#ifdef SHIPPED
+static char	align[2];	/* issue #755: the cparse of 3.21 loses the alignment behind a static char of odd size; this one sets it right (only with the shipped compilers: SRC-7 b) */
+#endif
 static unsigned	word;
 static unsigned	word2;
 static int	word3;

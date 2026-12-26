@@ -25,7 +25,7 @@ SHELL = /bin/sh
 
 CC = ccvl
 SCC = sccvl
-CAS = cas
+CAS = casvw
 AS = as
 BUILDDIR =
 SHIP =

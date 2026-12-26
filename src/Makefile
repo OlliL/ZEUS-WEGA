@@ -7,7 +7,7 @@
 #   make check            the rule of the tree: no path both in common/ and in VARIANT/
 #
 #   make                  everything, in this order:
-#   make stage1           the old compilers (but for the scparse of sccvk) including their cas, with the shipped tools and the shipped /lib/libc.a; installed below OLDROOT.
+#   make stage1           the old compilers (but for the scparse of sccvk) including their cas, with the tools and the /lib/libc.a of the system; installed below OLDROOT; also a first vw.
 #                         printf, fprintf, sprintf and _doprnt come from the old libc (OLDPRINTF): popt uses the value of sprintf, the
 #                         buffer (the shipped one returns a count); the shipped _doprnt reads base and val of the last conversion
 #                         for a %s (uninitialised: "r2" came out as "-2" behind the old printf, libl reject.c). With the old

@@ -8,10 +8,11 @@
 #   REPO         the top of the repository; tmp/ in it (not in git, a directory or a symbolic link) holds the originals and the scratch
 #   WEGA_ROOT    the WEGA 3.1 file tree (ROOT of z8k-emu -r); $WEGA is taken too. macOS: the complete copy on the case-sensitive
 #                volume once host/tools/wegaroot.sh has made it (the checkout lacks getty/GETTY, init/INIT)
-#   ZEUS_ROOT    the ZEUS 3.21 file tree (increment 207; the reference of checkall); macOS: its complete copy on the volume
-#                (host/tools/wegaroot.sh zeus), as WEGA_ROOT
+#   ZEUS_ROOT    the file tree of ZEUS 3.21 with its update installed (the reference of checkall; made by host/tools/zeusupdate.py, increment 280);
+#                macOS: its complete copy on the volume (host/tools/wegaroot.sh zeus), as WEGA_ROOT
+#   ZEUS321_ROOT the file tree of ZEUS 3.21 as its installation tape has it (increment 207)
 #   OLDROOT      the tree of the old compilers (make -C host oldroot)
-#   WBIN         the tools of WEGA under the emulator for the PATH of make (host/tools/wbin.sh)
+#   WBIN         the tools of the build for the PATH of make (make -C host wbin: selfbuild.sh; they read WEGA_ROOT=tmp/self/boot)
 #   EMU          the emulator
 #   WORK         where large scratch data goes: Linux /tmp, macOS the case-sensitive volume (host/tools/macvol.sh, mounted here)
 #   RECON_TMP    scratch of the recon tools
@@ -41,11 +42,12 @@ if [ -z "$WEGA_ROOT" ]; then
 	[ "$_pu" != Darwin ] || WEGA_ROOT=`WEGA_ROOT=$WEGA_ROOT sh "$REPO/host/tools/wegaroot.sh"`
 fi
 if [ -z "$ZEUS_ROOT" ]; then
-	ZEUS_ROOT=$REPO/tmp/zeus321_root
+	ZEUS_ROOT=$REPO/tmp/zeus321update_root
 	[ "$_pu" != Darwin ] || ZEUS_ROOT=`ZEUS_ROOT=$ZEUS_ROOT sh "$REPO/host/tools/wegaroot.sh" zeus`
 fi
-[ -n "$OLDROOT" ] || OLDROOT=$REPO/tmp/oldroot
-[ -n "$WBIN" ] || WBIN=$REPO/tmp/wbin
+[ -n "$ZEUS321_ROOT" ] || ZEUS321_ROOT=$REPO/tmp/zeus321_root
+[ -n "$OLDROOT" ] || OLDROOT=$REPO/tmp/self/oldroot
+[ -n "$WBIN" ] || WBIN=$REPO/tmp/self/hbin
 [ -n "$EMU" ] || EMU=$REPO/host/z8k-emu/z8k-emu
 [ -n "$MATRIX_LOG" ] || MATRIX_LOG=$WORK/wega_matrix_log
 [ -n "$SYS3SRC" ] || SYS3SRC=$REPO/tmp/sys3/usr/src/cmd
@@ -60,11 +62,11 @@ if [ -z "$CHDMAN" ]; then
 	[ -x "$CHDMAN" ] || CHDMAN=chdman
 fi
 [ -n "$DSKCONV" ] || DSKCONV=dskconv
-export REPO WEGA_ROOT ZEUS_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN MAME_ZEUS CHDMAN DSKCONV
+export REPO WEGA_ROOT ZEUS_ROOT ZEUS321_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN MAME_ZEUS CHDMAN DSKCONV
 unset _pu _pm
 case "${PATHS_MODE-}" in
 print)
-	for _n in REPO WEGA_ROOT ZEUS_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN MAME_ZEUS CHDMAN DSKCONV; do
+	for _n in REPO WEGA_ROOT ZEUS_ROOT ZEUS321_ROOT OLDROOT WBIN EMU WORK RECON_TMP MATRIX_LOG SYS3SRC SYS3LIBC UNIX_ARCHIVE MAME_ROMS8 MAME_S8000 MAME_BIN MAME_ZEUS CHDMAN DSKCONV; do
 		eval "echo $_n=\$$_n"
 	done ;;
 esac

@@ -10,6 +10,8 @@ scrt0.s
 !/cas/old/.keep
 /cas/oldy/*
 !/cas/oldy/.keep
+/cas/oldvw/*
+!/cas/oldvw/.keep
 /sld/sldo
 /lib/*.a
 /lib/*.d/
@@ -21,5 +23,7 @@ scrt0.s
 !/cas/build/.keep
 /cc/cpp/cpp
 /cc/cpp/cpy.c
+/cc/cpp/build/
+/cc/gopt/gopt
 /ld/ld
 /sld/sld

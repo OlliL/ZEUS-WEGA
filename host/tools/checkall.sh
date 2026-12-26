@@ -4,11 +4,13 @@
 #
 # Works on copies of the files known to git (also changed and new ones, not the built ones) below CHECK_TMP, so that it
 # proves the repository alone is enough and leaves the working tree alone:
-#   1. make in src: the old compilers with the shipped tools, the libraries, the old compilers again, cmd/, uts/;
+#   1. make in src: the old compilers, the libraries, the old compilers again, cmd/, uts/; by the tools of the repository alone (selfbuild.sh, as
+#      make release: the C99 tools of host/ as those of the system 3.21, the old compilers of old/ under the emulator; increment 265). The roots of
+#      WEGA 3.1 and ZEUS 3.21 are only compared with, no tool and no library of a build comes from them;
 #   2. make install PREFIX=CHECK_TMP/install: the WEGA build (not compared byte by byte since increment 210); every file
 #      host/COVERAGE.md has as exact or partial must be there
 #      (host/tools/covcheck.py; a file not listed yet is no error); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
-#      the ZEUS build (make install VARIANT=zeus) against the root of ZEUS 3.21 (ZEUS_ROOT, host/tools/zeuscmp.py): every file
+#      the ZEUS build (make install VARIANT=zeus) against the root of ZEUS 3.21 with its update (ZEUS_ROOT, host/tools/zeuscmp.py): every file
 #      byte-identical or in host/OPEN_ZEUS (kept by hand; one in it that is identical now fails);
 #   3. the corpora of compare/CORPORA (host/tools/corpus.sh, side by side; host/recon/corpusrun.py: the prepared inputs and the
 #      results are kept in the store .corpus of the working tree, by keys of their contents), every candidate: the WEGA program
@@ -25,6 +27,8 @@
 # its keys are by content). A second run in a directory that a living run uses stops with exit status 2.
 #
 # Environment: WEGA (the WEGA 3.1 tree), CHECK_TMP (default /tmp/wega_check, or /tmp/wega_check.NAME, a local disk),
+# CHECK_ZEUS=3.21 (-b only: the ZEUS build against ZEUS 3.21 without the update, ZEUS321_ROOT, and no file may differ, host/OPEN_ZEUS is not read: the
+# proof of increment 282, before the sources take the update),
 # CHECK_NAME, CHECK_PATCH, MAKEJOBS (default -j<cores>), CHECK_CORPORA (how many corpora run at a time, default half the cores), CHECK_JOBS (jobs of each corpus: 2 up to 8 cores, else 4), CORPUS_NOCACHE=1 (the corpora ignore the store: make checkall-nocache),
 # CORPUS_DB (the store of the corpora, default .corpus; on a case-sensitive file system), CHECK_KEEP=1 (keep CHECK_TMP after a run that passed; it is removed then, and kept after a failure or with -b).
 
@@ -36,6 +40,15 @@ if [ "$1" != -b ] && [ -z "$CHECK_FULL" ]; then
 	echo "checkall: nothing run. checkall.sh -b, or CHECK_FULL='REASON' checkall.sh for all corpora: host/HOWTO_reconstruct.md, chapter 8 (CHECK)" >&2
 	exit 2
 fi
+ZOPEN=host/OPEN_ZEUS
+case "$CHECK_ZEUS" in
+'') ;;
+3.21)
+	[ "$1" = -b ] || { echo "checkall: CHECK_ZEUS=3.21 is for -b only: the corpora compare with the update" >&2; exit 2; }
+	ZEUS_ROOT=$ZEUS321_ROOT
+	ZOPEN= ;;
+*)	echo "checkall: CHECK_ZEUS=$CHECK_ZEUS: only 3.21" >&2; exit 2 ;;
+esac
 WEGA=${WEGA:-$WEGA_ROOT}
 WEGA=`cd $WEGA && pwd`
 # the umask of the owner's shell: z8k-emu tests/openflags.out expects a created file with mode 664
@@ -197,16 +210,20 @@ cp $EMU $T/z8k-emu && EMU=$T/z8k-emu
 copytree $T/tree
 stamp '1 copy of the files of git (tree)'
 rm -rf $OLD $T/bin
-sh $HERE/oldroot.sh $WEGA $OLD
-sh $HERE/wbin.sh $T/bin $WEGA $OLD $EMU
-RUN=wrun	# $(RUN) ./generator in the Makefiles (wbin.sh: wrun)
-export RUN
-stamp '1 oldroot.sh, wbin.sh'
+B=$T/tree/WEGA
+if sh $HERE/selfbuild.sh tools $T $B $EMU > $T/tools.log 2>&1; then :; else
+	result 'tools' fail "the tools and the root of the build, see $T/tools.log"
+	finish
+fi
+result 'tools' ok 'the C99 tools and the root of the build, from the sources alone'
+stamp '1 selfbuild.sh tools'
+build() { sh $HERE/selfbuild.sh run $T "$@"; }	# a command with the tools of the build
 touch $T/tree.stamp	# tree.stamp: nothing of the build and of the corpora may write into the original tree (see the end of the corpora)
 # make all = stage1 lib stage2 cmds uts, one after the other so that every part is timed
 : > $T/make.log
 for g in stage1 lib stage2 cmds uts; do
-	if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make $g OLDROOT=$OLD MAKEARGS="$J") >> $T/make.log 2>&1; then
+	if if [ $g = lib ]; then sh $HERE/selfbuild.sh lib $T $B
+	   else build make -C $B/src $g OLDROOT=$OLD MAKEARGS="$J"; fi >> $T/make.log 2>&1; then
 		stamp "1 make $g in src"
 	else
 		stamp "1 make $g in src (failed)"
@@ -220,7 +237,7 @@ result 'make in src' ok 'stage1 lib stage2 cmds uts'
 I=$T/install
 rm -rf $I
 mkdir $I	# empty: every install rule makes its directories (mkdirs.sh)
-if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install PREFIX=$I MAKEARGS="$J") > $T/install.log 2>&1; then :; else
+if build make -C $B/src install PREFIX=$I MAKEARGS="$J" > $T/install.log 2>&1; then :; else
 	result 'make install' fail "see $T/install.log"
 	finish
 fi
@@ -264,17 +281,17 @@ else
 fi
 stamp '2 the install root of WEGA'
 
-# ZEUS 3.21 (increment 207): the ZEUS build (src/common and src/zeus, make install VARIANT=zeus) against the root of ZEUS, the
+# ZEUS 3.21 (increments 207, 280): the ZEUS build (src/common and src/zeus, make install VARIANT=zeus) against the root of ZEUS, the
 # files not yet byte-identical in host/OPEN_ZEUS (kept by hand). The objects of src/common are those of the build above; those
 # whose source differs by system (#ifdef ZEUS) depend on vdef (src/vdef.sh) and are made again for ZEUS here.
 IZ=$T/install.zeus
 rm -rf $IZ
 mkdir -p $IZ
-if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install VARIANT=zeus VDEF=-DZEUS PREFIX=$IZ MAKEARGS="$J") > $T/install.zeus.log 2>&1; then
+if build make -C $B/src install VARIANT=zeus VDEF=-DZEUS PREFIX=$IZ MAKEARGS="$J" > $T/install.zeus.log 2>&1; then
 	ZR=`sh $HERE/wegaroot.sh zeus` || ZR=
 	if [ -z "$ZR" ]; then
 		result 'ZEUS root' fail 'root of ZEUS (wegaroot.sh zeus)'
-	elif python3 $HERE/zeuscmp.py $IZ $ZR $T/tree/WEGA/host/OPEN_ZEUS > $T/zeuscmp.txt; then
+	elif if [ -n "$ZOPEN" ]; then cp $T/tree/WEGA/$ZOPEN $T/zeus.open; else : > $T/zeus.open; fi; python3 $HERE/zeuscmp.py $IZ $ZR $T/zeus.open > $T/zeuscmp.txt; then
 		result 'ZEUS 3.21' ok "`tail -1 $T/zeuscmp.txt | sed 's/^zeuscmp: //'`"
 	else
 		result 'ZEUS 3.21' fail "`grep -v '^zeuscmp:' $T/zeuscmp.txt | head -4 | tr '\n' ' '`(all: $T/zeuscmp.txt)"
@@ -310,10 +327,10 @@ corpus() {
 shiptree() {	# shiptree SYSTEM ORIGINAL-ROOT: log ship.SYSTEM.log, result line in ship.SYSTEM.res
 	v=$1; F=`echo $v | tr a-z A-Z`; N=$T/ship.$v
 	(
-	copytree $N && rm -rf $N.layer $N.inst && mkdir -p $N.layer/lib $N.layer/usr/lib $N.layer/usr/tmp $N.inst &&
-	PATH=$T/bin:$PATH && export PATH && cd $N/WEGA/src &&
-	(cd common/lib && make shipinstall PREFIX=$N.layer VDEF=-D$F MAKEARGS="$J") &&
-	Z8K_OVERLAY=$N.layer make shipinstall VARIANT=$v VDEF=-D$F PREFIX=$N.inst MAKEARGS="$J" &&
+	copytree $N && rm -rf $N.inst && mkdir -p $N.inst && export EMU &&
+	sh $HERE/selfbuild.sh shiproot $T $N.boot $N/WEGA -D$F &&	# the root its compiler reads: the libraries of this system, as make shipped makes them
+	(PATH=$T/hbin:$N.boot.bin:$PATH WEGA_ROOT=$N.boot RUN=hrun; export PATH WEGA_ROOT RUN; cd $N/WEGA/src &&
+	 make shipinstall VARIANT=$v VDEF=-D$F PREFIX=$N.inst MAKEARGS="$J") &&
 	rm -rf $N.root && mkdir -p $N.root && (cd $2 && tar cf - --exclude='./dev/*' .) | (cd $N.root && tar xf -) &&	# (the devices: only root can make them, the emulator has its own)
 	chmod -R u+rw $N.root && cp -a $N.inst/. $N.root &&
 	python3 $N/WEGA/host/tools/keepmodes.py $2 $N.root &&

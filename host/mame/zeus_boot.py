@@ -41,6 +41,7 @@ class Zeus:
         """options: more of the command line of MAME (zeus_install.py: the tape)"""
         self.work, self.quiet = work, QUIET
         os.makedirs(os.path.join(work, 'cfg'), exist_ok=True)
+        shutil.rmtree(os.path.join(work, 'diff'), ignore_errors=True)	# of a run before: MAME would lay it over the new disk
         shutil.copyfile(disk, os.path.join(work, 'disk.chd'))
         shutil.copyfile(os.path.join(paths.MAME_S8000, 's8000.cfg'), os.path.join(work, 'cfg', 's8000.cfg'))
         with open(os.path.join(work, 'ctl.lua'), 'w') as f:

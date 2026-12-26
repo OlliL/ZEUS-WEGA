@@ -35,7 +35,8 @@ all: $(PROGS)
 	$(LD) -e start -o $@ crt0-450.o 450.o $(LIBC_V12)
 
 # clear: Berkeley 4.1, as Plexus has it (cmd/plx/clear.c); ccv1 without -O, libc-v4, the stdio.h of the time (05/83). Not stripped in ZEUS 3.21: the names of
-# its modules stand in the symbols, crt0.o and the scratch file of the original cc, cc.7810.o (the PID); -X as cc gives it to ld
+# its modules stand in the symbols, crt0.o and the scratch file of the original cc, cc.7810.o (the PID); -X as cc gives it to ld;
+# WEGA strips it (owner 2026-12-26)
 clear.o: clear.c
 	$(CCV1) $(NOOPT) $(OLDV7) -c $(INC) clear.c
 
@@ -115,7 +116,7 @@ install: $(PROGS)
 	cp 300       $(PREFIX)/usr/bin/300   ; $(STRIP) $(PREFIX)/usr/bin/300   ; chmod 755 $(PREFIX)/usr/bin/300
 	cp 300s      $(PREFIX)/usr/bin/300s  ; $(STRIP) $(PREFIX)/usr/bin/300s  ; chmod 755 $(PREFIX)/usr/bin/300s
 	cp 450       $(PREFIX)/usr/bin/450   ; $(STRIP) $(PREFIX)/usr/bin/450   ; chmod 755 $(PREFIX)/usr/bin/450
-	cp clear     $(PREFIX)/usr/bin/clear ; chmod 755 $(PREFIX)/usr/bin/clear
+	cp clear     $(PREFIX)/usr/bin/clear ; if [ $(VARIANT) = wega ]; then $(STRIP) $(PREFIX)/usr/bin/clear ; fi ; chmod 755 $(PREFIX)/usr/bin/clear
 	cp leave     $(PREFIX)/usr/bin/leave ; $(STRIP) $(PREFIX)/usr/bin/leave ; chmod 755 $(PREFIX)/usr/bin/leave
 	cp last      $(PREFIX)/bin/last      ; $(STRIP) $(PREFIX)/bin/last      ; chmod 755 $(PREFIX)/bin/last
 	cp SYS       $(PREFIX)/usr/bin/SYS ; $(STRIP) $(PREFIX)/usr/bin/SYS ; chmod 755 $(PREFIX)/usr/bin/SYS

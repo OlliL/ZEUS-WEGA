@@ -30,7 +30,7 @@ CRT0MODE =
 NONSEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 SEG_OBJS = reader3.o rdr3.o local3.o order3.o match3.o allo3.o regallo3.o comm3.o table3.o wrt3.o regs3.o lcl3.o tr3.o optim3.o
 ALL_TARGETS = build/nonseg/codgen build/seg/scodgen
-OLD_TARGETS = build/nonsegv0/codgen build/nonsegv0a/codgen build/nonsegv0z/codgen build/nonsegv0y/codgen build/nonsegv0p/codgen build/nonsegv1/codgen build/nonsegv1l/codgen build/nonsegv1j/codgen build/segv1/scodgen build/nonsegv1c/codgen build/segv1c/scodgen build/segvk/scodgen build/segvc/scodgen build/nonsegvl/codgen build/segvl/scodgen build/segvz/scodgen build/nonsegvm/codgen build/nonsegvq/codgen
+OLD_TARGETS = build/nonsegv0/codgen build/nonsegv0a/codgen build/nonsegv0z/codgen build/nonsegv0y/codgen build/nonsegv0p/codgen build/nonsegv1/codgen build/nonsegv1l/codgen build/nonsegv1j/codgen build/segv1/scodgen build/nonsegv1c/codgen build/segv1c/scodgen build/segvk/scodgen build/segvc/scodgen build/nonsegvl/codgen build/segvl/scodgen build/segvz/scodgen build/nonsegvm/codgen build/nonsegvq/codgen build/nonsegvw/codgen build/segvw/scodgen
 
 all: $(ALL_TARGETS)
 
@@ -86,6 +86,13 @@ build/nonsegvm/codgen: crt0.o FORCE
 build/segvk/scodgen: crt0.o FORCE
 	cd build/segvk ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VK"
 
+# vw, the first one: built by the tools of the system as the other old versions, as the old drivers need it for the old libraries; make vw (vwinstall)
+# puts the final one over it, built by old compilers with old libraries (increment 265)
+build/nonsegvw/codgen: crt0.o FORCE
+	cd build/nonsegvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile codgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS)"
+build/segvw/scodgen: crt0.o FORCE
+	cd build/segvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scodgen CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG"
+
 clean:
 	for d in $(ALL_TARGETS) $(OLD_TARGETS) ; do\
 		dir=`expr $$d : '\(.*\)/[^/]*'`;\
@@ -131,6 +138,9 @@ oldinstall: $(OLD_TARGETS)
 	cp build/nonsegvm/codgen $(PREFIX)/lib/vm/codgen
 	[ -d $(PREFIX)/lib/vq ] || mkdir $(PREFIX)/lib/vq
 	cp build/nonsegvq/codgen $(PREFIX)/lib/vq/codgen
+	[ -d $(PREFIX)/lib/vw ] || mkdir $(PREFIX)/lib/vw
+	cp build/nonsegvw/codgen $(PREFIX)/lib/vw/codgen
+	cp build/segvw/scodgen $(PREFIX)/lib/vw/scodgen
 
 #################
 # CRT0 Target

@@ -32,7 +32,7 @@ CRT0MODE =
 NONSEG_OBJS = cgram1.o xdefs1.o scan1.o pftn1.o trees1.o optim1.o code1.o local1.o comm1.o vinit1.o sym1.o sym2.o
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/cparse build/seg/scparse
-OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0y/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segvz/scparse build/segv1/scparse build/segvc/scparse build/segvl/scparse
+OLD_TARGETS = build/nonsegv0/cparse build/nonsegv0y/cparse build/nonsegv0p/cparse build/nonsegv1/cparse build/nonsegvm/cparse build/nonsegv1m/cparse build/nonsegvz/cparse build/segvz/scparse build/segv1/scparse build/segvc/scparse build/segvl/scparse build/nonsegvw/cparse build/segvw/scparse
 
 all: $(ALL_TARGETS)
 
@@ -81,6 +81,13 @@ build/segvk/scparse: crt0.o FORCE
 build/segvl/scparse: crt0.o FORCE
 	cd build/segvl ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG -DOLD_VL"
 
+# vw, the first one: built by the tools of the system as the other old versions, as the old drivers need it for the old libraries; make vw (vwinstall)
+# puts the final one over it, built by old compilers with old libraries (increment 265)
+build/nonsegvw/cparse: crt0.o FORCE
+	cd build/nonsegvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile cparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS)"
+build/segvw/scparse: crt0.o FORCE
+	cd build/segvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile scparse CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSEG"
+
 clean:
 	for d in $(ALL_TARGETS) $(OLD_TARGETS) build/segvk/scparse ; do\
 		dir=`expr $$d : '\(.*\)/[^/]*'`;\
@@ -115,6 +122,9 @@ oldinstall: $(OLD_TARGETS)
 	cp build/segvc/scparse $(PREFIX)/lib/vc/scparse
 	[ -d $(PREFIX)/lib/vl ] || mkdir $(PREFIX)/lib/vl
 	cp build/segvl/scparse $(PREFIX)/lib/vl/scparse
+	[ -d $(PREFIX)/lib/vw ] || mkdir $(PREFIX)/lib/vw
+	cp build/nonsegvw/cparse $(PREFIX)/lib/vw/cparse
+	cp build/segvw/scparse $(PREFIX)/lib/vw/scparse
 
 # vw: the shipped cparse and scparse of WEGA 3.1, the old version vw (increment 205), dir/lib/vw; after make lib (its compiler and libc are old ones)
 vwinstall: $(ALL_TARGETS)
