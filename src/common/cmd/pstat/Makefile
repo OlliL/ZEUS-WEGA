@@ -31,7 +31,7 @@ CFLAGS = -O -I../../head
 NOOPT = -I../../head
 PREFIX = /
 STRIP = strip
-LIBC = ../../lib/libc/build/seg/slibc.a
+LIBC = ../../../../old/lib/slibc-v16.a
 CRT = ../../lib/libc/nonseg/crt
 # make shipped: CRT0MODE=1, the start-up file is the one of the system (/lib/crt0.o, /lib/scrt0.o), copied by
 # the cp of the guest ($(RUN): the emulator; empty on WEGA itself)

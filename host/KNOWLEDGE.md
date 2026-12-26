@@ -1634,7 +1634,15 @@ ALL OK with src/common on vw.
 `uts/conf`, `uts/dev`, `uts/fpe` (casvx, ldvx, sldvx for the cas, ld, sld of the system), and the programs that link crypt.o, the only member of the libc the
 update changes: login, passwd, newgrp, gpasswd, makekey (`LIBC_VX`, libc-v26) and su (libc-v26 for ZEUS only: it uses localtime, and the tzset of ZEUS is
 not that of WEGA). All others link the libc of the system still, whose other members the update leaves as they are; so does libc-v22 (gets), which has
-the ctime of the system it is built for.
+the ctime of the system it is built for. The segmented programs of 3.21 (ps, pstat, sld, ff, killall, crash, volcopy) take slibc-v16 for its malloc (ps for ZEUS only: it calls ctime).
+
+## The libraries of the update of ZEUS 3.21 (increment 284)
+
+- `crypt.o` is that of WEGA 3.1 (setkey and encrypt(block, edflag) are back), built 05/84 as the rest of libc, by ccvl and sccvl.
+- `malloc.o` (segmented, 11/84): the malloc.c of 3.21 by sccvz (sccvx the same): allocp, alloct, grown with the value 0 (`.data`), the grown arena ends at `alloct + n`, not one
+  unit before it, calloc with `unsigned size`. INSTALL puts it into slibc.a and leaves it in `/lib/malloc.o` (ZEUS only here).
+- The slibc.a on the tape still has the malloc of 3.21: `make tape` in `src/common/lib/libc` makes it (`build/seg/slibc-tape.a`, byte-identical).
+- libscreen: only `io.c` changed (`h` in getkey), compiled anew: `compare/libscreen`.
 
 ## oldlibc: libc versions and assembler sources of objects made by the old cc
 

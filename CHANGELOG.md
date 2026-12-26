@@ -197,7 +197,7 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 - **include** `dial.h`, `sys/signal.h` (new): the declarations for `dial`; the signals, `SIGSEG` and `SIGTRM` are second names of two of them.
 - **libacu** (new; `/usr/acu/acutype`, `/usr/acu/acucap`): the dialers `dial` can use; a program that calls `dial` is linked with `-lacu`.
-- **libc** `calloc` (non-segmented): an element may have up to 65535 bytes (WEGA 3.1: 32767).
+- **libc** `calloc`: an element may have up to 65535 bytes (WEGA 3.1: 32767).
 - **libc** `dial`, `undial` (new): open and close a line to another system, by a telephone number or a direct line from `L-devices`.
 - **libc** `syscon` (new): tells what the machine has: memory, terminals, switches.
 - **libc** `sys_errlist`: three more messages: "Deadlock imminent", "No such segment", "Profiling failed".
@@ -208,11 +208,11 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 - **doprnt.o**, **sdoprnt.o** (`/lib`, linked in front of libc for `%X` in upper case): `_doprnt` takes the same arguments as in libc; WEGA 3.1 wanted a buffer as the third one.
 - **include** `termio.h`: `EXTA` has the value 016 (WEGA 3.1: 017), and 017 is `EXTB`. Both are 19200 baud on the P8000.
-- **libc** `crypt`: `setkey` is gone; `encrypt` has one argument and only encrypts.
 - **libc** `mpx`, and `chkseg` of the segmented library, are gone.
 - **libc** `tzset`: when TZ is not set, the time zone comes from the kernel (WEGA 3.1: always EST, 5 hours west of Greenwich).
 - **libcurses**, `curses.h`: are those of ZEUS 3.21, which are older (4.1cBSD) than those of WEGA 3.1 (4.2BSD). Finished programs are not affected; object files compiled with the old
   `curses.h` must be compiled again before they are linked with the new library.
+- **libscreen** `getkey`: the key `h` comes back as itself; cursor left is only the backspace key (WEGA 3.1: `h` too). vls and vnews still move with `h`.
 - **libz8000**, **slibz8000**: the disassembler library has this name now (WEGA 3.1: libu8000, slibu8000), so it is linked with `-lz8000`. It shows system calls by their
   names in ZEUS. On WEGA the old names stay as hard links to the new files: Makefiles and scripts with `-lu8000` work unchanged.
 

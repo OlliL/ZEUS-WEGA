@@ -63,7 +63,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 275 | [ZEUS and WEGA 3.21: the release and the tag v3.21](275-zeus-tag.md) | open, active; steps 1 to 9 done |
 | 280 | [ZEUS 3.21 UPDATE: the frame, and the plan of its increments](280-zeus-update.md) | done (branch `zeus321update`) |
 | 282 | [The tool chain of ZEUS 3.21 as an old version (vx)](282-zeus321-toolchain-old.md) | done (branch `zeus321update`) |
-| 284 | [ZEUS 3.21 UPDATE: the libraries](284-update-libraries.md) | open (after 282) |
+| 284 | [ZEUS 3.21 UPDATE: the libraries](284-update-libraries.md) | done (branch `zeus321update`) |
 | 286 | [ZEUS 3.21 UPDATE: the compiler, cas and sld](286-update-compiler.md) | open (after 284) |
 | 288 | [ZEUS 3.21 UPDATE: SCCS, the backends, -me](288-update-programs.md) | open (after 286) |
 | 290 | [ZEUS 3.21 UPDATE: the kernel](290-update-kernel.md) | open (after 288) |

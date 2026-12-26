@@ -56,7 +56,7 @@
 @[$] atol.c	2.1  05/27/84 18:14:34 - Zilog Inc */
 @[$] bsearch.c	2.1  05/27/84 18:14:51 - Zilog Inc */
 @[$] cnvt.c	2.1  05/27/84 18:15:20 - Zilog Inc */
-@[$] crypt.c	2.2  11/12/84 17:09:51 - Zilog Inc */
+@[$] crypt.c	2.1  05/27/84 18:16:03 - Zilog Inc */
 @[$] ctime.c	2.6  05/27/84 18:18:10 - Zilog Inc */
 @[$] ctype_.c	2.1  05/27/84 18:19:15 - Zilog Inc */
 @[$] cuexit.s	2.2 05/27/84 18:19:34 - Zilog Inc !

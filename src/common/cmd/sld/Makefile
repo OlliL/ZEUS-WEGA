@@ -1,6 +1,6 @@
 # sld: the segmented loader of ZEUS 3.21, byte-identical with /bin/sld.
 #
-#   make link        sld, linked with the slibc.a of the system (../../lib/libc)
+#   make link        sld, linked with the slibc.a of ZEUS 3.21 (old/lib/slibc-v16.a)
 #   (sldo, the old sld of the old compilers, is in ../../../../old/sld)
 #   make install PREFIX=dir
 #   make clean
@@ -24,7 +24,7 @@ CRT = ../../lib/libc/nonseg/crt
 CRT0MODE =
 LDBIN = sldvw
 CAS = casvw
-LIBC = ../../lib/libc/build/seg/slibc.a
+LIBC = ../../../../old/lib/slibc-v16.a
 CFLAGS = -O
 PREFIX = /
 STRIP = strip

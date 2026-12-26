@@ -20,6 +20,7 @@ PLZ = -:a-H
 AR = ar
 SRC = ../../../src/common/lib/libscreen
 CFLAGS = -O -I../oldcurses -I../../head/oldv7 -I../../../src/common/head
+# io.c: the one before the update of ZEUS 3.21 (getkey: h is LEFT)
 OBJS = io.o mesg.o mvcursor.o scrn.o
 
 all: ../libscreen-v1.a
@@ -30,8 +31,8 @@ all: ../libscreen-v1.a
 
 $(OBJS): ../oldcurses/curses.h ../../../src/common/head/screen.h
 
-io.o: $(SRC)/io.c
-	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) $(SRC)/io.c
+io.o: io.c
+	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) io.c
 mesg.o: $(SRC)/mesg.c
 	$(CCV0) $(PLZ) $(CFLAGS) -c $(INC) $(SRC)/mesg.c
 mvcursor.o: $(SRC)/mvcursor.c

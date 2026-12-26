@@ -16,7 +16,8 @@
  *	(sbrk in units of BLOCK bytes, at most 64 blocks per call).
  *	slibc (SEG): the arena is a segment of its own (mkseg), grown by ssgbrk
  *	in units of BLOCK bytes (at most 32 blocks per call); when it cannot
- *	grow, a new segment is made.
+ *	grow, a new segment is made. This is the malloc.o of the update of ZEUS 3.21:
+ *	a grown arena ends one unit later than before, at the end of the segment.
  */
 
 #ifndef SEG
@@ -54,9 +55,15 @@ static	unsigned maxblocks = 32;
 static	char *segbase;		/* the segment of the arena */
 #endif
 static	union store allocs[2];	/* initial arena */
+#ifndef SEG
 static	union store *allocp;	/* search ptr */
 static	union store *alloct;	/* arena top */
 static	int grown;
+#else
+static	union store *allocp = 0;	/* search ptr */
+static	union store *alloct = 0;	/* arena top */
+static	int grown = 0;
+#endif
 #ifndef SEG
 char	*sbrk();
 #else
@@ -146,7 +153,11 @@ register unsigned nbytes;
 		grown = 1;
 	} else {
 		p = last;
+#ifndef SEG
 		q = alloct + temp*(BLOCK/WORD) - 1;
+#else
+		q = alloct + temp*(BLOCK/WORD);
+#endif
 	}
 	q->ptr = setbusy(allocs);
 	q->ptr = q->ptr;
@@ -255,11 +266,7 @@ unsigned nbytes;
 char *
 calloc(num, size)
 unsigned num;
-#ifndef SEG
 unsigned size;
-#else
-int size;		/* ZEUS 3.21: unsigned in libc.a only */
-#endif
 {
 #ifndef SEG
 	register int *q;
@@ -268,9 +275,6 @@ int size;		/* ZEUS 3.21: unsigned in libc.a only */
 #endif
 	register m;
 	register char *mp;
-#ifdef SEG
-	long spare;		/* unused: the frame of the original is 4 bytes larger (cause not found; WEGA 3.1: 2, an int) */
-#endif
 	char *malloc();
 
 	num *= size;

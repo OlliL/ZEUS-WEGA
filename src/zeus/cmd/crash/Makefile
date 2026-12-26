@@ -13,7 +13,7 @@ VARIANT = zeus
 SRCTOP = ../../..
 INC = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 VDEF = -DZEUS
-SLIBC_SYS = ../../../common/lib/libc/build/seg/slibc.a
+SLIBC_SYS = ../../../../old/lib/slibc-v16.a
 SCCVW = sccvw
 CRT = ../../../common/lib/libc/nonseg/crt
 

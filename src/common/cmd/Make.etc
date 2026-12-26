@@ -200,8 +200,8 @@ upkeep: crt0-upkeep.o upkeep.o $(LIBC_V7)
 ff.o: ff.c vdef
 	$(SCCVL) $(CFLAGS) -c $(INC) ff.c
 
-ff: crt0-ff.o ff.o $(SLIBC_SYS)
-	$(SLD) -i -z -e start -o $@ crt0-ff.o ff.o $(SLIBC_SYS)
+ff: crt0-ff.o ff.o $(SLIBC_VX)
+	$(SLD) -i -z -e start -o $@ crt0-ff.o ff.o $(SLIBC_VX)
 
 crt0-ff.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh `expr $@ : 'crt0-\(.*\).s'` | sed -e 's/^	ldl	<<[0-9]>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@
@@ -214,8 +214,8 @@ crt0-ff.o: crt0-ff.s
 killall.o: killall.c vdef
 	$(SCC) $(CFLAGS) $(VDEF) -c $(INC) killall.c
 
-killall: crt0-killall.o killall.o $(SLIBC_SYS)
-	$(SLD) -z -e start -o $@ crt0-killall.o killall.o $(SLIBC_SYS)
+killall: crt0-killall.o killall.o $(SLIBC_VX)
+	$(SLD) -z -e start -o $@ crt0-killall.o killall.o $(SLIBC_VX)
 
 crt0-killall.s: $(CRT)/scrt0.s.in $(CRT)/crt0.list $(CRT)/mkcrt0.sh
 	sh $(CRT)/mkcrt0.sh killall | sed -e 's/^	ldl	<<0>>%0000,rr2$$/	ldl	_environ,rr2/' | awk '{ print } /^	.extern	__callex$$/ { print "	.comm	4,_environ" }' > $@

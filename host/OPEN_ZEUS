@@ -9,16 +9,12 @@ bin/sld
 lib/codgen
 lib/cparse
 lib/cpp
-lib/libc.a
-lib/malloc.o
 lib/scodgen
 lib/scparse
-lib/slibc.a
 usr/bin/delta
 usr/bin/get
 usr/bin/prs
 usr/bin/val
-usr/lib/libscreen.a
 usr/lib/lp_nf
 usr/lib/me/acm.me
 usr/lib/me/chars.me
@@ -32,7 +28,6 @@ usr/lib/me/null.me
 usr/lib/me/sh.me
 usr/lib/me/tbl.me
 usr/lib/me/thesis.me
-usr/lib/slibscreen.a
 usr/lib/text_nf
 usr/sys/dev/md.o
 usr/sys/sys/LIB1

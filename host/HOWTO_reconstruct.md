@@ -282,4 +282,4 @@ pass Makefile. **The facts:** `old/OLDCC.md`; attempts: `old/OLDCC_LOG.md`.
 - **END-2 A session.** The last `checkall.sh -b` runs as `CHECK_KEEP=1 oldcc.sh matrix log` and keeps its trees in `/tmp/wega_check.mx`: `INSTALL=/tmp/wega_check.mx/install python3 host/tools/coverage.py`, the same with
   `--zeus` and `install.zeus` (`host/COVERAGE.md`, `COVERAGE_ZEUS.md`), `host/recon/libc.py table` (`host/LIBC_MEMBERS.md`, `LIBC_MEMBERS_ZEUS.md`: one table per system), one commit; not after each program.
   The plan names what the next session finds.
-- **END-3 An increment.** The full run (CHECK-4) is green, "Done when" of its file holds, status and table of `increments/README.md` are updated. A program is at version 3.21 only then (`host/VERSIONS.md`).
+- **END-3 An increment.** The full run (CHECK-4; the increments of the update, 280 to 290: only `checkall.sh -b`, one full run at the very end, in 292; owner 2026-12-27) is green, "Done when" of its file holds, status and table of `increments/README.md` are updated. A program is at version 3.21 only then (`host/VERSIONS.md`).

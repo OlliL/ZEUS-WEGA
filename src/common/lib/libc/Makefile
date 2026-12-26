@@ -25,6 +25,7 @@ CC = ccvl
 SCC = sccvl
 CAS = casvw
 AS = as
+AR = ar
 BUILDDIR =
 SHIP =
 # the archives: by mkar.sh with the headers of ZEUS 3.21 (nonseg/arhdr.s, seg/arhdr.s)
@@ -37,9 +38,8 @@ OLDH = -I../../../../../../old/head/oldv7
 CCZN = ccvw
 # dial (new in ZEUS 3.21): libc.a by ccvw (CCZN), slibc.a by sccvw (SCCW)
 SCCW = sccvw
-# crypt: the cparse of ZEUS 3.21 (statics in the .bss): libc.a by ccvz (CCZCN), slibc.a by sccvz (SCCZC)
-CCZCN = ccvz
-SCCZC = sccvz
+# malloc of slibc.a: the one of the update of ZEUS 3.21 (malloc.o of its tape), by sccvz (SCCM)
+SCCM = sccvz
 ZH = -I../../../../../zeus/head
 # the system (../../../Makefile: -DWEGA, -DZEUS) for what differs in function (ctime: the tzset of ZEUS takes ftime without TZ); the file
 # vdef in the build directory holds it, a change of the system makes those members again
@@ -51,15 +51,16 @@ ALL_TARGETS = build/nonseg/libc.a build/seg/slibc.a
 all: $(ALL_TARGETS)
 
 build/nonseg/libc.a: FORCE
-	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=nonseg VDEF='$(VDEF)' CC="$(CC)" CCZ="$(CCZN)" CCW="$(CCZN)" CCZC="$(CCZCN)" ZH="$(ZH)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg MKAR="$(MKARN)" CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
+	test -d build/$(BUILDDIR)nonseg || mkdir build/$(BUILDDIR)nonseg ; cd build/$(BUILDDIR)nonseg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=nonseg VDEF='$(VDEF)' CC="$(CC)" CCZ="$(CCZN)" CCW="$(CCZN)" CCM="$(CC)" ZH="$(ZH)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" nonseg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=nonseg MKAR="$(MKARN)" CC="$(CC)" CFLAGS="-O $(SHIP)" CAS="$(CAS)" AS="$(AS)" libc.a crt0.o
 build/seg/slibc.a: FORCE
-	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=seg VDEF='$(VDEF)' CC="$(SCC)" CCZ="$(SCC)" CCW="$(SCCW)" CCZC="$(SCCZC)" ZH="$(ZH)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg MKAR="$(MKARS)" CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
+	test -d build/$(BUILDDIR)seg || mkdir build/$(BUILDDIR)seg ; cd build/$(BUILDDIR)seg ; echo '$(VDEF)' > vdef.n ; cmp -s vdef.n vdef || mv vdef.n vdef ; rm -f vdef.n ; for m in 1 2 3 ; do $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) -f ../../Make.$$m V=seg VDEF='$(VDEF)' CC="$(SCC)" CCZ="$(SCC)" CCW="$(SCCW)" CCM="$(SCCM)" ZH="$(ZH)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" OLDH="$(OLDH)" seg || exit 1 ; done ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile V=seg MKAR="$(MKARS)" CC="$(SCC)" CFLAGS="-O -DSEG $(SHIP)" CAS="$(CAS)" AS="$(AS)" slibc.a scrt0.o
 
 install: $(ALL_TARGETS)
 	sh ../../../mkdirs.sh $(PREFIX)/lib
 	cp build/$(BUILDDIR)nonseg/libc.a $(PREFIX)/lib/libc.a
 	cp build/$(BUILDDIR)nonseg/crt0.o $(PREFIX)/lib/crt0.o
 	cp build/$(BUILDDIR)seg/slibc.a $(PREFIX)/lib/slibc.a
+	case '$(VDEF)' in *ZEUS*) cp build/$(BUILDDIR)seg/malloc.o $(PREFIX)/lib/malloc.o ;; esac
 	cp build/$(BUILDDIR)seg/scrt0.o $(PREFIX)/lib/scrt0.o
 
 CLEAN_OBJECTS_1 = __callex.o a64l.o abort.o abs.o access.o acct.o alarm.o arhdr.o atof.o atoi.o atol.o brk.o \
@@ -81,7 +82,7 @@ CLEAN_OBJECTS_2 = malloc.o mcount.o mdmctl.o mknod.o mkseg.o mktemp.o mon.o moun
 	unlink.o unlk.o ustat.o utime.o wait.o write.o
 
 clean:
-	for d in build/nonseg build/seg build/shipped-nonseg build/shipped-seg ; do (if test -d $$d ; then cd $$d && rm -f $(CLEAN_OBJECTS_1) $(CLEAN_OBJECTS_2) libc.a slibc.a Library.SC vdef ; fi) || exit 1 ; done
+	for d in build/nonseg build/seg build/shipped-nonseg build/shipped-seg ; do (if test -d $$d ; then cd $$d && rm -f $(CLEAN_OBJECTS_1) $(CLEAN_OBJECTS_2) libc.a slibc.a slibc-tape.a Library.SC vdef ; fi) || exit 1 ; done
 FORCE:
 
 # the members in the order of the original archives
@@ -120,6 +121,19 @@ SLIBC_MEMBERS =arhdr.o getgrgid.o getopt.o segmon.o ctermid.o cuserid.o getgrnam
 libc.a: $(LIBC_MEMBERS) Library.SC ../../mkar.sh
 	rm -f libc.a
 	$(MKAR) libc.a $(LIBC_MEMBERS) Library.SC || exit 1
+
+# slibc-tape.a: the slibc.a on the tape of the update, before INSTALL puts malloc.o into it: the malloc of 3.21 (slibc-v16.a) and its header
+tape: build/seg/slibc.a
+	cd build/seg ; $(MAKE) $(MAKEARGS) -f ../../Makefile V=seg MKAR="$(MKARS)" CAS="$(CAS)" slibc-tape.a
+
+slibc-tape.a: slibc.a ../../seg/tape.sed
+	rm -rf tape slibc-tape.a ; mkdir tape
+	cp ../../../../../../old/lib/slibc-v16.a tape/old.a
+	cd tape ; $(AR) x old.a malloc.o
+	sed -f ../../seg/tape.sed ../../seg/arhdr.s > tape/arhdr.s
+	$(CAS) -u -o tape/arhdr.o tape/arhdr.s
+	$(MKAR) slibc-tape.a tape/arhdr.o `echo ' $(SLIBC_MEMBERS) Library.SC' | sed -e 's/ arhdr.o//' -e 's, malloc.o, tape/malloc.o,'`
+	rm -rf tape
 
 slibc.a: $(SLIBC_MEMBERS) Library.SC ../../mkar.sh
 	rm -f slibc.a
