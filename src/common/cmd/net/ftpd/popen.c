@@ -29,6 +29,9 @@ static char sccsid[] = "@(#)popen.c	5.7.2 (2.11BSD) 2026/9/21";
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#ifdef Z8000
+#define	vfork	fork
+#endif
 
 /*
  * Special version of popen which avoids call to shell.  This insures noone
@@ -134,7 +137,11 @@ ftpd_pclose(iop)
 	FILE *iop;
 {
 	register int fdes;
+#ifdef Z8000
+	long omask;
+#else
 	sigset_t  set;
+#endif
 	union wait stat_loc;
 	int pid;
 
@@ -145,13 +152,21 @@ ftpd_pclose(iop)
 	if (pids == 0 || pids[fdes = fileno(iop)] == 0)
 		return(-1);
 	(void)fclose(iop);
+#ifdef Z8000
+	omask = sigblock(sigmask(SIGINT)|sigmask(SIGQUIT)|sigmask(SIGHUP));
+#else
 	sigemptyset(&set);
 	sigaddset(&set, SIGINT);
 	sigaddset(&set, SIGQUIT);
 	sigaddset(&set, SIGHUP);
 	(void)sigprocmask(SIG_BLOCK, &set, NULL);
+#endif
 	while ((pid = wait(&stat_loc)) != pids[fdes] && pid != -1);
+#ifdef Z8000
+	(void)sigsetmask(omask);
+#else
 	(void)sigprocmask(SIG_UNBLOCK, &set, NULL);
+#endif
 	pids[fdes] = 0;
 	return(pid == -1 ? -1 : stat_loc.w_status);
 }

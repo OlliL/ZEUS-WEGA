@@ -19,9 +19,11 @@ static char sccsid[] = "@(#)main.c	5.9 (2.11BSD) 2024/9/20";
 #endif
 
 #include <sys/param.h>
+#ifndef Z8000
 #include <sys/vmmac.h>
+#endif
 #include <sys/socket.h>
-#ifndef pdp11
+#if !defined(pdp11) && !defined(Z8000)
 #include <machine/pte.h>
 #endif
 #include <ctype.h>
@@ -29,6 +31,16 @@ static char sccsid[] = "@(#)main.c	5.9 (2.11BSD) 2024/9/20";
 #include <netdb.h>
 #include <nlist.h>
 #include <stdio.h>
+
+#ifdef Z8000
+/* the kernel this program looks into; its pointers are valid addresses of /dev/kmem */
+#ifdef WEGA
+#define	KERNFILE	"/wega"
+#else
+#define	KERNFILE	"/zeus"
+#endif
+#define	KADDR(a)	((long)(a) & 0x7fffffffL)
+#endif
 
 #ifdef pdp11
 struct nlist nl[] = {
@@ -138,9 +150,11 @@ struct nlist nl[] = {
 /* internet protocols */
 extern	int protopr();
 extern	int tcp_stats(), udp_stats(), ip_stats(), icmp_stats();
+#ifndef Z8000
 /* ns protocols */
 extern	int nsprotopr();
 extern	int spp_stats(), idp_stats(), nserr_stats();
+#endif
 
 #define NULLPROTOX	((struct protox *) 0)
 struct protox {
@@ -163,6 +177,7 @@ struct protox {
 	  0,		0 }
 };
 
+#ifndef Z8000
 struct protox nsprotox[] = {
 	{ N_IDP,	N_IDPSTAT,	1,	nsprotopr,
 	  idp_stats,	"idp" },
@@ -173,10 +188,17 @@ struct protox nsprotox[] = {
 	{ -1,		-1,		0,	0,
 	  0,		0 }
 };
+#endif
 
+#ifndef Z8000
 struct	pte *Sysmap;
+#endif
 
+#ifdef Z8000
+char	*system = KERNFILE;
+#else
 char	*system = "/unix";
+#endif
 #ifndef pdp11
 char	*kmemf = "/dev/kmem";
 #else
@@ -277,12 +299,15 @@ main(argc, argv)
 		case 'f':
 			argv++;
 			argc--;
+#ifndef Z8000
 			if (strcmp(*argv, "ns") == 0)
 				af = AF_NS;
-			else if (strcmp(*argv, "inet") == 0)
-				af = AF_INET;
 			else if (strcmp(*argv, "unix") == 0)
 				af = AF_UNIX;
+			else
+#endif
+			if (strcmp(*argv, "inet") == 0)
+				af = AF_INET;
 			else {
 				fprintf(stderr, "%s: unknown address family\n",
 					*argv);
@@ -347,7 +372,8 @@ use:
 #ifdef pdp11
 	lseek(kmem, (off_t)nl[N_NETDATA].n_value, 0);
 	read(kmem, &base2_10, sizeof (base2_10));
-#else
+#endif
+#if !defined(pdp11) && !defined(Z8000)
 	if (kflag) {
 		off_t off;
 
@@ -384,10 +410,12 @@ use:
 		intpr(interval, (off_t)nl[N_IFNET].n_value);
 		exit(0);
 	}
+#ifndef Z8000
 	if (hflag) {
 		hostpr((off_t)nl[N_HOSTS].n_value);
 		exit(0);
 	}
+#endif
 	if (rflag) {
 		if (sflag)
 			rt_stats((off_t)nl[N_RTSTAT].n_value);
@@ -418,6 +446,7 @@ use:
 	}
 	endprotoent();
     }
+#ifndef Z8000
     if (af == AF_NS || af == AF_UNSPEC) {
 	for (tp = nsprotox; tp->pr_name; tp++) {
 		if (sflag) {
@@ -433,6 +462,7 @@ use:
     if ((af == AF_UNIX || af == AF_UNSPEC) && !sflag)
 	    unixpr((off_t)nl[N_NFILE].n_value, (off_t)nl[N_FILE].n_value,
 		(struct protosw *)nl[N_UNIXSW].n_value);
+#endif
     exit(0);
 }
 
@@ -459,7 +489,7 @@ klseek(fd, base, off)
 	int fd, off;
 	off_t base;
 {
-#ifndef pdp11
+#if !defined(pdp11) && !defined(Z8000)
 	if (kflag) {
 		/* get kernel pte */
 #ifdef vax
@@ -468,12 +498,19 @@ klseek(fd, base, off)
 		base = ctob(Sysmap[btop(base)].pg_pfnum) + (base & PGOFSET);
 	}
 #endif
+#ifdef Z8000
+	base = KADDR(base);
+#endif
 	return(lseek(fd, (off_t)base, off));
 }
 
 char *
 plural(n)
+#ifdef Z8000
+	long n;
+#else
 	int n;
+#endif
 {
 
 	return (n != 1 ? "s" : "");
@@ -491,9 +528,11 @@ knownname(name)
 	for (tp = protox; tp->pr_name; tp++)
 		if (strcmp(tp->pr_name, name) == 0)
 			return(tp);
+#ifndef Z8000
 	for (tp = nsprotox; tp->pr_name; tp++)
 		if (strcmp(tp->pr_name, name) == 0)
 			return(tp);
+#endif
 	return(NULLPROTOX);
 }
 

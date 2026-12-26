@@ -72,6 +72,9 @@ char	cbuf[512];
 char	*fromname;
 
 char	*index();
+#ifdef Z8000
+char	*lnum();
+#endif
 %}
 
 %token
@@ -231,12 +234,20 @@ cmd:		USER SP username CRLF
 	|	LIST check_login CRLF
 		= {
 			if ($2)
+#ifdef Z8000
+				retrieve("/bin/ls -lA", "");	/* -g is another thing here */
+#else
 				retrieve("/bin/ls -lgA", "");
+#endif
 		}
 	|	LIST check_login SP pathname CRLF
 		= {
 			if ($2 && $4 != NULL)
+#ifdef Z8000
+				retrieve("/bin/ls -lA %s", (char *) $4);
+#else
 				retrieve("/bin/ls -lgA %s", (char *) $4);
+#endif
 			if ($4 != NULL)
 				free((char *) $4);
 		}
@@ -495,7 +506,11 @@ rcmd:		RNFR check_login SP pathname CRLF
 
 			fromname = (char *) 0;
 			restart_point = atol($3);
+#ifdef Z8000
+			reply(350, "Restarting at %s. %s", lnum(restart_point),
+#else
 			reply(350, "Restarting at %ld. %s", restart_point,
+#endif
 			    "Send STORE or RETRIEVE to initiate transfer.");
 		}
 	;
@@ -1160,7 +1175,11 @@ char *filename;
 		    (stbuf.st_mode&S_IFMT) != S_IFREG)
 			reply(550, "%s: not a plain file.", filename);
 		else
+#ifdef Z8000
+			reply(213, "%s", lnum(stbuf.st_size));
+#else
 			reply(213, "%lu", stbuf.st_size);
+#endif
 		break;}
 	case TYPE_A: {
 		FILE *fin;
@@ -1187,9 +1206,28 @@ char *filename;
 		}
 		(void) fclose(fin);
 
+#ifdef Z8000
+		reply(213, "%s", lnum(count));
+#else
 		reply(213, "%ld", count);
+#endif
 		break;}
 	default:
 		reply(504, "SIZE not implemented for Type %c.", "?AEIL"[type]);
 	}
 }
+
+#ifdef Z8000
+/*
+ * A long as text: reply takes none.
+ */
+char *
+lnum(l)
+	long l;
+{
+	static char buf[12];
+
+	(void) sprintf(buf, "%ld", l);
+	return (buf);
+}
+#endif

@@ -20,7 +20,9 @@ static char sccsid[] = "@(#)if.c	5.6.22(2.11BSD) 2026/9/21";
 #include <net/if.h>
 #include <netinet/in.h>
 #include <netinet/in_var.h>
+#ifndef Z8000
 #include <netns/ns.h>
+#endif
 
 #include <stdio.h>
 #include <signal.h>
@@ -85,6 +87,9 @@ intpr(interval, ifnetaddr)
 		int n;
 		char *index();
 		struct in_addr inet_makeaddr();
+#ifdef Z8000
+		struct in_addr subnet;
+#endif
 
 		if (ifaddraddr == 0) {
 			klseek(kmem, ifnetaddr, 0);
@@ -126,12 +131,19 @@ intpr(interval, ifnetaddr)
 					INADDR_ANY);
 				printf("%-11.11s ", netname(in));
 #else
+#ifdef Z8000			/* a structure and a long do not go the same way */
+				subnet.s_addr = htonl(ifaddr.in.ia_subnet);
+				printf("%-11.11s ",
+					netname(subnet, ifaddr.in.ia_subnetmask));
+#else
 				printf("%-11.11s ",
 					netname(htonl(ifaddr.in.ia_subnet),
 						ifaddr.in.ia_subnetmask));
 #endif
+#endif
 				printf("%-15.15s ", routename(sin->sin_addr));
 				break;
+#ifndef Z8000
 			case AF_NS:
 				{
 				struct sockaddr_ns *sns =
@@ -147,6 +159,7 @@ intpr(interval, ifnetaddr)
 				printf("%-15s ", ns_phost(sns));
 				}
 				break;
+#endif
 			default:
 				printf("af%2d: ", ifaddr.ifa.ifa_addr.sa_family);
 				for (cp = (char *)&ifaddr.ifa.ifa_addr +

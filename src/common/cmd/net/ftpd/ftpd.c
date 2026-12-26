@@ -217,7 +217,11 @@ nextopt:
 	}
 	(void) freopen(_PATH_DEVNULL, "w", stderr);
 	(void) signal(SIGPIPE, lostconn);
+#ifdef Z8000
+	(void) signal(SIGCHLD, SIG_DFL);	/* ignored, nobody could wait for ls */
+#else
 	(void) signal(SIGCHLD, SIG_IGN);
+#endif
 	signal(SIGURG, myoob);
 
 	/* handle urgent data inline */
@@ -225,6 +229,11 @@ nextopt:
 #ifdef SO_OOBINLINE
 	if (setsockopt(0, SOL_SOCKET, SO_OOBINLINE, (char *)&on, sizeof(on)) < 0)
 		syslog(LOG_ERR, "setsockopt: %m");
+#endif
+#ifdef Z8000
+	on = getpid();
+	if (ioctl(fileno(stdin), SIOCSPGRP, &on) == -1)
+		syslog(LOG_ERR, "ioctl SIOCSPGRP: %m");
 #endif
 #ifdef	F_SETOWN
 	if (fcntl(fileno(stdin), F_SETOWN, getpid()) == -1)
@@ -516,7 +525,9 @@ retrieve(cmd, name)
 		(void) sprintf(line, cmd, name), name = line;
 		fin = ftpd_popen(line, "r"), closefunc = ftpd_pclose;
 		st.st_size = -1;
+#ifndef Z8000
 		st.st_blksize = BUFSIZ;
+#endif
 	}
 	if (fin == NULL) {
 		if (errno != 0)
@@ -550,7 +561,11 @@ retrieve(cmd, name)
 	dout = dataconn(name, st.st_size, "w");
 	if (dout == NULL)
 		goto done;
+#ifdef Z8000
+	send_data(fin, dout, (off_t)BUFSIZ);
+#else
 	send_data(fin, dout, st.st_blksize);
+#endif
 	(void) fclose(dout);
 	data = -1;
 	pdata = -1;
@@ -896,7 +911,11 @@ statfilecmd(filename)
 	FILE *fin;
 	int c;
 
+#ifdef Z8000
+	(void) sprintf(line, "/bin/ls -lA %s", filename);
+#else
 	(void) sprintf(line, "/bin/ls -lgA %s", filename);
+#endif
 	fin = ftpd_popen(line, "r");
 	lreply(211, "status of %s:", filename);
 	while ((c = getc(fin)) != EOF) {
@@ -925,7 +944,7 @@ statcmd()
 	struct sockaddr_in *sin;
 	u_char *a, *p;
 
-	lreply(211, "%s FTP server status:", hostname, version);
+	lreply(211, "%s FTP server status:", hostname);
 	printf("     %s\r\n", version);
 	printf("     Connected to %s", remotehost);
 	if (!isdigit(remotehost[0]))
@@ -1180,11 +1199,21 @@ myoob()
 		longjmp(urgcatch, 1);
 	}
 	if (strcmp(cp, "STAT\r\n") == 0) {
+#ifdef Z8000
+		char sbuf[64];		/* reply takes no long */
+
+		if (file_size != (off_t) -1)
+			sprintf(sbuf, "%lu of %lu", byte_count, file_size);
+		else
+			sprintf(sbuf, "%lu", byte_count);
+		reply(213, "Status: %s bytes transferred", sbuf);
+#else
 		if (file_size != (off_t) -1)
 			reply(213, "Status: %lu of %lu bytes transferred",
 			    byte_count, file_size);
 		else
 			reply(213, "Status: %lu bytes transferred", byte_count);
+#endif
 	}
 }
 

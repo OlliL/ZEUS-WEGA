@@ -20,9 +20,11 @@ static char sccsid[] = "@(#)ifconfig.c	4.22 (2.11BSD) 2026/1/31";
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
+#ifndef Z8000
 #define	NSIP
 #include <netns/ns.h>
 #include <netns/ns_if.h>
+#endif
 
 #include <stdio.h>
 #include <errno.h>
@@ -48,7 +50,7 @@ extern	int errno;
 int	setifflags(), setifaddr(), setifdstaddr(), setifnetmask();
 int	setifmetric(), setifbroadaddr(), setifipdst();
 
-#ifdef pdp11
+#if defined(pdp11) || defined(Z8000)
 #define	NEXTARG		0x7fff
 #else
 #define	NEXTARG		0xffffff
@@ -66,9 +68,15 @@ struct	cmd {
 	{ "debug",	IFF_DEBUG,	setifflags },
 	{ "-debug",	-IFF_DEBUG,	setifflags },
 	{ "netmask",	NEXTARG,	setifnetmask },
+#ifdef Z8000
+	{ "link0",	IFF_LINK0,	setifflags },	/* SLIP: compressed heads */
+	{ "-link0",	-IFF_LINK0,	setifflags },
+#endif
 	{ "metric",	NEXTARG,	setifmetric },
 	{ "broadcast",	NEXTARG,	setifbroadaddr },
+#ifndef Z8000
 	{ "ipdst",	NEXTARG,	setifipdst },
+#endif
 	{ 0,		0,		setifaddr },
 	{ 0,		0,		setifdstaddr },
 };
@@ -90,7 +98,9 @@ struct afswtch {
 	int (*af_getaddr)();
 } afs[] = {
 	{ "inet",	AF_INET,	in_status,	in_getaddr },
+#ifndef Z8000
 	{ "ns",		AF_NS,		xns_status,	xns_getaddr },
+#endif
 	{ 0,		0,		0,		0 }
 };
 
@@ -172,6 +182,7 @@ main(argc, argv)
 		if (ioctl(s, SIOCSIFNETMASK, (caddr_t)&ifr) < 0)
 			Perror("ioctl (SIOCSIFNETMASK)");
 	}
+#ifndef Z8000
 	if (setipdst && af==AF_NS) {
 		struct nsip_req rq;
 		int size = sizeof(rq);
@@ -183,6 +194,7 @@ main(argc, argv)
 			Perror("Encapsulation Routing");
 		setaddr = 0;
 	}
+#endif
 	if (setaddr) {
 		ifr.ifr_addr = *(struct sockaddr *) &sin;
 		if (ioctl(s, SIOCSIFADDR, (caddr_t)&ifr) < 0)
@@ -274,7 +286,7 @@ setifmetric(val)
 
 #define	IFFBITS \
 "\020\1UP\2BROADCAST\3DEBUG\4LOOPBACK\5POINTOPOINT\6NOTRAILERS\7RUNNING\10NOARP\
-"
+\15LINK0"
 
 /*
  * Print the status of the interface.  If an address family was
@@ -351,6 +363,7 @@ in_status(force)
 }
 
 
+#ifndef Z8000
 xns_status(force)
 	int force;
 {
@@ -389,6 +402,7 @@ xns_status(force)
 	putchar('\n');
 }
 
+#endif
 Perror(cmd)
 	char *cmd;
 {
@@ -437,7 +451,7 @@ in_getaddr(s, saddr)
 	np = getnetbyname(s);
 	if (np) {
 		sin->sin_family = np->n_addrtype;
-		sin->sin_addr = inet_makeaddr(np->n_net, INADDR_ANY);
+		sin->sin_addr = inet_makeaddr(np->n_net, (long)INADDR_ANY);
 		return;
 	}
 	fprintf(stderr, "%s: bad value\n", s);
@@ -477,6 +491,7 @@ printb(s, v, bits)
 	}
 }
 
+#ifndef Z8000
 xns_getaddr(addr, saddr)
 char *addr;
 struct sockaddr *saddr;
@@ -486,3 +501,4 @@ struct sockaddr *saddr;
 	sns->sns_family = AF_NS;
 	sns->sns_addr = ns_addr(addr);
 }
+#endif

@@ -36,7 +36,15 @@ static char sccsid[] = "@(#)telnetd.c	5.24 (2.11BSD) 2026/9/22";
 #include <ctype.h>
 #include <strings.h>
 
+#ifdef Z8000
+#include <paths.h>
+#include <utmp.h>
+#define	LO	"/bin/login"
+#define	getterminaltype	getttype	/* the compiler sees 8 characters, the linker 7 */
+#define	terminalname	ttypname
+#else
 #include "../getty/gettytab.h"
+#endif
 
 #define	OPT_NO			0		/* won't do this option */
 #define	OPT_YES			1		/* will do this option */
@@ -66,12 +74,14 @@ int chwinsize = 0;
 
 char	hostname[32];
 
+#ifndef Z8000
 #define	TABBUFSIZ	512
 
 char	defent[TABBUFSIZ];
 char	defstrs[TABBUFSIZ];
 char	tabent[TABBUFSIZ];
 char	tabstrs[TABBUFSIZ];
+#endif
 
 /*
  * I/O data buffers, pointers, and counters.
@@ -103,7 +113,9 @@ int	SYNCHing = 0;		/* we are in TELNET SYNCH mode */
 char	*line;
 
 extern char **environ;
+#ifndef Z8000
 extern void makeenv();
+#endif
 
 /*
  * The following are some clocks used to decide how to interpret
@@ -186,7 +198,12 @@ main(argc, argv)
 }
 
 char	*terminaltype = 0;
+#ifdef Z8000
+char	*env[10];
+char	termenv[50];
+#else
 char	*env[128];
+#endif
 void	cleanup();
 
 /*
@@ -269,7 +286,13 @@ doit(f, who)
 	for (c = 'p'; c <= 's'; c++) {
 		struct stat stb;
 
+#ifdef Z8000
+		static char ptyname[] = "/dev/ptyXX";
+
+		line = ptyname;
+#else
 		line = "/dev/ptyXX";
+#endif
 		line[sizeof("/dev/pty") - 1] = c;
 		line[sizeof("/dev/ptyp") - 1] = '0';
 		if (stat(line, &stb) < 0)
@@ -286,6 +309,32 @@ doit(f, who)
 gotpty:
 	dup2(f, 0);
 	line[strlen("/dev/")] = 't';
+#ifdef Z8000
+	/*
+	 * This process stands in the group of inetd and so does not get the line as its terminal; the login does, below.
+	 * There is no vhangup: what still runs on the line from before got its hangup when the other side was closed.
+	 */
+	chown(line, 0, 0);
+	chmod(line, 0622);
+	t = open(line, O_RDWR);
+	if (t < 0)
+		fatalperror(f, line);
+	gethostname(hostname, sizeof (hostname));
+	ioctl(p, TIOCGETP, &b);
+	b.sg_ispeed = b.sg_ospeed = EXTB;
+	b.sg_erase = CERASE;
+	b.sg_kill = CKILL;
+	b.sg_flags = ECHO|CRMOD|ANYP|XTABS;
+	ioctl(p, TIOCSETP, &b);
+	ioctl(p, TIOCSETC, &tc);
+#ifdef WEGA
+	sprintf(nfrontp, "\r\n\r\nWEGA (%s) (%s)\r\n\r\n", hostname, line + sizeof("/dev/") - 1);
+#else
+	sprintf(nfrontp, "\r\n\r\nZEUS (%s) (%s)\r\n\r\n", hostname, line + sizeof("/dev/") - 1);
+#endif
+	nfrontp += strlen(nfrontp);
+
+#else
 	t = open("/dev/tty", O_RDWR);
 	if (t >= 0) {
 		ioctl(t, TIOCNOTTY, 0);
@@ -327,6 +376,7 @@ gotpty:
 	if (IM && *IM)
 		putf(p, IM);
 
+#endif
 	hp = gethostbyaddr(&who->sin_addr, sizeof (struct in_addr),
 		who->sin_family);
 	if (hp)
@@ -346,6 +396,40 @@ gotpty:
 		fatalperror(f, "fork");
 	if (i)
 		telnet(f, p);
+#ifdef Z8000
+	/*
+	 * A group of its own: the line becomes its terminal.
+	 */
+	close(t);
+	setpgrp();
+	t = open(line, O_RDWR);
+	if (t < 0)
+		fatalperror(f, line);
+	close(f);
+	close(p);
+	dup2(t, 0);
+	dup2(t, 1);
+	dup2(t, 2);
+	if (t > 2)
+		close(t);
+	utmpent();
+
+	/* login fills these in, but for TERM */
+	j = 0;
+	env[j++] = "HOME=/";
+	env[j++] = "SHELL=/bin/csh";
+	env[j++] = "PATH=:/bin:/usr/bin";
+	env[j++] = "LOGNAME=";
+	sprintf(termenv, "TERM=%s", terminaltype && *terminaltype ? terminaltype : "network");
+	env[j++] = termenv;
+	for (i = 0; environ[i] != (char *)0; i++)
+		if (strncmp(environ[i], "TZ=", 3) == 0)
+			env[j++] = environ[i];
+	env[j] = 0;
+	execle(LO, "login", (char *)0, env);
+	f = 1;
+
+#else
 	close(f);
 	close(p);
 	dup2(t, 0);
@@ -377,6 +461,7 @@ gotpty:
 	 */
 	execle(LO, "login", "-h", host, "-p", 0, env);
 
+#endif
 	fatalperror(f, LO);
 	/*NOTREACHED*/
 }
@@ -443,9 +528,13 @@ telnet(f, p)
 #if	defined(SO_OOBINLINE)
 	setsockopt(net, SOL_SOCKET, SO_OOBINLINE, &on, sizeof on);
 #endif	/* defined(SO_OOBINLINE) */
+#ifdef Z8000
+	signal(SIGCHLD, cleanup);
+#else
 	signal(SIGTSTP, SIG_IGN);
 	signal(SIGCHLD, cleanup);
 	setpgrp(0, 0);
+#endif
 
 	/*
 	 * Request to do remote echo and to suppress go ahead.
@@ -724,6 +813,9 @@ telrcv()
 			 * Abort Output
 			 */
 			case AO: {
+#ifdef Z8000			/* no character of the terminal does that here */
+					ptyflush();	/* half-hearted */
+#else
 					struct ltchars tmpltc;
 
 					ptyflush();	/* half-hearted */
@@ -731,6 +823,7 @@ telrcv()
 					if (tmpltc.t_flushc != '\377') {
 						*pfrontp++ = tmpltc.t_flushc;
 					}
+#endif
 					netclear();	/* clear buffer back */
 					*nfrontp++ = IAC;
 					*nfrontp++ = DM;
@@ -1076,6 +1169,7 @@ mode(on, off)
 lmode(on, off)
 	long on, off;
 {
+#ifndef Z8000			/* RAW lets 8 bits through */
 	int some_on = on >> 16;
 	int some_off = off >> 16;
 	int old = 0;
@@ -1084,6 +1178,7 @@ lmode(on, off)
 	old |= some_on;
 	old &= ~some_off;
 	ioctl(pty, TIOCLSET, &old);
+#endif
 }
 
 /*
@@ -1293,12 +1388,16 @@ cleanup()
 {
 
 	rmut();
+#ifndef Z8000
 	vhangup();	/* XXX */
+#endif
 	shutdown(net, 2);
 	exit(1);
 }
 
+#ifndef Z8000
 #include <utmp.h>
+#endif
 
 struct	utmp wtmp;
 char	wtmpf[]	= _PATH_WTMP;
@@ -1330,7 +1429,9 @@ rmut()
 					continue;
 				lseek(f, ((long)u)-((long)utmp), L_SET);
 				SCPYN(u->ut_name, "");
+#ifndef Z8000
 				SCPYN(u->ut_host, "");
+#endif
 				time(&u->ut_time);
 				write(f, (char *)u, sizeof(wtmp));
 				found++;
@@ -1343,7 +1444,9 @@ rmut()
 		if (f >= 0) {
 			SCPYN(wtmp.ut_line, line+5);
 			SCPYN(wtmp.ut_name, "");
+#ifndef Z8000
 			SCPYN(wtmp.ut_host, "");
+#endif
 			time(&wtmp.ut_time);
 			write(f, (char *)&wtmp, sizeof(wtmp));
 			close(f);
@@ -1356,6 +1459,30 @@ rmut()
 	chown(line, 0, 0);
 }
 
+#ifdef Z8000
+/*
+ * The line needs an entry in utmp: login writes the name into it, and does without none.
+ */
+utmpent()
+{
+	register f;
+	struct utmp u;
+
+	if ((f = open(utmpf, O_RDWR)) < 0)
+		return;
+	while (read(f, (char *)&u, sizeof(u)) == sizeof(u))
+		if (SCMPN(u.ut_line, line+5) == 0) {
+			close(f);
+			return;
+		}
+	bzero((char *)&u, sizeof(u));
+	SCPYN(u.ut_line, line+5);
+	time(&u.ut_time);
+	lseek(f, 0L, L_XTND);
+	write(f, (char *)&u, sizeof(u));
+	close(f);
+}
+#else
 putf(p, cp)
 	int p;
 	register char *cp;
@@ -1395,3 +1522,4 @@ putf(p, cp)
 		cp++;
 	}
 }
+#endif

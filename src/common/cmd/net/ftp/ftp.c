@@ -41,6 +41,9 @@ static char sccsid[] = "@(#)ftp.c	5.31 (2.11BSD) 2026/9/21";
 #include <string.h>
 
 #include "ftp_var.h"
+#ifdef Z8000
+int	pclose();
+#endif
 
 struct	sockaddr_in hisctladdr;
 struct	sockaddr_in data_addr;
@@ -223,7 +226,7 @@ login(host)
 	return (1);
 }
 
-void
+int
 cmdabort()
 {
 	extern jmp_buf ptabort;
@@ -236,18 +239,29 @@ cmdabort()
 }
 
 /*VARARGS1*/
+#ifdef Z8000
+command(fmt, p0, p1, p2, p3, p4, p5)		/* no long among them */
+	char *fmt;
+{
+#else
 command(char *fmt, ...)
 {
 	va_list ap;
+#endif
 	int r;
-	sig_t oldintr, cmdabort;
+	sig_t oldintr;
+	int cmdabort();
 
 	abrtflag = 0;
 	if (debug) {
 		printf("---> ");
+#ifdef Z8000
+		printf(fmt, p0, p1, p2, p3, p4, p5);
+#else
 		va_start(ap, fmt);
 		vfprintf(stdout, fmt, ap);
 		va_end(ap);
+#endif
 		printf("\n");
 		(void) fflush(stdout);
 	}
@@ -257,9 +271,13 @@ command(char *fmt, ...)
 		return (0);
 	}
 	oldintr = signal(SIGINT, cmdabort);
+#ifdef Z8000
+	fprintf(cout, fmt, p0, p1, p2, p3, p4, p5);
+#else
 	va_start(ap, fmt);
 	vfprintf(cout, fmt, ap);
 	va_end(ap);
+#endif
 	fprintf(cout, "\r\n");
 	(void) fflush(cout);
 	cpend = 1;
@@ -268,6 +286,17 @@ command(char *fmt, ...)
 		(*oldintr)(0);
 	(void) signal(SIGINT, oldintr);
 	return(r);
+}
+
+/*
+ * REST: the offset as text.
+ */
+restcmd()
+{
+	char buf[12];
+
+	(void) sprintf(buf, "%ld", (long) restart_point);
+	return (command("REST %s", buf));
 }
 
 char reply_string[BUFSIZ];		/* last line of previous reply */
@@ -281,7 +310,8 @@ getreply(expecteof)
 	register int dig;
 	register char *cp;
 	int originalcode = 0, continuation = 0;
-	sig_t oldintr, cmdabort;
+	sig_t oldintr;
+	int cmdabort();
 	int pflag = 0;
 	char *pt = pasv;
 
@@ -408,7 +438,7 @@ sendrequest(cmd, local, remote, printnames)
 	FILE *fin, *dout = 0;
 	int (*closefunc)();
 	sig_t oldintr, oldintp;
-	sig_t abortsend;
+	int abortsend();
 	char buf[BUFSIZ], *bufp;
 	long bytes = 0, hashbytes = HASHBYTES;
 	register int c, d;
@@ -498,7 +528,7 @@ sendrequest(cmd, local, remote, printnames)
 				(*closefunc)(fin);
 			return;
 		}
-		if (command("REST %ld", (long) restart_point)
+		if (restcmd()
 			!= CONTINUE) {
 			restart_point = 0;
 			if (closefunc != NULL)
@@ -652,7 +682,8 @@ recvrequest(cmd, local, remote, mode, printnames)
 {
 	FILE *fout, *din = 0, *popen();
 	int (*closefunc)();
-	sig_t oldintr, oldintp, abortrecv;
+	sig_t oldintr, oldintp;
+	int abortrecv();
 	int oldverbose, oldtype = 0, is_retr, tcrflag, nfnd;
 	char *bufp, *gunique(), msg;
 	static char *buf;
@@ -751,7 +782,7 @@ recvrequest(cmd, local, remote, mode, printnames)
 			verbose = oldverbose;
 		}
 	} else if (restart_point) {
-		if (command("REST %ld", (long) restart_point) != CONTINUE)
+		if (restcmd() != CONTINUE)
 			return;
 	}
 	if (remote) {
@@ -818,9 +849,16 @@ recvrequest(cmd, local, remote, mode, printnames)
 		}
 		closefunc = fclose;
 	}
+#ifdef Z8000
+#undef	st_blksize
+#define	st_blksize	st_size		/* there is no such member here */
+	st.st_blksize = BUFSIZ;
+	if (st.st_blksize > bufsize) {
+#else
 	if (fstat(fileno(fout), &st) < 0 || st.st_blksize == 0)
 		st.st_blksize = BUFSIZ;
 	if (st.st_blksize > bufsize) {
+#endif
 		if (buf)
 			(void) free(buf);
 		buf = malloc((int)st.st_blksize);
@@ -1331,7 +1369,8 @@ abortpt()
 proxtrans(cmd, local, remote)
 	char *cmd, *local, *remote;
 {
-	sig_t oldintr, abortpt;
+	sig_t oldintr;
+	int abortpt();
 	int tmptype, oldtype = 0, secndflag = 0, nfnd;
 	extern jmp_buf ptabort;
 	char *cmd2;

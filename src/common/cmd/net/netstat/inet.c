@@ -96,7 +96,7 @@ protopr(off, name)
 			break;
 		}
 		if (!aflag &&
-		  inet_lnaof(inpcb.inp_laddr.s_addr) == INADDR_ANY) {
+		  inet_lnaof(inpcb.inp_laddr) == INADDR_ANY) {
 			prev = next;
 			continue;
 		}
@@ -122,9 +122,9 @@ protopr(off, name)
 		}
 		if (Aflag)
 			if (istcp)
-				printf("%8x ", inpcb.inp_ppcb);
+				printf("%8lx ", (long)inpcb.inp_ppcb);
 			else
-				printf("%8x ", next);
+				printf("%8lx ", (long)next);
 		printf("%-5.5s %6d %6d ", name, sockb.so_rcv.sb_cc,
 			sockb.so_snd.sb_cc);
 		inetprint(&inpcb.inp_laddr, inpcb.inp_lport, name);

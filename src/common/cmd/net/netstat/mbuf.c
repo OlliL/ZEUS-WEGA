@@ -16,6 +16,9 @@ static char sccsid[] = "@(#)mbuf.c	5.3.1 (2.11BSD GTE) 1/1/94";
 
 #include <stdio.h>
 #include <sys/param.h>
+#ifdef Z8000
+#define	CLBYTES	1024		/* of machine/param.h */
+#endif
 #include <sys/mbuf.h>
 #define	YES	1
 typedef int bool;
@@ -97,11 +100,11 @@ mbpr(mbaddr)
 	printf("%u/%u mapped pages in use\n",
 		mbstat.m_clusters - mbstat.m_clfree, mbstat.m_clusters);
 	printf("%u interface pages allocated\n", mbstat.m_space);
-	totmem = mbstat.m_mbufs * MSIZE + mbstat.m_clusters * CLBYTES +
-	    mbstat.m_space * CLBYTES;
-	totfree = mbstat.m_mtypes[MT_FREE]*MSIZE + mbstat.m_clfree * CLBYTES;
+	totmem = (long)mbstat.m_mbufs * MSIZE + (long)mbstat.m_clusters * CLBYTES +
+	    (long)mbstat.m_space * CLBYTES;
+	totfree = (long)mbstat.m_mtypes[MT_FREE]*MSIZE + (long)mbstat.m_clfree * CLBYTES;
 	printf("%lu Kbytes allocated to network (%ld%% in use)\n",
-		totmem / 1024, (totmem - totfree) * 100 / totmem);
+		totmem / 1024, totmem == 0 ? 0L : (totmem - totfree) * 100 / totmem);
 	printf("%u requests for memory denied\n", mbstat.m_drops);
 	printf("%u requests for memory delayed\n", mbstat.m_wait);
 	printf("%u calls to protocol drain routines\n", mbstat.m_drain);

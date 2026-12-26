@@ -94,7 +94,9 @@ static char sccsid[] = "@(#)inetd.c	8.4.3 (2.11BSD) 2026/9/13";
 #include <sys/socket.h>
 #include <sys/wait.h>
 #include <sys/time.h>
+#ifndef Z8000
 #include <sys/resource.h>
+#endif
 
 #include <netinet/in.h>
 #include <arpa/inet.h>
@@ -109,6 +111,17 @@ static char sccsid[] = "@(#)inetd.c	8.4.3 (2.11BSD) 2026/9/13";
 #include <string.h>
 #include <syslog.h>
 #include <unistd.h>
+
+#ifdef Z8000				/* the linker sees 7 characters */
+#define	chargen_dg	chardg
+#define	chargen_stream	charst
+#define	daytime_dg	daytdg
+#define	daytime_stream	daytst
+#define	discard_dg	discdg
+#define	discard_stream	discst
+#define	machtime_dg	machdg
+#define	machtime_stream	machst
+#endif
 
 #define _PATH_INETDCONF "/etc/inetd.conf"
 
@@ -294,11 +307,13 @@ main(argc, argv, envp)
 	{
 		/* space for daemons to overwrite environment for ps */
 #define	DUMMYSIZE	100
+#ifndef Z8000			/* no setenv: the title has the room of the arguments */
 		char dummy[DUMMYSIZE];
 
 		(void)memset(dummy, 'x', sizeof(DUMMYSIZE) - 1);
 		dummy[DUMMYSIZE - 1] = '\0';
 		(void)setenv("inetd_dummy", dummy, 1);
+#endif
 	}
 
 	for (;;) {
@@ -931,7 +946,11 @@ setproctitle(a, s)
 /*
  * Internet services provided internally by inetd:
  */
+#ifdef Z8000
+#define	BUFSIZE	1024
+#else
 #define	BUFSIZE	8192
+#endif
 
 /* ARGSUSED */
 void
@@ -1007,7 +1026,7 @@ initring()
 
 	endring = ring;
 
-	for (i = 0; i <= 128; ++i)
+	for (i = 0; i < 128; ++i)
 		if (isprint(i))
 			*endring++ = i;
 }

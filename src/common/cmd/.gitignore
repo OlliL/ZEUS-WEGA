@@ -420,3 +420,16 @@
 /prom
 /slink
 /vtzset
+/net/netcpp
+/net/ftpd/ftpcmd.c
+/net/telnet/telnet
+/net/ftp/ftp
+/net/netstat/netstat
+/net/ping/ping
+/net/ifconfig/ifconfig
+/net/route/route
+/net/slattach/slattach
+/net/arp/arp
+/net/inetd/inetd
+/net/telnetd/telnetd
+/net/ftpd/ftpd

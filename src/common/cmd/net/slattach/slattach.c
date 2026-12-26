@@ -10,6 +10,11 @@ static char sccsid[] = "@(#)slattach.c	4.2 (2.11BSD) 2026/5/7";
 #include <net/if.h>
 #include <netdb.h>
 #include <fcntl.h>
+#ifdef Z8000
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <signal.h>
+#endif
 
 #define DEFAULT_BAUD	9600
 int	slipdisc = SLIPDISC;
@@ -25,9 +30,26 @@ main(argc, argv)
 	register char *dev = argv[1];
 	struct sgttyb sgtty;
 	int	speed;
+#ifdef Z8000
+	int	compress = 0;
+#endif
 
+#ifdef Z8000
+	/* -c: compressed heads of TCP (CSLIP, RFC 1144); the other end must do it too */
+	if (argc > 1 && strcmp(argv[1], "-c") == 0) {
+		compress++;
+		argv[1] = argv[0];
+		argc--;
+		argv++;
+	}
+	dev = argv[1];
+#endif
 	if (argc < 2 || argc > 3) {
+#ifdef Z8000
+		fprintf(stderr, "usage: %s [-c] ttyname [baudrate]\n", argv[0]);
+#else
 		fprintf(stderr, "usage: %s ttyname [baudrate]\n", argv[0]);
+#endif
 		exit(1);
 	}
 	speed = argc == 3 ? findspeed(atoi(argv[2])) : findspeed(DEFAULT_BAUD);
@@ -53,12 +75,48 @@ main(argc, argv)
 		perror("ioctl(TIOCSETD)");
 		exit(1);
 	}
+#ifdef Z8000
+	if (compress)
+		cslip(fd);
+#endif
 
 	if (fork() > 0)
 		exit(0);
 	for (;;)
 		sigpause(0L);
 }
+
+#ifdef Z8000
+/*
+ * Turn the compression on for the interface of this line.
+ */
+cslip(fd)
+	int fd;
+{
+	struct ifreq ifr;
+	int unit, s;
+
+	if (ioctl(fd, TIOCGETD, &unit) < 0) {
+		perror("ioctl(TIOCGETD)");
+		exit(1);
+	}
+	(void)sprintf(ifr.ifr_name, "sl%d", unit);
+	if ((s = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
+		perror("slattach: socket");
+		exit(1);
+	}
+	if (ioctl(s, SIOCGIFFLAGS, (caddr_t)&ifr) < 0) {
+		perror("ioctl(SIOCGIFFLAGS)");
+		exit(1);
+	}
+	ifr.ifr_flags |= IFF_LINK0;
+	if (ioctl(s, SIOCSIFFLAGS, (caddr_t)&ifr) < 0) {
+		perror("ioctl(SIOCSIFFLAGS)");
+		exit(1);
+	}
+	close(s);
+}
+#endif
 
 struct sg_spds {
 	int sp_val, sp_name;

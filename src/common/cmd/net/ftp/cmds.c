@@ -371,7 +371,8 @@ mput(argc, argv)
 {
 	register int i;
 	int ointer;
-	sig_t oldintr, mabort;
+	sig_t oldintr;
+	int mabort();
 	extern jmp_buf jabort;
 	char *tp;
 
@@ -667,7 +668,8 @@ mget(argc, argv)
 {
 	char *cp, *tp, *tp2, tmpbuf[MAXPATHLEN];
 	int ointer;
-	sig_t oldintr, mabort;
+	sig_t oldintr;
+	int mabort();
 	extern jmp_buf jabort;
 
 	if (argc < 2) {
@@ -1074,7 +1076,8 @@ mdelete(argc, argv)
 {
 	char *cp;
 	int ointer;
-	sig_t oldintr, mabort;
+	sig_t oldintr;
+	int mabort();
 	extern jmp_buf jabort;
 
 	if (argc < 2) {
@@ -1190,7 +1193,8 @@ mls(argc, argv)
 {
 	char *cmd, mode[1], *dest;
 	int ointer, i;
-	sig_t oldintr, mabort;
+	sig_t oldintr;
+	int mabort();
 	extern jmp_buf jabort;
 
 	if (argc < 2) {
@@ -1685,7 +1689,8 @@ doproxy(argc,argv)
 	int argc;
 	char *argv[];
 {
-	sig_t oldintr, proxabort;
+	sig_t oldintr;
+	int proxabort();
 	register struct cmd *c;
 	struct cmd *getcmd();
 	extern struct cmd cmdtab[];

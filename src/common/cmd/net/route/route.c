@@ -19,7 +19,9 @@ static char sccsid[] = "@(#)route.c	5.6.2 (2.11BSD) 2025/12/26";
 
 #include <net/route.h>
 #include <netinet/in.h>
+#ifndef Z8000
 #include <netns/ns.h>
+#endif
 
 #include <arpa/inet.h>
 
@@ -79,6 +81,17 @@ main(argc, argv)
  * associated with network interfaces.
  */
 #include <nlist.h>
+#ifdef Z8000
+/* the kernel this program looks into; its pointers are valid addresses of /dev/kmem */
+#ifdef WEGA
+#define	KERNFILE	"/wega"
+#else
+#define	KERNFILE	"/zeus"
+#endif
+#define	KADDR(a)	((long)(a) & 0x7fffffffL)
+#else
+#define	KADDR(a)	((off_t)(a))
+#endif
 
 struct nlist nl[] = {
 #define	N_RTHOST	0
@@ -116,7 +129,11 @@ flushroutes()
 	}
 	nlist("/netnix", nl);
 #else
+#ifdef Z8000
+	nlist(KERNFILE, nl);
+#else
 	nlist("/unix", nl);
+#endif
 #endif
 	if (nl[N_RTHOST].n_value == 0) {
 		printf("route: \"rthost\", symbol not in namelist\n");
@@ -144,7 +161,7 @@ flushroutes()
 	read(kmem, &base2_10, sizeof(base2_10));
 	lseek(kmem, (off_t)nl[N_RTHASHSIZE].n_value + ctob((long)base2_10), 0);
 #else
-	lseek(kmem, (off_t)nl[N_RTHASHSIZE].n_value, 0);
+	lseek(kmem, KADDR(nl[N_RTHASHSIZE].n_value), 0);
 #endif
 	read(kmem, &rthashsize, sizeof (rthashsize));
 	routehash = (struct mbuf **)malloc(rthashsize*sizeof (struct mbuf *));
@@ -152,7 +169,7 @@ flushroutes()
 #ifdef pdp11
 	lseek(kmem, (off_t)nl[N_RTHOST].n_value + ctob((long)base2_10), 0);
 #else
-	lseek(kmem, (off_t)nl[N_RTHOST].n_value, 0);
+	lseek(kmem, KADDR(nl[N_RTHOST].n_value), 0);
 #endif
 	read(kmem, routehash, rthashsize*sizeof (struct mbuf *));
 	printf("Flushing routing tables:\n");
@@ -165,7 +182,7 @@ again:
 #ifdef pdp11
 			lseek(kmem, (off_t)m + ctob((long)base2_10), 0);
 #else
-			lseek(kmem, (off_t)m, 0);
+			lseek(kmem, KADDR(m), 0);
 #endif
 			read(kmem, &mb, sizeof (mb));
 			rt = mtod(&mb, struct rtentry *);
@@ -186,7 +203,7 @@ again:
 #ifdef pdp11
 		lseek(kmem, (off_t)nl[N_RTNET].n_value+ctob((long)base2_10), 0);
 #else
-		lseek(kmem, (off_t)nl[N_RTNET].n_value, 0);
+		lseek(kmem, KADDR(nl[N_RTNET].n_value), 0);
 #endif
 		read(kmem, routehash, rthashsize*sizeof (struct mbuf *));
 		doinghost = 0;
@@ -238,7 +255,7 @@ routename(sa)
 		if (cp)
 			strcpy(line, cp);
 		else {
-#ifdef pdp11
+#if defined(pdp11) || defined(Z8000)
 #define C(x)	(((int)(x)) & 0xff)
 #else
 #define C(x)	((x) & 0xff)
@@ -250,8 +267,10 @@ routename(sa)
 		break;
 	    }
 
+#ifndef Z8000
 	case AF_NS:
 		return (ns_print((struct sockaddr_ns *)sa));
+#endif
 
 	default:
 	    {	u_short *s = (u_short *)sa->sa_data;
@@ -319,7 +338,7 @@ netname(sa)
 		}
 		if (cp)
 			strcpy(line, cp);
-		else if ((in.s_addr & 0xffffff) == 0)
+		else if ((in.s_addr & 0xffffffL) == 0)
 			(void)sprintf(line, "%u", C(in.s_addr >> 24));
 		else if ((in.s_addr & 0xffffL) == 0)
 			(void)sprintf(line, "%u.%u", C(in.s_addr >> 24),
@@ -334,9 +353,11 @@ netname(sa)
 		break;
 	    }
 
+#ifndef Z8000
 	case AF_NS:
 		return (ns_print((struct sockaddr_ns *)sa));
 		break;
+#endif
 
 	default:
 	    {	u_short *s = (u_short *)sa->sa_data;
@@ -521,6 +542,7 @@ getaddr(s, sin, hpp, name, isnet)
 	exit(1);
 }
 
+#ifndef Z8000
 short ns_nullh[] = {0,0,0};
 short ns_bh[] = {-1,-1,-1};
 
@@ -579,3 +601,4 @@ char *p0;
 		*p += ('A' - 'a');
 	}
 }
+#endif
