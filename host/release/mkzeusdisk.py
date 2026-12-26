@@ -12,7 +12,7 @@ ZEUS there (host/mame/zeus_install.py runs them in MAME), in their order:
              its own mode 000
 --package: a package of the tape (/etc/package: acct, gopt, learn ...), its tar file unpacked over the disk.
 --src: the sources on /z: src and old of the repository as mkdisk.py --zgit puts them on the disk of WEGA, without src/wega but for
-  its head, which old/ and lint read (the files git knows, with their changes; root, 755 and 644), for the native build: make VARIANT=zeus OLDROOT=/z/oldroot PREFIX=/z/install all install in /z/src.
+  its head, which old/ and lint read (the files git knows, with their changes; root, 755 and 644), for the native build: make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install in /z/src.
 --time: the time of what is made here (default: the date of the last dump), so that two runs give the same image."""
 import argparse
 import io

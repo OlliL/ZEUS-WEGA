@@ -35,10 +35,9 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 5. [x] `host/release/expected-wega321.csv` (that of 3.1 is in the tag): written 2026-12-26 by `mkexpected.py write TREE` from the install tree of the full run, `host/floppies/manifest.csv` and `packages.csv`: 1966 entries, 1817 of
    1817 files. The manifest has the modes and owners of the tape of ZEUS for every path both have (26 modes, 543 owners, nearly all the manual pages: `doc`), and `sys/sched.h` (new since 262; it was on no floppy). The packages
    are in the list as their INSTALL leaves them, and on /z of the disk. All floppies and the disk hold it (`mkfloppies.py`, `mkpkg.py`, `mkdisk.py`).
-6. [ ] Two disks of ZEUS, as for WEGA (180): `zeus-3.21` without and `zeus-3.21-src` with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`; both smd (128 MB) with the package plzasm. Made
+6. [x] Two disks of ZEUS, as for WEGA (180): `zeus-3.21` without and `zeus-3.21-src` with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`; both smd (128 MB) with the package plzasm. Made
    2026-12-26 (`mkzeusdisk.py --src`): `src` and `old` on /z without `src/wega` but for its `head` (`old/` and lint read it); `zeusdiskcmp.py`: 0 errors. Room (blocks): the sources 23383 and 7645, both after a whole
-   build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit of `zd` only (65536 blocks), `smd` counts in long. Left: the native build on ZEUS in
-   MAME, **the owner starts it himself**: `make VARIANT=zeus OLDROOT=/z/oldroot PREFIX=/z/install all install` in `/z/src`.
+   build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit of `zd` only (65536 blocks), `smd` counts in long. Boots in MAME, the sources are there. The native build on it: 275 (owner 2026-12-26).
 7. [ ] `release.sh` for both systems, written 2026-12-26: after the images of WEGA `make install VARIANT=zeus` in the same tree with the same tools (as checkall), `zeus-images.sh` on it, then a ZIP per kind and one `SHA256SUMS` for all in
    `build/out/release` (`wega321-*.zip`, `zeus321-*.zip`). Left: the run (after the full run of 262), and a second one that gives the same ZIPs.
 8. [ ] The test: `make release` on Linux, the images of both systems boot in MAME, ZEUS installs from the tape.

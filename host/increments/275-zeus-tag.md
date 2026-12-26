@@ -11,6 +11,7 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 ## Done when
 
 - The full run (CHECK-4) is green; both systems boot in MAME.
+- ZEUS builds itself in MAME (step 2).
 - The changelog for `v3.21` is complete, checked against all commits; the tag; the release on GitHub with the artifacts (the push: the owner).
 
 ## Read first
@@ -29,7 +30,9 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
    also without the four `/usr/lib/macros/cmp.*` (nroff/troff -cm) 782; a new kernel takes 191. Done 2026-12-25 (owner): WEGA does
    not install `cmp.*` and `ucmp.*`; without them `-cm` takes mmn and mmt by itself (same output, measured; mm and mmt call it so; 3.1 had none either). In reserve: packed manual pages (300, step 10).
    Then the installation from them in MAME (`host/release/installtest.py`): the floppies without the tables of 3.1 are not tested yet.
-2. [ ] The changelog, the full run, the tag, the release.
+2. [ ] The native build of ZEUS on ZEUS in MAME, from the disk `zeus-3.21-src` of 270 (a copy: MAME writes into it). **The owner starts it himself** (owner 2026-12-26). In `/z/src`:
+   `make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`; then the install tree out of the image against `expected-zeus321.csv`.
+3. [ ] The changelog, the full run, the tag, the release.
 
 ## Decisions
 
