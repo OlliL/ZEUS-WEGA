@@ -7,14 +7,117 @@ Measurements and the way to each decision are in `host/increments/400-network.md
 
 | Part | Question | State |
 |---|---|---|
-| 1 Introduction | What is the goal, what is left out, which words are needed? | to be written |
-| 2 Black box | What can the system do, seen from outside? | to be written |
-| [3 BSD and ours](#3-bsd-and-ours) | Where is the network joined to the kernel, there and here? | in review |
+| [1 Introduction](#1-introduction) | What is the goal, what is left out, which words are needed? | in review |
+| [2 Black box](#2-black-box) | What can the system do, seen from outside? | in review |
+| [3 BSD and ours](#3-bsd-and-ours) | Where is the network joined to the kernel, there and here? | accepted 2026-12-26 |
 | 4 Grey box | Which building blocks are there, and where do they touch the old kernel? | to be written |
 | 5 Sequences | What happens, in which order? | to be written |
 | 6 White box | What does each block look like inside? | to be written |
 | 7 Decisions | Why this way, and what was rejected? | to be written |
 | 8 Test, source tree, implementation | How is it tested, where does it stand, in which steps is it built? | to be written |
+
+## 1 Introduction
+
+### 1.1 The goal
+
+ZEUS and WEGA 4.0 can talk to other machines: with the TCP/IP network of 2.11BSD, in the kernel, and the programs that belong to it. The machine is a client (it goes to others) and a server (others come to it).
+
+Four things decide how it is built:
+
+- **Near to 2.11BSD.** The sources stay as they are where that is possible. A later repair or extension of BSD can then be taken over with little work.
+- **It fits into 1 MB of memory.** That is the size of the usual machine.
+- **The first way out is a serial line** (SLIP), as every machine has one. An Ethernet card, compatible with the NE2000, comes later; the network is ready for it from the start.
+- **The system as it was goes on.** Old programs run without a change. What the network adds to the kernel stands under `#ifdef INET`.
+
+### 1.2 What is not part of it
+
+| Left out | Why, and what there is instead |
+|---|---|
+| Sockets between programs of one machine (UNIX domain) | Not needed for telnet and ftp; may come later. Pipes do this work |
+| Name server (DNS) | Names and addresses stand in the file `/etc/hosts` |
+| `rlogin`, `rsh`, `rcp`, NFS, mail over TCP | Not planned; telnet and ftp do the first tasks |
+| `syslogd` and log files | The disks are small and slow. Errors go to the console, the rest is dropped |
+| Encryption | 2.11BSD has none here: telnet and ftp send passwords in the clear. So the machine belongs into a network one trusts |
+| Stopping and continuing programs (job control) | The kernel does not have it; the names of the signals exist |
+
+### 1.3 Words
+
+| Word | Meaning |
+|---|---|
+| IP | Brings single packets from machine to machine. A packet may get lost |
+| TCP | Makes a safe connection out of packets: all data arrive, once and in order |
+| UDP | Sends single packets without this safety, for short questions and answers |
+| ICMP | Messages of the network itself, such as the answer to `ping` |
+| ARP | Finds the hardware address that belongs to an IP address, for Ethernet |
+| SLIP | The simplest way to send IP packets over a serial line |
+| Socket | The end of a connection in a program; read and written as a file |
+| Port | Number of a service on a machine: 23 is telnet, 21 is ftp |
+| Interface | A way out of the machine: a line with SLIP, the Ethernet card, the way to itself (loopback) |
+| mbuf | Small piece of memory (128 bytes) in which the network keeps its data |
+| Pseudo terminal | A terminal without a device: at its other end is a program, such as `telnetd` |
+| `netproc` | The process of our kernel that handles received packets |
+| Line discipline | The part of the terminal driver that decides what becomes of the characters of a line: a normal terminal, or SLIP |
+| Click | 256 bytes, the unit in which the kernel counts memory |
+| Segment | A piece of address space of the Z8001, up to 64 KB; written in hexadecimal here |
+
+### 1.4 How to read this document
+
+Part 2 shows the machine from outside, part 3 what we do otherwise than BSD. That is enough to understand the idea. Parts 4 to 6 go inside, step by step; part 6 can be read block by block.
+Part 7 says why it is so and what was rejected. Names of functions and files are those of the sources, so that they can be searched.
+
+## 2 Black box
+
+### 2.1 The picture
+
+![Block diagram: the machine seen from outside](network/black_box.svg)
+
+### 2.2 What a user can do
+
+| Task | Program |
+|---|---|
+| Work on another machine | `telnet` |
+| Fetch and send files | `ftp` |
+| See whether a machine answers | `ping` |
+| Log in here from outside | `telnetd`, then `login` and the shell as at every terminal |
+| Fetch and leave files here from outside | `ftpd` |
+
+All of these are new. A user from outside works as one at a terminal of the machine, with `vi` and `^C`; `who` shows them under a terminal such as `ttyp0`. The system knows the size of their window, but `vi` does not ask for it yet.
+
+### 2.3 What the administrator does
+
+| Task | With |
+|---|---|
+| Turn a serial line into a network line | `slattach`; the line must have no `getty` |
+| Give the machine its address | `ifconfig` |
+| Say where packets go | `route` |
+| Look at connections, lines and errors | `netstat`; with Ethernet also `arp` |
+| Say which services there are | `/etc/inetd.conf`. `inetd` waits for all of them and starts the program when somebody comes |
+| Name other machines | `/etc/hosts` |
+| Keep users away from ftp | `/etc/ftpusers` |
+
+### 2.4 What a program gets
+
+The calls of 2.11BSD, with its names, arguments and headers, so that programs written for it can be compiled:
+
+- **Sockets:** `socket`, `bind`, `listen`, `accept`, `connect`, `shutdown`, `send`, `recv` and their relatives, `setsockopt`, `getsockname` ...; `read`, `write`, `close` and `ioctl` as for a file.
+- **Waiting for several files at once:** `select`, for sockets, terminals, pipes and pseudo terminals.
+- **The signals of BSD:** `sigvec`, `sigblock`, `sigpause` ... `signal` keeps the meaning it has today.
+- **The library:** `gethostbyname`, `getservbyname`, `inet_addr` ...
+
+Segmented and nonsegmented programs can use them. Only `sendmsg`, `recvmsg` and the list of interfaces (`SIOCGIFCONF`) need a segmented program.
+
+### 2.5 Limits
+
+| What | Limit |
+|---|---|
+| Memory of the machine | 1 MB; with 512 KB there would hardly be room for programs |
+| Logins from outside at the same time | 8 |
+| Speed of a line with SLIP | 19200 baud at most, about 1900 characters a second; 9600 is the safe start |
+| Size of a packet with SLIP | 296 bytes sent, up to 1006 received |
+| Files and sockets of one process | 40, as today |
+| Lines on an ICP card | No SLIP and no `select`: the source of their driver is missing |
+
+What the memory leaves for connections and how much of the CPU a line takes is not known yet; both are measured with the first kernel.
 
 ## 3 BSD and ours
 

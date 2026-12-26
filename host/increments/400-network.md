@@ -62,7 +62,7 @@ Expected, to be proved in the concept:
 10. [ ] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with
    pictures as SVG, drawn by `concepts/network/figures.py` (owner: no free boxes, no Mermaid). Overview and building blocks: block diagrams in the style of SysML, as in the WDC description of the S8000; sequences, structures and the states of
    TCP: sequence, class and state diagrams of UML. Structure (owner): 1 introduction, 2 black box, 3 BSD and ours side by side, 4 grey box, 5 sequences, 6 white box, 7 decisions, 8 test, tree and implementation (from steps 11 to 13).
-   Written part by part, part 3 first; the owner reviews each part before the next one. The state of each part stands in the table at its head. Each increment of the implementation then keeps it true.
+   Written part by part, part 3 first; the owner reviews each part before the next one. Part 3 accepted 2026-12-26. The state of each part stands in the table at its head. Each increment of the implementation then keeps it true.
    This file stays the record of measurements and decisions.
 11. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
 12. [ ] **Where it stands in the tree.** Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.

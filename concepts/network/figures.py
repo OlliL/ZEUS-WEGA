@@ -412,7 +412,55 @@ def classes():
     g.save('file_socket.svg')
 
 
+
+def black_box():
+    g = Svg(1560, 600, 'The machine seen from outside')
+
+    def data(pts, y, *t, x=None, dash=''):
+        g.line(pts, True, True, dash=dash)
+        for k, u in enumerate(t):
+            g.text(x or (pts[0][0] + pts[1][0]) / 2, y - 12 - 15 * (len(t) - 1 - k), u, 11, DATA, 'middle', bold=True)
+
+    data([(210, 145), (470, 145)], 145, 'keys and screen', 'telnet, ftp, ping')
+    data([(210, 300), (470, 300)], 300, 'socket, connect,', 'read, write, select ...')
+    data([(210, 455), (470, 455)], 455, 'ifconfig, route, slattach,', 'netstat, /etc/inetd.conf')
+    data([(870, 200), (1060, 200)], 200, 'SLIP')
+    data([(870, 430), (1060, 430)], 430, 'Ethernet', dash='10 6')
+    data([(1250, 200), (1350, 200)], 200, 'IP')
+    g.block(20, 95, 190, 100, OUT, 'Users at terminals', ['work on other machines,', 'fetch and send files'], '')
+    g.block(20, 250, 190, 100, OUT, 'Programs of your own', ['talk to programs on', 'other machines'], '')
+    g.block(20, 405, 190, 100, OUT, 'Administrator', ['sets up lines, addresses,', 'services'], '')
+    g.rect(470, 60, 400, 480, KERN, sw=2, r=4)
+    g.text(670, 95, 'S8000 or P8000', 16, anchor='middle', bold=True)
+    g.text(670, 115, 'with ZEUS or WEGA 4.0', 12, anchor='middle')
+    for y, h, t in ((160, 'As a client', ('goes to other machines: telnet, ftp, ping',)),
+                    (230, 'As a server', ('lets others in: login by telnet, files by ftp,', 'small services: echo, daytime ...', 'up to 8 logins at the same time')),
+                    (340, 'For programs', ('the socket calls of BSD,', 'for TCP, UDP and raw IP')),
+                    (430, 'As a router', ('hands on packets between two lines',))):
+        g.text(500, y, h, 13, bold=True)
+        for k, u in enumerate(t):
+            g.text(500, y + 18 + 16 * k, u, 11.5)
+    g.block(1060, 140, 190, 120, OUT, 'Neighbour', ['the machine at the other', 'end of the serial line:', 'Linux, another S8000 ...'], '')
+    g.block(1350, 120, 190, 160, OUT, 'Machines behind it', ['reached through the', 'neighbour; their users', 'come in by telnet', 'and ftp too'], '')
+    g.block(1060, 370, 190, 120, OUT, 'Local network', ['later, with the', 'network card'], '')
+    for x, y, t in ((470, 145, 'terminal'), (470, 300, 'system calls'), (470, 455, 'commands, files'), (870, 200, 'serial line'), (870, 430, 'card slot')):
+        g.rect(x - 6, y - 6, 12, 12, '#ffffff')
+        g.text(x + (-12 if x == 470 else 12), y + 22, t, 10, SOFT, 'end' if x == 470 else 'start')
+    y = 575
+    g.line([(20, y), (80, y)], True, True)
+    g.text(90, y + 4, 'data', 11)
+    g.line([(150, y), (210, y)], True, True, dash='10 6')
+    g.text(220, y + 4, 'later', 11)
+    g.rect(284, y - 6, 12, 12, '#ffffff')
+    g.text(304, y + 4, 'where the two meet', 11)
+    for x, c, t in ((450, OUT, 'outside'), (545, KERN, 'the machine, not opened here')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('black_box.svg')
+
+
 if __name__ == '__main__':
+    black_box()
     for b in (False, True):
         overview(b)
         packet_in(b)

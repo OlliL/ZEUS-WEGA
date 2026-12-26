@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="600" viewBox="0 0 1560 600" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1560" height="600" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">The machine seen from outside</text>
+<path d="M224 145L456 145" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M210 145L224 138L224 152Z" fill="#1f6fb2"/>
+<path d="M470 145L456 138L456 152Z" fill="#1f6fb2"/>
+<text x="340.0" y="118" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">keys and screen</text>
+<text x="340.0" y="133" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">telnet, ftp, ping</text>
+<path d="M224 300L456 300" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M210 300L224 293L224 307Z" fill="#1f6fb2"/>
+<path d="M470 300L456 293L456 307Z" fill="#1f6fb2"/>
+<text x="340.0" y="273" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">socket, connect,</text>
+<text x="340.0" y="288" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">read, write, select ...</text>
+<path d="M224 455L456 455" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M210 455L224 448L224 462Z" fill="#1f6fb2"/>
+<path d="M470 455L456 448L456 462Z" fill="#1f6fb2"/>
+<text x="340.0" y="428" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">ifconfig, route, slattach,</text>
+<text x="340.0" y="443" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">netstat, /etc/inetd.conf</text>
+<path d="M884 200L1046 200" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M870 200L884 193L884 207Z" fill="#1f6fb2"/>
+<path d="M1060 200L1046 193L1046 207Z" fill="#1f6fb2"/>
+<text x="965.0" y="188" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">SLIP</text>
+<path d="M884 430L1046 430" fill="none" stroke="#1f6fb2" stroke-width="5" stroke-dasharray="10 6"/>
+<path d="M870 430L884 423L884 437Z" fill="#1f6fb2"/>
+<path d="M1060 430L1046 423L1046 437Z" fill="#1f6fb2"/>
+<text x="965.0" y="418" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">Ethernet</text>
+<path d="M1264 200L1336 200" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1250 200L1264 193L1264 207Z" fill="#1f6fb2"/>
+<path d="M1350 200L1336 193L1336 207Z" fill="#1f6fb2"/>
+<text x="1300.0" y="188" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">IP</text>
+<rect x="20" y="95" width="190" height="100" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="115.0" y="123.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Users at terminals</text>
+<text x="115.0" y="141.5" font-size="11.5" fill="#1f2933" text-anchor="middle">work on other machines,</text>
+<text x="115.0" y="157.5" font-size="11.5" fill="#1f2933" text-anchor="middle">fetch and send files</text>
+<text x="115.0" y="175.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="20" y="250" width="190" height="100" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="115.0" y="278.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Programs of your own</text>
+<text x="115.0" y="296.5" font-size="11.5" fill="#1f2933" text-anchor="middle">talk to programs on</text>
+<text x="115.0" y="312.5" font-size="11.5" fill="#1f2933" text-anchor="middle">other machines</text>
+<text x="115.0" y="330.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="20" y="405" width="190" height="100" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="115.0" y="433.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Administrator</text>
+<text x="115.0" y="451.5" font-size="11.5" fill="#1f2933" text-anchor="middle">sets up lines, addresses,</text>
+<text x="115.0" y="467.5" font-size="11.5" fill="#1f2933" text-anchor="middle">services</text>
+<text x="115.0" y="485.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="470" y="60" width="400" height="480" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="2"/>
+<text x="670" y="95" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold">S8000 or P8000</text>
+<text x="670" y="115" font-size="12" fill="#1f2933" text-anchor="middle">with ZEUS or WEGA 4.0</text>
+<text x="500" y="160" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">As a client</text>
+<text x="500" y="178" font-size="11.5" fill="#1f2933" text-anchor="start">goes to other machines: telnet, ftp, ping</text>
+<text x="500" y="230" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">As a server</text>
+<text x="500" y="248" font-size="11.5" fill="#1f2933" text-anchor="start">lets others in: login by telnet, files by ftp,</text>
+<text x="500" y="264" font-size="11.5" fill="#1f2933" text-anchor="start">small services: echo, daytime ...</text>
+<text x="500" y="280" font-size="11.5" fill="#1f2933" text-anchor="start">up to 8 logins at the same time</text>
+<text x="500" y="340" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">For programs</text>
+<text x="500" y="358" font-size="11.5" fill="#1f2933" text-anchor="start">the socket calls of BSD,</text>
+<text x="500" y="374" font-size="11.5" fill="#1f2933" text-anchor="start">for TCP, UDP and raw IP</text>
+<text x="500" y="430" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">As a router</text>
+<text x="500" y="448" font-size="11.5" fill="#1f2933" text-anchor="start">hands on packets between two lines</text>
+<rect x="1060" y="140" width="190" height="120" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1155.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Neighbour</text>
+<text x="1155.0" y="188.0" font-size="11.5" fill="#1f2933" text-anchor="middle">the machine at the other</text>
+<text x="1155.0" y="204.0" font-size="11.5" fill="#1f2933" text-anchor="middle">end of the serial line:</text>
+<text x="1155.0" y="220.0" font-size="11.5" fill="#1f2933" text-anchor="middle">Linux, another S8000 ...</text>
+<text x="1155.0" y="238.0" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="1350" y="120" width="190" height="160" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1445.0" y="161.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Machines behind it</text>
+<text x="1445.0" y="179.5" font-size="11.5" fill="#1f2933" text-anchor="middle">reached through the</text>
+<text x="1445.0" y="195.5" font-size="11.5" fill="#1f2933" text-anchor="middle">neighbour; their users</text>
+<text x="1445.0" y="211.5" font-size="11.5" fill="#1f2933" text-anchor="middle">come in by telnet</text>
+<text x="1445.0" y="227.5" font-size="11.5" fill="#1f2933" text-anchor="middle">and ftp too</text>
+<text x="1445.0" y="245.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="1060" y="370" width="190" height="120" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1155.0" y="408.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Local network</text>
+<text x="1155.0" y="426.5" font-size="11.5" fill="#1f2933" text-anchor="middle">later, with the</text>
+<text x="1155.0" y="442.5" font-size="11.5" fill="#1f2933" text-anchor="middle">network card</text>
+<text x="1155.0" y="460.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="464" y="139" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="458" y="167" font-size="10" fill="#5f6b78" text-anchor="end">terminal</text>
+<rect x="464" y="294" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="458" y="322" font-size="10" fill="#5f6b78" text-anchor="end">system calls</text>
+<rect x="464" y="449" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="458" y="477" font-size="10" fill="#5f6b78" text-anchor="end">commands, files</text>
+<rect x="864" y="194" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="882" y="222" font-size="10" fill="#5f6b78" text-anchor="start">serial line</text>
+<rect x="864" y="424" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="882" y="452" font-size="10" fill="#5f6b78" text-anchor="start">card slot</text>
+<path d="M34 575L66 575" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M20 575L34 568L34 582Z" fill="#1f6fb2"/>
+<path d="M80 575L66 568L66 582Z" fill="#1f6fb2"/>
+<text x="90" y="579" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<path d="M164 575L196 575" fill="none" stroke="#1f6fb2" stroke-width="5" stroke-dasharray="10 6"/>
+<path d="M150 575L164 568L164 582Z" fill="#1f6fb2"/>
+<path d="M210 575L196 568L196 582Z" fill="#1f6fb2"/>
+<text x="220" y="579" font-size="11" fill="#1f2933" text-anchor="start">later</text>
+<rect x="284" y="569" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="304" y="579" font-size="11" fill="#1f2933" text-anchor="start">where the two meet</text>
+<rect x="450" y="567" width="20" height="15" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="477" y="579" font-size="11" fill="#1f2933" text-anchor="start">outside</text>
+<rect x="545" y="567" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="572" y="579" font-size="11" fill="#1f2933" text-anchor="start">the machine, not opened here</text>
+</svg>
