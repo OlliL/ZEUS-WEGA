@@ -29,7 +29,7 @@ Marks: **[script]** a script enforces it; **[could]** a script could, none does 
   `host/OPEN_ZEUS`; the plan: `host/increments/README.md`, the work list: `host/ZEUSPKG.md`.
 - **GEN-14** Of the media only the official ones are byte-identical with their original (ZEUS 3.21: the installation tape). A disk has no original: comparing disks is a means to find faults in our
   parts, never a goal or a condition of an increment (owner 2026-12-25).
-- **GEN-2** WEGA is built from the same tree (`src/common`, `src/wega`) and checked by its corpora, not byte by byte (WEGA 3.1 byte-identical is the tag `v3.1-wega`): no list lays down a size or checksum of a file of WEGA.
+- **GEN-2** WEGA is built from the same tree (`src/common`, `src/wega`) and checked by its corpora, not byte by byte (WEGA 3.1 byte-identical is the tag `v3.1-wega`). `host/release/expected-wega321.csv` holds the size and checksum of every file of WEGA as it is built now, so that a change nobody meant is seen (owner 2026-12-26): a difference is no fault by itself; one that is meant is written into the list (`mkexpected.py write TREE`) in the commit that makes it.
 - **GEN-3** Byte identity comes before repairing: a bug of the original is rebuilt first, becomes an issue (ISS-1), and is fixed only when the owner says so (SRC-7).
 - **GEN-4** Facts only from documents or measurements; a guess is marked as a guess.
 - **GEN-5** Talk with the owner in German, short. Everything in git (files, commits) in English.

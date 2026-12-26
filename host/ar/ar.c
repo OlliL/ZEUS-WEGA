@@ -603,6 +603,12 @@ movefil(int f)
 	arbuf.ar_uid = (signed char)stbuf.st_uid;
 	arbuf.ar_gid = (signed char)stbuf.st_gid;
 	arbuf.ar_mode = (int16_t)stbuf.st_mode;
+	/* only here on the host: AR_TIME=SECONDS (hbin.sh, the build of src): the same archive in every build, on every machine */
+	if((cp = getenv("AR_TIME")) != 0 && *cp) {
+		arbuf.ar_date = (int32_t)strtol(cp, (char **)0, 10);
+		arbuf.ar_uid = arbuf.ar_gid = 0;
+		arbuf.ar_mode = (int16_t)0100644;
+	}
 	copyfil(f, tf, OODD+HEAD);
 	close(f);
 }

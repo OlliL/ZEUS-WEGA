@@ -17,7 +17,11 @@ put() {
 		chmod +x "$2"
 	fi
 }
-for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas ar/ar binutils/ranlib binutils/strip binutils/size yacc/yacc lex/lex; do
+# ar: a member gets a fixed date, owner and mode (AR_TIME of host/ar; else LIB1, LIB2, BOOTLIB, libc.a, slibc.a of WEGA differ from build to build)
+[ -x $H/ar/ar ] || { echo "hbin.sh: $H/ar/ar is missing (make -C host all)" >&2; exit 1; }
+printf '#!/bin/sh\nAR_TIME=${AR_TIME:-${SOURCE_DATE_EPOCH:-600000000}}; export AR_TIME\nexec ${WBIN_LOG:+python3 %s/tools/wlog.py ar 1} %s "$@"\n' $H $H/ar/ar > "$1/ar"
+chmod +x "$1/ar"
+for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas binutils/ranlib binutils/strip binutils/size yacc/yacc lex/lex; do
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
 	put $H/$t "$1/`basename $t`"
 done

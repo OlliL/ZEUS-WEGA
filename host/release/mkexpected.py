@@ -4,14 +4,13 @@
   mkexpected.py write TREE     writes the list of WEGA once from an install tree a checkall has passed and
                                host/floppies/manifest.csv, packages.csv; a later release writes it again on purpose, never by the way
   mkexpected.py check TREE     compares an install tree (make install PREFIX=TREE) with the list: a file missing, one
-                               too many, for ZEUS also another size or checksum; exit status 1 then
+                               too many, another size or checksum; exit status 1 then
   mkexpected.py --zeus write [TAPE] [ROOT]   the same for ZEUS 3.21: from the original installation tape (default: below MAME_S8000)
   mkexpected.py --zeus check TREE            (make install VARIANT=zeus PREFIX=TREE)
   mkexpected.py --zeus tape TAPE             a tape against the checksum of the original (images-zeus321.sha256)
 
 Columns: path, type (f d b c), mode (octal, with the set-user-id bits), uid, gid, links, major, minor, size, sha256.
-WEGA: size and checksum are empty: its content is not laid down (it is compiled by the compiler of 3.21 and byte-identical with nothing: GEN-2; its programs are
-tested by the corpora); the files from TREE; mode, owner, devices and links from the manifest (the CONTENTS of the floppies; for what ZEUS
+WEGA: contents (size, checksum) from TREE; mode, owner, devices and links from the manifest (the CONTENTS of the floppies; for what ZEUS
 has too those of its tape, owner 2026-12-23), what lies in the packages for /z as their INSTALL leaves it. A man page lies packed on the
 floppy (NAME.z) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
 i-node in the column links as `=PATH` on every further name.
@@ -107,8 +106,9 @@ def write(root):
                 bad.append('file %s of the manifest is not in the root' % p)
                 continue
             f = files[p]
-            if t == 'n' and os.path.getsize(f):
-                bad.append('%s: an empty file in the manifest, %d bytes in the root' % (p, os.path.getsize(f)))
+            row.update(size=str(os.path.getsize(f)), sha256=sha(f))
+            if t == 'n' and row['size'] != '0':
+                bad.append('%s: an empty file in the manifest, %s bytes in the root' % (p, row['size']))
         rows[p] = row
     for p, first in link.items():
         if first not in rows:
@@ -119,7 +119,7 @@ def write(root):
             if p not in files:
                 bad.append('link %s is not in the root' % p)
                 continue
-            if sha(files[p]) != sha(files[first]):
+            if sha(files[p]) != row['sha256']:
                 bad.append('link %s differs from %s in the root' % (p, first))
         rows[p] = row
     n = {}
@@ -134,7 +134,8 @@ def write(root):
     for r in csv.DictReader(open(os.path.join(os.path.dirname(MANIFEST), 'packages.csv'))):
         for _, f in mkpkg.files(root, r['name'], r['source']):
             p = '/' + os.path.relpath(f, root)
-            rows[p] = dict(path=p, type='f', mode='%04o' % mkpkg.mode(f), uid='0', gid='0', links='1', major='', minor='', size='', sha256='')
+            rows[p] = dict(path=p, type='f', mode='%04o' % mkpkg.mode(f), uid='0', gid='0', links='1', major='', minor='',
+                           size=str(os.path.getsize(f)), sha256=sha(f))
     for p in dirs:
         if p.startswith('/z/'):
             rows[p] = dict(path=p, type='d', mode='0777' if p == '/z/learn/play' else '0755', uid='0', gid='0', links='', major='', minor='', size='', sha256='')
@@ -254,7 +255,7 @@ def check(top, name=LIST):
         if r['type'] == 'f':
             if p not in files:
                 bad.append('missing   %s' % p)
-            elif r['sha256'] and (str(os.path.getsize(files[p])) != r['size'] or sha(files[p]) != r['sha256']):
+            elif str(os.path.getsize(files[p])) != r['size'] or sha(files[p]) != r['sha256']:
                 bad.append('differs   %s' % p)
         elif r['type'] == 'd' and p not in dirs and p not in ('/tmp', '/tmp/man'):
             bad.append('missing   %s/' % p)

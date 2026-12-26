@@ -5,7 +5,7 @@
 #   3. host/tools/selfbuild.sh, the same as checkall: the C99 tools of host/ and the root of the build (build/wega/hbin, boot, oldroot), then make
 #      check stage1 lib stage2 cmds uts, make install PREFIX=build/wega/root; under the emulator only the old compilers and what a Makefile starts.
 #      Nothing of tmp/ is read.
-#   4. the install tree against host/release/expected-wega321.csv (mkexpected.py check: the files, not their content): stops when one is missing or too many
+#   4. the install tree against host/release/expected-wega321.csv (mkexpected.py check): stops on a difference
 #   5. the 14 installation floppies and the start disk (host/floppies: mkfloppies.py, mkstart.py) and those of the packages for /z (mkpkg.py), raw, .cqm, .td0; stops when a file is missing or does not fit
 #   6. the two hard disks (mkdisk.py): disk1 (ROB K5504.50, the kernel and the tree as released, /z empty), disk2 (1024/16/18,
 #      the kernel disk2/wega of uts/conf with a /z of 200000 blocks, src and old on /z), raw and .chd (chdman createhd)

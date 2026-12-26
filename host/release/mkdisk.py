@@ -233,6 +233,8 @@ def main():
                 bad.append('missing %s' % p)
                 continue
             node['data'] = open(f, 'rb').read()
+            if p != '/wega' and (len(node['data']) != int(r['size']) or sha(node['data']) != r['sha256']):
+                bad.append('differs %s' % p)
         byname[p] = node
         if r['type'] == 'd' and p in MOUNT.values():
             fs[2].node(p, True).update(mode=node['mode'], uid=node['uid'], gid=node['gid'])
