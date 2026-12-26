@@ -2,7 +2,7 @@
 
 ## Status
 
-open (after 280). Planned 2026-12-25 (owner). With this the work on ZEUS/WEGA 3.3 begins; 310 follows.
+open (after 292). Planned 2026-12-25 (owner). With this the work on ZEUS/WEGA 3.3 begins; 310 follows.
 
 ## Background (owner 2026-12-25)
 
