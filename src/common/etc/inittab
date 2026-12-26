@@ -1,6 +1,6 @@
 1:00:k:/etc/GETTY tty0 !
-@WEGA@1:co:kc:/bin/env HOME=/ TZ=MEZ-1MES LOGNAME=wega PATH=/bin:/etc:/usr/bin /bin/csh</dev/console>/dev/console 2>&1
-@ZEUS@1:co:kc:/bin/env HOME=/ TZ=PST8PDT LOGNAME=zeus PATH=/bin:/etc:/usr/bin /bin/csh</dev/console>/dev/console 2>&1
+@WEGA@1:co:kc:/bin/env HOME=/ TZ=MEZ-1MES LOGNAME=wega PATH=/bin:/etc:/usr/bin:/z/bin /bin/csh</dev/console>/dev/console 2>&1
+@ZEUS@1:co:kc:/bin/env HOME=/ TZ=PST8PDT LOGNAME=zeus PATH=/bin:/etc:/usr/bin:/z/bin /bin/csh</dev/console>/dev/console 2>&1
 1:02:k:/etc/GETTY tty2 !
 1:03:k:/etc/GETTY tty3 !
 1:04:k:/etc/GETTY tty4 !

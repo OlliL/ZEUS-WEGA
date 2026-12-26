@@ -16,8 +16,13 @@ DEFAULTROUTE=YES
 SERVERS=YES
 # ------------------------------------------------------------------------------------------------------------------------------
 
-PATH=/bin:/usr/bin:/etc
+PATH=/bin:/usr/bin:/etc:/z/bin
 export PATH
+
+if test ! -x /z/bin/ifconfig
+then	echo 'netstart: no /z/bin/ifconfig (is /z mounted ?), the network is not started'
+	exit 0
+fi
 
 # a kernel without the network does not know the interface lo0
 if ( ifconfig lo0 ) > /dev/null 2>&1
@@ -58,6 +63,6 @@ then
 fi
 
 if test "$SERVERS" = YES
-then	/usr/lib/net/inetd
+then	/z/bin/inetd
 fi
 exit 0

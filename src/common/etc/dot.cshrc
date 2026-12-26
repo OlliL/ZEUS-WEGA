@@ -10,8 +10,8 @@
 #
 
 # Set path for csh and sh
-set path=(. /bin /usr/bin /etc)
-setenv PATH ":/bin:/usr/bin:/etc:"
+set path=(. /bin /usr/bin /etc /z/bin)
+setenv PATH ":/bin:/usr/bin:/etc:/z/bin:"
 
 # Set want shell variables
 set prompt = "#\! "

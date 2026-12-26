@@ -2,16 +2,17 @@
 # file in here that is identical now, and on one not in here that is not. None since 2026-12-26; without the devices and the lists .contents
 # (host/tools/zeuscmp.py). What only WEGA has is not installed by the ZEUS build (VARIANT in the Makefiles).
 # ZEUS 4.0 (increment 400, the branch zeus40 only): what the network adds or changes; set up from trial installations, checkall has not seen it yet
+.cshrc
 bin/login
 bin/ps
 bin/pstat
+bin/su
 bin/whereis
-etc/arp
 etc/crash
 etc/ftpusers
 etc/hosts
-etc/ifconfig
 etc/inetd.conf
+etc/inittab
 etc/killall
 etc/login
 etc/makenewfs
@@ -19,16 +20,10 @@ etc/netstart
 etc/networks
 etc/protocols
 etc/rc_csh
-etc/route
 etc/services
-etc/slattach
 etc/sysgen
-usr/bin/ftp
 usr/bin/getNAME
 usr/bin/man
-usr/bin/netstat
-usr/bin/ping
-usr/bin/telnet
 usr/include/bsd/arpa/ftp.h
 usr/include/bsd/arpa/inet.h
 usr/include/bsd/arpa/telnet.h
@@ -101,9 +96,6 @@ usr/include/sys/signal.h
 usr/include/sys/tty.h
 usr/include/sys/user.h
 usr/lib/libnet.a
-usr/lib/net/ftpd
-usr/lib/net/inetd
-usr/lib/net/telnetd
 usr/lib/slibnet.a
 usr/man/man1/ftp.1
 usr/man/man1/man.1
@@ -124,6 +116,18 @@ usr/man/manM/sysgen.M
 usr/man/manM/telnetd.M
 usr/sys/conf/conf1.o
 usr/sys/conf/z.c
+z/bin
+z/bin/arp
+z/bin/ftp
+z/bin/ftpd
+z/bin/ifconfig
+z/bin/inetd
+z/bin/netstat
+z/bin/ping
+z/bin/route
+z/bin/slattach
+z/bin/telnet
+z/bin/telnetd
 z/net/LIB1
 z/net/LIB2
 z/net/conf1.o

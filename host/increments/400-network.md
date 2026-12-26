@@ -644,7 +644,9 @@ the 60 seconds `login` waits were over in 2). With an error in every 600 charact
 
 - The manual pages are installed packed (`src/packman.sh`, after `make install`: 390 of 557 pages of ZEUS, about 900 blocks less) and unpacked only when read: `man`, `getNAME` (for `makewhatis`) and `whereis` take `NAME.z`,
   `/usr/bin/pcat` unpacks. Pages others take in by `.so` stay plain (nroff opens them itself), on the floppies of WEGA too (`manifest.csv`). `new.install` of WEGA unpacks no more.
-- The modules of the kernel are in `/z/net`, and `sysgen` links the kernel with the network there (`/z/net/zeus`, `/z/net/wega`). Programs, servers, headers and libraries stay in `/usr`.
+- The modules of the kernel are in `/z/net`, and `sysgen` links the kernel with the network there (`/z/net/zeus`, `/z/net/wega`); it is started from `/` only, where it is copied to (owner).
+- All programs of the network, the servers too, are in `/z/bin` (owner; on WEGA with them in `/etc` and `/usr` only 10 blocks were free on `/`). `login` had `/z/bin` in PATH already; `.cshrc` of root, `inittab` (the console), `su` and
+  `netstart` have it now. `netstart` and the tables stay in `/etc`: `/` is always mounted. Headers, libraries and manual pages stay in `/usr`.
 - `/` of ZEUS gets 2000 blocks from `/tmp`; `/usr`, `/z` and the start of the root (`smd(0,15200)zeus`) are those of 3.21:
 
 | Disk | Name | Start | Blocks | 3.21 |
@@ -662,8 +664,10 @@ Checked in MAME, 2026-12-26. ZEUS: installed from a tape with the packed pages a
 `mnttab`; the start disk was that of 3.1); 1689 blocks free on `/usr`, with the network 609; `sysgen` made `/z/net/wega`, which booted and answered over SLIP. `man` and `whereis` found the packed pages on both; 9 pages of WEGA, seven of them with `.so`,
 print the same as from unpacked ones (emulator). `makewhatis` takes 9 minutes on ZEUS, 13 on WEGA (not measured with unpacked pages). The pages of the network get `UCB` for their date in `.TH` when installed: `makewhatis` took
 the date for the chapter.
-**`/` of WEGA is nearly full with the network: 10 blocks free of 7000** (343 before). The new kernel replaces the old one, both together do not fit; its layout stands in the manuals, so something has to leave `/` (open, owner).
-Open: a package that brings `/z/net` to a machine (a file of the tape for ZEUS, floppies for WEGA) is not made. md and zd are not tried. A zd of "24 MB" (zd(4); 43200 blocks if it has 3 heads where the large one has 4, a guess) is too small for the
+With the programs in `/z/bin` (checked in MAME the same day, both systems): free on ZEUS 1731 blocks of `/` and 1031 of `/usr`, on WEGA 152 and 1087. The network started from `/z/bin` at boot, PATH had it on the console, by telnet and by `su`; SLIP,
+telnet and ftp (6001 bytes there and back, equal) worked; without `/z` mounted `netstart` said so and started nothing. A second kernel (383 blocks) still does not fit on `/` of WEGA.
+`/z` is open for writing to all (777), as `/usr` is in 3.21: who may change `/z/bin` changes what the super-user starts at boot.
+Open: a package that brings `/z/net` and `/z/bin` to a machine (a file of the tape for ZEUS, floppies for WEGA, as those of learn and games) is not made. md and zd are not tried. A zd of "24 MB" (zd(4); 43200 blocks if it has 3 heads where the large one has 4, a guess) is too small for the
 standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by hand. The expected list and the checksums of the tape (`expected-zeus321.csv`, `images-zeus321.sha256`), and that of WEGA (`expected-wega321.csv`: unpacked pages), are still those of 3.21.
 
 **Faults found by running it.** An argument through a pointer to a function is checked by nobody: `PRU_CONTROL`, `PRU_SOCKADDR` and `PRU_PEERADDR` gave an `int` where a pointer of 32 bits is expected (every ioctl of an interface, `getsockname`,
@@ -676,7 +680,7 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 - Commands of `ioctl` have 16 bits; size and direction are in a table of the library, not in the number.
 - A process has one group only, as in System III. There is no `vhangup`: telnetd ends the session by the hangup of the pseudo terminal.
 
-**Decided by the owner, 2026-12-26:** the daemons stay in `/usr/lib/net`; the super-user may log in by telnet, not by ftp (`/etc/ftpusers`); the terminals of the ICP (ITTY) may be missing in a kernel with the network for now; `/` of ZEUS grows, the manual pages are packed, the modules of the kernel are in `/z/net` (above).
+**Decided by the owner, 2026-12-26:** all programs of the network are in `/z/bin`, the kernel stays on `/`; the super-user may log in by telnet, not by ftp (`/etc/ftpusers`); the terminals of the ICP (ITTY) may be missing in a kernel with the network for now; `/` of ZEUS grows, the manual pages are packed, the modules of the kernel are in `/z/net` (above).
 
 **Local help, to go with the better compiler after 3.3:** `netcpp`; the kernel with the network takes the `scc` of 3.21 (`scc321`, `src/common/uts/net/scc.sh`), as no compiler of the tree can.
 
@@ -711,6 +715,7 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 
 ## Log
 
+- 2026-12-26: the programs of the network are in `/z/bin` on both systems (owner), PATH where it was missing.
 - 2026-12-26: `/` of ZEUS has 8000 blocks, the manual pages are packed, the modules of the kernel are in `/z/net` ("Room for the network on the disk"); this replaces the larger `/usr` of 1903c0dea.
 - 2026-12-26: both systems have booted with the network in MAME; SLIP and CSLIP to Linux and to each other ("What has run in MAME").
 - 2026-12-26: both systems, CSLIP, `sysgen`, library, programs and start-up; TCP/IP has run under the emulator ("The first system").

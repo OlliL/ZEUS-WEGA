@@ -306,8 +306,8 @@ to list TCPMUX services in
 Here are several example service entries for the various types of services:
 .sp
 .nf
-ftp           stream  tcp   nowait root  /usr/lib/net/ftpd       ftpd -l
-ntalk         dgram   udp   wait   root  /usr/lib/net/ntalkd     ntalkd
+ftp           stream  tcp   nowait root  /z/bin/ftpd       ftpd -l
+ntalk         dgram   udp   wait   root  /z/bin/ntalkd     ntalkd
 tcpmux/+date  stream  tcp   nowait guest /bin/date               date
 tcpmux/phonebook stream tcp nowait guest /usr/local/phonebook phonebook
 .br

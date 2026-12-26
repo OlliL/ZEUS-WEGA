@@ -20,7 +20,7 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 
 ##### New Features
 
-- **arp**, **ifconfig**, **netstat**, **ping**, **route** (new): set up the network and look at it.
+- **arp**, **ifconfig**, **netstat**, **ping**, **route** (new): set up the network and look at it. All programs of the network are in /z/bin.
 - **ftp** (new): copies files from and to other machines.
 - **inetd**, **ftpd**, **telnetd** (new): other machines can log in and copy files; inetd starts the servers named in /etc/inetd.conf. The super-user cannot use ftp (/etc/ftpusers).
 - **login**: in a session over the network TERM is the type the other side names.
@@ -30,6 +30,7 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 ##### Changed Behaviour
 
 - **man**, **makewhatis**, **whereis**: find and read manual pages packed by pack (NAME.z) too. The pages are installed packed, which leaves about 900 blocks of /usr more free.
+- **su**: the path of the new user also has /z/bin, as that of login.
 
 #### common/lib
 
@@ -41,7 +42,11 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 
 ##### New Features
 
-- **netstart** (new): starts the network when the system comes up; the serial line, its speed and the addresses are set at its head. **hosts**, **networks**, **protocols**, **services**, **inetd.conf**, **ftpusers** (new): its tables.
+- **netstart** (new): starts the network when the system comes up; the serial line, its speed and the addresses are set at its head. **hosts**, **networks**, **protocols**, **services**, **inetd.conf**, **ftpusers** (new): its tables. It starts nothing, and says so, when /z is not mounted.
+
+##### Changed Behaviour
+
+- **/.cshrc**, **inittab**: the path of the super-user has /z/bin too. Where the files of an installed system are kept, it is to be added by hand.
 
 #### common/uts
 

@@ -2,7 +2,7 @@
 """netdisk.py zeus|wega BASE.chd KERNEL INSTALL OUT.chd [-s NAME=VALUE ...] [-f PATH=FILE ...] [-e PATH ...]: a disk with the network of 4.0 (increment 400) for MAME.
 
 BASE is a disk of the release (only read); KERNEL a kernel linked with the network; INSTALL the tree of make install. The kernel becomes
-/zeus or /wega, of INSTALL come the programs of the network and its files in /etc.
+/zeus or /wega, of INSTALL come the programs of the network (/z/bin), its files in /etc, /.cshrc and /bin/su (PATH).
 -s sets a line of /etc/netstart (LINE=tty2: that line also loses its getty in /etc/inittab); -f puts one more file on the disk,
 -e empties one to make room (/lib/slibc.a, /bin/as); -a takes all of INSTALL below /usr and /z and /etc/sysgen, what sysgen needs for a kernel with the network too."""
 import argparse
@@ -20,7 +20,7 @@ import wegafs as W  # noqa: E402
 # WEGA: block of /usr, of the root and of /z on the disk with their sizes (md_sizes of the kernel, behind the first track); ZEUS has them in block 0
 WEGA = (1, (0, 13000), (16000, 7000), (27000, 60732))
 GEO = {262144: (1024, 8, 32), 92160: (1024, 5, 18), 294912: (1024, 16, 18)}
-ETC = 'arp ftpusers hosts ifconfig inetd.conf netstart networks protocols rc_csh route services slattach'.split()
+ETC = 'ftpusers hosts inetd.conf netstart networks protocols rc_csh services'.split()
 
 
 def parts(raw):
@@ -49,7 +49,7 @@ def main():
         subprocess.run([paths.CHDMAN, 'extracthd', '-i', a.base, '-o', raw], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         track, *place = WEGA if kern == 'wega' else (0, *parts(raw))
         geo = GEO[os.path.getsize(raw) // W.BSIZE]
-        place = dict(zip(('usr', 'root', 'z') if a.all else ('usr', 'root'), ((o + track * geo[1] * geo[2], n) for o, n in place)))
+        place = dict(zip(('usr', 'root', 'z'), ((o + track * geo[1] * geo[2], n) for o, n in place)))
         fs = {}
         with open(raw, 'rb') as f:
             for name, (off, size) in place.items():
@@ -84,7 +84,12 @@ def main():
                         it = fs['root'].read(fs['root'].lookup('/etc/inittab'))
                         put('/etc/inittab', re.sub(rb'(?m)^(2:[^:]*):c:(.*GETTY %s .*)$' % v.encode(), rb'\1:ko:\2', it), 0o644)
             put('/etc/' + n, data, os.stat(p).st_mode & 0o7777)
-        for d in ('usr/bin', 'usr/lib/net'):
+        for n in ('.cshrc', 'bin/su'):
+            p = os.path.join(a.install, n)
+            put('/' + n, rd(p), os.stat(p).st_mode & 0o7777)
+        p = '/etc/inittab'
+        put(p, re.sub(rb'(?m)(PATH=[^ \n]*/usr/bin)(?= )', rb'\1:/z/bin', fs['root'].read(fs['root'].lookup(p))), 0o644)
+        for d in ('z/bin',):
             for n in sorted(os.listdir(os.path.join(a.install, d))):
                 p = os.path.join(a.install, d, n)
                 put('/%s/%s' % (d, n), rd(p), os.stat(p).st_mode & 0o7777)

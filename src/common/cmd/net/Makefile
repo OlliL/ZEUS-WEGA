@@ -1,9 +1,7 @@
 # cmd/net: the programs of the network (increment 400), of 2.11BSD, patch level 500; what is changed for the Z8000 stands under
 # #ifdef Z8000. They want a kernel with the network (uts/inet), the library ../../lib/libnet and the headers ../../head/bsd.
 #
-#   /usr/bin       telnet, ftp, netstat, ping (ping with the rights of root)
-#   /etc           ifconfig, route, slattach, arp
-#   /usr/lib/net   inetd, telnetd, ftpd: the servers
+#   /z/bin         all programs, the servers too (ping with the rights of root): / and /usr have no room for them
 #   /usr/man       their pages; section 8 of BSD is M here
 #
 # Segmented are those that look into the kernel or deal with its addresses, the others have code and data apart (-i).
@@ -132,11 +130,9 @@ $(SEG): $(NETCPP)
 	sh ncc.sh "$(SCC) $(CFLAGS)" `dirname $@`/`basename $@ .o` "-DSEG $(INC)" "$(RUN)"
 
 install: all
-	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/etc $(PREFIX)/usr/lib/net
-	for f in telnet ftp netstat ping ; do cp $$f/$$f $(PREFIX)/usr/bin/$$f ; $(STRIP) $(PREFIX)/usr/bin/$$f ; chmod 755 $(PREFIX)/usr/bin/$$f ; done
-	chmod 4755 $(PREFIX)/usr/bin/ping
-	for f in ifconfig route slattach arp ; do cp $$f/$$f $(PREFIX)/etc/$$f ; $(STRIP) $(PREFIX)/etc/$$f ; chmod 755 $(PREFIX)/etc/$$f ; done
-	for f in inetd telnetd ftpd ; do cp $$f/$$f $(PREFIX)/usr/lib/net/$$f ; $(STRIP) $(PREFIX)/usr/lib/net/$$f ; chmod 755 $(PREFIX)/usr/lib/net/$$f ; done
+	sh ../../../mkdirs.sh $(PREFIX)/z/bin
+	for f in telnet ftp netstat ping ifconfig route slattach arp inetd telnetd ftpd ; do cp $$f/$$f $(PREFIX)/z/bin/$$f ; $(STRIP) $(PREFIX)/z/bin/$$f ; chmod 755 $(PREFIX)/z/bin/$$f ; done
+	chmod 4755 $(PREFIX)/z/bin/ping
 	sh ../../../mkdirs.sh $(PREFIX)/usr/man/man1 $(PREFIX)/usr/man/man5 $(PREFIX)/usr/man/manM
 	for f in $(MAN1) ; do sed $(MANSED) $$f/$$f.1 > $(PREFIX)/usr/man/man1/$$f.1 ; chmod 644 $(PREFIX)/usr/man/man1/$$f.1 ; done
 	for f in $(MAN5) ; do sed $(MANSED) man5/$$f.5 > $(PREFIX)/usr/man/man5/$$f.5 ; chmod 644 $(PREFIX)/usr/man/man5/$$f.5 ; done
