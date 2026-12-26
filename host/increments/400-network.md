@@ -61,7 +61,7 @@ Expected, to be proved in the concept:
 9. [x] **The interfaces.** Done 2026-12-26: "SLIP" and "Ethernet" below.
 10. [ ] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with
    pictures as SVG, drawn by `concepts/network/figures.py` (owner: no free boxes, no Mermaid). Overview and building blocks: block diagrams in the style of SysML, as in the WDC description of the S8000; sequences, structures and the states of
-   TCP: sequence, class and state diagrams of UML. Structure (owner): 1 introduction, 2 black box, 3 BSD and ours side by side, 4 grey box, 5 sequences, 6 white box, 7 decisions, 8 test, tree and implementation (from steps 11 to 13).
+   TCP: sequence, class and state diagrams of UML. Structure (owner): 1 introduction, 2 black box, 3 BSD and ours side by side, 4 grey box, 5 sequences, 6 white box, 7 decisions, 8 performance, 9 test, tree and implementation (from steps 11 to 13).
    Written part by part, part 3 first; the owner reviews each part before the next one. Part 3 accepted 2026-12-26. The state of each part stands in the table at its head. Each increment of the implementation then keeps it true.
    This file stays the record of measurements and decisions.
 11. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
@@ -526,13 +526,14 @@ each with an interrupt: how much of the CPU that takes is not known and must be 
 | One character received by SLIP (`event.s`, `siorint`, `sio_procin`, `slinput`) | roughly 260 instructions, 2500 clocks, 0.6 ms (rough) | roughly 500 to 600 clocks, when a line with SLIP gets a short way of its own in the interrupt |
 
 - **The way of the characters is the largest part, not the checksum.** At 9600 baud 960 characters a second would take about 60 % of the CPU, at 19200 more than all of it (when the interrupts come late, one fetches up to 3 characters, which helps a little).
-  A short way in assembler for SLIP lines, straight into the buffer of the packet, brings 19200 baud to about a quarter. It stands in `sio.c` and `event.s`, no file of BSD changes.
+  The terminal driver stays in C all the same (owner): at most a test at the beginning of `siorint` that gives the characters of a SLIP line to `slinput` directly, without `sio_buff`.
 - **The heads.** One key in telnet is 1 byte of data and 40 of heads. Compressed heads (Van Jacobson, RFC 1144, "CSLIP") need 3 to 5 bytes instead; Linux can do it. 2.11BSD does not have it; the source is in later BSDs. It saves line and CPU alike.
 - **The processes.** One key changes the CPU to `netproc`, then `telnetd`, then perhaps the shell. BSD keeps `telnetd` as a program; a way inside the kernel would save the changes, but leaves BSD. Not proposed.
 - Copying is done by block instructions already (`bcopy`: `ldir`).
 - For Ethernet it is the other way round: there checksum and copying count, no characters.
 
-Order proposed: first all in C or as BSD has it, except the checksum (assembler there too); then measure; then the short way for SLIP, then compressed heads.
+Order: first all in C or as BSD has it, except the checksum (assembler there too); then measure; then CSLIP and, if needed, the test in `siorint`. CSLIP or SLIP is chosen for each line: `slattach -c` sets a flag of the interface (`IFF_LINK0` in the later BSDs), SLIP is the normal case.
+The considerations stand in part 8 of `concepts/network.md`; after the implementation the results and the reasons for what was not done come in there (owner).
 
 ## Ethernet
 
@@ -566,6 +567,7 @@ What the machine does when a port is read where no card is, is open: the driver 
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
+- 2026-12-26 (owner): SLIP and CSLIP, chosen by the administrator for each line. The terminal driver stays in C; assembler only for few small functions such as `in_cksum`.
 - 2026-12-26 (owner): SLIP sends packets of at most 296 bytes.
 - 2026-12-26 (owner): the input of the network runs in a process of the kernel (`netproc`), limited so that programs still run; the kernel stack of each process grows by 512 bytes (`USIZE` 14).
 - 2026-12-26 (owner): 8 pseudo terminals.

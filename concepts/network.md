@@ -14,7 +14,8 @@ Measurements and the way to each decision are in `host/increments/400-network.md
 | [5 Sequences](#5-sequences) | What happens, in which order? | in review |
 | 6 White box | What does each block look like inside? | to be written |
 | 7 Decisions | Why this way, and what was rejected? | to be written |
-| 8 Test, source tree, implementation | How is it tested, where does it stand, in which steps is it built? | to be written |
+| [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | in review; results after the implementation |
+| 9 Test, source tree, implementation | How is it tested, where does it stand, in which steps is it built? | to be written |
 
 ## 1 Introduction
 
@@ -50,6 +51,8 @@ Four things decide how it is built:
 | ICMP | Messages of the network itself, such as the answer to `ping` |
 | ARP | Finds the hardware address that belongs to an IP address, for Ethernet |
 | SLIP | The simplest way to send IP packets over a serial line |
+| CSLIP | SLIP with compressed heads: 3 to 5 bytes instead of 40 for most packets of TCP |
+| Head | The first 40 bytes of a TCP packet: addresses, numbers, checksum. The data come behind it |
 | Socket | The end of a connection in a program; read and written as a file |
 | Port | Number of a service on a machine: 23 is telnet, 21 is ftp |
 | Interface | A way out of the machine: a line with SLIP, the Ethernet card, the way to itself (loopback) |
@@ -63,7 +66,7 @@ Four things decide how it is built:
 ### 1.4 How to read this document
 
 Part 2 shows the machine from outside, part 3 what we do otherwise than BSD. That is enough to understand the idea. Parts 4 to 6 go inside, step by step; part 6 can be read block by block.
-Part 7 says why it is so and what was rejected. Names of functions and files are those of the sources, so that they can be searched.
+Part 7 says why it is so and what was rejected, part 8 looks at the performance. Names of functions and files are those of the sources, so that they can be searched.
 
 ## 2 Black box
 
@@ -88,6 +91,7 @@ All of these are new. A user from outside works as one at a terminal of the mach
 | Task | With |
 |---|---|
 | Turn a serial line into a network line | `slattach`; the line must have no `getty` |
+| Choose SLIP or CSLIP for this line | `slattach` without an option: SLIP; with `-c`: CSLIP. Both ends of the line must use the same |
 | Give the machine its address | `ifconfig` |
 | Say where packets go | `route` |
 | Look at connections, lines and errors | `netstat`; with Ethernet also `arp` |
@@ -412,3 +416,47 @@ What can go differently:
 
 This is the most frequent case, and the most expensive for its size: for one character two packets go over the line, and the CPU changes between `netproc` and `telnetd`. With SLIP and 9600 baud both packets
 together take about a tenth of a second on the line (40 bytes of heads and 1 byte of data each). How fast it feels on the real machine must be measured.
+What can be done about it is in part 8.
+
+## 8 Performance
+
+The machine is slow for a network: some 4 MHz, and each character of a serial line costs an interrupt. This part says where the time goes, what we do about it, and what we do not. The numbers are counted from compiled code and the clocks of
+the instructions, for 4 MHz, not measured. When the network is built, the measured values and the reasons for what was left out come in here (8.4).
+
+### 8.1 The rules
+
+1. First it runs, as near to BSD as possible. Then it is measured. Only then something is made faster, and what it brought is measured again.
+2. The code stays in C. Assembler only for few small functions with one clear task, which are called often and hardly ever change. The terminal driver stays in C.
+3. What makes the files of BSD different from BSD must bring much.
+
+### 8.2 Where the time goes
+
+| Work | Time | How often |
+|---|---|---|
+| One received character with SLIP, from the interrupt to the packet | about 0.6 ms | 960 times a second at 9600 baud: more than half of the CPU while the line is full |
+| Checksum of a packet of 296 bytes | 1.3 ms in C, 0.4 ms in assembler | about 3 times a second at 9600 baud |
+| The same packet on the line | 300 ms at 9600 baud | |
+| One key in a telnet session, there and back | 90 ms on the line; two packets, two or three changes of the process | each key |
+
+So with SLIP the line and the single characters count, and the checksum hardly. With Ethernet it is the other way round: a packet of 1500 bytes is there in about a millisecond, and then checksum and copying count.
+
+### 8.3 What can be done
+
+| Idea | What it brings | Plan |
+|---|---|---|
+| Checksum (`in_cksum`) in assembler | Three times as fast; matters with Ethernet | **Yes, from the start.** One small function; BSD has it in assembler too |
+| CSLIP: compressed heads (RFC 1144) | One key: 90 ms on the line become about 15. Fewer characters are less work for the CPU too | **Yet to come, after SLIP runs.** The administrator chooses it for each line, SLIP stays the normal case. The source comes from a later BSD; about 4 KB of memory for each line |
+| A shorter way for the characters of a SLIP line, in C | A test at the beginning of the receiver interrupt gives them to SLIP directly, without the buffer all terminals share. Saves perhaps a third | **After measuring.** A few lines in `sio.c` |
+| Better code from the compiler | Everything a little faster, without a change of the sources | **Later**, with the work on the compilers after 3.3 |
+| More characters of output at once from the pseudo terminal | Fewer packets and changes of the process for long output | **After measuring.** Only a number |
+| The terminal driver in assembler | The characters four times as fast | **No.** Hard to maintain, and every terminal depends on it |
+| Joining socket and pseudo terminal in the kernel, without `telnetd` between | Saves the changes of the process for each key | **No.** Far from BSD; the line counts more |
+| Copying (`bcopy`) | Uses the block instructions of the CPU already | Nothing to do |
+
+**SLIP or CSLIP.** Both are the same line discipline and the same file; a flag of the interface says whether the heads are compressed, as in the later BSDs. `slattach -c` sets it, `ifconfig` shows it. Each line has its own, so one line can use SLIP and another
+CSLIP. On Linux the other end is `slattach -p slip` or `slattach -p cslip`. If the two ends do not agree, `ping` works, but telnet and ftp hang as soon as
+the connection is made: only packets of TCP are compressed, and the first ones of a connection are not. That is the first thing to look at then.
+
+### 8.4 What came of it
+
+To be written with the implementation: for each line of 8.3 the measured values before and after, and the reason when it was not done.
