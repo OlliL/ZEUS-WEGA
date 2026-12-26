@@ -26,6 +26,7 @@ register struct sigvec *nsv, *osv;
 		char	*osa;
 	} u;
 	int (*old)();
+	char *tr;
 
 	if (sig <= 0 || sig > NSIG) {
 		sig = NSIG+1;			/* the kernel says EINVAL */
@@ -44,7 +45,9 @@ register struct sigvec *nsv, *osv;
 			n.ks_handler = 1L;
 		else if (sig <= NSIG) {
 			handler[sig] = nsv->sv_handler;
-			n.ks_handler = (long)((char *)sigtram + 2 * (sig-1));
+			tr = (char *)sigtram;
+			tr += 2 * (sig-1);
+			n.ks_handler = (long)tr;	/* in one expression too much for the compiler */
 		}
 		u.nsa = (char *)&n;
 	}
@@ -130,8 +133,10 @@ long mask;
 sigpause(mask)
 long mask;
 {
-	char *p;
+	struct {
+		char	*set;
+	} u;
 
-	p = (char *)&mask;
-	return(netcall(149, (char *)&p));
+	u.set = (char *)&mask;
+	return(netcall(149, (char *)&u));
 }

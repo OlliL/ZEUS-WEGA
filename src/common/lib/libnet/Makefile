@@ -18,6 +18,10 @@ SHELL = /bin/sh
 CC = ccvz
 SCC = sccvz
 AS = as
+YACC = yacc
+# the emulator; empty on the system itself
+RUN = wrun
+CPPD = $(SRCTOP)/common/cmd/cc/cpp
 AR = ar
 PREFIX = /
 CFLAGS = -O $(SHIP)
@@ -31,18 +35,31 @@ OBJS = daemon.o gethnamadr.o gethostent.o getnbyaddr.o getnbyname.o getnent.o ge
 	getusershell.o getwd.o directory.o bsdfile.o syslog.o strerror.o ghostname.o gettod.o sleep.o \
 	strcasecmp.o bcmp.o ffs.o longjmp.o wait3.o ioctl.o netcalls.o strtol.o strdup.o memset.o bsdsig.o
 
-all: headers build/nonseg/libnet.a build/seg/slibnet.a
-
-headers:
+all:
 	cd $(HB) ; $(MAKE)
+	$(MAKE) netcpp
+	$(MAKE) build/nonseg/libnet.a
+	$(MAKE) build/seg/slibnet.a
 
 build/nonseg/libnet.a: FORCE
 	test -d build/$(BUILDDIR)nonseg || sh ../../../mkdirs.sh build/$(BUILDDIR)nonseg
-	cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) SRCTOP=../../$(SRCTOP) VARIANT=$(VARIANT) SHIP=$(SHIP) CC=$(CC) -f ../../Makefile libnet.a
+	cd build/$(BUILDDIR)nonseg ; $(MAKE) $(MAKEARGS) SRCTOP=../../$(SRCTOP) VARIANT=$(VARIANT) SHIP=$(SHIP) RUN=$(RUN) CC=$(CC) -f ../../Makefile libnet.a
 
 build/seg/slibnet.a: FORCE
 	test -d build/$(BUILDDIR)seg || sh ../../../mkdirs.sh build/$(BUILDDIR)seg
-	cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) SRCTOP=../../$(SRCTOP) VARIANT=$(VARIANT) SHIP=$(SHIP) CC=$(SCC) SEG=-DSEG -f ../../Makefile slibnet.a
+	cd build/$(BUILDDIR)seg ; $(MAKE) $(MAKEARGS) SRCTOP=../../$(SRCTOP) VARIANT=$(VARIANT) SHIP=$(SHIP) RUN=$(RUN) CC=$(SCC) SEG=-DSEG -f ../../Makefile slibnet.a
+
+# the preprocessor with more room (as in ../../uts/net), for ../../cmd/net too; to go when the compiler is improved after 3.3. The one of ccvz
+# also reads no more than 8 characters of the name of a macro (gethostbyname, gethostbyaddr).
+netcpp: $(CPPD)/cpp.c $(CPPD)/cpy.y $(CPPD)/yylex.c
+	sed 's/^\(# define SBSIZE\) 16000/\1 28000/' $(CPPD)/cpp.c > ncpp.c
+	cp $(CPPD)/yylex.c yylex.c
+	$(YACC) $(CPPD)/cpy.y
+	mv y.tab.c ncpy.c
+	$(CC) -O -c -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head ncpp.c
+	$(CC) -O -c -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head ncpy.c
+	$(CC) -o netcpp ncpp.o ncpy.o
+	rm -f ncpp.? ncpy.? yylex.c
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/lib
@@ -50,6 +67,7 @@ install: all
 	cp build/$(BUILDDIR)seg/slibnet.a $(PREFIX)/usr/lib/slibnet.a
 
 clean:
+	rm -f netcpp ncpp.* ncpy.* yylex.c y.tab.*
 	cd build/nonseg ; rm -f libnet.a $(OBJS) sigtram.o net.o
 	cd build/seg ; rm -f slibnet.a $(OBJS) sigtram.o net.o
 
@@ -70,8 +88,8 @@ slibnet.a: $(OBJS)
 	$(AR) rc slibnet.a $(OBJS) sigtram.o net.o
 
 $(OBJS):
-	$(CC) $(CFLAGS) $(SEG) -c $(INC) ../../`basename $@ .o`.c
+	sh ../../ncc.sh "$(CC) $(CFLAGS)" ../../`basename $@ .o`.c $@ "$(SEG) $(INC)" "$(RUN)"
 
 FORCE:
 
-.PHONY: all headers install clean
+.PHONY: all install clean

@@ -5,6 +5,9 @@
 slattach \- attach serial lines as network interfaces
 .SH SYOPNSIS
 .B slattach
+[
+.B \-c
+]
 ttyname [
 .I baudrate
 ]
@@ -18,6 +21,13 @@ The optional
 .I baudrate
 parameter is used to set the speed of the connection. If not specified, the
 default of 9600 is used.
+.PP
+With
+.B \-c
+the heads of TCP are compressed (CSLIP, RFC 1144), without it the line runs SLIP.
+Both ends of the line must do the same.
+.br
+The line must not have a getty (/etc/inittab). The line of the system is set up in /etc/netstart.
 .PP
 Only the super-user may attach a network interface.
 .PP
@@ -34,6 +44,8 @@ is the name that is shown by
 	slattach ttyh8
 .br
 	slattach /dev/tty01 4800
+.br
+	slattach \-c tty5 9600
 .SH DIAGNOSTICS
 Messages indicating the specified interface does not exit, the
 requested address is unknown, the user is not privileged and

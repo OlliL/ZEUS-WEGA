@@ -54,6 +54,7 @@ all: objs
 	cd libz8000 ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libdm ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
 	cd libp ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS)
+	cd libnet ; $(MAKE) MAKEARGS=$(MAKEARGS) VARIANT=$(VARIANT)
 
 install: objs
 	sh ../../mkdirs.sh $(PREFIX)/lib
@@ -77,6 +78,7 @@ install: objs
 	cd libz8000 ; $(MAKE) install PREFIX=$(PREFIX) VARIANT=$(VARIANT)
 	cd libdm ; $(MAKE) install PREFIX=$(PREFIX)
 	cd libp ; $(MAKE) install PREFIX=$(PREFIX)
+	cd libnet ; $(MAKE) install PREFIX=$(PREFIX) VARIANT=$(VARIANT)
 
 clean:
 	cd build/nonseg ; rm -f $(NOBJS)
@@ -95,6 +97,7 @@ clean:
 	cd libz8000 ; $(MAKE) clean
 	cd libdm ; $(MAKE) clean
 	cd libp ; $(MAKE) clean
+	cd libnet ; $(MAKE) clean
 
 # the loose objects of /lib: NOBJS in build/nonseg, SOBJS in build/seg (installed as scnvt.o, sdoprnt.o, smcrt0.o)
 objs: nonseg seg
@@ -110,7 +113,7 @@ seg: FORCE
 # members change size), in build/shipped-* of each library; `make shipinstall PREFIX=dir` installs them as make install
 # does (checkall puts them over the guest's root for make shipped of ../cmd). The old libraries (oldlibc ...) are not made.
 SHIPVARS = CC=cc SCC=scc CCZN=cc SCCW=scc CCZCN=cc SCCZC=scc CAS=cas BUILDDIR=shipped- SHIP=-DSHIPPED MKAR="sh ../../../shipar.sh" MKARN="sh ../../../shipar.sh" MKARS="sh ../../../shipar.sh" OLDH=
-SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcisam libacu libz8000 libdm libp
+SHIPLIBS = libc libl liby libm libPW libmp libtermlib libcurses libscreen libcisam libacu libz8000 libdm libp libnet
 
 shipped: FORCE
 	$(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPVARS) objs

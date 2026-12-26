@@ -108,6 +108,14 @@ extra console error logging.
 .B \-debug
 Disable driver dependent debugging code.
 .TP 15
+.B link0
+(ZEUS and WEGA, SLIP lines) Compress the heads of TCP (CSLIP, RFC 1144).
+.B "slattach \-c"
+does it.
+.TP 15
+.B \-link0
+Do not compress them (SLIP).
+.TP 15
 .BI netmask " mask"
 (Inet only)
 Specify how much of the address to reserve for subdividing

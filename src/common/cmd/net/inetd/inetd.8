@@ -306,8 +306,8 @@ to list TCPMUX services in
 Here are several example service entries for the various types of services:
 .sp
 .nf
-ftp           stream  tcp   nowait root  /usr/libexec/ftpd       ftpd -l
-ntalk         dgram   udp   wait   root  /usr/libexec/ntalkd     ntalkd
+ftp           stream  tcp   nowait root  /usr/lib/net/ftpd       ftpd -l
+ntalk         dgram   udp   wait   root  /usr/lib/net/ntalkd     ntalkd
 tcpmux/+date  stream  tcp   nowait guest /bin/date               date
 tcpmux/phonebook stream tcp nowait guest /usr/local/phonebook phonebook
 .br
@@ -317,7 +317,7 @@ The
 .B inetd
 server
 logs error messages using
-syslog(3).
+syslog(3). There is no log file on ZEUS and WEGA: what is an error or worse goes to the console, the rest nowhere.
 Important error messages and their explanations are:
 .sp
 \fIservice\fP/\fIprotocol\fP server failing (looping), service terminated.

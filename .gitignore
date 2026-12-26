@@ -35,6 +35,7 @@ vdef
 /src/wega/uts/inet/LIB1
 /src/wega/uts/inet/LIB2
 /src/common/lib/libnet/build/
+/src/common/lib/libnet/netcpp
 /src/common/head/bsd/net/
 /src/common/head/bsd/netinet/
 /src/common/head/bsd/sys/socket.h

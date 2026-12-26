@@ -420,7 +420,6 @@
 /prom
 /slink
 /vtzset
-/net/netcpp
 /net/ftpd/ftpcmd.c
 /net/telnet/telnet
 /net/ftp/ftp

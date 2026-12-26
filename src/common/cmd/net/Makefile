@@ -4,6 +4,7 @@
 #   /usr/bin       telnet, ftp, netstat, ping (ping with the rights of root)
 #   /etc           ifconfig, route, slattach, arp
 #   /usr/lib/net   inetd, telnetd, ftpd: the servers
+#   /usr/man       their pages; section 8 of BSD is M here
 #
 # Segmented are those that look into the kernel or deal with its addresses, the others have code and data apart (-i).
 #
@@ -13,11 +14,15 @@
 VARIANT = wega
 VDEF = -DWEGA
 SRCTOP = ../../..
-CPPD = ../cc/cpp
-HEAD = -I$(SRCTOP)/$(VARIANT)/head -I$(SRCTOP)/common/head
 # from the directory of a program
 INC = -DZ8000 -DINET $(VDEF) -I../../../head/bsd -I../$(SRCTOP)/$(VARIANT)/head -I../$(SRCTOP)/common/head
 LIBD = ../../lib/libnet
+# the preprocessor with more room; the library makes it
+NETCPP = $(LIBD)/netcpp
+
+MAN1 = telnet ftp netstat
+MANM = arp ftpd ifconfig inetd ping route slattach telnetd
+MAN5 = hosts networks protocols services
 
 SHELL = /bin/sh
 RUN = wrun
@@ -42,10 +47,15 @@ SEG = $(NETSO) arp/arp.o ifconfig/ifconfig.o route/route.o slattach/slattach.o
 PROGS = telnet/telnet ftp/ftp netstat/netstat ping/ping ifconfig/ifconfig route/route slattach/slattach arp/arp inetd/inetd \
 	telnetd/telnetd ftpd/ftpd
 
-all: headers $(LIB) $(PROGS)
+# one after the other, whatever -j says: the library makes the headers and netcpp
+all:
+	$(MAKE) $(NETCPP) $(LIB) $(SLIB)
+	$(MAKE) $(MAKEARGS) progs
 
-headers:
-	cd ../../head/bsd ; $(MAKE)
+progs: $(PROGS)
+
+$(NETCPP):
+	cd $(LIBD) ; $(MAKE) netcpp VARIANT=$(VARIANT) CC=$(CC)
 
 $(LIB) $(SLIB):
 	cd $(LIBD) ; $(MAKE) $(MAKEARGS) VARIANT=$(VARIANT) CC=$(CC) SCC=$(SCC) BUILDDIR=$(BUILDDIR) SHIP=$(SHIP)
@@ -113,22 +123,11 @@ ifconfig/ifconfig.o: ifconfig/ifconfig.c
 route/route.o: route/route.c
 slattach/slattach.o: slattach/slattach.c
 
-$(NONSEG): netcpp
+$(NONSEG): $(NETCPP)
 	sh ncc.sh "$(CC) $(CFLAGS)" `dirname $@`/`basename $@ .o` "$(INC)" "$(RUN)"
 
-$(SEG): netcpp
+$(SEG): $(NETCPP)
 	sh ncc.sh "$(SCC) $(CFLAGS)" `dirname $@`/`basename $@ .o` "-DSEG $(INC)" "$(RUN)"
-
-# the preprocessor with more room (as in ../../uts/net), to go when the compiler is improved after 3.3
-netcpp: $(CPPD)/cpp.c $(CPPD)/cpy.y $(CPPD)/yylex.c
-	sed 's/^\(# define SBSIZE\) 16000/\1 28000/' $(CPPD)/cpp.c > ncpp.c
-	cp $(CPPD)/yylex.c yylex.c
-	$(YACC) $(CPPD)/cpy.y
-	mv y.tab.c ncpy.c
-	$(CC) -O -c $(HEAD) ncpp.c
-	$(CC) -O -c $(HEAD) ncpy.c
-	$(CC) -o netcpp ncpp.o ncpy.o
-	rm -f ncpp.? ncpy.? yylex.c
 
 install: all
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/etc $(PREFIX)/usr/lib/net
@@ -136,8 +135,12 @@ install: all
 	chmod 4755 $(PREFIX)/usr/bin/ping
 	for f in ifconfig route slattach arp ; do cp $$f/$$f $(PREFIX)/etc/$$f ; $(STRIP) $(PREFIX)/etc/$$f ; chmod 755 $(PREFIX)/etc/$$f ; done
 	for f in inetd telnetd ftpd ; do cp $$f/$$f $(PREFIX)/usr/lib/net/$$f ; $(STRIP) $(PREFIX)/usr/lib/net/$$f ; chmod 755 $(PREFIX)/usr/lib/net/$$f ; done
+	sh ../../../mkdirs.sh $(PREFIX)/usr/man/man1 $(PREFIX)/usr/man/man5 $(PREFIX)/usr/man/manM
+	for f in $(MAN1) ; do cp $$f/$$f.1 $(PREFIX)/usr/man/man1/$$f.1 ; chmod 644 $(PREFIX)/usr/man/man1/$$f.1 ; done
+	for f in $(MAN5) ; do cp man5/$$f.5 $(PREFIX)/usr/man/man5/$$f.5 ; chmod 644 $(PREFIX)/usr/man/man5/$$f.5 ; done
+	for f in $(MANM) ; do sed '/^\.TH/s/ 8 / M /' $$f/$$f.8 > $(PREFIX)/usr/man/manM/$$f.M ; chmod 644 $(PREFIX)/usr/man/manM/$$f.M ; done
 
 clean:
-	rm -f $(PROGS) $(NONSEG) $(SEG) ftpd/ftpcmd.c netcpp ncpp.* ncpy.* yylex.c y.tab.* */n_*
+	rm -f $(PROGS) $(NONSEG) $(SEG) ftpd/ftpcmd.c y.tab.* */n_*
 
-.PHONY: all headers install clean
+.PHONY: all progs install clean

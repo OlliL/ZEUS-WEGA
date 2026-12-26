@@ -25,7 +25,7 @@ include Make.vars
 PARTS = bin.1 bin.2 usr.bin.1 usr.bin.2 usr.bin.3 etc lib usr.lib
 
 # single-file commands, each with its own compiler and its own libc (byte-identical with the original)
-SUBDIRS=	remote ps pstat csh sh adb cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub plz plz/cg plz/uimage plz/asm plz/sys units news queuer backend problems screen lex sed ctags awk comm.d zmenu learn games games/adv
+SUBDIRS=	remote ps pstat csh sh adb cc cas cc/cpp cc/cparse cc/codgen cc/popt cc/gopt dc ed make ld sld text sccs zsc cref spell lint ex me yacc more bc m4 error acct uucp tabset pub plz plz/cg plz/uimage plz/asm plz/sys units news queuer backend problems screen lex sed ctags awk comm.d zmenu learn games games/adv net
 
 all: single subdirs
 
@@ -91,6 +91,7 @@ shipped:
 		adb) X="LIBU=/usr/lib/libz8000.a LIBC=/lib/libc.a" ;; \
 		games/adv) X="CCV0Z=cc OPT=-O CRTLIB=crt0.o" ;; \
 		games) X="CRTLIB=crt0-craps.o OLDCURSES= LIBCURSES=/usr/lib/libcurses.a TERMLIB=/usr/lib/libtermlib.a" ;; \
+		net) X="BUILDDIR=shipped- YACC=yacc" ;; \
 		*) X="" ;; \
 		esac ; \
 		(cd $$d ; eval $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) $(SHIPT) '$(SHIPCC)' $$X) || exit 1 ; \
