@@ -12,12 +12,12 @@ level 500. Compared with the sources 2026-12-26. Measurements and the way to eac
 | [3 BSD and ours](#3-bsd-and-ours) | Where is the network joined to the kernel, there and here? | accepted 2026-12-26 |
 | [4 Grey box](#4-grey-box) | Which building blocks are there, and where do they touch the old kernel? | accepted 2026-12-26 |
 | [5 Sequences](#5-sequences) | What happens, in which order? | accepted 2026-12-26 |
-| [6 White box](#6-white-box) | What does each block look like inside? | 6.1 to 6.7 accepted 2026-12-26; 6.8 to 6.15 in review |
-| [7 Decisions](#7-decisions) | Why this way, and what was rejected? | in review |
+| [6 White box](#6-white-box) | What does each block look like inside? | accepted 2026-12-26 |
+| [7 Decisions](#7-decisions) | Why this way, and what was rejected? | accepted 2026-12-26 |
 | [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | accepted 2026-12-26; 8.4 has first results, the real machine is to be measured |
-| [9 Source tree, test, state](#9-source-tree-test-state) | Where does it stand, how is it built and tested, what is still open? | in review |
+| [9 Source tree, test, state](#9-source-tree-test-state) | Where does it stand, how is it built and tested, what is still open? | accepted 2026-12-26 |
 
-The states "accepted" are those of the concept; after the comparison with the sources all parts have changes.
+Accepted by the owner as a whole, after the comparison with the sources. What is changed in the network later is changed here too.
 
 ## 1 Introduction
 

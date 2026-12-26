@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 9 done; step 10, the concept document, is being written part by part (parts 1 to 5, 8 and 6.1 to 6.7 accepted; paused 2026-12-26). Beside the concept everything is written: the kernels of ZEUS and WEGA with the network, `sysgen`, library, programs, start-up ("The first kernel", "The first system"). TCP/IP and the programs have run under the emulator, each for itself; no kernel has booted. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2). Steps 1 to 12 done; the concept, `concepts/network.md`, is accepted (owner, 2026-12-26). The network is built for ZEUS and WEGA and has run in MAME on both, not on a real machine ("The first system"). Left: step 13, cutting what is open (`concepts/network.md` 9.5) into increments. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -59,13 +59,13 @@ Expected, to be proved in the concept:
 7. [x] **Pseudo terminals.** Done 2026-12-26: "Pseudo terminals" below.
 8. [x] **Interrupts and time.** Done 2026-12-26: "Interrupts, time and the kernel stack" below.
 9. [x] **The interfaces.** Done 2026-12-26: "SLIP" and "Ethernet" below.
-10. [ ] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with
+10. [x] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with
    pictures as SVG, drawn by `concepts/network/figures.py` (owner: no free boxes, no Mermaid). Overview and building blocks: block diagrams in the style of SysML, as in the WDC description of the S8000; sequences, structures and the states of
    TCP: sequence, class and state diagrams of UML. Structure (owner): 1 introduction, 2 black box, 3 BSD and ours side by side, 4 grey box, 5 sequences, 6 white box, 7 decisions, 8 performance, 9 test, tree and implementation (from steps 11 to 13).
    Written part by part, part 3 first; the owner reviews each part before the next one. Part 3 accepted 2026-12-26. The state of each part stands in the table at its head. Each increment of the implementation then keeps it true.
    This file stays the record of measurements and decisions.
-11. [ ] **How it is tested.** Written: `concepts/network.md` 9.4 (review open). The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
-12. [ ] **Where it stands in the tree.** Written: `concepts/network.md` 9.1 to 9.3 (review open). Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
+11. [x] **How it is tested.** Done 2026-12-26: `concepts/network.md` 9.4. The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
+12. [x] **Where it stands in the tree.** Done 2026-12-26: `concepts/network.md` 9.1 to 9.3. Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
 13. [ ] **The increments of the implementation.** Nearly all is built already; what is left stands in `concepts/network.md` 9.5, to be cut into increments with the owner. Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
 
 ## Segments and memory
@@ -686,7 +686,7 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 **Faults found by running it.** An argument through a pointer to a function is checked by nobody: `PRU_CONTROL`, `PRU_SOCKADDR` and `PRU_PEERADDR` gave an `int` where a pointer of 32 bits is expected (every ioctl of an interface, `getsockname`,
 `getpeername`). `raw_init()` was called by nobody, as BSD has it in the table of the UNIX domain (ping would have stopped the kernel). In the ftp of 2.11BSD the second transfer of a session closed the local file.
 
-**The concept and the code** were compared 2026-12-26; `concepts/network.md` and its pictures now say how it is built. Parts 7 (decisions) and 9 (source tree, test, state) are written; the review of the owner is open for them and for 6.8 to 6.15.
+**The concept and the code** were compared 2026-12-26; `concepts/network.md` and its pictures now say how it is built. Parts 7 (decisions) and 9 (source tree, test, state) are written; the owner has accepted the whole document (2026-12-26).
 
 **Open: `adb`** on a kernel with the network reads core files and the registers of a running program 512 bytes beside their place: issue #758, label `version:4.0` (fixed only with 4.0; owner: not now).
 
@@ -725,6 +725,7 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 
 ## Log
 
+- 2026-12-26: the concept document is complete (parts 7 and 9 added) and accepted by the owner.
 - 2026-12-26: `concepts/network.md` and its pictures compared with the sources and corrected; found: `adb` does not know the longer core file.
 - 2026-12-26: the network is a package of its own on both systems (ZEUS: `net` of `/etc/package`; WEGA: floppies net1, net2); without it `rc_csh` and `sysgen` know nothing of it. `mktape.py --changed` kept the rest of the last block of 3.21 for a file of another size: mended.
 - 2026-12-26: the programs of the network are in `/z/bin` on both systems (owner), PATH where it was missing.
