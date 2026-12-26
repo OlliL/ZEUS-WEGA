@@ -1,5 +1,5 @@
 {
- "commit": "47ce3513",
+ "commit": "6824f41ae",
  "defined_not_used": [],
  "modules": {
   "old/lib/libc/build/seg/a64l.o": {
@@ -2684,6 +2684,309 @@
   },
   "src/common/lib/libcurses/build/seg/unctrl.o": {
    "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/acct.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/alloc.o": {
+   "OLD_D1S": {
+    "_getfs": 11,
+    "_update": 10
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/break.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/debug.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {
+    "_debug": 54
+   },
+   "OLD_D25": {
+    "_debug": 54
+   },
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/fio.o": {
+   "OLD_D1S": {
+    "_falloc": 4
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/iget.o": {
+   "OLD_D1S": {
+    "_iput": 13,
+    "_itrunc": 13,
+    "_maknode": 4,
+    "_tloop": 7
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/lock.o": {
+   "OLD_D1S": {
+    "_deadlock": 10,
+    "_unlock": 12
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/machdep.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {
+    "_backup": 4
+   },
+   "OLD_D25": {
+    "_backup": 4
+   },
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/main.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/malloc.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/mkseg.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/nami.o": {
+   "OLD_D1S": {
+    "_schar": 4
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/pipe.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/prf.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {
+    "_printfv": 22
+   },
+   "OLD_D25": {
+    "_printfv": 22
+   },
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/rdwri.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/sig.o": {
+   "OLD_D1S": {
+    "_issig": 4
+   },
+   "OLD_D24": {
+    "_ptrace": 8
+   },
+   "OLD_D25": {
+    "_ptrace": 8
+   },
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {
+    "_core": 1
+   }
+  },
+  "src/common/uts/sys/slp.o": {
+   "OLD_D1S": {
+    "_sched": 34,
+    "_swapin": 4,
+    "_swtch": 23
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/srdwr.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/subr.o": {
+   "OLD_D1S": {
+    "_timeout": 4
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/sys1.o": {
+   "OLD_D1S": {
+    "_fork": 4
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/sys2.o": {
+   "OLD_D1S": {
+    "_saccess": 4
+   },
+   "OLD_D24": {
+    "_link": 11,
+    "_rdwr": 21
+   },
+   "OLD_D25": {
+    "_link": 11,
+    "_rdwr": 21
+   },
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/sys3.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {
+    "_smount": 15
+   },
+   "OLD_D25": {
+    "_smount": 15
+   },
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/sys4.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/sysent.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/text.o": {
+   "OLD_D1S": {
+    "_xfree": 12,
+    "_xumount": 4
+   },
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/trap.o": {
+   "OLD_D1S": {},
+   "OLD_D24": {},
+   "OLD_D25": {},
+   "OLD_D53": {},
+   "OLD_D57": {},
+   "OLD_D82": {},
+   "OLD_D8L": {}
+  },
+  "src/common/uts/sys/ureg.o": {
+   "OLD_D1S": {
+    "_ldsdr": 20
+   },
    "OLD_D24": {},
    "OLD_D25": {},
    "OLD_D53": {},

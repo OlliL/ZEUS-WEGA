@@ -29,7 +29,7 @@ ZEUS leads and stays byte-identical; the kernel of WEGA needs no byte identity.
 ## Steps
 
 1. [x] The differences of `src/zeus/uts/sys` and `src/wega/uts/sys`, file by file: newer in ZEUS, hardware, WEGA's own ("The differences" below; read from the sources, nothing built or tried).
-2. [ ] One `sys` at its common place, ZEUS byte-identical.
+2. [x] One `sys` at its common place, ZEUS byte-identical.
 3. [ ] WEGA's `dev` and `conf` on it; MAME, the corpora.
 
 ## The differences (step 1)
@@ -184,4 +184,6 @@ All differences of `sys` are decided (2026-12-25); what is built from them is st
   - `checkall.sh -b`: LIB1 and `/zeus` identical; only `etc/ttyconfig` differed: its frames depend on the number of names in the headers, one more with `ulong`; <pwd.h> and <time.h> instead of <sgtty.h> and <utmp.h>: identical.
   - MAME (p8000_16), the kernel of that run: multi-user start with the clock module, deep stack and signals (cc, scc), 40 files, floating point, core file, breakpoint and single step with adb, NMI key, `m m` and `m p` of the kernel
     debugger, timex, ps and pstat, raw disk, terminal. Swapping: 24 processes of 40000 bytes end with right data; 88 s, the kernel of WEGA 3.1 547 s (one run each), up to 21 processes both the same.
-    Not tested: raw floppy, the card of the second CPU (needs a real machine).
+    Raw floppy (`rfd196ds9`, read, written, read back; the block device read): only after a start from the start disk (180), after `X` the open fails, as in 3.1.
+    Not tested: the card of the second CPU (needs a real machine).
+  - The corpora of ps, pstat, killall, whodo, who, ff, kdb, fsdb, timex, ttyconfig, adb, sysgen, icheck, fsck, dcheck, ncheck, df, quot alone, shipped build: pass; marks for pstat, adb (the new structures and addresses, the registers 0) and fsdb (`lobyte`, #610).
