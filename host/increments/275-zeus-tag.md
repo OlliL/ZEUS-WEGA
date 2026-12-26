@@ -11,7 +11,7 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 ## Done when
 
 - The full run (CHECK-4) is green; both systems boot in MAME.
-- ZEUS builds itself in MAME (steps 7, 8).
+- WEGA and ZEUS build themselves in MAME (steps 10 to 12, the acceptance by the owner).
 - The changelog for `v3.21` is complete, checked against all commits; the tag; the release on GitHub with the artifacts (the push: the owner).
 
 ## Read first
@@ -29,20 +29,23 @@ Floppies of WEGA 3.21 (facts: Known):
 5. [ ] MAME: install WEGA 3.21 from the start disk and the 14 floppies (`host/release/installtest.py`), the disk against `expected-wega321.csv`.
 6. [ ] MAME: install the three package floppies with their INSTALL, start learn and a game.
 
-ZEUS:
-
-7. [ ] The native build of ZEUS on ZEUS in MAME; **the owner starts it himself** (owner 2026-12-26). From a copy of the disk `zeus-3.21-src` of 270 (MAME writes into it), in `/z/src`:
-   `make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
-8. [ ] Its install tree out of the image, against `expected-zeus321.csv`.
-
 Release:
 
-9. [ ] The changelog checked against all commits, its head moved on (ISS-9).
-10. [ ] The full run (CHECK-4).
-11. [ ] The images of the release from the final commit: `make release`; both systems boot in MAME.
-12. [ ] The one squashed merge of `zeus321` into `master` (`git merge --squash`, one commit); `git diff zeus321 master` is empty. `zeus321` stays as it is, with the whole history.
-13. [ ] The tag `v3.21` on that commit of `master`.
-14. [ ] The push (`master`, `zeus321`, the tag) and the release on GitHub with the ZIPs and `SHA256SUMS` (the push: the owner).
+7. [ ] The changelog checked against all commits, its head moved on (ISS-9).
+8. [ ] The full run (CHECK-4), repeated after a repair until it is green (owner 2026-12-26).
+9. [ ] The images of the release from that commit: `make release`; both systems boot in MAME.
+
+Acceptance, by the owner alone, before the merge (each takes more than 12 hours, also with `-nothrottle`; Claude never starts them, owner 2026-12-26); from a copy of the disk, MAME writes into it:
+
+10. [ ] The native build of WEGA in MAME, from disk 2 of the release, in `/z/src`: `make OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
+11. [ ] The native build of ZEUS in MAME, from the disk `zeus-3.21-src`, in `/z/src`: `make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
+12. [ ] Their install trees out of the images, against `expected-wega321.csv` and `expected-zeus321.csv`. A fault found here: repaired, then 8 and 9 again.
+
+The end:
+
+13. [ ] The one squashed merge of `zeus321` into `master` (`git merge --squash`, one commit); `git diff zeus321 master` is empty. `zeus321` stays as it is, with the whole history.
+14. [ ] The tag `v3.21` on that commit of `master`.
+15. [ ] The push (`master`, `zeus321`, the tag) and the release on GitHub with the ZIPs and `SHA256SUMS` (the push: the owner).
 
 ## Known: the floppies of WEGA 3.21
 
