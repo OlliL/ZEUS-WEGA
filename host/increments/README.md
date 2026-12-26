@@ -63,7 +63,7 @@ Numbered in steps of ten, so that an increment can be put in between (e.g. 105).
 | 280 | [ZEUS 3.21 UPDATE](280-zeus-update.md) | open (after 275) |
 | 300 | [ZEUS/WEGA 3.3: everything with the shipped compiler, libraries and headers; `old/` goes](300-shipped-toolchain.md) | open (after 280) |
 | 310 | [ZEUS/WEGA 3.3: the issues on GitHub](310-issues.md) | open (after 300) |
-| 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | active on the branch `zeus40` (the concept) |
+| 400 | [ZEUS/WEGA 4.0: the network of 2.11BSD](400-network.md) | active on the branch `zeus40` (the concept; kernel, programs and sysgen written, not booted) |
 
 ## For the next session (written 2026-12-24; take out what is done)
 

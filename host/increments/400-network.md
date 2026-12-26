@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 9 done; step 10, the concept document, is being written part by part (parts 1 to 5, 8 and 6.1 to 6.7 accepted; paused 2026-12-26). The kernel with the network compiles and links, nothing of it has run ("The first kernel"). Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 9 done; step 10, the concept document, is being written part by part (parts 1 to 5, 8 and 6.1 to 6.7 accepted; paused 2026-12-26). Beside the concept everything is written: the kernels of ZEUS and WEGA with the network, `sysgen`, library, programs, start-up ("The first kernel", "The first system"). TCP/IP and the programs have run under the emulator, each for itself; no kernel has booted. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -585,7 +585,47 @@ Measured with the shipped tools of ZEUS under the emulator:
 Local help until the compiler is improved: `netcpp` (cpp with a larger `SBSIZE`); `main.c` and `sys1.c` with the `scc` of ZEUS, as the symbol table of `sccvl` is too small. The network needs the `scc` of ZEUS 3.21:
 that of WEGA 3.1 stops at `ifaddr`, at the symbol table of `udp_usrreq.c` and the string table of `tcp_usrreq.c`, and gives a damaged `tcp_input.o` without a message. So the tools in the PATH come from `sh host/tools/wbin.sh DIR $ZEUS_ROOT $OLDROOT EMU`.
 
-Not done yet: CSLIP, `sysgen` and the device nodes, the programs and the library, `checkall`. The place in the tree is provisional (step 12).
+This was the first night's state; what followed is in the next chapter, which also replaces the places given here.
+
+## The first system
+
+2026-12-26, on the owner's word ("complete the net integration with all programs and sysgen for WEGA and ZEUS"; both have the compiler of 3.21).
+
+| Where | What |
+|---|---|
+| `src/common/uts/net` | our files between kernel and network, for both systems, and their Makefile |
+| `src/zeus/uts/inet`, `src/wega/uts/inet` | what is built with `INET`; `make install` puts the modules into `/usr/sys/inet`; `zeus.net`, `wega.net` |
+| `src/zeus/cmd/sysgen.c`, `src/wega/cmd/sysgen.sh` | the question about the network (ZEUS: also `sysgen -n`; WEGA: `make.net`) |
+| `src/common/lib/libnet`, `src/common/head/bsd` | `libnet.a`, `slibnet.a`: the calls, the resolver from `/etc/hosts`, signals and what else the programs of BSD need; their headers in `/usr/include/bsd` |
+| `src/common/cmd/net` | telnet, ftp, netstat, ping, ifconfig, route, slattach (`-c`: CSLIP), arp, inetd, telnetd, ftpd; man pages |
+| `src/common/etc` | hosts, networks, protocols, services, ftpusers, inetd.conf, netstart (called by `rc_csh`; the settings of the line are at its head) |
+| `compare/uts/netstack` | the TCP/IP of the kernel as a program under the emulator: `run.sh zeus DIR`, `run.sh wega DIR` |
+
+**What has run** (all under `z8k-emu`, nothing in MAME, as the owner asked):
+
+- The objects of the network of both kernels (`netstack`): UDP, ICMP echo, a refused connection, TCP with 20 to 40 KB in both directions, end of file; over loopback, over SLIP and CSLIP between two lines, with every 2503rd character wrong as well.
+  No mbuf is lost. The 20 KB took 26866 characters by SLIP, 22422 by CSLIP. Around them stand stand-ins for clock, `sleep`, files and characters: interrupts, the MMU, `USIZE` and the scheduler are not tested by it.
+- The programs as `make install` gives them, on the sockets of the host (`Z8K_NET=1`): inetd with its own services, a login through telnetd (TERM comes from the client), ftp and ftpd passive with binary and ascii files, directories, errors;
+  the active mode with an earlier build.
+- `sysgen` of both systems, asked for a network: it links a kernel. `netstart` with ZEUS's `/bin/sh` and stand-ins for the programs.
+- Without `INET` both kernels are the same as before, byte for byte.
+
+**What has only been compiled and linked:** the kernels as a whole (no boot), `select`, the signals of BSD and the pseudo terminals in the kernel, SLIP on a real line; ping, ifconfig, route, netstat, arp, slattach (they need the kernel).
+`checkall` has not run on this branch since.
+
+**Faults found by running it.** An argument through a pointer to a function is checked by nobody: `PRU_CONTROL`, `PRU_SOCKADDR` and `PRU_PEERADDR` gave an `int` where a pointer of 32 bits is expected (every ioctl of an interface, `getsockname`,
+`getpeername`). `raw_init()` was called by nobody, as BSD has it in the table of the UNIX domain (ping would have stopped the kernel). In the ftp of 2.11BSD the second transfer of a session closed the local file.
+
+**Where the code goes another way than the concept** (to go into `concepts/network.md` at the review):
+
+- One mask of held signals in `struct proc` (`p_sigmask`); the handlers and their masks are in `struct user`.
+- Pointers inside a structure of a nonsegmented program get their segment in one function, `netuaddr()`.
+- Commands of `ioctl` have 16 bits; size and direction are in a table of the library, not in the number.
+- A process has one group only, as in System III. There is no `vhangup`: telnetd ends the session by the hangup of the pseudo terminal.
+
+**Provisional, for the owner to decide:** the daemons in `/usr/lib/net`; no user is barred from telnet, ftp is closed to the super-user by `/etc/ftpusers`; the terminals of the ICP (ITTY) are not in a kernel with the network.
+
+**Local help, to go with the better compiler after 3.3:** `netcpp`; the kernel with the network takes the `scc` of 3.21 (`scc321`, `src/common/uts/net/scc.sh`), as no compiler of the tree can.
 
 ## Decisions
 
@@ -618,6 +658,7 @@ Not done yet: CSLIP, `sysgen` and the device nodes, the programs and the library
 
 ## Log
 
+- 2026-12-26: both systems, CSLIP, `sysgen`, library, programs and start-up; TCP/IP has run under the emulator ("The first system").
 - 2026-12-26: the kernel with the network compiles and links ("The first kernel"); the concept is paused.
 - 2026-12-26: step 9 done: SLIP as the second line discipline, the way of a packet from an NE2000 through `netproc`, wishes for the card.
 - 2026-12-26: step 8 done: the input of the network as a kernel process, as a stack of its own is not possible; the stack grows from 12 to 14 clicks.

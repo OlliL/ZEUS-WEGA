@@ -10,6 +10,57 @@ What has changed from one release to the next, nothing else. The entries stand b
   all known faults are in the [issues](https://github.com/OlliL/ZEUS-WEGA/issues).
 - "(ZEUS only)" or "(WEGA only)": concerns the build for this system.
 
+## 4.0
+
+In preparation: changes against 3.3. Tried under the emulator only, not yet on a machine.
+
+### common: src/common, the sources of both systems
+
+#### common/cmd
+
+##### New Features
+
+- **arp**, **ifconfig**, **netstat**, **ping**, **route** (new): set up the network and look at it.
+- **ftp** (new): copies files from and to other machines.
+- **inetd**, **ftpd**, **telnetd** (new): other machines can log in and copy files; inetd starts the servers named in /etc/inetd.conf. The super-user cannot use ftp (/etc/ftpusers).
+- **login**: in a session over the network TERM is the type the other side names.
+- **slattach** (new): makes a serial line an interface of the network, by SLIP or with `-c` by CSLIP (compressed heads).
+- **telnet** (new): a session on another machine.
+
+#### common/lib
+
+##### New Features
+
+- **libnet.a**, **slibnet.a** (new): sockets and the other calls of 2.11BSD for programs of one's own; the headers are in /usr/include/bsd.
+
+#### common/etc
+
+##### New Features
+
+- **netstart** (new): starts the network when the system comes up; the serial line, its speed and the addresses are set at its head. **hosts**, **networks**, **protocols**, **services**, **inetd.conf**, **ftpusers** (new): its tables.
+
+#### common/uts
+
+##### New Features
+
+- A kernel can be made with TCP/IP (IP, ICMP, UDP, TCP of 2.11BSD), SLIP and CSLIP, 8 pseudo terminals, `select` and the signals of BSD. It needs a machine with 1 MB; a kernel made without the network is the same as before.
+
+### zeus: src/zeus, the sources only ZEUS has
+
+#### zeus/cmd
+
+##### New Features
+
+- **sysgen**: asks whether the kernel is to have the network; `-n` answers yes. The terminals of an ICP are not available in such a kernel.
+
+### wega: src/wega, the sources only WEGA has
+
+#### wega/cmd
+
+##### New Features
+
+- **sysgen**: asks whether the kernel is to have the network.
+
 ## 3.21
 
 Programs and libraries not named here do what they did in WEGA 3.1. The version lines inside the programs (`what`) and the copyright are those of ZEUS now.

@@ -2703,3 +2703,15 @@ Language Zilog) is a family: PLZ/ASM (the assembler `as`) and PLZ/SYS (`plzsys`,
   split. The names of src/common/cmd/plz/asm come from there where the code pairs (increment 170).
 - **The tails**: as 0xb564.., plzsys 0xc8ba.., plzcg 0x352e.. share 18 to 40 instructions (a module at the end of the
   link, asm).
+
+## The network of 4.0 (increment 400, 2026-12-26)
+
+- **Arguments through a pointer to a function** (`pr_usrreq`, `pr_ctloutput`, `if_ioctl`): neither compiler nor `host/tools/netlint.py` checks them. A plain `0` or an `int` for a pointer shifts all that follow in the segmented ABI: cast every one.
+- **An executable of `sld -i`** (E611) with several segments has code and data segment by segment. The boot programs of both systems load it so; `z8k-emu` expects the code of all segments first (`compare/uts/netstack/reorder.py`).
+- **cpp**: `ccvz` and `sccvz` run the one of WEGA 3.1: names of macros differ in 8 characters only, and `SBSIZE` is too small for the headers of the network. `netcpp` (made in `lib/libnet` and `uts/inet`) is the cpp of 3.21 with more room.
+- **The compiler of the kernel with the network** is the `scc` of ZEUS 3.21, for WEGA too (`scc321` of `wbin.sh`, `src/common/uts/net/scc.sh`): `sccvz` stops at `main.c`, `sys1.c` (symbol table) and `tcp_usrreq.c` (string table),
+  that of WEGA 3.1 gives a damaged `tcp_input.o` without a message. Library and programs of the network are the same objects with `ccvz`, `sccvz` and with `cc`, `scc` of 3.21 (102 compared).
+- **The Makefiles of uts** know no sources of an object: after a change remove the object.
+- **Calls 128 to 153**: one argument, the address of the packed arguments; a kernel without the network answers EINVAL. A command of `ioctl` has 16 bits; its size and direction come from a table in the library.
+- **csh** runs a script that begins with `#` itself, any other by `/bin/sh`: `/etc/netstart` begins with `:`.
+- **z8k-emu**: `Z8K_NET=1` gives sockets of the host and pseudo terminals, `Z8K_SYSMODE=1` lets a program hold objects of the kernel (`ldctl` of fcw).
