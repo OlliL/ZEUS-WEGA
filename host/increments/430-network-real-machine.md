@@ -26,7 +26,7 @@ The network runs on an S8000 and a P8000, and its speed there is known. Then the
 
 1. [ ] What the owner needs: disk or tape and floppies, a short list of the tests with their commands, the other end on Linux (`slattach`).
 2. [ ] The tests, by the owner.
-3. [ ] The ideas of 8.3, one after the other, each measured before and after: the short way of the characters to be sent on a SLIP line (the one for received characters is done, 410), `clokint` and the disk interrupt with interrupts on earlier (loss at 19200 baud), two output queues, more output at once from the pseudo terminal.
+3. [ ] The ideas of 8.3, one after the other, each measured before and after: the short way of the characters to be sent on a SLIP line (the one for received characters is done, 410), the loss at 19200 baud (issue #759; on ZEUS the place is still to be found), two output queues, more output at once from the pseudo terminal.
 
 ## Decisions
 

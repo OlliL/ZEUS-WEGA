@@ -974,7 +974,7 @@ Also the escapes of SLIP are done there. Everything else goes the usual way in C
 | 19200 baud, sending | 8 % | the same | 9 % | the same |
 
 So 19200 baud can be used now on both systems, but not without loss: of about 500 packets some 16 came damaged, on ZEUS and on WEGA alike. TCP sent them again. The SIO keeps three characters, 2 ms at 19200 baud, and now and then interrupts are off longer than that. A test kernel
-that notes where they come on again showed two places, both in the kernel as it always was: the interrupt of the clock (its part once a second) and that of the disk. `netstat -i` does not count this loss, `netstat -s` does (bad checksums). At 9600 baud there is twice the time, and no sign of a loss was seen. What costs most is now sending: there each character still goes through the driver of the terminals, and its short way is an idea for later. In a flood of small packets the input queue is full before `netproc` gets the CPU, and the rest is dropped, as intended. The real machine may differ.
+that notes where they come on again showed the disk driver on WEGA (21 of 22 times; issue #759); on ZEUS the place was not looked for. `netstat -i` does not count this loss, `netstat -s` does (bad checksums). At 9600 baud there is twice the time, and no sign of a loss was seen. What costs most is now sending: there each character still goes through the driver of the terminals, and its short way is an idea for later. In a flood of small packets the input queue is full before `netproc` gets the CPU, and the rest is dropped, as intended. The real machine may differ.
 
 ## 9 Source tree, test, state
 
