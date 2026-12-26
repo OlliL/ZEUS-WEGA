@@ -379,6 +379,8 @@ option reaches them). Facts:
   bss) goes to the lowest segment number that is neither in use nor the start of a chain.
 - **`-Mt16 + x.o + -Md18 + x.o + -Mb19 + x.o +`** (measured 2026-12-25 with /bin/sld of ZEUS on a kernel link): only `x.o` goes there, the rest stays. Its commons
   (global arrays without a value) do not: they stay in the block of all commons; `static` arrays go to the `-Mb` segment.
+  With several files that are named after `-Mt` and again after `-Md`, the names must stand in the order of the alphabet: else `mlist_add` writes the segment to another file of the list and
+  that module lands beside the kernel, without a message (issue #94; measured 2026-12-26 with 30 modules, `src/zeus/uts/net/Makefile`).
 - **Placement.** Text: first fit over the chain. Data: first fit from the last segment of the chain that holds text on (so data does not
   fall back into an earlier segment). Bss of the files and the commons together form one block: if it fits behind the last segment it
   goes there, else it gets a segment of its own (the number above all used ones) when it fits into one segment, else it is split

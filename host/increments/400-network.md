@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 9 done; step 10, the concept document, is being written part by part. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 9 done; step 10, the concept document, is being written part by part (parts 1 to 5, 8 and 6.1 to 6.7 accepted; paused 2026-12-26). The kernel with the network compiles and links, nothing of it has run ("The first kernel"). Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -563,6 +563,30 @@ What the machine does when a port is read where no card is, is open: the driver 
 
 **Test without the card.** MAME has the DP8390 and an NE2000 for the ISA bus (`machine/dp8390.cpp`, `bus/isa/ne2000.cpp`): a card for the P8000 or S8000 in the owner's fork can be built from it before the real one exists.
 
+## The first kernel
+
+2026-12-26, in the night, on the owner's word: structure, sources and kernel prepared; the test is only that everything compiles. **Nothing has run**: no boot, no packet, no program that calls it.
+
+| Where | What |
+|---|---|
+| `src/common/uts/bsd/{h,net,netinet,sys}` | 2.11BSD, patch level 500; the first commit is unchanged, ours is under `#ifdef Z8000` |
+| `src/common/uts/bsd/machine` | headers in front of those of BSD (names, `u`, mbufs), `netsub.c` (copies, `sordwr`), `netasm.s` (`in_cksum`, `locc`, copies) |
+| `src/zeus/uts/net` | `netproc.c`, `netsys.c` (calls 128 to 153), `select.c`, `sigbsd.c`, `ttynet.c` (select and SLIP of a terminal), `tty_pty.c`; the Makefile makes `zeus.net` |
+| `src/zeus/uts/{sys,dev,conf}`, `src/zeus/head/sys`, `src/common/head/sys/signal.h` | the edge, under `#ifdef INET` |
+
+Measured with the shipped tools of ZEUS under the emulator:
+
+- `make` in `src/zeus/uts/net` gives `zeus.net`: no error, no open name; built twice, the same bytes.
+- Without `INET` the kernel is the same as before, byte for byte (136724 bytes, `cmp`).
+- `size`: 179198 + 19518 + 173250 = 371966 bytes, without the network 103934 + 16640 + 129536 = 250110: 121856 more, as step 1 expected (112640 and the kernel's own part).
+- Segments: 10 to 8AB0 and more, 11 to 70F8 and more, 12 (data), 13 (mbufs, 35200 bytes); nothing of the network lies in those of the kernel but its commons.
+- `netlint.py` over network and kernel: no argument of a wrong size in our files; `icmp_error` with 4 of 5 arguments is BSD's own.
+
+Local help until the compiler is improved: `netcpp` (cpp with a larger `SBSIZE`); `main.c` and `sys1.c` with the `scc` of ZEUS, as the symbol table of `sccvl` is too small. The network needs the `scc` of ZEUS 3.21:
+that of WEGA 3.1 stops at `ifaddr`, at the symbol table of `udp_usrreq.c` and the string table of `tcp_usrreq.c`, and gives a damaged `tcp_input.o` without a message. So the tools in the PATH come from `sh host/tools/wbin.sh DIR $ZEUS_ROOT $OLDROOT EMU`.
+
+Not done yet: CSLIP, `sysgen` and the device nodes, the programs and the library, `checkall`. The place in the tree is provisional (step 12).
+
 ## Decisions
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
@@ -594,6 +618,7 @@ What the machine does when a port is read where no card is, is open: the driver 
 
 ## Log
 
+- 2026-12-26: the kernel with the network compiles and links ("The first kernel"); the concept is paused.
 - 2026-12-26: step 9 done: SLIP as the second line discipline, the way of a packet from an NE2000 through `netproc`, wishes for the card.
 - 2026-12-26: step 8 done: the input of the network as a kernel process, as a stack of its own is not possible; the stack grows from 12 to 14 clicks.
 - 2026-12-26: step 7 done: the pty driver of BSD on our terminal code; what `login` and `telnetd` need.
