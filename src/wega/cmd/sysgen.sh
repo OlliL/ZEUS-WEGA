@@ -201,17 +201,21 @@ d1:
 endif
 
 set mk=make.wega
-if ( -e ../inet/make.net ) then
+set new=`pwd`/wega
+if ( -e /z/net/make.net ) then
 	echo -n "Do you want to support the network (TCP/IP) ? : "
 	set i=`gets`
-	if ($i == 'y') set mk=../inet/make.net
+	if ($i == 'y') then
+		set mk=/z/net/make.net
+		set new=/z/net/wega
+	endif
 endif
 
 echo New wega is building now !  Wait a minute !
 
 make -i -f $mk
 if ($status == 0) then
-	echo New wega : `pwd`/wega
+	echo New wega : $new
 endif
 echo
 echo New boot is building now !

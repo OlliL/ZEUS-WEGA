@@ -120,10 +120,10 @@ usr/man/manM/sysgen.M
 usr/man/manM/telnetd.M
 usr/sys/conf/conf1.o
 usr/sys/conf/z.c
-usr/sys/inet/LIB1
-usr/sys/inet/LIB2
-usr/sys/inet/conf1.o
-usr/sys/inet/mch.o
-usr/sys/inet/netinet.o
-usr/sys/inet/netmbuf.o
-usr/sys/inet/netsock.o
+z/net/LIB1
+z/net/LIB2
+z/net/conf1.o
+z/net/mch.o
+z/net/netinet.o
+z/net/netmbuf.o
+z/net/netsock.o

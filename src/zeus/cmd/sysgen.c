@@ -13,7 +13,7 @@ char	zd = 0;
 char	md = 0;
 char	vermade = 0;		/* ver.o was not there: made and removed */
 char	zmade = 0;		/* the same for z.o */
-char	net = 0;		/* the network is wanted (ZEUS 4.0): the modules of ../inet */
+char	net = 0;		/* the network is wanted (ZEUS 4.0): the modules of /z/net */
 char	machine[] = "ZEUS8000";	/* not used */
 char	name[80] = "zeus";
 
@@ -54,8 +54,8 @@ char	objs[1200];		/* its modules */
 char	type[4];
 
 /* the segments of the network: code 16 and 17, data 18, mbufs 19 */
-char	*netseg = "-Mt16 + ../inet/netinet.o + -Mt17 + ../inet/netmbuf.o ../inet/netsock.o + -Md18 + ../inet/netinet.o ../inet/netmbuf.o ../inet/netsock.o + -Mb19 + ../inet/netmbuf.o + ";
-char	*netlib = " ../inet/LIB1 ../inet/LIB2 ../inet/netinet.o ../inet/netmbuf.o ../inet/netsock.o ";
+char	*netseg = "-Mt16 + /z/net/netinet.o + -Mt17 + /z/net/netmbuf.o /z/net/netsock.o + -Md18 + /z/net/netinet.o /z/net/netmbuf.o /z/net/netsock.o + -Mb19 + /z/net/netmbuf.o + ";
+char	*netlib = " /z/net/LIB1 /z/net/LIB2 /z/net/netinet.o /z/net/netmbuf.o /z/net/netsock.o ";
 
 int	clean();
 
@@ -113,8 +113,10 @@ usage:
 		if (net == 0)
 			network();
 	}
-	if (net && access("../inet/LIB1", 4) == -1) {
-		printf("sysgen: the modules of the network are not in ../inet\n");
+	if (net && strcmp(name, "zeus") == 0)
+		strcpy(name, "/z/net/zeus");	/* /usr has no room for it */
+	if (net && access("/z/net/LIB1", 4) == -1) {
+		printf("sysgen: the modules of the network are not in /z/net\n");
 		exit(1);
 	}
 	configure();
@@ -186,7 +188,7 @@ configure()
 	strcat(command, " -e start -X -i -Ms62 ");
 	if (net)
 		strcat(command, netseg);
-	strcat(objs, net ? "z.o ../inet/mch.o ver.o ../fpe/fpe.o " : "z.o mch.o ver.o ../fpe/fpe.o ");
+	strcat(objs, net ? "z.o /z/net/mch.o ver.o ../fpe/fpe.o " : "z.o mch.o ver.o ../fpe/fpe.o ");
 	if (dflag == 0) {
 		for (;;) {
 			printf("\nDo you have a nine track ");
@@ -252,7 +254,7 @@ configure()
 			}
 		}
 		if (icp) {
-			strcat(command, net ? "event.icp.o ../inet/conf1.o conf2.icp.o " : "event.icp.o conf1.o conf2.icp.o ");
+			strcat(command, net ? "event.icp.o /z/net/conf1.o conf2.icp.o " : "event.icp.o conf1.o conf2.icp.o ");
 			strcat(objs, "../icp/zpd/icp.o ");
 			if (net) {
 				/* itty.o is compiled for the terminals of a kernel without the network */
@@ -269,7 +271,7 @@ configure()
 			protocol(aptt, apto, aptd);
 			protocol(bs3t, bs3o, bs3d);
 		} else {
-			strcat(command, net ? "event.nicp.o ../inet/conf1.o conf2.nicp.o " : "event.nicp.o conf1.o conf2.nicp.o ");
+			strcat(command, net ? "event.nicp.o /z/net/conf1.o conf2.nicp.o " : "event.nicp.o conf1.o conf2.nicp.o ");
 			noicp();
 		}
 		printf("\nDo you wish to add any ");
@@ -299,7 +301,7 @@ configure()
 	} else {
 		strcat(command, "event.nicp.o ");
 		strcat(objs, "../dev/mt.d.o ../dev/lpr.o ../dev/ct.o ");
-		strcat(objs, net ? "../inet/conf1.o conf2.nicp.o " : "conf1.o conf2.nicp.o ");
+		strcat(objs, net ? "/z/net/conf1.o conf2.nicp.o " : "conf1.o conf2.nicp.o ");
 		noicp();
 	}
 	if (md)

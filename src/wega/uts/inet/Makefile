@@ -23,7 +23,7 @@ AR = ar
 SLD = sld
 CFLAGS = -O
 PREFIX = /
-IDIR = $(PREFIX)/usr/sys/inet
+IDIR = $(PREFIX)/z/net
 
 # compiled again: they know the terminal, the user structure or a process
 DEVZ = mem.o sys.o tty.o tt0.o partab.o

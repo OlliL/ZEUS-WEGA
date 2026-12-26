@@ -28,7 +28,10 @@ The resulting kernel file is named zeus unless the
 option is used.
 .PP
 The question about the network (TCP/IP) decides whether the kernel gets it:
-the kernel is then linked with the modules of /usr/sys/inet and is about 110 Kbytes larger.
+the kernel is then linked with the modules of /z/net and is about 110 Kbytes larger.
+It is made there too, as /z/net/zeus, unless
+.B -f
+names another file: /usr has no room for it.
 With the
 .B -n
 option the network is taken without the question, also together with
@@ -64,7 +67,7 @@ is for the Model 31 Plus.
 .br
 /usr/sys/h/sysparm.h
 .br
-/usr/sys/inet
+/z/net
 .SH DIAGNOSTICS  
 The user must have write permission in /usr/sys/conf.
 .SH SEE ALSO

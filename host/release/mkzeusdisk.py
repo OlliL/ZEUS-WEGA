@@ -6,7 +6,7 @@
 The disk is the SMD disk of 128 MB of the model 31 Plus (1024 cylinders, 8 heads, 32 sectors). What the programs do that install
 ZEUS there (host/mame/zeus_install.py runs them in MAME), in their order:
   sawbz      block 0: the table of the virtual disks, the root, swap and pipe devices
-  samkfs     the root (10000 blocks) and /usr (16000), interleave 16, 256 blocks in a cylinder
+  samkfs     the root (8000 blocks) and /usr (12000), interleave 16, 256 blocks in a cylinder
   sarestor   files 5 and 6 into the root, 7 and 8 into /usr: the inodes keep their numbers and times
   makenewfs  the devices of other disks out of /dev, the links usr, swap, root, tmp, z; the labels; /tmp and /z with lost+found;
              its own mode 000
@@ -29,7 +29,7 @@ import wegafs as W  # noqa: E402
 import zeustape as Z  # noqa: E402
 
 BLOCKS, CYLINDER, INTERLEAVE = 262144, 256, 16
-PARTS = (('usr', 0, 16000), ('swap', 16000, 3200), ('root', 19200, 10000), ('tmp', 29200, 6000), ('z', 35200, 226944))	# smd0 to smd4
+PARTS = (('usr', 0, 12000), ('swap', 12000, 3200), ('root', 15200, 8000), ('tmp', 23200, 4000), ('z', 27200, 234944))	# smd0 to smd4
 MAJOR = 8			# the block device smd
 PACKAGES = 'acct gopt learn sccs zmenu voldump plzasm games crash'.split()	# files 9 to 17 of the tape
 SLOTS = 318			# the files makenewfs makes and removes in lost+found

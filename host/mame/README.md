@@ -42,7 +42,7 @@ By hand, in a window (MAME writes into the disk: take a copy):
 
     mame s8000 -window -rompath $MAME_S8000/roms -cfg_directory $MAME_S8000 -hard1 COPY.chd
 
-The way: "Press START to Load System": the button START (`+` of the number pad); the monitor tests the hardware and loads `stand/boot`, that `smd(0,19200)zeus`; fsck; the date (RETURN takes the last one), the
+The way: "Press START to Load System": the button START (`+` of the number pad); the monitor tests the hardware and loads `stand/boot`, that `smd(0,15200)zeus`; fsck; the date (RETURN takes the last one), the
 time (HH:MM, must be given), `login:` zeus, password jupiter. The boot program of the disk has the sum of ours; its kernel was made with sysgen for the model 31 Plus and is not `/zeus` of the release.
 
 ## The network of 4.0 (increment 400)

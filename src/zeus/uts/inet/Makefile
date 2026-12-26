@@ -21,7 +21,7 @@ AR = ar
 SLD = sld
 CFLAGS = -O
 PREFIX = /
-IDIR = $(PREFIX)/usr/sys/inet
+IDIR = $(PREFIX)/z/net
 
 DEV = bio.o sio.o cio.o mem.o sys.o tty.o tt0.o clist.o partab.o udev1.o udev2.o udev3.o udev4.o udev5.o udev6.o ctdump.o
 CONF = conf1.o mch.o

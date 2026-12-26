@@ -27,6 +27,10 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 - **slattach** (new): makes a serial line an interface of the network, by SLIP or with `-c` by CSLIP (compressed heads).
 - **telnet** (new): a session on another machine.
 
+##### Changed Behaviour
+
+- **man**, **makewhatis**, **whereis**: find and read manual pages packed by pack (NAME.z) too. The pages are installed packed, which leaves about 900 blocks of /usr more free.
+
 #### common/lib
 
 ##### New Features
@@ -51,11 +55,11 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 
 ##### New Features
 
-- **sysgen**: asks whether the kernel is to have the network; `-n` answers yes. The terminals of an ICP are not available in such a kernel.
+- **sysgen**: asks whether the kernel is to have the network; `-n` answers yes. Such a kernel is made in /z/net and is called /z/net/zeus unless `-f` names it. The terminals of an ICP are not available in such a kernel.
 
 ##### Changed Behaviour
 
-- **sawbz**, **sarestor** (on the tape), **makenewfs**: a new installation on a disk of 26 MB or more gets a root of 10000 blocks (before: 6000) and a /usr of 16000 (before: 12000), room to make kernels with the network; /z is 8000 blocks smaller. The root begins at block 19200, not 15200: who types the kernel at the boot prompt types `smd(0,19200)zeus`. A disk already installed keeps its layout.
+- **sawbz**, **sarestor** (on the tape), **makenewfs**: a new installation on a disk of 26 MB or more gets a root of 8000 blocks (before: 6000), room for the kernel with the network; /tmp has 4000 (before: 6000). /usr, /z and the start of the root (`smd(0,15200)zeus`) are as before.
 
 ### wega: src/wega, the sources only WEGA has
 
@@ -63,7 +67,11 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 
 ##### New Features
 
-- **sysgen**: asks whether the kernel is to have the network.
+- **sysgen**: asks whether the kernel is to have the network. Such a kernel is made in /z/net and is called /z/net/wega.
+
+##### Changed Behaviour
+
+- **new.install**: leaves the manual pages packed; man reads them so (about 1000 blocks of /usr stay free).
 
 #### wega/uts
 

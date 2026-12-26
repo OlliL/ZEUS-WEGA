@@ -24,7 +24,8 @@ angelegt.
 .PP
 Auf die Frage nach dem Netzwerk hin erhaelt der Kern TCP/IP und SLIP
 .RI ( slattach (M)).
-Er braucht etwa 140 KByte Speicher mehr als der Kern ohne Netzwerk.
+Er braucht etwa 140 KByte Speicher mehr als der Kern ohne Netzwerk
+und entsteht als /z/net/wega.
 .SH DATEIEN
 /etc/sysgen			dieses Programm
 .br
@@ -36,7 +37,7 @@ Er braucht etwa 140 KByte Speicher mehr als der Kern ohne Netzwerk.
 .br
 /usr/sys/h/ver.h
 .br
-/usr/sys/inet			Moduln und make.net fuer einen Kern mit Netzwerk
+/z/net			Moduln und make.net fuer einen Kern mit Netzwerk
 .SH DIAGNOSTIK  
 Der Benutzer muss Schreiberlaubnis fuer das Directory
 .I /usr/sys/conf

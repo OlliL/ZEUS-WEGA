@@ -1,11 +1,11 @@
 # make.net: the kernel of WEGA with the network, for sysgen (as make.wega without it); runs in /usr/sys/conf.
 # Segments of the network: code 16 and 17, data 18, mbufs 19.
 CC = scc
-I = ../inet
+I = /z/net
 LIBS = $(I)/LIB1 $(I)/LIB2 $(I)/netinet.o $(I)/netmbuf.o $(I)/netsock.o
 
-wega:	wparnet.o event.o $(I)/mch.o $(I)/u.o ver.o fpe.o $(I)/conf.o $(LIBS)
-	sld -Ns -o wega -e start -X -i -Ms62 -Mt16 + $(I)/netinet.o + -Mt17 + $(I)/netmbuf.o $(I)/netsock.o + -Md18 + $(I)/netinet.o $(I)/netmbuf.o $(I)/netsock.o + -Mb19 + $(I)/netmbuf.o + wparnet.o event.o $(I)/mch.o $(I)/u.o ver.o fpe.o $(I)/conf.o $(LIBS)
+$(I)/wega:	wparnet.o event.o $(I)/mch.o $(I)/u.o ver.o fpe.o $(I)/conf.o $(LIBS)
+	sld -Ns -o $(I)/wega -e start -X -i -Ms62 -Mt16 + $(I)/netinet.o + -Mt17 + $(I)/netmbuf.o $(I)/netsock.o + -Md18 + $(I)/netinet.o $(I)/netmbuf.o $(I)/netsock.o + -Mb19 + $(I)/netmbuf.o + wparnet.o event.o $(I)/mch.o $(I)/u.o ver.o fpe.o $(I)/conf.o $(LIBS)
 	rm -f ver.o ver.c wparnet.c
 
 wparnet.o:	wpar.c ../h/sysparm.h ../h/mdsize.h ../h/ver.h
