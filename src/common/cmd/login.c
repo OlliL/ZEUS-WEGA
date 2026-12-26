@@ -287,6 +287,10 @@ setenv()
 	strcat(term, type);
 	for (i = 0; i < NENV; i++)
 		if ((ep = findenv(newenv[i])) != 0)
+#ifdef INET
+			/* a session over the network: telnetd has the type from the other side */
+			if (newenv[i] != term || strncmp(strrchr(ttyn, '/')+1, "ttyp", 4) != 0)
+#endif
 			*ep = newenv[i];
 }
 

@@ -173,7 +173,7 @@ od: crt0-od.o od.o $(LIBC_V3)
 # utscan: the lseek offset as -(long)(char *)sizeof(wtmp): the pointer cast keeps the constant from cparse's folding,
 # so the original negates 20L at run time (compare/login/findings.json).
 login.o: login.c
-	$(CCVZ) $(CFLAGS) -c $(INC) login.c
+	$(CCVZ) $(CFLAGS) -c -DINET $(INC) login.c
 
 ttytype.o: ttytype.c
 	$(CCVZ) $(CFLAGS) -c $(INC) ttytype.c
