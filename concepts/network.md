@@ -26,11 +26,9 @@ memory and its own stack. Kernel and network call each other through two small g
 The Z8001 has segments, so this split is not needed. Here the network is **a part of the one kernel**, in segments of its own, and the two sides call each other directly. The protocols themselves (sockets, TCP, UDP, IP) stay the code
 of BSD. What changes is the edge: the places where the network meets the rest of the kernel.
 
-There are eleven such places. They have the same numbers in the pictures in detail (3.3) and in the table (3.4).
+There are eleven such places. They have the same numbers in the pictures and in the table (3.7).
 
 ### 3.2 The overview
-
-Grey: the kernel. Blue: the network of BSD. Green: new.
 
 ```mermaid
 flowchart TB
@@ -70,125 +68,262 @@ flowchart TB
     class BP,BH,ZP,ZH out
 ```
 
-### 3.3 The two pictures in detail
+The colours in all pictures of this part:
 
-From top to bottom: programs, kernel, network, hardware. Solid arrows are calls, dotted arrows lead from or to the hardware. The numbers are those of the table in 3.4.
+| Colour | Meaning |
+|---|---|
+| white | outside of the kernel: programs, hardware |
+| grey | the kernel, as it is |
+| yellow | exists in our kernel and gets an extension |
+| green | new in our kernel |
+| blue | the network of BSD |
 
-**2.11BSD.** Grey: the kernel of BSD. Blue: the network of BSD.
+### 3.3 Who uses what
+
+The same in 2.11BSD and in our system, only the colours are ours.
 
 ```mermaid
 flowchart TB
-    P1["Programs: telnet, ftp, inetd, telnetd, ftpd"]
-    subgraph K1["Kernel /unix"]
-        TT1["Terminal driver<br/>line discipline 4"]
-        SC1["System calls<br/>one table: sysent"]
-        PT1["Pseudo terminals"]
-        FI1["Files: read, write ...<br/>table Fops"]
-        SE1["select"]
-        SV1["Services: sleep,<br/>wakeup, signals"]
-        IN1["Start<br/>loads /netnix"]
-        CK1["Clock<br/>timeout"]
-        TR1["Software interrupt"]
+    subgraph U["Programs"]
+        C["telnet, ftp"]
+        I["inetd<br/>waits for connections,<br/>starts the servers"]
+        F["ftpd"]
+        T["telnetd<br/>one for each user"]
+        L["login, shell, vi ...<br/>of the user from outside"]
     end
-    subgraph N1["Network /netnix"]
-        Q1["Input queue, netintr"]
-        SO1["Sockets and mbufs"]
-        PR1["TCP, UDP, IP, ICMP"]
-        SL1["SLIP<br/>if_sl.c"]
-        ET1["ARP and Ethernet<br/>if_ether.c, if_de.c ..."]
+    subgraph K["Kernel"]
+        S["Sockets"]
+        P["Pseudo terminal ⑪<br/>master ptyp0, slave ttyp0"]
     end
-    SER1["Serial line"]
-    ETH1["Ethernet card"]
-    P1 --> SC1
-    SC1 -->|"⑪"| PT1
-    SC1 --> FI1
-    SC1 --> SE1
-    SC1 -->|"① KScall"| SO1
-    FI1 -->|"② KScall"| SO1
-    SE1 -->|"③ KScall"| SO1
-    SO1 -->|"④ SKcall"| SV1
-    IN1 -->|"⑩ netstart"| SO1
-    CK1 -->|"⑤ timers: KScall"| PR1
-    TR1 -->|"⑥ received packets"| Q1
-    Q1 --> PR1
-    SO1 <--> PR1
-    PR1 --> SL1
-    PR1 --> ET1
-    TT1 <-->|"⑧ characters"| SL1
-    SL1 --> Q1
-    ET1 --> Q1
-    TT1 <-.-> SER1
-    ET1 <-.->|"⑨ packets, interrupt"| ETH1
-
+    N["TCP, UDP, IP and<br/>the interfaces"]
+    C <--> S
+    I <--> S
+    F <--> S
+    T <--> S
+    T <-->|"master"| P
+    P <-->|"slave: looks like<br/>a terminal"| L
+    S <--> N
     classDef kern fill:#d9d9d9,stroke:#555555,color:#000000
-    classDef bsd fill:#cfe2ff,stroke:#2f5fa8,color:#000000
-    classDef out fill:#ffffff,stroke:#555555,color:#000000
-    class TT1,SC1,PT1,FI1,SE1,SV1,IN1,CK1,TR1 kern
-    class Q1,SO1,PR1,SL1,ET1 bsd
-    class P1,SER1,ETH1 out
-```
-
-**ZEUS and WEGA 4.0.** Yellow: exists in our kernel and gets an extension. Green: new in our kernel. Blue: the code of BSD, changed only where it does not work otherwise.
-
-```mermaid
-flowchart TB
-    P2["Programs: telnet, ftp, inetd, telnetd, ftpd"]
-    subgraph K2["Kernel as it was"]
-        TT2["Terminal driver<br/>line discipline 1"]
-        SC2["System calls<br/>second table from 128 on"]
-        PT2["Pseudo terminals"]
-        FI2["Files: read, write ...<br/>field f_type"]
-        SE2["select"]
-        SV2["Services: sleep,<br/>wakeup, signals"]
-        IN2["Start<br/>main"]
-        CK2["Clock<br/>timeout"]
-        TR2["Kernel process<br/>netproc"]
-    end
-    subgraph N2["Network"]
-        Q2["Input queue"]
-        SO2["Sockets and mbufs"]
-        PR2["TCP, UDP, IP, ICMP"]
-        SL2["SLIP<br/>if_sl.c"]
-        ET2["ARP and Ethernet<br/>if_ether.c, later if_ne.c"]
-    end
-    SER2["Serial line"]
-    ETH2["Ethernet card, later"]
-    P2 --> SC2
-    SC2 -->|"⑪"| PT2
-    SC2 --> FI2
-    SC2 --> SE2
-    SC2 -->|"① call"| SO2
-    FI2 -->|"② call"| SO2
-    SE2 -->|"③ call"| SO2
-    SO2 -->|"④ call"| SV2
-    IN2 -->|"⑩ netstart"| SO2
-    CK2 -->|"⑤ timers: wakeup"| TR2
-    TR2 -->|"⑥ received packets"| Q2
-    TR2 -->|"⑤ timers"| PR2
-    Q2 --> PR2
-    SO2 <--> PR2
-    PR2 --> SL2
-    PR2 --> ET2
-    TT2 <-->|"⑧ characters"| SL2
-    SL2 --> Q2
-    ET2 --> Q2
-    TT2 <-.-> SER2
-    ET2 <-.->|"packets"| ETH2
-    ETH2 -.->|"⑨ interrupt: wakeup"| TR2
-
+    classDef adapt fill:#ffe8a3,stroke:#a87b00,color:#000000
     classDef own fill:#c8ecc8,stroke:#2e7d32,color:#000000
     classDef bsd fill:#cfe2ff,stroke:#2f5fa8,color:#000000
     classDef out fill:#ffffff,stroke:#555555,color:#000000
-    classDef adapt fill:#ffe8a3,stroke:#a87b00,color:#000000
-    class TT2,SC2,FI2,SV2,IN2,CK2 adapt
-    class PT2,SE2,TR2 own
-    class Q2,SO2,PR2,SL2,ET2 bsd
-    class P2,SER2,ETH2 out
+    class C,I,F,T,L out
+    class S,N bsd
+    class P own
 ```
 
-Number ⑦ is not in the pictures, as it is no call but a rule: how data that two sides use at the same time are protected.
+The pseudo terminal has no tie to the network. The two meet in `telnetd` only: what comes from the socket it writes to the master, what the programs of the user print it reads there and sends to the socket.
+It waits for both at the same time with `select`; so does `inetd` for all its services.
 
-### 3.4 The eleven places
+### 3.4 Where the network is joined to the kernel
+
+Here the network is one box; its inside does not matter yet. Each arrow is one place where kernel and network meet, the numbers are those of the table in 3.7. An arrow points from the one who calls to the one who is called. ④ is drawn without an arrow, as there the network is the one that calls.
+
+**2.11BSD**
+
+```mermaid
+flowchart LR
+    subgraph K["Kernel /unix"]
+        SC["System calls<br/>table sysent"]
+        FI["Files: read, write, close<br/>table Fops"]
+        SE["select"]
+        SV["sleep, wakeup, signals"]
+        IN["Start of the system"]
+        TT["Terminal driver"]
+        CK["Clock"]
+        TR["Software interrupt"]
+    end
+    ETH["Ethernet card"]
+    NET["Network /netnix"]
+    SC -->|"①"| NET
+    FI -->|"②"| NET
+    SE -->|"③"| NET
+    SV ---|"④ called by the network"| NET
+    IN -->|"⑩"| NET
+    TT <-->|"⑧ SLIP"| NET
+    CK -->|"⑤ timers"| NET
+    TR -->|"⑥ received packets"| NET
+    ETH -->|"⑨"| NET
+    classDef kern fill:#d9d9d9,stroke:#555555,color:#000000
+    classDef adapt fill:#ffe8a3,stroke:#a87b00,color:#000000
+    classDef own fill:#c8ecc8,stroke:#2e7d32,color:#000000
+    classDef bsd fill:#cfe2ff,stroke:#2f5fa8,color:#000000
+    classDef out fill:#ffffff,stroke:#555555,color:#000000
+    class SC,FI,SE,SV,IN,TT,CK,TR kern
+    class NET bsd
+    class ETH out
+```
+
+**ZEUS and WEGA 4.0**
+
+```mermaid
+flowchart LR
+    subgraph K["Kernel"]
+        SC["System calls<br/>second table from 128 on"]
+        FI["Files: read, write, close<br/>field f_type"]
+        SE["select"]
+        SV["sleep, wakeup, signals"]
+        IN["Start of the system"]
+        TT["Terminal driver"]
+        CK["Clock"]
+        NP["netproc<br/>process of the kernel"]
+    end
+    ETH["Ethernet card"]
+    NET["Network"]
+    SC -->|"①"| NET
+    FI -->|"②"| NET
+    SE -->|"③"| NET
+    SV ---|"④ called by the network"| NET
+    IN -->|"⑩"| NET
+    TT <-->|"⑧ SLIP"| NET
+    CK -->|"⑤ wakes"| NP
+    ETH -->|"⑨ wakes"| NP
+    NP -->|"⑤ timers<br/>⑥ received packets"| NET
+    classDef kern fill:#d9d9d9,stroke:#555555,color:#000000
+    classDef adapt fill:#ffe8a3,stroke:#a87b00,color:#000000
+    classDef own fill:#c8ecc8,stroke:#2e7d32,color:#000000
+    classDef bsd fill:#cfe2ff,stroke:#2f5fa8,color:#000000
+    classDef out fill:#ffffff,stroke:#555555,color:#000000
+    class SC,FI,SV,IN,TT,CK adapt
+    class SE,NP own
+    class NET bsd
+    class ETH out
+```
+
+The difference one sees at once: here clock and card do not call the network but wake `netproc`, and that does the work.
+
+⑦ is not in the pictures, as it is no call but a rule: how data that two sides use at the same time are protected. ⑪, the pseudo terminal, is in 3.3.
+
+### 3.5 A packet goes out
+
+By SLIP, from the `write` of a program to the line. Boxes with round ends are queues or buffers, where data wait.
+
+```mermaid
+flowchart TB
+    subgraph B["2.11BSD"]
+        direction TB
+        B0["Program: write"]
+        B1["Files"]
+        B2(["Send buffer of the socket"])
+        B3["TCP and IP<br/>make packets"]
+        B4(["Output queue of the interface<br/>if_snd, 15 packets"])
+        B5["SLIP: slstart"]
+        B6(["Output queue of the terminal"])
+        B7["Terminal driver"]
+        B8["Serial line"]
+        B0 --> B1
+        B1 -->|"② KScall"| B2
+        B2 --> B3
+        B3 --> B4
+        B4 --> B5
+        B5 -->|"⑧ SKcall"| B6
+        B6 --> B7
+        B7 --> B8
+    end
+    subgraph Z["ZEUS and WEGA 4.0"]
+        direction TB
+        Z0["Program: write"]
+        Z1["Files"]
+        Z2(["Send buffer of the socket"])
+        Z3["TCP and IP<br/>make packets"]
+        Z4(["Output queue of the interface<br/>if_snd, 15 packets"])
+        Z5["SLIP: slstart"]
+        Z6(["Output queue of the terminal"])
+        Z7["Terminal driver"]
+        Z8["Serial line"]
+        Z0 --> Z1
+        Z1 -->|"② call"| Z2
+        Z2 --> Z3
+        Z3 --> Z4
+        Z4 --> Z5
+        Z5 -->|"⑧ call"| Z6
+        Z6 --> Z7
+        Z7 --> Z8
+    end
+    classDef kern fill:#d9d9d9,stroke:#555555,color:#000000
+    classDef adapt fill:#ffe8a3,stroke:#a87b00,color:#000000
+    classDef own fill:#c8ecc8,stroke:#2e7d32,color:#000000
+    classDef bsd fill:#cfe2ff,stroke:#2f5fa8,color:#000000
+    classDef out fill:#ffffff,stroke:#555555,color:#000000
+    class B0,B8 out
+    class B1,B6,B7 kern
+    class B2,B3,B4,B5 bsd
+    class Z0,Z8 out
+    class Z1,Z7 adapt
+    class Z2,Z3,Z4,Z5 bsd
+    class Z6 kern
+```
+
+- The way is the same; only the gates are gone.
+- The program runs down to `slstart` itself, inside its `write`. When the line is busy the packet stays in the output queue, and `write` ends.
+- When the queue of the terminal runs low, its driver calls `slstart` again (⑧), which fetches the next packet.
+- The send buffer keeps the data until the other side has confirmed them: TCP takes them from there again when a packet got lost.
+- With Ethernet, `if_snd` is there too; behind it comes the card instead of the terminal.
+
+### 3.6 A packet comes in
+
+By SLIP, from the line to the `read` of a program.
+
+```mermaid
+flowchart TB
+    subgraph B["2.11BSD"]
+        direction TB
+        B0["Serial line"]
+        B1["Terminal driver<br/>in the interrupt"]
+        B2["SLIP: slinput<br/>collects a packet"]
+        B3(["Input queue of IP<br/>ipintrq, 15 packets"])
+        B4["netintr<br/>software interrupt"]
+        B5["IP and TCP<br/>check, put in order"]
+        B6(["Receive buffer of the socket"])
+        B7["Program: read"]
+        B0 -->|"each character"| B1
+        B1 -->|"⑧ KScall"| B2
+        B2 --> B3
+        B3 -->|"⑥ fetches"| B4
+        B4 --> B5
+        B5 --> B6
+        B6 -->|"④ wakeup"| B7
+    end
+    subgraph Z["ZEUS and WEGA 4.0"]
+        direction TB
+        Z0["Serial line"]
+        Z1["Terminal driver<br/>in the interrupt"]
+        Z2["SLIP: slinput<br/>collects a packet"]
+        Z3(["Input queue of IP<br/>ipintrq, 15 packets"])
+        Z4["netproc<br/>process of the kernel"]
+        Z5["IP and TCP<br/>check, put in order"]
+        Z6(["Receive buffer of the socket"])
+        Z7["Program: read"]
+        Z0 -->|"each character"| Z1
+        Z1 -->|"⑧ call"| Z2
+        Z2 --> Z3
+        Z3 -->|"⑥ fetches"| Z4
+        Z4 --> Z5
+        Z5 --> Z6
+        Z6 -->|"④ wakeup"| Z7
+    end
+    classDef kern fill:#d9d9d9,stroke:#555555,color:#000000
+    classDef adapt fill:#ffe8a3,stroke:#a87b00,color:#000000
+    classDef own fill:#c8ecc8,stroke:#2e7d32,color:#000000
+    classDef bsd fill:#cfe2ff,stroke:#2f5fa8,color:#000000
+    classDef out fill:#ffffff,stroke:#555555,color:#000000
+    class B0,B7 out
+    class B1 kern
+    class B2,B3,B4,B5,B6 bsd
+    class Z0,Z7 out
+    class Z1 adapt
+    class Z2,Z3,Z5,Z6 bsd
+    class Z4 own
+```
+
+- Up to the input queue all happens in the interrupt, so it must be short. The queue cuts the way in two: behind it the work goes on with interrupts allowed.
+- The one difference is who does this work: in BSD a software interrupt, here `netproc`.
+- There is one input queue for IP, shared by all interfaces, but an output queue for each interface: received packets all go to the same place, packets to send go to different ones.
+- When the queue is full the packet is dropped. TCP on the other side sends it again.
+- With Ethernet and our system `netproc` also fetches the packet from the card (⑨).
+
+### 3.7 The eleven places
 
 | | Place | 2.11BSD | Ours | Why different |
 |---|---|---|---|---|
@@ -202,11 +337,9 @@ Number ⑦ is not in the pictures, as it is no call but a rule: how data that tw
 | ⑧ | SLIP | Line discipline 4 of the terminal driver | Line discipline 1, with a small file of ours between the two | Nearly the same; arguments and the names of the states differ |
 | ⑨ | Ethernet | The interrupt of the card goes straight into the network, which fetches the packet at once | The interrupt only wakes `netproc`, which fetches the packet | A long copy inside the interrupt would lose serial characters |
 | ⑩ | Start | The kernel loads the file `/netnix` and calls `netstart` in it; without the file it runs without a network | Linked into the kernel; `main` calls `netstart` and makes `netproc` | One kernel, one file |
-| ⑪ | Pseudo terminals | A driver of the kernel, no tie to the network | The same: written anew on our terminal code, with the names of BSD | The terminal code of ZEUS is that of System III |
+| ⑪ | Pseudo terminals | A driver of the kernel, used by `telnetd` and the programs of its user; no tie to the network | The same: written anew on our terminal code, with the names of BSD | The terminal code of ZEUS is that of System III |
 
-Pseudo terminals and network meet only in a program: `telnetd` holds the socket in one hand and the pseudo terminal in the other.
-
-### 3.5 The three great differences
+### 3.8 The three great differences
 
 **One kernel instead of two (④, ⑩).** There are no gates and no copies between two address spaces. The price is that a fault in the network can hit any part of the kernel; in BSD the two modes keep them apart to some degree.
 
@@ -216,7 +349,7 @@ the running call ends or sleeps. In return the interrupts stay on meanwhile, so 
 **No levels (⑦).** In BSD `splnet` keeps the network's input away while a system call changes the same data. Here that holds by itself: `netproc` can only run when the call has ended or sleeps, and there BSD opens the way too. Only
 the data an interrupt touches itself, queues and mbufs, still need `splimp`.
 
-### 3.6 What stays the same
+### 3.9 What stays the same
 
 - The protocols and the sockets: files, names and logic are those of BSD, so that later patches fit.
 - The interface to the programs: the calls, their arguments and structures. The programs of BSD are compiled with few changes.
