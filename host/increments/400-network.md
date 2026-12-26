@@ -659,8 +659,8 @@ The same for md and zd with their own `/z`; the md of 14 and 15 MB stay as they 
 already installed keeps its layout.
 Checked in MAME, 2026-12-26. ZEUS: installed from a tape with the packed pages and the changed programs (1396 paths as on the disk of `mkzeusdisk.py`; 1631 blocks free on `/usr`, 2000 on `/`). With the network 552 are free on `/usr`, 1589 on `/`;
 `sysgen -n` made `/z/net/zeus` without taking any of `/usr`; copied to `/` it booted, loopback and SLIP answered without loss. WEGA: installed from floppies made with the new manifest and `new.install` (1298 files as in the tree but `utmp` and
-`mnttab`; the start disk was that of 3.1); 1689 blocks free on `/usr`, with the network 609; `sysgen` made `/z/net/wega`, which booted and answered over SLIP. `man` and `whereis` found the packed pages on both; 9 pages of WEGA, six of them with `.so`
-or taken in by it, print the same as from unpacked ones (emulator). `makewhatis` takes 9 minutes on ZEUS, 13 on WEGA (not measured with unpacked pages). The pages of the network get `UCB` for their date in `.TH` when installed: `makewhatis` took
+`mnttab`; the start disk was that of 3.1); 1689 blocks free on `/usr`, with the network 609; `sysgen` made `/z/net/wega`, which booted and answered over SLIP. `man` and `whereis` found the packed pages on both; 9 pages of WEGA, seven of them with `.so`,
+print the same as from unpacked ones (emulator). `makewhatis` takes 9 minutes on ZEUS, 13 on WEGA (not measured with unpacked pages). The pages of the network get `UCB` for their date in `.TH` when installed: `makewhatis` took
 the date for the chapter.
 **`/` of WEGA is nearly full with the network: 10 blocks free of 7000** (343 before). The new kernel replaces the old one, both together do not fit; its layout stands in the manuals, so something has to leave `/` (open, owner).
 Open: a package that brings `/z/net` to a machine (a file of the tape for ZEUS, floppies for WEGA) is not made. md and zd are not tried. A zd of "24 MB" (zd(4); 43200 blocks if it has 3 heads where the large one has 4, a guess) is too small for the

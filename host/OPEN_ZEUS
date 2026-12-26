@@ -5,6 +5,7 @@
 bin/login
 bin/ps
 bin/pstat
+bin/whereis
 etc/arp
 etc/crash
 etc/ftpusers
@@ -23,6 +24,8 @@ etc/services
 etc/slattach
 etc/sysgen
 usr/bin/ftp
+usr/bin/getNAME
+usr/bin/man
 usr/bin/netstat
 usr/bin/ping
 usr/bin/telnet
@@ -103,6 +106,7 @@ usr/lib/net/inetd
 usr/lib/net/telnetd
 usr/lib/slibnet.a
 usr/man/man1/ftp.1
+usr/man/man1/man.1
 usr/man/man1/netstat.1
 usr/man/man1/telnet.1
 usr/man/man5/hosts.5
