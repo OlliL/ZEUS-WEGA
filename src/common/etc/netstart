@@ -2,7 +2,7 @@
 
 # ---- to be set for this machine --------------------------------------------------------------------------------------------
 # The serial line to the next machine: its terminal without /dev/, for example LINE=tty5; empty: no line.
-# The line must have no getty: put a : and k in place of the c of its lines "2:..." in /etc/inittab.
+# The line must have no getty: put ko in place of the c of its line "2:..." in /etc/inittab (o: off).
 LINE=
 SPEED=9600
 # SLIP or CSLIP (CSLIP: compressed heads, for telnet much faster on a slow line); both ends must have the same

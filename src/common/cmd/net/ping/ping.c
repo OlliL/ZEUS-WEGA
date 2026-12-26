@@ -689,7 +689,11 @@ tvsub(out, in)
 void
 finish()
 {
+#ifdef Z8000
+	long i;		/* an int is too small from 32.8 ms on */
+#else
 	register int i;
+#endif
 
 	(void)signal(SIGINT, SIG_IGN);
 	(void)putchar('\n');

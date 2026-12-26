@@ -196,8 +196,10 @@ register struct state *state;
 	u.u_r.r_val2 = sreg[RETRHI];
 	u.u_ap = u.u_arg;
 #ifdef INET
-	if ((eventid & 0x00ff) >= NETSCID)
+	if ((eventid & 0x00ff) >= NETSCID) {
 		u.u_ap = u.u_narg;
+		u.u_r.r_val1 = 0;	/* the calls of BSD count on it */
+	}
 #endif
 	if (save(u.u_qsav)) {
 		setscr();

@@ -120,6 +120,7 @@ netproc()
 	register s;
 	int (*fun)();
 
+	bcopy("netproc", u.u_comm, 8);		/* for ps */
 	for (;;) {
 		s = dvi();
 		while ((bits = netisr) == 0)

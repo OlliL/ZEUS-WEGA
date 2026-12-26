@@ -32,6 +32,8 @@ main(argc, argv)
 	int	speed;
 #ifdef Z8000
 	int	compress = 0;
+	int	fds[2], pid;
+	char	c;
 #endif
 
 #ifdef Z8000
@@ -57,6 +59,22 @@ main(argc, argv)
 		fprintf(stderr, "unknown speed %s", argv[2]);
 		exit(1);
 	}
+#ifdef Z8000
+	/*
+	 * The one that stays has a process group of its own, whose terminal is the line: so the end of the shell that called
+	 * slattach does not kill it, and the loss of the carrier does. The caller waits until the interface is there.
+	 */
+	if (pipe(fds) < 0 || (pid = fork()) < 0) {
+		perror("slattach");
+		exit(1);
+	}
+	if (pid > 0) {
+		close(fds[1]);
+		exit(read(fds[0], (char *)&c, 1) != 1);
+	}
+	close(fds[0]);
+	setpgrp();
+#endif
 	if (strncmp("/dev/", dev, 5)) {
 		(void)sprintf(devname, "/dev/%s", dev);
 		dev = devname;
@@ -78,10 +96,12 @@ main(argc, argv)
 #ifdef Z8000
 	if (compress)
 		cslip(fd);
-#endif
-
+	write(fds[1], "", 1);
+	close(fds[1]);
+#else
 	if (fork() > 0)
 		exit(0);
+#endif
 	for (;;)
 		sigpause(0L);
 }

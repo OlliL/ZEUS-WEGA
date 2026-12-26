@@ -19,7 +19,7 @@
 #undef	getc
 #undef	putc
 
-extern	int gtsname(), getpeername(), bind(), listen(), connect(), shutdown(), accept(), socket(), sendto(), recvfrom();
+extern	int setsockopt(), gtsopt(), gtsname(), getpeername(), bind(), listen(), connect(), shutdown(), accept(), socket(), sendto(), recvfrom();
 
 struct	user u;
 struct	proc proc[2];
@@ -396,6 +396,23 @@ xclose(s)
 	fp->f_count = 0;
 }
 
+/* setsockopt and getsockopt of an int; returns the value read back */
+xsockopt(s, name, v)
+{
+	struct { int s, l, n; char *v; int z; } a;
+	struct { int s, l, n; char *v; int *z; } b;
+	int z, w;
+
+	a.s = b.s = s; a.l = b.l = 0177777; a.n = b.n = name; a.v = (char *)&v; a.z = sizeof(v);
+	CALL(a, setsockopt);
+	if (u.u_error)
+		return(-1);
+	w = 0; z = sizeof(w);
+	b.v = (char *)&w; b.z = &z;
+	CALL(b, gtsopt);
+	return(u.u_error || z != sizeof(w) ? -1 : w);
+}
+
 /* an address for an interface: ifreq as in net/if.h */
 struct	ifr {
 	char	name[16];
@@ -592,6 +609,9 @@ char **argv;
 	s = xsocket(2, 0);
 	ck("socket", s == 0);
 	xifconf(s, "lo0", LO, 0L, 0);
+	ck("setsockopt SO_REUSEADDR", xsockopt(s, 4, 1) > 0);
+	ck("setsockopt SO_REUSEADDR off", xsockopt(s, 4, 0) == 0);
+	ck("setsockopt SO_RCVBUF", xsockopt(s, 0x1002, 1500) == 1500);
 	udp(LO);
 	icmp(LO);
 	refused(LO);

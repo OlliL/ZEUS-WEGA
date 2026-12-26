@@ -75,13 +75,13 @@ clean:
 # in the build directories
 ##################
 
-libnet.a: $(OBJS)
+libnet.a: $(OBJS) ../../sigtram.s ../../net.s
 	$(AS) -u -o sigtram.o ../../sigtram.s
 	$(AS) -u -o net.o ../../net.s
 	rm -f libnet.a
 	$(AR) rc libnet.a $(OBJS) sigtram.o net.o
 
-slibnet.a: $(OBJS)
+slibnet.a: $(OBJS) ../../sigtrseg.s ../../netseg.s
 	$(AS) -u -o sigtram.o ../../sigtrseg.s
 	$(AS) -u -o net.o ../../netseg.s
 	rm -f slibnet.a

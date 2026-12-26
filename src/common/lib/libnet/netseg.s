@@ -115,4 +115,13 @@ L6:
 	ldirb	@rr2,@rr6,r5
 	ret
     end _bzero
+
+! setpgrp(): the one of slibc passes 0, which only reads the process group (issue #475) !
+    _setpgrp procedure
+      entry
+	ld	r0,#1
+	sc	#39
+	ld	r2,r4
+	ret
+    end _setpgrp
 end net
