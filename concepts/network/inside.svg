@@ -129,9 +129,9 @@
 <text x="840.0" y="617.5" font-size="11.5" fill="#1f2933" text-anchor="middle">which way is there</text>
 <text x="840.0" y="635.5" font-size="10" fill="#5f6b78" text-anchor="middle">route.c, if.c, in.c</text>
 <rect x="1030" y="120" width="170" height="85" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
-<text x="1115.0" y="149.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">SLIP</text>
+<text x="1115.0" y="149.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">SLIP, CSLIP</text>
 <text x="1115.0" y="167.5" font-size="11.5" fill="#1f2933" text-anchor="middle">output queue</text>
-<text x="1115.0" y="185.5" font-size="10" fill="#5f6b78" text-anchor="middle">if_sl.c</text>
+<text x="1115.0" y="185.5" font-size="10" fill="#5f6b78" text-anchor="middle">if_sl.c, slcompress.c</text>
 <rect x="1030" y="235" width="170" height="85" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
 <text x="1115.0" y="264.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Ethernet, ARP</text>
 <text x="1115.0" y="282.5" font-size="11.5" fill="#1f2933" text-anchor="middle">output queue</text>
@@ -151,7 +151,7 @@
 <rect x="1030" y="700" width="170" height="75" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
 <text x="1115.0" y="724.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">netproc</text>
 <text x="1115.0" y="742.5" font-size="11.5" fill="#1f2933" text-anchor="middle">process of the kernel</text>
-<text x="1115.0" y="760.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<text x="1115.0" y="760.5" font-size="10" fill="#5f6b78" text-anchor="middle">netproc.c</text>
 <rect x="1300" y="110" width="150" height="85" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
 <text x="1375.0" y="139.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Terminal driver</text>
 <text x="1375.0" y="157.5" font-size="11.5" fill="#1f2933" text-anchor="middle">serial line</text>

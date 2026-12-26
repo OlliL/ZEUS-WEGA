@@ -105,9 +105,9 @@
 <path d="M1135 683L968 683" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <path d="M960 683L968 679L968 687Z" fill="#1f2933"/>
 <text x="1047.5" y="677" font-size="11" fill="#1f2933" text-anchor="middle">setpgrp, open slave</text>
-<rect x="1070" y="691" width="121.1" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
-<text x="1077" y="707" font-size="10.5" fill="#1f2933" text-anchor="start">now its terminal;</text>
-<text x="1077" y="722" font-size="10.5" fill="#1f2933" text-anchor="start">exec login -h -p</text>
+<rect x="1070" y="691" width="133.7" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="1077" y="707" font-size="10.5" fill="#1f2933" text-anchor="start">its terminal; entry</text>
+<text x="1077" y="722" font-size="10.5" fill="#1f2933" text-anchor="start">in utmp; exec login</text>
 <path d="M20 747H1210" stroke="#d9dee4"/>
 <text x="20" y="769" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Session</text>
 <text x="20" y="785" font-size="10.5" fill="#5f6b78" text-anchor="start">every output goes</text>

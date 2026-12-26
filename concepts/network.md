@@ -2,8 +2,8 @@
 
 How the network part of the 2.11BSD kernel is joined to our kernel, and why it is done this way. For people and for AI.
 
-**State:** a concept. Nothing of it is built yet; what is said about our side is the plan. It is written for ZEUS 4.0 first, WEGA follows. The base is 2.11BSD, patch level 500.
-Measurements and the way to each decision are in `host/increments/400-network.md`.
+**State:** built, for ZEUS and WEGA. Both have run with it in MAME (SLIP and CSLIP to Linux and to each other), not yet on a real machine. The text says how it is; what is only planned or estimated is marked. The base is 2.11BSD, patch
+level 500. Compared with the sources 2026-12-26. Measurements and the way to each decision are in `host/increments/400-network.md`.
 
 | Part | Question | State |
 |---|---|---|
@@ -14,8 +14,10 @@ Measurements and the way to each decision are in `host/increments/400-network.md
 | [5 Sequences](#5-sequences) | What happens, in which order? | accepted 2026-12-26 |
 | [6 White box](#6-white-box) | What does each block look like inside? | 6.1 to 6.7 accepted 2026-12-26; 6.8 to 6.15 in review |
 | 7 Decisions | Why this way, and what was rejected? | to be written |
-| [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | accepted 2026-12-26; results after the implementation |
+| [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | accepted 2026-12-26; 8.4 has first results, the real machine is to be measured |
 | 9 Test, source tree, implementation | How is it tested, where does it stand, in which steps is it built? | to be written |
+
+The states "accepted" are those of the concept; after the comparison with the sources all parts have changes.
 
 ## 1 Introduction
 
@@ -28,7 +30,7 @@ Four things decide how it is built:
 - **Near to 2.11BSD.** The sources stay as they are where that is possible. A later repair or extension of BSD can then be taken over with little work.
 - **It fits into 1 MB of memory.** That is the size of the usual machine.
 - **The first way out is a serial line** (SLIP), as every machine has one. An Ethernet card, compatible with the NE2000, comes later; the network is ready for it from the start.
-- **The system as it was goes on.** Old programs run without a change. What the network adds to the kernel stands under `#ifdef INET`.
+- **The system as it was goes on.** Old programs run without a change. What the network adds to the kernel stands under `#ifdef INET`. The network is a package of its own: who does not install it has the system and the kernel as before.
 
 ### 1.2 What is not part of it
 
@@ -37,7 +39,7 @@ Four things decide how it is built:
 | Sockets between programs of one machine (UNIX domain) | Not needed for telnet and ftp; may come later. Pipes do this work |
 | Name server (DNS) | Names and addresses stand in the file `/etc/hosts` |
 | `rlogin`, `rsh`, `rcp`, NFS, mail over TCP | Not planned; telnet and ftp do the first tasks |
-| `syslogd` and log files | The disks are small and slow. Errors go to the console, the rest is dropped |
+| `syslogd` and log files | The disks are small and slow. `syslog` of the library writes errors to the console, the rest is dropped |
 | Encryption | 2.11BSD has none here: telnet and ftp send passwords in the clear. So the machine belongs into a network one trusts |
 | Stopping and continuing programs (job control) | The kernel does not have it; the names of the signals exist |
 
@@ -84,20 +86,23 @@ Part 7 says why it is so and what was rejected, part 8 looks at the performance.
 | Log in here from outside | `telnetd`, then `login` and the shell as at every terminal |
 | Fetch and leave files here from outside | `ftpd` |
 
-All of these are new. A user from outside works as one at a terminal of the machine, with `vi` and `^C`; `who` shows them under a terminal such as `ttyp0`. The system knows the size of their window, but `vi` does not ask for it yet.
+All of these are new and stand in `/z/bin`. A user from outside works as one at a terminal of the machine, with `vi` and `^C`; `who` shows them under a terminal such as `ttyp0`. The system knows the size of their window, but `vi` does not ask for it yet.
 
 ### 2.3 What the administrator does
 
 | Task | With |
 |---|---|
-| Turn a serial line into a network line | `slattach`; the line must have no `getty` |
+| Install the network | ZEUS: the package `net` of `/etc/package`; WEGA: the floppies `net1` and `net2` |
+| Make a kernel with the network | `sysgen`. It asks for the network when the package is there, and makes the kernel in `/z/net`; from there it is copied to `/` |
+| Say what is started with the system | `/etc/netstart`. At its head stand the line, its speed, SLIP or CSLIP, the addresses, and whether `inetd` runs. It calls the next three programs |
+| Turn a serial line into a network line | `slattach`; the line must have no `getty` (`/etc/inittab`) |
 | Choose SLIP or CSLIP for this line | `slattach` without an option: SLIP; with `-c`: CSLIP. Both ends of the line must use the same |
 | Give the machine its address | `ifconfig` |
 | Say where packets go | `route` |
 | Look at connections, lines and errors | `netstat`; with Ethernet also `arp` |
 | Say which services there are | `/etc/inetd.conf`. `inetd` waits for all of them and starts the program when somebody comes |
 | Name other machines | `/etc/hosts` |
-| Keep users away from ftp | `/etc/ftpusers` |
+| Keep users away from ftp | `/etc/ftpusers`. The super-user stands in it: login by telnet is allowed, ftp not |
 
 ### 2.4 What a program gets
 
@@ -105,7 +110,7 @@ The calls of 2.11BSD, with its names, arguments and headers, so that programs wr
 
 - **Sockets:** `socket`, `bind`, `listen`, `accept`, `connect`, `shutdown`, `send`, `recv` and their relatives, `setsockopt`, `getsockname` ...; `read`, `write`, `close` and `ioctl` as for a file.
 - **Waiting for several files at once:** `select`, for sockets, terminals, pipes and pseudo terminals.
-- **The signals of BSD:** `sigvec`, `sigblock`, `sigpause` ... `signal` keeps the meaning it has today.
+- **The signals of BSD:** `sigvec`, `sigblock`, `sigpause` ... `signal` of the network library is that of BSD too (the handler stays); that of the C library keeps its meaning.
 - **The library:** `gethostbyname`, `getservbyname`, `inet_addr` ...
 
 Segmented and nonsegmented programs can use them. Only `sendmsg`, `recvmsg` and the list of interfaces (`SIOCGIFCONF`) need a segmented program.
@@ -119,9 +124,12 @@ Segmented and nonsegmented programs can use them. Only `sendmsg`, `recvmsg` and 
 | Speed of a line with SLIP | 19200 baud at most, about 1900 characters a second; 9600 is the safe start |
 | Size of a packet with SLIP | 296 bytes sent, up to 1006 received |
 | Files and sockets of one process | 40, as today |
-| Lines on an ICP card | No SLIP and no `select`: the source of their driver is missing |
+| Lines with SLIP | 2 |
+| Free places on the disk | ZEUS 20 blocks of `/`, 590 of `/usr`, 1450 of `/z`; to this the new kernel, about 400 blocks of `/` |
+| Lines on an ICP card | Not in a kernel with the network for now. SLIP and `select` would not work there anyway, as the source of their driver is missing |
 
-What the memory leaves for connections and how much of the CPU a line takes is not known yet; both are measured with the first kernel.
+At 9600 baud ZEUS moved about 800 bytes a second by SLIP and 1000 by CSLIP; a `ping` of 84 bytes took 145 to 200 ms, nearly all of it on the line. This is measured in MAME. How much of the CPU a line takes, and what the memory leaves for connections, is still to
+be measured on a real machine.
 
 ## 3 BSD and ours
 
@@ -151,9 +159,9 @@ On the left the programs, on the right the lines to other machines, between them
 What to look at:
 
 - **The frame of the network.** In BSD it is closed, and every way through it is a gate (black square). Here it only shows which code stands in the new segments;
-  the calls go straight through. (Only the tables of the pseudo terminals lie in segment 12 too, their code does not.)
+  the calls go straight through. (Variables without a first value lie elsewhere: the linker puts them with those of the kernel, see 4.2.)
 - **Who handles received packets.** In BSD `netintr`, started at the end of an interrupt. Here `netproc`, a process of the kernel. Clock and Ethernet card only wake it.
-  `netproc` itself is not part of the network: its small loop stands in the kernel as it was, which also makes it and gives it the CPU. From there it calls the functions of the network in segments 10 and 11. As every process it has
+  `netproc` itself is not part of the network: its small loop (`netproc.c`) stands in the segments the kernel had before, and the kernel makes it and gives it the CPU. From there it calls the functions of the network in segments 10 and 11. As every process it has
   a stack of its own.
 - **Queues.** Received packets wait in one input queue for IP, whatever interface they come from. Packets to send wait in the output queue of their interface; with SLIP the characters then wait once more in the terminal driver.
   Each socket has a send and a receive buffer.
@@ -189,15 +197,15 @@ A program reads and writes a socket as a file, by its number. So the kernel must
 
 ![Class diagram: struct file and the socket](network/file_socket.svg)
 
-BSD finds the functions for a kind of file in a table (`Fops`). Here the few functions that use a file test `f_type`: with two kinds that is smaller, and the way of normal files stays as it is.
+BSD finds the functions for a kind of file in a table (`Fops`). Here the few functions that use a file test `f_type` (0: a file with an inode, 2: a socket): with two kinds that is smaller, and the way of normal files stays as it is.
 
 ### 3.6 All places where network and kernel meet
 
 | Block | 2.11BSD | Ours | Why different |
 |---|---|---|---|
-| System calls: `socket`, `connect` ... | Entries in the one table `sysent`; `uipc_syscalls.c` belongs to the kernel and calls the network through `KScall` | A second table from number 128 on; one argument, the address of the argument list. `uipc_syscalls.c` stays | Our calls take at most 6 words, `sendto` needs 9. The old numbers stay free for ZEUS |
+| System calls: `socket`, `connect` ... | Entries in the one table `sysent`; `uipc_syscalls.c` belongs to the kernel and calls the network through `KScall` | A second table from number 128 on (`netsys.c`); one argument, the address of the argument list. `uipc_syscalls.c` stays | Our calls take at most 6 words, `sendto` needs 9. The old numbers stay free for ZEUS |
 | System calls: files | `Fops`, a table of functions for each kind of file | A field `f_type` in `struct file`, and a test at the few places that use a file | See 3.5 |
-| System calls: `select` | Asks files through `Fops`, devices through `cdevsw` | The code of BSD; asks sockets directly, devices through a new column in `cdevsw` | ZEUS has no `select` |
+| System calls: `select` | Asks files through `Fops`, devices through `cdevsw` | After the code of BSD (`select.c`); asks sockets directly, devices through a new column in `cdevsw` | ZEUS has no `select` |
 | Services of the kernel | Macros in `net_mac.h` make a `SKcall` of each | The same macros, now a direct call | One address space. As the macros keep their names, the BSD files do not change |
 | Clock | Calls the timers of the network through `KScall`, at low priority | Only notes the call and wakes `netproc`, which runs the timer | Our `timeout` runs with interrupts off; TCP may send from a timer, and serial characters would be lost |
 | `netintr`, `netproc` | Software interrupt at the end of an interrupt, on the stack of the network | A process of the kernel | The Z8001 has no software interrupt, and our C compiler allows no second stack |
@@ -208,6 +216,7 @@ BSD finds the functions for a kind of file in a table (`Fops`). Here the few fun
 Two more things are no blocks:
 
 - **The start.** BSD loads the file `/netnix` and calls `netstart` in it; without the file it runs without a network. Here the network is linked into the kernel; `main` calls `netstart` and makes `netproc`.
+  (The start file `/etc/netstart` has the same name, but is another thing: 5.1.)
 - **The protection of data that two sides use.** BSD has priority levels: `splnet` holds off the network, `splimp` the devices too. Here there are only two, interrupts on and off: `splimp` turns them off, `splnet` does nothing (3.7).
 
 ### 3.7 The three great differences
@@ -221,7 +230,7 @@ Two more things are no blocks:
 | When it runs | At the end of an interrupt, when no other interrupt is open and the kernel is not protected by a level | Before every program, but a running system call first ends or sleeps |
 | Timers of the protocols | The clock calls them at low priority | `netproc` runs them too |
 | Terminals and disks meanwhile | Go on, their level is higher | Go on, the interrupts stay on |
-| In a flood of packets | The programs hardly run | After a certain number of packets `netproc` lets a program run |
+| In a flood of packets | The programs hardly run | After 16 packets `netproc` lets a program run |
 | **3. How shared data are protected** | **Priority levels** of the CPU | **Interrupts on or off**, nothing between |
 | Against the network's input: `splnet` | Raises the level, so `netintr` waits | Does nothing: `netproc` can only run when the system call has ended or sleeps, and there BSD opens the way too |
 | Against the devices: `splimp` | Raises the level further | Turns the interrupts off, for the short work on queues and mbufs |
@@ -229,7 +238,7 @@ Two more things are no blocks:
 ### 3.8 What stays the same
 
 - The protocols and the sockets: files, names and logic are those of BSD, so that later patches fit.
-- The interface to the programs: the calls, their arguments and structures. The programs of BSD are compiled with few changes.
+- The interface to the programs: the calls, their arguments and structures. The programs of BSD needed few changes, under `#ifdef Z8000`; only `telnetd` has some more, for the terminal and for `utmp`.
 - The way of a packet: interface, input queue, IP, TCP or UDP, socket.
 - The macros at the edge (`net_mac.h`): what is behind them is ours, their names are not.
 
@@ -246,35 +255,41 @@ How a block looks inside comes in part 6.
 
 | Block | Task | Source | Code, bytes |
 |---|---|---|---|
-| Sockets, mbufs | The part all protocols share: connections with their buffers; the memory for all data | BSD; `mbuf.h` changed for segmented addresses | 19448 |
-| TCP | Safe connections: numbers the data, confirms, repeats, slows down | BSD | 14392 |
-| IP, ICMP, raw IP | Way of single packets, messages of the network, direct access for `ping` | BSD | 16370 |
-| UDP | Single packets for programs | BSD | 2268 |
-| Routes, interfaces, loopback | Table of ways, list of interfaces, the way to the machine itself | BSD | 5900 |
-| SLIP | Packets on a serial line | BSD, with a small file of ours to the terminal driver | 3178 |
-| ARP and Ethernet | Hardware address for an IP address; the driver of the card comes later | BSD, the driver is ours | 2746 |
-| `netproc` | Handles received packets and timers | ours | small |
-| Pseudo terminal | Terminal for users from outside | written by us after BSD | not known yet |
+| Sockets, mbufs | The part all protocols share: connections with their buffers; the memory for all data | BSD; `mbuf.h` changed for segmented addresses | 18882 |
+| TCP | Safe connections: numbers the data, confirms, repeats, slows down | BSD | 14586 |
+| IP, ICMP, raw IP | Way of single packets, messages of the network, direct access for `ping` | BSD | 16120 |
+| UDP | Single packets for programs | BSD | 2168 |
+| Routes, interfaces, loopback | Table of ways, list of interfaces, the way to the machine itself | BSD | 5928 |
+| SLIP, CSLIP | Packets on a serial line | BSD (CSLIP: 4.4BSD), with a small file of ours to the terminal driver | 6370 |
+| ARP and Ethernet | Hardware address for an IP address; the driver of the card comes later | BSD, the driver will be ours | 2698 |
+| The edge | Copying from and to programs, time, checksum (6.15) | ours | 1158 |
+| `netproc` | Handles received packets and timers | ours | 570 |
+| Pseudo terminal | Terminal for users from outside | written by us after BSD | 3178 |
+| System calls, `select`, signals, the piece to the terminal driver | The doors from the kernel as it was (6.12 to 6.14) | ours | 5124 |
 
-The sizes are those of the BSD code, compiled for segmented mode; together 64302 bytes.
+The first eight are the network, 67910 bytes, the same for both systems. The last three, 8872 bytes, stand in the segments the kernel had before.
 
 ### 4.2 Where it lies in memory
 
-The kernel is one program in several segments. The network gets segments of its own, so the segments of today do not become too small.
+The kernel is one program in several segments. The network gets segments of its own, so the segments it had before do not become too small.
 
 ![Memory map: segments of the kernel](network/segments.svg)
 
-The sizes of 11 and 12 are estimated. Free are 5 to F, for the kernel, and 14 to 1F, for the network. The mbufs have segment 13 for themselves, so the way from a piece of data to its mbuf stays a simple rounding of the address, as in BSD.
+The picture shows ZEUS. The segments 10 to 13 are the same for WEGA, whose kernel as it was takes only 0 to 3; `netproc` is in segment 2 of ZEUS and 0 of WEGA. Free are 5 to F, for the kernel, and 14 to 1F, for the network. The mbufs have segment 13 for
+themselves, so the way from a piece of data to its mbuf stays a simple rounding of the address, as in BSD.
+
+Segment 12 holds only what has a first value. Tables without one (ARP, the heads of CSLIP, the pseudo terminals) go to the variables of the kernel, as our linker can place only the mbufs on their own.
 
 What this means for a machine with 1 MB:
 
-| | bytes |
-|---|---|
-| Kernel of today, with the first process | 253184 |
-| Network | 112640 |
-| Left for programs | about 682000 (today 795392) |
+| Bytes | ZEUS | WEGA |
+|---|---|---|
+| Kernel without the network, with the first process | 253184 | about 171600 (3.1) |
+| Kernel with the network, with the first process | 386560 | 313344 |
+| Left for programs | 662016 (without the network 795392) | 735232 (without about 877000) |
 
-To this come 512 bytes for each process (4.3), about 14 KB with 20 processes.
+These are kernels with all drivers of disks and tapes; calculated from their sizes, not read from a running system. Of the 133376 bytes more of ZEUS 105728 are the segments 10 to 13; the rest is our code, 8 KB for the heads of CSLIP, and more blocks for characters.
+`netproc` takes the 3584 bytes of a process without a program, and every process 512 bytes more than before (4.3), about 10 KB with 20 processes.
 
 ### 4.3 Who runs the code
 
@@ -293,11 +308,11 @@ All three use the kernel stack of the process that runs. It lies behind `struct 
 
 ![Memory map: struct user and kernel stack, today and with the network](network/stack.svg)
 
-- `struct user` grows by the signals of BSD, about 200 bytes.
+- `struct user` grows by about 200 bytes, for the signals of BSD and the arguments of the new calls.
 - The deepest system call needs more than twice as much stack, as `sendto` goes through all blocks down to the line.
 - Interrupts need as much as today: the handling of packets is not on top of them, it is in `netproc`.
 
-Without the 512 bytes more, about 170 bytes would be missing.
+Without the 512 bytes more, about 170 bytes would be missing. All this is estimated from the frames of the compiled code; how deep the stack really goes has not been measured yet.
 
 ### 4.4 How the blocks talk to each other
 
@@ -310,10 +325,10 @@ These are the functions of BSD; only the places marked with a star are ours.
 | TCP, UDP, raw IP, ICMP | IP | `ip_output` |
 | IP | Interfaces | `if_output` of the interface: `sloutput`, `looutput`, later that of the card |
 | Terminal driver | SLIP | `l_input` (a character has come) \* |
-| Terminal driver | `netproc` | `l_start` (room for the next packet), a wakeup \* |
-| `netproc` | SLIP | `slstart` \* |
+| Terminal driver | `netproc` | `l_start` (room for the next packet), `netsched`, which wakes it \* |
+| `netproc` | SLIP | `slrun`, which calls `slstart` for each line \* |
 | SLIP | Terminal driver | The output queue of the terminal |
-| Interfaces | Input queue | `IF_ENQUEUE`, then `schednetisr`, which wakes `netproc` \* |
+| Interfaces | Input queue | `IF_ENQUEUE`, then `schednetisr`, here a macro for `netsched` \* |
 | `netproc` | IP, raw IP | `ipintr`, `rawintr` \* |
 | `netproc` | TCP, interfaces, ARP | `pfslowtimo` (twice a second), `pffasttimo` (five times), `if_slowtimo` (each second), `arptimer` (each minute) \* |
 | IP | TCP, UDP, raw IP, ICMP | `pr_input` of the protocol |
@@ -322,36 +337,51 @@ These are the functions of BSD; only the places marked with a star are ours.
 
 ### 4.5 What changes in the kernel as it was
 
-All of it stands under `#ifdef INET`. The numbers of lines are estimated.
+All of it stands under `#ifdef INET`. Without it the kernel is the same as before, byte for byte. The lines are those added, for ZEUS; WEGA has about the same (`siok.c`, `conf.c` and `wpar.c` in the place of `sio.c`, `conf1.c` and `z.c`).
 
 | Files | Change | Lines |
 |---|---|---|
-| `trap.c`, `machdep.c` | System calls from 128 on, with a table of their own that also says which words are pointers | |
-| `file.h`, `fio.c`, `sys2.c`, `sys3.c`, `lock.c` | `f_type`; a test for a socket in `read`, `write`, `seek`, `close`, `fstat`, `ioctl`, `fcntl` and the locks | 60 |
-| `conf.h`, `conf1.c` | Column `d_select` for all devices, two devices for the pseudo terminal, SLIP as line discipline 1 | |
-| `tty.c`, `tt0.c`, `sio.c`, `tty.h` | `select`, reading and writing without waiting, size of the window, changing the line discipline, `l_start` | |
-| `pipe.c`, `rdwri.c` | `select` for pipes | |
-| `slp.c`, `subr.c` | `selwakeup` wakes one process only; `untimeout` takes back a timer | |
-| | Together with `select` itself | 250 |
-| `sig.c`, `user.h`, `proc.h`; the places in `fork` and `exec` that pass signals on | Signals of BSD: masks, handlers that stay, 32 instead of 20 | |
-| `main.c` | Starts the network, makes `netproc` | |
-| `param.h`, `mch.s` | Kernel stack larger: `USIZE` 14, `_u` from F200 on | 6 |
-| `sysparm.h` | Numbers of mbufs, pseudo terminals and buffers for characters | |
+| `trap.c`, `machdep.c` | System calls from 128 on go to the table in `netsys.c`; a handler of BSD finds the old mask on the stack | 35 |
+| `file.h`, `fio.c`, `sys2.c`, `sys3.c`, `lock.c` | `f_type`; a test for a socket in `read`, `write`, `seek`, `close`, `fstat`, `ioctl`, `fcntl` and the locks | 78 |
+| `conf.h`, `conf1.c` | Column `d_select` for all devices, two devices for the pseudo terminal, SLIP as line discipline 1 | 58 |
+| `tty.c`, `tt0.c`, `sio.c`, `sys.c`, `tty.h`, `ioctl.h` | `select`, reading and writing without waiting, size of the window, changing the line discipline, `l_start` | 114 |
+| `pipe.c`, `rdwri.c` | `select` for pipes, reading and writing without waiting | 24 |
+| `slp.c`, `subr.c` | `selwakeup` wakes one process only; `untimeout` takes back a timer | 68 |
+| `sig.c`, `signal.h`, `user.h`, `proc.h`; `sys1.c`, `sys4.c` | Signals of BSD: masks, handlers that stay, 32 instead of 20; what `fork`, `exec` and `signal` do with them | 110 |
+| `main.c` | Starts the network, makes `netproc` | 9 |
+| `param.h` | Kernel stack larger: `USIZE` 14, `_u` from F200 on; `mch.s` gets the new values when it is built (`sed` in the Makefile) | 8 |
+| `z.c` | Size of the longer entries of the tables; at least 200 blocks for characters | 14 |
 
-Not touched are the file system on the disks, the drivers of disks and tapes, swapping, and the way of an interrupt (`event.s`).
-Four programs read tables of the kernel and are compiled anew: `ps`, `pstat`, `adb`, `crash`.
+The number of mbufs is in `mbuf.h`, as in BSD, that of the pseudo terminals in `tty_pty.c`.
+
+Not touched are the file system on the disks, the drivers of disks and tapes, swapping, and the way of an interrupt (`event.s`). `boot` of WEGA had to change: it lay where the longer kernel is loaded, and now goes to 070000 when there is memory.
+
+Four programs read tables of the kernel whose entries are longer with the network: `ps`, `pstat`, `killall`, and `crash` of ZEUS. They look for the name `_netoff` in the kernel and so work with both kinds. `adb` does not yet: a core file written by a kernel with the
+network begins with 3584 bytes for `struct user` and stack, `adb` expects 3072.
 
 ### 4.6 What is written anew
 
-| What | Why not from BSD | Lines |
-|---|---|---|
-| Pseudo terminal | Our terminal code is that of System III | 400 |
-| `netproc`, `splnet`, `splimp`, `splx`, timers, time | No software interrupt and no levels here | 150 |
-| The macros of `net_mac.h` and the start of the network | There the gates between two programs, here direct calls | |
-| The checksum of IP (`in_cksum`) | Assembler of the PDP-11 | |
-| A header with short names | Our linker tells names apart by 7 characters only; 12 groups of names in BSD clash | |
-| The piece between SLIP and terminal driver | Other order of the arguments, other names of the states | |
-| `login`: `-h`, entry in `utmp` | The terminal of a user from outside is not in the list of `init` | 40 |
+In `src/common/uts/net`, for both systems, in the segments the kernel had before:
+
+| File | What | Why not from BSD | Lines |
+|---|---|---|---|
+| `tty_pty.c` | Pseudo terminal | Our terminal code is that of System III | 514 |
+| `ttynet.c` | `select` and new `ioctl` commands for terminals; the piece between SLIP and terminal driver | Other order of the arguments, other names of the states | 285 |
+| `netsys.c` | The table of the new system calls; `ioctl`, `fstat` for a socket; `wait3`, `seteuid`, `setegid` | Our way of system calls | 275 |
+| `select.c` | `select`, with devices, pipes and sockets | Ours has no `Fops` | 210 |
+| `netproc.c` | `netproc`, timers, time | No software interrupt here | 154 |
+| `sigbsd.c` | `sigaction` and its relatives | The rest of the signals is that of System III | 134 |
+
+In `src/common/uts/bsd/machine`, beside the files of BSD:
+
+| File | What | Why not from BSD | Lines |
+|---|---|---|---|
+| `netsub.c` | Start of the network; copying from and to programs; `read` and `write` of a socket | Stands in other places there, or in assembler | 188 |
+| `netasm.s` | Checksum of IP (`in_cksum`), looking for a character, `splnet` | Assembler of the PDP-11 | 148 |
+| `net_mac.h` | The macros of the edge | There gates between two programs, here direct calls | 47 |
+| `names.h` | Short names | Our linker tells names apart by 7 characters only | 41 |
+
+The files of BSD themselves are nearly unchanged; what differs stands under `#ifdef Z8000`. `login` has one small change: for a user from outside it leaves the type of the terminal that `telnetd` has asked for.
 
 ## 5 Sequences
 
@@ -361,9 +391,11 @@ How the blocks work together, in the order of time. How a single packet comes in
 
 ![Sequence diagram: the start of the system](network/start.svg)
 
-- The kernel prepares the network, but no line is in use yet: only the start files give the machine its addresses. Without these lines in them the system runs as it does today.
+- The kernel prepares the network, but no line is in use yet: only the start files give the machine its addresses. `/etc/rc_csh` calls `/etc/netstart` when it is there; this one does all the rest.
+- `/etc/netstart` does nothing on a kernel without the network, and says so when `/z` with the programs is not mounted. It also makes the devices of the pseudo terminals when they are missing.
 - `init` stays process 1. `netproc` is process 2; it is never moved to the disk and does not end.
-- The program `slattach` turns a serial line into a SLIP line and stays in memory, as the line would fall back to a normal terminal when it ends.
+- The program `slattach` turns a serial line into a SLIP line and stays there as a process, as the line would fall back to a normal terminal when it ends. It has a process group of its own, whose terminal is the line; otherwise it would die with the shell of the start files.
+- What the machine sends to its own address of the line goes over `lo0`; `netstart` enters this way.
 - `lo0` is the way of the machine to itself. With it all can be tested without a second machine.
 
 ### 5.2 A program opens a connection
@@ -408,7 +440,7 @@ What can go differently:
 - One `inetd` waits for all services. A service that nobody uses costs only the memory of its socket, not a process.
 - `telnetd` knows nothing of the network: `inetd` gives it the connection as file 0, 1 and 2.
 - The new process opens the slave once more, after `setpgrp`. Only so the pseudo terminal becomes the terminal of the session, and `^C` reaches the right programs. This differs from BSD.
-- `login` learns by `-h` that the user comes from outside, and by `-p` which terminal they have.
+- `init` does not know this terminal, so `telnetd` makes its entry in `utmp`; `login` writes the name of the user into it. The type of the terminal comes to `login` as `TERM`.
 - When all 8 pseudo terminals are in use, `telnetd` says so and ends the connection.
 - When the line breaks instead, `telnetd` ends, and the programs of the session get `SIGHUP`, as at a line that loses its carrier.
 
@@ -417,7 +449,7 @@ What can go differently:
 ![Sequence diagram: one key](network/key.svg)
 
 This is the most frequent case, and the most expensive for its size: for one character two packets go over the line, and the CPU changes between `netproc` and `telnetd`. With SLIP and 9600 baud both packets
-together take about a tenth of a second on the line (40 bytes of heads and 1 byte of data each). How fast it feels on the real machine must be measured.
+together take about a tenth of a second on the line (40 bytes of heads and 1 byte of data each). How fast it feels on the real machine is still to be measured.
 What can be done about it is in part 8.
 
 ## 6 White box
@@ -463,7 +495,8 @@ half times the number given to `listen`, which is at most 5), further requests a
 
 **Different from BSD:**
 
-- `uipc_syscalls.c` is compiled in two halves, as it is too large for the compiler.
+- What serves only the UNIX domain is left out.
+- Two calls through `pr_usrreq` gave an `int` where a pointer is expected. On the PDP-11 both are the same, here not; they are corrected.
 - Waking, sleeping and signals go through the macros of BSD, which call our kernel directly.
 
 ### 6.3 mbufs
@@ -492,7 +525,7 @@ Longer data are chained. For large pieces there are clusters of 1024 bytes:
 | 8 logins by telnet, without data | 32 |
 | A full receive buffer of 4096 bytes, from packets of 256 bytes | about 48 |
 
-So three programs that do not read can take most of what is free. BSD lives with the same number; ours is a constant in `sysparm.h`, and segment 13 has room for more. The right number is measured.
+So three programs that do not read can take most of what is free. BSD lives with the same number; we have kept it (`NMBUFS`, `NMBCLUSTERS` in `mbuf.h`), and segment 13 has room for more. Whether it is right must show in use.
 
 **When there are none left:**
 
@@ -502,7 +535,7 @@ So three programs that do not read can take most of what is free. BSD lives with
 
 **Different from BSD:**
 
-- The macros that calculate with addresses (`mtod`, `dtom` ...) are written for segments. `dtom` finds the mbuf that belongs to a piece of data by rounding the address down to 128. This is right only because all mbufs lie in one segment.
+- The macros that calculate with addresses (`mtod`, `dtom` ...) are written for segments. `dtom` finds the mbuf that belongs to a piece of data by rounding the address down to 128. This is right only because all mbufs lie in one segment; for that they are `static`, or the linker could not place them there.
 - In BSD the network's input may clean up the memory too, but no interrupt of a device; it tells them apart by the level of the CPU. We have no levels, and the receiver of SLIP runs with interrupts on. So here only a program that may wait
   cleans up; all others drop the packet at once.
 
@@ -539,7 +572,7 @@ So three programs that do not read can take most of what is free. BSD lives with
 | Alive | Gives up after 75 seconds while connecting. Later only if the program wants it: after two hours of silence, asks whether the other side is still there |
 | End | Waits in TIME_WAIT and FIN_WAIT_2 |
 
-**Different from BSD:** some casts between pointer and number, short names for the linker. The logic is not touched.
+**Different from BSD:** the filler bytes for the PDP-11 in the heads (`ih_pad`), one cast between pointer and number, short names for the linker. The logic is not touched.
 
 ### 6.5 IP, ICMP, raw IP
 
@@ -562,7 +595,7 @@ So three programs that do not read can take most of what is free. BSD lives with
 
 **Passing on.** BSD passes on packets for others, for example from one SLIP line to another. We keep that. In BSD the administrator can switch it and similar values at run time (`sysctl`); our kernel has no such call, so they are fixed when the kernel is built.
 
-**Different from BSD:** the filler bytes for the PDP-11 in the heads (`ih_pad`) are gone; the checksum is ours, in assembler. The Z8001 stores numbers in the order of the network, so the many places that turn bytes cost nothing.
+**Different from BSD:** `ipintr` stops after a number of packets that `netproc` gives it (6.10); `raw_init` is called at the start of the network, as in BSD it hangs on the UNIX domain; the functions for `sysctl` are left out; the checksum is ours, in assembler. The Z8001 stores numbers in the order of the network, so the many places that turn bytes cost nothing.
 
 ### 6.6 UDP
 
@@ -575,9 +608,9 @@ So three programs that do not read can take most of what is free. BSD lives with
 The smallest protocol: put a head with the ports in front, or find the socket by the port and lay the packet into its receive buffer, with the address of the sender. If the buffer is full, the packet is dropped. If nobody waits at this port, ICMP says so to
 the sender.
 
-None of the planned programs carries its main traffic by UDP. It is in because the system calls and some services of `inetd` offer it, and because a name server would need it later.
+None of our programs carries its main traffic by UDP. It is in because the system calls and some services of `inetd` offer it, and because a name server would need it later.
 
-**Different from BSD:** some casts, nothing else.
+**Different from BSD:** the filler bytes for the PDP-11 and the function for `sysctl` are left out, nothing else.
 
 ### 6.7 Ways, interfaces, loopback
 
@@ -599,15 +632,15 @@ The usual machine with one SLIP line needs only the third. The administrator ent
 
 **Loopback** (`lo0`) puts a packet to send straight into the input queue. All above it works as with a real line, and so it is the first thing to be tested.
 
-**Different from BSD:** the timer of the interfaces is called by `netproc`; nothing else.
+**Different from BSD:** the timer of the interfaces is called by `netproc`; a new flag of an interface (`IFF_LINK0`) says that a SLIP line uses compressed heads; in the call of the protocol for an `ioctl` the arguments are pointers now (as in 6.2).
 
 ### 6.8 SLIP and CSLIP
 
 | | |
 |---|---|
 | Task | Packets on a serial line: where one ends and the next begins; with CSLIP also shorter heads |
-| Files | `if_sl.c`; for CSLIP `slcompress.c` of 4.4BSD (about 530 lines); a small file of ours to the terminal driver |
-| Called by | IP (`sloutput`), the terminal driver (`slinput`), `netproc` (`slstart`), `slattach` |
+| Files | `if_sl.c`; for CSLIP `slcompress.c` of 4.4BSD; `ttynet.c`, ours, to the terminal driver |
+| Called by | IP (`sloutput`), the terminal driver (`slinput`), `netproc` (`slrun`), `slattach` |
 
 ![Byte layout: a packet with SLIP and with CSLIP](network/slip_frame.svg)
 
@@ -616,7 +649,8 @@ A serial line knows only single characters. SLIP puts the character C0 behind ea
 **A line becomes a network line.** `slattach` sets speed, 8 bits and no `^S`/`^Q`, then switches the line discipline from terminal to SLIP. From then on the characters go to SLIP, no longer to a program; `read` and `write` on this line give an error. When
 `slattach` ends, the line is a terminal again.
 
-**Receiving** is done in the interrupt, character by character, into a buffer of its own (one cluster for each line). At the end of the packet it is copied into mbufs and put into the input queue.
+**Receiving** is done in the interrupt, character by character, into a buffer of its own (one cluster for each line). At the end of the packet it is copied into mbufs and put into the input queue. From 512 bytes on it is not copied: the
+buffer itself becomes part of the packet, and the line gets a new one.
 
 **Sending.** `sloutput` puts the packet into the output queue of the interface. If the line is idle, `slstart` copies it to the terminal driver at once, which sends it character by character. When only few characters are left there, the next packet must
 follow. **This is done by `netproc`, not by the interrupt as in BSD**, for two reasons:
@@ -626,10 +660,11 @@ follow. **This is done by `netproc`, not by the interrupt as in BSD**, for two r
 
 At 9600 baud 80 characters are left at this moment, enough for 80 ms. So the line stays busy, unless a system call takes longer.
 
-**CSLIP** needs a table of the last heads: 16 connections for each direction, about 4400 bytes for each line. If a packet gets lost on the line, the next ones do not fit; the receiver drops them until TCP repeats one, which is sent with its full head. Only TCP
+**CSLIP** needs a table of the last heads: 16 connections for each direction, about 4100 bytes for each line. The memory is there for both lines from the start, also when they use SLIP. If a packet gets lost on the line, the next ones do not fit; the receiver drops them until TCP repeats one, which is sent with its full head. Only TCP
 is compressed: `ping` and UDP go as with SLIP.
 
-**Different from BSD:** the line discipline has number 1 (there 4); the detour of the characters over the stack is gone; who calls `slstart`; CSLIP.
+**Different from BSD:** the line discipline has number 1 (there 4); the detour of the characters over the stack is gone; who calls `slstart`; CSLIP, with the places in `if_sl.c` after 4.4BSD; the
+largest packet to send is 296 bytes, not 1006. In `slcompress.c` the numbers of 32 bits are `long`, as an `int` has 16 here.
 
 ### 6.9 ARP and Ethernet
 
@@ -657,16 +692,17 @@ ARP is in the kernel from the start and is compiled with it, but without a card 
 | | |
 |---|---|
 | Task | All work of the network that belongs to no program: received packets, timers, the next packet for a line |
-| Files | A file of ours in the kernel as it was (segment 2) |
+| Files | `netproc.c`, ours, in the segments the kernel had before |
 | Called by | Nobody. It is woken by the interrupts and the clock |
 
 ![Activity diagram: what netproc does](network/netproc.svg)
 
 - **It is a process** as `sched` (process 0): without a program, always in memory, not to be ended by a signal. `ps` shows it.
 - **It comes before every program.** When a packet arrives while a program calculates, `netproc` runs at the end of the interrupt. If the kernel is just working for a program, it waits until that is finished or sleeps.
-- **Notes.** Whoever has work for it sets a mark and wakes it (`schednetisr`). As the marks are looked at again before it sleeps, none gets lost.
-- **The limit.** After a certain number of packets it sleeps for a tick of the clock (1/60 second), so that programs can run also in a flood. What comes meanwhile waits in the input queue; when that is full, it is dropped. The number is a constant
-  and is measured.
+- **Notes.** Whoever has work for it sets a mark and wakes it (`netsched`). As the marks are looked at again before it sleeps, none gets lost.
+- **Timers.** The clock only notes that the time of one has come; there is room for 8 at once, the network needs 4.
+- **The limit.** After 16 packets it sleeps for a tick of the clock (1/60 second), so that programs can run also in a flood. What comes meanwhile waits in the input queue; when that is full, it is dropped. The number
+  (`NETQUOTA`) is a guess, still to be measured.
 
 **Different from BSD:** all of it, see 3.7. The functions it calls are those of BSD. The limit needs one change in `ipintr`, which otherwise empties the queue without a stop.
 
@@ -675,7 +711,7 @@ ARP is in the kernel from the start and is compiled with it, but without a card 
 | | |
 |---|---|
 | Task | A terminal whose line ends at a program |
-| Files | `tty_pty.c`, ours after the pattern of BSD |
+| Files | `tty_pty.c`, ours after the pattern of BSD. The devices are `/dev/ptyp0` to `7` (master) and `/dev/ttyp0` to `7` (slave) |
 | Called by | `telnetd` (master), the session of a user from outside (slave) |
 
 ![Block diagram: one pseudo terminal](network/pty.svg)
@@ -687,16 +723,16 @@ Between master and slave stands the code every terminal uses. So echo, erasing, 
 - **Packet mode.** `telnetd` learns by it that the user has stopped the output or thrown it away (`^C`). Then it drops what it still has itself, and the output stops at once.
 - **The end.** When `telnetd` closes the master, the session gets `SIGHUP`, as when a line loses its carrier. What was still to be put out is thrown away, or a program would wait for ever.
 
-Each one takes about 100 bytes. The characters lie in the blocks all terminals share: today 100 blocks of 24 characters, with the network 200, as 8 busy pseudo terminals could take all of them.
+Each one takes about 100 bytes. The characters lie in the blocks all terminals share: 100 blocks of 24 characters without the network, at least 200 with it, as 8 busy pseudo terminals could take all of them.
 
-**Different from BSD:** the driver is written on our terminal code. Two special modes are missing that `telnetd` does not use (`TIOCREMOTE`, `TIOCUCNTL`). A later patch of BSD must be carried over by hand here.
+**Different from BSD:** the driver is written on our terminal code. Two special modes are missing that `telnetd` does not use (`TIOCREMOTE`, `TIOCUCNTL`). A slave cannot become a SLIP line. A later patch of BSD must be carried over by hand here.
 
 ### 6.12 select
 
 | | |
 |---|---|
 | Task | Waiting for several files at once, with a time limit |
-| Files | A file of ours with the functions of BSD (`select`, `selscan`); small additions in the terminal code, pipes, `slp.c`, `subr.c` |
+| Files | `select.c`, ours after BSD (`select`, `selscan`); small additions in the terminal code, pipes, `slp.c`, `subr.c` |
 | Called by | `inetd`, `telnetd`, `telnet`, `ftp` |
 
 How it runs is in 5.3. "Ready" means that the next `read` or `write` does not wait:
@@ -717,14 +753,14 @@ The third set of `select` reports urgent data at a socket and packet mode at a m
   data are for.
 - **Taking back a timer** (`untimeout`). Otherwise the table of the timers would fill up.
 
-**Limits:** 64 files; terminals on an ICP card always count as ready, as every driver without a function of its own. When two processes wait for the same file, all in `select` are woken; that is so in BSD too.
+**Limits:** 64 files in a set (a process has at most 40). A device whose driver has no function of its own always counts as ready. When two processes wait for the same file, all in `select` are woken; that is so in BSD too. Here it is always so for a pipe.
 
 ### 6.13 Signals
 
 | | |
 |---|---|
 | Task | The signals of BSD beside those of today |
-| Files | `sig.c`; `kern_sig2.c` of BSD as the pattern; in the library `sigcompat.c` of BSD |
+| Files | `sig.c`; `sigbsd.c`, ours after `kern_sig2.c` of BSD; in the library `bsdsig.c`, `sigtram.s` |
 | Called by | `inetd`, `telnetd`, `ftpd`, `ftp`, `telnet` |
 
 | | Today, `signal` | New, `sigaction`, `sigvec` |
@@ -737,8 +773,9 @@ Both ways exist side by side, also in one program: what counts is how the handle
 
 - **32 signals** instead of 20. The old ones keep their numbers. New are above all `SIGURG` (urgent data) and `SIGWINCH` (other size of the window), both without effect as long as a program does not ask for them. The numbers of the new ones differ from
   BSD; the sources use names.
-- **The kernel has four new calls** (`sigaction`, `sigprocmask`, `sigpending`, `sigsuspend`), the library makes the rest of them, as in 2.11BSD.
-- `struct user` grows by about 200 bytes, `struct proc` by two masks, both at the end.
+- **The kernel has four new calls** (`sigaction`, `sigprocmask`, `sigpending`, `sigsuspend`), the library makes the rest of them (`sigvec`, `sigblock`, `sigsetmask`, `sigpause`), as in 2.11BSD. In the library for the programs of the network `signal` is that of BSD: the handler stays. That of the C library is as before.
+- `struct proc` has one mask more, the signals held back (`p_sigmask`). What each handler holds back, and which handlers are of the new kind, stands in `struct user`. Both structures have the new fields at the end, so that old programs find the others.
+- **Back from a handler:** the kernel lays the old mask below the frame of the handler, and the library gives it back with `sigprocmask`.
 
 **Different from BSD:** a call that a signal interrupts ends with `EINTR`, as always here; BSD starts some of them again. No stopping and continuing of programs.
 
@@ -747,27 +784,34 @@ Both ways exist side by side, also in one program: what counts is how the handle
 | | |
 |---|---|
 | Task | The door for the programs to the new functions |
-| Files | `trap.c`, `machdep.c`; a table of ours; behind it `uipc_syscalls.c` |
+| Files | `trap.c`, `machdep.c`; `netsys.c` with the table; behind it `uipc_syscalls.c`; in the library `netcalls.c`, `ioctl.c` |
 | Called by | All programs of the network, through the library |
 
 | | Calls of today, 0 to 67 | New calls, from 128 on |
 |---|---|---|
 | Arguments | In registers, at most 6 words | In the memory of the program; the kernel gets the address of the list and copies it |
-| Which ones are pointers | Stands in `scfunc`, a case for each call | Stands in the table, a mark for each word |
-| Number of calls | Free numbers are left for ZEUS | Room for 128 |
+| Which ones are pointers | Stands in `scfunc`, a case for each call | Stands in the table, a letter for each argument: `i` an `int`, `l` a `long`, `p` a pointer |
+| Number of calls | Free numbers are left for ZEUS | 26, 128 to 153; room for 128 |
+| Result when the function gives none | What stood in the register | 0, as the functions of BSD count on it |
 
 The table must know the pointers, as a nonsegmented program has pointers of 2 bytes and a segmented one of 4. The kernel makes 4 of both. After that the list looks exactly as the functions of BSD expect it, and these need no change.
 
+A pointer **inside** a structure is not seen by this table. It gets its segment where the kernel copies (`netuaddr`). That is not enough for `sendmsg`, `recvmsg` and `SIOCGIFCONF`: there the structure itself has another size in a nonsegmented program, so these
+need a segmented one.
+
 | New calls | |
 |---|---|
-| Sockets | `socket`, `bind`, `listen`, `accept`, `connect`, `shutdown`, `send`, `sendto`, `sendmsg`, `recv`, `recvfrom`, `recvmsg`, `setsockopt`, `getsockopt`, `getsockname`, `getpeername` |
+| Sockets | `socket`, `bind`, `listen`, `accept`, `connect`, `shutdown`, `socketpair` (always an error, as without the UNIX domain no protocol offers it), `send`, `sendto`, `sendmsg`, `recv`, `recvfrom`, `recvmsg`, `setsockopt`, `getsockopt`, `getsockname`, `getpeername` |
 | Waiting | `select` |
 | Signals | `sigaction`, `sigprocmask`, `sigpending`, `sigsuspend` |
-| Others | `ioctl` with a long command, `wait3`, `seteuid`, `setegid` |
+| Others | `ioctl` for the network, `wait3`, `seteuid`, `setegid` |
 
-What can be made of existing calls is made by the library: `gettimeofday`, `gethostname`, `dup2`, `readv`, `writev`.
+**ioctl.** In BSD the number of a command has 32 bits, and its upper half says how much is to be copied, and in which direction. Here the commands in the headers have 16 bits, as before. The library has a table with the size and direction of the commands of the network and gives
+the kernel both; all other commands go the old way.
 
-**Errors.** BSD and System III use the numbers from 35 on for different things. The errors of the network get numbers from 40 on; `perror` knows their texts.
+What can be made of existing calls is made by the library: `gettimeofday`, `gethostname`, `writev`, `getwd`, `rename` ... A process has one group only, as in System III; `initgroups` does nothing more.
+
+**Errors.** BSD and System III use the numbers from 35 on for different things. The errors of the network have the numbers 40 to 68 (`neterr.h`); `perror` and `strerror` of the library know their texts.
 
 ### 6.15 The edge
 
@@ -777,18 +821,19 @@ The files of BSD call the rest of the kernel only through macros. In 2.11BSD eac
 |---|---|
 | `SLEEP`, `WAKEUP`, `SELWAKEUP` | `sleep`, `wakeup`, `selwakeup` |
 | `NETPSIGNAL`, `GSIGNAL`, `NETPFIND` | Send signals, find a process |
-| `TIMEOUT` | Our `timeout` with a small function that only notes the call and wakes `netproc` |
+| `TIMEOUT` | `nettimeo`: our `timeout` with a small function that only notes the call and wakes `netproc` |
 | `PUTC`, `B_TO_Q`, `TTSTART` | Characters to the terminal driver |
 | `FPFETCH`, `FPFLAGS` | Look into `struct file` |
 | `SOCREATE`, `SOSEND`, `SORECEIVE` ... | The other direction: from the system calls to the sockets |
-| `splnet`, `splimp`, `splx` | Nothing, interrupts off, state as before |
+| `splnet`, `splimp`, `splx` | Nothing, interrupts off, state as before (in `param.h`) |
 
-A second header gives short names to the functions the linker would mix up, as it looks at 7 characters only.
+A second header (`names.h`) gives short names to the functions the linker would mix up, as it looks at 7 characters only. It also gives other names where our kernel has a function of the same name with other rules: `copyin`, `copyout`, `bcopy`, `bzero`, `mfree`.
+Behind them stand small functions of ours (`netsub.c`, `netasm.s`): `copyin` and `copyout` give back an error number and take also a pointer without a segment, `bcopy` and `bzero` may be called with 0 bytes.
 
 ## 8 Performance
 
 The machine is slow for a network: some 4 MHz, and each character of a serial line costs an interrupt. This part says where the time goes, what we do about it, and what we do not. The numbers are counted from compiled code and the clocks of
-the instructions, for 4 MHz, not measured. When the network is built, the measured values and the reasons for what was left out come in here (8.4).
+the instructions, for 4 MHz, not measured. The first measured values are in 8.4.
 
 ### 8.1 The rules
 
@@ -809,10 +854,10 @@ So with SLIP the line and the single characters count, and the checksum hardly. 
 
 ### 8.3 What can be done
 
-| Idea | What it brings | Plan |
+| Idea | What it brings | Plan and state |
 |---|---|---|
-| Checksum (`in_cksum`) in assembler | Three times as fast; matters with Ethernet | **Yes, from the start.** One small function; BSD has it in assembler too |
-| CSLIP: compressed heads (RFC 1144) | One key: 90 ms on the line become about 15. Fewer characters are less work for the CPU too | **Yet to come, after SLIP runs.** The administrator chooses it for each line, SLIP stays the normal case. The source comes from a later BSD; about 4 KB of memory for each line |
+| Checksum (`in_cksum`) in assembler | Three times as fast; matters with Ethernet | **Done.** One small function (`netasm.s`); BSD has it in assembler too |
+| CSLIP: compressed heads (RFC 1144) | One key: 90 ms on the line become about 15. Fewer characters are less work for the CPU too | **Done.** The administrator chooses it for each line, SLIP stays the normal case. The source comes from 4.4BSD; about 4 KB of memory for each line |
 | A shorter way for the characters of a SLIP line, in C | A test at the beginning of the receiver interrupt gives them to SLIP directly, without the buffer all terminals share. Saves perhaps a third | **After measuring.** A few lines in `sio.c` |
 | Better code from the compiler | Everything a little faster, without a change of the sources | **Later**, with the work on the compilers after 3.3 |
 | Two output queues for SLIP: short packets of telnet before those of ftp | A key does not wait behind a file transfer. 4.4BSD does it so | **After measuring.** A few lines in `if_sl.c` |
@@ -827,4 +872,13 @@ the connection is made: only packets of TCP are compressed, and the first ones o
 
 ### 8.4 What came of it
 
-To be written with the implementation: for each line of 8.3 the measured values before and after, and the reason when it was not done.
+Done are the checksum in assembler and CSLIP. All other ideas of 8.3 are open: they wait for values from a real machine, or for the compiler.
+
+| Measured | SLIP | CSLIP | Where |
+|---|---|---|---|
+| Characters on the line for 20 KB by TCP | 26866 | 22422 | Kernel objects under the emulator |
+| Bytes a second at 9600 baud, ZEUS | about 800 | about 1000 | MAME |
+| `ping` with 84 bytes, there and back | 145 to 200 ms | the same: not compressed | MAME |
+
+The line sets the pace, as expected: 960 characters a second is the most at 9600 baud. That CSLIP comes out above it is a mark of MAME, which does not keep exactly to the real time; so its speeds are only a first hint. Not measured are the load of the CPU, a key in a telnet session, speeds above 9600
+baud, and all of it on a real machine.

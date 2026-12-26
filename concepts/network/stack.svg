@@ -45,5 +45,5 @@
 <path d="M80 283L88 279L88 287Z" fill="#1f2933"/>
 <path d="M243 283L235 279L235 287Z" fill="#1f2933"/>
 <text x="20" y="350" font-size="11" fill="#1f2933" text-anchor="start">system call: the deepest one, today open, then sendto down to SLIP.   interrupts: clock, terminal and one more device on top of each other.</text>
-<text x="20" y="372" font-size="11" fill="#5f6b78" text-anchor="start">The use of the stack is estimated from the frames of the compiled code; a test kernel measures it.</text>
+<text x="20" y="372" font-size="11" fill="#5f6b78" text-anchor="start">The use of the stack is estimated from the frames of the compiled code; it has not been measured yet.</text>
 </svg>

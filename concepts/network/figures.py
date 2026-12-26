@@ -104,7 +104,7 @@ def overview(bsd):
         g.text(x, y + 4, n, 11, '#ffffff', 'middle', bold=True)
 
     g.rect(220, 50, 1220, 760, 'none', SOFT, 1.5, dash='7 4')
-    g.text(232, 70, 'Kernel /unix, kernel mode' if bsd else 'Kernel, system mode: the segments it has today', 13, SOFT, bold=True)
+    g.text(232, 70, 'Kernel /unix, kernel mode' if bsd else 'Kernel, system mode: the segments it had before', 13, SOFT, bold=True)
     if bsd:
         g.rect(470, 100, 760, 450, 'none', SOFT, 2.2)
     else:                                           # netproc is outside: it belongs to the kernel as it was
@@ -155,7 +155,7 @@ def overview(bsd):
     g.block(20, 370, 150, 100, OUT, 'telnetd', ['one for each user', 'who comes from outside'], '')
     g.block(20, 560, 150, 100, OUT, 'Session', ['login, shell, vi', 'of this user'], '')
     g.block(260, 150, 140, 540, KERN, 'System calls', ['the door for all', 'programs: finds what', 'is behind a number:', 'file, socket', 'or terminal', '', 'select waits for', 'several of them'],
-            'trap, sys_generic, ...' if bsd else 'trap.c, sys2.c, fio.c')
+            'trap, sys_generic, ...' if bsd else 'netsys.c, select.c, sys2.c')
     g.block(500, 160, 160, 190, NET, 'Sockets', ['one end of a', 'connection each', '', 'send buffer', 'receive buffer'], 'uipc_socket.c ...')
     g.block(760, 160, 160, 190, NET, 'Protocols', ['TCP, UDP, IP, ICMP', '', 'make and check packets,', 'put them in order,', 'repeat lost ones'], 'netinet/*.c')
     g.block(1010, 150, 160, 95, NET, 'SLIP', ['packets on a serial line', 'output queue'], 'if_sl.c')
@@ -165,7 +165,7 @@ def overview(bsd):
         g.block(760, 440, 160, 80, NET, 'netintr', ['handles the input queue'], 'net_trap.s')
         g.block(1010, 620, 160, 80, KERN, 'End of interrupt', ['looks for network work'], 'mch_trap.s')
     else:
-        g.block(760, 440, 160, 80, NEW, 'netproc', ['process of the kernel,', 'does the waiting work'], 'new')
+        g.block(760, 440, 160, 80, NEW, 'netproc', ['process of the kernel,', 'does the waiting work'], 'netproc.c')
     g.block(760, 620, 160, 80, KERN, 'Clock', ['calls functions later'], 'kern_clock.c' if bsd else 'trap.c, subr.c')
     g.block(500, 595, 160, 95, KERN if bsd else NEW, 'Pseudo terminal', ['joins telnetd and session,', 'looks like a terminal'], 'tty_pty.c')
     g.block(1260, 150, 140, 95, KERN, 'Terminal driver', ['each character', 'by interrupt'], 'dh.c, tty.c ...' if bsd else 'sio.c, tty.c')
@@ -502,12 +502,12 @@ def inside():
     g.block(500, 465, 160, 70, NET, 'ICMP', ['messages of the network'], 'ip_icmp.c')
     g.block(760, 120, 160, 415, NET, 'IP', ['in: checks the packet,', 'puts pieces together,', 'gives it to the right', 'protocol or hands it on', '', 'out: finds the way,', 'cuts what is too large'], 'ip_input.c, ip_output.c')
     g.block(760, 575, 160, 75, NET, 'Routes, interfaces', ['which way is there'], 'route.c, if.c, in.c')
-    g.block(1030, 120, 170, 85, NET, 'SLIP', ['output queue'], 'if_sl.c')
+    g.block(1030, 120, 170, 85, NET, 'SLIP, CSLIP', ['output queue'], 'if_sl.c, slcompress.c')
     g.block(1030, 235, 170, 85, NET, 'Ethernet, ARP', ['output queue'], 'if_ether.c, if_ne.c (later)')
     g.block(1030, 350, 170, 70, NET, 'Loopback', ['back to the machine itself'], 'if_loop.c')
     g.block(1030, 480, 170, 70, NET, 'Input queue', ['received packets wait'], 'ipintrq')
     g.block(240, 575, 420, 75, NET, 'mbufs', ['the memory for all data of the network, used by all blocks here'], 'uipc_mbuf.c, segment 13')
-    g.block(1030, 700, 170, 75, NEW, 'netproc', ['process of the kernel'], '')
+    g.block(1030, 700, 170, 75, NEW, 'netproc', ['process of the kernel'], 'netproc.c')
     g.block(1300, 110, 150, 85, KERN, 'Terminal driver', ['serial line'], 'sio.c, tty.c')
     g.block(1300, 225, 150, 85, OUT, 'Ethernet card', ['later'], '')
     y = 820
@@ -522,12 +522,14 @@ def inside():
 
 
 def segments():
-    rows = [('0', 65534, KERN, 'code', ''), ('1', 16640, KERN, 'data', ''), ('2', 38400, KERN, 'code', 'room for the additions: netproc, pseudo terminals, select ...'),
-            ('3', 65024, KERN, 'variables, buffers of the disks', ''), ('4', 64512, KERN, 'variables', ''), None,
-            ('10', 65536, NET, 'code of the network', ''), ('11', 4000, NET, 'code of the network, the rest', 'room for the driver of the Ethernet card'),
-            ('12', 6000, NET, 'data and variables of the network', 'also the tables of the pseudo terminals'), ('13', 35772, NET, 'mbufs', 'room for more mbufs'), None,
-            ('3E', 3584, KERN, 'struct user and kernel stack', 'of the process that runs; at the end of the segment, 512 bytes more than today')]
-    g = Svg(1180, 600, 'Segments of the kernel')
+    # number, bytes, bytes of 3.21, colour, label, note (the kernel of ZEUS with all drivers: sout.py zeus.net)
+    rows = [('0', 65534, 65534, KERN, 'code', ''), ('1', 36864, 16640, KERN, 'data, variables', 'also the variables of the network without a first value'),
+            ('2', 48896, 38400, KERN, 'code', 'with netproc, pseudo terminals, select, system calls of the network'),
+            ('3', 65024, 65024, KERN, 'variables, buffers of the disks', ''), ('4', 60928, 64512, KERN, 'variables', 'some went to segment 1'), None,
+            ('10', 35584, 0, NET, 'code: TCP, UDP, IP, ARP', ''), ('11', 32512, 0, NET, 'code: sockets, mbufs, interfaces, SLIP', 'room for the driver of the Ethernet card'),
+            ('12', 2304, 0, NET, 'data of the network', 'only what has a first value'), ('13', 35328, 0, NET, 'mbufs', 'room for more mbufs'), None,
+            ('3E', 3584, 3072, KERN, 'struct user and kernel stack', 'of the process that runs; at the end of the segment, 512 bytes more than before')]
+    g = Svg(1180, 600, 'Segments of the kernel with the network (ZEUS)')
     X, W, y = 110, 640, 60
     for k in range(5):
         g.o.append(f'<path d="M{X + W * k // 4} 52V508" stroke="#d9dee4"/>')
@@ -536,7 +538,7 @@ def segments():
         if r is None:
             y += 20
             continue
-        n, size, c, t, note = r
+        n, size, old, c, t, note = r
         w = max(4, round(W * size / 65536))
         g.text(X - 12, y + 19, n, 13, anchor='end', bold=True)
         g.rect(X, y, W, 28, '#ffffff', '#9aa5b1', 1)
@@ -544,9 +546,12 @@ def segments():
         if n == '3E':                               # the new part in front of the part of today
             g.rect(X + W - w, y, 5, 28, NEW)
             g.text(X + W - w - 8, y + 18, t, 11.5, anchor='end')
-        elif t:                                     # beside the bar when it is too short
+        elif c == KERN and size > old:              # what is new behind the part of 3.21
+            v = round(W * old / 65536)
+            g.rect(X + v, y, w - v, 28, NEW)
+        if t and n != '3E':                         # beside the bar when it is too short
             g.text(X + (8 if w > 120 else w + 8), y + 18, t, 11.5)
-        g.text(X + W + 14, y + 18, f'{size} bytes' if c == KERN or n == '3E' or n == '13' else ('full' if n == '10' else f'about {size // 1000} KB'), 11, INK)
+        g.text(X + W + 14, y + 18, f'{size} bytes', 11, INK)
         if note:
             g.text(X + W + 110, y + 18 if len(note) < 48 else y + 11, note if len(note) < 48 else note[:note.rfind(' ', 0, 48)], 10.5, SOFT)
             if len(note) >= 48:
@@ -554,7 +559,7 @@ def segments():
         y += 36
     g.text(X - 12, 45, 'segment', 10.5, SOFT, 'end')
     y = 565
-    for x, c, t in ((20, KERN, 'kernel of today (size of ZEUS 3.21)'), (270, NET, 'network'), (375, NEW, 'grows by this'), (490, '#ffffff', 'free')):
+    for x, c, t in ((20, KERN, 'kernel as before (size of ZEUS 3.21)'), (270, NET, 'network'), (375, NEW, 'grows by this'), (490, '#ffffff', 'free')):
         g.rect(x, y - 8, 20, 15, c)
         g.text(x + 27, y + 4, t, 11)
     g.save('segments.svg')
@@ -586,7 +591,7 @@ def stack():
     g.text(X, 300, '512 bytes more', 11, SOFT)
     g.line([(X, 283), (round(x), 283)], start=True)
     g.text(20, 350, 'system call: the deepest one, today open, then sendto down to SLIP.   interrupts: clock, terminal and one more device on top of each other.', 11)
-    g.text(20, 372, 'The use of the stack is estimated from the frames of the compiled code; a test kernel measures it.', 11, SOFT)
+    g.text(20, 372, 'The use of the stack is estimated from the frames of the compiled code; it has not been measured yet.', 11, SOFT)
     g.save('stack.svg')
 
 
@@ -655,7 +660,7 @@ def flows():
         ('call', 'M', 'R', 'newproc'), ('call', 'M', 'K', 'newproc'), ('off', 'M'), ('on', 'K'), ('note', 'K', 'sleeps until there', 'is work'), ('off', 'K'),
         ('phase', 'Start files', 'as programs'),
         ('on', 'R'), ('call', 'R', 'I', 'ifconfig lo0: address'), ('call', 'R', 'S', 'program slattach: the line'), ('call', 'R', 'I', 'ifconfig sl0: addresses'),
-        ('call', 'R', 'I', 'route: the way to others'), ('call', 'R', 'D', 'starts'), ('off', 'R'), ('on', 'D'), ('note', 'D', 'waits for', 'connections'), ('off', 'D')))
+        ('call', 'R', 'I', 'route: ways to others'), ('call', 'R', 'D', 'starts'), ('off', 'R'), ('on', 'D'), ('note', 'D', 'waits for', 'connections'), ('off', 'D')))
     flow('connect.svg', 'A program opens a connection', (
         ('P', 'Program', 'telnet', OUT), ('C', 'System calls', '', KERN), ('S', 'Sockets', 'uipc_socket.c ...', NET), ('T', 'TCP', 'tcp_*.c', NET),
         ('I', 'IP and SLIP', '', NET), ('K', 'netproc', '', NEW), ('O', 'Other machine', 'port 23', OUT)), (
@@ -695,7 +700,7 @@ def flows():
         ('call', 'O', 'S', 'connection to port 23'), ('call', 'S', 'D', 'wakeup'), ('on', 'D'), ('call', 'D', 'S', 'accept: new socket'), ('call', 'D', 'T', 'fork, exec'), ('note', 'D', 'waits again for', 'all services'), ('off', 'D'),
         ('phase', 'Terminal', 'the socket is file', '0, 1, 2 of telnetd'),
         ('on', 'T'), ('call', 'T', 'Y', 'open master ptyp0'), ('call', 'T', 'Y', 'open slave, set modes'), ('data', 'T', 'S', 'which terminal?'), ('data', 'S', 'O', 'which terminal?'), ('data', 'O', 'S', 'vt100'), ('data', 'S', 'T', 'vt100'),
-        ('call', 'T', 'L', 'fork'), ('on', 'L'), ('call', 'L', 'Y', 'setpgrp, open slave'), ('note', 'L', 'now its terminal;', 'exec login -h -p'), ('off', 'T'),
+        ('call', 'T', 'L', 'fork'), ('on', 'L'), ('call', 'L', 'Y', 'setpgrp, open slave'), ('note', 'L', 'its terminal; entry', 'in utmp; exec login'), ('off', 'T'),
         ('phase', 'Session', 'every output goes', 'this way'),
         ('data', 'L', 'Y', 'login:'), ('data', 'Y', 'T', 'login:'), ('on', 'T'), ('data', 'T', 'S', 'login:'), ('data', 'S', 'O', 'login:'),
         ('phase', 'End', 'the shell ends'),
@@ -923,11 +928,11 @@ def netproc():
     g.line([(M, 137), (M, 168)])
     act(M, 190, 300, 'take the notes and clear them', 'interrupts off for a moment')
     g.line([(M, 212), (M, 250)])
-    ask(270, 'packets for IP?', 'ipintr', 'the input queue, one packet after the other', NET)
-    ask(360, 'packets for raw IP?', 'rawintr', 'for ping', NET)
-    ask(450, 'time for a timer?', 'pfslowtimo, pffasttimo ...', 'TCP, IP, interfaces, ARP', NET)
-    ask(540, 'a line nearly idle?', 'slstart', 'the next packet to the terminal driver', NET)
-    ask(630, 'too many packets at once?', 'sleep for a tick of the clock', 'so that a program can run', NEW)
+    ask(270, 'time for a timer?', 'pfslowtimo, pffasttimo ...', 'TCP, IP, interfaces, ARP', NET)
+    ask(360, 'a line nearly idle?', 'slrun, slstart', 'the next packet to the terminal driver', NET)
+    ask(450, 'packets for raw IP?', 'rawintr', 'for ping', NET)
+    ask(540, 'packets for IP?', 'ipintr', 'the input queue, at most 16 packets', NET)
+    ask(630, '16 packets at once?', 'sleep for a tick of the clock', 'so that a program can run', NEW)
     g.o.append(f'<path d="M{M} 690V712H60V190" fill="none" stroke="{INK}" stroke-width="1.5"/>')
     g.line([(60, 115), (M - 150, 115)])
     g.o.append(f'<path d="M60 190V115" fill="none" stroke="{INK}" stroke-width="1.5"/>')

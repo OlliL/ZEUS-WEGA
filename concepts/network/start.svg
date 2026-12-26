@@ -42,7 +42,7 @@
 <rect x="883.9" y="573.0" width="147.2" height="12" fill="#ffffff"/>
 <rect x="949.3" y="605.0" width="181.3" height="12" fill="#ffffff"/>
 <rect x="877.1" y="637.0" width="160.9" height="12" fill="#ffffff"/>
-<rect x="873.7" y="669.0" width="167.7" height="12" fill="#ffffff"/>
+<rect x="883.9" y="669.0" width="147.2" height="12" fill="#ffffff"/>
 <rect x="1265.0" y="701.0" width="44.9" height="12" fill="#ffffff"/>
 <rect x="375" y="221" width="10" height="202" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
 <rect x="210" y="137" width="10" height="350" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
@@ -96,7 +96,7 @@
 <text x="957.5" y="647" font-size="11" fill="#1f2933" text-anchor="middle">ifconfig sl0: addresses</text>
 <path d="M1200 685L723 685" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <path d="M715 685L723 681L723 689Z" fill="#1f2933"/>
-<text x="957.5" y="679" font-size="11" fill="#1f2933" text-anchor="middle">route: the way to others</text>
+<text x="957.5" y="679" font-size="11" fill="#1f2933" text-anchor="middle">route: ways to others</text>
 <path d="M1210 717L1357 717" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <path d="M1365 717L1357 713L1357 721Z" fill="#1f2933"/>
 <text x="1287.5" y="711" font-size="11" fill="#1f2933" text-anchor="middle">starts</text>

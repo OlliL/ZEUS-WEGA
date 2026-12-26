@@ -677,7 +677,7 @@ Checked in MAME, WEGA on a base system without the network: `sysgen` does not as
 free, `/usr` 1077. ZEUS: the same way with `/etc/package`: 105 files equal, `sysgen` asks only with the package, SLIP, `ping`, telnet and ftp after the restart; `/` 2206 blocks free, `/usr` 1039.
 The MAME of the S8000 with the tape controller (`MAME_ZEUS`) prints some numbers wrong (`ls`: netstat 16524 for 32524): its `DAB` lacks two corrections (436f255bd71, 6f93ea28194 of `p8k-clean`, github.com/OlliL/mame). With `MAME_BIN` the same disk shows them right.
 
-Open: the release scripts (`host/release/release.sh`, `zeus-images.sh`) do not make 4.0 yet: `packman.sh` after `make install`, `mktape.py --changed --net`, the floppies net1 and net2, new expected lists and checksums.
+Open, and left so on purpose (owner, 2026-12-26: the sessions for 3.21 and 3.3 still change much there): the release scripts (`host/release/release.sh`, `zeus-images.sh`) do not make 4.0 yet: `packman.sh` after `make install`, `mktape.py --changed --net`, the floppies net1 and net2, new expected lists and checksums.
 The model of the tape controller in MAME rewinds at every open (`host/KNOWLEDGE.md`), so `/etc/package` finds only the first file of a tape there: the way to file 19 was tried under z8k-emu, whose tape keeps its place as the controller does, and in MAME the package
 from a tape with only this file.
 Open: md and zd are not tried. A zd of "24 MB" (zd(4); 43200 blocks if it has 3 heads where the large one has 4, a guess) is too small for the
@@ -686,12 +686,10 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 **Faults found by running it.** An argument through a pointer to a function is checked by nobody: `PRU_CONTROL`, `PRU_SOCKADDR` and `PRU_PEERADDR` gave an `int` where a pointer of 32 bits is expected (every ioctl of an interface, `getsockname`,
 `getpeername`). `raw_init()` was called by nobody, as BSD has it in the table of the UNIX domain (ping would have stopped the kernel). In the ftp of 2.11BSD the second transfer of a session closed the local file.
 
-**Where the code goes another way than the concept** (to go into `concepts/network.md` at the review):
+**The concept and the code** were compared 2026-12-26; `concepts/network.md` and its pictures now say how it is built (parts 7 and 9 are still to be written).
 
-- One mask of held signals in `struct proc` (`p_sigmask`); the handlers and their masks are in `struct user`.
-- Pointers inside a structure of a nonsegmented program get their segment in one function, `netuaddr()`.
-- Commands of `ioctl` have 16 bits; size and direction are in a table of the library, not in the number.
-- A process has one group only, as in System III. There is no `vhangup`: telnetd ends the session by the hangup of the pseudo terminal.
+**Open: `adb` and core files.** A kernel with the network writes a core file with 3584 bytes for `struct user` and stack (`USIZE` 14), and `u_signal` and what follows lie elsewhere; `adb` is built with 3072 and so reads data and stack of such a file at the wrong place
+(read in the sources, `adb/setup.c` and `core()` in `sig.c`; not tried). `ps`, `pstat`, `killall` and `crash` know both kinds.
 
 **Decided by the owner, 2026-12-26:** all programs of the network are in `/z/bin`, the kernel stays on `/`; the super-user may log in by telnet, not by ftp (`/etc/ftpusers`); the terminals of the ICP (ITTY) may be missing in a kernel with the network for now; `/` of ZEUS grows, the manual pages are packed, the modules of the kernel are in `/z/net` (above).
 
@@ -728,6 +726,7 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 
 ## Log
 
+- 2026-12-26: `concepts/network.md` and its pictures compared with the sources and corrected; found: `adb` does not know the longer core file.
 - 2026-12-26: the network is a package of its own on both systems (ZEUS: `net` of `/etc/package`; WEGA: floppies net1, net2); without it `rc_csh` and `sysgen` know nothing of it. `mktape.py --changed` kept the rest of the last block of 3.21 for a file of another size: mended.
 - 2026-12-26: the programs of the network are in `/z/bin` on both systems (owner), PATH where it was missing.
 - 2026-12-26: `/` of ZEUS has 8000 blocks, the manual pages are packed, the modules of the kernel are in `/z/net` ("Room for the network on the disk"); this replaces the larger `/usr` of 1903c0dea.
