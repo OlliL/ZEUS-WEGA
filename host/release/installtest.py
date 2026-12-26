@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""installtest.py - the installation of WEGA 3.1 in MAME from the start disk and the 14 installation floppies, as the
-manual does it (increment 180, step 3); the disk is compared with host/release/expected-wega31.csv afterwards.
+"""installtest.py - the installation of WEGA in MAME from the start disk and the 14 installation floppies, as the
+manual does it (increment 180, step 3); the disk is compared with host/release/expected-wega321.csv afterwards.
 
   installtest.py IMAGES WORK [TREE]
 
@@ -155,7 +155,9 @@ def main():
     print('installtest: %d minutes in MAME' % ((time.time() - t0) // 60), flush=True)
     back = os.path.join(work, 'disk.raw')
     subprocess.run([paths.CHDMAN, 'extracthd', '-i', hard, '-o', back, '-f'], check=True, capture_output=True)
-    rows = [r for r in csv.DictReader(open(mkdisk.LIST))]
+    pkg = tuple('/' + r['source'] for r in csv.DictReader(open(os.path.join(paths.REPO, 'host', 'floppies', 'packages.csv'))))
+    rows = [r for r in csv.DictReader(open(mkdisk.LIST))	# the packages are installed by hand, from floppies of their own
+            if not r['path'].startswith('/z/') and not any(r['path'] == p or r['path'].startswith(p + '/') for p in pkg)]
     kernel = os.path.join(tree, 'wega')
     parts = mkdisk.md_sizes(kernel)
     try:

@@ -39,7 +39,8 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
    2026-12-26 (`mkzeusdisk.py --src`): `src` and `old` on /z without `src/wega` but for its `head` (`old/` and lint read it); `zeusdiskcmp.py`: 0 errors. Room (blocks): the sources 23383 and 7645, both after a whole
    build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit of `zd` only (65536 blocks), `smd` counts in long. Left: the native build on ZEUS in
    MAME, **the owner starts it himself**: `make VARIANT=zeus OLDROOT=/z/oldroot PREFIX=/z/install all install` in `/z/src`.
-7. [ ] `release.sh` for both systems: ZEUS too without `tmp/` (the pre-stage of 180, step 4), its media, ZIPs and `SHA256SUMS`; two runs give the same files.
+7. [ ] `release.sh` for both systems, written 2026-12-26: after the images of WEGA `make install VARIANT=zeus` in the same tree with the same tools (as checkall), `zeus-images.sh` on it, then a ZIP per kind and one `SHA256SUMS` for all in
+   `build/out/release` (`wega321-*.zip`, `zeus321-*.zip`). Left: the run (after the full run of 262), and a second one that gives the same ZIPs.
 8. [ ] The test: `make release` on Linux, the images of both systems boot in MAME, ZEUS installs from the tape.
 
 ## Known: the installation tape (measured 2026-12-25)

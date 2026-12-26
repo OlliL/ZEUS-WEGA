@@ -66,7 +66,7 @@ plzdriver:
 	$(MAKE) -C PLZ all
 	$(MAKE) -C plzdriver all
 
-# the release WEGA 3.1 (increment 180): build/wega/root against release/expected-wega31.csv
+# the release 3.21 of WEGA and ZEUS (increments 180, 270): the install trees against release/expected-*.csv, the images; build/out/release
 release:
 	sh release/release.sh
 
