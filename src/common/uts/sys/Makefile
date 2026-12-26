@@ -7,7 +7,7 @@
 #   make clean                        remove the objects and LIB1
 #
 # sccvl, the compiler of the libraries of 08/83 (old/OLDCC.md). ZEUS puts the interrupt and port functions of mch.s in line
-# (inline.zeus.sed on the assembler text): dvi, evi, rvi, in, inb, out, outb, otirb, sotirb. inline.wega.sed: the same, dvi and evi
+# (inl.zeus.sed on the assembler text): dvi, evi, rvi, in, inb, out, outb, otirb, sotirb. inl.wega.sed: the same, dvi and evi
 # also switch the nonvectored interrupt, as those of WEGA's mch.s do (the second CPU).
 
 # the system: its headers, #ifdef; every object depends on it (vdef, ../../../vdef.sh)
@@ -45,7 +45,7 @@ LIB1: $(OBJ) arhdr.s ../mkar.sh
 
 .c.o:
 	$(SCCVL) $(CFLAGS) -S $(VDEF) $(INC) $<
-	sed -f inline.$(VARIANT).sed $*.s > $*.i.s
+	sed -f inl.$(VARIANT).sed $*.s > $*.i.s
 	mv $*.i.s $*.s
 	$(SCCVL) -c $*.s
 	rm -f $*.s
