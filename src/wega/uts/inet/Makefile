@@ -81,16 +81,16 @@ u.o:
 	sh ../conf/mku.sh u1.o u.o
 	rm -f u1.o uk.s
 
-# the receiver of the SIOs goes to slfast.s first, whose way to SIORINT is _siorin1
+# receiver and transmitter of the SIOs go to slfast.s first, whose ways back are _siorin1 and _sioxin1
 event.o:
-	sed -e 's/SIOEINT SIORINT/SIOEINT _slrint/' -e 's/^event procedure/global _siorin1 label event procedure/' \
-		-e 's/^SIORINT:/_siorin1: SIORINT:/' ../conf/event.s > eventk.s
+	sed -e 's/SIOXINT SIOEINT SIORINT/_slxint SIOEINT _slrint/' -e 's/^event procedure/global _siorin1 _sioxin1 label event procedure/' \
+		-e 's/^SIORINT:/_siorin1: SIORINT:/' -e 's/^SIOXINT:/_sioxin1: SIOXINT:/' ../conf/event.s > eventk.s
 	$(AS) -u -o event.o eventk.s
 	rm -f eventk.s
 
 # the same for the lines of the 8 bit board
 koppel.o:
-	sed 's/\[_rint,/[_slrin8,/' ../dev/koppel.s > koppelk.s
+	sed 's/\[_rint, _xint,/[_slrin8, _slxin8,/' ../dev/koppel.s > koppelk.s
 	$(AS) -u -o koppel.o koppelk.s
 	rm -f koppelk.s
 

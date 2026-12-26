@@ -73,10 +73,11 @@ mch.o:
 	$(CAS) -u -o mch.o mchk.s
 	rm -f mchk.s
 
-# as event.nicp.o; the receiver of the SIOs goes to slfast.s first, whose way to SIORINT is _siorin1
+# as event.nicp.o; receiver and transmitter of the SIOs go to slfast.s first, whose ways back are _siorin1 and _sioxin1
 event.o:
-	sed -e 's/ICPSIO\([A-Z]INT\)/SIO\1/g' -e 's/SIOEINT, SIORINT/SIOEINT, _slrint/' -e 's/^SIORINT:/_siorin1::/' \
-		-e 's/^\.extern _sioxint/.extern _sioxint, _slrint/' $(CONFD)/event.s > eventk.s
+	sed -e 's/ICPSIO\([A-Z]INT\)/SIO\1/g' -e 's/SIOXINT, SIOEINT, SIORINT/_slxint, SIOEINT, _slrint/' \
+		-e 's/^SIORINT:/_siorin1::/' -e 's/^SIOXINT:/_sioxin1::/' \
+		-e 's/^\.extern _sioxint/.extern _sioxint, _slrint, _slxint/' $(CONFD)/event.s > eventk.s
 	$(CAS) -u -o event.o eventk.s
 	rm -f eventk.s
 

@@ -379,7 +379,7 @@ In `src/common/uts/net`, for both systems, in the segments the kernel had before
 | `netsys.c` | The table of the new system calls; `ioctl`, `fstat` for a socket; `wait3`, `seteuid`, `setegid` | Our way of system calls | 275 |
 | `select.c` | `select`, with devices, pipes and sockets | Ours has no `Fops` | 210 |
 | `netproc.c` | `netproc`, timers, time | No software interrupt here | 154 |
-| `slfast.s` | The short way of a received character of a SLIP line, from the interrupt straight into the packet (8.4); PLZ/ASM | Belongs to our serial drivers | 217 |
+| `slfast.s` | The short way of the characters of a SLIP line: received ones from the interrupt straight into the packet, those to be sent straight from the output queue (8.4); PLZ/ASM | Belongs to our serial drivers | 334 |
 | `sigbsd.c` | `sigaction` and its relatives | The rest of the signals is that of System III | 134 |
 
 In `src/common/uts/bsd/machine`, beside the files of BSD:
@@ -932,7 +932,7 @@ So with SLIP the line and the single characters count, and the checksum hardly. 
 | Checksum (`in_cksum`) in assembler | Three times as fast; matters with Ethernet | **Done.** One small function (`netasm.s`); BSD has it in assembler too |
 | CSLIP: compressed heads (RFC 1144) | One key: 90 ms on the line become about 15. Fewer characters are less work for the CPU too | **Done.** The administrator chooses it for each line, SLIP stays the normal case. The source comes from 4.4BSD; about 4 KB of memory for each line |
 | A shorter way for the received characters of a SLIP line | From the interrupt straight into the packet, past the driver of the terminals | **Done**, in assembler (`slfast.s`, owner), as what costs most is the way into the C code; 8.4 |
-| The same for sending | At 19200 baud sending takes nearly all of the CPU | **Open.** The next step, if it is wanted |
+| The same for sending | At 19200 baud sending took nearly all of the CPU | **Done**, in `slfast.s` too (owner); 8.4 |
 | Better code from the compiler | Everything a little faster, without a change of the sources | **Later**, with the work on the compilers after 3.3 |
 | Two output queues for SLIP: short packets of telnet before those of ftp | A key does not wait behind a file transfer. 4.4BSD does it so | **After measuring.** A few lines in `if_sl.c` |
 | More characters of output at once from the pseudo terminal | Fewer packets and changes of the process for long output | **After measuring.** Only a number |
@@ -946,7 +946,7 @@ the connection is made: only packets of TCP are compressed, and the first ones o
 
 ### 8.4 What came of it
 
-Done are the checksum in assembler, CSLIP and the short way of the received characters. All other ideas of 8.3 are open: they wait for values from a real machine, or for the compiler.
+Done are the checksum in assembler, CSLIP and the short way of the characters, received and sent. All other ideas of 8.3 are open: they wait for values from a real machine, or for the compiler.
 
 | Measured | SLIP | CSLIP | Where |
 |---|---|---|---|
@@ -959,6 +959,8 @@ The line sets the pace, as expected: 960 characters a second is the most at 9600
 **The short way of a received character.** The interrupt of the receiver goes first to `slfast.s`. It asks three things: is the line a SLIP line, is nobody else at work on it, is the character a part of a packet? Then it puts the character into the packet and is done.
 Also the escapes of SLIP are done there. Everything else goes the usual way in C, with the character already fetched: the end of a packet, a packet that is too long, errors. The driver of the terminals stays in C as it was, but for a few lines under `INET`.
 
+**The short way of a character to be sent.** The interrupt of the transmitter goes to `slfast.s` too. It takes the next character straight from the output queue and gives it to the SIO. The C code gets only what needs more: the last character of a block of the queue (24 characters), the moment when `netproc` must bring the next packet, and a line in a special state (stopped, waiting for the end of the output).
+
 | | ZEUS | WEGA |
 |---|---|---|
 | Which lines | Those of the SIOs on the CPU board and the second serial board; not with an ICP kernel nor on the HPCPU, they keep the usual way | All: those of the 16 bit board (`tty4` on) by the interrupt, those of the 8 bit board (`tty0` to `tty3`) behind the coupling of the two boards |
@@ -970,11 +972,22 @@ Also the escapes of SLIP are done there. Everything else goes the usual way in C
 |---|---|---|---|---|
 | 9600 baud, receiving | 46 % | 83 % | 56 % (`tty2`), 46 % (`tty4`) | 72 % (`tty2`), 79 % (`tty4`) |
 | 19200 baud, receiving | 8 % | 63 % | characters lost, ftp stands still for long or breaks off | 46 % (`tty2`), 62 % (`tty4`) |
-| 9600 baud, sending | 51 % | the same | 45 % (`tty2`), 51 % (`tty4`) | the same |
-| 19200 baud, sending | 8 % | the same | 9 % | the same |
+| 9600 baud, sending | 51 % | 79 % | 45 % (`tty2`), 51 % (`tty4`) | 56 % (`tty2`), 72 % (`tty4`) |
+| 19200 baud, sending | 8 % | 61 % | 9 % (`tty2`), 7 % (`tty4`) | 24 % (`tty2`), 44 to 66 % (`tty4`) |
 
-So 19200 baud can be used now on both systems, but not without loss: of about 500 packets some 16 came damaged, on ZEUS and on WEGA alike. TCP sent them again. The SIO keeps three characters, 2 ms at 19200 baud, and now and then interrupts are off longer than that. A test kernel
-that notes where they come on again showed the disk driver on WEGA (21 of 22 times; issue #759); on ZEUS the place was not looked for. `netstat -i` does not count this loss, `netstat -s` does (bad checksums). At 9600 baud there is twice the time, and no sign of a loss was seen. What costs most is now sending: there each character still goes through the driver of the terminals, and its short way is an idea for later. In a flood of small packets the input queue is full before `netproc` gets the CPU, and the rest is dropped, as intended. The real machine may differ.
+So 19200 baud can be used now on both systems, but not without loss: once to a few times in such a file characters are lost, and TCP sends the packets again. At 9600 baud no loss was seen. With CSLIP one loss looks big in `netstat -s`: the heads of all packets on the way do not fit any more, so some 16 of them
+(one window of TCP) are counted as bad checksums. With SLIP the same loss is two packets. `netstat -i` does not count it at all. Where it happens on WEGA was measured with test kernels:
+
+| | `tty4` to `tty7` (16 bit board) | `tty0` to `tty3` (8 bit board) |
+|---|---|---|
+| Who takes the character from the SIO | The Z8000, by an interrupt; the SIO keeps 3 characters, 2 ms | The Z80, into a ring of 112 characters, 58 ms; from there it goes one by one over the coupling of the boards |
+| What loses it | The `sync` of `/etc/update` every 30 seconds: `bqflush` searches the list of free buffers with interrupts off, from the start again for each buffer it writes (issue #759). All 24 overruns looked at had this call on the stack | The way over the Z80 is a little too slow: it brings 91 % of what the line can carry. When characters come without a pause, the ring fills up |
+| What is missing | Single characters, some dozen times in a row | Always exactly 112 characters: the firmware does not notice that the ring is full, and all that is in it is gone |
+| Remedy | Search with interrupts on (tried in a test kernel: no overrun in two files, all packets whole) | None in the kernel, the program is in the ROM of the 8 bit board: take `tty4` to `tty7` for 19200 baud, 9600 baud for the others |
+
+Where ZEUS loses characters was not looked for.
+
+In a flood of small packets the input queue is full before `netproc` gets the CPU, and the rest is dropped, as intended. The real machine may differ.
 
 ## 9 Source tree, test, state
 
