@@ -16,20 +16,47 @@ main(argc, argv)
 	exit(0);
 }
 
+/*
+ * a page packed by pack (name.z) comes through pcat
+ */
 getfrom(name)
 	char *name;
+{
+	FILE *in, *popen();
+	char com[BUFSIZ];
+	int n;
+
+	n = strlen(name);
+	if (n > 2 && strcmp(name + n - 2, ".z") == 0) {
+		sprintf(com, "/usr/bin/pcat %s", name);
+		in = popen(com, "r");
+	} else {
+		n = 0;
+		in = fopen(name, "r");
+	}
+	if (in == NULL) {
+		perror(name);
+		exit(1);
+	}
+	getpage(in);
+	if (n > 2) {
+		while (fgets(com, sizeof com, in) != NULL)
+			;		/* pcat complains when nobody reads the rest */
+		pclose(in);
+	} else
+		fclose(in);
+}
+
+getpage(in)
+	FILE *in;
 {
 	char headbuf[BUFSIZ];
 	char linbuf[BUFSIZ];
 	register char *cp;
 	int i = 0;
 
-	if (freopen(name, "r", stdin) == 0) {
-		perror(name);
-		exit(1);
-	}
 	for (;;) {
-		if (fgets(headbuf, sizeof headbuf, stdin) == NULL)
+		if (fgets(headbuf, sizeof headbuf, in) == NULL)
 			return;
 		if (headbuf[0] != '.')
 			continue;
@@ -39,7 +66,7 @@ getfrom(name)
 			break;
 	}
 	for (;;) {
-		if (fgets(linbuf, sizeof linbuf, stdin) == NULL)
+		if (fgets(linbuf, sizeof linbuf, in) == NULL)
 			return;
 		if (linbuf[0] != '.')
 			continue;
@@ -51,7 +78,7 @@ getfrom(name)
 	trimln(headbuf);
 	printf("%s\t", headbuf);
 	for (;;) {
-		if (fgets(linbuf, sizeof linbuf, stdin) == NULL)
+		if (fgets(linbuf, sizeof linbuf, in) == NULL)
 			break;
 		if (linbuf[0] == '.') {
 			if (linbuf[1] == 'S' && linbuf[2] == 'H')

@@ -13,7 +13,7 @@ PROG = 'man'
 CANDIDATES = {'wega': 'src/common/cmd/man'}
 SYSTEMS = ('zeus', 'wega')	# a run of its own for each (increment 235)
 VERSION = '3.21'
-ROOT_WRITES = ['tmp/']	# the formatted pages in /tmp/man
+ROOT_WRITES = ['tmp/', 'usr/man/man1/']	# the formatted pages in /tmp/man, what the cases pack
 TIMEOUT = 60
 RC_UNDEFINED = True   # main of the original ends without exit
 

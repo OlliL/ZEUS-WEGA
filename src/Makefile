@@ -23,6 +23,7 @@
 #   make uts              the kernel (uts/)
 #   make install          the shipped programs and libc.a of cmd/ and lib/, stripped as the originals, and the kernel (uts/), below PREFIX
 #   make shipinstall      the whole system by the shipped tools below PREFIX
+#   make packman          packs the manual pages below PREFIX (after make install)
 #   make floppies         what the installation floppies and the start disk need besides the install tree (boot0.*, the kernel of the start disk, the text variants), below FLOPPIES (host/floppies)
 #   make clean
 #
@@ -78,6 +79,10 @@ install::
 	cd $(VARIANT)/head ; $(MAKE) install PREFIX=$(PREFIX)
 	cd $(VARIANT)/uts  ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) install PREFIX=$(PREFIX)
 	cd common/etc  ; $(MAKE) dirs PREFIX=$(PREFIX) VARIANT=$(VARIANT)
+
+# the manual pages packed (pack), as 4.0 is delivered: about a third of /usr/man; after make install
+packman::
+	sh packman.sh $(PREFIX)/usr/man
 
 # The whole tree of the system by the shipped tools (cc, scc, cas, ld of the system, -DSHIPPED): what the corpora test
 # (increment 235). The new libraries must be those of /lib and /usr/lib while the commands

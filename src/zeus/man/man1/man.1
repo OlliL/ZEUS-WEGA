@@ -36,6 +36,11 @@ To access the new area containing the entries, create the file 'man.paths'
 in the directory /usr/lib, which should contain the name of the directory
 where the entries exist.
 This is required on a default Model 11 configuration.
+.PP
+An entry can be packed by
+.IR pack (1)
+(\fItitle\fP.1.z); it is unpacked only to be read.
+An entry that others take in by \fB.so\fP must not be packed.
 .SH OPTIONS
 .TP
 .B \-e
@@ -107,7 +112,7 @@ that can exist in other chapters of the manual, (
 .sp
 reproduces only this section.
 .SH FILES
-/usr/man/man?/\(**
+/usr/man/man?/\(**	(NAME.z: packed)
 .br
 /usr/man/cat?/\(**
 .SH SEE ALSO

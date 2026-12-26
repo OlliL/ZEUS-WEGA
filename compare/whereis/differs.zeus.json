@@ -1,0 +1,11 @@
+{
+ "packed": {
+  "diff": [
+   "-zz:",
+   "-yy:",
+   "+zz: d/zz.1.z",
+   "+yy: d/yy.1C.z"
+  ],
+  "why": "4.0: manual pages packed by pack are read (increment 400)"
+ }
+}

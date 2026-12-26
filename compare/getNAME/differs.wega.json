@@ -1,0 +1,8 @@
+{
+ "packed": {
+  "diff": [
+   "+.TH ZZ 1\tzz \\- a page of the test"
+  ],
+  "why": "4.0: manual pages packed by pack are read (increment 400)"
+ }
+}

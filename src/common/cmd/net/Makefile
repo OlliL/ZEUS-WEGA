@@ -22,6 +22,8 @@ NETCPP = $(LIBD)/netcpp
 
 MAN1 = telnet ftp netstat
 MANM = arp ftpd ifconfig inetd ping route slattach telnetd
+# makewhatis wants one word behind the chapter and the name without a font
+MANSED = -e '/^\.TH/s/ *"[^"]*"$$/ UCB/' -e 's/^\\fB\([a-z]*\)\\fP \\-/\1 \\-/'
 MAN5 = hosts networks protocols services
 
 SHELL = /bin/sh
@@ -136,9 +138,9 @@ install: all
 	for f in ifconfig route slattach arp ; do cp $$f/$$f $(PREFIX)/etc/$$f ; $(STRIP) $(PREFIX)/etc/$$f ; chmod 755 $(PREFIX)/etc/$$f ; done
 	for f in inetd telnetd ftpd ; do cp $$f/$$f $(PREFIX)/usr/lib/net/$$f ; $(STRIP) $(PREFIX)/usr/lib/net/$$f ; chmod 755 $(PREFIX)/usr/lib/net/$$f ; done
 	sh ../../../mkdirs.sh $(PREFIX)/usr/man/man1 $(PREFIX)/usr/man/man5 $(PREFIX)/usr/man/manM
-	for f in $(MAN1) ; do cp $$f/$$f.1 $(PREFIX)/usr/man/man1/$$f.1 ; chmod 644 $(PREFIX)/usr/man/man1/$$f.1 ; done
-	for f in $(MAN5) ; do cp man5/$$f.5 $(PREFIX)/usr/man/man5/$$f.5 ; chmod 644 $(PREFIX)/usr/man/man5/$$f.5 ; done
-	for f in $(MANM) ; do sed '/^\.TH/s/ 8 / M /' $$f/$$f.8 > $(PREFIX)/usr/man/manM/$$f.M ; chmod 644 $(PREFIX)/usr/man/manM/$$f.M ; done
+	for f in $(MAN1) ; do sed $(MANSED) $$f/$$f.1 > $(PREFIX)/usr/man/man1/$$f.1 ; chmod 644 $(PREFIX)/usr/man/man1/$$f.1 ; done
+	for f in $(MAN5) ; do sed $(MANSED) man5/$$f.5 > $(PREFIX)/usr/man/man5/$$f.5 ; chmod 644 $(PREFIX)/usr/man/man5/$$f.5 ; done
+	for f in $(MANM) ; do sed -e '/^\.TH/s/ 8 / M /' $(MANSED) $$f/$$f.8 > $(PREFIX)/usr/man/manM/$$f.M ; chmod 644 $(PREFIX)/usr/man/manM/$$f.M ; done
 
 clean:
 	rm -f $(PROGS) $(NONSEG) $(SEG) ftpd/ftpcmd.c y.tab.* */n_*

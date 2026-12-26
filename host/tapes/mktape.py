@@ -25,8 +25,8 @@ HEADER = 40			# the header of a nonsegmented s.out file with one segment
 
 
 class Files:
-    def __init__(self, tree, built):
-        self.tree, self.built, self.bad, self.used = tree, built, [], set()
+    def __init__(self, tree, built, new):
+        self.tree, self.built, self.new, self.bad, self.used = tree, built, new, [], set()
 
     def top(self, name):
         """a file of the tape itself: what "make tape" built, else the one in missing/"""
@@ -55,6 +55,28 @@ class Files:
             return b''
 
 
+    def changed(self, rows):
+        """for a system after 3.21 (--changed): the rows of files with another size than in the tables, and of manual pages packed in the tree
+        (NAME.z, src/packman.sh), brought to what the tree has"""
+        for r in rows if self.new else ():
+            p = os.path.join(self.tree, r['path'])
+            if r['source'] or not r['path'] or os.path.basename(r['path']) == '.contents' or r.get('link') or int(r['mode'], 8) & Z.IFMT not in (0, Z.IFREG):
+                continue
+            z = '/man/' in r['path'] and not os.path.exists(p) and os.path.isfile(p + '.z')
+            if z:
+                p, r['path'] = p + '.z', r['path'] + '.z'
+            elif not os.path.isfile(p) or 'size' not in r or os.path.getsize(p) == int(r['size']):
+                continue
+            size = os.path.getsize(p)
+            r['slack'] = ''
+            if 'addr' in r:		# the block numbers are only looked at for being there: restor gives new ones
+                n = -(-size // 512)
+                n = min(n, 10) + (n > 10) + (n > 138)
+                r.update(size=str(size), addr=(bytes.fromhex(r['addr'])[:3] * n).ljust(40, b'\0').hex())
+            if z:
+                yield r
+
+
 def table(name):
     with open(os.path.join(HERE, 'install', name + '.csv'), newline='') as f:
         return list(csv.DictReader(f))
@@ -78,6 +100,14 @@ def dump(files, t, known):
                 if w[0] != '0' and w[1] not in ('.', '..'):
                     names.append((int(w[0]), w[1]))
     rows = table(t['name'])
+    packed = {int(r['ino']): os.path.basename(r['path']) for r in files.changed(rows)}
+    for ino, b in dirs.items():
+        for o in range(0, len(b), 16):
+            i, = struct.unpack_from('>H', b, o)
+            if i in packed:
+                b[o + 2:o + 16] = packed[i].encode().ljust(14, b'\0')
+    for l in entries.values():
+        l[:] = [(i, packed.get(i, n)) for i, n in l]
     known.update({int(r['ino']): owner(r) for r in rows})
     d = Z.Dump(int(t['date']), int(t['ddate']), t['label'])
     inos = {int(r['ino']) for r in rows}
@@ -114,6 +144,7 @@ def tar_contents(rows, package, d):
 
 def tar(files, t):
     a, rows = Z.Tar(), table(t['name'])
+    list(files.changed(rows))
     for r in rows:
         d, name = os.path.split(r['path'])
         if name == '.contents' and not r['source']:
@@ -151,8 +182,9 @@ def main():
     ap.add_argument('--built', help='the directory of "make tape" (src/zeus/cmd): the programs that are only on the tape')
     ap.add_argument('--out', required=True)
     ap.add_argument('--compare')
+    ap.add_argument('--changed', action='store_true', help='take files of another size and packed manual pages as the tree has them (4.0)')
     a = ap.parse_args()
-    files, out, known = Files(a.tree, a.built), [], {'root': {}, 'usr': {}}
+    files, out, known = Files(a.tree, a.built, a.changed), [], {'root': {}, 'usr': {}}
     for t in table('tape'):
         kind, name, rec = t['kind'], t['name'], int(t['record'])
         if kind == 'dump':

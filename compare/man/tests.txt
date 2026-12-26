@@ -221,3 +221,131 @@ step: ls /tmp/man
 step: man -w 1 ls 2 ls 3 ls 4 ls 5 ls 6 ls 7 ls M ls
 step: man -t
 step: man
+
+== packed
+# 4.0 (the original cannot do it: differs.SYSTEM.json): an entry packed by pack: -w prints its name, else pcat stands in front of nroff
+-- L/usr/man/man1/zz.1
+.TH ZZ 1
+.SH NAME
+zz \- a page of the test
+.SH SYNOPSIS
+zz [ name ]
+.SH DESCRIPTION
+Line 1 of the text of this page, long enough to be worth packing it.
+Line 2 of the text of this page, long enough to be worth packing it.
+Line 3 of the text of this page, long enough to be worth packing it.
+Line 4 of the text of this page, long enough to be worth packing it.
+Line 5 of the text of this page, long enough to be worth packing it.
+Line 6 of the text of this page, long enough to be worth packing it.
+Line 7 of the text of this page, long enough to be worth packing it.
+Line 8 of the text of this page, long enough to be worth packing it.
+Line 9 of the text of this page, long enough to be worth packing it.
+Line 10 of the text of this page, long enough to be worth packing it.
+Line 11 of the text of this page, long enough to be worth packing it.
+Line 12 of the text of this page, long enough to be worth packing it.
+Line 13 of the text of this page, long enough to be worth packing it.
+Line 14 of the text of this page, long enough to be worth packing it.
+Line 15 of the text of this page, long enough to be worth packing it.
+Line 16 of the text of this page, long enough to be worth packing it.
+Line 17 of the text of this page, long enough to be worth packing it.
+Line 18 of the text of this page, long enough to be worth packing it.
+Line 19 of the text of this page, long enough to be worth packing it.
+Line 20 of the text of this page, long enough to be worth packing it.
+Line 21 of the text of this page, long enough to be worth packing it.
+Line 22 of the text of this page, long enough to be worth packing it.
+Line 23 of the text of this page, long enough to be worth packing it.
+Line 24 of the text of this page, long enough to be worth packing it.
+Line 25 of the text of this page, long enough to be worth packing it.
+Line 26 of the text of this page, long enough to be worth packing it.
+Line 27 of the text of this page, long enough to be worth packing it.
+Line 28 of the text of this page, long enough to be worth packing it.
+Line 29 of the text of this page, long enough to be worth packing it.
+Line 30 of the text of this page, long enough to be worth packing it.
+-- L/usr/man/man1/yy.1C
+.TH ZZ 1
+.SH NAME
+zz \- a page of the test
+.SH SYNOPSIS
+zz [ name ]
+.SH DESCRIPTION
+Line 1 of the text of this page, long enough to be worth packing it.
+Line 2 of the text of this page, long enough to be worth packing it.
+Line 3 of the text of this page, long enough to be worth packing it.
+Line 4 of the text of this page, long enough to be worth packing it.
+Line 5 of the text of this page, long enough to be worth packing it.
+Line 6 of the text of this page, long enough to be worth packing it.
+Line 7 of the text of this page, long enough to be worth packing it.
+Line 8 of the text of this page, long enough to be worth packing it.
+Line 9 of the text of this page, long enough to be worth packing it.
+Line 10 of the text of this page, long enough to be worth packing it.
+Line 11 of the text of this page, long enough to be worth packing it.
+Line 12 of the text of this page, long enough to be worth packing it.
+Line 13 of the text of this page, long enough to be worth packing it.
+Line 14 of the text of this page, long enough to be worth packing it.
+Line 15 of the text of this page, long enough to be worth packing it.
+Line 16 of the text of this page, long enough to be worth packing it.
+Line 17 of the text of this page, long enough to be worth packing it.
+Line 18 of the text of this page, long enough to be worth packing it.
+Line 19 of the text of this page, long enough to be worth packing it.
+Line 20 of the text of this page, long enough to be worth packing it.
+Line 21 of the text of this page, long enough to be worth packing it.
+Line 22 of the text of this page, long enough to be worth packing it.
+Line 23 of the text of this page, long enough to be worth packing it.
+Line 24 of the text of this page, long enough to be worth packing it.
+Line 25 of the text of this page, long enough to be worth packing it.
+Line 26 of the text of this page, long enough to be worth packing it.
+Line 27 of the text of this page, long enough to be worth packing it.
+Line 28 of the text of this page, long enough to be worth packing it.
+Line 29 of the text of this page, long enough to be worth packing it.
+Line 30 of the text of this page, long enough to be worth packing it.
+-- case
+machine: use screen
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L; mkdir -p "$Z8K_OVERLAY/tmp/man"; chmod 777 "$Z8K_OVERLAY/tmp/man"
+step: /usr/bin/pack /usr/man/man1/zz.1 /usr/man/man1/yy.1C
+step: man -w zz yy
+step: man -h zz ls
+
+== packed-beside-plain
+# 4.0: a plain entry is taken before a packed one of the same name
+-- L/usr/man/man1/zz.1
+.TH ZZ 1
+.SH NAME
+zz \- a page of the test
+.SH SYNOPSIS
+zz [ name ]
+.SH DESCRIPTION
+Line 1 of the text of this page, long enough to be worth packing it.
+Line 2 of the text of this page, long enough to be worth packing it.
+Line 3 of the text of this page, long enough to be worth packing it.
+Line 4 of the text of this page, long enough to be worth packing it.
+Line 5 of the text of this page, long enough to be worth packing it.
+Line 6 of the text of this page, long enough to be worth packing it.
+Line 7 of the text of this page, long enough to be worth packing it.
+Line 8 of the text of this page, long enough to be worth packing it.
+Line 9 of the text of this page, long enough to be worth packing it.
+Line 10 of the text of this page, long enough to be worth packing it.
+Line 11 of the text of this page, long enough to be worth packing it.
+Line 12 of the text of this page, long enough to be worth packing it.
+Line 13 of the text of this page, long enough to be worth packing it.
+Line 14 of the text of this page, long enough to be worth packing it.
+Line 15 of the text of this page, long enough to be worth packing it.
+Line 16 of the text of this page, long enough to be worth packing it.
+Line 17 of the text of this page, long enough to be worth packing it.
+Line 18 of the text of this page, long enough to be worth packing it.
+Line 19 of the text of this page, long enough to be worth packing it.
+Line 20 of the text of this page, long enough to be worth packing it.
+Line 21 of the text of this page, long enough to be worth packing it.
+Line 22 of the text of this page, long enough to be worth packing it.
+Line 23 of the text of this page, long enough to be worth packing it.
+Line 24 of the text of this page, long enough to be worth packing it.
+Line 25 of the text of this page, long enough to be worth packing it.
+Line 26 of the text of this page, long enough to be worth packing it.
+Line 27 of the text of this page, long enough to be worth packing it.
+Line 28 of the text of this page, long enough to be worth packing it.
+Line 29 of the text of this page, long enough to be worth packing it.
+Line 30 of the text of this page, long enough to be worth packing it.
+-- L/usr/man/man1/zz.1.z
+no packed file
+-- case
+host: cp -rp L/. "$Z8K_OVERLAY"; rm -rf L
+step: man -w zz
