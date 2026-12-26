@@ -6,7 +6,7 @@ software for WEGA was delivered (owner 2026-12-25).
 
 packages.csv: floppy, the name in the tar, the file or directory below PREFIX (make install). First in each tar lie README and INSTALL of
 src/wega/pkg/FLOPPY; in INSTALL @Z@ and @USR@ become the blocks the files need below /z and /usr (with their indirect blocks).
-The tar is that of WEGA (src/wega/cmd/tar.c: the header of V7, no entries for directories), owner 0/0, modes of the tree, all with the
+The tar is that of WEGA (src/wega/cmd/tar.c: the header of V7, no entries for directories), owner 0/0, modes of the tree without the right to write for others than the owner (a tree has them by the umask), all with the
 time SOURCE_DATE_EPOCH (default 600000000, as mkfloppies.py). Exit status 1 when a file is missing or a floppy is too small."""
 import argparse
 import csv
@@ -37,6 +37,10 @@ def entry(name, mode, data):
         h[at:at + len(text)] = text.encode()
     h[148:155] = b'%6o\0' % sum(h)
     return bytes(h) + data + bytes(-len(data) % 512)
+
+
+def mode(p):
+    return os.stat(p).st_mode & 0o7755
 
 
 def files(tree, name, source):
@@ -72,14 +76,14 @@ def main():
             with open(p, 'rb') as f:
                 data = f.read()
             need['@USR@' if name.startswith('man/') else '@Z@'] += blocks(len(data))
-            tar += entry(name, os.stat(p).st_mode & 0o7777, data)
+            tar += entry(name, mode(p), data)
         head = b''
-        for name, mode in (('README', 0o644), ('INSTALL', 0o755)):
+        for name, m in (('README', 0o644), ('INSTALL', 0o755)):
             with open(os.path.join(PKG, floppy, name)) as f:
                 text = f.read()
             for k, v in need.items():
                 text = text.replace(k, str(v))
-            head += entry(name, mode, text.encode('ascii'))
+            head += entry(name, m, text.encode('ascii'))
         tar = head + tar + bytes(1024)
         print('%s: %d files, %d of 1440 blocks, on the disk %d in /z, %d in /usr' % (floppy, len(lst) + 2, len(tar) // 512, need['@Z@'], need['@USR@']))
         if len(tar) > SIZE:

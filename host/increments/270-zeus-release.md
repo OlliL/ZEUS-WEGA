@@ -32,7 +32,9 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 4. [x] `host/release/expected-zeus321.csv`, the columns of `expected-wega31.csv` (path, type, mode, uid, gid, links, major, minor, size, sha256), written once by `mkexpected.py --zeus write`: all from the original tape (dumps and
    packages), every file held against `tmp/zeus321_root`. The SHA-256 of the original tape: `images-zeus321.sha256`. `zeus-images.sh` stops on a tree unlike the list and on another tape, with or without the original at hand.
    Done 2026-12-26: 1847 of 1847 files of the install tree as expected; the list made from our tape is the same.
-5. [ ] The list of WEGA 3.21, new (that of 3.1 stays with its tag): modes and owners by the decision under "Known: modes and owners".
+5. [x] `host/release/expected-wega321.csv` (that of 3.1 is in the tag): written 2026-12-26 by `mkexpected.py write TREE` from the install tree of the full run, `host/floppies/manifest.csv` and `packages.csv`: 1966 entries, 1817 of
+   1817 files. The manifest has the modes and owners of the tape of ZEUS for every path both have (26 modes, 543 owners, nearly all the manual pages: `doc`), and `sys/sched.h` (new since 262; it was on no floppy). The packages
+   are in the list as their INSTALL leaves them, and on /z of the disk. All floppies and the disk hold it (`mkfloppies.py`, `mkpkg.py`, `mkdisk.py`).
 6. [ ] Two disks of ZEUS, as for WEGA (180): `zeus-3.21` without and `zeus-3.21-src` with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`; both smd (128 MB) with the package plzasm. Made
    2026-12-26 (`mkzeusdisk.py --src`): `src` and `old` on /z without `src/wega` but for its `head` (`old/` and lint read it); `zeusdiskcmp.py`: 0 errors. Room (blocks): the sources 23383 and 7645, both after a whole
    build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit of `zd` only (65536 blocks), `smd` counts in long. Left: the native build on ZEUS in
@@ -70,7 +72,7 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 - **Corrected 2026-12-26**: the modes in `tmp/zeus321_root` are not those of ZEUS. It was unpacked with the right to read for all: 366 files have 4 more there than on the tape (0751 is 0755, 4111 is 4115, 0600 is 0604), no other
   difference. The tape counts. So ZEUS has nearly the modes of WEGA 3.1: of 1064 common files 14 differ: `etc/kdb` 4700 (WEGA 0700), `etc/dumpdir` 4751 (0750), `etc/killall` 0700 (0744), `uucico` 4111 (6111), `uuclean` 0700 (0100),
   `L.sys` 0600 (0400), `L-devices` 0644 (0400), ... The decision of 2026-12-23 (one list for both systems, ZEUS's, with entries of its own for what only WEGA has) was made on the numbers of the root ("332 modes differ, 755 for 751, 4115,
-  604"): **for the owner to confirm on the right ones** (step 5). Owners: 476 common files are of uid 5 in ZEUS, 0 in WEGA.
+  604"): the rule stays, applied with the right numbers it changes 26 modes of WEGA; the L.sys and USERFILE stay unreadable for others (0600), and the programs too (0751). The `chmod` of the Makefiles that had the modes of the root are those of the tape now. Owners: 476 common files are of uid 5 in ZEUS, 0 in WEGA.
 - `make install` gives the uucp programs 4555; the tape has 4111.
 
 ## Decisions

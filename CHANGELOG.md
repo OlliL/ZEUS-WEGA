@@ -82,7 +82,8 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 
 ##### Changed Behaviour
 
-- **File modes**: are those of ZEUS: every user can read the programs, the scripts and `/usr/lib/uucp/L-devices`; `/etc/mnttab`, `/bin`, `/lib` and `/usr/bin` can be written by their owner only.
+- **File modes**: are those of ZEUS: every user can run `/etc/dumpdir` and read `/usr/lib/uucp/L-devices`; `/etc/mnttab`, `/bin`, `/lib`, `/usr/lib` and `/usr/bin` can be written by their owner only; the manual pages belong to
+  the user `doc`.
 - **acctcms**, **acctprc2**: the figures for memory (K core) are four times those of WEGA 3.1, because a unit of memory is counted as 256 bytes.
 - **acctcom** is in `/bin` (WEGA 3.1: `/usr/bin`).
 - **acctprc1**: takes the holidays from `/usr/lib/acct/holidays`, as acctcon1 does (WEGA 3.1: from a table of 1983 inside the program).
@@ -131,8 +132,6 @@ Programs and libraries not named here do what they did in WEGA 3.1. The version 
 - (ZEUS only) **units**: knows the disk zd.
 - **uucp**, **uux**, **uuxqt**, **uucico**, **uulog**, **uuname**, **uuclean**: are those of System III with the changes of Zilog, in place of those of BSD; the public directory is `/usr/spool/uucppublic` (WEGA 3.1:
   `/usr/spool/uucp/uucppublic`).
-- **uucp**: `/usr/lib/uucp/L.sys` (telephone numbers, login names and passwords of other systems) and `USERFILE` can be read by every user, as in ZEUS (WEGA 3.1: by their
-  owner only). Who does not want this sets them back with `chmod 400`.
 - **uuxqt**: the commands another system may run stand in `/usr/lib/uucp/L-cmds` (WEGA 3.1: L-cmd; [#43]); `Any` allows all; without the file none is allowed (WEGA 3.1: every one).
 - **whodo**: shows the columns of `ps -af` (WEGA 3.1: `ps -a`).
 - **whois**: gives up after 2 seconds when another user has the data base open.

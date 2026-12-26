@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The expected lists of the releases: host/release/expected-wega31.csv (WEGA 3.1, increment 180), expected-zeus321.csv (ZEUS 3.21, increment 270).
+"""The expected lists of the releases: expected-wega321.csv (WEGA 3.21; that of 3.1: the tag v3.1-wega), expected-zeus321.csv (ZEUS 3.21, increment 270).
 
-  mkexpected.py write [ROOT]   writes the list once from the original root (default: WEGA_ROOT of paths.py) and
-                               host/floppies/manifest.csv; a later release writes it again on purpose, never by the way
+  mkexpected.py write TREE     writes the list of WEGA once from an install tree a checkall has passed and
+                               host/floppies/manifest.csv, packages.csv; a later release writes it again on purpose, never by the way
   mkexpected.py check TREE     compares an install tree (make install PREFIX=TREE) with the list: a file missing, one
                                too many, another size or checksum; exit status 1 then
   mkexpected.py --zeus write [TAPE] [ROOT]   the same for ZEUS 3.21: from the original installation tape (default: below MAME_S8000)
@@ -10,10 +10,9 @@
   mkexpected.py --zeus tape TAPE             a tape against the checksum of the original (images-zeus321.sha256)
 
 Columns: path, type (f d b c), mode (octal, with the set-user-id bits), uid, gid, links, major, minor, size, sha256.
-Contents (size, checksum) come from the root, without /tmp (what a running system left there) and without the file of our
-extractor; mode, owner, devices and links from the manifest (the CONTENTS of the original floppies: the host copy of the
-root has no owner and no device). A man page lies packed on the floppy (NAME.z) and unpacked in the root: the root's
-form is the release's. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
+WEGA: contents (size, checksum) from TREE; mode, owner, devices and links from the manifest (the CONTENTS of the floppies; for what ZEUS
+has too those of its tape, owner 2026-12-23), what lies in the packages for /z as their INSTALL leaves it. A man page lies packed on the
+floppy (NAME.z) and unpacked in TREE and in the list. Directories have no links (the file system counts them), directories and devices no size and no checksum; a hard link names the first name of its
 i-node in the column links as `=PATH` on every further name.
 ZEUS: everything comes from the tape: the four dumps restored one over the other, then the nine packages; every file is held against ROOT
 (ZEUS_ROOT) as well, whose modes are not those of ZEUS: it was unpacked with the right to read for all (0751 is 0755 there, 366 files). check leaves out the devices and the lists .contents, which make install does not make (host/tools/zeuscmp.py), and lost+found. A directory without mode and owner: only a package needs it, tar makes it."""
@@ -30,7 +29,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import paths  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LIST = os.path.join(HERE, 'expected-wega31.csv')
+LIST = os.path.join(HERE, 'expected-wega321.csv')
 LISTZ = os.path.join(HERE, 'expected-zeus321.csv')
 MANIFEST = os.path.join(paths.REPO, 'host', 'floppies', 'manifest.csv')
 COLS = ['path', 'type', 'mode', 'uid', 'gid', 'links', 'major', 'minor', 'size', 'sha256']
@@ -46,13 +45,13 @@ def octmode(m):
     return '%04o' % bits
 
 
-def manifest():
+def manifest(files):
     """path on the disk -> entry; links -> path of the first name of its i-node"""
     ent, link, prev = {}, {}, None
     for r in csv.DictReader(open(MANIFEST)):
         pre = '/usr' if r['floppy'].startswith('usr') else ''
         p = os.path.normpath(pre + '/' + os.path.join(r['dir'].lstrip('/'), r['diskname'] or r['name']))
-        if p.endswith('.z') and r['name'].endswith('.z') and not r['diskname']:
+        if p.endswith('.z') and r['name'].endswith('.z') and not r['diskname'] and p not in files:
             p = p[:-2]                  # packed on the floppy, unpacked in the release
         if r['mode'] == 'l':
             link[p] = link.get(prev, prev)
@@ -87,8 +86,8 @@ def tree(root):
 
 
 def write(root):
-    ent, link = manifest()
     files, dirs = tree(root)
+    ent, link = manifest(files)
     bad = []
     rows = {}
     for p, r in ent.items():
@@ -110,9 +109,6 @@ def write(root):
             row.update(size=str(os.path.getsize(f)), sha256=sha(f))
             if t == 'n' and row['size'] != '0':
                 bad.append('%s: an empty file in the manifest, %s bytes in the root' % (p, row['size']))
-            hm = os.stat(f).st_mode & 0o777
-            if hm != int(row['mode'], 8) & 0o777 and int(row['mode'], 8) & 0o400:   # unreadable ones were made readable
-                bad.append('%s: mode %s in the manifest, %04o in the root (the manifest counts)' % (p, row['mode'], hm))
         rows[p] = row
     for p, first in link.items():
         if first not in rows:
@@ -132,6 +128,17 @@ def write(root):
     for first, k in n.items():
         if first in rows:
             rows[first]['links'] = str(k)
+    # the packages for /z (packages.csv): as their INSTALL leaves them
+    sys.path.insert(0, os.path.dirname(MANIFEST))
+    import mkpkg
+    for r in csv.DictReader(open(os.path.join(os.path.dirname(MANIFEST), 'packages.csv'))):
+        for _, f in mkpkg.files(root, r['name'], r['source']):
+            p = '/' + os.path.relpath(f, root)
+            rows[p] = dict(path=p, type='f', mode='%04o' % mkpkg.mode(f), uid='0', gid='0', links='1', major='', minor='',
+                           size=str(os.path.getsize(f)), sha256=sha(f))
+    for p in dirs:
+        if p.startswith('/z/'):
+            rows[p] = dict(path=p, type='d', mode='0777' if p == '/z/learn/play' else '0755', uid='0', gid='0', links='', major='', minor='', size='', sha256='')
     for p in sorted(set(files) - set(rows)):
         bad.append('file %s of the root is not in the manifest' % p)
     for p in sorted(dirs - set(rows)):
@@ -273,8 +280,8 @@ def main():
             ok = sha(a[2]) == open(os.path.join(HERE, 'images-zeus321.sha256')).read().split()[0]
             print('%s: %s' % (os.path.basename(a[2]), 'the checksum of the original' if ok else 'NOT the original (images-zeus321.sha256)'))
             return 0 if ok else 1
-    if a[:1] == ['write'] and len(a) <= 2:
-        return write(a[1] if len(a) == 2 else paths.WEGA_ROOT)
+    if a[:1] == ['write'] and len(a) == 2:
+        return write(a[1])
     if a[:1] == ['check'] and len(a) == 2:
         return check(a[1])
     sys.exit(__doc__.split('\n\n')[1])

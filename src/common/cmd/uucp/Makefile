@@ -8,7 +8,7 @@
 # -DDBFLUSH). The sources are the same in all three, only the SCCS stamps differ: the file stands and stand.sh, which makes the
 # objects of the first and the last build in s83 and s31.
 #
-#   make install PREFIX=dir    install below dir/ (the modes of ZEUS 3.21, but 4555 for 4115:
+#   make install PREFIX=dir    install below dir/ (the modes of ZEUS 3.21, but 4555 for 4111:
 #                              the owner of a tree must be able to read the programs)
 
 # the headers of src, never those of the system that builds (increment 210): -I of the system, then the common ones,
@@ -187,8 +187,8 @@ install: $(PROGS)
 		rm -f $(PREFIX)/usr/lib/uucp/$$p ; cp $$p $(PREFIX)/usr/lib/uucp/$$p ; $(STRIP) $(PREFIX)/usr/lib/uucp/$$p ; \
 		chmod 4555 $(PREFIX)/usr/lib/uucp/$$p ; \
 	done
-	cp uuclean $(PREFIX)/usr/lib/uucp/uuclean ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuclean ; chmod 704 $(PREFIX)/usr/lib/uucp/uuclean
-	cp uuclear.sh $(PREFIX)/usr/lib/uucp/uuclear ; chmod 704 $(PREFIX)/usr/lib/uucp/uuclear
+	cp uuclean $(PREFIX)/usr/lib/uucp/uuclean ; $(STRIP) $(PREFIX)/usr/lib/uucp/uuclean ; chmod 700 $(PREFIX)/usr/lib/uucp/uuclean
+	cp uuclear.sh $(PREFIX)/usr/lib/uucp/uuclear ; chmod 700 $(PREFIX)/usr/lib/uucp/uuclear
 	cp uustart.sh $(PREFIX)/usr/lib/uucp/uustart ; chmod 755 $(PREFIX)/usr/lib/uucp/uustart
 	for f in L-devices L.sys ; do \
 		rm -f $(PREFIX)/usr/lib/uucp/$$f ; sh ../../etc/sys.sh $(VARIANT) < $$f > $(PREFIX)/usr/lib/uucp/$$f ; \
@@ -196,7 +196,7 @@ install: $(PROGS)
 	for f in L-dialcodes USERFILE ; do \
 		rm -f $(PREFIX)/usr/lib/uucp/$$f ; cp $$f $(PREFIX)/usr/lib/uucp/$$f ; \
 	done
-	cd $(PREFIX)/usr/lib/uucp ; chmod 604 L.sys L-dialcodes USERFILE ; chmod 644 L-devices
+	cd $(PREFIX)/usr/lib/uucp ; chmod 600 L.sys L-dialcodes USERFILE ; chmod 644 L-devices
 	sh ../../etc/sys.sh $(VARIANT) < remotelines > $(PREFIX)/usr/spool/uucp/remotelines ; chmod 664 $(PREFIX)/usr/spool/uucp/remotelines
 	cp /dev/null $(PREFIX)/usr/spool/uucp/LOGFILE ; chmod 666 $(PREFIX)/usr/spool/uucp/LOGFILE
 
