@@ -19,6 +19,7 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 - `make release` builds ZEUS 3.21 and WEGA 3.21 in one call, as 180 did for WEGA 3.1: without `tmp/`, each install tree against its expected list (a file missing, one too many, another size or checksum: it stops),
   the media, a ZIP per kind, `SHA256SUMS`. ZEUS: the tape and the two disks; WEGA: the floppies, the start disk and the two disks of 180.
 - `host/OPEN_ZEUS` is empty (done 2026-12-26).
+- The end check is `checkall.sh -b`, not the full run (owner 2026-12-26): no code of a program changed since the full run of 262, the next one is that of 275.
 
 ## Read first
 
