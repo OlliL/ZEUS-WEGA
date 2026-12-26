@@ -7,10 +7,10 @@ Measurements and the way to each decision are in `host/increments/400-network.md
 
 | Part | Question | State |
 |---|---|---|
-| [1 Introduction](#1-introduction) | What is the goal, what is left out, which words are needed? | in review |
-| [2 Black box](#2-black-box) | What can the system do, seen from outside? | in review |
+| [1 Introduction](#1-introduction) | What is the goal, what is left out, which words are needed? | accepted 2026-12-26 |
+| [2 Black box](#2-black-box) | What can the system do, seen from outside? | accepted 2026-12-26 |
 | [3 BSD and ours](#3-bsd-and-ours) | Where is the network joined to the kernel, there and here? | accepted 2026-12-26 |
-| 4 Grey box | Which building blocks are there, and where do they touch the old kernel? | to be written |
+| [4 Grey box](#4-grey-box) | Which building blocks are there, and where do they touch the old kernel? | in review |
 | 5 Sequences | What happens, in which order? | to be written |
 | 6 White box | What does each block look like inside? | to be written |
 | 7 Decisions | Why this way, and what was rejected? | to be written |
@@ -230,3 +230,113 @@ Two more things are no blocks:
 - The macros at the edge (`net_mac.h`): what is behind them is ours, their names are not.
 
 Not taken are the sockets of the UNIX domain, and the protocols NS (Xerox) and IMP.
+
+## 4 Grey box
+
+Part 3 showed the network as a few blocks. Here it is opened one step: which blocks there are, where they lie in memory, who runs them, how they talk to each other, and what changes in the kernel as it was.
+How a block looks inside comes in part 6.
+
+### 4.1 The blocks
+
+![Block diagram: the network opened one step](network/inside.svg)
+
+| Block | Task | Source | Code, bytes |
+|---|---|---|---|
+| Sockets, mbufs | The part all protocols share: connections with their buffers; the memory for all data | BSD; `mbuf.h` changed for segmented addresses | 19448 |
+| TCP | Safe connections: numbers the data, confirms, repeats, slows down | BSD | 14392 |
+| IP, ICMP, raw IP | Way of single packets, messages of the network, direct access for `ping` | BSD | 16370 |
+| UDP | Single packets for programs | BSD | 2268 |
+| Routes, interfaces, loopback | Table of ways, list of interfaces, the way to the machine itself | BSD | 5900 |
+| SLIP | Packets on a serial line | BSD, with a small file of ours to the terminal driver | 3178 |
+| ARP and Ethernet | Hardware address for an IP address; the driver of the card comes later | BSD, the driver is ours | 2746 |
+| `netproc` | Handles received packets and timers | ours | small |
+| Pseudo terminal | Terminal for users from outside | written by us after BSD | not known yet |
+
+The sizes are those of the BSD code, compiled for segmented mode; together 64302 bytes.
+
+### 4.2 Where it lies in memory
+
+The kernel is one program in several segments. The network gets segments of its own, so the segments of today do not become too small.
+
+![Memory map: segments of the kernel](network/segments.svg)
+
+The sizes of 11 and 12 are estimated. Free are 5 to F, for the kernel, and 14 to 1F, for the network. The mbufs have segment 13 for themselves, so the way from a piece of data to its mbuf stays a simple rounding of the address, as in BSD.
+
+What this means for a machine with 1 MB:
+
+| | bytes |
+|---|---|
+| Kernel of today, with the first process | 253184 |
+| Network | 112640 |
+| Left for programs | about 682000 (today 795392) |
+
+To this come 512 bytes for each process (4.3), about 14 KB with 20 processes.
+
+### 4.3 Who runs the code
+
+The code of the network has no life of its own; there are three occasions on which it runs:
+
+| | In a system call | In `netproc` | In an interrupt |
+|---|---|---|---|
+| Who | The process of the program | The process of the kernel | Whatever process runs just then |
+| Does | Connects, sends down to the output queue, fetches received data | Handles received packets, confirms, sends again; timers | SLIP: collects characters, puts a packet into the input queue, starts the next one. Ethernet: only wakes `netproc` |
+| May sleep | Yes, to wait for data or room | Only when there is nothing to do | Never |
+| Is interrupted by | Devices | Devices | Other devices |
+
+System call and `netproc` never run at the same time, as the kernel takes the CPU from no process inside the kernel. So only the interrupts need protection (`splimp`): input queue, output queues and the list of free mbufs.
+
+All three use the kernel stack of the process that runs. It is larger than today by 512 bytes:
+
+![Memory map: struct user and kernel stack](network/stack.svg)
+
+### 4.4 How the blocks talk to each other
+
+These are the functions of BSD; only the places marked with a star are ours.
+
+| From | To | Through |
+|---|---|---|
+| System calls | Sockets | `socreate`, `soconnect`, `soaccept` ..., `sosend`, `soreceive`, `soo_ioctl`, `soo_select`, `soclose` |
+| Sockets | TCP, UDP, raw IP | `pr_usrreq`, one function for each protocol, with a number for what is wanted (connect, send, close ...) |
+| TCP, UDP, raw IP, ICMP | IP | `ip_output` |
+| IP | Interfaces | `if_output` of the interface: `sloutput`, `looutput`, later that of the card |
+| Terminal driver | SLIP | `l_input` (a character has come), `l_start` (room for the next packet) \* |
+| SLIP | Terminal driver | The output queue of the terminal |
+| Interfaces | Input queue | `IF_ENQUEUE`, then `schednetisr`, which wakes `netproc` \* |
+| `netproc` | IP, raw IP | `ipintr`, `rawintr` \* |
+| `netproc` | TCP, interfaces, ARP | `pfslowtimo` (twice a second), `pffasttimo` (five times), `if_slowtimo` (each second), `arptimer` (each minute) \* |
+| IP | TCP, UDP, raw IP, ICMP | `pr_input` of the protocol |
+| TCP, UDP | Sockets | `sbappend` (data have come), `soisconnected`, `sorwakeup`, `sowwakeup` |
+| Sockets | Kernel | `sleep`, `wakeup`, `selwakeup`, `psignal`, through the macros of `net_mac.h` \* |
+
+### 4.5 What changes in the kernel as it was
+
+All of it stands under `#ifdef INET`. The numbers of lines are estimated.
+
+| Files | Change | Lines |
+|---|---|---|
+| `trap.c`, `machdep.c` | System calls from 128 on, with a table of their own that also says which words are pointers | |
+| `file.h`, `fio.c`, `sys2.c`, `sys3.c`, `lock.c` | `f_type`; a test for a socket in `read`, `write`, `seek`, `close`, `fstat`, `ioctl`, `fcntl` and the locks | 60 |
+| `conf.h`, `conf1.c` | Column `d_select` for all devices, two devices for the pseudo terminal, SLIP as line discipline 1 | |
+| `tty.c`, `tt0.c`, `sio.c`, `tty.h` | `select`, reading and writing without waiting, size of the window, changing the line discipline, `l_start` | |
+| `pipe.c`, `rdwri.c` | `select` for pipes | |
+| `slp.c`, `subr.c` | `selwakeup` wakes one process only; `untimeout` takes back a timer | |
+| | Together with `select` itself | 250 |
+| `sig.c`, `user.h`, `proc.h`; the places in `fork` and `exec` that pass signals on | Signals of BSD: masks, handlers that stay, 32 instead of 20 | |
+| `main.c` | Starts the network, makes `netproc` | |
+| `param.h`, `mch.s` | Kernel stack larger: `USIZE` 14, `_u` from F200 on | 6 |
+| `sysparm.h` | Numbers of mbufs, pseudo terminals and buffers for characters | |
+
+Not touched are the file system on the disks, the drivers of disks and tapes, swapping, and the way of an interrupt (`event.s`).
+Four programs read tables of the kernel and are compiled anew: `ps`, `pstat`, `adb`, `crash`.
+
+### 4.6 What is written anew
+
+| What | Why not from BSD | Lines |
+|---|---|---|
+| Pseudo terminal | Our terminal code is that of System III | 400 |
+| `netproc`, `splnet`, `splimp`, `splx`, timers, time | No software interrupt and no levels here | 150 |
+| The macros of `net_mac.h` and the start of the network | There the gates between two programs, here direct calls | |
+| The checksum of IP (`in_cksum`) | Assembler of the PDP-11 | |
+| A header with short names | Our linker tells names apart by 7 characters only; 12 groups of names in BSD clash | |
+| The piece between SLIP and terminal driver | Other order of the arguments, other names of the states | |
+| `login`: `-h`, entry in `utmp` | The terminal of a user from outside is not in the list of `init` | 40 |

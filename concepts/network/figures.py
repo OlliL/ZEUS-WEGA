@@ -459,7 +459,126 @@ def black_box():
     g.save('black_box.svg')
 
 
+
+def inside():
+    g = Svg(1470, 850, 'The network opened one step')
+
+    def data(pts, x=0, y=0, t='', both=False, end=True, **k):
+        g.line(pts, True, both, end, **k)
+        if t:
+            g.text(x, y, t, 11, DATA, 'middle', bold=True, back=True)
+
+    g.rect(210, 60, 1040, 610, 'none', SOFT, 1.5, dash='2 4')
+    g.text(222, 80, 'Network: segments 10 to 13', 13, SOFT, bold=True)
+    data([(160, 295), (240, 295)], both=True)
+    data([(400, 162), (500, 162)], 450, 150, 'data', True)
+    data([(400, 277), (500, 277)], 450, 265, 'data', True)
+    data([(400, 392), (500, 392)], 450, 380, 'data', True)
+    data([(660, 162), (760, 162)], 710, 150, 'packets', True)
+    data([(660, 277), (760, 277)], 710, 265, 'packets', True)
+    data([(660, 392), (760, 392)], 710, 380, 'packets', True)
+    data([(660, 500), (760, 500)], 710, 488, 'messages', True)
+    data([(580, 465), (580, 435)])
+    data([(920, 150), (1030, 150)], 975, 138, 'packets')
+    data([(920, 265), (1030, 265)], 975, 253, 'packets')
+    data([(920, 380), (1030, 380)], 975, 368, 'packets')
+    data([(1200, 295), (1225, 295)], end=False)
+    data([(1200, 185), (1225, 185), (1225, 515), (1200, 515)])
+    data([(1115, 420), (1115, 480)])
+    data([(1115, 550), (1115, 700)], 1115, 600, 'received packets')
+    data([(1030, 735), (975, 735), (975, 500), (920, 500)])
+    g.text(985, 690, 'ipintr', 11, back=True)
+    g.line([(840, 535), (840, 575)])
+    g.text(850, 558, 'which way?', 11)
+    data([(1200, 150), (1300, 150)], 1250, 138, 'characters', True)
+    data([(1200, 265), (1300, 265)], 1262, 253, 'packets', True, halo=True)
+    g.block(20, 200, 140, 190, KERN, 'System calls', ['look up the socket', 'behind the number'], '')
+    g.block(240, 120, 160, 415, NET, 'Sockets', ['the same for all', 'protocols:', '', 'state of the', 'connection,', 'send buffer,', 'receive buffer,', 'who waits for it'], 'uipc_socket.c ...')
+    g.block(500, 120, 160, 85, NET, 'TCP', ['safe connections'], 'tcp_*.c')
+    g.block(500, 235, 160, 85, NET, 'UDP', ['single packets'], 'udp_usrreq.c')
+    g.block(500, 350, 160, 85, NET, 'Raw IP', ['for ping'], 'raw_ip.c, raw_*.c')
+    g.block(500, 465, 160, 70, NET, 'ICMP', ['messages of the network'], 'ip_icmp.c')
+    g.block(760, 120, 160, 415, NET, 'IP', ['in: checks the packet,', 'puts pieces together,', 'gives it to the right', 'protocol or hands it on', '', 'out: finds the way,', 'cuts what is too large'], 'ip_input.c, ip_output.c')
+    g.block(760, 575, 160, 75, NET, 'Routes, interfaces', ['which way is there'], 'route.c, if.c, in.c')
+    g.block(1030, 120, 170, 85, NET, 'SLIP', ['output queue'], 'if_sl.c')
+    g.block(1030, 235, 170, 85, NET, 'Ethernet, ARP', ['output queue'], 'if_ether.c, if_ne.c (later)')
+    g.block(1030, 350, 170, 70, NET, 'Loopback', ['back to the machine itself'], 'if_loop.c')
+    g.block(1030, 480, 170, 70, NET, 'Input queue', ['received packets wait'], 'ipintrq')
+    g.block(240, 575, 420, 75, NET, 'mbufs', ['the memory for all data of the network, used by all blocks here'], 'uipc_mbuf.c, segment 13')
+    g.block(1030, 700, 170, 75, NEW, 'netproc', ['process of the kernel'], '')
+    g.block(1300, 110, 150, 85, KERN, 'Terminal driver', ['serial line'], 'sio.c, tty.c')
+    g.block(1300, 225, 150, 85, OUT, 'Ethernet card', ['later'], '')
+    y = 820
+    g.line([(20, y), (80, y)], True)
+    g.text(90, y + 4, 'data', 11)
+    g.line([(140, y), (200, y)])
+    g.text(210, y + 4, 'asks', 11)
+    for x, c, t in ((290, OUT, 'outside'), (385, KERN, 'our kernel'), (500, NET, 'network of BSD'), (650, NEW, 'new in our kernel')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('inside.svg')
+
+
+def segments():
+    rows = [('0', 65534, KERN, 'code', ''), ('1', 16640, KERN, 'data', ''), ('2', 38400, KERN, 'code', 'room for the additions: netproc, pseudo terminals, select ...'),
+            ('3', 65024, KERN, 'variables, buffers of the disks', ''), ('4', 64512, KERN, 'variables', ''), None,
+            ('10', 65536, NET, 'code of the network', ''), ('11', 4000, NET, '', 'the rest of the code; room for the driver of the Ethernet card'),
+            ('12', 6000, NET, '', 'data of the network, tables of the pseudo terminals'), ('13', 35772, NET, 'mbufs', 'room for more mbufs'), None,
+            ('3E', 3584, NEW, '', 'struct user and kernel stack of the process that runs, at the end of the segment')]
+    g = Svg(1180, 600, 'Segments of the kernel')
+    X, W, y = 110, 640, 60
+    for k in range(5):
+        g.o.append(f'<path d="M{X + W * k // 4} 52V508" stroke="#d9dee4"/>')
+        g.text(X + W * k // 4, 526, f'{16 * k} KB', 10, SOFT, 'middle')
+    for r in rows:
+        if r is None:
+            y += 20
+            continue
+        n, size, c, t, note = r
+        w = max(4, round(W * size / 65536))
+        g.text(X - 12, y + 19, n, 13, anchor='end', bold=True)
+        g.rect(X, y, W, 28, '#ffffff', '#9aa5b1', 1)
+        g.rect(X + W - w if n == '3E' else X, y, w, 28, c)
+        if t:
+            g.text(X + 8, y + 18, t, 11.5)
+        g.text(X + W + 14, y + 18, f'{size} bytes' if c == KERN or n == '3E' or n == '13' else ('full' if n == '10' else f'about {size // 1000} KB'), 11, INK)
+        if note:
+            g.text(X + W + 110, y + 18 if len(note) < 48 else y + 11, note if len(note) < 48 else note[:note.rfind(' ', 0, 48)], 10.5, SOFT)
+            if len(note) >= 48:
+                g.text(X + W + 110, y + 24, note[note.rfind(' ', 0, 48) + 1:], 10.5, SOFT)
+        y += 36
+    g.text(X - 12, 45, 'segment', 10.5, SOFT, 'end')
+    y = 565
+    for x, c, t in ((20, KERN, 'kernel of today (size of ZEUS 3.21)'), (270, NET, 'network'), (375, NEW, 'larger than today (3072)'), (560, '#ffffff', 'free')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('segments.svg')
+
+
+def stack():
+    g = Svg(1180, 250, 'struct user and kernel stack of a process: 3584 bytes, segment 3E from F200 to FFFF')
+    X, W, y = 20, 1140, 70
+    x = X
+    for n, c, t, u in ((1700, KERN, 'struct user', 'about 1700, of it 200 for the signals of BSD'), (340, '#ffffff', 'to spare', 'about 340'),
+                       (560, OUT, 'interrupts', 'about 560: clock, terminal, one more'), (984, NET, 'deepest system call', 'about 980: sendto down to SLIP')):
+        w = W * n / 3584
+        g.rect(round(x), y, round(w), 60, c)
+        g.text(x + w / 2, y + 35, t, 12.5, anchor='middle', bold=True)
+        k = {'to spare': 0, 'interrupts': 1}.get(t, 0)
+        g.text(x + w / 2, y + 80 + 18 * k, u, 11, anchor='middle')
+        x += w
+    g.line([(X + W, 190), (X + W * 1700 / 3584, 190)])
+    g.text(X + W * 0.74, 208, 'the stack grows in this direction', 11, SOFT, 'middle')
+    g.text(X, 60, 'F200', 11, SOFT)
+    g.text(X + W, 60, 'FFFF', 11, SOFT, 'end')
+    g.text(20, 238, 'Estimated from the frames of the compiled code; a test kernel measures it.', 11, SOFT)
+    g.save('stack.svg')
+
+
 if __name__ == '__main__':
+    inside()
+    segments()
+    stack()
     black_box()
     for b in (False, True):
         overview(b)

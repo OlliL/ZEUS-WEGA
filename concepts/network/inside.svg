@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="850" viewBox="0 0 1470 850" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1470" height="850" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">The network opened one step</text>
+<rect x="210" y="60" width="1040" height="610" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="222" y="80" font-size="13" fill="#5f6b78" text-anchor="start" font-weight="bold">Network: segments 10 to 13</text>
+<path d="M174 295L226 295" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M160 295L174 288L174 302Z" fill="#1f6fb2"/>
+<path d="M240 295L226 288L226 302Z" fill="#1f6fb2"/>
+<path d="M414 162L486 162" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M400 162L414 155L414 169Z" fill="#1f6fb2"/>
+<path d="M500 162L486 155L486 169Z" fill="#1f6fb2"/>
+<rect x="434.4" y="140.0" width="31.3" height="12" fill="#ffffff"/>
+<text x="450" y="150" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">data</text>
+<path d="M414 277L486 277" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M400 277L414 270L414 284Z" fill="#1f6fb2"/>
+<path d="M500 277L486 270L486 284Z" fill="#1f6fb2"/>
+<rect x="434.4" y="255.0" width="31.3" height="12" fill="#ffffff"/>
+<text x="450" y="265" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">data</text>
+<path d="M414 392L486 392" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M400 392L414 385L414 399Z" fill="#1f6fb2"/>
+<path d="M500 392L486 385L486 399Z" fill="#1f6fb2"/>
+<rect x="434.4" y="370.0" width="31.3" height="12" fill="#ffffff"/>
+<text x="450" y="380" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">data</text>
+<path d="M674 162L746 162" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M660 162L674 155L674 169Z" fill="#1f6fb2"/>
+<path d="M760 162L746 155L746 169Z" fill="#1f6fb2"/>
+<rect x="684.1" y="140.0" width="51.7" height="12" fill="#ffffff"/>
+<text x="710" y="150" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">packets</text>
+<path d="M674 277L746 277" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M660 277L674 270L674 284Z" fill="#1f6fb2"/>
+<path d="M760 277L746 270L746 284Z" fill="#1f6fb2"/>
+<rect x="684.1" y="255.0" width="51.7" height="12" fill="#ffffff"/>
+<text x="710" y="265" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">packets</text>
+<path d="M674 392L746 392" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M660 392L674 385L674 399Z" fill="#1f6fb2"/>
+<path d="M760 392L746 385L746 399Z" fill="#1f6fb2"/>
+<rect x="684.1" y="370.0" width="51.7" height="12" fill="#ffffff"/>
+<text x="710" y="380" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">packets</text>
+<path d="M674 500L746 500" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M660 500L674 493L674 507Z" fill="#1f6fb2"/>
+<path d="M760 500L746 493L746 507Z" fill="#1f6fb2"/>
+<rect x="680.7" y="478.0" width="58.6" height="12" fill="#ffffff"/>
+<text x="710" y="488" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">messages</text>
+<path d="M580 465L580 449" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M580 435L573 449L587 449Z" fill="#1f6fb2"/>
+<path d="M920 150L1016 150" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1030 150L1016 143L1016 157Z" fill="#1f6fb2"/>
+<rect x="949.1" y="128.0" width="51.7" height="12" fill="#ffffff"/>
+<text x="975" y="138" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">packets</text>
+<path d="M920 265L1016 265" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1030 265L1016 258L1016 272Z" fill="#1f6fb2"/>
+<rect x="949.1" y="243.0" width="51.7" height="12" fill="#ffffff"/>
+<text x="975" y="253" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">packets</text>
+<path d="M920 380L1016 380" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1030 380L1016 373L1016 387Z" fill="#1f6fb2"/>
+<rect x="949.1" y="358.0" width="51.7" height="12" fill="#ffffff"/>
+<text x="975" y="368" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">packets</text>
+<path d="M1200 295L1225 295" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1200 185L1225 185L1225 515L1214 515" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1200 515L1214 508L1214 522Z" fill="#1f6fb2"/>
+<path d="M1115 420L1115 466" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1115 480L1108 466L1122 466Z" fill="#1f6fb2"/>
+<path d="M1115 550L1115 686" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1115 700L1108 686L1122 686Z" fill="#1f6fb2"/>
+<rect x="1058.4" y="590.0" width="113.1" height="12" fill="#ffffff"/>
+<text x="1115" y="600" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">received packets</text>
+<path d="M1030 735L975 735L975 500L934 500" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M920 500L934 493L934 507Z" fill="#1f6fb2"/>
+<rect x="983.0" y="680.0" width="44.9" height="12" fill="#ffffff"/>
+<text x="985" y="690" font-size="11" fill="#1f2933" text-anchor="start">ipintr</text>
+<path d="M840 535L840 567" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M840 575L836 567L844 567Z" fill="#1f2933"/>
+<text x="850" y="558" font-size="11" fill="#1f2933" text-anchor="start">which way?</text>
+<path d="M1214 150L1286 150" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1200 150L1214 143L1214 157Z" fill="#1f6fb2"/>
+<path d="M1300 150L1286 143L1286 157Z" fill="#1f6fb2"/>
+<rect x="1213.9" y="128.0" width="72.2" height="12" fill="#ffffff"/>
+<text x="1250" y="138" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">characters</text>
+<path d="M1214 265L1286 265" fill="none" stroke="#ffffff" stroke-width="13"/>
+<path d="M1214 265L1286 265" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1200 265L1214 258L1214 272Z" fill="#1f6fb2"/>
+<path d="M1300 265L1286 258L1286 272Z" fill="#1f6fb2"/>
+<rect x="1236.1" y="243.0" width="51.7" height="12" fill="#ffffff"/>
+<text x="1262" y="253" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">packets</text>
+<rect x="20" y="200" width="140" height="190" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="90.0" y="273.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">System calls</text>
+<text x="90.0" y="291.5" font-size="11.5" fill="#1f2933" text-anchor="middle">look up the socket</text>
+<text x="90.0" y="307.5" font-size="11.5" fill="#1f2933" text-anchor="middle">behind the number</text>
+<text x="90.0" y="325.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="240" y="120" width="160" height="415" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="320.0" y="255.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Sockets</text>
+<text x="320.0" y="273.0" font-size="11.5" fill="#1f2933" text-anchor="middle">the same for all</text>
+<text x="320.0" y="289.0" font-size="11.5" fill="#1f2933" text-anchor="middle">protocols:</text>
+<text x="320.0" y="305.0" font-size="11.5" fill="#1f2933" text-anchor="middle"></text>
+<text x="320.0" y="321.0" font-size="11.5" fill="#1f2933" text-anchor="middle">state of the</text>
+<text x="320.0" y="337.0" font-size="11.5" fill="#1f2933" text-anchor="middle">connection,</text>
+<text x="320.0" y="353.0" font-size="11.5" fill="#1f2933" text-anchor="middle">send buffer,</text>
+<text x="320.0" y="369.0" font-size="11.5" fill="#1f2933" text-anchor="middle">receive buffer,</text>
+<text x="320.0" y="385.0" font-size="11.5" fill="#1f2933" text-anchor="middle">who waits for it</text>
+<text x="320.0" y="403.0" font-size="10" fill="#5f6b78" text-anchor="middle">uipc_socket.c ...</text>
+<rect x="500" y="120" width="160" height="85" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="580.0" y="149.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">TCP</text>
+<text x="580.0" y="167.5" font-size="11.5" fill="#1f2933" text-anchor="middle">safe connections</text>
+<text x="580.0" y="185.5" font-size="10" fill="#5f6b78" text-anchor="middle">tcp_*.c</text>
+<rect x="500" y="235" width="160" height="85" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="580.0" y="264.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">UDP</text>
+<text x="580.0" y="282.5" font-size="11.5" fill="#1f2933" text-anchor="middle">single packets</text>
+<text x="580.0" y="300.5" font-size="10" fill="#5f6b78" text-anchor="middle">udp_usrreq.c</text>
+<rect x="500" y="350" width="160" height="85" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="580.0" y="379.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Raw IP</text>
+<text x="580.0" y="397.5" font-size="11.5" fill="#1f2933" text-anchor="middle">for ping</text>
+<text x="580.0" y="415.5" font-size="10" fill="#5f6b78" text-anchor="middle">raw_ip.c, raw_*.c</text>
+<rect x="500" y="465" width="160" height="70" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="580.0" y="487.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">ICMP</text>
+<text x="580.0" y="505.0" font-size="11.5" fill="#1f2933" text-anchor="middle">messages of the network</text>
+<text x="580.0" y="523.0" font-size="10" fill="#5f6b78" text-anchor="middle">ip_icmp.c</text>
+<rect x="760" y="120" width="160" height="415" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="840.0" y="263.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">IP</text>
+<text x="840.0" y="281.5" font-size="11.5" fill="#1f2933" text-anchor="middle">in: checks the packet,</text>
+<text x="840.0" y="297.5" font-size="11.5" fill="#1f2933" text-anchor="middle">puts pieces together,</text>
+<text x="840.0" y="313.5" font-size="11.5" fill="#1f2933" text-anchor="middle">gives it to the right</text>
+<text x="840.0" y="329.5" font-size="11.5" fill="#1f2933" text-anchor="middle">protocol or hands it on</text>
+<text x="840.0" y="345.5" font-size="11.5" fill="#1f2933" text-anchor="middle"></text>
+<text x="840.0" y="361.5" font-size="11.5" fill="#1f2933" text-anchor="middle">out: finds the way,</text>
+<text x="840.0" y="377.5" font-size="11.5" fill="#1f2933" text-anchor="middle">cuts what is too large</text>
+<text x="840.0" y="395.5" font-size="10" fill="#5f6b78" text-anchor="middle">ip_input.c, ip_output.c</text>
+<rect x="760" y="575" width="160" height="75" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="840.0" y="599.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Routes, interfaces</text>
+<text x="840.0" y="617.5" font-size="11.5" fill="#1f2933" text-anchor="middle">which way is there</text>
+<text x="840.0" y="635.5" font-size="10" fill="#5f6b78" text-anchor="middle">route.c, if.c, in.c</text>
+<rect x="1030" y="120" width="170" height="85" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1115.0" y="149.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">SLIP</text>
+<text x="1115.0" y="167.5" font-size="11.5" fill="#1f2933" text-anchor="middle">output queue</text>
+<text x="1115.0" y="185.5" font-size="10" fill="#5f6b78" text-anchor="middle">if_sl.c</text>
+<rect x="1030" y="235" width="170" height="85" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1115.0" y="264.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Ethernet, ARP</text>
+<text x="1115.0" y="282.5" font-size="11.5" fill="#1f2933" text-anchor="middle">output queue</text>
+<text x="1115.0" y="300.5" font-size="10" fill="#5f6b78" text-anchor="middle">if_ether.c, if_ne.c (later)</text>
+<rect x="1030" y="350" width="170" height="70" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1115.0" y="372.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Loopback</text>
+<text x="1115.0" y="390.0" font-size="11.5" fill="#1f2933" text-anchor="middle">back to the machine itself</text>
+<text x="1115.0" y="408.0" font-size="10" fill="#5f6b78" text-anchor="middle">if_loop.c</text>
+<rect x="1030" y="480" width="170" height="70" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1115.0" y="502.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Input queue</text>
+<text x="1115.0" y="520.0" font-size="11.5" fill="#1f2933" text-anchor="middle">received packets wait</text>
+<text x="1115.0" y="538.0" font-size="10" fill="#5f6b78" text-anchor="middle">ipintrq</text>
+<rect x="240" y="575" width="420" height="75" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="450.0" y="599.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">mbufs</text>
+<text x="450.0" y="617.5" font-size="11.5" fill="#1f2933" text-anchor="middle">the memory for all data of the network, used by all blocks here</text>
+<text x="450.0" y="635.5" font-size="10" fill="#5f6b78" text-anchor="middle">uipc_mbuf.c, segment 13</text>
+<rect x="1030" y="700" width="170" height="75" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1115.0" y="724.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">netproc</text>
+<text x="1115.0" y="742.5" font-size="11.5" fill="#1f2933" text-anchor="middle">process of the kernel</text>
+<text x="1115.0" y="760.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="1300" y="110" width="150" height="85" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1375.0" y="139.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Terminal driver</text>
+<text x="1375.0" y="157.5" font-size="11.5" fill="#1f2933" text-anchor="middle">serial line</text>
+<text x="1375.0" y="175.5" font-size="10" fill="#5f6b78" text-anchor="middle">sio.c, tty.c</text>
+<rect x="1300" y="225" width="150" height="85" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1375.0" y="254.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Ethernet card</text>
+<text x="1375.0" y="272.5" font-size="11.5" fill="#1f2933" text-anchor="middle">later</text>
+<text x="1375.0" y="290.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M20 820L66 820" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M80 820L66 813L66 827Z" fill="#1f6fb2"/>
+<text x="90" y="824" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<path d="M140 820L192 820" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M200 820L192 816L192 824Z" fill="#1f2933"/>
+<text x="210" y="824" font-size="11" fill="#1f2933" text-anchor="start">asks</text>
+<rect x="290" y="812" width="20" height="15" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="317" y="824" font-size="11" fill="#1f2933" text-anchor="start">outside</text>
+<rect x="385" y="812" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="412" y="824" font-size="11" fill="#1f2933" text-anchor="start">our kernel</text>
+<rect x="500" y="812" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="527" y="824" font-size="11" fill="#1f2933" text-anchor="start">network of BSD</text>
+<rect x="650" y="812" width="20" height="15" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="677" y="824" font-size="11" fill="#1f2933" text-anchor="start">new in our kernel</text>
+</svg>

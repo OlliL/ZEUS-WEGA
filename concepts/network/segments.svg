@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="600" viewBox="0 0 1180 600" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1180" height="600" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Segments of the kernel</text>
+<path d="M110 52V508" stroke="#d9dee4"/>
+<text x="110" y="526" font-size="10" fill="#5f6b78" text-anchor="middle">0 KB</text>
+<path d="M270 52V508" stroke="#d9dee4"/>
+<text x="270" y="526" font-size="10" fill="#5f6b78" text-anchor="middle">16 KB</text>
+<path d="M430 52V508" stroke="#d9dee4"/>
+<text x="430" y="526" font-size="10" fill="#5f6b78" text-anchor="middle">32 KB</text>
+<path d="M590 52V508" stroke="#d9dee4"/>
+<text x="590" y="526" font-size="10" fill="#5f6b78" text-anchor="middle">48 KB</text>
+<path d="M750 52V508" stroke="#d9dee4"/>
+<text x="750" y="526" font-size="10" fill="#5f6b78" text-anchor="middle">64 KB</text>
+<text x="98" y="79" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">0</text>
+<rect x="110" y="60" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="60" width="640" height="28" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="118" y="78" font-size="11.5" fill="#1f2933" text-anchor="start">code</text>
+<text x="764" y="78" font-size="11" fill="#1f2933" text-anchor="start">65534 bytes</text>
+<text x="98" y="115" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">1</text>
+<rect x="110" y="96" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="96" width="162" height="28" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="118" y="114" font-size="11.5" fill="#1f2933" text-anchor="start">data</text>
+<text x="764" y="114" font-size="11" fill="#1f2933" text-anchor="start">16640 bytes</text>
+<text x="98" y="151" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">2</text>
+<rect x="110" y="132" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="132" width="375" height="28" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="118" y="150" font-size="11.5" fill="#1f2933" text-anchor="start">code</text>
+<text x="764" y="150" font-size="11" fill="#1f2933" text-anchor="start">38400 bytes</text>
+<text x="860" y="143" font-size="10.5" fill="#5f6b78" text-anchor="start">room for the additions: netproc, pseudo</text>
+<text x="860" y="156" font-size="10.5" fill="#5f6b78" text-anchor="start">terminals, select ...</text>
+<text x="98" y="187" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">3</text>
+<rect x="110" y="168" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="168" width="635" height="28" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="118" y="186" font-size="11.5" fill="#1f2933" text-anchor="start">variables, buffers of the disks</text>
+<text x="764" y="186" font-size="11" fill="#1f2933" text-anchor="start">65024 bytes</text>
+<text x="98" y="223" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">4</text>
+<rect x="110" y="204" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="204" width="630" height="28" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="118" y="222" font-size="11.5" fill="#1f2933" text-anchor="start">variables</text>
+<text x="764" y="222" font-size="11" fill="#1f2933" text-anchor="start">64512 bytes</text>
+<text x="98" y="279" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">10</text>
+<rect x="110" y="260" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="260" width="640" height="28" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="118" y="278" font-size="11.5" fill="#1f2933" text-anchor="start">code of the network</text>
+<text x="764" y="278" font-size="11" fill="#1f2933" text-anchor="start">full</text>
+<text x="98" y="315" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">11</text>
+<rect x="110" y="296" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="296" width="39" height="28" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="764" y="314" font-size="11" fill="#1f2933" text-anchor="start">about 4 KB</text>
+<text x="860" y="307" font-size="10.5" fill="#5f6b78" text-anchor="start">the rest of the code; room for the driver of</text>
+<text x="860" y="320" font-size="10.5" fill="#5f6b78" text-anchor="start">the Ethernet card</text>
+<text x="98" y="351" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">12</text>
+<rect x="110" y="332" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="332" width="59" height="28" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="764" y="350" font-size="11" fill="#1f2933" text-anchor="start">about 6 KB</text>
+<text x="860" y="343" font-size="10.5" fill="#5f6b78" text-anchor="start">data of the network, tables of the pseudo</text>
+<text x="860" y="356" font-size="10.5" fill="#5f6b78" text-anchor="start">terminals</text>
+<text x="98" y="387" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">13</text>
+<rect x="110" y="368" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="110" y="368" width="349" height="28" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="118" y="386" font-size="11.5" fill="#1f2933" text-anchor="start">mbufs</text>
+<text x="764" y="386" font-size="11" fill="#1f2933" text-anchor="start">35772 bytes</text>
+<text x="860" y="386" font-size="10.5" fill="#5f6b78" text-anchor="start">room for more mbufs</text>
+<text x="98" y="443" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold">3E</text>
+<rect x="110" y="424" width="640" height="28" rx="0" fill="#ffffff" stroke="#9aa5b1" stroke-width="1"/>
+<rect x="715" y="424" width="35" height="28" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="764" y="442" font-size="11" fill="#1f2933" text-anchor="start">3584 bytes</text>
+<text x="860" y="435" font-size="10.5" fill="#5f6b78" text-anchor="start">struct user and kernel stack of the process</text>
+<text x="860" y="448" font-size="10.5" fill="#5f6b78" text-anchor="start">that runs, at the end of the segment</text>
+<text x="98" y="45" font-size="10.5" fill="#5f6b78" text-anchor="end">segment</text>
+<rect x="20" y="557" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="47" y="569" font-size="11" fill="#1f2933" text-anchor="start">kernel of today (size of ZEUS 3.21)</text>
+<rect x="270" y="557" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="297" y="569" font-size="11" fill="#1f2933" text-anchor="start">network</text>
+<rect x="375" y="557" width="20" height="15" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="402" y="569" font-size="11" fill="#1f2933" text-anchor="start">larger than today (3072)</text>
+<rect x="560" y="557" width="20" height="15" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="587" y="569" font-size="11" fill="#1f2933" text-anchor="start">free</text>
+</svg>
