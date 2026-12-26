@@ -27,7 +27,8 @@ def normalize(name, data):
     held, other bytes in every link of the program"""
     if not isinstance(data, str):
         return data
-    data = re.sub(r'(?m)^ >[-.](.*<\s*)$', r' >,\1', data)		# the character behind > changes too: the length of the text (, - .)
+    # the rest of a packet that is still on the line (imsg): its first character changes too, with the stack of the run (, - . / so far)
+    data = re.sub(r'(?m)^ >[^>\\\n](.*<\s*)$', r' >,\1', data)
     return re.sub(r'(?m)^ (>>|>,).*<<?\s*$', r' \1 a packet', data)
 
 
