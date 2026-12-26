@@ -51,50 +51,57 @@ FILE	*diag = stderr;
 static int	intign, quitign, hupign, termign;
 static int	unused1, nfiles;
 char	*fname = "basic";
-#ifdef OLD_VW
-char	*cpp		= "/lib/vw/cpp";	/* vw: the cpp of WEGA 3.1 (ZEUS 3.21 has another) */
-#else
+#if defined(OLD_V0) || defined(OLD_V0P) || defined(OLD_V1) || defined(OLD_V1C) || defined(OLD_V1J) || defined(OLD_V1L) || defined(OLD_V1M) || defined(OLD_V1P)
+#define OLDDRV
+#endif
+#if defined(OLD_VC) || defined(OLD_VK) || defined(OLD_VL) || defined(OLD_VM) || defined(OLD_VQ) || defined(OLD_VW) || defined(OLD_VZ)
+#define OLDDRV
+#endif
+#ifndef OLDDRV
+#define SHIPDRV		/* cc, scc: the shipped drivers, not one of the old compilers */
 char	*cpp		= "/lib/cpp";
+#else
+char	*cpp		= "/lib/vw/cpp";	/* the cpp of WEGA 3.1 (ZEUS 3.21 has another) */
 #endif
 #ifdef OLD_V0Y
 /* ccv0y: the compiler of arithmetic (08/81), v0z with passes and a cas of its own in /lib/v0y */
 char	*cparse		= "/lib/v0y/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v0y/codgen";
 char	*popt		= "/lib/v0/popt";
 #else
 #ifdef OLD_V0Z
 /* ccv0z (v0z/Makefile): v0 with the code generator of the Zilog programs (1981) in /lib/v0z */
 char	*cparse		= "/lib/v0/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v0z/codgen";
 char	*popt		= "/lib/v0/popt";
 #else
 #ifdef OLD_V0A
 /* ccv0a (v0a/Makefile): v0 with the code generator of ex (10/82) in /lib/v0a */
 char	*cparse		= "/lib/v0/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v0a/codgen";
 char	*popt		= "/lib/v0/popt";
 #else
 #ifdef OLD_V0P
 /* ccv0p (v0p/Makefile): the passes of the old compiler v0p are in /lib/v0p */
 char	*cparse		= "/lib/v0p/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v0p/codgen";
 char	*popt		= "/lib/v0p/popt";
 #else
 #ifdef OLD_V0
 /* ccv0 (v0/Makefile): the passes of the old compiler v0 are in /lib/v0 */
 char	*cparse		= "/lib/v0/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v0/codgen";
 char	*popt		= "/lib/v0/popt";
 #else
 #ifdef OLD_V1C
 /* ccv1c, sccv1c (v1c/Makefile): v1 with the code generator of libcisam (old/OLDCC.md, v1c) */
 char	*cparse		= SEG("/lib/v1/cparse", "/lib/v1/scparse");
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= SEG("/lib/v1c/codgen", "/lib/v1c/scodgen");
 char	*popt		= SEG("/lib/v1/popt", "/lib/v1/spopt");
 #else
@@ -102,21 +109,21 @@ char	*popt		= SEG("/lib/v1/popt", "/lib/v1/spopt");
 /* ccv1j: the compiler of dd (12/06/82), the acct programs of 01/04/83 and libc modules of the time: v1 cparse, its own code
    generator and its own popt (without the switches of v1, OLD_D20 and OLD_D52) */
 char	*cparse		= "/lib/v1/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v1j/codgen";
 char	*popt		= "/lib/v1j/popt";
 #else
 #ifdef OLD_V1L
 /* ccv1l: the compiler of lex (01/14/83) and of the users of the former v1q: D14Q, D3, D14L as v1j, with a return temporary, D67, D3O, D67S (old/OLDCC.md, v1l) */
 char	*cparse		= "/lib/v1/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v1l/codgen";
 char	*popt		= "/lib/v1j/popt";
 #else
 #ifdef OLD_V1M
 /* ccv1m: the passes of v1 with the cparse of v1m (vm with OLD_D82, OLD_D83): nroff (07/08/83) (old/OLDCC.md, v1m) */
 char	*cparse		= "/lib/v1m/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v1/codgen";
 char	*popt		= "/lib/v1/popt";
 #else
@@ -125,28 +132,28 @@ char	*popt		= "/lib/v1/popt";
    objsu (03/83), lint1 and lint2 (05/10/83); libl (02/11/83) and ld (06/27/83) need the popt of v1:
    no date line (old/OLDCC.md, v1p) */
 char	*cparse		= "/lib/v1/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/v1/codgen";
 char	*popt		= "/lib/v1j/popt";
 #else
 #ifdef OLD_V1
 /* ccv1 (v1/Makefile): the passes of the old compiler v1 are in /lib/v1 */
 char	*cparse		= SEG("/lib/v1/cparse", "/lib/v1/scparse");
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= SEG("/lib/v1/codgen", "/lib/v1/scodgen");
 char	*popt		= SEG("/lib/v1/popt", "/lib/v1/spopt");
 #else
 #ifdef OLD_VC
 /* sccvc (segvc/Makefile): the passes of cas are in /lib/vc (spopt: shipped with OLD_D13) */
 char	*cparse		= "/lib/vc/scparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/vc/scodgen";
 char	*popt		= "/lib/vc/spopt";
 #else
 #ifdef OLD_VK
 /* sccvk (segvk/Makefile): the passes of the kernel objects are in /lib/vk (spopt: shipped with OLD_D29) */
 char	*cparse		= "/lib/vk/scparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/vk/scodgen";
 char	*popt		= "/lib/vk/spopt";
 #else
@@ -154,42 +161,41 @@ char	*popt		= "/lib/vk/spopt";
 /* ccvz, sccvz (nonsegvz, segvz): the shipped passes with the cparse of local (02/84) in /lib/vz (OLD_D12B); sccvz: the
    segmented cc of ZEUS 3.21 as far as measured (crypt of slibc.a, cparse, cas), with its scodgen (OLD_D6Z) */
 char	*cparse		= SEG("/lib/vz/cparse", "/lib/vz/scparse");
-char	*gopt		= "/lib/gopt";
-char	*codgen		= SEG("/lib/codgen", "/lib/vz/scodgen");
-char	*popt		= SEG("/lib/popt", "/lib/spopt");
+char	*gopt		= "/lib/vw/gopt";
+char	*codgen		= SEG("/lib/vw/codgen", "/lib/vz/scodgen");
+char	*popt		= SEG("/lib/vw/popt", "/lib/vw/spopt");
 #else
 #ifdef OLD_VQ
 /* ccvq (nonsegvq): the shipped passes with the codgen of the spooler programs (dqueuer, nq, xq, lpr) in /lib/vq (OLD_D65) */
-char	*cparse		= "/lib/cparse";
-char	*gopt		= "/lib/gopt";
+char	*cparse		= "/lib/vw/cparse";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/vq/codgen";
-char	*popt		= "/lib/popt";
+char	*popt		= "/lib/vw/popt";
 #else
 #ifdef OLD_VM
 /* ccvm (nonsegvm): the shipped passes with the cparse of the programs of 11/18/83 (OLD_D1S) and a codgen of its own (OLD_D72) in /lib/vm */
 char	*cparse		= "/lib/vm/cparse";
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= "/lib/vm/codgen";
-char	*popt		= "/lib/popt";
+char	*popt		= "/lib/vw/popt";
 #else
 #ifdef OLD_VL
 /* ccvl, sccvl (nonsegvl, segvl): the shipped passes with the code generator of libc.a and slibc.a in /lib/vl
    (and the cparse of the time: that of vm, OLD_D1S; scparse: OLD_D25 and OLD_D1S) */
 char	*cparse		= SEG("/lib/vm/cparse", "/lib/vl/scparse");
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= SEG("/lib/vl/codgen", "/lib/vl/scodgen");
-char	*popt		= SEG("/lib/popt", "/lib/spopt");
+char	*popt		= SEG("/lib/vw/popt", "/lib/vw/spopt");
 #else
 #ifdef OLD_VW
-/* ccvw, sccvw (nonsegvw, segvw): the shipped compiler of WEGA 3.1 as an old version (increment 205): its passes, cpp, cas, ld
-   and sld and its libc in /lib/vw; gopt is the system's (ZEUS 3.21 changes only its strings). The other old versions take the
-   parts of the system (as long as they are those of WEGA 3.1; one goes to vw when the system's differ) */
+/* ccvw, sccvw (nonsegvw, segvw): the shipped compiler of WEGA 3.1 as an old version (increment 205): its passes, cpp, gopt, cas, ld
+   and sld and its libc in /lib/vw. Every old version takes from there what it has not of its own, never from the system that builds:
+   that is ZEUS 3.21 or WEGA 3.21, whose passes give other code (increment 265) */
 char	*cparse		= SEG("/lib/vw/cparse", "/lib/vw/scparse");
-char	*gopt		= "/lib/gopt";
+char	*gopt		= "/lib/vw/gopt";
 char	*codgen		= SEG("/lib/vw/codgen", "/lib/vw/scodgen");
 char	*popt		= SEG("/lib/vw/popt", "/lib/vw/spopt");
 #else
-#define SHIPDRV		/* cc, scc: the shipped drivers, not one of the old compilers */
 char	*cparse		= SEG("/lib/cparse", "/lib/scparse");
 char	*gopt		= "/lib/gopt";
 char	*codgen		= SEG("/lib/codgen", "/lib/scodgen");
@@ -220,14 +226,14 @@ char	*cas		= "/lib/v0y/cas";
 /* v0, v0p and sccvc: the assembler with the early jump optimization (../cas/old) */
 char	*cas		= "/lib/old/cas";
 #else
-#ifdef OLD_VW
+#ifdef OLDDRV
 char	*cas		= "/lib/vw/cas";
 #else
 char	*cas		= "/bin/cas";
 #endif
 #endif
 #endif
-#ifdef OLD_VW
+#ifdef OLDDRV
 char	*ld		= SEG("/lib/vw/ld", "/lib/vw/sld");
 #else
 char	*ld		= SEG("/bin/ld", "/bin/sld");
@@ -294,7 +300,11 @@ static int	unused2, unused3;
 static int	Fflag;
 
 int	pid;
+#ifdef OLDDRV
+char	cmd[1000];	/* the paths of the passes relative to the driver, the -I of the Makefiles do not fit in the 200 of the original, which does not check */
+#else
 char	cmd[200];
+#endif
 char	curpass[200];
 char	fbuf[20];
 char	t_I[26], t_D[26], t_s[26], t_p[26], t_o[26], t_z[26], t_S[26];
@@ -310,7 +320,7 @@ char	*alloc(), *savestr(), *cat(), *basename(), *lastchar(), *setsuf(), *cutsuf(
 /*
  * The old compilers (not in the originals): their own passes, /lib/vN and /lib/old, are looked for relative to the directory
  * of the driver (DIR/ccvN: DIR/../lib/vN), so that the tree of make oldinstall can stand anywhere: the passes, cas, and cpp and
- * ld when they are in /lib/vN (vw). The rest (gopt, crt0.o, libc.a, and the shipped passes a version takes) is that of the system.
+ * ld, gopt and libc.a, all in /lib/vN or /lib/vw. Of the system come crt0.o and mcrt0.o only (the same in WEGA 3.1 and ZEUS 3.21).
  */
 static char	*owndir;	/* the directory of the driver with a / at its end, 0: not found */
 
@@ -389,9 +399,8 @@ char	**argv;
 	cas = ownpass(cas);
 	cpp = ownpass(cpp);
 	ld = ownpass(ld);
-#ifdef OLD_VW
-	libs[0] = ownpass(SEG("/lib/vw/libc.a", "/lib/vw/slibc.a"));	/* vw: the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a) */
-#endif
+	gopt = ownpass(gopt);
+	libs[0] = ownpass(SEG("/lib/vw/libc.a", "/lib/vw/slibc.a"));	/* the libc of WEGA 3.1 (libc-v21.a, slibc-v14.a) */
 #endif
 	av = (char **)alloc((argc + 20) * 2);
 	av[1] = "-X";

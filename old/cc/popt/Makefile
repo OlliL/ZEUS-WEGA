@@ -26,7 +26,7 @@ CRT0 = /lib/crt0.o
 NONSEG_OBJS = z20.o z21.o z22.o z23.o
 SEG_OBJS = $(NONSEG_OBJS)
 ALL_TARGETS = build/nonseg/popt build/seg/spopt
-OLD_TARGETS = build/nonsegv0/popt build/nonsegv0p/popt build/nonsegv1/popt build/nonsegv1j/popt build/segv1/spopt build/segvk/spopt build/segvc/spopt
+OLD_TARGETS = build/nonsegv0/popt build/nonsegv0p/popt build/nonsegv1/popt build/nonsegv1j/popt build/segv1/spopt build/segvk/spopt build/segvc/spopt build/nonsegvw/popt build/segvw/spopt
 
 all: $(ALL_TARGETS)
 
@@ -52,6 +52,13 @@ build/segvk/spopt: FORCE
 	cd build/segvk ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile spopt CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSPOPT -DOLD_VK"
 build/segvc/spopt: FORCE
 	cd build/segvc ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile spopt CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSPOPT -DOLD_VC"
+
+# vw, the first one: built by the tools of the system as the other old versions, as the old drivers need it for the old libraries; make vw (vwinstall)
+# puts the final one over it, built by old compilers with old libraries (increment 265)
+build/nonsegvw/popt: FORCE
+	cd build/nonsegvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile popt CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS)"
+build/segvw/spopt: FORCE
+	cd build/segvw ; $(MAKE) SRCTOP=../../$(SRCTOP) $(MAKEARGS) MAKEARGS=$(MAKEARGS) -f ../../Makefile spopt CC="cc" LIBC="$(LIBC)" CFLAGS="$(CFLAGS) -DSPOPT"
 
 clean:
 	for d in $(ALL_TARGETS) $(OLD_TARGETS) ; do\
@@ -86,6 +93,9 @@ oldinstall: $(OLD_TARGETS)
 	cp build/segvk/spopt $(PREFIX)/lib/vk/spopt
 	[ -d $(PREFIX)/lib/vc ] || mkdir $(PREFIX)/lib/vc
 	cp build/segvc/spopt $(PREFIX)/lib/vc/spopt
+	[ -d $(PREFIX)/lib/vw ] || mkdir $(PREFIX)/lib/vw
+	cp build/nonsegvw/popt $(PREFIX)/lib/vw/popt
+	cp build/segvw/spopt $(PREFIX)/lib/vw/spopt
 
 ##################
 # bin targets

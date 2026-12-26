@@ -19,7 +19,7 @@ SRCTOP = ../../../src
 INC = -I$(SRCTOP)/wega/head -I$(SRCTOP)/common/head
 CPPFLAGS = $(INC)
 
-CAS = cas
+CAS = casvw
 AR = ar
 
 LIBS =  ../slibc-v9.a ../slibc-v11.a ../slibc-v12.a ../slibc-v13.a ../slibc-v15.a

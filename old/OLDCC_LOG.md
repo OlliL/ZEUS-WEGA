@@ -3823,3 +3823,10 @@ file is in the history before it.
 - srdwr.o of the ZEUS kernel (sread, swrite: `args = *uap`, sccvl) has `lda rr6,0(r15); and r6,#%7F00`; the exception of local3.c, case 'L', was found on vc (gopt) and vk, vl and the segmented v1 had
   it by inheritance. Seven source forms of the copy did not give the mask. Now `defined(OLD_D24) && defined(OLD_VC)`.
 - Measured: the 401 recorded calls of sccvl (292), sccv1 (65), sccvk (30) and sccv1c (14) of the builds of both systems give the same objects; srdwr.o byte-identical.
+
+## 2026-12-26: the old drivers on vw alone (increment 265; owner: they use the programs in old/ that are the state of 3.1, nothing of ZEUS)
+- With the tools of 3.21 as the system 31 of 1847 files of ZEUS differed: 18 by ccvm, ccvq, ccvz, ccvl, sccvl (passes, cpp, cas, ld of the system), 13 by `CC = cc` in old/lib (doprnt 0_4, 0_9, 0_10,
+  filbuf 0_5, malloc 0_7). Measured alone: the parts of vw in the place of the system's /lib and /bin: 13 left; old/lib with ccvw, sccvw, casvw too: 0.
+- A circle: the old libraries need vw, vw is built by old compilers with those libraries. Broken by a first vw of stage1 (made by the cc of the system without a switch, only used); `make vw` lays the final one over it: the
+  twelve parts are the bytes of before.
+- `cmd[200]` of the driver ran over with the paths `bin/../lib/vw/...` and the -I of the Makefiles ("Can't create /tmp/cc.29/bin/../lib/vw/cpp"): 1000 in the old drivers, the shipped one unchanged.

@@ -4,7 +4,7 @@
 # libc-v21.a and slibc-v14.a, the base of the others) and the headers of their time (head/oldv7, oldcptr, oldnfile40, wega31: the stdio.h
 # of WEGA 3.1, _NFILE 20, where the bytes need it; the other headers come from ../src, increment 210). It goes after v3.21. Called by ../src/Makefile:
 #
-#   make stage1           the old compilers (but for the scparse of sccvk) including their cas, with the shipped tools and the shipped
+#   make stage1           the old compilers (but for the scparse of sccvk) including their cas, and a first vw, with the tools of the system and its
 #                         /lib/libc.a; installed below OLDROOT. printf, fprintf, sprintf and _doprnt come from the old libc
 #                         (lib/stage1lib.a, OLDPRINTF; ../src/Makefile says why)
 #   make lib              lib/*.a, with the old compilers (after the libraries of ../src/common/lib)
@@ -39,6 +39,7 @@ lib/stage1lib.a:
 
 stage1: lib/stage1lib.a
 	cd cas       ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT)
+	cd cc/cpp    ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF)  /lib/libc.a'
 	cd cc/cparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
 	cd cc/codgen ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
 	cd cc/popt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) oldinstall PREFIX=$(OLDROOT) LIBC='$(OLDPRINTF5) /lib/libc.a'
@@ -81,6 +82,7 @@ libc84::
 stage2:
 	cd cc/cparse ; rm -f build/segvk/scparse ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vkinstall PREFIX=$(OLDROOT)
 	cd sld       ; $(MAKE) oldinstall PREFIX=$(OLDROOT)
+	cd cc/gopt   ; $(MAKE) $(MAKEARGS) MAKEARGS=$(MAKEARGS) vwinstall PREFIX=$(OLDROOT)
 
 # vw: the tool chain of WEGA 3.1 as an old version (increment 205): its cpp, passes, cas, ld, sld in OLDROOT/lib/vw, cas, ld, sld
 # also as OLDROOT/bin/casvw, ldvw, sldvw, its libc as lib/vw/libc.a, slibc.a (the drivers ccvw, sccvw are made by stage1); built by
