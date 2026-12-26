@@ -29,8 +29,8 @@ split, link) read `host/HOWTO_reconstruct.md` first. This file holds the facts.
   (`binutils`): their source is in the same directory, they behave like the
   WEGA originals and replace the emulator calls later. Check scripts and
   `Makefile` targets: `make -C host check` (cc, ar, binutils, cas, popt,
-  libc, oldcc). `make -C host checkall` builds `src` with the original
-  tools under the emulator (`host/tools/wbin.sh`), installs it into an empty root
+  libc, oldcc). `make -C host checkall` builds `src` with the
+  tools of the repository alone (`host/tools/selfbuild.sh`, increment 265), installs it into an empty root
   and compares every file with the original (`cas` differs, see "cas: decompilation").
 - `contrib/wega/...` third-party and own extras, unchanged.
 
@@ -2562,14 +2562,10 @@ a message (issue #154, and no `-E`). The tag number of a structure that is never
 - `cprint` writes an address constant in 16 bits (`.addr -32768+6`); `prtree` writes 2 for a `NAME` without symbol (`*(int *)0x4002`, issue #705: the messages of ZEUS 3.21 follow); the name of `-E` may have 1021 characters (47 in the original).
 
 
-- The release without the originals (2026-12-22, `host/release/release.sh`): every tool is a C99 tool of `host/` but the old
-  compilers, which run under the emulator in a root made from `src` (`build/wega/boot`). That root needs the headers, the
-  libraries, `yaccpar`, and the programs the old drivers start: `/lib/cpp`, `cparse`, `scparse`, `codgen`, `scodgen`, `popt`,
-  `spopt`, `/lib/gopt`, `/bin/cas`, `/bin/ld`, `/bin/sld` and `/bin/mv` (old/cc/cc.c moves the files of gopt and fpf with it).
-  Those of `make shipped` (cc, -DSHIPPED) are not enough: with them `/bin/sld` and `/usr/bin/nroff` differ (nroff in 4 bytes, the
-  offsets of a frame; the shipped gopt and cas behave as the originals only where these do not read what their frame holds),
-  so the pre-stage makes them twice: first by make shipped, then by the old compilers that the first half makes possible, as
-  the release does; with the second ones the release is byte-identical.
+- The build without the originals (2026-12-26, increment 265, `host/tools/selfbuild.sh`; checkall and the release): every tool is a C99 tool of `host/` but the old compilers, which run under the
+  emulator. The root they and the tools read (DIR/boot) is made from `src` by the C99 tools: the headers, the libraries of `make shipinstall`, `yaccpar`, `/bin/mv` (the old drivers), `/bin/cat`
+  (adventure copies its texts with it), `suftab`, `term/` and `font/` of nroff and troff (read when the macros are packed). No pass, cas or ld of the system is in it: the old drivers have those of `/lib/vw`.
+- The cpp of 3.21 tells names apart up to 64 characters, that of WEGA 3.1 up to 8: a macro spelled otherwise behind the 8th character (CPU_KERNEL for CPU_KERNAL, timex.c) passes only with 3.1.
 
 ## sld: how far the reconstruction is
 

@@ -14,6 +14,7 @@ ZPATH=${ZEUS_PATH:-$WBIN}
 rm -rf $O/tape
 mkdir -p $O/tape || exit 1
 # the programs that are only on the tape, with the tools of "make -C host src"
+[ -n "$ZEUS_PATH" ] || { WEGA_ROOT=$REPO/tmp/self/boot; export WEGA_ROOT; }	# the root those tools read
 [ -x ${ZPATH%%:*}/cas ] || { echo "zeus-images: no tools in $ZPATH: make -C host wbin" >&2; exit 1; }
 (PATH=$ZPATH:$PATH; export PATH; make -s -C $ZSRC/zeus/cmd tape TAPE=$O/tape) || exit 1
 python3 $REPO/host/release/mkexpected.py --zeus check "$1" || exit 1

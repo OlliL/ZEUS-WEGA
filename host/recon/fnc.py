@@ -7,7 +7,7 @@ Usage: RECON_PROG=NAME fnc.py [-v] FILE.c FUNC [FUNC ...]     one line each: OK 
        -v   also the first 20 lines of the diff of the first FUNC
 
 The range of FUNC is its start in findings.json up to the end of the case blocks and tails that follow it (field "part_of":
-FUNC in findings.json). The compiler: env FNC_CC (default /bin/sccvc), FNC_ROOT (default tmp/oldroot), FNC_DROP (masked lines, default none), FNC_DROPRAW
+FUNC in findings.json). The compiler: env FNC_CC (default /bin/sccvc), FNC_ROOT (default tmp/self/oldroot), FNC_DROP (masked lines, default none), FNC_DROPRAW
 (unmasked lines; default: the redundant `and r0,#%7f00` behind an lda; not a field mask as `and r0,#%0800`), a known difference of the old compilers: genquads); file level `static` is dropped for the symbols.
 Replaces the scratch chk.sh/all.sh of the gopt work. The results are written to compare/NAME/fnc.last (name, result) too.
 """

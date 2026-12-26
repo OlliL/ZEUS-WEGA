@@ -13,7 +13,7 @@ HERE=$(cd $(dirname $0) && pwd)
 WEGA=$(cd $HERE/../../.. && pwd)
 WORK=${RS_WORK:-$WEGA/tmp/tmp/regslots}
 ROOT=$(PATHS_MODE=print sh $WEGA/host/tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
-WBIN=${WBIN:-$WEGA/tmp/wbin}
+WBIN=${WBIN:-$WEGA/tmp/self/hbin}
 EMU=$WEGA/host/z8k-emu/z8k-emu
 mkdir -p $WORK; cd $WORK
 

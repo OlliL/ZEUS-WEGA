@@ -7,19 +7,25 @@ set -e
 [ $# -eq 1 ] || { echo "usage: $0 DIR" >&2; exit 2; }
 H=`cd "\`dirname "$0"\`/.." && pwd`
 mkdir -p "$1"
+# put FILE NAME: a link, or with WBIN_LOG set a script that writes each call to that log (host/tools/wlog.py), as those of wbin.sh
+put() {
+	if [ -z "$WBIN_LOG" ]; then
+		ln -sf $1 "$2"
+	else
+		rm -f "$2"
+		printf '#!/bin/sh\nexec ${WBIN_LOG:+python3 %s/tools/wlog.py %s 1} %s "$@"\n' $H `basename $2` $1 > "$2"
+		chmod +x "$2"
+	fi
+}
 for t in cc/cc cc/scc ld/ld ld/sld ld/gld cas/cas ar/ar binutils/ranlib binutils/strip binutils/size yacc/yacc lex/lex; do
 	[ -x $H/$t ] || { echo "hbin.sh: $H/$t is missing (make -C host all)" >&2; exit 1; }
-	ln -sf $H/$t "$1/"
+	put $H/$t "$1/`basename $t`"
 done
-# vw (increment 205, the tool chain of WEGA 3.1 as an old version): the names of src/common, the same host ports (they are
-# ports of WEGA 3.1's cc, scc, cas, ld, sld)
-for t in cc/cc:ccvw cc/scc:sccvw cas/cas:casvw ld/ld:ldvw ld/sld:sldvw; do
-	ln -sf $H/${t%%:*} "$1/${t#*:}"
-done
+# vw (ccvw, sccvw, casvw, ldvw, sldvw: the tool chain of WEGA 3.1) stays with wbin.sh: the host ports follow ZEUS 3.21 since increment 210
 # the PLZ tools: the driver plz and uimage of plzdriver/, the assembler and PLZ/SYS of the submodule PLZ under the names of WEGA
 for t in plzdriver/plz:plz plzdriver/uimage:uimage PLZ/z8000/plzasm/plzasmz8000:as PLZ/sys/plzsys:plzsys PLZ/z8000/plzcg/plzcgz8000:plzcg; do
 	[ -x $H/${t%%:*} ] || { echo "hbin.sh: $H/${t%%:*} is missing (make -C host all)" >&2; exit 1; }
-	ln -sf $H/${t%%:*} "$1/${t#*:}"
+	put $H/${t%%:*} "$1/${t#*:}"
 done
 # chkout: with the clock and the zone of wbin.sh (the machine's time 605545021, CHKOUT_TIME another one; no TZ in the
 # guest: EST of the libc of WEGA)
@@ -57,4 +63,4 @@ esac
 EOF2
 chmod +x "$1/hrun"
 # the scripts that the Makefiles run (sh mkar.sh ...): the sh of the host (owner 2026-12-21: /bin/sh of WEGA is not ported)
-ln -sf /bin/sh "$1/sh"
+put /bin/sh "$1/sh"

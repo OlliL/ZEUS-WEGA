@@ -29,7 +29,7 @@ Marks: **[script]** a script enforces it; **[could]** a script could, none does 
   `host/OPEN_ZEUS`; the plan: `host/increments/README.md`, the work list: `host/ZEUSPKG.md`.
 - **GEN-14** Of the media only the official ones are byte-identical with their original (ZEUS 3.21: the installation tape). A disk has no original: comparing disks is a means to find faults in our
   parts, never a goal or a condition of an increment (owner 2026-12-25).
-- **GEN-2** WEGA is built from the same tree (`src/common`, `src/wega`) and checked by its corpora, not byte by byte (WEGA 3.1 byte-identical is the tag `v3.1-wega`).
+- **GEN-2** WEGA is built from the same tree (`src/common`, `src/wega`) and checked by its corpora, not byte by byte (WEGA 3.1 byte-identical is the tag `v3.1-wega`): no list lays down a size or checksum of a file of WEGA.
 - **GEN-3** Byte identity comes before repairing: a bug of the original is rebuilt first, becomes an issue (ISS-1), and is fixed only when the owner says so (SRC-7).
 - **GEN-4** Facts only from documents or measurements; a guess is marked as a guess.
 - **GEN-5** Talk with the owner in German, short. Everything in git (files, commits) in English.
@@ -79,6 +79,9 @@ Economy (what costs context is the output of the tools, not the thinking):
 - **SRC-9** `src/common` builds with vw (ccvw, sccvw, casvw, ldvw, sldvw, libc-v21, slibc-v14: the tool chain of WEGA 3.1) or an older version of `old/`; with the compiler of the system where
   the ZEUS binary was built by it (measured: `host/recon/datemap.py $ZEUS_ROOT`, the crt0 stamps, the libc of 09/83, D12, D1). `src/wega` always builds with the compiler of the system;
   `make shipped` takes the shipped tools of the system.
+- **SRC-15** WEGA 3.1 is dead (owner 2026-12-26): no build takes a tool, a library or a file of `tmp/wega31_root` or `tmp/zeus321_root`, they are only compared with. The system that builds is 3.21: the C99
+  tools of `host/`, or natively those of ZEUS or WEGA 3.21. What needs a part of 3.1 takes it from `old/`: every old compiler its passes, cpp, gopt, cas, ld and libc from `/lib/vN` or `/lib/vw`, never from the
+  system; `old/lib` builds with ccvw and casvw. checkall and `make release` build by the same script, `host/tools/selfbuild.sh`. A `cc`, `cas`, `ld` in a Makefile of `src/common` or `old/lib` means the system: right only where its output is the same.
 - **SRC-10** Makefiles must also work with WEGA's native `make`: `=` not `?=`, `cd dir ; $(MAKE)`. A rule that does not take `CFLAGS` carries `$(SHIP)` (`-DSHIPPED` in `make shipped`). **[could]**
 - **SRC-11** A program with a host port (`host/cc/*`, `host/cas`, ld, ar, ...): a change of its source goes into the host copy in the same commit; the host build without warnings with gcc and clang
   (`make -B`, `make -B HOSTCC=clang`), then `host/tools/corpus.sh --host NAME`.

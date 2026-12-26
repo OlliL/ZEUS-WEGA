@@ -288,9 +288,35 @@ def tmpname(p):
     return p[len('/tmp/'):] if p.startswith('/tmp/') else None
 
 
+def compile_host(store, mod):
+    """a module of the cc or scc of the system, a C99 tool of the build (the passes of a variant do not touch it): the sha1 of its object, or None and
+    the message. cc writes x.o into its directory (it ignores -o with -c): it runs in a directory beside that of the module, of links to its files, so
+    that the relative names of the headers hold. Not cached: about 50 ms."""
+    cwd, src = mod['cwd'], mod['src']
+    out = os.path.basename(mod['obj'])
+    with tempfile.TemporaryDirectory(prefix='mxh.', dir=os.path.dirname(cwd)) as d:
+        for f in os.listdir(cwd):
+            if f not in (out, src) and not f.endswith('.o'):
+                os.symlink(os.path.join(cwd, f), os.path.join(d, f))
+        sp = os.path.normpath(os.path.join(d, src))
+        if os.path.dirname(sp) == d:
+            shutil.copyfile(store.blob(mod['srcsha']), sp)  # also when the build removed it
+        elif not os.path.isfile(sp) or sha_file(sp) != mod['srcsha']:
+            return None, '%s: not the source of the log' % sp
+        q = subprocess.run([os.path.join(mod['hbin'], mod['version'])] + mod['args'], cwd=d, env=host_env(os.path.join(mod['hbin'], '..', 'oldroot')),
+                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        o = os.path.join(d, out)
+        if q.returncode or not os.path.isfile(o):
+            return None, '%s: %d %s' % (mod['version'], q.returncode, q.stderr.decode('latin-1').strip()[:200])
+        return store.put(o), None
+
+
 def compile_module(store, root, mod, passes, binsha={}, link=None, asm=None):
     """run the commands of module mod ({'driver', 'args', 'cwd', 'src', 'srcsha', 'obj'}) stage by stage; the stages
     [(program, sha1 of what it wrote)] and the sha1 of the object (or of the .s with -S); passes: the variant"""
+    if root is None:
+        obj, err = compile_host(store, mod)
+        return [], obj, err
     cmds = commands(store, root, mod['driver'], mod['args'], mod['src'])
     tmp, stages = {}, []
     objname = mod['obj']                     # the output of the module as the driver names it (x.o, x.s)
@@ -347,9 +373,8 @@ def compile_module(store, root, mod, passes, binsha={}, link=None, asm=None):
 
 sys.path.insert(0, os.path.join(REPO, 'host', 'tools'))
 import paths  # noqa: E402
-WEGA_ROOT = paths.WEGA_ROOT
-# the guest program of each tool of wbin.sh and the root it runs in (wbin.sh: the old compilers and sldo in OLDROOT)
-GUEST = {'yacc': '/usr/bin/yacc', 'strip': '/usr/bin/strip'}
+# the old compilers, their cas, ld, sld and sldo run under the emulator in OLDROOT; the tools of the system are the C99 tools of the
+# build that is measured (selfbuild.sh: hbin, boot beside oldroot; increment 265)
 
 
 VW = {'casvw', 'ldvw', 'sldvw'}	# the cas, ld, sld of WEGA 3.1 in OLDROOT (increment 205)
@@ -358,16 +383,33 @@ LINKS = LINKERS | {'ar', 'strip', 'sh', 'cas', 'casvw', 'as'}
 
 
 def tool_root(tool, oldroot):
-    return oldroot if COMPILERS.match(tool) or tool == 'sldo' or tool in VW else WEGA_ROOT
+    """the root of a tool under the emulator; None: a C99 tool of the build"""
+    return oldroot if COMPILERS.match(tool) or tool == 'sldo' or tool in VW else None
 
 
-def wbin(store, oldroot, made={}):
-    """the directory of the tools of wbin.sh for the roots of this run (made once)"""
-    d = os.path.join(store.d, 'wbin')
-    if d not in made:
-        subprocess.run(['sh', os.path.join(REPO, 'host', 'tools', 'wbin.sh'), d, WEGA_ROOT, oldroot, EMU], check=True)
-        made[d] = True
-    return d
+def host_env(oldroot):
+    """the environment of the C99 tools of the build oldroot lies in"""
+    t = os.path.dirname(os.path.realpath(oldroot))
+    env = dict(os.environ, WEGA_ROOT=os.path.join(t, 'boot'), RUN='hrun',
+               PATH=':'.join([os.path.join(t, 'hbin'), os.path.join(t, 'bin'), os.environ.get('PATH', '')]))
+    env.pop('WBIN_LOG', None)
+    return env
+
+
+def host_sha(oldroot, made={}):
+    """one sha1 over the C99 tools of the build and the libraries of its root: the key of what they made"""
+    t = os.path.dirname(os.path.realpath(oldroot))
+    if t not in made:
+        fs = []
+        for d in ('tree/WEGA/host', 'boot/lib', 'boot/usr/lib'):
+            for dp, dn, fn in os.walk(os.path.join(t, d)):
+                dn.sort()
+                fs += [os.path.join(dp, f) for f in sorted(fn)
+                       if d != 'tree/WEGA/host' or os.access(os.path.join(dp, f), os.X_OK)]
+        if not fs:
+            raise SystemExit('no build of selfbuild.sh beside %s' % oldroot)
+        made[t] = key_of([(os.path.relpath(f, t), sha_file(f)) for f in fs if os.path.isfile(f)])
+    return made[t]
 
 
 def replay(store, r, inputs, oldroot, binsha={}, tmp={}):
@@ -381,8 +423,11 @@ def replay(store, r, inputs, oldroot, binsha={}, tmp={}):
     if tool == 'sh':
         bs = 'host /bin/sh'
         cmd = ['/bin/sh']
+    elif root is None:
+        bs = 'host ' + host_sha(oldroot)
+        cmd = [os.path.join(os.path.dirname(os.path.realpath(oldroot)), 'hbin', tool)]
     else:
-        g = r.get('prog') or GUEST.get(tool, '/bin/' + tool)
+        g = r.get('prog') or '/bin/' + tool
         b = os.path.join(root, g.lstrip('/'))
         bs = binsha.get(b) or sha_file(b)
         binsha[b] = bs
@@ -408,11 +453,9 @@ def replay(store, r, inputs, oldroot, binsha={}, tmp={}):
         os.mkdir(t)
         for name, h in tmp.items():          # files in the guest's /tmp
             shutil.copyfile(store.blob(h), os.path.join(t, name))
-        # a script finds the tools of WEGA under their names (wbin.sh, without the log)
+        # a script finds the tools under their names, without the log
         os.makedirs(os.path.join(d, 'ov', 'usr', 'tmp'))     # the guest's /usr/tmp of its own too
-        env = dict(os.environ, Z8K_TMPDIR=t, Z8K_OVERLAY=os.path.join(d, 'ov'),
-                   PATH=wbin(store, oldroot) + ':' + os.environ.get('PATH', ''))
-        env.pop('WBIN_LOG', None)
+        env = dict(host_env(oldroot), Z8K_TMPDIR=t, Z8K_OVERLAY=os.path.join(d, 'ov'))
         rc = subprocess.run(cmd + r['args'], cwd=w, env=env, stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL).returncode
         res = {}
@@ -432,7 +475,6 @@ class Build:
     def __init__(self, log, store, oldroot):
         self.store, self.oldroot = store, oldroot
         self.err = threading.local()          # the last error of the calling thread (last_error)
-        wbin(store, oldroot)
         self.recs = [json.loads(l) for l in open(log)]
         self.prod, self.writes, self.mods = {}, {}, {}
         for i, r in enumerate(self.recs):
@@ -440,8 +482,9 @@ class Build:
             for p, h in r['out'].items():
                 self.prod.setdefault(h, (r, p))
                 self.writes.setdefault(p, []).append((i, h))
+        hbin = os.path.join(os.path.dirname(os.path.realpath(oldroot)), 'hbin')
         for m in modules_of(self.recs):
-            self.mods[m['rec']] = m
+            self.mods[m['rec']] = dict(m, hbin=hbin)
         self.links = {m['rec']: m for m in driver_links(self.recs)}
 
     def producer(self, q, h, i):
@@ -556,7 +599,7 @@ def driver_links(recs):
     """the calls of a compiler that compiles one C source and links (ccvz -O -o local local.c ../../lib/libc-v14.a)"""
     out = []
     for i, r in enumerate(recs):
-        if not (COMPILERS.match(r['tool']) or r['tool'] in ('cc', 'scc')) or '-c' in r['args'] or '-S' in r['args'] \
+        if not COMPILERS.match(r['tool']) or '-c' in r['args'] or '-S' in r['args'] \
                 or '-E' in r['args'] or '-P' in r['args']:
             continue
         srcs = [a for a in r['args'] if not a.startswith('-') and a.endswith('.c')]
@@ -625,7 +668,8 @@ def check(argv):
     b = Build(os.path.join(log, 'build.log'), store, oldroot)
     mods = [m for m in b.mods.values() if not only or m['version'] in only]
     for m in mods:                           # the commands first, one by one (the scratch directories of -:z)
-        commands(store, tool_root(m['version'], oldroot), m['driver'], m['args'], m['src'])
+        if tool_root(m['version'], oldroot):
+            commands(store, tool_root(m['version'], oldroot), m['driver'], m['args'], m['src'])
     res = {}
 
     def one(m):

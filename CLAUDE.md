@@ -83,7 +83,7 @@ Examples (run in the directory of the source, `E="z8k-emu -r <WEGA_ROOT>"`):
     $E /usr/bin/strip foo
     $E /usr/bin/pcat /usr/man/man1/gld.1    # read a man page
 
-Whole tree: `make -C host src`: `make` in `src/` with the tools under the emulator in the PATH (`host/tools/wbin.sh`); the Makefiles
+checkall and the release build without any original (`host/tools/selfbuild.sh`, SRC-15). Whole tree: `make -C host src`: `make` in `src/` with the tools of `tmp/self/hbin` in the PATH (`make -C host wbin`); the Makefiles
 use the plain names. Make itself runs on the host, not in the emulator. The old compilers go to `OLDROOT` (`make -C host oldroot`,
 then `z8k-emu -r <OLDROOT> /bin/ccv1 ...`); `make install PREFIX=DIR` in `src/` installs the shipped programs and libraries, stripped as the originals.
 

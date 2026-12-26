@@ -65,7 +65,7 @@ class Box:
                 os.makedirs(os.path.dirname(b), exist_ok=True)
                 shutil.copy(a, b)
         self.subs = {}
-        self.env = dict(os.environ, RUN='wrun', PATH=paths.WBIN + ':' + os.environ['PATH'])
+        self.env = dict(os.environ, RUN='hrun', WEGA_ROOT=os.path.join(os.path.dirname(paths.WBIN), 'boot'), PATH=paths.WBIN + ':' + os.environ['PATH'])
 
     def objects(self, f):
         """the objects the Makefile makes from the file"""

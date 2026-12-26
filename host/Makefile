@@ -15,15 +15,15 @@
 #   ld/        the WEGA loaders ld, sld and gld built for Linux (cross tools)
 #
 # The WEGA programs themselves are built from ../src (make -C ../src/common/cmd);
-# here they are built with the original WEGA tools (under z8k-emu) and
-# compared with the originals:
+# here they are built with the tools of the repository alone (tools/selfbuild.sh: the C99 tools of this
+# directory, the old compilers under z8k-emu) and compared with the originals:
 #
 #   make checkall [NAME=n] [PATCH=file|ref]  everything that is byte-identical (a variant: increment 105), each program with its compiler, on a copy of the
 #                        files in git, and the corpora (tools/checkall.sh): the check to run before a commit
 #   make checkall-nocache  the same, the corpora without their store (now and then: checks the cache itself)
-#   make oldroot         the old compilers and libraries from the sources, into OLDROOT: a WEGA tree of symbolic links to WEGA
-#                        (tools/oldroot.sh) with bin/ccvN and lib/vN/{cparse,codgen,popt}, and src/common/lib: stage1 lib stage2 of ../src/Makefile;
-#                        then: z8k-emu -r OLDROOT /bin/ccv1 -c -O foo.c
+#   make wbin            the tools and the root of the build in SELF (tools/selfbuild.sh tools): SELF/hbin (all tools, for the PATH), SELF/boot
+#   make oldroot         the old compilers and libraries from the sources, into SELF/oldroot (bin/ccvN, lib/vN/{cparse,codgen,popt}), and src/common/lib:
+#                        stage1 lib stage2 of ../src/Makefile, in the working tree; then: z8k-emu -r OLDROOT /bin/ccv1 -c -O foo.c
 #   make src             the same and ../src/common/cmd
 #
 
@@ -33,13 +33,12 @@ WEGA := $(shell PATHS_MODE=print sh tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
 WEGAABS = $(shell WEGA_ROOT=$(abspath $(WEGA)) sh tools/wegaroot.sh)
 EMU  = $(abspath z8k-emu/z8k-emu)
 
-# the WEGA tree of the old compiler versions (not in git)
-OLDROOT = ../tmp/oldroot
-OLDROOTABS = $(abspath $(OLDROOT))
+# the tools and roots of the build, the old compilers in SELF/oldroot (not in git)
+SELF = $(abspath ../tmp/self)
+OLDROOTABS = $(SELF)/oldroot
 
-# the original tools under the emulator, for the PATH of make (tools/wbin.sh); the Makefiles of src use the plain names
-WBIN = $(abspath ../tmp/wbin)
-WPATH = RUN=wrun PATH=$(WBIN):$$PATH
+# a command with the tools of the build in the PATH; the Makefiles of src use the plain names
+RUNSELF = sh tools/selfbuild.sh run $(SELF)
 
 all: cc popt codgen gopt cparse ar binutils cas ld cpp pack yacc lex plzdriver chkout lint1 gen
 
@@ -77,18 +76,25 @@ zeus-images:
 
 # the installation of ZEUS from that tape in MAME (host/mame/README.md; MAME_ZEUS), and the disk of zeus-images checked and booted; the comparison of the
 # two disks is only a report (GEN-14)
+ZTAP = ../build/out/zeus/zeus-3.21-install.tap
+ZRAW = ../build/out/zeus/zeus-3.21.img
+ZCHD = ../build/out/zeus/zeus-3.21.chd
 zeus-images-test:
-	python3 mame/zeus_install.py -w ../build/zeus/installtest ../build/out/zeus/zeus-3.21-install.tap
-	python3 release/zeusdiskcmp.py ../build/out/zeus/zeus-3.21.img
-	-python3 release/zeusdiskcmp.py ../build/out/zeus/zeus-3.21.img ../build/zeus/installtest/disk.chd
-	python3 mame/zeus_boot.py -d ../build/out/zeus/zeus-3.21.chd -w ../build/zeus/boottest 'uname -a' 'df' 'sum /zeus'
+	python3 mame/zeus_install.py -w ../build/zeus/installtest $(ZTAP)
+	python3 release/zeusdiskcmp.py $(ZRAW)
+	-python3 release/zeusdiskcmp.py $(ZRAW) ../build/zeus/installtest/disk.chd
+	python3 mame/zeus_boot.py -d $(ZCHD) -w ../build/zeus/boottest 'uname -a' 'df' 'sum /zeus'
 
-# the two disks of the release booted in MAME (multi-user, login, commands), the installation from the start disk and the
-# 14 floppies onto an empty disk (about 20 minutes); after make release
+# after make release, in MAME: the two disks of WEGA booted (multi-user, login, commands), the installation from the start disk and the
+# floppies onto an empty disk (about 20 minutes), the package floppies on that disk; ZEUS: the installation from the tape, both disks booted
+ZI = ../build/wega/images/zeus
 release-test:
 	python3 release/boottest.py ../build/wega/images/disk1/disk1.chd ../build/wega/boottest1
 	python3 release/boottest.py ../build/wega/images/disk2/disk2.chd ../build/wega/boottest2
 	python3 release/installtest.py ../build/wega/images ../build/wega/installtest
+	python3 release/pkgtest.py ../build/wega/images ../build/wega/installtest/disk.chd ../build/wega/pkgtest
+	$(MAKE) zeus-images-test ZTAP=$(ZI)/zeus-tape/zeus-3.21-install.tap ZRAW=$(ZI)/zeus-disk1/zeus-3.21.raw ZCHD=$(ZI)/zeus-disk1/zeus-3.21.chd
+	python3 mame/zeus_boot.py -d $(ZI)/zeus-disk2/zeus-3.21-src.chd -w ../build/zeus/boottest2 'uname -a' 'df' 'ls /z/src'
 
 # checkall: the build check (-b), the normal case; checkall-full WHY='...': with all corpora (which one when: HOWTO_reconstruct.md, chapter 8)
 checkall:
@@ -105,19 +111,23 @@ sanitize:
 	WEGA=$(WEGAABS) OLDROOT=$(OLDROOTABS) sh tools/sanitize.sh $(PROGS)
 
 wbin:
-	sh tools/oldroot.sh $(WEGAABS) $(OLDROOTABS)
-	sh tools/wbin.sh $(WBIN) $(WEGAABS) $(OLDROOTABS) $(EMU)
+	rm -rf $(SELF)/tree && mkdir -p $(SELF)/tree
+	(cd .. && git ls-files -co --exclude-standard -- src old host | tar cf - -T -) | (cd $(SELF)/tree && tar xf -)
+	sh tools/selfbuild.sh tools $(SELF) $(SELF)/tree $(EMU) > $(SELF)/tools.log 2>&1 || { tail -5 $(SELF)/tools.log; exit 1; }
+	for t in $(SELF)/bin/*; do [ -e $(SELF)/hbin/$${t##*/} ] || ln -s $$t $(SELF)/hbin/; done
 
 oldroot: wbin
-	$(WPATH) $(MAKE) -C ../src MAKEARGS="-j8" stage1 lib stage2 OLDROOT=$(OLDROOTABS)
+	$(RUNSELF) $(MAKE) -C ../src MAKEARGS="-j8" stage1 OLDROOT=$(OLDROOTABS)
+	sh tools/selfbuild.sh lib $(SELF) ..
+	$(RUNSELF) $(MAKE) -C ../src MAKEARGS="-j8" stage2 OLDROOT=$(OLDROOTABS)
 
 # host/LIBC_MEMBERS.md, host/LIBC_MEMBERS_ZEUS.md: checkall.sh -b with its build log, then the tables (recon/libc.py table)
 libmembers:
 	CHECK_KEEP=1 sh recon/oldcc.sh matrix log
 	python3 recon/libc.py table
 
-src: wbin
-	$(WPATH) $(MAKE) -C ../src MAKEARGS="-j8" all OLDROOT=$(OLDROOTABS)
+src: oldroot
+	$(RUNSELF) $(MAKE) -C ../src MAKEARGS="-j8" cmds uts OLDROOT=$(OLDROOTABS)
 
 clean:
 	$(MAKE) -C cc clean

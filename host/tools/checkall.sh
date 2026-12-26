@@ -4,7 +4,9 @@
 #
 # Works on copies of the files known to git (also changed and new ones, not the built ones) below CHECK_TMP, so that it
 # proves the repository alone is enough and leaves the working tree alone:
-#   1. make in src: the old compilers with the shipped tools, the libraries, the old compilers again, cmd/, uts/;
+#   1. make in src: the old compilers, the libraries, the old compilers again, cmd/, uts/; by the tools of the repository alone (selfbuild.sh, as
+#      make release: the C99 tools of host/ as those of the system 3.21, the old compilers of old/ under the emulator; increment 265). The roots of
+#      WEGA 3.1 and ZEUS 3.21 are only compared with, no tool and no library of a build comes from them;
 #   2. make install PREFIX=CHECK_TMP/install: the WEGA build (not compared byte by byte since increment 210); every file
 #      host/COVERAGE.md has as exact or partial must be there
 #      (host/tools/covcheck.py; a file not listed yet is no error); then cas compiled by vc (sccvc of OLDROOT) against /bin/cas;
@@ -197,16 +199,20 @@ cp $EMU $T/z8k-emu && EMU=$T/z8k-emu
 copytree $T/tree
 stamp '1 copy of the files of git (tree)'
 rm -rf $OLD $T/bin
-sh $HERE/oldroot.sh $WEGA $OLD
-sh $HERE/wbin.sh $T/bin $WEGA $OLD $EMU
-RUN=wrun	# $(RUN) ./generator in the Makefiles (wbin.sh: wrun)
-export RUN
-stamp '1 oldroot.sh, wbin.sh'
+B=$T/tree/WEGA
+if sh $HERE/selfbuild.sh tools $T $B $EMU > $T/tools.log 2>&1; then :; else
+	result 'tools' fail "the tools and the root of the build, see $T/tools.log"
+	finish
+fi
+result 'tools' ok 'the C99 tools and the root of the build, from the sources alone'
+stamp '1 selfbuild.sh tools'
+build() { sh $HERE/selfbuild.sh run $T "$@"; }	# a command with the tools of the build
 touch $T/tree.stamp	# tree.stamp: nothing of the build and of the corpora may write into the original tree (see the end of the corpora)
 # make all = stage1 lib stage2 cmds uts, one after the other so that every part is timed
 : > $T/make.log
 for g in stage1 lib stage2 cmds uts; do
-	if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make $g OLDROOT=$OLD MAKEARGS="$J") >> $T/make.log 2>&1; then
+	if if [ $g = lib ]; then sh $HERE/selfbuild.sh lib $T $B
+	   else build make -C $B/src $g OLDROOT=$OLD MAKEARGS="$J"; fi >> $T/make.log 2>&1; then
 		stamp "1 make $g in src"
 	else
 		stamp "1 make $g in src (failed)"
@@ -220,7 +226,7 @@ result 'make in src' ok 'stage1 lib stage2 cmds uts'
 I=$T/install
 rm -rf $I
 mkdir $I	# empty: every install rule makes its directories (mkdirs.sh)
-if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install PREFIX=$I MAKEARGS="$J") > $T/install.log 2>&1; then :; else
+if build make -C $B/src install PREFIX=$I MAKEARGS="$J" > $T/install.log 2>&1; then :; else
 	result 'make install' fail "see $T/install.log"
 	finish
 fi
@@ -267,7 +273,7 @@ stamp '2 the install root of WEGA'
 IZ=$T/install.zeus
 rm -rf $IZ
 mkdir -p $IZ
-if (cd $T/tree/WEGA/src && PATH=$T/bin:$PATH make install VARIANT=zeus VDEF=-DZEUS PREFIX=$IZ MAKEARGS="$J") > $T/install.zeus.log 2>&1; then
+if build make -C $B/src install VARIANT=zeus VDEF=-DZEUS PREFIX=$IZ MAKEARGS="$J" > $T/install.zeus.log 2>&1; then
 	ZR=`sh $HERE/wegaroot.sh zeus` || ZR=
 	if [ -z "$ZR" ]; then
 		result 'ZEUS root' fail 'root of ZEUS (wegaroot.sh zeus)'
@@ -307,10 +313,10 @@ corpus() {
 shiptree() {	# shiptree SYSTEM ORIGINAL-ROOT: log ship.SYSTEM.log, result line in ship.SYSTEM.res
 	v=$1; F=`echo $v | tr a-z A-Z`; N=$T/ship.$v
 	(
-	copytree $N && rm -rf $N.layer $N.inst && mkdir -p $N.layer/lib $N.layer/usr/lib $N.layer/usr/tmp $N.inst &&
-	PATH=$T/bin:$PATH && export PATH && cd $N/WEGA/src &&
-	(cd common/lib && make shipinstall PREFIX=$N.layer VDEF=-D$F MAKEARGS="$J") &&
-	Z8K_OVERLAY=$N.layer make shipinstall VARIANT=$v VDEF=-D$F PREFIX=$N.inst MAKEARGS="$J" &&
+	copytree $N && rm -rf $N.inst && mkdir -p $N.inst && export EMU &&
+	sh $HERE/selfbuild.sh shiproot $T $N.boot $N/WEGA -D$F &&	# the root its compiler reads: the libraries of this system, as make shipped makes them
+	(PATH=$T/hbin:$N.boot.bin:$PATH WEGA_ROOT=$N.boot RUN=hrun; export PATH WEGA_ROOT RUN; cd $N/WEGA/src &&
+	 make shipinstall VARIANT=$v VDEF=-D$F PREFIX=$N.inst MAKEARGS="$J") &&
 	rm -rf $N.root && mkdir -p $N.root && (cd $2 && tar cf - --exclude='./dev/*' .) | (cd $N.root && tar xf -) &&	# (the devices: only root can make them, the emulator has its own)
 	chmod -R u+rw $N.root && cp -a $N.inst/. $N.root &&
 	python3 $N/WEGA/host/tools/keepmodes.py $2 $N.root &&

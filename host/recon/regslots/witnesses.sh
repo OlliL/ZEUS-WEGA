@@ -6,7 +6,7 @@ HERE=$(cd $(dirname $0) && pwd)
 WEGA=$(cd $HERE/../../.. && pwd)
 WORK=${RS_WORK:-$(cd $WEGA/.. && pwd)/tmp/tmp/regslots}/witnesses
 ROOT=$(PATHS_MODE=print sh $WEGA/host/tools/paths.sh | sed -n 's/^WEGA_ROOT=//p')
-export PATH=${WBIN:-$(cd $WEGA/.. && pwd)/tmp/wbin}:$PATH
+export PATH=${WBIN:-$(cd $WEGA/.. && pwd)/tmp/self/hbin}:$PATH
 mkdir -p $WORK; cd $WORK
 grep -E '\| sys3 \|' $WEGA/host/COVERAGE.md | grep -E 'E707|E711' | grep -E 'D1 (loose|-)' |
 	awk -F'|' '{gsub(/[` ]/,"",$2); gsub(/[` ]/,"",$4); print $2, $4}' | grep '\.c$' > cand.txt

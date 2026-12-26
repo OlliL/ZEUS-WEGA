@@ -2,7 +2,7 @@
 """libsetup.py NAME - the mechanical start of the reconstruction of a library of /lib or /usr/lib (host/HOWTO_reconstruct.md).
 
 NAME is the library without the s of the segmented one, e.g. libm: it takes lib/libm.a and lib/slibm.a (or usr/lib/...), as
-many of them as the WEGA root has (WEGA=dir names the root; OLDROOT the old compilers, default tmp/oldroot). In order:
+many of them as the WEGA root has (WEGA=dir names the root; OLDROOT the old compilers, default tmp/self/oldroot). In order:
   1. the members of each archive (war.py), and Library.SC: the SCCS lines of the sources, with their dates;
   2. the source of each member, from System III (tmp/sys3/usr/src/lib/NAME), else every release of the
      unix-history-archive that has a directory NAME (UNIX_ARCHIVE=dir; V7, 3BSD ... 4.4BSD first): STEM.c or .s (STEM: the member without .o, and without

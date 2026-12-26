@@ -83,6 +83,8 @@ def stale(tree, files):
     """the files of the git tree that differ from the tree of the log (the log must be made again)"""
     out = []
     for f in files:
+        if os.path.basename(f) in ('y.tab.h', 'y.tab.c'):     # made by yacc: what lies in the working tree is no source
+            continue
         a, b = os.path.join(REPO, f), os.path.join(tree, f)
         if not os.path.isfile(b) or ms.sha_file(a) != ms.sha_file(b):
             out.append(f)

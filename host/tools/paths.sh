@@ -11,7 +11,7 @@
 #   ZEUS_ROOT    the ZEUS 3.21 file tree (increment 207; the reference of checkall); macOS: its complete copy on the volume
 #                (host/tools/wegaroot.sh zeus), as WEGA_ROOT
 #   OLDROOT      the tree of the old compilers (make -C host oldroot)
-#   WBIN         the tools of WEGA under the emulator for the PATH of make (host/tools/wbin.sh)
+#   WBIN         the tools of the build for the PATH of make (make -C host wbin: selfbuild.sh; they read WEGA_ROOT=tmp/self/boot)
 #   EMU          the emulator
 #   WORK         where large scratch data goes: Linux /tmp, macOS the case-sensitive volume (host/tools/macvol.sh, mounted here)
 #   RECON_TMP    scratch of the recon tools
@@ -44,8 +44,8 @@ if [ -z "$ZEUS_ROOT" ]; then
 	ZEUS_ROOT=$REPO/tmp/zeus321_root
 	[ "$_pu" != Darwin ] || ZEUS_ROOT=`ZEUS_ROOT=$ZEUS_ROOT sh "$REPO/host/tools/wegaroot.sh" zeus`
 fi
-[ -n "$OLDROOT" ] || OLDROOT=$REPO/tmp/oldroot
-[ -n "$WBIN" ] || WBIN=$REPO/tmp/wbin
+[ -n "$OLDROOT" ] || OLDROOT=$REPO/tmp/self/oldroot
+[ -n "$WBIN" ] || WBIN=$REPO/tmp/self/hbin
 [ -n "$EMU" ] || EMU=$REPO/host/z8k-emu/z8k-emu
 [ -n "$MATRIX_LOG" ] || MATRIX_LOG=$WORK/wega_matrix_log
 [ -n "$SYS3SRC" ] || SYS3SRC=$REPO/tmp/sys3/usr/src/cmd
