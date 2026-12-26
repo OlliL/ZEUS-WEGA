@@ -2,7 +2,7 @@
 
 ## Status
 
-active since 2026-12-26. Planned 2026-12-26 (owner). vx is built and proven; open: step 5.
+done 2026-12-27 (planned and begun 2026-12-26, owner).
 
 ## Goal
 
@@ -11,7 +11,7 @@ As 205 for WEGA 3.1: the compiler, assembler, loaders and libc of ZEUS 3.21 beco
 ## Done when
 
 - `ccvx`, `sccvx` with cpp, cparse, codgen, popt, cas, ld, sld in `/lib/vx`, each byte-identical with ZEUS 3.21; `libc-v26.a`, `slibc-v16.a` byte-identical with its `/lib/libc.a`, `/lib/slibc.a`.
-- No Makefile of `src/common`, `src/zeus` and `old/` depends on a tool or libc of the system that the update changes.
+- No Makefile of `src/common` and `src/zeus` takes a cc, cas, ld or sld of the system, nor a member of its libc that the update changes.
 - Every file is still byte-identical with ZEUS 3.21 **without** the update, proven by `checkall.sh -b` (no corpora, owner 2026-12-26).
 
 ## Read first
@@ -58,7 +58,7 @@ Proposed to the owner, agreed 2026-12-27:
 2. [x] The libc of 3.21 into `old/lib`: `libc-v26.a`, `slibc-v16.a`; `cmp`. `libc-v22.a` stays made from the libc of the system: it has the ctime of the system it is built for, and the update leaves its members as they are.
 3. [x] The headers: the update needs none (none is on the tape); vx is built with those of ZEUS.
 4. [x] The Makefiles of `src/common` and `src/zeus` to vx where they take `cas`, `ld`, `sld` or the libc of the system.
-5. [ ] Stage 1 of `old/`: which tools build it when the system's change; measured, then with the owner.
+5. [x] Stage 1 of `old/` stays with the tools of the system: nothing to do (Decisions, 2026-12-27).
 6. [x] `checkall.sh -b` with `NAME=update` against ZEUS 3.21 without the update; `old/OLDCC.md`, `old/cc/README.md`, `host/KNOWLEDGE.md`.
 
 ## Decisions
@@ -66,6 +66,8 @@ Proposed to the owner, agreed 2026-12-27:
 - 2026-12-26 (owner): the names vx, `libc-v26`, `slibc-v16`.
 - 2026-12-26 (owner): popt and spopt go to `old/` too, although the update has the same: no special ways.
 - 2026-12-26 (owner): the check is `checkall.sh -b` only, never with the corpora.
+- 2026-12-27 (owner): stage 1 of `old/` is built by the compiler of the system, also when that is the one of the update: `src/common` and `src/zeus` are compiled by the compilers of `old/`, whose output does not depend on
+  what built them. Only `src/wega` changes, which is right. The host compiler is raised to the update together with the shipped one (286).
 - 2026-12-26: gopt from `/lib/vw`, as all old versions take it (ZEUS 3.21 differs only in strings).
 - 2026-12-26 (owner): switches, as everything in `old/`: vx is a version of `old/cc`, `old/cas`, `old/ld`, `old/sld`, no copy of the sources beside them.
 
