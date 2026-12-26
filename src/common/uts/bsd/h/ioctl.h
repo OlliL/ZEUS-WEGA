@@ -11,6 +11,7 @@
  */
 #ifndef	_IOCTL_
 #define	_IOCTL_
+#if !defined(KERNEL) || !defined(Z8000)	/* our kernel has sys/ioctl.h and sys/tty.h */
 #include <sys/ttychars.h>
 #include <sys/ttydev.h>
 
@@ -73,6 +74,8 @@ struct ttysize {
 #define	TIOCGSIZE	TIOCGWINSZ
 #define	TIOCSSIZE	TIOCSWINSZ
 
+#endif
+
 #ifndef _IO
 /*
  * Ioctl's have the command encoded in the lower word,
@@ -102,6 +105,7 @@ struct ttysize {
 #endif
 #endif
 
+#if !defined(KERNEL) || !defined(Z8000)	/* our kernel has sys/ioctl.h and sys/tty.h */
 /*
  * tty ioctl commands
  */
@@ -217,6 +221,8 @@ struct ttysize {
 #define	NTTYDISC	2		/* new tty discipline */
 #define	TABLDISC	3		/* tablet discipline */
 #define	SLIPDISC	4		/* serial IP discipline */
+
+#endif
 
 #define	FIOCLEX		_IO('f', 1)		/* set exclusive use on fd */
 #define	FIONCLEX	_IO('f', 2)		/* remove exclusive use */

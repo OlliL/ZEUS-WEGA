@@ -34,12 +34,20 @@
  * on the lowest level routine of each protocol.
  */
 #define	NETISR_RAW	0		/* same as AF_UNSPEC */
+#ifdef Z8000
+#define	NETISR_SL	1		/* the queue of a SLIP line runs low */
+#endif
 #define	NETISR_IP	2		/* same as AF_INET */
 #define	NETISR_IMP	3		/* same as AF_IMPLINK */
 #define	NETISR_NS	6		/* same as AF_NS */
 #define	NETISR_CLOCK	15		/* protocol timeout */
 
+#ifdef Z8000
+extern	int	netquota;		/* packets until netproc rests */
+#define	schednetisr(anisr)	netsched(1<<(anisr))	/* sets the bit and wakes netproc */
+#else
 #define	schednetisr(anisr)	{ netisr |= 1<<(anisr); setsoftnet(); }
+#endif
 
 #ifdef SUPERVISOR
 int	netisr;				/* scheduling bits for network */

@@ -171,8 +171,10 @@ struct sockaddr_in {
 /*
  * Macros for number representation conversion.
  */
+#ifndef ntohs
 u_short	ntohs(), htons();
 u_long	ntohl(), htonl();
+#endif
 
 #ifdef SUPERVISOR
 extern	struct domain inetdomain;

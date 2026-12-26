@@ -101,7 +101,9 @@ udp_input(m0, ifp)
 	 */
 	if (udpcksum && ui->ui_sum) {
 		ui->ui_next = ui->ui_prev = 0;
+#ifndef Z8000
 		ui->ui_pad = 0;
+#endif
 		ui->ui_x1 = 0;
 		ui->ui_len = ui->ui_ulen;
 		if (ui->ui_sum = in_cksum(m, len + sizeof (struct ip))) {
@@ -240,7 +242,9 @@ udp_output(inp, m0, addr, control)
 	m->m_next = m0;
 	ui = mtod(m, struct udpiphdr *);
 	ui->ui_next = ui->ui_prev = 0;
+#ifndef Z8000
 	ui->ui_pad = 0;
+#endif
 	ui->ui_x1 = 0;
 	ui->ui_pr = IPPROTO_UDP;
 	ui->ui_len = htons((u_short)len + sizeof (struct udphdr));
@@ -421,6 +425,7 @@ udp_detach(inp)
 	splx(s);
 }
 
+#ifndef Z8000
 /*
  * Sysctl for udp variables.
  */
@@ -444,3 +449,4 @@ udp_sysctl(name, namelen, oldp, oldlenp, newp, newlen)
 	}
 	/* NOTREACHED */
 }
+#endif

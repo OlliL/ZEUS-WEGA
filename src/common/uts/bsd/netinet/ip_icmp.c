@@ -454,6 +454,7 @@ iptime()
 	return (htonl(t));
 }
 
+#ifndef Z8000
 int
 icmp_sysctl(name, namelen, oldp, oldlenp, newp, newlen)
 	int *name;
@@ -476,3 +477,4 @@ icmp_sysctl(name, namelen, oldp, oldlenp, newp, newlen)
 	}
 	/* NOTREACHED */
 }
+#endif

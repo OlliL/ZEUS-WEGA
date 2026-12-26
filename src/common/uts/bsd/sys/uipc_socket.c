@@ -313,7 +313,9 @@ sosend(so, nam, uio, flags, rights)
 	dontroute =
 	    (flags & MSG_DONTROUTE) && (so->so_options & SO_DONTROUTE) == 0 &&
 	    (so->so_proto->pr_flags & PR_ATOMIC);
+#ifndef Z8000
 	u.u_ru.ru_msgsnd++;
+#endif
 	if (rights)
 		rlen = rights->m_len;
 #define	snderr(errno)	{ error = errno; splx(s); goto release; }
@@ -486,7 +488,9 @@ restart:
 		splx(s);
 		goto restart;
 	}
+#ifndef Z8000
 	u.u_ru.ru_msgrcv++;
+#endif
 	m = so->so_rcv.sb_mb;
 	if (m == 0)
 		panic("receive 1");

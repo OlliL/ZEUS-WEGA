@@ -27,6 +27,14 @@
 */
 static	char mcopystr[] = "m_copy";
 
+#ifdef Z8000
+/*
+ * static: the linker gives them a segment of their own (-Mb), so dtom() stays in it.
+ */
+struct mbuf *mbuf, *mbutl;
+static struct mbuf xmbuf[NMBUFS + 1];
+static struct mbuf xmbutl[(NMBCLUSTERS*CLBYTES/sizeof (struct mbuf))+8];
+#else
 struct mbuf *mbuf, *mbutl, xmbuf[NMBUFS + 1];
 struct mbuf xmbutl[(NMBCLUSTERS*CLBYTES/sizeof (struct mbuf))+7];
 memaddr miobase;			/* click address of dma region */
@@ -37,6 +45,7 @@ ubadr_t	mioumr;				/* base UNIBUS virtual address */
 					/* miostart and mioumr stay 0 for */
 					/* non-UNIBUS machines */
 u_short miosize = 16384;		/* two umr's worth */
+#endif
 
 mbinit()
 {
@@ -51,8 +60,13 @@ mbinit()
 	 * in the arrays to allow for the array origin not being aligned,
 	 * in which case we move part way thru and start there.
 	 */
+#ifdef Z8000
+	mbutl = (struct mbuf *)(((long)xmbutl | CLBYTES-1) + 1);
+	mbuf = (struct mbuf *)(((long)xmbuf | MSIZE-1) + 1);
+#else
 	mbutl = (struct mbuf *)(((int)xmbutl | CLBYTES-1) + 1);
 	mbuf = (struct mbuf *)(((int)xmbuf | MSIZE-1) + 1);
+#endif
 	mbinit2(mbuf, MPG_MBUFS, NMBUFS);
 	mbinit2(mbutl, MPG_CLUSTERS, NMBCLUSTERS);
 	splx(s);
@@ -92,6 +106,7 @@ mbinit2(mem, how, num)
 	}
 }
 
+#ifndef Z8000
 /*
  * Allocate a contiguous buffer for DMA IO.  Called from if_ubainit().
  * TODO: fix net device drivers to handle scatter/gather to mbufs
@@ -114,6 +129,7 @@ m_ioget(size)
 	miobase += csize;
 	return (base);
 }
+#endif
 
 /*
  * Must be called at splimp.
@@ -126,7 +142,7 @@ m_expand(canwait)
 	register int tries;
 
 	for (tries = 0;; ) {
-#ifdef	pdp11
+#if defined(pdp11) || defined(Z8000)
 		if (mfree)
 			return (1);
 #else
@@ -273,7 +289,7 @@ m_copy(m, off, len)
 		n->m_len = MIN(len, m->m_len - off);
 		if (m->m_off > MMAXOFF) {
 			p = mtod(m, struct mbuf *);
-			n->m_off = ((int)p - (int)n) + off;
+			n->m_off = ((caddr_t)p - (caddr_t)n) + off;
 			mclrefcnt[mtocl(p)]++;
 		} else
 			bcopy(mtod(m, caddr_t)+off, mtod(n, caddr_t),

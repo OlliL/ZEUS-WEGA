@@ -50,6 +50,12 @@ int	rimp_output(), hostslowtimo();
 int	idpip_input(), nsip_ctlinput();
 #endif
 
+#ifdef Z8000		/* no sysctl */
+#define	ip_sysctl	0
+#define	icmp_sysctl	0
+#define	udp_sysctl	0
+#endif
+
 extern	struct domain inetdomain;
 
 struct protosw inetsw[] = {

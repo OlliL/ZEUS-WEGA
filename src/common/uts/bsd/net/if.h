@@ -147,7 +147,7 @@ struct ifnet {
 	} \
 }
 
-#ifdef pdp11
+#if defined(pdp11) || defined(Z8000)
 #define	IFQ_MAXLEN	15
 #else
 #define	IFQ_MAXLEN	50

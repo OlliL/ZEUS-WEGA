@@ -21,11 +21,19 @@
 #include "kernel.h"
 #include "errno.h"
 
+#ifdef Z8000
+#define	ADDDOMAIN(x)	{ \
+	extern struct domain x/**/domain; \
+	x/**/domain.dom_next = domains; \
+	domains = &x/**/domain; \
+}
+#else
 #define	ADDDOMAIN(x)	{ \
 	extern struct domain x ## domain; \
 	x ## domain.dom_next = domains; \
 	domains = &x ## domain; \
 }
+#endif
 
 domaininit()
 {
@@ -33,7 +41,9 @@ domaininit()
 	register struct protosw *pr;
 
 #ifndef lint
+#ifndef Z8000		/* no UNIX domain */
 	ADDDOMAIN(unix);
+#endif
 #ifdef INET
 	ADDDOMAIN(inet);
 #endif
@@ -102,6 +112,7 @@ found:
 	return (maybe);
 }
 
+#ifndef Z8000
 net_sysctl(name, namelen, oldp, oldlenp, newp, newlen)
 	int *name;
 	u_int namelen;
@@ -137,6 +148,7 @@ found:
 			    oldp, oldlenp, newp, newlen));
 	return (ENOPROTOOPT);
 }
+#endif
 
 pfctlinput(cmd, sa)
 	int cmd;

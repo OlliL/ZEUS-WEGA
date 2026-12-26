@@ -46,7 +46,13 @@ int	arptab_size = ARPTAB_SIZE;	/* for arp command */
 #define	ARPTAB_HASH(a) \
 	((short)((((a) >> 16) ^ (a)) & 0x7fff) % ARPTAB_NB)
 
+#ifdef Z8000
+static	struct arptab *
+arptab_look(addr)
+	u_long addr;
+#else
 static	struct arptab *arptab_look(u_long addr)
+#endif
 	{
 	register int n;
 	register struct arptab *at;

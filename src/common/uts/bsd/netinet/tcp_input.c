@@ -218,7 +218,9 @@ tcp_input(m0)
 	if (tcpcksum) {
 		ti->ti_next = ti->ti_prev = 0;
 		ti->ti_x1 = 0;
+#ifndef Z8000
 		ti->ti_pad = 0;
+#endif
 		ti->ti_len = (u_short)tlen;
 		ti->ti_len = htons((u_short)ti->ti_len);
 		if (ti->ti_sum = in_cksum(m, len)) {

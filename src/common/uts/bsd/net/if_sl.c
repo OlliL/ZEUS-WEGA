@@ -85,7 +85,12 @@ struct sl_softc {
 #define TRANS_FRAME_END	 	0334		/* transposed frame end */
 #define TRANS_FRAME_ESCAPE 	0335		/* transposed frame esc */
 
+#ifdef Z8000
+#define	TS_CARR_ON	CARR_ON
+#define	SLIPMTU		296	/* the largest we send: a third of a second at 9600 baud */
+#else
 #define t_sc T_LINEP
+#endif
 
 int sloutput(), slioctl(), slopen(), sltioctl();
 
@@ -100,7 +105,11 @@ slattach()
 	for (sc = sl_softc; i < NSL; sc++) {
 		sc->sc_if.if_name = "sl";
 		sc->sc_if.if_unit = i++;
+#ifdef Z8000
+		sc->sc_if.if_mtu = SLIPMTU;
+#else
 		sc->sc_if.if_mtu = SLMTU;
+#endif
 		sc->sc_if.if_flags = IFF_POINTOPOINT;
 		sc->sc_if.if_ioctl = slioctl;
 		sc->sc_if.if_output = sloutput;
@@ -134,7 +143,11 @@ slopen(dev, tp)
 			sc->sc_ilen = 0;
 			if (slinit(sc) == 0)
 				return (ENOBUFS);
+#ifdef Z8000
+			tp->t_sc = (caddr_t)sc;
+#else
 			mtkd(&tp->t_sc, sc);
+#endif
 			sc->sc_ttyp = tp;
 #ifdef DONE_IN_KERNEL_STUB
 			ttyflush(tp, FREAD | FWRITE);
@@ -165,7 +178,11 @@ slclose(tp)
 	if (sc != NULL) {
 		if_down(&sc->sc_if);
 		sc->sc_ttyp = NULL;
+#ifdef Z8000
+		tp->t_sc = NULL;
+#else
 		mtkd(&tp->t_sc, 0);
+#endif
 		MCLFREE((struct mbuf *)sc->sc_buf);
 		sc->sc_buf = 0;
 	}
@@ -183,8 +200,12 @@ sltioctl(tp, cmd, data, flag)
 {
 
 	if (cmd == TIOCGETD) {
+#ifdef Z8000
+		*(int *)data = ((struct sl_softc *)tp->t_sc)->sc_if.if_unit;
+#else
 		mtkd(data,
 		    ((struct sl_softc *)mfkd(&tp->t_sc))->sc_if.if_unit);
+#endif
 		return (0);
 	}
 	return (-1);
@@ -218,7 +239,11 @@ sloutput(ifp, m, dst)
 		m_freem(m);
 		return (ENETDOWN);	/* sort of */
 	}
+#ifdef Z8000
+	lval = sc->sc_ttyp->t_state;
+#else
 	cpfromkern(&sc->sc_ttyp->t_state, &lval, 4);
+#endif
 	if ((lval & TS_CARR_ON) == 0) {
 		m_freem(m);
 		return (EHOSTUNREACH);
@@ -253,9 +278,13 @@ slstart(tp)
 	register int len;
 	register u_char *cp;
 	int nd, np, n, s, t, c_cc;
+#ifndef Z8000
 	char sup_clist[MLEN];
+#endif
 	struct mbuf *m2;
+#ifndef Z8000
 	extern int cfreecount;
+#endif
 
 	sc = (struct sl_softc *)mfkd(&tp->t_sc);
 	for (;;) {
@@ -279,7 +308,11 @@ slstart(tp)
 		 * If system is getting low on clists
 		 * and we have something running already, stop here.
 		 */
+#ifdef Z8000
+		if (c_cc && cbavail(CLISTRESERVE + SLMTU) == 0)
+#else
 		if (mfkd(&cfreecount) < CLISTRESERVE + SLMTU && c_cc)
+#endif
 			return;
 
 		/*
@@ -316,6 +349,15 @@ slstart(tp)
 				 * the supervisor stack to copy into kernel
 				 * space.
 				 */
+#ifdef Z8000
+				if (n) {
+					if (B_TO_Q((char *)cp, n, &tp->t_outq))
+						break;
+					len -= n;
+					cp += n;
+					n = 0;
+				}
+#else
 				while (n) {
 					t = n > MLEN ? MLEN : n;
 					bcopy((char *)cp, sup_clist, t);
@@ -325,6 +367,7 @@ slstart(tp)
 					cp += t;
 					n -= t;
 				}
+#endif
 				if (n)
 					break;
 				/*
@@ -365,6 +408,21 @@ slstart(tp)
 	}
 }
 
+#ifdef Z8000
+/*
+ * Called by netproc: the queue of a line runs low. In 2.11BSD the transmitter interrupt calls slstart itself; here it would
+ * hold off the receivers too long, and could meet a slstart of a system call.
+ */
+slrun()
+{
+	register struct sl_softc *sc;
+
+	for (sc = sl_softc; sc < &sl_softc[NSL]; sc++)
+		if (sc->sc_ttyp != NULL)
+			slstart(sc->sc_ttyp);
+}
+
+#endif
 slinit(sc)
 	register struct sl_softc *sc;
 {
@@ -419,7 +477,7 @@ sl_btom(sc, len, ifp)
 			MCLGET(m);
 			if (m->m_len == CLBYTES) {
 				cp = mtod(m, char *);
-				m->m_off = (int)sc->sc_buf - (int)m;
+				m->m_off = (caddr_t)sc->sc_buf - (caddr_t)m;
 				sc->sc_buf = cp;
 				if (ifp) {
 					m->m_off += sizeof(ifp);

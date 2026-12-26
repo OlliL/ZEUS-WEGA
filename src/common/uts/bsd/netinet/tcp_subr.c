@@ -71,7 +71,9 @@ tcp_template(tp)
 	}
 	n->ti_next = n->ti_prev = 0;
 	n->ti_x1 = 0;
+#ifndef Z8000
 	n->ti_pad = 0;
+#endif
 	n->ti_pr = IPPROTO_TCP;
 	n->ti_len = htons(sizeof (struct tcpiphdr) - sizeof (struct ip));
 	n->ti_src = inp->inp_laddr;
@@ -133,7 +135,7 @@ tcp_respond(tp, ti, ack, seq, flags)
 		m = dtom(ti);
 		m_freem(m->m_next);
 		m->m_next = 0;
-		m->m_off = (int)ti - (int)m;
+		m->m_off = (caddr_t)ti - (caddr_t)m;
 		tlen = 0;
 		m->m_len = sizeof (struct tcpiphdr);
 #define xchg(a,b,type) { type t; t=a; a=b; b=t; }
@@ -143,7 +145,9 @@ tcp_respond(tp, ti, ack, seq, flags)
 	}
 	ti->ti_next = ti->ti_prev = 0;
 	ti->ti_x1 = 0;
+#ifndef Z8000
 	ti->ti_pad = 0;
+#endif
 	ti->ti_len = htons((u_short)(sizeof (struct tcphdr) + tlen));
 	ti->ti_seq = htonl(seq);
 	ti->ti_ack = htonl(ack);

@@ -24,6 +24,9 @@
 
 #include "../net/if.h"
 #include "../net/route.h"
+#ifdef Z8000
+#include "../net/netisr.h"
+#endif
 
 #include "in.h"
 #include "in_pcb.h"
@@ -105,6 +108,17 @@ ipintr()
 	int hlen, s;
 
 next:
+#ifdef Z8000
+	/*
+	 * After so many packets netproc lets the programs run (it sets netquota); the rest stays in the queue.
+	 */
+	if (netquota <= 0) {
+		if (ipintrq.ifq_head)
+			schednetisr(NETISR_IP);
+		return;
+	}
+	netquota--;
+#endif
 	/*
 	 * Get next datagram off input queue and get IP header
 	 * in first mbuf.
@@ -1001,6 +1015,7 @@ sendicmp:
 	icmp_error(ip, type, code, ifp, dest);
 }
 
+#ifndef Z8000
 int
 ip_sysctl(name, namelen, oldp, oldlenp, newp, newlen)
 	int *name;
@@ -1035,3 +1050,4 @@ ip_sysctl(name, namelen, oldp, oldlenp, newp, newlen)
 	}
 	/* NOTREACHED */
 }
+#endif
