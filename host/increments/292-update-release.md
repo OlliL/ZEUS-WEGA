@@ -33,7 +33,8 @@ a) The update tape; b) the full release with the update in it: the installation 
 
 ## Decisions
 
-- Open: whether the full release carries a kernel generated with `sys1.o` and `md.o` of the update (`/zeus`), of which there is no original.
+- 2026-12-26 (owner): the full release carries a new kernel, generated with `sys1.o` and `md.o` of the update. It is the one meant difference to "3.21 with the update installed", where the kernel is the old one until a sysgen: the list of
+  files left out of the comparison holds the kernel and nothing else.
 - Open: the dates and labels of the full tape; the version the release names itself; how the branch gets into `master`.
 
 ## Not part of it

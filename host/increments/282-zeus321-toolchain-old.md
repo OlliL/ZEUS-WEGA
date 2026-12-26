@@ -29,7 +29,7 @@ As 205 for WEGA 3.1: the compiler, assembler, loaders and libc of ZEUS 3.21 beco
 
 ## Steps
 
-1. [ ] The sources of 3.21 (cc, cpp, cparse, codgen, popt, cas, ld, sld) from `src/common/cmd` into `old/`; `ccvx`, `sccvx`, `casvx`, `ldvx`, `sldvx`; `cmp` with ZEUS 3.21.
+1. [ ] What 3.21 has other than vw (cc, cpp, cparse, codgen, popt, cas, ld, sld in `src/common/cmd`) as switches of `OLD_VX` in `old/`, the other versions unchanged (CC-7, CC-9); `ccvx`, `sccvx`, `casvx`, `ldvx`, `sldvx`; `cmp` with ZEUS 3.21.
 2. [ ] The libc of 3.21 into `old/lib`: `libc-v26.a`, `slibc-v16.a`; `libc-v22.a` from it. `cmp`.
 3. [ ] The headers: whether the update needs others than 3.21 (none is on the tape).
 4. [ ] The Makefiles of `src/common` and `src/zeus` to vx where they take `cas`, `ld`, `sld` or the libc of the system.
@@ -41,8 +41,8 @@ As 205 for WEGA 3.1: the compiler, assembler, loaders and libc of ZEUS 3.21 beco
 - 2026-12-26 (owner): the names vx, `libc-v26`, `slibc-v16`.
 - 2026-12-26 (owner): popt and spopt go to `old/` too, although the update has the same: no special ways.
 - 2026-12-26 (owner): the check is `checkall.sh -b` only, never with the corpora.
-- Open: gopt from `/lib/vw`, as all old versions take it (ZEUS 3.21 differs only in strings), or one of its own.
-- Open: the form in `old/`: the sources of 3.21 as a copy beside `old/cc`, or as switches in it (proposal: a copy).
+- 2026-12-26: gopt from `/lib/vw`, as all old versions take it (ZEUS 3.21 differs only in strings).
+- 2026-12-26 (owner): switches, as everything in `old/`: vx is a version of `old/cc`, `old/cas`, `old/ld`, `old/sld`, no copy of the sources beside them.
 
 ## Not part of it
 

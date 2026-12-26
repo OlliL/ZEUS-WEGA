@@ -30,7 +30,7 @@ open (after 288). Planned 2026-12-26 (owner).
 
 ## Decisions
 
-- Open: `md.c` is in `src/zeus`: what WEGA does with this change (280, owner decides).
+- 2026-12-26 (owner): what WEGA does with the change of `md.c` (`src/zeus`) is decided here, when it is reached; probably nothing, its `md.c` is another program.
 
 ## Not part of it
 
