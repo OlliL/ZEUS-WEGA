@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="960" viewBox="0 0 1340 960" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1340" height="960" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">ZEUS and WEGA 4.0: a packet goes out by SLIP</text>
+<rect x="180" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="240" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Program</text>
+<text x="240" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">telnet</text>
+<path d="M240 90V910" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="345" y="48" width="120" height="42" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="405" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">System calls</text>
+<text x="405" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M405 90V910" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="510" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="570" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Sockets</text>
+<text x="570" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">uipc_socket.c ...</text>
+<path d="M570 90V910" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="675" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="735" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Protocols</text>
+<text x="735" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">netinet/*.c</text>
+<path d="M735 90V910" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="840" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="900" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">SLIP</text>
+<text x="900" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">if_sl.c</text>
+<path d="M900 90V910" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1005" y="48" width="120" height="42" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1065" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Terminal driver</text>
+<text x="1065" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">sio.c, tty.c</text>
+<path d="M1065 90V910" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1170" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1230" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Serial line</text>
+<text x="1230" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M1230 90V910" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="283.0" y="116.0" width="79.0" height="12" fill="#ffffff"/>
+<rect x="444.6" y="150.0" width="85.8" height="12" fill="#ffffff"/>
+<rect x="616.4" y="223.0" width="72.2" height="12" fill="#ffffff"/>
+<rect x="743.0" y="252.0" width="154.0" height="12" fill="#ffffff"/>
+<rect x="760.9" y="270.0" width="113.1" height="12" fill="#ffffff"/>
+<rect x="802.0" y="350.0" width="113.1" height="12" fill="#ffffff"/>
+<rect x="946.4" y="379.0" width="72.2" height="12" fill="#ffffff"/>
+<rect x="300.0" y="461.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="867.0" y="516.0" width="119.9" height="12" fill="#ffffff"/>
+<rect x="1114.8" y="531.0" width="65.4" height="12" fill="#ffffff"/>
+<rect x="1094.3" y="564.0" width="106.3" height="12" fill="#ffffff"/>
+<rect x="880.0" y="604.0" width="133.6" height="12" fill="#ffffff"/>
+<rect x="956.6" y="641.0" width="51.7" height="12" fill="#ffffff"/>
+<rect x="943.0" y="669.0" width="79.0" height="12" fill="#ffffff"/>
+<rect x="565.2" y="831.0" width="174.5" height="12" fill="#ffffff"/>
+<path d="M20 105H1320" stroke="#d9dee4"/>
+<text x="20" y="127" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Program writes</text>
+<text x="20" y="143" font-size="10.5" fill="#5f6b78" text-anchor="start">process telnet, all in</text>
+<text x="20" y="157" font-size="10.5" fill="#5f6b78" text-anchor="start">its system call</text>
+<path d="M20 500H1320" stroke="#d9dee4"/>
+<text x="20" y="522" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Line sends</text>
+<text x="20" y="538" font-size="10.5" fill="#5f6b78" text-anchor="start">by interrupt, while</text>
+<text x="20" y="552" font-size="10.5" fill="#5f6b78" text-anchor="start">programs run</text>
+<path d="M20 735H1320" stroke="#d9dee4"/>
+<text x="20" y="757" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Confirmation</text>
+<text x="20" y="773" font-size="10.5" fill="#5f6b78" text-anchor="start">process netproc</text>
+<rect x="235" y="112" width="10" height="30" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="235" y="470" width="10" height="18" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="400" y="128" width="10" height="352" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="565" y="162" width="10" height="298" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="565" y="840" width="10" height="22" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="730" y="232" width="10" height="208" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="730" y="768" width="10" height="82" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="895" y="282" width="10" height="143" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="895" y="650" width="10" height="50" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1060" y="378" width="10" height="32" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="1060" y="525" width="10" height="185" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<path d="M245 135L386 135" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M400 135L386 128L386 142Z" fill="#1f6fb2"/>
+<text x="322.5" y="126" font-size="11" fill="#1f6fb2" text-anchor="middle">write: data</text>
+<path d="M410 169L551 169" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M565 169L551 162L551 176Z" fill="#1f6fb2"/>
+<text x="487.5" y="160" font-size="11" fill="#1f6fb2" text-anchor="middle">sosend: data</text>
+<rect x="498" y="180" width="95.89999999999999" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="505" y="196" font-size="10.5" fill="#1f2933" text-anchor="start">copy into the</text>
+<text x="505" y="211" font-size="10.5" fill="#1f2933" text-anchor="start">send buffer</text>
+<path d="M575 239L722 239" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M730 239L722 235L722 243Z" fill="#1f2933"/>
+<text x="652.5" y="233" font-size="11" fill="#1f2933" text-anchor="middle">tcp_usrreq</text>
+<text x="745" y="262" font-size="11" fill="#1f2933" text-anchor="start">makes packet, checksum</text>
+<path d="M740 289L881 289" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M895 289L881 282L881 296Z" fill="#1f6fb2"/>
+<text x="817.5" y="280" font-size="11" fill="#1f6fb2" text-anchor="middle">sloutput: packet</text>
+<rect x="828" y="300" width="133.7" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="835" y="316" font-size="10.5" fill="#1f2933" text-anchor="start">packet into the</text>
+<text x="835" y="331" font-size="10.5" fill="#1f2933" text-anchor="start">output queue if_snd</text>
+<rect x="750" y="346" width="380" height="72" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M750 346h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="758" y="360" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">opt</text>
+<text x="804" y="360" font-size="11" fill="#5f6b78" text-anchor="start">the line is idle</text>
+<path d="M905 398L1046 398" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1060 398L1046 391L1046 405Z" fill="#1f6fb2"/>
+<text x="982.5" y="389" font-size="11" fill="#1f6fb2" text-anchor="middle">characters</text>
+<path d="M400 477L253 477" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M245 477L253 473L253 481Z" fill="#1f2933"/>
+<text x="322.5" y="471" font-size="11" fill="#1f2933" text-anchor="middle">return</text>
+<rect x="815" y="512" width="480" height="203" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M815 512h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="823" y="526" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="869" y="526" font-size="11" fill="#5f6b78" text-anchor="start">until all is sent</text>
+<path d="M1070 550L1211 550" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1225 550L1211 543L1211 557Z" fill="#1f6fb2"/>
+<text x="1147.5" y="541" font-size="11" fill="#1f6fb2" text-anchor="middle">character</text>
+<path d="M1225 580L1078 580" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1070 580L1078 576L1078 584Z" fill="#1f2933"/>
+<text x="1147.5" y="574" font-size="11" fill="#1f2933" text-anchor="middle">interrupt: sent</text>
+<rect x="828" y="600" width="292" height="105" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M828 600h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="836" y="614" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">opt</text>
+<text x="882" y="614" font-size="11" fill="#5f6b78" text-anchor="start">few characters left</text>
+<path d="M1060 657L913 657" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M905 657L913 653L913 661Z" fill="#1f2933"/>
+<text x="982.5" y="651" font-size="11" fill="#1f2933" text-anchor="middle">slstart</text>
+<path d="M905 688L1046 688" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1060 688L1046 681L1046 695Z" fill="#1f6fb2"/>
+<text x="982.5" y="679" font-size="11" fill="#1f6fb2" text-anchor="middle">next packet</text>
+<rect x="645" y="750" width="190.4" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="652" y="766" font-size="10.5" fill="#1f2933" text-anchor="start">packet with the confirmation</text>
+<text x="652" y="781" font-size="10.5" fill="#1f2933" text-anchor="start">has come in (as in 3.3)</text>
+<path d="M730 847L583 847" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M575 847L583 843L583 851Z" fill="#1f2933"/>
+<text x="652.5" y="841" font-size="11" fill="#1f2933" text-anchor="middle">sbdrop: confirmed data go</text>
+<rect x="645" y="868" width="190.4" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="652" y="884" font-size="10.5" fill="#1f2933" text-anchor="start">no confirmation in time:</text>
+<text x="652" y="899" font-size="10.5" fill="#1f2933" text-anchor="start">a timer sends the data again</text>
+<path d="M20 938L72 938" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80 938L72 934L72 942Z" fill="#1f2933"/>
+<text x="88" y="942" font-size="11" fill="#1f2933" text-anchor="start">call or signal</text>
+<path d="M190 938L242 938" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M250 938L242 934L242 942Z" fill="#1f2933"/>
+<text x="258" y="942" font-size="11" fill="#1f2933" text-anchor="start">return</text>
+<path d="M320 938L366 938" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M380 938L366 931L366 945Z" fill="#1f6fb2"/>
+<text x="390" y="942" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<rect x="445" y="930" width="10" height="16" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<text x="463" y="942" font-size="11" fill="#1f2933" text-anchor="start">bar: this block is at work</text>
+<rect x="640" y="930" width="20" height="15" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="667" y="942" font-size="11" fill="#1f2933" text-anchor="start">outside</text>
+<rect x="734" y="930" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="761" y="942" font-size="11" fill="#1f2933" text-anchor="start">our kernel</text>
+<rect x="849" y="930" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="876" y="942" font-size="11" fill="#1f2933" text-anchor="start">network of BSD</text>
+</svg>

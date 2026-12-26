@@ -1,0 +1,417 @@
+#!/usr/bin/env python3
+"""Draws the pictures of ../network.md: block diagrams (SysML), sequence and class diagrams (UML).
+
+    python3 figures.py          writes the .svg files beside this script
+"""
+import os
+import re
+from html import escape
+
+DIRECTORY = os.path.dirname(os.path.abspath(__file__))
+
+INK, SOFT, DATA, ADDR, CTRL = '#1f2933', '#5f6b78', '#1f6fb2', '#c0392b', '#1f2933'
+HOST, CORE, DISK, OUT = '#e3eefa', '#fdf1d8', '#e2f3e6', '#f1f3f5'
+
+
+def bold_part(m):
+    """**word** in a text is printed bold and dark."""
+    return f'<tspan font-weight="bold" fill="{INK}">{m[1]}</tspan>'
+
+
+class Svg:
+    def __init__(self, w, h, title):
+        self.w, self.h, self.title = w, h, title
+        self.behind = None                              # where the text backgrounds go, if not in place
+        self.o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+                  'font-family="Arial, Helvetica, Liberation Sans, sans-serif">', f'<rect width="{w}" height="{h}" fill="#ffffff"/>']
+        self.text(20, 28, title, 16, bold=True)
+
+    def text(self, x, y, s, size=12, color=INK, anchor='start', bold=False, back=False, italic=False):
+        if back:                                        # white background, so that lines do not cross the text
+            w = len(s) * size * 0.62
+            x0 = {'start': x, 'middle': x - w / 2, 'end': x - w}[anchor]
+            (self.o if self.behind is None else self.behind).append(f'<rect x="{x0 - 2:.1f}" y="{y - size + 1:.1f}" width="{w + 4:.1f}" height="{size + 1}" fill="#ffffff"/>')
+        self.o.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" text-anchor="{anchor}"'
+                      f'{" font-weight=\"bold\"" if bold else ""}{" font-style=\"italic\"" if italic else ""}>{re.sub(r"[*]{2}(.+?)[*]{2}", bold_part, escape(s))}</text>')
+
+    def rect(self, x, y, w, h, fill, stroke=INK, sw=1.3, r=0, dash=''):
+        d = f' stroke-dasharray="{dash}"' if dash else ''
+        self.o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}/>')
+
+    def head(self, x, y, d, color, s):
+        a = {'r': ((-2 * s, -s), (-2 * s, s)), 'l': ((2 * s, -s), (2 * s, s)),
+             'd': ((-s, -2 * s), (s, -2 * s)), 'u': ((-s, 2 * s), (s, 2 * s))}[d]
+        self.o.append(f'<path d="M{x} {y}L{x + a[0][0]} {y + a[0][1]}L{x + a[1][0]} {y + a[1][1]}Z" fill="{color}"/>')
+
+    def line(self, pts, data=False, start=False, end=True, dash='', color=None, halo=False, serial=False):
+        """Orthogonal connection; data = wide line, halo = passes over another line."""
+        c, w, s = (DATA, 5, 7) if data else (CTRL, 1.5, 4)
+        if serial:                                      # one bit at a time: thinner than a word
+            c, w, s = DATA, 2.5, 5
+        color = color or c
+
+        def dirn(a, b):
+            return ('r' if b[0] > a[0] else 'l') if a[1] == b[1] else ('d' if b[1] > a[1] else 'u')
+        p = [list(q) for q in pts]
+        step = {'r': (1, 0), 'l': (-1, 0), 'd': (0, 1), 'u': (0, -1)}
+        d1, d2 = dirn(pts[1], pts[0]), dirn(pts[-2], pts[-1])
+        if start:
+            p[0] = [p[0][k] - step[d1][k] * 2 * s for k in (0, 1)]
+        if end:
+            p[-1] = [p[-1][k] - step[d2][k] * 2 * s for k in (0, 1)]
+        d = f' stroke-dasharray="{dash}"' if dash else ''
+        if halo:
+            self.o.append(f'<path d="M{"L".join(f"{a} {b}" for a, b in p)}" fill="none" stroke="#ffffff" stroke-width="{w + 8}"/>')
+        self.o.append(f'<path d="M{"L".join(f"{a} {b}" for a, b in p)}" fill="none" stroke="{color}" stroke-width="{w}"{d}/>')
+        if start:
+            self.head(*pts[0], d1, color, s)
+        if end:
+            self.head(*pts[-1], d2, color, s)
+
+    def block(self, x, y, w, h, fill, name, lines, parts):
+        self.rect(x, y, w, h, fill, r=4)
+        ty = y + h / 2 - (len(lines) + 1) * 8.5 + 4
+        self.text(x + w / 2, ty, name, 14 if len(name) * 8 < w + 10 else 12.5, anchor='middle', bold=True)
+        for k, s in enumerate(lines):
+            self.text(x + w / 2, ty + 18 + 16 * k, s, 11.5, anchor='middle')
+        self.text(x + w / 2, ty + 20 + 16 * len(lines), parts, 10, SOFT, 'middle')
+
+    def save(self, name):
+        if self.behind is not None:
+            k = self.o.index('<!-- behind -->')
+            self.o[k:k + 1] = self.behind
+        with open(os.path.join(DIRECTORY, name), 'w') as f:
+            f.write('\n'.join(self.o + ['</svg>']) + '\n')
+
+
+KERN, NET, NEW = HOST, CORE, DISK
+
+
+def overview(bsd):
+    g = Svg(1660, 900, '2.11BSD: the network and the kernel' if bsd else 'ZEUS and WEGA 4.0: the network in the kernel')
+
+    def label(x, y, s, color=INK, anchor='middle'):
+        g.text(x, y, s, 11, color, anchor, bold=color != INK, back=True)
+
+    def data(pts, x, y, s, both=False, **k):
+        g.line(pts, True, both, **k)
+        if s:
+            label(x, y, s, DATA)
+
+    def step(x, y, n, send=False):
+        c = DATA if send else INK
+        g.o.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{c}"/>')
+        g.text(x, y + 4, n, 11, '#ffffff', 'middle', bold=True)
+
+    g.rect(220, 50, 1220, 760, 'none', SOFT, 1.5, dash='7 4')
+    g.text(232, 70, 'Kernel /unix, kernel mode' if bsd else 'Kernel, system mode', 13, SOFT, bold=True)
+    g.rect(470, 100, 760, 450, 'none', SOFT, 2.2 if bsd else 1.2, dash='' if bsd else '2 4')
+    g.text(482, 120, 'Network /netnix: a program of its own, supervisor mode, own memory, own stack' if bsd
+           else 'Network: segments 10 to 13 of the same kernel', 13, SOFT, bold=True)
+    # programs
+    data([(170, 240), (260, 240)], 0, 0, '', True)
+    data([(170, 420), (260, 420)], 0, 0, '', True)
+    data([(170, 610), (260, 610)], 0, 0, '', True)
+    # sockets
+    g.line([(400, 205), (500, 205)])
+    label(428, 197, 'connect')
+    data([(400, 265), (500, 265)], 428, 253, 'data', True)
+    data([(660, 265), (760, 265)], 710, 253, 'data', True)
+    data([(400, 640), (500, 640)], 450, 628, 'characters', True)
+    # out
+    data([(920, 197), (1010, 197)], 965, 185, 'packets')
+    data([(920, 312), (1010, 312)], 965, 300, 'packets')
+    # in
+    data([(1170, 222), (1200, 222), (1200, 480), (1170, 480)], 0, 0, '')
+    data([(1090, 375), (1090, 440)], 0, 0, '')
+    data([(1010, 465), (920, 465)], 965, 453, 'packets')
+    data([(840, 440), (840, 350)], 0, 0, '')
+    label(850, 400, 'received packets' if bsd else 'received packets, timers', DATA, 'start')
+    # devices
+    data([(1170, 185), (1260, 185)], 0, 0, '', True, halo=True)
+    label(1218, 173, 'characters', DATA)
+    data([(1400, 197), (1500, 197)], 0, 0, '', True)
+    data([(1170, 312), (1500, 312)], 1335, 300, 'packets', True, halo=True)
+    # control
+    if bsd:
+        g.line([(1500, 355), (1170, 355)], halo=True)
+        label(1335, 349, 'interrupt')
+        g.line([(760, 660), (710, 660), (710, 395), (790, 395), (790, 350)])
+        label(702, 590, 'timers', anchor='end')
+        g.line([(1010, 660), (970, 660), (970, 585), (840, 585), (840, 520)])
+        label(850, 577, 'software interrupt', anchor='start')
+    else:
+        g.line([(1500, 355), (1250, 355), (1250, 585), (880, 585), (880, 520)])
+        label(1335, 349, 'interrupt: wake up')
+        g.line([(800, 620), (800, 520)])
+        label(792, 590, 'wake up for timers', anchor='end')
+        g.line([(1010, 500), (920, 500)])
+        label(965, 515, 'wake up')
+    # blocks
+    g.block(20, 170, 150, 140, OUT, 'Network programs', ['telnet, ftp, ping', 'servers: inetd, ftpd'], '')
+    g.block(20, 370, 150, 100, OUT, 'telnetd', ['one for each user', 'who comes from outside'], '')
+    g.block(20, 560, 150, 100, OUT, 'Session', ['login, shell, vi', 'of this user'], '')
+    g.block(260, 150, 140, 540, KERN, 'System calls', ['the door for all', 'programs: finds what', 'is behind a number:', 'file, socket', 'or terminal', '', 'select waits for', 'several of them'],
+            'trap, sys_generic, ...' if bsd else 'trap.c, sys2.c, fio.c')
+    g.block(500, 160, 160, 190, NET, 'Sockets', ['one end of a', 'connection each', '', 'send buffer', 'receive buffer'], 'uipc_socket.c ...')
+    g.block(760, 160, 160, 190, NET, 'Protocols', ['TCP, UDP, IP, ICMP', '', 'make and check packets,', 'put them in order,', 'repeat lost ones'], 'netinet/*.c')
+    g.block(1010, 150, 160, 95, NET, 'SLIP', ['packets on a serial line', 'output queue'], 'if_sl.c')
+    g.block(1010, 280, 160, 95, NET, 'Ethernet', ['finds the address (ARP)', 'output queue'], 'if_ether.c, if_de.c ...' if bsd else 'if_ether.c, if_ne.c (later)')
+    g.block(1010, 440, 160, 80, NET, 'Input queue', ['received packets wait'], 'ipintrq')
+    if bsd:
+        g.block(760, 440, 160, 80, NET, 'netintr', ['handles the input queue'], 'net_trap.s')
+        g.block(1010, 620, 160, 80, KERN, 'End of interrupt', ['looks for network work'], 'mch_trap.s')
+    else:
+        g.block(760, 440, 160, 80, NEW, 'netproc', ['process of the kernel,', 'does the waiting work'], 'new')
+    g.block(760, 620, 160, 80, KERN, 'Clock', ['calls functions later'], 'kern_clock.c' if bsd else 'trap.c, subr.c')
+    g.block(500, 595, 160, 95, KERN if bsd else NEW, 'Pseudo terminal', ['joins telnetd and session,', 'looks like a terminal'], 'tty_pty.c')
+    g.block(1260, 150, 140, 95, KERN, 'Terminal driver', ['each character', 'by interrupt'], 'dh.c, tty.c ...' if bsd else 'sio.c, tty.c')
+    g.rect(260, 735, 1140, 45, '#ffffff')
+    g.text(830, 754, 'Services of the kernel, used by all blocks: sleep and wakeup of processes, signals, copy from and to programs', 13, anchor='middle', bold=True)
+    g.text(830, 771, 'the network reaches them through the gate SKcall' if bsd else 'the network calls them directly', 11, SOFT, 'middle')
+    g.block(1500, 150, 140, 95, OUT, 'Serial line', ['to another machine'], '')
+    g.block(1500, 280, 140, 95, OUT, 'Ethernet card', [] if bsd else ['later'], '')
+    # ports
+    for x, y in ((220, 240), (220, 420), (220, 610), (1440, 197), (1440, 312), (1440, 355)):
+        g.rect(x - 6, y - 6, 12, 12, '#ffffff')
+    if bsd:
+        for x, y in ((470, 205), (470, 265), (1230, 185), (710, 550), (840, 550)):
+            g.rect(x - 6, y - 6, 12, 12, INK)
+        g.text(476, 290, 'KScall', 10, SOFT, 'middle', back=True)
+        g.text(1232, 210, 'SKcall, KScall', 10, SOFT, 'middle', back=True)
+    # steps
+    for x, y, n in ((1450, 222, '1'), (1200, 400, '2'), (995, 440, '3'), (822, 400, '4'), (710, 285, '5'), (422, 285, '6')):
+        step(x, y, n)
+    for x, y, n in ((195, 218, 'A'), (486, 242, 'B'), (740, 240, 'C'), (940, 215, 'D'), (1450, 175, 'E')):
+        step(x, y, n, True)
+    # legend
+    y = 845
+    g.line([(20, y), (70, y)], True)
+    g.text(80, y + 4, 'data', 11)
+    g.line([(130, y), (180, y)])
+    g.text(190, y + 4, 'call, signal', 11)
+    step(285, y, 'A', True)
+    g.text(300, y + 4, 'to E: a packet goes out', 11)
+    step(455, y, '1')
+    g.text(470, y + 4, 'to 6: a packet comes in', 11)
+    g.rect(620, y - 6, 12, 12, '#ffffff')
+    g.text(640, y + 4, 'edge of the kernel', 11)
+    x = 760
+    if bsd:
+        g.rect(x, y - 6, 12, 12, INK)
+        g.text(x + 20, y + 4, 'gate between the two programs', 11)
+    x = 970
+    for c, t in ((OUT, 'outside'), (KERN, 'kernel of BSD' if bsd else 'our kernel'), (NET, 'network of BSD')) + (() if bsd else ((NEW, 'new in our kernel'),)):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+        x += 45 + 7 * len(t)
+    g.save('blocks_bsd.svg' if bsd else 'blocks_ours.svg')
+
+
+def sequence(g, right):
+    """Drawing functions for sequence diagrams."""
+    def active(x, a, b, fill):
+        g.rect(x - 5, a, 10, b - a, fill, sw=1)
+
+    def msg(a, b, y, t, data=False, reply=False, dx=0):
+        s = 5 if a < b else -5
+        g.line([(a + s, y), (b - s, y)], data, dash='6 4' if reply else '')
+        g.text((a + b) / 2 + dx, y - (9 if data else 6), t, 11, DATA if data else INK, 'middle', back=True)
+
+    def note(x, y, *t):
+        w = max(len(s) for s in t) * 6.3 + 14
+        g.rect(x, y, w, 15 * len(t) + 8, '#fffbe6', SOFT, 1)
+        for k, s in enumerate(t):
+            g.text(x + 7, y + 16 + 15 * k, s, 10.5)
+
+    def frame(x1, x2, y1, y2, t, tx=54, kind='loop'):
+        g.rect(x1, y1, x2 - x1, y2 - y1, 'none', SOFT, 1.2)
+        g.o.append(f'<path d="M{x1} {y1}h46v12l-8 8h-38Z" fill="#ffffff" stroke="{SOFT}"/>')
+        g.text(x1 + 8, y1 + 14, kind, 11, bold=True)
+        g.text(x1 + tx, y1 + 14, t, 11, SOFT, back=True)
+
+    def phase(y1, y2, n, *t):
+        g.o.append(f'<path d="M20 {y1}H{right}" stroke="#d9dee4"/>')
+        g.text(20, y1 + 22, n, 13, bold=True)
+        for k, s in enumerate(t):
+            g.text(20, y1 + 38 + 14 * k, s, 10.5, SOFT)
+    return active, msg, note, frame, phase
+
+
+def lifelines(g, names, x0, step, bottom):
+    """The heads and dashed lines; returns the x of each."""
+    X = [x0 + step * k for k in range(len(names))]
+    for x, (a, b, c) in zip(X, names):
+        g.rect(x - 60, 48, 120, 42, c, r=4)
+        g.text(x, 66, a, 12.5, anchor='middle', bold=True)
+        g.text(x, 82, b, 10, SOFT, 'middle')
+        g.o.append(f'<path d="M{x} 90V{bottom}" stroke="#9aa5b1" stroke-dasharray="5 4"/>')
+    g.o.append('<!-- behind -->')
+    g.behind = []
+    return X
+
+
+def sequence_legend(g, y, *fills):
+    g.line([(20, y), (80, y)])
+    g.text(88, y + 4, 'call or signal', 11)
+    g.line([(190, y), (250, y)], dash='6 4')
+    g.text(258, y + 4, 'return', 11)
+    g.line([(320, y), (380, y)], True)
+    g.text(390, y + 4, 'data', 11)
+    g.rect(445, y - 8, 10, 16, OUT, sw=1)
+    g.text(463, y + 4, 'bar: this block is at work', 11)
+    x = 640
+    for c, t in fills:
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+        x += 45 + 7 * len(t)
+
+
+def packet_in(bsd):
+    names = [('Serial line', '', OUT), ('Terminal driver', 'dh.c, tty.c ...' if bsd else 'sio.c, tty.c', KERN), ('SLIP', 'if_sl.c', NET), ('Input queue', 'ipintrq', NET)]
+    names += [('End of interrupt', 'mch_trap.s', KERN), ('netintr', 'net_trap.s', NET)] if bsd else [('netproc', 'process of the kernel', NEW)]
+    names += [('Protocols', 'netinet/*.c', NET), ('Sockets', 'uipc_socket.c ...', NET), ('System calls', '', KERN), ('Program', 'telnet', OUT)]
+    W, H = (1600, 850) if bsd else (1460, 850)
+    g = Svg(W, H, ('2.11BSD' if bsd else 'ZEUS and WEGA 4.0') + ': a packet comes in by SLIP')
+    X = lifelines(g, names, 215, 141, H - 50)
+    LINE, TT, SL, Q = X[:4]
+    END, NP = (X[4], X[5]) if bsd else (None, X[4])
+    PR, SO, SC, PG = X[-4:]
+    active, msg, note, frame, phase = sequence(g, W - 20)
+    phase(105, 0, 'Program waits', 'process telnet')
+    phase(245, 0, 'Interrupt', 'any program may be', 'running')
+    phase(505, 0, 'Network', *(('software interrupt,', 'on the stack of', 'the network') if bsd else ('process netproc,', 'interrupts are on')))
+    phase(705, 0, 'Program goes on', 'process telnet')
+    for x, c, spans in ((PG, OUT, ((112, 142), (766, 790))), (SC, KERN, ((128, 176), (722, 780))), (SO, NET, ((162, 226), (650, 690), (715, 750))),
+                        (TT, KERN, ((282, 330),)), (SL, NET, ((316, 442),)), (PR, NET, ((540, 700),))):
+        for a, b in spans:
+            active(x, a, b, c)
+    if bsd:
+        active(END, 442, 530, KERN)
+        active(NP, 515, 700, NET)
+    else:
+        active(NP, 500, 700, NEW)
+    msg(PG, SC, 135, 'read')
+    msg(SC, SO, 169, 'KScall: soreceive' if bsd else 'soreceive')
+    note(SO - 72, 180, 'receive buffer empty:', 'the process sleeps')
+    frame(LINE - 45, SL + 60, 256, 345, 'each character')
+    msg(LINE, TT, 292, 'interrupt: character', True)
+    msg(TT, SL, 323, 'KScall: slinput' if bsd else 'slinput')
+    g.text(SL + 12, 372, 'packet complete:', 11, SOFT, back=True)
+    msg(SL, Q, 398, 'packet', True)
+    if bsd:
+        msg(SL, END, 435, 'schednetisr: sets a flag')
+        note(END - 65, 450, 'when no other', 'interrupt is open')
+        msg(END, NP, 522, 'KScall')
+    else:
+        msg(SL, NP, 435, 'schednetisr: wakeup')
+        note(NP - 65, 444, 'runs at the next', 'chance, before', 'all programs')
+    msg(NP, PR, 547, 'ipintr')
+    frame(Q - 45, SC + 45, 560, 696, 'until the queue is empty', kind='loop')
+    msg(Q, PR, 602, 'packet', True)
+    g.text(PR - 8, 626, 'checksum, order', 11, INK, 'end', back=True)
+    msg(PR, SO, 660, 'data', True)
+    msg(SO, SC, 683, 'SKcall: wakeup' if bsd else 'wakeup')
+    msg(SO, SC, 733, 'data', True)
+    msg(SC, PG, 775, 'data', True)
+    sequence_legend(g, H - 22, (OUT, 'outside'), (KERN, 'kernel of BSD' if bsd else 'our kernel'), (NET, 'network of BSD'), *(() if bsd else ((NEW, 'new in our kernel'),)))
+    g.save('packet_in_bsd.svg' if bsd else 'packet_in_ours.svg')
+
+
+def packet_out():
+    names = [('Program', 'telnet', OUT), ('System calls', '', KERN), ('Sockets', 'uipc_socket.c ...', NET), ('Protocols', 'netinet/*.c', NET), ('SLIP', 'if_sl.c', NET),
+             ('Terminal driver', 'sio.c, tty.c', KERN), ('Serial line', '', OUT)]
+    H = 960
+    g = Svg(1340, H, 'ZEUS and WEGA 4.0: a packet goes out by SLIP')
+    PG, SC, SO, PR, SL, TT, LINE = lifelines(g, names, 240, 165, H - 50)
+    active, msg, note, frame, phase = sequence(g, 1320)
+    phase(105, 0, 'Program writes', 'process telnet, all in', 'its system call')
+    phase(500, 0, 'Line sends', 'by interrupt, while', 'programs run')
+    phase(735, 0, 'Confirmation', 'process netproc')
+    for x, c, spans in ((PG, OUT, ((112, 142), (470, 488))), (SC, KERN, ((128, 480),)), (SO, NET, ((162, 460), (840, 862))), (PR, NET, ((232, 440), (768, 850))),
+                        (SL, NET, ((282, 425), (650, 700))), (TT, KERN, ((378, 410), (525, 710)))):
+        for a, b in spans:
+            active(x, a, b, c)
+    msg(PG, SC, 135, 'write: data', True)
+    msg(SC, SO, 169, 'sosend: data', True)
+    note(SO - 72, 180, 'copy into the', 'send buffer')
+    msg(SO, PR, 239, 'tcp_usrreq')
+    g.text(PR + 10, 262, 'makes packet, checksum', 11, back=True)
+    msg(PR, SL, 289, 'sloutput: packet', True)
+    note(SL - 72, 300, 'packet into the', 'output queue if_snd')
+    frame(SL - 150, TT + 65, 346, 418, 'the line is idle', kind='opt')
+    msg(SL, TT, 398, 'characters', True)
+    msg(SC, PG, 477, 'return', reply=True)
+    frame(SL - 85, LINE + 65, 512, 715, 'until all is sent')
+    msg(TT, LINE, 550, 'character', True)
+    msg(LINE, TT, 580, 'interrupt: sent')
+    frame(SL - 72, TT + 55, 600, 705, 'few characters left', kind='opt')
+    msg(TT, SL, 657, 'slstart')
+    msg(SL, TT, 688, 'next packet', True)
+    note(PR - 90, 750, 'packet with the confirmation', 'has come in (as in 3.3)')
+    msg(PR, SO, 847, 'sbdrop: confirmed data go')
+    note(PR - 90, 868, 'no confirmation in time:', 'a timer sends the data again')
+    sequence_legend(g, H - 22, (OUT, 'outside'), (KERN, 'our kernel'), (NET, 'network of BSD'))
+    g.save('packet_out.svg')
+
+
+def classes():
+    g = Svg(1300, 470, 'A socket as a file: class diagram')
+
+    def cls(x, y, w, fill, name, fields, ops=()):
+        h = 28 + 17 * len(fields) + 8 + (17 * len(ops) + 8 if ops else 0)
+        g.rect(x, y, w, h, fill)
+        g.text(x + w / 2, y + 19, name, 13, anchor='middle', bold=True)
+        g.o.append(f'<path d="M{x} {y + 28}h{w}" stroke="{INK}"/>')
+        for k, f in enumerate(fields):
+            g.text(x + 8, y + 45 + 17 * k, f, 11.5)
+        if ops:
+            t = y + 28 + 17 * len(fields) + 8
+            g.o.append(f'<path d="M{x} {t}h{w}" stroke="{INK}"/>')
+            for k, f in enumerate(ops):
+                g.text(x + 8, t + 17 + 17 * k, f, 11.5)
+        return h
+
+    def assoc(x1, y1, x2, y2, m, t='', mid=None):
+        pts = [(x1, y1), (x2, y2)] if mid is None else [(x1, y1), (mid, y1), (mid, y2), (x2, y2)]
+        g.line(pts)
+        g.text(x2 - 14, y2 - 7, m, 11, INK, 'end')
+        if t:
+            g.text(x1 + 8, y1 - 7, t, 11, SOFT)
+
+    for x0, bsd in ((20, True), (670, False)):
+        g.rect(x0, 50, 610, 370, 'none', SOFT, 1.5, dash='7 4')
+        g.text(x0 + 12, 70, '2.11BSD' if bsd else 'ZEUS and WEGA 4.0', 13, SOFT, bold=True)
+        cls(x0 + 20, 100, 130, KERN, 'user', ['u_ofile[ ]'])
+        cls(x0 + 230, 100, 160, KERN, 'file', ['f_flag', 'f_type', 'f_count', 'f_data / f_socket', 'f_offset'] if bsd else
+            ['f_flag', 'f_count', 'f_inode', 'f_offset or f_socket', 'f_smcnt', '**f_type** (new)'])
+        cls(x0 + 480, 100, 115, KERN, 'inode', ['i_mode', 'i_size', '...'])
+        cls(x0 + 480, 235, 115, NET, 'socket', ['so_state', 'so_snd', 'so_rcv', '...'])
+        assoc(x0 + 150, 130, x0 + 230, 130, '0..1')
+        assoc(x0 + 390, 130, x0 + 480, 130, '0..1')
+        assoc(x0 + 390, 180, x0 + 480, 280, '0..1', mid=x0 + 420)
+        if bsd:
+            cls(x0 + 230, 300, 160, KERN, 'fileops', [], ['fo_rw, fo_ioctl,', 'fo_select, fo_close'])
+            g.line([(x0 + 310, 221), (x0 + 310, 300)])
+            g.text(x0 + 300, 255, 'Fops[f_type]', 11, SOFT, 'end')
+            g.text(x0 + 300, 292, '1', 11, INK, 'end')
+        else:
+            g.rect(x0 + 200, 300, 220, 72, '#fffbe6', SOFT, 1)
+            for k, t in enumerate(('no table of functions: read, write,', 'close, ioctl ... test f_type', 'and call the socket directly')):
+                g.text(x0 + 208, 320 + 18 * k, t, 11.5)
+            g.o.append(f'<path d="M{x0 + 310} 238V300" stroke="{SOFT}" stroke-dasharray="4 3"/>')
+    y = 445
+    g.line([(20, y), (80, y)])
+    g.text(90, y + 4, 'points to (0..1: one or none)', 11)
+    for x, c, t in ((290, KERN, 'kernel'), (380, NET, 'network of BSD')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('file_socket.svg')
+
+
+if __name__ == '__main__':
+    for b in (False, True):
+        overview(b)
+        packet_in(b)
+    packet_out()
+    classes()

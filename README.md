@@ -18,6 +18,7 @@ from the binaries where nothing else was there; every program is compared with i
 |---|---|
 | `src/` | the system: `common/` (both systems), `wega/` and `zeus/` (what only that system has, the kernel `wega/uts`); `src/Makefile` builds it |
 | `old/` | the old tool chain: the compiler versions a program of 3.1 was built with (`old/cc`, switches `OLD_...`), the old `cas`, the old libraries; gone after ZEUS 3.21 |
+| `concepts/` | concept documents with their pictures (`concepts/network.md`: the network of 2.11BSD in the kernel, for 4.0) |
 | `contrib/` | third-party sources that are not part of the system build |
 | `host/` | the cross tools (C99), the emulator `z8k-emu`, the release (`host/release`), the floppies (`host/floppies`), MAME scripts (`host/mame`), the tools of the work (`host/tools`, `host/recon`), the plan (`host/increments`) |
 | `compare/` | one corpus per program: cases run with the original and with the build, compared (`compare/README.md`) |

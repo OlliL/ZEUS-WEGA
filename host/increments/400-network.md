@@ -59,9 +59,9 @@ Expected, to be proved in the concept:
 7. [x] **Pseudo terminals.** Done 2026-12-26: "Pseudo terminals" below.
 8. [x] **Interrupts and time.** Done 2026-12-26: "Interrupts, time and the kernel stack" below.
 9. [x] **The interfaces.** Done 2026-12-26: "SLIP" and "Ethernet" below.
-10. [ ] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with UML
-   diagrams in Mermaid (text in the Markdown, GitHub draws it): components, segments, structures (process, file, socket, protocol, mbuf), sequences (connect, `read` and `write`, a packet by interrupt, `select`, a login by telnet), the states
-   of TCP. Structure (owner): 1 introduction, 2 black box, 3 BSD and ours side by side, 4 grey box, 5 sequences, 6 white box, 7 decisions, 8 test, tree and implementation (from steps 11 to 13).
+10. [ ] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with
+   pictures as SVG, drawn by `concepts/network/figures.py` (owner: no free boxes, no Mermaid). Overview and building blocks: block diagrams in the style of SysML, as in the WDC description of the S8000; sequences, structures and the states of
+   TCP: sequence, class and state diagrams of UML. Structure (owner): 1 introduction, 2 black box, 3 BSD and ours side by side, 4 grey box, 5 sequences, 6 white box, 7 decisions, 8 test, tree and implementation (from steps 11 to 13).
    Written part by part, part 3 first; the owner reviews each part before the next one. The state of each part stands in the table at its head. Each increment of the implementation then keeps it true.
    This file stays the record of measurements and decisions.
 11. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.

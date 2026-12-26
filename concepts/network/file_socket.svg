@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="470" viewBox="0 0 1300 470" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1300" height="470" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">A socket as a file: class diagram</text>
+<rect x="20" y="50" width="610" height="370" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="32" y="70" font-size="13" fill="#5f6b78" text-anchor="start" font-weight="bold">2.11BSD</text>
+<rect x="40" y="100" width="130" height="53" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="105.0" y="119" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">user</text>
+<path d="M40 128h130" stroke="#1f2933"/>
+<text x="48" y="145" font-size="11.5" fill="#1f2933" text-anchor="start">u_ofile[ ]</text>
+<rect x="250" y="100" width="160" height="121" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="330.0" y="119" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">file</text>
+<path d="M250 128h160" stroke="#1f2933"/>
+<text x="258" y="145" font-size="11.5" fill="#1f2933" text-anchor="start">f_flag</text>
+<text x="258" y="162" font-size="11.5" fill="#1f2933" text-anchor="start">f_type</text>
+<text x="258" y="179" font-size="11.5" fill="#1f2933" text-anchor="start">f_count</text>
+<text x="258" y="196" font-size="11.5" fill="#1f2933" text-anchor="start">f_data / f_socket</text>
+<text x="258" y="213" font-size="11.5" fill="#1f2933" text-anchor="start">f_offset</text>
+<rect x="500" y="100" width="115" height="87" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="557.5" y="119" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">inode</text>
+<path d="M500 128h115" stroke="#1f2933"/>
+<text x="508" y="145" font-size="11.5" fill="#1f2933" text-anchor="start">i_mode</text>
+<text x="508" y="162" font-size="11.5" fill="#1f2933" text-anchor="start">i_size</text>
+<text x="508" y="179" font-size="11.5" fill="#1f2933" text-anchor="start">...</text>
+<rect x="500" y="235" width="115" height="104" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="557.5" y="254" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">socket</text>
+<path d="M500 263h115" stroke="#1f2933"/>
+<text x="508" y="280" font-size="11.5" fill="#1f2933" text-anchor="start">so_state</text>
+<text x="508" y="297" font-size="11.5" fill="#1f2933" text-anchor="start">so_snd</text>
+<text x="508" y="314" font-size="11.5" fill="#1f2933" text-anchor="start">so_rcv</text>
+<text x="508" y="331" font-size="11.5" fill="#1f2933" text-anchor="start">...</text>
+<path d="M170 130L242 130" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M250 130L242 126L242 134Z" fill="#1f2933"/>
+<text x="236" y="123" font-size="11" fill="#1f2933" text-anchor="end">0..1</text>
+<path d="M410 130L492 130" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M500 130L492 126L492 134Z" fill="#1f2933"/>
+<text x="486" y="123" font-size="11" fill="#1f2933" text-anchor="end">0..1</text>
+<path d="M410 180L440 180L440 280L492 280" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M500 280L492 276L492 284Z" fill="#1f2933"/>
+<text x="486" y="273" font-size="11" fill="#1f2933" text-anchor="end">0..1</text>
+<rect x="250" y="300" width="160" height="78" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="330.0" y="319" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">fileops</text>
+<path d="M250 328h160" stroke="#1f2933"/>
+<path d="M250 336h160" stroke="#1f2933"/>
+<text x="258" y="353" font-size="11.5" fill="#1f2933" text-anchor="start">fo_rw, fo_ioctl,</text>
+<text x="258" y="370" font-size="11.5" fill="#1f2933" text-anchor="start">fo_select, fo_close</text>
+<path d="M330 221L330 292" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M330 300L326 292L334 292Z" fill="#1f2933"/>
+<text x="320" y="255" font-size="11" fill="#5f6b78" text-anchor="end">Fops[f_type]</text>
+<text x="320" y="292" font-size="11" fill="#1f2933" text-anchor="end">1</text>
+<rect x="670" y="50" width="610" height="370" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="682" y="70" font-size="13" fill="#5f6b78" text-anchor="start" font-weight="bold">ZEUS and WEGA 4.0</text>
+<rect x="690" y="100" width="130" height="53" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="755.0" y="119" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">user</text>
+<path d="M690 128h130" stroke="#1f2933"/>
+<text x="698" y="145" font-size="11.5" fill="#1f2933" text-anchor="start">u_ofile[ ]</text>
+<rect x="900" y="100" width="160" height="138" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="980.0" y="119" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">file</text>
+<path d="M900 128h160" stroke="#1f2933"/>
+<text x="908" y="145" font-size="11.5" fill="#1f2933" text-anchor="start">f_flag</text>
+<text x="908" y="162" font-size="11.5" fill="#1f2933" text-anchor="start">f_count</text>
+<text x="908" y="179" font-size="11.5" fill="#1f2933" text-anchor="start">f_inode</text>
+<text x="908" y="196" font-size="11.5" fill="#1f2933" text-anchor="start">f_offset or f_socket</text>
+<text x="908" y="213" font-size="11.5" fill="#1f2933" text-anchor="start">f_smcnt</text>
+<text x="908" y="230" font-size="11.5" fill="#1f2933" text-anchor="start"><tspan font-weight="bold" fill="#1f2933">f_type</tspan> (new)</text>
+<rect x="1150" y="100" width="115" height="87" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1207.5" y="119" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">inode</text>
+<path d="M1150 128h115" stroke="#1f2933"/>
+<text x="1158" y="145" font-size="11.5" fill="#1f2933" text-anchor="start">i_mode</text>
+<text x="1158" y="162" font-size="11.5" fill="#1f2933" text-anchor="start">i_size</text>
+<text x="1158" y="179" font-size="11.5" fill="#1f2933" text-anchor="start">...</text>
+<rect x="1150" y="235" width="115" height="104" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1207.5" y="254" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">socket</text>
+<path d="M1150 263h115" stroke="#1f2933"/>
+<text x="1158" y="280" font-size="11.5" fill="#1f2933" text-anchor="start">so_state</text>
+<text x="1158" y="297" font-size="11.5" fill="#1f2933" text-anchor="start">so_snd</text>
+<text x="1158" y="314" font-size="11.5" fill="#1f2933" text-anchor="start">so_rcv</text>
+<text x="1158" y="331" font-size="11.5" fill="#1f2933" text-anchor="start">...</text>
+<path d="M820 130L892 130" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M900 130L892 126L892 134Z" fill="#1f2933"/>
+<text x="886" y="123" font-size="11" fill="#1f2933" text-anchor="end">0..1</text>
+<path d="M1060 130L1142 130" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1150 130L1142 126L1142 134Z" fill="#1f2933"/>
+<text x="1136" y="123" font-size="11" fill="#1f2933" text-anchor="end">0..1</text>
+<path d="M1060 180L1090 180L1090 280L1142 280" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1150 280L1142 276L1142 284Z" fill="#1f2933"/>
+<text x="1136" y="273" font-size="11" fill="#1f2933" text-anchor="end">0..1</text>
+<rect x="870" y="300" width="220" height="72" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="878" y="320" font-size="11.5" fill="#1f2933" text-anchor="start">no table of functions: read, write,</text>
+<text x="878" y="338" font-size="11.5" fill="#1f2933" text-anchor="start">close, ioctl ... test f_type</text>
+<text x="878" y="356" font-size="11.5" fill="#1f2933" text-anchor="start">and call the socket directly</text>
+<path d="M980 238V300" stroke="#5f6b78" stroke-dasharray="4 3"/>
+<path d="M20 445L72 445" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80 445L72 441L72 449Z" fill="#1f2933"/>
+<text x="90" y="449" font-size="11" fill="#1f2933" text-anchor="start">points to (0..1: one or none)</text>
+<rect x="290" y="437" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="317" y="449" font-size="11" fill="#1f2933" text-anchor="start">kernel</text>
+<rect x="380" y="437" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="407" y="449" font-size="11" fill="#1f2933" text-anchor="start">network of BSD</text>
+</svg>
