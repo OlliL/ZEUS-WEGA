@@ -322,17 +322,17 @@ def packet_in(bsd):
 
 
 def packet_out():
-    names = [('Program', 'telnet', OUT), ('System calls', '', KERN), ('Sockets', 'uipc_socket.c ...', NET), ('Protocols', 'netinet/*.c', NET), ('SLIP', 'if_sl.c', NET),
+    names = [('Program', 'telnet', OUT), ('System calls', '', KERN), ('Sockets', 'uipc_socket.c ...', NET), ('Protocols', 'netinet/*.c', NET), ('netproc', '', NEW), ('SLIP', 'if_sl.c', NET),
              ('Terminal driver', 'sio.c, tty.c', KERN), ('Serial line', '', OUT)]
     H = 960
-    g = Svg(1340, H, 'ZEUS and WEGA 4.0: a packet goes out by SLIP')
-    PG, SC, SO, PR, SL, TT, LINE = lifelines(g, names, 240, 165, H - 50)
-    active, msg, note, frame, phase = sequence(g, 1320)
+    g = Svg(1500, H, 'ZEUS and WEGA 4.0: a packet goes out by SLIP')
+    PG, SC, SO, PR, NP, SL, TT, LINE = lifelines(g, names, 240, 165, H - 50)
+    active, msg, note, frame, phase = sequence(g, 1480)
     phase(105, 0, 'Program writes', 'process telnet, all in', 'its system call')
-    phase(500, 0, 'Line sends', 'by interrupt, while', 'programs run')
+    phase(500, 0, 'Line sends', 'by interrupt; the next', 'packet by netproc')
     phase(735, 0, 'Confirmation', 'process netproc')
     for x, c, spans in ((PG, OUT, ((112, 142), (470, 488))), (SC, KERN, ((128, 480),)), (SO, NET, ((162, 460), (840, 862))), (PR, NET, ((232, 440), (768, 850))),
-                        (SL, NET, ((282, 425), (650, 700))), (TT, KERN, ((378, 410), (525, 710)))):
+                        (NP, NEW, ((632, 684), (804, 855))), (SL, NET, ((282, 425), (660, 704))), (TT, KERN, ((378, 410), (525, 712)))):
         for a, b in spans:
             active(x, a, b, c)
     msg(PG, SC, 135, 'write: data', True)
@@ -345,16 +345,18 @@ def packet_out():
     frame(SL - 150, TT + 65, 346, 418, 'the line is idle', kind='opt')
     msg(SL, TT, 398, 'characters', True)
     msg(SC, PG, 477, 'return', reply=True)
-    frame(SL - 85, LINE + 65, 512, 715, 'until all is sent')
+    frame(NP - 90, LINE + 65, 508, 728, 'until all is sent')
     msg(TT, LINE, 550, 'character', True)
     msg(LINE, TT, 580, 'interrupt: sent')
-    frame(SL - 72, TT + 55, 600, 705, 'few characters left', kind='opt')
-    msg(TT, SL, 657, 'slstart')
-    msg(SL, TT, 688, 'next packet', True)
+    frame(NP - 72, TT + 55, 596, 716, 'few characters left', kind='opt')
+    msg(TT, NP, 638, 'wakeup')
+    msg(NP, SL, 668, 'slstart')
+    msg(SL, TT, 696, 'next packet', True)
     note(PR - 90, 750, 'packet with the confirmation', 'has come in (as in 3.3)')
+    msg(NP, PR, 812, 'ipintr, tcp_input')
     msg(PR, SO, 847, 'sbdrop: confirmed data go')
     note(PR - 90, 868, 'no confirmation in time:', 'a timer sends the data again')
-    sequence_legend(g, H - 22, (OUT, 'outside'), (KERN, 'our kernel'), (NET, 'network of BSD'))
+    sequence_legend(g, H - 22, (OUT, 'outside'), (KERN, 'our kernel'), (NET, 'network of BSD'), (NEW, 'new in our kernel'))
     g.save('packet_out.svg')
 
 
@@ -868,7 +870,115 @@ def states():
     g.save('tcp_states.svg')
 
 
+
+def slip_frame():
+    g = Svg(1180, 400, 'The same packet as such, with SLIP and with CSLIP: bytes on the line')
+    X = 190
+    H1, H2 = ('head of IP', '20 bytes', 210, KERN), ('head of TCP', '20 bytes', 210, KERN)
+    end = ('C0', 'end', 56, NEW)
+    data = (('41', '', 56, NET), ('DB DC', 'instead of C0', 100, OUT), ('42', '', 56, NET))
+    rows = (('The packet', '43 bytes', (H1, H2, ('41', '', 56, NET), ('C0', '', 56, NET), ('42', '', 56, NET))),
+            ('SLIP', '46 bytes', (end, H1, H2) + data + (end,)),
+            ('CSLIP', '9 to 11 bytes', (end, ('head', '3 to 5 bytes', 110, KERN)) + data + (end,)))
+    for k, (name, sub, parts) in enumerate(rows):
+        y = 65 + 95 * k
+        g.text(20, y + 22, name, 14, bold=True)
+        g.text(20, y + 40, sub, 11, SOFT)
+        x = X
+        for t, u, w, c in parts:
+            g.rect(x, y, w, 50, c)
+            g.text(x + w / 2, y + (30 if not u else 22), t, 13, anchor='middle', bold=True)
+            if u:
+                g.text(x + w / 2, y + 39, u, 10.5, SOFT, 'middle')
+            x += w
+    y = 370
+    for x, c, t in ((20, KERN, 'heads'), (110, NET, 'data (here three bytes: 41, C0, 42)'), (365, NEW, 'end of a packet: C0'), (530, OUT, 'a byte of the data that looks like the end is sent as two others (DB itself as DB DD)')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('slip_frame.svg')
+
+
+def netproc():
+    g = Svg(1000, 800, 'What netproc does: activity diagram')
+    M, A = 300, 700
+
+    def act(x, y, w, t, sub='', c=NEW):
+        g.rect(x - w / 2, y - 22, w, 44, c, r=16)
+        g.text(x, y + (4 if not sub else -2), t, 12.5, anchor='middle', bold=True)
+        if sub:
+            g.text(x, y + 14, sub, 10.5, SOFT, 'middle')
+
+    def ask(y, t, action, sub, c):
+        g.o.append(f'<path d="M{M} {y - 20}l24 20l-24 20l-24 -20Z" fill="#ffffff" stroke="{INK}" stroke-width="1.3"/>')
+        g.text(M - 34, y + 4, t, 12, anchor='end')
+        g.line([(M + 24, y), (A - 150, y)])
+        g.text(M + 34, y - 6, 'yes', 11, SOFT)
+        act(A, y, 300, action, sub, c)
+        g.line([(A, y + 22), (A, y + 42), (M, y + 42)])      # back to the main way
+        g.line([(M, y + 20), (M, y + 70)])
+        g.text(M + 8, y + 33, 'no', 11, SOFT)
+    g.o.append(f'<circle cx="{M}" cy="62" r="8" fill="{INK}"/>')
+    g.line([(M, 70), (M, 93)])
+    act(M, 115, 300, 'sleep until something is noted')
+    g.line([(M, 137), (M, 168)])
+    act(M, 190, 300, 'take the notes and clear them', 'interrupts off for a moment')
+    g.line([(M, 212), (M, 250)])
+    ask(270, 'packets for IP?', 'ipintr', 'the input queue, one packet after the other', NET)
+    ask(360, 'packets for raw IP?', 'rawintr', 'for ping', NET)
+    ask(450, 'time for a timer?', 'pfslowtimo, pffasttimo ...', 'TCP, IP, interfaces, ARP', NET)
+    ask(540, 'a line nearly idle?', 'slstart', 'the next packet to the terminal driver', NET)
+    ask(630, 'too many packets at once?', 'sleep for a tick of the clock', 'so that a program can run', NEW)
+    g.o.append(f'<path d="M{M} 690V712H60V190" fill="none" stroke="{INK}" stroke-width="1.5"/>')
+    g.line([(60, 115), (M - 150, 115)])
+    g.o.append(f'<path d="M60 190V115" fill="none" stroke="{INK}" stroke-width="1.5"/>')
+    g.text(70, 730, 'back to the start: when something was noted meanwhile, the sleep ends at once', 11, SOFT)
+    for x, c, t in ((20, NEW, 'our own code'), (150, NET, 'function of BSD')):
+        g.rect(x, 762, 20, 15, c)
+        g.text(x + 27, 774, t, 11)
+    g.save('netproc.svg')
+
+
+def pty():
+    g = Svg(1420, 480, 'One pseudo terminal: block diagram')
+    g.rect(210, 55, 1000, 350, 'none', SOFT, 1.5, dash='7 4')
+    g.text(222, 75, 'Pseudo terminal, one of 8, in the kernel', 13, SOFT, bold=True)
+
+    def data(pts, x=0, y=0, t=''):
+        g.line(pts, True)
+        if t:
+            g.text(x, y, t, 11, DATA, 'middle', bold=True, back=True)
+    data([(170, 165), (250, 165)], 210, 150, 'write')
+    data([(250, 315), (170, 315)], 210, 300, 'read')
+    data([(400, 165), (480, 165)])
+    data([(680, 165), (760, 165)])
+    data([(930, 165), (1010, 165)])
+    data([(1160, 165), (1250, 165)], 1208, 150, 'read')
+    data([(1250, 315), (1160, 315)], 1208, 300, 'write')
+    data([(1010, 315), (930, 315)])
+    data([(730, 315), (680, 315)])
+    data([(480, 315), (400, 315)])
+    data([(580, 215), (580, 270)], 616, 246, 'echo')
+    g.block(20, 115, 150, 250, OUT, 'telnetd', ['holds the master;', 'behind it the socket'], '')
+    g.block(250, 115, 150, 250, NEW, 'Master', ['the side of the', 'line: /dev/ptyp0', '', 'who waits in select,', 'packet mode'], 'tty_pty.c')
+    g.block(480, 115, 200, 100, KERN, 'Input of a terminal', ['echo, erase a character,', '^C sends a signal'], 'ttin in tt0.c, tty.c')
+    g.block(760, 115, 170, 100, KERN, 'Input queue', ['finished lines', 'wait for the reader'], 't_rawq')
+    g.block(480, 270, 200, 95, KERN, 'Output queue', ['up to 100 characters', 'wait for the master'], 't_outq')
+    g.block(730, 270, 200, 95, KERN, 'Output of a terminal', ['new line, tabs, delays'], 'ttwrite in tt0.c, tty.c')
+    g.block(1010, 115, 150, 250, NEW, 'Slave', ['the side of the', 'user: /dev/ttyp0', '', 'opens and closes', 'as a terminal'], 'tty_pty.c')
+    g.block(1250, 115, 150, 250, OUT, 'Session', ['login, shell, vi:', 'for them it is', 'a terminal'], '')
+    y = 445
+    g.line([(20, y), (80, y)], True)
+    g.text(90, y + 4, 'characters', 11)
+    for x, c, t in ((190, OUT, 'programs'), (300, KERN, 'our kernel, as for every terminal'), (540, NEW, 'new in our kernel')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('pty.svg')
+
+
 if __name__ == '__main__':
+    slip_frame()
+    netproc()
+    pty()
     connection()
     mbuf()
     chain()

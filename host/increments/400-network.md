@@ -501,7 +501,7 @@ Step 9, 2026-12-26. Read in the sources, nothing tried.
 | Point | How |
 |---|---|
 | Receive | `sio_procin` hands each character to `l_input`; for SLIP that is `slinput` (its arguments are the other way round). A whole packet goes into `ipintrq` and wakes `netproc` |
-| Send | `slstart` puts the packet into the output queue of the terminal, the driver sends it as always. New: when the queue runs low, `sioproc` calls `l_start` of the discipline (an entry of the table nobody calls today), so the next packet follows. One line in `sio.c` |
+| Send | `slstart` puts the packet into the output queue of the terminal, the driver sends it as always. New: when the queue runs low (`ttlowat`, 80 characters at 9600 baud), `sioproc` calls `l_start` of the discipline (an entry of the table nobody calls today). One line in `sio.c`. **Not `slstart` itself, but a note for `netproc`, which calls it** (found with part 6): `sioxint` runs with interrupts off, a packet of 296 characters would hold off the receivers for milliseconds; and a `slstart` in the interrupt could meet one of a system call and mix two packets |
 | Frame on the stack | `slstart` copies through 114 bytes on the stack, as the PDP-11 has two address spaces. Not needed here: goes under `#ifdef Z8000`, the deepest way in step 8 gets that much shorter |
 | Switch on | `slattach` uses `TIOCSETD`: the call comes into `ttiocom` (with `TIOCGETD`), over the way `TCSETA` already has for `c_line` |
 | `read`, `write` on such a line | an error; the last `close` gives the line back |
@@ -568,7 +568,9 @@ What the machine does when a port is read where no card is, is open: the driver 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
 - 2026-12-26, found while writing part 6 of the concept: `IFQ_MAXLEN` 15 as for the PDP-11 (50 packets could take all mbufs). A connected TCP socket takes 4 mbufs, not 3 (`t_template`). `MGET` tests the priority of the PDP-11
-  (`ms & 0340`) to decide whether the protocols may be asked to give memory back: here that must ask whether interrupts were on. No `sysctl`: its values are fixed at the build; IP passes on packets as in BSD (`ipforwarding` 1).
+  (`ms & 0340`) and lets the network's input ask the protocols to give memory back (`M_DONTWAITLONG`). Not taken over: `slinput` runs in an interrupt with interrupts on (`sio_procin` calls `l_input` after `evi`), and `ip_drain`
+  would change the queue `netproc` is working on. Here only `M_WAIT` drains. No `sysctl`: its values are fixed at the build; IP passes on packets as in BSD (`ipforwarding` 1).
+- 2026-12-26: CSLIP from 4.4BSD (`sys/net/slcompress.c`, `.h`, and the places in its `if_sl.c`); 16 states for each direction, 136 bytes each here.
 - 2026-12-26 (owner): SLIP and CSLIP, chosen by the administrator for each line. The terminal driver stays in C; assembler only for few small functions such as `in_cksum`.
 - 2026-12-26 (owner): SLIP sends packets of at most 296 bytes.
 - 2026-12-26 (owner): the input of the network runs in a process of the kernel (`netproc`), limited so that programs still run; the kernel stack of each process grows by 512 bytes (`USIZE` 14).

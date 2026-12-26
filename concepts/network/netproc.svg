@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1000" height="800" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">What netproc does: activity diagram</text>
+<circle cx="300" cy="62" r="8" fill="#1f2933"/>
+<path d="M300 70L300 85" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 93L296 85L304 85Z" fill="#1f2933"/>
+<rect x="150.0" y="93" width="300" height="44" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="300" y="119" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">sleep until something is noted</text>
+<path d="M300 137L300 160" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 168L296 160L304 160Z" fill="#1f2933"/>
+<rect x="150.0" y="168" width="300" height="44" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="300" y="188" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">take the notes and clear them</text>
+<text x="300" y="204" font-size="10.5" fill="#5f6b78" text-anchor="middle">interrupts off for a moment</text>
+<path d="M300 212L300 242" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 250L296 242L304 242Z" fill="#1f2933"/>
+<path d="M300 250l24 20l-24 20l-24 -20Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="266" y="274" font-size="12" fill="#1f2933" text-anchor="end">packets for IP?</text>
+<path d="M324 270L542 270" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M550 270L542 266L542 274Z" fill="#1f2933"/>
+<text x="334" y="264" font-size="11" fill="#5f6b78" text-anchor="start">yes</text>
+<rect x="550.0" y="248" width="300" height="44" rx="16" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="700" y="268" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">ipintr</text>
+<text x="700" y="284" font-size="10.5" fill="#5f6b78" text-anchor="middle">the input queue, one packet after the other</text>
+<path d="M700 292L700 312L308 312" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 312L308 308L308 316Z" fill="#1f2933"/>
+<path d="M300 290L300 332" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 340L296 332L304 332Z" fill="#1f2933"/>
+<text x="308" y="303" font-size="11" fill="#5f6b78" text-anchor="start">no</text>
+<path d="M300 340l24 20l-24 20l-24 -20Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="266" y="364" font-size="12" fill="#1f2933" text-anchor="end">packets for raw IP?</text>
+<path d="M324 360L542 360" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M550 360L542 356L542 364Z" fill="#1f2933"/>
+<text x="334" y="354" font-size="11" fill="#5f6b78" text-anchor="start">yes</text>
+<rect x="550.0" y="338" width="300" height="44" rx="16" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="700" y="358" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">rawintr</text>
+<text x="700" y="374" font-size="10.5" fill="#5f6b78" text-anchor="middle">for ping</text>
+<path d="M700 382L700 402L308 402" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 402L308 398L308 406Z" fill="#1f2933"/>
+<path d="M300 380L300 422" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 430L296 422L304 422Z" fill="#1f2933"/>
+<text x="308" y="393" font-size="11" fill="#5f6b78" text-anchor="start">no</text>
+<path d="M300 430l24 20l-24 20l-24 -20Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="266" y="454" font-size="12" fill="#1f2933" text-anchor="end">time for a timer?</text>
+<path d="M324 450L542 450" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M550 450L542 446L542 454Z" fill="#1f2933"/>
+<text x="334" y="444" font-size="11" fill="#5f6b78" text-anchor="start">yes</text>
+<rect x="550.0" y="428" width="300" height="44" rx="16" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="700" y="448" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">pfslowtimo, pffasttimo ...</text>
+<text x="700" y="464" font-size="10.5" fill="#5f6b78" text-anchor="middle">TCP, IP, interfaces, ARP</text>
+<path d="M700 472L700 492L308 492" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 492L308 488L308 496Z" fill="#1f2933"/>
+<path d="M300 470L300 512" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 520L296 512L304 512Z" fill="#1f2933"/>
+<text x="308" y="483" font-size="11" fill="#5f6b78" text-anchor="start">no</text>
+<path d="M300 520l24 20l-24 20l-24 -20Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="266" y="544" font-size="12" fill="#1f2933" text-anchor="end">a line nearly idle?</text>
+<path d="M324 540L542 540" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M550 540L542 536L542 544Z" fill="#1f2933"/>
+<text x="334" y="534" font-size="11" fill="#5f6b78" text-anchor="start">yes</text>
+<rect x="550.0" y="518" width="300" height="44" rx="16" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="700" y="538" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">slstart</text>
+<text x="700" y="554" font-size="10.5" fill="#5f6b78" text-anchor="middle">the next packet to the terminal driver</text>
+<path d="M700 562L700 582L308 582" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 582L308 578L308 586Z" fill="#1f2933"/>
+<path d="M300 560L300 602" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 610L296 602L304 602Z" fill="#1f2933"/>
+<text x="308" y="573" font-size="11" fill="#5f6b78" text-anchor="start">no</text>
+<path d="M300 610l24 20l-24 20l-24 -20Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="266" y="634" font-size="12" fill="#1f2933" text-anchor="end">too many packets at once?</text>
+<path d="M324 630L542 630" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M550 630L542 626L542 634Z" fill="#1f2933"/>
+<text x="334" y="624" font-size="11" fill="#5f6b78" text-anchor="start">yes</text>
+<rect x="550.0" y="608" width="300" height="44" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="700" y="628" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">sleep for a tick of the clock</text>
+<text x="700" y="644" font-size="10.5" fill="#5f6b78" text-anchor="middle">so that a program can run</text>
+<path d="M700 652L700 672L308 672" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 672L308 668L308 676Z" fill="#1f2933"/>
+<path d="M300 650L300 692" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M300 700L296 692L304 692Z" fill="#1f2933"/>
+<text x="308" y="663" font-size="11" fill="#5f6b78" text-anchor="start">no</text>
+<path d="M300 690V712H60V190" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M60 115L142 115" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M150 115L142 111L142 119Z" fill="#1f2933"/>
+<path d="M60 190V115" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="70" y="730" font-size="11" fill="#5f6b78" text-anchor="start">back to the start: when something was noted meanwhile, the sleep ends at once</text>
+<rect x="20" y="762" width="20" height="15" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="47" y="774" font-size="11" fill="#1f2933" text-anchor="start">our own code</text>
+<rect x="150" y="762" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="177" y="774" font-size="11" fill="#1f2933" text-anchor="start">function of BSD</text>
+</svg>
