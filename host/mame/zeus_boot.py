@@ -51,7 +51,7 @@ class Zeus:
         srv.settimeout(60)
         args = [mame, 's8000', '-rompath', roms, '-hard1', 'disk.chd', '-cfg_directory', 'cfg',
                 '-nvram_directory', 'nvram', '-diff_directory', 'diff', '-video', 'none', '-sound', 'none', '-nothrottle', '-seconds_to_run', str(seconds),
-                '-slot_cpu:cpu_a:sio0:chb:console', 'null_modem', '-bitb', 'socket.127.0.0.1:%d' % srv.getsockname()[1], '-autoboot_script', 'ctl.lua', *options]
+                '-slot_cpu:cpu_a:sio0:chb:console', 'null_modem', '-bitb1' if '-bitb2' in options else '-bitb', 'socket.127.0.0.1:%d' % srv.getsockname()[1], '-autoboot_script', 'ctl.lua', *options]
         with open(os.path.join(work, 'mame.out'), 'wb') as out:
             self.proc = subprocess.Popen(args, cwd=work, stdout=out, stderr=subprocess.STDOUT,
                                          env=dict(os.environ, SDL_VIDEODRIVER='dummy', SDL_AUDIODRIVER='dummy'))

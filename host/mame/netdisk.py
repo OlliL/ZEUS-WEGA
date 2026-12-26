@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""netdisk.py zeus|wega BASE.chd KERNEL INSTALL OUT.chd [-s NAME=VALUE ...] [-f PATH=FILE ...] [-e PATH ...]: a disk with the network of 4.0 (increment 400) for MAME.
+
+BASE is a disk of the release (only read); KERNEL a kernel linked with the network; INSTALL the tree of make install. The kernel becomes
+/zeus or /wega, of INSTALL come the programs of the network and its files in /etc.
+-s sets a line of /etc/netstart (LINE=tty2: that line also loses its getty in /etc/inittab); -f puts one more file on the disk,
+-e empties one to make room (/lib/slibc.a, /bin/as)."""
+import argparse
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import paths  # noqa: E402
+import wegafs as W  # noqa: E402
+
+# name of the kernel, block of /usr and of the root on the disk with their sizes, the geometry; None: from the kernel's table
+SYS = {'zeus': ('zeus', (0, 12000), (15200, 6000), '1024,8,32')}
+ETC = 'arp ftpusers hosts ifconfig inetd.conf netstart networks protocols rc_csh route services slattach'.split()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    for x in ('system', 'base', 'kernel', 'install', 'out'):
+        ap.add_argument(x)
+    ap.add_argument('-s', dest='set', action='append', default=[])
+    ap.add_argument('-f', dest='file', action='append', default=[])
+    ap.add_argument('-e', dest='empty', action='append', default=[])
+    a = ap.parse_args()
+    if a.system == 'wega':
+        import mkdisk_wega_parts as P
+        SYS['wega'] = P.PARTS
+    kern, usr, root, geo = SYS[a.system]
+    rd = lambda p: open(p, 'rb').read()  # noqa: E731
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(a.out))) as tmp:
+        raw = os.path.join(tmp, 'raw')
+        subprocess.run([paths.CHDMAN, 'extracthd', '-i', a.base, '-o', raw], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        fs = {}
+        with open(raw, 'rb') as f:
+            for name, (off, size) in (('usr', usr), ('root', root)):
+                f.seek(off * W.BSIZE)
+                p = os.path.join(tmp, name)
+                with open(p, 'wb') as o:
+                    o.write(f.read(size * W.BSIZE))
+                fs[name] = W.Disk(p)
+        t = W.be(fs['root'].sb, W.SB_TIME, 4)
+
+        def put(path, data, mode):
+            d, p = (fs['usr'], path[4:]) if path.startswith('/usr/') else (fs['root'], path)
+            try:
+                d.lookup(os.path.dirname(p))
+            except KeyError:
+                d.make(os.path.dirname(p), W.IFDIR | 0o755, 0, 0, t)
+            d.make(p, W.IFREG | mode, 0, 0, t, data)
+        for x in a.empty:
+            put(x, b'', 0o644)
+        put('/' + kern, rd(a.kernel), 0o644)
+        for n in ETC:
+            p = os.path.join(a.install, 'etc', n)
+            data = rd(p)
+            if n == 'netstart':
+                for s in a.set:
+                    k, v = s.split('=', 1)
+                    data, c = re.subn(rb'(?m)^%s=.*$' % k.encode(), s.encode(), data)
+                    if c != 1:
+                        sys.exit('netdisk: netstart has no %s' % k)
+                    if k == 'LINE' and v:
+                        it = fs['root'].read(fs['root'].lookup('/etc/inittab'))
+                        put('/etc/inittab', re.sub(rb'(?m)^(2:[^:]*):c:(.*GETTY %s .*)$' % v.encode(), rb'\1:ko:\2', it), 0o644)
+            put('/etc/' + n, data, os.stat(p).st_mode & 0o7777)
+        for d in ('usr/bin', 'usr/lib/net'):
+            for n in sorted(os.listdir(os.path.join(a.install, d))):
+                p = os.path.join(a.install, d, n)
+                put('/%s/%s' % (d, n), rd(p), os.stat(p).st_mode & 0o7777)
+        for s in a.file:
+            k, p = s.split('=', 1)
+            put(k, rd(p), os.stat(p).st_mode & 0o7777)
+        with open(raw, 'r+b') as f:
+            for name, (off, size) in (('usr', usr), ('root', root)):
+                fs[name].save()
+                f.seek(off * W.BSIZE)
+                f.write(rd(os.path.join(tmp, name))[:size * W.BSIZE])
+        subprocess.run([paths.CHDMAN, 'createhd', '-f', '-i', raw, '-o', a.out, '-chs', geo, '-ss', '512', '-c', 'none'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print('netdisk: %s, free blocks: / %d, /usr %d' % (a.out, *(W.be(fs[x].sb, W.SB_TFREE, 4) for x in ('root', 'usr'))))
+
+
+if __name__ == '__main__':
+    main()
