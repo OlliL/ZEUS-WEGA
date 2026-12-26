@@ -21,6 +21,10 @@ Der neue WEGA-Kern und das Bootstrap-Programm werden in dem
 Directory
 .I /usr/sys/conf
 angelegt.
+.PP
+Auf die Frage nach dem Netzwerk hin erhaelt der Kern TCP/IP und SLIP
+.RI ( slattach (M)).
+Er braucht etwa 140 KByte Speicher mehr als der Kern ohne Netzwerk.
 .SH DATEIEN
 /etc/sysgen			dieses Programm
 .br
@@ -31,6 +35,8 @@ angelegt.
 /usr/sys/h/sysparm.h
 .br
 /usr/sys/h/ver.h
+.br
+/usr/sys/inet			Moduln und make.net fuer einen Kern mit Netzwerk
 .SH DIAGNOSTIK  
 Der Benutzer muss Schreiberlaubnis fuer das Directory
 .I /usr/sys/conf
