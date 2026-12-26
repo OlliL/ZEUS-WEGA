@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1200" height="690" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">What belongs to a connection by TCP: class diagram</text>
+<rect x="30" y="70" width="170" height="70" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="115.0" y="89" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">file</text>
+<path d="M30 98h170" stroke="#1f2933"/>
+<text x="38" y="115" font-size="11.5" fill="#1f2933" text-anchor="start">f_type: a socket</text>
+<text x="38" y="132" font-size="11.5" fill="#1f2933" text-anchor="start">f_socket</text>
+<rect x="320" y="70" width="200" height="155" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="420.0" y="89" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">socket</text>
+<path d="M320 98h200" stroke="#1f2933"/>
+<text x="328" y="115" font-size="11.5" fill="#1f2933" text-anchor="start">so_state: connected ...</text>
+<text x="328" y="132" font-size="11.5" fill="#1f2933" text-anchor="start">so_options</text>
+<text x="328" y="149" font-size="11.5" fill="#1f2933" text-anchor="start">so_error</text>
+<text x="328" y="166" font-size="11.5" fill="#1f2933" text-anchor="start">so_proto</text>
+<text x="328" y="183" font-size="11.5" fill="#1f2933" text-anchor="start">so_pcb</text>
+<text x="328" y="200" font-size="11.5" fill="#1f2933" text-anchor="start">so_q0, so_q: waiting</text>
+<text x="328" y="217" font-size="11.5" fill="#1f2933" text-anchor="start">so_snd, so_rcv</text>
+<rect x="640" y="70" width="190" height="104" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="735.0" y="89" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">protosw</text>
+<path d="M640 98h190" stroke="#1f2933"/>
+<text x="648" y="115" font-size="11.5" fill="#1f2933" text-anchor="start">pr_type: stream ...</text>
+<text x="648" y="132" font-size="11.5" fill="#1f2933" text-anchor="start">pr_usrreq: from the socket</text>
+<text x="648" y="149" font-size="11.5" fill="#1f2933" text-anchor="start">pr_input: from IP</text>
+<text x="648" y="166" font-size="11.5" fill="#1f2933" text-anchor="start">pr_slowtimo: timers</text>
+<rect x="940" y="70" width="210" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1045.0" y="89" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">domain</text>
+<path d="M940 98h210" stroke="#1f2933"/>
+<text x="948" y="115" font-size="11.5" fill="#1f2933" text-anchor="start">dom_family: Internet</text>
+<text x="948" y="132" font-size="11.5" fill="#1f2933" text-anchor="start">dom_protosw</text>
+<rect x="30" y="300" width="200" height="138" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="130.0" y="319" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">sockbuf</text>
+<path d="M30 328h200" stroke="#1f2933"/>
+<text x="38" y="345" font-size="11.5" fill="#1f2933" text-anchor="start">sb_cc: bytes in it</text>
+<text x="38" y="362" font-size="11.5" fill="#1f2933" text-anchor="start">sb_hiwat: most bytes</text>
+<text x="38" y="379" font-size="11.5" fill="#1f2933" text-anchor="start">sb_mbcnt: memory used</text>
+<text x="38" y="396" font-size="11.5" fill="#1f2933" text-anchor="start">sb_mbmax: most memory</text>
+<text x="38" y="413" font-size="11.5" fill="#1f2933" text-anchor="start">sb_sel: who is in select</text>
+<text x="38" y="430" font-size="11.5" fill="#1f2933" text-anchor="start">sb_mb</text>
+<rect x="30" y="530" width="200" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="130.0" y="549" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">mbuf</text>
+<path d="M30 558h200" stroke="#1f2933"/>
+<text x="38" y="575" font-size="11.5" fill="#1f2933" text-anchor="start">m_len: bytes in it</text>
+<text x="38" y="592" font-size="11.5" fill="#1f2933" text-anchor="start">m_dat: the data</text>
+<rect x="320" y="340" width="200" height="121" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="420.0" y="359" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">inpcb</text>
+<path d="M320 368h200" stroke="#1f2933"/>
+<text x="328" y="385" font-size="11.5" fill="#1f2933" text-anchor="start">inp_laddr, inp_lport: here</text>
+<text x="328" y="402" font-size="11.5" fill="#1f2933" text-anchor="start">inp_faddr, inp_fport: there</text>
+<text x="328" y="419" font-size="11.5" fill="#1f2933" text-anchor="start">inp_socket</text>
+<text x="328" y="436" font-size="11.5" fill="#1f2933" text-anchor="start">inp_ppcb</text>
+<text x="328" y="453" font-size="11.5" fill="#1f2933" text-anchor="start">inp_route</text>
+<rect x="640" y="260" width="190" height="172" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="735.0" y="279" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">tcpcb</text>
+<path d="M640 288h190" stroke="#1f2933"/>
+<text x="648" y="305" font-size="11.5" fill="#1f2933" text-anchor="start">t_state</text>
+<text x="648" y="322" font-size="11.5" fill="#1f2933" text-anchor="start">t_timer[4]</text>
+<text x="648" y="339" font-size="11.5" fill="#1f2933" text-anchor="start">t_maxseg: largest piece</text>
+<text x="648" y="356" font-size="11.5" fill="#1f2933" text-anchor="start">snd_una, snd_nxt: sent</text>
+<text x="648" y="373" font-size="11.5" fill="#1f2933" text-anchor="start">rcv_nxt: received</text>
+<text x="648" y="390" font-size="11.5" fill="#1f2933" text-anchor="start">snd_wnd, snd_cwnd</text>
+<text x="648" y="407" font-size="11.5" fill="#1f2933" text-anchor="start">t_srtt: time of an answer</text>
+<text x="648" y="424" font-size="11.5" fill="#1f2933" text-anchor="start">t_template: the head</text>
+<rect x="640" y="500" width="190" height="104" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="735.0" y="519" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">rtentry</text>
+<path d="M640 528h190" stroke="#1f2933"/>
+<text x="648" y="545" font-size="11.5" fill="#1f2933" text-anchor="start">rt_dst: where to</text>
+<text x="648" y="562" font-size="11.5" fill="#1f2933" text-anchor="start">rt_gateway: over whom</text>
+<text x="648" y="579" font-size="11.5" fill="#1f2933" text-anchor="start">rt_flags</text>
+<text x="648" y="596" font-size="11.5" fill="#1f2933" text-anchor="start">rt_ifp</text>
+<rect x="940" y="500" width="210" height="121" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1045.0" y="519" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">ifnet</text>
+<path d="M940 528h210" stroke="#1f2933"/>
+<text x="948" y="545" font-size="11.5" fill="#1f2933" text-anchor="start">if_name, if_unit: sl0</text>
+<text x="948" y="562" font-size="11.5" fill="#1f2933" text-anchor="start">if_mtu: largest packet</text>
+<text x="948" y="579" font-size="11.5" fill="#1f2933" text-anchor="start">if_snd: output queue</text>
+<text x="948" y="596" font-size="11.5" fill="#1f2933" text-anchor="start">if_output: sends</text>
+<text x="948" y="613" font-size="11.5" fill="#1f2933" text-anchor="start">if_addrlist</text>
+<rect x="940" y="330" width="210" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1045.0" y="349" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">ifaddr</text>
+<path d="M940 358h210" stroke="#1f2933"/>
+<text x="948" y="375" font-size="11.5" fill="#1f2933" text-anchor="start">ifa_addr: address here</text>
+<text x="948" y="392" font-size="11.5" fill="#1f2933" text-anchor="start">ifa_dstaddr: the other end</text>
+<path d="M200 115L312 115" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M320 115L312 111L312 119Z" fill="#1f2933"/>
+<text x="312" y="108" font-size="11" fill="#1f2933" text-anchor="end">1</text>
+<path d="M520 150L632 150" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M640 150L632 146L632 154Z" fill="#1f2933"/>
+<text x="632" y="143" font-size="11" fill="#1f2933" text-anchor="end">1</text>
+<path d="M830 110L932 110" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M940 110L932 106L932 114Z" fill="#1f2933"/>
+<text x="932" y="103" font-size="11" fill="#1f2933" text-anchor="end">1</text>
+<path d="M420 233L420 332" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M420 225L416 233L424 233Z" fill="#1f2933"/>
+<path d="M420 340L416 332L424 332Z" fill="#1f2933"/>
+<text x="430" y="330" font-size="11" fill="#1f2933" text-anchor="start">1</text>
+<path d="M528 440L580 440L580 350L632 350" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M520 440L528 436L528 444Z" fill="#1f2933"/>
+<path d="M640 350L632 346L632 354Z" fill="#1f2933"/>
+<text x="632" y="343" font-size="11" fill="#1f2933" text-anchor="end">1</text>
+<path d="M420 461L420 560L632 560" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M640 560L632 556L632 564Z" fill="#1f2933"/>
+<text x="632" y="553" font-size="11" fill="#1f2933" text-anchor="end">0..1</text>
+<path d="M830 560L932 560" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M940 560L932 556L932 564Z" fill="#1f2933"/>
+<text x="932" y="553" font-size="11" fill="#1f2933" text-anchor="end">1</text>
+<path d="M1045 500L1045 408" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1045 400L1041 408L1049 408Z" fill="#1f2933"/>
+<text x="1055" y="416" font-size="11" fill="#1f2933" text-anchor="start">1..*</text>
+<path d="M130 438L130 522" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M130 530L126 522L134 522Z" fill="#1f2933"/>
+<text x="140" y="520" font-size="11" fill="#1f2933" text-anchor="start">*</text>
+<path d="M360 241L360 270L130 270L130 292" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M130 300L126 292L134 292Z" fill="#1f2933"/>
+<path d="M360 225l7 8l-7 8l-7 -8Z" fill="#1f2933"/>
+<text x="140" y="290" font-size="11" fill="#1f2933" text-anchor="start">2: so_snd, so_rcv</text>
+<path d="M30 665L72 665" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80 665L72 661L72 669Z" fill="#1f2933"/>
+<text x="90" y="669" font-size="11" fill="#1f2933" text-anchor="start">points to (1: one, 0..1: one or none, 1..*: one or more, *: any number)</text>
+<path d="M515 657l7 8l-7 8l-7 -8Z" fill="#1f2933"/>
+<text x="530" y="669" font-size="11" fill="#1f2933" text-anchor="start">is part of it</text>
+<rect x="640" y="657" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="667" y="669" font-size="11" fill="#1f2933" text-anchor="start">our kernel</text>
+<rect x="750" y="657" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="777" y="669" font-size="11" fill="#1f2933" text-anchor="start">network of BSD</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="330" viewBox="0 0 1180 330" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1180" height="330" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">One mbuf, 128 bytes: 2.11BSD and ours</text>
+<text x="20" y="110" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">2.11BSD</text>
+<text x="20" y="127" font-size="11" fill="#5f6b78" text-anchor="start">pointers of 2 bytes</text>
+<rect x="190" y="90" width="62" height="44" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="221.0" y="117" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_next</text>
+<text x="191" y="147" font-size="10" fill="#5f6b78" text-anchor="start">0</text>
+<rect x="252" y="90" width="62" height="44" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="283.0" y="117" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_off</text>
+<text x="253" y="147" font-size="10" fill="#5f6b78" text-anchor="start">2</text>
+<rect x="314" y="90" width="62" height="44" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="345.0" y="117" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_len</text>
+<text x="315" y="147" font-size="10" fill="#5f6b78" text-anchor="start">4</text>
+<rect x="376" y="90" width="62" height="44" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="407.0" y="117" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_type</text>
+<text x="377" y="147" font-size="10" fill="#5f6b78" text-anchor="start">6</text>
+<rect x="438" y="90" width="650" height="44" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="763.0" y="117" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">m_dat: 118 bytes for data</text>
+<text x="439" y="147" font-size="10" fill="#5f6b78" text-anchor="start">8</text>
+<rect x="1088" y="90" width="62" height="44" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1119.0" y="117" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_act</text>
+<text x="1089" y="147" font-size="10" fill="#5f6b78" text-anchor="start">126</text>
+<text x="20" y="215" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">ZEUS and WEGA 4.0</text>
+<text x="20" y="232" font-size="11" fill="#5f6b78" text-anchor="start">pointers of 4 bytes</text>
+<rect x="190" y="195" width="100" height="44" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="240.0" y="222" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_next</text>
+<text x="191" y="252" font-size="10" fill="#5f6b78" text-anchor="start">0</text>
+<rect x="290" y="195" width="62" height="44" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="321.0" y="222" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_off</text>
+<text x="291" y="252" font-size="10" fill="#5f6b78" text-anchor="start">4</text>
+<rect x="352" y="195" width="62" height="44" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="383.0" y="222" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_len</text>
+<text x="353" y="252" font-size="10" fill="#5f6b78" text-anchor="start">6</text>
+<rect x="414" y="195" width="62" height="44" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="445.0" y="222" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_type</text>
+<text x="415" y="252" font-size="10" fill="#5f6b78" text-anchor="start">8</text>
+<rect x="476" y="195" width="574" height="44" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="763.0" y="222" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">m_dat: 114 bytes for data</text>
+<text x="477" y="252" font-size="10" fill="#5f6b78" text-anchor="start">10</text>
+<rect x="1050" y="195" width="100" height="44" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1100.0" y="222" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">m_act</text>
+<text x="1051" y="252" font-size="10" fill="#5f6b78" text-anchor="start">124</text>
+<text x="20" y="56" font-size="11" fill="#5f6b78" text-anchor="start">Below the fields: at which byte each begins. The small fields are drawn wider than they are.</text>
+<rect x="20" y="284" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="47" y="296" font-size="11" fill="#1f2933" text-anchor="start">pointer: m_next the next mbuf of the same packet, m_act the next packet</text>
+<rect x="470" y="284" width="20" height="15" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="497" y="296" font-size="11" fill="#1f2933" text-anchor="start">numbers: where the data begin, how many, what they are</text>
+<rect x="850" y="284" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="877" y="296" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+</svg>

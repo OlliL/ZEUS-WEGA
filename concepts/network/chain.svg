@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="420" viewBox="0 0 1180 420" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1180" height="420" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Two packets in the receive buffer of a UDP socket: object diagram</text>
+<rect x="30" y="80" width="180" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="120.0" y="99" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">so_rcv : sockbuf</text>
+<path d="M66 102h109" stroke="#1f2933"/>
+<path d="M30 108h180" stroke="#1f2933"/>
+<text x="38" y="125" font-size="11.5" fill="#1f2933" text-anchor="start">sb_cc = 1006</text>
+<text x="38" y="142" font-size="11.5" fill="#1f2933" text-anchor="start">sb_mb</text>
+<rect x="320" y="80" width="180" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="410.0" y="99" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">: mbuf</text>
+<path d="M390 102h41" stroke="#1f2933"/>
+<path d="M320 108h180" stroke="#1f2933"/>
+<text x="328" y="125" font-size="11.5" fill="#1f2933" text-anchor="start">m_len = 16</text>
+<text x="328" y="142" font-size="11.5" fill="#1f2933" text-anchor="start">address of the sender</text>
+<rect x="610" y="80" width="180" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="700.0" y="99" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">: mbuf</text>
+<path d="M680 102h41" stroke="#1f2933"/>
+<path d="M610 108h180" stroke="#1f2933"/>
+<text x="618" y="125" font-size="11.5" fill="#1f2933" text-anchor="start">m_len = 114</text>
+<text x="618" y="142" font-size="11.5" fill="#1f2933" text-anchor="start">data</text>
+<rect x="900" y="80" width="180" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="990.0" y="99" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">: mbuf</text>
+<path d="M970 102h41" stroke="#1f2933"/>
+<path d="M900 108h180" stroke="#1f2933"/>
+<text x="908" y="125" font-size="11.5" fill="#1f2933" text-anchor="start">m_len = 60</text>
+<text x="908" y="142" font-size="11.5" fill="#1f2933" text-anchor="start">data, the rest</text>
+<rect x="320" y="250" width="180" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="410.0" y="269" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">: mbuf</text>
+<path d="M390 272h41" stroke="#1f2933"/>
+<path d="M320 278h180" stroke="#1f2933"/>
+<text x="328" y="295" font-size="11.5" fill="#1f2933" text-anchor="start">m_len = 16</text>
+<text x="328" y="312" font-size="11.5" fill="#1f2933" text-anchor="start">address of the sender</text>
+<rect x="610" y="250" width="180" height="70" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="700.0" y="269" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">: mbuf</text>
+<path d="M680 272h41" stroke="#1f2933"/>
+<path d="M610 278h180" stroke="#1f2933"/>
+<text x="618" y="295" font-size="11.5" fill="#1f2933" text-anchor="start">m_len = 800</text>
+<text x="618" y="312" font-size="11.5" fill="#1f2933" text-anchor="start">m_off: to the cluster</text>
+<rect x="900" y="250" width="180" height="53" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="990.0" y="269" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">: cluster, 1024 bytes</text>
+<path d="M919 272h143" stroke="#1f2933"/>
+<path d="M900 278h180" stroke="#1f2933"/>
+<text x="908" y="295" font-size="11.5" fill="#1f2933" text-anchor="start">800 bytes of data</text>
+<path d="M210 115L312 115" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M320 115L312 111L312 119Z" fill="#1f2933"/>
+<text x="262" y="108" font-size="11" fill="#5f6b78" text-anchor="middle">sb_mb</text>
+<path d="M500 115L602 115" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M610 115L602 111L602 119Z" fill="#1f2933"/>
+<text x="552" y="108" font-size="11" fill="#5f6b78" text-anchor="middle">m_next</text>
+<path d="M790 115L892 115" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M900 115L892 111L892 119Z" fill="#1f2933"/>
+<text x="842" y="108" font-size="11" fill="#5f6b78" text-anchor="middle">m_next</text>
+<path d="M500 285L602 285" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M610 285L602 281L602 289Z" fill="#1f2933"/>
+<text x="552" y="278" font-size="11" fill="#5f6b78" text-anchor="middle">m_next</text>
+<path d="M790 285L892 285" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M900 285L892 281L892 289Z" fill="#1f2933"/>
+<text x="842" y="278" font-size="11" fill="#5f6b78" text-anchor="middle">m_off</text>
+<path d="M410 150L410 242" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M410 250L406 242L414 242Z" fill="#1f2933"/>
+<text x="420" y="205" font-size="11" fill="#5f6b78" text-anchor="start">m_act: the next packet</text>
+<text x="30" y="200" font-size="11.5" fill="#1f2933" text-anchor="start">first packet: 174 bytes</text>
+<text x="30" y="300" font-size="11.5" fill="#1f2933" text-anchor="start">second packet: 800 bytes</text>
+<path d="M30 385L72 385" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80 385L72 381L72 389Z" fill="#1f2933"/>
+<text x="90" y="389" font-size="11" fill="#1f2933" text-anchor="start">points to</text>
+<rect x="170" y="377" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="197" y="389" font-size="11" fill="#1f2933" text-anchor="start">mbuf, 128 bytes</text>
+<rect x="310" y="377" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="337" y="389" font-size="11" fill="#1f2933" text-anchor="start">cluster, 1024 bytes, for larger pieces</text>
+</svg>

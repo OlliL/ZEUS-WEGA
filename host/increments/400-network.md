@@ -567,6 +567,8 @@ What the machine does when a port is read where no card is, is open: the driver 
 
 - 2026-12-25 (owner): the port is prepared on a branch and in a worktree of its own, beside the work on 3.21; the branch is `zeus40`. SLIP is the first interface. A detailed concept comes before any code.
 
+- 2026-12-26, found while writing part 6 of the concept: `IFQ_MAXLEN` 15 as for the PDP-11 (50 packets could take all mbufs). A connected TCP socket takes 4 mbufs, not 3 (`t_template`). `MGET` tests the priority of the PDP-11
+  (`ms & 0340`) to decide whether the protocols may be asked to give memory back: here that must ask whether interrupts were on. No `sysctl`: its values are fixed at the build; IP passes on packets as in BSD (`ipforwarding` 1).
 - 2026-12-26 (owner): SLIP and CSLIP, chosen by the administrator for each line. The terminal driver stays in C; assembler only for few small functions such as `in_cksum`.
 - 2026-12-26 (owner): SLIP sends packets of at most 296 bytes.
 - 2026-12-26 (owner): the input of the network runs in a process of the kernel (`netproc`), limited so that programs still run; the kernel stack of each process grows by 512 bytes (`USIZE` 14).

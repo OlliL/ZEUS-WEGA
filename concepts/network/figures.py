@@ -707,7 +707,172 @@ def flows():
         ('call', 'Y', 'L', 'the line is complete'), ('on', 'L'), ('data', 'Y', 'L', 'read: the line'), ('data', 'L', 'Y', 'output'), ('off', 'L'), ('note', 'Y', 'then to telnetd, as', 'the echo before')), 195)
 
 
+
+def uml(g, x, y, w, fill, name, fields, obj=False):
+    """A class (name, fields) or an object (name underlined, values); returns the height."""
+    h = 36 + 17 * len(fields)
+    g.rect(x, y, w, h, fill)
+    g.text(x + w / 2, y + 19, name, 12.5, anchor='middle', bold=True)
+    if obj:
+        n = len(name) * 3.4
+        g.o.append(f'<path d="M{x + w / 2 - n:.0f} {y + 22}h{2 * n:.0f}" stroke="{INK}"/>')
+    g.o.append(f'<path d="M{x} {y + 28}h{w}" stroke="{INK}"/>')
+    for k, f in enumerate(fields):
+        g.text(x + 8, y + 45 + 17 * k, f, 11.5)
+    return h
+
+
+def connection():
+    g = Svg(1200, 690, 'What belongs to a connection by TCP: class diagram')
+    A, B, C, D = 30, 320, 640, 940
+    uml(g, A, 70, 170, KERN, 'file', ['f_type: a socket', 'f_socket'])
+    uml(g, B, 70, 200, NET, 'socket', ['so_state: connected ...', 'so_options', 'so_error', 'so_proto', 'so_pcb', 'so_q0, so_q: waiting', 'so_snd, so_rcv'])
+    uml(g, C, 70, 190, NET, 'protosw', ['pr_type: stream ...', 'pr_usrreq: from the socket', 'pr_input: from IP', 'pr_slowtimo: timers'])
+    uml(g, D, 70, 210, NET, 'domain', ['dom_family: Internet', 'dom_protosw'])
+    uml(g, A, 300, 200, NET, 'sockbuf', ['sb_cc: bytes in it', 'sb_hiwat: most bytes', 'sb_mbcnt: memory used', 'sb_mbmax: most memory', 'sb_sel: who is in select', 'sb_mb'])
+    uml(g, A, 530, 200, NET, 'mbuf', ['m_len: bytes in it', 'm_dat: the data'])
+    uml(g, B, 340, 200, NET, 'inpcb', ['inp_laddr, inp_lport: here', 'inp_faddr, inp_fport: there', 'inp_socket', 'inp_ppcb', 'inp_route'])
+    uml(g, C, 260, 190, NET, 'tcpcb', ['t_state', 't_timer[4]', 't_maxseg: largest piece', 'snd_una, snd_nxt: sent', 'rcv_nxt: received', 'snd_wnd, snd_cwnd', 't_srtt: time of an answer', 't_template: the head'])
+    uml(g, C, 500, 190, NET, 'rtentry', ['rt_dst: where to', 'rt_gateway: over whom', 'rt_flags', 'rt_ifp'])
+    uml(g, D, 500, 210, NET, 'ifnet', ['if_name, if_unit: sl0', 'if_mtu: largest packet', 'if_snd: output queue', 'if_output: sends', 'if_addrlist'])
+    uml(g, D, 330, 210, NET, 'ifaddr', ['ifa_addr: address here', 'ifa_dstaddr: the other end'])
+
+    def to(pts, m, mx, my, anchor='end', both=False):
+        g.line(pts, start=both)
+        g.text(mx, my, m, 11, anchor=anchor)
+
+    def part(x, y):                                 # composition: the filled diamond at the owner
+        g.o.append(f'<path d="M{x} {y}l7 8l-7 8l-7 -8Z" fill="{INK}"/>')
+    to([(A + 170, 115), (B, 115)], '1', B - 8, 108)
+    to([(B + 200, 150), (C, 150)], '1', C - 8, 143)
+    to([(C + 190, 110), (D, 110)], '1', D - 8, 103)
+    to([(B + 100, 225), (B + 100, 340)], '1', B + 110, 330, 'start', True)
+    to([(B + 200, 440), (C - 60, 440), (C - 60, 350), (C, 350)], '1', C - 8, 343, both=True)
+    to([(B + 100, 461), (B + 100, 560), (C, 560)], '0..1', C - 8, 553)
+    to([(C + 190, 560), (D, 560)], '1', D - 8, 553)
+    to([(D + 105, 500), (D + 105, 400)], '1..*', D + 115, 416, 'start')
+    to([(A + 100, 438), (A + 100, 530)], '*', A + 110, 520, 'start')
+    g.line([(B + 40, 241), (B + 40, 270), (A + 100, 270), (A + 100, 300)])
+    part(B + 40, 225)
+    g.text(A + 110, 290, '2: so_snd, so_rcv', 11)
+    y = 665
+    g.line([(30, y), (80, y)])
+    g.text(90, y + 4, 'points to (1: one, 0..1: one or none, 1..*: one or more, *: any number)', 11)
+    part(515, y - 8)
+    g.text(530, y + 4, 'is part of it', 11)
+    for x, c, t in ((640, KERN, 'our kernel'), (750, NET, 'network of BSD')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('connection.svg')
+
+
+def mbuf():
+    g = Svg(1180, 330, 'One mbuf, 128 bytes: 2.11BSD and ours')
+    X, W = 190, 960
+    rows = (('2.11BSD', 'pointers of 2 bytes', ((2, 'm_next', KERN), (2, 'm_off', OUT), (2, 'm_len', OUT), (2, 'm_type', OUT), (118, 'm_dat: 118 bytes for data', NET), (2, 'm_act', KERN))),
+            ('ZEUS and WEGA 4.0', 'pointers of 4 bytes', ((4, 'm_next', KERN), (2, 'm_off', OUT), (2, 'm_len', OUT), (2, 'm_type', OUT), (114, 'm_dat: 114 bytes for data', NET), (4, 'm_act', KERN))))
+    for r, (name, sub, parts) in enumerate(rows):
+        y = 90 + 105 * r
+        g.text(20, y + 20, name, 13, bold=True)
+        g.text(20, y + 37, sub, 11, SOFT)
+        x = X
+        at = 0
+        small = {2: 62, 4: 100}                         # drawn wider than they are, so that the names fit
+        for n, t, c in parts:
+            w = small.get(n) or W - sum(small.get(q[0], 0) for q in parts)
+            g.rect(x, y, w, 44, c)
+            g.text(x + w / 2, y + 27, t, 13 if n > 100 else 12, anchor='middle', bold=True)
+            g.text(x + 1, y + 57, str(at), 10, SOFT)
+            x += w
+            at += n
+    g.text(20, 56, 'Below the fields: at which byte each begins. The small fields are drawn wider than they are.', 11, SOFT)
+    y = 292
+    for x, c, t in ((20, KERN, 'pointer: m_next the next mbuf of the same packet, m_act the next packet'), (470, OUT, 'numbers: where the data begin, how many, what they are'), (850, NET, 'data')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('mbuf.svg')
+
+
+def chain():
+    g = Svg(1180, 420, 'Two packets in the receive buffer of a UDP socket: object diagram')
+    uml(g, 30, 80, 180, NET, 'so_rcv : sockbuf', ['sb_cc = 1006', 'sb_mb'], True)
+    uml(g, 320, 80, 180, NET, ': mbuf', ['m_len = 16', 'address of the sender'], True)
+    uml(g, 610, 80, 180, NET, ': mbuf', ['m_len = 114', 'data'], True)
+    uml(g, 900, 80, 180, NET, ': mbuf', ['m_len = 60', 'data, the rest'], True)
+    uml(g, 320, 250, 180, NET, ': mbuf', ['m_len = 16', 'address of the sender'], True)
+    uml(g, 610, 250, 180, NET, ': mbuf', ['m_len = 800', 'm_off: to the cluster'], True)
+    uml(g, 900, 250, 180, KERN, ': cluster, 1024 bytes', ['800 bytes of data'], True)
+    for x, y, t in ((210, 115, 'sb_mb'), (500, 115, 'm_next'), (790, 115, 'm_next'), (500, 285, 'm_next'), (790, 285, 'm_off')):
+        g.line([(x, y), (x + 110, y)])
+        g.text(x + 52, y - 7, t, 11, SOFT, 'middle')
+    g.line([(410, 150), (410, 250)])
+    g.text(420, 205, 'm_act: the next packet', 11, SOFT)
+    g.text(30, 200, 'first packet: 174 bytes', 11.5)
+    g.text(30, 300, 'second packet: 800 bytes', 11.5)
+    g.line([(30, 385), (80, 385)])
+    g.text(90, 389, 'points to', 11)
+    for x, c, t in ((170, NET, 'mbuf, 128 bytes'), (310, KERN, 'cluster, 1024 bytes, for larger pieces')):
+        g.rect(x, 377, 20, 15, c)
+        g.text(x + 27, 389, t, 11)
+    g.save('chain.svg')
+
+
+def states():
+    g = Svg(1180, 800, 'The states of a connection by TCP: state diagram')
+    L, M, R, w, h = 210, 590, 970, 170, 40
+    for x, y, a, b, t in ((20, 50, 1140, 312, 'opening'), (20, 395, 360, 335, 'we close first'), (400, 395, 380, 335, 'both close at once; the last wait'), (800, 395, 360, 335, 'the other side closes first')):
+        g.rect(x, y, a, b, 'none', SOFT, 1.2, r=6, dash='7 4')
+        g.text(x + 10, y + 18, t, 12, SOFT, bold=True)
+
+    def st(x, y, n, s=''):
+        g.rect(x - w / 2, y - h / 2, w, h, NET, r=14)
+        g.text(x, y + (4 if not s else -1), n, 12.5, anchor='middle', bold=True)
+        if s:
+            g.text(x, y + 13, s, 10, SOFT, 'middle')
+
+    def tr(pts, x, y, lines, anchor='start'):
+        g.line(pts)
+        for k, t in enumerate(lines):
+            g.text(x, y + 14 * k, t, 11, anchor=anchor)
+    g.o.append(f'<circle cx="{M}" cy="75" r="8" fill="{INK}"/>')
+    g.line([(M, 83), (M, 105)])
+    st(M, 125, 'CLOSED')
+    st(L, 215, 'LISTEN', 'waits for others')
+    st(R, 215, 'SYN_SENT', 'has asked')
+    st(L, 335, 'SYN_RECEIVED', 'was asked')
+    st(M, 335, 'ESTABLISHED', 'data in both directions')
+    st(L, 455, 'FIN_WAIT_1', 'said that it is finished')
+    st(L, 575, 'FIN_WAIT_2', 'waits for the other side')
+    st(M, 535, 'CLOSING')
+    st(M, 685, 'TIME_WAIT', 'waits for late packets')
+    st(R, 455, 'CLOSE_WAIT', 'the program must close')
+    st(R, 575, 'LAST_ACK')
+    g.o.append(f'<circle cx="{R}" cy="685" r="11" fill="none" stroke="{INK}" stroke-width="1.5"/><circle cx="{R}" cy="685" r="6" fill="{INK}"/>')
+    g.text(R + 20, 689, 'connection gone', 11)
+    tr([(M - 85, 125), (L, 125), (L, 195)], 330, 118, ['program: listen'])
+    tr([(M + 85, 125), (R, 125), (R, 195)], 715, 118, ['program: connect / SYN'])
+    tr([(L, 235), (L, 315)], L + 10, 272, ['SYN / SYN, ACK', '(a new socket)'])
+    tr([(R, 235), (R, 335), (M + 85, 335)], 790, 328, ['SYN, ACK / ACK'])
+    tr([(L + 85, 335), (M - 85, 335)], 385, 328, ['ACK'])
+    tr([(M - 40, 355), (M - 40, 384), (L, 384), (L, 435)], 225, 378, ['program: close / FIN'])
+    tr([(M + 40, 355), (M + 40, 384), (R, 384), (R, 435)], 715, 378, ['FIN / ACK'])
+    tr([(L, 475), (L, 555)], L + 10, 515, ['ACK of our FIN'])
+    tr([(L + 85, 455), (M, 455), (M, 515)], 420, 448, ['FIN / ACK'])
+    tr([(M, 555), (M, 665)], M + 10, 612, ['ACK of our FIN'])
+    tr([(L, 595), (L, 685), (M - 85, 685)], 220, 678, ['FIN / ACK'])
+    tr([(M + 85, 685), (R - 11, 685)], 810, 678, ['after 60 seconds'])
+    tr([(R, 475), (R, 555)], R + 10, 515, ['program: close / FIN'])
+    tr([(R, 595), (R, 674)], R + 10, 635, ['ACK of our FIN'])
+    g.text(20, 760, 'Text at an arrow: what happens / what TCP sends then. SYN, ACK and FIN are marks in the head of a packet: "I want to connect", "I have received", "I am finished".', 11.5)
+    g.text(20, 780, 'Not drawn: a refusal (RST) or the end of all tries leads from every state to the end; two machines that call each other at the same moment.', 11.5, SOFT)
+    g.save('tcp_states.svg')
+
+
 if __name__ == '__main__':
+    connection()
+    mbuf()
+    chain()
+    states()
     flows()
     inside()
     segments()

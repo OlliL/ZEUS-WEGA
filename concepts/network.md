@@ -11,10 +11,10 @@ Measurements and the way to each decision are in `host/increments/400-network.md
 | [2 Black box](#2-black-box) | What can the system do, seen from outside? | accepted 2026-12-26 |
 | [3 BSD and ours](#3-bsd-and-ours) | Where is the network joined to the kernel, there and here? | accepted 2026-12-26 |
 | [4 Grey box](#4-grey-box) | Which building blocks are there, and where do they touch the old kernel? | accepted 2026-12-26 |
-| [5 Sequences](#5-sequences) | What happens, in which order? | in review |
-| 6 White box | What does each block look like inside? | to be written |
+| [5 Sequences](#5-sequences) | What happens, in which order? | accepted 2026-12-26 |
+| [6 White box](#6-white-box) | What does each block look like inside? | 6.1 to 6.7 in review; the second half to be written |
 | 7 Decisions | Why this way, and what was rejected? | to be written |
-| [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | in review; results after the implementation |
+| [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | accepted 2026-12-26; results after the implementation |
 | 9 Test, source tree, implementation | How is it tested, where does it stand, in which steps is it built? | to be written |
 
 ## 1 Introduction
@@ -417,6 +417,186 @@ What can go differently:
 This is the most frequent case, and the most expensive for its size: for one character two packets go over the line, and the CPU changes between `netproc` and `telnetd`. With SLIP and 9600 baud both packets
 together take about a tenth of a second on the line (40 bytes of heads and 1 byte of data each). How fast it feels on the real machine must be measured.
 What can be done about it is in part 8.
+
+## 6 White box
+
+Each block from inside: its task, its data, how it works, and what is different from BSD. Every chapter can be read alone. This half has the blocks that come from BSD nearly unchanged; the second half has SLIP, ARP and Ethernet, and what is ours:
+`netproc`, pseudo terminal, `select`, signals and the system calls.
+
+### 6.1 The data of a connection
+
+![Class diagram: what belongs to a connection by TCP](network/connection.svg)
+
+- The **socket** is the side of the program: state, buffers, and which protocol it uses.
+- **inpcb** says who talks to whom: address and port here, address and port there. By these four numbers a received packet finds its connection.
+- **tcpcb** is the memory of TCP: what was sent, what is confirmed, which timers run. UDP has none.
+- **protosw** is the table of the protocols. Only through it do the sockets know TCP or UDP. So a new protocol needs a new row, not a change of the sockets.
+- The **way** (`rtentry`) is looked up once and kept, so not every packet has to search.
+
+Socket, inpcb, tcpcb and the ways are not in tables of a fixed size: each takes one mbuf, and gives it back at the end. The largest, tcpcb, has 106 bytes; 114 fit. The number of connections is limited only by the mbufs.
+
+### 6.2 Sockets
+
+| | |
+|---|---|
+| Task | What all protocols have in common: making and closing a connection, the two buffers, waiting |
+| Files | `uipc_syscalls.c` (system calls), `uipc_socket.c` (work for the program), `uipc_socket2.c` (buffers, waking), `sys_socket.c` (the socket as a file), `uipc_domain.c` (list of the protocols) |
+| Called by | The system calls; TCP and UDP when something has come |
+
+**The buffers.** Each socket has one for sending and one for receiving:
+
+| | Send | Receive |
+|---|---|---|
+| TCP | 4096 bytes | 4096 bytes |
+| UDP | 2048: the largest packet | about 4 KB |
+
+- A program that writes faster than the line sleeps when the send buffer is full. A program that reads sleeps when the receive buffer is empty.
+- Two things are counted: the bytes of data, and the memory they take (at most twice as much). So a thousand packets of one byte cannot use up the mbufs.
+- TCP tells the other side how much room is left in the receive buffer. So nobody sends more than fits, also when the program here does not read.
+
+**Waiting for connections.** A socket after `listen` never carries data. It has two queues: `so_q0` for connections that are just being made, `so_q` for those that are ready. `accept` takes the first one from `so_q`. When both together are full (about one and a
+half times the number given to `listen`, which is at most 5), further requests are dropped; the other machine asks again by itself.
+
+**Closing.** `close` comes back at once. The socket lives on without a file until TCP has sent the rest and the other side has confirmed the end.
+
+**Different from BSD:**
+
+- `uipc_syscalls.c` is compiled in two halves, as it is too large for the compiler.
+- Waking, sleeping and signals go through the macros of BSD, which call our kernel directly.
+
+### 6.3 mbufs
+
+| | |
+|---|---|
+| Task | The memory for all data of the network: packets, connections, ways |
+| Files | `uipc_mbuf.c`, `mbuf.h` |
+| Called by | All blocks of the network, also from interrupts |
+
+![Memory layout: one mbuf in BSD and ours](network/mbuf.svg)
+
+An mbuf always has 128 bytes. Our pointers are twice as long, so 4 bytes less are left for data. `m_off` says where in it the data begin. So a head can be put in front or taken away without moving the data: from the socket down to SLIP
+nothing is copied only because a head is added.
+
+Longer data are chained. For large pieces there are clusters of 1024 bytes:
+
+![Object diagram: two packets in a receive buffer](network/chain.svg)
+
+**How much there is.** BSD has 170 mbufs and 12 clusters, about 34 KB. Where they go (estimated):
+
+| Use | mbufs |
+|---|---|
+| A service waiting by TCP, such as telnet or ftp in `inetd` | 3 |
+| A connection by TCP | 4: socket, inpcb, tcpcb, prepared head |
+| 8 logins by telnet, without data | 32 |
+| A full receive buffer of 4096 bytes, from packets of 256 bytes | about 48 |
+
+So three programs that do not read can take most of what is free. BSD lives with the same number; ours is a constant in `sysparm.h`, and segment 13 has room for more. The right number is measured.
+
+**When there are none left:**
+
+- A program sleeps until one comes back.
+- An interrupt and `netproc` never wait: the packet is dropped and counted. TCP sends it again.
+- Before a program goes to sleep, IP gives back the parts of packets that are not complete.
+
+**Different from BSD:**
+
+- The macros that calculate with addresses (`mtod`, `dtom` ...) are written for segments. `dtom` finds the mbuf that belongs to a piece of data by rounding the address down to 128. This is right only because all mbufs lie in one segment.
+- Whether interrupts were on before is asked in our way, as the CPU has no levels of priority: only then may the memory be cleaned up.
+
+### 6.4 TCP
+
+| | |
+|---|---|
+| Task | A safe connection: all data, once, in the right order |
+| Files | `tcp_input.c` (received), `tcp_output.c` (sending), `tcp_timer.c`, `tcp_usrreq.c` (from the socket), `tcp_subr.c` |
+| Called by | Sockets (`tcp_usrreq`), IP (`tcp_input`), timers |
+
+![State diagram: a connection by TCP](network/tcp_states.svg)
+
+`netstat` shows these names. What they mean in practice:
+
+- Many connections in **CLOSE_WAIT**: a program here does not close. That is a fault of the program.
+- **TIME_WAIT** is normal: for 60 seconds late packets of the old connection are caught. It costs its mbufs that long.
+- **FIN_WAIT_2** ends after 30 seconds, when the other side never closes. That is new in patch 500 and matters for a server with little memory.
+
+**Sending** (`tcp_output`). It is called when the program has written, when something was confirmed and when a timer has run out. It decides each time whether a packet is worth it:
+
+- A full packet goes at once (256 bytes of data with SLIP).
+- Less goes at once if nothing is still unconfirmed; otherwise it waits for the confirmation and collects. So quick typing makes fewer packets.
+- Never more than the other side has room for, and never more than the line has taken so far without a loss.
+
+**Receiving** (`tcp_input`). Find the connection, check, take the confirmation into account, hand over the data. A packet that comes too early is kept until the gap is filled.
+
+**The four timers** of each connection, counted twice a second:
+
+| Timer | Does |
+|---|---|
+| Repeat | Sends again what was not confirmed (5.4) |
+| Ask | The other side has no room: asks from time to time whether there is some again, from 5 to 60 seconds apart |
+| Alive | Gives up after 75 seconds while connecting. Later only if the program wants it: after two hours of silence, asks whether the other side is still there |
+| End | Waits in TIME_WAIT and FIN_WAIT_2 |
+
+**Different from BSD:** some casts between pointer and number, short names for the linker. The logic is not touched.
+
+### 6.5 IP, ICMP, raw IP
+
+| | |
+|---|---|
+| Task | Single packets: to the right interface, to the right protocol |
+| Files | `ip_input.c`, `ip_output.c`, `ip_icmp.c`, `raw_ip.c`, `in.c` (addresses), `in_pcb.c` (who talks to whom), `in_proto.c` (table of the protocols) |
+| Called by | `netproc` (`ipintr`), TCP, UDP and raw IP (`ip_output`) |
+
+**A received packet** (`ipintr`), one after the other until the queue is empty:
+
+1. Check the head: length and checksum. If it is wrong, drop the packet.
+2. Is it for one of our addresses? If not, pass it on or drop it.
+3. Is it only a part of a packet? Then keep it until all parts are there, at most 30 seconds.
+4. Give it to the protocol named in the head: TCP, UDP, ICMP or raw IP.
+
+**A packet to send** (`ip_output`): find the way, fill in the address of the sender, calculate the checksum, give it to the interface. If it is too large for the interface, it is cut into parts. TCP avoids this: it looks first how large a packet the interface takes.
+
+**ICMP** answers `ping`, and tells a connection that its packets do not arrive. **Raw IP** gives a program whole packets; only `ping` needs it, and only the super-user may use it.
+
+**Passing on.** BSD passes on packets for others, for example from one SLIP line to another. We keep that. In BSD the administrator can switch it and similar values at run time (`sysctl`); our kernel has no such call, so they are fixed when the kernel is built.
+
+**Different from BSD:** the filler bytes for the PDP-11 in the heads (`ih_pad`) are gone; the checksum is ours, in assembler. The Z8001 stores numbers in the order of the network, so the many places that turn bytes cost nothing.
+
+### 6.6 UDP
+
+| | |
+|---|---|
+| Task | Single packets between programs, without safety |
+| Files | `udp_usrreq.c` |
+| Called by | Sockets, IP |
+
+The smallest protocol: put a head with the ports in front, or find the socket by the port and lay the packet into its receive buffer, with the address of the sender. If the buffer is full, the packet is dropped. If nobody waits at this port, ICMP says so to
+the sender.
+
+None of the planned programs carries its main traffic by UDP. It is in because the system calls and some services of `inetd` offer it, and because a name server would need it later.
+
+**Different from BSD:** some casts, nothing else.
+
+### 6.7 Ways, interfaces, loopback
+
+| | |
+|---|---|
+| Task | Which interface leads to which address |
+| Files | `route.c`, `if.c`, `af.c`, `if_loop.c`; `raw_cb.c`, `raw_usrreq.c` (the common part of raw sockets) |
+| Called by | IP; `ifconfig`, `route` and `netstat` |
+
+**Finding the way** (`rtalloc`), the first that fits:
+
+1. a way to exactly this machine,
+2. a way to its network,
+3. the way for everything else (`default`).
+
+The usual machine with one SLIP line needs only the third. The administrator enters it with `route`; no program looks for ways by itself.
+
+**An interface** is a structure `ifnet` with a name, the largest packet, an output queue (up to 15 packets, the number of BSD for the PDP-11; elsewhere 50, too many for our mbufs) and functions, above all `if_output`. A new device needs only this structure: that is how the Ethernet card comes in later, without a change above it.
+
+**Loopback** (`lo0`) puts a packet to send straight into the input queue. All above it works as with a real line, and so it is the first thing to be tested.
+
+**Different from BSD:** the timer of the interfaces is called by `netproc`; nothing else.
 
 ## 8 Performance
 
