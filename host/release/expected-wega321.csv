@@ -1418,9 +1418,9 @@ path,type,mode,uid,gid,links,major,minor,size,sha256
 /usr/sys/conf/make.wega,f,0644,3,0,1,,,709,e0148864404a3cabcb001534a61b9d16becda737bbb2d2bd9a000848d1e65730
 /usr/sys/conf/mch.o,f,0644,3,0,1,,,4760,0abaf632c6b6e7f4998d8edc0189583079f49019c158b7c95650b72e86e41880
 /usr/sys/conf/u.o,f,0644,3,0,1,,,98,d4fec9502be463ef9821ca0198811725cd2bcdaef7079043dce12d2cb73b5267
-/usr/sys/conf/ver.c+,f,0644,0,0,1,,,318,654ee3d2132ec490f77fd7e85ce8e264d824d602d4947af7f614927e505f20cb
+/usr/sys/conf/ver.c+,f,0644,0,0,1,,,320,c742be8c49baef7f6143712a9f780df922eba4cee85ea9ae90cfdcda397b6b72
 /usr/sys/conf/wpar.c,f,0644,3,0,1,,,3923,f5c1b64a7f4ee21e4c1e57b2f561587ec8c85b0e53819432aaa97beb057d59b2
-/usr/sys/conf/wpar.o,f,0644,3,0,1,,,1714,474b43fccf2f87482f9d54811fda6735e376c8b65eed65fda6ca2f1fccb9803c
+/usr/sys/conf/wpar.o,f,0644,3,0,1,,,1714,30bebb0687dceca29dce624877917262d9bb033b4ca28aba433b8dcaea3eec50
 /usr/sys/dev,d,0775,3,0,,,,,
 /usr/sys/dev/LIB2,f,0644,3,0,1,,,61614,e512185743567f48ef2bca55379c494768b98ed180f87d9de2749b8c0dbb48be
 /usr/sys/dev/blockdev.c,f,0644,3,0,1,,,9672,9f6c4bfc24f30c2d7b6fd5569bd4ffd8f71737987cc4a6b0fa839cf19e9d380d
@@ -1436,11 +1436,11 @@ path,type,mode,uid,gid,links,major,minor,size,sha256
 /usr/sys/h,d,0775,3,0,,,,,
 /usr/sys/h/mdsize.h,f,0644,3,0,1,,,316,a5c7be11d96ccd8ca904fdb3bafa49a4e00f6ebf0a2a60aa851793c8a8fcf356
 /usr/sys/h/sysparm.h,f,0644,3,0,1,,,1369,da2148af2e1816552723cdf5c34a53ea1509e5e0efd58bce32dd817f6a7645d9
-/usr/sys/h/ver.h,f,0644,3,0,1,,,77,a1d22b4bbefea237e7e872a2b35b33a430b49cdde0c0a5c8d6f49a3b5f5e5350
+/usr/sys/h/ver.h,f,0644,3,0,1,,,76,fbfa105cbd5c08da99464af6d05170001c0f8d2ffd236b94e9eddd6ef277f793
 /usr/sys/sys,d,0775,3,0,,,,,
 /usr/sys/sys/LIB1,f,0644,3,0,1,,,146160,950220e11161281255db445e317861bd27a30d59a6e6d5573b754fed6e107336
 /usr/tmp,d,0777,3,0,,,,,
-/wega,f,0444,0,0,1,,,103196,2e9663859c4aa177ea9f962674eee598dafa16b2b1c642ca1928f2405322e137
+/wega,f,0444,0,0,1,,,103196,ffee6c80c0463683fca6bf311b47f90f6460d69f4f96b19e79bf35165c18e886
 /z,d,0775,3,0,,,,,
 /z/bin,d,0755,0,0,,,,,
 /z/bin/learn,f,0755,0,0,1,,,24366,b684e812350c53f0fc5c629b1d97371eb3f9559c245440f63b8576ab4e852d7b

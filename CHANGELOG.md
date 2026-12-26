@@ -357,6 +357,10 @@ All programs here are new. tar, dump, restor and sysgen of WEGA are programs of 
 
 - **kernel**: tells the programs that the zone has summer time (`DSTFLAG` 1), so the time is right in summer also when TZ is not set; WEGA 3.1 needed TZ=MEZ-1MES for it.
 
+##### Changed Behaviour
+
+- **kernel**: names itself Release 3.21, Version SYS III at the start and in `uname` (WEGA 3.1: Release 3.2, Version 3.1 4/5).
+
 ## WEGA 3.1 (2026-12-22)
 
 WEGA 3.1 restored byte-identically from the sources (tag `v3.1-wega`).
