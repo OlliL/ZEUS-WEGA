@@ -16,7 +16,7 @@ NAME = 'plz'
 ORIG = 'usr/bin/plz'
 PROG = 'plz'
 CANDIDATES = {'wega': 'src/common/cmd/plz/plz', 'host': 'host/plzdriver/plz'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

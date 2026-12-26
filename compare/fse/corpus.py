@@ -20,7 +20,7 @@ NAME = 'fse'
 ORIG = 'bin/fse'
 PROG = 'fse'
 CANDIDATES = {'wega': 'src/wega/cmd/fse/fse'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

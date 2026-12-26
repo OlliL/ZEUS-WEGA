@@ -47,7 +47,7 @@ crt0-plz.o: crt0-plz.s
 
 install: plz
 	sh ../../../mkdirs.sh $(PREFIX)/usr/bin
-	rm -f $(PREFIX)/usr/bin/plz ; cp plz $(PREFIX)/usr/bin/plz ; $(STRIP) $(PREFIX)/usr/bin/plz ; chmod 751 $(PREFIX)/usr/bin/plz
+	if [ $(VARIANT) = wega ]; then rm -f $(PREFIX)/usr/bin/plz ; cp plz $(PREFIX)/usr/bin/plz ; $(STRIP) $(PREFIX)/usr/bin/plz ; chmod 751 $(PREFIX)/usr/bin/plz ; fi	# ZEUS does not have it
 
 clean:
 	rm -f plz nplz.o crt0-plz.s crt0-plz.o

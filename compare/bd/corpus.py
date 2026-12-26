@@ -13,7 +13,7 @@ NAME = 'bd'
 ORIG = 'bin/bd'
 PROG = 'bd'
 CANDIDATES = {'wega': 'src/wega/cmd/bd'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TESTS = os.path.join(HERE, 'tests.txt')
 TIMEOUT = 30
 

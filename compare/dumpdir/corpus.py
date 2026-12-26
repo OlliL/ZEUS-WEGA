@@ -13,7 +13,7 @@ NAME = 'dumpdir'
 ORIG = 'etc/dumpdir'
 PROG = 'dumpdir'
 CANDIDATES = {'wega': 'src/wega/cmd/dumpdir'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# WEGA's own program (src/wega)
 TIMEOUT = 120
 
 

@@ -44,7 +44,7 @@ build/plzsys: FORCE
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin
-	rm -f $(PREFIX)/usr/bin/plzsys ; cp build/plzsys $(PREFIX)/usr/bin/plzsys ; $(STRIP) $(PREFIX)/usr/bin/plzsys ; chmod 751 $(PREFIX)/usr/bin/plzsys
+	if [ $(VARIANT) = wega ]; then rm -f $(PREFIX)/usr/bin/plzsys ; cp build/plzsys $(PREFIX)/usr/bin/plzsys ; $(STRIP) $(PREFIX)/usr/bin/plzsys ; chmod 751 $(PREFIX)/usr/bin/plzsys ; fi	# ZEUS does not have it
 
 clean:
 	rm -rf build

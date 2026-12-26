@@ -14,7 +14,7 @@ NAME = 'uusend'
 ORIG = 'bin/uusend'
 PROG = 'uusend'
 CANDIDATES = {'wega': 'src/wega/cmd/uucp/uusend'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 ROOT_WRITES = ['usr/spool/uucp/', 'tmp/']	# ~user, the public directory
 TESTS = os.path.join(HERE, 'tests.txt')
 

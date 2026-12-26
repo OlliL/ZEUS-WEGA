@@ -46,9 +46,10 @@ tablp: tablp.c
 tabtn300: tabtn300.c
 	$(CC) -c $(INC) tabtn300.c ; $(STRIP) tabtn300.o ; mv tabtn300.o tabtn300
 
+# the tables of nroffv7, which only WEGA has
 install: all
-	sh ../../../../../mkdirs.sh $(PREFIX)/usr/lib/termv7
-	for f in $(TABS) ; do cp $$f $(PREFIX)/usr/lib/termv7/$$f ; chmod 644 $(PREFIX)/usr/lib/termv7/$$f ; done
+	if [ $(VARIANT) = wega ]; then sh ../../../../../mkdirs.sh $(PREFIX)/usr/lib/termv7 ; fi
+	if [ $(VARIANT) = wega ]; then for f in $(TABS) ; do cp $$f $(PREFIX)/usr/lib/termv7/$$f ; chmod 644 $(PREFIX)/usr/lib/termv7/$$f ; done ; fi
 
 clean:
 	rm -f $(TABS) tab300.o tab300-12.o tab300s.o tab300s-12.o tab37.o tab450.o tab450-12.o tab450-12-8.o tab832.o taba1.o tablp.o tabtn300.o

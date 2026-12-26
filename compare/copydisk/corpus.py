@@ -13,7 +13,7 @@ NAME = 'copydisk'
 ORIG = 'bin/copydisk'
 PROG = 'copydisk'
 CANDIDATES = {'wega': 'src/wega/cmd/copydisk/1.5/copydisk'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

@@ -11,7 +11,7 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 ## Done when
 
 - `make release` builds ZEUS 3.21 (the install tree against a list made from `tmp/zeus321_root`; tape and disk of 270) and WEGA 3.21 (its own list; floppies and disks of 180).
-- No program is left in `host/OPEN_ZEUS` without a decision of the owner.
+- `host/OPEN_ZEUS` is empty (done 2026-12-26).
 - The full run (CHECK-4) is green; both systems boot in MAME.
 - The changelog for `v3.21` is complete, checked against all commits; the tag; the release on GitHub with the artifacts (the push: the owner).
 
@@ -44,10 +44,12 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
   No exception for WEGA, also not for L.sys and USERFILE (604; owner 2026-12-23; CHANGELOG.md). `make install` gives the uucp programs 4555 so far, ZEUS has 4115.
   With the list, one line for the changelog: programs can be read by all users (755 for 751), kdb and dumpdir are setuid.
 
-## Decisions still to be made (owner)
+## Decisions
 
-- `src/zeus/cmd` holds dump, dumpdir, restor, tar (WEGA has its own) and crash, frec, volcopy: does WEGA get them?
-- Which packages of the tape the disk of ZEUS gets: `/usr` has 725 blocks free after the installation, not all fit (learn alone needs 1337). Now: none.
+- 2026-12-26 (owner): WEGA gets no program of `src/zeus` (crash, frec, volcopy) and keeps its own tar, dump, dumpdir, restor.
+- 2026-12-26 (owner): the disk of ZEUS has the package plzasm (`mkzeusdisk.py --package`); the other eight stay on the tape (`/etc/package`). `/` has 89 blocks free with it.
+- 2026-12-26 (owner): `host/OPEN_ZEUS` is empty. It held no program of ZEUS: 30 files only WEGA has (UGETTY, crypt, plz, plzcg, plzsys, `usr/lib/me`, `usr/lib/termv7`), which the ZEUS build does not install any
+  more, and the 65 devices, which `zeuscmp.py` leaves out (made for the tape and the disk from `host/tapes/install`).
 
 ## Log
 

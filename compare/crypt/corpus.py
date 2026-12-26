@@ -11,7 +11,7 @@ NAME = 'crypt'
 ORIG = 'usr/bin/crypt'
 PROG = 'crypt'
 CANDIDATES = {'wega': 'src/common/cmd/crypt'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 INSTALLED = True   # the steps of sh -c call /usr/bin/crypt: the candidate lies there in the layer
 

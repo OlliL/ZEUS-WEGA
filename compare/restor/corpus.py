@@ -13,7 +13,7 @@ NAME = 'restor'
 ORIG = 'etc/restor'
 PROG = 'restor'
 CANDIDATES = {'wega': 'src/wega/cmd/restor'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# WEGA's own program (src/wega)
 TIMEOUT = 120
 
 

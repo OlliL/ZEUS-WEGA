@@ -12,7 +12,7 @@ NAME = 'putud'
 ORIG = 'bin/putud'
 PROG = 'putud'
 CANDIDATES = {'wega': 'src/wega/cmd/putud'}
-SYSTEMS = ('wega',)	# the program is not ZEUS's yet (host/OPEN_ZEUS)
+SYSTEMS = ('wega',)	# ZEUS does not have it
 TIMEOUT = 60
 
 

@@ -62,7 +62,7 @@ build/plzcg: FORCE
 
 install: all
 	sh ../../../../mkdirs.sh $(PREFIX)/usr/bin $(PREFIX)/usr/lib
-	rm -f $(PREFIX)/usr/bin/plzcg ; cp build/plzcg $(PREFIX)/usr/bin/plzcg ; $(STRIP) $(PREFIX)/usr/bin/plzcg ; chmod 751 $(PREFIX)/usr/bin/plzcg
+	if [ $(VARIANT) = wega ]; then rm -f $(PREFIX)/usr/bin/plzcg ; cp build/plzcg $(PREFIX)/usr/bin/plzcg ; $(STRIP) $(PREFIX)/usr/bin/plzcg ; chmod 751 $(PREFIX)/usr/bin/plzcg ; fi	# ZEUS does not have it
 	for f in plzcg2 plzcg3 ; do rm -f $(PREFIX)/usr/lib/$$f ; cp build/$$f $(PREFIX)/usr/lib/$$f ; chmod 751 $(PREFIX)/usr/lib/$$f ; done
 	for f in plzcg2d plzcg3d ; do rm -f $(PREFIX)/usr/lib/$$f ; cp build/$$f $(PREFIX)/usr/lib/$$f ; chmod 644 $(PREFIX)/usr/lib/$$f ; done
 	rm -f $(PREFIX)/usr/lib/plzcg.errs ; cp plzcg.errs $(PREFIX)/usr/lib/plzcg.errs ; chmod 644 $(PREFIX)/usr/lib/plzcg.errs

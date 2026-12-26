@@ -288,7 +288,7 @@ crt0-unlink.o crt0-link.o crt0-chroot.o crt0-devnm.o crt0-dcheck.o crt0-clri.o c
 
 install: $(PROGS)
 	sh ../../mkdirs.sh $(PREFIX)/etc
-	cp UGETTY    $(PREFIX)/etc/UGETTY    ; $(STRIP) $(PREFIX)/etc/UGETTY    ; chmod  700 $(PREFIX)/etc/UGETTY
+	if [ $(VARIANT) = wega ]; then cp UGETTY $(PREFIX)/etc/UGETTY ; $(STRIP) $(PREFIX)/etc/UGETTY ; chmod 700 $(PREFIX)/etc/UGETTY ; fi	# ZEUS does not have it
 	cp chmog     $(PREFIX)/etc/chmog     ; $(STRIP) $(PREFIX)/etc/chmog     ; chmod 4750 $(PREFIX)/etc/chmog ; rm -f $(PREFIX)/etc/chog  ; ln $(PREFIX)/etc/chmog $(PREFIX)/etc/chog
 	cp chroot    $(PREFIX)/etc/chroot    ; $(STRIP) $(PREFIX)/etc/chroot    ; chmod  700 $(PREFIX)/etc/chroot
 	cp clri      $(PREFIX)/etc/clri      ; $(STRIP) $(PREFIX)/etc/clri      ; chmod 4750 $(PREFIX)/etc/clri
