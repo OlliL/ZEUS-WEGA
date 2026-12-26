@@ -44,3 +44,18 @@ By hand, in a window (MAME writes into the disk: take a copy):
 
 The way: "Press START to Load System": the button START (`+` of the number pad); the monitor tests the hardware and loads `stand/boot`, that `smd(0,15200)zeus`; fsck; the date (RETURN takes the last one), the
 time (HH:MM, must be given), `login:` zeus, password jupiter. The boot program of the disk has the sum of ours; its kernel was made with sysgen for the model 31 Plus and is not `/zeus` of the release.
+
+## The network of 4.0 (increment 400)
+
+| Script | |
+|---|---|
+| `netdisk.py` | makes a disk with the network: a kernel, the tree of `make install` and settings of `/etc/netstart` put on a disk of the release (ZEUS or WEGA). |
+| `slipnet.py` | the other end of a serial line: SLIP or CSLIP (written from RFC 1144) to the TCP/IP of Linux in a namespace of its own, without root; `-e`, `-d` disturb the line. |
+| `linejoin.py` | joins the serial lines of two machines. |
+
+    python3 host/mame/netdisk.py zeus BASE.chd zeus.net INSTALL out.chd -s LINE=tty2 -s PROTOCOL=CSLIP -e /lib/slibc.a -e /bin/as -e /lib/as2 -e /lib/asz2
+    python3 host/mame/slipnet.py 5701 /tmp/ctl -c &	# then MAME with a second line:
+    # S8000: -slot_cpu:cpu_a:sio1:cha:tty2 null_modem -bitb2 socket.127.0.0.1:5701      P8000: -tty2 null_modem -bitb2 socket.127.0.0.1:5701
+    # a command in the namespace: one line to the UNIX socket /tmp/ctl, such as "ping -c 3 192.168.8.2"; "=stat": the counters
+
+ZEUS on SMD disks needs a kernel for them (sysgen, SMD: y).

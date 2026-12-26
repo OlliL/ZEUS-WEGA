@@ -601,7 +601,7 @@ This was the first night's state; what followed is in the next chapter, which al
 | `src/common/etc` | hosts, networks, protocols, services, ftpusers, inetd.conf, netstart (called by `rc_csh`; the settings of the line are at its head) |
 | `compare/uts/netstack` | the TCP/IP of the kernel as a program under the emulator: `run.sh zeus DIR`, `run.sh wega DIR` |
 
-**What has run** (all under `z8k-emu`, nothing in MAME, as the owner asked):
+**What has run under `z8k-emu`** (before the first boot):
 
 - The objects of the network of both kernels (`netstack`): UDP, ICMP echo, a refused connection, TCP with 20 to 40 KB in both directions, end of file; over loopback, over SLIP and CSLIP between two lines, with every 2503rd character wrong as well.
   No mbuf is lost. The 20 KB took 26866 characters by SLIP, 22422 by CSLIP. Around them stand stand-ins for clock, `sleep`, files and characters: interrupts, the MMU, `USIZE` and the scheduler are not tested by it.
@@ -610,8 +610,37 @@ This was the first night's state; what followed is in the next chapter, which al
 - `sysgen` of both systems, asked for a network: it links a kernel. `netstart` with ZEUS's `/bin/sh` and stand-ins for the programs.
 - Without `INET` both kernels are the same as before, byte for byte.
 
-**What has only been compiled and linked:** the kernels as a whole (no boot), `select`, the signals of BSD and the pseudo terminals in the kernel, SLIP on a real line; ping, ifconfig, route, netstat, arp, slattach (they need the kernel).
-`checkall` has not run on this branch since.
+**What has run in MAME** (2026-12-26; both systems with 1 MB, the kernels linked with the network; `netdisk.py`, `slipnet.py`, `linejoin.py` of `host/mame`):
+
+| Test | ZEUS | WEGA |
+|---|---|---|
+| boot to multi-user, `netstart` from `rc_csh`, halt | yes | yes, with the changed `boot` |
+| loopback: ping, `netstat`, `ifconfig` | yes | yes |
+| SLIP to the TCP/IP of Linux: ping | both directions | from Linux |
+| login by telnet from Linux, `who`, `tty`, TERM | yes (SLIP, CSLIP) | yes (CSLIP) |
+| telnet to Linux | yes | not tried |
+| ftp from Linux, 9000 bytes there and back equal | yes (SLIP, CSLIP) | yes (SLIP, CSLIP) |
+| ftp to Linux, passive and active | yes | not tried |
+| CSLIP against a compressor written from RFC 1144 | no wrong packet | no wrong packet |
+| CSLIP, one of 4001 characters wrong, ftp 12000 bytes there and back | equal | equal |
+| ZEUS and WEGA joined by CSLIP: ping, ftp from ZEUS (13512 bytes there and back equal), telnet to the prompt of `login` | yes | yes |
+
+At 9600 baud ZEUS moved about 800 bytes a second by SLIP and 1000 by CSLIP; a ping of 84 bytes takes 145 to 200 ms, nearly all of it the line. The speeds are those of MAME, which does not keep to the real time exactly (WEGA ran many times faster:
+the 60 seconds `login` waits were over in 2). With an error in every 600 characters a transfer still goes on, but the other side waits longer after each loss (42 s and more).
+
+**Not tried yet:** a real machine, `arp` with more than an empty table, forwarding between two lines, many sessions at once, SLIP faster than 9600 baud, 8 pseudo terminals at once. `checkall` has not run on this branch since.
+
+**Faults found by the boot**, all corrected:
+
+- The calls from 128 on gave back what stood in the register before when they had nothing to give (`setsockopt` -116): BSD counts on 0, `syscall()` now sets it. The emulator hid it.
+- `slattach` died with the shell of `rc`: it now has a process group of its own whose terminal is the line. `setpgrp` of `slibc` does nothing (issue #475), so `slibnet` has one.
+- `k` without `c` in `/etc/inittab` starts a program once; off is `o`. The advice in `netstart` was wrong, a getty and SLIP had the same line.
+- `ps`, `killall`, `pstat`, `crash` read the tables of the kernel, whose entries are longer with the network; they look for `_netoff` in the kernel and so work with both kinds (`NETKERN`). `killall` would have killed wrong processes.
+- `boot` of WEGA lay at 030000 and was overwritten by a kernel longer than 192 KB. It now goes to 070000 when there is memory.
+- `ping` showed a negative average from 32.8 ms on (an `int`; in 2.11BSD too).
+
+**The disk of ZEUS is too small:** 91 blocks are free on `/` of 3.21 (6000 blocks), 725 on `/usr`. The kernel with the network is 78 KB longer and the programs need about 150 blocks on `/` and 480 on `/usr`: some 200 blocks are missing on `/`, and there is no room for a second
+kernel. The test disk has `slibc.a` and `as` emptied. A release needs a larger `/` or other places for some files. WEGA has room (417 blocks free on `/` afterwards).
 
 **Faults found by running it.** An argument through a pointer to a function is checked by nobody: `PRU_CONTROL`, `PRU_SOCKADDR` and `PRU_PEERADDR` gave an `int` where a pointer of 32 bits is expected (every ioctl of an interface, `getsockname`,
 `getpeername`). `raw_init()` was called by nobody, as BSD has it in the table of the UNIX domain (ping would have stopped the kernel). In the ftp of 2.11BSD the second transfer of a session closed the local file.
@@ -623,7 +652,7 @@ This was the first night's state; what followed is in the next chapter, which al
 - Commands of `ioctl` have 16 bits; size and direction are in a table of the library, not in the number.
 - A process has one group only, as in System III. There is no `vhangup`: telnetd ends the session by the hangup of the pseudo terminal.
 
-**Provisional, for the owner to decide:** the daemons in `/usr/lib/net`; no user is barred from telnet, ftp is closed to the super-user by `/etc/ftpusers`; the terminals of the ICP (ITTY) are not in a kernel with the network.
+**Provisional, for the owner to decide:** the daemons in `/usr/lib/net`; no user is barred from telnet, ftp is closed to the super-user by `/etc/ftpusers`; the terminals of the ICP (ITTY) are not in a kernel with the network; the size of `/` of ZEUS.
 
 **Local help, to go with the better compiler after 3.3:** `netcpp`; the kernel with the network takes the `scc` of 3.21 (`scc321`, `src/common/uts/net/scc.sh`), as no compiler of the tree can.
 
@@ -658,6 +687,7 @@ This was the first night's state; what followed is in the next chapter, which al
 
 ## Log
 
+- 2026-12-26: both systems have booted with the network in MAME; SLIP and CSLIP to Linux and to each other ("What has run in MAME").
 - 2026-12-26: both systems, CSLIP, `sysgen`, library, programs and start-up; TCP/IP has run under the emulator ("The first system").
 - 2026-12-26: the kernel with the network compiles and links ("The first kernel"); the concept is paused.
 - 2026-12-26: step 9 done: SLIP as the second line discipline, the way of a packet from an NE2000 through `netproc`, wishes for the card.

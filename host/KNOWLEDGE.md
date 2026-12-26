@@ -2706,6 +2706,9 @@ Language Zilog) is a family: PLZ/ASM (the assembler `as`) and PLZ/SYS (`plzsys`,
 
 ## The network of 4.0 (increment 400, 2026-12-26)
 
+- **The network in MAME**: `host/mame/README.md`. Two `null_modem` on one machine: the sockets are `-bitb1` and `-bitb2` in the order of the lines in the machine (S8000: console, tty2; P8000: console, tty2).
+- **Tables of the kernel**: with `INET` an entry of `proc` is 4 bytes longer, of `file` 2, of `tty` 20, and `USIZE` is 14, not 12; what was there before keeps its place. A program that reads them looks for `_netoff` in the kernel (`NETKERN`: ps, killall, pstat, crash).
+- **`boot` of WEGA** runs at 070000 when there is memory, else at 030000; a kernel must end below it.
 - **Arguments through a pointer to a function** (`pr_usrreq`, `pr_ctloutput`, `if_ioctl`): neither compiler nor `host/tools/netlint.py` checks them. A plain `0` or an `int` for a pointer shifts all that follow in the segmented ABI: cast every one.
 - **An executable of `sld -i`** (E611) with several segments has code and data segment by segment. The boot programs of both systems load it so; `z8k-emu` expects the code of all segments first (`compare/uts/netstack/reorder.py`).
 - **cpp**: `ccvz` and `sccvz` run the one of WEGA 3.1: names of macros differ in 8 characters only, and `SBSIZE` is too small for the headers of the network. `netcpp` (made in `lib/libnet` and `uts/inet`) is the cpp of 3.21 with more room.

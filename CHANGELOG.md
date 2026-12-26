@@ -12,7 +12,7 @@ What has changed from one release to the next, nothing else. The entries stand b
 
 ## 4.0
 
-In preparation: changes against 3.3. Tried under the emulator only, not yet on a machine.
+In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a serial line, not yet on a real machine.
 
 ### common: src/common, the sources of both systems
 
@@ -60,6 +60,12 @@ In preparation: changes against 3.3. Tried under the emulator only, not yet on a
 ##### New Features
 
 - **sysgen**: asks whether the kernel is to have the network.
+
+#### wega/uts
+
+##### New Features
+
+- **boot**: loads a kernel of more than 192 KB, such as the one with the network; the machine needs 512 KB of memory for it.
 
 ## 3.21
 
