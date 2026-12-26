@@ -119,8 +119,8 @@ WEGA on the P8000 with 1 MB: about 877000 bytes left today (from the 4022784 wit
 5 to F stay for the growth of the kernel, 14 to 1F for the network.
 
 **Found on the way: the kernel stack is small.** `struct user` has 1500 bytes (compiled with the `scc` of ZEUS), `USIZE` 12 clicks: about 1570 bytes are left for the stack of a process, and an interrupt runs on
-the same one (`event.s`, 32 bytes for the registers alone). A way from `write` through the socket, TCP and IP down to SLIP with an interrupt on top may not fit. Step 2 measured the frames (below): it fits, but only just. Step 8 decides:
-a stack of its own for the network, or a larger `USIZE` (costs memory per process and touches ps, pstat, crash, adb).
+the same one (`event.s`, 32 bytes for the registers alone). A way from `write` through the socket, TCP and IP down to SLIP with an interrupt on top may not fit. Step 2 measured the frames (below): it fits, but only just. Step 8 decided:
+`USIZE` 14 and the input in a process of its own.
 
 ## The size of the code
 
@@ -283,8 +283,7 @@ Structures with pointers inside (`msghdr`, `ifconf`) differ between segmented an
 - A system call interrupted by a signal ends with `EINTR`, as today; BSD would start some again. The programs are to be looked at for it.
 - `struct proc` gets a word pair for the mask, `struct user` the masks of the handlers and 12 more signals, at the end of both, so that ps, pstat, crash and adb keep their offsets; `z.c` has the size of `struct proc` by hand.
 
-**This costs kernel stack.** About 200 bytes more in `struct user` leave about 1370 for the stack, less than the 1390 counted in step 2. So with the network a process needs a larger `USIZE` or the network a stack of its own; step 8
-decides which, not whether.
+**This costs kernel stack.** About 200 bytes more in `struct user` leave about 1370 for the stack, less than the 1390 counted in step 2. So `USIZE` grows with the network (step 8: 14 clicks).
 
 **Error numbers.** 35 to 38 are taken here by others than in BSD. The errors of the network (`EWOULDBLOCK`, `EADDRINUSE`, `ECONNREFUSED` ...) get numbers from 40 on, `perror` their texts.
 
