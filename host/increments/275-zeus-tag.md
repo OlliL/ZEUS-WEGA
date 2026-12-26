@@ -11,7 +11,7 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 ## Done when
 
 - The full run (CHECK-4) is green; both systems boot in MAME.
-- ZEUS builds itself in MAME (step 2).
+- ZEUS builds itself in MAME (steps 7, 8).
 - The changelog for `v3.21` is complete, checked against all commits; the tag; the release on GitHub with the artifacts (the push: the owner).
 
 ## Read first
@@ -20,23 +20,44 @@ The release 3.21 of both systems, the tag `v3.21` (one version number, 178). It 
 
 ## Steps
 
-1. [ ] The installation floppies of WEGA 3.21 (`host/floppies/manifest.csv`). Done 2026-12-25: `cparse` (167 blocks) from root4 to root1, `acctcom` from usr8 to root1 (it is in `/bin` now), `L-cmds` for `L-cmd`: every
-   file of 3.1 has its place. The files new in 3.21 have their place too (103 lines; modes and owners of the ZEUS tape): every file of
-   the install tree is on a floppy or in a package. The names on one floppy must differ, its CONTENTS takes 15 blocks at most (usr6, usr7 nearly full: the new manual pages are on usr9), a page whose name
-   begins with `~` stays unpacked (new.install unpacks by letter). On the disk: / 6360 of 6718 blocks, /usr 11769 of 12478 (3.1: 11278).
-   Done 2026-12-25 (owner): learn and the games are packages below /z, each a tar written straight onto a floppy with README and INSTALL (`host/floppies/README.md`, "The packages for /z"): learn1 1157 blocks, learn2
-   (eqn, ftuser, macros: only in English) 403, games 587. WEGA has the paths /z/learn, /z/bin, /z/games, ZEUS its own (identical). INSTALL and the programs tried in the emulator, also as a normal user; not in MAME yet.
-   /usr stays at 13000 blocks, all partitions as in 3.1 (owner 2026-12-25: the printed manuals name them). 12478 blocks are for files; free (measured, hard links once): 3.1 1200, 3.21 without learn and games 344,
-   also without the four `/usr/lib/macros/cmp.*` (nroff/troff -cm) 782; a new kernel takes 191. Done 2026-12-25 (owner): WEGA does
-   not install `cmp.*` and `ucmp.*`; without them `-cm` takes mmn and mmt by itself (same output, measured; mm and mmt call it so; 3.1 had none either). In reserve: packed manual pages (300, step 10).
-   Then the installation from them in MAME (`host/release/installtest.py`): the floppies without the tables of 3.1 are not tested yet.
-2. [ ] The native build of ZEUS on ZEUS in MAME, from the disk `zeus-3.21-src` of 270 (a copy: MAME writes into it). **The owner starts it himself** (owner 2026-12-26). In `/z/src`:
-   `make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`; then the install tree out of the image against `expected-zeus321.csv`.
-3. [ ] The changelog, the full run, the tag, the release.
+Floppies of WEGA 3.21 (facts: Known):
+
+1. [x] Every file of 3.1 has its place on a floppy (2026-12-25).
+2. [x] Every file new in 3.21 has its place (2026-12-25; `sys/sched.h` of 262: 2026-12-26).
+3. [x] learn and the games as packages for /z, on three floppies of their own (2026-12-25, owner).
+4. [x] Room on /usr: the partitions stay as in 3.1, WEGA does not install `cmp.*` and `ucmp.*` (2026-12-25, owner).
+5. [ ] MAME: install WEGA 3.21 from the start disk and the 14 floppies (`host/release/installtest.py`), the disk against `expected-wega321.csv`.
+6. [ ] MAME: install the three package floppies with their INSTALL, start learn and a game.
+
+ZEUS:
+
+7. [ ] The native build of ZEUS on ZEUS in MAME; **the owner starts it himself** (owner 2026-12-26). From a copy of the disk `zeus-3.21-src` of 270 (MAME writes into it), in `/z/src`:
+   `make VARIANT=zeus VDEF=-DZEUS OLDROOT=/z/oldroot PREFIX=/z/install all install >& /z/make.log`
+8. [ ] Its install tree out of the image, against `expected-zeus321.csv`.
+
+Release:
+
+9. [ ] The changelog checked against all commits, its head moved on (ISS-9).
+10. [ ] The full run (CHECK-4).
+11. [ ] The images of the release from the final commit: `make release`; both systems boot in MAME.
+12. [ ] The tag `v3.21`.
+13. [ ] The push and the release on GitHub with the ZIPs and `SHA256SUMS` (the push: the owner).
+
+## Known: the floppies of WEGA 3.21
+
+- Moved: `cparse` (167 blocks) from root4 to root1, `acctcom` from usr8 to root1 (it is in `/bin` now), `L-cmds` for `L-cmd`.
+- New in 3.21: 104 lines of `host/floppies/manifest.csv`, modes and owners of the ZEUS tape. Every file of the install tree is on a floppy or in a package.
+- The names on one floppy must differ. Its CONTENTS takes 15 blocks at most (usr6, usr7 nearly full: the new manual pages are on usr9). A page whose name begins with `~` stays unpacked (new.install unpacks by letter).
+- Packages: each a tar written straight onto a floppy with README and INSTALL (`host/floppies/README.md`, "The packages for /z"): learn1 1157 blocks, learn2 (eqn, ftuser, macros: only in English) 403, games 587. WEGA has the paths
+  /z/learn, /z/bin, /z/games, ZEUS its own (identical). INSTALL and the programs were tried in the emulator, also as a normal user, not in MAME.
+- Blocks on the disk: / 6360 of 6718, /usr 11769 of 12478 (3.1: 11278), measured before `cmp.*` and `ucmp.*` went. /usr stays at 13000 blocks, because the printed manuals name the partitions.
+- Free on /usr (hard links once): 3.1 1200, 3.21 without learn and games 344, also without the four `/usr/lib/macros/cmp.*` 782; a new kernel takes 191. In reserve: packed manual pages (300, step 10).
+- Without `cmp.*` and `ucmp.*` (nroff/troff `-cm`) `-cm` takes mmn and mmt by itself: same output, measured; mm and mmt call it so; 3.1 had none either.
 
 ## Decisions
 
 - 2026-12-26 (owner): WEGA gets no program of `src/zeus` (crash, frec, volcopy) and keeps its own tar, dump, dumpdir, restor.
+
 ## Log
 
 - 2026-12-25: planned.
