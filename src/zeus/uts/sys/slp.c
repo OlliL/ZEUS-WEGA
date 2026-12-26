@@ -118,6 +118,47 @@ register caddr_t chan;
 	rvi(s);
 }
 
+#ifdef INET
+int	selwait;		/* all processes in select sleep on it */
+int	nselcoll;		/* two waited for the same file */
+
+/*
+ * Wake one process in select (wakeup would wake all of them). When it is just looking through its files, it must do so again.
+ * Called by interrupts too.
+ */
+selrun(p)
+register struct proc *p;
+{
+	register struct proc *q, **qp;
+	register s;
+
+	s = dvi();
+	if (p->p_wchan == (caddr_t)&selwait) {
+		for (qp = &slpque[HASH((caddr_t)&selwait)]; (q = *qp) != NULL; qp = &q->p_link)
+			if (q == p) {
+				*qp = p->p_link;
+				break;
+			}
+		p->p_wchan = 0;
+		setrun(p);
+	} else
+		p->p_flag &= ~P_SELECT;
+	rvi(s);
+}
+
+selwakeup(p, coll)
+register struct proc *p;
+long coll;
+{
+	if (coll) {
+		nselcoll++;
+		wakeup((caddr_t)&selwait);
+	}
+	if (p)
+		selrun(p);
+}
+
+#endif
 setrq(p)
 register struct proc *p;
 {
@@ -403,6 +444,9 @@ retry:
 	rpp->p_pgrp = rip->p_pgrp;
 	rpp->p_rqh = rip->p_rqh;
 	rpp->p_nice = rip->p_nice;
+#ifdef INET
+	rpp->p_sigmask = rip->p_sigmask;
+#endif
 	rpp->p_textp = rip->p_textp;
 	rpp->p_pid = mpid;
 	rpp->p_ppid = rip->p_pid;

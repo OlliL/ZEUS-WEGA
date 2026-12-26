@@ -259,6 +259,36 @@ caddr_t arg;
 	rvi(s);
 }
 
+#ifdef INET
+/*
+ * Take back a timeout(fun, arg, ...); nothing happens when it is over already.
+ */
+untimeout(fun, arg)
+int (*fun)();
+caddr_t arg;
+{
+	register struct callo *p1, *p2;
+	register int s;
+
+	s = dvi();
+	for (p1 = &callout[0]; p1->c_func != 0; p1++)
+		if (p1->c_func == fun && p1->c_arg == arg) {
+			p2 = p1 + 1;
+			if (p2->c_func != 0)
+				p2->c_time += p1->c_time;
+			do {
+				p1->c_time = p2->c_time;
+				p1->c_func = p2->c_func;
+				p1->c_arg = p2->c_arg;
+				p1++;
+				p2++;
+			} while (p1->c_func != 0);
+			break;
+		}
+	rvi(s);
+}
+#endif
+
 /*---------------------------------------------------------------------------*/
 /*
  * b0rd

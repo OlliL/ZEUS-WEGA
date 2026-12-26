@@ -13,12 +13,24 @@ struct	file
 	union 
 	{
 		off_t	f_off;		/* read/write character pointer */
+#ifdef INET
+		struct socket *f_so;	/* the socket, f_inode is 0	*/
+		char	*f_dat;
+#endif
 	} f_un;
 	unsigned 	f_smcnt;	/* semaphore count used by 	*/
 					/* sequenced reads & writes	*/
+#ifdef INET
+	char		f_type;		/* 0: a file with an inode	*/
+#endif
 };
 
 # define f_offset	f_un.f_off
+#ifdef INET
+# define f_socket	f_un.f_so
+# define f_data		f_un.f_dat
+# define DTYPE_SOCKET	2		/* f_type: a socket		*/
+#endif
 
 extern struct file 	file[];		/* The file table itself 	*/
 
@@ -30,6 +42,9 @@ extern struct file 	file[];		/* The file table itself 	*/
 # define FWRITE		00002
 # define FNDELAY	00004
 # define FAPPEND	00010
+#ifdef INET
+# define FNBIO		00020		/* FIONBIO: EWOULDBLOCK		*/
+#endif
 # define FMASK		00377
 
 /* 

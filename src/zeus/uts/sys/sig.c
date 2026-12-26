@@ -72,6 +72,10 @@ register sig;
 	if (sig < 0 || sig >= NSIG)
 		return;
 	p->p_sig |= 1L<<sig;
+#ifdef INET
+	if (p->p_sigmask & (1L<<sig))
+		return;			/* it waits until the mask lets it through */
+#endif
 	i = dvi();
 	if(p->p_stat == SSLEEP && p->p_pri > PZERO) {
 		if(p->p_pri > PUSER)
@@ -100,6 +104,14 @@ issig()
 	p = u.u_procp;
 	while(p->p_sig) {
 		n = fsig(p);
+#ifdef INET
+		if (n == 0)
+			return(0);		/* all are held back */
+		if (u.u_signal[n-1] == 0 && (sigmask(n) & SIGNOOP) && (p->p_flag&STRC) == 0) {
+			p->p_sig &= ~sigmask(n);
+			continue;
+		}
+#endif
 		if (n == SIGCLD) {
 			if (u.u_signal[SIGCLD-1]&01) {
 				for (q = &proc[1];
@@ -166,6 +178,24 @@ psig()
 	rp->p_sig &= ~(1L<<(n-1));
 	if((p=u.u_signal[n-1]) != 0) {
 		u.u_error = 0;
+#ifdef INET
+		{
+			long mask;		/* this one comes back after the handler */
+
+			mask = rp->p_sigmask;
+			if (u.u_psflags & SAS_OLDMASK) {
+				mask = u.u_oldmask;
+				u.u_psflags &= ~SAS_OLDMASK;
+			}
+			if (u.u_sigbsd & sigmask(n)) {
+				rp->p_sigmask |= U_SIGMASK(n) | sigmask(n);
+				sendsig(p, n);
+				sendmask(mask);
+				return;
+			}
+			rp->p_sigmask = mask;
+		}
+#endif
 		if(n != SIGILL && n != SIGTRAP)
 			u.u_signal[n-1] = 0;
 		sendsig(p, n);
@@ -198,8 +228,13 @@ struct proc *p;
 	register i;
 	long n;
 
+#ifdef INET
+	n = p->p_sig & ~p->p_sigmask;
+	for(i=1; i<=NSIG; i++) {
+#else
 	n = p->p_sig;
 	for(i=1; i<NSIG; i++) {
+#endif
 		if(n & 1L)
 			return(i);
 		n >>= 1;

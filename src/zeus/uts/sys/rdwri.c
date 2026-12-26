@@ -58,6 +58,12 @@ register struct inode *ip;
 				return;
 			if (u.u_fmode & FNDELAY)
 				return;
+#ifdef INET
+			if (u.u_fmode & FNBIO) {
+				u.u_error = EWOULDBLOCK;
+				return;
+			}
+#endif
 			ip->i_fflag |= IFIR;
 			prele(ip);
 			sleep((caddr_t)&ip->i_frcnt, PPIPE);
@@ -104,6 +110,9 @@ register struct inode *ip;
 			ip->i_fflag &= ~IFIW;
 			curpri = PPIPE;
 			wakeup((caddr_t)&ip->i_fwcnt);
+#ifdef INET
+			pipwake();
+#endif
 		}
 		break;
 
@@ -202,6 +211,12 @@ floop:
 		   	} 
 			if (u.u_fmode & FNDELAY)
 				return;
+#ifdef INET
+			if (u.u_fmode & FNBIO) {
+				u.u_error = EWOULDBLOCK;
+				return;
+			}
+#endif
 			ip->i_fflag |= IFIW;
 			prele(ip);
 			sleep((caddr_t)&ip->i_fwcnt,PPIPE);
@@ -242,6 +257,9 @@ floop:
 			ip->i_fflag &= ~IFIR;
 			curpri = PPIPE;
 			wakeup((caddr_t)&ip->i_frcnt);
+#ifdef INET
+			pipwake();
+#endif
 		}
 		if (u.u_error == 0 &&  usave != 0) {
 			u.u_count = usave;

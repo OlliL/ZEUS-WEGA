@@ -149,6 +149,12 @@ caddr_t arg;
 			ttyflush(tp, (FREAD|FWRITE));
 	case TCSETA:
 		if (copyin( arg, (caddr_t)&cb, sizeof(cb))==0) {
+#ifdef INET
+			if (tp->t_line != cb.c_line) {
+				u.u_error = EINVAL;	/* only by TIOCSETD */
+				break;
+			}
+#endif
 			if (tp->t_line != cb.c_line) {
 				if ((cb.c_line < 0) || (cb.c_line >= linecnt)) {
 					u.u_error = EINVAL;
@@ -401,6 +407,19 @@ caddr_t arg;
 		if (copyout((caddr_t)&toc, arg, sizeof(toc)))
 			u.u_error =EFAULT;
 		break;
+#ifdef INET
+	case TIOCGETD:
+	case TIOCSETD:
+	case TIOCGWINSZ:
+	case TIOCSWINSZ:
+	case TIOCOUTQ:
+	case TIOCSTOP:
+	case TIOCSTART:
+	case FIONREAD:
+	case FIOASYNC:
+		ttnetio(tp, cmd, arg);
+		break;
+#endif
 	default:
 		if ((cmd&IOCTYPE) == LDIOC)
 			(*linesw[tp->t_line].l_ioctl)(tp, cmd, arg, mode);
@@ -455,6 +474,10 @@ register struct tty *tp;
 			tp->t_state &= ~TTIOW;
 			wakeup(&tp->t_oflag);
 		}
+#ifdef INET
+		if (tp->t_wsel)
+			ttwwake(tp);
+#endif
 	}
 	if (cmd&FREAD) {
 		while ((cp = getcb(&tp->t_canq)) != NULL)
@@ -469,6 +492,10 @@ register struct tty *tp;
 			tp->t_state &= ~IASLP;
 			wakeup(&tp->t_rawq);
 		}
+#ifdef INET
+		if (tp->t_rsel)
+			ttrwake(tp);
+#endif
 	}
 }
 
@@ -608,6 +635,13 @@ register struct tty *tp;
 	if (tc->c_cc == 0) {
 		if ((u.u_fmode&FPIPE) && tp->t_delct == 0)
 			return;
+#ifdef INET
+		if ((u.u_fmode&FNBIO) && (tp->t_state&CARR_ON) &&
+		    ((tp->t_lflag&ICANON) ? tp->t_delct : tp->t_rawq.c_cc) == 0) {
+			u.u_error = EWOULDBLOCK;
+			return;
+		}
+#endif
 		canon(tp);
 	}
 	while ((u.u_count)&&(u.u_error == 0)) {
@@ -654,10 +688,23 @@ register struct tty *tp;
 			dvi();
 			while (tp->t_outq.c_cc > tthiwat[tp->t_cflag&CBAUD]) {
 				(*tp->t_proc)(tp, T_OUTPUT);
+#ifdef INET
+				if (u.u_fmode&FNBIO) {
+					evi();
+					u.u_error = EWOULDBLOCK;
+					return;
+				}
+#endif
 				tp->t_state |= OASLP;
 				sleep(&tp->t_outq, TTOPRI);
 			}
 			evi();
+#ifdef INET
+			if (!(tp->t_state&CARR_ON)) {	/* the other end has gone meanwhile */
+				u.u_error = EIO;
+				return;
+			}
+#endif
 			if (u.u_count >= 8) {
 				if ((cf = getcf()) == 0)
 					break;

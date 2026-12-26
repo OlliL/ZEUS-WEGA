@@ -221,6 +221,9 @@ static int	RST_FLAG	=0;
 	u.u_rdir = NULL;
 	u.u_stakseg = 0x007f;
 
+#ifdef INET
+	netstart ();
+#endif
 	if (newproc() != 0) {
 		expand (USIZE + btoc (szicode));
 		estabur (0, btoc (szicode), 0, 1);
@@ -228,6 +231,12 @@ static int	RST_FLAG	=0;
 		copyout (icode, SEGM_3F, szicode);
 		return;
 	}
+#ifdef INET
+	if (newproc() != 0) {
+		u.u_procp->p_flag |= SSYS;
+		netproc ();		/* does not return */
+	}
+#endif
 	sched ();
 }
 

@@ -53,7 +53,12 @@ struct	user
 	int  		u_ssize;	/* size of stack area 		      */
 	label_t		u_qsav;		/* label variable for quits and ints  */
 	label_t		u_ssav;		/* label variable for swapping 	      */
+#ifdef INET
+	long		u_sigm1[20];	/* u_signal is at the end: here	      */
+					/* the masks of the first 20 signals  */
+#else
 	long		u_signal[NSIG];	/* disposition of signals 	      */
+#endif
 	time_t		u_utime;	/* this process user time 	      */
 	time_t		u_stime;	/* this process system time 	      */
 	time_t		u_cutime;	/* sum of childs' utimes 	      */
@@ -116,9 +121,23 @@ struct	user
 					 * backward not to reach here
 					 */
 	struct file 	*u_lastfp;
+#ifdef INET
+	long		u_signal[NSIG];	/* disposition of signals 	      */
+	long		u_sigm2[NSIG-20];/* the masks of the other signals     */
+	long		u_sigbsd;	/* handlers set by sigaction: they stay*/
+	long		u_oldmask;	/* mask before sigsuspend	      */
+	char		u_psflags;	/* SAS_OLDMASK			      */
+	int		u_narg[10];	/* arguments of the calls from 128 on */
+#endif
 };
 
 extern struct user 	u;
+
+#ifdef INET
+# define SAS_OLDMASK	01		/* u_oldmask goes back after psig()   */
+	/* what signal n holds back while its handler runs */
+# define U_SIGMASK(n)	(*((n) <= 20 ? &u.u_sigm1[(n)-1] : &u.u_sigm2[(n)-21]))
+#endif
 
 /* 
  * u_error codes
@@ -161,6 +180,9 @@ extern struct user 	u;
 # define ENOSEG		36
 # define ENOPROF	37
 # define ETSN2BIG	38	/* text segment number > 0x3e		*/
+#ifdef INET
+#include <sys/neterr.h>
+#endif
 
 # define DGEN		0	/* General device-dependent error	*/
 # define DNUNIT		1	/* No such unit				*/

@@ -343,7 +343,11 @@ ssig()
 
 	uap = (struct a *)u.u_ap;
 	a = uap->signo;
+#ifdef INET
+	if (a <= 0 || a > NSIG || a == SIGKILL) {
+#else
 	if (a <= 0 || a >= NSIG || a == SIGKILL) {
+#endif
 		u.u_error = EINVAL;
 		return;
 	}
@@ -354,6 +358,9 @@ ssig()
 		u.u_r.r_val2 = u.u_signal[a-1];
 	}
 	u.u_signal[a-1] = uap->fun;
+#ifdef INET
+	u.u_sigbsd &= ~sigmask(a);	/* one signal, then it must be set again */
+#endif
 	u.u_procp->p_sig &= ~(1L<<(a-1));
 	if (a == SIGCLD) {
 		a = u.u_procp->p_pid;

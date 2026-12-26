@@ -547,6 +547,10 @@ setregs()
 	for (rp = &u.u_signal[0]; rp < &u.u_signal[NSIG]; rp++)
 		if ((*rp & 1) == 0)
 			*rp = 0;
+#ifdef INET
+	u.u_sigbsd = 0;
+	u.u_psflags = 0;
+#endif
 	for (i = 0; i < 15; i++)
 		u.u_state->s_reg[i] = 0;
 	if (u.u_segmented)
@@ -612,6 +616,10 @@ exit(rv)
 	p->p_clktim = 0;
 	for (i=0; i<NSIG; i++)
 		u.u_signal[i] = 1;
+#ifdef INET
+	u.u_sigbsd = 0;
+	p->p_sigmask = 0;
+#endif
 	if ((p->p_pid == p->p_pgrp)
 	 && (u.u_ttyp != NULL)
 	 && (u.u_ttyp->t_pgrp == p->p_pgrp)) {
@@ -736,6 +744,9 @@ register struct proc *p;
 	p->p_pid = 0;
 	p->p_ppid = 0;
 	p->p_sig = 0L;
+#ifdef INET
+	p->p_sigmask = 0L;
+#endif
 	p->p_flag = 0;
 	p->p_wchan = 0;
 }

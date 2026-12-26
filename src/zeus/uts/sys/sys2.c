@@ -57,6 +57,13 @@ register mode;
 		return;
 	}
 
+#ifdef INET
+	if (fp->f_type == DTYPE_SOCKET) {
+		sordwr(fp, uap->cbuf, uap->count, mode);
+		type = 0;
+		goto sem;
+	}
+#endif
 	u.u_base.l = (caddr_t)(((long)uap->cbuf) & 0x7F00FFFF);
 
 	u.u_count = uap->count;
@@ -85,6 +92,9 @@ register mode;
 	if (type==IFREG || type==IFDIR || type==IFIFO)
 		prele(ip);
 	fp->f_offset += uap->count-u.u_count;
+#ifdef INET
+sem:
+#endif
 	if (u.u_lastfp) {
 		dvi();
 		if (--u.u_lastfp->f_smcnt)
@@ -92,6 +102,10 @@ register mode;
 		u.u_lastfp = NULL;
 		evi();
 	}
+#ifdef INET
+	if (fp->f_type == DTYPE_SOCKET)
+		return;
+#endif
 	u.u_r.r_val1 = uap->count-u.u_count;
 	u.u_ioch += u.u_r.r_val1;
 	if (mode == FREAD)
@@ -253,6 +267,12 @@ seek()
 	fp = getf(uap->fdes);
 	if (fp == NULL)
 		return;
+#ifdef INET
+	if (fp->f_type == DTYPE_SOCKET) {
+		u.u_error = ESPIPE;
+		return;
+	}
+#endif
 	ip = fp->f_inode;
 	if ((ip->i_mode&IFMT)==IFIFO) {
 		u.u_error = ESPIPE;

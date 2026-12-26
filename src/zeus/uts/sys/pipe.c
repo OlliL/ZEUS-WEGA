@@ -115,12 +115,18 @@ register mode;
 		if ((--ip->i_frcnt == 0) && (ip->i_fflag&IFIW)) {
 			ip->i_fflag &= ~IFIW;
 			wakeup((caddr_t)&ip->i_fwcnt);
+#ifdef INET
+			pipwake();
+#endif
 		}
 	}
 	if (mode&FWRITE) {
 		if ((--ip->i_fwcnt == 0) && (ip->i_fflag&IFIR)) {
 			ip->i_fflag &= ~IFIR;
 			wakeup((caddr_t)&ip->i_frcnt);
+#ifdef INET
+			pipwake();
+#endif
 		}
 	}
 	if ((ip->i_frcnt == 0) && (ip->i_fwcnt == 0)) {

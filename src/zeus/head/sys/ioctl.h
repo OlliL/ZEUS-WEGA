@@ -45,6 +45,22 @@
 # define TIOCSETC	(tIOC|17)
 # define TIOCGETC	(tIOC|18)
 
+#ifdef INET
+# define TIOCGETD	(tIOC|0)	/* get line discipline		*/
+# define TIOCSETD	(tIOC|1)	/* set line discipline		*/
+# define SLIPDISC	1		/* the discipline of SLIP	*/
+# define TIOCSWINSZ	(tIOC|103)	/* set size of the window	*/
+# define TIOCGWINSZ	(tIOC|104)	/* get size of the window	*/
+# define TIOCSTART	(tIOC|110)	/* start output, like ^Q	*/
+# define TIOCSTOP	(tIOC|111)	/* stop output, like ^S		*/
+# define TIOCPKT	(tIOC|112)	/* pty: packet mode		*/
+# define TIOCOUTQ	(tIOC|115)	/* characters in output queue	*/
+# define FIOCMD		('f'<<8)
+# define FIONREAD	(FIOCMD|127)	/* long: characters to read	*/
+# define FIONBIO	(FIOCMD|126)	/* int: do not wait		*/
+# define FIOASYNC	(FIOCMD|125)	/* int: SIGIO, sockets only	*/
+#endif
+
 # define LIOC		('l'<<8)
 # define LIOCGETP	(LIOC|1)
 # define LIOCSETP	(LIOC|2)

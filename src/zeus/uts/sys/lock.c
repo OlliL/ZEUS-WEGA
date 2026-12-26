@@ -353,6 +353,12 @@ register off_t *lb, *ub;
 
 	if ((fp = getf(uap->fildes)) == NULL)
 		return(NULL);
+#ifdef INET
+	if (fp->f_type == DTYPE_SOCKET) {
+		u.u_error = EINVAL;
+		return(NULL);
+	}
+#endif
 	if ((ip = fp->f_inode) == NULL) {
 		printf("PANIC ip null in lkfront\n");
 		return(NULL);

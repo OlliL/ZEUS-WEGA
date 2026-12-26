@@ -133,6 +133,30 @@ saddr_t p;
 	u.u_state->s_pcseg = p.left;
 	u.u_state->s_pc = p.right;
 }
+
+#ifdef INET
+/*
+ * For a handler set by sigaction: the signal mask it finds below the frame of sendsig. The library takes it off with
+ * sigprocmask, then comes system call 0.
+ */
+sendmask(mask)
+long mask;
+{
+	saddr_t a;
+	register unsigned stoff;
+
+	stoff = u.u_state->s_sp - 4;
+	grow(stoff);
+	if (u.u_segmented)
+		a.left = u.u_stakseg <<8;
+	else
+		a.left = nsseg(u.u_state->s_sp);
+	a.right = stoff;
+	if (suword(a.l, hiword(mask)) || suword(a.l+2, loword(mask)))
+		u.u_error = EFAULT;
+	u.u_state->s_sp = stoff;
+}
+#endif
  
 /*---------------------------------------------------------------------------*/
 /*
@@ -174,6 +198,10 @@ sysiret()
  
 typedef int (*sy_call)();
  
+#ifdef INET
+extern sy_call netfunc();
+
+#endif
 sy_call
 scfunc(state)
 register struct state *state;
@@ -183,6 +211,10 @@ register struct state *state;
 	register n;
  
 	func = eventid & 0x00ff;
+#ifdef INET
+	if (func >= NETSCID)
+		return(netfunc(sreg, func));
+#endif
 	if (func > MAXSCID )
 		func = BADSCID;
 	sy = &sysent[func];

@@ -37,6 +37,12 @@ fstat()
 	fp = getf(uap->fdes);
 	if(fp == NULL)
 		return;
+#ifdef INET
+	if (fp->f_type == DTYPE_SOCKET) {
+		sostat(uap->sb);
+		return;
+	}
+#endif
 	stat1(fp->f_inode, uap->sb, fp->f_flag&FPIPE? fp->f_un.f_off: 0);
 }
 
@@ -180,6 +186,10 @@ fcntl()
 	case 4:
 		fp->f_flag &= (FREAD|FWRITE);
 		fp->f_flag |= (uap->arg-FOPEN) & ~(FREAD|FWRITE);
+#ifdef INET
+		if (fp->f_type == DTYPE_SOCKET)
+			sonbio(fp->f_socket, fp->f_flag & (FNDELAY|FNBIO));
+#endif
 		break;
 
 	default:
@@ -335,6 +345,12 @@ ioctl()
 	uap = (struct a *)u.u_ap;
 	if ((fp = getf(uap->fdes)) == NULL)
 		return;
+#ifdef INET
+	if (fp->f_type == DTYPE_SOCKET) {
+		u.u_error = ENOTTY;	/* sockets have nioctl */
+		return;
+	}
+#endif
 	ip = fp->f_inode;
 	if ((ip->i_mode&IFMT) != IFCHR) {
 		u.u_error = ENOTTY;

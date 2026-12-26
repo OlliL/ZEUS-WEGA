@@ -68,6 +68,19 @@ register struct file *fp;
 
 	if (fp == NULL)
 		return;
+#ifdef INET
+	if (fp->f_type == DTYPE_SOCKET) {
+		if ((unsigned)fp->f_count > 1) {
+			fp->f_count--;
+			return;
+		}
+		if (fp->f_socket)
+			u.u_error = soclose(fp->f_socket);
+		fp->f_socket = 0;
+		fp->f_count = 0;
+		return;
+	}
+#endif
 	unlock(fp->f_inode);
 	if ((unsigned)fp->f_count > 1) {
 		fp->f_count--;
@@ -102,7 +115,11 @@ register struct file *fp;
 	for (fp = file; fp < &file[Nfile]; fp++) {
 		register struct inode *tip;
 
+#ifdef INET
+		if (fp->f_count && fp->f_type == 0) {
+#else
 		if (fp->f_count) {
+#endif
 			tip = fp->f_inode;
 			if (tip->i_rdev == dev &&
 			  (tip->i_mode&IFMT) == fmt)
@@ -289,6 +306,10 @@ falloc()
 			u.u_ofile[i] = fp;
 			fp->f_count++;
 			fp->f_offset = 0;
+#ifdef INET
+			fp->f_type = 0;
+			fp->f_inode = NULL;
+#endif
 			return(fp);
 		}
 	printf("no file\n");

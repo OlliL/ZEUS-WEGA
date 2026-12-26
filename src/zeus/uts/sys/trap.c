@@ -182,6 +182,10 @@ register struct state *state;
 	u.u_r.r_val1 = sreg[RETRLO];
 	u.u_r.r_val2 = sreg[RETRHI];
 	u.u_ap = u.u_arg;
+#ifdef INET
+	if ((eventid & 0x00ff) >= NETSCID)
+		u.u_ap = u.u_narg;
+#endif
 	if (save(u.u_qsav)) {
 		setscr();
 		if (u.u_error == 0)

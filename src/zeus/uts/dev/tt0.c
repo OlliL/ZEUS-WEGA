@@ -150,6 +150,10 @@ int ncode;
 			ttxput(tp, (long) c, 0);
 			(*tp->t_proc)(tp, T_OUTPUT);
 		wake:
+#ifdef INET
+			if (tp->t_rsel && tp->t_delct)
+				ttrwake(tp);
+#endif
 			if (tp->t_delct && (tp->t_state&IASLP)) {
 				s = dvi();
 				tp->t_state &= ~IASLP;
@@ -306,6 +310,10 @@ int ncode;
 				tttimeo(tp);
 		}
 	}
+#ifdef INET
+	if (tp->t_rsel && (tp->t_delct || !(tp->t_lflag&ICANON)))
+		ttrwake(tp);
+#endif
 	if (tp->t_delct && (tp->t_state&IASLP)) {
 		s = dvi();
 		tp->t_state &= ~IASLP;

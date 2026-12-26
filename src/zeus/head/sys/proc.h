@@ -26,6 +26,9 @@ struct	proc
 	struct proc	*p_rlink;	/* back pointer for same list 	      */
 	struct rq	*p_rqh;		/* ptr to run queue header	      */
 	int		p_clktim;	/* time to alarm clock signal 	      */
+#ifdef INET
+	long		p_sigmask;	/* signals held back		      */
+#endif
 };
 
 extern struct proc 	proc[];		/* the proc table itself 	      */
@@ -50,6 +53,9 @@ extern struct proc 	proc[];		/* the proc table itself 	      */
 # define STRC		020		/* process is being traced 	      */
 # define SWTED		040		/* another tracing flag 	      */
 # define SULOCK		0100		/* user settable lock in core 	      */
+#ifdef INET
+# define P_SELECT	0200		/* scans its files in select	      */
+#endif
 
 /*
  * parallel proc structure to replace part with times to be passed to parent 
