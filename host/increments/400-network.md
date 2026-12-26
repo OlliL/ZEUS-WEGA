@@ -2,7 +2,7 @@
 
 ## Status
 
-active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 9 done; next the concept document (step 10). Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
+active on the branch `zeus40` (worktree of its own, GIT-2), concept phase, steps 1 to 9 done; step 10, the concept document, is being written part by part. Planned 2026-12-25 (owner). On `zeus321` the plan goes on by itself (262, 275, 280, 300, 310); it is not worked on here.
 
 ## Goal
 
@@ -61,7 +61,9 @@ Expected, to be proved in the concept:
 9. [x] **The interfaces.** Done 2026-12-26: "SLIP" and "Ethernet" below.
 10. [ ] **The concept document** (owner 2026-12-26). `concepts/network.md`, in a new directory at the top of the repository: for people and AI, in full, how the network part of the BSD kernel is joined to ours and why. In English, with UML
    diagrams in Mermaid (text in the Markdown, GitHub draws it): components, segments, structures (process, file, socket, protocol, mbuf), sequences (connect, `read` and `write`, a packet by interrupt, `select`, a login by telnet), the states
-   of TCP. Written in one go when the technical steps 1 to 9 are done; steps 11 and 12 come in as short chapters; each increment of the implementation then keeps it true. This file stays the record of measurements and decisions.
+   of TCP. Structure (owner): 1 introduction, 2 black box, 3 BSD and ours side by side, 4 grey box, 5 sequences, 6 white box, 7 decisions, 8 test, tree and implementation (from steps 11 to 13).
+   Written part by part, part 3 first; the owner reviews each part before the next one. The state of each part stands in the table at its head. Each increment of the implementation then keeps it true.
+   This file stays the record of measurements and decisions.
 11. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
 12. [ ] **Where it stands in the tree.** Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
 13. [ ] **The increments of the implementation.** Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
