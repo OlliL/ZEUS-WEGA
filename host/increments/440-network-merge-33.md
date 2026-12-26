@@ -11,7 +11,8 @@ open; waits for 3.3 (300 and 310 on `zeus321`).
 ## Done when
 
 - `zeus321` with 3.3 is merged into `zeus40`; the full run is green.
-- The local help is gone: `netcpp`, `scc321` (`scc.sh`), the `sed` for `mch.s`.
+- The local help is gone: `netcpp`, the `sed` for `mch.s`.
+- The names of 2.11BSD stand in the sources again (the list under Known), except where our kernel has another function of that name.
 - `make release` makes tape, disks and floppies of 4.0 with their expected lists and checksums.
 - The issues with the label `version:4.0` are closed (`gh issue list --label version:4.0`).
 
@@ -23,11 +24,18 @@ open; waits for 3.3 (300 and 310 on `zeus321`).
 
 - The release scripts lack: `packman.sh` after `make install`, `mktape.py --changed --net`, the floppies net1 and net2, the lists (`expected-zeus321.csv`, `images-zeus321.sha256`, `expected-wega321.csv` are those of 3.21).
 - `adb` reads core files and registers at the wrong place on a kernel with the network: issue #758.
+- Names shortened for the tools that see only 8 characters (the linker 7 and the underscore), to be taken back:
+  `uts/bsd/machine/names.h`, second part (22 names; the first part, `copyin`, `copyout`, `bcopy`, `bzero`, `mfree`, `time`, stays: our kernel has its own),
+  `head/bsd/netnames.h`, `inetd.c` (`chargen_dg` ...), `telnetd.c` (`getterminaltype`, `terminalname`), `uts/net/tty_pty.c` (`PK_DATA` ... for `TIOCPKT_DATA` ...).
+  `tcp_kdle`, `tcp_kntv` (`tcp_timer.h`): look whether they are ours or of 2.11BSD.
+- Measured 2026-12-27 with the original binaries: `cc` and `scc` of 3.21 and of its update keep `gethostbyname` and `gethostbyaddr` apart, in the object, in the link and as locals.
+  What still holds the kernel back is `sld -Ns` (names of 8 characters) and the old compilers (`sccvl`, `sccvk`) of its edge; these go with 3.3 (300: `old/` is deleted).
+- The Makefiles of the network name old compilers (`ccvz`, `sccvz` in `lib/libnet` and `cmd/net`, `sccvl`, `sccvk` in `uts/net` and `uts/inet`): they take `cc` and `scc` when `old/` goes.
 
 ## Steps
 
 1. [ ] The merge.
-2. [ ] The compiler takes the sources of the network; the local help goes.
+2. [ ] The compiler takes the sources of the network; the local help goes. The names of 2.11BSD come back, when the compiler of the update (286) is in the tree and builds the kernel and the network; how the kernel is linked without `-Ns` is to be tried (size of the symbol table, `ps`, `adb`, `nlist`).
 3. [ ] Issue #758.
 4. [ ] The release scripts; the disks md and zd.
 5. [ ] A `checkall` with a name of its own, then the full run.
@@ -35,6 +43,8 @@ open; waits for 3.3 (300 and 310 on `zeus321`).
 ## Decisions
 
 - 2026-12-26 (owner): the release scripts wait, as 3.21 and 3.3 still change them. `adb` is mended only with 4.0.
+- 2026-12-27 (owner): the names shortened for the network are taken back, when the compiler of the update is there; not now.
+- 2026-12-27 (owner): after 3.3 everything is built with the shipped compiler, linker and libc only. A fault of `ld` or `sld` that shows then is mended there, not gone around in the network.
 
 ## Not part of it
 
