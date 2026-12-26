@@ -505,7 +505,11 @@ L_after1:;
 	case 0x7A: if (!c->trap || c->trap(c, 4) != 0) c->halted = 1; NEXT;	/* halt: privileged, SIGILL; without a handler the end */
 	case 0x7B: FAIL(c, "privileged instruction %04x", w0);
 	case 0x7C: NEXT;			/* di/ei */
-	case 0x7D: FAIL(c, "ldctl %04x in user mode", w0);
+	case 0x7D:
+		/* Z8K_SYSMODE=1: objects of the kernel in a program (compare/uts/netstack): fcw is read as system mode with interrupts on */
+		if ((w0 & 0xF) == 2 && getenv("Z8K_SYSMODE")) { c->r[(w0 >> 4) & 15] = 0xD800; NEXT; }
+		if ((w0 & 0xF) == 10 && getenv("Z8K_SYSMODE")) NEXT;
+		FAIL(c, "ldctl %04x in user mode", w0);
 	case 0x7F: {
 		int r;
 		r = c->syscall ? c->syscall(c, lo) : -1;

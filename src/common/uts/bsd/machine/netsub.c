@@ -32,6 +32,7 @@ netstart()
 	s = splimp();
 	ifinit();
 	domaininit();			/* must follow interfaces */
+	raw_init();			/* in BSD from the table of the UNIX domain, which we do not have */
 	splx(s);
 	netoff = 0;
 }

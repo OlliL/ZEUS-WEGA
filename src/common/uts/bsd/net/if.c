@@ -313,7 +313,7 @@ ifioctl(so, cmd, data)
 		if (so->so_proto == 0)
 			return (EOPNOTSUPP);
 		return ((*so->so_proto->pr_usrreq)(so, PRU_CONTROL,
-			cmd, data, ifp));
+			(struct mbuf *)cmd, (struct mbuf *)data, (struct mbuf *)ifp));
 	}
 	return (0);
 }

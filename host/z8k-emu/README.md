@@ -65,6 +65,7 @@ kernel does.
 | `Z8K_WEGAFS=PATH` | the path of `host/tools/wegafs.py` (mount unpacks a file system image with it) |
 | `Z8K_SC_TRACE=FILE` | every system call (host pid, number, r0-r3, result) and the host path of each open appended to FILE (the processes of a run share it; corpora: `CORPUS_SC_TRACE=NAME,...`, the file `CASE.sctrace` beside the case directory) |
 | `Z8K_EXEC_TRACE=1` | every exec (path and arguments) on stderr |
+| `Z8K_SYSMODE=1` | for objects of the kernel linked into a program (`compare/uts/netstack`): `ldctl` of fcw reads as system mode with interrupts on, writing it does nothing |
 | `Z8K_COVER=FILE` | the addresses of the instructions each program image executed, a line per image (at the exec of the next one and at the end of the process) appended to FILE: the guest path, then the addresses in hex (segment << 16 \| offset); `host/tools/execcov.py` merges them per procedure (the coverage of a corpus). Of a process ended by SIGKILL the file FILE.live.PID.N stays (its path in 1024 bytes, then a bit per address); `host/tools/corpuscov.py` reads it |
 | `Z8K_SEGV_TRACE=FILE` | a line for every access outside the memory of a program, appended to FILE: the program, the instruction and its address, the address of the access, the size of the segment, where the stack begins ("Limits of the segments") |
 | `Z8K_TMPLOG=FILE` | the process numbers, programs and what they do below /tmp, one line each (clashes of temporary names) |
