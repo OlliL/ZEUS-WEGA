@@ -980,7 +980,55 @@ def pty():
     g.save('pty.svg')
 
 
+def build():
+    g = Svg(1420, 560, 'From the source to the running kernel: block diagram')
+
+    def data(pts, x=0, y=0, t='', anchor='middle'):
+        g.line(pts, True)
+        if t:
+            g.text(x, y, t, 11, DATA, anchor, bold=True, back=True)
+    g.rect(20, 55, 640, 420, 'none', SOFT, 1.5, dash='7 4')
+    g.text(32, 75, 'Where the system is built', 13, SOFT, bold=True)
+    g.rect(840, 55, 560, 420, 'none', SOFT, 1.5, dash='7 4')
+    g.text(852, 75, 'The machine of the administrator', 13, SOFT, bold=True)
+    for y in (145, 210, 320, 420):
+        data([(230, y), (300, y)])
+    data([(470, 177), (505, 177), (505, 235), (530, 235)])
+    data([(470, 320), (490, 320), (490, 260), (530, 260)])
+    data([(470, 420), (510, 420), (510, 285), (530, 285)])
+    data([(640, 260), (690, 260)])
+    data([(810, 260), (870, 260)])
+    data([(1020, 230), (1050, 230), (1050, 145), (1080, 145)], 1012, 170, 'modules')
+    data([(1020, 290), (1050, 290), (1050, 410), (1080, 410)], 1000, 370, 'programs, netstart')
+    data([(1160, 190), (1160, 240)], 1170, 220, 'links', 'start')
+    data([(1230, 285), (1270, 285)])
+    g.line([(1230, 410), (1325, 410), (1325, 330)])
+    g.text(1240, 402, 'sets up the lines', 11, back=True)
+    g.block(40, 95, 190, 75, KERN, 'Kernel as it was', ['with #ifdef INET'], 'uts/sys, dev, conf')
+    g.block(40, 180, 190, 75, NEW, 'Our part', ['netproc, select, ...'], 'common/uts/net')
+    g.block(40, 280, 190, 80, NET, 'Network of BSD', ['TCP/IP, sockets, SLIP'], 'common/uts/bsd')
+    g.block(40, 380, 190, 80, NET, 'Programs of BSD', ['telnet, inetd ...'], 'cmd/net, lib/libnet')
+    g.block(300, 120, 170, 115, KERN, 'Modules, kernel', ['compiled with INET'], 'LIB1, LIB2, conf.o ...')
+    g.block(300, 280, 170, 80, NET, 'Modules, network', ['for segments 10 to 13'], 'netinet.o, netmbuf.o, netsock.o')
+    g.block(300, 380, 170, 80, OUT, 'Programs, library', ['compiled for the Z8000'], '/z/bin, libnet.a')
+    g.block(530, 215, 110, 90, OUT, 'Package', ['net'], 'packages.csv')
+    g.block(690, 215, 120, 90, OUT, 'Tape, floppies', ['ZEUS: tape', 'WEGA: net1, net2'], '')
+    g.block(870, 215, 150, 90, OUT, 'Installation', ['/etc/package or tar,', 'then netinst'], '/z/net, /z/bin')
+    g.block(1080, 100, 160, 90, OUT, 'sysgen', ['asks for the network,', 'compiles the settings'], 'sysgen.c, sysgen.sh')
+    g.block(1080, 240, 150, 90, NEW, 'New kernel', ['in /z/net, then', 'copied to /'], '/zeus, /wega')
+    g.block(1080, 365, 150, 90, OUT, 'Programs', ['netstart, slattach,', 'ifconfig, inetd ...'], '/etc, /z/bin')
+    g.block(1270, 240, 115, 90, OUT, 'Running', ['system with', 'the network'], '')
+    y = 520
+    g.line([(20, y), (80, y)], True)
+    g.text(90, y + 4, 'files', 11)
+    for x, c, t in ((150, KERN, 'our kernel'), (270, NET, 'network of BSD'), (420, NEW, 'new'), (500, OUT, 'programs, media')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.save('build.svg')
+
+
 if __name__ == '__main__':
+    build()
     slip_frame()
     netproc()
     pty()

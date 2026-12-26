@@ -64,9 +64,9 @@ Expected, to be proved in the concept:
    TCP: sequence, class and state diagrams of UML. Structure (owner): 1 introduction, 2 black box, 3 BSD and ours side by side, 4 grey box, 5 sequences, 6 white box, 7 decisions, 8 performance, 9 test, tree and implementation (from steps 11 to 13).
    Written part by part, part 3 first; the owner reviews each part before the next one. Part 3 accepted 2026-12-26. The state of each part stands in the table at its head. Each increment of the implementation then keeps it true.
    This file stays the record of measurements and decisions.
-11. [ ] **How it is tested.** The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
-12. [ ] **Where it stands in the tree.** Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
-13. [ ] **The increments of the implementation.** Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
+11. [ ] **How it is tested.** Written: `concepts/network.md` 9.4 (review open). The loopback first; then SLIP in MAME (`-rs232 null_modem -bitb`) against the Linux host. What the emulator `z8k-emu` needs for sockets, so that telnet and ftp get a corpus.
+12. [ ] **Where it stands in the tree.** Written: `concepts/network.md` 9.1 to 9.3 (review open). Proposal: the files of 2.11BSD in one directory with the paths they have there (`net`, `netinet`, `sys`, `h`), what we write for the machine beside it; the hooks in existing files small and under `#ifdef INET`.
+13. [ ] **The increments of the implementation.** Nearly all is built already; what is left stands in `concepts/network.md` 9.5, to be cut into increments with the owner. Proposal for the order: pty and select; mbufs and sockets with the loopback; IP, ICMP, UDP, TCP; SLIP; the programs; Ethernet with the card.
 
 ## Segments and memory
 
@@ -686,10 +686,9 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 **Faults found by running it.** An argument through a pointer to a function is checked by nobody: `PRU_CONTROL`, `PRU_SOCKADDR` and `PRU_PEERADDR` gave an `int` where a pointer of 32 bits is expected (every ioctl of an interface, `getsockname`,
 `getpeername`). `raw_init()` was called by nobody, as BSD has it in the table of the UNIX domain (ping would have stopped the kernel). In the ftp of 2.11BSD the second transfer of a session closed the local file.
 
-**The concept and the code** were compared 2026-12-26; `concepts/network.md` and its pictures now say how it is built (parts 7 and 9 are still to be written).
+**The concept and the code** were compared 2026-12-26; `concepts/network.md` and its pictures now say how it is built. Parts 7 (decisions) and 9 (source tree, test, state) are written; the review of the owner is open for them and for 6.8 to 6.15.
 
-**Open: `adb` and core files.** A kernel with the network writes a core file with 3584 bytes for `struct user` and stack (`USIZE` 14), and `u_signal` and what follows lie elsewhere; `adb` is built with 3072 and so reads data and stack of such a file at the wrong place
-(read in the sources, `adb/setup.c` and `core()` in `sig.c`; not tried). `ps`, `pstat`, `killall` and `crash` know both kinds.
+**Open: `adb`** on a kernel with the network reads core files and the registers of a running program 512 bytes beside their place: issue #758, label `version:4.0` (fixed only with 4.0; owner: not now).
 
 **Decided by the owner, 2026-12-26:** all programs of the network are in `/z/bin`, the kernel stays on `/`; the super-user may log in by telnet, not by ftp (`/etc/ftpusers`); the terminals of the ICP (ITTY) may be missing in a kernel with the network for now; `/` of ZEUS grows, the manual pages are packed, the modules of the kernel are in `/z/net` (above).
 

@@ -13,9 +13,9 @@ level 500. Compared with the sources 2026-12-26. Measurements and the way to eac
 | [4 Grey box](#4-grey-box) | Which building blocks are there, and where do they touch the old kernel? | accepted 2026-12-26 |
 | [5 Sequences](#5-sequences) | What happens, in which order? | accepted 2026-12-26 |
 | [6 White box](#6-white-box) | What does each block look like inside? | 6.1 to 6.7 accepted 2026-12-26; 6.8 to 6.15 in review |
-| 7 Decisions | Why this way, and what was rejected? | to be written |
+| [7 Decisions](#7-decisions) | Why this way, and what was rejected? | in review |
 | [8 Performance](#8-performance) | Where does the time go, what is made faster, and what not? | accepted 2026-12-26; 8.4 has first results, the real machine is to be measured |
-| 9 Test, source tree, implementation | How is it tested, where does it stand, in which steps is it built? | to be written |
+| [9 Source tree, test, state](#9-source-tree-test-state) | Where does it stand, how is it built and tested, what is still open? | in review |
 
 The states "accepted" are those of the concept; after the comparison with the sources all parts have changes.
 
@@ -357,7 +357,7 @@ The number of mbufs is in `mbuf.h`, as in BSD, that of the pseudo terminals in `
 Not touched are the file system on the disks, the drivers of disks and tapes, swapping, and the way of an interrupt (`event.s`). `boot` of WEGA had to change: it lay where the longer kernel is loaded, and now goes to 070000 when there is memory.
 
 Four programs read tables of the kernel whose entries are longer with the network: `ps`, `pstat`, `killall`, and `crash` of ZEUS. They look for the name `_netoff` in the kernel and so work with both kinds. `adb` does not yet: a core file written by a kernel with the
-network begins with 3584 bytes for `struct user` and stack, `adb` expects 3072.
+network begins with 3584 bytes for `struct user` and stack, `adb` expects 3072; with a running program it looks for the registers at the old place (issue #758).
 
 ### 4.6 What is written anew
 
@@ -830,6 +830,65 @@ The files of BSD call the rest of the kernel only through macros. In 2.11BSD eac
 A second header (`names.h`) gives short names to the functions the linker would mix up, as it looks at 7 characters only. It also gives other names where our kernel has a function of the same name with other rules: `copyin`, `copyout`, `bcopy`, `bzero`, `mfree`.
 Behind them stand small functions of ours (`netsub.c`, `netasm.s`): `copyin` and `copyout` give back an error number and take also a pointer without a segment, `bcopy` and `bzero` may be called with 0 bytes.
 
+## 7 Decisions
+
+Each table names what was decided, why, and what was rejected. "Owner" means that the owner of the project has decided it; the others follow from these or from the machine. The numbers (D1 ...) are for references. How each one works is said in the chapter named.
+
+### 7.1 The whole
+
+| | Decision | Why | Rejected |
+|---|---|---|---|
+| D1 | The network of **2.11BSD** (owner) | Written for a machine like ours: `int` of 16 bits, little memory, a C compiler of that time. System III has no network | Later BSDs (4.3, 4.4): larger, and written for an `int` of 32 bits |
+| D2 | **Patch level 500** as the base (owner) | The latest. Among others TCP ends connections that hang in FIN_WAIT_2, which counts with little memory | Level 431, which was at hand first |
+| D3 | **As near to BSD as possible** (owner) | Later patches can be taken over with little work | Cutting the code down to what we need today: smaller, but each patch would be handwork |
+| D4 | **1 MB** of memory must be enough (owner) | The usual machine | 512 KB: about 41 KB would be left for programs |
+| D5 | **The same for ZEUS and WEGA** (owner) | One source, one description | A solution for each system |
+| D6 | All under **`#ifdef INET`**, and **a package of its own** (owner) | Who has no network keeps kernel, memory and disk as they were | One kernel for all |
+| D7 | The machine is a **server too** (owner) | Work on it from a modern machine: telnet and ftp from outside | Only `telnet` and `ftp` to others |
+
+### 7.2 The kernel
+
+| | Decision | Why | Rejected |
+|---|---|---|---|
+| D8 | The network is **part of the one kernel**, in segments 10 to 13 (3.7, 4.2) | The Z8001 has room for it; the gates of the PDP-11 only cost time | A program of its own like `/netnix` |
+| D9 | Received packets are handled by **a process**, `netproc` (owner; 6.10) | There is no software interrupt. A second stack is not possible: the C compiler reads local variables always through the one segment of the stack | Handling them in the interrupt: other lines would lose characters, and each process would need 1024 bytes more of stack, not 512 |
+| D10 | `netproc` has **a limit** (owner) | In a flood of packets the programs still run | To empty the queue always, as BSD does |
+| D11 | **512 bytes more** of kernel stack for each process (owner; 4.3) | The way of a packet from `sendto` down to the line is deeper than any call before | The old size: about 170 bytes would be missing |
+| D12 | `splnet` does nothing, `splimp` turns interrupts off (3.7) | System call and `netproc` never run at the same time | Interrupts off in both: they would be off for long, and characters lost |
+| D13 | Mbufs have **a segment for themselves** (6.3) | Finding the mbuf of a piece of data stays a rounding of the address, as in BSD | A pointer in each piece of data: changes in many files |
+| D14 | Only a program that may wait **cleans up the mbufs** (6.3) | An interrupt or `netproc` could change a queue somebody is working on | As in BSD, where the level of the CPU tells who may |
+| D15 | A **second table of system calls** from 128 on (6.14) | `sendto` needs 9 words, our calls take 6; the old numbers stay free | The free numbers of the old table: too few, and arguments in registers do not suffice |
+| D16 | `f_type` and a few tests in `struct file` (3.5) | Two kinds of files only; the way of normal files stays | The table `Fops` of BSD |
+| D17 | `select` wakes **one process** (6.12) | Each key of one user would wake every `telnetd`, and fetch them from the disk | Our `wakeup` as it is |
+| D18 | **Signals of BSD** in the kernel (owner; 6.13) | `inetd` relies on them; with those of System III a second signal could end it | To imitate them in the library: the gap between signal and handler would stay |
+| D19 | No `sysctl` | Our kernel has no such call; the values hardly ever change | A new call only for this |
+
+### 7.3 Lines and packets
+
+| | Decision | Why | Rejected |
+|---|---|---|---|
+| D20 | **SLIP first** (owner) | Every machine has a serial line, and no hardware must be built | To wait for the card |
+| D21 | **ARP and Ethernet are in from the start** (owner) | The aim is a card compatible with the NE2000; so nothing above the driver changes then | To leave them out until the card is there: 2698 bytes saved |
+| D22 | SLIP **or CSLIP, for each line** (owner; 8.3) | CSLIP saves most of the line in telnet; some other ends know only SLIP | Only one of them |
+| D23 | At most **296 bytes** a packet by SLIP (owner) | A third of a second at 9600 baud. That long a key may have to wait behind a file transfer | 1006 as BSD: a whole second |
+| D24 | `netproc` starts the next packet of a line (6.8) | Copying it inside the interrupt would hold up the other lines, and two packets could be mixed | The interrupt itself, as in BSD |
+| D25 | The **terminal driver stays in C** (owner; 8.1) | Every terminal depends on it, and it must stay easy to change | Assembler: about four times as fast |
+
+### 7.4 Programs and system
+
+| | Decision | Why | Rejected |
+|---|---|---|---|
+| D26 | **No sockets of the UNIX domain** for now (owner) | telnet and ftp do not need them; pipes are there | To take them along: code nobody calls |
+| D27 | **8 pseudo terminals** (owner) | Each one takes memory for its tables and its characters; 8 users are many for this machine | 16 as in BSD |
+| D28 | **No `syslogd`, no log files** (owner) | The disks are small and slow, and files that grow become a problem | `syslogd` of BSD |
+| D29 | Programs in **`/z/bin`**, the kernel on `/`, `netstart` in `/etc` (owner) | `/` and `/usr` are nearly full, above all on WEGA, whose layout stands in its handbooks; `/` is always mounted | `/etc` and `/usr/bin`: 10 blocks would be left on `/` of WEGA |
+| D30 | A kernel with the network is **made in `/z/net`** (owner) | Making it takes more than 400 blocks for a while, too many for `/usr` | `/usr/sys/conf`, as without the network |
+| D31 | On ZEUS `/` gets 2000 blocks of `/tmp`; the layout of WEGA stays (owner) | `/` had 91 blocks free; the start of `/` and with it the `boot` command stay | A larger `/usr`: all numbers behind it would move |
+| D32 | **Manual pages stay packed** on the disk (owner) | Saves about 900 blocks of `/usr` on ZEUS | To leave them out |
+| D33 | The super-user may log in **by telnet, not by ftp** (owner) | The administrator must be able to work from outside; files can be fetched by a normal user, and BSD keeps the super-user out of ftp too | Both, or neither |
+| D34 | **No terminals on an ICP card** in a kernel with the network, for now (owner) | The source of their driver is missing | To make them work with it: only a dummy of the driver is there |
+| D35 | Compiler and `cpp` stay as they are for now; the network has **local help** (owner; 9.2) | They are being worked on for 3.3 at the same time | To change them on this branch |
+
 ## 8 Performance
 
 The machine is slow for a network: some 4 MHz, and each character of a serial line costs an interrupt. This part says where the time goes, what we do about it, and what we do not. The numbers are counted from compiled code and the clocks of
@@ -882,3 +941,100 @@ Done are the checksum in assembler and CSLIP. All other ideas of 8.3 are open: t
 
 The line sets the pace, as expected: 960 characters a second is the most at 9600 baud. That CSLIP comes out above it is a mark of MAME, which does not keep exactly to the real time; so its speeds are only a first hint. Not measured are the load of the CPU, a key in a telnet session, speeds above 9600
 baud, and all of it on a real machine.
+
+## 9 Source tree, test, state
+
+### 9.1 Where it stands
+
+| Directory | What | From |
+|---|---|---|
+| `src/common/uts/bsd/net`, `netinet`, `sys`, `h` | The network, with the names and directories it has in BSD | 2.11BSD; `slcompress.c`, `.h` from 4.4BSD |
+| `src/common/uts/bsd/machine` | What fits it to our kernel (6.15), in the place of the files for the PDP-11 | ours |
+| `src/common/uts/net` | `netproc`, `select`, signals, system calls, pseudo terminal, SLIP lines (4.6); the common rules of the Makefiles | ours |
+| `src/common/uts/sys`, `src/zeus/uts`, `src/wega/uts` | The kernel as it was, with the places under `#ifdef INET` (4.5) | |
+| `src/zeus/uts/inet`, `src/wega/uts/inet` | Here everything is compiled with `INET`: the modules for `sysgen`, and a whole kernel to look at (`zeus.net`, `wega.net`) | ours |
+| `src/common/lib/libnet` | `libnet.a` and `slibnet.a`: the calls, names and addresses, signals, `syslog` | 2.11BSD and ours |
+| `src/common/head/bsd` | The headers for the programs, installed as `/usr/include/bsd` | 2.11BSD and ours |
+| `src/common/cmd/net` | The programs, their manual pages | 2.11BSD |
+| `src/common/etc` | `netstart`, `netinst`, `inetd.conf`, `hosts` and the other tables | ours; `protocols`, `services` 2.11BSD |
+| `src/wega/pkg`, `host/floppies/packages.csv` | The package; the list of its files for both systems | ours |
+| `compare/uts/netstack`, `host/mame` | The tests (9.4) | ours |
+
+### 9.2 From the source to the running system
+
+![Block diagram: how a kernel with the network is made](network/build.svg)
+
+- **Modules.** `make` compiles all files of the kernel twice, without and with `INET`. The kernel without the network comes out as before.
+- **sysgen** links the modules on the machine itself: the settings of the administrator are compiled, the rest is ready. Its line for the linker says which part goes into which segment.
+- **The options of the linker** (`-Mt` for code, `-Md` for data, `-Mb` for variables) take file names, and these must stand there in the order of the alphabet; otherwise `sld` mixes them up (issue #94). That is why the three modules are called `netinet`, `netmbuf`, `netsock`.
+
+**Local help,** until the tools are improved after 3.3 (D35):
+
+| Help | Why |
+|---|---|
+| `netcpp`: our `cpp`, built with a larger memory for names (`SBSIZE` 28000, not 16000) | The headers of BSD do not fit into the normal one |
+| The `scc` of ZEUS 3.21 for the network and two files of the kernel | The other compilers of the tree have too small a symbol table |
+
+### 9.3 How near it is to BSD, and how a patch comes in
+
+The first commit of each part holds the files as they are in BSD, unchanged. Everything we did is a difference to it:
+
+| Part | Unchanged in commit | Our changes since |
+|---|---|---|
+| Kernel | `e156992f6`, `682ba1d13` | 21 of 61 files, 304 lines added, 15 removed |
+| CSLIP | `3eefea6b5` | 60 lines added, 9 removed |
+| Programs and library | `5ec0846e7` | About 530 lines added in the programs, most of them in `telnetd` (128) and `slattach` (79); `telnet.c` is unchanged |
+
+`git diff e156992f6 -- src/common/uts/bsd/netinet` shows them. A patch of 2.11BSD comes in like this:
+
+1. Apply it to the files in `src/common/uts/bsd` (or `cmd/net`, `libnet`), in a commit of its own that names its number.
+2. Does it touch `sys_generic.c`, `tty_pty.c` or `kern_sig2.c`? These we have written anew: carry it over by hand to `select.c`, `tty_pty.c`, `sigbsd.c`.
+3. `host/tools/netlint.py` looks for calls whose arguments have another size than the function expects. This is the fault of the port: `int` and pointer have the same size on the PDP-11, not here, and the compiler says nothing.
+4. New names: do they differ from all others in the first 7 characters? If not, a line in `names.h`.
+5. The tests of 9.4.
+
+Our own changes of BSD files stand under `#ifdef Z8000`; nothing is moved or renamed only for its looks.
+
+### 9.4 How it is tested
+
+From the small to the whole; each level finds what the one before cannot:
+
+| Level | What runs | What it does not show |
+|---|---|---|
+| 1 `compare/uts/netstack` | The real objects of the network, linked into a program under the emulator: UDP, TCP, ICMP over loopback, SLIP and CSLIP; also with wrong characters on the line | Interrupts, scheduler, terminals, memory management: these are replaced by small stand-ins |
+| 2 `z8k-emu` with `Z8K_NET=1` | The real programs and the library, on the sockets of the Linux host: `inetd`, `telnetd`, `ftpd`, `telnet`, `ftp` | Our network: here it is that of Linux |
+| 3 MAME, loopback | The whole system: `ping`, telnet and ftp of the machine to itself | The serial line |
+| 4 MAME with `slipnet.py` | The line to the TCP/IP of Linux. CSLIP is written there from the standard, not from the source of BSD, so that a fault in it is seen. Characters can be falsified or lost | The real time |
+| 5 MAME with `linejoin.py` | ZEUS and WEGA joined by a line | The same |
+| 6 The real machine | Everything, above all speed and interrupts | |
+
+`host/mame/netdisk.py` makes the disk for 3 to 5. The Linux side needs no rights of the super-user and does not touch the network of the host.
+
+What has run, 2026-12-26:
+
+| Test | ZEUS | WEGA |
+|---|---|---|
+| Level 1: 20 to 40 KB in both directions, also with every 2503rd character wrong; no mbuf lost | yes | yes |
+| Package installed, kernel made by `sysgen`, start with `netstart` | yes | yes |
+| `ping` with Linux | both directions | from Linux |
+| Login from Linux, with `who` and the type of the terminal | SLIP, CSLIP | SLIP, CSLIP |
+| telnet to Linux | yes | not tried |
+| ftp from Linux, files equal there and back | SLIP, CSLIP | SLIP, CSLIP |
+| ftp to Linux | yes | not tried |
+| CSLIP with one of 4001 characters wrong: files equal | yes | yes |
+| The two joined by CSLIP: `ping`, ftp, telnet to the prompt | yes | yes |
+
+### 9.5 What is still open
+
+| | Open | Waits for |
+|---|---|---|
+| 1 | A real machine: does it run, how much of the CPU does a line take, how fast is a key | The machine |
+| 2 | How deep the kernel stack goes, the right number of mbufs, the limit of `netproc`: all three are estimated or taken from BSD | 1, or a test kernel that measures them |
+| 3 | Not tried: 8 users at once, passing packets on between two lines, more than 9600 baud, disks other than SMD on ZEUS | Tests in MAME |
+| 4 | The programs have no corpus yet, so no check runs by itself after a change | Work on the tests |
+| 5 | `adb` on a kernel with the network (issue #758) | A later step of 4.0 |
+| 6 | The scripts that make a release do not make 4.0 yet | 3.21 and 3.3, which still change them |
+| 7 | The local help of 9.2 goes | The better compiler after 3.3 |
+| 8 | The ideas of 8.3 | The values of 1 |
+| 9 | The driver of the Ethernet card, and with it the first real use of ARP | The card, or one in MAME |
+| 10 | Later, if wanted: sockets of the UNIX domain, a name server, terminals on an ICP card | A decision |
