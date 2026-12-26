@@ -172,8 +172,15 @@ struct sockaddr_in {
  * Macros for number representation conversion.
  */
 #ifndef ntohs
+#ifdef Z8000				/* the order of the network is its own */
+#define	ntohs(x)	(x)
+#define	htons(x)	(x)
+#define	ntohl(x)	(x)
+#define	htonl(x)	(x)
+#else
 u_short	ntohs(), htons();
 u_long	ntohl(), htonl();
+#endif
 #endif
 
 #ifdef SUPERVISOR

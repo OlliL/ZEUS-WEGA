@@ -15,6 +15,12 @@
 #ifndef	_SYS_SOCKET_H_
 #define	_SYS_SOCKET_H_
 
+#ifndef	KERNEL
+#ifdef	Z8000
+#include <netnames.h>
+#endif
+#endif
+
 /*
  * Definitions related to sockets: types, address families, options.
  */

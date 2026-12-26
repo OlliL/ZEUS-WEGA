@@ -17,6 +17,8 @@
  *	@(#)inet.h	5.2.2 (2.11BSD GTE) 12/31/93
  */
 
+#include <netnames.h>
+
 /*
  * External definitions for
  * functions in inet(3N)

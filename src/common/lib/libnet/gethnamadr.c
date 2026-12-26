@@ -12,7 +12,9 @@ static char sccsid[] = "@(#)gethostnamadr.c	5.5 (Berkeley) 3/9/86";
 #include <sys/types.h>
 #include <netdb.h>
 #include <sys/file.h>
+#ifndef Z8000			/* no data base, only the table */
 #include <ndbm.h>
+#endif
 #include <ctype.h>
 
 #define	MAXALIASES	20
@@ -29,9 +31,12 @@ int h_errno;
  * The following is shared with gethostent.c
  */
 extern	char *_host_file;
+#ifndef Z8000
 DBM	*_host_db = (DBM *)NULL;
+#endif
 int	_host_stayopen;	/* set by sethostent(), cleared by endhostent() */
 
+#ifndef Z8000
 static struct hostent *
 fetchhost(key)
 	datum key;
@@ -75,6 +80,7 @@ fetchhost(key)
 	*ap = (char *)NULL;
         return (&host);
 }
+#endif
 
 struct hostent *
 gethostbyname(nam)
@@ -82,7 +88,9 @@ gethostbyname(nam)
 {
 	register struct hostent *hp;
 	register char **cp;
+#ifndef Z8000
         datum key;
+#endif
 	char lowname[128];
 	register char *lp = lowname;
 	
@@ -93,8 +101,11 @@ gethostbyname(nam)
 			*lp++ = *nam++;
 	*lp = '\0';
 
+#ifndef Z8000
 	if ((_host_db == (DBM *)NULL)
-	  && ((_host_db = dbm_open(_host_file, O_RDONLY)) == (DBM *)NULL)) {
+	  && ((_host_db = dbm_open(_host_file, O_RDONLY)) == (DBM *)NULL))
+#endif
+	{
 		sethostent(_host_stayopen);
 		while (hp = gethostent()) {
 			if (strcmp(hp->h_name, lowname) == 0)
@@ -106,8 +117,13 @@ gethostbyname(nam)
 	found:
 		if (!_host_stayopen)
 			endhostent();
+#ifdef Z8000
+		if (hp == NULL)
+			h_errno = HOST_NOT_FOUND;
+#endif
 		return (hp);
 	}
+#ifndef Z8000
         key.dptr = lowname;
         key.dsize = strlen(lowname);
 	hp = fetchhost(key);
@@ -118,6 +134,7 @@ gethostbyname(nam)
 	if ( hp == NULL)
 		h_errno = HOST_NOT_FOUND;
         return (hp);
+#endif
 }
 
 struct hostent *
@@ -127,10 +144,15 @@ gethostbyaddr(addr, length, type)
 	register int type;
 {
 	register struct hostent *hp;
+#ifndef Z8000
         datum key;
+#endif
 
+#ifndef Z8000
 	if ((_host_db == (DBM *)NULL)
-	  && ((_host_db = dbm_open(_host_file, O_RDONLY)) == (DBM *)NULL)) {
+	  && ((_host_db = dbm_open(_host_file, O_RDONLY)) == (DBM *)NULL))
+#endif
+	{
 		sethostent(_host_stayopen);
 		while (hp = gethostent()) {
 			if (hp->h_addrtype == type && hp->h_length == length
@@ -143,6 +165,7 @@ gethostbyaddr(addr, length, type)
 			h_errno = HOST_NOT_FOUND;
 		return (hp);
 	}
+#ifndef Z8000
         key.dptr = addr;
         key.dsize = length;
 	hp = fetchhost(key);
@@ -153,4 +176,5 @@ gethostbyaddr(addr, length, type)
 	if ( hp == NULL)
 		h_errno = HOST_NOT_FOUND;
         return (hp);
+#endif
 }

@@ -54,10 +54,14 @@ daemon(nochdir, noclose)
 		_exit(0);
 	}
 
+#ifdef Z8000
+	setpgrp();			/* no terminal from here on */
+#else
 	if ((fd = open(_PATH_TTY, O_RDWR)) >= 0) {
 		ioctl(fd, TIOCNOTTY, 0);
 		close(fd);
 	}
+#endif
 
 	if (!nochdir)
 		(void)chdir("/");

@@ -90,7 +90,7 @@ struct ttysize {
 #define	IOC_IN		0x80000000	/* copy in parameters */
 #define	IOC_INOUT	(IOC_IN|IOC_OUT)
 /* the 0x20000000 is so we can distinguish new ioctl's from old */
-#ifdef KERNEL
+#if defined(KERNEL) || defined(Z8000)	/* programs: ioctl of the library knows the sizes */
 #define	_IO(x,y)	((x<<8)|y)
 #define	_IOR(x,y,t)	((x<<8)|y)
 #define	_IOW(x,y,t)	((x<<8)|y)
@@ -144,7 +144,11 @@ struct ttysize {
 #define		ANYP		0x000000c0	/* get any parity/send none */
 						/* 0x100 (old NLDELAY) */
 						/* 0x200 */
+#ifdef Z8000
+#define		XTABS		0x00000c00	/* the bits of ZEUS and WEGA */
+#else
 #define		XTABS		0x00000400	/* expand tabs on output */
+#endif
 						/* 0x0800 (part of old XTABS) */
 						/* 0x1000 (old CRDELAY) */
 						/* 0x2000 */
@@ -220,7 +224,11 @@ struct ttysize {
 #define	OTTYDISC	0		/* old, v7 std tty driver */
 #define	NTTYDISC	2		/* new tty discipline */
 #define	TABLDISC	3		/* tablet discipline */
+#ifdef Z8000
+#define	SLIPDISC	1		/* serial IP discipline: the place in linesw[] */
+#else
 #define	SLIPDISC	4		/* serial IP discipline */
+#endif
 
 #endif
 

@@ -14,7 +14,9 @@ static char sccsid[] = "@(#)gethostent.c	5.3 (Berkeley) 3/9/86";
 #include <arpa/inet.h>
 #include <netdb.h>
 #include <ctype.h>
+#ifndef Z8000
 #include <ndbm.h>
+#endif
 
 /*
  * Internet version.
@@ -37,7 +39,9 @@ static char *host_addrs[] = {
  */
 char	*_host_file = "/etc/hosts";
 int	_host_stayopen;
+#ifndef Z8000
 DBM	*_host_db;	/* set by gethostbyname(), gethostbyaddr() */
+#endif
 
 static char *any();
 
@@ -55,10 +59,12 @@ endhostent()
 		fclose(hostf);
 		hostf = NULL;
 	}
+#ifndef Z8000
 	if (_host_db) {
 		dbm_close(_host_db);
 		_host_db = (DBM *)NULL;
 	}
+#endif
 	_host_stayopen = 0;
 }
 
