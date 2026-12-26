@@ -22,7 +22,9 @@ Directory
 .I /usr/sys/conf
 angelegt.
 .PP
-Auf die Frage nach dem Netzwerk hin erhaelt der Kern TCP/IP und SLIP
+Sind die Moduln des Netzwerkes installiert (Diskette net2), fragt sysgen
+auch nach dem Netzwerk.
+Auf diese Frage hin erhaelt der Kern TCP/IP und SLIP
 .RI ( slattach (M)).
 Er braucht etwa 140 KByte Speicher mehr als der Kern ohne Netzwerk
 und entsteht als /z/net/wega.

@@ -1,0 +1,39 @@
+#
+# INSTALL - Installation des Netzwerkes (TCP/IP), Teil 2 fuer WEGA 4.0, von der tar-Diskette im Laufwerk 1
+echo Installation: Netzwerk, Teil 2
+echo Die Diskette muss im Laufwerk 1 eingelegt sein.
+echo
+if (`whoami` != "wega") then
+	echo Die Installation wird abgebrochen, Sie sind nicht als Superuser
+	echo im System angemeldet.
+	exit 1
+endif
+echo Die Moduln fuer den Kern benoetigen in /z @Z@ Bloecke, der Kern noch
+echo einmal 390. Freie Bloecke:
+df -f /z
+echo
+set a = 'a'
+while ($a != 'j' && $a != 'n')
+	echo -n 'Moechten Sie die Moduln fuer den Kern installieren? (j/n): '
+	set a = `gets`
+end
+if ($a == 'j') then
+	cd /
+	tar -Xv z
+endif
+echo
+echo Header und Bibliotheken sind nur noetig, um eigene Programme fuer das
+echo Netzwerk zu schreiben. Sie benoetigen in /usr @USR@ Bloecke. Freie Bloecke:
+df -f /usr
+echo
+set b = 'b'
+while ($b != 'j' && $b != 'n')
+	echo -n 'Moechten Sie Header und Bibliotheken installieren? (j/n): '
+	set b = `gets`
+end
+if ($b == 'j') then
+	cd /
+	tar -Xv usr
+endif
+echo
+echo Einen Kern mit Netzwerk erzeugt /etc/sysgen, siehe README.

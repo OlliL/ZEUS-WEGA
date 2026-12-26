@@ -1,0 +1,28 @@
+#
+# INSTALL - Installation des Netzwerkes (TCP/IP), Teil 1 fuer WEGA 4.0, von der tar-Diskette im Laufwerk 1
+echo Installation: Netzwerk, Teil 1
+echo Die Diskette muss im Laufwerk 1 eingelegt sein.
+echo
+if (`whoami` != "wega") then
+	echo Die Installation wird abgebrochen, Sie sind nicht als Superuser
+	echo im System angemeldet.
+	exit 1
+endif
+echo In /z werden @Z@ Bloecke benoetigt, in /usr @USR@, in / etwa 20.
+echo Freie Bloecke:
+df -f /z
+df -f /usr
+df -f /
+echo
+set a = 'a'
+while ($a != 'j' && $a != 'n')
+	echo -n 'Moechten Sie die Programme des Netzwerkes installieren? (j/n): '
+	set a = `gets`
+end
+if ($a == 'j') then
+	cd /
+	tar -Xv z usr
+	sh /z/net/netinst
+	echo
+	echo Jetzt folgt Teil 2 mit den Moduln fuer den Kern, siehe README.
+endif

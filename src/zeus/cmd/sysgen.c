@@ -110,13 +110,13 @@ usage:
 			while (getchar() != '\n')
 				;
 		disks();
-		if (net == 0)
+		if (net == 0 && access("/z/net/LIB1", 4) == 0)	/* the package net is installed */
 			network();
 	}
 	if (net && strcmp(name, "zeus") == 0)
 		strcpy(name, "/z/net/zeus");	/* /usr has no room for it */
 	if (net && access("/z/net/LIB1", 4) == -1) {
-		printf("sysgen: the modules of the network are not in /z/net\n");
+		printf("sysgen: the modules of the network are not in /z/net (package net)\n");
 		exit(1);
 	}
 	configure();

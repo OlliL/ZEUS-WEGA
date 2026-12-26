@@ -18,6 +18,7 @@ etc/login
 etc/makenewfs
 etc/netstart
 etc/networks
+etc/package
 etc/protocols
 etc/rc_csh
 etc/services
@@ -109,6 +110,7 @@ usr/man/manM/arp.M
 usr/man/manM/ftpd.M
 usr/man/manM/ifconfig.M
 usr/man/manM/inetd.M
+usr/man/manM/package.M
 usr/man/manM/ping.M
 usr/man/manM/route.M
 usr/man/manM/slattach.M
@@ -133,5 +135,6 @@ z/net/LIB2
 z/net/conf1.o
 z/net/mch.o
 z/net/netinet.o
+z/net/netinst
 z/net/netmbuf.o
 z/net/netsock.o

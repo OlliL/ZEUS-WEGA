@@ -81,8 +81,8 @@ them back (`legacy/`) are deleted. The 14 floppies and the start disk of 3.1, by
 ## The packages for /z (owner 2026-12-25)
 
 What does not belong to the system comes as the software for WEGA always did (the pattern: WEGA-EMSCP): a tar written straight onto a floppy, with README and INSTALL (`src/wega/pkg/FLOPPY/`, German).
-`learn1`: the program and the German courses; `learn2`: the courses there are only in English; `games`. `make install` puts the files into `PREFIX/z` (ZEUS: /usr/games, /usr/lib/learn), the manual pages into
-/usr/man; `packages.csv` says what lies on which floppy, `mkpkg.py` writes them and the sizes into INSTALL. On WEGA, the floppy in drive 1, as the super-user: `cd /tmp ; tar -xv README INSTALL ; csh INSTALL`.
+`learn1`: the program and the German courses; `learn2`: the courses there are only in English; `games`; `net1`, `net2`: the network (4.0): programs, servers, tables and pages; the modules for sysgen, headers and libraries. `make install` puts the files into `PREFIX/z` (ZEUS: /usr/games, /usr/lib/learn), the manual pages into
+/usr/man; `packages.csv` says what lies on which floppy, `mkpkg.py` writes them and the sizes into INSTALL. The files of net1 for /etc go to /z/net/etc; `/z/net/netinst` copies those that are not in /etc yet. On WEGA, the floppy in drive 1, as the super-user: `cd /tmp ; tar -xv README INSTALL ; csh INSTALL`.
 
 ## The start disk (increment 180)
 

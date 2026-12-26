@@ -1,0 +1,18 @@
+# netinst: the last step of installing the package of the network (WEGA: INSTALL of the floppy net1, ZEUS: /etc/package); runs as the super-user.
+# The files of /etc come from /z/net/etc; one that is there already stays as it is, it may hold the settings of this machine.
+cd /z/net/etc || exit 1
+for f in *
+do
+	if test -f /etc/$f
+	then
+@WEGA@		echo "/etc/$f bleibt, wie es ist (neu: /z/net/etc/$f)"
+@ZEUS@		echo "/etc/$f stays as it is (new: /z/net/etc/$f)"
+	else
+		cp $f /etc/$f
+		chmod 644 /etc/$f
+	fi
+done
+chmod 744 /etc/netstart
+# rc starts the programs as the super-user: nobody else may put others in their place
+chmod 755 /z /z/bin /z/net /z/net/etc
+exit 0

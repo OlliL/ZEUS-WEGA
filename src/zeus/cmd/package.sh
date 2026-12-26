@@ -15,15 +15,16 @@ onintr byebye
 # The packages list must correspond to the order of the packages on
 # the release tape.
 
-set packages = (acct gopt learn sccs zmenu voldump plzasm games crash)
+set packages = (acct gopt learn sccs zmenu voldump plzasm games crash net)
 
 # foreach filesystem a list of the size of each package is required.
 # for example the first package "acct" needs 53 blocks on the root,
 # therfore the first size in szroot is 53.  Any new packages size must
 # be added here.
 
-set szroot = (53  296 0    0   0   151 390 0   97)
-set szusr =  (331 0   1337 537 107 11  0  529 0)
+set szroot = (53  296 0    0   0   151 390 0   97 20)
+set szusr =  (331 0   1337 537 107 11  0  529 0  590)
+set szz =    (0   0   0    0   0   0   0   0   0  1450)
 
 # First insure that the user has placed the release tape in the drive.
 
@@ -103,13 +104,16 @@ echo
 # dimensional arrays thus the size is extracted with the switch 
 # statement.
 
-foreach i (root usr)
+foreach i (root usr z)
 	switch ($i)
 		case "root":
 			set size = $szroot[$packnum]
 			breaksw
 		case "usr":
 			set size = $szusr[$packnum]
+			breaksw
+		case "z":
+			set size = $szz[$packnum]
 			breaksw
 	endsw
 	if ($size == "0") then
@@ -192,6 +196,18 @@ switch ($packages[$packnum])
 
 	case "sccs":
 		# no sccs links
+		breaksw
+
+	case "net":
+		if (! -e /z/net/netinst) then
+			echo The package was not read from the tape.
+			exit 1
+		endif
+		sh /z/net/netinst
+		echo
+		echo The network is installed. Make a kernel with it by /etc/sysgen,
+		echo copy it from /z/net/zeus to /zeus and set the line and the
+		echo addresses at the head of /etc/netstart.
 		breaksw
 
 endsw

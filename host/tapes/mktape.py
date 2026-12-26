@@ -15,12 +15,16 @@ stands in contents.csv (name *: sorted; a mode: a directory, which tar does not 
 import argparse
 import csv
 import os
+import re
 import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(1, os.path.join(HERE, '..', 'floppies'))
+import mkpkg  # noqa: E402
 import zeustape as Z  # noqa: E402
 
+NETTIME = 1798243200		# the files of the package net: 2026-12-26
 HEADER = 40			# the header of a nonsegmented s.out file with one segment
 
 
@@ -151,7 +155,37 @@ def tar(files, t):
             data = tar_contents(rows, t['name'], d)
         else:
             data = b'' if r['link'] else files.get(r['path'], r['source'])
-        a.file(r['path'], int(r['mode'], 8), int(r['uid']), int(r['gid']), int(r['mtime']), r['link'], data, bytes.fromhex(r['slack']))
+        slack = bytes.fromhex(r['slack'])
+        if files.new and (len(data) + len(slack)) % 512:	# another size than in 3.21: the rest of the last block no longer fits
+            slack = b''
+        a.file(r['path'], int(r['mode'], 8), int(r['uid']), int(r['gid']), int(r['mtime']), r['link'], data, slack)
+    return a.end()
+
+
+def net(tree):
+    """the package net of 4.0 (increment 400), behind those of 3.21: the files of the floppies net1 and net2 of WEGA (host/floppies/packages.csv), in place of its own
+    modules that of ZEUS; the sizes in /etc/package must do for it"""
+    own, a, need, bad = {'z/net/conf.o': 'z/net/conf1.o', 'z/net/make.net': '', 'z/net/u.o': ''}, Z.Tar(), {'root': 0, 'usr': 0, 'z': 0}, []
+    with open(os.path.join(mkpkg.HERE, 'packages.csv'), newline='') as f:
+        rows = [(own.get(r['name'], r['name']), own.get(r['source'], r['source'])) for r in csv.DictReader(f) if r['floppy'].startswith('net')]
+    for name, source in (r for r in rows if r[0]):
+        got = mkpkg.files(tree, name, source)
+        bad += [] if got else [source]
+        for n, p in got:
+            with open(p, 'rb') as f:
+                data = f.read()
+            a.file(n, mkpkg.mode(p), 0, 0, NETTIME, '', data)
+            need[n.split('/')[0]] += mkpkg.blocks(len(data))
+            if n.startswith('z/net/etc/'):
+                need['root'] += mkpkg.blocks(len(data))	# netinst copies it to /etc
+    if bad:
+        sys.exit('mktape: the package net, missing in %s: %s' % (tree, ' '.join(bad)))
+    with open(os.path.join(tree, 'etc', 'package')) as f:
+        text = f.read()
+    for k, n in need.items():
+        w = re.search(r'(?m)^set sz%s\s*=\s*\((.*)\)' % k, text)
+        if not w or int(w[1].split()[-1]) < n:
+            sys.exit('mktape: the package net needs %d blocks of %s, /etc/package has %s' % (n, k, w and w[1].split()[-1]))
     return a.end()
 
 
@@ -183,6 +217,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--compare')
     ap.add_argument('--changed', action='store_true', help='take files of another size and packed manual pages as the tree has them (4.0)')
+    ap.add_argument('--net', action='store_true', help='one more file: the package net (4.0)')
     a = ap.parse_args()
     files, out, known = Files(a.tree, a.built, a.changed), [], {'root': {}, 'usr': {}}
     for t in table('tape'):
@@ -195,6 +230,9 @@ def main():
             d = files.get(name, '')[HEADER:]
         else:
             d = files.top(name)
+        out.append((d + b'\0' * (-len(d) % rec), rec))
+    if a.net:
+        d = net(a.tree)
         out.append((d + b'\0' * (-len(d) % rec), rec))
     if files.bad:
         sys.exit('mktape: missing in %s:\n  %s' % (a.tree, '\n  '.join(files.bad)))

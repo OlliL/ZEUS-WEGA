@@ -20,5 +20,7 @@ The lists `.contents` (94, binary: mode, uid, gid, name of 16 bytes per entry) a
 
 `missing/` holds 3 files, which stay (owner 2026-12-25): `crontab`, `tmac.m` and `tmac.v` as the level 0 dump has them, older than those of 3.21 (level 1 replaces them; they are on no installed disk).
 
+For 4.0: `--changed` takes files of another size and packed pages as the tree has them, `--net` puts the package net behind the 18 files (its list: net1 and net2 of `host/floppies/packages.csv`; the sizes are checked against `/etc/package`).
+
 Everything else comes from the tree (increment 272). A program that is only on the tape (`boot0`, `sawbz`, `samkfs`, `sarestor`) is built by `make tape TAPE=DIR` in `src/zeus/cmd`;
 `mktape.py --built DIR` takes it from there.

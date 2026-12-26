@@ -666,8 +666,19 @@ print the same as from unpacked ones (emulator). `makewhatis` takes 9 minutes on
 the date for the chapter.
 With the programs in `/z/bin` (checked in MAME the same day, both systems): free on ZEUS 1731 blocks of `/` and 1031 of `/usr`, on WEGA 152 and 1087. The network started from `/z/bin` at boot, PATH had it on the console, by telnet and by `su`; SLIP,
 telnet and ftp (6001 bytes there and back, equal) worked; without `/z` mounted `netstart` said so and started nothing. A second kernel (383 blocks) still does not fit on `/` of WEGA.
-`/z` is open for writing to all (777), as `/usr` is in 3.21: who may change `/z/bin` changes what the super-user starts at boot.
-Open: a package that brings `/z/net` and `/z/bin` to a machine (a file of the tape for ZEUS, floppies for WEGA, as those of learn and games) is not made. md and zd are not tried. A zd of "24 MB" (zd(4); 43200 blocks if it has 3 heads where the large one has 4, a guess) is too small for the
+**The network is a package of its own** (owner, 2026-12-26): without it nothing of the network is on the disk; the system has only what does nothing then: `rc_csh` starts `/etc/netstart` when it is there, `sysgen` asks for the network when its modules are in
+`/z/net`, PATH has `/z/bin`, and `ps`, `login` and the others work with both kernels. One list for both systems, `host/floppies/packages.csv`:
+
+- ZEUS: the package `net` of `/etc/package`, a file of the tape behind `crash` (`mktape.py --net`); `package` looks at the free blocks of `/z` too. 20 blocks of `/`, 590 of `/usr`, 1450 of `/z`.
+- WEGA: the tar floppies `net1` (programs, servers, tables, pages) and `net2` (the modules, and on demand headers and libraries). Floppies work only when WEGA was started from the start disk (not with `X`), and the other drive must be empty (owner).
+- The tables and `netstart` are delivered in `/z/net/etc`; `/z/net/netinst`, the last step on both, copies to `/etc` what is not there yet, so settings stay when the package is installed again, and gives `/z`, `/z/bin`, `/z/net` the mode 755.
+
+Checked in MAME, WEGA on a base system without the network: `sysgen` does not ask for it; both floppies installed, `sysgen` asks, the kernel (383 blocks) copied to `/wega`, after the restart SLIP, `ping`, telnet and ftp in both directions; `/` has 152 blocks
+free, `/usr` 1077. ZEUS: the same way with `/etc/package`: 105 files equal, `sysgen` asks only with the package, SLIP, `ping`, telnet and ftp after the restart; `/` 2206 blocks free, `/usr` 1039.
+Open: in the MAME of the S8000 `ls`, `wc` and `sum` print some numbers wrong (netstat 16524 for 32524, telnetd 18502 for 18662), every time the same; the files are right and the same `ls` is right under z8k-emu: a fault of the CPU model is suspected, not proven.
+The model of the tape controller in MAME rewinds at every open (`host/KNOWLEDGE.md`), so `/etc/package` finds only the first file of a tape there: the way to file 19 was tried under z8k-emu, whose tape keeps its place as the controller does, and in MAME the package
+from a tape with only this file.
+Open: md and zd are not tried. A zd of "24 MB" (zd(4); 43200 blocks if it has 3 heads where the large one has 4, a guess) is too small for the
 standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by hand. The expected list and the checksums of the tape (`expected-zeus321.csv`, `images-zeus321.sha256`), and that of WEGA (`expected-wega321.csv`: unpacked pages), are still those of 3.21.
 
 **Faults found by running it.** An argument through a pointer to a function is checked by nobody: `PRU_CONTROL`, `PRU_SOCKADDR` and `PRU_PEERADDR` gave an `int` where a pointer of 32 bits is expected (every ioctl of an interface, `getsockname`,
@@ -715,6 +726,7 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 
 ## Log
 
+- 2026-12-26: the network is a package of its own on both systems (ZEUS: `net` of `/etc/package`; WEGA: floppies net1, net2); without it `rc_csh` and `sysgen` know nothing of it. `mktape.py --changed` kept the rest of the last block of 3.21 for a file of another size: mended.
 - 2026-12-26: the programs of the network are in `/z/bin` on both systems (owner), PATH where it was missing.
 - 2026-12-26: `/` of ZEUS has 8000 blocks, the manual pages are packed, the modules of the kernel are in `/z/net` ("Room for the network on the disk"); this replaces the larger `/usr` of 1903c0dea.
 - 2026-12-26: both systems have booted with the network in MAME; SLIP and CSLIP to Linux and to each other ("What has run in MAME").

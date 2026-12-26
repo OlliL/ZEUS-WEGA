@@ -12,13 +12,19 @@ optional package from the ZEUS release tape.
 .B Package
 is interactive and prompts for all needed information. 
 To determine if the optional package will fit, the number of
-free blocks required in the root and /usr filesystems is compared 
+free blocks required in the root, /usr and /z filesystems is compared
 against the number of blocks available on the user's system.
 If the package will fit, the
 appropriate files are extracted from the release tape using 
 \fBtar\fR(1).  
 See the format of the release tape in the Note to User
 for more information.
+.PP
+The package net is the network (TCP/IP over a serial line).
+Its files for /etc are kept in /z/net/etc; those that are in /etc already stay as they are.
+Afterwards a kernel with the network is made by
+.IR sysgen (M),
+and the line and the addresses are set at the head of /etc/netstart, which is started by /etc/rc_csh when it is there.
 .PP
 If the optional package will not fit, the system administrator must
 provide space in the appropriate file systems.  This can be done

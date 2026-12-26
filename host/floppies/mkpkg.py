@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mkpkg.py - the floppies of the packages for /z (learn, the games) as RAW images: a tar written straight onto a floppy, as the
+"""mkpkg.py - the floppies of the packages for /z (learn, the games, the network) as RAW images: a tar written straight onto a floppy, as the
 software for WEGA was delivered (owner 2026-12-25).
 
   mkpkg.py --tree PREFIX --out OUTDIR [--convert cqm,td0] [--dskconv PATH]
@@ -47,6 +47,8 @@ def files(tree, name, source):
     p = os.path.join(tree, source)
     if os.path.isfile(p):
         return [(name, p)]
+    if os.path.isfile(p + '.z'):	# a manual page packed in the tree (src/packman.sh)
+        return [(name + '.z', p + '.z')]
     out = []
     for d, ds, fs in os.walk(p):
         ds.sort()
@@ -75,7 +77,7 @@ def main():
         for name, p in lst:
             with open(p, 'rb') as f:
                 data = f.read()
-            need['@USR@' if name.startswith('man/') else '@Z@'] += blocks(len(data))
+            need['@USR@' if name.startswith(('man/', 'usr/')) else '@Z@'] += blocks(len(data))
             tar += entry(name, mode(p), data)
         head = b''
         for name, m in (('README', 0o644), ('INSTALL', 0o755)):

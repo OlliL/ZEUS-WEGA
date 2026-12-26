@@ -12,7 +12,7 @@ What has changed from one release to the next, nothing else. The entries stand b
 
 ## 4.0
 
-In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a serial line, not yet on a real machine.
+In preparation: changes against 3.3. The network is a package of its own: ZEUS has it on the tape (`/etc/package`, net), WEGA on the floppies net1 and net2. Without it nothing of the network is on the disk. Tried in MAME with ZEUS and WEGA over a serial line, not yet on a real machine.
 
 ### common: src/common, the sources of both systems
 
@@ -60,7 +60,8 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 
 ##### New Features
 
-- **sysgen**: asks whether the kernel is to have the network; `-n` answers yes. Such a kernel is made in /z/net and is called /z/net/zeus unless `-f` names it. The terminals of an ICP are not available in such a kernel.
+- **package**: has the package net, the network; it looks at the free blocks of /z too.
+- **sysgen**: asks whether the kernel is to have the network, when the package net is installed; `-n` answers yes. Such a kernel is made in /z/net and is called /z/net/zeus unless `-f` names it. The terminals of an ICP are not available in such a kernel.
 
 ##### Changed Behaviour
 
@@ -72,7 +73,7 @@ In preparation: changes against 3.3. Tried in MAME with ZEUS and WEGA over a ser
 
 ##### New Features
 
-- **sysgen**: asks whether the kernel is to have the network. Such a kernel is made in /z/net and is called /z/net/wega.
+- **sysgen**: asks whether the kernel is to have the network, when the floppy net2 is installed. Such a kernel is made in /z/net and is called /z/net/wega.
 
 ##### Changed Behaviour
 

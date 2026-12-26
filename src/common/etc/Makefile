@@ -32,6 +32,8 @@ install:
 	sh sys.sh $(VARIANT) < ftpusers > $(PREFIX)/etc/ftpusers ; chmod 644 $(PREFIX)/etc/ftpusers
 	sh sys.sh $(VARIANT) < inetd.conf > $(PREFIX)/etc/inetd.conf ; chmod 644 $(PREFIX)/etc/inetd.conf
 	sh sys.sh $(VARIANT) < netstart > $(PREFIX)/etc/netstart ; chmod 744 $(PREFIX)/etc/netstart
+	sh ../../mkdirs.sh $(PREFIX)/z/net
+	sh sys.sh $(VARIANT) < netinst > $(PREFIX)/z/net/netinst ; chmod 755 $(PREFIX)/z/net/netinst
 	sh ../../mkdirs.sh $(PREFIX)/usr/adm $(PREFIX)/usr/lib
 	while read m f ; do \
 		if [ ! -f $(PREFIX)/$$f ] ; then cp /dev/null $(PREFIX)/$$f ; chmod $$m $(PREFIX)/$$f ; fi ; \

@@ -1,0 +1,54 @@
+WEGA 4.0 - Zusatzpaket Netzwerk (TCP/IP), Teil 1 von 2
+
+Das Paket verbindet WEGA ueber eine serielle Leitung (SLIP oder CSLIP) mit
+anderen Rechnern. Diese Diskette enthaelt die Programme (telnet, ftp, ping,
+netstat, ifconfig, route, slattach, arp), die Server (inetd, telnetd, ftpd),
+die Konfiguration und die Handbuchseiten. Der Teil 2 enthaelt die Moduln
+fuer den Kern sowie Header und Bibliotheken fuer eigene Programme.
+
+Ein Kern mit Netzwerk braucht 1 MByte Hauptspeicher.
+
+Installation
+------------
+
+Mit Disketten kann WEGA nur arbeiten, wenn es ueber die Startdiskette
+gestartet wurde (O U, dann boot), nicht mit X. Nach dem Start wird sie
+entnommen: Liegt eine tar-Diskette in einem Laufwerk, muss das andere leer
+sein.
+
+Beide Disketten sind tar-Disketten (720 KByte, 9 Sektoren). Sie werden
+nacheinander in das Laufwerk 1 eingelegt, das ist das zweite Laufwerk.
+Als Superuser, fuer jede Diskette:
+
+	cd /tmp
+	tar -xv README INSTALL
+	csh INSTALL
+	rm README INSTALL
+
+Danach:
+
+	/etc/sysgen			nach dem Netzwerk wird gefragt, wenn
+					Teil 2 installiert ist
+	cp /z/net/wega /wega
+	vi /etc/netstart		Leitung und Adressen, am Anfang der
+					Datei
+
+und das System neu starten. Die Leitung darf in /etc/inittab kein getty haben.
+
+Der bisherige Kern /wega wird ueberschrieben. Vorher sollte eine Kopie davon
+bereitliegen, zum Beispiel auf einer Diskette.
+
+Verzeichnisse
+-------------
+
+	/z/bin			die Programme und Server
+	/z/net			die Moduln fuer den Kern
+	/z/net/etc		die Dateien fuer /etc, wie ausgeliefert
+	/etc/netstart		startet das Netzwerk; /etc/rc_csh ruft es auf,
+				wenn es da ist
+	/etc/hosts, networks, protocols, services, inetd.conf, ftpusers
+
+Eine Datei, die es in /etc schon gibt, bleibt bei der Installation, wie sie
+ist. /z, /z/bin und /z/net darf danach nur der Superuser beschreiben.
+Entfernt oder umbenannt wird /etc/netstart, wenn das Netzwerk nicht mehr
+starten soll.

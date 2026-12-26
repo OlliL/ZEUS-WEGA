@@ -27,7 +27,9 @@ The resulting kernel file is named zeus unless the
 .B -f
 option is used.
 .PP
-The question about the network (TCP/IP) decides whether the kernel gets it:
+The question about the network (TCP/IP) comes only when the package net is installed (see
+.IR package (M));
+it decides whether the kernel gets the network:
 the kernel is then linked with the modules of /z/net and is about 110 Kbytes larger.
 It is made there too, as /z/net/zeus, unless
 .B -f

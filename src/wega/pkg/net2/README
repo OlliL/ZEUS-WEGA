@@ -1,0 +1,12 @@
+WEGA 4.0 - Zusatzpaket Netzwerk (TCP/IP), Teil 2 von 2
+
+Diese Diskette enthaelt die Moduln, mit denen /etc/sysgen einen Kern mit
+Netzwerk erzeugt, sowie Header und Bibliotheken fuer eigene Programme.
+Installation und Einrichtung beschreibt das README von Teil 1.
+
+	/z/net			die Moduln fuer den Kern und make.net
+	/usr/include/bsd	Header
+	/usr/lib/libnet.a, slibnet.a
+				Bibliotheken
+
+Der neue Kern entsteht als /z/net/wega. Er wird nach /wega kopiert.
