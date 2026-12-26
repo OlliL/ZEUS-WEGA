@@ -29,8 +29,9 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 1. [x] `host/tapes/extract_tape.py` (one time: the tables `install/`, the files `missing/`), `mktape.py`: the tape, `cmp` with the original.
 2. [x] `host/release/mkzeusdisk.py`: the disk, from the tape; `zeusdiskcmp.py` checks it.
 3. [x] MAME with the tape controller, `~/git/mame`; the installation (`host/mame/zeus_install.py`), the comparison, the boot.
-4. [ ] `host/release/expected-zeus321.csv`, the columns of `expected-wega31.csv` (path, type, mode, uid, gid, links, major, minor, size, sha256), written once by `mkexpected.py`: size and checksum from `tmp/zeus321_root`, mode, owner,
-   devices and links from `host/tapes/install/*.csv` (they have no checksums). The SHA-256 of the original tape in git: `zeus-images.sh` stops on another one; without the original it says "not compared" now and goes on.
+4. [x] `host/release/expected-zeus321.csv`, the columns of `expected-wega31.csv` (path, type, mode, uid, gid, links, major, minor, size, sha256), written once by `mkexpected.py --zeus write`: all from the original tape (dumps and
+   packages), every file held against `tmp/zeus321_root`. The SHA-256 of the original tape: `images-zeus321.sha256`. `zeus-images.sh` stops on a tree unlike the list and on another tape, with or without the original at hand.
+   Done 2026-12-26: 1847 of 1847 files of the install tree as expected; the list made from our tape is the same.
 5. [ ] The list of WEGA 3.21, new (that of 3.1 stays with its tag): modes and owners by the decision under "Known: modes and owners".
 6. [ ] Two disks of ZEUS, as for WEGA (180): one without and one with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`. Both smd (128 MB) with the package plzasm; the second has `src` (`common`, `zeus`) and
    `old` on /z. Room (measured 2026-12-26, blocks): the sources 23383 and 7645, both after a whole build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit
@@ -64,12 +65,12 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
 
 ## Known: modes and owners
 
-- Found by the corpora (2026-12-23): the modes and owners of a release come from a list (`host/release/expected-wega31.csv` for 3.1), not from `make install`, which
-  leaves them to cp and the umask. ZEUS has modes of its own (755, 754, 4755 where WEGA has 751, 750, 4751): one list for both systems, ZEUS's (owner
-  2026-12-23), with entries of its own for the 158 paths only WEGA has. Compared on the 1119 common paths: 332 modes differ, nearly all by the read bit for others
-  (751/755, 4751/4755); nothing gets writable for all. The uucp programs must have ZEUS's 4115 (they are ZEUS's now, WEGA had 555). setuid new: kdb, dumpdir.
-  No exception for WEGA, also not for L.sys and USERFILE (604; owner 2026-12-23; CHANGELOG.md). `make install` gives the uucp programs 4555 so far, ZEUS has 4115.
-  With the list, one line for the changelog: programs can be read by all users (755 for 751), kdb and dumpdir are setuid.
+- The modes and owners of a release come from a list (`expected-wega31.csv`, `expected-zeus321.csv`), not from `make install`, which leaves them to cp and the umask (found by the corpora, 2026-12-23).
+- **Corrected 2026-12-26**: the modes in `tmp/zeus321_root` are not those of ZEUS. It was unpacked with the right to read for all: 366 files have 4 more there than on the tape (0751 is 0755, 4111 is 4115, 0600 is 0604), no other
+  difference. The tape counts. So ZEUS has nearly the modes of WEGA 3.1: of 1064 common files 14 differ: `etc/kdb` 4700 (WEGA 0700), `etc/dumpdir` 4751 (0750), `etc/killall` 0700 (0744), `uucico` 4111 (6111), `uuclean` 0700 (0100),
+  `L.sys` 0600 (0400), `L-devices` 0644 (0400), ... The decision of 2026-12-23 (one list for both systems, ZEUS's, with entries of its own for what only WEGA has) was made on the numbers of the root ("332 modes differ, 755 for 751, 4115,
+  604"): **for the owner to confirm on the right ones** (step 5). Owners: 476 common files are of uid 5 in ZEUS, 0 in WEGA.
+- `make install` gives the uucp programs 4555; the tape has 4111.
 
 ## Decisions
 
