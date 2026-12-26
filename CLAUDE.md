@@ -9,7 +9,7 @@ active) and only the file of the active increment; `host/KNOWLEDGE.md` (facts) w
 the increments below 400 are worked on by other sessions on `zeus321` and `zeus321update` and come in by a merge of `zeus321update` (GIT-2).
 
 - Work only in this worktree, never in those of `zeus321` and `zeus321update`. checkall always with a `NAME=` of its own (such as `NAME=z40`), as the other sessions use other directories.
-- `tmp/` here holds links to the originals of the other worktree: read only. `tmp/tmp` and `tmp/oldroot` are its own; `tmp/wbin` is made by `host/tools/wbin.sh`.
+- `tmp/` here holds links to the originals of the other worktree: read only. `tmp/tmp` and `tmp/zeus321update_root` (`host/tools/zeusupdate.py`) are its own, and `tmp/self` (`make -C host wbin`). `host/PLZ` must be checked out (`git submodule update host/PLZ`).
 
 ## Rules
 

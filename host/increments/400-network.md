@@ -692,7 +692,7 @@ standard layout, as in 3.21: its sizes are typed into `sawbz`, `/z` is made by h
 
 **Decided by the owner, 2026-12-26:** all programs of the network are in `/z/bin`, the kernel stays on `/`; the super-user may log in by telnet, not by ftp (`/etc/ftpusers`); the terminals of the ICP (ITTY) may be missing in a kernel with the network for now; `/` of ZEUS grows, the manual pages are packed, the modules of the kernel are in `/z/net` (above).
 
-**Local help, to go with the better compiler after 3.3:** `netcpp`; the kernel with the network takes the `scc` of 3.21 (`scc321`, `src/common/uts/net/scc.sh`), as no compiler of the tree can.
+**Local help, to go with the better compiler after 3.3:** `netcpp`; the kernel with the network takes the `scc` of 3.21 (since 2026-12-27 the C99 `scc` of the build), as no old compiler of the tree can.
 
 ## Decisions
 

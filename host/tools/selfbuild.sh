@@ -67,7 +67,7 @@ tools)
 	unset WBIN_LOG	# the log of the build (wlog.py; the tools above write it) holds the build itself, not its root
 	C=$B/boottree/src/common
 	(cd $C/head && make install PREFIX=$WEGA_ROOT) && (cd $B/boottree/src/wega/head && make install PREFIX=$WEGA_ROOT) &&
-	(cd $C/lib && make shipinstall PREFIX=$WEGA_ROOT MAKEARGS="$J") &&
+	(cd $C/lib && make shipinstall PREFIX=$WEGA_ROOT MAKEARGS="$J" SHIPNET=) &&	# (the network's library: no tool needs it)
 	cp $C/cmd/yacc/yaccpar $WEGA_ROOT/usr/lib/yaccpar &&
 	(cd $C/cmd && make shipped SHIPT=mv PARTS=bin.1 SUBDIRS= VDEF=-DWEGA MAKEARGS="$J" &&
 	              make shipped SHIPT=cat PARTS=bin.1 SUBDIRS= VDEF=-DWEGA MAKEARGS="$J" && cp mv cat $WEGA_ROOT/bin) &&

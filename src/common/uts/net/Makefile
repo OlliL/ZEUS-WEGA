@@ -35,8 +35,8 @@ SHELL = /bin/sh
 RUN = wrun
 CC = cc
 YACC = yacc
-# the segmented compiler of 3.21 (scc.sh)
-SCC = `sh $(NET)/scc.sh`
+# the segmented compiler of 3.21: the old ones of the tree have too small tables for the network
+SCC = scc
 SCCVL = sccvl
 AS = as
 AR = ar

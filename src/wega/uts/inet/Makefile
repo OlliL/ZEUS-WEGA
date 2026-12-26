@@ -17,7 +17,7 @@ SHELL = /bin/sh
 
 AS = as
 # the segmented compiler of 3.21, as in the common part
-SCC = `sh $(NET)/scc.sh`
+SCC = scc
 SCCVK = sccvk
 AR = ar
 SLD = sld
