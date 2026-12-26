@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """mkzeusdisk.py: a hard disk with ZEUS 3.21 as a raw image, made from the installation tape on the host (increment 270).
 
-  mkzeusdisk.py TAPE.tap DISK.img [--time SECONDS] [--package NAME ...]
+  mkzeusdisk.py TAPE.tap DISK.img [--time SECONDS] [--package NAME ...] [--src]
 
 The disk is the SMD disk of 128 MB of the model 31 Plus (1024 cylinders, 8 heads, 32 sectors). What the programs do that install
 ZEUS there (host/mame/zeus_install.py runs them in MAME), in their order:
@@ -11,6 +11,8 @@ ZEUS there (host/mame/zeus_install.py runs them in MAME), in their order:
   makenewfs  the devices of other disks out of /dev, the links usr, swap, root, tmp, z; the labels; /tmp and /z with lost+found;
              its own mode 000
 --package: a package of the tape (/etc/package: acct, gopt, learn ...), its tar file unpacked over the disk.
+--src: the sources on /z: src and old of the repository as mkdisk.py --zgit puts them on the disk of WEGA, without src/wega but for
+  its head, which old/ and lint read (the files git knows, with their changes; root, 755 and 644), for the native build: make VARIANT=zeus OLDROOT=/z/oldroot PREFIX=/z/install all install in /z/src.
 --time: the time of what is made here (default: the date of the last dump), so that two runs give the same image."""
 import argparse
 import io
@@ -22,6 +24,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, '..', 'tools'), os.path.join(HERE, '..', 'tapes')]
+import mkzfs  # noqa: E402
 import wegafs as W  # noqa: E402
 import zeustape as Z  # noqa: E402
 
@@ -146,6 +149,23 @@ def package(fs, root, data):
             fs.make(path, W.IFREG | m.mode & 0o7777, m.uid, m.gid, m.mtime, tar.extractfile(m).read())
 
 
+def sources(fs, t):
+    """src and old into /z"""
+    made = {''}
+    for p, (ex, data) in sorted(mkzfs.build_only(mkzfs.sources(True)).items()):
+        if p.startswith('src/wega/') and not p.startswith('src/wega/head/'):
+            continue
+        parts = p.split('/')
+        if max(map(len, parts)) > W.DIRENT - 2:
+            sys.exit('mkzeusdisk: %s: a name longer than 14 characters' % p)
+        for i in range(1, len(parts)):
+            d = '/' + '/'.join(parts[:i])
+            if d not in made:
+                made.add(d)
+                fs.make(d, W.IFDIR | 0o755, 0, 0, t)
+        fs.make('/' + p, W.IFREG | (0o755 if ex else 0o644), 0, 0, t, data)
+
+
 def path_of(fs, ino):
     return next(p for p, x in fs.walk() if x.num == ino.num)
 
@@ -156,6 +176,7 @@ def main():
     ap.add_argument('disk')
     ap.add_argument('--time', type=int)
     ap.add_argument('--package', action='append', default=[], choices=PACKAGES)
+    ap.add_argument('--src', action='store_true')
     a = ap.parse_args()
     tape = [b''.join(r) for r in Z.tap_read(a.tape)]
     t = a.time or Z.dump_read(tape[8])[0]['date']
@@ -179,6 +200,8 @@ def main():
                 fs.change('/etc/makenewfs', mode=W.IFREG)
             elif name != 'usr':
                 fs.lost_found(t)
+            if name == 'z' and a.src:
+                sources(fs, t)
             if name in ('root', 'usr'):
                 for x in a.package:
                     package(fs, '/usr' if name == 'usr' else '/', tape[9 + PACKAGES.index(x)])

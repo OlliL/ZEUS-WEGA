@@ -33,9 +33,10 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
    packages), every file held against `tmp/zeus321_root`. The SHA-256 of the original tape: `images-zeus321.sha256`. `zeus-images.sh` stops on a tree unlike the list and on another tape, with or without the original at hand.
    Done 2026-12-26: 1847 of 1847 files of the install tree as expected; the list made from our tape is the same.
 5. [ ] The list of WEGA 3.21, new (that of 3.1 stays with its tag): modes and owners by the decision under "Known: modes and owners".
-6. [ ] Two disks of ZEUS, as for WEGA (180): one without and one with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`. Both smd (128 MB) with the package plzasm; the second has `src` (`common`, `zeus`) and
-   `old` on /z. Room (measured 2026-12-26, blocks): the sources 23383 and 7645, both after a whole build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit
-   of `zd` only (65536 blocks), `smd` counts in long. Then the native build on ZEUS in MAME: **the owner starts it himself**; prepare the disk, the way to boot it and the commands (for WEGA: 180, step 5).
+6. [ ] Two disks of ZEUS, as for WEGA (180): `zeus-3.21` without and `zeus-3.21-src` with the sources (owner 2026-12-26), raw and `.chd`, made by `make -C host zeus-images`; both smd (128 MB) with the package plzasm. Made
+   2026-12-26 (`mkzeusdisk.py --src`): `src` and `old` on /z without `src/wega` but for its `head` (`old/` and lint read it); `zeusdiskcmp.py`: 0 errors. Room (blocks): the sources 23383 and 7645, both after a whole
+   build with all objects about 111000 (11000 files); free on /z 226742 (65509 i-nodes). The 16 bits of the block number are a limit of `zd` only (65536 blocks), `smd` counts in long. Left: the native build on ZEUS in
+   MAME, **the owner starts it himself**: `make VARIANT=zeus OLDROOT=/z/oldroot PREFIX=/z/install all install` in `/z/src`.
 7. [ ] `release.sh` for both systems: ZEUS too without `tmp/` (the pre-stage of 180, step 4), its media, ZIPs and `SHA256SUMS`; two runs give the same files.
 8. [ ] The test: `make release` on Linux, the images of both systems boot in MAME, ZEUS installs from the tape.
 
@@ -87,3 +88,4 @@ taken from a directory, `host/tapes/missing/` (24 files at first), 1:1 from the 
   kernel over it; ours has it). Our disk boots: fsck without errors, login, the 4 file systems mounted, `/etc/halt`.
 - 2026-12-25: the full run of 2026-12-25 (22:24, `beb799b08`): make, install, directories, ZEUS 1847 identical, 95 open, 0 failed; 53 emulator tests; all corpora green; `zeus-images` from its tree: the tape identical with the original.
 - 2026-12-26 (owner): `make release` with all that belongs to it moved here from 275; steps 4 to 8.
+- 2026-12-26: found by the disk with the sources: `inline.wega.sed` and `inline.zeus.sed` of 262 had 15 characters, more than a name can have on both systems: now `inl.wega.sed`, `inl.zeus.sed` (LIB1 of ZEUS identical, LIB1 of WEGA the same members).
