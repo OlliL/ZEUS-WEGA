@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="671" viewBox="0 0 1150 671" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1150" height="671" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">One key in a session by telnet</text>
+<rect x="155" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="215" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Other machine</text>
+<text x="215" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">telnet</text>
+<path d="M215 90V621" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="350" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="410" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Sockets</text>
+<text x="410" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">and what is below</text>
+<path d="M410 90V621" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="545" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="605" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">telnetd</text>
+<text x="605" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M605 90V621" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="740" y="48" width="120" height="42" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="800" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Pseudo terminal</text>
+<text x="800" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">ptyp0, ttyp0</text>
+<path d="M800 90V621" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="935" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="995" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Shell</text>
+<text x="995" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M995 90V621" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="245.7" y="144.0" width="133.6" height="12" fill="#ffffff"/>
+<rect x="444.1" y="179.0" width="126.8" height="12" fill="#ffffff"/>
+<rect x="491.9" y="208.0" width="31.3" height="12" fill="#ffffff"/>
+<rect x="635.7" y="240.0" width="133.6" height="12" fill="#ffffff"/>
+<rect x="652.8" y="339.0" width="99.5" height="12" fill="#ffffff"/>
+<rect x="488.4" y="371.0" width="38.1" height="12" fill="#ffffff"/>
+<rect x="242.3" y="403.0" width="140.4" height="12" fill="#ffffff"/>
+<rect x="827.3" y="464.0" width="140.4" height="12" fill="#ffffff"/>
+<rect x="847.8" y="493.0" width="99.5" height="12" fill="#ffffff"/>
+<rect x="875.0" y="525.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="795" y="265" width="10" height="69" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="600" y="201" width="10" height="197" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="990" y="486" width="10" height="66" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<path d="M20 117H1130" stroke="#d9dee4"/>
+<text x="20" y="139" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">The key</text>
+<text x="20" y="155" font-size="10.5" fill="#5f6b78" text-anchor="start">process telnetd</text>
+<path d="M220 163L391 163" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M405 163L391 156L391 170Z" fill="#1f6fb2"/>
+<text x="312.5" y="154" font-size="11" fill="#1f6fb2" text-anchor="middle">packet with one key</text>
+<path d="M415 195L592 195" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M600 195L592 191L592 199Z" fill="#1f2933"/>
+<text x="507.5" y="189" font-size="11" fill="#1f2933" text-anchor="middle">wakeup from select</text>
+<path d="M415 227L586 227" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M600 227L586 220L586 234Z" fill="#1f6fb2"/>
+<text x="507.5" y="218" font-size="11" fill="#1f6fb2" text-anchor="middle">read</text>
+<path d="M610 259L781 259" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M795 259L781 252L781 266Z" fill="#1f6fb2"/>
+<text x="702.5" y="250" font-size="11" fill="#1f6fb2" text-anchor="middle">write to the master</text>
+<rect x="730" y="267" width="133.7" height="53" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="737" y="283" font-size="10.5" fill="#1f2933" text-anchor="start">as from a keyboard:</text>
+<text x="737" y="298" font-size="10.5" fill="#1f2933" text-anchor="start">the echo goes into</text>
+<text x="737" y="313" font-size="10.5" fill="#1f2933" text-anchor="start">the output</text>
+<path d="M795 358L624 358" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M610 358L624 351L624 365Z" fill="#1f6fb2"/>
+<text x="702.5" y="349" font-size="11" fill="#1f6fb2" text-anchor="middle">read: the echo</text>
+<path d="M600 390L429 390" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M415 390L429 383L429 397Z" fill="#1f6fb2"/>
+<text x="507.5" y="381" font-size="11" fill="#1f6fb2" text-anchor="middle">write</text>
+<path d="M405 422L234 422" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M220 422L234 415L234 429Z" fill="#1f6fb2"/>
+<text x="312.5" y="413" font-size="11" fill="#1f6fb2" text-anchor="middle">packet with the echo</text>
+<path d="M20 434H1130" stroke="#d9dee4"/>
+<text x="20" y="456" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Return key</text>
+<text x="20" y="472" font-size="10.5" fill="#5f6b78" text-anchor="start">process of the shell</text>
+<path d="M805 480L982 480" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M990 480L982 476L982 484Z" fill="#1f2933"/>
+<text x="897.5" y="474" font-size="11" fill="#1f2933" text-anchor="middle">the line is complete</text>
+<path d="M805 512L976 512" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M990 512L976 505L976 519Z" fill="#1f6fb2"/>
+<text x="897.5" y="503" font-size="11" fill="#1f6fb2" text-anchor="middle">read: the line</text>
+<path d="M990 544L819 544" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M805 544L819 537L819 551Z" fill="#1f6fb2"/>
+<text x="897.5" y="535" font-size="11" fill="#1f6fb2" text-anchor="middle">output</text>
+<rect x="730" y="552" width="133.7" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="737" y="568" font-size="10.5" fill="#1f2933" text-anchor="start">then to telnetd, as</text>
+<text x="737" y="583" font-size="10.5" fill="#1f2933" text-anchor="start">the echo before</text>
+<path d="M20 649L72 649" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80 649L72 645L72 653Z" fill="#1f2933"/>
+<text x="88" y="653" font-size="11" fill="#1f2933" text-anchor="start">call or signal</text>
+<path d="M190 649L242 649" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M250 649L242 645L242 653Z" fill="#1f2933"/>
+<text x="258" y="653" font-size="11" fill="#1f2933" text-anchor="start">return</text>
+<path d="M320 649L366 649" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M380 649L366 642L366 656Z" fill="#1f6fb2"/>
+<text x="390" y="653" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<rect x="445" y="641" width="10" height="16" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<text x="463" y="653" font-size="11" fill="#1f2933" text-anchor="start">bar: this block is at work</text>
+<rect x="640" y="641" width="20" height="15" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="667" y="653" font-size="11" fill="#1f2933" text-anchor="start">outside</text>
+<rect x="734" y="641" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="761" y="653" font-size="11" fill="#1f2933" text-anchor="start">network of BSD</text>
+<rect x="877" y="641" width="20" height="15" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="904" y="653" font-size="11" fill="#1f2933" text-anchor="start">new in our kernel</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="719" viewBox="0 0 1150 719" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1150" height="719" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">telnetd waits for two files at once</text>
+<rect x="155" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="215" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Program</text>
+<text x="215" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">telnetd</text>
+<path d="M215 90V669" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="345" y="48" width="120" height="42" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="405" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">System calls</text>
+<text x="405" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">select</text>
+<path d="M405 90V669" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="535" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="595" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Sockets</text>
+<text x="595" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">sys_socket.c</text>
+<path d="M595 90V669" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="725" y="48" width="120" height="42" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="785" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Pseudo terminal</text>
+<text x="785" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">tty_pty.c</text>
+<path d="M785 90V669" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="915" y="48" width="120" height="42" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="975" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">netproc</text>
+<text x="975" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M975 90V669" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="246.6" y="147.0" width="126.8" height="12" fill="#ffffff"/>
+<rect x="463.9" y="179.0" width="72.2" height="12" fill="#ffffff"/>
+<rect x="562.3" y="263.0" width="65.4" height="12" fill="#ffffff"/>
+<rect x="718.2" y="407.0" width="133.6" height="12" fill="#ffffff"/>
+<rect x="419.6" y="442.0" width="160.9" height="12" fill="#ffffff"/>
+<rect x="463.9" y="500.0" width="72.2" height="12" fill="#ffffff"/>
+<rect x="480.9" y="532.0" width="38.1" height="12" fill="#ffffff"/>
+<rect x="562.3" y="564.0" width="65.4" height="12" fill="#ffffff"/>
+<rect x="569.1" y="596.0" width="51.7" height="12" fill="#ffffff"/>
+<rect x="250.0" y="628.0" width="119.9" height="12" fill="#ffffff"/>
+<rect x="590" y="201" width="10" height="54" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="780" y="285" width="10" height="54" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="400" y="169" width="10" height="207" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="970" y="400" width="10" height="34" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="590" y="432" width="10" height="34" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="400" y="490" width="10" height="162" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<path d="M20 117H1130" stroke="#d9dee4"/>
+<text x="20" y="139" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Look</text>
+<text x="20" y="155" font-size="10.5" fill="#5f6b78" text-anchor="start">process telnetd</text>
+<path d="M220 163L392 163" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M400 163L392 159L392 167Z" fill="#1f2933"/>
+<text x="310.0" y="157" font-size="11" fill="#1f2933" text-anchor="middle">select: both files</text>
+<path d="M410 195L582 195" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M590 195L582 191L582 199Z" fill="#1f2933"/>
+<text x="500.0" y="189" font-size="11" fill="#1f2933" text-anchor="middle">soo_select</text>
+<rect x="525" y="203" width="140.0" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="532" y="219" font-size="10.5" fill="#1f2933" text-anchor="start">nothing there: notes</text>
+<text x="532" y="234" font-size="10.5" fill="#1f2933" text-anchor="start">who is waiting</text>
+<path d="M410 279L772 279" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M780 279L772 275L772 283Z" fill="#1f2933"/>
+<text x="595.0" y="273" font-size="11" fill="#1f2933" text-anchor="middle">ptcselect</text>
+<rect x="715" y="287" width="140.0" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="722" y="303" font-size="10.5" fill="#1f2933" text-anchor="start">nothing there: notes</text>
+<text x="722" y="318" font-size="10.5" fill="#1f2933" text-anchor="start">who is waiting</text>
+<rect x="335" y="339" width="127.39999999999999" height="23" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="342" y="355" font-size="10.5" fill="#1f2933" text-anchor="start">the process sleeps</text>
+<path d="M20 380H1130" stroke="#d9dee4"/>
+<text x="20" y="402" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Data come</text>
+<text x="20" y="418" font-size="10.5" fill="#5f6b78" text-anchor="start">process netproc</text>
+<path d="M970 426L614 426" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M600 426L614 419L614 433Z" fill="#1f6fb2"/>
+<text x="785.0" y="417" font-size="11" fill="#1f6fb2" text-anchor="middle">data for the socket</text>
+<path d="M590 458L418 458" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M410 458L418 454L418 462Z" fill="#1f2933"/>
+<text x="500.0" y="452" font-size="11" fill="#1f2933" text-anchor="middle">selwakeup: this process</text>
+<path d="M20 470H1130" stroke="#d9dee4"/>
+<text x="20" y="492" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Look again</text>
+<text x="20" y="508" font-size="10.5" fill="#5f6b78" text-anchor="start">process telnetd</text>
+<path d="M410 516L582 516" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M590 516L582 512L582 520Z" fill="#1f2933"/>
+<text x="500.0" y="510" font-size="11" fill="#1f2933" text-anchor="middle">soo_select</text>
+<path d="M590 548L418 548" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M410 548L418 544L418 552Z" fill="#1f2933"/>
+<text x="500.0" y="542" font-size="11" fill="#1f2933" text-anchor="middle">ready</text>
+<path d="M410 580L772 580" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M780 580L772 576L772 584Z" fill="#1f2933"/>
+<text x="595.0" y="574" font-size="11" fill="#1f2933" text-anchor="middle">ptcselect</text>
+<path d="M780 612L418 612" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M410 612L418 608L418 616Z" fill="#1f2933"/>
+<text x="595.0" y="606" font-size="11" fill="#1f2933" text-anchor="middle">nothing</text>
+<path d="M400 644L228 644" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M220 644L228 640L228 648Z" fill="#1f2933"/>
+<text x="310.0" y="638" font-size="11" fill="#1f2933" text-anchor="middle">one file is ready</text>
+<path d="M20 697L72 697" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80 697L72 693L72 701Z" fill="#1f2933"/>
+<text x="88" y="701" font-size="11" fill="#1f2933" text-anchor="start">call or signal</text>
+<path d="M190 697L242 697" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M250 697L242 693L242 701Z" fill="#1f2933"/>
+<text x="258" y="701" font-size="11" fill="#1f2933" text-anchor="start">return</text>
+<path d="M320 697L366 697" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M380 697L366 690L366 704Z" fill="#1f6fb2"/>
+<text x="390" y="701" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<rect x="445" y="689" width="10" height="16" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<text x="463" y="701" font-size="11" fill="#1f2933" text-anchor="start">bar: this block is at work</text>
+<rect x="640" y="689" width="20" height="15" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="667" y="701" font-size="11" fill="#1f2933" text-anchor="start">outside</text>
+<rect x="734" y="689" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="761" y="701" font-size="11" fill="#1f2933" text-anchor="start">our kernel</text>
+<rect x="849" y="689" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="876" y="701" font-size="11" fill="#1f2933" text-anchor="start">network of BSD</text>
+<rect x="992" y="689" width="20" height="15" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1019" y="701" font-size="11" fill="#1f2933" text-anchor="start">new in our kernel</text>
+</svg>

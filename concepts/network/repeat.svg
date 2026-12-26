@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1205" height="838" viewBox="0 0 1205 838" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1205" height="838" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">A packet gets lost</text>
+<rect x="155" y="48" width="120" height="42" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="215" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Clock</text>
+<text x="215" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">trap.c, subr.c</text>
+<path d="M215 90V788" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="335" y="48" width="120" height="42" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="395" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">netproc</text>
+<text x="395" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M395 90V788" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="515" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="575" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Sockets</text>
+<text x="575" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">send buffer</text>
+<path d="M575 90V788" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="695" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="755" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">TCP</text>
+<text x="755" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">tcp_timer.c ...</text>
+<path d="M755 90V788" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="875" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="935" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">IP and SLIP</text>
+<text x="935" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M935 90V788" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1055" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1115" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Other machine</text>
+<text x="1115" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M1115 90V788" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="195.0" y="328.0" width="99.5" height="12" fill="#ffffff"/>
+<rect x="584.6" y="144.0" width="160.9" height="12" fill="#ffffff"/>
+<rect x="822.5" y="176.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="282.5" y="358.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="491.2" y="390.0" width="167.7" height="12" fill="#ffffff"/>
+<rect x="618.7" y="515.0" width="92.7" height="12" fill="#ffffff"/>
+<rect x="822.5" y="547.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="1002.5" y="579.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="965.0" y="611.0" width="119.9" height="12" fill="#ffffff"/>
+<rect x="642.5" y="646.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="515.0" y="678.0" width="119.9" height="12" fill="#ffffff"/>
+<rect x="611.9" y="710.0" width="106.3" height="12" fill="#ffffff"/>
+<rect x="750" y="137" width="10" height="118" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="750" y="412" width="10" height="54" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="390" y="380" width="10" height="86" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="750" y="508" width="10" height="66" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="750" y="700" width="10" height="71" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="390" y="668" width="10" height="103" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="143" y="324" width="684" height="148" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M143 324h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="151" y="338" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="197" y="338" font-size="11" fill="#5f6b78" text-anchor="start">twice a second</text>
+<path d="M20 117H1185" stroke="#d9dee4"/>
+<text x="20" y="139" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Sent</text>
+<text x="20" y="155" font-size="10.5" fill="#5f6b78" text-anchor="start">process of the</text>
+<text x="20" y="169" font-size="10.5" fill="#5f6b78" text-anchor="start">program</text>
+<path d="M580 163L736 163" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M750 163L736 156L736 170Z" fill="#1f6fb2"/>
+<text x="665.0" y="154" font-size="11" fill="#1f6fb2" text-anchor="middle">data stay in the buffer</text>
+<path d="M760 195L916 195" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M930 195L916 188L916 202Z" fill="#1f6fb2"/>
+<text x="845.0" y="186" font-size="11" fill="#1f6fb2" text-anchor="middle">packet</text>
+<rect x="685" y="203" width="121.1" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="692" y="219" font-size="10.5" fill="#1f2933" text-anchor="start">sets the timer</text>
+<text x="692" y="234" font-size="10.5" fill="#1f2933" text-anchor="start">of the connection</text>
+<rect x="865" y="255" width="108.5" height="23" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="872" y="271" font-size="10.5" fill="#1f2933" text-anchor="start">lost on the way</text>
+<path d="M20 296H1185" stroke="#d9dee4"/>
+<text x="20" y="318" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Time passes</text>
+<text x="20" y="334" font-size="10.5" fill="#5f6b78" text-anchor="start">process netproc</text>
+<path d="M220 374L382 374" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M390 374L382 370L382 378Z" fill="#1f2933"/>
+<text x="305.0" y="368" font-size="11" fill="#1f2933" text-anchor="middle">wakeup</text>
+<path d="M400 406L742 406" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M750 406L742 402L742 410Z" fill="#1f2933"/>
+<text x="575.0" y="400" font-size="11" fill="#1f2933" text-anchor="middle">pfslowtimo, tcp_slowtimo</text>
+<rect x="685" y="414" width="114.8" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="692" y="430" font-size="10.5" fill="#1f2933" text-anchor="start">counts the timer</text>
+<text x="692" y="445" font-size="10.5" fill="#1f2933" text-anchor="start">down</text>
+<path d="M20 488H1185" stroke="#d9dee4"/>
+<text x="20" y="510" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Once more</text>
+<text x="20" y="526" font-size="10.5" fill="#5f6b78" text-anchor="start">process netproc</text>
+<path d="M580 534L736 534" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M750 534L736 527L736 541Z" fill="#1f6fb2"/>
+<text x="665.0" y="525" font-size="11" fill="#1f6fb2" text-anchor="middle">the same data</text>
+<path d="M760 566L916 566" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M930 566L916 559L916 573Z" fill="#1f6fb2"/>
+<text x="845.0" y="557" font-size="11" fill="#1f6fb2" text-anchor="middle">packet</text>
+<path d="M940 598L1096 598" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1110 598L1096 591L1096 605Z" fill="#1f6fb2"/>
+<text x="1025.0" y="589" font-size="11" fill="#1f6fb2" text-anchor="middle">packet</text>
+<path d="M1110 630L954 630" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M940 630L954 623L954 637Z" fill="#1f6fb2"/>
+<text x="1025.0" y="621" font-size="11" fill="#1f6fb2" text-anchor="middle">ACK: confirmation</text>
+<path d="M930 662L408 662" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M400 662L408 658L408 666Z" fill="#1f2933"/>
+<text x="665.0" y="656" font-size="11" fill="#1f2933" text-anchor="middle">wakeup</text>
+<path d="M400 694L742 694" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M750 694L742 690L742 698Z" fill="#1f2933"/>
+<text x="575.0" y="688" font-size="11" fill="#1f2933" text-anchor="middle">ipintr, tcp_input</text>
+<path d="M750 726L588 726" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M580 726L588 722L588 730Z" fill="#1f2933"/>
+<text x="665.0" y="720" font-size="11" fill="#1f2933" text-anchor="middle">sbdrop: data go</text>
+<rect x="685" y="734" width="70.69999999999999" height="23" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="692" y="750" font-size="10.5" fill="#1f2933" text-anchor="start">timer off</text>
+<path d="M20 816L72 816" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80 816L72 812L72 820Z" fill="#1f2933"/>
+<text x="88" y="820" font-size="11" fill="#1f2933" text-anchor="start">call or signal</text>
+<path d="M190 816L242 816" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M250 816L242 812L242 820Z" fill="#1f2933"/>
+<text x="258" y="820" font-size="11" fill="#1f2933" text-anchor="start">return</text>
+<path d="M320 816L366 816" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M380 816L366 809L366 823Z" fill="#1f6fb2"/>
+<text x="390" y="820" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<rect x="445" y="808" width="10" height="16" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<text x="463" y="820" font-size="11" fill="#1f2933" text-anchor="start">bar: this block is at work</text>
+<rect x="640" y="808" width="20" height="15" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="667" y="820" font-size="11" fill="#1f2933" text-anchor="start">outside</text>
+<rect x="734" y="808" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="761" y="820" font-size="11" fill="#1f2933" text-anchor="start">our kernel</text>
+<rect x="849" y="808" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="876" y="820" font-size="11" fill="#1f2933" text-anchor="start">network of BSD</text>
+<rect x="992" y="808" width="20" height="15" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1019" y="820" font-size="11" fill="#1f2933" text-anchor="start">new in our kernel</text>
+</svg>

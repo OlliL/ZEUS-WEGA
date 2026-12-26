@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="844" viewBox="0 0 1460 844" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1460" height="844" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">The start of the system</text>
+<rect x="155" y="48" width="120" height="42" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="215" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Kernel start</text>
+<text x="215" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">main.c</text>
+<path d="M215 90V794" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="320" y="48" width="120" height="42" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="380" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Network start</text>
+<text x="380" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">netstart</text>
+<path d="M380 90V794" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="485" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="545" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Protocols</text>
+<text x="545" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">netinet/*.c</text>
+<path d="M545 90V794" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="650" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="710" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Interfaces, routes</text>
+<text x="710" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">if.c, route.c</text>
+<path d="M710 90V794" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="815" y="48" width="120" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="875" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">SLIP</text>
+<text x="875" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">if_sl.c</text>
+<path d="M875 90V794" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="980" y="48" width="120" height="42" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1040" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">netproc</text>
+<text x="1040" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">process 2</text>
+<path d="M1040 90V794" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1145" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1205" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">init, start files</text>
+<text x="1205" y="82" font-size="10" fill="#5f6b78" text-anchor="middle">process 1 and others</text>
+<path d="M1205 90V794" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1310" y="48" width="120" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1370" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">inetd</text>
+<text x="1370" y="82" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M1370 90V794" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="268.2" y="199.0" width="58.6" height="12" fill="#ffffff"/>
+<rect x="547.1" y="283.0" width="160.9" height="12" fill="#ffffff"/>
+<rect x="464.6" y="315.0" width="160.9" height="12" fill="#ffffff"/>
+<rect x="426.4" y="347.0" width="72.2" height="12" fill="#ffffff"/>
+<rect x="684.1" y="431.0" width="51.7" height="12" fill="#ffffff"/>
+<rect x="601.6" y="463.0" width="51.7" height="12" fill="#ffffff"/>
+<rect x="883.9" y="573.0" width="147.2" height="12" fill="#ffffff"/>
+<rect x="949.3" y="605.0" width="181.3" height="12" fill="#ffffff"/>
+<rect x="877.1" y="637.0" width="160.9" height="12" fill="#ffffff"/>
+<rect x="873.7" y="669.0" width="167.7" height="12" fill="#ffffff"/>
+<rect x="1265.0" y="701.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="375" y="221" width="10" height="202" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="210" y="137" width="10" height="350" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="1035" y="485" width="10" height="54" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="1200" y="563" width="10" height="162" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="1365" y="723" width="10" height="54" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<path d="M20 117H1440" stroke="#d9dee4"/>
+<text x="20" y="139" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Kernel</text>
+<text x="20" y="155" font-size="10.5" fill="#5f6b78" text-anchor="start">process 0</text>
+<rect x="145" y="139" width="140.0" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="152" y="155" font-size="10.5" fill="#1f2933" text-anchor="start">memory, disks, files</text>
+<text x="152" y="170" font-size="10.5" fill="#1f2933" text-anchor="start">as today</text>
+<path d="M220 215L367 215" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M375 215L367 211L367 219Z" fill="#1f2933"/>
+<text x="297.5" y="209" font-size="11" fill="#1f2933" text-anchor="middle">netstart</text>
+<rect x="310" y="223" width="121.1" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="317" y="239" font-size="10.5" fill="#1f2933" text-anchor="start">mbufs into the</text>
+<text x="317" y="254" font-size="10.5" fill="#1f2933" text-anchor="start">list of free ones</text>
+<path d="M385 299L862 299" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M870 299L862 295L862 303Z" fill="#1f2933"/>
+<text x="627.5" y="293" font-size="11" fill="#1f2933" text-anchor="middle">slattach: interface sl0</text>
+<path d="M385 331L697 331" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M705 331L697 327L697 335Z" fill="#1f2933"/>
+<text x="545.0" y="325" font-size="11" fill="#1f2933" text-anchor="middle">loattach: interface lo0</text>
+<path d="M385 363L532 363" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M540 363L532 359L532 367Z" fill="#1f2933"/>
+<text x="462.5" y="357" font-size="11" fill="#1f2933" text-anchor="middle">domaininit</text>
+<rect x="475" y="371" width="95.89999999999999" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="482" y="387" font-size="10.5" fill="#1f2933" text-anchor="start">empty tables,</text>
+<text x="482" y="402" font-size="10.5" fill="#1f2933" text-anchor="start">timers on</text>
+<path d="M220 447L1192 447" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1200 447L1192 443L1192 451Z" fill="#1f2933"/>
+<text x="710.0" y="441" font-size="11" fill="#1f2933" text-anchor="middle">newproc</text>
+<path d="M220 479L1027 479" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1035 479L1027 475L1027 483Z" fill="#1f2933"/>
+<text x="627.5" y="473" font-size="11" fill="#1f2933" text-anchor="middle">newproc</text>
+<rect x="970" y="487" width="127.39999999999999" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="977" y="503" font-size="10.5" fill="#1f2933" text-anchor="start">sleeps until there</text>
+<text x="977" y="518" font-size="10.5" fill="#1f2933" text-anchor="start">is work</text>
+<path d="M20 543H1440" stroke="#d9dee4"/>
+<text x="20" y="565" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Start files</text>
+<text x="20" y="581" font-size="10.5" fill="#5f6b78" text-anchor="start">as programs</text>
+<path d="M1200 589L723 589" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M715 589L723 585L723 593Z" fill="#1f2933"/>
+<text x="957.5" y="583" font-size="11" fill="#1f2933" text-anchor="middle">ifconfig lo0: address</text>
+<path d="M1200 621L888 621" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M880 621L888 617L888 625Z" fill="#1f2933"/>
+<text x="1040.0" y="615" font-size="11" fill="#1f2933" text-anchor="middle">program slattach: the line</text>
+<path d="M1200 653L723 653" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M715 653L723 649L723 657Z" fill="#1f2933"/>
+<text x="957.5" y="647" font-size="11" fill="#1f2933" text-anchor="middle">ifconfig sl0: addresses</text>
+<path d="M1200 685L723 685" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M715 685L723 681L723 689Z" fill="#1f2933"/>
+<text x="957.5" y="679" font-size="11" fill="#1f2933" text-anchor="middle">route: the way to others</text>
+<path d="M1210 717L1357 717" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1365 717L1357 713L1357 721Z" fill="#1f2933"/>
+<text x="1287.5" y="711" font-size="11" fill="#1f2933" text-anchor="middle">starts</text>
+<rect x="1300" y="725" width="83.3" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="1307" y="741" font-size="10.5" fill="#1f2933" text-anchor="start">waits for</text>
+<text x="1307" y="756" font-size="10.5" fill="#1f2933" text-anchor="start">connections</text>
+<path d="M20 822L72 822" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80 822L72 818L72 826Z" fill="#1f2933"/>
+<text x="88" y="826" font-size="11" fill="#1f2933" text-anchor="start">call or signal</text>
+<path d="M190 822L242 822" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M250 822L242 818L242 826Z" fill="#1f2933"/>
+<text x="258" y="826" font-size="11" fill="#1f2933" text-anchor="start">return</text>
+<path d="M320 822L366 822" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M380 822L366 815L366 829Z" fill="#1f6fb2"/>
+<text x="390" y="826" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<rect x="445" y="814" width="10" height="16" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<text x="463" y="826" font-size="11" fill="#1f2933" text-anchor="start">bar: this block is at work</text>
+<rect x="640" y="814" width="20" height="15" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="667" y="826" font-size="11" fill="#1f2933" text-anchor="start">outside</text>
+<rect x="734" y="814" width="20" height="15" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="761" y="826" font-size="11" fill="#1f2933" text-anchor="start">our kernel</text>
+<rect x="849" y="814" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="876" y="826" font-size="11" fill="#1f2933" text-anchor="start">network of BSD</text>
+<rect x="992" y="814" width="20" height="15" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1019" y="826" font-size="11" fill="#1f2933" text-anchor="start">new in our kernel</text>
+</svg>

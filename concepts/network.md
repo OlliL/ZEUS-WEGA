@@ -10,8 +10,8 @@ Measurements and the way to each decision are in `host/increments/400-network.md
 | [1 Introduction](#1-introduction) | What is the goal, what is left out, which words are needed? | accepted 2026-12-26 |
 | [2 Black box](#2-black-box) | What can the system do, seen from outside? | accepted 2026-12-26 |
 | [3 BSD and ours](#3-bsd-and-ours) | Where is the network joined to the kernel, there and here? | accepted 2026-12-26 |
-| [4 Grey box](#4-grey-box) | Which building blocks are there, and where do they touch the old kernel? | in review |
-| 5 Sequences | What happens, in which order? | to be written |
+| [4 Grey box](#4-grey-box) | Which building blocks are there, and where do they touch the old kernel? | accepted 2026-12-26 |
+| [5 Sequences](#5-sequences) | What happens, in which order? | in review |
 | 6 White box | What does each block look like inside? | to be written |
 | 7 Decisions | Why this way, and what was rejected? | to be written |
 | 8 Test, source tree, implementation | How is it tested, where does it stand, in which steps is it built? | to be written |
@@ -346,3 +346,69 @@ Four programs read tables of the kernel and are compiled anew: `ps`, `pstat`, `a
 | A header with short names | Our linker tells names apart by 7 characters only; 12 groups of names in BSD clash | |
 | The piece between SLIP and terminal driver | Other order of the arguments, other names of the states | |
 | `login`: `-h`, entry in `utmp` | The terminal of a user from outside is not in the list of `init` | 40 |
+
+## 5 Sequences
+
+How the blocks work together, in the order of time. How a single packet comes in and goes out is in 3.3 and 3.4; here these ways are drawn short ("IP and SLIP"). On the left of each picture stands which process does the work.
+
+### 5.1 The start of the system
+
+![Sequence diagram: the start of the system](network/start.svg)
+
+- The kernel prepares the network, but no line is in use yet: only the start files give the machine its addresses. Without these lines in them the system runs as it does today.
+- `init` stays process 1. `netproc` is process 2; it is never moved to the disk and does not end.
+- The program `slattach` turns a serial line into a SLIP line and stays in memory, as the line would fall back to a normal terminal when it ends.
+- `lo0` is the way of the machine to itself. With it all can be tested without a second machine.
+
+### 5.2 A program opens a connection
+
+![Sequence diagram: a program opens a connection](network/connect.svg)
+
+Three packets make a connection: each side says that it wants one, and confirms the wish of the other. The first two calls into the kernel are done by the program; the answer is handled by `netproc`, which then wakes the program.
+
+What can go differently:
+
+| What happens | `connect` ends with |
+|---|---|
+| Nobody waits at this port on the other machine: it refuses at once | `ECONNREFUSED` |
+| No answer: the request is repeated, after 75 seconds it is given up | `ETIMEDOUT` |
+| There is no way to this machine | `ENETUNREACH`, at once |
+| A signal comes, such as `^C` | `EINTR` |
+
+### 5.3 A program waits for several files
+
+`telnetd` must listen to two sides: to the user (socket) and to the programs of the user (pseudo terminal). It does not know which one has something next.
+
+![Sequence diagram: select](network/select.svg)
+
+- Each file notes who is waiting. When data come, only this process is woken, not all that wait in `select`. So it is in
+  BSD; our kernel needs a small addition for it.
+- After waking, `select` looks at all files once more: only this second look decides what is ready.
+- With a time limit, `timeout` wakes the process at the end of it. If data come before, this timer is taken back.
+
+### 5.4 A packet gets lost
+
+![Sequence diagram: a packet gets lost and is sent again](network/repeat.svg)
+
+- The data stay in the send buffer until they are confirmed. So TCP can send them again without the program noticing anything.
+- How long TCP waits, it learns from the time the confirmations take, at least one second. Each further try waits twice as long, at most 64 seconds. After 12 tries without an answer the connection ends, and the program gets `ETIMEDOUT`.
+- After a loss TCP sends less at a time and grows again slowly. So a line that is too full gets free.
+- If only the confirmation was lost, the data come twice; the other side sees by the numbers that it has them already.
+
+### 5.5 A user from outside logs in
+
+![Sequence diagram: login by telnet](network/login.svg)
+
+- One `inetd` waits for all services. A service that nobody uses costs only the memory of its socket, not a process.
+- `telnetd` knows nothing of the network: `inetd` gives it the connection as file 0, 1 and 2.
+- The new process opens the slave once more, after `setpgrp`. Only so the pseudo terminal becomes the terminal of the session, and `^C` reaches the right programs. This differs from BSD.
+- `login` learns by `-h` that the user comes from outside, and by `-p` which terminal they have.
+- When all 8 pseudo terminals are in use, `telnetd` says so and ends the connection.
+- When the line breaks instead, `telnetd` ends, and the programs of the session get `SIGHUP`, as at a line that loses its carrier.
+
+### 5.6 One key in this session
+
+![Sequence diagram: one key](network/key.svg)
+
+This is the most frequent case, and the most expensive for its size: for one character two packets go over the line, and the CPU changes between `netproc` and `telnetd`. With SLIP and 9600 baud both packets
+together take about a tenth of a second on the line (40 bytes of heads and 1 byte of data each). How fast it feels on the real machine must be measured.

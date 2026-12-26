@@ -588,7 +588,127 @@ def stack():
     g.save('stack.svg')
 
 
+
+def flow(name, title, parts, items, step=165):
+    """A sequence diagram from a list, the heights are counted here. parts: key, name, line below, colour. items:
+    ('phase', title, line ...), ('call' | 'data' | 'back', from, to, text), ('note', part, line ...), ('on' | 'off', part),
+    ('frame', first part, last part, kind, text) ... ('end',)"""
+    y = 105
+    todo, bars, open_, frames = [], [], {}, []
+    for t in items:
+        if t[0] == 'phase':
+            y += 12
+            todo.append((t, y))
+            y += 14
+        elif t[0] == 'on':
+            open_[t[1]] = y + 6
+        elif t[0] == 'off':
+            bars.append((t[1], open_.pop(t[1]), y + 8))
+        elif t[0] == 'note':
+            todo.append((t, y + 8))
+            y += 15 * (len(t) - 2) + 22
+        elif t[0] == 'frame':
+            y += 14
+            frames.append((t, y))
+            y += 18
+        elif t[0] == 'end':
+            y += 14
+            f, y0 = frames.pop()
+            todo.insert(0, (f + (y,), y0))
+            y += 4
+        else:
+            y += 32
+            todo.append((t, y))
+    H = y + 75
+    W = max(1150, 215 + step * (len(parts) - 1) + 90)   # the legend needs 1150
+    g = Svg(W, H, title)
+    X = dict(zip((q[0] for q in parts), lifelines(g, [q[1:] for q in parts], 215, step, H - 50)))
+    fill = {q[0]: q[3] for q in parts}
+    active, msg, note, frame, phase = sequence(g, W - 20)
+    for q, a, b in bars:
+        active(X[q], a, b, fill[q])
+    for t, y in todo:
+        if t[0] == 'phase':
+            phase(y, 0, *t[1:])
+        elif t[0] == 'note':
+            note(X[t[1]] - 70, y, *t[2:])
+        elif t[0] == 'frame':
+            frame(X[t[1]] - 72, X[t[2]] + 72, y, t[5], t[4], kind=t[3])
+        else:
+            msg(X[t[1]], X[t[2]], y, t[3], t[0] == 'data', t[0] == 'back')
+    used = [(c, u) for c, u in ((OUT, 'outside'), (KERN, 'our kernel'), (NET, 'network of BSD'), (NEW, 'new in our kernel')) if c in fill.values()]
+    sequence_legend(g, H - 22, *used)
+    g.save(name)
+
+
+def flows():
+    flow('start.svg', 'The start of the system', (
+        ('M', 'Kernel start', 'main.c', KERN), ('N', 'Network start', 'netstart', NEW), ('P', 'Protocols', 'netinet/*.c', NET),
+        ('I', 'Interfaces, routes', 'if.c, route.c', NET), ('S', 'SLIP', 'if_sl.c', NET), ('K', 'netproc', 'process 2', NEW),
+        ('R', 'init, start files', 'process 1 and others', OUT), ('D', 'inetd', '', OUT)), (
+        ('phase', 'Kernel', 'process 0'),
+        ('on', 'M'), ('note', 'M', 'memory, disks, files', 'as today'), ('call', 'M', 'N', 'netstart'),
+        ('on', 'N'), ('note', 'N', 'mbufs into the', 'list of free ones'), ('call', 'N', 'S', 'slattach: interface sl0'), ('call', 'N', 'I', 'loattach: interface lo0'),
+        ('call', 'N', 'P', 'domaininit'), ('note', 'P', 'empty tables,', 'timers on'), ('off', 'N'),
+        ('call', 'M', 'R', 'newproc'), ('call', 'M', 'K', 'newproc'), ('off', 'M'), ('on', 'K'), ('note', 'K', 'sleeps until there', 'is work'), ('off', 'K'),
+        ('phase', 'Start files', 'as programs'),
+        ('on', 'R'), ('call', 'R', 'I', 'ifconfig lo0: address'), ('call', 'R', 'S', 'program slattach: the line'), ('call', 'R', 'I', 'ifconfig sl0: addresses'),
+        ('call', 'R', 'I', 'route: the way to others'), ('call', 'R', 'D', 'starts'), ('off', 'R'), ('on', 'D'), ('note', 'D', 'waits for', 'connections'), ('off', 'D')))
+    flow('connect.svg', 'A program opens a connection', (
+        ('P', 'Program', 'telnet', OUT), ('C', 'System calls', '', KERN), ('S', 'Sockets', 'uipc_socket.c ...', NET), ('T', 'TCP', 'tcp_*.c', NET),
+        ('I', 'IP and SLIP', '', NET), ('K', 'netproc', '', NEW), ('O', 'Other machine', 'port 23', OUT)), (
+        ('phase', 'Socket', 'process telnet'),
+        ('on', 'P'), ('call', 'P', 'C', 'socket'), ('on', 'C'), ('call', 'C', 'S', 'socreate'), ('on', 'S'), ('call', 'S', 'T', 'attach'), ('off', 'S'), ('back', 'C', 'P', 'number of the file'), ('off', 'C'),
+        ('phase', 'Request', 'process telnet'),
+        ('call', 'P', 'C', 'connect'), ('off', 'P'), ('on', 'C'), ('call', 'C', 'S', 'soconnect'), ('off', 'C'), ('on', 'S'), ('call', 'S', 'T', 'tcp_usrreq: connect'), ('on', 'T'),
+        ('data', 'T', 'I', 'packet SYN'), ('off', 'T'), ('data', 'I', 'O', 'SYN: I want to connect'), ('note', 'S', 'the process sleeps', 'until the answer'), ('off', 'S'),
+        ('phase', 'Answer', 'process netproc'),
+        ('data', 'O', 'I', 'SYN, ACK: yes, me too'), ('call', 'I', 'K', 'wakeup'), ('on', 'K'), ('call', 'K', 'T', 'ipintr, tcp_input'), ('on', 'T'), ('data', 'T', 'I', 'packet ACK'),
+        ('data', 'I', 'O', 'ACK: agreed'), ('call', 'T', 'S', 'soisconnected'), ('off', 'T'), ('off', 'K'), ('on', 'S'), ('call', 'S', 'C', 'wakeup'), ('off', 'S'),
+        ('phase', 'Connected', 'process telnet'),
+        ('on', 'C'), ('back', 'C', 'P', 'connect returns 0'), ('off', 'C')))
+    flow('select.svg', 'telnetd waits for two files at once', (
+        ('P', 'Program', 'telnetd', OUT), ('C', 'System calls', 'select', KERN), ('S', 'Sockets', 'sys_socket.c', NET), ('Y', 'Pseudo terminal', 'tty_pty.c', NEW), ('K', 'netproc', '', NEW)), (
+        ('phase', 'Look', 'process telnetd'),
+        ('call', 'P', 'C', 'select: both files'), ('on', 'C'), ('call', 'C', 'S', 'soo_select'), ('on', 'S'), ('note', 'S', 'nothing there: notes', 'who is waiting'), ('off', 'S'),
+        ('call', 'C', 'Y', 'ptcselect'), ('on', 'Y'), ('note', 'Y', 'nothing there: notes', 'who is waiting'), ('off', 'Y'), ('note', 'C', 'the process sleeps'), ('off', 'C'),
+        ('phase', 'Data come', 'process netproc'),
+        ('on', 'K'), ('data', 'K', 'S', 'data for the socket'), ('off', 'K'), ('on', 'S'), ('call', 'S', 'C', 'selwakeup: this process'), ('off', 'S'),
+        ('phase', 'Look again', 'process telnetd'),
+        ('on', 'C'), ('call', 'C', 'S', 'soo_select'), ('back', 'S', 'C', 'ready'), ('call', 'C', 'Y', 'ptcselect'), ('back', 'Y', 'C', 'nothing'), ('back', 'C', 'P', 'one file is ready'), ('off', 'C')), 190)
+    flow('repeat.svg', 'A packet gets lost', (
+        ('C', 'Clock', 'trap.c, subr.c', KERN), ('K', 'netproc', '', NEW), ('S', 'Sockets', 'send buffer', NET), ('T', 'TCP', 'tcp_timer.c ...', NET), ('I', 'IP and SLIP', '', NET), ('O', 'Other machine', '', OUT)), (
+        ('phase', 'Sent', 'process of the', 'program'),
+        ('on', 'T'), ('data', 'S', 'T', 'data stay in the buffer'), ('data', 'T', 'I', 'packet'), ('note', 'T', 'sets the timer', 'of the connection'), ('off', 'T'), ('note', 'I', 'lost on the way'),
+        ('phase', 'Time passes', 'process netproc'),
+        ('frame', 'C', 'T', 'loop', 'twice a second'), ('call', 'C', 'K', 'wakeup'), ('on', 'K'), ('call', 'K', 'T', 'pfslowtimo, tcp_slowtimo'), ('on', 'T'), ('note', 'T', 'counts the timer', 'down'), ('off', 'T'), ('off', 'K'), ('end',),
+        ('phase', 'Once more', 'process netproc'),
+        ('on', 'T'), ('data', 'S', 'T', 'the same data'), ('data', 'T', 'I', 'packet'), ('off', 'T'), ('data', 'I', 'O', 'packet'),
+        ('data', 'O', 'I', 'ACK: confirmation'), ('call', 'I', 'K', 'wakeup'), ('on', 'K'), ('call', 'K', 'T', 'ipintr, tcp_input'), ('on', 'T'), ('call', 'T', 'S', 'sbdrop: data go'), ('note', 'T', 'timer off'), ('off', 'T'), ('off', 'K')), 180)
+    flow('login.svg', 'A user from outside logs in', (
+        ('O', 'Other machine', 'telnet', OUT), ('S', 'Sockets', 'and what is below', NET), ('D', 'inetd', '', OUT), ('T', 'telnetd', '', OUT), ('Y', 'Pseudo terminal', 'ptyp0, ttyp0', NEW), ('L', 'login, then shell', '', OUT)), (
+        ('phase', 'Waiting', 'since the start'),
+        ('on', 'D'), ('call', 'D', 'S', 'socket, bind, listen'), ('call', 'D', 'S', 'select: all services'), ('off', 'D'),
+        ('phase', 'Somebody comes'),
+        ('call', 'O', 'S', 'connection to port 23'), ('call', 'S', 'D', 'wakeup'), ('on', 'D'), ('call', 'D', 'S', 'accept: new socket'), ('call', 'D', 'T', 'fork, exec'), ('note', 'D', 'waits again for', 'all services'), ('off', 'D'),
+        ('phase', 'Terminal', 'the socket is file', '0, 1, 2 of telnetd'),
+        ('on', 'T'), ('call', 'T', 'Y', 'open master ptyp0'), ('call', 'T', 'Y', 'open slave, set modes'), ('data', 'T', 'S', 'which terminal?'), ('data', 'S', 'O', 'which terminal?'), ('data', 'O', 'S', 'vt100'), ('data', 'S', 'T', 'vt100'),
+        ('call', 'T', 'L', 'fork'), ('on', 'L'), ('call', 'L', 'Y', 'setpgrp, open slave'), ('note', 'L', 'now its terminal;', 'exec login -h -p'), ('off', 'T'),
+        ('phase', 'Session', 'every output goes', 'this way'),
+        ('data', 'L', 'Y', 'login:'), ('data', 'Y', 'T', 'login:'), ('on', 'T'), ('data', 'T', 'S', 'login:'), ('data', 'S', 'O', 'login:'),
+        ('phase', 'End', 'the shell ends'),
+        ('call', 'L', 'T', 'signal SIGCLD'), ('off', 'L'), ('note', 'T', 'clears utmp, gives', 'the terminal back'), ('call', 'T', 'S', 'close'), ('off', 'T'), ('call', 'S', 'O', 'end of the connection')), 185)
+    flow('key.svg', 'One key in a session by telnet', (
+        ('O', 'Other machine', 'telnet', OUT), ('S', 'Sockets', 'and what is below', NET), ('T', 'telnetd', '', OUT), ('Y', 'Pseudo terminal', 'ptyp0, ttyp0', NEW), ('L', 'Shell', '', OUT)), (
+        ('phase', 'The key', 'process telnetd'),
+        ('data', 'O', 'S', 'packet with one key'), ('call', 'S', 'T', 'wakeup from select'), ('on', 'T'), ('data', 'S', 'T', 'read'), ('data', 'T', 'Y', 'write to the master'),
+        ('on', 'Y'), ('note', 'Y', 'as from a keyboard:', 'the echo goes into', 'the output'), ('off', 'Y'), ('data', 'Y', 'T', 'read: the echo'), ('data', 'T', 'S', 'write'), ('off', 'T'), ('data', 'S', 'O', 'packet with the echo'),
+        ('phase', 'Return key', 'process of the shell'),
+        ('call', 'Y', 'L', 'the line is complete'), ('on', 'L'), ('data', 'Y', 'L', 'read: the line'), ('data', 'L', 'Y', 'output'), ('off', 'L'), ('note', 'Y', 'then to telnetd, as', 'the echo before')), 195)
+
+
 if __name__ == '__main__':
+    flows()
     inside()
     segments()
     stack()
