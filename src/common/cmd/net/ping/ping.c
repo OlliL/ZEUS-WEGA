@@ -147,7 +147,12 @@ main(argc, argv)
 	struct sockaddr_in *to;
 	struct protoent *proto;
 	register int i;
+#ifdef Z8000
+	int ch, hold, packlen, preload;
+	fd_set fdmask;			/* 32 bits: an int is not enough */
+#else
 	int ch, fdmask, hold, packlen, preload;
+#endif
 	u_char *datap, *packet;
 	char *target, hnamebuf[MAXHOSTNAMELEN];
 #ifdef IP_OPTIONS
@@ -344,7 +349,12 @@ main(argc, argv)
 			pinger();
 			timeout.tv_sec = 0;
 			timeout.tv_usec = 10000;
+#ifdef Z8000
+			FD_ZERO(&fdmask);
+			FD_SET(s, &fdmask);
+#else
 			fdmask = 1 << s;
+#endif
 			if (select(s + 1, (fd_set *)&fdmask, (fd_set *)NULL,
 			    (fd_set *)NULL, &timeout) < 1)
 				continue;
@@ -695,6 +705,9 @@ finish()
 	register int i;
 #endif
 
+#ifdef Z8000
+	(void)alarm(0);		/* else it calls finish again while the numbers are printed */
+#endif
 	(void)signal(SIGINT, SIG_IGN);
 	(void)putchar('\n');
 	(void)fflush(stdout);
